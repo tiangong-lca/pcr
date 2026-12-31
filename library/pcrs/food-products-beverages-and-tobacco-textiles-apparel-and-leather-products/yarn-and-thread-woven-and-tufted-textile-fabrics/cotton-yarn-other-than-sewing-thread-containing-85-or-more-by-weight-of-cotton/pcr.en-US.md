@@ -35,7 +35,7 @@ Excluded products are cotton sewing thread; yarn containing less than 85% cotton
 | How much | 1 kg net cotton yarn, excluding delivery packaging |
 | How well | Other than sewing thread; at least 85% cotton by mass; yarn count, spinning route, carded/combed state, ply, twist, finish state, quality grade and moisture basis declared |
 | How long or cycle | One quality-released production lot at the spinning-mill gate; no use duration is assigned to this intermediate product |
-| reference_flow_link | Exactly 1 kg of the declared reference product flow at the foreground mill gate |
+| reference_flow_link | `reference_cotton_yarn` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ Excluded products are cotton sewing thread; yarn containing less than 85% cotton
 | Required qualifiers | cotton mass fraction; composition and mass fraction of each non-cotton fibre; yarn count or linear density; spinning system; carded or combed state; single or plied construction; twist direction and level where applicable; greige finish state; commercial moisture basis or regain convention; recycled cotton content if any; production geography and period; delivery package |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Exactly 1 kg of the declared reference product flow at the foreground mill gate
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record accepted cotton fibre entering the foreground mill, including recovered o
 - Amount rule: measured accepted cotton-fibre mass corrected to the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_composition`
@@ -127,7 +129,7 @@ Record each non-cotton fibre separately when present; the finished yarn shall st
 - Amount rule: measured accepted mass by fibre type, corrected to the common moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_composition`
@@ -145,13 +147,15 @@ Record each non-cotton fibre separately when present; the finished yarn shall st
 
 Include electricity for opening, cleaning, conveying, blending, carding, drawing, optional combing, suction and room conditioning attributable to this process.
 
+Source basis — per kg prepared sliver transferred to yarn formation.
+
 - Selected flow: Electricity, supplied to mill
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or allocated main-meter use for fibre-preparation equipment and associated services
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared sliver transferred to yarn formation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utility_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -168,13 +172,15 @@ Include electricity for opening, cleaning, conveying, blending, carding, drawing
 
 Include water added to fibre or used for room humidification when separately measurable and attributable; do not include wet pretreatment outside the declared scope.
 
+Source basis — per kg prepared sliver transferred to yarn formation.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water less separately measured return or recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared sliver transferred to yarn formation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utility_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -199,13 +205,15 @@ Include water added to fibre or used for room humidification when separately mea
 
 Record the measured internal intermediate output after the applicable fibre-preparation sequence.
 
+Source basis — per kg prepared sliver transferred.
+
 - Selected flow: Prepared textile-fibre sliver, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass on the common moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared sliver transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_output_mass`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -216,13 +224,15 @@ Record the measured internal intermediate output after the applicable fibre-prep
 
 Record trash, short fibre, carding waste and captured material by actual destination; separately identify internally recycled, externally recovered and disposed fractions.
 
+Source basis — per kg prepared sliver transferred.
+
 - Selected flow: Textile-fibre preparation waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by grade and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared sliver transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -241,13 +251,15 @@ Record trash, short fibre, carding waste and captured material by actual destina
 
 Record particulate matter released after installed collection or abatement; captured dust belongs in the waste row.
 
+Source basis — per kg prepared sliver transferred.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculated concentration multiplied by exhaust volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared sliver transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -270,13 +282,15 @@ Record particulate matter released after installed collection or abatement; capt
 
 Record prepared sliver entering the declared spinning route, including route-dependent roving transfers.
 
+Source basis — per kg spun yarn transferred to winding.
+
 - Selected flow: Prepared textile-fibre sliver, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass on the common moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg spun yarn transferred to winding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_output_mass`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -293,13 +307,15 @@ Record prepared sliver entering the declared spinning route, including route-dep
 
 Include electricity for route-dependent roving, spinning frames or rotors, suction, drives, controls, compressed-air generation when not separately supplied, and attributable room conditioning.
 
+Source basis — per kg spun yarn transferred to winding.
+
 - Selected flow: Electricity, supplied to mill
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or allocated main-meter use for yarn-formation equipment and associated services
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg spun yarn transferred to winding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utility_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -316,13 +332,15 @@ Include electricity for route-dependent roving, spinning frames or rotors, sucti
 
 Record each auxiliary by product, function and mass, including spindle oils or fibre/yarn preparation agents that remain on the yarn or leave as waste or emission.
 
+Source basis — per kg spun yarn transferred to winding.
+
 - Selected flow: Spinning lubricant or conditioning agent
 - Flow property / unit: Mass / kg
 - Amount rule: opening stock plus purchases minus closing stock and off-site returns, allocated to the product lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg spun yarn transferred to winding
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_auxiliary_and_packaging_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -347,13 +365,15 @@ Record each auxiliary by product, function and mass, including spindle oils or f
 
 Record the internal yarn output after spinning and any route-specific roving operation.
 
+Source basis — per kg spun yarn transferred.
+
 - Selected flow: Spun cotton yarn, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass on the common moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg spun yarn transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_output_mass`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -364,13 +384,15 @@ Record the internal yarn output after spinning and any route-specific roving ope
 
 Record fibre and yarn waste by grade and destination; internal returns are reported separately and are not double-counted as new fibre input.
 
+Source basis — per kg spun yarn transferred.
+
 - Selected flow: Textile spinning waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by grade and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg spun yarn transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -389,13 +411,15 @@ Record fibre and yarn waste by grade and destination; internal returns are repor
 
 Record particulate matter released after collection or abatement from spinning and suction exhausts.
 
+Source basis — per kg spun yarn transferred.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculated concentration multiplied by exhaust volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg spun yarn transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-jrc-txt-bref-2023`
@@ -423,7 +447,7 @@ Record spun yarn entering twisting where applicable and winding.
 - Amount rule: measured transfer mass on the common moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_and_output_mass`
@@ -438,7 +462,7 @@ Include electricity for twisting when performed, winding, suction, conditioning,
 - Amount rule: submetered use or allocated main-meter use for the included operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utility_records`
@@ -461,7 +485,7 @@ Include water or steam intentionally used to condition yarn when the operation i
 - Amount rule: measured supplied mass less measured return or condensate recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utility_records`
@@ -484,7 +508,7 @@ Record cones, tubes, cartons, film, straps, pallets and other delivery packaging
 - Amount rule: measured packaging issued to the production lot minus returned reusable packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_auxiliary_and_packaging_records`
@@ -510,12 +534,14 @@ Record cones, tubes, cartons, film, straps, pallets and other delivery packaging
 
 This is the quality-released net yarn output that fulfils the functional unit and all required qualifiers.
 
+Output measurement — exactly 1 kg net conforming yarn on the declared moisture basis, excluding packaging.
+
 - Selected flow: Cotton yarn (other than sewing thread), containing 85% or more by weight of cotton `526fe0a1-be6d-4384-b609-4ca604628ec4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming yarn on the declared moisture basis, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -539,7 +565,7 @@ Record production yarn waste and packaging waste separately by material and dest
 - Amount rule: measured waste mass by material, quality grade and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery_records`
@@ -570,12 +596,12 @@ Record production yarn waste and packaging waste separately by material and dest
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_and_composition` | `fibre_preparation` | received cotton and non-cotton fibre | weighbridge/scale tickets, goods receipt, supplier specification, lot test | lot_id; fibre_type; supplier; gross_mass; tare_mass; net_mass; moisture_or_regain; cotton_fraction; recycled_fraction | Calibrated mass measurement plus composition certificate or laboratory test | kg; mass fraction | Every receipt and lot | Complete representative production period, normally at least 12 consecutive months or justified campaign | All included mills and fibre lots | Sum accepted net mass by fibre type; convert to common moisture basis; allocate to product lot by traceable issue records | Scale calibration; certificates; laboratory method; rejected-lot log |
-| `cp_intermediate_and_output_mass` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | internal intermediates and conforming yarn | production counters, calibrated scales, lot release records | lot_id; process_id; input_mass; output_mass; moisture_basis; yarn_count; quality_status; timestamp | Calibrated mass measurement at process transfer and final release | kg | Each lot or shift | Same period as input and utility records | All included production lines | Sum conforming transfers; exclude rework until released; normalize by final net reference yarn | Calibration; lot genealogy; release test; stock reconciliation |
-| `cp_energy_and_utility_records` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | electricity, water, steam and conditioning utilities | submeters, main meters, invoices, equipment runtime | meter_id; opening_reading; closing_reading; unit; process_area; runtime; production_mass; allocation_driver | Prefer submetering; otherwise reconcile main meter and allocate using documented causal driver | kWh; MJ; kg; m3 | Meter interval no longer than monthly; production counters by shift or lot | Same representative production period as output | All included process areas and shared utilities | Consumption equals closing minus opening plus adjustments; subtract measured exports/recovery; allocate shared use once | Meter calibration; invoices; reconciliation; allocation worksheet |
-| `cp_auxiliary_and_packaging_records` | `yarn_formation`; `winding_packaging` | lubricants, conditioning agents and packaging | purchase, stock, issue and return records; formulation and safety data | product_id; function; opening_stock; purchases; closing_stock; returns; lot_issue; material; reusable_count | Mass balance of stock and lot issues with formulation identity retained | kg | Monthly and by product campaign | Same representative production period as output | All included mills and package configurations | Opening stock plus purchases minus closing stock and returns; allocate by recorded issue or causal production driver | Inventory reconciliation; supplier specification; package bill of material |
-| `cp_waste_and_recovery_records` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | fibre, yarn, dust and packaging waste or recovery | calibrated waste scales, transfer notes, recycler receipts, disposal manifests | waste_id; material; source_process; gross_mass; tare_mass; destination; internal_return; sale_status; moisture_basis | Weigh each container or documented batch and reconcile internal returns | kg | Each transfer, aggregated monthly | Same representative production period as output | All included mills and waste destinations | Sum by material and fate; exclude internal return from external output; normalize to process output and reference yarn | Scale calibration; signed transfer note; recycler/disposal evidence |
-| `cp_direct_emissions` | `fibre_preparation`; `yarn_formation` | particulate and other direct releases | stack or workplace exhaust tests, continuous monitors, exhaust-flow records | source_id; pollutant; concentration; exhaust_volume; operating_hours; abatement_status; detection_limit | Direct measurement or concentration-times-volume calculation using representative operation | kg; mg/m3; m3 | Permit/test frequency and after material process change | Representative operation within reporting period | Every direct emission source in the foreground boundary | Integrate measured concentration and flow; subtract no captured mass unless separately measured; normalize to process output | Laboratory accreditation; instrument calibration; sampling plan; detection-limit treatment |
+| `cp_material_mass_and_composition` | `fibre_preparation` | received cotton and non-cotton fibre | weighbridge/scale tickets, goods receipt, supplier specification, lot test | lot_id; fibre_type; supplier; gross_mass; tare_mass; net_mass; moisture_or_regain; cotton_fraction; recycled_fraction | Calibrated mass measurement plus composition certificate or laboratory test. Sum accepted net mass by fibre type; convert to common moisture basis; allocate to product lot by traceable issue records | kg; mass fraction | Every receipt and lot | Complete representative production period, normally at least 12 consecutive months or justified campaign | All included mills and fibre lots | per 1 kg reference flow | Scale calibration; certificates; laboratory method; rejected-lot log |
+| `cp_intermediate_and_output_mass` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | internal intermediates and conforming yarn | production counters, calibrated scales, lot release records | lot_id; process_id; input_mass; output_mass; moisture_basis; yarn_count; quality_status; timestamp | Calibrated mass measurement at process transfer and final release. Sum conforming transfers; exclude rework until released; normalize by final net reference yarn | kg | Each lot or shift | Same period as input and utility records | All included production lines | per 1 kg reference flow | Calibration; lot genealogy; release test; stock reconciliation |
+| `cp_energy_and_utility_records` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | electricity, water, steam and conditioning utilities | submeters, main meters, invoices, equipment runtime | meter_id; opening_reading; closing_reading; unit; process_area; runtime; production_mass; allocation_driver | Prefer submetering; otherwise reconcile main meter and allocate using documented causal driver. Consumption equals closing minus opening plus adjustments; subtract measured exports/recovery; allocate shared use once | kWh; MJ; kg; m3 | Meter interval no longer than monthly; production counters by shift or lot | Same representative production period as output | All included process areas and shared utilities | per 1 kg reference flow | Meter calibration; invoices; reconciliation; allocation worksheet |
+| `cp_auxiliary_and_packaging_records` | `yarn_formation`; `winding_packaging` | lubricants, conditioning agents and packaging | purchase, stock, issue and return records; formulation and safety data | product_id; function; opening_stock; purchases; closing_stock; returns; lot_issue; material; reusable_count | Mass balance of stock and lot issues with formulation identity retained. Opening stock plus purchases minus closing stock and returns; allocate by recorded issue or causal production driver | kg | Monthly and by product campaign | Same representative production period as output | All included mills and package configurations | per 1 kg reference flow | Inventory reconciliation; supplier specification; package bill of material |
+| `cp_waste_and_recovery_records` | `fibre_preparation`; `yarn_formation`; `winding_packaging` | fibre, yarn, dust and packaging waste or recovery | calibrated waste scales, transfer notes, recycler receipts, disposal manifests | waste_id; material; source_process; gross_mass; tare_mass; destination; internal_return; sale_status; moisture_basis | Weigh each container or documented batch and reconcile internal returns. Sum by material and fate; exclude internal return from external output; normalize to process output and reference yarn | kg | Each transfer, aggregated monthly | Same representative production period as output | All included mills and waste destinations | per 1 kg reference flow | Scale calibration; signed transfer note; recycler/disposal evidence |
+| `cp_direct_emissions` | `fibre_preparation`; `yarn_formation` | particulate and other direct releases | stack or workplace exhaust tests, continuous monitors, exhaust-flow records | source_id; pollutant; concentration; exhaust_volume; operating_hours; abatement_status; detection_limit | Direct measurement or concentration-times-volume calculation using representative operation. Integrate measured concentration and flow; subtract no captured mass unless separately measured; normalize to process output | kg; mg/m3; m3 | Permit/test frequency and after material process change | Representative operation within reporting period | Every direct emission source in the foreground boundary | per 1 kg reference flow | Laboratory accreditation; instrument calibration; sampling plan; detection-limit treatment |
 
 ### Calculation Rules
 
@@ -586,6 +612,7 @@ Record production yarn waste and packaging waste separately by material and dest
 | `calc_fibre_balance` | Foreground fibre system | Received fibre + opening stock = conforming yarn + external recovered material + disposed waste + measured direct mass emissions + samples + closing stock; reconcile on the common moisture basis. | Fibre receipts; stock; output; waste; emissions; samples; moisture data | Mass-balance residual and uncertainty statement | `eu-pef-2021-2279` |
 | `calc_shared_utility` | Shared utilities | Allocate only the residual shared quantity after direct submetering, using the declared causal driver; allocated totals shall equal the reconciled shared-meter total. | Main and submeter records; driver quantities | Utility amount by process and product | `eu-pef-2021-2279` |
 | `calc_direct_emission` | Measured exhaust releases | Emitted mass = representative concentration multiplied by corrected exhaust volume over operating time; report non-detect treatment and abatement state. | Concentration; flow; time; detection limit | kg pollutant per process output | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

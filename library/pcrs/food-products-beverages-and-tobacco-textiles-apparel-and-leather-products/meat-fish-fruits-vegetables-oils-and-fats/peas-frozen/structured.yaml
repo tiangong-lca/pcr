@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link upstream datasets for received fresh peas, inbound transport when included in the study, electricity, fuels or purchased heat, water supply, packaging materials, refrigerant make-up, and off-site waste or wastewater treatment"
   disclosure: "Declare shelling responsibility, process technologies, included sanitation and utilities, start and end gates, storage duration, temperature history, exclusions, allocation choices, rework treatment and all linked upstream or downstream datasets"
 reference_flow_definition:
-  reference_amount: "1 kg net frozen peas"
+  reference_amount: "1"
   product_flow_ref:
     name: "Peas, frozen"
     uuid: "7ee41d34-76b1-42c5-8f39-c3cdae327118"
@@ -152,7 +152,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -174,14 +174,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record net purchased water used for washing, fluming and preparation; meter recirculated water separately without counting it again as a purchased input."
+          description: "Record net purchased water used for washing, fluming and preparation; meter recirculated water separately without counting it again as a purchased input. Source basis — per 1,000 kg raw peas processed."
           amount:
             expression: "metered or invoice-reconciled net water supplied to preparation, allocated by process meter or documented engineering calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg raw peas processed"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_metering
@@ -202,14 +202,14 @@ process_inventory:
           name: "Electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for conveyors, shellers, sorters, washers and preparation equipment."
+          description: "Record electricity for conveyors, shellers, sorters, washers and preparation equipment. Source basis — per 1,000 kg frozen peas produced."
           amount:
             expression: "submetered electricity or operating-hours multiplied by measured equipment demand"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg frozen peas produced"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_metering
@@ -242,7 +242,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -262,7 +262,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -295,7 +295,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -308,14 +308,14 @@ process_inventory:
           name: "Purchased steam, fuel or heat"
           flow_type: "product"
           property_unit: "Energy or Mass / MJ, kWh, or kg"
-          description: "Record purchased steam, fuel or heat used to achieve the validated blanching schedule, keeping each carrier separate."
+          description: "Record purchased steam, fuel or heat used to achieve the validated blanching schedule, keeping each carrier separate. Source basis — per 1 kg cooled blanched peas."
           amount:
             expression: "metered carrier use or calculated use from boiler fuel and documented efficiency"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooled blanched peas"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_metering
@@ -336,14 +336,14 @@ process_inventory:
           name: "Electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for blancher drives, pumps, fans and process cooling assigned to this stage."
+          description: "Record electricity for blancher drives, pumps, fans and process cooling assigned to this stage. Source basis — per 1,000 kg frozen peas produced."
           amount:
             expression: "submetered use or operating-hours multiplied by measured equipment demand"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg frozen peas produced"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_metering
@@ -376,7 +376,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -391,14 +391,14 @@ process_inventory:
           name: "Food-processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record discharged blanching and cooling water after internal reuse, together with treatment destination and available load indicators."
+          description: "Record discharged blanching and cooling water after internal reuse, together with treatment destination and available load indicators. Source basis — per 1,000 kg frozen peas produced."
           amount:
             expression: "measured discharge volume allocated to the lot; retain BOD, COD, suspended-solids, nitrogen and phosphorus analyses when available"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg frozen peas produced"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_wastewater
@@ -430,7 +430,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -443,14 +443,14 @@ process_inventory:
           name: "Electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for the freezing system, fans, conveyors, pumps and assigned defrost operation, net of separately recorded cold-storage electricity."
+          description: "Record electricity for the freezing system, fans, conveyors, pumps and assigned defrost operation, net of separately recorded cold-storage electricity. Source basis — per 1,000 kg frozen peas at freezer exit."
           amount:
             expression: "submetered electricity or allocated compressor-system electricity using documented operating data"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg frozen peas at freezer exit"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_metering
@@ -477,7 +477,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -512,7 +512,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -535,7 +535,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -568,7 +568,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -587,7 +587,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -609,13 +609,13 @@ process_inventory:
           name: "Electricity"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity attributable to on-site storage between freezer exit and factory release using volume, pallet-space, mass-time or direct submetering."
+          description: "Record electricity attributable to on-site storage between freezer exit and factory release using volume, pallet-space, mass-time or direct submetering. Source basis — per m3 occupied cold-storage volume per year."
           amount:
             expression: "submetered use or documented allocation from cold-store electricity, occupied volume and storage duration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 occupied cold-storage volume per year"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -646,13 +646,13 @@ process_inventory:
           flow_ref:
             uuid: "7ee41d34-76b1-42c5-8f39-c3cdae327118"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the packaged or declared bulk frozen-pea output that realizes the functional unit at factory cold-store release."
+          description: "This is the packaged or declared bulk frozen-pea output that realizes the functional unit at factory cold-store release. Output measurement — exactly 1 kg net product after normalization; packaging excluded."
           amount:
-            expression: "exactly 1 kg net product after normalization; packaging excluded"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -672,7 +672,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net frozen peas released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -720,84 +720,84 @@ dataset_production:
       flow_role: "Pea inputs, intermediates, final output and product quality"
       record_type: "Scale tickets, batch records and laboratory or quality-control records"
       raw_fields: "lot_id; timestamp; gross_mass; tare_mass; net_mass; process_point; supplier; pea_type; size_grade; reject_reason; blanch_schedule; freezer_exit_temperature; final_grade"
-      collection_method: "Calibrated scales and documented sampling or release tests linked by lot"
+      collection_method: "Calibrated scales and documented sampling or release tests linked by lot. Sum compatible net masses; retain lot traceability; calculate mass-weighted values per kg released product"
       unit: "kg; °C; min"
       frequency: "Each lot and each material transfer"
       temporal_coverage: "Full declared production campaign; aggregate no less than one complete representative campaign"
       site_scope: "All foreground lines and storage locations represented by the dataset"
-      aggregation_rule: "Sum compatible net masses; retain lot traceability; calculate mass-weighted values per kg released product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; tare checks; sampling plan; release authorization; outlier log"
     - protocol_id: cp_water_metering
       process_id: "pea_receipt_preparation_blanching_cooling"
       flow_role: "Purchased, reused and discharged water"
       record_type: "Meter logs, invoices and reuse-loop records"
       raw_fields: "meter_id; opening_reading; closing_reading; timestamp; process_area; reuse_volume; downtime; production_mass"
-      collection_method: "Calibrated meters reconciled to invoices; estimate only with documented engineering calculation"
+      collection_method: "Calibrated meters reconciled to invoices; estimate only with documented engineering calculation. Net purchased water equals gross supply minus documented non-production uses; internal reuse reported separately"
       unit: "m3"
       frequency: "Daily or per batch, reconciled monthly"
       temporal_coverage: "Same period as production data"
       site_scope: "Site and process-area meters covering washing, blanching, cooling and sanitation"
-      aggregation_rule: "Net purchased water equals gross supply minus documented non-production uses; internal reuse reported separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; missing-data log"
     - protocol_id: cp_energy_metering
       process_id: "pea_receipt_preparation_blanching_cooling_quick_freezing_packing_cold_storage"
       flow_role: "Electricity and thermal-energy carriers"
       record_type: "Submeters, fuel invoices, boiler and equipment logs"
       raw_fields: "carrier; meter_id; opening_reading; closing_reading; fuel_mass_or_volume; steam_mass; operating_hours; equipment_power; production_mass"
-      collection_method: "Carrier-specific meter or invoice reconciliation; engineering calculation only where submetering is absent"
+      collection_method: "Carrier-specific meter or invoice reconciliation; engineering calculation only where submetering is absent. Preserve carrier; subtract documented non-production use; allocate shared loads by causal driver"
       unit: "kWh; MJ; kg; m3"
       frequency: "Continuous or daily, reconciled monthly"
       temporal_coverage: "Same period as production data and seasonal campaign"
       site_scope: "All processing, refrigeration, storage and shared utilities assigned to the declared site"
-      aggregation_rule: "Preserve carrier; subtract documented non-production use; allocate shared loads by causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; equipment run logs; conversion-factor source"
     - protocol_id: cp_waste_wastewater
       process_id: "pea_receipt_preparation_blanching_cooling_packing_cold_storage"
       flow_role: "Solid residues, rejects, packaging waste and wastewater"
       record_type: "Weighbridge tickets, waste manifests, discharge meters and laboratory results"
       raw_fields: "waste_type; mass; volume; destination; regulatory_status; rework_mass; BOD; COD; TSS; nitrogen; phosphorus; sampling_time"
-      collection_method: "Weighing and metering by stream; laboratory analysis under the site's applicable method"
+      collection_method: "Weighing and metering by stream; laboratory analysis under the site's applicable method. Sum by stream and destination; exclude documented internal rework from outgoing waste"
       unit: "kg; m3; mg/L"
       frequency: "Each shipment or continuous discharge with representative sampling"
       temporal_coverage: "Same period as production data"
       site_scope: "All on-site waste and wastewater outlets"
-      aggregation_rule: "Sum by stream and destination; exclude documented internal rework from outgoing waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter checks; manifests; laboratory reports; chain of custody"
     - protocol_id: cp_refrigerant_inventory
       process_id: "quick_freezing_packing_cold_storage"
       flow_role: "Refrigerant make-up, recovery and release"
       record_type: "Refrigerant inventory, purchase, maintenance and recovery records"
       raw_fields: "refrigerant_species; opening_inventory; purchases; additions; recovered_mass; closing_inventory; equipment_id; service_date"
-      collection_method: "Annual or campaign mass balance by refrigerant species and equipment system"
+      collection_method: "Annual or campaign mass balance by refrigerant species and equipment system. Release equals opening plus purchases minus closing inventory and documented recovery, with unexplained imbalance disclosed"
       unit: "kg"
       frequency: "Each service event; reconciled annually or per complete campaign"
       temporal_coverage: "Same period as production data, including shutdown service"
       site_scope: "All refrigeration equipment serving freezing and on-site storage"
-      aggregation_rule: "Release equals opening plus purchases minus closing inventory and documented recovery, with unexplained imbalance disclosed"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Certified service records; cylinder weights; inventory reconciliation"
     - protocol_id: cp_packaging_records
       process_id: "packing_cold_storage"
       flow_role: "Packaging material inputs"
       record_type: "Bills of materials, purchase and inventory records"
       raw_fields: "packaging_format; material; unit_mass; units_used; opening_stock; purchases; closing_stock; packed_product_mass"
-      collection_method: "Verified bill of materials reconciled to stock change"
+      collection_method: "Verified bill of materials reconciled to stock change. Material mass per kg net packed product; bulk unpackaged product reported as zero with evidence"
       unit: "kg"
       frequency: "Each packaging format; reconciled monthly"
       temporal_coverage: "Same period as production data"
       site_scope: "All primary, secondary and attributable tertiary packaging"
-      aggregation_rule: "Material mass per kg net packed product; bulk unpackaged product reported as zero with evidence"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; sample weigh checks; stock reconciliation"
     - protocol_id: cp_temperature_storage
       process_id: "quick_freezing_packing_cold_storage"
       flow_role: "Freezer completion, cold-store temperature and storage electricity allocation"
       record_type: "Product-probe readings, continuous logger data and warehouse records"
       raw_fields: "lot_id; probe_id; location; timestamp; product_temperature; store_temperature; pallet_days; occupied_volume; electricity; alarms; corrective_action"
-      collection_method: "Validated temperature probes and continuous cold-store monitoring linked to inventory movements"
+      collection_method: "Validated temperature probes and continuous cold-store monitoring linked to inventory movements. Calculate mass- or volume-time-weighted storage demand; retain excursions separately"
       unit: "°C; day; m3; kWh"
       frequency: "Each lot at freezer exit; continuous storage monitoring"
       temporal_coverage: "Entire on-site storage period for included lots"
       site_scope: "Freezer exits and all cold rooms used by the dataset"
-      aggregation_rule: "Calculate mass- or volume-time-weighted storage demand; retain excursions separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Probe calibration; logger completeness; alarm and corrective-action records"
   calculation_rules:
     - id: calc_normalize_reference
@@ -842,6 +842,23 @@ dataset_production:
       output: "kWh per kg reference flow"
       source_ids:
         - eu-jrc-fdm-bref-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "Product and reference flow"
@@ -946,19 +963,19 @@ data_sources:
     used_for: "Functional unit and reference flow, lifecycle inventory, upstream linkage, foreground completeness, allocation hierarchy, data quality and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:42c643748cb613a2f5c6fabe7f60bd9b912069fc189110d92502ad75fc7b127f"
+  source_sha256: "sha256:e2ff82ee7f0c35f5ded700a93d6e5f41b967a9730b9c3aa5fc3dac059e82a9eb"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5880"
+    - unit_id: "normative_5900"
       family: "system_boundary"
       span:
         start:
-          offset: 5880
-          line: 59
+          offset: 5900
+          line: 61
           column: 1
         end:
-          offset: 8722
-          line: 79
+          offset: 8742
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fresh peas received at the processing-site gate, with whether pods are present, harvest condition, supplier, origin, receipt mass, receipt time and temperature declared |\n| starting_condition_role | Foreground entry condition for conversion of fresh peas into finished frozen peas |\n| product_classification_scope | Quick-frozen whole peas of *Pisum sativum* L. represented by CPC 3.0 code 21312 as an exact classification reference |\n| recursive_input_rule | Internally generated frozen-pea rework remains inside the same lot mass balance and is not a new product input. Externally purchased frozen peas are recorded as a separate technosphere input with their own upstream dataset and are not recursively remodelled as this foreground production route. |\n| upstream_dataset_requirement | Link upstream datasets for received fresh peas, inbound transport when included in the study, electricity, fuels or purchased heat, water supply, packaging materials, refrigerant make-up, and off-site waste or wastewater treatment |\n| disclosure | Declare shelling responsibility, process technologies, included sanitation and utilities, start and end gates, storage duration, temperature history, exclusions, allocation choices, rework treatment and all linked upstream or downstream datasets |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | Foreground production | Include receipt and optional shelling, cleaning, sorting, washing, blanching, cooling, draining, quick freezing, inspection, packaging, on-site frozen storage, sanitation, direct releases, organic rejects, packaging waste and wastewater through factory cold-store release. | `codex-cxs-320-2015`; `codex-cxc-8-1976`; `usda-frozen-peas-standard`; `eu-jrc-fdm-bref-2019` |\n| `boundary_upstream_links` | Purchased inputs and off-site treatment | Keep purchased-input production and off-site treatment outside the foreground processes, but represent each material amount with a linked geographically and temporally appropriate upstream dataset. | `eu-pef-2021-2279` |\n| `boundary_cold_chain` | On-site and downstream cold chain | Include on-site refrigeration through release. Outbound refrigerated transport, distribution and retail are downstream; when included in a lifecycle model, link separate cold-chain datasets and preserve temperature records. | `codex-cxc-8-1976` |\n| `boundary_foreground_completeness` | Measured foreground flows | Record all measured material, water and energy inputs, product and waste outputs, wastewater, and direct refrigerant releases. Do not omit a foreground flow solely because its amount is small; disclose any unavailable measurement. | `eu-pef-2021-2279`; `eu-jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -977,12 +994,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5880
-              line: 59
+              offset: 5900
+              line: 61
               column: 1
             end:
-              offset: 5901
-              line: 59
+              offset: 5921
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -997,16 +1014,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29888"
+    - unit_id: "normative_30097"
       family: "allocation"
       span:
         start:
-          offset: 29888
-          line: 570
+          offset: 30097
+          line: 588
           column: 1
         end:
-          offset: 31348
-          line: 579
+          offset: 31557
+          line: 597
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared processes and utilities | Avoid allocation by subdividing processes and using process meters, lot masses, operating time, occupied cold-store volume and storage duration. System expansion may be used only when the additional function and substituted system are demonstrated and reported. | `eu-pef-2021-2279` |\n| `allocation_internal_rework` | Peas reworked within the same production system | Treat internal rework as an internal transfer. Retain its mass in the lot balance and assign no avoided-product credit. | `eu-pef-2021-2279` |\n| `allocation_residue_status` | Pods, rejected peas and other organic residues | Classify residues as waste unless a stable intended product function and market are documented. If they are co-products, first apply a relevant quantifiable physical relationship; use another relationship such as economic value only when physical allocation is not defensible, and disclose prices, period and sensitivity. | `eu-pef-2021-2279`; `eu-jrc-fdm-bref-2019` |\n| `allocation_waste_treatment` | Waste and wastewater treatment | Assign on-site treatment directly where measured. Allocate shared treatment using a documented causal driver such as wastewater volume and pollutant load; link off-site treatment to the measured outgoing waste flow. | `eu-pef-2021-2279`; `eu-jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -1025,12 +1042,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29888
-              line: 570
+              offset: 30097
+              line: 588
               column: 1
             end:
-              offset: 29928
-              line: 570
+              offset: 30137
+              line: 588
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1045,16 +1062,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40997"
+    - unit_id: "normative_42252"
       family: "validation"
       span:
         start:
-          offset: 40997
-          line: 614
+          offset: 42252
+          line: 634
           column: 1
         end:
-          offset: 43660
-          line: 628
+          offset: 44915
+          line: 648
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail validation unless the reference output is exactly 1 kg net `Peas, frozen` with product-flow UUID `7ee41d34-76b1-42c5-8f39-c3cdae327118`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. |  |\n| `validate_product_scope` | Product identity | Fail validation when the product is not whole quick-frozen *Pisum sativum* peas or when excluded mixtures, seasonings or preservation routes are represented without a separate PCR decision. | `codex-cxs-320-2015`; `usda-frozen-peas-standard` |\n| `validate_required_qualifiers` | Dataset metadata | Fail validation when any required qualifier is missing, including presentation, quality specification, fresh-pea receipt state, freezing technology, release temperature, storage duration and packaging format. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_process_coverage` | Foreground boundary | Fail validation unless all four required processes and their linked mass, water, energy, waste, wastewater and direct-emission records are present, or a documented zero/not-applicable value is provided. | `eu-jrc-fdm-bref-2019` |\n| `validate_blanching` | Blanching process | Fail validation unless the blanching schedule and evidence of adequate enzyme-inactivation or equivalent declared quality outcome are retained. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_freezing_temperature` | Freezer exit and cold storage | Fail validation unless the product reaches -18 °C or colder at its thermal centre after stabilization and on-site storage records demonstrate maintenance at -18 °C or colder, subject only to declared competent-authority tolerances. | `codex-cxs-320-2015`; `codex-cxc-8-1976` |\n| `validate_mass_balance` | Pea inputs and outputs | Fail validation when the pea mass balance is absent or has an unexplained difference; the dataset shall disclose the balance result and disposition of rejects and rework. | `eu-pef-2021-2279` |\n| `validate_allocation` | Shared utilities and co-products | Fail validation when allocation is used without documenting why subdivision or system expansion was not applied, the causal relationship selected, all factors and the treatment of organic residues. | `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | Reasoned estimates | Treat every `reasoned_estimate` range as a non-binding screening guardrail. Fail publication review if any such range is used as the reported foreground amount without accepted supporting evidence. |  |\n\n"
       headings:
@@ -1073,12 +1090,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40997
-              line: 614
+              offset: 42252
+              line: 634
               column: 1
             end:
-              offset: 41019
-              line: 614
+              offset: 42274
+              line: 634
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1097,272 +1114,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 7351
-          line: 74
+          offset: 7371
+          line: 76
           column: 1
         end:
-          offset: 7773
-          line: 74
+          offset: 7793
+          line: 76
           column: 423
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 7774
-          line: 75
+          offset: 7794
+          line: 77
           column: 1
         end:
-          offset: 8066
-          line: 75
+          offset: 8086
+          line: 77
           column: 293
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 8067
-          line: 76
+          offset: 8087
+          line: 78
           column: 1
         end:
-          offset: 8375
-          line: 76
+          offset: 8395
+          line: 78
           column: 309
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_foreground_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 8376
-          line: 77
+          offset: 8396
+          line: 79
           column: 1
         end:
-          offset: 8720
-          line: 77
+          offset: 8740
+          line: 79
           column: 345
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_29888"
+      unit_id: "normative_30097"
       source_span:
         start:
-          offset: 30001
-          line: 574
+          offset: 30210
+          line: 592
           column: 1
         end:
-          offset: 30341
-          line: 574
+          offset: 30550
+          line: 592
           column: 341
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_rework"
       identity_kind: "explicit"
-      unit_id: "normative_29888"
+      unit_id: "normative_30097"
       source_span:
         start:
-          offset: 30342
-          line: 575
+          offset: 30551
+          line: 593
           column: 1
         end:
-          offset: 30567
-          line: 575
+          offset: 30776
+          line: 593
           column: 226
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_29888"
+      unit_id: "normative_30097"
       source_span:
         start:
-          offset: 30568
-          line: 576
+          offset: 30777
+          line: 594
           column: 1
         end:
-          offset: 31017
-          line: 576
+          offset: 31226
+          line: 594
           column: 450
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_29888"
+      unit_id: "normative_30097"
       source_span:
         start:
-          offset: 31018
-          line: 577
+          offset: 31227
+          line: 595
           column: 1
         end:
-          offset: 31346
-          line: 577
+          offset: 31555
+          line: 595
           column: 329
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 41092
-          line: 618
+          offset: 42347
+          line: 638
           column: 1
         end:
-          offset: 41408
-          line: 618
+          offset: 42663
+          line: 638
           column: 317
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 41409
-          line: 619
+          offset: 42664
+          line: 639
           column: 1
         end:
-          offset: 41700
-          line: 619
+          offset: 42955
+          line: 639
           column: 292
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 41701
-          line: 620
+          offset: 42956
+          line: 640
           column: 1
         end:
-          offset: 42008
-          line: 620
+          offset: 43263
+          line: 640
           column: 308
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42009
-          line: 621
+          offset: 43264
+          line: 641
           column: 1
         end:
-          offset: 42292
-          line: 621
+          offset: 43547
+          line: 641
           column: 284
     - pointer: "/validation_rules/4"
       rule_id: "validate_blanching"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42293
-          line: 622
+          offset: 43548
+          line: 642
           column: 1
         end:
-          offset: 42526
-          line: 622
+          offset: 43781
+          line: 642
           column: 234
     - pointer: "/validation_rules/5"
       rule_id: "validate_freezing_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42527
-          line: 623
+          offset: 43782
+          line: 643
           column: 1
         end:
-          offset: 42871
-          line: 623
+          offset: 44126
+          line: 643
           column: 345
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 42872
-          line: 624
+          offset: 44127
+          line: 644
           column: 1
         end:
-          offset: 43118
-          line: 624
+          offset: 44373
+          line: 644
           column: 247
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43119
-          line: 625
+          offset: 44374
+          line: 645
           column: 1
         end:
-          offset: 43400
-          line: 625
+          offset: 44655
+          line: 645
           column: 282
     - pointer: "/validation_rules/8"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 43401
-          line: 626
+          offset: 44656
+          line: 646
           column: 1
         end:
-          offset: 43658
-          line: 626
+          offset: 44913
+          line: 646
           column: 258
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 5880
-          line: 59
+          offset: 5900
+          line: 61
           column: 1
         end:
-          offset: 5901
-          line: 59
+          offset: 5921
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5880"
+      unit_id: "normative_5900"
       source_span:
         start:
-          offset: 5929
-          line: 63
+          offset: 5949
+          line: 65
           column: 1
         end:
-          offset: 7278
-          line: 70
+          offset: 7298
+          line: 72
           column: 263
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29888"
+      unit_id: "normative_30097"
       source_span:
         start:
-          offset: 29888
-          line: 570
+          offset: 30097
+          line: 588
           column: 1
         end:
-          offset: 29928
-          line: 570
+          offset: 30137
+          line: 588
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40997"
+      unit_id: "normative_42252"
       source_span:
         start:
-          offset: 40997
-          line: 614
+          offset: 42252
+          line: 634
           column: 1
         end:
-          offset: 41019
-          line: 614
+          offset: 42274
+          line: 634
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1371,5 +1388,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:42c643748cb613a2f5c6fabe7f60bd9b912069fc189110d92502ad75fc7b127f"
-  generated_content_sha256: "sha256:c76adfd59e1ea5da9077ae6d2cd32c3b918e4023eafca560d3cc0cca3a757c1a"
+    sha256: "sha256:e2ff82ee7f0c35f5ded700a93d6e5f41b967a9730b9c3aa5fc3dac059e82a9eb"
+  generated_content_sha256: "sha256:9c148fc53fbee26f54ad22c9af6e2f50ae3d0ea7b599707204213b3543803a56"

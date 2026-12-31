@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass, excluding packaging"
   how_well: "Conforming to the producer's release specification and applicable legal or customer requirements for the declared product form, formulation, moisture/conditioning state, and packaging state"
   how_long_or_cycle: "One production campaign or reporting period sufficient to represent the declared product until the factory-gate hand-off; shelf life is reported as metadata and does not change the 1 kg reference amount"
-  reference_flow_link: "One kilogram of the declared saleable uncooked pasta output; use the representative semi-dried-noodles UUID only when that identity is accurate, otherwise select a more specific real product flow"
+  reference_flow_link: "reference_uncooked_pasta"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_manufacturing
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Each material ingredient, utility, and packaging input shall link to a geographically, technologically, and temporally representative upstream dataset or be disclosed as a data gap"
   disclosure: "Declare product form, formulation, moisture/conditioning state, forming and conditioning technologies, packaging state, reporting gate, included sites, allocation method, data period, and any omitted or unresolved flows"
 reference_flow_definition:
-  reference_amount: "1 kg net uncooked pasta product"
+  reference_amount: "1"
   product_flow_ref:
     name: "semi-dried noodles — representative only; replace for a more specific actual product form"
     uuid: "540fef24-1038-48b8-8ee1-8cc415df780a"
@@ -120,14 +120,14 @@ process_inventory:
           name: "Product-specific farinaceous ingredient flow; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every principal flour, semolina, meal, starch-bearing material, or equivalent farinaceous ingredient separately by material identity, supplier/origin when known, lot, moisture basis where relevant, and measured mass."
+          description: "Record every principal flour, semolina, meal, starch-bearing material, or equivalent farinaceous ingredient separately by material identity, supplier/origin when known, lot, moisture basis where relevant, and measured mass. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "measured accepted ingredient mass charged to the declared product campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ingredient_bom
@@ -139,14 +139,14 @@ process_inventory:
           name: "Site-specific water supply flow; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water intentionally incorporated into dough/batter or used as a direct formulation input. Cleaning water that does not become part of the product shall be recorded separately when it crosses the selected process boundary."
+          description: "Record water intentionally incorporated into dough/batter or used as a direct formulation input. Cleaning water that does not become part of the product shall be recorded separately when it crosses the selected process boundary. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "metered or batch-recipe water charged to the declared product campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_water
@@ -158,14 +158,14 @@ process_inventory:
           name: "Product-specific formulation ingredient flows; Tiangong UUIDs unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record eggs or egg products, salt, vegetables, spices, processing aids, and other deliberately added ingredients as separate product-specific rows whenever present. Do not infer absent ingredients from the representative semi-dried-noodles flow."
+          description: "Record eggs or egg products, salt, vegetables, spices, processing aids, and other deliberately added ingredients as separate product-specific rows whenever present. Do not infer absent ingredients from the representative semi-dried-noodles flow. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "measured accepted mass of each ingredient charged to the declared product campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ingredient_bom
@@ -177,14 +177,14 @@ process_inventory:
           name: "Site- and period-specific electricity supply flow; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for dosing, mixing/kneading, extrusion, sheeting, cutting, and directly assigned auxiliary equipment. Shared electricity is allocated only through the declared allocation rule."
+          description: "Record electricity for dosing, mixing/kneading, extrusion, sheeting, cutting, and directly assigned auxiliary equipment. Shared electricity is allocated only through the declared allocation rule. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "submetered electricity or documented allocation of facility-meter electricity to the declared campaign"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dough_forming_energy
@@ -202,14 +202,14 @@ process_inventory:
           name: "Product-specific formed uncooked pasta intermediate; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured mass and conditioning state of shaped product transferred to conditioning/release. This is an internal intermediate and shall not be substituted for the final reference product."
+          description: "Record the measured mass and conditioning state of shaped product transferred to conditioning/release. This is an internal intermediate and shall not be substituted for the final reference product. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "measured accepted intermediate mass transferred from forming"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_output
@@ -221,14 +221,14 @@ process_inventory:
           name: "Treatment-specific food manufacturing waste flow; Tiangong UUID unresolved"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spills, rejected dough, trimmings, and other material leaving the process as waste by actual treatment route. Material returned internally before the process output measurement is documented as an internal loop and is not double-counted as waste."
+          description: "Record spills, rejected dough, trimmings, and other material leaving the process as waste by actual treatment route. Material returned internally before the process output measurement is documented as an internal loop and is not double-counted as waste. Source basis — per kg formed uncooked intermediate."
           amount:
             expression: "measured waste mass by treatment route, net of documented internal return"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg formed uncooked intermediate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_manufacturing_waste
@@ -252,7 +252,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -270,7 +270,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -289,7 +289,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -308,7 +308,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,13 +329,13 @@ process_inventory:
           flow_ref:
             uuid: "540fef24-1038-48b8-8ee1-8cc415df780a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record saleable output at the declared moisture/conditioning and packaging state. Select semi-dried noodles only when that is the actual product identity; otherwise replace the representative flow with a more specific verified Tiangong flow and preserve the Mass/kg support chain."
+          description: "Record saleable output at the declared moisture/conditioning and packaging state. Select semi-dried noodles only when that is the actual product identity; otherwise replace the representative flow with a more specific verified Tiangong flow and preserve the Mass/kg support chain. Output measurement — 1 kg net saleable declared uncooked pasta output, excluding packaging mass."
           amount:
-            expression: "1 kg net saleable declared uncooked pasta output, excluding packaging mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net declared uncooked pasta reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -354,7 +354,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -373,7 +373,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -387,13 +387,13 @@ process_inventory:
           name: "Water-to-air elementary flow appropriate to the inventory context; Tiangong UUID unresolved"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "For drying or moisture-conditioning routes, calculate water released to air from measured mass and moisture records after accounting for other measured losses. Select and verify the appropriate elementary-flow UUID before activation."
+          description: "For drying or moisture-conditioning routes, calculate water released to air from measured mass and moisture records after accounting for other measured losses. Select and verify the appropriate elementary-flow UUID before activation. Calculation — calculated by calculate_conditioning_moisture_release; not applicable when no measurable moisture-conditioning step occurs."
           amount:
-            expression: "calculated by calculate_conditioning_moisture_release; not applicable when no measurable moisture-conditioning step occurs"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable uncooked pasta output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -428,108 +428,108 @@ dataset_production:
       flow_role: "Principal and other formulation ingredients"
       record_type: "Batch issue, recipe, supplier, and stock records"
       raw_fields: "ingredient identity; supplier and origin when known; lot; accepted mass; source unit; moisture basis when relevant; product code; campaign"
-      collection_method: "Reconcile approved formulation and batch issues with receiving and inventory records"
+      collection_method: "Reconcile approved formulation and batch issues with receiving and inventory records. Sum accepted mass by ingredient and product; exclude unrelated products; normalize with normalize_dough_forming_totals"
       unit: "kg and original source unit"
       frequency: "Each batch with reporting-period reconciliation"
       temporal_coverage: "Full declared reporting period; use 12 consecutive months for an annual dry-pasta dataset, or justify a representative campaign/season for other forms"
       site_scope: "Every included manufacturing site and line"
-      aggregation_rule: "Sum accepted mass by ingredient and product; exclude unrelated products; normalize with normalize_dough_forming_totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales; lot traceability; recipe approval; inventory reconciliation; documented conversions"
     - protocol_id: cp_process_water
       process_id: "dough_forming"
       flow_role: "Formulation and direct process water"
       record_type: "Batch dosing, flowmeter, or recipe records"
       raw_fields: "meter start/end or dose; water source; operation; product code; batch; timestamp; source unit"
-      collection_method: "Read dedicated meters or validated dosing systems; otherwise reconcile recipe dose to campaign counts"
+      collection_method: "Read dedicated meters or validated dosing systems; otherwise reconcile recipe dose to campaign counts. Sum water assigned to the declared product and normalize with normalize_dough_forming_totals"
       unit: "kg or L with documented density conversion"
       frequency: "Each batch or continuous meter interval"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included line; shared meters require declared allocation"
-      aggregation_rule: "Sum water assigned to the declared product and normalize with normalize_dough_forming_totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; dosing-system checks; conversion record; shared-meter reconciliation"
     - protocol_id: cp_dough_forming_energy
       process_id: "dough_forming"
       flow_role: "Mixing, kneading, extrusion/sheeting/cutting electricity"
       record_type: "Submeter or facility-meter records and equipment runtime"
       raw_fields: "meter readings; equipment/line; timestamp; product code; runtime; allocation driver; kWh"
-      collection_method: "Prefer line submetering; otherwise allocate reconciled facility electricity under section 7"
+      collection_method: "Prefer line submetering; otherwise allocate reconciled facility electricity under section 7. Sum direct electricity plus documented allocated share; normalize with normalize_dough_forming_totals"
       unit: "kWh"
       frequency: "Meter interval and each reporting period"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included line and directly supporting equipment"
-      aggregation_rule: "Sum direct electricity plus documented allocated share; normalize with normalize_dough_forming_totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; utility invoice reconciliation; allocation worksheet; downtime and unrelated-load exclusions"
     - protocol_id: cp_intermediate_output
       process_id: "dough_forming"
       flow_role: "Formed uncooked intermediate transfer"
       record_type: "Production and transfer records"
       raw_fields: "product code; batch; mass; measurement point; moisture/conditioning state; destination; timestamp"
-      collection_method: "Weigh accepted intermediate at transfer or reconcile validated continuous mass measurement"
+      collection_method: "Weigh accepted intermediate at transfer or reconcile validated continuous mass measurement. Sum accepted transferred mass by product and state"
       unit: "kg"
       frequency: "Each batch or shift"
       temporal_coverage: "Same period as input and energy records"
       site_scope: "Every included line"
-      aggregation_rule: "Sum accepted transferred mass by product and state"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; batch reconciliation; state definition; rejected-mass segregation"
     - protocol_id: cp_conditioning_energy
       process_id: "conditioning_release"
       flow_role: "Electricity, fuel, steam, or delivered heat"
       record_type: "Utility meters, fuel invoices, boiler/steam meters, and equipment logs"
       raw_fields: "energy carrier; meter readings or quantity; source unit; calorific value or conversion; equipment/line; product code; timestamp; allocation driver"
-      collection_method: "Prefer line meters; reconcile energy-carrier totals to invoices and document every conversion"
+      collection_method: "Prefer line meters; reconcile energy-carrier totals to invoices and document every conversion. Sum by carrier and operation; allocate shared use under section 7; normalize with normalize_conditioning_totals"
       unit: "kWh for electricity; MJ for fuel or heat after conversion"
       frequency: "Meter interval with reporting-period reconciliation"
       temporal_coverage: "Same period as released product; 12 consecutive months for an annual dry-pasta dataset unless justified otherwise"
       site_scope: "Every included conditioning, inspection, and release line"
-      aggregation_rule: "Sum by carrier and operation; allocate shared use under section 7; normalize with normalize_conditioning_totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; conversion source; allocation worksheet; equipment scope"
     - protocol_id: cp_packaging_bom
       process_id: "conditioning_release"
       flow_role: "Packaging inputs and packaging losses"
       record_type: "Packaging specification, purchase/stock, line issue, and waste records"
       raw_fields: "component identity; material; unit mass; units consumed; returned stock; waste mass; treatment route; product code; packaging configuration"
-      collection_method: "Reconcile packaging specifications and line issues to packed output and material-specific waste"
+      collection_method: "Reconcile packaging specifications and line issues to packed output and material-specific waste. Packaging consumed equals opening stock plus receipts minus closing/returned stock; separate product packaging from waste"
       unit: "kg and component count"
       frequency: "Each packaging campaign with period reconciliation"
       temporal_coverage: "Same period as packed output"
       site_scope: "Every included packaging line; declare bulk release separately"
-      aggregation_rule: "Packaging consumed equals opening stock plus receipts minus closing/returned stock; separate product packaging from waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Verified component weights; stock reconciliation; packaging specification; waste tickets"
     - protocol_id: cp_manufacturing_waste
       process_id: "dough_forming"
       flow_role: "Pasta and ingredient losses by route"
       record_type: "Waste scale, production rejection, rework, and treatment records"
       raw_fields: "material/product; mass; cause; process; internal return flag; treatment route; hauler/record; timestamp"
-      collection_method: "Weigh or mass-balance each waste stream; reconcile internal return so it is not counted as waste output"
+      collection_method: "Weigh or mass-balance each waste stream; reconcile internal return so it is not counted as waste output. Sum material that leaves the foreground system by treatment route; exclude documented internal return"
       unit: "kg"
       frequency: "Each batch/shift and waste shipment"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included process and site"
-      aggregation_rule: "Sum material that leaves the foreground system by treatment route; exclude documented internal return"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; rejection log; waste transfer record; treatment evidence; mass-balance reconciliation"
     - protocol_id: cp_conditioning_waste
       process_id: "conditioning_release"
       flow_role: "Conditioned-product losses by route"
       record_type: "Finished-product rejection, rework, waste scale, and treatment records"
       raw_fields: "product; released moisture/conditioning state; mass; cause; internal return flag; treatment route; hauler/record; timestamp"
-      collection_method: "Weigh each conditioning/release loss stream and reconcile internal return against finished-product records"
+      collection_method: "Weigh each conditioning/release loss stream and reconcile internal return against finished-product records. Sum product that leaves the foreground system by treatment route; exclude documented internal return"
       unit: "kg"
       frequency: "Each batch/shift and waste shipment"
       temporal_coverage: "Same period as released product output"
       site_scope: "Every included conditioning/release line and site"
-      aggregation_rule: "Sum product that leaves the foreground system by treatment route; exclude documented internal return"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; release/rejection log; waste transfer record; treatment evidence; finished-product mass-balance reconciliation"
     - protocol_id: cp_conditioning_mass_moisture
       process_id: "conditioning_release"
       flow_role: "Intermediate input, released output, moisture state, and moisture loss"
       record_type: "Transfer weights, finished-product weights, moisture tests, and other loss records"
       raw_fields: "input mass and moisture; output mass and moisture; sampling method; batch; other measured waste/loss; timestamp"
-      collection_method: "Pair mass measurements and representative moisture tests for the same campaign; calculate only after reconciling other losses"
+      collection_method: "Pair mass measurements and representative moisture tests for the same campaign; calculate only after reconciling other losses. Apply calculate_conditioning_moisture_release; aggregate only like products and conditioning states"
       unit: "kg and moisture fraction on a declared basis"
       frequency: "Each product/campaign; moisture sampling at the declared control frequency"
       temporal_coverage: "Same campaign and reporting period as output"
       site_scope: "Every included conditioning line and product form"
-      aggregation_rule: "Apply calculate_conditioning_moisture_release; aggregate only like products and conditioning states"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and moisture-method calibration; sample traceability; paired batch records; documented moisture basis"
     - protocol_id: cp_product_identity_output
       process_id: "conditioning_release"
@@ -588,6 +588,15 @@ dataset_production:
       output: "allocated foreground amount with allocation disclosure"
       source_ids:
         - unafpa-dry-pasta-pefcr-2020
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all product-specific rows"
@@ -670,19 +679,19 @@ data_sources:
     used_for: "Independent category-title and UN CPC 2371 scope corroboration only; not used as a current normative or quantitative requirement."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0d60197a6e6d218bbb062e0ff1e4c33d2f2a698e42ccec284b71465527dec3c7"
+  source_sha256: "sha256:30691516aa4e253bb2f511c709dbcb9f1b2c5f9962cf565e7dba689008f2a39a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6600"
+    - unit_id: "normative_6667"
       family: "system_boundary"
       span:
         start:
-          offset: 6600
-          line: 60
+          offset: 6667
+          line: 64
           column: 1
         end:
-          offset: 9687
-          line: 81
+          offset: 9754
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted farinaceous ingredients, water, other formulation ingredients, utilities, and packaging materials at the manufacturing-site receipt point, together with the declared formulation, product form, and initial moisture state |\n| starting_condition_role | Foreground manufacturing input gate; upstream production burdens are supplied by separate traceable datasets rather than recreated inside the pasta manufacturing process |\n| product_classification_scope | CPC 3.0 code 23710 across declared uncooked and unfilled product forms; the semi-dried-noodles flow is representative, not category-wide identity authority |\n| recursive_input_rule | Purchased uncooked pasta or noodle material from the same category that enters reprocessing shall be recorded once as a technosphere product input with its own upstream dataset and declared state; do not recursively reconstruct its manufacturing inside this foreground dataset |\n| upstream_dataset_requirement | Each material ingredient, utility, and packaging input shall link to a geographically, technologically, and temporally representative upstream dataset or be disclosed as a data gap |\n| disclosure | Declare product form, formulation, moisture/conditioning state, forming and conditioning technologies, packaging state, reporting gate, included sites, allocation method, data period, and any omitted or unresolved flows |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_manufacturing` | All foreground datasets | Include ingredient receipt/preparation, dough or batter preparation, forming, product-specific conditioning, inspection/rework accounting, and packaging or bulk release when performed within the reporting organization. | `unafpa-dry-pasta-pefcr-2020` |\n| `boundary_dry_route` | Dry or semi-dried routes | Include the actual conditioning/drying operation, electricity, thermal energy or fuel, water or moisture removal, losses, and the declared released moisture state. Apply dry-pasta source rules only to a route that is demonstrably within their dry-pasta scope. | `unafpa-dry-pasta-pefcr-2020` |\n| `boundary_upstream_connections` | Ingredient, utility, and packaging production | Represent upstream production and inbound services through separate datasets linked to the collected foreground bill of materials; do not treat an unverified generic proxy as product-specific data. | `unafpa-dry-pasta-pefcr-2020` |\n| `boundary_downstream_exclusion` | Default foreground product dataset | Exclude distribution, consumer storage/cooking, packaging end-of-life, and food end-of-life from this factory-gate foreground dataset. Add them only in an explicitly declared downstream lifecycle model. |  |\n| `boundary_recursive_category_input` | Same-category purchased pasta or noodle input | Record the purchased product at its actual entry state with a distinct upstream dataset and do not expand the same category recursively within the foreground process. |  |\n\n"
       headings:
@@ -701,12 +710,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6600
-              line: 60
+              offset: 6667
+              line: 64
               column: 1
             end:
-              offset: 6621
-              line: 60
+              offset: 6688
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -721,16 +730,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23047"
+    - unit_id: "normative_23373"
       family: "allocation"
       span:
         start:
-          offset: 23047
-          line: 336
+          offset: 23373
+          line: 356
           column: 1
         end:
-          offset: 24424
-          line: 345
+          offset: 24750
+          line: 365
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | Shared or multi-output foreground operations | First avoid allocation by submetering or subdividing ingredient preparation, forming, conditioning, and packaging operations and collecting product-specific inputs and outputs. | `unafpa-dry-pasta-pefcr-2020` |\n| `allocation_physical_mass` | Shared manufacturing burdens that cannot be subdivided | Allocate shared manufacturing inputs and outputs by the mass of conforming product outputs only when mass represents the underlying physical relationship; disclose the products, period, denominator, and calculation. | `unafpa-dry-pasta-pefcr-2020` |\n| `allocation_scrap_as_waste` | Pasta scraps and off-specification product leaving the site | Treat material leaving as waste by its actual treatment route unless auditable records establish it as a valuable co-product. Do not credit undocumented internal rework or avoided production. | `unafpa-dry-pasta-pefcr-2020` |\n| `allocation_nonphysical_exception` | Valuable co-products for which mass is not physically representative | Do not apply mass allocation by default. Document the physical relationship assessment and use a reviewed alternative only with product-specific evidence and an explicit sensitivity disclosure. |  |\n\n"
       headings:
@@ -749,12 +758,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23047
-              line: 336
+              offset: 23373
+              line: 356
               column: 1
             end:
-              offset: 23087
-              line: 336
+              offset: 23413
+              line: 356
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -769,16 +778,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37135"
+    - unit_id: "normative_38225"
       family: "validation"
       span:
         start:
-          offset: 37135
-          line: 383
+          offset: 38225
+          line: 404
           column: 1
         end:
-          offset: 39173
-          line: 395
+          offset: 40263
+          line: 416
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_category_and_form` | Product identity | Confirm CPC 3.0 code 23710, uncooked state, absence of filling, and absence of other preparation; reject out-of-scope cooked, filled, seasoned/prepared, or complete-dish products. | `international-epd-pcr-2010-01` |\n| `validate_representative_flow_use` | Reference product flow | Confirm actual product form against the full Tiangong flow record. If the product is not semi-dried noodles or a more specific matching real flow exists, UUID `540fef24-1038-48b8-8ee1-8cc415df780a` shall be replaced; silent reuse is an error. |  |\n| `validate_reference_support_chain` | Reference amount and unit | Confirm reference amount 1 kg net product, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and reference unit kg; packaging mass shall remain separate. |  |\n| `validate_process_coverage` | Foreground process map | Confirm that actual formulation, forming, conditioning/drying, inspection/rework accounting, and packaging or bulk release are represented and that non-applicable route steps are explicitly justified. | `unafpa-dry-pasta-pefcr-2020` |\n| `validate_inventory_and_mass_balance` | Foreground inventory | Confirm collected ingredient/packaging BoM, energy, water, output, loss, and waste records; reconcile mass by process and product state without undocumented default values. | `unafpa-dry-pasta-pefcr-2020` |\n| `validate_allocation` | Shared operations and multi-output processes | Confirm subdivision was attempted first and any remaining allocation has a physically representative driver, complete denominator, same-period records, and disclosure. | `unafpa-dry-pasta-pefcr-2020` |\n| `validate_period_and_traceability` | Dataset quality | Confirm period alignment, site/line scope, calibration/conversion evidence, source traceability, upstream dataset linkage, and explicit data gaps. | `unafpa-dry-pasta-pefcr-2020` |\n\n"
       headings:
@@ -797,12 +806,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37135
-              line: 383
+              offset: 38225
+              line: 404
               column: 1
             end:
-              offset: 37157
-              line: 383
+              offset: 38247
+              line: 404
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -821,259 +830,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_manufacturing"
       identity_kind: "explicit"
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 8164
-          line: 75
+          offset: 8231
+          line: 79
           column: 1
         end:
-          offset: 8482
-          line: 75
+          offset: 8549
+          line: 79
           column: 319
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_dry_route"
       identity_kind: "explicit"
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 8483
-          line: 76
+          offset: 8550
+          line: 80
           column: 1
         end:
-          offset: 8828
-          line: 76
+          offset: 8895
+          line: 80
           column: 346
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_connections"
       identity_kind: "explicit"
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 8829
-          line: 77
+          offset: 8896
+          line: 81
           column: 1
         end:
-          offset: 9144
-          line: 77
+          offset: 9211
+          line: 81
           column: 316
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 9145
-          line: 78
+          offset: 9212
+          line: 82
           column: 1
         end:
-          offset: 9425
-          line: 78
+          offset: 9492
+          line: 82
           column: 281
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_recursive_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 9426
-          line: 79
+          offset: 9493
+          line: 83
           column: 1
         end:
-          offset: 9685
-          line: 79
+          offset: 9752
+          line: 83
           column: 260
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_23047"
+      unit_id: "normative_23373"
       source_span:
         start:
-          offset: 23160
-          line: 340
+          offset: 23486
+          line: 360
           column: 1
         end:
-          offset: 23455
-          line: 340
+          offset: 23781
+          line: 360
           column: 296
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_mass"
       identity_kind: "explicit"
-      unit_id: "normative_23047"
+      unit_id: "normative_23373"
       source_span:
         start:
-          offset: 23456
-          line: 341
+          offset: 23782
+          line: 361
           column: 1
         end:
-          offset: 23793
-          line: 341
+          offset: 24119
+          line: 361
           column: 338
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap_as_waste"
       identity_kind: "explicit"
-      unit_id: "normative_23047"
+      unit_id: "normative_23373"
       source_span:
         start:
-          offset: 23794
-          line: 342
+          offset: 24120
+          line: 362
           column: 1
         end:
-          offset: 24113
-          line: 342
+          offset: 24439
+          line: 362
           column: 320
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_nonphysical_exception"
       identity_kind: "explicit"
-      unit_id: "normative_23047"
+      unit_id: "normative_23373"
       source_span:
         start:
-          offset: 24114
-          line: 343
+          offset: 24440
+          line: 363
           column: 1
         end:
-          offset: 24422
-          line: 343
+          offset: 24748
+          line: 363
           column: 309
     - pointer: "/validation_rules/0"
       rule_id: "validate_category_and_form"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 37230
-          line: 387
+          offset: 38320
+          line: 408
           column: 1
         end:
-          offset: 37497
-          line: 387
+          offset: 38587
+          line: 408
           column: 268
     - pointer: "/validation_rules/1"
       rule_id: "validate_representative_flow_use"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 37498
-          line: 388
+          offset: 38588
+          line: 409
           column: 1
         end:
-          offset: 37809
-          line: 388
+          offset: 38899
+          line: 409
           column: 312
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_support_chain"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 37810
-          line: 389
+          offset: 38900
+          line: 410
           column: 1
         end:
-          offset: 38094
-          line: 389
+          offset: 39184
+          line: 410
           column: 285
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 38095
-          line: 390
+          offset: 39185
+          line: 411
           column: 1
         end:
-          offset: 38386
-          line: 390
+          offset: 39476
+          line: 411
           column: 292
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_and_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 38387
-          line: 391
+          offset: 39477
+          line: 412
           column: 1
         end:
-          offset: 38658
-          line: 391
+          offset: 39748
+          line: 412
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 38659
-          line: 392
+          offset: 39749
+          line: 413
           column: 1
         end:
-          offset: 38933
-          line: 392
+          offset: 40023
+          line: 413
           column: 275
     - pointer: "/validation_rules/6"
       rule_id: "validate_period_and_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 38934
-          line: 393
+          offset: 40024
+          line: 414
           column: 1
         end:
-          offset: 39171
-          line: 393
+          offset: 40261
+          line: 414
           column: 238
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6600"
+      unit_id: "normative_6667"
       source_span:
         start:
-          offset: 6600
-          line: 60
-          column: 1
-        end:
-          offset: 6621
-          line: 60
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6600"
-      source_span:
-        start:
-          offset: 6649
+          offset: 6667
           line: 64
           column: 1
         end:
-          offset: 8091
-          line: 71
+          offset: 6688
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6667"
+      source_span:
+        start:
+          offset: 6716
+          line: 68
+          column: 1
+        end:
+          offset: 8158
+          line: 75
           column: 237
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23047"
+      unit_id: "normative_23373"
       source_span:
         start:
-          offset: 23047
-          line: 336
+          offset: 23373
+          line: 356
           column: 1
         end:
-          offset: 23087
-          line: 336
+          offset: 23413
+          line: 356
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37135"
+      unit_id: "normative_38225"
       source_span:
         start:
-          offset: 37135
-          line: 383
+          offset: 38225
+          line: 404
           column: 1
         end:
-          offset: 37157
-          line: 383
+          offset: 38247
+          line: 404
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1082,5 +1091,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0d60197a6e6d218bbb062e0ff1e4c33d2f2a698e42ccec284b71465527dec3c7"
-  generated_content_sha256: "sha256:ba528039ebe667e61b08cb0b21fed05b33de55bd995c31a1179e02f007e65b45"
+    sha256: "sha256:30691516aa4e253bb2f511c709dbcb9f1b2c5f9962cf565e7dba689008f2a39a"
+  generated_content_sha256: "sha256:5a8c07ae9dcea9270ebffb3849aa363335bee6eeddb22517c50e42e0c6b2e49c"

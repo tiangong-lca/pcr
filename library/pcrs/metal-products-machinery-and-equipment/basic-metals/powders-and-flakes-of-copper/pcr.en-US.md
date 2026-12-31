@@ -37,7 +37,7 @@ The PCR excludes copper ores and concentrates, copper matte, slag and ash, coppe
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net dry accepted product |
+| Reference amount | 1 |
 | Reference product flow | Powders and flakes of copper |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes copper ores and concentrates, copper matte, slag and ash, coppe
 | Required qualifiers | copper content and impurity specification; powder or flake morphology; production route; particle-size distribution and test method; apparent density where specified; moisture and oxygen-content basis; surface treatment or lubricant residue; net dry-mass determination; recycled-content claim and chain of custody; production geography and period; packaging included in the sale |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net dry accepted product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +101,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the specific copper feed melted for atomization; do not substitute a broad copper-alloy or scrap identity.
 
+Source basis — per kg accepted atomized intermediate.
+
 - Selected flow: Primary copper cathode `a3e71c01-d625-4f53-8c5e-caa08808cdaf`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed dry copper cathode charged to the melting system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted atomized intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -114,13 +118,15 @@ Record the specific copper feed melted for atomization; do not substitute a broa
 
 Include only for water atomization; record make-up water crossing the process boundary, not recirculated internal water.
 
+Source basis — per kg accepted atomized intermediate.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered or mass-balanced make-up process water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted atomized intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -129,13 +135,15 @@ Include only for water atomization; record make-up water crossing the process bo
 
 Include only when nitrogen is the atomizing or protective gas.
 
+Source basis — per kg accepted atomized intermediate.
+
 - Selected flow: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: Volume / m3
 - Amount rule: metered nitrogen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted atomized intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -144,13 +152,15 @@ Include only when nitrogen is the atomizing or protective gas.
 
 Record only electricity consumed by the atomization system and its dedicated auxiliaries within the declared meter boundary.
 
+Source basis — per kg accepted atomized intermediate.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: separately metered or defensibly submeter-allocated electricity for melting, pumping, gas compression, and auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted atomized intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -163,13 +173,15 @@ Record only electricity consumed by the atomization system and its dedicated aux
 
 Treat this as an internal transfer to finishing, not as an additional reference-product output.
 
+Source basis — per atomization batch.
+
 - Selected flow: Atomized copper powder; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: calculated accepted dry intermediate mass transferred to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per atomization batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -184,13 +196,15 @@ Treat this as an internal transfer to finishing, not as an additional reference-
 
 Record the actual copper-oxide composition and assay because CuO and Cu2O have different copper and oxygen contents.
 
+Source basis — per kg accepted reduced intermediate.
+
 - Selected flow: Copper oxide `4cc720c4-ff95-41cf-85ed-d73cb80c1b3a`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed dry copper oxide charged, with CuO/Cu2O composition and copper assay recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted reduced intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -199,13 +213,15 @@ Record the actual copper-oxide composition and assay because CuO and Cu2O have d
 
 Include only when molecular hydrogen crosses the foreground boundary as reducing gas.
 
+Source basis — per kg accepted reduced intermediate.
+
 - Selected flow: Hydrogen gas; UUID unresolved
 - Flow property / unit: Volume / m3
 - Amount rule: metered hydrogen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted reduced intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -214,13 +230,15 @@ Include only when molecular hydrogen crosses the foreground boundary as reducing
 
 Include only when gaseous natural gas is consumed in the declared reduction atmosphere or burned on site for process heat.
 
+Source basis — per kg accepted reduced intermediate.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered gaseous natural gas at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted reduced intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -229,13 +247,15 @@ Include only when gaseous natural gas is consumed in the declared reduction atmo
 
 Record only electricity used by the reduction route and its dedicated material handling and controls.
 
+Source basis — per kg accepted reduced intermediate.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: separately metered or defensibly submeter-allocated electricity for furnace, conveying, crushing, and auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted reduced intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -248,13 +268,15 @@ Record only electricity used by the reduction route and its dedicated material h
 
 Treat this as an internal transfer to finishing, with rejected or recycled material recorded separately in the foreground balance.
 
+Source basis — per reduction batch.
+
 - Selected flow: Oxide-reduced copper powder; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: calculated accepted dry intermediate mass transferred to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per reduction batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -265,13 +287,15 @@ Treat this as an internal transfer to finishing, with rejected or recycled mater
 
 Include only for on-site oxidation or combustion of fossil natural gas; exclude upstream emissions embedded in purchased electricity or gas datasets.
 
+Calculation — measured direct emission or calculated site fuel carbon balance under `calc_direct_fossil_co2`. Source basis — per kg accepted reduced intermediate.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: measured direct emission or calculated site fuel carbon balance under `calc_direct_fossil_co2`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted reduced intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reduction_records`
 - Sources:
@@ -286,13 +310,15 @@ Include only for on-site oxidation or combustion of fossil natural gas; exclude 
 
 Record consumed anode copper from opening and closing mass records for the declared electrolytic-powder campaign.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: Anode Copper `8885183a-5ee5-492e-a31b-9f5f1ac9d636`
 - Flow property / unit: Mass / kg
 - Amount rule: weighed anode consumption over the powder-production campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -301,13 +327,15 @@ Record consumed anode copper from opening and closing mass records for the decla
 
 Record sulfuric acid entering the boundary as delivered solution mass and measured concentration, retaining both values.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: concentration-corrected sulfuric-acid make-up crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -316,13 +344,15 @@ Record sulfuric acid entering the boundary as delivered solution mass and measur
 
 Record boundary-crossing make-up water; do not count recirculating electrolyte or wash water repeatedly.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered make-up water for electrolyte preparation and powder washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -331,13 +361,15 @@ Record boundary-crossing make-up water; do not count recirculating electrolyte o
 
 Record rectifier and dedicated auxiliary electricity for the declared campaign without combining unrelated site loads.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered rectifier and auxiliary electricity assigned to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -350,13 +382,15 @@ Record rectifier and dedicated auxiliary electricity for the declared campaign w
 
 Treat the washed and dried powder as an internal transfer to finishing, not as a second final product.
 
+Source basis — per electrolysis campaign.
+
 - Selected flow: Electrolytic copper powder; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: calculated accepted dry intermediate mass transferred to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per electrolysis campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -367,13 +401,15 @@ Treat the washed and dried powder as an internal transfer to finishing, not as a
 
 Record only electrolyte crossing the boundary for regeneration or treatment and preserve its copper and acid composition.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: Spent copper-bearing sulfuric-acid electrolyte; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: weighed transfer to regeneration or treatment, with copper and acid concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -382,13 +418,15 @@ Record only electrolyte crossing the boundary for regeneration or treatment and 
 
 Record the aqueous discharge separately from spent electrolyte and from captured solids.
 
+Source basis — per kg accepted electrolytic intermediate.
+
 - Selected flow: Copper-bearing rinse wastewater; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: metered discharge mass with copper concentration and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electrolytic intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -403,13 +441,15 @@ Record the aqueous discharge separately from spent electrolyte and from captured
 
 Record one upstream copper-powder input for flake production and do not recursively reproduce its manufacturing system.
 
+Source basis — per kg accepted flake intermediate.
+
 - Selected flow: Copper powder precursor; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: weighed net dry copper powder charged to milling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted flake intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -418,13 +458,15 @@ Record one upstream copper-powder input for flake production and do not recursiv
 
 Include only when stearic acid is actually used; record another surfactant as its own additional atomic row.
 
+Source basis — per kg accepted flake intermediate.
+
 - Selected flow: Stearic acid; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: weighed fresh stearic acid charged to milling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted flake intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -433,13 +475,15 @@ Include only when stearic acid is actually used; record another surfactant as it
 
 Include only when heptane is actually used; record fresh input separately from recovered internal solvent.
 
+Source basis — per kg accepted flake intermediate.
+
 - Selected flow: Heptane `f3026a5f-e4ce-4bb3-b015-92d56ebb0091`
 - Flow property / unit: Mass / kg
 - Amount rule: fresh heptane input minus documented return to supplier, not gross recirculating charge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted flake intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -448,13 +492,15 @@ Include only when heptane is actually used; record fresh input separately from r
 
 Include only when nitrogen, rather than compressed air, is purchased or generated for fluid-energy milling.
 
+Source basis — per kg accepted flake intermediate.
+
 - Selected flow: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: Volume / m3
 - Amount rule: metered nitrogen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted flake intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -463,13 +509,15 @@ Include only when nitrogen, rather than compressed air, is purchased or generate
 
 Record the milling, drying, gas-compression, recovery, and dedicated auxiliary electricity inside the declared boundary.
 
+Source basis — per kg accepted flake intermediate.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: separately metered or defensibly submeter-allocated electricity for milling, vacuum drying, gas compression, and auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted flake intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -482,13 +530,15 @@ Record the milling, drying, gas-compression, recovery, and dedicated auxiliary e
 
 Treat the accepted dry flakes as an internal transfer to finishing and reconcile them to precursor input and route losses.
 
+Source basis — per flake-milling batch.
+
 - Selected flow: Milled copper flakes; UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: calculated accepted dry flake mass transferred to finishing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per flake-milling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -508,7 +558,7 @@ Record electricity for classification, blending, control, and packing without du
 - Amount rule: separately metered or defensibly submeter-allocated electricity for screening, classification, blending, dust collection, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -522,12 +572,14 @@ Record electricity for classification, blending, control, and packing without du
 
 This is the sole quantitative reference output; choose powder or flake morphology and disclose the selected route and sale specification.
 
+Output measurement — 1 kg net dry accepted product calculated from packed conforming mass after tare and moisture correction.
+
 - Selected flow: Powders and flakes of copper
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net dry accepted product calculated from packed conforming mass after tare and moisture correction
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -544,7 +596,7 @@ Record copper mass crossing the foreground environmental boundary after control;
 - Amount rule: measured copper in process-vent discharge or calculated from validated concentration and dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -554,12 +606,14 @@ Record copper mass crossing the foreground environmental boundary after control;
 
 Include only for the heptane flake-milling route when heptane crosses the outdoor environmental boundary after recovery and control.
 
+Calculation — measured process-vent heptane or calculated loss under `calc_heptane_balance`.
+
 - Selected flow: Heptane to outdoor air, unspecified subcompartment; UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: measured process-vent heptane or calculated loss under `calc_heptane_balance`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -580,11 +634,11 @@ Include only for the heptane flake-milling route when heptane crosses the outdoo
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomization_records` | `atomization` | Copper feed, atomizing medium, electricity, accepted intermediate | Batch and meter records | batch_id; cathode_mass; cathode_assay; water_makeup; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_powder_mass | Calibrated scales, water and gas meters, electricity meter, laboratory release record | kg; m3; kWh | Each batch with monthly meter reconciliation | At least 12 representative months or the full shorter campaign | All atomization equipment and dedicated controls in the declared site boundary | Sum inputs and energy; divide by accepted dry intermediate; reconcile copper mass | Calibration records, invoices, batch sheets, assay certificates, and meter reconciliation |
-| `cp_reduction_records` | `oxide_reduction` | Oxide feed, reducing gases, electricity, direct CO2, accepted intermediate | Batch, gas, meter, and emission records | batch_id; oxide_mass; CuO_Cu2O_fraction; copper_assay; hydrogen_volume; natural_gas_volume; gas_reference_conditions; electricity_kWh; direct_CO2_mass; accepted_dry_powder_mass | Calibrated scales and meters; laboratory assay; stack record or fuel carbon balance | kg; m3; kWh | Each batch with monthly utility and carbon reconciliation | At least 12 representative months or the full shorter campaign | Reduction furnace, crushing, transfer, and dedicated controls | Sum by batch; calculate direct CO2 only from foreground fossil gas; divide by accepted dry intermediate | Calibration, fuel invoices, composition certificate, batch sheets, assay, and carbon-balance evidence |
-| `cp_electrolysis_records` | `electrolysis` | Anode, acid, water, electricity, powder, electrolyte waste, rinse wastewater | Campaign, laboratory, meter, and waste-transfer records | campaign_id; anode_opening_mass; anode_closing_mass; acid_makeup_mass; acid_concentration; water_makeup; electricity_kWh; dry_powder_mass; spent_electrolyte_mass; spent_electrolyte_copper; rinse_wastewater_mass; wastewater_copper | Weighing, chemical inventory, meters, laboratory analyses, and waste manifests | kg; kg/kg; kWh | Each campaign with monthly balance | At least 12 representative months or the full shorter campaign | Cells, circulation, powder removal, washing, drying, and dedicated treatment | Calculate consumed anode and pure-acid make-up; reconcile copper and liquid balances; divide by accepted dry intermediate | Scale and meter calibration, laboratory QA/QC, chemical invoices, waste manifests, and campaign log |
-| `cp_flake_milling_records` | `flake_milling` | Powder precursor, stearic acid, heptane, nitrogen, electricity, flake intermediate | Batch, solvent-inventory, gas, and meter records | batch_id; precursor_dry_mass; precursor_assay; stearic_acid_mass; fresh_heptane_mass; recovered_heptane_mass; heptane_inventory_change; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_flake_mass | Calibrated scales, tank or container inventory, gas meter, electricity meter, and release testing | kg; m3; kWh | Each batch with monthly solvent reconciliation | At least 12 representative months or the full shorter campaign | Milling, drying, fluid-energy milling, transfer, and dedicated recovery | Apply solvent balance; sum energy and gas; divide by accepted dry flake output | Calibration, purchase and recovery records, batch sheets, and release test evidence |
-| `cp_finishing_records` | `finishing` | Electricity, accepted product, copper air release, heptane air release | Lot, packing, meter, stack, and solvent-balance records | lot_id; gross_packed_mass; package_tare; sample_moisture; accepted_net_dry_mass; electricity_kWh; stack_copper_concentration; dry_gas_volume; measured_heptane_mass; upstream_intermediate_mass | Calibrated packing scale and meter; release test; stack sampling; validated solvent balance | kg; kg/kg; kWh; m3 | Each lot with monthly control-system reconciliation | At least 12 representative months or the full shorter campaign | Classification, blending, dust control, packing, and applicable process vents | Calculate net dry accepted product and direct releases; normalize all selected route records to 1 kg product | Scale and meter calibration, certificates of analysis, rejected-lot log, stack QA/QC, and reconciliation |
+| `cp_atomization_records` | `atomization` | Copper feed, atomizing medium, electricity, accepted intermediate | Batch and meter records | batch_id; cathode_mass; cathode_assay; water_makeup; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_powder_mass | Calibrated scales, water and gas meters, electricity meter, laboratory release record. Sum inputs and energy; divide by accepted dry intermediate; reconcile copper mass | kg; m3; kWh | Each batch with monthly meter reconciliation | At least 12 representative months or the full shorter campaign | All atomization equipment and dedicated controls in the declared site boundary | per 1 kg reference flow | Calibration records, invoices, batch sheets, assay certificates, and meter reconciliation |
+| `cp_reduction_records` | `oxide_reduction` | Oxide feed, reducing gases, electricity, direct CO2, accepted intermediate | Batch, gas, meter, and emission records | batch_id; oxide_mass; CuO_Cu2O_fraction; copper_assay; hydrogen_volume; natural_gas_volume; gas_reference_conditions; electricity_kWh; direct_CO2_mass; accepted_dry_powder_mass | Calibrated scales and meters; laboratory assay; stack record or fuel carbon balance. Sum by batch; calculate direct CO2 only from foreground fossil gas; divide by accepted dry intermediate | kg; m3; kWh | Each batch with monthly utility and carbon reconciliation | At least 12 representative months or the full shorter campaign | Reduction furnace, crushing, transfer, and dedicated controls | per 1 kg reference flow | Calibration, fuel invoices, composition certificate, batch sheets, assay, and carbon-balance evidence |
+| `cp_electrolysis_records` | `electrolysis` | Anode, acid, water, electricity, powder, electrolyte waste, rinse wastewater | Campaign, laboratory, meter, and waste-transfer records | campaign_id; anode_opening_mass; anode_closing_mass; acid_makeup_mass; acid_concentration; water_makeup; electricity_kWh; dry_powder_mass; spent_electrolyte_mass; spent_electrolyte_copper; rinse_wastewater_mass; wastewater_copper | Weighing, chemical inventory, meters, laboratory analyses, and waste manifests. Calculate consumed anode and pure-acid make-up; reconcile copper and liquid balances; divide by accepted dry intermediate | kg; kg/kg; kWh | Each campaign with monthly balance | At least 12 representative months or the full shorter campaign | Cells, circulation, powder removal, washing, drying, and dedicated treatment | per 1 kg reference flow | Scale and meter calibration, laboratory QA/QC, chemical invoices, waste manifests, and campaign log |
+| `cp_flake_milling_records` | `flake_milling` | Powder precursor, stearic acid, heptane, nitrogen, electricity, flake intermediate | Batch, solvent-inventory, gas, and meter records | batch_id; precursor_dry_mass; precursor_assay; stearic_acid_mass; fresh_heptane_mass; recovered_heptane_mass; heptane_inventory_change; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_flake_mass | Calibrated scales, tank or container inventory, gas meter, electricity meter, and release testing. Apply solvent balance; sum energy and gas; divide by accepted dry flake output | kg; m3; kWh | Each batch with monthly solvent reconciliation | At least 12 representative months or the full shorter campaign | Milling, drying, fluid-energy milling, transfer, and dedicated recovery | per 1 kg reference flow | Calibration, purchase and recovery records, batch sheets, and release test evidence |
+| `cp_finishing_records` | `finishing` | Electricity, accepted product, copper air release, heptane air release | Lot, packing, meter, stack, and solvent-balance records | lot_id; gross_packed_mass; package_tare; sample_moisture; accepted_net_dry_mass; electricity_kWh; stack_copper_concentration; dry_gas_volume; measured_heptane_mass; upstream_intermediate_mass | Calibrated packing scale and meter; release test; stack sampling; validated solvent balance. Calculate net dry accepted product and direct releases; normalize all selected route records to 1 kg product | kg; kg/kg; kWh; m3 | Each lot with monthly control-system reconciliation | At least 12 representative months or the full shorter campaign | Classification, blending, dust control, packing, and applicable process vents | per 1 kg reference flow | Scale and meter calibration, certificates of analysis, rejected-lot log, stack QA/QC, and reconciliation |
 
 ### Calculation Rules
 
@@ -598,6 +652,7 @@ Include only for the heptane flake-milling route when heptane crosses the outdoo
 | `calc_direct_fossil_co2` | Direct fossil CO2 | Use measured stack CO2 where representative; otherwise calculate only from foreground fossil natural-gas consumption and documented fuel carbon content and oxidation, excluding upstream emissions | natural_gas_volume; fuel composition or carbon content; oxidation evidence | kg direct fossil CO2 |  |
 | `calc_heptane_balance` | Heptane route | fresh heptane + opening inventory = recovered heptane + returned heptane + waste heptane + direct air release + closing inventory + documented residual | fresh, recovered, returned, waste, release, and inventory records | kg net consumption, kg direct release, and balance residual | `uspto-us4884754-copper-flakes` |
 | `calc_route_normalization` | All process rows | Normalize each selected route exchange by the accepted dry intermediate, link the intermediate to finishing, then normalize the combined system by net dry accepted reference product without double counting internal transfers | process totals; intermediate transfers; accepted product | exchange per 1 kg reference product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

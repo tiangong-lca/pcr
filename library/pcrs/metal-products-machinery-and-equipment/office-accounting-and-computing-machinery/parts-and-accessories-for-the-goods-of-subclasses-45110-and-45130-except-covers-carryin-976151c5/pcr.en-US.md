@@ -35,7 +35,7 @@ For calculator electronics, keyboards, gears or other dedicated parts, instantia
 | How much | 1 kg net accepted platen output; record corresponding piece count |
 | How well | Meet model-specific diameter, runout, hardness, surface and paper-feed acceptance specifications documented by test |
 | How long or cycle | One production batch at gate; no assumed host lifetime or replacement interval. Service comparisons require measured durability and installed duty |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -97,7 +97,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: Record the dry net mass of prepared bare cores issued, returned and remaining in stock; retain supplier preparation and new/reused status.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_core`
@@ -111,7 +111,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: Weigh the formulated compound as delivered and issued; retain recipe or supplier composition, curing system and returned uncured stock. Do not also count its constituent polymers as separate purchased inputs.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_compound`
@@ -125,7 +125,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: Meter coating, electric curing when used, machining, extraction and inspection electricity including attributable idle cycles; exclude electricity already included in purchased steam production.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -139,7 +139,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: inclusion_condition: purchased steam supplies the autoclave. Measure net delivered heat using steam flow and inlet/return enthalpy; retain pressure, temperature, condensate return and supplier boundary. If steam is generated on site, instantiate the boiler fuel, water, blowdown and individual emissions instead of buying steam from the same foreground system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam`
@@ -153,7 +153,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: inclusion_condition: corrugated boxes are used at the dispatch gate. Weigh empty boxes and allocate actual batch use to accepted net platen output; exclude box mass from product reference mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_box`
@@ -164,14 +164,14 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 
 ###### Typewriter platen roller (`reference_product`)
 
-This exchange is measured at the coating-and-finishing boundary using its dedicated batch protocol.
+This exchange is measured at the coating-and-finishing boundary using its dedicated batch protocol. Weigh accepted finished platens after dimensional, hardness and functional inspection; normalize the accepted net product output to 1 kg. Record piece count and measured net mass per model.
 
 - Selected flow: Typewriter platen roller
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh accepted finished platens after dimensional, hardness and functional inspection; normalize the accepted net product output to 1 kg. Record piece count and measured net mass per model.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -187,7 +187,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: Weigh captured rubber removed during finishing and dispatched to a documented treatment route. Do not count captured material as airborne elementary emissions; measure uncaptured emissions individually where present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rubber_waste`
@@ -201,7 +201,7 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 - Amount rule: inclusion_condition: whole rejected platens leave for waste treatment. Weigh these separately from rubber grinding waste; retained rework is an internal loop and is not an exported waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net platen output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject`
@@ -219,14 +219,14 @@ This exchange is measured at the coating-and-finishing boundary using its dedica
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_core | platen_production | core | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_compound | platen_production | compound | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_electricity | platen_production | electricity | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | MJ | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_steam | platen_production | steam | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | MJ | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_box | platen_production | box | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_reference_product | platen_production | reference_product | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_rubber_waste | platen_production | rubber_waste | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
-| cp_reject | platen_production | reject | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_core | platen_production | core | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_compound | platen_production | compound | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_electricity | platen_production | electricity | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | MJ | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_steam | platen_production | steam | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | MJ | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_box | platen_production | box | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_reference_product | platen_production | reference_product | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_rubber_waste | platen_production | rubber_waste | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
+| cp_reject | platen_production | reject | batch record | batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination | Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself | kg | each batch | Declared representative production period including idle and failed batches | One identified site and route | per 1 kg reference flow | Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records |
 
 ### Calculation Rules
 

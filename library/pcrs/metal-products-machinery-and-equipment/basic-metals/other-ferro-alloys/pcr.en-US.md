@@ -33,11 +33,11 @@ The foreground boundary begins with receipt of burden-bearing raw materials and 
 | How much | 1 kg net saleable product |
 | How well | Conforming to the producer-declared chemical composition, carbon content, physical form, particle-size class, and acceptance specification |
 | How long or cycle | One production campaign or reporting period represented by the dataset; no service-duration credit is assigned |
-| reference_flow_link | reference_product_other_ferroalloy |
+| reference_flow_link | `reference_product_other_ferroalloy` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable other ferro-alloy at the factory gate |
+| Reference amount | 1 |
 | Reference product flow | Other ferro-alloy, declared grade, at plant |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary begins with receipt of burden-bearing raw materials and 
 | Required qualifiers | alloy designation and composition; carbon content; reduction or remelting route; furnace or reaction-vessel type; plant geography; product form and particle-size class; moisture if material; packaging state; reporting period; electricity supply; carbon-reducer origin; off-gas fate; slag, dust, and off-spec-product fate |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net saleable other ferro-alloy at the factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +99,15 @@ Include all onsite operations needed to convert received feedstocks into the dec
 
 Record quartz only when silica is charged as a reactant for the declared grade.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Quartz, declared metallurgical grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry or as-received mass with moisture basis retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -112,13 +116,15 @@ Record quartz only when silica is charged as a reactant for the declared grade.
 
 Record the chemically declared iron-bearing oxide feed when it crosses the plant boundary.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Iron oxide concentrate, declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass and retained moisture and iron assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -127,13 +133,15 @@ Record the chemically declared iron-bearing oxide feed when it crosses the plant
 
 Record prepared steel scrap when it supplies iron to the furnace charge.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Steel scrap, declared grade and preparation state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass net of rejected receipts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -142,13 +150,15 @@ Record prepared steel scrap when it supplies iron to the furnace charge.
 
 Record coke as one distinct carbon-reducer input; do not combine it with charcoal, coal, or wood chips.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Metallurgical coke, declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass with moisture, ash, and carbon basis retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -157,13 +167,15 @@ Record coke as one distinct carbon-reducer input; do not combine it with charcoa
 
 Record limestone when charged as a flux for the declared furnace campaign.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Limestone, declared flux grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass with moisture and carbonate basis retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -172,13 +184,15 @@ Record limestone when charged as a flux for the declared furnace campaign.
 
 Record the measured net consumption of the declared furnace electrode type.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Graphite electrode, declared furnace grade
 - Flow property / unit: Mass / kg
 - Amount rule: opening stock plus receipts minus closing stock and recoverable remnants
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cb_electrodes`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -187,13 +201,15 @@ Record the measured net consumption of the declared furnace electrode type.
 
 Record electricity delivered to the submerged-arc furnace and its dedicated controls separately from other energy carriers.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Alternating current, actual site supply
 - Flow property / unit: Energy / MJ
 - Amount rule: metered electricity attributable to the furnace campaign, converted to MJ with the documented conversion rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cb_electricity`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -202,13 +218,15 @@ Record electricity delivered to the submerged-arc furnace and its dedicated cont
 
 Record only make-up water entering the plant system; report recirculation separately in operational metadata without counting it repeatedly as a boundary input.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Cooling-water make-up, declared source and treatment state
 - Flow property / unit: Mass / kg
 - Amount rule: metered make-up water assigned to the furnace campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_water`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -225,13 +243,15 @@ Record only make-up water entering the plant system; report recirculation separa
 
 Record the actual declared alloy grade transferred to conditioning, preserving its physical state.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Molten or cast other ferro-alloy intermediate, declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass reconciled to taps and retained inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cb_product`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -242,13 +262,15 @@ Record the actual declared alloy grade transferred to conditioning, preserving i
 
 Record slag as waste only when its actual site fate meets the dataset's waste-flow definition; separately disclose internal recycle or sale as a co-product.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Carbothermic ferro-alloy furnace slag, declared composition
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass leaving the process by the declared fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_residues`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -257,13 +279,15 @@ Record slag as waste only when its actual site fate meets the dataset's waste-fl
 
 Record collected particulate removed by baghouse, scrubber, or other primary control with its treatment state and destination.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: Captured carbothermic ferro-alloy furnace dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected mass adjusted for retained moisture when relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cb_residues`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -274,13 +298,15 @@ Record collected particulate removed by baghouse, scrubber, or other primary con
 
 Record uncaptured or discharged fossil carbon monoxide after any combustion, recovery, or flare operation. Biogenic carbon monoxide is a distinct exchange and shall not be merged into this row.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg; unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`)
 - Amount rule: monitored or engineering-calculated fossil carbon-monoxide stack and fugitive mass for the campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cb_air_emissions`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -289,13 +315,15 @@ Record uncaptured or discharged fossil carbon monoxide after any combustion, rec
 
 Record direct fossil carbon dioxide from metallurgical coke, fossil electrode consumption, and any other declared fossil carbon source. Biogenic carbon dioxide is a distinct exchange and shall not be merged into this row.
 
+Source basis — per kg molten or cast carbothermic route product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg; unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`)
 - Amount rule: monitored or carbon-balance-derived direct fossil carbon-dioxide mass for the campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast carbothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cb_air_emissions`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -310,13 +338,15 @@ Record direct fossil carbon dioxide from metallurgical coke, fossil electrode co
 
 Record vanadium pentoxide only for a declared ferrovanadium route that consumes it.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Vanadium pentoxide, declared purity and physical state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass and retained assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -325,13 +355,15 @@ Record vanadium pentoxide only for a declared ferrovanadium route that consumes 
 
 Record molybdenum trioxide only for a declared ferromolybdenum route that consumes it.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Molybdenum trioxide, declared purity and physical state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass and retained assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -340,13 +372,15 @@ Record molybdenum trioxide only for a declared ferromolybdenum route that consum
 
 Record tungsten trioxide only for a declared ferrotungsten route that consumes it.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Tungsten trioxide, declared purity and physical state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass and retained assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -355,13 +389,15 @@ Record tungsten trioxide only for a declared ferrotungsten route that consumes i
 
 Record niobium pentoxide only for a declared ferroniobium route that consumes it.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Niobium pentoxide, declared purity and physical state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass and retained assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -370,13 +406,15 @@ Record niobium pentoxide only for a declared ferroniobium route that consumes it
 
 Record titanium dioxide-bearing feed only for a declared ferrotitanium route that consumes it.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Titanium dioxide, declared purity and physical state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass and retained assay
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -385,13 +423,15 @@ Record titanium dioxide-bearing feed only for a declared ferrotitanium route tha
 
 Record aluminium as a distinct reducer when used in the declared metallothermic reaction.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Aluminium metal, declared purity and particle form
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -400,13 +440,15 @@ Record aluminium as a distinct reducer when used in the declared metallothermic 
 
 Record ferrosilicon as a distinct reducer when used in the declared silicothermic reaction.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Ferrosilicon, declared silicon and carbon grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -415,13 +457,15 @@ Record ferrosilicon as a distinct reducer when used in the declared silicothermi
 
 Record prepared steel scrap when it supplies iron to the metallothermic charge.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Steel scrap, declared grade and preparation state
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass net of rejected receipts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -430,13 +474,15 @@ Record prepared steel scrap when it supplies iron to the metallothermic charge.
 
 Record calcium oxide only when it is charged as a flux in the declared reaction.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Calcium oxide, declared flux grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_materials`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -445,13 +491,15 @@ Record calcium oxide only when it is charged as a flux in the declared reaction.
 
 Record electricity for charge preparation, preheating, fume extraction, and dedicated route equipment without combining it with fuel.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Alternating current, actual site supply
 - Flow property / unit: Energy / MJ
 - Amount rule: metered electricity attributable to the metallothermic campaign, converted to MJ with the documented conversion rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mt_electricity`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -468,13 +516,15 @@ Record electricity for charge preparation, preheating, fume extraction, and dedi
 
 Record the actual declared alloy grade transferred to conditioning, preserving its physical state.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Molten or cast other ferro-alloy intermediate, declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered alloy mass reconciled to reaction batches and retained inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mt_product`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -485,13 +535,15 @@ Record the actual declared alloy grade transferred to conditioning, preserving i
 
 Record the chemically declared reaction slag according to its actual recycling, sale, treatment, or disposal fate.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Metallothermic ferro-alloy reaction slag, declared composition
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass leaving the process by the declared fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_residues`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -500,13 +552,15 @@ Record the chemically declared reaction slag according to its actual recycling, 
 
 Record particulate captured from charging, reaction, tapping, and cooling with its actual treatment state and destination.
 
+Source basis — per kg molten or cast metallothermic route product.
+
 - Selected flow: Captured metallothermic ferro-alloy reaction dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected mass adjusted for retained moisture when relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg molten or cast metallothermic route product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mt_residues`
 - Sources: `us-epa-ap42-ferroalloy-1995`
@@ -528,7 +582,7 @@ Record the route-linked intermediate entering cooling or finishing; preserve all
 - Amount rule: measured transferred mass from the declared upstream route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable other ferro-alloy
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pc_internal_transfer`
@@ -543,7 +597,7 @@ Record electricity for cooling auxiliaries, crushing, screening, conveying, and 
 - Amount rule: metered electricity attributable to product conditioning, converted to MJ with the documented conversion rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net saleable other ferro-alloy
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pc_electricity`
@@ -561,12 +615,14 @@ Record electricity for cooling auxiliaries, crushing, screening, conveying, and 
 
 This is the reference product after acceptance testing and final mass determination.
 
+Output measurement — 1 kg net accepted product by definition; collect total campaign output before normalization.
+
 - Selected flow: Other ferro-alloy, declared grade, at plant
-- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg; unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: 1 kg net accepted product by definition; collect total campaign output before normalization
+- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`); unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable other ferro-alloy at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pc_product_release`
@@ -583,7 +639,7 @@ Record rejected or off-size alloy as waste only when it leaves internal recyclin
 - Amount rule: measured mass by actual internal recycle, external recycling, sale, or disposal fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net saleable other ferro-alloy
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pc_residues`
@@ -598,7 +654,7 @@ Record dust collected from product breaking, crushing, screening, transfer, and 
 - Amount rule: measured collected mass attributable to the declared product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net saleable other ferro-alloy
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pc_residues`
@@ -615,7 +671,7 @@ Record residual particulate matter no greater than 10 micrometres discharged aft
 - Amount rule: monitored or engineering-calculated discharged mass attributable to the declared campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net saleable other ferro-alloy
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pc_air_emissions`
@@ -636,22 +692,22 @@ Record residual particulate matter no greater than 10 micrometres discharged aft
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cb_materials` | carbothermic_smelting | charge materials | weighbridge, batch sheet, receipt assay | material identity; supplier; lot; wet mass; moisture; assay; charged mass; returns | reconcile receipts, stock change, and furnace batch sheets | kg | each receipt and charge | complete declared campaign or annual period | all carbothermic furnaces in scope | sum charged mass by atomic material and divide by route output | calibrated scales, supplier certificates, moisture and assay records |
-| `cp_cb_electrodes` | carbothermic_smelting | graphite electrode | inventory and maintenance log | opening stock; receipts; closing stock; recoverable remnants; electrode grade | stock-balance calculation | kg | each reporting period | same period as furnace output | all carbothermic furnaces in scope | net consumed mass divided by route output | stock count, purchase records, maintenance log |
-| `cp_cb_electricity` | carbothermic_smelting | furnace electricity | revenue or submeter record | meter id; opening and closing reading; losses; campaign assignment; supplier mix | calibrated meter reading | kWh | continuous or per batch | same period as furnace output | furnace and dedicated controls | sum attributable readings and divide by route output | meter calibration and reconciliation to site invoice |
-| `cp_cb_water` | carbothermic_smelting | cooling-water make-up | water submeter and treatment log | source; treatment state; make-up volume or mass; blowdown; recirculation | submeter reading and water balance | kg | daily or continuous | same period as furnace output | furnace cooling system | count only boundary make-up and divide by route output | meter calibration and water-balance closure |
-| `cp_cb_product` | carbothermic_smelting | molten or cast route product | tap, ladle, casting, and stock record | alloy grade; tap mass; transfer mass; assay; inventory change | reconcile taps, transfers, and inventory | kg | each tap or batch | complete declared campaign | all carbothermic route output | net transferred grade-specific mass | scale calibration, assay certificate, signed production log |
-| `cp_cb_residues` | carbothermic_smelting | slag and captured dust | container, skip, weighbridge, and destination record | residue identity; mass; moisture; composition; destination; internal recycle | direct weighing and destination reconciliation | kg | each movement | same period as furnace output | all route residue destinations | sum by atomic residue and fate | scale tickets, laboratory composition, transfer manifest |
-| `cp_cb_air_emissions` | carbothermic_smelting | carbon monoxide and carbon dioxide | CEMS, stack test, gas-use, flare, and carbon-balance record | gas flow; concentration; temperature; pressure; moisture; oxygen; operating time; carbon source; recovery and flare | validated monitoring or documented mass balance | kg | continuous or campaign-representative test | same period as furnace output | stacks and material fugitive sources in scope | calculate each pollutant separately and divide by route output | calibration gas, stack-test report, uncertainty and data-coverage statement |
-| `cp_mt_materials` | metallothermic_reduction | oxide feeds, reducers, iron units, and flux | batch sheet, receipt assay, and scale record | material identity; purity; physical state; lot; charged mass; returns | batch-scale record reconciled to receipts and stock | kg | each reaction batch | complete declared campaign | all metallothermic vessels in scope | sum each atomic material and divide by route output | calibrated scales, supplier assay, batch authorization |
-| `cp_mt_electricity` | metallothermic_reduction | auxiliary electricity | submeter or equipment-hour record | meter reading; equipment load; operating time; campaign assignment; supplier mix | direct metering, or documented load-time calculation when unmetered | kWh | each batch or reporting period | same period as reaction output | dedicated preparation, extraction, and handling equipment | sum attributable electricity and divide by route output | meter calibration or equipment specification and operating log |
-| `cp_mt_product` | metallothermic_reduction | molten or cast route product | batch yield, tap, casting, and assay record | alloy grade; recovered mass; retained metal; assay; inventory change | reconcile reaction batches and recovered alloy | kg | each batch | complete declared campaign | all metallothermic route output | net transferred grade-specific mass | calibrated scales, assay certificate, signed batch record |
-| `cp_mt_residues` | metallothermic_reduction | reaction slag and captured dust | container, weighbridge, and destination record | residue identity; mass; moisture; composition; destination; internal recycle | direct weighing and destination reconciliation | kg | each movement | same period as reaction output | all route residue destinations | sum by atomic residue and fate | scale tickets, laboratory composition, transfer manifest |
-| `cp_pc_internal_transfer` | product_conditioning | incoming alloy intermediate | transfer and inventory record | source process; grade; physical state; transfer mass; beginning and ending inventory | reconcile route outputs with conditioning receipts | kg | each transfer | complete declared campaign | all conditioning lines in scope | net grade-specific mass entering conditioning | scale calibration and cross-process reconciliation |
-| `cp_pc_electricity` | product_conditioning | conditioning electricity | submeter or equipment-hour record | meter reading; line; operating time; product grade; supplier mix | direct metering, or documented load-time calculation when unmetered | kWh | continuous or each shift | same period as saleable output | cooling, crushing, screening, conveying, and dedicated controls | sum attributable electricity and divide by accepted product | meter calibration or equipment specification and operating log |
+| `cp_cb_materials` | carbothermic_smelting | charge materials | weighbridge, batch sheet, receipt assay | material identity; supplier; lot; wet mass; moisture; assay; charged mass; returns | reconcile receipts, stock change, and furnace batch sheets. sum charged mass by atomic material and divide by route output | kg | each receipt and charge | complete declared campaign or annual period | all carbothermic furnaces in scope | per 1 kg reference flow | calibrated scales, supplier certificates, moisture and assay records |
+| `cp_cb_electrodes` | carbothermic_smelting | graphite electrode | inventory and maintenance log | opening stock; receipts; closing stock; recoverable remnants; electrode grade | stock-balance calculation. net consumed mass divided by route output | kg | each reporting period | same period as furnace output | all carbothermic furnaces in scope | per 1 kg reference flow | stock count, purchase records, maintenance log |
+| `cp_cb_electricity` | carbothermic_smelting | furnace electricity | revenue or submeter record | meter id; opening and closing reading; losses; campaign assignment; supplier mix | calibrated meter reading. sum attributable readings and divide by route output | kWh | continuous or per batch | same period as furnace output | furnace and dedicated controls | per 1 kg reference flow | meter calibration and reconciliation to site invoice |
+| `cp_cb_water` | carbothermic_smelting | cooling-water make-up | water submeter and treatment log | source; treatment state; make-up volume or mass; blowdown; recirculation | submeter reading and water balance. count only boundary make-up and divide by route output | kg | daily or continuous | same period as furnace output | furnace cooling system | per 1 kg reference flow | meter calibration and water-balance closure |
+| `cp_cb_product` | carbothermic_smelting | molten or cast route product | tap, ladle, casting, and stock record | alloy grade; tap mass; transfer mass; assay; inventory change | reconcile taps, transfers, and inventory. net transferred grade-specific mass | kg | each tap or batch | complete declared campaign | all carbothermic route output | per 1 kg reference flow | scale calibration, assay certificate, signed production log |
+| `cp_cb_residues` | carbothermic_smelting | slag and captured dust | container, skip, weighbridge, and destination record | residue identity; mass; moisture; composition; destination; internal recycle | direct weighing and destination reconciliation. sum by atomic residue and fate | kg | each movement | same period as furnace output | all route residue destinations | per 1 kg reference flow | scale tickets, laboratory composition, transfer manifest |
+| `cp_cb_air_emissions` | carbothermic_smelting | carbon monoxide and carbon dioxide | CEMS, stack test, gas-use, flare, and carbon-balance record | gas flow; concentration; temperature; pressure; moisture; oxygen; operating time; carbon source; recovery and flare | validated monitoring or documented mass balance. calculate each pollutant separately and divide by route output | kg | continuous or campaign-representative test | same period as furnace output | stacks and material fugitive sources in scope | per 1 kg reference flow | calibration gas, stack-test report, uncertainty and data-coverage statement |
+| `cp_mt_materials` | metallothermic_reduction | oxide feeds, reducers, iron units, and flux | batch sheet, receipt assay, and scale record | material identity; purity; physical state; lot; charged mass; returns | batch-scale record reconciled to receipts and stock. sum each atomic material and divide by route output | kg | each reaction batch | complete declared campaign | all metallothermic vessels in scope | per 1 kg reference flow | calibrated scales, supplier assay, batch authorization |
+| `cp_mt_electricity` | metallothermic_reduction | auxiliary electricity | submeter or equipment-hour record | meter reading; equipment load; operating time; campaign assignment; supplier mix | direct metering, or documented load-time calculation when unmetered. sum attributable electricity and divide by route output | kWh | each batch or reporting period | same period as reaction output | dedicated preparation, extraction, and handling equipment | per 1 kg reference flow | meter calibration or equipment specification and operating log |
+| `cp_mt_product` | metallothermic_reduction | molten or cast route product | batch yield, tap, casting, and assay record | alloy grade; recovered mass; retained metal; assay; inventory change | reconcile reaction batches and recovered alloy. net transferred grade-specific mass | kg | each batch | complete declared campaign | all metallothermic route output | per 1 kg reference flow | calibrated scales, assay certificate, signed batch record |
+| `cp_mt_residues` | metallothermic_reduction | reaction slag and captured dust | container, weighbridge, and destination record | residue identity; mass; moisture; composition; destination; internal recycle | direct weighing and destination reconciliation. sum by atomic residue and fate | kg | each movement | same period as reaction output | all route residue destinations | per 1 kg reference flow | scale tickets, laboratory composition, transfer manifest |
+| `cp_pc_internal_transfer` | product_conditioning | incoming alloy intermediate | transfer and inventory record | source process; grade; physical state; transfer mass; beginning and ending inventory | reconcile route outputs with conditioning receipts. net grade-specific mass entering conditioning | kg | each transfer | complete declared campaign | all conditioning lines in scope | per 1 kg reference flow | scale calibration and cross-process reconciliation |
+| `cp_pc_electricity` | product_conditioning | conditioning electricity | submeter or equipment-hour record | meter reading; line; operating time; product grade; supplier mix | direct metering, or documented load-time calculation when unmetered. sum attributable electricity and divide by accepted product | kWh | continuous or each shift | same period as saleable output | cooling, crushing, screening, conveying, and dedicated controls | per 1 kg reference flow | meter calibration or equipment specification and operating log |
 | `cp_pc_product_release` | product_conditioning | saleable product | packing, dispatch, stock, and quality-release record | grade; lot; gross mass; packaging tare; net mass; assay; particle size; moisture; release status | reconcile accepted net mass, dispatch, and stock change | kg | each released lot | complete declared campaign | all product release points | sum accepted net product by declared grade | calibrated scales, laboratory certificate, release authorization |
-| `cp_pc_residues` | product_conditioning | off-spec scrap and captured dust | rejection, container, weighbridge, and destination record | residue identity; grade; mass; moisture; destination; internal recycle | direct weighing and fate reconciliation | kg | each movement | same period as saleable output | all conditioning residue destinations | sum by atomic residue and fate | scale tickets, rejection record, transfer manifest |
-| `cp_pc_air_emissions` | product_conditioning | PM10 | stack test, dust-control, and operating record | gas flow; PM10 concentration; operating time; control status; material throughput | validated stack test or engineering calculation tied to actual control operation | kg | campaign-representative test and each control-state change | same period as saleable output | conditioning exhausts and identified fugitive sources | calculate discharged PM10 and divide by accepted product | stack-test report, control-maintenance log, uncertainty statement |
+| `cp_pc_residues` | product_conditioning | off-spec scrap and captured dust | rejection, container, weighbridge, and destination record | residue identity; grade; mass; moisture; destination; internal recycle | direct weighing and fate reconciliation. sum by atomic residue and fate | kg | each movement | same period as saleable output | all conditioning residue destinations | per 1 kg reference flow | scale tickets, rejection record, transfer manifest |
+| `cp_pc_air_emissions` | product_conditioning | PM10 | stack test, dust-control, and operating record | gas flow; PM10 concentration; operating time; control status; material throughput | validated stack test or engineering calculation tied to actual control operation. calculate discharged PM10 and divide by accepted product | kg | campaign-representative test and each control-state change | same period as saleable output | conditioning exhausts and identified fugitive sources | per 1 kg reference flow | stack-test report, control-maintenance log, uncertainty statement |
 
 ### Calculation Rules
 
@@ -661,6 +717,7 @@ Record residual particulate matter no greater than 10 micrometres discharged aft
 | `calc_stock_balance` | electrodes and stored materials | Consumption = opening stock + receipts - closing stock - externally returned or transferred material; reconcile unexplained loss. | opening stock; receipts; closing stock; returns; transfers | net consumed mass |  |
 | `calc_carbon_emissions` | direct carbon monoxide and carbon dioxide | Use validated concentration-and-flow monitoring or a documented carbon balance; subtract recovered or exported carbon-containing gas only when measured and avoid double counting subsequent combustion. | gas flow; concentration; time; moisture; oxygen; carbon input; recovered gas; flare records | separate direct CO and CO2 masses | `us-epa-ap42-ferroalloy-1995` |
 | `calc_mass_reconciliation` | each route and conditioning | Compare total measured mass inputs with product, internal transfers, residues, measured emissions, and inventory change; retain the imbalance and its investigation rather than forcing closure. | material inputs; products; residues; measured emissions; inventory changes | documented route mass-balance residual |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

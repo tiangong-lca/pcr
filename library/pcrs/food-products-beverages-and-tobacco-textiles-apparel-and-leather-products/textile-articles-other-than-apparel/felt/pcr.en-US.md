@@ -33,11 +33,11 @@ The PCR excludes nonwovens classified as CPC 27922, felt floor coverings, garmen
 | How much | 1 kg finished felt on the declared conditioned or dry-mass basis |
 | How well | Conforms to the declared basis weight, thickness under stated pressure, fibre composition, route, binder/finish add-on, and acceptance specification |
 | How long or cycle | One production lot at the factory gate; no use-life equivalence is asserted |
-| reference_flow_link | The net accepted mass of finished felt leaving final inspection and included in the declared packaging state |
+| reference_flow_link | `finished_felt` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Felt `144717eb-3301-402a-89c8-3ba5a969425a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes nonwovens classified as CPC 27922, felt floor coverings, garmen
 | Required qualifiers | textile fibre name and percentage by mass; virgin/recycled share; wet-felted/fulled or needle-felted route; basis weight in g/m2; thickness in mm and applied pressure/test method; moisture/conditioning basis; binder and finish identity/add-on; colour or dyeing state; roll/sheet dimensions; packaging inclusion; production geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net accepted mass of finished felt leaving final inspection and included in the declared packaging state
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Record wool fibre only for products whose declared composition contains wool; pr
 - Amount rule: measured net wool fibre issued to the production lot, adjusted for stock change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_receipts`
@@ -116,7 +118,7 @@ Record polyester staple fibre only when present, including polymer grade, fibre 
 - Amount rule: measured net polyester staple fibre issued to the production lot, adjusted for stock change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_receipts`
@@ -131,7 +133,7 @@ Record viscose staple fibre only when present, including fibre dimensions, suppl
 - Amount rule: measured net viscose staple fibre issued to the production lot, adjusted for stock change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_receipts`
@@ -146,7 +148,7 @@ Record metered electricity consumed by fibre opening, blending, carding, web lay
 - Amount rule: allocated submeter reading for the production lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_prep_electricity`
@@ -169,7 +171,7 @@ Record the measured intermediate transferred to the applicable felting route, wi
 - Amount rule: measured web or batt mass transferred from fibre preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_web_output`
@@ -186,7 +188,7 @@ Record collected fibre loss from opening, carding, web formation, filters, and h
 - Amount rule: measured waste dispatched from the process after subtracting documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_prep_waste`
@@ -203,7 +205,7 @@ Record only measured or permit-supported particulate release after abatement, wi
 - Amount rule: monitored or tested particulate release for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_prep_pm`
@@ -224,7 +226,7 @@ Record the specific prepared web transferred into the needle loom and link it to
 - Amount rule: measured web mass entering the needle-felting line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needling_material`
@@ -239,7 +241,7 @@ Record electricity consumed by pre-needling, needle looms, conveyors, extraction
 - Amount rule: allocated submeter reading for the needling production lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needling_electricity`
@@ -262,7 +264,7 @@ Record the intermediate leaving needling with punch density, penetration, number
 - Amount rule: measured intermediate mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needling_outputs`
@@ -279,7 +281,7 @@ Record edge trim, start-up material, broken-web reject, and off-spec needled mat
 - Amount rule: measured waste dispatched from the needle-felting process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_needling_outputs`
@@ -302,7 +304,7 @@ Record the declared wool-rich batt transferred into wet felting or fulling, incl
 - Amount rule: measured batt mass entering wet felting or fulling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_materials`
@@ -317,7 +319,7 @@ Record supplied water entering wetting, fulling, washing, and rinsing within thi
 - Amount rule: process submeter reading or tank-volume record for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_water`
@@ -332,7 +334,7 @@ Record sodium carbonate only when the approved product recipe uses it; retain ch
 - Amount rule: measured net chemical issued to the wet-felting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_materials`
@@ -347,7 +349,7 @@ Record purchased steam only when it crosses the site boundary for bath heating; 
 - Amount rule: metered steam supplied to wet felting and fulling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_steam`
@@ -370,7 +372,7 @@ Record the felt leaving wet felting/fulling with shrinkage, moisture, washing st
 - Amount rule: measured intermediate mass transferred to drying and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_outputs_waste`
@@ -387,7 +389,7 @@ Record the wastewater transferred to on-site or off-site treatment from wetting,
 - Amount rule: measured discharge volume associated with the wet-felting production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_outputs_waste`
@@ -402,7 +404,7 @@ Record captured fibre solids and treatment sludge separately from liquid wastewa
 - Amount rule: measured wet and dry solids mass dispatched, with the reported mass basis stated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_outputs_waste`
@@ -425,7 +427,7 @@ Record this input only for the needle-felted route and link it to the correspond
 - Amount rule: measured intermediate mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -440,7 +442,7 @@ Record this input only for the wet-felted route and link it to the corresponding
 - Amount rule: measured intermediate mass entering drying and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -455,7 +457,7 @@ Record metered electricity for dryers, calendars, presses, cutters, extraction, 
 - Amount rule: allocated submeter reading for the finishing production lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -470,7 +472,7 @@ Record natural gas only where it is combusted within the foreground boundary for
 - Amount rule: metered gas consumption using the recorded lower or higher heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -485,7 +487,7 @@ Record acrylic latex binder only when present, using supplied wet mass and separ
 - Amount rule: measured net wet binder issued to the lot, with solids content retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -500,7 +502,7 @@ Record corrugated boxes only when included in the declared factory-gate packagin
 - Amount rule: measured packaging mass issued to accepted finished felt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -515,7 +517,7 @@ Record LDPE film only when included in the declared factory-gate packaging state
 - Amount rule: measured film mass issued to accepted finished felt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -533,12 +535,14 @@ Record LDPE film only when included in the declared factory-gate packaging state
 
 Record only saleable felt passing final inspection; rejected material belongs in the separate waste or rework record.
 
+Output measurement — measured net accepted mass on the declared conditioning basis.
+
 - Selected flow: Felt `144717eb-3301-402a-89c8-3ba5a969425a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net accepted mass on the declared conditioning basis
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_felt`
@@ -555,7 +559,7 @@ Record cutting offcuts and off-spec finished felt dispatched from the process af
 - Amount rule: measured waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -570,7 +574,7 @@ Record finishing and equipment-cleaning wastewater only when wet finishing or bi
 - Amount rule: measured wastewater transferred to treatment for the finishing production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -587,7 +591,7 @@ Record stack-measured fossil carbon dioxide when natural gas is combusted within
 - Amount rule: measured stack emission for the production period; do not substitute an unsourced generic factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combustion_emissions`
@@ -602,7 +606,7 @@ Record monitored nitrogen oxides with the reported species convention and air co
 - Amount rule: monitored stack emission for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished felt
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_combustion_emissions`
@@ -619,28 +623,30 @@ Record monitored nitrogen oxides with the reported species convention and air co
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_receipts` | `p_fibre_web` | `raw_wool_fibre`; `polyester_staple_fibre`; `viscose_staple_fibre` | weighbridge, scale, issue and stock records | material identity; supplier lot; gross/tare/net mass; moisture basis; opening stock; closing stock; returns; recycled share | calibrated weighing and inventory reconciliation | kg | each receipt and issue | representative production period, minimum one complete lot | all fibre stores feeding the declared product | net issued mass = issues + opening stock - closing stock - documented returns | calibration certificate; supplier specification; composition analysis; stock reconciliation |
-| `cp_fibre_prep_electricity` | `p_fibre_web` | `electricity_fibre_prep` | submeter record | meter id; start/end reading; multiplier; downtime; products and mass processed | dedicated meter or documented shared-meter allocation | kWh | shift or batch | same period as product mass | fibre preparation line and associated extraction | sum corrected readings and allocate only documented shared loads | meter calibration; reading export; allocation log |
-| `cp_fibre_web_output` | `p_fibre_web` | `prepared_fibre_web` | intermediate transfer record | lot id; blend; web orientation; basis weight; width; conditioned mass | calibrated in-line or batch weighing | kg | each transfer | complete lot | fibre preparation output | sum accepted transfers to each felting route | scale check; lot genealogy; operator sign-off |
-| `cp_fibre_prep_waste` | `p_fibre_web` | `fibre_preparation_waste` | waste container record | waste type; fibre composition; gross/tare/net mass; internal return; destination | container weighing and dispatch reconciliation | kg | each container | same period as product mass | opening, carding, laying, filters and housekeeping | dispatched mass minus documented internal return | scale calibration; waste manifest; reuse log |
-| `cp_fibre_prep_pm` | `p_fibre_web` | `particulate_matter_fibre_prep` | stack or workplace-exhaust monitoring | sampling location; particle fraction; concentration; gas volume; operating hours; abatement status | applicable validated monitoring method | kg | permit or campaign frequency | representative operation | all relevant exhaust points | concentration times corrected gas volume, summed by compartment | laboratory report; method; detection limit; operating log |
-| `cp_needling_material` | `p_needle_felting` | `prepared_web_input` | transfer and scale record | lot id; web mass; blend; width; basis weight | calibrated weighing | kg | each lot | complete needle-felting lot | needle line input | sum transferred web mass | scale check; lot genealogy |
-| `cp_needling_electricity` | `p_needle_felting` | `electricity_needling` | submeter record | meter readings; multiplier; operating time; product mass | dedicated meter or documented shared-meter allocation | kWh | shift or batch | same period as product mass | needle looms and associated equipment | sum corrected readings | calibration; reading export; allocation log |
-| `cp_needling_outputs` | `p_needle_felting` | `needle_felt_intermediate`; `needle_trim_waste` | production and waste records | good intermediate mass; punch density; penetration; passes; trim/reject mass; internal rework; destination | calibrated weighing and lot reconciliation | kg | each lot | complete needle-felting lot | needle line | report good output, gross rejects and internal return separately | scale check; machine recipe; waste manifest; lot reconciliation |
-| `cp_wet_materials` | `p_wet_felting` | `wool_batt_input`; `sodium_carbonate_wet_felting` | scale, recipe and issue record | lot id; batt mass; chemical identity; grade; concentration; issued/returned mass | calibrated weighing and approved recipe reconciliation | kg | each batch | complete wet-felting batch | wet-felting/fulling equipment | net issued mass by atomic material | scale calibration; SDS/specification; signed recipe and batch sheet |
-| `cp_wet_water` | `p_wet_felting` | `process_water_wet_felting` | water submeter or tank record | source; start/end reading; tank volume; batch id; rinse count | calibrated submeter or verified tank-volume calculation | m3 | batch or shift | same period as product mass | wetting, fulling, washing and rinsing | gross intake without netting wastewater | calibration; meter export; batch sheet |
-| `cp_wet_steam` | `p_wet_felting` | `steam_wet_felting` | steam meter record | mass/energy reading; pressure; condensate return; supplier boundary | calibrated steam meter | MJ | batch or shift | same period as product mass | wet-felting heat users | sum supplied steam on declared energy basis | calibration; pressure record; supplier invoice |
-| `cp_wet_outputs_waste` | `p_wet_felting` | `wet_felt_intermediate`; `wet_felting_wastewater`; `wool_fibre_sludge` | output scale, effluent meter and waste records | intermediate mass/moisture; effluent volume; sludge wet/dry mass; destination | calibrated weighing, flow metering and dispatch reconciliation | kg or m3 | each batch or discharge | complete wet-felting batch and matching treatment period | wet process and hand-off to treatment | report each atomic output separately; state wet/dry basis | calibration; laboratory solids result; waste manifest; lot reconciliation |
-| `cp_finishing_materials` | `p_finishing_packing` | `needle_felt_input_finishing`; `wet_felt_input_finishing`; `acrylic_latex_binder` | transfer, scale, recipe and issue records | intermediate id/mass; binder identity; wet mass; solids fraction; returns | calibrated weighing and recipe reconciliation | kg | each lot | complete finishing lot | finishing line | net issued mass by atomic material | scale calibration; supplier specification; signed recipe; lot genealogy |
-| `cp_finishing_energy` | `p_finishing_packing` | `electricity_finishing`; `natural_gas_drying` | electricity and gas meter records | readings; multipliers; heating-value basis; operating time; product mass | calibrated meters and documented shared-meter allocation | kWh or MJ | shift or batch | same period as product mass | dryers, calendars, cutters and packing equipment | sum corrected readings by energy carrier | calibration; meter export; invoice; allocation log |
-| `cp_packaging` | `p_finishing_packing` | `corrugated_paperboard_box`; `ldpe_packaging_film` | packaging issue record | material identity; supplier lot; unit mass; units issued; returns; included product mass | count times verified unit mass or direct weighing | kg | each packing lot | complete product lot | packing area | net issued mass by packaging component | unit-mass check; supplier specification; issue/return record |
+| `cp_fibre_receipts` | `p_fibre_web` | `raw_wool_fibre`; `polyester_staple_fibre`; `viscose_staple_fibre` | weighbridge, scale, issue and stock records | material identity; supplier lot; gross/tare/net mass; moisture basis; opening stock; closing stock; returns; recycled share | calibrated weighing and inventory reconciliation. net issued mass = issues + opening stock - closing stock - documented returns | kg | each receipt and issue | representative production period, minimum one complete lot | all fibre stores feeding the declared product | per 1 kg reference flow | calibration certificate; supplier specification; composition analysis; stock reconciliation |
+| `cp_fibre_prep_electricity` | `p_fibre_web` | `electricity_fibre_prep` | submeter record | meter id; start/end reading; multiplier; downtime; products and mass processed | dedicated meter or documented shared-meter allocation. sum corrected readings and allocate only documented shared loads | kWh | shift or batch | same period as product mass | fibre preparation line and associated extraction | per 1 kg reference flow | meter calibration; reading export; allocation log |
+| `cp_fibre_web_output` | `p_fibre_web` | `prepared_fibre_web` | intermediate transfer record | lot id; blend; web orientation; basis weight; width; conditioned mass | calibrated in-line or batch weighing. sum accepted transfers to each felting route | kg | each transfer | complete lot | fibre preparation output | per 1 kg reference flow | scale check; lot genealogy; operator sign-off |
+| `cp_fibre_prep_waste` | `p_fibre_web` | `fibre_preparation_waste` | waste container record | waste type; fibre composition; gross/tare/net mass; internal return; destination | container weighing and dispatch reconciliation. dispatched mass minus documented internal return | kg | each container | same period as product mass | opening, carding, laying, filters and housekeeping | per 1 kg reference flow | scale calibration; waste manifest; reuse log |
+| `cp_fibre_prep_pm` | `p_fibre_web` | `particulate_matter_fibre_prep` | stack or workplace-exhaust monitoring | sampling location; particle fraction; concentration; gas volume; operating hours; abatement status | applicable validated monitoring method. concentration times corrected gas volume, summed by compartment | kg | permit or campaign frequency | representative operation | all relevant exhaust points | per 1 kg reference flow | laboratory report; method; detection limit; operating log |
+| `cp_needling_material` | `p_needle_felting` | `prepared_web_input` | transfer and scale record | lot id; web mass; blend; width; basis weight | calibrated weighing. sum transferred web mass | kg | each lot | complete needle-felting lot | needle line input | per 1 kg reference flow | scale check; lot genealogy |
+| `cp_needling_electricity` | `p_needle_felting` | `electricity_needling` | submeter record | meter readings; multiplier; operating time; product mass | dedicated meter or documented shared-meter allocation. sum corrected readings | kWh | shift or batch | same period as product mass | needle looms and associated equipment | per 1 kg reference flow | calibration; reading export; allocation log |
+| `cp_needling_outputs` | `p_needle_felting` | `needle_felt_intermediate`; `needle_trim_waste` | production and waste records | good intermediate mass; punch density; penetration; passes; trim/reject mass; internal rework; destination | calibrated weighing and lot reconciliation. report good output, gross rejects and internal return separately | kg | each lot | complete needle-felting lot | needle line | per 1 kg reference flow | scale check; machine recipe; waste manifest; lot reconciliation |
+| `cp_wet_materials` | `p_wet_felting` | `wool_batt_input`; `sodium_carbonate_wet_felting` | scale, recipe and issue record | lot id; batt mass; chemical identity; grade; concentration; issued/returned mass | calibrated weighing and approved recipe reconciliation. net issued mass by atomic material | kg | each batch | complete wet-felting batch | wet-felting/fulling equipment | per 1 kg reference flow | scale calibration; SDS/specification; signed recipe and batch sheet |
+| `cp_wet_water` | `p_wet_felting` | `process_water_wet_felting` | water submeter or tank record | source; start/end reading; tank volume; batch id; rinse count | calibrated submeter or verified tank-volume calculation. gross intake without netting wastewater | m3 | batch or shift | same period as product mass | wetting, fulling, washing and rinsing | per 1 kg reference flow | calibration; meter export; batch sheet |
+| `cp_wet_steam` | `p_wet_felting` | `steam_wet_felting` | steam meter record | mass/energy reading; pressure; condensate return; supplier boundary | calibrated steam meter. sum supplied steam on declared energy basis | MJ | batch or shift | same period as product mass | wet-felting heat users | per 1 kg reference flow | calibration; pressure record; supplier invoice |
+| `cp_wet_outputs_waste` | `p_wet_felting` | `wet_felt_intermediate`; `wet_felting_wastewater`; `wool_fibre_sludge` | output scale, effluent meter and waste records | intermediate mass/moisture; effluent volume; sludge wet/dry mass; destination | calibrated weighing, flow metering and dispatch reconciliation. report each atomic output separately; state wet/dry basis | kg or m3 | each batch or discharge | complete wet-felting batch and matching treatment period | wet process and hand-off to treatment | per 1 kg reference flow | calibration; laboratory solids result; waste manifest; lot reconciliation |
+| `cp_finishing_materials` | `p_finishing_packing` | `needle_felt_input_finishing`; `wet_felt_input_finishing`; `acrylic_latex_binder` | transfer, scale, recipe and issue records | intermediate id/mass; binder identity; wet mass; solids fraction; returns | calibrated weighing and recipe reconciliation. net issued mass by atomic material | kg | each lot | complete finishing lot | finishing line | per 1 kg reference flow | scale calibration; supplier specification; signed recipe; lot genealogy |
+| `cp_finishing_energy` | `p_finishing_packing` | `electricity_finishing`; `natural_gas_drying` | electricity and gas meter records | readings; multipliers; heating-value basis; operating time; product mass | calibrated meters and documented shared-meter allocation. sum corrected readings by energy carrier | kWh or MJ | shift or batch | same period as product mass | dryers, calendars, cutters and packing equipment | per 1 kg reference flow | calibration; meter export; invoice; allocation log |
+| `cp_packaging` | `p_finishing_packing` | `corrugated_paperboard_box`; `ldpe_packaging_film` | packaging issue record | material identity; supplier lot; unit mass; units issued; returns; included product mass | count times verified unit mass or direct weighing. net issued mass by packaging component | kg | each packing lot | complete product lot | packing area | per 1 kg reference flow | unit-mass check; supplier specification; issue/return record |
 | `cp_finished_felt` | `p_finishing_packing` | `finished_felt` | final scale and inspection record | lot id; gross/tare/net mass; conditioning basis; basis weight; thickness/pressure; composition; route; finish; accepted/rejected status | calibrated weighing and specification testing | kg | each accepted lot | complete production lot | final inspection and dispatch boundary | sum accepted net mass only | calibration; ISO/equivalent test reports; certificate of analysis; inspection release |
-| `cp_finishing_wastes` | `p_finishing_packing` | `felt_offcuts`; `finishing_wastewater` | waste scale, effluent meter and dispatch record | waste identity; mass/volume; internal rework; treatment destination; discharge period | calibrated weighing or flow metering | kg or m3 | each container or discharge | same period as product mass | cutting, finishing and cleanup | report dispatched waste after subtracting documented internal return | calibration; waste manifest; effluent record; rework log |
-| `cp_combustion_emissions` | `p_finishing_packing` | `carbon_dioxide_fossil_drying`; `nitrogen_oxides_drying` | stack monitoring record | pollutant species; concentration; gas volume; oxygen correction; operating hours; fuel use | applicable validated stack test or continuous monitoring | kg | permit or campaign frequency | representative combustion operation | on-site natural-gas exhaust points | calculate from measured concentration and corrected gas volume only | test report; method; calibration gas; detection limit; operating log |
+| `cp_finishing_wastes` | `p_finishing_packing` | `felt_offcuts`; `finishing_wastewater` | waste scale, effluent meter and dispatch record | waste identity; mass/volume; internal rework; treatment destination; discharge period | calibrated weighing or flow metering. report dispatched waste after subtracting documented internal return | kg or m3 | each container or discharge | same period as product mass | cutting, finishing and cleanup | per 1 kg reference flow | calibration; waste manifest; effluent record; rework log |
+| `cp_combustion_emissions` | `p_finishing_packing` | `carbon_dioxide_fossil_drying`; `nitrogen_oxides_drying` | stack monitoring record | pollutant species; concentration; gas volume; oxygen correction; operating hours; fuel use | applicable validated stack test or continuous monitoring. calculate from measured concentration and corrected gas volume only | kg | permit or campaign frequency | representative combustion operation | on-site natural-gas exhaust points | per 1 kg reference flow | test report; method; calibration gas; detection limit; operating log |
 
 ### Calculation Rules
 

@@ -37,7 +37,7 @@ The foreground boundary begins with received semi-finished steel for rolling or 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net finished product |
+| Reference amount | 1000 |
 | Reference product flow | Railway or tramway track construction material of iron or steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary begins with received semi-finished steel for rolling or 
 | Required qualifiers | product family and component designation; iron or steel grade and applicable specification; section profile or component geometry and dimensions; manufacturing route; heat-treatment and surface-condition state; net mass accounting rule; plant geography; reporting period; electricity supplier, grid geography, voltage, technology and delivery boundary; natural-gas supply geography and reference-volume conditions; confirmation that transport packaging is excluded |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1,000 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -97,12 +99,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Received steel bloom crosses the boundary for reheating and rolling; record weighed dry mass by grade and heat.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Steel bloom
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed bloom charged to batches allocated to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -112,12 +116,14 @@ Received steel bloom crosses the boundary for reheating and rolling; record weig
 
 Record natural gas only when consumed by the declared rolling route and retain supply geography and reference-volume conditions.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural gas assigned to reheating and supporting rolling-line burners
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy`
@@ -127,12 +133,14 @@ Record natural gas only when consumed by the declared rolling route and retain s
 
 Record delivered alternating-current electricity for rollers, pumps, drives and line auxiliaries with mandatory supply qualifiers.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity assigned to reheating, descaling, rolling, cooling and line auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy`
@@ -142,12 +150,14 @@ Record delivered alternating-current electricity for rollers, pumps, drives and 
 
 Record process water entering the descaling and cooling circuit, net of documented recirculation. Retain water source, quality, supply geography, delivery boundary, metering basis and any density conversion.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water entering the declared rolling-line water circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_water`
@@ -165,12 +175,14 @@ Record process water entering the descaling and cooling circuit, net of document
 
 Record the accepted hot-rolled rail, sleeper section, or declared track-specific rolled shape before final conditioning.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Hot-rolled railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted hot-rolled intermediate transferred to final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -182,12 +194,14 @@ Record the accepted hot-rolled rail, sleeper section, or declared track-specific
 
 Record iron-oxide mill scale removed during surface rectification and descaling as one transferred waste flow.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed separated mill scale transferred for recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -197,12 +211,14 @@ Record iron-oxide mill scale removed during surface rectification and descaling 
 
 Record steel crop ends and trimming scrap leaving the process boundary; internal return remains in the mass balance and is not exported output.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Steel scrap `df700a38-f0e7-486c-abd0-18acaa356280`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed steel scrap transferred outside the rolling process after deducting documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_material_balance`
@@ -214,12 +230,14 @@ Record steel crop ends and trimming scrap leaving the process boundary; internal
 
 Record fossil carbon dioxide emitted directly from natural-gas combustion in rolling-route furnaces.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack mass or calculated mass from metered fuel and documented carbon balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rolling_emissions`
@@ -229,12 +247,14 @@ Record fossil carbon dioxide emitted directly from natural-gas combustion in rol
 
 Record aggregate nitrogen oxides emitted directly through non-urban or high-stack discharge from rolling-route combustion. Use another elementary-flow compartment when the monitored release point does not meet that compartment definition.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Nitrogen oxides `191b44d4-90c9-465a-8802-93a651b4fd52`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack mass or documented calculation from monitored combustion data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rolling_emissions`
@@ -250,12 +270,14 @@ Record aggregate nitrogen oxides emitted directly through non-urban or high-stac
 
 Record the received steel billet by grade and heat for track-component forging.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Billet `7de70586-42d8-40bb-a687-e0e0c05722e4`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed billet charged to declared forging batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_material_balance`
@@ -265,12 +287,14 @@ Record the received steel billet by grade and heat for track-component forging.
 
 Record natural gas consumed for billet heating and route-specific heat treatment.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural gas assigned to declared forging batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_energy`
@@ -280,12 +304,14 @@ Record natural gas consumed for billet heating and route-specific heat treatment
 
 Record delivered alternating-current electricity for forging equipment, drives and auxiliaries.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity assigned to heating, forging, cooling and auxiliaries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_energy`
@@ -303,12 +329,14 @@ Record delivered alternating-current electricity for forging equipment, drives a
 
 Record accepted forged track components before final conditioning.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Forged railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted forged intermediate transferred to final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_material_balance`
@@ -320,12 +348,14 @@ Record accepted forged track components before final conditioning.
 
 Record separated ferrous flash, crop pieces, and rejected pieces leaving the forging process.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Steel scrap `8658611f-0588-4eb7-9490-46bcd02b3c2f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed forging scrap transferred outside the process after deducting documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_material_balance`
@@ -337,12 +367,14 @@ Record separated ferrous flash, crop pieces, and rejected pieces leaving the for
 
 Record fossil carbon dioxide emitted directly from natural-gas combustion in the smithery route.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack mass or calculated mass from metered fuel and documented carbon balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_forging_emissions`
@@ -358,12 +390,14 @@ Record fossil carbon dioxide emitted directly from natural-gas combustion in the
 
 Record purchased prepared steel scrap entering the foundry as a product input, separately from internally returned metal.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Scrap Steel `6cb5e364-ba39-4009-8b40-a76fdc88bc42`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed purchased steel-scrap charge by grade and heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_charge_balance`
@@ -373,12 +407,14 @@ Record purchased prepared steel scrap entering the foundry as a product input, s
 
 Record pig iron only when it is an actual declared charge constituent.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Pig iron `a636ed9e-f90a-48cb-a180-c75b1fc92cf1`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed pig iron charged by heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_charge_balance`
@@ -388,12 +424,14 @@ Record pig iron only when it is an actual declared charge constituent.
 
 Record delivered alternating-current electricity for melting, mould preparation, handling and auxiliaries.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity assigned to declared foundry heats and associated operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_energy`
@@ -403,12 +441,14 @@ Record delivered alternating-current electricity for melting, mould preparation,
 
 Record fresh prepared moulding sand crossing the foundry boundary, with binder system declared.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Prepared foundry moulding sand
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed fresh moulding sand added to declared casting batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_sand_balance`
@@ -426,12 +466,14 @@ Record fresh prepared moulding sand crossing the foundry boundary, with binder s
 
 Record accepted cast track components after shakeout and before final conditioning.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Cast railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted cast intermediate transferred to final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_charge_balance`
@@ -443,12 +485,14 @@ Record accepted cast track components after shakeout and before final conditioni
 
 Record separated slag leaving melting and metal treatment as one waste flow.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Ferrous-foundry melting slag
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed slag transferred for recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_charge_balance`
@@ -458,12 +502,14 @@ Record separated slag leaving melting and metal treatment as one waste flow.
 
 Record spent foundry sand leaving shakeout or sand reclamation as a separate waste flow.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Spent foundry moulding sand
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent sand transferred outside the foundry after deducting documented internal reclamation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_sand_balance`
@@ -481,12 +527,14 @@ Record spent foundry sand leaving shakeout or sand reclamation as a separate was
 
 Use this internal link only for the declared hot-rolling route.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Hot-rolled railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed hot-rolled intermediate entering final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -496,12 +544,14 @@ Use this internal link only for the declared hot-rolling route.
 
 Use this internal link only for the declared smithery route.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Forged railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed forged intermediate entering final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -511,12 +561,14 @@ Use this internal link only for the declared smithery route.
 
 Use this internal link only for the declared foundry route.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Cast railway track-material intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed cast intermediate entering final conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -526,12 +578,14 @@ Use this internal link only for the declared foundry route.
 
 Record delivered alternating-current electricity for heat treatment, straightening, sawing, drilling, machining, grinding, inspection and handling actually performed.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity assigned to final conditioning and quality acceptance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -549,12 +603,14 @@ Record delivered alternating-current electricity for heat treatment, straighteni
 
 This is the reference product after route-specific conditioning and acceptance inspection.
 
+Output measurement — Fixed reference output of net accepted product. Source basis — 1,000 kg net accepted finished product.
+
 - Selected flow: Railway or tramway track construction material of iron or steel
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of net accepted product
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unstats-cpc-v3-41253`; `unstats-hs-7302-scope`; `onesteel-hot-rolled-structural-rail-epd-2026`
@@ -565,12 +621,14 @@ This is the reference product after route-specific conditioning and acceptance i
 
 Record steel offcuts, machining swarf, and rejected pieces leaving final conditioning as one ferrous scrap flow only when they share the same transfer identity and destination.
 
+Source basis — per 1,000 kg net accepted finished product.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed steel scrap transferred outside final conditioning after deducting documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net accepted finished product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_balance`
@@ -589,22 +647,24 @@ Record steel offcuts, machining swarf, and rejected pieces leaving final conditi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rolling_material_balance` | `hot_rolling` | bloom, intermediate, mill scale and rolling scrap | weighbridge, scale and production records | heat_id; grade; input_mass_kg; accepted_mass_kg; internal_return_kg; scale_kg; exported_scrap_kg; stock_change_kg | Reconcile heat and campaign records | kg | each heat or batch | representative 12 consecutive months | all included rolling lines | Sum route records and normalize with `calc_reference_normalization` | calibrated scales; heat traceability; signed reconciliation |
-| `cp_rolling_energy` | `hot_rolling` | natural gas and electricity | utility meters and allocation logs | meter_id; timestamp; gas_m3; gas_reference_conditions; electricity_kWh; line_status; product_mass_kg | Read dedicated meters or documented causal submeter allocation | m3; kWh | hourly or shift | same period as production | included furnaces and rolling line | Sum productive consumption; document start-up and downtime treatment | meter calibration; invoice reconciliation; allocation log |
-| `cp_rolling_water` | `hot_rolling` | descaling-water supply | water meters and circuit logs | make_up_water_kg; recirculated_water_kg; blowdown_kg; reporting_period | Measure make-up separately from recirculation | kg | shift or daily | same period as production | declared descaling and cooling circuit | Report net external water entering the boundary | meter checks; circuit balance |
-| `cp_rolling_emissions` | `hot_rolling` | fossil CO2 and nitrogen oxides | stack monitoring and fuel records | stack_id; pollutant; concentration; flow; operating_time; gas_m3; carbon_factor; oxidation_factor | Integrate validated monitoring or calculate from collected fuel fields | kg | monitoring interval or batch | same period as production | all included combustion sources | Calculate with `calc_direct_emissions` and normalize | monitor QA/QC; fuel certificate; calculation audit |
-| `cp_forging_material_balance` | `smithery_forming` | billet, forged intermediate and forging scrap | batch weights and production records | batch_id; grade; billet_kg; accepted_intermediate_kg; internal_return_kg; exported_scrap_kg; stock_change_kg | Reconcile each forging batch | kg | each batch | representative 12 consecutive months | all included smithery equipment | Sum declared-product batches and normalize | calibrated scales; batch traceability |
-| `cp_forging_energy` | `smithery_forming` | natural gas and electricity | utility meters and batch logs | meter_id; timestamp; gas_m3; reference_conditions; electricity_kWh; batch_id | Meter or causally allocate energy to forging batches | m3; kWh | shift or batch | same period as production | included furnaces, presses and auxiliaries | Sum productive consumption and normalize | calibration; invoice reconciliation |
-| `cp_forging_emissions` | `smithery_forming` | fossil CO2 | stack and fuel records | stack_id; concentration; flow; operating_time; gas_m3; carbon_factor; oxidation_factor | Measure or calculate from collected fuel fields | kg | monitoring interval or batch | same period as production | included combustion sources | Calculate with `calc_direct_emissions` and normalize | monitoring QA/QC; fuel certificate |
-| `cp_foundry_charge_balance` | `foundry_casting` | purchased charge, cast intermediate and slag | heat sheets and scale records | heat_id; scrap_charge_kg; pig_iron_kg; internal_return_kg; accepted_casting_kg; slag_kg; stock_change_kg | Reconcile each foundry heat | kg | each heat | representative 12 consecutive months | all included melting units | Sum declared-product heats and normalize | certified scales; heat chemistry; reconciliation |
-| `cp_foundry_energy` | `foundry_casting` | electricity | electricity meters and heat logs | meter_id; timestamp; electricity_kWh; heat_id; accepted_casting_kg | Meter or causally allocate electricity by heat | kWh | each heat or shift | same period as production | included melting, moulding and handling equipment | Sum productive consumption and convert with `calc_electricity_conversion` | calibration; invoice reconciliation |
-| `cp_foundry_sand_balance` | `foundry_casting` | fresh and spent moulding sand | batch and reclamation records | batch_id; fresh_sand_kg; reclaimed_sand_kg; spent_sand_exported_kg; binder_system | Reconcile fresh addition, internal reclamation and transfer | kg | batch or shift | same period as production | included moulding and reclamation system | Report fresh external input and spent external output separately | scale checks; transfer receipts |
-| `cp_finishing_material_balance` | `final_conditioning` | route intermediate, finished product and finishing scrap | production and inspection records | batch_id; route; input_kg; accepted_product_kg; internal_return_kg; exported_scrap_kg; stock_change_kg; rejection_reason | Reconcile input through acceptance inspection | kg | each batch | representative 12 consecutive months | all included final operations | Sum accepted declared-product batches and normalize | traceability; calibrated scales; inspection release |
-| `cp_finishing_energy` | `final_conditioning` | electricity | meters and operation logs | meter_id; timestamp; electricity_kWh; operation; batch_id; accepted_product_kg | Meter or causally allocate to performed final operations | kWh | shift or batch | same period as production | included heat treatment, machining and inspection | Sum productive consumption and convert | calibration; invoice reconciliation; operation log |
+| `cp_rolling_material_balance` | `hot_rolling` | bloom, intermediate, mill scale and rolling scrap | weighbridge, scale and production records | heat_id; grade; input_mass_kg; accepted_mass_kg; internal_return_kg; scale_kg; exported_scrap_kg; stock_change_kg | Reconcile heat and campaign records. Sum route records and normalize with `calc_reference_normalization` | kg | each heat or batch | representative 12 consecutive months | all included rolling lines | per 1000 kg reference flow | calibrated scales; heat traceability; signed reconciliation |
+| `cp_rolling_energy` | `hot_rolling` | natural gas and electricity | utility meters and allocation logs | meter_id; timestamp; gas_m3; gas_reference_conditions; electricity_kWh; line_status; product_mass_kg | Read dedicated meters or documented causal submeter allocation. Sum productive consumption; document start-up and downtime treatment | m3; kWh | hourly or shift | same period as production | included furnaces and rolling line | per 1000 kg reference flow | meter calibration; invoice reconciliation; allocation log |
+| `cp_rolling_water` | `hot_rolling` | descaling-water supply | water meters and circuit logs | make_up_water_kg; recirculated_water_kg; blowdown_kg; reporting_period | Measure make-up separately from recirculation. Report net external water entering the boundary | kg | shift or daily | same period as production | declared descaling and cooling circuit | per 1000 kg reference flow | meter checks; circuit balance |
+| `cp_rolling_emissions` | `hot_rolling` | fossil CO2 and nitrogen oxides | stack monitoring and fuel records | stack_id; pollutant; concentration; flow; operating_time; gas_m3; carbon_factor; oxidation_factor | Integrate validated monitoring or calculate from collected fuel fields. Calculate with `calc_direct_emissions` and normalize | kg | monitoring interval or batch | same period as production | all included combustion sources | per 1000 kg reference flow | monitor QA/QC; fuel certificate; calculation audit |
+| `cp_forging_material_balance` | `smithery_forming` | billet, forged intermediate and forging scrap | batch weights and production records | batch_id; grade; billet_kg; accepted_intermediate_kg; internal_return_kg; exported_scrap_kg; stock_change_kg | Reconcile each forging batch. Sum declared-product batches and normalize | kg | each batch | representative 12 consecutive months | all included smithery equipment | per 1000 kg reference flow | calibrated scales; batch traceability |
+| `cp_forging_energy` | `smithery_forming` | natural gas and electricity | utility meters and batch logs | meter_id; timestamp; gas_m3; reference_conditions; electricity_kWh; batch_id | Meter or causally allocate energy to forging batches. Sum productive consumption and normalize | m3; kWh | shift or batch | same period as production | included furnaces, presses and auxiliaries | per 1000 kg reference flow | calibration; invoice reconciliation |
+| `cp_forging_emissions` | `smithery_forming` | fossil CO2 | stack and fuel records | stack_id; concentration; flow; operating_time; gas_m3; carbon_factor; oxidation_factor | Measure or calculate from collected fuel fields. Calculate with `calc_direct_emissions` and normalize | kg | monitoring interval or batch | same period as production | included combustion sources | per 1000 kg reference flow | monitoring QA/QC; fuel certificate |
+| `cp_foundry_charge_balance` | `foundry_casting` | purchased charge, cast intermediate and slag | heat sheets and scale records | heat_id; scrap_charge_kg; pig_iron_kg; internal_return_kg; accepted_casting_kg; slag_kg; stock_change_kg | Reconcile each foundry heat. Sum declared-product heats and normalize | kg | each heat | representative 12 consecutive months | all included melting units | per 1000 kg reference flow | certified scales; heat chemistry; reconciliation |
+| `cp_foundry_energy` | `foundry_casting` | electricity | electricity meters and heat logs | meter_id; timestamp; electricity_kWh; heat_id; accepted_casting_kg | Meter or causally allocate electricity by heat. Sum productive consumption and convert with `calc_electricity_conversion` | kWh | each heat or shift | same period as production | included melting, moulding and handling equipment | per 1000 kg reference flow | calibration; invoice reconciliation |
+| `cp_foundry_sand_balance` | `foundry_casting` | fresh and spent moulding sand | batch and reclamation records | batch_id; fresh_sand_kg; reclaimed_sand_kg; spent_sand_exported_kg; binder_system | Reconcile fresh addition, internal reclamation and transfer. Report fresh external input and spent external output separately | kg | batch or shift | same period as production | included moulding and reclamation system | per 1000 kg reference flow | scale checks; transfer receipts |
+| `cp_finishing_material_balance` | `final_conditioning` | route intermediate, finished product and finishing scrap | production and inspection records | batch_id; route; input_kg; accepted_product_kg; internal_return_kg; exported_scrap_kg; stock_change_kg; rejection_reason | Reconcile input through acceptance inspection. Sum accepted declared-product batches and normalize | kg | each batch | representative 12 consecutive months | all included final operations | per 1000 kg reference flow | traceability; calibrated scales; inspection release |
+| `cp_finishing_energy` | `final_conditioning` | electricity | meters and operation logs | meter_id; timestamp; electricity_kWh; operation; batch_id; accepted_product_kg | Meter or causally allocate to performed final operations. Sum productive consumption and convert | kWh | shift or batch | same period as production | included heat treatment, machining and inspection | per 1000 kg reference flow | calibration; invoice reconciliation; operation log |
 
 ### Calculation Rules
 

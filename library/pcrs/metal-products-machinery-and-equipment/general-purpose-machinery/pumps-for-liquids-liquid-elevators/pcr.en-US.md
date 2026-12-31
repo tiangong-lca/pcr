@@ -39,7 +39,7 @@ Separately supplied parts for pumps or liquid elevators, air or vacuum pumps, co
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished pump |
+| Reference amount | 1 |
 | Reference product flow | Pump `bbd91be4-dc00-44c2-8bc1-f67ee79174a7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Separately supplied parts for pumps or liquid elevators, air or vacuum pumps, co
 | Required qualifiers | pump principle; pumped liquid and compatibility limits; driver included or excluded; rated flow; rated head or discharge pressure; rated speed; efficiency or test basis; wetted-part materials; seal arrangement; production geography; reporting period; net pump mass; shipment packaging mass |
 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing required qualifiers make the reference flow incomplete.
+
+Quantity basis — 1 kg net finished pump
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record the purchased or transferred casing at the condition in which it first en
 - Amount rule: measured accepted casing mass charged to pumps that reach factory-gate release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -119,7 +121,7 @@ Record each impeller embodied in the delivered pump as one aggregate mass exchan
 - Amount rule: measured or product-specific BOM mass of accepted impellers embodied in released pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -133,7 +135,7 @@ Record the shaft embodied in the delivered pump; do not substitute a wind-turbin
 - Amount rule: measured or product-specific BOM mass of accepted pump shafts embodied in released pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -147,7 +149,7 @@ Record metered electricity for machining, cleaning equipment, material handling,
 - Amount rule: metered component-preparation electricity allocated to released pump output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foreground_electricity`
@@ -171,7 +173,7 @@ Record segregated ferrous machining chips, offcuts, and rejected ferrous parts o
 - Amount rule: weighed ferrous scrap transferred to a verified recycling route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_records`
@@ -193,7 +195,7 @@ Record this row only when an electric motor is part of the saleable pump. Pumps 
 - Amount rule: measured or product-specific BOM mass of electric motors embodied in released pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -208,7 +210,7 @@ Record complete ball, roller, or plain bearings embodied in the pump; do not rec
 - Amount rule: measured or product-specific BOM mass of bearings embodied in released pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -222,7 +224,7 @@ Record the complete mechanical shaft seal when present. Packed glands, magnetic 
 - Amount rule: measured or product-specific BOM mass of mechanical shaft seals embodied in released pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receiving`
@@ -236,7 +238,7 @@ Record only lubricant remaining in the delivered pump or consumed by the assembl
 - Amount rule: purchase-and-issue records reconciled to closing stock and pump production, plus measured fill where lubricant remains in product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumable_records`
@@ -250,7 +252,7 @@ Record metered electricity for assembly tools, joining, handling, and assembly-l
 - Amount rule: metered pump-assembly electricity allocated to released pump output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foreground_electricity`
@@ -282,7 +284,7 @@ Record make-up water crossing the site boundary for hydrostatic, leak, or perfor
 - Amount rule: metered test-loop make-up water allocated to accepted tested pumps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_water_balance`
@@ -297,7 +299,7 @@ Record metered electricity supplied to the test rig, pump driver, instrumentatio
 - Amount rule: metered test electricity allocated to accepted tested pumps, net of separately measured recovered electricity if applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foreground_electricity`
@@ -322,7 +324,7 @@ Record test water when it leaves the foreground boundary for sewerage or treatme
 - Amount rule: metered or water-balance-derived test water discharged to the declared treatment route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_water_balance`
@@ -344,7 +346,7 @@ Record corrugated cardboard crossing the boundary as shipment packaging. Wooden 
 - Amount rule: purchase and packing records reconciled to packaged pump shipments
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -362,12 +364,14 @@ Record corrugated cardboard crossing the boundary as shipment packaging. Wooden 
 
 The reference output is the net mass of saleable pumps that passed the declared release test. Shipment packaging is excluded from this output mass and reported as separate input flows.
 
+Output measurement — exactly 1 kg net finished pump after normalization of accepted production.
+
 - Selected flow: Pump `bbd91be4-dc00-44c2-8bc1-f67ee79174a7`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net finished pump after normalization of accepted production
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished pump
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_pump_mass`
@@ -387,16 +391,18 @@ The reference output is the net mass of saleable pumps that passed the declared 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_receiving` | `component_preparation`; `pump_assembly` | casing, impeller, shaft, motor, bearing, and seal | BOM, goods receipt, weighing, production completion | part number; revision; supplier; quantity; unit mass; accepted mass; rejected mass; pump model; driver inclusion | reconcile controlled BOM to accepted receipts and released pump models; verify high-mass parts by scale | kg and item | each BOM revision and monthly reconciliation | same representative reporting period as output | all production sites in declared dataset | sum accepted component mass embodied in released pumps, then divide by net released pump mass | BOM approval, calibration record, receipt ledger, variance investigation |
-| `cp_foreground_electricity` | `component_preparation`; `pump_assembly`; `production_testing` | process electricity | revenue meter, submeter, machine or test-rig log | opening and closing meter; kWh; process; machine time; test duration; allocation population; recovered electricity | use submeters where available; otherwise allocate a reconciled site meter using a causal physical driver | kWh, converted to MJ | continuous or each shift; aggregate monthly | at least 12 consecutive representative months or a justified production campaign | reporting factories only | subtract separately metered non-production loads and recovered electricity, allocate by process, convert to MJ, divide by net released pump mass | meter calibration, utility invoice reconciliation, allocation worksheet |
-| `cp_scrap_records` | `component_preparation` | ferrous scrap for recycling | calibrated scale ticket and recycler transfer note | waste code; alloy family; gross and tare mass; contamination; destination; transfer date | weigh each outbound lot and verify destination against transfer documents | kg | each shipment | same representative reporting period as output | reporting factories only | sum qualifying ferrous scrap sent to recycling and divide by net released pump mass | scale calibration, transfer note, recycler acceptance |
-| `cp_consumable_records` | `pump_assembly` | lubricant | purchase, issue, stock, and fill record | product code; formulation; opening stock; purchases; closing stock; other uses; measured fill; spills | mass balance purchases and inventory; segregate other products and non-pump uses | kg | monthly and each fill-setting change | same representative reporting period as output | reporting factories only | opening stock plus purchases minus closing stock minus verified other uses, divided by net released pump mass | inventory reconciliation, fill-equipment calibration, variance review |
-| `cp_test_water_balance` | `production_testing` | test-water input and wastewater output | water meter, tank level, discharge meter, laboratory and maintenance record | make-up volume or mass; discharge volume or mass; density; temperature; retained inventory change; spills; treatment route; contamination | meter make-up and discharge; reconcile recirculating-loop inventory change; sample when contamination affects treatment identity | kg, with retained volume and density where converted | each test campaign or continuous; aggregate monthly | same representative reporting period as output | all production test loops in declared dataset | input equals discharge plus inventory change, evaporation or other separately evidenced losses; allocate to accepted pumps by causal test duration or duty | meter calibration, balance closure, sample result, treatment acceptance |
-| `cp_packaging_records` | `packaging_release` | corrugated cardboard | packaging specification, purchase issue, packing and shipment record | packaging code; board grade; unit mass; quantity used; returned packaging; damaged packaging; pump model | reconcile packaging issues to packed, released pump shipments and verify unit mass | kg and item | each packaging design revision and monthly reconciliation | same representative reporting period as output | reporting packing sites | net cardboard consumed for shipped pumps divided by net released pump mass | controlled packaging specification, scale check, inventory reconciliation |
+| `cp_bom_receiving` | `component_preparation`; `pump_assembly` | casing, impeller, shaft, motor, bearing, and seal | BOM, goods receipt, weighing, production completion | part number; revision; supplier; quantity; unit mass; accepted mass; rejected mass; pump model; driver inclusion | reconcile controlled BOM to accepted receipts and released pump models; verify high-mass parts by scale. sum accepted component mass embodied in released pumps, then divide by net released pump mass | kg and item | each BOM revision and monthly reconciliation | same representative reporting period as output | all production sites in declared dataset | per 1 kg reference flow | BOM approval, calibration record, receipt ledger, variance investigation |
+| `cp_foreground_electricity` | `component_preparation`; `pump_assembly`; `production_testing` | process electricity | revenue meter, submeter, machine or test-rig log | opening and closing meter; kWh; process; machine time; test duration; allocation population; recovered electricity | use submeters where available; otherwise allocate a reconciled site meter using a causal physical driver. subtract separately metered non-production loads and recovered electricity, allocate by process, convert to MJ, divide by net released pump mass | kWh, converted to MJ | continuous or each shift; aggregate monthly | at least 12 consecutive representative months or a justified production campaign | reporting factories only | per 1 kg reference flow | meter calibration, utility invoice reconciliation, allocation worksheet |
+| `cp_scrap_records` | `component_preparation` | ferrous scrap for recycling | calibrated scale ticket and recycler transfer note | waste code; alloy family; gross and tare mass; contamination; destination; transfer date | weigh each outbound lot and verify destination against transfer documents. sum qualifying ferrous scrap sent to recycling and divide by net released pump mass | kg | each shipment | same representative reporting period as output | reporting factories only | per 1 kg reference flow | scale calibration, transfer note, recycler acceptance |
+| `cp_consumable_records` | `pump_assembly` | lubricant | purchase, issue, stock, and fill record | product code; formulation; opening stock; purchases; closing stock; other uses; measured fill; spills | mass balance purchases and inventory; segregate other products and non-pump uses. opening stock plus purchases minus closing stock minus verified other uses, divided by net released pump mass | kg | monthly and each fill-setting change | same representative reporting period as output | reporting factories only | per 1 kg reference flow | inventory reconciliation, fill-equipment calibration, variance review |
+| `cp_test_water_balance` | `production_testing` | test-water input and wastewater output | water meter, tank level, discharge meter, laboratory and maintenance record | make-up volume or mass; discharge volume or mass; density; temperature; retained inventory change; spills; treatment route; contamination | meter make-up and discharge; reconcile recirculating-loop inventory change; sample when contamination affects treatment identity. input equals discharge plus inventory change, evaporation or other separately evidenced losses; allocate to accepted pumps by causal test duration or duty | kg, with retained volume and density where converted | each test campaign or continuous; aggregate monthly | same representative reporting period as output | all production test loops in declared dataset | per 1 kg reference flow | meter calibration, balance closure, sample result, treatment acceptance |
+| `cp_packaging_records` | `packaging_release` | corrugated cardboard | packaging specification, purchase issue, packing and shipment record | packaging code; board grade; unit mass; quantity used; returned packaging; damaged packaging; pump model | reconcile packaging issues to packed, released pump shipments and verify unit mass. net cardboard consumed for shipped pumps divided by net released pump mass | kg and item | each packaging design revision and monthly reconciliation | same representative reporting period as output | reporting packing sites | per 1 kg reference flow | controlled packaging specification, scale check, inventory reconciliation |
 | `cp_finished_pump_mass` | `packaging_release` | net saleable pump output | calibrated scale, serial record, completion and release record | serial or lot; model; driver inclusion; net pump mass; packaging mass; pass/fail status; release date | weigh representative units or every unit as appropriate; reconcile released count and net mass to production ledger | kg and item | each released unit or statistically justified model lot | same representative reporting period as inputs | all release points in declared dataset | sum net mass of pumps passing release; exclude packaging, rejects, and work in process | scale calibration, release certificate, production ledger reconciliation |
 
 ### Calculation Rules

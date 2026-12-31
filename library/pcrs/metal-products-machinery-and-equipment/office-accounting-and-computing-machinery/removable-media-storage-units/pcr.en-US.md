@@ -33,7 +33,7 @@ The foreground package covers receipt of purchased components through assembly, 
 | How much | 1 kg net finished devices of one declared model; also report device count and kg/device |
 | How well | Declare interface, supported media, read/write capability, throughput and acceptance-test criteria |
 | How long or cycle | One production batch through final acceptance; service lifetime is not normalized into this production-only package |
-| reference_flow_link | reference_product; production declared unit, not a claim of equal lifetime storage service |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -45,6 +45,8 @@ The foreground package covers receipt of purchased components through assembly, 
 | Required qualifiers | device type; model; supported removable-media format; interface; read/write capability; throughput and test method; net kg/device; accessories included; packaging configuration; factory; country; production period; purchased-component boundary; acceptance yield |
 
 Declare all required qualifiers in the foreground package. A comparison based on storage service additionally requires workload, media consumption, operating modes, reliability and service duration; this production declared unit alone cannot establish functional equivalence.
+
+Product and gate — reference_product; production declared unit, not a claim of equal lifetime storage service
 
 ## 4. Measurement and Unit Rules
 
@@ -93,13 +95,15 @@ One batch-level process encompasses assembly, test and packing because the refer
 
 When the specified controller board is purchased for the device.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Populated storage-drive controller board
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When the specified controller board is purchased for the device.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -109,13 +113,15 @@ When the specified controller board is purchased for the device.
 
 When the model has a purchased steel housing; do not apply to a plastic enclosure.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Finished steel drive housing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When the model has a purchased steel housing; do not apply to a plastic enclosure.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -125,13 +131,15 @@ When the model has a purchased steel housing; do not apply to a plastic enclosur
 
 When an optical-drive spindle motor is separately purchased; exclude if already included in a purchased mechanism dataset.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Optical-disc drive spindle motor
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When an optical-drive spindle motor is separately purchased; exclude if already included in a purchased mechanism dataset.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -141,13 +149,15 @@ When an optical-drive spindle motor is separately purchased; exclude if already 
 
 When an optical laser pickup is separately purchased; include the module, not its constituent parts again.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Optical disc drive laser pickup unit `634db7bf-732f-47ee-9546-ac7f2026a939`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When an optical laser pickup is separately purchased; include the module, not its constituent parts again.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -157,13 +167,15 @@ When an optical laser pickup is separately purchased; include the module, not it
 
 When a magnetic tape-drive head is separately purchased.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Magnetic tape-drive read/write head
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When a magnetic tape-drive head is separately purchased.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -173,13 +185,15 @@ When a magnetic tape-drive head is separately purchased.
 
 When a flash-card socket is separately purchased; exclude if already mounted on the purchased populated board.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Flash-memory card socket
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When a flash-card socket is separately purchased; exclude if already mounted on the purchased populated board.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -189,13 +203,15 @@ When a flash-card socket is separately purchased; exclude if already mounted on 
 
 When steel screws are issued for assembly; record actual grade and coating.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Steel screw `895204f6-6425-4814-afc5-cb97e530e892`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When steel screws are issued for assembly; record actual grade and coating.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -205,13 +221,15 @@ When steel screws are issued for assembly; record actual grade and coating.
 
 When a corrugated-board shipping box is used; record mass per package and devices per box.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When a corrugated-board shipping box is used; record mass per package and devices per box.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -221,13 +239,15 @@ When a corrugated-board shipping box is used; record mass per package and device
 
 Purchased electricity for assembly, testing and packing, including attributable shared services; retain operation submeter records.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Inclusion condition: Purchased electricity for assembly, testing and packing, including attributable shared services; retain operation submeter records.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -241,13 +261,15 @@ Purchased electricity for assembly, testing and packing, including attributable 
 
 Accepted device output only; packaging mass is excluded from this reference output.
 
+Output measurement — Calculate accepted net mass from accepted count and measured kg/device, then normalize to 1 kg.
+
 - Selected flow: Removable media storage units `d0af9a31-3017-4ab7-a6e4-172f40cd7bb1`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - Inclusion condition: Accepted device output only; packaging mass is excluded from this reference output.
-- Amount rule: Calculate accepted net mass from accepted count and measured kg/device, then normalize to 1 kg.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -259,13 +281,15 @@ Accepted device output only; packaging mass is excluded from this reference outp
 
 When a failed optical drive is discarded as a whole device; record waste destination. Rework is not waste until discarded.
 
+Calculation — Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+
 - Selected flow: Discarded optical-disc drive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: When a failed optical drive is discarded as a whole device; record waste destination. Rework is not waste until discarded.
-- Amount rule: Aggregate matched-period net exchange from cp_batch and divide by accepted net output mass using normalize_batch.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net devices
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch`
@@ -280,11 +304,13 @@ When a failed optical drive is discarded as a whole device; record waste destina
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_batch | assembly | Components, energy, packaging, accepted product and rejects | batch ledger and meters | model; lot; component identity; issued mass; returns; opening and closing stock; accepted count; net device mass; reject mass; meter readings; run and test hours; destinations | Reconcile BOM, purchasing and production ledgers with calibrated weighing, submetering, acceptance tests and waste transfer records | kg; count; MJ; h | each batch and meter interval | Full declared production period including shutdowns and rework | Declared factory and shared services | Aggregate net exchanges over the same period; allocate shared service once; divide by accepted net mass | Calibration; supplier specifications; invoices; test logs; waste receipts; allocation reconciliation |
+| cp_batch | assembly | Components, energy, packaging, accepted product and rejects | batch ledger and meters | model; lot; component identity; issued mass; returns; opening and closing stock; accepted count; net device mass; reject mass; meter readings; run and test hours; destinations | Reconcile BOM, purchasing and production ledgers with calibrated weighing, submetering, acceptance tests and waste transfer records. Aggregate net exchanges over the same period; allocate shared service once; divide by accepted net mass | kg; count; MJ; h | each batch and meter interval | Full declared production period including shutdowns and rework | Declared factory and shared services | per 1 kg reference flow | Calibration; supplier specifications; invoices; test logs; waste receipts; allocation reconciliation |
 
 ### Calculation Rules
 

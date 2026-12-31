@@ -32,7 +32,7 @@ sync_with: pcr.en-US.md
 | How much | 声明单位：同一型号合格成品电子管 1 kg；记录件数及平均净质量 |
 | How well | 满足声明的制造商验收测试、电额定参数及型号特定响应要求 |
 | How long or cycle | 一个生产批期；使用寿命作为产品限定信息披露，运行能耗不在本前景内 |
-| reference_flow_link | finished_tube |
+| reference_flow_link | `finished_tube` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -94,10 +94,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_rinse`
@@ -113,10 +113,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：清洗废水 `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_rinse`
@@ -134,10 +134,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：已装配电子阀或管，未密封 `5a46a125-0b34-4e90-b714-2e46bb5c1257`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_lot`
@@ -149,10 +149,10 @@ inclusion_condition：采用玻璃粉封接且组件清单尚未包含该投入�
 
 - 选定流：含铅封接玻璃粉
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_lot`
@@ -164,10 +164,10 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 - 选定流：BaAl4/Ni 蒸散型吸气剂组件
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_lot`
@@ -179,10 +179,10 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 单位组 `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_energy`
@@ -193,14 +193,14 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 ###### 热离子管、冷阴极管或光阴极管及其他管（包括阴极射线管）（`finished_tube`）
 
-称量合格密封电子管，不含运输包装；核对件数及验收记录。
+称量合格密封电子管，不含运输包装；核对件数及验收记录。按适用采集协议记录批期量；以同批合格管净质量归一化。
 
 - 选定流：热离子管、冷阴极管或光阴极管及其他管（包括阴极射线管） `ac3173f5-f70e-4122-a541-ac35b54330cc`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` (单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- 数量规则：1 kg
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_lot`
@@ -213,10 +213,10 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 - 选定流：不合格密封电子管
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_lot`
@@ -234,10 +234,10 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按适用采集协议记录批期量；以同批合格管净质量归一化。
+- 数量规则：按所列协议采集的批期数量 / 同批合格成品管净质量（kg）。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格成品管净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_pack`
@@ -255,10 +255,10 @@ inclusion_condition：该外购吸气剂在前景安装且未包含于未密封�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_rinse | rinse | rinse_water; rinse_wastewater | water_meter; waste_transfer | 时间、进出水质量、温度、密度、成分、去向 | 校准流量计与称量、采样、转移联单 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | 校准记录、原始日志及凭证 |
-| cp_lot | finish | unsealed_assembly; sealing_frit; getter_device; finished_tube; rejected_tube | batch_record | 批号、型号、件数、净质量、投入与库存、测试结果、废物去向 | 称量、仓库核对及测试日志 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | 校准记录、原始日志及凭证 |
-| cp_energy | finish | electricity | meter_record | 设备、时间、kWh、批号、占用时间、待机及分配系数 | 分表读数；共用设备实测功率及计时 | kWh | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | 校准记录、原始日志及凭证 |
-| cp_pack | pack | corrugated_box | stores_record | 箱型、件数、单箱质量、发运批号及库存变化 | 称量及发运记录核对 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | 校准记录、原始日志及凭证 |
+| cp_rinse | rinse | rinse_water; rinse_wastewater | water_meter; waste_transfer | 时间、进出水质量、温度、密度、成分、去向 | 校准流量计与称量、采样、转移联单。先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 每 1 kg 参考流 | 校准记录、原始日志及凭证 |
+| cp_lot | finish | unsealed_assembly; sealing_frit; getter_device; finished_tube; rejected_tube | batch_record | 批号、型号、件数、净质量、投入与库存、测试结果、废物去向 | 称量、仓库核对及测试日志。先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 每 1 kg 参考流 | 校准记录、原始日志及凭证 |
+| cp_energy | finish | electricity | meter_record | 设备、时间、kWh、批号、占用时间、待机及分配系数 | 分表读数；共用设备实测功率及计时。先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | kWh | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 每 1 kg 参考流 | 校准记录、原始日志及凭证 |
+| cp_pack | pack | corrugated_box | stores_record | 箱型、件数、单箱质量、发运批号及库存变化 | 称量及发运记录核对。先汇总实际量，再除以同批合格净质量；无适用操作时注明不适用 | kg | 每批 | 完整代表性批期，披露起止日期 | 所声明工厂及设备 | 每 1 kg 参考流 | 校准记录、原始日志及凭证 |
 
 ### 计算规则
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门 1 kg 净合格产品 |
 | How well | 符合所声明产品规范；不合格边角料和废品不计入净产品质量 |
 | How long or cycle | 一个生产报告期，通常为连续 12 个月，并覆盖所声明产品组合的代表性生产批次 |
-| reference_flow_link | 归一化输出行 `copper_rod_output` 提供代表性参考产品；铜条或型材数据集必须保持相同质量基准并声明实际形态。 |
+| reference_flow_link | `copper_rod_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 铜棒 `d5e5708d-dac7-4278-b2a0-068ed90df983` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态：条、杆或型材；精炼铜或合金牌号与成分；状态；横截面和公称尺寸；直条长度或允许的型材成卷状态；表面处理；再生含量核算方法；制造路线；场址地理位置；报告期 |
 
 构建前景数据包时必须声明全部必需限定信息。Tiangong 的“铜棒”身份是代表性参考对象，不能替代铜条或型材数据集的产品形态披露。
+
+产品及交付条件　归一化输出行 `copper_rod_output` 提供代表性参考产品；铜条或型材数据集必须保持相同质量基准并声明实际形态。
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入生产的外购阴极铜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_copper_feed`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于参考产品生产系统的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于参考产品生产系统的计量天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_gas`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用场内作业消耗的计量工业氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用外供氧气路线时每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_industrial_oxygen`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越前景边界的计量工艺用水总输入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -174,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于相关废水处理的氢氧化钠交付溶液计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：采用场内中和路线时每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sodium_hydroxide`
@@ -196,12 +198,14 @@ sync_with: pcr.en-US.md
 
 记录扣除边角料、废品和在制品后的工厂门净合格产品。铜棒是代表性 Tiangong 流；铜条和型材数据集保持质量基准并声明实际形态。
 
+产出计量　作为归一化分母的净合格产品计量质量。
+
 - 选定流：铜棒 `d5e5708d-dac7-4278-b2a0-068ed90df983`
 - 流属性/单位：Mass / kg
-- 数量规则：作为归一化分母的净合格产品计量质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：归一化后恰好 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -222,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接烟气计量值，或由前景化石碳记录得出的场址特定计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_co2`
@@ -238,18 +242,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_copper_feed` | `integrated_manufacture` | 阴极铜进料 | 地磅、发票和投料记录 | 身份；供应商；牌号；再生含量声明；总质量；退货；投料质量 | 将收货记录与投料记录核对 | kg | 每次交付和投料 | 完整报告期 | 全部产品相关产线 | 按具体进料身份汇总外部投料质量 | 校准秤记录、发票、库存核对和供应商规范 |
-| `cp_electricity` | `integrated_manufacture` | 电力输入 | 电表和生产日志 | 表号；读数；自发电；外送；分配依据；停机 | 读取分表或将总表与设备核对 | MJ | 至少每月 | 完整报告期 | 全部纳入作业 | 划分后汇总净输入与可归属自发电并扣除外送 | 电表校准、账单和计量点图 |
-| `cp_natural_gas` | `integrated_manufacture` | 天然气输入 | 燃气表和发票 | 体积；温度；压力；参考状态；热值；设备；工时 | 将计量与发票、运行日志核对 | m3 | 至少每月 | 完整报告期 | 全部纳入燃气设备 | 在一个有据可查参考状态下汇总可归属气量 | 校准、发票核对和燃气规范 |
-| `cp_industrial_oxygen` | `integrated_manufacture` | 工业氧气输入 | 流量计或交付记录 | 来源；纯度；压力；参考状态；体积；使用作业 | 将交付或制氧计量与路线日志核对 | m3 | 每次交付或生产批次 | 全部适用批次 | 用氧作业 | 在一个参考状态下汇总可归属外供体积 | 交付凭证、仪表检查和路线日志 |
-| `cp_process_water` | `integrated_manufacture` | 工艺用水输入 | 水表和水平衡 | 来源；输入；补水；循环；排污；排放 | 计量外部输入并建立水平衡 | kg | 至少每月 | 完整报告期 | 全部纳入用水系统 | 外部输入只汇总一次，循环量另报 | 校准水表和水平衡核对 |
-| `cp_sodium_hydroxide` | `integrated_manufacture` | 氢氧化钠溶液 | 交付和加药记录 | 溶液质量；浓度；批次；加药点；处理水量 | 将库存与加药日志核对 | kg solution | 每次交付和处理批次 | 全部适用批次 | 场内处理 | 汇总可归属溶液质量并保留浓度 | 分析证书、库存核对和加药校准 |
+| `cp_copper_feed` | `integrated_manufacture` | 阴极铜进料 | 地磅、发票和投料记录 | 身份；供应商；牌号；再生含量声明；总质量；退货；投料质量 | 将收货记录与投料记录核对。按具体进料身份汇总外部投料质量 | kg | 每次交付和投料 | 完整报告期 | 全部产品相关产线 | 每 1 kg 参考流 | 校准秤记录、发票、库存核对和供应商规范 |
+| `cp_electricity` | `integrated_manufacture` | 电力输入 | 电表和生产日志 | 表号；读数；自发电；外送；分配依据；停机 | 读取分表或将总表与设备核对。划分后汇总净输入与可归属自发电并扣除外送 | MJ | 至少每月 | 完整报告期 | 全部纳入作业 | 每 1 kg 参考流 | 电表校准、账单和计量点图 |
+| `cp_natural_gas` | `integrated_manufacture` | 天然气输入 | 燃气表和发票 | 体积；温度；压力；参考状态；热值；设备；工时 | 将计量与发票、运行日志核对。在一个有据可查参考状态下汇总可归属气量 | m3 | 至少每月 | 完整报告期 | 全部纳入燃气设备 | 每 1 kg 参考流 | 校准、发票核对和燃气规范 |
+| `cp_industrial_oxygen` | `integrated_manufacture` | 工业氧气输入 | 流量计或交付记录 | 来源；纯度；压力；参考状态；体积；使用作业 | 将交付或制氧计量与路线日志核对。在一个参考状态下汇总可归属外供体积 | m3 | 每次交付或生产批次 | 全部适用批次 | 用氧作业 | 每 1 kg 参考流 | 交付凭证、仪表检查和路线日志 |
+| `cp_process_water` | `integrated_manufacture` | 工艺用水输入 | 水表和水平衡 | 来源；输入；补水；循环；排污；排放 | 计量外部输入并建立水平衡。外部输入只汇总一次，循环量另报 | kg | 至少每月 | 完整报告期 | 全部纳入用水系统 | 每 1 kg 参考流 | 校准水表和水平衡核对 |
+| `cp_sodium_hydroxide` | `integrated_manufacture` | 氢氧化钠溶液 | 交付和加药记录 | 溶液质量；浓度；批次；加药点；处理水量 | 将库存与加药日志核对。汇总可归属溶液质量并保留浓度 | kg solution | 每次交付和处理批次 | 全部适用批次 | 场内处理 | 每 1 kg 参考流 | 分析证书、库存核对和加药校准 |
 | `cp_product_output` | `integrated_manufacture` | 合格产品输出 | 校准秤和放行记录 | 形态；合金；状态；尺寸；表面；总产出；边角料；废品；净质量 | 将产线输出与放行记录核对 | kg | 每批 | 完整报告期 | 全部覆盖产品 | 按产品规范汇总放行净质量 | 秤校准、放行证书和质量平衡 |
-| `cp_direct_co2` | `integrated_manufacture` | 直接化石源二氧化碳 | 烟气监测或碳台账 | 设备；监测排放；燃料碳；燃料用量；氧化基准；生物源比例 | 直接监测或保留有据可查的场址计算 | kg | 每个监测期或每月 | 完整报告期 | 全部纳入直接化石源 | 仅汇总直接前景化石源 CO2 | 监测 QA 或可追溯碳计算和燃料记录 |
+| `cp_direct_co2` | `integrated_manufacture` | 直接化石源二氧化碳 | 烟气监测或碳台账 | 设备；监测排放；燃料碳；燃料用量；氧化基准；生物源比例 | 直接监测或保留有据可查的场址计算。仅汇总直接前景化石源 CO2 | kg | 每个监测期或每月 | 完整报告期 | 全部纳入直接化石源 | 每 1 kg 参考流 | 监测 QA 或可追溯碳计算和燃料记录 |
 
 ### 计算规则
 

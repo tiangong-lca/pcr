@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 净重 1,000 kg 部分氢化大豆油 |
 | How well | 符合买方规格和适用食品法规；声明碘值或等效饱和度指标、反式脂肪含量、残余镍结果、水分/挥发物、不溶性杂质、酸价、过氧化值和脱臭状态 |
 | How long or cycle | 工厂门口交付的一个生产批次或生产周期；声明生产至出厂的储存时间 |
-| reference_flow_link | 准备出厂的合格散装或包装部分氢化大豆油净质量 |
+| reference_flow_link | `packaged_hydrogenated_soybean_oil` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 部分氢化大豆油 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 大豆油身份；精炼/脱色/脱臭进料状态；部分氢化目标及实测终点；负载型镍催化剂身份；间歇或半连续反应器；氢气来源；催化剂过滤方法；氢化后脱臭是/否；散装或包装出厂；包装规格；生产地域；生产期间；反式脂肪结果及适用市场限值 |
 
 构建前景数据包时，`必需限定信息` 中每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少限定信息即视为参考流定义不完整。
+
+产品及交付条件　准备出厂的合格散装或包装部分氢化大豆油净质量
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格产品的接收净质量，并按罐体期初、期末库存校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_oil_preparation`
@@ -122,7 +124,7 @@ sync_with: pcr.en-US.md
 - 数量规则：预处理过程分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_oil_preparation`
@@ -137,7 +139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应给预处理换热器和夹套的实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_oil_preparation`
@@ -152,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按计量氮气用量及记录的压力、温度和纯度换算的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_oil_preparation`
@@ -175,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移流量计或经校准罐差计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_oil_preparation`
@@ -192,7 +194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集废油加有记录的不可回收设备滞留量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_oil_preparation`
@@ -209,7 +211,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测放空负荷，或以放空流量和浓度进行经验证的场址特定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_oil_preparation`
@@ -230,7 +232,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已声明热值基准计量的燃料能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_generation`
@@ -245,7 +247,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给前景过程用汽的实测补水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -260,7 +262,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按输出蒸汽质量分配的锅炉房分表电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -283,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向前景用户输送的实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_generation`
@@ -300,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往废水处理的流量计或罐差实测排污水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_generation`
@@ -317,7 +319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测天然气用量乘以工厂特定或供应商碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -332,7 +334,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料用量乘以有文件依据的场址特定或适用燃烧因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -347,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测燃料用量乘以有文件依据的场址特定或适用燃烧因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -362,7 +364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟囱监测，或实测燃料用量乘以有文件依据的适用因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -377,7 +379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟囱监测，或实测燃料用量乘以有文件依据的适用因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -392,7 +394,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟囱监测或按实测天然气批次进行硫质量平衡；仅在有气体组成证据时报告为零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -407,7 +409,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟囱监测，或实测燃料用量乘以有文件依据的适用因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_generation`
@@ -428,7 +430,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测反应器投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -443,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供氢量减去单独实测的回收或放空氢气，并采用记录的气体条件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -458,7 +460,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量投入反应器的新鲜和再生催化剂，原始记录分别保留并在保留镍浓度后汇总
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -473,7 +475,7 @@ sync_with: pcr.en-US.md
 - 数量规则：氢化批次搅拌、压缩、真空和控制的分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -488,7 +490,7 @@ sync_with: pcr.en-US.md
 - 数量规则：反应器批次加热和温控的实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -503,7 +505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：吹扫、检漏和惰性转移所用质量，不含其他过程用氮
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -518,7 +520,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给氢化的实测冷却水补水和排水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -541,7 +543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测反应器排出质量，并与釜底滞留和取样量对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -560,7 +562,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测放空质量，或按放空体积、压力、温度和组成进行工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -575,7 +577,7 @@ sync_with: pcr.en-US.md
 - 数量规则：反应器和真空系统有机放空负荷的实测或经验证计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_hydrogenation_batch`
@@ -596,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入催化剂去除过滤器的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -611,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量加入过滤系统的新鲜助滤剂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -626,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：泵、压滤或真空过滤和控制设备分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -641,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维持油品可滤性及从过滤系统回收油所用实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -664,7 +666,7 @@ sync_with: pcr.en-US.md
 - 数量规则：催化剂去除后以校准罐计量或转移流量计计量的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -681,7 +683,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程的实测湿质量，并记录固含量和镍含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -696,7 +698,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿滤饼质量，并分析油和镍含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -711,7 +713,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从合格产品路线移出的实测游离油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_catalyst_filtration`
@@ -728,7 +730,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加热过滤期间有机放空负荷的实测或经验证计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_catalyst_filtration`
@@ -751,7 +753,7 @@ sync_with: pcr.en-US.md
 - 数量规则：氢化后实际脱臭时的实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -766,7 +768,7 @@ sync_with: pcr.en-US.md
 - 数量规则：脱臭器汽提和加热所用实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -781,7 +783,7 @@ sync_with: pcr.en-US.md
 - 数量规则：真空、泵送、冷却和控制的分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -796,7 +798,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给脱臭冷凝和产品冷却的实测补水及排水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_deodorization`
@@ -811,7 +813,7 @@ sync_with: pcr.en-US.md
 - 数量规则：惰性转移和脱臭器保护所用质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_deodorization`
@@ -834,7 +836,7 @@ sync_with: pcr.en-US.md
 - 数量规则：脱臭和冷却后的实测油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -851,7 +853,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测收集馏出物质量，并记录去向和市场状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -866,7 +868,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往废水处理的实测受污染水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_deodorization`
@@ -883,7 +885,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经过冷凝器或治理系统后的实测废气负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_deodorization`
@@ -904,7 +906,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最后一个适用后处理步骤的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -919,7 +921,7 @@ sync_with: pcr.en-US.md
 - 数量规则：冷却、罐体搅拌、泵送和灌装的分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -934,7 +936,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于最终产品冷却的实测补水和排水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -949,7 +951,7 @@ sync_with: pcr.en-US.md
 - 数量规则：储罐保护和转移吹扫所用质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -964,7 +966,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应给储罐和转移管线的实测蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -974,12 +976,14 @@ sync_with: pcr.en-US.md
 
 HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未使用。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：高密度聚乙烯桶
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发放给合格包装产品的外购桶质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -989,12 +993,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 固定所声明桶和托盘包装所用 LDPE 缠绕膜作为单一包装材料记录。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：低密度聚乙烯缠绕膜
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：发放给包装产品的外购膜质量，扣除已记录边角料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -1004,12 +1010,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 所声明包装配置使用的木托盘按经核验复用记录核算。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：木托盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按有记录复用次数核算后发放给包装产品的托盘质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -1027,12 +1035,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 本行为参考产品；包装质量不计入 1,000 kg 参考数量。
 
+产出计量　归一化后正好 1,000 kg 净重合格参考产品。
+
 - 选定流：部分氢化大豆油
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后正好 1,000 kg 净重合格参考产品
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-2021`
@@ -1048,7 +1058,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：实测收集油加经对账的灌装损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -1058,12 +1068,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 拒收或损坏的 HDPE 桶按去向作为具体包装废物流记录。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：废高密度聚乙烯桶
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按处理路线记录的实测拒收或损坏桶质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -1073,12 +1085,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 薄膜边角料和拒收 LDPE 膜与损坏桶和托盘分别记录。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：废低密度聚乙烯薄膜
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按处理路线记录的实测薄膜边角料和拒收膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging`
@@ -1088,12 +1102,14 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 退出复用池成为废物的托盘作为具体木质包装废物流计量。
 
+原始记录基准　每 1,000 kg 包装参考产品。
+
 - 选定流：废木托盘
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按有记录复用次数分配的实测托盘废物
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 包装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -1110,7 +1126,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：治理后储罐和灌装放空负荷的实测或经验证计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_packaging`
@@ -1131,7 +1147,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：分配给参考产品的清洗周期实测用水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1146,7 +1162,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：称量溶液质量，并保留浓度、密度和回收复用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1161,7 +1177,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：按处理负荷分配的泵送、曝气、分离和污泥处理分表电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1186,7 +1202,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：实测废水质量，并记录 pH、温度、COD 或 TOC、悬浮物和油脂负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1201,7 +1217,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：实测湿污泥质量，并记录干固体比例和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1218,7 +1234,7 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 - 数量规则：实测处理后出水质量，并记录流量、pH、温度、COD 或 TOC、总氮、总磷和悬浮物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1235,17 +1251,19 @@ HDPE 桶是所声明包装配置的主包装；散装出厂时记录该配置未
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频次 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_oil_preparation` | `refined_oil_reception_preparation` | 油、电、蒸汽、氮气、预处理油、油损和放空 | 地磅、罐尺、转移流量计、公用工程分表、批记录和放空记录 | 批次；供应商油品；期初/期末库存；接收/转移质量；电；蒸汽；氮气压力/温度/组成；废油；放空流量/浓度 | 校准直接计量并进行批次质量对账 | kg；kWh | 每批；公用工程按计量间隔 | 至少连续 12 个代表性月，或较短生产周期的全部批次 | 服务所声明产品的全部预处理设备 | 汇总批记录后按合格产品质量归一化；核对期初库存 + 接收 = 转移 + 期末库存 + 损失 | 校准证书、供应商证明、批记录、库存对账和异常日志 |
-| `cp_steam_generation` | `natural_gas_steam_generation` | 燃料、水、电、蒸汽、排污和烟气 | 燃料表、水表、电表、蒸汽表、气体组成证明和烟囱监测 | 燃料能量/热值基准；气体碳/硫；给水；冷凝水回收；电；蒸汽；排污；烟气流量和污染物浓度 | 校准计量和有文件依据的排放计算 | MJ；kg；kWh | 连续或每班；烟囱按许可频次 | 与产品数据相同期间 | 向前景路线供汽的锅炉和总管 | 按实测过程用汽分配；每项污染物单独计算 | 仪表校准、气体证明、烟气报告、计算表和蒸汽平衡 |
-| `cp_hydrogenation_batch` | `nickel_catalytic_hydrogenation` | 油、氢气、镍催化剂、电、蒸汽、氮气、冷却水、产品和放空 | 反应器批记录、秤、气表、公用工程分表、实验室放行结果和放空日志 | 油投料；催化剂质量/镍含量；供氢/回收/放空条件；氮气；电；蒸汽；冷却水补排；釜底滞留；产品质量；时间/温度/压力/搅拌；碘值；反式脂肪 | 校准计量和批次质量平衡 | kg；kWh；工艺条件单位 | 每批 | 报告期内全部代表性批次 | 生产所声明产品的每台反应器 | 计算批次总量并按放行合格产品归一化；不同催化剂或油种不得合并 | 校准、催化剂证明、批记录、实验室色谱、偏差和放空记录 |
-| `cp_catalyst_filtration` | `catalyst_removal_post_treatment` | 粗油、助滤剂、公用工程、过滤油、催化剂、滤饼、规格外油和放空 | 秤、转移流量计、过滤日志、废物联单和实验室分析 | 进/出油；助滤剂；电；蒸汽；废催化剂湿重/镍；滤饼质量/油/镍；游离规格外油；放空流量/浓度 | 直接称量、校准流量计和代表性取样 | kg；kWh | 每个过滤批次 | 与氢化数据相同期间 | 服务本路线的所有过滤器 | 核对油和固体，滤饼含油不得重复计作游离油损 | 校准、实验室结果、过滤日志、废物联单和质量平衡 |
-| `cp_deodorization` | `conditional_deodorization` | 油、蒸汽、电、冷却水、氮气、产品、馏出物、废水和放空 | 批记录、公用工程表、罐尺、冷凝液接收器、废水表和烟气/放空记录 | 进/出油；蒸汽；电；冷却水；氮气；馏出物；废水；放空流量/浓度；真空、时间、温度 | 纳入该过程时直接计量 | kg；kWh | 每个脱臭批次 | 报告期内所有纳入批次 | 服务所声明产品的每台脱臭器 | 只对纳入批次归一化，并声明参考产品中脱臭比例 | 校准、批记录、质量放行、馏出物/废物记录和纳入声明 |
-| `cp_storage_packaging` | `cooling_storage_packaging` | 产品、电、冷却水、氮气、蒸汽、包装、产品损失、包装废物和放空 | 罐尺、灌装秤、公用工程分表、包装领用记录、废物记录和放空记录 | 进油；出厂净油；电；冷却水；氮气；蒸汽；HDPE 桶；LDPE 膜；托盘质量/复用；产品损失；各包装废物；放空流量/浓度 | 直接计量和包装质量对账 | kg；kWh | 每批和每次出厂 | 与产品数据相同期间 | 所有产品罐和灌装线 | 包装不计入参考产品净质量；散装和包装配置分开 | 校准灌装秤、包装采购/领用、复用日志、废物票据和库存平衡 |
-| `cp_cleaning_wastewater` | `cleaning_wastewater_treatment` | 清洗水、氢氧化钠、处理电力、清洗废水、污泥和出水 | CIP 日志、水和化学品表、处理分表、进出水表、污泥秤和实验室结果 | 水；NaOH 溶液/浓度；回收清洗液；电；废水流量/pH/温度/COD 或 TOC/油/固体；污泥湿重/干重；出水 TN/TP/TSS | 校准计量、批次化学品领用和代表性取样 | kg；kWh；浓度和负荷单位 | 每次清洗；出水按许可监测 | 与产品数据相同报告期 | 服务本路线的清洗回路和场内处理 | 按清洗批次及污染负荷分配；清洁冷却水保持分流 | CIP 记录、校准、实验室样品链、处理日志和排放记录 |
+| `cp_oil_preparation` | `refined_oil_reception_preparation` | 油、电、蒸汽、氮气、预处理油、油损和放空 | 地磅、罐尺、转移流量计、公用工程分表、批记录和放空记录 | 批次；供应商油品；期初/期末库存；接收/转移质量；电；蒸汽；氮气压力/温度/组成；废油；放空流量/浓度 | 校准直接计量并进行批次质量对账。汇总批记录后按合格产品质量归一化；核对期初库存 + 接收 = 转移 + 期末库存 + 损失 | kg；kWh | 每批；公用工程按计量间隔 | 至少连续 12 个代表性月，或较短生产周期的全部批次 | 服务所声明产品的全部预处理设备 | 每 1000 kg 参考流 | 校准证书、供应商证明、批记录、库存对账和异常日志 |
+| `cp_steam_generation` | `natural_gas_steam_generation` | 燃料、水、电、蒸汽、排污和烟气 | 燃料表、水表、电表、蒸汽表、气体组成证明和烟囱监测 | 燃料能量/热值基准；气体碳/硫；给水；冷凝水回收；电；蒸汽；排污；烟气流量和污染物浓度 | 校准计量和有文件依据的排放计算。按实测过程用汽分配；每项污染物单独计算 | MJ；kg；kWh | 连续或每班；烟囱按许可频次 | 与产品数据相同期间 | 向前景路线供汽的锅炉和总管 | 每 1000 kg 参考流 | 仪表校准、气体证明、烟气报告、计算表和蒸汽平衡 |
+| `cp_hydrogenation_batch` | `nickel_catalytic_hydrogenation` | 油、氢气、镍催化剂、电、蒸汽、氮气、冷却水、产品和放空 | 反应器批记录、秤、气表、公用工程分表、实验室放行结果和放空日志 | 油投料；催化剂质量/镍含量；供氢/回收/放空条件；氮气；电；蒸汽；冷却水补排；釜底滞留；产品质量；时间/温度/压力/搅拌；碘值；反式脂肪 | 校准计量和批次质量平衡。计算批次总量并按放行合格产品归一化；不同催化剂或油种不得合并 | kg；kWh；工艺条件单位 | 每批 | 报告期内全部代表性批次 | 生产所声明产品的每台反应器 | 每 1000 kg 参考流 | 校准、催化剂证明、批记录、实验室色谱、偏差和放空记录 |
+| `cp_catalyst_filtration` | `catalyst_removal_post_treatment` | 粗油、助滤剂、公用工程、过滤油、催化剂、滤饼、规格外油和放空 | 秤、转移流量计、过滤日志、废物联单和实验室分析 | 进/出油；助滤剂；电；蒸汽；废催化剂湿重/镍；滤饼质量/油/镍；游离规格外油；放空流量/浓度 | 直接称量、校准流量计和代表性取样。核对油和固体，滤饼含油不得重复计作游离油损 | kg；kWh | 每个过滤批次 | 与氢化数据相同期间 | 服务本路线的所有过滤器 | 每 1000 kg 参考流 | 校准、实验室结果、过滤日志、废物联单和质量平衡 |
+| `cp_deodorization` | `conditional_deodorization` | 油、蒸汽、电、冷却水、氮气、产品、馏出物、废水和放空 | 批记录、公用工程表、罐尺、冷凝液接收器、废水表和烟气/放空记录 | 进/出油；蒸汽；电；冷却水；氮气；馏出物；废水；放空流量/浓度；真空、时间、温度 | 纳入该过程时直接计量。只对纳入批次归一化，并声明参考产品中脱臭比例 | kg；kWh | 每个脱臭批次 | 报告期内所有纳入批次 | 服务所声明产品的每台脱臭器 | 每 1000 kg 参考流 | 校准、批记录、质量放行、馏出物/废物记录和纳入声明 |
+| `cp_storage_packaging` | `cooling_storage_packaging` | 产品、电、冷却水、氮气、蒸汽、包装、产品损失、包装废物和放空 | 罐尺、灌装秤、公用工程分表、包装领用记录、废物记录和放空记录 | 进油；出厂净油；电；冷却水；氮气；蒸汽；HDPE 桶；LDPE 膜；托盘质量/复用；产品损失；各包装废物；放空流量/浓度 | 直接计量和包装质量对账。包装不计入参考产品净质量；散装和包装配置分开 | kg；kWh | 每批和每次出厂 | 与产品数据相同期间 | 所有产品罐和灌装线 | 每 1000 kg 参考流 | 校准灌装秤、包装采购/领用、复用日志、废物票据和库存平衡 |
+| `cp_cleaning_wastewater` | `cleaning_wastewater_treatment` | 清洗水、氢氧化钠、处理电力、清洗废水、污泥和出水 | CIP 日志、水和化学品表、处理分表、进出水表、污泥秤和实验室结果 | 水；NaOH 溶液/浓度；回收清洗液；电；废水流量/pH/温度/COD 或 TOC/油/固体；污泥湿重/干重；出水 TN/TP/TSS | 校准计量、批次化学品领用和代表性取样。按清洗批次及污染负荷分配；清洁冷却水保持分流 | kg；kWh；浓度和负荷单位 | 每次清洗；出水按许可监测 | 与产品数据相同报告期 | 服务本路线的清洗回路和场内处理 | 每 1000 kg 参考流 | CIP 记录、校准、实验室样品链、处理日志和排放记录 |
 
 ### 计算规则
 

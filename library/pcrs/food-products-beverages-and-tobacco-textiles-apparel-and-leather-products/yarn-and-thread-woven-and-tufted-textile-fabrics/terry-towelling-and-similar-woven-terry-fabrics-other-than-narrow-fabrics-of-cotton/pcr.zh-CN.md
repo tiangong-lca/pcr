@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 成品织物 |
 | How well | 符合所声明的棉成分、毛圈结构、幅宽类别、颜色状态、整理、面密度和含水基准 |
 | How long or cycle | 工厂大门处一个生产批次；不表示使用阶段寿命 |
-| reference_flow_link | `finishing_and_drying` 的棉毛圈织物成品输出 |
+| reference_flow_link | `finished_terry_fabric_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 棉毛巾毛圈织物和类似的棉毛圈织物（狭幅织物除外） `61be29ff-288e-4570-8335-4e03760c9255` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 棉成分；毛圈结构；织物幅宽及非狭幅织物确认；声明颜色状态（坯布 / 漂白 / 染色 / 其他）；整理处理；面密度；含水基准；生产地理位置；生产技术；工厂大门 |
 
 每个前景数据包必须在结构化元数据或等效记录字段中声明所有必需限定信息。精确参考产品流和 Mass 属性仅在混合检索及 Tiangong state-100 直接回读通过后接受；本 PCR 不保存数据集版本。
+
+产品及交付条件　`finishing_and_drying` 的棉毛圈织物成品输出
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：上浆批次实际消耗的实测批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_material_records`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实际消耗的外供淀粉浆料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_chemical_records`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：浆液配制实际供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_utility_records`
@@ -142,13 +144,15 @@ sync_with: pcr.en-US.md
 
 络筒、整经、上浆及其直接驱动设备用电作为一项公用工程交换记录。
 
+原始记录基准　每 1 kg 上浆棉纱输出。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：上浆批次计量或分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 上浆棉纱输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_utility_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -157,13 +161,15 @@ sync_with: pcr.en-US.md
 
 用于加热或烘干上浆纱线的外购或现场蒸汽与电力分开记录。
 
+原始记录基准　每 1 kg 上浆棉纱输出。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：上浆批次实际供给的计量蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 上浆棉纱输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_utility_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -181,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发往织造的上浆纱实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sized_yarn_output_records`
@@ -197,13 +203,15 @@ sync_with: pcr.en-US.md
 
 发往毛圈织机的上浆经纱、毛经和纬纱质量作为成布投入记录。
 
+原始记录基准　每 1 kg 棉毛圈坯布输出。
+
 - 选定流：Sized cotton yarn
 - 流属性/单位：Mass / kg
 - 数量规则：毛圈织造批次实际投用的上浆纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_material_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -212,13 +220,15 @@ sync_with: pcr.en-US.md
 
 毛圈织机及直接相关物料搬运的用电来自织造电表或有记录的共用电表分配。
 
+原始记录基准　每 1 kg 棉毛圈坯布输出。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：织造批次计量或分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 棉毛圈坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_utility_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -236,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入湿法前处理的坯布实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_output_records`
@@ -248,13 +258,15 @@ sync_with: pcr.en-US.md
 
 仅当切边、断纱和不合格坯布具有相同棉纺织废物身份和去向时合并；否则前景数据包必须拆分为不同原子行。
 
+原始记录基准　每 1 kg 棉毛圈坯布输出。
+
 - 选定流：Cotton textile scrap
 - 流属性/单位：Mass / kg
 - 数量规则：离开织造过程的棉纺织边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 棉毛圈坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_scrap_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -269,13 +281,15 @@ sync_with: pcr.en-US.md
 
 坯布投入把织造与退浆、精练及依路线适用的漂白连接起来。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：Greige woven cotton terry fabric
 - 流属性/单位：Mass / kg
 - 数量规则：投入前处理的坯布实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_material_records`
 - 来源：`eu-bat-textiles-2022`
@@ -284,13 +298,15 @@ sync_with: pcr.en-US.md
 
 用于退浆、精练、适用时漂白及漂洗的水在前处理过程边界记录。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：前处理批次实际供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_utility_records`
 - 来源：`eu-bat-textiles-2022`
@@ -299,13 +315,15 @@ sync_with: pcr.en-US.md
 
 所声明路线采用氢氧化钠精练或丝光时记录。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的氢氧化钠产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_chemical_records`
 - 来源：`eu-bat-textiles-2022`
@@ -314,13 +332,15 @@ sync_with: pcr.en-US.md
 
 采用酶法去除淀粉浆料时记录 α-淀粉酶。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：Alpha-amylase enzyme product
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的 α-淀粉酶产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_chemical_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -329,13 +349,15 @@ sync_with: pcr.en-US.md
 
 仅当所声明产品路线包含过氧化物漂白时记录。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：过氧化氢
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的过氧化氢产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_chemical_records`
 - 来源：`eu-bat-textiles-2022`
@@ -344,13 +366,15 @@ sync_with: pcr.en-US.md
 
 用于加热前处理浴液和织物的蒸汽与电力分开记录。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：前处理批次实际供给的计量蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_utility_records`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -368,7 +392,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前处理批次的织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_output_records`
@@ -380,13 +404,15 @@ sync_with: pcr.en-US.md
 
 前处理废水在离开过程并进入现场或场外处理的位置记录。
 
+原始记录基准　每 1 kg 前处理棉毛圈织物输出。
+
 - 选定流：Textile pretreatment wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：废水实测质量，或用实测密度由体积换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 前处理棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pretreatment_wastewater_records`
 - 来源：`eu-bat-textiles-2022`
@@ -401,13 +427,15 @@ sync_with: pcr.en-US.md
 
 仅在声明为活性染色产品路线时存在本投入。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：Pretreated woven cotton terry fabric
 - 流属性/单位：Mass / kg
 - 数量规则：投入染色的前处理织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_material_records`
 - 来源：`peer-reviewed-cotton-mercerisation-dyeing-2022`
@@ -416,13 +444,15 @@ sync_with: pcr.en-US.md
 
 C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该物质时记录；其他染料必须在前景数据包中另建单独识别的原子行。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：C.I. Reactive Red 195
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的 C.I. Reactive Red 195 产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_chemical_records`
 - 来源：`peer-reviewed-cotton-mercerisation-dyeing-2022`
@@ -431,13 +461,15 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 使用氯化钠促进染料上染时，将其作为独立配方化学品记录。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：氯化钠
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的氯化钠实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_chemical_records`
 - 来源：`peer-reviewed-cotton-mercerisation-dyeing-2022`
@@ -446,13 +478,15 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 使用碳酸钠建立染浴碱度时，将其作为独立配方化学品记录。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：碳酸钠
 - 流属性/单位：Mass / kg
 - 数量规则：实际消耗的碳酸钠实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_chemical_records`
 - 来源：`peer-reviewed-cotton-mercerisation-dyeing-2022`
@@ -461,13 +495,15 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 染浴、漂洗、皂洗和染后洗涤用水在染色过程边界记录。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：染色批次实际供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_utility_records`
 - 来源：`eu-bat-textiles-2022`
@@ -476,13 +512,15 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 用于加热染浴或染后洗涤的蒸汽与电力分开记录。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：染色批次实际供给的计量蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_utility_records`
 - 来源：`eu-bat-textiles-2022`
@@ -500,7 +538,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：离开染色批次的染色织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_output_records`
@@ -512,13 +550,15 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 染浴排放和染后洗涤废水在离开染色并进入处理的位置记录。
 
+原始记录基准　每 1 kg 染色棉毛圈织物输出。
+
 - 选定流：Reactive dyeing wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：废水实测质量，或用实测密度由体积换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 染色棉毛圈织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dyeing_wastewater_records`
 - 来源：`eu-bat-textiles-2022`
@@ -538,7 +578,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：投入后整理的染色织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_material_records`
@@ -553,7 +593,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：投入后整理的前处理织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_material_records`
@@ -568,7 +608,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：后整理批次计量或分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utility_records`
@@ -583,7 +623,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：后整理批次实际供给的计量蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utility_records`
@@ -598,7 +638,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：直接加热烘干实际供给的计量天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utility_records`
@@ -612,12 +652,14 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 这是经 Tiangong state-100 直接回读接受的精确 CPC 26840 参考产品输出。
 
+产出计量　按所声明含水基准计 1 kg 成品织物。
+
 - 选定流：棉毛巾毛圈织物和类似的棉毛圈织物（狭幅织物除外） `61be29ff-288e-4570-8335-4e03760c9255`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按所声明含水基准计 1 kg 成品织物
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -633,7 +675,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 - 数量规则：不合格成品织物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格棉毛圈织物成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_output_records`
@@ -653,27 +695,27 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_material_records` | yarn_preparation_and_sizing | 棉纱投入 | 收货与领料记录 | 批次 id；纱支；棉成分；毛重与皮重；含水基准；领用质量 | 校准秤及库存领料记录 | kg | 每批次 | 报告期 | 上浆线 | 汇总验收领用质量并归一化至上浆纱或成品织物输出 | 校准记录；供应商批次记录；库存核对 |
-| `cp_sizing_chemical_records` | yarn_preparation_and_sizing | 淀粉浆料 | 配方与批次记录 | 化学品身份；供应商产品；批次 id；浓度；领用质量；退回质量 | 校准批次秤及配方日志 | kg | 每批次 | 报告期 | 上浆线 | 按化学品身份计算净消耗质量 | 秤校准；采购记录；配方签核 |
-| `cp_sizing_utility_records` | yarn_preparation_and_sizing | 上浆用水、电力和蒸汽 | 计量表记录 | 表 id；期初与期末读数；单位；时间戳；生产批次 | 专用表或有记录的共用表分配 | kg；kWh；MJ | 每批次或班次 | 报告期 | 上浆线 | 读数相减；非专用表仅按有记录的运行时间或分表依据分配 | 表计校准；分配工作表 |
-| `cp_sized_yarn_output_records` | yarn_preparation_and_sizing | 上浆棉纱输出 | 生产记录 | 批次 id；毛重与皮重；含水基准；去向 | 校准秤及转移记录 | kg | 每批次 | 报告期 | 上浆线 | 汇总转移上浆纱质量 | 校准记录；转移核对 |
-| `cp_weaving_material_records` | terry_weaving | 上浆纱投入 | 织机领料记录 | 批次 id；纱线领用质量；退料；产品代码；织机 id | 校准秤及物料领用日志 | kg | 每批次 | 报告期 | 毛圈织造区 | 按织物批次计算净领用质量 | 库存核对；织机票 |
-| `cp_weaving_utility_records` | terry_weaving | 织造用电 | 电表记录 | 表 id；读数；运行时间；批次 id | 分表或有记录的共用表分配 | kWh | 每班次 | 报告期 | 毛圈织造区 | 读数相减；非分表按经核实的织机运行时间分配 | 表计校准；生产日志 |
-| `cp_weaving_output_records` | terry_weaving | 棉毛圈坯布输出 | 织机与检验记录 | 卷 id；毛重与皮重；幅宽；面密度；含水基准 | 校准卷秤及检验系统 | kg | 每卷 | 报告期 | 毛圈织造区 | 汇总合格坯布卷质量 | 校准记录；卷检记录 |
-| `cp_weaving_scrap_records` | terry_weaving | 棉纺织边角料 | 废物转移记录 | 废物身份；容器皮重；毛重；去向；日期 | 校准废物秤及转移单 | kg | 每容器 | 报告期 | 毛圈织造区 | 按身份和去向计算净边角料质量 | 校准记录；废物转移单 |
-| `cp_pretreatment_material_records` | wet_pretreatment | 坯布投入 | 批次记录 | 卷 id；投入质量；含水基准；配方 id | 校准秤及批次单 | kg | 每批次 | 报告期 | 前处理线 | 汇总投布质量 | 校准记录；批次单 |
-| `cp_pretreatment_chemical_records` | wet_pretreatment | 氢氧化钠、α-淀粉酶和过氧化氢 | 配方与加料记录 | 化学品身份；浓度；批次 id；领用质量；剩余退回 | 校准加料系统及配方日志 | kg | 每批次 | 报告期 | 前处理线 | 各化学品分别计算净消耗质量 | 加料校准；供应商记录；配方审批 |
-| `cp_pretreatment_utility_records` | wet_pretreatment | 前处理水和蒸汽 | 计量表记录 | 表 id；读数；单位；批次 id；时间戳 | 分表或有记录的共用表分配 | kg；MJ | 每批次 | 报告期 | 前处理线 | 读数相减并归一化至前处理输出 | 表计校准；批次日志 |
-| `cp_pretreatment_output_records` | wet_pretreatment | 前处理织物输出 | 批次与检验记录 | 卷或批次 id；毛重与皮重；含水基准；处理路线 | 校准秤及转移记录 | kg | 每批次 | 报告期 | 前处理线 | 汇总合格输出质量 | 校准记录；处理记录 |
-| `cp_pretreatment_wastewater_records` | wet_pretreatment | 前处理废水 | 排放记录 | 流量计读数；排放时间；用于质量换算时的密度；处理去向 | 校准流量计及排放日志 | kg 或 m3 | 每批次或连续 | 报告期 | 前处理线排放点 | 汇总实测排放并保留密度换算追溯 | 流量计校准；取样和转移记录 |
-| `cp_dyeing_material_records` | reactive_dyeing | 前处理织物投入 | 染色批次记录 | 批次 id；进布质量；颜色代码；配方 id | 校准秤及批次单 | kg | 每批次 | 报告期 | 染色线 | 汇总投布质量 | 校准记录；批次单 |
-| `cp_dyeing_chemical_records` | reactive_dyeing | C.I. Reactive Red 195、氯化钠和碳酸钠 | 配方与加料记录 | 化学品身份；供应商产品；浓度；领用质量；退回质量；批次 id | 校准加料设备及配方日志 | kg | 每批次 | 报告期 | 染色线 | 各化学品身份分别计算净消耗质量 | 加料校准；供应商记录；签字配方 |
-| `cp_dyeing_utility_records` | reactive_dyeing | 染色水和蒸汽 | 计量表记录 | 表 id；读数；单位；批次 id；时间戳 | 分表或有记录的共用表分配 | kg；MJ | 每批次 | 报告期 | 染色线 | 读数相减并归一化至染色输出 | 表计校准；批次日志 |
-| `cp_dyeing_output_records` | reactive_dyeing | 染色织物输出 | 批次与检验记录 | 批次 id；输出质量；含水基准；色光；洗涤状态 | 校准秤及检验记录 | kg | 每批次 | 报告期 | 染色线 | 汇总合格染色输出质量 | 校准记录；色光与洗涤检验 |
-| `cp_dyeing_wastewater_records` | reactive_dyeing | 活性染色废水 | 排放记录 | 流量计读数；排放时间；使用时的密度；处理去向 | 校准流量计及排放日志 | kg 或 m3 | 每批次或连续 | 报告期 | 染色线排放点 | 汇总实测排放；染浴和染后洗水去向不同时分开记录 | 流量计校准；取样和转移记录 |
-| `cp_finishing_material_records` | finishing_and_drying | 染色或未染色织物投入 | 后整理批次记录 | 路线 id；投入卷 id；投入质量；含水基准；整理配方 | 校准秤及批次单 | kg | 每批次 | 报告期 | 后整理线 | 每批次仅汇总一个适用投入路线 | 校准记录；路线核对 |
-| `cp_finishing_utility_records` | finishing_and_drying | 后整理电力、蒸汽和天然气 | 计量表与燃料记录 | 表 id；读数；燃料量；热值来源；批次 id；运行时间 | 分表、校准燃气表或有记录的共用表分配 | kWh；MJ | 每班次或批次 | 报告期 | 后整理与烘干线 | 读数相减；使用有记录的批次或供应商热值把燃料换算为能量 | 表计校准；发票；换算工作表 |
-| `cp_finishing_output_records` | finishing_and_drying | 合格成品织物与不合格织物 | 最终检验记录 | 卷 id；合格质量；不合格质量；含水基准；幅宽；面密度；颜色；整理；去向 | 校准卷秤及最终检验系统 | kg | 每卷 | 报告期 | 后整理线 | 分别汇总合格参考输出和不合格输出 | 校准记录；检验记录；质量核对 |
+| `cp_yarn_material_records` | yarn_preparation_and_sizing | 棉纱投入 | 收货与领料记录 | 批次 id；纱支；棉成分；毛重与皮重；含水基准；领用质量 | 校准秤及库存领料记录。汇总验收领用质量并归一化至上浆纱或成品织物输出 | kg | 每批次 | 报告期 | 上浆线 | 每 1 kg 参考流 | 校准记录；供应商批次记录；库存核对 |
+| `cp_sizing_chemical_records` | yarn_preparation_and_sizing | 淀粉浆料 | 配方与批次记录 | 化学品身份；供应商产品；批次 id；浓度；领用质量；退回质量 | 校准批次秤及配方日志。按化学品身份计算净消耗质量 | kg | 每批次 | 报告期 | 上浆线 | 每 1 kg 参考流 | 秤校准；采购记录；配方签核 |
+| `cp_sizing_utility_records` | yarn_preparation_and_sizing | 上浆用水、电力和蒸汽 | 计量表记录 | 表 id；期初与期末读数；单位；时间戳；生产批次 | 专用表或有记录的共用表分配。读数相减；非专用表仅按有记录的运行时间或分表依据分配 | kg；kWh；MJ | 每批次或班次 | 报告期 | 上浆线 | 每 1 kg 参考流 | 表计校准；分配工作表 |
+| `cp_sized_yarn_output_records` | yarn_preparation_and_sizing | 上浆棉纱输出 | 生产记录 | 批次 id；毛重与皮重；含水基准；去向 | 校准秤及转移记录。汇总转移上浆纱质量 | kg | 每批次 | 报告期 | 上浆线 | 每 1 kg 参考流 | 校准记录；转移核对 |
+| `cp_weaving_material_records` | terry_weaving | 上浆纱投入 | 织机领料记录 | 批次 id；纱线领用质量；退料；产品代码；织机 id | 校准秤及物料领用日志。按织物批次计算净领用质量 | kg | 每批次 | 报告期 | 毛圈织造区 | 每 1 kg 参考流 | 库存核对；织机票 |
+| `cp_weaving_utility_records` | terry_weaving | 织造用电 | 电表记录 | 表 id；读数；运行时间；批次 id | 分表或有记录的共用表分配。读数相减；非分表按经核实的织机运行时间分配 | kWh | 每班次 | 报告期 | 毛圈织造区 | 每 1 kg 参考流 | 表计校准；生产日志 |
+| `cp_weaving_output_records` | terry_weaving | 棉毛圈坯布输出 | 织机与检验记录 | 卷 id；毛重与皮重；幅宽；面密度；含水基准 | 校准卷秤及检验系统。汇总合格坯布卷质量 | kg | 每卷 | 报告期 | 毛圈织造区 | 每 1 kg 参考流 | 校准记录；卷检记录 |
+| `cp_weaving_scrap_records` | terry_weaving | 棉纺织边角料 | 废物转移记录 | 废物身份；容器皮重；毛重；去向；日期 | 校准废物秤及转移单。按身份和去向计算净边角料质量 | kg | 每容器 | 报告期 | 毛圈织造区 | 每 1 kg 参考流 | 校准记录；废物转移单 |
+| `cp_pretreatment_material_records` | wet_pretreatment | 坯布投入 | 批次记录 | 卷 id；投入质量；含水基准；配方 id | 校准秤及批次单。汇总投布质量 | kg | 每批次 | 报告期 | 前处理线 | 每 1 kg 参考流 | 校准记录；批次单 |
+| `cp_pretreatment_chemical_records` | wet_pretreatment | 氢氧化钠、α-淀粉酶和过氧化氢 | 配方与加料记录 | 化学品身份；浓度；批次 id；领用质量；剩余退回 | 校准加料系统及配方日志。各化学品分别计算净消耗质量 | kg | 每批次 | 报告期 | 前处理线 | 每 1 kg 参考流 | 加料校准；供应商记录；配方审批 |
+| `cp_pretreatment_utility_records` | wet_pretreatment | 前处理水和蒸汽 | 计量表记录 | 表 id；读数；单位；批次 id；时间戳 | 分表或有记录的共用表分配。读数相减并归一化至前处理输出 | kg；MJ | 每批次 | 报告期 | 前处理线 | 每 1 kg 参考流 | 表计校准；批次日志 |
+| `cp_pretreatment_output_records` | wet_pretreatment | 前处理织物输出 | 批次与检验记录 | 卷或批次 id；毛重与皮重；含水基准；处理路线 | 校准秤及转移记录。汇总合格输出质量 | kg | 每批次 | 报告期 | 前处理线 | 每 1 kg 参考流 | 校准记录；处理记录 |
+| `cp_pretreatment_wastewater_records` | wet_pretreatment | 前处理废水 | 排放记录 | 流量计读数；排放时间；用于质量换算时的密度；处理去向 | 校准流量计及排放日志。汇总实测排放并保留密度换算追溯 | kg 或 m3 | 每批次或连续 | 报告期 | 前处理线排放点 | 每 1 kg 参考流 | 流量计校准；取样和转移记录 |
+| `cp_dyeing_material_records` | reactive_dyeing | 前处理织物投入 | 染色批次记录 | 批次 id；进布质量；颜色代码；配方 id | 校准秤及批次单。汇总投布质量 | kg | 每批次 | 报告期 | 染色线 | 每 1 kg 参考流 | 校准记录；批次单 |
+| `cp_dyeing_chemical_records` | reactive_dyeing | C.I. Reactive Red 195、氯化钠和碳酸钠 | 配方与加料记录 | 化学品身份；供应商产品；浓度；领用质量；退回质量；批次 id | 校准加料设备及配方日志。各化学品身份分别计算净消耗质量 | kg | 每批次 | 报告期 | 染色线 | 每 1 kg 参考流 | 加料校准；供应商记录；签字配方 |
+| `cp_dyeing_utility_records` | reactive_dyeing | 染色水和蒸汽 | 计量表记录 | 表 id；读数；单位；批次 id；时间戳 | 分表或有记录的共用表分配。读数相减并归一化至染色输出 | kg；MJ | 每批次 | 报告期 | 染色线 | 每 1 kg 参考流 | 表计校准；批次日志 |
+| `cp_dyeing_output_records` | reactive_dyeing | 染色织物输出 | 批次与检验记录 | 批次 id；输出质量；含水基准；色光；洗涤状态 | 校准秤及检验记录。汇总合格染色输出质量 | kg | 每批次 | 报告期 | 染色线 | 每 1 kg 参考流 | 校准记录；色光与洗涤检验 |
+| `cp_dyeing_wastewater_records` | reactive_dyeing | 活性染色废水 | 排放记录 | 流量计读数；排放时间；使用时的密度；处理去向 | 校准流量计及排放日志。汇总实测排放；染浴和染后洗水去向不同时分开记录 | kg 或 m3 | 每批次或连续 | 报告期 | 染色线排放点 | 每 1 kg 参考流 | 流量计校准；取样和转移记录 |
+| `cp_finishing_material_records` | finishing_and_drying | 染色或未染色织物投入 | 后整理批次记录 | 路线 id；投入卷 id；投入质量；含水基准；整理配方 | 校准秤及批次单。每批次仅汇总一个适用投入路线 | kg | 每批次 | 报告期 | 后整理线 | 每 1 kg 参考流 | 校准记录；路线核对 |
+| `cp_finishing_utility_records` | finishing_and_drying | 后整理电力、蒸汽和天然气 | 计量表与燃料记录 | 表 id；读数；燃料量；热值来源；批次 id；运行时间 | 分表、校准燃气表或有记录的共用表分配。读数相减；使用有记录的批次或供应商热值把燃料换算为能量 | kWh；MJ | 每班次或批次 | 报告期 | 后整理与烘干线 | 每 1 kg 参考流 | 表计校准；发票；换算工作表 |
+| `cp_finishing_output_records` | finishing_and_drying | 合格成品织物与不合格织物 | 最终检验记录 | 卷 id；合格质量；不合格质量；含水基准；幅宽；面密度；颜色；整理；去向 | 校准卷秤及最终检验系统。分别汇总合格参考输出和不合格输出 | kg | 每卷 | 报告期 | 后整理线 | 每 1 kg 参考流 | 校准记录；检验记录；质量核对 |
 
 ### 计算规则
 
@@ -682,6 +724,7 @@ C.I. Reactive Red 195 是一项具体染料交换，仅在声明配方包含该�
 | `normalize_exchange_to_reference_mass` | 每项前景交换 | 同一核对生产批次的实测交换量除以合格成品织物质量 | 各协议交换记录；`cp_finishing_output_records` | 每 1 kg 成品织物的交换量 | `iso-14044-2006`; `jrc-ilcd-lca-detailed-2010` |
 | `convert_area_record_to_mass` | 按面积计量的织物 | 实测面积乘以同批次实测面密度；保留两项测量及含水基准 | 面积记录；面密度试验；幅宽记录 | kg 织物 | `jrc-ilcd-flow-format-1-1` |
 | `reconcile_fabric_mass` | 每个生产阶段 | 期初在制品加实测投入减期末在制品，等于合格输出加不合格输出加实测损失；披露任何残差 | 领料、转移、输出、边角料及库存记录 | 阶段质量平衡核对 | `jrc-ilcd-lca-detailed-2010` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

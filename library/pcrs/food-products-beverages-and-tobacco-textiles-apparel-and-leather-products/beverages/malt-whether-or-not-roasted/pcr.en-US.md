@@ -33,11 +33,11 @@ The foreground boundary starts with cereal grain received at the maltings and en
 | How much | 1,000 kg net saleable malt, excluding packaging |
 | How well | Meets the declared cereal identity, malt style, moisture, colour, extract or intended-use specification, food-safety release criteria, and packaging integrity |
 | How long or cycle | One completed production lot through release; storage duration and shelf life are declared qualifiers |
-| reference_flow_link | `cereal_malt_dried_or_roasted_at_maltings_gate` |
+| reference_flow_link | `saleable_malt` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product |
+| Reference amount | 1000 |
 | Reference product flow | Cereal malt, dried or roasted |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The foreground boundary starts with cereal grain received at the maltings and en
 | Required qualifiers | cereal species and variety; grain origin and crop year; ordinary-kilned, crystal/caramel, roasted, or smoked route; steeping and germination conditions; kilning and roasting time-temperature-moisture profile; finished moisture and colour; extract or intended-use specification where applicable; rootlet and screening destination; bulk or packaging configuration; geography; technology; data period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `cereal_malt_dried_or_roasted_at_maltings_gate`
+
+Quantity basis — 1,000 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +103,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Barley grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Barley grain
 - Applicability: Record only for a barley-malt lot.
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted barley mass from calibrated receiving scales
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -115,13 +121,15 @@ Barley grain is recorded as a separate atomic exchange at this process boundary;
 
 Wheat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Wheat grain
 - Applicability: Record only for a wheat-malt lot.
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted wheat mass from calibrated receiving scales
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -131,13 +139,15 @@ Wheat grain is recorded as a separate atomic exchange at this process boundary; 
 
 Rye grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Rye grain
 - Applicability: Record only for a rye-malt lot.
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted rye mass from calibrated receiving scales
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -147,13 +157,15 @@ Rye grain is recorded as a separate atomic exchange at this process boundary; de
 
 Oat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Oat grain
 - Applicability: Record only for an oat-malt lot.
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted oat mass from calibrated receiving scales
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -163,13 +175,15 @@ Oat grain is recorded as a separate atomic exchange at this process boundary; de
 
 Sorghum grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Sorghum grain
 - Applicability: Record only for a sorghum-malt lot.
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted sorghum mass from calibrated receiving scales
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -179,12 +193,14 @@ Sorghum grain is recorded as a separate atomic exchange at this process boundary
 
 Steeping water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Potable process water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water charged to wet steeps and germination sprays
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -194,12 +210,14 @@ Steeping water is recorded as a separate atomic exchange at this process boundar
 
 Electricity for the malting line is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or sub-metered electricity for handling, aeration, turning, pumps, fans, controls, and refrigeration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -209,12 +227,14 @@ Electricity for the malting line is recorded as a separate atomic exchange at th
 
 Purchased steam for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased steam delivered to kiln heat exchangers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -224,12 +244,14 @@ Purchased steam for kilning is recorded as a separate atomic exchange at this pr
 
 Purchased heat for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Purchased heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered non-steam heat delivered to the kiln
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -239,12 +261,14 @@ Purchased heat for kilning is recorded as a separate atomic exchange at this pro
 
 Natural gas combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural gas on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -254,12 +278,14 @@ Natural gas combusted for kilning is recorded as a separate atomic exchange at t
 
 Gas oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Gas oil
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered gas-oil use on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -269,12 +295,14 @@ Gas oil combusted for kilning is recorded as a separate atomic exchange at this 
 
 Fuel oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Fuel oil
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered fuel-oil use on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -284,12 +312,14 @@ Fuel oil combusted for kilning is recorded as a separate atomic exchange at this
 
 Ammonia refrigerant makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass / kg
 - Amount rule: Makeup mass assigned from refrigeration service and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -299,12 +329,14 @@ Ammonia refrigerant makeup is recorded as a separate atomic exchange at this pro
 
 Refrigerant R134a makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Refrigerant R134a
 - Flow property / unit: Mass / kg
 - Amount rule: Makeup mass assigned from refrigeration service and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -314,12 +346,14 @@ Refrigerant R134a makeup is recorded as a separate atomic exchange at this proce
 
 Refrigerant R404A makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Refrigerant R404A
 - Flow property / unit: Mass / kg
 - Amount rule: Makeup mass assigned from refrigeration service and stock records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -333,12 +367,14 @@ Refrigerant R404A makeup is recorded as a separate atomic exchange at this proce
 
 Kilned or green malt transferred is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Cereal malt, declared intermediate state
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with moisture and route state recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -350,12 +386,14 @@ Kilned or green malt transferred is recorded as a separate atomic exchange at th
 
 Cereal screenings is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Cereal screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured screenings mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -365,12 +403,14 @@ Cereal screenings is recorded as a separate atomic exchange at this process boun
 
 Collected cereal dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Cereal dust waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dust removed from aspiration and filtration equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -380,12 +420,14 @@ Collected cereal dust is recorded as a separate atomic exchange at this process 
 
 Spent steep water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Malting steep wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -397,12 +439,14 @@ Spent steep water is recorded as a separate atomic exchange at this process boun
 
 Fossil carbon dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately for each fuel from measured use and an approved factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -412,12 +456,14 @@ Fossil carbon dioxide from kiln combustion is recorded as a separate atomic exch
 
 Biogenic carbon dioxide from germination is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or carbon-mass-balance estimate of grain respiration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -427,12 +473,14 @@ Biogenic carbon dioxide from germination is recorded as a separate atomic exchan
 
 Nitrogen oxides from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -442,12 +490,14 @@ Nitrogen oxides from kiln combustion is recorded as a separate atomic exchange a
 
 Sulfur dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or sulfur-content calculation for the actual fuel
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -457,12 +507,14 @@ Sulfur dioxide from kiln combustion is recorded as a separate atomic exchange at
 
 Particulate matter from handling and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured channelled and estimated fugitive particulate mass after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -472,12 +524,14 @@ Particulate matter from handling and kilning is recorded as a separate atomic ex
 
 Non-methane volatile organic compounds from germination and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured channelled mass or documented estimate for included vents
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -487,12 +541,14 @@ Non-methane volatile organic compounds from germination and kilning is recorded 
 
 Ammonia refrigerant released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant loss from stock reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -502,12 +558,14 @@ Ammonia refrigerant released to air is recorded as a separate atomic exchange at
 
 Refrigerant R134a released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Refrigerant R134a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant loss from stock reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -517,12 +575,14 @@ Refrigerant R134a released to air is recorded as a separate atomic exchange at t
 
 Refrigerant R404A released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Refrigerant R404A to air
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant loss from stock reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -538,13 +598,15 @@ Refrigerant R404A released to air is recorded as a separate atomic exchange at t
 
 Green malt for crystal-malt roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Green cereal malt
 - Applicability: Crystal/caramel route only.
 - Flow property / unit: Mass / kg
 - Amount rule: Measured green-malt charge with moisture recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_batch_records`
@@ -554,13 +616,15 @@ Green malt for crystal-malt roasting is recorded as a separate atomic exchange a
 
 Kilned malt for dry roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Kilned cereal malt
 - Applicability: Dry roasted-malt route only.
 - Flow property / unit: Mass / kg
 - Amount rule: Measured kilned-malt charge with moisture recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_batch_records`
@@ -570,12 +634,14 @@ Kilned malt for dry roasting is recorded as a separate atomic exchange at this p
 
 Electricity for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for roaster drives, fans, aspiration, and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -585,12 +651,14 @@ Electricity for roasting is recorded as a separate atomic exchange at this proce
 
 Natural gas combusted for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural gas on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -604,12 +672,14 @@ Natural gas combusted for roasting is recorded as a separate atomic exchange at 
 
 Roasted malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Roasted cereal malt
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cooled output with moisture, colour, and roast profile recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_batch_records`
@@ -621,12 +691,14 @@ Roasted malt is recorded as a separate atomic exchange at this process boundary;
 
 Fossil carbon dioxide from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from measured roasting fuel by fuel type
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -636,12 +708,14 @@ Fossil carbon dioxide from roasting is recorded as a separate atomic exchange at
 
 Particulate matter from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated discharge after aspiration controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -651,12 +725,14 @@ Particulate matter from roasting is recorded as a separate atomic exchange at th
 
 Non-methane volatile organic compounds from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured channelled discharge or documented estimate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -672,12 +748,14 @@ Non-methane volatile organic compounds from roasting is recorded as a separate a
 
 Electricity for finishing and dispatch is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for cooling, deculming, conveying, blending, storage ventilation, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -687,12 +765,14 @@ Electricity for finishing and dispatch is recorded as a separate atomic exchange
 
 Paper sack is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Paper sack
 - Flow property / unit: Mass / kg
 - Amount rule: Placed-on-market paper-sack mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -702,12 +782,14 @@ Paper sack is recorded as a separate atomic exchange at this process boundary; d
 
 Polyethylene liner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Polyethylene liner
 - Flow property / unit: Mass / kg
 - Amount rule: Placed-on-market liner mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -717,12 +799,14 @@ Polyethylene liner is recorded as a separate atomic exchange at this process bou
 
 Polypropylene flexible intermediate bulk container is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Polypropylene flexible intermediate bulk container
 - Flow property / unit: Mass / kg
 - Amount rule: Placed-on-market FIBC mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -732,12 +816,14 @@ Polypropylene flexible intermediate bulk container is recorded as a separate ato
 
 Corrugated cardboard is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Corrugated cardboard
 - Flow property / unit: Mass / kg
 - Amount rule: Placed-on-market corrugated-board mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -747,12 +833,14 @@ Corrugated cardboard is recorded as a separate atomic exchange at this process b
 
 Polyethylene stretch film is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: Placed-on-market stretch-film mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -762,12 +850,14 @@ Polyethylene stretch film is recorded as a separate atomic exchange at this proc
 
 Wood pallet is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Wood pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Net new or loss-replacement pallet mass assigned to dispatched malt
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -781,12 +871,14 @@ Wood pallet is recorded as a separate atomic exchange at this process boundary; 
 
 Saleable cereal malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Output measurement — 1,000 kg released net malt after rootlet removal, dust and reject losses.
+
 - Selected flow: Cereal malt, dried or roasted
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg released net malt after rootlet removal, dust and reject losses
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -795,12 +887,14 @@ Saleable cereal malt is recorded as a separate atomic exchange at this process b
 
 Malt rootlets sold as feed material is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Malt rootlets
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rootlet mass by destination; classify as co-product only when transferred for beneficial use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -812,12 +906,14 @@ Malt rootlets sold as feed material is recorded as a separate atomic exchange at
 
 Off-specification malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Off-specification cereal malt waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected malt mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -827,12 +923,14 @@ Off-specification malt is recorded as a separate atomic exchange at this process
 
 Collected malt dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Malt dust waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dust removed during deculming, conveying, blending, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -844,12 +942,14 @@ Collected malt dust is recorded as a separate atomic exchange at this process bo
 
 Particulate matter from finishing is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured channelled and estimated fugitive mass after dust controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -865,12 +965,14 @@ Particulate matter from finishing is recorded as a separate atomic exchange at t
 
 Sanitation water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Potable process water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water used for cleaning and disinfection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -880,12 +982,14 @@ Sanitation water is recorded as a separate atomic exchange at this process bound
 
 Sodium hydroxide cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Active sodium-hydroxide mass from issued formulation and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -895,12 +999,14 @@ Sodium hydroxide cleaner is recorded as a separate atomic exchange at this proce
 
 Nitric acid cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Active nitric-acid mass from issued formulation and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -910,12 +1016,14 @@ Nitric acid cleaner is recorded as a separate atomic exchange at this process bo
 
 Peracetic acid disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Active peracetic-acid mass from issued formulation and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -925,12 +1033,14 @@ Peracetic acid disinfectant is recorded as a separate atomic exchange at this pr
 
 Sodium hypochlorite disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass / kg
 - Amount rule: Active sodium-hypochlorite mass from issued formulation and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -940,12 +1050,14 @@ Sodium hypochlorite disinfectant is recorded as a separate atomic exchange at th
 
 Electricity for wastewater treatment is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or allocated electricity for attributable treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -959,12 +1071,14 @@ Electricity for wastewater treatment is recorded as a separate atomic exchange a
 
 Maltings wastewater is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Maltings wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered wastewater sent to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -974,12 +1088,14 @@ Maltings wastewater is recorded as a separate atomic exchange at this process bo
 
 Wastewater treatment sludge is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Wastewater treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet and dry sludge mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -989,12 +1105,14 @@ Wastewater treatment sludge is recorded as a separate atomic exchange at this pr
 
 Empty chemical container waste is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Empty chemical container waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded container mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -1006,12 +1124,14 @@ Empty chemical container waste is recorded as a separate atomic exchange at this
 
 Chemical oxygen demand to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
 - Amount rule: Matched discharge volume multiplied by COD concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1021,12 +1141,14 @@ Chemical oxygen demand to water is recorded as a separate atomic exchange at thi
 
 Total nitrogen to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
 - Amount rule: Matched discharge volume multiplied by total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1036,12 +1158,14 @@ Total nitrogen to water is recorded as a separate atomic exchange at this proces
 
 Total phosphorus to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
 - Amount rule: Matched discharge volume multiplied by total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1051,12 +1175,14 @@ Total phosphorus to water is recorded as a separate atomic exchange at this proc
 
 Total suspended solids to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below.
 
+Source basis — per 1,000 kg net saleable malt.
+
 - Selected flow: Total suspended solids to water
 - Flow property / unit: Mass / kg
 - Amount rule: Matched discharge volume multiplied by total-suspended-solids concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable malt
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1072,22 +1198,24 @@ Total suspended solids to water is recorded as a separate atomic exchange at thi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `base_malt_production`; `finishing_dispatch` | cereal inputs, intermediate malt, saleable malt | weighbridge, batch and laboratory records | species; variety; lot; wet mass; moisture; transfer/output mass; rejects | calibrated scales and malt-specific moisture test | kg; % | each lot/batch | representative 12 months or full campaign | all included lines | moisture-correct only when dry-matter comparison is required; normalise to released malt | calibration, laboratory method, reconciliation |
+| `cp_material_mass_balance` | `base_malt_production`; `finishing_dispatch` | cereal inputs, intermediate malt, saleable malt | weighbridge, batch and laboratory records | species; variety; lot; wet mass; moisture; transfer/output mass; rejects | calibrated scales and malt-specific moisture test. moisture-correct only when dry-matter comparison is required; normalise to released malt | kg; % | each lot/batch | representative 12 months or full campaign | all included lines | per 1000 kg reference flow | calibration, laboratory method, reconciliation |
 | `cp_route_conditions` | `base_malt_production`; `roasting` | steeping, germination, kilning, roasting | control-system historian and batch sheet | wet/dry periods; temperature; grain moisture; airflow; duration; kiln/roast profile; colour | direct sensors and batch records | h; °C; %; airflow unit | continuous plus batch release | every represented batch | each vessel/kiln/roaster | retain profiles and mass-weight batches | sensor calibration, release record |
-| `cp_water_records` | all | steeping and sanitation water | meter and batch ticket | meter start/end; purpose; batch; reuse; discharge | calibrated sub-meter or batch measurement | kg or m3 | each batch/daily | representative period | each use area | sum by purpose; do not net reused water without both transfers | meter calibration and water-quality record |
-| `cp_energy_records` | all | electricity, steam, purchased heat | utility meters and invoices | carrier; meter; quantity; unit; pressure/temperature for steam/heat | calibrated meter and invoice reconciliation | kWh or MJ | continuous/monthly | representative period | all included equipment | allocate shared use by defensible operating driver | meter checks and invoice reconciliation |
-| `cp_fuel_records` | `base_malt_production`; `roasting` | each fuel | meter, tank and invoice | fuel identity; quantity; density; heating-value basis; batch/period | calibrated meter or stock balance | kg, m3, MJ | daily/monthly | representative period | each combustion unit | convert each fuel separately to MJ | invoice, stock and heating-value evidence |
-| `cp_refrigerant_records` | `base_malt_production` | each refrigerant | equipment and service log | chemical; charge; additions; recovery; disposal; leak event | annual stock reconciliation | kg | each service event/annual | representative period | each circuit | loss = additions + opening stock - recovered - closing stock | signed service logs |
-| `cp_roasting_batch_records` | `roasting` | roasted-route materials and output | batch and laboratory record | input state/mass/moisture; time-temperature profile; output mass/moisture/colour | scales, historian and EBC/declared tests | kg; %; °C; h; colour unit | each batch | all represented roast batches | each roaster and specialty-malt line | mass-weight by saleable output | test method and batch release |
-| `cp_packaging_records` | `finishing_dispatch` | each packaging component | bill of materials and issue record | component; material; unit mass; count; reuse/loss | supplier mass plus line count | kg | each SKU/batch | representative period | all dispatch forms | component mass × net count, with reuse separately modelled | supplier specification and count reconciliation |
-| `cp_chemical_records` | `sanitation_wastewater` | each cleaner/disinfectant | issue, concentration and sanitation log | product; active ingredient; concentration; issued mass; returned mass; use | inventory reconciliation | kg active substance | each sanitation event | representative period | all included systems | active mass = net formulation mass × active fraction | SDS/specification and issue log |
-| `cp_residue_records` | all | each co-product and waste | scales and transfer notes | residue identity; wet/dry mass; moisture; destination; revenue/status | calibrated scale and destination record | kg | each transfer | representative period | all included lines | aggregate separately by identity and destination | weigh ticket and receiver evidence |
-| `cp_wastewater_records` | `base_malt_production`; `sanitation_wastewater` | wastewater and each pollutant | flow meter and matched sample | volume; COD; TN; TP; TSS; sampling time; destination | continuous flow plus representative composite sample | m3; mg/L; kg | continuous and permit/sample frequency | representative period | each outfall | load = matched volume × concentration | laboratory accreditation and flow calibration |
-| `cp_air_emissions` | `base_malt_production`; `roasting`; `finishing_dispatch` | each direct air emission | stack test, CEMS, dust capture and fuel record | source; operating time; flow; concentration; fuel; control efficiency | direct measurement preferred; approved factor otherwise | kg | permit frequency and each represented fuel/route | representative period | each source | calculate each pollutant separately | test report, factor reference and operating log |
+| `cp_water_records` | all | steeping and sanitation water | meter and batch ticket | meter start/end; purpose; batch; reuse; discharge | calibrated sub-meter or batch measurement. sum by purpose; do not net reused water without both transfers | kg or m3 | each batch/daily | representative period | each use area | per 1000 kg reference flow | meter calibration and water-quality record |
+| `cp_energy_records` | all | electricity, steam, purchased heat | utility meters and invoices | carrier; meter; quantity; unit; pressure/temperature for steam/heat | calibrated meter and invoice reconciliation. allocate shared use by defensible operating driver | kWh or MJ | continuous/monthly | representative period | all included equipment | per 1000 kg reference flow | meter checks and invoice reconciliation |
+| `cp_fuel_records` | `base_malt_production`; `roasting` | each fuel | meter, tank and invoice | fuel identity; quantity; density; heating-value basis; batch/period | calibrated meter or stock balance. convert each fuel separately to MJ | kg, m3, MJ | daily/monthly | representative period | each combustion unit | per 1000 kg reference flow | invoice, stock and heating-value evidence |
+| `cp_refrigerant_records` | `base_malt_production` | each refrigerant | equipment and service log | chemical; charge; additions; recovery; disposal; leak event | annual stock reconciliation. loss = additions + opening stock - recovered - closing stock | kg | each service event/annual | representative period | each circuit | per 1000 kg reference flow | signed service logs |
+| `cp_roasting_batch_records` | `roasting` | roasted-route materials and output | batch and laboratory record | input state/mass/moisture; time-temperature profile; output mass/moisture/colour | scales, historian and EBC/declared tests. mass-weight by saleable output | kg; %; °C; h; colour unit | each batch | all represented roast batches | each roaster and specialty-malt line | per 1000 kg reference flow | test method and batch release |
+| `cp_packaging_records` | `finishing_dispatch` | each packaging component | bill of materials and issue record | component; material; unit mass; count; reuse/loss | supplier mass plus line count. component mass × net count, with reuse separately modelled | kg | each SKU/batch | representative period | all dispatch forms | per 1000 kg reference flow | supplier specification and count reconciliation |
+| `cp_chemical_records` | `sanitation_wastewater` | each cleaner/disinfectant | issue, concentration and sanitation log | product; active ingredient; concentration; issued mass; returned mass; use | inventory reconciliation. active mass = net formulation mass × active fraction | kg active substance | each sanitation event | representative period | all included systems | per 1000 kg reference flow | SDS/specification and issue log |
+| `cp_residue_records` | all | each co-product and waste | scales and transfer notes | residue identity; wet/dry mass; moisture; destination; revenue/status | calibrated scale and destination record. aggregate separately by identity and destination | kg | each transfer | representative period | all included lines | per 1000 kg reference flow | weigh ticket and receiver evidence |
+| `cp_wastewater_records` | `base_malt_production`; `sanitation_wastewater` | wastewater and each pollutant | flow meter and matched sample | volume; COD; TN; TP; TSS; sampling time; destination | continuous flow plus representative composite sample. load = matched volume × concentration | m3; mg/L; kg | continuous and permit/sample frequency | representative period | each outfall | per 1000 kg reference flow | laboratory accreditation and flow calibration |
+| `cp_air_emissions` | `base_malt_production`; `roasting`; `finishing_dispatch` | each direct air emission | stack test, CEMS, dust capture and fuel record | source; operating time; flow; concentration; fuel; control efficiency | direct measurement preferred; approved factor otherwise. calculate each pollutant separately | kg | permit frequency and each represented fuel/route | representative period | each source | per 1000 kg reference flow | test report, factor reference and operating log |
 
 ### Calculation Rules
 

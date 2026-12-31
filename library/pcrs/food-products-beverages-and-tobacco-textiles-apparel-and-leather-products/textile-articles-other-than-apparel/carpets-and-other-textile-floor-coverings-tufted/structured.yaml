@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of accepted finished product at the factory gate."
   how_well: "Declare pile fibre and recycled content, pile construction, primary and secondary backing, backing chemistry, product format, mass per area, pile mass per area, dimensions, surface treatment, performance grade and applicable product specification."
   how_long_or_cycle: "One factory-gate production cycle; no service-life equivalence is asserted unless the data package adds verified use-performance and service-life evidence."
-  reference_flow_link: "The functional unit is realized by exactly 1 kg of the reference product flow below."
+  reference_flow_link: "ref_finished_tufted_carpet"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased material and energy exchange to a dataset matching the declared grade, formulation, recycled content, geography and delivery state. Unmatched proxies must be disclosed and must not overwrite the foreground identity."
   disclosure: "Declare site and period, product mix, pile and backing construction, integrated versus purchased upstream operations, coating formulation and solids, thermal route, emission-control route, rejected output, packaging boundary, allocation method and every data gap."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Carpets and other textile floor coverings, tufted"
     uuid: "a01ef31e-fdc6-48be-a681-0a418c22c0cc"
@@ -147,7 +147,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -185,7 +185,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -223,7 +223,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -242,7 +242,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -255,14 +255,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Metered electricity powers the tufting machines and directly associated yarn-feed and extraction equipment."
+          description: "Metered electricity powers the tufting machines and directly associated yarn-feed and extraction equipment. Source basis — per 1 kg tufted greige carpet output."
           amount:
             expression: "submetered electricity for the tufting line or reconciled site-meter electricity assigned by measured machine operating hours and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg tufted greige carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tufting_electricity
@@ -280,14 +280,14 @@ process_inventory:
           name: "Unbacked tufted greige carpet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This internal product is the measured tufted pile and primary-backing structure before backing compound is applied."
+          description: "This internal product is the measured tufted pile and primary-backing structure before backing compound is applied. Source basis — per tufting reporting period."
           amount:
             expression: "measured transferred mass at the tufting-to-backing handoff"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per tufting reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_tufting_materials
@@ -300,14 +300,14 @@ process_inventory:
           name: "Tufting yarn trim waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This is the physically segregated yarn offcut and tufting-startup trim stream for the declared pile-fibre route."
+          description: "This is the physically segregated yarn offcut and tufting-startup trim stream for the declared pile-fibre route. Source basis — per 1 kg tufted greige carpet output."
           amount:
             expression: "measured mass sent to the declared reuse, recycling, treatment or disposal destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg tufted greige carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -325,14 +325,14 @@ process_inventory:
           name: "Unbacked tufted greige carpet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The unbacked tufted intermediate crosses into the backing line as a separately reconciled internal product."
+          description: "The unbacked tufted intermediate crosses into the backing line as a separately reconciled internal product. Source basis — per backing reporting period."
           amount:
             expression: "measured received mass at the backing-line handoff"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per backing reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_materials
@@ -350,7 +350,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -370,7 +370,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,7 +389,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -408,7 +408,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -427,7 +427,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -440,14 +440,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Metered electricity powers compound mixing, coating, lamination drives, fans and associated control equipment."
+          description: "Metered electricity powers compound mixing, coating, lamination drives, fans and associated control equipment. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "backing-line submeter total or reconciled site-meter electricity assigned by measured operating hours and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_energy
@@ -459,14 +459,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Natural gas is recorded only when combusted for the declared drying or curing route and remains separate from electricity."
+          description: "Natural gas is recorded only when combusted for the declared drying or curing route and remains separate from electricity. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "metered gas volume converted with the supplier- or meter-period-specific net calorific value"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_energy
@@ -485,14 +485,14 @@ process_inventory:
           name: "Backed tufted carpet, unfinished"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This internal product is the dried or cured backed construction transferred to finishing before final release."
+          description: "This internal product is the dried or cured backed construction transferred to finishing before final release. Source basis — per backing reporting period."
           amount:
             expression: "measured transferred mass at the backing-to-finishing handoff"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per backing reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_materials
@@ -505,14 +505,14 @@ process_inventory:
           name: "Waste SBR-latex and calcium-carbonate backing compound"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This is one physically segregated residual backing-compound stream from an SBR-latex and calcium-carbonate route; other formulations require their own separately named waste card in the foreground package."
+          description: "This is one physically segregated residual backing-compound stream from an SBR-latex and calcium-carbonate route; other formulations require their own separately named waste card in the foreground package. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured residual mass sent to the declared recovery, treatment or disposal destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -524,14 +524,14 @@ process_inventory:
           name: "Coating-equipment washwater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste flow is the separately collected aqueous washwater from backing-compound and coating-equipment cleaning, with destination declared."
+          description: "This waste flow is the separately collected aqueous washwater from backing-compound and coating-equipment cleaning, with destination declared. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "metered or tank-volume discharge transferred to on-site or off-site wastewater treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_wastewater
@@ -544,14 +544,14 @@ process_inventory:
           name: "Styrene to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Styrene is recorded when identified as relevant from the declared SBR-latex coating and curing route; do not substitute total VOC for this substance row."
+          description: "Styrene is recorded when identified as relevant from the declared SBR-latex coating and curing route; do not substitute total VOC for this substance row. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured mass emission from the declared air-emission point for the production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_air_emissions
@@ -564,14 +564,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia is recorded only when the formulation or curing chemistry and the input-output inventory identify it as relevant."
+          description: "Ammonia is recorded only when the formulation or curing chemistry and the input-output inventory identify it as relevant. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured mass emission from the declared air-emission point for the production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_air_emissions
@@ -583,14 +583,14 @@ process_inventory:
           name: "Formaldehyde to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Formaldehyde is recorded only when the formulation and site input-output inventory identify it as relevant to coating or thermal treatment."
+          description: "Formaldehyde is recorded only when the formulation and site input-output inventory identify it as relevant to coating or thermal treatment. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured mass emission from the declared air-emission point for the production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_air_emissions
@@ -602,14 +602,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from on-site natural-gas combustion is recorded as a direct emission when gas is combusted within the foreground boundary."
+          description: "Fossil carbon dioxide from on-site natural-gas combustion is recorded as a direct emission when gas is combusted within the foreground boundary. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured stack mass or facility-verified direct-emission inventory reconciled to the metered natural-gas record"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_air_emissions
@@ -621,14 +621,14 @@ process_inventory:
           name: "Calcium carbonate dust to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calcium carbonate dust is recorded when filler unloading or handling creates a measured direct release to the declared receiving-air compartment."
+          description: "Calcium carbonate dust is recorded when filler unloading or handling creates a measured direct release to the declared receiving-air compartment. Source basis — per 1 kg backed tufted carpet output."
           amount:
             expression: "measured mass emission from the declared dust-emission point for the production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg backed tufted carpet output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_backing_air_emissions
@@ -645,14 +645,14 @@ process_inventory:
           name: "Backed tufted carpet, unfinished"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The backed intermediate crosses into finishing as a separately reconciled internal product."
+          description: "The backed intermediate crosses into finishing as a separately reconciled internal product. Source basis — per finishing reporting period."
           amount:
             expression: "measured received mass at the finishing-line handoff"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finishing reporting period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_materials
@@ -670,7 +670,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -689,7 +689,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -707,7 +707,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -725,7 +725,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -744,14 +744,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "a01ef31e-fdc6-48be-a681-0a418c22c0cc"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
-          description: "This is the sole quantitative reference output after final inspection and acceptance. Removable shipping packaging is not included in its net mass."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
+          description: "This is the sole quantitative reference output after final inspection and acceptance. Removable shipping packaging is not included in its net mass. Output measurement — measured accepted net finished-product mass, normalized to exactly 1 kg reference output."
           amount:
-            expression: "measured accepted net finished-product mass, normalized to exactly 1 kg reference output"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -770,7 +770,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -789,7 +789,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -807,7 +807,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished tufted floor covering"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -853,108 +853,108 @@ dataset_production:
       flow_role: "pile yarn, primary backing, greige output and returned unused material"
       record_type: "scale, warehouse issue, return and transfer records"
       raw_fields: "material identity; lot; fibre grade; recycled content; issued mass; returned mass; backing area; measured mass per area; greige transfer mass; timestamp"
-      collection_method: "calibrated scale and reconciled warehouse/line records"
+      collection_method: "calibrated scale and reconciled warehouse/line records. sum net issued input and transferred output by homogeneous product route before normalization"
       unit: "kg and m2"
       frequency: "each lot or shift"
       temporal_coverage: "representative production period, normally at least 12 consecutive months"
       site_scope: "every included tufting line"
-      aggregation_rule: "sum net issued input and transferred output by homogeneous product route before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; stock reconciliation; lot traceability; signed transfer records"
     - protocol_id: cp_tufting_electricity
       process_id: "tufting"
       flow_role: "electricity"
       record_type: "submeter or site-meter record"
       raw_fields: "meter id; start and end reading; interval; line operating hours; rated load where allocation is needed; production route"
-      collection_method: "direct submeter preferred; otherwise reconciled causal allocation"
+      collection_method: "direct submeter preferred; otherwise reconciled causal allocation. sum metered electricity or allocate reconciled site total with documented driver"
       unit: "kWh"
       frequency: "continuous or each shift"
       temporal_coverage: "same period as production"
       site_scope: "every included tufting line"
-      aggregation_rule: "sum metered electricity or allocate reconciled site total with documented driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; energy reconciliation; operating log"
     - protocol_id: cp_backing_materials
       process_id: "backing_and_curing"
       flow_role: "greige input, latex, filler, secondary backing and backed output"
       record_type: "batch sheet, scale, tank, silo, warehouse and transfer records"
       raw_fields: "material identity; formulation; wet mass; solids fraction; filler mass; backing area and mass per area; returned mass; backed transfer mass"
-      collection_method: "calibrated scales, tank/silo readings and batch reconciliation"
+      collection_method: "calibrated scales, tank/silo readings and batch reconciliation. sum by declared backing formulation and route before normalization"
       unit: "kg and m2"
       frequency: "each batch or shift"
       temporal_coverage: "same period as production"
       site_scope: "every included backing and curing line"
-      aggregation_rule: "sum by declared backing formulation and route before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "batch authorization; calibration; stock reconciliation; formulation revision"
     - protocol_id: cp_backing_water
       process_id: "backing_and_curing"
       flow_role: "process water"
       record_type: "flowmeter or batch-sheet record"
       raw_fields: "meter id; batch id; charged volume; water source; treatment grade; timestamp"
-      collection_method: "direct meter or verified batch vessel volume"
+      collection_method: "direct meter or verified batch vessel volume. sum intentional process-water charge separately from washwater"
       unit: "m3"
       frequency: "each batch or daily"
       temporal_coverage: "same period as production"
       site_scope: "every included backing and curing line"
-      aggregation_rule: "sum intentional process-water charge separately from washwater"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; batch sheet; water balance"
     - protocol_id: cp_backing_energy
       process_id: "backing_and_curing"
       flow_role: "electricity and natural gas"
       record_type: "electricity and gas meter records"
       raw_fields: "meter id; readings; energy unit; gas volume; net calorific value; oven hours; throughput; route"
-      collection_method: "direct line meters preferred; otherwise reconciled causal allocation"
+      collection_method: "direct line meters preferred; otherwise reconciled causal allocation. keep each carrier separate; convert gas using period-specific net calorific value"
       unit: "kWh, m3 and MJ"
       frequency: "continuous or each shift"
       temporal_coverage: "same period as production"
       site_scope: "every included backing and curing line"
-      aggregation_rule: "keep each carrier separate; convert gas using period-specific net calorific value"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; supplier statement; energy balance; oven log"
     - protocol_id: cp_backing_wastewater
       process_id: "backing_and_curing"
       flow_role: "coating-equipment washwater"
       record_type: "flowmeter, tank-transfer and wastewater records"
       raw_fields: "source operation; volume; pH; solids or COD where monitored; destination; transfer date"
-      collection_method: "metered discharge or calibrated tank volume at transfer"
+      collection_method: "metered discharge or calibrated tank volume at transfer. sum only the separately identified coating-equipment washwater stream"
       unit: "m3"
       frequency: "each cleaning event or discharge"
       temporal_coverage: "same period as production"
       site_scope: "every included coating-equipment cleaning and discharge point"
-      aggregation_rule: "sum only the separately identified coating-equipment washwater stream"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; transfer manifest; laboratory chain of custody where sampled"
     - protocol_id: cp_backing_air_emissions
       process_id: "backing_and_curing"
       flow_role: "substance-specific direct air release"
       record_type: "stack test, continuous monitor or verified facility emission record"
       raw_fields: "substance; emission point; receiving compartment; sampling period; gas flow; concentration; mass emission; production throughput; control status"
-      collection_method: "applicable standardized measurement or verified site inventory"
+      collection_method: "applicable standardized measurement or verified site inventory. calculate or record each substance mass separately and normalize by backed output"
       unit: "kg"
       frequency: "each required monitoring event and annual reconciliation"
       temporal_coverage: "representative normal operations and relevant highest-emission state"
       site_scope: "every relevant coating, curing, filler-handling or combustion emission point"
-      aggregation_rule: "calculate or record each substance mass separately and normalize by backed output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "sampling plan; laboratory report; monitor QA; control-device log; production linkage"
     - protocol_id: cp_finishing_materials
       process_id: "finishing_and_packaging"
       flow_role: "backed input and packaging materials"
       record_type: "scale, packaging issue, return and shipment records"
       raw_fields: "backed input mass; film mass; core mass; pallet count and mass; returned packaging; shipment id"
-      collection_method: "calibrated scale and reconciled packaging/dispatch records"
+      collection_method: "calibrated scale and reconciled packaging/dispatch records. sum consumed or non-returned packaging separately from net product"
       unit: "kg and item"
       frequency: "each shift or shipment"
       temporal_coverage: "same period as production"
       site_scope: "every included finishing and packaging line"
-      aggregation_rule: "sum consumed or non-returned packaging separately from net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; stock reconciliation; dispatch record; pallet-return ledger"
     - protocol_id: cp_finishing_electricity
       process_id: "finishing_and_packaging"
       flow_role: "electricity"
       record_type: "submeter or site-meter record"
       raw_fields: "meter id; readings; interval; equipment hours; accepted output"
-      collection_method: "direct submeter preferred; otherwise reconciled causal allocation"
+      collection_method: "direct submeter preferred; otherwise reconciled causal allocation. sum metered electricity or allocate reconciled total with documented driver"
       unit: "kWh"
       frequency: "continuous or each shift"
       temporal_coverage: "same period as production"
       site_scope: "every included finishing and packaging line"
-      aggregation_rule: "sum metered electricity or allocate reconciled total with documented driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; energy reconciliation; equipment log"
     - protocol_id: cp_final_product_release
       process_id: "finishing_and_packaging"
@@ -973,12 +973,12 @@ dataset_production:
       flow_role: "each separately named waste output"
       record_type: "scale ticket, container log and transfer manifest"
       raw_fields: "waste identity; source process; mass; contamination state; destination; treatment code; date"
-      collection_method: "direct weighing at source or verified transfer scale"
+      collection_method: "direct weighing at source or verified transfer scale. sum each physical waste stream and destination separately; no avoided-burden netting"
       unit: "kg"
       frequency: "each container or transfer"
       temporal_coverage: "same period as production"
       site_scope: "every included site and waste storage or transfer point"
-      aggregation_rule: "sum each physical waste stream and destination separately; no avoided-burden netting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale ticket; licensed transfer manifest; stock balance"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1026,6 +1026,15 @@ dataset_production:
       output: "process-specific mass-balance residual and explanation"
       source_ids:
         - eu-textiles-bat-2022
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and represented mix"
@@ -1158,19 +1167,19 @@ data_sources:
     used_for: "Functional unit and reference flow, system boundary, company-specific data, allocation, recycling disclosure and data-quality rules."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ad32f33dd6f9428bf11616ef678eb806a0c9bb843f0ed82d3c26ab8eb31d1967"
+  source_sha256: "sha256:63d9023f24d7a277f041a8f4855edc541c47ba1e3b7c077b0552d2876cdad879"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6358"
+    - unit_id: "normative_6404"
       family: "system_boundary"
       span:
         start:
-          offset: 6358
-          line: 60
+          offset: 6404
+          line: 62
           column: 1
         end:
-          offset: 9467
-          line: 81
+          offset: 9513
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | carpet-plant foreground | Include tufting, backing-compound preparation, coating or lamination, drying or curing, finishing, cutting, inspection, packaging, directly associated utilities, generated wastes, wastewater and direct emissions under operational control. | `us-epa-fabric-coating-1998`; `eu-textiles-bat-2022` |\n| `boundary_purchased_inputs` | purchased yarn, backing, chemicals, fuels and packaging | Keep every purchased input as a visible atomic product exchange and link it to an upstream dataset that matches declared material grade, recycled content, geography and supply state. | `eu-pef-2021`; `iso-14044-2006` |\n| `boundary_integrated_upstream` | site-integrated yarn, backing, dyeing, printing or finish preparation | Include the integrated operation as a separately traceable foreground process when controlled by the reporting site; otherwise do not fold its burdens into tufting by an undocumented estimate. | `eu-textiles-bref-2023`; `eu-textiles-bat-2022` |\n| `boundary_direct_releases` | coating, curing and on-site combustion | Record relevant measured direct air emissions, wastewater transfers and wastes separately from upstream fuel or chemical production. Applicability follows the declared formulation, thermal route and site input-output inventory. | `eu-textiles-bat-2022`; `us-epa-carpet-air-emissions-2002` |\n| `boundary_exclusions` | factory-gate dataset | Exclude capital equipment, building construction, distribution beyond the factory gate, installation, use, maintenance and end-of-life unless the study goal explicitly adds them as separately disclosed modules. | `eu-pef-2021`; `iso-14044-2006` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished pile yarn, primary backing, backing chemicals, secondary backing where used, utilities and packaging materials received at the carpet manufacturing site. |\n| starting_condition_role | Purchased upstream inputs entering factory-gate tufted-floor-covering production. |\n| product_classification_scope | CPC 3.0 subclass 27230 only; upstream yarn, polymer, latex, filler, backing, energy and packaging retain their own product identities. |\n| recursive_input_rule | A purchased tufted carpet or tufted-carpet intermediate used as an input remains an explicit product input with its own upstream dataset; do not recursively apply this PCR to hide that input inside the current output. |\n| upstream_dataset_requirement | Link each purchased material and energy exchange to a dataset matching the declared grade, formulation, recycled content, geography and delivery state. Unmatched proxies must be disclosed and must not overwrite the foreground identity. |\n| disclosure | Declare site and period, product mix, pile and backing construction, integrated versus purchased upstream operations, coating formulation and solids, thermal route, emission-control route, rejected output, packaging boundary, allocation method and every data gap. |\n\n"
       headings:
@@ -1189,12 +1198,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6358
-              line: 60
+              offset: 6404
+              line: 62
               column: 1
             end:
-              offset: 6379
-              line: 60
+              offset: 6425
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1209,16 +1218,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36092"
+    - unit_id: "normative_36307"
       family: "allocation"
       span:
         start:
-          offset: 36092
-          line: 649
+          offset: 36307
+          line: 683
           column: 1
         end:
-          offset: 37987
-          line: 659
+          offset: 38202
+          line: 693
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | product families, lines and campaigns | First avoid allocation by separating product families, campaigns and process lines and by using submeters, batch sheets and route-specific material records. | `iso-14044-2006`; `eu-pef-2021` |\n| `allocation_shared_utilities` | shared electricity, thermal energy, water and treatment | Assign shared utilities with a measured causal driver such as machine operating time, metered load, oven throughput, water meter or pollutant load. If no causal relation can be demonstrated, use a documented physical basis and test the sensitivity. | `iso-14044-2006`; `eu-pef-2021` |\n| `allocation_multi_product_output` | simultaneous saleable outputs | When a process produces more than one saleable product and subdivision is not feasible, prefer physical allocation that reflects the causal relationship; use economic allocation only when physical relationships are not meaningful, and disclose prices, period and sensitivity. | `iso-14044-2006`; `eu-pef-2021` |\n| `allocation_waste_and_recycling` | recovered offcuts, residues and packaging scrap | Record the actual waste output and destination. Do not subtract an avoided-production credit from the foreground inventory or convert waste into a negative material input; model any recycling or recovery outside the factory-gate process with an explicitly declared downstream method. | `eu-pef-2021` |\n| `allocation_no_hidden_loss` | rejects, rework and internal returns | Keep internal returns visible in the process mass reconciliation and include resources consumed by rejected output in the accepted-product inventory; do not erase losses by netting them against purchased inputs without a traceable return record. | `eu-textiles-bat-2022`; `iso-14044-2006` |\n\n"
       headings:
@@ -1237,12 +1246,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36092
-              line: 649
+              offset: 36307
+              line: 683
               column: 1
             end:
-              offset: 36132
-              line: 649
+              offset: 36347
+              line: 683
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1257,16 +1266,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48759"
+    - unit_id: "normative_49763"
       family: "validation"
       span:
         start:
-          offset: 48759
-          line: 699
+          offset: 49763
+          line: 734
           column: 1
         end:
-          offset: 51629
-          line: 714
+          offset: 52633
+          line: 749
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require UUID `a01ef31e-fdc6-48be-a681-0a418c22c0cc`, Product flow, CPC 3.0 subclass 27230, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg and reference amount 1. | `unsd-cpc-3-0-2025` |\n| `validate_required_qualifiers` | reference product | Fail conformance when any required pile, backing, format, mass-per-area, process-route, geography, period, moisture or packaging-boundary qualifier is missing. | `unsd-cpc-3-0-2025`; `eu-pef-2021` |\n| `validate_process_coverage` | process map | Require `tufting`, `backing_and_curing` and `finishing_and_packaging`; require explicit route applicability for each conditional material or emission row. | `us-epa-fabric-coating-1998`; `us-epa-carpet-air-emissions-2002` |\n| `validate_atomic_flows` | process inventory | Fail any card whose selected flow is a collection, selector or combined exchange. Electricity, natural gas, each material, each packaging component, each waste stream and each emitted substance must remain a separate row. | `eu-textiles-bat-2022` |\n| `validate_foreground_evidence` | inventory amounts | Require a linked collection protocol and real foreground record for every amount. No AI estimate or uncited generic carpet quantity is conforming. | `eu-textiles-bat-2022`; `eu-pef-2021` |\n| `validate_intermediate_handoffs` | process interfaces | Require tufted-greige output to reconcile with backing input and backed-carpet output to reconcile with finishing input for the same scope, with losses and inventory changes separately explained. | `eu-textiles-bat-2022` |\n| `validate_mass_and_energy_separation` | balances | Require net reference-product mass to exclude removable packaging; require each energy carrier, wet/dry basis, return, reject, waste and direct emission to remain separately traceable. | `eu-textiles-bat-2022`; `iso-14044-2006` |\n| `validate_allocation` | shared operations | Fail when subdivision and causal assignment were not attempted before allocation, or when the allocation basis, driver, period and sensitivity are absent. | `iso-14044-2006`; `eu-pef-2021` |\n| `validate_uuid_acceptance` | UUID-bearing rows | Accept a Tiangong UUID only after direct public state-code-100 readback confirms exact flow semantics, flow type, reference property, unit basis and required qualifiers. Otherwise reject the UUID for that row and keep the row-specific identity gap in review metadata. |  |\n| `validate_data_quality_disclosure` | published data package | Require temporal coverage, site scope, instrument evidence, mass-balance residuals, proxy use, missing measurements, emission applicability and every skipped check to be disclosed. | `eu-textiles-bat-2022`; `eu-pef-2021` |\n\n"
       headings:
@@ -1285,12 +1294,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48759
-              line: 699
+              offset: 49763
+              line: 734
               column: 1
             end:
-              offset: 48781
-              line: 699
+              offset: 49785
+              line: 734
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1309,311 +1318,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 6452
-          line: 64
+          offset: 6498
+          line: 66
           column: 1
         end:
-          offset: 6810
-          line: 64
+          offset: 6856
+          line: 66
           column: 359
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_purchased_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 6811
-          line: 65
+          offset: 6857
+          line: 67
           column: 1
         end:
-          offset: 7119
-          line: 65
+          offset: 7165
+          line: 67
           column: 309
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_integrated_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 7120
-          line: 66
+          offset: 7166
+          line: 68
           column: 1
         end:
-          offset: 7471
-          line: 66
+          offset: 7517
+          line: 68
           column: 352
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 7472
-          line: 67
+          offset: 7518
+          line: 69
           column: 1
         end:
-          offset: 7834
-          line: 67
+          offset: 7880
+          line: 69
           column: 363
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 7835
-          line: 68
+          offset: 7881
+          line: 70
           column: 1
         end:
-          offset: 8130
-          line: 68
+          offset: 8176
+          line: 70
           column: 296
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 36205
-          line: 653
+          offset: 36420
+          line: 687
           column: 1
         end:
-          offset: 36475
-          line: 653
+          offset: 36690
+          line: 687
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 36476
-          line: 654
+          offset: 36691
+          line: 688
           column: 1
         end:
-          offset: 36852
-          line: 654
+          offset: 37067
+          line: 688
           column: 377
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multi_product_output"
       identity_kind: "explicit"
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 36853
-          line: 655
+          offset: 37068
+          line: 689
           column: 1
         end:
-          offset: 37234
-          line: 655
+          offset: 37449
+          line: 689
           column: 382
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_and_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 37235
-          line: 656
+          offset: 37450
+          line: 690
           column: 1
         end:
-          offset: 37623
-          line: 656
+          offset: 37838
+          line: 690
           column: 389
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_hidden_loss"
       identity_kind: "explicit"
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 37624
-          line: 657
+          offset: 37839
+          line: 691
           column: 1
         end:
-          offset: 37985
-          line: 657
+          offset: 38200
+          line: 691
           column: 362
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 48854
-          line: 703
+          offset: 49858
+          line: 738
           column: 1
         end:
-          offset: 49150
-          line: 703
+          offset: 50154
+          line: 738
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 49151
-          line: 704
+          offset: 50155
+          line: 739
           column: 1
         end:
-          offset: 49404
-          line: 704
+          offset: 50408
+          line: 739
           column: 254
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 49405
-          line: 705
+          offset: 50409
+          line: 740
           column: 1
         end:
-          offset: 49674
-          line: 705
+          offset: 50678
+          line: 740
           column: 270
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 49675
-          line: 706
+          offset: 50679
+          line: 741
           column: 1
         end:
-          offset: 49971
-          line: 706
+          offset: 50975
+          line: 741
           column: 297
     - pointer: "/validation_rules/4"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 49972
-          line: 707
+          offset: 50976
+          line: 742
           column: 1
         end:
-          offset: 50215
-          line: 707
+          offset: 51219
+          line: 742
           column: 244
     - pointer: "/validation_rules/5"
       rule_id: "validate_intermediate_handoffs"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 50216
-          line: 708
+          offset: 51220
+          line: 743
           column: 1
         end:
-          offset: 50496
-          line: 708
+          offset: 51500
+          line: 743
           column: 281
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_and_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 50497
-          line: 709
+          offset: 51501
+          line: 744
           column: 1
         end:
-          offset: 50779
-          line: 709
+          offset: 51783
+          line: 744
           column: 283
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 50780
-          line: 710
+          offset: 51784
+          line: 745
           column: 1
         end:
-          offset: 51016
-          line: 710
+          offset: 52020
+          line: 745
           column: 237
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_acceptance"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 51017
-          line: 711
+          offset: 52021
+          line: 746
           column: 1
         end:
-          offset: 51340
-          line: 711
+          offset: 52344
+          line: 746
           column: 324
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 51341
-          line: 712
+          offset: 52345
+          line: 747
           column: 1
         end:
-          offset: 51627
-          line: 712
+          offset: 52631
+          line: 747
           column: 287
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 6358
-          line: 60
+          offset: 6404
+          line: 62
           column: 1
         end:
-          offset: 6379
-          line: 60
+          offset: 6425
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6358"
+      unit_id: "normative_6404"
       source_span:
         start:
-          offset: 8158
-          line: 72
+          offset: 8204
+          line: 74
           column: 1
         end:
-          offset: 9465
-          line: 79
+          offset: 9511
+          line: 81
           column: 281
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36092"
+      unit_id: "normative_36307"
       source_span:
         start:
-          offset: 36092
-          line: 649
+          offset: 36307
+          line: 683
           column: 1
         end:
-          offset: 36132
-          line: 649
+          offset: 36347
+          line: 683
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48759"
+      unit_id: "normative_49763"
       source_span:
         start:
-          offset: 48759
-          line: 699
+          offset: 49763
+          line: 734
           column: 1
         end:
-          offset: 48781
-          line: 699
+          offset: 49785
+          line: 734
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1622,5 +1631,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ad32f33dd6f9428bf11616ef678eb806a0c9bb843f0ed82d3c26ab8eb31d1967"
-  generated_content_sha256: "sha256:4cf722101f92f56281103f036e23e30bd2c60ca886e8f6e5dc587d76f4586daf"
+    sha256: "sha256:63d9023f24d7a277f041a8f4855edc541c47ba1e3b7c077b0552d2876cdad879"
+  generated_content_sha256: "sha256:1b6b40726142923760ae70e59196a29ef56e81abc848e846ff546ae71211d817"

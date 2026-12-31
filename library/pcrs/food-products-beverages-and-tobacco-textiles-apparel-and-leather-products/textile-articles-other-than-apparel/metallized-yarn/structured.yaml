@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net dry mass of saleable metallized yarn at the factory gate."
   how_well: "Conforms to the producer's declared substrate, metal species, metal mass fraction, yarn construction, linear density, coating state, and acceptance specification."
   how_long_or_cycle: "One completed production batch; no service duration is assigned to the intermediate product."
-  reference_flow_link: "The functional unit is realized by the reference product flow below after rejection and rework are accounted for."
+  reference_flow_link: "metallized_yarn_output_coating"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Provide product-specific or representative upstream datasets for each textile substrate, each metal feedstock, electricity supply, and every other purchased input actually used."
   disclosure: "Disclose the metal species and form, substrate composition, incorporation technique, protective finish, rework loop, yield definition, excluded packaging or carrier mass, site, period, and any shared-process allocation."
 reference_flow_definition:
-  reference_amount: "1 kg net dry metallized yarn"
+  reference_amount: "1"
   product_flow_ref:
     name: "Metallized yarn"
     uuid: "fae82400-7c2c-4779-a516-2c6dcdbee472"
@@ -124,14 +124,14 @@ process_inventory:
           name: "Polyester filament yarn, undyed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Undyed polyester filament yarn crosses the foreground boundary as the textile substrate for the representative direct-coating route. Its issued dry mass is obtained from batch issue and return records."
+          description: "Undyed polyester filament yarn crosses the foreground boundary as the textile substrate for the representative direct-coating route. Its issued dry mass is obtained from batch issue and return records. Source basis — per 1 kg accepted metallized yarn from metal_coating."
           amount:
             expression: "Foreground dry mass issued to the coating batch, net of documented returns"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_coating"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_coating_batch
@@ -143,14 +143,14 @@ process_inventory:
           name: "Aluminium, primary, unwrought"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Aluminium crosses the foreground boundary as the representative metal deposited onto the polyester yarn. Record actual net batch consumption and retain metal grade and supplier evidence."
+          description: "Aluminium crosses the foreground boundary as the representative metal deposited onto the polyester yarn. Record actual net batch consumption and retain metal grade and supplier evidence. Source basis — per 1 kg accepted metallized yarn from metal_coating."
           amount:
             expression: "Foreground aluminium issued minus recovered clean return, measured for the batch"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_coating"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_coating_batch
@@ -162,14 +162,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity crosses the foreground boundary to operate deposition or plating equipment, vacuum equipment when used, inspection, and winding for this route."
+          description: "Electricity crosses the foreground boundary to operate deposition or plating equipment, vacuum equipment when used, inspection, and winding for this route. Source basis — per 1 kg accepted metallized yarn from metal_coating."
           amount:
             expression: "Route-specific submeter reading or documented physical allocation of the shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_coating"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_coating_energy
@@ -189,13 +189,13 @@ process_inventory:
           flow_ref:
             uuid: "fae82400-7c2c-4779-a516-2c6dcdbee472"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Accepted coated yarn is the route-specific reference product after in-line inspection, rework accounting, and winding. Its net dry mass excludes the cone, spool, carrier, and transport packaging."
+          description: "Accepted coated yarn is the route-specific reference product after in-line inspection, rework accounting, and winding. Its net dry mass excludes the cone, spool, carrier, and transport packaging. Measurement basis — exactly 1 kg accepted net dry yarn by reference-flow definition. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "exactly 1 kg accepted net dry yarn by reference-flow definition"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -207,14 +207,14 @@ process_inventory:
           name: "Off-spec aluminium-coated polyester yarn"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected coated yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework."
+          description: "Rejected coated yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework. Source basis — per 1 kg accepted metallized yarn from metal_coating."
           amount:
             expression: "Foreground rejected mass not returned as documented rework"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_coating"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_coating_batch
@@ -231,14 +231,14 @@ process_inventory:
           name: "Polyester filament yarn, undyed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Undyed polyester filament yarn crosses the foreground boundary as the base yarn around which the representative stainless steel monofilament is mechanically combined."
+          description: "Undyed polyester filament yarn crosses the foreground boundary as the base yarn around which the representative stainless steel monofilament is mechanically combined. Source basis — per 1 kg accepted metallized yarn from metal_filament_combination."
           amount:
             expression: "Foreground dry mass issued to the combination batch, net of documented returns"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_filament_combination"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_combination_batch
@@ -250,14 +250,14 @@ process_inventory:
           name: "Stainless steel monofilament"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "One declared stainless steel monofilament crosses the foreground boundary as the metallic component twisted or wrapped with the polyester base yarn."
+          description: "One declared stainless steel monofilament crosses the foreground boundary as the metallic component twisted or wrapped with the polyester base yarn. Source basis — per 1 kg accepted metallized yarn from metal_filament_combination."
           amount:
             expression: "Foreground dry mass issued to the combination batch, net of documented returns"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_filament_combination"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_combination_batch
@@ -269,14 +269,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity crosses the foreground boundary to operate twisting or wrapping, in-line inspection, and winding equipment for this route."
+          description: "Electricity crosses the foreground boundary to operate twisting or wrapping, in-line inspection, and winding equipment for this route. Source basis — per 1 kg accepted metallized yarn from metal_filament_combination."
           amount:
             expression: "Route-specific submeter reading or documented physical allocation of the shared meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_filament_combination"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_combination_energy
@@ -302,7 +302,7 @@ process_inventory:
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -314,14 +314,14 @@ process_inventory:
           name: "Off-spec stainless-steel-filament polyester yarn"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected combined yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework."
+          description: "Rejected combined yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework. Source basis — per 1 kg accepted metallized yarn from metal_filament_combination."
           amount:
             expression: "Foreground rejected mass not returned as documented rework"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted metallized yarn from metal_filament_combination"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_metal_combination_batch
@@ -357,48 +357,48 @@ dataset_production:
       flow_role: "substrate input, aluminium input, accepted output, reject output, and rework"
       record_type: "batch material record"
       raw_fields: "batch_id; substrate_item; substrate_mass; aluminium_item; aluminium_issued_mass; aluminium_return_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition"
-      collection_method: "Calibrated scale records reconciled to issue, return, production, quality, and waste tickets."
+      collection_method: "Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass."
       unit: "kg"
       frequency: "every batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in a shorter declared campaign"
       site_scope: "Every site included in the dataset"
-      aggregation_rule: "Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration certificate; signed batch record; material issue and return tickets; reject disposition; moisture-conditioning record."
     - protocol_id: cp_metal_coating_energy
       process_id: "metal_coating"
       flow_role: "coating, inspection, and winding electricity"
       record_type: "meter record"
       raw_fields: "meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id"
-      collection_method: "Read a route submeter; if shared, retain meter total and the physical allocation calculation."
+      collection_method: "Read a route submeter; if shared, retain meter total and the physical allocation calculation. Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass."
       unit: "kWh"
       frequency: "every batch or meter interval"
       temporal_coverage: "Same period and site coverage as material records"
       site_scope: "Every coating line included in the dataset"
-      aggregation_rule: "Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter identification; calibration or utility reconciliation; operating log; allocation workbook."
     - protocol_id: cp_metal_combination_batch
       process_id: "metal_filament_combination"
       flow_role: "base-yarn input, monofilament input, accepted output, reject output, and rework"
       record_type: "batch material record"
       raw_fields: "batch_id; base_yarn_item; base_yarn_mass; metal_monofilament_item; metal_monofilament_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition"
-      collection_method: "Calibrated scale records reconciled to issue, return, production, quality, and waste tickets."
+      collection_method: "Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass."
       unit: "kg"
       frequency: "every batch"
       temporal_coverage: "Representative continuous 12-month period or all batches in a shorter declared campaign"
       site_scope: "Every site included in the dataset"
-      aggregation_rule: "Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration certificate; signed batch record; issue and return tickets; reject disposition; moisture-conditioning record."
     - protocol_id: cp_metal_combination_energy
       process_id: "metal_filament_combination"
       flow_role: "twisting, inspection, and winding electricity"
       record_type: "meter record"
       raw_fields: "meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id"
-      collection_method: "Read a route submeter; if shared, retain meter total and the physical allocation calculation."
+      collection_method: "Read a route submeter; if shared, retain meter total and the physical allocation calculation. Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass."
       unit: "kWh"
       frequency: "every batch or meter interval"
       temporal_coverage: "Same period and site coverage as material records"
       site_scope: "Every combination line included in the dataset"
-      aggregation_rule: "Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter identification; calibration or utility reconciliation; operating log; allocation workbook."
   calculation_rules:
     - id: calc_normalized_exchange
@@ -439,6 +439,25 @@ dataset_production:
       output: "kg metal/kg yarn"
       source_ids:
         - repon-mikucioniene-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use metallized_yarn_output_coating for direct metal deposition or plating and metallized_yarn_output_combination when metal filament is twisted or wrapped with the base yarn. Apply the stated quantity only to the matching released product. Leave other product variants inactive."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and all inputs"
@@ -525,19 +544,19 @@ data_sources:
     used_for: "Metal-wire/base-yarn combination; metal-coated yarn route; sputtering, electroless plating, and vapour-deposition route evidence; route and composition disclosure."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d4c619751750ceb671b839fbaaae8ff8ae4bfb79d8b12aebd7e4288339dff31d"
+  source_sha256: "sha256:a23f0d856ae03a2c1c2a7b2d3fd56e2d7b59c098182ed038fc1f7e73082cc544"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5911"
+    - unit_id: "normative_6151"
       family: "system_boundary"
       span:
         start:
-          offset: 5911
-          line: 58
+          offset: 6151
+          line: 64
           column: 1
         end:
-          offset: 8887
-          line: 81
+          offset: 9127
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins when declared textile yarn, metallic feedstock or monofilament, and other route-specific inputs are received by the metallized-yarn producer. It includes route-specific metal incorporation, twisting or wrapping when applicable, in-line inspection, winding, rework, and handling of rejects generated by those operations. Production of textile yarn, aluminium, stainless steel, electricity, and other purchased inputs remains upstream and requires linked upstream datasets. Downstream weaving, knitting, embroidery, garment manufacture, use, and end-of-life are outside the foreground boundary.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received textile substrate and metallic feedstock at the metallized-yarn manufacturing site, with supplier, composition, mass, moisture condition, and upstream dataset identifiers declared. |\n| starting_condition_role | Upstream product input to the foreground metallized-yarn operation. |\n| product_classification_scope | CPC 3.0 code 27993 only; downstream woven fabric and other textile articles are outside this PCR. |\n| recursive_input_rule | If metallized yarn is consumed as an input to produce the reference metallized yarn, record it once as an upstream product input with its own dataset and mass; do not recursively reopen its production inside the same foreground process. |\n| upstream_dataset_requirement | Provide product-specific or representative upstream datasets for each textile substrate, each metal feedstock, electricity supply, and every other purchased input actually used. |\n| disclosure | Disclose the metal species and form, substrate composition, incorporation technique, protective finish, rework loop, yield definition, excluded packaging or carrier mass, site, period, and any shared-process allocation. |\n\n### Normative Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_specific` | Foreground process map | Include only the declared route, but include every operation at the producing site from received inputs through accepted wound yarn, including route-specific coating or combination, rework, inspection, and reject handling. | `repon-mikucioniene-2021`; `jrc-textiles-bref-2023` |\n| `boundary_upstream_inputs` | Purchased material and energy inputs | Keep upstream production outside the foreground boundary and link a dataset for each separately identified textile substrate, metal, and energy carrier. | `ec-pef-2021-2279` |\n| `boundary_no_hidden_wet_steps` | Wet plating, cleaning, or coating steps when present | If the declared route uses water, chemicals, solvents, or wet treatment, add each actual chemical input, water input, wastewater output, sludge output, and substance-specific direct emission as an atomic exchange; absence of such steps must be documented rather than represented by a zero-value placeholder. | `jrc-textiles-bref-2023` |\n\n"
       headings:
@@ -556,12 +575,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5911
-              line: 58
+              offset: 6151
+              line: 64
               column: 1
             end:
-              offset: 5932
-              line: 58
+              offset: 6172
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -576,16 +595,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18055"
+    - unit_id: "normative_18802"
       family: "allocation"
       span:
         start:
-          offset: 18055
-          line: 274
+          offset: 18802
+          line: 300
           column: 1
         end:
-          offset: 19326
-          line: 283
+          offset: 20073
+          line: 309
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Route-specific production batch | First separate route, product, and rework records so that inputs, energy, accepted output, and rejects are directly assigned without allocation. | `ec-pef-2021-2279` |\n| `allocation_physical` | Shared coating, twisting, inspection, winding, or utility records | When direct assignment is not possible, allocate by a documented physical relationship such as route-specific operating time, metered energy, or dry mass throughput; economic allocation is permitted only when no defensible physical relationship exists and must be disclosed. | `ec-pef-2021-2279` |\n| `allocation_rework` | Internal rework | Keep reworked yarn inside the producing batch and count only its additional measured material and energy once; do not report the same reworked mass as both product and waste. | `ec-pef-2021-2279` |\n| `allocation_scrap` | Off-spec yarn leaving the foreground boundary | Report the measured reject as a waste output. Any recycling credit or substituted-product claim belongs to an explicitly declared downstream scenario and shall not reduce the foreground inventory silently. | `ec-pef-2021-2279` |\n\n"
       headings:
@@ -604,12 +623,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18055
-              line: 274
+              offset: 18802
+              line: 300
               column: 1
             end:
-              offset: 18095
-              line: 274
+              offset: 18842
+              line: 300
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -624,16 +643,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25964"
+    - unit_id: "normative_27796"
       family: "validation"
       span:
         start:
-          offset: 25964
-          line: 314
+          offset: 27796
+          line: 342
           column: 1
         end:
-          offset: 27644
-          line: 326
+          offset: 29476
+          line: 354
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The product flow UUID shall resolve at state 100 to Product flow, base name Metallized yarn, CPC 27993, quantitative reference Mass, and reference unit kg. | `unsd-cpc-3-2025` |\n| `validate_reference_amount` | Reference flow | Accepted output shall equal exactly 1 kg net dry yarn; carrier and packaging mass shall be excluded and moisture condition disclosed. | `ec-pef-2021-2279` |\n| `validate_route_exclusivity` | Process map | Include `metal_coating`, `metal_filament_combination`, or both only when production records show the corresponding route; do not merge route inventories before route-level mass and energy reconciliation. | `repon-mikucioniene-2021` |\n| `validate_atomic_flows` | Inventory rows | Every selected flow shall be one concrete exchange. Different metals, textile substrates, chemicals, energy carriers, waste streams, and emitted substances shall remain separate rows. | `jrc-textiles-bref-2023` |\n| `validate_mass_balance` | Each route and period | Report the calculated mass-balance residual and investigate material discrepancies against issue, return, rework, reject, and accepted-output records. | `ec-pef-2021-2279` |\n| `validate_uuid_evidence` | Inventory UUIDs | Reject an inventory UUID that lacks both hybrid-retrieval evidence and an exact state-100 direct read for the selected atomic flow. |  |\n| `validate_bilingual_alignment` | English and Chinese PCR renderings | The ordered process ids, row ids, rule ids, controlled tokens, source ids, and UUIDs shall match exactly across languages. |  |\n\n"
       headings:
@@ -652,12 +671,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25964
-              line: 314
+              offset: 27796
+              line: 342
               column: 1
             end:
-              offset: 25986
-              line: 314
+              offset: 27818
+              line: 342
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -676,246 +695,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5911"
+      unit_id: "normative_6151"
       source_span:
         start:
-          offset: 5934
-          line: 60
+          offset: 6174
+          line: 66
           column: 1
         end:
-          offset: 6557
-          line: 60
+          offset: 6797
+          line: 66
           column: 624
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specific"
       identity_kind: "explicit"
-      unit_id: "normative_5911"
+      unit_id: "normative_6151"
       source_span:
         start:
-          offset: 7879
-          line: 77
+          offset: 8119
+          line: 83
           column: 1
         end:
-          offset: 8212
-          line: 77
+          offset: 8452
+          line: 83
           column: 334
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5911"
+      unit_id: "normative_6151"
       source_span:
         start:
-          offset: 8213
-          line: 78
+          offset: 8453
+          line: 84
           column: 1
         end:
-          offset: 8458
-          line: 78
+          offset: 8698
+          line: 84
           column: 246
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_no_hidden_wet_steps"
       identity_kind: "explicit"
-      unit_id: "normative_5911"
+      unit_id: "normative_6151"
       source_span:
         start:
-          offset: 8459
-          line: 79
+          offset: 8699
+          line: 85
           column: 1
         end:
-          offset: 8885
-          line: 79
+          offset: 9125
+          line: 85
           column: 427
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_18055"
+      unit_id: "normative_18802"
       source_span:
         start:
-          offset: 18168
-          line: 278
+          offset: 18915
+          line: 304
           column: 1
         end:
-          offset: 18392
-          line: 278
+          offset: 19139
+          line: 304
           column: 225
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_18055"
+      unit_id: "normative_18802"
       source_span:
         start:
-          offset: 18393
-          line: 279
+          offset: 19140
+          line: 305
           column: 1
         end:
-          offset: 18784
-          line: 279
+          offset: 19531
+          line: 305
           column: 392
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_18055"
+      unit_id: "normative_18802"
       source_span:
         start:
-          offset: 18785
-          line: 280
+          offset: 19532
+          line: 306
           column: 1
         end:
-          offset: 19024
-          line: 280
+          offset: 19771
+          line: 306
           column: 240
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_18055"
+      unit_id: "normative_18802"
       source_span:
         start:
-          offset: 19025
-          line: 281
+          offset: 19772
+          line: 307
           column: 1
         end:
-          offset: 19324
-          line: 281
+          offset: 20071
+          line: 307
           column: 300
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 26059
-          line: 318
+          offset: 27891
+          line: 346
           column: 1
         end:
-          offset: 26287
-          line: 318
+          offset: 28119
+          line: 346
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 26288
-          line: 319
+          offset: 28120
+          line: 347
           column: 1
         end:
-          offset: 26493
-          line: 319
+          offset: 28325
+          line: 347
           column: 206
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 26494
-          line: 320
+          offset: 28326
+          line: 348
           column: 1
         end:
-          offset: 26774
-          line: 320
+          offset: 28606
+          line: 348
           column: 281
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 26775
-          line: 321
+          offset: 28607
+          line: 349
           column: 1
         end:
-          offset: 27032
-          line: 321
+          offset: 28864
+          line: 349
           column: 258
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 27033
-          line: 322
+          offset: 28865
+          line: 350
           column: 1
         end:
-          offset: 27258
-          line: 322
+          offset: 29090
+          line: 350
           column: 226
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 27259
-          line: 323
+          offset: 29091
+          line: 351
           column: 1
         end:
-          offset: 27442
-          line: 323
+          offset: 29274
+          line: 351
           column: 184
     - pointer: "/validation_rules/6"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 27443
-          line: 324
+          offset: 29275
+          line: 352
           column: 1
         end:
-          offset: 27642
-          line: 324
+          offset: 29474
+          line: 352
           column: 200
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5911"
+      unit_id: "normative_6151"
       source_span:
         start:
-          offset: 5911
-          line: 58
-          column: 1
-        end:
-          offset: 5932
-          line: 58
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5911"
-      source_span:
-        start:
-          offset: 6585
+          offset: 6151
           line: 64
           column: 1
         end:
-          offset: 7785
-          line: 71
+          offset: 6172
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6151"
+      source_span:
+        start:
+          offset: 6825
+          line: 70
+          column: 1
+        end:
+          offset: 8025
+          line: 77
           column: 237
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18055"
+      unit_id: "normative_18802"
       source_span:
         start:
-          offset: 18055
-          line: 274
+          offset: 18802
+          line: 300
           column: 1
         end:
-          offset: 18095
-          line: 274
+          offset: 18842
+          line: 300
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25964"
+      unit_id: "normative_27796"
       source_span:
         start:
-          offset: 25964
-          line: 314
+          offset: 27796
+          line: 342
           column: 1
         end:
-          offset: 25986
-          line: 314
+          offset: 27818
+          line: 342
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -924,5 +943,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d4c619751750ceb671b839fbaaae8ff8ae4bfb79d8b12aebd7e4288339dff31d"
-  generated_content_sha256: "sha256:83a2052a35bad3eab3277553e85a2ac7f600845d23c89b02150a612130a41cc2"
+    sha256: "sha256:a23f0d856ae03a2c1c2a7b2d3fd56e2d7b59c098182ed038fc1f7e73082cc544"
+  generated_content_sha256: "sha256:ca3fbadc474b86707d6dd002694143c6d9711d1bcb897fa17b045e7dc7ab216b"

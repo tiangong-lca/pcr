@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 按销售状态计的橙汁产品 |
 | How well | 符合所声明产品规格和适用的橙汁真实性、组成、卫生及标签要求，并披露路线与可溶性固形物基准 |
 | How long or cycle | 制造商门口交付的一批产品或一个核算期；不隐含使用阶段服务期限 |
-| reference_flow_link | 参考产品输出行 `orange_juice_reference_output` 每参考流恰为 1 kg |
+| reference_flow_link | `orange_juice_reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 橙汁 `858ebbd0-452b-443d-9964-94ee3f2c1c57` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 橙种或商业规格；直接榨取、非浓缩还原、浓缩还原或浓缩路线；实测 °Brix 和浓缩状态；果肉或汁胞含量；配料和物理恢复橙组分声明；保藏处理；散装或包装形式；交付温度；地理范围；参考期 |
 
 构建前景数据包时，`必需限定信息` 中的每一项都应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。限定信息缺失时，参考流不完整。不得使用代表性 Tiangong 流暗示浓度、组成、保藏、包装或交付状态不同的两种产品可以互换。
+
+产品及交付条件　参考产品输出行 `orange_juice_reference_output` 每参考流恰为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -107,7 +109,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化前，使用经校准接收秤记录接受与拒收水果的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于接收橙的计量补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater`
@@ -139,13 +141,15 @@ sync_with: pcr.en-US.md
 
 记录清除杂物和拒收水果后放行至榨汁工序的水果质量。
 
+原始记录基准　每 kg 接受的备好橙。
+
 - 选定流：内部中间产品；不规定外部 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：以接收橙减去实测杂物和拒收水果计算，并在可用时与直接转移质量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接受的备好橙
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
 
@@ -155,13 +159,15 @@ sync_with: pcr.en-US.md
 
 拒收水果、叶片、土壤或其他杂物离开准备过程时，按物料类别和去向分别记录实测质量。
 
+原始记录基准　每 kg 接受的备好橙。
+
 - 选定流：与物料和处理去向匹配的数据集特定 Tiangong 废物流；构建前景数据包时选择 UUID 并回读确认
 - 流属性/单位：Mass / kg
 - 数量规则：按物料类别和去向记录实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接受的备好橙
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 
@@ -169,13 +175,15 @@ sync_with: pcr.en-US.md
 
 扣除单独计量的循环和蒸发后，记录离开清洗工序的废水；可用时保留污染物测量。
 
+原始记录基准　每 kg 接受的备好橙。
+
 - 选定流：与排放或处理去向匹配的数据集特定 Tiangong 废水流；构建前景数据包时选择 UUID 并回读确认
 - 流属性/单位：Volume / m3
 - 数量规则：可归属于水果准备的计量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接受的备好橙
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -192,13 +200,15 @@ sync_with: pcr.en-US.md
 
 转移与 `prepared_oranges_output` 核对一致的中间质量，不得重复添加上游负荷。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：内部中间产品；不规定外部 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：等于前一前景过程关联的备好橙输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
 
@@ -206,13 +216,15 @@ sync_with: pcr.en-US.md
 
 声明的提取与精制路线使用时，将提取补充水作为独立流记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：与设施水源匹配的饮用水或过程水供应
 - 流属性/单位：Volume / m3
 - 数量规则：计量或批记录的加水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -221,13 +233,15 @@ sync_with: pcr.en-US.md
 
 声明的提取与精制路线使用时，将果胶酶制剂作为独立流记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：果胶酶制剂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按交付浓度计的实测批次投加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -236,13 +250,15 @@ sync_with: pcr.en-US.md
 
 声明的提取与精制路线使用时，将抗坏血酸加工助剂作为独立流记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：抗坏血酸产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次投加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -251,13 +267,15 @@ sync_with: pcr.en-US.md
 
 声明的提取与精制路线使用时，将过滤助剂作为独立流记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：声明的矿物或纤维素过滤助剂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：提取或精制设备的实测领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -274,13 +292,15 @@ sync_with: pcr.en-US.md
 
 记录榨汁和精制后、浓缩、复原或最终稳定化之前的橙汁。在规定转移点测量质量和 °Brix。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：内部中间橙汁；仅当中间产品同时为所声明参考产品时使用代表性 Tiangong 参考流
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量并配对可溶性固形物测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -289,13 +309,15 @@ sync_with: pcr.en-US.md
 
 将该输出共产品的质量、规格、市场状态和去向分别记录；不具有经济产品功能的材料按废物处理。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙皮共产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -304,13 +326,15 @@ sync_with: pcr.en-US.md
 
 将该输出共产品的质量、规格、市场状态和去向分别记录；不具有经济产品功能的材料按废物处理。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙果肉或汁胞共产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -319,13 +343,15 @@ sync_with: pcr.en-US.md
 
 将该输出共产品的质量、规格、市场状态和去向分别记录；不具有经济产品功能的材料按废物处理。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙籽共产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -334,13 +360,15 @@ sync_with: pcr.en-US.md
 
 将该输出共产品的质量、规格、市场状态和去向分别记录；不具有经济产品功能的材料按废物处理。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙精油产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -351,13 +379,15 @@ sync_with: pcr.en-US.md
 
 将废橙皮按处理去向分开，在回收抵扣或净额处理前记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙皮食品残余废物流
 - 流属性/单位：Mass / kg
 - 数量规则：未作为共产品放行的实测橙皮量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -366,13 +396,15 @@ sync_with: pcr.en-US.md
 
 将废橙果肉与汁胞按处理去向分开，在回收抵扣或净额处理前记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙果肉或汁胞残余废物流
 - 流属性/单位：Mass / kg
 - 数量规则：未作为共产品放行的实测果肉与汁胞量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -381,13 +413,15 @@ sync_with: pcr.en-US.md
 
 将废橙籽按处理去向分开，在回收抵扣或净额处理前记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：橙籽残余废物流
 - 流属性/单位：Mass / kg
 - 数量规则：未作为共产品放行的实测橙籽量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -396,13 +430,15 @@ sync_with: pcr.en-US.md
 
 将榨汁废水按处理去向分开，在回收抵扣或净额处理前记录。
 
+原始记录基准　每 kg 中间橙汁输出。
+
 - 选定流：与接收处理路线匹配的废水流
 - 流属性/单位：Volume / m3
 - 数量规则：计量排放量或经核对的榨汁水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 中间橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -419,13 +455,15 @@ sync_with: pcr.en-US.md
 
 记录进入蒸发或其他物理浓缩操作的关联橙汁质量和实测 °Brix。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：内部中间产品；不规定外部 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：实测进料质量并配对 °Brix
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 
@@ -433,13 +471,15 @@ sync_with: pcr.en-US.md
 
 将浓缩电力作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：与设施电压和地域匹配的外购电力供应
 - 流属性/单位：Energy / kWh
 - 数量规则：蒸发器、泵、真空和冷却系统的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：eu-jrc-fdm-bref-2019
@@ -448,13 +488,15 @@ sync_with: pcr.en-US.md
 
 将浓缩蒸汽作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：与声明蒸汽条件匹配的外购蒸汽供应
 - 流属性/单位：Energy 或 Mass / MJ 或 kg 蒸汽
 - 数量规则：按蒸汽条件和冷凝水回流修正的仪表读数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：eu-jrc-fdm-bref-2019
@@ -463,12 +505,14 @@ sync_with: pcr.en-US.md
 
 将浓缩天然气作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：与设施地域和压力匹配的天然气供应
 - 流属性/单位：Energy 或 Volume / MJ（低位热值）或 Nm3
 - 数量规则：燃料仪表读数，并保留低位热值和标准状态换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -478,13 +522,15 @@ sync_with: pcr.en-US.md
 
 将浓缩冷却补水作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：与设施水源匹配的过程水供应
 - 流属性/单位：Volume / m3
 - 数量规则：分开循环和排污后的补水仪表读数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：eu-jrc-fdm-bref-2019
@@ -493,13 +539,15 @@ sync_with: pcr.en-US.md
 
 将浓缩 R717 补充量作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：氨（R717）制冷剂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：维修日志补充质量；循环充注量不是消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：eu-jrc-fdm-bref-2019
@@ -508,13 +556,15 @@ sync_with: pcr.en-US.md
 
 将浓缩 R404A 补充量作为纳入浓缩路线的独立流记录。
 
+原始记录基准　每 kg 浓缩橙汁。
+
 - 选定流：R404A 制冷剂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：维修日志补充质量；循环充注量不是消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：eu-jrc-fdm-bref-2019
@@ -531,13 +581,15 @@ sync_with: pcr.en-US.md
 
 记录浓缩汁质量、°Brix、回添的香气或挥发性组分和储存条件。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：有公开可用且语义匹配的现行特定 Tiangong 浓缩橙汁流时使用；否则使用代表性 Orange juice 流并明确浓缩产品限定信息
 - 流属性/单位：Mass / kg
 - 数量规则：实测浓缩汁输出质量并配对 °Brix
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 - 来源：`fao-who-cxs-247-2005`; `fao-fruit-juice-processing-2001`
@@ -546,13 +598,15 @@ sync_with: pcr.en-US.md
 
 在内部复用、出售或判定为废物前，按去向分别记录该回收组分。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：橙香气产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -561,13 +615,15 @@ sync_with: pcr.en-US.md
 
 在内部复用、出售或判定为废物前，按去向分别记录该回收组分。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：橙挥发性组分产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -576,13 +632,15 @@ sync_with: pcr.en-US.md
 
 在内部复用、出售或判定为废物前，按去向分别记录该回收组分。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：橙精油产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_allocation`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -593,13 +651,15 @@ sync_with: pcr.en-US.md
 
 按复用、排放或处理去向分别记录蒸发器冷凝液。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：过程冷凝液流
 - 流属性/单位：Volume / m3
 - 数量规则：计量冷凝液或浓缩水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -608,13 +668,15 @@ sync_with: pcr.en-US.md
 
 将浓缩设备清洗废水与过程冷凝液分开记录。
 
+原始记录基准　每 kg 浓缩橙汁输出。
+
 - 选定流：与接收处理路线匹配的废水流
 - 流属性/单位：Volume / m3
 - 数量规则：计量排放量或有记录的清洗水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 浓缩橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater`
 - 来源：`world-bank-fruit-vegetable-processing-1998`
@@ -630,7 +692,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充充注量减去有记录回收量和库存变化，并分配至纳入设备
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -645,7 +707,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充充注量减去有记录回收量和库存变化，并分配至纳入设备
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -661,13 +723,15 @@ sync_with: pcr.en-US.md
 
 记录浓缩汁质量、供应商或关联前景数据集、实测 °Brix，以及外购或内部转移状态。
 
+原始记录基准　每 kg 调配橙汁输出。
+
 - 选定流：匹配时使用现行特定 Tiangong 浓缩汁流；否则使用代表性 Orange juice 流并明确浓缩限定信息和上游数据集
 - 流属性/单位：Mass / kg
 - 数量规则：投批浓缩汁的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 调配橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 - 来源：`fao-who-cxs-247-2005`
@@ -676,13 +740,15 @@ sync_with: pcr.en-US.md
 
 记录为使浓缩汁恢复到所声明产品规格而添加的水。供水应满足适用饮用水要求。
 
+原始记录基准　每 kg 调配橙汁输出。
+
 - 选定流：与实际供水匹配的数据集特定 Tiangong 饮用水产品流；构建前景数据包时选择 UUID 并回读确认
 - 流属性/单位：Volume / m3
 - 数量规则：批次计量加水量，并与最终质量和可溶性固形物平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 调配橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 - 来源：`fao-who-cxs-247-2005`
@@ -691,13 +757,15 @@ sync_with: pcr.en-US.md
 
 仅在法规允许、已声明且实际加入时，将复原橙香气单独记录；不得用作平衡流。
 
+原始记录基准　每 kg 混合橙汁输出。
+
 - 选定流：橙香气产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 混合橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`
@@ -706,13 +774,15 @@ sync_with: pcr.en-US.md
 
 仅在法规允许、已声明且实际加入时，将复原橙挥发性组分单独记录；不得用作平衡流。
 
+原始记录基准　每 kg 混合橙汁输出。
+
 - 选定流：橙挥发性组分产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 混合橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`
@@ -721,13 +791,15 @@ sync_with: pcr.en-US.md
 
 仅在法规允许、已声明且实际加入时，将复原橙果肉与汁胞单独记录；不得用作平衡流。
 
+原始记录基准　每 kg 混合橙汁输出。
+
 - 选定流：橙果肉或汁胞产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 混合橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`
@@ -736,13 +808,15 @@ sync_with: pcr.en-US.md
 
 仅在法规允许、已声明且实际加入时，将添加抗坏血酸单独记录；不得用作平衡流。
 
+原始记录基准　每 kg 混合橙汁输出。
+
 - 选定流：抗坏血酸产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 混合橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`
@@ -751,13 +825,15 @@ sync_with: pcr.en-US.md
 
 仅在法规允许、已声明且实际加入时，将添加柠檬酸单独记录；不得用作平衡流。
 
+原始记录基准　每 kg 混合橙汁输出。
+
 - 选定流：柠檬酸产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 混合橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 - 来源：`fao-who-cxs-247-2005`
@@ -774,13 +850,15 @@ sync_with: pcr.en-US.md
 
 记录稳定化或交付前的最终调配质量和实测 °Brix。
 
+原始记录基准　每 kg 调配橙汁输出。
+
 - 选定流：内部中间产品；仅当其为参考产品交付时使用代表性 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量，并配对 °Brix 和质量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 调配橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
 - 来源：`fao-who-cxs-247-2005`
@@ -791,13 +869,15 @@ sync_with: pcr.en-US.md
 
 将返工物料记录为内部转移；仅将返工后的净废弃产品按去向记录为废物。
 
+原始记录基准　每 kg 调配橙汁输出。
+
 - 选定流：与产品状态和处理去向匹配的数据集特定 Tiangong 废物流；构建前景数据包时选择 UUID 并回读确认
 - 流属性/单位：Mass / kg
 - 数量规则：返工后的实测净废弃质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 调配橙汁输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
 
@@ -818,7 +898,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测输入质量并配对产品质量记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_mass`
@@ -832,7 +912,7 @@ sync_with: pcr.en-US.md
 - 数量规则：巴氏杀菌、冷却、储存和灌装的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -847,7 +927,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按蒸汽条件和冷凝水回流修正的仪表读数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -857,12 +937,14 @@ sync_with: pcr.en-US.md
 
 将巴氏杀菌或其他声明保藏、冷却、储存与灌装所用最终调理天然气作为独立流记录。
 
+原始记录基准　每 1 kg 参考橙汁。
+
 - 选定流：与设施地域和压力匹配的天然气供应
 - 流属性/单位：Energy 或 Volume / MJ（低位热值）或 Nm3
 - 数量规则：燃料仪表读数，并保留低位热值和标准状态换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -877,7 +959,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分开循环和排污后的补水仪表读数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -892,7 +974,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修日志补充质量；循环充注量不是消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -907,7 +989,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修日志补充质量；循环充注量不是消耗量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -922,7 +1004,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -936,7 +1018,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -950,7 +1032,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -964,7 +1046,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -978,7 +1060,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -992,7 +1074,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1006,7 +1088,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1020,7 +1102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1034,7 +1116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1048,7 +1130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领用量减去实测未用退回量，再按合格产品输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1065,12 +1147,14 @@ sync_with: pcr.en-US.md
 
 本行为定量参考。记录在所声明散装或包装交付点的合格净输出，并保留全部必需限定信息。
 
+产出计量　由实测合格净输出归一化后恰为 1 kg。
+
 - 选定流：橙汁 `858ebbd0-452b-443d-9964-94ee3f2c1c57`；若更具体的现行公开 Tiangong 流更准确匹配实际声明产品，则予以替换
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：由实测合格净输出归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -1085,7 +1169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：返工或回收前的实测不合格橙汁
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1100,7 +1184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放量或生产线水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1115,7 +1199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：钢制包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1130,7 +1214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：铝制包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1145,7 +1229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：玻璃包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1160,7 +1244,7 @@ sync_with: pcr.en-US.md
 - 数量规则：PET 包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1175,7 +1259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：PP 包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1190,7 +1274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：PE 包装领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1205,7 +1289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸板领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1220,7 +1304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：瓦楞纸板领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1235,7 +1319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸标签领用量减去纳入量和有记录退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1250,7 +1334,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测托盘损失或分配的不可复用托盘份额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -1267,7 +1351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充充注量减去有记录回收量和库存变化，并分配至纳入设备
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1282,7 +1366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充充注量减去有记录回收量和库存变化，并分配至纳入设备
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考橙汁
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1303,13 +1387,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_reconstitution_blending` | 水果、配料、助剂、中间转移、拒收物、残余物和损失 | 称重单、批记录、库存领料和去向记录 | timestamp; batch_id; material_id; gross_mass; tare_mass; net_mass; route; destination; instrument_id | 经校准秤及经核对的批次或库存记录 | kg | 每批或每次接收 | 至少 12 个有代表性的月；季节性生产期较短时覆盖完整季节并披露 | 每个纳入设施和受控外包操作 | 按物料和去向汇总净质量；核对期初库存加接收量与期末库存加输出和损失；分配后归一化 | 秤校准、批次签核、库存核对和去向证据 |
-| `cp_product_quality_mass` | `juice_extraction_finishing`; `juice_concentration_storage`; `juice_reconstitution_blending`; `stabilization_filling_handoff` | 橙汁质量、°Brix、路线状态、果肉、处理和交付质量 | 流量计或秤记录、实验室结果、产品规格和批次放行记录 | timestamp; batch_id; input_mass; output_mass; brix; sample_temperature; method; pulp_content; treatment; product_state; release_status | 使用适用分析方法，将质量与代表性产品取样配对 | kg 和 °Brix | 每批、每罐或每个交接批次 | 与清单相同期间 | 每条纳入产品线和产品状态 | 按质量加权批次结果；不得在未分层时平均浓缩和单倍浓度状态 | 仪器校准、实验室方法、样品链、产品规格和放行记录 |
-| `cp_utility_records` | `juice_concentration_storage`; `stabilization_filling_handoff` | 电力、燃料、蒸汽、热、冷却和制冷剂平衡 | 专用仪表、发票、设备日志和制冷剂维修记录 | timestamp; meter_id; opening; closing; unit; fuel_or_refrigerant_id; purchase; recovery; closing_inventory; operating_hours | 优先使用专用仪表；否则用有记录的工程驱动因子分配共享公用工程 | 仪表或发票原始单位 | 连续或每月，可用时关联批次 | 至少 12 个有代表性的月或完整季节 | 每个纳入设施及相关公用工程系统 | 扣除非生产用途和内部转移；用所声明驱动因子分配共享用量；仅换算一次并在分配后归一化 | 仪表校准、发票、运行日志、维修记录和分配计算 |
-| `cp_water_wastewater` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_concentration_storage`; `stabilization_filling_handoff` | 供水、内部循环、净废水和污染物负荷 | 供排水仪表、清洗日志、处理记录和实验室分析 | timestamp; source; supplied_volume; recirculated_volume; discharged_volume; destination; pollutant; concentration; sample_method | 计量主要水回路和排放点；在代表运行条件下取样污染物 | m3 和污染物特定单位 | 连续或每批；分析按许可或风险频率 | 至少 12 个有代表性的月或完整季节 | 每个纳入设施、排放点和外包处理路线 | 分别报告总供水、内部循环和净排放；污染物质量为体积乘实测浓度 | 仪表校准、取样方案、实验室报告、许可记录和处理凭证 |
-| `cp_coproduct_allocation` | `juice_extraction_finishing`; `juice_concentration_storage` | 可销售共产品数量、功能、价格和去向 | 称重单、销售记录、规格和合同 | timestamp; batch_id; coproduct_id; mass; specification; destination; price; currency; price_basis; revenue | 测量外运数量并采用同一期间的交易或合同价格 | kg 和每声明单位的货币 | 每次发运；价格按月或季节汇总 | 与清单相同代表期 | 生产共产品的所有设施 | 首先细分；否则按选定物理驱动因子或同期经济价值计算分配份额 | 秤校准、发票、合同、规格、分配工作表和敏感性记录 |
-| `cp_packaging_records` | `stabilization_filling_handoff` | 一级、二级和三级包装 | 物料清单、领退记录、件数和包装质量测试 | packaging_id; material; items_issued; items_returned; item_mass; filled_units; scrap_mass | 核对领用与退回件数，并以代表性称重验证单件质量 | item 和 kg | 每个生产批次或包装运行 | 与清单相同代表期 | 每种纳入包装配置和生产线 | 净使用件数乘实测单件质量，加实测废料，再除以合格产品质量 | 批准的物料清单、秤校准、包装质量样本和核对记录 |
-| `cp_waste_records` | `stabilization_filling_handoff` | 不合格橙汁、逐材料包装废物及灌装或清洗废水 | 不合格日志、包装核对、废物外运记录和废水仪表 | timestamp; batch_id; waste_id; material; mass; volume; origin; destination; treatment; rework_or_recovery | 在返工、回收、处理或分配前分别计量每种废物材料和排放 | kg 和 m3 | 每批、每次废物外运或排放区间 | 与清单相同代表期 | 每条纳入灌装线、包装配置和排放点 | 按流身份和去向汇总；包装废物与领退记录核对，废水与水量平衡核对 | 校准秤和仪表、不合格日志、废物接收单、排放记录和核对表 |
+| `cp_material_mass_balance` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_reconstitution_blending` | 水果、配料、助剂、中间转移、拒收物、残余物和损失 | 称重单、批记录、库存领料和去向记录 | timestamp; batch_id; material_id; gross_mass; tare_mass; net_mass; route; destination; instrument_id | 经校准秤及经核对的批次或库存记录。按物料和去向汇总净质量；核对期初库存加接收量与期末库存加输出和损失；分配后归一化 | kg | 每批或每次接收 | 至少 12 个有代表性的月；季节性生产期较短时覆盖完整季节并披露 | 每个纳入设施和受控外包操作 | 每 1 kg 参考流 | 秤校准、批次签核、库存核对和去向证据 |
+| `cp_product_quality_mass` | `juice_extraction_finishing`; `juice_concentration_storage`; `juice_reconstitution_blending`; `stabilization_filling_handoff` | 橙汁质量、°Brix、路线状态、果肉、处理和交付质量 | 流量计或秤记录、实验室结果、产品规格和批次放行记录 | timestamp; batch_id; input_mass; output_mass; brix; sample_temperature; method; pulp_content; treatment; product_state; release_status | 使用适用分析方法，将质量与代表性产品取样配对。按质量加权批次结果；不得在未分层时平均浓缩和单倍浓度状态 | kg 和 °Brix | 每批、每罐或每个交接批次 | 与清单相同期间 | 每条纳入产品线和产品状态 | 每 1 kg 参考流 | 仪器校准、实验室方法、样品链、产品规格和放行记录 |
+| `cp_utility_records` | `juice_concentration_storage`; `stabilization_filling_handoff` | 电力、燃料、蒸汽、热、冷却和制冷剂平衡 | 专用仪表、发票、设备日志和制冷剂维修记录 | timestamp; meter_id; opening; closing; unit; fuel_or_refrigerant_id; purchase; recovery; closing_inventory; operating_hours | 优先使用专用仪表；否则用有记录的工程驱动因子分配共享公用工程。扣除非生产用途和内部转移；用所声明驱动因子分配共享用量；仅换算一次并在分配后归一化 | 仪表或发票原始单位 | 连续或每月，可用时关联批次 | 至少 12 个有代表性的月或完整季节 | 每个纳入设施及相关公用工程系统 | 每 1 kg 参考流 | 仪表校准、发票、运行日志、维修记录和分配计算 |
+| `cp_water_wastewater` | `orange_receiving_preparation`; `juice_extraction_finishing`; `juice_concentration_storage`; `stabilization_filling_handoff` | 供水、内部循环、净废水和污染物负荷 | 供排水仪表、清洗日志、处理记录和实验室分析 | timestamp; source; supplied_volume; recirculated_volume; discharged_volume; destination; pollutant; concentration; sample_method | 计量主要水回路和排放点；在代表运行条件下取样污染物。分别报告总供水、内部循环和净排放；污染物质量为体积乘实测浓度 | m3 和污染物特定单位 | 连续或每批；分析按许可或风险频率 | 至少 12 个有代表性的月或完整季节 | 每个纳入设施、排放点和外包处理路线 | 每 1 kg 参考流 | 仪表校准、取样方案、实验室报告、许可记录和处理凭证 |
+| `cp_coproduct_allocation` | `juice_extraction_finishing`; `juice_concentration_storage` | 可销售共产品数量、功能、价格和去向 | 称重单、销售记录、规格和合同 | timestamp; batch_id; coproduct_id; mass; specification; destination; price; currency; price_basis; revenue | 测量外运数量并采用同一期间的交易或合同价格。首先细分；否则按选定物理驱动因子或同期经济价值计算分配份额 | kg 和每声明单位的货币 | 每次发运；价格按月或季节汇总 | 与清单相同代表期 | 生产共产品的所有设施 | 每 1 kg 参考流 | 秤校准、发票、合同、规格、分配工作表和敏感性记录 |
+| `cp_packaging_records` | `stabilization_filling_handoff` | 一级、二级和三级包装 | 物料清单、领退记录、件数和包装质量测试 | packaging_id; material; items_issued; items_returned; item_mass; filled_units; scrap_mass | 核对领用与退回件数，并以代表性称重验证单件质量。净使用件数乘实测单件质量，加实测废料，再除以合格产品质量 | item 和 kg | 每个生产批次或包装运行 | 与清单相同代表期 | 每种纳入包装配置和生产线 | 每 1 kg 参考流 | 批准的物料清单、秤校准、包装质量样本和核对记录 |
+| `cp_waste_records` | `stabilization_filling_handoff` | 不合格橙汁、逐材料包装废物及灌装或清洗废水 | 不合格日志、包装核对、废物外运记录和废水仪表 | timestamp; batch_id; waste_id; material; mass; volume; origin; destination; treatment; rework_or_recovery | 在返工、回收、处理或分配前分别计量每种废物材料和排放。按流身份和去向汇总；包装废物与领退记录核对，废水与水量平衡核对 | kg 和 m3 | 每批、每次废物外运或排放区间 | 与清单相同代表期 | 每条纳入灌装线、包装配置和排放点 | 每 1 kg 参考流 | 校准秤和仪表、不合格日志、废物接收单、排放记录和核对表 |
 
 ### 计算规则
 
@@ -1321,6 +1405,7 @@ sync_with: pcr.en-US.md
 | `calc_single_strength_equivalent` | 可选跨浓度结果 | 单倍浓度当量质量等于按销售状态质量乘实测按销售状态 °Brix，再除以声明的单倍浓度目标 °Brix | 按销售状态质量；实测 °Brix；目标 °Brix | 附加 kg 单倍浓度当量结果 | `fao-who-cxs-247-2005` |
 | `calc_pollutant_load` | 废水污染物排放 | 污染物质量等于净排放废水体积乘代表性实测浓度，并保持单位一致 | 排放体积；实测浓度；取样期间 | 按排放去向的污染物质量 | `world-bank-fruit-vegetable-processing-1998` |
 | `calc_economic_allocation` | 采用经济分配的共同负荷 | 某共产品分配份额等于其同期数量乘价格，再除以所有共产品数量乘价格之和；该份额仅作用于剩余不可细分负荷 | 共产品数量；同期价格；剩余共同输入输出 | 按共产品分配的清单 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

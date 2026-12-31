@@ -39,7 +39,7 @@ The official CPC inclusion note establishes the network-software function. CPC 3
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Network software, packaged `3e8b6cb5-99b4-4ba2-a970-f1e9052f9ad7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ Electricity consumed by owned or provisioned hardware for release-attributable d
 - Amount rule: calculate release-attributable electricity from metered or provider-recorded kWh and documented resource-time allocation, then convert to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged network software output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_development_release_electricity`
@@ -114,7 +114,7 @@ Electricity used to load or duplicate the release onto its carrier and to assemb
 - Amount rule: calculate batch-attributable electricity from metered or provider records and the documented package-batch allocation key, then convert to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged network software output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_carrier_packaging_electricity`
@@ -129,7 +129,7 @@ Include this row only when the declared package contains a recorded optical disc
 - Amount rule: measure or obtain from supplier records the net mass of recorded optical discs installed in the declared package batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packaged network software output; zero only when the declared carrier route is not optical disc
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_components`
@@ -144,7 +144,7 @@ Include this row only when the declared sale package contains a paper or paperbo
 - Amount rule: measure or obtain from supplier records the net mass of paper boxes installed in the declared package batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packaged network software output; zero only when no paper box is present
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_components`
@@ -159,7 +159,7 @@ Include this row only when printed instructions, licence information, or other p
 - Amount rule: measure or obtain from supplier records the net mass of printed paper inserts installed in the declared package batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packaged network software output; zero only when no printed paper insert is present
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_components`
@@ -174,7 +174,7 @@ Include this row only when the declared package uses a finished polypropylene ca
 - Amount rule: measure or obtain from supplier records the net mass of finished polypropylene cases installed in the declared package batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg packaged network software output; zero only when no polypropylene case is present
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_components`
@@ -196,12 +196,14 @@ No default direct elementary input is prescribed. Add any actual direct resource
 
 This is the market-ready published network-software package at the publisher's dispatch gate. Its gross mass and package composition shall use the same batch and weighing convention as the installed component records.
 
+Output measurement — exactly 1 kg reference output, established from measured batch gross mass and normalization.
+
 - Selected flow: Network software, packaged `3e8b6cb5-99b4-4ba2-a970-f1e9052f9ad7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg reference output, established from measured batch gross mass and normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg packaged network software at the publisher's dispatch gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_finished_package_mass`
@@ -226,13 +228,15 @@ No default direct elementary emission is prescribed. Add actual on-site emission
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_release_electricity` | `packaged_network_software_production` | Development, build, test, scanning, storage, monitoring, and mastering electricity | Meter, provider, scheduler, and telemetry records | release_id; job_id; infrastructure_id; geography; start_time; end_time; metered_kWh; provider_kWh; reserved_compute; reserved_memory; reserved_storage; allocation_numerator; allocation_denominator; PUE_or_overhead_method | Prefer real-world meter or provider data at the finest available component and time resolution; reconcile telemetry with billed or metered totals and document modelled gaps | kWh | Per job or measurement interval, aggregated per release | Full declared release cycle; annual data are the lowest temporal granularity when finer records are unavailable | All owned, colocated, cloud, and contracted infrastructure significantly contributing to the release | Allocate energy using the documented same-boundary resource-time ratio, sum by release, include facility overhead, and convert to MJ | Meter identifiers; provider exports; job logs; telemetry retention; allocation workbook; geography and factor provenance; completeness reconciliation |
-| `cp_carrier_packaging_electricity` | `packaged_network_software_production` | Carrier loading and package assembly electricity | Meter, machine, batch, and invoice records | batch_id; facility; meter_id; start_time; end_time; meter_start; meter_end; purchased_kWh; packages_produced; gross_batch_mass_kg; rejects; allocation_key | Read dedicated meters where available; otherwise reconcile equipment or facility records to the declared package batch | kWh | Per production batch or meter interval | All carrier-loading and package-assembly runs contributing to the reference-period output | Every facility loading carriers or assembling the sale package | Subtract documented non-production loads, allocate shared energy by measured batch mass or units, sum kWh, normalize to output kg, and convert to MJ | Meter calibration; invoices; machine logs; batch records; reconciliation to facility totals |
-| `cp_physical_package_components` | `packaged_network_software_production` | Recorded carrier and each installed package component | Supplier specification, purchase, batch issue, count, and weighing records | component_row_id; supplier; part_number; batch_id; material; finished_article_state; unit_mass_kg; count_installed; total_mass_kg; recycled_content; printing_or_coating; rejects; carrier_type | Weigh representative finished components or use verified supplier mass, then reconcile issued, installed, and rejected quantities by named atomic component | kg | Per supplier lot and package batch | All component lots installed in reference-period output | All declared carrier and packaging suppliers and assembly sites | Sum installed mass by row_id and batch, exclude rejects from installed input, normalize to 1 kg finished package | Calibrated-scale record; supplier specification; purchase record; lot trace; component photograph or bill of materials; reconciliation |
+| `cp_development_release_electricity` | `packaged_network_software_production` | Development, build, test, scanning, storage, monitoring, and mastering electricity | Meter, provider, scheduler, and telemetry records | release_id; job_id; infrastructure_id; geography; start_time; end_time; metered_kWh; provider_kWh; reserved_compute; reserved_memory; reserved_storage; allocation_numerator; allocation_denominator; PUE_or_overhead_method | Prefer real-world meter or provider data at the finest available component and time resolution; reconcile telemetry with billed or metered totals and document modelled gaps. Allocate energy using the documented same-boundary resource-time ratio, sum by release, include facility overhead, and convert to MJ | kWh | Per job or measurement interval, aggregated per release | Full declared release cycle; annual data are the lowest temporal granularity when finer records are unavailable | All owned, colocated, cloud, and contracted infrastructure significantly contributing to the release | per 1 kg reference flow | Meter identifiers; provider exports; job logs; telemetry retention; allocation workbook; geography and factor provenance; completeness reconciliation |
+| `cp_carrier_packaging_electricity` | `packaged_network_software_production` | Carrier loading and package assembly electricity | Meter, machine, batch, and invoice records | batch_id; facility; meter_id; start_time; end_time; meter_start; meter_end; purchased_kWh; packages_produced; gross_batch_mass_kg; rejects; allocation_key | Read dedicated meters where available; otherwise reconcile equipment or facility records to the declared package batch. Subtract documented non-production loads, allocate shared energy by measured batch mass or units, sum kWh, normalize to output kg, and convert to MJ | kWh | Per production batch or meter interval | All carrier-loading and package-assembly runs contributing to the reference-period output | Every facility loading carriers or assembling the sale package | per 1 kg reference flow | Meter calibration; invoices; machine logs; batch records; reconciliation to facility totals |
+| `cp_physical_package_components` | `packaged_network_software_production` | Recorded carrier and each installed package component | Supplier specification, purchase, batch issue, count, and weighing records | component_row_id; supplier; part_number; batch_id; material; finished_article_state; unit_mass_kg; count_installed; total_mass_kg; recycled_content; printing_or_coating; rejects; carrier_type | Weigh representative finished components or use verified supplier mass, then reconcile issued, installed, and rejected quantities by named atomic component. Sum installed mass by row_id and batch, exclude rejects from installed input, normalize to 1 kg finished package | kg | Per supplier lot and package batch | All component lots installed in reference-period output | All declared carrier and packaging suppliers and assembly sites | per 1 kg reference flow | Calibrated-scale record; supplier specification; purchase record; lot trace; component photograph or bill of materials; reconciliation |
 | `cp_finished_package_mass` | `packaged_network_software_production` | Finished packaged network software | Batch production, count, and gross-mass records | release_id; edition; version; batch_id; package_configuration; sample_count; sample_gross_mass_kg; total_packages; total_gross_mass_kg; dispatch_gate; weighing_date | Weigh the complete sale package with all included components using a calibrated scale and reconcile sample and batch totals | kg | Per package configuration and batch | Every batch in the reference period | Every publisher or contract-packaging dispatch site | Sum batch gross mass, reconcile with installed components, and normalize all inventory rows to exactly 1 kg output | Calibration record; batch release record; package bill of materials; sample plan; signed mass-balance reconciliation |
 
 ### Calculation Rules

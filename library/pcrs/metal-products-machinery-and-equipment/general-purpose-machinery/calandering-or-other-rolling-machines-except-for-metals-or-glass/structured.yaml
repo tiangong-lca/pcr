@@ -39,7 +39,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific datasets for principal structures, roll assemblies, motors, controls, lubricants, and packaging when available; otherwise use geographically and technologically representative background datasets and disclose substitutions"
   disclosure: "Report frame route, component supplier geography, recycled-content claims, electricity product and geography, allocation basis, excluded accessories, packaging composition, and all departures from this boundary"
 reference_flow_definition:
-  reference_amount: "1,000 kg net machine mass"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Calendering or other rolling machine, except for metals or glass (UUID unresolved)"
     uuid: ""
@@ -129,13 +129,13 @@ process_inventory:
           flow_ref:
             uuid: "421db3a5-394d-410b-8ebf-af23a37fc878"
           property_unit: "Mass / kg"
-          description: "Record alloy steel plate crossing into manufacturer-controlled frame fabrication. Apply only to the in-house fabrication route and retain grade, thickness, surface state, recycled-content claim, supplier, and origin."
+          description: "Record alloy steel plate crossing into manufacturer-controlled frame fabrication. Apply only to the in-house fabrication route and retain grade, thickness, surface state, recycled-content claim, supplier, and origin. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured net steel-plate receipts issued to accepted frame work orders, less documented returns to stock"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -149,13 +149,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record purchased electrical energy consumed by cutting, forming, machining, welding, finishing, extraction, and directly supporting frame-fabrication equipment when the process is in scope."
+          description: "Record purchased electrical energy consumed by cutting, forming, machining, welding, finishing, extraction, and directly supporting frame-fabrication equipment when the process is in scope. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "submetered electricity or allocated meter difference for accepted frame work orders"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -177,13 +177,13 @@ process_inventory:
           flow_ref:
             uuid: "afedcccd-b9f3-4941-8ba4-d3135b8abb67"
           property_unit: "Mass / kg"
-          description: "Record low-alloy steel offcuts and chips leaving the reporting facility as waste. Keep alloy grade, contamination state, mass, and treatment destination with the foreground record."
+          description: "Record low-alloy steel offcuts and chips leaving the reporting facility as waste. Keep alloy grade, contamination state, mass, and treatment destination with the foreground record. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured outbound mass attributable to accepted frame work orders"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -203,13 +203,13 @@ process_inventory:
           flow_ref:
             uuid: "b9bcd4e3-4971-448a-9077-1bc397c7c591"
           property_unit: "Mass / kg"
-          description: "Record a purchased coated and painted principal structure only for the externally fabricated frame route. The supplier boundary shall include fabrication and coating; do not combine this amount with the same frame mass under steel_plate."
+          description: "Record a purchased coated and painted principal structure only for the externally fabricated frame route. The supplier boundary shall include fabrication and coating; do not combine this amount with the same frame mass under steel_plate. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured accepted supplier-delivery mass installed in the reference machine"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -221,13 +221,13 @@ process_inventory:
           name: "Calender roll assembly (UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the complete installed roll assembly as one purchased or internally transferred component. Its roll count, shell and core materials, surface treatment, dimensions, mass, supplier, and included bearings shall be declared; the Tiangong UUID remains unresolved."
+          description: "Record the complete installed roll assembly as one purchased or internally transferred component. Its roll count, shell and core materials, surface treatment, dimensions, mass, supplier, and included bearings shall be declared; the Tiangong UUID remains unresolved. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured accepted installed mass from the machine bill of materials"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -241,13 +241,13 @@ process_inventory:
           flow_ref:
             uuid: "014f80a3-c257-425b-9b75-3e5a18573695"
           property_unit: "Mass / kg"
-          description: "Record the installed principal industrial AC drive motor. Declare rated output, voltage, efficiency class, mass, supplier, and whether auxiliary motors are included in this row."
+          description: "Record the installed principal industrial AC drive motor. Declare rated output, voltage, efficiency class, mass, supplier, and whether auxiliary motors are included in this row. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured accepted installed mass from the machine bill of materials"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -261,13 +261,13 @@ process_inventory:
           flow_ref:
             uuid: "ff5a65c8-7726-48b4-b794-6bacd21ab77e"
           property_unit: "Mass / kg"
-          description: "Record the installed electronic control unit as supplied. Declare control architecture, rated voltage, mass, supplier, and the boundary between the unit and separately inventoried drives or motors."
+          description: "Record the installed electronic control unit as supplied. Declare control architecture, rated voltage, mass, supplier, and the boundary between the unit and separately inventoried drives or motors. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured accepted installed mass from the machine bill of materials"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -281,13 +281,13 @@ process_inventory:
           flow_ref:
             uuid: "aec6f1a5-7b09-4704-870d-434d3ada0edd"
           property_unit: "Mass / kg"
-          description: "Record finished lubricating oil placed in the delivered machine before acceptance. Declare lubricant grade, viscosity, supplier, density used for any volume-to-mass conversion, and whether test oil remains in the product."
+          description: "Record finished lubricating oil placed in the delivered machine before acceptance. Declare lubricant grade, viscosity, supplier, density used for any volume-to-mass conversion, and whether test oil remains in the product. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured lubricant mass retained in the accepted machine"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -301,13 +301,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record purchased electricity consumed by assembly tools, handling, controls commissioning, no-load and loaded acceptance tests, and directly supporting equipment. Exclude customer use-stage electricity."
+          description: "Record purchased electricity consumed by assembly tools, handling, controls commissioning, no-load and loaded acceptance tests, and directly supporting equipment. Exclude customer use-stage electricity. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "submetered electricity or allocated meter difference for accepted machine work orders and tests"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -334,13 +334,13 @@ process_inventory:
           name: "Sawn softwood packaging lumber (UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only sawn softwood incorporated into the delivery skid, blocking, or crate. Moisture content, treatment, wood species group, mass, and reusable-packaging status shall be declared; the Tiangong UUID remains unresolved."
+          description: "Record only sawn softwood incorporated into the delivery skid, blocking, or crate. Moisture content, treatment, wood species group, mass, and reusable-packaging status shall be declared; the Tiangong UUID remains unresolved. Source basis — per 1,000 kg accepted net machine mass."
           amount:
             expression: "measured dry-basis-equivalent mass applied to accepted machines"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted net machine mass"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -358,13 +358,13 @@ process_inventory:
           name: "Calendering or other rolling machine, except for metals or glass (UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted net mass of the complete machine after factory testing and before packaging mass is added. The machine product-flow UUID remains unresolved; do not substitute a glass product or a metal/glass rolling machine."
+          description: "Record the accepted net mass of the complete machine after factory testing and before packaging mass is added. The machine product-flow UUID remains unresolved; do not substitute a glass product or a metal/glass rolling machine. Output measurement — fixed reference output of 1,000 kg accepted net machine mass."
           amount:
-            expression: "fixed reference output of 1,000 kg accepted net machine mass"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "PCR reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "source_rule"
@@ -404,48 +404,48 @@ dataset_production:
       flow_role: "Installed material and component inputs"
       record_type: "ERP receipt, approved bill of materials, issue/return record, supplier mass declaration, and acceptance record"
       raw_fields: "work_order; part_id; supplier; material_or_component; grade_or_model; gross_mass; returned_mass; installed_mass; geography; acceptance_status"
-      collection_method: "Reconcile accepted BOM quantities to weighed or supplier-declared masses and subtract documented returns"
+      collection_method: "Reconcile accepted BOM quantities to weighed or supplier-declared masses and subtract documented returns. Sum accepted installed masses by row and divide by accepted net machine mass, then multiply by 1,000 kg"
       unit: "kg"
       frequency: "Each accepted machine or homogeneous production batch"
       temporal_coverage: "Complete reporting period, normally at least 12 consecutive months or all units in a shorter disclosed campaign"
       site_scope: "All manufacturer-controlled sites producing the declared machines"
-      aggregation_rule: "Sum accepted installed masses by row and divide by accepted net machine mass, then multiply by 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Approved BOM revision, receiving record, scale calibration or supplier declaration, and work-order reconciliation"
     - protocol_id: cp_factory_electricity
       process_id: "frame_fabrication_machine_assembly_test"
       flow_role: "Purchased electricity"
       record_type: "Revenue meter, submeter, test log, and production work-order record"
       raw_fields: "meter_id; opening_reading; closing_reading; test_kWh; operating_hours; work_order; accepted_mass; grid_geography; voltage; supplier_product; losses_boundary"
-      collection_method: "Prefer dedicated submeters; otherwise subtract excluded loads and allocate the remaining meter difference using documented equipment power-hours"
+      collection_method: "Prefer dedicated submeters; otherwise subtract excluded loads and allocate the remaining meter difference using documented equipment power-hours. Convert kWh to MJ and normalize to 1,000 kg accepted net machine mass under calc_allocate_shared_electricity"
       unit: "kWh"
       frequency: "Per work order or test, aggregated monthly"
       temporal_coverage: "Same period as accepted production; disclose shutdowns and abnormal tests"
       site_scope: "All reporting-facility meters serving included processes"
-      aggregation_rule: "Convert kWh to MJ and normalize to 1,000 kg accepted net machine mass under calc_allocate_shared_electricity"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration or utility invoice, allocation workbook, test record, and meter-boundary diagram"
     - protocol_id: cp_fabrication_scrap
       process_id: "frame_fabrication"
       flow_role: "Low-alloy steel scrap output"
       record_type: "Waste scale ticket, scrap-bin log, material issue record, and treatment receipt"
       raw_fields: "alloy_grade; work_order; gross_bin_mass; tare_mass; contamination; destination; treatment; accepted_frame_mass"
-      collection_method: "Weigh segregated low-alloy scrap and reconcile it to steel issued and accepted frame mass"
+      collection_method: "Weigh segregated low-alloy scrap and reconcile it to steel issued and accepted frame mass. Sum attributable net scrap mass and normalize to 1,000 kg accepted net machine mass"
       unit: "kg"
       frequency: "Each shipment with work-order attribution; aggregate monthly"
       temporal_coverage: "Same period as in-house frame fabrication"
       site_scope: "Reporting-facility fabrication area and outbound waste boundary"
-      aggregation_rule: "Sum attributable net scrap mass and normalize to 1,000 kg accepted net machine mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibrated scale ticket, segregation inspection, mass-balance reconciliation, and treatment receipt"
     - protocol_id: cp_packaging_bom
       process_id: "delivery_packaging"
       flow_role: "Softwood packaging input"
       record_type: "Packaging BOM, purchase record, moisture measurement, and packing checklist"
       raw_fields: "work_order; wood_type; treatment; wet_mass; moisture_content; dry_basis_mass; reusable_status; accepted_machine_mass"
-      collection_method: "Weigh lumber or reconcile piece dimensions and density, then convert to the declared mass basis"
+      collection_method: "Weigh lumber or reconcile piece dimensions and density, then convert to the declared mass basis. Sum packaging lumber applied to accepted machines and normalize to 1,000 kg accepted net machine mass"
       unit: "kg"
       frequency: "Each packed machine"
       temporal_coverage: "Complete reporting period"
       site_scope: "Final packing area"
-      aggregation_rule: "Sum packaging lumber applied to accepted machines and normalize to 1,000 kg accepted net machine mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Packing checklist, scale or dimensional record, moisture record, and purchase specification"
     - protocol_id: cp_product_mass_acceptance
       process_id: "delivery_packaging"
@@ -563,19 +563,19 @@ data_sources:
     used_for: "Professional Chinese terminology for tariff item 84201000"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b6fb8b2363474799663519387f995c091de10df4eda163f39e12bdf35cd5a1ad"
+  source_sha256: "sha256:fcc884f4dd388425682ef80ce5096605a398e5e87dadf9f3dffceccc9939f300"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6137"
+    - unit_id: "normative_6160"
       family: "system_boundary"
       span:
         start:
-          offset: 6137
-          line: 60
+          offset: 6160
+          line: 62
           column: 1
         end:
-          offset: 8762
-          line: 79
+          offset: 8785
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_factory_gate` | Product system | Include upstream production and inbound transport of all reported materials, components, electricity, lubricants, and packaging; include in-house fabrication when performed, assembly, electrical integration, initial filling, factory acceptance testing, preparation, and management of manufacturing waste through the selected treatment input. Exclude customer-site installation, use, maintenance, and end of life unless separately reported. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `boundary_route_disclosure` | Frame supply | Apply either the in-house steel-plate fabrication route or the purchased coated-structure route to the same principal frame. Disclose mixed sourcing and allocate only the measured mass share to each route. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `boundary_capital_goods` | Manufacturing equipment and buildings | Exclude ordinary production capital goods and factory infrastructure from the foreground inventory unless the study goal explicitly includes them; any inclusion shall be disclosed separately and shall not change the product reference flow. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials and components at the point they enter the manufacturer-controlled supply chain or reporting facility |\n| starting_condition_role | Upstream product inputs with supplier-specific or representative production datasets, followed by manufacturer-controlled core processes |\n| product_classification_scope | Complete machines within the semantic boundary above; CPC 3.0 code 43933 is classification context and does not define a separate identity by itself |\n| recursive_input_rule | A complete same-category machine used only as manufacturing equipment is capital equipment and is not recursively inventoried as a product input; a same-category machine purchased for resale shall be disclosed and excluded from the manufactured output quantity |\n| upstream_dataset_requirement | Use supplier-specific datasets for principal structures, roll assemblies, motors, controls, lubricants, and packaging when available; otherwise use geographically and technologically representative background datasets and disclose substitutions |\n| disclosure | Report frame route, component supplier geography, recycled-content claims, electricity product and geography, allocation basis, excluded accessories, packaging composition, and all departures from this boundary |\n\n"
       headings:
@@ -594,12 +594,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6137
-              line: 60
+              offset: 6160
+              line: 62
               column: 1
             end:
-              offset: 6158
-              line: 60
+              offset: 6181
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -614,16 +614,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19551"
+    - unit_id: "normative_20053"
       family: "allocation"
       span:
         start:
-          offset: 19551
-          line: 308
+          offset: 20053
+          line: 332
           column: 1
         end:
-          offset: 20899
-          line: 317
+          offset: 21401
+          line: 341
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Shared manufacturing processes | Avoid allocation by submetering, work-order material issue, direct labour or machine-time records, and separate waste weighing for the reference machine. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `allocation_physical` | Residual shared burdens | When subdivision is not practicable, allocate fabrication electricity by measured machine-hours or equipment energy drivers, coating burdens by coated area, assembly burdens by recorded labour or station time, and handling burdens by handled mass; disclose the selected causal relationship. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `allocation_economic_fallback` | Non-causal residual burdens | Use economic allocation only when no defensible physical relationship exists; report the value basis, reference period, affected share, and a sensitivity result. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `waste_burden` | Manufacturing waste | Assign collection and treatment burdens to the product system until the selected waste flow reaches its documented end-of-waste point; do not credit recycling without a separately declared method. | `epd-international-machine-tools-pcr-2012-02-v4` |\n\n"
       headings:
@@ -642,12 +642,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19551
-              line: 308
+              offset: 20053
+              line: 332
               column: 1
             end:
-              offset: 19591
-              line: 308
+              offset: 20093
+              line: 332
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -662,16 +662,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28188"
+    - unit_id: "normative_28967"
       family: "validation"
       span:
         start:
-          offset: 28188
-          line: 348
+          offset: 28967
+          line: 374
           column: 1
         end:
-          offset: 29798
-          line: 359
+          offset: 30577
+          line: 385
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Product identity | Reject a data package that lacks the processed-material family, machine configuration, net mass, roll specification, installed power, control architecture, frame route, factory location, reporting period, and acceptance boundary. | `un-cpc-3-0-structure-2025` |\n| `validate_reference` | Reference flow | Require exactly 1,000 kg accepted net machine mass after normalization, with packaging mass excluded from the reference amount and reported separately. |  |\n| `validate_route` | Frame supply | Reject double counting of the same principal frame mass under both `steel_plate` and `purchased_coated_machine_structure`; mixed sourcing requires measured mass shares. |  |\n| `validate_energy` | Electricity | Require raw kWh, the 3.6 MJ/kWh conversion, grid geography, voltage, supplier product, allocation basis, and treatment of losses; exclude use-stage electricity. | `epd-international-machine-tools-pcr-2012-02-v4` |\n| `validate_mass_balance` | Materials and waste | Reconcile accepted product mass with installed BOM mass and explain differences, including removed machining mass, consumables, packaging, waste, returned stock, and measurement uncertainty. |  |\n| `validate_uuid_gaps` | Unresolved identities | Keep the product-flow UUID, calender-roll-assembly UUID, and softwood-packaging-lumber UUID blank until an exact public state-100 identity is directly verified; never substitute a glass product, generic instrument, hardwood, or fibreboard candidate. |  |\n\n"
       headings:
@@ -690,12 +690,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28188
-              line: 348
+              offset: 28967
+              line: 374
               column: 1
             end:
-              offset: 28210
-              line: 348
+              offset: 28989
+              line: 374
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -714,220 +714,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_cradle_to_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6137"
+      unit_id: "normative_6160"
       source_span:
         start:
-          offset: 6231
-          line: 64
+          offset: 6254
+          line: 66
           column: 1
         end:
-          offset: 6778
-          line: 64
+          offset: 6801
+          line: 66
           column: 548
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6137"
+      unit_id: "normative_6160"
       source_span:
         start:
-          offset: 6779
-          line: 65
+          offset: 6802
+          line: 67
           column: 1
         end:
-          offset: 7084
-          line: 65
+          offset: 7107
+          line: 67
           column: 306
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_capital_goods"
       identity_kind: "explicit"
-      unit_id: "normative_6137"
+      unit_id: "normative_6160"
       source_span:
         start:
-          offset: 7085
-          line: 66
+          offset: 7108
+          line: 68
           column: 1
         end:
-          offset: 7398
-          line: 66
+          offset: 7421
+          line: 68
           column: 314
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_19551"
+      unit_id: "normative_20053"
       source_span:
         start:
-          offset: 19664
-          line: 312
+          offset: 20166
+          line: 336
           column: 1
         end:
-          offset: 19930
-          line: 312
+          offset: 20432
+          line: 336
           column: 267
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_19551"
+      unit_id: "normative_20053"
       source_span:
         start:
-          offset: 19931
-          line: 313
+          offset: 20433
+          line: 337
           column: 1
         end:
-          offset: 20326
-          line: 313
+          offset: 20828
+          line: 337
           column: 396
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_19551"
+      unit_id: "normative_20053"
       source_span:
         start:
-          offset: 20327
-          line: 314
+          offset: 20829
+          line: 338
           column: 1
         end:
-          offset: 20606
-          line: 314
+          offset: 21108
+          line: 338
           column: 280
     - pointer: "/allocation_rules/3"
       rule_id: "waste_burden"
       identity_kind: "explicit"
-      unit_id: "normative_19551"
+      unit_id: "normative_20053"
       source_span:
         start:
-          offset: 20607
-          line: 315
+          offset: 21109
+          line: 339
           column: 1
         end:
-          offset: 20897
-          line: 315
+          offset: 21399
+          line: 339
           column: 291
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 28283
-          line: 352
+          offset: 29062
+          line: 378
           column: 1
         end:
-          offset: 28587
-          line: 352
+          offset: 29366
+          line: 378
           column: 305
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 28588
-          line: 353
+          offset: 29367
+          line: 379
           column: 1
         end:
-          offset: 28786
-          line: 353
+          offset: 29565
+          line: 379
           column: 199
     - pointer: "/validation_rules/2"
       rule_id: "validate_route"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 28787
-          line: 354
+          offset: 29566
+          line: 380
           column: 1
         end:
-          offset: 28996
-          line: 354
+          offset: 29775
+          line: 380
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 28997
-          line: 355
+          offset: 29776
+          line: 381
           column: 1
         end:
-          offset: 29246
-          line: 355
+          offset: 30025
+          line: 381
           column: 250
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 29247
-          line: 356
+          offset: 30026
+          line: 382
           column: 1
         end:
-          offset: 29492
-          line: 356
+          offset: 30271
+          line: 382
           column: 246
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 29493
-          line: 357
+          offset: 30272
+          line: 383
           column: 1
         end:
-          offset: 29796
-          line: 357
+          offset: 30575
+          line: 383
           column: 304
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6137"
+      unit_id: "normative_6160"
       source_span:
         start:
-          offset: 6137
-          line: 60
+          offset: 6160
+          line: 62
           column: 1
         end:
-          offset: 6158
-          line: 60
+          offset: 6181
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6137"
+      unit_id: "normative_6160"
       source_span:
         start:
-          offset: 7426
-          line: 70
+          offset: 7449
+          line: 72
           column: 1
         end:
-          offset: 8760
-          line: 77
+          offset: 8783
+          line: 79
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19551"
+      unit_id: "normative_20053"
       source_span:
         start:
-          offset: 19551
-          line: 308
+          offset: 20053
+          line: 332
           column: 1
         end:
-          offset: 19591
-          line: 308
+          offset: 20093
+          line: 332
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28188"
+      unit_id: "normative_28967"
       source_span:
         start:
-          offset: 28188
-          line: 348
+          offset: 28967
+          line: 374
           column: 1
         end:
-          offset: 28210
-          line: 348
+          offset: 28989
+          line: 374
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -936,5 +936,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b6fb8b2363474799663519387f995c091de10df4eda163f39e12bdf35cd5a1ad"
-  generated_content_sha256: "sha256:5dec63aeb9ce3f9c66050b891d734b85cfa7fc63538919e075cbdba63350fff5"
+    sha256: "sha256:fcc884f4dd388425682ef80ce5096605a398e5e87dadf9f3dffceccc9939f300"
+  generated_content_sha256: "sha256:959b5d07f41c3fd231baf98df43f8c8caeef64a23a1bc85451803a0cde432a57"

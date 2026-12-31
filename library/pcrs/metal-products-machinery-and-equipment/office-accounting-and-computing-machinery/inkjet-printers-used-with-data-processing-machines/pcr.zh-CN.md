@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 生产声明单位：1 kg净重配置打印机；一台打印机对应其实测净质量m kg |
 | How well | 声明型号、介质幅面、分辨率、彩色能力、双面功能和验收测试；质量本身不能确定功能等效性 |
 | How long or cycle | 一个明确的生产报告期。下游服务比较必须另外声明寿命、打印页数、覆盖率和工作周期 |
-| reference_flow_link | 所有生产数量除以已验收打印机净产量Q kg；乘以m可得到每台数据。本单位不代表全寿命打印服务功能单位 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -46,6 +46,8 @@ sync_with: pcr.en-US.md
 | 参考单位 | kg |
 | 必需限定信息 | 型号；单功能状态；喷墨技术；交付配置；单台净质量；墨水配方与充墨量；介质幅面；分辨率；彩色及双面能力；测试协议；工厂及国家；报告期；供应商边界；包装质量；电网电压和地域 |
 
+
+产品及交付条件　所有生产数量除以已验收打印机净产量Q kg；乘以m可得到每台数据。本单位不代表全寿命打印服务功能单位
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -115,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -143,7 +145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -157,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -185,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -199,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -213,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -231,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -247,7 +249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -261,7 +263,7 @@ inclusion_condition：完整装配打印机报废并送出厂外时纳入。记�
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_assembly_test`
@@ -281,7 +283,7 @@ inclusion_condition：完整装配打印机报废并送出厂外时纳入。记�
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_packing`
@@ -295,7 +297,7 @@ inclusion_condition：完整装配打印机报废并送出厂外时纳入。记�
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_packing`
@@ -309,7 +311,7 @@ inclusion_condition：使用LDPE防护薄膜时纳入。记录薄膜质量和厚
 - 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_packing`
@@ -322,12 +324,14 @@ inclusion_condition：使用LDPE防护薄膜时纳入。记录薄膜质量和厚
 
 记录已验收出厂打印机质量，不含运输包装；保留台数及每台配置产品的净质量。
 
+产出计量　按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
+
 - 选定流：与数据处理设备一起使用的喷墨打印机 `02f03b13-dc7c-4249-be05-1a895cc160b6`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按所链接协议采集过程报告期数量，核对库存并按合格产量Q归一化。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg厂门已验收净重配置打印机
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_packing`
@@ -343,12 +347,14 @@ inclusion_condition：使用LDPE防护薄膜时纳入。记录薄膜质量和厚
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_assembly_test` | `assembly_test` | 各部件、墨水、纸张、电力、转序和废物行 | 物料清单、计量表、批次及废物记录 | 部件身份；供应商供货状态；数量；库存变化；单台净质量；合格及不合格台数；仪表读数；测试耗墨分项；去向；时间 | 称量部件及输出；核对采购及领用记录；读取校准电表；保留完整物料清单和测试日志 | kg; MJ | 每批次及每计量间隔 | 包含正常损耗及返工的一个明确代表性报告期 | 指定装配厂及供应商接口 | 按原子身份汇总净数量后除以Q；核对内部转序及库存 | 校准记录；发票；供应商物料清单；测试验收；废物凭据；质量闭合 |
-| `cp_packing` | `packing` | 转序、纸箱、薄膜及合格输出 | 包装及出厂记录 | 转入打印机质量；输出台数及净质量；纸箱和薄膜质量；损耗；库存 | 分别称量包装组件；核对出厂台数及合格打印机质量 | kg | 每个出厂批次 | 与装配相同报告期 | 指定包装厂 | 领用包装净量除以Q；Q不含包装 | 衡器；包装物料清单；出厂核对记录 |
+| `cp_assembly_test` | `assembly_test` | 各部件、墨水、纸张、电力、转序和废物行 | 物料清单、计量表、批次及废物记录 | 部件身份；供应商供货状态；数量；库存变化；单台净质量；合格及不合格台数；仪表读数；测试耗墨分项；去向；时间 | 称量部件及输出；核对采购及领用记录；读取校准电表；保留完整物料清单和测试日志。按原子身份汇总净数量后除以Q；核对内部转序及库存 | kg; MJ | 每批次及每计量间隔 | 包含正常损耗及返工的一个明确代表性报告期 | 指定装配厂及供应商接口 | 每 1 kg 参考流 | 校准记录；发票；供应商物料清单；测试验收；废物凭据；质量闭合 |
+| `cp_packing` | `packing` | 转序、纸箱、薄膜及合格输出 | 包装及出厂记录 | 转入打印机质量；输出台数及净质量；纸箱和薄膜质量；损耗；库存 | 分别称量包装组件；核对出厂台数及合格打印机质量。领用包装净量除以Q；Q不含包装 | kg | 每个出厂批次 | 与装配相同报告期 | 指定包装厂 | 每 1 kg 参考流 | 衡器；包装物料清单；出厂核对记录 |
 
 ### 计算规则
 

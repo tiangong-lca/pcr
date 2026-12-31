@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 按已声明销售状态质量基准计量的 1 kg 净可销售材料 |
 | How well | 符合已声明物种或分类单元、品种或菌株、繁殖材料类型、活力或成活判据、植物检疫或污染状态、尺寸或等级以及载体或栽培基质规格 |
 | How long or cycle | 在生产者门口结束的一个完整生产批次或作物周期；声明生产持续时间以及任何休眠、储存或培养时间 |
-| reference_flow_link | 参考流是 `grading_and_gate_preparation` 的最终可销售输出，归一化为 1 kg 净可销售材料 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | Planting or propagation material；与 CPC 匹配的通用流存在参考属性缺陷，等待修正后确定精确 Tiangong 产品流 UUID |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 科学名称或通用产品名称；适用时的品种、无性系或蘑菇菌株；繁殖材料类型；生根或未生根状态；休眠或生长中状态；裸根、容器或载体形式；已声明净产品质量边界；有意义时每 kg 的数量或繁殖体数量；纳入产品的栽培基质或载体质量；排除的可拆卸容器和包装质量；含水或销售状态；可销售等级；活力或成活判据；植物检疫或污染状态；生产路线；生产地域；生产者门口状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。质量参考量仅用于清单归一化，不代表不同物种、等级、种植单位或蘑菇菌种配方之间具有功能等效性。
+
+产品及交付条件　参考流是 `grading_and_gate_preparation` 的最终可销售输出，归一化为 1 kg 净可销售材料
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 购入或内部转移的植物、鳞茎、根、插条、接穗、培养物、接种物或其他来源材料在分配至生产批次时跨越准备边界。
 
+原始记录基准　每个已建立繁殖批次。
+
 - 选定流：路线特定繁殖材料；可用时采用经核验、与物种和状态匹配的 Tiangong 流
 - 流属性/单位：Mass / kg；有意义时另记 number of items / item
 - 数量规则：分配至批次的实测接收或转移数量；内部维持母本仅分配实测更新、维护或繁殖体采收负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个已建立繁殖批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material`
 - 来源：`ippc-ispm-36-2012`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 栽培基质填入苗床、托盘、花盆、穴盘或其他繁殖单元时记录。以下无泥炭流仅在产品匹配时采用，其他配方需选择经核验的配方特定流。
 
+原始记录基准　每个已建立繁殖批次。
+
 - 选定流：无泥炭栽培基质 `23acdfcc-398e-4755-b93b-8a246fc992e5`，适用时
 - 流属性/单位：Mass / kg
 - 数量规则：按配方实测批次质量，包括含水状态和任何再用比例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个已建立繁殖批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_medium_and_carrier`
 - 来源：`wur-floripefcr-2024`; `ippc-ispm-36-2012`
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 蘑菇菌种记录接受真菌培养物的灭菌载体。仅当载体为小麦时采用 Wheat 流，其他载体需选择经核验的载体特定流。
 
+原始记录基准　每个接种菌种批次。
+
 - 选定流：小麦 `12da5e7d-9b93-4404-8c7d-08f98bec6238`，当实测载体为小麦时
 - 流属性/单位：Mass / kg
 - 数量规则：分配至菌种批次的实测干载体质量和装载状态质量；报告载体身份和含水基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个接种菌种批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_medium_and_carrier`
 - 来源：`fao-mushroom-cultivation-2001`
@@ -146,13 +154,15 @@ sync_with: pcr.en-US.md
 
 混合介质、浸泡载体、清洗可复用设备或清洁准备区域所消耗的水纳入本过程。
 
+原始记录基准　每个已建立繁殖批次。
+
 - 选定流：水 `419682fe-60fb-4b43-be89-bf2824b51104`
 - 流属性/单位：Volume / m3
 - 数量规则：计量工艺体积或分配的供应商体积；分别记录产品内含水和清洗排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个已建立繁殖批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`wur-floripefcr-2024`; `fao-mushroom-cultivation-2001`
@@ -173,13 +183,15 @@ sync_with: pcr.en-US.md
 
 准备、种植、生根、嫁接或接种后的批次作为内部产品输出转入苗圃生长或菌种培养。
 
+原始记录基准　每个已建立繁殖批次。
+
 - 选定流：内部已建立繁殖批次；无需外部产品流 UUID
 - 流属性/单位：Mass / kg 和 batch count / batch
 - 数量规则：由来源材料、介质或载体、保留水分、容器和实测准备废次品计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个已建立繁殖批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_setup_yield`
 - 来源：`fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -190,13 +202,15 @@ sync_with: pcr.en-US.md
 
 不合格来源材料、受污染载体、洒落介质和不可用准备材料，应在场内处理、堆肥、消毒或场外转移前记录。
 
+原始记录基准　每个已建立繁殖批次。
+
 - 选定流：路线特定生物或混合准备废物；在具体数据集中选择经核验废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和去向实测废次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个已建立繁殖批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_discharge`
 - 来源：`ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001`
@@ -215,13 +229,15 @@ sync_with: pcr.en-US.md
 
 来自 `propagation_setup` 的内部输出直接转移，不再次增加上游负荷。
 
+原始记录基准　每个生长或培养批次。
+
 - 选定流：内部已建立繁殖批次
 - 流属性/单位：Mass / kg 和 batch count / batch
 - 数量规则：等于 `established_batch` 的转移输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生长或培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_setup_yield`
 - 来源：`fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -230,13 +246,15 @@ sync_with: pcr.en-US.md
 
 纳入灌溉、喷雾、水肥一体化、湿度控制、清洗和培养室卫生用水。循环水应与补水及排放分开记录。
 
+原始记录基准　每个转入分级的具活力批次。
+
 - 选定流：水 `419682fe-60fb-4b43-be89-bf2824b51104`
 - 流属性/单位：Volume / m3
 - 数量规则：分配至已声明作物或菌种批次的计量补水和其他蓝水使用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个转入分级的具活力批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
 - 来源：`wur-floripefcr-2024`; `ippc-ispm-36-2012`
@@ -245,13 +263,15 @@ sync_with: pcr.en-US.md
 
 记录苗圃植物使用的肥料和改良剂；不得重复记录已包含在所声明菌种载体中的养分。
 
+原始记录基准　每个转入分级的具活力批次。
+
 - 选定流：含有至少两种营养成分（氮、磷、钾）的其他矿物肥料或化肥，未另作规定。`82940075-2add-45f5-8fdd-8126dcd0c759`，仅当购入产品匹配时
 - 流属性/单位：Mass / kg product；另报 kg N、P 和 K
 - 数量规则：施用于批次的购入或混配产品质量，与期初库存、入库、期末库存和损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个转入分级的具活力批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_nutrients_and_treatments`
 - 来源：`wur-floripefcr-2024`
@@ -260,13 +280,15 @@ sync_with: pcr.en-US.md
 
 纳入实际使用的植物保护产品、消毒剂和卫生化学品，并单独识别生物防治和物理处理。
 
+原始记录基准　每个转入分级的具活力批次。
+
 - 选定流：农药 `4b5aaf18-4297-4ff1-aaef-237d08e4b8f1`，仅用于匹配配制产品；否则选择经核验处理特定流
 - 流属性/单位：Mass / kg formulated product 和 kg active ingredient
 - 数量规则：按施用或卫生日志分配至批次的实测产品用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个转入分级的具活力批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_nutrients_and_treatments`
 - 来源：`ippc-ispm-36-2012`; `wur-floripefcr-2024`
@@ -275,13 +297,15 @@ sync_with: pcr.en-US.md
 
 纳入泵送、照明、通风、制冷、环境控制、洁净区域、培养、监测和搬运用电；具体数据集应采用经核验且地域和电压适当的流。
 
+原始记录基准　每个转入分级的具活力批次。
+
 - 选定流：场址电力供应；Tiangong 候选 `3d76981f-964a-4865-b588-0e067a2a1163` 在采用前需核验流属性
 - 流属性/单位：Energy / kWh
 - 数量规则：计量电力或有文件依据的分表分配至已声明批次和生产期
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个转入分级的具活力批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -290,13 +314,15 @@ sync_with: pcr.en-US.md
 
 纳入设施供热、载体灭菌、巴氏处理、热水处理或湿度控制；保留实际载能体且不得重复记录同一服务。
 
+原始记录基准　每个转入分级的具活力批次。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`，当购入或单独产生蒸汽为实测载能体时
 - 流属性/单位：Mass / kg steam 及关联 Energy / MJ；其他燃料保留原生单位
 - 数量规则：分配至批次的计量热载体或燃料量；场内产生时保留效率和外输能源记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个转入分级的具活力批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`fao-mushroom-cultivation-2001`; `wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -317,13 +343,15 @@ sync_with: pcr.en-US.md
 
 符合内部转移判据的苗圃培育或培养批次在最终分级前称量或计数。
 
+原始记录基准　每个生长或培养批次。
+
 - 选定流：内部具活力繁殖批次
 - 流属性/单位：Mass / kg；适用时 item or package count
 - 数量规则：生长或培养结束、最终分级前的实测转移质量和数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个生长或培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_yield_and_quality`
 - 来源：`fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -334,13 +362,15 @@ sync_with: pcr.en-US.md
 
 死亡、病害、等级不符、污染或其他不可销售材料应在卫生处理、返工、堆肥或处置前记录。
 
+原始记录基准　每个生长或培养批次。
+
 - 选定流：路线特定生物废物；在具体数据集中选择经核验废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按原因和去向实测淘汰或污染质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生长或培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_discharge`
 - 来源：`ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001`
@@ -349,13 +379,15 @@ sync_with: pcr.en-US.md
 
 离开前景场址的废水和营养液排污按去向记录，包括实测体积以及可获得的养分、消毒剂或污染物浓度。
 
+原始记录基准　每个生长或培养批次。
+
 - 选定流：在具体数据集中选择与路线和处理匹配的废水流
 - 流属性/单位：Volume / m3
 - 数量规则：按去向计量排放体积；仅用配对体积和代表性浓度测量计算组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生长或培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_discharge`
 - 来源：`wur-floripefcr-2024`
@@ -366,13 +398,15 @@ sync_with: pcr.en-US.md
 
 根据前景施用、循环损失、排放和处理记录实测排放，或使用已声明、经评审的方法计算；不得从购入产品质量推断通用排放因子。
 
+原始记录基准　每个生长或培养批次。
+
 - 选定流：在具体数据集中选择物质和环境区室特定基本流
 - 流属性/单位：Mass / kg emitted substance
 - 数量规则：实测排放或由采集前景投入和场址条件按已声明方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生长或培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_discharge`
 - 来源：`wur-floripefcr-2024`
@@ -387,13 +421,15 @@ sync_with: pcr.en-US.md
 
 生长或培养过程产生的具活力批次进入最终分级，不重复计算前序负荷。
 
+原始记录基准　每个最终分级批次。
+
 - 选定流：内部具活力繁殖批次
 - 流属性/单位：Mass / kg；适用时 item or package count
 - 数量规则：等于 `viable_batch` 的转移输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个最终分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_yield_and_quality`
 - 来源：`fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -402,13 +438,15 @@ sync_with: pcr.en-US.md
 
 记录随产品交付的花盆、穴盘、托盘、套袋、袋、瓶、标签、扎带和其他包装。可复用运输器具按有文件依据的周转次数和损耗摊销，且仍排除在参考产品质量之外。
 
+原始记录基准　每个可销售分级批次。
+
 - 选定流：在具体数据集中选择材料和制品特定包装流
 - 流属性/单位：Mass / kg 和 number of items / item
 - 数量规则：分配至可销售输出的实测包装质量和数量；声明再生含量和复用率时予以保留
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个可销售分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
 - 来源：`wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -417,13 +455,15 @@ sync_with: pcr.en-US.md
 
 纳入最终清洗、分级、称量、贴标和出厂储存所用电力、水和处理产品，但不得与全场分配重复。
 
+原始记录基准　每个可销售分级批次。
+
 - 选定流：在具体数据集中选择经核验公用工程特定流
 - 流属性/单位：按适用情况为 kWh、MJ、m3 或 kg
 - 数量规则：计量或有文件依据分配至最终分级和出厂准备
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个可销售分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
 - 来源：`wur-floripefcr-2024`
@@ -444,12 +484,14 @@ sync_with: pcr.en-US.md
 
 最终可销售输出按已声明净销售状态称量，并携带全部参考流必需限定信息。与 CPC 精确匹配的 Tiangong 通用产品流 UUID 在其参考属性缺陷修正或发布合适替代流前暂不采用。
 
+产出计量　1 kg 净可销售输出，排除可拆卸容器和包装，纳入已声明不可分割载体或栽培基质。
+
 - 选定流：Planting or propagation material；等待经核验的精确 Tiangong 产品流 UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 净可销售输出，排除可拆卸容器和包装，纳入已声明不可分割载体或栽培基质
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_yield_and_quality`
@@ -461,13 +503,15 @@ sync_with: pcr.en-US.md
 
 最终废次产品、修剪物、破损容器、损坏包装，以及未返回可销售批次的实验室或植物检疫样品，应在处理或转移前记录。
 
+原始记录基准　每个最终分级批次。
+
 - 选定流：在具体数据集中选择材料特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按废物类型、原因和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个最终分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_discharge`
 - 来源：`ippc-ispm-36-2012`; `wur-floripefcr-2024`
@@ -492,15 +536,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material` | `propagation_setup` | 来源生物繁殖材料 | 供应商收货、内部转移和批次身份记录 | supplier; source lot; taxon; cultivar, clone, or strain; material type; origin; received mass; count; health or contamination status; treatment; destination batch | 按批次核对收货、转移、隔离和生产记录 | kg; item; lot | 每次收货或转移 | 完整代表生产期 | 纳入场址全部来源材料接收点 | 按来源批次和目标批次汇总质量和数量；单独保留拒收记录 | 供应商文件、批次标签、检查或测试记录以及正向/反向追溯 |
-| `cp_medium_and_carrier` | `propagation_setup` | 栽培基质、基质或菌种载体 | 批次配方和领用记录 | material identity; supplier; formulation; dry or as-received mass; moisture; reused mass; container or bed destination; carrier treatment | 称量各成分并将库存领用与制备批次核对 | kg; % moisture | 每个制备批次 | 完整代表生产期 | 纳入产品全部介质和载体制备 | 按配方和批次汇总；未经披露不得合并实质不同载体 | 秤量记录、配方单、供应商规格和处理日志 |
-| `cp_water` | `propagation_setup`; `growth_and_incubation` | 用水、循环和排放 | 仪表、供应商账单、水箱和灌溉控制记录 | source; meter opening and closing; make-up volume; recirculated volume; incorporated volume; discharge volume; allocation driver; date | 优先读取专用仪表；否则核对场址水量平衡和有文件依据的分配 | m3 | 仪表周期；可用时每批次或灌溉周期 | 完整生产周期；连续场址至少覆盖所代表年度运行期 | 纳入全部生产区和水源 | 按来源汇总补水；循环和排放分开；归一化至可销售输出 | 经校准仪表、账单核对、灌溉控制器导出和水量平衡检查 |
-| `cp_nutrients_and_treatments` | `growth_and_incubation` | 肥料、改良剂、植物保护、消毒和卫生产品 | 采购、库存、混配和施用记录 | product; formulation; active ingredient; N, P, K content; opening stock; receipts; closing stock; applied mass; batch or area; date; treatment reason | 核对库存平衡和施用日志；保留产品标签和浓度计算 | kg product; kg nutrient or active ingredient | 每次施用或卫生事件；至少每月库存核对 | 完整代表生产期 | 纳入全部生产区和洁净或培养室 | 按产品和批次汇总配制产品及有效成分或养分质量；报告无法解释的库存差异 | 发票、库存记录、施用日志、校准记录、标签或安全数据表 |
-| `cp_energy` | `growth_and_incubation`; `grading_and_gate_preparation` | 电力、燃料、热力、蒸汽、制冷和出厂公用工程 | 仪表、燃料收据、锅炉、CHP、腔体周期和设备日志 | carrier; meter opening and closing; purchased quantity; generated quantity; exports; efficiency; equipment; batch; operating time; allocation driver | 优先分表计量；否则核对场址能源和有文件依据的因果分配 | kWh; MJ; kg steam; native fuel unit | 仪表周期和每次灭菌或主要热过程 | 完整生产周期和代表年度运行期 | 纳入全部建筑、田间、温室、洁净室、培养室和出厂区域 | 保留载能体；按过程和批次汇总；外输仅作为单独输出报告 | 仪表校准、账单核对、燃料日志、锅炉或 CHP 记录及周期记录 |
-| `cp_setup_yield` | `propagation_setup` | 已建立繁殖批次和准备废次品 | 批次质量平衡记录 | source mass; medium or carrier mass; retained water; container mass; established batch mass; setup reject mass; unexplained difference | 对同一批次边界的投入、内部输出和废次品称量或计数 | kg; item; batch | 每个准备批次，或声明覆盖率的代表性抽样批次 | 完整代表生产期 | 纳入全部准备路线 | 将投入与已建立批次、单独交付容器质量、废次品和实测库存变化核对 | 签署批次单、秤量检查和质量平衡评审 |
-| `cp_batch_yield_and_quality` | `growth_and_incubation`; `grading_and_gate_preparation` | 具活力转移批次、可销售输出、等级和活力 | 生产、分级、检查、测试和包装记录 | batch; taxon or strain; start date; end date; route; input count or mass; viable transfer mass; saleable net mass; count; grade; viability or establishment test; pest or contamination finding; rejected mass; weighing condition | 对同一批次称量和计数；执行已声明质量测试并保留抽样方案 | kg; item; % viability; lot | 每个可销售批次 | 完整生产周期；仅聚合可比批次 | 纳入全部生产和分级场址 | 按同质产品和路线汇总可销售净质量和数量；由受测单元计算加权质量指标 | 经校准秤、包装记录、检查或实验室结果、抽样方案和追溯记录 |
-| `cp_packaging` | `grading_and_gate_preparation` | 容器和包装 | 物料清单、领用、退回和复用记录 | article; material; mass per item; item count; recycled content; reusable trips; losses; supplier; destination batch | 称量代表性制品并核对领用和退回数量 | kg; item; trip | 每个包装规格和可销售批次 | 完整代表生产期 | 全部出厂准备和包装操作 | 经核验单件质量乘以净领用数量；可复用包装除以有文件依据的完成周转次数并计入损耗补充 | 供应商规格、抽样称量、库存核对和退回日志 |
-| `cp_waste_and_discharge` | all processes | 生物废次品、污染材料、包装废物、废水和直接排放 | 废物票据、场内处理日志、排放仪表、样品和计算记录 | waste type; origin batch; mass or volume; contamination reason; treatment; destination; discharge volume; concentration; sample time; calculation method | 称量转移；计量排放；将代表性样品与匹配体积配对；记录场内处理 | kg; m3; kg substance | 每次转移或处理批次；按已声明频率排放采样 | 完整代表生产期 | 纳入全部废物和排放点 | 按类型和去向汇总毛输出；不得将回收或处理信用与投入净额抵销 | 合规转移记录、磅单、处理日志、实验室结果和质量或水量平衡 |
+| `cp_source_material` | `propagation_setup` | 来源生物繁殖材料 | 供应商收货、内部转移和批次身份记录 | supplier; source lot; taxon; cultivar, clone, or strain; material type; origin; received mass; count; health or contamination status; treatment; destination batch | 按批次核对收货、转移、隔离和生产记录。按来源批次和目标批次汇总质量和数量；单独保留拒收记录 | kg; item; lot | 每次收货或转移 | 完整代表生产期 | 纳入场址全部来源材料接收点 | 每 1 kg 参考流 | 供应商文件、批次标签、检查或测试记录以及正向/反向追溯 |
+| `cp_medium_and_carrier` | `propagation_setup` | 栽培基质、基质或菌种载体 | 批次配方和领用记录 | material identity; supplier; formulation; dry or as-received mass; moisture; reused mass; container or bed destination; carrier treatment | 称量各成分并将库存领用与制备批次核对。按配方和批次汇总；未经披露不得合并实质不同载体 | kg; % moisture | 每个制备批次 | 完整代表生产期 | 纳入产品全部介质和载体制备 | 每 1 kg 参考流 | 秤量记录、配方单、供应商规格和处理日志 |
+| `cp_water` | `propagation_setup`; `growth_and_incubation` | 用水、循环和排放 | 仪表、供应商账单、水箱和灌溉控制记录 | source; meter opening and closing; make-up volume; recirculated volume; incorporated volume; discharge volume; allocation driver; date | 优先读取专用仪表；否则核对场址水量平衡和有文件依据的分配。按来源汇总补水；循环和排放分开；归一化至可销售输出 | m3 | 仪表周期；可用时每批次或灌溉周期 | 完整生产周期；连续场址至少覆盖所代表年度运行期 | 纳入全部生产区和水源 | 每 1 kg 参考流 | 经校准仪表、账单核对、灌溉控制器导出和水量平衡检查 |
+| `cp_nutrients_and_treatments` | `growth_and_incubation` | 肥料、改良剂、植物保护、消毒和卫生产品 | 采购、库存、混配和施用记录 | product; formulation; active ingredient; N, P, K content; opening stock; receipts; closing stock; applied mass; batch or area; date; treatment reason | 核对库存平衡和施用日志；保留产品标签和浓度计算。按产品和批次汇总配制产品及有效成分或养分质量；报告无法解释的库存差异 | kg product; kg nutrient or active ingredient | 每次施用或卫生事件；至少每月库存核对 | 完整代表生产期 | 纳入全部生产区和洁净或培养室 | 每 1 kg 参考流 | 发票、库存记录、施用日志、校准记录、标签或安全数据表 |
+| `cp_energy` | `growth_and_incubation`; `grading_and_gate_preparation` | 电力、燃料、热力、蒸汽、制冷和出厂公用工程 | 仪表、燃料收据、锅炉、CHP、腔体周期和设备日志 | carrier; meter opening and closing; purchased quantity; generated quantity; exports; efficiency; equipment; batch; operating time; allocation driver | 优先分表计量；否则核对场址能源和有文件依据的因果分配。保留载能体；按过程和批次汇总；外输仅作为单独输出报告 | kWh; MJ; kg steam; native fuel unit | 仪表周期和每次灭菌或主要热过程 | 完整生产周期和代表年度运行期 | 纳入全部建筑、田间、温室、洁净室、培养室和出厂区域 | 每 1 kg 参考流 | 仪表校准、账单核对、燃料日志、锅炉或 CHP 记录及周期记录 |
+| `cp_setup_yield` | `propagation_setup` | 已建立繁殖批次和准备废次品 | 批次质量平衡记录 | source mass; medium or carrier mass; retained water; container mass; established batch mass; setup reject mass; unexplained difference | 对同一批次边界的投入、内部输出和废次品称量或计数。将投入与已建立批次、单独交付容器质量、废次品和实测库存变化核对 | kg; item; batch | 每个准备批次，或声明覆盖率的代表性抽样批次 | 完整代表生产期 | 纳入全部准备路线 | 每 1 kg 参考流 | 签署批次单、秤量检查和质量平衡评审 |
+| `cp_batch_yield_and_quality` | `growth_and_incubation`; `grading_and_gate_preparation` | 具活力转移批次、可销售输出、等级和活力 | 生产、分级、检查、测试和包装记录 | batch; taxon or strain; start date; end date; route; input count or mass; viable transfer mass; saleable net mass; count; grade; viability or establishment test; pest or contamination finding; rejected mass; weighing condition | 对同一批次称量和计数；执行已声明质量测试并保留抽样方案。按同质产品和路线汇总可销售净质量和数量；由受测单元计算加权质量指标 | kg; item; % viability; lot | 每个可销售批次 | 完整生产周期；仅聚合可比批次 | 纳入全部生产和分级场址 | 每 1 kg 参考流 | 经校准秤、包装记录、检查或实验室结果、抽样方案和追溯记录 |
+| `cp_packaging` | `grading_and_gate_preparation` | 容器和包装 | 物料清单、领用、退回和复用记录 | article; material; mass per item; item count; recycled content; reusable trips; losses; supplier; destination batch | 称量代表性制品并核对领用和退回数量。经核验单件质量乘以净领用数量；可复用包装除以有文件依据的完成周转次数并计入损耗补充 | kg; item; trip | 每个包装规格和可销售批次 | 完整代表生产期 | 全部出厂准备和包装操作 | 每 1 kg 参考流 | 供应商规格、抽样称量、库存核对和退回日志 |
+| `cp_waste_and_discharge` | all processes | 生物废次品、污染材料、包装废物、废水和直接排放 | 废物票据、场内处理日志、排放仪表、样品和计算记录 | waste type; origin batch; mass or volume; contamination reason; treatment; destination; discharge volume; concentration; sample time; calculation method | 称量转移；计量排放；将代表性样品与匹配体积配对；记录场内处理。按类型和去向汇总毛输出；不得将回收或处理信用与投入净额抵销 | kg; m3; kg substance | 每次转移或处理批次；按已声明频率排放采样 | 完整代表生产期 | 纳入全部废物和排放点 | 每 1 kg 参考流 | 合规转移记录、磅单、处理日志、实验室结果和质量或水量平衡 |
 
 ### 计算规则
 
@@ -513,6 +557,7 @@ sync_with: pcr.en-US.md
 | `calc_saleable_yield` | 生长、培养和分级 | 可销售产率 = 净可销售参考质量 / 进入所代表生长或培养批次的质量。按原因单独报告淘汰率和污染率。 | `cp_setup_yield`; `cp_batch_yield_and_quality`; `cp_waste_and_discharge` | kg/kg and % rejects | `fao-quality-planting-material`; `fao-mushroom-cultivation-2001` |
 | `calc_discharge_emission` | 实测废水物质 | 排放质量 = 匹配排放体积 × 代表性实测浓度，完成单位换算。没有代表性论证，不得使用其他运行状态样品。 | `cp_water`; `cp_waste_and_discharge` | kg substance | `wur-floripefcr-2024` |
 | `calc_shared_burden` | 未计量共享操作 | 使用已声明因果驱动因子和总和为一的份额分配共享毛数量。采用与操作匹配的面积-时间和密度、腔体装载或体积-时间、周期时间、处理质量或其他有文件依据驱动因子。 | `cp_energy`; production and space records | Allocated amount and allocation share | `wur-floripefcr-2024` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

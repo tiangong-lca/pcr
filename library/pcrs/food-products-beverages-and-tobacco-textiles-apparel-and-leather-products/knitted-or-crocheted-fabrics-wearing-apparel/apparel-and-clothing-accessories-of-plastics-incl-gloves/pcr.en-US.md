@@ -31,11 +31,11 @@ This PCR builds a site-input-to-factory-gate foreground data package for apparel
 | How much | 1 kg net finished product; packaging is inventoried separately. |
 | How well | Conforms to the declared model, size, composition, function, and quality-release criteria. |
 | How long or cycle | One factory-gate production lot; single-use/reusable status and service life are qualifiers. |
-| reference_flow_link | Tiangong product-flow identity confirmed at state code 100. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Apparel and clothing accessories of plastics (incl. gloves) `8954bc88-041d-4f58-99ce-5d0b20fc794f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ This PCR builds a site-input-to-factory-gate foreground data package for apparel
 | Required qualifiers | CPC 28243 classification rationale; product form, model, size, and net mass; each polymer and mass share; every plasticizer, stabilizer, pigment, filler, and additive; single-use or reusable status and service life; thickness; joining and surface treatment; powdered or powder-free glove; components; performance standard and test; packaging; route; site, geography, and reporting period. |
 
 All Required qualifiers must be declared in dataset metadata, process notes, or an equivalent field.
+
+Product and gate — Tiangong product-flow identity confirmed at state code 100.
 
 ## 4. Measurement and Unit Rules
 
@@ -97,7 +99,7 @@ For PVC formulations only. Record the net amount of Polyvinyl chloride resin cro
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -112,7 +114,7 @@ For LDPE film or sheet products only. Record the net amount of Low-density polye
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -127,7 +129,7 @@ When EVA is a declared product constituent. Record the net amount of Ethylene-vi
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -142,7 +144,7 @@ For TPU film, sheet, or moulded products only. Record the net amount of Thermopl
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -157,7 +159,7 @@ Only when the verified formulation uses DINP. Record the net amount of Diisonony
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -172,7 +174,7 @@ Only when the verified formulation uses this additive. Record the net amount of 
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -187,7 +189,7 @@ Only when the verified formulation identifies this stabilizer. Record the net am
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -202,7 +204,7 @@ Only when the verified formulation identifies this stabilizer. Record the net am
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -217,7 +219,7 @@ Only when intentionally added as filler. Record the net amount of Calcium carbon
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -232,7 +234,7 @@ Only when used as the identified pigment or opacifier. Record the net amount of 
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -247,7 +249,7 @@ Only when used in the declared colour formulation. Record the net amount of Carb
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -262,7 +264,7 @@ Only when the recipe and SDS identify this exact thinning solvent. Record the ne
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -277,7 +279,7 @@ When electricity serves mixing, filtration, deaeration, extrusion, or calenderin
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -292,7 +294,7 @@ When steam crosses this process boundary; keep it separate from hot water. Recor
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -307,7 +309,7 @@ When hot water crosses this process boundary; keep it separate from steam. Recor
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -334,7 +336,7 @@ For the PVC dip route only. Record the accepted amount of Prepared PVC plastisol
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output_records`
@@ -349,7 +351,7 @@ For the cut-and-join route; one declared polymer identity per dataset. Record th
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output_records`
@@ -366,7 +368,7 @@ For non-recirculated PVC residue. Record Waste PVC compound residue separately w
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -381,7 +383,7 @@ For PVC sheet forming only. Record Waste PVC sheet trim separately when it leave
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -396,7 +398,7 @@ For polyethylene sheet forming only. Record Waste polyethylene sheet trim separa
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -411,7 +413,7 @@ For TPU sheet forming only. Record Waste thermoplastic polyurethane sheet trim s
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -436,7 +438,7 @@ For the PVC glove dip route only. Record the net amount of Prepared PVC plastiso
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -451,7 +453,7 @@ When electricity serves former transport, circulation, pumps, fans, or stripping
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -466,7 +468,7 @@ When natural gas supplies the gelation oven, record its net input separately.
 - Amount rule: metered fuel multiplied by supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -481,7 +483,7 @@ Only when this exact release agent is used on formers or shells, record its net 
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -508,7 +510,7 @@ For accepted gelled shells transferred to finishing. Record the accepted amount 
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output_records`
@@ -525,7 +527,7 @@ For the PVC glove dip route only. Record Waste off-specification PVC gloves sepa
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -540,7 +542,7 @@ For the PVC glove dip route only. Record Waste PVC plastisol separately when it 
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -557,7 +559,7 @@ When on-site fossil fuel combustion serves gelation. Record Carbon dioxide, foss
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -572,7 +574,7 @@ When substance-specific monitoring identifies it. Record Carbon monoxide as a se
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -587,7 +589,7 @@ When substance-specific monitoring identifies it; keep separate from nitrogen di
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -602,7 +604,7 @@ When substance-specific monitoring identifies it; keep separate from nitric oxid
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -617,7 +619,7 @@ When monitoring or fuel sulfur balance identifies it. Record Sulfur dioxide as a
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -632,7 +634,7 @@ Only when PVC-heating measurements identify this substance. Record Vinyl chlorid
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -647,7 +649,7 @@ Only for DINP formulations with substance-specific measurement. Record Diisonony
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -668,7 +670,7 @@ For the cut-and-join route; use one declared polymer identity per dataset. Recor
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -683,7 +685,7 @@ For glove trimming or beading only. Record the net amount of Dip-moulded PVC glo
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -698,7 +700,7 @@ Only when this purchased adhesive bonds product components. Record the net amoun
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -713,7 +715,7 @@ Only when the recipe identifies this exact solvent. Record the net amount of Eth
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -728,7 +730,7 @@ Only when the recipe identifies this exact solvent. Record the net amount of 2-B
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -743,7 +745,7 @@ Only for models containing this closure. Record the net amount of Polyester zipp
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_records`
@@ -758,7 +760,7 @@ Only for models containing this fastener. Record the net amount of Polypropylene
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_records`
@@ -773,7 +775,7 @@ When electricity serves cutting, sealing, welding, sewing, or trimming, record i
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -800,7 +802,7 @@ For accepted converted products sent to finishing or packaging. Record the accep
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output_records`
@@ -817,7 +819,7 @@ Only for the named polymer route. Record Waste PVC cutting scrap separately when
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -832,7 +834,7 @@ Only for the named polymer route. Record Waste polyethylene cutting scrap separa
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -847,7 +849,7 @@ Only for the named polymer route. Record Waste ethylene-vinyl acetate cutting sc
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -862,7 +864,7 @@ Only for the named polymer route. Record Waste thermoplastic polyurethane cuttin
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -879,7 +881,7 @@ Only when the named solvent is used and measured or balanced. Record Ethyl aceta
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -894,7 +896,7 @@ Only when the named solvent is used and measured or balanced. Record 2-Butanone 
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -915,7 +917,7 @@ When wet or surface finishing is performed. Record the net amount of Converted u
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -930,7 +932,7 @@ When water is used for leaching, washing, rinsing, or cleaning. Record the net a
 - Amount rule: metered water input minus directly metered reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -945,7 +947,7 @@ Only when the declared surface-treatment recipe uses it. Record the net amount o
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -960,7 +962,7 @@ Only when used to quench residual chlorine. Record the net amount of Sodium thio
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -975,7 +977,7 @@ Only for powdered glove products. Record the net amount of Corn starch crossing 
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_batch_records`
@@ -990,7 +992,7 @@ When electricity serves washers, pumps, fans, dryers, or dosing. Record the net 
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -1005,7 +1007,7 @@ When steam crosses into finishing; keep separate from hot water. Record the net 
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -1020,7 +1022,7 @@ When hot water crosses into finishing; keep separate from steam. Record the net 
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -1047,7 +1049,7 @@ For accepted quality-released products transferred to packaging. Record the acce
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output_records`
@@ -1064,7 +1066,7 @@ When the named waste is generated. Record PVC glove leaching wastewater separate
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1079,7 +1081,7 @@ When the named waste is generated. Record Finishing equipment-cleaning wastewate
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1094,7 +1096,7 @@ When the named waste is generated. Record Wastewater-treatment sludge from plast
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1111,7 +1113,7 @@ Only when chlorination monitoring identifies it. Record Chlorine as a separate s
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1126,7 +1128,7 @@ When measured in final discharged effluent. Record Chloride as a separate substa
 - Amount rule: substance-specific concentration multiplied by discharged wastewater volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1141,7 +1143,7 @@ Only for zinc-containing formulations with substance-specific analysis. Record Z
 - Amount rule: substance-specific concentration multiplied by discharged wastewater volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1156,7 +1158,7 @@ Only for DINP formulations with substance-specific analysis. Record Diisononyl p
 - Amount rule: substance-specific concentration multiplied by discharged wastewater volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1177,7 +1179,7 @@ For products entering final packaging. Record the net amount of Finished unpacka
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -1192,7 +1194,7 @@ Only when this exact packaging component is included or net-consumed. Record the
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1207,7 +1209,7 @@ Only when this exact packaging component is included or net-consumed. Record the
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1222,7 +1224,7 @@ Only when this exact packaging component is included or net-consumed. Record the
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1237,7 +1239,7 @@ Only when this exact packaging component is included or net-consumed. Record the
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1252,7 +1254,7 @@ Only when this exact packaging component is included or net-consumed. Record the
 - Amount rule: weighed issue minus returns, recovered material, and stock increase
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1267,7 +1269,7 @@ When electricity serves packaging, coding, inspection, or attributable handling,
 - Amount rule: submetered energy or documented causal allocation from a carrier-specific site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter_records`
@@ -1282,7 +1284,7 @@ When this exact fuel serves attributable site equipment. Record the net amount o
 - Amount rule: metered fuel quantity multiplied by supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -1297,7 +1299,7 @@ When this exact fuel serves attributable site equipment. Record the net amount o
 - Amount rule: metered fuel quantity multiplied by supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -1312,7 +1314,7 @@ When this exact fuel serves attributable site equipment. Record the net amount o
 - Amount rule: metered fuel quantity multiplied by supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -1327,7 +1329,7 @@ Only for R-134a purchased or added to attributable equipment; add a separate row
 - Amount rule: purchase and service additions corrected for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1349,15 +1351,16 @@ No predefined exchange; add a specific atomic row if it occurs.
 
 This is the sole quantitative reference and must classify exactly to CPC 28243. Record the accepted amount of Apparel and clothing accessories of plastics (incl. gloves) transferred from this process.
 
+Output measurement — fixed at 1 kg net finished product; packaging is separate.
+
 - Selected flow: Apparel and clothing accessories of plastics (incl. gloves) `8954bc88-041d-4f58-99ce-5d0b20fc794f`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed at 1 kg net finished product; packaging is separate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
-- Collection protocol: None
 - Sources:
 
 ##### Waste flows
@@ -1371,7 +1374,7 @@ When this exact waste leaves the site. Record Waste corrugated cardboard separat
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1386,7 +1389,7 @@ When this exact waste leaves the site. Record Waste polyethylene packaging film 
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1401,7 +1404,7 @@ When this exact waste leaves the site. Record Waste wood pallet separately when 
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1416,7 +1419,7 @@ When this exact waste leaves the site. Record Spent activated carbon separately 
 - Amount rule: weighed mass leaving for treatment, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1433,7 +1436,7 @@ When attributable fossil-fuel combustion occurs. Record Carbon dioxide, fossil a
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1448,7 +1451,7 @@ When substance-specific monitoring identifies it. Record Carbon monoxide as a se
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1463,7 +1466,7 @@ When measured; keep separate from nitrogen dioxide. Record Nitric oxide as a sep
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1478,7 +1481,7 @@ When measured; keep separate from nitric oxide. Record Nitrogen dioxide as a sep
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1493,7 +1496,7 @@ When monitoring or fuel sulfur balance identifies it. Record Sulfur dioxide as a
 - Amount rule: substance-specific concentration multiplied by synchronized dry gas volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1508,7 +1511,7 @@ For equipment-level R-134a inventory loss only. Record 1,1,1,2-Tetrafluoroethane
 - Amount rule: opening charge plus additions minus closing charge minus documented recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished CPC 28243 product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_discharges`
@@ -1521,21 +1524,23 @@ Avoid allocation with route-, line-, lot-, and product-specific records. Interna
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | all_applicable_production_processes | materials and intermediates | batch and stock records | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_chemical_batch_records` | all_applicable_production_processes | individual chemicals | recipe, SDS, issue, return, recovery, and stock records | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_component_records` | cutting_joining_and_conversion | individual components | BOM, count or length, and unit-mass test | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_energy_meter_records` | all_applicable_production_processes | electricity, steam, and hot water recorded separately | carrier-specific submeter or causal allocation | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kWh or MJ | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_fuel_records` | applicable_fuel_using_processes | natural gas, diesel, and LPG recorded separately | meter, invoice, stock, and supplier calorific value | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | MJ | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_water_records` | wet_finishing_and_surface_treatment | process water and named wastewaters | water meters and a stream-specific water balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_packaging_records` | packaging_and_site_services | individual packaging components | packaging BOM, issue/return, and unit-mass test | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_intermediate_output_records` | all_applicable_production_processes | accepted intermediates and product | weigh ticket, production counter, and QC release | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_waste_records` | all_applicable_production_processes | individual wastes | weigh ticket, internal reuse log, and treatment manifest | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_refrigerant_records` | packaging_and_site_services | R-134a | equipment register, service log, and cylinder balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
-| `cp_emissions_and_discharges` | applicable_emitting_processes | individual elementary substances | synchronized substance concentration and flow or substance balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate | kg | each lot or monthly | representative reporting year | all foreground sites | aggregate by exact flow and normalize | calibration, specification, and reconciliation records |
+| `cp_material_batch_records` | all_applicable_production_processes | materials and intermediates | batch and stock records | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_chemical_batch_records` | all_applicable_production_processes | individual chemicals | recipe, SDS, issue, return, recovery, and stock records | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_component_records` | cutting_joining_and_conversion | individual components | BOM, count or length, and unit-mass test | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_energy_meter_records` | all_applicable_production_processes | electricity, steam, and hot water recorded separately | carrier-specific submeter or causal allocation | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kWh or MJ | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_fuel_records` | applicable_fuel_using_processes | natural gas, diesel, and LPG recorded separately | meter, invoice, stock, and supplier calorific value | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | MJ | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_water_records` | wet_finishing_and_surface_treatment | process water and named wastewaters | water meters and a stream-specific water balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_packaging_records` | packaging_and_site_services | individual packaging components | packaging BOM, issue/return, and unit-mass test | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_intermediate_output_records` | all_applicable_production_processes | accepted intermediates and product | weigh ticket, production counter, and QC release | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_waste_records` | all_applicable_production_processes | individual wastes | weigh ticket, internal reuse log, and treatment manifest | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_refrigerant_records` | packaging_and_site_services | R-134a | equipment register, service log, and cylinder balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
+| `cp_emissions_and_discharges` | applicable_emitting_processes | individual elementary substances | synchronized substance concentration and flow or substance balance | identity; quantity; lot; time; route | reconcile calibrated records and keep every flow separate. aggregate by exact flow and normalize | kg | each lot or monthly | representative reporting year | all foreground sites | per 1 kg reference flow | calibration, specification, and reconciliation records |
 
 ### Calculation Rules
 

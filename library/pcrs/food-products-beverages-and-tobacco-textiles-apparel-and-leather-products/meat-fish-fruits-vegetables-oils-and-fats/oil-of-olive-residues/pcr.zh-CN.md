@@ -33,11 +33,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 符合所声明的粗制、精炼或调和橄榄渣油等级及其适用的组成、质量、残留溶剂、水分、杂质和包装要求 |
 | How long or cycle | 在所声明工厂门口交付的一个生产批次；不赋予使用寿命 |
-| reference_flow_link | 下表中的参考数量与 Tiangong 产品流 |
+| reference_flow_link | `storage_oil_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -118,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购计量电量减去单独计量的外送电量；不得以燃料与电力净额相抵
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该批次使用的天然气计量或发票体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：天然气干燥路线每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -148,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入干燥器燃烧单元的实测脱油果渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：脱油果渣干燥路线每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -163,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于该批次的柴油实测或发票质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -178,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于该批次的计量过程水或质量等价值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -193,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给该批次的外购补充己烷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -208,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入中和的溶液实测质量与浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 精炼橄榄渣油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -231,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程门口实测净产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -246,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除内部燃料使用后的实测外送质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -263,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 精炼橄榄渣油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -278,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明处理路线的计量排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -288,12 +290,14 @@ sync_with: pcr.en-US.md
 
 仅在脱油果渣燃料路线记录灰，并链接其实际处理或有益利用数据集。
 
+原始记录基准　脱油果渣燃料路线每 1 kg 已声明油输出。
+
 - 选定流：脱油橄榄果渣燃烧灰渣
 - 流属性/单位：Mass / kg
 - 数量规则：离开燃烧单元的实测灰质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：脱油果渣燃料路线每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -310,7 +314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放或有文件依据的溶剂质量平衡损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -325,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据实测燃料消耗和有文件依据的燃烧因子计算，或使用经核验的烟气测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -340,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据实测燃料消耗和有文件依据的燃烧因子计算，或使用经核验的烟气测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -355,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据实测燃料消耗和有文件依据的燃烧因子计算，或使用经核验的烟气测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已声明油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_integrated_batch_inventory`
@@ -371,13 +375,15 @@ sync_with: pcr.en-US.md
 
 记录从前序过程数据集转入的精炼橄榄渣油质量。
 
+原始记录基准　每 1 kg 调和橄榄渣油输出。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次投入质量，等级声明为精炼橄榄渣油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 调和橄榄渣油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_batch_inventory`
 - 来源：`fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -386,13 +392,15 @@ sync_with: pcr.en-US.md
 
 把初榨橄榄油作为单独产品投入，并保留其等级与供应商数据集。
 
+原始记录基准　每 1 kg 调和橄榄渣油输出。
+
 - 选定流：初榨橄榄油
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 调和橄榄渣油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_batch_inventory`
 - 来源：`fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -401,13 +409,15 @@ sync_with: pcr.en-US.md
 
 记录泵送、混合和控制所用计量电力。
 
+原始记录基准　每 1 kg 调和橄榄渣油输出。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量调和电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 调和橄榄渣油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_batch_inventory`
 - 来源：
@@ -424,13 +434,15 @@ sync_with: pcr.en-US.md
 
 记录已声明橄榄渣油调和油的净质量。
 
+原始记录基准　1 kg 调和橄榄渣油输出。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
 - 数量规则：实测调和产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 调和橄榄渣油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_batch_inventory`
 - 来源：`fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -441,13 +453,15 @@ sync_with: pcr.en-US.md
 
 记录送往声明返工或处理路线的被拒调和油。
 
+原始记录基准　每 1 kg 合格调和油输出。
+
 - 选定流：不合格橄榄渣油
 - 流属性/单位：Mass / kg
 - 数量规则：离开调和过程的实测被拒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格调和油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_batch_inventory`
 - 来源：
@@ -464,13 +478,15 @@ sync_with: pcr.en-US.md
 
 记录从一体化生产或调和接收的成品油。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -479,13 +495,15 @@ sync_with: pcr.en-US.md
 
 记录泵、仪表和任何电伴热所用电力。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量储存与装载电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -494,13 +512,15 @@ sync_with: pcr.en-US.md
 
 仅在使用热水盘管时记录交付热水热量；蒸汽使用单独的替代卡片。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：热水
 - 流属性/单位：Energy / MJ
 - 数量规则：热水交付的计量热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -509,13 +529,15 @@ sync_with: pcr.en-US.md
 
 仅在使用蒸汽盘管或伴热时记录交付蒸汽热量；热水使用单独的替代卡片。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：低压蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：蒸汽交付的计量热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -524,13 +546,15 @@ sync_with: pcr.en-US.md
 
 把淡水冲洗与生产过程水分开记录。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：新鲜水
 - 流属性/单位：Mass / kg
 - 数量规则：分配给储存批次的计量冲洗水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -547,13 +571,19 @@ sync_with: pcr.en-US.md
 
 记录发往散装交付或包装过程的净油质量。
 
+原始记录基准　1 kg 从储存交付的油。
+
+计量依据　实测发运净油质量。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
-- 数量规则：实测发运净油质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -564,13 +594,15 @@ sync_with: pcr.en-US.md
 
 记录送往声明处理路线的水性冲洗流。
 
+原始记录基准　每 1 kg 从储存交付的油。
+
 - 选定流：食用油罐冲洗废水
 - 流属性/单位：Volume / m3
 - 数量规则：实测排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从储存交付的油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_storage_loading_inventory`
 - 来源：`fao-who-cxc-36-1987-2024`
@@ -589,13 +621,15 @@ sync_with: pcr.en-US.md
 
 记录从散装储存转入的净油质量。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
 - 数量规则：进入灌装线的实测净油投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -604,13 +638,15 @@ sync_with: pcr.en-US.md
 
 记录灌装、封盖、贴标、输送和托盘缠绕所用电力。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量包装线电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -619,13 +655,15 @@ sync_with: pcr.en-US.md
 
 仅对玻璃瓶包装形式记录玻璃瓶质量。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：玻璃瓶
 - 流属性/单位：Mass / kg
 - 数量规则：外购瓶质量减去单独记录的未使用可退库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：`eu-olive-oil-marketing-2022-2104`
@@ -634,13 +672,15 @@ sync_with: pcr.en-US.md
 
 仅对 PET 瓶包装形式记录 PET 瓶质量。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：聚对苯二甲酸乙二醇酯（PET）瓶
 - 流属性/单位：Mass / kg
 - 数量规则：外购瓶质量减去单独记录的未使用可退库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：`eu-olive-oil-marketing-2022-2104`
@@ -649,13 +689,15 @@ sync_with: pcr.en-US.md
 
 把封盖质量与瓶体分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：聚丙烯防拆封盖
 - 流属性/单位：Mass / kg
 - 数量规则：合格和被拒包装消耗的外购封盖质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：`eu-olive-oil-marketing-2022-2104`
@@ -664,13 +706,15 @@ sync_with: pcr.en-US.md
 
 把纸标签质量与容器和封盖分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：纸标签
 - 流属性/单位：Mass / kg
 - 数量规则：合格和被拒包装消耗的领用标签质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：`eu-olive-oil-marketing-2022-2104`
@@ -679,13 +723,15 @@ sync_with: pcr.en-US.md
 
 把瓦楞纸箱质量与初级包装分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：瓦楞纸板箱
 - 流属性/单位：Mass / kg
 - 数量规则：合格和被拒纸箱消耗的领用纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -694,13 +740,15 @@ sync_with: pcr.en-US.md
 
 记录非返还木托盘的分配质量；可重复使用托盘应披露复用次数。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：木托盘
 - 流属性/单位：Mass / kg
 - 数量规则：托盘质量除以经核验复用次数，并分配给发运包装油
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -709,13 +757,15 @@ sync_with: pcr.en-US.md
 
 把托盘缠绕膜质量与纸箱和初级包装分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：低密度聚乙烯（LDPE）拉伸膜
 - 流属性/单位：Mass / kg
 - 数量规则：发运托盘消耗的领用膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -732,13 +782,15 @@ sync_with: pcr.en-US.md
 
 仅记录净油质量；包装质量保留在单独的投入卡片中。
 
+原始记录基准　1 kg 合格包装油输出。
+
 - 选定流：橄榄渣油 `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格净灌装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：`eu-olive-oil-marketing-2022-2104`
@@ -749,13 +801,15 @@ sync_with: pcr.en-US.md
 
 把被拒或破损玻璃与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废玻璃
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测玻璃废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -764,13 +818,15 @@ sync_with: pcr.en-US.md
 
 把被拒 PET 瓶材料与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废聚对苯二甲酸乙二醇酯（PET）
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测 PET 废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -779,13 +835,15 @@ sync_with: pcr.en-US.md
 
 把被拒封盖材料与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废聚丙烯
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测聚丙烯废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -794,13 +852,15 @@ sync_with: pcr.en-US.md
 
 把被拒纸标签与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废纸
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测纸标签废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -809,13 +869,15 @@ sync_with: pcr.en-US.md
 
 把被拒瓦楞纸箱材料与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废瓦楞纸板
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测瓦楞纸板废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -824,13 +886,15 @@ sync_with: pcr.en-US.md
 
 把缠绕膜废物与其他每种包装废物分开记录。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：废低密度聚乙烯（LDPE）
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装线的实测 LDPE 膜废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -839,13 +903,15 @@ sync_with: pcr.en-US.md
 
 记录从不合格包装中排出的被拒油及其声明返工或处理路线。
 
+原始记录基准　每 1 kg 合格包装油输出。
+
 - 选定流：不合格橄榄渣油
 - 流属性/单位：Mass / kg
 - 数量规则：离开包装过程的实测被拒油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_run_inventory`
 - 来源：
@@ -868,10 +934,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_integrated_batch_inventory` | integrated_pomace_oil_production | 一体化生产的所有交换 | 批次生产记录和仪表台账 | 批次 id；投入与输出质量；果渣水分；电力；每种燃料；水；己烷采购和回收；氢氧化钠溶液质量与浓度；废水；每项废物；每种直接排放；产品等级 | 经校准秤和仪表、发票、溶剂质量平衡、实验室记录与经核验排放计算 | 各行单位 | 每批并按月核对 | 至少 12 个代表性月份或完整较短生产季 | 所有前景干燥、萃取、回收和精炼设备 | 汇总交换记录，核对质量与溶剂平衡，并除以合格油质量 | 校准记录；发票；实验室结果；仪表核对；有文件依据的排放因子 |
-| `cp_blending_batch_inventory` | grade_specific_blending | 调和过程的所有交换 | 调和批次表 | 批次 id；精炼橄榄渣油质量；初榨橄榄油质量与等级；电力；合格输出；被拒油 | 经校准批次秤、储罐液位计和电表 | 各行单位 | 每个调和批次 | 至少 12 个代表性月份或完整较短生产季 | 所有前景调和设备 | 汇总批次交换并除以合格调和油质量 | 秤校准；供应商证书；调和配方；质量平衡闭合 |
-| `cp_bulk_storage_loading_inventory` | bulk_storage_and_loading | 储存与装载的所有交换 | 储罐与发运日志 | 储罐 id；产品等级；期初和期末质量；电力；热水能量；蒸汽能量；冲洗水；发运质量；冲洗废水；清洁检查 | 经校准储罐液位计或地磅、公用工程仪表和清洁日志 | 各行单位 | 每个储罐批次和发运 | 至少 12 个代表性月份或完整较短生产季 | 所有前景储罐、泵、加热和装载设备 | 核对期初库存加接收量减期末库存和损失，再按发运油质量分配公用工程 | 校准；温度日志；清洁检查；适用时前载货物声明 |
-| `cp_packaging_run_inventory` | consumer_packaging | 包装过程的所有交换 | 包装物料清单和批次核对 | 批次 id；净油投入与输出；电力；每种容器、封盖、标签、纸箱、托盘和膜的质量；各材料特定边角料；被拒油；托盘复用次数 | 采购与领用记录、组件规格、产线仪表、拒品日志和净灌装检查 | 各行单位 | 每个包装批次并按月核对 | 至少 12 个代表性月份或完整较短生产季 | 所有前景灌装、封盖、贴标、装箱和码垛设备 | 单独核对每个组件并除以合格净包装油质量 | 供应商规格；计数转质量；仪表校准；拒品日志；净灌装核验 |
+| `cp_integrated_batch_inventory` | integrated_pomace_oil_production | 一体化生产的所有交换 | 批次生产记录和仪表台账 | 批次 id；投入与输出质量；果渣水分；电力；每种燃料；水；己烷采购和回收；氢氧化钠溶液质量与浓度；废水；每项废物；每种直接排放；产品等级 | 经校准秤和仪表、发票、溶剂质量平衡、实验室记录与经核验排放计算。汇总交换记录，核对质量与溶剂平衡，并除以合格油质量 | 各行单位 | 每批并按月核对 | 至少 12 个代表性月份或完整较短生产季 | 所有前景干燥、萃取、回收和精炼设备 | 每 1 kg 参考流 | 校准记录；发票；实验室结果；仪表核对；有文件依据的排放因子 |
+| `cp_blending_batch_inventory` | grade_specific_blending | 调和过程的所有交换 | 调和批次表 | 批次 id；精炼橄榄渣油质量；初榨橄榄油质量与等级；电力；合格输出；被拒油 | 经校准批次秤、储罐液位计和电表。汇总批次交换并除以合格调和油质量 | 各行单位 | 每个调和批次 | 至少 12 个代表性月份或完整较短生产季 | 所有前景调和设备 | 每 1 kg 参考流 | 秤校准；供应商证书；调和配方；质量平衡闭合 |
+| `cp_bulk_storage_loading_inventory` | bulk_storage_and_loading | 储存与装载的所有交换 | 储罐与发运日志 | 储罐 id；产品等级；期初和期末质量；电力；热水能量；蒸汽能量；冲洗水；发运质量；冲洗废水；清洁检查 | 经校准储罐液位计或地磅、公用工程仪表和清洁日志。核对期初库存加接收量减期末库存和损失，再按发运油质量分配公用工程 | 各行单位 | 每个储罐批次和发运 | 至少 12 个代表性月份或完整较短生产季 | 所有前景储罐、泵、加热和装载设备 | 每 1 kg 参考流 | 校准；温度日志；清洁检查；适用时前载货物声明 |
+| `cp_packaging_run_inventory` | consumer_packaging | 包装过程的所有交换 | 包装物料清单和批次核对 | 批次 id；净油投入与输出；电力；每种容器、封盖、标签、纸箱、托盘和膜的质量；各材料特定边角料；被拒油；托盘复用次数 | 采购与领用记录、组件规格、产线仪表、拒品日志和净灌装检查。单独核对每个组件并除以合格净包装油质量 | 各行单位 | 每个包装批次并按月核对 | 至少 12 个代表性月份或完整较短生产季 | 所有前景灌装、封盖、贴标、装箱和码垛设备 | 每 1 kg 参考流 | 供应商规格；计数转质量；仪表校准；拒品日志；净灌装核验 |
 
 ### 计算规则
 
@@ -883,6 +949,8 @@ sync_with: pcr.en-US.md
 | `exported_pomace_balance` | 脱油橄榄果渣 | 外送脱油果渣 = 脱油果渣总产量 − 现场燃烧质量 − 其他实测内部使用 | 脱油果渣总输出；内部燃料质量；其他内部使用 | kg 外送脱油橄榄果渣 | `alonso-farinas-olive-pomace-oil-lca-2020` |
 | `blend_mass_balance` | 橄榄渣油调和 | 合格调和输出 + 被拒油 + 实测损失 = 精炼橄榄渣油投入 + 初榨橄榄油投入 | 两种油投入；合格输出；被拒输出；实测损失 | 批次质量平衡闭合与组分质量分数 | `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |
 | `packaging_component_mass` | 每个包装组件 | 每 kg 油的组件质量 = 领用组件数量 × 经核验单件质量 / 合格净包装油质量；可复用托盘质量除以经核验复用次数 | 领用数量；单件质量；净油质量；适用时复用次数 | kg 特定组件/kg 净油 | `eu-environmental-footprint-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 散装油取 `storage_oil_output`。包装油取扣除包装的 `packaging_oil_output`。按放行油品等级核对一体化生产和调和环节的转入量。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

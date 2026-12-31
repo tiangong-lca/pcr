@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 在可可粉制造商工厂门按交付状态计 1 kg 可可粉 |
 | How well | 不添加糖或甜味剂；声明可可脂/脂肪类别、水分、碱化状态、粒度规格和食品级符合性；适用 CXS 105-1981 时水分不得超过 7% m/m |
 | How long or cycle | 在工厂门交付的一个生产批次；除非明确纳入，否则超过所声明现场暂存期的储存不属于参考服务 |
-| reference_flow_link | rf_cocoa_powder_not_sweetened |
+| reference_flow_link | `reference_powder_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 不加糖的可可粉 `2601a019-8ff4-4296-8773-24f0901f8419` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 可可脂/脂肪类别或实测脂肪含量；交付状态水分；天然或碱化状态及适用时的碱化剂；可可豆产地或混合组成；声明的起始物料与生产路线；粒度规格；包装形式与净质量；生产地域与参考期；可可脂共产品处理与分配方法 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　rf_cocoa_powder_not_sweetened
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到该批次或报告期的实测可可豆净投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bean_to_liquor_records`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可可豆至可可液块过程的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bean_to_liquor_records`
@@ -149,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明热值基准上换算的实测燃料或热量消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bean_to_liquor_records`
@@ -180,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：本过程的可可液块实测产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bean_to_liquor_records`
@@ -197,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可可壳、异物和不合格可可豆的实测净产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bean_to_liquor_records`
@@ -222,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：控制后按物质计的实测或计算直接排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_records`
@@ -251,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入碱化容器的可可物料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alkalization_records`
@@ -261,13 +263,15 @@ sync_with: pcr.en-US.md
 
 按商业产品质量与活性含量分别记录每一种碱性化合物；发布流中不得合并不同化合物。
 
+原始记录基准　每 1 kg 碱化可可物料产出。
+
 - 选定流：未解析的碳酸钾、碳酸钙、氢氧化钠或其他已声明碱化剂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测商业产品投入与所声明活性浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 碱化可可物料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alkalization_records`
 - 来源：`icco-processing-cocoa`
@@ -284,13 +288,15 @@ sync_with: pcr.en-US.md
 
 记录加入碱性水溶液的水以及任何直接计量的过程用水。
 
+原始记录基准　每 1 kg 碱化可可物料产出。
+
 - 选定流：未解析的过程水产品流
 - 流属性/单位：Mass / kg
 - 数量规则：碱化过程的实测用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 碱化可可物料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alkalization_records`
 - 来源：`icco-processing-cocoa`
@@ -320,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：库存修正后的碱化物料实测产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alkalization_records`
@@ -332,13 +338,15 @@ sync_with: pcr.en-US.md
 
 将转移的废水记录为废物流，并在现场处理后分别报告直接水体排放。
 
+原始记录基准　每 1 kg 碱化可可物料产出。
+
 - 选定流：未解析的废水废物流
 - 流属性/单位：Mass / kg
 - 数量规则：碱化过程转移的计量或由质量平衡计算的废水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 碱化可可物料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alkalization_records`
 - 来源：`icco-processing-cocoa`
@@ -368,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入压榨机的可可液块实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -391,7 +399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：压榨过程的计量或设备分表能耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -422,7 +430,7 @@ sync_with: pcr.en-US.md
 - 数量规则：压榨过程的可可饼实测产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
@@ -432,13 +440,15 @@ sync_with: pcr.en-US.md
 
 只要可可脂具有产品去向，即将其记录为独立产品产出；保留其用于分配的实测质量和质量状态。
 
+原始记录基准　每 1 kg 压榨可可液块。
+
 - 选定流：未解析的可可脂产品流
 - 流属性/单位：Mass / kg
 - 数量规则：压榨过程的可可脂实测产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 压榨可可液块
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pressing_records`
 - 来源：`icco-processing-cocoa`; `mass-balance-identity`
@@ -471,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：库存修正后进入精制过程的可可饼实测投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_finishing_records`
@@ -494,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可可粉精制过程的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_finishing_records`
@@ -517,7 +527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于包装参考产品的外购或领用包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_finishing_records`
@@ -543,12 +553,14 @@ sync_with: pcr.en-US.md
 
 在所声明门槛处准确记录合格可可粉净质量；保留脂肪类别、水分、碱化状态、粒度、包装和批次身份。
 
+产出计量　1 kg 合格包装可可粉的固定参考产出。
+
 - 选定流：不加糖的可可粉 `2601a019-8ff4-4296-8773-24f0901f8419`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 合格包装可可粉的固定参考产出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-105-1981`
@@ -564,7 +576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：作为废物离开的不合格可可粉与收集粉尘实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_finishing_records`
@@ -589,7 +601,7 @@ sync_with: pcr.en-US.md
 - 数量规则：控制后未捕集可可粉尘的实测或计算排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考可可粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_records`
@@ -618,11 +630,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bean_to_liquor_records` | `bean_to_liquor` | 可可豆、可可液块、可可壳/废次品、电力与焙炒能源数量 | 地磅、秤、仪表、燃料发票、批次和库存记录 | 批次 id；产地/混合组成；投入/产出质量；水分；库存变化；电力；燃料/热量及基准；可可壳/废次品质量；运行时间 | 经校准的秤和仪表，并与采购、生产和库存记录核对 | kg；kWh；MJ；燃料原始单位 | 每批次或每个仪表读数间隔，汇总至所声明参考期 | 包含相关生产变化的代表性已声明运行期 | 报告工厂及纳入设备 | 修正库存变化，透明换算单位，再以合格可可粉产出归一化净量 | 校准或核查记录；仪表覆盖；发票；批次追溯；核对日志 |
-| `cp_alkalization_records` | `alkalization` | 可可物料、碱性化合物、水、产出与废水 | 配方、批次、秤、水表、实验室和转移记录 | 物料状态；投入/产出质量；化合物身份；商业产品质量；活性浓度；水；适用时的温度/压力；水分；pH 或规格；废水 | 批次级记录，使用经校准秤或仪表并关联实验室结果 | kg；浓度单位；pH；过程条件单位 | 每个碱化批次 | 所声明参考期内全部纳入批次 | 报告工厂及纳入碱化设备 | 汇总各化合物和水的记录但不合并身份；核对投入、产出、废水、排放与库存变化 | 配方授权；证书；校准；实验室方法/结果；批次核对 |
-| `cp_pressing_records` | `liquor_pressing` | 可可液块、可可饼、可可脂与压榨能耗 | 批次、秤、压榨机、仪表、实验室和库存记录 | 可可液块/可可饼/可可脂质量；脂肪含量；水分；批次 id；能源；库存变化；去向 | 直接质量测量、实验室表征以及分表或分配能源 | kg；kWh；MJ；百分比 | 每次压榨生产期或核对后的报告间隔 | 所声明参考期内全部纳入生产期 | 报告工厂及纳入压榨机 | 在分配前，以一致基准核对可可液块投入与可可饼、可可脂、残渣、排放和库存变化 | 秤与仪表核查；实验室结果；去向证据；质量平衡核对 |
-| `cp_powder_finishing_records` | `powder_finishing` | 可可饼、电力、包装、合格可可粉、返工与废物 | 批次、秤、仪表、包装领用、质量放行与库存记录 | 可可饼质量/规格；电力；包装材料/质量；可可粉产出；水分；脂肪类别；碱化状态；粒度；返工；废物；库存变化 | 与批次放行和包装物料清单关联的直接测量 | kg；kWh；规格单位 | 每批次或每个仪表读数间隔，汇总至所声明参考期 | 所声明参考期内所有合格与不合格生产 | 报告工厂及纳入精制/包装设备 | 区分合格产出、内部返工、废物和库存变化；将投入归一化到净合格包装可可粉 | 校准；包装清单；批次追溯；实验室放行；库存核对 |
-| `cp_direct_release_records` | `bean_to_liquor`; `powder_finishing` | 直接空气和水排放 | 烟道/无组织监测、控制装置记录、许可证、排放测量和经接受的计算记录 | 物质；位置；实测浓度/数量；流量；时长；控制效率；计算因子/来源；检出限 | 由采集活动数据进行按物质计的测量或有文件记录的计算 | 物质特定质量与测量单位 | 按适用控制计划要求的监测频次，并覆盖各重要运行状态 | 覆盖正常运行及相关异常事件的已声明时期 | 所有纳入前景排放点 | 分别计算每项排放，仅扣除有文件记录的捕集物料，并归一化到合格可可粉产出 | 实验室报告；仪器校准；许可证记录；因子引用；控制装置日志 |
+| `cp_bean_to_liquor_records` | `bean_to_liquor` | 可可豆、可可液块、可可壳/废次品、电力与焙炒能源数量 | 地磅、秤、仪表、燃料发票、批次和库存记录 | 批次 id；产地/混合组成；投入/产出质量；水分；库存变化；电力；燃料/热量及基准；可可壳/废次品质量；运行时间 | 经校准的秤和仪表，并与采购、生产和库存记录核对。修正库存变化，透明换算单位，再以合格可可粉产出归一化净量 | kg；kWh；MJ；燃料原始单位 | 每批次或每个仪表读数间隔，汇总至所声明参考期 | 包含相关生产变化的代表性已声明运行期 | 报告工厂及纳入设备 | 每 1 kg 参考流 | 校准或核查记录；仪表覆盖；发票；批次追溯；核对日志 |
+| `cp_alkalization_records` | `alkalization` | 可可物料、碱性化合物、水、产出与废水 | 配方、批次、秤、水表、实验室和转移记录 | 物料状态；投入/产出质量；化合物身份；商业产品质量；活性浓度；水；适用时的温度/压力；水分；pH 或规格；废水 | 批次级记录，使用经校准秤或仪表并关联实验室结果。汇总各化合物和水的记录但不合并身份；核对投入、产出、废水、排放与库存变化 | kg；浓度单位；pH；过程条件单位 | 每个碱化批次 | 所声明参考期内全部纳入批次 | 报告工厂及纳入碱化设备 | 每 1 kg 参考流 | 配方授权；证书；校准；实验室方法/结果；批次核对 |
+| `cp_pressing_records` | `liquor_pressing` | 可可液块、可可饼、可可脂与压榨能耗 | 批次、秤、压榨机、仪表、实验室和库存记录 | 可可液块/可可饼/可可脂质量；脂肪含量；水分；批次 id；能源；库存变化；去向 | 直接质量测量、实验室表征以及分表或分配能源。在分配前，以一致基准核对可可液块投入与可可饼、可可脂、残渣、排放和库存变化 | kg；kWh；MJ；百分比 | 每次压榨生产期或核对后的报告间隔 | 所声明参考期内全部纳入生产期 | 报告工厂及纳入压榨机 | 每 1 kg 参考流 | 秤与仪表核查；实验室结果；去向证据；质量平衡核对 |
+| `cp_powder_finishing_records` | `powder_finishing` | 可可饼、电力、包装、合格可可粉、返工与废物 | 批次、秤、仪表、包装领用、质量放行与库存记录 | 可可饼质量/规格；电力；包装材料/质量；可可粉产出；水分；脂肪类别；碱化状态；粒度；返工；废物；库存变化 | 与批次放行和包装物料清单关联的直接测量。区分合格产出、内部返工、废物和库存变化；将投入归一化到净合格包装可可粉 | kg；kWh；规格单位 | 每批次或每个仪表读数间隔，汇总至所声明参考期 | 所声明参考期内所有合格与不合格生产 | 报告工厂及纳入精制/包装设备 | 每 1 kg 参考流 | 校准；包装清单；批次追溯；实验室放行；库存核对 |
+| `cp_direct_release_records` | `bean_to_liquor`; `powder_finishing` | 直接空气和水排放 | 烟道/无组织监测、控制装置记录、许可证、排放测量和经接受的计算记录 | 物质；位置；实测浓度/数量；流量；时长；控制效率；计算因子/来源；检出限 | 由采集活动数据进行按物质计的测量或有文件记录的计算。分别计算每项排放，仅扣除有文件记录的捕集物料，并归一化到合格可可粉产出 | 物质特定质量与测量单位 | 按适用控制计划要求的监测频次，并覆盖各重要运行状态 | 覆盖正常运行及相关异常事件的已声明时期 | 所有纳入前景排放点 | 每 1 kg 参考流 | 实验室报告；仪器校准；许可证记录；因子引用；控制装置日志 |
 
 ### 计算规则
 
@@ -633,6 +645,7 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 每个纳入过程 | 核对残差 = 修正投入 − 产品 − 废物 − 直接质量排放 − 期末库存 + 期初库存；调查并披露重要残差 | 投入/产出/废物/排放质量；库存变化；一致水分基准 | 过程残差与核对状态 | `mass-balance-identity` |
 | `calc_energy_conversion` | 能源载体 | 仅使用有文件记录的单位和热值约定进行换算；保留原始数量、因子和结果 | 原始能源或燃料数量；换算因子；热值基准 | kWh 或 MJ 及可追溯换算 |  |
 | `calc_allocation_factor` | 联合压榨负担 | 分配因子 = 某一共产品所选物理关系量或经济价值 / 所有共产品同一基准量之和 | 实测共产品数量与属性或有文件记录的价格 | 合计为一的分配因子 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

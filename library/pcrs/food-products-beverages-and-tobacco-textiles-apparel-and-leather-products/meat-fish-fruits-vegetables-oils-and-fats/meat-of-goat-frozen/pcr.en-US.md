@@ -33,11 +33,11 @@ The reference product is net conforming frozen goat meat at the facility gate. F
 | How much | 1 kg |
 | How well | Frozen and released to the applicable product specification; excludes edible offal and packaging mass |
 | How long or cycle | One production lot through facility-gate quality release |
-| reference_flow_link | Exact public Tiangong Product flow at state 100 and version 01.01.000 |
+| reference_flow_link | `frozen_goat_meat_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Meat of goat, frozen `cf1026b3-d517-4896-b54b-0ba4e919a40b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The reference product is net conforming frozen goat meat at the facility gate. F
 | Required qualifiers | CPC 21136; goat species; frozen market state; net product mass; production site; production period; freezing technology; frozen-storage duration; packaging composition reported separately |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Exact public Tiangong Product flow at state 100 and version 01.01.000
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -113,7 +117,7 @@ The animal input crosses the foreground boundary when the inbound transport serv
 - Amount rule: Record calibrated-scale live mass entering the receiving area for accepted and rejected animals.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -131,7 +135,7 @@ Electricity operates receiving, inspection, lighting, gates, and directly associ
 - Amount rule: Record the receiving-area electricity meter; calculate a lot share only from documented meter readings and an auditable allocation driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -149,7 +153,7 @@ Water crosses the process boundary for animal watering and receiving-area operat
 - Amount rule: Record metered water supplied to receiving and lairage for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -175,7 +179,7 @@ This intermediate output transfers only accepted animals to the slaughter proces
 - Amount rule: Record calibrated-scale mass released from receiving to slaughter for the accepted lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -195,7 +199,7 @@ Manure removed from lairage is a specific solid waste stream and must not be hid
 - Amount rule: Record separately collected wet mass dispatched from lairage, using weighed containers or container tare records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_records`
@@ -213,7 +217,7 @@ Wash water leaving the receiving and lairage area is recorded as one specific wa
 - Amount rule: Record the dedicated wastewater meter or calculate volume from metered wash water less documented retained water.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_records`
@@ -241,7 +245,7 @@ This intermediate input connects receiving to the slaughter line.
 - Amount rule: Use the measured accepted-live-goat transfer from receiving without adding inbound transport mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -259,7 +263,7 @@ Electricity serves stunning, hoisting, conveyors, pumps, ventilation, and line e
 - Amount rule: Record the slaughter-line submeter; if shared, calculate the lot share from metered consumption and documented equipment activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -277,7 +281,7 @@ This water input crosses the slaughter-process boundary and excludes cleaning wa
 - Amount rule: Record metered water supplied to exsanguination, skinning, evisceration, carcass washing, and directly associated line operations.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_inputs`
@@ -303,7 +307,7 @@ The dressed carcass is the intermediate product transferred to carcass dressing 
 - Amount rule: Record hot dressed-carcass mass on calibrated rail or platform scales before cutting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -321,7 +325,7 @@ Blood is a co-product only when collection quality and the receiving destination
 - Amount rule: Record weighed blood collected hygienically for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -339,7 +343,7 @@ The hide is a co-product only when sale or transfer records establish productive
 - Amount rule: Record weighed hides accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -357,7 +361,7 @@ Separately recovered fat is a co-product when destination records demonstrate us
 - Amount rule: Record weighed slaughter fat accepted for a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -375,7 +379,7 @@ Edible liver is outside the CPC 21136 reference product and is recorded as a sep
 - Amount rule: Record weighed liver passed for human consumption and dispatched as edible offal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -393,7 +397,7 @@ Edible heart is outside the CPC 21136 reference product and is recorded as a sep
 - Amount rule: Record weighed heart passed for human consumption and dispatched as edible offal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -411,7 +415,7 @@ Edible kidneys are outside the CPC 21136 reference product and are recorded as a
 - Amount rule: Record weighed kidneys passed for human consumption and dispatched as edible offal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -431,7 +435,7 @@ This row is mutually exclusive with recovered goat blood for the same physical q
 - Amount rule: Record weighed blood rejected from productive use or calculate it from the measured collection vessel balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -449,7 +453,7 @@ Rejected hide is kept separate from hide accepted for productive use.
 - Amount rule: Record weighed hides sent to waste treatment after rejection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -467,7 +471,7 @@ Waste fat is kept separate from fat accepted for productive use.
 - Amount rule: Record weighed slaughter fat sent to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -485,7 +489,7 @@ Condemned liver is a specific waste stream and must not be combined with edible 
 - Amount rule: Record weighed liver condemned and dispatched for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -503,7 +507,7 @@ Condemned heart is a specific waste stream and must not be combined with edible 
 - Amount rule: Record weighed heart condemned and dispatched for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -521,7 +525,7 @@ Condemned kidneys are a specific waste stream and must not be combined with edib
 - Amount rule: Record weighed kidneys condemned and dispatched for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -539,7 +543,7 @@ Stomach contents are recorded separately from intestinal contents and wastewater
 - Amount rule: Record separately collected wet mass from emptied stomachs.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -557,7 +561,7 @@ Intestinal contents are recorded separately from stomach contents and wastewater
 - Amount rule: Record separately collected wet mass from emptied intestines.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -575,7 +579,7 @@ This wastewater carries the concentrated aqueous load from bleeding, evisceratio
 - Amount rule: Record a dedicated flow meter or calculate volume from metered slaughter water and documented retained water.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_outputs`
@@ -595,7 +599,7 @@ Ammonia is recorded as one substance-specific direct air release from the slaugh
 - Amount rule: Calculate released mass from measured exhaust flow and measured ammonia concentration for the applicable operating period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_releases`
@@ -613,7 +617,7 @@ Hydrogen sulfide is recorded separately from ammonia and odour observations.
 - Amount rule: Calculate released mass from measured exhaust flow and measured hydrogen sulfide concentration for the applicable operating period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_air_releases`
@@ -639,7 +643,7 @@ This intermediate input connects slaughter to dressing and cutting.
 - Amount rule: Use the measured dressed-carcass transfer from slaughter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -657,7 +661,7 @@ Electricity serves saws, conveyors, ventilation, and directly associated cutting
 - Amount rule: Record the cutting-area submeter; calculate a lot share only from metered consumption and documented equipment activity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_records`
@@ -675,7 +679,7 @@ This water excludes the separate cleaning-process water inventory.
 - Amount rule: Record metered water supplied directly to carcass dressing and cutting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -701,7 +705,7 @@ This intermediate product excludes edible offal and packaging mass.
 - Amount rule: Record net mass of conforming goat-meat cuts released to pre-chilling and freezing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -719,7 +723,7 @@ Food-grade bones are a separate co-product and are not included in the reference
 - Amount rule: Record weighed bones dispatched to a documented food-grade productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -737,7 +741,7 @@ Recovered trimming fat is a separate co-product and is not included in the refer
 - Amount rule: Record weighed trimming fat dispatched to a documented productive destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -757,7 +761,7 @@ Bone waste is mutually exclusive with food-grade goat bones for the same physica
 - Amount rule: Record weighed cutting bones classified for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -775,7 +779,7 @@ Fat waste is mutually exclusive with recovered trimming fat for the same physica
 - Amount rule: Record weighed trimming fat classified for waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -793,7 +797,7 @@ Nonconforming meat trimmings are recorded separately from conforming meat for fr
 - Amount rule: Record weighed nonconforming meat trimmings sent to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_records`
@@ -811,7 +815,7 @@ This wastewater stream leaves carcass dressing and cutting for treatment.
 - Amount rule: Record a dedicated flow meter or calculate volume from metered cutting water and documented retained water.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_records`
@@ -839,7 +843,7 @@ This intermediate input enters pre-chilling and freezing.
 - Amount rule: Use the measured conforming cut mass released from cutting.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -857,7 +861,7 @@ This electricity row covers pre-chilling and freezing equipment only.
 - Amount rule: Record the freezer and pre-chiller submeter; calculate the lot share from metered consumption and documented occupancy time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
@@ -875,7 +879,7 @@ This distinct electricity row covers the frozen-storage refrigeration load throu
 - Amount rule: Record the frozen-store refrigeration submeter and calculate the released-lot share from measured storage occupancy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
@@ -893,7 +897,7 @@ This water input is limited to direct cold-system operation such as documented d
 - Amount rule: Record metered process water used by the cold system, excluding water assigned to the separate cleaning process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -911,7 +915,7 @@ R717 make-up is recorded as a single refrigerant species for the cold system.
 - Amount rule: Calculate make-up mass from cylinder or bulk inventory receipts and refrigeration-system stock reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -929,7 +933,7 @@ R744 make-up is recorded as a single refrigerant species for the cold system.
 - Amount rule: Calculate make-up mass from cylinder or bulk inventory receipts and refrigeration-system stock reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -947,7 +951,7 @@ R290 make-up is recorded as a single refrigerant species for the cold system.
 - Amount rule: Calculate make-up mass from cylinder inventory receipts and refrigeration-system stock reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -973,7 +977,7 @@ This intermediate output has attained the frozen market state but is not yet the
 - Amount rule: Record net conforming frozen-meat mass released from the cold system to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -993,7 +997,7 @@ Rejected frozen meat is recorded separately from conforming frozen meat.
 - Amount rule: Record weighed frozen meat rejected before packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -1011,7 +1015,7 @@ Defrost wastewater is a specific aqueous waste stream from freezer operation.
 - Amount rule: Record the defrost drain meter or calculate volume from metered defrost water less documented evaporation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
@@ -1029,7 +1033,7 @@ Condensate leaving the cold system is recorded separately from defrost wastewate
 - Amount rule: Record the dedicated condensate drain meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
@@ -1049,7 +1053,7 @@ The direct release is the same chemical species as the R717 make-up flow.
 - Amount rule: Calculate loss from the reconciled R717 make-up and system inventory balance; reconcile with leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1067,7 +1071,7 @@ The direct release is the same chemical species as the R744 make-up flow.
 - Amount rule: Calculate loss from the reconciled R744 make-up and system inventory balance; reconcile with leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1085,7 +1089,7 @@ The direct release is the same chemical species as the R290 make-up flow.
 - Amount rule: Calculate loss from the reconciled R290 make-up and system inventory balance; reconcile with leak and service records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -1111,7 +1115,7 @@ This intermediate input enters final packaging and release control.
 - Amount rule: Use the measured frozen-meat transfer released from the cold system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1129,7 +1133,7 @@ This electricity row covers packaging and release equipment, excluding cold-syst
 - Amount rule: Record the packaging-line submeter; calculate the lot share only from metered operation time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -1147,7 +1151,7 @@ LDPE film is one specific packaging material and its mass is excluded from the 1
 - Amount rule: Calculate consumed film mass from product-specific BoM, issued-roll mass, and returned-roll mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1165,7 +1169,7 @@ Corrugated fibreboard is recorded separately from polymer and wood packaging.
 - Amount rule: Calculate consumed box mass from product-specific BoM, box count, and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1183,7 +1187,7 @@ Wood pallets are recorded as a distinct packaging component.
 - Amount rule: Calculate pallet mass assigned to released product from pallet count, verified unit mass, and documented reuse cycles.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1201,7 +1205,7 @@ Paper labels are recorded separately from fibreboard boxes.
 - Amount rule: Calculate label mass from applied label count and verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1219,7 +1223,7 @@ Polypropylene strapping is one specific polymer packaging component.
 - Amount rule: Calculate consumed strapping mass from issued and returned roll mass or verified length and linear mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1240,12 +1244,14 @@ Polypropylene strapping is one specific polymer packaging component.
 
 This is the CPC 21136 reference product after packaging, frozen holding, quality release, and net-mass determination.
 
+Output measurement — Record 1 kg net conforming frozen goat meat released at the facility gate; exclude every packaging component from product mass.
+
 - Selected flow: Meat of goat, frozen `cf1026b3-d517-4896-b54b-0ba4e919a40b`
 - Flow property / unit: Mass / kg
-- Amount rule: Record 1 kg net conforming frozen goat meat released at the facility gate; exclude every packaging component from product mass.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -1265,7 +1271,7 @@ Rejected meat is kept separate from packaging waste and the reference product.
 - Amount rule: Record net frozen-meat mass rejected during final packaging or release; record removed packaging in its material-specific waste row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -1283,7 +1289,7 @@ LDPE waste is recorded separately from every non-LDPE packaging waste.
 - Amount rule: Record weighed LDPE film offcuts and rejected film from packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -1301,7 +1307,7 @@ Fibreboard waste is recorded separately from paper labels and polymer packaging 
 - Amount rule: Record weighed damaged boxes and fibreboard offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -1319,7 +1325,7 @@ Damaged wood pallets are a distinct packaging waste stream.
 - Amount rule: Record weighed pallet mass retired from use and assigned to the production lot by documented pallet use.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -1337,7 +1343,7 @@ Paper label waste is recorded separately from fibreboard packaging waste.
 - Amount rule: Record label count rejected or removed and calculate mass from verified unit mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -1355,7 +1361,7 @@ Polypropylene strapping waste is a distinct polymer waste stream.
 - Amount rule: Record weighed discarded strapping or calculate mass from measured discarded length and verified linear mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_waste`
@@ -1383,7 +1389,7 @@ Electricity operates pumps, pressure washers, dosing equipment, and ventilation 
 - Amount rule: Record the cleaning-system submeter; calculate the production-lot share from metered hygiene-cycle operation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1401,7 +1407,7 @@ Cleaning water is kept separate from process water recorded in production stages
 - Amount rule: Record the cleaning-water meter for the hygiene cycles assigned to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1419,7 +1425,7 @@ Purchased steam is a distinct imported heat carrier and is not combined with on-
 - Amount rule: Calculate delivered steam energy from supplier meter data and documented steam condition for the assigned hygiene cycles.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -1437,7 +1443,7 @@ Purchased hot water is recorded separately from purchased steam and on-site fuel
 - Amount rule: Calculate delivered hot-water energy from metered mass or volume and measured inlet and outlet temperatures.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -1455,7 +1461,7 @@ Natural gas is one on-site fuel route and must not duplicate purchased heat.
 - Amount rule: Calculate lower-heating-value energy from the calibrated fuel meter and supplier quality data for on-site heat generation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -1473,7 +1479,7 @@ Diesel is one on-site fuel route and must not duplicate purchased heat.
 - Amount rule: Calculate fuel energy from calibrated tank or purchase records and a documented fuel-property record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -1491,7 +1497,7 @@ Liquefied petroleum gas is one on-site fuel route and must not duplicate purchas
 - Amount rule: Calculate fuel energy from calibrated tank or purchase records and a documented fuel-property record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_utility`
@@ -1509,7 +1515,7 @@ Sodium hydroxide is recorded as one chemical species.
 - Amount rule: Record issued mass from chemical stock and dosing records for assigned hygiene cycles.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1527,7 +1533,7 @@ Sodium hypochlorite is recorded separately from sodium hydroxide.
 - Amount rule: Record issued mass from chemical stock and dosing records for assigned hygiene cycles.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1555,7 +1561,7 @@ This routine wastewater is a distinct stream sent to treatment or an off-site re
 - Amount rule: Record the routine cleaning-drain meter for water not classified as high-organic-load wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1573,7 +1579,7 @@ This stream is segregated because it carries concentrated blood, fat, or tissue 
 - Amount rule: Record the dedicated high-load drain meter or calculate volume from metered wash water and documented retained water.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1593,7 +1599,7 @@ Fossil carbon dioxide is one substance-specific direct release from on-site comb
 - Amount rule: Calculate mass from each measured on-site fuel quantity and a documented fuel-specific carbon balance; exclude purchased steam and hot-water production.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1611,7 +1617,7 @@ Nitrogen monoxide is recorded separately from nitrogen dioxide.
 - Amount rule: Calculate mass from measured on-site fuel use and a verified equipment-specific factor or direct measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1629,7 +1635,7 @@ Nitrogen dioxide is recorded separately from nitrogen monoxide.
 - Amount rule: Calculate mass from measured on-site fuel use and a verified equipment-specific factor or direct measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1647,7 +1653,7 @@ Sulfur dioxide is recorded as one substance-specific direct release.
 - Amount rule: Calculate mass from measured fuel use and documented sulfur content or direct measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1665,7 +1671,7 @@ Fine particulate matter is recorded in its stated aerodynamic size fraction.
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel use.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1683,7 +1689,7 @@ Coarse particulate matter is recorded separately from the below-2.5-micrometre f
 - Amount rule: Calculate mass from direct measurement or a verified equipment-specific factor applied to measured fuel use.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_releases`
@@ -1709,7 +1715,7 @@ Electricity operates pumps, aeration, separation, and sludge handling within on-
 - Amount rule: Record the treatment-plant submeter and calculate the lot share from metered treated volume or measured pollutant load.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1727,7 +1733,7 @@ This input excludes wastewater being treated and reclaimed-water recirculation.
 - Amount rule: Record metered clean water used for reagent preparation or equipment operation in on-site treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1745,7 +1751,7 @@ Calcium hydroxide is a single precipitation or pH-control reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1763,7 +1769,7 @@ Aluminium sulfate is a single phosphorus-precipitation reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1781,7 +1787,7 @@ Ferric chloride is a single phosphorus-precipitation reagent.
 - Amount rule: Record issued mass from treatment-chemical stock and dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1801,7 +1807,7 @@ Routine wastewater is one treatment input and remains separate from high-organic
 - Amount rule: Sum metered routine wastewater transfers entering on-site treatment without including high-organic-load flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1819,7 +1825,7 @@ High-organic-load wastewater is a distinct treatment input.
 - Amount rule: Sum metered high-organic-load wastewater transfers entering on-site treatment without including routine flow.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_inputs`
@@ -1843,7 +1849,7 @@ Treated water is a product output only when quality and destination records demo
 - Amount rule: Record the reclaimed-water meter at the point of transfer to an approved productive use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1863,7 +1869,7 @@ This waste flow applies to transfer to a sewer or off-site treatment and is not 
 - Amount rule: Record the final sewer-discharge meter after on-site treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1881,7 +1887,7 @@ Screening solids are recorded separately from sludge and grease skim.
 - Amount rule: Record wet mass removed by screens and dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1899,7 +1905,7 @@ Grease skim is recorded separately from biological and chemical sludge.
 - Amount rule: Record wet mass removed by grease separation or flotation and dispatched to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1917,7 +1923,7 @@ Biological sludge is a distinct treatment residue.
 - Amount rule: Record wet mass and measured dry-matter fraction of biological sludge leaving treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1935,7 +1941,7 @@ Chemical precipitation sludge is kept separate from biological sludge.
 - Amount rule: Record wet mass and measured dry-matter fraction of sludge produced by chemical precipitation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_outputs`
@@ -1955,7 +1961,7 @@ COD is recorded as one monitored water-release parameter for direct discharge.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched COD concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -1973,7 +1979,7 @@ BOD5 is recorded separately from COD.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched BOD5 concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -1991,7 +1997,7 @@ Total nitrogen is one monitored water-release parameter.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched total-nitrogen concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -2009,7 +2015,7 @@ Total phosphorus is one monitored water-release parameter.
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched total-phosphorus concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -2027,7 +2033,7 @@ Total suspended solids are recorded separately from oxygen-demand and nutrient p
 - Amount rule: Calculate discharged load from measured effluent volume and temporally matched total-suspended-solids concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_discharge`
@@ -2045,7 +2051,7 @@ Ammonia is recorded as one substance-specific direct air release from wastewater
 - Amount rule: Calculate released mass from measured exhaust flow and measured ammonia concentration for the treatment operating period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air_releases`
@@ -2063,7 +2069,7 @@ Hydrogen sulfide is recorded separately from ammonia.
 - Amount rule: Calculate released mass from measured exhaust flow and measured hydrogen sulfide concentration for the treatment operating period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen goat meat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwtp_air_releases`
@@ -2086,28 +2092,30 @@ Hydrogen sulfide is recorded separately from ammonia.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `live_goat_receiving` | live-goat, electricity, water, accepted transfer, manure, and lairage wastewater | weighbridge ticket; animal acceptance log; utility meter; waste dispatch record | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | Reconcile calibrated measurements and dispatch records to the production lot. | kg; m3; kWh | each lot | full study period | receiving area | sum lot records once; allocate shared electricity by documented equipment activity | calibration certificates; signed acceptance and dispatch records; meter reconciliation |
-| `cp_slaughter_inputs` | `slaughter_dressing` | accepted live-goat input, line electricity, and process water | transfer record; electricity meter; water meter | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | Link receiving transfer and calibrated utility meters to the slaughter lot. | kg; kWh; m3 | each lot | full study period | slaughter line | sum direct records; allocate shared meters with documented equipment activity | transfer reconciliation; calibration; meter logs |
-| `cp_slaughter_outputs` | `slaughter_dressing` | carcass, co-product, condemned stream, contents, and wastewater output | scale record; condemnation log; destination record; wastewater meter | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | Weigh each physical output separately and document product or waste status before aggregation. | kg; m3 | each lot | full study period | slaughter line | sum each row_id once; prohibit overlap between productive and condemned destinations | scale calibration; inspection record; destination evidence; mass balance |
-| `cp_slaughter_air_releases` | `slaughter_dressing` | ammonia and hydrogen sulfide direct releases | stack or capture-flow monitoring record | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match substance-specific concentration measurements to exhaust flow and slaughter operation. | kg | monitoring campaign and each material change | representative operating period within study period | slaughter air-release points | integrate measured mass flow over applicable operating time | laboratory report; monitoring method; instrument calibration |
-| `cp_cutting_records` | `carcass_cutting` | carcass input, utilities, meat output, bone, fat, trimming waste, and wastewater | scale record; submeter; destination record; wastewater meter | timestamp; lot_id; row_id; mass; meter_reading; destination; legal_status | Link calibrated cutting records and each separated output to the lot. | kg; kWh; m3 | each lot | full study period | cutting area | sum each row_id once and reconcile input-output mass | scale and meter calibration; destination record; mass balance |
-| `cp_freezing_records` | `chilling_freezing` | meat transfer, cold-system electricity, water, frozen output, off-spec meat, and aqueous wastes | scale record; refrigeration submeter; water meter; storage occupancy log; drain meter | timestamp; lot_id; mass; meter_id; opening_reading; closing_reading; storage_duration; drain_volume | Link measured cold-system activity and frozen-meat transfers to each released lot. | kg; kWh; m3 | each lot | full study period | pre-chiller; freezer; frozen store | sum direct records; allocate frozen-store electricity by measured occupancy | scale and meter calibration; temperature and occupancy logs; release record |
-| `cp_refrigerant_inventory` | `chilling_freezing` | R717, R744, and R290 make-up and direct releases | refrigerant purchase; cylinder stock; service log; leak record; system charge inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently; never substitute a combined refrigerant total. | kg | each service event and annual closure | full study period | all cold-system circuits inside boundary | opening stock plus receipts minus closing stock, recovery, and documented transfers | purchase invoice; cylinder weights; service certification; leak-detector log |
-| `cp_packaging_bom` | `packaging_release` | each packaging component input | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate each named packaging component from product-specific BoM and verified stock records. | kg | each lot | full study period | packaging line | sum each component separately; allocate reusable pallets by documented use cycles | approved BoM; stock ledger; unit-mass test; pallet ledger |
-| `cp_packaging_release` | `packaging_release` | frozen-meat input, packaging electricity, and reference-product output | transfer scale; electricity submeter; release scale; quality-release record | timestamp; lot_id; input_net_mass; output_net_mass; meter_reading; release_status; temperature | Determine net conforming product mass and packaging-line electricity for the released lot. | kg; kWh | each lot | full study period | packaging and release area | sum released net product once; exclude packaging mass | scale and meter calibration; signed release; temperature record |
-| `cp_packaging_waste` | `packaging_release` | off-spec meat and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; gross_mass; tare_mass; count; destination | Measure each material-specific packaging waste and rejected meat separately. | kg | each lot | full study period | packaging area | sum each row_id once; prohibit transfer of packaging mass into reference product | waste tickets; reject records; scale calibration |
-| `cp_cleaning_inputs` | `cleaning_disinfection` | electricity, water, sodium hydroxide, and sodium hypochlorite | submeter; chemical issue and dosing log; hygiene-cycle record | timestamp; lot_id; cycle_id; substance; concentration; issued_mass; meter_reading | Assign measured hygiene-cycle resources to the production lot and retain chemical identity. | kg; m3; kWh | each hygiene cycle | full study period | foreground hygiene systems | sum each substance separately; allocate shared cycles by cleaned area or documented cycle time | meter calibration; chemical stock reconciliation; dosing log; sanitation record |
-| `cp_thermal_utility` | `cleaning_disinfection` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; fuel tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. | MJ | each hygiene cycle and monthly closure | full study period | thermal systems serving foreground hygiene | convert measured carrier quantity to delivered energy with documented properties; prohibit double counting | supplier invoice; calibrated meter; fuel-quality record; boiler log |
-| `cp_cleaning_wastewater` | `cleaning_disinfection` | routine and high-organic-load cleaning wastewater | segregated drain meter; hygiene-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load cleaning streams independently. | m3 | each hygiene cycle | full study period | cleaning drains | sum each stream once by destination | drain-meter calibration; flow diagram; dispatch or treatment record |
-| `cp_combustion_releases` | `cleaning_disinfection` | each named on-site combustion release | fuel meter; direct monitoring; verified equipment-specific factor record | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance-specific release from direct measurement or a verified factor applied to measured fuel. | kg | each monitoring campaign and reporting period | full study period | on-site combustion equipment inside boundary | calculate each substance separately; exclude upstream purchased heat production | monitoring report; fuel record; factor provenance; calculation review |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meters; submeter; chemical dosing and stock logs | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure each wastewater stream and reagent independently at the on-site treatment boundary. | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | sum each row_id separately; allocate shared treatment by measured volume or pollutant load | meter calibration; chemical stock reconciliation; treatment log |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status from quality and destination. | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | sum each row_id once; keep reuse, sewer transfer, and residue destinations distinct | meter and scale calibration; laboratory result; dispatch record |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids direct releases | final-effluent flow meter and accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same discharge period and calculate its mass load. | kg | permit monitoring frequency and each material change | full study period | final direct-discharge point | effluent volume multiplied by temporally matched concentration for each parameter | laboratory accreditation; chain of custody; meter calibration; calculation review |
-| `cp_wwtp_air_releases` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring record | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. | kg | monitoring campaign and each material change | representative treatment operation within study period | wastewater-treatment air-release points | integrate measured substance mass flow over applicable operating time | laboratory report; method; instrument calibration |
+| `cp_receiving_records` | `live_goat_receiving` | live-goat, electricity, water, accepted transfer, manure, and lairage wastewater | weighbridge ticket; animal acceptance log; utility meter; waste dispatch record | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | Reconcile calibrated measurements and dispatch records to the production lot. sum lot records once; allocate shared electricity by documented equipment activity | kg; m3; kWh | each lot | full study period | receiving area | per 1 kg reference flow | calibration certificates; signed acceptance and dispatch records; meter reconciliation |
+| `cp_slaughter_inputs` | `slaughter_dressing` | accepted live-goat input, line electricity, and process water | transfer record; electricity meter; water meter | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | Link receiving transfer and calibrated utility meters to the slaughter lot. sum direct records; allocate shared meters with documented equipment activity | kg; kWh; m3 | each lot | full study period | slaughter line | per 1 kg reference flow | transfer reconciliation; calibration; meter logs |
+| `cp_slaughter_outputs` | `slaughter_dressing` | carcass, co-product, condemned stream, contents, and wastewater output | scale record; condemnation log; destination record; wastewater meter | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | Weigh each physical output separately and document product or waste status before aggregation. sum each row_id once; prohibit overlap between productive and condemned destinations | kg; m3 | each lot | full study period | slaughter line | per 1 kg reference flow | scale calibration; inspection record; destination evidence; mass balance |
+| `cp_slaughter_air_releases` | `slaughter_dressing` | ammonia and hydrogen sulfide direct releases | stack or capture-flow monitoring record | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match substance-specific concentration measurements to exhaust flow and slaughter operation. integrate measured mass flow over applicable operating time | kg | monitoring campaign and each material change | representative operating period within study period | slaughter air-release points | per 1 kg reference flow | laboratory report; monitoring method; instrument calibration |
+| `cp_cutting_records` | `carcass_cutting` | carcass input, utilities, meat output, bone, fat, trimming waste, and wastewater | scale record; submeter; destination record; wastewater meter | timestamp; lot_id; row_id; mass; meter_reading; destination; legal_status | Link calibrated cutting records and each separated output to the lot. sum each row_id once and reconcile input-output mass | kg; kWh; m3 | each lot | full study period | cutting area | per 1 kg reference flow | scale and meter calibration; destination record; mass balance |
+| `cp_freezing_records` | `chilling_freezing` | meat transfer, cold-system electricity, water, frozen output, off-spec meat, and aqueous wastes | scale record; refrigeration submeter; water meter; storage occupancy log; drain meter | timestamp; lot_id; mass; meter_id; opening_reading; closing_reading; storage_duration; drain_volume | Link measured cold-system activity and frozen-meat transfers to each released lot. sum direct records; allocate frozen-store electricity by measured occupancy | kg; kWh; m3 | each lot | full study period | pre-chiller; freezer; frozen store | per 1 kg reference flow | scale and meter calibration; temperature and occupancy logs; release record |
+| `cp_refrigerant_inventory` | `chilling_freezing` | R717, R744, and R290 make-up and direct releases | refrigerant purchase; cylinder stock; service log; leak record; system charge inventory | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | Reconcile each refrigerant species and circuit independently; never substitute a combined refrigerant total. opening stock plus receipts minus closing stock, recovery, and documented transfers | kg | each service event and annual closure | full study period | all cold-system circuits inside boundary | per 1 kg reference flow | purchase invoice; cylinder weights; service certification; leak-detector log |
+| `cp_packaging_bom` | `packaging_release` | each packaging component input | product-specific BoM; issue-return record; component count | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | Calculate each named packaging component from product-specific BoM and verified stock records. sum each component separately; allocate reusable pallets by documented use cycles | kg | each lot | full study period | packaging line | per 1 kg reference flow | approved BoM; stock ledger; unit-mass test; pallet ledger |
+| `cp_packaging_release` | `packaging_release` | frozen-meat input, packaging electricity, and reference-product output | transfer scale; electricity submeter; release scale; quality-release record | timestamp; lot_id; input_net_mass; output_net_mass; meter_reading; release_status; temperature | Determine net conforming product mass and packaging-line electricity for the released lot. sum released net product once; exclude packaging mass | kg; kWh | each lot | full study period | packaging and release area | per 1 kg reference flow | scale and meter calibration; signed release; temperature record |
+| `cp_packaging_waste` | `packaging_release` | off-spec meat and each packaging waste | waste scale; reject log; component count | timestamp; lot_id; row_id; gross_mass; tare_mass; count; destination | Measure each material-specific packaging waste and rejected meat separately. sum each row_id once; prohibit transfer of packaging mass into reference product | kg | each lot | full study period | packaging area | per 1 kg reference flow | waste tickets; reject records; scale calibration |
+| `cp_cleaning_inputs` | `cleaning_disinfection` | electricity, water, sodium hydroxide, and sodium hypochlorite | submeter; chemical issue and dosing log; hygiene-cycle record | timestamp; lot_id; cycle_id; substance; concentration; issued_mass; meter_reading | Assign measured hygiene-cycle resources to the production lot and retain chemical identity. sum each substance separately; allocate shared cycles by cleaned area or documented cycle time | kg; m3; kWh | each hygiene cycle | full study period | foreground hygiene systems | per 1 kg reference flow | meter calibration; chemical stock reconciliation; dosing log; sanitation record |
+| `cp_thermal_utility` | `cleaning_disinfection` | purchased steam, purchased hot water, natural gas, diesel, and liquefied petroleum gas | supplier meter; boiler meter; fuel tank and purchase ledger | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | Record each imported heat carrier or on-site fuel separately and reconcile alternative heat routes. convert measured carrier quantity to delivered energy with documented properties; prohibit double counting | MJ | each hygiene cycle and monthly closure | full study period | thermal systems serving foreground hygiene | per 1 kg reference flow | supplier invoice; calibrated meter; fuel-quality record; boiler log |
+| `cp_cleaning_wastewater` | `cleaning_disinfection` | routine and high-organic-load cleaning wastewater | segregated drain meter; hygiene-cycle log | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | Measure routine and high-load cleaning streams independently. sum each stream once by destination | m3 | each hygiene cycle | full study period | cleaning drains | per 1 kg reference flow | drain-meter calibration; flow diagram; dispatch or treatment record |
+| `cp_combustion_releases` | `cleaning_disinfection` | each named on-site combustion release | fuel meter; direct monitoring; verified equipment-specific factor record | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | Determine each substance-specific release from direct measurement or a verified factor applied to measured fuel. calculate each substance separately; exclude upstream purchased heat production | kg | each monitoring campaign and reporting period | full study period | on-site combustion equipment inside boundary | per 1 kg reference flow | monitoring report; fuel record; factor provenance; calculation review |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | wastewater inputs, electricity, water, and each treatment reagent | influent meters; submeter; chemical dosing and stock logs | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | Measure each wastewater stream and reagent independently at the on-site treatment boundary. sum each row_id separately; allocate shared treatment by measured volume or pollutant load | kg; m3; kWh | daily and each lot allocation | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter calibration; chemical stock reconciliation; treatment log |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | reclaimed water, sewer wastewater, screening solids, grease skim, and each sludge | outlet meter; waste scale; destination and quality record | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | Measure each treatment output separately and establish product or waste status from quality and destination. sum each row_id once; keep reuse, sewer transfer, and residue destinations distinct | kg; m3 | daily and each dispatch | full study period | on-site wastewater-treatment plant | per 1 kg reference flow | meter and scale calibration; laboratory result; dispatch record |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | COD, BOD5, total nitrogen, total phosphorus, and total suspended solids direct releases | final-effluent flow meter and accredited laboratory analysis | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | Match each parameter concentration to the same discharge period and calculate its mass load. effluent volume multiplied by temporally matched concentration for each parameter | kg | permit monitoring frequency and each material change | full study period | final direct-discharge point | per 1 kg reference flow | laboratory accreditation; chain of custody; meter calibration; calculation review |
+| `cp_wwtp_air_releases` | `onsite_wastewater_treatment` | ammonia and hydrogen sulfide direct releases | airflow and concentration monitoring record | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | Match each substance concentration to treatment airflow and operating time. integrate measured substance mass flow over applicable operating time | kg | monitoring campaign and each material change | representative treatment operation within study period | wastewater-treatment air-release points | per 1 kg reference flow | laboratory report; method; instrument calibration |
 
 ### Calculation Rules
 

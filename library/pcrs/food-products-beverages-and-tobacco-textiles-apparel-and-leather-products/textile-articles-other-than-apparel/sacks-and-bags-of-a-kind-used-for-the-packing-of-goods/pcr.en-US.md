@@ -107,13 +107,15 @@ No reference-product UUID is assigned. The verified state-100 candidate `a7ec2c0
 
 Polypropylene resin is recorded only for an integrated PP tape-extrusion route.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Polypropylene raffia-grade resin
 - Flow property / unit: Mass / kg
 - Amount rule: measured resin issued to the tape-extrusion line, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
 - Sources: `sharma-alagh-pp-packaging-2021`
@@ -122,13 +124,15 @@ Polypropylene resin is recorded only for an integrated PP tape-extrusion route.
 
 HDPE tape resin is recorded separately from PP for an integrated HDPE sack route.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: High-density polyethylene tape-grade resin
 - Flow property / unit: Mass / kg
 - Amount rule: measured resin issued to the tape-extrusion line, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
 - Sources: `bis-is-14887-2014`
@@ -137,13 +141,15 @@ HDPE tape resin is recorded separately from PP for an integrated HDPE sack route
 
 Calcium carbonate is recorded only when it is intentionally compounded into the tape formulation.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Calcium carbonate filler
 - Flow property / unit: Mass / kg
 - Amount rule: weighed filler issued to the declared resin batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `sharma-alagh-pp-packaging-2021`
@@ -152,13 +158,15 @@ Calcium carbonate is recorded only when it is intentionally compounded into the 
 
 The actual colour masterbatch is recorded separately from base resin and filler.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyolefin colour masterbatch
 - Flow property / unit: Mass / kg
 - Amount rule: weighed masterbatch issued to the declared resin batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `sharma-alagh-pp-packaging-2021`
@@ -167,13 +175,15 @@ The actual colour masterbatch is recorded separately from base resin and filler.
 
 Raw jute fibre is recorded only for integrated jute preparation, spinning and weaving.
 
+Source basis — per kg jute sacking fabric transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Raw jute fibre for sacking
 - Flow property / unit: Mass / kg
 - Amount rule: weighed fibre opened for the declared production lot, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg jute sacking fabric transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
 - Sources: `unido-jute-bag-factory-1990`
@@ -182,13 +192,15 @@ Raw jute fibre is recorded only for integrated jute preparation, spinning and we
 
 The actual oil used to soften jute fibre is recorded as one formulated product input.
 
+Source basis — per kg jute sacking fabric transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Jute fibre batching oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured oil delivered to the batching emulsion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg jute sacking fabric transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `unido-jute-bag-factory-1990`
@@ -197,13 +209,15 @@ The actual oil used to soften jute fibre is recorded as one formulated product i
 
 Water used in tape cooling, jute batching emulsion, damping or other onsite substrate operations is metered separately.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered or batch-recorded supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
 - Sources: `unido-jute-bag-factory-1990`; `sharma-alagh-pp-packaging-2021`
@@ -212,13 +226,15 @@ Water used in tape cooling, jute batching emulsion, damping or other onsite subs
 
 Electricity used by extrusion, stretching, winding, carding, spinning, weaving, ventilation and controls is recorded from the applicable meter.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Alternating-current electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to integrated substrate manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `unido-jute-bag-factory-1990`; `sharma-alagh-pp-packaging-2021`
@@ -227,13 +243,15 @@ Electricity used by extrusion, stretching, winding, carding, spinning, weaving, 
 
 Natural gas used for direct or indirect tape heating, annealing, drying or calendering is recorded only when consumed.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: metered or invoiced gas converted with the supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-textiles-bref-2023`
@@ -242,13 +260,15 @@ Natural gas used for direct or indirect tape heating, annealing, drying or calen
 
 Purchased steam used in jute conditioning or textile finishing is recorded separately from fuel and electricity.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Purchased process steam
 - Flow property / unit: Mass / kg
 - Amount rule: metered delivered steam at the declared pressure and condensate-return condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
 - Sources: `eu-textiles-bref-2023`
@@ -269,13 +289,15 @@ No generic elementary input is prescribed. Direct water withdrawal or another re
 
 The declared PP or HDPE woven fabric is measured at transfer to bag conversion.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Woven polyolefin tape fabric for sacks
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned fabric mass transferred to conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_records`
 - Sources: `sharma-alagh-pp-packaging-2021`; `iso-23560-2015`
@@ -284,13 +306,15 @@ The declared PP or HDPE woven fabric is measured at transfer to bag conversion.
 
 The woven jute sacking fabric is measured after the declared conditioning and calendering operations.
 
+Source basis — per kg jute sacking fabric transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Woven jute sacking fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned fabric mass transferred to conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg jute sacking fabric transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_records`
 - Sources: `unido-jute-bag-factory-1990`
@@ -301,13 +325,15 @@ The woven jute sacking fabric is measured after the declared conditioning and ca
 
 Clean or contaminated PP or HDPE tape trim leaving tape manufacture is weighed without netting it from resin input. Woven-fabric rejects, when present, require a separate specific waste card.
 
+Source basis — per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyolefin tape trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass transferred to the declared reuse, recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven polyolefin substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `sharma-alagh-pp-packaging-2021`; `patti-cicala-acierno-2020`
@@ -316,13 +342,15 @@ Clean or contaminated PP or HDPE tape trim leaving tape manufacture is weighed w
 
 Jute fibre, yarn and weaving waste leaving the process is weighed as its own waste stream.
 
+Source basis — per kg jute sacking fabric transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Jute fibre and yarn production waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass transferred to the declared reuse, recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg jute sacking fabric transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `unido-jute-bag-factory-1990`; `patti-cicala-acierno-2020`
@@ -331,13 +359,15 @@ Jute fibre, yarn and weaving waste leaving the process is weighed as its own was
 
 Wastewater leaving tape cooling, jute batching, damping, washing or finishing is measured at the treatment hand-off.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Textile substrate process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge volume at the declared internal or external treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `eu-textiles-bref-2023`
@@ -348,12 +378,14 @@ Wastewater leaving tape cooling, jute batching, damping, washing or finishing is
 
 Direct fossil carbon dioxide from onsite fuel combustion is calculated from the measured fuel inventory and documented factor.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil CO2 from each onsite fuel record; do not include upstream fuel emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -363,12 +395,14 @@ Direct fossil carbon dioxide from onsite fuel combustion is calculated from the 
 
 Measured or permit-calculated nitrogen dioxide from onsite combustion is recorded as a substance-specific exchange. Other nitrogen oxides require separate cards.
 
+Source basis — per kg woven substrate transferred and reconciled to 1 kg accepted product.
+
 - Selected flow: Nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculated value from the recorded fuel and approved site factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg woven substrate transferred and reconciled to 1 kg accepted product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -389,7 +423,7 @@ The PP or HDPE woven substrate is recorded only for the declared polyolefin bag 
 - Amount rule: measured fabric issued to cutting and bag making, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -404,7 +438,7 @@ Jute sacking fabric is recorded only for the declared jute or bast-fibre bag rou
 - Amount rule: measured fabric issued to cutting and bag making, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -419,7 +453,7 @@ Cotton fabric is recorded only when the packing sack is demonstrably a cotton te
 - Amount rule: measured fabric issued to cutting and bag making, adjusted for stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -434,7 +468,7 @@ PP sewing thread is recorded separately for sewn polyolefin sacks and FIBCs.
 - Amount rule: measured thread issued less closing inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -449,7 +483,7 @@ Jute sewing twine is recorded only for the applicable jute-bag seam route.
 - Amount rule: measured twine issued less closing inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -464,7 +498,7 @@ The actual water-based flexographic ink formulation is recorded when the sack is
 - Amount rule: weighed ink issued minus recovered reusable ink
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -479,7 +513,7 @@ LDPE liner film is recorded only when it becomes a permanently supplied liner or
 - Amount rule: measured film incorporated into accepted product plus measured process loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_records`
@@ -494,7 +528,7 @@ The declared polyurethane adhesive is recorded only for an adhesive lamination r
 - Amount rule: weighed as-supplied adhesive issued minus recovered reusable material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -509,7 +543,7 @@ Water used for ink preparation, cleaning or route-specific finishing is recorded
 - Amount rule: metered or batch-recorded supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
@@ -524,7 +558,7 @@ Electricity used for cutting, sewing, joining, printing, lamination, inspection,
 - Amount rule: metered electricity attributable to bag conversion and finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -539,7 +573,7 @@ Natural gas used for coating, lamination, printing or drying is recorded only wh
 - Amount rule: metered or invoiced gas converted with the supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -554,7 +588,7 @@ Purchased steam used in route-specific finishing or drying is recorded separatel
 - Amount rule: metered delivered steam at the declared pressure and condensate-return condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
@@ -569,7 +603,7 @@ Corrugated boxes used to dispatch the finished sacks or bags are recorded separa
 - Amount rule: measured boxes consumed for factory-gate dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -584,7 +618,7 @@ LDPE stretch film used for dispatch wrapping is recorded separately from a liner
 - Amount rule: measured film consumed for factory-gate dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -599,7 +633,7 @@ PP strapping used to secure bales or boxes is measured independently from produc
 - Amount rule: measured band consumed for factory-gate dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -621,12 +655,14 @@ No generic elementary input is prescribed. Direct resource withdrawals must be a
 
 Accepted finished empty packing sacks or bags are weighed at the declared conditioning state before detachable dispatch packaging is added.
 
+Output measurement — exactly 1 kg net accepted finished product.
+
 - Selected flow: Goods-packing textile sack
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net accepted finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-v3-structure-2023`; `iso-23560-2015`; `iso-21898-2024`
@@ -642,7 +678,7 @@ PP or HDPE fabric offcuts and rejected polyolefin bags are weighed separately fr
 - Amount rule: measured waste mass transferred to the declared reuse, recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -657,7 +693,7 @@ Jute fabric offcuts and rejected jute bags are recorded as their own waste strea
 - Amount rule: measured waste mass transferred to the declared reuse, recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -672,7 +708,7 @@ Cotton fabric offcuts and rejected cotton packing sacks are recorded separately 
 - Amount rule: measured waste mass transferred to the declared reuse, recycling or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -687,7 +723,7 @@ Unusable ink and ink-contaminated liquid transferred as waste are recorded separ
 - Amount rule: measured waste ink mass transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -702,7 +738,7 @@ Unusable laminating adhesive is recorded with its cure state and treatment desti
 - Amount rule: measured waste adhesive mass transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -717,7 +753,7 @@ Wastewater from printing, ink preparation or equipment cleaning is measured at t
 - Amount rule: metered or batch-estimated discharge volume at the declared treatment boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -729,12 +765,14 @@ Wastewater from printing, ink preparation or equipment cleaning is measured at t
 
 Direct fossil carbon dioxide from onsite fuel combustion is calculated from measured fuel records.
 
+Source basis — per 1 kg accepted textile sack or bag product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated direct fossil CO2 from each onsite fuel record; do not include upstream fuel emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -749,7 +787,7 @@ Ethyl acetate emitted from an applicable solvent-containing printing or laminati
 - Amount rule: measured ethyl acetate emission for the applicable route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -764,7 +802,7 @@ R-134a loss is recorded only when this exact refrigerant serves process cooling 
 - Amount rule: calculated stock loss from refrigerant purchase, charge, recovery and closing inventory records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted textile sack or bag product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -786,16 +824,16 @@ R-134a loss is recorded only when this exact refrigerant serves process cooling 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Resin, fibre, fabric, thread, film and component inputs | Weighbridge, goods receipt, issue and stock records | material identity; supplier; lot; opening stock; receipts; issues; closing stock; returned quantity; moisture/conditioning state | Reconcile issued mass from inventory movements and verified scales | kg | Per lot with monthly reconciliation | At least 12 consecutive representative months or the complete campaign | All controlled production lines in the declared dataset | Sum net consumption by exact material identity; normalize after accepted-product reconciliation | Calibration records; supplier specification; lot traceability; stock reconciliation |
-| `cp_chemical_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Filler, masterbatch, batching oil, ink and adhesive inputs | Batch sheet, formulation and issue records | product identity; formulation; solids content; issued mass; recovered reusable mass; opening and closing stock | Weigh or meter each specific chemical product | kg | Per batch with monthly reconciliation | Same period as product output | Every controlled line using the chemical | Net consumption equals issue minus recovered reusable material and stock change | Scale calibration; safety/technical data sheet; batch sign-off |
-| `cp_energy_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Electricity and each fuel | Meter, invoice and equipment-hour records | meter id; opening/closing reading; fuel quantity; unit; calorific value; line hours; allocation driver | Prefer dedicated meters; otherwise reconcile invoice total and physical allocation driver | kWh; MJ; Nm3 | Continuous or per invoice, reconciled monthly | Same period as product output | All included equipment and shared services | Convert with documented factors; preserve each carrier; allocation totals must equal the facility record | Meter calibration; invoices; fuel certificate; allocation reconciliation |
-| `cp_water_steam_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Process water and purchased steam | Meter, batch and supplier records | water volume; steam mass; pressure; temperature; condensate return; reuse; evaporation estimate | Dedicated meter or documented batch recipe reconciled to site total | m3; kg | Per batch or continuous, reconciled monthly | Same period as product output | All included wet, cooling and steam-using operations | Preserve water and steam separately; reconcile water intake and discharge | Meter calibration; supplier statement; water balance |
-| `cp_output_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Intermediate and accepted product outputs | Production and quality-release records | product id; lot; gross mass; detachable packaging mass; net mass; item count; rejected mass; conditioning state | Weigh transferred and accepted outputs on calibrated scales | kg; item | Per lot | Same period as input records | All included lines and inspection points | Sum accepted net mass by exact product specification; exclude detachable packaging | Scale calibration; release certificate; count-to-mass sample |
-| `cp_waste_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each solid or liquid waste other than wastewater | Waste log, container weight and transfer note | waste identity; source process; gross/tare/net mass; contamination; destination; recovery or treatment route | Weigh each waste stream at transfer | kg | Per transfer with monthly reconciliation | Same period as product output | All included processes and storage points | Sum by one material, contamination state and destination; no netting from inputs | Scale calibration; transfer note; contractor receipt |
-| `cp_wastewater_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each wastewater stream | Flow meter, batch discharge and treatment record | source process; volume; density if used; treatment hand-off; monitored composition | Meter discharge or document batch volume at the treatment boundary | m3; kg | Continuous or per batch, reconciled monthly | Same period as product output | All included wet and cleaning operations | Sum by composition and receiving treatment; reconcile with water balance | Meter calibration; sampling record; treatment receipt |
-| `cp_direct_emission_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each direct air emission | Stack test, continuous monitor, permit calculation and fuel record | substance; compartment; concentration; gas flow; duration; fuel amount; factor source | Prefer measured emissions; otherwise use an approved calculation tied to collected activity data | kg | Per monitoring schedule and monthly calculation | Same period as product output | Every onsite combustion, printing, coating and abatement source | Calculate each substance separately and reconcile operating hours | Laboratory report; monitor calibration; permit factor; calculation sheet |
-| `cp_refrigerant_records` | `bag_conversion_finishing` | Each refrigerant loss | Refrigerant service and stock record | refrigerant identity; opening charge; purchase; addition; recovery; closing charge | Annual or campaign stock balance for each refrigerant | kg | Per service event with annual reconciliation | Same period as product output | All included cooling systems | Loss equals opening stock plus purchases minus recovery and closing stock, checked against service records | Technician record; cylinder weights; equipment register |
-| `cp_packaging_records` | `bag_conversion_finishing` | Each detachable dispatch packaging input | Packing bill and material issue record | packaging identity; issued mass; returned mass; packed product mass; shipment id | Weigh or calculate from verified unit mass and count | kg | Per shipment with monthly reconciliation | Same period as product output | All factory-gate dispatch packing | Sum each packaging material separately and normalize to net product mass | Supplier specification; unit-mass sample; shipment reconciliation |
+| `cp_material_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Resin, fibre, fabric, thread, film and component inputs | Weighbridge, goods receipt, issue and stock records | material identity; supplier; lot; opening stock; receipts; issues; closing stock; returned quantity; moisture/conditioning state | Reconcile issued mass from inventory movements and verified scales. Sum net consumption by exact material identity; normalize after accepted-product reconciliation | kg | Per lot with monthly reconciliation | At least 12 consecutive representative months or the complete campaign | All controlled production lines in the declared dataset | per 1 kg reference flow | Calibration records; supplier specification; lot traceability; stock reconciliation |
+| `cp_chemical_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Filler, masterbatch, batching oil, ink and adhesive inputs | Batch sheet, formulation and issue records | product identity; formulation; solids content; issued mass; recovered reusable mass; opening and closing stock | Weigh or meter each specific chemical product. Net consumption equals issue minus recovered reusable material and stock change | kg | Per batch with monthly reconciliation | Same period as product output | Every controlled line using the chemical | per 1 kg reference flow | Scale calibration; safety/technical data sheet; batch sign-off |
+| `cp_energy_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Electricity and each fuel | Meter, invoice and equipment-hour records | meter id; opening/closing reading; fuel quantity; unit; calorific value; line hours; allocation driver | Prefer dedicated meters; otherwise reconcile invoice total and physical allocation driver. Convert with documented factors; preserve each carrier; allocation totals must equal the facility record | kWh; MJ; Nm3 | Continuous or per invoice, reconciled monthly | Same period as product output | All included equipment and shared services | per 1 kg reference flow | Meter calibration; invoices; fuel certificate; allocation reconciliation |
+| `cp_water_steam_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Process water and purchased steam | Meter, batch and supplier records | water volume; steam mass; pressure; temperature; condensate return; reuse; evaporation estimate | Dedicated meter or documented batch recipe reconciled to site total. Preserve water and steam separately; reconcile water intake and discharge | m3; kg | Per batch or continuous, reconciled monthly | Same period as product output | All included wet, cooling and steam-using operations | per 1 kg reference flow | Meter calibration; supplier statement; water balance |
+| `cp_output_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Intermediate and accepted product outputs | Production and quality-release records | product id; lot; gross mass; detachable packaging mass; net mass; item count; rejected mass; conditioning state | Weigh transferred and accepted outputs on calibrated scales. Sum accepted net mass by exact product specification; exclude detachable packaging | kg; item | Per lot | Same period as input records | All included lines and inspection points | per 1 kg reference flow | Scale calibration; release certificate; count-to-mass sample |
+| `cp_waste_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each solid or liquid waste other than wastewater | Waste log, container weight and transfer note | waste identity; source process; gross/tare/net mass; contamination; destination; recovery or treatment route | Weigh each waste stream at transfer. Sum by one material, contamination state and destination; no netting from inputs | kg | Per transfer with monthly reconciliation | Same period as product output | All included processes and storage points | per 1 kg reference flow | Scale calibration; transfer note; contractor receipt |
+| `cp_wastewater_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each wastewater stream | Flow meter, batch discharge and treatment record | source process; volume; density if used; treatment hand-off; monitored composition | Meter discharge or document batch volume at the treatment boundary. Sum by composition and receiving treatment; reconcile with water balance | m3; kg | Continuous or per batch, reconciled monthly | Same period as product output | All included wet and cleaning operations | per 1 kg reference flow | Meter calibration; sampling record; treatment receipt |
+| `cp_direct_emission_records` | `integrated_textile_substrate`; `bag_conversion_finishing` | Each direct air emission | Stack test, continuous monitor, permit calculation and fuel record | substance; compartment; concentration; gas flow; duration; fuel amount; factor source | Prefer measured emissions; otherwise use an approved calculation tied to collected activity data. Calculate each substance separately and reconcile operating hours | kg | Per monitoring schedule and monthly calculation | Same period as product output | Every onsite combustion, printing, coating and abatement source | per 1 kg reference flow | Laboratory report; monitor calibration; permit factor; calculation sheet |
+| `cp_refrigerant_records` | `bag_conversion_finishing` | Each refrigerant loss | Refrigerant service and stock record | refrigerant identity; opening charge; purchase; addition; recovery; closing charge | Annual or campaign stock balance for each refrigerant. Loss equals opening stock plus purchases minus recovery and closing stock, checked against service records | kg | Per service event with annual reconciliation | Same period as product output | All included cooling systems | per 1 kg reference flow | Technician record; cylinder weights; equipment register |
+| `cp_packaging_records` | `bag_conversion_finishing` | Each detachable dispatch packaging input | Packing bill and material issue record | packaging identity; issued mass; returned mass; packed product mass; shipment id | Weigh or calculate from verified unit mass and count. Sum each packaging material separately and normalize to net product mass | kg | Per shipment with monthly reconciliation | Same period as product output | All factory-gate dispatch packing | per 1 kg reference flow | Supplier specification; unit-mass sample; shipment reconciliation |
 | `cp_quality_test_records` | `bag_conversion_finishing` | Product conformity and qualifiers | Specification, test and inspection records | subtype; capacity; dimensions; mass; weave; seam; strength; coating; liner; lifting components; marking; result | Apply the declared product-specific standard and sampling plan | declared test units | Per production lot | Same period as product output | All released products | Link each accepted mass to a passed or dispositioned lot | Test report; equipment calibration; release authorization |
 
 ### Calculation Rules
@@ -810,6 +848,7 @@ R-134a loss is recorded only when this exact refrigerant serves process cooling 
 | `calc_fuel_emissions` | Onsite combustion | Direct emission = collected fuel activity × documented site, supplier or authoritative emission factor; calculate each substance and fuel separately. | Fuel amount; calorific conversion; emission factor | Direct substance emission | `eu-textiles-bref-2023` |
 | `calc_refrigerant_loss` | Cooling systems | Refrigerant loss = opening charge + purchases/additions - recovered amount - closing charge, reconciled to service events. | Refrigerant stock and service records | Loss of one refrigerant to air | `eu-pef-2021` |
 | `calc_net_product_mass` | Reference product | Net product mass = gross released mass - detachable dispatch packaging mass; permanently attached liners and fittings remain in product mass. | Gross mass; packaging mass; construction record | Net accepted reference-product mass | `iso-23560-2015`; `iso-21898-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

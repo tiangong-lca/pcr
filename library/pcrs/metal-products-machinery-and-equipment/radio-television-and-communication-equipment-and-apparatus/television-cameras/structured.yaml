@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of unpackaged finished camera at the factory gate"
   how_well: "Conforms to the declared resolution, frame rate, image-acquisition functions, interfaces, power arrangement, included-accessory configuration, functional-test acceptance, and applicable market requirements"
   how_long_or_cycle: "One factory-gate production output; service life is not embedded in the mass reference and shall be declared separately for downstream use-stage modelling"
-  reference_flow_link: "TianGong Product flow ce2c0eb5-09e4-487a-a0f9-0c8e9844f999 — Television cameras"
+  reference_flow_link: "finished_television_camera_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -163,12 +163,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Image sensors, sensor boards, optical blocks, lenses, mounts, filters and stabilization parts that cross the supplier boundary shall be recorded for the represented configuration."
           amount:
-            expression: "Collect supplier/BOM quantity and mass by subassembly; do not substitute a complete camera or a single-model estimate."
+            expression: "Collect supplier/BOM quantity and mass by subassembly; do not substitute a complete camera or a single-model estimate. Reconcile against qualified inputs for the represented camera output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Qualified inputs for the represented camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_component_bom
@@ -183,12 +183,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Main boards, image-processing boards, network/recording/storage electronics, connectors, cables, audio/control electronics and populated PCBs shall be disaggregated to the level supported by supplier records."
           amount:
-            expression: "Collect BOM quantity and mass by board or electronic subassembly and identify local recording, network, audio, metadata, PTZ, analytics or control functions as applicable."
+            expression: "Collect BOM quantity and mass by board or electronic subassembly and identify local recording, network, audio, metadata, PTZ, analytics or control functions as applicable. Reconcile against qualified inputs for the represented camera output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Qualified inputs for the represented camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_component_bom
@@ -203,12 +203,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Housing, chassis, fasteners, seals, motors, mounts, heat sinks, fans, thermal interfaces and other mechanical or thermal-management parts shall reflect the actual form and protection design."
           amount:
-            expression: "Collect BOM quantity and mass by material or part family; identify active versus passive cooling and PTZ mechanics where applicable."
+            expression: "Collect BOM quantity and mass by material or part family; identify active versus passive cooling and PTZ mechanics where applicable. Reconcile against qualified inputs for the represented camera output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Qualified inputs for the represented camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_component_bom
@@ -223,12 +223,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Power boards, AC/DC supplies, PoE hardware, batteries, cables, mounts, controllers and other accessories supplied with the declared product shall be recorded separately."
           amount:
-            expression: "Collect BOM and packing-list quantity and mass; identify whether each item is integrated, included, optional or excluded from the sale unit."
+            expression: "Collect BOM and packing-list quantity and mass; identify whether each item is integrated, included, optional or excluded from the sale unit. Reconcile against qualified inputs for the represented camera output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Qualified inputs for the represented camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_component_bom
@@ -249,12 +249,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The reconciled set of parts transferred to camera assembly shall preserve the represented configuration and supplier links."
           amount:
-            expression: "Sum accepted component inputs transferred to assembly after separately recording supplier rejects or losses."
+            expression: "Sum accepted component inputs transferred to assembly after separately recording supplier rejects or losses. Reconcile against the component set for the represented camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Component set for the represented camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_component_bom
@@ -276,12 +276,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The complete qualified component set enters assembly without losing its BOM and supplier traceability."
           amount:
-            expression: "Transfer the measured qualified component-set mass from the preceding process."
+            expression: "Transfer the measured qualified component-set mass from the preceding process. Reconcile against unpackaged accepted camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Unpackaged accepted camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_assembly_inputs_outputs
@@ -295,12 +295,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity and other energy used for assembly, firmware/configuration, calibration, burn-in and functional image/interface tests shall be collected for the represented sites and period."
           amount:
-            expression: "Meter directly or reconcile from auditable site/submeter records; shared use follows Section 7."
+            expression: "Meter directly or reconcile from auditable site/submeter records; shared use follows Section 7. Reconcile against unpackaged accepted camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Unpackaged accepted camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_assembly_energy
@@ -314,12 +314,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Solder, adhesives, cleaning agents, protective materials and other process consumables shall be recorded where used."
           amount:
-            expression: "Collect issue, purchase-minus-stock-change, or process records and reconcile recovery and disposal."
+            expression: "Collect issue, purchase-minus-stock-change, or process records and reconcile recovery and disposal. Reconcile against unpackaged accepted camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Unpackaged accepted camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_assembly_inputs_outputs
@@ -339,12 +339,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "This intermediate is a complete camera that has passed the declared functional checks for image acquisition, performance mode, interfaces, recording/network functions and power arrangement."
           amount:
-            expression: "Weigh or reconcile accepted unpackaged output and record configuration-specific acceptance counts."
+            expression: "Weigh or reconcile accepted unpackaged output and record configuration-specific acceptance counts. Reconcile against unpackaged accepted camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Unpackaged accepted camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_assembly_inputs_outputs
@@ -361,12 +361,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Scrap, rejected boards/parts, failed cameras and removed components shall be separated from rework returned within the measurement period."
           amount:
-            expression: "Collect waste transfer, reject and rework records; do not count internally reworked material as final waste."
+            expression: "Collect waste transfer, reject and rework records; do not count internally reworked material as final waste. Reconcile against unpackaged accepted camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Unpackaged accepted camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_waste_rework
@@ -387,12 +387,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The accepted camera enters packaging while the reference-product mass remains net of packaging and separately supplied accessories."
           amount:
-            expression: "Transfer measured accepted camera mass from assembly and test."
+            expression: "Transfer measured accepted camera mass from assembly and test. Reconcile against finished television camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Finished television camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_packaging_release
@@ -406,12 +406,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Primary and secondary packaging, manuals, labels and protective inserts shall be recorded by material and mass."
           amount:
-            expression: "Collect packing specification, BOM or issue records and separately identify reusable or returnable packaging."
+            expression: "Collect packing specification, BOM or issue records and separately identify reusable or returnable packaging. Reconcile against finished television camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Finished television camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_packaging_release
@@ -430,15 +430,15 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "ce2c0eb5-09e4-487a-a0f9-0c8e9844f999"
-          property_unit: "Mass (93a60a56-a3c8-11da-a746-0800200b9a66) / kg in Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66)"
+          property_unit: "Mass (93a60a56-a3c8-11da-a746-0800200b9a66), Units of mass (93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
           description: "The reference output is the exact TianGong Product flow for CPC 47213 and represents the net mass of functionally accepted, unpackaged cameras."
           amount:
-            expression: "Set the quantitative reference to exactly 1 kg net unpackaged camera mass; scale all other records to the same accepted output basis."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1 kg net unpackaged finished television camera at factory gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_packaging_release
@@ -454,12 +454,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Packaging cuttings, damaged packaging and other release-stage waste shall be reported separately from packaging delivered with the product."
           amount:
-            expression: "Collect packaging-issue and waste transfer records and reconcile them with packaging inputs and shipped packs."
+            expression: "Collect packaging-issue and waste transfer records and reconcile them with packaging inputs and shipped packs. Reconcile against finished television camera output."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Finished television camera output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: collect_packaging_release
@@ -499,65 +499,65 @@ dataset_production:
       flow_role: "Purchased components, materials, power parts and accessories"
       record_type: "Supplier declaration, approved BOM, purchase/receiving record, part mass"
       raw_fields: "Part number; function; supplier; quantity; mass; material/substance declaration; sensor/optical/electronic/mechanical/thermal/power role; included-accessory status"
-      collection_method: "Reconcile approved configuration BOM to received and accepted parts; retain supplier and material declarations"
+      collection_method: "Reconcile approved configuration BOM to received and accepted parts; retain supplier and material declarations. Quantity times verified part mass, with rejects and stock changes separated."
       unit: "kg, item"
       frequency: "Per configuration and reporting period"
       temporal_coverage: "Same period as represented production, or documented supplier vintage"
       site_scope: "All represented suppliers and production sites"
-      aggregation_rule: "Quantity times verified part mass, with rejects and stock changes separated"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Signed-off BOM; weighing record; supplier declaration; CPC/product identity record"
     - protocol_id: collect_assembly_inputs_outputs
       process_id: "camera_assembly_configuration_test"
       flow_role: "Components, consumables, accepted cameras and rejected output"
       record_type: "Work order, material issue, weighing, test and acceptance records"
       raw_fields: "Configuration; input quantity/mass; consumables; output count/mass; sensor/optical setup; resolution; frame rate; interfaces; recording/network functions; power mode; test result"
-      collection_method: "Reconcile work orders, material issues, accepted output and rejects by configuration"
+      collection_method: "Reconcile work orders, material issues, accepted output and rejects by configuration. Sum accepted records; preserve configuration strata before any family aggregation."
       unit: "kg, item"
       frequency: "Each batch or auditable reporting period"
       temporal_coverage: "Representative production period"
       site_scope: "Every represented assembly/test site"
-      aggregation_rule: "Sum accepted records; preserve configuration strata before any family aggregation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Work-order reconciliation; test specification and result; calibrated scale record"
     - protocol_id: collect_assembly_energy
       process_id: "camera_assembly_configuration_test"
       flow_role: "Assembly, configuration, calibration and test energy"
       record_type: "Meter, submeter, equipment log or reconciled utility record"
       raw_fields: "Meter IDs; start/end readings; energy carrier; process time; allocation driver; site; period"
-      collection_method: "Direct metering preferred; otherwise reconcile auditable shared records under Section 7"
+      collection_method: "Direct metering preferred; otherwise reconcile auditable shared records under Section 7. Sum metered use; allocate shared use only with disclosed causal driver."
       unit: "kWh"
       frequency: "Meter interval or reporting period"
       temporal_coverage: "Representative production period"
       site_scope: "Every represented assembly/test site"
-      aggregation_rule: "Sum metered use; allocate shared use only with disclosed causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration/status; utility invoice reconciliation; allocation worksheet"
     - protocol_id: collect_waste_rework
       process_id: "camera_assembly_configuration_test"
       flow_role: "Scrap, rejects, rework, recovered parts and treatment"
       record_type: "Reject log, rework order, waste transfer note, recycler record"
       raw_fields: "Material/part; mass; cause; rework return; recovery; destination; treatment"
-      collection_method: "Reconcile rejects to rework returns, recovered parts and exported wastes"
+      collection_method: "Reconcile rejects to rework returns, recovered parts and exported wastes. Count internal rework once and report only final exported waste."
       unit: "kg"
       frequency: "Each batch or reporting period"
       temporal_coverage: "Representative production period"
       site_scope: "Every represented site"
-      aggregation_rule: "Count internal rework once and report only final exported waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Mass-balance worksheet; signed waste transfer/treatment evidence"
     - protocol_id: collect_packaging_release
       process_id: "packaging_and_release"
       flow_role: "Net camera output, packaging, manuals, labels and packaging waste"
       record_type: "Packing specification, BOM, weighing, shipment and waste records"
       raw_fields: "Net camera mass; packaging material/mass; manuals/labels; included accessories; packed count; reusable status; waste"
-      collection_method: "Reconcile net product, packing specification, shipped units and packaging scrap"
+      collection_method: "Reconcile net product, packing specification, shipped units and packaging scrap. Keep net camera, included accessories and packaging as separate quantities."
       unit: "kg, item"
       frequency: "Each configuration or reporting period"
       temporal_coverage: "Representative production period"
       site_scope: "Every represented packaging/release site"
-      aggregation_rule: "Keep net camera, included accessories and packaging as separate quantities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved packing specification; shipment record; scale record; waste reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
       applies_to: "All inventory records"
-      rule: "normalized amount = period amount / accepted net camera mass in kg"
+      rule: "normalized amount = period amount / accepted net camera mass in kg. Match qualified inputs and transferred component sets to the accepted unpackaged cameras of the same configuration and period. Reconcile intermediate transfers and use the net camera output at the factory gate once as the denominator. Keep packaging separate."
       inputs:
         - "Period input/output amount"
         - "accepted net unpackaged camera mass"
@@ -725,18 +725,18 @@ data_sources:
     used_for: "Broadcast/conference PTZ, sensor/optical, IP, control and power variability; not used for category-wide quantitative extrapolation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d7989c379494ecb590defdadd179c64a48da80b0e2df31454e47a5ca8c750465"
+  source_sha256: "sha256:bc922a906a1fca51ef8934d034d35344c5386d66e03a36bf1c4f12d83904e095"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6662"
+    - unit_id: "normative_6614"
       family: "system_boundary"
       span:
         start:
-          offset: 6662
+          offset: 6614
           line: 62
           column: 1
         end:
-          offset: 10335
+          offset: 10287
           line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe required foreground boundary is cradle-to-factory-gate for the represented production configuration. It includes upstream datasets linked to purchased inputs and the foreground activities needed to deliver the finished camera. Use and end-of-life information is retained as metadata for downstream modelling but is not silently mixed into the manufacturing inventory.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate_manufacturing` | All represented production routes | Include supplier-gate materials and components, their transport where modelled, camera assembly, configuration, functional test, production losses, packaging, and factory-gate release. | `pep-ecopassport-pcr-ed4-2021`, `ghg-protocol-product-standard-2011` |\n| `boundary_component_completeness` | Sensor/optical, PCB/electronics, enclosure/mechanical, thermal-management and power subsystems | Account for every material component or process that can be assessed; any exclusion requires a documented mass and significance check and shall not conceal a potentially significant impact. | `pep-ecopassport-pcr-ed4-2021`, `iec-62474-2018` |\n| `boundary_packaging_accessories` | Primary/secondary packaging, manuals, labels and included accessories | Record packaging and additional elements separately from the 1 kg net camera reference; include their production and packaging-stage losses in the data package. | `pep-ecopassport-pcr-ed4-2021` |\n| `boundary_use_and_eol_scenarios` | Downstream use and end-of-life | Exclude use electricity, external networks/recorders and end-of-life from the foreground manufacturing total unless a separately labelled scenario is requested; retain power, service-life, battery, PCB, cable, display and material-disclosure data needed for those scenarios. | `eu-weee-2012-19-eu`, `eu-rohs-2011-65-eu` |\n| `boundary_variant_scope` | Product family or portfolio datasets | Combine models only when a documented homogeneous-family or extrapolation rule covers differences in form, sensor/optics, performance, functions, power, accessories and construction; never extrapolate one narrow professional model to the whole CPC category. | `pep-ecopassport-pcr-ed4-2021`, `ebu-tech-3335-2014` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Materials, components, energy carriers, packaging and services delivered to the relevant component, assembly or packaging site, with linked upstream datasets |\n| starting_condition_role | `supplier_gate_component_and_material_inputs` |\n| product_classification_scope | Complete CPC 3.0 `47213` television cameras only; qualifying technical form does not override the classification exclusions |\n| recursive_input_rule | A complete television camera used as an input shall be recorded as a purchased same-category product with its supplier dataset; it shall not be silently decomposed or used to create a second canonical identity. Components are recorded under their actual component identities. |\n| upstream_dataset_requirement | Link each purchased material, component, energy carrier, transport service, packaging item and treatment service to the most representative available upstream dataset; disclose supplier, geography, technology and temporal mismatches and do not merge unlike camera forms into an undocumented average. |\n| disclosure | Declare sites, geography, reference period, product model/configuration coverage, included/excluded accessories, BOM coverage, energy and waste allocation, data gaps, substitutions, cutoff decisions, downstream scenario exclusions, and all family extrapolation rules. |\n\n"
@@ -756,11 +756,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6662
+              offset: 6614
               line: 62
               column: 1
             end:
-              offset: 6683
+              offset: 6635
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -776,15 +776,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24162"
+    - unit_id: "normative_24503"
       family: "allocation"
       span:
         start:
-          offset: 24162
+          offset: 24503
           line: 357
           column: 1
         end:
-          offset: 25673
+          offset: 26014
           line: 366
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-output or shared operations | First avoid allocation by submetering, separate work orders, time records, or process subdivision for the represented camera configuration. | `ghg-protocol-product-standard-2011`, `pep-ecopassport-pcr-ed4-2021` |\n| `allocation_shared_operations` | Shared assembly, test, HVAC, compressed air and site services | When subdivision is not practical, use a documented physical driver that reflects causality, such as machine time, test time, measured energy, floor-time, or accepted mass; economic allocation is allowed only when physical relationships cannot reasonably represent the process and shall be disclosed. | `ghg-protocol-product-standard-2011`, `pep-ecopassport-pcr-ed4-2021` |\n| `allocation_rework_scrap` | Rework, rejects and production scrap | Keep material returned to the same process inside the period out of final waste; allocate unrecovered losses to accepted output using measured configuration-specific records and report external treatment separately. | `pep-ecopassport-pcr-ed4-2021` |\n| `allocation_recycling` | Recycled input and exported recyclable material | State the recycling allocation method, system boundary and any burden or credit explicitly; do not mix recycled-content and end-of-life credits without a consistent declared method. | `ghg-protocol-product-standard-2011`, `pep-ecopassport-pcr-ed4-2021` |\n\n"
@@ -804,11 +804,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24162
+              offset: 24503
               line: 357
               column: 1
             end:
-              offset: 24202
+              offset: 24543
               line: 357
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -824,15 +824,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32614"
+    - unit_id: "normative_33346"
       family: "validation"
       span:
         start:
-          offset: 32614
+          offset: 33346
           line: 397
           column: 1
         end:
-          offset: 35272
+          offset: 36004
           line: 411
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_exact_identity` | Reference product | Confirm the selected flow UUID, state code `100`, Product flow type, Mass reference property, Units of mass group, kg reference unit, name/body and CPC 47213 semantics; reject neighboring or component flows. | `unstats-cpc-3-0` |\n| `validate_required_qualifiers` | Dataset metadata and reference flow | Fail completeness when intended use/form, sensor/optics, resolution/frame rate, recording/network functions, power/accessories, enclosure/PCB/thermal construction or packaging declaration is missing. | `ebu-tech-3335-2014`, `onvif-profile-g`, `basler-camera-selection-guide-2023`, `sony-brc-ptz-ip-camera-family` |\n| `validate_exclusions` | Product scope | Reject digital still cameras, video camera recorders/camcorders, mobile-phone camera modules, loose components, standalone recorders and products assigned to another CPC leaf. | `unstats-cpc-3-0` |\n| `validate_reference_mass` | Quantitative reference | Confirm exactly `1 kg` net unpackaged accepted camera mass and separate packaging and separately supplied accessories. | `pep-ecopassport-pcr-ed4-2021` |\n| `validate_process_coverage` | Foreground process map | Confirm component/subassembly supply, assembly/configuration/test, production losses, packaging and factory-gate release are represented or explicitly linked and justified. | `pep-ecopassport-pcr-ed4-2021` |\n| `validate_mass_reconciliation` | BOM, outputs and wastes | Reconcile component/material inputs with net product, included accessories, packaging, rejects, rework, scrap and stock changes without double counting. | `pep-ecopassport-pcr-ed4-2021` |\n| `validate_allocation_disclosure` | Shared operations and recycling | Confirm allocation was first avoided, each remaining driver is causal and disclosed, and recycling burdens/credits use one consistent stated method. | `ghg-protocol-product-standard-2011`, `pep-ecopassport-pcr-ed4-2021` |\n| `validate_family_extrapolation` | Multi-model or portfolio result | Reject category-wide or family-wide results derived from one narrow model without qualification matrix, configuration-specific data and documented weighting/extrapolation rule. | `pep-ecopassport-pcr-ed4-2021`, `ebu-tech-3335-2014` |\n| `validate_data_quality` | Foreground and supplier data | Confirm reporting period/site coverage, measurement evidence, supplier specificity, proxy disclosures, exclusion register and material/substance evidence are present; otherwise report validation as incomplete. | `iec-62474-2018`, `eu-weee-2012-19-eu`, `eu-rohs-2011-65-eu` |\n\n"
@@ -852,11 +852,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32614
+              offset: 33346
               line: 397
               column: 1
             end:
-              offset: 32636
+              offset: 33368
               line: 397
               column: 23
           text: "## 9. Validation Rules"
@@ -876,369 +876,369 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 6685
+          offset: 6637
           line: 64
           column: 1
         end:
-          offset: 7056
+          offset: 7008
           line: 64
           column: 372
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_cradle_to_gate_manufacturing"
       identity_kind: "explicit"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7129
+          offset: 7081
           line: 68
           column: 1
         end:
-          offset: 7466
+          offset: 7418
           line: 68
           column: 338
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_component_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7467
+          offset: 7419
           line: 69
           column: 1
         end:
-          offset: 7844
+          offset: 7796
           line: 69
           column: 378
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_packaging_accessories"
       identity_kind: "explicit"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7845
+          offset: 7797
           line: 70
           column: 1
         end:
-          offset: 8149
+          offset: 8101
           line: 70
           column: 305
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_use_and_eol_scenarios"
       identity_kind: "explicit"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 8150
+          offset: 8102
           line: 71
           column: 1
         end:
-          offset: 8541
+          offset: 8493
           line: 71
           column: 392
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_variant_scope"
       identity_kind: "explicit"
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 8542
+          offset: 8494
           line: 72
           column: 1
         end:
-          offset: 8924
+          offset: 8876
           line: 72
           column: 383
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_24162"
+      unit_id: "normative_24503"
       source_span:
         start:
-          offset: 24275
+          offset: 24616
           line: 361
           column: 1
         end:
-          offset: 24546
+          offset: 24887
           line: 361
           column: 272
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_24162"
+      unit_id: "normative_24503"
       source_span:
         start:
-          offset: 24547
+          offset: 24888
           line: 362
           column: 1
         end:
-          offset: 25019
+          offset: 25360
           line: 362
           column: 473
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rework_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_24162"
+      unit_id: "normative_24503"
       source_span:
         start:
-          offset: 25020
+          offset: 25361
           line: 363
           column: 1
         end:
-          offset: 25339
+          offset: 25680
           line: 363
           column: 320
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_24162"
+      unit_id: "normative_24503"
       source_span:
         start:
-          offset: 25340
+          offset: 25681
           line: 364
           column: 1
         end:
-          offset: 25671
+          offset: 26012
           line: 364
           column: 332
     - pointer: "/validation_rules/0"
       rule_id: "validate_exact_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 32709
+          offset: 33441
           line: 401
           column: 1
         end:
-          offset: 32988
+          offset: 33720
           line: 401
           column: 280
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 32989
+          offset: 33721
           line: 402
           column: 1
         end:
-          offset: 33376
+          offset: 34108
           line: 402
           column: 388
     - pointer: "/validation_rules/2"
       rule_id: "validate_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 33377
+          offset: 34109
           line: 403
           column: 1
         end:
-          offset: 33616
+          offset: 34348
           line: 403
           column: 240
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 33617
+          offset: 34349
           line: 404
           column: 1
         end:
-          offset: 33825
+          offset: 34557
           line: 404
           column: 209
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 33826
+          offset: 34558
           line: 405
           column: 1
         end:
-          offset: 34090
+          offset: 34822
           line: 405
           column: 265
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 34091
+          offset: 34823
           line: 406
           column: 1
         end:
-          offset: 34339
+          offset: 35071
           line: 406
           column: 249
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 34340
+          offset: 35072
           line: 407
           column: 1
         end:
-          offset: 34632
+          offset: 35364
           line: 407
           column: 293
     - pointer: "/validation_rules/7"
       rule_id: "validate_family_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 34633
+          offset: 35365
           line: 408
           column: 1
         end:
-          offset: 34936
+          offset: 35668
           line: 408
           column: 304
     - pointer: "/validation_rules/8"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 34937
+          offset: 35669
           line: 409
           column: 1
         end:
-          offset: 35270
+          offset: 36002
           line: 409
           column: 334
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 6662
+          offset: 6614
           line: 62
           column: 1
         end:
-          offset: 6683
+          offset: 6635
           line: 62
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 6685
+          offset: 6637
           line: 64
           column: 1
         end:
-          offset: 7056
+          offset: 7008
           line: 64
           column: 372
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7129
+          offset: 7081
           line: 68
           column: 1
         end:
-          offset: 7466
+          offset: 7418
           line: 68
           column: 338
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7467
+          offset: 7419
           line: 69
           column: 1
         end:
-          offset: 7844
+          offset: 7796
           line: 69
           column: 378
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 7845
+          offset: 7797
           line: 70
           column: 1
         end:
-          offset: 8149
+          offset: 8101
           line: 70
           column: 305
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 8150
+          offset: 8102
           line: 71
           column: 1
         end:
-          offset: 8541
+          offset: 8493
           line: 71
           column: 392
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 8542
+          offset: 8494
           line: 72
           column: 1
         end:
-          offset: 8924
+          offset: 8876
           line: 72
           column: 383
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6662"
+      unit_id: "normative_6614"
       source_span:
         start:
-          offset: 8952
+          offset: 8904
           line: 76
           column: 1
         end:
-          offset: 10333
+          offset: 10285
           line: 83
           column: 285
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24162"
+      unit_id: "normative_24503"
       source_span:
         start:
-          offset: 24162
+          offset: 24503
           line: 357
           column: 1
         end:
-          offset: 24202
+          offset: 24543
           line: 357
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32614"
+      unit_id: "normative_33346"
       source_span:
         start:
-          offset: 32614
+          offset: 33346
           line: 397
           column: 1
         end:
-          offset: 32636
+          offset: 33368
           line: 397
           column: 23
 projection_metadata:
@@ -1248,5 +1248,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d7989c379494ecb590defdadd179c64a48da80b0e2df31454e47a5ca8c750465"
-  generated_content_sha256: "sha256:4903e55027f658f958259f4255a5a7c99d0c6d96e1e1bb0b911932959bb28804"
+    sha256: "sha256:bc922a906a1fca51ef8934d034d35344c5386d66e03a36bf1c4f12d83904e095"
+  generated_content_sha256: "sha256:30502a918798cbc2564447780e1fea8228181475840e144636fc89aa0e25d151"

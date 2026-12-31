@@ -37,7 +37,7 @@ The model is cradle-to-gate. Foreground records cover the selected steelmaking a
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled products of alloy steel (except of silicon-electrical or high-speed steel), not further worked than hot-rolled, of a width of less than 600 mm `882747cb-449c-401b-89b1-2ff03c819442` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,13 +96,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the iron ore product actually charged to the integrated route, without combining pellets, sinter, or lump ore in one supplier record.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Agglomerated iron ore
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass charged and attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -111,13 +113,15 @@ Record the iron ore product actually charged to the integrated route, without co
 
 Record the dry metallurgical coke charged to the blast furnace.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Metallurgical coke
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass charged and attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -126,13 +130,15 @@ Record the dry metallurgical coke charged to the blast furnace.
 
 Record injected coal separately from coke when pulverized-coal injection is used.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Pulverized coal
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass injected; record zero with the technology reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -141,13 +147,15 @@ Record injected coal separately from coke when pulverized-coal injection is used
 
 Record limestone charged as flux on its declared moisture and carbonate basis.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Limestone
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -156,13 +164,15 @@ Record limestone charged as flux on its declared moisture and carbonate basis.
 
 Record externally sourced ferrous scrap separately from internal returns and declare grade, preparation, and consumer status.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Prepared steel scrap
 - Flow property / unit: Mass / kg
 - Amount rule: scale-ticket mass of purchased scrap charged to the BOF route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -171,13 +181,15 @@ Record externally sourced ferrous scrap separately from internal returns and dec
 
 Record the actual ferro-manganese grade used to meet the product recipe.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Ferro-manganese
 - Flow property / unit: Mass / kg
 - Amount rule: batch charge-record mass attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -186,13 +198,15 @@ Record the actual ferro-manganese grade used to meet the product recipe.
 
 Record oxygen delivered to the BOF and other included route operations with purity and reference conditions.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered oxygen volume attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_energy_utilities`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -201,13 +215,15 @@ Record oxygen delivered to the BOF and other included route operations with puri
 
 Record site- and voltage-specific purchased electricity net of separately recorded internal generation.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Steelworks purchased electricity
 - Flow property / unit: Energy / MJ
 - Amount rule: revenue-meter electricity allocated to the included BF-BOF and casting operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_energy_utilities`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -216,13 +232,15 @@ Record site- and voltage-specific purchased electricity net of separately record
 
 Record make-up process water crossing the route boundary, excluding recirculated internal water.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: make-up water meter volume attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_energy_utilities`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -239,13 +257,15 @@ Record make-up process water crossing the route boundary, excluding recirculated
 
 Record net accepted slab transferred to hot rolling with grade, dimensions, and surface state.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Cast alloy-steel slab
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted slab mass transferred from casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -256,13 +276,15 @@ Record net accepted slab transferred to hot rolling with grade, dimensions, and 
 
 Record blast-furnace slag separately with treatment and waste or co-product status.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Blast-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass leaving the blast-furnace slag system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldsteel-lci-methodology-2017`
@@ -271,13 +293,15 @@ Record blast-furnace slag separately with treatment and waste or co-product stat
 
 Record BOF slag separately with treatment and waste or co-product status.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Basic-oxygen-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass leaving the BOF slag system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldsteel-lci-methodology-2017`
@@ -286,13 +310,15 @@ Record BOF slag separately with treatment and waste or co-product status.
 
 Record captured blast-furnace dust at the recovery or treatment boundary.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Blast-furnace dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry captured dust mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -301,13 +327,15 @@ Record captured blast-furnace dust at the recovery or treatment boundary.
 
 Record captured BOF dust separately from blast-furnace dust.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Basic-oxygen-furnace dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry captured dust mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`
@@ -318,13 +346,15 @@ Record captured BOF dust separately from blast-furnace dust.
 
 Record stack and process fossil carbon dioxide directly emitted by the included BF-BOF route without claiming a more specific air compartment.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emissions or carbon-balance calculation reconciled to fuel, reductant, carbonate, and carbon-bearing process-gas records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bf_residues_emissions`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -339,13 +369,15 @@ Record stack and process fossil carbon dioxide directly emitted by the included 
 
 Record externally sourced scrap by grade family, preparation, contamination, and consumer status.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Prepared steel scrap
 - Flow property / unit: Mass / kg
 - Amount rule: scale-ticket mass of purchased scrap charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldsteel-lci-methodology-2017`, `worldstainless-general-introduction-lci`
@@ -354,13 +386,15 @@ Record externally sourced scrap by grade family, preparation, contamination, and
 
 Record DRI or hot-briquetted iron only when charged and declare metallization, carbon content, and form.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Direct-reduced iron
 - Flow property / unit: Mass / kg
 - Amount rule: measured charge mass; record zero with the charge-recipe reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -369,13 +403,15 @@ Record DRI or hot-briquetted iron only when charged and declare metallization, c
 
 Record pig iron only when included in the EAF charge and declare composition and delivery state.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Pig iron
 - Flow property / unit: Mass / kg
 - Amount rule: measured charge mass; record zero with the charge-recipe reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -384,13 +420,15 @@ Record pig iron only when included in the EAF charge and declare composition and
 
 Record quicklime on its declared chemistry and moisture basis.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Quicklime
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -399,13 +437,15 @@ Record quicklime on its declared chemistry and moisture basis.
 
 Record dolomite or dolomitic lime separately from quicklime and declare calcination state.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Dolomite
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -414,13 +454,15 @@ Record dolomite or dolomitic lime separately from quicklime and declare calcinat
 
 Record net graphite-electrode consumption from stock and change records.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Graphite electrode
 - Flow property / unit: Mass / kg
 - Amount rule: opening stock plus receipts minus closing stock and recoverable remnants
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -429,13 +471,15 @@ Record net graphite-electrode consumption from stock and change records.
 
 Record the actual ferrochromium grade when used for the declared recipe.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Ferrochromium
 - Flow property / unit: Mass / kg
 - Amount rule: batch charge-record mass; record zero with the grade-recipe reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -444,13 +488,15 @@ Record the actual ferrochromium grade when used for the declared recipe.
 
 Record ferronickel only when used, with grade and nickel content.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Ferronickel
 - Flow property / unit: Mass / kg
 - Amount rule: batch charge-record mass; record zero with the grade-recipe reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -459,13 +505,15 @@ Record ferronickel only when used, with grade and nickel content.
 
 Record the actual ferro-manganese grade when used for the declared recipe.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Ferro-manganese
 - Flow property / unit: Mass / kg
 - Amount rule: batch charge-record mass; record zero with the grade-recipe reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `worldstainless-general-introduction-lci`
@@ -474,13 +522,15 @@ Record the actual ferro-manganese grade when used for the declared recipe.
 
 Record argon separately when used for AOD, VOD, ladle stirring, or degassing.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Industrial argon
 - Flow property / unit: Volume / m3
 - Amount rule: metered volume; record zero with the refining-technology reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_energy_utilities`
 - Sources: `worldstainless-general-introduction-lci`
@@ -489,13 +539,15 @@ Record argon separately when used for AOD, VOD, ladle stirring, or degassing.
 
 Record oxygen used by the EAF burners, lances, and included secondary-refining operations with purity and reference conditions.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered oxygen volume attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_energy_utilities`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldstainless-general-introduction-lci`
@@ -504,13 +556,15 @@ Record oxygen used by the EAF burners, lances, and included secondary-refining o
 
 Record site- and voltage-specific purchased electricity net of separately recorded internal generation.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Steelworks purchased electricity
 - Flow property / unit: Energy / MJ
 - Amount rule: revenue-meter electricity allocated to EAF, secondary metallurgy, and casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_energy_utilities`
 - Sources: `worldsteel-lci-methodology-2017`, `worldstainless-general-introduction-lci`
@@ -519,13 +573,15 @@ Record site- and voltage-specific purchased electricity net of separately record
 
 Record natural gas when used by EAF burners or included refining and casting operations; declare supplier geography and reference conditions.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered volume attributed to eligible cast slab; record zero with the technology reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_energy_utilities`
 - Sources: `worldstainless-general-introduction-lci`
@@ -534,13 +590,15 @@ Record natural gas when used by EAF burners or included refining and casting ope
 
 Record make-up process water crossing the EAF-route boundary, excluding recirculated internal water.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: make-up water meter volume attributed to eligible cast slab
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_energy_utilities`
 - Sources: `worldstainless-general-introduction-lci`
@@ -557,13 +615,15 @@ Record make-up process water crossing the EAF-route boundary, excluding recircul
 
 Record net accepted slab transferred to hot rolling with grade, dimensions, and surface state.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Cast alloy-steel slab
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted slab mass transferred from casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_materials_products`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldstainless-general-introduction-lci`
@@ -574,13 +634,15 @@ Record net accepted slab transferred to hot rolling with grade, dimensions, and 
 
 Record EAF slag with composition, cooling, treatment, and waste or co-product status.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Electric-arc-furnace slag
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass leaving the EAF slag system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldstainless-general-introduction-lci`
@@ -589,13 +651,15 @@ Record EAF slag with composition, cooling, treatment, and waste or co-product st
 
 Record captured EAF dust with zinc content and recovery or disposal route.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: Electric-arc-furnace dust
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry captured dust mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_eaf_residues_emissions`
 - Sources: `eu-jrc-iron-steel-bref-2013`, `worldstainless-general-introduction-lci`
@@ -606,13 +670,15 @@ Record captured EAF dust with zinc content and recovery or disposal route.
 
 Record fossil carbon dioxide directly emitted by the EAF route without claiming a more specific air compartment.
 
+Source basis — per 1,000 kg cast alloy-steel slab output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emissions or carbon-balance calculation reconciled to fuel, electrodes, metallic charge carbon, carbon injection, carbonate, and off-gas records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cast alloy-steel slab output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_eaf_residues_emissions`
 - Sources: `worldsteel-lci-methodology-2017`, `worldstainless-general-introduction-lci`
@@ -627,12 +693,14 @@ Record fossil carbon dioxide directly emitted by the EAF route without claiming 
 
 Record the route-specific slab input with grade, dimensions, temperature, and surface state matching the selected route output.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Cast alloy-steel slab
 - Flow property / unit: Mass / kg
 - Amount rule: measured slab mass charged to the reheating and rolling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_materials_products`
@@ -642,12 +710,14 @@ Record the route-specific slab input with grade, dimensions, temperature, and su
 
 Record natural gas supplied to reheating furnaces with supplier geography and reference conditions.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered volume attributed to eligible hot-rolled product; record zero with the furnace-fuel reason when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy_utilities`
@@ -657,12 +727,14 @@ Record natural gas supplied to reheating furnaces with supplier geography and re
 
 Record site- and voltage-specific purchased electricity for descaling, rolling, cooling, coiling, cutting, and included finishing.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Rolling-mill purchased electricity
 - Flow property / unit: Energy / MJ
 - Amount rule: meter electricity allocated to the included hot-rolling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy_utilities`
@@ -672,12 +744,14 @@ Record site- and voltage-specific purchased electricity for descaling, rolling, 
 
 Record make-up water for descaling and cooling, excluding recirculated internal water.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: make-up water meter volume attributed to eligible hot-rolled product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_energy_utilities`
@@ -695,12 +769,14 @@ Record make-up water for descaling and cooling, excluding recirculated internal 
 
 Record accepted uncoated product after crop ends, offcuts, scale, and rejects are removed.
 
+Output measurement — measured net saleable mass conforming to the declared grade and less-than-600-mm width condition. Source basis — 1,000 kg net saleable reference product.
+
 - Selected flow: Flat-rolled products of alloy steel (except of silicon-electrical or high-speed steel), not further worked than hot-rolled, of a width of less than 600 mm `882747cb-449c-401b-89b1-2ff03c819442`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net saleable mass conforming to the declared grade and less-than-600-mm width condition
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_materials_products`
@@ -712,12 +788,14 @@ Record accepted uncoated product after crop ends, offcuts, scale, and rejects ar
 
 Record separated mill scale with moisture, oil content, and recovery or waste status.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Rolling mill scale
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass leaving the mill-scale separation system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_residues_emissions`
@@ -727,12 +805,14 @@ Record separated mill scale with moisture, oil content, and recovery or waste st
 
 Record offcuts and crop ends separately from mill scale and declare whether they are internally recycled or leave the site.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel rolling scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass generated by the eligible product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_residues_emissions`
@@ -744,12 +824,14 @@ Record offcuts and crop ends separately from mill scale and declare whether they
 
 Record fossil carbon dioxide directly emitted by rolling-line combustion without claiming a more specific air compartment.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured stack emissions or fuel-carbon calculation reconciled to reheating-fuel records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rolling_residues_emissions`
@@ -770,15 +852,15 @@ Record fossil carbon dioxide directly emitted by rolling-line combustion without
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bf_materials_products` | `bf_bof_alloy_steelmaking_casting` | charged materials and cast slab | scales, batch records, stock ledger, grade certificate | timestamp; batch or heat id; material id; supplier; grade; composition; wet mass; dry mass; moisture; cast slab mass; eligible product link | reconcile calibrated scales and stock movements to heat and campaign records | kg | each receipt, charge, heat, and cast | at least one representative 12-month period | all included BF, BOF, secondary-metallurgy, and casting units | sum eligible inputs and outputs, apply documented inventory change, and allocate only after subdivision | calibration certificates; weighbridge tickets; heat sheets; stock reconciliation; grade certificates |
-| `cp_bf_energy_utilities` | `bf_bof_alloy_steelmaking_casting` | oxygen, electricity, and make-up water | utility meters and invoices | timestamp; meter id; opening and closing reading; unit; oxygen purity; gas temperature and pressure; electricity voltage and provider; water source; eligible output | reconcile submeter totals with site invoices and internal generation records | m3; MJ | continuous or shift meter, reconciled monthly | same 12-month period as product output | all included route units and shared services | subtract verified internal transfers, assign shared services by causal meter or documented driver, normalize to cast slab output | meter calibration; invoice reconciliation; allocation worksheet; outage log |
-| `cp_bf_residues_emissions` | `bf_bof_alloy_steelmaking_casting` | slags, dusts, and direct fossil CO2 | residue scales, manifests, stack monitoring, fuel and carbon balance | timestamp; source unit; residue mass; moisture; destination; waste or co-product status; stack flow and concentration; fuel carbon; carbonate carbon; process-gas transfers | weigh residues and use validated continuous monitoring or reconciled carbon balance for CO2 | kg | each shipment plus continuous or campaign emissions | same 12-month period as product output | all included emission points and residue treatment units | sum direct releases and outgoing residues, correct to declared state, avoid double counting transferred process gas | scale records; laboratory analyses; waste manifests; monitor QA/QC; carbon-balance closure |
-| `cp_eaf_materials_products` | `eaf_alloy_steelmaking_casting` | metallics, fluxes, electrodes, alloy additions, and cast slab | scales, charge sheets, stock ledger, heat records, grade certificate | timestamp; heat id; material id; supplier; scrap class; composition; charge mass; electrode stock; cast slab mass; eligible product link | reconcile charge sheets, calibrated scales, and inventory changes to accepted slabs | kg | each receipt, charge, heat, and cast | at least one representative 12-month period | EAF, included secondary refining, and casting | sum eligible heat records and apply documented stock change; keep each alloy addition separate | calibration certificates; charge sheets; heat chemistry; stock reconciliation; grade certificates |
-| `cp_eaf_energy_utilities` | `eaf_alloy_steelmaking_casting` | argon, oxygen, natural gas, electricity, and make-up water | utility meters and invoices | timestamp; heat id where available; meter id; readings; unit; gas purity; temperature and pressure; electricity voltage and provider; water source | reconcile submeters with invoices and heat logs | m3; MJ | continuous or per heat, reconciled monthly | same 12-month period as product output | EAF, AOD or VOD when used, ladle metallurgy, casting, and shared services | assign by direct heat meter or documented causal driver, net verified internal generation, normalize to accepted slab | calibration certificates; invoice reconciliation; heat utility logs; outage log |
-| `cp_eaf_residues_emissions` | `eaf_alloy_steelmaking_casting` | EAF slag, EAF dust, and direct fossil CO2 | residue scales, manifests, stack monitoring, fuel, electrode, charge-carbon, and off-gas records | timestamp; heat id; residue mass; moisture; zinc content; destination; waste or co-product status; stack flow and concentration; carbon inputs and outputs | weigh residues and use validated monitoring or reconciled carbon balance | kg | each shipment plus continuous or heat-based emissions | same 12-month period as product output | EAF, included secondary refining, casting, gas cleaning, and residue handling | sum eligible releases and residues, correct to declared state, prevent overlap between off-gas monitoring and carbon balance | scale records; laboratory analyses; manifests; monitor QA/QC; carbon-balance closure |
-| `cp_rolling_materials_products` | `hot_rolling_narrow_flat_product` | slab input and net saleable reference product | slab scales, production order, dimensional inspection, grade certificate, product scale | timestamp; campaign id; slab id; route; grade; slab mass; width; thickness; output form; accepted product mass; reject mass | link each eligible product campaign to slab lots and calibrated product scales | kg | each slab and finished coil, sheet, strip, or cut length | same representative 12-month period as route data | all included hot-rolling and finishing operations | sum only qualifying less-than-600-mm uncoated product; reconcile slab, product, scale, scrap, and rejects | scale calibration; production genealogy; inspection results; grade certificate; mass balance |
-| `cp_rolling_energy_utilities` | `hot_rolling_narrow_flat_product` | natural gas, electricity, and make-up water | furnace and line submeters, invoices | timestamp; campaign id; meter id; readings; unit; fuel composition; gas reference conditions; voltage and provider; water source | reconcile line meters with invoices and production time | m3; MJ | continuous or shift meter, reconciled monthly | same period as qualifying product output | reheating, descaling, rolling, cooling, coiling or cutting, and included finishing | assign campaign use by direct meter or documented operating-time driver; exclude internal recirculation | calibration certificates; invoice reconciliation; campaign log; outage log |
-| `cp_rolling_residues_emissions` | `hot_rolling_narrow_flat_product` | mill scale, rolling scrap, and direct fossil CO2 | residue scales, scrap ledger, stack monitoring, fuel carbon balance | timestamp; campaign id; residue or scrap mass; moisture; oil content; destination; stack flow and concentration; fuel carbon | weigh outputs and use validated monitoring or fuel-carbon calculation | kg | each collection or shipment plus continuous or campaign emissions | same period as qualifying product output | reheating furnaces, descaling, rolling, scale treatment, and scrap handling | attribute by production genealogy or documented campaign driver and reconcile with slab-to-product mass balance | scale records; laboratory analyses; transfer records; monitor QA/QC; carbon-balance closure |
+| `cp_bf_materials_products` | `bf_bof_alloy_steelmaking_casting` | charged materials and cast slab | scales, batch records, stock ledger, grade certificate | timestamp; batch or heat id; material id; supplier; grade; composition; wet mass; dry mass; moisture; cast slab mass; eligible product link | reconcile calibrated scales and stock movements to heat and campaign records. sum eligible inputs and outputs, apply documented inventory change, and allocate only after subdivision | kg | each receipt, charge, heat, and cast | at least one representative 12-month period | all included BF, BOF, secondary-metallurgy, and casting units | per 1000 kg reference flow | calibration certificates; weighbridge tickets; heat sheets; stock reconciliation; grade certificates |
+| `cp_bf_energy_utilities` | `bf_bof_alloy_steelmaking_casting` | oxygen, electricity, and make-up water | utility meters and invoices | timestamp; meter id; opening and closing reading; unit; oxygen purity; gas temperature and pressure; electricity voltage and provider; water source; eligible output | reconcile submeter totals with site invoices and internal generation records. subtract verified internal transfers, assign shared services by causal meter or documented driver, normalize to cast slab output | m3; MJ | continuous or shift meter, reconciled monthly | same 12-month period as product output | all included route units and shared services | per 1000 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet; outage log |
+| `cp_bf_residues_emissions` | `bf_bof_alloy_steelmaking_casting` | slags, dusts, and direct fossil CO2 | residue scales, manifests, stack monitoring, fuel and carbon balance | timestamp; source unit; residue mass; moisture; destination; waste or co-product status; stack flow and concentration; fuel carbon; carbonate carbon; process-gas transfers | weigh residues and use validated continuous monitoring or reconciled carbon balance for CO2. sum direct releases and outgoing residues, correct to declared state, avoid double counting transferred process gas | kg | each shipment plus continuous or campaign emissions | same 12-month period as product output | all included emission points and residue treatment units | per 1000 kg reference flow | scale records; laboratory analyses; waste manifests; monitor QA/QC; carbon-balance closure |
+| `cp_eaf_materials_products` | `eaf_alloy_steelmaking_casting` | metallics, fluxes, electrodes, alloy additions, and cast slab | scales, charge sheets, stock ledger, heat records, grade certificate | timestamp; heat id; material id; supplier; scrap class; composition; charge mass; electrode stock; cast slab mass; eligible product link | reconcile charge sheets, calibrated scales, and inventory changes to accepted slabs. sum eligible heat records and apply documented stock change; keep each alloy addition separate | kg | each receipt, charge, heat, and cast | at least one representative 12-month period | EAF, included secondary refining, and casting | per 1000 kg reference flow | calibration certificates; charge sheets; heat chemistry; stock reconciliation; grade certificates |
+| `cp_eaf_energy_utilities` | `eaf_alloy_steelmaking_casting` | argon, oxygen, natural gas, electricity, and make-up water | utility meters and invoices | timestamp; heat id where available; meter id; readings; unit; gas purity; temperature and pressure; electricity voltage and provider; water source | reconcile submeters with invoices and heat logs. assign by direct heat meter or documented causal driver, net verified internal generation, normalize to accepted slab | m3; MJ | continuous or per heat, reconciled monthly | same 12-month period as product output | EAF, AOD or VOD when used, ladle metallurgy, casting, and shared services | per 1000 kg reference flow | calibration certificates; invoice reconciliation; heat utility logs; outage log |
+| `cp_eaf_residues_emissions` | `eaf_alloy_steelmaking_casting` | EAF slag, EAF dust, and direct fossil CO2 | residue scales, manifests, stack monitoring, fuel, electrode, charge-carbon, and off-gas records | timestamp; heat id; residue mass; moisture; zinc content; destination; waste or co-product status; stack flow and concentration; carbon inputs and outputs | weigh residues and use validated monitoring or reconciled carbon balance. sum eligible releases and residues, correct to declared state, prevent overlap between off-gas monitoring and carbon balance | kg | each shipment plus continuous or heat-based emissions | same 12-month period as product output | EAF, included secondary refining, casting, gas cleaning, and residue handling | per 1000 kg reference flow | scale records; laboratory analyses; manifests; monitor QA/QC; carbon-balance closure |
+| `cp_rolling_materials_products` | `hot_rolling_narrow_flat_product` | slab input and net saleable reference product | slab scales, production order, dimensional inspection, grade certificate, product scale | timestamp; campaign id; slab id; route; grade; slab mass; width; thickness; output form; accepted product mass; reject mass | link each eligible product campaign to slab lots and calibrated product scales. sum only qualifying less-than-600-mm uncoated product; reconcile slab, product, scale, scrap, and rejects | kg | each slab and finished coil, sheet, strip, or cut length | same representative 12-month period as route data | all included hot-rolling and finishing operations | per 1000 kg reference flow | scale calibration; production genealogy; inspection results; grade certificate; mass balance |
+| `cp_rolling_energy_utilities` | `hot_rolling_narrow_flat_product` | natural gas, electricity, and make-up water | furnace and line submeters, invoices | timestamp; campaign id; meter id; readings; unit; fuel composition; gas reference conditions; voltage and provider; water source | reconcile line meters with invoices and production time. assign campaign use by direct meter or documented operating-time driver; exclude internal recirculation | m3; MJ | continuous or shift meter, reconciled monthly | same period as qualifying product output | reheating, descaling, rolling, cooling, coiling or cutting, and included finishing | per 1000 kg reference flow | calibration certificates; invoice reconciliation; campaign log; outage log |
+| `cp_rolling_residues_emissions` | `hot_rolling_narrow_flat_product` | mill scale, rolling scrap, and direct fossil CO2 | residue scales, scrap ledger, stack monitoring, fuel carbon balance | timestamp; campaign id; residue or scrap mass; moisture; oil content; destination; stack flow and concentration; fuel carbon | weigh outputs and use validated monitoring or fuel-carbon calculation. attribute by production genealogy or documented campaign driver and reconcile with slab-to-product mass balance | kg | each collection or shipment plus continuous or campaign emissions | same period as qualifying product output | reheating furnaces, descaling, rolling, scale treatment, and scrap handling | per 1000 kg reference flow | scale records; laboratory analyses; transfer records; monitor QA/QC; carbon-balance closure |
 
 ### Calculation Rules
 
@@ -788,6 +870,7 @@ Record fossil carbon dioxide directly emitted by rolling-line combustion without
 | `calc_route_mix` | products made from more than one steelmaking route | route-mix amount = sum of route-specific normalized amounts × measured route output fractions; fractions shall sum to one and shall not be estimated from a national average when plant records exist | route-specific inventories; measured eligible slab mass by route | measured route-mix inventory | `worldsteel-lci-methodology-2017` |
 | `calc_mass_balance` | steelmaking, casting, and hot rolling | reconcile iron-bearing and total mass inputs with product, internal transfers, slags, dusts, scale, scrap, other residues, and measured releases; investigate material unexplained imbalance before publication | material records; product records; internal transfers; residues; releases | documented mass-balance closure | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | direct fossil CO2 rows | use validated stack monitoring where complete; otherwise calculate from reconciled fossil carbon inputs and carbon-bearing outputs, and document oxidation and carbonate assumptions without overlapping monitored emissions | stack records; fuel, reductant, electrode, charge-carbon and carbonate records; exported process gas; carbon in products and residues | direct fossil CO2 mass | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

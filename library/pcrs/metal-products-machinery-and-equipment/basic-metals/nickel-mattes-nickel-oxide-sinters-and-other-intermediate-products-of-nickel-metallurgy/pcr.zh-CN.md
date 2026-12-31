@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 镍冶金中间产品（UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +98,15 @@ sync_with: pcr.en-US.md
 
 仅当路线接收经选矿的硫化含镍原料时记录本投入。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硫化镍精矿（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址入口的精矿净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -113,13 +115,15 @@ sync_with: pcr.en-US.md
 
 仅当路线接收氧化型红土矿时记录本投入，并声明褐铁矿型或腐泥土型等状态。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：红土镍矿（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址入口的红土矿净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -128,13 +132,15 @@ sync_with: pcr.en-US.md
 
 已声明热处理路线使用硅砂作熔剂时记录。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硅砂 `854527a0-1a8f-43af-b7c5-8c20d22e61ff`
 - 流属性/单位：Mass / kg
 - 数量规则：装入的硅砂净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -143,13 +149,15 @@ sync_with: pcr.en-US.md
 
 仅当加入元素硫以形成硫化物镍锍或完成其他已声明冶金反应时记录。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硫磺 `36a73796-51c8-44d6-9615-c4bc338274ec`
 - 流属性/单位：Mass / kg
 - 数量规则：装入的元素硫净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -158,13 +166,15 @@ sync_with: pcr.en-US.md
 
 仅当冶金焦作为还原剂或炉用燃料时记录。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：冶金焦 `a94c42b1-7fa9-42f3-a9d1-1e7353e8490d`
 - 流属性/单位：Mass / kg
 - 数量规则：装入的冶金焦净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -173,13 +183,15 @@ sync_with: pcr.en-US.md
 
 记录在干燥机、回转窑、熔炉或辅助单元燃烧的外购气态天然气。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：已声明基准条件下的天然气净计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -188,13 +200,15 @@ sync_with: pcr.en-US.md
 
 记录过程及辅助设备净输入的交流电。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：外购电量减去单独计量的场址出口电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -203,13 +217,15 @@ sync_with: pcr.en-US.md
 
 记录外购或跨围墙供应的工业氧气；只有制氧由单独上游数据集表示时，才从本前景过程排除场内制氧用电。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume / m3
 - 数量规则：已声明基准条件下的氧气净计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -218,13 +234,15 @@ sync_with: pcr.en-US.md
 
 扣除实测场内回用水后，记录工艺补充水净投入。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址入口的工艺用水净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -233,13 +251,15 @@ sync_with: pcr.en-US.md
 
 仅当硫酸外购或转入湿法冶金路线时记录，不得与回收硫酸输出净额合并。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硫酸 `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - 流属性/单位：Mass / kg
 - 数量规则：硫酸溶液净实测质量，并声明浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -248,13 +268,15 @@ sync_with: pcr.en-US.md
 
 仅对氨浸出或沉淀路线记录氨水。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：氨水 `058124f8-5e84-4070-b6c0-4bacac3a0024`
 - 流属性/单位：Mass / kg
 - 数量规则：氨水溶液净实测质量，并声明浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -263,13 +285,15 @@ sync_with: pcr.en-US.md
 
 仅当硫化氢作为沉淀试剂制取镍钴硫化物中间产品时记录。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硫化氢（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：硫化氢净实测质量，不包括载气质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -278,13 +302,15 @@ sync_with: pcr.en-US.md
 
 仅当氢氧化钠用于前景边界内的 pH 调节、沉淀、洗涤或水处理时记录。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：氢氧化钠溶液或固体净实测质量，并声明浓度和物态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -305,12 +331,14 @@ sync_with: pcr.en-US.md
 
 本行为类别级参考产品。由于没有一个公开 UUID 覆盖全部纳入的中间产品，必须声明精确产品名称和状态。
 
+产出计量　将已声明报告期的实测发运质量归一化为 1,000 kg。原始记录基准　1,000 kg 已声明出货状态产品。
+
 - 选定流：镍冶金中间产品（UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：将已声明报告期的实测发运质量归一化为 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 已声明出货状态产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_dispatch`
@@ -320,13 +348,15 @@ sync_with: pcr.en-US.md
 
 将场内烟气制酸装置输出场址的硫酸记录为共产品；内部消耗的硫酸不得记录为总输出。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：硫酸 `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址出口的硫酸溶液净实测质量，并声明浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_dispatch`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -337,13 +367,15 @@ sync_with: pcr.en-US.md
 
 扣除场内炉渣贫化与返回后，记录离开场址的镍冶炼厂渣净量，并声明回收或处置去向及镍品位。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：镍冶炼厂渣 `4fcb4fe9-a429-4de3-aaf0-a0ed897fd4ce`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址出口的炉渣净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -352,13 +384,15 @@ sync_with: pcr.en-US.md
 
 扣除实测场内循环后，记录转移出场址的捕集含镍烟气粉尘净量。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：含镍烟气粉尘（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：跨越场址出口的捕集粉尘净实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -369,13 +403,15 @@ sync_with: pcr.en-US.md
 
 记录场内燃烧及含碳还原剂氧化产生的直接化石源二氧化碳；不包括上游发电排放。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：二氧化碳（化石源）`08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接前景排放源的烟气实测或碳平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -384,13 +420,15 @@ sync_with: pcr.en-US.md
 
 记录治理和制酸后的原子二氧化硫排放，接收区室为普通的“排放到空气，未指定”；不得以“硫氧化物”集合流替代。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：二氧化硫，排放到空气，未指定（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：场内治理后的烟囱及无组织二氧化硫实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_air_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -399,13 +437,15 @@ sync_with: pcr.en-US.md
 
 记录场内捕集后排入空气的镍实测总质量；只有在更具体接收区室不可得时才使用未指定空气区室。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：镍 `08a91e70-3ddc-11dd-96c8-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：治理后的烟囱镍排放与已量化无组织镍排放之和
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_air_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -414,13 +454,15 @@ sync_with: pcr.en-US.md
 
 记录经场内处理后直接排水中的镍实测总质量；只有在接收水体类型不可得时才使用未指定水体区室。
 
+原始记录基准　每 1,000 kg 已声明出货状态产品。
+
 - 选定流：镍 `08a91e70-3ddc-11dd-96ce-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：排水体积乘以场内处理后的流量加权镍浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 已声明出货状态产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -440,14 +482,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `nickel_intermediate_production` | 原料、熔剂、硫和焦炭投入 | 地磅、皮带秤、配料单、发票及化验 | 毛重；皮重；水分；干固体；Ni；S；Co；Cu；物态；批次号 | 将校准后的接收及加料记录与库存变化核对 | kg 与质量分数 | 每批及每月核对 | 与产品输出相同报告期 | 全部纳入的场址单元 | 汇总净消耗质量并按发运产品归一化 | 秤校准、库存核对、取样方案、化验证书 |
-| `cp_energy_and_gas` | `nickel_intermediate_production` | 天然气、电力和氧气投入 | 贸易结算表及分表记录 | 表计起止；输入；输出；压力；温度；气体条件；氧纯度；停运 | 将场址入口表计与路线单元分表核对 | m3 与 MJ | 连续或每结算周期 | 至少覆盖一个代表性生产周期及报告期 | 全部纳入的场址单元 | 净输入除以合格产品输出 | 表计校准、账单核对、缺失数据日志 |
-| `cp_water_records` | `nickel_intermediate_production` | 工艺用水净投入 | 取水及回用水表记录 | 补充水；回用水；库存变化；来源；水质 | 采用校准表计建立水平衡 | kg | 每日或连续、每月核对 | 与产品输出相同报告期 | 前景水系统 | 场址入口补充水除以合格输出 | 表计校准及水平衡闭合 |
-| `cp_reagent_records` | `nickel_intermediate_production` | 酸、氨水、硫化氢及氢氧化钠投入 | 储罐液位、流量计、配料单、发票、浓度化验 | 到货质量；期初/期末库存；浓度；纯度；物态；返回量 | 核对采购、库存变化和批次投加 | kg 溶液与质量分数 | 每次到货及每批、每月核对 | 与适用路线输出相同报告期 | 试剂储存及纳入路线单元 | 明确标注净纯物质或溶液质量，并按输出归一化 | 储罐校准、浓度证书、投加核对 |
-| `cp_product_dispatch` | `nickel_intermediate_production` | 参考产品及输出硫酸 | 发运秤、储罐表、产品化验、库存 | 产品质量；酸质量；水分；干固体；Ni；S；Co；Cu；酸浓度；批次 | 核对生产量、库存变化和发运量 | kg 与质量分数 | 每批或每次转移 | 完整报告期 | 全部产品调理及发运点 | 批次加权质量与化验；将参考产品归一化为 1,000 kg | 秤校准、化验 QA/QC、库存核对 |
-| `cp_waste_records` | `nickel_intermediate_production` | 炉渣及捕集粉尘输出 | 称量单、容器、库存、转移联单、化验 | 质量；Ni；Co；Cu；水分；来源；内部返回；去向；废物状态 | 核对产生、场内返回、储存及转移数量 | kg 与质量分数 | 每次转移、每月核对 | 与产品输出相同报告期 | 全部纳入的捕集及处理单元 | 扣除场内返回后报告场址出口净废物 | 联单、秤校准、代表性化验、库存核对 |
-| `cp_air_emissions` | `nickel_intermediate_production` | 直接排放的二氧化碳、二氧化硫及镍 | 连续监测、烟囱测试、燃料/碳记录、无组织排放调查 | 气量；浓度；运行时数；燃料碳；焦炭碳；捕集硫；检出限 | 积分有效测量；只有二氧化碳缺测时采用有文件依据的碳平衡 | kg | 可行时连续并按要求测试 | 覆盖报告期内代表性运行状态 | 全部纳入的烟囱及量化无组织排放源 | 汇总治理后直接排放并按输出归一化 | 监测仪校准、有效数据覆盖率、烟囱测试报告、碳平衡闭合 |
-| `cp_water_emissions` | `nickel_intermediate_production` | 排入水体的镍 | 排水表及流量比例取样 | 排水体积；Ni 浓度；检出限；旁路；接收水体 | 积分排水量乘以流量加权浓度 | kg | 连续流量并按许可要求取样 | 与产品输出相同报告期 | 全部直接前景排放口 | 汇总处理后直接排放并按输出归一化 | 实验室资质、空白样、平行样、表计校准、许可记录 |
+| `cp_material_receipts` | `nickel_intermediate_production` | 原料、熔剂、硫和焦炭投入 | 地磅、皮带秤、配料单、发票及化验 | 毛重；皮重；水分；干固体；Ni；S；Co；Cu；物态；批次号 | 将校准后的接收及加料记录与库存变化核对。汇总净消耗质量并按发运产品归一化 | kg 与质量分数 | 每批及每月核对 | 与产品输出相同报告期 | 全部纳入的场址单元 | 每 1000 kg 参考流 | 秤校准、库存核对、取样方案、化验证书 |
+| `cp_energy_and_gas` | `nickel_intermediate_production` | 天然气、电力和氧气投入 | 贸易结算表及分表记录 | 表计起止；输入；输出；压力；温度；气体条件；氧纯度；停运 | 将场址入口表计与路线单元分表核对。净输入除以合格产品输出 | m3 与 MJ | 连续或每结算周期 | 至少覆盖一个代表性生产周期及报告期 | 全部纳入的场址单元 | 每 1000 kg 参考流 | 表计校准、账单核对、缺失数据日志 |
+| `cp_water_records` | `nickel_intermediate_production` | 工艺用水净投入 | 取水及回用水表记录 | 补充水；回用水；库存变化；来源；水质 | 采用校准表计建立水平衡。场址入口补充水除以合格输出 | kg | 每日或连续、每月核对 | 与产品输出相同报告期 | 前景水系统 | 每 1000 kg 参考流 | 表计校准及水平衡闭合 |
+| `cp_reagent_records` | `nickel_intermediate_production` | 酸、氨水、硫化氢及氢氧化钠投入 | 储罐液位、流量计、配料单、发票、浓度化验 | 到货质量；期初/期末库存；浓度；纯度；物态；返回量 | 核对采购、库存变化和批次投加。明确标注净纯物质或溶液质量，并按输出归一化 | kg 溶液与质量分数 | 每次到货及每批、每月核对 | 与适用路线输出相同报告期 | 试剂储存及纳入路线单元 | 每 1000 kg 参考流 | 储罐校准、浓度证书、投加核对 |
+| `cp_product_dispatch` | `nickel_intermediate_production` | 参考产品及输出硫酸 | 发运秤、储罐表、产品化验、库存 | 产品质量；酸质量；水分；干固体；Ni；S；Co；Cu；酸浓度；批次 | 核对生产量、库存变化和发运量。批次加权质量与化验；将参考产品归一化为 1,000 kg | kg 与质量分数 | 每批或每次转移 | 完整报告期 | 全部产品调理及发运点 | 每 1000 kg 参考流 | 秤校准、化验 QA/QC、库存核对 |
+| `cp_waste_records` | `nickel_intermediate_production` | 炉渣及捕集粉尘输出 | 称量单、容器、库存、转移联单、化验 | 质量；Ni；Co；Cu；水分；来源；内部返回；去向；废物状态 | 核对产生、场内返回、储存及转移数量。扣除场内返回后报告场址出口净废物 | kg 与质量分数 | 每次转移、每月核对 | 与产品输出相同报告期 | 全部纳入的捕集及处理单元 | 每 1000 kg 参考流 | 联单、秤校准、代表性化验、库存核对 |
+| `cp_air_emissions` | `nickel_intermediate_production` | 直接排放的二氧化碳、二氧化硫及镍 | 连续监测、烟囱测试、燃料/碳记录、无组织排放调查 | 气量；浓度；运行时数；燃料碳；焦炭碳；捕集硫；检出限 | 积分有效测量；只有二氧化碳缺测时采用有文件依据的碳平衡。汇总治理后直接排放并按输出归一化 | kg | 可行时连续并按要求测试 | 覆盖报告期内代表性运行状态 | 全部纳入的烟囱及量化无组织排放源 | 每 1000 kg 参考流 | 监测仪校准、有效数据覆盖率、烟囱测试报告、碳平衡闭合 |
+| `cp_water_emissions` | `nickel_intermediate_production` | 排入水体的镍 | 排水表及流量比例取样 | 排水体积；Ni 浓度；检出限；旁路；接收水体 | 积分排水量乘以流量加权浓度。汇总处理后直接排放并按输出归一化 | kg | 连续流量并按许可要求取样 | 与产品输出相同报告期 | 全部直接前景排放口 | 每 1000 kg 参考流 | 实验室资质、空白样、平行样、表计校准、许可记录 |
 
 ### 计算规则
 
@@ -460,6 +502,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_co2` | `out_carbon_dioxide_fossil` | 优先采用直接 CO2 实测；否则对消耗的化石燃料及还原剂碳采用有文件依据的碳平衡，并扣除产品或废物中的实测留存碳。 | 燃料和焦炭碳；留存碳；实测 CO2 | kg 直接化石源 CO2 | `eu-jrc-nfm-bref-2017` |
 | `calc_nickel_water` | `out_nickel_water` | 镍排放量 = 各区间排水体积 × 该区间流量加权镍浓度之和；低于检出限的值按已声明实验室规则处理。 | 排水体积；镍浓度；检出限 | kg 排水镍 | `eu-jrc-nfm-bref-2017` |
 | `calc_mass_balance` | Ni、S、Co 和 Cu 平衡 | 核对实测投入、产品、共产品、废物、排放和库存变化；发布前调查物料不平衡。 | 全部相关交换的化验与质量 | 元素平衡及闭合说明 | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

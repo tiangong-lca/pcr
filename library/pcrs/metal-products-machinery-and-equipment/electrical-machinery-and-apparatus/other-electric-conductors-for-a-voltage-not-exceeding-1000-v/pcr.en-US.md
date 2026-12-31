@@ -35,11 +35,11 @@ It does not cover insulated winding wire, coaxial cable or other coaxial conduct
 | How much | 1 kg net mass of saleable conductor at the manufacturing gate |
 | How well | Conforms to the declared product standard and specified rated voltage not exceeding 1000 V; conductor material and cross-section, number of cores, insulation and sheath materials, electrical resistance, and test status are declared |
 | How long or cycle | One completed manufacturing batch or reporting-period production lot; service life is outside this factory-gate reference flow and must not be inferred |
-| reference_flow_link | The process output row `reference_product`, normalized to 1 kg net saleable product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other electric conductors, for a voltage not exceeding 1000 V |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ It does not cover insulated winding wire, coaxial cable or other coaxial conduct
 | Required qualifiers | rated voltage; applicable product standard; conductor material; conductor class and cross-section; number of cores; insulation, sheath, screen, and armour materials; connector state; net linear mass; product length represented; manufacturing site and geography; reporting period; recycled content by material; packaging configuration |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — The process output row `reference_product`, normalized to 1 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Copper wire rod enters the representative route for drawing into conductor wire.
 - Amount rule: measured mass issued to the represented production lot, net of returned unused rod
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -116,7 +118,7 @@ Formulated PVC compound enters when the declared product uses PVC insulation or 
 - Amount rule: measured mass issued to the represented PVC-insulated production lot, net of reusable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -131,7 +133,7 @@ Masterbatch enters when colour or other masterbatch is dosed into an insulation 
 - Amount rule: measured masterbatch mass issued to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -146,7 +148,7 @@ Purchased electricity crosses the site boundary for drawing, annealing, strandin
 - Amount rule: metered electricity attributable to the represented production lot after documented allocation of shared loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_water`
@@ -161,7 +163,7 @@ Diesel enters only when forklifts or other site-controlled internal transport bu
 - Amount rule: measured or invoice-reconciled diesel consumed by applicable internal transport and allocated to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_emissions`
@@ -176,7 +178,7 @@ Process water enters as measured make-up for wire-drawing emulsion, extrusion co
 - Amount rule: metered make-up water crossing the site boundary for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_water`
@@ -191,7 +193,7 @@ Wire-drawing lubricant emulsion enters when drawing is performed on site. The se
 - Amount rule: measured make-up mass issued to the drawing system for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -206,7 +208,7 @@ A wooden pallet enters when it accompanies the saleable product from the factory
 - Amount rule: measured pallet mass divided by the net product mass shipped on that pallet, adjusted for documented reuse
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor in the declared packaging configuration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inputs`
@@ -221,7 +223,7 @@ PE-LD foil enters when film wraps or protects the saleable product.
 - Amount rule: measured film mass used for the declared shipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor in the declared packaging configuration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -236,7 +238,7 @@ Corrugated cardboard enters when used as a packaging board, protector, carton, o
 - Amount rule: measured corrugated cardboard mass used for the declared shipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor in the declared packaging configuration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -251,7 +253,7 @@ Polypropylene strap enters when it secures the declared cable or pallet shipment
 - Amount rule: measured strap mass used for the declared shipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor in the declared packaging configuration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -266,7 +268,7 @@ A paper label enters when attached to the declared saleable product or its packa
 - Amount rule: measured paper-label mass used for the declared shipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor in the declared packaging configuration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inputs`
@@ -288,12 +290,14 @@ No elementary input is required as a baseline foreground row; purchased water is
 
 The tested saleable conductor is the quantitative reference output. No exact Tiangong product-flow UUID was confirmed.
 
+Output measurement — 1 kg net saleable product by reference-flow definition.
+
 - Selected flow: Other electric conductors, for a voltage not exceeding 1000 V
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net saleable product by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `epd-norge-npcr-027-2022`
@@ -309,7 +313,7 @@ Copper scrap leaves the process when drawing, stranding, setup, or reject handli
 - Amount rule: measured segregated copper scrap leaving the process, net of verified same-process internal recycling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -324,7 +328,7 @@ PVC scrap leaves the process when extrusion purge, setup, trimming, or rejects a
 - Amount rule: measured segregated PVC scrap leaving the process, net of verified same-process internal recycling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -339,7 +343,7 @@ Spent drawing emulsion leaves the process only when removed from the drawing sys
 - Amount rule: measured mass removed for off-site treatment, excluding recirculated bath inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -351,12 +355,14 @@ Spent drawing emulsion leaves the process only when removed from the drawing sys
 
 Direct fossil carbon dioxide leaves to air only when diesel is combusted in site-controlled equipment inside the foreground boundary. Upstream fuel-supply emissions are excluded from this row.
 
+Source basis — per 1 kg net saleable finished conductor.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-reported direct fossil CO2 mass attributable to the recorded diesel use and represented lot; do not apply an uncited default factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished conductor
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_emissions`
@@ -373,15 +379,17 @@ Direct fossil carbon dioxide leaves to air only when diesel is combusted in site
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `electric_conductor_manufacturing` | each separately identified conductor, polymer, masterbatch, and drawing-emulsion input | weigh-ticket, warehouse issue, batch recipe, purchase reconciliation | material identity; lot; opening stock; receipts; issues; returns; closing stock; mass | reconcile mass issued to production against inventory movement and batch recipe | kg | each lot; monthly reconciliation | same reporting period as product output | all included production lines at the declared site | sum net issues by atomic material and divide by net saleable output | calibrated-scale record; supplier specification; stock reconciliation; formulation revision |
-| `cp_energy_water` | `electric_conductor_manufacturing` | electricity and process-water make-up | meter and utility record | meter id; opening and closing readings; unit; line share; downtime; make-up-water reading | read dedicated meters or allocate shared meters using documented physical drivers | native meter unit and kg water | continuous or shift; monthly reconciliation | same reporting period as product output | all included lines and support systems | subtract opening from closing, remove documented non-production loads, allocate, and normalize | meter calibration; utility invoice reconciliation; allocation worksheet |
-| `cp_fuel_and_emissions` | `electric_conductor_manufacturing` | diesel input and direct fossil CO2 | fuel issue log, equipment-hour log, verified emissions record | fuel identity; mass or volume; density; equipment; hours; lot; direct CO2 | reconcile fuel issues and retain site emissions calculation or verified report where direct combustion applies | kg fuel and kg CO2 | each issue; monthly reconciliation | same reporting period as product output | site-controlled combustion equipment only | allocate by measured use or equipment hours; normalize to net saleable output | invoice; tank reconciliation; density record; emissions calculation and reviewer sign-off |
-| `cp_packaging_inputs` | `electric_conductor_manufacturing` | each packaging component | packaging bill of materials and packing log | component identity; mass per item; items used; reuse count; product mass shipped | weigh representative components and reconcile counts to shipment records | kg | each packaging design; each revision | packaging configurations used in reporting period | declared outgoing product packaging | component mass times net consumption divided by packaged net product mass | scale record; bill of materials; packing record; reuse evidence |
-| `cp_waste_outputs` | `electric_conductor_manufacturing` | each segregated manufacturing waste | waste scale ticket, container log, disposal manifest | waste identity; gross and tare mass; destination; internal recycle quantity; lot or period | weigh each waste stream separately and reconcile storage changes and treatment manifests | kg | each removal; monthly reconciliation | same reporting period as product output | all included production and maintenance areas | outgoing waste plus closing minus opening storage, less verified same-process internal recycling; normalize | calibrated scale; manifest; recycler receipt; storage reconciliation |
+| `cp_material_inputs` | `electric_conductor_manufacturing` | each separately identified conductor, polymer, masterbatch, and drawing-emulsion input | weigh-ticket, warehouse issue, batch recipe, purchase reconciliation | material identity; lot; opening stock; receipts; issues; returns; closing stock; mass | reconcile mass issued to production against inventory movement and batch recipe. sum net issues by atomic material and divide by net saleable output | kg | each lot; monthly reconciliation | same reporting period as product output | all included production lines at the declared site | per 1 kg reference flow | calibrated-scale record; supplier specification; stock reconciliation; formulation revision |
+| `cp_energy_water` | `electric_conductor_manufacturing` | electricity and process-water make-up | meter and utility record | meter id; opening and closing readings; unit; line share; downtime; make-up-water reading | read dedicated meters or allocate shared meters using documented physical drivers. subtract opening from closing, remove documented non-production loads, allocate, and normalize | native meter unit and kg water | continuous or shift; monthly reconciliation | same reporting period as product output | all included lines and support systems | per 1 kg reference flow | meter calibration; utility invoice reconciliation; allocation worksheet |
+| `cp_fuel_and_emissions` | `electric_conductor_manufacturing` | diesel input and direct fossil CO2 | fuel issue log, equipment-hour log, verified emissions record | fuel identity; mass or volume; density; equipment; hours; lot; direct CO2 | reconcile fuel issues and retain site emissions calculation or verified report where direct combustion applies. allocate by measured use or equipment hours; normalize to net saleable output | kg fuel and kg CO2 | each issue; monthly reconciliation | same reporting period as product output | site-controlled combustion equipment only | per 1 kg reference flow | invoice; tank reconciliation; density record; emissions calculation and reviewer sign-off |
+| `cp_packaging_inputs` | `electric_conductor_manufacturing` | each packaging component | packaging bill of materials and packing log | component identity; mass per item; items used; reuse count; product mass shipped | weigh representative components and reconcile counts to shipment records. component mass times net consumption divided by packaged net product mass | kg | each packaging design; each revision | packaging configurations used in reporting period | declared outgoing product packaging | per 1 kg reference flow | scale record; bill of materials; packing record; reuse evidence |
+| `cp_waste_outputs` | `electric_conductor_manufacturing` | each segregated manufacturing waste | waste scale ticket, container log, disposal manifest | waste identity; gross and tare mass; destination; internal recycle quantity; lot or period | weigh each waste stream separately and reconcile storage changes and treatment manifests. outgoing waste plus closing minus opening storage, less verified same-process internal recycling; normalize | kg | each removal; monthly reconciliation | same reporting period as product output | all included production and maintenance areas | per 1 kg reference flow | calibrated scale; manifest; recycler receipt; storage reconciliation |
 | `cp_reference_output` | `electric_conductor_manufacturing` | net saleable finished conductor | finished-goods and quality-release record | product code; voltage; construction; gross mass; separable packaging mass; length; linear mass; rejected mass; release status | use released finished-goods mass, subtract separable packaging, and reconcile length-to-mass conversion | kg | each lot | same reporting period as inputs | all included saleable output | sum net released product mass; exclude rejects and separable packaging | release certificate; calibrated scale; length and linear-mass check |
 
 ### Calculation Rules

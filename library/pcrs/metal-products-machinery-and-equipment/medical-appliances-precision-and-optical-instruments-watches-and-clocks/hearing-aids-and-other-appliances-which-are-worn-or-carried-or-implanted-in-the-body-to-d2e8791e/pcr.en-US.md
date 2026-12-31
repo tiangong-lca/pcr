@@ -33,11 +33,11 @@ Orthopaedic appliances, splints, fracture appliances, artificial body parts, gen
 | How much | One finished and configured appliance for one declared user application; paired or multi-unit systems must state the number of appliance units |
 | How well | Conforming to the manufacturer-stated intended purpose, performance specification, configuration, and applicable release tests |
 | How long or cycle | The declared expected service life or use-cycle basis; cradle-to-gate datasets must still disclose this qualifier and must not include use-stage burdens |
-| reference_flow_link | Net mass in kg of the one finished appliance required to realize the functional unit; included accessories and packaging are separate product inputs and are not added to net appliance mass |
+| reference_flow_link | `finished_compensatory_appliance` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Product-specific net mass of one finished appliance, measured in kg |
+| Reference amount | M |
 | Reference product flow | Hearing aids and other appliances which are worn or carried, or implanted in the body, to compensate for a defect or disability `702d21c4-fc45-412a-8beb-e685dd9a623a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Orthopaedic appliances, splints, fracture appliances, artificial body parts, gen
 | Required qualifiers | concrete appliance subtype; intended compensatory function; active or passive operation; worn, carried, or implantable state; unit count; net appliance mass; configuration and included accessories; power-source chemistry; sterile state and sterilization method when applicable; manufacturer-gate geography; sale geography; expected service life or use-cycle basis; cradle-to-gate or cradle-to-grave boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass in kg of the one finished appliance required to realize the functional unit; included accessories and packaging are separate product inputs and are not added to net appliance mass
+
+Quantity basis — Product-specific net mass of one finished appliance, measured in kg
 
 ## 4. Measurement and Unit Rules
 
@@ -54,6 +58,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `count_to_mass` | components or cells recorded by item count | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert counts to kg with product-specific measured unit mass and retain count, unit-mass sample, and conversion records; do not apply a generic count-to-mass factor. |
 | `electrical_energy` | assembly, sterilization, and use-stage charging electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Record metered electricity and convert kWh to MJ using 1 kWh = 3.6 MJ; preserve meter boundary, voltage level, grid geography, and loss boundary. |
 | `service_life_normalization` | conditional use and end-of-life stages | Mass and declared appliance count | kg and item | Scale use-stage exchanges to the declared number of appliance units, duty cycle, replacement schedule, and expected service life; report all four parameters. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -103,7 +108,7 @@ Record the populated hearing-aid electronic module when an electronically active
 - Amount rule: measured accepted module mass entering assemblies that yield conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -118,7 +123,7 @@ Record ABS granulate only when the reporting site moulds an ABS housing or other
 - Amount rule: measured issued ABS granulate mass net of returned unopened material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -133,7 +138,7 @@ Record the finished silicone earpiece or dome only for a hearing-aid configurati
 - Amount rule: measured component mass accepted into the declared appliance configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -148,7 +153,7 @@ Record one lithium-ion rechargeable button-cell product exchange only when this 
 - Amount rule: measured installed cell mass, with cell count and measured unit mass retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -163,7 +168,7 @@ Record zinc-air primary button cells supplied with the appliance but not include
 - Amount rule: supplied cell count multiplied by product-specific measured unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared appliance sales unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_bom`
@@ -178,7 +183,7 @@ Record electricity crossing the final-assembly and testing meter boundary. Exclu
 - Amount rule: metered assembly and test electricity allocated to conforming appliance output using the rule in section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_energy`
@@ -196,12 +201,14 @@ Record electricity crossing the final-assembly and testing meter boundary. Exclu
 
 Record the released appliance at the manufacturer gate after all required testing and, when applicable, sterilization. Packaging and separately supplied accessories are excluded from net appliance mass.
 
+Output measurement — measured net mass of conforming finished appliance output.
+
 - Selected flow: Hearing aids and other appliances which are worn or carried, or implanted in the body, to compensate for a defect or disability `702d21c4-fc45-412a-8beb-e685dd9a623a`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of conforming finished appliance output
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow amount
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -218,7 +225,7 @@ Record populated board assemblies rejected or damaged within the foreground prod
 - Amount rule: measured mass transferred out as populated-board waste, net of documented rework returned to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_rejects`
@@ -233,7 +240,7 @@ Record separately collected ABS runners, sprues, and rejected mouldings transfer
 - Amount rule: measured ABS scrap mass transferred out, net of verified in-process regrind reused in the same reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming finished appliance
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_rejects`
@@ -256,7 +263,7 @@ Record the individual paper box containing the declared sales unit. Add inserts,
 - Amount rule: measured paper-box mass multiplied by boxes used per declared appliance sales unit
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared appliance sales unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -284,13 +291,15 @@ Record the individual paper box containing the declared sales unit. Add inserts,
 
 Record ethylene oxide only for an on-site validated ethylene-oxide sterilization route. Other sterilization agents must be added as separate exact chemical rows.
 
+Source basis — per kg net sterile appliance released.
+
 - Selected flow: Ethylene Oxide `a460460e-055f-4b74-9c6f-c1a0b315f31a`
 - Flow property / unit: Mass / kg
 - Amount rule: measured sterilant mass charged to validated cycles allocated to released sterile appliance output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net sterile appliance released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sterilization_records`
 - Sources: `eu-mdr-2017-745`
@@ -299,13 +308,15 @@ Record ethylene oxide only for an on-site validated ethylene-oxide sterilization
 
 Record metered electricity for on-site sterilization, aeration, and abatement equipment; do not include electricity already represented by an off-site sterilization supplier dataset.
 
+Source basis — per kg net sterile appliance released.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity allocated to released sterile appliance output by cycle load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg net sterile appliance released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sterilization_records`
 - Sources: `ec-pef-2021`; `eu-mdr-2017-745`
@@ -326,13 +337,15 @@ Record metered electricity for on-site sterilization, aeration, and abatement eq
 
 Record measured post-abatement ethylene oxide released directly to air from the foreground sterilization process. Do not include upstream emissions embedded in the sterilant or electricity datasets.
 
+Source basis — per kg net sterile appliance released.
+
 - Selected flow: ethylene oxide `fe0acd60-3ddc-11dd-a488-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack and fugitive ethylene oxide mass released after abatement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net sterile appliance released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sterilization_records`
 - Sources: `eu-mdr-2017-745`
@@ -347,12 +360,14 @@ Record measured post-abatement ethylene oxide released directly to air from the 
 
 Record delivered electricity only for a rechargeable appliance during the declared use period. Charger losses are included when inside the meter boundary and the grid geography is declared.
 
+Source basis — per declared appliance use cycle and expected service life.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: measured or product-specific charging energy per cycle multiplied by documented charging cycles over declared service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared appliance use cycle and expected service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario`
@@ -362,12 +377,14 @@ Record delivered electricity only for a rechargeable appliance during the declar
 
 Record replacement zinc-air primary hearing-aid button cells only for a disposable-cell configuration. The exact TianGong UUID remains unresolved.
 
+Source basis — per declared appliance use cycle and expected service life.
+
 - Selected flow: Zinc-air primary hearing-aid button cell
 - Flow property / unit: Mass / kg
 - Amount rule: documented replacement-cell count multiplied by product-specific measured unit mass over declared service life
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared appliance use cycle and expected service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario`
@@ -387,12 +404,14 @@ Record replacement zinc-air primary hearing-aid button cells only for a disposab
 
 Record intact spent zinc-air button cells transferred from the user system to a declared collection or treatment route. The exact TianGong UUID remains unresolved; zinc scrap or slag is not an acceptable proxy.
 
+Source basis — per declared appliance use cycle and expected service life.
+
 - Selected flow: Spent zinc-air primary hearing-aid button cell
 - Flow property / unit: Mass / kg
 - Amount rule: documented spent-cell count multiplied by product-specific measured unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared appliance use cycle and expected service life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_scenario`
@@ -417,7 +436,7 @@ Record the used appliance as a specific waste input to the end-of-life system. T
 - Amount rule: measured collected used-appliance mass excluding separately removed cells
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared appliance reaching end-of-life
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_records`
@@ -448,13 +467,14 @@ Record the used appliance as a specific waste input to the end-of-life system. T
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_assembly_bom` | `device_assembly` | purchased components, installed cells, supplied cells, and finished appliance | approved BOM, goods receipts, scale records, production output | part identity, chemistry, supplier, accepted quantity, unit count, sampled unit mass, finished net mass, lot, configuration | reconcile approved BOM to receipts and calibrated weighing | item and kg | each BOM revision and production lot | representative reporting year | each reporting site and product configuration | sum accepted mass and normalize to conforming net appliance mass; retain count-to-mass calculation | BOM revision, supplier specification, calibration record, lot reconciliation, release record |
-| `cp_assembly_energy` | `device_assembly` | assembly and test electricity | submeter, machine log, production record | meter start/end, kWh, line, machine time, conforming output mass, grid geography, voltage | read calibrated submeters or reconcile machine energy logs to utility meter | kWh and MJ | each shift or batch | representative reporting year | each assembly and test line | subtract non-production periods, allocate by causal driver, convert kWh to MJ, normalize to conforming output | meter calibration, utility invoice reconciliation, production log |
-| `cp_assembly_rejects` | `device_assembly` | populated-board rejects and ABS scrap | reject log, waste scale ticket, rework record | material identity, gross reject mass, rework return mass, transfer mass, hazardous status, destination | reconcile quality rejects to weighed waste transfers and in-process reuse | kg | each transfer and production lot | representative reporting year | each reporting site | transferred waste equals rejects minus verified rework or same-period reuse; normalize to conforming output | calibrated scale, transfer note, rework record, mass-balance check |
-| `cp_packaging_bom` | `packaging` | paper box and other individually added packaging | packaging specification, purchase record, scale record | component identity, material, unit mass, units per sales unit, recycled content, print specification | weigh a documented sample and reconcile use to packed sales units | item and kg | each packaging revision and production lot | representative reporting year | each packing site and sales configuration | unit mass times units used, normalized to declared appliance sales unit | packaging drawing, sample record, scale calibration, packed-unit reconciliation |
-| `cp_sterilization_records` | `sterilization` | sterilant, electricity, and direct ethylene oxide release | cycle batch record, chemical issue record, electricity meter, continuous or batch emission monitoring | cycle id, load mass, released product mass, sterilant charged and recovered, kWh, stack flow, concentration, fugitive estimate, abatement status | reconcile validated cycle records, meters, chemical inventory, and post-abatement monitoring | kg and kWh | every cycle; emissions at permit or validated monitoring frequency | representative reporting year | each sterilization and abatement system | aggregate complete cycles and normalize to released sterile output; keep stack and fugitive releases explicit | sterilization validation, batch release, meter calibration, chemical mass balance, monitoring report |
-| `cp_use_scenario` | `use_and_maintenance` | charging electricity, replacement cells, and spent cells | product test, charger measurement, service-life record, replacement log or declared scenario | appliance count, operating hours, charge energy, charger loss boundary, charge cycles, cell chemistry, replacement count, unit mass, service life, geography | use product-specific tests or documented user/maintenance records; identify scenario data separately | item, kWh, MJ, kg, hour, year | each test or maintenance event | declared expected service life | declared user geography and appliance configuration | scale measured per-cycle exchanges by documented cycles and appliance count; reconcile supplied and spent disposable cells | test report, charger meter calibration, service-life statement, replacement record, scenario justification |
-| `cp_end_of_life_records` | `end_of_life` | used appliance collection | collection receipt, scale record, dismantling record | appliance subtype, configuration, gross mass, removed cell mass, collection geography, destination, treatment route | weigh collected appliances and separately removed cells at custody transfer | kg | each collection or transfer | declared end-of-life scenario period | each collection geography and route | aggregate appliance mass net of separately recorded cells and normalize to appliances reaching end-of-life | calibrated scale, chain-of-custody record, treatment acceptance record |
+| `cp_assembly_bom` | `device_assembly` | purchased components, installed cells, supplied cells, and finished appliance | approved BOM, goods receipts, scale records, production output | part identity, chemistry, supplier, accepted quantity, unit count, sampled unit mass, finished net mass, lot, configuration | reconcile approved BOM to receipts and calibrated weighing. sum accepted mass and normalize to conforming net appliance mass; retain count-to-mass calculation | item and kg | each BOM revision and production lot | representative reporting year | each reporting site and product configuration | per reference flow | BOM revision, supplier specification, calibration record, lot reconciliation, release record |
+| `cp_assembly_energy` | `device_assembly` | assembly and test electricity | submeter, machine log, production record | meter start/end, kWh, line, machine time, conforming output mass, grid geography, voltage | read calibrated submeters or reconcile machine energy logs to utility meter. subtract non-production periods, allocate by causal driver, convert kWh to MJ, normalize to conforming output | kWh and MJ | each shift or batch | representative reporting year | each assembly and test line | per reference flow | meter calibration, utility invoice reconciliation, production log |
+| `cp_assembly_rejects` | `device_assembly` | populated-board rejects and ABS scrap | reject log, waste scale ticket, rework record | material identity, gross reject mass, rework return mass, transfer mass, hazardous status, destination | reconcile quality rejects to weighed waste transfers and in-process reuse. transferred waste equals rejects minus verified rework or same-period reuse; normalize to conforming output | kg | each transfer and production lot | representative reporting year | each reporting site | per reference flow | calibrated scale, transfer note, rework record, mass-balance check |
+| `cp_packaging_bom` | `packaging` | paper box and other individually added packaging | packaging specification, purchase record, scale record | component identity, material, unit mass, units per sales unit, recycled content, print specification | weigh a documented sample and reconcile use to packed sales units. unit mass times units used, normalized to declared appliance sales unit | item and kg | each packaging revision and production lot | representative reporting year | each packing site and sales configuration | per reference flow | packaging drawing, sample record, scale calibration, packed-unit reconciliation |
+| `cp_sterilization_records` | `sterilization` | sterilant, electricity, and direct ethylene oxide release | cycle batch record, chemical issue record, electricity meter, continuous or batch emission monitoring | cycle id, load mass, released product mass, sterilant charged and recovered, kWh, stack flow, concentration, fugitive estimate, abatement status | reconcile validated cycle records, meters, chemical inventory, and post-abatement monitoring. aggregate complete cycles and normalize to released sterile output; keep stack and fugitive releases explicit | kg and kWh | every cycle; emissions at permit or validated monitoring frequency | representative reporting year | each sterilization and abatement system | per reference flow | sterilization validation, batch release, meter calibration, chemical mass balance, monitoring report |
+| `cp_use_scenario` | `use_and_maintenance` | charging electricity, replacement cells, and spent cells | product test, charger measurement, service-life record, replacement log or declared scenario | appliance count, operating hours, charge energy, charger loss boundary, charge cycles, cell chemistry, replacement count, unit mass, service life, geography | use product-specific tests or documented user/maintenance records; identify scenario data separately. scale measured per-cycle exchanges by documented cycles and appliance count; reconcile supplied and spent disposable cells | item, kWh, MJ, kg, hour, year | each test or maintenance event | declared expected service life | declared user geography and appliance configuration | per reference flow | test report, charger meter calibration, service-life statement, replacement record, scenario justification |
+| `cp_end_of_life_records` | `end_of_life` | used appliance collection | collection receipt, scale record, dismantling record | appliance subtype, configuration, gross mass, removed cell mass, collection geography, destination, treatment route | weigh collected appliances and separately removed cells at custody transfer. aggregate appliance mass net of separately recorded cells and normalize to appliances reaching end-of-life | kg | each collection or transfer | declared end-of-life scenario period | each collection geography and route | per reference flow | calibrated scale, chain-of-custody record, treatment acceptance record |
+| `cp_accepted_unit_mass` | `device_assembly` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -465,6 +485,8 @@ Record the used appliance as a specific waste input to the end-of-life system. T
 | `calc_ethylene_oxide_release` | direct ethylene oxide emission to air | released_mass = integrated post-abatement concentration × dry gas volume + documented fugitive release; use consistent temperature and pressure reference conditions | concentration, gas flow or volume, monitoring interval, fugitive estimate | kg ethylene oxide to air per sterile process output | `eu-mdr-2017-745` |
 | `calc_use_electricity` | rechargeable appliance use | lifetime_electricity_MJ = measured_charge_energy_kWh × charge_cycles × appliance_count × 3.6 | measured energy per charge, cycles, count, service life | MJ electricity per declared service-life functional unit | `selhorst-et-al-2025-hearing-aid-lca` |
 | `calc_replacement_cells` | disposable zinc-air cell use | supplied_or_spent_mass_kg = documented_cell_count × product-specific_measured_unit_mass_kg | cell count, unit mass, appliance count, service life | kg cells per declared service-life functional unit | `selhorst-et-al-2025-hearing-aid-lca` |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

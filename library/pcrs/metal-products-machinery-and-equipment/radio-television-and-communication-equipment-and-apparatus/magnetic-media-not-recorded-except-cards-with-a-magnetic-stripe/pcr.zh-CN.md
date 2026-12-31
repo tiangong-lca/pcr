@@ -97,12 +97,14 @@ sync_with: pcr.en-US.md
 
 inclusion_condition: 在本厂涂布 PET 基膜；不含外购已涂布卷材质量。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：聚对苯二甲酸乙二醇酯基膜
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -112,12 +114,14 @@ inclusion_condition: 在本厂涂布 PET 基膜；不含外购已涂布卷材质
 
 inclusion_condition: 仅适用于钡铁氧体颗粒配方；记录颜料牌号和纯度。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：钡铁氧体磁性颜料粉末
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -127,12 +131,14 @@ inclusion_condition: 仅适用于钡铁氧体颗粒配方；记录颜料牌号�
 
 inclusion_condition: 仅在使用该聚合物时纳入；供应溶液中的干树脂与每种溶剂分别计量。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：聚酯型聚氨酯黏结树脂
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -142,12 +148,14 @@ inclusion_condition: 仅在使用该聚合物时纳入；供应溶液中的干�
 
 inclusion_condition: 实际使用炭黑背涂层或导电添加剂时。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：炭黑 `104238ef-9017-45d1-a77e-556271cd3f60`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -156,12 +164,14 @@ inclusion_condition: 实际使用炭黑背涂层或导电添加剂时。
 
 inclusion_condition: 涂布或清洗使用甲乙酮时；包括树脂溶液带入的溶剂，不计内部回收周转量。
 
+计算依据　按 cp_solvents 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：甲乙酮
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_solvents 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_solvents`
@@ -171,12 +181,14 @@ inclusion_condition: 涂布或清洗使用甲乙酮时；包括树脂溶液带�
 
 inclusion_condition: 涂布或清洗使用甲苯时；包括供应混合物带入的溶剂，不计内部回收周转量。
 
+计算依据　按 cp_solvents 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：甲苯
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_solvents 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_solvents`
@@ -186,12 +198,14 @@ inclusion_condition: 涂布或清洗使用甲苯时；包括供应混合物带�
 
 inclusion_condition: 以外购未记录的已涂布卷材进行整饰时；声明卷材状态，仅从前景中扣除上游涂布作业。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：未记录的磁性介质，带磁条的卡除外 `40bcd8b1-541d-4314-9e57-fc1250fd692e`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -201,12 +215,14 @@ inclusion_condition: 以外购未记录的已涂布卷材进行整饰时；声�
 
 inclusion_condition: 在本厂组装带盒时；记录壳体物料组成及供应商边界。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：空塑料磁带盒壳体
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -216,12 +232,14 @@ inclusion_condition: 在本厂组装带盒时；记录壳体物料组成及供�
 
 inclusion_condition: 瓦楞纸箱跨越出厂边界时；包装质量不计入参考产品质量。
 
+计算依据　按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_materials 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_materials`
@@ -234,12 +252,14 @@ inclusion_condition: 瓦楞纸箱跨越出厂边界时；包装质量不计入�
 
 inclusion_condition: 始终纳入；每个数据集仅声明一种格式和交付状态。
 
+产出计量　合格输出 M / M = 1；保留实测 M 和格式特定废品率。
+
 - 选定流：未记录的磁性介质，带磁条的卡除外 `40bcd8b1-541d-4314-9e57-fc1250fd692e`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：合格输出 M / M = 1；保留实测 M 和格式特定废品率。
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_output`
@@ -251,12 +271,14 @@ inclusion_condition: 始终纳入；每个数据集仅声明一种格式和交�
 
 inclusion_condition: PET 涂布边角料或报废磁带送出厂处理时；不含内部返工。
 
+计算依据　按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：废磁性涂层 PET 磁带边角料
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -266,12 +288,14 @@ inclusion_condition: PET 涂布边角料或报废磁带送出厂处理时；不�
 
 inclusion_condition: 废弃颜料／黏结剂涂料污泥；计量湿质量、干固体和溶剂含量。
 
+计算依据　按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：废磁性涂料污泥
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -287,12 +311,14 @@ inclusion_condition: 废弃颜料／黏结剂涂料污泥；计量湿质量、�
 
 inclusion_condition: 存在外购电力时纳入；洁净室、干燥、整饰、检测、回收及制冷用电仅计一次。
 
+计算依据　按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：低位热值 `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; 能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
@@ -301,12 +327,14 @@ inclusion_condition: 存在外购电力时纳入；洁净室、干燥、整饰�
 
 inclusion_condition: 干燥、供热或氧化装置实际使用天然气燃料时。
 
+计算依据　按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：体积 `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; 体积 `93a60a57-a3c8-12da-a746-0800200c9a66`
-- 数量规则：按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
@@ -315,12 +343,14 @@ inclusion_condition: 干燥、供热或氧化装置实际使用天然气燃料�
 
 inclusion_condition: 供应清洗、加湿或冷却补水时；计量补水量而非循环量。
 
+计算依据　按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_utilities 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_utilities`
@@ -333,12 +363,14 @@ inclusion_condition: 供应清洗、加湿或冷却补水时；计量补水量�
 
 inclusion_condition: 厂内燃料燃烧或化石源溶剂氧化时；两类碳源各计一次，不含上游发电排放。
 
+计算依据　对实测燃料及已销毁溶剂的化石碳应用 carbon_balance，再除以 M。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：对实测燃料及已销毁溶剂的化石碳应用 carbon_balance，再除以 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_carbon`
@@ -353,12 +385,14 @@ inclusion_condition: 厂内燃料燃烧或化石源溶剂氧化时；两类碳�
 
 inclusion_condition: 该混合废溶剂送外部回收或处理时；记录组成，与污泥分开。
 
+计算依据　按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：废非卤代甲乙酮—甲苯涂布溶剂混合液
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -368,12 +402,14 @@ inclusion_condition: 该混合废溶剂送外部回收或处理时；记录组�
 
 inclusion_condition: 水相冷凝液或回收水送废水处理时；记录水质量及各溶解溶剂。
 
+计算依据　按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+
 - 选定流：磁带溶剂回收废水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按 cp_waste 采集汇总期归属数量，采用 normalize 除以合格输出 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_waste`
@@ -385,12 +421,14 @@ inclusion_condition: 水相冷凝液或回收水送废水处理时；记录水�
 
 inclusion_condition: 捕集／治理后排放甲乙酮时，包括无组织排放及清洗排放。
 
+计算依据　采用 cp_solvents 的分物质测量或 solvent_balance；capture_control 仅作不叠加的替代方法，再除以 M。
+
 - 选定流：甲基乙基酮 `fe0acd60-3ddc-11dd-afc7-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：采用 cp_solvents 的分物质测量或 solvent_balance；capture_control 仅作不叠加的替代方法，再除以 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_solvents`
@@ -400,12 +438,14 @@ inclusion_condition: 捕集／治理后排放甲乙酮时，包括无组织排�
 
 inclusion_condition: 捕集／治理后排放甲苯时，包括无组织排放及清洗排放。
 
+计算依据　采用 cp_solvents 的分物质测量或 solvent_balance；capture_control 仅作不叠加的替代方法，再除以 M。
+
 - 选定流：甲苯
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：采用 cp_solvents 的分物质测量或 solvent_balance；capture_control 仅作不叠加的替代方法，再除以 M。
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 声明格式的净合格介质
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_solvents`
@@ -421,16 +461,18 @@ inclusion_condition: 捕集／治理后排放甲苯时，包括无组织排放�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_output | manufacture | 合格参考介质 | 批次验收记录 | format; batch_id; gross_mass; tare_mass; housing_mass; accepted_count; rejected_mass; tape_area; native_capacity; test_method; blank_state | 校准称量及格式特定放行测试 | kg; m2; count | 每批 | 声明报告年度的全部批次或披露的代表性生产期 | 制造及出厂场址 | 按格式汇总合格净质量 M；保留废品质量及测试失败记录 | 秤校准记录、产品规范、放行证明 |
-| cp_materials | manufacture | 每种物料及部件 | 库存及批次台账 | row_id; supplier; grade; opening_stock; receipts; closing_stock; returns; dry_fraction; composition; area; component_mass | 称量、仓库核对及供应商组成记录 | kg; m2 | 每次收货、每批；期末盘点 | 与 cp_output 同期 | 声明场址及具名部件供应商 | 消耗量 = 期初 + 收货 - 期末 - 退货；拆分每种组分；除以 M | 发票、安全数据表、物料清单、供应商范围及衡算闭合 |
-| cp_solvents | solvent_control | 分别核算甲乙酮和甲苯 | 分物质溶剂台账及排放记录 | species; fresh_input; opening_stock; closing_stock; recovered_internal; exported_solvent; waste_species_mass; residual_in_product; destroyed_mass; exhaust_flow; concentration; capture_fraction; destruction_fraction; uptime | 组成分析、质量计量、配套烟道浓度／流量测量、泄漏调查 | kg; kg/m3; m3 | 每批台账；覆盖代表性运行及异常工况的排放测试 | 同一生产期；对齐采购、库存及废物外运 | 厂内全部溶剂作业区和治理出口 | 分物质衡算或实测排放量 / M；内部回收不计为外部损失 | 分析校准、捕集测试、治理运行率、库存核对 |
-| cp_utilities | utilities | 分别计量电力、天然气和补水 | 分表记录 | meter_id; opening_reading; closing_reading; unit; gas_temperature; gas_pressure; water_density; operation_hours; allocation_fraction; supplier_boundary | 读取校准分表；与发票核对 | MJ; kWh; m3; kg | 每班或连续读取；每月核对 | 与 cp_output 同期，含启停及停机负荷 | 全部可归属生产及辅助设备 | 按记录换算后的可归属净读数差 / M | 计量校准、账单、分配证据 |
-| cp_waste | manufacture | 每项排出废物流 | 废物转移记录及分析 | row_id; wet_mass; dry_solids; solvent_species_fraction; destination; treatment; opening_stock; closing_stock; internal_rework | 分别称量各流并分析代表性组成 | kg | 每次外运；采样覆盖配方变化 | 同一时期；校正暂存废物变化 | 场址出口及接收处理方 | 核对产生量与转移量；各流 / M；水和溶剂组分均包含于其湿质量 | 转移凭证、实验室结果、处理身份 |
-| cp_carbon | utilities | 直接化石源二氧化碳 | 燃料及溶剂碳记录 | fuel_carbon; oxidized_solvent_carbon; fossil_fraction; unoxidized_carbon; stack_co2; carbon_in_co; reporting_period | 燃料组成及溶剂销毁分析，并核对烟道测量 | kg C; kg CO2 | 匹配生产期及燃料变化 | 与 cp_output 同期 | 厂内燃烧和溶剂氧化 | 以氧化的化石碳及分子质量比计算 CO2，再除以 M | 组成证明及闭合碳衡算 |
+| cp_materials | manufacture | 每种物料及部件 | 库存及批次台账 | row_id; supplier; grade; opening_stock; receipts; closing_stock; returns; dry_fraction; composition; area; component_mass | 称量、仓库核对及供应商组成记录。消耗量 = 期初 + 收货 - 期末 - 退货；拆分每种组分；除以 M | kg; m2 | 每次收货、每批；期末盘点 | 与 cp_output 同期 | 声明场址及具名部件供应商 | 每 1 kg 参考流 | 发票、安全数据表、物料清单、供应商范围及衡算闭合 |
+| cp_solvents | solvent_control | 分别核算甲乙酮和甲苯 | 分物质溶剂台账及排放记录 | species; fresh_input; opening_stock; closing_stock; recovered_internal; exported_solvent; waste_species_mass; residual_in_product; destroyed_mass; exhaust_flow; concentration; capture_fraction; destruction_fraction; uptime | 组成分析、质量计量、配套烟道浓度／流量测量、泄漏调查。分物质衡算或实测排放量 / M；内部回收不计为外部损失 | kg; kg/m3; m3 | 每批台账；覆盖代表性运行及异常工况的排放测试 | 同一生产期；对齐采购、库存及废物外运 | 厂内全部溶剂作业区和治理出口 | 每 1 kg 参考流 | 分析校准、捕集测试、治理运行率、库存核对 |
+| cp_utilities | utilities | 分别计量电力、天然气和补水 | 分表记录 | meter_id; opening_reading; closing_reading; unit; gas_temperature; gas_pressure; water_density; operation_hours; allocation_fraction; supplier_boundary | 读取校准分表；与发票核对。按记录换算后的可归属净读数差 / M | MJ; kWh; m3; kg | 每班或连续读取；每月核对 | 与 cp_output 同期，含启停及停机负荷 | 全部可归属生产及辅助设备 | 每 1 kg 参考流 | 计量校准、账单、分配证据 |
+| cp_waste | manufacture | 每项排出废物流 | 废物转移记录及分析 | row_id; wet_mass; dry_solids; solvent_species_fraction; destination; treatment; opening_stock; closing_stock; internal_rework | 分别称量各流并分析代表性组成。核对产生量与转移量；各流 / M；水和溶剂组分均包含于其湿质量 | kg | 每次外运；采样覆盖配方变化 | 同一时期；校正暂存废物变化 | 场址出口及接收处理方 | 每 1 kg 参考流 | 转移凭证、实验室结果、处理身份 |
+| cp_carbon | utilities | 直接化石源二氧化碳 | 燃料及溶剂碳记录 | fuel_carbon; oxidized_solvent_carbon; fossil_fraction; unoxidized_carbon; stack_co2; carbon_in_co; reporting_period | 燃料组成及溶剂销毁分析，并核对烟道测量。以氧化的化石碳及分子质量比计算 CO2，再除以 M | kg C; kg CO2 | 匹配生产期及燃料变化 | 与 cp_output 同期 | 厂内燃烧和溶剂氧化 | 每 1 kg 参考流 | 组成证明及闭合碳衡算 |
 | cp_allocation | utilities | 共用负荷归属 | 生产排程及计量归属 | equipment_id; product_format; run_hours; measured_power; coated_area; drying_load; allocation_driver; allocated_fraction | 关联生产记录与共用计量总量 | h; m2; MJ; fraction | 每个生产期；汇总期核对 | 与 cp_output 同期 | 共用设备和治理系统 | 共用负荷分配比例之和为一；保留并调查未归属负荷 | 因果分配依据及敏感性结果 |
 
 ### 计算规则

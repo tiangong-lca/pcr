@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net cocoa paste at the declared plant gate"
   how_well: "Meets the declared product specification and market requirements; remains a paste rather than cocoa cake or powder; defatting and alkalisation status are stated"
   how_long_or_cycle: "One production lot or reporting-period aggregate delivered at the plant gate; no service duration"
-  reference_flow_link: "The mass of conforming net cocoa paste output after off-spec material and packaging tare are excluded"
+  reference_flow_link: "reference_cocoa_paste_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link cocoa-bean or nib production, purchased cocoa paste, energy carriers, water supply, alkalising agents, packaging, transport, and waste treatment to geographically and temporally appropriate upstream datasets when the study extends beyond the foreground gate"
   disclosure: "Declare starting material, origin and supplier mix, roasting and alkalisation routes, defatting technology, cocoa-butter co-product handling, recycled internal material, exclusions, cut-offs, geography, technology, and reference period"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Cocoa paste, whether or not defatted"
     uuid: "5b331659-2216-4cc7-9e6d-11bb0b50226f"
@@ -144,14 +144,14 @@ process_inventory:
           name: "Cocoa beans"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Merchantable cocoa beans enter cleaning, roasting, cracking and winnowing as one raw-material exchange; purchased nibs bypass this process."
+          description: "Merchantable cocoa beans enter cleaning, roasting, cracking and winnowing as one raw-material exchange; purchased nibs bypass this process. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured accepted cocoa-bean mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -164,14 +164,14 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to bean preparation and roasting is recorded separately from purchased heat and on-site fuels."
+          description: "Grid electricity supplied to bean preparation and roasting is recorded separately from purchased heat and on-site fuels. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured bean preparation and roasting grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -183,14 +183,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased steam crossing the facility boundary for bean preparation and roasting is metered separately from hot water and direct fuels."
+          description: "Purchased steam crossing the facility boundary for bean preparation and roasting is metered separately from hot water and direct fuels. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured purchased steam supplied to bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -202,14 +202,14 @@ process_inventory:
           name: "Hot water, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased hot water used by bean preparation and roasting is recorded as one heat-supply exchange and is not pooled with steam."
+          description: "Purchased hot water used by bean preparation and roasting is recorded as one heat-supply exchange and is not pooled with steam. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured purchased hot-water energy supplied to bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -221,14 +221,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Natural gas burned on site for bean preparation and roasting is recorded from its own meter or fuel reconciliation."
+          description: "Natural gas burned on site for bean preparation and roasting is recorded from its own meter or fuel reconciliation. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured natural-gas energy used for bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -240,14 +240,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Diesel burned on site for bean preparation and roasting is recorded independently from natural gas and LPG."
+          description: "Diesel burned on site for bean preparation and roasting is recorded independently from natural gas and LPG. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured diesel energy used for bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -259,14 +259,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Liquefied petroleum gas burned on site for bean preparation and roasting is recorded as its own fuel exchange."
+          description: "Liquefied petroleum gas burned on site for bean preparation and roasting is recorded as its own fuel exchange. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured LPG energy used for bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -278,14 +278,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water supplied directly to bean preparation and roasting is measured separately from plant sanitation water."
+          description: "Water supplied directly to bean preparation and roasting is measured separately from plant sanitation water. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured process-water mass supplied to bean preparation and roasting"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -303,14 +303,14 @@ process_inventory:
           name: "Cocoa nibs"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Prepared cocoa nibs transferred to grinding are weighed with moisture, roasting state and lot identity retained."
+          description: "Prepared cocoa nibs transferred to grinding are weighed with moisture, roasting state and lot identity retained. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured prepared cocoa-nib mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -322,14 +322,14 @@ process_inventory:
           name: "Cocoa shells for further processing"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa shells leaving as a documented saleable output are weighed separately from shells consigned as waste."
+          description: "Cocoa shells leaving as a documented saleable output are weighed separately from shells consigned as waste. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured saleable cocoa-shell mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -342,14 +342,14 @@ process_inventory:
           name: "Waste cocoa shells"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa shells consigned to waste treatment are weighed as one specific waste and linked to their receiving treatment."
+          description: "Cocoa shells consigned to waste treatment are weighed as one specific waste and linked to their receiving treatment. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured waste cocoa-shell mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -361,14 +361,14 @@ process_inventory:
           name: "Waste stones from cocoa-bean cleaning"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Stones removed during bean cleaning are weighed separately from cocoa-derived residues."
+          description: "Stones removed during bean cleaning are weighed separately from cocoa-derived residues. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured rejected-stone mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -380,14 +380,14 @@ process_inventory:
           name: "Waste rejected cocoa beans"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Immature, damaged or otherwise rejected cocoa beans not returned to a supplier are weighed as a specific cocoa-bean waste."
+          description: "Immature, damaged or otherwise rejected cocoa beans not returned to a supplier are weighed as a specific cocoa-bean waste. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured rejected cocoa-bean mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -399,14 +399,14 @@ process_inventory:
           name: "Waste collected cocoa dust"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa dust captured from preparation equipment is weighed separately and linked to its actual treatment."
+          description: "Cocoa dust captured from preparation equipment is weighed separately and linked to its actual treatment. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured collected cocoa-dust mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bean_preparation_records
@@ -418,14 +418,14 @@ process_inventory:
           name: "Wastewater from cocoa-bean preparation"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater from wet bean cleaning or preparation washdown is measured before common treatment and remains distinct from direct water emissions."
+          description: "Wastewater from wet bean cleaning or preparation washdown is measured before common treatment and remains distinct from direct water emissions. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured or mass-balance-calculated bean-preparation wastewater"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_bean_preparation_records
@@ -439,13 +439,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Fossil carbon dioxide from the separately recorded on-site fuels used by bean preparation and roasting is measured or calculated as one elementary exchange."
+          description: "Fossil carbon dioxide from the separately recorded on-site fuels used by bean preparation and roasting is measured or calculated as one elementary exchange. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured or calculated fossil carbon dioxide released by bean preparation and roasting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -458,13 +458,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Nitrogen oxides from direct fuel combustion for bean preparation and roasting are measured or calculated separately from every other pollutant."
+          description: "Nitrogen oxides from direct fuel combustion for bean preparation and roasting are measured or calculated separately from every other pollutant. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured or calculated nitrogen oxides released by bean preparation and roasting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -477,13 +477,13 @@ process_inventory:
           name: "Sulfur oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Sulfur oxides from direct fuel combustion for bean preparation and roasting are quantified as one distinct air emission."
+          description: "Sulfur oxides from direct fuel combustion for bean preparation and roasting are quantified as one distinct air emission. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured or calculated sulfur oxides released by bean preparation and roasting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -496,13 +496,13 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Primary PM2.5 from direct fuel combustion for bean preparation and roasting is measured or calculated separately from gaseous emissions."
+          description: "Primary PM2.5 from direct fuel combustion for bean preparation and roasting is measured or calculated separately from gaseous emissions. Source basis — per kg prepared cocoa nib output."
           amount:
             expression: "measured or calculated primary PM2.5 released by bean preparation and roasting"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared cocoa nib output"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -519,14 +519,14 @@ process_inventory:
           name: "Cocoa nibs"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Prepared nibs transferred from the foreground preparation process enter grinding as one traceable intermediate exchange."
+          description: "Prepared nibs transferred from the foreground preparation process enter grinding as one traceable intermediate exchange. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured internally prepared cocoa-nib mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -538,14 +538,14 @@ process_inventory:
           name: "Cocoa nibs, purchased"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Purchased nibs crossing the facility boundary enter grinding separately from internally prepared nibs and retain their upstream dataset reference."
+          description: "Purchased nibs crossing the facility boundary enter grinding separately from internally prepared nibs and retain their upstream dataset reference. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured purchased cocoa-nib mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -558,14 +558,14 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to nib grinding and paste manufacture is recorded separately from purchased heat and on-site fuels."
+          description: "Grid electricity supplied to nib grinding and paste manufacture is recorded separately from purchased heat and on-site fuels. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured nib grinding and paste manufacture grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -577,14 +577,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased steam crossing the facility boundary for nib grinding and paste manufacture is metered separately from hot water and direct fuels."
+          description: "Purchased steam crossing the facility boundary for nib grinding and paste manufacture is metered separately from hot water and direct fuels. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured purchased steam supplied to nib grinding and paste manufacture"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -596,14 +596,14 @@ process_inventory:
           name: "Hot water, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased hot water used by nib grinding and paste manufacture is recorded as one heat-supply exchange and is not pooled with steam."
+          description: "Purchased hot water used by nib grinding and paste manufacture is recorded as one heat-supply exchange and is not pooled with steam. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured purchased hot-water energy supplied to nib grinding and paste manufacture"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -615,14 +615,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water supplied directly to nib grinding and paste manufacture is measured separately from plant sanitation water."
+          description: "Water supplied directly to nib grinding and paste manufacture is measured separately from plant sanitation water. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured process-water mass supplied to nib grinding and paste manufacture"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -634,14 +634,14 @@ process_inventory:
           name: "Potassium carbonate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Potassium carbonate used for alkalisation is weighed as one chemical input with grade and recipe identity retained."
+          description: "Potassium carbonate used for alkalisation is weighed as one chemical input with grade and recipe identity retained. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured potassium-carbonate mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -654,14 +654,14 @@ process_inventory:
           name: "Sodium carbonate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Sodium carbonate used for alkalisation is recorded separately from every other alkalising chemical."
+          description: "Sodium carbonate used for alkalisation is recorded separately from every other alkalising chemical. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured sodium-carbonate mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -674,14 +674,14 @@ process_inventory:
           name: "Potassium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Potassium hydroxide used for alkalisation is recorded from the product-specific dosing record."
+          description: "Potassium hydroxide used for alkalisation is recorded from the product-specific dosing record. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured potassium-hydroxide mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -694,14 +694,14 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Sodium hydroxide used as an alkalising agent is recorded independently from sodium-hydroxide cleaning formulation."
+          description: "Sodium hydroxide used as an alkalising agent is recorded independently from sodium-hydroxide cleaning formulation. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured alkalising sodium-hydroxide mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -720,14 +720,14 @@ process_inventory:
           name: "Cocoa paste intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Paste leaving grinding before optional defatting or final conditioning is weighed with cocoa-butter content, moisture and alkalisation status."
+          description: "Paste leaving grinding before optional defatting or final conditioning is weighed with cocoa-butter content, moisture and alkalisation status. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured cocoa-paste intermediate mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -741,14 +741,14 @@ process_inventory:
           name: "Waste cocoa grinding filter residue"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Filter residue removed from the grinding line is weighed separately from spills and off-spec paste."
+          description: "Filter residue removed from the grinding line is weighed separately from spills and off-spec paste. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured cocoa grinding filter-residue mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -760,14 +760,14 @@ process_inventory:
           name: "Waste spilled cocoa material"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa material collected from a grinding-line spill and not returned as controlled rework is recorded as one waste exchange."
+          description: "Cocoa material collected from a grinding-line spill and not returned as controlled rework is recorded as one waste exchange. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured spilled cocoa-material mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -779,14 +779,14 @@ process_inventory:
           name: "Waste off-spec cocoa paste from grinding"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Off-spec paste leaving grinding for treatment rather than internal rework is weighed independently from other residues."
+          description: "Off-spec paste leaving grinding for treatment rather than internal rework is weighed independently from other residues. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured off-spec grinding-paste mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_grinding_records
@@ -798,14 +798,14 @@ process_inventory:
           name: "Wastewater from cocoa nib grinding"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater attributable to grinding or alkalisation is measured before common treatment as one stage-specific waste flow."
+          description: "Wastewater attributable to grinding or alkalisation is measured before common treatment as one stage-specific waste flow. Source basis — per kg cocoa-paste intermediate output."
           amount:
             expression: "measured or mass-balance-calculated grinding wastewater"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa-paste intermediate output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_grinding_records
@@ -824,14 +824,14 @@ process_inventory:
           name: "Cocoa paste intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa paste entering pressing or another declared defatting technology is weighed with moisture and inlet cocoa-butter content."
+          description: "Cocoa paste entering pressing or another declared defatting technology is weighed with moisture and inlet cocoa-butter content. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured cocoa-paste feed mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -844,14 +844,14 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to paste defatting is recorded separately from purchased heat and on-site fuels."
+          description: "Grid electricity supplied to paste defatting is recorded separately from purchased heat and on-site fuels. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured paste defatting grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -863,14 +863,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased steam crossing the facility boundary for paste defatting is metered separately from hot water and direct fuels."
+          description: "Purchased steam crossing the facility boundary for paste defatting is metered separately from hot water and direct fuels. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured purchased steam supplied to paste defatting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -882,14 +882,14 @@ process_inventory:
           name: "Hot water, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased hot water used by paste defatting is recorded as one heat-supply exchange and is not pooled with steam."
+          description: "Purchased hot water used by paste defatting is recorded as one heat-supply exchange and is not pooled with steam. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured purchased hot-water energy supplied to paste defatting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -907,14 +907,14 @@ process_inventory:
           name: "Defatted cocoa paste"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The retained fraction is recorded here only when it remains a paste and meets the declared product specification."
+          description: "The retained fraction is recorded here only when it remains a paste and meets the declared product specification. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured defatted cocoa-paste mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -927,14 +927,14 @@ process_inventory:
           name: "Cocoa butter"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Saleable cocoa butter recovered during defatting is weighed separately from paste and cocoa cake for allocation."
+          description: "Saleable cocoa butter recovered during defatting is weighed separately from paste and cocoa cake for allocation. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured recovered cocoa-butter mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -947,14 +947,14 @@ process_inventory:
           name: "Cocoa cake"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Solid cocoa cake produced by pressing is weighed as a specific co-product and cannot be included in reference cocoa-paste mass."
+          description: "Solid cocoa cake produced by pressing is weighed as a specific co-product and cannot be included in reference cocoa-paste mass. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured cocoa-cake mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -968,14 +968,14 @@ process_inventory:
           name: "Waste cocoa defatting filter residue"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Non-saleable filter residue from defatting is weighed as one specific waste and linked to its treatment."
+          description: "Non-saleable filter residue from defatting is weighed as one specific waste and linked to its treatment. Source basis — per kg cocoa paste entering defatting."
           amount:
             expression: "measured defatting filter-residue mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg cocoa paste entering defatting"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_defatting_records
@@ -993,13 +993,13 @@ process_inventory:
           name: "Cocoa paste intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Cocoa paste transferred from grinding or defatting enters final conditioning as an internal intermediate with rework separately identified."
+          description: "Cocoa paste transferred from grinding or defatting enters final conditioning as an internal intermediate with rework separately identified. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured internal cocoa-paste mass entering finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1012,13 +1012,13 @@ process_inventory:
           name: "Cocoa paste, purchased"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Purchased cocoa paste crossing the facility boundary is recorded separately from internally produced paste and retains its upstream dataset reference."
+          description: "Purchased cocoa paste crossing the facility boundary is recorded separately from internally produced paste and retains its upstream dataset reference. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured purchased cocoa-paste mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1032,13 +1032,13 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to paste finishing and packing is recorded separately from purchased heat and on-site fuels."
+          description: "Grid electricity supplied to paste finishing and packing is recorded separately from purchased heat and on-site fuels. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured paste finishing and packing grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1051,13 +1051,13 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased steam crossing the facility boundary for paste finishing and packing is metered separately from hot water and direct fuels."
+          description: "Purchased steam crossing the facility boundary for paste finishing and packing is metered separately from hot water and direct fuels. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured purchased steam supplied to paste finishing and packing"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1070,13 +1070,13 @@ process_inventory:
           name: "Hot water, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased hot water used by paste finishing and packing is recorded as one heat-supply exchange and is not pooled with steam."
+          description: "Purchased hot water used by paste finishing and packing is recorded as one heat-supply exchange and is not pooled with steam. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured purchased hot-water energy supplied to paste finishing and packing"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1089,13 +1089,13 @@ process_inventory:
           name: "Polyethylene packaging liner"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A polyethylene liner contacting or enclosing cocoa paste is weighed separately from every rigid package and transport component."
+          description: "A polyethylene liner contacting or enclosing cocoa paste is weighed separately from every rigid package and transport component. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured polyethylene-liner mass used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1108,13 +1108,13 @@ process_inventory:
           name: "Steel packaging drum"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A steel drum used for cocoa-paste dispatch is recorded as one packaging component by measured empty mass and count."
+          description: "A steel drum used for cocoa-paste dispatch is recorded as one packaging component by measured empty mass and count. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured steel-drum mass used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1127,13 +1127,13 @@ process_inventory:
           name: "Corrugated paperboard carton"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A corrugated carton used for blocks or liners is weighed separately from the liner and pallet."
+          description: "A corrugated carton used for blocks or liners is weighed separately from the liner and pallet. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured corrugated-carton mass used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1146,13 +1146,13 @@ process_inventory:
           name: "Wooden transport pallet"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A wooden pallet assigned to dispatched product is recorded from pallet mass and the documented reuse allocation."
+          description: "A wooden pallet assigned to dispatched product is recorded from pallet mass and the documented reuse allocation. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured wood-pallet mass assigned to product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1165,13 +1165,13 @@ process_inventory:
           name: "Polypropylene packaging strap"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Polypropylene strapping used to secure the package is weighed independently from polyethylene film."
+          description: "Polypropylene strapping used to secure the package is weighed independently from polyethylene film. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured polypropylene-strap mass used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1184,13 +1184,13 @@ process_inventory:
           name: "Paper packaging label"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Paper labels applied to the package are recorded as one paper input separately from corrugated board."
+          description: "Paper labels applied to the package are recorded as one paper input separately from corrugated board. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured paper-label mass used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1211,13 +1211,13 @@ process_inventory:
           flow_ref:
             uuid: "5b331659-2216-4cc7-9e6d-11bb0b50226f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conforming net cocoa paste leaves the foreground plant gate at exactly 1,000 kg after packaging tare is excluded; this is the only inventory row carrying the verified reference UUID."
+          description: "Conforming net cocoa paste leaves the foreground plant gate at exactly 1,000 kg after packaging tare is excluded; this is the only inventory row carrying the verified reference UUID. Output measurement — conforming net cocoa-paste mass normalized to exactly 1,000 kg. Source basis — per 1,000 kg net reference product."
           amount:
-            expression: "conforming net cocoa-paste mass normalized to exactly 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1232,13 +1232,13 @@ process_inventory:
           name: "Waste off-spec cocoa paste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Off-spec paste not returned as controlled internal rework is weighed as one product-specific waste and linked to its destination."
+          description: "Off-spec paste not returned as controlled internal rework is weighed as one product-specific waste and linked to its destination. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured off-spec cocoa-paste waste mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1251,13 +1251,13 @@ process_inventory:
           name: "Waste polyethylene packaging film"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Damaged, trimmed or unused polyethylene liner material is weighed separately from all other packaging waste."
+          description: "Damaged, trimmed or unused polyethylene liner material is weighed separately from all other packaging waste. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste polyethylene-film mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1270,13 +1270,13 @@ process_inventory:
           name: "Waste steel packaging drum"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A rejected steel drum leaving as waste is recorded by its measured mass and actual treatment destination."
+          description: "A rejected steel drum leaving as waste is recorded by its measured mass and actual treatment destination. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste steel-drum mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1289,13 +1289,13 @@ process_inventory:
           name: "Waste corrugated paperboard"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Damaged or unused corrugated carton material is weighed as one paperboard waste exchange."
+          description: "Damaged or unused corrugated carton material is weighed as one paperboard waste exchange. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste corrugated-paperboard mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1308,13 +1308,13 @@ process_inventory:
           name: "Waste wooden pallet"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "A non-reusable wooden pallet consigned to treatment is recorded separately from paper, steel and plastic packaging."
+          description: "A non-reusable wooden pallet consigned to treatment is recorded separately from paper, steel and plastic packaging. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste wood-pallet mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1327,13 +1327,13 @@ process_inventory:
           name: "Waste polypropylene packaging strap"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Discarded polypropylene strapping is weighed independently from polyethylene liner waste."
+          description: "Discarded polypropylene strapping is weighed independently from polyethylene liner waste. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste polypropylene-strap mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1346,13 +1346,13 @@ process_inventory:
           name: "Waste paper label stock"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Rejected or unused paper label stock is weighed separately from corrugated paperboard."
+          description: "Rejected or unused paper label stock is weighed separately from corrugated paperboard. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured waste paper-label mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1371,13 +1371,13 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Water supplied to cleaning and sanitation is metered separately from water added to cocoa-processing stages."
+          description: "Water supplied to cleaning and sanitation is metered separately from water added to cocoa-processing stages. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured plant-sanitation water mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1390,13 +1390,13 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to plant cleaning and sanitation is recorded separately from purchased heat and on-site fuels."
+          description: "Grid electricity supplied to plant cleaning and sanitation is recorded separately from purchased heat and on-site fuels. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured plant cleaning and sanitation grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1409,13 +1409,13 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased steam crossing the facility boundary for plant cleaning and sanitation is metered separately from hot water and direct fuels."
+          description: "Purchased steam crossing the facility boundary for plant cleaning and sanitation is metered separately from hot water and direct fuels. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured purchased steam supplied to plant cleaning and sanitation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1428,13 +1428,13 @@ process_inventory:
           name: "Hot water, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Purchased hot water used by plant cleaning and sanitation is recorded as one heat-supply exchange and is not pooled with steam."
+          description: "Purchased hot water used by plant cleaning and sanitation is recorded as one heat-supply exchange and is not pooled with steam. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured purchased hot-water energy supplied to plant cleaning and sanitation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1447,13 +1447,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Natural gas burned on site for plant cleaning and sanitation is recorded from its own meter or fuel reconciliation."
+          description: "Natural gas burned on site for plant cleaning and sanitation is recorded from its own meter or fuel reconciliation. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured natural-gas energy used for plant cleaning and sanitation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1466,13 +1466,13 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Diesel burned on site for plant cleaning and sanitation is recorded independently from natural gas and LPG."
+          description: "Diesel burned on site for plant cleaning and sanitation is recorded independently from natural gas and LPG. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured diesel energy used for plant cleaning and sanitation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1485,13 +1485,13 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ; flow property and unit-group UUIDs unresolved"
-          description: "Liquefied petroleum gas burned on site for plant cleaning and sanitation is recorded as its own fuel exchange."
+          description: "Liquefied petroleum gas burned on site for plant cleaning and sanitation is recorded as its own fuel exchange. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured LPG energy used for plant cleaning and sanitation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1504,13 +1504,13 @@ process_inventory:
           name: "Sodium hydroxide cleaning formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Supplied sodium-hydroxide cleaning formulation is recorded by formulation mass with active concentration retained."
+          description: "Supplied sodium-hydroxide cleaning formulation is recorded by formulation mass with active concentration retained. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured sodium-hydroxide cleaning-formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1523,13 +1523,13 @@ process_inventory:
           name: "Nitric acid cleaning formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Supplied nitric-acid cleaning formulation is weighed separately from alkaline cleaner and disinfectant."
+          description: "Supplied nitric-acid cleaning formulation is weighed separately from alkaline cleaner and disinfectant. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured nitric-acid cleaning-formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1542,13 +1542,13 @@ process_inventory:
           name: "Peracetic acid disinfectant formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Supplied peracetic-acid disinfectant is recorded as one formulation with active concentration retained."
+          description: "Supplied peracetic-acid disinfectant is recorded as one formulation with active concentration retained. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured peracetic-acid disinfectant-formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1561,13 +1561,13 @@ process_inventory:
           name: "Sodium hypochlorite disinfectant formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Supplied sodium-hypochlorite disinfectant is recorded independently from peracetic acid."
+          description: "Supplied sodium-hypochlorite disinfectant is recorded independently from peracetic acid. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured sodium-hypochlorite disinfectant-formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1588,13 +1588,13 @@ process_inventory:
           name: "Wastewater from alkaline plant cleaning"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater collected from the alkaline cleaning step is measured separately before equalisation."
+          description: "Wastewater collected from the alkaline cleaning step is measured separately before equalisation. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured alkaline-cleaning wastewater mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1607,13 +1607,13 @@ process_inventory:
           name: "Wastewater from acid plant cleaning"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater collected from the acid cleaning step is measured separately from alkaline wash water."
+          description: "Wastewater collected from the acid cleaning step is measured separately from alkaline wash water. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured acid-cleaning wastewater mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1626,13 +1626,13 @@ process_inventory:
           name: "Wastewater from peracetic acid disinfection"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater from peracetic-acid disinfection is recorded as one composition-specific wastewater exchange."
+          description: "Wastewater from peracetic-acid disinfection is recorded as one composition-specific wastewater exchange. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured peracetic-disinfection wastewater mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1645,13 +1645,13 @@ process_inventory:
           name: "Wastewater from sodium hypochlorite disinfection"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Wastewater from sodium-hypochlorite disinfection is recorded independently from every other sanitation wastewater."
+          description: "Wastewater from sodium-hypochlorite disinfection is recorded independently from every other sanitation wastewater. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured hypochlorite-disinfection wastewater mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1664,13 +1664,13 @@ process_inventory:
           name: "Waste used cleaning cloth"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Discarded cleaning cloth is weighed as one solid waste and linked to its actual treatment."
+          description: "Discarded cleaning cloth is weighed as one solid waste and linked to its actual treatment. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured used cleaning-cloth waste mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1684,13 +1684,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Fossil carbon dioxide from the separately recorded on-site fuels used by plant cleaning and sanitation is measured or calculated as one elementary exchange."
+          description: "Fossil carbon dioxide from the separately recorded on-site fuels used by plant cleaning and sanitation is measured or calculated as one elementary exchange. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured or calculated fossil carbon dioxide released by plant cleaning and sanitation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1703,13 +1703,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Nitrogen oxides from direct fuel combustion for plant cleaning and sanitation are measured or calculated separately from every other pollutant."
+          description: "Nitrogen oxides from direct fuel combustion for plant cleaning and sanitation are measured or calculated separately from every other pollutant. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured or calculated nitrogen oxides released by plant cleaning and sanitation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1722,13 +1722,13 @@ process_inventory:
           name: "Sulfur oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Sulfur oxides from direct fuel combustion for plant cleaning and sanitation are quantified as one distinct air emission."
+          description: "Sulfur oxides from direct fuel combustion for plant cleaning and sanitation are quantified as one distinct air emission. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured or calculated sulfur oxides released by plant cleaning and sanitation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1741,13 +1741,13 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Primary PM2.5 from direct fuel combustion for plant cleaning and sanitation is measured or calculated separately from gaseous emissions."
+          description: "Primary PM2.5 from direct fuel combustion for plant cleaning and sanitation is measured or calculated separately from gaseous emissions. Source basis — per 1,000 kg net reference product."
           amount:
             expression: "measured or calculated primary PM2.5 released by plant cleaning and sanitation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net reference product"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1764,14 +1764,14 @@ process_inventory:
           name: "Electricity, grid supply"
           flow_type: "product"
           property_unit: "Energy / kWh; flow property and unit-group UUIDs unresolved"
-          description: "Grid electricity supplied to on-site wastewater treatment is metered separately from production electricity."
+          description: "Grid electricity supplied to on-site wastewater treatment is metered separately from production electricity. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured wastewater-treatment grid-electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1783,14 +1783,14 @@ process_inventory:
           name: "Ferric chloride wastewater-treatment formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Ferric-chloride formulation dosed to on-site wastewater treatment is recorded separately with concentration retained."
+          description: "Ferric-chloride formulation dosed to on-site wastewater treatment is recorded separately with concentration retained. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured ferric-chloride treatment-formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1802,14 +1802,14 @@ process_inventory:
           name: "Polyacrylamide flocculant formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Polyacrylamide flocculant used in wastewater treatment is weighed as one supplied formulation."
+          description: "Polyacrylamide flocculant used in wastewater treatment is weighed as one supplied formulation. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured polyacrylamide-flocculant formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1822,14 +1822,14 @@ process_inventory:
           name: "Equalised cocoa-processing wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The physical wastewater mixture entering on-site treatment after equalisation is measured at the treatment inlet as one waste exchange."
+          description: "The physical wastewater mixture entering on-site treatment after equalisation is measured at the treatment inlet as one waste exchange. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured equalised wastewater mass entering treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1847,14 +1847,14 @@ process_inventory:
           name: "Sludge from cocoa-processing wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Dewatered sludge removed from on-site treatment is weighed separately and linked to its receiving treatment."
+          description: "Dewatered sludge removed from on-site treatment is weighed separately and linked to its receiving treatment. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured dewatered wastewater-sludge mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1867,14 +1867,14 @@ process_inventory:
           name: "Chemical oxygen demand to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Chemical oxygen demand in final effluent is calculated from matched concentration and discharge mass or volume."
+          description: "Chemical oxygen demand in final effluent is calculated from matched concentration and discharge mass or volume. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "calculated COD mass discharged to water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1886,14 +1886,14 @@ process_inventory:
           name: "Biochemical oxygen demand, 5 days, to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Five-day biochemical oxygen demand is reported as one water emission using the matched effluent result."
+          description: "Five-day biochemical oxygen demand is reported as one water emission using the matched effluent result. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "calculated BOD5 mass discharged to water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1905,14 +1905,14 @@ process_inventory:
           name: "Nitrogen, total, to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Total nitrogen in final effluent is calculated separately from every other monitored parameter."
+          description: "Total nitrogen in final effluent is calculated separately from every other monitored parameter. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "calculated total-nitrogen mass discharged to water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1924,14 +1924,14 @@ process_inventory:
           name: "Phosphorus, total, to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Total phosphorus in final effluent is calculated as one distinct water emission."
+          description: "Total phosphorus in final effluent is calculated as one distinct water emission. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "calculated total-phosphorus mass discharged to water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1943,14 +1943,14 @@ process_inventory:
           name: "Suspended solids to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Suspended solids in final effluent are calculated separately using the matched concentration and discharge record."
+          description: "Suspended solids in final effluent are calculated separately using the matched concentration and discharge record. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "calculated suspended-solids mass discharged to water"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -1962,14 +1962,14 @@ process_inventory:
           name: "Methane, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Biogenic methane released by on-site treatment is measured or calculated as one air emission when anaerobic conditions occur."
+          description: "Biogenic methane released by on-site treatment is measured or calculated as one air emission when anaerobic conditions occur. Source basis — per kg equalised cocoa-processing wastewater treated."
           amount:
             expression: "measured or calculated biogenic methane released to air"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg equalised cocoa-processing wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment_records
@@ -2000,72 +2000,72 @@ dataset_production:
       flow_role: "beans; each utility carrier; nibs; each shell, reject, dust and wastewater output; each combustion emission"
       record_type: "receiving and batch logs; calibrated scales; carrier meters or invoices; waste and monitoring records"
       raw_fields: "bean and nib mass/moisture; electricity; steam; hot water; natural gas; diesel; LPG; water; each output mass; stock change; emission measurement or factor"
-      collection_method: "reconcile each material, carrier and output independently by batch or reporting period"
+      collection_method: "reconcile each material, carrier and output independently by batch or reporting period. preserve each carrier and output row, reconcile mass, and normalise to prepared nib output"
       unit: "kg; kWh; MJ; % m/m"
       frequency: "each lot and monthly carrier reconciliation"
       temporal_coverage: "representative continuous 12-month period or all batches for a shorter campaign"
       site_scope: "every foreground preparation site"
-      aggregation_rule: "preserve each carrier and output row, reconcile mass, and normalise to prepared nib output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; supplier certificate; moisture result; fuel and heat records; batch genealogy; waste ticket; emission workpaper"
     - protocol_id: cp_grinding_records
       process_id: "nib_grinding_paste_manufacture"
       flow_role: "internal nibs; purchased nibs; each utility; each alkalising chemical; paste; each residue and wastewater"
       record_type: "batch recipe; scales; dosing and transfer logs; utility meters; laboratory and waste records"
       raw_fields: "each nib source mass; paste mass; electricity; steam; hot water; water; each chemical mass; moisture; cocoa-butter content; each waste mass; stock change"
-      collection_method: "reconcile every input, chemical, transfer and output for each grinding batch"
+      collection_method: "reconcile every input, chemical, transfer and output for each grinding batch. keep internal and purchased nibs and each chemical separate, then normalise to paste intermediate"
       unit: "kg; kWh; MJ; % m/m"
       frequency: "each batch and monthly meter reconciliation"
       temporal_coverage: "representative continuous 12-month period or all batches for a shorter campaign"
       site_scope: "every foreground grinding line"
-      aggregation_rule: "keep internal and purchased nibs and each chemical separate, then normalise to paste intermediate"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; formulation approval; chemical specification; sample identity; genealogy; mass-balance sign-off"
     - protocol_id: cp_defatting_records
       process_id: "paste_defatting"
       flow_role: "feed paste; electricity; steam; hot water; defatted paste; cocoa butter; cocoa cake; filter residue"
       record_type: "feed and product scales; press log; carrier meters; laboratory fat analysis; waste record"
       raw_fields: "feed mass/moisture/fat; each utility; each product mass/moisture/fat; residue mass; stock change"
-      collection_method: "reconcile each defatting campaign on a common moisture basis and keep all saleable outputs separate"
+      collection_method: "reconcile each defatting campaign on a common moisture basis and keep all saleable outputs separate. calculate saleable dry-mass outputs and allocation factors, then normalise to paste feed"
       unit: "kg; kWh; MJ; % m/m"
       frequency: "each campaign and monthly carrier reconciliation"
       temporal_coverage: "all defatting campaigns in the reference period"
       site_scope: "every foreground defatting line"
-      aggregation_rule: "calculate saleable dry-mass outputs and allocation factors, then normalise to paste feed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales and meters; laboratory method; sample identity; campaign mass balance; allocation approval"
     - protocol_id: cp_finishing_records
       process_id: "paste_finishing_packing"
       flow_role: "internal paste; purchased paste; each utility; each package component; reference product; off-spec paste; each packaging waste"
       record_type: "transfer and dispatch records; filling scale; utility meters; component issues and tare weights; waste records"
       raw_fields: "each paste source; electricity; steam; hot water; each component count and mass; net product; tare; off-spec paste; each packaging waste; stock change"
-      collection_method: "reconcile each paste source, carrier, packaging component and waste for every finished lot"
+      collection_method: "reconcile each paste source, carrier, packaging component and waste for every finished lot. subtract tare, preserve every packaging material separately, and normalise conforming output to 1,000 kg"
       unit: "kg; kWh; MJ; item"
       frequency: "each lot and monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or all lots for a shorter campaign"
       site_scope: "every foreground finishing and packing site"
-      aggregation_rule: "subtract tare, preserve every packaging material separately, and normalise conforming output to 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and meter calibration; packaging specification; issue/return log; lot release; dispatch and waste tickets"
     - protocol_id: cp_cleaning_sanitation_records
       process_id: "plant_cleaning_sanitation"
       flow_role: "water; each utility and fuel; each cleaning or disinfecting formulation; each sanitation wastewater; cloth waste; each combustion emission"
       record_type: "sanitation schedule; meters; fuel and chemical issues; wastewater and emission records"
       raw_fields: "water; electricity; steam; hot water; natural gas; diesel; LPG; each formulation mass and concentration; each wastewater and solid-waste mass; emission result or factor"
-      collection_method: "record every carrier, formulation, wastewater and emission independently for each sanitation event"
+      collection_method: "record every carrier, formulation, wastewater and emission independently for each sanitation event. assign shared sanitation by a documented causal driver and normalise to reference output"
       unit: "kg; kWh; MJ"
       frequency: "each sanitation event or shift, aggregated monthly"
       temporal_coverage: "representative continuous 12-month period or all campaign events"
       site_scope: "all in-scope plant sanitation systems"
-      aggregation_rule: "assign shared sanitation by a documented causal driver and normalise to reference output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; invoice; SDS and formulation specification; sanitation log; waste receipt; emission workpaper"
     - protocol_id: cp_wastewater_treatment_records
       process_id: "onsite_wastewater_treatment"
       flow_role: "equalised wastewater; electricity; ferric chloride; polyacrylamide; sludge; COD; BOD5; nitrogen; phosphorus; suspended solids; methane"
       record_type: "inlet flow or mass meter; chemical issues; electricity meter; sludge scale; laboratory and gas records"
       raw_fields: "inlet and discharge quantity; each chemical; electricity; sludge mass/moisture; each matched concentration; methane measurement or model fields"
-      collection_method: "match representative samples to measured discharge and calculate each emission separately"
+      collection_method: "match representative samples to measured discharge and calculate each emission separately. calculate each mass load separately and assign treatment inventory by measured wastewater quantity"
       unit: "kg; kWh; mg/L"
       frequency: "flow continuous or daily; sampling by permit or operating plan"
       temporal_coverage: "representative continuous 12-month period or complete campaign"
       site_scope: "complete on-site treatment boundary"
-      aggregation_rule: "calculate each mass load separately and assign treatment inventory by measured wastewater quantity"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "laboratory quality record; sampling plan; meter calibration; chemical record; sludge receipt; calculation workpaper"
   calculation_rules:
     - id: calc_reference_normalisation
@@ -2143,6 +2143,15 @@ dataset_production:
       output: "kg of one packaging component per reference product"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "all lots and material streams"
@@ -2252,19 +2261,19 @@ data_sources:
     used_for: "Reference normalization, process reconciliation, yield, allocation-factor, wastewater, and validation calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3732e7260f69fd999055a8ae0cb886aa752bb6dc9cf56f1af62a26d8d6daea4d"
+  source_sha256: "sha256:41524c913319acb7605be9005110d49f5b04422aefcd1928528812dbc8f6baa9"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5703"
+    - unit_id: "normative_5750"
       family: "system_boundary"
       span:
         start:
-          offset: 5703
-          line: 60
+          offset: 5750
+          line: 62
           column: 1
         end:
-          offset: 8491
-          line: 80
+          offset: 8538
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Merchantable cocoa beans or cocoa nibs received at the foreground plant gate with supplier, origin, moisture, bean-or-nib state, and upstream dataset reference declared |\n| starting_condition_role | First technosphere material input to the foreground cocoa-paste manufacturing system |\n| product_classification_scope | Cocoa paste, whether or not defatted; CPC 3.0 code 23610 is classification context and does not replace the semantic product boundary |\n| recursive_input_rule | Purchased cocoa paste in the same product category is recorded as an input linked to an upstream cocoa-paste dataset; its manufacture is not recreated inside the receiving process |\n| upstream_dataset_requirement | Link cocoa-bean or nib production, purchased cocoa paste, energy carriers, water supply, alkalising agents, packaging, transport, and waste treatment to geographically and temporally appropriate upstream datasets when the study extends beyond the foreground gate |\n| disclosure | Declare starting material, origin and supplier mix, roasting and alkalisation routes, defatting technology, cocoa-butter co-product handling, recycled internal material, exclusions, cut-offs, geography, technology, and reference period |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | all foreground processes | Include all operated preparation, grinding, alkalisation, defatting, conditioning, storage, packing, cleaning, utility use, direct emissions, wastes, and co-products that occur between the declared starting condition and the plant-gate reference product. | `eu-jrc-fdm-bref-2019` |\n| `boundary_upstream_links` | purchased materials, utilities, transport, and treatment services | Keep excluded upstream production outside the foreground inventory but provide explicit linked datasets and disclose any proxy or data gap when a cradle-to-gate or broader result is produced. | `eu-pef-recommendation-2021-2279` |\n| `boundary_cutoff` | foreground exclusions | Avoid cut-off for cocoa material, energy, water, alkalising agents, packaging, saleable co-products, wastes, wastewater, and direct emissions; any other exclusion must be explicit, justified, and demonstrated to satisfy the cumulative material, energy, and environmental-significance screen used by the declared study method. | `eu-pef-recommendation-2021-2279` |\n| `boundary_internal_recycling` | reworked cocoa paste and internally recycled cocoa material | Record internal recycling without duplicating upstream production; disclose stock changes and losses and ensure the same mass is not counted as both fresh input and recycled input. | `mass-balance-identity` |\n\n"
       headings:
@@ -2283,12 +2292,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5703
-              line: 60
+              offset: 5750
+              line: 62
               column: 1
             end:
-              offset: 5724
-              line: 60
+              offset: 5771
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2303,16 +2312,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_80009"
+    - unit_id: "normative_84134"
       family: "allocation"
       span:
         start:
-          offset: 80009
-          line: 1581
+          offset: 84134
+          line: 1767
           column: 1
         end:
-          offset: 81259
-          line: 1589
+          offset: 85384
+          line: 1775
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | all multifunctional foreground processes | Avoid allocation by sub-metering and subdividing preparation, grinding, defatting, finishing, utility, and waste-treatment operations wherever separately attributable data can be collected. | `eu-pef-recommendation-2021-2279` |\n| `allocation_cocoa_butter` | defatted cocoa paste and recovered cocoa butter | After subdivision, allocate remaining shared defatting burdens between saleable defatted paste and saleable cocoa butter by their measured dry-mass outputs; use consistent moisture bases, disclose the factor, and report a sensitivity result when economic allocation would materially change conclusions. | `eu-pef-recommendation-2021-2279`; `mass-balance-identity` |\n| `allocation_waste_and_rework` | rejects, waste, internal rework, and recovered materials | Assign burdens to internal rework without duplicating upstream input; do not credit waste or recovered material unless a documented system-expansion or substitution method and destination dataset are applied consistently with the declared study method. | `eu-pef-recommendation-2021-2279` |\n\n"
       headings:
@@ -2331,12 +2340,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 80009
-              line: 1581
+              offset: 84134
+              line: 1767
               column: 1
             end:
-              offset: 80049
-              line: 1581
+              offset: 84174
+              line: 1767
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2351,16 +2360,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_91591"
+    - unit_id: "normative_96433"
       family: "validation"
       span:
         start:
-          offset: 91591
-          line: 1625
+          offset: 96433
+          line: 1812
           column: 1
         end:
-          offset: 95252
-          line: 1641
+          offset: 100094
+          line: 1828
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | Require exactly 1,000 kg after normalization, Tiangong product-flow UUID `5b331659-2216-4cc7-9e6d-11bb0b50226f`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `mass-balance-identity` |\n| `validate_product_scope` | product identity | Require paste physical state, cocoa-butter content, defatting status, roasting route, alkalisation status, moisture basis, and packaging state; reject cocoa cake, cocoa powder, sweetened preparations, and finished chocolate from this PCR. | `codex-cxs-141-1983-2025` |\n| `validate_codex_claim` | products claimed to conform to CXS 141-1983 as cocoa mass | Verify the declared composition and quality criteria against the current applicable Codex text, including cocoa butter of 47–60% m/m for cocoa mass and the applicable shell-and-germ limit; do not apply that cocoa-mass fat interval to a separately declared defatted paste. | `codex-cxs-141-1983-2025` |\n| `validate_process_route` | conditional processes | Require bean preparation for whole-bean input; keep internal and purchased nibs or paste separate; require each actual alkalising chemical; and require feed, paste, cocoa butter, cocoa cake, each utility and composition record when defatting is declared. | `eu-jrc-fdm-bref-2019` |\n| `validate_mass_balance` | each foreground process and the overall foreground system | Reconcile inputs, outputs, and stock change on consistent moisture bases; investigate and disclose material residuals outside the facility's approved measurement uncertainty. | `mass-balance-identity` |\n| `validate_allocation` | cocoa butter and any other saleable co-product | Confirm subdivision was attempted first, shared burdens use measured dry-mass factors, moisture bases are consistent, factors sum to one, and the allocation method and sensitivity are disclosed. | `eu-pef-recommendation-2021-2279`; `mass-balance-identity` |\n| `validate_cutoff_and_completeness` | foreground inventory | Require every named important flow to be measured, calculated, or marked not applicable; disclose all other exclusions and verify them against the declared cut-off method without using cut-off to omit known significant flows. | `eu-pef-recommendation-2021-2279` |\n| `validate_atomic_flows` | process inventory | Every card must name one concrete exchange; grid electricity, purchased steam, purchased hot water, each fuel, each chemical, each packaging component, each product or co-product, each waste and each elementary emission must remain separate. | `eu-jrc-fdm-bref-2019`; `eu-pef-recommendation-2021-2279` |\n| `validate_direct_emissions` | on-site fuel combustion | For every used direct fuel, calculate or measure fossil carbon dioxide, nitrogen oxides, sulfur oxides and primary PM2.5 separately using disclosed evidence; do not report a combined emissions row. | `eu-jrc-fdm-bref-2019` |\n| `validate_wastewater_rows` | wastewater and on-site treatment | Keep each stage wastewater, treatment sludge and COD, BOD5, total nitrogen, total phosphorus, suspended solids and methane result separate; mark the treatment process not applicable when all wastewater leaves untreated by the foreground site. | `eu-jrc-fdm-bref-2019` |\n| `validate_uuid_resolution` | non-reference inventory flows | Leave every non-reference UUID absent until flow-hybrid-search and state-100 direct readback agree on the exact atomic identity and support; activation or publication requires resolution or an approved explicit exception. |  |\n\n"
       headings:
@@ -2379,12 +2388,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 91591
-              line: 1625
+              offset: 96433
+              line: 1812
               column: 1
             end:
-              offset: 91613
-              line: 1625
+              offset: 96455
+              line: 1812
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2403,285 +2412,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7101
-          line: 75
+          offset: 7148
+          line: 77
           column: 1
         end:
-          offset: 7446
-          line: 75
+          offset: 7493
+          line: 77
           column: 346
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7447
-          line: 76
+          offset: 7494
+          line: 78
           column: 1
         end:
-          offset: 7774
-          line: 76
+          offset: 7821
+          line: 78
           column: 328
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7775
-          line: 77
+          offset: 7822
+          line: 79
           column: 1
         end:
-          offset: 8184
-          line: 77
+          offset: 8231
+          line: 79
           column: 410
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 8185
-          line: 78
+          offset: 8232
+          line: 80
           column: 1
         end:
-          offset: 8489
-          line: 78
+          offset: 8536
+          line: 80
           column: 305
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_80009"
+      unit_id: "normative_84134"
       source_span:
         start:
-          offset: 80122
-          line: 1585
+          offset: 84247
+          line: 1771
           column: 1
         end:
-          offset: 80427
-          line: 1585
+          offset: 84552
+          line: 1771
           column: 306
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_cocoa_butter"
       identity_kind: "explicit"
-      unit_id: "normative_80009"
+      unit_id: "normative_84134"
       source_span:
         start:
-          offset: 80428
-          line: 1586
+          offset: 84553
+          line: 1772
           column: 1
         end:
-          offset: 80873
-          line: 1586
+          offset: 84998
+          line: 1772
           column: 446
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_80009"
+      unit_id: "normative_84134"
       source_span:
         start:
-          offset: 80874
-          line: 1587
+          offset: 84999
+          line: 1773
           column: 1
         end:
-          offset: 81257
-          line: 1587
+          offset: 85382
+          line: 1773
           column: 384
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 91686
-          line: 1629
+          offset: 96528
+          line: 1816
           column: 1
         end:
-          offset: 91998
-          line: 1629
+          offset: 96840
+          line: 1816
           column: 313
     - pointer: "/validation_rules/1"
       rule_id: "validate_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 91999
-          line: 1630
+          offset: 96841
+          line: 1817
           column: 1
         end:
-          offset: 92315
-          line: 1630
+          offset: 97157
+          line: 1817
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_codex_claim"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 92316
-          line: 1631
+          offset: 97158
+          line: 1818
           column: 1
         end:
-          offset: 92704
-          line: 1631
+          offset: 97546
+          line: 1818
           column: 389
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 92705
-          line: 1632
+          offset: 97547
+          line: 1819
           column: 1
         end:
-          offset: 93039
-          line: 1632
+          offset: 97881
+          line: 1819
           column: 335
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 93040
-          line: 1633
+          offset: 97882
+          line: 1820
           column: 1
         end:
-          offset: 93330
-          line: 1633
+          offset: 98172
+          line: 1820
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 93331
-          line: 1634
+          offset: 98173
+          line: 1821
           column: 1
         end:
-          offset: 93663
-          line: 1634
+          offset: 98505
+          line: 1821
           column: 333
     - pointer: "/validation_rules/6"
       rule_id: "validate_cutoff_and_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 93664
-          line: 1635
+          offset: 98506
+          line: 1822
           column: 1
         end:
-          offset: 93989
-          line: 1635
+          offset: 98831
+          line: 1822
           column: 326
     - pointer: "/validation_rules/7"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 93990
-          line: 1636
+          offset: 98832
+          line: 1823
           column: 1
         end:
-          offset: 94341
-          line: 1636
+          offset: 99183
+          line: 1823
           column: 352
     - pointer: "/validation_rules/8"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 94342
-          line: 1637
+          offset: 99184
+          line: 1824
           column: 1
         end:
-          offset: 94624
-          line: 1637
+          offset: 99466
+          line: 1824
           column: 283
     - pointer: "/validation_rules/9"
       rule_id: "validate_wastewater_rows"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 94625
-          line: 1638
+          offset: 99467
+          line: 1825
           column: 1
         end:
-          offset: 94960
-          line: 1638
+          offset: 99802
+          line: 1825
           column: 336
     - pointer: "/validation_rules/10"
       rule_id: "validate_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 94961
-          line: 1639
+          offset: 99803
+          line: 1826
           column: 1
         end:
-          offset: 95250
-          line: 1639
+          offset: 100092
+          line: 1826
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5703
-          line: 60
+          offset: 5750
+          line: 62
           column: 1
         end:
-          offset: 5724
-          line: 60
+          offset: 5771
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5703"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5752
-          line: 64
+          offset: 5799
+          line: 66
           column: 1
         end:
-          offset: 7028
-          line: 71
+          offset: 7075
+          line: 73
           column: 253
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_80009"
+      unit_id: "normative_84134"
       source_span:
         start:
-          offset: 80009
-          line: 1581
+          offset: 84134
+          line: 1767
           column: 1
         end:
-          offset: 80049
-          line: 1581
+          offset: 84174
+          line: 1767
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_91591"
+      unit_id: "normative_96433"
       source_span:
         start:
-          offset: 91591
-          line: 1625
+          offset: 96433
+          line: 1812
           column: 1
         end:
-          offset: 91613
-          line: 1625
+          offset: 96455
+          line: 1812
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2690,5 +2699,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3732e7260f69fd999055a8ae0cb886aa752bb6dc9cf56f1af62a26d8d6daea4d"
-  generated_content_sha256: "sha256:27bc57be50da1f389171f5b0d2bb05ac51e620c9db305301e2ced62129902cce"
+    sha256: "sha256:41524c913319acb7605be9005110d49f5b04422aefcd1928528812dbc8f6baa9"
+  generated_content_sha256: "sha256:cf6affe068e293fdc40897cf3ba4c0e4d1c77fe23b5e8230aa53dc597376480a"

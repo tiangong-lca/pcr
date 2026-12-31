@@ -35,11 +35,11 @@ A conforming dataset must retain species or commercial grade, harvest area, coll
 | How much | 1 kg |
 | How well | declared species or commercial grade, natural animal origin, harvest area, collection method, wet or dry mass basis, cleaning/drying state, packaging state, and gate |
 | How long or cycle | one harvest trip, collection lot, landing lot, handling lot, sales lot, or reporting period normalized to marketable sponge output |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `marketable_natural_sponge` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Natural sponges of aquatic animal origin `972e9d63-d123-4b6e-ad97-5b72d0735453` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,13 +101,15 @@ Capital goods and long-lived vessels, diving equipment, air compressors, gear, t
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific diving service, compressed air, gear, basket, vessel service, seawater, or collection input selected from foreground records
 - Flow property / unit: Fuel, energy, mass, volume, item, time, or service quantity / L, kWh, MJ, kg, m3, item, h, or service unit
 - Amount rule: measured or allocated vessel fuel, air compression, diving service, gear use, collection inputs, and landing support by trip or lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_collection_and_landing_records`
 - Sources: `fao-sponge-production`, `martinangeli-commercial-sponges-2022`
@@ -126,13 +128,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization.
+
 - Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific damaged sponge, rejected sponge, non-target material, tissue residue, wastewater, and disposal flow selected from site records
 - Flow property / unit: Mass, volume, or count / kg, m3, or item
 - Amount rule: measured rejected or damaged sponge, non-target material, residue mass, fate, disposal route, recovery route, and receiving environment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_residue_and_discharge_records`
 - Range: Provisional landing residue screening estimate
@@ -152,13 +156,15 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — accepted landed sponge entering primary preparation.
+
 - Selected flow: Natural sponges of aquatic animal origin `972e9d63-d123-4b6e-ad97-5b72d0735453`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated accepted landed sponge after sorting, rejection, drainage, and lot identification
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: accepted landed sponge entering primary preparation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvest_collection_and_landing_records`
 - Range: Accepted landing mass-balance QA guardrail
@@ -180,12 +186,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Natural sponges of aquatic animal origin `972e9d63-d123-4b6e-ad97-5b72d0735453`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted sponge entering washing, rinsing, trimming, drying, simple preservation, grading, or packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_product_state_and_mass_records`
@@ -203,12 +211,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Packaging, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; route-specific seawater, disinfectant, bleaching agent, preservation input, drying fuel, sack, bale, carton, or pallet selected from site records
 - Flow property / unit: Mass, volume, energy, concentration, or item count / kg, L, m3, kWh, MJ, %, or item
 - Amount rule: measured washing water, cleaning or preservation chemicals, drying energy, electricity, packaging, storage, and dispatch preparation quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_packaging_and_storage_records`
@@ -228,12 +238,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg marketable reference product.
+
 - Selected flow: Sludge `725c8f6e-7975-4155-a250-1f95ef70c508`; route-specific trimming residue, tissue residue, wash water, chemical bath, wastewater, packaging waste, and disposal flow selected from site records
 - Flow property / unit: Mass or volume / kg, L, or m3
 - Amount rule: measured trimming residues, wash water, spent bath, wastewater, packaging waste, disposal route, recovery route, and receiving environment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg marketable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_residue_and_discharge_records`
@@ -254,12 +266,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Output measurement — fixed reference output after declared cleaning, trimming, drying, packaging tare exclusion, and product-state normalization.
+
 - Selected flow: Natural sponges of aquatic animal origin `972e9d63-d123-4b6e-ad97-5b72d0735453`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output after declared cleaning, trimming, drying, packaging tare exclusion, and product-state normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Fixed reference output QA guardrail
@@ -281,12 +295,14 @@ This row records the selected exchange within the declared process and system bo
 
 This row records the selected exchange within the declared process and system boundary.
 
+Source basis — per 1,000 kg delivered reference product or tonne-km.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; route-specific transport service, storage, drying protection, reusable packaging, or pallet support selected from site records
 - Flow property / unit: Fuel, energy, mass, or transport service / L, MJ, kWh, kg, or tonne-km
 - Amount rule: include only when the declared reference flow is delivered beyond landing, drying yard, dispatch, or packhouse gate; record distance, mode, load factor, moisture-protection condition, and return logistics where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg delivered reference product or tonne-km
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_records`
@@ -312,7 +328,7 @@ This row records the selected exchange within the declared process and system bo
 - Amount rule: delivered mass at the declared gate, excluding transport packaging tare unless contractually part of the product basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: delivered reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_records`
@@ -339,11 +355,11 @@ This row records the selected exchange within the declared process and system bo
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit | trip records, landing records, weigh tickets, diver logs, and permit or traceability documents | kg, L, kWh, MJ, item, h, date, area | each trip or landing lot | full reporting period or declared season | diver, vessel, collector, harvest area, landing site, or supplier | reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output | landing tickets, scale records, trip logs, diver logs, permits, invoices, and operator sign-off |
-| `cp_preparation_product_state_and_mass_records` | `primary_preparation_drying_and_packout` | cleaning, drying, trimming, product state, marketable output | wash log, drying log, trimming record, grade sheet, packout record, sales note | accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination | calibrated scales, handling logs, drying records, packout records, and sales reconciliation | kg, %, item, h, date | each preparation or packing lot | full handling and dispatch period | landing site, drying yard, packhouse, dispatch gate | reconcile accepted landed mass minus rejects, trimming, moisture loss, and handling losses to marketable output; normalize all flows to 1 kg reference product | scale calibration, drying logs, packout sheets, sales records, and supervisor review |
-| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination | invoices, meters, drying logs, and dispatch records | kg, L, m3, kWh, MJ, %, item, h | each preparation lot and monthly reconciliation | handling, storage, and dispatch period | preparation site, drying yard, storage room, dispatch gate | allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count | invoices, meter readings, drying logs, dispatch sheets, and operator review |
-| `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | landing records, handling records, waste tickets, and discharge records | kg, L, m3, item, date | each event and monthly reconciliation | full reporting period or season | vessel, landing site, preparation site, discharge route, or waste route | sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route | reject logs, waste transfer notes, discharge records, and supervisor review |
-| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics | carrier documents, vehicle logs, meter records, and dispatch reconciliation | kg, km, tonne-km, L, kWh, h | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant | carrier invoice, route record, storage log, and dispatch sign-off |
+| `cp_harvest_collection_and_landing_records` | `harvest_collection_and_landing` | harvest or collection, accepted landing, fuel, diver, gear, landing inputs | vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit | species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit | trip records, landing records, weigh tickets, diver logs, and permit or traceability documents. reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output | kg, L, kWh, MJ, item, h, date, area | each trip or landing lot | full reporting period or declared season | diver, vessel, collector, harvest area, landing site, or supplier | per 1 kg reference flow | landing tickets, scale records, trip logs, diver logs, permits, invoices, and operator sign-off |
+| `cp_preparation_product_state_and_mass_records` | `primary_preparation_drying_and_packout` | cleaning, drying, trimming, product state, marketable output | wash log, drying log, trimming record, grade sheet, packout record, sales note | accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination | calibrated scales, handling logs, drying records, packout records, and sales reconciliation. reconcile accepted landed mass minus rejects, trimming, moisture loss, and handling losses to marketable output; normalize all flows to 1 kg reference product | kg, %, item, h, date | each preparation or packing lot | full handling and dispatch period | landing site, drying yard, packhouse, dispatch gate | per 1 kg reference flow | scale calibration, drying logs, packout sheets, sales records, and supervisor review |
+| `cp_preparation_packaging_and_storage_records` | `primary_preparation_drying_and_packout` | water, chemicals, electricity, drying fuel, packaging, storage | water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet | water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination | invoices, meters, drying logs, and dispatch records. allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count | kg, L, m3, kWh, MJ, %, item, h | each preparation lot and monthly reconciliation | handling, storage, and dispatch period | preparation site, drying yard, storage room, dispatch gate | per 1 kg reference flow | invoices, meter readings, drying logs, dispatch sheets, and operator review |
+| `cp_reject_residue_and_discharge_records` | `harvest_collection_and_landing`; `primary_preparation_drying_and_packout` | damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste | reject log, residue record, wastewater record, disposal note, waste ticket | date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment | landing records, handling records, waste tickets, and discharge records. sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route | kg, L, m3, item, date | each event and monthly reconciliation | full reporting period or season | vessel, landing site, preparation site, discharge route, or waste route | per 1 kg reference flow | reject logs, waste transfer notes, discharge records, and supervisor review |
+| `cp_delivery_records` | `delivery_to_declared_gate` | delivered product, transport energy, moisture-protection condition | delivery note, transport invoice, fuel record, route plan, storage or moisture log | origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics | carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant | kg, km, tonne-km, L, kWh, h | each delivery route | delivery period in declared scope | delivery route, vehicle, vessel, or carrier | per 1 kg reference flow | carrier invoice, route record, storage log, and dispatch sign-off |
 
 ### Calculation Rules
 
@@ -353,6 +369,8 @@ This row records the selected exchange within the declared process and system bo
 | `accepted_landing_balance` | harvest and landing | accepted landed sponge = gross collected or received mass - rejected sponge - documented onboard or landing losses | gross collection, received mass, rejects, loss | accepted landed sponge | `mass-balance-identity` |
 | `wet_to_dry_or_cleaned_yield` | cleaning, trimming, drying, and packout | marketable product mass = accepted landed mass - rejected mass - trimming - moisture loss according to declared wet, cleaned, or dry basis | accepted mass, rejected mass, trimming, moisture or drying records, packout records | marketable natural sponge mass | `fao-sponge-production` |
 | `delivery_tonne_kilometres` | delivered reference product | tonne-km = delivered product mass in tonnes x one-way or contract-declared route distance; allocate storage or protection inputs by load share | delivered mass, distance, route, load factor, moisture-protection condition | tonne-km and delivered product inventory | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

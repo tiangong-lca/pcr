@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 可销售产品净质量 |
 | How well | 符合已声明的硅锰钢钢种、成分、力学性能、尺寸、公差、表面状态和交货规范 |
 | How long or cycle | 一个报告期的生产汇总，可追溯至炉次、批次或生产期，并归一化至 1,000 kg 可销售产品 |
-| reference_flow_link | 功能单位由下列唯一参考产品流实现；参考数量不含包装或上游半成品钢 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 硅锰钢棒材和杆材 `41d463a0-f0b7-42cd-a183-f69f39a31b01` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 硅锰钢钢种和适用规范；炉次或批次标识；条材或杆材形态；实心截面及公称尺寸；成形路线；任何冷加工、热处理或表面处理；力学性能和公差；表面及交货状态；场址和地理范围；报告期；上游方坯或大方坯及复热数据集；电力电压和供电地理范围；天然气和氧气参考条件；水循环边界；废钢和氧化铁皮去向；产品净质量；包装排除；轧钢厂门口边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由下列唯一参考产品流实现；参考数量不含包装或上游半成品钢
 
 ## 4. 计量与单位规则
 
@@ -94,12 +96,14 @@ sync_with: pcr.en-US.md
 
 记录进入成形生产线且钢种匹配的复热半成品钢。接收质量、返回物料和库存变化应与同一报告期核对。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：轧制用复热方坯或大方坯，硅锰钢 `6a4763f3-b854-41b4-9780-6e06eedeb322`
 - 流属性/单位：Mass / kg
 - 数量规则：进入前景成形生产线的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -109,12 +113,14 @@ sync_with: pcr.en-US.md
 
 记录轧制、传动、冷却、切断、精整、控制和已分配辅助设施消耗的中压交付电能。Tiangong 精确 UUID 尚未解决；应声明电压、电网地理范围、供应商和计量边界。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / MJ
 - 数量规则：外购电力计量值减去单独计量的输出电量，并在不改变已记录供电属性的前提下换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gases`
@@ -124,12 +130,14 @@ sync_with: pcr.en-US.md
 
 仅在天然气跨越边界并用于后加热、热处理、直接燃烧表面处理或其他已声明场内作业时纳入。不得纳入上游发电燃料。
 
+原始记录基准　每 1,000 kg 采用天然气路线的合格产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：在已声明参考条件下计量的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 采用天然气路线的合格产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gases`
@@ -139,12 +147,14 @@ sync_with: pcr.en-US.md
 
 仅针对已声明的富氧燃烧、氧助火焰清理或其他实测路线作业，纳入外购或跨边界的工业氧气。排除已包含在上游数据集中的氧气。
 
+原始记录基准　每 1,000 kg 采用工业氧气路线的合格产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume / m3
 - 数量规则：在已声明纯度和参考条件下计量的氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 采用工业氧气路线的合格产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gases`
@@ -154,12 +164,14 @@ sync_with: pcr.en-US.md
 
 记录进入湿式除鳞、轧辊冷却、产品冷却、淬火、清洗或排放控制的新水。补充水应与内部循环水分开计量。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越前景边界的补充水计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -181,12 +193,14 @@ sync_with: pcr.en-US.md
 
 记录通过所声明规格和检验要求的可销售产品净质量。该质量不含包装。
 
+产出计量　报告期归一化后的固定参考输出。原始记录基准　1,000 kg 合格产品净质量。
+
 - 选定流：硅锰钢棒材和杆材 `41d463a0-f0b7-42cd-a183-f69f39a31b01`
 - 流属性/单位：Mass / kg
-- 数量规则：报告期归一化后的固定参考输出
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 合格产品净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product`
@@ -198,12 +212,14 @@ sync_with: pcr.en-US.md
 
 记录作为工业后废钢离开产品系统的切头切尾、轧废、不合格试样和不合格钢材。内部循环钢应在质量平衡中保持可见，并另行披露处理方式。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：工业后钢废料 `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越前景边界的称量废钢，扣除有记录的库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residues_and_wastewater`
@@ -213,12 +229,14 @@ sync_with: pcr.en-US.md
 
 记录从产品表面清除或从水处理系统回收的氧化铁皮。披露含油量、收集点及回用或处置去向。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：轧制氧化铁皮 `763bdad1-b443-428a-89b6-371a6807fc6c`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越前景边界的回收氧化铁皮称量值；只有在含水修正有记录时才作修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residues_and_wastewater`
@@ -228,12 +246,14 @@ sync_with: pcr.en-US.md
 
 只有经处理废水离开前景边界时才纳入。工艺用水循环保持在内部，并声明处理程度、去向和监测特性；Tiangong 精确 UUID 尚未解决。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：经处理的钢轧制废水
 - 流属性/单位：Mass / kg
 - 数量规则：跨越前景边界的废水排放计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residues_and_wastewater`
@@ -245,12 +265,14 @@ sync_with: pcr.en-US.md
 
 记录本前景过程场内天然气燃烧产生的直接化石源二氧化碳。排除已在外购电力或上游数据集中表示的排放。
 
+原始记录基准　每 1,000 kg 场内使用化石燃料路线的合格产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：直接烟气实测质量，或根据燃料计量和经核实碳数据进行的已披露场址计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 场内使用化石燃料路线的合格产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -260,12 +282,14 @@ sync_with: pcr.en-US.md
 
 记录边界内机械加工、火焰清理、除鳞、轧制或精整在治理后的粒径未特指颗粒物直接排放总量。不得与单独报告的粒径级分重复计算。
 
+原始记录基准　每 1,000 kg 合格硅锰钢条材或杆材。
+
 - 选定流：颗粒物，粒径未特指 `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - 流属性/单位：Mass / kg
 - 数量规则：按排放源计量或由质量流量计算的治理后直接排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格硅锰钢条材或杆材
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -275,12 +299,14 @@ sync_with: pcr.en-US.md
 
 只有边界内天然气燃烧或其他已声明燃烧过程直接排放氮氧化物时才纳入。Tiangong 精确 UUID 尚未解决；应声明监测或因子是否按 NO2 当量报告。
 
+原始记录基准　每 1,000 kg 存在边界内燃烧路线的合格产品。
+
 - 选定流：氮氧化物向空气排放
 - 流属性/单位：Mass / kg
 - 数量规则：按排放源实测，或由监测浓度和烟气流量进行已披露计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 存在边界内燃烧路线的合格产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -297,16 +323,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `bar_rod_conversion` | 复热方坯输入和钢材质量核算 | 地磅、秤、炉次和库存记录 | heat_or_lot_id; grade; input_mass; return_mass; stock_open; stock_close; timestamp; meter_id | 将校准秤记录与炉次/批次和报告期库存变动核对 | kg | 每次接收或每炉次；每月结算 | 完整代表性报告期 | 生产所声明产品的全部生产线 | 汇总钢种特定边界输入，核对库存变动后归一化 | 校准证书；炉次谱系；库存核对；异常记录 |
-| `cp_energy_and_gases` | `bar_rod_conversion` | 电力、天然气和工业氧气 | 公用工程仪表、账单和设备分表 | carrier; meter_id; opening; closing; export; unit; voltage; supplier; geography; temperature; pressure; heating_value; purity; operating_route | 读取边界仪表和分表并与账单核对；区分路线及非生产负荷 | MJ, kWh, m3 | 每班或每日；每月账单结算 | 与产品质量相同期间 | 全部边界内设备和已分配辅助设施 | 按载能体和路线汇总，仅扣除单独计量的输出，然后归一化 | 仪表校准；账单；换算表；停机和分配记录 |
-| `cp_water_balance` | `bar_rod_conversion` | 工艺补充水和内部循环 | 入口仪表和水平衡记录 | inlet_mass_or_volume; source; recirculated_volume; blowdown; leak; meter_id; timestamp | 计量边界补充水并核对闭路或半闭路循环 | kg or m3 | 每日或每班；每月平衡 | 与产品质量相同期间 | 全部边界内水循环 | 仅将跨边界补充水计作输入；内部回用量作为披露指标保留 | 仪表校准；年度水审计；平衡闭合；维护记录 |
+| `cp_material_mass_balance` | `bar_rod_conversion` | 复热方坯输入和钢材质量核算 | 地磅、秤、炉次和库存记录 | heat_or_lot_id; grade; input_mass; return_mass; stock_open; stock_close; timestamp; meter_id | 将校准秤记录与炉次/批次和报告期库存变动核对。汇总钢种特定边界输入，核对库存变动后归一化 | kg | 每次接收或每炉次；每月结算 | 完整代表性报告期 | 生产所声明产品的全部生产线 | 每 1000 kg 参考流 | 校准证书；炉次谱系；库存核对；异常记录 |
+| `cp_energy_and_gases` | `bar_rod_conversion` | 电力、天然气和工业氧气 | 公用工程仪表、账单和设备分表 | carrier; meter_id; opening; closing; export; unit; voltage; supplier; geography; temperature; pressure; heating_value; purity; operating_route | 读取边界仪表和分表并与账单核对；区分路线及非生产负荷。按载能体和路线汇总，仅扣除单独计量的输出，然后归一化 | MJ, kWh, m3 | 每班或每日；每月账单结算 | 与产品质量相同期间 | 全部边界内设备和已分配辅助设施 | 每 1000 kg 参考流 | 仪表校准；账单；换算表；停机和分配记录 |
+| `cp_water_balance` | `bar_rod_conversion` | 工艺补充水和内部循环 | 入口仪表和水平衡记录 | inlet_mass_or_volume; source; recirculated_volume; blowdown; leak; meter_id; timestamp | 计量边界补充水并核对闭路或半闭路循环。仅将跨边界补充水计作输入；内部回用量作为披露指标保留 | kg or m3 | 每日或每班；每月平衡 | 与产品质量相同期间 | 全部边界内水循环 | 每 1000 kg 参考流 | 仪表校准；年度水审计；平衡闭合；维护记录 |
 | `cp_finished_product` | `bar_rod_conversion` | 合格参考产品 | 经检定产品秤、检验和发运记录 | heat_or_lot_id; grade; product_form; dimensions; net_mass; disposition; inspection_status; timestamp | 仅汇总符合规格的产品净质量；排除包装和不合格输出 | kg | 每批或每次发运；每月结算 | 完整代表性报告期 | 全部边界内生产线 | 按所声明产品汇总合格质量，并将清单归一化至 1,000 kg | 校准；检验证书；发运记录；拒收记录 |
-| `cp_residues_and_wastewater` | `bar_rod_conversion` | 废钢、氧化铁皮和废水 | 废物秤、转移联单、处理记录和出口仪表 | stream_id; material_or_water_identity; gross_mass; tare; moisture; oil_content; treatment; destination; outlet_reading; timestamp | 分别称量各固体流并计量各液体排放；核对库存变动 | kg | 每次转移或连续计量；每月结算 | 与产品质量相同期间 | 服务边界内作业的全部残余物储存点和废水出口 | 不得将不同流净额合并；区分内部返回、外部回收和处置 | 经校准秤/仪表；转移联单；实验室结果；处理和库存记录 |
-| `cp_direct_air_emissions` | `bar_rod_conversion` | 化石源 CO2、颗粒物和氮氧化物 | 连续监测、烟道测试、燃料仪表和运行记录 | source_id; pollutant; concentration; gas_flow; duration; measured_mass; fuel_use; factor; factor_basis; control_status; timestamp | 由有效监测数据或有记录的燃料/排放计算获得排放源特定质量；排除上游排放 | kg | 可用时连续监测或代表性监测期；每月汇总 | 覆盖报告期正常工况和有记录的异常工况 | 每个边界内直接排放源 | 按排放源汇总污染物质量，避免颗粒物总量与粒径级分重叠，然后归一化 | 监测 QA/QC；有资质烟道测试；燃料分析；因子来源；治理设施停运记录 |
+| `cp_residues_and_wastewater` | `bar_rod_conversion` | 废钢、氧化铁皮和废水 | 废物秤、转移联单、处理记录和出口仪表 | stream_id; material_or_water_identity; gross_mass; tare; moisture; oil_content; treatment; destination; outlet_reading; timestamp | 分别称量各固体流并计量各液体排放；核对库存变动。不得将不同流净额合并；区分内部返回、外部回收和处置 | kg | 每次转移或连续计量；每月结算 | 与产品质量相同期间 | 服务边界内作业的全部残余物储存点和废水出口 | 每 1000 kg 参考流 | 经校准秤/仪表；转移联单；实验室结果；处理和库存记录 |
+| `cp_direct_air_emissions` | `bar_rod_conversion` | 化石源 CO2、颗粒物和氮氧化物 | 连续监测、烟道测试、燃料仪表和运行记录 | source_id; pollutant; concentration; gas_flow; duration; measured_mass; fuel_use; factor; factor_basis; control_status; timestamp | 由有效监测数据或有记录的燃料/排放计算获得排放源特定质量；排除上游排放。按排放源汇总污染物质量，避免颗粒物总量与粒径级分重叠，然后归一化 | kg | 可用时连续监测或代表性监测期；每月汇总 | 覆盖报告期正常工况和有记录的异常工况 | 每个边界内直接排放源 | 每 1000 kg 参考流 | 监测 QA/QC；有资质烟道测试；燃料分析；因子来源；治理设施停运记录 |
 
 ### 计算规则
 

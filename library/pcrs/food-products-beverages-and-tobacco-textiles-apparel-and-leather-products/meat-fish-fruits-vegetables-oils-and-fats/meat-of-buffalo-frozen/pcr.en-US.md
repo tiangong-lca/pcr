@@ -37,11 +37,11 @@ The CPC explanatory-note PDF contains an internal inconsistency: the class title
 | How much | `1,000 kg` net product mass, excluding pallet and transport packaging |
 | How well | Buffalo species declared; deboned; uncooked; primary and outer packaging declared; thermal centre `≤ -18 °C`; no carcass, bone-in meat, edible offal or other co-product included |
 | How long or cycle | One production lot through blast freezing plus the declared number of frozen-storage tonne-days before the factory-gate transfer |
-| reference_flow_link | Tiangong Product flow `be81d099-544d-4fdf-be56-81f76427d52f` |
+| reference_flow_link | `frozen_buffalo_meat_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1,000 kg` |
+| Reference amount | 1000 |
 | Reference product flow | `Meat of buffalo, frozen` / `冷冻水牛肉`; Tiangong UUID `be81d099-544d-4fdf-be56-81f76427d52f` |
 | Reference flow property | Mass; Tiangong UUID `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The CPC explanatory-note PDF contains an internal inconsistency: the class title
 | Required qualifiers | `species_or_commercial_buffalo_designation`; `deboned=true`; `uncooked=true`; `freezing_method`; `thermal_centre_temperature_c`; `frozen_storage_temperature_c`; `frozen_storage_duration_days`; `net_product_mass_kg`; `primary_packaging`; `outer_packaging`; `plant_geography`; `reference_period`; `co_product_allocation_method` |
 
 When constructing a foreground data package, every required qualifier must be declared in metadata, process notes, the reference-flow comment, product description, or an equivalent field. The product-flow UUID identifies the CPC product class; it does not by itself prove the deboned route qualifier.
+
+Product and gate — Tiangong Product flow `be81d099-544d-4fdf-be56-81f76427d52f`
 
 ## 4. Measurement and Unit Rules
 
@@ -101,12 +103,14 @@ Included foreground operations are animal holding, potable-water use, stunning/b
 ###### Accepted live buffalo (`live_buffalo_input`)
 
 Live buffalo crossing the plant gate are the sole animal feedstock for the declared species-specific route.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Accepted live buffalo
 - Flow property / unit: Mass / kg
 - Amount rule: weighbridge or individual live-weight records normalized to `1,000 kg` reference product; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -124,12 +128,14 @@ Live buffalo crossing the plant gate are the sole animal feedstock for the decla
 ###### Lairage potable water (`lairage_water_input`)
 
 Potable water supplied for animal drinking and lairage washing is recorded separately from later process water.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Lairage potable water
 - Flow property / unit: Volume / m3
 - Amount rule: receiving-area meter or documented allocation; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -138,12 +144,14 @@ Potable water supplied for animal drinking and lairage washing is recorded separ
 ###### Lairage electricity (`lairage_electricity_input`)
 
 Grid electricity for lighting, ventilation, pumps and animal-handling equipment is a distinct energy carrier.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Lairage electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: receiving-area submeter or documented load-time allocation; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -160,12 +168,14 @@ Grid electricity for lighting, ventilation, pumps and animal-handling equipment 
 ###### Slaughter-ready buffalo (`slaughter_ready_buffalo_output`)
 
 Animals released from lairage transfer as an internal product flow to slaughter without changing species identity.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Slaughter-ready buffalo
 - Flow property / unit: Mass / kg
 - Amount rule: transferred live weight or reconciled accepted weight and lairage losses; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -176,12 +186,14 @@ Animals released from lairage transfer as an internal product flow to slaughter 
 ###### Lairage manure and bedding (`lairage_manure_output`)
 
 Collected faeces, urine-bound solids and used bedding leave the process as a separately weighed wet solid waste.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Lairage manure and bedding
 - Flow property / unit: Mass / kg
 - Amount rule: container weights net of tare, with dry matter recommended; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -190,12 +202,14 @@ Collected faeces, urine-bound solids and used bedding leave the process as a sep
 ###### Lairage wastewater (`lairage_wastewater_output`)
 
 Wash water and animal-contaminated drainage are recorded before on-site or external treatment.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Lairage wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: area discharge meter or water balance; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_meter`
@@ -212,12 +226,14 @@ Wash water and animal-contaminated drainage are recorded before on-site or exter
 ###### Slaughter-ready buffalo (`slaughter_ready_buffalo_input`)
 
 The internal live-animal flow enters stunning, bleeding, hide removal, evisceration and dressing.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Slaughter-ready buffalo
 - Flow property / unit: Mass / kg
 - Amount rule: identical transfer quantity from `slaughter_ready_buffalo_output`; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -226,12 +242,14 @@ The internal live-animal flow enters stunning, bleeding, hide removal, eviscerat
 ###### Slaughter potable water (`slaughter_water_input`)
 
 Potable water for carcass contact, equipment washing and slaughter-floor operations is separately metered.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Slaughter potable water
 - Flow property / unit: Volume / m3
 - Amount rule: slaughter-floor meter; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -249,12 +267,14 @@ Potable water for carcass contact, equipment washing and slaughter-floor operati
 ###### Slaughter electricity (`slaughter_electricity_input`)
 
 Electricity for conveyors, hoists, saws, ventilation and pumps is isolated from refrigeration electricity.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Slaughter electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: slaughter-line submeter; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -280,12 +300,14 @@ Electricity for conveyors, hoists, saws, ventilation and pumps is isolated from 
 ###### Hot dressed buffalo carcass (`hot_carcass_output`)
 
 The eviscerated dressed carcass is weighed hot and transferred to chilling; it is an intermediate, not the reference product.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Hot dressed buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated hot-carcass scale; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -294,12 +316,14 @@ The eviscerated dressed carcass is weighed hot and transferred to chilling; it i
 ###### Edible buffalo offal (`edible_offal_output`)
 
 Inspected edible organs are a separate co-product and must not be averaged into deboned frozen meat.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Edible buffalo offal
 - Flow property / unit: Mass / kg
 - Amount rule: edible-offal scale and sales ledger; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_record`
@@ -308,12 +332,14 @@ Inspected edible organs are a separate co-product and must not be averaged into 
 ###### Buffalo hide (`hide_output`)
 
 Removed hides sold for further processing are recorded as a distinct co-product at wet dispatch mass.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Buffalo hide
 - Flow property / unit: Mass / kg
 - Amount rule: dispatch scale and sales ledger; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_record`
@@ -322,12 +348,14 @@ Removed hides sold for further processing are recorded as a distinct co-product 
 ###### Collected buffalo blood (`blood_output`)
 
 Blood intentionally collected and sold or transferred for recovery is a separate product output; uncollected blood belongs in wastewater, not here.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Collected buffalo blood
 - Flow property / unit: Mass / kg
 - Amount rule: tank mass or volume-density conversion and disposition record; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_record`
@@ -338,12 +366,14 @@ Blood intentionally collected and sold or transferred for recovery is a separate
 ###### Gut contents (`gut_contents_output`)
 
 Digestive-tract contents removed during evisceration are recorded as wet solid waste, distinct from edible offal.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Gut contents
 - Flow property / unit: Mass / kg
 - Amount rule: dedicated container mass net of tare; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -352,12 +382,14 @@ Digestive-tract contents removed during evisceration are recorded as wet solid w
 ###### Inedible slaughter material (`inedible_slaughter_material_output`)
 
 Condemned tissue and other inedible animal material are separately weighed and assigned their actual treatment route.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Inedible slaughter material
 - Flow property / unit: Mass / kg
 - Amount rule: container mass by destination; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -366,12 +398,14 @@ Condemned tissue and other inedible animal material are separately weighed and a
 ###### Slaughter wastewater (`slaughter_wastewater_output`)
 
 Blood-bearing and wash wastewater leaves the slaughter process before treatment and is not combined with solid residues.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Slaughter wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: slaughter drainage meter or documented water balance; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_meter`
@@ -388,12 +422,14 @@ Blood-bearing and wash wastewater leaves the slaughter process before treatment 
 ###### Hot dressed buffalo carcass (`hot_carcass_input`)
 
 The weighed hot carcass enters controlled chilling without being treated as saleable frozen meat.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Hot dressed buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: identical transfer quantity from `hot_carcass_output`; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -402,12 +438,14 @@ The weighed hot carcass enters controlled chilling without being treated as sale
 ###### Chilling electricity (`chilling_electricity_input`)
 
 Electricity for refrigeration compressors, fans and pumps serving carcass chillers is submetered separately.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Chilling electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: chiller-system submeter; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -425,12 +463,14 @@ Electricity for refrigeration compressors, fans and pumps serving carcass chille
 ###### Chilling ammonia make-up (`chilling_ammonia_input`)
 
 Anhydrous ammonia added to the refrigeration circuit serving carcass chilling is a separately reconciled material input.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Chilling ammonia make-up
 - Flow property / unit: Mass / kg
 - Amount rule: make-up, recovery and charge records allocated to the chilling circuit; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_log`
@@ -447,12 +487,14 @@ Anhydrous ammonia added to the refrigeration circuit serving carcass chilling is
 ###### Chilled buffalo carcass (`chilled_carcass_output`)
 
 Chilled carcass mass is measured before cutting so chilling loss is visible in the mass balance.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Chilled buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated rail or batch scale after chilling; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -465,12 +507,14 @@ Chilled carcass mass is measured before cutting so chilling loss is visible in t
 ###### Ammonia to air from chilling (`chilling_ammonia_air_output`)
 
 Unrecovered ammonia loss from the chilling circuit is reported as a specific elementary emission, never as generic “refrigerant.”
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Ammonia to air from chilling
 - Flow property / unit: Mass / kg
 - Amount rule: reconciled make-up less documented recovery and stock change; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_log`
@@ -485,12 +529,14 @@ Unrecovered ammonia loss from the chilling circuit is reported as a specific ele
 ###### Chilled buffalo carcass (`chilled_carcass_input`)
 
 Only chilled buffalo carcass assigned to the declared deboning line enters this process.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Chilled buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: identical transfer quantity from `chilled_carcass_output`; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -499,12 +545,14 @@ Only chilled buffalo carcass assigned to the declared deboning line enters this 
 ###### Cutting potable water (`cutting_water_input`)
 
 Potable water used in temperature-controlled cutting and equipment rinsing is metered separately from sanitation water.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cutting potable water
 - Flow property / unit: Volume / m3
 - Amount rule: cutting-room meter; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -513,12 +561,14 @@ Potable water used in temperature-controlled cutting and equipment rinsing is me
 ###### Cutting electricity (`cutting_electricity_input`)
 
 Electricity for saws, conveyors, trim tables and room conditioning is distinct from blast-freezer electricity.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cutting electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: cutting-room submeter or documented load-time allocation; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -535,12 +585,14 @@ Electricity for saws, conveyors, trim tables and room conditioning is distinct f
 ###### Unpacked deboned buffalo meat (`deboned_meat_output`)
 
 Meat released from bones and approved for the declared frozen grade transfers to packaging as a measured intermediate.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Unpacked deboned buffalo meat
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated line or batch scale; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -549,12 +601,14 @@ Meat released from bones and approved for the declared frozen grade transfers to
 ###### Food-grade buffalo fat and trimmings (`food_grade_trim_output`)
 
 Saleable fat or meat trimmings diverted to another food product are recorded as a co-product, not blended into the reference flow.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Food-grade buffalo fat and trimmings
 - Flow property / unit: Mass / kg
 - Amount rule: dedicated scale and sales/disposition record; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_record`
@@ -563,12 +617,14 @@ Saleable fat or meat trimmings diverted to another food product are recorded as 
 ###### Food-grade buffalo bones (`food_grade_bones_output`)
 
 Clean bones sold for food or ingredient processing are weighed as a distinct co-product.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Food-grade buffalo bones
 - Flow property / unit: Mass / kg
 - Amount rule: dedicated scale and sales/disposition record; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_record`
@@ -579,12 +635,14 @@ Clean bones sold for food or ingredient processing are weighed as a distinct co-
 ###### Inedible cutting trim (`inedible_cutting_trim_output`)
 
 Condemned or otherwise inedible cutting residues are weighed separately from saleable fat, trimmings and bones.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Inedible cutting trim
 - Flow property / unit: Mass / kg
 - Amount rule: container mass by treatment destination; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -593,12 +651,14 @@ Condemned or otherwise inedible cutting residues are weighed separately from sal
 ###### Cutting wastewater (`cutting_wastewater_output`)
 
 Drainage from cutting and equipment rinsing is recorded before treatment.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cutting wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: cutting-room discharge meter or water balance; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_meter`
@@ -615,12 +675,14 @@ Drainage from cutting and equipment rinsing is recorded before treatment.
 ###### Unpacked deboned buffalo meat (`deboned_meat_input`)
 
 The complete measured deboned-meat intermediate enters packaging without inclusion of bones or offal.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Unpacked deboned buffalo meat
 - Flow property / unit: Mass / kg
 - Amount rule: identical transfer quantity from `deboned_meat_output`; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -629,12 +691,14 @@ The complete measured deboned-meat intermediate enters packaging without inclusi
 ###### Polyethylene primary packaging (`pe_packaging_input`)
 
 Food-contact polyethylene film or bags retained with the product are recorded by polymer and mass.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene primary packaging
 - Flow property / unit: Mass / kg
 - Amount rule: issued packages plus opening inventory minus closing inventory and scrap; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_ledger`
@@ -652,12 +716,14 @@ Food-contact polyethylene film or bags retained with the product are recorded by
 ###### Corrugated outer cartons (`carton_packaging_input`)
 
 Corrugated cartons dispatched with the reference product are recorded separately from polyethylene.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated outer cartons
 - Flow property / unit: Mass / kg
 - Amount rule: carton issue and inventory records net of scrap; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_ledger`
@@ -675,12 +741,14 @@ Corrugated cartons dispatched with the reference product are recorded separately
 ###### Packaging electricity (`packaging_electricity_input`)
 
 Electricity for vacuum sealing, conveyors and carton forming is separately measured or allocated.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Packaging electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: packaging-line submeter or load-time allocation; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -697,12 +765,14 @@ Electricity for vacuum sealing, conveyors and carton forming is separately measu
 ###### Packed chilled deboned buffalo meat (`packed_chilled_meat_output`)
 
 Sealed and cartoned chilled meat transfers as one internal product flow to blast freezing.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Packed chilled deboned buffalo meat
 - Flow property / unit: Mass / kg
 - Amount rule: net meat mass, excluding packaging, reconciled to packed units; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -713,12 +783,14 @@ Sealed and cartoned chilled meat transfers as one internal product flow to blast
 ###### Polyethylene packaging scrap (`pe_packaging_scrap_output`)
 
 Off-cuts and rejected polyethylene generated before product dispatch are weighed as a distinct waste material.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene packaging scrap
 - Flow property / unit: Mass / kg
 - Amount rule: polymer-specific scrap containers net of tare; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -727,12 +799,14 @@ Off-cuts and rejected polyethylene generated before product dispatch are weighed
 ###### Corrugated-cardboard scrap (`carton_scrap_output`)
 
 Rejected and trimmed corrugated board is weighed separately from plastic scrap.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated-cardboard scrap
 - Flow property / unit: Mass / kg
 - Amount rule: cardboard scrap containers net of tare; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_weighing`
@@ -749,12 +823,14 @@ Rejected and trimmed corrugated board is weighed separately from plastic scrap.
 ###### Packed chilled deboned buffalo meat (`packed_chilled_meat_input`)
 
 Packed chilled product enters the blast freezer promptly and remains segregated from bone-in and other-species products.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Packed chilled deboned buffalo meat
 - Flow property / unit: Mass / kg
 - Amount rule: identical net meat quantity from `packed_chilled_meat_output`; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -763,12 +839,14 @@ Packed chilled product enters the blast freezer promptly and remains segregated 
 ###### Freezing and frozen-storage electricity (`freezing_storage_electricity_input`)
 
 Electricity for blast-freezer compressors, fans, pumps and frozen-store refrigeration is recorded as one identified load with blast and storage subloads recommended.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Freezing and frozen-storage electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: refrigeration submeter, with storage component normalized by tonne-day; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -795,12 +873,14 @@ Electricity for blast-freezer compressors, fans, pumps and frozen-store refriger
 ###### Freezing-system ammonia make-up (`freezing_ammonia_input`)
 
 Anhydrous ammonia added to the blast-freezer and frozen-store circuit is reconciled separately from chilling-circuit make-up.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Freezing-system ammonia make-up
 - Flow property / unit: Mass / kg
 - Amount rule: make-up, recovery and charge records for the freezing/storage circuit; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_log`
@@ -817,12 +897,14 @@ Anhydrous ammonia added to the blast-freezer and frozen-store circuit is reconci
 ###### Deboned frozen buffalo meat at factory gate (`frozen_buffalo_meat_output`)
 
 This is the sole quantitative reference: net packed, deboned, uncooked buffalo meat whose thermal centre has reached `≤ -18 °C` and whose frozen storage is declared.
+Output measurement — calibrated dispatch scale and lot-level temperature release record; normalize to the declared reference flow. Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Deboned frozen buffalo meat at factory gate `be81d099-544d-4fdf-be56-81f76427d52f`
 - Flow property / unit: Mass / kg
-- Amount rule: calibrated dispatch scale and lot-level temperature release record; normalize to the declared reference flow
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -835,12 +917,14 @@ This is the sole quantitative reference: net packed, deboned, uncooked buffalo m
 ###### Ammonia to air from freezing and storage (`freezing_ammonia_air_output`)
 
 Unrecovered ammonia loss from the freezing and storage circuit is reported as a specific elementary emission.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Ammonia to air from freezing and storage
 - Flow property / unit: Mass / kg
 - Amount rule: reconciled make-up less documented recovery and stock change; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_log`
@@ -855,12 +939,14 @@ Unrecovered ammonia loss from the freezing and storage circuit is reported as a 
 ###### Sanitation potable water (`sanitation_water_input`)
 
 Potable water for cleaning and disinfection outside production-time process-water records is separately metered.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sanitation potable water
 - Flow property / unit: Volume / m3
 - Amount rule: sanitation header meter allocated by cleaned area or cleaning duration; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -878,12 +964,14 @@ Potable water for cleaning and disinfection outside production-time process-wate
 ###### Sanitation electricity (`sanitation_electricity_input`)
 
 Electricity for pressure washing, foam systems, pumps and cleaning support is not hidden within generic utilities.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sanitation electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: sanitation equipment meter or load-time allocation; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -892,12 +980,14 @@ Electricity for pressure washing, foam systems, pumps and cleaning support is no
 ###### Natural gas for sanitation hot water (`sanitation_natural_gas_input`)
 
 Natural gas burned on site to produce sanitation hot water is a distinct fuel input; purchased steam must instead be an explicitly named steam flow.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Natural gas for sanitation hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: boiler meter and period-specific net calorific value; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_meter`
@@ -915,12 +1005,14 @@ Natural gas burned on site to produce sanitation hot water is a distinct fuel in
 ###### Sodium hydroxide cleaning agent (`sodium_hydroxide_input`)
 
 Sodium hydroxide used in alkaline cleaning is recorded as delivered active substance, not as an aggregate “cleaning chemical.”
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sodium hydroxide cleaning agent
 - Flow property / unit: Mass / kg
 - Amount rule: solution mass multiplied by documented active concentration; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -929,12 +1021,14 @@ Sodium hydroxide used in alkaline cleaning is recorded as delivered active subst
 ###### Peracetic acid sanitizer (`peracetic_acid_input`)
 
 Peracetic acid sanitizer is recorded separately from alkaline cleaner as delivered active substance.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Peracetic acid sanitizer
 - Flow property / unit: Mass / kg
 - Amount rule: solution mass multiplied by documented active concentration; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
@@ -953,12 +1047,14 @@ Peracetic acid sanitizer is recorded separately from alkaline cleaner as deliver
 ###### Sanitation wastewater (`sanitation_wastewater_output`)
 
 Cleaning and disinfection drainage is recorded before treatment and kept distinct from water inputs.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Sanitation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: sanitation discharge meter or documented water balance; normalize to the declared reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_meter`
@@ -969,12 +1065,14 @@ Cleaning and disinfection drainage is recorded before treatment and kept distinc
 ###### Fossil carbon dioxide to air (`sanitation_fossil_co2_air_output`)
 
 Fossil carbon dioxide from on-site natural-gas combustion is reported separately from other air emissions.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Fossil carbon dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or metered fuel multiplied by an identified jurisdictional factor; normalize to the declared reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -983,12 +1081,14 @@ Fossil carbon dioxide from on-site natural-gas combustion is reported separately
 ###### Nitrogen oxides to air (`sanitation_nox_air_output`)
 
 Nitrogen oxides from the sanitation hot-water boiler are quantified as the explicitly declared reporting species, such as `NOx as NO2`.
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or metered fuel multiplied by an identified jurisdictional factor; normalize to the declared reference flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -1007,22 +1107,24 @@ Nitrogen oxides from the sanitation hot-water boiler are quantified as the expli
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass_balance` | all route processes | animal, intermediate, meat, co-product, solid waste | scale record | timestamp, lot, flow id, gross, tare, net | calibrated scale export | `kg` | each lot | representative 12 months preferred | declared plant and line | sum by flow and lot; reconcile transfers | calibration and reconciliation |
+| `cp_mass_balance` | all route processes | animal, intermediate, meat, co-product, solid waste | scale record | timestamp, lot, flow id, gross, tare, net | calibrated scale export. sum by flow and lot; reconcile transfers | `kg` | each lot | representative 12 months preferred | declared plant and line | per 1000 kg reference flow | calibration and reconciliation |
 | `cp_reference_product` | `blast_freezing_storage` | reference output | release record | lot, net mass, thermal-centre trace, store trace, release time | scale plus temperature logger | `kg` | each lot | study period | declared plant | sum released conforming lots | scale calibration and signed release |
-| `cp_water_meter` | applicable process | potable water | meter record | opening, closing, reset, downtime | calibrated meter | `m3` | daily or batch | study period | process area | difference minus documented non-route use | meter calibration and water balance |
-| `cp_wastewater_meter` | applicable process | wastewater | meter or balance | discharge volume, diversion, inventory | calibrated meter; balance only if meter absent | `m3` | daily | study period | drainage area | sum by process; no double count | meter QA or closure evidence |
-| `cp_electricity_meter` | applicable process | electricity | meter record | import, export, runtime, load | submeter; engineering allocation if absent | `kWh` | hourly/daily | study period | process/load | sum imports net of export | meter check and allocation file |
-| `cp_natural_gas_meter` | `hygiene_sanitation` | natural gas | invoice/meter | volume, pressure, temperature, NCV | boiler meter and supplier NCV | `MJ` | daily/monthly | study period | sanitation boiler | convert to net calorific energy | invoice and conversion record |
-| `cp_packaging_ledger` | `packaging` | packaging material | inventory record | opening, receipts, closing, scrap, polymer/grade | stock reconciliation | `kg` | batch/month | study period | packaging line | opening + receipts - closing - scrap | purchase and stock ledger |
-| `cp_coproduct_record` | slaughter/deboning | saleable co-product | scale and sales record | mass, price, currency, date, destination | scale joined to sales ledger | `kg` | each dispatch | same period as reference product | declared plant | mass and revenue by co-product | scale, invoice, price-period evidence |
-| `cp_waste_weighing` | applicable process | solid waste | waste ticket | flow id, gross, tare, destination | container scale or haulier ticket | `kg` | each movement | study period | generating area | sum net wet mass by flow and destination | ticket and tare record |
-| `cp_refrigerant_log` | chilling/freezing | ammonia | maintenance log | charge, additions, recovered mass, date, circuit | refrigerant reconciliation | `kg` | each event and annual closure | study period plus opening/closing state | named circuit | additions + opening - closing - recovered | service record and charge inventory |
-| `cp_chemical_ledger` | `hygiene_sanitation` | NaOH or peracetic acid | issue record | solution mass, concentration, product | stock reconciliation and SDS concentration | `kg active` | batch/month | study period | sanitation system | solution mass × active fraction | SDS and inventory ledger |
-| `cp_combustion_emissions` | `hygiene_sanitation` | CO2 fossil or NOx | stack/factor calculation | fuel, NCV, factor, pollutant basis | measurement preferred; named factor fallback | `kg` | campaign/month | study period | sanitation boiler | measured emission or fuel × factor | test report or factor citation |
+| `cp_water_meter` | applicable process | potable water | meter record | opening, closing, reset, downtime | calibrated meter. difference minus documented non-route use | `m3` | daily or batch | study period | process area | per 1000 kg reference flow | meter calibration and water balance |
+| `cp_wastewater_meter` | applicable process | wastewater | meter or balance | discharge volume, diversion, inventory | calibrated meter; balance only if meter absent. sum by process; no double count | `m3` | daily | study period | drainage area | per 1000 kg reference flow | meter QA or closure evidence |
+| `cp_electricity_meter` | applicable process | electricity | meter record | import, export, runtime, load | submeter; engineering allocation if absent. sum imports net of export | `kWh` | hourly/daily | study period | process/load | per 1000 kg reference flow | meter check and allocation file |
+| `cp_natural_gas_meter` | `hygiene_sanitation` | natural gas | invoice/meter | volume, pressure, temperature, NCV | boiler meter and supplier NCV. convert to net calorific energy | `MJ` | daily/monthly | study period | sanitation boiler | per 1000 kg reference flow | invoice and conversion record |
+| `cp_packaging_ledger` | `packaging` | packaging material | inventory record | opening, receipts, closing, scrap, polymer/grade | stock reconciliation. opening + receipts - closing - scrap | `kg` | batch/month | study period | packaging line | per 1000 kg reference flow | purchase and stock ledger |
+| `cp_coproduct_record` | slaughter/deboning | saleable co-product | scale and sales record | mass, price, currency, date, destination | scale joined to sales ledger. mass and revenue by co-product | `kg` | each dispatch | same period as reference product | declared plant | per 1000 kg reference flow | scale, invoice, price-period evidence |
+| `cp_waste_weighing` | applicable process | solid waste | waste ticket | flow id, gross, tare, destination | container scale or haulier ticket. sum net wet mass by flow and destination | `kg` | each movement | study period | generating area | per 1000 kg reference flow | ticket and tare record |
+| `cp_refrigerant_log` | chilling/freezing | ammonia | maintenance log | charge, additions, recovered mass, date, circuit | refrigerant reconciliation. additions + opening - closing - recovered | `kg` | each event and annual closure | study period plus opening/closing state | named circuit | per 1000 kg reference flow | service record and charge inventory |
+| `cp_chemical_ledger` | `hygiene_sanitation` | NaOH or peracetic acid | issue record | solution mass, concentration, product | stock reconciliation and SDS concentration. solution mass × active fraction | `kg active` | batch/month | study period | sanitation system | per 1000 kg reference flow | SDS and inventory ledger |
+| `cp_combustion_emissions` | `hygiene_sanitation` | CO2 fossil or NOx | stack/factor calculation | fuel, NCV, factor, pollutant basis | measurement preferred; named factor fallback. measured emission or fuel × factor | `kg` | campaign/month | study period | sanitation boiler | per 1000 kg reference flow | test report or factor citation |
 
 ### Calculation Rules
 

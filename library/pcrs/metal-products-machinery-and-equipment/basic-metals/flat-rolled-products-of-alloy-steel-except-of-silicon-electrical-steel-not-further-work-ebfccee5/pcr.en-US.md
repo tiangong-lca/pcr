@@ -37,7 +37,7 @@ The category includes stainless and high-speed alloy-steel grades when they sati
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled alloy-steel product, width 600 mm or more, as-hot-rolled |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -93,12 +93,14 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Record the measured mass, grade, dimensions, and hot-charge state of the specific alloy-steel slab entering the line.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alloy-steel slab for hot rolling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured gross feedstock mass accepted by the rolling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_yield_records`
@@ -108,12 +110,14 @@ Record the measured mass, grade, dimensions, and hot-charge state of the specifi
 
 Record metered alternating-current electricity used by the rolling line and its directly associated abatement.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Alternating-current electricity delivered to the hot-rolling-line meter
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered electricity consumption, converted from kWh when necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -123,12 +127,14 @@ Record metered alternating-current electricity used by the rolling line and its 
 
 Include only natural gas actually consumed in direct-fired heating or a directly associated combustion unit.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: supplier- or meter-recorded natural-gas volume at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -138,12 +144,14 @@ Include only natural gas actually consumed in direct-fired heating or a directly
 
 Include only coke-oven gas that crosses the declared rolling-line energy boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Coal gas `c7d45c5f-9cab-4706-bde4-38a6ce2914da`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered coke-oven-gas volume at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -153,12 +161,14 @@ Include only coke-oven gas that crosses the declared rolling-line energy boundar
 
 Include only blast-furnace gas that crosses the declared rolling-line energy boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: blast furnace gas `50bd1eb9-efc2-4e40-928d-5114f74d4fb5`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered blast-furnace-gas volume at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -168,12 +178,14 @@ Include only blast-furnace gas that crosses the declared rolling-line energy bou
 
 Include only basic-oxygen-furnace gas that crosses the declared rolling-line energy boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Basic-oxygen-furnace gas
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: metered volume multiplied by the campaign-specific net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -183,12 +195,14 @@ Include only basic-oxygen-furnace gas that crosses the declared rolling-line ene
 
 Include only industrial oxygen crossing the boundary for actual oxygen-enriched or oxy-fuel combustion.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered oxygen volume at disclosed purity, pressure, and reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_records`
@@ -198,12 +212,14 @@ Include only industrial oxygen crossing the boundary for actual oxygen-enriched 
 
 Record one identified external water source; instantiate separate concrete flows in the data package when multiple sources cross the boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Process water supplied to the hot-rolling line
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered external water supplied to descaling, cooling, dust suppression, and associated treatment, excluding internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -213,12 +229,14 @@ Record one identified external water source; instantiate separate concrete flows
 
 Include only lubricant oil consumed by the declared hot-rolling operation and crossing the foreground boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Hot rolling oil `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased mass adjusted for stock change and documented recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumable_and_packaging_records`
@@ -228,12 +246,14 @@ Include only lubricant oil consumed by the declared hot-rolling operation and cr
 
 Include only steel strap leaving the factory gate with the declared product.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued strap mass less returned unused strap, allocated to dispatched reference product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumable_and_packaging_records`
@@ -255,12 +275,14 @@ No elementary input is prescribed. Record site-specific elementary inputs separa
 
 This is the net saleable as-hot-rolled alloy-steel product released at the factory gate and linked to the declared reference flow.
 
+Output measurement — fixed reference output after saleable-product verification. Source basis — 1,000 kg net saleable reference product.
+
 - Selected flow: Flat-rolled alloy-steel product, width 600 mm or more, as-hot-rolled
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output after saleable-product verification
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-v3-structure-2025`; `un-cpc-v3-explanatory-notes-2025`; `worldsteel-lci-methodology-2017`
@@ -271,12 +293,14 @@ This is the net saleable as-hot-rolled alloy-steel product released at the facto
 
 Record alloy-steel crop ends and trimming scrap leaving the rolling-line boundary; internal return shall be tracked gross but netted only once at the declared boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Crop and trimming alloy-steel scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured dispatched scrap plus verified stock increase, less documented return to the same foreground boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_yield_records`
@@ -286,12 +310,14 @@ Record alloy-steel crop ends and trimming scrap leaving the rolling-line boundar
 
 Record the mass of mill scale separated from descaling and water-treatment systems, with recovery or disposal destination declared.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured dispatched mass plus verified stock change, reported separately by recovery or disposal fate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_and_wastewater_records`
@@ -301,12 +327,14 @@ Record the mass of mill scale separated from descaling and water-treatment syste
 
 Include this row when oil-bearing sludge is removed from rolling-water treatment and leaves the declared boundary.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Oily sludge from hot-rolling process-water treatment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wet mass with moisture content and destination disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_wastewater_records`
@@ -316,12 +344,14 @@ Include this row when oil-bearing sludge is removed from rolling-water treatment
 
 Include only wastewater that crosses the site boundary for external treatment; record on-site recycled water internally without duplicating it as an external output.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Hot-rolling wastewater sent off site for treatment
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered wastewater volume at the off-site treatment handoff
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_wastewater_records`
@@ -333,12 +363,14 @@ Include only wastewater that crosses the site boundary for external treatment; r
 
 Record direct fossil carbon dioxide from rolling-line fuel combustion, excluding upstream fuel-production emissions.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: directly measured mass where available, otherwise calculated from collected fuel quantity, fuel carbon content, and documented oxidation assumptions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emission_records`
@@ -348,12 +380,14 @@ Record direct fossil carbon dioxide from rolling-line fuel combustion, excluding
 
 Record particulate matter crossing to air from conditioning, descaling, roughing, finishing, and associated extraction or abatement using the declared measurement fraction and compartment.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: stack and fugitive emission mass calculated from measured concentration and gas flow, with particulate fraction stated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emission_records`
@@ -370,16 +404,18 @@ Record particulate matter crossing to air from conditioning, descaling, roughing
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass_and_yield_records` | `hot_rolling_line` | feedstock, saleable output, crop scrap, scale | weighbridge, slab-tracking, production, and inventory records | timestamp; campaign; grade; slab mass; saleable product mass; scrap/scale mass; stock changes; hot-charge state | calibrated scales and reconciled production records | kg | each batch with monthly reconciliation | representative 12-month period | all lines and finishing stations serving the declared product | sum net boundary-crossing mass by grade and normalize to saleable output | calibration records; mass-balance reconciliation; exception log |
-| `cp_energy_and_gas_records` | `hot_rolling_line` | electricity, natural gas, process gases, oxygen | meter, invoice, gas analysis, and energy-balance records | meter id; opening/closing readings; kWh; gas volume; temperature; pressure; moisture basis; NCV; oxygen purity; allocation key | calibrated meters reconciled to invoices and campaign logs | kWh; MJ; m3 | continuous or per batch with monthly reconciliation | representative 12-month period | rolling line and directly associated abatement/utilities | subtract exports and unrelated users, convert units, allocate only inseparable shared use, normalize to saleable output | meter calibration; supplier statement; energy balance; allocation record |
-| `cp_water_records` | `hot_rolling_line` | supplied process water | water-meter and water-balance records | source; meter readings; make-up volume; recirculated volume; discharge volume; allocation key | source-specific meters and annual water balance | m3 | continuous or daily with monthly reconciliation | representative 12-month period | descaling, cooling, dust suppression, and associated treatment | count only external supply at the boundary and normalize to saleable output | meter calibration; water balance; source and discharge permits |
-| `cp_consumable_and_packaging_records` | `hot_rolling_line` | lubricant oil and steel strap | purchase, issue, return, recovery, and stock records | material identity; grade; issued mass; returned mass; recovered mass; opening/closing stock; product assignment | inventory reconciliation linked to campaign and dispatch records | kg | each issue with monthly reconciliation | representative 12-month period | rolling stands and dispatch packaging | purchases plus stock decrease minus returns/recovery, assigned to declared product | invoices; inventory reconciliation; packaging specification |
-| `cp_residue_and_wastewater_records` | `hot_rolling_line` | mill scale, oily sludge, off-site wastewater | scales, manifests, laboratory, tank-level, and flow-meter records | residue identity; wet mass; moisture; wastewater volume; oil content; destination; recovery/disposal code; stock change | measured dispatch and reconciled treatment records | kg; m3 | each dispatch or continuous meter with monthly reconciliation | representative 12-month period | rolling line and directly associated water treatment | sum each separately identified net output by destination and normalize to saleable output | waste manifests; laboratory reports; meter calibration; stock reconciliation |
-| `cp_direct_air_emission_records` | `hot_rolling_line` | fossil carbon dioxide and particulate matter | continuous monitoring, stack tests, fuel records, and carbon-balance records | source id; operating hours; concentration; gas flow; particulate fraction; fuel amount; carbon content; oxidation factor; biogenic/fossil split | direct measurement where available, otherwise documented calculation from collected activity data | kg | continuous or campaign-specific; stack tests at permit frequency | representative 12-month period including normal and abnormal operation | all relevant line and abatement emission points | integrate measured emissions or calculate by source, subtract unrelated processes, normalize to saleable output | monitor calibration; accredited test report; fuel certificate; calculation workbook |
+| `cp_mass_and_yield_records` | `hot_rolling_line` | feedstock, saleable output, crop scrap, scale | weighbridge, slab-tracking, production, and inventory records | timestamp; campaign; grade; slab mass; saleable product mass; scrap/scale mass; stock changes; hot-charge state | calibrated scales and reconciled production records. sum net boundary-crossing mass by grade and normalize to saleable output | kg | each batch with monthly reconciliation | representative 12-month period | all lines and finishing stations serving the declared product | per 1000 kg reference flow | calibration records; mass-balance reconciliation; exception log |
+| `cp_energy_and_gas_records` | `hot_rolling_line` | electricity, natural gas, process gases, oxygen | meter, invoice, gas analysis, and energy-balance records | meter id; opening/closing readings; kWh; gas volume; temperature; pressure; moisture basis; NCV; oxygen purity; allocation key | calibrated meters reconciled to invoices and campaign logs. subtract exports and unrelated users, convert units, allocate only inseparable shared use, normalize to saleable output | kWh; MJ; m3 | continuous or per batch with monthly reconciliation | representative 12-month period | rolling line and directly associated abatement/utilities | per 1000 kg reference flow | meter calibration; supplier statement; energy balance; allocation record |
+| `cp_water_records` | `hot_rolling_line` | supplied process water | water-meter and water-balance records | source; meter readings; make-up volume; recirculated volume; discharge volume; allocation key | source-specific meters and annual water balance. count only external supply at the boundary and normalize to saleable output | m3 | continuous or daily with monthly reconciliation | representative 12-month period | descaling, cooling, dust suppression, and associated treatment | per 1000 kg reference flow | meter calibration; water balance; source and discharge permits |
+| `cp_consumable_and_packaging_records` | `hot_rolling_line` | lubricant oil and steel strap | purchase, issue, return, recovery, and stock records | material identity; grade; issued mass; returned mass; recovered mass; opening/closing stock; product assignment | inventory reconciliation linked to campaign and dispatch records. purchases plus stock decrease minus returns/recovery, assigned to declared product | kg | each issue with monthly reconciliation | representative 12-month period | rolling stands and dispatch packaging | per 1000 kg reference flow | invoices; inventory reconciliation; packaging specification |
+| `cp_residue_and_wastewater_records` | `hot_rolling_line` | mill scale, oily sludge, off-site wastewater | scales, manifests, laboratory, tank-level, and flow-meter records | residue identity; wet mass; moisture; wastewater volume; oil content; destination; recovery/disposal code; stock change | measured dispatch and reconciled treatment records. sum each separately identified net output by destination and normalize to saleable output | kg; m3 | each dispatch or continuous meter with monthly reconciliation | representative 12-month period | rolling line and directly associated water treatment | per 1000 kg reference flow | waste manifests; laboratory reports; meter calibration; stock reconciliation |
+| `cp_direct_air_emission_records` | `hot_rolling_line` | fossil carbon dioxide and particulate matter | continuous monitoring, stack tests, fuel records, and carbon-balance records | source id; operating hours; concentration; gas flow; particulate fraction; fuel amount; carbon content; oxidation factor; biogenic/fossil split | direct measurement where available, otherwise documented calculation from collected activity data. integrate measured emissions or calculate by source, subtract unrelated processes, normalize to saleable output | kg | continuous or campaign-specific; stack tests at permit frequency | representative 12-month period including normal and abnormal operation | all relevant line and abatement emission points | per 1000 kg reference flow | monitor calibration; accredited test report; fuel certificate; calculation workbook |
 
 ### Calculation Rules
 

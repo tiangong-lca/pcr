@@ -33,11 +33,13 @@ The PCR excludes virgin olive oil and refined olive oil produced directly from o
 | How much | 1 kg |
 | How well | Conforming to the declared crude, refined, or blended olive-pomace-oil grade and its applicable composition, quality, residual-solvent, moisture, impurity, and packaging requirements |
 | How long or cycle | One production batch delivered at the declared factory gate; no service life is assigned |
-| reference_flow_link | Reference amount and Tiangong product flow below |
+| reference_flow_link | `storage_oil_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,8 @@ The PCR excludes virgin olive oil and refined olive oil produced directly from o
 | Required qualifiers | commercial grade; crude or refined status; solvent or other physical extraction route; refining method; blend composition when applicable; edible or technical use; moisture basis; package state; geography; production period; declared gate |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A missing qualifier makes the reference flow incomplete for that data package.
+
+Product and gate — Reference amount and Tiangong product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +107,7 @@ Record the wet olive pomace crossing the extractor gate, including its moisture 
 - Amount rule: measured received wet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -118,7 +122,7 @@ Record metered electricity entering the integrated production process.
 - Amount rule: metered purchased electricity minus separately metered exported electricity; do not net electricity against fuel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -133,7 +137,7 @@ Record natural gas only when it is the actual drying fuel; the extracted-pomace 
 - Amount rule: metered or invoiced natural-gas volume used for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output for the natural-gas drying route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -148,7 +152,7 @@ Record the measured mass of extracted olive pomace combusted on site when biomas
 - Amount rule: measured extracted-pomace mass charged to the dryer combustion unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output for the extracted-pomace drying route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -163,7 +167,7 @@ Record diesel only when the installed extraction route uses it for process heat.
 - Amount rule: measured or invoiced diesel mass attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -178,7 +182,7 @@ Record process water entering extraction and chemical refining; tank-rinse water
 - Amount rule: metered or mass-equivalent process-water input attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -193,7 +197,7 @@ Record fresh technical hexane crossing the boundary; recovered solvent recircula
 - Amount rule: purchased makeup hexane assigned to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -208,7 +212,7 @@ Record the formulated caustic-soda solution only when chemical neutralization is
 - Amount rule: measured solution mass and concentration charged to neutralization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg refined olive-pomace oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -231,7 +235,7 @@ Record the net mass of the declared crude or refined grade leaving integrated pr
 - Amount rule: measured net product mass at the process gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -246,7 +250,7 @@ Record only the extracted pomace that leaves the foreground system after subtrac
 - Amount rule: measured exported mass after internal fuel use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -263,7 +267,7 @@ Record soap stock from chemical neutralization as a waste output unless reviewed
 - Amount rule: measured mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg refined olive-pomace oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -278,7 +282,7 @@ Record wastewater as one aqueous waste stream; do not combine it with soap stock
 - Amount rule: metered discharge volume sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -288,12 +292,14 @@ Record wastewater as one aqueous waste stream; do not combine it with soap stock
 
 Record ash only for the extracted-pomace fuel route and link its actual treatment or beneficial-use dataset.
 
+Source basis — per 1 kg declared oil output for the extracted-pomace fuel route.
+
 - Selected flow: Ash from extracted olive-pomace combustion
 - Flow property / unit: Mass / kg
 - Amount rule: measured ash mass leaving the combustion unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output for the extracted-pomace fuel route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -310,7 +316,7 @@ Record fugitive and point-source technical-hexane loss to air after recovered so
 - Amount rule: measured emission or documented solvent mass-balance loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -325,7 +331,7 @@ Record fossil carbon dioxide from the actual fuel route separately from biogenic
 - Amount rule: calculate from measured fuel consumption and a documented combustion factor, or use verified stack measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -340,7 +346,7 @@ Record methane from foreground fuel combustion as a separate elementary emission
 - Amount rule: calculate from measured fuel consumption and a documented combustion factor, or use verified stack measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -355,7 +361,7 @@ Record dinitrogen monoxide from foreground fuel combustion as a separate element
 - Amount rule: calculate from measured fuel consumption and a documented combustion factor, or use verified stack measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg declared oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_integrated_batch_inventory`
@@ -371,13 +377,15 @@ Record dinitrogen monoxide from foreground fuel combustion as a separate element
 
 Record the mass of refined olive-pomace oil transferred from the preceding process dataset.
 
+Source basis — per 1 kg blended olive-pomace oil output.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch input mass with grade declared as refined olive-pomace oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg blended olive-pomace oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_batch_inventory`
 - Sources: `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -386,13 +394,15 @@ Record the mass of refined olive-pomace oil transferred from the preceding proce
 
 Record virgin olive oil as its own product input and retain its grade and supplier dataset.
 
+Source basis — per 1 kg blended olive-pomace oil output.
+
 - Selected flow: Virgin olive oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg blended olive-pomace oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_batch_inventory`
 - Sources: `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -401,13 +411,15 @@ Record virgin olive oil as its own product input and retain its grade and suppli
 
 Record metered electricity used by pumps, mixing, and controls.
 
+Source basis — per 1 kg blended olive-pomace oil output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered blending electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg blended olive-pomace oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_batch_inventory`
 - Sources:
@@ -424,13 +436,15 @@ Record metered electricity used by pumps, mixing, and controls.
 
 Record the net mass of the declared olive-pomace-oil blend.
 
+Source basis — 1 kg blended olive-pomace oil output.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
 - Amount rule: measured blended product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg blended olive-pomace oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_batch_inventory`
 - Sources: `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026`
@@ -441,13 +455,15 @@ Record the net mass of the declared olive-pomace-oil blend.
 
 Record rejected blended oil sent to the declared rework or treatment route.
 
+Source basis — per 1 kg accepted blended oil output.
+
 - Selected flow: Off-specification olive-pomace oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass leaving the blending process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted blended oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_batch_inventory`
 - Sources:
@@ -464,13 +480,15 @@ Record rejected blended oil sent to the declared rework or treatment route.
 
 Record finished oil received from integrated production or blending.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -479,13 +497,15 @@ Record finished oil received from integrated production or blending.
 
 Record electricity used by pumps, instrumentation, and any electric trace heating.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage and loading electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -494,13 +514,15 @@ Record electricity used by pumps, instrumentation, and any electric trace heatin
 
 Record delivered hot-water heat only when hot-water coils are used; steam is a separate alternative card.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered thermal energy from hot water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -509,13 +531,15 @@ Record delivered hot-water heat only when hot-water coils are used; steam is a s
 
 Record delivered steam heat only when steam coils or tracing are used; hot water is a separate alternative card.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Steam, low pressure
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -524,13 +548,15 @@ Record delivered steam heat only when steam coils or tracing are used; hot water
 
 Record fresh-water rinsing separately from production-process water.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Fresh water
 - Flow property / unit: Mass / kg
 - Amount rule: metered rinse-water input assigned to the storage campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -547,13 +573,19 @@ Record fresh-water rinsing separately from production-process water.
 
 Record the net oil mass dispatched to bulk delivery or the packaging process.
 
+Source basis — 1 kg oil delivered from storage.
+
+Measurement basis — measured dispatched net oil mass.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
-- Amount rule: measured dispatched net oil mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -564,13 +596,15 @@ Record the net oil mass dispatched to bulk delivery or the packaging process.
 
 Record the aqueous rinse stream sent to the declared treatment route.
 
+Source basis — per 1 kg oil delivered from storage.
+
 - Selected flow: Wastewater from edible-oil tank rinsing
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg oil delivered from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bulk_storage_loading_inventory`
 - Sources: `fao-who-cxc-36-1987-2024`
@@ -589,13 +623,15 @@ Each packaging component below is a separate exchange. Apply only the cards matc
 
 Record the net oil mass transferred from bulk storage.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
 - Amount rule: measured net oil input to the filling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -604,13 +640,15 @@ Record the net oil mass transferred from bulk storage.
 
 Record electricity used by filling, capping, labelling, conveying, and pallet wrapping.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered packaging-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -619,13 +657,15 @@ Record electricity used by filling, capping, labelling, conveying, and pallet wr
 
 Record glass bottle mass only for a glass-bottle format.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Glass bottle
 - Flow property / unit: Mass / kg
 - Amount rule: purchased bottle mass less separately recorded unused returnable stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources: `eu-olive-oil-marketing-2022-2104`
@@ -634,13 +674,15 @@ Record glass bottle mass only for a glass-bottle format.
 
 Record PET bottle mass only for a PET-bottle format.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Polyethylene terephthalate bottle
 - Flow property / unit: Mass / kg
 - Amount rule: purchased bottle mass less separately recorded unused returnable stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources: `eu-olive-oil-marketing-2022-2104`
@@ -649,13 +691,15 @@ Record PET bottle mass only for a PET-bottle format.
 
 Record the closure mass separately from the bottle.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Polypropylene tamper-evident closure
 - Flow property / unit: Mass / kg
 - Amount rule: purchased closure mass consumed by accepted and rejected packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources: `eu-olive-oil-marketing-2022-2104`
@@ -664,13 +708,15 @@ Record the closure mass separately from the bottle.
 
 Record paper-label mass separately from the container and closure.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Paper label
 - Flow property / unit: Mass / kg
 - Amount rule: issued label mass consumed by accepted and rejected packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources: `eu-olive-oil-marketing-2022-2104`
@@ -679,13 +725,15 @@ Record paper-label mass separately from the container and closure.
 
 Record corrugated carton mass separately from primary packaging.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Corrugated fibreboard carton
 - Flow property / unit: Mass / kg
 - Amount rule: issued carton mass consumed by accepted and rejected cases
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -694,13 +742,15 @@ Record corrugated carton mass separately from primary packaging.
 
 Record the allocated mass of non-returned wooden pallets; disclose the reuse count for reusable pallets.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: pallet mass divided by verified reuse count and allocated to dispatched packaged oil
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -709,13 +759,15 @@ Record the allocated mass of non-returned wooden pallets; disclose the reuse cou
 
 Record pallet stretch-film mass separately from cartons and primary packaging.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Low-density polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: issued film mass consumed by dispatched pallets
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -732,13 +784,15 @@ Record pallet stretch-film mass separately from cartons and primary packaging.
 
 Record net oil mass only; packaging mass remains in the separate input cards.
 
+Source basis — 1 kg accepted packaged oil output.
+
 - Selected flow: Oil of olive residues `a398f8c0-8c39-4924-ae53-bb901e1eac90`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted net fill mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources: `eu-olive-oil-marketing-2022-2104`
@@ -749,13 +803,15 @@ Record net oil mass only; packaging mass remains in the separate input cards.
 
 Record rejected or broken glass separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste glass
 - Flow property / unit: Mass / kg
 - Amount rule: measured glass waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -764,13 +820,15 @@ Record rejected or broken glass separately from every other packaging waste.
 
 Record rejected PET bottle material separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste polyethylene terephthalate
 - Flow property / unit: Mass / kg
 - Amount rule: measured PET waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -779,13 +837,15 @@ Record rejected PET bottle material separately from every other packaging waste.
 
 Record rejected closure material separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste polypropylene
 - Flow property / unit: Mass / kg
 - Amount rule: measured polypropylene waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -794,13 +854,15 @@ Record rejected closure material separately from every other packaging waste.
 
 Record rejected paper labels separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste paper
 - Flow property / unit: Mass / kg
 - Amount rule: measured paper-label waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -809,13 +871,15 @@ Record rejected paper labels separately from every other packaging waste.
 
 Record rejected corrugated carton material separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste corrugated paperboard
 - Flow property / unit: Mass / kg
 - Amount rule: measured corrugated-paperboard waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -824,13 +888,15 @@ Record rejected corrugated carton material separately from every other packaging
 
 Record stretch-film waste separately from every other packaging waste.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Waste low-density polyethylene
 - Flow property / unit: Mass / kg
 - Amount rule: measured LDPE film waste leaving the packaging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -839,13 +905,15 @@ Record stretch-film waste separately from every other packaging waste.
 
 Record rejected oil drained from nonconforming packages and its declared rework or treatment route.
 
+Source basis — per 1 kg accepted packaged oil output.
+
 - Selected flow: Off-specification olive-pomace oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected oil mass leaving the packaging process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_run_inventory`
 - Sources:
@@ -868,10 +936,10 @@ Record rejected oil drained from nonconforming packages and its declared rework 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_integrated_batch_inventory` | integrated_pomace_oil_production | all integrated production exchanges | batch production record and meter ledger | batch id; input and output masses; pomace moisture; electricity; each fuel; water; hexane purchased and recovered; sodium hydroxide solution mass and concentration; wastewater; each waste; each direct emission; product grade | calibrated scales and meters, invoices, solvent mass balance, laboratory records, and verified emission calculation | row-specific | per batch with monthly reconciliation | at least 12 representative months or the full shorter campaign | all foreground drying, extraction, recovery, and refining equipment | sum exchange records, reconcile mass and solvent balances, and divide by conforming oil mass | calibration records; invoices; laboratory results; meter reconciliation; documented emission factors |
-| `cp_blending_batch_inventory` | grade_specific_blending | all blending exchanges | blend batch sheet | batch id; refined olive-pomace oil mass; virgin olive oil mass and grade; electricity; accepted output; rejected oil | calibrated batch scales, tank gauges, and electricity meter | row-specific | per blend batch | at least 12 representative months or the full shorter campaign | all foreground blending equipment | sum batch exchanges and divide by accepted blended-oil mass | scale calibration; supplier certificate; blend formula; mass-balance closure |
-| `cp_bulk_storage_loading_inventory` | bulk_storage_and_loading | all storage and loading exchanges | tank and dispatch log | tank id; product grade; opening and closing mass; electricity; hot-water energy; steam energy; rinse water; dispatched mass; rinse wastewater; cleaning inspection | calibrated tank gauge or weighbridge, utility meters, and cleaning log | row-specific | per tank campaign and dispatch | at least 12 representative months or the full shorter campaign | all foreground tanks, pumps, heating, and loading equipment | reconcile opening stock plus receipts minus closing stock and losses, then divide utilities by dispatched oil mass | calibration; temperature log; cleaning inspection; previous-cargo declaration where relevant |
-| `cp_packaging_run_inventory` | consumer_packaging | all packaging exchanges | packaging bill of materials and run reconciliation | run id; net oil input and output; electricity; mass of each container, closure, label, carton, pallet, and film; each material-specific scrap; rejected oil; pallet reuse count | purchase and issue records, component specifications, line meter, reject log, and net-fill checks | row-specific | per packaging run with monthly reconciliation | at least 12 representative months or the full shorter campaign | all foreground filling, capping, labelling, case packing, and palletizing equipment | reconcile each component separately and divide by accepted net packaged-oil mass | supplier specifications; count-to-mass conversion; meter calibration; reject log; net-fill verification |
+| `cp_integrated_batch_inventory` | integrated_pomace_oil_production | all integrated production exchanges | batch production record and meter ledger | batch id; input and output masses; pomace moisture; electricity; each fuel; water; hexane purchased and recovered; sodium hydroxide solution mass and concentration; wastewater; each waste; each direct emission; product grade | calibrated scales and meters, invoices, solvent mass balance, laboratory records, and verified emission calculation. sum exchange records, reconcile mass and solvent balances, and divide by conforming oil mass | row-specific | per batch with monthly reconciliation | at least 12 representative months or the full shorter campaign | all foreground drying, extraction, recovery, and refining equipment | per 1 kg reference flow | calibration records; invoices; laboratory results; meter reconciliation; documented emission factors |
+| `cp_blending_batch_inventory` | grade_specific_blending | all blending exchanges | blend batch sheet | batch id; refined olive-pomace oil mass; virgin olive oil mass and grade; electricity; accepted output; rejected oil | calibrated batch scales, tank gauges, and electricity meter. sum batch exchanges and divide by accepted blended-oil mass | row-specific | per blend batch | at least 12 representative months or the full shorter campaign | all foreground blending equipment | per 1 kg reference flow | scale calibration; supplier certificate; blend formula; mass-balance closure |
+| `cp_bulk_storage_loading_inventory` | bulk_storage_and_loading | all storage and loading exchanges | tank and dispatch log | tank id; product grade; opening and closing mass; electricity; hot-water energy; steam energy; rinse water; dispatched mass; rinse wastewater; cleaning inspection | calibrated tank gauge or weighbridge, utility meters, and cleaning log. reconcile opening stock plus receipts minus closing stock and losses, then divide utilities by dispatched oil mass | row-specific | per tank campaign and dispatch | at least 12 representative months or the full shorter campaign | all foreground tanks, pumps, heating, and loading equipment | per 1 kg reference flow | calibration; temperature log; cleaning inspection; previous-cargo declaration where relevant |
+| `cp_packaging_run_inventory` | consumer_packaging | all packaging exchanges | packaging bill of materials and run reconciliation | run id; net oil input and output; electricity; mass of each container, closure, label, carton, pallet, and film; each material-specific scrap; rejected oil; pallet reuse count | purchase and issue records, component specifications, line meter, reject log, and net-fill checks. reconcile each component separately and divide by accepted net packaged-oil mass | row-specific | per packaging run with monthly reconciliation | at least 12 representative months or the full shorter campaign | all foreground filling, capping, labelling, case packing, and palletizing equipment | per 1 kg reference flow | supplier specifications; count-to-mass conversion; meter calibration; reject log; net-fill verification |
 
 ### Calculation Rules
 
@@ -883,6 +951,8 @@ Record rejected oil drained from nonconforming packages and its declared rework 
 | `exported_pomace_balance` | extracted olive pomace | exported extracted pomace = total extracted pomace produced − extracted pomace combusted on site − other measured internal use | total extracted-pomace output; internal fuel mass; other internal use | kg exported extracted olive pomace | `alonso-farinas-olive-pomace-oil-lca-2020` |
 | `blend_mass_balance` | olive-pomace-oil blend | accepted blend output + rejected oil + measured losses = refined olive-pomace oil input + virgin olive oil input | both oil inputs; accepted output; rejected output; measured loss | batch mass-balance closure and component mass fractions | `fao-who-cxs-33-1981-2024`; `ioc-trade-standard-2026` |
 | `packaging_component_mass` | each packaging component | component mass per kg oil = issued component count × verified unit mass / accepted net packaged-oil mass; reusable pallet mass is divided by verified reuse count | issued count; unit mass; net oil mass; reuse count when applicable | kg of the specific component per kg net oil | `eu-environmental-footprint-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Bulk oil uses `storage_oil_output`. For packaged oil use `packaging_oil_output` net of packaging. Reconcile integrated and blended oil transfers to the grade released. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

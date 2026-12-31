@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net accepted winding wire, excluding spool, reel, pallet, and other packaging"
   how_well: "Conforms to the declared product specification, conductor material and geometry, insulation system and grade, thermal class, dimensional tolerances, electrical tests, and acceptance criteria"
   how_long_or_cycle: "One declared production campaign or another documented representative period, normalized to accepted output"
-  reference_flow_link: "The functional unit is represented by the verified TianGong Product flow Magnet wire / 电磁线"
+  reference_flow_link: "accepted_insulated_winding_wire"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1_snapshot
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "link each purchased conductor, insulation, solvent, lubricant, energy carrier, packaging material, and external treatment service to the most specific available dataset matching material, route, geography, and period"
   disclosure: "declare incoming conductor condition, purchased-versus-on-site sizing and annealing, product route, line technology, treatment configuration, excluded operations, cut-offs, and all upstream proxy choices"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Magnet wire / 电磁线"
     uuid: "2bf8a4db-b29e-404a-ae6c-402adbb77af4"
@@ -162,7 +162,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -199,7 +199,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -217,7 +217,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -235,7 +235,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -254,14 +254,14 @@ process_inventory:
           name: "Prepared winding-wire conductor intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming conductor transferred to insulation application. Preserve material, shape, dimensions, and surface-condition identity."
+          description: "Record conforming conductor transferred to insulation application. Preserve material, shape, dimensions, and surface-condition identity. Source basis — per process output transferred to insulation application."
           amount:
             expression: "measured transfer mass or reconciled mass calculated from accepted length and measured linear density"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per process output transferred to insulation application"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conductor_and_yield
@@ -279,7 +279,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -298,7 +298,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -317,7 +317,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -336,7 +336,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -352,14 +352,14 @@ process_inventory:
           name: "Prepared winding-wire conductor intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Carry the prepared-conductor identity and mass from conductor_preparation; do not substitute a generic cable conductor."
+          description: "Carry the prepared-conductor identity and mass from conductor_preparation; do not substitute a generic cable conductor. Source basis — per process output."
           amount:
             expression: "linked transfer mass from conductor preparation"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conductor_and_yield
@@ -376,7 +376,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -395,7 +395,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -414,7 +414,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -433,7 +433,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -452,7 +452,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -471,14 +471,14 @@ process_inventory:
           name: "Insulated winding-wire intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the wire transferred to finishing with declared insulation system, number of applications or covering build, geometry, and test status."
+          description: "Record the wire transferred to finishing with declared insulation system, number of applications or covering build, geometry, and test status. Source basis — per process output."
           amount:
             expression: "measured transfer mass or reconciled mass calculated from accepted length and linear density"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_mass_and_quality
@@ -496,7 +496,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -524,7 +524,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -543,7 +543,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -563,7 +563,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -583,7 +583,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -606,7 +606,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -626,7 +626,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -652,7 +652,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -673,7 +673,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -693,7 +693,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -730,7 +730,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -747,14 +747,14 @@ process_inventory:
           name: "Insulated winding-wire intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Carry the declared insulation and geometry identity and linked transfer mass from the insulation process."
+          description: "Carry the declared insulation and geometry identity and linked transfer mass from the insulation process. Source basis — per process output."
           amount:
             expression: "linked transfer mass from insulation application"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_mass_and_quality
@@ -771,7 +771,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -808,7 +808,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -826,7 +826,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -846,13 +846,13 @@ process_inventory:
           flow_ref:
             uuid: "2bf8a4db-b29e-404a-ae6c-402adbb77af4"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. It must carry all required qualifiers and the verified product-flow, Mass-property, and unit-group identities."
+          description: "This is the quantitative reference output. It must carry all required qualifiers and the verified product-flow, Mass-property, and unit-group identities. Output measurement — exactly 1 kg accepted net product, excluding packaging."
           amount:
-            expression: "exactly 1 kg accepted net product, excluding packaging"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -870,7 +870,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -888,7 +888,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net insulated winding wire"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -933,96 +933,96 @@ dataset_production:
       flow_role: "transferred intermediate and accepted reference product"
       record_type: "production, test, and disposition record"
       raw_fields: "product code; conductor material; shape; nominal dimensions; average diameter class; insulation system; grade; thermal class; specification; produced length; linear density; gross mass; packaging mass; accepted mass; rejected mass; test result; timestamp"
-      collection_method: "calibrated scale plus validated length-to-mass conversion and linked quality records"
+      collection_method: "calibrated scale plus validated length-to-mass conversion and linked quality records. sum accepted net mass after removing packaging; retain lot-level qualifier and disposition links"
       unit: "kg; m; kg/m"
       frequency: "each reel or production lot"
       temporal_coverage: "declared representative campaign and at least the full averaging period"
       site_scope: "declared line and facility"
-      aggregation_rule: "sum accepted net mass after removing packaging; retain lot-level qualifier and disposition links"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; linear-density check; test certificate; batch reconciliation"
     - protocol_id: cp_conductor_and_yield
       process_id: "conductor_preparation"
       flow_role: "received conductor, consumables, prepared conductor, and yield"
       record_type: "receiving, stock, issue, transfer, and scrap record"
       raw_fields: "material id; supplier lot; material; form; dimensions; opening stock; receipts; issues; returns; closing stock; transfer mass; scrap mass; timestamp"
-      collection_method: "calibrated weighing and stock reconciliation by material and campaign"
+      collection_method: "calibrated weighing and stock reconciliation by material and campaign. opening stock plus receipts minus closing stock, returns, and documented transfers; normalize to accepted output"
       unit: "kg"
       frequency: "each receipt, issue, transfer, and campaign close"
       temporal_coverage: "same period as reference-product data"
       site_scope: "declared facility and line"
-      aggregation_rule: "opening stock plus receipts minus closing stock, returns, and documented transfers; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; supplier certificate; stock ledger; mass-balance closure"
     - protocol_id: cp_insulation_and_solvent
       process_id: "insulation_application_and_curing"
       flow_role: "insulation constituents, solvents, and coating balance"
       record_type: "formulation, purchase, stock, issue, recovery, cleaning, and waste record"
       raw_fields: "material id; formulation; solids fraction; solvent fraction; opening stock; purchase; issue; return; recovered solvent; closing stock; waste; retained coating; timestamp"
-      collection_method: "batch tickets, calibrated weighing, supplier composition, and solvent mass balance"
+      collection_method: "batch tickets, calibrated weighing, supplier composition, and solvent mass balance. reconcile each constituent and solvent over the averaging period; normalize to accepted output"
       unit: "kg; % by mass"
       frequency: "each formulation batch and campaign close"
       temporal_coverage: "same period as reference-product and emission data"
       site_scope: "declared line, mixing area, and solvent system"
-      aggregation_rule: "reconcile each constituent and solvent over the averaging period; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; batch ticket; scale calibration; solvent-balance closure"
     - protocol_id: cp_energy_and_fuel
       process_id: "conductor_preparation_insulation_application_and_curing_voc_capture_and_treatment_finishing_testing_and_packing"
       flow_role: "electricity, fuels, thermal energy, and recovered heat"
       record_type: "meter, invoice, operating-time, and heat-recovery record"
       raw_fields: "meter id; carrier; opening reading; closing reading; energy; operating time; product family; treatment status; recovered heat; timestamp"
-      collection_method: "calibrated submeter or reconciled facility meter with documented causal allocation"
+      collection_method: "calibrated submeter or reconciled facility meter with documented causal allocation. direct meter first; otherwise apply the declared causal allocation driver and normalize to accepted output"
       unit: "kWh; MJ"
       frequency: "continuous or each shift, aggregated monthly and by campaign"
       temporal_coverage: "same representative period as production"
       site_scope: "declared meters, lines, ovens, and treatment units"
-      aggregation_rule: "direct meter first; otherwise apply the declared causal allocation driver and normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; invoice reconciliation; meter coverage map; allocation worksheet"
     - protocol_id: cp_water_and_cooling
       process_id: "conductor_preparation_insulation_application_and_curing"
       flow_role: "withdrawal, make-up, recirculation, and discharge"
       record_type: "water meter, tank, discharge, and operating record"
       raw_fields: "source; meter id; make-up; recirculation; discharge; evaporation estimate; stock change; destination; timestamp"
-      collection_method: "calibrated meters and site water balance"
+      collection_method: "calibrated meters and site water balance. report make-up and discharge; keep recirculation separate; normalize to accepted output"
       unit: "m3"
       frequency: "continuous or each shift, aggregated by campaign"
       temporal_coverage: "same representative period as production"
       site_scope: "declared line, cooling loop, and discharge point"
-      aggregation_rule: "report make-up and discharge; keep recirculation separate; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; water-balance closure; discharge record"
     - protocol_id: cp_direct_air_emissions
       process_id: "conductor_preparation_insulation_application_and_curing_voc_capture_and_treatment"
       flow_role: "VOC and other direct air emissions"
       record_type: "solvent balance, stack test, continuous monitor, standardized gas-flow, and fuel record"
       raw_fields: "substance; concentration; carbon basis; gas flow; temperature; pressure; moisture basis; oxygen basis; operating state; treatment state; duration; captured loading; solvent-balance inputs; timestamp"
-      collection_method: "approved monitoring method or reconciled mass balance aligned with production operation"
+      collection_method: "approved monitoring method or reconciled mass balance aligned with production operation. calculate mass from concentration times standardized gas volume or by closed solvent balance; prevent captured and residual double counting"
       unit: "kg; g/kg; mg C/Nm3; Nm3"
       frequency: "legally required frequency and each representative campaign"
       temporal_coverage: "same averaging period as production and solvent records"
       site_scope: "each declared source, capture point, bypass, and stack"
-      aggregation_rule: "calculate mass from concentration times standardized gas volume or by closed solvent balance; prevent captured and residual double counting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "method report; instrument calibration; laboratory QA; solvent-balance closure; operating log"
     - protocol_id: cp_wastes_and_recycling
       process_id: "conductor_preparation_insulation_application_and_curing_voc_capture_and_treatment_finishing_testing_and_packing"
       flow_role: "scrap, rejects, coating waste, solvent waste, catalyst, wastewater, and packaging waste"
       record_type: "weighing, manifest, stock, rework, and destination record"
       raw_fields: "waste id; material; hazardous status; gross and tare mass; internal rework; recovered quantity; opening stock; closing stock; carrier; destination; treatment; date"
-      collection_method: "calibrated weighing, waste manifest, rework log, and stock reconciliation"
+      collection_method: "calibrated weighing, waste manifest, rework log, and stock reconciliation. gross generation minus documented same-campaign re-entry; retain destination without avoided-production credit"
       unit: "kg; m3"
       frequency: "each movement and campaign close"
       temporal_coverage: "same representative period as production"
       site_scope: "declared facility and each storage or dispatch point"
-      aggregation_rule: "gross generation minus documented same-campaign re-entry; retain destination without avoided-production credit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; manifest; recycler receipt; rework record; stock-balance closure"
     - protocol_id: cp_finishing_and_packaging
       process_id: "finishing_testing_and_packing"
       flow_role: "lubricant, surface area, packaging, and final disposition"
       record_type: "formulation, issue, geometry, length, item-count, reuse, and packing record"
       raw_fields: "lubricant id; issue; return; wire shape; dimensions; produced length; calculated surface area; package material; package mass or count; reuse status; accepted output; timestamp"
-      collection_method: "calibrated weighing, dimensional measurement, production counter, and packaging bill of materials"
+      collection_method: "calibrated weighing, dimensional measurement, production counter, and packaging bill of materials. calculate geometry-specific surface area; reconcile lubricant and packaging issues; normalize to accepted net output"
       unit: "kg; mg/m2; m2; item"
       frequency: "each lot or packing batch"
       temporal_coverage: "same representative period as accepted output"
       site_scope: "declared finishing and packing line"
-      aggregation_rule: "calculate geometry-specific surface area; reconcile lubricant and packaging issues; normalize to accepted net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; dimension gauge; counter verification; packaging specification"
   calculation_rules:
     - id: normalize_to_reference_mass
@@ -1080,6 +1080,15 @@ dataset_production:
       inputs:
         - "cp_energy_and_fuel meter and driver records"
       output: "kWh or MJ per kg accepted product by process and carrier"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1243,19 +1252,19 @@ data_sources:
     used_for: "Units-of-mass identity and kg reference unit"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dfda8eab19d14f5ec23ee8f50dd0829cda641d6c318d3b555cf80fc17bf2845e"
+  source_sha256: "sha256:cb50b4534d6066a7156d1bc4cda484dac57e40bc1692bd78bcdfa7398562f7b4"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6258"
+    - unit_id: "normative_6309"
       family: "system_boundary"
       span:
         start:
-          offset: 6258
-          line: 64
+          offset: 6309
+          line: 66
           column: 1
         end:
-          offset: 9787
-          line: 88
+          offset: 9838
+          line: 90
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground system includes all on-site activities needed to convert the declared incoming conductor condition into accepted insulated winding wire: material receipt and storage; drawing or rolling and annealing or cleaning when on site; insulation preparation, application, drying, curing, impregnation, wrapping, or setting as applicable; lubricant application; route-conditional VOC capture and treatment; testing; spooling; internal handling; and packing. Include on-site electricity, fuels, process gases, water, direct releases, wastes, rejects, and treatment consumables.\n\nPurchased conductor, insulation materials, solvents, fuels, electricity, water, packaging, and waste-treatment services cross the boundary as linked product or service inputs. Their upstream production is not recreated inside the foreground gate. Downstream winding, impregnation performed by the component manufacturer, coil or equipment assembly, distribution, use, and end-of-life are outside this gate-to-gate PCR.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `system_boundary_rule_1` | foreground manufacturing gate | Include all on-site conductor preparation, insulation application or covering, curing or setting, finishing, testing, spooling, internal treatment, and packing activities that are physically required for the declared product route. | `jrc-sts-bref-2020` |\n| `system_boundary_rule_2` | purchased inputs and services | Represent upstream production and external treatment with linked datasets that match the declared material, technology, geography, and period; do not duplicate them as foreground operations. | `eu-environmental-footprint-2021` |\n| `system_boundary_rule_3` | downstream operations | Exclude winding, coil impregnation performed downstream, component or final-equipment assembly, distribution, use, and end-of-life unless a broader study adds them outside this foreground data package. | `un-cpc-3-2023` |\n| `system_boundary_rule_4` | route-specific operations | Include only the drawing, annealing, coating, covering, impregnation, lubrication, and off-gas-treatment steps that occur for the declared product and site; explicitly mark non-applicable steps. | `jrc-sts-bref-2020` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | bare conductor rod, wire, or strip received at the foreground facility, or purchased dimensioned conductor when sizing is performed upstream |\n| starting_condition_role | product input to conductor preparation or directly to insulation application |\n| product_classification_scope | CPC 46310 insulated winding wire, independent of conductor metal, geometry, insulation technology, voltage application, or end-use equipment subtype when the product remains winding wire |\n| recursive_input_rule | an insulated winding-wire input used for rework or further coating remains an explicit product input with its own upstream dataset and declared incoming insulation state; it is not relabelled as bare conductor |\n| upstream_dataset_requirement | link each purchased conductor, insulation, solvent, lubricant, energy carrier, packaging material, and external treatment service to the most specific available dataset matching material, route, geography, and period |\n| disclosure | declare incoming conductor condition, purchased-versus-on-site sizing and annealing, product route, line technology, treatment configuration, excluded operations, cut-offs, and all upstream proxy choices |\n\n"
       headings:
@@ -1274,12 +1283,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6258
-              line: 64
+              offset: 6309
+              line: 66
               column: 1
             end:
-              offset: 6279
-              line: 64
+              offset: 6330
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1294,16 +1303,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41567"
+    - unit_id: "normative_41185"
       family: "allocation"
       span:
         start:
-          offset: 41567
-          line: 740
+          offset: 41185
+          line: 752
           column: 1
         end:
-          offset: 43317
-          line: 751
+          offset: 42935
+          line: 763
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | separable products, lines, and campaigns | Avoid allocation by subdividing independently metered lines, product families, conductor metals, insulation routes, and production campaigns whenever records permit. | `eu-environmental-footprint-2021` |\n| `allocation_rule_2` | shared electricity, fuel, water, ventilation, and treatment | Allocate shared utilities first by direct submetering, then by a documented causal driver such as machine time, oven loading, standardized gas flow, or treated solvent loading. | `eu-environmental-footprint-2021` |\n| `allocation_rule_3` | remaining non-causal shared burdens | Use accepted net product mass only when no defensible causal driver exists; disclose the affected flows, period, numerator, denominator, and sensitivity. |  |\n| `allocation_rule_4` | internal rework | Return documented same-campaign rework to the originating process without counting it as a new external input or accepted output; retain the associated energy, material loss, and emissions. |  |\n| `allocation_rule_5` | metallic scrap and recovered solvent | Record gross scrap, recovered solvent, and external treatment or recycling outputs. Do not subtract an avoided-production credit inside this gate-to-gate inventory; disclose any broader-study substitution or end-of-life method separately. | `jrc-sts-bref-2020` |\n| `allocation_rule_6` | recovered heat | Credit recovered heat against an on-site energy input only when useful delivery and displaced input are metered for the same accounting period; otherwise report recovered heat separately without a credit. | `eu-bat-conclusions-sts-2020` |\n\n"
       headings:
@@ -1322,12 +1331,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41567
-              line: 740
+              offset: 41185
+              line: 752
               column: 1
             end:
-              offset: 41607
-              line: 740
+              offset: 41225
+              line: 752
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1342,16 +1351,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54980"
+    - unit_id: "normative_55337"
       family: "validation"
       span:
         start:
-          offset: 54980
-          line: 790
+          offset: 55337
+          line: 803
           column: 1
         end:
-          offset: 58987
-          line: 809
+          offset: 59344
+          line: 822
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | PCR and product identity | The foreground data package identifies CPC 46310 insulated winding wire and does not substitute a bare-wire, coaxial-cable, ignition-wiring-set, general-cable, coil, motor, transformer, or other narrower or different product. | `un-cpc-3-2023` |\n| `validation_rule_2` | reference flow identity | The quantitative reference uses Product flow `2bf8a4db-b29e-404a-ae6c-402adbb77af4`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `ilcd-units-of-mass` |\n| `validation_rule_3` | reference amount and qualifiers | The quantitative reference is exactly 1 kg accepted net insulated winding wire excluding packaging, and every required qualifier is populated. | `iec-60317-0-1-2013-amd1-2019`; `iec-60317-0-3-2024`; `iec-60851-1-2021-amd1-2025` |\n| `validation_rule_4` | process completeness | Conductor preparation, insulation application and curing or setting, and finishing, testing, and packing are present; VOC capture and treatment is present whenever its inclusion condition applies. | `jrc-sts-bref-2020` |\n| `validation_rule_5` | route applicability | Every included coating, covering, impregnation, curing, lubrication, or treatment step matches the declared route, and every non-applicable conditional step is explicitly marked rather than assigned zero by assumption. | `jrc-sts-bref-2020` |\n| `validation_rule_6` | material and product mass balance | Conductor receipt, transfer, accepted output, scrap, rejects, coating retention, coating waste, and stock changes are reconciled for the reporting period; residuals and corrections are disclosed. |  |\n| `validation_rule_7` | solvent and VOC balance | A solvent-bearing route has a closed solvent balance covering virgin and recovered solvent, stocks, product retention, wastes, captured loading, treatment, bypasses, and residual release without double counting. | `jrc-sts-bref-2020`; `eu-bat-conclusions-sts-2020` |\n| `validation_rule_8` | BAT range applicability | The 1–3.3 g VOC/kg coated-wire range is applied only to winding wire with average diameter above 0.1 mm and under the stated BAT applicability and averaging conditions; the 5–40 mg C/Nm3 range is used only for the corresponding treated waste-gas condition. | `eu-bat-conclusions-sts-2020` |\n| `validation_rule_9` | lubricant range applicability | The 5–10 mg/m2 range is used only for fine and ultrafine round wire below 0.10 mm, the 30–60 mg/m2 range only for medium and thick round wire, and neither range is assigned to rectangular wire without product-specific evidence. | `jrc-sts-bref-2020` |\n| `validation_rule_10` | water reporting | Water make-up, recirculation, and discharge are distinguished. A zero wastewater value is accepted only with a site water balance and evidence that no discharge crossed the foreground boundary. | `jrc-sts-bref-2020` |\n| `validation_rule_11` | allocation | The data package records subdivision, direct measurement, causal drivers, any mass-based fallback, internal rework, and treatment of scrap, recovered solvent, and recovered heat in accordance with Section 7. |  |\n| `validation_rule_12` | external dataset matching | Each linked input and treatment dataset records identity, geography, technology, period, and mapping rationale; known mismatches are disclosed. | `eu-environmental-footprint-2021` |\n| `validation_rule_13` | evidence and UUID discipline | No unverified UUID, fabricated value, search-result snippet, private command trace, or authoring note is used as source evidence; unresolved inventory identities remain descriptive until separately verified. |  |\n| `validation_rule_14` | bilingual and projection consistency | English and Chinese rule ids, process ids, row ids, controlled tokens, UUIDs, source ids, and quantities are aligned, and structured.yaml is regenerated from the canonical English Markdown. |  |\n\n"
       headings:
@@ -1370,12 +1379,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54980
-              line: 790
+              offset: 55337
+              line: 803
               column: 1
             end:
-              offset: 55002
-              line: 790
+              offset: 55359
+              line: 803
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1394,485 +1403,485 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1_snapshot"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6281
-          line: 66
+          offset: 6332
+          line: 68
           column: 1
         end:
-          offset: 6862
-          line: 66
+          offset: 6913
+          line: 68
           column: 582
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2_snapshot"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6864
-          line: 68
+          offset: 6915
+          line: 70
           column: 1
         end:
-          offset: 7282
-          line: 68
+          offset: 7333
+          line: 70
           column: 419
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7355
-          line: 72
+          offset: 7406
+          line: 74
           column: 1
         end:
-          offset: 7671
-          line: 72
+          offset: 7722
+          line: 74
           column: 317
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7672
-          line: 73
+          offset: 7723
+          line: 75
           column: 1
         end:
-          offset: 7961
-          line: 73
+          offset: 8012
+          line: 75
           column: 290
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7962
-          line: 74
+          offset: 8013
+          line: 76
           column: 1
         end:
-          offset: 8236
-          line: 74
+          offset: 8287
+          line: 76
           column: 275
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 8237
-          line: 75
+          offset: 8288
+          line: 77
           column: 1
         end:
-          offset: 8512
-          line: 75
+          offset: 8563
+          line: 77
           column: 276
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 41680
-          line: 744
+          offset: 41298
+          line: 756
           column: 1
         end:
-          offset: 41950
-          line: 744
+          offset: 41568
+          line: 756
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 41951
-          line: 745
+          offset: 41569
+          line: 757
           column: 1
         end:
-          offset: 42251
-          line: 745
+          offset: 41869
+          line: 757
           column: 301
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 42252
-          line: 746
+          offset: 41870
+          line: 758
           column: 1
         end:
-          offset: 42472
-          line: 746
+          offset: 42090
+          line: 758
           column: 221
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 42473
-          line: 747
+          offset: 42091
+          line: 759
           column: 1
         end:
-          offset: 42709
-          line: 747
+          offset: 42327
+          line: 759
           column: 237
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 42710
-          line: 748
+          offset: 42328
+          line: 760
           column: 1
         end:
-          offset: 43035
-          line: 748
+          offset: 42653
+          line: 760
           column: 326
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 43036
-          line: 749
+          offset: 42654
+          line: 761
           column: 1
         end:
-          offset: 43315
-          line: 749
+          offset: 42933
+          line: 761
           column: 280
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55075
-          line: 794
+          offset: 55432
+          line: 807
           column: 1
         end:
-          offset: 55371
-          line: 794
+          offset: 55728
+          line: 807
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55372
-          line: 795
+          offset: 55729
+          line: 808
           column: 1
         end:
-          offset: 55638
-          line: 795
+          offset: 55995
+          line: 808
           column: 267
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55639
-          line: 796
+          offset: 55996
+          line: 809
           column: 1
         end:
-          offset: 55926
-          line: 796
+          offset: 56283
+          line: 809
           column: 288
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 55927
-          line: 797
+          offset: 56284
+          line: 810
           column: 1
         end:
-          offset: 56194
-          line: 797
+          offset: 56551
+          line: 810
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56195
-          line: 798
+          offset: 56552
+          line: 811
           column: 1
         end:
-          offset: 56483
-          line: 798
+          offset: 56840
+          line: 811
           column: 289
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56484
-          line: 799
+          offset: 56841
+          line: 812
           column: 1
         end:
-          offset: 56744
-          line: 799
+          offset: 57101
+          line: 812
           column: 261
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 56745
-          line: 800
+          offset: 57102
+          line: 813
           column: 1
         end:
-          offset: 57061
-          line: 800
+          offset: 57418
+          line: 813
           column: 317
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57062
-          line: 801
+          offset: 57419
+          line: 814
           column: 1
         end:
-          offset: 57402
-          line: 801
+          offset: 57759
+          line: 814
           column: 341
     - pointer: "/validation_rules/8"
       rule_id: "validation_rule_9"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57403
-          line: 802
+          offset: 57760
+          line: 815
           column: 1
         end:
-          offset: 57710
-          line: 802
+          offset: 58067
+          line: 815
           column: 308
     - pointer: "/validation_rules/9"
       rule_id: "validation_rule_10"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57711
-          line: 803
+          offset: 58068
+          line: 816
           column: 1
         end:
-          offset: 57971
-          line: 803
+          offset: 58328
+          line: 816
           column: 261
     - pointer: "/validation_rules/10"
       rule_id: "validation_rule_11"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 57972
-          line: 804
+          offset: 58329
+          line: 817
           column: 1
         end:
-          offset: 58222
-          line: 804
+          offset: 58579
+          line: 817
           column: 251
     - pointer: "/validation_rules/11"
       rule_id: "validation_rule_12"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58223
-          line: 805
+          offset: 58580
+          line: 818
           column: 1
         end:
-          offset: 58457
-          line: 805
+          offset: 58814
+          line: 818
           column: 235
     - pointer: "/validation_rules/12"
       rule_id: "validation_rule_13"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58458
-          line: 806
+          offset: 58815
+          line: 819
           column: 1
         end:
-          offset: 58726
-          line: 806
+          offset: 59083
+          line: 819
           column: 269
     - pointer: "/validation_rules/13"
       rule_id: "validation_rule_14"
       identity_kind: "explicit"
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 58727
-          line: 807
+          offset: 59084
+          line: 820
           column: 1
         end:
-          offset: 58985
-          line: 807
+          offset: 59342
+          line: 820
           column: 259
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6258
-          line: 64
+          offset: 6309
+          line: 66
           column: 1
         end:
-          offset: 6279
-          line: 64
+          offset: 6330
+          line: 66
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6281
-          line: 66
+          offset: 6332
+          line: 68
           column: 1
         end:
-          offset: 6862
-          line: 66
+          offset: 6913
+          line: 68
           column: 582
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6864
-          line: 68
+          offset: 6915
+          line: 70
           column: 1
         end:
-          offset: 7282
-          line: 68
+          offset: 7333
+          line: 70
           column: 419
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7355
-          line: 72
+          offset: 7406
+          line: 74
           column: 1
         end:
-          offset: 7671
-          line: 72
+          offset: 7722
+          line: 74
           column: 317
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7672
-          line: 73
+          offset: 7723
+          line: 75
           column: 1
         end:
-          offset: 7961
-          line: 73
+          offset: 8012
+          line: 75
           column: 290
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 7962
-          line: 74
+          offset: 8013
+          line: 76
           column: 1
         end:
-          offset: 8236
-          line: 74
+          offset: 8287
+          line: 76
           column: 275
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 8237
-          line: 75
+          offset: 8288
+          line: 77
           column: 1
         end:
-          offset: 8512
-          line: 75
+          offset: 8563
+          line: 77
           column: 276
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 8540
-          line: 79
+          offset: 8591
+          line: 81
           column: 1
         end:
-          offset: 9785
-          line: 86
+          offset: 9836
+          line: 88
           column: 221
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41567"
+      unit_id: "normative_41185"
       source_span:
         start:
-          offset: 41567
-          line: 740
+          offset: 41185
+          line: 752
           column: 1
         end:
-          offset: 41607
-          line: 740
+          offset: 41225
+          line: 752
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54980"
+      unit_id: "normative_55337"
       source_span:
         start:
-          offset: 54980
-          line: 790
+          offset: 55337
+          line: 803
           column: 1
         end:
-          offset: 55002
-          line: 790
+          offset: 55359
+          line: 803
           column: 23
     - code: "SNAPSHOT_RULE_ID_DISAMBIGUATED"
       message: "Snapshot-local candidate \"system_boundary_rule_1\" was disambiguated to \"system_boundary_rule_1_snapshot\"; authored explicit ID \"system_boundary_rule_1\" and all other authored explicit IDs remain unchanged."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6281
-          line: 66
+          offset: 6332
+          line: 68
           column: 1
         end:
-          offset: 6862
-          line: 66
+          offset: 6913
+          line: 68
           column: 582
     - code: "SNAPSHOT_RULE_ID_DISAMBIGUATED"
       message: "Snapshot-local candidate \"system_boundary_rule_2\" was disambiguated to \"system_boundary_rule_2_snapshot\"; authored explicit ID \"system_boundary_rule_2\" and all other authored explicit IDs remain unchanged."
-      unit_id: "normative_6258"
+      unit_id: "normative_6309"
       source_span:
         start:
-          offset: 6864
-          line: 68
+          offset: 6915
+          line: 70
           column: 1
         end:
-          offset: 7282
-          line: 68
+          offset: 7333
+          line: 70
           column: 419
 projection_metadata:
   contract_version: "2"
@@ -1881,5 +1890,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dfda8eab19d14f5ec23ee8f50dd0829cda641d6c318d3b555cf80fc17bf2845e"
-  generated_content_sha256: "sha256:ef98889ecc58f123b437ad17c641cb33accf10ada8f92a7452aec5e400a955b1"
+    sha256: "sha256:cb50b4534d6066a7156d1bc4cda484dac57e40bc1692bd78bcdfa7398562f7b4"
+  generated_content_sha256: "sha256:7f0670d6e839562f72f18e94e0147db58b0f3ae5690a181d00afd21422d127d0"

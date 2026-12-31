@@ -101,13 +101,15 @@ Nikon describes assembly/adjustment and performance evaluation as manufacturing 
 
 inclusion_condition: A CMOS module is fitted and purchased separately from the populated board. CCD designs require their own separately identified sensor row.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: CMOS image sensor module
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed module mass, including substrate and package, divided by accepted assembly net mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources: `nikon-z8-reference-guide`
@@ -116,13 +118,15 @@ inclusion_condition: A CMOS module is fitted and purchased separately from the p
 
 inclusion_condition: A populated camera board crosses the site boundary; identify every device already included in that board.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Populated digital-camera circuit-board assembly
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed populated-board mass divided by accepted assembly net mass; include mounted electronic devices exactly once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources:
@@ -131,13 +135,15 @@ inclusion_condition: A populated camera board crosses the site boundary; identif
 
 inclusion_condition: A finished enclosure is received from a supplier; record its material composition and surface finish.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Finished digital-camera housing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed finished-housing mass divided by accepted assembly net mass; add separate records if fabrication moves on site.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources:
@@ -146,13 +152,15 @@ inclusion_condition: A finished enclosure is received from a supplier; record it
 
 inclusion_condition: An integral objective or specified kit lens is included; omit with evidence for a body-only configuration.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Digital-camera objective lens assembly
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed complete lens-assembly mass divided by accepted net configuration mass; do not add its upstream glass a second time.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources:
@@ -161,13 +169,15 @@ inclusion_condition: An integral objective or specified kit lens is included; om
 
 inclusion_condition: The declared camera has an LCD module supplied separately; other display technologies require their own atomic row.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Digital-camera LCD display module
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed assembled LCD-module mass divided by accepted assembly net mass, including its attached controller when supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources: `nikon-z8-reference-guide`
@@ -176,13 +186,15 @@ inclusion_condition: The declared camera has an LCD module supplied separately; 
 
 inclusion_condition: The net configuration includes a supplied operating lithium-ion battery; it may be fitted or travel with the camera to packing. Record other chemistries separately.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Rechargeable lithium-ion camera battery pack
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed complete pack mass, including enclosure and protection circuit, divided by accepted assembly net mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources: `cipa-camera-battery-guidance`; `nikon-z8-reference-guide`
@@ -191,13 +203,15 @@ inclusion_condition: The net configuration includes a supplied operating lithium
 
 inclusion_condition: Separately issued steel screws are used and not already counted inside purchased assemblies.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Steel screw `895204f6-6425-4814-afc5-cb97e530e892`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net issued screw mass divided by accepted assembly net mass; retain grade, coating and size records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_components`
 - Sources:
@@ -206,13 +220,15 @@ inclusion_condition: Separately issued steel screws are used and not already cou
 
 inclusion_condition: Electricity supplies assembly, firmware loading, optical tests, rework or attributable shared room services.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered and justified allocated MJ divided by accepted assembly net mass; include failed test attempts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_energy`
 - Sources:
@@ -233,13 +249,15 @@ No exchange is prescribed for the base route in this group; collect and add any 
 
 inclusion_condition: The configured camera passes imaging acceptance and leaves assembly unboxed; any included kit lens and operating battery accompany it.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Digital cameras `9e283879-4269-4280-9b6e-8f09891ec5ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Accepted net configuration mass divided by the same process output mass; record paired transfer to packing.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_camera_transfer`
 - Sources:
@@ -250,13 +268,15 @@ inclusion_condition: The configured camera passes imaging acceptance and leaves 
 
 inclusion_condition: A failed camera leaves the boundary as waste after rework is ruled out. Separately removed batteries or parts require separate waste rows.
 
+Source basis — per 1 kg accepted unpackaged net camera configuration.
+
 - Selected flow: Discarded digital camera
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed discarded-camera mass after identified removals divided by accepted assembly net mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_waste`
 - Sources:
@@ -275,13 +295,15 @@ No exchange is prescribed for the base route in this group; collect and add any 
 
 inclusion_condition: Receive the same accepted unboxed configuration from assembly; this is an internal product link, not a new purchase.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Digital cameras `9e283879-4269-4280-9b6e-8f09891ec5ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Matched incoming net configuration mass divided by released net mass, with stock and rejected transfers reconciled.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_camera_transfer`
 - Sources:
@@ -290,13 +312,15 @@ inclusion_condition: Receive the same accepted unboxed configuration from assemb
 
 inclusion_condition: A corrugated shipping or sales box is consumed for the supplied configuration.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed converted-box mass divided by released net camera mass; retain carton grade and recycled-content evidence.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources:
@@ -305,13 +329,15 @@ inclusion_condition: A corrugated shipping or sales box is consumed for the supp
 
 inclusion_condition: A moulded-pulp protective insert is used in the package.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Molded pulp packaging insert `2452c680-7e60-4e7d-b170-fb98ac7a9fe2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed insert mass divided by released net camera mass; do not combine it with paper leaflets or plastic inserts.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources:
@@ -320,13 +346,15 @@ inclusion_condition: A moulded-pulp protective insert is used in the package.
 
 inclusion_condition: An LDPE bag is used for the camera or one supplied accessory; verify the polymer grade.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Low-density polyethylene packaging bag
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed bag mass divided by released net camera mass; record separately from other polymer packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources:
@@ -335,13 +363,15 @@ inclusion_condition: An LDPE bag is used for the camera or one supplied accessor
 
 inclusion_condition: The regional supplied-accessory list includes a USB cable; declare connector types and length.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: USB cable
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Mass of supplied complete USB cables divided by released net camera mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources: `nikon-z8-reference-guide`
@@ -350,13 +380,15 @@ inclusion_condition: The regional supplied-accessory list includes a USB cable; 
 
 inclusion_condition: A dedicated charger is supplied; separately sold chargers are outside this product package.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Camera lithium-ion battery charger
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed complete charger mass divided by released net camera mass; identify included mains leads and avoid duplicate counting.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources: `nikon-z8-reference-guide`
@@ -365,13 +397,15 @@ inclusion_condition: A dedicated charger is supplied; separately sold chargers a
 
 inclusion_condition: A finished camera neck strap is supplied with the declared configuration.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Camera neck strap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Consumed strap mass, including buckles, divided by released net camera mass; record textile and trim composition.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_items`
 - Sources: `nikon-z8-reference-guide`
@@ -380,13 +414,15 @@ inclusion_condition: A finished camera neck strap is supplied with the declared 
 
 inclusion_condition: Packing equipment consumes electricity; shared meters are apportioned once with assembly.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: Metered and allocated packing MJ divided by released net camera mass; manual-only packing records demonstrated absence.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_energy`
 - Sources:
@@ -407,13 +443,15 @@ No exchange is prescribed for the base route in this group; collect and add any 
 
 inclusion_condition: The tested camera configuration is released in its declared package state at the factory gate.
 
+Output measurement — Released net camera mass divided by itself, giving the 1 kg reference output; retain camera count and gross shipping mass separately. Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Digital cameras `9e283879-4269-4280-9b6e-8f09891ec5ed`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Released net camera mass divided by itself, giving the 1 kg reference output; retain camera count and gross shipping mass separately.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release`
 - Sources:
@@ -424,13 +462,15 @@ inclusion_condition: The tested camera configuration is released in its declared
 
 inclusion_condition: Damaged or trimmed corrugated board leaves packing as a separately collected waste.
 
+Source basis — per 1 kg released net camera configuration.
+
 - Selected flow: Segregated corrugated-board waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Weighed segregated corrugated-board waste divided by released net camera mass; disclose moisture and contamination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released net camera configuration
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_waste`
 - Sources:
@@ -456,14 +496,14 @@ The test-time and cohort conventions are foreground protocols of this PCR, not m
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_components | assembly | Individual purchased components | BOM and stock ledger | model; revision; part_id; item_mass; issues; returns; opening_stock; closing_stock; supplier; integrated_subparts | Weigh representative parts; reconcile released BOM with stores and supplier declarations | kg and item count | Each lot and BOM revision | Entire declared production period including failed lots | Assembly line and supplying stores | Determine consumed mass for each part separately and divide by accepted assembly net mass | Scale calibration; invoice; signed BOM; stock reconciliation |
-| cp_assembly_energy | assembly | Electricity | Meter and equipment log | meter_id; opening_MJ; closing_MJ; model; powered_test_time; measured_load; idle_time; allocation_driver | Submeter assembly, firmware loading, optical testing and attributable room services; reconcile shared supply | MJ; kWh; h | Each shift and model change | Same period as accepted-output records | Assembly and test equipment plus declared shared services | Allocate measured interval energy once, then divide by accepted assembly net mass | Meter calibration; station logs; reconciliation to utility meter |
-| cp_camera_transfer | assembly | Accepted camera and internal transfer | Acceptance and stock record | serial_or_lot; model; net_configuration; accepted_count; accepted_mass; transfer_mass; stock_change; rework_status | Weigh accepted configuration and pair transfer records with packing receipt | kg and camera count | Each lot transfer | Same reporting period with opening/closing work in progress | Assembly exit and packing receipt | Match paired net mass and batch; calculate transfer per destination output without double counting | Acceptance tests; scale evidence; two-sided transfer ledger |
-| cp_assembly_waste | assembly | Discarded digital camera | Waste transfer record | lot; failure_reason; net_mass; battery_present; removed_parts; destination; treatment | Weigh discarded cameras after recording separately removed components; retain contractor ticket | kg | Each disposal shipment | Same cohort as assembly consumption | Reject area to off-site recipient | Sum actual discarded camera mass separately from rework and normalize by accepted assembly mass | Waste ticket; dismantling ledger; recipient treatment evidence |
-| cp_packing_items | packing | Each supplied accessory or package article | Packing BOM and stock ledger | model; sales_region; item_id; issued_count; returned_count; item_mass; opening_stock; closing_stock | Weigh each item; check regional package contents and issued stock | kg and item count | Each packing lot and configuration change | Same period as camera release | Packing line and stores | Consume and normalize each item separately by released net camera mass | Scale check; packing BOM; regional content declaration |
-| cp_packing_energy | packing | Electricity | Meter log | meter_id; interval_energy; model; line_time; allocation_driver | Measure packing/sealing line energy and reconcile its share of common supply | MJ; kWh | Each shift | Same reporting period | Packing equipment | Normalize measured allocated energy by released net camera mass | Meter check; shift log; no overlap with assembly meter |
+| cp_components | assembly | Individual purchased components | BOM and stock ledger | model; revision; part_id; item_mass; issues; returns; opening_stock; closing_stock; supplier; integrated_subparts | Weigh representative parts; reconcile released BOM with stores and supplier declarations. Determine consumed mass for each part separately and divide by accepted assembly net mass | kg and item count | Each lot and BOM revision | Entire declared production period including failed lots | Assembly line and supplying stores | per 1 kg reference flow | Scale calibration; invoice; signed BOM; stock reconciliation |
+| cp_assembly_energy | assembly | Electricity | Meter and equipment log | meter_id; opening_MJ; closing_MJ; model; powered_test_time; measured_load; idle_time; allocation_driver | Submeter assembly, firmware loading, optical testing and attributable room services; reconcile shared supply. Allocate measured interval energy once, then divide by accepted assembly net mass | MJ; kWh; h | Each shift and model change | Same period as accepted-output records | Assembly and test equipment plus declared shared services | per 1 kg reference flow | Meter calibration; station logs; reconciliation to utility meter |
+| cp_camera_transfer | assembly | Accepted camera and internal transfer | Acceptance and stock record | serial_or_lot; model; net_configuration; accepted_count; accepted_mass; transfer_mass; stock_change; rework_status | Weigh accepted configuration and pair transfer records with packing receipt. Match paired net mass and batch; calculate transfer per destination output without double counting | kg and camera count | Each lot transfer | Same reporting period with opening/closing work in progress | Assembly exit and packing receipt | per 1 kg reference flow | Acceptance tests; scale evidence; two-sided transfer ledger |
+| cp_assembly_waste | assembly | Discarded digital camera | Waste transfer record | lot; failure_reason; net_mass; battery_present; removed_parts; destination; treatment | Weigh discarded cameras after recording separately removed components; retain contractor ticket. Sum actual discarded camera mass separately from rework and normalize by accepted assembly mass | kg | Each disposal shipment | Same cohort as assembly consumption | Reject area to off-site recipient | per 1 kg reference flow | Waste ticket; dismantling ledger; recipient treatment evidence |
+| cp_packing_items | packing | Each supplied accessory or package article | Packing BOM and stock ledger | model; sales_region; item_id; issued_count; returned_count; item_mass; opening_stock; closing_stock | Weigh each item; check regional package contents and issued stock. Consume and normalize each item separately by released net camera mass | kg and item count | Each packing lot and configuration change | Same period as camera release | Packing line and stores | per 1 kg reference flow | Scale check; packing BOM; regional content declaration |
+| cp_packing_energy | packing | Electricity | Meter log | meter_id; interval_energy; model; line_time; allocation_driver | Measure packing/sealing line energy and reconcile its share of common supply. Normalize measured allocated energy by released net camera mass | MJ; kWh | Each shift | Same reporting period | Packing equipment | per 1 kg reference flow | Meter check; shift log; no overlap with assembly meter |
 | cp_release | packing | Finished camera | Release ledger | model; accepted_count; net_mass; accessory_mass; packaging_mass; shipped_gross_mass; opening_stock; closing_stock | Weigh net configuration and packaged units separately; reconcile release count | kg and camera count | Each released lot | Entire reporting period | Factory gate | Sum released net camera mass; retain count-to-mass and gross-mass reconciliation | Release authorization; scale calibration; shipment record |
-| cp_packing_waste | packing | Corrugated-board waste | Waste ledger | dry_mass; moisture_state; carton_grade; source_lot; contamination; destination | Weigh segregated cardboard and retain collection ticket | kg | Each waste pickup | Same period as packing records | Packing area to recipient | Normalize discarded corrugated board by released net camera mass | Weighbridge or scale record; waste ticket |
+| cp_packing_waste | packing | Corrugated-board waste | Waste ledger | dry_mass; moisture_state; carton_grade; source_lot; contamination; destination | Weigh segregated cardboard and retain collection ticket. Normalize discarded corrugated board by released net camera mass | kg | Each waste pickup | Same period as packing records | Packing area to recipient | per 1 kg reference flow | Weighbridge or scale record; waste ticket |
 
 ### Calculation Rules
 
@@ -474,6 +514,7 @@ The test-time and cohort conventions are foreground protocols of this PCR, not m
 | `calc_transfer` | assembly to packing link | Packing demand for accepted camera = matched incoming net mass / released net mass. Scale assembly by that demand and cancel the linked intermediate exchange at aggregation | cp_camera_transfer; cp_release; work-in-progress and reject records | Internally consistent linked manufacturing model | |
 | `calc_count` | downstream unit conversion | Inventory per camera = inventory per kg multiplied by measured net kg per camera of the same configuration | cp_release; normalized inventory | Per-camera dataset with declared mass basis | |
 | `calc_yield` | assembly acceptance | Acceptance yield = accepted camera count / started camera count for a closed cohort; retain work-in-progress and rework records to explain the denominator | cp_camera_transfer; production-start log | Observed cohort yield, without an assumed category value | |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

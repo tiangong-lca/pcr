@@ -33,7 +33,7 @@ The foreground starting point is purchased finished components received at the a
 | How much | 1 kg net finished machine as production declared unit; record kg per complete machine |
 | How well | Meets the model-specific acceptance test for keyboard response and print or text-processing function |
 | How long or cycle | One production batch; lifetime service is outside this partial inventory and must be defined for a life-cycle comparison |
-| reference_flow_link | reference_product: 1 kg; multiply by measured machine mass for a per-machine inventory |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -45,6 +45,8 @@ The foreground starting point is purchased finished components received at the a
 | Required qualifiers | model; mechanical/electric/electronic drive; print technology; text storage and display configuration; kg per machine; supplied accessories; acceptance criteria; geography; production period; component starting boundary |
 
 Declare every qualifier in dataset metadata. A mass-normalized factory dataset is not a functional equivalence claim: comparisons require the same text output, quality, duty cycle, lifetime and downstream boundary.
+
+Product and gate — reference_product: 1 kg; multiply by measured machine mass for a per-machine inventory
 
 ## 4. Measurement and Unit Rules
 
@@ -95,7 +97,7 @@ Include when a complete keyboard assembly is purchased; include its fitted keys 
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -109,7 +111,7 @@ Include the complete purchased printing assembly; disclose platen, type element,
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -123,7 +125,7 @@ Include the purchased enclosure; declare material composition and exclude conten
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -137,7 +139,7 @@ Include only when a separate small drive motor is installed; verify rated output
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -151,7 +153,7 @@ Include only when a separate populated control board is installed; component mas
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -165,7 +167,7 @@ Include only when a separate LCD module is installed; record size, backlight and
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -179,7 +181,7 @@ Include only when a separate power supply unit is installed; declare voltage, ra
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -193,7 +195,7 @@ Measure electricity for receiving, assembly, adjustment, test and packing, inclu
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_energy`
@@ -207,7 +209,7 @@ Include when corrugated shipping boxes cross the boundary; exclude box mass from
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -220,12 +222,14 @@ Include when corrugated shipping boxes cross the boundary; exclude box mass from
 
 Record accepted finished-machine net mass; disclose installed accessories and exclude transport packaging.
 
+Output measurement — Collect batch quantity and normalize by accepted net machine mass; reference output equals 1 kg after normalization.
+
 - Selected flow: Typewriters and word-processing machines `23a1e086-b873-4bcc-89a9-e300fab7eef6`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect batch quantity and normalize by accepted net machine mass; reference output equals 1 kg after normalization.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_material`
@@ -241,7 +245,7 @@ Include when segregated rejected steel components leave assembly as scrap; recor
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
@@ -255,7 +259,7 @@ Include one segregated non-hazardous rejected-plastic stream; declare polymer an
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
@@ -269,7 +273,7 @@ Include when populated boards are rejected; declare hazardous classification, co
 - Amount rule: Collect actual batch quantity for this exchange; normalize by accepted net machine mass. Absence requires a documented not-applicable decision.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_waste`
@@ -284,13 +288,15 @@ Include when populated boards are rejected; declare hazardous classification, co
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_material | machine_assembly | Component, packaging and reference mass | BOM and batch acceptance | model, component code, issued/returned kg, stock change, accepted count, net kg per machine, included subcomponents | Weigh representative model components and reconcile issued material with stores and accepted production | kg | Each batch | Declared representative production period | Declared assembly site | Net issued kg divided by accepted net output kg; output kg is count times measured kg per machine | Calibrations, BOM revision and test acceptance records |
-| cp_energy | machine_assembly | Assembly electricity | Submeter and facility invoice | meter id, start/end kWh, line hours, facility total, allocation share, output kg | Meter the line; reconcile overhead shares to the facility total | MJ | Each batch or reconciled reporting period | Same period as production | Same site | Net kWh times 3.6 divided by accepted output kg | Meter calibration, invoices and allocation rationale |
-| cp_waste | machine_assembly | Segregated rejects | Weigh tickets and transfer notes | stream id, material, hazardous status, kg, date, destination, stock change, output kg | Weigh each waste stream separately; reconcile dispatch and storage changes | kg | Each dispatch and batch reconciliation | Same production period | Same site | Generated waste kg divided by accepted output kg | Scale records, transfer notes and destination evidence |
+| cp_material | machine_assembly | Component, packaging and reference mass | BOM and batch acceptance | model, component code, issued/returned kg, stock change, accepted count, net kg per machine, included subcomponents | Weigh representative model components and reconcile issued material with stores and accepted production. Net issued kg divided by accepted net output kg; output kg is count times measured kg per machine | kg | Each batch | Declared representative production period | Declared assembly site | per 1 kg reference flow | Calibrations, BOM revision and test acceptance records |
+| cp_energy | machine_assembly | Assembly electricity | Submeter and facility invoice | meter id, start/end kWh, line hours, facility total, allocation share, output kg | Meter the line; reconcile overhead shares to the facility total. Net kWh times 3.6 divided by accepted output kg | MJ | Each batch or reconciled reporting period | Same period as production | Same site | per 1 kg reference flow | Meter calibration, invoices and allocation rationale |
+| cp_waste | machine_assembly | Segregated rejects | Weigh tickets and transfer notes | stream id, material, hazardous status, kg, date, destination, stock change, output kg | Weigh each waste stream separately; reconcile dispatch and storage changes. Generated waste kg divided by accepted output kg | kg | Each dispatch and batch reconciliation | Same production period | Same site | per 1 kg reference flow | Scale records, transfer notes and destination evidence |
 
 ### Calculation Rules
 

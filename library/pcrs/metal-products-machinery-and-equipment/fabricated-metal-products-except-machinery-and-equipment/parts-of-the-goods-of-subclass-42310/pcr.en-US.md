@@ -35,11 +35,11 @@ The representative route is manufacture of an accepted low-alloy-steel reactor p
 | How much | 1 kg net mass of accepted finished part |
 | How well | Conforms to the declared drawing revision, material specification, safety classification, dimensional and other critical-characteristic acceptance criteria, with complete manufacturing and inspection traceability |
 | How long or cycle | One completed manufacturing and acceptance cycle; service life and reactor operation are outside this cradle-to-gate reference |
-| reference_flow_link | The accepted net product mass reported by `final_reactor_part` is normalized to exactly 1 kg |
+| reference_flow_link | `final_reactor_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished nuclear-reactor part (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The representative route is manufacture of an accepted low-alloy-steel reactor p
 | Required qualifiers | part designation and drawing revision; reactor type and intended application; safety class or declared non-safety classification; material grade and forging specification; manufacturing route and special-process status; acceptance criteria and release status; net-mass basis; manufacturing site, geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The accepted net product mass reported by `final_reactor_part` is normalized to exactly 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record the qualified low-alloy steel forging that crosses the factory-gate bound
 - Amount rule: measured accepted mass of the qualified forging consumed for the declared accepted part output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -122,7 +124,7 @@ Record purchased electricity metered or physically allocated to material verific
 - Amount rule: metered electricity or physically allocated electricity for the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -137,7 +139,7 @@ Record process water that crosses the boundary for machining, grinding, rinsing 
 - Amount rule: measured make-up and once-through process water entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -162,7 +164,7 @@ Record separated low-alloy steel chips and turnings leaving this process for rec
 - Amount rule: measured mass of low-alloy steel machining chips leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -179,7 +181,7 @@ Record measured particulate matter released directly to air after installed capt
 - Amount rule: measured or permit-inventory mass emitted directly from shaping and machining to unspecified air
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -200,7 +202,7 @@ Record electricity used by thermal cutting, resistance heating, furnace auxiliar
 - Amount rule: metered electricity or physically allocated electricity for included thermal operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -215,7 +217,7 @@ Record gaseous natural gas entering on-site furnaces or burners for the included
 - Amount rule: metered gaseous natural gas delivered to the included furnace or burner
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_gas`
@@ -230,7 +232,7 @@ Record industrial oxygen supplied to an oxygen-fuel cutting operation when that 
 - Amount rule: metered or supplier-invoiced industrial oxygen consumed by thermal cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gas`
@@ -257,7 +259,7 @@ Record only direct fossil carbon dioxide released by on-site natural-gas combust
 - Amount rule: measured or site emissions-inventory mass of direct fossil carbon dioxide from the included on-site burner
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -278,7 +280,7 @@ Record electricity used by bath heating, circulation, filtration, ventilation an
 - Amount rule: metered electricity or physically allocated electricity for the alkaline-cleaning process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -293,7 +295,7 @@ Record process water used to make up the sodium-hydroxide bath and for associate
 - Amount rule: measured make-up and rinse water entering the included alkaline-cleaning process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -308,7 +310,7 @@ Record the mass of sodium hydroxide product added to the cleaning bath. Declare 
 - Amount rule: supplier-invoiced or batch-record mass of sodium hydroxide added to the bath
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_chemical`
@@ -333,7 +335,7 @@ Record the spent sodium-hydroxide cleaning bath when it leaves the process for t
 - Amount rule: measured mass of waste alkaline liquor leaving the included cleaning process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -356,7 +358,7 @@ Record electricity used by non-destructive examination, dimensional inspection, 
 - Amount rule: metered electricity or physically allocated electricity for inspection and acceptance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -371,7 +373,7 @@ Record process water added for hydrostatic testing when the declared acceptance 
 - Amount rule: measured make-up water entering the hydrostatic test system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -389,12 +391,14 @@ Record process water added for hydrostatic testing when the declared acceptance 
 
 Record only product mass released after the declared critical characteristics, inspection status and manufacturing records satisfy the acceptance plan. Rejected or unreleased parts are not reference product.
 
+Output measurement — exactly 1 kg after normalizing the collected accepted net product mass.
+
 - Selected flow: Finished nuclear-reactor part (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg after normalizing the collected accepted net product mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished nuclear-reactor part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_accepted_output`
@@ -415,18 +419,20 @@ Record only product mass released after the declared critical characteristics, i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `material_shaping` | qualified forging input | receiving record, bill of material and material certificate | part_id; drawing_revision; heat_or_lot; material_grade; product_state; received_mass_kg; accepted_mass_kg; certificate_id | reconcile receiving scale data, BOM issues and certificate traceability to the accepted part lot | kg | per receipt and production lot | complete declared reference period | all sites supplying the foreground part | sum accepted forging mass consumed; subtract only documented returns that leave unused | calibrated scale record; certificate; material acceptance and traceability record |
-| `cp_electricity` | all included processes | process electricity | revenue meter, submeter or equipment energy record | meter_id; process_id; start_reading; end_reading; unit; allocation_driver; accepted_output_kg | prefer process submetering; otherwise physically allocate a common meter using a documented causal driver | kWh and MJ | per batch or monthly | at least 12 consecutive representative months, or the complete campaign for one-off manufacture | all foreground manufacturing and acceptance sites | sum by process and convert kWh to MJ before normalization | meter calibration; bills; allocation worksheet; outage and anomaly log |
-| `cp_water` | `material_shaping`; `alkaline_cleaning`; `inspection_acceptance` | process-water input | meter, tank or batch record | source; process_id; volume_or_mass; unit; density; reference_conditions; reuse_volume; discharge_destination | measure boundary-crossing make-up and once-through water; exclude internal recirculation from repeated counting | kg, with original m3 retained when applicable | per batch or monthly | same period as accepted output | all foreground sites using water | sum net boundary input by process and normalize | meter calibration; batch sheet; density or conversion record; water balance |
-| `cp_fuel_gas` | `thermal_operations` | natural-gas input | gas meter or supplier invoice | meter_id; volume_m3; pressure; temperature; dry_wet_basis; composition; process_share | meter gas delivered to included burners or physically allocate a common meter | m3 | per batch or monthly | same period as accepted output | included foreground furnaces and burners | sum at a common declared reference condition and normalize | calibrated meter; invoice reconciliation; allocation worksheet |
-| `cp_process_gas` | `thermal_operations` | industrial-oxygen input | cylinder, bulk-tank or flowmeter record | supplier; purity; delivery_mode; volume_m3; pressure; temperature; process_id | reconcile supplier deliveries and stock change or use a calibrated process flowmeter | m3 | per batch or delivery period | same period as accepted output | included thermal-cutting operations | deliveries plus opening stock minus closing stock, allocated to the process and normalized | invoices; stock record; meter calibration; reference-condition record |
-| `cp_process_chemical` | `alkaline_cleaning` | sodium-hydroxide input | batch formulation and purchasing record | product_state; concentration; solution_mass_kg; sodium_hydroxide_mass_kg; bath_id; additions; carryover | calculate pure sodium-hydroxide product mass from verified product concentration and batch additions | kg | per bath and batch | same period as accepted output | included alkaline-cleaning lines | sum sodium-hydroxide mass, not total solution mass, and normalize | safety data sheet; certificate; calibrated scale; batch sheet; concentration check |
-| `cp_waste` | `material_shaping`; `alkaline_cleaning` | separated machining chips or waste alkaline liquor | weighbridge, container scale and waste manifest | row_id; waste_identity; mass_kg; container_tare; date; destination; hazardous_classification; pH_or_contaminants | weigh each separated waste stream before off-site transfer; subtract container tare | kg | per container or shipment | same period as accepted output | all foreground waste collection points | sum by atomic waste identity and destination and normalize | calibrated scale; waste manifest; composition or pH evidence; destination receipt |
-| `cp_direct_emissions` | `material_shaping`; `thermal_operations` | direct particulate matter or fossil carbon dioxide | stack test, continuous monitor or regulated site emissions inventory | flow_identity; source_id; concentration; flow_rate; operating_time; measured_mass_kg; control_status; method | use source-specific measurements where available; otherwise use the site's documented emissions inventory without importing upstream emissions | kg | per monitoring event with period aggregation | same period as accepted output and representative operating conditions | all direct foreground emission points | aggregate by elementary-flow identity and source, then normalize | method report; calibration; operating log; control-equipment status; emissions inventory reconciliation |
+| `cp_material_bom` | `material_shaping` | qualified forging input | receiving record, bill of material and material certificate | part_id; drawing_revision; heat_or_lot; material_grade; product_state; received_mass_kg; accepted_mass_kg; certificate_id | reconcile receiving scale data, BOM issues and certificate traceability to the accepted part lot. sum accepted forging mass consumed; subtract only documented returns that leave unused | kg | per receipt and production lot | complete declared reference period | all sites supplying the foreground part | per 1 kg reference flow | calibrated scale record; certificate; material acceptance and traceability record |
+| `cp_electricity` | all included processes | process electricity | revenue meter, submeter or equipment energy record | meter_id; process_id; start_reading; end_reading; unit; allocation_driver; accepted_output_kg | prefer process submetering; otherwise physically allocate a common meter using a documented causal driver. sum by process and convert kWh to MJ before normalization | kWh and MJ | per batch or monthly | at least 12 consecutive representative months, or the complete campaign for one-off manufacture | all foreground manufacturing and acceptance sites | per 1 kg reference flow | meter calibration; bills; allocation worksheet; outage and anomaly log |
+| `cp_water` | `material_shaping`; `alkaline_cleaning`; `inspection_acceptance` | process-water input | meter, tank or batch record | source; process_id; volume_or_mass; unit; density; reference_conditions; reuse_volume; discharge_destination | measure boundary-crossing make-up and once-through water; exclude internal recirculation from repeated counting. sum net boundary input by process and normalize | kg, with original m3 retained when applicable | per batch or monthly | same period as accepted output | all foreground sites using water | per 1 kg reference flow | meter calibration; batch sheet; density or conversion record; water balance |
+| `cp_fuel_gas` | `thermal_operations` | natural-gas input | gas meter or supplier invoice | meter_id; volume_m3; pressure; temperature; dry_wet_basis; composition; process_share | meter gas delivered to included burners or physically allocate a common meter. sum at a common declared reference condition and normalize | m3 | per batch or monthly | same period as accepted output | included foreground furnaces and burners | per 1 kg reference flow | calibrated meter; invoice reconciliation; allocation worksheet |
+| `cp_process_gas` | `thermal_operations` | industrial-oxygen input | cylinder, bulk-tank or flowmeter record | supplier; purity; delivery_mode; volume_m3; pressure; temperature; process_id | reconcile supplier deliveries and stock change or use a calibrated process flowmeter. deliveries plus opening stock minus closing stock, allocated to the process and normalized | m3 | per batch or delivery period | same period as accepted output | included thermal-cutting operations | per 1 kg reference flow | invoices; stock record; meter calibration; reference-condition record |
+| `cp_process_chemical` | `alkaline_cleaning` | sodium-hydroxide input | batch formulation and purchasing record | product_state; concentration; solution_mass_kg; sodium_hydroxide_mass_kg; bath_id; additions; carryover | calculate pure sodium-hydroxide product mass from verified product concentration and batch additions. sum sodium-hydroxide mass, not total solution mass, and normalize | kg | per bath and batch | same period as accepted output | included alkaline-cleaning lines | per 1 kg reference flow | safety data sheet; certificate; calibrated scale; batch sheet; concentration check |
+| `cp_waste` | `material_shaping`; `alkaline_cleaning` | separated machining chips or waste alkaline liquor | weighbridge, container scale and waste manifest | row_id; waste_identity; mass_kg; container_tare; date; destination; hazardous_classification; pH_or_contaminants | weigh each separated waste stream before off-site transfer; subtract container tare. sum by atomic waste identity and destination and normalize | kg | per container or shipment | same period as accepted output | all foreground waste collection points | per 1 kg reference flow | calibrated scale; waste manifest; composition or pH evidence; destination receipt |
+| `cp_direct_emissions` | `material_shaping`; `thermal_operations` | direct particulate matter or fossil carbon dioxide | stack test, continuous monitor or regulated site emissions inventory | flow_identity; source_id; concentration; flow_rate; operating_time; measured_mass_kg; control_status; method | use source-specific measurements where available; otherwise use the site's documented emissions inventory without importing upstream emissions. aggregate by elementary-flow identity and source, then normalize | kg | per monitoring event with period aggregation | same period as accepted output and representative operating conditions | all direct foreground emission points | per 1 kg reference flow | method report; calibration; operating log; control-equipment status; emissions inventory reconciliation |
 | `cp_accepted_output` | `inspection_acceptance` | accepted finished part | production release and inspection dossier | part_id; drawing_revision; material_heat_or_lot; safety_class; acceptance_plan; inspection_results; release_status; net_mass_kg; release_date | weigh accepted clean part and reconcile identity to the released manufacturing dossier | kg | per released part or lot | complete declared reference period | all foreground release points | sum only accepted released net mass; use as normalization denominator | calibrated scale; material traceability; inspection and test records; signed release record |
 
 ### Calculation Rules

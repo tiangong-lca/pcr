@@ -37,11 +37,11 @@ This PCR excludes cellular or satellite mobile phones, corded-only telephone set
 | How much | The service associated with 1 kg of complete reference product mass for the declared configuration |
 | How well | The declared base and handset count, radio standard and band, network interface, charging arrangement, battery specification and replaceability, display/keypad functions and supplied accessories are preserved |
 | How long or cycle | One declared reference service life and use profile; manufacturing, distribution, use and end-of-life results are normalized to 1 kg of reference product mass |
-| reference_flow_link | 1 kg of Line telephone sets with cordless handsets `ec74af79-0aac-4d55-bf93-f30369e74bfb` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Line telephone sets with cordless handsets `ec74af79-0aac-4d55-bf93-f30369e74bfb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This PCR excludes cellular or satellite mobile phones, corded-only telephone set
 | Required qualifiers | base-station count; handset count; analogue, VoIP or hybrid landline interface; radio standard and operating frequency band; target market; external power-supply and charging-cradle configuration; rechargeable battery chemistry, capacity, standardized physical size, count and replaceability; display and keypad configuration; PCB count; housing materials; supplied cables and accessories; unpackaged product mass; packaging materials and masses; standby, call and charging power; reference service life and use profile |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of Line telephone sets with cordless handsets `ec74af79-0aac-4d55-bf93-f30369e74bfb`
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +112,7 @@ Record every populated PCB assembly supplied to the base station and handsets, i
 - Amount rule: measured supplier and incoming-inspection mass by PCB assembly type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -125,7 +127,7 @@ Record the display, keypad or mechanical buttons, microphones, loudspeakers and 
 - Amount rule: measured bill-of-material and supplier mass for each included subassembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -140,7 +142,7 @@ Record base-station, handset and charging-cradle housings by polymer, filler, fl
 - Amount rule: measured incoming mass by material and part family
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -155,7 +157,7 @@ Record battery count, chemistry, nominal voltage, capacity, standardized physica
 - Amount rule: measured supplied battery mass by chemistry and battery type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -170,7 +172,7 @@ Record each external power supply, integrated or separate charging cradle, line 
 - Amount rule: measured bill-of-material mass by component and configuration count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -185,7 +187,7 @@ Record metered electricity for assembly, programming, functional testing, chargi
 - Amount rule: allocated metered electricity for normal production divided by accepted unpackaged product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_energy_and_waste`
@@ -200,7 +202,7 @@ Record primary, secondary and transport packaging, inserts, labels and manuals b
 - Amount rule: measured packaging mass by material for the packaged reference configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -218,12 +220,14 @@ Record primary, secondary and transport packaging, inserts, labels and manuals b
 
 The accepted unpackaged set is the quantitative reference output. Packaging is reported as a separate input and downstream waste.
 
+Output measurement — exactly 1 kg after normalization.
+
 - Selected flow: Line telephone sets with cordless handsets `ec74af79-0aac-4d55-bf93-f30369e74bfb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -239,7 +243,7 @@ Record rejected electronics, housings, batteries, cables and packaging scrap sep
 - Amount rule: measured waste mass by waste stream, net of documented rework returned to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy_and_waste`
@@ -257,12 +261,14 @@ Record rejected electronics, housings, batteries, cables and packaging scrap sep
 
 Record each actual transport leg for the packaged set from the final logistics platform to the place of use.
 
+Source basis — per 1 kg accepted unpackaged set.
+
 - Selected flow: Mode-specific freight transport service
 - Flow property / unit: Transport service / tonne-km
 - Amount rule: packaged shipment mass in tonnes multiplied by route distance in km for each transport leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distribution_records`
@@ -287,7 +293,7 @@ Record the destination and treatment of packaging discarded before product use.
 - Amount rule: packaging input mass less documented reusable or returned packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg accepted unpackaged set
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_distribution_records`
@@ -310,7 +316,7 @@ Calculate electricity from measured base-station standby power and the declared 
 - Amount rule: sum of measured base standby power multiplied by hours in each handset-on-base and handset-off-base state, divided by 1,000
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: declared reference service life per 1 kg product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_mode_records`
@@ -334,7 +340,7 @@ For every separate cradle without base-station functionality, calculate electric
 - Amount rule: sum over every cradle of measured standby power multiplied by hours in each charged-handset-on and handset-off state, divided by 1,000
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: declared reference service life per 1 kg product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_mode_records`
@@ -358,7 +364,7 @@ Record active call power and charging power separately and calculate their elect
 - Amount rule: sum of measured active-call and charging power multiplied by corresponding hours, divided by 1,000
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: declared reference service life per 1 kg product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_mode_records`
@@ -373,7 +379,7 @@ Include replacement batteries required by the declared service-life scenario and
 - Amount rule: measured battery mass multiplied by the documented number of replacements in the service-life scenario
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: declared reference service life per 1 kg product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair_and_replacement_records`
@@ -398,7 +404,7 @@ Record spent batteries and other replaced parts by type, mass, collection route 
 - Amount rule: measured replacement waste mass corresponding to the declared replacement inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: declared reference service life per 1 kg product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_repair_and_replacement_records`
@@ -416,12 +422,14 @@ Record spent batteries and other replaced parts by type, mass, collection route 
 
 Record transport from the collection point to dismantling and final treatment using the declared geography and routes.
 
+Source basis — per 1 kg discarded reference product.
+
 - Selected flow: Mode-specific waste collection transport service
 - Flow property / unit: Transport service / tonne-km
 - Amount rule: transported waste mass in tonnes multiplied by route distance in km
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg discarded reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -438,7 +446,7 @@ Record the complete discarded set entering treatment, net of parts documented as
 - Amount rule: 1 kg reference product less documented reuse, with replacement wastes linked separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg product placed on the market
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -459,7 +467,7 @@ Record recovered metal, plastic, glass and other material outputs after dismantl
 - Amount rule: measured or documented treatment yield by material fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg discarded reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -476,7 +484,7 @@ Record separately removed batteries, relevant PCBs, displays, external cables, b
 - Amount rule: measured dismantling output mass by regulated fraction and final treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg discarded reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -495,16 +503,18 @@ Record separately removed batteries, relevant PCBs, displays, external cables, b
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_configuration_bom` | `final_assembly_and_packaging` | configuration, components and packaging | controlled BOM, supplier declaration and measured mass record | model and revision; base count; handset count; component and material identity; part and supplier; PCB count and mass; display/keypad/acoustic parts; housing material; battery chemistry, capacity, size, count and replaceability; power and charging equipment; cable/accessory count; product mass; packaging material and mass | Freeze one saleable configuration, verify against teardown or incoming inspection, weigh product and packaging separately, and reconcile the BOM | kg, count, V, Ah or Wh as applicable | each model revision and representative production batch | declared representative production period | every final assembly site and material supplier represented | normalize each mass to accepted unpackaged product kg; keep site and supplier strata before aggregation | signed BOM revision, scale calibration, supplier specification, teardown or incoming-inspection record and mass reconciliation |
-| `cp_assembly_energy_and_waste` | `final_assembly_and_packaging` | assembly electricity and waste | meter, invoice, production and waste records | meter start and end; production quantity and mass; accepted output; rejects; rework; waste stream and destination | Submeter where feasible; otherwise allocate documented site records using the approved allocation rule | kWh, kg | each production reporting period | declared period representative of normal production | every final assembly and test site represented | subtract documented non-product loads where separately metered, allocate shared loads, and divide by accepted product mass | meter and scale calibration, invoice reconciliation, production logs and waste transfer records |
-| `cp_distribution_records` | `distribution` | routes and packaging fate | shipment and logistics records | packaged mass; origin; destination; mode; distance; load factor; returned or reusable packaging; packaging treatment | Use actual shipment records; identify every leg and packaging handoff | kg, km, tonne-km | representative shipments and whenever routes change | declared sales and distribution period | target-market routes represented | calculate each leg separately and sum after normalization to unpackaged product kg | freight documents, route source, mass record and packaging return evidence |
-| `cp_power_mode_records` | `use_and_charging` | standby, call and charging electricity | laboratory power test and use-profile record | base and cradle count; firmware and factory settings; landline interface; radio standard and frequency band; supply voltage and frequency; handset position; battery state; display/audio mode; standby, call and charging power; stabilization and averaging interval; hours by mode; service life; electricity geography | Measure the saleable configuration with calibrated instruments and retain separate results for base standby with handset on and off, each separate cradle, active call and charging | W, h, kWh | each hardware, firmware, power-supply or configuration revision | test date plus declared service-life use scenario | each target-market electrical and radio configuration represented | calculate mode electricity separately, sum over the service life, and divide by unpackaged product mass | test report, instrument calibration, configuration photographs, firmware record and use-scenario source |
-| `cp_repair_and_replacement_records` | `use_and_charging` | batteries and replacement parts | service, warranty, supplier and scenario records | part type; battery chemistry, size, capacity and mass; replacement cause; replacement count; service-life timing; replaced-part destination | Use observed service records when available; otherwise declare the reviewed replacement scenario without presenting it as an observed rate | kg, count | each model and service-life scenario update | declared service life | target market and repair channel represented | multiply part mass by documented replacements and keep batteries separate from other parts | service logs, warranty summary, spare-part specification and scenario approval |
-| `cp_end_of_life_scenario` | `end_of_life` | collection, dismantling and treatment | operator mass balance and route record | collection rate; transport; reuse; battery, PCB, display, cable and plastic separation; recovered fractions; residual treatment; geography | Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions | kg, km, tonne-km | each treatment scenario or operator update | declared scenario reference period | market-specific collection and treatment system | reconcile incoming discarded mass with reuse, recovered outputs, regulated fractions, emissions and final residues | operator report, weighing records, permits, chain-of-custody documents and mass balance |
+| `cp_configuration_bom` | `final_assembly_and_packaging` | configuration, components and packaging | controlled BOM, supplier declaration and measured mass record | model and revision; base count; handset count; component and material identity; part and supplier; PCB count and mass; display/keypad/acoustic parts; housing material; battery chemistry, capacity, size, count and replaceability; power and charging equipment; cable/accessory count; product mass; packaging material and mass | Freeze one saleable configuration, verify against teardown or incoming inspection, weigh product and packaging separately, and reconcile the BOM. normalize each mass to accepted unpackaged product kg; keep site and supplier strata before aggregation | kg, count, V, Ah or Wh as applicable | each model revision and representative production batch | declared representative production period | every final assembly site and material supplier represented | per 1 kg reference flow | signed BOM revision, scale calibration, supplier specification, teardown or incoming-inspection record and mass reconciliation |
+| `cp_assembly_energy_and_waste` | `final_assembly_and_packaging` | assembly electricity and waste | meter, invoice, production and waste records | meter start and end; production quantity and mass; accepted output; rejects; rework; waste stream and destination | Submeter where feasible; otherwise allocate documented site records using the approved allocation rule. subtract documented non-product loads where separately metered, allocate shared loads, and divide by accepted product mass | kWh, kg | each production reporting period | declared period representative of normal production | every final assembly and test site represented | per 1 kg reference flow | meter and scale calibration, invoice reconciliation, production logs and waste transfer records |
+| `cp_distribution_records` | `distribution` | routes and packaging fate | shipment and logistics records | packaged mass; origin; destination; mode; distance; load factor; returned or reusable packaging; packaging treatment | Use actual shipment records; identify every leg and packaging handoff. calculate each leg separately and sum after normalization to unpackaged product kg | kg, km, tonne-km | representative shipments and whenever routes change | declared sales and distribution period | target-market routes represented | per 1 kg reference flow | freight documents, route source, mass record and packaging return evidence |
+| `cp_power_mode_records` | `use_and_charging` | standby, call and charging electricity | laboratory power test and use-profile record | base and cradle count; firmware and factory settings; landline interface; radio standard and frequency band; supply voltage and frequency; handset position; battery state; display/audio mode; standby, call and charging power; stabilization and averaging interval; hours by mode; service life; electricity geography | Measure the saleable configuration with calibrated instruments and retain separate results for base standby with handset on and off, each separate cradle, active call and charging. calculate mode electricity separately, sum over the service life, and divide by unpackaged product mass | W, h, kWh | each hardware, firmware, power-supply or configuration revision | test date plus declared service-life use scenario | each target-market electrical and radio configuration represented | per 1 kg reference flow | test report, instrument calibration, configuration photographs, firmware record and use-scenario source |
+| `cp_repair_and_replacement_records` | `use_and_charging` | batteries and replacement parts | service, warranty, supplier and scenario records | part type; battery chemistry, size, capacity and mass; replacement cause; replacement count; service-life timing; replaced-part destination | Use observed service records when available; otherwise declare the reviewed replacement scenario without presenting it as an observed rate. multiply part mass by documented replacements and keep batteries separate from other parts | kg, count | each model and service-life scenario update | declared service life | target market and repair channel represented | per 1 kg reference flow | service logs, warranty summary, spare-part specification and scenario approval |
+| `cp_end_of_life_scenario` | `end_of_life` | collection, dismantling and treatment | operator mass balance and route record | collection rate; transport; reuse; battery, PCB, display, cable and plastic separation; recovered fractions; residual treatment; geography | Prefer operator-specific data; otherwise use a documented geographically representative treatment scenario and disclose substitutions. reconcile incoming discarded mass with reuse, recovered outputs, regulated fractions, emissions and final residues | kg, km, tonne-km | each treatment scenario or operator update | declared scenario reference period | market-specific collection and treatment system | per 1 kg reference flow | operator report, weighing records, permits, chain-of-custody documents and mass balance |
 
 ### Calculation Rules
 

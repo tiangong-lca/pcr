@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 销售箔产品净质量 1 kg。卷芯、托盘和可移除运输包装不计入参考质量并单独列入清单。仍构成销售箔产品的涂层、清漆、油墨、胶黏剂、复合层或衬背计入参考质量，并声明其质量分数。 |
 | How well | 符合针对厚度及公差、合金及状态、表面状态、卷材尺寸以及适用针孔和洁净度要求所声明的客户或产品规范。本 PCR 不设统一性能阈值。 |
 | How long or cycle | 一个已声明生产批次或生产周期，或不超过连续 12 个月的产量加权报告期。 |
-| reference_flow_link | `coil_packaging_and_dispatch` 的最终输出 `delivered_aluminium_foil_coil`。 |
+| reference_flow_link | `delivered_aluminium_foil_coil` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 铝箔材 `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 铝层名义厚度及公差；铝合金牌号或已声明化学成分；状态；箔坯路线；轧制道次路线；退火状态和制度或无退火；单层轧制或双合轧与分离；分切宽度、边部状态、卷芯内径和卷材净质量；表面状态及正反面区别；表面处理、涂层、印刷、清漆、复合或衬背的组成及质量分数或无；针孔试验方法、取样面积、结果和合同判据或不适用；洁净度、润湿性或残余轧制油的试验方法、结果和合同判据或不适用；原生铝、外部消费前再生铝和外部消费后再生铝比例及监管链方法；内部废料循环核算；金属良率；交付卷材和可移除包装规范；生产路线、场址地理、技术和参考期。 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`coil_packaging_and_dispatch` 的最终输出 `delivered_aluminium_foil_coil`。
 
 ## 4. 计量与单位规则
 
@@ -110,13 +112,15 @@ sync_with: pcr.en-US.md
 
 按含铝量或组成质量基准，将原生铝、外部消费前再生铝、外部消费后再生铝和合金添加物记录为单独投入。
 
+原始记录基准　每 1 kg 箔坯输出。
+
 - 选定流：已声明铝锭、板坯、铝液、废料和合金添加投入
 - 流属性/单位：Mass / kg
 - 数量规则：称重收货量加期初库存减期末库存，各再生成分类别分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 箔坯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`environdec-pcr-2022-08`
@@ -125,13 +129,15 @@ sync_with: pcr.en-US.md
 
 分别记录边界内熔炼、铸造、热轧或连续铸轧的电力、燃料、蒸汽和外购热力。
 
+原始记录基准　每 1 kg 箔坯输出。
+
 - 选定流：电力和已声明热能源载体
 - 流属性/单位：Energy / 按载能体分别用 kWh 和 MJ
 - 数量规则：分配至所纳入箔坯操作的计量用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 箔坯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`european-aluminium-2018`
@@ -144,13 +150,15 @@ sync_with: pcr.en-US.md
 
 记录转入冷轧的热轧或连续铸轧带坯质量，并识别路线。
 
+原始记录基准　每 1 kg 箔坯输出。
+
 - 选定流：已声明箔坯
 - 流属性/单位：Mass / kg
 - 数量规则：称重或质量平衡得到的箔坯输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 箔坯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`
@@ -161,13 +169,15 @@ sync_with: pcr.en-US.md
 
 记录浮渣、盐渣、耐火材料废物、未内部回收的不合格金属及其去向。
 
+原始记录基准　每 1 kg 箔坯输出。
+
 - 选定流：按废物分类声明的箔坯残余物
 - 流属性/单位：Mass / kg
 - 数量规则：称重发运量或按去向计算的质量平衡量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 箔坯输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_waste_records`
 - 来源：`european-aluminium-2018`
@@ -182,13 +192,15 @@ sync_with: pcr.en-US.md
 
 按路线、合金、状态、厚度以及供应商或内部来源记录箔坯。
 
+原始记录基准　每 1 kg 轧制箔输出。
+
 - 选定流：已声明箔坯
 - 流属性/单位：Mass / kg
 - 数量规则：经库存变化调整的称重投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 轧制箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`
@@ -197,13 +209,15 @@ sync_with: pcr.en-US.md
 
 分别记录电力、轧制油或乳液、过滤器和补充冷却介质；循环或回收的润滑剂不得重复计作新鲜投入。
 
+原始记录基准　每 1 kg 轧制箔输出。
+
 - 选定流：电力、轧制润滑剂、过滤器和已声明冷却辅助材料
 - 流属性/单位：按适用情况为 Energy / kWh、Mass / kg、Volume / m3
 - 数量规则：分配至轧制线的计量能源和材料领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 轧制箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_auxiliary_ledger`
 - 来源：`european-aluminium-2018`
@@ -216,13 +230,15 @@ sync_with: pcr.en-US.md
 
 记录输出质量、名义厚度、实测公差、轧制道次、速度或路线标识以及下一受控操作。
 
+原始记录基准　每 1 kg 轧制箔输出。
+
 - 选定流：轧制铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：经在制品调整的轧制输出称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 轧制箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`
@@ -233,13 +249,15 @@ sync_with: pcr.en-US.md
 
 按内部回收或外部去向记录边料、断带、不合格箔、废润滑剂、过滤器和废水。
 
+原始记录基准　每 1 kg 轧制箔输出。
+
 - 选定流：已声明轧制废料和废辅助材料
 - 流属性/单位：Mass / kg；废水用 Volume / m3
 - 数量规则：按去向称重、计量或质量平衡得到的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 轧制箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_waste_records`
 - 来源：`european-aluminium-2018`
@@ -250,13 +268,15 @@ sync_with: pcr.en-US.md
 
 记录轧制和润滑剂处理的实测或许可挥发性有机物及其他直接排放，不得用已发布行业平均值替代。
 
+原始记录基准　每 1 kg 轧制箔输出。
+
 - 选定流：已声明的直接大气或水体排放
 - 流属性/单位：按物质分别为 Mass / kg
 - 数量规则：场址测量，或根据采集的运行记录和经批准排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 轧制箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_emissions_waste_records`
 - 来源：`european-aluminium-2018`
@@ -271,13 +291,15 @@ sync_with: pcr.en-US.md
 
 对每次声明的退火记录箔质量、合金、来料状态、厚度和卷材标识。
 
+原始记录基准　每 1 kg 退火箔输出。
+
 - 选定流：轧制铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：批次投入称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 退火箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`
@@ -286,13 +308,15 @@ sync_with: pcr.en-US.md
 
 按炉或批次记录电力、燃料、外购热力和工艺气氛气体，并记录已声明的时间-温度制度。
 
+原始记录基准　每 1 kg 退火箔输出。
+
 - 选定流：电力、燃料、热力和已声明气氛气体
 - 流属性/单位：能源用 Energy / kWh 和 MJ；气体用 Mass 或 Volume
 - 数量规则：计量或按批次分配的用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 退火箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_metering`
 - 来源：`european-aluminium-2018`
@@ -305,13 +329,15 @@ sync_with: pcr.en-US.md
 
 记录输出质量、声明状态、退火制度和放行表面条件。
 
+原始记录基准　每 1 kg 退火箔输出。
+
 - 选定流：退火铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：批次输出称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 退火箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_roll_release`
 - 来源：`european-aluminium-2018`
@@ -326,13 +352,15 @@ sync_with: pcr.en-US.md
 
 记录两层配对材料，包括质量、厚度、合金和正反面方向。
 
+原始记录基准　每 1 kg 分离箔输出。
+
 - 选定流：用于配对的轧制铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：配对投入称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分离箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`; `eafa-alufoil-production`
@@ -341,13 +369,15 @@ sync_with: pcr.en-US.md
 
 记录配对轧制和分离使用的电力和新鲜轧制润滑剂。
 
+原始记录基准　每 1 kg 分离箔输出。
+
 - 选定流：电力和轧制润滑剂
 - 流属性/单位：Energy / kWh；Mass / kg
 - 数量规则：分配至该操作的计量能源和润滑剂领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分离箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_auxiliary_ledger`
 - 来源：`european-aluminium-2018`; `eafa-alufoil-production`
@@ -360,13 +390,15 @@ sync_with: pcr.en-US.md
 
 记录分离后的输出质量，并区分该路线形成的亮面和暗面或其他正反面特定状态。
 
+原始记录基准　每 1 kg 分离箔输出。
+
 - 选定流：分离铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：经在制品调整的输出称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分离箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_roll_release`
 - 来源：`european-aluminium-2018`; `eafa-alufoil-production`
@@ -381,13 +413,15 @@ sync_with: pcr.en-US.md
 
 记录卷材质量、厚度、合金/状态、宽度和前序工艺路线。
 
+原始记录基准　每 1 kg 可选转换和包装前的可销售箔。
+
 - 选定流：已声明轧制或退火铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：经库存变化调整的称重投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可选转换和包装前的可销售箔
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`european-aluminium-2018`; `eafa-alufoil-production`
@@ -396,13 +430,15 @@ sync_with: pcr.en-US.md
 
 记录分切、检验和卷取所用的计量电力及单独列清单的耗材。
 
+原始记录基准　每 1 kg 可选转换和包装前的可销售箔。
+
 - 选定流：电力和已声明精整耗材
 - 流属性/单位：Energy / kWh；Mass / kg
 - 数量规则：计量或按产量分配的用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可选转换和包装前的可销售箔
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_auxiliary_ledger`
 - 来源：`eafa-alufoil-production`
@@ -415,13 +451,15 @@ sync_with: pcr.en-US.md
 
 对放行批次记录可销售箔质量、分切宽度、边部状态、卷材尺寸、针孔试验以及洁净度或润湿性结果。
 
+原始记录基准　每 1 kg 可选转换和包装前的可销售箔。
+
 - 选定流：精整铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：符合声明客户规范的放行输出称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可选转换和包装前的可销售箔
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_roll_release`
 - 来源：`en-546-1-2007`; `astm-b926-2025`; `astm-f22-2021`
@@ -432,13 +470,15 @@ sync_with: pcr.en-US.md
 
 记录边料、断带、不合格卷及其内部回收或外部去向。
 
+原始记录基准　每 1 kg 可选转换和包装前的可销售箔。
+
 - 选定流：按去向分类的铝边料和不合格箔
 - 流属性/单位：Mass / kg
 - 数量规则：称重或质量平衡得到的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可选转换和包装前的可销售箔
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_waste_records`
 - 来源：`european-aluminium-2018`
@@ -453,13 +493,15 @@ sync_with: pcr.en-US.md
 
 记录转换前的基箔质量和全部必需箔材限定信息。
 
+原始记录基准　每 1 kg 转换后箔输出。
+
 - 选定流：已声明精整铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：经库存变化调整的称重投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转换后箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_ledger`
 - 来源：`eafa-alufoil-production`
@@ -468,13 +510,15 @@ sync_with: pcr.en-US.md
 
 分别记录处理化学品、涂层固形物、溶剂、油墨、清漆、胶黏剂、复合层、衬背材料、电力和热能。
 
+原始记录基准　每 1 kg 转换后箔输出。
+
 - 选定流：已声明表面材料、衬背材料、电力和热能源载体
 - 流属性/单位：Mass / kg；Energy / kWh 和 MJ
 - 数量规则：材料领用量和计量或按批次分配的能源用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转换后箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_ledger`
 - 来源：`eafa-alufoil-production`
@@ -487,13 +531,15 @@ sync_with: pcr.en-US.md
 
 记录输出质量以及铝和各涂层、油墨、清漆、胶黏剂、复合层或衬背的干质量分数。
 
+原始记录基准　每 1 kg 转换后箔输出。
+
 - 选定流：已声明转换后铝箔卷
 - 流属性/单位：Mass / kg
 - 数量规则：根据采集记录计算组成分数的称重输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转换后箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_ledger`
 - 来源：`eafa-alufoil-production`
@@ -504,13 +550,15 @@ sync_with: pcr.en-US.md
 
 记录涂料残余物、含溶剂废物、废水、不合格复合材料及其处理或回收去向。
 
+原始记录基准　每 1 kg 转换后箔输出。
+
 - 选定流：按去向分类的已声明表面转换废物
 - 流属性/单位：Mass / kg；废水用 Volume / m3
 - 数量规则：称重、计量或质量平衡得到的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转换后箔输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_waste_records`
 - 来源：`eafa-alufoil-production`
@@ -525,13 +573,15 @@ sync_with: pcr.en-US.md
 
 按来源过程分别记录清洁和受污染废料，并保持其循环流身份。
 
+原始记录基准　每 1 kg 回收铝输出。
+
 - 选定流：内部铝工艺废料
 - 流属性/单位：Mass / kg
 - 数量规则：转入回收的称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 回收铝输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_scrap_ledger`
 - 来源：`european-aluminium-2018`; `environdec-pcr-2022-08`
@@ -542,13 +592,15 @@ sync_with: pcr.en-US.md
 
 记录场内重熔或回收准备使用的电力、燃料、熔剂、盐和其他辅助材料。
 
+原始记录基准　每 1 kg 回收铝输出。
+
 - 选定流：电力、热能源载体、熔剂和盐
 - 流属性/单位：Energy / kWh 和 MJ；Mass / kg
 - 数量规则：分配至回收的计量或领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 回收铝输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_auxiliary_ledger`
 - 来源：`european-aluminium-2018`
@@ -561,13 +613,15 @@ sync_with: pcr.en-US.md
 
 记录回收金属质量、接收过程以及任何场外转移；不得将返回金属计作新鲜再生成分投入。
 
+原始记录基准　每 1 kg 回收铝输出。
+
 - 选定流：回收铝
 - 流属性/单位：Mass / kg
 - 数量规则：回收金属输出称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 回收铝输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_scrap_ledger`
 - 来源：`european-aluminium-2018`; `environdec-pcr-2022-08`
@@ -578,13 +632,15 @@ sync_with: pcr.en-US.md
 
 记录未回收金属、浮渣、盐渣、处理残余物和去向。
 
+原始记录基准　每 1 kg 回收铝输出。
+
 - 选定流：按去向分类的已声明废料回收残余物
 - 流属性/单位：Mass / kg
 - 数量规则：由记录支持的发运称重值或质量平衡差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 回收铝输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_internal_scrap_ledger`
 - 来源：`european-aluminium-2018`
@@ -604,7 +660,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含卷芯和可移除包装的放行箔称重值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 交付箔产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_dispatch_ledger`
@@ -619,7 +675,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单件称重质量或与发运记录核对的物料清单数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 交付箔产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_dispatch_ledger`
@@ -633,12 +689,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品，表示生产者大门处的可销售箔净质量，并携带第 3 节的完整限定信息。
 
+产出计量　固定为 1 kg 销售箔产品净质量。
+
 - 选定流：铝箔材 `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定为 1 kg 销售箔产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -659,14 +717,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_ledger` | 所有适用生产过程 | 铝和中间产品质量 | 地磅单、ERP 收发、生产和库存记录 | 材料标识；合金；再生类别；供应商/内部来源；期初库存；收货；领用；期末库存；输出；废料；时间戳 | 按过程和产品族核对经校准称重及库存记录。 | kg | 每批或每班；按月汇总 | 与参考输出相同报告期 | 所有纳入场址和受控外包步骤 | 产量加权合计并校正在制品期初/期末变化 | 秤具校准；库存核对；批次谱系 |
-| `cp_energy_metering` | `foil_stock_production`; `annealing` | 按载能体和操作分列的能源 | 仪表、燃料发票、炉批记录 | 载能体；表计编号；期初/期末读数；数量；热值约定；批次；时间戳 | 优先使用分表；共用表按有文件支持的因果驱动分配并与发票核对。 | 按载能体用 kWh 或 MJ | 连续或每批；按月核对 | 与参考输出相同报告期 | 所有纳入场址 | 用量合计除以对应过程输出 | 仪表校准；发票核对；分配工作表 |
-| `cp_energy_and_auxiliary_ledger` | `foil_rolling`; `double_rolling_and_separation`; `slitting_finishing_and_winding`; `internal_scrap_recovery` | 电力和运行辅助材料 | 分表、领用记录、润滑剂和耗材台账 | 过程；载能体/材料；数量；返回/回收量；批次；时间戳 | 核对计量能源和新鲜材料领用，循环润滑剂不计入新鲜投入。 | kWh、MJ、kg 或 m3 | 每班或每批；按月汇总 | 与参考输出相同报告期 | 所有纳入生产线 | 按过程输出计算产量加权合计 | 仪表/秤具校准；采购和库存核对 |
-| `cp_surface_treatment_ledger` | `surface_treatment_coating_or_backing` | 表面材料、衬背和能源 | 配方、领用、涂布量、仪表和生产记录 | 材料；干固形物；溶剂；投入质量；返回质量；涂布量；衬背质量；能源；输出质量；批次 | 将配方和领用记录与实测涂布量及输出组成质量核对。 | kg、kg/kg 产品、kWh、MJ | 每个配方和批次 | 与参考输出相同报告期 | 所有纳入转换线 | 按质量加权的配方和每单位转换输出能源 | 配方批准；平衡核对；试验证书 |
-| `cp_emissions_waste_records` | 所有适用生产过程 | 直接排放和废物去向 | 烟气/水监测、许可证、废物联单、处理记录 | 物质/废物代码；数量；方法；因子；去向；回收状态；时间戳 | 可获得时采用直接测量；否则根据采集活动量和有文件支持的因子计算。 | 按流分别用 kg 或 m3 | 按监测计划及每次发运 | 对报告期具有代表性 | 所有纳入排放点和废物路线 | 实测合计或有文件支持的计算量除以过程输出 | 实验室报告；许可记录；联单；因子来源 |
-| `cp_quality_roll_release` | `foil_rolling`; `annealing`; `double_rolling_and_separation`; `slitting_finishing_and_winding` | 箔材规范和放行量 | 轧制证书、检验和实验室记录 | 合金；状态；名义/实测厚度；公差；宽度；边部；正反面；卷质量；针孔方法/面积/数量；洁净度或润湿性方法/结果；验收判据；放行状态 | 将每个放行卷或抽样批次链接到实测规范和声明的合同判据。 | mm 或 µm；mm；kg；方法特定结果 | 每卷或统计定义批次 | 与参考输出相同报告期 | 所有纳入精整线 | 保留批次结果；产量加权汇总应保留范围和不合格质量 | 仪器校准；抽样方案；分析证书 |
-| `cp_internal_scrap_ledger` | `internal_scrap_recovery` | 内部废料循环和回收损失 | 废料票据、重熔批次、回收金属和残余物记录 | 来源过程；废料类别；投入质量；回收金属；返回去向；残余物；库存变化；时间戳 | 将废料从来源过程追溯到回收或转移，不重新分类为外部再生投入。 | kg | 每次转移和回收批次 | 与参考输出相同报告期 | 所有纳入回收地点 | 按废料类别和时期核算循环平衡 | 秤具校准；批次谱系；质量平衡核对 |
-| `cp_packaging_dispatch_ledger` | `coil_packaging_and_dispatch` | 箔净质量、卷芯、包装和发运 | 最终称重单、物料清单、包装和发运记录 | 卷材标识；箔净质量；卷芯材料/质量；包装材料/质量；客户规范；发运时间戳 | 核对净重和毛重并保留按材料区分的包装数量。 | kg | 每个发运卷 | 与参考输出相同报告期 | 所有发运地点 | 合计净输出和各包装材料后按箔净质量归一化 | 经校准秤具；发运核对；包装规范 |
+| `cp_material_mass_ledger` | 所有适用生产过程 | 铝和中间产品质量 | 地磅单、ERP 收发、生产和库存记录 | 材料标识；合金；再生类别；供应商/内部来源；期初库存；收货；领用；期末库存；输出；废料；时间戳 | 按过程和产品族核对经校准称重及库存记录。产量加权合计并校正在制品期初/期末变化 | kg | 每批或每班；按月汇总 | 与参考输出相同报告期 | 所有纳入场址和受控外包步骤 | 每 1 kg 参考流 | 秤具校准；库存核对；批次谱系 |
+| `cp_energy_metering` | `foil_stock_production`; `annealing` | 按载能体和操作分列的能源 | 仪表、燃料发票、炉批记录 | 载能体；表计编号；期初/期末读数；数量；热值约定；批次；时间戳 | 优先使用分表；共用表按有文件支持的因果驱动分配并与发票核对。用量合计除以对应过程输出 | 按载能体用 kWh 或 MJ | 连续或每批；按月核对 | 与参考输出相同报告期 | 所有纳入场址 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
+| `cp_energy_and_auxiliary_ledger` | `foil_rolling`; `double_rolling_and_separation`; `slitting_finishing_and_winding`; `internal_scrap_recovery` | 电力和运行辅助材料 | 分表、领用记录、润滑剂和耗材台账 | 过程；载能体/材料；数量；返回/回收量；批次；时间戳 | 核对计量能源和新鲜材料领用，循环润滑剂不计入新鲜投入。按过程输出计算产量加权合计 | kWh、MJ、kg 或 m3 | 每班或每批；按月汇总 | 与参考输出相同报告期 | 所有纳入生产线 | 每 1 kg 参考流 | 仪表/秤具校准；采购和库存核对 |
+| `cp_surface_treatment_ledger` | `surface_treatment_coating_or_backing` | 表面材料、衬背和能源 | 配方、领用、涂布量、仪表和生产记录 | 材料；干固形物；溶剂；投入质量；返回质量；涂布量；衬背质量；能源；输出质量；批次 | 将配方和领用记录与实测涂布量及输出组成质量核对。按质量加权的配方和每单位转换输出能源 | kg、kg/kg 产品、kWh、MJ | 每个配方和批次 | 与参考输出相同报告期 | 所有纳入转换线 | 每 1 kg 参考流 | 配方批准；平衡核对；试验证书 |
+| `cp_emissions_waste_records` | 所有适用生产过程 | 直接排放和废物去向 | 烟气/水监测、许可证、废物联单、处理记录 | 物质/废物代码；数量；方法；因子；去向；回收状态；时间戳 | 可获得时采用直接测量；否则根据采集活动量和有文件支持的因子计算。实测合计或有文件支持的计算量除以过程输出 | 按流分别用 kg 或 m3 | 按监测计划及每次发运 | 对报告期具有代表性 | 所有纳入排放点和废物路线 | 每 1 kg 参考流 | 实验室报告；许可记录；联单；因子来源 |
+| `cp_quality_roll_release` | `foil_rolling`; `annealing`; `double_rolling_and_separation`; `slitting_finishing_and_winding` | 箔材规范和放行量 | 轧制证书、检验和实验室记录 | 合金；状态；名义/实测厚度；公差；宽度；边部；正反面；卷质量；针孔方法/面积/数量；洁净度或润湿性方法/结果；验收判据；放行状态 | 将每个放行卷或抽样批次链接到实测规范和声明的合同判据。保留批次结果；产量加权汇总应保留范围和不合格质量 | mm 或 µm；mm；kg；方法特定结果 | 每卷或统计定义批次 | 与参考输出相同报告期 | 所有纳入精整线 | 每 1 kg 参考流 | 仪器校准；抽样方案；分析证书 |
+| `cp_internal_scrap_ledger` | `internal_scrap_recovery` | 内部废料循环和回收损失 | 废料票据、重熔批次、回收金属和残余物记录 | 来源过程；废料类别；投入质量；回收金属；返回去向；残余物；库存变化；时间戳 | 将废料从来源过程追溯到回收或转移，不重新分类为外部再生投入。按废料类别和时期核算循环平衡 | kg | 每次转移和回收批次 | 与参考输出相同报告期 | 所有纳入回收地点 | 每 1 kg 参考流 | 秤具校准；批次谱系；质量平衡核对 |
+| `cp_packaging_dispatch_ledger` | `coil_packaging_and_dispatch` | 箔净质量、卷芯、包装和发运 | 最终称重单、物料清单、包装和发运记录 | 卷材标识；箔净质量；卷芯材料/质量；包装材料/质量；客户规范；发运时间戳 | 核对净重和毛重并保留按材料区分的包装数量。合计净输出和各包装材料后按箔净质量归一化 | kg | 每个发运卷 | 与参考输出相同报告期 | 所有发运地点 | 每 1 kg 参考流 | 经校准秤具；发运核对；包装规范 |
 
 ### 计算规则
 
@@ -679,6 +737,7 @@ sync_with: pcr.en-US.md
 | `calc_constituent_fraction` | 转换后箔 | 组成分数 = 各铝、涂层、油墨、清漆、胶黏剂、复合层或衬背的干质量 / 销售产品总干质量；各分数在声明舍入误差内合计为 1。 | 配方、涂布量、衬背、基箔和输出记录 | kg 组成/kg 销售产品 | `eafa-alufoil-production` |
 | `calc_weighted_aggregation` | 多产品、生产线或场址 | 以可销售箔净质量为权重汇总各归一化清单流；不得脱离产量权重直接平均比值。 | 场址/生产线/牌号数量和净输出 | 产量加权清单 | `iso-14044-2006` |
 | `calc_direct_emission` | 计算得到的直接排放 | 排放量 = 采集活动量 × 有文件支持的排放因子 × 适用控制装置修正；保留因子身份、单位、时期和控制效率证据。 | 活动记录；因子；控制记录 | 物质特定直接排放 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

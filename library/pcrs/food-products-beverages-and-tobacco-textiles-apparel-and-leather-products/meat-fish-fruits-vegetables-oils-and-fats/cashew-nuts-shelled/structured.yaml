@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of packed cashew kernels, excluding transport packaging not sold with the product"
   how_well: "Conforming to the producer's declared grade and lot specification, with defects, moisture or conditioning state, and packing condition reported"
   how_long_or_cycle: "One identified production lot or campaign; no storage service duration is included beyond on-site processing and packing"
-  reference_flow_link: "Net conforming packed-kernel output from kernel_packing"
+  reference_flow_link: "packed_kernel_reference_output"
 system_boundary:
   rules:
     - rule_id: sb_01
@@ -44,7 +44,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link received in-shell nuts, utilities, auxiliary materials, and packaging to representative upstream datasets with geography, technology, time, and allocation compatibility disclosed"
   disclosure: "Declare site, period, lot aggregation, input origin, conditioning route, on-site combustion, drying and peeling technology, grade, packing configuration, storage included within the gate, co-product disposition, waste treatment, allocation, and all provisional-estimate replacements"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Cashew nuts, shelled"
     uuid: "8e888f2c-671c-44bf-8607-1bde41ac66b8"
@@ -130,7 +130,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -150,14 +150,14 @@ process_inventory:
           name: "Site-selected energy carrier, purchased heat, or process utility"
           flow_type: "product"
           property_unit: "Energy / MJ, preserving original kWh or fuel-unit records and conversions"
-          description: "Record the actual electricity, fuel, purchased heat, steam, or hot oil crossing the boundary for the selected conditioning branch. Create separate inventory exchanges for distinct carriers; the normalized row is a compact role pattern and never authorizes simultaneous mutually exclusive branches."
+          description: "Record the actual electricity, fuel, purchased heat, steam, or hot oil crossing the boundary for the selected conditioning branch. Create separate inventory exchanges for distinct carriers; the normalized row is a compact role pattern and never authorizes simultaneous mutually exclusive branches. Source basis — per 1 kg separated edible kernel output."
           amount:
             expression: "metered, invoiced, or stock-balance use assigned only to the declared conditioning route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg separated edible kernel output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -176,14 +176,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include water only for the selected branch when it is supplied to soaking, steaming, cleaning, or other documented conditioning. A route with no water input records the row as not applicable."
+          description: "Include water only for the selected branch when it is supplied to soaking, steaming, cleaning, or other documented conditioning. A route with no water input records the row as not applicable. Source basis — per 1 kg separated edible kernel output."
           amount:
             expression: "measured or metered water assigned to the lot and selected route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg separated edible kernel output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -214,7 +214,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,7 +240,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -267,7 +267,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -288,14 +288,14 @@ process_inventory:
           name: "Pollutant-specific elementary flow selected for the declared route"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "When fuel or hot-oil systems produce emissions on site, report each elementary flow separately using a reviewed factor or direct measurement. Omit this pattern only when no direct release occurs within the foreground boundary."
+          description: "When fuel or hot-oil systems produce emissions on site, report each elementary flow separately using a reviewed factor or direct measurement. Omit this pattern only when no direct release occurs within the foreground boundary. Source basis — per 1 kg separated edible kernel output."
           amount:
             expression: "measured release or actual fuel use multiplied by a disclosed, reviewed pollutant-specific factor"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg separated edible kernel output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_emissions
@@ -324,7 +324,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -344,14 +344,14 @@ process_inventory:
           name: "Site-selected electricity, energy carrier, purchased heat, or material utility"
           flow_type: "product"
           property_unit: "Energy / MJ for energy; carrier-specific unit for non-energy utilities"
-          description: "Record electricity, fuel, purchased heat, compressed air, or other material utilities actually used for drying or conditioning, peeling, sorting, and grading. Separate distinct carriers in the implemented inventory."
+          description: "Record electricity, fuel, purchased heat, compressed air, or other material utilities actually used for drying or conditioning, peeling, sorting, and grading. Separate distinct carriers in the implemented inventory. Source basis — per 1 kg conforming graded kernel output."
           amount:
             expression: "metered, invoiced, or stock-balance use assigned to the finishing lot"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming graded kernel output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_records
@@ -384,7 +384,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -410,7 +410,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -437,7 +437,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -471,7 +471,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -497,7 +497,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -523,7 +523,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -551,13 +551,13 @@ process_inventory:
           flow_ref:
             uuid: "8e888f2c-671c-44bf-8607-1bde41ac66b8"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the declared reference product after net-mass verification and release against the stated lot and grade specification."
+          description: "This is the declared reference product after net-mass verification and release against the stated lot and grade specification. Output measurement — exactly 1 kg net conforming packed product for the normalized dataset."
           amount:
-            expression: "exactly 1 kg net conforming packed product for the normalized dataset"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -585,7 +585,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed conforming kernel"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -629,72 +629,72 @@ dataset_production:
       flow_role: "received material, internal transfers, kernels, shells, peelings, and rejects"
       record_type: "weighbridge, calibrated scale, batch sheet"
       raw_fields: "lot_id; route_id; timestamp; gross_mass; tare_mass; net_mass; moisture_or_conditioning_state; destination"
-      collection_method: "weigh every received lot and material transfer; reconcile transfers and stock change"
+      collection_method: "weigh every received lot and material transfer; reconcile transfers and stock change. sum net masses by lot and route; retain opening and closing stock before normalization"
       unit: "kg"
       frequency: "each lot and transfer"
       temporal_coverage: "representative production campaign covering normal route operation"
       site_scope: "each production site and route"
-      aggregation_rule: "sum net masses by lot and route; retain opening and closing stock before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; signed batch record; lot traceability; reconciliation record"
     - protocol_id: cp_utility_records
       process_id: "all_processes"
       flow_role: "electricity, fuels, purchased heat, steam, water, compressed air, atmosphere gas"
       record_type: "submeter, invoice, tank or cylinder stock balance, operating log"
       raw_fields: "meter_start; meter_end; purchase_quantity; opening_stock; closing_stock; route_id; operating_hours; allocation_driver"
-      collection_method: "prefer route or line metering; otherwise reconcile purchases and stock and allocate with a disclosed causal driver"
+      collection_method: "prefer route or line metering; otherwise reconcile purchases and stock and allocate with a disclosed causal driver. subtract closing from opening plus purchases; assign to route; convert units once; normalize to matching process output"
       unit: "original unit plus MJ for energy and kg for mass"
       frequency: "meter reading each shift or lot; invoice and stock reconciliation monthly"
       temporal_coverage: "same period as production output, covering normal operation and material start-up or shutdown events"
       site_scope: "each site, route, and packing line"
-      aggregation_rule: "subtract closing from opening plus purchases; assign to route; convert units once; normalize to matching process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoices; conversion factors; allocation worksheet"
     - protocol_id: cp_residue_disposition
       process_id: "all_processes"
       flow_role: "co-products, internal reuse, rejects, waste, and treatment routes"
       record_type: "scale ticket, dispatch note, waste manifest, internal transfer record"
       raw_fields: "lot_id; material_type; mass; disposition_class; recipient; treatment; date"
-      collection_method: "weigh each disposition and link it to the originating lot or campaign"
+      collection_method: "weigh each disposition and link it to the originating lot or campaign. aggregate by material and mutually exclusive disposition; reconcile with mass balance"
       unit: "kg"
       frequency: "each dispatch or internal transfer"
       temporal_coverage: "same campaign as product mass balance"
       site_scope: "each site and receiving route"
-      aggregation_rule: "aggregate by material and mutually exclusive disposition; reconcile with mass balance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; dispatch or waste document; recipient evidence"
     - protocol_id: cp_quality_and_output_records
       process_id: "kernel_finishing_kernel_packing"
       flow_role: "conforming grade, moisture or conditioning state, defects, pack release, and net output"
       record_type: "laboratory or production quality record, packing check, calibrated scale"
       raw_fields: "lot_id; kernel_form; grade; test_method; sample_plan; moisture_or_conditioning_result; defect_result; pack_size; net_mass; release_status"
-      collection_method: "sample and assess the lot under the declared specification; weigh released output"
+      collection_method: "sample and assess the lot under the declared specification; weigh released output. retain lot results; sum released net mass only; do not merge incompatible grades or states without disclosure"
       unit: "kg plus method-specific quality units"
       frequency: "each released lot"
       temporal_coverage: "all lots included in the dataset period"
       site_scope: "each site, grade, and packing configuration"
-      aggregation_rule: "retain lot results; sum released net mass only; do not merge incompatible grades or states without disclosure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "test method; sampling record; instrument calibration; release authorization"
     - protocol_id: cp_packaging_records
       process_id: "kernel_packing"
       flow_role: "primary, secondary, and transport packaging"
       record_type: "purchase or issue record, bill of materials, item count and unit-mass test"
       raw_fields: "material_id; layer; item_count; unit_mass; issued_mass; returned_mass; pack_output_mass"
-      collection_method: "weigh issued material or multiply counted items by verified unit mass; reconcile returns and scrap"
+      collection_method: "weigh issued material or multiply counted items by verified unit mass; reconcile returns and scrap. issued minus returns, separated by material and layer, normalized to packed net output"
       unit: "kg"
       frequency: "each packaging batch or production campaign"
       temporal_coverage: "same period as packed output"
       site_scope: "each packing configuration"
-      aggregation_rule: "issued minus returns, separated by material and layer, normalized to packed net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; unit-mass test; issue and return record"
     - protocol_id: cp_direct_emissions
       process_id: "kernel_release_shelling"
       flow_role: "on-site pollutant release from route-specific combustion or process equipment"
       record_type: "direct measurement or calculated emission record"
       raw_fields: "route_id; fuel_quantity; fuel_property; pollutant; factor; factor_source; control_efficiency; measured_release"
-      collection_method: "measure each release or calculate from collected fuel using a reviewed pollutant-specific factor"
+      collection_method: "measure each release or calculate from collected fuel using a reviewed pollutant-specific factor. calculate each pollutant separately; aggregate only identical elementary flows; normalize to separated kernel output"
       unit: "kg per pollutant"
       frequency: "each monitoring period or fuel batch"
       temporal_coverage: "same period as route output"
       site_scope: "each on-site emission source"
-      aggregation_rule: "calculate each pollutant separately; aggregate only identical elementary flows; normalize to separated kernel output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitoring report or fuel record; factor citation; calculation sheet; control record"
   calculation_rules:
     - id: cal_01
@@ -743,6 +743,15 @@ dataset_production:
         - "all measured material masses"
         - "opening and closing stock"
       output: "disclosed mass-balance reconciliation and unresolved difference"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_01
@@ -821,19 +830,19 @@ data_sources:
     used_for: "Boundary, inventory, allocation, data-quality, normalization, and disclosure method framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2cdd70dce2e27e2d3b0e4ba5b006b1d1e5cc3f70a9f4c28034f0b0e9581a058f"
+  source_sha256: "sha256:c132ef3f3ce69810cfad9622d7f30cff09a693b214fabe57dbd947d4df978ec5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5700"
+    - unit_id: "normative_5750"
       family: "system_boundary"
       span:
         start:
-          offset: 5700
-          line: 62
+          offset: 5750
+          line: 64
           column: 1
         end:
-          offset: 8360
-          line: 84
+          offset: 8410
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received cashew nuts in shell, identified by supplier lot and recorded mass and moisture or conditioning state |\n| starting_condition_role | Upstream agricultural and post-harvest production is represented by the linked input dataset; the foreground starts at production-site receipt |\n| product_classification_scope | Edible cashew kernels within the semantic scope of CPC 3.0 subclass 21424; the CPC reference is classification context, not canonical identity |\n| recursive_input_rule | Purchased shelled kernels or returned same-category kernels must remain explicit inputs. Reworked on-site kernels are tracked by lot and netted from gross intermediate output so the same material is not counted recursively. |\n| upstream_dataset_requirement | Link received in-shell nuts, utilities, auxiliary materials, and packaging to representative upstream datasets with geography, technology, time, and allocation compatibility disclosed |\n| disclosure | Declare site, period, lot aggregation, input origin, conditioning route, on-site combustion, drying and peeling technology, grade, packing configuration, storage included within the gate, co-product disposition, waste treatment, allocation, and all provisional-estimate replacements |\n\n### Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `SB-01` | foreground system | Include receipt through packed conforming kernel at the production-site gate, including internal handling, kernel-release conditioning, shelling, separation, drying or conditioning, peeling, grading, and packing when performed for the declared lot. | `eu-pef-2021-2279` |\n| `SB-02` | upstream and downstream stages | Represent purchased inputs by linked upstream datasets. Exclude cultivation, off-site transport after the gate, retail, use, and end-of-life from this foreground unit process and disclose any downstream model that adds them. | `eu-pef-2021-2279` |\n| `SB-03` | kernel-release conditioning | Assign each lot to exactly one primary conditioning branch: steam/wet-heat, dry-heat/roasting, hot-oil, or another documented route. If a site uses multiple routes, split their records and outputs into separate unit processes or route-specific datasets; do not apply mutually exclusive branches simultaneously to one lot. |  |\n| `SB-04` | emissions and waste treatment | Include on-site emissions and waste treatment within the gate when generated or operated on site; otherwise link the exported waste or treatment service and disclose the receiving route. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -852,12 +861,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5700
-              line: 62
+              offset: 5750
+              line: 64
               column: 1
             end:
-              offset: 5721
-              line: 62
+              offset: 5771
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -872,16 +881,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30652"
+    - unit_id: "normative_30730"
       family: "allocation"
       span:
         start:
-          offset: 30652
-          line: 523
+          offset: 30730
+          line: 535
           column: 1
         end:
-          offset: 31866
-          line: 532
+          offset: 31944
+          line: 544
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `AL-01` | all shared operations | Prefer process subdivision, route-separated metering, and direct assignment of inputs, emissions, and wastes to lots or product grades before allocation. | `eu-pef-2021-2279` |\n| `AL-02` | shells, testa, off-grade kernels, and peelings | Classify each measured fraction once as internal reuse, product/co-product, or waste according to documented disposition. Never report the same mass simultaneously as co-product and waste. |  |\n| `AL-03` | unavoidable shared burdens with co-products | Use a documented physical causal relationship when it represents the process. If no defensible physical relationship exists, use contemporaneous net economic values and disclose prices, period, geography, and sensitivity. No default allocation factor is prescribed. | `eu-pef-2021-2279` |\n| `AL-04` | waste and exported residues | Assign on-site handling and treatment burdens to the foreground process. Do not claim avoided-product or recycling credits unless a separately declared downstream modelling method and substitution evidence are provided. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -900,12 +909,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30652
-              line: 523
+              offset: 30730
+              line: 535
               column: 1
             end:
-              offset: 30692
-              line: 523
+              offset: 30770
+              line: 535
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -920,16 +929,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40094"
+    - unit_id: "normative_40861"
       family: "validation"
       span:
         start:
-          offset: 40094
-          line: 565
+          offset: 40861
+          line: 578
           column: 1
         end:
-          offset: 42124
-          line: 577
+          offset: 42891
+          line: 590
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `VAL-01` | reference flow | Confirm that the reference output is exactly 1 kg net packed conforming kernel and uses product-flow UUID `8e888f2c-671c-44bf-8607-1bde41ac66b8`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, unit-group UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `VAL-02` | product and lot metadata | Reject an incomplete data package when any required qualifier is missing or when product scope includes in-shell nuts or a formulated or further-processed excluded product. | `unsd-cpc-3-0-21424`; `unece-ddp-17-cashew-kernels-2023` |\n| `VAL-03` | route exclusivity | Confirm one primary kernel-release conditioning route per lot and one packing-atmosphere branch per pack output. When alternatives occur, require separate route records or production-weighted aggregation; reject simultaneous full-route inventories for one lot. |  |\n| `VAL-04` | co-product and waste disposition | Confirm that every residue mass has one disposition and that no shell, testa, peeling, reject, or off-grade kernel mass is counted both as product/co-product and waste. |  |\n| `VAL-05` | inventory evidence | Confirm collection-protocol linkage for collected and calculated rows, source identifiers for external or method evidence, original-unit retention, route-specific normalization, and disclosure of all substituted datasets and allocation choices. | `eu-pef-2021-2279` |\n| `VAL-06` | provisional estimates | Flag every `reasoned_estimate` as candidate-only and verify its stated replacement trigger. Do not accept such a range as a publication-critical allowed range without explicit methodology review and source-backed replacement or documented acceptance. |  |\n| `VAL-07` | mass balance and completeness | Confirm reconciliation of received nuts, kernels, co-products, wastes, and stock change; report the unexplained difference and all skipped checks rather than silently balancing it. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -948,12 +957,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40094
-              line: 565
+              offset: 40861
+              line: 578
               column: 1
             end:
-              offset: 40116
-              line: 565
+              offset: 40883
+              line: 578
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -972,246 +981,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_01"
       identity_kind: "explicit"
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7139
-          line: 79
+          offset: 7189
+          line: 81
           column: 1
         end:
-          offset: 7442
-          line: 79
+          offset: 7492
+          line: 81
           column: 304
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_02"
       identity_kind: "explicit"
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7443
-          line: 80
+          offset: 7493
+          line: 82
           column: 1
         end:
-          offset: 7735
-          line: 80
+          offset: 7785
+          line: 82
           column: 293
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_03"
       identity_kind: "explicit"
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 7736
-          line: 81
+          offset: 7786
+          line: 83
           column: 1
         end:
-          offset: 8104
-          line: 81
+          offset: 8154
+          line: 83
           column: 369
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_04"
       identity_kind: "explicit"
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 8105
-          line: 82
+          offset: 8155
+          line: 84
           column: 1
         end:
-          offset: 8358
-          line: 82
+          offset: 8408
+          line: 84
           column: 254
     - pointer: "/allocation_rules/0"
       rule_id: "al_01"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_30730"
       source_span:
         start:
-          offset: 30765
-          line: 527
+          offset: 30843
+          line: 539
           column: 1
         end:
-          offset: 30977
-          line: 527
+          offset: 31055
+          line: 539
           column: 213
     - pointer: "/allocation_rules/1"
       rule_id: "al_02"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_30730"
       source_span:
         start:
-          offset: 30978
-          line: 528
+          offset: 31056
+          line: 540
           column: 1
         end:
-          offset: 31232
-          line: 528
+          offset: 31310
+          line: 540
           column: 255
     - pointer: "/allocation_rules/2"
       rule_id: "al_03"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_30730"
       source_span:
         start:
-          offset: 31233
-          line: 529
+          offset: 31311
+          line: 541
           column: 1
         end:
-          offset: 31579
-          line: 529
+          offset: 31657
+          line: 541
           column: 347
     - pointer: "/allocation_rules/3"
       rule_id: "al_04"
       identity_kind: "explicit"
-      unit_id: "normative_30652"
+      unit_id: "normative_30730"
       source_span:
         start:
-          offset: 31580
-          line: 530
+          offset: 31658
+          line: 542
           column: 1
         end:
-          offset: 31864
-          line: 530
+          offset: 31942
+          line: 542
           column: 285
     - pointer: "/validation_rules/0"
       rule_id: "val_01"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 40189
-          line: 569
+          offset: 40956
+          line: 582
           column: 1
         end:
-          offset: 40483
-          line: 569
+          offset: 41250
+          line: 582
           column: 295
     - pointer: "/validation_rules/1"
       rule_id: "val_02"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 40484
-          line: 570
+          offset: 41251
+          line: 583
           column: 1
         end:
-          offset: 40757
-          line: 570
+          offset: 41524
+          line: 583
           column: 274
     - pointer: "/validation_rules/2"
       rule_id: "val_03"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 40758
-          line: 571
+          offset: 41525
+          line: 584
           column: 1
         end:
-          offset: 41056
-          line: 571
+          offset: 41823
+          line: 584
           column: 299
     - pointer: "/validation_rules/3"
       rule_id: "val_04"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 41057
-          line: 572
+          offset: 41824
+          line: 585
           column: 1
         end:
-          offset: 41278
-          line: 572
+          offset: 42045
+          line: 585
           column: 222
     - pointer: "/validation_rules/4"
       rule_id: "val_05"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 41279
-          line: 573
+          offset: 42046
+          line: 586
           column: 1
         end:
-          offset: 41580
-          line: 573
+          offset: 42347
+          line: 586
           column: 302
     - pointer: "/validation_rules/5"
       rule_id: "val_06"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 41581
-          line: 574
+          offset: 42348
+          line: 587
           column: 1
         end:
-          offset: 41873
-          line: 574
+          offset: 42640
+          line: 587
           column: 293
     - pointer: "/validation_rules/6"
       rule_id: "val_07"
       identity_kind: "explicit"
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 41874
-          line: 575
+          offset: 42641
+          line: 588
           column: 1
         end:
-          offset: 42122
-          line: 575
+          offset: 42889
+          line: 588
           column: 249
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5700
-          line: 62
+          offset: 5750
+          line: 64
           column: 1
         end:
-          offset: 5721
-          line: 62
+          offset: 5771
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5700"
+      unit_id: "normative_5750"
       source_span:
         start:
-          offset: 5749
-          line: 66
+          offset: 5799
+          line: 68
           column: 1
         end:
-          offset: 7046
-          line: 73
+          offset: 7096
+          line: 75
           column: 300
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30652"
+      unit_id: "normative_30730"
       source_span:
         start:
-          offset: 30652
-          line: 523
+          offset: 30730
+          line: 535
           column: 1
         end:
-          offset: 30692
-          line: 523
+          offset: 30770
+          line: 535
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40094"
+      unit_id: "normative_40861"
       source_span:
         start:
-          offset: 40094
-          line: 565
+          offset: 40861
+          line: 578
           column: 1
         end:
-          offset: 40116
-          line: 565
+          offset: 40883
+          line: 578
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1220,5 +1229,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2cdd70dce2e27e2d3b0e4ba5b006b1d1e5cc3f70a9f4c28034f0b0e9581a058f"
-  generated_content_sha256: "sha256:596b9f0d461c3960edafaffc5562c5c91b68b491be7cf07b8b64fb7e9f2478a1"
+    sha256: "sha256:c132ef3f3ce69810cfad9622d7f30cff09a693b214fabe57dbd947d4df978ec5"
+  generated_content_sha256: "sha256:8fa81e061c5a28f6ed570489b97aff6dd48ce0726a5097e0f6ba786029567bca"

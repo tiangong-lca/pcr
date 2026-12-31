@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net refined sugar, excluding packaging"
   how_well: "Conforming to the declared refined sugar subtype and applicable product specification; for the UUID-backed soft white representative, declare sucrose plus invert sugar content, moisture or loss on drying, colour, and additives"
   how_long_or_cycle: "One production campaign represented by the reporting period; no use-duration function is assigned to this intermediate food product"
-  reference_flow_link: "crystallization_finishing.refined_sugar_output"
+  reference_flow_link: "refined_sugar_output"
 system_boundary:
   rules:
     - rule_id: boundary_01
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every excluded upstream stage shall be represented by a compatible dataset for the declared feedstock, origin, technology, geography, and hand-off condition."
   disclosure: "Declare starting feedstock, included and excluded stages, cut-offs, internal recycling loops, utility boundary, packaging boundary, wastewater destination, geography, and reporting period."
 reference_flow_definition:
-  reference_amount: "1,000 kg net refined sugar at the declared gate"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Soft white sugar"
     uuid: "d3dfedfb-7d93-4553-aba3-02940edaf6aa"
@@ -154,13 +154,13 @@ process_inventory:
           name: "Route-specific sugar feedstock; select a Tiangong product flow matching the declared state and origin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record sugar beets, raw cane or beet sugar, or another declared intermediate entering the first foreground operation. The input identity and amount shall be supported by receipt and inventory records."
+          description: "Record sugar beets, raw cane or beet sugar, or another declared intermediate entering the first foreground operation. The input identity and amount shall be supported by receipt and inventory records. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured net feedstock received and consumed"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -172,13 +172,13 @@ process_inventory:
           name: "Process water matching the actual supply source"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record externally supplied water used for beet washing and extraction or raw-sugar melting, net of internal recirculation."
+          description: "Record externally supplied water used for beet washing and extraction or raw-sugar melting, net of internal recirculation. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered or balance-derived external water supplied"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -199,13 +199,13 @@ process_inventory:
           name: "Electricity supply matching plant voltage and geography"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity used by receiving, conveying, washing, slicing, extraction, melting, and associated pumps within this process."
+          description: "Record metered electricity used by receiving, conveying, washing, slicing, extraction, melting, and associated pumps within this process. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "sub-metered consumption or allocated plant meter balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,13 +232,13 @@ process_inventory:
           name: "Prepared sugar liquor matching the actual intermediate state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the route-specific liquor passed to purification, together with solids or sucrose concentration and measurement basis."
+          description: "Record the route-specific liquor passed to purification, together with solids or sucrose concentration and measurement basis. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured transfer or calculated tank mass from volume and density"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -250,13 +250,13 @@ process_inventory:
           name: "Route-specific pulp or recoverable residue"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record a separately used beet pulp or other marketed residue as a co-product; classify material without a product use as waste instead."
+          description: "Record a separately used beet pulp or other marketed residue as a co-product; classify material without a product use as waste instead. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured wet mass with dry-matter or moisture disclosure"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -270,13 +270,13 @@ process_inventory:
           name: "Route-specific preparation waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record stones, soil, screenings, off-specification feedstock, and other wastes leaving preparation."
+          description: "Record stones, soil, screenings, off-specification feedstock, and other wastes leaving preparation. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured waste shipment or container mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -294,13 +294,13 @@ process_inventory:
           name: "Prepared sugar liquor matching prepared_sugar_liquor"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the prepared liquor transferred from the route-specific preparation process without double counting internal transfers as external inputs."
+          description: "Record the prepared liquor transferred from the route-specific preparation process without double counting internal transfers as external inputs. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured transfer or calculated tank mass"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -312,13 +312,13 @@ process_inventory:
           name: "Chemical-specific product flow matching the purchased material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record lime, carbon dioxide, acids, alkalis, adsorbents, filter aids, ion-exchange regenerants, and other aids actually consumed, each as a separate exchange in the produced dataset."
+          description: "Record lime, carbon dioxide, acids, alkalis, adsorbents, filter aids, ion-exchange regenerants, and other aids actually consumed, each as a separate exchange in the produced dataset. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "stock change plus receipts minus closing stock, corrected for transfers"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -330,13 +330,13 @@ process_inventory:
           name: "Utility-specific product flows matching geography and technology"
           flow_type: "product"
           property_unit: "Energy / kWh for electricity and MJ for fuels, heat, or steam"
-          description: "Record electricity, fuels, heat, and steam as separate flows. Preserve the metered form and account for any on-site combined heat and power system consistently."
+          description: "Record electricity, fuels, heat, and steam as separate flows. Preserve the metered form and account for any on-site combined heat and power system consistently. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered consumption or documented energy balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -363,13 +363,13 @@ process_inventory:
           name: "Concentrated purified sugar liquor matching the route"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the concentrated liquor sent to crystallisation, including mass, dry matter or soluble solids, sucrose concentration, and transfer period."
+          description: "Record the concentrated liquor sent to crystallisation, including mass, dry matter or soluble solids, sucrose concentration, and transfer period. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured transfer or calculated tank mass from volume, density, and concentration records"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -381,13 +381,13 @@ process_inventory:
           name: "Recovered process condensate"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record condensate exported as a useful product; internal reuse remains an internal loop documented in the water balance."
+          description: "Record condensate exported as a useful product; internal reuse remains an internal loop documented in the water balance. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered condensate exported from the foreground system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -401,13 +401,13 @@ process_inventory:
           name: "Residue-specific waste or product flow according to actual destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record each residue separately and distinguish marketed co-products from waste sent to recovery, treatment, or disposal."
+          description: "Record each residue separately and distinguish marketed co-products from waste sent to recovery, treatment, or disposal. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured wet mass with moisture or dry-matter disclosure"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -425,13 +425,13 @@ process_inventory:
           name: "Concentrated purified sugar liquor matching concentrated_liquor"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the concentrated liquor transferred into crystallisation and reconcile it with the output from purification and concentration."
+          description: "Record the concentrated liquor transferred into crystallisation and reconcile it with the output from purification and concentration. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured transfer or calculated tank mass"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -443,13 +443,13 @@ process_inventory:
           name: "Utility-specific product flows matching geography and technology"
           flow_type: "product"
           property_unit: "Energy / kWh for electricity and MJ for fuels, heat, or steam"
-          description: "Record electricity, fuels, heat, and steam for crystallisation, centrifugation, drying, cooling, conditioning, and bulk handling as separate utility flows."
+          description: "Record electricity, fuels, heat, and steam for crystallisation, centrifugation, drying, cooling, conditioning, and bulk handling as separate utility flows. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered consumption or documented energy balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -470,13 +470,13 @@ process_inventory:
           flow_ref:
             uuid: "d3dfedfb-7d93-4553-aba3-02940edaf6aa"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record conforming refined sugar at the declared gate. The actual product subtype shall be declared even when the representative Tiangong flow is used."
+          description: "Record conforming refined sugar at the declared gate. The actual product subtype shall be declared even when the representative Tiangong flow is used. Output measurement — fixed reference amount of 1,000 kg net refined sugar. Source basis — 1,000 kg net refined sugar at the declared gate."
           amount:
-            expression: "fixed reference amount of 1,000 kg net refined sugar"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net refined sugar at the declared gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -488,13 +488,13 @@ process_inventory:
           name: "Molasses product flow matching cane or beet origin and state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record final molasses or other mother-liquor co-product when it leaves the foreground system for a beneficial use."
+          description: "Record final molasses or other mother-liquor co-product when it leaves the foreground system for a beneficial use. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured dispatched mass with dry-matter or moisture disclosure"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -515,13 +515,13 @@ process_inventory:
           name: "Sugar-containing production waste matching the actual destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record material that leaves the product system as waste; internally reworked sugar remains an internal loop and shall not be double counted."
+          description: "Record material that leaves the product system as waste; internally reworked sugar remains an internal loop and shall not be double counted. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured waste shipment or container mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -534,13 +534,13 @@ process_inventory:
           name: "Particulate-matter elementary flow matching the reported size fraction"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or calculated particulate matter released after abatement from drying, cooling, conveying, and handling; do not report captured dust as an elementary emission."
+          description: "Record measured or calculated particulate matter released after abatement from drying, cooling, conveying, and handling; do not report captured dust as an elementary emission. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured concentration multiplied by dry-gas flow and operating time, or a documented site emission inventory"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -557,13 +557,13 @@ process_inventory:
           name: "Material-specific packaging product flow"
           flow_type: "product"
           property_unit: "Mass / kg or item count with measured mass conversion"
-          description: "Record each primary, secondary, and tertiary packaging material supplied with the product, including reusable packaging and pallet accounting where applicable."
+          description: "Record each primary, secondary, and tertiary packaging material supplied with the product, including reusable packaging and pallet accounting where applicable. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "packaging bill of materials minus documented reusable returns"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -584,13 +584,13 @@ process_inventory:
           name: "Material-specific packaging waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record damaged bags, films, cartons, pallets, and other packaging wastes generated before the plant gate."
+          description: "Record damaged bags, films, cartons, pallets, and other packaging wastes generated before the plant gate. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured waste shipment or stock reconciliation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -608,13 +608,13 @@ process_inventory:
           name: "Utility- and chemical-specific product flows"
           flow_type: "product"
           property_unit: "Energy or mass property / flow-specific unit"
-          description: "Record electricity, aeration energy, chemicals, and externally supplied treatment materials used by the on-site system as separate product flows."
+          description: "Record electricity, aeration energy, chemicals, and externally supplied treatment materials used by the on-site system as separate product flows. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered consumption and stock records attributable to refinery wastewater"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -628,13 +628,13 @@ process_inventory:
           name: "Sugar-refinery wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record the wastewater volume and relevant pollutant loads entering on-site or external treatment."
+          description: "Record the wastewater volume and relevant pollutant loads entering on-site or external treatment. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "metered discharge to treatment, reconciled with the site water balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -661,13 +661,13 @@ process_inventory:
           name: "Wastewater-treatment sludge matching actual classification"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record sludge and separated solids sent to recovery, treatment, or disposal, with dry-matter content and destination."
+          description: "Record sludge and separated solids sent to recovery, treatment, or disposal, with dry-matter content and destination. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured wet mass with dry-matter disclosure"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -680,13 +680,13 @@ process_inventory:
           name: "Substance-specific elementary flows to water"
           flow_type: "elementary"
           property_unit: "Mass / kg pollutant; water volume / m3 reported separately"
-          description: "Record discharged water and relevant pollutant loads, including COD or TOC, total nitrogen, total phosphorus, and suspended solids when applicable to the permit and site inventory."
+          description: "Record discharged water and relevant pollutant loads, including COD or TOC, total nitrogen, total phosphorus, and suspended solids when applicable to the permit and site inventory. Source basis — per 1,000 kg net refined sugar output."
           amount:
             expression: "measured concentration multiplied by discharge volume over the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net refined sugar output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -727,96 +727,96 @@ dataset_production:
       flow_role: "feedstock and process-aid inputs"
       record_type: "weighbridge, invoice, stock ledger, batch sheet"
       raw_fields: "date; material id; supplier; gross mass; tare; net mass; opening stock; receipts; closing stock; moisture if relevant"
-      collection_method: "calibrated scale plus stock reconciliation"
+      collection_method: "calibrated scale plus stock reconciliation. sum net consumed mass, then normalize by conforming refined sugar output"
       unit: "kg"
       frequency: "each receipt and monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all included lines and warehouses"
-      aggregation_rule: "sum net consumed mass, then normalize by conforming refined sugar output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; invoice and stock reconciliation; missing-record log"
     - protocol_id: cp_water_balance
       process_id: "all_included_processes"
       flow_role: "water withdrawal, purchase, reuse, condensate, wastewater, discharge"
       record_type: "water-meter and water-balance record"
       raw_fields: "meter id; timestamp; source or destination; volume; meter status; estimated downtime"
-      collection_method: "calibrated meters plus documented balance for unmetered branches"
+      collection_method: "calibrated meters plus documented balance for unmetered branches. external input and discharge totals minus documented internal recirculation"
       unit: "m3"
       frequency: "daily or campaign total, monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all included water nodes"
-      aggregation_rule: "external input and discharge totals minus documented internal recirculation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; closure residual; downtime estimate record"
     - protocol_id: cp_energy_records
       process_id: "all_included_processes"
       flow_role: "electricity, fuels, heat, and steam"
       record_type: "meter, invoice, and energy-balance record"
       raw_fields: "meter id; timestamp; energy carrier; quantity; unit; supplier; lower or higher heating value basis; CHP export"
-      collection_method: "sub-meter, invoice, or documented plant energy balance"
+      collection_method: "sub-meter, invoice, or documented plant energy balance. preserve carriers separately and normalize each to refined sugar output"
       unit: "kWh; MJ; kg or m3 fuel with conversion factor"
       frequency: "continuous or invoice period; monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all included production and utility systems"
-      aggregation_rule: "preserve carriers separately and normalize each to refined sugar output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; conversion-factor source; energy-balance closure"
     - protocol_id: cp_intermediate_liquor
       process_id: "feedstock_preparation_purification_concentration_crystallization_finishing"
       flow_role: "prepared and concentrated liquor transfers"
       record_type: "inter-process transfer and laboratory record"
       raw_fields: "tank id; batch; mass or volume; density; temperature; dry matter or soluble solids; sucrose concentration"
-      collection_method: "calibrated tank or flow measurement plus laboratory test"
+      collection_method: "calibrated tank or flow measurement plus laboratory test. convert volume to mass with matched density and reconcile stage transfers"
       unit: "kg; m3; %"
       frequency: "each batch or continuous total"
       temporal_coverage: "complete reporting period"
       site_scope: "every transfer between included stages"
-      aggregation_rule: "convert volume to mass with matched density and reconcile stage transfers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "instrument calibration; laboratory method; batch linkage; balance residual"
     - protocol_id: cp_output_mass
       process_id: "all_included_processes"
       flow_role: "refined sugar, co-products, residues, and wastes"
       record_type: "dispatch, scale, and waste record"
       raw_fields: "product or waste id; destination; gross mass; tare; net mass; moisture or dry matter; disposition"
-      collection_method: "calibrated scale, dispatch record, and waste manifest"
+      collection_method: "calibrated scale, dispatch record, and waste manifest. sum by product identity and destination; normalize to refined sugar output"
       unit: "kg"
       frequency: "each batch or shipment"
       temporal_coverage: "complete reporting period"
       site_scope: "all included output points"
-      aggregation_rule: "sum by product identity and destination; normalize to refined sugar output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; dispatch or waste documentation; moisture test"
     - protocol_id: cp_direct_emissions
       process_id: "crystallization_finishing_wastewater_treatment"
       flow_role: "air and water emissions"
       record_type: "monitoring and emissions-calculation record"
       raw_fields: "source id; sample time; concentration; gas or water flow; operating hours; method; detection limit; abatement status"
-      collection_method: "direct monitoring or permit-compliant calculation"
+      collection_method: "direct monitoring or permit-compliant calculation. concentration times measured flow and time, with non-detect handling disclosed"
       unit: "kg pollutant; mg/Nm3; mg/L; m3"
       frequency: "permit frequency and campaign coverage"
       temporal_coverage: "representative operating conditions across the reporting period"
       site_scope: "every relevant discharge point"
-      aggregation_rule: "concentration times measured flow and time, with non-detect handling disclosed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "accredited test report; flow-meter calibration; permit record; calculation sheet"
     - protocol_id: cp_packaging_records
       process_id: "packaging"
       flow_role: "packaging materials and losses"
       record_type: "packaging bill-of-materials and reconciliation record"
       raw_fields: "packaging code; material; item count; unit mass; purchased mass; returned units; waste mass"
-      collection_method: "bill of materials, purchase records, item weighing, and waste reconciliation"
+      collection_method: "bill of materials, purchase records, item weighing, and waste reconciliation. item count times verified unit mass, adjusted for returns and losses"
       unit: "kg; item"
       frequency: "each packaging specification and monthly total"
       temporal_coverage: "complete reporting period"
       site_scope: "all packaging supplied with the declared product"
-      aggregation_rule: "item count times verified unit mass, adjusted for returns and losses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "specification; sample-weigh record; purchase and waste reconciliation"
     - protocol_id: cp_treatment_records
       process_id: "wastewater_treatment"
       flow_role: "treatment inputs, sludge, and operating data"
       record_type: "treatment operations and waste record"
       raw_fields: "treatment train; utility or chemical id; quantity; sludge mass; moisture; uptime; bypass"
-      collection_method: "meters, dosing logs, laboratory records, and waste manifests"
+      collection_method: "meters, dosing logs, laboratory records, and waste manifests. sum attributable inputs and outputs; disclose shared-treatment allocation"
       unit: "flow-specific"
       frequency: "daily or batch, monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "on-site treatment serving included operations"
-      aggregation_rule: "sum attributable inputs and outputs; disclose shared-treatment allocation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter and dosing calibration; laboratory QA; bypass and maintenance log"
     - protocol_id: cp_product_quality
       process_id: "crystallization_finishing"
@@ -986,19 +986,19 @@ data_sources:
     used_for: "Functional unit and reference flow, system boundary, company-specific inventory completeness, data quality, cut-offs, packaging, and multi-functionality hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5adc87ecedc08994a0039f911286704454f6f0d2e581ee113f84ecd6fab42b64"
+  source_sha256: "sha256:e0f55f904ba0b919f10cabce757e0d0777d014e3108537a2b76561f5ddc0bacd"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6147"
+    - unit_id: "normative_6213"
       family: "system_boundary"
       span:
         start:
-          offset: 6147
-          line: 61
+          offset: 6213
+          line: 65
           column: 1
         end:
-          offset: 8583
-          line: 82
+          offset: 8649
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Sugar beet at factory receipt, raw cane/beet sugar at refinery receipt, or a traceable intermediate sugar liquor entering the first included foreground operation |\n| starting_condition_role | Upstream hand-off into the foreground refined-sugar manufacturing system |\n| product_classification_scope | Refined sucrose products within the reviewed semantic scope of this PCR, independent of any one classification code |\n| recursive_input_rule | A same-category refined sugar input shall be recorded as an upstream product input with its own dataset and shall not be expanded recursively inside the current foreground process. |\n| upstream_dataset_requirement | Every excluded upstream stage shall be represented by a compatible dataset for the declared feedstock, origin, technology, geography, and hand-off condition. |\n| disclosure | Declare starting feedstock, included and excluded stages, cut-offs, internal recycling loops, utility boundary, packaging boundary, wastewater destination, geography, and reporting period. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_01` | foreground manufacturing | Include all refining operations between the declared starting condition and the declared plant gate, including utilities, process aids, co-products, wastes, wastewater, and direct emissions. | `eu-fdm-bat-2019-2031`; `eu-pef-2021-2279` |\n| `boundary_02` | process completeness | Maintain a process flow sheet and inventories of raw materials, water, energy, wastewater, and waste-gas streams so their origins and receiving treatment steps are traceable. | `eu-fdm-bat-2019-2031` |\n| `boundary_03` | upstream and downstream links | Use separate compatible datasets for excluded feedstock production, transport, distribution, use, and end-of-life stages; do not imply that their burdens are zero. | `eu-pef-2021-2279` |\n| `boundary_04` | packaging | Include primary, secondary, and tertiary packaging only when it is supplied with the reference product at the declared gate; otherwise state the exclusion. | `eu-pef-2021-2279` |\n| `boundary_05` | cut-offs | Report any excluded material or energy flow and justify it; known environmentally relevant inputs, co-products, emissions, and wastes shall not be omitted merely because they are difficult to measure. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1017,12 +1017,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6147
-              line: 61
+              offset: 6213
+              line: 65
               column: 1
             end:
-              offset: 6168
-              line: 61
+              offset: 6234
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1037,16 +1037,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30623"
+    - unit_id: "normative_31775"
       family: "allocation"
       span:
         start:
-          offset: 30623
-          line: 583
+          offset: 31775
+          line: 635
           column: 1
         end:
-          offset: 32040
-          line: 593
+          offset: 33192
+          line: 645
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_01` | multi-output operations | Avoid allocation first by subdivision or by separately metering independently operated preparation, purification, crystallisation, energy, and treatment processes. | `eu-pef-2021-2279` |\n| `allocation_02` | physically coupled co-products | When subdivision is not possible, use a demonstrated underlying physical relationship only if it represents how changes in the process drive the co-product outputs; document the relationship and factors. | `eu-pef-2021-2279` |\n| `allocation_03` | remaining multi-functionality | If no defensible physical relationship exists, apply an explicitly documented other relationship, normally economic allocation based on representative prices, and report a sensitivity case for material co-products. | `eu-pef-2021-2279` |\n| `allocation_04` | molasses, beet pulp, filter cake, and recoverable residues | Classify an output as a co-product only when it has a documented beneficial use and leaves the product system; otherwise model it as waste with its treatment burden. | `eu-pef-2021-2279` |\n| `allocation_05` | internal loops | Do not allocate burdens to internally recirculated liquor, sugar, water, condensate, or steam; close the internal balance and count only external inputs and outputs. | `eu-fdm-bat-2019-2031` |\n\n"
       headings:
@@ -1065,12 +1065,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30623
-              line: 583
+              offset: 31775
+              line: 635
               column: 1
             end:
-              offset: 30663
-              line: 583
+              offset: 31815
+              line: 635
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1085,16 +1085,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_41819"
+    - unit_id: "normative_43360"
       family: "validation"
       span:
         start:
-          offset: 41819
-          line: 632
+          offset: 43360
+          line: 686
           column: 1
         end:
-          offset: 44052
-          line: 646
+          offset: 45593
+          line: 700
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_01` | PCR identity | The canonical PCR id, CPC reference, covered products, exclusions, and declared product subtype shall be present and mutually consistent. |  |\n| `validation_02` | reference flow | The reference output shall equal 1,000 kg net refined sugar, use the selected product-flow, Mass, and Units-of-mass UUIDs without dataset versions, and declare all required qualifiers. | `codex-cxs-212-1999` |\n| `validation_03` | product quality | Product release evidence shall demonstrate conformance with the declared subtype specification; values and test basis for purity or polarisation, moisture, colour, and additives shall be disclosed as applicable. | `codex-cxs-212-1999` |\n| `validation_04` | boundary completeness | Every included process in the process map shall have matching inventory records, and excluded upstream or downstream stages shall have explicit dataset links or scope disclosures. | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |\n| `validation_05` | material, water, and energy balance | Process and site balances shall reconcile internal transfers and external flows; unexplained residuals, unmetered estimates, and internal recirculation shall be reported and reviewed. | `eu-fdm-bat-2019-2031` |\n| `validation_06` | multi-functionality | Co-product classification and allocation shall follow the Section 7 hierarchy, factors shall sum to 1 within rounding tolerance, and material alternative methods shall be tested. | `eu-pef-2021-2279` |\n| `validation_07` | emissions and waste | Wastewater, channelled air emissions, captured residues, sludge, off-specification sugar, and their destinations shall not be omitted or double counted. | `eu-fdm-bat-2019-2031` |\n| `validation_08` | provisional ranges | Every `reasoned_estimate` range shall remain labelled replaceable and shall not override collected site data or be presented as a regulatory, BAT, or conformance limit. |  |\n| `validation_09` | data quality | Temporal, technological, geographical, completeness, and precision evidence shall be retained for company-specific activity data and direct elementary flows. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1113,12 +1113,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 41819
-              line: 632
+              offset: 43360
+              line: 686
               column: 1
             end:
-              offset: 41841
-              line: 632
+              offset: 43382
+              line: 686
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1137,298 +1137,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_01"
       identity_kind: "explicit"
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 7357
-          line: 76
+          offset: 7423
+          line: 80
           column: 1
         end:
-          offset: 7639
-          line: 76
+          offset: 7705
+          line: 80
           column: 283
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_02"
       identity_kind: "explicit"
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 7640
-          line: 77
+          offset: 7706
+          line: 81
           column: 1
         end:
-          offset: 7882
-          line: 77
+          offset: 7948
+          line: 81
           column: 243
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_03"
       identity_kind: "explicit"
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 7883
-          line: 78
+          offset: 7949
+          line: 82
           column: 1
         end:
-          offset: 8119
-          line: 78
+          offset: 8185
+          line: 82
           column: 237
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_04"
       identity_kind: "explicit"
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 8120
-          line: 79
+          offset: 8186
+          line: 83
           column: 1
         end:
-          offset: 8328
-          line: 79
+          offset: 8394
+          line: 83
           column: 209
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_05"
       identity_kind: "explicit"
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 8329
-          line: 80
+          offset: 8395
+          line: 84
           column: 1
         end:
-          offset: 8581
-          line: 80
+          offset: 8647
+          line: 84
           column: 253
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_01"
       identity_kind: "explicit"
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 30736
-          line: 587
+          offset: 31888
+          line: 639
           column: 1
         end:
-          offset: 30968
-          line: 587
+          offset: 32120
+          line: 639
           column: 233
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_02"
       identity_kind: "explicit"
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 30969
-          line: 588
+          offset: 32121
+          line: 640
           column: 1
         end:
-          offset: 31248
-          line: 588
+          offset: 32400
+          line: 640
           column: 280
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_03"
       identity_kind: "explicit"
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 31249
-          line: 589
+          offset: 32401
+          line: 641
           column: 1
         end:
-          offset: 31538
-          line: 589
+          offset: 32690
+          line: 641
           column: 290
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_04"
       identity_kind: "explicit"
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 31539
-          line: 590
+          offset: 32691
+          line: 642
           column: 1
         end:
-          offset: 31808
-          line: 590
+          offset: 32960
+          line: 642
           column: 270
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_05"
       identity_kind: "explicit"
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 31809
-          line: 591
+          offset: 32961
+          line: 643
           column: 1
         end:
-          offset: 32038
-          line: 591
+          offset: 33190
+          line: 643
           column: 230
     - pointer: "/validation_rules/0"
       rule_id: "validation_01"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 41914
-          line: 636
+          offset: 43455
+          line: 690
           column: 1
         end:
-          offset: 42091
-          line: 636
+          offset: 43632
+          line: 690
           column: 178
     - pointer: "/validation_rules/1"
       rule_id: "validation_02"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 42092
-          line: 637
+          offset: 43633
+          line: 691
           column: 1
         end:
-          offset: 42338
-          line: 637
+          offset: 43879
+          line: 691
           column: 247
     - pointer: "/validation_rules/2"
       rule_id: "validation_03"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 42339
-          line: 638
+          offset: 43880
+          line: 692
           column: 1
         end:
-          offset: 42613
-          line: 638
+          offset: 44154
+          line: 692
           column: 275
     - pointer: "/validation_rules/3"
       rule_id: "validation_04"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 42614
-          line: 639
+          offset: 44155
+          line: 693
           column: 1
         end:
-          offset: 42884
-          line: 639
+          offset: 44425
+          line: 693
           column: 271
     - pointer: "/validation_rules/4"
       rule_id: "validation_05"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 42885
-          line: 640
+          offset: 44426
+          line: 694
           column: 1
         end:
-          offset: 43153
-          line: 640
+          offset: 44694
+          line: 694
           column: 269
     - pointer: "/validation_rules/5"
       rule_id: "validation_06"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 43154
-          line: 641
+          offset: 44695
+          line: 695
           column: 1
         end:
-          offset: 43397
-          line: 641
+          offset: 44938
+          line: 695
           column: 244
     - pointer: "/validation_rules/6"
       rule_id: "validation_07"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 43398
-          line: 642
+          offset: 44939
+          line: 696
           column: 1
         end:
-          offset: 43619
-          line: 642
+          offset: 45160
+          line: 696
           column: 222
     - pointer: "/validation_rules/7"
       rule_id: "validation_08"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 43620
-          line: 643
+          offset: 45161
+          line: 697
           column: 1
         end:
-          offset: 43834
-          line: 643
+          offset: 45375
+          line: 697
           column: 215
     - pointer: "/validation_rules/8"
       rule_id: "validation_09"
       identity_kind: "explicit"
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 43835
-          line: 644
+          offset: 45376
+          line: 698
           column: 1
         end:
-          offset: 44050
-          line: 644
+          offset: 45591
+          line: 698
           column: 216
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6147"
+      unit_id: "normative_6213"
       source_span:
         start:
-          offset: 6147
-          line: 61
-          column: 1
-        end:
-          offset: 6168
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6147"
-      source_span:
-        start:
-          offset: 6196
+          offset: 6213
           line: 65
           column: 1
         end:
-          offset: 7284
-          line: 72
+          offset: 6234
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6213"
+      source_span:
+        start:
+          offset: 6262
+          line: 69
+          column: 1
+        end:
+          offset: 7350
+          line: 76
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30623"
+      unit_id: "normative_31775"
       source_span:
         start:
-          offset: 30623
-          line: 583
+          offset: 31775
+          line: 635
           column: 1
         end:
-          offset: 30663
-          line: 583
+          offset: 31815
+          line: 635
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_41819"
+      unit_id: "normative_43360"
       source_span:
         start:
-          offset: 41819
-          line: 632
+          offset: 43360
+          line: 686
           column: 1
         end:
-          offset: 41841
-          line: 632
+          offset: 43382
+          line: 686
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1437,5 +1437,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5adc87ecedc08994a0039f911286704454f6f0d2e581ee113f84ecd6fab42b64"
-  generated_content_sha256: "sha256:8b021b01a3e659ab70560cef3aa9f71a508dd033bde5a181f229efb8f43347a2"
+    sha256: "sha256:e0f55f904ba0b919f10cabce757e0d0777d014e3108537a2b76561f5ddc0bacd"
+  generated_content_sha256: "sha256:453b9c21f723a6b5ef443d537e7ee25a218b42f7d2009bb2dbcd0fde70c9a856"

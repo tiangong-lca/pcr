@@ -33,11 +33,11 @@ It excludes luminaires designed solely for LED light sources, portable self-powe
 | How much | 1,000 lumens of outgoing artificial luminous flux |
 | How well | At the declared photometric distribution, electrical input, light-source/control-gear configuration, light-management state, and application conditions |
 | How long or cycle | 35,000 operating hours |
-| reference_flow_link | Number of luminaires N = (1,000 lumen × 35,000 h) / (declared outgoing luminous flux V × assigned lifetime H); multiply every cradle-to-gate exchange by N |
+| reference_flow_link | `finished_luminaire` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | N × measured finished-product mass, in kg |
+| Reference amount | M |
 | Reference product flow | Other electric lamps and lighting fittings (including lamps and lighting fittings of a kind used for lighting public open spaces or thorough-fares), not solely for LED light sources `f3d53035-bae3-4ebd-8a74-f133bc33211a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -46,15 +46,20 @@ It excludes luminaires designed solely for LED light sources, portable self-powe
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
+Product and gate — Number of luminaires N = (1,000 lumen × 35,000 h) / (declared outgoing luminous flux V × assigned lifetime H); multiply every cradle-to-gate exchange by N
+
+Quantity basis — N × measured finished-product mass, in kg
+
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
 | --- | --- | --- | --- | --- |
-| `mu_product_mass` | finished luminaire and constituent material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product and constituent masses without product packaging; report packaging in separate rows. |
+| `mu_product_mass` | finished luminaire and constituent material rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Measure net product and constituent masses without product packaging; report packaging in separate rows. One complete unit for the mass rule is the declared lighting service. Its mass is the measured net mass per luminaire times the unrounded N from calc_reference_quantity. |
 | `mu_luminous_flux` | reference-flow scaling | outgoing artificial luminous flux | lumen | Use a photometric report for the complete declared luminaire configuration; do not substitute bare-lamp rated flux for luminaire output. |
 | `mu_lifetime` | reference-flow scaling | assigned operating lifetime | h | Use the manufacturer-declared luminaire life under stated conditions; for a non-replaceable source use the source-limited lifetime, and for a replaceable source use the structure lifetime. |
 | `mu_energy` | electricity rows | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve metered kWh, then convert once using 1 kWh = 3.6 MJ and document voltage, grid geography, and loss boundary. |
 | `mu_gas` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | State temperature and pressure reference conditions and distinguish purchased gas from on-site generation. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -100,7 +105,7 @@ Record this atomic exchange when aluminium sheet is cut or formed in the reporti
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -115,7 +120,7 @@ Record this atomic exchange when steel sheet is cut or formed in the reporting f
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -130,7 +135,7 @@ Record this atomic exchange when copper wire crosses the foreground boundary for
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -145,7 +150,7 @@ Record this atomic exchange when a flat-glass cover, lens, or diffuser is fabric
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -160,7 +165,7 @@ Record this atomic exchange when a polycarbonate optical or enclosure part is mo
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -175,7 +180,7 @@ Record this atomic exchange for cutting, forming, moulding, joining, and fabrica
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -190,7 +195,7 @@ Record this atomic exchange only when oxygen-assisted cutting is performed in th
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -221,7 +226,7 @@ Record this atomic exchange when segregated aluminium offcuts or rejects leave f
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -236,7 +241,7 @@ Record this atomic exchange when segregated steel offcuts or rejects leave fabri
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -251,7 +256,7 @@ Record this atomic exchange when segregated polycarbonate runners, offcuts, or r
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -266,7 +271,7 @@ Record this atomic exchange when segregated flat-glass offcuts or breakage leave
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -291,7 +296,7 @@ Record this atomic exchange when powder coating is applied to the luminaire stru
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -306,7 +311,7 @@ Record this atomic exchange when sodium-hydroxide cleaning or etching is perform
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -321,7 +326,7 @@ Record this atomic exchange when aqueous cleaning, rinsing, or surface treatment
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -336,7 +341,7 @@ Record this atomic exchange for pumps, booths, curing ovens, and treatment equip
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -351,7 +356,7 @@ Record this atomic exchange only when gaseous natural gas is burned in an attrib
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -382,7 +387,7 @@ Record this atomic exchange when captured overspray or spent powder leaves the p
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -397,7 +402,7 @@ Record this atomic exchange when aqueous surface-treatment effluent crosses to o
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -414,7 +419,7 @@ Record this atomic exchange for direct fossil carbon dioxide emitted from attrib
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_and_fuel_balance`
@@ -435,7 +440,7 @@ Record this atomic exchange when control gear is delivered with, integrated in, 
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -450,7 +455,7 @@ Record this atomic exchange when a compatible non-LED-only lamp is delivered wit
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_materials`
@@ -465,7 +470,7 @@ Record this atomic exchange when a corrugated board box is delivered with the fi
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -480,7 +485,7 @@ Record this atomic exchange when PE-LD protective film or bag is delivered with 
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -495,7 +500,7 @@ Record this atomic exchange for attributable assembly, electrical safety testing
 - Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -517,12 +522,14 @@ No atomic exchange is prescribed in this group; any actual exchange shall be rec
 
 Record this atomic exchange for conforming finished luminaires released from final inspection; obtain the amount from batch material, meter, or waste records.
 
+Output measurement — Record the actual quantity crossing the process boundary and normalize it to the reference flow.
+
 - Selected flow: Other electric lamps and lighting fittings (including lamps and lighting fittings of a kind used for lighting public open spaces or thorough-fares), not solely for LED light sources `f3d53035-bae3-4ebd-8a74-f133bc33211a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Record the actual quantity crossing the process boundary and normalize it to the reference flow.
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per functional-equivalent quantity of luminaires required by the reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product`
@@ -550,14 +557,15 @@ No atomic exchange is prescribed in this group; any actual exchange shall be rec
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_materials` | component_fabrication; assembly_packaging | constituent material or component | ERP issue, supplier specification, weighed sample | item id; material grade; mass; quantity; supplier; recycled content; make-or-buy state | reconcile approved BOM with purchasing and batch issue records; weigh representative units | kg | each product revision and production batch | representative 12-month production period or full campaign | all reporting facilities and outsourced steps declared | gross input mass divided by conforming output, then multiplied by N | signed BOM; calibration record; supplier declaration; mass-balance reconciliation |
-| `cp_metered_energy` | all processes | electricity | submeter or machine log | meter start/end; machine id; batch; operating mode; grid connection | product-specific submetering or documented allocation from machine-hours | kWh, converted to MJ | each batch or monthly | representative 12 months | all attributable on-site operations | subtract non-production baseline; divide by conforming output; multiply by N | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_process_gases` | component_fabrication; surface_finishing | industrial oxygen or natural gas | flowmeter, cylinder, or invoice record | gas identity; volume; temperature; pressure; batch; opening/closing inventory | meter or inventory balance with reference-condition conversion | m3 | each batch or monthly | representative 12 months | attributable cutting, curing, or drying equipment | net consumption divided by conforming output; multiply by N | meter calibration; invoice balance; reference-condition record |
-| `cp_waste_mass` | component_fabrication; surface_finishing | segregated waste | scale ticket and waste manifest | waste identity; mass; batch; destination; treatment; hazardous status | weigh each segregated waste stream before internal reuse or dispatch | kg | each dispatch and batch reconciliation | representative 12 months | all reporting facilities | gross waste divided by conforming output; multiply by N | scale calibration; manifest; mass balance |
-| `cp_finishing_materials` | surface_finishing | coating, chemical, or process water | batch recipe, tank make-up log, meter | substance; concentration; opening/closing inventory; additions; recovered amount; batch | inventory balance and calibrated water metering | kg | each batch | representative 12 months | each declared finishing line | net fresh input divided by conforming output; multiply by N | recipe approval; SDS; meter calibration; inventory reconciliation |
-| `cp_stack_and_fuel_balance` | surface_finishing | direct fossil carbon dioxide | fuel analysis and combustion calculation | natural-gas volume; reference conditions; carbon content; oxidation factor | calculate only direct on-site fossil CO2 from collected fuel records | kg | monthly or each campaign | same period as gas inventory | reporting-facility combustion sources | documented carbon balance normalized by conforming output and N | fuel specification; calculation worksheet; stack test when available |
-| `cp_packaging_mass` | assembly_packaging | packaging component | packaging BOM and weighed sample | packaging item; material; mass; reuse count; units shipped | weigh each packaging component separately and reconcile to shipments | kg | each packaging design and quarterly check | representative 12 months | factory-gate packaging supplied with product | packaging mass per shipped luminaire multiplied by N | packaging drawing; scale calibration; shipment reconciliation |
+| `cp_bom_and_materials` | component_fabrication; assembly_packaging | constituent material or component | ERP issue, supplier specification, weighed sample | item id; material grade; mass; quantity; supplier; recycled content; make-or-buy state | reconcile approved BOM with purchasing and batch issue records; weigh representative units. gross input mass divided by conforming output, then multiplied by N | kg | each product revision and production batch | representative 12-month production period or full campaign | all reporting facilities and outsourced steps declared | per reference flow | signed BOM; calibration record; supplier declaration; mass-balance reconciliation |
+| `cp_metered_energy` | all processes | electricity | submeter or machine log | meter start/end; machine id; batch; operating mode; grid connection | product-specific submetering or documented allocation from machine-hours. subtract non-production baseline; divide by conforming output; multiply by N | kWh, converted to MJ | each batch or monthly | representative 12 months | all attributable on-site operations | per reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_process_gases` | component_fabrication; surface_finishing | industrial oxygen or natural gas | flowmeter, cylinder, or invoice record | gas identity; volume; temperature; pressure; batch; opening/closing inventory | meter or inventory balance with reference-condition conversion. net consumption divided by conforming output; multiply by N | m3 | each batch or monthly | representative 12 months | attributable cutting, curing, or drying equipment | per reference flow | meter calibration; invoice balance; reference-condition record |
+| `cp_waste_mass` | component_fabrication; surface_finishing | segregated waste | scale ticket and waste manifest | waste identity; mass; batch; destination; treatment; hazardous status | weigh each segregated waste stream before internal reuse or dispatch. gross waste divided by conforming output; multiply by N | kg | each dispatch and batch reconciliation | representative 12 months | all reporting facilities | per reference flow | scale calibration; manifest; mass balance |
+| `cp_finishing_materials` | surface_finishing | coating, chemical, or process water | batch recipe, tank make-up log, meter | substance; concentration; opening/closing inventory; additions; recovered amount; batch | inventory balance and calibrated water metering. net fresh input divided by conforming output; multiply by N | kg | each batch | representative 12 months | each declared finishing line | per reference flow | recipe approval; SDS; meter calibration; inventory reconciliation |
+| `cp_stack_and_fuel_balance` | surface_finishing | direct fossil carbon dioxide | fuel analysis and combustion calculation | natural-gas volume; reference conditions; carbon content; oxidation factor | calculate only direct on-site fossil CO2 from collected fuel records. documented carbon balance normalized by conforming output and N | kg | monthly or each campaign | same period as gas inventory | reporting-facility combustion sources | per reference flow | fuel specification; calculation worksheet; stack test when available |
+| `cp_packaging_mass` | assembly_packaging | packaging component | packaging BOM and weighed sample | packaging item; material; mass; reuse count; units shipped | weigh each packaging component separately and reconcile to shipments. packaging mass per shipped luminaire multiplied by N | kg | each packaging design and quarterly check | representative 12 months | factory-gate packaging supplied with product | per reference flow | packaging drawing; scale calibration; shipment reconciliation |
 | `cp_finished_product` | assembly_packaging | finished luminaire | final inspection and photometric report | net mass; outgoing flux V; lifetime H; power; configuration; rejects | calibrated weighing plus electrical and photometric test for declared configuration | kg; lumen; h; W | each product revision and representative batch | current marketed configuration | all reference-product variants claimed | calculate N and scale all exchanges to the functional unit | calibration certificates; test report; release record |
+| `cp_accepted_unit_mass` | `assembly_packaging` | accepted net mass of luminaires for one lighting functional unit | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis; measured net mass per luminaire; luminous flux V; assigned lifetime H; luminaire equivalent N | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Check the weighing and photometric reports against N from calc_reference_quantity. One complete unit comprises N equivalent luminaires for the declared lighting service. Verify M against N times measured net mass per luminaire. |
 
 ### Calculation Rules
 
@@ -567,6 +575,7 @@ No atomic exchange is prescribed in this group; any actual exchange shall be rec
 | `calc_electricity` | electricity rows | MJ = metered kWh × 3.6. | attributable metered kWh | MJ per reference flow |  |
 | `calc_mass_balance` | component fabrication and finishing | Reconcile gross inputs = conforming product incorporated mass + each separately reported waste output + measured inventory change, within documented uncertainty. | input, output, waste, and stock records | mass-balance residual and completeness flag |  |
 | `calc_direct_co2` | fossil_co2 | Calculate direct fossil CO2 from collected natural-gas quantity and documented carbon/oxidation data; do not include upstream electricity or fuel-supply emissions. | collected fuel and composition records | kg fossil CO2 per reference flow |  |
+| `calc_accepted_unit` | Declared functional unit | The reporting unit is the declared lighting service. Its accepted net mass M equals the measured net mass of one conforming luminaire multiplied by N from the flux and lifetime calculation. Record N without rounding to a whole luminaire. Apply N once to exchanges per luminaire. | measured mass; N from calc_reference_quantity | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

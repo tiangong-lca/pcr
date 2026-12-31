@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of as-is apple juice, excluding the mass of separate packaging"
   how_well: "The directly expressed/NFC or from-concentrate route, apple-only identity, actual soluble solids, clear/cloudy or pulp state, preservation method, package/bulk state, storage regime, and applicable food-safety release status are declared"
   how_long_or_cycle: "One production batch at the manufacturing gate; declared shelf life and temperature regime are product qualifiers, not an extension of the foreground time boundary"
-  reference_flow_link: "The reference amount and UUID-backed product flow below realize the functional unit"
+  reference_flow_link: "apple_juice_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_gate
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link upstream datasets for apples, purchased juice or concentrate, ingredients, processing aids, packaging, energy, transport, and treatment services that cross the foreground boundary"
   disclosure: "Disclose the starting condition, included unit operations, outsourced operations, technology and preservation route, geography, reporting period, package/bulk state, and any excluded operation"
 reference_flow_definition:
-  reference_amount: "1 kg as-is apple juice at the declared manufacturing gate"
+  reference_amount: "1"
   product_flow_ref:
     name: "Apple juice"
     uuid: "3db6b381-99a9-4976-8955-aa9b65903844"
@@ -159,14 +159,14 @@ process_inventory:
           flow_ref:
             uuid: "dae75a0f-16b9-47ff-9ee7-63058aebcfe2"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass of apples crossing the receiving gate and retain supplier, cultivar or blend where known, harvest/storage condition, lot identity, and acceptance results."
+          description: "Record the mass of apples crossing the receiving gate and retain supplier, cultivar or blend where known, harvest/storage condition, lot identity, and acceptance results. Source basis — per kg accepted apples delivered to milling and ultimately normalized to 1 kg reference apple juice."
           amount:
             expression: "Weighed mass received, before rejected fruit is removed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling and ultimately normalized to 1 kg reference apple juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -180,14 +180,14 @@ process_inventory:
           flow_ref:
             uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
           property_unit: "Mass / kg"
-          description: "Record water contacting apples before milling separately from detergent and sanitizer dosing."
+          description: "Record water contacting apples before milling separately from detergent and sanitizer dosing. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Metered washing-water make-up attributable to receiving and preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -201,14 +201,14 @@ process_inventory:
           flow_ref:
             uuid: "28c4ca0f-c924-4d2a-93dd-b9ac93009d25"
           property_unit: "Mass / kg"
-          description: "Record sodium hypochlorite separately from water and from non-chlorine sanitizers."
+          description: "Record sodium hypochlorite separately from water and from non-chlorine sanitizers. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Weighed or dosing-system-reconciled sodium hypochlorite input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -220,14 +220,14 @@ process_inventory:
           name: "Peracetic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record peracetic acid separately when used instead of a chlorine sanitizer."
+          description: "Record peracetic acid separately when used instead of a chlorine sanitizer. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Weighed or dosing-system-reconciled peracetic acid input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -245,14 +245,14 @@ process_inventory:
           name: "Prepared apples"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure accepted apples leaving sorting and washing for milling; keep internal transfers identifiable so they are not double counted as external products."
+          description: "Measure accepted apples leaving sorting and washing for milling; keep internal transfers identifiable so they are not double counted as external products. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Weighed or mass-balance-calculated accepted apples transferred to extraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_receiving_records
@@ -265,14 +265,14 @@ process_inventory:
           name: "Rejected apples"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record mouldy, rotten, damaged, or otherwise rejected apples separately by destination and classification as waste or recovered material."
+          description: "Record mouldy, rotten, damaged, or otherwise rejected apples separately by destination and classification as waste or recovered material. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Weighed rejected mass by lot and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -284,14 +284,14 @@ process_inventory:
           name: "Fruit-line sorting debris"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record leaves, twigs, stones, and non-fruit debris removed from received apples separately from rejected fruit."
+          description: "Record leaves, twigs, stones, and non-fruit debris removed from received apples separately from rejected fruit. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Weighed debris mass by lot and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -303,14 +303,14 @@ process_inventory:
           name: "Apple-washing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3 or Mass / kg, preserving the measured property and conversion basis"
-          description: "Record wastewater volume or mass, discharge destination, and any separately managed solids; do not infer the amount from water input without accounting for carryover and losses."
+          description: "Record wastewater volume or mass, discharge destination, and any separately managed solids; do not infer the amount from water input without accounting for carryover and losses. Source basis — per kg accepted apples delivered to milling."
           amount:
             expression: "Metered discharge or documented water balance for receiving and washing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted apples delivered to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receiving_records
@@ -328,14 +328,14 @@ process_inventory:
           name: "Prepared apples"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Link this internal input to prepared_apples, or record purchased prepared fruit explicitly if it crosses the declared gate."
+          description: "Link this internal input to prepared_apples, or record purchased prepared fruit explicitly if it crosses the declared gate. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Same transfer quantity as the preceding process output after documented storage change"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_extraction_records
@@ -348,14 +348,14 @@ process_inventory:
           name: "Grid electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered milling and pressing electricity assigned to the low-voltage grid supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -367,14 +367,14 @@ process_inventory:
           name: "Grid electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered milling and pressing electricity assigned to the medium-voltage grid supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -388,14 +388,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered steam supplied to extraction equipment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -409,14 +409,14 @@ process_inventory:
           flow_ref:
             uuid: "4bfd1abb-9106-495a-a291-ce410f205691"
           property_unit: "Gross calorific value / MJ"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered natural-gas energy used for extraction heat"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -430,14 +430,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed or invoice-reconciled diesel oil used for extraction heat"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -451,14 +451,14 @@ process_inventory:
           flow_ref:
             uuid: "3786072f-d3ce-4941-9249-ed5d346b21a6"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed or invoice-reconciled LPG used for extraction heat"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -472,14 +472,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered compressed air attributable to extraction"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -493,14 +493,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Metered process water attributable to milling and pressing"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -514,14 +514,14 @@ process_inventory:
           flow_ref:
             uuid: "117b035a-6255-425d-92b9-6c65ff1be2ab"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Issued filter-cloth mass adjusted for stock change and documented reuse"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -539,14 +539,14 @@ process_inventory:
           name: "Raw extracted apple juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure raw juice after pressing and before finishing losses. Record soluble solids, temperature, and whether free-run and press fractions are combined."
+          description: "Measure raw juice after pressing and before finishing losses. Record soluble solids, temperature, and whether free-run and press fractions are combined. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed or tank-level-reconciled raw juice output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -560,14 +560,14 @@ process_inventory:
           name: "Apple pomace"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg wet mass, with moisture content recorded when relevant"
-          description: "Record pomace, seeds, screenings, and press losses separately where their destinations differ. Classify a sold or used material as a co-product only with destination and revenue or physical-use evidence; otherwise retain the appropriate waste flow."
+          description: "Record pomace, seeds, screenings, and press losses separately where their destinations differ. Classify a sold or used material as a co-product only with destination and revenue or physical-use evidence; otherwise retain the appropriate waste flow. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed output or extraction mass balance by reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -579,14 +579,14 @@ process_inventory:
           name: "Apple seeds"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed seed fraction by reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -598,14 +598,14 @@ process_inventory:
           name: "Apple extraction screen rejects"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Weighed screen-reject mass by reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -617,14 +617,14 @@ process_inventory:
           name: "Lost raw apple juice"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg raw juice leaving extraction."
           amount:
             expression: "Tank, floor-loss, or mass-balance record of raw juice loss"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg raw juice leaving extraction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_extraction_records
@@ -642,14 +642,14 @@ process_inventory:
           name: "Single-strength apple juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record raw or purchased single-strength apple juice entering the actual finishing train, including its soluble solids and clear/cloudy state."
+          description: "Record raw or purchased single-strength apple juice entering the actual finishing train, including its soluble solids and clear/cloudy state. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed or tank-level-reconciled input to finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -661,14 +661,14 @@ process_inventory:
           name: "Pectinase"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed pectinase dose by batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -682,14 +682,14 @@ process_inventory:
           flow_ref:
             uuid: "ec31f8f1-1870-4f41-846a-3632072a5d9f"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed amylase dose by batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -703,14 +703,14 @@ process_inventory:
           flow_ref:
             uuid: "aa9b81c7-64ab-40a2-9419-50fedc25a2c7"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed gelatin dose by batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -724,14 +724,14 @@ process_inventory:
           flow_ref:
             uuid: "e01d9941-db32-46cb-b577-ebc584597a2d"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed bentonite dose by batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -745,14 +745,14 @@ process_inventory:
           flow_ref:
             uuid: "6b978f9e-864d-421d-8e63-8e44f17c5874"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed activated-carbon dose by batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -766,14 +766,14 @@ process_inventory:
           flow_ref:
             uuid: "af13e1e4-290c-412d-b3fe-dcba0b4c5b81"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed filter-aid charge and make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -787,14 +787,14 @@ process_inventory:
           flow_ref:
             uuid: "45203225-538a-422b-bf66-16f2e7931f18"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed filter-aid charge and make-up"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -808,14 +808,14 @@ process_inventory:
           flow_ref:
             uuid: "117b035a-6255-425d-92b9-6c65ff1be2ab"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Filter-cloth replacement mass adjusted for stock and reuse"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -829,14 +829,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered finishing-water input"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -848,14 +848,14 @@ process_inventory:
           name: "Grid electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered finishing electricity assigned to low-voltage supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -867,14 +867,14 @@ process_inventory:
           name: "Grid electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered finishing electricity assigned to medium-voltage supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -888,14 +888,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered steam used by finishing operations"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -907,14 +907,14 @@ process_inventory:
           name: "Industrial hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered delivered hot-water heat"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -928,14 +928,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered compressed air attributable to finishing"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -953,14 +953,14 @@ process_inventory:
           name: "Finished intermediate apple juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure juice leaving the finishing train and record its clear/cloudy state, soluble solids, pulp or turbidity descriptor, and temperature."
+          description: "Measure juice leaving the finishing train and record its clear/cloudy state, soluble solids, pulp or turbidity descriptor, and temperature. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed or tank-level-reconciled output from finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -973,14 +973,14 @@ process_inventory:
           name: "Retained apple solids"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed wet solids with moisture content retained"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -992,14 +992,14 @@ process_inventory:
           name: "Spent bentonite"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed spent bentonite and retained solids"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1013,14 +1013,14 @@ process_inventory:
           flow_ref:
             uuid: "aff33890-3f08-40f9-9310-a7f77213de05"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed spent activated carbon"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1032,14 +1032,14 @@ process_inventory:
           name: "Spent diatomaceous earth"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed spent diatomaceous earth and retained solids"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1051,14 +1051,14 @@ process_inventory:
           name: "Spent perlite"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed spent perlite and retained solids"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1070,14 +1070,14 @@ process_inventory:
           name: "Spent filter cloth"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Weighed discarded filter cloth"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1089,14 +1089,14 @@ process_inventory:
           name: "Apple-juice finishing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg finished intermediate juice."
           amount:
             expression: "Metered discharge reconciled with water and product-loss records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg finished intermediate juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -1114,14 +1114,14 @@ process_inventory:
           name: "Single-strength apple juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the mass and soluble solids of apple juice entering concentration and link an internal transfer or purchased input to its upstream dataset."
+          description: "Record the mass and soluble solids of apple juice entering concentration and link an internal transfer or purchased input to its upstream dataset. Source basis — per kg concentrate output and ultimately per 1 kg reference apple juice."
           amount:
             expression: "Weighed or tank-level-reconciled feed with measured soluble solids"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg concentrate output and ultimately per 1 kg reference apple juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1133,14 +1133,14 @@ process_inventory:
           name: "Grid electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered concentration electricity assigned to low-voltage supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1152,14 +1152,14 @@ process_inventory:
           name: "Grid electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered concentration electricity assigned to medium-voltage supply"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1173,14 +1173,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered steam supplied to the evaporator"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1192,14 +1192,14 @@ process_inventory:
           name: "Industrial hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered delivered hot-water heat"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1213,14 +1213,14 @@ process_inventory:
           flow_ref:
             uuid: "4bfd1abb-9106-495a-a291-ce410f205691"
           property_unit: "Gross calorific value / MJ"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered natural-gas energy attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1234,14 +1234,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed or invoice-reconciled diesel oil attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1253,14 +1253,14 @@ process_inventory:
           name: "Heavy fuel oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed or invoice-reconciled heavy fuel oil attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1274,14 +1274,14 @@ process_inventory:
           flow_ref:
             uuid: "3786072f-d3ce-4941-9249-ed5d346b21a6"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed or invoice-reconciled LPG attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1295,14 +1295,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered compressed air attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1314,14 +1314,14 @@ process_inventory:
           name: "Industrial cooling water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered cooling-water make-up attributable to concentration"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1335,14 +1335,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered cleaning-water input attributable to concentration campaigns"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1356,14 +1356,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed or dosing-system-reconciled sodium hydroxide input"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1375,14 +1375,14 @@ process_inventory:
           name: "Nitric acid, 50% aqueous solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed or dosing-system-reconciled nitric acid solution input"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1400,14 +1400,14 @@ process_inventory:
           name: "Apple juice concentrate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Measure concentrate mass and soluble solids. This is an internal or purchased-input category intermediate under this PCR, not the reference output when concentrate is sold as concentrate."
+          description: "Measure concentrate mass and soluble solids. This is an internal or purchased-input category intermediate under this PCR, not the reference output when concentrate is sold as concentrate. Source basis — per kg concentrate output and ultimately per 1 kg reference apple juice."
           amount:
             expression: "Weighed concentrate output with measured soluble solids"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg concentrate output and ultimately per 1 kg reference apple juice"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1419,14 +1419,14 @@ process_inventory:
           name: "Recovered apple aroma"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered or mass-balance-calculated recovered aroma"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1438,14 +1438,14 @@ process_inventory:
           name: "Reusable apple-juice evaporator condensate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered condensate transferred to the documented use"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1458,14 +1458,14 @@ process_inventory:
           name: "Apple-juice concentration wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record discarded condensate, cleaning wastewater, off-spec concentrate, and other losses by actual treatment destination."
+          description: "Record discarded condensate, cleaning wastewater, off-spec concentrate, and other losses by actual treatment destination. Source basis — per kg concentrate output."
           amount:
             expression: "Metered concentration discharge"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1477,14 +1477,14 @@ process_inventory:
           name: "Off-spec apple juice concentrate"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Weighed off-spec concentrate by destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1498,14 +1498,14 @@ process_inventory:
           flow_ref:
             uuid: "ce738ef0-a711-4650-a38b-34479efd7559"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered or tank-reconciled spent alkaline liquor"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1519,14 +1519,14 @@ process_inventory:
           flow_ref:
             uuid: "5fc1e55d-c7b8-4e60-b514-f0bfdd99eea9"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg concentrate output."
           amount:
             expression: "Metered or tank-reconciled spent acid liquor"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_concentration_records
@@ -1544,14 +1544,14 @@ process_inventory:
           name: "Apple juice concentrate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record mass, measured soluble solids, source, and upstream dataset for each concentrate lot. Do not model concentrate as single-strength apple juice without a solids balance."
+          description: "Record mass, measured soluble solids, source, and upstream dataset for each concentrate lot. Do not model concentrate as single-strength apple juice without a solids balance. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Weighed concentrate input by lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1565,14 +1565,14 @@ process_inventory:
           flow_ref:
             uuid: "d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Metered formulation water by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1584,14 +1584,14 @@ process_inventory:
           name: "Restored apple aroma"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Weighed or dosing-system-reconciled aroma addition by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1603,14 +1603,14 @@ process_inventory:
           name: "Apple pulp"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Weighed apple-pulp addition by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1622,14 +1622,14 @@ process_inventory:
           name: "Ascorbic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Weighed ascorbic-acid addition by batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1647,14 +1647,14 @@ process_inventory:
           name: "Reconstituted apple juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Calculate and verify the output from collected masses and soluble-solids measurements; retain evidence of applicable authenticity and market-specification conformity."
+          description: "Calculate and verify the output from collected masses and soluble-solids measurements; retain evidence of applicable authenticity and market-specification conformity. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Batch output mass verified by ingredient mass and soluble-solids balances"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reconstitution_records
@@ -1667,14 +1667,14 @@ process_inventory:
           name: "Spilled reconstituted apple juice"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Recorded spill mass reconciled to the batch balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1686,14 +1686,14 @@ process_inventory:
           name: "Off-spec reconstituted apple juice"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Weighed rejected batch mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1705,14 +1705,14 @@ process_inventory:
           name: "Apple-juice reconstitution wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this atomic exchange separately under its stated applicability."
+          description: "Record this atomic exchange separately under its stated applicability. Source basis — per kg reconstituted apple juice output."
           amount:
             expression: "Metered discharge reconciled to water and product-loss records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reconstituted apple juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reconstitution_records
@@ -1736,7 +1736,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1755,7 +1755,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1774,7 +1774,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1793,7 +1793,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1812,7 +1812,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1833,7 +1833,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1852,7 +1852,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1873,7 +1873,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1894,7 +1894,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1913,7 +1913,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1934,7 +1934,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1955,7 +1955,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1974,7 +1974,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1995,7 +1995,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2014,7 +2014,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2035,7 +2035,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2054,7 +2054,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2073,7 +2073,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2092,7 +2092,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2111,7 +2111,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2130,7 +2130,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2149,7 +2149,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2168,7 +2168,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2187,7 +2187,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2208,7 +2208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2229,7 +2229,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2250,7 +2250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2271,7 +2271,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2292,7 +2292,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2313,7 +2313,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2334,13 +2334,13 @@ process_inventory:
           flow_ref:
             uuid: "3db6b381-99a9-4976-8955-aa9b65903844"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only product that passes the declared quality and release criteria. The category flow is representative; replace it with a more specific public flow when one matches the actual product state and retain all required qualifiers."
+          description: "Record only product that passes the declared quality and release criteria. The category flow is representative; replace it with a more specific public flow when one matches the actual product state and retain all required qualifiers. Output measurement — 1 kg net as-is released apple juice at the manufacturing gate."
           amount:
-            expression: "1 kg net as-is released apple juice at the manufacturing gate"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -2359,7 +2359,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2378,7 +2378,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2399,7 +2399,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2418,7 +2418,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2437,7 +2437,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2456,7 +2456,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2477,7 +2477,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2496,7 +2496,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2515,7 +2515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2537,7 +2537,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2558,7 +2558,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2579,7 +2579,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2600,7 +2600,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2619,7 +2619,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference apple juice output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2656,72 +2656,72 @@ dataset_production:
       flow_role: "apples; water; cleaners; prepared apples; rejects; wastewater"
       record_type: "weighbridge, receiving, dosing, meter, quality, and discharge records"
       raw_fields: "lot_id; supplier; received_mass_kg; accepted_mass_kg; rejected_mass_kg; water_m3; density; cleaner_mass_kg; wastewater_m3; destination; stock_change"
-      collection_method: "Calibrated scales and meters reconciled with lot acceptance and dispatch records"
+      collection_method: "Calibrated scales and meters reconciled with lot acceptance and dispatch records. Sum accepted production records; allocate shared cleaning by measured run time or documented driver; reconcile stock change"
       unit: "kg; m3"
       frequency: "Each lot or batch, aggregated monthly"
       temporal_coverage: "Representative production period covering seasonal apple supply"
       site_scope: "Each included receiving and preparation line"
-      aggregation_rule: "Sum accepted production records; allocate shared cleaning by measured run time or documented driver; reconcile stock change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, lot acceptance, invoice, meter, cleaning, and waste-transfer records"
     - protocol_id: cp_extraction_records
       process_id: "juice_extraction"
       flow_role: "prepared apples; energy; aids; raw juice; pomace"
       record_type: "batch, scale, tank, meter, dosing, and residue records"
       raw_fields: "batch_id; apple_mass_kg; juice_mass_kg; juice_brix; pomace_mass_kg; pomace_moisture; electricity_kWh; steam_kg; aid_mass_kg; destination"
-      collection_method: "Calibrated scales, tank measurements, meters, and production logs"
+      collection_method: "Calibrated scales, tank measurements, meters, and production logs. Reconcile input, output, residue, moisture, evaporation, and stock change before normalization"
       unit: "kg; kWh"
       frequency: "Each batch or production run, aggregated monthly"
       temporal_coverage: "Representative production period covering operating modes"
       site_scope: "Each included mill and press line"
-      aggregation_rule: "Reconcile input, output, residue, moisture, evaporation, and stock change before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration, batch logs, laboratory results, and residue dispatch records"
     - protocol_id: cp_finishing_records
       process_id: "juice_finishing"
       flow_role: "juice input; processing aids; utilities; finished juice; residues; wastewater"
       record_type: "tank, dosing, meter, laboratory, filter-change, and discharge records"
       raw_fields: "batch_id; input_mass_kg; output_mass_kg; input_brix; output_brix; aid_mass_kg; energy; water_m3; residue_mass_kg; wastewater_m3; technology"
-      collection_method: "Calibrated tank/scale measurements, dosing records, meters, and quality tests"
+      collection_method: "Calibrated tank/scale measurements, dosing records, meters, and quality tests. Keep clear/cloudy technologies separate; reconcile product retained in filters and cleaning losses"
       unit: "kg; m3; kWh"
       frequency: "Each batch or filter campaign, aggregated monthly"
       temporal_coverage: "Representative production period covering each declared finishing route"
       site_scope: "Each included finishing line"
-      aggregation_rule: "Keep clear/cloudy technologies separate; reconcile product retained in filters and cleaning losses"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, batch recipe, filter logs, laboratory results, and waste records"
     - protocol_id: cp_concentration_records
       process_id: "juice_concentration"
       flow_role: "juice feed; utilities; concentrate; recovered products; condensate and losses"
       record_type: "tank, solids, utility meter, aroma recovery, and discharge records"
       raw_fields: "campaign_id; feed_mass_kg; feed_brix; concentrate_mass_kg; concentrate_brix; steam; electricity; cooling; recovered_mass; condensate_m3; losses; stock_change"
-      collection_method: "Calibrated mass/tank measurements, soluble-solids analysis, utility meters, and recovery logs"
+      collection_method: "Calibrated mass/tank measurements, soluble-solids analysis, utility meters, and recovery logs. Apply total-mass and soluble-solids balances; keep useful recovered streams separate by destination"
       unit: "kg; m3; kWh; degree Brix"
       frequency: "Each concentration campaign, aggregated monthly"
       temporal_coverage: "Representative period covering evaporator loads and cleaning cycles"
       site_scope: "Each included concentration and aroma-recovery train"
-      aggregation_rule: "Apply total-mass and soluble-solids balances; keep useful recovered streams separate by destination"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, laboratory, utility, recovery, cleaning, and discharge records"
     - protocol_id: cp_reconstitution_records
       process_id: "juice_reconstitution"
       flow_role: "concentrate; water; permitted ingredients; reconstituted juice; losses"
       record_type: "lot, recipe, scale, dosing, water meter, tank, and laboratory records"
       raw_fields: "batch_id; concentrate_lot; concentrate_mass_kg; concentrate_brix; water_mass_kg; ingredient_mass_kg; output_mass_kg; output_brix; losses; market_specification"
-      collection_method: "Calibrated scales/meters plus approved batch recipe and laboratory verification"
+      collection_method: "Calibrated scales/meters plus approved batch recipe and laboratory verification. Close total-mass and soluble-solids balances for each batch before aggregation"
       unit: "kg; degree Brix"
       frequency: "Each batch"
       temporal_coverage: "Representative period covering formulations and suppliers"
       site_scope: "Each included reconstitution line and formulation"
-      aggregation_rule: "Close total-mass and soluble-solids balances for each batch before aggregation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, supplier certificate, approved recipe, laboratory result, and deviation record"
     - protocol_id: cp_finalisation_records
       process_id: "preservation_packaging_dispatch"
       flow_role: "juice input; energy; packaging; released juice; rejects; wastewater; refrigerant"
       record_type: "tank/scale, thermal or non-thermal control, utility meter, packaging issue, release, waste, cleaning, and service records"
       raw_fields: "batch_id; juice_input_kg; process_parameters; energy; packaging_item_mass; items_used; product_output_kg; held_or_rejected_kg; wastewater_m3; refrigerant_charge_and_makeup_kg; release_status"
-      collection_method: "Calibrated meters and scales reconciled to line, release, warehouse, waste, and maintenance records"
+      collection_method: "Calibrated meters and scales reconciled to line, release, warehouse, waste, and maintenance records. Include released output only; separate formats and routes before weighted aggregation"
       unit: "kg; m3; kWh; route-specific control unit"
       frequency: "Each batch and packaging run, aggregated monthly"
       temporal_coverage: "Representative period covering product formats and operating modes"
       site_scope: "Each included preservation, filling, storage, and bulk-dispatch system"
-      aggregation_rule: "Include released output only; separate formats and routes before weighted aggregation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, validated process record, packaging specification, quality release, warehouse, waste, and service evidence"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2780,6 +2780,15 @@ dataset_production:
       output: "disclosed allocation factors and sensitivity result where material"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and same-category inputs"
@@ -2892,19 +2901,19 @@ data_sources:
     used_for: "LCI boundary consistency, inventory completeness, allocation documentation, data quality, interpretation, and reporting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ee79bb566bcb20f57308fb6ba3d60e1bde1e2522ab704d658dc9bc7db350f850"
+  source_sha256: "sha256:6bf89a4a97417b8ba85712d0f9214e9e2c41b0a7f1f7ad16586eedfd619b3584"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7290"
+    - unit_id: "normative_7351"
       family: "system_boundary"
       span:
         start:
-          offset: 7290
-          line: 65
+          offset: 7351
+          line: 69
           column: 1
         end:
-          offset: 10359
-          line: 86
+          offset: 10420
+          line: 90
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declare one: apples at the receiving gate; purchased single-strength apple juice at the receiving gate; or purchased apple juice concentrate plus reconstitution inputs at the receiving gate |\n| starting_condition_role | Foreground entry point that determines which preparation, extraction, concentration, and reconstitution operations are included |\n| product_classification_scope | Apple juice within this PCR; apple juice concentrate is an intermediate or same-category recursive input unless concentrate itself is the separately governed reference product |\n| recursive_input_rule | Record purchased single-strength apple juice or apple juice concentrate as a product input with amount, composition, supplier gate, and upstream dataset reference; do not recreate the same apple-juice category recursively inside the receiving process |\n| upstream_dataset_requirement | Link upstream datasets for apples, purchased juice or concentrate, ingredients, processing aids, packaging, energy, transport, and treatment services that cross the foreground boundary |\n| disclosure | Disclose the starting condition, included unit operations, outsourced operations, technology and preservation route, geography, reporting period, package/bulk state, and any excluded operation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_gate` | Foreground apple-juice route | Include all operations under the reporting entity's control from the declared starting condition through finished apple juice at the manufacturing gate, including cleaning, utilities, residues, wastewater, and direct emissions. | `fao-fruit-juice-processing-2001`; `eu-jrc-fdm-bref-2019` |\n| `boundary_apple_condition` | Routes receiving apples | Include receiving inspection, rejection, sorting, washing, and the management of rejected fruit before milling or pressing; do not assume later thermal treatment removes patulin already present. | `codex-cxc-50-2003` |\n| `boundary_route_variants` | Route-specific operations | Include clarification, filtration, depectinization, deaeration, concentration, aroma recovery, reconstitution, blending, homogenization, preservation, cold storage, or aseptic handling whenever performed for the declared product. | `codex-cxs-247-2005-2025`; `fao-fruit-juice-processing-2001` |\n| `boundary_food_safety_control` | Preservation and release | Record the actual validated control step, monitoring records, failures, rework, and final release status. A regulatory 5-log requirement, when applicable, is a product-safety constraint and not a substitute for measured energy or yield inventory. | `us-fda-juice-haccp-21-cfr-120-24` |\n| `boundary_background_linkage` | Upstream and downstream services | Keep off-site agriculture, material production, purchased utilities, transport, and treatment outside the foreground only when their quantities and linked upstream or treatment datasets are retained. | `iso-14044-2006` |\n\n"
       headings:
@@ -2923,12 +2932,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7290
-              line: 65
+              offset: 7351
+              line: 69
               column: 1
             end:
-              offset: 7311
-              line: 65
+              offset: 7372
+              line: 69
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2943,16 +2952,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_107496"
+    - unit_id: "normative_110075"
       family: "allocation"
       span:
         start:
-          offset: 107496
-          line: 2141
+          offset: 110075
+          line: 2299
           column: 1
         end:
-          offset: 108966
-          line: 2150
+          offset: 111545
+          line: 2308
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_separate_outputs` | Pomace, recovered aroma, usable condensate, and other outputs | Record gross process inputs and every output before allocation. A stream is a co-product only when its product status, destination, quantity, and beneficial use are evidenced; otherwise model it as waste with its treatment route. | `iso-14044-2006`; `fao-fruit-juice-processing-2001` |\n| `allocation_avoid_where_possible` | Multi-output foreground processes | First subdivide metered operations or apply a documented physical relationship that reflects the causal use of resources. Do not assign zero burden to a co-product merely because it is low value. | `iso-14044-2006` |\n| `allocation_fallback` | Multi-output process where subdivision or a causal physical relationship is not feasible | Apply an economic allocation using contemporaneous quantities and prices at a common gate, run a sensitivity case when the allocation is material, and disclose method, period, currency, price source, and allocation factors. | `iso-14044-2006` |\n| `allocation_internal_transfers` | Juice, concentrate, recovered aroma, and rework transferred within the foreground | Treat internal transfers consistently and count their burdens once. Rework returned to production is not a co-product and must retain the additional processing and loss burdens. | `iso-14044-2006` |\n\n"
       headings:
@@ -2971,12 +2980,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 107496
-              line: 2141
+              offset: 110075
+              line: 2299
               column: 1
             end:
-              offset: 107536
-              line: 2141
+              offset: 110115
+              line: 2299
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2991,16 +3000,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_118617"
+    - unit_id: "normative_121885"
       family: "validation"
       span:
         start:
-          offset: 118617
-          line: 2185
+          offset: 121885
+          line: 2344
           column: 1
         end:
-          offset: 121258
-          line: 2199
+          offset: 124526
+          line: 2358
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference product | Fail conformance if the reference flow is not apple juice, if net as-is mass is not 1 kg after normalization, or if packaging mass is included in product mass. | `codex-cxs-247-2005-2025` |\n| `validate_required_qualifiers` | Reference flow metadata | Fail conformance when any required qualifier is absent, including route, soluble solids, clear/cloudy state, preservation, package/bulk state, storage regime, geography, gate, or shelf life. | `codex-cxs-247-2005-2025`; `codex-cxc-50-2003` |\n| `validate_route_processes` | Process map and inventory | Fail conformance when a process used by the declared route is omitted, when a process is included without corresponding inputs and outputs, or when a purchased same-category input lacks an upstream dataset. | `fao-fruit-juice-processing-2001`; `eu-jrc-fdm-bref-2019` |\n| `validate_reconstitution` | From-concentrate route | Fail conformance when concentrate mass, concentrate soluble solids, reconstitution water, output mass, output soluble solids, governing market specification, or batch solids-balance evidence is missing. | `codex-cxs-247-2005-2025` |\n| `validate_apple_condition_control` | Whole-apple route | Fail conformance when receiving acceptance, sorting/rejection, washing, and apple-condition records are missing or when rejected fruit is hidden in a yield adjustment. | `codex-cxc-50-2003` |\n| `validate_preservation_release` | Released apple juice | Fail conformance when the declared preservation or food-safety control lacks its applicable validation, monitoring, deviation, and product-release evidence; do not infer compliance from a process label. | `us-fda-juice-haccp-21-cfr-120-24`; `codex-cxc-50-2003` |\n| `validate_mass_balance` | Each included process and complete foreground | Fail conformance when mass-balance periods differ, internal transfers are double counted, stock or rework is omitted, or a material unexplained residual remains undisclosed. | `iso-14044-2006` |\n| `validate_coproduct_status` | Pomace and recovered streams | Fail conformance when a claimed co-product lacks quantity, destination, beneficial-use evidence, and an explicit allocation treatment, or when a waste stream is silently assigned zero burden. | `iso-14044-2006` |\n| `validate_uuid_selection` | Tiangong-linked flow rows | Fail conformance when the Apple juice, Mass, or Units of mass UUID differs from the declared reference object without a documented, semantically more specific replacement and public-record readback. |  |\n\n"
       headings:
@@ -3019,12 +3028,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 118617
-              line: 2185
+              offset: 121885
+              line: 2344
               column: 1
             end:
-              offset: 118639
-              line: 2185
+              offset: 121907
+              line: 2344
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3043,285 +3052,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 8744
-          line: 80
+          offset: 8805
+          line: 84
           column: 1
         end:
-          offset: 9090
-          line: 80
+          offset: 9151
+          line: 84
           column: 347
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_apple_condition"
       identity_kind: "explicit"
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 9091
-          line: 81
+          offset: 9152
+          line: 85
           column: 1
         end:
-          offset: 9366
-          line: 81
+          offset: 9427
+          line: 85
           column: 276
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_variants"
       identity_kind: "explicit"
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 9367
-          line: 82
+          offset: 9428
+          line: 86
           column: 1
         end:
-          offset: 9719
-          line: 82
+          offset: 9780
+          line: 86
           column: 353
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_food_safety_control"
       identity_kind: "explicit"
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 9720
-          line: 83
+          offset: 9781
+          line: 87
           column: 1
         end:
-          offset: 10067
-          line: 83
+          offset: 10128
+          line: 87
           column: 348
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_background_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 10068
-          line: 84
+          offset: 10129
+          line: 88
           column: 1
         end:
-          offset: 10357
-          line: 84
+          offset: 10418
+          line: 88
           column: 290
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_separate_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_107496"
+      unit_id: "normative_110075"
       source_span:
         start:
-          offset: 107609
-          line: 2145
+          offset: 110188
+          line: 2303
           column: 1
         end:
-          offset: 107992
-          line: 2145
+          offset: 110571
+          line: 2303
           column: 384
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_avoid_where_possible"
       identity_kind: "explicit"
-      unit_id: "normative_107496"
+      unit_id: "normative_110075"
       source_span:
         start:
-          offset: 107993
-          line: 2146
+          offset: 110572
+          line: 2304
           column: 1
         end:
-          offset: 108283
-          line: 2146
+          offset: 110862
+          line: 2304
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_107496"
+      unit_id: "normative_110075"
       source_span:
         start:
-          offset: 108284
-          line: 2147
+          offset: 110863
+          line: 2305
           column: 1
         end:
-          offset: 108645
-          line: 2147
+          offset: 111224
+          line: 2305
           column: 362
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_107496"
+      unit_id: "normative_110075"
       source_span:
         start:
-          offset: 108646
-          line: 2148
+          offset: 111225
+          line: 2306
           column: 1
         end:
-          offset: 108964
-          line: 2148
+          offset: 111543
+          line: 2306
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 118712
-          line: 2189
+          offset: 121980
+          line: 2348
           column: 1
         end:
-          offset: 118955
-          line: 2189
+          offset: 122223
+          line: 2348
           column: 244
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 118956
-          line: 2190
+          offset: 122224
+          line: 2349
           column: 1
         end:
-          offset: 119258
-          line: 2190
+          offset: 122526
+          line: 2349
           column: 303
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 119259
-          line: 2191
+          offset: 122527
+          line: 2350
           column: 1
         end:
-          offset: 119586
-          line: 2191
+          offset: 122854
+          line: 2350
           column: 328
     - pointer: "/validation_rules/3"
       rule_id: "validate_reconstitution"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 119587
-          line: 2192
+          offset: 122855
+          line: 2351
           column: 1
         end:
-          offset: 119874
-          line: 2192
+          offset: 123142
+          line: 2351
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_apple_condition_control"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 119875
-          line: 2193
+          offset: 123143
+          line: 2352
           column: 1
         end:
-          offset: 120125
-          line: 2193
+          offset: 123393
+          line: 2352
           column: 251
     - pointer: "/validation_rules/5"
       rule_id: "validate_preservation_release"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 120126
-          line: 2194
+          offset: 123394
+          line: 2353
           column: 1
         end:
-          offset: 120447
-          line: 2194
+          offset: 123715
+          line: 2353
           column: 322
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 120448
-          line: 2195
+          offset: 123716
+          line: 2354
           column: 1
         end:
-          offset: 120718
-          line: 2195
+          offset: 123986
+          line: 2354
           column: 271
     - pointer: "/validation_rules/7"
       rule_id: "validate_coproduct_status"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 120719
-          line: 2196
+          offset: 123987
+          line: 2355
           column: 1
         end:
-          offset: 120994
-          line: 2196
+          offset: 124262
+          line: 2355
           column: 276
     - pointer: "/validation_rules/8"
       rule_id: "validate_uuid_selection"
       identity_kind: "explicit"
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 120995
-          line: 2197
+          offset: 124263
+          line: 2356
           column: 1
         end:
-          offset: 121256
-          line: 2197
+          offset: 124524
+          line: 2356
           column: 262
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7290"
+      unit_id: "normative_7351"
       source_span:
         start:
-          offset: 7290
-          line: 65
-          column: 1
-        end:
-          offset: 7311
-          line: 65
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7290"
-      source_span:
-        start:
-          offset: 7339
+          offset: 7351
           line: 69
           column: 1
         end:
-          offset: 8671
-          line: 76
+          offset: 7372
+          line: 69
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7351"
+      source_span:
+        start:
+          offset: 7400
+          line: 73
+          column: 1
+        end:
+          offset: 8732
+          line: 80
           column: 210
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_107496"
+      unit_id: "normative_110075"
       source_span:
         start:
-          offset: 107496
-          line: 2141
+          offset: 110075
+          line: 2299
           column: 1
         end:
-          offset: 107536
-          line: 2141
+          offset: 110115
+          line: 2299
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_118617"
+      unit_id: "normative_121885"
       source_span:
         start:
-          offset: 118617
-          line: 2185
+          offset: 121885
+          line: 2344
           column: 1
         end:
-          offset: 118639
-          line: 2185
+          offset: 121907
+          line: 2344
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3330,5 +3339,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ee79bb566bcb20f57308fb6ba3d60e1bde1e2522ab704d658dc9bc7db350f850"
-  generated_content_sha256: "sha256:1a66f967c4c0825debde6d58f460aa2e2be64e6fe74875ddbd7e4c82f0d1d742"
+    sha256: "sha256:6bf89a4a97417b8ba85712d0f9214e9e2c41b0a7f1f7ad16586eedfd619b3584"
+  generated_content_sha256: "sha256:8a6945376c8ce271704aa6bc3aa13e82e32cd192a0e24e6ece2373f7e6749d07"

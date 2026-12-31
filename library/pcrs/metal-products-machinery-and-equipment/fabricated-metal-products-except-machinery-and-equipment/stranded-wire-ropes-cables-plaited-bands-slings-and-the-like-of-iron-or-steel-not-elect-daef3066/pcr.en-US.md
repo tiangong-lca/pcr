@@ -33,11 +33,11 @@ The foreground boundary begins with received steel wire and any declared core, l
 | How much | 1 kg net product mass, excluding separately reported transport packaging |
 | How well | The declared construction, nominal diameter and length, wire finish, core type, rope or wire grade, minimum breaking-force or working-load specification where applicable, termination, lubrication state, and production-test status |
 | How long or cycle | One factory-gate delivery of the declared finished product; service life and use cycles are outside this cradle-to-gate reference flow |
-| reference_flow_link | The reference product output row `reference_product` from `integrated_fabrication` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Stranded wire, ropes, cables, plaited bands, slings and the like, of iron or steel, not electrically insulated |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The foreground boundary begins with received steel wire and any declared core, l
 | Required qualifiers | product form; steel or iron grade; wire finish or coating; construction and lay; core type; nominal diameter; supplied length; net product mass; rope or wire grade; declared mechanical specification; sling configuration and termination when applicable; lubricant state; production-test status; packing state; production site and geography; reporting period |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent field. A non-applicable qualifier must be marked explicitly rather than omitted. The reference-product UUID remains unresolved and must not be replaced with a merely similarly classified flow.
+
+Product and gate — The reference product output row `reference_product` from `integrated_fabrication`
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -98,7 +102,7 @@ Received steel wire is the metallic feed assembled into strands and the finished
 - Amount rule: Measured net steel-wire mass issued to conforming production, reconciled with returns, work in progress, product, and segregated waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -113,7 +117,7 @@ Electricity drives stranding, closing or braiding, cutting, termination equipmen
 - Amount rule: Metered electricity attributable to the reporting-period production, converted from kWh and normalized to conforming net product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_meter_records`
@@ -128,7 +132,7 @@ Record lubricant applied during stranding, closing, finishing, or preservation o
 - Amount rule: Measured lubricant issued minus measured reusable return for the production batch; zero only with documented no-lubricant construction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -143,7 +147,7 @@ Record the specific fibre core supplied for a fibre-core construction. This row 
 - Amount rule: Measured received or issued fibre-core mass incorporated in conforming product, net of returned offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -158,7 +162,7 @@ Record aluminium ferrules only for ferrule-secured sling eye terminations made w
 - Amount rule: Ferrule count multiplied by measured or supplier-declared mass per ferrule, reconciled with rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_records`
@@ -173,7 +177,7 @@ Record steel thimbles only when installed in sling eyes inside the foreground bo
 - Amount rule: Thimble count multiplied by measured or supplier-declared mass per thimble, reconciled with rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_component_records`
@@ -188,7 +192,7 @@ Record a wooden cable drum or reel only when it crosses the factory gate with th
 - Amount rule: Measured allocated drum or reel mass delivered with the reporting-period product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_records`
@@ -203,7 +207,7 @@ Record steel packing band only when used to secure the supplied coil, reel, or p
 - Amount rule: Measured steel-band mass issued to shipped product, net of unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -221,12 +225,14 @@ Record steel packing band only when used to secure the supplied coil, reel, or p
 
 This output is the conforming net finished product at the factory gate. Packaging mass is reported separately and is excluded from the 1 kg reference amount.
 
+Output measurement — Exactly 1 kg net finished reference product by definition after normalization.
+
 - Selected flow: Stranded wire, ropes, cables, plaited bands, slings and the like, of iron or steel, not electrically insulated
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net finished reference product by definition after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `un-cpc-3-0-structure-2025`; `iso-2408-2017`; `iso-7531-1987`
@@ -242,7 +248,7 @@ Record trimmed wire ends, rejected wire, and irrecoverable steel-wire offcuts le
 - Amount rule: Measured segregated waste-steel-wire mass leaving the process, by declared recovery or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_wire_records`
@@ -264,15 +270,17 @@ No elementary-flow row is prescribed for the dry assembly boundary. If fuel comb
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `integrated_fabrication` | steel wire, lubricant, fibre core, ferrule, and thimble inputs | purchase receipt, stores issue/return, batch traveller, component count, supplier specification | material identity; batch; quantity issued; quantity returned; unit; count; unit mass; product construction; supplier; coating or material grade | Reconcile receiving, stores, and batch records to conforming production; weigh representative count-based components when supplier mass is unavailable | kg and count | each batch; aggregate monthly | full reporting period, normally at least 12 consecutive months or the complete production campaign | all foreground lines producing the declared product | Sum net issues by concrete material and normalize to conforming net product mass; retain each material as a separate exchange | calibrated scale records; purchase documents; batch traveller; supplier certificate; reconciliation log |
-| `cp_electricity_meter_records` | `integrated_fabrication` | purchased electricity | revenue meter, submeter, machine log, production log | meter start; meter end; kWh; meter boundary; downtime; machine hours; product mass; allocation key | Prefer dedicated submeters; otherwise reconcile site meter to included equipment and allocate documented shared load | kWh, converted to MJ | continuous or each shift; aggregate monthly | same reporting period as product output | included fabrication, testing, ventilation, and packing equipment | Net kWh multiplied by 3.6 and divided by conforming net product kg | meter calibration or utility invoice; reading log; allocation worksheet |
-| `cp_packing_records` | `integrated_fabrication` | wooden drum and steel band delivered with product | packing bill, stores issue/return, shipment record, tare measurement, reuse register | packing identity; mass issued; mass returned; tare mass; shipment; product mass; ownership; expected uses; actual returns; losses | Weigh or use verified supplier mass; link each packing item to shipment and reuse status | kg and count | each shipment; aggregate monthly | same reporting period as product output | all factory-gate packing included in the data package | Sum single-use packing; for reusable packing apply the documented use denominator and normalize to net product kg | scale record; packing bill; shipment record; reuse ledger |
+| `cp_material_component_records` | `integrated_fabrication` | steel wire, lubricant, fibre core, ferrule, and thimble inputs | purchase receipt, stores issue/return, batch traveller, component count, supplier specification | material identity; batch; quantity issued; quantity returned; unit; count; unit mass; product construction; supplier; coating or material grade | Reconcile receiving, stores, and batch records to conforming production; weigh representative count-based components when supplier mass is unavailable. Sum net issues by concrete material and normalize to conforming net product mass; retain each material as a separate exchange | kg and count | each batch; aggregate monthly | full reporting period, normally at least 12 consecutive months or the complete production campaign | all foreground lines producing the declared product | per 1 kg reference flow | calibrated scale records; purchase documents; batch traveller; supplier certificate; reconciliation log |
+| `cp_electricity_meter_records` | `integrated_fabrication` | purchased electricity | revenue meter, submeter, machine log, production log | meter start; meter end; kWh; meter boundary; downtime; machine hours; product mass; allocation key | Prefer dedicated submeters; otherwise reconcile site meter to included equipment and allocate documented shared load. Net kWh multiplied by 3.6 and divided by conforming net product kg | kWh, converted to MJ | continuous or each shift; aggregate monthly | same reporting period as product output | included fabrication, testing, ventilation, and packing equipment | per 1 kg reference flow | meter calibration or utility invoice; reading log; allocation worksheet |
+| `cp_packing_records` | `integrated_fabrication` | wooden drum and steel band delivered with product | packing bill, stores issue/return, shipment record, tare measurement, reuse register | packing identity; mass issued; mass returned; tare mass; shipment; product mass; ownership; expected uses; actual returns; losses | Weigh or use verified supplier mass; link each packing item to shipment and reuse status. Sum single-use packing; for reusable packing apply the documented use denominator and normalize to net product kg | kg and count | each shipment; aggregate monthly | same reporting period as product output | all factory-gate packing included in the data package | per 1 kg reference flow | scale record; packing bill; shipment record; reuse ledger |
 | `cp_output_batch_records` | `integrated_fabrication` | conforming finished output and qualifiers | production order, weigh ticket, test certificate, release record, packing list | product identity; construction; coating; core; diameter; length; net mass; strength grade; termination; lubrication; test status; rejects; packing state | Reconcile released output to weigh tickets and production/test records; subtract packaging tare | kg and m | each batch and shipment | full reporting period | all included production lines | Sum released net product mass; use it as the denominator for normalized inventory | calibrated scale; test certificate; release authorization; traceable batch identifier |
-| `cp_waste_wire_records` | `integrated_fabrication` | segregated waste steel wire | waste container weight, transfer note, recovery receipt, batch scrap log | gross mass; tare; net mass; wire identity; contamination; source batch; destination; treatment route | Weigh segregated containers and reconcile internal scrap logs with outbound transfer records | kg | each container movement; aggregate monthly | same reporting period as product output | all included lines and trimming/termination stations | Sum net outbound waste steel wire by route and normalize to net product kg | scale record; transfer note; recovery receipt; mass-balance reconciliation |
+| `cp_waste_wire_records` | `integrated_fabrication` | segregated waste steel wire | waste container weight, transfer note, recovery receipt, batch scrap log | gross mass; tare; net mass; wire identity; contamination; source batch; destination; treatment route | Weigh segregated containers and reconcile internal scrap logs with outbound transfer records. Sum net outbound waste steel wire by route and normalize to net product kg | kg | each container movement; aggregate monthly | same reporting period as product output | all included lines and trimming/termination stations | per 1 kg reference flow | scale record; transfer note; recovery receipt; mass-balance reconciliation |
 
 ### Calculation Rules
 

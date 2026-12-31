@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | 其他皮革鞋 `985ca5fa-699a-411e-b304-0398fc7b4865` |
 | Reference flow property | 物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | 物品数量单位组 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由批次领料和退料记录测得的毛投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由批次领料和退料记录测得的毛投入质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收和领用质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -145,7 +145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收和领用质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收和领用质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收和领用质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -184,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明生产期的分表电量或经分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -201,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，并与皮革投入及裁切边角料核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_yield_records`
@@ -216,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按产品批次称量或按生产期核对，并记录去向和回收状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -229,7 +229,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物；未裁切硫化橡胶时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -242,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物；未准备聚氨酯外底时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -255,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物；未准备热塑性聚氨酯外底时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -268,7 +268,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物；未准备该泡沫时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -287,7 +287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_yield_records`
@@ -300,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减有记录的退回质量；其他线材另设原子卡片
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -313,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明生产期的分表电量或经分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -330,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量和合格鞋帮数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_yield_records`
@@ -345,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量或核对线头废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -364,7 +364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量和合格鞋帮数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_yield_records`
@@ -377,7 +377,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减有记录的退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_material_records`
@@ -390,7 +390,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用产品特定部件记录将领用数量换算为质量；无鞋带型号不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_material_records`
@@ -403,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用实测部件质量将领用数量换算为质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_material_records`
@@ -416,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减退回和单独称量残余物；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
@@ -429,7 +429,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减退回和单独称量残余物；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
@@ -442,7 +442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减退回和单独称量残余物；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_records`
@@ -455,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表或核对后的供水体积；未使用工艺水时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -468,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明生产期的分表电量或经分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -481,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量蒸汽能量，或用有记录的压力和焓将质量换算；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -494,7 +494,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量外购热量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -507,7 +507,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用供应商低位热值换算计量或发票体积；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -520,7 +520,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修记录中可归属声明过程的充注量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -537,7 +537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的 Item(s) 约定记录包装前合格产出数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_records`
@@ -552,7 +552,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量容器、混合和施胶产生的残余物；未产生时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -565,7 +565,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用与合格产出相同的 Item(s) 约定记录不合格数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -578,7 +578,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或由平衡计算的排放体积；未产生工艺废水时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_wastewater_records`
@@ -593,7 +593,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按化合物实测，或根据配方、使用、捕集、转移和留存记录计算；不存在时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -606,7 +606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按化合物实测，或根据配方、使用、捕集、转移和留存记录计算；不存在时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -619,7 +619,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按化合物实测，或根据配方、使用、捕集、转移和留存记录计算；不存在时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -632,7 +632,7 @@ sync_with: pcr.en-US.md
 - 数量规则：充注量减回收量和有记录的库存变化；未使用 HFC-134a 时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -651,7 +651,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的 Item(s) 约定记录合格转移数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_records`
@@ -664,7 +664,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用数量乘实测空盒质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -677,7 +677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量，或用实测单张质量换算数量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -690,7 +690,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸箱质量除以该箱有记录的参考产品装载数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -703,7 +703,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减有记录的退回质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -716,7 +716,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明生产期的分表电量或经分配的总表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -730,12 +730,14 @@ sync_with: pcr.en-US.md
 
 这是完整包装参考产品，不得用鞋类部件、皮革中间产品、使用服务或更窄鞋类替代。
 
+产出计量　按声明的计数约定归一化后恰为 1 Item(s) 合格包装产出。
+
 - 选定流：其他皮革鞋 `985ca5fa-699a-411e-b304-0398fc7b4865`
 - 流属性/单位：物品数量 `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- 数量规则：按声明的计数约定归一化后恰为 1 Item(s) 合格包装产出
+- 数量规则：1 Item(s)
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 Item(s) 参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output_records`
@@ -750,7 +752,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量不合格鞋盒，或以实测鞋盒质量换算不合格数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -763,7 +765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废薄膜；未产生时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 Item(s) 合格包装产出
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -781,20 +783,22 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | 纳入产品的材料或部件 | BOM、采购、领用、退回和库存记录 | 材料标识；供应商；批次；领用量；退回量；库存变化；部件数量；实测单位质量 | 将产品 BOM 与仓储和生产记录核对 | kg 和物品数量 | 每批次，按月汇总 | 完整声明生产期 | 生产声明物品的全部场址和承包商 | 毛领用减退回和库存增加，再按合格产出归一化 | 批准 BOM；发票；领料单；秤校准；供应商规格 |
-| `cp_component_yield_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | 中间转移和收率 | 批次转移和验收记录 | 投入质量；转移质量；合格数；不合格数；在制品变化 | 按批次或生产期核对每个部件阶段 | kg 和物品数量 | 每批次，按月汇总 | 完整声明生产期 | 每个受控或外包部件阶段 | 转移产出、特定废物及库存变化与投入核对 | 签署转移记录；批次流转单；验收记录 |
-| `cp_utility_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing`; `packaging` | 电力、蒸汽、外购热力、燃料或水 | 计量表、发票和运行日志 | 载能体标识；表计始末；发票量；设备时数；生产数；换算系数 | 优先读取专用表，否则按适用分配规则分配经核对的共享表计 | kWh、MJ、m3 | 表计间隔或发票期，按月汇总 | 完整声明生产期 | 全部纳入生产及可直接归属辅助区域 | 按载能体归一化至合格产出，不得相互抵销 | 表计校准；发票；表计图；换算记录 |
-| `cp_chemical_records` | `final_assembly_finishing` | 胶粘剂或整饰剂 | 配方、SDS、领用、退回和残余物记录 | 产品名；供应商；配方；密度；领用质量；退回质量；残余物质量 | 分别核对每项化学产品 | kg | 每批次，按月汇总 | 完整声明生产期 | 全部装配和整饰场址 | 领用减退回，残余物和排放另行报告 | 现行 SDS；配方声明；校准秤；领用记录 |
-| `cp_refrigerant_records` | `final_assembly_finishing` | HFC-134a 充注和释放 | 设备清单和维修记录 | 设备 ID；制冷剂标识；期初库存；充注；回收；期末库存 | 设备级制冷剂平衡 | kg | 每次维修及年度核对 | 完整声明生产期 | 可直接归属的冷却设备 | 充注减回收和库存增加等于计算释放，并披露差额 | 维修证书；钢瓶日志；设备登记 |
-| `cp_waste_records` | 全部纳入过程 | 材料特定废物 | 称量票和去向记录 | 废物标识；过程；质量或数量；容器皮重；去向；处理路线 | 称量各分流废物或采用有记录的数量-质量换算 | kg 或 Item(s) | 每次转移，按月汇总 | 完整声明生产期 | 全部纳入场址和承包商 | 按 row_id 和去向汇总，再按合格产出归一化 | 校准秤；称量票；废物转移单 |
-| `cp_water_wastewater_records` | `final_assembly_finishing` | 工艺水和废水 | 水表、排放表和处理记录 | 供水体积；排放体积；库存或蒸发调整；去向 | 分别测量供水和排放并记录水平衡 | m3 | 表计间隔，按月汇总 | 完整声明生产期 | 使用水的装配和整饰区域 | 各流分别按合格产出归一化 | 表计校准；排放记录；处理发票 |
-| `cp_direct_emission_records` | `final_assembly_finishing` | 化合物特定空气排放 | SDS、配方、使用、捕集、回收、转移和监测记录 | 化合物标识；浓度；产品用量；捕集质量；转移质量；留存质量；可得时的废气浓度和流量 | 分别计算或测量每项排放化合物 | kg | 每项配方和监测期，按月汇总 | 完整声明生产期 | 全部施胶、清洁和整饰排放点 | 化合物投入减捕集、转移、留存和库存变化，并与监测核对 | SDS；配方；监测报告；捕集和废物记录 |
-| `cp_packaging_records` | `packaging` | 包装部件 | 包装规格、领用和不合格记录 | 包装标识；部件数量；实测空质量；每箱物品数；领用量；不合格量 | 按部件核对数量和质量 | kg 和物品数量 | 每包装批次，按月汇总 | 完整声明生产期 | 全部包装场址 | 净领用包装按合格包装产出归一化 | 包装规格；秤记录；领用和不合格日志 |
-| `cp_product_output_records` | `final_assembly_finishing`; `packaging` | 参考和中间鞋类产出 | 生产、质量验收和包装记录 | 合格数；不合格数；实体鞋只数；上市双数；Item(s) 约定；型号；尺码 | 核对装配产出、包装投入和包装后产出 | Item(s) 和实体鞋只数 | 每批次，按月汇总 | 完整声明生产期 | 全部最终装配和包装场址 | 合格包装产出为归一化分母；调查差异 | 生产订单；质量放行；包装记录；计数约定声明 |
+| `cp_bom_material_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | 纳入产品的材料或部件 | BOM、采购、领用、退回和库存记录 | 材料标识；供应商；批次；领用量；退回量；库存变化；部件数量；实测单位质量 | 将产品 BOM 与仓储和生产记录核对。毛领用减退回和库存增加，再按合格产出归一化 | kg 和物品数量 | 每批次，按月汇总 | 完整声明生产期 | 生产声明物品的全部场址和承包商 | 每个参考流 | 批准 BOM；发票；领料单；秤校准；供应商规格 |
+| `cp_component_yield_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing` | 中间转移和收率 | 批次转移和验收记录 | 投入质量；转移质量；合格数；不合格数；在制品变化 | 按批次或生产期核对每个部件阶段。转移产出、特定废物及库存变化与投入核对 | kg 和物品数量 | 每批次，按月汇总 | 完整声明生产期 | 每个受控或外包部件阶段 | 每个参考流 | 签署转移记录；批次流转单；验收记录 |
+| `cp_utility_records` | `component_cutting_preparation`; `upper_stitching`; `final_assembly_finishing`; `packaging` | 电力、蒸汽、外购热力、燃料或水 | 计量表、发票和运行日志 | 载能体标识；表计始末；发票量；设备时数；生产数；换算系数 | 优先读取专用表，否则按适用分配规则分配经核对的共享表计。按载能体归一化至合格产出，不得相互抵销 | kWh、MJ、m3 | 表计间隔或发票期，按月汇总 | 完整声明生产期 | 全部纳入生产及可直接归属辅助区域 | 每个参考流 | 表计校准；发票；表计图；换算记录 |
+| `cp_chemical_records` | `final_assembly_finishing` | 胶粘剂或整饰剂 | 配方、SDS、领用、退回和残余物记录 | 产品名；供应商；配方；密度；领用质量；退回质量；残余物质量 | 分别核对每项化学产品。领用减退回，残余物和排放另行报告 | kg | 每批次，按月汇总 | 完整声明生产期 | 全部装配和整饰场址 | 每个参考流 | 现行 SDS；配方声明；校准秤；领用记录 |
+| `cp_refrigerant_records` | `final_assembly_finishing` | HFC-134a 充注和释放 | 设备清单和维修记录 | 设备 ID；制冷剂标识；期初库存；充注；回收；期末库存 | 设备级制冷剂平衡。充注减回收和库存增加等于计算释放，并披露差额 | kg | 每次维修及年度核对 | 完整声明生产期 | 可直接归属的冷却设备 | 每个参考流 | 维修证书；钢瓶日志；设备登记 |
+| `cp_waste_records` | 全部纳入过程 | 材料特定废物 | 称量票和去向记录 | 废物标识；过程；质量或数量；容器皮重；去向；处理路线 | 称量各分流废物或采用有记录的数量-质量换算。按 row_id 和去向汇总，再按合格产出归一化 | kg 或 Item(s) | 每次转移，按月汇总 | 完整声明生产期 | 全部纳入场址和承包商 | 每个参考流 | 校准秤；称量票；废物转移单 |
+| `cp_water_wastewater_records` | `final_assembly_finishing` | 工艺水和废水 | 水表、排放表和处理记录 | 供水体积；排放体积；库存或蒸发调整；去向 | 分别测量供水和排放并记录水平衡。各流分别按合格产出归一化 | m3 | 表计间隔，按月汇总 | 完整声明生产期 | 使用水的装配和整饰区域 | 每个参考流 | 表计校准；排放记录；处理发票 |
+| `cp_direct_emission_records` | `final_assembly_finishing` | 化合物特定空气排放 | SDS、配方、使用、捕集、回收、转移和监测记录 | 化合物标识；浓度；产品用量；捕集质量；转移质量；留存质量；可得时的废气浓度和流量 | 分别计算或测量每项排放化合物。化合物投入减捕集、转移、留存和库存变化，并与监测核对 | kg | 每项配方和监测期，按月汇总 | 完整声明生产期 | 全部施胶、清洁和整饰排放点 | 每个参考流 | SDS；配方；监测报告；捕集和废物记录 |
+| `cp_packaging_records` | `packaging` | 包装部件 | 包装规格、领用和不合格记录 | 包装标识；部件数量；实测空质量；每箱物品数；领用量；不合格量 | 按部件核对数量和质量。净领用包装按合格包装产出归一化 | kg 和物品数量 | 每包装批次，按月汇总 | 完整声明生产期 | 全部包装场址 | 每个参考流 | 包装规格；秤记录；领用和不合格日志 |
+| `cp_product_output_records` | `final_assembly_finishing`; `packaging` | 参考和中间鞋类产出 | 生产、质量验收和包装记录 | 合格数；不合格数；实体鞋只数；上市双数；Item(s) 约定；型号；尺码 | 核对装配产出、包装投入和包装后产出。合格包装产出为归一化分母；调查差异 | Item(s) 和实体鞋只数 | 每批次，按月汇总 | 完整声明生产期 | 全部最终装配和包装场址 | 每个参考流 | 生产订单；质量放行；包装记录；计数约定声明 |
 
 ### 计算规则
 

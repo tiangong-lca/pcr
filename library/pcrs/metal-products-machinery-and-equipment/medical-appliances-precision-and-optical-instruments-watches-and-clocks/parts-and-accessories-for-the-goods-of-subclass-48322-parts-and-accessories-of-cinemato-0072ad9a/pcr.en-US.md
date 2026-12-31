@@ -35,11 +35,11 @@ Complete cameras, complete projectors, complete photographic flash apparatus, co
 | How much | 1 kg net finished-product mass, excluding packaging |
 | How well | Meets the declared drawing or specification, compatibility, functional test, surface-finish, and release criteria |
 | How long or cycle | Not applicable to the factory-gate reference flow; any warranted service life is reported as a qualifier and is not used to change the reference amount |
-| reference_flow_link | The reference product output row `reference_product` from process `product_manufacturing` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for the goods of subclass 48322, parts and accessories of cinematographic projectors, parts and accessories of photographic flashlight apparatus, parts and accessories of image projectors (except cinematographic) and photographic (except cinematographic) enlargers and reducers, parts and accessories n.e.c. of apparatus and equipment for photographic laboratories, parts and accessories of negatoscopes and projection screens `44db14dc-0192-46b9-afaf-d9c90db9f97b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Complete cameras, complete projectors, complete photographic flash apparatus, co
 | Required qualifiers | part or accessory type; manufacturer and model or drawing identifier; compatible host apparatus; function; principal material and bill-of-materials revision; manufacturing-route flags; net mass; packaging state and packaging mass; factory geography; technology and reporting period; quality and functional-test criteria; surface treatment and coating formulation when applicable; recycled-content claims when applicable |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent field. Missing required qualifiers make the reference flow incomplete.
+
+Product and gate — The reference product output row `reference_product` from process `product_manufacturing`
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record aluminium sheet only when it is issued to the declared product configurat
 - Amount rule: measured sheet mass issued to the production lots, net of documented returned unused sheet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -120,7 +122,7 @@ Record stainless-steel sheet only when it is issued; declare alloy grade and thi
 - Amount rule: measured sheet mass issued to the production lots, net of documented returned unused sheet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -135,7 +137,7 @@ Record ABS granulate only for a moulded ABS component in the declared configurat
 - Amount rule: measured dry granulate charged, less separately documented unused material returned to storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -150,7 +152,7 @@ Record a pressing blank only when optical-glass working is performed for the cov
 - Amount rule: measured mass of optical-glass blanks issued to the production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -165,7 +167,7 @@ Record one declared projection-screen substrate fabric only when the covered par
 - Amount rule: measured fabric mass cut for the production lots, net of documented returned uncut fabric
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -180,7 +182,7 @@ Record the applied coating product only when coating is part of the declared rou
 - Amount rule: coating mass issued minus measured returned coating and separately recovered coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -195,7 +197,7 @@ Record electricity consumed by configuration-applicable production, treatment, a
 - Amount rule: submetered consumption, or documented equipment-meter allocation when a dedicated meter is unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -210,7 +212,7 @@ Record supplied process water used for cleaning, rinsing, cooling makeup, optica
 - Amount rule: metered or tank-balance process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -225,7 +227,7 @@ Record a populated PCB assembly only when electronics are incorporated in the de
 - Amount rule: BOM quantity multiplied by verified unit mass, reconciled to supplier receipts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_bom`
@@ -240,7 +242,7 @@ Record epoxy resin only when an epoxy bonding or potting formulation is used; ot
 - Amount rule: measured resin mass issued to and consumed by the production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -255,7 +257,7 @@ Record corrugated boxes only when supplied with the sale-ready product.
 - Amount rule: box count multiplied by configuration-specific sampled box mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_bom`
@@ -270,7 +272,7 @@ Record LDPE film only when it is supplied with the sale-ready product.
 - Amount rule: measured film mass issued, or length and basis mass converted under a retained specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_bom`
@@ -292,12 +294,14 @@ No elementary input is prescribed. Elementary resource inputs, if directly measu
 
 Record only tested, released, sale-ready product mass; exclude packaging and rejected products.
 
+Output measurement — 1 kg net mass of quality-conforming released product.
+
 - Selected flow: Parts and accessories for the goods of subclass 48322, parts and accessories of cinematographic projectors, parts and accessories of photographic flashlight apparatus, parts and accessories of image projectors (except cinematographic) and photographic (except cinematographic) enlargers and reducers, parts and accessories n.e.c. of apparatus and equipment for photographic laboratories, parts and accessories of negatoscopes and projection screens `44db14dc-0192-46b9-afaf-d9c90db9f97b`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net mass of quality-conforming released product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -314,7 +318,7 @@ Record segregated aluminium offcuts and machining scrap generated by the applica
 - Amount rule: measured mass leaving production as aluminium scrap before recycling credit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -329,7 +333,7 @@ Record segregated steel offcuts and machining scrap generated by the applicable 
 - Amount rule: measured mass leaving production as steel scrap before recycling credit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -344,7 +348,7 @@ Record only segregated ABS sprues, runners, purge, and rejected mouldings. No ex
 - Amount rule: measured mass leaving production as ABS scrap before internal reuse or external treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -359,7 +363,7 @@ Record dewatered optical-glass grinding sludge only when generated. No exact Tia
 - Amount rule: measured wet mass and solids content, reported on the declared wet or dry basis without mixing bases
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -374,7 +378,7 @@ Record wastewater leaving cleaning, rinsing, optical working, or surface treatme
 - Amount rule: metered discharge mass or volume converted under the water-mass rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -389,7 +393,7 @@ Record one declared rejected finished part or accessory configuration that leave
 - Amount rule: measured net mass of tested units rejected and not reworked into conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -406,7 +410,7 @@ Record direct NMVOC released from applicable coating, cleaning, and curing opera
 - Amount rule: measured stack and fugitive release, or a documented coating-and-solvent mass balance net of recovery, retained product, captured waste, and abatement destruction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_nmvoc_mass_balance`
@@ -423,17 +427,19 @@ Record direct NMVOC released from applicable coating, cleaning, and curing opera
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `product_manufacturing` | material, component, chemical, and packaging inputs | approved BOM, issue/return records, supplier receipts, sampled unit mass | product configuration; material identity; grade or formulation; lot; quantity issued; quantity returned; unit mass; packaging state | reconcile approved BOM to warehouse issues, returns, and supplier receipts; weigh representative counted items | kg | each production lot, aggregated monthly | representative consecutive 12 months or complete shorter campaign | each reporting factory and outsourced foreground operation | sum net issued mass by atomic material and divide by conforming output mass | approved BOM revision, calibrated scale record, lot trace, supplier specification, reconciliation variance |
-| `cp_energy_meter` | `product_manufacturing` | purchased electricity | meter and equipment log | meter start/end; kWh; production order; machine time; allocation driver; losses included | dedicated submeter preferred; otherwise allocate facility meter only across directly supporting equipment using documented drivers | kWh retained, MJ reported | monthly and at route change | same period as output | each reporting factory | convert kWh to MJ and divide by conforming output mass | meter identifier, calibration or utility invoice, allocation worksheet |
-| `cp_water_meter` | `product_manufacturing` | process-water input | water meter, tank balance, or batch sheet | water volume or mass; density basis; process; lot; returned or recirculated water | meter process makeup and distinguish recirculated water from new supply | kg | monthly or each batch for batch treatment | same period as output | each reporting factory | sum new supplied process water and divide by conforming output mass | meter identifier, balance closure, density record when converted |
-| `cp_output_mass` | `product_manufacturing` | conforming and rejected product | release, test, count, and scale records | configuration; released count; rejected count; unit mass; rework status; packaging mass | reconcile quality release and test records to net product weighing | kg | each production lot | same period as inputs | each reporting factory | sum net conforming mass separately from unreworked rejected mass | release authorization, functional-test record, calibrated scale, reject disposition |
-| `cp_waste_mass` | `product_manufacturing` | segregated solid wastes | container scale ticket and waste transfer record | waste identity; material; gross/tare; moisture or solids basis; destination; internal reuse | weigh each segregated waste stream before external treatment or credit | kg | each container or batch | same period as output | each reporting factory | sum each atomic waste stream, subtract verified tare, divide by conforming output mass | scale ticket, waste code, photo or composition evidence, transfer document |
-| `cp_wastewater` | `product_manufacturing` | surface-treatment wastewater | discharge meter and sampling record | mass or volume; density; treatment status; destination; pH; relevant metals and organics | meter each process wastewater route and retain representative composition analyses | kg | continuous or each discharge batch | same period as output | each reporting factory | sum wastewater crossing the boundary and divide by conforming output mass | meter record, sampling plan, laboratory result, treatment-flow diagram |
-| `cp_nmvoc_mass_balance` | `product_manufacturing` | direct NMVOC to air | coating/solvent issue, recovery, waste, product-retention, capture, and abatement records | formulation VOC fraction; mass used; mass returned; mass in waste; mass retained; capture efficiency; destruction efficiency; measured emissions | use validated stack/fugitive measurement where available; otherwise close a formulation-specific mass balance | kg NMVOC | each coating campaign, aggregated monthly | same period as output | each coating line at the reporting factory | direct release = VOC input minus recovered, retained, captured-as-waste, and destroyed VOC; divide by conforming output mass | SDS or formulation certificate, issue/return records, abatement test, mass-balance closure |
+| `cp_material_bom` | `product_manufacturing` | material, component, chemical, and packaging inputs | approved BOM, issue/return records, supplier receipts, sampled unit mass | product configuration; material identity; grade or formulation; lot; quantity issued; quantity returned; unit mass; packaging state | reconcile approved BOM to warehouse issues, returns, and supplier receipts; weigh representative counted items. sum net issued mass by atomic material and divide by conforming output mass | kg | each production lot, aggregated monthly | representative consecutive 12 months or complete shorter campaign | each reporting factory and outsourced foreground operation | per 1 kg reference flow | approved BOM revision, calibrated scale record, lot trace, supplier specification, reconciliation variance |
+| `cp_energy_meter` | `product_manufacturing` | purchased electricity | meter and equipment log | meter start/end; kWh; production order; machine time; allocation driver; losses included | dedicated submeter preferred; otherwise allocate facility meter only across directly supporting equipment using documented drivers. convert kWh to MJ and divide by conforming output mass | kWh retained, MJ reported | monthly and at route change | same period as output | each reporting factory | per 1 kg reference flow | meter identifier, calibration or utility invoice, allocation worksheet |
+| `cp_water_meter` | `product_manufacturing` | process-water input | water meter, tank balance, or batch sheet | water volume or mass; density basis; process; lot; returned or recirculated water | meter process makeup and distinguish recirculated water from new supply. sum new supplied process water and divide by conforming output mass | kg | monthly or each batch for batch treatment | same period as output | each reporting factory | per 1 kg reference flow | meter identifier, balance closure, density record when converted |
+| `cp_output_mass` | `product_manufacturing` | conforming and rejected product | release, test, count, and scale records | configuration; released count; rejected count; unit mass; rework status; packaging mass | reconcile quality release and test records to net product weighing. sum net conforming mass separately from unreworked rejected mass | kg | each production lot | same period as inputs | each reporting factory | per 1 kg reference flow | release authorization, functional-test record, calibrated scale, reject disposition |
+| `cp_waste_mass` | `product_manufacturing` | segregated solid wastes | container scale ticket and waste transfer record | waste identity; material; gross/tare; moisture or solids basis; destination; internal reuse | weigh each segregated waste stream before external treatment or credit. sum each atomic waste stream, subtract verified tare, divide by conforming output mass | kg | each container or batch | same period as output | each reporting factory | per 1 kg reference flow | scale ticket, waste code, photo or composition evidence, transfer document |
+| `cp_wastewater` | `product_manufacturing` | surface-treatment wastewater | discharge meter and sampling record | mass or volume; density; treatment status; destination; pH; relevant metals and organics | meter each process wastewater route and retain representative composition analyses. sum wastewater crossing the boundary and divide by conforming output mass | kg | continuous or each discharge batch | same period as output | each reporting factory | per 1 kg reference flow | meter record, sampling plan, laboratory result, treatment-flow diagram |
+| `cp_nmvoc_mass_balance` | `product_manufacturing` | direct NMVOC to air | coating/solvent issue, recovery, waste, product-retention, capture, and abatement records | formulation VOC fraction; mass used; mass returned; mass in waste; mass retained; capture efficiency; destruction efficiency; measured emissions | use validated stack/fugitive measurement where available; otherwise close a formulation-specific mass balance. direct release = VOC input minus recovered, retained, captured-as-waste, and destroyed VOC; divide by conforming output mass | kg NMVOC | each coating campaign, aggregated monthly | same period as output | each coating line at the reporting factory | per 1 kg reference flow | SDS or formulation certificate, issue/return records, abatement test, mass-balance closure |
 
 ### Calculation Rules
 

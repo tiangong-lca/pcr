@@ -33,11 +33,11 @@ Wire supplied in coils, plates, sheets, strip, foil, hollow tubes and pipes, unw
 | How much | 1 kg net conforming product at the factory gate |
 | How well | Conforming to the declared product specification, with nonconforming offcuts and rejects excluded from net product mass |
 | How long or cycle | One production reporting period, normally 12 consecutive months, covering representative campaigns for the declared product mix |
-| reference_flow_link | The normalized output row `copper_rod_output` provides the representative reference product; datasets for bar or profile variants must retain the same mass basis and declare the different form. |
+| reference_flow_link | `copper_rod_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Copper rod `d5e5708d-dac7-4278-b2a0-068ed90df983` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Wire supplied in coils, plates, sheets, strip, foil, hollow tubes and pipes, unw
 | Required qualifiers | product form: bar, rod or profile; refined-copper or alloy designation and composition; temper; cross-section and nominal dimensions; straight length or permitted profile coil state; surface treatment; recycled-content accounting method; manufacturing route; facility geography; reporting period |
 
 When constructing a foreground data package, every required qualifier must be declared. The Tiangong Copper rod identity is the representative reference object and does not replace product-form disclosure for bar or profile datasets.
+
+Product and gate — The normalized output row `copper_rod_output` provides the representative reference product; datasets for bar or profile variants must retain the same mass basis and declare the different form.
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record externally supplied cathode copper. A site receiving billet or same-categ
 - Amount rule: measured mass of externally supplied cathode copper charged to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_copper_feed`
@@ -114,7 +116,7 @@ Record electricity for all included production and treatment operations. Exclude
 - Amount rule: metered electricity attributable to the reference-product production system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -129,7 +131,7 @@ Record gaseous natural gas combusted in melting, billet heating, holding, anneal
 - Amount rule: metered natural-gas volume attributable to the reference-product production system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas`
@@ -144,7 +146,7 @@ Record delivered industrial oxygen used for fire refining or another declared on
 - Amount rule: metered industrial-oxygen volume consumed by applicable on-site operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product for a route using supplied oxygen
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_industrial_oxygen`
@@ -159,7 +161,7 @@ Record process-water intake for casting cooling, equipment cooling, cleaning, ri
 - Amount rule: measured gross process-water intake crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -174,7 +176,7 @@ Record sodium-hydroxide solution used to neutralize spent pickling or rinsing wa
 - Amount rule: measured delivered sodium-hydroxide solution mass used for attributable wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product for a route with on-site neutralisation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sodium_hydroxide`
@@ -196,12 +198,14 @@ No elementary input is prescribed. Direct environmental water abstraction, if pr
 
 Record net conforming factory-gate product after subtracting offcuts, rejects and work in progress. Copper rod is the representative Tiangong flow; bar and profile datasets retain the mass basis and declare their actual form.
 
+Output measurement — measured net conforming product mass used as the normalization denominator.
+
 - Selected flow: Copper rod `d5e5708d-dac7-4278-b2a0-068ed90df983`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming product mass used as the normalization denominator
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net conforming reference product after normalization
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -222,7 +226,7 @@ Record direct fossil carbon dioxide from foreground fuel combustion or a documen
 - Amount rule: measured direct stack emission or site-specific calculation from foreground fossil-carbon records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_co2`
@@ -238,18 +242,20 @@ Record direct fossil carbon dioxide from foreground fuel combustion or a documen
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_copper_feed` | `integrated_manufacture` | cathode copper feed | weighbridge, invoice and charge record | identity; supplier; grade; recycled-content claim; gross mass; returns; charge mass | reconcile receipts to charge records | kg | each delivery and charge | complete reporting period | all product-serving lines | sum external charged mass by specific feed identity | calibrated scales, invoices, stock reconciliation and supplier specification |
-| `cp_electricity` | `integrated_manufacture` | electricity input | meter and production log | meter id; readings; generated electricity; exports; allocation driver; downtime | read submeters or reconcile facility meter to equipment | MJ | at least monthly | complete reporting period | all included operations | net imports plus attributable generation less exports, after subdivision | meter calibration, bills and meter map |
-| `cp_natural_gas` | `integrated_manufacture` | natural-gas input | fuel meter and invoice | volume; temperature; pressure; reference condition; heating value; equipment; hours | reconcile meters and invoices to operating logs | m3 | at least monthly | complete reporting period | all included gas-fired equipment | sum attributable gas at one documented reference condition | calibration, invoice reconciliation and fuel specification |
-| `cp_industrial_oxygen` | `integrated_manufacture` | industrial-oxygen input | flow meter or delivery record | source; purity; pressure; reference condition; volume; operation | reconcile delivery or generation meter with route logs | m3 | each delivery or campaign | applicable campaigns | oxygen-using operations | sum attributable supplied volume at one reference condition | delivery tickets, meter checks and route logs |
-| `cp_process_water` | `integrated_manufacture` | process-water intake | water meter and balance | source; intake; makeup; recirculation; blowdown; discharge | meter external intake and construct a water balance | kg | at least monthly | complete reporting period | all included water systems | sum external intake once; report recirculation separately | calibrated meters and water-balance reconciliation |
-| `cp_sodium_hydroxide` | `integrated_manufacture` | sodium-hydroxide solution | delivery and dosing record | solution mass; concentration; batch; dosing point; treated-water volume | reconcile inventory with dosing logs | kg solution | each delivery and batch | applicable campaigns | on-site treatment | sum attributable solution mass and retain concentration | analysis certificates, stock reconciliation and dosing calibration |
+| `cp_copper_feed` | `integrated_manufacture` | cathode copper feed | weighbridge, invoice and charge record | identity; supplier; grade; recycled-content claim; gross mass; returns; charge mass | reconcile receipts to charge records. sum external charged mass by specific feed identity | kg | each delivery and charge | complete reporting period | all product-serving lines | per 1 kg reference flow | calibrated scales, invoices, stock reconciliation and supplier specification |
+| `cp_electricity` | `integrated_manufacture` | electricity input | meter and production log | meter id; readings; generated electricity; exports; allocation driver; downtime | read submeters or reconcile facility meter to equipment. net imports plus attributable generation less exports, after subdivision | MJ | at least monthly | complete reporting period | all included operations | per 1 kg reference flow | meter calibration, bills and meter map |
+| `cp_natural_gas` | `integrated_manufacture` | natural-gas input | fuel meter and invoice | volume; temperature; pressure; reference condition; heating value; equipment; hours | reconcile meters and invoices to operating logs. sum attributable gas at one documented reference condition | m3 | at least monthly | complete reporting period | all included gas-fired equipment | per 1 kg reference flow | calibration, invoice reconciliation and fuel specification |
+| `cp_industrial_oxygen` | `integrated_manufacture` | industrial-oxygen input | flow meter or delivery record | source; purity; pressure; reference condition; volume; operation | reconcile delivery or generation meter with route logs. sum attributable supplied volume at one reference condition | m3 | each delivery or campaign | applicable campaigns | oxygen-using operations | per 1 kg reference flow | delivery tickets, meter checks and route logs |
+| `cp_process_water` | `integrated_manufacture` | process-water intake | water meter and balance | source; intake; makeup; recirculation; blowdown; discharge | meter external intake and construct a water balance. sum external intake once; report recirculation separately | kg | at least monthly | complete reporting period | all included water systems | per 1 kg reference flow | calibrated meters and water-balance reconciliation |
+| `cp_sodium_hydroxide` | `integrated_manufacture` | sodium-hydroxide solution | delivery and dosing record | solution mass; concentration; batch; dosing point; treated-water volume | reconcile inventory with dosing logs. sum attributable solution mass and retain concentration | kg solution | each delivery and batch | applicable campaigns | on-site treatment | per 1 kg reference flow | analysis certificates, stock reconciliation and dosing calibration |
 | `cp_product_output` | `integrated_manufacture` | conforming product output | certified scale and release record | form; alloy; temper; dimensions; surface; gross output; offcuts; rejects; net mass | reconcile line output to release records | kg | each batch | complete reporting period | all covered products | sum released conforming mass by specification | scale calibration, release certificate and mass balance |
-| `cp_direct_co2` | `integrated_manufacture` | direct fossil carbon dioxide | stack measurement or carbon ledger | equipment; measured emission; fuel carbon; fuel use; oxidation basis; biogenic fraction | monitor directly or retain a documented facility calculation | kg | each monitoring period or monthly | complete reporting period | all included direct fossil sources | sum direct foreground fossil CO2 only | monitoring QA or traceable carbon calculation and fuel records |
+| `cp_direct_co2` | `integrated_manufacture` | direct fossil carbon dioxide | stack measurement or carbon ledger | equipment; measured emission; fuel carbon; fuel use; oxidation basis; biogenic fraction | monitor directly or retain a documented facility calculation. sum direct foreground fossil CO2 only | kg | each monitoring period or monthly | complete reporting period | all included direct fossil sources | per 1 kg reference flow | monitoring QA or traceable carbon calculation and fuel records |
 
 ### Calculation Rules
 

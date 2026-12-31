@@ -99,13 +99,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Polyester filament yarn is recorded only when it is physically converted into the declared textile substrate within the foreground boundary.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyester filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass issued to the process during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -114,13 +116,15 @@ Polyester filament yarn is recorded only when it is physically converted into th
 
 Polyamide filament yarn is recorded as a separate exchange for polyamide or nylon substrate routes.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyamide filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass issued to the process during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -129,13 +133,15 @@ Polyamide filament yarn is recorded as a separate exchange for polyamide or nylo
 
 Cotton yarn is recorded separately when a cotton or cotton-blend substrate is formed onsite.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Cotton yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass issued to the process during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -144,13 +150,15 @@ Cotton yarn is recorded separately when a cotton or cotton-blend substrate is fo
 
 Electricity used by weaving, preparation, material handling and associated controls is recorded from the applicable meter or invoice.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Alternating-current electricity, low voltage, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -159,13 +167,15 @@ Electricity used by weaving, preparation, material handling and associated contr
 
 Supplied water used for in-house washing, desizing or other wet preparation is recorded separately from water embedded in purchased chemicals.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered or batch-recorded supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -186,13 +196,15 @@ No generic elementary input is prescribed for this process. Resource withdrawals
 
 The prepared woven textile transferred to the next controlled operation is recorded as a foreground intermediate and reconciled with yarn inputs and scrap.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Prepared woven textile substrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry or declared conditioned mass transferred
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -203,13 +215,15 @@ The prepared woven textile transferred to the next controlled operation is recor
 
 Yarn and fabric scrap leaving the preparation process is measured as a distinct waste stream and is not netted from material input.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Textile production scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred to reuse, recycling, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-textiles-bat-2022`
@@ -218,13 +232,15 @@ Yarn and fabric scrap leaving the preparation process is measured as a distinct 
 
 Wastewater leaving onsite washing or pretreatment for internal or external treatment is recorded as one route-specific waste stream.
 
+Source basis — per 1 kg prepared textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Textile pretreatment wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: metered discharge mass or volume converted with a declared density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `eu-textiles-bat-2022`
@@ -243,13 +259,15 @@ Direct elementary emissions from onsite pretreatment must be added as separate s
 
 The textile substrate entering coating, lamination or finishing is recorded at its actual conditioning state.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Prepared woven textile substrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass charged to the treatment line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -258,13 +276,15 @@ The textile substrate entering coating, lamination or finishing is recorded at i
 
 PVC resin is recorded only for a declared PVC coating or film-lamination route and excludes plasticizer and other additives, which require separate cards if used.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyvinyl chloride resin
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied resin mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `eu-textiles-bat-2022`
@@ -273,13 +293,15 @@ PVC resin is recorded only for a declared PVC coating or film-lamination route a
 
 Polyurethane coating resin is recorded only for a declared polyurethane coating or lamination route and is not combined with solvents, catalysts, or cross-linkers.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Polyurethane coating resin
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied resin mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `eu-textiles-bat-2022`
@@ -288,13 +310,15 @@ Polyurethane coating resin is recorded only for a declared polyurethane coating 
 
 Synthetic rubber latex is recorded only for a declared rubberized textile route and must identify the polymer chemistry in the product specification.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Synthetic rubber latex
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied latex mass issued to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `eu-textiles-bat-2022`
@@ -303,13 +327,15 @@ Synthetic rubber latex is recorded only for a declared rubberized textile route 
 
 Water used in coating preparation, washing, rinsing or finishing is recorded from route-specific meters or batch records.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: metered or batch-recorded supplied water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -318,13 +344,15 @@ Water used in coating preparation, washing, rinsing or finishing is recorded fro
 
 Electricity used by coating, lamination, finishing, pumps, ventilation, drying controls and abatement is recorded separately from thermal fuel.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Alternating-current electricity, low voltage, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -333,13 +361,15 @@ Electricity used by coating, lamination, finishing, pumps, ventilation, drying c
 
 Natural gas combusted for direct or indirect drying and curing is recorded only when used by the declared route.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific energy / MJ
 - Amount rule: metered or invoiced fuel converted with the supplier net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -360,13 +390,15 @@ No generic elementary input is prescribed. Direct resource withdrawals must be a
 
 The treated textile transferred to cutting and assembly is recorded with coating or laminate chemistry, dry add-on, and conditioning state.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Coated or laminated textile substrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured finished-textile mass transferred
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `eu-textiles-bat-2022`
@@ -377,13 +409,15 @@ The treated textile transferred to cutting and assembly is recorded with coating
 
 Unused or spent coating paste sent to recovery, treatment or disposal is recorded without combining it with wastewater.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Spent textile coating paste
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass removed from the route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-textiles-bat-2022`
@@ -392,13 +426,15 @@ Unused or spent coating paste sent to recovery, treatment or disposal is recorde
 
 Wastewater or separately collected liquid from coating and finishing is recorded at the point it leaves the process for treatment.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Textile coating wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: metered discharge mass or volume converted with a declared density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `eu-textiles-bat-2022`
@@ -409,13 +445,15 @@ Wastewater or separately collected liquid from coating and finishing is recorded
 
 TVOC emitted from coating, lamination, drying, curing or finishing is recorded when the route uses organic compounds and monitoring identifies the emission.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Total volatile organic carbon to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission mass or calculated mass from monitored concentration and exhaust flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -424,13 +462,15 @@ TVOC emitted from coating, lamination, drying, curing or finishing is recorded w
 
 Formaldehyde emitted from applicable coating, printing, lamination, finishing or thermal treatment is recorded as a separate substance-specific exchange.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Formaldehyde to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission mass or calculated mass from monitored concentration and exhaust flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -439,13 +479,15 @@ Formaldehyde emitted from applicable coating, printing, lamination, finishing or
 
 Ammonia emitted from applicable coating, printing, finishing or thermal treatment is recorded independently from TVOC and formaldehyde.
 
+Source basis — per 1 kg finished textile output and reconciled to 1 kg accepted product.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission mass or calculated mass from monitored concentration and exhaust flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished textile output and reconciled to 1 kg accepted product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -460,13 +502,15 @@ Ammonia emitted from applicable coating, printing, finishing or thermal treatmen
 
 The actual finished textile entering panel cutting is recorded with its composition, coating or laminate, basis mass, and supplier or internal batch identity.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Finished textile substrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass issued to cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `unstats-cpc-3-0-2025`
@@ -475,13 +519,15 @@ The actual finished textile entering panel cutting is recorded with its composit
 
 Polyester sewing thread is recorded only for sewn seams and is not combined with zippers, webbing or other notions.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass or spool-stock change reconciled to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `unstats-cpc-3-0-2025`
@@ -490,13 +536,15 @@ Polyester sewing thread is recorded only for sewn seams and is not combined with
 
 Polyurethane adhesive is recorded only for an adhesive-bonding route; other adhesive chemistries require separate cards.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Polyurethane adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-supplied adhesive mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `eu-textiles-bat-2022`
@@ -505,13 +553,15 @@ Polyurethane adhesive is recorded only for an adhesive-bonding route; other adhe
 
 A polyester coil zipper supplied as part of the finished article is recorded as its own component exchange.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Polyester coil zipper
 - Flow property / unit: Mass / kg
 - Amount rule: measured component mass issued to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_records`
 - Sources: `unstats-cpc-3-0-2025`
@@ -520,13 +570,15 @@ A polyester coil zipper supplied as part of the finished article is recorded as 
 
 An aluminium alloy tent pole is recorded only when supplied with the declared product and must not stand for other frames or fittings.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Aluminium alloy tent pole
 - Flow property / unit: Mass / kg
 - Amount rule: measured component mass issued to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_records`
 - Sources: `unstats-cpc-3-0-2025`
@@ -535,13 +587,15 @@ An aluminium alloy tent pole is recorded only when supplied with the declared pr
 
 A steel tent stake is recorded separately when it is included with the declared tent or camping product.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Steel tent stake
 - Flow property / unit: Mass / kg
 - Amount rule: measured component mass issued to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_records`
 - Sources: `unstats-cpc-3-0-2025`
@@ -550,13 +604,15 @@ A steel tent stake is recorded separately when it is included with the declared 
 
 Electricity used by cutting, sewing, welding, adhesive curing, ventilation and assembly equipment is metered separately where possible.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Alternating-current electricity, low voltage, consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to cutting, joining and assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-textiles-bat-2022`
@@ -577,13 +633,15 @@ No generic elementary input is prescribed. Add each directly withdrawn resource 
 
 The assembled article transferred to final inspection is recorded before detachable dispatch packaging is added.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Assembled CPC 27160 textile article
 - Flow property / unit: Mass / kg
 - Amount rule: measured net assembled mass transferred to inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 - Sources: `unstats-cpc-3-0-2025`
@@ -594,13 +652,15 @@ The assembled article transferred to final inspection is recorded before detacha
 
 Textile offcuts are recorded as a separate waste stream by substrate and treatment route in supporting records.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Textile cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to reuse, recycling, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-textiles-bat-2022`
@@ -609,13 +669,15 @@ Textile offcuts are recorded as a separate waste stream by substrate and treatme
 
 Cured polyurethane adhesive waste is recorded only for the polyurethane adhesive route and excludes uncured hazardous residues.
 
+Source basis — per 1 kg assembled article output.
+
 - Selected flow: Cured polyurethane adhesive waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred to treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg assembled article output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-textiles-bat-2022`
@@ -639,7 +701,7 @@ The assembled article entering final inspection is recorded at net mass before d
 - Amount rule: measured net mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -654,7 +716,7 @@ A corrugated board box used for factory-gate dispatch is inventoried separately 
 - Amount rule: measured packaging mass issued to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -669,7 +731,7 @@ LDPE film used for wrapping or bagging is recorded independently from the corrug
 - Amount rule: measured packaging-film mass issued to accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -684,7 +746,7 @@ Electricity used by inspection, leak or strength testing, folding, packing and d
 - Amount rule: metered electricity attributable to final inspection and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -706,12 +768,14 @@ No generic elementary input is prescribed for this process.
 
 The quantitative reference is the accepted net finished article at the factory gate, excluding detachable packaging and including all components supplied as part of the article.
 
+Output measurement — exactly 1 kg accepted net finished product after normalization.
+
 - Selected flow: Tarpaulins, sails for boats etc., awnings, sunblinds, tents and camping goods (including pneumatic mattresses) `176ee965-23e5-444c-8b6c-9457334cae4c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg accepted net finished product after normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unstats-cpc-3-0-2025`
@@ -727,7 +791,7 @@ A finished article rejected during final inspection is recorded separately from 
 - Amount rule: measured net mass rejected and transferred to rework, recovery, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -742,7 +806,7 @@ Corrugated board damaged or trimmed during packing is recorded as a separate was
 - Amount rule: measured mass transferred to reuse, recycling, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -767,15 +831,15 @@ Direct test or packaging emissions must be added as separate substance- and comp
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly` | Yarn, textile and polymer material input | Weighbridge, scale, warehouse issue and stock record | material identity; supplier; batch; opening stock; receipts; issues; returns; closing stock; measured mass; conditioning basis | Calibrated scale plus stock reconciliation | kg | Per batch with monthly reconciliation | At least one representative production year or the full campaign for campaign production | All controlled production lines in the dataset | Sum net issues by exact material identity; reconcile opening plus receipts minus returns and closing stock; divide by accepted reference-product mass | Calibration record; stock reconciliation; supplier specification; exception log |
-| `cp_chemical_records` | `coating_lamination_finishing`; `cutting_joining_assembly` | Coating resin, latex and adhesive input | Batch recipe and chemical issue record | chemical identity; formulation; batch; as-supplied mass; solids content; returned amount; retained waste | Calibrated batch scale and signed recipe record | kg | Per batch | Same period as product output | Every applicable coating, lamination, finishing or bonding line | Sum as-supplied net use by exact chemical; retain solids calculation separately; normalize by accepted reference-product mass | Scale calibration; safety or technical data sheet; recipe approval; mass reconciliation |
-| `cp_component_records` | `cutting_joining_assembly` | Closure, pole and stake input | Bill of materials, issue count and sample mass | component identity; specification; count issued; count returned; sample mass; batch | Count reconciliation with calibrated sample weighing or direct total weighing | kg | Per production lot | Same period as product output | All assembly lines and outsourced controlled assembly included in the dataset | Convert counts only from measured representative component mass; reconcile issues, returns and rejects; normalize by accepted reference-product mass | Approved bill of materials; scale calibration; sampling record; supplier specification |
-| `cp_utility_records` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Electricity, fuel and supplied water | Meter, invoice and production-time record | meter id; opening reading; closing reading; unit; fuel calorific value; process runtime; production mass | Direct submeter preferred; otherwise documented shared-meter allocation | kWh; MJ; kg; m3 | Meter interval or invoice period, reconciled monthly | At least one representative production year or the full campaign | All controlled facilities and relevant shared utilities | Difference readings; subtract documented non-production use; allocate shared quantities by physical driver; normalize by accepted reference-product mass | Meter calibration; invoice; fuel certificate; allocation worksheet; anomaly investigation |
-| `cp_output_mass` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Intermediate and accepted product output | Calibrated scale, production and quality record | batch; product subtype; gross mass; tare; net mass; accepted mass; rejected mass; conditioning state | Calibrated weighing linked to production and quality disposition | kg | Per batch or lot | Same period as all inputs and outputs | Every included production line | Sum accepted net output by subtype; retain rejected and rework quantities separately; use accepted net mass as normalization denominator | Scale calibration; lot genealogy; quality release; mass-balance reconciliation |
-| `cp_packaging_records` | `inspection_packaging_dispatch` | Dispatch packaging input | Packaging issue, count and sample-mass record | packaging identity; count; sample mass; issues; returns; damaged units | Direct weighing or count times measured unit mass | kg | Per lot with monthly reconciliation | Same period as product output | All dispatch packing included in the dataset | Sum packaging net use by exact material and normalize by accepted product mass; do not include in reference-product mass | Bill of materials; scale calibration; stock reconciliation |
-| `cp_waste_records` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Specific solid or paste waste output | Container weighing, transfer note and treatment record | waste identity; source process; container tare; gross mass; destination; treatment route; hazardous status | Calibrated weighing at generation or dispatch, reconciled to transfer documentation | kg | Per container or dispatch | Same period as product output | All included processes and controlled waste storage | Sum net waste by exact identity and route; keep rework, recycling, treatment and disposal destinations separate; normalize by accepted product mass | Scale calibration; transfer note; waste code; contractor receipt; mass reconciliation |
-| `cp_wastewater_records` | `textile_formation_preparation`; `coating_lamination_finishing` | Route-specific wastewater output | Flow meter and wastewater monitoring record | stream identity; flow; pH; temperature; concentration; sampling time; treatment route | Continuous or batch flow measurement with representative sampling | kg; m3 | Continuous or per discharge with periodic composition monitoring | Same period as product output and sufficient to cover recipe variability | Each relevant discharge point before stream mixing where practicable | Sum route-specific discharge; calculate pollutant mass only from aligned flow and concentration records; normalize by accepted product mass | Meter and laboratory QA; sampling plan; chain of custody; treatment record |
-| `cp_air_emission_records` | `coating_lamination_finishing` | Substance-specific direct air emission | Stack or capture-system monitoring record | substance; emission point; concentration; exhaust flow; operating time; method; below-detection treatment | Direct measurement using the applicable documented method; align monitoring with production | kg | Monitoring frequency set by permit and route relevance; operating time recorded continuously | Same period as product output and representative of recipes and operating states | Every relevant controlled and diffuse source included in the dataset | Calculate each substance mass separately from aligned concentration, flow and operating time; normalize by accepted product mass | Laboratory report; instrument calibration; method; emission-point map; operating log |
+| `cp_material_mass` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly` | Yarn, textile and polymer material input | Weighbridge, scale, warehouse issue and stock record | material identity; supplier; batch; opening stock; receipts; issues; returns; closing stock; measured mass; conditioning basis | Calibrated scale plus stock reconciliation. Sum net issues by exact material identity; reconcile opening plus receipts minus returns and closing stock; divide by accepted reference-product mass | kg | Per batch with monthly reconciliation | At least one representative production year or the full campaign for campaign production | All controlled production lines in the dataset | per 1 kg reference flow | Calibration record; stock reconciliation; supplier specification; exception log |
+| `cp_chemical_records` | `coating_lamination_finishing`; `cutting_joining_assembly` | Coating resin, latex and adhesive input | Batch recipe and chemical issue record | chemical identity; formulation; batch; as-supplied mass; solids content; returned amount; retained waste | Calibrated batch scale and signed recipe record. Sum as-supplied net use by exact chemical; retain solids calculation separately; normalize by accepted reference-product mass | kg | Per batch | Same period as product output | Every applicable coating, lamination, finishing or bonding line | per 1 kg reference flow | Scale calibration; safety or technical data sheet; recipe approval; mass reconciliation |
+| `cp_component_records` | `cutting_joining_assembly` | Closure, pole and stake input | Bill of materials, issue count and sample mass | component identity; specification; count issued; count returned; sample mass; batch | Count reconciliation with calibrated sample weighing or direct total weighing. Convert counts only from measured representative component mass; reconcile issues, returns and rejects; normalize by accepted reference-product mass | kg | Per production lot | Same period as product output | All assembly lines and outsourced controlled assembly included in the dataset | per 1 kg reference flow | Approved bill of materials; scale calibration; sampling record; supplier specification |
+| `cp_utility_records` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Electricity, fuel and supplied water | Meter, invoice and production-time record | meter id; opening reading; closing reading; unit; fuel calorific value; process runtime; production mass | Direct submeter preferred; otherwise documented shared-meter allocation. Difference readings; subtract documented non-production use; allocate shared quantities by physical driver; normalize by accepted reference-product mass | kWh; MJ; kg; m3 | Meter interval or invoice period, reconciled monthly | At least one representative production year or the full campaign | All controlled facilities and relevant shared utilities | per 1 kg reference flow | Meter calibration; invoice; fuel certificate; allocation worksheet; anomaly investigation |
+| `cp_output_mass` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Intermediate and accepted product output | Calibrated scale, production and quality record | batch; product subtype; gross mass; tare; net mass; accepted mass; rejected mass; conditioning state | Calibrated weighing linked to production and quality disposition. Sum accepted net output by subtype; retain rejected and rework quantities separately; use accepted net mass as normalization denominator | kg | Per batch or lot | Same period as all inputs and outputs | Every included production line | per 1 kg reference flow | Scale calibration; lot genealogy; quality release; mass-balance reconciliation |
+| `cp_packaging_records` | `inspection_packaging_dispatch` | Dispatch packaging input | Packaging issue, count and sample-mass record | packaging identity; count; sample mass; issues; returns; damaged units | Direct weighing or count times measured unit mass. Sum packaging net use by exact material and normalize by accepted product mass; do not include in reference-product mass | kg | Per lot with monthly reconciliation | Same period as product output | All dispatch packing included in the dataset | per 1 kg reference flow | Bill of materials; scale calibration; stock reconciliation |
+| `cp_waste_records` | `textile_formation_preparation`; `coating_lamination_finishing`; `cutting_joining_assembly`; `inspection_packaging_dispatch` | Specific solid or paste waste output | Container weighing, transfer note and treatment record | waste identity; source process; container tare; gross mass; destination; treatment route; hazardous status | Calibrated weighing at generation or dispatch, reconciled to transfer documentation. Sum net waste by exact identity and route; keep rework, recycling, treatment and disposal destinations separate; normalize by accepted product mass | kg | Per container or dispatch | Same period as product output | All included processes and controlled waste storage | per 1 kg reference flow | Scale calibration; transfer note; waste code; contractor receipt; mass reconciliation |
+| `cp_wastewater_records` | `textile_formation_preparation`; `coating_lamination_finishing` | Route-specific wastewater output | Flow meter and wastewater monitoring record | stream identity; flow; pH; temperature; concentration; sampling time; treatment route | Continuous or batch flow measurement with representative sampling. Sum route-specific discharge; calculate pollutant mass only from aligned flow and concentration records; normalize by accepted product mass | kg; m3 | Continuous or per discharge with periodic composition monitoring | Same period as product output and sufficient to cover recipe variability | Each relevant discharge point before stream mixing where practicable | per 1 kg reference flow | Meter and laboratory QA; sampling plan; chain of custody; treatment record |
+| `cp_air_emission_records` | `coating_lamination_finishing` | Substance-specific direct air emission | Stack or capture-system monitoring record | substance; emission point; concentration; exhaust flow; operating time; method; below-detection treatment | Direct measurement using the applicable documented method; align monitoring with production. Calculate each substance mass separately from aligned concentration, flow and operating time; normalize by accepted product mass | kg | Monitoring frequency set by permit and route relevance; operating time recorded continuously | Same period as product output and representative of recipes and operating states | Every relevant controlled and diffuse source included in the dataset | per 1 kg reference flow | Laboratory report; instrument calibration; method; emission-point map; operating log |
 
 ### Calculation Rules
 
@@ -786,6 +850,7 @@ Direct test or packaging emissions must be added as separate substance- and comp
 | `calc_count_to_mass` | Poles, stakes, zippers and other counted components | component mass = accepted component count × measured representative unit mass, with sampling uncertainty retained | Count record; calibrated unit-mass sample; returns and rejects | Component input mass | `iso-14048-2002` |
 | `calc_air_emission_mass` | Each monitored air substance | emitted mass = aligned concentration × dry or wet exhaust flow on the same basis × operating time; apply unit and standard-condition conversions explicitly | Substance concentration; exhaust flow; operating time; measurement-basis metadata | Substance-specific emitted mass | `eu-textiles-bat-2022` |
 | `calc_shared_utility` | Shared water, electricity or fuel meter | allocated quantity = shared-meter quantity × documented physical driver fraction; the driver must reflect causal use and fractions must sum to one | Shared reading; process runtime, treated mass or other physical driver | Process-specific utility amount | `iso-14044-2006`; `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

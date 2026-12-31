@@ -35,11 +35,11 @@ This PCR excludes maize grain intended for food, feed, starch, oil, fermentation
 | How much | 1,000 kg net seed mass, excluding secondary and tertiary transport packaging |
 | How well | Meets the lot specification and applicable scheme for identity, varietal and analytical purity, germination, moisture, health, treatment, packaging, sealing, and labelling |
 | How long or cycle | One declared multiplication and conditioning campaign, including storage up to dispatch; storage duration is reported |
-| reference_flow_link | Output of `treatment_testing_packaging_storage`; the related TianGong generic conditioning process `c1933b4e-86c6-4282-a27f-a06bf7ce85f7` may be used only as an identity reference after maize-seed scope and exchanges are verified |
+| reference_flow_link | `saleable_maize_seed` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Corn Seeds `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR excludes maize grain intended for food, feed, starch, oil, fermentation
 | Required qualifiers | botanical species; variety or hybrid and parental system; seed class or generation; certification or quality-declaration scheme and jurisdiction; treated or untreated status; treatment active ingredient and loading when treated; germination; analytical purity; varietal purity; moisture content and measurement basis; health status where regulated; lot identifier; production geography and year; conditioning site; storage duration; packaging format |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or equivalent data-package fields. Missing required qualifiers make the reference-flow definition incomplete for that data package.
+
+Product and gate — Output of `treatment_testing_packaging_storage`; the related TianGong generic conditioning process `c1933b4e-86c6-4282-a27f-a06bf7ce85f7` may be used only as an identity reference after maize-seed scope and exchanges are verified
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record parent, pre-basic, basic, or other authorised source seed that establishes the multiplication crop. Preserve variety or hybrid, parental line, generation, lot, treatment, moisture, and upstream-dataset identity.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Corn Seeds `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured source-seed mass issued to the declared fields
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_seed_and_lot_identity`
@@ -124,12 +128,14 @@ Record parent, pre-basic, basic, or other authorised source seed that establishe
 
 Record each product separately with formulation, quantity, nutrient composition, application date, field, and application method. Do not treat nutrient mass as formulated-product mass.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Fertiliser or organic amendment product selected for the actual formulation
 - Flow property / unit: Mass / kg product and kg nutrient
 - Amount rule: measured purchases adjusted for opening stock, closing stock, transfers, and returned material, reconciled to field application logs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_material_inputs`
@@ -146,12 +152,14 @@ Record each product separately with formulation, quantity, nutrient composition,
 
 Record each formulated herbicide, insecticide, fungicide, desiccant, or biological control product actually applied, including active ingredient fraction and treated area.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Crop-protection product selected for the actual formulation
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: measured issued quantity reconciled to application and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_material_inputs`
@@ -168,12 +176,14 @@ Record each formulated herbicide, insecticide, fungicide, desiccant, or biologic
 
 Record fuel by type and metered electricity used for land preparation, sowing, irrigation pumping, field operations, genetic-purity work, and harvest. Labour travel is included only when the study scope requires it and must be separate.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Actual fuel products and electricity supply mix
 - Flow property / unit: Energy, mass, or volume / MJ, kg, L, or kWh as recorded
 - Amount rule: meter, invoice, tank, and equipment logs allocated to the declared seed fields
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_energy`
@@ -190,12 +200,14 @@ Record fuel by type and metered electricity used for land preparation, sowing, i
 
 Record water delivered as a technosphere product when a water-supply or irrigation-service dataset crosses the foreground boundary. Do not duplicate the same volume as elementary abstraction.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Irrigation water supply selected for the actual source and treatment state
 - Flow property / unit: Volume / m3
 - Amount rule: metered or calculated delivered irrigation volume by field
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_irrigation_water`
@@ -216,12 +228,14 @@ Record water delivered as a technosphere product when a water-supply or irrigati
 
 Record irrigation water withdrawn directly from the environment by source and compartment. Use this row instead of supplied-water product flow for the same volume unless both represent distinct stages.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Water, selected environmental source and compartment
 - Flow property / unit: Volume / m3
 - Amount rule: metered or pump-runtime-derived abstraction minus separately recorded non-field delivery losses when those losses cross a different boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_irrigation_water`
@@ -242,12 +256,14 @@ Record irrigation water withdrawn directly from the environment by source and co
 
 Record the wet mass leaving the seed field, distinguishing ears, shelled seed, and any separately marketed non-seed maize. Link the lot to field and harvest records.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Harvested maize seed crop, route-specific intermediate product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: calibrated scale or reconciled container mass at field dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_output_and_residues`
@@ -264,12 +280,14 @@ Record the wet mass leaving the seed field, distinguishing ears, shelled seed, a
 
 Record separately marketed male-row grain, downgraded grain, or other usable maize only when it leaves the system as a product with an evidenced use. Otherwise classify it by actual waste or residue fate.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Actual non-seed maize product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: measured mass by destination and product grade
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_output_and_residues`
@@ -280,12 +298,14 @@ Record separately marketed male-row grain, downgraded grain, or other usable mai
 
 Record rogued plants, tassels, cobs, stalks, and other removed material by mass or an approved residue model, moisture, and actual fate. Material left on field remains within the managed-soil model and is not an avoided product.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Agricultural residue or waste selected for the actual fate
 - Flow property / unit: Mass / kg dry matter or kg wet mass with moisture
 - Amount rule: measured or field-sampling-derived quantity by fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_output_and_residues`
@@ -304,12 +324,14 @@ Record rogued plants, tassels, cobs, stalks, and other removed material by mass 
 
 Calculate direct and indirect N2O from recorded synthetic and organic N inputs, returned crop-residue N, volatilisation, leaching and runoff conditions, and soil-organic-matter mineralisation where applicable. Prefer valid national or site-specific Tier 2 or Tier 3 factors; otherwise use the applicable IPCC method and disclose every factor.
 
+Calculation — `calc_managed_soil_n2o`. Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Nitrous oxide to air, agricultural soil compartment
 - Flow property / unit: Mass / kg N2O
-- Amount rule: `calc_managed_soil_n2o`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils`
@@ -326,12 +348,14 @@ Calculate direct and indirect N2O from recorded synthetic and organic N inputs, 
 
 Include where lime, dolomite, or urea is applied and the selected study method requires field CO2. Do not duplicate upstream fertiliser-production emissions.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Carbon dioxide, fossil or biogenic classification required by the selected method
 - Flow property / unit: Mass / kg CO2
 - Amount rule: calculate from recorded material and the applicable IPCC or national factor; zero only when records prove no applicable material was used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils`
@@ -346,12 +370,14 @@ Include where lime, dolomite, or urea is applied and the selected study method r
 
 Record each route, vehicle or mode, payload, distance, empty return assumption, and transported wet mass. Exclude this row only when field and conditioning operations are demonstrably co-located and transport energy is already captured elsewhere.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Freight transport service for the actual mode and geography
 - Flow property / unit: Transport work / tkm
 - Amount rule: transported tonnes x loaded distance, with empty return modelled separately when applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_field_transport`
@@ -376,12 +402,14 @@ Record each route, vehicle or mode, payload, distance, empty return assumption, 
 
 Record the received mass and moisture for transport reconciliation; this is the same lot as field output adjusted only for evidenced in-transit losses or moisture change.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Harvested maize seed crop, route-specific intermediate product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: receiving-scale mass reconciled to field dispatch mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_transport`
@@ -400,12 +428,14 @@ Record the received mass and moisture for transport reconciliation; this is the 
 
 Record lot identity, received form, mass, moisture, impurities, and inventory location before processing. Keep lots segregated or document controlled commingling.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Harvested maize seed crop, route-specific intermediate product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: calibrated receiving-scale mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_mass_balance`
@@ -414,13 +444,15 @@ Record lot identity, received form, mass, moisture, impurities, and inventory lo
 
 Include electricity for receiving, conveying, drying auxiliaries, shelling, cleaning, grading, dust control, and compressed air.
 
+Source basis — per 1,000 kg clean graded seed output.
+
 - Selected flow: Electricity supply mix for the conditioning site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or facility meter allocated by documented equipment time or throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg clean graded seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy`
 - Range: Provisional replaceable conditioning-electricity screening range
@@ -436,13 +468,15 @@ Include electricity for receiving, conveying, drying auxiliaries, shelling, clea
 
 Include purchased fuel or heat used to reduce seed moisture. Record inlet and outlet moisture and protect seed viability by documenting temperature and residence-time controls (`fao-seeds-toolkit-processing-2018`; `fao-seeds-toolkit-quality-2018`).
 
+Source basis — per 1,000 kg clean graded seed output.
+
 - Selected flow: Actual fuel or heat supply
 - Flow property / unit: Energy, mass, or volume / MJ, kg, L, or kWh as recorded
 - Amount rule: metered or purchase-and-stock-reconciled drying energy by lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg clean graded seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy`
 - Range: Provisional replaceable drying-energy screening range
@@ -466,12 +500,14 @@ Include purchased fuel or heat used to reduce seed moisture. Record inlet and ou
 
 Record clean seed mass, moisture, grade, and lot after drying, shelling, cleaning, and grading. This intermediate remains linked to the incoming field lot or documented blend.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Clean graded maize seed, route-specific intermediate product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: calibrated scale and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_mass_balance`
@@ -482,13 +518,15 @@ Record clean seed mass, moisture, grade, and lot after drying, shelling, cleanin
 
 Record husk, cob, dust, broken seed, undersize or oversize fractions, foreign material, and off-specification seed by measured mass and actual destination. A marketed by-product is reclassified as a product output and handled under allocation rules.
 
+Source basis — per 1,000 kg clean graded seed output.
+
 - Selected flow: Seed-conditioning residue or waste selected for the actual fate
 - Flow property / unit: Mass / kg at measured moisture where relevant
 - Amount rule: measured container or destination mass reconciled with the conditioning mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg clean graded seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_mass_balance`
 - Range: Provisional replaceable conditioning-reject screening range
@@ -506,13 +544,15 @@ Record husk, cob, dust, broken seed, undersize or oversize fractions, foreign ma
 
 Record measured or method-modelled particulate releases after dust collection. Captured dust belongs in `conditioning_rejects` and must not also be emitted here.
 
+Source basis — per 1,000 kg clean graded seed output.
+
 - Selected flow: Particulate matter to air, size fraction and compartment selected for the measurement method
 - Flow property / unit: Mass / kg
 - Amount rule: stack or workplace-exhaust measurement, approved factor, or zero with documented fully closed recovery and mass-balance evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg clean graded seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_mass_balance`
 
@@ -526,12 +566,14 @@ Record measured or method-modelled particulate releases after dust collection. C
 
 Record the lot mass and moisture entering treatment or, for untreated seed, entering testing and packaging.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Clean graded maize seed, route-specific intermediate product
 - Flow property / unit: Mass / kg at measured moisture
 - Amount rule: calibrated scale and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_mass_balance`
@@ -540,13 +582,15 @@ Record the lot mass and moisture entering treatment or, for untreated seed, ente
 
 Include only products actually applied. Record formulation, active ingredient, carrier water, application rate, batch, treated mass, and retained safety or regulatory documentation; untreated seed records zero with evidence.
 
+Source basis — per 1,000 kg treated saleable maize seed.
+
 - Selected flow: Actual treatment, colourant, inoculant, polymer, or coating product
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: issued quantity minus returns and residual stock, reconciled to applicator records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg treated saleable maize seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_and_packaging_inputs`
 - Range: Provisional replaceable seed-treatment screening range
@@ -562,12 +606,14 @@ Include only products actually applied. Record formulation, active ingredient, c
 
 Record bags, liners, tags, seals, and other packaging delivered with the seed. Pallets and secondary or tertiary packaging remain inventory inputs but are excluded from reference-product mass.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Actual packaging material by material and format
 - Flow property / unit: Mass and item count / kg and item
 - Amount rule: packaging issued minus returns and unused stock, reconciled to packed units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_and_packaging_inputs`
@@ -584,12 +630,14 @@ Record bags, liners, tags, seals, and other packaging delivered with the seed. P
 
 Include treatment, coating, testing, packing, ventilation, climate control, lighting allocated to storage, and dispatch handling.
 
+Source basis — per 1,000 kg saleable maize seed and declared storage duration.
+
 - Selected flow: Electricity supply mix for the final-preparation site
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or facility meter allocated by documented operating time, floor area, or throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed and declared storage duration
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_energy_and_storage`
@@ -614,12 +662,14 @@ Include treatment, coating, testing, packing, ventilation, climate control, ligh
 
 This is the quantitative reference output. It must be linked to the declared lot and the quality-test, treatment, packaging, storage, and dispatch records.
 
+Output measurement — set to 1,000 kg after `calc_normalize_reference_output` using measured net saleable output. Source basis — 1,000 kg net saleable maize seed at dispatch.
+
 - Selected flow: Corn Seeds `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: set to 1,000 kg after `calc_normalize_reference_output` using measured net saleable output
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1,000 kg net saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_mass_balance`
@@ -630,12 +680,14 @@ This is the quantitative reference output. It must be linked to the declared lot
 
 Record destructive test samples, spilled seed, off-specification lots or fractions, residual treatment mix, and packaging waste by actual fate. Returned or reprocessed seed remains a visible internal flow and is not automatically waste.
 
+Source basis — per 1,000 kg saleable maize seed at dispatch.
+
 - Selected flow: Seed or packaging waste selected for the actual fate
 - Flow property / unit: Mass / kg
 - Amount rule: measured sample, reject, spill, residual, and waste mass reconciled to final inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize seed at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_mass_balance`
@@ -667,17 +719,17 @@ Record destructive test samples, spilled seed, off-specification lots or fractio
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_seed_and_lot_identity` | `seed_crop_production` | source seed and lot identity | purchase, certificate, issue, and sowing records | supplier; lot; species; variety or hybrid; parental line; generation or class; scheme; treatment; mass; moisture; field; sowing date; upstream dataset | reconcile received, issued, returned, and sown quantities to field maps | kg and % moisture | each lot and field | full declared multiplication campaign | all included seed fields | sum source-seed mass by lot and field; retain identity without blending unlike classes | supplier record; certificate or quality declaration; calibrated scale; field map; reconciliation |
-| `cp_field_material_inputs` | `seed_crop_production` | fertiliser, amendment, and crop-protection inputs | invoice, stock, formulation, and application records | product; formulation; active ingredient or nutrient fraction; quantity; stock movement; field; treated area; date; method | reconcile purchases and stocks to application logs | kg product; kg nutrient; kg active ingredient; ha | each application and monthly stock close | full declared multiplication campaign | all included fields | sum by product and field, calculate nutrient or active-ingredient mass, then normalize by saleable output | invoices; batch labels; stock ledger; calibrated applicator; field log |
-| `cp_field_energy` | `seed_crop_production` | field fuel and electricity | fuel issue, invoice, meter, and equipment-hour records | fuel type; quantity; meter reading; equipment; operation; field; date; allocation driver | direct meter or tank record; allocate shared use by measured hours or field area with justification | L; kg; MJ; kWh; h | each operation, delivery, or meter period | full declared multiplication campaign | all included fields and directly controlled equipment | sum by energy carrier and operation, preserve original units, normalize by saleable output | invoices; meter calibration; tank reconciliation; equipment logs |
-| `cp_irrigation_water` | `seed_crop_production` | supplied or directly abstracted irrigation water | meter, pump, source, and irrigation-event records | source; compartment; delivered or abstracted volume; pump runtime; flow rate; field; date; loss boundary | calibrated meter preferred; otherwise runtime x verified flow rate | m3 | each irrigation event or meter period | full irrigation season | all irrigated included fields | sum by source and field; prohibit duplication between product supply and elementary abstraction | meter calibration; pump test; water right or supplier invoice; field log |
-| `cp_field_output_and_residues` | `seed_crop_production` | harvested seed crop, co-products, rejects, and residues | scale, container, field-sampling, moisture, and destination records | field; lot; output type; wet mass; moisture; dry matter; destination; date | calibrated scale; approved stratified field sampling for retained residues | kg wet; kg dry matter; % moisture | each harvest load and residue survey | harvest period for the full campaign | all included fields | reconcile field output and fate by lot; convert moisture basis explicitly; normalize by saleable output | scale tickets; moisture tests; field sampling plan; destination receipts |
-| `cp_field_transport` | `field_to_conditioner_transport` | harvested-seed transport | dispatch, receiving, route, payload, and fuel or freight records | lot; wet mass; dispatch moisture; received mass; received moisture; origin; destination; mode; vehicle; loaded distance; empty return | weighbridge and route records; distance from verified route | kg; t; km; tkm | each load | all field-to-conditioning movements in campaign | all included routes | calculate tkm by load and route; reconcile dispatch and receipt after moisture adjustment | scale tickets; bill of lading; route evidence; receiving record |
-| `cp_conditioning_mass_balance` | `conditioning_and_grading` | seed input, clean output, rejects, dust, and stock change | scale, moisture, bin, batch, reject, and destination records | lot; operation; input mass and moisture; output mass and moisture; reject type; captured dust; uncaptured dust measurement; opening and closing stock | calibrated scales and bin inventory; direct dust measurement or approved factor | kg; % moisture | each batch with campaign inventory close | full conditioning campaign | all included conditioning lines and stores | reconcile moisture-adjusted input = products + wastes + samples + stock change within measurement uncertainty | scale calibration; moisture tests; batch sheets; waste receipts; dust-control records |
-| `cp_conditioning_energy` | `conditioning_and_grading` | electricity, fuel, and heat | meter, invoice, fuel stock, dryer, and equipment-hour records | carrier; quantity; meter period; dryer inlet and outlet moisture; temperature; runtime; throughput; allocation driver | submeter preferred; otherwise documented allocation of facility meter or fuel stock | kWh; MJ; kg; L; h | each batch, delivery, or meter period | full conditioning campaign | all included conditioning equipment | sum by carrier; allocate shared energy by causal measured driver; normalize to clean graded seed | meter calibration; invoice; fuel reconciliation; dryer log; equipment runtime |
-| `cp_treatment_and_packaging_inputs` | `treatment_testing_packaging_storage` | treatment, coating, packaging, and label inputs | formulation, batch, issue, return, bill-of-material, and packed-unit records | product; active fraction; issued and returned quantity; treated mass; packaging material; item mass; item count; lot | reconcile stock movement to applicator and packing records | kg product; kg active ingredient; kg packaging; item | each treatment and packing batch | full final-preparation campaign | all included treatment and packing lines | sum by material and lot; calculate application rate; normalize by saleable output | product label; batch certificate; calibrated applicator; stock ledger; packaging specification |
-| `cp_final_energy_and_storage` | `treatment_testing_packaging_storage` | treatment, testing, packing, storage, and dispatch energy | submeter, facility meter, equipment runtime, occupancy, temperature, and inventory records | carrier; meter period; equipment; runtime; stored mass; floor area; storage start and dispatch date; temperature-control status | submeter preferred; otherwise documented causal allocation | kWh; MJ; kg; L; day | meter period and each lot dispatch | from final preparation through dispatch | all included final-preparation and storage areas | allocate shared energy by measured equipment time, throughput, or mass-days; disclose driver | meter calibration; invoices; equipment logs; warehouse inventory; dispatch record |
-| `cp_final_mass_balance` | `treatment_testing_packaging_storage` | saleable seed, samples, rejects, spills, returns, and stock | scale, pack count, net content, sample, reject, rework, and stock records | lot; input mass and moisture; packed units; net unit mass; saleable mass; samples; rejects; rework; opening and closing stock | calibrated scales and package net-content checks | kg; item; % moisture | each batch and lot close | full final-preparation campaign | all included final-preparation lines and stores | reconcile input = saleable output + samples + rejects + stock change after documented moisture adjustment | scale calibration; packing report; sample register; reject log; stock reconciliation |
+| `cp_source_seed_and_lot_identity` | `seed_crop_production` | source seed and lot identity | purchase, certificate, issue, and sowing records | supplier; lot; species; variety or hybrid; parental line; generation or class; scheme; treatment; mass; moisture; field; sowing date; upstream dataset | reconcile received, issued, returned, and sown quantities to field maps. sum source-seed mass by lot and field; retain identity without blending unlike classes | kg and % moisture | each lot and field | full declared multiplication campaign | all included seed fields | per 1000 kg reference flow | supplier record; certificate or quality declaration; calibrated scale; field map; reconciliation |
+| `cp_field_material_inputs` | `seed_crop_production` | fertiliser, amendment, and crop-protection inputs | invoice, stock, formulation, and application records | product; formulation; active ingredient or nutrient fraction; quantity; stock movement; field; treated area; date; method | reconcile purchases and stocks to application logs. sum by product and field, calculate nutrient or active-ingredient mass, then normalize by saleable output | kg product; kg nutrient; kg active ingredient; ha | each application and monthly stock close | full declared multiplication campaign | all included fields | per 1000 kg reference flow | invoices; batch labels; stock ledger; calibrated applicator; field log |
+| `cp_field_energy` | `seed_crop_production` | field fuel and electricity | fuel issue, invoice, meter, and equipment-hour records | fuel type; quantity; meter reading; equipment; operation; field; date; allocation driver | direct meter or tank record; allocate shared use by measured hours or field area with justification. sum by energy carrier and operation, preserve original units, normalize by saleable output | L; kg; MJ; kWh; h | each operation, delivery, or meter period | full declared multiplication campaign | all included fields and directly controlled equipment | per 1000 kg reference flow | invoices; meter calibration; tank reconciliation; equipment logs |
+| `cp_irrigation_water` | `seed_crop_production` | supplied or directly abstracted irrigation water | meter, pump, source, and irrigation-event records | source; compartment; delivered or abstracted volume; pump runtime; flow rate; field; date; loss boundary | calibrated meter preferred; otherwise runtime x verified flow rate. sum by source and field; prohibit duplication between product supply and elementary abstraction | m3 | each irrigation event or meter period | full irrigation season | all irrigated included fields | per 1000 kg reference flow | meter calibration; pump test; water right or supplier invoice; field log |
+| `cp_field_output_and_residues` | `seed_crop_production` | harvested seed crop, co-products, rejects, and residues | scale, container, field-sampling, moisture, and destination records | field; lot; output type; wet mass; moisture; dry matter; destination; date | calibrated scale; approved stratified field sampling for retained residues. reconcile field output and fate by lot; convert moisture basis explicitly; normalize by saleable output | kg wet; kg dry matter; % moisture | each harvest load and residue survey | harvest period for the full campaign | all included fields | per 1000 kg reference flow | scale tickets; moisture tests; field sampling plan; destination receipts |
+| `cp_field_transport` | `field_to_conditioner_transport` | harvested-seed transport | dispatch, receiving, route, payload, and fuel or freight records | lot; wet mass; dispatch moisture; received mass; received moisture; origin; destination; mode; vehicle; loaded distance; empty return | weighbridge and route records; distance from verified route. calculate tkm by load and route; reconcile dispatch and receipt after moisture adjustment | kg; t; km; tkm | each load | all field-to-conditioning movements in campaign | all included routes | per 1000 kg reference flow | scale tickets; bill of lading; route evidence; receiving record |
+| `cp_conditioning_mass_balance` | `conditioning_and_grading` | seed input, clean output, rejects, dust, and stock change | scale, moisture, bin, batch, reject, and destination records | lot; operation; input mass and moisture; output mass and moisture; reject type; captured dust; uncaptured dust measurement; opening and closing stock | calibrated scales and bin inventory; direct dust measurement or approved factor. reconcile moisture-adjusted input = products + wastes + samples + stock change within measurement uncertainty | kg; % moisture | each batch with campaign inventory close | full conditioning campaign | all included conditioning lines and stores | per 1000 kg reference flow | scale calibration; moisture tests; batch sheets; waste receipts; dust-control records |
+| `cp_conditioning_energy` | `conditioning_and_grading` | electricity, fuel, and heat | meter, invoice, fuel stock, dryer, and equipment-hour records | carrier; quantity; meter period; dryer inlet and outlet moisture; temperature; runtime; throughput; allocation driver | submeter preferred; otherwise documented allocation of facility meter or fuel stock. sum by carrier; allocate shared energy by causal measured driver; normalize to clean graded seed | kWh; MJ; kg; L; h | each batch, delivery, or meter period | full conditioning campaign | all included conditioning equipment | per 1000 kg reference flow | meter calibration; invoice; fuel reconciliation; dryer log; equipment runtime |
+| `cp_treatment_and_packaging_inputs` | `treatment_testing_packaging_storage` | treatment, coating, packaging, and label inputs | formulation, batch, issue, return, bill-of-material, and packed-unit records | product; active fraction; issued and returned quantity; treated mass; packaging material; item mass; item count; lot | reconcile stock movement to applicator and packing records. sum by material and lot; calculate application rate; normalize by saleable output | kg product; kg active ingredient; kg packaging; item | each treatment and packing batch | full final-preparation campaign | all included treatment and packing lines | per 1000 kg reference flow | product label; batch certificate; calibrated applicator; stock ledger; packaging specification |
+| `cp_final_energy_and_storage` | `treatment_testing_packaging_storage` | treatment, testing, packing, storage, and dispatch energy | submeter, facility meter, equipment runtime, occupancy, temperature, and inventory records | carrier; meter period; equipment; runtime; stored mass; floor area; storage start and dispatch date; temperature-control status | submeter preferred; otherwise documented causal allocation. allocate shared energy by measured equipment time, throughput, or mass-days; disclose driver | kWh; MJ; kg; L; day | meter period and each lot dispatch | from final preparation through dispatch | all included final-preparation and storage areas | per 1000 kg reference flow | meter calibration; invoices; equipment logs; warehouse inventory; dispatch record |
+| `cp_final_mass_balance` | `treatment_testing_packaging_storage` | saleable seed, samples, rejects, spills, returns, and stock | scale, pack count, net content, sample, reject, rework, and stock records | lot; input mass and moisture; packed units; net unit mass; saleable mass; samples; rejects; rework; opening and closing stock | calibrated scales and package net-content checks. reconcile input = saleable output + samples + rejects + stock change after documented moisture adjustment | kg; item; % moisture | each batch and lot close | full final-preparation campaign | all included final-preparation lines and stores | per 1000 kg reference flow | scale calibration; packing report; sample register; reject log; stock reconciliation |
 | `cp_quality_tests` | `treatment_testing_packaging_storage` | lot identity and quality | sampling, laboratory, inspection, certificate, seal, and label records | lot; sampling method; sample size; test method; laboratory; date; germination; analytical purity; varietal purity; moisture; health; result; criterion; certificate; seal; label | representative lot sampling and competent laboratory or official scheme procedure | %; count; declared test unit | each saleable lot and required field inspection | field inspection through dispatch | every included saleable lot and its source fields | no averaging across lots that would conceal a failed criterion; retain individual results and scheme decision | sampling record; laboratory report; field inspection; certificate or quality declaration; label and seal (`fao-seeds-toolkit-quality-2018`; `oecd-seed-schemes-2026`; `eu-cereal-seed-directive-66-402`) |
 
 ### Calculation Rules
@@ -691,6 +743,7 @@ Record destructive test samples, spilled seed, off-specification lots or fractio
 | `calc_managed_soil_n2o` | managed-soil direct and indirect N2O | Apply the declared IPCC Tier 1, Tier 2, Tier 3, or approved national method to synthetic and organic N, returned residue N, mineralised soil N, volatilisation, and leaching or runoff terms; convert N2O-N to N2O by 44/28 and normalize to the reference output | kg N by source; residue N; applicable fractions and emission factors; climate or soil conditions; saleable output | kg N2O per 1,000 kg saleable seed | `ipcc-2019-managed-soils` |
 | `calc_conditioning_mass_balance` | conditioning and final preparation | moisture-adjusted input = saleable and intermediate product outputs + co-products + wastes + samples + change in stock; report residual and compare it with combined measurement uncertainty | lot masses; moisture; stock; samples; rejects; co-products | mass-balance residual and closure percentage |  |
 | `calc_allocation_factor` | unavoidable multifunctionality | selected allocation factor for each output = its declared physical or economic driver divided by the sum of that driver across co-products at the separation point; report unallocated waste separately | co-product quantities and moisture; causal driver or prices; separation point | allocation factors summing to 1 for allocated products | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 一台完整机器 |
 | How well | 通过制造商有记录的验收测试，且设计使用展开状态下一边不超过 22 cm、另一边不超过 36 cm 的纸张 |
 | How long or cycle | 在工厂门口交付一次；运行使用寿命不在本从摇篮到工厂门 PCR 的边界内 |
-| reference_flow_link | 为提供一台合格完整机器所需的实际机器净质量（kg） |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一台合格完整机器的实测净质量（kg） |
+| 参考数量 | M |
 | 参考产品流 | 办公型单张纸胶印机 `b52484dd-3fcc-4fac-b7ea-d28c0019b431` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 制造商和型号；最大展开纸张尺寸；颜色数或印刷单元数；进纸和收纸配置；额定电压和频率；测试状态；机器净质量；包装质量；制造场址和地域；技术年份 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流不完整。
+
+产品及交付条件　为提供一台合格完整机器所需的实际机器净质量（kg）
+
+计量口径　一台合格完整机器的实测净质量（kg）
 
 ## 4. 计量与单位规则
 
@@ -54,6 +58,7 @@ sync_with: pcr.en-US.md
 | `input_output_mass` | 材料、组件、耗材、包装和废物行 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 记录跨越前景边界的质量；只有在记录了单件质量且与同一生产批次核对后，才能从件数或采购单位换算。 |
 | `electricity_energy` | 电力投入 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 保留电表原始读数，并按 1 kWh = 3.6 MJ 将 kWh 换算为 MJ；保留原始计量单位和换算记录。 |
 | `packaging_separation` | 参考机器和包装投入 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 分别报告每个包装组件，不得将其质量计入参考机器净质量。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -99,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器中装入的实测质量，扣除可重复使用的运输工装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_input_mass_records`
@@ -114,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器中装入的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_input_mass_records`
@@ -129,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每台合格机器可归属的分表电量或按物理驱动因子分配的场址电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -144,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器的领用质量减去退回的未污染质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_consumable_issue_return`
@@ -159,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器的领用质量减去未污染退回质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_consumable_issue_return`
@@ -174,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器验收测试期间送入纸张的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_paper_records`
@@ -189,7 +194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器运输包装中装入的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台已包装的合格机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_records`
@@ -204,7 +209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器运输包装中装入的实测质量；只有包装记录证明未使用托盘时才为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台已包装的合格机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_records`
@@ -219,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：一台合格机器运输包装中装入的实测质量；只有包装记录证明未使用薄膜时才为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台已包装的合格机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_records`
@@ -237,12 +242,14 @@ sync_with: pcr.en-US.md
 
 记录在工厂门口放行的经测试可销售机器。流数量为机器净质量；包装保留在独立投入行中。
 
+产出计量　一台合格完整机器的实测净质量。
+
 - 选定流：办公型单张纸胶印机 `b52484dd-3fcc-4fac-b7ea-d28c0019b431`
 - 流属性/单位：Mass / kg
-- 数量规则：一台合格完整机器的实测净质量
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product_mass`
@@ -259,7 +266,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程的废弃测试纸张的实测无游离水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
@@ -274,7 +281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程的废油墨实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台合格完整机器
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_records`
@@ -297,13 +304,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_input_mass_records` | final_assembly_test_pack | 机械组件和电子控制单元 | 收货、物料清单和领用记录 | 供应商物料编号；批次编号；领用件数；实测单件质量；退回量；合格机器数量 | 将收货和生产领用记录与产品物料清单核对；用经校准秤验证代表性单件质量 | kg | 每个生产批次 | 至少一个代表性生产年或声明的较短生产期 | 声明数据集场址范围内的全部最终制造线 | 汇总净领用质量，仅除以同一核对批次的合格机器数 | 供应商规格；物料清单；秤校准；批次核对 |
-| `cp_electricity_records` | final_assembly_test_pack | 外购电力 | 电表和生产时间记录 | 电表起数；电表止数；kWh；产线状态；机器型号；合格数量；停机时间 | 优先分表计量；否则按有记录的物理驱动因子分配场址电量，仅扣除单独计量的边界外负荷 | kWh 和 MJ | 每个生产班次或批次 | 至少一个代表性生产年或声明的较短生产期 | 边界内装配、测试、检验和包装负荷 | 将净 kWh 换算为 MJ，并将核对后的电量除以合格机器数 | 电表编号；校准或公用事业核查；时间戳覆盖；分配记录 |
-| `cp_consumable_issue_return` | final_assembly_test_pack | 润滑油和平版油墨 | 库房领用、退回和残余记录 | 物料编号；配方或牌号；领用质量；清洁退回质量；废物质量；批次编号；机器数量 | 对同一生产批次进行称量或采用可追溯的库存领退记录 | kg | 每个生产批次 | 至少一个代表性生产年或声明的较短生产期 | 全部边界内装配和测试工位 | 净消耗等于领用质量减未污染退回质量；核对产品留存和废物去向 | 经校准秤或库存系统；材料规格；领退核对 |
-| `cp_test_paper_records` | final_assembly_test_pack | 无涂层无木测试纸 | 测试纸领用和计数记录 | 纸张编号；长度；宽度；定量；张数；领用质量；退回质量；废物质量；机器编号 | 称量纸张，或根据已验证尺寸、定量和张数计算质量；与废物和留存样张核对 | kg | 每次验收测试 | 数据集代表的全部测试 | 全部边界内功能测试工位 | 汇总每台合格机器的送纸量并核对产出 | 纸张规格；秤校准或定量证书；测试日志；质量核对 |
-| `cp_packaging_mass_records` | final_assembly_test_pack | 瓦楞纸箱、实木托盘和聚乙烯拉伸膜 | 包装清单、领用和实测质量记录 | 组件编号；材料；件数；单件质量；重复使用状态；包装设计修订版；机器编号 | 按批准的包装清单分别记录各包装组件，并用经校准秤验证单件质量 | kg | 每次包装设计修订及每个生产批次 | 声明生产期内使用的包装设计 | 范围内全部包装工位 | 汇总每台已包装合格机器的各原子包装组件装入质量 | 包装规格；供应商记录；秤校准；设计修订版 |
-| `cp_waste_mass_records` | final_assembly_test_pack | 废纸和废油墨 | 废物容器和转移记录 | 废物编号；毛质量；皮重；净质量；污染；危险代码；去向；批次编号 | 分别称量每种废物流，并将共用容器核对至覆盖生产批次 | kg | 每次废物转移，按批次或月核对 | 与所代表生产相同的期间 | 范围内全部装配、测试和包装区域 | 按原子废物流汇总净质量，并用声明的物理驱动因子除以合格机器数 | 秤校准；转移联单；处理接收；核对记录 |
+| `cp_input_mass_records` | final_assembly_test_pack | 机械组件和电子控制单元 | 收货、物料清单和领用记录 | 供应商物料编号；批次编号；领用件数；实测单件质量；退回量；合格机器数量 | 将收货和生产领用记录与产品物料清单核对；用经校准秤验证代表性单件质量。汇总净领用质量，仅除以同一核对批次的合格机器数 | kg | 每个生产批次 | 至少一个代表性生产年或声明的较短生产期 | 声明数据集场址范围内的全部最终制造线 | 每个参考流 | 供应商规格；物料清单；秤校准；批次核对 |
+| `cp_electricity_records` | final_assembly_test_pack | 外购电力 | 电表和生产时间记录 | 电表起数；电表止数；kWh；产线状态；机器型号；合格数量；停机时间 | 优先分表计量；否则按有记录的物理驱动因子分配场址电量，仅扣除单独计量的边界外负荷。将净 kWh 换算为 MJ，并将核对后的电量除以合格机器数 | kWh 和 MJ | 每个生产班次或批次 | 至少一个代表性生产年或声明的较短生产期 | 边界内装配、测试、检验和包装负荷 | 每个参考流 | 电表编号；校准或公用事业核查；时间戳覆盖；分配记录 |
+| `cp_consumable_issue_return` | final_assembly_test_pack | 润滑油和平版油墨 | 库房领用、退回和残余记录 | 物料编号；配方或牌号；领用质量；清洁退回质量；废物质量；批次编号；机器数量 | 对同一生产批次进行称量或采用可追溯的库存领退记录。净消耗等于领用质量减未污染退回质量；核对产品留存和废物去向 | kg | 每个生产批次 | 至少一个代表性生产年或声明的较短生产期 | 全部边界内装配和测试工位 | 每个参考流 | 经校准秤或库存系统；材料规格；领退核对 |
+| `cp_test_paper_records` | final_assembly_test_pack | 无涂层无木测试纸 | 测试纸领用和计数记录 | 纸张编号；长度；宽度；定量；张数；领用质量；退回质量；废物质量；机器编号 | 称量纸张，或根据已验证尺寸、定量和张数计算质量；与废物和留存样张核对。汇总每台合格机器的送纸量并核对产出 | kg | 每次验收测试 | 数据集代表的全部测试 | 全部边界内功能测试工位 | 每个参考流 | 纸张规格；秤校准或定量证书；测试日志；质量核对 |
+| `cp_packaging_mass_records` | final_assembly_test_pack | 瓦楞纸箱、实木托盘和聚乙烯拉伸膜 | 包装清单、领用和实测质量记录 | 组件编号；材料；件数；单件质量；重复使用状态；包装设计修订版；机器编号 | 按批准的包装清单分别记录各包装组件，并用经校准秤验证单件质量。汇总每台已包装合格机器的各原子包装组件装入质量 | kg | 每次包装设计修订及每个生产批次 | 声明生产期内使用的包装设计 | 范围内全部包装工位 | 每个参考流 | 包装规格；供应商记录；秤校准；设计修订版 |
+| `cp_waste_mass_records` | final_assembly_test_pack | 废纸和废油墨 | 废物容器和转移记录 | 废物编号；毛质量；皮重；净质量；污染；危险代码；去向；批次编号 | 分别称量每种废物流，并将共用容器核对至覆盖生产批次。按原子废物流汇总净质量，并用声明的物理驱动因子除以合格机器数 | kg | 每次废物转移，按批次或月核对 | 与所代表生产相同的期间 | 范围内全部装配、测试和包装区域 | 每个参考流 | 秤校准；转移联单；处理接收；核对记录 |
 | `cp_reference_product_mass` | final_assembly_test_pack | 合格完整机器 | 最终检验和净质量记录 | 序列号；型号；配置；净质量；包装质量；验收状态；放行日期 | 在安装运输包装前称量完整机器，或采用经审计的配置质量平衡 | kg | 每种配置及物料清单变更时 | 声明期间生产的配置 | 范围内全部最终放行工位 | 使用每种代表性合格配置的实测或经审计净质量 | 秤校准；签字检验记录；物料清单修订版；包装排除核查 |
+| `cp_accepted_unit_mass` | `final_assembly_test_pack` | 参考产品验收净质量 | 对应配置的验收记录 | 配置; 验收净质量; 批次; 验收数量; 质量确定方法; 依据记录 | 使用可追溯的验收质量记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 按第 4 节的计入及排除范围，以称量记录或经审核的验收配置质量平衡记录核实验收质量。 |
 
 ### 计算规则
 
@@ -313,6 +321,7 @@ sync_with: pcr.en-US.md
 | `calc_consumable_net` | lubricating_oil; planographic_printing_ink | net_consumed_mass = issued_mass - uncontaminated_returned_mass | 领用质量；未污染退回质量；合格机器数量 | 每台合格完整机器消耗的 kg |  |
 | `calc_test_paper_mass` | uncoated_woodfree_paper | 无法直接称量时，paper_mass_kg = sheet_count × length_m × width_m × grammage_g_per_m2 / 1000 | 张数；长度；宽度；定量 | 每台合格完整机器送纸的 kg |  |
 | `calc_waste_net_mass` | waste_paper; waste_ink | net_waste_mass = gross_container_mass - tare_mass | 毛质量；皮重；流身份；合格机器数量 | 每台合格完整机器的废物 kg |  |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

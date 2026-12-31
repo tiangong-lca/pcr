@@ -33,11 +33,11 @@ The PCR excludes ordinary single, folded, cabled, textured, sewing, tyre-cord, a
 | How much | `1 kg` net mass of accepted finished product at the factory gate |
 | How well | Meets the declared component materials, component arrangement, linear density, twist or binding construction, effect or pile geometry, colour/finish state, and agreed acceptance tests |
 | How long or cycle | One reporting-period factory-gate production output; use duration is not part of the mass reference |
-| reference_flow_link | TianGong Product flow `b4b228c8-c8f8-4225-8e81-bebc83d9b8c8` — Gimped yarn and strip, chenille yarn, loop wale-yarn |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1` |
+| Reference amount | 1 |
 | Reference product flow | Gimped yarn and strip, chenille yarn, loop wale-yarn `b4b228c8-c8f8-4225-8e81-bebc83d9b8c8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes ordinary single, folded, cabled, textured, sewing, tyre-cord, a
 | Required qualifiers | Product subtype: gimped yarn, gimped strip, chenille yarn, or loop wale-yarn; core/lock, effect, pile, binder, and strip material composition and recycled content; component count and arrangement; linear density and test basis; twist direction and twist level or other binding construction; pile length, pile density, loop geometry, or gimp profile as applicable; colour and dyeing stage; applied finish; commercial package type and net mass; accepted/rejected product criteria; production technology, site, geography, and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — TianGong Product flow `b4b228c8-c8f8-4225-8e81-bebc83d9b8c8` — Gimped yarn and strip, chenille yarn, loop wale-yarn
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Core or lock yarn is recorded as one product input when it crosses into producti
 - Amount rule: received mass issued to the represented production orders, adjusted for opening and closing inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_records`
@@ -117,7 +119,7 @@ Effect yarn is the separately identified component wrapped, looped, or otherwise
 - Amount rule: received mass issued to applicable gimped or loop-wale production orders, adjusted for inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn for the applicable route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_records`
@@ -132,7 +134,7 @@ Pile yarn is recorded separately for chenille production because it is cut into 
 - Amount rule: received pile-yarn mass issued to chenille orders, adjusted for inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished chenille yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_records`
@@ -147,7 +149,7 @@ Textile strip is recorded only when a declared gimped-strip route uses strip rat
 - Amount rule: received strip mass issued to applicable production orders, adjusted for inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished gimped strip product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_material_records`
@@ -180,7 +182,7 @@ Electricity is recorded for feeders, rotating heads, cutting systems, spindles, 
 - Amount rule: submetered electricity or reconciled equipment and site meter consumption attributable to the represented formation orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -194,13 +196,15 @@ Electricity is recorded for feeders, rotating heads, cutting systems, spindles, 
 
 The site records the product-specific mass leaving formation before final winding and inspection. This is an internal product output, not the public reference flow.
 
+Source basis — per formation batch or production order.
+
 - Selected flow: Formed specialty yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured formed-yarn mass transferred to winding, including material later rejected there
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per formation batch or production order
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
 - Sources: `ortlek-ulku-2004`, `wang-et-al-2025`
@@ -216,7 +220,7 @@ Cuts, start-up losses, broken ends, trimmed pile, and unrecoverable off-spec yar
 - Amount rule: weighed waste removed from the represented production orders, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -263,7 +267,7 @@ Paper tubes or cones remaining with the commercial yarn package are recorded sep
 - Amount rule: purchased or issued tube mass for accepted packages, adjusted for inventory change and reusable returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -278,7 +282,7 @@ The actual corrugated paperboard shipping carton is recorded as a separate packa
 - Amount rule: purchased or issued carton mass for dispatched product, adjusted for inventory change and reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -293,7 +297,7 @@ Polyethylene film used to protect finished packages is recorded separately by po
 - Amount rule: purchased or issued film mass for dispatched product, adjusted for inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -307,12 +311,14 @@ Polyethylene film used to protect finished packages is recorded separately by po
 
 Accepted net yarn mass is the public reference product output after winding and inspection; package components are excluded from its mass.
 
+Output measurement — measured accepted net product mass normalized to exactly 1 kg.
+
 - Selected flow: Gimped yarn and strip, chenille yarn, loop wale-yarn `b4b228c8-c8f8-4225-8e81-bebc83d9b8c8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured accepted net product mass normalized to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished specialty yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_output_records`
@@ -337,11 +343,11 @@ Accepted net yarn mass is the public reference product output after winding and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_material_records` | `component_preparation` | Core/lock, effect, pile yarn and textile strip inputs | Receiving, issue, BOM, lot and inventory records | component role; fibre composition; supplier; lot; received/issued mass; opening/closing inventory; colour/finish; recycled content; order | Reconcile purchase and store records to production-order issues and physical inventory | kg | Each receipt and issue; reconcile monthly or per campaign | Same period as represented production | Every included site and store | Sum issued mass plus inventory adjustment by row_id, material identity, lot, route and product order | Calibrated scales; signed receiving/issue records; BOM revision; lot traceability; inventory reconciliation |
-| `cp_energy_records` | `specialty_yarn_formation` | Electricity input | Submeter, main meter, machine-hour and operating-state records | meter id; opening/closing reading; timestamp; machine; order; run/idle time; shared load | Prefer dedicated submetering; reconcile shared meters to documented causal drivers | kWh | Continuous or each shift/order; reconcile monthly | Representative continuous period including normal losses | Every included production area | Sum measured consumption; subtract separately metered excluded loads; allocate residual shared load under Section 7 | Meter calibration; bills; reading logs; downtime and production logs; reconciliation |
-| `cp_production_output_records` | `specialty_yarn_formation`; `winding_inspection_packaging` | Formed, accepted, rejected, and reworked yarn | Batch/order, winding, scale, inspection and dispatch records | order; subtype; construction; gross/net mass; package/tare mass; accepted/rejected/reworked mass; date; machine; test result | Weigh output and tare; reconcile winding and inspection status by order | kg | Every batch, order, or package | Same period as inputs | Every included production and inspection line | Sum status-specific net mass; normalize inventory only to accepted net output | Scale calibration; tare checks; inspection record; dispatch reconciliation; yield mass balance |
-| `cp_waste_records` | `specialty_yarn_formation` | Textile yarn offcuts | Container weighing, waste transfer and treatment records | composition; source order; gross/tare/net mass; internal reuse; destination; treatment | Weigh each composition-specific container and reconcile transfer documents | kg | Each container or shift; reconcile monthly | Same period as represented production | Every included machine and waste storage area | Sum net exported waste by composition and destination after documented internal reuse | Scale calibration; labels; transfer note; treatment receipt; mass-balance reconciliation |
-| `cp_packaging_records` | `winding_inspection_packaging` | Tube, carton and film inputs | Purchase, issue, package specification and inventory records | package material; supplier; unit mass; count; issued/returned count; recycled content; product order | Weigh representative package units and reconcile issue counts and inventory | kg and count | Each lot or specification change; reconcile monthly | Same period as dispatched output | Every included packing line | Unit mass times net issued count, checked against purchased and inventory mass | Scale calibration; package specification; issue/return logs; invoice and inventory reconciliation |
+| `cp_component_material_records` | `component_preparation` | Core/lock, effect, pile yarn and textile strip inputs | Receiving, issue, BOM, lot and inventory records | component role; fibre composition; supplier; lot; received/issued mass; opening/closing inventory; colour/finish; recycled content; order | Reconcile purchase and store records to production-order issues and physical inventory. Sum issued mass plus inventory adjustment by row_id, material identity, lot, route and product order | kg | Each receipt and issue; reconcile monthly or per campaign | Same period as represented production | Every included site and store | per 1 kg reference flow | Calibrated scales; signed receiving/issue records; BOM revision; lot traceability; inventory reconciliation |
+| `cp_energy_records` | `specialty_yarn_formation` | Electricity input | Submeter, main meter, machine-hour and operating-state records | meter id; opening/closing reading; timestamp; machine; order; run/idle time; shared load | Prefer dedicated submetering; reconcile shared meters to documented causal drivers. Sum measured consumption; subtract separately metered excluded loads; allocate residual shared load under Section 7 | kWh | Continuous or each shift/order; reconcile monthly | Representative continuous period including normal losses | Every included production area | per 1 kg reference flow | Meter calibration; bills; reading logs; downtime and production logs; reconciliation |
+| `cp_production_output_records` | `specialty_yarn_formation`; `winding_inspection_packaging` | Formed, accepted, rejected, and reworked yarn | Batch/order, winding, scale, inspection and dispatch records | order; subtype; construction; gross/net mass; package/tare mass; accepted/rejected/reworked mass; date; machine; test result | Weigh output and tare; reconcile winding and inspection status by order. Sum status-specific net mass; normalize inventory only to accepted net output | kg | Every batch, order, or package | Same period as inputs | Every included production and inspection line | per 1 kg reference flow | Scale calibration; tare checks; inspection record; dispatch reconciliation; yield mass balance |
+| `cp_waste_records` | `specialty_yarn_formation` | Textile yarn offcuts | Container weighing, waste transfer and treatment records | composition; source order; gross/tare/net mass; internal reuse; destination; treatment | Weigh each composition-specific container and reconcile transfer documents. Sum net exported waste by composition and destination after documented internal reuse | kg | Each container or shift; reconcile monthly | Same period as represented production | Every included machine and waste storage area | per 1 kg reference flow | Scale calibration; labels; transfer note; treatment receipt; mass-balance reconciliation |
+| `cp_packaging_records` | `winding_inspection_packaging` | Tube, carton and film inputs | Purchase, issue, package specification and inventory records | package material; supplier; unit mass; count; issued/returned count; recycled content; product order | Weigh representative package units and reconcile issue counts and inventory. Unit mass times net issued count, checked against purchased and inventory mass | kg and count | Each lot or specification change; reconcile monthly | Same period as dispatched output | Every included packing line | per 1 kg reference flow | Scale calibration; package specification; issue/return logs; invoice and inventory reconciliation |
 
 ### Calculation Rules
 
@@ -351,6 +357,7 @@ Accepted net yarn mass is the public reference product output after winding and 
 | `calc_component_mass_balance` | Component preparation and specialty-yarn formation | Reconcile component inputs = accepted product + exported waste + documented inventory change + other separately identified outputs; investigate unexplained difference rather than forcing balance. | Component issues; formed/accepted/rejected/reworked mass; waste; inventory changes | Mass-balance residual and completeness finding | `eu-textiles-bat-2022` |
 | `calc_linear_density` | Yarn linear-density reporting | Apply the declared test procedure to conditioned specimen mass and length and report the result in tex; retain original observations and conversion. | Conditioned specimen mass; specimen length; conditioning and test method | Finished and component yarn linear density | `iso-2060-1994` |
 | `calc_shared_energy` | Shared electricity | Allocate only residual shared metered consumption using a disclosed causal driver after subtracting directly metered excluded loads. | Shared meter total; direct meters; machine-hours/processed mass and operating state | Allocated kWh by represented order | `ec-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

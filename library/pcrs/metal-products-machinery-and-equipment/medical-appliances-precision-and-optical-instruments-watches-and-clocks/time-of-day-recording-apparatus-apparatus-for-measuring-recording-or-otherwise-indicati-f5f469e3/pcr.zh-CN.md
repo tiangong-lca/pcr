@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 日历记录器，装有钟表机心或同步马达用以测量、记录或以其他方式指示时间间隔的仪器 `0b4b9302-c3cd-4165-aca2-febe111a9207` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -97,7 +97,7 @@ sync_with: pcr.en-US.md
 - 数量规则：完整机芯领用质量减去未使用退料质量，再按合格输出质量归一化；仅对已声明的纯同步电动机路线使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clock_movement_input`
@@ -112,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：同步电动机领用质量减去未使用退料质量，再按合格输出质量归一化；仅对已声明的纯钟表机芯路线使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_synchronous_motor_input`
@@ -127,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入产品的已装配控制板组件质量按合格输出质量归一化；经核验无此组件的路线使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_populated_control_board_input`
@@ -142,7 +142,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入产品的预制钢制外壳质量按合格输出质量归一化；已声明型号不使用钢制外壳时使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabricated_steel_enclosure_input`
@@ -157,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入产品的模制 ABS 外壳质量按合格输出质量归一化；已声明型号不使用 ABS 外壳时使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_moulded_abs_enclosure_input`
@@ -172,7 +172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内可归属于本过程的计量或计算外购电力，换算为 MJ 后按合格输出质量归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_input`
@@ -187,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品发运消耗的纸箱质量，扣除未使用退料和单独记录的包装废品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_corrugated_box_input`
@@ -205,12 +205,14 @@ sync_with: pcr.en-US.md
 
 记录经放行的合格装置净质量。销售包装不计入产品质量；若其随产品跨越工厂门，则作为单独输入记录。
 
+产出计量　1 kg 参考产品，根据报告期内经核验的合格输出质量确定。
+
 - 选定流：日历记录器，装有钟表机心或同步马达用以测量、记录或以其他方式指示时间间隔的仪器 `0b4b9302-c3cd-4165-aca2-febe111a9207`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 参考产品，根据报告期内经核验的合格输出质量确定
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-structure-2025`
@@ -226,7 +228,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已声明处理路线的不合格已装配装置核验质量，按合格输出质量归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rejected_finished_apparatus_output`
@@ -245,19 +247,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_clock_movement_input` | `final_assembly_test_packaging` | `clock_movement_input` | 收货、领料、退料及供应商记录 | 型号；供应商；机芯技术；领用数量；未使用退料数量；核验单件质量 | 核对领料与未使用退料；仅有件数时核验代表性单件质量 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及已声明产品线 | 按型号汇总净领用质量并除以合格输出质量 | 采购凭证；批次可追溯记录；秤校准；单件质量抽样记录 |
-| `cp_synchronous_motor_input` | `final_assembly_test_packaging` | `synchronous_motor_input` | 收货、领料、退料及供应商记录 | 电动机型号；额定电压；频率；转速；供应商；领用数量；退料数量；核验单件质量 | 核对电动机净领用量并核验型号特定单件质量 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及同步电动机路线 | 汇总净领用质量并除以合格输出质量 | 采购凭证；批次可追溯记录；秤校准 |
-| `cp_populated_control_board_input` | `final_assembly_test_packaging` | `populated_control_board_input` | 物料清单、收货和领料记录 | 组件零件号；版本；供应商；装入数量；核验单件质量 | 将已装组件与放行型号核对；需要时称量代表性样品 | kg 和件 | 每批次或版本 | 与输出相同报告期 | 报告设施及电子控制路线 | 汇总装入组件质量并除以合格输出质量 | 批准的物料清单；供应商声明；秤校准；版本历史 |
-| `cp_fabricated_steel_enclosure_input` | `final_assembly_test_packaging` | `fabricated_steel_enclosure_input` | 物料清单、收货和领料记录 | 外壳零件号；已声明时的钢牌号；涂层；供应商；装入数量；核验单件质量 | 核对装入的预制外壳并核验单件质量 | kg 和件 | 每批次或型号 | 与输出相同报告期 | 报告设施及钢制外壳路线 | 汇总装入外壳质量并除以合格输出质量 | 批准的物料清单；供应商声明；秤校准 |
-| `cp_moulded_abs_enclosure_input` | `final_assembly_test_packaging` | `moulded_abs_enclosure_input` | 物料清单、收货和领料记录 | 外壳零件号；聚合物声明；供应商；装入数量；核验单件质量 | 核对装入的模制外壳并核验单件质量；保留供应商成分声明 | kg 和件 | 每批次或型号 | 与输出相同报告期 | 报告设施及 ABS 外壳路线 | 汇总装入外壳质量并除以合格输出质量 | 批准的物料清单；供应商声明；秤校准；`iec-62474-2018` |
-| `cp_electricity_input` | `final_assembly_test_packaging` | `electricity_input` | 电表、分表或设备运行时间记录 | 表底；表止；倍率；额定功率；运行时间；型号/批次归属；现场发电输入/输出 | 优先使用经校准分表；否则用经验证功率和运行时间计算，并与设施总表核对 | kWh 和 MJ | 每班次或批次，按月汇总 | 与年度总量核对的代表性生产期 | 报告设施及纳入生产线 | 按第 7 节分配共享用电，换算为 MJ 后除以合格输出质量 | 电表标识和校准；账单；运行日志；核对记录 |
-| `cp_corrugated_box_input` | `final_assembly_test_packaging` | `corrugated_box_input` | 包装物料清单和领料记录 | 纸箱规格；供应商；已知时的再生含量；消耗数；废品数；核验单件质量 | 核对纸箱领用量与发运合格输出并核验单件质量 | kg 和件 | 每批次或发运 | 与输出相同报告期 | 报告设施及包装产品路线 | 汇总纸箱消耗量，扣除未使用退料后除以合格产品质量 | 包装规格；采购凭证；秤校准 |
+| `cp_clock_movement_input` | `final_assembly_test_packaging` | `clock_movement_input` | 收货、领料、退料及供应商记录 | 型号；供应商；机芯技术；领用数量；未使用退料数量；核验单件质量 | 核对领料与未使用退料；仅有件数时核验代表性单件质量。按型号汇总净领用质量并除以合格输出质量 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及已声明产品线 | 每 1 kg 参考流 | 采购凭证；批次可追溯记录；秤校准；单件质量抽样记录 |
+| `cp_synchronous_motor_input` | `final_assembly_test_packaging` | `synchronous_motor_input` | 收货、领料、退料及供应商记录 | 电动机型号；额定电压；频率；转速；供应商；领用数量；退料数量；核验单件质量 | 核对电动机净领用量并核验型号特定单件质量。汇总净领用质量并除以合格输出质量 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及同步电动机路线 | 每 1 kg 参考流 | 采购凭证；批次可追溯记录；秤校准 |
+| `cp_populated_control_board_input` | `final_assembly_test_packaging` | `populated_control_board_input` | 物料清单、收货和领料记录 | 组件零件号；版本；供应商；装入数量；核验单件质量 | 将已装组件与放行型号核对；需要时称量代表性样品。汇总装入组件质量并除以合格输出质量 | kg 和件 | 每批次或版本 | 与输出相同报告期 | 报告设施及电子控制路线 | 每 1 kg 参考流 | 批准的物料清单；供应商声明；秤校准；版本历史 |
+| `cp_fabricated_steel_enclosure_input` | `final_assembly_test_packaging` | `fabricated_steel_enclosure_input` | 物料清单、收货和领料记录 | 外壳零件号；已声明时的钢牌号；涂层；供应商；装入数量；核验单件质量 | 核对装入的预制外壳并核验单件质量。汇总装入外壳质量并除以合格输出质量 | kg 和件 | 每批次或型号 | 与输出相同报告期 | 报告设施及钢制外壳路线 | 每 1 kg 参考流 | 批准的物料清单；供应商声明；秤校准 |
+| `cp_moulded_abs_enclosure_input` | `final_assembly_test_packaging` | `moulded_abs_enclosure_input` | 物料清单、收货和领料记录 | 外壳零件号；聚合物声明；供应商；装入数量；核验单件质量 | 核对装入的模制外壳并核验单件质量；保留供应商成分声明。汇总装入外壳质量并除以合格输出质量 | kg 和件 | 每批次或型号 | 与输出相同报告期 | 报告设施及 ABS 外壳路线 | 每 1 kg 参考流 | 批准的物料清单；供应商声明；秤校准；`iec-62474-2018` |
+| `cp_electricity_input` | `final_assembly_test_packaging` | `electricity_input` | 电表、分表或设备运行时间记录 | 表底；表止；倍率；额定功率；运行时间；型号/批次归属；现场发电输入/输出 | 优先使用经校准分表；否则用经验证功率和运行时间计算，并与设施总表核对。按第 7 节分配共享用电，换算为 MJ 后除以合格输出质量 | kWh 和 MJ | 每班次或批次，按月汇总 | 与年度总量核对的代表性生产期 | 报告设施及纳入生产线 | 每 1 kg 参考流 | 电表标识和校准；账单；运行日志；核对记录 |
+| `cp_corrugated_box_input` | `final_assembly_test_packaging` | `corrugated_box_input` | 包装物料清单和领料记录 | 纸箱规格；供应商；已知时的再生含量；消耗数；废品数；核验单件质量 | 核对纸箱领用量与发运合格输出并核验单件质量。汇总纸箱消耗量，扣除未使用退料后除以合格产品质量 | kg 和件 | 每批次或发运 | 与输出相同报告期 | 报告设施及包装产品路线 | 每 1 kg 参考流 | 包装规格；采购凭证；秤校准 |
 | `cp_finished_apparatus_output` | `final_assembly_test_packaging` | `finished_apparatus_output` | 放行、生产及质量记录 | 产品型号；放行件数；抽样或实测单件质量；所含附件；包装排除；放行测试状态 | 将放行件数与经测试合格件核对，并用经校准测量确定产品净质量 | kg 和件 | 每批次，按月汇总 | 完整报告期 | 报告设施及全部涵盖生产线 | 按型号汇总合格装置净质量，作为归一化分母 | 放行记录；测试状态；秤校准；质量抽样计划 |
-| `cp_rejected_finished_apparatus_output` | `final_assembly_test_packaging` | `rejected_finished_apparatus_output` | 质量处置、质量及处理记录 | 型号；不合格件数；单件质量；故障处置；回收/返工状态；处理路线 | 将返工后的最终废品与废物转移或处理记录核对 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及全部涵盖生产线 | 汇总作为不合格装置离开系统的质量，并除以合格输出质量 | 不合格报告；秤校准；废物转移或处理记录 |
+| `cp_rejected_finished_apparatus_output` | `final_assembly_test_packaging` | `rejected_finished_apparatus_output` | 质量处置、质量及处理记录 | 型号；不合格件数；单件质量；故障处置；回收/返工状态；处理路线 | 将返工后的最终废品与废物转移或处理记录核对。汇总作为不合格装置离开系统的质量，并除以合格输出质量 | kg 和件 | 每批次，按月汇总 | 与输出相同报告期 | 报告设施及全部涵盖生产线 | 每 1 kg 参考流 | 不合格报告；秤校准；废物转移或处理记录 |
 
 ### 计算规则
 

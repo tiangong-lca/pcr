@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geography-, technology-, format-, and delivery-compatible datasets for unrecorded media and delivered electricity; disclose any proxy and its materiality"
   disclosure: "Declare format, route, master hand-off point, recording or replication technology, included finishing steps, reject treatment hand-off, packaging treatment, geography, site, and production period"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Other non-musical audio discs and tapes"
     uuid: "c034b78e-2758-4e41-a0dd-6932715d2beb"
@@ -119,7 +119,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished recorded media for the optical-disc route"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -139,7 +139,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished recorded media for the magnetic-tape route"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -159,7 +159,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished recorded media"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -179,13 +179,13 @@ process_inventory:
           flow_ref:
             uuid: "c034b78e-2758-4e41-a0dd-6932715d2beb"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only media that pass the declared content-integrity and playback acceptance checks and meet the product boundary in section 1."
+          description: "Record only media that pass the declared content-integrity and playback acceptance checks and meet the product boundary in section 1. Output measurement — exactly 1 kg after campaign normalization."
           amount:
-            expression: "exactly 1 kg after campaign normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished recorded media for the optical-disc route"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -222,7 +222,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished recorded media for the magnetic-tape route"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -251,24 +251,24 @@ dataset_production:
       flow_role: "unrecorded medium input, accepted finished product, and route-specific rejects"
       record_type: "weighbridge, calibrated scale, production count, and reject log"
       raw_fields: "campaign_id; format; route; input_mass_kg; accepted_count; accepted_sample_mass_kg; accepted_output_mass_kg; optical_reject_mass_kg; magnetic_reject_mass_kg; waste_destination"
-      collection_method: "Weigh batch inputs and rejects; weigh accepted output directly or convert counts using a campaign-specific measured mean mass"
+      collection_method: "Weigh batch inputs and rejects; weigh accepted output directly or convert counts using a campaign-specific measured mean mass. Sum route-specific masses by campaign; reconcile input, accepted output, retained work in progress, and rejects; normalize to 1 kg accepted output"
       unit: "kg"
       frequency: "each campaign, with every reject batch logged"
       temporal_coverage: "representative production period covering normal formats and operating conditions"
       site_scope: "each recording or replication site and line"
-      aggregation_rule: "Sum route-specific masses by campaign; reconcile input, accepted output, retained work in progress, and rejects; normalize to 1 kg accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "current calibration record; signed production and reject logs; count-to-mass sample record; documented reconciliation"
     - protocol_id: cp_campaign_electricity
       process_id: "recording_finishing"
       flow_role: "delivered electricity"
       record_type: "revenue meter, submeter, equipment logger, and production schedule"
       raw_fields: "meter_id; reading_start_kWh; reading_end_kWh; logger_kWh; campaign_start; campaign_end; downtime_kWh; non_production_kWh; accepted_output_mass_kg"
-      collection_method: "Prefer campaign submetering; otherwise reconcile meter readings to operating logs and apply the allocation rules"
+      collection_method: "Prefer campaign submetering; otherwise reconcile meter readings to operating logs and apply the allocation rules. Net campaign kWh = end minus start minus documented downtime and non-production use; divide by accepted output kg; multiply by 3.6 for MJ/kg"
       unit: "kWh retained and MJ projected"
       frequency: "each campaign or continuous logging aggregated by campaign"
       temporal_coverage: "same production period as the mass balance"
       site_scope: "each site and included line"
-      aggregation_rule: "Net campaign kWh = end minus start minus documented downtime and non-production use; divide by accepted output kg; multiply by 3.6 for MJ/kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter specification or calibration evidence; timestamped readings; production schedule; allocation record"
   calculation_rules:
     - id: calc_normalize_mass
@@ -374,18 +374,18 @@ data_sources:
     used_for: "Official CPC 47699 product-classification identity and separation from CPC 47691 and 47692 sibling categories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e6563672df3a192054f0b011d255d81e09b9bc19fe99f0b37c56b738ed49813d"
+  source_sha256: "sha256:3c7533e4eb25a67336d8ed6fa7d2b2bfc312048584e96d76900c6eec116a79f7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5177"
+    - unit_id: "normative_5174"
       family: "system_boundary"
       span:
         start:
-          offset: 5177
+          offset: 5174
           line: 59
           column: 1
         end:
-          offset: 8184
+          offset: 8181
           line: 83
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground gate begins with receipt of a verified audio master and compatible unrecorded optical or magnetic medium. It includes recording or replication, content and playback verification, route-specific finishing performed at the facility, and handling of off-spec recorded media up to the point where waste crosses the foreground boundary. Upstream production and delivery of unrecorded media and electricity are represented by linked background datasets.\n\nContent creation and original-master production, capital equipment, employee travel, retail or distribution packaging, outbound distribution, playback, storage during use, and end-of-life after sale are outside this gate unless a study explicitly expands its scope and reports them separately.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | A verified audio master and format-compatible unrecorded optical medium or unrecorded magnetic medium are available at the recording or replication facility |\n| starting_condition_role | Foreground production starts at recording or replication; creation of the recorded programme and production of blank media are upstream conditions |\n| product_classification_scope | Finished physical media in the semantic boundary aligned to CPC 3.0 code 47699; sibling audiobook, text, music, video, software, and unrecorded-media categories are excluded |\n| recursive_input_rule | A previously recorded CPC 47699 medium reused as a production input shall be recorded as that concrete input with supplier dataset and purpose; it shall not be relabelled as blank media or silently recursed into the reference output |\n| upstream_dataset_requirement | Use geography-, technology-, format-, and delivery-compatible datasets for unrecorded media and delivered electricity; disclose any proxy and its materiality |\n| disclosure | Declare format, route, master hand-off point, recording or replication technology, included finishing steps, reject treatment hand-off, packaging treatment, geography, site, and production period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_rule_1` | foreground gate | Include all recording or replication, verification, and on-site finishing operations required to turn the declared unrecorded medium into accepted finished media. |  |\n| `boundary_rule_2` | upstream supplies | Link each unrecorded-medium and electricity input to a compatible upstream dataset and do not import upstream emissions again as direct foreground exchanges. |  |\n| `boundary_rule_3` | alternative formats | Model optical and magnetic routes as alternatives. Include only the blank-medium and reject rows applicable to the declared physical format. |  |\n| `boundary_rule_4` | packaging | Exclude retail and distribution packaging from the reference product mass; where the study includes packaging, add each actual packaging component as an atomic foreground flow and state the expanded boundary. |  |\n\n"
@@ -405,11 +405,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5177
+              offset: 5174
               line: 59
               column: 1
             end:
-              offset: 5198
+              offset: 5195
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -425,16 +425,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14033"
+    - unit_id: "normative_13863"
       family: "allocation"
       span:
         start:
-          offset: 14033
-          line: 193
+          offset: 13863
+          line: 195
           column: 1
         end:
-          offset: 14907
-          line: 201
+          offset: 14737
+          line: 203
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | shared equipment and meters | Avoid allocation by recording route-, line-, campaign-, or time-resolved activity. Subtract documented idle and non-production loads before normalization. |  |\n| `allocation_rule_2` | multiple recorded-media products in one campaign | When subdivision is not practicable and products use the same operations, allocate shared burdens by accepted finished-product mass; separately measured route-specific inputs and rejects remain directly assigned. |  |\n| `allocation_rule_3` | recovered rejects or saleable secondary outputs | Apply no avoided-burden credit inside the foreground inventory. Report the measured output mass, destination, and any external recycling or substitution scenario separately. |  |\n\n"
       headings:
@@ -453,12 +453,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14033
-              line: 193
+              offset: 13863
+              line: 195
               column: 1
             end:
-              offset: 14073
-              line: 193
+              offset: 13903
+              line: 195
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -473,16 +473,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19840"
+    - unit_id: "normative_19862"
       family: "validation"
       span:
         start:
-          offset: 19840
-          line: 230
+          offset: 19862
+          line: 234
           column: 1
         end:
-          offset: 21189
-          line: 241
+          offset: 21211
+          line: 245
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | product identity | Reject a data package whose output is music, an audiobook, text-based media, video, software, unrecorded media, or digital-only audio. | `un-cpc-3-0-structure-2025` |\n| `validation_rule_2` | reference flow | Require exactly 1 kg net accepted finished-media output after normalization and require all reference-flow qualifiers. |  |\n| `validation_rule_3` | route consistency | Require either the optical input and optical reject rows or the magnetic input and magnetic reject rows; reject a mixed route unless the dataset reports separately normalized route shares and inventories. |  |\n| `validation_rule_4` | UUID and units | Require state-100 UUID identity for each UUID-bearing row, Mass in kg for mass rows, and delivered electricity in MJ after documented kWh conversion. |  |\n| `validation_rule_5` | inventory completeness | Require campaign-aligned accepted output, applicable blank-medium input, electricity, reject accounting, calculation records, and treatment destination disclosure. |  |\n| `validation_rule_6` | packaging | Confirm that retail and distribution packaging is excluded from reference product mass or is represented by separate atomic flows under an explicitly expanded boundary. |  |\n\n"
       headings:
@@ -501,12 +501,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19840
-              line: 230
+              offset: 19862
+              line: 234
               column: 1
             end:
-              offset: 19862
-              line: 230
+              offset: 19884
+              line: 234
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -525,246 +525,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5200
+          offset: 5197
           line: 61
           column: 1
         end:
-          offset: 5662
+          offset: 5659
           line: 61
           column: 463
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5664
+          offset: 5661
           line: 63
           column: 1
         end:
-          offset: 5957
+          offset: 5954
           line: 63
           column: 294
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 7332
+          offset: 7329
           line: 78
           column: 1
         end:
-          offset: 7539
+          offset: 7536
           line: 78
           column: 208
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 7540
+          offset: 7537
           line: 79
           column: 1
         end:
-          offset: 7744
+          offset: 7741
           line: 79
           column: 205
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 7745
+          offset: 7742
           line: 80
           column: 1
         end:
-          offset: 7934
+          offset: 7931
           line: 80
           column: 190
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 7935
+          offset: 7932
           line: 81
           column: 1
         end:
-          offset: 8182
+          offset: 8179
           line: 81
           column: 248
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_14033"
+      unit_id: "normative_13863"
       source_span:
         start:
-          offset: 14146
-          line: 197
+          offset: 13976
+          line: 199
           column: 1
         end:
-          offset: 14359
-          line: 197
+          offset: 14189
+          line: 199
           column: 214
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_14033"
+      unit_id: "normative_13863"
       source_span:
         start:
-          offset: 14360
-          line: 198
+          offset: 14190
+          line: 200
           column: 1
         end:
-          offset: 14652
-          line: 198
+          offset: 14482
+          line: 200
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_14033"
+      unit_id: "normative_13863"
       source_span:
         start:
-          offset: 14653
-          line: 199
+          offset: 14483
+          line: 201
           column: 1
         end:
-          offset: 14905
-          line: 199
+          offset: 14735
+          line: 201
           column: 253
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 19935
-          line: 234
+          offset: 19957
+          line: 238
           column: 1
         end:
-          offset: 20144
-          line: 234
+          offset: 20166
+          line: 238
           column: 210
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 20145
-          line: 235
+          offset: 20167
+          line: 239
           column: 1
         end:
-          offset: 20309
-          line: 235
+          offset: 20331
+          line: 239
           column: 165
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 20310
-          line: 236
+          offset: 20332
+          line: 240
           column: 1
         end:
-          offset: 20563
-          line: 236
+          offset: 20585
+          line: 240
           column: 254
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 20564
-          line: 237
+          offset: 20586
+          line: 241
           column: 1
         end:
-          offset: 20759
-          line: 237
+          offset: 20781
+          line: 241
           column: 196
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 20760
-          line: 238
+          offset: 20782
+          line: 242
           column: 1
         end:
-          offset: 20977
-          line: 238
+          offset: 20999
+          line: 242
           column: 218
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 20978
-          line: 239
+          offset: 21000
+          line: 243
           column: 1
         end:
-          offset: 21187
-          line: 239
+          offset: 21209
+          line: 243
           column: 210
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5177
+          offset: 5174
           line: 59
           column: 1
         end:
-          offset: 5198
+          offset: 5195
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5177"
+      unit_id: "normative_5174"
       source_span:
         start:
-          offset: 5985
+          offset: 5982
           line: 67
           column: 1
         end:
-          offset: 7259
+          offset: 7256
           line: 74
           column: 213
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14033"
+      unit_id: "normative_13863"
       source_span:
         start:
-          offset: 14033
-          line: 193
+          offset: 13863
+          line: 195
           column: 1
         end:
-          offset: 14073
-          line: 193
+          offset: 13903
+          line: 195
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19840"
+      unit_id: "normative_19862"
       source_span:
         start:
-          offset: 19840
-          line: 230
+          offset: 19862
+          line: 234
           column: 1
         end:
-          offset: 19862
-          line: 230
+          offset: 19884
+          line: 234
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -773,5 +773,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e6563672df3a192054f0b011d255d81e09b9bc19fe99f0b37c56b738ed49813d"
-  generated_content_sha256: "sha256:6ee909cfad43308d2b44e780233999d055bba33d7db5a52885093c13136659fb"
+    sha256: "sha256:3c7533e4eb25a67336d8ed6fa7d2b2bfc312048584e96d76900c6eec116a79f7"
+  generated_content_sha256: "sha256:741690a606b768a64f0b5215b0d309d894032d38b21fdfcb4d323cb5054efa93"

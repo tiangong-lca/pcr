@@ -37,7 +37,7 @@ The PCR covers receipt of purchased timing, control, enclosure, and packaging co
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Time of day recording apparatus, apparatus for measuring, recording or otherwise indicating intervals of time, and time switches, with clock or watch movement or with synchronous motor `0b4b9302-c3cd-4165-aca2-febe111a9207` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -97,7 +97,7 @@ Record complete purchased movements incorporated in conforming products when the
 - Amount rule: Mass of complete movements issued less unused returns, normalized to conforming output mass; use `not_applicable` only for a declared synchronous-motor-only route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clock_movement_input`
@@ -112,7 +112,7 @@ Record one synchronous-motor product input when it provides the declared timing 
 - Amount rule: Mass of synchronous motors issued less unused returns, normalized to conforming output mass; use `not_applicable` only for a declared clock/watch-movement-only route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_synchronous_motor_input`
@@ -127,7 +127,7 @@ Record one populated control-board assembly when installed. Do not substitute a 
 - Amount rule: Mass of populated control-board assemblies incorporated, normalized to conforming output mass; use `not_applicable` for a verified route without such an assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_populated_control_board_input`
@@ -142,7 +142,7 @@ Record the received fabricated steel enclosure incorporated in the apparatus whe
 - Amount rule: Mass of fabricated steel enclosures incorporated, normalized to conforming output mass; use `not_applicable` when the declared model uses no steel enclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabricated_steel_enclosure_input`
@@ -157,7 +157,7 @@ Record the received moulded ABS enclosure incorporated in the apparatus when the
 - Amount rule: Mass of moulded ABS enclosures incorporated, normalized to conforming output mass; use `not_applicable` when the declared model uses no ABS enclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_moulded_abs_enclosure_input`
@@ -172,7 +172,7 @@ Record purchased electricity used by assembly tools, joining equipment, function
 - Amount rule: Metered or calculated purchased electricity attributable to the reporting period, converted to MJ and normalized to conforming output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_input`
@@ -187,7 +187,7 @@ Record corrugated-board boxes that leave the factory with the reference product.
 - Amount rule: Mass of boxes consumed for shipped conforming output, net of unused returns and separately recorded packaging rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_corrugated_box_input`
@@ -205,12 +205,14 @@ Record corrugated-board boxes that leave the factory with the reference product.
 
 Record net mass of conforming released apparatus. Sales packaging is excluded from product mass and recorded separately when it crosses the factory gate with the product.
 
+Output measurement — 1 kg reference product, derived from verified conforming output mass for the reporting period.
+
 - Selected flow: Time of day recording apparatus, apparatus for measuring, recording or otherwise indicating intervals of time, and time switches, with clock or watch movement or with synchronous motor `0b4b9302-c3cd-4165-aca2-febe111a9207`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg reference product, derived from verified conforming output mass for the reporting period
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -226,7 +228,7 @@ Record assembled units that fail release and leave the foreground system for tre
 - Amount rule: Verified mass of rejected assembled apparatus sent to a declared treatment route, normalized to conforming output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rejected_finished_apparatus_output`
@@ -245,19 +247,21 @@ Record assembled units that fail release and leave the foreground system for tre
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_clock_movement_input` | `final_assembly_test_packaging` | `clock_movement_input` | Receiving, issue, return, and supplier records | model; supplier; movement technology; quantity issued; quantity returned unused; verified unit mass | Reconcile issues and unused returns; verify representative unit masses when only counts exist | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and declared product lines | Sum net issued mass by model and divide by conforming output mass | Purchase documents; lot traceability; scale calibration; unit-mass sample record |
-| `cp_synchronous_motor_input` | `final_assembly_test_packaging` | `synchronous_motor_input` | Receiving, issue, return, and supplier records | motor model; rated voltage; frequency; speed; supplier; quantity issued; quantity returned; verified unit mass | Reconcile net motor issues and verify model-specific unit mass | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and synchronous-motor routes | Sum net issued mass and divide by conforming output mass | Purchase documents; lot traceability; scale calibration |
-| `cp_populated_control_board_input` | `final_assembly_test_packaging` | `populated_control_board_input` | Bill of materials, receiving, and issue records | assembly part number; revision; supplier; quantity installed; verified unit mass | Reconcile installed assemblies to released models; weigh a representative sample if needed | kg and item | Per batch or revision | Same reporting period as output | Reporting facility and electronic-control routes | Sum installed assembly mass and divide by conforming output mass | Approved bill of materials; supplier declaration; scale calibration; revision history |
-| `cp_fabricated_steel_enclosure_input` | `final_assembly_test_packaging` | `fabricated_steel_enclosure_input` | Bill of materials, receiving, and issue records | enclosure part number; steel grade if declared; coating; supplier; quantity installed; verified unit mass | Reconcile installed fabricated enclosures and verify unit mass | kg and item | Per batch or model | Same reporting period as output | Reporting facility and steel-enclosure routes | Sum installed enclosure mass and divide by conforming output mass | Approved bill of materials; supplier declaration; scale calibration |
-| `cp_moulded_abs_enclosure_input` | `final_assembly_test_packaging` | `moulded_abs_enclosure_input` | Bill of materials, receiving, and issue records | enclosure part number; polymer declaration; supplier; quantity installed; verified unit mass | Reconcile installed moulded enclosures and verify unit mass; retain supplier composition declaration | kg and item | Per batch or model | Same reporting period as output | Reporting facility and ABS-enclosure routes | Sum installed enclosure mass and divide by conforming output mass | Approved bill of materials; supplier declaration; scale calibration; `iec-62474-2018` |
-| `cp_electricity_input` | `final_assembly_test_packaging` | `electricity_input` | Electricity meter, submeter, or equipment-runtime record | meter start; meter end; multiplier; rated power; runtime; model/batch assignment; on-site generation import/export | Prefer calibrated submeter readings; otherwise calculate from validated power and runtime and reconcile with facility meter | kWh and MJ | Per shift or batch, aggregated monthly | Representative production period reconciled to annual totals | Reporting facility and included lines | Allocate shared use under section 7, convert kWh to MJ, divide by conforming output mass | Meter identifier and calibration; invoices; runtime logs; reconciliation record |
-| `cp_corrugated_box_input` | `final_assembly_test_packaging` | `corrugated_box_input` | Packaging bill of materials and issue records | box specification; supplier; recycled content if known; boxes consumed; boxes rejected; verified unit mass | Reconcile boxes issued to shipped output and verify unit mass | kg and item | Per batch or shipment | Same reporting period as output | Reporting facility and packaged routes | Sum boxes consumed net of unused returns and divide by conforming product mass | Packaging specification; purchase documents; scale calibration |
+| `cp_clock_movement_input` | `final_assembly_test_packaging` | `clock_movement_input` | Receiving, issue, return, and supplier records | model; supplier; movement technology; quantity issued; quantity returned unused; verified unit mass | Reconcile issues and unused returns; verify representative unit masses when only counts exist. Sum net issued mass by model and divide by conforming output mass | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and declared product lines | per 1 kg reference flow | Purchase documents; lot traceability; scale calibration; unit-mass sample record |
+| `cp_synchronous_motor_input` | `final_assembly_test_packaging` | `synchronous_motor_input` | Receiving, issue, return, and supplier records | motor model; rated voltage; frequency; speed; supplier; quantity issued; quantity returned; verified unit mass | Reconcile net motor issues and verify model-specific unit mass. Sum net issued mass and divide by conforming output mass | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and synchronous-motor routes | per 1 kg reference flow | Purchase documents; lot traceability; scale calibration |
+| `cp_populated_control_board_input` | `final_assembly_test_packaging` | `populated_control_board_input` | Bill of materials, receiving, and issue records | assembly part number; revision; supplier; quantity installed; verified unit mass | Reconcile installed assemblies to released models; weigh a representative sample if needed. Sum installed assembly mass and divide by conforming output mass | kg and item | Per batch or revision | Same reporting period as output | Reporting facility and electronic-control routes | per 1 kg reference flow | Approved bill of materials; supplier declaration; scale calibration; revision history |
+| `cp_fabricated_steel_enclosure_input` | `final_assembly_test_packaging` | `fabricated_steel_enclosure_input` | Bill of materials, receiving, and issue records | enclosure part number; steel grade if declared; coating; supplier; quantity installed; verified unit mass | Reconcile installed fabricated enclosures and verify unit mass. Sum installed enclosure mass and divide by conforming output mass | kg and item | Per batch or model | Same reporting period as output | Reporting facility and steel-enclosure routes | per 1 kg reference flow | Approved bill of materials; supplier declaration; scale calibration |
+| `cp_moulded_abs_enclosure_input` | `final_assembly_test_packaging` | `moulded_abs_enclosure_input` | Bill of materials, receiving, and issue records | enclosure part number; polymer declaration; supplier; quantity installed; verified unit mass | Reconcile installed moulded enclosures and verify unit mass; retain supplier composition declaration. Sum installed enclosure mass and divide by conforming output mass | kg and item | Per batch or model | Same reporting period as output | Reporting facility and ABS-enclosure routes | per 1 kg reference flow | Approved bill of materials; supplier declaration; scale calibration; `iec-62474-2018` |
+| `cp_electricity_input` | `final_assembly_test_packaging` | `electricity_input` | Electricity meter, submeter, or equipment-runtime record | meter start; meter end; multiplier; rated power; runtime; model/batch assignment; on-site generation import/export | Prefer calibrated submeter readings; otherwise calculate from validated power and runtime and reconcile with facility meter. Allocate shared use under section 7, convert kWh to MJ, divide by conforming output mass | kWh and MJ | Per shift or batch, aggregated monthly | Representative production period reconciled to annual totals | Reporting facility and included lines | per 1 kg reference flow | Meter identifier and calibration; invoices; runtime logs; reconciliation record |
+| `cp_corrugated_box_input` | `final_assembly_test_packaging` | `corrugated_box_input` | Packaging bill of materials and issue records | box specification; supplier; recycled content if known; boxes consumed; boxes rejected; verified unit mass | Reconcile boxes issued to shipped output and verify unit mass. Sum boxes consumed net of unused returns and divide by conforming product mass | kg and item | Per batch or shipment | Same reporting period as output | Reporting facility and packaged routes | per 1 kg reference flow | Packaging specification; purchase documents; scale calibration |
 | `cp_finished_apparatus_output` | `final_assembly_test_packaging` | `finished_apparatus_output` | Release, production, and mass records | product model; released count; sampled or measured unit mass; included accessories; packaging exclusion; release-test status | Reconcile released counts to tested conforming units and determine net product mass by calibrated measurement | kg and item | Per batch, aggregated monthly | Full reporting period | Reporting facility and all covered lines | Sum conforming net apparatus mass by model; use as normalization denominator | Release records; test status; scale calibration; mass sample plan |
-| `cp_rejected_finished_apparatus_output` | `final_assembly_test_packaging` | `rejected_finished_apparatus_output` | Quality disposition, mass, and treatment records | model; rejected count; unit mass; failure disposition; recovery/rework status; treatment route | Reconcile final rejects after rework to waste shipment or treatment records | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and all covered lines | Sum mass leaving as rejected apparatus and divide by conforming output mass | Nonconformance report; scale calibration; waste transfer or treatment record |
+| `cp_rejected_finished_apparatus_output` | `final_assembly_test_packaging` | `rejected_finished_apparatus_output` | Quality disposition, mass, and treatment records | model; rejected count; unit mass; failure disposition; recovery/rework status; treatment route | Reconcile final rejects after rework to waste shipment or treatment records. Sum mass leaving as rejected apparatus and divide by conforming output mass | kg and item | Per batch, aggregated monthly | Same reporting period as output | Reporting facility and all covered lines | per 1 kg reference flow | Nonconformance report; scale calibration; waste transfer or treatment record |
 
 ### Calculation Rules
 

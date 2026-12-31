@@ -39,7 +39,7 @@ This PCR excludes general-purpose footwear outside CPC 29420, protective or safe
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tennis shoes, basketball shoes, gym shoes, training shoes and the like `3fb395b7-1901-4a81-8b89-b8300bd9134e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -102,13 +102,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 This product input records only Polyester knitted mesh fabric for sports shoe uppers at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyester knitted mesh fabric for sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -117,13 +119,15 @@ This product input records only Polyester knitted mesh fabric for sports shoe up
 
 This product input records only Finished cow leather for sports shoe uppers at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Finished cow leather for sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -132,13 +136,15 @@ This product input records only Finished cow leather for sports shoe uppers at t
 
 This product input records only Polyurethane-coated polyester textile for sports shoe uppers at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyurethane-coated polyester textile for sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -147,13 +153,15 @@ This product input records only Polyurethane-coated polyester textile for sports
 
 This product input records only Polyester knitted lining fabric for sports shoes at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyester knitted lining fabric for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -162,13 +170,15 @@ This product input records only Polyester knitted lining fabric for sports shoes
 
 This product input records only Thermoplastic polyurethane sheet for sports shoe supports at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Thermoplastic polyurethane sheet for sports shoe supports
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -177,13 +187,15 @@ This product input records only Thermoplastic polyurethane sheet for sports shoe
 
 This product input records only Flexible polyurethane foam sheet for sports shoe collars and tongues at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Flexible polyurethane foam sheet for sports shoe collars and tongues
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -192,13 +204,15 @@ This product input records only Flexible polyurethane foam sheet for sports shoe
 
 This product input records only Electricity supplied to sports shoe cutting equipment at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Electricity supplied to sports shoe cutting equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or equipment electricity allocated from operating hours and measured or rated demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -215,13 +229,15 @@ This product input records only Electricity supplied to sports shoe cutting equi
 
 This product output records only Cut upper components for sports shoes at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Cut sports shoe upper component set
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -232,13 +248,15 @@ This product output records only Cut upper components for sports shoes at the co
 
 This waste output records only Polyester textile cutting offcuts from sports shoe uppers at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyester textile cutting offcuts from sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -247,13 +265,15 @@ This waste output records only Polyester textile cutting offcuts from sports sho
 
 This waste output records only Cow leather cutting offcuts from sports shoe uppers at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Cow leather cutting offcuts from sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -262,13 +282,15 @@ This waste output records only Cow leather cutting offcuts from sports shoe uppe
 
 This waste output records only Polyurethane-coated polyester textile cutting offcuts at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Polyurethane-coated polyester textile cutting offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -277,13 +299,15 @@ This waste output records only Polyurethane-coated polyester textile cutting off
 
 This waste output records only Thermoplastic polyurethane sheet cutting offcuts at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Thermoplastic polyurethane sheet cutting offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -292,13 +316,15 @@ This waste output records only Thermoplastic polyurethane sheet cutting offcuts 
 
 This waste output records only Flexible polyurethane foam cutting offcuts at the component cutting and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg cut component output.
+
 - Selected flow: Flexible polyurethane foam cutting offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cut component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_cutting`
 - Sources: `af-pefcr-2025`
@@ -315,13 +341,15 @@ This waste output records only Flexible polyurethane foam cutting offcuts at the
 
 This product input records only Cut upper components for sports shoes at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Cut sports shoe upper component set
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass transferred from component cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_upper_stitching`
 
@@ -329,13 +357,15 @@ This product input records only Cut upper components for sports shoes at the upp
 
 This product input records only Polyester sewing thread for sports shoe uppers at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Polyester sewing thread for sports shoe uppers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -344,13 +374,15 @@ This product input records only Polyester sewing thread for sports shoe uppers a
 
 This product input records only Polyester shoelace for sports shoes at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Polyester shoelace for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -359,13 +391,15 @@ This product input records only Polyester shoelace for sports shoes at the upper
 
 This product input records only Steel eyelet for sports shoe lacing at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Steel eyelet for sports shoe lacing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -374,13 +408,15 @@ This product input records only Steel eyelet for sports shoe lacing at the upper
 
 This product input records only Electricity supplied to sports shoe upper stitching equipment at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Electricity supplied to sports shoe upper stitching equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or equipment electricity allocated from operating hours and measured or rated demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -397,13 +433,15 @@ This product input records only Electricity supplied to sports shoe upper stitch
 
 This product output records only Stitched upper for sports shoes at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Stitched upper for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -414,13 +452,15 @@ This product output records only Stitched upper for sports shoes at the upper st
 
 This waste output records only Polyester sewing thread offcuts from sports shoe upper stitching at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Polyester sewing thread offcuts from sports shoe upper stitching
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -429,13 +469,15 @@ This waste output records only Polyester sewing thread offcuts from sports shoe 
 
 This waste output records only Defective stitched upper for sports shoes at the upper stitching and subassembly boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg stitched upper output.
+
 - Selected flow: Defective stitched upper for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected upper mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg stitched upper output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_upper_stitching`
 - Sources: `af-pefcr-2025`
@@ -452,13 +494,15 @@ This waste output records only Defective stitched upper for sports shoes at the 
 
 This product input records only Ethylene-vinyl acetate compound for sports shoe midsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Ethylene-vinyl acetate compound for sports shoe midsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -467,13 +511,15 @@ This product input records only Ethylene-vinyl acetate compound for sports shoe 
 
 This product input records only Natural rubber compound for sports shoe outsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Natural rubber compound for sports shoe outsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -482,13 +528,15 @@ This product input records only Natural rubber compound for sports shoe outsoles
 
 This product input records only Styrene-butadiene rubber compound for sports shoe outsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Styrene-butadiene rubber compound for sports shoe outsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -497,13 +545,15 @@ This product input records only Styrene-butadiene rubber compound for sports sho
 
 This product input records only Thermoplastic polyurethane granules for sports shoe sole components at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Thermoplastic polyurethane granules for sports shoe sole components
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -512,13 +562,15 @@ This product input records only Thermoplastic polyurethane granules for sports s
 
 This product input records only Electricity supplied to sports shoe sole molding equipment at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Electricity supplied to sports shoe sole molding equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or equipment electricity allocated from operating hours and measured or rated demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -527,13 +579,15 @@ This product input records only Electricity supplied to sports shoe sole molding
 
 This product input records only Purchased steam supplied to sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Purchased steam supplied to sports shoe sole molding
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -542,13 +596,15 @@ This product input records only Purchased steam supplied to sports shoe sole mol
 
 This product input records only Hot water supplied as a heat carrier to sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Hot water supplied as a heat carrier to sports shoe sole molding
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -557,13 +613,15 @@ This product input records only Hot water supplied as a heat carrier to sports s
 
 This product input records only Natural gas combusted on site for sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Natural gas combusted on site for sports shoe sole molding
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -572,13 +630,15 @@ This product input records only Natural gas combusted on site for sports shoe so
 
 This product input records only Liquefied petroleum gas combusted on site for sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Liquefied petroleum gas combusted on site for sports shoe sole molding
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -587,13 +647,15 @@ This product input records only Liquefied petroleum gas combusted on site for sp
 
 This product input records only 1,1,1,2-Tetrafluoroethane refrigerant (R-134a) at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured R-134a make-up allocated to the sole-molding chiller; not applicable when no R-134a system is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 
@@ -609,13 +671,15 @@ This product input records only 1,1,1,2-Tetrafluoroethane refrigerant (R-134a) a
 
 This product output records only Molded ethylene-vinyl acetate midsole for sports shoes at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Molded ethylene-vinyl acetate midsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -624,13 +688,15 @@ This product output records only Molded ethylene-vinyl acetate midsole for sport
 
 This product output records only Molded natural rubber outsole for sports shoes at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Molded natural rubber outsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -639,13 +705,15 @@ This product output records only Molded natural rubber outsole for sports shoes 
 
 This product output records only Molded styrene-butadiene rubber outsole for sports shoes at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Molded styrene-butadiene rubber outsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -654,13 +722,15 @@ This product output records only Molded styrene-butadiene rubber outsole for spo
 
 This product output records only Molded thermoplastic polyurethane sole component for sports shoes at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Molded thermoplastic polyurethane sole component for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -671,13 +741,15 @@ This product output records only Molded thermoplastic polyurethane sole componen
 
 This waste output records only Ethylene-vinyl acetate molding scrap from sports shoe midsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Ethylene-vinyl acetate molding scrap from sports shoe midsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -686,13 +758,15 @@ This waste output records only Ethylene-vinyl acetate molding scrap from sports 
 
 This waste output records only Natural rubber molding scrap from sports shoe outsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Natural rubber molding scrap from sports shoe outsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -701,13 +775,15 @@ This waste output records only Natural rubber molding scrap from sports shoe out
 
 This waste output records only Styrene-butadiene rubber molding scrap from sports shoe outsoles at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Styrene-butadiene rubber molding scrap from sports shoe outsoles
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -716,13 +792,15 @@ This waste output records only Styrene-butadiene rubber molding scrap from sport
 
 This waste output records only Thermoplastic polyurethane molding scrap from sports shoe sole components at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Thermoplastic polyurethane molding scrap from sports shoe sole components
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sole_molding`
 - Sources: `af-pefcr-2025`
@@ -733,13 +811,15 @@ This waste output records only Thermoplastic polyurethane molding scrap from spo
 
 This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane (R-134a), to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Refrigerant charge balance using opening charge, make-up, closing charge, recovery, and documented transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 
@@ -747,13 +827,15 @@ This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air a
 
 This elementary output records only Carbon dioxide, fossil, to air from natural gas combustion for sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Carbon dioxide, fossil, to air from natural gas combustion for sports shoe sole molding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Natural-gas energy multiplied by a documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 
@@ -761,13 +843,15 @@ This elementary output records only Carbon dioxide, fossil, to air from natural 
 
 This elementary output records only Carbon dioxide, fossil, to air from LPG combustion for sports shoe sole molding at the sole molding and preparation boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg accepted sole component output.
+
 - Selected flow: Carbon dioxide, fossil, to air from LPG combustion for sports shoe sole molding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: LPG energy multiplied by a documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted sole component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sole_molding`
 
@@ -781,13 +865,15 @@ This elementary output records only Carbon dioxide, fossil, to air from LPG comb
 
 This product input records only Stitched upper for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Stitched upper for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass transferred from upper stitching
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -795,13 +881,15 @@ This product input records only Stitched upper for sports shoes at the lasting, 
 
 This product input records only Molded ethylene-vinyl acetate midsole for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Molded ethylene-vinyl acetate midsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -809,13 +897,15 @@ This product input records only Molded ethylene-vinyl acetate midsole for sports
 
 This product input records only Molded natural rubber outsole for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Molded natural rubber outsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -823,13 +913,15 @@ This product input records only Molded natural rubber outsole for sports shoes a
 
 This product input records only Molded styrene-butadiene rubber outsole for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Molded styrene-butadiene rubber outsole for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -837,13 +929,15 @@ This product input records only Molded styrene-butadiene rubber outsole for spor
 
 This product input records only Molded thermoplastic polyurethane sole component for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Molded thermoplastic polyurethane sole component for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -851,13 +945,15 @@ This product input records only Molded thermoplastic polyurethane sole component
 
 This product input records only Flexible polyurethane foam sockliner for sports shoes at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Flexible polyurethane foam sockliner for sports shoes
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -866,13 +962,15 @@ This product input records only Flexible polyurethane foam sockliner for sports 
 
 This product input records only Waterborne polyurethane dispersion adhesive for sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Waterborne polyurethane dispersion adhesive for sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -881,13 +979,15 @@ This product input records only Waterborne polyurethane dispersion adhesive for 
 
 This product input records only Polyurethane adhesive resin for sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Polyurethane adhesive resin for sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -896,13 +996,15 @@ This product input records only Polyurethane adhesive resin for sports shoe bond
 
 This product input records only Ethyl acetate for sports shoe adhesive preparation at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Ethyl acetate for sports shoe adhesive preparation
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -911,13 +1013,15 @@ This product input records only Ethyl acetate for sports shoe adhesive preparati
 
 This product input records only Chlorinated polyolefin primer for sports shoe sole bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Chlorinated polyolefin primer for sports shoe sole bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -926,13 +1030,15 @@ This product input records only Chlorinated polyolefin primer for sports shoe so
 
 This product input records only Acetone used for sports shoe bonding-equipment cleaning at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Acetone used for sports shoe bonding-equipment cleaning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -941,13 +1047,15 @@ This product input records only Acetone used for sports shoe bonding-equipment c
 
 This product input records only Electricity supplied to sports shoe lasting and bonding equipment at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Electricity supplied to sports shoe lasting and bonding equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or equipment electricity allocated from operating hours and measured or rated demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -956,13 +1064,15 @@ This product input records only Electricity supplied to sports shoe lasting and 
 
 This product input records only Purchased steam supplied to sports shoe upper conditioning at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Purchased steam supplied to sports shoe upper conditioning
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -971,13 +1081,15 @@ This product input records only Purchased steam supplied to sports shoe upper co
 
 This product input records only Hot water supplied as a heat carrier to sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Hot water supplied as a heat carrier to sports shoe bonding
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -986,13 +1098,15 @@ This product input records only Hot water supplied as a heat carrier to sports s
 
 This product input records only Natural gas combusted on site for sports shoe adhesive activation at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Natural gas combusted on site for sports shoe adhesive activation
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -1001,13 +1115,15 @@ This product input records only Natural gas combusted on site for sports shoe ad
 
 This product input records only Liquefied petroleum gas combusted on site for sports shoe adhesive activation at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Liquefied petroleum gas combusted on site for sports shoe adhesive activation
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered energy or carrier mass converted with documented thermodynamic or lower-heating-value data; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`; `af-pefcr-2025`
@@ -1024,13 +1140,15 @@ This product input records only Liquefied petroleum gas combusted on site for sp
 
 This product output records only Finished sports shoe before packaging at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Finished sports shoe before packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass reconciled to component inputs, process waste, rejects, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -1041,13 +1159,15 @@ This product output records only Finished sports shoe before packaging at the la
 
 This waste output records only Waste polyurethane adhesive residue from sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Waste polyurethane adhesive residue from sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -1056,13 +1176,15 @@ This waste output records only Waste polyurethane adhesive residue from sports s
 
 This waste output records only Waste chlorinated polyolefin primer from sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Waste chlorinated polyolefin primer from sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -1071,13 +1193,15 @@ This waste output records only Waste chlorinated polyolefin primer from sports s
 
 This waste output records only Waste acetone from sports shoe bonding-equipment cleaning at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Waste acetone from sports shoe bonding-equipment cleaning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -1086,13 +1210,15 @@ This waste output records only Waste acetone from sports shoe bonding-equipment 
 
 This waste output records only Defective finished sports shoe at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Defective finished sports shoe
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected shoe mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `af-pefcr-2025`
@@ -1103,13 +1229,15 @@ This waste output records only Defective finished sports shoe at the lasting, bo
 
 This elementary output records only Ethyl acetate, to air from sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Ethyl acetate, to air from sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Ethyl acetate input minus recovered solvent, solvent retained in products and wastes, and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`
@@ -1118,13 +1246,15 @@ This elementary output records only Ethyl acetate, to air from sports shoe bondi
 
 This elementary output records only Acetone, to air from sports shoe equipment cleaning at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Acetone, to air from sports shoe equipment cleaning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Acetone input minus recovered solvent, solvent retained in wastes, and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_lasting_bonding`
 - Sources: `eu-pef-2021`
@@ -1133,13 +1263,15 @@ This elementary output records only Acetone, to air from sports shoe equipment c
 
 This elementary output records only Carbon dioxide, fossil, to air from natural gas combustion for sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Carbon dioxide, fossil, to air from natural gas combustion for sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Natural-gas energy multiplied by a documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -1147,13 +1279,15 @@ This elementary output records only Carbon dioxide, fossil, to air from natural 
 
 This elementary output records only Carbon dioxide, fossil, to air from LPG combustion for sports shoe bonding at the lasting, bonding, and finishing boundary; it is not combined with any other exchange.
 
+Source basis — per 1 kg finished sports shoe output.
+
 - Selected flow: Carbon dioxide, fossil, to air from LPG combustion for sports shoe bonding
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: LPG energy multiplied by a documented site or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished sports shoe output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lasting_bonding`
 
@@ -1172,7 +1306,7 @@ This product input records only Finished sports shoe before packaging at the fin
 - Amount rule: Measured transfer mass from final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1186,7 +1320,7 @@ This product input records only Tissue paper for wrapping sports shoes at the fi
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1201,7 +1335,7 @@ This product input records only Paperboard retail box for sports shoes at the fi
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_packaging`
@@ -1216,7 +1350,7 @@ This product input records only Corrugated cardboard shipping carton for sports 
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_packaging`
@@ -1231,7 +1365,7 @@ This product input records only Low-density polyethylene bag for sports shoe pac
 - Amount rule: Measured mass issued to the process less returned usable stock; not applicable when the declared product does not use this material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1246,7 +1380,7 @@ This product input records only Paper label for sports shoe packaging at the fin
 - Amount rule: Component count multiplied by measured or supplier-declared mass per component
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_packaging`
@@ -1261,7 +1395,7 @@ This product input records only Electricity supplied to sports shoe packaging eq
 - Amount rule: Submetered electricity or equipment electricity allocated from operating hours and measured or rated demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1279,12 +1413,14 @@ This product input records only Electricity supplied to sports shoe packaging eq
 
 This product output records only Tennis shoes, basketball shoes, gym shoes, training shoes and the like at the final inspection and packaging boundary; it is not combined with any other exchange.
 
+Output measurement — 1 kg net finished and packaged sports shoes.
+
 - Selected flow: Tennis shoes, basketball shoes, gym shoes, training shoes and the like `3fb395b7-1901-4a81-8b89-b8300bd9134e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net finished and packaged sports shoes
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per functional unit
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-v3-2025`
@@ -1300,7 +1436,7 @@ This waste output records only Waste tissue paper from sports shoe packaging at 
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1314,7 +1450,7 @@ This waste output records only Waste paperboard shoe boxes from sports shoe pack
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1328,7 +1464,7 @@ This waste output records only Waste corrugated cardboard from sports shoe packa
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1342,7 +1478,7 @@ This waste output records only Waste low-density polyethylene bags from sports s
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1356,7 +1492,7 @@ This waste output records only Waste paper labels from sports shoe packaging at 
 - Amount rule: Weighed waste mass recorded separately by material identity and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -1378,11 +1514,11 @@ This waste output records only Waste paper labels from sports shoe packaging at 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_cutting` | `component_cutting` | Product-specific sheet and roll materials, cutting electricity, component output, and material-specific offcuts | BOM, purchase, issue, return, scale, machine, meter, and waste records | SKU; material identity; supplier; issued and returned mass; output mass; electricity; each offcut mass; reject; stock change | Calibrated scales and process meter reconciled to the product-specific BOM and cutting plan | kg; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included cutting and preparation equipment | Sum each material and waste separately by SKU, reconcile mass, then normalize to cut component output | Approved BOM, cutting plan, purchase and issue records, scale and meter calibration, and mass-balance sign-off |
-| `cp_upper_stitching` | `upper_stitching` | Cut component set, thread, laces, eyelets, electricity, stitched upper, thread waste, and rejects | BOM, count, issue, return, machine, meter, scale, and inspection records | component mass; thread issue and return; lace and eyelet count and unit mass; electricity; upper output; thread waste; rejects | Component transfer record, count-to-mass measurement, calibrated scales, and equipment meter | kg; item; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included stitching and upper-subassembly equipment | Calculate count-to-mass components, sum atomic flows, reconcile upper mass, then normalize to stitched upper output | BOM, component specification, meter record, inspection report, and mass-balance sign-off |
-| `cp_sole_molding` | `sole_molding` | Each polymer or rubber compound, electricity, steam, hot water, fuel, R-134a, sole components, material-specific scrap, and direct emissions | Recipe, purchase, issue, return, mold-cycle, meter, fuel, chiller-service, scale, and waste records | compound identity and mass; cycles; electricity; steam; hot water; natural gas; LPG; R-134a charge, make-up and recovery; component outputs; each scrap; carbon factor | Weighed compound dosing, calibrated utility meters, mold-cycle logs, chiller balance, and waste weighing | kg; kWh; MJ | Per molding lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included sole molding, heating, cooling, and trimming equipment | Sum by compound and component route, calculate refrigerant and fuel emissions separately, reconcile mass, then normalize to accepted sole-component output | Recipe, supplier specification, meters, fuel invoices, refrigerant service logs, scale calibration, and mass-balance sign-off |
-| `cp_lasting_bonding` | `lasting_bonding_finishing` | Upper and sole components, sockliner, each adhesive or chemical, electricity, steam, hot water, fuels, finished shoe, residues, rejects, VOCs, and combustion CO2 | BOM, issue, return, recipe, count, meter, fuel, solvent, scale, inspection, and waste records | each component; adhesive dispersion; resin; ethyl acetate; primer; acetone; electricity; steam; hot water; natural gas; LPG; output; residues; rejects; recovered solvent; stock; carbon factor | Product-specific BOM and recipe, calibrated meters and scales, solvent balance, and inspection record | kg; item; kWh; MJ | Per assembly lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included lasting, bonding, activation, finishing, and inspection equipment | Sum each exchange, calculate count-to-mass components and solvent or fuel emissions separately, reconcile mass, then normalize to finished shoe output | Approved BOM and recipe, SDS, supplier assays, meters, fuel invoices, solvent recovery, waste manifests, and inspection sign-off |
-| `cp_final_packaging` | `final_packaging` | Finished shoes, tissue, shoe box, carton, LDPE bag, paper label, electricity, reference output, and each packaging waste | Packaging specification, purchase, issue, return, count, scale, meter, dispatch, and waste records | net product mass; pairs; shoe count; size; tissue mass; box, carton and label counts and unit masses; LDPE issue and return; electricity; each waste | Calibrated product scale, count-to-mass measurement, stock records, and packaging-equipment meter | kg; item; kWh | Per packed lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included final-inspection and packaging equipment | Sum each packaging exchange separately, exclude removable packaging from net product mass, and normalize to exactly 1 kg reference product | Packaging specification, purchase and issue records, scale and meter calibration, dispatch record, and waste reconciliation |
+| `cp_component_cutting` | `component_cutting` | Product-specific sheet and roll materials, cutting electricity, component output, and material-specific offcuts | BOM, purchase, issue, return, scale, machine, meter, and waste records | SKU; material identity; supplier; issued and returned mass; output mass; electricity; each offcut mass; reject; stock change | Calibrated scales and process meter reconciled to the product-specific BOM and cutting plan. Sum each material and waste separately by SKU, reconcile mass, then normalize to cut component output | kg; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included cutting and preparation equipment | per 1 kg reference flow | Approved BOM, cutting plan, purchase and issue records, scale and meter calibration, and mass-balance sign-off |
+| `cp_upper_stitching` | `upper_stitching` | Cut component set, thread, laces, eyelets, electricity, stitched upper, thread waste, and rejects | BOM, count, issue, return, machine, meter, scale, and inspection records | component mass; thread issue and return; lace and eyelet count and unit mass; electricity; upper output; thread waste; rejects | Component transfer record, count-to-mass measurement, calibrated scales, and equipment meter. Calculate count-to-mass components, sum atomic flows, reconcile upper mass, then normalize to stitched upper output | kg; item; kWh | Per production lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included stitching and upper-subassembly equipment | per 1 kg reference flow | BOM, component specification, meter record, inspection report, and mass-balance sign-off |
+| `cp_sole_molding` | `sole_molding` | Each polymer or rubber compound, electricity, steam, hot water, fuel, R-134a, sole components, material-specific scrap, and direct emissions | Recipe, purchase, issue, return, mold-cycle, meter, fuel, chiller-service, scale, and waste records | compound identity and mass; cycles; electricity; steam; hot water; natural gas; LPG; R-134a charge, make-up and recovery; component outputs; each scrap; carbon factor | Weighed compound dosing, calibrated utility meters, mold-cycle logs, chiller balance, and waste weighing. Sum by compound and component route, calculate refrigerant and fuel emissions separately, reconcile mass, then normalize to accepted sole-component output | kg; kWh; MJ | Per molding lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included sole molding, heating, cooling, and trimming equipment | per 1 kg reference flow | Recipe, supplier specification, meters, fuel invoices, refrigerant service logs, scale calibration, and mass-balance sign-off |
+| `cp_lasting_bonding` | `lasting_bonding_finishing` | Upper and sole components, sockliner, each adhesive or chemical, electricity, steam, hot water, fuels, finished shoe, residues, rejects, VOCs, and combustion CO2 | BOM, issue, return, recipe, count, meter, fuel, solvent, scale, inspection, and waste records | each component; adhesive dispersion; resin; ethyl acetate; primer; acetone; electricity; steam; hot water; natural gas; LPG; output; residues; rejects; recovered solvent; stock; carbon factor | Product-specific BOM and recipe, calibrated meters and scales, solvent balance, and inspection record. Sum each exchange, calculate count-to-mass components and solvent or fuel emissions separately, reconcile mass, then normalize to finished shoe output | kg; item; kWh; MJ | Per assembly lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included lasting, bonding, activation, finishing, and inspection equipment | per 1 kg reference flow | Approved BOM and recipe, SDS, supplier assays, meters, fuel invoices, solvent recovery, waste manifests, and inspection sign-off |
+| `cp_final_packaging` | `final_packaging` | Finished shoes, tissue, shoe box, carton, LDPE bag, paper label, electricity, reference output, and each packaging waste | Packaging specification, purchase, issue, return, count, scale, meter, dispatch, and waste records | net product mass; pairs; shoe count; size; tissue mass; box, carton and label counts and unit masses; LDPE issue and return; electricity; each waste | Calibrated product scale, count-to-mass measurement, stock records, and packaging-equipment meter. Sum each packaging exchange separately, exclude removable packaging from net product mass, and normalize to exactly 1 kg reference product | kg; item; kWh | Per packed lot with monthly reconciliation | At least one representative continuous 12-month period or the complete production campaign | All included final-inspection and packaging equipment | per 1 kg reference flow | Packaging specification, purchase and issue records, scale and meter calibration, dispatch record, and waste reconciliation |
 
 ### Calculation Rules
 
@@ -1395,6 +1531,7 @@ This waste output records only Waste paper labels from sports shoe packaging at 
 | `calc_solvent_emission` | Ethyl acetate or acetone | Calculate each solvent independently as input plus opening stock minus recovery, amount retained in product and wastes, closing stock, and documented transfers; do not combine VOC species. | Solvent-specific purchase, issue, return, recovery, waste analysis, and stock | kg of one solvent emitted to air | `eu-pef-2021` |
 | `calc_combustion_co2` | Natural gas or LPG | Calculate fossil CO2 separately for each fuel from measured lower-heating-value energy and a documented site or supplier carbon factor. | Fuel-specific energy and carbon factor | kg fossil CO2 to air by fuel and process |  |
 | `calc_reference_normalization` | Complete foreground inventory | Divide every included exchange by net conforming sports-shoe mass, excluding removable packaging, so the reference output equals exactly 1 kg. | Included exchange totals and net reference-product mass | Exchange amount per 1 kg reference product | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

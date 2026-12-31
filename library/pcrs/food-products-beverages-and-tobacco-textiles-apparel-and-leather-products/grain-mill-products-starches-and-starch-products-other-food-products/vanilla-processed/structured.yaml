@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net processed vanilla, excluding packaging."
   how_well: "Declared species, selected_product_form, class/grade, moisture on wet basis, vanillin specification when claimed, absence of live insects, package configuration, and conformance basis."
   how_long_or_cycle: "One completed production lot at the plant gate; no use duration is assigned."
-  reference_flow_link: "rf_processed_vanilla"
+  reference_flow_link: "packaged_processed_vanilla"
 system_boundary:
   rules:
     - rule_id: boundary_fresh_pod_start
@@ -61,7 +61,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link agricultural production and inbound transport for fresh pods; link upstream datasets for purchased hot water, electricity, packaging components, cleaning chemicals, and any other product input actually used."
   disclosure: "Declare facility and geography, species, harvest origin/period, incoming condition, killing schedule, sweating schedule, drying technology, conditioning duration, selected form, package configuration, allocation, exclusions, data gaps, and all zero/not-applicable route decisions."
 reference_flow_definition:
-  reference_amount: "1,000 kg net product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Vanilla, processed"
     uuid: "34e7961c-4ef0-42f4-a62c-6231e257cd65"
@@ -216,13 +216,13 @@ process_inventory:
           name: "Mature fresh vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The mass at the facility gate includes only the traceable harvested vanilla-pod lot before curing."
+          description: "The mass at the facility gate includes only the traceable harvested vanilla-pod lot before curing. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh each received lot before sorting and normalize to net packaged product."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -251,13 +251,13 @@ process_inventory:
           name: "Accepted fresh vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted pods are the measured fresh-pod output transferred to hot-water killing."
+          description: "Accepted pods are the measured fresh-pod output transferred to hot-water killing. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Received fresh-pod mass minus rejected-pod mass and plant-debris mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -270,13 +270,13 @@ process_inventory:
           name: "Rejected fresh vanilla pods"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Pods rejected for immaturity, decay, severe splitting, pest damage, or other documented nonconformity are weighed separately."
+          description: "Pods rejected for immaturity, decay, severe splitting, pest damage, or other documented nonconformity are weighed separately. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh rejects by lot and record the disposition."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,13 +297,13 @@ process_inventory:
           name: "Vanilla plant debris"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Stems, leaves, and other vanilla-plant matter removed from the pod lot are one solid-waste stream and are not combined with rejected pods."
+          description: "Stems, leaves, and other vanilla-plant matter removed from the pod lot are one solid-waste stream and are not combined with rejected pods. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh collected plant debris by lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -322,13 +322,13 @@ process_inventory:
           name: "Accepted fresh vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The accepted fresh pods enter the documented hot-water treatment batch."
+          description: "The accepted fresh pods enter the documented hot-water treatment batch. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure batch charge mass."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -343,13 +343,13 @@ process_inventory:
           name: "Hot water, 60–70 °C"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Hot water crossing the process boundary is recorded separately from electricity; recirculated water is counted once at make-up and its reuse is documented."
+          description: "Hot water crossing the process boundary is recorded separately from electricity; recirculated water is counted once at make-up and its reuse is documented. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or weigh make-up hot water supplied to killing batches."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -372,13 +372,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for pumps, controls, and directly metered electric heating is recorded as one electricity exchange; purchased hot-water energy is not double counted here."
+          description: "Electricity for pumps, controls, and directly metered electric heating is recorded as one electricity exchange; purchased hot-water energy is not double counted here. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter killing-equipment electricity and subtract documented non-route loads."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -404,13 +404,13 @@ process_inventory:
           name: "Hot-water-killed vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Killed pods are weighed or calculated from a closed batch mass balance before sweating."
+          description: "Killed pods are weighed or calculated from a closed batch mass balance before sweating. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure batch output mass; where immediate weighing is infeasible, calculate from input pods and measured water retained/lost and flag the method."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -424,13 +424,13 @@ process_inventory:
           name: "Wastewater from vanilla hot-water killing"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Spent killing water sent to treatment or discharge is a distinct aqueous waste stream."
+          description: "Spent killing water sent to treatment or discharge is a distinct aqueous waste stream. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter discharged bath water and record destination and treatment."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -443,13 +443,13 @@ process_inventory:
           name: "Water, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Water lost from the open hot-water bath to indoor or outdoor air is calculated separately from wastewater."
+          description: "Water lost from the open hot-water bath to indoor or outdoor air is calculated separately from wastewater. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Calculate by water-and-pod mass balance after subtracting wastewater and water retained in pods."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -465,13 +465,13 @@ process_inventory:
           name: "Hot-water-killed vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Killed pods are charged to the warm, humid sweating stage as a separate measured intermediate."
+          description: "Killed pods are charged to the warm, humid sweating stage as a separate measured intermediate. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure lot mass entering sweating."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -486,13 +486,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for a controlled chamber, fans, sensors, or humidification is recorded only when used; a documented passive sweating route records zero."
+          description: "Electricity for a controlled chamber, fans, sensors, or humidification is recorded only when used; a documented passive sweating route records zero. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter electricity attributable to sweating equipment."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -520,13 +520,13 @@ process_inventory:
           name: "Sweated vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pods completing the declared sweating schedule are weighed before staged drying."
+          description: "Pods completing the declared sweating schedule are weighed before staged drying. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure lot output mass after sweating."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -541,13 +541,13 @@ process_inventory:
           name: "Spoiled vanilla pods from sweating"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Mouldy, rotten, or otherwise nonconforming pods removed during sweating are weighed separately and isolated from conforming pods."
+          description: "Mouldy, rotten, or otherwise nonconforming pods removed during sweating are weighed separately and isolated from conforming pods. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh removals and record disposition and reason."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -569,13 +569,13 @@ process_inventory:
           name: "Water, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Moisture leaving pods during sweating and venting to air is calculated by stage mass balance."
+          description: "Moisture leaving pods during sweating and venting to air is calculated by stage mass balance. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Input killed-pod mass minus sweated-pod mass minus solid rejects and collected liquid loss."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -591,13 +591,13 @@ process_inventory:
           name: "Sweated vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sweated pods enter the declared sun, solar-assisted, ambient, or controlled-air drying sequence."
+          description: "Sweated pods enter the declared sun, solar-assisted, ambient, or controlled-air drying sequence. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure lot mass entering staged drying."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -612,13 +612,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for fans, tray dryers, controls, and dehumidification is recorded only when used; passive solar and ambient periods record zero rather than being averaged with controlled drying."
+          description: "Electricity for fans, tray dryers, controls, and dehumidification is recorded only when used; passive solar and ambient periods record zero rather than being averaged with controlled drying. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter drying-equipment electricity by lot or allocate from submetered operating hours and rated load."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -645,13 +645,13 @@ process_inventory:
           name: "Dried vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pods completing staged drying are weighed with moisture and flexibility/condition observations retained."
+          description: "Pods completing staged drying are weighed with moisture and flexibility/condition observations retained. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure lot output mass at the drying endpoint."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -667,13 +667,13 @@ process_inventory:
           name: "Rejected vanilla pods from drying"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Mouldy, burnt, brittle, or otherwise rejected pods removed during drying are weighed separately."
+          description: "Mouldy, burnt, brittle, or otherwise rejected pods removed during drying are weighed separately. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh drying rejects and record reason and disposition."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -695,13 +695,13 @@ process_inventory:
           name: "Water, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Water removed from pods and vented during drying is calculated as a distinct elementary output."
+          description: "Water removed from pods and vented during drying is calculated as a distinct elementary output. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Sweated-pod input mass minus dried-pod output mass minus solid rejects and any collected condensate."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -717,13 +717,13 @@ process_inventory:
           name: "Dried vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Dried pods are charged to the declared conditioning containers or room."
+          description: "Dried pods are charged to the declared conditioning containers or room. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure mass entering conditioning."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -737,13 +737,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for ventilation, temperature/humidity control, and monitoring is recorded when used; ambient conditioning records zero."
+          description: "Electricity for ventilation, temperature/humidity control, and monitoring is recorded when used; ambient conditioning records zero. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or allocate conditioning-equipment electricity over the recorded residence time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -770,13 +770,13 @@ process_inventory:
           name: "Conditioned vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conditioned pods are weighed after the declared residence period and moisture equilibration."
+          description: "Conditioned pods are weighed after the declared residence period and moisture equilibration. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure lot output mass and associated moisture result."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -791,13 +791,13 @@ process_inventory:
           name: "Rejected vanilla pods from conditioning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Mouldy or otherwise nonconforming conditioned pods are isolated and weighed."
+          description: "Mouldy or otherwise nonconforming conditioned pods are isolated and weighed. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh removals and record reason and disposition."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -820,13 +820,13 @@ process_inventory:
           name: "Water, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Net moisture loss during conditioning is calculated separately from rejected-pod mass."
+          description: "Net moisture loss during conditioning is calculated separately from rejected-pod mass. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Dried-pod input mass minus conditioned-pod output mass minus solid rejects and collected condensate."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -842,13 +842,13 @@ process_inventory:
           name: "Conditioned vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conditioned pods enter final inspection with lot identity preserved."
+          description: "Conditioned pods enter final inspection with lot identity preserved. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure mass entering grading."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -862,13 +862,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for lighting, conveyors, scales, or optical sorting is recorded when attributable to the lot."
+          description: "Electricity for lighting, conveyors, scales, or optical sorting is recorded when attributable to the lot. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or allocate equipment electricity by operating time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -886,13 +886,13 @@ process_inventory:
           name: "Conforming graded vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pods meeting the declared species, form, grade, moisture, and quality specification proceed to the selected form route or packaging."
+          description: "Pods meeting the declared species, form, grade, moisture, and quality specification proceed to the selected form route or packaging. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh each conforming grade separately; do not merge grades before allocation and disclosure."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -906,13 +906,13 @@ process_inventory:
           name: "Saleable off-grade cured vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Off-grade pods sold for a declared downstream vanilla use are recorded as a separate product output, not as waste."
+          description: "Off-grade pods sold for a declared downstream vanilla use are recorded as a separate product output, not as waste. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh saleable off-grade output and retain grade, destination, and revenue records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -927,13 +927,13 @@ process_inventory:
           name: "Extraneous vanilla-plant matter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Vegetative matter not accepted as final vanilla is weighed separately from off-grade saleable product."
+          description: "Vegetative matter not accepted as final vanilla is weighed separately from off-grade saleable product. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh matter removed during final inspection."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -952,13 +952,13 @@ process_inventory:
           name: "Conforming graded vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only for a lot declared as selected_product_form = cut."
+          description: "This input is present only for a lot declared as selected_product_form = cut. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure pod mass charged to the cutter."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -972,13 +972,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity attributable to the cutting equipment is recorded separately."
+          description: "Electricity attributable to the cutting equipment is recorded separately. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or calculate from verified equipment load and operating time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -996,13 +996,13 @@ process_inventory:
           name: "Cut cured vanilla"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cut vanilla is the measured principal output of this conditional route."
+          description: "Cut vanilla is the measured principal output of this conditional route. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh conforming cut product."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1016,13 +1016,13 @@ process_inventory:
           name: "Recovered vanilla fines"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Captured edible fines sold or internally used as vanilla are recorded as a distinct product output."
+          description: "Captured edible fines sold or internally used as vanilla are recorded as a distinct product output. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh captured saleable fines and record disposition."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1035,13 +1035,13 @@ process_inventory:
           name: "Discarded vanilla fines"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Captured fines that are not saleable or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as recovered product."
+          description: "Captured fines that are not saleable or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as recovered product. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh discarded fines and record treatment or disposal destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1059,13 +1059,13 @@ process_inventory:
           name: "Cured vanilla pods for grinding"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This feed is present only for a lot declared as selected_product_form = ground_or_powdered."
+          description: "This feed is present only for a lot declared as selected_product_form = ground_or_powdered. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure cured vanilla mass charged to the grinder."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1079,13 +1079,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Grinder, sieve, and dust-control electricity is recorded as one metered electricity exchange."
+          description: "Grinder, sieve, and dust-control electricity is recorded as one metered electricity exchange. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or calculate from verified equipment load and operating time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1103,13 +1103,13 @@ process_inventory:
           name: "Ground or powdered cured vanilla"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ground or powdered vanilla is weighed after the declared particle-size control."
+          description: "Ground or powdered vanilla is weighed after the declared particle-size control. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh conforming ground/powdered output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1123,13 +1123,13 @@ process_inventory:
           name: "Captured vanilla powder dust"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Vanilla powder recovered in a dust collector and returned or sold is measured separately as a product output."
+          description: "Vanilla powder recovered in a dust collector and returned or sold is measured separately as a product output. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh collected edible dust and record reuse or sale."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1142,13 +1142,13 @@ process_inventory:
           name: "Discarded captured vanilla powder dust"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Captured powder that is not returned or sold is recorded as a separate solid waste and is not combined with the fugitive air emission."
+          description: "Captured powder that is not returned or sold is recorded as a separate solid waste and is not combined with the fugitive air emission. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh discarded captured powder and record treatment or disposal destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1161,13 +1161,13 @@ process_inventory:
           name: "Particulate matter, >10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only uncaptured airborne particulate crossing the facility boundary is reported here; captured dust is not double counted."
+          description: "Only uncaptured airborne particulate crossing the facility boundary is reported here; captured dust is not double counted. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure at the exhaust or calculate from a documented dust-control mass balance."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1183,13 +1183,13 @@ process_inventory:
           name: "Conditioned cured vanilla pods for opening"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only for a lot declared as selected_product_form = pulp_and_seeds."
+          description: "This input is present only for a lot declared as selected_product_form = pulp_and_seeds. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Measure cured pod mass charged to opening/separation."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1202,13 +1202,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for mechanical opening and separation is recorded when equipment is used."
+          description: "Electricity for mechanical opening and separation is recorded when equipment is used. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or calculate from verified equipment load and operating time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1226,13 +1226,13 @@ process_inventory:
           name: "Vanilla pulp and seeds"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pulp and seeds are mechanically recovered without solvent and weighed as the principal conditional product."
+          description: "Pulp and seeds are mechanically recovered without solvent and weighed as the principal conditional product. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh conforming pulp-and-seed output."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1245,13 +1245,13 @@ process_inventory:
           name: "Emptied cured vanilla pod skins"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Emptied cured pod skins retained for sale or internal vanilla use are a separate product output."
+          description: "Emptied cured pod skins retained for sale or internal vanilla use are a separate product output. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh only saleable or internally reused emptied pod skins and document disposition."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1264,13 +1264,13 @@ process_inventory:
           name: "Discarded emptied vanilla pod skins"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Emptied pod skins not sold or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as a product output."
+          description: "Emptied pod skins not sold or internally reused are recorded as a distinct solid waste; do not duplicate mass reported as a product output. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh discarded emptied pod skins and record treatment or disposal destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1288,13 +1288,13 @@ process_inventory:
           name: "Whole cured vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only when selected_product_form = whole."
+          description: "This input is present only when selected_product_form = whole. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh unpackaged conforming whole pods entering the packaging line."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1307,13 +1307,13 @@ process_inventory:
           name: "Naturally split cured vanilla pods"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only when selected_product_form = split; naturally split pods do not pass through the cutting process."
+          description: "This input is present only when selected_product_form = split; naturally split pods do not pass through the cutting process. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh unpackaged conforming naturally split pods entering the packaging line."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1326,13 +1326,13 @@ process_inventory:
           name: "Cut cured vanilla"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only when selected_product_form = cut and is the output of cutting."
+          description: "This input is present only when selected_product_form = cut and is the output of cutting. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh unpackaged conforming cut vanilla entering the packaging line."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1345,13 +1345,13 @@ process_inventory:
           name: "Ground vanilla powder"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only when selected_product_form = ground_or_powdered and is the output of grinding."
+          description: "This input is present only when selected_product_form = ground_or_powdered and is the output of grinding. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh unpackaged conforming ground vanilla powder entering the packaging line."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1364,13 +1364,13 @@ process_inventory:
           name: "Vanilla pulp and seeds"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This input is present only when selected_product_form = pulp_and_seeds and is the output of pod_opening."
+          description: "This input is present only when selected_product_form = pulp_and_seeds and is the output of pod_opening. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh unpackaged conforming vanilla pulp and seeds entering the packaging line."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1383,13 +1383,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for filling, sealing, weighing, and labelling is recorded separately."
+          description: "Electricity for filling, sealing, weighing, and labelling is recorded separately. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or allocate packaging-line electricity by operating time and throughput."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1401,13 +1401,13 @@ process_inventory:
           name: "Waxed paper packaging liner"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Waxed paper is recorded only when it is an actual liner or pod wrap in the declared package configuration."
+          description: "Waxed paper is recorded only when it is an actual liner or pod wrap in the declared package configuration. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh issued liner material minus returned unused material."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1428,13 +1428,13 @@ process_inventory:
           name: "Tinplate packaging container"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Tinplate container mass is recorded only for the actual bulk or retail configuration using metal containers."
+          description: "Tinplate container mass is recorded only for the actual bulk or retail configuration using metal containers. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Sum container tare mass from bill of materials or verified unit mass times count."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1455,13 +1455,13 @@ process_inventory:
           name: "Corrugated paperboard packaging box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Paperboard is recorded only when an actual outer or direct-contact box is used."
+          description: "Paperboard is recorded only when an actual outer or direct-contact box is used. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Sum verified unit mass times box count."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1482,13 +1482,13 @@ process_inventory:
           name: "Polyethylene packaging pouch"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyethylene film or preformed pouch mass is recorded only when used in the declared configuration."
+          description: "Polyethylene film or preformed pouch mass is recorded only when used in the declared configuration. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Sum verified pouch mass times used count plus measured film trim."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1509,13 +1509,13 @@ process_inventory:
           name: "Paper package label"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Paper labels are recorded as a separate packaging component when used."
+          description: "Paper labels are recorded as a separate packaging component when used. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Sum verified label mass times applied count."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1534,13 +1534,13 @@ process_inventory:
           name: "Packaged processed vanilla, net product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the net processed-vanilla output at the plant gate; packaging mass is excluded from the reference amount."
+          description: "This is the net processed-vanilla output at the plant gate; packaging mass is excluded from the reference amount. Output measurement — Set normalized net product to 1,000 kg from measured gross packed mass minus all packaging-component masses. Source basis — 1,000 kg net processed vanilla."
           amount:
-            expression: "Set normalized net product to 1,000 kg from measured gross packed mass minus all packaging-component masses."
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1554,13 +1554,13 @@ process_inventory:
           name: "Waste waxed-paper packaging offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Waxed-paper trim and damaged liner material not entering a package are weighed separately."
+          description: "Waxed-paper trim and damaged liner material not entering a package are weighed separately. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh offcuts and record recovery or disposal route."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1572,13 +1572,13 @@ process_inventory:
           name: "Waste corrugated paperboard offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Paperboard trim and damaged boxes are recorded separately from waxed paper and plastic waste."
+          description: "Paperboard trim and damaged boxes are recorded separately from waxed paper and plastic waste. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh paperboard waste and record recovery or disposal route."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1590,13 +1590,13 @@ process_inventory:
           name: "Waste polyethylene packaging film"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyethylene trim and rejected pouches are recorded as a distinct plastic-waste flow."
+          description: "Polyethylene trim and rejected pouches are recorded as a distinct plastic-waste flow. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Weigh polyethylene waste and record recovery or disposal route."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1614,13 +1614,13 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Water used to clean food-contact equipment and surfaces is recorded independently from the hot-water killing bath."
+          description: "Water used to clean food-contact equipment and surfaces is recorded independently from the hot-water killing bath. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter direct sanitation water or allocate a shared meter by documented cleaning event and equipment area."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1641,13 +1641,13 @@ process_inventory:
           name: "Sodium hydroxide, 100% active substance"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record sodium hydroxide only when present in the actual cleaning formulation, converted to 100% active NaOH mass."
+          description: "Record sodium hydroxide only when present in the actual cleaning formulation, converted to 100% active NaOH mass. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Purchased formulation mass × supplier-declared NaOH mass fraction, allocated to the lot."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1659,13 +1659,13 @@ process_inventory:
           name: "Peracetic acid, 100% active substance"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record peracetic acid only when present in the actual sanitizer, converted to 100% active peracetic-acid mass."
+          description: "Record peracetic acid only when present in the actual sanitizer, converted to 100% active peracetic-acid mass. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Purchased formulation mass × supplier-declared peracetic-acid mass fraction, allocated to the lot."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1677,13 +1677,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for pressure washing, cleaning-in-place pumps, or drying is recorded only when used."
+          description: "Electricity for pressure washing, cleaning-in-place pumps, or drying is recorded only when used. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter or allocate sanitation-equipment electricity by documented operating time."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1703,13 +1703,13 @@ process_inventory:
           name: "Wastewater from vanilla-processing sanitation"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Cleaning wastewater is measured separately from the spent killing bath and linked to its treatment or discharge destination."
+          description: "Cleaning wastewater is measured separately from the spent killing bath and linked to its treatment or discharge destination. Source basis — per 1,000 kg net processed vanilla."
           amount:
             expression: "Meter wastewater or calculate sanitation-water input minus documented evaporation and retained water."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net processed vanilla"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1752,132 +1752,132 @@ dataset_production:
       flow_role: "received_fresh_vanilla_pods; accepted_fresh_vanilla_pods; rejected_fresh_vanilla_pods; vanilla_plant_debris"
       record_type: "weighbridge/scale and inspection log"
       raw_fields: "lot_id; species; origin; harvest_date; received_kg; rejected_kg; debris_kg; rejection_reason; disposition"
-      collection_method: "Calibrated scale and lot inspection"
+      collection_method: "Calibrated scale and lot inspection. Sum masses by lot; calculate accepted mass; normalize by net packaged output"
       unit: "kg"
       frequency: "Every received lot"
       temporal_coverage: "At least 12 consecutive months or all lots for a shorter campaign"
       site_scope: "Every facility in scope"
-      aggregation_rule: "Sum masses by lot; calculate accepted mass; normalize by net packaged output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration certificate; signed inspection log; lot photos; disposition record"
     - protocol_id: cp_killing_records
       process_id: "hot_water_killing"
       flow_role: "killing_fresh_pod_input; killing_hot_water; killing_electricity; killed_vanilla_pods; killing_wastewater; killing_water_to_air"
       record_type: "batch sheet, meter, and mass balance"
       raw_fields: "batch_id; pod_input_kg; water_makeup_kg; water_temperature_C_time_series; immersion_min; electricity_kWh; pod_output_kg; wastewater_kg; retained_water_kg"
-      collection_method: "Calibrated scale, water meter, temperature logger, timer, electricity submeter"
+      collection_method: "Calibrated scale, water meter, temperature logger, timer, electricity submeter. Sum batch records; calculate water-to-air by closed mass balance; reject negative residuals"
       unit: "kg; °C; min; kWh"
       frequency: "Every killing batch"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every killing unit in scope"
-      aggregation_rule: "Sum batch records; calculate water-to-air by closed mass balance; reject negative residuals"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; logger file; operator sign-off; mass-balance closure"
     - protocol_id: cp_sweating_records
       process_id: "sweating_curing"
       flow_role: "sweating_killed_pod_input; sweating_electricity; sweated_vanilla_pods; sweating_spoiled_pods; sweating_water_to_air"
       record_type: "lot sheet and environmental logger"
       raw_fields: "lot_id; input_kg; output_kg; reject_kg; electricity_kWh; temperature_C; relative_humidity_percent; duration_h; rejection_reason"
-      collection_method: "Calibrated scales, submeter, temperature/RH logger"
+      collection_method: "Calibrated scales, submeter, temperature/RH logger. Sum energy and masses; time-weight conditions; calculate water loss by mass balance"
       unit: "kg; kWh; °C; %; h"
       frequency: "Every lot and sweating cycle"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every sweating room/chamber in scope"
-      aggregation_rule: "Sum energy and masses; time-weight conditions; calculate water loss by mass balance"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; raw logger export; reject log; mass-balance closure"
     - protocol_id: cp_drying_records
       process_id: "staged_drying"
       flow_role: "drying_sweated_pod_input; drying_electricity; dried_vanilla_pods; drying_rejected_pods; drying_water_to_air"
       record_type: "lot sheet, meter, and moisture record"
       raw_fields: "lot_id; technology; input_kg; output_kg; reject_kg; electricity_kWh; drying_hours; temperature_C; relative_humidity_percent; moisture_percent; condensate_kg"
-      collection_method: "Calibrated scales, electricity submeter, environmental logger, declared moisture method"
+      collection_method: "Calibrated scales, electricity submeter, environmental logger, declared moisture method. Keep passive and controlled stages separate; sum only within declared route; calculate water loss"
       unit: "kg; kWh; h; °C; %"
       frequency: "Every lot and drying stage"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every dryer/rack system in scope"
-      aggregation_rule: "Keep passive and controlled stages separate; sum only within declared route; calculate water loss"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; logger export; moisture test; mass-balance closure"
     - protocol_id: cp_conditioning_records
       process_id: "conditioning_equilibration"
       flow_role: "conditioning_dried_pod_input; conditioning_electricity; conditioned_vanilla_pods; conditioning_rejected_pods; conditioning_water_to_air"
       record_type: "conditioning lot sheet"
       raw_fields: "lot_id; input_kg; output_kg; reject_kg; electricity_kWh; start_time; end_time; temperature_C; relative_humidity_percent; moisture_percent"
-      collection_method: "Calibrated scales, submeter, environmental logger, moisture test"
+      collection_method: "Calibrated scales, submeter, environmental logger, moisture test. Residence-time weighted conditions; calculate water loss by mass balance"
       unit: "kg; kWh; h; °C; %"
       frequency: "Every conditioning lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every conditioning room/container in scope"
-      aggregation_rule: "Residence-time weighted conditions; calculate water loss by mass balance"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; logger export; moisture result; inspection record"
     - protocol_id: cp_grading_records
       process_id: "grading_form_selection"
       flow_role: "grading_conditioned_pod_input; grading_electricity; graded_vanilla_pods; saleable_offgrade_vanilla_pods; grading_extraneous_matter"
       record_type: "grade and yield record"
       raw_fields: "lot_id; species; form; grade; input_kg; conforming_kg_by_grade; offgrade_kg; extraneous_matter_kg; electricity_kWh; disposition; revenue"
-      collection_method: "Calibrated scale and documented grade inspection"
+      collection_method: "Calibrated scale and documented grade inspection. Preserve each grade; reconcile input to all outputs"
       unit: "kg; kWh; currency"
       frequency: "Every lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every grading line in scope"
-      aggregation_rule: "Preserve each grade; reconcile input to all outputs"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; test certificates; grade sheet; sales/disposition evidence"
     - protocol_id: cp_cutting_records
       process_id: "cutting"
       flow_role: "cutting_pod_input; cutting_electricity; cut_vanilla_output; cutting_recovered_fines; discarded_cutting_fines"
       record_type: "production and equipment log"
       raw_fields: "lot_id; input_kg; output_kg; recovered_fines_kg; discarded_fines_kg; electricity_kWh; particle_or_length_specification; disposition"
-      collection_method: "Calibrated scales and submeter"
+      collection_method: "Calibrated scales and submeter. Reconcile input, cut output, recovered fines, discarded fines, and measured losses"
       unit: "kg; kWh"
       frequency: "Every cut-form lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every cutter in scope"
-      aggregation_rule: "Reconcile input, cut output, recovered fines, discarded fines, and measured losses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; batch sheet; product specification; disposition record"
     - protocol_id: cp_grinding_records
       process_id: "grinding"
       flow_role: "grinding_vanilla_input; grinding_electricity; ground_vanilla_output; grinding_captured_dust; discarded_grinding_dust; grinding_particulate_to_air"
       record_type: "production, meter, and dust-control log"
       raw_fields: "lot_id; input_kg; product_kg; recovered_dust_kg; discarded_dust_kg; exhaust_dust_kg; electricity_kWh; particle_size; disposition"
-      collection_method: "Calibrated scales, submeter, and exhaust measurement or documented dust mass balance"
+      collection_method: "Calibrated scales, submeter, and exhaust measurement or documented dust mass balance. Reconcile product, recovered dust, discarded dust, and air emissions to input"
       unit: "kg; kWh"
       frequency: "Every ground/powdered lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every grinder and dust-control unit in scope"
-      aggregation_rule: "Reconcile product, recovered dust, discarded dust, and air emissions to input"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; batch record; sieve result; dust-control and disposition evidence"
     - protocol_id: cp_pod_opening_records
       process_id: "pod_opening"
       flow_role: "pod_opening_input; pod_opening_electricity; vanilla_pulp_seeds_output; emptied_vanilla_pod_skins; discarded_emptied_pod_skins"
       record_type: "production and equipment log"
       raw_fields: "lot_id; input_kg; pulp_seeds_kg; saleable_pod_skins_kg; discarded_pod_skins_kg; electricity_kWh; pod_skin_disposition"
-      collection_method: "Calibrated scales and submeter"
+      collection_method: "Calibrated scales and submeter. Reconcile input to pulp/seeds, saleable pod skins, discarded pod skins, and measured losses"
       unit: "kg; kWh"
       frequency: "Every pulp-and-seeds lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every opening/separation unit in scope"
-      aggregation_rule: "Reconcile input to pulp/seeds, saleable pod skins, discarded pod skins, and measured losses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; batch sheet; disposition record"
     - protocol_id: cp_packaging_records
       process_id: "packaging"
       flow_role: "packaging_whole_pod_input; packaging_split_pod_input; packaging_cut_vanilla_input; packaging_ground_vanilla_input; packaging_pulp_seeds_input; packaging_electricity; packaging_waxed_paper; packaging_tinplate_container; packaging_paperboard_box; packaging_polyethylene_pouch; packaging_paper_label; packaged_processed_vanilla; waste_waxed_paper_offcuts; waste_paperboard_offcuts; waste_polyethylene_film"
       record_type: "packaging BOM, count, scale, and meter"
       raw_fields: "lot_id; selected_product_form; unpackaged_product_kg; gross_packed_kg; component_id; component_unit_mass_kg; component_count; trim_kg; electricity_kWh; net_product_kg"
-      collection_method: "Verified bill of materials, calibrated scale, count, submeter"
+      collection_method: "Verified bill of materials, calibrated scale, count, submeter. Activate exactly one form input and actual components only; sum by material; calculate net product separately"
       unit: "kg; count; kWh"
       frequency: "Every packaging lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Every packaging line and storage area in scope"
-      aggregation_rule: "Activate exactly one form input and actual components only; sum by material; calculate net product separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Supplier specification; tare check; calibration; reconciliation"
     - protocol_id: cp_sanitation_records
       process_id: "lot_sanitation"
       flow_role: "sanitation_process_water; sanitation_sodium_hydroxide; sanitation_peracetic_acid; sanitation_electricity; sanitation_wastewater"
       record_type: "cleaning event, purchase, formulation, meter, and allocation log"
       raw_fields: "event_id; affected_equipment; water_kg; formulation_name; formulation_kg; active_mass_fraction; electricity_kWh; wastewater_kg; allocation_driver; allocated_share"
-      collection_method: "Meters, issue records, supplier formulation certificate, documented allocation"
+      collection_method: "Meters, issue records, supplier formulation certificate, documented allocation. Convert formulations to active mass; allocate shared events once; reconcile water"
       unit: "kg; kWh; fraction"
       frequency: "Every cleaning event attributable to covered production"
       temporal_coverage: "Same period as reference product"
       site_scope: "All equipment and surfaces used by the covered lot"
-      aggregation_rule: "Convert formulations to active mass; allocate shared events once; reconcile water"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; supplier certificate; cleaning sign-off; allocation worksheet"
     - protocol_id: cp_quality_records
       process_id: "grading_form_selection"
@@ -2113,19 +2113,19 @@ data_sources:
     used_for: "Goal/scope, inventory, allocation, data quality, reporting, and review framework."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3c0c093876be2e4c8fe1ba297709cbc4e9f997ccbb740e41ffdc92224a4c94ef"
+  source_sha256: "sha256:22676ca8c915a9a4df462e2ee0e83178dc8fad5774989ee338f03dde68bb38d0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6447"
+    - unit_id: "normative_6519"
       family: "system_boundary"
       span:
         start:
-          offset: 6447
-          line: 63
+          offset: 6519
+          line: 67
           column: 1
         end:
-          offset: 9519
-          line: 85
+          offset: 9591
+          line: 89
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Mature fresh vanilla pods delivered to and accepted by the curing facility, with species, origin, harvest lot, received mass, maturity/condition, and upstream dataset reference declared. |\n| starting_condition_role | Foreground gate input; cultivation and inbound transport remain upstream linked systems. |\n| product_classification_scope | Processed vanilla represented by CPC 3.0 code 23928 and restricted to the covered forms and curing route in this PCR. |\n| recursive_input_rule | Purchased or transferred cured vanilla already in this product category must be recorded as a distinct input with its own upstream dataset; do not recursively re-run the fresh-pod curing inventory or relabel it as fresh pods. |\n| upstream_dataset_requirement | Link agricultural production and inbound transport for fresh pods; link upstream datasets for purchased hot water, electricity, packaging components, cleaning chemicals, and any other product input actually used. |\n| disclosure | Declare facility and geography, species, harvest origin/period, incoming condition, killing schedule, sweating schedule, drying technology, conditioning duration, selected form, package configuration, allocation, exclusions, data gaps, and all zero/not-applicable route decisions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_fresh_pod_start` | Covered route | Start at accepted mature fresh pods and include every curing and finishing process through packaged plant-gate product. | `fao-vanilla-postharvest`; `uf-ifas-vanilla-production`; `sanchez-2008-vanilla-killing` |\n| `boundary_complete_curing_chain` | Covered route | Killing, sweating/curing, staged drying, and conditioning/equilibration are distinct required foreground processes; none may be hidden in an aggregate processing row. | `fao-vanilla-postharvest`; `sanchez-2008-vanilla-killing`; `budiastra-2025-vanilla-curing` |\n| `boundary_selected_form` | Product form | Include only the conditional mechanical conversion matching `selected_product_form`; report each form as a separate lot or model. | `codex-rep25-sch-vanilla`; `iso-5565-1-1999` |\n| `boundary_extract_exclusion` | Extraction | Exclude solvent extraction, maceration, oleoresin production, and isolated vanillin; a separate PCR or explicitly extended model is required. | `iso-5565-1-1999`; `uf-ifas-vanilla-production` |\n| `boundary_used_inputs` | Utilities and materials | Include every actually used utility, fuel, refrigerant, ingredient, cleaning chemical, and packaging component as its own atomic exchange. If the representative cards below do not cover an actually used item, add one chemically or physically specific card rather than a collection label. | `iso-14044-2006` |\n| `boundary_waste_emissions` | Direct outputs | Include each measured solid waste, wastewater stream, and direct elementary emission separately; do not hide a direct discharge in a treatment-service input. | `iso-14044-2006` |\n\n"
       headings:
@@ -2144,12 +2144,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6447
-              line: 63
+              offset: 6519
+              line: 67
               column: 1
             end:
-              offset: 6468
-              line: 63
+              offset: 6540
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2164,16 +2164,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68841"
+    - unit_id: "normative_71846"
       family: "allocation"
       span:
         start:
-          offset: 68841
-          line: 1488
+          offset: 71846
+          line: 1624
           column: 1
         end:
-          offset: 70405
-          line: 1498
+          offset: 73410
+          line: 1634
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_separation` | All lots and selected forms | First avoid allocation by keeping species, grades, selected forms, process routes, and production lots physically or temporally separate. Never average whole, cut, powder, pulp-and-seeds, or extract production. | `iso-14044-2006` |\n| `allocation_common_curing_mass` | Common curing before grade separation | If multiple saleable cured grades are jointly produced and separate measurement cannot divide the common burden, allocate common burdens by measured conditioned-product dry mass; disclose moisture conversion. | `iso-14044-2006` |\n| `allocation_value_sensitivity` | Saleable grades or pod-skin/fines co-products | When products have materially different commercial functions or values, report an economic-allocation sensitivity using contemporaneous lot-level revenue while retaining dry-mass allocation as the base case. | `iso-14044-2006` |\n| `allocation_waste_no_credit` | Rejected pods, debris, wastewater, packaging waste | Assign waste handling to the generating process. Do not award avoided-product credit unless a documented recovery system and substitutable product are explicitly modelled. | `iso-14044-2006` |\n| `allocation_shared_sanitation` | Shared cleaning events | Allocate shared sanitation by documented equipment cleaning time, food-contact area, or processed throughput; state the selected driver and test alternatives when material. | `iso-14044-2006` |\n\n"
       headings:
@@ -2192,12 +2192,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68841
-              line: 1488
+              offset: 71846
+              line: 1624
               column: 1
             end:
-              offset: 68881
-              line: 1488
+              offset: 71886
+              line: 1624
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2212,16 +2212,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_83727"
+    - unit_id: "normative_87205"
       family: "validation"
       span:
         start:
-          offset: 83727
-          line: 1543
+          offset: 87205
+          line: 1681
           column: 1
         end:
-          offset: 86786
-          line: 1561
+          offset: 90264
+          line: 1699
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Foreground package | Fail if PCR id, reference-flow UUID, species, selected product form, net reference mass, or production lot is missing or inconsistent. | `unsd-cpc3-23928`; `codex-rep25-sch-vanilla` |\n| `validate_route_chain` | Process coverage | Fail unless receiving, hot-water killing, sweating, staged drying, conditioning, grading/form selection, packaging, and sanitation are represented for the lot. | `fao-vanilla-postharvest`; `sanchez-2008-vanilla-killing` |\n| `validate_form_gate` | Conditional processes | Fail if more than one of cutting, grinding, or pod opening is active for the same reference output, or if the active process does not match `selected_product_form`. | `codex-rep25-sch-vanilla`; `iso-5565-1-1999` |\n| `validate_extraction_excluded` | Boundary | Fail if ethanol, another extraction solvent, extract, oleoresin, isolated vanillin, or extraction residue is included as part of the reference route. | `iso-5565-1-1999`; `uf-ifas-vanilla-production` |\n| `validate_atomic_flows` | Inventory | Fail any card whose selected flow combines more than one utility, fuel, refrigerant, material, chemical, packaging component, waste, wastewater, or emission. | — |\n| `validate_uuid_policy` | UUID references | Fail if an inventory flow other than the Section 3 reference identity carries an unverified UUID; unresolved atomic flow names remain UUID-blank until exact Tiangong verification. | — |\n| `validate_mass_balance` | Each process | Fail negative masses or unexplained duplicate counting; flag any material mass residual outside the facility's documented scale uncertainty. | — |\n| `validate_moisture_quality` | Finished product | Fail if the declared moisture result is absent or checked against an averaged or wrong species/form/class requirement; for representative *V. planifolia* whole Class I, require 30–36% w/w. | `codex-rep25-sch-vanilla` |\n| `validate_pest_extraneous` | Finished product | Require live-insect count and applicable extraneous-matter result; the cited Codex table sets live insects to zero for covered forms. | `codex-rep25-sch-vanilla` |\n| `validate_packaging` | Packaging | Fail if gross and net product mass are conflated or if the active package configuration lacks component-level masses. | `fao-vanilla-postharvest`; `codex-rep25-sch-vanilla` |\n| `validate_used_utility_coverage` | Utilities and direct emissions | Fail when operating or purchase records show a fuel, steam, refrigerant, cleaning chemical, or direct emission that has no specific atomic row and collection method. | `iso-14044-2006` |\n| `validate_source_closure` | Evidence | Fail if a non-empty source id in a rule or card is absent from Section 11, or if a quantitative external range lacks its cited source. | — |\n| `validate_protocol_coverage` | Collected/calculated rows | Fail if a `collected_record` or `calculated_from_collection` card lacks a matching collection protocol and required raw fields. | — |\n\n"
       headings:
@@ -2240,12 +2240,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 83727
-              line: 1543
+              offset: 87205
+              line: 1681
               column: 1
             end:
-              offset: 83749
-              line: 1543
+              offset: 87227
+              line: 1681
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2264,363 +2264,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_fresh_pod_start"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 7892
-          line: 78
+          offset: 7964
+          line: 82
           column: 1
         end:
-          offset: 8150
-          line: 78
+          offset: 8222
+          line: 82
           column: 259
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete_curing_chain"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 8151
-          line: 79
+          offset: 8223
+          line: 83
           column: 1
         end:
-          offset: 8465
-          line: 79
+          offset: 8537
+          line: 83
           column: 315
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_selected_form"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 8466
-          line: 80
+          offset: 8538
+          line: 84
           column: 1
         end:
-          offset: 8688
-          line: 80
+          offset: 8760
+          line: 84
           column: 223
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_extract_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 8689
-          line: 81
+          offset: 8761
+          line: 85
           column: 1
         end:
-          offset: 8928
-          line: 81
+          offset: 9000
+          line: 85
           column: 240
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_used_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 8929
-          line: 82
+          offset: 9001
+          line: 86
           column: 1
         end:
-          offset: 9290
-          line: 82
+          offset: 9362
+          line: 86
           column: 362
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_waste_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 9291
-          line: 83
+          offset: 9363
+          line: 87
           column: 1
         end:
-          offset: 9517
-          line: 83
+          offset: 9589
+          line: 87
           column: 227
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_separation"
       identity_kind: "explicit"
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 68954
-          line: 1492
+          offset: 71959
+          line: 1628
           column: 1
         end:
-          offset: 69252
-          line: 1492
+          offset: 72257
+          line: 1628
           column: 299
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_common_curing_mass"
       identity_kind: "explicit"
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 69253
-          line: 1493
+          offset: 72258
+          line: 1629
           column: 1
         end:
-          offset: 69558
-          line: 1493
+          offset: 72563
+          line: 1629
           column: 306
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_value_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 69559
-          line: 1494
+          offset: 72564
+          line: 1630
           column: 1
         end:
-          offset: 69870
-          line: 1494
+          offset: 72875
+          line: 1630
           column: 312
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 69871
-          line: 1495
+          offset: 72876
+          line: 1631
           column: 1
         end:
-          offset: 70149
-          line: 1495
+          offset: 73154
+          line: 1631
           column: 279
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_shared_sanitation"
       identity_kind: "explicit"
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 70150
-          line: 1496
+          offset: 73155
+          line: 1632
           column: 1
         end:
-          offset: 70403
-          line: 1496
+          offset: 73408
+          line: 1632
           column: 254
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 83822
-          line: 1547
+          offset: 87300
+          line: 1685
           column: 1
         end:
-          offset: 84050
-          line: 1547
+          offset: 87528
+          line: 1685
           column: 229
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_chain"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 84051
-          line: 1548
+          offset: 87529
+          line: 1686
           column: 1
         end:
-          offset: 84318
-          line: 1548
+          offset: 87796
+          line: 1686
           column: 268
     - pointer: "/validation_rules/2"
       rule_id: "validate_form_gate"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 84319
-          line: 1549
+          offset: 87797
+          line: 1687
           column: 1
         end:
-          offset: 84581
-          line: 1549
+          offset: 88059
+          line: 1687
           column: 263
     - pointer: "/validation_rules/3"
       rule_id: "validate_extraction_excluded"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 84582
-          line: 1550
+          offset: 88060
+          line: 1688
           column: 1
         end:
-          offset: 84829
-          line: 1550
+          offset: 88307
+          line: 1688
           column: 248
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 84830
-          line: 1551
+          offset: 88308
+          line: 1689
           column: 1
         end:
-          offset: 85033
-          line: 1551
+          offset: 88511
+          line: 1689
           column: 204
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_policy"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 85034
-          line: 1552
+          offset: 88512
+          line: 1690
           column: 1
         end:
-          offset: 85264
-          line: 1552
+          offset: 88742
+          line: 1690
           column: 231
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 85265
-          line: 1553
+          offset: 88743
+          line: 1691
           column: 1
         end:
-          offset: 85454
-          line: 1553
+          offset: 88932
+          line: 1691
           column: 190
     - pointer: "/validation_rules/7"
       rule_id: "validate_moisture_quality"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 85455
-          line: 1554
+          offset: 88933
+          line: 1692
           column: 1
         end:
-          offset: 85724
-          line: 1554
+          offset: 89202
+          line: 1692
           column: 270
     - pointer: "/validation_rules/8"
       rule_id: "validate_pest_extraneous"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 85725
-          line: 1555
+          offset: 89203
+          line: 1693
           column: 1
         end:
-          offset: 85938
-          line: 1555
+          offset: 89416
+          line: 1693
           column: 214
     - pointer: "/validation_rules/9"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 85939
-          line: 1556
+          offset: 89417
+          line: 1694
           column: 1
         end:
-          offset: 86150
-          line: 1556
+          offset: 89628
+          line: 1694
           column: 212
     - pointer: "/validation_rules/10"
       rule_id: "validate_used_utility_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 86151
-          line: 1557
+          offset: 89629
+          line: 1695
           column: 1
         end:
-          offset: 86407
-          line: 1557
+          offset: 89885
+          line: 1695
           column: 257
     - pointer: "/validation_rules/11"
       rule_id: "validate_source_closure"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 86408
-          line: 1558
+          offset: 89886
+          line: 1696
           column: 1
         end:
-          offset: 86589
-          line: 1558
+          offset: 90067
+          line: 1696
           column: 182
     - pointer: "/validation_rules/12"
       rule_id: "validate_protocol_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 86590
-          line: 1559
+          offset: 90068
+          line: 1697
           column: 1
         end:
-          offset: 86784
-          line: 1559
+          offset: 90262
+          line: 1697
           column: 195
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6447"
+      unit_id: "normative_6519"
       source_span:
         start:
-          offset: 6447
-          line: 63
-          column: 1
-        end:
-          offset: 6468
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6447"
-      source_span:
-        start:
-          offset: 6496
+          offset: 6519
           line: 67
           column: 1
         end:
-          offset: 7819
-          line: 74
+          offset: 6540
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6519"
+      source_span:
+        start:
+          offset: 6568
+          line: 71
+          column: 1
+        end:
+          offset: 7891
+          line: 78
           column: 298
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68841"
+      unit_id: "normative_71846"
       source_span:
         start:
-          offset: 68841
-          line: 1488
+          offset: 71846
+          line: 1624
           column: 1
         end:
-          offset: 68881
-          line: 1488
+          offset: 71886
+          line: 1624
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_83727"
+      unit_id: "normative_87205"
       source_span:
         start:
-          offset: 83727
-          line: 1543
+          offset: 87205
+          line: 1681
           column: 1
         end:
-          offset: 83749
-          line: 1543
+          offset: 87227
+          line: 1681
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2629,5 +2629,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3c0c093876be2e4c8fe1ba297709cbc4e9f997ccbb740e41ffdc92224a4c94ef"
-  generated_content_sha256: "sha256:f2251784c9c01438c3450c31a7ba629dacf81fa659bc8a0504e7ca0df000b726"
+    sha256: "sha256:22676ca8c915a9a4df462e2ee0e83178dc8fad5774989ee338f03dde68bb38d0"
+  generated_content_sha256: "sha256:4dfb22182a83130738b145b56e09744966c5989c808ca1cc68e2f802ad6017f1"

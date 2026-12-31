@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净肉质量，不含包装 |
 | How well | 经检验并合格，已声明物种和解剖部位，鲜或冷藏且从未冷冻，满足适用的卫生和交付温度规范 |
 | How long or cycle | 经过屠宰后分割包装设施的一个生产与交付批次 |
-| reference_flow_link | `delivered_deer_meat` 中的净包装肉输出 |
+| reference_flow_link | `delivered_deer_meat` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净肉质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 无骨鹿肉（鲜或冷藏） |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 哺乳动物常用名与学名；养殖或野生来源；胴体/大块分割肉输入路线；解剖部位；带骨状态；鲜或冷藏状态；从未冷冻确认；接收和交付温度；司法辖区温度限值；包装形式及组件材料；真空或气调状态；适用时的气调气体组成；净肉质量；设施及报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`delivered_deer_meat` 中的净包装肉输出
+
+计量口径　1 kg 净肉质量
 
 ## 4. 计量与单位规则
 
@@ -109,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量合格与不合格胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_identity`
@@ -124,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量合格与不合格大块分割肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_identity`
@@ -139,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量；无分表时采用有记录的总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -162,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量合格胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_identity`
@@ -177,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量合格大块分割肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_mass_identity`
@@ -194,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因和去向称量不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -217,7 +221,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `accepted_deer_carcass` 转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_yield`
@@ -232,7 +236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `accepted_deer_primal_cut` 转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_yield`
@@ -247,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或设备功率与运行小时的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -270,7 +274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明解剖部位和批次称量分割肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_yield`
@@ -285,7 +289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量骨质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_yield`
@@ -300,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量脂肪质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_yield`
@@ -315,7 +319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量修整物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_yield`
@@ -332,7 +336,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向称量废弃骨质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -347,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向称量废弃脂肪质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -362,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向称量废弃修整物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -377,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量体积按记录密度换算，或直接称量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_streams`
@@ -392,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因和处理去向称量不合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -415,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `cut_deer_meat` 转入清洗路线的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_washing`
@@ -430,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输送至产品清洗设备的用水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_washing`
@@ -445,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量清洗路线供应的冰
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_washing`
@@ -460,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或设备功率乘记录运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -483,7 +487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量清洗后肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_washing`
@@ -500,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清洗过程出口的分流废水计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_streams`
@@ -523,7 +527,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `cut_deer_meat` 直接转入预冷的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -538,7 +542,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `washed_deer_meat` 转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -553,7 +557,7 @@ sync_with: pcr.en-US.md
 - 数量规则：制冷分表读数；共享设备按计量产品质量-时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -568,7 +572,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购与充注补充质量同库存、回收和维修记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -583,7 +587,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购与充注补充质量同库存、回收和维修记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -598,7 +602,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购与充注补充质量同库存、回收和维修记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -613,7 +617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购与充注补充质量同库存、回收和维修记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -636,7 +640,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次称量冷藏肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigeration`
@@ -655,7 +659,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R717 补充量加有记录的库存减少量，减去回收或转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -670,7 +674,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R744 补充量加有记录的库存减少量，减去回收或转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -685,7 +689,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R134a 补充量加有记录的库存减少量，减去回收或转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -700,7 +704,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R404A 补充量加有记录的库存减少量，减去回收或转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigeration`
@@ -721,7 +725,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `chilled_deer_meat` 转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_components`
@@ -736,7 +740,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量，或设备功率乘记录运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -751,7 +755,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用袋质量减退回可用库存，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -766,7 +770,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用托盘质量减退回可用库存，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -781,7 +785,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用薄膜质量减退回可用库存，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -796,7 +800,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用吸水垫质量减退回可用库存，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -811,7 +815,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用纸箱质量减退回可用库存，并与交付箱数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -826,7 +830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用标签质量减退回可用库存，并与包装件数核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -841,7 +845,7 @@ sync_with: pcr.en-US.md
 - 数量规则：气瓶或散装表计领用量分配至合格气调包装件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_gases`
@@ -856,7 +860,7 @@ sync_with: pcr.en-US.md
 - 数量规则：气瓶或散装表计领用量分配至合格气调包装件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_gases`
@@ -871,7 +875,7 @@ sync_with: pcr.en-US.md
 - 数量规则：气瓶或散装表计领用量分配至合格气调包装件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_gases`
@@ -894,7 +898,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含所有包装组件的秤量净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -911,7 +915,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因和去向记录不合格净肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -926,7 +930,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废真空袋材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -941,7 +945,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废 PET 托盘材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -956,7 +960,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废聚乙烯薄膜
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -971,7 +975,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废吸水垫材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -986,7 +990,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按回收或处理去向称量废瓦楞纸板
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -1001,7 +1005,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向称量废纸标签材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -1024,7 +1028,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量清洁卫生用水，并与产品清洗用水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1039,7 +1043,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量或有记录的设备-时间计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -1054,7 +1058,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按记录压力、温度和凝结水返回基准计量外购蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1069,7 +1073,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量燃料体积并按供应商组分和低位热值换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1084,7 +1088,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或发票 LPG 质量并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1099,7 +1103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或发票柴油质量并调整库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1114,7 +1118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：化学品领用质量乘经核验有效浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1129,7 +1133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：化学品领用质量乘经核验有效浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1144,7 +1148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：化学品领用质量乘经核验有效浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1159,7 +1163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：化学品领用质量乘经核验有效浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1184,7 +1188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向计量分流清洁卫生废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_streams`
@@ -1199,7 +1203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量湿污泥，并记录干固体比例和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs_outputs`
@@ -1216,7 +1220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各燃料活动量乘经核验的司法辖区、燃料和技术特定 CO2 因子之和；仅在无更优因子时采用 IPCC 默认值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1231,7 +1235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各燃料活动量乘经核验的司法辖区、燃料和技术特定 CH4 因子之和；仅在无更优因子时采用 IPCC 默认值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1246,7 +1250,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各燃料活动量乘经核验的司法辖区、燃料和技术特定 N2O 因子之和；仅在无更优因子时采用 IPCC 默认值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_combustion`
@@ -1267,7 +1271,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从 `packaged_deer_meat` 转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -1282,7 +1286,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电量按成品暂存净肉质量-时间分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -1300,12 +1304,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品输出，为一种已声明鹿种和部位的包装鲜或冷藏肉，且从未冷冻。
 
+产出计量　不含包装的交付净肉质量；数据集精确归一化至 1 kg。
+
 - 选定流：无骨鹿肉（鲜或冷藏）
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：不含包装的交付净肉质量；数据集精确归一化至 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：精确 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -1322,7 +1328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因和处理去向记录不合格净肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_rejects`
@@ -1342,23 +1348,25 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_mass_identity` | `p01_receiving` | 鹿肉进料与合格肉 | 批次接收、检验和秤量记录 | 物种；学名；来源；胴体/大块路线；部位；带骨状态；鲜/冷藏；进料温度；毛重；皮重；净重；合格；不合格 | 校准秤具连接追溯与检验记录 | kg；摄氏度 | 每批 | 完整报告期 | 所有接收点 | 按声明路线汇总合格与不合格净质量并保留批次关联 | 秤具校准；供应商文件；检验处置；温度记录 |
-| `cp_process_electricity` | `p01_receiving`-`p07_dispatch` | 过程用电 | 电表与运行时间记录 | 电表起止；设备；额定功率；运行小时；共享负荷动因；产品质量 | 优先直接分表；否则采用有记录的设备-时间或因果分配 | kWh | 每批或计量间隔 | 完整报告期 | 所有纳入过程 | 按过程汇总；以披露的因果动因分配共享负荷 | 电表校准；发票核对；分配工作表 |
-| `cp_cutting_yield` | `p02_cutting` | 分割肉、骨、脂肪与修整物 | 批次质量平衡记录 | 输入路线；输入质量；部位身份；肉；回收骨；回收脂肪；回收修整物；废弃部分；不合格品；滴液 | 输入和各输出去向使用校准秤具 | kg 湿质量 | 每批或有覆盖证明的代表性活动 | 报告年内代表性运行期 | 所有分割线 | 汇总每项原子输出并计算无法解释的质量差 | 秤具校准；去向票据；批次核对 |
-| `cp_product_washing` | `p03_washing` | 条件性肉品清洗 | 路线标志、水表、冰领用、产品秤量和电力记录 | 是否清洗；肉进/出；水；冰；电；起止；废水 | 专用计量与批记录 | kg；m3；kWh | 每个清洗批次 | 报告期全部清洗事件 | 所有清洗设备 | 仅汇总适用批次；仅有路线证据时可为零 | 计量检查；清洁 SOP；批记录 |
-| `cp_refrigeration` | `p04_chilling` | 预冷、冷藏、制冷剂补充与泄漏 | 温度记录仪、电表、制冷剂库存/维修记录 | 肉进/出；产品温度与时间；储存小时；电；制冷剂身份；期初/期末库存；采购；充注；回收；转移 | 连续温度和电力记录加制冷剂质量核对 | kg；kWh；摄氏度；h | 温度连续；每次制冷剂维护事件 | 完整报告期 | 服务纳入肉品的全部系统 | 能源按产品质量-时间分配；各制冷剂单独计算 | 校准记录仪；分表；维修发票；气瓶称量；泄漏报警记录 |
-| `cp_packaging_components` | `p05_packaging` | 肉和每个包装组件 | 物料清单、库存领用、计数和秤量记录 | 肉进/出；包装路线；组件材料；件数；单件质量；期初/期末库存；采购；退回 | 已核验 BOM 与库存和包装件数核对 | kg；件 | 每个包装批次 | 完整报告期 | 所有包装线 | 分别计算每个组件质量；包装合计不得替代组件 | 供应商规格；秤量检查；库存核对 |
-| `cp_packaging_gases` | `p05_packaging` | 每种气调气体 | 气表或气瓶核对 | 气体身份；纯度；期初/期末库存；采购；压温换算；合格气调包装件 | 优先质量表计；否则气瓶库存核对 | kg | 每批或每次换瓶 | 报告期全部气调生产 | 所有气调包装线 | 各气体分别分配至合格气调产品 | 仪表校准；气瓶发票；气体组成检查 |
-| `cp_packaging_waste` | `p05_packaging` | 每种包装废物 | 废物秤量与去向记录 | 材料身份；质量；污染状态；去向；日期 | 按材料分流称量 | kg | 每次收集 | 完整报告期 | 所有包装线 | 按材料和去向分别汇总 | 称重单；回收商或处理收据 |
-| `cp_sanitation_inputs_outputs` | `p06_sanitation` | 水、蒸汽、化学品、废水和污泥 | 仪表、库存、配方及废物记录 | 水；蒸汽；化学品；有效浓度；领用质量；电；废水；污泥湿质量；干固体；去向 | 专用计量与库存核对；有效质量计算 | m3；MJ；kWh；kg | 每个清洁周期或计量间隔 | 完整报告期 | 所有纳入房间与设备 | 汇总每项原子化学品和输出；共享清洁按清洁面积-时间或生产质量分配并披露 | 仪表校准；SDS/产品规格；库存记录；处理票据 |
-| `cp_fuel_and_combustion` | `p06_sanitation` | 每种现场燃料及 CO2、CH4、N2O | 燃料计量/发票、库存、热值和排放因子记录 | 燃料身份；数量；期初/期末库存；低位热值；燃烧技术；因子来源；CO2；CH4；N2O | 核对每种燃料，再采用经核验的燃料与技术特定因子 | kg；MJ；kg 排放 | 每个计量间隔；年度核对 | 完整报告期 | 服务前景作业的全部固定燃烧 | 同一基本流求和前按燃料计算每种气体 | 发票；计量检查；供应商热值；因子版本；计算表 |
-| `cp_wastewater_streams` | `p02_cutting`; `p03_washing`; `p06_sanitation` | 含血排水、清洗废水和清洁卫生废水 | 分流流量计与采样记录 | 流身份；流量；质量换算密度；COD；总氮；总磷；处理去向 | 分开计量或经验证水量平衡；代表性采样 | m3；kg | 连续或每个排放批次 | 完整报告期 | 每个分流排水及处理路线 | 按流汇总；合并前必须保留来源数据 | 仪表校准；采样监管链；处理发票 |
-| `cp_waste_and_rejects` | `p01_receiving`; `p02_cutting`; `p05_packaging`; `p07_dispatch` | 不合格品和动物物料废物 | 秤量与处置记录 | 行身份；质量；原因；可食/共产品/废物状态；去向；日期 | 分流称量与处置日志 | kg | 每次事件 | 完整报告期 | 所有纳入过程 | 按原子行和去向汇总 | 秤量检查；不合格记录；去向收据 |
-| `cp_dispatch` | `p07_dispatch` | 参考产品交付 | 最终秤量、温度、标签、封口和发运记录 | 物种；学名；部位；带骨状态；净肉质量；包装；气氛；产品温度；时间；批次；客户/司法限值 | 校准终秤与产品温度测量 | kg；摄氏度 | 每个交付批次 | 完整报告期 | 所有厂门交付 | 汇总合格净肉质量；所有交换归一化至 1 kg | 秤具校准；温度校准；放行记录；标签复核 |
+| `cp_receiving_mass_identity` | `p01_receiving` | 鹿肉进料与合格肉 | 批次接收、检验和秤量记录 | 物种；学名；来源；胴体/大块路线；部位；带骨状态；鲜/冷藏；进料温度；毛重；皮重；净重；合格；不合格 | 校准秤具连接追溯与检验记录。按声明路线汇总合格与不合格净质量并保留批次关联 | kg；摄氏度 | 每批 | 完整报告期 | 所有接收点 | 每 1 kg 参考流 | 秤具校准；供应商文件；检验处置；温度记录 |
+| `cp_process_electricity` | `p01_receiving`-`p07_dispatch` | 过程用电 | 电表与运行时间记录 | 电表起止；设备；额定功率；运行小时；共享负荷动因；产品质量 | 优先直接分表；否则采用有记录的设备-时间或因果分配。按过程汇总；以披露的因果动因分配共享负荷 | kWh | 每批或计量间隔 | 完整报告期 | 所有纳入过程 | 每 1 kg 参考流 | 电表校准；发票核对；分配工作表 |
+| `cp_cutting_yield` | `p02_cutting` | 分割肉、骨、脂肪与修整物 | 批次质量平衡记录 | 输入路线；输入质量；部位身份；肉；回收骨；回收脂肪；回收修整物；废弃部分；不合格品；滴液 | 输入和各输出去向使用校准秤具。汇总每项原子输出并计算无法解释的质量差 | kg 湿质量 | 每批或有覆盖证明的代表性活动 | 报告年内代表性运行期 | 所有分割线 | 每 1 kg 参考流 | 秤具校准；去向票据；批次核对 |
+| `cp_product_washing` | `p03_washing` | 条件性肉品清洗 | 路线标志、水表、冰领用、产品秤量和电力记录 | 是否清洗；肉进/出；水；冰；电；起止；废水 | 专用计量与批记录。仅汇总适用批次；仅有路线证据时可为零 | kg；m3；kWh | 每个清洗批次 | 报告期全部清洗事件 | 所有清洗设备 | 每 1 kg 参考流 | 计量检查；清洁 SOP；批记录 |
+| `cp_refrigeration` | `p04_chilling` | 预冷、冷藏、制冷剂补充与泄漏 | 温度记录仪、电表、制冷剂库存/维修记录 | 肉进/出；产品温度与时间；储存小时；电；制冷剂身份；期初/期末库存；采购；充注；回收；转移 | 连续温度和电力记录加制冷剂质量核对。能源按产品质量-时间分配；各制冷剂单独计算 | kg；kWh；摄氏度；h | 温度连续；每次制冷剂维护事件 | 完整报告期 | 服务纳入肉品的全部系统 | 每 1 kg 参考流 | 校准记录仪；分表；维修发票；气瓶称量；泄漏报警记录 |
+| `cp_packaging_components` | `p05_packaging` | 肉和每个包装组件 | 物料清单、库存领用、计数和秤量记录 | 肉进/出；包装路线；组件材料；件数；单件质量；期初/期末库存；采购；退回 | 已核验 BOM 与库存和包装件数核对。分别计算每个组件质量；包装合计不得替代组件 | kg；件 | 每个包装批次 | 完整报告期 | 所有包装线 | 每 1 kg 参考流 | 供应商规格；秤量检查；库存核对 |
+| `cp_packaging_gases` | `p05_packaging` | 每种气调气体 | 气表或气瓶核对 | 气体身份；纯度；期初/期末库存；采购；压温换算；合格气调包装件 | 优先质量表计；否则气瓶库存核对。各气体分别分配至合格气调产品 | kg | 每批或每次换瓶 | 报告期全部气调生产 | 所有气调包装线 | 每 1 kg 参考流 | 仪表校准；气瓶发票；气体组成检查 |
+| `cp_packaging_waste` | `p05_packaging` | 每种包装废物 | 废物秤量与去向记录 | 材料身份；质量；污染状态；去向；日期 | 按材料分流称量。按材料和去向分别汇总 | kg | 每次收集 | 完整报告期 | 所有包装线 | 每 1 kg 参考流 | 称重单；回收商或处理收据 |
+| `cp_sanitation_inputs_outputs` | `p06_sanitation` | 水、蒸汽、化学品、废水和污泥 | 仪表、库存、配方及废物记录 | 水；蒸汽；化学品；有效浓度；领用质量；电；废水；污泥湿质量；干固体；去向 | 专用计量与库存核对；有效质量计算。汇总每项原子化学品和输出；共享清洁按清洁面积-时间或生产质量分配并披露 | m3；MJ；kWh；kg | 每个清洁周期或计量间隔 | 完整报告期 | 所有纳入房间与设备 | 每 1 kg 参考流 | 仪表校准；SDS/产品规格；库存记录；处理票据 |
+| `cp_fuel_and_combustion` | `p06_sanitation` | 每种现场燃料及 CO2、CH4、N2O | 燃料计量/发票、库存、热值和排放因子记录 | 燃料身份；数量；期初/期末库存；低位热值；燃烧技术；因子来源；CO2；CH4；N2O | 核对每种燃料，再采用经核验的燃料与技术特定因子。同一基本流求和前按燃料计算每种气体 | kg；MJ；kg 排放 | 每个计量间隔；年度核对 | 完整报告期 | 服务前景作业的全部固定燃烧 | 每 1 kg 参考流 | 发票；计量检查；供应商热值；因子版本；计算表 |
+| `cp_wastewater_streams` | `p02_cutting`; `p03_washing`; `p06_sanitation` | 含血排水、清洗废水和清洁卫生废水 | 分流流量计与采样记录 | 流身份；流量；质量换算密度；COD；总氮；总磷；处理去向 | 分开计量或经验证水量平衡；代表性采样。按流汇总；合并前必须保留来源数据 | m3；kg | 连续或每个排放批次 | 完整报告期 | 每个分流排水及处理路线 | 每 1 kg 参考流 | 仪表校准；采样监管链；处理发票 |
+| `cp_waste_and_rejects` | `p01_receiving`; `p02_cutting`; `p05_packaging`; `p07_dispatch` | 不合格品和动物物料废物 | 秤量与处置记录 | 行身份；质量；原因；可食/共产品/废物状态；去向；日期 | 分流称量与处置日志。按原子行和去向汇总 | kg | 每次事件 | 完整报告期 | 所有纳入过程 | 每 1 kg 参考流 | 秤量检查；不合格记录；去向收据 |
+| `cp_dispatch` | `p07_dispatch` | 参考产品交付 | 最终秤量、温度、标签、封口和发运记录 | 物种；学名；部位；带骨状态；净肉质量；包装；气氛；产品温度；时间；批次；客户/司法限值 | 校准终秤与产品温度测量。汇总合格净肉质量；所有交换归一化至 1 kg | kg；摄氏度 | 每个交付批次 | 完整报告期 | 所有厂门交付 | 每 1 kg 参考流 | 秤具校准；温度校准；放行记录；标签复核 |
 
 ### 计算规则
 

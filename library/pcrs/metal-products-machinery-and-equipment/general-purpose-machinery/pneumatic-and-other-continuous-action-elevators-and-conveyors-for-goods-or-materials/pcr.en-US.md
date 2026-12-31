@@ -37,11 +37,11 @@ This PCR excludes passenger lifts, escalators and moving walkways; intermittent 
 | How much | 1,000 kg of finished, saleable equipment at the manufacturer's factory gate |
 | How well | The declared equipment configuration meets its specified conveying capacity, conveying route, lift or horizontal distance, material or unit-load characteristics, power supply, controls, and applicable factory acceptance criteria |
 | How long or cycle | One factory-gate equipment product; design service life and duty class are declared but do not change the cradle-to-gate mass normalization |
-| reference_flow_link | The functional unit is realized by 1,000 kg of the reference product flow |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Pneumatic and other continuous action elevators and conveyors, for goods or materials `f7693db3-d2af-46be-88aa-8d3a4a4aa276` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This PCR excludes passenger lifts, escalators and moving walkways; intermittent 
 | Required qualifiers | conveyor technology; handled material or unit-load type and relevant properties; rated capacity; conveying length; lift height or route profile; duty class and operating mode; drive and power supply; control scope; equipment mass; included accessories and guards; surface-protection system; factory acceptance criteria; design service life; factory location and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by 1,000 kg of the reference product flow
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ The foreground boundary starts when purchased materials, components, fuels, util
 
 Carbon-steel plate crosses the site boundary for frames, housings, chutes, supports, or other fabricated members. Record the grade-specific received or bill-of-materials mass; the exact Tiangong flow UUID remains unresolved.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Carbon steel plate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured received mass assigned to the declared equipment configuration, adjusted for documented opening and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -117,12 +121,14 @@ Carbon-steel plate crosses the site boundary for frames, housings, chutes, suppo
 
 Electricity powers cutting, forming, welding, machining, extraction, and supporting fabrication operations within the reporting boundary.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to fabrication, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_energy`
@@ -132,12 +138,14 @@ Electricity powers cutting, forming, welding, machining, extraction, and support
 
 Industrial oxygen crosses the boundary when oxy-fuel cutting or another documented fabrication operation consumes it. Mark the row not applicable only when the declared fabrication route uses no oxygen.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Supplier delivery or flow-meter volume attributable to applicable fabrication operations at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -147,12 +155,14 @@ Industrial oxygen crosses the boundary when oxy-fuel cutting or another document
 
 Process water crosses the boundary when water-based cutting, cleaning, leak testing, or another fabrication operation consumes it. Do not use this row for once-through cooling water with a separately metered return.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or invoiced process-water mass attributable to fabrication, using a documented density conversion when the source record is volumetric
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_materials`
@@ -172,12 +182,14 @@ Process water crosses the boundary when water-based cutting, cleaning, leak test
 
 Steel scrap leaves fabrication for internal recovery, external recycling, or treatment. Record the measured outgoing mass and destination without crediting avoided primary steel in the foreground process.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Steel scrap `8658611f-0588-4eb7-9490-46bcd02b3c2f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or documented ferrous scrap leaving the fabrication process, net of internally reused offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_scrap`
@@ -195,12 +207,14 @@ Steel scrap leaves fabrication for internal recovery, external recycling, or tre
 
 Powder coating crosses the boundary when it is applied to the declared equipment. Record formulation, supplier, colour, reclaimed overspray treatment, and applied-route applicability.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Powder Coating `0c581697-0eed-4b86-a070-b94966eb7344`
 - Flow property / unit: Mass / kg
 - Amount rule: Issued powder mass less documented returned reusable powder, assigned to the declared equipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inputs`
@@ -210,12 +224,14 @@ Powder coating crosses the boundary when it is applied to the declared equipment
 
 Electricity powers pretreatment, extraction, coating application, curing auxiliaries, and other included finishing operations.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to included surface-finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_energy`
@@ -225,12 +241,14 @@ Electricity powers pretreatment, extraction, coating application, curing auxilia
 
 Gaseous natural gas crosses the boundary when an on-site curing or drying oven burns it. Record fuel composition, supplier, reference conditions, and metered volume; mark not applicable for non-gas routes.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural-gas volume attributable to included curing or drying operations at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_curing_gas`
@@ -252,12 +270,14 @@ Gaseous natural gas crosses the boundary when an on-site curing or drying oven b
 
 Direct fossil carbon dioxide crosses the elementary boundary when gaseous natural gas is burned on site for curing or drying. Do not include upstream electricity or fuel-supply emissions in this row.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from metered natural gas and documented fuel carbon composition using complete carbon-to-carbon-dioxide mass balance, adjusted for measured unburned carbon where applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_curing_gas`
@@ -273,12 +293,14 @@ Direct fossil carbon dioxide crosses the elementary boundary when gaseous natura
 
 The electric motor crosses the assembly boundary when it is supplied as part of the saleable equipment. Record manufacturer, model, rated output, efficiency class, motor type, and installed mass.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Electric motor `014f80a3-c257-425b-9b75-3e5a18573695`
 - Flow property / unit: Mass / kg
 - Amount rule: Bill-of-materials or weighed installed motor mass in the declared equipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -288,12 +310,14 @@ The electric motor crosses the assembly boundary when it is supplied as part of 
 
 An industrial gearbox crosses the assembly boundary when the mechanical conveying route includes a gearbox. Record gearbox model, ratio, rated torque, lubricant inclusion, and installed mass; the exact Tiangong flow UUID remains unresolved.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Industrial gearbox
 - Flow property / unit: Mass / kg
 - Amount rule: Bill-of-materials or weighed installed gearbox mass in the declared equipment configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -303,12 +327,14 @@ An industrial gearbox crosses the assembly boundary when the mechanical conveyin
 
 Vulcanized-rubber conveyor belting crosses the assembly boundary only for belt-based configurations. Record carcass, cover compound, width, length, thickness, supplier, and installed mass.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Conveyor or transmission belts or belting, of vulcanized rubber `1e587e97-03a2-4c50-8226-f8446a1dd1d9`
 - Flow property / unit: Mass / kg
 - Amount rule: Bill-of-materials or weighed installed conveyor-belt mass in the declared belt-conveyor configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_bom`
@@ -318,12 +344,14 @@ Vulcanized-rubber conveyor belting crosses the assembly boundary only for belt-b
 
 Electricity powers mechanical assembly, electrical integration, fastening, local lifting, and assembly-area tools attributable to the declared equipment.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered or allocated assembly electricity supported by equipment hours or production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_energy`
@@ -351,12 +379,14 @@ Electricity powers mechanical assembly, electrical integration, fastening, local
 
 Compressed air crosses the test boundary when pneumatic conveying performance, actuation, leakage, or cleaning is tested. Record pressure, air quality, reference conditions, test duration, and metered volume.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered compressed-air volume attributable to the declared equipment's factory tests at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_media`
@@ -366,12 +396,14 @@ Compressed air crosses the test boundary when pneumatic conveying performance, a
 
 Electricity powers unloaded and loaded functional tests, control verification, safety-function tests, and documented re-tests before release.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for factory acceptance tests and attributable re-tests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_energy`
@@ -381,12 +413,14 @@ Electricity powers unloaded and loaded functional tests, control verification, s
 
 A wooden packing case or crate crosses the boundary only when it is supplied with the equipment. Record wood product type, treatment, reusable-return status, and supplied mass.
 
+Source basis — per 1,000 kg finished equipment.
+
 - Selected flow: Packing cases, boxes, crates, drums and similar packings, of wood, cable-drums of wood `39feb4f9-43da-4106-aa3c-f52afb654078`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or supplier-documented mass of wooden packing cases or crates supplied with the declared equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished equipment
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_materials`
@@ -404,12 +438,14 @@ A wooden packing case or crate crosses the boundary only when it is supplied wit
 
 The complete tested and released equipment is the reference product. Record unpacked saleable mass; supplied packing remains a separate input row.
 
+Output measurement — 1,000 kg unpacked finished equipment after normalization from the measured saleable configuration mass.
+
 - Selected flow: Pneumatic and other continuous action elevators and conveyors, for goods or materials `f7693db3-d2af-46be-88aa-8d3a4a4aa276`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg unpacked finished equipment after normalization from the measured saleable configuration mass
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_mass`
@@ -430,21 +466,23 @@ The complete tested and released equipment is the reference product. Record unpa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_materials` | `material_fabrication` | carbon-steel plate, industrial oxygen, and process water inputs | Goods receipts, issue records, flow meters, and stock records | flow identity; grade or purity; supplier; quantity; unit; reference conditions for gases; opening stock; closing stock; work order | Reconcile receipts plus opening stock minus closing stock and documented transfers to the declared work order | kg or m3 as required by the row | Per receipt or meter interval, aggregated per work order | Representative production period covering the declared model | All fabrication areas and attributable subcontractors | Sum attributable quantities, convert under section 4, then normalize to 1,000 kg finished equipment | Supplier documents, calibrated meter records, stock reconciliation, and work-order traceability |
-| `cp_fabrication_energy` | `material_fabrication` | fabrication electricity | Submeter or facility electricity records and machine-hour allocation | meter start; meter end; kWh; machine; work order; operating hours; allocation driver | Prefer dedicated metering; otherwise allocate documented area or machine consumption using operating hours | kWh retained and converted to MJ | Meter interval not longer than one month | At least one representative continuous production year or the full campaign | Reporting site's fabrication operations | Subtract excluded loads, assign by causal driver, convert to MJ, and normalize to 1,000 kg finished equipment | Meter calibration, invoice reconciliation, and allocation worksheet |
-| `cp_fabrication_scrap` | `material_fabrication` | ferrous fabrication scrap | Scales, scrap tickets, and internal reuse records | scrap identity; mass; date; work order; destination; internally reused offcuts | Weigh outgoing scrap and subtract documented internal reuse without avoided-production credit | kg | Per shipment or production lot | Same period as material inputs | All fabrication scrap collection points | Sum attributable outgoing ferrous scrap and normalize to 1,000 kg finished equipment | Calibrated scale record, recycler ticket, and mass-balance reconciliation |
-| `cp_finishing_inputs` | `surface_finishing` | powder-coating input | Stores issue and return records | product identity; formulation; issued mass; returned reusable mass; work order; date | Net issued mass assigned to the declared work order | kg | Per batch or work order | Full finishing campaign for the declared model | On-site and attributable outsourced finishing | Issued mass minus documented reusable return, normalized to 1,000 kg finished equipment | Supplier specification, batch record, and stock reconciliation |
-| `cp_finishing_energy` | `surface_finishing` | finishing electricity | Submeter and equipment-run records | kWh; line; work order; operating time; standby time | Dedicated meter or causal allocation by line operating time | kWh retained and converted to MJ | Per meter interval or batch | Full finishing campaign for the declared model | Included on-site finishing line | Subtract unrelated loads, convert to MJ, and normalize to 1,000 kg finished equipment | Meter calibration and batch-to-work-order traceability |
-| `cp_curing_gas` | `surface_finishing` | curing natural gas and direct fossil carbon dioxide | Gas meter, supplier composition, and oven run records | m3; reference temperature; reference pressure; fuel composition; fossil carbon fraction; work order; operating time | Meter fuel attributable to curing and retain supplier composition needed for carbon balance | m3 for gas and kg for calculated carbon dioxide | Per meter interval or batch | Full applicable curing campaign | Included on-site gas-fired curing equipment | Normalize metered gas; calculate fossil carbon dioxide by carbon balance; normalize both to 1,000 kg finished equipment | Meter calibration, supplier fuel certificate, run log, and calculation worksheet |
-| `cp_assembly_bom` | `assembly_controls` | installed motor, gearbox, and conveyor belt | Released bill of materials, supplier records, and as-built configuration | component identity; model; specification; quantity; unit mass; installed mass; serial or lot; work order | Reconcile released bill of materials to as-built records and weigh when catalogue mass is configuration-dependent | kg | Per equipment configuration | All declared equipment units in the reporting sample | Reporting site and attributable preassembly | Sum installed mass by atomic component flow and normalize to 1,000 kg finished equipment | Approved bill of materials, as-built release, and supplier specification |
-| `cp_assembly_energy` | `assembly_controls` | assembly electricity | Submeter and tool or work-centre records | kWh; work centre; work order; operating hours; allocation driver | Dedicated meter or causal allocation by work-centre operating hours | kWh retained and converted to MJ | Meter interval not longer than one month | Representative production period | All included assembly and controls-integration areas | Assign attributable electricity, convert to MJ, and normalize to 1,000 kg finished equipment | Meter calibration, invoice reconciliation, and work-centre log |
-| `cp_test_media` | `testing_packing` | compressed air for testing | Flow meter and test record | m3; pressure; temperature; air quality; test id; equipment id; duration | Meter test air at the point of use and document reference-condition conversion | m3 | Per test | All acceptance tests and attributable re-tests in the reporting sample | Factory acceptance test area | Sum attributable volume at declared conditions and normalize to 1,000 kg finished equipment | Meter calibration and signed test record |
-| `cp_test_energy` | `testing_packing` | factory-test electricity | Test-bay submeter and test record | kWh; test id; equipment id; operating mode; duration; re-test reason | Read dedicated test-bay meter for each test or allocate by documented test duration and power | kWh retained and converted to MJ | Per test | All acceptance tests and attributable re-tests in the reporting sample | Factory acceptance test area | Sum attributable electricity, convert to MJ, and normalize to 1,000 kg finished equipment | Meter calibration and signed acceptance record |
-| `cp_packing_materials` | `testing_packing` | wooden packing crate | Packing list, supplier record, and scale | packing identity; material; treatment; reuse status; mass; equipment id | Weigh supplied packing or use supplier mass verified against packing configuration | kg | Per packed equipment unit | All supplied packing in the reporting sample | Final packing area and supplier-packed modules | Sum supplied crate mass and normalize to 1,000 kg finished equipment | Packing list, supplier specification, and scale record |
+| `cp_fabrication_materials` | `material_fabrication` | carbon-steel plate, industrial oxygen, and process water inputs | Goods receipts, issue records, flow meters, and stock records | flow identity; grade or purity; supplier; quantity; unit; reference conditions for gases; opening stock; closing stock; work order | Reconcile receipts plus opening stock minus closing stock and documented transfers to the declared work order. Sum attributable quantities, convert under section 4, then normalize to 1,000 kg finished equipment | kg or m3 as required by the row | Per receipt or meter interval, aggregated per work order | Representative production period covering the declared model | All fabrication areas and attributable subcontractors | per 1000 kg reference flow | Supplier documents, calibrated meter records, stock reconciliation, and work-order traceability |
+| `cp_fabrication_energy` | `material_fabrication` | fabrication electricity | Submeter or facility electricity records and machine-hour allocation | meter start; meter end; kWh; machine; work order; operating hours; allocation driver | Prefer dedicated metering; otherwise allocate documented area or machine consumption using operating hours. Subtract excluded loads, assign by causal driver, convert to MJ, and normalize to 1,000 kg finished equipment | kWh retained and converted to MJ | Meter interval not longer than one month | At least one representative continuous production year or the full campaign | Reporting site's fabrication operations | per 1000 kg reference flow | Meter calibration, invoice reconciliation, and allocation worksheet |
+| `cp_fabrication_scrap` | `material_fabrication` | ferrous fabrication scrap | Scales, scrap tickets, and internal reuse records | scrap identity; mass; date; work order; destination; internally reused offcuts | Weigh outgoing scrap and subtract documented internal reuse without avoided-production credit. Sum attributable outgoing ferrous scrap and normalize to 1,000 kg finished equipment | kg | Per shipment or production lot | Same period as material inputs | All fabrication scrap collection points | per 1000 kg reference flow | Calibrated scale record, recycler ticket, and mass-balance reconciliation |
+| `cp_finishing_inputs` | `surface_finishing` | powder-coating input | Stores issue and return records | product identity; formulation; issued mass; returned reusable mass; work order; date | Net issued mass assigned to the declared work order. Issued mass minus documented reusable return, normalized to 1,000 kg finished equipment | kg | Per batch or work order | Full finishing campaign for the declared model | On-site and attributable outsourced finishing | per 1000 kg reference flow | Supplier specification, batch record, and stock reconciliation |
+| `cp_finishing_energy` | `surface_finishing` | finishing electricity | Submeter and equipment-run records | kWh; line; work order; operating time; standby time | Dedicated meter or causal allocation by line operating time. Subtract unrelated loads, convert to MJ, and normalize to 1,000 kg finished equipment | kWh retained and converted to MJ | Per meter interval or batch | Full finishing campaign for the declared model | Included on-site finishing line | per 1000 kg reference flow | Meter calibration and batch-to-work-order traceability |
+| `cp_curing_gas` | `surface_finishing` | curing natural gas and direct fossil carbon dioxide | Gas meter, supplier composition, and oven run records | m3; reference temperature; reference pressure; fuel composition; fossil carbon fraction; work order; operating time | Meter fuel attributable to curing and retain supplier composition needed for carbon balance. Normalize metered gas; calculate fossil carbon dioxide by carbon balance; normalize both to 1,000 kg finished equipment | m3 for gas and kg for calculated carbon dioxide | Per meter interval or batch | Full applicable curing campaign | Included on-site gas-fired curing equipment | per 1000 kg reference flow | Meter calibration, supplier fuel certificate, run log, and calculation worksheet |
+| `cp_assembly_bom` | `assembly_controls` | installed motor, gearbox, and conveyor belt | Released bill of materials, supplier records, and as-built configuration | component identity; model; specification; quantity; unit mass; installed mass; serial or lot; work order | Reconcile released bill of materials to as-built records and weigh when catalogue mass is configuration-dependent. Sum installed mass by atomic component flow and normalize to 1,000 kg finished equipment | kg | Per equipment configuration | All declared equipment units in the reporting sample | Reporting site and attributable preassembly | per 1000 kg reference flow | Approved bill of materials, as-built release, and supplier specification |
+| `cp_assembly_energy` | `assembly_controls` | assembly electricity | Submeter and tool or work-centre records | kWh; work centre; work order; operating hours; allocation driver | Dedicated meter or causal allocation by work-centre operating hours. Assign attributable electricity, convert to MJ, and normalize to 1,000 kg finished equipment | kWh retained and converted to MJ | Meter interval not longer than one month | Representative production period | All included assembly and controls-integration areas | per 1000 kg reference flow | Meter calibration, invoice reconciliation, and work-centre log |
+| `cp_test_media` | `testing_packing` | compressed air for testing | Flow meter and test record | m3; pressure; temperature; air quality; test id; equipment id; duration | Meter test air at the point of use and document reference-condition conversion. Sum attributable volume at declared conditions and normalize to 1,000 kg finished equipment | m3 | Per test | All acceptance tests and attributable re-tests in the reporting sample | Factory acceptance test area | per 1000 kg reference flow | Meter calibration and signed test record |
+| `cp_test_energy` | `testing_packing` | factory-test electricity | Test-bay submeter and test record | kWh; test id; equipment id; operating mode; duration; re-test reason | Read dedicated test-bay meter for each test or allocate by documented test duration and power. Sum attributable electricity, convert to MJ, and normalize to 1,000 kg finished equipment | kWh retained and converted to MJ | Per test | All acceptance tests and attributable re-tests in the reporting sample | Factory acceptance test area | per 1000 kg reference flow | Meter calibration and signed acceptance record |
+| `cp_packing_materials` | `testing_packing` | wooden packing crate | Packing list, supplier record, and scale | packing identity; material; treatment; reuse status; mass; equipment id | Weigh supplied packing or use supplier mass verified against packing configuration. Sum supplied crate mass and normalize to 1,000 kg finished equipment | kg | Per packed equipment unit | All supplied packing in the reporting sample | Final packing area and supplier-packed modules | per 1000 kg reference flow | Packing list, supplier specification, and scale record |
 | `cp_product_mass` | `testing_packing` | finished reference product | Final scale, shipping record, and released configuration | equipment id; model; configuration; unpacked mass; packing mass; release status; date | Weigh released equipment without supplied packing or reconcile verified component masses when direct weighing is impracticable | kg | Per saleable equipment unit | All declared units or a justified representative sample | Final release point at the reporting factory | Sum unpacked saleable mass and normalize all inventory to exactly 1,000 kg reference product | Calibrated scale certificate, release record, and packing-mass reconciliation |
 
 ### Calculation Rules

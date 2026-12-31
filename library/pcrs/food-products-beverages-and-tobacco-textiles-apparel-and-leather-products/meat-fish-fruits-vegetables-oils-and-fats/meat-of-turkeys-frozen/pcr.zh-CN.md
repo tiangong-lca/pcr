@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 可销售冷冻火鸡肉净质量，不含包装 |
 | How well | 精确 CPC 21144 产品；满足冷冻状态及放行规格；申报产品形式、带骨状态、带皮状态、包装及排除项 |
 | How long or cycle | 一个放行生产批次；申报截至工厂门口交接的冻藏时长 |
-| reference_flow_link | 功能单位由下列唯一参考产品流对象实现 |
+| reference_flow_link | `packaging_reference_frozen_turkey_meat` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount / 参考数量 | 1 kg 放行净产品，不含包装 |
+| Reference amount / 参考数量 | 1 |
 | Reference product flow / 参考产品流 | Meat of turkeys, frozen `2cf4dbce-c2cf-4ca6-a1bc-5366fad13063` |
 | Reference flow property / 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group / 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers / 必需限定信息 | CPC 21144; turkey species identity; whole carcass or cut form; bone status; skin status; product composition; frozen-state criterion; product-core temperature measurement point; freezing technology; release temperature; frozen-storage temperature; frozen-storage duration; packaging configuration; packaging tare; facility geography; reporting period; edible-offal exclusion |
 
 构建前景数据包时，`必需限定信息` 中的每一项均须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中申报。缺失必需限定信息时，数据包的参考流定义不完整。
+
+产品及交付条件　功能单位由下列唯一参考产品流对象实现
+
+计量口径　1 kg 放行净产品，不含包装
 
 ## 4. 计量与单位规则
 
@@ -119,7 +123,7 @@ Live turkeys 作为一个具体输入跨越“活火鸡接收与暂养”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -134,7 +138,7 @@ Drinking water 作为一个具体输入跨越“活火鸡接收与暂养”过�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -149,7 +153,7 @@ Grid electricity 作为一个具体输入跨越“活火鸡接收与暂养”过
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -164,7 +168,7 @@ Natural gas 作为一个具体输入跨越“活火鸡接收与暂养”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -179,7 +183,7 @@ Diesel fuel 作为一个具体输入跨越“活火鸡接收与暂养”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -194,7 +198,7 @@ Liquefied petroleum gas 作为一个具体输入跨越“活火鸡接收与暂�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -222,7 +226,7 @@ Accepted live turkeys 作为一个具体输出跨越“活火鸡接收与暂养�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -240,7 +244,7 @@ Dead turkeys 作为一个具体输出跨越“活火鸡接收与暂养”过程�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -255,7 +259,7 @@ Turkey manure 作为一个具体输出跨越“活火鸡接收与暂养”过程
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -270,7 +274,7 @@ Contaminated wood-shaving litter 作为一个具体输出跨越“活火鸡接�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -285,7 +289,7 @@ Turkey lairage wastewater 作为一个具体输出跨越“活火鸡接收与暂
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -303,7 +307,7 @@ Ammonia to air 作为一个具体输出跨越“活火鸡接收与暂养”过�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -318,7 +322,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“活火鸡接收�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -333,7 +337,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“活火鸡接收与暂养
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -348,7 +352,7 @@ Sulfur oxides to air 作为一个具体输出跨越“活火鸡接收与暂养�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -363,7 +367,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
@@ -386,7 +390,7 @@ Accepted live turkeys 作为一个具体输入跨越“火鸡屠宰与胴体整�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -401,7 +405,7 @@ Process water 作为一个具体输入跨越“火鸡屠宰与胴体整理”过
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -416,7 +420,7 @@ Grid electricity 作为一个具体输入跨越“火鸡屠宰与胴体整理”
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -431,7 +435,7 @@ Purchased steam 作为一个具体输入跨越“火鸡屠宰与胴体整理”�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -446,7 +450,7 @@ Purchased hot water 作为一个具体输入跨越“火鸡屠宰与胴体整理
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -461,7 +465,7 @@ Natural gas 作为一个具体输入跨越“火鸡屠宰与胴体整理”过�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -476,7 +480,7 @@ Diesel fuel 作为一个具体输入跨越“火鸡屠宰与胴体整理”过�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -491,7 +495,7 @@ Liquefied petroleum gas 作为一个具体输入跨越“火鸡屠宰与胴体�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -519,7 +523,7 @@ Dressed turkey carcass, fresh 作为一个具体输出跨越“火鸡屠宰与�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -534,7 +538,7 @@ Turkey blood for recovery 作为一个具体输出跨越“火鸡屠宰与胴体
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -549,7 +553,7 @@ Turkey feathers for recovery 作为一个具体输出跨越“火鸡屠宰与胴
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -564,7 +568,7 @@ Turkey liver, edible 作为一个具体输出跨越“火鸡屠宰与胴体整�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -579,7 +583,7 @@ Turkey heart, edible 作为一个具体输出跨越“火鸡屠宰与胴体整�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -594,7 +598,7 @@ Turkey gizzard, edible 作为一个具体输出跨越“火鸡屠宰与胴体整
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -609,7 +613,7 @@ Turkey neck 作为一个具体输出跨越“火鸡屠宰与胴体整理”过�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -624,7 +628,7 @@ Turkey feet 作为一个具体输出跨越“火鸡屠宰与胴体整理”过�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -639,7 +643,7 @@ Recovered turkey fat 作为一个具体输出跨越“火鸡屠宰与胴体整�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -657,7 +661,7 @@ Waste turkey blood 作为一个具体输出跨越“火鸡屠宰与胴体整理�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -672,7 +676,7 @@ Waste turkey feathers 作为一个具体输出跨越“火鸡屠宰与胴体整�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -687,7 +691,7 @@ Condemned turkey liver 作为一个具体输出跨越“火鸡屠宰与胴体整
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -702,7 +706,7 @@ Condemned turkey heart 作为一个具体输出跨越“火鸡屠宰与胴体整
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -717,7 +721,7 @@ Condemned turkey gizzard 作为一个具体输出跨越“火鸡屠宰与胴体�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -732,7 +736,7 @@ Turkey lung waste 作为一个具体输出跨越“火鸡屠宰与胴体整理�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -747,7 +751,7 @@ Turkey kidney waste 作为一个具体输出跨越“火鸡屠宰与胴体整理
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -762,7 +766,7 @@ Turkey head waste 作为一个具体输出跨越“火鸡屠宰与胴体整理�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -777,7 +781,7 @@ Turkey stomach contents 作为一个具体输出跨越“火鸡屠宰与胴体�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -792,7 +796,7 @@ Turkey intestinal contents 作为一个具体输出跨越“火鸡屠宰与胴�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -807,7 +811,7 @@ Turkey intestinal tissue waste 作为一个具体输出跨越“火鸡屠宰与�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -822,7 +826,7 @@ Turkey fat waste 作为一个具体输出跨越“火鸡屠宰与胴体整理”
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -837,7 +841,7 @@ Condemned turkey carcass 作为一个具体输出跨越“火鸡屠宰与胴体�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_mass_balance`
@@ -852,7 +856,7 @@ Turkey slaughter wastewater, high organic load 作为一个具体输出跨越“
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastewater_records`
@@ -867,7 +871,7 @@ Turkey slaughter wastewater, ordinary load 作为一个具体输出跨越“火�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastewater_records`
@@ -885,7 +889,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“火鸡屠宰与�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -900,7 +904,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“火鸡屠宰与胴体整
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -915,7 +919,7 @@ Sulfur oxides to air 作为一个具体输出跨越“火鸡屠宰与胴体整�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -930,7 +934,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_utility_records`
@@ -953,7 +957,7 @@ Dressed turkey carcass, fresh 作为一个具体输入跨越“火鸡胴体分�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -968,7 +972,7 @@ Process water 作为一个具体输入跨越“火鸡胴体分割”过程边界
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -983,7 +987,7 @@ Grid electricity 作为一个具体输入跨越“火鸡胴体分割”过程边
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -998,7 +1002,7 @@ Purchased steam 作为一个具体输入跨越“火鸡胴体分割”过程边�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1013,7 +1017,7 @@ Purchased hot water 作为一个具体输入跨越“火鸡胴体分割”过程
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1028,7 +1032,7 @@ Natural gas 作为一个具体输入跨越“火鸡胴体分割”过程边界�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1056,7 +1060,7 @@ Turkey meat cuts, fresh 作为一个具体输出跨越“火鸡胴体分割”�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1071,7 +1075,7 @@ Turkey bone for recovery 作为一个具体输出跨越“火鸡胴体分割”�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1086,7 +1090,7 @@ Turkey skin for recovery 作为一个具体输出跨越“火鸡胴体分割”�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1101,7 +1105,7 @@ Turkey fat for recovery 作为一个具体输出跨越“火鸡胴体分割”�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1116,7 +1120,7 @@ Turkey meat trim for recovery 作为一个具体输出跨越“火鸡胴体分�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1134,7 +1138,7 @@ Turkey bone waste 作为一个具体输出跨越“火鸡胴体分割”过程�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1149,7 +1153,7 @@ Turkey skin waste 作为一个具体输出跨越“火鸡胴体分割”过程�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1164,7 +1168,7 @@ Turkey fat waste 作为一个具体输出跨越“火鸡胴体分割”过程边
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1179,7 +1183,7 @@ Turkey meat trim waste 作为一个具体输出跨越“火鸡胴体分割”过
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1194,7 +1198,7 @@ Turkey cutting wastewater 作为一个具体输出跨越“火鸡胴体分割”
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -1212,7 +1216,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“火鸡胴体分�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1227,7 +1231,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“火鸡胴体分割”过
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1242,7 +1246,7 @@ Sulfur oxides to air 作为一个具体输出跨越“火鸡胴体分割”过�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1257,7 +1261,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -1280,7 +1284,7 @@ Dressed turkey carcass, fresh 作为一个具体输入跨越“火鸡肉预冷�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -1295,7 +1299,7 @@ Turkey meat cuts, fresh 作为一个具体输入跨越“火鸡肉预冷与冻�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -1310,7 +1314,7 @@ Process water 作为一个具体输入跨越“火鸡肉预冷与冻结”过程
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1325,7 +1329,7 @@ Grid electricity 作为一个具体输入跨越“火鸡肉预冷与冻结”过
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1340,7 +1344,7 @@ Purchased steam 作为一个具体输入跨越“火鸡肉预冷与冻结”过�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1355,7 +1359,7 @@ Purchased hot water 作为一个具体输入跨越“火鸡肉预冷与冻结”
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1370,7 +1374,7 @@ Natural gas 作为一个具体输入跨越“火鸡肉预冷与冻结”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1385,7 +1389,7 @@ Diesel fuel 作为一个具体输入跨越“火鸡肉预冷与冻结”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1400,7 +1404,7 @@ Liquefied petroleum gas 作为一个具体输入跨越“火鸡肉预冷与冻�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1415,7 +1419,7 @@ Ammonia refrigerant, R717 作为一个具体输入跨越“火鸡肉预冷与冻
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1430,7 +1434,7 @@ Carbon dioxide refrigerant, R744 作为一个具体输入跨越“火鸡肉预�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1445,7 +1449,7 @@ Refrigerant R404A 作为一个具体输入跨越“火鸡肉预冷与冻结”�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1460,7 +1464,7 @@ Refrigerant R507A 作为一个具体输入跨越“火鸡肉预冷与冻结”�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1488,7 +1492,7 @@ Turkey carcass, frozen 作为一个具体输出跨越“火鸡肉预冷与冻结
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -1503,7 +1507,7 @@ Turkey meat cuts, frozen 作为一个具体输出跨越“火鸡肉预冷与冻�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -1521,7 +1525,7 @@ Off-specification frozen turkey meat 作为一个具体输出跨越“火鸡肉�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_mass_balance`
@@ -1536,7 +1540,7 @@ Used refrigeration compressor oil 作为一个具体输出跨越“火鸡肉预�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1551,7 +1555,7 @@ Turkey freezing defrost wastewater 作为一个具体输出跨越“火鸡肉预
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1569,7 +1573,7 @@ Ammonia, refrigerant, to air 作为一个具体输出跨越“火鸡肉预冷与
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1584,7 +1588,7 @@ Carbon dioxide, refrigerant-grade, to air 作为一个具体输出跨越“火�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1599,7 +1603,7 @@ Refrigerant R404A to air 作为一个具体输出跨越“火鸡肉预冷与冻�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1614,7 +1618,7 @@ Refrigerant R507A to air 作为一个具体输出跨越“火鸡肉预冷与冻�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_mass_balance`
@@ -1629,7 +1633,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“火鸡肉预冷�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1644,7 +1648,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“火鸡肉预冷与冻结
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1659,7 +1663,7 @@ Sulfur oxides to air 作为一个具体输出跨越“火鸡肉预冷与冻结�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1674,7 +1678,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_utility_records`
@@ -1697,7 +1701,7 @@ Turkey carcass, frozen 作为一个具体输入跨越“火鸡肉包装与冻藏
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_mass_records`
@@ -1712,7 +1716,7 @@ Turkey meat cuts, frozen 作为一个具体输入跨越“火鸡肉包装与冻�
 - 数量规则：依据称量后的批次转移记录计算数量，并在相应过程质量平衡中核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_mass_records`
@@ -1727,7 +1731,7 @@ Grid electricity 作为一个具体输入跨越“火鸡肉包装与冻藏”过
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1742,7 +1746,7 @@ Purchased steam 作为一个具体输入跨越“火鸡肉包装与冻藏”过�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1757,7 +1761,7 @@ Purchased hot water 作为一个具体输入跨越“火鸡肉包装与冻藏”
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1772,7 +1776,7 @@ Natural gas 作为一个具体输入跨越“火鸡肉包装与冻藏”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1787,7 +1791,7 @@ Diesel fuel 作为一个具体输入跨越“火鸡肉包装与冻藏”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1802,7 +1806,7 @@ Liquefied petroleum gas 作为一个具体输入跨越“火鸡肉包装与冻�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1817,7 +1821,7 @@ Ammonia refrigerant, R717 作为一个具体输入跨越“火鸡肉包装与冻
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1832,7 +1836,7 @@ Carbon dioxide refrigerant, R744 作为一个具体输入跨越“火鸡肉包�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1847,7 +1851,7 @@ Refrigerant R404A 作为一个具体输入跨越“火鸡肉包装与冻藏”�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1862,7 +1866,7 @@ Refrigerant R507A 作为一个具体输入跨越“火鸡肉包装与冻藏”�
 - 数量规则：按制冷剂种类记录可归属于指定设备的采购、充注、回收、退回及库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -1877,7 +1881,7 @@ Low-density polyethylene packaging bag 作为一个具体输入跨越“火鸡�
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1892,7 +1896,7 @@ Polyamide-polyethylene vacuum pouch 作为一个具体输入跨越“火鸡肉�
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1907,7 +1911,7 @@ Polypropylene packaging tray 作为一个具体输入跨越“火鸡肉包装与
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1922,7 +1926,7 @@ Corrugated fibreboard box 作为一个具体输入跨越“火鸡肉包装与冻
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1937,7 +1941,7 @@ High-density polyethylene reusable crate 作为一个具体输入跨越“火鸡
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1952,7 +1956,7 @@ Wood pallet 作为一个具体输入跨越“火鸡肉包装与冻藏”过程�
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1967,7 +1971,7 @@ Polypropylene strap 作为一个具体输入跨越“火鸡肉包装与冻藏”
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -1982,7 +1986,7 @@ Paper label 作为一个具体输入跨越“火鸡肉包装与冻藏”过程�
 - 数量规则：依据领用、退回、称量及重复使用记录，记录该包装部件的净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2005,12 +2009,14 @@ Paper label 作为一个具体输入跨越“火鸡肉包装与冻藏”过程�
 
 Meat of turkeys, frozen 作为一个具体输出跨越“火鸡肉包装与冻藏”过程边界。须以 `packaging_reference_frozen_turkey_meat` 独立记录，以保持适用的质量、能源、废物或排放平衡。
 
+产出计量　将放行净产品质量归一化为恰好 1 kg；产品质量中排除全部包装部件。
+
 - 选定流：冷冻火鸡肉 `2cf4dbce-c2cf-4ca6-a1bc-5366fad13063`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：将放行净产品质量归一化为恰好 1 kg；产品质量中排除全部包装部件。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release_mass_records`
@@ -2028,7 +2034,7 @@ Off-specification packaged frozen turkey meat 作为一个具体输出跨越“�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_release_mass_records`
@@ -2043,7 +2049,7 @@ Waste low-density polyethylene packaging bag 作为一个具体输出跨越“�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2058,7 +2064,7 @@ Waste polyamide-polyethylene vacuum pouch 作为一个具体输出跨越“火�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2073,7 +2079,7 @@ Waste polypropylene packaging tray 作为一个具体输出跨越“火鸡肉包
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2088,7 +2094,7 @@ Waste corrugated fibreboard box 作为一个具体输出跨越“火鸡肉包装
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2103,7 +2109,7 @@ Waste high-density polyethylene reusable crate 作为一个具体输出跨越“
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2118,7 +2124,7 @@ Waste wood pallet 作为一个具体输出跨越“火鸡肉包装与冻藏”�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2133,7 +2139,7 @@ Waste polypropylene strap 作为一个具体输出跨越“火鸡肉包装与冻
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2148,7 +2154,7 @@ Waste paper label 作为一个具体输出跨越“火鸡肉包装与冻藏”�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_records`
@@ -2163,7 +2169,7 @@ Used frozen-storage compressor oil 作为一个具体输出跨越“火鸡肉包
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2181,7 +2187,7 @@ Ammonia, refrigerant, to air 作为一个具体输出跨越“火鸡肉包装与
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2196,7 +2202,7 @@ Carbon dioxide, refrigerant-grade, to air 作为一个具体输出跨越“火�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2211,7 +2217,7 @@ Refrigerant R404A to air 作为一个具体输出跨越“火鸡肉包装与冻�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2226,7 +2232,7 @@ Refrigerant R507A to air 作为一个具体输出跨越“火鸡肉包装与冻�
 - 数量规则：按制冷剂种类以期初库存加采购量减期末库存、回收量及退回量计算释放，并与维护事件核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2241,7 +2247,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“火鸡肉包装�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2256,7 +2262,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“火鸡肉包装与冻藏
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2271,7 +2277,7 @@ Sulfur oxides to air 作为一个具体输出跨越“火鸡肉包装与冻藏�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2286,7 +2292,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_frozen_storage_utility_records`
@@ -2309,7 +2315,7 @@ Process water 作为一个具体输入跨越“工厂清洗与消毒”过程边
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2324,7 +2330,7 @@ Grid electricity 作为一个具体输入跨越“工厂清洗与消毒”过程
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2339,7 +2345,7 @@ Purchased steam 作为一个具体输入跨越“工厂清洗与消毒”过程�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2354,7 +2360,7 @@ Purchased hot water 作为一个具体输入跨越“工厂清洗与消毒”过
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2369,7 +2375,7 @@ Natural gas 作为一个具体输入跨越“工厂清洗与消毒”过程边�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2384,7 +2390,7 @@ Diesel fuel 作为一个具体输入跨越“工厂清洗与消毒”过程边�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2399,7 +2405,7 @@ Liquefied petroleum gas 作为一个具体输入跨越“工厂清洗与消毒�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2414,7 +2420,7 @@ Sodium hydroxide solution 作为一个具体输入跨越“工厂清洗与消毒
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2429,7 +2435,7 @@ Nitric acid solution 作为一个具体输入跨越“工厂清洗与消毒”�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2444,7 +2450,7 @@ Peracetic acid solution 作为一个具体输入跨越“工厂清洗与消毒�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2459,7 +2465,7 @@ Sodium hypochlorite solution 作为一个具体输入跨越“工厂清洗与消
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2474,7 +2480,7 @@ Benzalkonium chloride solution 作为一个具体输入跨越“工厂清洗与�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2506,7 +2512,7 @@ Sodium hydroxide cleaning wastewater 作为一个具体输出跨越“工厂清�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2521,7 +2527,7 @@ Nitric acid cleaning wastewater 作为一个具体输出跨越“工厂清洗与
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2536,7 +2542,7 @@ Peracetic acid disinfection wastewater 作为一个具体输出跨越“工厂�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2551,7 +2557,7 @@ Sodium hypochlorite disinfection wastewater 作为一个具体输出跨越“工
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2566,7 +2572,7 @@ Benzalkonium chloride disinfection wastewater 作为一个具体输出跨越“�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2581,7 +2587,7 @@ Final-rinse sanitation wastewater 作为一个具体输出跨越“工厂清洗�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2596,7 +2602,7 @@ Used cellulose cleaning cloth 作为一个具体输出跨越“工厂清洗与�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2611,7 +2617,7 @@ Waste high-density polyethylene chemical container 作为一个具体输出跨�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2629,7 +2635,7 @@ Carbon dioxide, fossil, to air 作为一个具体输出跨越“工厂清洗与�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2644,7 +2650,7 @@ Nitrogen oxides to air 作为一个具体输出跨越“工厂清洗与消毒”
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2659,7 +2665,7 @@ Sulfur oxides to air 作为一个具体输出跨越“工厂清洗与消毒”�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2674,7 +2680,7 @@ Particulate matter, less than 2.5 µm, to air 作为一个具体输出跨越“�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sanitation_records`
@@ -2697,7 +2703,7 @@ Grid electricity 作为一个具体输入跨越“场内废水处理”过程边
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2712,7 +2718,7 @@ Ferric chloride solution 作为一个具体输入跨越“场内废水处理”�
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2727,7 +2733,7 @@ Anionic polyacrylamide solution 作为一个具体输入跨越“场内废水处
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2742,7 +2748,7 @@ Sodium hydroxide solution 作为一个具体输入跨越“场内废水处理”
 - 数量规则：依据经校准计量、称量、发票、领用记录或库存核对记录，记录可归属于该批次的数量；该交换不存在时须说明不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2760,7 +2766,7 @@ Turkey lairage wastewater 作为一个具体输入跨越“场内废水处理”
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2775,7 +2781,7 @@ Turkey slaughter wastewater, high organic load 作为一个具体输入跨越“
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2790,7 +2796,7 @@ Turkey slaughter wastewater, ordinary load 作为一个具体输入跨越“场�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2805,7 +2811,7 @@ Turkey cutting wastewater 作为一个具体输入跨越“场内废水处理”
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2820,7 +2826,7 @@ Turkey freezing defrost wastewater 作为一个具体输入跨越“场内废水
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2835,7 +2841,7 @@ Sodium hydroxide cleaning wastewater 作为一个具体输入跨越“场内废�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2850,7 +2856,7 @@ Nitric acid cleaning wastewater 作为一个具体输入跨越“场内废水处
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2865,7 +2871,7 @@ Peracetic acid disinfection wastewater 作为一个具体输入跨越“场内�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2880,7 +2886,7 @@ Sodium hypochlorite disinfection wastewater 作为一个具体输入跨越“场
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2895,7 +2901,7 @@ Benzalkonium chloride disinfection wastewater 作为一个具体输入跨越“�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2910,7 +2916,7 @@ Final-rinse sanitation wastewater 作为一个具体输入跨越“场内废水�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2938,7 +2944,7 @@ Treated turkey-slaughterhouse effluent 作为一个具体输出跨越“场内�
 - 数量规则：直接记录该水流质量，或以有文件依据的流体密度将实测体积换算为质量；该水流须与其他废水流分开。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2953,7 +2959,7 @@ Dewatered biological sludge 作为一个具体输出跨越“场内废水处理�
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2968,7 +2974,7 @@ Coarse wastewater screenings 作为一个具体输出跨越“场内废水处理
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2983,7 +2989,7 @@ Dissolved-air-flotation turkey fat waste 作为一个具体输出跨越“场内
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -2998,7 +3004,7 @@ Wastewater-treatment grit 作为一个具体输出跨越“场内废水处理”
 - 数量规则：记录单独称量或以其他方式量化并送往申报去向的数量，同时保留去向证据。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -3016,7 +3022,7 @@ Water to receiving water 作为一个具体输出跨越“场内废水处理”�
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3031,7 +3037,7 @@ Chemical oxygen demand to water 作为一个具体输出跨越“场内废水处
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3046,7 +3052,7 @@ Biochemical oxygen demand, 5-day, to water 作为一个具体输出跨越“场�
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3061,7 +3067,7 @@ Total nitrogen to water 作为一个具体输出跨越“场内废水处理”�
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3076,7 +3082,7 @@ Total phosphorus to water 作为一个具体输出跨越“场内废水处理”
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3091,7 +3097,7 @@ Suspended solids to water 作为一个具体输出跨越“场内废水处理”
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3106,7 +3112,7 @@ Animal fat to water 作为一个具体输出跨越“场内废水处理”过程
 - 数量规则：依据时间匹配的排水流量和分析记录单独计算该排放，并保留采样点、方法及时间匹配信息。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_sampling`
@@ -3121,7 +3127,7 @@ Methane, biogenic, to air 作为一个具体输出跨越“场内废水处理”
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -3136,7 +3142,7 @@ Dinitrogen monoxide to air 作为一个具体输出跨越“场内废水处理�
 - 数量规则：依据采集的燃料、运行、监测或质量平衡记录，采用有文件依据的方法计算批次归属排放；不得与实测排放重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per 1 kg net frozen turkey meat reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment_records`
@@ -3159,24 +3165,26 @@ Dinitrogen monoxide to air 作为一个具体输出跨越“场内废水处理�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_lairage_records` | `live_turkey_receiving_lairage` | received_birds; drinking_water; utilities; mortality; manure; litter; wastewater; air_releases | weighbridge_log; bird_count_log; meter_log; waste_transfer_record | supplier_lot_id; bird_count; live_mass_kg; water_kg; electricity_kwh; fuel_kg; mortality_kg; manure_kg; litter_kg; wastewater_kg; operating_hours | 使用经校准的接收秤、计量表、库存核对、环境监测及去向记录。 | kg; kWh; count | per_batch | reporting_period | foreground_site | 将记录归属于接收批次，并通过放行产品质量归一化。 | 校准记录；批次核对；废物去向证据；监测方法 |
-| `cp_slaughter_utility_records` | `turkey_slaughter_dressing` | water; electricity; steam; hot_water; fuels; combustion_releases | meter_log; invoice; fuel_issue_log; stack_test | water_kg; electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; stack_result_kg | 优先使用过程计量表；否则以有文件依据的因果分配驱动因素核对设施记录。 | kg; kWh | per_batch_or_shift | reporting_period | foreground_site | 仅归属屠宰份额，并通过放行产品质量归一化。 | 计量覆盖；校准；发票核对；分配工作表 |
-| `cp_slaughter_mass_balance` | `turkey_slaughter_dressing` | live_birds; carcass; blood; feathers; named_organs; neck; feet; fat; contents; condemned_parts | batch_mass_balance | accepted_live_mass_kg; carcass_mass_kg; each_output_mass_kg; each_waste_mass_kg | 分别称量每一种具名产品、副产品及废物流，或依据可审计批次转移记录推导。 | kg | per_batch | reporting_period | foreground_site | 核对各独立具名流，不得将食用内脏并入参考产品。 | 秤校准；批次核对；去向记录 |
-| `cp_slaughter_wastewater_records` | `turkey_slaughter_dressing` | high_load_wastewater; ordinary_load_wastewater | flow_meter_log; segregation_log | stream_mass_kg; stream_volume_m3; density_kg_per_m3; segregation_period | 计量分流废水；仅可依据有文件支持的密度将实测体积换算为质量。 | kg; m3 | per_batch_or_day | reporting_period | foreground_site | 按与生产批次关联的时间、生产线或实测排水量归属。 | 流量计校准；密度依据；分流记录 |
-| `cp_cutting_records` | `turkey_carcass_cutting` | carcass; utilities; cuts; bone; skin; fat; trim; wastewater; combustion_releases | batch_mass_balance; meter_log; waste_transfer_record | carcass_mass_kg; utility_quantity; cut_mass_kg; each_recovery_mass_kg; each_waste_mass_kg; wastewater_kg | 使用分割线秤、计量表以及独立编码的回收或处置记录。 | kg; kWh | per_batch | reporting_period | foreground_site | 仅对实际分割产品纳入该过程，并通过放行产品质量归一化。 | 秤校准；计量记录；产品代码；去向证据 |
-| `cp_freezing_mass_balance` | `turkey_prechilling_freezing` | fresh_meat; frozen_meat; offspec_meat | batch_mass_balance; release_log | fresh_input_mass_kg; frozen_output_mass_kg; offspec_mass_kg; product_form; freezing_method | 按产品形式和冻结批次核对称量投入与冷冻产出。 | kg | per_batch | reporting_period | foreground_site | 各批次均通过放行参考产品净质量归一化。 | 秤校准；放行记录；批次核对 |
-| `cp_freezing_utility_records` | `turkey_prechilling_freezing` | water; electricity; steam; hot_water; fuels; defrost_wastewater; combustion_releases | meter_log; invoice; fuel_issue_log; defrost_log | water_kg; electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; defrost_wastewater_kg | 使用冻结系统及公用工程计量表；记录任何共用计量表分配。 | kg; kWh | per_freezing_campaign | reporting_period | foreground_site | 以计量或因果设备时间驱动因素将公用工程归属于冻结批次。 | 计量表校准；设备运行时间；分配工作表 |
-| `cp_refrigerant_mass_balance` | `turkey_prechilling_freezing` | refrigerant_makeup; refrigerant_release; compressor_oil | refrigerant_inventory; maintenance_log | refrigerant_identity; opening_stock_kg; purchases_kg; closing_stock_kg; recovered_kg; returned_kg; oil_waste_kg | 对每一种具名制冷剂建立专门质量平衡，并区分冻结设备与冻藏设备。 | kg | per_reporting_period | reporting_period | foreground_site | 将设备特定损失归属于相关生产批次，并通过放行质量归一化。 | 采购记录；维护记录；回收记录；签字核对表 |
-| `cp_frozen_storage_utility_records` | `turkey_packaging_frozen_storage` | electricity; steam; hot_water; fuels; refrigerant_makeup; refrigerant_release; compressor_oil | meter_log; fuel_issue_log; refrigerant_inventory; maintenance_log | electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; refrigerant_balance_fields; oil_waste_kg; storage_duration_h | 计量冻藏公用工程，并保留制冷剂特定库存及维护记录。 | kg; kWh; h | per_storage_campaign | reporting_period | foreground_site | 依据实测产品占用量及持续时间归属冻藏公用工程，并通过放行质量归一化。 | 计量表校准；占用日志；制冷剂核对；维护记录 |
-| `cp_packaging_material_records` | `turkey_packaging_frozen_storage` | packaging_inputs; packaging_wastes | stock_issue_record; packaging_specification; waste_transfer_record | packaging_component_id; material_identity; issued_mass_kg; returned_mass_kg; waste_mass_kg; reuse_cycles | 依据库存领用、称量及废物记录分别记录每个包装部件。 | kg; count | per_batch | reporting_period | foreground_site | 计算各部件净消耗质量；申报可重复使用物品的周转次数分配。 | 供应商规格；称量记录；库存核对；废物去向 |
-| `cp_release_mass_records` | `turkey_packaging_frozen_storage` | frozen_intermediate; released_reference_product; offspec_product | batch_release_log; scale_record | gross_mass_kg; packaging_tare_kg; net_released_mass_kg; frozen_state; product_form; offspec_mass_kg; storage_temperature; storage_duration | 通过经校准的放行称量扣除包装皮重后确定参考质量。 | kg | per_batch | reporting_period | foreground_site | 将归一化参考产出设为恰好 1 kg 放行净产品。 | 秤校准；皮重记录；放行证明；温度日志 |
-| `cp_cleaning_sanitation_records` | `plant_cleaning_sanitation` | water; electricity; steam; hot_water; fuels; named_chemicals; named_wastewaters; cleaning_wastes; combustion_releases | sanitation_log; meter_log; chemical_issue_log; waste_transfer_record | water_kg; utility_quantity; each_chemical_kg; formulation_concentration; each_wastewater_kg; cloth_waste_kg; container_waste_kg | 使用清洗消毒计划、计量、化学品领用记录、配方规格及独立编码的废物记录。 | kg; kWh | per_sanitation_cycle | reporting_period | foreground_site | 将清洗消毒活动归属于所清洁的生产线，并通过放行质量归一化。 | 计量表校准；化学品规格；清洗消毒验证；废物去向 |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | influent_streams; electricity; treatment_chemicals; treated_effluent; sludge; screenings; fat_waste; grit; air_releases | treatment_log; flow_meter_log; chemical_issue_log; waste_transfer_record | each_influent_mass_kg; electricity_kwh; each_chemical_kg; effluent_mass_kg; each_residue_mass_kg; methane_kg; nitrous_oxide_kg | 保持各进水流及处理化学品相互独立；按场内处理工艺测量处理产出与残余物。 | kg; kWh | per_day_or_batch | reporting_period | foreground_site | 依据实测进水负荷或其他有文件依据的因果驱动因素将处理归属于参考批次。 | 流量计校准；化学品记录；残余物去向；计算工作表 |
-| `cp_effluent_sampling` | `onsite_wastewater_treatment` | water_release; cod; bod5; total_nitrogen; total_phosphorus; suspended_solids; animal_fat | laboratory_result; discharge_flow_log | discharge_volume_m3; density_kg_per_m3; each_concentration_kg_per_m3; sample_time; sampling_point | 采用具有代表性的排放采样及经认可或有文件支持的分析方法，并匹配排水流量。 | kg; m3; kg_per_m3 | per_discharge_period | reporting_period | foreground_site | 依据匹配的浓度与流量记录分别计算每项污染物负荷。 | 实验室报告；方法标识；样品交接记录；流量计校准 |
+| `cp_receiving_lairage_records` | `live_turkey_receiving_lairage` | received_birds; drinking_water; utilities; mortality; manure; litter; wastewater; air_releases | weighbridge_log; bird_count_log; meter_log; waste_transfer_record | supplier_lot_id; bird_count; live_mass_kg; water_kg; electricity_kwh; fuel_kg; mortality_kg; manure_kg; litter_kg; wastewater_kg; operating_hours | 使用经校准的接收秤、计量表、库存核对、环境监测及去向记录。将记录归属于接收批次，并通过放行产品质量归一化。 | kg; kWh; count | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 校准记录；批次核对；废物去向证据；监测方法 |
+| `cp_slaughter_utility_records` | `turkey_slaughter_dressing` | water; electricity; steam; hot_water; fuels; combustion_releases | meter_log; invoice; fuel_issue_log; stack_test | water_kg; electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; stack_result_kg | 优先使用过程计量表；否则以有文件依据的因果分配驱动因素核对设施记录。仅归属屠宰份额，并通过放行产品质量归一化。 | kg; kWh | per_batch_or_shift | reporting_period | foreground_site | 每 1 kg 参考流 | 计量覆盖；校准；发票核对；分配工作表 |
+| `cp_slaughter_mass_balance` | `turkey_slaughter_dressing` | live_birds; carcass; blood; feathers; named_organs; neck; feet; fat; contents; condemned_parts | batch_mass_balance | accepted_live_mass_kg; carcass_mass_kg; each_output_mass_kg; each_waste_mass_kg | 分别称量每一种具名产品、副产品及废物流，或依据可审计批次转移记录推导。核对各独立具名流，不得将食用内脏并入参考产品。 | kg | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 秤校准；批次核对；去向记录 |
+| `cp_slaughter_wastewater_records` | `turkey_slaughter_dressing` | high_load_wastewater; ordinary_load_wastewater | flow_meter_log; segregation_log | stream_mass_kg; stream_volume_m3; density_kg_per_m3; segregation_period | 计量分流废水；仅可依据有文件支持的密度将实测体积换算为质量。按与生产批次关联的时间、生产线或实测排水量归属。 | kg; m3 | per_batch_or_day | reporting_period | foreground_site | 每 1 kg 参考流 | 流量计校准；密度依据；分流记录 |
+| `cp_cutting_records` | `turkey_carcass_cutting` | carcass; utilities; cuts; bone; skin; fat; trim; wastewater; combustion_releases | batch_mass_balance; meter_log; waste_transfer_record | carcass_mass_kg; utility_quantity; cut_mass_kg; each_recovery_mass_kg; each_waste_mass_kg; wastewater_kg | 使用分割线秤、计量表以及独立编码的回收或处置记录。仅对实际分割产品纳入该过程，并通过放行产品质量归一化。 | kg; kWh | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 秤校准；计量记录；产品代码；去向证据 |
+| `cp_freezing_mass_balance` | `turkey_prechilling_freezing` | fresh_meat; frozen_meat; offspec_meat | batch_mass_balance; release_log | fresh_input_mass_kg; frozen_output_mass_kg; offspec_mass_kg; product_form; freezing_method | 按产品形式和冻结批次核对称量投入与冷冻产出。各批次均通过放行参考产品净质量归一化。 | kg | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 秤校准；放行记录；批次核对 |
+| `cp_freezing_utility_records` | `turkey_prechilling_freezing` | water; electricity; steam; hot_water; fuels; defrost_wastewater; combustion_releases | meter_log; invoice; fuel_issue_log; defrost_log | water_kg; electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; defrost_wastewater_kg | 使用冻结系统及公用工程计量表；记录任何共用计量表分配。以计量或因果设备时间驱动因素将公用工程归属于冻结批次。 | kg; kWh | per_freezing_campaign | reporting_period | foreground_site | 每 1 kg 参考流 | 计量表校准；设备运行时间；分配工作表 |
+| `cp_refrigerant_mass_balance` | `turkey_prechilling_freezing` | refrigerant_makeup; refrigerant_release; compressor_oil | refrigerant_inventory; maintenance_log | refrigerant_identity; opening_stock_kg; purchases_kg; closing_stock_kg; recovered_kg; returned_kg; oil_waste_kg | 对每一种具名制冷剂建立专门质量平衡，并区分冻结设备与冻藏设备。将设备特定损失归属于相关生产批次，并通过放行质量归一化。 | kg | per_reporting_period | reporting_period | foreground_site | 每 1 kg 参考流 | 采购记录；维护记录；回收记录；签字核对表 |
+| `cp_frozen_storage_utility_records` | `turkey_packaging_frozen_storage` | electricity; steam; hot_water; fuels; refrigerant_makeup; refrigerant_release; compressor_oil | meter_log; fuel_issue_log; refrigerant_inventory; maintenance_log | electricity_kwh; steam_kg; hot_water_kg; natural_gas_kg; diesel_kg; lpg_kg; refrigerant_balance_fields; oil_waste_kg; storage_duration_h | 计量冻藏公用工程，并保留制冷剂特定库存及维护记录。依据实测产品占用量及持续时间归属冻藏公用工程，并通过放行质量归一化。 | kg; kWh; h | per_storage_campaign | reporting_period | foreground_site | 每 1 kg 参考流 | 计量表校准；占用日志；制冷剂核对；维护记录 |
+| `cp_packaging_material_records` | `turkey_packaging_frozen_storage` | packaging_inputs; packaging_wastes | stock_issue_record; packaging_specification; waste_transfer_record | packaging_component_id; material_identity; issued_mass_kg; returned_mass_kg; waste_mass_kg; reuse_cycles | 依据库存领用、称量及废物记录分别记录每个包装部件。计算各部件净消耗质量；申报可重复使用物品的周转次数分配。 | kg; count | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 供应商规格；称量记录；库存核对；废物去向 |
+| `cp_release_mass_records` | `turkey_packaging_frozen_storage` | frozen_intermediate; released_reference_product; offspec_product | batch_release_log; scale_record | gross_mass_kg; packaging_tare_kg; net_released_mass_kg; frozen_state; product_form; offspec_mass_kg; storage_temperature; storage_duration | 通过经校准的放行称量扣除包装皮重后确定参考质量。将归一化参考产出设为恰好 1 kg 放行净产品。 | kg | per_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 秤校准；皮重记录；放行证明；温度日志 |
+| `cp_cleaning_sanitation_records` | `plant_cleaning_sanitation` | water; electricity; steam; hot_water; fuels; named_chemicals; named_wastewaters; cleaning_wastes; combustion_releases | sanitation_log; meter_log; chemical_issue_log; waste_transfer_record | water_kg; utility_quantity; each_chemical_kg; formulation_concentration; each_wastewater_kg; cloth_waste_kg; container_waste_kg | 使用清洗消毒计划、计量、化学品领用记录、配方规格及独立编码的废物记录。将清洗消毒活动归属于所清洁的生产线，并通过放行质量归一化。 | kg; kWh | per_sanitation_cycle | reporting_period | foreground_site | 每 1 kg 参考流 | 计量表校准；化学品规格；清洗消毒验证；废物去向 |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | influent_streams; electricity; treatment_chemicals; treated_effluent; sludge; screenings; fat_waste; grit; air_releases | treatment_log; flow_meter_log; chemical_issue_log; waste_transfer_record | each_influent_mass_kg; electricity_kwh; each_chemical_kg; effluent_mass_kg; each_residue_mass_kg; methane_kg; nitrous_oxide_kg | 保持各进水流及处理化学品相互独立；按场内处理工艺测量处理产出与残余物。依据实测进水负荷或其他有文件依据的因果驱动因素将处理归属于参考批次。 | kg; kWh | per_day_or_batch | reporting_period | foreground_site | 每 1 kg 参考流 | 流量计校准；化学品记录；残余物去向；计算工作表 |
+| `cp_effluent_sampling` | `onsite_wastewater_treatment` | water_release; cod; bod5; total_nitrogen; total_phosphorus; suspended_solids; animal_fat | laboratory_result; discharge_flow_log | discharge_volume_m3; density_kg_per_m3; each_concentration_kg_per_m3; sample_time; sampling_point | 采用具有代表性的排放采样及经认可或有文件支持的分析方法，并匹配排水流量。依据匹配的浓度与流量记录分别计算每项污染物负荷。 | kg; m3; kg_per_m3 | per_discharge_period | reporting_period | foreground_site | 每 1 kg 参考流 | 实验室报告；方法标识；样品交接记录；流量计校准 |
 
 ### 计算规则
 

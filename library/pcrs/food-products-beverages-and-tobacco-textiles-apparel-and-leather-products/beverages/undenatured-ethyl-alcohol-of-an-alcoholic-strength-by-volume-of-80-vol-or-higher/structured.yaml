@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg"
   how_well: "Saleable product with measured alcoholic strength of at least 80% vol and declared product grade, water content or equivalent composition, and dispatch form"
   how_long_or_cycle: "One completed production campaign normalized from a continuous reporting period of at least 12 months, or a shorter representative period justified for a new or materially changed plant"
-  reference_flow_link: "Rectified ethanol 276f1cf5-0aa1-4d57-ad95-9dada6e043a0"
+  reference_flow_link: "reference_ethanol_output"
 system_boundary:
   rules:
     - rule_id: boundary_plant_gate
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific or representative datasets for each delivered feedstock, utility, chemical, enzyme, package, and transport service, with route and geography disclosed."
   disclosure: "Declare feedstock route, alcohol-strength method and value, water or composition basis, site boundary, outsourced operations, utility supply mode, co-product destinations, wastewater treatment, dispatch form, reporting period, estimates, and exclusions."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Rectified ethanol"
     uuid: "276f1cf5-0aa1-4d57-ad95-9dada6e043a0"
@@ -147,13 +147,13 @@ process_inventory:
           name: "Sugarcane juice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use this route-specific substrate only when sugarcane juice enters the foreground preparation process."
+          description: "Use this route-specific substrate only when sugarcane juice enters the foreground preparation process. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record receipt mass, soluble-solids or sugar content, moisture basis, supplier, and stock change."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,13 +166,13 @@ process_inventory:
           name: "Cane molasses"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use this atomic substrate only for a molasses-containing route."
+          description: "Use this atomic substrate only for a molasses-containing route. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record receipt mass, sugar concentration, moisture, grade, supplier, and stock change."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -185,13 +185,13 @@ process_inventory:
           name: "Maize grain"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use maize as one atomic feedstock for the declared starch route."
+          description: "Use maize as one atomic feedstock for the declared starch route. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record receipt mass, moisture, starch content, grade, supplier, and stock change."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,13 +204,13 @@ process_inventory:
           name: "Corn stover"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Use corn stover only for the declared lignocellulosic route and retain dry-matter and composition records."
+          description: "Use corn stover only for the declared lignocellulosic route and retain dry-matter and composition records. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record as-received and dry mass, moisture, carbohydrate and lignin composition, supplier, and stock change."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -223,13 +223,13 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record water added to milling, mashing, dilution, pretreatment, hydrolysis, or washing without including cooling water."
+          description: "Record water added to milling, mashing, dilution, pretreatment, hydrolysis, or washing without including cooling water. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter or reconcile water supplied to feed preparation by process area."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -242,13 +242,13 @@ process_inventory:
           name: "Sulfuric acid"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record sulfuric acid only when used for acid pretreatment, hydrolysis, or pH control."
+          description: "Record sulfuric acid only when used for acid pretreatment, hydrolysis, or pH control. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record delivered product mass, concentration, purpose, and batch or meter allocation."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -261,13 +261,13 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record sodium hydroxide only when used for conditioning, pH adjustment, or cleaning assigned to this process."
+          description: "Record sodium hydroxide only when used for conditioning, pH adjustment, or cleaning assigned to this process. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record delivered product mass, concentration, purpose, and batch allocation."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -280,13 +280,13 @@ process_inventory:
           name: "Alpha-amylase enzyme preparation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record alpha-amylase as a separate enzyme input for starch liquefaction."
+          description: "Record alpha-amylase as a separate enzyme input for starch liquefaction. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record formulated-product mass, activity, concentration, and batch dose."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -299,13 +299,13 @@ process_inventory:
           name: "Glucoamylase enzyme preparation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record glucoamylase separately when used for starch saccharification."
+          description: "Record glucoamylase separately when used for starch saccharification. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record formulated-product mass, activity, concentration, and batch dose."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -318,13 +318,13 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by conveying, milling, pumping, agitation, and preparation equipment."
+          description: "Record electricity used by conveying, milling, pumping, agitation, and preparation equipment. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use submetered electricity or documented equipment load and operating time."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -337,13 +337,13 @@ process_inventory:
           name: "Saturated process steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record purchased or on-site steam delivered to pretreatment, cooking, hydrolysis, or evaporation without aggregating it with fuel."
+          description: "Record purchased or on-site steam delivered to pretreatment, cooking, hydrolysis, or evaporation without aggregating it with fuel. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter steam or calculate from mass, pressure, condensate return, and verified enthalpy."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -362,14 +362,14 @@ process_inventory:
           name: "Prepared fermentable mash"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The prepared sugar-containing mash or hydrolysate is the single intermediate transferred to fermentation."
+          description: "The prepared sugar-containing mash or hydrolysate is the single intermediate transferred to fermentation. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record transfer mass, dry matter, fermentable-sugar concentration, temperature, and batch identity."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_batches
@@ -383,14 +383,14 @@ process_inventory:
           name: "Lignin-rich pretreatment solid residue"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record non-marketable solids removed from feed preparation as one wet or dry waste stream with destination and composition."
+          description: "Record non-marketable solids removed from feed preparation as one wet or dry waste stream with destination and composition. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record wet mass, dry matter, composition, recovery, storage change, and destination."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -402,14 +402,14 @@ process_inventory:
           name: "Feed-preparation wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater transferred from feed preparation to on-site or off-site treatment separately from solid residue."
+          description: "Record wastewater transferred from feed preparation to on-site or off-site treatment separately from solid residue. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter or reconcile discharge volume and retain sampled pollutant concentrations."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -422,13 +422,13 @@ process_inventory:
           name: "Particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record direct particulate emissions from dry grain receipt, handling, cleaning, and milling when those operations are foreground."
+          description: "Record direct particulate emissions from dry grain receipt, handling, cleaning, and milling when those operations are foreground. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use site measurements or a documented source-specific calculation; do not use the AP-42 distilled-spirits section as an amount factor."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -445,14 +445,14 @@ process_inventory:
           name: "Prepared fermentable mash"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Match this intermediate to the prepared fermentable mash transfer."
+          description: "Match this intermediate to the prepared fermentable mash transfer. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Reconcile paired transfer records, line hold-up, and losses by batch."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_batches
@@ -464,13 +464,13 @@ process_inventory:
           name: "Saccharomyces cerevisiae fermentation yeast"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record purchased or newly propagated fermentation yeast without double counting internal recycle."
+          description: "Record purchased or newly propagated fermentation yeast without double counting internal recycle. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record fresh or dry basis, culture source, propagated quantity, reuse, and batch dose."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -484,13 +484,13 @@ process_inventory:
           name: "Urea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record urea separately when used as fermentation nutrient."
+          description: "Record urea separately when used as fermentation nutrient. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record product mass, nitrogen content, purpose, and batch dose."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -503,13 +503,13 @@ process_inventory:
           name: "Diammonium phosphate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record diammonium phosphate separately when used as nutrient."
+          description: "Record diammonium phosphate separately when used as nutrient. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record product mass, nutrient concentration, purpose, and batch dose."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -522,13 +522,13 @@ process_inventory:
           name: "Polydimethylsiloxane antifoam"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this formulated antifoam only when used; do not group it with other process chemicals."
+          description: "Record this formulated antifoam only when used; do not group it with other process chemicals. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record formulated-product mass, concentration, and batch dose."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -541,13 +541,13 @@ process_inventory:
           name: "Cooling water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record net make-up cooling water assigned to fermentation, excluding recirculated internal flow."
+          description: "Record net make-up cooling water assigned to fermentation, excluding recirculated internal flow. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter make-up and blowdown and document the allocation of shared cooling systems."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -560,13 +560,13 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for agitation, pumping, cooling, cleaning, and controls assigned to fermentation."
+          description: "Record electricity for agitation, pumping, cooling, cleaning, and controls assigned to fermentation. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use submetering or documented equipment load and operating time."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -585,14 +585,14 @@ process_inventory:
           name: "Fermented ethanol broth"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the single broth transfer to distillation with its ethanol concentration and batch identity."
+          description: "Record the single broth transfer to distillation with its ethanol concentration and batch identity. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record transfer mass or volume and density, ethanol concentration, residual sugar, and temperature."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fermentation_records
@@ -606,14 +606,14 @@ process_inventory:
           name: "Spent fermentation yeast slurry"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record surplus yeast leaving fermentation after subtracting internal reuse."
+          description: "Record surplus yeast leaving fermentation after subtracting internal reuse. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record wet mass, dry matter, internal recycle, storage change, and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -626,13 +626,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record biogenic carbon dioxide vented from fermentation after any recovery."
+          description: "Record biogenic carbon dioxide vented from fermentation after any recovery. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Measure recovered and vented carbon dioxide or calculate from reconciled fermentable-carbon and product records with recovery explicitly subtracted."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -646,13 +646,13 @@ process_inventory:
           name: "Ethanol to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ethanol carried in fermentation vent gas as a separate elementary emission."
+          description: "Record ethanol carried in fermentation vent gas as a separate elementary emission. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use site measurement or a documented vent mass balance; do not apply beverage-aging factors."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -670,14 +670,14 @@ process_inventory:
           name: "Fermented ethanol broth"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Match this input to the fermented ethanol broth transfer."
+          description: "Match this input to the fermented ethanol broth transfer. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Reconcile paired transfer records, line hold-up, and measured ethanol concentration."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_distillation_records
@@ -690,13 +690,13 @@ process_inventory:
           name: "Saturated process steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record steam supplied to beer, stripping, rectification, or dehydration units separately from fuel."
+          description: "Record steam supplied to beer, stripping, rectification, or dehydration units separately from fuel. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter steam or calculate from mass, pressure, condensate return, and verified enthalpy."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -709,13 +709,13 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for pumps, vacuum, controls, cooling, and product-recovery equipment."
+          description: "Record electricity for pumps, vacuum, controls, cooling, and product-recovery equipment. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use submetering or documented equipment load and operating time."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -728,13 +728,13 @@ process_inventory:
           name: "Cooling water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record net make-up cooling water assigned to condensers and product recovery."
+          description: "Record net make-up cooling water assigned to condensers and product recovery. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter make-up and blowdown and document allocation of shared cooling systems."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -755,14 +755,14 @@ process_inventory:
           flow_ref:
             uuid: "276f1cf5-0aa1-4d57-ad95-9dada6e043a0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record conforming undenatured ethanol transferred from rectification to storage."
+          description: "Record conforming undenatured ethanol transferred from rectification to storage. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record net transfer mass, alcohol strength by volume, measurement temperature, water or composition result, and losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_distillation_records
@@ -775,14 +775,14 @@ process_inventory:
           name: "Fusel oil"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record recovered fusel oil as a separate co-product only when it has a documented destination outside the process."
+          description: "Record recovered fusel oil as a separate co-product only when it has a documented destination outside the process. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record recovered mass, composition, stock change, and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -795,14 +795,14 @@ process_inventory:
           name: "Whole stillage from ethanol distillation"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record distillation bottoms as whole stillage before any internal recycle or separation."
+          description: "Record distillation bottoms as whole stillage before any internal recycle or separation. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record wet mass, dry matter, composition, internal recycle, stock change, treatment, and destination."
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -816,13 +816,13 @@ process_inventory:
           name: "Ethanol to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ethanol in condenser and column vent losses separately from fermentation and storage losses."
+          description: "Record ethanol in condenser and column vent losses separately from fermentation and storage losses. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Measure vent emissions or calculate a documented recovery-system mass balance."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -836,13 +836,13 @@ process_inventory:
           name: "Acetaldehyde to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record direct acetaldehyde emissions when detected or required by the site emission inventory."
+          description: "Record direct acetaldehyde emissions when detected or required by the site emission inventory. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use source testing, continuous monitoring, or a documented site-specific calculation."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -859,14 +859,14 @@ process_inventory:
           name: "Rectified ethanol"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Match this input to rectified ethanol transferred from the recovery process."
+          description: "Match this input to rectified ethanol transferred from the recovery process. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Reconcile tank receipts, stock changes, quality holds, rework, and dispatch losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_storage_dispatch_records
@@ -878,13 +878,13 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for storage pumps, ventilation, loading, filling, and dispatch equipment."
+          description: "Record electricity for storage pumps, ventilation, loading, filling, and dispatch equipment. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use submetering or documented equipment load and operating time."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -897,13 +897,13 @@ process_inventory:
           name: "Nitrogen gas"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record nitrogen separately when tank blanketing is used."
+          description: "Record nitrogen separately when tank blanketing is used. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record metered or purchased quantity assigned to ethanol storage and loading."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -916,13 +916,13 @@ process_inventory:
           name: "Steel drum"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record one-way steel drums only when used for the declared dispatch form."
+          description: "Record one-way steel drums only when used for the declared dispatch form. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record drum count, verified unit mass, reuse status, and product allocation."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -935,13 +935,13 @@ process_inventory:
           name: "High-density polyethylene drum"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record one-way high-density polyethylene drums separately when used."
+          description: "Record one-way high-density polyethylene drums separately when used. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record drum count, verified unit mass, reuse status, and product allocation."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -962,13 +962,13 @@ process_inventory:
           flow_ref:
             uuid: "276f1cf5-0aa1-4d57-ad95-9dada6e043a0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the declared reference product leaving the production-site gate."
+          description: "This is the declared reference product leaving the production-site gate. Output measurement — Set to 1,000 kg of net conforming output after quality holds, stock changes, and dispatch losses. Source basis — 1,000 kg conforming undenatured ethanol at least 80% vol."
           amount:
-            expression: "Set to 1,000 kg of net conforming output after quality holds, stock changes, and dispatch losses."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg conforming undenatured ethanol at least 80% vol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -981,14 +981,14 @@ process_inventory:
           name: "Off-spec ethanol waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ethanol that leaves the product system for treatment or disposal; internal rework remains an internal transfer."
+          description: "Record ethanol that leaves the product system for treatment or disposal; internal rework remains an internal transfer. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record mass, alcohol strength, reason for rejection, rework, recovery, and final destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -1001,13 +1001,13 @@ process_inventory:
           name: "Ethanol to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record working, breathing, loading, and fugitive ethanol losses from storage and dispatch."
+          description: "Record working, breathing, loading, and fugitive ethanol losses from storage and dispatch. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use site measurement or a documented tank and loading mass balance; do not use beverage-aging factors."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1025,13 +1025,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record natural gas only for on-site combustion assigned to the ethanol system."
+          description: "Record natural gas only for on-site combustion assigned to the ethanol system. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record metered volume, standard conditions, lower or higher heating value, and allocation to utility output."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1044,13 +1044,13 @@ process_inventory:
           name: "Sugarcane bagasse fuel"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record bagasse separately when combusted on site for steam or cogeneration."
+          description: "Record bagasse separately when combusted on site for steam or cogeneration. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record wet and dry mass, moisture, heating value, internal origin or purchase, and allocation to utility output."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1063,13 +1063,13 @@ process_inventory:
           name: "Heavy fuel oil"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record heavy fuel oil separately when used as boiler or cogeneration fuel."
+          description: "Record heavy fuel oil separately when used as boiler or cogeneration fuel. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record delivered mass, heating value, sulfur content, stock change, and allocation to utility output."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1082,13 +1082,13 @@ process_inventory:
           name: "Ammonia refrigerant"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record ammonia make-up separately when an R717 refrigeration system is used."
+          description: "Record ammonia make-up separately when an R717 refrigeration system is used. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate make-up from purchases and beginning/end inventory and reconcile service recovery."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1101,13 +1101,13 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record sodium hydroxide separately when consumed in on-site wastewater treatment."
+          description: "Record sodium hydroxide separately when consumed in on-site wastewater treatment. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record delivered product mass, concentration, stock change, and treatment use."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1120,14 +1120,14 @@ process_inventory:
           name: "Ethanol-plant wastewater"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record the combined wastewater entering on-site treatment after preserving source-process records."
+          description: "Record the combined wastewater entering on-site treatment after preserving source-process records. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter influent volume and retain flow-weighted chemical oxygen demand, nitrogen, phosphorus, pH, and temperature."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -1145,14 +1145,14 @@ process_inventory:
           name: "Saturated process steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record steam generated on site as the single utility output paired to boiler or cogeneration inputs."
+          description: "Record steam generated on site as the single utility output paired to boiler or cogeneration inputs. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate from measured steam mass, pressure, temperature, feedwater, and condensate return; prevent double counting with purchased steam."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_meters
@@ -1165,14 +1165,14 @@ process_inventory:
           name: "Treated ethanol-plant wastewater"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record treated effluent leaving the site or transferred for further treatment."
+          description: "Record treated effluent leaving the site or transferred for further treatment. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Meter effluent volume and preserve discharge destination, permit point, and paired pollutant samples."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_records
@@ -1185,14 +1185,14 @@ process_inventory:
           name: "Ethanol-plant wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record dewatered or wet sludge leaving treatment separately from effluent."
+          description: "Record dewatered or wet sludge leaving treatment separately from effluent. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Record wet mass, dry matter, composition, storage change, and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -1205,13 +1205,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record fossil carbon dioxide from on-site combustion separately from biogenic carbon dioxide."
+          description: "Record fossil carbon dioxide from on-site combustion separately from biogenic carbon dioxide. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate from each fossil fuel record and documented carbon factor, subtracting captured carbon where applicable."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1224,13 +1224,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record biogenic carbon dioxide from bagasse or other biomass combustion separately from fermentation carbon dioxide."
+          description: "Record biogenic carbon dioxide from bagasse or other biomass combustion separately from fermentation carbon dioxide. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate from biomass fuel carbon records and documented factors, subtracting captured carbon where applicable."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1243,13 +1243,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record direct nitrogen oxides from on-site combustion as one pollutant exchange on the declared reporting basis."
+          description: "Record direct nitrogen oxides from on-site combustion as one pollutant exchange on the declared reporting basis. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use source testing, continuous monitoring, or fuel- and equipment-specific calculation with the reporting basis declared."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1263,13 +1263,13 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record sulfur dioxide from sulfur-bearing fuels as a separate elementary emission."
+          description: "Record sulfur dioxide from sulfur-bearing fuels as a separate elementary emission. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use source testing or a fuel sulfur mass balance with retention explicitly documented."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1283,13 +1283,13 @@ process_inventory:
           name: "Particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record stack particulate matter separately from grain-handling particulate emissions."
+          description: "Record stack particulate matter separately from grain-handling particulate emissions. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Use source testing, continuous monitoring, or equipment-specific calculation and state the particle-size basis."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1303,13 +1303,13 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record unrecovered R717 refrigerant loss as ammonia emitted to air."
+          description: "Record unrecovered R717 refrigerant loss as ammonia emitted to air. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate from refrigerant inventory, purchases, recovery, and service records."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1322,13 +1322,13 @@ process_inventory:
           name: "Chemical oxygen demand to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record chemical oxygen demand discharged in treated effluent as one elementary exchange."
+          description: "Record chemical oxygen demand discharged in treated effluent as one elementary exchange. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate flow-weighted load from paired effluent volume and representative concentration measurements."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1341,13 +1341,13 @@ process_inventory:
           name: "Total nitrogen to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record total nitrogen discharged in treated effluent separately from chemical oxygen demand and phosphorus."
+          description: "Record total nitrogen discharged in treated effluent separately from chemical oxygen demand and phosphorus. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate flow-weighted load from paired effluent volume and representative concentration measurements."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1361,13 +1361,13 @@ process_inventory:
           name: "Total phosphorus to water"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record total phosphorus discharged in treated effluent as a separate elementary exchange."
+          description: "Record total phosphorus discharged in treated effluent as a separate elementary exchange. Source basis — per 1,000 kg conforming ethanol."
           amount:
             expression: "Calculate flow-weighted load from paired effluent volume and representative concentration measurements."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming ethanol"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1406,156 +1406,156 @@ dataset_production:
       flow_role: "Feedstocks, nitrogen, and other received materials"
       record_type: "invoices, weighbridge tickets, tank gauges, inventory logs, certificates"
       raw_fields: "material identity; supplier; mass or volume; density; moisture or concentration; beginning and ending inventory; batch; date"
-      collection_method: "reconcile receipts plus beginning stock minus ending stock and transfers"
+      collection_method: "reconcile receipts plus beginning stock minus ending stock and transfers. aggregate by atomic material and route before reference normalization"
       unit: "native unit and kg"
       frequency: "each receipt and monthly close"
       temporal_coverage: "common reporting period"
       site_scope: "all included site operations"
-      aggregation_rule: "aggregate by atomic material and route before reference normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales or gauges; supplier certificate; inventory reconciliation"
     - protocol_id: cp_chemical_receipts
       process_id: "feedstock_preparation_fermentation_onsite_utilities_wastewater"
       flow_role: "Each enzyme, nutrient, antifoam, acid, alkali, or treatment chemical"
       record_type: "invoices, batch sheets, warehouse issues, formulation certificates"
       raw_fields: "chemical identity; formulated-product mass; active concentration or activity; purpose; batch; inventory"
-      collection_method: "reconcile receipts, issues, return, and stock; allocate only to the consuming process"
+      collection_method: "reconcile receipts, issues, return, and stock; allocate only to the consuming process. sum each chemical separately and normalize after stock reconciliation"
       unit: "kg formulated product and declared active basis"
       frequency: "each batch and monthly close"
       temporal_coverage: "common reporting period"
       site_scope: "all included process areas"
-      aggregation_rule: "sum each chemical separately and normalize after stock reconciliation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "product specification; batch record; inventory record"
     - protocol_id: cp_process_batches
       process_id: "feedstock_preparation"
       flow_role: "Prepared mash and internal transfers"
       record_type: "batch sheets, transfer meters, laboratory results"
       raw_fields: "transfer mass or volume; density; dry matter; fermentable sugar; temperature; batch id; losses"
-      collection_method: "pair source and destination records and reconcile line hold-up"
+      collection_method: "pair source and destination records and reconcile line hold-up. aggregate matched transfers without counting internal circulation"
       unit: "kg or m3 plus composition"
       frequency: "each batch"
       temporal_coverage: "common reporting period"
       site_scope: "all included preparation lines"
-      aggregation_rule: "aggregate matched transfers without counting internal circulation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated transfer meter; laboratory certificate; reconciliation"
     - protocol_id: cp_fermentation_records
       process_id: "fermentation"
       flow_role: "Fermentation inputs, broth, and yeast"
       record_type: "batch logs, tank gauges, laboratory analyses"
       raw_fields: "mash input; yeast dose; fermentation time; broth mass or volume; density; ethanol; residual sugar; recovered carbon dioxide"
-      collection_method: "reconcile each fermenter batch and product transfer"
+      collection_method: "reconcile each fermenter batch and product transfer. aggregate conforming batches and separately report aborted batches"
       unit: "kg or m3 plus concentration"
       frequency: "each batch"
       temporal_coverage: "common reporting period"
       site_scope: "all fermenters in scope"
-      aggregation_rule: "aggregate conforming batches and separately report aborted batches"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated tanks; laboratory method; batch approval"
     - protocol_id: cp_distillation_records
       process_id: "distillation_rectification"
       flow_role: "Broth, rectified ethanol, and recovery performance"
       record_type: "flowmeters, tank gauges, laboratory analyses, production logs"
       raw_fields: "broth input; ethanol concentration; product mass; alcohol strength; water or composition; temperature; reflux or recovery records; stillage"
-      collection_method: "reconcile ethanol and total mass through recovery and transfer"
+      collection_method: "reconcile ethanol and total mass through recovery and transfer. aggregate only output meeting the category threshold"
       unit: "kg and % vol"
       frequency: "each campaign or daily"
       temporal_coverage: "common reporting period"
       site_scope: "all recovery trains in scope"
-      aggregation_rule: "aggregate only output meeting the category threshold"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meter; alcohol-strength method; mass-balance closure"
     - protocol_id: cp_utility_meters
       process_id: "all_processes"
       flow_role: "Electricity, steam, water, and utility outputs"
       record_type: "meters, invoices, equipment runtime, steam logs"
       raw_fields: "meter id; start and end readings; process area; pressure; temperature; condensate; operating time; conversion factor"
-      collection_method: "use submeters first; otherwise calculate from verified load and operating time"
+      collection_method: "use submeters first; otherwise calculate from verified load and operating time. subtract internal circulation and allocate shared services with disclosed drivers"
       unit: "native utility unit"
       frequency: "continuous or each shift, monthly close"
       temporal_coverage: "common reporting period"
       site_scope: "all included meters and shared systems"
-      aggregation_rule: "subtract internal circulation and allocate shared services with disclosed drivers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; invoice reconciliation; engineering calculation"
     - protocol_id: cp_fuel_records
       process_id: "onsite_utilities_wastewater"
       flow_role: "Each on-site fuel"
       record_type: "flowmeters, weighbridge records, invoices, fuel certificates"
       raw_fields: "fuel identity; quantity; moisture; heating value; carbon and sulfur; stock change; boiler or turbine"
-      collection_method: "reconcile fuel receipt and consumption by equipment"
+      collection_method: "reconcile fuel receipt and consumption by equipment. aggregate each fuel separately and allocate to measured utility output"
       unit: "native unit, kg, and MJ"
       frequency: "each receipt and daily or monthly meter close"
       temporal_coverage: "common reporting period"
       site_scope: "all included combustion units"
-      aggregation_rule: "aggregate each fuel separately and allocate to measured utility output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meter; supplier certificate; stock reconciliation"
     - protocol_id: cp_refrigerant_records
       process_id: "onsite_utilities_wastewater"
       flow_role: "Ammonia refrigerant"
       record_type: "purchase, inventory, recovery, and maintenance logs"
       raw_fields: "refrigerant identity; initial and final charge; purchase; recovery; service addition; incident loss"
-      collection_method: "annual or campaign mass balance"
+      collection_method: "annual or campaign mass balance. purchases plus initial inventory minus recovery and final inventory"
       unit: "kg"
       frequency: "each service event and annual close"
       temporal_coverage: "common reporting period"
       site_scope: "all included R717 systems"
-      aggregation_rule: "purchases plus initial inventory minus recovery and final inventory"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "technician log; cylinder weights; incident record"
     - protocol_id: cp_storage_dispatch_records
       process_id: "storage_dispatch"
       flow_role: "Product storage, quality release, and dispatch"
       record_type: "tank gauges, weighbridge tickets, quality certificates, shipping records"
       raw_fields: "receipt; stock; rework; off-spec quantity; dispatched net mass; alcohol strength; temperature; package form"
-      collection_method: "reconcile tank movements and net dispatch"
+      collection_method: "reconcile tank movements and net dispatch. normalize only released product meeting at least 80% vol"
       unit: "kg and % vol"
       frequency: "each tank movement and shipment"
       temporal_coverage: "common reporting period"
       site_scope: "all product tanks and loading points"
-      aggregation_rule: "normalize only released product meeting at least 80% vol"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scale or tank; signed quality release; dispatch record"
     - protocol_id: cp_packaging_records
       process_id: "storage_dispatch"
       flow_role: "Each one-way packaging component"
       record_type: "purchase, issue, count, and unit-mass records"
       raw_fields: "package material; count; unit mass; reusable or one-way status; product allocation; waste count"
-      collection_method: "multiply verified count by unit mass and reconcile stock"
+      collection_method: "multiply verified count by unit mass and reconcile stock. report each component separately and exclude reusable assets unless consumed"
       unit: "item and kg"
       frequency: "each filling run and monthly close"
       temporal_coverage: "common reporting period"
       site_scope: "all packaging lines in scope"
-      aggregation_rule: "report each component separately and exclude reusable assets unless consumed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification; count reconciliation; sample weighing"
     - protocol_id: cp_waste_coproduct_records
       process_id: "all_processes"
       flow_role: "Each waste or co-product"
       record_type: "scales, tank gauges, manifests, invoices, destination records"
       raw_fields: "identity; wet mass; dry matter; composition; stock; destination; revenue; treatment"
-      collection_method: "reconcile generation, internal reuse, sale, treatment, and stock"
+      collection_method: "reconcile generation, internal reuse, sale, treatment, and stock. separate marketable output, internal recycle, and waste by destination"
       unit: "kg or m3"
       frequency: "each movement and monthly close"
       temporal_coverage: "common reporting period"
       site_scope: "all included waste and co-product stores"
-      aggregation_rule: "separate marketable output, internal recycle, and waste by destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated measure; signed manifest; buyer or treatment record"
     - protocol_id: cp_wastewater_records
       process_id: "all_processes"
       flow_role: "Wastewater, treated effluent, and water pollutants"
       record_type: "flowmeters, composite samples, laboratory reports, discharge records"
       raw_fields: "source; influent and effluent volume; COD; total nitrogen; total phosphorus; pH; temperature; sampling time"
-      collection_method: "pair representative concentration with flow over the same interval"
+      collection_method: "pair representative concentration with flow over the same interval. calculate flow-weighted loads; do not sum concentration values"
       unit: "m3 and kg pollutant"
       frequency: "continuous flow; representative composite sampling"
       temporal_coverage: "common reporting period"
       site_scope: "all included drains and discharge points"
-      aggregation_rule: "calculate flow-weighted loads; do not sum concentration values"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated flowmeter; accredited or documented laboratory method; permit record"
     - protocol_id: cp_direct_emissions
       process_id: "all_processes"
       flow_role: "Each direct air emission"
       record_type: "stack tests, continuous monitoring, vent flow and concentration, mass-balance inputs"
       raw_fields: "source id; pollutant; flow; concentration; operating time; fuel; recovery; method"
-      collection_method: "calculate each pollutant by source and reconcile recovered material"
+      collection_method: "calculate each pollutant by source and reconcile recovered material. sum each elementary flow separately after source-level calculation"
       unit: "kg"
       frequency: "monitoring or test frequency required by permit, plus annual close"
       temporal_coverage: "common reporting period"
       site_scope: "all included vents, stacks, tanks, and loading points"
-      aggregation_rule: "sum each elementary flow separately after source-level calculation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; test report; permit method; mass-balance evidence"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1628,6 +1628,15 @@ dataset_production:
       source_ids:
         - eu-environmental-footprint-2021
         - nrel-ethanol-design-2011
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product"
@@ -1731,19 +1740,19 @@ data_sources:
     used_for: "Verified sugarcane route decomposition, juice and molasses fermentation, yeast and urea, distillation, stillage/vinasse, bagasse cogeneration, and co-product system-expansion case"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:667d275c67e7be7439f803bd14cfdd684a78b0a2806952c2f1941de24efece14"
+  source_sha256: "sha256:ca5206f751841a4ec06d44c7b0b789f73d057f4f5502f95460b9218764bd008d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5825"
+    - unit_id: "normative_5868"
       family: "system_boundary"
       span:
         start:
-          offset: 5825
-          line: 59
+          offset: 5868
+          line: 61
           column: 1
         end:
-          offset: 8222
-          line: 79
+          offset: 8265
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_plant_gate` | Foreground dataset | Include route-specific substrate preparation, fermentation, distillation, rectification, product storage, dispatch preparation, on-site utilities, residue handling, and wastewater treatment operated by the reporting site. | `nrel-ethanol-design-2011`; `arcentales-bastidas-ethanol-lca-2022` |\n| `boundary_upstream_links` | Lifecycle model | Link separate upstream datasets for delivered feedstocks, enzymes, chemicals, fuels, electricity, water, packaging, and inbound transport; do not embed their production in the site foreground unless the site operates it. | `eu-environmental-footprint-2021` |\n| `boundary_product_exclusions` | Product identity | Exclude denaturing and any downstream blending, distribution, use, combustion, or end-of-life; exclude aging and beverage-specific finishing. | `unsd-cpc-3-0-24110`; `us-epa-ap42-distilled-spirits-1997` |\n| `boundary_complete_inventory` | Included processes | Record each material, utility, waste, co-product, and elementary emission as an atomic exchange; estimate or flag material missing flows rather than hiding them in an aggregated balance. | `eu-environmental-footprint-2021`; `nrel-ethanol-design-2011` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fermentable substrate or feedstock, utilities, chemicals, enzymes, and packaging delivered to the production site |\n| starting_condition_role | Background-to-foreground interface at site receipt |\n| product_classification_scope | Undenatured ethyl alcohol with actual alcoholic strength at least 80% vol |\n| recursive_input_rule | Purchased conforming ethanol entering redistillation, blending, or dispatch is linked as an upstream ethanol dataset; only the reporting site's additional operations remain foreground. |\n| upstream_dataset_requirement | Use supplier-specific or representative datasets for each delivered feedstock, utility, chemical, enzyme, package, and transport service, with route and geography disclosed. |\n| disclosure | Declare feedstock route, alcohol-strength method and value, water or composition basis, site boundary, outsourced operations, utility supply mode, co-product destinations, wastewater treatment, dispatch form, reporting period, estimates, and exclusions. |\n\n"
       headings:
@@ -1762,12 +1771,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5825
-              line: 59
+              offset: 5868
+              line: 61
               column: 1
             end:
-              offset: 5846
-              line: 59
+              offset: 5889
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1782,16 +1791,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55144"
+    - unit_id: "normative_57900"
       family: "allocation"
       span:
         start:
-          offset: 55144
-          line: 1095
+          offset: 57900
+          line: 1219
           column: 1
         end:
-          offset: 56575
-          line: 1104
+          offset: 59331
+          line: 1228
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-output foreground processes | First subdivide separately metered processes and internal transfers so ethanol, steam, electricity, stillage, fusel oil, carbon dioxide recovery, and other outputs receive only causally connected exchanges. | `eu-environmental-footprint-2021` |\n| `allocation_system_expansion` | Marketable co-products | Where subdivision is insufficient and a documented displaced product exists, apply system expansion or substitution and disclose the substituted function, market, quality, and sensitivity case. | `eu-environmental-footprint-2021`; `arcentales-bastidas-ethanol-lca-2022` |\n| `allocation_physical_then_economic` | Residual unresolved multifunctionality | If substitution is not justified, use a relevant physical causal relation; use economic allocation only when no defensible physical relation exists, with prices, period, geography, and sensitivity disclosed. | `eu-environmental-footprint-2021` |\n| `allocation_waste_or_coproduct` | Stillage, fusel oil, recovered carbon dioxide, lignin residue, and surplus energy | Classify each output by actual destination and marketability before allocation; do not grant a co-product credit to material sent for disposal or treatment. | `eu-environmental-footprint-2021`; `arcentales-bastidas-ethanol-lca-2022` |\n\n"
       headings:
@@ -1810,12 +1819,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55144
-              line: 1095
+              offset: 57900
+              line: 1219
               column: 1
             end:
-              offset: 55184
-              line: 1095
+              offset: 57940
+              line: 1219
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1830,16 +1839,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68700"
+    - unit_id: "normative_72369"
       family: "validation"
       span:
         start:
-          offset: 68700
-          line: 1148
+          offset: 72369
+          line: 1273
           column: 1
         end:
-          offset: 70816
-          line: 1161
+          offset: 74485
+          line: 1286
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference flow | Fail category conformance if the product is denatured, the measured alcoholic strength is below 80% vol, or the strength, temperature, and method are missing. | `unsd-cpc-3-0-24110` |\n| `validate_reference_amount` | Reference flow | Require exactly 1,000 kg net conforming output after stock change, off-spec product, and dispatch loss reconciliation. | `eu-environmental-footprint-2021` |\n| `validate_process_coverage` | Foreground dataset | Require feedstock preparation, fermentation, distillation and rectification, and storage/dispatch inventories; require each applicable on-site utility and wastewater process or an explicit linked external service. | `nrel-ethanol-design-2011` |\n| `validate_atomic_inventory` | Inventory rows | Reject aggregated selected-flow labels and require electricity, steam, each fuel, each refrigerant, each feedstock, each chemical, each package, each waste, and each elementary emission to remain separate. | `eu-environmental-footprint-2021` |\n| `validate_transfer_balance` | Internal intermediates | Require paired preparation-to-fermentation, fermentation-to-recovery, recovery-to-storage, and on-site steam transfers to reconcile after explicit loss and inventory change. | `nrel-ethanol-design-2011` |\n| `validate_mass_and_ethanol_balance` | Process and site totals | Require documented mass and ethanol-balance checks and investigation of material unexplained differences. | `eu-environmental-footprint-2021`; `nrel-ethanol-design-2011` |\n| `validate_emissions_wastewater` | Direct emissions and discharge | Require each applicable vent, stack, refrigerant loss, wastewater flow, COD, nitrogen, and phosphorus record or a documented not-applicable determination. | `nrel-ethanol-design-2011`; `us-epa-ap42-distilled-spirits-1997` |\n| `validate_allocation` | Multi-output processes | Reject unreported or unreproducible allocation and any credit assigned to an output sent for treatment or disposal. | `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -1858,12 +1867,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68700
-              line: 1148
+              offset: 72369
+              line: 1273
               column: 1
             end:
-              offset: 68722
-              line: 1148
+              offset: 72391
+              line: 1273
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1882,259 +1891,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_plant_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 5919
-          line: 63
+          offset: 5962
+          line: 65
           column: 1
         end:
-          offset: 6258
-          line: 63
+          offset: 6301
+          line: 65
           column: 340
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 6259
-          line: 64
+          offset: 6302
+          line: 66
           column: 1
         end:
-          offset: 6565
-          line: 64
+          offset: 6608
+          line: 66
           column: 307
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_product_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 6566
-          line: 65
+          offset: 6609
+          line: 67
           column: 1
         end:
-          offset: 6823
-          line: 65
+          offset: 6866
+          line: 67
           column: 258
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_complete_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 6824
-          line: 66
+          offset: 6867
+          line: 68
           column: 1
         end:
-          offset: 7131
-          line: 66
+          offset: 7174
+          line: 68
           column: 308
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_55144"
+      unit_id: "normative_57900"
       source_span:
         start:
-          offset: 55257
-          line: 1099
+          offset: 58013
+          line: 1223
           column: 1
         end:
-          offset: 55560
-          line: 1099
+          offset: 58316
+          line: 1223
           column: 304
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_system_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_55144"
+      unit_id: "normative_57900"
       source_span:
         start:
-          offset: 55561
-          line: 1100
+          offset: 58317
+          line: 1224
           column: 1
         end:
-          offset: 55891
-          line: 1100
+          offset: 58647
+          line: 1224
           column: 331
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_55144"
+      unit_id: "normative_57900"
       source_span:
         start:
-          offset: 55892
-          line: 1101
+          offset: 58648
+          line: 1225
           column: 1
         end:
-          offset: 56218
-          line: 1101
+          offset: 58974
+          line: 1225
           column: 327
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_or_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_55144"
+      unit_id: "normative_57900"
       source_span:
         start:
-          offset: 56219
-          line: 1102
+          offset: 58975
+          line: 1226
           column: 1
         end:
-          offset: 56573
-          line: 1102
+          offset: 59329
+          line: 1226
           column: 355
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 68795
-          line: 1152
+          offset: 72464
+          line: 1277
           column: 1
         end:
-          offset: 69019
-          line: 1152
+          offset: 72688
+          line: 1277
           column: 225
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 69020
-          line: 1153
+          offset: 72689
+          line: 1278
           column: 1
         end:
-          offset: 69225
-          line: 1153
+          offset: 72894
+          line: 1278
           column: 206
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 69226
-          line: 1154
+          offset: 72895
+          line: 1279
           column: 1
         end:
-          offset: 69523
-          line: 1154
+          offset: 73192
+          line: 1279
           column: 298
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 69524
-          line: 1155
+          offset: 73193
+          line: 1280
           column: 1
         end:
-          offset: 69816
-          line: 1155
+          offset: 73485
+          line: 1280
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "validate_transfer_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 69817
-          line: 1156
+          offset: 73486
+          line: 1281
           column: 1
         end:
-          offset: 70078
-          line: 1156
+          offset: 73747
+          line: 1281
           column: 262
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_ethanol_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 70079
-          line: 1157
+          offset: 73748
+          line: 1282
           column: 1
         end:
-          offset: 70316
-          line: 1157
+          offset: 73985
+          line: 1282
           column: 238
     - pointer: "/validation_rules/6"
       rule_id: "validate_emissions_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 70317
-          line: 1158
+          offset: 73986
+          line: 1283
           column: 1
         end:
-          offset: 70609
-          line: 1158
+          offset: 74278
+          line: 1283
           column: 293
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 70610
-          line: 1159
+          offset: 74279
+          line: 1284
           column: 1
         end:
-          offset: 70814
-          line: 1159
+          offset: 74483
+          line: 1284
           column: 205
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 5825
-          line: 59
+          offset: 5868
+          line: 61
           column: 1
         end:
-          offset: 5846
-          line: 59
+          offset: 5889
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5825"
+      unit_id: "normative_5868"
       source_span:
         start:
-          offset: 7159
-          line: 70
+          offset: 7202
+          line: 72
           column: 1
         end:
-          offset: 8220
-          line: 77
+          offset: 8263
+          line: 79
           column: 271
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55144"
+      unit_id: "normative_57900"
       source_span:
         start:
-          offset: 55144
-          line: 1095
+          offset: 57900
+          line: 1219
           column: 1
         end:
-          offset: 55184
-          line: 1095
+          offset: 57940
+          line: 1219
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68700"
+      unit_id: "normative_72369"
       source_span:
         start:
-          offset: 68700
-          line: 1148
+          offset: 72369
+          line: 1273
           column: 1
         end:
-          offset: 68722
-          line: 1148
+          offset: 72391
+          line: 1273
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2143,5 +2152,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:667d275c67e7be7439f803bd14cfdd684a78b0a2806952c2f1941de24efece14"
-  generated_content_sha256: "sha256:8f91373ca9b08bfa60101996867d19b2ee81321ff2b2fdcddd4344f09c2bed00"
+    sha256: "sha256:ca5206f751841a4ec06d44c7b0b789f73d057f4f5502f95460b9218764bd008d"
+  generated_content_sha256: "sha256:09ba03c8c83b03c4935a9308cae1659fcfa0c096e1d8055d37cdf80ee1065173"

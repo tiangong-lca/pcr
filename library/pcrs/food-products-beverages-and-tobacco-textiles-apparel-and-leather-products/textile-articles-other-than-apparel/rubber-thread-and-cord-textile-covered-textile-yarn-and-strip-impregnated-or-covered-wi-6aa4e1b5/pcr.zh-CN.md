@@ -33,11 +33,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量，不含包装。 |
 | How well | 符合已声明的路线、基材、包覆或涂层配方、尺寸或线密度、包覆结构或干涂层上浆量、水分状态和适用测试规格。 |
 | How long or cycle | 一个工厂门生产批次；不表示使用阶段服务。 |
-| reference_flow_link | 一个精确的 CPC 27992 产品输出，归一化为 1 kg 产品净质量。 |
+| reference_flow_link | `covered_thread_reference_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg 可销售产品净质量 |
+| Reference amount | 1 |
 | Reference product flow | Rubber thread and cord, textile covered, textile yarn and strip, impregnated or covered with rubber or plastics `45e76d26-21e8-40f1-af58-1cc181d6832f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers | production route; substrate form and fibre family; rubber or plastic family and formulation identifier; textile-cover construction when applicable; linear density or gauge or dimensions; dry cover or coating mass fraction or pickup; product processing and test history; moisture condition; net and gross mass; packaging specification; production site and geography and time period |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流注释、产品描述或等效数据包字段中声明。缺少限定信息会导致该数据包的参考流不完整。
+
+产品及交付条件　一个精确的 CPC 27992 产品输出，归一化为 1 kg 产品净质量。
+
+计量口径　1 kg 可销售产品净质量
 
 ## 4. 计量与单位规则
 
@@ -99,13 +105,15 @@ sync_with: pcr.en-US.md
 
 裸橡胶线作为待机械包覆的弹性芯材跨越前景边界。根据生产批次记录其配方、线规、水分状态和供给质量。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：Bare vulcanized rubber thread
 - 流属性/单位：Mass / kg
 - 数量规则：记录批次特定的消耗质量，扣除单独记录的退回或可复用芯材。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_materials`
 - 来源：`usitc-rubber-thread-1992`
@@ -114,13 +122,15 @@ sync_with: pcr.en-US.md
 
 缠绕在橡胶芯上的具体纱线作为单一原子材料输入。记录纤维类别、纱线结构、线密度和实际消耗质量。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：Textile covering yarn
 - 流属性/单位：Mass / kg
 - 数量规则：记录生产批次发料质量减去实测可复用退料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_materials`
 - 来源：`usitc-rubber-thread-1992`
@@ -129,13 +139,15 @@ sync_with: pcr.en-US.md
 
 包覆、卷绕、检验和包装设备所用电力与所有热燃料分别记录。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先使用路线特定计量；否则使用设备功率和运行时间记录分配经核对的电表总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_energy`
 - 来源：`eu-textiles-bat-2022`
@@ -144,13 +156,15 @@ sync_with: pcr.en-US.md
 
 包覆线产品实际消耗的瓦楞纸板运输箱作为独立包装输入记录。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：Corrugated board box
 - 流属性/单位：Mass / kg
 - 数量规则：记录纸箱数量乘以核实的单件质量，并按期初和期末库存调整。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_materials`
 - 来源：`eu-pef-2021-2279`
@@ -167,12 +181,16 @@ sync_with: pcr.en-US.md
 
 这是该路线的可销售产品输出和定量参考。精确天工身份已通过 state100 核验为 Product flow、CPC 27992、Mass 和 kg。
 
+计量依据　记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：橡胶线和绳，已涂面的纺织品，已用橡胶或塑料浸渍或涂覆的线和纱条 `45e76d26-21e8-40f1-af58-1cc181d6832f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 可销售纺织材料包覆橡胶线或绳净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_output_waste`
@@ -184,13 +202,15 @@ sync_with: pcr.en-US.md
 
 离开过程的未污染或受污染包覆纱边角料分别计量，并指定有文件证明的处理去向。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：Textile yarn offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：称量或核对批次特定边角料；扣除未跨越边界并直接返回同一过程的材料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -199,13 +219,15 @@ sync_with: pcr.en-US.md
 
 复合产品边角料和不合格包覆线与纯包覆纱废物分开记录，因为二者组成和处理选择不同。
 
+原始记录基准　每 1 kg 纺织材料包覆橡胶线或绳净输出。
+
 - 选定流：Textile-covered rubber thread offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量离开前景过程的边角料和不合格品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 纺织材料包覆橡胶线或绳净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_covering_output_waste`
 - 来源：`usitc-rubber-thread-1992`
@@ -222,13 +244,15 @@ sync_with: pcr.en-US.md
 
 仅当处理产品为纱线时记录此基材。必须声明纤维类别、纱线结构、线密度、水分状态和供给质量。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：Uncoated textile yarn
 - 流属性/单位：Mass / kg
 - 数量规则：记录批次特定消耗质量并扣除实测可复用退料；纺织扁条作为基材时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
 - 来源：`eu-textiles-bat-2022`
@@ -237,13 +261,15 @@ sync_with: pcr.en-US.md
 
 仅当处理产品为纺织扁条时记录此基材。必须声明纤维类别、结构、宽度、厚度、水分状态和供给质量。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：Uncoated textile strip
 - 流属性/单位：Mass / kg
 - 数量规则：记录批次特定消耗质量并扣除实测可复用退料；纺织纱线作为基材时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
 - 来源：`eu-textiles-bat-2022`
@@ -252,13 +278,15 @@ sync_with: pcr.en-US.md
 
 应用天然橡胶胶乳配方时记录该具体输入。报告配方标识、干固体、水、稳定剂和其他已声明组分，不得把配方作为未说明的化学品集合。
 
+原始记录基准　每 1 kg 橡胶浸渍或包覆纺织品净输出。
+
 - 选定流：Natural rubber latex compound
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次和配方记录接收态批次质量及干固体分数；纯塑料产品标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 橡胶浸渍或包覆纺织品净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
 - 来源：`eu-textiles-bat-2022`; `usitc-rubber-thread-1992`
@@ -267,13 +295,15 @@ sync_with: pcr.en-US.md
 
 应用 PVC 塑料配方时记录该具体输入。报告树脂牌号、增塑剂和助剂体系、固含量及供给状态；使用其他聚合物时，所生产数据集必须另设对应原子流。
 
+原始记录基准　每 1 kg PVC 包覆纺织品净输出。
+
 - 选定流：Polyvinyl chloride coating compound
 - 流属性/单位：Mass / kg
 - 数量规则：根据配方和发料记录接收态批次质量及固体分数；无 PVC 时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg PVC 包覆纺织品净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
 - 来源：`eu-textiles-bat-2022`
@@ -282,13 +312,15 @@ sync_with: pcr.en-US.md
 
 加入涂层液或用于路线特定清洗的水作为单一场址输入记录，并纳入水量平衡。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：过程用水
 - 流属性/单位：Water volume / m3
 - 数量规则：记录归属于涂层路线的计量或批次体积输入，扣除从未跨越过程边界的内部回收水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_utilities`
 - 来源：`eu-textiles-bat-2022`
@@ -297,13 +329,15 @@ sync_with: pcr.en-US.md
 
 混合、浸渍或涂层、通风、卷绕、检验和包装所用电力与燃料分别计量。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先使用路线特定计量；否则使用设备功率和运行时间记录分配经核对的电表总量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_utilities`
 - 来源：`eu-textiles-bat-2022`
@@ -312,13 +346,15 @@ sync_with: pcr.en-US.md
 
 用于路线特定干燥或固化热设备的天然气在适用时记录，且不得与电力或另一种燃料合并。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：记录涂层路线的交付体积及热值或直接能量计量；未使用时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_utilities`
 - 来源：`eu-textiles-bat-2022`
@@ -327,13 +363,15 @@ sync_with: pcr.en-US.md
 
 处理后纱线或扁条产品实际消耗的瓦楞纸板运输箱作为独立包装输入记录。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：Corrugated board box
 - 流属性/单位：Mass / kg
 - 数量规则：记录纸箱数量乘以核实的单件质量，并按期初和期末库存调整。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_materials`
 - 来源：`eu-pef-2021-2279`
@@ -355,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录已声明水分状态下的合格产品净质量，并归一化为 1 kg。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 可销售橡胶或塑料处理纺织纱线或扁条净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
@@ -367,13 +405,15 @@ sync_with: pcr.en-US.md
 
 未使用或废弃的天然橡胶涂层液是配方特定废物，与塑料糊和废水分别记录。
 
+原始记录基准　每 1 kg 橡胶处理纺织品净输出。
+
 - 选定流：Spent natural rubber coating liquor
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量，或根据核实的容器质量和固含量记录计算；无天然橡胶涂层液时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 橡胶处理纺织品净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -382,13 +422,15 @@ sync_with: pcr.en-US.md
 
 未使用或废弃的 PVC 糊是配方特定废物，与橡胶涂层液和废水分别记录。
 
+原始记录基准　每 1 kg PVC 包覆纺织品净输出。
+
 - 选定流：Spent PVC coating paste
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量，或根据核实的容器质量和固含量记录计算；无 PVC 糊时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg PVC 包覆纺织品净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -397,13 +439,15 @@ sync_with: pcr.en-US.md
 
 离开前景过程的不合格橡胶涂层纱线与废液态配方分别记录。
 
+原始记录基准　每 1 kg 橡胶处理纺织品净输出。
+
 - 选定流：Off-spec rubber-coated yarn
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量不合格橡胶涂层纱线；纯塑料生产标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 橡胶处理纺织品净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -412,13 +456,15 @@ sync_with: pcr.en-US.md
 
 离开前景过程的不合格塑料包覆纺织扁条与废涂层糊分别记录。
 
+原始记录基准　每 1 kg 塑料包覆纺织扁条净输出。
+
 - 选定流：Off-spec plastic-covered textile strip
 - 流属性/单位：Mass / kg
 - 数量规则：按处理去向称量不合格塑料包覆扁条；纯橡胶生产或纱线产品标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 塑料包覆纺织扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -429,13 +475,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明胶乳配方或过程记录证明使用氨，且实测或经批准计算确定向空气排放时记录氨。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：针对指定空气环境使用场址排放测量或有文件证明的物质平衡；无氨时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -444,13 +492,15 @@ sync_with: pcr.en-US.md
 
 仅当已声明涂层配方或溶剂记录证明使用甲苯，且实测或经批准计算确定向空气排放时记录甲苯。
 
+原始记录基准　每 1 kg 处理后纺织纱线或扁条净输出。
+
 - 选定流：Toluene to air
 - 流属性/单位：Mass / kg
 - 数量规则：针对指定空气环境使用场址排放测量或有文件证明的溶剂平衡；无甲苯时标为不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 处理后纺织纱线或扁条净输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coating_output_waste`
 - 来源：`eu-textiles-bat-2022`
@@ -470,12 +520,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_covering_materials` | `textile_covering_and_packing` | 基材、包覆纱线和瓦楞纸箱输入 | 发料、退料、采购、库存、规格和称量记录 | 材料身份；批次；期初库存；接收；发料；退料；期末库存；单件质量；纤维或配方规格 | 分别核对每个原子材料并保留规格和秤量证据。 | kg | 每批次并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 按材料身份汇总核实消耗量，再除以合格产品净质量。 | 校准秤记录；库存核对；供应商规格；批次追溯 |
-| `cp_covering_energy` | `textile_covering_and_packing` | 电力输入 | 电表、发票、设备运行时间和额定功率记录 | 电表起读；电表止读；发票数量；设备 id；功率；运行时间；路线产出 | 优先使用路线分表；否则核对场址总表并应用有文件证明的设备因果驱动量。 | kWh | 连续或每班并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 扣除有记录的非路线负荷，分配共用负荷，再除以合格产品净质量。 | 电表校准；发票；运行日志；分配工作表 |
-| `cp_covering_output_waste` | `textile_covering_and_packing` | 产品输出和包覆路线废物 | 成品、秤量、拒收、废物转移和处理记录 | 批次；毛质量；包装质量；净质量；水分；合格质量；不合格质量；废物质量；去向 | 按批次和去向核对合格输出及各废物流。 | kg | 每批次 | 与材料输入相同期间 | 生产场址和路线 | 汇总产品合格净质量，并按去向分别汇总各废物身份。 | 校准秤；质量放行；废物联单；质量平衡工作表 |
-| `cp_coating_materials` | `impregnation_coating_and_packing` | 基材、配方和瓦楞纸箱输入 | 配方、批次、发料、退料、库存、采购、规格和称量记录 | 材料身份；配方 id；批次；接收态质量；固体分数；水分；发料；退料；库存；单件质量 | 分别核对每种原子基材和配方，并保留配方与固含量证据。 | kg | 每批或每批次并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 按身份计算核实消耗量，同时保留干基和接收态质量且不得混合基准。 | 校准秤；配方批准；安全或技术数据表；库存核对 |
-| `cp_coating_utilities` | `impregnation_coating_and_packing` | 过程水、电力和天然气输入 | 水表、电表、燃料表、发票、批次体积、运行时间和热值记录 | 仪表读数；批次用水；电力；燃料体积；热值；设备 id；运行时间；回收水 | 各公用工程分别计量，并与路线和报告期核对。 | m3; kWh; MJ | 连续或每批并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 使用路线特定仪表总量或有文件证明的因果分配，并单独闭合水量平衡。 | 仪表校准；发票；批次表；热值证明；水量平衡工作表 |
-| `cp_coating_output_waste` | `impregnation_coating_and_packing` | 产品输出、配方废物、不合格品和指定大气排放 | 成品、秤量、批次、废物转移、分析、烟道测试、溶剂平衡和配方记录 | 净输出；水分；干基材；干涂层；废物身份；废物质量；去向；物质输入；实测浓度；气体流量；运行时间 | 核对产品和材料损失，保持各废物流独立，仅量化配方和排放方法证明存在的物质。 | kg | 每批或每批次；排放按许可或方法频次 | 与输入和输出相同期间 | 生产场址和路线 | 汇总产品合格净质量；按身份和去向汇总各废物；使用批准的测量或平衡方法计算各指定排放。 | 质量放行；校准秤；废物联单；实验室或烟道报告；配方记录；质量平衡工作表 |
+| `cp_covering_materials` | `textile_covering_and_packing` | 基材、包覆纱线和瓦楞纸箱输入 | 发料、退料、采购、库存、规格和称量记录 | 材料身份；批次；期初库存；接收；发料；退料；期末库存；单件质量；纤维或配方规格 | 分别核对每个原子材料并保留规格和秤量证据。按材料身份汇总核实消耗量，再除以合格产品净质量。 | kg | 每批次并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 校准秤记录；库存核对；供应商规格；批次追溯 |
+| `cp_covering_energy` | `textile_covering_and_packing` | 电力输入 | 电表、发票、设备运行时间和额定功率记录 | 电表起读；电表止读；发票数量；设备 id；功率；运行时间；路线产出 | 优先使用路线分表；否则核对场址总表并应用有文件证明的设备因果驱动量。扣除有记录的非路线负荷，分配共用负荷，再除以合格产品净质量。 | kWh | 连续或每班并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 电表校准；发票；运行日志；分配工作表 |
+| `cp_covering_output_waste` | `textile_covering_and_packing` | 产品输出和包覆路线废物 | 成品、秤量、拒收、废物转移和处理记录 | 批次；毛质量；包装质量；净质量；水分；合格质量；不合格质量；废物质量；去向 | 按批次和去向核对合格输出及各废物流。汇总产品合格净质量，并按去向分别汇总各废物身份。 | kg | 每批次 | 与材料输入相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 校准秤；质量放行；废物联单；质量平衡工作表 |
+| `cp_coating_materials` | `impregnation_coating_and_packing` | 基材、配方和瓦楞纸箱输入 | 配方、批次、发料、退料、库存、采购、规格和称量记录 | 材料身份；配方 id；批次；接收态质量；固体分数；水分；发料；退料；库存；单件质量 | 分别核对每种原子基材和配方，并保留配方与固含量证据。按身份计算核实消耗量，同时保留干基和接收态质量且不得混合基准。 | kg | 每批或每批次并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 校准秤；配方批准；安全或技术数据表；库存核对 |
+| `cp_coating_utilities` | `impregnation_coating_and_packing` | 过程水、电力和天然气输入 | 水表、电表、燃料表、发票、批次体积、运行时间和热值记录 | 仪表读数；批次用水；电力；燃料体积；热值；设备 id；运行时间；回收水 | 各公用工程分别计量，并与路线和报告期核对。使用路线特定仪表总量或有文件证明的因果分配，并单独闭合水量平衡。 | m3; kWh; MJ | 连续或每批并按月核对 | 与产品输出相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 仪表校准；发票；批次表；热值证明；水量平衡工作表 |
+| `cp_coating_output_waste` | `impregnation_coating_and_packing` | 产品输出、配方废物、不合格品和指定大气排放 | 成品、秤量、批次、废物转移、分析、烟道测试、溶剂平衡和配方记录 | 净输出；水分；干基材；干涂层；废物身份；废物质量；去向；物质输入；实测浓度；气体流量；运行时间 | 核对产品和材料损失，保持各废物流独立，仅量化配方和排放方法证明存在的物质。汇总产品合格净质量；按身份和去向汇总各废物；使用批准的测量或平衡方法计算各指定排放。 | kg | 每批或每批次；排放按许可或方法频次 | 与输入和输出相同期间 | 生产场址和路线 | 每 1 kg 参考流 | 质量放行；校准秤；废物联单；实验室或烟道报告；配方记录；质量平衡工作表 |
 
 ### 计算规则
 
@@ -486,6 +536,8 @@ sync_with: pcr.en-US.md
 | `calc_coating_pickup` | 浸渍或涂层路线 | 干涂层上浆量等于处理后产品净干质量减去基材净干质量；具备测量值时，也报告其占处理后产品净干质量的比例。 | 产品干质量；基材干质量 | 干涂层质量和质量分数 | `eu-textiles-bat-2022` |
 | `calc_energy_normalization` | 电力和天然气 | 将记录的公用工程数量换算为声明单位，不得合并电力和燃料；燃料能量等于交付量乘以有文件证明的热值。 | 电表；燃料交付；热值；产品质量 | 每 kg 的 kWh 电力和 MJ 燃料 | `eu-textiles-bat-2022` |
 | `calc_allocation` | 共用前景总量 | 分配量等于经核对的共用总量乘以所选产品因果驱动量，再除以共享该总量的所有产品同一驱动量之和。 | 共用总量；产品驱动量；驱动量总和 | 分配后的前景数量 | `iso-14044-2006`; `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 纺织纱线包覆的橡胶线或绳取 `covered_thread_reference_output`。浸渍或涂覆的纺织纱线或扁条取 `coated_yarn_strip_reference_output`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

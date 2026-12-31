@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 1 MJ 净热值。 |
 | How well | 批次或报告期产出满足其声明的燃料油等级或合同规范，并报告硫含量、密度、黏度及试验温度、水和沉积物、净热值方法与生产路线。 |
 | How long or cycle | 一个生产批次或一个内部一致的报告期，通常不超过 12 个月。 |
-| reference_flow_link | 功能单位通过天工产品流 `6908344a-d905-4a65-a5e6-9511198fde88` 实现，并受 CPC 33370 分类及下列全部必需限定信息约束。 |
+| reference_flow_link | `fuel_oil_at_gate` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 33370 产品身份；商业等级或规范；残余型、馏分型或调和型；组分与原料依据；生产与处理路线；硫含量；密度及参考温度；运动黏度及试验温度；水和沉积物；净热值及测量或计算方法；如存在则声明生物源、合成、再生或废物来源份额；生产地域；设施门口状态；批次或报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。天工流的通用名称不授权将其用于其他燃料类别。
+
+产品及交付条件　功能单位通过天工产品流 `6908344a-d905-4a65-a5e6-9511198fde88` 实现，并受 CPC 33370 分类及下列全部必需限定信息约束。
 
 ## 4. 计量与单位规则
 
@@ -100,12 +102,14 @@ sync_with: pcr.en-US.md
 
 按来源和等级记录跨入前景分离系统的每种原料，包括质量、密度以及适用时的能量含量记录。
 
+原始记录基准　每 1 MJ 放行燃料油净热值。
+
 - 选定流：针对已声明原油或未完成炼油物流选择的原料特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：报告期实测接收量加期初库存减期末库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 MJ 放行燃料油净热值
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_refining_records`
@@ -115,13 +119,15 @@ sync_with: pcr.en-US.md
 
 记录归属于分离和残余物流生产的计量电力、蒸汽、过程燃料和水；共享公用工程不得重复计入。
 
+原始记录基准　每单位过程产出，随后归一化到 1 MJ 放行燃料油。
+
 - 选定流：为每种计量公用工程选择的公用工程特定 Tiangong 产品流
 - 流属性/单位：公用工程特定属性 / 计量单位
 - 数量规则：分配给所纳入单元操作的实测或发票核对公用工程用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位过程产出，随后归一化到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_refining_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -138,13 +144,15 @@ sync_with: pcr.en-US.md
 
 按批次或罐区转移记录每种分离残余物或重瓦斯油组分，包括其去向为参考产品、其他产品还是库存。
 
+原始记录基准　每单位一次炼制过程产出。
+
 - 选定流：依据已声明炼油物流身份选择的组分特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：与原料、共产品、库存变化、废物和损失核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位一次炼制过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_primary_refining_records`
 - 来源：`mass-balance-identity`; `unsd-cpc-33370`
@@ -155,13 +163,15 @@ sync_with: pcr.en-US.md
 
 按命名废物流及去向记录离开过程的含油水、污泥、罐底或脱盐残余物及其他废物。
 
+原始记录基准　每单位过程产出，随后归一化到 1 MJ 放行燃料油。
+
 - 选定流：数据集构建时选择的废物特定 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移、处理记录或文件化质量平衡计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位过程产出，随后归一化到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_refining_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -178,13 +188,15 @@ sync_with: pcr.en-US.md
 
 记录进入所纳入转化或处理单元的每种残余物、重质馏分或中间物，并保留来源过程和转移质量。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：针对已声明炼油中间物选择的原料特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：与转移和罐区记录核对的实测单元进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -193,13 +205,15 @@ sync_with: pcr.en-US.md
 
 对每个纳入单元分别记录氢气、处理化学品、催化剂补充、电力、蒸汽和过程燃料。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：数据集构建时选择的物质或公用工程特定 Tiangong 产品流
 - 流属性/单位：物料或能量特定属性 / 记录单位
 - 数量规则：归属于该单元的实测消耗、采购核对或催化剂补充记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -216,13 +230,15 @@ sync_with: pcr.en-US.md
 
 记录处理或转化后的组分、实测质量、硫及相关质量变化，以及转移至调和的数量。
 
+原始记录基准　每单位转化或处理过程产出。
+
 - 选定流：针对已声明处理后炼油物流选择的组分特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：经单元质量平衡核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位转化或处理过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`mass-balance-identity`; `us-epa-ap42-petroleum-refining`
@@ -231,13 +247,15 @@ sync_with: pcr.en-US.md
 
 分别记录可销售硫、气体、馏分、焦炭或其他共产品；保留实测数量和分配决定。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：数据集构建时选择的共产品特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测共产品产出和库存核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -248,13 +266,15 @@ sync_with: pcr.en-US.md
 
 记录废催化剂、污泥、废碱液及其他命名处理废物，并声明处理或回收去向。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：数据集构建时选择的废物特定 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测外运或处理记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -265,13 +285,15 @@ sync_with: pcr.en-US.md
 
 根据单元特定监测或文件化碳与燃料计算记录直接化石二氧化碳；上游电力排放保留在上游。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的燃料与碳记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -280,13 +302,15 @@ sync_with: pcr.en-US.md
 
 按排放点记录直接二氧化硫，区分监测排放和计算值，并保留硫平衡输入。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：二氧化硫 `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的硫与控制记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -295,13 +319,15 @@ sync_with: pcr.en-US.md
 
 根据监测点或文件化单元特定计算记录直接氮氧化物。
 
+原始记录基准　每单位处理后调和组分产出。
+
 - 选定流：氮氧化物 `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的运行与排放控制记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位处理后调和组分产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -316,13 +342,15 @@ sync_with: pcr.en-US.md
 
 按罐或批次记录每种场内或外购组分，包括质量、密度、适用时的净热值，以及对硫和黏度的贡献。
 
+原始记录基准　每调和批次，随后归一化到 1 MJ 放行燃料油。
+
 - 选定流：为每种已声明调和组分选择的组分特定 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次投料或转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调和批次，随后归一化到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_release_records`
 - 来源：`unsd-cpc-33370`; `mass-balance-identity`
@@ -331,13 +359,15 @@ sync_with: pcr.en-US.md
 
 将稀释组分与添加剂分开记录，并记录批次或报告期调和加热、循环和泵送的计量能耗。
 
+原始记录基准　每调和批次，随后归一化到 1 MJ 放行燃料油。
+
 - 选定流：数据集构建时选择的物料或公用工程特定 Tiangong 产品流
 - 流属性/单位：物料或能量特定属性 / 记录单位
 - 数量规则：实测批次投料、采购核对或计量公用工程用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调和批次，随后归一化到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_release_records`
 - 来源：`astm-d396-21`; `iso-8217-2024`
@@ -354,12 +384,14 @@ sync_with: pcr.en-US.md
 
 只有通过已声明放行规范的可销售产出才归一化到参考流。留待返工的不合格物料不是可销售产出。
 
+原始记录基准　1 MJ 放行燃料油净热值。
+
 - 选定流：燃料 `6908344a-d905-4a65-a5e6-9511198fde88`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：使用批次匹配的可销售质量和净热值归一化后恰为 1 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 MJ 放行燃料油净热值
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_blending_release_records`
@@ -369,13 +401,15 @@ sync_with: pcr.en-US.md
 
 将返回调和或其他过程的物料记录为内部转移；离开产品系统的物料应按去向记录为废物或共产品。
 
+原始记录基准　每调和批次。
+
 - 选定流：针对已声明不合格物料选择的产品特定内部流
 - 流属性/单位：Mass / kg
 - 数量规则：实测返工转移质量与库存核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调和批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_release_records`
 - 来源：`mass-balance-identity`
@@ -394,13 +428,15 @@ sync_with: pcr.en-US.md
 
 记录转入可销售储存的放行批次，并保留罐身份、质量或体积、密度和能量含量。
 
+原始记录基准　每单位储存和转移过程产出。
+
 - 选定流：燃料 `6908344a-d905-4a65-a5e6-9511198fde88`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：由批次质量和净热值计算的实测转移能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位储存和转移过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_transfer_records`
 - 来源：`mass-balance-identity`
@@ -409,12 +445,14 @@ sync_with: pcr.en-US.md
 
 记录归属于所纳入产品罐和转移期的罐加热、循环、泵送和装载能耗。
 
+原始记录基准　每 1 MJ 在设施门口转移的燃料油。
+
 - 选定流：外购电力使用 交流电 `3d76981f-964a-4865-b588-0e067a2a1163`；其他能源载体使用路线特定产品流
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ，或 Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` 内的 kWh
 - 数量规则：分项计量用量，或基于采集运行记录形成的文件化设备级分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 MJ 在设施门口转移的燃料油
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_transfer_records`
@@ -432,12 +470,14 @@ sync_with: pcr.en-US.md
 
 在库存核对后记录门口转移的可销售净能量，不包括下游运输和用户储存。
 
+产出计量　在门口转移和库存损失归一化后恰为 1 MJ。
+
 - 选定流：燃料 `6908344a-d905-4a65-a5e6-9511198fde88`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- 数量规则：在门口转移和库存损失归一化后恰为 1 MJ
+- 数量规则：1 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口转移的 1 MJ 净热值
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_transfer_records`
@@ -449,12 +489,14 @@ sync_with: pcr.en-US.md
 
 按实测数量和去向记录罐底物、排水、含油水、泄漏回收物和受污染吸附材料。
 
+原始记录基准　每 1 MJ 在设施门口转移的燃料油。
+
 - 选定流：数据集构建时选择的废物特定 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测移除量或文件化库存核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 MJ 在设施门口转移的燃料油
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_transfer_records`
@@ -466,12 +508,14 @@ sync_with: pcr.en-US.md
 
 记录物质特定的实测或建模呼吸、工作、装载和无组织排放。存在物质解析数据时不得报告一个未识别的汇总 VOC 流。
 
+原始记录基准　每 1 MJ 在设施门口转移的燃料油。
+
 - 选定流：为每种已报告空气排放选择的物质特定 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或由采集的周转量、储罐、产品和控制数据计算的文件化罐区及转移模型值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 MJ 在设施门口转移的燃料油
+- 归一化基准：每 1 MJ 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_transfer_records`
@@ -487,13 +531,15 @@ sync_with: pcr.en-US.md
 
 记录所纳入场内公用工程与处理系统的全部投入，再仅将可归属的服务份额分配给前景燃料油路线。
 
+原始记录基准　每单位所交付公用工程或处理服务。
+
 - 选定流：为每种公用工程或处理投入选择的投入特定 Tiangong 产品流
 - 流属性/单位：物料或能量特定属性 / 记录单位
 - 数量规则：分配到所交付服务的计量、采购或库存核对投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付公用工程或处理服务
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -510,13 +556,15 @@ sync_with: pcr.en-US.md
 
 记录向每个前景过程交付的蒸汽、热、电力、氢气、硫回收、废水处理或其他服务，避免与外购供应重复计算。
 
+原始记录基准　每单位所交付服务。
+
 - 选定流：数据集构建时选择的服务特定 Tiangong 产品流
 - 流属性/单位：服务特定属性 / 服务单位
 - 数量规则：计量服务交付量或由采集运行记录形成的工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付服务
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -527,13 +575,15 @@ sync_with: pcr.en-US.md
 
 分别记录处理或未处理废水、污泥、灰渣、回收残余物和最终处置流，并声明去向和处理状态。
 
+原始记录基准　每单位所交付公用工程或处理服务，随后分配到 1 MJ 放行燃料油。
+
 - 选定流：数据集构建时选择的废物特定 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放、外运或文件化处理质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付公用工程或处理服务，随后分配到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -544,13 +594,15 @@ sync_with: pcr.en-US.md
 
 根据实测排放或采集燃料与碳记录的计算，记录可归属的直接化石二氧化碳。
 
+原始记录基准　每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的燃料和碳记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -559,13 +611,15 @@ sync_with: pcr.en-US.md
 
 使用监测排放或文件化硫与控制计算记录可归属的直接二氧化硫。
 
+原始记录基准　每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油。
+
 - 选定流：二氧化硫 `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的硫和控制记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -574,13 +628,15 @@ sync_with: pcr.en-US.md
 
 根据监测或文件化单元特定计算记录可归属的直接氮氧化物。
 
+原始记录基准　每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油。
+
 - 选定流：氮氧化物 `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放或由采集的运行和排放控制记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位所交付公用工程服务，随后分配到 1 MJ 放行燃料油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 MJ 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_utility_treatment_records`
 - 来源：`us-epa-ap42-petroleum-refining`
@@ -597,15 +653,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+归属交换量除以按声明热值口径确定的交付燃料能量（MJ），保留批次质量和热值记录。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_primary_refining_records` | `primary_refining` | 原料、公用工程、组分、废物 | 仪表、罐区、实验室、发票和废物记录 | 物料 id；来源；期初和期末库存；接收；转移；质量或体积；密度；温度；NCV；去向 | 将仪表和罐区移动与单元运行日志核对 | 记录的质量、体积、能量和试验单位 | 按批次并每月核对 | 与产品产出相同期间 | 所纳入分离单元及其相关储罐 | 按物料和单元求和；计算库存调整总量；分配后归一化 | 校准仪表；罐容表；实验室证书；签字核对 |
-| `cp_conversion_treating_records` | `conversion_and_treating` | 原料、辅助投入、产出、废物、直接排放 | 单元进出料仪表；化学品日志；催化剂记录；连续监测；烟道测试；废物联单 | 单元 id；运行小时；原料；产出；氢气；公用工程；硫；控制；排放；废物 | 按运行周期核对单元记录和排放计算 | 记录的物料、能量、浓度和排放单位 | 连续或批次记录每月汇总 | 与产品产出相同期间 | 每个纳入的转化或处理单元 | 仅汇总同质路线；分配前保留单元级计算 | 校准；实验室数据；监测 QA；计算表；废物接收凭证 |
-| `cp_blending_release_records` | `blending_and_quality_control` | 组分、辅助投入、放行产品、返工 | 调和单、罐区转移、实验室放行、仪表、发票 | 批次 id；组分 id 与数量；密度；黏度和温度；硫；水；沉积物；NCV；规范；合格或不合格 | 核对批次配方、罐区移动和放行证书 | kg、记录体积单位、MJ/kg 和属性特定试验单位 | 每个放行批次 | 报告期全部批次 | 调和资产和放行实验室 | 仅由合格批次计算可销售产出；适用时按质量加权报告期属性 | 受控配方；校准仪表；认可或文件化试验方法；放行批准 |
-| `cp_storage_transfer_records` | `storage_and_transfer` | 储存产品、能耗、门口产出、废物、空气排放 | 罐尺、转移仪表、装载单、能量仪表、维护及排放模型输入 | 储罐 id；期初和期末库存；接收；发运；密度；温度；NCV；加热能耗；废物移除；储罐和控制参数 | 核对库存和转移记录，并应用文件化物质特定排放方法 | kg、记录体积单位、MJ、kWh 和 kg 排放 | 每次转移并每月核对 | 与产品产出相同期间 | 所纳入产品罐、泵和装载点 | 将门口产出调整到一致质量与能量依据；按合理周转量或因果驱动因素分配罐区排放 | 仪表校准；罐容表；装载单；模型输入审查；库存签字 |
-| `cp_onsite_utility_treatment_records` | `onsite_utilities_and_treatment` | 公用工程投入、服务、处理产出、直接排放 | 燃料和公用工程仪表、运行日志、监测、排放记录、废物联单 | 系统 id；投入；服务产出；燃料组成；排放控制；排放；废水；污泥；去向 | 由核对后的运行记录计算服务效率和可归属产出 | 记录的物料、能量、服务、排放和排放单位 | 连续或班次记录每月汇总 | 与产品产出相同期间 | 所纳入场内支持系统 | 按第 7 节层级分配所交付服务和残余物 | 校准仪器；实验室和监测 QA；操作员签字；处置凭证 |
+| `cp_primary_refining_records` | `primary_refining` | 原料、公用工程、组分、废物 | 仪表、罐区、实验室、发票和废物记录 | 物料 id；来源；期初和期末库存；接收；转移；质量或体积；密度；温度；NCV；去向 | 将仪表和罐区移动与单元运行日志核对。按物料和单元求和；计算库存调整总量；分配后归一化 | 记录的质量、体积、能量和试验单位 | 按批次并每月核对 | 与产品产出相同期间 | 所纳入分离单元及其相关储罐 | 每 1 MJ 参考流 | 校准仪表；罐容表；实验室证书；签字核对 |
+| `cp_conversion_treating_records` | `conversion_and_treating` | 原料、辅助投入、产出、废物、直接排放 | 单元进出料仪表；化学品日志；催化剂记录；连续监测；烟道测试；废物联单 | 单元 id；运行小时；原料；产出；氢气；公用工程；硫；控制；排放；废物 | 按运行周期核对单元记录和排放计算。仅汇总同质路线；分配前保留单元级计算 | 记录的物料、能量、浓度和排放单位 | 连续或批次记录每月汇总 | 与产品产出相同期间 | 每个纳入的转化或处理单元 | 每 1 MJ 参考流 | 校准；实验室数据；监测 QA；计算表；废物接收凭证 |
+| `cp_blending_release_records` | `blending_and_quality_control` | 组分、辅助投入、放行产品、返工 | 调和单、罐区转移、实验室放行、仪表、发票 | 批次 id；组分 id 与数量；密度；黏度和温度；硫；水；沉积物；NCV；规范；合格或不合格 | 核对批次配方、罐区移动和放行证书。仅由合格批次计算可销售产出；适用时按质量加权报告期属性 | kg、记录体积单位、MJ/kg 和属性特定试验单位 | 每个放行批次 | 报告期全部批次 | 调和资产和放行实验室 | 每 1 MJ 参考流 | 受控配方；校准仪表；认可或文件化试验方法；放行批准 |
+| `cp_storage_transfer_records` | `storage_and_transfer` | 储存产品、能耗、门口产出、废物、空气排放 | 罐尺、转移仪表、装载单、能量仪表、维护及排放模型输入 | 储罐 id；期初和期末库存；接收；发运；密度；温度；NCV；加热能耗；废物移除；储罐和控制参数 | 核对库存和转移记录，并应用文件化物质特定排放方法。将门口产出调整到一致质量与能量依据；按合理周转量或因果驱动因素分配罐区排放 | kg、记录体积单位、MJ、kWh 和 kg 排放 | 每次转移并每月核对 | 与产品产出相同期间 | 所纳入产品罐、泵和装载点 | 每 1 MJ 参考流 | 仪表校准；罐容表；装载单；模型输入审查；库存签字 |
+| `cp_onsite_utility_treatment_records` | `onsite_utilities_and_treatment` | 公用工程投入、服务、处理产出、直接排放 | 燃料和公用工程仪表、运行日志、监测、排放记录、废物联单 | 系统 id；投入；服务产出；燃料组成；排放控制；排放；废水；污泥；去向 | 由核对后的运行记录计算服务效率和可归属产出。按第 7 节层级分配所交付服务和残余物 | 记录的物料、能量、服务、排放和排放单位 | 连续或班次记录每月汇总 | 与产品产出相同期间 | 所纳入场内支持系统 | 每 1 MJ 参考流 | 校准仪器；实验室和监测 QA；操作员签字；处置凭证 |
 
 ### 计算规则
 
@@ -615,6 +673,7 @@ sync_with: pcr.en-US.md
 | `calc_reference_normalization` | 每个前景清单量 | 归一化量 = 已分配报告期数量 ÷ 可销售总产出能量，再乘以 1 MJ 参考数量 | 已分配数量；可销售产出 MJ | 每 1 MJ NCV 产出的数量 | `mass-balance-identity` |
 | `calc_liquid_mass` | 体积计量液体 | 质量 = 修正体积 × 同一参考条件下密度；不得混用密度和体积参考温度 | 原始体积；仪表修正；密度；参考温度 | kg 物料 | `astm-d396-21` |
 | `calc_mass_reconciliation` | 各单元、调和批次和储存系统 | 投入 + 期初库存 = 产品 + 共产品 + 废物 + 实测排放 + 期末库存 + 已量化未解释差额 | 实测投入、产出、废物、排放和库存记录 | 平衡质量及披露残差 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的按声明热值基准交付的燃料能量（MJ），分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 MJ 参考流的交换量 |  |
 
 ### 数据质量要求
 

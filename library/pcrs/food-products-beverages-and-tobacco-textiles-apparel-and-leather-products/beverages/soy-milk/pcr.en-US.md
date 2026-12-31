@@ -35,11 +35,11 @@ Fermented soy beverages, soybean curd or tofu, compressed or dehydrated soybean 
 | How much | 1 kg net soy milk at the manufacturing plant gate, excluding primary, secondary, and tertiary packaging mass |
 | How well | Meets the declared product specification and applicable compositional, quality, and microbiological requirements; the foreground package records actual composition and conformity evidence without asserting certification |
 | How long or cycle | One production lot or an explicitly aggregated production period ending at plant-gate release; no use-stage service life is assigned |
-| reference_flow_link | 1 kg net conforming finished soy milk output equals 1 kg of the reference product flow |
+| reference_flow_link | `finished_soy_milk_reference` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished soy milk |
+| Reference amount | 1 |
 | Reference product flow | Soy milk `b0bd96e4-7b19-4d9c-8d80-ea47b97bbde3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Fermented soy beverages, soybean curd or tofu, compressed or dehydrated soybean 
 | Required qualifiers | Codex product subtype; protein content on the declared analytical basis; soy input form and species or source description; formulation and optional ingredients; sweetened or flavoured status; heat-treatment route; packaging format and nominal fill size; net product mass; storage condition; production geography; production period or lot; allocation treatment for marketable co-products |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comments, product descriptions, or equivalent data-package fields. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg net conforming finished soy milk output equals 1 kg of the reference product flow
+
+Quantity basis — 1 kg net finished soy milk
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +115,7 @@ Record each soy input by supplier, lot, product form, as-received mass, moisture
 - Amount rule: measured accepted quantity transferred from receiving records, adjusted only by documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -130,7 +134,7 @@ Record the weighed soy material transferred to extraction or reconstitution afte
 - Amount rule: measured transfer mass or calculated batch balance from verified preparation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -146,7 +150,7 @@ Record rejects, screenings, hulls, dust collected as waste, and their actual rec
 - Amount rule: measured container or dispatch mass, corrected for tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_records`
@@ -162,7 +166,7 @@ Record direct particulate release only where handling or size reduction vents to
 - Amount rule: measured release or calculated value from monitored exhaust activity and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -182,7 +186,7 @@ Record the matched prepared-soy batch entering aqueous extraction or reconstitut
 - Amount rule: measured batch transfer from `prepared_soy_material`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -196,7 +200,7 @@ Record water added to elute soy protein and other components or to reconstitute 
 - Amount rule: measured batch or dedicated-meter consumption, with density conversion documented if mass is reported
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -211,7 +215,7 @@ Record electricity, steam, direct fuel, or other heat used for grinding, pumping
 - Amount rule: metered consumption or engineering calculation from collected operating data and documented conversion factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -229,7 +233,7 @@ Record the soy liquid transferred to formulation with measured mass, solids or p
 - Amount rule: measured transfer mass reconciled with input water, soy material, separated solids, and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -243,7 +247,7 @@ Record separated soy fibre or solids as a product output only when it has a docu
 - Amount rule: measured dispatch or transfer mass with moisture or dry-matter result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
@@ -260,7 +264,7 @@ Record separated material with no product use, contaminated recovery material, a
 - Amount rule: measured container or dispatch mass, corrected for tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_records`
@@ -277,7 +281,7 @@ Use this elementary-flow row only for a monitored direct discharge after the inc
 - Amount rule: discharge volume multiplied by measured concentration for each reported substance, with sampling and averaging basis retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -298,7 +302,7 @@ Record the matched soy liquid from extraction or the received soy derivative use
 - Amount rule: measured batch issue and transfer quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch_records`
@@ -312,7 +316,7 @@ Record water intentionally incorporated during formulation separately from extra
 - Amount rule: measured batch addition with density and temperature basis retained where conversion is required
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch_records`
@@ -327,7 +331,7 @@ Record each sugar, oil, salt, flavour, stabiliser, vitamin or mineral premix, an
 - Amount rule: measured batch issue from recipe and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch_records`
@@ -346,7 +350,7 @@ Record the batch transferred to homogenisation or heat treatment with total mass
 - Amount rule: measured batch transfer reconciled to recipe inputs, samples, rework, and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch_records`
@@ -362,7 +366,7 @@ Record off-specification batches, filter residues, and unrecovered formulation l
 - Amount rule: measured rejected or dispatched mass, excluding quantities demonstrably returned to the same product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_records`
@@ -384,7 +388,7 @@ Record the matched formulated batch entering treatment.
 - Amount rule: measured transfer mass from `formulated_soy_beverage`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -398,7 +402,7 @@ Record electricity, steam, fuel, purchased heat, refrigeration, and cooling-wate
 - Amount rule: metered consumption or calculation from collected operating hours, loads, flows, and documented conversion factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -416,7 +420,7 @@ Record mass transferred to filling together with the actual homogenisation condi
 - Amount rule: measured transfer mass reconciled to treatment feed, retained product, samples, rework, and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -432,7 +436,7 @@ Record soy beverage removed during start-up, shutdown, interface, sampling, equi
 - Amount rule: measured or mass-balance-derived quantity by event and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -449,7 +453,7 @@ Record direct combustion emissions and verified refrigerant losses attributable 
 - Amount rule: measured release or calculated value from collected fuel, refrigerant, and operating records with documented factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -469,7 +473,7 @@ Record the matched treated beverage transferred to bulk loadout or the filling l
 - Amount rule: measured transfer mass from `treated_soy_milk`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -483,7 +487,7 @@ Record primary, secondary, and tertiary packaging issued to production by materi
 - Amount rule: measured issue less verified return to stock, reconciled to packed units and packaging scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -498,7 +502,7 @@ Record metered or allocated electricity for filling, sealing, coding, conveyors,
 - Amount rule: dedicated meter reading or documented allocation from equipment load and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -511,12 +515,14 @@ Record metered or allocated electricity for filling, sealing, coding, conveyors,
 
 This is the quantitative reference output. Count only released, conforming net beverage mass and exclude packaging, rework still inside the system, retained samples, rejects, and unshipped losses.
 
+Output measurement — fixed reference amount of 1 kg after normalising collected plant-gate release mass.
+
 - Selected flow: Soy milk `b0bd96e4-7b19-4d9c-8d80-ea47b97bbde3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg after normalising collected plant-gate release mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming soy milk at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-2025`; `codex-cxs-322r-2015`
@@ -532,7 +538,7 @@ Record start-up scrap, damaged components, trim, rejected packs, and collected p
 - Amount rule: measured collection or dispatch mass reconciled to packaging issue and packed units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_records`
@@ -546,7 +552,7 @@ Record leaking or underfilled packs, filler start-up and shutdown losses, sample
 - Amount rule: measured rejected units and net contents plus separately measured bulk loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -568,7 +574,7 @@ Record pre-rinse, cleaning-in-place, open-plant cleaning, disinfection, and fina
 - Amount rule: dedicated meter, CIP batch volume, or documented allocation from site water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
@@ -583,7 +589,7 @@ Record each purchased cleaning agent, disinfectant, and neutralisation chemical 
 - Amount rule: measured issue or purchase-and-stock balance, excluding returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -598,7 +604,7 @@ Record energy for boilers, compressed air, refrigeration, pumps, water treatment
 - Amount rule: metered support-process consumption or documented allocation from operating records, excluding energy already assigned elsewhere
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -616,7 +622,7 @@ Record product, rinse water, or cleaning solution returned for controlled reuse 
 - Amount rule: measured recovered quantity linked to the receiving batch or reuse tank
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
@@ -633,7 +639,7 @@ Record wastewater volume, destination, and measured characteristics at the trans
 - Amount rule: monitored discharge volume, reconciled with water inputs, incorporated water, reuse, evaporation, and other outputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -648,7 +654,7 @@ Record screenings, fats, solids, sludge, and spent treatment materials separatel
 - Amount rule: measured dispatch or container mass, corrected for tare and retaining moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_records`
@@ -664,7 +670,7 @@ Where on-site treatment discharges directly to the environment, record waterborn
 - Amount rule: monitored discharge volume multiplied by representative measured concentration for each substance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming soy milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -683,22 +689,24 @@ Where on-site treatment discharges directly to the environment, record waterborn
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `soy_receiving_preparation` | received soy and other materials | weighbridge, receiving, invoice, specification, and stock records | supplier; lot; material form; accepted and rejected mass; moisture or solids basis where relevant; opening and closing stock; specification | reconcile receipts, issues, returns, and stock change by material and lot | kg | each receipt and inventory period | same production period as reference output, including opening and closing stock | all facilities and warehouses supplying the declared foreground site | accepted input = receipts + opening stock − closing stock − documented returns; normalise by reference output | calibrated scale records; supplier specification; lot traceability; stock reconciliation |
-| `cp_batch_mass_balance` | `soy_receiving_preparation`; `aqueous_extraction_separation`; `homogenisation_heat_treatment` | intermediate transfers and losses | batch sheet, tank level, inline meter, scale, and loss-event records | batch id; input and output masses; tank heel; sample; spill; reject; rework; moisture or solids; timestamps | reconcile each linked batch across transfer points and retain unexplained difference | kg | each batch or production run | all batches represented by the dataset | declared site and included lines | aggregate only after batch reconciliation; divide period totals by net conforming output | meter or scale calibration; signed batch records; reconciliation report |
-| `cp_water_records` | `aqueous_extraction_separation`; `formulation_standardisation` | ingredient, extraction, cooling, and process water | dedicated meters, batch additions, tank records, and site water balance | source; meter; purpose; volume; temperature; density if converted; reuse origin and destination | meter by use where available; otherwise documented allocation from reconciled site balance | m3 or kg | continuous, batch, or billing interval | full production period, including start-up and shutdown | all included production and utility areas | separate incorporated, process, reused, evaporated, and discharged water; avoid double counting reused streams | meter calibration; batch sheet; utility bill; water-balance reconciliation |
-| `cp_recipe_batch_records` | `formulation_standardisation` | recipe inputs and formulated output | approved recipe, material issue, batch sheet, laboratory result, and release record | product code; batch; ingredient lot and quantity; water; aid; rework; protein or solids; output; reject | reconcile approved recipe with actual issued quantities and measured batch output | kg | each batch | all represented product batches | all included formulations and lines | aggregate by product subtype only after retaining formulation-specific totals | approved recipe; lot genealogy; laboratory certificate; batch release |
-| `cp_treatment_records` | `homogenisation_heat_treatment` | treatment feed, output, and operating condition | flow meter, batch record, time-temperature logger, pressure record, and release test | batch; feed and output mass; homogenisation setting; temperature; hold time; cooling; rework; reject | link continuous or batch treatment records to product lots and transfer quantities | kg and process-specific units | each run with continuous critical-parameter logging where applicable | all represented treatment runs | each treatment line and declared route | aggregate only runs with matched feed, output, and release status | calibrated instruments; logger completeness; release authorisation |
-| `cp_energy_records` | `aqueous_extraction_separation`; `homogenisation_heat_treatment`; `filling_packaging_storage`; `sanitation_utilities_wastewater` | electricity, fuel, steam, heat, refrigeration, and shared utilities | meter, invoice, fuel issue, boiler, refrigeration, and equipment operating records | carrier; meter; quantity; period; equipment or area; operating hours; conversion factor; heating-value basis; allocation driver | use dedicated meters first; otherwise calculate from verified operating data or allocate shared totals with documented driver | kWh, MJ, kg, or m3 | continuous, shift, batch, or billing interval | full production period including non-production support loads | all included process and utility areas | reconcile carrier totals to invoices and stocks; prevent double counting across processes | meter calibration; invoice; stock balance; calculation sheet; allocation review |
-| `cp_packaging_release_records` | `filling_packaging_storage` | packaging inputs, packed output, and filling losses | packaging issue and return, bill of materials, line count, checkweigher, scrap, and release records | component; material; packaging level; unit mass; issued and returned units; good packs; rejects; nominal and measured net fill | reconcile packaging issue with returned stock, conforming packs, and scrap; determine net beverage mass from validated fill records | kg and units | each packaging run | all represented packaging runs and storage through release | all included filling lines and packaging levels | sum net conforming beverage mass only; keep packaging mass separate | packaging specification; scale or checkweigher calibration; line reconciliation; release record |
-| `cp_coproduct_records` | `aqueous_extraction_separation` | okara and recovered soy solids | scale, moisture test, transfer, sales, recipient, and dispatch records | output id; wet mass; tare; moisture or dry matter; destination; recipient acceptance; price if economic allocation is used | weigh each transfer or dispatch and link analytical and destination evidence | kg | each transfer or dispatch | full production period | all separation lines and co-product destinations | aggregate by consistent state and destination; convert basis only with measured moisture | calibrated scale; laboratory result; dispatch and recipient record |
-| `cp_sanitation_records` | `sanitation_utilities_wastewater` | cleaning water, chemicals, recovery, and sanitation cycles | CIP recipe and cycle log, chemical issue, conductivity, turbidity, pH, temperature, flow, and recovery record | circuit; cycle; water; chemical; concentration; time; temperature; conductivity; turbidity; pH; recovered quantity | capture automated logs or signed manual records and link each cycle to equipment and production period | m3, kg, and process-specific units | each cleaning cycle | all sanitation cycles attributable to represented production | all included circuits and open-cleaning areas | allocate shared cycles by documented causal driver and preserve cycle totals | instrument calibration; recipe approval; cycle-completion record; recovery log |
-| `cp_wastewater_records` | `aqueous_extraction_separation`; `sanitation_utilities_wastewater` | wastewater and waterborne emissions | flow meter, sampling, laboratory, transfer, treatment, and discharge records | stream; volume; sampling time; pH; temperature; COD, BOD, TSS, nitrogen, phosphorus, oils or other measured substances; treatment; destination | monitor flow at relevant transfer and discharge points and pair representative concentrations with matched volume | m3 and kg substance | continuous flow where available and sampling at declared frequency | full production period, including cleaning and non-routine discharges | all included drains, treatment units, and discharge points | calculate substance mass from matched volume and concentration; keep off-site transfer separate from direct discharge | meter calibration; chain of custody; laboratory method and result; permit or transfer record |
-| `cp_residue_waste_records` | all process ids | rejects, residues, packaging scrap, sludge, and other waste | container weights, waste log, manifest, transfer, recovery, and disposal records | material; source process; gross and tare mass; moisture; hazard status; destination; recovery or disposal operation | weigh at collection or dispatch and reconcile internal transfers to final destination | kg | each container or dispatch | full production period | all included process and waste-handling areas | aggregate only equivalent material states and destinations; avoid counting internal transfer twice | calibrated scale; waste manifest; contractor receipt; recovery evidence |
-| `cp_direct_emissions` | `soy_receiving_preparation`; `homogenisation_heat_treatment`; `sanitation_utilities_wastewater` | direct emissions to air and water | continuous monitor, stack test, leak log, fuel record, refrigerant service record, wastewater result, and factor calculation | source; substance; measured concentration or factor; flow or activity; period; event type; calculation | use measured release where available; otherwise calculate from collected activity and documented factor | kg | monitoring interval, event, or calculation period | full production period including routine and relevant non-routine operation | all included direct-emission sources | sum source-specific releases and normalise by reference output; keep generic upstream emissions out | calibration; test report; maintenance or leak record; factor source and calculation review |
+| `cp_material_receipts` | `soy_receiving_preparation` | received soy and other materials | weighbridge, receiving, invoice, specification, and stock records | supplier; lot; material form; accepted and rejected mass; moisture or solids basis where relevant; opening and closing stock; specification | reconcile receipts, issues, returns, and stock change by material and lot. accepted input = receipts + opening stock − closing stock − documented returns; normalise by reference output | kg | each receipt and inventory period | same production period as reference output, including opening and closing stock | all facilities and warehouses supplying the declared foreground site | per 1 kg reference flow | calibrated scale records; supplier specification; lot traceability; stock reconciliation |
+| `cp_batch_mass_balance` | `soy_receiving_preparation`; `aqueous_extraction_separation`; `homogenisation_heat_treatment` | intermediate transfers and losses | batch sheet, tank level, inline meter, scale, and loss-event records | batch id; input and output masses; tank heel; sample; spill; reject; rework; moisture or solids; timestamps | reconcile each linked batch across transfer points and retain unexplained difference. aggregate only after batch reconciliation; divide period totals by net conforming output | kg | each batch or production run | all batches represented by the dataset | declared site and included lines | per 1 kg reference flow | meter or scale calibration; signed batch records; reconciliation report |
+| `cp_water_records` | `aqueous_extraction_separation`; `formulation_standardisation` | ingredient, extraction, cooling, and process water | dedicated meters, batch additions, tank records, and site water balance | source; meter; purpose; volume; temperature; density if converted; reuse origin and destination | meter by use where available; otherwise documented allocation from reconciled site balance. separate incorporated, process, reused, evaporated, and discharged water; avoid double counting reused streams | m3 or kg | continuous, batch, or billing interval | full production period, including start-up and shutdown | all included production and utility areas | per 1 kg reference flow | meter calibration; batch sheet; utility bill; water-balance reconciliation |
+| `cp_recipe_batch_records` | `formulation_standardisation` | recipe inputs and formulated output | approved recipe, material issue, batch sheet, laboratory result, and release record | product code; batch; ingredient lot and quantity; water; aid; rework; protein or solids; output; reject | reconcile approved recipe with actual issued quantities and measured batch output. aggregate by product subtype only after retaining formulation-specific totals | kg | each batch | all represented product batches | all included formulations and lines | per 1 kg reference flow | approved recipe; lot genealogy; laboratory certificate; batch release |
+| `cp_treatment_records` | `homogenisation_heat_treatment` | treatment feed, output, and operating condition | flow meter, batch record, time-temperature logger, pressure record, and release test | batch; feed and output mass; homogenisation setting; temperature; hold time; cooling; rework; reject | link continuous or batch treatment records to product lots and transfer quantities. aggregate only runs with matched feed, output, and release status | kg and process-specific units | each run with continuous critical-parameter logging where applicable | all represented treatment runs | each treatment line and declared route | per 1 kg reference flow | calibrated instruments; logger completeness; release authorisation |
+| `cp_energy_records` | `aqueous_extraction_separation`; `homogenisation_heat_treatment`; `filling_packaging_storage`; `sanitation_utilities_wastewater` | electricity, fuel, steam, heat, refrigeration, and shared utilities | meter, invoice, fuel issue, boiler, refrigeration, and equipment operating records | carrier; meter; quantity; period; equipment or area; operating hours; conversion factor; heating-value basis; allocation driver | use dedicated meters first; otherwise calculate from verified operating data or allocate shared totals with documented driver. reconcile carrier totals to invoices and stocks; prevent double counting across processes | kWh, MJ, kg, or m3 | continuous, shift, batch, or billing interval | full production period including non-production support loads | all included process and utility areas | per 1 kg reference flow | meter calibration; invoice; stock balance; calculation sheet; allocation review |
+| `cp_packaging_release_records` | `filling_packaging_storage` | packaging inputs, packed output, and filling losses | packaging issue and return, bill of materials, line count, checkweigher, scrap, and release records | component; material; packaging level; unit mass; issued and returned units; good packs; rejects; nominal and measured net fill | reconcile packaging issue with returned stock, conforming packs, and scrap; determine net beverage mass from validated fill records. sum net conforming beverage mass only; keep packaging mass separate | kg and units | each packaging run | all represented packaging runs and storage through release | all included filling lines and packaging levels | per 1 kg reference flow | packaging specification; scale or checkweigher calibration; line reconciliation; release record |
+| `cp_coproduct_records` | `aqueous_extraction_separation` | okara and recovered soy solids | scale, moisture test, transfer, sales, recipient, and dispatch records | output id; wet mass; tare; moisture or dry matter; destination; recipient acceptance; price if economic allocation is used | weigh each transfer or dispatch and link analytical and destination evidence. aggregate by consistent state and destination; convert basis only with measured moisture | kg | each transfer or dispatch | full production period | all separation lines and co-product destinations | per 1 kg reference flow | calibrated scale; laboratory result; dispatch and recipient record |
+| `cp_sanitation_records` | `sanitation_utilities_wastewater` | cleaning water, chemicals, recovery, and sanitation cycles | CIP recipe and cycle log, chemical issue, conductivity, turbidity, pH, temperature, flow, and recovery record | circuit; cycle; water; chemical; concentration; time; temperature; conductivity; turbidity; pH; recovered quantity | capture automated logs or signed manual records and link each cycle to equipment and production period. allocate shared cycles by documented causal driver and preserve cycle totals | m3, kg, and process-specific units | each cleaning cycle | all sanitation cycles attributable to represented production | all included circuits and open-cleaning areas | per 1 kg reference flow | instrument calibration; recipe approval; cycle-completion record; recovery log |
+| `cp_wastewater_records` | `aqueous_extraction_separation`; `sanitation_utilities_wastewater` | wastewater and waterborne emissions | flow meter, sampling, laboratory, transfer, treatment, and discharge records | stream; volume; sampling time; pH; temperature; COD, BOD, TSS, nitrogen, phosphorus, oils or other measured substances; treatment; destination | monitor flow at relevant transfer and discharge points and pair representative concentrations with matched volume. calculate substance mass from matched volume and concentration; keep off-site transfer separate from direct discharge | m3 and kg substance | continuous flow where available and sampling at declared frequency | full production period, including cleaning and non-routine discharges | all included drains, treatment units, and discharge points | per 1 kg reference flow | meter calibration; chain of custody; laboratory method and result; permit or transfer record |
+| `cp_residue_waste_records` | all process ids | rejects, residues, packaging scrap, sludge, and other waste | container weights, waste log, manifest, transfer, recovery, and disposal records | material; source process; gross and tare mass; moisture; hazard status; destination; recovery or disposal operation | weigh at collection or dispatch and reconcile internal transfers to final destination. aggregate only equivalent material states and destinations; avoid counting internal transfer twice | kg | each container or dispatch | full production period | all included process and waste-handling areas | per 1 kg reference flow | calibrated scale; waste manifest; contractor receipt; recovery evidence |
+| `cp_direct_emissions` | `soy_receiving_preparation`; `homogenisation_heat_treatment`; `sanitation_utilities_wastewater` | direct emissions to air and water | continuous monitor, stack test, leak log, fuel record, refrigerant service record, wastewater result, and factor calculation | source; substance; measured concentration or factor; flow or activity; period; event type; calculation | use measured release where available; otherwise calculate from collected activity and documented factor. sum source-specific releases and normalise by reference output; keep generic upstream emissions out | kg | monitoring interval, event, or calculation period | full production period including routine and relevant non-routine operation | all included direct-emission sources | per 1 kg reference flow | calibration; test report; maintenance or leak record; factor source and calculation review |
 
 ### Calculation Rules
 

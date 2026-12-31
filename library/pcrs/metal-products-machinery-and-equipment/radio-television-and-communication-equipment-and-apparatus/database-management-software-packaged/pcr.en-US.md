@@ -35,11 +35,11 @@ Operating systems, network software, development tools, application software, cu
 | How much | 1 kg of accepted finished packaged DBMS product at the declared publisher or packaging gate |
 | How well | The declared release version passes documented release acceptance tests for the stated database functions, workload, supported platform, and licence scope |
 | How long or cycle | One declared release version and its stated support term; post-gate support activity is excluded unless separately modelled |
-| reference_flow_link | packaged_dbms_output |
+| reference_flow_link | `packaged_dbms_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Database management software, packaged `3761b338-237c-4781-81f2-ecd23ed93283` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ Record purchased electricity for publisher-controlled development, build, test, 
 - Amount rule: Sum measured or telemetry-derived kWh within the foreground boundary, including separately identified carrier-recording kWh only for the in-house recording route, allocate shared consumption to the declared release using causal activity records, convert the allocated result to MJ, and divide by accepted output mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
@@ -114,7 +114,7 @@ Record a rack server computer only when it is reserved for development, build, t
 - Amount rule: Calculate allocated installed mass from collected hardware mass, reserved time, expected life, reserved resources, and total resources, then normalize to accepted output mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hardware_allocation_records`
@@ -129,7 +129,7 @@ Record a complete desktop workstation computer only when it is reserved for fore
 - Amount rule: Calculate allocated installed mass from collected workstation mass, reserved time, expected life, reserved resources, and total resources, then normalize to accepted output mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hardware_allocation_records`
@@ -144,7 +144,7 @@ Record the finished recorded optical carrier only when it is physically included
 - Amount rule: Divide recorded-disc mass issued to the batch minus only genuinely unused discs returned to usable stock by accepted output mass; include discs consumed and subsequently rejected, and record their waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_bom`
@@ -158,7 +158,7 @@ Record blank unrecorded optical media only when an optical carrier is physically
 - Amount rule: Divide blank optical-media mass issued to the recording batch minus only genuinely unused media returned to usable stock by accepted output mass; include media consumed and subsequently rejected, and record their waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_bom`
@@ -172,7 +172,7 @@ Record the immediate paper retail box only when it is physically included in the
 - Amount rule: Divide paper-box mass issued to the batch minus only genuinely unused boxes returned to usable stock by accepted output mass; include boxes consumed and subsequently rejected, and record their waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_bom`
@@ -186,7 +186,7 @@ Record the printed instruction or licence insert only when it is physically incl
 - Amount rule: Divide printed-paper-insert mass issued to the batch minus only genuinely unused inserts returned to usable stock by accepted output mass; include inserts consumed and subsequently rejected, and record their waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_bom`
@@ -200,7 +200,7 @@ Record a finished polypropylene optical-disc case only when it is physically inc
 - Amount rule: Divide polypropylene-case mass issued to the batch minus only genuinely unused cases returned to usable stock by accepted output mass; include cases consumed and subsequently rejected, and record their waste separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished packaged DBMS product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_physical_package_bom`
@@ -221,12 +221,14 @@ No direct elementary input is prescribed. Upstream resource extraction belongs t
 
 This is the reference product after release acceptance and conditional physical-package assembly.
 
+Output measurement — exactly 1 kg after normalization from measured accepted gross output mass.
+
 - Selected flow: Database management software, packaged `3761b338-237c-4781-81f2-ecd23ed93283`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg after normalization from measured accepted gross output mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-47813-detail`
@@ -250,13 +252,15 @@ No direct elementary output is prescribed. Electricity-related and upstream-mate
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_electricity_records` | `software_production_release` | electricity_software_production | Meter or telemetry records linked to release activities and the selected carrier route | meter_id, component_id, activity_id, activity_type, carrier_route, release_id, start_time, end_time, electricity_kwh, reserved_resource_quantity, accepted_output_kg | Export facility meters, cloud or device telemetry, and build-pipeline logs; reconcile time zones, remove duplicate intervals, and tag carrier-recording intervals separately | kWh and kg | Per job or at the finest available interval, aggregated per release and activity type | Full declared development, build, test, scan, release, and packaging period, plus carrier-recording periods only for the in-house route | All publisher-controlled and contracted foreground sites included in the release | Sum non-overlapping kWh, include tagged carrier-recording kWh only for the in-house route, allocate shared intervals with the declared causal driver, convert to MJ, and divide by accepted output kg | Meter calibration or provider statement, raw export, pipeline-log link, carrier-route record, interval reconciliation, allocation worksheet |
-| `cp_hardware_allocation_records` | `software_production_release` | rack_server_computer; desktop_workstation_computer | Hardware asset and reservation records | asset_id, hardware_type, installed_mass_kg, installation_date, expected_retirement_date, release_id, time_reserved, resources_reserved, total_resources | Reconcile asset register, supplier mass specification, scheduler reservation logs, and release records | kg, hours, and consistent resource units | At each asset change and reservation interval, aggregated per release | Full installed life estimate and all reservation intervals for the declared release | Every foreground computing asset with a significant reserved share | Calculate time share and resource share per asset, multiply by installed mass, sum by hardware type, and divide by accepted output kg | Asset-register extract, supplier specification, scheduler log, expected-life basis, allocation worksheet |
-| `cp_physical_package_bom` | `software_production_release` | recorded_optical_disc; blank_optical_media; paper_box; paper_insert; polypropylene_disc_case | Carrier-route declaration, bill of materials, receiving, stock, batch issue, waste, and accepted-output mass records | carrier_route, component_id, material_description, supplier, batch_id, received_mass_kg, opening_stock_mass_kg, issued_mass_kg, unused_returned_mass_kg, retained_in_accepted_output_mass_kg, outgoing_waste_flow_id, outgoing_waste_mass_kg, closing_stock_mass_kg, accepted_output_kg | Confirm that purchased-recorded and in-house-recording routes are mutually exclusive, then reconcile purchase and receiving records with stock movements, batch scales, separate atomic waste records, and the approved package bill of materials | kg | Per carrier-recording or packaging batch | All batches supplying the declared release and reporting period | Every foreground or contracted physical-package assembly site | Consumed input mass = issued mass minus genuinely unused mass returned to usable stock; do not subtract rejected mass. Divide consumed input by accepted output kg. Reconcile net input crossing the boundary = retained accepted-output mass + separately recorded outgoing waste mass + closing stock minus opening stock. | Carrier-route approval, calibrated-scale record, approved bill of materials, supplier specification, stock ledger, batch reconciliation, and separately identified waste records |
+| `cp_electricity_records` | `software_production_release` | electricity_software_production | Meter or telemetry records linked to release activities and the selected carrier route | meter_id, component_id, activity_id, activity_type, carrier_route, release_id, start_time, end_time, electricity_kwh, reserved_resource_quantity, accepted_output_kg | Export facility meters, cloud or device telemetry, and build-pipeline logs; reconcile time zones, remove duplicate intervals, and tag carrier-recording intervals separately. Sum non-overlapping kWh, include tagged carrier-recording kWh only for the in-house route, allocate shared intervals with the declared causal driver, convert to MJ, and divide by accepted output kg | kWh and kg | Per job or at the finest available interval, aggregated per release and activity type | Full declared development, build, test, scan, release, and packaging period, plus carrier-recording periods only for the in-house route | All publisher-controlled and contracted foreground sites included in the release | per 1 kg reference flow | Meter calibration or provider statement, raw export, pipeline-log link, carrier-route record, interval reconciliation, allocation worksheet |
+| `cp_hardware_allocation_records` | `software_production_release` | rack_server_computer; desktop_workstation_computer | Hardware asset and reservation records | asset_id, hardware_type, installed_mass_kg, installation_date, expected_retirement_date, release_id, time_reserved, resources_reserved, total_resources | Reconcile asset register, supplier mass specification, scheduler reservation logs, and release records. Calculate time share and resource share per asset, multiply by installed mass, sum by hardware type, and divide by accepted output kg | kg, hours, and consistent resource units | At each asset change and reservation interval, aggregated per release | Full installed life estimate and all reservation intervals for the declared release | Every foreground computing asset with a significant reserved share | per 1 kg reference flow | Asset-register extract, supplier specification, scheduler log, expected-life basis, allocation worksheet |
+| `cp_physical_package_bom` | `software_production_release` | recorded_optical_disc; blank_optical_media; paper_box; paper_insert; polypropylene_disc_case | Carrier-route declaration, bill of materials, receiving, stock, batch issue, waste, and accepted-output mass records | carrier_route, component_id, material_description, supplier, batch_id, received_mass_kg, opening_stock_mass_kg, issued_mass_kg, unused_returned_mass_kg, retained_in_accepted_output_mass_kg, outgoing_waste_flow_id, outgoing_waste_mass_kg, closing_stock_mass_kg, accepted_output_kg | Confirm that purchased-recorded and in-house-recording routes are mutually exclusive, then reconcile purchase and receiving records with stock movements, batch scales, separate atomic waste records, and the approved package bill of materials. Consumed input mass = issued mass minus genuinely unused mass returned to usable stock; do not subtract rejected mass. Divide consumed input by accepted output kg. Reconcile net input crossing the boundary = retained accepted-output mass + separately recorded outgoing waste mass + closing stock minus opening stock. | kg | Per carrier-recording or packaging batch | All batches supplying the declared release and reporting period | Every foreground or contracted physical-package assembly site | per 1 kg reference flow | Carrier-route approval, calibrated-scale record, approved bill of materials, supplier specification, stock ledger, batch reconciliation, and separately identified waste records |
 | `cp_output_mass_acceptance` | `software_production_release` | packaged_dbms_output | Release acceptance and finished-product mass records | release_id, version, edition, platform, licence_scope, acceptance_test_id, delivery_configuration, unit_count, gross_mass_kg, rejected_mass_kg, gate, acceptance_date | Link signed release acceptance to calibrated gross-mass measurements of accepted distribution units | kg | Each accepted release and packaging batch | Entire declared reporting period | All sites producing accepted reference product | Sum accepted gross mass only; use it as the denominator for normalization to 1 kg | Signed acceptance record, test report, scale calibration, batch identifier, package bill of materials |
 
 ### Calculation Rules

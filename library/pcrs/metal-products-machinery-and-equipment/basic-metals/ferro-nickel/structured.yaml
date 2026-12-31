@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg as-delivered ferro-nickel at the producing plant gate"
   how_well: "Declared nickel mass fraction, iron balance and specified impurities; declared product form; representative of the stated route, facility, geography, and reference period"
   how_long_or_cycle: "One production campaign or commercial lot, aggregated over a representative reporting period"
-  reference_flow_link: "TianGong product flow 0e9b30a3-8769-480e-a8ff-e7f1aa3f752f (Ferronickel / 镍铁; product flow; CPC 41114; state code 100)"
+  reference_flow_link: "finished_ferronickel"
 system_boundary:
   rules:
     - rule_id: boundary_starting_condition
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Provide geographically and technologically appropriate upstream datasets for every purchased feed, energy carrier, material, water supply, and transport service crossing the boundary"
   disclosure: "Declare route, integrated upstream operations, exclusions, cut-offs, internal recycle loops, residue fate, allocation, geography, and reference period"
 reference_flow_definition:
-  reference_amount: "1000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Ferronickel / 镍铁"
     uuid: "0e9b30a3-8769-480e-a8ff-e7f1aa3f752f"
@@ -160,13 +160,13 @@ process_inventory:
           name: "Select the semantically matching TianGong product or waste flow for each feed; no feed UUID is prescribed by this candidate PCR."
           flow_type: "product"
           property_unit: "Mass / kg; composition as kg/kg or % by mass"
-          description: "Record each ore, concentrate, calcine, residue, or recycled nickel-bearing feed separately. Measure receipt mass, moisture, nickel content, origin, and waste/product status."
+          description: "Record each ore, concentrate, calcine, residue, or recycled nickel-bearing feed separately. Measure receipt mass, moisture, nickel content, origin, and waste/product status. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Collected receipt mass corrected to the declared wet or dry basis and normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -188,13 +188,13 @@ process_inventory:
           name: "Select a route-, geography-, and carrier-specific TianGong flow for every material or energy input."
           flow_type: "product"
           property_unit: "Energy / kWh or MJ; mass / kg; water / m3"
-          description: "Record electricity, thermal fuels, binders, water, and other preparation auxiliaries as separate carrier- or material-specific exchanges."
+          description: "Record electricity, thermal fuels, binders, water, and other preparation auxiliaries as separate carrier- or material-specific exchanges. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Metered or purchase-reconciled amount for feed preparation, normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -213,13 +213,13 @@ process_inventory:
           name: "Internal product flow defined by the foreground model."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass, moisture, and nickel content transferred to thermal pretreatment or directly to electric smelting."
+          description: "Record the mass, moisture, and nickel content transferred to thermal pretreatment or directly to electric smelting. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed or mass-balance-derived transfer amount."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -233,13 +233,13 @@ process_inventory:
           name: "Select destination-specific waste or recovered-product flows; keep hazardous status explicit."
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejects, spilled material, and captured dust by destination; subtract only material demonstrably returned inside the same accounting period through the internal-recycle rule."
+          description: "Record rejects, spilled material, and captured dust by destination; subtract only material demonstrably returned inside the same accounting period through the internal-recycle rule. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed removal plus stock-change reconciliation, normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -253,13 +253,13 @@ process_inventory:
           name: "Select pollutant- and compartment-specific TianGong elementary flows."
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or calculated particulate and other direct releases from drying, handling, and storage after abatement; do not substitute captured dust for emitted particulate."
+          description: "Record measured or calculated particulate and other direct releases from drying, handling, and storage after abatement; do not substitute captured dust for emitted particulate. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Monitoring result or emission calculation for the reporting period, normalized to the reference flow."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -276,13 +276,13 @@ process_inventory:
           name: "Internal prepared-feed flow defined by the foreground model."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared feed entering the kiln, roaster, dryer, or equivalent unit, including internally recycled pelletized dust."
+          description: "Record prepared feed entering the kiln, roaster, dryer, or equivalent unit, including internally recycled pelletized dust. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed transfer or reconciled mass balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -295,13 +295,13 @@ process_inventory:
           name: "Select carrier- and geography-specific TianGong product flows."
           flow_type: "product"
           property_unit: "Mass / kg; energy / MJ or kWh"
-          description: "Record each coal, coke, fuel, reductant, electricity, and binder input separately; distinguish fuel use from material carbon retained in intermediates."
+          description: "Record each coal, coke, fuel, reductant, electricity, and binder input separately; distinguish fuel use from material carbon retained in intermediates. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Metered, weighed, or purchase-reconciled amount normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,13 +329,13 @@ process_inventory:
           name: "Internal intermediate product flow defined by the foreground model."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record mass, moisture, and where available degree of calcination or pre-reduction at transfer to smelting."
+          description: "Record mass, moisture, and where available degree of calcination or pre-reduction at transfer to smelting. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed transfer or reconciled dry-mass balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -349,13 +349,13 @@ process_inventory:
           name: "Select destination-specific waste or recovered-product flows."
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record captured dust before recycle, recovery, or disposal and state its final fate."
+          description: "Record captured dust before recycle, recovery, or disposal and state its final fate. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed collection plus stock-change reconciliation, reported gross and net of documented internal return."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -378,13 +378,13 @@ process_inventory:
           name: "Select pollutant- and compartment-specific TianGong elementary flows."
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record pollutant-specific stack and fugitive releases, including particulate, nickel-bearing particulate, sulfur oxides, nitrogen oxides, carbon monoxide, and greenhouse gases where applicable."
+          description: "Record pollutant-specific stack and fugitive releases, including particulate, nickel-bearing particulate, sulfur oxides, nitrogen oxides, carbon monoxide, and greenhouse gases where applicable. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Monitoring or source-specific calculation after abatement, normalized to the reference flow."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -401,13 +401,13 @@ process_inventory:
           name: "Internal intermediate flow defined by the foreground model."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record treated primary feed or eligible secondary feed entering each electric furnace, with mass and composition."
+          description: "Record treated primary feed or eligible secondary feed entering each electric furnace, with mass and composition. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed transfer or reconciled mass balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -420,13 +420,13 @@ process_inventory:
           name: "Select a geography- and voltage-specific TianGong electricity product flow."
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record furnace and directly attributable auxiliary electricity using the geographically appropriate supply mix."
+          description: "Record furnace and directly attributable auxiliary electricity using the geographically appropriate supply mix. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Metered furnace electricity plus attributable auxiliaries, normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -448,13 +448,13 @@ process_inventory:
           name: "Select material-specific TianGong product flows."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every reductant, consumable electrode, flux, and refractory addition separately by material identity."
+          description: "Record every reductant, consumable electrode, flux, and refractory addition separately by material identity. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed issue or stock-reconciled consumption normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -482,13 +482,13 @@ process_inventory:
           name: "Internal crude-alloy product flow defined by the foreground model."
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record tapped crude alloy mass and nickel composition before refining."
+          description: "Record tapped crude alloy mass and nickel composition before refining. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed or calculated from tap mass and representative composition."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -502,13 +502,13 @@ process_inventory:
           name: "Select residue- and destination-specific waste or recovered-product flows."
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record slag and captured dust as separate flows with composition and final fate; do not classify them as co-products solely because they leave the site."
+          description: "Record slag and captured dust as separate flows with composition and final fate; do not classify them as co-products solely because they leave the site. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed or volume-and-density-derived mass, reconciled with stocks and internal recycle."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -531,13 +531,13 @@ process_inventory:
           name: "Select pollutant- and compartment-specific TianGong elementary flows."
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record pollutant-specific stack and fugitive releases after abatement, including metal-bearing particulate, carbon monoxide, sulfur oxides, and greenhouse gases where applicable."
+          description: "Record pollutant-specific stack and fugitive releases after abatement, including metal-bearing particulate, carbon monoxide, sulfur oxides, and greenhouse gases where applicable. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Monitoring result or source-specific mass-balance calculation normalized to the reference flow."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -554,13 +554,13 @@ process_inventory:
           name: "Use the internal crude-alloy flow and select material-, energy-, and geography-specific TianGong flows for purchased inputs."
           flow_type: "product"
           property_unit: "Mass / kg; energy / kWh or MJ; water / m3"
-          description: "Record crude ferro-nickel, oxygen, fluxes, energy carriers, water, and other refining or finishing materials as separate exchanges."
+          description: "Record crude ferro-nickel, oxygen, fluxes, energy carriers, water, and other refining or finishing materials as separate exchanges. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Metered, weighed, or stock-reconciled amounts normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -580,14 +580,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "0e9b30a3-8769-480e-a8ff-e7f1aa3f752f"
-          property_unit: "Mass — 93a60a56-a3c8-11da-a746-0800200b9a66 / kg — unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Normalize the accepted, sampled commercial product to the reference amount and retain the unnormalized production total in the foreground records."
+          property_unit: "Mass — 93a60a56-a3c8-11da-a746-0800200b9a66  — unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Normalize the accepted, sampled commercial product to the reference amount and retain the unnormalized production total in the foreground records. Output measurement — Set to 1,000 kg after normalization of the accepted plant-gate product total. Source basis — 1,000 kg finished ferro-nickel."
           amount:
-            expression: "Set to 1,000 kg after normalization of the accepted plant-gate product total."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -601,13 +601,13 @@ process_inventory:
           name: "Select residue-, treatment-, and destination-specific TianGong waste or recovered-product flows."
           flow_type: "waste"
           property_unit: "Mass / kg; wastewater / m3 or kg"
-          description: "Record each residue separately with composition, waste status, treatment, recovery, and final destination."
+          description: "Record each residue separately with composition, waste status, treatment, recovery, and final destination. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Weighed, metered, or reconciled amount normalized to the reference flow."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -630,13 +630,13 @@ process_inventory:
           name: "Select pollutant- and compartment-specific TianGong elementary flows."
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record pollutant-specific air and water releases from refining, casting, granulation, cooling, and abatement after subtracting captured material."
+          description: "Record pollutant-specific air and water releases from refining, casting, granulation, cooling, and abatement after subtracting captured material. Source basis — 1,000 kg finished ferro-nickel."
           amount:
             expression: "Monitoring result, wastewater analysis, or source-specific calculation normalized to the reference flow."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg finished ferro-nickel"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -678,96 +678,96 @@ dataset_production:
       flow_role: "Nickel-bearing feeds and prepared feed"
       record_type: "Weighbridge, sampler, laboratory, stock ledger"
       raw_fields: "Gross/net mass; moisture; Ni, Fe and impurity content; origin; waste status; stock change"
-      collection_method: "Calibrated weighing plus representative lot sampling and chemical analysis"
+      collection_method: "Calibrated weighing plus representative lot sampling and chemical analysis. Mass-weight composition and reconcile opening/closing stocks"
       unit: "kg; % mass"
       frequency: "Each lot, aggregated monthly"
       temporal_coverage: "At least 12 consecutive representative months unless campaign production is justified"
       site_scope: "All production lines in declared facility scope"
-      aggregation_rule: "Mass-weight composition and reconcile opening/closing stocks"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration certificates, sampling plan, laboratory QA/QC, stock reconciliation"
     - protocol_id: cp_energy_materials
       process_id: "all_applicable_processes"
       flow_role: "Electricity, fuels, reductants, electrodes, fluxes, auxiliaries"
       record_type: "Meters, invoices, issue records, stock ledger"
       raw_fields: "Quantity; carrier/material identity; meter; calorific value; stock change"
-      collection_method: "Process meter where available; otherwise reconciled allocation from site total"
+      collection_method: "Process meter where available; otherwise reconciled allocation from site total. Sum by carrier and subtract documented non-production use"
       unit: "kWh; MJ; kg; m3"
       frequency: "Continuous or each issue, aggregated monthly"
       temporal_coverage: "Same period as production denominator"
       site_scope: "Declared production lines plus attributable utilities"
-      aggregation_rule: "Sum by carrier and subtract documented non-production use"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, allocation worksheet"
     - protocol_id: cp_thermal_pretreatment
       process_id: "thermal_pretreatment"
       flow_role: "Feed, calcine, dust, energy, operating state"
       record_type: "Belt scales, batch logs, laboratory, control system"
       raw_fields: "Input/output mass; moisture; temperature; composition; operating hours"
-      collection_method: "Metered transfer and reconciled dry-mass balance"
+      collection_method: "Metered transfer and reconciled dry-mass balance. Aggregate by unit and route; retain outages and bypasses"
       unit: "kg; °C; h"
       frequency: "Each batch or continuous shift record"
       temporal_coverage: "Same period as production denominator"
       site_scope: "Every included kiln, roaster, or dryer"
-      aggregation_rule: "Aggregate by unit and route; retain outages and bypasses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration, lab results, mass-balance closure"
     - protocol_id: cp_electric_smelting
       process_id: "electric_smelting"
       flow_role: "Furnace feed, electricity, crude alloy, slag"
       record_type: "Furnace meters, tap records, laboratory, stock ledger"
       raw_fields: "Feed mass/composition; kWh; tap mass/composition; slag mass; operating hours"
-      collection_method: "Metered electricity, weighed or calculated taps, representative sampling"
+      collection_method: "Metered electricity, weighed or calculated taps, representative sampling. Aggregate by furnace and route; reconcile Ni and dry mass"
       unit: "kg; kWh; % mass"
       frequency: "Each heat or shift"
       temporal_coverage: "Same period as production denominator"
       site_scope: "Every included electric furnace"
-      aggregation_rule: "Aggregate by furnace and route; reconcile Ni and dry mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, heat logs, laboratory QA/QC, balance closure"
     - protocol_id: cp_refining_finishing
       process_id: "refining_finishing"
       flow_role: "Crude alloy, auxiliaries, finished product"
       record_type: "Heat/lot logs, scales, laboratory, utility meters"
       raw_fields: "Input/output mass; Ni and impurities; product form; rejected product; energy/water"
-      collection_method: "Calibrated weighing, representative lot sampling, and direct metering"
+      collection_method: "Calibrated weighing, representative lot sampling, and direct metering. Aggregate accepted product only; track rejects and rework separately"
       unit: "kg; % mass; kWh; m3"
       frequency: "Each heat or lot"
       temporal_coverage: "Same period as production denominator"
       site_scope: "All included refining and finishing lines"
-      aggregation_rule: "Aggregate accepted product only; track rejects and rework separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Sampling certificates, calibration, product specification, production reconciliation"
     - protocol_id: cp_air_emissions
       process_id: "feed_preparation_thermal_pretreatment_electric_smelting"
       flow_role: "Direct stack and fugitive air emissions"
       record_type: "CEMS, stack tests, abatement logs, activity data"
       raw_fields: "Pollutant concentration; gas flow; operating time; capture efficiency; bypass events"
-      collection_method: "Continuous monitoring or representative testing; calculation only with source-specific factors"
+      collection_method: "Continuous monitoring or representative testing; calculation only with source-specific factors. Integrate concentration and flow; include starts, stops, and bypasses"
       unit: "kg; mg/Nm3; Nm3/h"
       frequency: "Continuous or permit-compliant tests"
       temporal_coverage: "Representative of reporting period and operating states"
       site_scope: "Every material emission point and disclosed fugitive source"
-      aggregation_rule: "Integrate concentration and flow; include starts, stops, and bypasses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration, accredited test reports, detection limits, uncertainty, abatement uptime"
     - protocol_id: cp_air_water_emissions
       process_id: "refining_finishing"
       flow_role: "Direct air and water releases"
       record_type: "CEMS/tests, wastewater meter and analysis, abatement logs"
       raw_fields: "Pollutant concentration; flow; operating time; discharge volume"
-      collection_method: "Monitoring and pollutant-specific mass calculation"
+      collection_method: "Monitoring and pollutant-specific mass calculation. Integrate concentration and flow; keep air and water compartments separate"
       unit: "kg; mg/Nm3; mg/L; m3"
       frequency: "Continuous or permit-compliant tests"
       temporal_coverage: "Representative of reporting period"
       site_scope: "All refining, casting, granulation, and wastewater outlets"
-      aggregation_rule: "Integrate concentration and flow; keep air and water compartments separate"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration, laboratory QA/QC, detection limits, uncertainty"
     - protocol_id: cp_residue_fate
       process_id: "all_applicable_processes"
       flow_role: "Slag, dust, rejects, wastewater solids, spent materials"
       record_type: "Scales, manifests, invoices, stock ledger"
       raw_fields: "Gross generation; internal return; external shipment; composition; destination; legal status"
-      collection_method: "Weighing or validated volume-density conversion plus stock reconciliation"
+      collection_method: "Weighing or validated volume-density conversion plus stock reconciliation. Report gross, internal return, external recovery, treatment, and disposal separately"
       unit: "kg; m3"
       frequency: "Each movement, aggregated monthly"
       temporal_coverage: "Same period as production denominator"
       site_scope: "Entire declared facility"
-      aggregation_rule: "Report gross, internal return, external recovery, treatment, and disposal separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Weigh tickets, manifests, receiver evidence, stock balance, classification records"
   calculation_rules:
     - id: calculate_normalization
@@ -932,19 +932,19 @@ data_sources:
     used_for: "Cradle-to-gate foreground structure, mass and energy balances, primary-route site data, slag/dust handling, and data-quality evidence"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2e4916f3f4ff8dbdd5c323b0d7612da11f496423bdec8a09f5afc607786384a2"
+  source_sha256: "sha256:3660796554caea2e0b113b865686a3e228b0b13ac82f54b9f4c533e841938325"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6025"
+    - unit_id: "normative_6063"
       family: "system_boundary"
       span:
         start:
-          offset: 6025
-          line: 63
+          offset: 6063
+          line: 65
           column: 1
         end:
-          offset: 8569
-          line: 84
+          offset: 8607
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Nickel-bearing ore, concentrate, calcine, residue, or other eligible feed received at the reporting facility, together with purchased energy, reductants, fluxes, electrodes, oxygen, water, and auxiliaries |\n| starting_condition_role | Upstream product inputs to the ferro-nickel foreground system |\n| product_classification_scope | Output must remain a marketable CPC 3.0 `41114` ferro-nickel alloy |\n| recursive_input_rule | Ferro-nickel used as an input is recorded as a visible product input and linked to an upstream dataset; do not recursively expand another ferro-nickel production system inside the same foreground package |\n| upstream_dataset_requirement | Provide geographically and technologically appropriate upstream datasets for every purchased feed, energy carrier, material, water supply, and transport service crossing the boundary |\n| disclosure | Declare route, integrated upstream operations, exclusions, cut-offs, internal recycle loops, residue fate, allocation, geography, and reference period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_starting_condition` | All datasets | Begin at site receipt of nickel-bearing feed and other purchased inputs; include on-site extraction or beneficiation only when operated by the reporting organization and explicitly declared. | `ec-jrc-nfm-bref-2017`; `bartzas-komnitsas-ferronickel-lca-2015` |\n| `boundary_unit_processes` | Foreground system | Include feed preparation, applicable thermal pretreatment, electric smelting, refining, finishing, abatement, utilities, and internal material handling. | `ec-jrc-nfm-bref-2017` |\n| `boundary_upstream` | Purchased inputs | Link each purchased input and transport service to an upstream dataset; omission requires documented materiality evidence and must not conceal hazardous or toxic releases. | `eu-pef-method-2021` |\n| `boundary_emissions_residues` | All foreground processes | Include direct stack and fugitive emissions, wastewater, slag, dust, spent refractories, and other residues; state whether each residue is recycled, recovered, sold, treated, or disposed. | `ec-jrc-nfm-bref-2017`; `bartzas-komnitsas-ferronickel-lca-2015` |\n| `boundary_transport` | Inbound and internal transport | Include material inbound transport and material internal transport where separately metered or material; disclose excluded minor transport. | `bartzas-komnitsas-ferronickel-lca-2015` |\n\n"
       headings:
@@ -963,12 +963,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6025
-              line: 63
+              offset: 6063
+              line: 65
               column: 1
             end:
-              offset: 6046
-              line: 63
+              offset: 6084
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -983,16 +983,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28575"
+    - unit_id: "normative_29523"
       family: "allocation"
       span:
         start:
-          offset: 28575
-          line: 506
+          offset: 29523
+          line: 548
           column: 1
         end:
-          offset: 30203
-          line: 516
+          offset: 31151
+          line: 558
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | Shared operations and utilities | First avoid allocation by subdividing meters, production campaigns, furnaces, and treatment lines or by expanding the system where a defensible substituted function is demonstrated. | `eu-pef-method-2021` |\n| `allocation_physical` | Unavoidable shared burdens | If subdivision or system expansion is not feasible, allocate using a documented physical causal relationship such as separately measured energy demand, dry feed mass, or nickel mass throughput; justify the chosen driver. | `eu-pef-method-2021` |\n| `allocation_other` | No defensible physical relationship | Use another documented relationship, such as economic value, only after showing why physical causality is unavailable; disclose prices, averaging period, and sensitivity. | `eu-pef-method-2021` |\n| `allocation_recycled_dust` | Internal dust, slag, and metal recycle | Treat material returned within the same foreground system and accounting period as an internal loop: report gross generation and return, but do not create an external avoided-product credit. | `ec-jrc-nfm-bref-2017` |\n| `allocation_waste_status` | Slag, dust, residues, and secondary feed | Determine waste versus product status from the applicable jurisdiction and actual transaction. A residue leaving the site does not become a co-product without a demonstrated function, market, and quality specification; record treatment burdens consistently. | `eu-pef-method-2021`; `bartzas-komnitsas-ferronickel-lca-2015` |\n\n"
       headings:
@@ -1011,12 +1011,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28575
-              line: 506
+              offset: 29523
+              line: 548
               column: 1
             end:
-              offset: 28615
-              line: 506
+              offset: 29563
+              line: 548
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1031,16 +1031,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39063"
+    - unit_id: "normative_40400"
       family: "validation"
       span:
         start:
-          offset: 39063
-          line: 553
+          offset: 40400
+          line: 597
           column: 1
         end:
-          offset: 41191
-          line: 566
+          offset: 42528
+          line: 610
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference product | Confirm CPC 3.0 `41114`, product name, product form, plant-gate state, and reference-flow UUID; reject refined nickel, matte, generic alloy, or waste-flow substitution. | `iso-6501-2020` |\n| `validate_reference_amount` | Reference flow | Confirm exactly 1,000 kg after normalization, using mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, mass unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | `eu-pef-method-2021` |\n| `validate_composition` | Product and nickel-bearing feeds | Require representative sampling, declared analytical basis, nickel content, specified impurities, and lot/campaign linkage; composition without sampling evidence is incomplete. | `iso-8049-2016`; `iso-8050-1988` |\n| `validate_route_boundary` | Dataset scope | Confirm route declaration and inclusion of every applicable required/conditional process, abatement, direct releases, residues, and linked upstream inputs. | `ec-jrc-nfm-bref-2017` |\n| `validate_inventory_balance` | Foreground inventory | Reconcile product mass, dry mass, nickel, energy, stocks, and internal recycle; investigate material unexplained imbalance and values outside screening ranges rather than clipping them. | `bartzas-komnitsas-ferronickel-lca-2015` |\n| `validate_allocation` | Shared operations and outputs | Confirm the allocation hierarchy was followed, shares sum to one, internal loops receive no avoided-product credit, and waste/co-product status is supported. | `eu-pef-method-2021` |\n| `validate_data_quality` | All evidence | Confirm technological, geographical, temporal, precision, completeness, and source-identity evidence; disclose proxy and uncertainty limitations. | `eu-pef-method-2021` |\n| `validate_reasoned_ranges` | Candidate QA guardrails | Treat reasoned-estimate ranges only as review triggers; require explanation and source-specific evidence for outliers, and never replace collected values with the range limits. | `ec-jrc-nfm-bref-2017`; `bartzas-komnitsas-ferronickel-lca-2015` |\n\n"
       headings:
@@ -1059,12 +1059,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39063
-              line: 553
+              offset: 40400
+              line: 597
               column: 1
             end:
-              offset: 39085
-              line: 553
+              offset: 40422
+              line: 597
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1083,285 +1083,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_starting_condition"
       identity_kind: "explicit"
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 7228
-          line: 78
+          offset: 7266
+          line: 80
           column: 1
         end:
-          offset: 7536
-          line: 78
+          offset: 7574
+          line: 80
           column: 309
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_unit_processes"
       identity_kind: "explicit"
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 7537
-          line: 79
+          offset: 7575
+          line: 81
           column: 1
         end:
-          offset: 7766
-          line: 79
+          offset: 7804
+          line: 81
           column: 230
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 7767
-          line: 80
+          offset: 7805
+          line: 82
           column: 1
         end:
-          offset: 8006
-          line: 80
+          offset: 8044
+          line: 82
           column: 240
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_emissions_residues"
       identity_kind: "explicit"
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 8007
-          line: 81
+          offset: 8045
+          line: 83
           column: 1
         end:
-          offset: 8324
-          line: 81
+          offset: 8362
+          line: 83
           column: 318
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_transport"
       identity_kind: "explicit"
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 8325
-          line: 82
+          offset: 8363
+          line: 84
           column: 1
         end:
-          offset: 8567
-          line: 82
+          offset: 8605
+          line: 84
           column: 243
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 28688
-          line: 510
+          offset: 29636
+          line: 552
           column: 1
         end:
-          offset: 28955
-          line: 510
+          offset: 29903
+          line: 552
           column: 268
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 28956
-          line: 511
+          offset: 29904
+          line: 553
           column: 1
         end:
-          offset: 29256
-          line: 511
+          offset: 30204
+          line: 553
           column: 301
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other"
       identity_kind: "explicit"
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 29257
-          line: 512
+          offset: 30205
+          line: 554
           column: 1
         end:
-          offset: 29513
-          line: 512
+          offset: 30461
+          line: 554
           column: 257
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycled_dust"
       identity_kind: "explicit"
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 29514
-          line: 513
+          offset: 30462
+          line: 555
           column: 1
         end:
-          offset: 29803
-          line: 513
+          offset: 30751
+          line: 555
           column: 290
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 29804
-          line: 514
+          offset: 30752
+          line: 556
           column: 1
         end:
-          offset: 30201
-          line: 514
+          offset: 31149
+          line: 556
           column: 398
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 39158
-          line: 557
+          offset: 40495
+          line: 601
           column: 1
         end:
-          offset: 39390
-          line: 557
+          offset: 40727
+          line: 601
           column: 233
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 39391
-          line: 558
+          offset: 40728
+          line: 602
           column: 1
         end:
-          offset: 39639
-          line: 558
+          offset: 40976
+          line: 602
           column: 249
     - pointer: "/validation_rules/2"
       rule_id: "validate_composition"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 39640
-          line: 559
+          offset: 40977
+          line: 603
           column: 1
         end:
-          offset: 39915
-          line: 559
+          offset: 41252
+          line: 603
           column: 276
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 39916
-          line: 560
+          offset: 41253
+          line: 604
           column: 1
         end:
-          offset: 40144
-          line: 560
+          offset: 41481
+          line: 604
           column: 229
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 40145
-          line: 561
+          offset: 41482
+          line: 605
           column: 1
         end:
-          offset: 40431
-          line: 561
+          offset: 41768
+          line: 605
           column: 287
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 40432
-          line: 562
+          offset: 41769
+          line: 606
           column: 1
         end:
-          offset: 40672
-          line: 562
+          offset: 42009
+          line: 606
           column: 241
     - pointer: "/validation_rules/6"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 40673
-          line: 563
+          offset: 42010
+          line: 607
           column: 1
         end:
-          offset: 40886
-          line: 563
+          offset: 42223
+          line: 607
           column: 214
     - pointer: "/validation_rules/7"
       rule_id: "validate_reasoned_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 40887
-          line: 564
+          offset: 42224
+          line: 608
           column: 1
         end:
-          offset: 41189
-          line: 564
+          offset: 42526
+          line: 608
           column: 303
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 6025
-          line: 63
+          offset: 6063
+          line: 65
           column: 1
         end:
-          offset: 6046
-          line: 63
+          offset: 6084
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6025"
+      unit_id: "normative_6063"
       source_span:
         start:
-          offset: 6074
-          line: 67
+          offset: 6112
+          line: 69
           column: 1
         end:
-          offset: 7155
-          line: 74
+          offset: 7193
+          line: 76
           column: 168
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28575"
+      unit_id: "normative_29523"
       source_span:
         start:
-          offset: 28575
-          line: 506
+          offset: 29523
+          line: 548
           column: 1
         end:
-          offset: 28615
-          line: 506
+          offset: 29563
+          line: 548
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39063"
+      unit_id: "normative_40400"
       source_span:
         start:
-          offset: 39063
-          line: 553
+          offset: 40400
+          line: 597
           column: 1
         end:
-          offset: 39085
-          line: 553
+          offset: 40422
+          line: 597
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1370,5 +1370,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2e4916f3f4ff8dbdd5c323b0d7612da11f496423bdec8a09f5afc607786384a2"
-  generated_content_sha256: "sha256:3fb6ab6065929b86ffef4d291e27deb01fc5c9b55e61c173dc8ac32edbb41672"
+    sha256: "sha256:3660796554caea2e0b113b865686a3e228b0b13ac82f54b9f4c533e841938325"
+  generated_content_sha256: "sha256:31a8e6883acf607020e900ea404a20521a1ca52c52f206cf61a93d5682a23d79"

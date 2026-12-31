@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 液体燃料、粉状固体燃料或气体炉燃烧器，机械焚烧炉、机械炉排、机械卸灰器及类似装置 `25b61b3f-31a8-4618-9025-db11814c43e2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：产品特定领用质量减去有记录的未用退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：产品特定领用质量减去有记录的未用退库质量；仅当已声明型号不含不锈钢板材时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入装配的产品特定铸铁组件质量；避免重复计算已由外购组件数据集表示的材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -149,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于已声明产品和报告期的计量电力，并按照 `electricity_conversion` 换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -164,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用场内加工在已声明参考条件下消耗的供应商交付量或流量计体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_and_fuel_records`
@@ -182,12 +182,14 @@ sync_with: pcr.en-US.md
 
 记录已声明销售配置下完成并验收合格的装置净完成品质量。
 
+产出计量　根据计量完成品质量归一化后恰为 1 kg。
+
 - 选定流：液体燃料、粉状固体燃料或气体炉燃烧器，机械焚烧炉、机械炉排、机械卸灰器及类似装置 `25b61b3f-31a8-4618-9025-db11814c43e2`
 - 流属性/单位：Mass / kg
-- 数量规则：根据计量完成品质量归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-2025`
@@ -203,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于已声明产品的外运称量废钢；无法直接称量时采用产品特定金属质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -220,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期内具有代表性的实测排放或有记录的场址计算，并分配至已声明产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -241,7 +243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应至所纳入场内水基表面处理工序的计量或批次记录用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该处理的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_chemical_records`
@@ -256,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据投加溶液质量和经核实的浓度计算纯氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该处理的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_chemical_records`
@@ -281,7 +283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用有记录密度把排放流量或储罐转移记录换算为质量，并声明去向和组成
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该处理的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_sludge_records`
@@ -296,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按外运时称量质量记录，并声明含水率或干固体含量和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该处理的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_and_sludge_records`
@@ -319,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按照 `gas_volume_basis` 修正并归属于已声明产品的试验仪表体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_and_fuel_records`
@@ -346,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接测量，或天然气消耗量乘以有记录且适合场址的化石源二氧化碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -361,7 +363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于已声明产品的代表性实测排放或有记录的场址计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -382,7 +384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：试验油箱质量平衡，或采用有记录密度换算并归属于已声明产品的计量体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_gas_and_fuel_records`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接测量，或柴油消耗量乘以有记录且适合场址的化石源二氧化碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -424,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于已声明产品的代表性实测排放或有记录的场址计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接受该试验的完成品所涵盖装置
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -441,18 +443,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_mass` | `fabrication_assembly` | 完成品参考产品 | 最终检验和发运记录 | 型号；序列号或批次；合格数量；完成品净质量；所含组件；包装口径；时间戳 | 经校准秤或受控工程质量记录，并与发运记录核对 | kg | 每台合格产品或均质批次 | 与清单相同报告期 | 范围内全部制造场址 | 汇总合格净质量；把清单归一化到 1 kg | 校准记录；验收记录；发运核对 |
-| `cp_bom_materials` | `fabrication_assembly` | 物料投入 | 产品特定物料清单和领料记录 | 型号；物料身份；牌号；形态；供应商；领用质量；退库质量；外购组件数据集；批次 | 核对受控 BOM、采购收货及领退料记录 | kg | 每个生产订单 | 有代表性的年度期间或已声明生产期 | 全部纳入的加工和装配场址 | 按原子物料和产品订单计算领用减退库质量 | 批准的 BOM 版本；供应商规格；库存核对 |
-| `cp_energy_records` | `fabrication_assembly` | 电力投入 | 仪表和生产记录 | 仪表编号；起止读数；单位；损耗边界；产品产出；机器时间；分配驱动量；电网供应商 | 优先读取经校准分表；否则核对账单总量并采用有记录的分配 | kWh 和 MJ | 每月或每个生产期 | 至少连续 12 个月，除非生产期数据有充分理由 | 全部纳入场址和共用公用系统 | 扣除排除负荷；按第 7 节分配；kWh 换算 MJ | 仪表校准；账单；分配工作表；生产核对 |
-| `cp_gas_and_fuel_records` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | 工业氧气和试验燃料 | 供应商交付、仪表、储罐和试验日志 | 产品型号；试验编号；气体或燃料身份；起止读数；交付量；退回量；温度；压力；湿度；密度；试验时间 | 把修正后仪表或罐瓶质量平衡与单项试验日志核对 | m3 或 kg | 每次交付和试验 | 报告期内全部试验 | 纳入的切割设备和试验台 | 按原子气体或燃料计算净消耗量；只分配有记录的共用损耗 | 仪表校准；供应票据；储罐核对；签字试验日志 |
-| `cp_water_and_chemical_records` | `aqueous_surface_treatment` | 工艺用水和氢氧化钠 | 仪表、批记录和化学品领用 | 槽号；用水读数；溶液质量；浓度；补充量；废弃量；处理产品质量；时间戳 | 把水表和批次投加记录与处理产量核对 | kg | 每次配槽和每月仪表结算 | 报告期内全部适用处理批次 | 纳入的场内水基处理线 | 将溶液拆分为纯化学品和载体水；按处理质量或实测负荷分配 | 仪表校准；分析证书；批记录；库存核对 |
-| `cp_waste_records` | `fabrication_assembly` | 工业后钢废料 | 分类称量单和废物联单 | 材料；毛重和皮重；污染；去向；日期；产品订单或分配驱动量 | 称量分类容器，或进行经核对的产品特定质量平衡 | kg | 每次外运；每月分配 | 与生产相同报告期 | 全部纳入加工场址 | 按废物身份汇总净质量；按第 7 节分配 | 经校准秤；联单；回收方收据；质量平衡检查 |
-| `cp_wastewater_and_sludge_records` | `aqueous_surface_treatment` | 废水和污泥 | 排放仪表、储罐转移、实验室和联单 | 流量或体积；密度；pH；相关金属；处理点；污泥毛重/皮重；含水率或干固体；去向 | 测量排放或转移量并称量污泥；保留有代表性的组成和含水率检测 | kg | 连续或每批/每次外运 | 报告期内全部适用处理运行 | 纳入的处理线和场内废水处理 | 采用有记录密度将体积换算为质量；按废物状态分别汇总 | 仪表校准；实验室报告；联单；储罐或质量核对 |
-| `cp_direct_emissions` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | 直接空气排放 | 有组织/无组织监测和计算文件 | 来源；污染物；浓度或因子；流量；运行时间；燃料用量；治理；试验编号；环境介质；方法 | 优先采用代表性测量；否则根据采集活动数据和经批准因子进行有记录的计算 | kg | 监测频率应足以取得代表性数据；每个报告期计算 | 与活动数据相同期间和运行条件 | 每个纳入的场内排放源 | 计算治理后的排放质量；按因果关系分配并按产品质量归一化 | 认可或有记录的方法；校准；原始结果；因子来源；不确定性审查 |
+| `cp_bom_materials` | `fabrication_assembly` | 物料投入 | 产品特定物料清单和领料记录 | 型号；物料身份；牌号；形态；供应商；领用质量；退库质量；外购组件数据集；批次 | 核对受控 BOM、采购收货及领退料记录。按原子物料和产品订单计算领用减退库质量 | kg | 每个生产订单 | 有代表性的年度期间或已声明生产期 | 全部纳入的加工和装配场址 | 每 1 kg 参考流 | 批准的 BOM 版本；供应商规格；库存核对 |
+| `cp_energy_records` | `fabrication_assembly` | 电力投入 | 仪表和生产记录 | 仪表编号；起止读数；单位；损耗边界；产品产出；机器时间；分配驱动量；电网供应商 | 优先读取经校准分表；否则核对账单总量并采用有记录的分配。扣除排除负荷；按第 7 节分配；kWh 换算 MJ | kWh 和 MJ | 每月或每个生产期 | 至少连续 12 个月，除非生产期数据有充分理由 | 全部纳入场址和共用公用系统 | 每 1 kg 参考流 | 仪表校准；账单；分配工作表；生产核对 |
+| `cp_gas_and_fuel_records` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | 工业氧气和试验燃料 | 供应商交付、仪表、储罐和试验日志 | 产品型号；试验编号；气体或燃料身份；起止读数；交付量；退回量；温度；压力；湿度；密度；试验时间 | 把修正后仪表或罐瓶质量平衡与单项试验日志核对。按原子气体或燃料计算净消耗量；只分配有记录的共用损耗 | m3 或 kg | 每次交付和试验 | 报告期内全部试验 | 纳入的切割设备和试验台 | 每 1 kg 参考流 | 仪表校准；供应票据；储罐核对；签字试验日志 |
+| `cp_water_and_chemical_records` | `aqueous_surface_treatment` | 工艺用水和氢氧化钠 | 仪表、批记录和化学品领用 | 槽号；用水读数；溶液质量；浓度；补充量；废弃量；处理产品质量；时间戳 | 把水表和批次投加记录与处理产量核对。将溶液拆分为纯化学品和载体水；按处理质量或实测负荷分配 | kg | 每次配槽和每月仪表结算 | 报告期内全部适用处理批次 | 纳入的场内水基处理线 | 每 1 kg 参考流 | 仪表校准；分析证书；批记录；库存核对 |
+| `cp_waste_records` | `fabrication_assembly` | 工业后钢废料 | 分类称量单和废物联单 | 材料；毛重和皮重；污染；去向；日期；产品订单或分配驱动量 | 称量分类容器，或进行经核对的产品特定质量平衡。按废物身份汇总净质量；按第 7 节分配 | kg | 每次外运；每月分配 | 与生产相同报告期 | 全部纳入加工场址 | 每 1 kg 参考流 | 经校准秤；联单；回收方收据；质量平衡检查 |
+| `cp_wastewater_and_sludge_records` | `aqueous_surface_treatment` | 废水和污泥 | 排放仪表、储罐转移、实验室和联单 | 流量或体积；密度；pH；相关金属；处理点；污泥毛重/皮重；含水率或干固体；去向 | 测量排放或转移量并称量污泥；保留有代表性的组成和含水率检测。采用有记录密度将体积换算为质量；按废物状态分别汇总 | kg | 连续或每批/每次外运 | 报告期内全部适用处理运行 | 纳入的处理线和场内废水处理 | 每 1 kg 参考流 | 仪表校准；实验室报告；联单；储罐或质量核对 |
+| `cp_direct_emissions` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | 直接空气排放 | 有组织/无组织监测和计算文件 | 来源；污染物；浓度或因子；流量；运行时间；燃料用量；治理；试验编号；环境介质；方法 | 优先采用代表性测量；否则根据采集活动数据和经批准因子进行有记录的计算。计算治理后的排放质量；按因果关系分配并按产品质量归一化 | kg | 监测频率应足以取得代表性数据；每个报告期计算 | 与活动数据相同期间和运行条件 | 每个纳入的场内排放源 | 每 1 kg 参考流 | 认可或有记录的方法；校准；原始结果；因子来源；不确定性审查 |
 
 ### 计算规则
 

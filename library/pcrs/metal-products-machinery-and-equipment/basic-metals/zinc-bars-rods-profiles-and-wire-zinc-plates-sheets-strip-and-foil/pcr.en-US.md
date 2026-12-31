@@ -39,7 +39,7 @@ The foreground package shall select one product form and one production route. I
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product |
+| Reference amount | 1 |
 | Reference product flow | Zinc bars, rods, profiles and wire, zinc plates, sheets, strip and foil `e638d7e2-b3f5-4c1f-a5b2-da12d75d89d2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground package shall select one product form and one production route. I
 | Required qualifiers | Product form; zinc or zinc-alloy designation and composition; dimensions including thickness or diameter; temper or mechanical condition; surface condition; production route; facility geography; technology; recycled-content accounting method; factory-gate definition; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net conforming product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Specification-conforming unwrought zinc metal is recorded when it is purchased a
 - Amount rule: Supplier-certified zinc content in accepted feed charged to the declared product batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -116,7 +118,7 @@ Copper metal or a declared copper-bearing master alloy is recorded only when the
 - Amount rule: Accepted copper-bearing material charged, with elemental copper content retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -131,7 +133,7 @@ Titanium metal or a declared titanium-bearing master alloy is recorded only when
 - Amount rule: Accepted titanium-bearing material charged, with elemental titanium content retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -146,7 +148,7 @@ Aluminium metal or a declared aluminium-bearing master alloy is recorded only wh
 - Amount rule: Accepted aluminium-bearing material charged, with elemental aluminium content retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -156,13 +158,15 @@ Aluminium metal or a declared aluminium-bearing master alloy is recorded only wh
 
 Delivered electricity used by melting, holding, casting and associated local controls is recorded from process or defensibly allocated facility meters.
 
+Source basis — per kg cast zinc stock output.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered delivered electricity assigned to melting and casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast zinc stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
 - Sources: `iza-zinc-sheet-environmental-profile`
@@ -171,13 +175,15 @@ Delivered electricity used by melting, holding, casting and associated local con
 
 Gaseous natural gas combusted for melting, holding or casting is recorded separately from electricity.
 
+Source basis — per kg cast zinc stock output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered gas volume at documented reference conditions assigned to melting and casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast zinc stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
 - Sources: `iza-zinc-sheet-environmental-profile`
@@ -193,7 +199,7 @@ Externally supplied zinc scrap entering the melting process as waste is recorded
 - Amount rule: Weighed accepted external zinc scrap charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -211,13 +217,15 @@ No elementary input is prescribed for this process. Record additional site-speci
 
 Cast slab, billet, rod or strip transferred to forming is an internal product flow. Its form and alloy shall match the downstream route.
 
+Source basis — per kg cast zinc stock output.
+
 - Selected flow: Cast zinc intermediate stock
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or production-system recorded cast stock released to forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cast zinc stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_stock_transfer`
 - Sources: `iza-zinc-sheet-environmental-profile`; `unido-techmart-91-zinc-wire`
@@ -228,13 +236,15 @@ Cast slab, billet, rod or strip transferred to forming is an internal product fl
 
 Zinc-bearing dross removed from melting or holding equipment is recorded as a separate waste output and is not combined with clean offcuts.
 
+Source basis — per kg cast zinc stock output.
+
 - Selected flow: Zinc dross from melting
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed zinc dross leaving the process, with moisture and zinc content documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cast zinc stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `iza-zinc-sheet-environmental-profile`
@@ -245,13 +255,15 @@ Zinc-bearing dross removed from melting or holding equipment is recorded as a se
 
 Direct fossil carbon dioxide is recorded only for fuel combusted inside the foreground boundary; upstream electricity emissions are excluded from this row.
 
+Source basis — per kg cast zinc stock output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Facility-recorded direct fossil carbon dioxide assigned to melting and casting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast zinc stock output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `iza-zinc-sheet-environmental-profile`
@@ -271,7 +283,7 @@ The internal cast stock from `melting_casting` is recorded once on entry to the 
 - Amount rule: Weighed or production-system recorded stock accepted into forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_stock_transfer`
@@ -286,7 +298,7 @@ Delivered electricity for the selected rolling, extrusion, drawing, cooling, sli
 - Amount rule: Metered delivered electricity assigned to the declared forming and finishing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -301,7 +313,7 @@ Gaseous natural gas used for route-specific stock heating or thermal conditionin
 - Amount rule: Metered gas volume at documented reference conditions assigned to the declared forming route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -316,7 +328,7 @@ Process-water make-up is recorded when water is consumed by route-specific cooli
 - Amount rule: Metered make-up water crossing the forming-process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -338,12 +350,14 @@ No elementary input is prescribed for this process. Record additional site-speci
 
 The net accepted output is the selected reference product after the declared forming and finishing operations.
 
+Output measurement — 1 kg net mass of conforming bare semi-product.
+
 - Selected flow: Zinc bars, rods, profiles and wire, zinc plates, sheets, strip and foil `e638d7e2-b3f5-4c1f-a5b2-da12d75d89d2`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net mass of conforming bare semi-product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow amount
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -359,7 +373,7 @@ Clean zinc or zinc-alloy offcuts and trimming scrap leaving the foreground syste
 - Amount rule: Weighed zinc scrap exported from the facility, net of internally recirculated returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -376,7 +390,7 @@ Direct fossil carbon dioxide is recorded when natural gas is combusted for stock
 - Amount rule: Facility-recorded direct fossil carbon dioxide assigned to forming and thermal conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -397,12 +411,12 @@ Direct fossil carbon dioxide is recorded when natural gas is combusted for stock
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `melting_casting` | Purchased SHG zinc, external zinc scrap and alloying additions | Weighbridge, batch scale, goods receipt, recipe and certificate record | material identity; supplier; received mass; accepted mass; charge mass; zinc, copper, titanium and aluminium fractions; moisture; contamination; batch id | Reconcile accepted receipts and batch charges to inventory movement and supplier certificates | kg; mass fraction | Each receipt and batch | Complete reporting period with opening and closing stock | All zinc-semi-product lines inside the facility boundary | Sum accepted and charged quantities by material and product batch; calculate elemental content without merging supplier products | Scale calibration; certificates of analysis; goods receipts; stock reconciliation |
-| `cp_energy_meters` | `melting_casting`; `forming_finishing` | Electricity and natural gas | Revenue meter, process sub-meter and fuel invoice | meter id; opening and closing reading; interval use; gas reference conditions; net calorific value; process assignment; operating hours | Prefer process sub-meters; reconcile to facility invoices and allocate residual shared use causally | MJ; m3 | Continuous or monthly | Complete reporting period | All included equipment and shared services | Sum by process and route; convert gas to MJ separately; normalize after reconciliation | Meter calibration; invoices; allocation workbook; energy balance |
-| `cp_internal_stock_transfer` | `melting_casting`; `forming_finishing` | Internal cast-stock output and input | Production execution and calibrated scale record | batch id; alloy; stock form; transfer mass; timestamp; origin process; receiving process; opening and closing work in progress | Match each released cast-stock record to a receiving forming record and reconcile work-in-progress changes | kg | Each transfer | Complete reporting period | All included cast and forming lines | Sum matched transfers by batch; output minus input shall equal documented work-in-progress change and measured loss | Scale calibration; batch genealogy; work-in-progress reconciliation |
-| `cp_waste_records` | `melting_casting`; `forming_finishing` | Zinc dross and exported zinc scrap | Calibrated scale, waste manifest and composition test | waste identity; batch; gross and tare mass; net mass; moisture; zinc content; contamination; destination; internal or external disposition | Weigh each outgoing stream and keep dross, clean scrap and internal returns separate | kg | Each movement | Complete reporting period | All included lines and storage points | Sum net dry mass by waste identity, alloy and destination; exclude internal returns from exported waste | Scale calibration; manifests; laboratory result; receiver record |
-| `cp_direct_emissions` | `melting_casting`; `forming_finishing` | Direct fossil carbon dioxide | Facility emissions register supported by monitoring or accepted fuel-carbon balance | source id; fuel use; carbon content or emission factor; oxidation basis; measured emissions; method; period | Use regulated facility method or direct monitoring and assign only onsite-combustion emissions to the applicable foreground process | kg CO2 | Monthly or regulatory reporting interval | Complete reporting period | All included onsite combustion sources | Sum direct fossil CO2 by source and allocate shared sources causally | Monitoring QA record; method approval; fuel reconciliation |
-| `cp_process_water` | `forming_finishing` | Process-water make-up | Calibrated make-up meter and water balance | meter id; intake; discharge; recirculation; blowdown; stock change; density; route assignment | Meter water crossing the process boundary and reconcile the recirculating system balance | kg; m3 | Continuous or monthly | Complete reporting period | Included cooling and conditioning systems | Net consumption equals intake minus returned discharge adjusted for stock change; do not sum internal recirculation | Meter calibration; water balance; discharge record |
+| `cp_material_receipts` | `melting_casting` | Purchased SHG zinc, external zinc scrap and alloying additions | Weighbridge, batch scale, goods receipt, recipe and certificate record | material identity; supplier; received mass; accepted mass; charge mass; zinc, copper, titanium and aluminium fractions; moisture; contamination; batch id | Reconcile accepted receipts and batch charges to inventory movement and supplier certificates. Sum accepted and charged quantities by material and product batch; calculate elemental content without merging supplier products | kg; mass fraction | Each receipt and batch | Complete reporting period with opening and closing stock | All zinc-semi-product lines inside the facility boundary | per 1 kg reference flow | Scale calibration; certificates of analysis; goods receipts; stock reconciliation |
+| `cp_energy_meters` | `melting_casting`; `forming_finishing` | Electricity and natural gas | Revenue meter, process sub-meter and fuel invoice | meter id; opening and closing reading; interval use; gas reference conditions; net calorific value; process assignment; operating hours | Prefer process sub-meters; reconcile to facility invoices and allocate residual shared use causally. Sum by process and route; convert gas to MJ separately; normalize after reconciliation | MJ; m3 | Continuous or monthly | Complete reporting period | All included equipment and shared services | per 1 kg reference flow | Meter calibration; invoices; allocation workbook; energy balance |
+| `cp_internal_stock_transfer` | `melting_casting`; `forming_finishing` | Internal cast-stock output and input | Production execution and calibrated scale record | batch id; alloy; stock form; transfer mass; timestamp; origin process; receiving process; opening and closing work in progress | Match each released cast-stock record to a receiving forming record and reconcile work-in-progress changes. Sum matched transfers by batch; output minus input shall equal documented work-in-progress change and measured loss | kg | Each transfer | Complete reporting period | All included cast and forming lines | per 1 kg reference flow | Scale calibration; batch genealogy; work-in-progress reconciliation |
+| `cp_waste_records` | `melting_casting`; `forming_finishing` | Zinc dross and exported zinc scrap | Calibrated scale, waste manifest and composition test | waste identity; batch; gross and tare mass; net mass; moisture; zinc content; contamination; destination; internal or external disposition | Weigh each outgoing stream and keep dross, clean scrap and internal returns separate. Sum net dry mass by waste identity, alloy and destination; exclude internal returns from exported waste | kg | Each movement | Complete reporting period | All included lines and storage points | per 1 kg reference flow | Scale calibration; manifests; laboratory result; receiver record |
+| `cp_direct_emissions` | `melting_casting`; `forming_finishing` | Direct fossil carbon dioxide | Facility emissions register supported by monitoring or accepted fuel-carbon balance | source id; fuel use; carbon content or emission factor; oxidation basis; measured emissions; method; period | Use regulated facility method or direct monitoring and assign only onsite-combustion emissions to the applicable foreground process. Sum direct fossil CO2 by source and allocate shared sources causally | kg CO2 | Monthly or regulatory reporting interval | Complete reporting period | All included onsite combustion sources | per 1 kg reference flow | Monitoring QA record; method approval; fuel reconciliation |
+| `cp_process_water` | `forming_finishing` | Process-water make-up | Calibrated make-up meter and water balance | meter id; intake; discharge; recirculation; blowdown; stock change; density; route assignment | Meter water crossing the process boundary and reconcile the recirculating system balance. Net consumption equals intake minus returned discharge adjusted for stock change; do not sum internal recirculation | kg; m3 | Continuous or monthly | Complete reporting period | Included cooling and conditioning systems | per 1 kg reference flow | Meter calibration; water balance; discharge record |
 | `cp_finished_product` | `forming_finishing` | Conforming reference product | Calibrated product scale, production and quality release records | product id; form; alloy; dimensions; temper; surface; gross mass; packaging tare; rejected mass; accepted net mass; batch id | Weigh accepted bare product or subtract verified packaging tare and reconcile to quality release | kg | Each batch | Complete reporting period | All included finishing lines | Sum accepted net product mass by declared product; normalize all inventory to 1 kg | Scale calibration; quality release; tare check; production reconciliation |
 
 ### Calculation Rules
@@ -413,6 +427,7 @@ Direct fossil carbon dioxide is recorded when natural gas is combusted for stock
 | `calc_zinc_content` | `in_shg_zinc` | Zinc content = accepted dry feed mass × supplier-certified zinc mass fraction | Accepted mass; moisture; zinc fraction | kg Zn input |  |
 | `calc_natural_gas_energy` | Natural gas rows | Energy = corrected gas volume × reporting-period net calorific value; preserve the original m3 record and reference conditions | Metered gas volume; pressure and temperature basis; net calorific value | MJ and m3 natural gas by process |  |
 | `calc_zinc_mass_balance` | Zinc-bearing inputs and outputs | Opening stock + zinc in purchased feed + zinc in accepted external scrap = zinc in conforming product + zinc in exported scrap + zinc in dross + closing stock + quantified loss | Zinc content of feed, product, wastes and stocks | Reconciled zinc balance and unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

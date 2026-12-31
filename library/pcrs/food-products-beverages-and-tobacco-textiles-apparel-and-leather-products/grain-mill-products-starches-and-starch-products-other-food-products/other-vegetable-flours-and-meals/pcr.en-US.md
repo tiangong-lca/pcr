@@ -37,11 +37,11 @@ The representative route is fresh cassava root to unfermented, dried, milled, si
 | How much | 1 kg net mass of packed saleable product at the manufacturing gate, excluding packaging mass. |
 | How well | Botanical identity or blend composition, route, moisture, particle-size specification, grade, and packaging configuration are declared; cassava flour for direct human consumption meets the applicable safety specification and has moisture no greater than 13% m/m unless a stricter destination rule applies. |
 | How long or cycle | One production lot released at the manufacturing gate; no storage duration or use cycle is included. |
-| reference_flow_link | The reference product exchange `packaged_vegetable_flour` equals 1 kg net saleable product. |
+| reference_flow_link | `packaged_vegetable_flour` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net other vegetable flour or meal |
+| Reference amount | 1 |
 | Reference product flow | Vegetable Powder `ec00d815-ccbe-4e9d-845a-efc929f58f56` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The representative route is fresh cassava root to unfermented, dried, milled, si
 | Required qualifiers | botanical species and plant part; single material or blend composition by dry mass; fresh, dried-chip, paste, or other starting condition; preparation and detoxification route; drying technology and fuel; target and measured moisture; particle-size specification; food or feed grade; packaging configuration; geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product exchange `packaged_vegetable_flour` equals 1 kg net saleable product.
+
+Quantity basis — 1 kg net other vegetable flour or meal
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ One received lot of the declared edible vegetable source crosses the gate. Its b
 - Amount rule: receiving-scale net mass assigned to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -130,7 +134,7 @@ Water added for washing, re-washing, soaking, detoxification, blanching, or wet 
 - Amount rule: metered or tank-balance water entering preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -153,7 +157,7 @@ Electricity for receiving, washing, peeling, cutting, grating, pressing, pumps, 
 - Amount rule: submetered use or documented equipment-load calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -176,7 +180,7 @@ Sodium hypochlorite contacting incoming material is recorded only when the docum
 - Amount rule: active chemical mass from solution concentration and dispensed solution mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receipt_preparation`
@@ -194,13 +198,15 @@ Sodium hypochlorite contacting incoming material is recorded only when the docum
 
 Prepared material leaving washing, peeling, cutting, grating, pressing, soaking, or detoxification is weighed and its moisture is measured before drying.
 
+Source basis — per kg prepared material transferred to drying.
+
 - Selected flow: Prepared vegetable source lot with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: transferred batch mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material transferred to drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
 - Sources: `fao-save-and-grow-cassava-2013`
@@ -216,7 +222,7 @@ Spoiled, contaminated, foreign, or otherwise rejected source material is recorde
 - Amount rule: measured rejected lot mass and documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -231,7 +237,7 @@ Peels removed from the declared source material are weighed separately from inco
 - Amount rule: measured wet mass with moisture and management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -246,7 +252,7 @@ Damaged tissue and other trimming solids removed from the declared source materi
 - Amount rule: measured wet mass with moisture and management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -261,7 +267,7 @@ Wastewater from washing, soaking, detoxification, blanching, pressing, or wet se
 - Amount rule: measured discharge or water balance, with treatment destination and relevant load data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_preparation`
@@ -287,13 +293,15 @@ Wastewater from washing, soaking, detoxification, blanching, pressing, or wet se
 
 The prepared material transferred from preparation is the single botanical intermediate entering drying.
 
+Source basis — per kg dried material output.
+
 - Selected flow: Prepared vegetable source lot with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: transferred batch mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried material output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
 - Sources: `fao-save-and-grow-cassava-2013`
@@ -307,7 +315,7 @@ Electricity for fans, heat pumps, dehumidifiers, conveyors, controls, and mechan
 - Amount rule: drying-system submeter or equipment-load calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -330,7 +338,7 @@ Purchased steam supplied to the dryer or conditioner is one utility exchange and
 - Amount rule: condensate meter, steam meter, or documented enthalpy balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -353,7 +361,7 @@ Natural gas combusted on site for drying heat is recorded separately from every 
 - Amount rule: meter or invoice quantity converted on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -368,7 +376,7 @@ Liquefied petroleum gas combusted on site for drying heat is recorded as its own
 - Amount rule: tank or invoice mass with declared heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -383,7 +391,7 @@ Diesel combusted in a dryer, boiler, or generator assigned to production is reco
 - Amount rule: tank issue or invoice mass assigned by operating hours or submetered generation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -398,7 +406,7 @@ Coal combusted in the dryer or boiler is recorded separately; coal is never repr
 - Amount rule: measured fuel issue with moisture, ash, and declared heating value when available
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -413,7 +421,7 @@ Wood pellets combusted for drying heat are recorded separately with sustainable-
 - Amount rule: measured fuel issue with moisture and heating value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -428,7 +436,7 @@ R-134a added to a heat-pump dryer or cold-conditioning system is recorded only w
 - Amount rule: annual charge reconciliation allocated by operating time and normalized output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -443,7 +451,7 @@ R-404A added to a refrigeration or dehumidification system is recorded separatel
 - Amount rule: annual charge reconciliation allocated by operating time and normalized output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -461,13 +469,15 @@ R-404A added to a refrigeration or dehumidification system is recorded separatel
 
 Dried chips, granules, cake, or powder transferred to milling are weighed after equilibration and sampled for moisture.
 
+Source basis — per kg dried material transferred to milling.
+
 - Selected flow: Dried vegetable source lot with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: transferred mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried material transferred to milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
 - Sources: `fao-utilising-root-crops`; `fao-who-cxs-176-1989`
@@ -483,7 +493,7 @@ Water mechanically expressed before thermal drying is a distinct waste stream fr
 - Amount rule: measured press-water mass or closed water balance with destination and load data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_conditioning`
@@ -495,12 +505,14 @@ Water mechanically expressed before thermal drying is a distinct waste stream fr
 
 Direct fossil carbon dioxide from on-site combustion is calculated from each fossil fuel separately and summed only after fuel-specific calculation.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: fuel-specific activity data multiplied by an approved fossil CO2 factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -510,12 +522,14 @@ Direct fossil carbon dioxide from on-site combustion is calculated from each fos
 
 Direct biogenic carbon dioxide from wood-pellet combustion is recorded separately from fossil carbon dioxide.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: biomass fuel carbon balance using declared moisture and carbon content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -525,12 +539,14 @@ Direct biogenic carbon dioxide from wood-pellet combustion is recorded separatel
 
 Methane from on-site fuel combustion is calculated as its own elementary exchange.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Methane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: fuel- and equipment-specific activity data multiplied by an approved emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -540,12 +556,14 @@ Methane from on-site fuel combustion is calculated as its own elementary exchang
 
 Nitrous oxide from on-site fuel combustion is calculated separately from methane and carbon dioxide.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Nitrous oxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: fuel- and equipment-specific activity data multiplied by an approved emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -555,12 +573,14 @@ Nitrous oxide from on-site fuel combustion is calculated separately from methane
 
 Nitrogen oxides from combustion are recorded as a distinct air emission.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack load or fuel- and equipment-specific factor calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -570,12 +590,14 @@ Nitrogen oxides from combustion are recorded as a distinct air emission.
 
 Sulfur dioxide from sulfur-bearing fuel is recorded separately and is zero only when fuel sulfur and control data support zero.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack load or sulfur balance corrected for retained ash and controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -585,12 +607,14 @@ Sulfur dioxide from sulfur-bearing fuel is recorded separately and is zero only 
 
 Combustion particulate matter with aerodynamic diameter at or below 2.5 micrometres is recorded separately from flour dust.
 
+Source basis — per 1 kg packed vegetable flour or meal.
+
 - Selected flow: Particulate matter, <= 2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack load or fuel- and control-specific factor calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_conditioning`
@@ -606,13 +630,15 @@ Combustion particulate matter with aerodynamic diameter at or below 2.5 micromet
 
 The dried botanical intermediate entering the mill is weighed and moisture-matched to the drying output.
 
+Source basis — per kg conforming loose flour output.
+
 - Selected flow: Dried vegetable source lot with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: transferred batch mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming loose flour output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `fao-utilising-root-crops`
@@ -626,7 +652,7 @@ Electricity for mills, sifters, aspirators, conveyors, and blenders is recorded 
 - Amount rule: submetered use or equipment-load calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
@@ -652,13 +678,15 @@ Electricity for mills, sifters, aspirators, conveyors, and blenders is recorded 
 
 Loose flour meeting the declared moisture and particle-size specification is weighed before packaging.
 
+Source basis — per kg conforming loose flour output.
+
 - Selected flow: Vegetable flour, loose, with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: accepted loose-product batch mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming loose flour output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
 - Sources: `fao-who-cxs-176-1989`
@@ -674,7 +702,7 @@ Flour rejected after moisture, contamination, or particle-size testing is record
 - Amount rule: rejected batch mass, reason, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
@@ -689,7 +717,7 @@ Coarse fibre or particles removed by sieving are weighed and classified as inter
 - Amount rule: measured sieve reject mass with moisture and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_sieving`
@@ -706,7 +734,7 @@ Uncaptured vegetable flour dust emitted from milling, sieving, transfer, or bagg
 - Amount rule: measured concentration and exhaust volume or dust mass balance corrected for captured material
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_sieving`
@@ -727,7 +755,7 @@ Ambient-temperature water used to clean or rinse food-contact equipment and room
 - Amount rule: sanitation meter or event-based tank balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -742,7 +770,7 @@ Purchased or separately generated hot water used for sanitation is one utility e
 - Amount rule: hot-water meter or event volume, with supply temperature recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -765,7 +793,7 @@ Electricity for pumps, pressure washers, vacuum systems, and cleaning support eq
 - Amount rule: submeter or equipment-load calculation assigned to sanitation events
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -780,7 +808,7 @@ Sodium hydroxide used as an alkaline cleaner is recorded as active chemical mass
 - Amount rule: dispensed solution mass multiplied by active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_sanitation`
@@ -795,7 +823,7 @@ Sodium hypochlorite used after cleaning is recorded as active chemical mass, sep
 - Amount rule: dispensed solution mass multiplied by active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_facility_sanitation`
@@ -820,7 +848,7 @@ Spent cleaning and rinse water is recorded separately from vegetable-preparation
 - Amount rule: measured discharge or event water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_facility_sanitation`
@@ -838,13 +866,15 @@ Spent cleaning and rinse water is recorded separately from vegetable-preparation
 
 Conforming loose flour entering the packer is weighed and reconciled with packed product, retained samples, rework, dust, and off-specification product.
 
+Source basis — per kg packed product output.
+
 - Selected flow: Vegetable flour, loose, with declared botanical identity
 - Flow property / unit: Mass / kg
 - Amount rule: transferred loose-product mass at measured moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
 - Sources: `fao-utilising-root-crops`
@@ -858,7 +888,7 @@ Electricity for conveying, filling, sealing, coding, check-weighing, and local d
 - Amount rule: packaging-line submeter or equipment-load calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -873,7 +903,7 @@ The kraft paper outer sack consumed in the declared package is recorded separate
 - Amount rule: purchased mass less stock change and measured scrap, allocated to conforming packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -896,7 +926,7 @@ The low-density polyethylene liner or sealed inner bag is recorded separately fr
 - Amount rule: bill-of-material mass plus measured line loss assigned to conforming packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -922,12 +952,14 @@ The low-density polyethylene liner or sealed inner bag is recorded separately fr
 
 The released output is the sole reference product. It must match CPC 23170, the declared botanical and route qualifiers, measured release moisture, particle-size specification, grade, and package configuration.
 
+Output measurement — fixed at 1 kg net saleable product after release testing.
+
 - Selected flow: Vegetable Powder `ec00d815-ccbe-4e9d-845a-efc929f58f56`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed at 1 kg net saleable product after release testing
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -943,7 +975,7 @@ Kraft paper cuttings, damaged sacks, and rejected paper packs are weighed as one
 - Amount rule: measured scrap mass and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -958,7 +990,7 @@ Damaged liners, trim, and rejected low-density polyethylene film are weighed sep
 - Amount rule: measured scrap mass and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packed vegetable flour or meal
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -981,11 +1013,11 @@ Damaged liners, trim, and rejected low-density polyethylene film are weighed sep
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_preparation` | `receipt_preparation` | received material, water, electricity, material-contact chemical, prepared output, rejects, peel, trimming, wastewater | weighbridge and batch records; meters; chemical issue; laboratory moisture; waste manifest | lot_id; botanical_species; plant_part; state; supplier; origin; wet_mass_kg; moisture_percent; water_kg; electricity_kWh; chemical_name; solution_mass_kg; concentration; output_mass_kg; reject_mass_kg; peel_mass_kg; trimming_mass_kg; wastewater_kg; destination | Calibrated scales and meters linked to production lot; laboratory moisture sampling; chemical concentration from certificate or preparation record. | kg; % m/m; kWh | Each lot, shift, or cleaning event; meters at least monthly with production reconciliation. | At least 12 representative months or the full campaign when seasonal. | Every facility in the declared product system. | Sum eligible records, subtract documented unrelated uses, then normalize to net released product; retain lot-level moisture balance. | Calibration, meter reconciliation, batch sheets, laboratory results, invoices, chemical certificates, and treatment receipts. |
-| `cp_drying_conditioning` | `drying_conditioning` | feed, dried output, electricity, steam, each fuel, each refrigerant, wastewater, and direct emissions | batch mass and moisture; utility meters; fuel and refrigerant inventory; stack or factor records | lot_id; feed_mass_kg; feed_moisture_percent; dried_mass_kg; dried_moisture_percent; electricity_kWh; steam_kg; fuel_name; fuel_mass_or_energy; heating_value_basis; refrigerant_name; opening_charge_kg; additions_kg; recovery_kg; closing_charge_kg; wastewater_kg; emission_factor_id; measured_emission_kg | Calibrated scales, moisture tests, submeters, invoices and stock reconciliation; stack measurement or approved factor calculation. | kg; % m/m; kWh; MJ | Each batch and utility period; refrigerant at service events and annual reconciliation. | At least 12 representative months or the full campaign. | Each dryer, boiler, generator, heat pump, and refrigeration system. | Allocate shared utilities by metered use or documented operating-time/load rule; calculate fuel and refrigerant emissions separately before aggregation. | Calibration, moisture closure, invoices, fuel analysis, maintenance logs, refrigerant service records, factor provenance, and stack reports. |
-| `cp_milling_sieving` | `milling_sieving` | dried feed, electricity, loose flour, off-spec flour, coarse residue, and dust | batch transfer; submeter; acceptance tests; waste and dust-control records | lot_id; feed_mass_kg; feed_moisture_percent; electricity_kWh; loose_flour_kg; flour_moisture_percent; particle_size_result; off_spec_kg; coarse_residue_kg; rework_kg; captured_dust_kg; emitted_dust_kg | Calibrated scales and submeter; laboratory release tests; dust mass balance or measured exhaust. | kg; % m/m; kWh | Each lot or shift; dust measurement at permit frequency. | At least 12 representative months or full campaign. | Each mill, sifter, blender, and aspiration system. | Reconcile input with product, rework, residues, dust, and moisture change; normalize accepted output to reference product. | Calibration, sieve checks, laboratory results, rework log, filter-change record, and emission test. |
-| `cp_facility_sanitation` | `facility_sanitation` | water, hot water, electricity, sodium hydroxide, sodium hypochlorite, and sanitation wastewater | sanitation event log; meters; chemical preparation and discharge records | event_id; area_or_equipment; method; start_time; water_kg; hot_water_kg; temperature_C; electricity_kWh; chemical_name; solution_mass_kg; active_concentration; wastewater_kg; treatment_destination; verification_result | Meter or event-volume measurement; chemical dilution calculation; written sanitation schedule and verification. | kg; °C; kWh | Every sanitation event. | At least 12 representative months or full campaign. | All food-contact and production-support areas included in the foreground. | Assign event totals to the cleaned line's production since the previous equivalent event; disclose multi-product allocation. | Written procedure, operator log, concentration test, temperature record, verification swab or audit, and discharge record. |
-| `cp_packaging_release` | `packaging_release` | loose feed, electricity, paper sack, polyethylene liner, packed product, and packaging scrap | batch transfer; line submeter; bill of materials; stock and scrap records; release laboratory record | lot_id; loose_feed_kg; electricity_kWh; paper_sack_kg; ldpe_liner_kg; packed_net_kg; retained_sample_kg; paper_scrap_kg; ldpe_scrap_kg; moisture_percent; particle_size_result; grade; package_configuration | Calibrated check-weigher and scales; submeter; procurement and stock reconciliation; release sampling. | kg; % m/m; kWh | Each lot or packaging run; inventory reconciliation at least monthly. | At least 12 representative months or full campaign. | Every packing line in the declared system. | Reconcile loose feed with released product, retained samples, rework, waste, and dust; normalize packaging to net product. | Scale calibration, bill of materials, invoices, stock reconciliation, scrap tickets, and signed release results. |
+| `cp_receipt_preparation` | `receipt_preparation` | received material, water, electricity, material-contact chemical, prepared output, rejects, peel, trimming, wastewater | weighbridge and batch records; meters; chemical issue; laboratory moisture; waste manifest | lot_id; botanical_species; plant_part; state; supplier; origin; wet_mass_kg; moisture_percent; water_kg; electricity_kWh; chemical_name; solution_mass_kg; concentration; output_mass_kg; reject_mass_kg; peel_mass_kg; trimming_mass_kg; wastewater_kg; destination | Calibrated scales and meters linked to production lot; laboratory moisture sampling; chemical concentration from certificate or preparation record. Sum eligible records, subtract documented unrelated uses, then normalize to net released product; retain lot-level moisture balance. | kg; % m/m; kWh | Each lot, shift, or cleaning event; meters at least monthly with production reconciliation. | At least 12 representative months or the full campaign when seasonal. | Every facility in the declared product system. | per 1 kg reference flow | Calibration, meter reconciliation, batch sheets, laboratory results, invoices, chemical certificates, and treatment receipts. |
+| `cp_drying_conditioning` | `drying_conditioning` | feed, dried output, electricity, steam, each fuel, each refrigerant, wastewater, and direct emissions | batch mass and moisture; utility meters; fuel and refrigerant inventory; stack or factor records | lot_id; feed_mass_kg; feed_moisture_percent; dried_mass_kg; dried_moisture_percent; electricity_kWh; steam_kg; fuel_name; fuel_mass_or_energy; heating_value_basis; refrigerant_name; opening_charge_kg; additions_kg; recovery_kg; closing_charge_kg; wastewater_kg; emission_factor_id; measured_emission_kg | Calibrated scales, moisture tests, submeters, invoices and stock reconciliation; stack measurement or approved factor calculation. Allocate shared utilities by metered use or documented operating-time/load rule; calculate fuel and refrigerant emissions separately before aggregation. | kg; % m/m; kWh; MJ | Each batch and utility period; refrigerant at service events and annual reconciliation. | At least 12 representative months or the full campaign. | Each dryer, boiler, generator, heat pump, and refrigeration system. | per 1 kg reference flow | Calibration, moisture closure, invoices, fuel analysis, maintenance logs, refrigerant service records, factor provenance, and stack reports. |
+| `cp_milling_sieving` | `milling_sieving` | dried feed, electricity, loose flour, off-spec flour, coarse residue, and dust | batch transfer; submeter; acceptance tests; waste and dust-control records | lot_id; feed_mass_kg; feed_moisture_percent; electricity_kWh; loose_flour_kg; flour_moisture_percent; particle_size_result; off_spec_kg; coarse_residue_kg; rework_kg; captured_dust_kg; emitted_dust_kg | Calibrated scales and submeter; laboratory release tests; dust mass balance or measured exhaust. Reconcile input with product, rework, residues, dust, and moisture change; normalize accepted output to reference product. | kg; % m/m; kWh | Each lot or shift; dust measurement at permit frequency. | At least 12 representative months or full campaign. | Each mill, sifter, blender, and aspiration system. | per 1 kg reference flow | Calibration, sieve checks, laboratory results, rework log, filter-change record, and emission test. |
+| `cp_facility_sanitation` | `facility_sanitation` | water, hot water, electricity, sodium hydroxide, sodium hypochlorite, and sanitation wastewater | sanitation event log; meters; chemical preparation and discharge records | event_id; area_or_equipment; method; start_time; water_kg; hot_water_kg; temperature_C; electricity_kWh; chemical_name; solution_mass_kg; active_concentration; wastewater_kg; treatment_destination; verification_result | Meter or event-volume measurement; chemical dilution calculation; written sanitation schedule and verification. Assign event totals to the cleaned line's production since the previous equivalent event; disclose multi-product allocation. | kg; °C; kWh | Every sanitation event. | At least 12 representative months or full campaign. | All food-contact and production-support areas included in the foreground. | per 1 kg reference flow | Written procedure, operator log, concentration test, temperature record, verification swab or audit, and discharge record. |
+| `cp_packaging_release` | `packaging_release` | loose feed, electricity, paper sack, polyethylene liner, packed product, and packaging scrap | batch transfer; line submeter; bill of materials; stock and scrap records; release laboratory record | lot_id; loose_feed_kg; electricity_kWh; paper_sack_kg; ldpe_liner_kg; packed_net_kg; retained_sample_kg; paper_scrap_kg; ldpe_scrap_kg; moisture_percent; particle_size_result; grade; package_configuration | Calibrated check-weigher and scales; submeter; procurement and stock reconciliation; release sampling. Reconcile loose feed with released product, retained samples, rework, waste, and dust; normalize packaging to net product. | kg; % m/m; kWh | Each lot or packaging run; inventory reconciliation at least monthly. | At least 12 representative months or full campaign. | Every packing line in the declared system. | per 1 kg reference flow | Scale calibration, bill of materials, invoices, stock reconciliation, scrap tickets, and signed release results. |
 
 ### Calculation Rules
 
@@ -998,6 +1030,7 @@ Damaged liners, trim, and rejected low-density polyethylene film are weighed sep
 | `calc_combustion_emissions` | Each on-site fuel and pollutant | pollutant mass = fuel activity on declared basis × approved fuel/equipment-specific emission factor; document factor identity and control efficiency. | fuel amount; heating value; factor; control efficiency | kg pollutant per kg product | `olaniran-et-al-2017`; `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | Each refrigerant chemical | loss = opening charge + additions - recovered amount - closing charge; allocate only the share attributable to included systems and period. | opening, additions, recovery, closing charge; output | kg refrigerant loss per kg product | `ipcc-2019-refrigeration` |
 | `calc_allocation` | Multi-product operations | Apply the declared subdivision or allocation rule consistently to all shared inputs and outputs; retain unallocated totals and allocation factors. | total exchanges; product quantities; physical or economic factors | allocated exchanges | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

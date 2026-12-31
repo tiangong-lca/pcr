@@ -35,7 +35,7 @@ Layer count, rigid or flexible construction, substrate and resin system, halogen
 | How much | 1 kg net mass of accepted finished printed circuits at the manufacturing gate |
 | How well | Meets the declared drawing, material system, layer stack, conductor and hole specification, surface finish, solder mask, dimensional tolerances, electrical test, acceptance criteria, and quality class |
 | How long or cycle | One declared production lot or reporting period; service life belongs to the downstream assembly or equipment system and is not assumed here |
-| reference_flow_link | The quantitative reference is exactly 1 kg of accepted finished unpopulated printed circuits; rejects, coupons, break-away rails, tooling areas, and transport packaging are excluded from the reference output and recorded separately |
+| reference_flow_link | `finished_printed_circuits` |
 
 | Field | Value |
 | --- | --- |
@@ -49,6 +49,8 @@ Layer count, rigid or flexible construction, substrate and resin system, halogen
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete for that data package.
 
 The Tiangong reference product flow is generic to CPC 47130 and uses mass as its quantitative reference. Do not substitute a PCBA or electronic-components flow, a layer-count- or application-specific board flow, or an area-referenced bare-board intermediate for this generic reference flow.
+
+Product and gate — The quantitative reference is exactly 1 kg of accepted finished unpopulated printed circuits; rejects, coupons, break-away rails, tooling areas, and transport packaging are excluded from the reference output and recorded separately
 
 ## 4. Measurement and Unit Rules
 
@@ -113,7 +115,7 @@ Record each insulating base, copper foil, copper-clad laminate, flexible film, c
 - Amount rule: Purchase-and-stock reconciliation or measured issue to the declared product family, adjusted for returned stock and normalized by accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_bom_and_stock`
@@ -128,7 +130,7 @@ Record prepreg, adhesive or bonding film, coverlay, resin, release film, separat
 - Amount rule: Measured batch issue less documented unused return, allocated to the actual panel map and accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits from routes using lamination
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_bom_and_stock`
@@ -143,7 +145,7 @@ Record electricity, supplied heat, and fuels for cutting, lay-up, pressing, curi
 - Amount rule: Sub-metered consumption or documented equipment-load calculation allocated under section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -159,13 +161,15 @@ Record electricity, supplied heat, and fuels for cutting, lay-up, pressing, curi
 
 Record the dry mass, area, panel count, stack-up, and material composition of prepared panels transferred to the next foreground process.
 
+Source basis — prepared panel needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific prepared printed-circuit panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured transfer quantity reconciled with material issue, retained stock, trim, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: prepared panel needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`
@@ -181,7 +185,7 @@ Record each residue by material composition and actual recovery, recycling, or d
 - Amount rule: Measured segregated waste and rejected-panel mass, reconciled to issued materials and prepared output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery`
@@ -198,7 +202,7 @@ Record measured or permit-calculated releases from cutting, heating, curing, cle
 - Amount rule: Continuous or periodic measurement, material balance, or documented permit method for the declared reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -214,13 +218,15 @@ Record measured or permit-calculated releases from cutting, heating, curing, cle
 
 Transfer prepared panels without duplicating their upstream burdens.
 
+Source basis — prepared panels needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific prepared printed-circuit panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured transfer from `material_preparation`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: prepared panels needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`
@@ -229,13 +235,15 @@ Transfer prepared panels without duplicating their upstream burdens.
 
 Record drill and routing consumables, abrasives, cleaners, desmear and conditioning chemicals, catalysts, and all bath make-up and replenishment used by the declared interconnect route.
 
+Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select equipment- and formulation-specific Tiangong product flows
 - Flow property / unit: Mass / kg; volume / m3; item count for tools
 - Amount rule: Measured issue, bath make-up and additions, tool-change records, and purchase-and-stock reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per prepared-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals_and_baths`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -244,13 +252,15 @@ Record drill and routing consumables, abrasives, cleaners, desmear and condition
 
 Record make-up water by source and use, separately from recirculated and non-contact water.
 
+Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select source- and geography-specific Tiangong water product flows
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water or reconciled tank and rinse-line balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per prepared-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -259,13 +269,15 @@ Record make-up water by source and use, separately from recirculated and non-con
 
 Record electricity and material utilities for drilling, routing, cleaning, pumping, ventilation, and bath temperature control.
 
+Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select carrier-, voltage-, and geography-specific Tiangong product flows
 - Flow property / unit: Energy / kWh or MJ; utility in metered unit
 - Amount rule: Sub-metered consumption or documented equipment-load calculation allocated under section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per prepared-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
 - Sources: `ifc-electronics-ehs-2007`
@@ -280,13 +292,15 @@ Record electricity and material utilities for drilling, routing, cleaning, pumpi
 
 Record the transferred panel mass, area, count, hole technology, and accepted quantity.
 
+Source basis — conditioned panels needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific drilled and conditioned panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured accepted transfer to conductor formation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: conditioned panels needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`
@@ -297,13 +311,15 @@ Record the transferred panel mass, area, count, hole technology, and accepted qu
 
 Record collected dust, swarf, backing or entry material, worn tools, filters, and rejected panels by composition and route.
 
+Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select material- and treatment-specific Tiangong waste flows
 - Flow property / unit: Mass / kg; item(s) for tools with supporting mass
 - Amount rule: Measured waste-container and tool-change records reconciled to production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conditioned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_recovery`
 - Sources: `us-epa-pcb-p2-1990`
@@ -312,13 +328,15 @@ Record collected dust, swarf, backing or entry material, worn tools, filters, an
 
 Record spent bath solution, drag-out, rinses, filter media, and wastewater transferred to recovery or treatment.
 
+Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select composition- and treatment-specific Tiangong waste flows
 - Flow property / unit: Volume / m3 and mass / kg of identified constituents
 - Amount rule: Metered transfer and bath-disposal records with measured concentration or defensible composition data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conditioned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -329,13 +347,15 @@ Record spent bath solution, drag-out, rinses, filter media, and wastewater trans
 
 Record releases from mechanical preparation, cleaning, and ventilation by substance and compartment after controls.
 
+Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select substance- and compartment-specific Tiangong elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or method-calculated controlled release for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conditioned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -350,13 +370,15 @@ Record releases from mechanical preparation, cleaning, and ventilation by substa
 
 Transfer conditioned panels without duplicating burdens from previous foreground stages.
 
+Source basis — conditioned panels needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific drilled and conditioned panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured transfer from `hole_and_surface_preparation`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: conditioned panels needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`
@@ -365,13 +387,15 @@ Transfer conditioned panels without duplicating burdens from previous foreground
 
 Record films, photoresists, screen inks, developers, stripping agents, cleaners, and related formulation-specific inputs for the actual route.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select formulation-specific Tiangong product flows
 - Flow property / unit: Mass / kg; volume / m3; area / m2 where supplied as film
 - Amount rule: Measured batch issue, bath make-up and replenishment, and purchase-and-stock reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals_and_baths`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -380,13 +404,15 @@ Record films, photoresists, screen inks, developers, stripping agents, cleaners,
 
 Record catalyst, electroless and electrolytic copper, other conductor or resist metals, etchants, additives, reducers, complexing agents, acids, alkalis, and every bath make-up, addition, bail-out, and replacement.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select substance- and formulation-specific Tiangong product flows
 - Flow property / unit: Mass / kg; volume / m3; concentration retained for each formulation
 - Amount rule: Purchase-and-stock reconciliation plus bath logs, normalized through measured patterned-panel output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals_and_baths`
 - Sources: `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -395,13 +421,15 @@ Record catalyst, electroless and electrolytic copper, other conductor or resist 
 
 Record make-up water by process line and source, separately from recirculated water.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select source- and geography-specific Tiangong water product flows
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water or reconciled line balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
 - Sources: `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -410,13 +438,15 @@ Record make-up water by process line and source, separately from recirculated wa
 
 Record electricity, heat, cooling, ventilation, pumping, compressed air, and other material utilities by line.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select carrier-, voltage-, and geography-specific Tiangong product flows
 - Flow property / unit: Energy / kWh or MJ; utility in metered unit
 - Amount rule: Sub-metered consumption or documented equipment-load calculation allocated under section 7
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
 - Sources: `ifc-electronics-ehs-2007`
@@ -431,13 +461,15 @@ Record electricity, heat, cooling, ventilation, pumping, compressed air, and oth
 
 Record accepted patterned-panel mass, area, count, route, conductor build, and transfer to finishing.
 
+Source basis — patterned panels needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific patterned printed-circuit panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured accepted transfer from the declared conductor-formation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: patterned panels needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -448,13 +480,15 @@ Record accepted patterned-panel mass, area, count, route, conductor build, and t
 
 Record spent films, masks, resists, filters, wipes, containers, and rejected panels by composition and route.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select material- and treatment-specific Tiangong waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured segregated waste and rejected-panel mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery`
 - Sources: `us-epa-pcb-p2-1990`
@@ -463,13 +497,15 @@ Record spent films, masks, resists, filters, wipes, containers, and rejected pan
 
 Record each segregated spent bath, etchant, rinse stream, drag-out recovery stream, and wastewater transfer with metal and relevant constituent concentrations.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select composition- and treatment-specific Tiangong waste flows
 - Flow property / unit: Volume / m3; mass / kg of identified constituents
 - Amount rule: Metered transfer, bath logs, and concentration analyses over the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
 - Sources: `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -480,13 +516,15 @@ Record each segregated spent bath, etchant, rinse stream, drag-out recovery stre
 
 Record acid mist, volatile organic compounds, particulates, and other measured or calculated releases after controls.
 
+Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Select substance- and compartment-specific Tiangong elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: Stack or workplace exhaust measurement, material balance, or documented permit calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per patterned-panel output needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -501,13 +539,15 @@ Record acid mist, volatile organic compounds, particulates, and other measured o
 
 Transfer patterned panels without duplicating upstream burdens.
 
+Source basis — patterned panels needed for 1 kg accepted finished printed circuits.
+
 - Selected flow: Product-specific patterned printed-circuit panel intermediate
 - Flow property / unit: Mass / kg; area / m2; number of items / item(s)
 - Amount rule: Measured transfer from `conductor_formation`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: patterned panels needed for 1 kg accepted finished printed circuits
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_route_yield`
 - Sources: `us-epa-pwb-surface-finishes`
@@ -521,7 +561,7 @@ Record solder mask and legend formulations, cleaners, microetch, catalysts, flux
 - Amount rule: Purchase-and-stock reconciliation plus bath make-up, addition, bail-out, and replacement logs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_chemicals_and_baths`
@@ -536,7 +576,7 @@ Record make-up water, electricity, heat, cooling, ventilation, compressed air, t
 - Amount rule: Sub-metered consumption or documented allocation from line and facility records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_water_finishing`
@@ -551,7 +591,7 @@ Record bags, desiccants, separators, labels, cartons, trays, reels, pallets, and
 - Amount rule: Measured packaging issued to accepted shipment less documented reusable returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_packaging_and_release`
@@ -566,12 +606,14 @@ Record bags, desiccants, separators, labels, cartons, trays, reels, pallets, and
 
 Record accepted net product mass after final profiling, electrical test, dimensional and visual inspection, excluding transport packaging.
 
+Output measurement — exactly 1 kg accepted net product output.
+
 - Selected flow: Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: exactly 1 kg accepted net product output
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -586,7 +628,7 @@ Record routing residues, test coupons, break-away rails, rejected boards, spent 
 - Amount rule: Measured segregated waste and reject mass, reconciled to patterned-panel input and accepted product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_recovery`
@@ -601,7 +643,7 @@ Record spent surface-finish baths, rinses, drag-out, cleaning solutions, and was
 - Amount rule: Metered transfer, bath records, and concentration analyses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
@@ -618,7 +660,7 @@ Record releases from mask curing, legend printing, surface-finishing baths, hot-
 - Amount rule: Measured or documented method-calculated release over the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -639,7 +681,7 @@ Record treatment reagents, filtration media, water, electricity, fuels, and exte
 - Amount rule: Measured treatment-system records and invoices allocated to the reported manufacturing streams
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: residuals generated while producing 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
@@ -656,7 +698,7 @@ Record each internal residual transfer once, preserving source process, chemistr
 - Amount rule: Sum of verified transfers from foreground production stages after removing documented internal returns to process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: residuals generated while producing 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
@@ -675,7 +717,7 @@ Record materials that meet the declared recovery output specification, destinati
 - Amount rule: Measured accepted recovery output or verified off-site recovery receipt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_recovery`
@@ -692,7 +734,7 @@ Record dewatered sludge, filter cake, spent media, concentrated liquids, and oth
 - Amount rule: Measured dispatch mass and moisture or solids content, reconciled with treatment input and effluent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_recovery`
@@ -709,7 +751,7 @@ Record effluent volume and each reported pollutant after treatment at the actual
 - Amount rule: Discharge flow multiplied by representative measured concentration, with direct load measurements used when available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished printed circuits
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_effluent`
@@ -733,16 +775,16 @@ Record effluent volume and each reported pollutant after treatment at the actual
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_identity_and_output` | `finishing_and_release` | Product identity and accepted output | Specification, route traveller, test record, scale record, release record | product code; drawing revision; construction; stack-up; material system; thickness; copper weight; panel map; interconnect technology; surface finish; solder mask; acceptance class; accepted net mass; packaging mass; lot | Controlled production and release records linked to calibrated weighing | kg; m2; item(s) | Each lot, aggregated monthly | At least 12 representative consecutive months or the full campaign for seasonal or campaign production | Every included site and outsourced operation | Sum accepted net mass by declared product family; retain lot-level qualifiers and exclude packaging | Calibration record; released specification; lot traceability; electrical and dimensional acceptance evidence |
-| `cp_material_bom_and_stock` | `material_preparation` | Material inputs | BOM, purchase, stores issue, return, and stock record | material id; supplier; lot; composition; issued quantity; returned quantity; opening and closing stock; panel assignment | Purchase-and-stock reconciliation checked against product BOM and actual panel map | kg; m2; item(s) | Per issue and monthly reconciliation | Same period as accepted output | Every included site | Opening stock + purchases - closing stock - documented returns, assigned to product family and normalized to accepted output | Supplier specification; stock ledger; BOM revision; material lot traceability |
-| `cp_batch_route_yield` | all production processes | Intermediate transfers, route, and yield | Batch traveller and production execution record | process step; route; panel id; input and output count; input and output mass or area; rework; reject code; transfer time | Lot-level process tracking with reconciliation between consecutive stages | kg; m2; item(s) | Each batch | Same period as accepted output | Every included site and outsourced stage | Sum accepted transfers and losses by route; normalize through accepted output | Route traveller; production-system audit trail; reject disposition |
-| `cp_process_chemicals_and_baths` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release` | Process chemicals and baths | Purchase, stock, bath make-up, replenishment, analysis, bail-out, and disposal record | formulation; constituent concentration; bath volume; additions; sampling; bail-out; drag-out recovery; replacement; destination | Batch and line logs reconciled to purchase and stock records | kg; m3; concentration-specific unit | Each addition or disposal; monthly reconciliation | Same period as accepted output | Every wet-process line | Opening inventory + purchases + internal returns - closing inventory - disposal - documented losses, assigned to line and product family | Supplier SDS or specification; bath analysis; calibrated dosing record; inventory reconciliation |
-| `cp_energy_and_utilities` | `material_preparation`; `hole_and_surface_preparation`; `conductor_formation` | Electricity, heat, fuels, and utilities | Meter, fuel, equipment-runtime, and utility invoice record | carrier; meter id; start and end reading; runtime; load; heating value; allocation driver | Sub-metering preferred; otherwise documented equipment calculation reconciled to facility totals | kWh; MJ; carrier-specific unit | Continuous or per shift; monthly reconciliation | Same period as accepted output | Every included site | Sum by carrier and line, subtract unrelated use, allocate under section 7, normalize to accepted output | Meter calibration or invoice; runtime log; reconciliation to site total |
-| `cp_water_balance` | `hole_and_surface_preparation`; `conductor_formation` | Process, rinse, and cooling water | Meter, tank, rinse-line, recycle, and discharge record | source; use; make-up volume; recirculated volume; discharge volume; tank change; concentration where relevant | Source and line sub-metering or reconciled water balance | m3 | Continuous or daily; monthly reconciliation | Same period as accepted output | Every included site | Count make-up water once; report recirculation separately; reconcile supply, product retention, evaporation, transfer, and discharge | Meter calibration; water invoice; line log; water-balance closure |
-| `cp_energy_water_finishing` | `finishing_and_release` | Finishing water, energy, and utilities | Meter, bath, equipment-runtime, and test-system record | source or carrier; meter; use; runtime; bath or test line; allocation driver | Sub-metered records or documented line calculation | m3; kWh; MJ; utility-specific unit | Continuous or per shift; monthly reconciliation | Same period as accepted output | Every finishing and testing line | Sum by line and allocate under section 7 to accepted output | Meter or invoice; runtime log; line reconciliation |
-| `cp_product_packaging_and_release` | `finishing_and_release` | Product release and packaging | Packing list, material issue, shipment, and reusable-return record | packaging material; issued mass and count; returned reusable units; shipment lot; accepted product mass | Measured issue and shipment reconciliation | kg; item(s) | Each shipment; monthly reconciliation | Same period as accepted output | Every dispatch site | Net packaging issued divided by accepted net product mass | Packing specification; scale record; reusable packaging ledger |
-| `cp_wastewater_and_effluent` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release`; `wastewater_and_waste_management` | Wastewater, bath transfer, treatment, and effluent | Flow meter, batch disposal, laboratory analysis, treatment log, and discharge record | source line; stream id; volume; pH; constituent concentrations; treatment step; sludge transfer; discharge compartment | Metered flows and representative accredited or qualified laboratory analyses | m3; kg constituent; concentration-specific unit | Continuous flow where available; sample frequency sufficient for permit and process variability | Same period as accepted output | Every included site and receiving treatment system | Calculate loads from matched flow and concentration; preserve segregated streams; reconcile treatment input, effluent, sludge, recovery, and stock | Sampling plan; chain of custody; laboratory QA; meter calibration; treatment reconciliation |
-| `cp_waste_and_recovery` | all processes | Solid, liquid, hazardous, and recovered residuals | Container weighing, waste manifest, recycler receipt, sludge analysis, and internal transfer record | source; material; hazardous classification; gross and tare mass; moisture or solids; destination; recovery output; certificate | Weighed dispatch and verified destination records | kg; item(s) with supporting mass | Each transfer; monthly reconciliation | Same period as accepted output | Every included site and contractor | Sum net mass by composition and destination; distinguish waste transfer from accepted recovered product | Calibrated scale; manifest; analysis; recycler or treatment receipt |
-| `cp_air_emissions` | all production processes | Air emissions after controls | Stack test, continuous monitor, material balance, operating hours, and permit calculation | source; substance; flow; concentration; control efficiency; operating hours; method | Measurement preferred; otherwise documented method using foreground activity data | kg substance; concentration-specific unit | Per regulatory and process-representative schedule | Same period as accepted output | Every material emission source | Calculate released mass after controls and allocate by causal operation | Test report; monitor QA; method reference; control operating record |
+| `cp_material_bom_and_stock` | `material_preparation` | Material inputs | BOM, purchase, stores issue, return, and stock record | material id; supplier; lot; composition; issued quantity; returned quantity; opening and closing stock; panel assignment | Purchase-and-stock reconciliation checked against product BOM and actual panel map. Opening stock + purchases - closing stock - documented returns, assigned to product family and normalized to accepted output | kg; m2; item(s) | Per issue and monthly reconciliation | Same period as accepted output | Every included site | per 1 kg reference flow | Supplier specification; stock ledger; BOM revision; material lot traceability |
+| `cp_batch_route_yield` | all production processes | Intermediate transfers, route, and yield | Batch traveller and production execution record | process step; route; panel id; input and output count; input and output mass or area; rework; reject code; transfer time | Lot-level process tracking with reconciliation between consecutive stages. Sum accepted transfers and losses by route; normalize through accepted output | kg; m2; item(s) | Each batch | Same period as accepted output | Every included site and outsourced stage | per 1 kg reference flow | Route traveller; production-system audit trail; reject disposition |
+| `cp_process_chemicals_and_baths` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release` | Process chemicals and baths | Purchase, stock, bath make-up, replenishment, analysis, bail-out, and disposal record | formulation; constituent concentration; bath volume; additions; sampling; bail-out; drag-out recovery; replacement; destination | Batch and line logs reconciled to purchase and stock records. Opening inventory + purchases + internal returns - closing inventory - disposal - documented losses, assigned to line and product family | kg; m3; concentration-specific unit | Each addition or disposal; monthly reconciliation | Same period as accepted output | Every wet-process line | per 1 kg reference flow | Supplier SDS or specification; bath analysis; calibrated dosing record; inventory reconciliation |
+| `cp_energy_and_utilities` | `material_preparation`; `hole_and_surface_preparation`; `conductor_formation` | Electricity, heat, fuels, and utilities | Meter, fuel, equipment-runtime, and utility invoice record | carrier; meter id; start and end reading; runtime; load; heating value; allocation driver | Sub-metering preferred; otherwise documented equipment calculation reconciled to facility totals. Sum by carrier and line, subtract unrelated use, allocate under section 7, normalize to accepted output | kWh; MJ; carrier-specific unit | Continuous or per shift; monthly reconciliation | Same period as accepted output | Every included site | per 1 kg reference flow | Meter calibration or invoice; runtime log; reconciliation to site total |
+| `cp_water_balance` | `hole_and_surface_preparation`; `conductor_formation` | Process, rinse, and cooling water | Meter, tank, rinse-line, recycle, and discharge record | source; use; make-up volume; recirculated volume; discharge volume; tank change; concentration where relevant | Source and line sub-metering or reconciled water balance. Count make-up water once; report recirculation separately; reconcile supply, product retention, evaporation, transfer, and discharge | m3 | Continuous or daily; monthly reconciliation | Same period as accepted output | Every included site | per 1 kg reference flow | Meter calibration; water invoice; line log; water-balance closure |
+| `cp_energy_water_finishing` | `finishing_and_release` | Finishing water, energy, and utilities | Meter, bath, equipment-runtime, and test-system record | source or carrier; meter; use; runtime; bath or test line; allocation driver | Sub-metered records or documented line calculation. Sum by line and allocate under section 7 to accepted output | m3; kWh; MJ; utility-specific unit | Continuous or per shift; monthly reconciliation | Same period as accepted output | Every finishing and testing line | per 1 kg reference flow | Meter or invoice; runtime log; line reconciliation |
+| `cp_product_packaging_and_release` | `finishing_and_release` | Product release and packaging | Packing list, material issue, shipment, and reusable-return record | packaging material; issued mass and count; returned reusable units; shipment lot; accepted product mass | Measured issue and shipment reconciliation. Net packaging issued divided by accepted net product mass | kg; item(s) | Each shipment; monthly reconciliation | Same period as accepted output | Every dispatch site | per 1 kg reference flow | Packing specification; scale record; reusable packaging ledger |
+| `cp_wastewater_and_effluent` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release`; `wastewater_and_waste_management` | Wastewater, bath transfer, treatment, and effluent | Flow meter, batch disposal, laboratory analysis, treatment log, and discharge record | source line; stream id; volume; pH; constituent concentrations; treatment step; sludge transfer; discharge compartment | Metered flows and representative accredited or qualified laboratory analyses. Calculate loads from matched flow and concentration; preserve segregated streams; reconcile treatment input, effluent, sludge, recovery, and stock | m3; kg constituent; concentration-specific unit | Continuous flow where available; sample frequency sufficient for permit and process variability | Same period as accepted output | Every included site and receiving treatment system | per 1 kg reference flow | Sampling plan; chain of custody; laboratory QA; meter calibration; treatment reconciliation |
+| `cp_waste_and_recovery` | all processes | Solid, liquid, hazardous, and recovered residuals | Container weighing, waste manifest, recycler receipt, sludge analysis, and internal transfer record | source; material; hazardous classification; gross and tare mass; moisture or solids; destination; recovery output; certificate | Weighed dispatch and verified destination records. Sum net mass by composition and destination; distinguish waste transfer from accepted recovered product | kg; item(s) with supporting mass | Each transfer; monthly reconciliation | Same period as accepted output | Every included site and contractor | per 1 kg reference flow | Calibrated scale; manifest; analysis; recycler or treatment receipt |
+| `cp_air_emissions` | all production processes | Air emissions after controls | Stack test, continuous monitor, material balance, operating hours, and permit calculation | source; substance; flow; concentration; control efficiency; operating hours; method | Measurement preferred; otherwise documented method using foreground activity data. Calculate released mass after controls and allocate by causal operation | kg substance; concentration-specific unit | Per regulatory and process-representative schedule | Same period as accepted output | Every material emission source | per 1 kg reference flow | Test report; monitor QA; method reference; control operating record |
 
 ### Calculation Rules
 
@@ -757,6 +799,7 @@ Record effluent volume and each reported pollutant after treatment at the actual
 | `calc_wastewater_load` | Each wastewater constituent | Matched discharge or transfer volume multiplied by representative measured concentration; sum by stream and reporting period before normalization. | Flow and laboratory records | kg constituent per kg accepted product | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |
 | `calc_material_balance` | Product, metals, and treatment system | For each selected balance domain, inputs + opening stock = accepted product + recoveries + waste + releases + closing stock; report absolute and relative unresolved difference. | Material, product, stock, waste, recovery, wastewater, and emission records | Reconciliation and unresolved balance by material | `us-epa-pwb-surface-finishes` |
 | `calc_normalization` | All inventory rows | Divide the allocated reporting-period quantity by accepted net product mass from `calc_reference_output`. | Allocated quantity; accepted net product mass | Inventory quantity per 1 kg accepted finished printed circuits |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

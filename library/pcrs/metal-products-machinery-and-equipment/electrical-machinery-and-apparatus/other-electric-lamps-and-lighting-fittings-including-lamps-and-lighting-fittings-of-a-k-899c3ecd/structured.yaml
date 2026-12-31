@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 lumens of outgoing artificial luminous flux"
   how_well: "At the declared photometric distribution, electrical input, light-source/control-gear configuration, light-management state, and application conditions"
   how_long_or_cycle: "35,000 operating hours"
-  reference_flow_link: "Number of luminaires N = (1,000 lumen × 35,000 h) / (declared outgoing luminous flux V × assigned lifetime H); multiply every cradle-to-gate exchange by N"
+  reference_flow_link: "finished_luminaire"
 system_boundary:
   rules:
     - rule_id: sb_complete_delivered_product
@@ -40,7 +40,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier- or geography/technology-representative upstream datasets for each purchased atomic material, component, utility, and waste-treatment service."
   disclosure: "Disclose make-or-buy status, included lamp/control gear/accessories, facility geography, allocation, cut-off decisions, recycled-content claims, packaging, and processes performed on site."
 reference_flow_definition:
-  reference_amount: "N × measured finished-product mass, in kg"
+  reference_amount: "M"
   product_flow_ref:
     name: "Other electric lamps and lighting fittings (including lamps and lighting fittings of a kind used for lighting public open spaces or thorough-fares), not solely for LED light sources"
     uuid: "f3d53035-bae3-4ebd-8a74-f133bc33211a"
@@ -74,7 +74,7 @@ measurement_rules:
       name: "Mass"
       uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
     required_unit: "kg"
-    rule: "Measure net product and constituent masses without product packaging; report packaging in separate rows."
+    rule: "Measure net product and constituent masses without product packaging; report packaging in separate rows. One complete unit for the mass rule is the declared lighting service. Its mass is the measured net mass per luminaire times the unrounded N from calc_reference_quantity."
   - id: mu_luminous_flux
     applies_to: "reference-flow scaling"
     required_property_ref:
@@ -103,6 +103,13 @@ measurement_rules:
       uuid: "93a60a56-a3c8-22da-a746-0800200c9a66"
     required_unit: "m3"
     rule: "State temperature and pressure reference conditions and distinguish purchased gas from on-site generation."
+  - id: accepted_unit_mass
+    applies_to: "reference product"
+    required_property_ref:
+      name: "Mass"
+      uuid: ""
+    required_unit: "kg"
+    rule: "M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass."
 process_map:
   - id: component_fabrication
     name: "Material and component fabrication"
@@ -140,7 +147,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -159,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +187,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -201,7 +208,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -220,7 +227,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -241,7 +248,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -262,7 +269,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -291,7 +298,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -310,7 +317,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,7 +336,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -350,7 +357,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -375,7 +382,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -396,7 +403,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -417,7 +424,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -438,7 +445,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -459,7 +466,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -488,7 +495,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -507,7 +514,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -529,7 +536,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -551,7 +558,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -572,7 +579,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -593,7 +600,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -614,7 +621,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -635,7 +642,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -656,13 +663,13 @@ process_inventory:
           flow_ref:
             uuid: "f3d53035-bae3-4ebd-8a74-f133bc33211a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange for conforming finished luminaires released from final inspection; obtain the amount from batch material, meter, or waste records."
+          description: "Record this atomic exchange for conforming finished luminaires released from final inspection; obtain the amount from batch material, meter, or waste records. Output measurement — Record the actual quantity crossing the process boundary and normalize it to the reference flow."
           amount:
-            expression: "Record the actual quantity crossing the process boundary and normalize it to the reference flow."
+            expression: "M kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per functional-equivalent quantity of luminaires required by the reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -696,84 +703,84 @@ dataset_production:
       flow_role: "constituent material or component"
       record_type: "ERP issue, supplier specification, weighed sample"
       raw_fields: "item id; material grade; mass; quantity; supplier; recycled content; make-or-buy state"
-      collection_method: "reconcile approved BOM with purchasing and batch issue records; weigh representative units"
+      collection_method: "reconcile approved BOM with purchasing and batch issue records; weigh representative units. gross input mass divided by conforming output, then multiplied by N"
       unit: "kg"
       frequency: "each product revision and production batch"
       temporal_coverage: "representative 12-month production period or full campaign"
       site_scope: "all reporting facilities and outsourced steps declared"
-      aggregation_rule: "gross input mass divided by conforming output, then multiplied by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "signed BOM; calibration record; supplier declaration; mass-balance reconciliation"
     - protocol_id: cp_metered_energy
       process_id: "all_processes"
       flow_role: "electricity"
       record_type: "submeter or machine log"
       raw_fields: "meter start/end; machine id; batch; operating mode; grid connection"
-      collection_method: "product-specific submetering or documented allocation from machine-hours"
+      collection_method: "product-specific submetering or documented allocation from machine-hours. subtract non-production baseline; divide by conforming output; multiply by N"
       unit: "kWh, converted to MJ"
       frequency: "each batch or monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "all attributable on-site operations"
-      aggregation_rule: "subtract non-production baseline; divide by conforming output; multiply by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_process_gases
       process_id: "component_fabrication_surface_finishing"
       flow_role: "industrial oxygen or natural gas"
       record_type: "flowmeter, cylinder, or invoice record"
       raw_fields: "gas identity; volume; temperature; pressure; batch; opening/closing inventory"
-      collection_method: "meter or inventory balance with reference-condition conversion"
+      collection_method: "meter or inventory balance with reference-condition conversion. net consumption divided by conforming output; multiply by N"
       unit: "m3"
       frequency: "each batch or monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "attributable cutting, curing, or drying equipment"
-      aggregation_rule: "net consumption divided by conforming output; multiply by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "meter calibration; invoice balance; reference-condition record"
     - protocol_id: cp_waste_mass
       process_id: "component_fabrication_surface_finishing"
       flow_role: "segregated waste"
       record_type: "scale ticket and waste manifest"
       raw_fields: "waste identity; mass; batch; destination; treatment; hazardous status"
-      collection_method: "weigh each segregated waste stream before internal reuse or dispatch"
+      collection_method: "weigh each segregated waste stream before internal reuse or dispatch. gross waste divided by conforming output; multiply by N"
       unit: "kg"
       frequency: "each dispatch and batch reconciliation"
       temporal_coverage: "representative 12 months"
       site_scope: "all reporting facilities"
-      aggregation_rule: "gross waste divided by conforming output; multiply by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "scale calibration; manifest; mass balance"
     - protocol_id: cp_finishing_materials
       process_id: "surface_finishing"
       flow_role: "coating, chemical, or process water"
       record_type: "batch recipe, tank make-up log, meter"
       raw_fields: "substance; concentration; opening/closing inventory; additions; recovered amount; batch"
-      collection_method: "inventory balance and calibrated water metering"
+      collection_method: "inventory balance and calibrated water metering. net fresh input divided by conforming output; multiply by N"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "each declared finishing line"
-      aggregation_rule: "net fresh input divided by conforming output; multiply by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "recipe approval; SDS; meter calibration; inventory reconciliation"
     - protocol_id: cp_stack_and_fuel_balance
       process_id: "surface_finishing"
       flow_role: "direct fossil carbon dioxide"
       record_type: "fuel analysis and combustion calculation"
       raw_fields: "natural-gas volume; reference conditions; carbon content; oxidation factor"
-      collection_method: "calculate only direct on-site fossil CO2 from collected fuel records"
+      collection_method: "calculate only direct on-site fossil CO2 from collected fuel records. documented carbon balance normalized by conforming output and N"
       unit: "kg"
       frequency: "monthly or each campaign"
       temporal_coverage: "same period as gas inventory"
       site_scope: "reporting-facility combustion sources"
-      aggregation_rule: "documented carbon balance normalized by conforming output and N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "fuel specification; calculation worksheet; stack test when available"
     - protocol_id: cp_packaging_mass
       process_id: "assembly_packaging"
       flow_role: "packaging component"
       record_type: "packaging BOM and weighed sample"
       raw_fields: "packaging item; material; mass; reuse count; units shipped"
-      collection_method: "weigh each packaging component separately and reconcile to shipments"
+      collection_method: "weigh each packaging component separately and reconcile to shipments. packaging mass per shipped luminaire multiplied by N"
       unit: "kg"
       frequency: "each packaging design and quarterly check"
       temporal_coverage: "representative 12 months"
       site_scope: "factory-gate packaging supplied with product"
-      aggregation_rule: "packaging mass per shipped luminaire multiplied by N"
+      aggregation_rule: "per reference flow"
       quality_evidence: "packaging drawing; scale calibration; shipment reconciliation"
     - protocol_id: cp_finished_product
       process_id: "assembly_packaging"
@@ -787,6 +794,18 @@ dataset_production:
       site_scope: "all reference-product variants claimed"
       aggregation_rule: "calculate N and scale all exchanges to the functional unit"
       quality_evidence: "calibration certificates; test report; release record"
+    - protocol_id: cp_accepted_unit_mass
+      process_id: "assembly_packaging"
+      flow_role: "accepted net mass of luminaires for one lighting functional unit"
+      record_type: "acceptance and weighing records"
+      raw_fields: "configuration; accepted net mass; lot; accepted count; weighing basis; measured net mass per luminaire; luminous flux V; assigned lifetime H; luminaire equivalent N"
+      collection_method: "Use traceable weighing records for the accepted unit of the same configuration"
+      unit: "kg"
+      frequency: "each acceptance lot by configuration"
+      temporal_coverage: "same period as product release"
+      site_scope: "acceptance site of the declared unit"
+      aggregation_rule: "accepted net mass per unit"
+      quality_evidence: "Check the weighing and photometric reports against N from calc_reference_quantity. One complete unit comprises N equivalent luminaires for the declared lighting service. Verify M against N times measured net mass per luminaire."
   calculation_rules:
     - id: calc_reference_quantity
       applies_to: "all inventory rows"
@@ -820,6 +839,14 @@ dataset_production:
       inputs:
         - "collected fuel and composition records"
       output: "kg fossil CO2 per reference flow"
+      source_ids: []
+    - id: calc_accepted_unit
+      applies_to: "Declared functional unit"
+      rule: "The reporting unit is the declared lighting service. Its accepted net mass M equals the measured net mass of one conforming luminaire multiplied by N from the flux and lifetime calculation. Record N without rounding to a whole luminaire. Apply N once to exchanges per luminaire."
+      inputs:
+        - "measured mass"
+        - "N from calc_reference_quantity"
+      output: "exchange per functional unit"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -898,19 +925,19 @@ data_sources:
     used_for: "Original-text-verified manufacturing-process and material-composition evidence; supports primary collection of aluminium, steel, glass, electricity, gas, and finishing operations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cff073f178e1eff27b39aa83e6027de0b555640d593ff035fdbf88f59b05dcd0"
+  source_sha256: "sha256:aaefce829ea432482488cf865967d8b5ebca0bfe82118b18f992ba78e7da9cd8"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5846"
+    - unit_id: "normative_6249"
       family: "system_boundary"
       span:
         start:
-          offset: 5846
-          line: 59
+          offset: 6249
+          line: 64
           column: 1
         end:
-          offset: 7746
-          line: 78
+          offset: 8149
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | All purchased materials, finished components, accessories, and packaging crossing the reporting-facility gate for the declared luminaire |\n| starting_condition_role | foreground manufacturing input boundary |\n| product_classification_scope | Finished CPC 3.0:46539 luminaire; not a solely-LED luminaire, separate lamp, or separately sold part |\n| recursive_input_rule | A purchased CPC 46539 luminaire used as an input is recorded as a separate product input with an upstream dataset and is not reopened into the same foreground process. |\n| upstream_dataset_requirement | Use supplier- or geography/technology-representative upstream datasets for each purchased atomic material, component, utility, and waste-treatment service. |\n| disclosure | Disclose make-or-buy status, included lamp/control gear/accessories, facility geography, allocation, cut-off decisions, recycled-content claims, packaging, and processes performed on site. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_complete_delivered_product` | manufacturing boundary | Include every component and accessory delivered with or required for proper operation of the declared luminaire; keep structural modification, roadworks, distribution, installation, use, maintenance, and end-of-life outside this foreground boundary. | pep-ecopassport-psr-0014-ed2-2023 |\n| `sb_atomic_bom` | material and component inputs | Record the actual bill of materials as atomic purchased material or component flows; do not combine dissimilar materials or energy carriers. | pep-ecopassport-psr-0014-ed2-2023 |\n| `sb_production_waste` | manufacturing outputs | Record each segregated production waste and its treatment destination; do not net scrap from material input. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
       headings:
@@ -929,12 +956,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5846
-              line: 59
+              offset: 6249
+              line: 64
               column: 1
             end:
-              offset: 5867
-              line: 59
+              offset: 6270
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -949,16 +976,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32872"
+    - unit_id: "normative_31777"
       family: "allocation"
       span:
         start:
-          offset: 32872
-          line: 539
+          offset: 31777
+          line: 546
           column: 1
         end:
-          offset: 33713
-          line: 547
+          offset: 32618
+          line: 554
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Avoid allocation by metering product-specific batches, machines, finishing lines, and waste streams separately where feasible. |  |\n| `allocation_mass` | unavoidable shared process with multiple co-products | When subdivision is not feasible and physical causality cannot be established, allocate shared burdens by measured output mass and disclose all outputs and the allocation fraction. | pep-ecopassport-psr-0014-ed2-2023 |\n| `allocation_scrap` | production scrap | Report scrap as a waste output and model its treatment separately; do not subtract its mass or a recycling credit from gross material input in the foreground inventory. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
       headings:
@@ -977,12 +1004,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32872
-              line: 539
+              offset: 31777
+              line: 546
               column: 1
             end:
-              offset: 32912
-              line: 539
+              offset: 31817
+              line: 546
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -997,16 +1024,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40813"
+    - unit_id: "normative_41048"
       family: "validation"
       span:
         start:
-          offset: 40813
-          line: 582
+          offset: 41048
+          line: 591
           column: 1
         end:
-          offset: 42135
-          line: 593
+          offset: 42370
+          line: 602
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | product identity | Fail if the product is solely designed for LED light sources, is a separate light source or part, or lacks evidence for the declared CPC 46539 boundary. | un-cpc-3-0-structure-2025 |\n| `val_reference_flow` | functional unit | Fail if V, H, N, net mass, supplied lamp/control-gear configuration, or photometric basis is missing or internally inconsistent. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_atomic_inventory` | process inventory | Fail if any recorded exchange combines multiple materials, utilities, fuels, wastes, or emissions, or if an actual exchange is hidden in an umbrella row. |  |\n| `val_mass_balance` | manufacturing | Flag a non-zero unexplained mass-balance residual and fail when material omissions or netted scrap prevent reconciliation. | pep-ecopassport-psr-0014-ed2-2023 |\n| `val_direct_emissions` | fossil_co2 | Fail if upstream fuel or electricity emissions are reported as direct elementary outputs, or if direct combustion CO2 lacks collected fuel evidence. |  |\n| `val_packaging` | packaging | Fail if product packaging is included in net luminaire mass or if supplied packaging components are not reported separately. | pep-ecopassport-psr-0014-ed2-2023 |\n\n"
       headings:
@@ -1025,12 +1052,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40813
-              line: 582
+              offset: 41048
+              line: 591
               column: 1
             end:
-              offset: 40835
-              line: 582
+              offset: 41070
+              line: 591
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1049,207 +1076,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_complete_delivered_product"
       identity_kind: "explicit"
-      unit_id: "normative_5846"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 6968
-          line: 74
+          offset: 7371
+          line: 79
           column: 1
         end:
-          offset: 7316
-          line: 74
+          offset: 7719
+          line: 79
           column: 349
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_atomic_bom"
       identity_kind: "explicit"
-      unit_id: "normative_5846"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 7317
-          line: 75
+          offset: 7720
+          line: 80
           column: 1
         end:
-          offset: 7547
-          line: 75
+          offset: 7950
+          line: 80
           column: 231
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_production_waste"
       identity_kind: "explicit"
-      unit_id: "normative_5846"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 7548
-          line: 76
+          offset: 7951
+          line: 81
           column: 1
         end:
-          offset: 7744
-          line: 76
+          offset: 8147
+          line: 81
           column: 197
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32872"
+      unit_id: "normative_31777"
       source_span:
         start:
-          offset: 32985
-          line: 543
+          offset: 31890
+          line: 550
           column: 1
         end:
-          offset: 33166
-          line: 543
+          offset: 32071
+          line: 550
           column: 182
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_32872"
+      unit_id: "normative_31777"
       source_span:
         start:
-          offset: 33167
-          line: 544
+          offset: 32072
+          line: 551
           column: 1
         end:
-          offset: 33462
-          line: 544
+          offset: 32367
+          line: 551
           column: 296
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_32872"
+      unit_id: "normative_31777"
       source_span:
         start:
-          offset: 33463
-          line: 545
+          offset: 32368
+          line: 552
           column: 1
         end:
-          offset: 33711
-          line: 545
+          offset: 32616
+          line: 552
           column: 249
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 40908
-          line: 586
+          offset: 41143
+          line: 595
           column: 1
         end:
-          offset: 41128
-          line: 586
+          offset: 41363
+          line: 595
           column: 221
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 41129
-          line: 587
+          offset: 41364
+          line: 596
           column: 1
         end:
-          offset: 41338
-          line: 587
+          offset: 41573
+          line: 596
           column: 210
     - pointer: "/validation_rules/2"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 41339
-          line: 588
+          offset: 41574
+          line: 597
           column: 1
         end:
-          offset: 41544
-          line: 588
+          offset: 41779
+          line: 597
           column: 206
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 41545
-          line: 589
+          offset: 41780
+          line: 598
           column: 1
         end:
-          offset: 41744
-          line: 589
+          offset: 41979
+          line: 598
           column: 200
     - pointer: "/validation_rules/4"
       rule_id: "val_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 41745
-          line: 590
+          offset: 41980
+          line: 599
           column: 1
         end:
-          offset: 41938
-          line: 590
+          offset: 42173
+          line: 599
           column: 194
     - pointer: "/validation_rules/5"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 41939
-          line: 591
+          offset: 42174
+          line: 600
           column: 1
         end:
-          offset: 42133
-          line: 591
+          offset: 42368
+          line: 600
           column: 195
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5846"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 5846
-          line: 59
+          offset: 6249
+          line: 64
           column: 1
         end:
-          offset: 5867
-          line: 59
+          offset: 6270
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5846"
+      unit_id: "normative_6249"
       source_span:
         start:
-          offset: 5895
-          line: 63
+          offset: 6298
+          line: 68
           column: 1
         end:
-          offset: 6895
-          line: 70
+          offset: 7298
+          line: 75
           column: 206
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32872"
+      unit_id: "normative_31777"
       source_span:
         start:
-          offset: 32872
-          line: 539
+          offset: 31777
+          line: 546
           column: 1
         end:
-          offset: 32912
-          line: 539
+          offset: 31817
+          line: 546
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40813"
+      unit_id: "normative_41048"
       source_span:
         start:
-          offset: 40813
-          line: 582
+          offset: 41048
+          line: 591
           column: 1
         end:
-          offset: 40835
-          line: 582
+          offset: 41070
+          line: 591
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1258,5 +1285,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cff073f178e1eff27b39aa83e6027de0b555640d593ff035fdbf88f59b05dcd0"
-  generated_content_sha256: "sha256:6922c1fc51469369a7e2e2254dfd2c261c60f2ee7ded8f1917a4d734f0bbc4df"
+    sha256: "sha256:aaefce829ea432482488cf865967d8b5ebca0bfe82118b18f992ba78e7da9cd8"
+  generated_content_sha256: "sha256:2b3bfa6f5472db87dcdbceea8f94c1e5f336bee727a9269cb13a050df27db8b8"

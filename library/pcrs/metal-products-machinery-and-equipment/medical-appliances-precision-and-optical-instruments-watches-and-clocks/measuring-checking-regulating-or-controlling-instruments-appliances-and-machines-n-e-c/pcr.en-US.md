@@ -35,11 +35,11 @@ The foreground boundary ends at factory-gate release. Upstream production of pur
 | How much | 1 kg net mass of finished product |
 | How well | Meets the declared function, measured or controlled quantity, operating principle, measuring range, accuracy class or uncertainty specification where relevant, configuration, verification or calibration status, and release criteria |
 | How long or cycle | One declared production campaign or reporting period, normalized to qualifying factory-gate output; no use-stage service duration is included |
-| reference_flow_link | The quantitative reference is the Tiangong CPC 48269 finished-product flow identified below |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished-product mass |
+| Reference amount | 1 |
 | Reference product flow | Measuring, checking, regulating or controlling instruments, appliances and machines n.e.c. `a4e0f811-b832-4e6b-8360-3c32184b14a0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The foreground boundary ends at factory-gate release. Upstream production of pur
 | Required qualifiers | product model or family; measured or controlled quantity; operating principle; measuring range; accuracy class or uncertainty specification where relevant; electrical/mechanical/pneumatic/hydraulic/optical implementation; configuration and firmware where applicable; included accessories; net product mass; packaging exclusion; calibration or verification status; release criteria; production route; manufacturing site and geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The quantitative reference is the Tiangong CPC 48269 finished-product flow identified below
+
+Quantity basis — 1 kg net finished-product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record each purchased material, electronic or mechanical component, sensor, tran
 - Amount rule: Net issued quantity plus attributable losses and stock changes for the declared production output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_component_records`
@@ -122,7 +126,7 @@ Record electricity, fuels, heat, compressed air, process gases, solder, adhesive
 - Amount rule: Metered, invoiced, or stores-issued quantity attributable to the declared assembly output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -149,7 +153,7 @@ Record the measured transfer mass of the assembled instrument before route-appli
 - Amount rule: Measured transferred mass adjusted for documented work-in-progress stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_and_output_mass`
@@ -166,7 +170,7 @@ Record each waste stream by material and treatment destination, separating recov
 - Amount rule: Weighed or reconciled quantity leaving assembly, net of documented internal rework returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rework_records`
@@ -183,7 +187,7 @@ Record measured, permitted, or calculated direct releases caused by on-site asse
 - Amount rule: Site monitoring or documented calculation allocated to the declared assembly output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_release_records`
@@ -204,7 +208,7 @@ When this conditional process applies, record the incoming instrument plus coati
 - Amount rule: Measured transfer, stores issue, invoice, or meter quantity attributable to the declared conditioned output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -231,7 +235,7 @@ Record the measured mass and declared surface or cleanliness state of the instru
 - Amount rule: Measured transferred mass adjusted for documented work-in-progress stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_and_output_mass`
@@ -248,7 +252,7 @@ Record spent baths, solvents, coating residues, wastewater, sludge, filters, wip
 - Amount rule: Weighed, metered, or treatment-manifest quantity attributable to the declared conditioned output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -265,7 +269,7 @@ Record substance- and compartment-specific direct emissions from coating, cleani
 - Amount rule: Site monitoring or documented calculation attributable to the declared conditioned output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_release_records`
@@ -286,7 +290,7 @@ Record the incoming instrument and all consumed energy, test media, reference ma
 - Amount rule: Measured transfer, meter, stores, service, and calibration records attributable to qualifying released output, including failed-test and rework cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_calibration_test_records`
@@ -313,7 +317,7 @@ Record only output that meets the declared configuration, functional test, accur
 - Amount rule: Measured qualifying output mass reconciled to failed tests, rework, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_configuration_calibration_test_records`
@@ -330,7 +334,7 @@ Record rejected units that leave the rework loop and consumed test articles, ref
 - Amount rule: Reconciled reject and disposal records, excluding units returned to internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rework_records`
@@ -355,7 +359,7 @@ Record the verified instrument, protective materials, retail packaging, transpor
 - Amount rule: Measured packaging bill of materials and issued quantities attributable to released output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release_records`
@@ -377,12 +381,14 @@ No universal direct elementary input is prescribed.
 
 Record the qualifying finished-product output using the exact Tiangong product flow and mass reference chain. The output is net product mass; separately report packaging and declare included accessories.
 
+Output measurement — 1 kg net qualifying finished-product output by definition of the reference flow.
+
 - Selected flow: Measuring, checking, regulating or controlling instruments, appliances and machines n.e.c. `a4e0f811-b832-4e6b-8360-3c32184b14a0`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: 1 kg net qualifying finished-product output by definition of the reference flow
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-48269`
@@ -398,7 +404,7 @@ Record damaged packaging, label backing, offcuts, rejected manuals, pallets not 
 - Amount rule: Weighed or reconciled packaging waste attributable to released output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualifying finished product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release_records`
@@ -420,18 +426,20 @@ No universal direct elementary output is prescribed. Record site-specific releas
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_component_records` | `instrument_assembly` | materials, components, subassemblies, included accessories | approved BOM, purchasing, stores issue, supplier, and stock records | item id; revision; description; supplier; Tiangong flow id; quantity; unit; measured unit mass; issued amount; returns; opening and closing stock; lot; product model | reconcile approved BOM to actual stores issues and supplier receipts by product and lot | native purchasing unit and kg after documented conversion | each production lot or work order, aggregated for the declared period | full declared reporting period with start and end dates | every site and outsourced assembly step in scope | sum net issues plus attributable stock change; normalize through `calc_reference_normalization` | approved BOM revision, issue/return records, supplier identity, mass measurement record, reconciliation sign-off |
-| `cp_utility_and_consumable_records` | `instrument_assembly` | utilities and assembly consumables | meters, invoices, stores issues, equipment logs | carrier or material; meter id; start and end reading; invoice quantity; unit; conversion factor; allocation driver; downtime; product output | read dedicated meters where available; otherwise reconcile invoices or stores issues to documented causal drivers | native meter or invoice unit plus normalized unit | meter or invoice interval, aggregated for the declared period | same period as qualifying production, with gaps identified | every controlled production area in scope | subtract non-production and out-of-scope use; allocate by documented causal driver; normalize through `calc_reference_normalization` | meter calibration or verification record, invoice, stores record, driver calculation, coverage statement |
-| `cp_intermediate_and_output_mass` | `instrument_assembly`; `finishing_cleaning`; `configuration_verification`; `packaging_release` | intermediate and qualifying output transfers | scales, production counters, transfer records, release records | product model; lot; gross mass; tare; net mass; item count; measured unit mass; transfer state; opening and closing work in progress; pass/fail status | measure net mass by lot or validated sampling plan and reconcile transfers to work-in-progress | kg | each lot or transfer, aggregated for the declared period | full declared reporting period | all foreground steps and outsourced controlled transfers | calculate net qualifying transfer and stock-adjusted output; normalize through `calc_reference_normalization` | scale status, sampling plan, transfer record, release authorization, stock reconciliation |
-| `cp_waste_and_rework_records` | `instrument_assembly`; `configuration_verification` | scrap, rejects, rework, and disposal | waste scales, manifests, nonconformance and rework logs | waste type; material; mass; destination; hazardous status; lot; reject reason; rework entry; rework exit; final disposition | reconcile weighed waste and disposition documents to nonconformance and rework records | kg or native selected waste-flow unit | each removal, reject, or rework event, aggregated for the declared period | same period as qualifying production | all foreground sites and controlled contractors | count only waste leaving the route; retain rework burdens with qualifying output; normalize through `calc_reference_normalization` | scale record, waste manifest, treatment receipt, nonconformance log, rework closure |
-| `cp_direct_release_records` | `instrument_assembly`; `finishing_cleaning` | direct releases to air, water, or soil | continuous or periodic monitoring, permits, mass-balance calculations | substance; compartment; sampling point; concentration; volume; duration; detection limit; calculation factor; operating status; product allocation driver | use site monitoring or documented engineering calculation for releases under operational control | property and unit of selected elementary flow | monitoring or permit interval, aggregated for the declared period | same period as qualifying production, with non-detects and gaps disclosed | every emission point serving in-scope operations | calculate released quantity from measured concentration and volume or approved formula; allocate by documented causal driver | laboratory result, instrument status, permit report, formula and factor source, QA review |
-| `cp_finishing_records` | `finishing_cleaning` | finishing inputs, output, waste, and wastewater | batch sheets, meters, stores issues, treatment manifests | route; bath or coating id; material; issued amount; recovered amount; water; energy; incoming and outgoing product mass; waste; wastewater; release | reconcile route-specific batch records to issued materials, utilities, outputs, and treatment records | native unit and kg after documented conversion | each finishing batch, aggregated for the declared period | all applicable finishing batches in the declared period | every in-scope finishing line and controlled contractor | sum net consumption and releases by route; normalize through `calc_reference_normalization` | batch record, meter or invoice, chemical issue, waste receipt, mass-balance review |
-| `cp_configuration_calibration_test_records` | `configuration_verification` | configuration, calibration, verification, tests, failures, and qualifying output | configuration logs, calibration certificates, test records, equipment logs, service invoices | product serial or lot; firmware or configuration; measurand; range; acceptance limit; result; measurement uncertainty where applicable; reference standard; traceability chain; certificate; test duration; energy; consumables; pass/fail; rework; final release | link each qualifying unit or statistically controlled lot to configuration and release evidence; reconcile utilities and consumables to test activity | declared measurand unit, time, energy, mass, and service unit as applicable | each unit, lot, or test campaign, aggregated for the declared period | all qualifying output and all failed or reworked tests in the declared period | every controlled test station and outsourced calibration or testing service | count qualifying output only after release; include failed-test and rework burdens; normalize through `calc_reference_normalization` | signed test result, calibration certificate, traceability evidence, equipment status, service invoice, release authorization |
-| `cp_packaging_and_release_records` | `packaging_release` | packaging materials, included accessories, final product, and packaging waste | packaging BOM, stores issues, scales, release and shipment-preparation records | product model; packaging item; material; issued quantity; returned quantity; unit mass; included accessory; net product mass; packaging mass; waste; lot; release status | reconcile packaging BOM and issues to net released product and separately weighed packaging | item and kg | each released lot, aggregated for the declared period | all qualifying releases in the declared period | every in-scope packaging site | sum net packaging issues and waste; keep packaging outside net product mass; normalize through `calc_reference_normalization` | approved packaging BOM, issue/return record, scale record, release record, reconciliation sign-off |
+| `cp_bom_and_component_records` | `instrument_assembly` | materials, components, subassemblies, included accessories | approved BOM, purchasing, stores issue, supplier, and stock records | item id; revision; description; supplier; Tiangong flow id; quantity; unit; measured unit mass; issued amount; returns; opening and closing stock; lot; product model | reconcile approved BOM to actual stores issues and supplier receipts by product and lot. sum net issues plus attributable stock change; normalize through `calc_reference_normalization` | native purchasing unit and kg after documented conversion | each production lot or work order, aggregated for the declared period | full declared reporting period with start and end dates | every site and outsourced assembly step in scope | per 1 kg reference flow | approved BOM revision, issue/return records, supplier identity, mass measurement record, reconciliation sign-off |
+| `cp_utility_and_consumable_records` | `instrument_assembly` | utilities and assembly consumables | meters, invoices, stores issues, equipment logs | carrier or material; meter id; start and end reading; invoice quantity; unit; conversion factor; allocation driver; downtime; product output | read dedicated meters where available; otherwise reconcile invoices or stores issues to documented causal drivers. subtract non-production and out-of-scope use; allocate by documented causal driver; normalize through `calc_reference_normalization` | native meter or invoice unit plus normalized unit | meter or invoice interval, aggregated for the declared period | same period as qualifying production, with gaps identified | every controlled production area in scope | per 1 kg reference flow | meter calibration or verification record, invoice, stores record, driver calculation, coverage statement |
+| `cp_intermediate_and_output_mass` | `instrument_assembly`; `finishing_cleaning`; `configuration_verification`; `packaging_release` | intermediate and qualifying output transfers | scales, production counters, transfer records, release records | product model; lot; gross mass; tare; net mass; item count; measured unit mass; transfer state; opening and closing work in progress; pass/fail status | measure net mass by lot or validated sampling plan and reconcile transfers to work-in-progress. calculate net qualifying transfer and stock-adjusted output; normalize through `calc_reference_normalization` | kg | each lot or transfer, aggregated for the declared period | full declared reporting period | all foreground steps and outsourced controlled transfers | per 1 kg reference flow | scale status, sampling plan, transfer record, release authorization, stock reconciliation |
+| `cp_waste_and_rework_records` | `instrument_assembly`; `configuration_verification` | scrap, rejects, rework, and disposal | waste scales, manifests, nonconformance and rework logs | waste type; material; mass; destination; hazardous status; lot; reject reason; rework entry; rework exit; final disposition | reconcile weighed waste and disposition documents to nonconformance and rework records. count only waste leaving the route; retain rework burdens with qualifying output; normalize through `calc_reference_normalization` | kg or native selected waste-flow unit | each removal, reject, or rework event, aggregated for the declared period | same period as qualifying production | all foreground sites and controlled contractors | per 1 kg reference flow | scale record, waste manifest, treatment receipt, nonconformance log, rework closure |
+| `cp_direct_release_records` | `instrument_assembly`; `finishing_cleaning` | direct releases to air, water, or soil | continuous or periodic monitoring, permits, mass-balance calculations | substance; compartment; sampling point; concentration; volume; duration; detection limit; calculation factor; operating status; product allocation driver | use site monitoring or documented engineering calculation for releases under operational control. calculate released quantity from measured concentration and volume or approved formula; allocate by documented causal driver | property and unit of selected elementary flow | monitoring or permit interval, aggregated for the declared period | same period as qualifying production, with non-detects and gaps disclosed | every emission point serving in-scope operations | per 1 kg reference flow | laboratory result, instrument status, permit report, formula and factor source, QA review |
+| `cp_finishing_records` | `finishing_cleaning` | finishing inputs, output, waste, and wastewater | batch sheets, meters, stores issues, treatment manifests | route; bath or coating id; material; issued amount; recovered amount; water; energy; incoming and outgoing product mass; waste; wastewater; release | reconcile route-specific batch records to issued materials, utilities, outputs, and treatment records. sum net consumption and releases by route; normalize through `calc_reference_normalization` | native unit and kg after documented conversion | each finishing batch, aggregated for the declared period | all applicable finishing batches in the declared period | every in-scope finishing line and controlled contractor | per 1 kg reference flow | batch record, meter or invoice, chemical issue, waste receipt, mass-balance review |
+| `cp_configuration_calibration_test_records` | `configuration_verification` | configuration, calibration, verification, tests, failures, and qualifying output | configuration logs, calibration certificates, test records, equipment logs, service invoices | product serial or lot; firmware or configuration; measurand; range; acceptance limit; result; measurement uncertainty where applicable; reference standard; traceability chain; certificate; test duration; energy; consumables; pass/fail; rework; final release | link each qualifying unit or statistically controlled lot to configuration and release evidence; reconcile utilities and consumables to test activity. count qualifying output only after release; include failed-test and rework burdens; normalize through `calc_reference_normalization` | declared measurand unit, time, energy, mass, and service unit as applicable | each unit, lot, or test campaign, aggregated for the declared period | all qualifying output and all failed or reworked tests in the declared period | every controlled test station and outsourced calibration or testing service | per 1 kg reference flow | signed test result, calibration certificate, traceability evidence, equipment status, service invoice, release authorization |
+| `cp_packaging_and_release_records` | `packaging_release` | packaging materials, included accessories, final product, and packaging waste | packaging BOM, stores issues, scales, release and shipment-preparation records | product model; packaging item; material; issued quantity; returned quantity; unit mass; included accessory; net product mass; packaging mass; waste; lot; release status | reconcile packaging BOM and issues to net released product and separately weighed packaging. sum net packaging issues and waste; keep packaging outside net product mass; normalize through `calc_reference_normalization` | item and kg | each released lot, aggregated for the declared period | all qualifying releases in the declared period | every in-scope packaging site | per 1 kg reference flow | approved packaging BOM, issue/return record, scale record, release record, reconciliation sign-off |
 
 ### Calculation Rules
 

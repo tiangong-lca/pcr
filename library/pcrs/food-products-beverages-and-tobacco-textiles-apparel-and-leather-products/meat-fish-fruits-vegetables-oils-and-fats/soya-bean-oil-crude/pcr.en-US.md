@@ -42,7 +42,7 @@ Refining operations such as alkali neutralization, bleaching, deodorization, and
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Soya bean oil, crude `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ Record all soya beans entering the extraction plant, including accepted lots and
 - Amount rule: weigh received soya beans and normalize accepted input to 1 kg final crude oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_soybean_receipts`
@@ -132,7 +132,7 @@ Record metered electricity for conveying, aspiration, cleaning, cracking, dehull
 - Amount rule: meter or allocate electricity to preparation using a documented sub-metering rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -147,7 +147,7 @@ Record fuel, purchased heat, or steam used for drying, tempering, and conditioni
 - Amount rule: meter energy by carrier and operation; mark not applicable when no thermal preparation occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -170,7 +170,7 @@ Record the mass transferred to extraction as an internal product flow so process
 - Amount rule: measured transfer mass corrected only with documented moisture conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfer_records`
@@ -185,7 +185,7 @@ Record recovered hulls as a co-product when sold or used beneficially; otherwise
 - Amount rule: weigh hull output by destination and retain moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_waste_records`
@@ -202,7 +202,7 @@ Record foreign material, damaged material rejected from production, and unrecove
 - Amount rule: weigh or reconcile rejects from receiving and cleaning records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_waste_records`
@@ -219,7 +219,7 @@ Record measured or permitted direct particulate releases from receiving, conveyi
 - Amount rule: use stack tests, continuous records, or a disclosed approved emission calculation for each source and control configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_release_records`
@@ -235,13 +235,15 @@ Record measured or permitted direct particulate releases from receiving, conveyi
 
 Record the internal prepared feed entering extraction and reconcile it with the preparation-process output.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Prepared soya bean flakes or press feed, internal
 - Flow property / unit: Mass / kg
 - Amount rule: equal the corresponding internal transfer output after any documented storage change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfer_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -250,13 +252,15 @@ Record the internal prepared feed entering extraction and reconcile it with the 
 
 For a solvent route, record purchased or externally supplied make-up solvent adjusted for opening and closing stock; do not record the total circulating solvent as input.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Hexane or declared extraction solvent, make-up supply
 - Flow property / unit: Mass / kg
 - Amount rule: external receipts plus opening stock minus closing stock minus documented external transfers, converted from volume only with measured density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -265,13 +269,15 @@ For a solvent route, record purchased or externally supplied make-up solvent adj
 
 Record metered electricity for extractors or presses, pumps, vacuum systems, condensers, meal handling, and recovery auxiliaries.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Electricity, facility supply mix
 - Flow property / unit: Energy / kWh
 - Amount rule: meter or allocate electricity to the extraction and recovery line using documented sub-metering
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -280,13 +286,15 @@ Record metered electricity for extractors or presses, pumps, vacuum systems, con
 
 Record route-specific steam, purchased heat, or fuel used for conditioning, oil stripping, meal desolventizing and toasting, drying, and solvent recovery.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Steam, heat, or fuel supply by carrier
 - Flow property / unit: Energy / MJ
 - Amount rule: meter by carrier and steam condition; separate on-site fuel combustion from purchased heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -295,13 +303,15 @@ Record route-specific steam, purchased heat, or fuel used for conditioning, oil 
 
 Record make-up water crossing the plant boundary for steam generation, condensers, scrubbing, and other extraction-line uses; do not count recirculating water repeatedly.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Process water or cooling-water make-up
 - Flow property / unit: Mass / kg
 - Amount rule: meter make-up water by use and subtract only measured return flows that cross the same boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -318,13 +328,15 @@ Record make-up water crossing the plant boundary for steam generation, condenser
 
 Record the crude oil transferred to storage before downstream refining and reconcile it to final loadout, storage changes, samples, spills, and off-spec material.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Crude soya bean oil, internal transfer
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass after oil desolventizing or pressing and clarification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfer_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -333,13 +345,15 @@ Record the crude oil transferred to storage before downstream refining and recon
 
 Record desolventized meal, white flakes, press cake, or other protein-rich co-product separately by market state, moisture, protein grade, and destination.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Soya bean meal, flakes, or press cake by declared grade
 - Flow property / unit: Mass / kg
 - Amount rule: weigh each co-product stream and retain moisture and grade basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_waste_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -348,13 +362,15 @@ Record desolventized meal, white flakes, press cake, or other protein-rich co-pr
 
 Record recovered solvent as an internal loop for solvent-balance checking; it receives no upstream burden and is not added to external make-up input.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Recovered extraction solvent, internal
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered solvent returned to the process loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_balance_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -365,13 +381,15 @@ Record recovered solvent as an internal loop for solvent-balance checking; it re
 
 Record wastewater, separator residues, spent scrubber materials, sludges, and oily solids by measured quantity and treatment route.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Facility-specific wastewater or extraction residue
 - Flow property / unit: Mass / kg
 - Amount rule: meter wastewater and weigh residues; retain solvent concentration when measured
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_waste_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -382,13 +400,15 @@ Record wastewater, separator residues, spent scrubber materials, sludges, and oi
 
 For a solvent route, record total direct solvent loss to air from vents, leaks, storage, shutdowns, and other fugitive sources using a plant-specific period balance whenever available.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Hexane or declared extraction solvent to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from the site solvent balance and separately report measured residual solvent leaving in products or wastewater to avoid double counting
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -397,13 +417,15 @@ For a solvent route, record total direct solvent loss to air from vents, leaks, 
 
 Record each direct elementary flow from on-site boilers, dryers, meal coolers, vents, and control devices; purchased energy carries upstream emissions in its supplier dataset instead.
 
+Source basis — per 1 kg intermediate crude oil output.
+
 - Selected flow: Each measured elementary flow to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: use monitored values or a disclosed approved calculation tied to fuel, stack, operating time, and control efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg intermediate crude oil output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_release_records`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -423,7 +445,7 @@ Record the internal crude-oil transfer and reconcile it with storage inventory a
 - Amount rule: equal the extraction-process output after documented transfer loss or sampling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loadout_records`
@@ -438,7 +460,7 @@ Record electricity, heat, filtration aids, nitrogen, and water only when they cr
 - Amount rule: meter or obtain purchase/issue records for each material; do not aggregate unlike carriers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loadout_records`
@@ -456,12 +478,14 @@ Record electricity, heat, filtration aids, nitrogen, and water only when they cr
 
 This is the quantitative reference output after desolventizing, cooling, declared crude-oil finishing, storage, and loadout preparation.
 
+Output measurement — normalize measured net loadout mass to exactly 1 kg.
+
 - Selected flow: Soya bean oil, crude `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: normalize measured net loadout mass to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_loadout_records`
@@ -478,7 +502,7 @@ Record off-spec material, filter residue, tank bottoms, and spills that leave th
 - Amount rule: weigh or calculate from reconciled tank and incident records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loadout_records`
@@ -495,7 +519,7 @@ Record measured direct solvent or other emissions from tanks and loadout that ar
 - Amount rule: use tank records, monitoring, or a disclosed approved calculation; demonstrate no overlap with `hexane_voc_release`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final crude soya bean oil at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_release_records`
@@ -517,13 +541,13 @@ Record measured direct solvent or other emissions from tanks and loadout that ar
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_soybean_receipts` | `soybean_receiving_preparation` | Received soya beans | Weighbridge, receiving inspection, and supplier lot records | lot_id; supplier; origin; receipt_time; gross_mass; tare_mass; net_mass; moisture; foreign_matter; damaged_seed_fraction; accepted_mass | Calibrated weighbridge plus representative lot sampling | kg; mass % | Every delivery | At least 12 consecutive months or all campaigns in the declared period | All supplying lots to the represented plant | Sum accepted net mass; retain rejected mass separately; calculate weighted moisture and foreign matter | Scale calibration, sample plan, laboratory results, and reconciliation to inventory |
-| `cp_utility_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Electricity, fuel, steam, heat, and water | Meters, invoices, boiler logs, and sub-meter records | carrier; meter_id; opening_reading; closing_reading; unit; steam_pressure_temperature; fuel_LHV_HHV_basis; allocation_driver; operating_hours | Prefer calibrated sub-metering; otherwise documented engineering allocation from whole-site records | kWh; MJ; kg steam; kg water; carrier-specific | Continuous or each billing period | Same period as product and co-product records | All included equipment and on-site utility systems | Sum by carrier and process; convert only with documented factors; normalize after period reconciliation | Meter calibration, invoices, boiler efficiency records, and allocation worksheet |
-| `cp_process_transfer_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Prepared feed and intermediate crude oil | Belt-scale, tank gauge, batch sheet, and transfer log | timestamp; source_process; destination_process; mass_or_volume; density; temperature; moisture; opening_stock; closing_stock; samples | Direct measurement at internal transfer points | kg preferred; L with density and temperature | Every batch or continuous totalizer | Same period as reference output | All internal transfers between included processes | Reconcile sending and receiving records and storage changes before normalization | Calibration, batch traceability, and signed transfer reconciliation |
-| `cp_solvent_balance_records` | `oil_extraction_recovery` | Fresh, recovered, stored, transferred, residual, and released solvent | Purchase records, tank gauges, flow meters, recovery meters, product/residue tests, and incident logs | solvent_identity; receipts; opening_stock; closing_stock; external_transfers; recovered_internal; residual_in_oil; residual_in_meal; residual_in_wastewater; measured_vent_release; spill_release | Period material balance with measured stock change and separately measured non-air exits | kg preferred; L with measured density | Each delivery and daily or batch stock; period balance monthly and annually | Full declared production period | Entire solvent system, storage, recovery, vents, products, and wastewater | Calculate net make-up and reconcile destinations; prevent double counting of storage and vent losses | Tank calibration, density and temperature records, purchase invoices, recovery-meter checks, and incident reports |
-| `cp_coproduct_waste_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Hulls, meal or cake, rejects, wastewater, and residues | Scales, tank meters, laboratory tests, waste manifests, and sales records | stream_id; quantity; moisture; grade; protein_or_oil_content_if_relevant; destination; sale_or_waste_status; treatment | Measure each distinct stream and destination | kg; kg water; m3 only with density where mass conversion is required | Every batch, shipment, or disposal | Same period as reference output | All co-products and wastes from included processes | Sum by stream, grade, and destination; do not net co-products against inputs | Scale calibration, sales invoices, manifests, laboratory results, and mass-balance reconciliation |
-| `cp_storage_loadout_records` | `crude_oil_storage_loadout` | Crude-oil storage, finishing, and reference loadout | Tank gauges, load-cell or flow-meter tickets, utility issue records, and quality tests | tank_id; opening_stock; closing_stock; receipts; loadout_mass; density; temperature; filtration_or_degumming_status; storage_days; nitrogen; utilities; samples; off_spec; spills | Calibrated tank and custody-transfer measurement plus lot testing | kg preferred; L with density and temperature | Every transfer and daily stock; each loadout lot | Full declared production period | All crude-oil tanks and loadout lines in scope | Reconcile extraction transfer, stock change, loadout, samples, off-spec material, and spills; normalize net conforming loadout | Calibration and custody-transfer tickets, tank reconciliation, batch genealogy, and laboratory reports |
-| `cp_direct_release_records` | `soybean_receiving_preparation`; `oil_extraction_recovery`; `crude_oil_storage_loadout` | Direct elementary releases | Stack tests, continuous monitoring, solvent balance, permit calculations, wastewater tests, and incident logs | source_id; pollutant; method; concentration; flow_rate; operating_time; control_device; control_efficiency; discharge_quantity; incident_quantity | Source-specific monitoring or disclosed approved calculation | kg pollutant; concentration and flow supporting fields | Monitoring frequency required by method or permit; incidents when they occur | Same period as activity data | Every included vent, stack, discharge, tank, and fugitive source | Calculate each elementary flow separately and reconcile solvent releases to the solvent balance | Method reference, calibration, detection limit, control operating log, and reviewer trace |
+| `cp_soybean_receipts` | `soybean_receiving_preparation` | Received soya beans | Weighbridge, receiving inspection, and supplier lot records | lot_id; supplier; origin; receipt_time; gross_mass; tare_mass; net_mass; moisture; foreign_matter; damaged_seed_fraction; accepted_mass | Calibrated weighbridge plus representative lot sampling. Sum accepted net mass; retain rejected mass separately; calculate weighted moisture and foreign matter | kg; mass % | Every delivery | At least 12 consecutive months or all campaigns in the declared period | All supplying lots to the represented plant | per 1 kg reference flow | Scale calibration, sample plan, laboratory results, and reconciliation to inventory |
+| `cp_utility_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Electricity, fuel, steam, heat, and water | Meters, invoices, boiler logs, and sub-meter records | carrier; meter_id; opening_reading; closing_reading; unit; steam_pressure_temperature; fuel_LHV_HHV_basis; allocation_driver; operating_hours | Prefer calibrated sub-metering; otherwise documented engineering allocation from whole-site records. Sum by carrier and process; convert only with documented factors; normalize after period reconciliation | kWh; MJ; kg steam; kg water; carrier-specific | Continuous or each billing period | Same period as product and co-product records | All included equipment and on-site utility systems | per 1 kg reference flow | Meter calibration, invoices, boiler efficiency records, and allocation worksheet |
+| `cp_process_transfer_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Prepared feed and intermediate crude oil | Belt-scale, tank gauge, batch sheet, and transfer log | timestamp; source_process; destination_process; mass_or_volume; density; temperature; moisture; opening_stock; closing_stock; samples | Direct measurement at internal transfer points. Reconcile sending and receiving records and storage changes before normalization | kg preferred; L with density and temperature | Every batch or continuous totalizer | Same period as reference output | All internal transfers between included processes | per 1 kg reference flow | Calibration, batch traceability, and signed transfer reconciliation |
+| `cp_solvent_balance_records` | `oil_extraction_recovery` | Fresh, recovered, stored, transferred, residual, and released solvent | Purchase records, tank gauges, flow meters, recovery meters, product/residue tests, and incident logs | solvent_identity; receipts; opening_stock; closing_stock; external_transfers; recovered_internal; residual_in_oil; residual_in_meal; residual_in_wastewater; measured_vent_release; spill_release | Period material balance with measured stock change and separately measured non-air exits. Calculate net make-up and reconcile destinations; prevent double counting of storage and vent losses | kg preferred; L with measured density | Each delivery and daily or batch stock; period balance monthly and annually | Full declared production period | Entire solvent system, storage, recovery, vents, products, and wastewater | per 1 kg reference flow | Tank calibration, density and temperature records, purchase invoices, recovery-meter checks, and incident reports |
+| `cp_coproduct_waste_records` | `soybean_receiving_preparation`; `oil_extraction_recovery` | Hulls, meal or cake, rejects, wastewater, and residues | Scales, tank meters, laboratory tests, waste manifests, and sales records | stream_id; quantity; moisture; grade; protein_or_oil_content_if_relevant; destination; sale_or_waste_status; treatment | Measure each distinct stream and destination. Sum by stream, grade, and destination; do not net co-products against inputs | kg; kg water; m3 only with density where mass conversion is required | Every batch, shipment, or disposal | Same period as reference output | All co-products and wastes from included processes | per 1 kg reference flow | Scale calibration, sales invoices, manifests, laboratory results, and mass-balance reconciliation |
+| `cp_storage_loadout_records` | `crude_oil_storage_loadout` | Crude-oil storage, finishing, and reference loadout | Tank gauges, load-cell or flow-meter tickets, utility issue records, and quality tests | tank_id; opening_stock; closing_stock; receipts; loadout_mass; density; temperature; filtration_or_degumming_status; storage_days; nitrogen; utilities; samples; off_spec; spills | Calibrated tank and custody-transfer measurement plus lot testing. Reconcile extraction transfer, stock change, loadout, samples, off-spec material, and spills; normalize net conforming loadout | kg preferred; L with density and temperature | Every transfer and daily stock; each loadout lot | Full declared production period | All crude-oil tanks and loadout lines in scope | per 1 kg reference flow | Calibration and custody-transfer tickets, tank reconciliation, batch genealogy, and laboratory reports |
+| `cp_direct_release_records` | `soybean_receiving_preparation`; `oil_extraction_recovery`; `crude_oil_storage_loadout` | Direct elementary releases | Stack tests, continuous monitoring, solvent balance, permit calculations, wastewater tests, and incident logs | source_id; pollutant; method; concentration; flow_rate; operating_time; control_device; control_efficiency; discharge_quantity; incident_quantity | Source-specific monitoring or disclosed approved calculation. Calculate each elementary flow separately and reconcile solvent releases to the solvent balance | kg pollutant; concentration and flow supporting fields | Monitoring frequency required by method or permit; incidents when they occur | Same period as activity data | Every included vent, stack, discharge, tank, and fugitive source | per 1 kg reference flow | Method reference, calibration, detection limit, control operating log, and reviewer trace |
 
 ### Calculation Rules
 
@@ -535,6 +559,7 @@ Record measured direct solvent or other emissions from tanks and loadout that ar
 | `calc_hexane_temporary_screen` | Solvent route with missing plant-specific balance | The AP-42 3.3 L/Mg raw-soybean factor is a D-rated temporary screening default only. Convert it using documented density and measured soybean throughput, label the result as temporary, and replace it before comparative or publication-grade use. | Raw-soybean throughput; 3.3 L/Mg screening factor; representative density | Explicitly flagged temporary total-loss screen | `us-epa-ap42-9-11-1-1995` |
 | `calc_process_mass_balance` | Each process and full foreground system | reconcile measured inputs = products + co-products + wastes + releases + stock change + documented measurement difference on consistent moisture and solvent bases | All mass flows, stocks, moisture, and residual-solvent records | Balance closure and unexplained difference | `iso-14044-2006`; `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | Shared process burdens | allocation factor for output i = declared allocation quantity or value for i / sum of the same basis over all co-products; factors must sum to 1 within rounding tolerance | Measured co-product quantities, chosen physical relation or values, and declared period | Allocation factors and sensitivity case | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

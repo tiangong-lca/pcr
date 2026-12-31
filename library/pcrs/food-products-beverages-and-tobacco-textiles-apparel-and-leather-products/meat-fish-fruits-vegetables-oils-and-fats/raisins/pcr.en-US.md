@@ -37,11 +37,11 @@ Batch linkage shall maintain the same declared grape lot or documented blend ide
 | How much | 1 kg net edible product mass, excluding packaging |
 | How well | Sound dried *Vitis vinifera* L. grapes, excluding currant types, meeting the declared moisture, style, treatment, coating, cleanliness, and food-grade specifications |
 | How long or cycle | One released production batch at the packaging-facility gate; storage duration is not part of the functional unit and shall be declared separately when modelled |
-| reference_flow_link | 1 kg of the reference product flow realizes the functional unit |
+| reference_flow_link | `packaged_raisins` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Raisins `e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Batch linkage shall maintain the same declared grape lot or documented blend ide
 | Required qualifiers | grape species and variety or varietal group; seed type and form; drying technique; untreated, treated, or preserved status; dipping, sulphuring, bleaching, pasteurization, coating, and seed-removal status; release moisture content and test method; conditioning method; net-mass basis; bulk or retail package format and packaging materials; food-grade specification; production geography and period |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — 1 kg of the reference product flow realizes the functional unit
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record grapes by supplier lot, *Vitis vinifera* identity, origin, received mass,
 - Amount rule: measured received mass assigned to the represented batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -131,7 +135,7 @@ Record metered or reconciled water that contacts grapes during washing, dipping,
 - Amount rule: measured or reconciled water supplied to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -153,7 +157,7 @@ Create a separate exchange for every alkaline dipping material, oil, sulphuring 
 - Amount rule: measured material mass in supplied form; record zero or omit only with documented non-use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -180,7 +184,7 @@ Record the actual mass transferred after separation of removed stems, rejected f
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -204,7 +208,7 @@ Record wastewater, removed stems, rejected grapes, and spent treatment solution 
 - Amount rule: measured or mass-balance-reconciled quantity sent to each treatment or recovery route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_batch`
@@ -232,7 +236,7 @@ Use the measured transfer from `prepared_grapes`; batch and grape identity shall
 - Amount rule: linked measured output of `grape_receiving_pretreatment`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch`
@@ -254,7 +258,7 @@ Record purchased electricity and each fuel separately. For sun or solar drying, 
 - Amount rule: metered, invoiced, or equipment-log energy assigned to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
@@ -280,7 +284,7 @@ Record dried-grape mass and moisture at dryer exit before subsequent moisture co
 - Amount rule: measured dryer-exit mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch`
@@ -300,12 +304,14 @@ Record dried-grape mass and moisture at dryer exit before subsequent moisture co
 
 Calculate water removed from the batch mass-and-moisture balance. Report measured liquid drainage or wastewater separately and do not classify it as water to air.
 
+Calculation — calculated by `calc_drying_water_balance`.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
-- Amount rule: calculated by `calc_drying_water_balance`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch`
@@ -333,7 +339,7 @@ Use the measured output of `grape_drying`; keep batch, grape, treatment, and dry
 - Amount rule: linked measured output of `grape_drying`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_batch`
@@ -355,7 +361,7 @@ Record added water, edible oil, flour, or other food-grade coating or conditioni
 - Amount rule: measured applied mass in supplied form
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
@@ -378,7 +384,7 @@ Record electricity and heat for cleaning, stem or seed removal, moisture conditi
 - Amount rule: metered or equipment-log energy assigned to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
@@ -404,7 +410,7 @@ Record release mass, moisture, style, treatment, coating, and food-grade disposi
 - Amount rule: measured accepted mass released to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
@@ -429,7 +435,7 @@ Record removed stems, seeds, off-specification raisins, dust, wastewater, and sp
 - Amount rule: measured or mass-balance-reconciled quantity to each destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
@@ -457,7 +463,7 @@ Use the measured accepted output of `raisin_finishing`; retain batch and all req
 - Amount rule: linked measured output of `raisin_finishing`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_batch`
@@ -479,7 +485,7 @@ Record primary, secondary, and transport packaging separately by material and ac
 - Amount rule: measured, bill-of-materials, or purchase-reconciled packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -502,7 +508,7 @@ Record metered or equipment-log electricity and other energy for filling, sealin
 - Amount rule: metered or equipment-log energy assigned to packaged output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -523,12 +529,14 @@ Record metered or equipment-log electricity and other energy for filling, sealin
 
 The reference output is the verified net edible mass of released raisins. Packaging mass and tare remain separate inputs.
 
+Output measurement — fixed normalization output of 1 kg verified net raisins.
+
 - Selected flow: Raisins `e2741aa4-2dfe-487f-a0fe-fd5d6dd3302d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed normalization output of 1 kg verified net raisins
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021-2279`
@@ -553,7 +561,7 @@ Record trim, damaged packaging, rejected packs, and recovered raisins separately
 - Amount rule: measured or material-balance-reconciled quantity to each treatment or recovery destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged raisins
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_batch`
@@ -577,14 +585,16 @@ Record trim, damaged packaging, rejected packs, and recovered raisins separately
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_batch` | `grape_receiving_pretreatment` | received grapes, water, treatment materials, prepared grapes, and residues | batch record | batch_id; supplier_lot; grape_species; variety_group; origin; received_mass_kg; incoming_condition; water_kg; material_name; material_mass_kg; prepared_mass_kg; residue_type; residue_mass_kg; destination | calibrated scales, meters, formulation sheets, and waste records reconciled to one batch | kg | every batch | all batches in represented production period | all included receiving and pre-treatment operations | sum by identified flow and batch, then divide by verified net packaged output | calibration records; supplier certificates; formulation records; batch mass balance; waste transfer records |
-| `cp_drying_batch` | `grape_drying` | grape input, energy carriers, dried output, moisture, and water removed | batch and meter record | batch_id; drying_technique; sequence; grape_input_kg; input_moisture_pct; energy_carrier; energy_quantity; energy_unit; dried_output_kg; exit_moisture_pct; liquid_loss_kg; drying_time | batch-linked scales, moisture tests, utility meters, invoices, and equipment logs | kg; % by mass; kWh; MJ; h | every batch and meter period | all represented drying batches, covering seasonal variation | all declared drying equipment and stages | reconcile energy to batch; calculate output-weighted moisture and batch mass balance; normalize to net packaged output | scale and moisture-method records; meter reconciliation; route log; mass-balance closure |
-| `cp_finishing_batch` | `raisin_finishing` | dried input, conditioning materials, energy, accepted raisins, and residues | batch record | batch_id; dried_input_kg; operation; water_added_kg; material_name; material_mass_kg; energy_quantity; energy_unit; accepted_mass_kg; release_moisture_pct; style; treatment_status; residue_type; residue_mass_kg; destination | calibrated scales, laboratory or validated moisture method, formulation sheets, meters, and disposition records | kg; % by mass; kWh; MJ | every batch | all finishing batches in represented period | all included conditioning, cleaning, sorting, coating, and pasteurization operations | sum separately by flow; mass-weight moisture results; normalize to net packaged output | calibration and test records; food-grade supplier specification; batch release; residue reconciliation |
-| `cp_packaging_batch` | `raisin_packaging` | raisin input, net output, packaging materials, energy, and scrap | packaging run record | batch_id; package_format; units_filled; declared_net_mass_kg; verified_net_mass_kg; tare_kg; material_name; material_mass_kg; energy_quantity; energy_unit; scrap_type; scrap_mass_kg; destination | check-weigher or calibrated scales, packaging bill of materials, stock reconciliation, meters, and scrap records | kg; kWh; MJ; count | every packaging run | all runs associated with represented raisin batches | all included bulk and retail packaging configurations | calculate verified net output; sum each packaging material and waste route separately; normalize to net output | scale checks; legal-metrology or internal verification record; bill of materials; stock and scrap reconciliation |
+| `cp_receiving_batch` | `grape_receiving_pretreatment` | received grapes, water, treatment materials, prepared grapes, and residues | batch record | batch_id; supplier_lot; grape_species; variety_group; origin; received_mass_kg; incoming_condition; water_kg; material_name; material_mass_kg; prepared_mass_kg; residue_type; residue_mass_kg; destination | calibrated scales, meters, formulation sheets, and waste records reconciled to one batch. sum by identified flow and batch, then divide by verified net packaged output | kg | every batch | all batches in represented production period | all included receiving and pre-treatment operations | per 1 kg reference flow | calibration records; supplier certificates; formulation records; batch mass balance; waste transfer records |
+| `cp_drying_batch` | `grape_drying` | grape input, energy carriers, dried output, moisture, and water removed | batch and meter record | batch_id; drying_technique; sequence; grape_input_kg; input_moisture_pct; energy_carrier; energy_quantity; energy_unit; dried_output_kg; exit_moisture_pct; liquid_loss_kg; drying_time | batch-linked scales, moisture tests, utility meters, invoices, and equipment logs. reconcile energy to batch; calculate output-weighted moisture and batch mass balance; normalize to net packaged output | kg; % by mass; kWh; MJ; h | every batch and meter period | all represented drying batches, covering seasonal variation | all declared drying equipment and stages | per 1 kg reference flow | scale and moisture-method records; meter reconciliation; route log; mass-balance closure |
+| `cp_finishing_batch` | `raisin_finishing` | dried input, conditioning materials, energy, accepted raisins, and residues | batch record | batch_id; dried_input_kg; operation; water_added_kg; material_name; material_mass_kg; energy_quantity; energy_unit; accepted_mass_kg; release_moisture_pct; style; treatment_status; residue_type; residue_mass_kg; destination | calibrated scales, laboratory or validated moisture method, formulation sheets, meters, and disposition records. sum separately by flow; mass-weight moisture results; normalize to net packaged output | kg; % by mass; kWh; MJ | every batch | all finishing batches in represented period | all included conditioning, cleaning, sorting, coating, and pasteurization operations | per 1 kg reference flow | calibration and test records; food-grade supplier specification; batch release; residue reconciliation |
+| `cp_packaging_batch` | `raisin_packaging` | raisin input, net output, packaging materials, energy, and scrap | packaging run record | batch_id; package_format; units_filled; declared_net_mass_kg; verified_net_mass_kg; tare_kg; material_name; material_mass_kg; energy_quantity; energy_unit; scrap_type; scrap_mass_kg; destination | check-weigher or calibrated scales, packaging bill of materials, stock reconciliation, meters, and scrap records. calculate verified net output; sum each packaging material and waste route separately; normalize to net output | kg; kWh; MJ; count | every packaging run | all runs associated with represented raisin batches | all included bulk and retail packaging configurations | per 1 kg reference flow | scale checks; legal-metrology or internal verification record; bill of materials; stock and scrap reconciliation |
 
 ### Calculation Rules
 

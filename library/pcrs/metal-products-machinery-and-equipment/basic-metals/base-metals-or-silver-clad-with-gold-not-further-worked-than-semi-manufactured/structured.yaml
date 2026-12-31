@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of conforming product at the factory gate"
   how_well: "Conforms to the declared substrate specification, gold purity or alloy, gold-layer location and thickness, dimensions, bond-integrity criterion, surface finish, and acceptance test"
   how_long_or_cycle: "One production batch delivered at the factory gate; no service life is assigned because the product is an intermediate material"
-  reference_flow_link: "cddd034b-762c-49e3-af56-109b23cfc982"
+  reference_flow_link: "out_reference_product"
 system_boundary:
   rules:
     - rule_id: sb_foreground_gate
@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased input requires a geographically, technologically, temporally, and materially representative upstream dataset or an explicit documented data gap."
   disclosure: "Disclose substrate and gold specifications, bonding route, heat source, cleaning and lubricant systems, production and waste-treatment geography, reporting period, allocation choices, data gaps, and any operations performed off site."
 reference_flow_definition:
-  reference_amount: "1 kg net conforming product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Base metals or silver, clad with gold, not further worked than semi-manufactured"
     uuid: "cddd034b-762c-49e3-af56-109b23cfc982"
@@ -127,7 +127,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -146,7 +146,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -186,7 +186,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,7 +207,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -227,7 +227,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -247,7 +247,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -265,7 +265,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -285,13 +285,13 @@ process_inventory:
           flow_ref:
             uuid: "cddd034b-762c-49e3-af56-109b23cfc982"
           property_unit: "Mass / kg"
-          description: "Accepted product is the quantitative reference. Rejected material and packaging are excluded from its net mass."
+          description: "Accepted product is the quantitative reference. Rejected material and packaging are excluded from its net mass. Output measurement — measured net mass of product passing the declared dimensional, bond-integrity, composition, and surface-finish acceptance criteria."
           amount:
-            expression: "measured net mass of product passing the declared dimensional, bond-integrity, composition, and surface-finish acceptance criteria"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net conforming product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -312,7 +312,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -333,7 +333,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -353,7 +353,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -374,7 +374,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming gold-clad product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -409,60 +409,60 @@ dataset_production:
       flow_role: "copper substrate, gold strip, accepted product, and gold-clad scrap"
       record_type: "weighbridge, calibrated scale, material issue, return, and acceptance records"
       raw_fields: "batch_id; material_id; alloy_or_purity; gross_mass; tare_mass; returned_mass; accepted_mass; scrap_mass; gold_layer_spec; calibration_id"
-      collection_method: "Reconcile supplier receipt, batch issue/return, product acceptance, and segregated scrap records on one dry mass basis."
+      collection_method: "Reconcile supplier receipt, batch issue/return, product acceptance, and segregated scrap records on one dry mass basis. Sum net input and output masses by batch, then divide reporting-period totals by net accepted product mass."
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "all batches in the reporting period"
       site_scope: "all included lines at the declared site"
-      aggregation_rule: "Sum net input and output masses by batch, then divide reporting-period totals by net accepted product mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; material certificates; batch traveller; acceptance and scrap tickets"
     - protocol_id: cp_energy_meters
       process_id: "gold_cladding_and_finishing"
       flow_role: "alternating current, natural gas, and industrial oxygen"
       record_type: "utility meter, submeter, invoice, and production log"
       raw_fields: "meter_id; opening_reading; closing_reading; unit; reference_conditions; batch_or_period; downtime; shared_load_basis"
-      collection_method: "Prefer dedicated meters; otherwise reconcile site totals and allocate only the directly attributable share using documented operating data."
+      collection_method: "Prefer dedicated meters; otherwise reconcile site totals and allocate only the directly attributable share using documented operating data. Subtract non-production and excluded loads, reconcile to invoices, and normalize attributable totals by accepted product mass."
       unit: "MJ for electricity; m3 for gases"
       frequency: "meter interval and each production campaign"
       temporal_coverage: "representative reporting period of at least 12 months or the full shorter campaign"
       site_scope: "all included foreground equipment"
-      aggregation_rule: "Subtract non-production and excluded loads, reconcile to invoices, and normalize attributable totals by accepted product mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; operating-hour and production logs"
     - protocol_id: cp_cleaning_records
       process_id: "gold_cladding_and_finishing"
       flow_role: "process water, sodium hydroxide, and cleaning wastewater"
       record_type: "tank batch sheet, chemical issue, water meter, concentration test, and effluent record"
       raw_fields: "bath_id; water_makeup; NaOH_solution_mass; NaOH_concentration; rinse_water; wastewater_mass; pH; dissolved_metals; destination"
-      collection_method: "Record every bath make-up, replenishment, dump, and rinse; calculate pure NaOH equivalent from solution mass and measured concentration."
+      collection_method: "Record every bath make-up, replenishment, dump, and rinse; calculate pure NaOH equivalent from solution mass and measured concentration. Reconcile water and bath inventories, aggregate by period, and normalize by accepted product mass."
       unit: "kg"
       frequency: "each bath event and meter interval"
       temporal_coverage: "all cleaning events in the reporting period"
       site_scope: "all included cleaning and rinse stations"
-      aggregation_rule: "Reconcile water and bath inventories, aggregate by period, and normalize by accepted product mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; concentration analysis; pH and dissolved-metal results; waste transfer or discharge record"
     - protocol_id: cp_lubricant_records
       process_id: "gold_cladding_and_finishing"
       flow_role: "fresh rolling oil and used lubricating oil"
       record_type: "stores issue, tank inventory, recovery return, and waste transfer record"
       raw_fields: "lubricant_id; formulation; opening_stock; additions; recovered_return; closing_stock; used_oil_mass; free_water; destination"
-      collection_method: "Perform a lubricant stock balance and separately weigh used oil leaving the site."
+      collection_method: "Perform a lubricant stock balance and separately weigh used oil leaving the site. Fresh consumption equals opening stock plus additions minus closing stock and separately recovered return; normalize fresh and used outputs independently."
       unit: "kg"
       frequency: "each addition/removal and monthly stock close"
       temporal_coverage: "all lubricant events in the reporting period"
       site_scope: "included rolling and finishing mills"
-      aggregation_rule: "Fresh consumption equals opening stock plus additions minus closing stock and separately recovered return; normalize fresh and used outputs independently."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "tank calibration; purchase issue; recovery and waste transfer records"
     - protocol_id: cp_direct_emissions
       process_id: "gold_cladding_and_finishing"
       flow_role: "direct fossil carbon dioxide"
       record_type: "fuel meter, fuel composition certificate, stack measurement, or approved site mass-balance record"
       raw_fields: "fuel_volume_or_mass; reference_conditions; carbon_content; fossil_fraction; oxidation_fraction; measured_CO2; method_id"
-      collection_method: "Prefer representative stack measurement; otherwise calculate from collected fuel and supplier-specific carbon data with the equation and factors retained."
+      collection_method: "Prefer representative stack measurement; otherwise calculate from collected fuel and supplier-specific carbon data with the equation and factors retained. Aggregate only direct fossil CO2 from included equipment and normalize by accepted product mass."
       unit: "kg CO2"
       frequency: "each test campaign or reporting-period calculation"
       temporal_coverage: "representative operating modes over the reporting period"
       site_scope: "all included direct combustion units"
-      aggregation_rule: "Aggregate only direct fossil CO2 from included equipment and normalize by accepted product mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory or analyser QA; fuel certificate; meter calibration; calculation review"
   calculation_rules:
     - id: calc_net_reference_mass
@@ -599,19 +599,19 @@ data_sources:
     used_for: "System-boundary disclosure, allocation hierarchy, foreground data quality, and representativeness rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:130bcc5371032a4def70fc7af6885e57c55f229128481173e171d6aa6469ef9f"
+  source_sha256: "sha256:4a402aef82e58c2cbbca0634a0ffb45592c15e08d26a6e66f8668cf442d7cdd5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6064"
+    - unit_id: "normative_6128"
       family: "system_boundary"
       span:
         start:
-          offset: 6064
-          line: 60
+          offset: 6128
+          line: 64
           column: 1
         end:
-          offset: 9169
-          line: 81
+          offset: 9233
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate` | foreground system boundary | Include all on-site operations from receipt of substrate metal and gold cladding stock through surface preparation, cladding or roll bonding, thermal treatment when used, finish rolling, surface finishing, slitting, inspection, internal handling, and release of the semi-manufactured product at the factory gate. | `nist-clad-metals-1983` |\n| `sb_cladding_identity` | product identity | Include only products whose gold covering is affixed by soldering, brazing, welding, hot rolling, or similar mechanical means, including qualifying inlay; exclude plated or coated products that do not meet this definition. | `eu-cn-2020-1577-ch71` |\n| `sb_upstream_inputs` | purchased inputs | Link representative upstream datasets for every purchased metal, chemical, fuel, electricity, oxygen, water, and lubricant crossing the foreground boundary; do not include those upstream emissions again as direct foreground elementary flows. | `eu-pef-2021-2279` |\n| `sb_direct_releases` | direct site outputs | Record each direct waste and elementary release separately at the point it leaves the foreground process; do not combine scrap, used oil, wastewater, or air emissions into umbrella rows. | `eu-pef-2021-2279` |\n| `sb_downstream_exclusion` | downstream life cycle | Exclude downstream conversion into jewellery or components, product use, maintenance, and end-of-life unless the study explicitly expands the boundary and reports those stages separately. | `eu-pef-2021-2279` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased copper strip and gold strip are the representative starting materials; the actual substrate metal, alloy, surface condition, dimensions, gold purity, gold form, recycled content, supplier geography, and delivery state must be declared. |\n| starting_condition_role | Defines the first foreground transformation and prevents upstream mining, refining, alloying, or strip production from being silently treated as on-site cladding operations. |\n| product_classification_scope | Base metals or silver clad with gold, not further worked than semi-manufactured; CPC 3.0 code 41340 is mapping context rather than canonical PCR identity. |\n| recursive_input_rule | If an input is already a product within this same gold-clad category, record it once as a separately identified purchased product input with its own upstream dataset and declared starting condition; do not recursively recreate its cladding inventory inside the foreground process. |\n| upstream_dataset_requirement | Every purchased input requires a geographically, technologically, temporally, and materially representative upstream dataset or an explicit documented data gap. |\n| disclosure | Disclose substrate and gold specifications, bonding route, heat source, cleaning and lubricant systems, production and waste-treatment geography, reporting period, allocation choices, data gaps, and any operations performed off site. |\n\n"
       headings:
@@ -630,12 +630,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6064
-              line: 60
+              offset: 6128
+              line: 64
               column: 1
             end:
-              offset: 6085
-              line: 60
+              offset: 6149
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -650,16 +650,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20914"
+    - unit_id: "normative_20786"
       family: "allocation"
       span:
         start:
-          offset: 20914
-          line: 304
+          offset: 20786
+          line: 310
           column: 1
         end:
-          offset: 22300
-          line: 313
+          offset: 22172
+          line: 319
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivide_first` | shared foreground operations | Avoid allocation by submetering or subdividing cleaning, rolling, thermal treatment, finishing, and waste handling whenever inputs and releases can be directly assigned to the declared gold-clad product. | `eu-pef-2021-2279` |\n| `alloc_physical_second` | unavoidable multifunctionality | When subdivision or system expansion is not feasible, use a documented causal physical relationship relevant to the shared operation; do not default to total mass when gold-clad and other outputs cause materially different burdens. | `eu-pef-2021-2279` |\n| `alloc_economic_last` | residual shared burdens | Use economic allocation only when no defensible physical relationship exists; use contemporaneous factory-gate values for all co-products, disclose price sources and averaging period, and test sensitivity because gold content can dominate value. | `eu-pef-2021-2279` |\n| `alloc_scrap_status` | gold-clad trim and used materials | Classify each outgoing material as waste or co-product according to its actual control, destination, and market status. Do not assign an avoided-burden credit inside this factory-gate PCR unless an explicitly expanded system and substitution evidence are reported. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -678,12 +678,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20914
-              line: 304
+              offset: 20786
+              line: 310
               column: 1
             end:
-              offset: 20954
-              line: 304
+              offset: 20826
+              line: 310
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -698,16 +698,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30514"
+    - unit_id: "normative_30648"
       family: "validation"
       span:
         start:
-          offset: 30514
-          line: 346
+          offset: 30648
+          line: 354
           column: 1
         end:
-          offset: 32488
-          line: 359
+          offset: 32622
+          line: 367
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_boundary` | product classification | Confirm the output has a base-metal or silver substrate and a gold covering affixed by a qualifying mechanical or metallurgical cladding means, remains semi-manufactured, and is not merely plated or coated. | `un-cpc-3-0-2025`; `eu-cn-2020-1577-ch71` |\n| `val_reference_flow` | quantitative reference | Confirm the reference amount is exactly 1 kg net conforming product and every required qualifier is populated. | |\n| `val_atomic_inventory` | inventory structure | Confirm every selected flow is one atomic product, waste, or elementary exchange; reject collection labels, combined utilities, combined wastes, and unnamed route alternatives. | |\n| `val_uuid_identity` | Tiangong references | Confirm every populated UUID resolves at public state code 100 with matching English and Chinese names, flow type, classification, property, and unit group; keep unresolved rows empty and documented. | |\n| `val_mass_balance` | copper or actual substrate metal and gold | Check separate substrate-metal and gold closures using inputs, accepted product composition, segregated scrap, wastewater analyses, and every additional named metal-bearing output; investigate rather than erase differences. | |\n| `val_energy_emissions` | energy and direct emissions | Reconcile electricity, fuel, and oxygen records to included equipment and reporting period; ensure direct fossil CO2 excludes upstream electricity and fuel-supply emissions. | |\n| `val_allocation` | multifunctional operations | Confirm subdivision was attempted first and every residual physical or economic allocation basis, dataset, period, and sensitivity is disclosed. | `eu-pef-2021-2279` |\n| `val_bilingual_alignment` | bilingual PCR use | Confirm English and Chinese files contain the same process ids, row ids, controlled values, rule ids, UUIDs, and source ids. | |\n\n"
       headings:
@@ -726,12 +726,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30514
-              line: 346
+              offset: 30648
+              line: 354
               column: 1
             end:
-              offset: 30536
-              line: 346
+              offset: 30670
+              line: 354
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -750,272 +750,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 6158
-          line: 64
+          offset: 6222
+          line: 68
           column: 1
         end:
-          offset: 6552
-          line: 64
+          offset: 6616
+          line: 68
           column: 395
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_cladding_identity"
       identity_kind: "explicit"
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 6553
-          line: 65
+          offset: 6617
+          line: 69
           column: 1
         end:
-          offset: 6848
-          line: 65
+          offset: 6912
+          line: 69
           column: 296
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 6849
-          line: 66
+          offset: 6913
+          line: 70
           column: 1
         end:
-          offset: 7157
-          line: 66
+          offset: 7221
+          line: 70
           column: 309
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 7158
-          line: 67
+          offset: 7222
+          line: 71
           column: 1
         end:
-          offset: 7414
-          line: 67
+          offset: 7478
+          line: 71
           column: 257
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 7415
-          line: 68
+          offset: 7479
+          line: 72
           column: 1
         end:
-          offset: 7679
-          line: 68
+          offset: 7743
+          line: 72
           column: 265
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_20914"
+      unit_id: "normative_20786"
       source_span:
         start:
-          offset: 21027
-          line: 308
+          offset: 20899
+          line: 314
           column: 1
         end:
-          offset: 21312
-          line: 308
+          offset: 21184
+          line: 314
           column: 286
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical_second"
       identity_kind: "explicit"
-      unit_id: "normative_20914"
+      unit_id: "normative_20786"
       source_span:
         start:
-          offset: 21313
-          line: 309
+          offset: 21185
+          line: 315
           column: 1
         end:
-          offset: 21628
-          line: 309
+          offset: 21500
+          line: 315
           column: 316
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_economic_last"
       identity_kind: "explicit"
-      unit_id: "normative_20914"
+      unit_id: "normative_20786"
       source_span:
         start:
-          offset: 21629
-          line: 310
+          offset: 21501
+          line: 316
           column: 1
         end:
-          offset: 21949
-          line: 310
+          offset: 21821
+          line: 316
           column: 321
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_scrap_status"
       identity_kind: "explicit"
-      unit_id: "normative_20914"
+      unit_id: "normative_20786"
       source_span:
         start:
-          offset: 21950
-          line: 311
+          offset: 21822
+          line: 317
           column: 1
         end:
-          offset: 22298
-          line: 311
+          offset: 22170
+          line: 317
           column: 349
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 30609
-          line: 350
+          offset: 30743
+          line: 358
           column: 1
         end:
-          offset: 30914
-          line: 350
+          offset: 31048
+          line: 358
           column: 306
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 30915
-          line: 351
+          offset: 31049
+          line: 359
           column: 1
         end:
-          offset: 31079
-          line: 351
+          offset: 31213
+          line: 359
           column: 165
     - pointer: "/validation_rules/2"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 31080
-          line: 352
+          offset: 31214
+          line: 360
           column: 1
         end:
-          offset: 31309
-          line: 352
+          offset: 31443
+          line: 360
           column: 230
     - pointer: "/validation_rules/3"
       rule_id: "val_uuid_identity"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 31310
-          line: 353
+          offset: 31444
+          line: 361
           column: 1
         end:
-          offset: 31559
-          line: 353
+          offset: 31693
+          line: 361
           column: 250
     - pointer: "/validation_rules/4"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 31560
-          line: 354
+          offset: 31694
+          line: 362
           column: 1
         end:
-          offset: 31854
-          line: 354
+          offset: 31988
+          line: 362
           column: 295
     - pointer: "/validation_rules/5"
       rule_id: "val_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 31855
-          line: 355
+          offset: 31989
+          line: 363
           column: 1
         end:
-          offset: 32089
-          line: 355
+          offset: 32223
+          line: 363
           column: 235
     - pointer: "/validation_rules/6"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 32090
-          line: 356
+          offset: 32224
+          line: 364
           column: 1
         end:
-          offset: 32307
-          line: 356
+          offset: 32441
+          line: 364
           column: 218
     - pointer: "/validation_rules/7"
       rule_id: "val_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 32308
-          line: 357
+          offset: 32442
+          line: 365
           column: 1
         end:
-          offset: 32486
-          line: 357
+          offset: 32620
+          line: 365
           column: 179
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 6064
-          line: 60
+          offset: 6128
+          line: 64
           column: 1
         end:
-          offset: 6085
-          line: 60
+          offset: 6149
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6064"
+      unit_id: "normative_6128"
       source_span:
         start:
-          offset: 7707
-          line: 72
+          offset: 7771
+          line: 76
           column: 1
         end:
-          offset: 9167
-          line: 79
+          offset: 9231
+          line: 83
           column: 251
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20914"
+      unit_id: "normative_20786"
       source_span:
         start:
-          offset: 20914
-          line: 304
+          offset: 20786
+          line: 310
           column: 1
         end:
-          offset: 20954
-          line: 304
+          offset: 20826
+          line: 310
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30514"
+      unit_id: "normative_30648"
       source_span:
         start:
-          offset: 30514
-          line: 346
+          offset: 30648
+          line: 354
           column: 1
         end:
-          offset: 30536
-          line: 346
+          offset: 30670
+          line: 354
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1024,5 +1024,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:130bcc5371032a4def70fc7af6885e57c55f229128481173e171d6aa6469ef9f"
-  generated_content_sha256: "sha256:2f6fa37d736ed983c9c3ee96f2e8c0b57b69a0b70a808f30bbb4fe91f2316efa"
+    sha256: "sha256:4a402aef82e58c2cbbca0634a0ffb45592c15e08d26a6e66f8668cf442d7cdd5"
+  generated_content_sha256: "sha256:b164b8730b80a97619c27355b3acfb6d816163d4bb159a4083a403f5835a3459"

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg dry product"
   how_well: "Conforming product after final recovery, drying, and classification; grade, route, morphology, and particle-size distribution declared"
   how_long_or_cycle: "One representative production campaign within the reporting period"
-  reference_flow_link: "Process granule_powder_production, output row reference_product"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically and technologically representative supplier or market datasets and disclose any proxy; do not replace a missing exact flow with a differently named UUID"
   disclosure: "Declare the operated route, material family and grade, site, reporting period, product moisture basis, internal recycle accounting, pollution-control boundary, and any optional packaging inclusion"
 reference_flow_definition:
-  reference_amount: "1,000"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Steel powder, dry"
     uuid: ""
@@ -136,14 +136,14 @@ process_inventory:
           name: "Pig iron, in pigs"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pig iron received in pigs crosses the site boundary as metallic feedstock when the declared product is made from pig iron."
+          description: "Pig iron received in pigs crosses the site boundary as metallic feedstock when the declared product is made from pig iron. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Measure the dry received mass charged to the campaign; include only when pig iron is an actual feedstock."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_receipts
@@ -156,14 +156,14 @@ process_inventory:
           name: "Spiegeleisen, in pigs"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Spiegeleisen received in pigs crosses the site boundary as metallic feedstock only for a declared spiegeleisen product or blend."
+          description: "Spiegeleisen received in pigs crosses the site boundary as metallic feedstock only for a declared spiegeleisen product or blend. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Measure the dry received mass charged to the campaign; include only when spiegeleisen is an actual feedstock."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_receipts
@@ -176,14 +176,14 @@ process_inventory:
           name: "Steel ingot"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Steel ingot crosses the site boundary as the metallic feedstock for an atomized or mechanically comminuted steel-powder route when used."
+          description: "Steel ingot crosses the site boundary as the metallic feedstock for an atomized or mechanically comminuted steel-powder route when used. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Measure the dry received mass charged to the campaign; include only when steel ingot is an actual feedstock."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_receipts
@@ -195,14 +195,14 @@ process_inventory:
           name: "Steel wire"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Steel wire crosses the site boundary as the metallic feedstock only for a cut-wire granule route."
+          description: "Steel wire crosses the site boundary as the metallic feedstock only for a cut-wire granule route. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Measure the dry received wire mass allocated to the campaign; include only for cut-wire production."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_receipts
@@ -216,14 +216,14 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value / MJ"
-          description: "Purchased alternating-current electricity crosses the site boundary for the equipment used by the production campaign."
+          description: "Purchased alternating-current electricity crosses the site boundary for the equipment used by the production campaign. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Sum campaign-attributable interval or submeter records; disclose voltage, provider, geography, supply technology, delivery boundary, and treatment of line losses."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_meter
@@ -236,14 +236,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Gaseous natural gas crosses the site boundary only when it is consumed by direct-fired melting, preheating, drying, or heat-treatment equipment attributable to the campaign."
+          description: "Gaseous natural gas crosses the site boundary only when it is consumed by direct-fired melting, preheating, drying, or heat-treatment equipment attributable to the campaign. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter or reconcile purchased natural gas at the stated reference temperature and pressure; include only the quantity attributable to the campaign and disclose the combustion equipment."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -256,14 +256,14 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Industrial oxygen crosses the site boundary only when oxygen enrichment or oxy-fuel operation is used by campaign-attributable melting or heating equipment."
+          description: "Industrial oxygen crosses the site boundary only when oxygen enrichment or oxy-fuel operation is used by campaign-attributable melting or heating equipment. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter or reconcile purchased oxygen at the stated reference temperature and pressure; include only when used and disclose the consuming equipment."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -274,14 +274,14 @@ process_inventory:
           name: "Demineralized water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Demineralized water crosses the site boundary only when consumed as the atomizing or conditioning liquid in the declared water-atomization route."
+          description: "Demineralized water crosses the site boundary only when consumed as the atomizing or conditioning liquid in the declared water-atomization route. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter net make-up water attributable to the campaign; exclude internally recirculated water from external input."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -295,14 +295,14 @@ process_inventory:
           flow_ref:
             uuid: "96ba4c16-fd7c-424e-b318-d87484d3d7c0"
           property_unit: "Volume / m3"
-          description: "Gaseous nitrogen crosses the site boundary only when used as the atomizing or protective gas in the declared route."
+          description: "Gaseous nitrogen crosses the site boundary only when used as the atomizing or protective gas in the declared route. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter or reconcile purchased nitrogen at the stated reference temperature and pressure; include only when used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -314,14 +314,14 @@ process_inventory:
           name: "Argon, gaseous"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Gaseous argon crosses the site boundary only when used as the atomizing or protective gas in the declared route."
+          description: "Gaseous argon crosses the site boundary only when used as the atomizing or protective gas in the declared route. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter or reconcile purchased argon at the stated reference temperature and pressure; include only when used."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -335,14 +335,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Compressed air crosses the site boundary only when purchased or centrally supplied to the air-atomization route and not already included in another site energy record."
+          description: "Compressed air crosses the site boundary only when purchased or centrally supplied to the air-atomization route and not already included in another site energy record. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Meter delivered air at the stated reference temperature and pressure; disclose compressor boundary and avoid double counting its electricity."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_media
@@ -360,14 +360,14 @@ process_inventory:
           name: "Steel powder, dry"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The representative reference product crosses the factory gate after recovery, drying, and final classification. For pig-iron, spiegeleisen, or granule datasets, replace the representative name only with the exact declared product while preserving the row id and reference-flow rules."
+          description: "The representative reference product crosses the factory gate after recovery, drying, and final classification. For pig-iron, spiegeleisen, or granule datasets, replace the representative name only with the exact declared product while preserving the row id and reference-flow rules. Output measurement — Fix at 1,000 kg dry conforming output; measure gross production and moisture correction before normalization. Source basis — 1,000 kg dry conforming product."
           amount:
-            expression: "Fix at 1,000 kg dry conforming output; measure gross production and moisture correction before normalization."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "source_rule"
               collection_protocol_id: cp_product_output
@@ -382,14 +382,14 @@ process_inventory:
           name: "Steel powder waste, off-specification"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dry off-specification powder crosses the boundary as waste only when it is transferred externally rather than returned internally to production."
+          description: "Dry off-specification powder crosses the boundary as waste only when it is transferred externally rather than returned internally to production. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Weigh dry externally transferred off-specification powder; exclude recorded internal recycle and include only when generated."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_transfers
@@ -400,14 +400,14 @@ process_inventory:
           name: "Iron-bearing water-atomization sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Iron-bearing sludge crosses the boundary only when water-atomization solids are removed and transferred externally."
+          description: "Iron-bearing sludge crosses the boundary only when water-atomization solids are removed and transferred externally. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Record wet transfer mass and representative dry-solids fraction; report dry solids and disclose wet mass separately."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_transfers
@@ -419,14 +419,14 @@ process_inventory:
           name: "Particulate matter, <10 µm, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct particulate matter smaller than 10 µm crosses the boundary to the receiving air compartment after the applicable control device."
+          description: "Direct particulate matter smaller than 10 µm crosses the boundary to the receiving air compartment after the applicable control device. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Use site-specific measured or calculated post-control PM10 attributable to the campaign; report stack and fugitive releases separately in supporting records and disclose emission height."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pm10_monitoring
@@ -439,14 +439,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from on-site combustion crosses the boundary to air only when fossil natural gas or another separately recorded fossil fuel is combusted in campaign-attributable equipment."
+          description: "Fossil carbon dioxide from on-site combustion crosses the boundary to air only when fossil natural gas or another separately recorded fossil fuel is combusted in campaign-attributable equipment. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Calculate campaign-attributable fossil carbon dioxide from measured fuel consumption and documented fuel carbon content or direct stack evidence; exclude biogenic carbon dioxide and upstream fuel-supply emissions."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_fossil_co2
@@ -457,14 +457,14 @@ process_inventory:
           name: "Iron, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Iron crosses the elementary-flow boundary to the receiving water compartment only when a measured campaign-attributable aqueous discharge remains after the treatment included within the foreground boundary."
+          description: "Iron crosses the elementary-flow boundary to the receiving water compartment only when a measured campaign-attributable aqueous discharge remains after the treatment included within the foreground boundary. Source basis — 1,000 kg dry conforming product."
           amount:
             expression: "Calculate discharged iron mass from the site-specific iron concentration and non-overlapping net effluent volume for the campaign; disclose dissolved or total-iron method, receiving compartment, and treatment boundary."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg dry conforming product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_iron_to_water
@@ -494,36 +494,36 @@ dataset_production:
       flow_role: "Metallic feedstock inputs"
       record_type: "Scale, receipt, and batch records"
       raw_fields: "material identity; supplier; grade; gross and tare mass; moisture; batch id"
-      collection_method: "Reconcile receipts to campaign charge and inventory change"
+      collection_method: "Reconcile receipts to campaign charge and inventory change. Sum campaign-attributable dry mass by atomic feedstock row"
       unit: "kg dry"
       frequency: "Each receipt and batch"
       temporal_coverage: "Complete reporting campaign"
       site_scope: "Reporting facility"
-      aggregation_rule: "Sum campaign-attributable dry mass by atomic feedstock row"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration record, receipt, batch reconciliation"
     - protocol_id: cp_electricity_meter
       process_id: "granule_powder_production"
       flow_role: "electricity_input"
       record_type: "Interval meter and invoice"
       raw_fields: "start/end readings; interval; meter boundary; kWh; provider; voltage; losses"
-      collection_method: "Submeter campaign equipment or allocate documented shared-meter use by operating time and rated load"
+      collection_method: "Submeter campaign equipment or allocate documented shared-meter use by operating time and rated load. Sum campaign-attributable readings, then convert to MJ"
       unit: "kWh raw; MJ reported"
       frequency: "Interval or batch"
       temporal_coverage: "Complete reporting campaign"
       site_scope: "Reporting facility"
-      aggregation_rule: "Sum campaign-attributable readings, then convert to MJ"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoice, allocation worksheet"
     - protocol_id: cp_process_media
       process_id: "granule_powder_production"
       flow_role: "Water, fuel-gas, oxygen, and atomizing-gas inputs"
       record_type: "Meter, tank, and purchase records"
       raw_fields: "medium identity; volume; reference temperature; pressure; opening/closing stock; consuming equipment"
-      collection_method: "Reconcile meters and purchases by medium; subtract internal recirculation and exclude quantities already represented by another utility record"
+      collection_method: "Reconcile meters and purchases by medium; subtract internal recirculation and exclude quantities already represented by another utility record. Sum separately for demineralized water, natural gas, industrial oxygen, nitrogen, argon, and compressed air"
       unit: "m3"
       frequency: "Each batch or meter interval"
       temporal_coverage: "Complete reporting campaign"
       site_scope: "Reporting facility"
-      aggregation_rule: "Sum separately for demineralized water, natural gas, industrial oxygen, nitrogen, argon, and compressed air"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, delivery ticket, stock reconciliation"
     - protocol_id: cp_product_output
       process_id: "granule_powder_production"
@@ -542,48 +542,48 @@ dataset_production:
       flow_role: "Solid waste outputs"
       record_type: "Scale ticket, analysis, transfer manifest"
       raw_fields: "waste identity; wet mass; dry-solids fraction; destination; date"
-      collection_method: "Reconcile generated, internally returned, stored, and externally transferred quantities"
+      collection_method: "Reconcile generated, internally returned, stored, and externally transferred quantities. Sum external dry-solid transfer separately by waste row"
       unit: "kg dry"
       frequency: "Each transfer"
       temporal_coverage: "Complete reporting campaign plus opening/closing stock"
       site_scope: "Reporting facility"
-      aggregation_rule: "Sum external dry-solid transfer separately by waste row"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration, laboratory result, signed manifest"
     - protocol_id: cp_pm10_monitoring
       process_id: "granule_powder_production"
       flow_role: "pm10_air"
       record_type: "Stack test, monitoring, or engineering calculation"
       raw_fields: "concentration; gas volume; operating time; capture efficiency; compartment; height"
-      collection_method: "Calculate post-control campaign PM10 from site-specific measurements or documented factors"
+      collection_method: "Calculate post-control campaign PM10 from site-specific measurements or documented factors. Sum stack and fugitive results without double counting"
       unit: "kg"
       frequency: "Test and operating interval"
       temporal_coverage: "Representative operation within reporting period"
       site_scope: "Reporting process and control device"
-      aggregation_rule: "Sum stack and fugitive results without double counting"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Test report, instrument calibration, calculation sheet"
     - protocol_id: cp_fossil_co2
       process_id: "granule_powder_production"
       flow_role: "fossil_co2_air"
       record_type: "Fuel meter, fuel carbon analysis, carbon balance, or direct stack evidence"
       raw_fields: "fuel volume; reference conditions; carbon content; oxidation basis; operating period"
-      collection_method: "Reconcile campaign fossil-fuel use and calculate fossil carbon dioxide without mixing upstream or biogenic emissions"
+      collection_method: "Reconcile campaign fossil-fuel use and calculate fossil carbon dioxide without mixing upstream or biogenic emissions. Sum non-overlapping campaign-attributable fossil carbon dioxide results"
       unit: "kg"
       frequency: "Each batch or meter interval"
       temporal_coverage: "Complete reporting campaign"
       site_scope: "Reporting process and combustion equipment"
-      aggregation_rule: "Sum non-overlapping campaign-attributable fossil carbon dioxide results"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, supplier composition or analysis, calculation sheet"
     - protocol_id: cp_iron_to_water
       process_id: "granule_powder_production"
       flow_role: "iron_to_water"
       record_type: "Effluent flow and iron-concentration records"
       raw_fields: "net volume; sampling period; dissolved or total iron concentration; treatment boundary; receiving compartment"
-      collection_method: "Pair representative concentration with the corresponding non-overlapping discharge volume after in-boundary treatment"
+      collection_method: "Pair representative concentration with the corresponding non-overlapping discharge volume after in-boundary treatment. Sum concentration-times-volume results by discharge point without double counting"
       unit: "kg"
       frequency: "Sampling and meter interval"
       temporal_coverage: "Complete reporting campaign"
       site_scope: "Reporting process and included treatment"
-      aggregation_rule: "Sum concentration-times-volume results by discharge point without double counting"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Flow-meter calibration, laboratory report, discharge log"
   calculation_rules:
     - id: calc_reference_normalization
@@ -655,6 +655,15 @@ dataset_production:
         - "solid wastes"
         - "inventory changes"
       output: "Dimensionless closure ratio"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -744,19 +753,19 @@ data_sources:
     used_for: "Professional Chinese product title “生铁、镜铁及钢铁的颗粒和粉末”"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:beb608802decc216e8e6f6197c00201a5e60dd3ae7b99be3ffc182ac3e631574"
+  source_sha256: "sha256:2ab4159bb2a11a8ca26556f67ef3eda20f8adbd5b21b49a469726ac0854493a0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6173"
+    - unit_id: "normative_6212"
       family: "system_boundary"
       span:
         start:
-          offset: 6173
-          line: 63
+          offset: 6212
+          line: 65
           column: 1
         end:
-          offset: 8468
-          line: 84
+          offset: 8507
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Metallic feedstock, atomizing media, and electricity received by the reporting facility |\n| starting_condition_role | Upstream product inputs to the foreground production campaign |\n| product_classification_scope | CPC 3.0 `41117` dry granules and powders of pig iron, spiegeleisen, or steel |\n| recursive_input_rule | Upstream production of purchased feedstock, electricity, water, and gases is represented by linked upstream datasets, not reconstructed inside this foreground process |\n| upstream_dataset_requirement | Use geographically and technologically representative supplier or market datasets and disclose any proxy; do not replace a missing exact flow with a differently named UUID |\n| disclosure | Declare the operated route, material family and grade, site, reporting period, product moisture basis, internal recycle accounting, pollution-control boundary, and any optional packaging inclusion |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground production campaign | Include receipt and preparation of feedstock; route-specific melting or conditioning; atomization, comminution, or wire cutting; recovery; drying; classification; internal recycle handling; and on-site pollution control used by the campaign. | `mathias-metal-powder-production-2024` |\n| `boundary_route_specific` | Declared production route | Include only operations and atomic exchanges used by the declared route. A row whose inclusion condition is false is absent, not zero-filled. | `mathias-metal-powder-production-2024` |\n| `boundary_recursive_input` | Purchased product inputs | Model purchased products at their point of receipt and link upstream supply datasets separately. |  |\n| `boundary_packaging` | Packaging | Exclude packaging by default. If included for a study, add each material and component as a separate exchange and disclose the expanded boundary. |  |\n| `boundary_emissions_and_waste` | Direct releases and external waste transfers | Include measured or calculated direct releases and every externally transferred atomic waste flow. Keep internal recycle loops within the process and report purges separately. |  |\n\n"
       headings:
@@ -775,12 +784,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6173
-              line: 63
+              offset: 6212
+              line: 65
               column: 1
             end:
-              offset: 6194
-              line: 63
+              offset: 6233
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -795,16 +804,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22759"
+    - unit_id: "normative_23575"
       family: "allocation"
       span:
         start:
-          offset: 22759
-          line: 369
+          offset: 23575
+          line: 405
           column: 1
         end:
-          offset: 23962
-          line: 378
+          offset: 24778
+          line: 414
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Shared foreground operations | Subdivide campaigns by material family, alloy or grade, route, and product size class whenever meters, batch records, or production records permit. |  |\n| `allocation_internal_recycle` | Internal ferrous returns | Keep returned oversize, undersize, and recovered powder inside the process. Record gross generation, return, and purge; assign neither an external input nor an avoided-product credit to the internal loop. |  |\n| `allocation_external_coproduct` | Multiple saleable outputs | If more than one saleable co-product remains after subdivision, use a documented physical causal relation where demonstrable; otherwise allocate by dry mass and disclose quantities, prices, and a sensitivity check rather than defaulting to economic allocation. |  |\n| `allocation_no_waste_credit` | External waste transfers | Report externally transferred off-specification powder and sludge as waste outputs. Do not claim avoided-production credit inside this gate-to-gate process; model any receiving recycling system separately. |  |\n\n"
       headings:
@@ -823,12 +832,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22759
-              line: 369
+              offset: 23575
+              line: 405
               column: 1
             end:
-              offset: 22799
-              line: 369
+              offset: 23615
+              line: 405
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -843,16 +852,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32195"
+    - unit_id: "normative_33756"
       family: "validation"
       span:
         start:
-          offset: 32195
-          line: 417
+          offset: 33756
+          line: 454
           column: 1
         end:
-          offset: 34356
-          line: 430
+          offset: 35917
+          line: 467
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_state` | Reference product and dataset metadata | Declare an in-scope ferrous granule or powder, its material family, grade, route, dry state, morphology, particle-size distribution, site, and reporting period. | `un-cpc-3-0-2025`; `uk-hmrc-iron-steel-classification-2022` |\n| `validate_reference_amount` | Reference flow and all exchanges | Require `reference_product` to equal 1,000 kg on the documented dry-mass basis and all other quantities to use the same normalization. |  |\n| `validate_atomic_inventory` | Process inventory | Require every exchange to be one concrete physical, chemical, waste, or energy flow; no combined utility, fuel, packaging, waste, wastewater, or emission category is present. |  |\n| `validate_route_consistency` | Conditional inventory rows | Require only rows applicable to the one operated route; conditional rows are absent rather than populated with zero. | `mathias-metal-powder-production-2024` |\n| `validate_mass_balance` | Campaign material balance | Reconcile metallic inputs, dry product, internal recycle, stock changes, and external solid outputs, and investigate and disclose unexplained gaps. |  |\n| `validate_waste_and_emissions` | External wastes and direct releases | Require each external waste, direct air release, and direct water release to have a destination or receiving compartment, measurement or calculation evidence, and no double counting with internal recycle or control-device capture. |  |\n| `validate_uuid_state` | TianGong references | Require every adopted TianGong UUID to be directly verified at public `state_code=100` for base name, language, type, classification, property, unit group, state, geography, technology, and comment; unresolved rows remain UUID-empty and appear in manifest review metadata. |  |\n| `validate_source_provenance` | External evidence | Require final sources to resolve to verified original official or peer-reviewed text; discovery metadata and snippets are not evidence, and any external range satisfies the two-independent-source rule. |  |\n\n"
       headings:
@@ -871,12 +880,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32195
-              line: 417
+              offset: 33756
+              line: 454
               column: 1
             end:
-              offset: 32217
-              line: 417
+              offset: 33778
+              line: 454
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -895,272 +904,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 7267
-          line: 78
+          offset: 7306
+          line: 80
           column: 1
         end:
-          offset: 7612
-          line: 78
+          offset: 7651
+          line: 80
           column: 346
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specific"
       identity_kind: "explicit"
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 7613
-          line: 79
+          offset: 7652
+          line: 81
           column: 1
         end:
-          offset: 7855
-          line: 79
+          offset: 7894
+          line: 81
           column: 243
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 7856
-          line: 80
+          offset: 7895
+          line: 82
           column: 1
         end:
-          offset: 8015
-          line: 80
+          offset: 8054
+          line: 82
           column: 160
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 8016
-          line: 81
+          offset: 8055
+          line: 83
           column: 1
         end:
-          offset: 8203
-          line: 81
+          offset: 8242
+          line: 83
           column: 188
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_emissions_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 8204
-          line: 82
+          offset: 8243
+          line: 84
           column: 1
         end:
-          offset: 8466
-          line: 82
+          offset: 8505
+          line: 84
           column: 263
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_22759"
+      unit_id: "normative_23575"
       source_span:
         start:
-          offset: 22872
-          line: 373
+          offset: 23688
+          line: 409
           column: 1
         end:
-          offset: 23088
-          line: 373
+          offset: 23904
+          line: 409
           column: 217
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_22759"
+      unit_id: "normative_23575"
       source_span:
         start:
-          offset: 23089
-          line: 374
+          offset: 23905
+          line: 410
           column: 1
         end:
-          offset: 23359
-          line: 374
+          offset: 24175
+          line: 410
           column: 271
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_coproduct"
       identity_kind: "explicit"
-      unit_id: "normative_22759"
+      unit_id: "normative_23575"
       source_span:
         start:
-          offset: 23360
-          line: 375
+          offset: 24176
+          line: 411
           column: 1
         end:
-          offset: 23689
-          line: 375
+          offset: 24505
+          line: 411
           column: 330
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_no_waste_credit"
       identity_kind: "explicit"
-      unit_id: "normative_22759"
+      unit_id: "normative_23575"
       source_span:
         start:
-          offset: 23690
-          line: 376
+          offset: 24506
+          line: 412
           column: 1
         end:
-          offset: 23960
-          line: 376
+          offset: 24776
+          line: 412
           column: 271
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_state"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 32290
-          line: 421
+          offset: 33851
+          line: 458
           column: 1
         end:
-          offset: 32589
-          line: 421
+          offset: 34150
+          line: 458
           column: 300
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 32590
-          line: 422
+          offset: 34151
+          line: 459
           column: 1
         end:
-          offset: 32796
-          line: 422
+          offset: 34357
+          line: 459
           column: 207
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 32797
-          line: 423
+          offset: 34358
+          line: 460
           column: 1
         end:
-          offset: 33028
-          line: 423
+          offset: 34589
+          line: 460
           column: 232
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 33029
-          line: 424
+          offset: 34590
+          line: 461
           column: 1
         end:
-          offset: 33250
-          line: 424
+          offset: 34811
+          line: 461
           column: 222
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 33251
-          line: 425
+          offset: 34812
+          line: 462
           column: 1
         end:
-          offset: 33459
-          line: 425
+          offset: 35020
+          line: 462
           column: 209
     - pointer: "/validation_rules/5"
       rule_id: "validate_waste_and_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 33460
-          line: 426
+          offset: 35021
+          line: 463
           column: 1
         end:
-          offset: 33768
-          line: 426
+          offset: 35329
+          line: 463
           column: 309
     - pointer: "/validation_rules/6"
       rule_id: "validate_uuid_state"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 33769
-          line: 427
+          offset: 35330
+          line: 464
           column: 1
         end:
-          offset: 34094
-          line: 427
+          offset: 35655
+          line: 464
           column: 326
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_provenance"
       identity_kind: "explicit"
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 34095
-          line: 428
+          offset: 35656
+          line: 465
           column: 1
         end:
-          offset: 34354
-          line: 428
+          offset: 35915
+          line: 465
           column: 260
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 6173
-          line: 63
+          offset: 6212
+          line: 65
           column: 1
         end:
-          offset: 6194
-          line: 63
+          offset: 6233
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6173"
+      unit_id: "normative_6212"
       source_span:
         start:
-          offset: 6222
-          line: 67
+          offset: 6261
+          line: 69
           column: 1
         end:
-          offset: 7194
-          line: 74
+          offset: 7233
+          line: 76
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22759"
+      unit_id: "normative_23575"
       source_span:
         start:
-          offset: 22759
-          line: 369
+          offset: 23575
+          line: 405
           column: 1
         end:
-          offset: 22799
-          line: 369
+          offset: 23615
+          line: 405
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32195"
+      unit_id: "normative_33756"
       source_span:
         start:
-          offset: 32195
-          line: 417
+          offset: 33756
+          line: 454
           column: 1
         end:
-          offset: 32217
-          line: 417
+          offset: 33778
+          line: 454
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1169,5 +1178,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:beb608802decc216e8e6f6197c00201a5e60dd3ae7b99be3ffc182ac3e631574"
-  generated_content_sha256: "sha256:1e136c8b1e9a7a0040ff5097b655534def3ed12093d1da8d01364f8378767d4e"
+    sha256: "sha256:2ab4159bb2a11a8ca26556f67ef3eda20f8adbd5b21b49a469726ac0854493a0"
+  generated_content_sha256: "sha256:e4af763db3798da84a037e502b20410fbf9dbe3a39cf4c06f6193a7f880e6fae"

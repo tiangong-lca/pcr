@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable malt, excluding packaging"
   how_well: "Meets the declared cereal identity, malt style, moisture, colour, extract or intended-use specification, food-safety release criteria, and packaging integrity"
   how_long_or_cycle: "One completed production lot through release; storage duration and shelf life are declared qualifiers"
-  reference_flow_link: "cereal_malt_dried_or_roasted_at_maltings_gate"
+  reference_flow_link: "saleable_malt"
 system_boundary:
   rules:
     - rule_id: boundary_complete_malting
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each cereal species, electricity supply, steam, purchased heat, fuel, refrigerant, chemical, packaging material, inbound transport, and off-site treatment service to a representative upstream dataset."
   disclosure: "Declare cereal and malt style, starting grain state, route, thermal profiles, site and period, utilities, cleaning chemicals, refrigerants, co-products, wastes, wastewater destination, direct emissions, packaging, allocation, and outsourced steps."
 reference_flow_definition:
-  reference_amount: "1,000 kg net product"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Cereal malt, dried or roasted"
     uuid: ""
@@ -160,13 +160,13 @@ process_inventory:
           name: "Barley grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Barley grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Barley grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net accepted barley mass from calibrated receiving scales"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,13 +180,13 @@ process_inventory:
           name: "Wheat grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Wheat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Wheat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net accepted wheat mass from calibrated receiving scales"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,13 +200,13 @@ process_inventory:
           name: "Rye grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Rye grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Rye grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net accepted rye mass from calibrated receiving scales"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -219,13 +219,13 @@ process_inventory:
           name: "Oat grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Oat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Oat grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net accepted oat mass from calibrated receiving scales"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -238,13 +238,13 @@ process_inventory:
           name: "Sorghum grain"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sorghum grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Sorghum grain is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net accepted sorghum mass from calibrated receiving scales"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -257,13 +257,13 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Steeping water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Steeping water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered water charged to wet steeps and germination sprays"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -277,13 +277,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for the malting line is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Electricity for the malting line is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered or sub-metered electricity for handling, aeration, turning, pumps, fans, controls, and refrigeration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,13 +297,13 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Purchased steam for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered purchased steam delivered to kiln heat exchangers"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -316,13 +316,13 @@ process_inventory:
           name: "Purchased heat"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased heat for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Purchased heat for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered non-steam heat delivered to the kiln"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -335,13 +335,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Natural gas combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered natural gas on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -355,13 +355,13 @@ process_inventory:
           name: "Gas oil"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Gas oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Gas oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered gas-oil use on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -374,13 +374,13 @@ process_inventory:
           name: "Fuel oil"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Fuel oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Fuel oil combusted for kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered fuel-oil use on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -393,13 +393,13 @@ process_inventory:
           name: "Ammonia"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Ammonia refrigerant makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Ammonia refrigerant makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Makeup mass assigned from refrigeration service and stock records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -411,13 +411,13 @@ process_inventory:
           name: "Refrigerant R134a"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Refrigerant R134a makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Refrigerant R134a makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Makeup mass assigned from refrigeration service and stock records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -429,13 +429,13 @@ process_inventory:
           name: "Refrigerant R404A"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Refrigerant R404A makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Refrigerant R404A makeup is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Makeup mass assigned from refrigeration service and stock records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -453,13 +453,13 @@ process_inventory:
           name: "Cereal malt, declared intermediate state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Kilned or green malt transferred is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Kilned or green malt transferred is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured transfer mass with moisture and route state recorded"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -474,13 +474,13 @@ process_inventory:
           name: "Cereal screenings"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Cereal screenings is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Cereal screenings is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured screenings mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -493,13 +493,13 @@ process_inventory:
           name: "Cereal dust waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Collected cereal dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Collected cereal dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured dust removed from aspiration and filtration equipment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -512,13 +512,13 @@ process_inventory:
           name: "Malting steep wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Spent steep water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Spent steep water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered discharge to the declared treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -533,13 +533,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Fossil carbon dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Calculate separately for each fuel from measured use and an approved factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -552,13 +552,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Biogenic carbon dioxide from germination is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Biogenic carbon dioxide from germination is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured or carbon-mass-balance estimate of grain respiration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -572,13 +572,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Nitrogen oxides from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Stack measurement or fuel-specific calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -591,13 +591,13 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Sulfur dioxide from kiln combustion is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Stack measurement or sulfur-content calculation for the actual fuel"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -610,13 +610,13 @@ process_inventory:
           name: "Particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Particulate matter from handling and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Particulate matter from handling and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured channelled and estimated fugitive particulate mass after controls"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -629,13 +629,13 @@ process_inventory:
           name: "Non-methane volatile organic compounds to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Non-methane volatile organic compounds from germination and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Non-methane volatile organic compounds from germination and kilning is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured channelled mass or documented estimate for included vents"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -648,13 +648,13 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia refrigerant released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Ammonia refrigerant released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Refrigerant loss from stock reconciliation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -666,13 +666,13 @@ process_inventory:
           name: "Refrigerant R134a to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Refrigerant R134a released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Refrigerant R134a released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Refrigerant loss from stock reconciliation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -684,13 +684,13 @@ process_inventory:
           name: "Refrigerant R404A to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Refrigerant R404A released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Refrigerant R404A released to air is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Refrigerant loss from stock reconciliation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -706,13 +706,13 @@ process_inventory:
           name: "Green cereal malt"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Green malt for crystal-malt roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Green malt for crystal-malt roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured green-malt charge with moisture recorded"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -726,13 +726,13 @@ process_inventory:
           name: "Kilned cereal malt"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Kilned malt for dry roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Kilned malt for dry roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured kilned-malt charge with moisture recorded"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -746,13 +746,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Electricity for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered electricity for roaster drives, fans, aspiration, and cooling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -765,13 +765,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas combusted for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Natural gas combusted for roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered natural gas on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -791,13 +791,13 @@ process_inventory:
           name: "Roasted cereal malt"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Roasted malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Roasted malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured cooled output with moisture, colour, and roast profile recorded"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -814,13 +814,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Fossil carbon dioxide from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Calculate from measured roasting fuel by fuel type"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -833,13 +833,13 @@ process_inventory:
           name: "Particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Particulate matter from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Particulate matter from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured or calculated discharge after aspiration controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -852,13 +852,13 @@ process_inventory:
           name: "Non-methane volatile organic compounds to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Non-methane volatile organic compounds from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Non-methane volatile organic compounds from roasting is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured channelled discharge or documented estimate"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -876,13 +876,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for finishing and dispatch is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Electricity for finishing and dispatch is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered electricity for cooling, deculming, conveying, blending, storage ventilation, and packing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -895,13 +895,13 @@ process_inventory:
           name: "Paper sack"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Paper sack is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Paper sack is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Placed-on-market paper-sack mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -913,13 +913,13 @@ process_inventory:
           name: "Polyethylene liner"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyethylene liner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Polyethylene liner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Placed-on-market liner mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -931,13 +931,13 @@ process_inventory:
           name: "Polypropylene flexible intermediate bulk container"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polypropylene flexible intermediate bulk container is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Polypropylene flexible intermediate bulk container is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Placed-on-market FIBC mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -949,13 +949,13 @@ process_inventory:
           name: "Corrugated cardboard"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Corrugated cardboard is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Corrugated cardboard is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Placed-on-market corrugated-board mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -967,13 +967,13 @@ process_inventory:
           name: "Polyethylene stretch film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyethylene stretch film is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Polyethylene stretch film is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Placed-on-market stretch-film mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -985,13 +985,13 @@ process_inventory:
           name: "Wood pallet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Wood pallet is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Wood pallet is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Net new or loss-replacement pallet mass assigned to dispatched malt"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1009,13 +1009,13 @@ process_inventory:
           name: "Cereal malt, dried or roasted"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Saleable cereal malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Saleable cereal malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Output measurement — 1,000 kg released net malt after rootlet removal, dust and reject losses."
           amount:
-            expression: "1,000 kg released net malt after rootlet removal, dust and reject losses"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -1027,13 +1027,13 @@ process_inventory:
           name: "Malt rootlets"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Malt rootlets sold as feed material is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Malt rootlets sold as feed material is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured rootlet mass by destination; classify as co-product only when transferred for beneficial use"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1048,13 +1048,13 @@ process_inventory:
           name: "Off-specification cereal malt waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Off-specification malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Off-specification malt is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured rejected malt mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1066,13 +1066,13 @@ process_inventory:
           name: "Malt dust waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Collected malt dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Collected malt dust is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured dust removed during deculming, conveying, blending, and packing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1087,13 +1087,13 @@ process_inventory:
           name: "Particulate matter to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Particulate matter from finishing is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Particulate matter from finishing is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured channelled and estimated fugitive mass after dust controls"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1110,13 +1110,13 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sanitation water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Sanitation water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered water used for cleaning and disinfection"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1129,13 +1129,13 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hydroxide cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Sodium hydroxide cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Active sodium-hydroxide mass from issued formulation and concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1148,13 +1148,13 @@ process_inventory:
           name: "Nitric acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nitric acid cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Nitric acid cleaner is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Active nitric-acid mass from issued formulation and concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1167,13 +1167,13 @@ process_inventory:
           name: "Peracetic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Peracetic acid disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Peracetic acid disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Active peracetic-acid mass from issued formulation and concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1186,13 +1186,13 @@ process_inventory:
           name: "Sodium hypochlorite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hypochlorite disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Sodium hypochlorite disinfectant is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Active sodium-hypochlorite mass from issued formulation and concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1205,13 +1205,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for wastewater treatment is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Electricity for wastewater treatment is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered or allocated electricity for attributable treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1232,13 +1232,13 @@ process_inventory:
           name: "Maltings wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Maltings wastewater is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Maltings wastewater is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Metered wastewater sent to the declared treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1251,13 +1251,13 @@ process_inventory:
           name: "Wastewater treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Wastewater treatment sludge is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Wastewater treatment sludge is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured wet and dry sludge mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1270,13 +1270,13 @@ process_inventory:
           name: "Empty chemical container waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Empty chemical container waste is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Empty chemical container waste is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Measured discarded container mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1290,13 +1290,13 @@ process_inventory:
           name: "Chemical oxygen demand to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Chemical oxygen demand to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Chemical oxygen demand to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Matched discharge volume multiplied by COD concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1309,13 +1309,13 @@ process_inventory:
           name: "Total nitrogen to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total nitrogen to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Total nitrogen to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Matched discharge volume multiplied by total-nitrogen concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1328,13 +1328,13 @@ process_inventory:
           name: "Total phosphorus to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total phosphorus to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Total phosphorus to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Matched discharge volume multiplied by total-phosphorus concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1347,13 +1347,13 @@ process_inventory:
           name: "Total suspended solids to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total suspended solids to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below."
+          description: "Total suspended solids to water is recorded as a separate atomic exchange at this process boundary; determine its quantity with the rule below. Source basis — per 1,000 kg net saleable malt."
           amount:
             expression: "Matched discharge volume multiplied by total-suspended-solids concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable malt"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1385,12 +1385,12 @@ dataset_production:
       flow_role: "cereal inputs, intermediate malt, saleable malt"
       record_type: "weighbridge, batch and laboratory records"
       raw_fields: "species; variety; lot; wet mass; moisture; transfer/output mass; rejects"
-      collection_method: "calibrated scales and malt-specific moisture test"
+      collection_method: "calibrated scales and malt-specific moisture test. moisture-correct only when dry-matter comparison is required; normalise to released malt"
       unit: "kg; %"
       frequency: "each lot/batch"
       temporal_coverage: "representative 12 months or full campaign"
       site_scope: "all included lines"
-      aggregation_rule: "moisture-correct only when dry-matter comparison is required; normalise to released malt"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration, laboratory method, reconciliation"
     - protocol_id: cp_route_conditions
       process_id: "base_malt_production_roasting"
@@ -1409,120 +1409,120 @@ dataset_production:
       flow_role: "steeping and sanitation water"
       record_type: "meter and batch ticket"
       raw_fields: "meter start/end; purpose; batch; reuse; discharge"
-      collection_method: "calibrated sub-meter or batch measurement"
+      collection_method: "calibrated sub-meter or batch measurement. sum by purpose; do not net reused water without both transfers"
       unit: "kg or m3"
       frequency: "each batch/daily"
       temporal_coverage: "representative period"
       site_scope: "each use area"
-      aggregation_rule: "sum by purpose; do not net reused water without both transfers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and water-quality record"
     - protocol_id: cp_energy_records
       process_id: "all"
       flow_role: "electricity, steam, purchased heat"
       record_type: "utility meters and invoices"
       raw_fields: "carrier; meter; quantity; unit; pressure/temperature for steam/heat"
-      collection_method: "calibrated meter and invoice reconciliation"
+      collection_method: "calibrated meter and invoice reconciliation. allocate shared use by defensible operating driver"
       unit: "kWh or MJ"
       frequency: "continuous/monthly"
       temporal_coverage: "representative period"
       site_scope: "all included equipment"
-      aggregation_rule: "allocate shared use by defensible operating driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter checks and invoice reconciliation"
     - protocol_id: cp_fuel_records
       process_id: "base_malt_production_roasting"
       flow_role: "each fuel"
       record_type: "meter, tank and invoice"
       raw_fields: "fuel identity; quantity; density; heating-value basis; batch/period"
-      collection_method: "calibrated meter or stock balance"
+      collection_method: "calibrated meter or stock balance. convert each fuel separately to MJ"
       unit: "kg, m3, MJ"
       frequency: "daily/monthly"
       temporal_coverage: "representative period"
       site_scope: "each combustion unit"
-      aggregation_rule: "convert each fuel separately to MJ"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoice, stock and heating-value evidence"
     - protocol_id: cp_refrigerant_records
       process_id: "base_malt_production"
       flow_role: "each refrigerant"
       record_type: "equipment and service log"
       raw_fields: "chemical; charge; additions; recovery; disposal; leak event"
-      collection_method: "annual stock reconciliation"
+      collection_method: "annual stock reconciliation. loss = additions + opening stock - recovered - closing stock"
       unit: "kg"
       frequency: "each service event/annual"
       temporal_coverage: "representative period"
       site_scope: "each circuit"
-      aggregation_rule: "loss = additions + opening stock - recovered - closing stock"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "signed service logs"
     - protocol_id: cp_roasting_batch_records
       process_id: "roasting"
       flow_role: "roasted-route materials and output"
       record_type: "batch and laboratory record"
       raw_fields: "input state/mass/moisture; time-temperature profile; output mass/moisture/colour"
-      collection_method: "scales, historian and EBC/declared tests"
+      collection_method: "scales, historian and EBC/declared tests. mass-weight by saleable output"
       unit: "kg; %; °C; h; colour unit"
       frequency: "each batch"
       temporal_coverage: "all represented roast batches"
       site_scope: "each roaster and specialty-malt line"
-      aggregation_rule: "mass-weight by saleable output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test method and batch release"
     - protocol_id: cp_packaging_records
       process_id: "finishing_dispatch"
       flow_role: "each packaging component"
       record_type: "bill of materials and issue record"
       raw_fields: "component; material; unit mass; count; reuse/loss"
-      collection_method: "supplier mass plus line count"
+      collection_method: "supplier mass plus line count. component mass × net count, with reuse separately modelled"
       unit: "kg"
       frequency: "each SKU/batch"
       temporal_coverage: "representative period"
       site_scope: "all dispatch forms"
-      aggregation_rule: "component mass × net count, with reuse separately modelled"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification and count reconciliation"
     - protocol_id: cp_chemical_records
       process_id: "sanitation_wastewater"
       flow_role: "each cleaner/disinfectant"
       record_type: "issue, concentration and sanitation log"
       raw_fields: "product; active ingredient; concentration; issued mass; returned mass; use"
-      collection_method: "inventory reconciliation"
+      collection_method: "inventory reconciliation. active mass = net formulation mass × active fraction"
       unit: "kg active substance"
       frequency: "each sanitation event"
       temporal_coverage: "representative period"
       site_scope: "all included systems"
-      aggregation_rule: "active mass = net formulation mass × active fraction"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "SDS/specification and issue log"
     - protocol_id: cp_residue_records
       process_id: "all"
       flow_role: "each co-product and waste"
       record_type: "scales and transfer notes"
       raw_fields: "residue identity; wet/dry mass; moisture; destination; revenue/status"
-      collection_method: "calibrated scale and destination record"
+      collection_method: "calibrated scale and destination record. aggregate separately by identity and destination"
       unit: "kg"
       frequency: "each transfer"
       temporal_coverage: "representative period"
       site_scope: "all included lines"
-      aggregation_rule: "aggregate separately by identity and destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "weigh ticket and receiver evidence"
     - protocol_id: cp_wastewater_records
       process_id: "base_malt_production_sanitation_wastewater"
       flow_role: "wastewater and each pollutant"
       record_type: "flow meter and matched sample"
       raw_fields: "volume; COD; TN; TP; TSS; sampling time; destination"
-      collection_method: "continuous flow plus representative composite sample"
+      collection_method: "continuous flow plus representative composite sample. load = matched volume × concentration"
       unit: "m3; mg/L; kg"
       frequency: "continuous and permit/sample frequency"
       temporal_coverage: "representative period"
       site_scope: "each outfall"
-      aggregation_rule: "load = matched volume × concentration"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "laboratory accreditation and flow calibration"
     - protocol_id: cp_air_emissions
       process_id: "base_malt_production_roasting_finishing_dispatch"
       flow_role: "each direct air emission"
       record_type: "stack test, CEMS, dust capture and fuel record"
       raw_fields: "source; operating time; flow; concentration; fuel; control efficiency"
-      collection_method: "direct measurement preferred; approved factor otherwise"
+      collection_method: "direct measurement preferred; approved factor otherwise. calculate each pollutant separately"
       unit: "kg"
       frequency: "permit frequency and each represented fuel/route"
       temporal_coverage: "representative period"
       site_scope: "each source"
-      aggregation_rule: "calculate each pollutant separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test report, factor reference and operating log"
   calculation_rules:
     - id: calc_normalise
@@ -1683,19 +1683,19 @@ data_sources:
     used_for: "Normalisation, dry matter, stock reconciliation and balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:757229add29ce343d4ba68d59de6ae7b510e445f7c1992f2af24f5e3ef691326"
+  source_sha256: "sha256:b1d5c3d5373f8581161870e90d3293c508d4113dc170fcb5cef8af55c1290090"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5913"
+    - unit_id: "normative_5972"
       family: "system_boundary"
       span:
         start:
-          offset: 5913
-          line: 61
+          offset: 5972
+          line: 65
           column: 1
         end:
-          offset: 8499
-          line: 81
+          offset: 8558
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Food- or brewing-grade cereal grain received at the maltings gate, with species, variety, crop year, origin, moisture, and upstream coverage declared |\n| starting_condition_role | Foreground entry point for grain cleaning, steeping, germination, thermal treatment, finishing, and dispatch |\n| product_classification_scope | Dry cereal malt whether ordinarily kilned or roasted; excludes unmalted roasted grain and further-processed malt extracts, syrups, flours, beverages, and foods |\n| recursive_input_rule | Purchased green, kilned, or roasted malt used for further treatment is recorded once as an upstream product input and is not recursively reconstructed inside the receiving process. |\n| upstream_dataset_requirement | Link each cereal species, electricity supply, steam, purchased heat, fuel, refrigerant, chemical, packaging material, inbound transport, and off-site treatment service to a representative upstream dataset. |\n| disclosure | Declare cereal and malt style, starting grain state, route, thermal profiles, site and period, utilities, cleaning chemicals, refrigerants, co-products, wastes, wastewater destination, direct emissions, packaging, allocation, and outsourced steps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_complete_malting` | maltings_foreground | Include cleaning and grading, steeping, germination, kilning or declared alternative thermal route, conditional roasting, cooling, deculming, storage/blending, dispatch preparation, sanitation, utilities, residues, wastewater, and direct emissions. | `eu-jrc-fdm-bref-2019`; `evans-malting-efficiency-2024` |\n| `boundary_roasted_route` | roasted_and_crystal_malt | Declare whether the roaster receives green malt or previously kilned malt and include the actual saccharification, roasting, cooling, aspiration, and emission-control operations. | `eu-jrc-fdm-bref-2019`; `prado-specialty-malts-2021` |\n| `boundary_food_hygiene` | food_contact_operations | Apply documented good hygiene practices and hazard-based controls to grain receipt, process water, sanitation, pest control, storage, and product release. | `fao-who-cxc-1-1969` |\n| `boundary_upstream_downstream` | lifecycle_model | Keep cultivation and incoming transport upstream and brewing, distilling, further food processing, distribution, use, and end of life downstream; connect them only when the study expands beyond the maltings gate. | `unsd-cpc-v3-2025`; `eu-pef-method-2021` |\n\n"
       headings:
@@ -1714,12 +1714,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5913
-              line: 61
+              offset: 5972
+              line: 65
               column: 1
             end:
-              offset: 5934
-              line: 61
+              offset: 5993
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1734,16 +1734,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_53434"
+    - unit_id: "normative_56176"
       family: "allocation"
       span:
         start:
-          offset: 53434
-          line: 1065
+          offset: 56176
+          line: 1191
           column: 1
         end:
-          offset: 54455
-          line: 1073
+          offset: 57197
+          line: 1199
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | process_subdivision | Avoid allocation by sub-metering route-specific batches, utilities, roasting, packaging, wastewater, and emissions. | `eu-pef-method-2021` |\n| `allocation_rootlets` | rootlets_and_screenings | Treat rootlets or screenings as co-products only when they leave for a documented beneficial use; first apply system expansion or a justified subdivision. If allocation remains, use a disclosed physical dry-mass relationship when it reflects causality; otherwise use economic allocation with period-matched prices and sensitivity analysis. | `eu-pef-method-2021`; `habschied-malting-byproducts-2020` |\n| `allocation_waste` | wastes_and_treatment | Do not allocate burdens to discarded dust, sludge, off-spec malt, or wastewater; assign collection and treatment burdens to malt production until the waste or recovery system boundary is reached. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1762,12 +1762,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 53434
-              line: 1065
+              offset: 56176
+              line: 1191
               column: 1
             end:
-              offset: 53474
-              line: 1065
+              offset: 56216
+              line: 1191
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1782,16 +1782,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62099"
+    - unit_id: "normative_65314"
       family: "validation"
       span:
         start:
-          offset: 62099
-          line: 1112
+          offset: 65314
+          line: 1240
           column: 1
         end:
-          offset: 64237
-          line: 1124
+          offset: 67452
+          line: 1252
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | dataset_metadata | Reject a package that does not identify cereal species, malt style, ordinary-kilned versus roasted/crystal/smoked route, finished moisture, and bulk or packaging form. | `unsd-cpc-v3-2025`; `ebc-analytica-malt` |\n| `validate_steeping_context` | steeping_and_germination | Require actual wet/dry periods, temperatures, moisture and duration. Use 12-16 °C, one to two days, and 42-45 % grain moisture only as jointly supported review context, not as a replacement for site records or a universal conformance limit. | `eu-jrc-fdm-bref-2019`; `evans-malting-efficiency-2024` |\n| `validate_kilning_context` | ordinary_kilned_malt | Require the actual staged drying profile. Use 50-85 °C as jointly supported context for pale ordinary malt; higher-temperature styles require their declared product-specific profile. | `eu-jrc-fdm-bref-2019`; `evans-malting-efficiency-2024` |\n| `validate_roasting_context` | roasted_or_crystal_malt | Require input state, saccharification stand when applicable, and complete time-temperature-moisture profile. Use 130-230 °C only as jointly supported context for roasted-malt production; product release follows the declared specification. | `eu-jrc-fdm-bref-2019`; `prado-specialty-malts-2021` |\n| `validate_atomic_inventory` | process_inventory | Fail any combined energy-carrier, multi-fuel, multi-refrigerant, multi-chemical, packaging-collection, waste-collection, or emission-collection row. | `eu-jrc-fdm-bref-2019` |\n| `validate_mass_balance` | foreground_inventory | Require an explained wet- and dry-matter balance linking cereal inputs to saleable malt, rootlets, screenings, dust, wastewater, and other losses. | `mass-balance-identity`; `evans-malting-efficiency-2024` |\n| `validate_range_evidence` | quantitative_ranges | Reject an empirical inventory range supported by only one paper, plant, batch, or point; require at least two independent boundary-compatible full-text sources or an explicit authoritative conformance interval. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1810,12 +1810,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62099
-              line: 1112
+              offset: 65314
+              line: 1240
               column: 1
             end:
-              offset: 62121
-              line: 1112
+              offset: 65336
+              line: 1240
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1834,233 +1834,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_complete_malting"
       identity_kind: "explicit"
-      unit_id: "normative_5913"
+      unit_id: "normative_5972"
       source_span:
         start:
-          offset: 7298
-          line: 76
+          offset: 7357
+          line: 80
           column: 1
         end:
-          offset: 7660
-          line: 76
+          offset: 7719
+          line: 80
           column: 363
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_roasted_route"
       identity_kind: "explicit"
-      unit_id: "normative_5913"
+      unit_id: "normative_5972"
       source_span:
         start:
-          offset: 7661
-          line: 77
+          offset: 7720
+          line: 81
           column: 1
         end:
-          offset: 7952
-          line: 77
+          offset: 8011
+          line: 81
           column: 292
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_food_hygiene"
       identity_kind: "explicit"
-      unit_id: "normative_5913"
+      unit_id: "normative_5972"
       source_span:
         start:
-          offset: 7953
-          line: 78
+          offset: 8012
+          line: 82
           column: 1
         end:
-          offset: 8186
-          line: 78
+          offset: 8245
+          line: 82
           column: 234
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_5913"
+      unit_id: "normative_5972"
       source_span:
         start:
-          offset: 8187
-          line: 79
+          offset: 8246
+          line: 83
           column: 1
         end:
-          offset: 8497
-          line: 79
+          offset: 8556
+          line: 83
           column: 311
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_53434"
+      unit_id: "normative_56176"
       source_span:
         start:
-          offset: 53547
-          line: 1069
+          offset: 56289
+          line: 1195
           column: 1
         end:
-          offset: 53732
-          line: 1069
+          offset: 56474
+          line: 1195
           column: 186
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rootlets"
       identity_kind: "explicit"
-      unit_id: "normative_53434"
+      unit_id: "normative_56176"
       source_span:
         start:
-          offset: 53733
-          line: 1070
+          offset: 56475
+          line: 1196
           column: 1
         end:
-          offset: 54186
-          line: 1070
+          offset: 56928
+          line: 1196
           column: 454
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_53434"
+      unit_id: "normative_56176"
       source_span:
         start:
-          offset: 54187
-          line: 1071
+          offset: 56929
+          line: 1197
           column: 1
         end:
-          offset: 54453
-          line: 1071
+          offset: 57195
+          line: 1197
           column: 267
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 62194
-          line: 1116
+          offset: 65409
+          line: 1244
           column: 1
         end:
-          offset: 62449
-          line: 1116
+          offset: 65664
+          line: 1244
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "validate_steeping_context"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 62450
-          line: 1117
+          offset: 65665
+          line: 1245
           column: 1
         end:
-          offset: 62809
-          line: 1117
+          offset: 66024
+          line: 1245
           column: 360
     - pointer: "/validation_rules/2"
       rule_id: "validate_kilning_context"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 62810
-          line: 1118
+          offset: 66025
+          line: 1246
           column: 1
         end:
-          offset: 63106
-          line: 1118
+          offset: 66321
+          line: 1246
           column: 297
     - pointer: "/validation_rules/3"
       rule_id: "validate_roasting_context"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 63107
-          line: 1119
+          offset: 66322
+          line: 1247
           column: 1
         end:
-          offset: 63460
-          line: 1119
+          offset: 66675
+          line: 1247
           column: 354
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 63461
-          line: 1120
+          offset: 66676
+          line: 1248
           column: 1
         end:
-          offset: 63688
-          line: 1120
+          offset: 66903
+          line: 1248
           column: 228
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 63689
-          line: 1121
+          offset: 66904
+          line: 1249
           column: 1
         end:
-          offset: 63947
-          line: 1121
+          offset: 67162
+          line: 1249
           column: 259
     - pointer: "/validation_rules/6"
       rule_id: "validate_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 63948
-          line: 1122
+          offset: 67163
+          line: 1250
           column: 1
         end:
-          offset: 64235
-          line: 1122
+          offset: 67450
+          line: 1250
           column: 288
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5913"
+      unit_id: "normative_5972"
       source_span:
         start:
-          offset: 5913
-          line: 61
-          column: 1
-        end:
-          offset: 5934
-          line: 61
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5913"
-      source_span:
-        start:
-          offset: 5962
+          offset: 5972
           line: 65
           column: 1
         end:
-          offset: 7225
-          line: 72
+          offset: 5993
+          line: 65
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5972"
+      source_span:
+        start:
+          offset: 6021
+          line: 69
+          column: 1
+        end:
+          offset: 7284
+          line: 76
           column: 265
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_53434"
+      unit_id: "normative_56176"
       source_span:
         start:
-          offset: 53434
-          line: 1065
+          offset: 56176
+          line: 1191
           column: 1
         end:
-          offset: 53474
-          line: 1065
+          offset: 56216
+          line: 1191
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62099"
+      unit_id: "normative_65314"
       source_span:
         start:
-          offset: 62099
-          line: 1112
+          offset: 65314
+          line: 1240
           column: 1
         end:
-          offset: 62121
-          line: 1112
+          offset: 65336
+          line: 1240
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2069,5 +2069,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:757229add29ce343d4ba68d59de6ae7b510e445f7c1992f2af24f5e3ef691326"
-  generated_content_sha256: "sha256:7591eacad0e3036d6433c49fbe967bb8ecfb19281ca46df70baf5e7727a05101"
+    sha256: "sha256:b1d5c3d5373f8581161870e90d3293c508d4113dc170fcb5cef8af55c1290090"
+  generated_content_sha256: "sha256:cc061238fe1ab9c747900dffbc7cf87063791e9ccd462051ca9f0c431c68e41a"

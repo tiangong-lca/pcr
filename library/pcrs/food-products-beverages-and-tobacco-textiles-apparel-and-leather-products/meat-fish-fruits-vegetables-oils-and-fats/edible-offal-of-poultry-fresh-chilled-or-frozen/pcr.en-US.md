@@ -37,11 +37,11 @@ Live-bird production, feed, hatchery operations, inbound live-bird transport, sl
 | How much | 1 kg net conforming edible offal, excluding packaging, retained packaging gas, free glazing ice and pallet mass |
 | How well | Declared species; exact organ identity or fatty-liver identity; food-grade release status; market state; product temperature; whole-organ or trimmed form; glazing status; packaging format |
 | How long or cycle | One released production lot or a reporting-period aggregation containing only the same species-organ-state key |
-| reference_flow_link | `reference_edible_poultry_offal` in `state_conditioning_packaging` |
+| reference_flow_link | `reference_edible_poultry_offal` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Edible offal of poultry, fresh, chilled or frozen `c294500e-2de6-44fd-a578-a1534dafb1b4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Live-bird production, feed, hatchery operations, inbound live-bird transport, sl
 | Required qualifiers | poultry_species: exactly one of chicken, turkey, goose, duck or guinea fowl; organ_identity: exactly one specifically named organ or fatty liver; market_state: exactly one of fresh, chilled or frozen; product temperature basis; food-grade release status; whole-organ or trimmed form; glazing status; net product mass; packaging format; source slaughter dataset; plant and geography; reporting period; upstream allocation method; co-product status and destination |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comment, product description or an equivalent field. Missing qualifiers or more than one value on any species-organ-state axis make the reference-flow definition incomplete.
+
+Product and gate — `reference_edible_poultry_offal` in `state_conditioning_packaging`
 
 ## 4. Measurement and Unit Rules
 
@@ -110,12 +112,14 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Raw chicken liver enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw chicken liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -125,12 +129,14 @@ Raw chicken liver enters the Offal receipt, inspection, cleaning, trimming and o
 
 Raw chicken heart enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw chicken heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -140,12 +146,14 @@ Raw chicken heart enters the Offal receipt, inspection, cleaning, trimming and o
 
 Raw chicken gizzard enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw chicken gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -155,12 +163,14 @@ Raw chicken gizzard enters the Offal receipt, inspection, cleaning, trimming and
 
 Raw turkey liver enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw turkey liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -170,12 +180,14 @@ Raw turkey liver enters the Offal receipt, inspection, cleaning, trimming and or
 
 Raw turkey heart enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw turkey heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -185,12 +197,14 @@ Raw turkey heart enters the Offal receipt, inspection, cleaning, trimming and or
 
 Raw turkey gizzard enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw turkey gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -200,12 +214,14 @@ Raw turkey gizzard enters the Offal receipt, inspection, cleaning, trimming and 
 
 Raw goose liver, non-fatty enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw goose liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -215,12 +231,14 @@ Raw goose liver, non-fatty enters the Offal receipt, inspection, cleaning, trimm
 
 Raw goose heart enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw goose heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -230,12 +248,14 @@ Raw goose heart enters the Offal receipt, inspection, cleaning, trimming and org
 
 Raw goose gizzard enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw goose gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -245,12 +265,14 @@ Raw goose gizzard enters the Offal receipt, inspection, cleaning, trimming and o
 
 Raw goose fatty liver enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw goose fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -260,12 +282,14 @@ Raw goose fatty liver enters the Offal receipt, inspection, cleaning, trimming a
 
 Raw duck liver, non-fatty enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw duck liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -275,12 +299,14 @@ Raw duck liver, non-fatty enters the Offal receipt, inspection, cleaning, trimmi
 
 Raw duck heart enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw duck heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -290,12 +316,14 @@ Raw duck heart enters the Offal receipt, inspection, cleaning, trimming and orga
 
 Raw duck gizzard enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw duck gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -305,12 +333,14 @@ Raw duck gizzard enters the Offal receipt, inspection, cleaning, trimming and or
 
 Raw duck fatty liver enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw duck fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -320,12 +350,14 @@ Raw duck fatty liver enters the Offal receipt, inspection, cleaning, trimming an
 
 Raw guinea fowl liver enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw guinea fowl liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -335,12 +367,14 @@ Raw guinea fowl liver enters the Offal receipt, inspection, cleaning, trimming a
 
 Raw guinea fowl heart enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw guinea fowl heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -350,12 +384,14 @@ Raw guinea fowl heart enters the Offal receipt, inspection, cleaning, trimming a
 
 Raw guinea fowl gizzard enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This candidate is used only when both its poultry species and organ identity match the declared variant key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Raw guinea fowl gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated batch-scale and lot-identity records for this exact species-organ stream, reconciled to accepted and rejected dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_offal_records`
@@ -365,12 +401,14 @@ Raw guinea fowl gizzard enters the Offal receipt, inspection, cleaning, trimming
 
 Electricity, facility supply enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility electricity balance for this exact exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -380,12 +418,14 @@ Electricity, facility supply enters the Offal receipt, inspection, cleaning, tri
 
 Process water enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -395,12 +435,14 @@ Process water enters the Offal receipt, inspection, cleaning, trimming and organ
 
 Hot water enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_records`
@@ -410,12 +452,14 @@ Hot water enters the Offal receipt, inspection, cleaning, trimming and organ-spe
 
 Steam enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_records`
@@ -425,12 +469,14 @@ Steam enters the Offal receipt, inspection, cleaning, trimming and organ-specifi
 
 Water ice enters the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Water ice
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -452,12 +498,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Prepared chicken liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -467,12 +515,14 @@ Prepared chicken liver leaves the Offal receipt, inspection, cleaning, trimming 
 
 Prepared chicken heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -482,12 +532,14 @@ Prepared chicken heart leaves the Offal receipt, inspection, cleaning, trimming 
 
 Prepared chicken gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -497,12 +549,14 @@ Prepared chicken gizzard leaves the Offal receipt, inspection, cleaning, trimmin
 
 Prepared turkey liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -512,12 +566,14 @@ Prepared turkey liver leaves the Offal receipt, inspection, cleaning, trimming a
 
 Prepared turkey heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -527,12 +583,14 @@ Prepared turkey heart leaves the Offal receipt, inspection, cleaning, trimming a
 
 Prepared turkey gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -542,12 +600,14 @@ Prepared turkey gizzard leaves the Offal receipt, inspection, cleaning, trimming
 
 Prepared goose liver, non-fatty leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -557,12 +617,14 @@ Prepared goose liver, non-fatty leaves the Offal receipt, inspection, cleaning, 
 
 Prepared goose heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -572,12 +634,14 @@ Prepared goose heart leaves the Offal receipt, inspection, cleaning, trimming an
 
 Prepared goose gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -587,12 +651,14 @@ Prepared goose gizzard leaves the Offal receipt, inspection, cleaning, trimming 
 
 Prepared goose fatty liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -602,12 +668,14 @@ Prepared goose fatty liver leaves the Offal receipt, inspection, cleaning, trimm
 
 Prepared duck liver, non-fatty leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -617,12 +685,14 @@ Prepared duck liver, non-fatty leaves the Offal receipt, inspection, cleaning, t
 
 Prepared duck heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -632,12 +702,14 @@ Prepared duck heart leaves the Offal receipt, inspection, cleaning, trimming and
 
 Prepared duck gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -647,12 +719,14 @@ Prepared duck gizzard leaves the Offal receipt, inspection, cleaning, trimming a
 
 Prepared duck fatty liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -662,12 +736,14 @@ Prepared duck fatty liver leaves the Offal receipt, inspection, cleaning, trimmi
 
 Prepared guinea fowl liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -677,12 +753,14 @@ Prepared guinea fowl liver leaves the Offal receipt, inspection, cleaning, trimm
 
 Prepared guinea fowl heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -692,12 +770,14 @@ Prepared guinea fowl heart leaves the Offal receipt, inspection, cleaning, trimm
 
 Prepared guinea fowl gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. This intermediate is transferred only for the same declared species-organ key as its raw input.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -707,12 +787,14 @@ Prepared guinea fowl gizzard leaves the Offal receipt, inspection, cleaning, tri
 
 Recovered edible liver trim leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered edible liver trim
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -722,12 +804,14 @@ Recovered edible liver trim leaves the Offal receipt, inspection, cleaning, trim
 
 Recovered edible fatty-liver trim leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered edible fatty-liver trim
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -737,12 +821,14 @@ Recovered edible fatty-liver trim leaves the Offal receipt, inspection, cleaning
 
 Recovered edible heart trim leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered edible heart trim
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -752,12 +838,14 @@ Recovered edible heart trim leaves the Offal receipt, inspection, cleaning, trim
 
 Recovered edible gizzard trim leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered edible gizzard trim
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -769,12 +857,14 @@ Recovered edible gizzard trim leaves the Offal receipt, inspection, cleaning, tr
 
 Gall bladder leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Gall bladder
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -784,12 +874,14 @@ Gall bladder leaves the Offal receipt, inspection, cleaning, trimming and organ-
 
 Bile leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Bile
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -799,12 +891,14 @@ Bile leaves the Offal receipt, inspection, cleaning, trimming and organ-specific
 
 Gizzard contents leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Gizzard contents
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -814,12 +908,14 @@ Gizzard contents leaves the Offal receipt, inspection, cleaning, trimming and or
 
 Gizzard lining leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Gizzard lining
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -829,12 +925,14 @@ Gizzard lining leaves the Offal receipt, inspection, cleaning, trimming and orga
 
 Liver trimming waste leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Liver trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -844,12 +942,14 @@ Liver trimming waste leaves the Offal receipt, inspection, cleaning, trimming an
 
 Fatty-liver trimming waste leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Fatty-liver trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -859,12 +959,14 @@ Fatty-liver trimming waste leaves the Offal receipt, inspection, cleaning, trimm
 
 Heart trimming waste leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Heart trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -874,12 +976,14 @@ Heart trimming waste leaves the Offal receipt, inspection, cleaning, trimming an
 
 Gizzard trimming waste leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Gizzard trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -889,12 +993,14 @@ Gizzard trimming waste leaves the Offal receipt, inspection, cleaning, trimming 
 
 Condemned liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Condemned liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -904,12 +1010,14 @@ Condemned liver leaves the Offal receipt, inspection, cleaning, trimming and org
 
 Condemned fatty liver leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Condemned fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -919,12 +1027,14 @@ Condemned fatty liver leaves the Offal receipt, inspection, cleaning, trimming a
 
 Condemned heart leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Condemned heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -934,12 +1044,14 @@ Condemned heart leaves the Offal receipt, inspection, cleaning, trimming and org
 
 Condemned gizzard leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Condemned gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -949,12 +1061,14 @@ Condemned gizzard leaves the Offal receipt, inspection, cleaning, trimming and o
 
 Offal-preparation wastewater leaves the Offal receipt, inspection, cleaning, trimming and organ-specific preparation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Offal-preparation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -975,12 +1089,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Prepared chicken liver enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -990,12 +1106,14 @@ Prepared chicken liver enters the Market-state conditioning, packaging, storage 
 
 Prepared chicken heart enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1005,12 +1123,14 @@ Prepared chicken heart enters the Market-state conditioning, packaging, storage 
 
 Prepared chicken gizzard enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared chicken gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1020,12 +1140,14 @@ Prepared chicken gizzard enters the Market-state conditioning, packaging, storag
 
 Prepared turkey liver enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1035,12 +1157,14 @@ Prepared turkey liver enters the Market-state conditioning, packaging, storage a
 
 Prepared turkey heart enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1050,12 +1174,14 @@ Prepared turkey heart enters the Market-state conditioning, packaging, storage a
 
 Prepared turkey gizzard enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared turkey gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1065,12 +1191,14 @@ Prepared turkey gizzard enters the Market-state conditioning, packaging, storage
 
 Prepared goose liver, non-fatty enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1080,12 +1208,14 @@ Prepared goose liver, non-fatty enters the Market-state conditioning, packaging,
 
 Prepared goose heart enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1095,12 +1225,14 @@ Prepared goose heart enters the Market-state conditioning, packaging, storage an
 
 Prepared goose gizzard enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1110,12 +1242,14 @@ Prepared goose gizzard enters the Market-state conditioning, packaging, storage 
 
 Prepared goose fatty liver enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared goose fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1125,12 +1259,14 @@ Prepared goose fatty liver enters the Market-state conditioning, packaging, stor
 
 Prepared duck liver, non-fatty enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck liver, non-fatty
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1140,12 +1276,14 @@ Prepared duck liver, non-fatty enters the Market-state conditioning, packaging, 
 
 Prepared duck heart enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1155,12 +1293,14 @@ Prepared duck heart enters the Market-state conditioning, packaging, storage and
 
 Prepared duck gizzard enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1170,12 +1310,14 @@ Prepared duck gizzard enters the Market-state conditioning, packaging, storage a
 
 Prepared duck fatty liver enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared duck fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1185,12 +1327,14 @@ Prepared duck fatty liver enters the Market-state conditioning, packaging, stora
 
 Prepared guinea fowl liver enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1200,12 +1344,14 @@ Prepared guinea fowl liver enters the Market-state conditioning, packaging, stor
 
 Prepared guinea fowl heart enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1215,12 +1361,14 @@ Prepared guinea fowl heart enters the Market-state conditioning, packaging, stor
 
 Prepared guinea fowl gizzard enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Populate only the prepared-organ input that matches the declared species-organ key.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Prepared guinea fowl gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated scales and a documented process mass balance for this exact material or intermediate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1230,12 +1378,14 @@ Prepared guinea fowl gizzard enters the Market-state conditioning, packaging, st
 
 Electricity, facility supply enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility electricity balance for this exact exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1245,12 +1395,14 @@ Electricity, facility supply enters the Market-state conditioning, packaging, st
 
 Process water enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1260,12 +1412,14 @@ Process water enters the Market-state conditioning, packaging, storage and dispa
 
 Water ice enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Water ice
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1275,12 +1429,14 @@ Water ice enters the Market-state conditioning, packaging, storage and dispatch 
 
 Heat, district supply enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Heat, district supply
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_records`
@@ -1290,12 +1446,14 @@ Heat, district supply enters the Market-state conditioning, packaging, storage a
 
 Ammonia refrigerant R717 enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1305,12 +1463,14 @@ Ammonia refrigerant R717 enters the Market-state conditioning, packaging, storag
 
 Carbon dioxide refrigerant R744 enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide refrigerant R744
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1320,12 +1480,14 @@ Carbon dioxide refrigerant R744 enters the Market-state conditioning, packaging,
 
 1,1,1,2-Tetrafluoroethane refrigerant R134a enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant R134a
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1335,12 +1497,14 @@ Carbon dioxide refrigerant R744 enters the Market-state conditioning, packaging,
 
 Refrigerant R404A enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Refrigerant R404A
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1350,12 +1514,14 @@ Refrigerant R404A enters the Market-state conditioning, packaging, storage and d
 
 Refrigerant R507A enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Refrigerant R507A
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1365,12 +1531,14 @@ Refrigerant R507A enters the Market-state conditioning, packaging, storage and d
 
 Refrigerant R448A enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Refrigerant R448A
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1380,12 +1548,14 @@ Refrigerant R448A enters the Market-state conditioning, packaging, storage and d
 
 Refrigerant R449A enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Refrigerant R449A
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1395,12 +1565,14 @@ Refrigerant R449A enters the Market-state conditioning, packaging, storage and d
 
 Propane refrigerant R290 enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Propane refrigerant R290
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1410,12 +1582,14 @@ Propane refrigerant R290 enters the Market-state conditioning, packaging, storag
 
 Chlorodifluoromethane refrigerant R22 enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Chlorodifluoromethane refrigerant R22
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from opening stock, purchases, equipment charge, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1425,12 +1599,14 @@ Chlorodifluoromethane refrigerant R22 enters the Market-state conditioning, pack
 
 Propylene glycol coolant enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Propylene glycol coolant
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1440,12 +1616,14 @@ Propylene glycol coolant enters the Market-state conditioning, packaging, storag
 
 Calcium chloride brine enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Calcium chloride brine
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1455,12 +1633,14 @@ Calcium chloride brine enters the Market-state conditioning, packaging, storage 
 
 Corrugated paperboard box enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Corrugated paperboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1470,12 +1650,14 @@ Corrugated paperboard box enters the Market-state conditioning, packaging, stora
 
 High-density polyethylene crate enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: High-density polyethylene crate
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1485,12 +1667,14 @@ High-density polyethylene crate enters the Market-state conditioning, packaging,
 
 Low-density polyethylene bag enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Low-density polyethylene bag
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1500,12 +1684,14 @@ Low-density polyethylene bag enters the Market-state conditioning, packaging, st
 
 Low-density polyethylene packaging film enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Low-density polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1515,12 +1701,14 @@ Low-density polyethylene packaging film enters the Market-state conditioning, pa
 
 Polyamide packaging film enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Polyamide packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1530,12 +1718,14 @@ Polyamide packaging film enters the Market-state conditioning, packaging, storag
 
 Expanded polystyrene insulated box enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Expanded polystyrene insulated box
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1545,12 +1735,14 @@ Expanded polystyrene insulated box enters the Market-state conditioning, packagi
 
 Polypropylene tray enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Polypropylene tray
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1560,12 +1752,14 @@ Polypropylene tray enters the Market-state conditioning, packaging, storage and 
 
 Cellulose absorbent pad enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Cellulose absorbent pad
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1575,12 +1769,14 @@ Cellulose absorbent pad enters the Market-state conditioning, packaging, storage
 
 Polypropylene packaging strap enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Polypropylene packaging strap
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1590,12 +1786,14 @@ Polypropylene packaging strap enters the Market-state conditioning, packaging, s
 
 Paper label enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Paper label
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1605,12 +1803,14 @@ Paper label enters the Market-state conditioning, packaging, storage and dispatc
 
 Silicone-coated release paper enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Silicone-coated release paper
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1620,12 +1820,14 @@ Silicone-coated release paper enters the Market-state conditioning, packaging, s
 
 Wood pallet enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Wood pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1635,12 +1837,14 @@ Wood pallet enters the Market-state conditioning, packaging, storage and dispatc
 
 Aluminium closure clip enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Aluminium closure clip
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1650,12 +1854,14 @@ Aluminium closure clip enters the Market-state conditioning, packaging, storage 
 
 Carbon dioxide, food grade enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide, food grade
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1665,12 +1871,14 @@ Carbon dioxide, food grade enters the Market-state conditioning, packaging, stor
 
 Nitrogen, food grade enters the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Nitrogen, food grade
 - Flow property / unit: Mass / kg
 - Amount rule: Use purchase, issue, return and stock records for this exact material identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1692,12 +1900,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Edible offal of poultry, fresh, chilled or frozen leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified product exchange. This verified category-level Tiangong identity is quantified only after one poultry species, one organ identity and one market state have been fixed; it never authorizes a mixed dataset.
 
+Output measurement — Fixed at 1 kg net conforming edible poultry offal for the one declared species-organ-state key; exclude packaging, retained packaging gas, free glazing ice and pallet mass.
+
 - Selected flow: Edible offal of poultry, fresh, chilled or frozen `c294500e-2de6-44fd-a578-a1534dafb1b4`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed at 1 kg net conforming edible poultry offal for the one declared species-organ-state key; exclude packaging, retained packaging gas, free glazing ice and pallet mass.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_release`
@@ -1709,12 +1919,14 @@ Edible offal of poultry, fresh, chilled or frozen leaves the Market-state condit
 
 Off-specification fresh liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification fresh liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1724,12 +1936,14 @@ Off-specification fresh liver leaves the Market-state conditioning, packaging, s
 
 Off-specification fresh fatty liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification fresh fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1739,12 +1953,14 @@ Off-specification fresh fatty liver leaves the Market-state conditioning, packag
 
 Off-specification fresh heart leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification fresh heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1754,12 +1970,14 @@ Off-specification fresh heart leaves the Market-state conditioning, packaging, s
 
 Off-specification fresh gizzard leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification fresh gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1769,12 +1987,14 @@ Off-specification fresh gizzard leaves the Market-state conditioning, packaging,
 
 Off-specification chilled liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification chilled liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1784,12 +2004,14 @@ Off-specification chilled liver leaves the Market-state conditioning, packaging,
 
 Off-specification chilled fatty liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification chilled fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1799,12 +2021,14 @@ Off-specification chilled fatty liver leaves the Market-state conditioning, pack
 
 Off-specification chilled heart leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification chilled heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1814,12 +2038,14 @@ Off-specification chilled heart leaves the Market-state conditioning, packaging,
 
 Off-specification chilled gizzard leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification chilled gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1829,12 +2055,14 @@ Off-specification chilled gizzard leaves the Market-state conditioning, packagin
 
 Off-specification frozen liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification frozen liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1844,12 +2072,14 @@ Off-specification frozen liver leaves the Market-state conditioning, packaging, 
 
 Off-specification frozen fatty liver leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification frozen fatty liver
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1859,12 +2089,14 @@ Off-specification frozen fatty liver leaves the Market-state conditioning, packa
 
 Off-specification frozen heart leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification frozen heart
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1874,12 +2106,14 @@ Off-specification frozen heart leaves the Market-state conditioning, packaging, 
 
 Off-specification frozen gizzard leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Record only the exact declared species represented by this rejected organ-state stream.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Off-specification frozen gizzard
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1889,12 +2123,14 @@ Off-specification frozen gizzard leaves the Market-state conditioning, packaging
 
 Waste corrugated paperboard box leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste corrugated paperboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1904,12 +2140,14 @@ Waste corrugated paperboard box leaves the Market-state conditioning, packaging,
 
 Waste high-density polyethylene crate leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste high-density polyethylene crate
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1919,12 +2157,14 @@ Waste high-density polyethylene crate leaves the Market-state conditioning, pack
 
 Waste low-density polyethylene bag leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste low-density polyethylene bag
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1934,12 +2174,14 @@ Waste low-density polyethylene bag leaves the Market-state conditioning, packagi
 
 Waste low-density polyethylene packaging film leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste low-density polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1949,12 +2191,14 @@ Waste low-density polyethylene packaging film leaves the Market-state conditioni
 
 Waste polyamide packaging film leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste polyamide packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1964,12 +2208,14 @@ Waste polyamide packaging film leaves the Market-state conditioning, packaging, 
 
 Waste expanded polystyrene insulated box leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste expanded polystyrene insulated box
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1979,12 +2225,14 @@ Waste expanded polystyrene insulated box leaves the Market-state conditioning, p
 
 Waste polypropylene tray leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste polypropylene tray
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1994,12 +2242,14 @@ Waste polypropylene tray leaves the Market-state conditioning, packaging, storag
 
 Waste cellulose absorbent pad leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste cellulose absorbent pad
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2009,12 +2259,14 @@ Waste cellulose absorbent pad leaves the Market-state conditioning, packaging, s
 
 Waste polypropylene packaging strap leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste polypropylene packaging strap
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2024,12 +2276,14 @@ Waste polypropylene packaging strap leaves the Market-state conditioning, packag
 
 Waste paper label leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste paper label
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2039,12 +2293,14 @@ Waste paper label leaves the Market-state conditioning, packaging, storage and d
 
 Waste silicone-coated release paper leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste silicone-coated release paper
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2054,12 +2310,14 @@ Waste silicone-coated release paper leaves the Market-state conditioning, packag
 
 Waste wood pallet leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste wood pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2069,12 +2327,14 @@ Waste wood pallet leaves the Market-state conditioning, packaging, storage and d
 
 Waste aluminium closure clip leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste aluminium closure clip
 - Flow property / unit: Mass / kg
 - Amount rule: Use issued item counts multiplied by verified unit mass and reconcile returns, stocks and scrap for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_inventory`
@@ -2084,12 +2344,14 @@ Waste aluminium closure clip leaves the Market-state conditioning, packaging, st
 
 Conditioning condensate wastewater leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Conditioning condensate wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2099,12 +2361,14 @@ Conditioning condensate wastewater leaves the Market-state conditioning, packagi
 
 Glazing wastewater leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Glazing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2114,12 +2378,14 @@ Glazing wastewater leaves the Market-state conditioning, packaging, storage and 
 
 Defrost wastewater leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Defrost wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2131,12 +2397,14 @@ Defrost wastewater leaves the Market-state conditioning, packaging, storage and 
 
 Ammonia, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2146,12 +2414,14 @@ Ammonia, to air leaves the Market-state conditioning, packaging, storage and dis
 
 Carbon dioxide, fossil, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2161,12 +2431,14 @@ Carbon dioxide, fossil, to air leaves the Market-state conditioning, packaging, 
 
 1,1,1,2-Tetrafluoroethane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2176,12 +2448,14 @@ Carbon dioxide, fossil, to air leaves the Market-state conditioning, packaging, 
 
 Pentafluoroethane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Pentafluoroethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2191,12 +2465,14 @@ Pentafluoroethane, to air leaves the Market-state conditioning, packaging, stora
 
 1,1,1-Trifluoroethane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: 1,1,1-Trifluoroethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2206,12 +2482,14 @@ Pentafluoroethane, to air leaves the Market-state conditioning, packaging, stora
 
 Difluoromethane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Difluoromethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2221,12 +2499,14 @@ Difluoromethane, to air leaves the Market-state conditioning, packaging, storage
 
 2,3,3,3-Tetrafluoropropene, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: 2,3,3,3-Tetrafluoropropene, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2236,12 +2516,14 @@ Difluoromethane, to air leaves the Market-state conditioning, packaging, storage
 
 trans-1,3,3,3-Tetrafluoropropene, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: trans-1,3,3,3-Tetrafluoropropene, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2251,12 +2533,14 @@ trans-1,3,3,3-Tetrafluoropropene, to air leaves the Market-state conditioning, p
 
 Propane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Propane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2266,12 +2550,14 @@ Propane, to air leaves the Market-state conditioning, packaging, storage and dis
 
 Chlorodifluoromethane, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Chlorodifluoromethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2281,12 +2567,14 @@ Chlorodifluoromethane, to air leaves the Market-state conditioning, packaging, s
 
 Nitrogen, to air leaves the Market-state conditioning, packaging, storage and dispatch boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Nitrogen, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2303,12 +2591,14 @@ Nitrogen, to air leaves the Market-state conditioning, packaging, storage and di
 
 Electricity, facility supply enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility electricity balance for this exact exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -2318,12 +2608,14 @@ Electricity, facility supply enters the Cleaning, disinfection and wastewater ma
 
 Process water enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -2333,12 +2625,14 @@ Process water enters the Cleaning, disinfection and wastewater management bounda
 
 Hot water enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_records`
@@ -2348,12 +2642,14 @@ Hot water enters the Cleaning, disinfection and wastewater management boundary a
 
 Steam enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_records`
@@ -2363,12 +2659,14 @@ Steam enters the Cleaning, disinfection and wastewater management boundary as on
 
 Sodium hydroxide enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2378,12 +2676,14 @@ Sodium hydroxide enters the Cleaning, disinfection and wastewater management bou
 
 Nitric acid enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2393,12 +2693,14 @@ Nitric acid enters the Cleaning, disinfection and wastewater management boundary
 
 Sodium hypochlorite enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2408,12 +2710,14 @@ Sodium hypochlorite enters the Cleaning, disinfection and wastewater management 
 
 Peracetic acid enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2423,12 +2727,14 @@ Peracetic acid enters the Cleaning, disinfection and wastewater management bound
 
 Hydrogen peroxide enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2438,12 +2744,14 @@ Hydrogen peroxide enters the Cleaning, disinfection and wastewater management bo
 
 Benzalkonium chloride enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Benzalkonium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2453,12 +2761,14 @@ Benzalkonium chloride enters the Cleaning, disinfection and wastewater managemen
 
 Sodium carbonate enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Sodium carbonate
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2468,12 +2778,14 @@ Sodium carbonate enters the Cleaning, disinfection and wastewater management bou
 
 Phosphoric acid enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Phosphoric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2483,12 +2795,14 @@ Phosphoric acid enters the Cleaning, disinfection and wastewater management boun
 
 Trisodium phosphate enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Trisodium phosphate
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2498,12 +2812,14 @@ Trisodium phosphate enters the Cleaning, disinfection and wastewater management 
 
 Ferric chloride enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Ferric chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2513,12 +2829,14 @@ Ferric chloride enters the Cleaning, disinfection and wastewater management boun
 
 Calcium hydroxide enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Calcium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2528,12 +2846,14 @@ Calcium hydroxide enters the Cleaning, disinfection and wastewater management bo
 
 Anionic polyacrylamide enters the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Anionic polyacrylamide
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2545,12 +2865,14 @@ Anionic polyacrylamide enters the Cleaning, disinfection and wastewater manageme
 
 Offal-preparation wastewater enters the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Offal-preparation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2560,12 +2882,14 @@ Offal-preparation wastewater enters the Cleaning, disinfection and wastewater ma
 
 Conditioning condensate wastewater enters the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Conditioning condensate wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2575,12 +2899,14 @@ Conditioning condensate wastewater enters the Cleaning, disinfection and wastewa
 
 Glazing wastewater enters the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Glazing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2590,12 +2916,14 @@ Glazing wastewater enters the Cleaning, disinfection and wastewater management b
 
 Defrost wastewater enters the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Defrost wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2613,12 +2941,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Treated process water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Treated process water
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2628,12 +2958,14 @@ Treated process water leaves the Cleaning, disinfection and wastewater managemen
 
 Recovered biogas leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered biogas
 - Flow property / unit: Energy / MJ
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2645,12 +2977,14 @@ Recovered biogas leaves the Cleaning, disinfection and wastewater management bou
 
 Untreated wastewater for off-site treatment leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Untreated wastewater for off-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2660,12 +2994,14 @@ Untreated wastewater for off-site treatment leaves the Cleaning, disinfection an
 
 Primary wastewater-treatment sludge leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Primary wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2675,12 +3011,14 @@ Primary wastewater-treatment sludge leaves the Cleaning, disinfection and wastew
 
 Biological wastewater-treatment sludge leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Biological wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2690,12 +3028,14 @@ Biological wastewater-treatment sludge leaves the Cleaning, disinfection and was
 
 Dissolved-air-flotation grease sludge leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Dissolved-air-flotation grease sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2705,12 +3045,14 @@ Dissolved-air-flotation grease sludge leaves the Cleaning, disinfection and wast
 
 Screened wastewater solids leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Screened wastewater solids
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2720,12 +3062,14 @@ Screened wastewater solids leaves the Cleaning, disinfection and wastewater mana
 
 Spent cleaning solution leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Spent cleaning solution
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2735,12 +3079,14 @@ Spent cleaning solution leaves the Cleaning, disinfection and wastewater managem
 
 Waste high-density polyethylene chemical drum leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste high-density polyethylene chemical drum
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2750,12 +3096,14 @@ Waste high-density polyethylene chemical drum leaves the Cleaning, disinfection 
 
 Waste steel chemical drum leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Waste steel chemical drum
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2767,12 +3115,14 @@ Waste steel chemical drum leaves the Cleaning, disinfection and wastewater manag
 
 Chemical oxygen demand, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2782,12 +3132,14 @@ Chemical oxygen demand, to water leaves the Cleaning, disinfection and wastewate
 
 Biochemical oxygen demand, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Biochemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2797,12 +3149,14 @@ Biochemical oxygen demand, to water leaves the Cleaning, disinfection and wastew
 
 Total nitrogen, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Total nitrogen, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2812,12 +3166,14 @@ Total nitrogen, to water leaves the Cleaning, disinfection and wastewater manage
 
 Ammonium nitrogen, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Ammonium nitrogen, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2827,12 +3183,14 @@ Ammonium nitrogen, to water leaves the Cleaning, disinfection and wastewater man
 
 Nitrate nitrogen, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Nitrate nitrogen, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2842,12 +3200,14 @@ Nitrate nitrogen, to water leaves the Cleaning, disinfection and wastewater mana
 
 Total phosphorus, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Total phosphorus, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2857,12 +3217,14 @@ Total phosphorus, to water leaves the Cleaning, disinfection and wastewater mana
 
 Orthophosphate, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Orthophosphate, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2872,12 +3234,14 @@ Orthophosphate, to water leaves the Cleaning, disinfection and wastewater manage
 
 Suspended solids, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Suspended solids, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2887,12 +3251,14 @@ Suspended solids, to water leaves the Cleaning, disinfection and wastewater mana
 
 Animal fat, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Animal fat, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2902,12 +3268,14 @@ Animal fat, to water leaves the Cleaning, disinfection and wastewater management
 
 Chloride, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Chloride, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2917,12 +3285,14 @@ Chloride, to water leaves the Cleaning, disinfection and wastewater management b
 
 Total dissolved solids, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Total dissolved solids, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2932,12 +3302,14 @@ Total dissolved solids, to water leaves the Cleaning, disinfection and wastewate
 
 Free chlorine, to water leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Free chlorine, to water
 - Flow property / unit: Mass / kg
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2947,12 +3319,14 @@ Free chlorine, to water leaves the Cleaning, disinfection and wastewater managem
 
 Methane, biogenic, to air leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Methane, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2962,12 +3336,14 @@ Methane, biogenic, to air leaves the Cleaning, disinfection and wastewater manag
 
 Carbon dioxide, biogenic, to air leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2977,12 +3353,14 @@ Carbon dioxide, biogenic, to air leaves the Cleaning, disinfection and wastewate
 
 Ammonia, to air leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2992,12 +3370,14 @@ Ammonia, to air leaves the Cleaning, disinfection and wastewater management boun
 
 Hydrogen sulfide, to air leaves the Cleaning, disinfection and wastewater management boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Hydrogen sulfide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3014,12 +3394,14 @@ Hydrogen sulfide, to air leaves the Cleaning, disinfection and wastewater manage
 
 Natural gas enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3029,12 +3411,14 @@ Natural gas enters the On-site fuel combustion and utility generation boundary a
 
 Diesel fuel enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3044,12 +3428,14 @@ Diesel fuel enters the On-site fuel combustion and utility generation boundary a
 
 Liquefied petroleum gas enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3059,12 +3445,14 @@ Liquefied petroleum gas enters the On-site fuel combustion and utility generatio
 
 Fuel oil enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Fuel oil
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3074,12 +3462,14 @@ Fuel oil enters the On-site fuel combustion and utility generation boundary as o
 
 Wood chips enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Wood chips
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3089,12 +3479,14 @@ Wood chips enters the On-site fuel combustion and utility generation boundary as
 
 Recovered biogas enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Recovered biogas
 - Flow property / unit: Energy / MJ
 - Amount rule: Use fuel meters, invoices and stock reconciliation for this exact fuel on the declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3104,12 +3496,14 @@ Recovered biogas enters the On-site fuel combustion and utility generation bound
 
 Process water enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -3119,12 +3513,14 @@ Process water enters the On-site fuel combustion and utility generation boundary
 
 Electricity, facility supply enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility electricity balance for this exact exchange.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -3134,12 +3530,14 @@ Electricity, facility supply enters the On-site fuel combustion and utility gene
 
 Sodium hydroxide enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -3149,12 +3547,14 @@ Sodium hydroxide enters the On-site fuel combustion and utility generation bound
 
 Trisodium phosphate enters the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Trisodium phosphate
 - Flow property / unit: Mass / kg
 - Amount rule: Use issue, concentration and stock records for this exact chemical, converted to pure-substance-equivalent mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -3176,12 +3576,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Steam leaves the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_records`
@@ -3191,12 +3593,14 @@ Steam leaves the On-site fuel combustion and utility generation boundary as one 
 
 Hot water leaves the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_records`
@@ -3206,12 +3610,14 @@ Hot water leaves the On-site fuel combustion and utility generation boundary as 
 
 Heat, onsite supply leaves the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Heat, onsite supply
 - Flow property / unit: Energy / MJ
 - Amount rule: Use a dedicated heat meter or a documented utility balance for this exact steam, hot-water or heat exchange.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_records`
@@ -3221,12 +3627,14 @@ Heat, onsite supply leaves the On-site fuel combustion and utility generation bo
 
 Electricity leaves the On-site fuel combustion and utility generation boundary as one separately quantified product exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility electricity balance for this exact exchange.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -3238,12 +3646,14 @@ Electricity leaves the On-site fuel combustion and utility generation boundary a
 
 Boiler blowdown wastewater leaves the On-site fuel combustion and utility generation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Boiler blowdown wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Use matched flow-meter, sampling, treatment and destination records for this exact wastewater or water-emission stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3253,12 +3663,14 @@ Boiler blowdown wastewater leaves the On-site fuel combustion and utility genera
 
 Spent lubricating oil leaves the On-site fuel combustion and utility generation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Spent lubricating oil
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -3268,12 +3680,14 @@ Spent lubricating oil leaves the On-site fuel combustion and utility generation 
 
 Boiler ash leaves the On-site fuel combustion and utility generation boundary as one separately quantified waste exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Boiler ash
 - Flow property / unit: Mass / kg
 - Amount rule: Use calibrated container weights, dispatch records, product-or-waste status and destination evidence for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -3285,12 +3699,14 @@ Boiler ash leaves the On-site fuel combustion and utility generation boundary as
 
 Carbon dioxide, fossil, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3300,12 +3716,14 @@ Carbon dioxide, fossil, to air leaves the On-site fuel combustion and utility ge
 
 Carbon dioxide, biogenic, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3315,12 +3733,14 @@ Carbon dioxide, biogenic, to air leaves the On-site fuel combustion and utility 
 
 Nitrogen oxides expressed as nitrogen dioxide, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Nitrogen oxides expressed as nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3330,12 +3750,14 @@ Nitrogen oxides expressed as nitrogen dioxide, to air leaves the On-site fuel co
 
 Sulfur oxides expressed as sulfur dioxide, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Sulfur oxides expressed as sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3345,12 +3767,14 @@ Sulfur oxides expressed as sulfur dioxide, to air leaves the On-site fuel combus
 
 Carbon monoxide, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3360,12 +3784,14 @@ Carbon monoxide, to air leaves the On-site fuel combustion and utility generatio
 
 Particulate matter PM10, to air leaves the On-site fuel combustion and utility generation boundary as one separately quantified elementary exchange. Keep its identity, amount, origin or destination separate from every alternative exchange.
 
+Match the net gate mass to the declared poultry species, organ and state.
+
 - Selected flow: Particulate matter PM10, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use direct monitoring or a documented calculation from collected source records for this exact elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming edible poultry offal for the declared species-organ-state key at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -3387,24 +3813,26 @@ Particulate matter PM10, to air leaves the On-site fuel combustion and utility g
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_offal_records` | `offal_receipt_preparation` | exact raw species-organ receipt | lot, supplier and scale records | lot_id; slaughter_source; poultry_species; organ_identity; fatty_liver_status; receipt_time; product_temperature; gross_mass; tare_mass; accepted_mass; rejected_mass | calibrated batch scale plus identity and inspection review | kg | each lot | full reporting period | all represented receipts | aggregate only identical species-organ keys and reconcile dispositions | calibration; receipt; inspection; source dataset |
-| `cp_process_mass_balance` | `offal_receipt_preparation`; `state_conditioning_packaging` | organ inputs, intermediates, trim and product | production and scale records | batch_id; variant_key; input_mass; prepared_mass; trim_mass; reject_mass; glazing_mass; inventory_change | calibrated scales and batch records | kg | each batch or shift | full reporting period | all represented lines | reconcile each species-organ-state key separately before normalization | calibration; batch sheet; balance exception log |
+| `cp_raw_offal_records` | `offal_receipt_preparation` | exact raw species-organ receipt | lot, supplier and scale records | lot_id; slaughter_source; poultry_species; organ_identity; fatty_liver_status; receipt_time; product_temperature; gross_mass; tare_mass; accepted_mass; rejected_mass | calibrated batch scale plus identity and inspection review. aggregate only identical species-organ keys and reconcile dispositions | kg | each lot | full reporting period | all represented receipts | per 1 kg reference flow | calibration; receipt; inspection; source dataset |
+| `cp_process_mass_balance` | `offal_receipt_preparation`; `state_conditioning_packaging` | organ inputs, intermediates, trim and product | production and scale records | batch_id; variant_key; input_mass; prepared_mass; trim_mass; reject_mass; glazing_mass; inventory_change | calibrated scales and batch records. reconcile each species-organ-state key separately before normalization | kg | each batch or shift | full reporting period | all represented lines | per 1 kg reference flow | calibration; batch sheet; balance exception log |
 | `cp_product_release` | `state_conditioning_packaging` | conforming reference product | lot-release records | lot_id; species; organ_identity; market_state; net_mass; product_temperature; glazing_status; package; release_decision | calibrated final scale plus identity, temperature and quality review | kg | each lot | full reporting period | all reference-product lots | sum only released lots sharing the same species-organ-state key | calibration; temperature log; release certificate |
-| `cp_energy_records` | all processes | electricity | meter and utility records | meter_id; timestamp; opening_reading; closing_reading; source; destination | dedicated meter or documented causal share from reconciled site meters | kWh | continuous or billing period | full reporting period | all represented equipment | aggregate electricity separately by process and reconcile imports, generation and transfers | meter calibration; invoice; reconciliation |
-| `cp_heat_records` | all processes | steam, hot water and heat | heat-meter and utility records | meter_id; carrier_identity; temperature; pressure; opening_reading; closing_reading; source; destination | dedicated heat meter or documented utility balance | MJ | continuous or shift | full reporting period | all represented utility circuits | retain every carrier separately and reconcile internal transfers | meter calibration; utility balance |
-| `cp_water_balance` | all processes | process water | water-meter records | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | dedicated meters and documented water balance | m3 | continuous or daily | full reporting period | all represented water circuits | separate external make-up, internal reuse and discharge | meter calibration; balance reconciliation |
-| `cp_material_inventory` | applicable processes | ice, coolant and packaging gas | purchase and stock records | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | material-specific stock reconciliation | kg | each issue and reporting period | full reporting period | all represented stores and dosing points | calculate each exact material separately | invoice; specification; stock record |
-| `cp_refrigerant_balance` | `state_conditioning_packaging` | each refrigerant and emitted component | equipment and service records | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | reporting-period refrigerant mass balance | kg | each service event and reporting period | full reporting period | every represented refrigeration circuit | calculate each refrigerant input and emitted component separately | service invoice; cylinder weight; composition specification |
-| `cp_packaging_inventory` | `state_conditioning_packaging` | each packaging material and scrap | bill of materials, issue and scrap records | material_identity; units_issued; unit_mass; returns; stock_change; scrap_mass; reusable_cycles | item count multiplied by verified unit mass plus stock reconciliation | kg | each batch and reporting period | full reporting period | every represented packaging line | calculate every material and matching scrap stream separately | supplier specification; scale check; issue record |
-| `cp_chemical_inventory` | sanitation and utilities | each named chemical | issue, concentration and stock records | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | stock reconciliation converted to pure-substance-equivalent mass | kg | each issue and reporting period | full reporting period | all represented chemical stores | no aggregation across chemical identities | safety data sheet; concentration test; stock reconciliation |
-| `cp_waste_byproduct_records` | all processes | each co-product and waste | weighed dispatch and treatment records | stream_identity; variant_key; product_or_waste_status; container_tare; gross_mass; net_mass; destination; date | calibrated scale or verified container mass | kg | each transfer | full reporting period | every declared stream and destination | retain each physical identity and status separately | weigh ticket; consignment note; destination evidence |
-| `cp_wastewater_records` | applicable processes | wastewater, sludge and water emissions | flow-meter and laboratory records | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | matched flow measurement and representative sampling | m3; kg | continuous flow and risk-based sampling | full reporting period | every discharge and treatment route | calculate each load from matched volume and concentration; reconcile transfers and sludge | meter calibration; laboratory report; permit record |
-| `cp_air_emissions` | refrigeration, treatment and energy | each direct air emission | monitoring, mass-balance and service records | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | direct monitoring or documented calculation from collected source records | kg | continuous, campaign or service event as applicable | full reporting period | every direct emission source | calculate and report each elementary flow separately | monitoring report; service record; calculation worksheet |
-| `cp_fuel_inventory` | `onsite_energy_generation` | each fuel | fuel meter, invoice and stock records | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | meter or stock reconciliation by fuel | MJ | each delivery and reporting period | full reporting period | every combustion unit | calculate consumption separately for every fuel identity | invoice; tank calibration; fuel specification |
+| `cp_energy_records` | all processes | electricity | meter and utility records | meter_id; timestamp; opening_reading; closing_reading; source; destination | dedicated meter or documented causal share from reconciled site meters. aggregate electricity separately by process and reconcile imports, generation and transfers | kWh | continuous or billing period | full reporting period | all represented equipment | per 1 kg reference flow | meter calibration; invoice; reconciliation |
+| `cp_heat_records` | all processes | steam, hot water and heat | heat-meter and utility records | meter_id; carrier_identity; temperature; pressure; opening_reading; closing_reading; source; destination | dedicated heat meter or documented utility balance. retain every carrier separately and reconcile internal transfers | MJ | continuous or shift | full reporting period | all represented utility circuits | per 1 kg reference flow | meter calibration; utility balance |
+| `cp_water_balance` | all processes | process water | water-meter records | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | dedicated meters and documented water balance. separate external make-up, internal reuse and discharge | m3 | continuous or daily | full reporting period | all represented water circuits | per 1 kg reference flow | meter calibration; balance reconciliation |
+| `cp_material_inventory` | applicable processes | ice, coolant and packaging gas | purchase and stock records | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | material-specific stock reconciliation. calculate each exact material separately | kg | each issue and reporting period | full reporting period | all represented stores and dosing points | per 1 kg reference flow | invoice; specification; stock record |
+| `cp_refrigerant_balance` | `state_conditioning_packaging` | each refrigerant and emitted component | equipment and service records | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | reporting-period refrigerant mass balance. calculate each refrigerant input and emitted component separately | kg | each service event and reporting period | full reporting period | every represented refrigeration circuit | per 1 kg reference flow | service invoice; cylinder weight; composition specification |
+| `cp_packaging_inventory` | `state_conditioning_packaging` | each packaging material and scrap | bill of materials, issue and scrap records | material_identity; units_issued; unit_mass; returns; stock_change; scrap_mass; reusable_cycles | item count multiplied by verified unit mass plus stock reconciliation. calculate every material and matching scrap stream separately | kg | each batch and reporting period | full reporting period | every represented packaging line | per 1 kg reference flow | supplier specification; scale check; issue record |
+| `cp_chemical_inventory` | sanitation and utilities | each named chemical | issue, concentration and stock records | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | stock reconciliation converted to pure-substance-equivalent mass. no aggregation across chemical identities | kg | each issue and reporting period | full reporting period | all represented chemical stores | per 1 kg reference flow | safety data sheet; concentration test; stock reconciliation |
+| `cp_waste_byproduct_records` | all processes | each co-product and waste | weighed dispatch and treatment records | stream_identity; variant_key; product_or_waste_status; container_tare; gross_mass; net_mass; destination; date | calibrated scale or verified container mass. retain each physical identity and status separately | kg | each transfer | full reporting period | every declared stream and destination | per 1 kg reference flow | weigh ticket; consignment note; destination evidence |
+| `cp_wastewater_records` | applicable processes | wastewater, sludge and water emissions | flow-meter and laboratory records | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | matched flow measurement and representative sampling. calculate each load from matched volume and concentration; reconcile transfers and sludge | m3; kg | continuous flow and risk-based sampling | full reporting period | every discharge and treatment route | per 1 kg reference flow | meter calibration; laboratory report; permit record |
+| `cp_air_emissions` | refrigeration, treatment and energy | each direct air emission | monitoring, mass-balance and service records | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | direct monitoring or documented calculation from collected source records. calculate and report each elementary flow separately | kg | continuous, campaign or service event as applicable | full reporting period | every direct emission source | per 1 kg reference flow | monitoring report; service record; calculation worksheet |
+| `cp_fuel_inventory` | `onsite_energy_generation` | each fuel | fuel meter, invoice and stock records | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | meter or stock reconciliation by fuel. calculate consumption separately for every fuel identity | MJ | each delivery and reporting period | full reporting period | every combustion unit | per 1 kg reference flow | invoice; tank calibration; fuel specification |
 
 ### Calculation Rules
 

@@ -35,7 +35,7 @@ The foreground boundary begins when declared photovoltaic cells, modules or lami
 | How much | 1 generator item; rated DC power in Wp or kWp is a mandatory parallel qualifier and intensity denominator, not a replacement for the Tiangong reference property |
 | How well | The product meets the declared nameplate performance, output configuration and applicable design-qualification and safety-conformity specifications; the included component list and test evidence are retained |
 | How long or cycle | One manufacturing and release cycle for one durable product item; service life and degradation assumptions are disclosed for downstream use but no electricity-generation service is included |
-| reference_flow_link | One released product item equals the declared reference amount; all foreground inventory is normalized to that item and also reported per declared kWp where capacity comparison is needed |
+| reference_flow_link | `released_photovoltaic_generator` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The foreground boundary begins when declared photovoltaic cells, modules or lami
 | Required qualifiers | photovoltaic conversion technology; product architecture and module count or active area; rated DC power at the declared rating condition; DC-only or AC-output configuration; nominal voltage and current; integrated inverter, optimiser, transformer, storage and other balance-of-system inclusion or exclusion; total product mass; factory geography and production period; applicable qualification and safety specifications; declared service life and degradation assumption for downstream modelling |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Report one conforming released item. For capacity comparisons, also report results per declared kWp.
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record the received cells, modules, laminates or declared semiconductor feedstoc
 - Amount rule: measured accepted quantity consumed for one released generator item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -123,7 +125,7 @@ Record glass, frames, encapsulants, backsheets, junction components, conductors,
 - Amount rule: measured issued quantity minus returned unused quantity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -138,7 +140,7 @@ Record inverter, optimiser, control, protection, transformer or other electronic
 - Amount rule: measured accepted quantity incorporated in one released product; zero for a DC-only product without integrated electronics
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -155,7 +157,7 @@ Record rejected or damaged components and incoming packaging by treatment route;
 - Amount rule: measured waste dispatched by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -178,8 +180,8 @@ This internal intermediate preserves the item-level component configuration issu
 - Amount rule: one complete accepted kit issued for each assembly start, adjusted for documented substitutions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly start
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
 - Sources:
@@ -207,8 +209,8 @@ Record the internal kit transferred from receipt and any route-specific addition
 - Amount rule: measured kit issues to generator assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 assembled generator
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `jrc-2025-pv-carbon-footprint`
@@ -222,7 +224,7 @@ Include metered assembly-line electricity, climate control, ventilation and allo
 - Amount rule: metered assembly electricity plus allocated common-facility electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per declared kWp of released generator capacity and convertible to one item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -245,7 +247,7 @@ Include fresh water and route-specific process aids used for cleaning, laminatio
 - Amount rule: metered withdrawal and measured material issues less returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared kWp of released generator capacity and convertible to one item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_aid_records`
@@ -274,7 +276,7 @@ Use an elementary water input only for direct environmental withdrawal; purchase
 - Amount rule: measured direct withdrawal not already represented in a purchased water dataset
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_aid_records`
@@ -293,8 +295,8 @@ Record the route-specific assembled DC generator or the photovoltaic conversion 
 - Amount rule: measured assembly completions transferred to the next process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_release`
 - Sources:
@@ -310,7 +312,7 @@ Record broken cells or modules, conductor and frame offcuts, encapsulant and sea
 - Amount rule: measured dispatched waste plus documented inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per declared kWp of released generator capacity and convertible to one item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -335,7 +337,7 @@ Record measured volatile organic compounds, particulates or other direct release
 - Amount rule: measured release or calculation from captured material and a documented method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -356,8 +358,8 @@ Record the tested or assembly-stage DC generator entering integrated electronics
 - Amount rule: measured units transferred into AC integration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 AC-output generator assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ac_integration_records`
 - Sources: `iec-62109-3-2020`
@@ -371,8 +373,8 @@ Record the exact inverter, control, protection, wiring and optional transformer 
 - Amount rule: measured component issues incorporated in one AC-output generator
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 AC-output generator assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ac_integration_records`
 - Sources: `iec-62109-2-2011`; `iec-62109-3-2020`
@@ -386,8 +388,8 @@ Record metered joining, firmware loading, configuration and inspection electrici
 - Amount rule: metered or submetered electricity allocated to AC integration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 AC-output generator assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
 - Sources: `iea-pvps-t12-18-2020`
@@ -413,8 +415,8 @@ This internal intermediate is the complete product configuration before final el
 - Amount rule: measured completed assemblies transferred to qualification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per AC-integration process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ac_integration_records`
 - Sources: `iec-62109-3-2020`
@@ -430,8 +432,8 @@ Record irreparable boards, wiring, protection devices and other electronic scrap
 - Amount rule: measured waste dispatched by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 AC-output generator assembly
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources:
@@ -455,8 +457,8 @@ Record the exact DC or AC product configuration submitted to the release test pl
 - Amount rule: measured units entering qualification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per qualification process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_records`
 - Sources: `iec-61215-1-2021`; `iec-61730-1-2023`; `iec-62109-2-2011`; `iec-62109-3-2020`
@@ -470,8 +472,8 @@ Include energy consumed by flash testing, electrical safety tests, burn-in, clim
 - Amount rule: metered test-bench energy plus allocated conditioning energy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per tested generator item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
 - Sources: `iec-61215-1-2021`; `iec-61730-1-2023`
@@ -497,8 +499,8 @@ Record only items satisfying the declared release criteria; reworked units re-en
 - Amount rule: counted conforming units released from qualification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per qualification process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_records`
 - Sources: `iec-61215-1-2021`; `iec-61730-1-2023`; `iec-62109-2-2011`; `iec-62109-3-2020`
@@ -514,8 +516,8 @@ Record items failing final qualification and not returned to rework, separated b
 - Amount rule: measured irreparable rejects dispatched for treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per tested generator item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources:
@@ -539,8 +541,8 @@ Record the conforming product transferred from qualification without changing it
 - Amount rule: counted conforming units entering packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_release`
 - Sources:
@@ -554,7 +556,7 @@ Record pallets, crates, cartons, films, protective materials, labels and reusabl
 - Amount rule: measured packaging issued per released product, divided by verified trips for reusable packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared kWp of released generator capacity and convertible to one item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -586,10 +588,10 @@ This is the quantitative-reference output. It represents one tested, packaged pr
 
 - Selected flow: PV system `3f66ec10-aedd-4032-baff-5f7764c1670e`
 - Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s)
-- Amount rule: exactly 1 released photovoltaic generator item
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -605,7 +607,7 @@ Record packaging offcuts, damaged packaging and label waste by material and trea
 - Amount rule: measured packing waste dispatched by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 released photovoltaic generator item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -630,21 +632,21 @@ Record direct releases only when measured and when they cross the environment bo
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_receipt`; `generator_assembly` | received and issued components | approved bill of materials, receiving inspection and material issue/return records | product configuration; supplier; lot; component identity; technology; issued quantity; returned quantity; mass; included-component flag | reconcile engineering BOM with warehouse issues, substitutions and cycle counts | kg and Item(s) | each lot, aggregated monthly | representative production period, normally at least 12 consecutive months | every reporting facility and outsourced stage inside the foreground boundary | net issue equals issued minus unused return; normalize by released conforming items | approved BOM revision, supplier trace, calibration or scale record, substitution approval and inventory reconciliation |
-| `cp_energy_records` | `generator_assembly`; `ac_electronics_integration`; `electrical_qualification`; `packing_release` | electricity and other metered energy | meter, submeter, invoice and operating-hour records | meter id; opening and closing reading; energy carrier; process area; operating hours; common-facility share; production count; rated kWp released | collect meter intervals and reconcile with invoices; allocate only residual common use | kWh or carrier-specific unit | monthly or finer | same period as product output | each reporting facility | direct meter use plus documented allocated common use, divided by conforming output | meter calibration, invoice reconciliation, allocation driver and missing-interval log |
-| `cp_water_aid_records` | `generator_assembly` | water and process aids | meter, batch sheet and material issue records | withdrawal; discharge; recirculation; aid identity; issued mass; returned mass; batch; process step | reconcile water balance and chemical issues by batch | m3 and kg | each batch or monthly | same period as product output | each wet-process or assembly facility | fresh withdrawal excludes internal recirculation; net aid use equals issue minus return | meter status, batch sheet, purchase reconciliation and discharge record |
-| `cp_ac_integration_records` | `ac_electronics_integration` | integrated electronics and completed assemblies | configuration, serial-number and work-order records | generator serial; inverter/control/protection identities; firmware; component quantities; DC/AC rating; completion status | serial-level configuration reconciliation | Item(s) and kg | each unit | same period as product output | every integration line | sum incorporated components and completed assemblies by product configuration | approved configuration, serial trace, work order and nonconformance record |
-| `cp_test_records` | `electrical_qualification` | tested units, performance and safety results | calibrated test-bench and release records | serial; test procedure; rating condition; measured power; voltage; current; insulation/safety result; pass, rework or reject status | retain test result linked to product serial and declared specification | Item(s), Wp, V, A and method-specific units | each released unit or justified sampling plan | same period as product output | every release-test location | count only conforming released units; rework is counted once after final pass | calibration certificate, procedure revision, raw result, sampling justification and release signature |
-| `cp_packaging_records` | `packing_release` | outbound packaging | packaging BOM, warehouse issues and reusable-packaging logs | packaging material; mass; issued quantity; product count; reuse cycles; losses | reconcile packaging BOM and dispatch records | kg and trips | each lot, aggregated monthly | same period as product output | each packing site | single-use mass plus reusable mass divided by verified reuse count | packaging specification, scale record, reuse log and dispatch record |
-| `cp_waste_records` | all foreground processes | rejects, scrap, wastewater sludge and packaging waste | waste manifest, scale ticket and internal scrap log | waste identity; material; mass; source process; treatment route; returned-to-supplier flag; date | reconcile internal scrap generation with dispatched waste and inventory change | kg or Item(s) | each dispatch, aggregated monthly | same period as product output | each reporting facility | dispatched waste plus closing-minus-opening stored waste, separated by treatment | scale calibration, waste manifest, contractor receipt and inventory reconciliation |
-| `cp_direct_emissions` | `generator_assembly`; `ac_electronics_integration`; `electrical_qualification` | direct air, water and soil releases | continuous monitor, stack or effluent test, material balance and permit report | substance; compartment; concentration; flow rate; duration; capture; destruction efficiency; method | use measured releases where available; calculations require traceable activity and factor | kg | monitoring interval or batch | same period as product output | each emitting point inside the foreground boundary | integrate concentration and flow over time or apply documented mass balance without double counting captured material | laboratory accreditation, instrument calibration, sampling plan, permit report and calculation worksheet |
-| `cp_output_release` | all foreground processes | intermediates and released reference product | production, transfer, warehouse and shipment records | item count; serial or lot; product configuration; total mass; rated DC power; status; process transfer; release date | reconcile process transfers and finished-goods release | Item(s), kg and kWp | each lot or unit | same period as inputs | each reporting facility | final output is conforming releases adjusted for opening and closing finished-goods inventory | ERP reconciliation, release record, test link and stock count |
+| `cp_component_bom` | `component_receipt`; `generator_assembly` | received and issued components | approved bill of materials, receiving inspection and material issue/return records | product configuration; supplier; lot; component identity; technology; issued quantity; returned quantity; mass; included-component flag | reconcile engineering BOM with warehouse issues, substitutions and cycle counts. net issue equals issued minus unused return; normalize by released conforming items | kg and Item(s) | each lot, aggregated monthly | representative production period, normally at least 12 consecutive months | every reporting facility and outsourced stage inside the foreground boundary | per reference flow | approved BOM revision, supplier trace, calibration or scale record, substitution approval and inventory reconciliation |
+| `cp_energy_records` | `generator_assembly`; `ac_electronics_integration`; `electrical_qualification`; `packing_release` | electricity and other metered energy | meter, submeter, invoice and operating-hour records | meter id; opening and closing reading; energy carrier; process area; operating hours; common-facility share; production count; rated kWp released | collect meter intervals and reconcile with invoices; allocate only residual common use. direct meter use plus documented allocated common use, divided by conforming output | kWh or carrier-specific unit | monthly or finer | same period as product output | each reporting facility | per reference flow | meter calibration, invoice reconciliation, allocation driver and missing-interval log |
+| `cp_water_aid_records` | `generator_assembly` | water and process aids | meter, batch sheet and material issue records | withdrawal; discharge; recirculation; aid identity; issued mass; returned mass; batch; process step | reconcile water balance and chemical issues by batch. fresh withdrawal excludes internal recirculation; net aid use equals issue minus return | m3 and kg | each batch or monthly | same period as product output | each wet-process or assembly facility | per reference flow | meter status, batch sheet, purchase reconciliation and discharge record |
+| `cp_ac_integration_records` | `ac_electronics_integration` | integrated electronics and completed assemblies | configuration, serial-number and work-order records | generator serial; inverter/control/protection identities; firmware; component quantities; DC/AC rating; completion status | serial-level configuration reconciliation. sum incorporated components and completed assemblies by product configuration | Item(s) and kg | each unit | same period as product output | every integration line | per reference flow | approved configuration, serial trace, work order and nonconformance record |
+| `cp_test_records` | `electrical_qualification` | tested units, performance and safety results | calibrated test-bench and release records | serial; test procedure; rating condition; measured power; voltage; current; insulation/safety result; pass, rework or reject status | retain test result linked to product serial and declared specification. count only conforming released units; rework is counted once after final pass | Item(s), Wp, V, A and method-specific units | each released unit or justified sampling plan | same period as product output | every release-test location | per reference flow | calibration certificate, procedure revision, raw result, sampling justification and release signature |
+| `cp_packaging_records` | `packing_release` | outbound packaging | packaging BOM, warehouse issues and reusable-packaging logs | packaging material; mass; issued quantity; product count; reuse cycles; losses | reconcile packaging BOM and dispatch records. single-use mass plus reusable mass divided by verified reuse count | kg and trips | each lot, aggregated monthly | same period as product output | each packing site | per reference flow | packaging specification, scale record, reuse log and dispatch record |
+| `cp_waste_records` | all foreground processes | rejects, scrap, wastewater sludge and packaging waste | waste manifest, scale ticket and internal scrap log | waste identity; material; mass; source process; treatment route; returned-to-supplier flag; date | reconcile internal scrap generation with dispatched waste and inventory change. dispatched waste plus closing-minus-opening stored waste, separated by treatment | kg or Item(s) | each dispatch, aggregated monthly | same period as product output | each reporting facility | per reference flow | scale calibration, waste manifest, contractor receipt and inventory reconciliation |
+| `cp_direct_emissions` | `generator_assembly`; `ac_electronics_integration`; `electrical_qualification` | direct air, water and soil releases | continuous monitor, stack or effluent test, material balance and permit report | substance; compartment; concentration; flow rate; duration; capture; destruction efficiency; method | use measured releases where available; calculations require traceable activity and factor. integrate concentration and flow over time or apply documented mass balance without double counting captured material | kg | monitoring interval or batch | same period as product output | each emitting point inside the foreground boundary | per reference flow | laboratory accreditation, instrument calibration, sampling plan, permit report and calculation worksheet |
+| `cp_output_release` | all foreground processes | intermediates and released reference product | production, transfer, warehouse and shipment records | item count; serial or lot; product configuration; total mass; rated DC power; status; process transfer; release date | reconcile process transfers and finished-goods release. final output is conforming releases adjusted for opening and closing finished-goods inventory | Item(s), kg and kWp | each lot or unit | same period as inputs | each reporting facility | per reference flow | ERP reconciliation, release record, test link and stock count |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_item_normalization` | all inventory rows | normalized amount = period process amount / conforming released generator items in the same represented product configuration | period quantity; released item count; inventory change | amount per released item |  |
+| `calc_item_normalization` | all inventory rows | normalized amount = period process amount / conforming released generator items in the same represented product configuration. For stage intensities multiply by the corresponding starts, assemblies or tested units before dividing by released items. Convert amounts per kWp to amounts per item using the rated DC kWp of the same configuration. Do not divide an item result again. | period quantity; released item count; inventory change | amount per released item |  |
 | `calc_capacity_intensity` | capacity-normalized disclosure | capacity intensity = per-item amount / tested or nameplate rated DC power in kWp for that item configuration | per-item amount; rated DC power in Wp or kWp | amount per kWp | `iea-pvps-t12-18-2020` |
 | `calc_net_material_use` | components, process aids and packaging | net material use = issued quantity - unused returns + opening work-in-process - closing work-in-process | issue, return and inventory records | net consumed mass or item count | `jrc-2025-pv-carbon-footprint` |
 | `calc_shared_utility` | shared energy and water | allocated quantity = shared measured quantity x causal driver share; direct metered use is not allocated again | shared meter; process driver; total driver | allocated process utility | `iea-pvps-t12-18-2020` |

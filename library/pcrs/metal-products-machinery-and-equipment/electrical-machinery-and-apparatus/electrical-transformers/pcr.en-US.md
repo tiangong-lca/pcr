@@ -37,11 +37,11 @@ The product-specific bill of materials and route determine which conditional row
 | How much | Provide the declared rated apparent power in kVA under the declared operating and loading profile |
 | How well | Meet the declared voltage ratio, frequency, phase count, insulation and cooling technology, no-load loss, load loss, impedance, temperature-rise, and applicable performance or conformity requirements |
 | How long or cycle | Operate for the declared reference service life and declared lifetime operating hours or duty cycles; the manufacturing dataset itself ends at the factory gate |
-| reference_flow_link | One complete factory-tested transformer required to provide the declared function |
+| reference_flow_link | `transformer_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Transformer `734249ea-34e6-471b-a05a-f5b26b818167` |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -49,6 +49,8 @@ The product-specific bill of materials and route determine which conditional row
 | Required qualifiers | transformer application; rated apparent power; primary and secondary rated voltages; frequency; phase count; winding conductor metal; magnetic-core technology and grade; liquid-immersed or dry-type insulation system; cooling method; no-load and load losses and their test conditions; impedance; total product mass; factory location and production period; reference service life; lifetime operating and loading profile; included accessories and unpackaged factory-gate state |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference flow comment, the product description, or an equivalent field. The Tiangong reference product supplies category identity only; it does not encode product rating, technology, geography, performance, or service life.
+
+Product and gate — One complete factory-tested transformer required to provide the declared function
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record one specific grain-oriented electrical-steel sheet or strip input used in
 - Amount rule: Product-specific issued mass less traceable unused returns, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -119,7 +121,7 @@ Record amorphous alloy strip only for an amorphous-core design; do not also reco
 - Amount rule: Product-specific issued mass less traceable unused returns, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -134,7 +136,7 @@ Record copper wire when copper conductor is incorporated in transformer windings
 - Amount rule: Product-specific issued copper-wire mass less traceable unused returns, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -149,7 +151,7 @@ Record aluminum wire only when aluminum conductor is incorporated in transformer
 - Amount rule: Product-specific issued aluminum-wire mass less traceable unused returns, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -164,7 +166,7 @@ Record formulated epoxy resin only when it is consumed in a cast-resin or resin-
 - Amount rule: Product-specific net resin mass issued to casting and curing, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -179,7 +181,7 @@ Record electrical insulation paper when incorporated between turns, layers, wind
 - Amount rule: Product-specific issued insulation-paper mass less traceable unused returns, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -194,7 +196,7 @@ Record transformer insulating oil only for a liquid-filled design and include bo
 - Amount rule: Product-specific delivered or issued oil mass less traceable unused return and stock change, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -209,7 +211,7 @@ Record the purchased transformer-specific structural subassembly when it crosses
 - Amount rule: Product-specific received subassembly mass incorporated in one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -224,7 +226,7 @@ Record electricity delivered to the declared manufacturing and factory-test mete
 - Amount rule: Metered manufacturing and factory-test electricity allocated by traceable submeter or documented causal allocation, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -239,7 +241,7 @@ Record gaseous natural gas only when it is burned or otherwise consumed on site 
 - Amount rule: Metered or invoiced site consumption for included manufacturing operations, normalized to one accepted transformer and reported at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -254,7 +256,7 @@ Record industrial oxygen only when oxy-fuel cutting or another identified manufa
 - Amount rule: Metered or cylinder-delivery oxygen volume consumed by included operations, normalized to one accepted transformer at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -269,7 +271,7 @@ Record process water only when water crosses the site boundary for transformer-p
 - Amount rule: Metered or batch-record process-water mass consumed by included operations, normalized to one accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemical_records`
@@ -284,7 +286,7 @@ Record sodium hydroxide only when an alkaline cleaning bath consumes it within t
 - Amount rule: Dry NaOH-equivalent mass from product mass multiplied by documented concentration, normalized to one accepted transformer
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemical_records`
@@ -302,12 +304,14 @@ Record sodium hydroxide only when an alkaline cleaning bath consumes it within t
 
 Record the accepted reference product after factory tests and any rework required for acceptance. Rejected units are not counted as reference output.
 
+Output measurement — One accepted factory-tested transformer.
+
 - Selected flow: Transformer `734249ea-34e6-471b-a05a-f5b26b818167`
-- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` / Item(s); unit group `5beb6eed-33a9-47b8-9ede-1dfe8f679159`
-- Amount rule: One accepted factory-tested transformer
+- Flow property / unit: Number of items `01846770-4cfe-4a25-8ad9-919d8d378345`; unit group `5beb6eed-33a9-47b8-9ede-1dfe8f679159` / Item(s)
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_acceptance`
@@ -324,7 +328,7 @@ Record ferrous offcuts and rejected steel parts leaving the site as post-industr
 - Amount rule: Weighed shipment mass plus documented stock change attributable to the accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -339,7 +343,7 @@ Record copper offcuts and rejected copper winding material leaving the site as c
 - Amount rule: Weighed shipment mass plus documented stock change attributable to the accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -354,7 +358,7 @@ Record aluminum offcuts and rejected aluminum winding material only when the alu
 - Amount rule: Weighed shipment mass plus documented stock change attributable to the accepted transformer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -369,7 +373,7 @@ Record off-spec, spilled, drained, or otherwise discarded mineral transformer in
 - Amount rule: Weighed or volume-to-mass-converted shipment quantity attributable to the accepted liquid-filled transformer, with density and reference conditions documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -386,7 +390,7 @@ Record only direct fossil carbon dioxide crossing from the foreground site to ai
 - Amount rule: Directly measured site emission attributable to included natural-gas combustion and normalized to one accepted transformer; if calculated instead, add a reviewed calculation rule and factor source before use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted factory-tested transformer
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -403,16 +407,18 @@ Record only direct fossil carbon dioxide crossing from the foreground site to ai
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | `transformer_manufacturing` | material and purchased-subassembly inputs | purchase, warehouse issue, return, stock and bill-of-material records | material identity; supplier; lot; received mass; issued mass; unused return; opening and closing stock; product serial or batch; route applicability | Reconcile purchasing and stores records to the product-specific bill of materials and production order | kg | Each receipt and production order | Representative continuous production period, normally at least 12 months unless justified | All included manufacturing buildings and stores at the declared site | Net input equals receipts plus opening stock minus returns, closing stock and documented transfers; normalize to accepted units | Calibrated scale records; invoices; material certificates; stock reconciliation; bill-of-material revision |
-| `cp_utility_records` | `transformer_manufacturing` | electricity, natural gas and industrial oxygen inputs | meter, invoice and cylinder-delivery records | meter id; opening and closing readings; energy or gas quantity; reference conditions; delivery quantity; process area; production period; allocation driver | Prefer process or production-area submeters; reconcile to site invoices and delivery records | MJ for electricity; m3 for gases | Meter interval or each delivery, aggregated monthly | Same production period as accepted product output | All included production and factory-test meters | Subtract excluded loads, apply documented causal allocation, and divide by accepted transformer count | Meter calibration; invoice reconciliation; meter map; excluded-load log |
-| `cp_water_chemical_records` | `transformer_manufacturing` | process water and sodium hydroxide inputs | water-meter, batch make-up and chemical issue records | water volume or mass; chemical product mass; NaOH concentration; bath make-up; bath disposal; production order; density conversion | Read meters and cleaning-bath records; calculate dry NaOH-equivalent from supplied product mass and concentration | kg | Each batch or meter interval, aggregated monthly | Same production period as accepted product output | Included cleaning and testing operations | Sum net input, document reuse and stock change, and normalize to accepted transformer count | Meter calibration; concentration certificate; batch sheet; stock reconciliation |
+| `cp_material_balance` | `transformer_manufacturing` | material and purchased-subassembly inputs | purchase, warehouse issue, return, stock and bill-of-material records | material identity; supplier; lot; received mass; issued mass; unused return; opening and closing stock; product serial or batch; route applicability | Reconcile purchasing and stores records to the product-specific bill of materials and production order. Net input equals receipts plus opening stock minus returns, closing stock and documented transfers; normalize to accepted units | kg | Each receipt and production order | Representative continuous production period, normally at least 12 months unless justified | All included manufacturing buildings and stores at the declared site | per reference flow | Calibrated scale records; invoices; material certificates; stock reconciliation; bill-of-material revision |
+| `cp_utility_records` | `transformer_manufacturing` | electricity, natural gas and industrial oxygen inputs | meter, invoice and cylinder-delivery records | meter id; opening and closing readings; energy or gas quantity; reference conditions; delivery quantity; process area; production period; allocation driver | Prefer process or production-area submeters; reconcile to site invoices and delivery records. Subtract excluded loads, apply documented causal allocation, and divide by accepted transformer count | MJ for electricity; m3 for gases | Meter interval or each delivery, aggregated monthly | Same production period as accepted product output | All included production and factory-test meters | per reference flow | Meter calibration; invoice reconciliation; meter map; excluded-load log |
+| `cp_water_chemical_records` | `transformer_manufacturing` | process water and sodium hydroxide inputs | water-meter, batch make-up and chemical issue records | water volume or mass; chemical product mass; NaOH concentration; bath make-up; bath disposal; production order; density conversion | Read meters and cleaning-bath records; calculate dry NaOH-equivalent from supplied product mass and concentration. Sum net input, document reuse and stock change, and normalize to accepted transformer count | kg | Each batch or meter interval, aggregated monthly | Same production period as accepted product output | Included cleaning and testing operations | per reference flow | Meter calibration; concentration certificate; batch sheet; stock reconciliation |
 | `cp_product_acceptance` | `transformer_manufacturing` | accepted transformer output | production order and factory acceptance test record | serial number; product model; acceptance status; rated power; voltages; frequency; phases; losses; impedance; insulation and cooling system; total mass; accessories | Count only units with completed acceptance records and link each unit to its product configuration | Item(s) and kg | Each unit | Same production period as inventory records | Declared factory and test bay | Count accepted units and retain product-level qualifiers; normalize inventory to one accepted unit | Signed acceptance record; calibrated test equipment; weigh record; configuration release |
-| `cp_waste_records` | `transformer_manufacturing` | steel, copper, aluminum and waste insulating-oil outputs | waste container, scale, shipment, stock and treatment records | waste identity; source operation; container; gross and tare mass; stock change; shipment date; destination; treatment route | Weigh each shipment or container and reconcile opening and closing waste stock | kg | Each container or shipment, aggregated monthly | Same production period as accepted product output | All included production and waste-storage areas | Net waste equals shipments plus closing stock minus opening stock and documented incoming transfers; allocate by source records and normalize to accepted units | Scale calibration; waste manifest; carrier receipt; stock reconciliation; photographs or contamination classification |
-| `cp_direct_emissions` | `transformer_manufacturing` | direct fossil carbon dioxide output | stack or exhaust measurement record | source id; fuel-consuming operation; concentration; flow rate; sampling duration; operating hours; fossil attribution; production period | Use calibrated direct measurement covering included on-site combustion; calculated values require a separately reviewed rule and factor source | kg | Each test or continuous interval according to monitoring system | Representative operating period aligned with production | Every included combustion source | Integrate measured mass over operating time, apply documented production allocation, and normalize to accepted units | Calibration; sampling report; operating log; source inventory; fossil-origin evidence |
+| `cp_waste_records` | `transformer_manufacturing` | steel, copper, aluminum and waste insulating-oil outputs | waste container, scale, shipment, stock and treatment records | waste identity; source operation; container; gross and tare mass; stock change; shipment date; destination; treatment route | Weigh each shipment or container and reconcile opening and closing waste stock. Net waste equals shipments plus closing stock minus opening stock and documented incoming transfers; allocate by source records and normalize to accepted units | kg | Each container or shipment, aggregated monthly | Same production period as accepted product output | All included production and waste-storage areas | per reference flow | Scale calibration; waste manifest; carrier receipt; stock reconciliation; photographs or contamination classification |
+| `cp_direct_emissions` | `transformer_manufacturing` | direct fossil carbon dioxide output | stack or exhaust measurement record | source id; fuel-consuming operation; concentration; flow rate; sampling duration; operating hours; fossil attribution; production period | Use calibrated direct measurement covering included on-site combustion; calculated values require a separately reviewed rule and factor source. Integrate measured mass over operating time, apply documented production allocation, and normalize to accepted units | kg | Each test or continuous interval according to monitoring system | Representative operating period aligned with production | Every included combustion source | per reference flow | Calibration; sampling report; operating log; source inventory; fossil-origin evidence |
 
 ### Calculation Rules
 

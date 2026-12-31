@@ -35,11 +35,11 @@ Raw cane or beet sugar sold without further refining, molasses sold as the princ
 | How much | 1,000 kg net refined sugar, excluding packaging |
 | How well | Conforming to the declared refined sugar subtype and applicable product specification; for the UUID-backed soft white representative, declare sucrose plus invert sugar content, moisture or loss on drying, colour, and additives |
 | How long or cycle | One production campaign represented by the reporting period; no use-duration function is assigned to this intermediate food product |
-| reference_flow_link | `crystallization_finishing.refined_sugar_output` |
+| reference_flow_link | `refined_sugar_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net refined sugar at the declared gate |
+| Reference amount | 1000 |
 | Reference product flow | Soft white sugar `d3dfedfb-7d93-4553-aba3-02940edaf6aa` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Raw cane or beet sugar sold without further refining, molasses sold as the princ
 | Required qualifiers | refined sugar subtype; cane, beet, or mixed origin; production route; starting feedstock state; sucrose or polarisation specification; moisture or loss on drying; colour grade; additive status; packaging inclusion; plant gate; geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. Codex CXS 212-1999 supplies the product-description and quality context; local legal or customer specifications may be stricter and shall then be identified.
+
+Product and gate — `crystallization_finishing.refined_sugar_output`
+
+Quantity basis — 1,000 kg net refined sugar at the declared gate
 
 ## 4. Measurement and Unit Rules
 
@@ -101,12 +105,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record sugar beets, raw cane or beet sugar, or another declared intermediate entering the first foreground operation. The input identity and amount shall be supported by receipt and inventory records.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Route-specific sugar feedstock; select a Tiangong product flow matching the declared state and origin
 - Flow property / unit: Mass / kg
 - Amount rule: measured net feedstock received and consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -116,12 +122,14 @@ Record sugar beets, raw cane or beet sugar, or another declared intermediate ent
 
 Record externally supplied water used for beet washing and extraction or raw-sugar melting, net of internal recirculation.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Process water matching the actual supply source
 - Flow property / unit: Volume / m3
 - Amount rule: metered or balance-derived external water supplied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -139,12 +147,14 @@ Record externally supplied water used for beet washing and extraction or raw-sug
 
 Record metered electricity used by receiving, conveying, washing, slicing, extraction, melting, and associated pumps within this process.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Electricity supply matching plant voltage and geography
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered consumption or allocated plant meter balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -170,12 +180,14 @@ Record metered electricity used by receiving, conveying, washing, slicing, extra
 
 Record the route-specific liquor passed to purification, together with solids or sucrose concentration and measurement basis.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Prepared sugar liquor matching the actual intermediate state
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer or calculated tank mass from volume and density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_liquor`
@@ -185,12 +197,14 @@ Record the route-specific liquor passed to purification, together with solids or
 
 Record a separately used beet pulp or other marketed residue as a co-product; classify material without a product use as waste instead.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Route-specific pulp or recoverable residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass with dry-matter or moisture disclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -202,12 +216,14 @@ Record a separately used beet pulp or other marketed residue as a co-product; cl
 
 Record stones, soil, screenings, off-specification feedstock, and other wastes leaving preparation.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Route-specific preparation waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment or container mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -225,12 +241,14 @@ Record stones, soil, screenings, off-specification feedstock, and other wastes l
 
 Record the prepared liquor transferred from the route-specific preparation process without double counting internal transfers as external inputs.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Prepared sugar liquor matching `prepared_sugar_liquor`
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer or calculated tank mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_liquor`
@@ -240,12 +258,14 @@ Record the prepared liquor transferred from the route-specific preparation proce
 
 Record lime, carbon dioxide, acids, alkalis, adsorbents, filter aids, ion-exchange regenerants, and other aids actually consumed, each as a separate exchange in the produced dataset.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Chemical-specific product flow matching the purchased material
 - Flow property / unit: Mass / kg
 - Amount rule: stock change plus receipts minus closing stock, corrected for transfers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -255,12 +275,14 @@ Record lime, carbon dioxide, acids, alkalis, adsorbents, filter aids, ion-exchan
 
 Record electricity, fuels, heat, and steam as separate flows. Preserve the metered form and account for any on-site combined heat and power system consistently.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Utility-specific product flows matching geography and technology
 - Flow property / unit: Energy / kWh for electricity and MJ for fuels, heat, or steam
 - Amount rule: metered consumption or documented energy balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -286,12 +308,14 @@ Record electricity, fuels, heat, and steam as separate flows. Preserve the meter
 
 Record the concentrated liquor sent to crystallisation, including mass, dry matter or soluble solids, sucrose concentration, and transfer period.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Concentrated purified sugar liquor matching the route
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer or calculated tank mass from volume, density, and concentration records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_liquor`
@@ -301,12 +325,14 @@ Record the concentrated liquor sent to crystallisation, including mass, dry matt
 
 Record condensate exported as a useful product; internal reuse remains an internal loop documented in the water balance.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Recovered process condensate
 - Flow property / unit: Volume / m3
 - Amount rule: metered condensate exported from the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -318,12 +344,14 @@ Record condensate exported as a useful product; internal reuse remains an intern
 
 Record each residue separately and distinguish marketed co-products from waste sent to recovery, treatment, or disposal.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Residue-specific waste or product flow according to actual destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass with moisture or dry-matter disclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -341,12 +369,14 @@ Record each residue separately and distinguish marketed co-products from waste s
 
 Record the concentrated liquor transferred into crystallisation and reconcile it with the output from purification and concentration.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Concentrated purified sugar liquor matching `concentrated_liquor`
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer or calculated tank mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_liquor`
@@ -356,12 +386,14 @@ Record the concentrated liquor transferred into crystallisation and reconcile it
 
 Record electricity, fuels, heat, and steam for crystallisation, centrifugation, drying, cooling, conditioning, and bulk handling as separate utility flows.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Utility-specific product flows matching geography and technology
 - Flow property / unit: Energy / kWh for electricity and MJ for fuels, heat, or steam
 - Amount rule: metered consumption or documented energy balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -379,12 +411,14 @@ Record electricity, fuels, heat, and steam for crystallisation, centrifugation, 
 
 Record conforming refined sugar at the declared gate. The actual product subtype shall be declared even when the representative Tiangong flow is used.
 
+Output measurement — fixed reference amount of 1,000 kg net refined sugar. Source basis — 1,000 kg net refined sugar at the declared gate.
+
 - Selected flow: Soft white sugar `d3dfedfb-7d93-4553-aba3-02940edaf6aa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg net refined sugar
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net refined sugar at the declared gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-212-1999`
@@ -393,12 +427,14 @@ Record conforming refined sugar at the declared gate. The actual product subtype
 
 Record final molasses or other mother-liquor co-product when it leaves the foreground system for a beneficial use.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Molasses product flow matching cane or beet origin and state
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched mass with dry-matter or moisture disclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -418,12 +454,14 @@ Record final molasses or other mother-liquor co-product when it leaves the foreg
 
 Record material that leaves the product system as waste; internally reworked sugar remains an internal loop and shall not be double counted.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Sugar-containing production waste matching the actual destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment or container mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -435,12 +473,14 @@ Record material that leaves the product system as waste; internally reworked sug
 
 Record measured or calculated particulate matter released after abatement from drying, cooling, conveying, and handling; do not report captured dust as an elementary emission.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Particulate-matter elementary flow matching the reported size fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured concentration multiplied by dry-gas flow and operating time, or a documented site emission inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -456,12 +496,14 @@ Record measured or calculated particulate matter released after abatement from d
 
 Record each primary, secondary, and tertiary packaging material supplied with the product, including reusable packaging and pallet accounting where applicable.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Material-specific packaging product flow
 - Flow property / unit: Mass / kg or item count with measured mass conversion
 - Amount rule: packaging bill of materials minus documented reusable returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -481,12 +523,14 @@ Record each primary, secondary, and tertiary packaging material supplied with th
 
 Record damaged bags, films, cartons, pallets, and other packaging wastes generated before the plant gate.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Material-specific packaging waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment or stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -504,12 +548,14 @@ Record damaged bags, films, cartons, pallets, and other packaging wastes generat
 
 Record electricity, aeration energy, chemicals, and externally supplied treatment materials used by the on-site system as separate product flows.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Utility- and chemical-specific product flows
 - Flow property / unit: Energy or mass property / flow-specific unit
 - Amount rule: metered consumption and stock records attributable to refinery wastewater
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -521,12 +567,14 @@ Record electricity, aeration energy, chemicals, and externally supplied treatmen
 
 Record the wastewater volume and relevant pollutant loads entering on-site or external treatment.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Sugar-refinery wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge to treatment, reconciled with the site water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -552,12 +600,14 @@ Record the wastewater volume and relevant pollutant loads entering on-site or ex
 
 Record sludge and separated solids sent to recovery, treatment, or disposal, with dry-matter content and destination.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Wastewater-treatment sludge matching actual classification
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass with dry-matter disclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -569,12 +619,14 @@ Record sludge and separated solids sent to recovery, treatment, or disposal, wit
 
 Record discharged water and relevant pollutant loads, including COD or TOC, total nitrogen, total phosphorus, and suspended solids when applicable to the permit and site inventory.
 
+Source basis — per 1,000 kg net refined sugar output.
+
 - Selected flow: Substance-specific elementary flows to water
 - Flow property / unit: Mass / kg pollutant; water volume / m3 reported separately
 - Amount rule: measured concentration multiplied by discharge volume over the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net refined sugar output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -592,18 +644,20 @@ Record discharged water and relevant pollutant loads, including COD or TOC, tota
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `feedstock_preparation`; `purification_concentration` | feedstock and process-aid inputs | weighbridge, invoice, stock ledger, batch sheet | date; material id; supplier; gross mass; tare; net mass; opening stock; receipts; closing stock; moisture if relevant | calibrated scale plus stock reconciliation | kg | each receipt and monthly reconciliation | complete reporting period | all included lines and warehouses | sum net consumed mass, then normalize by conforming refined sugar output | scale calibration; invoice and stock reconciliation; missing-record log |
-| `cp_water_balance` | all included processes | water withdrawal, purchase, reuse, condensate, wastewater, discharge | water-meter and water-balance record | meter id; timestamp; source or destination; volume; meter status; estimated downtime | calibrated meters plus documented balance for unmetered branches | m3 | daily or campaign total, monthly reconciliation | complete reporting period | all included water nodes | external input and discharge totals minus documented internal recirculation | meter calibration; closure residual; downtime estimate record |
-| `cp_energy_records` | all included processes | electricity, fuels, heat, and steam | meter, invoice, and energy-balance record | meter id; timestamp; energy carrier; quantity; unit; supplier; lower or higher heating value basis; CHP export | sub-meter, invoice, or documented plant energy balance | kWh; MJ; kg or m3 fuel with conversion factor | continuous or invoice period; monthly reconciliation | complete reporting period | all included production and utility systems | preserve carriers separately and normalize each to refined sugar output | meter calibration; invoices; conversion-factor source; energy-balance closure |
-| `cp_intermediate_liquor` | `feedstock_preparation`; `purification_concentration`; `crystallization_finishing` | prepared and concentrated liquor transfers | inter-process transfer and laboratory record | tank id; batch; mass or volume; density; temperature; dry matter or soluble solids; sucrose concentration | calibrated tank or flow measurement plus laboratory test | kg; m3; % | each batch or continuous total | complete reporting period | every transfer between included stages | convert volume to mass with matched density and reconcile stage transfers | instrument calibration; laboratory method; batch linkage; balance residual |
-| `cp_output_mass` | all included processes | refined sugar, co-products, residues, and wastes | dispatch, scale, and waste record | product or waste id; destination; gross mass; tare; net mass; moisture or dry matter; disposition | calibrated scale, dispatch record, and waste manifest | kg | each batch or shipment | complete reporting period | all included output points | sum by product identity and destination; normalize to refined sugar output | scale calibration; dispatch or waste documentation; moisture test |
-| `cp_direct_emissions` | `crystallization_finishing`; `wastewater_treatment` | air and water emissions | monitoring and emissions-calculation record | source id; sample time; concentration; gas or water flow; operating hours; method; detection limit; abatement status | direct monitoring or permit-compliant calculation | kg pollutant; mg/Nm3; mg/L; m3 | permit frequency and campaign coverage | representative operating conditions across the reporting period | every relevant discharge point | concentration times measured flow and time, with non-detect handling disclosed | accredited test report; flow-meter calibration; permit record; calculation sheet |
-| `cp_packaging_records` | `packaging` | packaging materials and losses | packaging bill-of-materials and reconciliation record | packaging code; material; item count; unit mass; purchased mass; returned units; waste mass | bill of materials, purchase records, item weighing, and waste reconciliation | kg; item | each packaging specification and monthly total | complete reporting period | all packaging supplied with the declared product | item count times verified unit mass, adjusted for returns and losses | specification; sample-weigh record; purchase and waste reconciliation |
-| `cp_treatment_records` | `wastewater_treatment` | treatment inputs, sludge, and operating data | treatment operations and waste record | treatment train; utility or chemical id; quantity; sludge mass; moisture; uptime; bypass | meters, dosing logs, laboratory records, and waste manifests | flow-specific | daily or batch, monthly reconciliation | complete reporting period | on-site treatment serving included operations | sum attributable inputs and outputs; disclose shared-treatment allocation | meter and dosing calibration; laboratory QA; bypass and maintenance log |
+| `cp_material_mass` | `feedstock_preparation`; `purification_concentration` | feedstock and process-aid inputs | weighbridge, invoice, stock ledger, batch sheet | date; material id; supplier; gross mass; tare; net mass; opening stock; receipts; closing stock; moisture if relevant | calibrated scale plus stock reconciliation. sum net consumed mass, then normalize by conforming refined sugar output | kg | each receipt and monthly reconciliation | complete reporting period | all included lines and warehouses | per 1000 kg reference flow | scale calibration; invoice and stock reconciliation; missing-record log |
+| `cp_water_balance` | all included processes | water withdrawal, purchase, reuse, condensate, wastewater, discharge | water-meter and water-balance record | meter id; timestamp; source or destination; volume; meter status; estimated downtime | calibrated meters plus documented balance for unmetered branches. external input and discharge totals minus documented internal recirculation | m3 | daily or campaign total, monthly reconciliation | complete reporting period | all included water nodes | per 1000 kg reference flow | meter calibration; closure residual; downtime estimate record |
+| `cp_energy_records` | all included processes | electricity, fuels, heat, and steam | meter, invoice, and energy-balance record | meter id; timestamp; energy carrier; quantity; unit; supplier; lower or higher heating value basis; CHP export | sub-meter, invoice, or documented plant energy balance. preserve carriers separately and normalize each to refined sugar output | kWh; MJ; kg or m3 fuel with conversion factor | continuous or invoice period; monthly reconciliation | complete reporting period | all included production and utility systems | per 1000 kg reference flow | meter calibration; invoices; conversion-factor source; energy-balance closure |
+| `cp_intermediate_liquor` | `feedstock_preparation`; `purification_concentration`; `crystallization_finishing` | prepared and concentrated liquor transfers | inter-process transfer and laboratory record | tank id; batch; mass or volume; density; temperature; dry matter or soluble solids; sucrose concentration | calibrated tank or flow measurement plus laboratory test. convert volume to mass with matched density and reconcile stage transfers | kg; m3; % | each batch or continuous total | complete reporting period | every transfer between included stages | per 1000 kg reference flow | instrument calibration; laboratory method; batch linkage; balance residual |
+| `cp_output_mass` | all included processes | refined sugar, co-products, residues, and wastes | dispatch, scale, and waste record | product or waste id; destination; gross mass; tare; net mass; moisture or dry matter; disposition | calibrated scale, dispatch record, and waste manifest. sum by product identity and destination; normalize to refined sugar output | kg | each batch or shipment | complete reporting period | all included output points | per 1000 kg reference flow | scale calibration; dispatch or waste documentation; moisture test |
+| `cp_direct_emissions` | `crystallization_finishing`; `wastewater_treatment` | air and water emissions | monitoring and emissions-calculation record | source id; sample time; concentration; gas or water flow; operating hours; method; detection limit; abatement status | direct monitoring or permit-compliant calculation. concentration times measured flow and time, with non-detect handling disclosed | kg pollutant; mg/Nm3; mg/L; m3 | permit frequency and campaign coverage | representative operating conditions across the reporting period | every relevant discharge point | per 1000 kg reference flow | accredited test report; flow-meter calibration; permit record; calculation sheet |
+| `cp_packaging_records` | `packaging` | packaging materials and losses | packaging bill-of-materials and reconciliation record | packaging code; material; item count; unit mass; purchased mass; returned units; waste mass | bill of materials, purchase records, item weighing, and waste reconciliation. item count times verified unit mass, adjusted for returns and losses | kg; item | each packaging specification and monthly total | complete reporting period | all packaging supplied with the declared product | per 1000 kg reference flow | specification; sample-weigh record; purchase and waste reconciliation |
+| `cp_treatment_records` | `wastewater_treatment` | treatment inputs, sludge, and operating data | treatment operations and waste record | treatment train; utility or chemical id; quantity; sludge mass; moisture; uptime; bypass | meters, dosing logs, laboratory records, and waste manifests. sum attributable inputs and outputs; disclose shared-treatment allocation | flow-specific | daily or batch, monthly reconciliation | complete reporting period | on-site treatment serving included operations | per 1000 kg reference flow | meter and dosing calibration; laboratory QA; bypass and maintenance log |
 | `cp_product_quality` | `crystallization_finishing` | refined sugar specification | laboratory and product-release record | lot; subtype; polarisation or sucrose result; invert sugar; moisture or loss on drying; colour; ash; additives; test method | representative laboratory sampling and product release records | test-specific | each lot or statistically justified composite | all product represented by the dataset | all finished-product sampling and release points | production-weighted result and pass/fail by declared specification | laboratory method; calibration; sample plan; release certificate |
 
 ### Calculation Rules

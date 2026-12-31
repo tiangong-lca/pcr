@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of released title sets, including declared retail enclosures and inserts; equivalent set count is 1 / m_set, where m_set is measured kg per complete set"
   how_well: "Correct edition, language, abridgement status, chapter sequence and declared playback compatibility; all required carriers present and accepted under the documented verification plan"
   how_long_or_cycle: "One production release event; declare D hours of recorded content at normal playback speed; D is not service life or the number of listening cycles"
-  reference_flow_link: "audiobook_output; apply normalize_release and retain complete-set counts"
+  reference_flow_link: "audiobook_output"
 system_boundary:
   rules:
     - rule_id: boundary_start
@@ -120,13 +120,13 @@ process_inventory:
           name: "Unrecorded CD-R"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when the job writes the audiobook onto purchased unrecorded CD-R discs. Record manufactured disc mass including its recording and protective layers; supplier production belongs in the upstream link."
+          description: "inclusion_condition: Include when the job writes the audiobook onto purchased unrecorded CD-R discs. Record manufactured disc mass including its recording and protective layers; supplier production belongs in the upstream link. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -139,13 +139,13 @@ process_inventory:
           name: "Blank magnetic audio cassette"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when the job duplicates audio onto purchased assembled blank cassettes. Weigh the complete cassette with tape and integral housing; record playing length and tape formulation as supplier qualifiers."
+          description: "inclusion_condition: Include when the job duplicates audio onto purchased assembled blank cassettes. Weigh the complete cassette with tape and integral housing; record playing length and tape formulation as supplier qualifiers. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -158,13 +158,13 @@ process_inventory:
           name: "Blank USB flash-memory cartridge"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when the job loads audio files onto purchased blank USB flash-memory cartridges. Record the complete manufactured cartridge mass and capacity; semiconductor manufacture is upstream, and the cartridge is not a playback device."
+          description: "inclusion_condition: Include when the job loads audio files onto purchased blank USB flash-memory cartridges. Record the complete manufactured cartridge mass and capacity; semiconductor manufacture is upstream, and the cartridge is not a playback device. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -179,13 +179,13 @@ process_inventory:
           flow_ref:
             uuid: "866db10b-a6d4-4204-93b9-efd59499e22b"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when prerecorded audiobook copies are purchased for final assembly or packing. Declare the supplier-stage state and included packaging. Count neither its existing enclosure nor its already completed recording operations a second time."
+          description: "inclusion_condition: Include when prerecorded audiobook copies are purchased for final assembly or packing. Declare the supplier-stage state and included packaging. Count neither its existing enclosure nor its already completed recording operations a second time. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -198,13 +198,13 @@ process_inventory:
           name: "Polystyrene compact-disc jewel case"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when a separately purchased polystyrene jewel case is fitted to the released set. Measure the finished case with its integral tray, not resin feedstock. Exclude enclosures already included in purchased recorded-copy mass."
+          description: "inclusion_condition: Include when a separately purchased polystyrene jewel case is fitted to the released set. Measure the finished case with its integral tray, not resin feedstock. Exclude enclosures already included in purchased recorded-copy mass. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -216,13 +216,13 @@ process_inventory:
           name: "Paperboard compact-disc sleeve"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when a separately supplied paperboard sleeve is used for the declared set configuration. Record finished sleeve mass and printing state. Do not add its embedded paperboard or ink again."
+          description: "inclusion_condition: Include when a separately supplied paperboard sleeve is used for the declared set configuration. Record finished sleeve mass and printing state. Do not add its embedded paperboard or ink again. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -236,13 +236,13 @@ process_inventory:
           flow_ref:
             uuid: "b4681b7b-ff95-4df8-804a-fff06aa3c3aa"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include when a separately purchased printed paper instruction insert accompanies the set. Measure the finished printed insert. Printing is upstream unless explicitly included within an expanded foreground boundary."
+          description: "inclusion_condition: Include when a separately purchased printed paper instruction insert accompanies the set. Measure the finished printed insert. Printing is upstream unless explicitly included within an expanded foreground boundary. Calculation — Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_material, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -256,13 +256,13 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group: Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include all purchased electricity attributable to the declared copying, verification and assembly module. Use job and support-load records; supplier grid generation is represented only by the electricity supply dataset."
+          description: "inclusion_condition: Include all purchased electricity attributable to the declared copying, verification and assembly module. Use job and support-load records; supplier grid generation is represented only by the electricity supply dataset. Calculation — Collect this exchange under cp_energy, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_energy, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -281,14 +281,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "866db10b-a6d4-4204-93b9-efd59499e22b"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include the accepted complete title sets released during the reporting period. Q includes the declared retail enclosure and insert mass. Rejects and incomplete sets are excluded from accepted Q; normalization to one kilogram is an identity, not an empirical yield."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "inclusion_condition: Include the accepted complete title sets released during the reporting period. Q includes the declared retail enclosure and insert mass. Rejects and incomplete sets are excluded from accepted Q; normalization to one kilogram is an identity, not an empirical yield. Output measurement — Collect accepted released mass Q under cp_release; normalize_release gives Q / Q = 1 kg."
           amount:
-            expression: "Collect accepted released mass Q under cp_release; normalize_release gives Q / Q = 1 kg."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -302,13 +302,13 @@ process_inventory:
           name: "Waste recorded optical compact disc"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include recorded optical discs discarded after failed copying, verification or handling and leaving the boundary. Weigh the composite disc separately from its case. Keep internally retried discs out of transferred waste until actually discarded."
+          description: "inclusion_condition: Include recorded optical discs discarded after failed copying, verification or handling and leaving the boundary. Weigh the composite disc separately from its case. Keep internally retried discs out of transferred waste until actually discarded. Calculation — Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -321,13 +321,13 @@ process_inventory:
           name: "Waste magnetic audio cassette"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include complete audio cassettes rejected and transferred as waste. Measure cassette and tape together as one composite waste object; do not substitute a generic plastic-waste identity."
+          description: "inclusion_condition: Include complete audio cassettes rejected and transferred as waste. Measure cassette and tape together as one composite waste object; do not substitute a generic plastic-waste identity. Calculation — Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -340,13 +340,13 @@ process_inventory:
           name: "Waste USB flash-memory cartridge"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include failed flash-memory cartridges permanently discarded and transferred to treatment. Separate waste treatment transfers from supplier returns for repair and from reusable cartridges retained on site."
+          description: "inclusion_condition: Include failed flash-memory cartridges permanently discarded and transferred to treatment. Separate waste treatment transfers from supplier returns for repair and from reusable cartridges retained on site. Calculation — Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -361,13 +361,13 @@ process_inventory:
           flow_ref:
             uuid: "6b6f1025-cb6a-4c9d-9947-7726c4307a76"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include discarded printed paper inserts leaving the module as a segregated paper waste stream. Measure by transfer lot and retain contamination and destination information."
+          description: "inclusion_condition: Include discarded printed paper inserts leaving the module as a segregated paper waste stream. Measure by transfer lot and retain contamination and destination information. Calculation — Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -381,13 +381,13 @@ process_inventory:
           flow_ref:
             uuid: "72270223-04b1-4986-a546-94e5a0821317"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group: Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "inclusion_condition: Include damaged or surplus paperboard sleeves discarded and leaving the module. Keep paperboard waste separate from printed-paper inserts and account for waste-storage changes."
+          description: "inclusion_condition: Include damaged or surplus paperboard sleeves discarded and leaving the module. Keep paperboard waste separate from printed-paper inserts and account for waste-storage changes. Calculation — Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
           amount:
-            expression: "Collect this exchange under cp_waste, apply stock or allocation corrections, then divide by accepted released mass Q using normalize_release."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg released complete audiobook sets, including declared retail packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -434,24 +434,24 @@ dataset_production:
       flow_role: "Each carrier and packaging component"
       record_type: "Stock and weighing record"
       raw_fields: "Row id; lot; component specification; opening stock; receipts; closing stock; returns; issued count; sampled unit mass"
-      collection_method: "Reconcile stores ledger with scales and job bills of materials"
+      collection_method: "Reconcile stores ledger with scales and job bills of materials. Net use per row divided by accepted output mass; no average across incompatible editions"
       unit: "kg; item"
       frequency: "Each lot and stock close"
       temporal_coverage: "Complete representative reporting period including setup and failures"
       site_scope: "Production and packing stores"
-      aggregation_rule: "Net use per row divided by accepted output mass; no average across incompatible editions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale checks, supplier specifications, stock reconciliation"
     - protocol_id: cp_energy
       process_id: "physical_release"
       flow_role: "Electricity"
       record_type: "Meter and job log"
       raw_fields: "Meter id; start/end reading; unit; job id; run time; setup; idle; support load; allocation driver"
-      collection_method: "Submeter production and packing; reconcile allocated energy against the site bill"
+      collection_method: "Submeter production and packing; reconcile allocated energy against the site bill. Sum job-assigned energy; convert units; divide by released mass"
       unit: "kWh; MJ; h"
       frequency: "Each campaign, with reporting-period reconciliation"
       temporal_coverage: "Same reporting period as accepted output"
       site_scope: "Copying, verification, packing and attributable support"
-      aggregation_rule: "Sum job-assigned energy; convert units; divide by released mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, bill reconciliation and driver justification"
     - protocol_id: cp_release
       process_id: "physical_release"
@@ -470,12 +470,12 @@ dataset_production:
       flow_role: "Each rejected carrier and paper waste stream"
       record_type: "Waste transfer and rework record"
       raw_fields: "Row id; origin; mass; contamination; rework count; stock change; destination; treatment route"
-      collection_method: "Weigh segregated disc, cassette, flash, printed-paper and paperboard waste separately; reconcile with transfer records"
+      collection_method: "Weigh segregated disc, cassette, flash, printed-paper and paperboard waste separately; reconcile with transfer records. Waste leaving the boundary divided by Q; keep internal rework separate"
       unit: "kg; item"
       frequency: "Each lot and removal"
       temporal_coverage: "Same window as production; correct temporary storage"
       site_scope: "Production, packing and waste storage"
-      aggregation_rule: "Waste leaving the boundary divided by Q; keep internal rework separate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale checks, waste receipts and component balance"
   calculation_rules:
     - id: normalize_release
@@ -591,19 +591,19 @@ data_sources:
     used_for: "NLS-specific example of complete-copy identification and packaging inspection, sections 1, 3 and 4"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:95affb2ca6ddffeb870ef5b8e744bd495085c8171e1f2fddca8eab2255fba267"
+  source_sha256: "sha256:ce66a3e1d55f9b86d9550d57ec0b11e751e5228b9a94514aa4717a593e10df05"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5885"
+    - unit_id: "normative_5924"
       family: "system_boundary"
       span:
         start:
-          offset: 5885
-          line: 58
+          offset: 5924
+          line: 60
           column: 1
         end:
-          offset: 8829
-          line: 78
+          offset: 8868
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Delivered manufactured blank carriers and finished packaging components with a supplied audio master; alternatively delivered prerecorded audiobook sets for final assembly. Record exactly which operations each supplier has completed. |\n| starting_condition_role | Foreground collection cut, not an assertion that upstream manufacture or audio production has no burden |\n| product_classification_scope | Recorded physical audiobook products; blank media and remote content retain distinct identities |\n| recursive_input_rule | Record purchased prerecorded audiobook sets as `purchased_audiobook`, with supplier, format, packaging state and quantity. Link to the supplier-stage dataset and stop local recursion; never link the input to this same process output. |\n| upstream_dataset_requirement | For a cradle-to-gate result, link carrier manufacture, supplier replication where used, packaging manufacture and printing, audio-master production, purchased electricity and inbound transport. Document geography, technology, year, allocation and overlap for every link. |\n| disclosure | Report gate-to-gate results separately from linked upstream results. Disclose missing suppliers, master-production exclusions, capital-equipment treatment, distribution, listening use, reuse and end-of-life exclusions. |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_start | Foreground module | Apply the starting-condition records in `cp_boundary`. Include on-site copying, file loading, verification, assembly, attributable support energy and rejects. A purchased replicated disc includes supplier manufacture; a CD-R input requires local writing and must not substitute for replication. | `nist-cd-dvd-care-2003`; `loc-marc-sound-recording` |\n| boundary_master | Audio master | Treat a supplied master file as information defining the copy job, not as a fictitious mass exchange. Record its provenance and production boundary in `cp_boundary`. Any separately modelled recording and editing energy must be assigned to copies without duplicate upstream counting. | `loc-marc-sound-recording` |\n| boundary_expansion | Site completeness | Compare the process walk-through with the bill of materials, meters and waste records. Where the site also moulds discs, coats tape, prints, cleans with solvents or uses fuel, expand the foreground package with separately identified atomic exchanges and supporting protocols, or attach a supplier module at the declared cut. No absent row implies zero impact. | |\n| boundary_linking | Downstream model | Keep this partial inventory distinguishable from a complete life-cycle study. Include all inputs and attributable operations inside the declared cut; document exclusions and additional upstream modules before claiming broader coverage. | `ghg-product-standard-2011` |\n\n"
       headings:
@@ -622,12 +622,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5885
-              line: 58
+              offset: 5924
+              line: 60
               column: 1
             end:
-              offset: 5906
-              line: 58
+              offset: 5945
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -642,16 +642,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24842"
+    - unit_id: "normative_26101"
       family: "allocation"
       span:
         start:
-          offset: 24842
-          line: 316
+          offset: 26101
+          line: 346
           column: 1
         end:
-          offset: 26226
-          line: 325
+          offset: 27485
+          line: 355
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | Shared operations | Use direct job metering and separate purchase records first. If allocation remains necessary, justify a physical causal driver; disclose any alternative allocation basis. | `ghg-product-standard-2011` |\n| allocation_copy_jobs | Copying and assembly | Under `cp_energy`, assign measured energy by logged occupied machine time, with setup and idle energy assigned to the jobs that caused them. Use copy count only for demonstrably equal carrier and cycle requirements; audio duration alone is not a universal manufacturing driver. | |\n| allocation_master | Shared master-production module | Under `cp_boundary`, disclose how upstream title preparation is assigned across physical and digital releases and over the production population. Retain observed and forecast copy counts separately, test sensitivity to forecasts and prevent double charging through a supplied recorded-copy dataset. | |\n| allocation_rejects | Rejects and recycling | Charge failed copying and destroyed sets to accepted output. Track rework without counting it as new production. Keep recycling assumptions consistent with linked datasets; do not give the foreground module an unsupported avoided-virgin-material credit. | `ghg-product-standard-2011` |\n\n"
       headings:
@@ -670,12 +670,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24842
-              line: 316
+              offset: 26101
+              line: 346
               column: 1
             end:
-              offset: 24882
-              line: 316
+              offset: 26141
+              line: 346
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -690,16 +690,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32241"
+    - unit_id: "normative_33717"
       family: "validation"
       span:
         start:
-          offset: 32241
-          line: 357
+          offset: 33717
+          line: 389
           column: 1
         end:
-          offset: 33791
-          line: 368
+          offset: 35267
+          line: 400
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | Reference output | Require all reference qualifiers, Q greater than zero, the same declared gross retail-set mass basis for normalization and a complete carrier sequence. Test `set_conversion` against weighing records. | |\n| validate_routes | Inputs and boundary | Require route-specific inclusion evidence. Purchased recorded copies and local blank-media copying must not describe the same copy twice. Reject a supplier link that creates a self-loop. | |\n| validate_energy | Electricity | Reconcile meter totals and allocations, preserve MJ or documented kWh conversion, and exclude upstream grid emissions from direct site-emission rows. | |\n| validate_inventory | Exchanges | Require atomic identities, correct direction, flow type and unit. Keep any unconfirmed UUID empty. Reconcile every material input and waste stream with records; omitted additional site exchanges make coverage incomplete. | |\n| validate_quality | Product release | Require the edition manifest, duration and declared format-compatible playback or integrity checks. A mass total alone cannot establish a complete, usable audiobook set. | `loc-marc-sound-recording`; `loc-nls-equipment` |\n| validate_use_claim | Dataset claims | Label the foreground boundary and upstream-link completeness. Do not present gate-to-gate data as a complete life-cycle result or compare reading or listening services using product mass alone. | `ghg-product-standard-2011` |\n\n"
       headings:
@@ -718,12 +718,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32241
-              line: 357
+              offset: 33717
+              line: 389
               column: 1
             end:
-              offset: 32263
-              line: 357
+              offset: 33739
+              line: 389
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -742,233 +742,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start"
       identity_kind: "explicit"
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 7374
-          line: 73
+          offset: 7413
+          line: 75
           column: 1
         end:
-          offset: 7763
-          line: 73
+          offset: 7802
+          line: 75
           column: 390
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_master"
       identity_kind: "explicit"
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 7764
-          line: 74
+          offset: 7803
+          line: 76
           column: 1
         end:
-          offset: 8112
-          line: 74
+          offset: 8151
+          line: 76
           column: 349
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_expansion"
       identity_kind: "explicit"
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 8113
-          line: 75
+          offset: 8152
+          line: 77
           column: 1
         end:
-          offset: 8519
-          line: 75
+          offset: 8558
+          line: 77
           column: 407
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_linking"
       identity_kind: "explicit"
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 8520
-          line: 76
+          offset: 8559
+          line: 78
           column: 1
         end:
-          offset: 8827
-          line: 76
+          offset: 8866
+          line: 78
           column: 308
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_24842"
+      unit_id: "normative_26101"
       source_span:
         start:
-          offset: 24955
-          line: 320
+          offset: 26214
+          line: 350
           column: 1
         end:
-          offset: 25202
-          line: 320
+          offset: 26461
+          line: 350
           column: 248
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_copy_jobs"
       identity_kind: "explicit"
-      unit_id: "normative_24842"
+      unit_id: "normative_26101"
       source_span:
         start:
-          offset: 25203
-          line: 321
+          offset: 26462
+          line: 351
           column: 1
         end:
-          offset: 25532
-          line: 321
+          offset: 26791
+          line: 351
           column: 330
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_master"
       identity_kind: "explicit"
-      unit_id: "normative_24842"
+      unit_id: "normative_26101"
       source_span:
         start:
-          offset: 25533
-          line: 322
+          offset: 26792
+          line: 352
           column: 1
         end:
-          offset: 25891
-          line: 322
+          offset: 27150
+          line: 352
           column: 359
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_24842"
+      unit_id: "normative_26101"
       source_span:
         start:
-          offset: 25892
-          line: 323
+          offset: 27151
+          line: 353
           column: 1
         end:
-          offset: 26224
-          line: 323
+          offset: 27483
+          line: 353
           column: 333
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 32336
-          line: 361
+          offset: 33812
+          line: 393
           column: 1
         end:
-          offset: 32581
-          line: 361
+          offset: 34057
+          line: 393
           column: 246
     - pointer: "/validation_rules/1"
       rule_id: "validate_routes"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 32582
-          line: 362
+          offset: 34058
+          line: 394
           column: 1
         end:
-          offset: 32814
-          line: 362
+          offset: 34290
+          line: 394
           column: 233
     - pointer: "/validation_rules/2"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 32815
-          line: 363
+          offset: 34291
+          line: 395
           column: 1
         end:
-          offset: 33002
-          line: 363
+          offset: 34478
+          line: 395
           column: 188
     - pointer: "/validation_rules/3"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 33003
-          line: 364
+          offset: 34479
+          line: 396
           column: 1
         end:
-          offset: 33262
-          line: 364
+          offset: 34738
+          line: 396
           column: 260
     - pointer: "/validation_rules/4"
       rule_id: "validate_quality"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 33263
-          line: 365
+          offset: 34739
+          line: 397
           column: 1
         end:
-          offset: 33523
-          line: 365
+          offset: 34999
+          line: 397
           column: 261
     - pointer: "/validation_rules/5"
       rule_id: "validate_use_claim"
       identity_kind: "explicit"
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 33524
-          line: 366
+          offset: 35000
+          line: 398
           column: 1
         end:
-          offset: 33789
-          line: 366
+          offset: 35265
+          line: 398
           column: 266
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 5885
-          line: 58
+          offset: 5924
+          line: 60
           column: 1
         end:
-          offset: 5906
-          line: 58
+          offset: 5945
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5885"
+      unit_id: "normative_5924"
       source_span:
         start:
-          offset: 5934
-          line: 62
+          offset: 5973
+          line: 64
           column: 1
         end:
-          offset: 7301
-          line: 69
+          offset: 7340
+          line: 71
           column: 236
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24842"
+      unit_id: "normative_26101"
       source_span:
         start:
-          offset: 24842
-          line: 316
+          offset: 26101
+          line: 346
           column: 1
         end:
-          offset: 24882
-          line: 316
+          offset: 26141
+          line: 346
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32241"
+      unit_id: "normative_33717"
       source_span:
         start:
-          offset: 32241
-          line: 357
+          offset: 33717
+          line: 389
           column: 1
         end:
-          offset: 32263
-          line: 357
+          offset: 33739
+          line: 389
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -977,5 +977,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:95affb2ca6ddffeb870ef5b8e744bd495085c8171e1f2fddca8eab2255fba267"
-  generated_content_sha256: "sha256:8857421ae51be593adb1669b017ee68425f10aea0260ee7bcc04cafa2a9874df"
+    sha256: "sha256:ce66a3e1d55f9b86d9550d57ec0b11e751e5228b9a94514aa4717a593e10df05"
+  generated_content_sha256: "sha256:9f5903e4ecfb1326955a708a7cdaf2025fbed2df2910c2a90af76fa1bd6bdb84"

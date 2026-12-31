@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 饮料净质量 |
 | How well | 由葡萄酒或特种葡萄酒采用声明的允许脱醇技术制得，实际酒精度低于 0.5% vol，且不存在脱醇造成的感官缺陷 |
 | How long or cycle | 工厂门处一个已放行生产批次；无服务持续时间 |
-| reference_flow_link | 功能单位由下述唯一参考产品流实现 |
+| reference_flow_link | `released_non_alcoholic_wine` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 饮料净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 无酒精葡萄酒 `014d2659-f8e8-4a23-adfa-97cbda224bab` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 基酒类别与来源；静态或起泡状态；脱醇技术或组合；进料与成品实际酒精度；相关时的残糖或甜度等级；包装纳入范围与形式；生产地域；参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由下述唯一参考产品流实现
+
+计量口径　1 kg 饮料净质量
 
 ## 4. 计量与单位规则
 
@@ -101,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于已放行批次的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_base_wine_lots`
@@ -134,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_coproducts`
@@ -164,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dealcoholisation_feed`
@@ -187,7 +191,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或透明分配的耗电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -210,7 +214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于该批次的计量能量或燃料折算能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -233,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于生产与清洗的实测供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -263,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_streams`
@@ -278,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运质量及实测乙醇浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_coproducts`
@@ -302,7 +306,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向实测的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_coproducts`
@@ -324,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废水质量，或用实测密度转换实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -354,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_streams`
@@ -368,7 +372,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每项材料的实测或批次配方数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -390,7 +394,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或透明分配的耗电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -413,7 +417,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于后处理与清洗的实测供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -435,7 +439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：组件数量乘以实测单件质量，并计入记录的损耗
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -460,12 +464,14 @@ sync_with: pcr.en-US.md
 
 只记录通过产品识别、酒精度、感官和放行检查的可销售饮料净量。包装质量不计入本产品流数量。
 
+产出计量　由实测放行质量归一化后固定为 1 kg 参考产品。
+
 - 选定流：无酒精葡萄酒 `014d2659-f8e8-4a23-adfa-97cbda224bab`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：由实测放行质量归一化后固定为 1 kg 参考产品
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_release`
@@ -490,7 +496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_coproducts`
@@ -512,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废水质量，或用实测密度转换实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -534,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料实测的包装废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行无酒精葡萄酒
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -560,18 +566,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_base_wine_lots` | `base_wine_acceptance` | 进料基酒与拒收 | 批次接收和实验室记录 | lot_id; supplier_or_internal_source; upstream_dataset_ref; wine_category; origin; mass; volume; density; temperature; actual_alcohol_pct_vol; organoleptic_acceptance; accepted_or_rejected; destination | 校准地磅、罐计量、密度记录、实验室或受控在线检测以及签署的接收记录 | kg; L; kg/L; % vol | 每批 | 代表期内全部批次 | 每个前景设施 | 按批次汇总合格和拒收质量，并保留来源特定关联 | 校准状态；检测方法；样品编号；接收记录；供应商或内部追溯 |
-| `cp_dealcoholisation_feed` | `dealcoholisation` | 合格葡萄酒进料 | 批次与罐转移记录 | batch_id; source_tank; destination_equipment; technique; start_time; end_time; mass; volume; density; actual_alcohol_pct_vol | 校准罐质量或体积计量，配套密度与批次关联 | kg; L; kg/L; % vol | 每批 | 代表期内全部批次 | 每条脱醇线 | 按已放行批次关联汇总实测进料；排除回流重复计算 | 仪表校准；罐体核对；批次谱系 |
-| `cp_utilities` | `dealcoholisation`; `finishing_and_release` | 电力、热力、蒸汽和燃料 | 仪表、账单与设备分配记录 | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_period; equipment_runtime; allocation_driver | 优先使用专用仪表；否则从共享仪表或账单进行有记录的分配 | kWh; MJ; 载体特定物理单位 | 每批或最短可得账单间隔 | 覆盖生产与清洗的代表运行期 | 每个设施和生产线 | 扣除非生产用途；按有记录驱动因子分配共享用量；按放行质量归一化 | 仪表等级；账单核对；分配计算；缺失数据标记 |
-| `cp_water` | `dealcoholisation`; `finishing_and_release` | 工艺用水、清洗用水和废水 | 仪表与清洗日志 | meter_id; operation; supplied_volume_or_mass; wastewater_volume_or_mass; density_if_used; treatment_route; cleaning_cycle | 专用水表和废水表，或经核对的罐车与储罐记录 | kg; m3 | 每批或每次清洗循环 | 包含清洗的代表运行期 | 每个设施和排放路径 | 尽可能分开产品接触水、清洗水和废水；核对供水、产品加水、蒸发和排放 | 仪表校准；清洗日志；排放记录；水平衡核对 |
-| `cp_output_streams` | `dealcoholisation`; `finishing_and_release` | 中间产品与内部转移 | 罐转移和实验室记录 | batch_id; stream_id; mass; volume; density; actual_alcohol_pct_vol; ethanol_concentration; aroma_recovery_status; source_tank; destination_tank | 校准罐或秤计量及实验室分析 | kg; L; kg/L; % vol | 每次转移 | 代表期内全部生产批次 | 每条生产线和每个罐 | 核对关联输出与输入记录；内部转移不计作边界交换 | 罐体核对；样品编号；实验室方法；批次谱系 |
-| `cp_finishing_materials` | `finishing_and_release` | 调配与稳定材料 | 批次配方和领料记录 | batch_id; material_id; resolved_flow_ref; lot_id; issued_mass_or_volume; returned_mass; density; purpose | 受控配方加仓库领退料记录 | kg; L | 每批 | 代表期内全部生产批次 | 每个设施 | 按材料计算净领用量；按放行质量归一化 | 经批准配方；批次追溯；秤校准；材料规格 |
-| `cp_packaging` | `finishing_and_release` | 包装材料与废料 | 物料清单、组件质量和生产线记录 | format_id; component_id; resolved_flow_ref; count_used; count_rejected; unit_mass; returned_count; reusable_cycles; scrap_mass; destination | 经核实物料清单、组件计数、组件质量抽样和废料称重 | count; kg | 每次包装运行 | 代表包装期 | 每条包装线和声明形式 | 数量乘以核实单件质量并加实测损耗；区分材料和去向 | 物料清单版本；秤校准；数量核对；重复使用记录 |
-| `cp_waste_and_coproducts` | `base_wine_acceptance`; `dealcoholisation`; `finishing_and_release` | 拒收葡萄酒、回收馏分、废物与不合格产品 | 转移、称重单、分析与去向记录 | stream_id; batch_id; mass; volume; density; composition; ethanol_concentration; product_or_waste_status; destination; ownership_transfer; revenue_if_allocation_used | 校准秤、罐记录、实验室分析和签署的转移文件 | kg; L; % mass 或 % vol; currency | 每次转移 | 代表期内全部生产与废物转移 | 每个设施和去向 | 按流状态和去向汇总；防止同一质量同时归为产品和废物 | 称重单；实验室方法；去向证据；合同或发票 |
+| `cp_base_wine_lots` | `base_wine_acceptance` | 进料基酒与拒收 | 批次接收和实验室记录 | lot_id; supplier_or_internal_source; upstream_dataset_ref; wine_category; origin; mass; volume; density; temperature; actual_alcohol_pct_vol; organoleptic_acceptance; accepted_or_rejected; destination | 校准地磅、罐计量、密度记录、实验室或受控在线检测以及签署的接收记录。按批次汇总合格和拒收质量，并保留来源特定关联 | kg; L; kg/L; % vol | 每批 | 代表期内全部批次 | 每个前景设施 | 每 1 kg 参考流 | 校准状态；检测方法；样品编号；接收记录；供应商或内部追溯 |
+| `cp_dealcoholisation_feed` | `dealcoholisation` | 合格葡萄酒进料 | 批次与罐转移记录 | batch_id; source_tank; destination_equipment; technique; start_time; end_time; mass; volume; density; actual_alcohol_pct_vol | 校准罐质量或体积计量，配套密度与批次关联。按已放行批次关联汇总实测进料；排除回流重复计算 | kg; L; kg/L; % vol | 每批 | 代表期内全部批次 | 每条脱醇线 | 每 1 kg 参考流 | 仪表校准；罐体核对；批次谱系 |
+| `cp_utilities` | `dealcoholisation`; `finishing_and_release` | 电力、热力、蒸汽和燃料 | 仪表、账单与设备分配记录 | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_period; equipment_runtime; allocation_driver | 优先使用专用仪表；否则从共享仪表或账单进行有记录的分配。扣除非生产用途；按有记录驱动因子分配共享用量；按放行质量归一化 | kWh; MJ; 载体特定物理单位 | 每批或最短可得账单间隔 | 覆盖生产与清洗的代表运行期 | 每个设施和生产线 | 每 1 kg 参考流 | 仪表等级；账单核对；分配计算；缺失数据标记 |
+| `cp_water` | `dealcoholisation`; `finishing_and_release` | 工艺用水、清洗用水和废水 | 仪表与清洗日志 | meter_id; operation; supplied_volume_or_mass; wastewater_volume_or_mass; density_if_used; treatment_route; cleaning_cycle | 专用水表和废水表，或经核对的罐车与储罐记录。尽可能分开产品接触水、清洗水和废水；核对供水、产品加水、蒸发和排放 | kg; m3 | 每批或每次清洗循环 | 包含清洗的代表运行期 | 每个设施和排放路径 | 每 1 kg 参考流 | 仪表校准；清洗日志；排放记录；水平衡核对 |
+| `cp_output_streams` | `dealcoholisation`; `finishing_and_release` | 中间产品与内部转移 | 罐转移和实验室记录 | batch_id; stream_id; mass; volume; density; actual_alcohol_pct_vol; ethanol_concentration; aroma_recovery_status; source_tank; destination_tank | 校准罐或秤计量及实验室分析。核对关联输出与输入记录；内部转移不计作边界交换 | kg; L; kg/L; % vol | 每次转移 | 代表期内全部生产批次 | 每条生产线和每个罐 | 每 1 kg 参考流 | 罐体核对；样品编号；实验室方法；批次谱系 |
+| `cp_finishing_materials` | `finishing_and_release` | 调配与稳定材料 | 批次配方和领料记录 | batch_id; material_id; resolved_flow_ref; lot_id; issued_mass_or_volume; returned_mass; density; purpose | 受控配方加仓库领退料记录。按材料计算净领用量；按放行质量归一化 | kg; L | 每批 | 代表期内全部生产批次 | 每个设施 | 每 1 kg 参考流 | 经批准配方；批次追溯；秤校准；材料规格 |
+| `cp_packaging` | `finishing_and_release` | 包装材料与废料 | 物料清单、组件质量和生产线记录 | format_id; component_id; resolved_flow_ref; count_used; count_rejected; unit_mass; returned_count; reusable_cycles; scrap_mass; destination | 经核实物料清单、组件计数、组件质量抽样和废料称重。数量乘以核实单件质量并加实测损耗；区分材料和去向 | count; kg | 每次包装运行 | 代表包装期 | 每条包装线和声明形式 | 每 1 kg 参考流 | 物料清单版本；秤校准；数量核对；重复使用记录 |
+| `cp_waste_and_coproducts` | `base_wine_acceptance`; `dealcoholisation`; `finishing_and_release` | 拒收葡萄酒、回收馏分、废物与不合格产品 | 转移、称重单、分析与去向记录 | stream_id; batch_id; mass; volume; density; composition; ethanol_concentration; product_or_waste_status; destination; ownership_transfer; revenue_if_allocation_used | 校准秤、罐记录、实验室分析和签署的转移文件。按流状态和去向汇总；防止同一质量同时归为产品和废物 | kg; L; % mass 或 % vol; currency | 每次转移 | 代表期内全部生产与废物转移 | 每个设施和去向 | 每 1 kg 参考流 | 称重单；实验室方法；去向证据；合同或发票 |
 | `cp_final_release` | `finishing_and_release` | 已放行参考产品 | 批次放行和净质量记录 | batch_id; product_id; net_released_mass; actual_alcohol_pct_vol; residual_sugar_or_sweetness; still_or_sparkling; sensory_result; package_scope; release_time; disposition | 校准罐或灌装线质量平衡、实验室检测、感官放行和质量授权 | kg; % vol | 每个已放行批次 | 代表期内全部已放行批次 | 每个设施和产品形式 | 仅汇总合格的已放行饮料净质量；排除包装质量、拒收品和未放行库存 | 签署的放行；实验室方法；校准；产品规格；批次追溯 |
 
 ### 计算规则

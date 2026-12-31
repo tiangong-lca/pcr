@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 干态可销售发运锅炉，不含临时试验用水 |
 | How well | 符合所申报的锅炉型式、额定热输出、工作压力、出口介质与温度、燃料或热源、一体化部件范围和工厂验收要求 |
 | How long or cycle | 工厂门口的一个生产批次；不按运行寿命或全寿命热输出归一化 |
-| reference_flow_link | 将 `boiler_reference_product` 输出的实测干态可销售质量归一化为 1 kg |
+| reference_flow_link | `boiler_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 蒸汽/其他蒸气发生锅炉或过热水锅炉（UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 出口介质；火管式/水管式/混合式/其他设计；额定热输出；额定蒸汽或热水容量；最高允许工作压力；额定出口温度；燃料或热源；一体化经济器/空气预热器/燃烧器/控制装置范围；干态发运质量；工厂地域；生产期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　将 `boiler_reference_product` 输出的实测干态可销售质量归一化为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -100,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去有文件记录的未开封退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_records`
@@ -115,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去送往另行记录废物路线的边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_records`
@@ -130,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测归属于可销售锅炉的耐火砖领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_records`
@@ -145,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仓库领用减去未用退库，并与焊接作业记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_records`
@@ -160,7 +162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发往涂装的涂料质量，包括在前景边界内实测的过喷和施工损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_records`
@@ -175,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或供应商开票且归属于锅炉制造的氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -190,7 +192,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越工厂过程边界的实测新鲜试验用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrostatic_test_water_records`
@@ -205,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或采用可审计方法把工厂总表电力分配给纳入范围的锅炉生产
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -220,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在申报参考条件下计量并归属于纳入范围工厂作业的燃气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -238,12 +240,14 @@ sync_with: pcr.en-US.md
 
 记录经工厂验收、发运前的干态可销售锅炉质量。临时试验用水和单独销售的辅助设备不属于此输出。
 
+产出计量　经实测或物料清单核对的验收合格可销售锅炉干态质量。
+
 - 选定流：蒸汽/其他蒸气发生锅炉或过热水锅炉（UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：经实测或物料清单核对的验收合格可销售锅炉干态质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：归一化为 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_mass_records`
@@ -260,7 +264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入锅炉生产外运的实测废钢质量，扣除有文件记录的厂内再利用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_dispatch_records`
@@ -275,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向计量排放的水压试验废水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrostatic_test_water_records`
@@ -292,7 +296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测出口及无组织颗粒物，或根据焊接耗材用量和控制性能进行有文件依据的工艺特定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
@@ -307,7 +311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据所采集涂料质量、供应商 VOC 比例、回收溶剂和实测控制装置破坏或去除量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
@@ -322,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址烟气测量，或针对归属于锅炉生产的工厂计量燃气采用有文件依据的燃料碳平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干态可销售锅炉输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
@@ -339,15 +343,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass_records` | `boiler_manufacture` | 材料投入和可销售锅炉输出 | 受控物料清单、仓库领退料、工单和成品质量记录 | product_id; material_grade; flow_identity; supplier; issued_mass; returned_mass; installed_mass; scrap_link; dry_product_mass; unit | 核对 ERP/物料清单数量、工单记录和可用的校准称量记录 | kg | 每个生产订单；按报告期汇总 | 完整报告期 | 申报工厂内所有纳入的生产线 | 按产品配置汇总原子材料净领用量和验收干态产出，再按干态可销售产出质量归一化 | 批准的物料清单版本；仓库台账；衡器校准；工单结算；质量核对 |
-| `cp_energy_and_gas_records` | `boiler_manufacture` | 电力、天然气和工业氧气 | 分表、总表、发票和生产分配动因记录 | meter_id; start_reading; end_reading; fuel_or_gas_identity; reference_temperature; reference_pressure; allocation_driver; product_id; unit | 优先采用过程分表；否则采用因果且有文件依据的动因分配经核对的工厂总表数据 | MJ; m3 | 每月及每次适用的试验活动 | 完整报告期 | 纳入的制造、涂装和试验区域 | 扣除经核实的非生产用量，分配共用量，并按干态可销售锅炉质量归一化 | 仪表校准；发票核对；分配工作表；参考条件记录 |
-| `cp_hydrostatic_test_water_records` | `boiler_manufacture` | 试验用水投入和废水输出 | 试验单、水表和排放记录 | product_id; test_id; input_volume_or_mass; reused_quantity; retained_quantity; discharged_quantity; destination; density; unit | 计量每次注水和排水，或核对专用水箱平衡 | kg; m3 | 每次水压试验 | 完整报告期 | 所有纳入的试验工位 | 必要时换算为质量，明确循环使用量，分别汇总新鲜水投入和排放输出，再按干态可销售产出质量归一化 | 校准仪表；签字试验报告；水箱平衡；排放联单 |
-| `cp_waste_dispatch_records` | `boiler_manufacture` | 废钢 | 分类废料箱称量和外运记录 | waste_identity; alloy_family; gross_weight; tare; internal_reuse; destination; date; unit | 称量每次外运量并与生产区域废料箱核对 | kg | 每次外运；每月核对 | 完整报告期 | 所有纳入的制造区域 | 汇总归属于锅炉生产且对外发运的废钢净量，并按干态可销售产出质量归一化 | 地磅单；废物联单；料箱核对 |
-| `cp_air_emission_records` | `boiler_manufacture` | 焊接颗粒物、涂装 VOC 和化石二氧化碳 | 烟道试验、CEMS、涂料领用、供应商组成、耗材、燃料和控制装置记录 | source_id; pollutant_identity; measured_concentration; gas_flow; operating_time; consumable_mass; VOC_fraction; recovered_mass; control_efficiency; gas_volume; carbon_content; unit | 有条件时采用合规测量；否则采用与所采集活动及控制数据关联的透明污染源特定质量平衡 | kg; m3 | 每次试验活动或每月活动平衡 | 代表报告期和所有适用路线的活动 | 所有纳入的排放点及有文件记录的无组织排放 | 按路线计算产生量和控制后排放量，避免重复计算，按原子流汇总并按干态可销售产出质量归一化 | 实验室报告；仪器校准；供应商 SDS；控制日志；活动核对 |
+| `cp_bom_mass_records` | `boiler_manufacture` | 材料投入和可销售锅炉输出 | 受控物料清单、仓库领退料、工单和成品质量记录 | product_id; material_grade; flow_identity; supplier; issued_mass; returned_mass; installed_mass; scrap_link; dry_product_mass; unit | 核对 ERP/物料清单数量、工单记录和可用的校准称量记录。按产品配置汇总原子材料净领用量和验收干态产出，再按干态可销售产出质量归一化 | kg | 每个生产订单；按报告期汇总 | 完整报告期 | 申报工厂内所有纳入的生产线 | 每 1 kg 参考流 | 批准的物料清单版本；仓库台账；衡器校准；工单结算；质量核对 |
+| `cp_energy_and_gas_records` | `boiler_manufacture` | 电力、天然气和工业氧气 | 分表、总表、发票和生产分配动因记录 | meter_id; start_reading; end_reading; fuel_or_gas_identity; reference_temperature; reference_pressure; allocation_driver; product_id; unit | 优先采用过程分表；否则采用因果且有文件依据的动因分配经核对的工厂总表数据。扣除经核实的非生产用量，分配共用量，并按干态可销售锅炉质量归一化 | MJ; m3 | 每月及每次适用的试验活动 | 完整报告期 | 纳入的制造、涂装和试验区域 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表；参考条件记录 |
+| `cp_hydrostatic_test_water_records` | `boiler_manufacture` | 试验用水投入和废水输出 | 试验单、水表和排放记录 | product_id; test_id; input_volume_or_mass; reused_quantity; retained_quantity; discharged_quantity; destination; density; unit | 计量每次注水和排水，或核对专用水箱平衡。必要时换算为质量，明确循环使用量，分别汇总新鲜水投入和排放输出，再按干态可销售产出质量归一化 | kg; m3 | 每次水压试验 | 完整报告期 | 所有纳入的试验工位 | 每 1 kg 参考流 | 校准仪表；签字试验报告；水箱平衡；排放联单 |
+| `cp_waste_dispatch_records` | `boiler_manufacture` | 废钢 | 分类废料箱称量和外运记录 | waste_identity; alloy_family; gross_weight; tare; internal_reuse; destination; date; unit | 称量每次外运量并与生产区域废料箱核对。汇总归属于锅炉生产且对外发运的废钢净量，并按干态可销售产出质量归一化 | kg | 每次外运；每月核对 | 完整报告期 | 所有纳入的制造区域 | 每 1 kg 参考流 | 地磅单；废物联单；料箱核对 |
+| `cp_air_emission_records` | `boiler_manufacture` | 焊接颗粒物、涂装 VOC 和化石二氧化碳 | 烟道试验、CEMS、涂料领用、供应商组成、耗材、燃料和控制装置记录 | source_id; pollutant_identity; measured_concentration; gas_flow; operating_time; consumable_mass; VOC_fraction; recovered_mass; control_efficiency; gas_volume; carbon_content; unit | 有条件时采用合规测量；否则采用与所采集活动及控制数据关联的透明污染源特定质量平衡。按路线计算产生量和控制后排放量，避免重复计算，按原子流汇总并按干态可销售产出质量归一化 | kg; m3 | 每次试验活动或每月活动平衡 | 代表报告期和所有适用路线的活动 | 所有纳入的排放点及有文件记录的无组织排放 | 每 1 kg 参考流 | 实验室报告；仪器校准；供应商 SDS；控制日志；活动核对 |
 
 ### 计算规则
 

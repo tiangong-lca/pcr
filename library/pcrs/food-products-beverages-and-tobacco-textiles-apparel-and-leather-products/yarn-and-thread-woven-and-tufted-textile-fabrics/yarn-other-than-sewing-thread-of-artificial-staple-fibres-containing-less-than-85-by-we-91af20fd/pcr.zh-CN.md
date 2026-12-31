@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 非供零售的人造短纤维纱线（缝纫线除外），按重量计，此类纤维的含量低于 85 `2fde586f-9999-4f3e-8022-fe0d8a19e270` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在与纱线质量平衡一致的调湿或含水基准下，计量分配至所代表生产批次的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mixed_sliver_receipts`
@@ -116,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录可归属于所代表生产批次的计量电量；共享电表时使用已记录的因果生产驱动量进行分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
@@ -131,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量所代表生产批次的润滑剂领用量减去有记录的退回量；只有运行记录证明本过程未施用润滑剂时才记录零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_spinning_lubricant`
@@ -146,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量交付纱管总质量，或用交付纱管数量和经核实的供应商单个纱管质量计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paperboard_yarn_cones`
@@ -164,12 +164,14 @@ sync_with: pcr.en-US.md
 
 这是纺纱厂大门处的合格净纱输出。载体和包装质量不计入 1 kg 参考数量；随产品交付时另行记录。
 
+产出计量　在已声明调湿或含水状态下，按实测合格净纱质量归一化后精确设为 1 kg。
+
 - 选定流：非供零售的人造短纤维纱线（缝纫线除外），按重量计，此类纤维的含量低于 85 `2fde586f-9999-4f3e-8022-fe0d8a19e270`
 - 流属性/单位：Mass / kg
-- 数量规则：在已声明调湿或含水状态下，按实测合格净纱质量归一化后精确设为 1 kg。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_yarn_output`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量所代表生产批次期间单独收集的飞花。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loose_fibre_fly`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量从所代表生产批次剔除的不合格纱，并记录其回用、回收或处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净纱输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_offspec_yarn`
@@ -219,17 +221,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mixed_sliver_receipts` | `staple_spinning_winding` | `mixed_staple_fibre_sliver_input` | 批次接收和领用记录 | 纤维条产品身份；供应商；批次 id；每种组成纤维；每种组成纤维质量；人造纤维类型；调湿或含水状态；领用质量 | 用经校准秤的领用记录核对供应商交付记录 | kg 和质量占比 | 每个接收和领用批次 | 所代表生产期间全覆盖 | 所代表场址和产品批次使用的全部纤维条 | 在一个已声明调湿或含水基准下按批次汇总领用质量 | 供应商规格；接收记录；秤具标识和校准状态；成分试验或证书 |
-| `cp_electricity_meter` | `staple_spinning_winding` | `purchased_ac_electricity_input` | 电表记录 | 电表 id；起止读数；读数时间；电压等级；电网地理范围；现场发电输出和输入；生产线归属 | 读取经校准结算表或分表，并将读数期间与生产时间核对 | kWh | 至少每个生产批次或可核对的最短电表期间 | 所代表生产期间全覆盖 | 前景过程包括的全部设备 | 电表差值减去单独计量的外送电量，按直接分表或已记录因果驱动量归属 | 电表标识；校准或公用事业账单；读数日志；分配记录 |
-| `cp_spinning_lubricant` | `staple_spinning_winding` | `staple_spinning_lubricant_input` | 物料领用记录 | 产品或商品名；配方或安全数据表引用；批次 id；期初库存；入库；期末库存；有记录的退回量 | 对所代表生产期间开展库存平衡 | kg | 每个生产批次或库存期间 | 所代表生产期间全覆盖 | 前景过程内施用的全部润滑剂 | 期初库存加入库，减期末库存和有记录退回量，并归属至所代表批次 | 采购记录；库存台账；安全数据表；秤具或加注记录 |
-| `cp_paperboard_yarn_cones` | `staple_spinning_winding` | `paperboard_yarn_cone_input` | 载体领用和交付记录 | 纱管产品身份；交付数量；退回数量；经核实单个质量或总质量；复用状态 | 用供应商质量规格或称量结果核对包装和发运记录 | kg | 每个发运批次 | 所代表生产期间全覆盖 | 跨越已声明产品大门的纱管 | 只计入已交付且未退回的纱管质量 | 发运记录；供应商规格或称量记录；退回日志 |
+| `cp_mixed_sliver_receipts` | `staple_spinning_winding` | `mixed_staple_fibre_sliver_input` | 批次接收和领用记录 | 纤维条产品身份；供应商；批次 id；每种组成纤维；每种组成纤维质量；人造纤维类型；调湿或含水状态；领用质量 | 用经校准秤的领用记录核对供应商交付记录。在一个已声明调湿或含水基准下按批次汇总领用质量 | kg 和质量占比 | 每个接收和领用批次 | 所代表生产期间全覆盖 | 所代表场址和产品批次使用的全部纤维条 | 每 1 kg 参考流 | 供应商规格；接收记录；秤具标识和校准状态；成分试验或证书 |
+| `cp_electricity_meter` | `staple_spinning_winding` | `purchased_ac_electricity_input` | 电表记录 | 电表 id；起止读数；读数时间；电压等级；电网地理范围；现场发电输出和输入；生产线归属 | 读取经校准结算表或分表，并将读数期间与生产时间核对。电表差值减去单独计量的外送电量，按直接分表或已记录因果驱动量归属 | kWh | 至少每个生产批次或可核对的最短电表期间 | 所代表生产期间全覆盖 | 前景过程包括的全部设备 | 每 1 kg 参考流 | 电表标识；校准或公用事业账单；读数日志；分配记录 |
+| `cp_spinning_lubricant` | `staple_spinning_winding` | `staple_spinning_lubricant_input` | 物料领用记录 | 产品或商品名；配方或安全数据表引用；批次 id；期初库存；入库；期末库存；有记录的退回量 | 对所代表生产期间开展库存平衡。期初库存加入库，减期末库存和有记录退回量，并归属至所代表批次 | kg | 每个生产批次或库存期间 | 所代表生产期间全覆盖 | 前景过程内施用的全部润滑剂 | 每 1 kg 参考流 | 采购记录；库存台账；安全数据表；秤具或加注记录 |
+| `cp_paperboard_yarn_cones` | `staple_spinning_winding` | `paperboard_yarn_cone_input` | 载体领用和交付记录 | 纱管产品身份；交付数量；退回数量；经核实单个质量或总质量；复用状态 | 用供应商质量规格或称量结果核对包装和发运记录。只计入已交付且未退回的纱管质量 | kg | 每个发运批次 | 所代表生产期间全覆盖 | 跨越已声明产品大门的纱管 | 每 1 kg 参考流 | 发运记录；供应商规格或称量记录；退回日志 |
 | `cp_yarn_output` | `staple_spinning_winding` | `reference_yarn_output` | 成品批次质量和质量检验记录 | 产品 id；批次 id；毛质量；纱管和包装质量；净纱质量；纱支；捻度；纺纱系统；每种纤维占比；染色状态；调湿或含水状态 | 称量成品批次并扣除单独核实的载体和包装质量 | kg | 每个成品批次 | 所代表生产期间全覆盖 | 数据集代表的全部合格纱线 | 在已声明调湿或含水基准下汇总合格净纱质量 | 经校准称量记录；质量证书；成分结果；装箱单 |
-| `cp_loose_fibre_fly` | `staple_spinning_winding` | `loose_staple_fibre_fly_output` | 废物称量和去向记录 | 废物身份；收集点；质量；批次或期间；回用、回收或处理去向 | 单独收集和称量 | kg | 每次收集或每个生产批次 | 所代表生产期间全覆盖 | 所有纳入的纺纱和络筒收集点 | 汇总单独称量的飞花质量；不得与不合格纱合并 | 称量记录；废物日志；去向接收凭证 |
-| `cp_offspec_yarn` | `staple_spinning_winding` | `offspec_blended_yarn_output` | 剔除品称量和去向记录 | 剔除品身份；原因；质量；批次；内部回用、回收或处理去向 | 单独记录剔除并称量 | kg | 每次剔除或每个生产批次 | 所代表生产期间全覆盖 | 所有纳入的纺纱、加捻和络筒工序 | 汇总单独称量的不合格纱质量；不得与松散纤维飞花合并 | 质量剔除记录；称量记录；去向接收凭证 |
+| `cp_loose_fibre_fly` | `staple_spinning_winding` | `loose_staple_fibre_fly_output` | 废物称量和去向记录 | 废物身份；收集点；质量；批次或期间；回用、回收或处理去向 | 单独收集和称量。汇总单独称量的飞花质量；不得与不合格纱合并 | kg | 每次收集或每个生产批次 | 所代表生产期间全覆盖 | 所有纳入的纺纱和络筒收集点 | 每 1 kg 参考流 | 称量记录；废物日志；去向接收凭证 |
+| `cp_offspec_yarn` | `staple_spinning_winding` | `offspec_blended_yarn_output` | 剔除品称量和去向记录 | 剔除品身份；原因；质量；批次；内部回用、回收或处理去向 | 单独记录剔除并称量。汇总单独称量的不合格纱质量；不得与松散纤维飞花合并 | kg | 每次剔除或每个生产批次 | 所代表生产期间全覆盖 | 所有纳入的纺纱、加捻和络筒工序 | 每 1 kg 参考流 | 质量剔除记录；称量记录；去向接收凭证 |
 
 ### 计算规则
 

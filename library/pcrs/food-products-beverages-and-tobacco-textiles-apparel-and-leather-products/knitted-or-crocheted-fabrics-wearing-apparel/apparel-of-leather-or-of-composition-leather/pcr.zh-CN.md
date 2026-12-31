@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 制造场址门口 1 kg 质量合格成品服装净质量 |
 | How well | 符合已声明的款式、尺码、主体材料身份、适用时的再生皮革含量、衬里、闭合件、表面整理和工厂质量规格 |
 | How long or cycle | 一个完成的生产批次及其声明报告期；不表示使用寿命主张 |
-| reference_flow_link | 参考数量为声明的合格服装包装前或包装后净质量；单独供应的包装不计入 1 kg 产品质量 |
+| reference_flow_link | `p5_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 毛皮或合成毛皮制服装 `971103ee-8ef5-4165-853c-6a3e98a692d8` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 精确 CPC 3.0 代码 28241；服装类型与款式标识；皮革动物种类或再生皮革身份；主体材料质量分数；衬里和衬布身份；闭合件与装饰件身份；表面整理或涂层；尺码或尺码范围；包装计入约定；制造场址或场址组；生产技术；报告期；合格产品净质量 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考数量为声明的合格服装包装前或包装后净质量；单独供应的包装不计入 1 kg 产品质量
 
 ## 4. 计量与单位规则
 
@@ -103,13 +105,15 @@ sync_with: pcr.en-US.md
 
 声明服装使用牛皮革时，该成品主体材料跨越边界；记录扣除有凭证退料后的领用质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Finished bovine leather sheet
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -118,13 +122,15 @@ sync_with: pcr.en-US.md
 
 绵羊皮革出现在产品物料清单时作为单独主体材料交换，记录批次特定领用质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Finished sheep leather sheet
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -133,13 +139,15 @@ sync_with: pcr.en-US.md
 
 山羊皮革构成声明主体的任何部分时单独记录，使用已识别材料批次的接收与领用记录。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Finished goat leather sheet
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`jrc-tan-bref-2013`; `ec-pef-method-2021`
@@ -148,13 +156,15 @@ sync_with: pcr.en-US.md
 
 再生皮革作为独立的接收主体材料交换，不得与天然皮革合并，并保留供应方组成及粘结剂信息。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Composition leather sheet
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`ec-pef-method-2021`
@@ -163,13 +173,15 @@ sync_with: pcr.en-US.md
 
 用作服装衬里时，聚酯机织衬里织物跨越裁剪边界，使用实测卷材或裁剪批次换算证据记录领用质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Woven polyester lining fabric
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -178,13 +190,15 @@ sync_with: pcr.en-US.md
 
 聚酯粘合衬布在被裁剪或粘合进服装时作为单独材料交换，保留供应方材料身份及领用质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Polyester fusible interlining fabric
 - 流属性/单位：Mass / kg
 - 数量规则：报告批次的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_materials`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -193,13 +207,15 @@ sync_with: pcr.en-US.md
 
 排料、裁剪、粘合衬布、抽风、照明及已分配共享服务的电力跨越本过程边界，由电表或可审计设备分配取得数量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Electricity, medium voltage, at grid
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或可审计分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_energy`
 - 来源：`ec-pef-method-2021`
@@ -220,13 +236,15 @@ sync_with: pcr.en-US.md
 
 配套的皮革或再生皮革主体裁片作为转入准备工序的实体输出，以批次称量或已核对物料平衡确定质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Cut leather shell component set
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量或物料平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`
@@ -235,13 +253,15 @@ sync_with: pcr.en-US.md
 
 配套的聚酯衬里与衬布裁片作为一个已识别中间产品转移，记录实测或核对所得质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Cut polyester lining component set
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出质量或物料平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`
@@ -252,13 +272,15 @@ sync_with: pcr.en-US.md
 
 裁剪牛皮革时，排料方案外的牛皮革片为单独废物输出，按材料批次和去向称量或核对。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Waste bovine leather cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -267,13 +289,15 @@ sync_with: pcr.en-US.md
 
 排料方案外的绵羊皮革片与其他皮革废物分开记录，并保留材料批次与处理去向联系。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Waste sheep leather cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -282,13 +306,15 @@ sync_with: pcr.en-US.md
 
 使用山羊皮革时，排料方案外的山羊皮革片为独立废物交换，记录实测质量和处理去向。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Waste goat leather cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -297,13 +323,15 @@ sync_with: pcr.en-US.md
 
 排料方案外的再生皮革片因材料组成和处理路线不同而与天然皮革分开，记录实测质量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Waste composition leather cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`ec-pef-method-2021`
@@ -312,13 +340,15 @@ sync_with: pcr.en-US.md
 
 衬里和衬布裁剪产生的聚酯废料作为一种具体聚合物纺织废物输出，与皮革残余物分别称量。
 
+原始记录基准　每 1 kg 裁片输出。
+
 - 选定流：Waste polyester textile cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 裁片输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_outputs`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -337,13 +367,15 @@ sync_with: pcr.en-US.md
 
 配套主体裁片进入削薄、折边、粘合衬布和涂胶操作，记录裁剪工序转移质量。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Cut leather shell component set
 - 流属性/单位：Mass / kg
 - 数量规则：转移的中间产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
 - 来源：`unido-leather-garment-08631`
@@ -352,13 +384,15 @@ sync_with: pcr.en-US.md
 
 用于缝份翻折、折边或临时装配时，水性聚氨酯胶粘剂跨越边界，记录准确产品身份、固含量、VOC 分数和领用质量。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Waterborne polyurethane assembly adhesive
 - 流属性/单位：Mass / kg
 - 数量规则：扣除退回材料的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
 - 来源：`unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -367,13 +401,15 @@ sync_with: pcr.en-US.md
 
 电力驱动削薄、粘合、折边、抽风和准备设备，采用分表用量或可审计设备分配。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Electricity, medium voltage, at grid
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或可审计分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
 - 来源：`ec-pef-method-2021`
@@ -382,13 +418,15 @@ sync_with: pcr.en-US.md
 
 准备设备使用购入或集中产生的压缩空气时，该流跨越过程边界，记录计量体积与声明供气压力。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Compressed air at 7 bar
 - 流属性/单位：Volume / m3
 - 数量规则：计量体积或可审计设备计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_inputs`
 - 来源：`ec-pef-method-2021`
@@ -409,13 +447,15 @@ sync_with: pcr.en-US.md
 
 经削薄、折边、粘合衬布或涂胶的主体部件组转入服装装配，其质量来自转移记录和准备工序物料平衡。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Prepared leather shell component set
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或物料平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
 - 来源：`unido-leather-garment-08631`
@@ -426,13 +466,15 @@ sync_with: pcr.en-US.md
 
 边缘减薄产生的薄皮革碎屑作为独立皮革废物，以受控收集容器称量或核对。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Waste leather skiving shavings
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
 - 来源：`unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -441,13 +483,15 @@ sync_with: pcr.en-US.md
 
 从设备或不合格部件移除的固化水性聚氨酯胶为单独化学废物，记录收集质量和处理去向。
 
+原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：Waste cured polyurethane adhesive
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_outputs`
 - 来源：`ec-pef-method-2021`
@@ -458,13 +502,15 @@ sync_with: pcr.en-US.md
 
 已识别胶粘剂释放的 NMVOC 作为一种直接空气排放，基于领用量、VOC 分数、产品留存、回收废物和已验证治理计算。
 
+计算依据　按 `cr_nmvoc_balance` 计算。原始记录基准　每 1 kg 已准备部件输出。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `cr_nmvoc_balance` 计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已准备部件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_outputs`
 - 来源：`ec-pef-method-2021`
@@ -479,13 +525,15 @@ sync_with: pcr.en-US.md
 
 已准备主体部件组进入缝制和最终服装装配，使用生产包转移记录确定质量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Prepared leather shell component set
 - 流属性/单位：Mass / kg
 - 数量规则：转移的中间产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`unido-leather-garment-08631`
@@ -494,13 +542,15 @@ sync_with: pcr.en-US.md
 
 配套衬里裁片作为一个已识别中间产品进入装配，按生产包记录转移质量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Cut polyester lining component set
 - 流属性/单位：Mass / kg
 - 数量规则：转移的中间产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`unido-leather-garment-08631`
@@ -509,13 +559,15 @@ sync_with: pcr.en-US.md
 
 聚酯缝纫线作为声明的接缝材料跨越边界，由线轴领退质量或产品特定长度质量实测确定用量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：聚酯缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：扣除退料的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -524,13 +576,15 @@ sync_with: pcr.en-US.md
 
 声明款式含黄铜拉链时，将其作为单独闭合件交换，使用与物料清单关联的采购或领用质量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Brass garment zipper
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单数量乘以实测单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`afw-pefcr-2025`; `ec-pef-method-2021`
@@ -539,13 +593,15 @@ sync_with: pcr.en-US.md
 
 使用黄铜按扣时与拉链及其他装饰件分开，记录件数和款式特定实测单件质量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Brass snap fastener
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单数量乘以实测单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`afw-pefcr-2025`; `ec-pef-method-2021`
@@ -554,13 +610,15 @@ sync_with: pcr.en-US.md
 
 聚酯机织标签是随服装供应时记录的一种具体装饰投入，以标签件数和实测标签质量换算。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Woven polyester garment label
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单数量乘以实测单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`afw-pefcr-2025`; `ec-pef-method-2021`
@@ -569,13 +627,15 @@ sync_with: pcr.en-US.md
 
 缝纫、包缝、附件安装、照明、抽风及已分配共享服务用电跨越装配边界，采用分表或可审计设备分配。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Electricity, medium voltage, at grid
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或可审计分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_inputs`
 - 来源：`ec-pef-method-2021`
@@ -596,13 +656,15 @@ sync_with: pcr.en-US.md
 
 缝制主体、衬里、闭合件和标签形成转入整理与检验的服装，记录实测转移质量或按装配物料平衡计算。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Assembled leather garment
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或物料平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_outputs`
 - 来源：`unido-leather-garment-08631`
@@ -613,13 +675,15 @@ sync_with: pcr.en-US.md
 
 线头、损坏缝线和不可回收线轴余料作为具体聚酯废物，由收集容器或线轴核对确定质量。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Waste polyester sewing thread
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测或核对的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_outputs`
 - 来源：`ec-pef-method-2021`
@@ -628,13 +692,15 @@ sync_with: pcr.en-US.md
 
 整理前不合格且未在报告期内完全返工的服装为单独废物输出，记录质量、原因、返工状态和去向。
 
+原始记录基准　每 1 kg 已装配服装输出。
+
 - 选定流：Waste rejected assembled leather garment
 - 流属性/单位：Mass / kg
 - 数量规则：离开过程的不合格品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已装配服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_outputs`
 - 来源：`unido-leather-garment-15189`; `ec-pef-method-2021`
@@ -653,13 +719,15 @@ sync_with: pcr.en-US.md
 
 已装配服装进入服装级清洁、可选涂层、熨压和最终检验，使用生产包转移实测质量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Assembled leather garment
 - 流属性/单位：Mass / kg
 - 数量规则：转移的中间产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_inputs`
 - 来源：`unido-leather-garment-08631`
@@ -668,13 +736,15 @@ sync_with: pcr.en-US.md
 
 电力用于熨压、通风、清洁设备、检验照明及已分配场址制冷，由电表或可审计分配取得数量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Electricity, medium voltage, at grid
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或可审计分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -683,13 +753,15 @@ sync_with: pcr.en-US.md
 
 向熨压或整理设备交付购入饱和蒸汽时单独记录，按计量蒸汽质量及供应方压力和焓值计算。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：外购饱和蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：由计量和供应方字段计算交付蒸汽能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -698,13 +770,15 @@ sync_with: pcr.en-US.md
 
 天然气在场内燃烧用于蒸汽或整理热时作为独立产品投入，记录供应方计量体积及场址特定能量换算。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific energy / MJ
 - 数量规则：由计量体积和有记录低位热值计算能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -713,13 +787,15 @@ sync_with: pcr.en-US.md
 
 熨压或整理设备燃烧液化石油气时单独记录，按实际 LPG 品级的交付和罐存记录取得数量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：前景交付与库存核算消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -728,13 +804,15 @@ sync_with: pcr.en-US.md
 
 柴油用于服务本过程的场内锅炉时作为单独产品投入，由校准储罐、交付和期初期末库存记录确定消耗。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：前景交付与库存核算消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -743,13 +821,15 @@ sync_with: pcr.en-US.md
 
 仅在已装配服装上施加时，将水性聚氨酯面涂作为具体化学投入，并保留产品身份、固含量、VOC 分数及领退质量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Waterborne polyurethane garment topcoat
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有凭证退料的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_chemicals`
 - 来源：`ec-pef-method-2021`
@@ -758,13 +838,15 @@ sync_with: pcr.en-US.md
 
 异丙醇用于服装清洁或分配至产品的设备清洁时作为单独化学投入，记录采购、领用、退回和回收质量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Isopropanol
 - 流属性/单位：Mass / kg
 - 数量规则：扣除退料的前景领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_chemicals`
 - 来源：`ec-pef-method-2021`
@@ -773,13 +855,15 @@ sync_with: pcr.en-US.md
 
 向已分配制冷设备补充泄漏损失时，R-410A 作为产品投入跨越边界，采用维修和钢瓶库存记录。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Refrigerant R-410A
 - 流属性/单位：Mass / kg
 - 数量规则：分配至本过程的前景制冷剂补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_utilities`
 - 来源：`ec-pef-method-2021`
@@ -800,13 +884,15 @@ sync_with: pcr.en-US.md
 
 经清洁、熨压和检验的服装作为未包装成品转入包装，按剔除不合格品后的实测质量记录。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Finished unpackaged leather apparel
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_outputs`
 - 来源：`unido-leather-garment-08631`; `ec-pef-method-2021`
@@ -817,13 +903,15 @@ sync_with: pcr.en-US.md
 
 送往处理的未用或受污染水性聚氨酯面涂作为单独液态化学废物，记录实测质量和去向。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Waste liquid waterborne polyurethane topcoat
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_outputs`
 - 来源：`ec-pef-method-2021`
@@ -832,13 +920,15 @@ sync_with: pcr.en-US.md
 
 回收后送往场外的异丙醇清洁液为独立废物交换，由容器和转移联单确定质量。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Waste spent isopropanol cleaning solvent
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_outputs`
 - 来源：`ec-pef-method-2021`
@@ -849,13 +939,15 @@ sync_with: pcr.en-US.md
 
 声明的天然气、LPG 或柴油燃烧产生的化石二氧化碳作为一种直接空气排放，各燃料分别计算后才汇总同一物质流。
 
+计算依据　按 `cr_fossil_co2` 计算。原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `cr_fossil_co2` 计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_emissions`
 - 来源：`ec-pef-method-2021`
@@ -864,13 +956,15 @@ sync_with: pcr.en-US.md
 
 场址锅炉或熨压燃烧器的氮氧化物作为一种直接空气排放，使用烟道监测、现行许可测试或设备特定因子证据。
 
+原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测或设备特定计算的排放质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_emissions`
 - 来源：`ec-pef-method-2021`
@@ -879,13 +973,15 @@ sync_with: pcr.en-US.md
 
 声明面涂和异丙醇释放的 NMVOC 作为单一物质流，各化学品分别执行物料平衡，仅汇总所得 NMVOC 质量。
 
+计算依据　按 `cr_nmvoc_balance` 计算。原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
-- 数量规则：按 `cr_nmvoc_balance` 计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_emissions`
 - 来源：`ec-pef-method-2021`
@@ -894,13 +990,15 @@ sync_with: pcr.en-US.md
 
 已分配制冷设备损失的 R-410A 作为一种直接空气排放，并与制冷剂产品投入分开，按库存核对计算泄漏。
 
+计算依据　按 `cr_refrigerant_loss` 计算。原始记录基准　每 1 kg 未包装成品服装输出。
+
 - 选定流：Refrigerant R-410A to air
 - 流属性/单位：Mass / kg
-- 数量规则：按 `cr_refrigerant_loss` 计算
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未包装成品服装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_emissions`
 - 来源：`ec-pef-method-2021`
@@ -920,7 +1018,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移的合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_inputs`
@@ -935,7 +1033,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或可审计分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_inputs`
@@ -950,7 +1048,7 @@ sync_with: pcr.en-US.md
 - 数量规则：件数乘以实测单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inputs`
@@ -965,7 +1063,7 @@ sync_with: pcr.en-US.md
 - 数量规则：袋数乘以实测袋质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inputs`
@@ -980,7 +1078,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测箱质量按实际装箱产品质量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_inputs`
@@ -995,7 +1093,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除退回量的胶带领用质量分配至包装产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_inputs`
@@ -1017,12 +1115,14 @@ sync_with: pcr.en-US.md
 
 质量放行成品服装是跨越制造场址门口的参考产品，其净服装质量固定为 PCR 参考数量并排除单独供应包装。
 
+产出计量　1 kg 合格服装净质量。
+
 - 选定流：毛皮或合成毛皮制服装 `971103ee-8ef5-4165-853c-6a3e98a692d8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 合格服装净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_reference_product_mass`
@@ -1039,7 +1139,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_outputs`
@@ -1054,7 +1154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测或件数换算的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_outputs`
@@ -1069,7 +1169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_outputs`
@@ -1084,7 +1184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测或核对的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_outputs`
@@ -1110,20 +1210,20 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cutting_materials` | `p1_material_cutting` | 接收的主体、衬里和衬布投入 | 采购、接收、领用、退回和物料清单记录 | 供应方物料；批次；材料身份；动物种类；表面整理；组成；领用质量；退回质量；面积或长度；实测换算因子 | 将仓库领退与生产批次核对；按批次抽样验证换算 | kg | 每批，月度核对 | 有代表性的报告期，通常至少连续 12 个月或完整生产季 | 每个场址及声明场址组 | 按准确材料和批次合计净领用质量，再按 `cr_normalize` 归一化 | 采购发票；供应方规格；校准秤记录；批次核对 |
-| `cp_cutting_energy` | `p1_material_cutting` | 裁剪电力 | 电表和设备运行记录 | 电表起止值；kWh；设备功率；运行时间；共享服务驱动因子；输出质量 | 读取分表或计算可审计设备分配 | kWh | 每月或更细 | 与产品输出同期 | 每个场址 | 合计适用 kWh，扣除有凭证非生产用量，按 `al_shared_services` 分配后归一化 | 电表校准；电费单；设备日志；分配表 |
-| `cp_cutting_outputs` | `p1_material_cutting` | 裁片和具体裁剪废物 | 秤、生产包、废物容器和转移联单记录 | 输出质量；材料身份；废物质量；容器皮重；去向；批次 | 称量转移产品和每种分流废物，并核对投入产出 | kg | 每批并月度核对 | 与裁剪投入同期 | 每个场址 | 按准确输出或废物身份和去向合计，再归一化 | 校准秤；生产包票；废物票；物料平衡表 |
-| `cp_preparation_inputs` | `p2_component_preparation` | 部件、胶粘剂、电力和压缩空气投入 | 转移、化学品领用、SDS、电表和运行记录 | 部件质量；胶粘剂产品；领退质量；固含量；VOC 分数；kWh；压缩空气 m3；压力 | 核对转移和化学品领用；计量或可审计分配公用工程 | kg, kWh, m3 | 每批及月度公用工程 | 与已准备输出同期 | 每个场址 | 各原子交换分别合计，分配共享公用工程后归一化 | 转移票；SDS；领用记录；电表日志；分配表 |
-| `cp_preparation_outputs` | `p2_component_preparation` | 已准备部件、削薄废物、胶粘剂废物和 NMVOC | 转移、废物、化学品平衡和治理记录 | 已准备质量；废物质量；领用化学品；VOC 分数；留存质量；回收质量；治理捕集 | 称量输出，并从采集字段应用 `cr_nmvoc_balance` | kg | 每批并月度核对 | 与准备投入同期 | 每个场址 | 各具体输出分别合计并归一化 | 校准秤；废物票；SDS；治理记录；计算表 |
-| `cp_assembly_inputs` | `p3_garment_assembly` | 已准备部件、缝线、闭合件、标签和电力 | 转移、物料清单、领退、件数、实测单件质量和电表记录 | 部件质量；物料身份；件数；单件质量；领退质量；kWh | 核对生产包和物料清单领用；计量或分配电力 | kg, item, kWh | 每批及月度公用工程 | 与装配输出同期 | 每个场址 | 用实测单件质量换算件数，保留每项交换后归一化 | 生产包票；物料清单；校准秤；电表日志 |
-| `cp_assembly_outputs` | `p3_garment_assembly` | 已装配服装、缝线废物和不合格装配 | 转移、秤、不合格、返工和废物记录 | 输出质量；不合格质量；返工状态；缝线废物质量；去向 | 称量输出及分流废物，在报告期内闭合返工 | kg | 每批 | 与装配投入同期 | 每个场址 | 完成场内返工不计废物；按去向合计外排废物并归一化 | 转移票；不合格日志；校准秤；废物票 |
-| `cp_finishing_inputs` | `p4_finishing_pressing` | 已装配服装投入 | 生产包转移记录 | 款式；批次；转移质量；时间 | 称量或核对生产包转移 | kg | 每批 | 与整理输出同期 | 每个场址 | 合计合格转移质量并归一化 | 生产包票；校准秤 |
-| `cp_finishing_utilities` | `p4_finishing_pressing` | 电力、蒸汽、天然气、LPG、柴油和 R-410A 投入 | 电表、发票、储罐、钢瓶、维修、压力、焓值、密度和热值记录 | kWh；蒸汽质量；压力；冷凝水；燃气体积；LPG 质量；柴油质量；低位热值；制冷剂充注和补充 | 读取电表和库存，每项公用工程保持独立交换 | kWh, MJ, kg, m3 | 每月及每次维修事件 | 与整理输出同期 | 每个场址 | 执行适用换算，按 `al_shared_services` 分配后归一化 | 校准记录；发票；储罐日志；锅炉日志；制冷剂维修记录 |
-| `cp_finishing_chemicals` | `p4_finishing_pressing` | 面涂和异丙醇投入 | 采购、领退、SDS、产品规格和回收记录 | 化学品身份；领退质量；固含量；VOC 分数；回收质量 | 将准确化学产品与生产批次核对 | kg | 每批并月度核对 | 与整理输出同期 | 每个场址 | 按化学品身份计算净领用量，再归一化 | SDS；供应方规格；领用记录；回收记录 |
-| `cp_finishing_outputs` | `p4_finishing_pressing` | 成品和化学废物 | 秤、转移、废物容器和联单记录 | 合格质量；废物身份；废物质量；皮重；去向 | 称量成品输出和每种分流废物 | kg | 每批并月度核对 | 与整理投入同期 | 每个场址 | 各输出及废物去向分别合计后归一化 | 校准秤；转移票；废物联单 |
-| `cp_finishing_emissions` | `p4_finishing_pressing` | CO2、NOx、NMVOC 和 R-410A 排放 | 燃料组成、烟道测试、SDS、化学品平衡、制冷剂库存和治理记录 | 燃料用量；碳分数；氧化分数；NOx 结果；化学品质量；VOC 分数；回收 VOC；制冷剂期初、补充、移出和期末量 | 可用时采用直接监测，否则将命名计算规则用于采集字段 | kg | 每月、每次烟道测试和每次制冷剂维修 | 与整理输出同期 | 每个场址每个排放源 | 各物质分别计算，仅汇总相同基本流后归一化 | 实验室/许可报告；供应方证书；SDS；制冷剂维修日志；签字计算表 |
-| `cp_packaging_inputs` | `p5_packaging_release` | 成品、电力、吊牌、袋、箱和胶带投入 | 转移、装箱单、物料清单、领退、单件质量和电表记录 | 产品质量；包装身份；件数；单件质量；领退质量；kWh；每箱装载质量 | 将包装领用与实际装箱记录核对，并计量或分配电力 | kg, item, kWh | 每包装批并月度核对 | 与放行产品同期 | 每个场址 | 各包装部件分别保留，纸箱按实际所装产品质量分配后归一化 | 装箱单；采购规格；校准秤；电表日志 |
-| `cp_packaging_outputs` | `p5_packaging_release` | 包装废物 | 废物、不合格件和联单记录 | 准确材料；件数；实测单件质量；废物质量；去向 | 称量或按件数换算每种分流包装废物 | kg | 每包装批并月度核对 | 与包装投入同期 | 每个场址 | 按材料和去向分别合计后归一化 | 校准秤；不合格日志；废物票 |
+| `cp_cutting_materials` | `p1_material_cutting` | 接收的主体、衬里和衬布投入 | 采购、接收、领用、退回和物料清单记录 | 供应方物料；批次；材料身份；动物种类；表面整理；组成；领用质量；退回质量；面积或长度；实测换算因子 | 将仓库领退与生产批次核对；按批次抽样验证换算。按准确材料和批次合计净领用质量，再按 `cr_normalize` 归一化 | kg | 每批，月度核对 | 有代表性的报告期，通常至少连续 12 个月或完整生产季 | 每个场址及声明场址组 | 每 1 kg 参考流 | 采购发票；供应方规格；校准秤记录；批次核对 |
+| `cp_cutting_energy` | `p1_material_cutting` | 裁剪电力 | 电表和设备运行记录 | 电表起止值；kWh；设备功率；运行时间；共享服务驱动因子；输出质量 | 读取分表或计算可审计设备分配。合计适用 kWh，扣除有凭证非生产用量，按 `al_shared_services` 分配后归一化 | kWh | 每月或更细 | 与产品输出同期 | 每个场址 | 每 1 kg 参考流 | 电表校准；电费单；设备日志；分配表 |
+| `cp_cutting_outputs` | `p1_material_cutting` | 裁片和具体裁剪废物 | 秤、生产包、废物容器和转移联单记录 | 输出质量；材料身份；废物质量；容器皮重；去向；批次 | 称量转移产品和每种分流废物，并核对投入产出。按准确输出或废物身份和去向合计，再归一化 | kg | 每批并月度核对 | 与裁剪投入同期 | 每个场址 | 每 1 kg 参考流 | 校准秤；生产包票；废物票；物料平衡表 |
+| `cp_preparation_inputs` | `p2_component_preparation` | 部件、胶粘剂、电力和压缩空气投入 | 转移、化学品领用、SDS、电表和运行记录 | 部件质量；胶粘剂产品；领退质量；固含量；VOC 分数；kWh；压缩空气 m3；压力 | 核对转移和化学品领用；计量或可审计分配公用工程。各原子交换分别合计，分配共享公用工程后归一化 | kg, kWh, m3 | 每批及月度公用工程 | 与已准备输出同期 | 每个场址 | 每 1 kg 参考流 | 转移票；SDS；领用记录；电表日志；分配表 |
+| `cp_preparation_outputs` | `p2_component_preparation` | 已准备部件、削薄废物、胶粘剂废物和 NMVOC | 转移、废物、化学品平衡和治理记录 | 已准备质量；废物质量；领用化学品；VOC 分数；留存质量；回收质量；治理捕集 | 称量输出，并从采集字段应用 `cr_nmvoc_balance`。各具体输出分别合计并归一化 | kg | 每批并月度核对 | 与准备投入同期 | 每个场址 | 每 1 kg 参考流 | 校准秤；废物票；SDS；治理记录；计算表 |
+| `cp_assembly_inputs` | `p3_garment_assembly` | 已准备部件、缝线、闭合件、标签和电力 | 转移、物料清单、领退、件数、实测单件质量和电表记录 | 部件质量；物料身份；件数；单件质量；领退质量；kWh | 核对生产包和物料清单领用；计量或分配电力。用实测单件质量换算件数，保留每项交换后归一化 | kg, item, kWh | 每批及月度公用工程 | 与装配输出同期 | 每个场址 | 每 1 kg 参考流 | 生产包票；物料清单；校准秤；电表日志 |
+| `cp_assembly_outputs` | `p3_garment_assembly` | 已装配服装、缝线废物和不合格装配 | 转移、秤、不合格、返工和废物记录 | 输出质量；不合格质量；返工状态；缝线废物质量；去向 | 称量输出及分流废物，在报告期内闭合返工。完成场内返工不计废物；按去向合计外排废物并归一化 | kg | 每批 | 与装配投入同期 | 每个场址 | 每 1 kg 参考流 | 转移票；不合格日志；校准秤；废物票 |
+| `cp_finishing_inputs` | `p4_finishing_pressing` | 已装配服装投入 | 生产包转移记录 | 款式；批次；转移质量；时间 | 称量或核对生产包转移。合计合格转移质量并归一化 | kg | 每批 | 与整理输出同期 | 每个场址 | 每 1 kg 参考流 | 生产包票；校准秤 |
+| `cp_finishing_utilities` | `p4_finishing_pressing` | 电力、蒸汽、天然气、LPG、柴油和 R-410A 投入 | 电表、发票、储罐、钢瓶、维修、压力、焓值、密度和热值记录 | kWh；蒸汽质量；压力；冷凝水；燃气体积；LPG 质量；柴油质量；低位热值；制冷剂充注和补充 | 读取电表和库存，每项公用工程保持独立交换。执行适用换算，按 `al_shared_services` 分配后归一化 | kWh, MJ, kg, m3 | 每月及每次维修事件 | 与整理输出同期 | 每个场址 | 每 1 kg 参考流 | 校准记录；发票；储罐日志；锅炉日志；制冷剂维修记录 |
+| `cp_finishing_chemicals` | `p4_finishing_pressing` | 面涂和异丙醇投入 | 采购、领退、SDS、产品规格和回收记录 | 化学品身份；领退质量；固含量；VOC 分数；回收质量 | 将准确化学产品与生产批次核对。按化学品身份计算净领用量，再归一化 | kg | 每批并月度核对 | 与整理输出同期 | 每个场址 | 每 1 kg 参考流 | SDS；供应方规格；领用记录；回收记录 |
+| `cp_finishing_outputs` | `p4_finishing_pressing` | 成品和化学废物 | 秤、转移、废物容器和联单记录 | 合格质量；废物身份；废物质量；皮重；去向 | 称量成品输出和每种分流废物。各输出及废物去向分别合计后归一化 | kg | 每批并月度核对 | 与整理投入同期 | 每个场址 | 每 1 kg 参考流 | 校准秤；转移票；废物联单 |
+| `cp_finishing_emissions` | `p4_finishing_pressing` | CO2、NOx、NMVOC 和 R-410A 排放 | 燃料组成、烟道测试、SDS、化学品平衡、制冷剂库存和治理记录 | 燃料用量；碳分数；氧化分数；NOx 结果；化学品质量；VOC 分数；回收 VOC；制冷剂期初、补充、移出和期末量 | 可用时采用直接监测，否则将命名计算规则用于采集字段。各物质分别计算，仅汇总相同基本流后归一化 | kg | 每月、每次烟道测试和每次制冷剂维修 | 与整理输出同期 | 每个场址每个排放源 | 每 1 kg 参考流 | 实验室/许可报告；供应方证书；SDS；制冷剂维修日志；签字计算表 |
+| `cp_packaging_inputs` | `p5_packaging_release` | 成品、电力、吊牌、袋、箱和胶带投入 | 转移、装箱单、物料清单、领退、单件质量和电表记录 | 产品质量；包装身份；件数；单件质量；领退质量；kWh；每箱装载质量 | 将包装领用与实际装箱记录核对，并计量或分配电力。各包装部件分别保留，纸箱按实际所装产品质量分配后归一化 | kg, item, kWh | 每包装批并月度核对 | 与放行产品同期 | 每个场址 | 每 1 kg 参考流 | 装箱单；采购规格；校准秤；电表日志 |
+| `cp_packaging_outputs` | `p5_packaging_release` | 包装废物 | 废物、不合格件和联单记录 | 准确材料；件数；实测单件质量；废物质量；去向 | 称量或按件数换算每种分流包装废物。按材料和去向分别合计后归一化 | kg | 每包装批并月度核对 | 与包装投入同期 | 每个场址 | 每 1 kg 参考流 | 校准秤；不合格日志；废物票 |
 | `cp_reference_product_mass` | `p5_packaging_release` | 参考产品 | 最终检验、生产放行和校准秤记录 | 款式；批次；CPC；合格件数；服装净质量；包装质量；放行状态 | 服装与供应包装分别称量，并与生产放行核对 | kg | 每批 | 与全部前景记录同期 | 每个场址及声明场址组 | 仅合计合格放行服装净质量，归一化至准确 1 kg | 校准秤证书；放行记录；检验记录；质量核对 |
 
 ### 计算规则
@@ -1137,6 +1237,7 @@ sync_with: pcr.en-US.md
 | `cr_fossil_co2` | 每种场内化石燃料 | 化石 CO2 = 燃料量 × 有记录碳含量 × 有记录氧化分数 × 44/12；按燃料计算后才汇总相同化石 CO2 | 燃料量；碳含量；氧化分数 | 排入空气的 kg 化石 CO2 | `ec-pef-method-2021` |
 | `cr_refrigerant_loss` | R-410A 制冷系统 | R-410A 损失 = 期初库存 + 补充 − 移出 − 期末库存，并调整有记录库存转移；仅分配服务声明场址过程的设备 | 钢瓶和设备库存；维修补充和移出；分配驱动因子 | 排入空气的 kg R-410A | `ec-pef-method-2021` |
 | `cr_steam_energy` | 购入饱和蒸汽 | 交付能量 = 计量蒸汽质量 ×（供应条件蒸汽焓 − 返回冷凝水焓）；保留供应方热力学依据 | 蒸汽质量；压力或温度；冷凝水回流及状态 | MJ 交付蒸汽 | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

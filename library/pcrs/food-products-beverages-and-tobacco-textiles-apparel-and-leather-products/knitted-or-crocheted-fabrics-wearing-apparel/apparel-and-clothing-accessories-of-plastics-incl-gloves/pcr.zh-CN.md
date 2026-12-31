@@ -31,11 +31,11 @@ sync_with: pcr.en-US.md
 | How much | 净成品 1 kg；包装单独列入清单。 |
 | How well | 符合已声明型号、尺寸、组成、功能规范和质量放行准则。 |
 | How long or cycle | 工厂门处一个生产批次；一次性/可重复使用状态及寿命为限定信息。 |
-| reference_flow_link | 已在 state code 100 确认的 Tiangong 产品流身份。 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 塑料服装和服饰用品（包括手套） `8954bc88-041d-4f58-99ce-5d0b20fc794f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 28243 分类理由；产品形式、型号、尺寸和净质量；各聚合物及质量份额；每种增塑剂、稳定剂、颜料、填料和添加剂；一次性或可重复使用状态及寿命；厚度；连接和表面处理；手套有粉/无粉；部件；性能标准与测试；包装；路线；场址、地域和报告期。 |
 
 构建前景数据包时，全部必需限定信息必须在数据集元数据、过程说明或等效字段中声明。
+
+产品及交付条件　已在 state code 100 确认的 Tiangong 产品流身份。
 
 ## 4. 计量与单位规则
 
@@ -97,7 +99,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -112,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -127,7 +129,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -142,7 +144,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -157,7 +159,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -172,7 +174,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -187,7 +189,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -202,7 +204,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -217,7 +219,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -232,7 +234,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -247,7 +249,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -262,7 +264,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -277,7 +279,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -292,7 +294,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -307,7 +309,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -334,7 +336,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_intermediate_output_records`
@@ -349,7 +351,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_intermediate_output_records`
@@ -366,7 +368,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -381,7 +383,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -396,7 +398,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -411,7 +413,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -436,7 +438,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch_records`
@@ -451,7 +453,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -466,7 +468,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 计量燃料量乘以供应商低位热值
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_fuel_records`
@@ -481,7 +483,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -508,7 +510,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_intermediate_output_records`
@@ -525,7 +527,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -540,7 +542,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -557,7 +559,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -572,7 +574,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -587,7 +589,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -602,7 +604,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -617,7 +619,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -632,7 +634,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -647,7 +649,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -668,7 +670,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch_records`
@@ -683,7 +685,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch_records`
@@ -698,7 +700,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -713,7 +715,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -728,7 +730,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -743,7 +745,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_component_records`
@@ -758,7 +760,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_component_records`
@@ -773,7 +775,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -800,7 +802,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_intermediate_output_records`
@@ -817,7 +819,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -832,7 +834,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -847,7 +849,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -862,7 +864,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -879,7 +881,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -894,7 +896,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -915,7 +917,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch_records`
@@ -930,7 +932,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 计量进水量减去直接计量回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_water_records`
@@ -945,7 +947,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -960,7 +962,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -975,7 +977,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_chemical_batch_records`
@@ -990,7 +992,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -1005,7 +1007,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -1020,7 +1022,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -1047,7 +1049,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_intermediate_output_records`
@@ -1064,7 +1066,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_water_records`
@@ -1079,7 +1081,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_water_records`
@@ -1094,7 +1096,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_water_records`
@@ -1111,7 +1113,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1126,7 +1128,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以废水排放体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1141,7 +1143,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以废水排放体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1156,7 +1158,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以废水排放体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1177,7 +1179,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch_records`
@@ -1192,7 +1194,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_records`
@@ -1207,7 +1209,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_records`
@@ -1222,7 +1224,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_records`
@@ -1237,7 +1239,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_records`
@@ -1252,7 +1254,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量领用量减去退料、回收物料和库存增加
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_records`
@@ -1267,7 +1269,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 分表能量或从载体特定场址总表按有记录因果关系分配的能量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_energy_meter_records`
@@ -1282,7 +1284,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 计量燃料量乘以供应商低位热值
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_fuel_records`
@@ -1297,7 +1299,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 计量燃料量乘以供应商低位热值
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_fuel_records`
@@ -1312,7 +1314,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 计量燃料量乘以供应商低位热值
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_fuel_records`
@@ -1327,7 +1329,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 采购和维护补充量并按库存变化修正
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_refrigerant_records`
@@ -1349,15 +1351,16 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 
 这是唯一的定量参考，且必须精确归入 CPC 28243。记录从本过程转出的合格 塑料服装和服饰用品（包括手套） 数量。
 
+产出计量　固定为 1 kg 净成品；包装单独记录。
+
 - 选定流: Apparel and clothing accessories of plastics (incl. gloves) `8954bc88-041d-4f58-99ce-5d0b20fc794f`
 - 流属性/单位: Mass / kg
-- 数量规则: 固定为 1 kg 净成品；包装单独记录
+- 数量规则: 1 kg
 - 数值来源模式: 固定值 (`fixed_value`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 1 kg 参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 身份引用 (`identity_reference`)
-- 采集协议: None
 - 来源:
 
 ##### 废物流
@@ -1371,7 +1374,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -1386,7 +1389,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -1401,7 +1404,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -1416,7 +1419,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 称量的外送处理质量并扣除有记录的内部回用量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_records`
@@ -1433,7 +1436,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1448,7 +1451,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1463,7 +1466,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1478,7 +1481,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1493,7 +1496,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 物质特定浓度乘以同步干烟气体积
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1508,7 +1511,7 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 - 数量规则: 期初充注量加补充量减期末充注量和有记录回收量
 - 数值来源模式: 计算值 (`calculated_value`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每 1 kg CPC 28243 成品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流 (`reference_flow`)
 - 证据类型: 由采集记录计算 (`calculated_from_collection`)
 - 采集协议: `cp_emissions_and_discharges`
@@ -1521,21 +1524,23 @@ EVA 为已声明产品组分时适用。记录跨入本过程的 乙烯-醋酸�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | all_applicable_production_processes | 物料和中间产品 | 批次和库存记录 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_chemical_batch_records` | all_applicable_production_processes | 单一化学品 | 配方、SDS、领退料、回收和库存记录 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_component_records` | cutting_joining_and_conversion | 单一部件 | BOM、件数或长度及单位质量试验 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_energy_meter_records` | all_applicable_production_processes | 电力、蒸汽和热水分别记录 | 载体特定分表或因果分配 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kWh or MJ | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_fuel_records` | applicable_fuel_using_processes | 天然气、柴油和 LPG 分别记录 | 仪表、发票、库存和供应商热值 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | MJ | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_water_records` | wet_finishing_and_surface_treatment | 工艺水和具体废水 | 水表和分流向水量平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_packaging_records` | packaging_and_site_services | 单一包装部件 | 包装 BOM、领退料和单位质量试验 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_intermediate_output_records` | all_applicable_production_processes | 合格中间产品和产品 | 称量单、生产计数和质量放行 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_waste_records` | all_applicable_production_processes | 单一废物 | 称量单、内部回用日志和处理联单 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_refrigerant_records` | packaging_and_site_services | R-134a | 设备台账、维护日志和钢瓶平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
-| `cp_emissions_and_discharges` | applicable_emitting_processes | 单一基本物质 | 同步物质浓度与流量或物质平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 按具体流汇总并归一化 | 校准、规格和核对记录 |
+| `cp_material_batch_records` | all_applicable_production_processes | 物料和中间产品 | 批次和库存记录 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_chemical_batch_records` | all_applicable_production_processes | 单一化学品 | 配方、SDS、领退料、回收和库存记录 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_component_records` | cutting_joining_and_conversion | 单一部件 | BOM、件数或长度及单位质量试验 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_energy_meter_records` | all_applicable_production_processes | 电力、蒸汽和热水分别记录 | 载体特定分表或因果分配 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kWh or MJ | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_fuel_records` | applicable_fuel_using_processes | 天然气、柴油和 LPG 分别记录 | 仪表、发票、库存和供应商热值 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | MJ | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_water_records` | wet_finishing_and_surface_treatment | 工艺水和具体废水 | 水表和分流向水量平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_packaging_records` | packaging_and_site_services | 单一包装部件 | 包装 BOM、领退料和单位质量试验 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_intermediate_output_records` | all_applicable_production_processes | 合格中间产品和产品 | 称量单、生产计数和质量放行 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_waste_records` | all_applicable_production_processes | 单一废物 | 称量单、内部回用日志和处理联单 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_refrigerant_records` | packaging_and_site_services | R-134a | 设备台账、维护日志和钢瓶平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
+| `cp_emissions_and_discharges` | applicable_emitting_processes | 单一基本物质 | 同步物质浓度与流量或物质平衡 | identity; quantity; lot; time; route | 按校准记录核对并保持每种流分开。按具体流汇总并归一化 | kg | 每批或每月 | 代表性报告年度 | 全部前景场址 | 每 1 kg 参考流 | 校准、规格和核对记录 |
 
 ### 计算规则
 

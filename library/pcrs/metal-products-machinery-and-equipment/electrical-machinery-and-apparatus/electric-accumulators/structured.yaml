@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of released finished product"
   how_well: "Meets declared chemistry, voltage, capacity, energy, safety configuration, and release-test specification"
   how_long_or_cycle: "One production lot; lifetime performance remains a separate qualifier"
-  reference_flow_link: "Net released-product mass normalized to 1 kg"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_declaration
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link every purchased atomic material, component, cell, utility carrier, refrigerant, and included packaging item to a geographically, technologically, and temporally representative upstream dataset, or record a specific unresolved data gap."
   disclosure: "Disclose chemistry, product level, starting condition, applicable and omitted processes, cut-offs, internal returns, waste and emission treatment, included packaging, and every proxy or unresolved upstream link."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "3C Lithium Battery"
     uuid: "000abc1e-59e3-4336-bfd6-66575a4b0bda"
@@ -155,14 +155,14 @@ process_inventory:
           name: "Lithium nickel manganese cobalt oxide cathode active material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion NMC cathode route only."
+          description: "Lithium-ion NMC cathode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -175,14 +175,14 @@ process_inventory:
           name: "Lithium iron phosphate cathode active material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion LFP cathode route only."
+          description: "Lithium-ion LFP cathode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -195,14 +195,14 @@ process_inventory:
           name: "Lithium manganese oxide cathode active material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion LMO cathode route only."
+          description: "Lithium-ion LMO cathode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -215,14 +215,14 @@ process_inventory:
           name: "Graphite anode active material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion graphite-anode route only."
+          description: "Lithium-ion graphite-anode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -235,14 +235,14 @@ process_inventory:
           name: "Lead oxide for battery paste"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid plate route only."
+          description: "Lead-acid plate route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -255,14 +255,14 @@ process_inventory:
           name: "Lead alloy grid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid plate route only."
+          description: "Lead-acid plate route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -275,14 +275,14 @@ process_inventory:
           name: "Nickel hydroxide positive-electrode material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium and nickel-metal-hydride positive-electrode routes only."
+          description: "Nickel-cadmium and nickel-metal-hydride positive-electrode routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -295,14 +295,14 @@ process_inventory:
           name: "Cadmium hydroxide negative-electrode material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium negative-electrode route only."
+          description: "Nickel-cadmium negative-electrode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -315,14 +315,14 @@ process_inventory:
           name: "Hydrogen-storage metal alloy negative-electrode material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride negative-electrode route only."
+          description: "Nickel-metal-hydride negative-electrode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -335,14 +335,14 @@ process_inventory:
           name: "Polyvinylidene fluoride binder"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion solvent-based electrode route only."
+          description: "Lithium-ion solvent-based electrode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -355,14 +355,14 @@ process_inventory:
           name: "Styrene-butadiene rubber binder"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion water-based graphite-anode route only."
+          description: "Lithium-ion water-based graphite-anode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -375,14 +375,14 @@ process_inventory:
           name: "Carbon black conductive additive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only routes whose approved formulation contains carbon black."
+          description: "Only routes whose approved formulation contains carbon black. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -397,14 +397,14 @@ process_inventory:
           flow_ref:
             uuid: "5c41bfdd-a740-4672-aa66-88df7ea25f81"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Lithium-ion PVDF electrode-slurry route only; record virgin and externally recovered NMP separately from internal recirculation."
+          description: "Lithium-ion PVDF electrode-slurry route only; record virgin and externally recovered NMP separately from internal recirculation. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -419,14 +419,14 @@ process_inventory:
           flow_ref:
             uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Only water-based slurry, washing, or paste routes; do not merge with cooling water."
+          description: "Only water-based slurry, washing, or paste routes; do not merge with cooling water. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -438,14 +438,14 @@ process_inventory:
           name: "Aluminium foil current collector"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion cathode route only."
+          description: "Lithium-ion cathode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -458,14 +458,14 @@ process_inventory:
           name: "Copper foil current collector"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion graphite-anode route only."
+          description: "Lithium-ion graphite-anode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -478,14 +478,14 @@ process_inventory:
           name: "Nickel-plated steel electrode substrate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Applicable nickel-based electrode routes only."
+          description: "Applicable nickel-based electrode routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -498,14 +498,14 @@ process_inventory:
           name: "Electricity, alternating current, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Site-metered electricity attributable to electrode or plate preparation; applicable to every on-site route using electrical equipment."
+          description: "Site-metered electricity attributable to electrode or plate preparation; applicable to every on-site route using electrical equipment. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record metered electricity for mixing, coating, drying, curing, calendaring, slitting, ventilation, and dry-room service attributable to this process; do not merge it with thermal carriers."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_utilities
@@ -524,14 +524,14 @@ process_inventory:
           name: "Prepared lithium-ion cathode electrode"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -545,14 +545,14 @@ process_inventory:
           name: "Prepared lithium-ion anode electrode"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -566,14 +566,14 @@ process_inventory:
           name: "Prepared lead-acid positive plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -587,14 +587,14 @@ process_inventory:
           name: "Prepared lead-acid negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -608,14 +608,14 @@ process_inventory:
           name: "Prepared nickel hydroxide positive plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium or nickel-metal-hydride route only."
+          description: "Nickel-cadmium or nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -629,14 +629,14 @@ process_inventory:
           name: "Prepared cadmium negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -650,14 +650,14 @@ process_inventory:
           name: "Prepared metal-hydride negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_materials
@@ -672,14 +672,14 @@ process_inventory:
           name: "NMP distillation residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion NMP recovery route only."
+          description: "Lithium-ion NMP recovery route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -693,14 +693,14 @@ process_inventory:
           name: "Lithium-ion cathode coating scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion cathode route only."
+          description: "Lithium-ion cathode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -714,14 +714,14 @@ process_inventory:
           name: "Lithium-ion anode coating scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion anode route only."
+          description: "Lithium-ion anode route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -735,14 +735,14 @@ process_inventory:
           name: "Lead-bearing paste scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -756,14 +756,14 @@ process_inventory:
           name: "Cadmium-bearing plate scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -777,14 +777,14 @@ process_inventory:
           name: "Nickel-bearing plate scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-based routes only."
+          description: "Nickel-based routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -799,14 +799,14 @@ process_inventory:
           name: "N-Methyl-2-pyrrolidone to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lithium-ion NMP route only."
+          description: "Lithium-ion NMP route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -819,14 +819,14 @@ process_inventory:
           name: "Lead to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -839,14 +839,14 @@ process_inventory:
           name: "Nickel to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nickel-based routes only."
+          description: "Nickel-based routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -859,14 +859,14 @@ process_inventory:
           name: "Cadmium to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electrode_waste_releases
@@ -883,14 +883,14 @@ process_inventory:
           name: "Prepared lithium-ion cathode electrode"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -905,14 +905,14 @@ process_inventory:
           name: "Prepared lithium-ion anode electrode"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -927,14 +927,14 @@ process_inventory:
           name: "Prepared lead-acid positive plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -949,14 +949,14 @@ process_inventory:
           name: "Prepared lead-acid negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -971,14 +971,14 @@ process_inventory:
           name: "Prepared nickel hydroxide positive plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-based routes only."
+          description: "Nickel-based routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -993,14 +993,14 @@ process_inventory:
           name: "Prepared cadmium negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1015,14 +1015,14 @@ process_inventory:
           name: "Prepared metal-hydride negative plate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1037,14 +1037,14 @@ process_inventory:
           name: "Polyethylene battery separator"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only product designs specifying PE separator."
+          description: "Only product designs specifying PE separator. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1059,14 +1059,14 @@ process_inventory:
           name: "Polypropylene battery separator"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only product designs specifying PP separator."
+          description: "Only product designs specifying PP separator. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1081,14 +1081,14 @@ process_inventory:
           name: "Glass-fibre mat battery separator"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Absorbent-glass-mat lead-acid route only."
+          description: "Absorbent-glass-mat lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1103,14 +1103,14 @@ process_inventory:
           name: "Ethylene carbonate electrolyte solvent"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion carbonate-electrolyte route only."
+          description: "Lithium-ion carbonate-electrolyte route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1125,14 +1125,14 @@ process_inventory:
           name: "Dimethyl carbonate electrolyte solvent"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion carbonate-electrolyte route only."
+          description: "Lithium-ion carbonate-electrolyte route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1147,14 +1147,14 @@ process_inventory:
           name: "Lithium hexafluorophosphate electrolyte salt"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion LiPF6 electrolyte route only."
+          description: "Lithium-ion LiPF6 electrolyte route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1169,14 +1169,14 @@ process_inventory:
           name: "Sulfuric acid electrolyte"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1191,14 +1191,14 @@ process_inventory:
           name: "Potassium hydroxide electrolyte"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium and nickel-metal-hydride routes only."
+          description: "Nickel-cadmium and nickel-metal-hydride routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1213,14 +1213,14 @@ process_inventory:
           name: "Steel cell can"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only steel-can product configurations."
+          description: "Only steel-can product configurations. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1235,14 +1235,14 @@ process_inventory:
           name: "Aluminium-plastic pouch laminate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Pouch-cell configuration only."
+          description: "Pouch-cell configuration only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1257,14 +1257,14 @@ process_inventory:
           name: "Polypropylene battery case"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only polypropylene-case configurations."
+          description: "Only polypropylene-case configurations. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1279,14 +1279,14 @@ process_inventory:
           name: "Copper battery terminal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only designs specifying a copper terminal."
+          description: "Only designs specifying a copper terminal. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1301,14 +1301,14 @@ process_inventory:
           name: "Lead battery terminal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid designs specifying a lead terminal."
+          description: "Lead-acid designs specifying a lead terminal. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1323,14 +1323,14 @@ process_inventory:
           name: "Electricity, alternating current, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Site-metered electricity attributable to cell assembly, filling, sealing, vacuum, and dry-room equipment."
+          description: "Site-metered electricity attributable to cell assembly, filling, sealing, vacuum, and dry-room equipment. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record metered electricity for stacking or winding, filling, sealing, vacuum, dry-room, and directly attributable ventilation; do not merge with thermal carriers."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_utilities
@@ -1349,14 +1349,14 @@ process_inventory:
           name: "Unformed lithium-ion rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1370,14 +1370,14 @@ process_inventory:
           name: "Unformed lead-acid rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1391,14 +1391,14 @@ process_inventory:
           name: "Unformed nickel-cadmium rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1412,14 +1412,14 @@ process_inventory:
           name: "Unformed nickel-metal-hydride rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_materials
@@ -1434,14 +1434,14 @@ process_inventory:
           name: "Ethylene carbonate electrolyte waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance."
+          description: "Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1454,14 +1454,14 @@ process_inventory:
           name: "Dimethyl carbonate electrolyte waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance."
+          description: "Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1474,14 +1474,14 @@ process_inventory:
           name: "Lithium hexafluorophosphate electrolyte-salt waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion LiPF6 electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance."
+          description: "Lithium-ion LiPF6 electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1494,14 +1494,14 @@ process_inventory:
           name: "Spent sulfuric acid electrolyte"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1514,14 +1514,14 @@ process_inventory:
           name: "Spent potassium hydroxide electrolyte"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-based alkaline-electrolyte routes only."
+          description: "Nickel-based alkaline-electrolyte routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1534,14 +1534,14 @@ process_inventory:
           name: "Polyethylene separator scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only PE-separator configurations."
+          description: "Only PE-separator configurations. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1554,14 +1554,14 @@ process_inventory:
           name: "Polypropylene separator scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only PP-separator configurations."
+          description: "Only PP-separator configurations. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1575,14 +1575,14 @@ process_inventory:
           name: "Ethylene carbonate to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lithium-ion routes using ethylene carbonate only; keep separate from every other electrolyte solvent."
+          description: "Lithium-ion routes using ethylene carbonate only; keep separate from every other electrolyte solvent. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1595,14 +1595,14 @@ process_inventory:
           name: "Dimethyl carbonate to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lithium-ion routes using dimethyl carbonate only; keep separate from every other electrolyte solvent."
+          description: "Lithium-ion routes using dimethyl carbonate only; keep separate from every other electrolyte solvent. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1615,14 +1615,14 @@ process_inventory:
           name: "Sulfuric acid mist to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lead-acid assembly and filling route only."
+          description: "Lead-acid assembly and filling route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cell_waste_releases
@@ -1639,14 +1639,14 @@ process_inventory:
           name: "Unformed lithium-ion rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1658,14 +1658,14 @@ process_inventory:
           name: "Unformed lead-acid rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1677,14 +1677,14 @@ process_inventory:
           name: "Unformed nickel-cadmium rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1696,14 +1696,14 @@ process_inventory:
           name: "Unformed nickel-metal-hydride rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1715,14 +1715,14 @@ process_inventory:
           name: "Electricity, alternating current, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Imported site-metered electricity attributable to formation, ageing, cycling, and release testing."
+          description: "Imported site-metered electricity attributable to formation, ageing, cycling, and release testing. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record imported metered electricity for formation, ageing, cycling, and release testing before subtracting separately metered electricity returned and reused."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1737,14 +1737,14 @@ process_inventory:
           flow_ref:
             uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Make-up deionised water crossing the formation-cooling boundary; applicable only where this water quality is actually used."
+          description: "Make-up deionised water crossing the formation-cooling boundary; applicable only where this water quality is actually used. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record make-up deionised cooling water only when it crosses the process boundary; do not record closed-loop recirculation as repeated input."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1762,14 +1762,14 @@ process_inventory:
           name: "Tested lithium-ion rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1781,14 +1781,14 @@ process_inventory:
           name: "Tested lead-acid rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1800,14 +1800,14 @@ process_inventory:
           name: "Tested nickel-cadmium rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1819,14 +1819,14 @@ process_inventory:
           name: "Tested nickel-metal-hydride rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1838,14 +1838,14 @@ process_inventory:
           name: "Electricity exported from formation testing"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Separately metered electricity that leaves formation testing and crosses the declared foreground boundary."
+          description: "Separately metered electricity that leaves formation testing and crosses the declared foreground boundary. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record only electricity separately metered as crossing the foreground boundary; do not also subtract it from imported electricity."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1858,14 +1858,14 @@ process_inventory:
           name: "Rejected lithium-ion rechargeable cell"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lithium-ion route only."
+          description: "Lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1878,14 +1878,14 @@ process_inventory:
           name: "Rejected lead-acid rechargeable cell"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1898,14 +1898,14 @@ process_inventory:
           name: "Rejected nickel-cadmium rechargeable cell"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1918,14 +1918,14 @@ process_inventory:
           name: "Rejected nickel-metal-hydride rechargeable cell"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride route only."
+          description: "Nickel-metal-hydride route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1938,14 +1938,14 @@ process_inventory:
           name: "Formation-process wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only when a physically collected formation wastewater stream leaves this process; substance releases to water remain separate elementary flows."
+          description: "Only when a physically collected formation wastewater stream leaves this process; substance releases to water remain separate elementary flows. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1959,14 +1959,14 @@ process_inventory:
           name: "Hydrogen to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lead-acid formation route when vented hydrogen crosses the boundary."
+          description: "Lead-acid formation route when vented hydrogen crosses the boundary. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -1978,14 +1978,14 @@ process_inventory:
           name: "Sulfuric acid mist to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lead-acid formation route only."
+          description: "Lead-acid formation route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formation_testing
@@ -2001,14 +2001,14 @@ process_inventory:
           name: "Tested lithium-ion rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lithium-ion module or pack route only."
+          description: "Lithium-ion module or pack route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2021,14 +2021,14 @@ process_inventory:
           name: "Tested lead-acid rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Lead-acid battery assembly route only."
+          description: "Lead-acid battery assembly route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2041,14 +2041,14 @@ process_inventory:
           name: "Tested nickel-cadmium rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium battery assembly route only."
+          description: "Nickel-cadmium battery assembly route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2061,14 +2061,14 @@ process_inventory:
           name: "Tested nickel-metal-hydride rechargeable cell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Nickel-metal-hydride battery assembly route only."
+          description: "Nickel-metal-hydride battery assembly route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2081,14 +2081,14 @@ process_inventory:
           name: "Aluminium battery-pack enclosure"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only designs specifying an aluminium enclosure."
+          description: "Only designs specifying an aluminium enclosure. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2101,14 +2101,14 @@ process_inventory:
           name: "Steel battery-pack enclosure"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only designs specifying a steel enclosure."
+          description: "Only designs specifying a steel enclosure. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2121,14 +2121,14 @@ process_inventory:
           name: "Copper busbar"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only designs specifying a copper busbar."
+          description: "Only designs specifying a copper busbar. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2141,14 +2141,14 @@ process_inventory:
           name: "Insulated copper cable"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only designs containing this cable."
+          description: "Only designs containing this cable. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2161,14 +2161,14 @@ process_inventory:
           name: "Printed circuit board for battery management system"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only products containing a battery-management circuit."
+          description: "Only products containing a battery-management circuit. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2181,14 +2181,14 @@ process_inventory:
           name: "Electrical connector for battery pack"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only products containing this connector."
+          description: "Only products containing this connector. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2201,14 +2201,14 @@ process_inventory:
           name: "Ethylene glycol coolant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only liquid-cooled designs using ethylene glycol."
+          description: "Only liquid-cooled designs using ethylene glycol. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2223,14 +2223,14 @@ process_inventory:
           flow_ref:
             uuid: "5b3acbab-2518-4406-8736-d21f222d757a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Only liquid-cooled designs using deionised water; record separately from ethylene glycol."
+          description: "Only liquid-cooled designs using deionised water; record separately from ethylene glycol. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2243,14 +2243,14 @@ process_inventory:
           name: "Corrugated cardboard carton"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only packaging included at the declared factory gate."
+          description: "Only packaging included at the declared factory gate. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2263,14 +2263,14 @@ process_inventory:
           name: "Wood pallet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only pallets included at the declared factory gate."
+          description: "Only pallets included at the declared factory gate. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2283,14 +2283,14 @@ process_inventory:
           name: "Polyethylene packaging film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Only film included at the declared factory gate."
+          description: "Only film included at the declared factory gate. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2303,14 +2303,14 @@ process_inventory:
           name: "Electricity, alternating current, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Site-metered electricity attributable to module or pack joining, fastening, welding, controls installation, and final testing."
+          description: "Site-metered electricity attributable to module or pack joining, fastening, welding, controls installation, and final testing. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record metered electricity for joining, fastening, welding, electronics installation, leak testing, and final assembly; do not merge with heat or fuel."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2330,14 +2330,14 @@ process_inventory:
           flow_ref:
             uuid: "000abc1e-59e3-4336-bfd6-66575a4b0bda"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route. Output measurement — Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified. Source basis — 1 kg of conforming finished reference product."
           amount:
-            expression: "Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg of conforming finished reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2350,14 +2350,14 @@ process_inventory:
           name: "Aluminium enclosure scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Aluminium-enclosure route only."
+          description: "Aluminium-enclosure route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2369,14 +2369,14 @@ process_inventory:
           name: "Steel enclosure scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Steel-enclosure route only."
+          description: "Steel-enclosure route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2388,14 +2388,14 @@ process_inventory:
           name: "Copper busbar scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Copper-busbar route only."
+          description: "Copper-busbar route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2407,14 +2407,14 @@ process_inventory:
           name: "Battery-management electronic waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only products with battery-management electronics."
+          description: "Only products with battery-management electronics. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2426,14 +2426,14 @@ process_inventory:
           name: "Corrugated cardboard packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only when cardboard becomes waste inside the declared gate."
+          description: "Only when cardboard becomes waste inside the declared gate. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2445,14 +2445,14 @@ process_inventory:
           name: "Polyethylene packaging-film waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Only when film becomes waste inside the declared gate."
+          description: "Only when film becomes waste inside the declared gate. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_pack_assembly
@@ -2470,14 +2470,14 @@ process_inventory:
           name: "Steam supplied to battery manufacturing"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Metered steam serving the declared battery-manufacturing route; keep separate from hot water and fuels."
+          description: "Metered steam serving the declared battery-manufacturing route; keep separate from hot water and fuels. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record metered purchased or generated steam; do not relabel it as generic heat."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2489,14 +2489,14 @@ process_inventory:
           name: "Hot water supplied to battery manufacturing"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Metered hot-water energy serving the declared battery-manufacturing route; keep separate from steam."
+          description: "Metered hot-water energy serving the declared battery-manufacturing route; keep separate from steam. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record metered hot water separately from steam."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2508,14 +2508,14 @@ process_inventory:
           name: "Natural gas combusted on site"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Metered natural gas combusted in equipment serving the declared product; keep separate from other fuels."
+          description: "Metered natural gas combusted in equipment serving the declared product; keep separate from other fuels. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2527,14 +2527,14 @@ process_inventory:
           name: "Diesel fuel combusted on site"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Metered diesel combusted in equipment serving the declared product; keep separate from other fuels."
+          description: "Metered diesel combusted in equipment serving the declared product; keep separate from other fuels. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2546,14 +2546,14 @@ process_inventory:
           name: "Liquefied petroleum gas combusted on site"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Metered LPG combusted in equipment serving the declared product; keep separate from other fuels."
+          description: "Metered LPG combusted in equipment serving the declared product; keep separate from other fuels. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2565,14 +2565,14 @@ process_inventory:
           name: "Refrigerant R-134a"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Named R-134a make-up charged to cooling equipment serving the declared product; other refrigerants require separate rows."
+          description: "Named R-134a make-up charged to cooling equipment serving the declared product; other refrigerants require separate rows. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record purchased make-up R-134a charged to equipment serving the declared product; any other refrigerant must be a separate named row."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_utilities
@@ -2592,14 +2592,14 @@ process_inventory:
           name: "Lead-bearing battery-manufacturing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water."
+          description: "Lead-acid route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2611,14 +2611,14 @@ process_inventory:
           name: "Nickel-bearing battery-manufacturing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-based routes only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water."
+          description: "Nickel-based routes only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2630,14 +2630,14 @@ process_inventory:
           name: "Cadmium-bearing battery-manufacturing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water."
+          description: "Nickel-cadmium route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2649,14 +2649,14 @@ process_inventory:
           name: "Cobalt-bearing battery-manufacturing wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Cobalt-containing lithium-ion route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water."
+          description: "Cobalt-containing lithium-ion route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2669,14 +2669,14 @@ process_inventory:
           name: "Lead to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Lead-acid route only."
+          description: "Lead-acid route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2689,14 +2689,14 @@ process_inventory:
           name: "Nickel to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nickel-based routes only."
+          description: "Nickel-based routes only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2709,14 +2709,14 @@ process_inventory:
           name: "Cadmium to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nickel-cadmium route only."
+          description: "Nickel-cadmium route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2729,14 +2729,14 @@ process_inventory:
           name: "Cobalt to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Cobalt-containing lithium-ion route only."
+          description: "Cobalt-containing lithium-ion route only. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2749,14 +2749,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only on-site fossil-fuel combustion attributable to the declared product."
+          description: "Only on-site fossil-fuel combustion attributable to the declared product. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2769,14 +2769,14 @@ process_inventory:
           name: "Nitric oxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only measured or calculated on-site combustion releases."
+          description: "Only measured or calculated on-site combustion releases. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2789,14 +2789,14 @@ process_inventory:
           name: "Nitrogen dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only measured or calculated on-site combustion releases reported as nitrogen dioxide mass."
+          description: "Only measured or calculated on-site combustion releases reported as nitrogen dioxide mass. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2809,14 +2809,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only measured or calculated on-site combustion releases."
+          description: "Only measured or calculated on-site combustion releases. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2829,14 +2829,14 @@ process_inventory:
           name: "Refrigerant R-134a to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Only measured or mass-balance leakage of R-134a."
+          description: "Only measured or mass-balance leakage of R-134a. Source basis — per kg of the conforming output of this process."
           amount:
             expression: "Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg of the conforming output of this process"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_site_releases
@@ -2873,120 +2873,120 @@ dataset_production:
       flow_role: "Route-specific materials and prepared electrodes"
       record_type: "source records"
       raw_fields: "receipts, issues, returns, stock, batch output"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg"
       frequency: "each lot; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_electrode_utilities
       process_id: "electrode_plate_preparation"
       flow_role: "Electricity"
       record_type: "source records"
       raw_fields: "meter id, readings, allocation driver, output mass"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kWh"
       frequency: "continuous; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_electrode_waste_releases
       process_id: "electrode_plate_preparation"
       flow_role: "Scrap and single-substance air releases"
       record_type: "source records"
       raw_fields: "waste identity, mass, substance, compartment, concentration, volume"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg"
       frequency: "each shipment or monitoring event"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_cell_materials
       process_id: "cell_assembly_sealing"
       flow_role: "Cell components, electrolyte constituents, and sealed cells"
       record_type: "source records"
       raw_fields: "BOM revision, item, lot, issue, return, output mass"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg"
       frequency: "each lot; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_cell_utilities
       process_id: "cell_assembly_sealing"
       flow_role: "Electricity"
       record_type: "source records"
       raw_fields: "meter id, readings, allocation driver, output mass"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kWh"
       frequency: "continuous; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_cell_waste_releases
       process_id: "cell_assembly_sealing"
       flow_role: "Material-specific waste and single-substance air releases"
       record_type: "source records"
       raw_fields: "waste identity, mass, substance, compartment, concentration, volume"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg"
       frequency: "each shipment or monitoring event"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_formation_testing
       process_id: "formation_ageing_testing"
       flow_role: "Cells, electricity, water, rejects, wastewater, and releases"
       record_type: "source records"
       raw_fields: "cycler log, meter readings, batch, pass/fail, mass, discharge result"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg, kWh"
       frequency: "each cycle and batch"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_pack_assembly
       process_id: "module_pack_assembly"
       flow_role: "Cells, pack parts, packaging, electricity, product, and material-specific waste"
       record_type: "source records"
       raw_fields: "as-built BOM, issue, return, meter, release mass, waste ticket"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg, kWh"
       frequency: "each lot; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_site_utilities
       process_id: "site_utilities_treatment"
       flow_role: "Steam, hot water, fuels, and refrigerant make-up"
       record_type: "source records"
       raw_fields: "carrier identity, meter or invoice, heating value, allocation driver"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg, MJ"
       frequency: "continuous or each invoice"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
     - protocol_id: cp_site_releases
       process_id: "site_utilities_treatment"
       flow_role: "Route-specific wastewater and single-substance releases"
       record_type: "source records"
       raw_fields: "stream identity, volume, substance, concentration, compartment, treatment"
-      collection_method: "Reconcile named exchange records to process output and stock change"
+      collection_method: "Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit"
       unit: "kg, m3"
       frequency: "each monitoring event; monthly reconciliation"
       temporal_coverage: "same representative period"
       site_scope: "all serving lines and systems"
-      aggregation_rule: "aggregate only identical flow, route, compartment, and unit"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, BOM, laboratory, or manifest evidence"
   calculation_rules:
     - id: calc_reference_normalization
@@ -3031,6 +3031,25 @@ dataset_production:
       inputs:
         - "atomic rows and stock"
       output: "residual and explanation"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product_output only for the matching released lithium battery. If sold as a tested cell, reconcile the corresponding tested cell mass at release without adding pack assembly. Require a verified product identity before binding any other chemistry or form. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -3145,19 +3164,19 @@ data_sources:
     used_for: "Records that a battery-gigafactory BREF is under development, so no draft BAT value is treated as an adopted CPC-wide requirement."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:265e150bbbb70f07d1c5c409a9c56488e8e20e5de4adb0a274a1a89847914423"
+  source_sha256: "sha256:3f2e525cc6c8e9f664d4a38df90bcc40cc4f75596666f36fa6cb77e231dd1428"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4150"
+    - unit_id: "normative_4194"
       family: "system_boundary"
       span:
         start:
-          offset: 4150
-          line: 59
+          offset: 4194
+          line: 61
           column: 1
         end:
-          offset: 6916
-          line: 80
+          offset: 6960
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_declaration` | All packages | Declare chemistry, product level, starting condition, process applicability, and included utilities before selecting rows. | `eu-batteries-regulation-2023`; `ec-battery-pefcr-2018` |\n| `boundary_atomic_inventory` | Materials, energy, waste, wastewater, air and water releases | Use one concrete exchange per row; add a new named row when the actual substance, material, carrier, compartment, or waste differs. | `ec-pef-method-2021`; `us-epa-battery-effluent-guidelines` |\n| `boundary_purchased_inputs` | Purchased materials, components, cells, utilities, packaging | Keep every input visible and link an upstream dataset; do not recursively reproduce a purchased accumulator. | `ec-pef-method-2021` |\n| `boundary_terminal_gate` | Reference product | End at factory-gate release; keep use and end-of-life downstream. | `eu-batteries-regulation-2023` |\n| `boundary_no_route_extrapolation` | Route evidence | Do not generalize lithium-ion, lead-acid, nickel-cadmium, or nickel-metal-hydride identities or quantities to another route. | `ec-battery-pefcr-2018`; `argonne-battery-lca-2010` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declare whether the facility receives active materials, prepared electrodes or plates, finished rechargeable cells, finished modules, or another named intermediate, including chemistry, physical state, and included components. |\n| starting_condition_role | The starting condition determines which electrode, plate, cell, formation, module, pack, utility, and treatment operations are foreground and which purchased inputs require upstream datasets. |\n| product_classification_scope | CPC 3.0 code 46420, limited to finished electric accumulators; primary batteries, separately sold parts, spent batteries, chargers, power-conversion equipment, and complete storage installations remain outside scope. |\n| recursive_input_rule | Keep a purchased finished cell, module, or other accumulator as one visible product input linked to its upstream dataset; do not recursively reproduce its manufacturing inventory inside the receiving process. |\n| upstream_dataset_requirement | Link every purchased atomic material, component, cell, utility carrier, refrigerant, and included packaging item to a geographically, technologically, and temporally representative upstream dataset, or record a specific unresolved data gap. |\n| disclosure | Disclose chemistry, product level, starting condition, applicable and omitted processes, cut-offs, internal returns, waste and emission treatment, included packaging, and every proxy or unresolved upstream link. |\n\n"
       headings:
@@ -3176,12 +3195,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4150
-              line: 59
+              offset: 4194
+              line: 61
               column: 1
             end:
-              offset: 4171
-              line: 59
+              offset: 4215
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -3196,16 +3215,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_114944"
+    - unit_id: "normative_120436"
       family: "allocation"
       span:
         start:
-          offset: 114944
-          line: 2108
+          offset: 120436
+          line: 2372
           column: 1
         end:
-          offset: 115913
-          line: 2117
+          offset: 121405
+          line: 2381
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared operations | Subdivide by chemistry, model, line, lot, and meter before allocation. | `ec-pef-method-2021` |\n| `allocation_causal_driver` | Residual shared utilities | Use a documented causal driver such as metered energy, equipment time, dry-room volume-time, treated volume, or throughput; mass is the last resort. | `ec-pef-method-2021`; `porzio-scown-2021` |\n| `allocation_internal_recovery` | Scrap, solvent, water, and electricity returned internally | Model internal return once; record make-up, recovery burden, and losses, and prohibit duplicate credit. | `ec-pef-method-2021` |\n| `allocation_export` | Exported electricity and material leaving the system | Keep as a separate output and disclose the downstream method; do not also subtract or credit it in the foreground total. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -3224,12 +3243,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 114944
-              line: 2108
+              offset: 120436
+              line: 2372
               column: 1
             end:
-              offset: 114984
-              line: 2108
+              offset: 120476
+              line: 2372
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -3244,16 +3263,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_123563"
+    - unit_id: "normative_130410"
       family: "validation"
       span:
         start:
-          offset: 123563
-          line: 2154
+          offset: 130410
+          line: 2420
           column: 1
         end:
-          offset: 124956
-          line: 2166
+          offset: 131803
+          line: 2432
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | Reference product | Require exactly 1 kg, CPC 46420, Product flow, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, and unit group `93a60a57-a4c8-11da-a746-0800200c9a66`. | `unsd-cpc-3-0` |\n| `validate_route_applicability` | Inventory | Require one declared route and include only applicable atomic rows; prohibit replacing absent rows with a chemistry-specific collection label. | `ec-battery-pefcr-2018` |\n| `validate_no_unverified_uuid` | Inventory links | Reject any UUID lacking both exact hybrid-search and state100 evidence. |  |\n| `validate_no_estimated_range` | Inventory amounts | Reject reasoned-estimate, AI-generated, or broad all-route quantity ranges; use foreground records or explicit calculation rules. |  |\n| `validate_carrier_separation` | Utilities | Require electricity, steam, hot water, natural gas, diesel, LPG, and each refrigerant to remain separate. | `ec-pef-method-2021` |\n| `validate_release_separation` | Wastewater and elementary flows | Require physical wastewater streams and each named substance-to-air or substance-to-water exchange separately. | `us-epa-battery-effluent-guidelines` |\n| `validate_bilingual_alignment` | Canonical and translation | Require identical process_id, row_id, rule_id, source_id, UUID, and card order. |  |\n\n"
       headings:
@@ -3272,12 +3291,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 123563
-              line: 2154
+              offset: 130410
+              line: 2420
               column: 1
             end:
-              offset: 123585
-              line: 2154
+              offset: 130432
+              line: 2420
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3296,259 +3315,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 4244
-          line: 63
+          offset: 4288
+          line: 65
           column: 1
         end:
-          offset: 4474
-          line: 63
+          offset: 4518
+          line: 65
           column: 231
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 4475
-          line: 64
+          offset: 4519
+          line: 66
           column: 1
         end:
-          offset: 4764
-          line: 64
+          offset: 4808
+          line: 66
           column: 290
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_purchased_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 4765
-          line: 65
+          offset: 4809
+          line: 67
           column: 1
         end:
-          offset: 4993
-          line: 65
+          offset: 5037
+          line: 67
           column: 229
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_terminal_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 4994
-          line: 66
+          offset: 5038
+          line: 68
           column: 1
         end:
-          offset: 5143
-          line: 66
+          offset: 5187
+          line: 68
           column: 150
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_no_route_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 5144
-          line: 67
+          offset: 5188
+          line: 69
           column: 1
         end:
-          offset: 5379
-          line: 67
+          offset: 5423
+          line: 69
           column: 236
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_114944"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 115057
-          line: 2112
+          offset: 120549
+          line: 2376
           column: 1
         end:
-          offset: 115207
-          line: 2112
+          offset: 120699
+          line: 2376
           column: 151
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_driver"
       identity_kind: "explicit"
-      unit_id: "normative_114944"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 115208
-          line: 2113
+          offset: 120700
+          line: 2377
           column: 1
         end:
-          offset: 115461
-          line: 2113
+          offset: 120953
+          line: 2377
           column: 254
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_114944"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 115462
-          line: 2114
+          offset: 120954
+          line: 2378
           column: 1
         end:
-          offset: 115686
-          line: 2114
+          offset: 121178
+          line: 2378
           column: 225
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_export"
       identity_kind: "explicit"
-      unit_id: "normative_114944"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 115687
-          line: 2115
+          offset: 121179
+          line: 2379
           column: 1
         end:
-          offset: 115911
-          line: 2115
+          offset: 121403
+          line: 2379
           column: 225
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 123658
-          line: 2158
+          offset: 130505
+          line: 2424
           column: 1
         end:
-          offset: 123873
-          line: 2158
+          offset: 130720
+          line: 2424
           column: 216
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 123874
-          line: 2159
+          offset: 130721
+          line: 2425
           column: 1
         end:
-          offset: 124091
-          line: 2159
+          offset: 130938
+          line: 2425
           column: 218
     - pointer: "/validation_rules/2"
       rule_id: "validate_no_unverified_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 124092
-          line: 2160
+          offset: 130939
+          line: 2426
           column: 1
         end:
-          offset: 124220
-          line: 2160
+          offset: 131067
+          line: 2426
           column: 129
     - pointer: "/validation_rules/3"
       rule_id: "validate_no_estimated_range"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 124221
-          line: 2161
+          offset: 131068
+          line: 2427
           column: 1
         end:
-          offset: 124409
-          line: 2161
+          offset: 131256
+          line: 2427
           column: 189
     - pointer: "/validation_rules/4"
       rule_id: "validate_carrier_separation"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 124410
-          line: 2162
+          offset: 131257
+          line: 2428
           column: 1
         end:
-          offset: 124586
-          line: 2162
+          offset: 131433
+          line: 2428
           column: 177
     - pointer: "/validation_rules/5"
       rule_id: "validate_release_separation"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 124587
-          line: 2163
+          offset: 131434
+          line: 2429
           column: 1
         end:
-          offset: 124806
-          line: 2163
+          offset: 131653
+          line: 2429
           column: 220
     - pointer: "/validation_rules/6"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 124807
-          line: 2164
+          offset: 131654
+          line: 2430
           column: 1
         end:
-          offset: 124954
-          line: 2164
+          offset: 131801
+          line: 2430
           column: 148
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 4150
-          line: 59
+          offset: 4194
+          line: 61
           column: 1
         end:
-          offset: 4171
-          line: 59
+          offset: 4215
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4150"
+      unit_id: "normative_4194"
       source_span:
         start:
-          offset: 5407
-          line: 71
+          offset: 5451
+          line: 73
           column: 1
         end:
-          offset: 6914
-          line: 78
+          offset: 6958
+          line: 80
           column: 229
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_114944"
+      unit_id: "normative_120436"
       source_span:
         start:
-          offset: 114944
-          line: 2108
+          offset: 120436
+          line: 2372
           column: 1
         end:
-          offset: 114984
-          line: 2108
+          offset: 120476
+          line: 2372
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_123563"
+      unit_id: "normative_130410"
       source_span:
         start:
-          offset: 123563
-          line: 2154
+          offset: 130410
+          line: 2420
           column: 1
         end:
-          offset: 123585
-          line: 2154
+          offset: 130432
+          line: 2420
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3557,5 +3576,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:265e150bbbb70f07d1c5c409a9c56488e8e20e5de4adb0a274a1a89847914423"
-  generated_content_sha256: "sha256:a66b31eb256467c2851da50d6d44b05f2b3d936360cd215261ae6250d5b159cc"
+    sha256: "sha256:3f2e525cc6c8e9f664d4a38df90bcc40cc4f75596666f36fa6cb77e231dd1428"
+  generated_content_sha256: "sha256:2e1c1e50f878bb3d85bff1c1d0508d3f5f8b948ae04a5f348d063c86c64277d4"

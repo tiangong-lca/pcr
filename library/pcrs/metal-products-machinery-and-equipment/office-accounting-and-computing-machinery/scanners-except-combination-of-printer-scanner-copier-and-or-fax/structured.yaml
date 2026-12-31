@@ -14,7 +14,7 @@ functional_unit:
   how_much: "Manufacturing declared unit: 1 kg net accepted scanner equipment; convert to one complete scanner using measured kit mass m"
   how_well: "Declare optical resolution, color depth, document size, simplex/duplex throughput and acceptance test criteria; do not equate kg with scanning performance"
   how_long_or_cycle: "One manufacturing and acceptance cycle. Service comparison requires separately declared lifetime pages and years; no default lifetime"
-  reference_flow_link: "scanner_output = 1 kg; manufacturing burden per scanner equals burden per kg multiplied by m. This is a partial manufacturing module, not a complete service comparison."
+  reference_flow_link: "scanner_output"
 system_boundary:
   rules:
     - rule_id: manufacturing_boundary
@@ -100,7 +100,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -118,7 +118,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -136,7 +136,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -154,7 +154,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -172,7 +172,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -190,7 +190,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -208,7 +208,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -228,7 +228,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -248,7 +248,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -267,14 +267,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "9111cdf0-20a6-465c-a7cb-4b8a0fbc4968"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record accepted scanner mass including declared supplied operational accessories, excluding all transport packaging."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record accepted scanner mass including declared supplied operational accessories, excluding all transport packaging. Output measurement — Measured period total divided by accepted net scanner mass; retain applicability and raw records."
           amount:
-            expression: "Measured period total divided by accepted net scanner mass; retain applicability and raw records"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -294,7 +294,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -313,7 +313,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted scanner equipment"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -340,36 +340,36 @@ dataset_production:
       flow_role: "Purchased component and box"
       record_type: "BOM and stock ledger"
       raw_fields: "part id; composition; quantity; mass; receipts; opening/closing stock; returns; model"
-      collection_method: "Weigh representative parts and reconcile issued quantities to stock"
+      collection_method: "Weigh representative parts and reconcile issued quantities to stock. Net consumption / accepted scanner kg; count × measured part mass when needed"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Declared complete production period"
       site_scope: "Assembly site and named suppliers"
-      aggregation_rule: "Net consumption / accepted scanner kg; count × measured part mass when needed"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; supplier part drawing; stock reconciliation"
     - protocol_id: cp_energy
       process_id: "scanner_assembly"
       flow_role: "Electricity"
       record_type: "Meter and operating log"
       raw_fields: "start/end readings; units; line; rework; operating time; allocation driver"
-      collection_method: "Submeter assembly/test/packing and reconcile facility total"
+      collection_method: "Submeter assembly/test/packing and reconcile facility total. Allocated kWh × 3.6 / accepted scanner kg"
       unit: "kWh"
       frequency: "Each shift"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Assembly site"
-      aggregation_rule: "Allocated kWh × 3.6 / accepted scanner kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; allocation worksheet"
     - protocol_id: cp_output
       process_id: "scanner_assembly"
       flow_role: "Accepted scanners, shipped boxes and discarded scanners; separate records"
       record_type: "Acceptance and dispatch ledger"
       raw_fields: "accepted count; kit mass; box mass; reject mass; stock changes; destination; test settings"
-      collection_method: "Weigh separately; reconcile acceptance, rework and dispatch records"
+      collection_method: "Weigh separately; reconcile acceptance, rework and dispatch records. Each output mass / accepted net scanner kg"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Same complete production period"
       site_scope: "Assembly site and waste consignee"
-      aggregation_rule: "Each output mass / accepted net scanner kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test reports; scale checks; waste transfer records"
   calculation_rules:
     - id: normalize_period
@@ -443,19 +443,19 @@ data_sources:
     used_for: "Flatbed glass, carriage and USB port; route-specific physical inspection"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5fc624986aaf67cded048800d6ff94b0867557671439afef9a111319763cbaa5"
+  source_sha256: "sha256:cc359e7c061bd270cdcb508fd3d055c8dd3e1b05421c4fa6926ec43d35744111"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_3717"
+    - unit_id: "normative_3754"
       family: "system_boundary"
       span:
         start:
-          offset: 3717
-          line: 52
+          offset: 3754
+          line: 54
           column: 1
         end:
-          offset: 5497
-          line: 70
+          offset: 5534
+          line: 72
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished purchased components and empty packaging received at assembly plant |\n| starting_condition_role | Supplier-linked assembly foreground; raw-material and component production upstream |\n| product_classification_scope | Standalone computing-input scanners; not scanner parts as finished product |\n| recursive_input_rule | A purchased complete scanner requires a separate assembly/refurbishment route with its own supplier inventory; never recursively expand the same complete-scanner output as its own input |\n| upstream_dataset_requirement | Link each component to matching supplier production and delivery datasets. Missing upstream coverage is a disclosed gap, never zero burden. |\n| disclosure | Report component manufacture locations, purchased/on-site split, accessory and packaging scope, and exclusions |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `manufacturing_boundary` | manufacturing | Include assembly, calibration, testing, rework and packing with linked upstream supply and factory waste treatment. Disclose excluded distribution, use and end-of-life stages; never claim a full life cycle from this module. | `ghg-protocol-product-standard-2011` |\n| `bom_completeness` | foreground | Reconcile the actual bill of materials. Cards below are common atomic exchanges, not a universal bill. Add each installed CCD module, feed roller, fastener, alternative housing, cushion or actual factory chemical as its own identified exchange when present. Verify absence rather than assume zero. Avoid double counting supplier assemblies and their internal parts. | `epson-gts55-scanner-parts`; `epson-v19-v39-scanner-parts` |\n\n"
       headings:
@@ -474,12 +474,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 3717
-              line: 52
+              offset: 3754
+              line: 54
               column: 1
             end:
-              offset: 3738
-              line: 52
+              offset: 3775
+              line: 54
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -494,16 +494,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_14417"
+    - unit_id: "normative_14290"
       family: "allocation"
       span:
         start:
-          offset: 14417
-          line: 258
+          offset: 14290
+          line: 262
           column: 1
         end:
-          offset: 15094
-          line: 265
+          offset: 14967
+          line: 269
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_first` | shared_operations | Use dedicated line records first. Allocate remaining shared burdens using demonstrated physical drivers; justify economic allocation only where a physical relationship cannot be established. | `ghg-protocol-product-standard-2011` |\n| `reject_accounting` | rejects | Carry test and rework burdens into accepted output. Do not allocate a negative burden to discarded scanners or ancillary shipping boxes. Document waste treatment separately and prevent duplicate recycling credits. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -522,12 +522,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 14417
-              line: 258
+              offset: 14290
+              line: 262
               column: 1
             end:
-              offset: 14457
-              line: 258
+              offset: 14330
+              line: 262
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -542,16 +542,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_17921"
+    - unit_id: "normative_18011"
       family: "validation"
       span:
         start:
-          offset: 17921
-          line: 289
+          offset: 18011
+          line: 295
           column: 1
         end:
-          offset: 18709
-          line: 297
+          offset: 18799
+          line: 303
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `identity_check` | reference | Reject multifunction equipment and missing required qualifiers; confirm mass normalization and exact flow identity. | `un-cpc-3-0-structure-2025`; `epa-imaging-equipment-v3-1` |\n| `inventory_check` | inventory | Require every applicable row, its collection record and unit conversion. Blank UUID is an explicit identity gap, not permission to omit the exchange. Check BOM completeness, packaging separation, positive accepted mass and reconciled totals. |  |\n| `boundary_check` | dataset | Block complete-life-cycle claims from this manufacturing-only module. Upstream dataset gaps and exclusions must remain visible. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -570,12 +570,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 17921
-              line: 289
+              offset: 18011
+              line: 295
               column: 1
             end:
-              offset: 17943
-              line: 289
+              offset: 18033
+              line: 295
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -594,142 +594,142 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "manufacturing_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_3717"
+      unit_id: "normative_3754"
       source_span:
         start:
-          offset: 4721
-          line: 67
+          offset: 4758
+          line: 69
           column: 1
         end:
-          offset: 5030
-          line: 67
+          offset: 5067
+          line: 69
           column: 310
     - pointer: "/system_boundary/rules/1"
       rule_id: "bom_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_3717"
+      unit_id: "normative_3754"
       source_span:
         start:
-          offset: 5031
-          line: 68
+          offset: 5068
+          line: 70
           column: 1
         end:
-          offset: 5495
-          line: 68
+          offset: 5532
+          line: 70
           column: 465
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_14417"
+      unit_id: "normative_14290"
       source_span:
         start:
-          offset: 14530
-          line: 262
+          offset: 14403
+          line: 266
           column: 1
         end:
-          offset: 14803
-          line: 262
+          offset: 14676
+          line: 266
           column: 274
     - pointer: "/allocation_rules/1"
       rule_id: "reject_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_14417"
+      unit_id: "normative_14290"
       source_span:
         start:
-          offset: 14804
-          line: 263
+          offset: 14677
+          line: 267
           column: 1
         end:
-          offset: 15092
-          line: 263
+          offset: 14965
+          line: 267
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "identity_check"
       identity_kind: "explicit"
-      unit_id: "normative_17921"
+      unit_id: "normative_18011"
       source_span:
         start:
-          offset: 18016
-          line: 293
+          offset: 18106
+          line: 299
           column: 1
         end:
-          offset: 18226
-          line: 293
+          offset: 18316
+          line: 299
           column: 211
     - pointer: "/validation_rules/1"
       rule_id: "inventory_check"
       identity_kind: "explicit"
-      unit_id: "normative_17921"
+      unit_id: "normative_18011"
       source_span:
         start:
-          offset: 18227
-          line: 294
+          offset: 18317
+          line: 300
           column: 1
         end:
-          offset: 18507
-          line: 294
+          offset: 18597
+          line: 300
           column: 281
     - pointer: "/validation_rules/2"
       rule_id: "boundary_check"
       identity_kind: "explicit"
-      unit_id: "normative_17921"
+      unit_id: "normative_18011"
       source_span:
         start:
-          offset: 18508
-          line: 295
+          offset: 18598
+          line: 301
           column: 1
         end:
-          offset: 18707
-          line: 295
+          offset: 18797
+          line: 301
           column: 200
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_3717"
+      unit_id: "normative_3754"
       source_span:
         start:
-          offset: 3717
-          line: 52
+          offset: 3754
+          line: 54
           column: 1
         end:
-          offset: 3738
-          line: 52
+          offset: 3775
+          line: 54
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_3717"
+      unit_id: "normative_3754"
       source_span:
         start:
-          offset: 3766
-          line: 56
+          offset: 3803
+          line: 58
           column: 1
         end:
-          offset: 4648
-          line: 63
+          offset: 4685
+          line: 65
           column: 128
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_14417"
+      unit_id: "normative_14290"
       source_span:
         start:
-          offset: 14417
-          line: 258
+          offset: 14290
+          line: 262
           column: 1
         end:
-          offset: 14457
-          line: 258
+          offset: 14330
+          line: 262
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_17921"
+      unit_id: "normative_18011"
       source_span:
         start:
-          offset: 17921
-          line: 289
+          offset: 18011
+          line: 295
           column: 1
         end:
-          offset: 17943
-          line: 289
+          offset: 18033
+          line: 295
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -738,5 +738,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5fc624986aaf67cded048800d6ff94b0867557671439afef9a111319763cbaa5"
-  generated_content_sha256: "sha256:1a0ea25697b23fc4a32086e0ac79186100fad77ce96959aaaa577cee64f90d64"
+    sha256: "sha256:cc359e7c061bd270cdcb508fd3d055c8dd3e1b05421c4fa6926ec43d35744111"
+  generated_content_sha256: "sha256:9b06266153e02d687160499bfab524552b30532ae3585a63730a320564a40e3b"

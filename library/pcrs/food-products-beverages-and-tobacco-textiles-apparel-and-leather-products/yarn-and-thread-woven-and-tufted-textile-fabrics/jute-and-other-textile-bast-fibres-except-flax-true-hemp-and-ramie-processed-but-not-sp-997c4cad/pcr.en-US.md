@@ -33,11 +33,11 @@ The PCR excludes flax, true hemp and ramie; agricultural cultivation; harvested 
 | How much | 1 kg of delivered reference product |
 | How well | Declared fibre species, product state, grade or quality class, moisture basis, oil or batching treatment, and product-versus-waste status |
 | How long or cycle | One production lot at the preparation facility gate; no use duration is assigned |
-| reference_flow_link | The reference amount and Tiangong product flow below represent the delivered CPC 26170 lot |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Jute and other textile bast fibres (except flax, true hemp and ramie), processed but not spun, tow and waste of these fibres `f3c8c841-9fe8-4c84-9f01-5dac913d827b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes flax, true hemp and ramie; agricultural cultivation; harvested 
 | Required qualifiers | fibre species; prepared-fibre, carded-fibre, drawn-sliver, tow, or product-grade-waste state; grade or quality class; moisture content and wet- or dry-basis convention; batching oil or emulsion treatment; baled or bulk presentation; geographic and temporal representativeness; product or waste regulatory status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount and Tiangong product flow below represent the delivered CPC 26170 lot
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 This is the accepted jute fibre lot entering preparation. Supplier mass, moisture, species and grade records determine the quantity.
 
+Source basis — per 1,000 kg reference product at the declared moisture basis.
+
 - Selected flow: Jute fibre, raw or retted
 - Flow property / unit: Mass / kg
 - Amount rule: Record calibrated accepted-lot mass separately from packaging and rejected foreign matter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product at the declared moisture basis
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -111,13 +115,15 @@ This is the accepted jute fibre lot entering preparation. Supplier mass, moistur
 
 Water added to batching emulsion, spray conditioning or equipment cleaning crosses the process boundary only when used.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Record metered or tank-balance water separately from unrelated facility water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batching_materials`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -126,13 +132,15 @@ Water added to batching emulsion, spray conditioning or equipment cleaning cross
 
 Record the single batching oil formulation as supplied; identify its trade name and composition in dataset metadata.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Jute batching oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record batch-sheet or inventory-withdrawal mass; use zero only when the route is documented as oil-free.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batching_materials`
 - Sources: `bis-jute-certification-manual`
@@ -141,13 +149,15 @@ Record the single batching oil formulation as supplied; identify its trade name 
 
 Record the non-ionic surfactant separately when it is an ingredient of the batching emulsion.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Non-ionic surfactant
 - Flow property / unit: Mass / kg
 - Amount rule: Record batch-sheet or inventory-withdrawal mass; mark not applicable when no surfactant is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batching_materials`
 - Sources: `bis-jute-certification-manual`
@@ -156,13 +166,15 @@ Record the non-ionic surfactant separately when it is an ingredient of the batch
 
 Electricity used by handling, emulsion preparation, spraying, softening and ventilation equipment is recorded as one metered electricity exchange for this process.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record process sub-meter consumption or documented equipment allocation from the facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -179,13 +191,15 @@ Electricity used by handling, emulsion preparation, spraying, softening and vent
 
 This intermediate leaves selection and batching after actual additions and hold time have been applied.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Conditioned jute fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Record output-lot mass and moisture at transfer to carding or final presentation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 - Sources: `bis-jute-certification-manual`
@@ -196,13 +210,15 @@ This intermediate leaves selection and batching after actual additions and hold 
 
 Root-end pieces removed during feed preparation are recorded separately and classified as product or waste from their actual destination; this card is used when they are waste.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Jute root cuttings, waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the separately collected root cuttings sent to waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `bis-jute-certification-manual`
@@ -211,13 +227,15 @@ Root-end pieces removed during feed preparation are recorded separately and clas
 
 Floor and opening-line fibre sweepings not returned to production are one separately weighed waste exchange.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Jute fibre sweepings, waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh sweepings after subtracting container tare and record destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `ec-pef-2021-2279`
@@ -226,13 +244,15 @@ Floor and opening-line fibre sweepings not returned to production are one separa
 
 Wastewater from emulsion losses, floor washing or equipment cleaning is recorded as one waste flow before treatment or discharge.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Batching wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Meter or tank-balance the wastewater volume and identify treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume_quality`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -243,13 +263,15 @@ Wastewater from emulsion losses, floor washing or equipment cleaning is recorded
 
 Fibre dust that leaves the building or control device is recorded as an air emission, not as captured solid waste.
 
+Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Particulate matter, unspecified size, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured outlet loading or a documented site-specific calculation from concentration and exhaust volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_particulate`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -258,13 +280,15 @@ Fibre dust that leaves the building or control device is recorded as an air emis
 
 COD load is recorded separately when batching wastewater is discharged after on-site or external treatment.
 
+Calculation — Calculate from measured COD concentration and corresponding wastewater volume using `calc_wastewater_load`. Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from measured COD concentration and corresponding wastewater volume using `calc_wastewater_load`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_volume_quality`
 - Sources: `ec-pef-2021-2279`
@@ -273,13 +297,15 @@ COD load is recorded separately when batching wastewater is discharged after on-
 
 BOD5 load is recorded as its own water emission when the discharge permit or receiving treatment requires it.
 
+Calculation — Calculate from measured BOD5 concentration and corresponding wastewater volume using `calc_wastewater_load`. Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Biochemical oxygen demand, 5 days, to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from measured BOD5 concentration and corresponding wastewater volume using `calc_wastewater_load`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_volume_quality`
 - Sources: `ec-pef-2021-2279`
@@ -288,13 +314,15 @@ BOD5 load is recorded as its own water emission when the discharge permit or rec
 
 Oil-and-grease load is recorded separately for oil-containing batching wastewater when measured or permit-relevant.
 
+Calculation — Calculate from measured oil-and-grease concentration and corresponding wastewater volume using `calc_wastewater_load`. Source basis — per 1,000 kg conditioned fibre output.
+
 - Selected flow: Oil and grease, to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from measured oil-and-grease concentration and corresponding wastewater volume using `calc_wastewater_load`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned fibre output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_volume_quality`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -309,13 +337,15 @@ Oil-and-grease load is recorded separately for oil-containing batching wastewate
 
 This is the weighed conditioned fibre transferred into the carding line.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Conditioned jute fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Record transfer mass and moisture for the carding campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 - Sources: `bis-jute-certification-manual`
@@ -324,13 +354,15 @@ This is the weighed conditioned fibre transferred into the carding line.
 
 Card motors, feeders, dust extraction and associated line drives are included in the carding electricity exchange.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record sub-meter consumption or documented equipment allocation for the carding campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -347,13 +379,15 @@ Card motors, feeders, dust extraction and associated line drives are included in
 
 Carded fibre formed as sliver is weighed as the main intermediate when it proceeds to drawing or final sale.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Carded jute sliver
 - Flow property / unit: Mass / kg
 - Amount rule: Record output mass, moisture and carding line identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 - Sources: `bis-jute-certification-manual`
@@ -362,13 +396,15 @@ Carded fibre formed as sliver is weighed as the main intermediate when it procee
 
 Short fibre recovered as a separately saleable tow product is recorded as one co-product exchange.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Jute tow, processed but not spun
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh saleable tow separately and retain its sales or transfer destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `unsd-cpc-ver-3-2025`; `ec-pef-2021-2279`
@@ -379,13 +415,15 @@ Short fibre recovered as a separately saleable tow product is recorded as one co
 
 Carding caddies not sold as a product and not internally returned are recorded as one waste stream.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Jute carding caddies, waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh caddies separately and record treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -396,13 +434,15 @@ Carding caddies not sold as a product and not internally returned are recorded a
 
 Uncaptured fibre dust from the carding line is recorded separately from captured caddies.
 
+Source basis — per 1,000 kg carded sliver output.
+
 - Selected flow: Particulate matter, unspecified size, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured outlet loading or a documented calculation from concentration and exhaust volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg carded sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_particulate`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -417,13 +457,15 @@ Uncaptured fibre dust from the carding line is recorded separately from captured
 
 The weighed carded sliver transferred to the drawing frames is the single material input to this card.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Carded jute sliver
 - Flow property / unit: Mass / kg
 - Amount rule: Record transfer mass and moisture for the drawing campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 - Sources: `bis-jute-certification-manual`
@@ -432,13 +474,15 @@ The weighed carded sliver transferred to the drawing frames is the single materi
 
 Electricity for drawing frames and their dedicated auxiliaries is recorded independently from carding electricity.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Record sub-meter consumption or documented equipment allocation for the drawing campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -455,13 +499,15 @@ Electricity for drawing frames and their dedicated auxiliaries is recorded indep
 
 The unspun drawn sliver is weighed as the main intermediate or saleable product before final presentation.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Drawn jute sliver, not spun
 - Flow property / unit: Mass / kg
 - Amount rule: Record output mass, moisture, number of drawing passages and declared grade.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 - Sources: `bis-jute-certification-manual`; `unsd-cpc-ver-3-2025`
@@ -470,13 +516,15 @@ The unspun drawn sliver is weighed as the main intermediate or saleable product 
 
 Short fibre recovered from drawing and sold as tow is recorded separately from the main sliver.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Jute tow, processed but not spun
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh saleable tow separately and retain its transfer or sales evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `unsd-cpc-ver-3-2025`; `ec-pef-2021-2279`
@@ -487,13 +535,15 @@ Short fibre recovered from drawing and sold as tow is recorded separately from t
 
 Sliver waste with no product destination is recorded as waste and is not combined with saleable tow.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Jute sliver waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the waste separately and record treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
 - Sources: `ec-pef-2021-2279`
@@ -504,13 +554,15 @@ Sliver waste with no product destination is recorded as waste and is not combine
 
 Uncaptured fibre dust from drawing frames is recorded independently from carding emissions.
 
+Source basis — per 1,000 kg drawn sliver output.
+
 - Selected flow: Particulate matter, unspecified size, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured outlet loading or a documented calculation from concentration and exhaust volume.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg drawn sliver output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_particulate`
 - Sources: `bis-jute-certification-manual`; `ec-pef-2021-2279`
@@ -530,7 +582,7 @@ Use this card when conditioned or carded fibre, rather than drawn sliver or tow,
 - Amount rule: Record transfer mass and moisture; mark not applicable for sliver or tow reference products.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -545,7 +597,7 @@ Use this card only when drawn sliver is the delivered reference product.
 - Amount rule: Record transfer mass and moisture; mark not applicable for other product states.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -560,7 +612,7 @@ Use this card only when tow is the delivered reference product.
 - Amount rule: Record transfer mass and moisture; mark not applicable for other product states.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -575,7 +627,7 @@ Electricity for scales, conveyors and baling equipment is recorded when those op
 - Amount rule: Record sub-meter consumption or documented equipment allocation for final presentation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -590,7 +642,7 @@ Steel wire is recorded as its own packaging component when used to secure the de
 - Amount rule: Record purchase issue or direct mass per bale; mark not applicable when another securing system is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -605,7 +657,7 @@ Polypropylene strap is recorded separately from steel wire when used to secure t
 - Amount rule: Record purchase issue or direct mass per bale; mark not applicable when no polypropylene strap is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -623,12 +675,14 @@ Polypropylene strap is recorded separately from steel wire when used to secure t
 
 This is the single delivered reference product. Its required qualifiers determine whether the lot is prepared fibre, sliver, tow or product-grade fibre waste.
 
+For batch reconciliation, use calibrated delivered lot mass on the declared moisture basis. Divide the inventory for 1,000 kg by 1,000 to report 1 kg.
+
 - Selected flow: Jute and other textile bast fibres (except flax, true hemp and ramie), processed but not spun, tow and waste of these fibres `f3c8c841-9fe8-4c84-9f01-5dac913d827b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Set to the calibrated delivered lot mass at the declared moisture basis; normalize the dataset to 1 kg or 1,000 kg.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -645,7 +699,7 @@ Off-spec fibre without a saleable product destination is weighed as waste and ke
 - Amount rule: Weigh rejected fibre separately and record treatment destination and reason for rejection.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_destination`
@@ -668,13 +722,13 @@ Off-spec fibre without a saleable product destination is weighed as waste and ke
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_identity` | all | fibre inputs, intermediates and final product | scale ticket plus lot record | gross mass; tare; net mass; moisture; species; grade; product state; lot id; timestamp | calibrated scale and representative moisture sample | kg; percent | each lot and each process transfer | at least one representative production year or disclosed campaign | all included lines and shifts | sum net mass by lot and process state; retain moisture basis before normalization | calibration certificate; sampling record; reconciliation to inventory and sales |
-| `cp_batching_materials` | `selection_batching` | process water, batching oil and surfactant | meter, batch sheet and inventory issue | material identity; supplier; batch; opening and closing stock; additions; returned material; water meter | direct meter or mass balance for each atomic material | m3 or kg | each batch, aggregated monthly | same reference period as product | every batching line | sum each material separately; no combined emulsion placeholder | meter calibration; batch sheets; purchase and stock reconciliation |
-| `cp_process_electricity` | all | electricity | sub-meter or equipment allocation record | meter start/end; equipment id; run time; power; production lot | prefer sub-meter; otherwise engineering allocation reconciled to facility bill | kWh | each shift or campaign | same reference period as product | all included equipment and auxiliaries | aggregate by process and normalize with actual process output | meter calibration or bill reconciliation; allocation worksheet |
-| `cp_waste_mass_destination` | all | each product co-output and waste stream | container scale ticket and destination record | stream identity; gross; tare; net; product/waste status; internal return; consignee; treatment | separate containers and calibrated weighing | kg | each removal or lot | same reference period as product | all included lines | sum each named stream; subtract internal returns once | scale calibration; sales invoice, transfer note or waste manifest |
-| `cp_wastewater_volume_quality` | `selection_batching` | wastewater volume, COD, BOD5, oil and grease | flow meter and laboratory result | discharge volume; sampling time; concentration; treatment stage; destination | continuous volume measurement and representative composite sample where feasible | m3; mg/L | volume continuous or per batch; quality at permit or representative frequency | same reference period as product | each discharge point attributable to included processes | pair concentration with matching volume and calculate each pollutant separately | laboratory method, chain of custody, meter calibration, treatment records |
-| `cp_air_particulate` | `selection_batching`; `carding`; `drawing` | particulate matter to air | stack or outlet test and ventilation operating record | concentration; gas volume; duration; control-device state; process throughput | direct measurement or documented site-specific calculation | mg/m3; m3; h; kg | permit frequency and after material control change | representative operating conditions in reference period | every material dust outlet | calculate outlet mass separately by process; captured dust remains a waste flow | accredited test report; instrument calibration; control-device log |
-| `cp_packaging_components` | `product_presentation` | steel wire and polypropylene strap | purchase issue or direct bale bill of materials | component identity; unit mass; pieces per bale; return or reuse | direct weighing or supplier specification checked by sample | kg | each packaging design and monthly reconciliation | current packaging design during reference period | all delivered presentations | calculate each component separately per delivered mass | supplier specification; sample weights; purchase reconciliation |
+| `cp_lot_mass_identity` | all | fibre inputs, intermediates and final product | scale ticket plus lot record | gross mass; tare; net mass; moisture; species; grade; product state; lot id; timestamp | calibrated scale and representative moisture sample. sum net mass by lot and process state; retain moisture basis before normalization | kg; percent | each lot and each process transfer | at least one representative production year or disclosed campaign | all included lines and shifts | per 1 kg reference flow | calibration certificate; sampling record; reconciliation to inventory and sales |
+| `cp_batching_materials` | `selection_batching` | process water, batching oil and surfactant | meter, batch sheet and inventory issue | material identity; supplier; batch; opening and closing stock; additions; returned material; water meter | direct meter or mass balance for each atomic material. sum each material separately; no combined emulsion placeholder | m3 or kg | each batch, aggregated monthly | same reference period as product | every batching line | per 1 kg reference flow | meter calibration; batch sheets; purchase and stock reconciliation |
+| `cp_process_electricity` | all | electricity | sub-meter or equipment allocation record | meter start/end; equipment id; run time; power; production lot | prefer sub-meter; otherwise engineering allocation reconciled to facility bill. aggregate by process and normalize with actual process output | kWh | each shift or campaign | same reference period as product | all included equipment and auxiliaries | per 1 kg reference flow | meter calibration or bill reconciliation; allocation worksheet |
+| `cp_waste_mass_destination` | all | each product co-output and waste stream | container scale ticket and destination record | stream identity; gross; tare; net; product/waste status; internal return; consignee; treatment | separate containers and calibrated weighing. sum each named stream; subtract internal returns once | kg | each removal or lot | same reference period as product | all included lines | per 1 kg reference flow | scale calibration; sales invoice, transfer note or waste manifest |
+| `cp_wastewater_volume_quality` | `selection_batching` | wastewater volume, COD, BOD5, oil and grease | flow meter and laboratory result | discharge volume; sampling time; concentration; treatment stage; destination | continuous volume measurement and representative composite sample where feasible. pair concentration with matching volume and calculate each pollutant separately | m3; mg/L | volume continuous or per batch; quality at permit or representative frequency | same reference period as product | each discharge point attributable to included processes | per 1 kg reference flow | laboratory method, chain of custody, meter calibration, treatment records |
+| `cp_air_particulate` | `selection_batching`; `carding`; `drawing` | particulate matter to air | stack or outlet test and ventilation operating record | concentration; gas volume; duration; control-device state; process throughput | direct measurement or documented site-specific calculation. calculate outlet mass separately by process; captured dust remains a waste flow | mg/m3; m3; h; kg | permit frequency and after material control change | representative operating conditions in reference period | every material dust outlet | per 1 kg reference flow | accredited test report; instrument calibration; control-device log |
+| `cp_packaging_components` | `product_presentation` | steel wire and polypropylene strap | purchase issue or direct bale bill of materials | component identity; unit mass; pieces per bale; return or reuse | direct weighing or supplier specification checked by sample. calculate each component separately per delivered mass | kg | each packaging design and monthly reconciliation | current packaging design during reference period | all delivered presentations | per 1 kg reference flow | supplier specification; sample weights; purchase reconciliation |
 
 ### Calculation Rules
 
@@ -684,6 +738,8 @@ Off-spec fibre without a saleable product destination is weighed as waste and ke
 | `calc_moisture_conversion` | fibre masses when a common moisture basis is required | dry mass = as-received mass × (1 − wet-basis moisture fraction); any conversion back to a declared moisture basis shall state the convention and factor | as-received mass; measured moisture; basis convention | fibre mass on declared basis | `ec-pef-2021-2279` |
 | `calc_wastewater_load` | each COD, BOD5 or oil-and-grease row | pollutant load (kg) = concentration (mg/L) × wastewater volume (m3) / 1,000 | matched concentration and discharge volume | pollutant mass to water | `ec-pef-2021-2279` |
 | `calc_mass_balance` | each process and reporting period | input fibre mass plus separately measured additions = product outputs plus product co-outputs plus wastes plus measured stock change plus documented moisture-related mass change; investigate rather than force-close unexplained difference | input, output, waste, stock and moisture records | reconciliation and unexplained mass difference | `ec-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

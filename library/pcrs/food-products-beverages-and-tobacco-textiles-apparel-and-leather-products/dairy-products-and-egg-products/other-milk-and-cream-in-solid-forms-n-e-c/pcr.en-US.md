@@ -43,11 +43,11 @@ Codex CXS 206-1999 may support the interpretation of dairy terms. Codex CXS 207-
 | How much | 1 kg net product at the factory gate, excluding packaging mass. |
 | How well | The data package declares commercial identity, dairy species, measured moisture or total-solids basis, fat and protein composition where relevant, all added ingredients or milk constituents, applicable CXS 207 status, concentration route, drying technology, and packaging configuration. |
 | How long or cycle | One declared production batch or campaign represented at the factory gate; the averaging period and any shelf-life claim are reported separately. |
-| reference_flow_link | The reference product flow below is the only quantitative reference; every inventory amount is normalized to 1 kg net conforming product. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product at the factory gate, excluding packaging mass |
+| Reference amount | 1 |
 | Reference product flow | Other milk and cream in solid forms, n.e.c. `5f6f1d34-4370-4557-99b2-a84879462c51` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -55,6 +55,10 @@ Codex CXS 206-1999 may support the interpretation of dairy terms. Codex CXS 207-
 | Required qualifiers | CPC 22219 gate outcome and rejected alternatives; commercial product name; dairy species; ingredient or constituent bill of material; measured composition and analytical basis; applicable standard and CXS 207 scope decision; received-feed state; concentration route; drying technology; rework policy; net moisture basis; factory-gate packaging; site, batch or campaign, and time period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference product flow below is the only quantitative reference; every inventory amount is normalized to 1 kg net conforming product.
+
+Quantity basis — 1 kg net conforming product at the factory gate, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -117,7 +121,7 @@ Record every milk, cream, or milk/cream intermediate received for the modelled b
 - Amount rule: measured received mass by supplier lot and batch, paired with composition and moisture or total-solids records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_and_composition`
@@ -131,7 +135,7 @@ Record metered electricity for unloading, transfer, cooling, and storage under f
 - Amount rule: submetered batch use or allocated shared-meter use using recorded operating time and a documented physical driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_energy_records`
@@ -149,13 +153,15 @@ Record metered electricity for unloading, transfer, cooling, and storage under f
 
 Record only the mass that passes the receipt checks and is released to the declared production route.
 
+Source basis — per batch released to formulation, concentration, or drying.
+
 - Selected flow: Accepted dairy feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured released mass reconciled to receipts, returns, sampling, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch released to formulation, concentration, or drying
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receipt_identity_and_composition`
 
@@ -165,13 +171,15 @@ Record only the mass that passes the receipt checks and is released to the decla
 
 Record material rejected, returned, disposed of, or diverted before production and state its destination.
 
+Source basis — per batch of accepted dairy feed.
+
 - Selected flow: Rejected dairy material
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per batch of accepted dairy feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_identity_and_composition`
 
@@ -187,13 +195,15 @@ Record material rejected, returned, disposed of, or diverted before production a
 
 Record the accepted feed entering separation, blending, or standardisation.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Accepted dairy feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass from the receipt process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_and_standardisation`
 
@@ -201,13 +211,15 @@ Record the accepted feed entering separation, blending, or standardisation.
 
 Record each added milk constituent, permitted ingredient, carrier, processing aid remaining in product, or other formulation input as a separate underlying inventory item and retain its supplier identity.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Declared milk constituent or ingredient
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or metered addition from the product-specific batch recipe and issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_and_standardisation`
 - Sources: `eu-pef-2021`
@@ -216,13 +228,15 @@ Record each added milk constituent, permitted ingredient, carrier, processing ai
 
 Record electricity used by separators, homogenisers, pumps, mixers, and heat-exchange auxiliaries when this process is included.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Electricity, declared supplier or grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered use or shared-meter allocation from equipment operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_energy_records`
 - Sources: `eu-pef-2021`; `eu-fdm-bat-2019`
@@ -239,13 +253,15 @@ Record electricity used by separators, homogenisers, pumps, mixers, and heat-exc
 
 Record the measured mass and composition of the prepared feed at the hand-off to the next declared step.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Prepared dairy feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass with matched composition and total-solids result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_and_standardisation`
 
@@ -253,13 +269,15 @@ Record the measured mass and composition of the prepared feed at the hand-off to
 
 Record every separated or exported dairy stream, its composition, destination, and economic status; do not hide a saleable output in waste.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Declared separated dairy stream or co-product
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass and composition by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_and_standardisation`
 
@@ -269,13 +287,15 @@ Record every separated or exported dairy stream, its composition, destination, a
 
 Record spills, line hold-up, off-spec material, and unrecovered product-bearing residues not represented elsewhere.
 
+Source basis — per batch of prepared feed.
+
 - Selected flow: Dairy product residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-reconciled batch loss with destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per batch of prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_formulation_and_standardisation`
 
@@ -291,13 +311,15 @@ Record spills, line hold-up, off-spec material, and unrecovered product-bearing 
 
 Record the feed mass, temperature where material, and total-solids composition entering each concentration stage.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Prepared dairy feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured stage feed mass with matched total-solids result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 
@@ -305,13 +327,15 @@ Record the feed mass, temperature where material, and total-solids composition e
 
 Record pumps, vacuum systems, mechanical vapour recompression, and other electrical loads for the actual route.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Electricity, declared supplier or grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered stage use or documented allocation from shared meters
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 - Sources: `eu-pef-2021`; `eu-fdm-bat-2019`
@@ -320,13 +344,15 @@ Record pumps, vacuum systems, mechanical vapour recompression, and other electri
 
 Record purchased steam or heat, or the fuel and directly generated heat, without double counting heat recovery.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Declared steam, heat, or fuel input
 - Flow property / unit: Energy or fuel mass/volume / original unit plus MJ
 - Amount rule: metered or invoiced batch use with documented conversion and heat-recovery treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 - Sources: `eu-fdm-bat-2019`
@@ -343,13 +369,15 @@ Record purchased steam or heat, or the fuel and directly generated heat, without
 
 Record mass, moisture or total solids, and composition at the dryer feed point.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Concentrated dairy feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass paired with batch analysis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 
@@ -357,13 +385,15 @@ Record mass, moisture or total solids, and composition at the dryer feed point.
 
 Record condensate or permeate as a product stream when reused or exported, with quality, destination, and any treatment declared.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Recovered water stream
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured recovered quantity by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 - Sources: `eu-fdm-bat-2019`
@@ -374,13 +404,15 @@ Record condensate or permeate as a product stream when reused or exported, with 
 
 Record rejected membrane stream, unrecovered condensate, product-bearing wastewater, and residues by actual disposition.
 
+Source basis — per batch of concentrate output.
+
 - Selected flow: Concentration reject or product-bearing effluent
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured quantity with matched composition or pollutant record where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of concentrate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_concentration_mass_energy_and_water`
 
@@ -396,13 +428,15 @@ Record rejected membrane stream, unrecovered condensate, product-bearing wastewa
 
 Record the actual liquid, concentrated, or otherwise prepared feed entering the declared dryer.
 
+Source basis — per batch of conforming bulk dried product.
+
 - Selected flow: Declared dairy dryer feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass with moisture or total-solids analysis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of conforming bulk dried product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_records`
 
@@ -410,13 +444,15 @@ Record the actual liquid, concentrated, or otherwise prepared feed entering the 
 
 Record fans, atomisation, pumps, conveyors, fluidised-bed finishing, powder recovery, and other actual dryer electrical loads.
 
+Source basis — per batch of conforming bulk dried product.
+
 - Selected flow: Electricity, declared supplier or grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered dryer and finishing use or documented shared-meter allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of conforming bulk dried product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch_records`
 - Sources: `eu-pef-2021`; `eu-fdm-bat-2019`
@@ -425,13 +461,15 @@ Record fans, atomisation, pumps, conveyors, fluidised-bed finishing, powder reco
 
 Record the actual purchased heat, steam, or fuel used by the drying route and any downstream dryer, with recovered energy netting disclosed.
 
+Source basis — per batch of conforming bulk dried product.
+
 - Selected flow: Declared heat, steam, or fuel input
 - Flow property / unit: Energy or fuel mass/volume / original unit plus MJ
 - Amount rule: metered or invoiced batch use with documented conversion and no double counting of recovered energy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per batch of conforming bulk dried product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch_records`
 - Sources: `eu-fdm-bat-2019`
@@ -448,13 +486,15 @@ Record the actual purchased heat, steam, or fuel used by the drying route and an
 
 Record only dried product released to conditioning or packing after batch composition and quality checks.
 
+Source basis — per drying batch.
+
 - Selected flow: Conforming bulk solid milk or cream product
 - Flow property / unit: Mass / kg
 - Amount rule: measured released mass with moisture or total-solids and composition results
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per drying batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_records`
 
@@ -462,13 +502,15 @@ Record only dried product released to conditioning or packing after batch compos
 
 Record powder recovered from cyclones, filters, or other systems only when quality release authorizes return to the same batch or declared rework pool.
 
+Source basis — per drying batch.
+
 - Selected flow: Recovered dairy powder
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered and released mass, with internal-loop treatment documented to prevent double counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per drying batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_records`
 
@@ -478,13 +520,15 @@ Record powder recovered from cyclones, filters, or other systems only when quali
 
 Record off-spec powder, start-up and shutdown loss, filter fines not returned to product, and other dried residues by disposition.
 
+Source basis — per drying batch.
+
 - Selected flow: Off-spec dairy powder or drying residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass or batch mass-balance reconciliation with destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per drying batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch_records`
 
@@ -499,7 +543,7 @@ Record actual mass emitted after control from stack testing or matched gas-flow 
 - Amount rule: measured or calculated emitted mass for the represented operating period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_effluent_monitoring`
@@ -515,13 +559,15 @@ Record actual mass emitted after control from stack testing or matched gas-flow 
 
 Record bulk product entering actual cooling, agglomeration, screening, blending, storage, and packing steps.
 
+Source basis — per packing batch.
+
 - Selected flow: Conforming bulk solid milk or cream product
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_and_packaging`
 
@@ -534,7 +580,7 @@ Record each primary, secondary, and transport packaging component by material an
 - Amount rule: product-specific packaging bill of materials reconciled to issued, returned, and scrapped packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_and_packaging`
@@ -549,7 +595,7 @@ Record electricity for cooling, conveying, screening, blending, inert-gas system
 - Amount rule: submetered use or documented equipment-time allocation from site records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_energy_records`
@@ -567,12 +613,14 @@ Record electricity for cooling, conveying, screening, blending, inert-gas system
 
 Record the net mass of released, conforming product. Packaging remains in the system inventory but not in this net mass.
 
+Output measurement — 1 kg net released product after batch normalization.
+
 - Selected flow: Other milk and cream in solid forms, n.e.c. `5f6f1d34-4370-4557-99b2-a84879462c51`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net released product after batch normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -587,7 +635,7 @@ Record screened fines not recovered, spills, off-spec packed product, and packag
 - Amount rule: measured batch disposition and packaging reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_and_packaging`
@@ -609,7 +657,7 @@ Record water supplied to cleaning, CIP, rinsing, wet emission control, and sanit
 - Amount rule: metered cleaning-water use allocated to the represented batch or campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_and_environmental_records`
@@ -624,7 +672,7 @@ Record each cleaning, disinfection, neutralisation, and wastewater-treatment che
 - Amount rule: issue, dosing, or purchase records reconciled to concentration and solution strength
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_and_environmental_records`
@@ -638,7 +686,7 @@ Record electricity and thermal energy for CIP, sanitation, air pollution control
 - Amount rule: metered use or documented allocation from equipment operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_and_environmental_records`
@@ -661,7 +709,7 @@ Record product recovered before cleaning and any water stream reused or exported
 - Amount rule: measured quantity by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_and_environmental_records`
@@ -678,7 +726,7 @@ Record wastewater volume, destination, and matched pollutant measurements at the
 - Amount rule: measured flow and matched concentration records converted to pollutant mass for the monitoring period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_effluent_monitoring`
@@ -693,7 +741,7 @@ Record sludge, spent filters, collected dust not recovered, and other treatment 
 - Amount rule: weighed removal or documented waste-transfer record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_and_environmental_records`
@@ -709,7 +757,7 @@ Record relevant direct air, water, or soil emissions from on-site fuel combustio
 - Amount rule: direct measurement or calculation from collected activity data and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_and_effluent_monitoring`
@@ -731,14 +779,14 @@ Record relevant direct air, water, or soil emissions from on-site fuel combustio
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_identity_and_composition` | `receipt_and_identity_gate` | received, accepted, rejected, and returned dairy material; identity gate | weighbridge, tank gauge, lot record, product specification, certificate, laboratory result, disposition record | supplier lot; species; commercial name; received state; mass; temperature where material; moisture or total solids; fat; protein; other identity constituents; ingredients; standard status; gate decision; destination | Calibrated mass measurement plus representative batch sampling and documented analytical method; retain the gate checklist and rejected alternatives. | kg; kg/kg; declared analytical units | each receipt lot and production batch | all lots contributing to the represented batch or campaign | each supplying site and receiving facility | Sum masses only after lot identity and analytical basis are aligned; retain weighted composition and rejected mass separately. | calibration, sampling plan, laboratory method, certificates, chain of custody, and release or rejection record |
-| `cp_formulation_and_standardisation` | `formulation_and_standardisation` | formulation inputs, prepared feed, separated streams, and losses | recipe, batch sheet, scale or flowmeter, separator record, laboratory result, inventory issue, disposition record | component identity; supplier lot; input and output mass; composition; total solids; equipment time; separated stream; loss; destination | Reconcile recipe issues and measured process transfers to batch outputs on a consistent wet-mass and solids basis. | kg; kg/kg; h | each included batch | full represented batch or campaign | each included line and facility | Calculate per-batch component and solids balances before normalization; do not average across materially different formulations. | approved recipe, scale or meter calibration, laboratory result, batch reconciliation, and deviation record |
-| `cp_concentration_mass_energy_and_water` | `concentration` | feed, concentrate, condensate or permeate, rejects, electricity, and heat | flowmeter, tank gauge, laboratory result, utility meter, steam meter, fuel invoice, operating log | technology; stage; feed and output mass; moisture or total solids; electricity; steam or heat; fuel; recovered water; reject; operating time; heat recovery | Collect synchronized material and utility records for each concentration stage and document conversion and recovered-energy treatment. | kg; kg/kg; m3; kWh; MJ; original invoice units | each batch, meter interval, and campaign | all concentration runs contributing to the dataset | each included concentration line and utility source | Reconcile stage mass and solids, then allocate shared utilities by a documented physical driver and normalize to net reference product. | meter calibration, laboratory result, invoice reconciliation, equipment log, and mass-balance review |
-| `cp_drying_batch_records` | `drying` | dryer feed, energy, bulk product, recovered powder, and drying loss | batch sheet, feed and product scales, moisture analysis, electricity and heat meters, recovery-system record, waste record | dryer technology; feed mass and solids; product mass and moisture; electricity; heat or fuel; recovered powder; rework; off-spec mass; operating time | Synchronize feed, release, utility, recovery, and disposition records to the same dryer batch or campaign. | kg; kg/kg; kWh; MJ; h | each dryer batch and meter interval | all drying runs contributing to the represented product | each included dryer and finishing stage | Calculate wet-mass, solids, and water-removal balances before normalization; exclude internal recirculation from gross output. | calibrated meters and scales, analytical method, release record, rework trace, and batch mass-balance sign-off |
-| `cp_conditioning_and_packaging` | `conditioning_and_packaging` | bulk transfer, net product, packaging, packing energy, and losses | batch transfer, checkweigher, packaging specification, material issue and return, electricity meter, scrap and disposition record | bulk input; net released product; product moisture; packaging component and mass; units packed; electricity; product loss; packaging scrap | Reconcile net packed product and each packaging component to batch issues, returns, and scrap. | kg; item; kWh | each packing batch | all packing batches contributing to the dataset | each packing line and packaging configuration | Normalize packaging and energy to net product mass; keep packaging outside the 1 kg reference amount. | checkweigher verification, packaging bill of materials, meter records, stock reconciliation, and release record |
-| `cp_site_energy_records` | `receipt_and_identity_gate` | shared and process electricity | submeter, main meter, invoice, equipment run log | meter id; time interval; kWh; supplier mix; equipment; run time; batch; physical allocation driver | Prefer process submeters; otherwise reconcile the site meter or invoice and allocate only by a documented physical driver. | kWh; h; driver-specific unit | meter interval and each campaign | representative operating period covering all modelled batches | each included site and electricity source | Assigned process electricity plus disclosed unassigned use shall reconcile to the site total for the same interval. | meter calibration or verification, invoice, supplier evidence, run logs, and allocation workbook |
-| `cp_cleaning_and_environmental_records` | `cleaning_and_environmental_control` | water, cleaning and treatment chemicals, energy, recovery, wastewater, sludge, and wastes | water meter, dosing log, chemical issue, CIP log, energy meter, recovered-stream log, waste-transfer record | water; chemical identity and strength; dose; cycle; electricity; heat; recovered material; wastewater; sludge; waste mass; destination | Record each CIP or cleaning cycle and environmental-control operation, separating reusable streams from wastewater and waste. | kg; m3; kWh; MJ; cycle | each cycle and monitoring interval | all operations serving the represented batch or campaign | each process area and treatment system in scope | Allocate shared cleaning only by documented equipment, cycle, or production driver; reconcile water inputs to reuse, effluent, retention, and loss where measurable. | calibrated meters, dosing verification, CIP log, waste manifest, destination evidence, and water-balance review |
-| `cp_emissions_and_effluent_monitoring` | `cleaning_and_environmental_control` | drying dust, wastewater pollutants, and direct site emissions | stack test, continuous or periodic monitor, wastewater flowmeter, laboratory result, fuel record, emission-factor calculation | source; pollutant; flow; concentration; sampling time; operating state; treatment state; fuel activity; factor; result; detection limit | Match flow and concentration in time, or calculate from collected activity data with a documented factor; identify untreated, treated, and discharge points. | kg; m3; kg/m3; original instrument units | each required monitoring event and representative operating period | period aligned to the represented production campaign | every relevant controlled emission and discharge point | Convert to emitted mass for the same period, then normalize to net product; do not replace measurements with permit or BAT limits. | accredited method where applicable, sampling chain, laboratory QA, instrument calibration, operating log, and calculation record |
+| `cp_receipt_identity_and_composition` | `receipt_and_identity_gate` | received, accepted, rejected, and returned dairy material; identity gate | weighbridge, tank gauge, lot record, product specification, certificate, laboratory result, disposition record | supplier lot; species; commercial name; received state; mass; temperature where material; moisture or total solids; fat; protein; other identity constituents; ingredients; standard status; gate decision; destination | Calibrated mass measurement plus representative batch sampling and documented analytical method; retain the gate checklist and rejected alternatives. Sum masses only after lot identity and analytical basis are aligned; retain weighted composition and rejected mass separately. | kg; kg/kg; declared analytical units | each receipt lot and production batch | all lots contributing to the represented batch or campaign | each supplying site and receiving facility | per 1 kg reference flow | calibration, sampling plan, laboratory method, certificates, chain of custody, and release or rejection record |
+| `cp_formulation_and_standardisation` | `formulation_and_standardisation` | formulation inputs, prepared feed, separated streams, and losses | recipe, batch sheet, scale or flowmeter, separator record, laboratory result, inventory issue, disposition record | component identity; supplier lot; input and output mass; composition; total solids; equipment time; separated stream; loss; destination | Reconcile recipe issues and measured process transfers to batch outputs on a consistent wet-mass and solids basis. Calculate per-batch component and solids balances before normalization; do not average across materially different formulations. | kg; kg/kg; h | each included batch | full represented batch or campaign | each included line and facility | per 1 kg reference flow | approved recipe, scale or meter calibration, laboratory result, batch reconciliation, and deviation record |
+| `cp_concentration_mass_energy_and_water` | `concentration` | feed, concentrate, condensate or permeate, rejects, electricity, and heat | flowmeter, tank gauge, laboratory result, utility meter, steam meter, fuel invoice, operating log | technology; stage; feed and output mass; moisture or total solids; electricity; steam or heat; fuel; recovered water; reject; operating time; heat recovery | Collect synchronized material and utility records for each concentration stage and document conversion and recovered-energy treatment. Reconcile stage mass and solids, then allocate shared utilities by a documented physical driver and normalize to net reference product. | kg; kg/kg; m3; kWh; MJ; original invoice units | each batch, meter interval, and campaign | all concentration runs contributing to the dataset | each included concentration line and utility source | per 1 kg reference flow | meter calibration, laboratory result, invoice reconciliation, equipment log, and mass-balance review |
+| `cp_drying_batch_records` | `drying` | dryer feed, energy, bulk product, recovered powder, and drying loss | batch sheet, feed and product scales, moisture analysis, electricity and heat meters, recovery-system record, waste record | dryer technology; feed mass and solids; product mass and moisture; electricity; heat or fuel; recovered powder; rework; off-spec mass; operating time | Synchronize feed, release, utility, recovery, and disposition records to the same dryer batch or campaign. Calculate wet-mass, solids, and water-removal balances before normalization; exclude internal recirculation from gross output. | kg; kg/kg; kWh; MJ; h | each dryer batch and meter interval | all drying runs contributing to the represented product | each included dryer and finishing stage | per 1 kg reference flow | calibrated meters and scales, analytical method, release record, rework trace, and batch mass-balance sign-off |
+| `cp_conditioning_and_packaging` | `conditioning_and_packaging` | bulk transfer, net product, packaging, packing energy, and losses | batch transfer, checkweigher, packaging specification, material issue and return, electricity meter, scrap and disposition record | bulk input; net released product; product moisture; packaging component and mass; units packed; electricity; product loss; packaging scrap | Reconcile net packed product and each packaging component to batch issues, returns, and scrap. Normalize packaging and energy to net product mass; keep packaging outside the 1 kg reference amount. | kg; item; kWh | each packing batch | all packing batches contributing to the dataset | each packing line and packaging configuration | per 1 kg reference flow | checkweigher verification, packaging bill of materials, meter records, stock reconciliation, and release record |
+| `cp_site_energy_records` | `receipt_and_identity_gate` | shared and process electricity | submeter, main meter, invoice, equipment run log | meter id; time interval; kWh; supplier mix; equipment; run time; batch; physical allocation driver | Prefer process submeters; otherwise reconcile the site meter or invoice and allocate only by a documented physical driver. Assigned process electricity plus disclosed unassigned use shall reconcile to the site total for the same interval. | kWh; h; driver-specific unit | meter interval and each campaign | representative operating period covering all modelled batches | each included site and electricity source | per 1 kg reference flow | meter calibration or verification, invoice, supplier evidence, run logs, and allocation workbook |
+| `cp_cleaning_and_environmental_records` | `cleaning_and_environmental_control` | water, cleaning and treatment chemicals, energy, recovery, wastewater, sludge, and wastes | water meter, dosing log, chemical issue, CIP log, energy meter, recovered-stream log, waste-transfer record | water; chemical identity and strength; dose; cycle; electricity; heat; recovered material; wastewater; sludge; waste mass; destination | Record each CIP or cleaning cycle and environmental-control operation, separating reusable streams from wastewater and waste. Allocate shared cleaning only by documented equipment, cycle, or production driver; reconcile water inputs to reuse, effluent, retention, and loss where measurable. | kg; m3; kWh; MJ; cycle | each cycle and monitoring interval | all operations serving the represented batch or campaign | each process area and treatment system in scope | per 1 kg reference flow | calibrated meters, dosing verification, CIP log, waste manifest, destination evidence, and water-balance review |
+| `cp_emissions_and_effluent_monitoring` | `cleaning_and_environmental_control` | drying dust, wastewater pollutants, and direct site emissions | stack test, continuous or periodic monitor, wastewater flowmeter, laboratory result, fuel record, emission-factor calculation | source; pollutant; flow; concentration; sampling time; operating state; treatment state; fuel activity; factor; result; detection limit | Match flow and concentration in time, or calculate from collected activity data with a documented factor; identify untreated, treated, and discharge points. Convert to emitted mass for the same period, then normalize to net product; do not replace measurements with permit or BAT limits. | kg; m3; kg/m3; original instrument units | each required monitoring event and representative operating period | period aligned to the represented production campaign | every relevant controlled emission and discharge point | per 1 kg reference flow | accredited method where applicable, sampling chain, laboratory QA, instrument calibration, operating log, and calculation record |
 
 ### Calculation Rules
 
@@ -750,6 +798,7 @@ Record relevant direct air, water, or soil emissions from on-site fuel combustio
 | `calc_shared_utility_assignment` | shared electricity, heat, water, cleaning, storage, and treatment | Assign directly measured use first; otherwise multiply the matched facility total by the documented physical driver share. Report unassigned use and avoid double counting recovered energy or internal loops. | facility total; process meter; equipment time or another causal driver; recovery record | attributable utility amount per process and batch | `eu-pef-2021`; `eu-fdm-bat-2019` |
 | `calc_emission_mass` | stack and wastewater emissions | emitted mass = matched flow or discharged volume multiplied by measured concentration, with unit conversion and treatment point stated; alternatively use collected activity multiplied by a documented source factor. | flow or volume; concentration; activity; factor; time alignment | kg pollutant per represented period and per kg product | `eu-fdm-bat-2019`; `eu-pef-2021` |
 | `calc_allocation_reconciliation` | multifunctional processes | Sum directly assigned and allocated burdens across all outputs and compare with the unallocated process total for the same period; disclose allocation driver, residual, and sensitivity where another relationship is used. | process totals; direct assignments; output quantities; allocation drivers | reconciled burden by output | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

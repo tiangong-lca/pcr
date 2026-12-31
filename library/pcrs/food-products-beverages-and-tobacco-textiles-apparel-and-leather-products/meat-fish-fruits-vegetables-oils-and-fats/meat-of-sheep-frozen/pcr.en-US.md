@@ -39,7 +39,7 @@ Fresh or chilled sheep meat, goat meat, meat from other species, edible offal as
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming frozen sheep meat, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Meat of sheep, frozen `7a898ac1-b845-4943-bae3-94e7c24ae06d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Fresh or chilled sheep meat, goat meat, meat from other species, edible offal as
 | Required qualifiers | sheep species identity; carcass or cut form; bone-in or boneless state; frozen state at release; processing site and geography; reference period; frozen-storage duration and condition; packaging format with packaging excluded from net mass; co-product status and allocation method |
 
 When constructing a foreground data package, every required qualifier shall be stated in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Quantity basis — 1 kg net conforming frozen sheep meat, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -104,13 +106,15 @@ When constructing a foreground data package, every required qualifier shall be s
 
 Live sheep cross the foreground boundary at facility receipt; farming and inbound transport remain in the linked upstream dataset.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Live sheep
 - Flow property / unit: Mass / kg live weight
 - Amount rule: Measured live weight of sheep accepted into the represented receipt lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -119,13 +123,15 @@ Live sheep cross the foreground boundary at facility receipt; farming and inboun
 
 Grid electricity used for receiving and lairage is recorded independently from all thermal carriers.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by receiving and lairage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -134,13 +140,15 @@ Grid electricity used for receiving and lairage is recorded independently from a
 
 Purchased steam used for receiving and lairage is recorded separately from hot water and fuels.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to receiving and lairage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -149,13 +157,15 @@ Purchased steam used for receiving and lairage is recorded separately from hot w
 
 Purchased hot water used for receiving and lairage is recorded separately from steam.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to receiving and lairage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -164,13 +174,15 @@ Purchased hot water used for receiving and lairage is recorded separately from s
 
 Natural gas used by equipment serving receiving and lairage is recorded independently from diesel and LPG.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to receiving and lairage using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -179,13 +191,15 @@ Natural gas used by equipment serving receiving and lairage is recorded independ
 
 Diesel used by directly operated equipment serving receiving and lairage is recorded independently.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to receiving and lairage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -194,13 +208,15 @@ Diesel used by directly operated equipment serving receiving and lairage is reco
 
 LPG used by equipment serving receiving and lairage is recorded independently from natural gas and diesel.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to receiving and lairage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -209,13 +225,15 @@ LPG used by equipment serving receiving and lairage is recorded independently fr
 
 Fresh process water used for receiving and lairage is measured separately from internally reused water.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to receiving and lairage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -232,13 +250,15 @@ Fresh process water used for receiving and lairage is measured separately from i
 
 Accepted live sheep are weighed and transferred as one internal product flow to slaughter.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Accepted live sheep
 - Flow property / unit: Mass / kg live weight
 - Amount rule: Measured live weight transferred from lairage to slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -249,13 +269,15 @@ Accepted live sheep are weighed and transferred as one internal product flow to 
 
 Sheep identified dead on arrival are recorded independently from manure and wastewater.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Dead-on-arrival sheep
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of dead-on-arrival sheep sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -264,13 +286,15 @@ Sheep identified dead on arrival are recorded independently from manure and wast
 
 Manure removed from sheep holding areas is measured as a distinct solid waste.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Sheep manure from lairage
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or weigh-recorded lairage manure sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -279,13 +303,15 @@ Manure removed from sheep holding areas is measured as a distinct solid waste.
 
 Wastewater from lairage washing is recorded separately from high-organic-load slaughter wastewater.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Lairage wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured lairage wastewater volume sent to on-site treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -296,13 +322,15 @@ Wastewater from lairage washing is recorded separately from high-organic-load sl
 
 Fossil carbon dioxide from fuels used for receiving and lairage is reported as its own air exchange.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured receiving and lairage fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -311,13 +339,15 @@ Fossil carbon dioxide from fuels used for receiving and lairage is reported as i
 
 Nitrogen oxides from fuel combustion serving receiving and lairage are reported separately from sulfur dioxide.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -326,13 +356,15 @@ Nitrogen oxides from fuel combustion serving receiving and lairage are reported 
 
 Sulfur dioxide from fuel combustion serving receiving and lairage is reported separately from nitrogen oxides.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -341,13 +373,15 @@ Sulfur dioxide from fuel combustion serving receiving and lairage is reported se
 
 Fine particulate matter from fuel combustion serving receiving and lairage is reported as a size-specific air exchange.
 
+Source basis — per kg accepted live sheep transferred to slaughter.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted live sheep transferred to slaughter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_lairage_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -362,13 +396,15 @@ Fine particulate matter from fuel combustion serving receiving and lairage is re
 
 Accepted live sheep transferred from lairage enter the slaughter process as one internal product flow.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Accepted live sheep
 - Flow property / unit: Mass / kg live weight
 - Amount rule: Measured live weight entering slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -377,13 +413,15 @@ Accepted live sheep transferred from lairage enter the slaughter process as one 
 
 Grid electricity used for slaughter is recorded independently from all thermal carriers.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -392,13 +430,15 @@ Grid electricity used for slaughter is recorded independently from all thermal c
 
 Purchased steam used for slaughter is recorded separately from hot water and fuels.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to slaughter when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -407,13 +447,15 @@ Purchased steam used for slaughter is recorded separately from hot water and fue
 
 Purchased hot water used for slaughter is recorded separately from steam.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to slaughter when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -422,13 +464,15 @@ Purchased hot water used for slaughter is recorded separately from steam.
 
 Natural gas used by equipment serving slaughter is recorded independently from diesel and LPG.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to slaughter using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -437,13 +481,15 @@ Natural gas used by equipment serving slaughter is recorded independently from d
 
 Diesel used by directly operated equipment serving slaughter is recorded independently.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to slaughter when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -452,13 +498,15 @@ Diesel used by directly operated equipment serving slaughter is recorded indepen
 
 LPG used by equipment serving slaughter is recorded independently from natural gas and diesel.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to slaughter when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -467,13 +515,15 @@ LPG used by equipment serving slaughter is recorded independently from natural g
 
 Fresh process water used for slaughter is measured separately from internally reused water.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -490,13 +540,15 @@ Fresh process water used for slaughter is measured separately from internally re
 
 The dressed sheep carcass transferred to carcass dressing is recorded separately from all co-products and wastes.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Dressed sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dressed-carcass mass released from slaughter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -505,13 +557,15 @@ The dressed sheep carcass transferred to carcass dressing is recorded separately
 
 Sheep blood with documented product status and beneficial use is measured as a distinct co-product.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Sheep blood
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered sheep-blood mass transferred to its product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -520,13 +574,15 @@ Sheep blood with documented product status and beneficial use is measured as a d
 
 Raw sheepskin with documented product status is weighed independently from rejected skin waste.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Raw sheepskin
 - Flow property / unit: Mass / kg
 - Amount rule: Measured raw-sheepskin mass transferred to its product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -535,13 +591,15 @@ Raw sheepskin with documented product status is weighed independently from rejec
 
 Edible sheep organs released as a co-product are recorded separately from the reference meat and inedible organs.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Sheep edible organs
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of released edible sheep organs transferred to their product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -552,13 +610,15 @@ Edible sheep organs released as a co-product are recorded separately from the re
 
 Sheep blood without product status is recorded as waste and is not merged with recovered blood.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Discarded sheep blood
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded sheep-blood mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -567,13 +627,15 @@ Sheep blood without product status is recorded as waste and is not merged with r
 
 Rejected sheepskin without product status is measured separately from saleable raw sheepskin.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Rejected sheepskin
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected-sheepskin mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -582,13 +644,15 @@ Rejected sheepskin without product status is measured separately from saleable r
 
 Inedible sheep organs are weighed as a specific waste stream.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Inedible sheep organs
 - Flow property / unit: Mass / kg
 - Amount rule: Measured inedible-organ mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -597,13 +661,15 @@ Inedible sheep organs are weighed as a specific waste stream.
 
 Removed sheep stomach contents are recorded independently from intestinal contents and wastewater.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Sheep stomach contents
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or container-weighed stomach-content mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -612,13 +678,15 @@ Removed sheep stomach contents are recorded independently from intestinal conten
 
 Removed sheep intestinal contents are recorded independently from stomach contents.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Sheep intestinal contents
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or container-weighed intestinal-content mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -627,13 +695,15 @@ Removed sheep intestinal contents are recorded independently from stomach conten
 
 A condemned sheep carcass is weighed separately from normal carcass output and organ waste.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Condemned sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured condemned-carcass mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -642,13 +712,15 @@ A condemned sheep carcass is weighed separately from normal carcass output and o
 
 Blood- and tissue-bearing slaughter wastewater is recorded separately from ordinary wastewater.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: High-organic-load slaughter wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured high-organic-load wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -659,13 +731,15 @@ Blood- and tissue-bearing slaughter wastewater is recorded separately from ordin
 
 Fossil carbon dioxide from fuels used for slaughter is reported as its own air exchange.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured slaughter fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -674,13 +748,15 @@ Fossil carbon dioxide from fuels used for slaughter is reported as its own air e
 
 Nitrogen oxides from fuel combustion serving slaughter are reported separately from sulfur dioxide.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -689,13 +765,15 @@ Nitrogen oxides from fuel combustion serving slaughter are reported separately f
 
 Sulfur dioxide from fuel combustion serving slaughter is reported separately from nitrogen oxides.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -704,13 +782,15 @@ Sulfur dioxide from fuel combustion serving slaughter is reported separately fro
 
 Fine particulate matter from fuel combustion serving slaughter is reported as a size-specific air exchange.
 
+Source basis — per kg dressed sheep carcass transferred to dressing.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dressed sheep carcass transferred to dressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -725,13 +805,15 @@ Fine particulate matter from fuel combustion serving slaughter is reported as a 
 
 The measured dressed carcass enters dressing and cutting as one internal product flow.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Dressed sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dressed-carcass mass entering dressing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -740,13 +822,15 @@ The measured dressed carcass enters dressing and cutting as one internal product
 
 Grid electricity used for carcass dressing and cutting is recorded independently from all thermal carriers.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by carcass dressing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -755,13 +839,15 @@ Grid electricity used for carcass dressing and cutting is recorded independently
 
 Purchased steam used for carcass dressing and cutting is recorded separately from hot water and fuels.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to carcass dressing and cutting when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -770,13 +856,15 @@ Purchased steam used for carcass dressing and cutting is recorded separately fro
 
 Purchased hot water used for carcass dressing and cutting is recorded separately from steam.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to carcass dressing and cutting when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -785,13 +873,15 @@ Purchased hot water used for carcass dressing and cutting is recorded separately
 
 Natural gas used by equipment serving carcass dressing and cutting is recorded independently from diesel and LPG.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to carcass dressing and cutting using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -800,13 +890,15 @@ Natural gas used by equipment serving carcass dressing and cutting is recorded i
 
 Diesel used by directly operated equipment serving carcass dressing and cutting is recorded independently.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to carcass dressing and cutting when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -815,13 +907,15 @@ Diesel used by directly operated equipment serving carcass dressing and cutting 
 
 LPG used by equipment serving carcass dressing and cutting is recorded independently from natural gas and diesel.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to carcass dressing and cutting when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -830,13 +924,15 @@ LPG used by equipment serving carcass dressing and cutting is recorded independe
 
 Fresh process water used for carcass dressing and cutting is measured separately from internally reused water.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to carcass dressing and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -853,13 +949,15 @@ Fresh process water used for carcass dressing and cutting is measured separately
 
 Conforming sheep meat before freezing is measured in the declared carcass or cut form.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Unfrozen sheep meat cuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net conforming sheep-meat mass transferred to pre-chilling and freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -868,13 +966,15 @@ Conforming sheep meat before freezing is measured in the declared carcass or cut
 
 Separated sheep fat with documented product status is measured as a distinct co-product.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Recovered sheep fat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered sheep-fat mass transferred to its product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -883,13 +983,15 @@ Separated sheep fat with documented product status is measured as a distinct co-
 
 Sheep bones with documented product status are measured separately from discarded bone waste.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Recovered sheep bones
 - Flow property / unit: Mass / kg
 - Amount rule: Measured recovered sheep-bone mass transferred to its product destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -900,13 +1002,15 @@ Sheep bones with documented product status are measured separately from discarde
 
 Sheep fat without product status is recorded as waste and is not merged with recovered fat.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Discarded sheep fat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded sheep-fat mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -915,13 +1019,15 @@ Sheep fat without product status is recorded as waste and is not merged with rec
 
 Sheep bones without product status are recorded independently from recovered bones.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Discarded sheep bones
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discarded sheep-bone mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -930,13 +1036,15 @@ Sheep bones without product status are recorded independently from recovered bon
 
 Unfrozen sheep meat rejected before freezing is weighed as a distinct product loss.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Off-spec unfrozen sheep meat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured off-spec unfrozen sheep-meat mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -945,13 +1053,15 @@ Unfrozen sheep meat rejected before freezing is weighed as a distinct product lo
 
 Non-product tissue residue from dressing and cutting is measured independently from fat and bones.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Sheep meat trimming residue
 - Flow property / unit: Mass / kg
 - Amount rule: Measured trimming-residue mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -960,13 +1070,15 @@ Non-product tissue residue from dressing and cutting is measured independently f
 
 Wastewater from dressing and cutting is recorded separately from high-organic-load slaughter wastewater.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Carcass cutting wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured dressing-and-cutting wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -977,13 +1089,15 @@ Wastewater from dressing and cutting is recorded separately from high-organic-lo
 
 Fossil carbon dioxide from fuels used for carcass dressing and cutting is reported as its own air exchange.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured carcass dressing and cutting fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -992,13 +1106,15 @@ Fossil carbon dioxide from fuels used for carcass dressing and cutting is report
 
 Nitrogen oxides from fuel combustion serving carcass dressing and cutting are reported separately from sulfur dioxide.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1007,13 +1123,15 @@ Nitrogen oxides from fuel combustion serving carcass dressing and cutting are re
 
 Sulfur dioxide from fuel combustion serving carcass dressing and cutting is reported separately from nitrogen oxides.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1022,13 +1140,15 @@ Sulfur dioxide from fuel combustion serving carcass dressing and cutting is repo
 
 Fine particulate matter from fuel combustion serving carcass dressing and cutting is reported as a size-specific air exchange.
 
+Source basis — per kg conforming unfrozen sheep meat transferred to freezing.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming unfrozen sheep meat transferred to freezing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dressing_cutting_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1043,13 +1163,15 @@ Fine particulate matter from fuel combustion serving carcass dressing and cuttin
 
 Conforming sheep meat enters pre-chilling and freezing in its declared carcass or cut form.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Unfrozen sheep meat cuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming sheep-meat mass entering pre-chilling and freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1058,13 +1180,15 @@ Conforming sheep meat enters pre-chilling and freezing in its declared carcass o
 
 Grid electricity used for pre-chilling and freezing is recorded independently from all thermal carriers.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by pre-chilling and freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1073,13 +1197,15 @@ Grid electricity used for pre-chilling and freezing is recorded independently fr
 
 Purchased steam used for pre-chilling and freezing is recorded separately from hot water and fuels.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to pre-chilling and freezing when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1088,13 +1214,15 @@ Purchased steam used for pre-chilling and freezing is recorded separately from h
 
 Purchased hot water used for pre-chilling and freezing is recorded separately from steam.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to pre-chilling and freezing when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1103,13 +1231,15 @@ Purchased hot water used for pre-chilling and freezing is recorded separately fr
 
 Natural gas used by equipment serving pre-chilling and freezing is recorded independently from diesel and LPG.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to pre-chilling and freezing using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1118,13 +1248,15 @@ Natural gas used by equipment serving pre-chilling and freezing is recorded inde
 
 Diesel used by directly operated equipment serving pre-chilling and freezing is recorded independently.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to pre-chilling and freezing when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1133,13 +1265,15 @@ Diesel used by directly operated equipment serving pre-chilling and freezing is 
 
 LPG used by equipment serving pre-chilling and freezing is recorded independently from natural gas and diesel.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to pre-chilling and freezing when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1148,13 +1282,15 @@ LPG used by equipment serving pre-chilling and freezing is recorded independentl
 
 Fresh process water used for pre-chilling and freezing is measured separately from internally reused water.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to pre-chilling and freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1163,13 +1299,15 @@ Fresh process water used for pre-chilling and freezing is measured separately fr
 
 Ammonia refrigerant make-up for pre-chilling and freezing is balanced separately from R-134a.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-717 make-up assigned to pre-chilling and freezing from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1178,13 +1316,15 @@ Ammonia refrigerant make-up for pre-chilling and freezing is balanced separately
 
 R-134a refrigerant make-up for pre-chilling and freezing is balanced separately from R-717.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-134a make-up assigned to pre-chilling and freezing from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1201,13 +1341,15 @@ R-134a refrigerant make-up for pre-chilling and freezing is balanced separately 
 
 Frozen sheep meat transferred to packaging is measured after the declared freezing operation.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Frozen sheep meat intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net conforming frozen sheep-meat mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1218,13 +1360,15 @@ Frozen sheep meat transferred to packaging is measured after the declared freezi
 
 Defrost wastewater from the freezing stage is recorded separately from cleaning and slaughter wastewater.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Freezing-system defrost wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured defrost wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1233,13 +1377,15 @@ Defrost wastewater from the freezing stage is recorded separately from cleaning 
 
 Frozen sheep meat rejected before packaging is weighed as a distinct product loss.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Off-spec frozen sheep meat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured off-spec frozen sheep-meat mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1250,13 +1396,15 @@ Frozen sheep meat rejected before packaging is weighed as a distinct product los
 
 Unrecovered R-717 loss from refrigeration serving pre-chilling and freezing is reported as ammonia to air.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 loss assigned to pre-chilling and freezing from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1265,13 +1413,15 @@ Unrecovered R-717 loss from refrigeration serving pre-chilling and freezing is r
 
 Unrecovered R-134a loss from refrigeration serving pre-chilling and freezing is reported as its own air exchange.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-134a loss assigned to pre-chilling and freezing from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1280,13 +1430,15 @@ Unrecovered R-134a loss from refrigeration serving pre-chilling and freezing is 
 
 Fossil carbon dioxide from fuels used for pre-chilling and freezing is reported as its own air exchange.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured pre-chilling and freezing fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1295,13 +1447,15 @@ Fossil carbon dioxide from fuels used for pre-chilling and freezing is reported 
 
 Nitrogen oxides from fuel combustion serving pre-chilling and freezing are reported separately from sulfur dioxide.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1310,13 +1464,15 @@ Nitrogen oxides from fuel combustion serving pre-chilling and freezing are repor
 
 Sulfur dioxide from fuel combustion serving pre-chilling and freezing is reported separately from nitrogen oxides.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1325,13 +1481,15 @@ Sulfur dioxide from fuel combustion serving pre-chilling and freezing is reporte
 
 Fine particulate matter from fuel combustion serving pre-chilling and freezing is reported as a size-specific air exchange.
 
+Source basis — per kg conforming frozen sheep meat transferred to packaging.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming frozen sheep meat transferred to packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1351,7 +1509,7 @@ Conforming frozen sheep meat enters packaging and frozen storage as one internal
 - Amount rule: Measured frozen sheep-meat mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1361,13 +1519,15 @@ Conforming frozen sheep meat enters packaging and frozen storage as one internal
 
 Grid electricity used for packaging and frozen storage is recorded independently from all thermal carriers.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by packaging and frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1376,13 +1536,15 @@ Grid electricity used for packaging and frozen storage is recorded independently
 
 Purchased steam used for packaging and frozen storage is recorded separately from hot water and fuels.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to packaging and frozen storage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1391,13 +1553,15 @@ Purchased steam used for packaging and frozen storage is recorded separately fro
 
 Purchased hot water used for packaging and frozen storage is recorded separately from steam.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to packaging and frozen storage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1406,13 +1570,15 @@ Purchased hot water used for packaging and frozen storage is recorded separately
 
 Natural gas used by equipment serving packaging and frozen storage is recorded independently from diesel and LPG.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to packaging and frozen storage using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1421,13 +1587,15 @@ Natural gas used by equipment serving packaging and frozen storage is recorded i
 
 Diesel used by directly operated equipment serving packaging and frozen storage is recorded independently.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to packaging and frozen storage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1436,13 +1604,15 @@ Diesel used by directly operated equipment serving packaging and frozen storage 
 
 LPG used by equipment serving packaging and frozen storage is recorded independently from natural gas and diesel.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to packaging and frozen storage when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1451,13 +1621,15 @@ LPG used by equipment serving packaging and frozen storage is recorded independe
 
 Fresh process water used for packaging and frozen storage is measured separately from internally reused water.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to packaging and frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1466,13 +1638,15 @@ Fresh process water used for packaging and frozen storage is measured separately
 
 Ammonia refrigerant make-up for packaging and frozen storage is balanced separately from R-134a.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-717 make-up assigned to packaging and frozen storage from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1481,13 +1655,15 @@ Ammonia refrigerant make-up for packaging and frozen storage is balanced separat
 
 R-134a refrigerant make-up for packaging and frozen storage is balanced separately from R-717.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (R-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net R-134a make-up assigned to packaging and frozen storage from stock and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1501,7 +1677,7 @@ Low-density polyethylene film used for the declared pack is recorded independent
 - Amount rule: Measured net consumption of low-density polyethylene packaging film assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1516,7 +1692,7 @@ The multilayer PA/PE vacuum bag is recorded as one specified packaging product a
 - Amount rule: Measured net consumption of polyamide/polyethylene multilayer vacuum bag assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1531,7 +1707,7 @@ Corrugated paperboard cartons used for frozen-meat shipment are recorded indepen
 - Amount rule: Measured net consumption of corrugated paperboard carton assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1546,7 +1722,7 @@ Net consumption of reusable HDPE crates is recorded with documented returns and 
 - Amount rule: Measured net consumption of high-density polyethylene reusable crate assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1561,7 +1737,7 @@ Net wooden-pallet consumption is recorded independently from cartons and polymer
 - Amount rule: Measured net consumption of wooden pallet assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1579,12 +1755,14 @@ Net wooden-pallet consumption is recorded independently from cartons and polymer
 
 This is the quantitative reference: net conforming frozen sheep meat released at the facility gate, excluding packaging mass.
 
+Output measurement — Exactly 1 kg net conforming frozen sheep meat released; packaging mass is excluded.
+
 - Selected flow: Meat of sheep, frozen `7a898ac1-b845-4943-bae3-94e7c24ae06d`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net conforming frozen sheep meat released; packaging mass is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per declared reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1601,7 +1779,7 @@ Packaged frozen sheep meat rejected before release is weighed as a distinct prod
 - Amount rule: Measured off-spec packaged frozen sheep-meat mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1616,7 +1794,7 @@ Discarded low-density polyethylene packaging film is recorded as its own packagi
 - Amount rule: Measured discarded low-density polyethylene packaging film mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1631,7 +1809,7 @@ Discarded polyamide/polyethylene multilayer vacuum bag is recorded as its own pa
 - Amount rule: Measured discarded polyamide/polyethylene multilayer vacuum bag mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1646,7 +1824,7 @@ Discarded corrugated paperboard carton is recorded as its own packaging-waste st
 - Amount rule: Measured discarded corrugated paperboard carton mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1661,7 +1839,7 @@ Discarded high-density polyethylene reusable crate is recorded as its own packag
 - Amount rule: Measured discarded high-density polyethylene reusable crate mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1676,7 +1854,7 @@ Discarded wooden pallet is recorded as its own packaging-waste stream.
 - Amount rule: Measured discarded wooden pallet mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1691,7 +1869,7 @@ Wastewater from packaging-area washing is recorded independently from frozen-sto
 - Amount rule: Measured packaging-area wash wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1706,7 +1884,7 @@ Defrost wastewater from on-site frozen storage is recorded independently from pa
 - Amount rule: Measured frozen-store defrost wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_records`
@@ -1718,13 +1896,15 @@ Defrost wastewater from on-site frozen storage is recorded independently from pa
 
 Unrecovered R-717 loss from refrigeration serving packaging and frozen storage is reported as ammonia to air.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-717 loss assigned to packaging and frozen storage from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1733,13 +1913,15 @@ Unrecovered R-717 loss from refrigeration serving packaging and frozen storage i
 
 Unrecovered R-134a loss from refrigeration serving packaging and frozen storage is reported as its own air exchange.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated unrecovered R-134a loss assigned to packaging and frozen storage from the refrigerant mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1748,13 +1930,15 @@ Unrecovered R-134a loss from refrigeration serving packaging and frozen storage 
 
 Fossil carbon dioxide from fuels used for packaging and frozen storage is reported as its own air exchange.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured packaging and frozen storage fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1763,13 +1947,15 @@ Fossil carbon dioxide from fuels used for packaging and frozen storage is report
 
 Nitrogen oxides from fuel combustion serving packaging and frozen storage are reported separately from sulfur dioxide.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1778,13 +1964,15 @@ Nitrogen oxides from fuel combustion serving packaging and frozen storage are re
 
 Sulfur dioxide from fuel combustion serving packaging and frozen storage is reported separately from nitrogen oxides.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1793,13 +1981,15 @@ Sulfur dioxide from fuel combustion serving packaging and frozen storage is repo
 
 Fine particulate matter from fuel combustion serving packaging and frozen storage is reported as a size-specific air exchange.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1814,13 +2004,15 @@ Fine particulate matter from fuel combustion serving packaging and frozen storag
 
 Grid electricity used for cleaning and disinfection is recorded independently from all thermal carriers.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by cleaning and disinfection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1829,13 +2021,15 @@ Grid electricity used for cleaning and disinfection is recorded independently fr
 
 Purchased steam used for cleaning and disinfection is recorded separately from hot water and fuels.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to cleaning and disinfection when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1844,13 +2038,15 @@ Purchased steam used for cleaning and disinfection is recorded separately from h
 
 Purchased hot water used for cleaning and disinfection is recorded separately from steam.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to cleaning and disinfection when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1859,13 +2055,15 @@ Purchased hot water used for cleaning and disinfection is recorded separately fr
 
 Natural gas used by equipment serving cleaning and disinfection is recorded independently from diesel and LPG.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to cleaning and disinfection using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1874,13 +2072,15 @@ Natural gas used by equipment serving cleaning and disinfection is recorded inde
 
 Diesel used by directly operated equipment serving cleaning and disinfection is recorded independently.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to cleaning and disinfection when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1889,13 +2089,15 @@ Diesel used by directly operated equipment serving cleaning and disinfection is 
 
 LPG used by equipment serving cleaning and disinfection is recorded independently from natural gas and diesel.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to cleaning and disinfection when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1904,13 +2106,15 @@ LPG used by equipment serving cleaning and disinfection is recorded independentl
 
 Fresh process water used for cleaning and disinfection is measured separately from internally reused water.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to cleaning and disinfection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1924,7 +2128,7 @@ Sodium hydroxide cleaning solution is recorded separately from every other clean
 - Amount rule: Measured issued sodium hydroxide cleaning solution mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1939,7 +2143,7 @@ Nitric acid cleaning solution is recorded separately from every other cleaner an
 - Amount rule: Measured issued nitric acid cleaning solution mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1954,7 +2158,7 @@ Sodium hypochlorite disinfectant is recorded separately from every other cleaner
 - Amount rule: Measured issued sodium hypochlorite disinfectant mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1969,7 +2173,7 @@ Peracetic acid disinfectant is recorded separately from every other cleaner and 
 - Amount rule: Measured issued peracetic acid disinfectant mass minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -1994,7 +2198,7 @@ Wastewater generated by cleaning and disinfection is measured separately from pr
 - Amount rule: Measured sanitation wastewater volume transferred to treatment or off-site destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2009,7 +2213,7 @@ Solid residue collected during cleaning is weighed separately from wastewater-tr
 - Amount rule: Measured cleaning-residue mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_disinfection_records`
@@ -2021,13 +2225,15 @@ Solid residue collected during cleaning is weighed separately from wastewater-tr
 
 Fossil carbon dioxide from fuels used for cleaning and disinfection is reported as its own air exchange.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured cleaning and disinfection fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2036,13 +2242,15 @@ Fossil carbon dioxide from fuels used for cleaning and disinfection is reported 
 
 Nitrogen oxides from fuel combustion serving cleaning and disinfection are reported separately from sulfur dioxide.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2051,13 +2259,15 @@ Nitrogen oxides from fuel combustion serving cleaning and disinfection are repor
 
 Sulfur dioxide from fuel combustion serving cleaning and disinfection is reported separately from nitrogen oxides.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2066,13 +2276,15 @@ Sulfur dioxide from fuel combustion serving cleaning and disinfection is reporte
 
 Fine particulate matter from fuel combustion serving cleaning and disinfection is reported as a size-specific air exchange.
 
+Source basis — per 1 kg net conforming frozen sheep meat released.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen sheep meat released
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_disinfection_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2087,13 +2299,15 @@ Fine particulate matter from fuel combustion serving cleaning and disinfection i
 
 Grid electricity used for on-site wastewater treatment is recorded independently from all thermal carriers.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Electricity, grid
 - Flow property / unit: Energy / kWh
 - Amount rule: Measured or sub-meter-allocated grid electricity used by on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2102,13 +2316,15 @@ Grid electricity used for on-site wastewater treatment is recorded independently
 
 Purchased steam used for on-site wastewater treatment is recorded separately from hot water and fuels.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased steam assigned to on-site wastewater treatment when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2117,13 +2333,15 @@ Purchased steam used for on-site wastewater treatment is recorded separately fro
 
 Purchased hot water used for on-site wastewater treatment is recorded separately from steam.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased hot-water mass assigned to on-site wastewater treatment when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2132,13 +2350,15 @@ Purchased hot water used for on-site wastewater treatment is recorded separately
 
 Natural gas used by equipment serving on-site wastewater treatment is recorded independently from diesel and LPG.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy assigned to on-site wastewater treatment using the documented calorific-value convention
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2147,13 +2367,15 @@ Natural gas used by equipment serving on-site wastewater treatment is recorded i
 
 Diesel used by directly operated equipment serving on-site wastewater treatment is recorded independently.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or stock-reconciled diesel mass assigned to on-site wastewater treatment when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2162,13 +2384,15 @@ Diesel used by directly operated equipment serving on-site wastewater treatment 
 
 LPG used by equipment serving on-site wastewater treatment is recorded independently from natural gas and diesel.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Stock-reconciled LPG mass assigned to on-site wastewater treatment when used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2177,13 +2401,15 @@ LPG used by equipment serving on-site wastewater treatment is recorded independe
 
 Fresh process water used for on-site wastewater treatment is measured separately from internally reused water.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Measured fresh process-water intake assigned to on-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2192,13 +2418,15 @@ Fresh process water used for on-site wastewater treatment is measured separately
 
 Ferric chloride solution used for on-site treatment is recorded separately from polymer flocculant.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Ferric chloride solution
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured ferric-chloride solution mass issued to on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2207,13 +2435,15 @@ Ferric chloride solution used for on-site treatment is recorded separately from 
 
 Polyacrylamide flocculant used for on-site treatment is recorded as one specified chemical input.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Polyacrylamide flocculant
 - Flow property / unit: Mass / kg formulated product
 - Amount rule: Measured polyacrylamide flocculant mass issued to on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2224,13 +2454,15 @@ Polyacrylamide flocculant used for on-site treatment is recorded as one specifie
 
 Ordinary wastewater entering on-site treatment is measured separately from high-organic-load wastewater.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Ordinary slaughterhouse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured ordinary wastewater volume entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2239,13 +2471,15 @@ Ordinary wastewater entering on-site treatment is measured separately from high-
 
 High-organic-load wastewater entering on-site treatment is measured independently from ordinary wastewater.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: High-organic-load slaughterhouse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured high-organic-load wastewater volume entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2262,13 +2496,15 @@ High-organic-load wastewater entering on-site treatment is measured independentl
 
 Treated wastewater leaving the on-site plant is recorded before discharge or off-site transfer.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Treated slaughterhouse wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Measured treated-wastewater volume leaving the on-site plant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2277,13 +2513,15 @@ Treated wastewater leaving the on-site plant is recorded before discharge or off
 
 Sludge removed from on-site wastewater treatment is weighed as a distinct waste stream.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Slaughterhouse wastewater-treatment sludge
 - Flow property / unit: Mass / kg wet sludge
 - Amount rule: Measured wet sludge mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2292,13 +2530,15 @@ Sludge removed from on-site wastewater treatment is weighed as a distinct waste 
 
 Screenings removed during on-site wastewater treatment are weighed separately from sludge.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Slaughterhouse wastewater screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured screenings mass sent to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2309,13 +2549,15 @@ Screenings removed during on-site wastewater treatment are weighed separately fr
 
 Chemical oxygen demand to water from the on-site treatment discharge is reported as its own water exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge volume multiplied by the matched COD concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2324,13 +2566,15 @@ Chemical oxygen demand to water from the on-site treatment discharge is reported
 
 Total nitrogen to water from the on-site treatment discharge is reported as its own water exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge volume multiplied by the matched total-nitrogen concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2339,13 +2583,15 @@ Total nitrogen to water from the on-site treatment discharge is reported as its 
 
 Total phosphorus to water from the on-site treatment discharge is reported as its own water exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge volume multiplied by the matched total-phosphorus concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2354,13 +2600,15 @@ Total phosphorus to water from the on-site treatment discharge is reported as it
 
 Total suspended solids to water from the on-site treatment discharge is reported as its own water exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Total suspended solids to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge volume multiplied by the matched total-suspended-solids concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2369,13 +2617,15 @@ Total suspended solids to water from the on-site treatment discharge is reported
 
 Fossil carbon dioxide from fuels used for on-site wastewater treatment is reported as its own air exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated from each measured on-site wastewater treatment fuel amount and its documented carbon or emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2384,13 +2634,15 @@ Fossil carbon dioxide from fuels used for on-site wastewater treatment is report
 
 Nitrogen oxides from fuel combustion serving on-site wastewater treatment are reported separately from sulfur dioxide.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg NO2-equivalent
 - Amount rule: Measured or calculated from stage fuel use, equipment records and the documented NOx factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2399,13 +2651,15 @@ Nitrogen oxides from fuel combustion serving on-site wastewater treatment are re
 
 Sulfur dioxide from fuel combustion serving on-site wastewater treatment is reported separately from nitrogen oxides.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use, sulfur content and equipment records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2414,13 +2668,15 @@ Sulfur dioxide from fuel combustion serving on-site wastewater treatment is repo
 
 Fine particulate matter from fuel combustion serving on-site wastewater treatment is reported as a size-specific air exchange.
 
+Source basis — per m3 wastewater treated on site.
+
 - Selected flow: Particulate matter, <2.5 um, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated from stage fuel use and equipment-specific records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per m3 wastewater treated on site
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_records`
 - Sources: `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2441,13 +2697,13 @@ Fine particulate matter from fuel combustion serving on-site wastewater treatmen
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_lairage_records` | `live_sheep_receiving_and_lairage` | Live sheep; stage utilities; accepted sheep; dead-on-arrival sheep; manure; lairage wastewater; direct air emissions | Weighbridge or livestock scale, receipt log, meter, invoice, stock record and waste transfer record | timestamp; lot; supplier and origin; live weight; acceptance; meter or stock quantity by exact carrier; water; output mass or volume; destination; emission measurement or factor | Record each receipt and exact exchange, then reconcile accepted live weight to slaughter transfer | kg, kWh, MJ or m3 as specified by the card | Each receipt and each meter period | At least one representative continuous 12-month period or every campaign in a disclosed shorter seasonal period | Every included receiving and lairage area | Aggregate only identical exchanges within the same site and period; retain rejected lots and destinations separately | Scale and meter calibration; supplier record; invoice; stock reconciliation; signed waste transfer record |
-| `cp_slaughter_records` | `slaughter_bleeding_skinning_evisceration` | Accepted sheep; stage utilities; carcass; blood; sheepskin; organs; digestive contents; condemned carcass; high-load wastewater; direct air emissions | Slaughter lot record, calibrated scale, meter, collection vessel record, laboratory result and waste transfer record | lot; input live weight; carcass mass; exact co-product or waste identity; mass; wastewater volume; destination; meter or stock quantity; emission basis | Record each slaughter lot and separately weigh or meter every named output and utility | kg, kWh, MJ or m3 as specified by the card | Each lot or production shift | Same period as reference-product output | Every included slaughter line | Reconcile live weight, carcass, co-products, wastes and quantified losses by lot and reporting period | Scale and meter calibration; signed lot record; inspection or release record; destination evidence; mass-balance worksheet |
-| `cp_dressing_cutting_records` | `carcass_dressing_and_cutting` | Carcass; stage utilities; meat cuts; fat; bones; trimmings; off-spec meat; wastewater; direct air emissions | Cutting-lot record, calibrated scale, meter, product release and waste record | lot; carcass input; net meat output; exact co-product or waste identity; mass; wastewater volume; destination; meter or stock quantity; emission basis | Record each dressing or cutting lot and preserve bone-in or boneless product identity | kg, kWh, MJ or m3 as specified by the card | Each lot or shift | Same period as reference-product output | Every included dressing and cutting line | Reconcile input carcass mass to meat, co-products, wastes and stock change without merging stream identities | Scale and meter calibration; cut specification; release record; waste record; reconciliation worksheet |
-| `cp_freezing_records` | `prechilling_and_freezing` | Unfrozen meat; stage utilities; R-717; R-134a; frozen intermediate; defrost wastewater; off-spec meat; direct emissions | Batch or continuous-line record, energy meter, refrigerant service and inventory record, temperature log and scale | lot; input and output mass; start and end time; declared frozen-state evidence; electricity and each thermal carrier; refrigerant stock, purchase, recharge, recovery and closing stock; wastewater; rejects | Record each freezing lot or campaign and reconcile product, energy, refrigerant and wastewater records | kg, kWh, MJ, m3 and recorded temperature unit | Each lot or campaign; refrigerant at each service event | Same period as reference-product output | Every included pre-chilling and freezing system | Keep each energy carrier and refrigerant separate; calculate net refrigerant loss by substance; aggregate only conforming like product forms | Scale, meter and temperature-sensor calibration; service certificate; stock reconciliation; batch release |
-| `cp_packaging_storage_release_records` | `packaging_frozen_storage_and_release` | Frozen meat; exact packaging products; stage utilities; R-717; R-134a; reference product; product loss; each packaging waste; wastewater; direct emissions | Filler or packing scale, packaging issue record, warehouse movement, refrigerant record, meter and release record | lot; frozen input; net packed output; exact packaging identity and mass; return and reuse; waste mass; storage time and condition; refrigerant fields; meter quantity; release status | Record each lot through released warehouse quantity and exclude packaging from net product mass | kg, kWh, MJ, m3 and recorded storage-condition unit | Each lot plus continuous storage meters | Same period as reference-product output | Every included packing line and on-site frozen store | Net product excludes packaging; keep every product, packaging material, waste and refrigerant identity separate | Scale and meter calibration; packaging specification; warehouse reconciliation; release record; refrigerant service evidence |
-| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | Stage utilities; sodium hydroxide; nitric acid; sodium hypochlorite; peracetic acid; sanitation wastewater; solid residue; direct air emissions | Sanitation schedule, chemical issue record, water and energy meter, wastewater record and residue transfer record | serviced process; time; exact chemical; formulated mass and concentration; unused return; water; energy carrier; wastewater volume; residue mass; destination; emission basis | Record each sanitation event and allocate only shared service using a documented causal driver | kg, kWh, MJ or m3 as specified by the card | Each sanitation event and meter period | Same period as reference-product output | All sanitation serving included processes | Keep each chemical and energy carrier separate; do not double count water reused internally | Chemical certificate and issue reconciliation; meter calibration; sanitation verification; wastewater and waste record |
-| `cp_onsite_wastewater_records` | `onsite_wastewater_treatment` | Ordinary wastewater; high-load wastewater; exact treatment chemicals; stage utilities; treated wastewater; sludge; screenings; air and water emissions | Influent and effluent meter, composite sample, laboratory report, chemical issue, energy meter, sludge scale and transfer record | date and time; influent class and volume; chemical identity and quantity; energy carrier; effluent volume; COD; total nitrogen; total phosphorus; suspended solids; sludge and screenings mass; destination; air-emission basis | Match flow-weighted samples to discharge volume and keep ordinary and high-load influent separate | kg, kWh, MJ, m3 and concentration unit | Continuous volume with sampling frequency disclosed | Same period as reference-product output | Every included on-site treatment line and discharge point | Calculate each water pollutant independently from matched volume and concentration; separately reconcile sludge and screenings | Flowmeter and laboratory QA; sampling plan; chemical issue; sludge scale; discharge and transfer records |
+| `cp_receiving_lairage_records` | `live_sheep_receiving_and_lairage` | Live sheep; stage utilities; accepted sheep; dead-on-arrival sheep; manure; lairage wastewater; direct air emissions | Weighbridge or livestock scale, receipt log, meter, invoice, stock record and waste transfer record | timestamp; lot; supplier and origin; live weight; acceptance; meter or stock quantity by exact carrier; water; output mass or volume; destination; emission measurement or factor | Record each receipt and exact exchange, then reconcile accepted live weight to slaughter transfer. Aggregate only identical exchanges within the same site and period; retain rejected lots and destinations separately | kg, kWh, MJ or m3 as specified by the card | Each receipt and each meter period | At least one representative continuous 12-month period or every campaign in a disclosed shorter seasonal period | Every included receiving and lairage area | per 1 kg reference flow | Scale and meter calibration; supplier record; invoice; stock reconciliation; signed waste transfer record |
+| `cp_slaughter_records` | `slaughter_bleeding_skinning_evisceration` | Accepted sheep; stage utilities; carcass; blood; sheepskin; organs; digestive contents; condemned carcass; high-load wastewater; direct air emissions | Slaughter lot record, calibrated scale, meter, collection vessel record, laboratory result and waste transfer record | lot; input live weight; carcass mass; exact co-product or waste identity; mass; wastewater volume; destination; meter or stock quantity; emission basis | Record each slaughter lot and separately weigh or meter every named output and utility. Reconcile live weight, carcass, co-products, wastes and quantified losses by lot and reporting period | kg, kWh, MJ or m3 as specified by the card | Each lot or production shift | Same period as reference-product output | Every included slaughter line | per 1 kg reference flow | Scale and meter calibration; signed lot record; inspection or release record; destination evidence; mass-balance worksheet |
+| `cp_dressing_cutting_records` | `carcass_dressing_and_cutting` | Carcass; stage utilities; meat cuts; fat; bones; trimmings; off-spec meat; wastewater; direct air emissions | Cutting-lot record, calibrated scale, meter, product release and waste record | lot; carcass input; net meat output; exact co-product or waste identity; mass; wastewater volume; destination; meter or stock quantity; emission basis | Record each dressing or cutting lot and preserve bone-in or boneless product identity. Reconcile input carcass mass to meat, co-products, wastes and stock change without merging stream identities | kg, kWh, MJ or m3 as specified by the card | Each lot or shift | Same period as reference-product output | Every included dressing and cutting line | per 1 kg reference flow | Scale and meter calibration; cut specification; release record; waste record; reconciliation worksheet |
+| `cp_freezing_records` | `prechilling_and_freezing` | Unfrozen meat; stage utilities; R-717; R-134a; frozen intermediate; defrost wastewater; off-spec meat; direct emissions | Batch or continuous-line record, energy meter, refrigerant service and inventory record, temperature log and scale | lot; input and output mass; start and end time; declared frozen-state evidence; electricity and each thermal carrier; refrigerant stock, purchase, recharge, recovery and closing stock; wastewater; rejects | Record each freezing lot or campaign and reconcile product, energy, refrigerant and wastewater records. Keep each energy carrier and refrigerant separate; calculate net refrigerant loss by substance; aggregate only conforming like product forms | kg, kWh, MJ, m3 and recorded temperature unit | Each lot or campaign; refrigerant at each service event | Same period as reference-product output | Every included pre-chilling and freezing system | per 1 kg reference flow | Scale, meter and temperature-sensor calibration; service certificate; stock reconciliation; batch release |
+| `cp_packaging_storage_release_records` | `packaging_frozen_storage_and_release` | Frozen meat; exact packaging products; stage utilities; R-717; R-134a; reference product; product loss; each packaging waste; wastewater; direct emissions | Filler or packing scale, packaging issue record, warehouse movement, refrigerant record, meter and release record | lot; frozen input; net packed output; exact packaging identity and mass; return and reuse; waste mass; storage time and condition; refrigerant fields; meter quantity; release status | Record each lot through released warehouse quantity and exclude packaging from net product mass. Net product excludes packaging; keep every product, packaging material, waste and refrigerant identity separate | kg, kWh, MJ, m3 and recorded storage-condition unit | Each lot plus continuous storage meters | Same period as reference-product output | Every included packing line and on-site frozen store | per 1 kg reference flow | Scale and meter calibration; packaging specification; warehouse reconciliation; release record; refrigerant service evidence |
+| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | Stage utilities; sodium hydroxide; nitric acid; sodium hypochlorite; peracetic acid; sanitation wastewater; solid residue; direct air emissions | Sanitation schedule, chemical issue record, water and energy meter, wastewater record and residue transfer record | serviced process; time; exact chemical; formulated mass and concentration; unused return; water; energy carrier; wastewater volume; residue mass; destination; emission basis | Record each sanitation event and allocate only shared service using a documented causal driver. Keep each chemical and energy carrier separate; do not double count water reused internally | kg, kWh, MJ or m3 as specified by the card | Each sanitation event and meter period | Same period as reference-product output | All sanitation serving included processes | per 1 kg reference flow | Chemical certificate and issue reconciliation; meter calibration; sanitation verification; wastewater and waste record |
+| `cp_onsite_wastewater_records` | `onsite_wastewater_treatment` | Ordinary wastewater; high-load wastewater; exact treatment chemicals; stage utilities; treated wastewater; sludge; screenings; air and water emissions | Influent and effluent meter, composite sample, laboratory report, chemical issue, energy meter, sludge scale and transfer record | date and time; influent class and volume; chemical identity and quantity; energy carrier; effluent volume; COD; total nitrogen; total phosphorus; suspended solids; sludge and screenings mass; destination; air-emission basis | Match flow-weighted samples to discharge volume and keep ordinary and high-load influent separate. Calculate each water pollutant independently from matched volume and concentration; separately reconcile sludge and screenings | kg, kWh, MJ, m3 and concentration unit | Continuous volume with sampling frequency disclosed | Same period as reference-product output | Every included on-site treatment line and discharge point | per 1 kg reference flow | Flowmeter and laboratory QA; sampling plan; chemical issue; sludge scale; discharge and transfer records |
 
 ### Calculation Rules
 
@@ -2461,6 +2717,7 @@ Fine particulate matter from fuel combustion serving on-site wastewater treatmen
 | `calc_refrigerant_loss` | R-717 and R-134a systems | unrecovered loss = opening stock plus purchases plus recharge transfers in minus recovered quantity minus closing stock minus documented transfers out; calculate separately by substance | refrigerant stock and service records | kg make-up and kg unrecovered emission by substance | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_wastewater_load` | On-site treatment discharge | pollutant load = matched treated-wastewater volume multiplied by the measured concentration; calculate COD, total nitrogen, total phosphorus and suspended solids independently | discharge volume; matched concentration; sampling period | kg of each named water emission | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_coproduct_allocation` | Residual shared burdens | allocated burden for output i = residual shared burden multiplied by the disclosed allocation factor for output i; factors shall sum to one across the allocated outputs | residual burden; product quantities; physical relation or economic value; reference period | allocated residual burden and sensitivity result | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

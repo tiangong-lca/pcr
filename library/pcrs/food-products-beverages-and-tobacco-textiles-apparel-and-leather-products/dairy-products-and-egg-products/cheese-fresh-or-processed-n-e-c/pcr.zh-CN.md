@@ -44,11 +44,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 奶酪产品净重 |
 | How well | 满足声明的产品规格及硬性物种/分类 gate，并披露状态、组成、盐水约定、产品形态和包装 |
 | How long or cycle | 到达工厂门的一生产批次；报告批次生产日期、场内储存时长以及声明的货架期或成熟条件，不作统一规定 |
-| reference_flow_link | 参考流等于按声明沥干约定测得的合格奶酪净重，排除包装质量；默认排除游离盐水，除非数据包明确规定并报告不同的商业净含量约定 |
+| reference_flow_link | `reference_cheese_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 声明工厂门状态下 1 kg 奶酪产品净重 |
+| 参考数量 | 1 |
 | 参考产品流 | 干酪 `8b7b59ae-0b3c-4424-9d8f-a7fc304c7e77` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -56,6 +56,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 每一乳源组分的动物物种及质量份额或形成该份额的文件依据；可审计 CPC 22259 分类决定；鲜/未成熟、成熟、霉菌成熟或加工状态；初级奶酪制造或加工奶酪路线；游离盐水纳入情况及沥干约定；并入的配料、涂层和表面处理；整块、分装、切片、磨碎或粉状形态；用于产品身份的水分或干物质规格；包装计入清单且包装不计入参考质量；工厂门储存条件及时长；批次和场址 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流等于按声明沥干约定测得的合格奶酪净重，排除包装质量；默认排除游离盐水，除非数据包明确规定并报告不同的商业净含量约定
+
+计量口径　声明工厂门状态下 1 kg 奶酪产品净重
 
 ## 4. 计量与单位规则
 
@@ -117,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原料及动物物种实测接收和验收批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_identity_and_scope`
@@ -136,7 +140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原因及目的地实测批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
@@ -152,13 +156,15 @@ sync_with: pcr.en-US.md
 
 按动物物种和材料状态分别记录实际投入声明路线的乳、稀奶油、乳清稀奶油、酪乳、乳固体或其他乳材料批次。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：场址特定乳及乳材料
 - 流属性/单位：Mass / kg
 - 数量规则：投入奶酪制造设备的批次秤量或经核实转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials_and_recipe`
 - 来源：`codex-cxs-283-1978`; `codex-cxs-221-2001`
@@ -167,13 +173,15 @@ sync_with: pcr.en-US.md
 
 根据实际批次领用记录分别记录每种菌种、酶或凝乳剂、盐、适用加工配料及加工助剂。Codex 仅在相应产品标准范围内列出可能配料，不规定 LCI 配方。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：场址特定菌种、凝乳剂、盐、配料或加工助剂
 - 流属性/单位：Mass / kg，或有质量换算的活动单位
 - 数量规则：按材料名称记录实际批次领用或消耗，并保留浓度和活性基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials_and_recipe`
 - 来源：`codex-cxs-283-1978`; `codex-cxs-221-2001`
@@ -182,13 +190,15 @@ sync_with: pcr.en-US.md
 
 把成为配料或接触产品的饮用水或工艺用水与冷却水、清洗水分别记录。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：过程用水
 - 流属性/单位：Volume 或 Mass / m3 或 kg
 - 数量规则：按用途计量、称量或批次投加的水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_cleaning_records`
 - 来源：`eu-fdm-bat-2019`
@@ -197,13 +207,15 @@ sync_with: pcr.en-US.md
 
 分别记录乳预处理、凝固、切割、蒸煮、排乳清、压榨、冷却和相关转移的载能体。不得把 EU BAT 绩效水平用作批次 LCI 默认值。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：场址特定电力、热、冷量、蒸汽或燃料载能体
 - 流属性/单位：Energy 或载能体数量 / kWh、MJ、kg、m3 或原始单位
 - 数量规则：过程仪表读数，或从生产期场址仪表总量作有文件记录的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_refrigeration_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -216,13 +228,15 @@ sync_with: pcr.en-US.md
 
 在声明排乳清和温度条件下计量批次输出。输出状态决定后续是否进入成熟、盐水处理、加工或最终整理。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出。
+
 - 选定流：奶酪中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：按批次及声明排乳清条件实测合格中间产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_state`
 - 来源：`codex-cxs-283-1978`; `codex-cxs-221-2001`
@@ -231,13 +245,15 @@ sync_with: pcr.en-US.md
 
 甜乳清、酸乳清、稀奶油、透过液或其他回收乳流作为产品或共产品离开过程时应分别记录，并保留组成、目的地及产品/废物决定。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：场址特定乳清或回收乳制共产品
 - 流属性/单位：Mass / kg
 - 数量规则：转移时实测批次质量及固形物或组成基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
 - 来源：`eu-fdm-bat-2019`
@@ -248,13 +264,15 @@ sync_with: pcr.en-US.md
 
 按实际收集点和目的地记录洒漏或不合格材料、细小凝乳、未回收乳清和工艺废水。不得将可回收乳清并入废水。
 
+原始记录基准　每一 `primary_cheesemaking` 实测输出，随后归一化至参考流。
+
 - 选定流：奶酪制造废物或废水
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：按流及目的地计量、罐量或根据有文件记录的场址记录计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一 `primary_cheesemaking` 实测输出，随后归一化至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
 - 来源：`eu-fdm-bat-2019`
@@ -269,13 +287,15 @@ sync_with: pcr.en-US.md
 
 记录进入奶酪批次的质量、状态、水分基准和前序过程链接。
 
+原始记录基准　每一实测调理奶酪输出。
+
 - 选定流：奶酪中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：进入调理步骤的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测调理奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_state`
 - 来源：`codex-cxs-283-1978`
@@ -284,13 +304,15 @@ sync_with: pcr.en-US.md
 
 把补充盐水和盐与循环盐水分别记录，并记录实际使用的菌种、涂层、洗液、香草、香辛料或其他表面材料。声明哪些材料留在参考产品中。
 
+原始记录基准　每一实测调理奶酪输出。
+
 - 选定流：场址特定盐水、盐、菌种、涂层或表面材料
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：扣除有文件记录回收量后的实际批次投加、补充或净消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测调理奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials_and_recipe`
 - 来源：`codex-cxs-283-1978`
@@ -299,13 +321,15 @@ sync_with: pcr.en-US.md
 
 按实际停留期和使用设备记录电力、热、制冷、加湿、通风及其他公用工程。
 
+原始记录基准　每一实测调理奶酪输出。
+
 - 选定流：场址特定电力、热、冷量或燃料载能体
 - 流属性/单位：Energy 或载能体数量 / kWh、MJ、kg、m3 或原始单位
 - 数量规则：按批次占用时间和储存条件计量或作有文件记录的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一实测调理奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_refrigeration_records`
 - 来源：`eu-fdm-bat-2019`
@@ -318,13 +342,15 @@ sync_with: pcr.en-US.md
 
 按声明成熟、表面或沥干条件记录输出质量，并记录停留时间、温度制度及产品是否带有游离盐水。
 
+原始记录基准　每一实测调理奶酪输出。
+
 - 选定流：奶酪中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：按声明沥干及表面约定实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测调理奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_state`
 - 来源：`codex-cxs-283-1978`
@@ -335,13 +361,15 @@ sync_with: pcr.en-US.md
 
 按处理或回收目的地分别记录盐水排放、洗脱物、作为废物去除的外皮或修边、不合格产品和废水。
 
+原始记录基准　每一实测调理奶酪输出。
+
 - 选定流：调理废物、废盐水或废水
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：按批次及目的地实测排放、去除或处置数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一实测调理奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
 - 来源：`eu-fdm-bat-2019`
@@ -356,13 +384,15 @@ sync_with: pcr.en-US.md
 
 按供应商或内部批次、动物物种、CPC 依据、组成和质量记录每种奶酪及乳原料。同类别奶酪投入遵守递归投入规则。
 
+原始记录基准　每一实测加工奶酪输出。
+
 - 选定流：场址特定奶酪或乳原料
 - 流属性/单位：Mass / kg
 - 数量规则：按原料记录实际批次配方质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测加工奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials_and_recipe`
 - 来源：`unsd-cpc-3-0`; `codex-cxs-206-1999`
@@ -371,13 +401,15 @@ sync_with: pcr.en-US.md
 
 按材料名称、浓度、功能及并入/去除状态记录实际批次配方。本 PCR 不规定统一配方或收率。
 
+原始记录基准　每一实测加工奶酪输出。
+
 - 选定流：场址特定水、盐、配料、添加剂或加工助剂
 - 流属性/单位：Mass / kg
 - 数量规则：按材料名称及浓度记录实际批次领用或消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测加工奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials_and_recipe`
 - 来源：
@@ -386,13 +418,15 @@ sync_with: pcr.en-US.md
 
 按实际设备和批次分别记录电力、热、蒸汽、冷量和燃料。
 
+原始记录基准　每一实测加工奶酪输出。
+
 - 选定流：场址特定电力、热、冷量、蒸汽或燃料载能体
 - 流属性/单位：Energy 或载能体数量 / kWh、MJ、kg、m3 或原始单位
 - 数量规则：批次计量用量或有文件记录的过程分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一实测加工奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_refrigeration_records`
 - 来源：`eu-fdm-bat-2019`; `eu-pef-2021-2279`
@@ -405,13 +439,15 @@ sync_with: pcr.en-US.md
 
 记录合格输出质量及最终整理前的实际配方、产品规格、温度和状态。
 
+原始记录基准　每一实测加工奶酪输出。
+
 - 选定流：奶酪中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格批次输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一实测加工奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_state`
 - 来源：
@@ -422,13 +458,15 @@ sync_with: pcr.en-US.md
 
 按实际去向记录设备残留、开机和换产损失、不合格产品及废水。
 
+原始记录基准　每一实测加工奶酪输出。
+
 - 选定流：加工奶酪残留、不合格材料或废水
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：按流及目的地实测或以文件记录的批次数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一实测加工奶酪输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
 - 来源：`eu-fdm-bat-2019`
@@ -448,7 +486,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终整理的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output_and_state`
@@ -463,7 +501,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实际包装领用、物料清单，或按经核实单件质量换算的计数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_gate_state`
@@ -478,7 +516,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终整理和实际场内储存期的计量用量或有文件记录的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_refrigeration_records`
@@ -492,12 +530,14 @@ sync_with: pcr.en-US.md
 
 本行为定量参考。所选 Tiangong 流是通用流；必需限定信息和 CPC gate 赋予产品特定含义。
 
+产出计量　在声明沥干、配料、产品形态、储存及包装状态下实测 1 kg 合格奶酪净重。
+
 - 选定流：干酪 `8b7b59ae-0b3c-4424-9d8f-a7fc304c7e77`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：在声明沥干、配料、产品形态、储存及包装状态下实测 1 kg 合格奶酪净重
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -513,7 +553,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料、状态及目的地实测批次数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格奶酪参考净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_waste_and_destination`
@@ -529,12 +569,14 @@ sync_with: pcr.en-US.md
 
 按回路或分配操作记录水、清洗化学品和卫生处理剂。在记录允许时分别记录 CIP 回收量和新鲜补充量。
 
+原始记录基准　直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化。
+
 - 选定流：场址特定清洗水或清洗剂
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：按清洗事件计量、罐量、采购或批次投加的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_cleaning_records`
@@ -544,12 +586,14 @@ sync_with: pcr.en-US.md
 
 分别记录清洗和场内处理所用电力、热、蒸汽、燃料及处理化学品。
 
+原始记录基准　直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化。
+
 - 选定流：场址特定公用工程或处理化学品
 - 流属性/单位：Energy、Mass 或 Volume / kWh、MJ、kg、m3 或原始单位
 - 数量规则：清洗和处理操作的计量用量或有文件记录的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_refrigeration_records`
@@ -563,12 +607,14 @@ sync_with: pcr.en-US.md
 
 在尽可能特定的计量边界记录废水体积或质量、处理路线及可得负荷或浓度测量。保持乳清、盐水排放和产品损失可识别。
 
+原始记录基准　直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化。
+
 - 选定流：Wastewater to treatment
 - 流属性/单位：Volume 或 Mass / m3 或 kg
 - 数量规则：按流及处理目的地计量或罐量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_and_direct_emissions`
@@ -580,12 +626,14 @@ sync_with: pcr.en-US.md
 
 记录对空气、水或土壤的实测排放，或依据场址活动记录和已识别因子计算。不得用产品质量限值或 BAT 相关水平替代实际 LCI 排放。
 
+原始记录基准　直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化。
+
 - 选定流：场址特定基本排放
 - 流属性/单位：Mass / kg 或实测原始单位
 - 数量规则：直接测量，或依据已采集场址活动数据及有文件记录因子计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：直接归属或分配至生产批次，随后按每 1 kg 参考输出归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_and_direct_emissions`
@@ -608,14 +656,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_identity_and_scope` | `receipt_and_scope_control` | 产品身份及 CPC gate | 供应商记录、接收记录、配方、产品规格及分类决定 | site; lot; supplier lot; animal species; species-share basis; material name; product designation; CPC code; reviewer; decision reference; decision date | 将经批准供应商和批次文件与生产订单核对；保留 CPC 22259 适用且具名子类不适用的明确理由 | document 及 kg 或 fraction | 每一接收批次及每次配方或分类变化 | 数据集代表的所有批次 | 每个制造场址及产品 | 不得跨未解决物种或 CPC 决定平均；仅聚合具有相同声明分类依据的已接受批次 | 受控分类记录、供应商证据、生产订单和审核追踪 |
-| `cp_batch_materials_and_recipe` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture` | 材料和配方投入 | 秤量单、批次表、库存领用、罐液位及组成证书 | lot; material; supplier lot; animal species where milk-derived; gross and net amount; concentration; solids; activity basis; rework; returned amount; incorporated state | 将实际批次领用及退回与生产记录核对；分别记录新鲜、回收和循环材料 | kg、m3 或有文件记录的活动单位 | 每一生产批次 | 数据集代表的所有批次 | 过程线及场址 | 按材料汇总实际净使用量，仅在测得合格输出后归一化 | 经校准秤或罐记录、库存核对、证书及操作员批准 |
-| `cp_product_output_and_state` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate` | 中间及最终产品输出 | 秤量单、生产报告、质量放行、储存记录及沥干方法记录 | lot; process; gross mass; net cheese mass; free-brine mass or inclusion; packaging mass; drainage method; product form; ripening or processing state; storage time and condition; conforming and rejected mass | 在规定转移及门端点称量；把质量放行和声明状态核对至同一批次 | kg、time、temperature 及有文件记录的 state | 每一批次和转移；储存按实际停留期 | 数据集代表的所有批次 | 过程线、储存区及场址 | 仅汇总同一参考约定下的合格输出；其他状态单独报告 | 秤校准、放行记录、批次谱系、沥干作业指导及储存日志 |
-| `cp_energy_and_refrigeration_records` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate`; `cleaning_and_on_site_treatment` | 电力、热、冷量、蒸汽和燃料 | 分表、公用工程总表、燃料领用、运行小时日志及工程分配 | meter id; start and end reading; carrier; unit; equipment; operating time; product lot; storage occupancy; allocation driver; conversion factor | 优先采用过程分表；否则核对场址仪表总量并采用有文件记录的因果驱动分配 | kWh、MJ、kg、m3 或原始单位 | 可计量时按批次；否则不低于场址核算期并关联批次 | 覆盖实际运行和储存的代表性生产期 | 设备、过程区及场址 | 保留载能体；仅扣除有文件记录输出；分配核对后的总量；归一化至合格输出 | 仪表校准、发票、燃料记录、运行日志和分配核对 |
-| `cp_water_and_cleaning_records` | `primary_cheesemaking`; `cleaning_and_on_site_treatment` | 工艺、冷却、清洗水和清洗剂 | 水分表、投加记录、CIP 日志、采购和库存记录 | water source; fresh, recycled, or condensate status; use; volume or mass; agent; concentration; cycle; recovery; meter id; lot or line | 按用途计量或批次投加；核对清洗剂采购和库存变化；分别记录工艺流与清洗流 | m3、kg 及 concentration | 可得时每一生产或清洗周期；否则为有关联过程的核算期 | 每个场址的代表性周期 | 过程线、清洗回路及场址 | 按来源和用途汇总；仅扣除经核实循环且不得重复计数；按有文件记录驱动分配共享清洗 | 仪表校准、投加系统记录、CIP 日志及库存核对 |
-| `cp_coproduct_waste_and_destination` | `receipt_and_scope_control`; `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate` | 共产品、返工、拒收、废物、盐水排放及目的地 | 秤、罐、发运、废物联单、销售记录及返工日志 | stream; product or waste status; mass or volume; solids or composition; destination; revenue if used; treatment; rework linkage; stock change | 转移时计量；把产品、共产品、返工、废物及库存移动核对至同一生产期 | kg、m3、composition，以及经济分配时的 currency | 每一批次或发运；每核算期核对 | 所有代表生产期和核算期，包括库存变化 | 所有相关过程线及场址 | 仅在批次核对后按状态和目的地聚合；不得合并乳清、盐水、废水和固体废物 | 秤或罐证据、发运文件、法律状态、目的地收据及台账核对 |
-| `cp_packaging_and_gate_state` | `finishing_and_factory_gate` | 包装清单及门端配置 | 包装物料清单、领退记录、单件计数、单件质量试验及成品规格 | material; component; count; verified unit mass; gross issue; return; scrap; packaged state; product net mass; packaging level | 核对物料清单与实际领退；按受控计划定期核实单件质量 | kg 及 item | 每种包装配置和生产批次；按受控计划检查单件质量 | 所有代表包装配置及生产期 | 每条生产线及场址 | 按材料计算净安装包装并归一化至奶酪净重；包装不计入参考质量 | 受控物料清单、计数核对、秤量试验及产品规格 |
-| `cp_wastewater_and_direct_emissions` | `cleaning_and_on_site_treatment` | 废水和直接基本流 | 流量计、罐记录、实验室结果、烟道或排口测量、活动记录及因子记录 | stream; point; flow; pH; temperature; measured parameter; concentration; load; sampling time; air, water, or soil compartment; activity; factor; treatment route | 在尽可能特定点采用场址监测；无法直接测量时仅依据已采集活动及有文件记录因子计算 | m3、kg、concentration 及原始单位 | 按适用场址监测频率并关联生产期 | 代表性生产及排放期，包括正常和相关异常运行 | 所有相关排放点 | 用匹配流量和浓度计算负荷；核对处理及旁路流；仅在场址总量完整后分配 | 仪表及实验室 QA、采样记录、因子引用、处理日志和排放核对 |
+| `cp_batch_identity_and_scope` | `receipt_and_scope_control` | 产品身份及 CPC gate | 供应商记录、接收记录、配方、产品规格及分类决定 | site; lot; supplier lot; animal species; species-share basis; material name; product designation; CPC code; reviewer; decision reference; decision date | 将经批准供应商和批次文件与生产订单核对；保留 CPC 22259 适用且具名子类不适用的明确理由。不得跨未解决物种或 CPC 决定平均；仅聚合具有相同声明分类依据的已接受批次 | document 及 kg 或 fraction | 每一接收批次及每次配方或分类变化 | 数据集代表的所有批次 | 每个制造场址及产品 | 每 1 kg 参考流 | 受控分类记录、供应商证据、生产订单和审核追踪 |
+| `cp_batch_materials_and_recipe` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture` | 材料和配方投入 | 秤量单、批次表、库存领用、罐液位及组成证书 | lot; material; supplier lot; animal species where milk-derived; gross and net amount; concentration; solids; activity basis; rework; returned amount; incorporated state | 将实际批次领用及退回与生产记录核对；分别记录新鲜、回收和循环材料。按材料汇总实际净使用量，仅在测得合格输出后归一化 | kg、m3 或有文件记录的活动单位 | 每一生产批次 | 数据集代表的所有批次 | 过程线及场址 | 每 1 kg 参考流 | 经校准秤或罐记录、库存核对、证书及操作员批准 |
+| `cp_product_output_and_state` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate` | 中间及最终产品输出 | 秤量单、生产报告、质量放行、储存记录及沥干方法记录 | lot; process; gross mass; net cheese mass; free-brine mass or inclusion; packaging mass; drainage method; product form; ripening or processing state; storage time and condition; conforming and rejected mass | 在规定转移及门端点称量；把质量放行和声明状态核对至同一批次。仅汇总同一参考约定下的合格输出；其他状态单独报告 | kg、time、temperature 及有文件记录的 state | 每一批次和转移；储存按实际停留期 | 数据集代表的所有批次 | 过程线、储存区及场址 | 每 1 kg 参考流 | 秤校准、放行记录、批次谱系、沥干作业指导及储存日志 |
+| `cp_energy_and_refrigeration_records` | `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate`; `cleaning_and_on_site_treatment` | 电力、热、冷量、蒸汽和燃料 | 分表、公用工程总表、燃料领用、运行小时日志及工程分配 | meter id; start and end reading; carrier; unit; equipment; operating time; product lot; storage occupancy; allocation driver; conversion factor | 优先采用过程分表；否则核对场址仪表总量并采用有文件记录的因果驱动分配。保留载能体；仅扣除有文件记录输出；分配核对后的总量；归一化至合格输出 | kWh、MJ、kg、m3 或原始单位 | 可计量时按批次；否则不低于场址核算期并关联批次 | 覆盖实际运行和储存的代表性生产期 | 设备、过程区及场址 | 每 1 kg 参考流 | 仪表校准、发票、燃料记录、运行日志和分配核对 |
+| `cp_water_and_cleaning_records` | `primary_cheesemaking`; `cleaning_and_on_site_treatment` | 工艺、冷却、清洗水和清洗剂 | 水分表、投加记录、CIP 日志、采购和库存记录 | water source; fresh, recycled, or condensate status; use; volume or mass; agent; concentration; cycle; recovery; meter id; lot or line | 按用途计量或批次投加；核对清洗剂采购和库存变化；分别记录工艺流与清洗流。按来源和用途汇总；仅扣除经核实循环且不得重复计数；按有文件记录驱动分配共享清洗 | m3、kg 及 concentration | 可得时每一生产或清洗周期；否则为有关联过程的核算期 | 每个场址的代表性周期 | 过程线、清洗回路及场址 | 每 1 kg 参考流 | 仪表校准、投加系统记录、CIP 日志及库存核对 |
+| `cp_coproduct_waste_and_destination` | `receipt_and_scope_control`; `primary_cheesemaking`; `ripening_and_brining`; `processed_cheese_manufacture`; `finishing_and_factory_gate` | 共产品、返工、拒收、废物、盐水排放及目的地 | 秤、罐、发运、废物联单、销售记录及返工日志 | stream; product or waste status; mass or volume; solids or composition; destination; revenue if used; treatment; rework linkage; stock change | 转移时计量；把产品、共产品、返工、废物及库存移动核对至同一生产期。仅在批次核对后按状态和目的地聚合；不得合并乳清、盐水、废水和固体废物 | kg、m3、composition，以及经济分配时的 currency | 每一批次或发运；每核算期核对 | 所有代表生产期和核算期，包括库存变化 | 所有相关过程线及场址 | 每 1 kg 参考流 | 秤或罐证据、发运文件、法律状态、目的地收据及台账核对 |
+| `cp_packaging_and_gate_state` | `finishing_and_factory_gate` | 包装清单及门端配置 | 包装物料清单、领退记录、单件计数、单件质量试验及成品规格 | material; component; count; verified unit mass; gross issue; return; scrap; packaged state; product net mass; packaging level | 核对物料清单与实际领退；按受控计划定期核实单件质量。按材料计算净安装包装并归一化至奶酪净重；包装不计入参考质量 | kg 及 item | 每种包装配置和生产批次；按受控计划检查单件质量 | 所有代表包装配置及生产期 | 每条生产线及场址 | 每 1 kg 参考流 | 受控物料清单、计数核对、秤量试验及产品规格 |
+| `cp_wastewater_and_direct_emissions` | `cleaning_and_on_site_treatment` | 废水和直接基本流 | 流量计、罐记录、实验室结果、烟道或排口测量、活动记录及因子记录 | stream; point; flow; pH; temperature; measured parameter; concentration; load; sampling time; air, water, or soil compartment; activity; factor; treatment route | 在尽可能特定点采用场址监测；无法直接测量时仅依据已采集活动及有文件记录因子计算。用匹配流量和浓度计算负荷；核对处理及旁路流；仅在场址总量完整后分配 | m3、kg、concentration 及原始单位 | 按适用场址监测频率并关联生产期 | 代表性生产及排放期，包括正常和相关异常运行 | 所有相关排放点 | 每 1 kg 参考流 | 仪表及实验室 QA、采样记录、因子引用、处理日志和排放核对 |
 
 ### 计算规则
 
@@ -628,6 +676,7 @@ sync_with: pcr.en-US.md
 | `calc_water_and_wastewater_load` | 水和废水 | 未直接测得负荷时，水或废水负荷 = 匹配的流体体积 × 实测浓度。分别记录工艺、冷却、清洗、盐水及冷凝流。 | 流体体积；浓度；采样期；质量换算所用密度 | 各期流数量及污染物负荷 | `eu-fdm-bat-2019` |
 | `calc_shared_operation_allocation` | 共享公用工程及支持操作 | 可归属数量 = 完整核对共享总量 × 有文件记录的因果分配份额；同一总量和期间的全部用户份额之和必须为一。 | 共享总量；分配驱动；全部用户份额；生产期 | 可归属共享操作数量 | `eu-pef-2021-2279` |
 | `calc_coproduct_allocation` | 剩余多输出负荷 | 应用第 7 节层级。在为同一代表期记录输出状态、数量、物理关系及适用经济数据前，不得计算分配因子。 | 完整过程清单；输出数量及状态；所选关系；适用时的价格期 | 有文件记录的分配因子和敏感性结果 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

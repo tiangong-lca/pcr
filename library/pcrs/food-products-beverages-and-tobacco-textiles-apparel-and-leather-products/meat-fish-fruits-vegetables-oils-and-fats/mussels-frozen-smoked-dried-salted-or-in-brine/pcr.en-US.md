@@ -35,11 +35,11 @@ The five preservation routes are mutually exclusive alternatives for a concrete 
 | How much | 1 kg net mussel product on the applicable route-specific measurement basis |
 | How well | Meets the declared product specification and applicable food-safety release criteria, with route, shell state, edible-portion basis, and relevant composition or drainage qualifiers recorded |
 | How long or cycle | One production batch at processing-facility gate; storage duration is reported separately when controlled storage occurs |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Mussels, frozen, smoked, dried, salted or in brine `b40a9b04-158a-4482-8c52-022d30f1a99a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ Record the measured mass and declared condition of mussels entering preparation,
 - Amount rule: measured received mass normalized to prepared output and final reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
@@ -122,13 +122,15 @@ Record the measured mass and declared condition of mussels entering preparation,
 
 Record water and energy separately by actual flow and unit for washing, conditioning, grading, de-shelling, and cleaning.
 
+Source basis — per 1 kg prepared mussels.
+
 - Selected flow: Process water and preparation energy carriers, each recorded separately
 - Flow property / unit: Mass / kg for water; Energy / kWh or carrier-specific unit for energy
 - Amount rule: metered or invoice-derived use allocated to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared mussels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 - Sources: codex-cxc-52-2003
@@ -149,13 +151,15 @@ Record water and energy separately by actual flow and unit for washing, conditio
 
 Record prepared mussels transferred to the selected preservation route, with shell and edible-portion basis unchanged or explicitly converted.
 
+Source basis — per preparation batch.
+
 - Selected flow: Prepared mussels
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_batch`
 
@@ -165,13 +169,15 @@ Record prepared mussels transferred to the selected preservation route, with she
 
 Record shells, unsuitable mussels, solids, and wastewater as separate waste flows even when reported under this shared role.
 
+Source basis — per 1 kg prepared mussels.
+
 - Selected flow: Preparation wastes, separated by destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-calculated waste by type and treatment destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared mussels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_batch`
 - Range: Provisional preparation-loss screening estimate
@@ -193,13 +199,15 @@ Record shells, unsuitable mussels, solids, and wastewater as separate waste flow
 
 Record only the feed to the selected route and retain its preparation batch linkage.
 
+Source basis — per preservation batch.
+
 - Selected flow: Prepared mussels
 - Flow property / unit: Mass / kg
 - Amount rule: measured route feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 
@@ -207,13 +215,15 @@ Record only the feed to the selected route and retain its preparation batch link
 
 Record each actual input separately: refrigeration or freezing energy for frozen product; smoking fuel or medium and energy for smoked product; heat and airflow energy for dried product; salt for salted product; or salt, water, and prepared brine for brined product.
 
+Source basis — per 1 kg preserved mussels.
+
 - Selected flow: Route-specific energy carriers and preservation materials, each recorded separately
 - Flow property / unit: Native flow property and unit, with energy additionally reportable in kWh
 - Amount rule: metered, purchased, or batch-formulation amount for the one selected route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved mussels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: codex-cxc-52-2003
@@ -234,13 +244,15 @@ Record each actual input separately: refrigeration or freezing energy for frozen
 
 Record preserved output mass with the selected route and its applicable moisture, salt/brine, glaze, shell, drainage, and smoking/cooking qualifiers.
 
+Source basis — per preservation batch.
+
 - Selected flow: Route-qualified preserved mussels
 - Flow property / unit: Mass / kg
 - Amount rule: measured preserved output at route completion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Range: Provisional route-yield screening estimate
@@ -258,13 +270,15 @@ Record preserved output mass with the selected route and its applicable moisture
 
 Record spent brine, wastewater, condensate, smoking residues, rejects, and off-specification product separately by actual route and destination.
 
+Source basis — per 1 kg preserved mussels.
+
 - Selected flow: Route-specific preservation waste, separated by type and destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-calculated route waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved mussels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: codex-cxc-52-2003
@@ -283,13 +297,15 @@ Record spent brine, wastewater, condensate, smoking residues, rejects, and off-s
 
 Record measured or calculated direct smoke, combustion, particulate, or refrigerant emissions only when they cross the environment boundary at the facility; do not duplicate treatment emissions already represented upstream.
 
+Source basis — per 1 kg preserved mussels.
+
 - Selected flow: Route-specific direct elementary emissions, each recorded separately
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculation from collected fuel or refrigerant records using a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg preserved mussels
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_batch`
 - Range: Provisional direct-emission screening estimate
@@ -311,13 +327,15 @@ Record measured or calculated direct smoke, combustion, particulate, or refriger
 
 Record the measured preserved product transferred to packing under the same route and mass qualifiers.
 
+Source basis — per packing batch.
+
 - Selected flow: Route-qualified preserved mussels
 - Flow property / unit: Mass / kg
 - Amount rule: measured packing feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_batch`
 
@@ -330,7 +348,7 @@ Record primary, secondary, and tertiary packaging separately by material and mea
 - Amount rule: measured packaging issued minus returned usable stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_batch`
@@ -352,12 +370,14 @@ Record primary, secondary, and tertiary packaging separately by material and mea
 
 This is the quantitative reference output after release checks and route-specific mass adjustment.
 
+Output measurement — exactly 1 kg net qualified saleable product on the declared measurement basis.
+
 - Selected flow: Mussels, frozen, smoked, dried, salted or in brine `b40a9b04-158a-4482-8c52-022d30f1a99a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net qualified saleable product on the declared measurement basis
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: eu-pef-2021
@@ -373,7 +393,7 @@ Record off-specification product and unused or damaged packaging separately by t
 - Amount rule: measured waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_batch`
@@ -396,12 +416,14 @@ Record off-specification product and unused or damaged packaging separately by t
 
 Record packed product entering active storage and preserve its route and batch linkage.
 
+Source basis — per storage lot.
+
 - Selected flow: Packed route-qualified mussel product
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering controlled storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_records`
@@ -410,12 +432,14 @@ Record packed product entering active storage and preserve its route and batch l
 
 Record metered refrigeration, freezing, ventilation, humidity control, or other active storage energy for the actual duration; omit this process when no active storage occurs.
 
+Source basis — per 1 kg product and declared storage duration.
+
 - Selected flow: Storage energy carriers, each recorded separately
 - Flow property / unit: Energy / kWh or carrier-specific unit
 - Amount rule: metered or invoice-derived energy allocated by stored mass and time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_records`
@@ -437,12 +461,14 @@ Record metered refrigeration, freezing, ventilation, humidity control, or other 
 
 Record saleable product leaving controlled storage; losses and changes in glaze, moisture, or drained mass must be reconciled before normalization to the reference flow.
 
+Source basis — per storage lot.
+
 - Selected flow: Mussels, frozen, smoked, dried, salted or in brine `b40a9b04-158a-4482-8c52-022d30f1a99a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net saleable mass leaving storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_records`
@@ -453,12 +479,14 @@ Record saleable product leaving controlled storage; losses and changes in glaze,
 
 Record refrigerant loss to air only for refrigeration equipment inside the boundary, calculated from charge and service records with a disclosed substance-specific method.
 
+Source basis — per 1 kg product and declared storage duration.
+
 - Selected flow: Refrigerant emission to air, substance-specific
 - Flow property / unit: Mass / kg
 - Amount rule: calculated loss from equipment charge and service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_records`
@@ -485,10 +513,10 @@ Record refrigerant loss to air only for refrigeration equipment inside the bound
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_preparation_batch` | `raw_material_preparation` | received mass, utilities, prepared output, rejects and effluent | batch ticket, scale record, meter, invoice, waste manifest | batch_id; species; origin; received_condition; shell_state; input_mass; water; energy_by_carrier; prepared_mass; waste_by_type | calibrated scales and meters, reconciled to batch records | kg; kWh; carrier-specific unit | each batch with monthly reconciliation | representative reporting year or disclosed campaign | each processing facility | sum by flow and divide by conforming prepared or final output as specified | calibration records, invoices, batch traceability, waste receipts |
-| `cp_preservation_batch` | `route_preservation` | route feed, route inputs, preserved output, wastes and direct emissions | batch recipe, meter, scale, process log, laboratory result | batch_id; preservation_route; feed_mass; energy_by_carrier; water; salt; brine; smoking_medium; output_mass; moisture; salt_content; glaze_mass; drained_mass; waste; direct_emission_inputs | route-specific metering and scales with laboratory or specification checks | kg; kWh; carrier-specific unit; percent where applicable | each batch | representative reporting year with seasonal coverage | each route at each facility | aggregate only identical declared routes and mass bases; normalize to preserved and final output | calibration, recipe, meter, lab, release, and traceability records |
-| `cp_packing_batch` | `packing_and_release` | preserved feed, packaging, reference product, packing waste | packing order, bill of materials, scale, release record | batch_id; route; feed_mass; packaging_by_material; net_product_mass; shell_state; glaze_or_drained_adjustment; rejects; release_status | reconcile issued packaging and measured net product to released units | kg | each packing batch | representative reporting year | each packing line and facility | sum conforming outputs and normalize all inputs and wastes to 1 kg reference product | scale calibration, packaging specifications, release and reconciliation records |
-| `cp_storage_records` | `controlled_storage` | stored mass, duration, energy, refrigerant loss | stock ledger, temperature log, meter, invoice, refrigerant service log | lot_id; route; mass_in; mass_out; time_in; time_out; temperature_or_humidity_setpoint; energy_by_carrier; refrigerant_type; charge; additions; recoveries | reconcile stock-time with metered energy and equipment service records | kg; hour or day; kWh; refrigerant-specific kg | continuous or each lot with monthly reconciliation | actual storage period within representative reporting year | each controlled store and refrigeration system | allocate measured energy by a disclosed mass-time or causal driver; calculate net refrigerant loss by substance | meter records, continuous logs, inventory reconciliation, service certificates |
+| `cp_preparation_batch` | `raw_material_preparation` | received mass, utilities, prepared output, rejects and effluent | batch ticket, scale record, meter, invoice, waste manifest | batch_id; species; origin; received_condition; shell_state; input_mass; water; energy_by_carrier; prepared_mass; waste_by_type | calibrated scales and meters, reconciled to batch records. sum by flow and divide by conforming prepared or final output as specified | kg; kWh; carrier-specific unit | each batch with monthly reconciliation | representative reporting year or disclosed campaign | each processing facility | per 1 kg reference flow | calibration records, invoices, batch traceability, waste receipts |
+| `cp_preservation_batch` | `route_preservation` | route feed, route inputs, preserved output, wastes and direct emissions | batch recipe, meter, scale, process log, laboratory result | batch_id; preservation_route; feed_mass; energy_by_carrier; water; salt; brine; smoking_medium; output_mass; moisture; salt_content; glaze_mass; drained_mass; waste; direct_emission_inputs | route-specific metering and scales with laboratory or specification checks. aggregate only identical declared routes and mass bases; normalize to preserved and final output | kg; kWh; carrier-specific unit; percent where applicable | each batch | representative reporting year with seasonal coverage | each route at each facility | per 1 kg reference flow | calibration, recipe, meter, lab, release, and traceability records |
+| `cp_packing_batch` | `packing_and_release` | preserved feed, packaging, reference product, packing waste | packing order, bill of materials, scale, release record | batch_id; route; feed_mass; packaging_by_material; net_product_mass; shell_state; glaze_or_drained_adjustment; rejects; release_status | reconcile issued packaging and measured net product to released units. sum conforming outputs and normalize all inputs and wastes to 1 kg reference product | kg | each packing batch | representative reporting year | each packing line and facility | per 1 kg reference flow | scale calibration, packaging specifications, release and reconciliation records |
+| `cp_storage_records` | `controlled_storage` | stored mass, duration, energy, refrigerant loss | stock ledger, temperature log, meter, invoice, refrigerant service log | lot_id; route; mass_in; mass_out; time_in; time_out; temperature_or_humidity_setpoint; energy_by_carrier; refrigerant_type; charge; additions; recoveries | reconcile stock-time with metered energy and equipment service records. allocate measured energy by a disclosed mass-time or causal driver; calculate net refrigerant loss by substance | kg; hour or day; kWh; refrigerant-specific kg | continuous or each lot with monthly reconciliation | actual storage period within representative reporting year | each controlled store and refrigeration system | per 1 kg reference flow | meter records, continuous logs, inventory reconciliation, service certificates |
 
 ### Calculation Rules
 
@@ -498,6 +526,7 @@ Record refrigerant loss to air only for refrigeration equipment inside the bound
 | `calc_route_yield` | preparation and preservation | yield = qualified output mass divided by input mussel mass, retaining route, shell state, moisture, salt/brine, glaze, and drainage basis | input mass; output mass; qualifiers | disclosed process yield | codex-cxc-52-2003 |
 | `calc_mass_reconciliation` | each process and batch | reconcile mass inputs, product outputs, wastes, measured water loss or gain, stock change, and unresolved difference; disclose the residual and investigation threshold | collected masses and composition adjustments | batch mass balance and residual | codex-cxc-52-2003 |
 | `calc_storage_energy` | controlled storage | allocated storage energy = metered store energy multiplied by the product allocation driver divided by total driver; prefer a causal mass-time or equipment-zone driver | meter energy; product mass; residence time; zone or equipment data | storage energy per kg product | eu-pef-2021 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

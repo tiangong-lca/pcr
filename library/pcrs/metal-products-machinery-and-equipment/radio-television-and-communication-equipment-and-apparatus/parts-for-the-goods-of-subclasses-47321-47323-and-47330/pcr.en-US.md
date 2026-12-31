@@ -101,12 +101,14 @@ Internal transfer pairs are conservation links and must cancel when processes ar
 
 Inclusion condition (inclusion_condition): When winding the representative coil. This condition determines only whether this concrete exchange is present.
 
+Calculation — Actual supplied wire consumed, including coating and winding ends; Q_wire/M.
+
 - Selected flow: Insulated copper winding wire
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Actual supplied wire consumed, including coating and winding ends; Q_wire/M
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material`
@@ -116,12 +118,14 @@ Inclusion condition (inclusion_condition): When winding the representative coil.
 
 Inclusion condition (inclusion_condition): When separately supplied adhesive is applied; do not duplicate pre-coated bonding layers. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed complete supplied adhesive formulation consumed; Q_adhesive/M; solvent-free condition must be demonstrated.
+
 - Selected flow: Formulated heat-curing epoxy adhesive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed complete supplied adhesive formulation consumed; Q_adhesive/M; solvent-free condition must be demonstrated
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material`
@@ -131,12 +135,14 @@ Inclusion condition (inclusion_condition): When separately supplied adhesive is 
 
 Inclusion condition (inclusion_condition): When winding and adhesive application use electricity. This condition determines only whether this concrete exchange is present.
 
+Calculation — Allocated winding and adhesive application meter total in MJ divided by M.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Allocated winding and adhesive application meter total in MJ divided by M
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_winding`
@@ -150,12 +156,14 @@ Inclusion condition (inclusion_condition): When winding and adhesive application
 
 Inclusion condition (inclusion_condition): When transferring wound coils to curing. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed outgoing uncured coils divided by M; paired with uncured_coil_in.
+
 - Selected flow: Wound uncured epoxy-coated copper voice coil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed outgoing uncured coils divided by M; paired with uncured_coil_in
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transfer_winding`
@@ -167,12 +175,14 @@ Inclusion condition (inclusion_condition): When transferring wound coils to curi
 
 Inclusion condition (inclusion_condition): When wire cutting generates exported offcuts. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed exported wire offcuts including insulation divided by M; identify recovery destination.
+
 - Selected flow: Insulated copper winding wire offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed exported wire offcuts including insulation divided by M; identify recovery destination
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_winding`
@@ -182,12 +192,14 @@ Inclusion condition (inclusion_condition): When wire cutting generates exported 
 
 Inclusion condition (inclusion_condition): When adhesive is discarded before cure. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed unused adhesive discarded divided by M; retain uncured state and hazard assessment.
+
 - Selected flow: Uncured epoxy adhesive waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed unused adhesive discarded divided by M; retain uncured state and hazard assessment
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_winding`
@@ -203,12 +215,14 @@ Inclusion condition (inclusion_condition): When adhesive is discarded before cur
 
 Inclusion condition (inclusion_condition): When receiving the wound uncured coil. This condition determines only whether this concrete exchange is present.
 
+Calculation — Incoming transfer mass divided by M; same batch and state as uncured_coil_out.
+
 - Selected flow: Wound uncured epoxy-coated copper voice coil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Incoming transfer mass divided by M; same batch and state as uncured_coil_out
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transfer_curing`
@@ -218,12 +232,14 @@ Inclusion condition (inclusion_condition): When receiving the wound uncured coil
 
 Inclusion condition (inclusion_condition): When electrical curing is used. This condition determines only whether this concrete exchange is present.
 
+Calculation — Metered electrical curing, ventilation and attributable vacuum energy converted to MJ and divided by M.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered electrical curing, ventilation and attributable vacuum energy converted to MJ and divided by M
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_curing`
@@ -237,12 +253,14 @@ Inclusion condition (inclusion_condition): When electrical curing is used. This 
 
 Inclusion condition (inclusion_condition): When transferring demoulded coils for inspection. This condition determines only whether this concrete exchange is present.
 
+Calculation — Net demoulded outgoing coil mass divided by M; excludes reusable sleeves; paired with cured_coil_in.
+
 - Selected flow: Cured untested bobbinless copper voice coil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net demoulded outgoing coil mass divided by M; excludes reusable sleeves; paired with cured_coil_in
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transfer_curing`
@@ -254,12 +272,14 @@ Inclusion condition (inclusion_condition): When transferring demoulded coils for
 
 Inclusion condition (inclusion_condition): When demoulding or trimming generates cured resin flash. This condition determines only whether this concrete exchange is present.
 
+Calculation — Segregated cured flash discarded divided by M; exclude adhesive retained in product.
+
 - Selected flow: Cured epoxy resin flash waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Segregated cured flash discarded divided by M; exclude adhesive retained in product
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_curing`
@@ -275,12 +295,14 @@ Inclusion condition (inclusion_condition): When demoulding or trimming generates
 
 Inclusion condition (inclusion_condition): When the representative cured coil is received. This condition determines only whether this concrete exchange is present.
 
+Calculation — Incoming net coil mass divided by M; paired with cured_coil_out.
+
 - Selected flow: Cured untested bobbinless copper voice coil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Incoming net coil mass divided by M; paired with cured_coil_out
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transfer_release`
@@ -290,12 +312,14 @@ Inclusion condition (inclusion_condition): When the representative cured coil is
 
 Inclusion condition (inclusion_condition): When inspection or packing uses electricity. This condition determines only whether this concrete exchange is present.
 
+Calculation — Metered inspection and packing electricity converted to MJ and divided by M.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered inspection and packing electricity converted to MJ and divided by M
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_release`
@@ -305,12 +329,14 @@ Inclusion condition (inclusion_condition): When inspection or packing uses elect
 
 Inclusion condition (inclusion_condition): When corrugated shipping boxes are used. This condition determines only whether this concrete exchange is present.
 
+Calculation — Actual corrugated boxes consumed including discarded boxes divided by M; measured unit masses.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Actual corrugated boxes consumed including discarded boxes divided by M; measured unit masses
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pack`
@@ -320,12 +346,14 @@ Inclusion condition (inclusion_condition): When corrugated shipping boxes are us
 
 Inclusion condition (inclusion_condition): When LDPE bags are used. This condition determines only whether this concrete exchange is present.
 
+Calculation — Actual LDPE bag consumption including discarded bags divided by M; verify polymer and density grade.
+
 - Selected flow: Low-density polyethylene packaging bag
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Actual LDPE bag consumption including discarded bags divided by M; verify polymer and density grade
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pack`
@@ -339,12 +367,14 @@ Inclusion condition (inclusion_condition): When LDPE bags are used. This conditi
 
 Inclusion condition (inclusion_condition): Representative finished part at declared dispatch gate. This condition determines only whether this concrete exchange is present.
 
+Output measurement — Accepted net coil mass M/M = 1 kg; retain measured M and matching accepted count; exclude packaging.
+
 - Selected flow: Bobbinless epoxy-bound copper loudspeaker voice coil
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Accepted net coil mass M/M = 1 kg; retain measured M and matching accepted count; exclude packaging
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release`
@@ -356,12 +386,14 @@ Inclusion condition (inclusion_condition): Representative finished part at decla
 
 Inclusion condition (inclusion_condition): When a cured coil is finally rejected and exported as waste. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed rejected coil mass leaving for waste treatment divided by M; internal rework tracked separately.
+
 - Selected flow: Rejected cured epoxy-bound copper voice coil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed rejected coil mass leaving for waste treatment divided by M; internal rework tracked separately
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_release`
@@ -371,12 +403,14 @@ Inclusion condition (inclusion_condition): When a cured coil is finally rejected
 
 Inclusion condition (inclusion_condition): When boxes are damaged or discarded at the factory. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed discarded corrugated boxes divided by M; exclude packaging dispatched with accepted coils.
+
 - Selected flow: Waste corrugated cardboard box
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed discarded corrugated boxes divided by M; exclude packaging dispatched with accepted coils
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_release`
@@ -386,12 +420,14 @@ Inclusion condition (inclusion_condition): When boxes are damaged or discarded a
 
 Inclusion condition (inclusion_condition): When LDPE bags are damaged or discarded at the factory. This condition determines only whether this concrete exchange is present.
 
+Calculation — Weighed discarded LDPE bags divided by M; keep polymer and contamination state.
+
 - Selected flow: Waste low-density polyethylene packaging bag
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed discarded LDPE bags divided by M; keep polymer and contamination state
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted coil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_release`
@@ -408,22 +444,24 @@ Inclusion condition (inclusion_condition): When LDPE bags are damaged or discard
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material` | winding | wire and adhesive | weighing and stock ledger | lot; part_revision; supplied_composition; gross_issue; return; opening_stock; closing_stock; tare | Calibrated weighing reconciled to stores and supplier specification | kg | Each batch and inventory close | All batches in declared representative production period | Named factory winding line | Sum actual consumption after stock and return adjustment, then apply `calc_normalize` | Calibration; invoices; SDS; batch records; stock reconciliation |
-| `cp_transfer_winding` | winding | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | Pair identical transfers once on each side; cancel on aggregation | Traceable transfer tickets; batch closure |
-| `cp_transfer_curing` | curing | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | Pair identical transfers once on each side; cancel on aggregation | Traceable transfer tickets; batch closure |
-| `cp_transfer_release` | release | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | Pair identical transfers once on each side; cancel on aggregation | Traceable transfer tickets; batch closure |
-| `cp_energy_winding` | winding | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | Meter differences times justified allocation fractions, convert and normalize | Meter calibration; schedule; reconciliation to site bill |
-| `cp_energy_curing` | curing | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | Meter differences times justified allocation fractions, convert and normalize | Meter calibration; schedule; reconciliation to site bill |
-| `cp_energy_release` | release | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | Meter differences times justified allocation fractions, convert and normalize | Meter calibration; schedule; reconciliation to site bill |
-| `cp_waste_winding` | winding | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | Sum each actual stream independently; exclude internal reuse from exported waste | Weigh tickets; manifests; hazard assessment; treatment records |
-| `cp_waste_curing` | curing | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | Sum each actual stream independently; exclude internal reuse from exported waste | Weigh tickets; manifests; hazard assessment; treatment records |
-| `cp_waste_release` | release | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | Sum each actual stream independently; exclude internal reuse from exported waste | Weigh tickets; manifests; hazard assessment; treatment records |
+| `cp_material` | winding | wire and adhesive | weighing and stock ledger | lot; part_revision; supplied_composition; gross_issue; return; opening_stock; closing_stock; tare | Calibrated weighing reconciled to stores and supplier specification. Sum actual consumption after stock and return adjustment, then apply `calc_normalize` | kg | Each batch and inventory close | All batches in declared representative production period | Named factory winding line | per 1 kg reference flow | Calibration; invoices; SDS; batch records; stock reconciliation |
+| `cp_transfer_winding` | winding | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records. Pair identical transfers once on each side; cancel on aggregation | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | per 1 kg reference flow | Traceable transfer tickets; batch closure |
+| `cp_transfer_curing` | curing | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records. Pair identical transfers once on each side; cancel on aggregation | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | per 1 kg reference flow | Traceable transfer tickets; batch closure |
+| `cp_transfer_release` | release | internal coils | transfer register | source_batch; destination_batch; part_revision; input_mass; output_mass; opening_WIP; closing_WIP; rework_mass | Weigh paired transfers and reconcile production records. Pair identical transfers once on each side; cancel on aggregation | kg | Every transfer | Same period as accepted output with WIP reconciliation | Linked stations at the declared site | per 1 kg reference flow | Traceable transfer tickets; batch closure |
+| `cp_energy_winding` | winding | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used. Meter differences times justified allocation fractions, convert and normalize | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | per 1 kg reference flow | Meter calibration; schedule; reconciliation to site bill |
+| `cp_energy_curing` | curing | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used. Meter differences times justified allocation fractions, convert and normalize | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | per 1 kg reference flow | Meter calibration; schedule; reconciliation to site bill |
+| `cp_energy_release` | release | electrical energy | meter log | meter_id; start_kWh; end_kWh; equipment; time; load; part_batch; shared_fraction | Submeter actual runs including standby attributable to production, vacuum and heating where used. Meter differences times justified allocation fractions, convert and normalize | kWh; MJ after conversion | Each run or metered production period | Include ordinary production, start-up, failed runs and rework | Declared equipment and shared supply | per 1 kg reference flow | Meter calibration; schedule; reconciliation to site bill |
+| `cp_waste_winding` | winding | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record. Sum each actual stream independently; exclude internal reuse from exported waste | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | per 1 kg reference flow | Weigh tickets; manifests; hazard assessment; treatment records |
+| `cp_waste_curing` | curing | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record. Sum each actual stream independently; exclude internal reuse from exported waste | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | per 1 kg reference flow | Weigh tickets; manifests; hazard assessment; treatment records |
+| `cp_waste_release` | release | each named waste | waste weighing and transfer | waste_identity; cure_state; contamination; gross_mass; tare; batch; destination; treatment; recovered_quantity | Segregated weighing and licensed-recipient or equivalent destination record. Sum each actual stream independently; exclude internal reuse from exported waste | kg | Each batch or waste removal | Same production cohort, adjusted for stored waste | Named generation station and waste store | per 1 kg reference flow | Weigh tickets; manifests; hazard assessment; treatment records |
 | `cp_release` | release | accepted voice coil | quality and output register | part_revision; tested_count; accepted_count; reject_count; net_mass; resistance; test_temperature; insulation_result; dimensions; criteria; rework | Calibrated balance and product-specific electrical/dimensional acceptance tests | kg; piece; ohm; degC; drawing units | Every production batch; acceptance sampling plan declared | All accepted lots for the same period | Declared release station | Accepted net mass M is denominator; reconcile tested, accepted, rejected and reworked counts | Signed release record; test method; instrument calibration; sampling plan |
-| `cp_pack` | release | corrugated boxes and polyethylene bags | pack consumption register | material; grade; thickness; box_or_bag_count; measured_unit_mass; returns; rejects; reuse_cycles | Weigh each packaging component separately and reconcile purchase and packing records | kg; piece | Each packing batch and stock close | Same period as accepted output | Declared packing station | Gross actual consumption less returns; retained and discarded packaging reconcile independently | Packaging specification; sampling weights; invoices; stock closure |
+| `cp_pack` | release | corrugated boxes and polyethylene bags | pack consumption register | material; grade; thickness; box_or_bag_count; measured_unit_mass; returns; rejects; reuse_cycles | Weigh each packaging component separately and reconcile purchase and packing records. Gross actual consumption less returns; retained and discarded packaging reconcile independently | kg; piece | Each packing batch and stock close | Same period as accepted output | Declared packing station | per 1 kg reference flow | Packaging specification; sampling weights; invoices; stock closure |
 
 ### Calculation Rules
 

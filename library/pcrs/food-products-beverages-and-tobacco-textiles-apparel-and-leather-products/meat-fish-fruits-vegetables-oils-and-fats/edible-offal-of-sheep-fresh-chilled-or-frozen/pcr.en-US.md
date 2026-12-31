@@ -41,7 +41,7 @@ No default utility, material, yield, refrigerant-loss, waste or pollutant quanti
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net packaged chilled sheep liver |
+| Reference amount | 1000 |
 | Reference product flow | Edible offal of sheep, fresh, chilled or frozen `1f8ad4d0-18e1-4ee6-8006-0d578c5e07eb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ No default utility, material, yield, refrigerant-loss, waste or pollutant quanti
 | Required qualifiers | species=Ovis aries; tissue=liver; temperature_state=chilled; gate_core_temperature=0–3 °C; freezing_history=never_frozen; slaughter_route=integrated_slaughterhouse; chilling_route=forced_air_R717; wastewater_route=off_site_treatment; packaging=LDPE_film_and_corrugated_fibreboard; net_mass_excludes_packaging=true |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. The broad Tiangong flow identity does not authorise averaging across organs or temperature states.
+
+Quantity basis — 1,000 kg net packaged chilled sheep liver
 
 ## 4. Measurement and Unit Rules
 
@@ -108,12 +110,14 @@ When constructing a foreground data package, every required qualifier must be de
 
 Live sheep crossing the slaughterhouse gate are recorded by verified species-specific live weight and linked to upstream husbandry and inbound-transport datasets.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Live sheep
 - Flow property / unit: Mass / kg live weight
 - Amount rule: verified receiving-scale live weight for sheep slaughtered in the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
@@ -123,12 +127,14 @@ Live sheep crossing the slaughterhouse gate are recorded by verified species-spe
 
 Record only potable water used by slaughter and evisceration operations; sanitation water is assigned to `equipment_sanitation`.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: dedicated meter or documented meter allocation for slaughter and evisceration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -138,12 +144,14 @@ Record only potable water used by slaughter and evisceration operations; sanitat
 
 Record imported active electricity for the slaughter floor, evisceration line and directly associated equipment.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered electricity or documented allocation from the facility import meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -152,12 +160,14 @@ Record imported active electricity for the slaughter floor, evisceration line an
 
 This route purchases centrally supplied hot water and uses no on-site combustion for this thermal service.
 
+Calculation — delivered thermal-energy meter or `calc_hot_water_energy` from foreground records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
-- Amount rule: delivered thermal-energy meter or `calc_hot_water_energy` from foreground records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
@@ -174,12 +184,14 @@ This route purchases centrally supplied hot water and uses no on-site combustion
 
 Record saleable dressed carcass mass separately from every offal and by-product output.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Dressed sheep carcass
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated hot- or cold-carcass weight with the weighing state disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
@@ -188,12 +200,14 @@ Record saleable dressed carcass mass separately from every offal and by-product 
 
 The liver, heart, lungs and trachea remain a single physically handled pluck at this transfer point; individual tissues are separated in the next process.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sheep red-offal pluck
 - Flow property / unit: Mass / kg
 - Amount rule: measured pluck mass transferred to `liver_separation_trimming`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
@@ -203,12 +217,14 @@ The liver, heart, lungs and trachea remain a single physically handled pluck at 
 
 Record saleable sheepskin mass and destination separately.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Sheepskin
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched sheepskin mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
@@ -217,12 +233,14 @@ Record saleable sheepskin mass and destination separately.
 
 Record only blood collected in a closed system and sold or transferred as a co-product; blood entering wastewater is captured by pollutant measurements instead.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Recovered sheep blood
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected blood dispatched as co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_mass_outputs`
@@ -234,12 +252,14 @@ Record only blood collected in a closed system and sold or transferred as a co-p
 
 Record removed gastrointestinal contents by wet mass and actual destination.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sheep paunch contents waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured container mass net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
@@ -249,12 +269,14 @@ Record removed gastrointestinal contents by wet mass and actual destination.
 
 Record condemned or inedible solid tissue from slaughter separately from paunch contents and organ-line trim.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Inedible sheep slaughter trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste-container mass net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastes`
@@ -263,12 +285,14 @@ Record condemned or inedible solid tissue from slaughter separately from paunch 
 
 Record liquid volume at the off-site sewer transfer boundary; pollutant loads below are constituents of this carrier and are not additional carrier mass.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Slaughter wastewater to off-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: effluent meter volume assigned to slaughter and evisceration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -278,12 +302,14 @@ Record liquid volume at the off-site sewer transfer boundary; pollutant loads be
 
 Record chemical oxygen demand as an individual pollutant load in the wastewater transferred off site.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and COD concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Chemical oxygen demand in slaughter wastewater
 - Flow property / unit: Mass / kg COD
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -293,12 +319,14 @@ Record chemical oxygen demand as an individual pollutant load in the wastewater 
 
 Record total nitrogen as an individual pollutant load in the wastewater transferred off site.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total nitrogen in slaughter wastewater
 - Flow property / unit: Mass / kg N
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -308,12 +336,14 @@ Record total nitrogen as an individual pollutant load in the wastewater transfer
 
 Record total phosphorus as an individual pollutant load in the wastewater transferred off site.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total phosphorus in slaughter wastewater
 - Flow property / unit: Mass / kg P
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -323,12 +353,14 @@ Record total phosphorus as an individual pollutant load in the wastewater transf
 
 Record total suspended solids as an individual pollutant load in the wastewater transferred off site.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and TSS concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total suspended solids in slaughter wastewater
 - Flow property / unit: Mass / kg TSS
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -338,12 +370,14 @@ Record total suspended solids as an individual pollutant load in the wastewater 
 
 Record oil and grease as an individual pollutant load in the wastewater transferred off site.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Oil and grease in slaughter wastewater
 - Flow property / unit: Mass / kg
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_wastewater`
@@ -361,12 +395,14 @@ Record oil and grease as an individual pollutant load in the wastewater transfer
 
 Use the same batch-linked pluck mass reported by `red_offal_pluck`; no duplicate upstream burden is added.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sheep red-offal pluck
 - Flow property / unit: Mass / kg
 - Amount rule: batch-linked measured transfer mass equal to `red_offal_pluck`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -376,12 +412,14 @@ Use the same batch-linked pluck mass reported by `red_offal_pluck`; no duplicate
 
 Record electricity for conveyors, task lighting and powered trimming equipment assigned to this line.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered electricity or documented allocation from the facility import meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -398,12 +436,14 @@ Record electricity for conveyors, task lighting and powered trimming equipment a
 
 Record liver accepted after veterinary disposition, tissue separation and visible-defect trimming.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Trimmed raw sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated scale mass after trimming and before washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -413,12 +453,14 @@ Record liver accepted after veterinary disposition, tissue separation and visibl
 
 Record heart output separately; it must never be averaged with liver.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Edible sheep heart
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted heart mass and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -428,12 +470,14 @@ Record heart output separately; it must never be averaged with liver.
 
 Record lungs separately with the actual food, feed or rendering destination.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Sheep lungs
 - Flow property / unit: Mass / kg
 - Amount rule: measured lungs mass and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -443,12 +487,14 @@ Record lungs separately with the actual food, feed or rendering destination.
 
 Record the trachea separately with its actual destination.
 
+Source basis — per slaughter reporting period and per 1,000 kg reference product.
+
 - Selected flow: Sheep trachea
 - Flow property / unit: Mass / kg
 - Amount rule: measured trachea mass and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per slaughter reporting period and per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -459,12 +505,14 @@ Record the trachea separately with its actual destination.
 
 Record removed vessels, connective tissue and other non-saleable liver trim separately from rejected whole liver.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Inedible sheep liver trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured trim-container mass net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -473,12 +521,14 @@ Record removed vessels, connective tissue and other non-saleable liver trim sepa
 
 Record whole or partial liver rejected after post-mortem disposition separately from routine trim.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Rejected sheep liver waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected-liver mass and recorded disposition reason
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_outputs`
@@ -496,12 +546,14 @@ Record whole or partial liver rejected after post-mortem disposition separately 
 
 Use the same batch-linked mass as `trimmed_raw_sheep_liver`.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Trimmed raw sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: batch-linked measured transfer mass equal to `trimmed_raw_sheep_liver`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_mass_water`
@@ -510,12 +562,14 @@ Use the same batch-linked mass as `trimmed_raw_sheep_liver`.
 
 Use potable water only and record the meter serving the liver washing line.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: dedicated washing-line meter volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_mass_water`
@@ -525,12 +579,14 @@ Use potable water only and record the meter serving the liver washing line.
 
 Record electricity for the dedicated washing pump and line equipment.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered electricity or documented allocation from the facility import meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_mass_water`
@@ -547,12 +603,14 @@ Record electricity for the dedicated washing pump and line equipment.
 
 Record drained liver mass after potable-water washing and before chilling.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Washed raw sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated drained-product mass after the declared drip time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_mass_water`
@@ -563,12 +621,14 @@ Record drained liver mass after potable-water washing and before chilling.
 
 Record washing-effluent volume at the sewer transfer boundary; constituent loads are reported in separate cards.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Liver-washing wastewater to off-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: dedicated effluent meter or validated water-balance volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_wastewater`
@@ -578,12 +638,14 @@ Record washing-effluent volume at the sewer transfer boundary; constituent loads
 
 Record chemical oxygen demand as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and COD concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Chemical oxygen demand in liver-washing wastewater
 - Flow property / unit: Mass / kg COD
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_wastewater`
@@ -593,12 +655,14 @@ Record chemical oxygen demand as an individual pollutant load.
 
 Record total nitrogen as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total nitrogen in liver-washing wastewater
 - Flow property / unit: Mass / kg N
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_wastewater`
@@ -608,12 +672,14 @@ Record total nitrogen as an individual pollutant load.
 
 Record total phosphorus as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total phosphorus in liver-washing wastewater
 - Flow property / unit: Mass / kg P
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_wastewater`
@@ -623,12 +689,14 @@ Record total phosphorus as an individual pollutant load.
 
 Record total suspended solids as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and TSS concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total suspended solids in liver-washing wastewater
 - Flow property / unit: Mass / kg TSS
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_wastewater`
@@ -638,12 +706,14 @@ Record total suspended solids as an individual pollutant load.
 
 Record oil and grease as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Oil and grease in liver-washing wastewater
 - Flow property / unit: Mass / kg
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_washing_wastewater`
@@ -661,12 +731,14 @@ Record oil and grease as an individual pollutant load.
 
 Use the same batch-linked mass as `washed_sheep_liver`.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Washed raw sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: batch-linked measured transfer mass equal to `washed_sheep_liver`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_energy_temperature`
@@ -675,12 +747,14 @@ Use the same batch-linked mass as `washed_sheep_liver`.
 
 Record electricity for compressors, fans, pumps and the allocated share of cold holding; do not include other facility refrigeration loads.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: refrigeration sub-meter energy allocated by measured liver chamber load and holding time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_energy_temperature`
@@ -689,12 +763,14 @@ Record electricity for compressors, fans, pumps and the allocated share of cold 
 
 The locked central refrigeration system uses anhydrous ammonia (R717); record replenishment attributable to this product route from the annual refrigerant balance.
 
+Calculation — `calc_refrigerant_loss` allocated by metered refrigeration electricity share. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Anhydrous ammonia refrigerant (R717)
 - Flow property / unit: Mass / kg
-- Amount rule: `calc_refrigerant_loss` allocated by metered refrigeration electricity share
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -711,12 +787,14 @@ The locked central refrigeration system uses anhydrous ammonia (R717); record re
 
 Record batch mass and core-temperature readings after forced-air chilling and before packaging.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Chilled sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated mass of lots meeting 0–3 °C core-temperature and never-frozen criteria
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_energy_temperature`
@@ -730,12 +808,14 @@ Record batch mass and core-temperature readings after forced-air chilling and be
 
 Report the R717 loss calculated from the same closed refrigerant inventory as the replenishment input; do not create a generic refrigerant card.
 
+Calculation — `calc_refrigerant_loss` allocated by metered refrigeration electricity share. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Ammonia to air from R717 refrigeration leakage
 - Flow property / unit: Mass / kg NH3
-- Amount rule: `calc_refrigerant_loss` allocated by metered refrigeration electricity share
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -750,12 +830,14 @@ Report the R717 loss calculated from the same closed refrigerant inventory as th
 
 Use the same accepted-lot mass as `chilled_sheep_liver`.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Chilled sheep liver
 - Flow property / unit: Mass / kg
 - Amount rule: batch-linked measured transfer mass equal to `chilled_sheep_liver`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -764,12 +846,14 @@ Use the same accepted-lot mass as `chilled_sheep_liver`.
 
 Record low-density polyethylene film net of returned unused stock; do not combine it with fibreboard.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: opening inventory plus receipts minus closing inventory minus separately measured trim waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -779,12 +863,14 @@ Record low-density polyethylene film net of returned unused stock; do not combin
 
 Record corrugated-fibreboard carton mass separately from LDPE film.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Corrugated fibreboard
 - Flow property / unit: Mass / kg
 - Amount rule: opening inventory plus receipts minus closing inventory minus separately measured trim waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -794,12 +880,14 @@ Record corrugated-fibreboard carton mass separately from LDPE film.
 
 Record electricity for sealing, labelling and carton handling.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: packaging-line sub-meter or documented equipment-runtime calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_energy`
@@ -816,12 +904,14 @@ Record electricity for sealing, labelling and carton handling.
 
 This is the sole reference-product row. The 1,000 kg amount is net liver mass and excludes LDPE and fibreboard tare.
 
+Output measurement — 1,000 kg net packaged chilled sheep liver.
+
 - Selected flow: Edible offal of sheep, fresh, chilled or frozen `1f8ad4d0-18e1-4ee6-8006-0d578c5e07eb`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net packaged chilled sheep liver
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -831,12 +921,14 @@ This is the sole reference-product row. The 1,000 kg amount is net liver mass an
 
 Record LDPE film trim and rejected film separately from fibreboard waste.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Low-density polyethylene packaging trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste-bin mass net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -845,12 +937,14 @@ Record LDPE film trim and rejected film separately from fibreboard waste.
 
 Record damaged cartons and fibreboard trim separately from LDPE waste.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Corrugated-fibreboard packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste-bin mass net of tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -867,12 +961,14 @@ Record damaged cartons and fibreboard trim separately from LDPE waste.
 
 Record cold potable water used for cleaning and final rinsing across the foreground route.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: sanitation meter volume or event-level measured volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -882,12 +978,14 @@ Record cold potable water used for cleaning and final rinsing across the foregro
 
 Record purchased hot-water thermal energy separately from cold water and electricity.
 
+Calculation — delivered thermal-energy meter or `calc_hot_water_energy` from event records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
-- Amount rule: delivered thermal-energy meter or `calc_hot_water_energy` from event records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -897,12 +995,14 @@ Record purchased hot-water thermal energy separately from cold water and electri
 
 Record electricity for sanitation pumps, foamers and related equipment.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: sanitation sub-meter or documented equipment-runtime calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -911,12 +1011,14 @@ Record electricity for sanitation pumps, foamers and related equipment.
 
 The locked sanitation route uses one formulated sodium-hydroxide-based alkaline detergent; record solution mass and concentration separately.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sodium-hydroxide-based alkaline detergent solution
 - Flow property / unit: Mass / kg solution
 - Amount rule: purchase and issue records reconciled to sanitation events
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -926,12 +1028,14 @@ The locked sanitation route uses one formulated sodium-hydroxide-based alkaline 
 
 The locked sanitation route uses one formulated sodium-hypochlorite solution after cleaning; record solution mass and available-chlorine concentration separately.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sodium hypochlorite disinfectant solution
 - Flow property / unit: Mass / kg solution
 - Amount rule: purchase and issue records reconciled to sanitation events
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_inputs`
@@ -951,12 +1055,14 @@ The locked sanitation route uses one formulated sodium-hypochlorite solution aft
 
 Record sanitation-effluent volume at the sewer transfer boundary; constituent pollutant loads are separate cards.
 
+Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Sanitation wastewater to off-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: dedicated effluent meter or validated water-balance volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -966,12 +1072,14 @@ Record sanitation-effluent volume at the sewer transfer boundary; constituent po
 
 Record chemical oxygen demand as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and COD concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Chemical oxygen demand in sanitation wastewater
 - Flow property / unit: Mass / kg COD
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -981,12 +1089,14 @@ Record chemical oxygen demand as an individual pollutant load.
 
 Record total nitrogen as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total nitrogen in sanitation wastewater
 - Flow property / unit: Mass / kg N
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -996,12 +1106,14 @@ Record total nitrogen as an individual pollutant load.
 
 Record total phosphorus as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total phosphorus in sanitation wastewater
 - Flow property / unit: Mass / kg P
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1011,12 +1123,14 @@ Record total phosphorus as an individual pollutant load.
 
 Record total suspended solids as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and TSS concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total suspended solids in sanitation wastewater
 - Flow property / unit: Mass / kg TSS
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1026,12 +1140,14 @@ Record total suspended solids as an individual pollutant load.
 
 Record oil and grease as an individual pollutant load.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Oil and grease in sanitation wastewater
 - Flow property / unit: Mass / kg
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1041,12 +1157,14 @@ Record oil and grease as an individual pollutant load.
 
 Record total residual chlorine separately because the locked route uses sodium hypochlorite.
 
+Calculation — `calc_wastewater_pollutant_load` using matched volume and total-residual-chlorine concentration records. Source basis — per 1,000 kg packaged chilled sheep liver.
+
 - Selected flow: Total residual chlorine in sanitation wastewater
 - Flow property / unit: Mass / kg as Cl2
-- Amount rule: `calc_wastewater_pollutant_load` using matched volume and total-residual-chlorine concentration records
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged chilled sheep liver
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -1067,24 +1185,26 @@ Record total residual chlorine separately because the locked route uses sodium h
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_mass_outputs` | `slaughter_evisceration` | live sheep and joint-product masses | receiving, scale and dispatch records | batch_id; slaughter_date; live_weight_kg; carcass_mass_kg; pluck_mass_kg; sheepskin_mass_kg; recovered_blood_mass_kg; scale_id; weighing_state | calibrated scales linked by slaughter batch | kg | every slaughter batch | complete reporting period | target slaughterhouse | sum each atomic output by row_id; preserve batch links | calibration certificates; receiving tickets; dispatch records; reconciliation sign-off |
-| `cp_slaughter_utilities` | `slaughter_evisceration` | water, electricity and purchased hot water | meter records | timestamp; meter_id; potable_water_m3; grid_electricity_kWh; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; allocation_driver | dedicated meters; documented meter allocation only when no sub-meter exists | m3; kWh; MJ; °C | daily or finer | complete reporting period | slaughter and evisceration line | sum readings by utility; subtract verified non-route loads | meter calibration; invoices; allocation worksheet |
-| `cp_slaughter_wastes` | `slaughter_evisceration` | paunch contents and inedible trim | waste container and consignment records | date; batch_id; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | calibrated container scale and waste consignment record | kg | every consignment | complete reporting period | slaughter floor | sum net mass separately by row_id and destination | scale checks; waste manifests; contractor receipts |
-| `cp_slaughter_wastewater` | `slaughter_evisceration` | wastewater carrier and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to effluent volume | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | complete reporting period | slaughter wastewater substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
-| `cp_separation_outputs` | `liver_separation_trimming` | pluck input, tissue outputs, trim, rejection and electricity | batch scale, disposition and meter records | batch_id; pluck_input_kg; trimmed_liver_kg; heart_kg; lungs_kg; trachea_kg; inedible_trim_kg; rejected_liver_kg; rejection_reason; destination; electricity_kWh | calibrated scales, veterinary disposition records and sub-meter | kg; kWh | every batch; electricity daily or finer | complete reporting period | red-offal separation line | sum each atomic row_id; reconcile tissue outputs and wastes to pluck input | scale calibration; inspection record; signed mass-balance review |
-| `cp_washing_mass_water` | `liver_washing` | liver mass, potable water and electricity | batch scale and meter records | batch_id; trimmed_liver_input_kg; washed_liver_drained_kg; drip_time_min; potable_water_m3; electricity_kWh; meter_id | calibrated scales and dedicated meters | kg; min; m3; kWh | every batch; meters daily or finer | complete reporting period | liver washing line | sum by row_id; preserve batch transfer equality | calibration records; potable-water compliance record; batch sheet |
-| `cp_washing_wastewater` | `liver_washing` | washing wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to washing volume | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | complete reporting period | liver washing substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
-| `cp_chilling_energy_temperature` | `air_chilling_cold_holding` | liver mass, electricity, temperature and holding time | batch, sub-meter and temperature logger records | lot_id; washed_liver_input_kg; chilled_liver_output_kg; chamber_id; entry_time; release_time; holding_hours; core_temperature_C; air_temperature_C; electricity_kWh; freezing_deviation | calibrated core probes, continuous air logger and refrigeration sub-meter | kg; h; °C; kWh | every lot; continuous temperature | complete reporting period | R717 liver chilling chamber | accept only lots with all release core readings 0–3 °C and no freezing; sum route electricity | probe calibration; logger audit trail; sub-meter calibration; deviation log |
-| `cp_refrigerant_inventory` | `air_chilling_cold_holding` | R717 replenishment and air loss | refrigerant inventory and service records | period_start; opening_charge_kg; purchases_kg; transfers_in_kg; closing_charge_kg; recovered_kg; returned_kg; transfers_out_kg; service_event; total_refrigeration_kWh; liver_route_refrigeration_kWh | closed annual refrigerant mass balance reconciled to service invoices | kg; kWh | every service event and annual close | same reporting period as product dataset | central R717 system and liver-route allocation | calculate total loss with `calc_refrigerant_loss`; allocate by metered refrigeration electricity share | technician records; purchase invoices; recovery receipts; signed balance |
-| `cp_packaging_materials` | `primary_packaging` | chilled liver, LDPE and fibreboard | batch and material inventory records | lot_id; chilled_liver_input_kg; packaged_net_liver_kg; material_row_id; opening_stock_kg; receipts_kg; closing_stock_kg; returned_stock_kg; trim_waste_kg | calibrated product scale and material inventory reconciliation | kg | every lot; material inventory monthly | complete reporting period | liver packaging line | calculate consumption separately by material row_id; exclude packaging tare from reference mass | scale calibration; purchase invoices; stock count; reconciliation worksheet |
-| `cp_packaging_energy` | `primary_packaging` | packaging electricity | meter or equipment-runtime records | date; meter_id; electricity_kWh; equipment_id; rated_power_kW; runtime_h; allocation_driver | line sub-meter; runtime calculation only if sub-meter unavailable | kWh; kW; h | daily or finer | complete reporting period | liver packaging line | sum sub-meter; otherwise sum rated_power_kW * runtime_h with disclosed load factor from measured evidence | meter check; equipment log; calculation review |
-| `cp_packaging_waste` | `primary_packaging` | LDPE and fibreboard waste | waste-bin and consignment records | date; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | dedicated labelled bins and calibrated scale | kg | every waste removal | complete reporting period | liver packaging line | sum net mass separately by material row_id | scale check; waste manifest; bin labelling audit |
-| `cp_sanitation_inputs` | `equipment_sanitation` | water, hot water, electricity, detergent and disinfectant | sanitation event, meter and chemical issue records | event_id; start_time; end_time; potable_water_m3; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; electricity_kWh; detergent_solution_kg; detergent_NaOH_mass_fraction; hypochlorite_solution_kg; available_chlorine_mass_fraction; covered_area | event-level meters and reconciled chemical issue records | m3; MJ; °C; kWh; kg solution; mass fraction | every sanitation event | complete reporting period | all route equipment and rooms | sum each atomic input; retain concentration and covered-area evidence | sanitation log; meter calibration; supplier certificate; stock reconciliation |
-| `cp_sanitation_wastewater` | `equipment_sanitation` | sanitation wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; residual_chlorine_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to sanitation volume; grab sample for residual chlorine when method requires | m3; mg/L | representative sample per sanitation regime and permit frequency, whichever is stricter | complete reporting period | sanitation substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_slaughter_mass_outputs` | `slaughter_evisceration` | live sheep and joint-product masses | receiving, scale and dispatch records | batch_id; slaughter_date; live_weight_kg; carcass_mass_kg; pluck_mass_kg; sheepskin_mass_kg; recovered_blood_mass_kg; scale_id; weighing_state | calibrated scales linked by slaughter batch. sum each atomic output by row_id; preserve batch links | kg | every slaughter batch | complete reporting period | target slaughterhouse | per 1000 kg reference flow | calibration certificates; receiving tickets; dispatch records; reconciliation sign-off |
+| `cp_slaughter_utilities` | `slaughter_evisceration` | water, electricity and purchased hot water | meter records | timestamp; meter_id; potable_water_m3; grid_electricity_kWh; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; allocation_driver | dedicated meters; documented meter allocation only when no sub-meter exists. sum readings by utility; subtract verified non-route loads | m3; kWh; MJ; °C | daily or finer | complete reporting period | slaughter and evisceration line | per 1000 kg reference flow | meter calibration; invoices; allocation worksheet |
+| `cp_slaughter_wastes` | `slaughter_evisceration` | paunch contents and inedible trim | waste container and consignment records | date; batch_id; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | calibrated container scale and waste consignment record. sum net mass separately by row_id and destination | kg | every consignment | complete reporting period | slaughter floor | per 1000 kg reference flow | scale checks; waste manifests; contractor receipts |
+| `cp_slaughter_wastewater` | `slaughter_evisceration` | wastewater carrier and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to effluent volume. calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | complete reporting period | slaughter wastewater substream before sewer mixing | per 1000 kg reference flow | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_separation_outputs` | `liver_separation_trimming` | pluck input, tissue outputs, trim, rejection and electricity | batch scale, disposition and meter records | batch_id; pluck_input_kg; trimmed_liver_kg; heart_kg; lungs_kg; trachea_kg; inedible_trim_kg; rejected_liver_kg; rejection_reason; destination; electricity_kWh | calibrated scales, veterinary disposition records and sub-meter. sum each atomic row_id; reconcile tissue outputs and wastes to pluck input | kg; kWh | every batch; electricity daily or finer | complete reporting period | red-offal separation line | per 1000 kg reference flow | scale calibration; inspection record; signed mass-balance review |
+| `cp_washing_mass_water` | `liver_washing` | liver mass, potable water and electricity | batch scale and meter records | batch_id; trimmed_liver_input_kg; washed_liver_drained_kg; drip_time_min; potable_water_m3; electricity_kWh; meter_id | calibrated scales and dedicated meters. sum by row_id; preserve batch transfer equality | kg; min; m3; kWh | every batch; meters daily or finer | complete reporting period | liver washing line | per 1000 kg reference flow | calibration records; potable-water compliance record; batch sheet |
+| `cp_washing_wastewater` | `liver_washing` | washing wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to washing volume. calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | complete reporting period | liver washing substream before sewer mixing | per 1000 kg reference flow | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_chilling_energy_temperature` | `air_chilling_cold_holding` | liver mass, electricity, temperature and holding time | batch, sub-meter and temperature logger records | lot_id; washed_liver_input_kg; chilled_liver_output_kg; chamber_id; entry_time; release_time; holding_hours; core_temperature_C; air_temperature_C; electricity_kWh; freezing_deviation | calibrated core probes, continuous air logger and refrigeration sub-meter. accept only lots with all release core readings 0–3 °C and no freezing; sum route electricity | kg; h; °C; kWh | every lot; continuous temperature | complete reporting period | R717 liver chilling chamber | per 1000 kg reference flow | probe calibration; logger audit trail; sub-meter calibration; deviation log |
+| `cp_refrigerant_inventory` | `air_chilling_cold_holding` | R717 replenishment and air loss | refrigerant inventory and service records | period_start; opening_charge_kg; purchases_kg; transfers_in_kg; closing_charge_kg; recovered_kg; returned_kg; transfers_out_kg; service_event; total_refrigeration_kWh; liver_route_refrigeration_kWh | closed annual refrigerant mass balance reconciled to service invoices. calculate total loss with `calc_refrigerant_loss`; allocate by metered refrigeration electricity share | kg; kWh | every service event and annual close | same reporting period as product dataset | central R717 system and liver-route allocation | per 1000 kg reference flow | technician records; purchase invoices; recovery receipts; signed balance |
+| `cp_packaging_materials` | `primary_packaging` | chilled liver, LDPE and fibreboard | batch and material inventory records | lot_id; chilled_liver_input_kg; packaged_net_liver_kg; material_row_id; opening_stock_kg; receipts_kg; closing_stock_kg; returned_stock_kg; trim_waste_kg | calibrated product scale and material inventory reconciliation. calculate consumption separately by material row_id; exclude packaging tare from reference mass | kg | every lot; material inventory monthly | complete reporting period | liver packaging line | per 1000 kg reference flow | scale calibration; purchase invoices; stock count; reconciliation worksheet |
+| `cp_packaging_energy` | `primary_packaging` | packaging electricity | meter or equipment-runtime records | date; meter_id; electricity_kWh; equipment_id; rated_power_kW; runtime_h; allocation_driver | line sub-meter; runtime calculation only if sub-meter unavailable. sum sub-meter; otherwise sum rated_power_kW * runtime_h with disclosed load factor from measured evidence | kWh; kW; h | daily or finer | complete reporting period | liver packaging line | per 1000 kg reference flow | meter check; equipment log; calculation review |
+| `cp_packaging_waste` | `primary_packaging` | LDPE and fibreboard waste | waste-bin and consignment records | date; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | dedicated labelled bins and calibrated scale. sum net mass separately by material row_id | kg | every waste removal | complete reporting period | liver packaging line | per 1000 kg reference flow | scale check; waste manifest; bin labelling audit |
+| `cp_sanitation_inputs` | `equipment_sanitation` | water, hot water, electricity, detergent and disinfectant | sanitation event, meter and chemical issue records | event_id; start_time; end_time; potable_water_m3; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; electricity_kWh; detergent_solution_kg; detergent_NaOH_mass_fraction; hypochlorite_solution_kg; available_chlorine_mass_fraction; covered_area | event-level meters and reconciled chemical issue records. sum each atomic input; retain concentration and covered-area evidence | m3; MJ; °C; kWh; kg solution; mass fraction | every sanitation event | complete reporting period | all route equipment and rooms | per 1000 kg reference flow | sanitation log; meter calibration; supplier certificate; stock reconciliation |
+| `cp_sanitation_wastewater` | `equipment_sanitation` | sanitation wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; residual_chlorine_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to sanitation volume; grab sample for residual chlorine when method requires. calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative sample per sanitation regime and permit frequency, whichever is stricter | complete reporting period | sanitation substream before sewer mixing | per 1000 kg reference flow | accredited laboratory reports; meter calibration; chain of custody |
 | `cp_coproduct_prices` | `slaughter_evisceration` | economic allocation evidence | sales invoice and internal transfer ledger | month; product_row_id; saleable_mass_kg; gross_revenue; rebates; transport_after_gate; net_exworks_revenue; currency; exchange_rate; invoice_id; zero_price_reason | invoice reconciliation at common separation gate; no cross-organ price proxy | kg; currency | every sale; monthly close | same reporting period, normally 12 consecutive months | all marketable outputs of the joint-production block | mass-weighted net price by product_row_id; preserve every observed monthly price for sensitivity | invoices; audited ledger; exchange-rate source; signed zero-price review |
 
 ### Calculation Rules

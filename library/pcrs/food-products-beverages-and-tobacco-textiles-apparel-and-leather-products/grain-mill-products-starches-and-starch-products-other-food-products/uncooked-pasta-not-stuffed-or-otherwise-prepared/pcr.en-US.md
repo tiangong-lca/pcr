@@ -35,11 +35,11 @@ The Tiangong flow `540fef24-1038-48b8-8ee1-8cc415df780a` is a verified product f
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Conforming to the producer's release specification and applicable legal or customer requirements for the declared product form, formulation, moisture/conditioning state, and packaging state |
 | How long or cycle | One production campaign or reporting period sufficient to represent the declared product until the factory-gate hand-off; shelf life is reported as metadata and does not change the 1 kg reference amount |
-| reference_flow_link | One kilogram of the declared saleable uncooked pasta output; use the representative semi-dried-noodles UUID only when that identity is accurate, otherwise select a more specific real product flow |
+| reference_flow_link | `reference_uncooked_pasta` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net uncooked pasta product |
+| Reference amount | 1 |
 | Reference product flow | semi-dried noodles `540fef24-1038-48b8-8ee1-8cc415df780a` — representative only; replace for a more specific actual product form |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The Tiangong flow `540fef24-1038-48b8-8ee1-8cc415df780a` is a verified product f
 | Required qualifiers | actual product form and Tiangong product-flow identity; principal farinaceous material; formulation and egg/non-egg status; forming technology; moisture or conditioning state at release; packaging or bulk state; production geography and facility/route; factory-gate reporting point |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete. If the declared form is not semi-dried noodles, retaining UUID `540fef24-1038-48b8-8ee1-8cc415df780a` without an explicit documented identity match is a validation error.
+
+Product and gate — One kilogram of the declared saleable uncooked pasta output; use the representative semi-dried-noodles UUID only when that identity is accurate, otherwise select a more specific real product flow
+
+Quantity basis — 1 kg net uncooked pasta product
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +101,15 @@ When constructing a foreground data package, every item listed in `Required qual
 
 Record every principal flour, semolina, meal, starch-bearing material, or equivalent farinaceous ingredient separately by material identity, supplier/origin when known, lot, moisture basis where relevant, and measured mass.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Product-specific farinaceous ingredient flow; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted ingredient mass charged to the declared product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_bom`
 - Sources: `unafpa-dry-pasta-pefcr-2020`
@@ -112,13 +118,15 @@ Record every principal flour, semolina, meal, starch-bearing material, or equiva
 
 Record water intentionally incorporated into dough/batter or used as a direct formulation input. Cleaning water that does not become part of the product shall be recorded separately when it crosses the selected process boundary.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Site-specific water supply flow; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: metered or batch-recipe water charged to the declared product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
 - Sources: `unafpa-dry-pasta-pefcr-2020`
@@ -127,13 +135,15 @@ Record water intentionally incorporated into dough/batter or used as a direct fo
 
 Record eggs or egg products, salt, vegetables, spices, processing aids, and other deliberately added ingredients as separate product-specific rows whenever present. Do not infer absent ingredients from the representative semi-dried-noodles flow.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Product-specific formulation ingredient flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass of each ingredient charged to the declared product campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_bom`
 - Sources: `unafpa-dry-pasta-pefcr-2020`
@@ -142,13 +152,15 @@ Record eggs or egg products, salt, vegetables, spices, processing aids, and othe
 
 Record electricity for dosing, mixing/kneading, extrusion, sheeting, cutting, and directly assigned auxiliary equipment. Shared electricity is allocated only through the declared allocation rule.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Site- and period-specific electricity supply flow; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or documented allocation of facility-meter electricity to the declared campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dough_forming_energy`
 - Sources: `unafpa-dry-pasta-pefcr-2020`
@@ -165,13 +177,15 @@ Record electricity for dosing, mixing/kneading, extrusion, sheeting, cutting, an
 
 Record the measured mass and conditioning state of shaped product transferred to conditioning/release. This is an internal intermediate and shall not be substituted for the final reference product.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Product-specific formed uncooked pasta intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted intermediate mass transferred from forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output`
 - Sources:
@@ -182,13 +196,15 @@ Record the measured mass and conditioning state of shaped product transferred to
 
 Record spills, rejected dough, trimmings, and other material leaving the process as waste by actual treatment route. Material returned internally before the process output measurement is documented as an internal loop and is not double-counted as waste.
 
+Source basis — per kg formed uncooked intermediate.
+
 - Selected flow: Treatment-specific food manufacturing waste flow; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by treatment route, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg formed uncooked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste`
 - Sources: `unafpa-dry-pasta-pefcr-2020`
@@ -210,7 +226,7 @@ Transfer the preceding process output without changing its measured mass or decl
 - Amount rule: measured accepted intermediate mass received by conditioning/release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_output`
@@ -225,7 +241,7 @@ Record electricity for drying or moisture conditioning when present, conveying, 
 - Amount rule: submetered electricity or documented allocation of facility-meter electricity to the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy`
@@ -240,7 +256,7 @@ Record each fuel, steam, or delivered-heat input used for drying or conditioning
 - Amount rule: measured fuel or delivered thermal energy, with documented conversion from source meter units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy`
@@ -255,7 +271,7 @@ Record each packaging material and component by material, mass, and packaging co
 - Amount rule: measured or purchase-and-stock-reconciled packaging material consumed for the declared output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -273,12 +289,14 @@ Record each packaging material and component by material, mass, and packaging co
 
 Record saleable output at the declared moisture/conditioning and packaging state. Select `semi-dried noodles` only when that is the actual product identity; otherwise replace the representative flow with a more specific verified Tiangong flow and preserve the Mass/kg support chain.
 
+Output measurement — 1 kg net saleable declared uncooked pasta output, excluding packaging mass.
+
 - Selected flow: semi-dried noodles `540fef24-1038-48b8-8ee1-8cc415df780a` — representative only and conditional on an actual identity match
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable declared uncooked pasta output, excluding packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net declared uncooked pasta reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_identity_output`
@@ -295,7 +313,7 @@ Record rejected, broken, off-specification, or otherwise lost pasta leaving the 
 - Amount rule: measured waste mass by declared treatment route, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_waste`
@@ -310,7 +328,7 @@ Record packaging offcuts, rejected packs, and damaged components that leave the 
 - Amount rule: measured packaging waste mass by material and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -322,12 +340,14 @@ Record packaging offcuts, rejected packs, and damaged components that leave the 
 
 For drying or moisture-conditioning routes, calculate water released to air from measured mass and moisture records after accounting for other measured losses. Select and verify the appropriate elementary-flow UUID before activation.
 
+Calculation — calculated by `calculate_conditioning_moisture_release`; not applicable when no measurable moisture-conditioning step occurs.
+
 - Selected flow: Water-to-air elementary flow appropriate to the inventory context; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: calculated by `calculate_conditioning_moisture_release`; not applicable when no measurable moisture-conditioning step occurs
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable uncooked pasta output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_mass_moisture`
@@ -348,15 +368,15 @@ For drying or moisture-conditioning routes, calculate water released to air from
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_bom` | `dough_forming` | Principal and other formulation ingredients | Batch issue, recipe, supplier, and stock records | ingredient identity; supplier and origin when known; lot; accepted mass; source unit; moisture basis when relevant; product code; campaign | Reconcile approved formulation and batch issues with receiving and inventory records | kg and original source unit | Each batch with reporting-period reconciliation | Full declared reporting period; use 12 consecutive months for an annual dry-pasta dataset, or justify a representative campaign/season for other forms | Every included manufacturing site and line | Sum accepted mass by ingredient and product; exclude unrelated products; normalize with `normalize_dough_forming_totals` | Calibrated scales; lot traceability; recipe approval; inventory reconciliation; documented conversions |
-| `cp_process_water` | `dough_forming` | Formulation and direct process water | Batch dosing, flowmeter, or recipe records | meter start/end or dose; water source; operation; product code; batch; timestamp; source unit | Read dedicated meters or validated dosing systems; otherwise reconcile recipe dose to campaign counts | kg or L with documented density conversion | Each batch or continuous meter interval | Same period as product output | Every included line; shared meters require declared allocation | Sum water assigned to the declared product and normalize with `normalize_dough_forming_totals` | Meter calibration; dosing-system checks; conversion record; shared-meter reconciliation |
-| `cp_dough_forming_energy` | `dough_forming` | Mixing, kneading, extrusion/sheeting/cutting electricity | Submeter or facility-meter records and equipment runtime | meter readings; equipment/line; timestamp; product code; runtime; allocation driver; kWh | Prefer line submetering; otherwise allocate reconciled facility electricity under section 7 | kWh | Meter interval and each reporting period | Same period as product output | Every included line and directly supporting equipment | Sum direct electricity plus documented allocated share; normalize with `normalize_dough_forming_totals` | Meter calibration; utility invoice reconciliation; allocation worksheet; downtime and unrelated-load exclusions |
-| `cp_intermediate_output` | `dough_forming` | Formed uncooked intermediate transfer | Production and transfer records | product code; batch; mass; measurement point; moisture/conditioning state; destination; timestamp | Weigh accepted intermediate at transfer or reconcile validated continuous mass measurement | kg | Each batch or shift | Same period as input and energy records | Every included line | Sum accepted transferred mass by product and state | Scale calibration; batch reconciliation; state definition; rejected-mass segregation |
-| `cp_conditioning_energy` | `conditioning_release` | Electricity, fuel, steam, or delivered heat | Utility meters, fuel invoices, boiler/steam meters, and equipment logs | energy carrier; meter readings or quantity; source unit; calorific value or conversion; equipment/line; product code; timestamp; allocation driver | Prefer line meters; reconcile energy-carrier totals to invoices and document every conversion | kWh for electricity; MJ for fuel or heat after conversion | Meter interval with reporting-period reconciliation | Same period as released product; 12 consecutive months for an annual dry-pasta dataset unless justified otherwise | Every included conditioning, inspection, and release line | Sum by carrier and operation; allocate shared use under section 7; normalize with `normalize_conditioning_totals` | Meter calibration; invoice reconciliation; conversion source; allocation worksheet; equipment scope |
-| `cp_packaging_bom` | `conditioning_release` | Packaging inputs and packaging losses | Packaging specification, purchase/stock, line issue, and waste records | component identity; material; unit mass; units consumed; returned stock; waste mass; treatment route; product code; packaging configuration | Reconcile packaging specifications and line issues to packed output and material-specific waste | kg and component count | Each packaging campaign with period reconciliation | Same period as packed output | Every included packaging line; declare bulk release separately | Packaging consumed equals opening stock plus receipts minus closing/returned stock; separate product packaging from waste | Verified component weights; stock reconciliation; packaging specification; waste tickets |
-| `cp_manufacturing_waste` | `dough_forming` | Pasta and ingredient losses by route | Waste scale, production rejection, rework, and treatment records | material/product; mass; cause; process; internal return flag; treatment route; hauler/record; timestamp | Weigh or mass-balance each waste stream; reconcile internal return so it is not counted as waste output | kg | Each batch/shift and waste shipment | Same period as product output | Every included process and site | Sum material that leaves the foreground system by treatment route; exclude documented internal return | Scale calibration; rejection log; waste transfer record; treatment evidence; mass-balance reconciliation |
-| `cp_conditioning_waste` | `conditioning_release` | Conditioned-product losses by route | Finished-product rejection, rework, waste scale, and treatment records | product; released moisture/conditioning state; mass; cause; internal return flag; treatment route; hauler/record; timestamp | Weigh each conditioning/release loss stream and reconcile internal return against finished-product records | kg | Each batch/shift and waste shipment | Same period as released product output | Every included conditioning/release line and site | Sum product that leaves the foreground system by treatment route; exclude documented internal return | Scale calibration; release/rejection log; waste transfer record; treatment evidence; finished-product mass-balance reconciliation |
-| `cp_conditioning_mass_moisture` | `conditioning_release` | Intermediate input, released output, moisture state, and moisture loss | Transfer weights, finished-product weights, moisture tests, and other loss records | input mass and moisture; output mass and moisture; sampling method; batch; other measured waste/loss; timestamp | Pair mass measurements and representative moisture tests for the same campaign; calculate only after reconciling other losses | kg and moisture fraction on a declared basis | Each product/campaign; moisture sampling at the declared control frequency | Same campaign and reporting period as output | Every included conditioning line and product form | Apply `calculate_conditioning_moisture_release`; aggregate only like products and conditioning states | Scale and moisture-method calibration; sample traceability; paired batch records; documented moisture basis |
+| `cp_ingredient_bom` | `dough_forming` | Principal and other formulation ingredients | Batch issue, recipe, supplier, and stock records | ingredient identity; supplier and origin when known; lot; accepted mass; source unit; moisture basis when relevant; product code; campaign | Reconcile approved formulation and batch issues with receiving and inventory records. Sum accepted mass by ingredient and product; exclude unrelated products; normalize with `normalize_dough_forming_totals` | kg and original source unit | Each batch with reporting-period reconciliation | Full declared reporting period; use 12 consecutive months for an annual dry-pasta dataset, or justify a representative campaign/season for other forms | Every included manufacturing site and line | per 1 kg reference flow | Calibrated scales; lot traceability; recipe approval; inventory reconciliation; documented conversions |
+| `cp_process_water` | `dough_forming` | Formulation and direct process water | Batch dosing, flowmeter, or recipe records | meter start/end or dose; water source; operation; product code; batch; timestamp; source unit | Read dedicated meters or validated dosing systems; otherwise reconcile recipe dose to campaign counts. Sum water assigned to the declared product and normalize with `normalize_dough_forming_totals` | kg or L with documented density conversion | Each batch or continuous meter interval | Same period as product output | Every included line; shared meters require declared allocation | per 1 kg reference flow | Meter calibration; dosing-system checks; conversion record; shared-meter reconciliation |
+| `cp_dough_forming_energy` | `dough_forming` | Mixing, kneading, extrusion/sheeting/cutting electricity | Submeter or facility-meter records and equipment runtime | meter readings; equipment/line; timestamp; product code; runtime; allocation driver; kWh | Prefer line submetering; otherwise allocate reconciled facility electricity under section 7. Sum direct electricity plus documented allocated share; normalize with `normalize_dough_forming_totals` | kWh | Meter interval and each reporting period | Same period as product output | Every included line and directly supporting equipment | per 1 kg reference flow | Meter calibration; utility invoice reconciliation; allocation worksheet; downtime and unrelated-load exclusions |
+| `cp_intermediate_output` | `dough_forming` | Formed uncooked intermediate transfer | Production and transfer records | product code; batch; mass; measurement point; moisture/conditioning state; destination; timestamp | Weigh accepted intermediate at transfer or reconcile validated continuous mass measurement. Sum accepted transferred mass by product and state | kg | Each batch or shift | Same period as input and energy records | Every included line | per 1 kg reference flow | Scale calibration; batch reconciliation; state definition; rejected-mass segregation |
+| `cp_conditioning_energy` | `conditioning_release` | Electricity, fuel, steam, or delivered heat | Utility meters, fuel invoices, boiler/steam meters, and equipment logs | energy carrier; meter readings or quantity; source unit; calorific value or conversion; equipment/line; product code; timestamp; allocation driver | Prefer line meters; reconcile energy-carrier totals to invoices and document every conversion. Sum by carrier and operation; allocate shared use under section 7; normalize with `normalize_conditioning_totals` | kWh for electricity; MJ for fuel or heat after conversion | Meter interval with reporting-period reconciliation | Same period as released product; 12 consecutive months for an annual dry-pasta dataset unless justified otherwise | Every included conditioning, inspection, and release line | per 1 kg reference flow | Meter calibration; invoice reconciliation; conversion source; allocation worksheet; equipment scope |
+| `cp_packaging_bom` | `conditioning_release` | Packaging inputs and packaging losses | Packaging specification, purchase/stock, line issue, and waste records | component identity; material; unit mass; units consumed; returned stock; waste mass; treatment route; product code; packaging configuration | Reconcile packaging specifications and line issues to packed output and material-specific waste. Packaging consumed equals opening stock plus receipts minus closing/returned stock; separate product packaging from waste | kg and component count | Each packaging campaign with period reconciliation | Same period as packed output | Every included packaging line; declare bulk release separately | per 1 kg reference flow | Verified component weights; stock reconciliation; packaging specification; waste tickets |
+| `cp_manufacturing_waste` | `dough_forming` | Pasta and ingredient losses by route | Waste scale, production rejection, rework, and treatment records | material/product; mass; cause; process; internal return flag; treatment route; hauler/record; timestamp | Weigh or mass-balance each waste stream; reconcile internal return so it is not counted as waste output. Sum material that leaves the foreground system by treatment route; exclude documented internal return | kg | Each batch/shift and waste shipment | Same period as product output | Every included process and site | per 1 kg reference flow | Scale calibration; rejection log; waste transfer record; treatment evidence; mass-balance reconciliation |
+| `cp_conditioning_waste` | `conditioning_release` | Conditioned-product losses by route | Finished-product rejection, rework, waste scale, and treatment records | product; released moisture/conditioning state; mass; cause; internal return flag; treatment route; hauler/record; timestamp | Weigh each conditioning/release loss stream and reconcile internal return against finished-product records. Sum product that leaves the foreground system by treatment route; exclude documented internal return | kg | Each batch/shift and waste shipment | Same period as released product output | Every included conditioning/release line and site | per 1 kg reference flow | Scale calibration; release/rejection log; waste transfer record; treatment evidence; finished-product mass-balance reconciliation |
+| `cp_conditioning_mass_moisture` | `conditioning_release` | Intermediate input, released output, moisture state, and moisture loss | Transfer weights, finished-product weights, moisture tests, and other loss records | input mass and moisture; output mass and moisture; sampling method; batch; other measured waste/loss; timestamp | Pair mass measurements and representative moisture tests for the same campaign; calculate only after reconciling other losses. Apply `calculate_conditioning_moisture_release`; aggregate only like products and conditioning states | kg and moisture fraction on a declared basis | Each product/campaign; moisture sampling at the declared control frequency | Same campaign and reporting period as output | Every included conditioning line and product form | per 1 kg reference flow | Scale and moisture-method calibration; sample traceability; paired batch records; documented moisture basis |
 | `cp_product_identity_output` | `conditioning_release` | Declared reference product identity and net saleable output | Product master, release specification, batch release, and finished-goods records | actual product name/form; Tiangong flow UUID; CPC; formulation; egg status; forming route; moisture/conditioning state; packaging state; net mass; site; reporting gate; release status | Verify product identity against the product master and a full Tiangong flow readback; weigh only released conforming net product | kg | Each released batch with period reconciliation | Full declared reporting period | Every included site, line, and product variant | Sum conforming net output only after grouping identical required qualifiers; do not aggregate a mismatched flow identity | Approved product master; release certificate; scale calibration; Tiangong identity evidence; qualifier completeness review |
 
 ### Calculation Rules
@@ -367,6 +387,7 @@ For drying or moisture-conditioning routes, calculate water released to air from
 | `normalize_conditioning_totals` | Conditioning, packaging, loss, and release rows | Divide each reconciled product-specific total by net conforming released product mass, excluding packaging mass. | reconciled row total; net conforming released product mass; qualifier keys | row amount per 1 kg reference product | `unafpa-dry-pasta-pefcr-2020` |
 | `calculate_conditioning_moisture_release` | Drying or moisture-conditioning water release | Moisture released to air = formed-intermediate input mass minus net released product mass minus measured product/waste outputs and any other documented mass leaving the conditioning process; a negative or unexplained result is invalid. | paired intermediate input mass; released product mass; measured waste/loss mass; other documented mass outputs; moisture-state records | kg calculated water-to-air candidate per reference flow | `unafpa-dry-pasta-pefcr-2020` |
 | `allocate_shared_manufacturing` | Unavoidable shared manufacturing data | Allocated amount = reconciled shared total multiplied by declared conforming product mass divided by total conforming mass of all products sharing the operation during the same period, only after subdivision is shown impracticable and mass is physically representative. | shared total; declared product mass; total shared-operation product mass; period; product list | allocated foreground amount with allocation disclosure | `unafpa-dry-pasta-pefcr-2020` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

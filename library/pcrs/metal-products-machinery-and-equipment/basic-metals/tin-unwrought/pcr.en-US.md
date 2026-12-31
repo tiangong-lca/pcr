@@ -37,7 +37,7 @@ The PCR covers non-alloyed tin and tin alloys only while they remain in an unwro
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tin, unwrought `07de00e1-3c49-4ce8-9ca2-effb07762623` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,7 +100,7 @@ Record this exchange only when oxidic tin concentrate crosses the facility bound
 - Amount rule: measured dry mass of received tin concentrate consumed by the reporting-period product system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_assay`
@@ -115,7 +115,7 @@ Record separately received tin waste and scrap only when it has crossed the faci
 - Amount rule: measured dry mass of received tin scrap consumed by the reporting-period product system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_assay`
@@ -130,7 +130,7 @@ Record metallurgical coke only when it is actually charged as the carbonaceous r
 - Amount rule: measured charged mass of metallurgical coke
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_assay`
@@ -145,7 +145,7 @@ Record metered electrical energy consumed by feed preparation, furnaces, refinin
 - Amount rule: metered purchased electricity allocated to the foreground product system and converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_meter`
@@ -160,7 +160,7 @@ Record only natural gas consumed on site for drying, furnace firing, refining ke
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_oxygen_meter`
@@ -175,7 +175,7 @@ Record only purchased or separately metered industrial oxygen used for oxygen en
 - Amount rule: metered industrial-oxygen volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_oxygen_meter`
@@ -190,7 +190,7 @@ Record fresh process-water make-up that crosses the facility boundary or a separ
 - Amount rule: measured net process-water make-up after subtracting returned or recirculated water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -205,7 +205,7 @@ Record sodium hydroxide only when it is consumed in a declared leaching, impurit
 - Amount rule: measured mass of 100% sodium-hydroxide equivalent consumed, with solution concentration retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_assay`
@@ -223,12 +223,14 @@ Record sodium hydroxide only when it is consumed in a declared leaching, impurit
 
 This is the reference product after any declared refining, alloy adjustment and casting or granulation. Use the exact Tiangong Chinese baseName in the aligned Chinese rendering while retaining the professional PCR title separately.
 
+Output measurement — measured net conforming output divided by itself to establish exactly 1 kg reference output; report gross output, returns and off-specification deductions separately.
+
 - Selected flow: Tin, unwrought `07de00e1-3c49-4ce8-9ca2-effb07762623`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming output divided by itself to establish exactly 1 kg reference output; report gross output, returns and off-specification deductions separately
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_release_mass`
@@ -245,7 +247,7 @@ Record the measured mass of tin-smelting slag only when it leaves the foreground
 - Amount rule: measured net mass leaving the foreground boundary, classified by destination and hazardous status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_dispatch`
@@ -260,7 +262,7 @@ Record captured dust from tin-production bag filters only when it leaves the for
 - Amount rule: measured net captured-dust mass dispatched outside the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_dispatch`
@@ -275,7 +277,7 @@ Record dross produced by the declared tin-refining operation only when it leaves
 - Amount rule: measured net dross mass dispatched outside the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_dispatch`
@@ -292,7 +294,7 @@ Record direct fossil carbon dioxide from carbonaceous reduction and on-site foss
 - Amount rule: measured continuous-emission total or calculated direct fossil CO2 from reconciled fuel and reductant carbon records using the declared calculation method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -307,7 +309,7 @@ Record post-abatement sulfur dioxide released directly to outdoor air when sulfu
 - Amount rule: measured post-abatement stack and quantified fugitive sulfur-dioxide mass released from the foreground facility
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -322,7 +324,7 @@ Record total post-abatement particulate matter released directly to air when par
 - Amount rule: measured post-abatement stack and quantified fugitive particulate mass released from the foreground facility
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable unwrought tin output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -339,17 +341,19 @@ Record total post-abatement particulate matter released directly to air when par
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_assay` | `tin_unwrought_production` | concentrate, scrap, coke and sodium-hydroxide inputs | weighbridge, batch ticket, supplier certificate and laboratory assay | timestamp; material identity; supplier; gross, tare and net mass; moisture; tin assay where applicable; solution concentration; batch; destination | Calibrated weighing linked to representative sampling and laboratory or supplier assay; reconcile receipts, stock changes and returns. | kg; mass fraction | each receipt and batch | complete reporting period including opening and closing stock | all foreground receiving and storage points | consumption = receipts + opening stock - closing stock - dispatches; convert solutions to 100% active mass and wet solids to declared dry basis | calibration records; chain of custody; sampling plan; assay method; certificates; stock reconciliation |
-| `cp_electricity_meter` | `tin_unwrought_production` | purchased electricity input | revenue and submeters | timestamp; meter id; reading; unit; process area; voltage; grid or contract; import/export | Read calibrated meters and allocate shared loads only with documented operating-hour or engineering evidence. | kWh | hourly or finer, aggregated monthly | complete reporting period | all in-boundary process and directly supporting areas | net imported kWh minus separately modelled exports, converted at 3.6 MJ/kWh and normalized to net product | meter calibration; bills; missing-data log; allocation worksheet |
-| `cp_gas_and_oxygen_meter` | `tin_unwrought_production` | natural gas and industrial oxygen inputs | custody-transfer or process meter | timestamp; gas identity; volume; temperature; pressure; dry/wet convention; meter id; process area | Use calibrated meters or reconciled supplier deliveries and tanks; keep gases separate. | m3 at declared conditions | continuous or each delivery | complete reporting period | all in-boundary users | reconcile opening/closing storage and purchases, then normalize each gas independently | calibration; supplier statement; reference-condition calculation; balance closure |
-| `cp_water_balance` | `tin_unwrought_production` | process-water make-up | water meter and tank balance | timestamp; source; make-up; discharge; recycle; evaporation estimate; storage change; unit; density basis | Meter make-up and discharge separately; quantify recirculation for disclosure without counting it again as external input. | kg or m3 with density | daily or finer | complete reporting period and representative operating states | all process, cooling, gas-cleaning and treatment systems in boundary | net external make-up = inflow + opening storage - closing storage - exported unused water; convert volume to mass under `water_mass_conversion` | calibrated meters; water-balance closure; density record; maintenance and leak log |
+| `cp_material_mass_assay` | `tin_unwrought_production` | concentrate, scrap, coke and sodium-hydroxide inputs | weighbridge, batch ticket, supplier certificate and laboratory assay | timestamp; material identity; supplier; gross, tare and net mass; moisture; tin assay where applicable; solution concentration; batch; destination | Calibrated weighing linked to representative sampling and laboratory or supplier assay; reconcile receipts, stock changes and returns. consumption = receipts + opening stock - closing stock - dispatches; convert solutions to 100% active mass and wet solids to declared dry basis | kg; mass fraction | each receipt and batch | complete reporting period including opening and closing stock | all foreground receiving and storage points | per 1 kg reference flow | calibration records; chain of custody; sampling plan; assay method; certificates; stock reconciliation |
+| `cp_electricity_meter` | `tin_unwrought_production` | purchased electricity input | revenue and submeters | timestamp; meter id; reading; unit; process area; voltage; grid or contract; import/export | Read calibrated meters and allocate shared loads only with documented operating-hour or engineering evidence. net imported kWh minus separately modelled exports, converted at 3.6 MJ/kWh and normalized to net product | kWh | hourly or finer, aggregated monthly | complete reporting period | all in-boundary process and directly supporting areas | per 1 kg reference flow | meter calibration; bills; missing-data log; allocation worksheet |
+| `cp_gas_and_oxygen_meter` | `tin_unwrought_production` | natural gas and industrial oxygen inputs | custody-transfer or process meter | timestamp; gas identity; volume; temperature; pressure; dry/wet convention; meter id; process area | Use calibrated meters or reconciled supplier deliveries and tanks; keep gases separate. reconcile opening/closing storage and purchases, then normalize each gas independently | m3 at declared conditions | continuous or each delivery | complete reporting period | all in-boundary users | per 1 kg reference flow | calibration; supplier statement; reference-condition calculation; balance closure |
+| `cp_water_balance` | `tin_unwrought_production` | process-water make-up | water meter and tank balance | timestamp; source; make-up; discharge; recycle; evaporation estimate; storage change; unit; density basis | Meter make-up and discharge separately; quantify recirculation for disclosure without counting it again as external input. net external make-up = inflow + opening storage - closing storage - exported unused water; convert volume to mass under `water_mass_conversion` | kg or m3 with density | daily or finer | complete reporting period and representative operating states | all process, cooling, gas-cleaning and treatment systems in boundary | per 1 kg reference flow | calibrated meters; water-balance closure; density record; maintenance and leak log |
 | `cp_product_release_mass` | `tin_unwrought_production` | reference product output | certified product scale and release record | batch; grade/alloy; composition; form; gross, tare and net mass; off-spec mass; return mass; release status | Weigh each released lot and link laboratory release to the same batch. | kg | each batch | complete reporting period | all product casting, granulation, storage and dispatch points | net saleable output = released conforming mass - returned mass; normalize all exchanges by this output | calibration; release certificate; assay; inventory reconciliation |
-| `cp_residue_dispatch` | `tin_unwrought_production` | slag, baghouse dust and refining dross outputs | container scale, manifest and destination record | residue identity; origin; mass; moisture; composition; hazardous status; internal return; consignee; treatment route | Weigh each residue movement and distinguish internal return from external dispatch. | kg | each movement | complete reporting period | all residue generation, storage, return and dispatch points | net external output = dispatch outside boundary - material returned from external processing when included; never include internal recycle | scale calibration; waste manifest; assay; chain of custody; destination acceptance |
-| `cp_direct_air_emissions` | `tin_unwrought_production` | direct CO2, SO2 and particulate outputs | continuous monitor, stack test, fuel/reductant record and fugitive estimate | source; pollutant; concentration; flow; operating time; fuel/reductant quantity and carbon; abatement status; uncertainty; detection limit | Use valid continuous monitoring or representative stack testing; calculate only where measurement is unavailable and document factors and oxidation assumptions. | kg and source measurement units | continuous where installed; otherwise each representative campaign | covers normal operation, start-up, shutdown and material variability | every in-boundary point and quantified fugitive source | integrate concentration × dry gas flow over time, reconcile with calculation method, subtract no captured residue from an already post-abatement measurement, normalize to net product | monitor QA/QC; test report; calibration gas; operating log; uncertainty and data-gap record |
+| `cp_residue_dispatch` | `tin_unwrought_production` | slag, baghouse dust and refining dross outputs | container scale, manifest and destination record | residue identity; origin; mass; moisture; composition; hazardous status; internal return; consignee; treatment route | Weigh each residue movement and distinguish internal return from external dispatch. net external output = dispatch outside boundary - material returned from external processing when included; never include internal recycle | kg | each movement | complete reporting period | all residue generation, storage, return and dispatch points | per 1 kg reference flow | scale calibration; waste manifest; assay; chain of custody; destination acceptance |
+| `cp_direct_air_emissions` | `tin_unwrought_production` | direct CO2, SO2 and particulate outputs | continuous monitor, stack test, fuel/reductant record and fugitive estimate | source; pollutant; concentration; flow; operating time; fuel/reductant quantity and carbon; abatement status; uncertainty; detection limit | Use valid continuous monitoring or representative stack testing; calculate only where measurement is unavailable and document factors and oxidation assumptions. integrate concentration × dry gas flow over time, reconcile with calculation method, subtract no captured residue from an already post-abatement measurement, normalize to net product | kg and source measurement units | continuous where installed; otherwise each representative campaign | covers normal operation, start-up, shutdown and material variability | every in-boundary point and quantified fugitive source | per 1 kg reference flow | monitor QA/QC; test report; calibration gas; operating log; uncertainty and data-gap record |
 
 ### Calculation Rules
 

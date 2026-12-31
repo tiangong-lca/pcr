@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg live bee mass"
   how_well: "declared species, life stage, caste mix, colony or package unit, queen status, colony strength, health status, and live-bee mass or count conversion"
   how_long_or_cycle: "one declared colony production, split, queen production, package production, or dispatch cycle"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "healthy_live_bee_unit_for_dispatch"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -49,7 +49,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "disclose source, unit type, species, life stage, caste mix, queen status, health status, mass or count conversion, acquisition date, and whether upstream live-bee burdens are included, excluded, or represented by secondary data"
   disclosure: "record apiary or breeder boundary, production route, colony-strength basis, live-bee mass conversion, health or certification status, feed basis, treatment regime, mortality or escape fate, package or cage state, and declared gate"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Bees"
     uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
@@ -57,7 +57,7 @@ reference_flow_definition:
     uuid: "93a60a56-a3c8-11da-a746-0800200b9a66"
   unit_group_ref:
     uuid: "93a60a57-a4c8-11da-a746-0800200c9a66"
-  reference_unit: "kg live bee mass"
+  reference_unit: "kg"
   required_qualifiers:
     - species
     - "life stage"
@@ -155,13 +155,13 @@ process_inventory:
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
           property_unit: "Mass / kg live bee mass"
-          description: "Parent colonies, purchased queens, packages, nucleus colonies, brood frames, or comparable live-bee stock are recorded as the live-bee starting condition."
+          description: "Parent colonies, purchased queens, packages, nucleus colonies, brood frames, or comparable live-bee stock are recorded as the live-bee starting condition. Source basis — per live-bee stock entry lot"
           amount:
             expression: "measured live bee mass or documented count-to-mass conversion by unit type"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per live-bee stock entry lot"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -183,13 +183,13 @@ process_inventory:
           name: "Select applicable hive, cage, frame, wax foundation, or packaging material flow"
           flow_type: "product"
           property_unit: "Mass or number of items / kg or item"
-          description: "Frames, comb foundation, cages, feed cans, screens, and short-life hive consumables are recorded when they cross the foreground boundary for live-bee production."
+          description: "Frames, comb foundation, cages, feed cans, screens, and short-life hive consumables are recorded when they cross the foreground boundary for live-bee production. Source basis — per live-bee stock entry lot"
           amount:
             expression: "measured material mass or item count, with unit mass where count-based"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per live-bee stock entry lot"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -217,13 +217,13 @@ process_inventory:
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
           property_unit: "Mass / kg live bee mass"
-          description: "Accepted live bee stock is the live-bee output entering colony management and feeding."
+          description: "Accepted live bee stock is the live-bee output entering colony management and feeding. Source basis — stock entry process output"
           amount:
             expression: "accepted live bee mass or count-to-mass conversion after stock-entry inspection"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "stock entry process output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -245,13 +245,13 @@ process_inventory:
           name: "Select applicable bee mortality, biological waste, or rejected live-animal flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dead bees, rejected queens, failed packages, or condemned stock are recorded with mass or count conversion and fate."
+          description: "Dead bees, rejected queens, failed packages, or condemned stock are recorded with mass or count conversion and fate. Source basis — per live-bee stock entry lot"
           amount:
             expression: "measured or estimated live bee mass and disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per live-bee stock entry lot"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -280,13 +280,13 @@ process_inventory:
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
           property_unit: "Mass / kg live bee mass"
-          description: "Live bee stock under management is the accepted stock maintained, split, requeened, or grown for transfer."
+          description: "Live bee stock under management is the accepted stock maintained, split, requeened, or grown for transfer. Source basis — per managed live-bee unit"
           amount:
             expression: "measured mass or documented count-to-mass conversion by colony, package, queen, nucleus, or brood unit"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per managed live-bee unit"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -308,13 +308,13 @@ process_inventory:
           flow_ref:
             uuid: "7c6f0597-0a8b-4677-abca-a5f59b1c012c"
           property_unit: "Mass / kg sugar, kg dry matter, or kg as-fed"
-          description: "Sugar syrup, candy, fondant, dry sugar, and similar supplemental carbohydrate feeds are recorded by product mass and sugar concentration."
+          description: "Sugar syrup, candy, fondant, dry sugar, and similar supplemental carbohydrate feeds are recorded by product mass and sugar concentration. Source basis — per managed colony, package, queen-production batch, or kg live-bee output"
           amount:
             expression: "measured feed issue and concentration or dry matter basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per managed colony, package, queen-production batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -337,13 +337,13 @@ process_inventory:
           flow_ref:
             uuid: "b25e209d-4bef-4a2f-8fad-46e4d7de3d76"
           property_unit: "Mass / kg as-fed and kg dry matter where available"
-          description: "Pollen substitute, pollen patties, protein supplements, and mineral or vitamin supplements are recorded when used."
+          description: "Pollen substitute, pollen patties, protein supplements, and mineral or vitamin supplements are recorded when used. Source basis — per managed colony, batch, or kg live-bee output"
           amount:
             expression: "measured feed issue and declared composition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per managed colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -365,13 +365,13 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass or volume / kg, L, or m3"
-          description: "Water used to mix feed, maintain bees, clean equipment, or support holding is recorded by source and use."
+          description: "Water used to mix feed, maintain bees, clean equipment, or support holding is recorded by source and use. Source basis — per managed colony, batch, or kg live-bee output"
           amount:
             expression: "measured water use or calculated water content of prepared feed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per managed colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -393,13 +393,13 @@ process_inventory:
           flow_ref:
             uuid: "f872677d-2f66-428a-a94e-f0fba61231df"
           property_unit: "Net calorific value / MJ or kWh"
-          description: "Electricity and fuel used for apiary visits, lifting, feeding, ventilation, short-distance movement, refrigeration, and holding are recorded by carrier."
+          description: "Electricity and fuel used for apiary visits, lifting, feeding, ventilation, short-distance movement, refrigeration, and holding are recorded by carrier. Source basis — per managed colony, batch, route, or kg live-bee output"
           amount:
             expression: "measured meter, fuel invoice, equipment log, or route allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per managed colony, batch, route, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -424,13 +424,13 @@ process_inventory:
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Mass / kg"
-          description: "Water withdrawal is calculated from feed-mixing, cleaning, and holding water records when elementary water flows are reported."
+          description: "Water withdrawal is calculated from feed-mixing, cleaning, and holding water records when elementary water flows are reported. Source basis — per kg live-bee output"
           amount:
             expression: "calculated from water source and quantity records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "calculated_from_collection"
@@ -454,13 +454,13 @@ process_inventory:
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
           property_unit: "Mass / kg live bee mass"
-          description: "Managed live bee unit is the colony, nucleus, package, queen batch, or brood unit prepared for health treatment, maintenance, or dispatch."
+          description: "Managed live bee unit is the colony, nucleus, package, queen batch, or brood unit prepared for health treatment, maintenance, or dispatch. Source basis — colony management process output"
           amount:
             expression: "measured mass or documented count-to-mass conversion"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "colony management process output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -482,13 +482,13 @@ process_inventory:
           name: "Select applicable bee mortality, biological waste, escaped live-animal, or rejected live-bee flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dead bees, failed queens, non-marketable colonies, swarm losses, and escape losses are recorded with mass or count conversion and fate."
+          description: "Dead bees, failed queens, non-marketable colonies, swarm losses, and escape losses are recorded with mass or count conversion and fate. Source basis — per managed colony, batch, or kg live-bee output"
           amount:
             expression: "measured or estimated live bee mass by event and fate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per managed colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -513,13 +513,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from apiary energy is calculated from fuel and electricity records with declared emission factors."
+          description: "Fossil carbon dioxide from apiary energy is calculated from fuel and electricity records with declared emission factors. Source basis — per fuel inventory"
           amount:
             expression: "energy quantity multiplied by declared fuel or electricity emission factor"
             value_mode: "calculated_value"
             specificity: "generic"
             basis:
-              text: "per fuel inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -545,13 +545,13 @@ process_inventory:
           flow_ref:
             uuid: "b2891b2b-41b0-46b5-bf2f-e5726c977d74"
           property_unit: "Mass or product-specific unit / kg active ingredient, kg product, dose, or item"
-          description: "Bee medicines, varroa or pest treatments, disinfectants, sanitation chemicals, and other health inputs are recorded when applied or material to certification."
+          description: "Bee medicines, varroa or pest treatments, disinfectants, sanitation chemicals, and other health inputs are recorded when applied or material to certification. Source basis — per treated colony, batch, or kg live-bee output"
           amount:
             expression: "measured product amount, active ingredient where available, treated colony count, date, and treatment purpose"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treated colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -573,13 +573,13 @@ process_inventory:
           name: "Select applicable hive repair, frame, wax foundation, cage, screen, or maintenance material flow"
           flow_type: "product"
           property_unit: "Mass or number of items / kg or item"
-          description: "Replacement frames, comb foundation, cages, screens, fasteners, paint, cleaning materials, and other short-life materials are recorded when used."
+          description: "Replacement frames, comb foundation, cages, screens, fasteners, paint, cleaning materials, and other short-life materials are recorded when used. Source basis — per maintained colony, batch, or kg live-bee output"
           amount:
             expression: "measured material mass or item count, with unit mass where count-based"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per maintained colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -606,15 +606,15 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
-          property_unit: "Mass / kg live bee mass"
-          description: "Healthy live bee unit for dispatch is the treated or inspected live-bee product output."
+          property_unit: "Mass / kg"
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Gate measurement — measured mass or documented count-to-mass conversion after inspection or treatment. Healthy live bee unit for dispatch is the treated or inspected live-bee product output. Source basis — health treatment process output"
           amount:
-            expression: "measured mass or documented count-to-mass conversion after inspection or treatment"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "health treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_health_inspection_and_certification_records
@@ -625,7 +625,7 @@ process_inventory:
                 upper: "1"
                 unit: "kg/kg health treatment process output"
                 basis: "treated or inspected live-bee process output"
-                basis_kind: "process_output"
+                basis_kind: "reference_flow"
                 evidence_kind: "method_formula"
                 source_ids:
                   - mass-balance-identity
@@ -635,13 +635,13 @@ process_inventory:
           name: "Select applicable treatment residue, biological waste, contaminated comb, or rejected hive material flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Treatment packaging, contaminated comb, condemned bees, diseased colonies, and rejected hive materials are recorded with mass and fate."
+          description: "Treatment packaging, contaminated comb, condemned bees, diseased colonies, and rejected hive materials are recorded with mass and fate. Source basis — per treated colony, batch, or kg live-bee output"
           amount:
             expression: "measured residue or condemned material mass and treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per treated colony, batch, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -671,13 +671,13 @@ process_inventory:
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
           property_unit: "Mass / kg live bee mass"
-          description: "Live bees entering pack-out are recorded when caging, package assembly, queen shipment, holding, loading, or delivery is inside the declared gate."
+          description: "Live bees entering pack-out are recorded when caging, package assembly, queen shipment, holding, loading, or delivery is inside the declared gate. Source basis — pack-out input"
           amount:
             expression: "measured mass or count-to-mass conversion entering pack-out"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "pack-out input"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -699,13 +699,13 @@ process_inventory:
           flow_ref:
             uuid: "7336a8ee-9e4d-49a6-9fe5-ce285f613245"
           property_unit: "Mass or number of items / kg or item"
-          description: "Cages, package boxes, screens, cans, queen cages, labels, feed for transit, absorbents, and other dispatch materials are recorded by item count and mass where available."
+          description: "Cages, package boxes, screens, cans, queen cages, labels, feed for transit, absorbents, and other dispatch materials are recorded by item count and mass where available. Source basis — per package, queen shipment, colony shipment, or kg live-bee output"
           amount:
             expression: "measured item count, material mass, and unit capacity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per package, queen shipment, colony shipment, or kg live-bee output"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -727,13 +727,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Net calorific value or transport service / MJ, kWh, or tonne-km"
-          description: "Electricity, ventilation, cooling, fuel, and route-specific transport service are recorded when included in the declared gate."
+          description: "Electricity, ventilation, cooling, fuel, and route-specific transport service are recorded when included in the declared gate. Source basis — per dispatched kg live bee mass"
           amount:
             expression: "measured fuel, electricity, carrier invoice, route distance, or tonne-km"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per dispatched kg live bee mass"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -760,14 +760,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "0be7ee1d-758e-458f-9dba-56d8c5298875"
-          property_unit: "Mass / kg live bee mass"
-          description: "Declared transferred live bees are the reference product output at the declared gate."
+          property_unit: "Mass / kg"
+          description: "Declared transferred live bees are the reference product output at the declared gate. Use the measured mass or a documented count-to-mass conversion at the declared transfer gate."
           amount:
-            expression: "measured mass or documented count-to-mass conversion at declared transfer gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "PCR reference output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -789,13 +789,13 @@ process_inventory:
           name: "Select applicable bee mortality, biological waste, packaging waste, or returned package material flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dead bees during holding or dispatch, failed shipments, returned cages, feed cans, and packaging waste are recorded with mass and fate."
+          description: "Dead bees during holding or dispatch, failed shipments, returned cages, feed cans, and packaging waste are recorded with mass and fate. Source basis — per dispatched kg live bee mass"
           amount:
             expression: "measured or estimated dead bee mass, package material mass, and disposal or reuse route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per dispatched kg live bee mass"
+              text: "per 1 kg reference flow"
               kind: "process_output"
             evidence:
               kind: "collected_record"
@@ -818,13 +818,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from dispatch energy is calculated from fuel and energy records."
+          description: "Fossil carbon dioxide from dispatch energy is calculated from fuel and energy records. Source basis — per dispatch energy inventory"
           amount:
             expression: "dispatch fuel or energy quantity multiplied by declared emission factor"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per dispatch energy inventory"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -867,144 +867,144 @@ dataset_production:
       flow_role: "parent colony or purchased live bee stock"
       record_type: "purchase, split, queen, package, nucleus, brood-frame, or receiving record"
       raw_fields: "source; species; unit type; queen status; life stage; caste mix; colony strength; bee count or mass; health status; acquisition date; upstream burden treatment"
-      collection_method: "receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion"
+      collection_method: "receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion. Convert unit records to live bee mass and reconcile accepted, rejected, dead, or escaped bees."
       unit: "kg live bee mass, colony, nucleus, package, queen, frame, or head"
       frequency: "per stock entry or batch"
       temporal_coverage: "production cycle"
       site_scope: "apiary, breeder, or stock-entry lot"
-      aggregation_rule: "convert unit records to live bee mass and reconcile accepted, rejected, dead, or escaped bees"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale record, receiving record, health certificate, inspection record"
     - protocol_id: cp_live_bee_colony_management_records
       process_id: "colony_management_and_feeding"
       flow_role: "managed live bee stock"
       record_type: "colony inspection, split, queen rearing, package production, or apiary management record"
       raw_fields: "colony id; unit type; queen status; brood stage; adult bee estimate; frame or seam count; date; management action"
-      collection_method: "apiary log, inspection record, production batch record, or breeder log"
+      collection_method: "apiary log, inspection record, production batch record, or breeder log. Reconcile live-bee stock entries, splits, losses, and outputs by unit type and mass conversion."
       unit: "colony, frame, seam, head, or kg live bee mass"
       frequency: "inspection, batch, week, month, or production cycle"
       temporal_coverage: "production cycle"
       site_scope: "apiary, breeder yard, queen yard, or package production unit"
-      aggregation_rule: "reconcile live-bee stock entries, splits, losses, and outputs by unit type and mass conversion"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "apiary log, inspection sheet, breeder record"
     - protocol_id: cp_feed_and_water_records
       process_id: "colony_management_and_feeding"
       flow_role: "supplemental feed and water"
       record_type: "feed issue, syrup preparation, water, or feeding record"
       raw_fields: "feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date"
-      collection_method: "feed log, invoice, syrup mixing sheet, meter, or tank record"
+      collection_method: "feed log, invoice, syrup mixing sheet, meter, or tank record. Convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output."
       unit: "kg, L, m3, kg dry matter, kg sugar"
       frequency: "per feeding event, batch, or reporting period"
       temporal_coverage: "production cycle"
       site_scope: "apiary, feed room, or production batch"
-      aggregation_rule: "convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, feed log, mixing sheet, meter record"
     - protocol_id: cp_energy_and_movement_records
       process_id: "colony_management_and_feeding"
       flow_role: "apiary energy and movement fuel"
       record_type: "electricity, fuel, equipment, or movement record"
       raw_fields: "carrier; quantity; route; operation; colonies served; period; allocation method"
-      collection_method: "utility bill, fuel invoice, route log, equipment log, or telematics"
+      collection_method: "utility bill, fuel invoice, route log, equipment log, or telematics. Convert to MJ or kWh and allocate to live-bee production using documented basis."
       unit: "kWh, MJ, L, kg fuel, km, or tonne-km"
       frequency: "operation, route, month, or cycle"
       temporal_coverage: "production cycle"
       site_scope: "apiary, route, holding room, or production site"
-      aggregation_rule: "convert to MJ or kWh and allocate to live-bee production using documented basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, meter record, fuel log, route record"
     - protocol_id: cp_treatment_and_health_records
       process_id: "health_treatment_and_hive_maintenance"
       flow_role: "veterinary and pest-control treatments"
       record_type: "treatment, pest monitoring, medicine, or certification record"
       raw_fields: "product; active ingredient; dose; treated colony count; date; target pest or disease; certification relevance"
-      collection_method: "treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record"
+      collection_method: "treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record. Sum active ingredient or product amount and normalize to treated units and live-bee output."
       unit: "kg, L, dose, strip, item, or product-specific unit"
       frequency: "per treatment or inspection event"
       temporal_coverage: "production cycle"
       site_scope: "apiary, colony, queen yard, or package lot"
-      aggregation_rule: "sum active ingredient or product amount and normalize to treated units and live-bee output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "treatment log, product label, inspection result, health certificate"
     - protocol_id: cp_hive_material_and_packaging_records
       process_id: "live_bee_stock_entry_health_treatment_and_hive_maintenance_live_bee_packing_and_dispatch"
       flow_role: "hive consumables and packaging"
       record_type: "material purchase, cage, frame, comb, package, or dispatch material record"
       raw_fields: "material type; mass; item count; capacity; reuse status; batch or shipment"
-      collection_method: "inventory issue record, packing log, invoice, or unit mass specification"
+      collection_method: "inventory issue record, packing log, invoice, or unit mass specification. Sum material mass and item count; allocate reusable materials by declared reuse or depreciation rule only when in scope."
       unit: "kg or item"
       frequency: "per batch, shipment, replacement, or reporting period"
       temporal_coverage: "production cycle or dispatch period"
       site_scope: "apiary, shop, packing room, or shipment"
-      aggregation_rule: "sum material mass and item count; allocate reusable materials by declared reuse or depreciation rule only when in scope"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice, packing log, inventory record"
     - protocol_id: cp_health_inspection_and_certification_records
       process_id: "health_treatment_and_hive_maintenance"
       flow_role: "healthy live bee unit for dispatch"
       record_type: "inspection, certification, or release record"
       raw_fields: "species; unit type; queen status; colony strength; disease or pest status; treatment status; release date"
-      collection_method: "apiary inspection, veterinary certificate, lab result, or dispatch approval"
+      collection_method: "apiary inspection, veterinary certificate, lab result, or dispatch approval. Identify accepted live-bee units and convert to reference mass."
       unit: "kg live bee mass, colony, package, queen, or frame"
       frequency: "per inspection, lot, or shipment"
       temporal_coverage: "dispatch cycle"
       site_scope: "apiary, breeder, or dispatch lot"
-      aggregation_rule: "identify accepted live-bee units and convert to reference mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "certificate, inspection record, laboratory result"
     - protocol_id: cp_treatment_residue_and_waste_records
       process_id: "health_treatment_and_hive_maintenance"
       flow_role: "treatment residues and condemned bee material"
       record_type: "residue, contaminated comb, condemned colony, or disposal record"
       raw_fields: "waste type; mass; treatment product; colony or batch; fate"
-      collection_method: "scale record, disposal ticket, treatment log, or inspection record"
+      collection_method: "scale record, disposal ticket, treatment log, or inspection record. Sum residue and condemned material mass by fate."
       unit: "kg"
       frequency: "per event or reporting period"
       temporal_coverage: "production cycle"
       site_scope: "apiary, treatment area, or waste route"
-      aggregation_rule: "sum residue and condemned material mass by fate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "disposal ticket, treatment log, inspection record"
     - protocol_id: cp_live_bee_packing_dispatch_records
       process_id: "live_bee_packing_and_dispatch"
       flow_role: "declared transferred live bees"
       record_type: "package, queen cage, colony, nucleus, brood frame, or shipment record"
       raw_fields: "unit type; unit count; bee count or mass; queen status; shipment id; gate; date; receiver; health status"
-      collection_method: "packing log, scale record, shipping document, certificate, or count-to-mass conversion"
+      collection_method: "packing log, scale record, shipping document, certificate, or count-to-mass conversion. Convert package or colony records to kg live bee mass and reconcile dispatched output."
       unit: "kg live bee mass, package, colony, queen, frame, or head"
       frequency: "per shipment or batch"
       temporal_coverage: "dispatch period"
       site_scope: "packing room, apiary, holding room, or route"
-      aggregation_rule: "convert package or colony records to kg live bee mass and reconcile dispatched output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "packing log, scale record, dispatch note, health certificate"
     - protocol_id: cp_dispatch_energy_and_transport_records
       process_id: "live_bee_packing_and_dispatch"
       flow_role: "dispatch energy and transport"
       record_type: "holding, ventilation, cooling, carrier, fuel, or route record"
       raw_fields: "route; distance; vehicle; energy; fuel; carrier invoice; shipment mass; holding duration"
-      collection_method: "carrier invoice, route log, fuel log, utility meter, or dispatch record"
+      collection_method: "carrier invoice, route log, fuel log, utility meter, or dispatch record. Normalize route-specific energy to dispatched kg live bee mass."
       unit: "kWh, MJ, L fuel, km, tonne-km"
       frequency: "per shipment or dispatch period"
       temporal_coverage: "dispatch period"
       site_scope: "holding room, loading area, route, or declared gate"
-      aggregation_rule: "normalize route-specific energy to dispatched kg live bee mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "carrier invoice, route record, fuel or energy record"
     - protocol_id: cp_mortality_escape_and_reject_records
       process_id: "live_bee_stock_entry_colony_management_and_feeding"
       flow_role: "mortality, rejected bees, and swarm loss"
       record_type: "dead bee, failed queen, rejected stock, swarm, escape, or non-marketable colony record"
       raw_fields: "unit id; event date; unit type; estimated mass or count; cause where available; fate"
-      collection_method: "apiary log, inspection record, disposal record, or count-to-mass estimate"
+      collection_method: "apiary log, inspection record, disposal record, or count-to-mass estimate. Convert event records to mass, sum by fate, and normalize to live-bee output."
       unit: "kg live bee mass, head, colony, queen, or package"
       frequency: "per event or reporting period"
       temporal_coverage: "production cycle"
       site_scope: "apiary, breeder yard, holding room, or shipment"
-      aggregation_rule: "convert event records to mass, sum by fate, and normalize to live-bee output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "apiary log, inspection record, disposal record"
     - protocol_id: cp_dispatch_mortality_and_packaging_waste_records
       process_id: "live_bee_packing_and_dispatch"
       flow_role: "dispatch mortalities and returned packaging"
       record_type: "shipment loss, returned package, cage, feed can, or waste record"
       raw_fields: "shipment id; dead bee count or mass; returned material; waste mass; fate"
-      collection_method: "receiving claim, return record, scale ticket, or waste contractor record"
+      collection_method: "receiving claim, return record, scale ticket, or waste contractor record. Sum dispatch mortality and package waste by fate."
       unit: "kg or item"
       frequency: "per shipment or return"
       temporal_coverage: "dispatch period"
       site_scope: "route, receiver, packing room, or waste route"
-      aggregation_rule: "sum dispatch mortality and package waste by fate"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "claim record, return log, disposal ticket"
   calculation_rules:
     - id: normalize_live_bee_mass_output
@@ -1056,6 +1056,16 @@ dataset_production:
       output: "allocation factors or subdivision rule"
       source_ids:
         - fao-leap-guidelines
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For direct release use healthy_live_bee_unit_for_dispatch. If packing or delivery is included use declared_transferred_live_bees at transfer. Reconcile live bee mass using weighing or the documented count conversion, excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_live_bee_identity
       applies_to: "live bee identity"
@@ -1149,18 +1159,18 @@ data_sources:
     used_for: "QA guardrails for reference outputs and live-bee mass-balance checks"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d096b75dbf2f0a2b758aa4aaee6280adabcd7726a78114813a6a463978cc1b35"
+  source_sha256: "sha256:a5ea97e5d0dc76e11a01bd683bbc3c52e1328ef6b41afc0605bbc48f9bd35279"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5364"
+    - unit_id: "normative_5344"
       family: "system_boundary"
       span:
         start:
-          offset: 5364
+          offset: 5344
           line: 62
           column: 1
         end:
-          offset: 7879
+          offset: 7859
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary is foreground data collection to the declared live-bee transfer gate:\n\n1. Live bee stock, queen stock, nucleus or package inputs, hive consumables, feed, water, medicines, pest-control products, packaging, cages, fuel, electricity, and purchased services when they are part of the foreground data package.\n2. Apiary establishment and colony management: splits, queen rearing, feeding, inspections, hive maintenance, moving colonies inside the foreground system, and swarm or loss management.\n3. Bee health and pest control: monitoring, sampling, treatments, certification checks, and recordkeeping for diseases and pests where material.\n4. Live-bee packing, caging, holding, ventilation, temperature control, dispatch, and delivery when included in the declared gate.\n\nHoney extraction, wax rendering, pollination service delivered to crops, and downstream crop production are outside the default boundary. Hive boxes and durable equipment are included only when the declared data package scope includes capital goods or when replacement materials cross the foreground boundary as consumables.\n\nThis boundary is a data-production abstraction. Declared parent colonies, purchased queens, packages, or nucleus colonies are starting-condition records. Same-category live-bee inputs are not recursively traced as a new live-bee PCR inside the same package; their identity, unit type, mass or count conversion, source, and prior-burden treatment are disclosed.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | parent_colony_or_live_bee_stock_entry |\n| starting_condition_role | live_bee_identity_and_reproduction_condition |\n| product_classification_scope | current CPC 3.0 product category `02196`, `Bees` |\n| recursive_input_rule | input flow in the same product category that causes recursive tracing is recorded as declared starting condition or purchased live-bee stock entry, with prior-burden treatment disclosed |\n| upstream_dataset_requirement | disclose source, unit type, species, life stage, caste mix, queen status, health status, mass or count conversion, acquisition date, and whether upstream live-bee burdens are included, excluded, or represented by secondary data |\n| disclosure | record apiary or breeder boundary, production route, colony-strength basis, live-bee mass conversion, health or certification status, feed basis, treatment regime, mortality or escape fate, package or cage state, and declared gate |\n\n"
@@ -1180,11 +1190,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5364
+              offset: 5344
               line: 62
               column: 1
             end:
-              offset: 5385
+              offset: 5365
               line: 62
               column: 22
           text: "## 5. System Boundary"
@@ -1200,16 +1210,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37273"
+    - unit_id: "normative_38224"
       family: "allocation"
       span:
         start:
-          offset: 37273
-          line: 703
+          offset: 38224
+          line: 730
           column: 1
         end:
-          offset: 38291
-          line: 714
+          offset: 39242
+          line: 741
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nNo allocation is required when the only product output is transferred live bees and dead bees or packaging residues are treated as wastes with declared treatment. If honey, wax, propolis, royal jelly, venom, pollination service, queen breeding service, hive products, or another co-product is credited inside the foreground boundary, allocation must be declared before publication.\n\nPreferred hierarchy:\n\n1. Subdivide processes when records separate live-bee production from honey extraction, wax rendering, pollination service, or other co-product routes.\n2. Use physical allocation only when a causal physical relationship is documented, such as mass for hive product streams or colony-use time for pollination service.\n3. Use economic allocation when physical allocation is not defensible and market values are available.\n4. Report system expansion or substitution only as an additional scenario, with substituted product, geography, and avoided-burden dataset disclosed.\n\n"
       headings:
@@ -1228,12 +1238,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37273
-              line: 703
+              offset: 38224
+              line: 730
               column: 1
             end:
-              offset: 37313
-              line: 703
+              offset: 38264
+              line: 730
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1248,16 +1258,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_49952"
+    - unit_id: "normative_51750"
       family: "validation"
       span:
         start:
-          offset: 49952
-          line: 755
+          offset: 51750
+          line: 783
           column: 1
         end:
-          offset: 51058
-          line: 768
+          offset: 52856
+          line: 796
           column: 1
       markdown: "## 9. Validation Rules\n\nBefore publishing a foreground data package using this PCR, check:\n\n- reference flow is expressed as kg live bees and includes species, unit type, queen status, colony strength or bee-count basis, health status, geography, and declared gate\n- live-bee product is not confused with honey, wax, pollination service, beekeeping service, or equipment\n- starting-condition treatment for parent colonies, purchased queens, packages, nucleus colonies, brood frames, and same-category live-bee inputs is declared\n- count-to-mass conversion and colony-strength basis are documented\n- supplemental feed, water where used, treatments, hive consumables, packaging, energy, and movement or dispatch transport are addressed\n- disease, pest, treatment, inspection, certification, rejected stock, mortality, and swarm or escape losses have declared records and fates\n- co-product handling is declared when honey, wax, pollination service, queen breeding service, or other outputs are credited\n- values outside provisional screening ranges include source notes, corrected data, or method rationale\n\n"
       headings:
@@ -1276,12 +1286,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 49952
-              line: 755
+              offset: 51750
+              line: 783
               column: 1
             end:
-              offset: 49974
-              line: 755
+              offset: 51772
+              line: 783
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1300,298 +1310,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 5479
+          offset: 5459
           line: 66
           column: 1
         end:
-          offset: 5713
+          offset: 5693
           line: 66
           column: 235
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 5714
+          offset: 5694
           line: 67
           column: 1
         end:
-          offset: 5899
+          offset: 5879
           line: 67
           column: 186
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 5900
+          offset: 5880
           line: 68
           column: 1
         end:
-          offset: 6044
+          offset: 6024
           line: 68
           column: 145
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 6045
+          offset: 6025
           line: 69
           column: 1
         end:
-          offset: 6175
+          offset: 6155
           line: 69
           column: 131
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 6177
+          offset: 6157
           line: 71
           column: 1
         end:
-          offset: 6501
+          offset: 6481
           line: 71
           column: 325
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 6503
+          offset: 6483
           line: 73
           column: 1
         end:
-          offset: 6863
+          offset: 6843
           line: 73
           column: 361
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 37315
-          line: 705
+          offset: 38266
+          line: 732
           column: 1
         end:
-          offset: 37696
-          line: 705
+          offset: 38647
+          line: 732
           column: 382
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 37720
-          line: 709
+          offset: 38671
+          line: 736
           column: 1
         end:
-          offset: 37871
-          line: 709
+          offset: 38822
+          line: 736
           column: 152
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 37872
-          line: 710
+          offset: 38823
+          line: 737
           column: 1
         end:
-          offset: 38036
-          line: 710
+          offset: 38987
+          line: 737
           column: 165
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 38037
-          line: 711
+          offset: 38988
+          line: 738
           column: 1
         end:
-          offset: 38139
-          line: 711
+          offset: 39090
+          line: 738
           column: 103
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 38140
-          line: 712
+          offset: 39091
+          line: 739
           column: 1
         end:
-          offset: 38289
-          line: 712
+          offset: 39240
+          line: 739
           column: 150
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50044
-          line: 759
+          offset: 51842
+          line: 787
           column: 1
         end:
-          offset: 50216
-          line: 759
+          offset: 52014
+          line: 787
           column: 173
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50217
-          line: 760
+          offset: 52015
+          line: 788
           column: 1
         end:
-          offset: 50322
-          line: 760
+          offset: 52120
+          line: 788
           column: 106
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50323
-          line: 761
+          offset: 52121
+          line: 789
           column: 1
         end:
-          offset: 50480
-          line: 761
+          offset: 52278
+          line: 789
           column: 158
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50481
-          line: 762
+          offset: 52279
+          line: 790
           column: 1
         end:
-          offset: 50548
-          line: 762
+          offset: 52346
+          line: 790
           column: 68
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50549
-          line: 763
+          offset: 52347
+          line: 791
           column: 1
         end:
-          offset: 50685
-          line: 763
+          offset: 52483
+          line: 791
           column: 137
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50686
-          line: 764
+          offset: 52484
+          line: 792
           column: 1
         end:
-          offset: 50826
-          line: 764
+          offset: 52624
+          line: 792
           column: 141
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50827
-          line: 765
+          offset: 52625
+          line: 793
           column: 1
         end:
-          offset: 50952
-          line: 765
+          offset: 52750
+          line: 793
           column: 126
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "snapshot_local"
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 50953
-          line: 766
+          offset: 52751
+          line: 794
           column: 1
         end:
-          offset: 51056
-          line: 766
+          offset: 52854
+          line: 794
           column: 104
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 5364
+          offset: 5344
           line: 62
           column: 1
         end:
-          offset: 5385
+          offset: 5365
           line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5364"
+      unit_id: "normative_5344"
       source_span:
         start:
-          offset: 6891
+          offset: 6871
           line: 77
           column: 1
         end:
-          offset: 7877
+          offset: 7857
           line: 84
           column: 248
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37273"
+      unit_id: "normative_38224"
       source_span:
         start:
-          offset: 37273
-          line: 703
+          offset: 38224
+          line: 730
           column: 1
         end:
-          offset: 37313
-          line: 703
+          offset: 38264
+          line: 730
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_49952"
+      unit_id: "normative_51750"
       source_span:
         start:
-          offset: 49952
-          line: 755
+          offset: 51750
+          line: 783
           column: 1
         end:
-          offset: 49974
-          line: 755
+          offset: 51772
+          line: 783
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1600,5 +1610,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d096b75dbf2f0a2b758aa4aaee6280adabcd7726a78114813a6a463978cc1b35"
-  generated_content_sha256: "sha256:e6bacb34e8c5f1201e09d85b197cf81e7b740e627ecc065330d136e19301a849"
+    sha256: "sha256:a5ea97e5d0dc76e11a01bd683bbc3c52e1328ef6b41afc0605bbc48f9bd35279"
+  generated_content_sha256: "sha256:2d4f18a7c02dbbcff604e3aba72e2a5ca4a8a85fc2a297e5bce8fcbf70af308a"

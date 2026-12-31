@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净重产品；不含所有包装，但包含随产品销售的任何装填介质。 |
 | How well | 符合已声明的物理形态、配方、装填介质、保藏路线和销售温度状态，并披露路线特定的规格或符合性状态。 |
 | How long or cycle | 生产设施门口的一个已完成生产批次；不设定服务期限。 |
-| reference_flow_link | 功能单位由下表唯一的 Tiangong 产品流和参考数量实现。 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净重产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 菠萝，以其他方式制备或腌制 `5787a516-5769-4072-a5fc-2ef53e8ba7e4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 主要保藏路线；物理形态；对物料具有实质影响时的菠萝品种或已声明原料规格；装填介质或配方；净含量基准；适用时的沥干菠萝质量或固形物含量；初级包装形式；常温、冷藏或冷冻销售状态；设施地理位置；生产期间 |
 
 构建前景数据包时，每项必需限定信息都必须记录在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中。含液体装填介质的产品仍按总净重产品归一化；其沥干菠萝质量或固形物含量是额外的必需限定信息，而不是另一参考数量。
+
+产品及交付条件　功能单位由下表唯一的 Tiangong 产品流和参考数量实现。
+
+计量口径　1 kg 净重产品
 
 ## 4. 计量与单位规则
 
@@ -106,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测得的进厂菠萝质量，按净重保藏菠萝产出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation`
@@ -128,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测得的预处理供水量，排除可证明归属于其他过程的用水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation`
@@ -158,7 +162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：预处理后测得的转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation`
@@ -174,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物料流和去向计量的湿重。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_preparation`
@@ -196,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：预处理过程的计量排放量或有记录的水平衡结果。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_preparation`
@@ -226,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：配方过程接收的实测转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_filling`
@@ -240,7 +244,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按成分称量的领料、批次配方核算或供应商发票质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_filling`
@@ -262,7 +266,7 @@ sync_with: pcr.en-US.md
 - 数量规则：购入或领用包装数量乘以经核实的组成件质量，并与包装单元核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_formulation_filling`
@@ -292,7 +296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至保藏过程的实测或质量平衡计算净含量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_formulation_filling`
@@ -308,7 +312,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物或批次质量平衡结果，不对不同去向的物料进行净额处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_formulation_filling`
@@ -338,7 +342,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入所选保藏路线的实测或核算转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_treatment`
@@ -352,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：路线计量电力，或从共享电表进行有记录的分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_treatment`
@@ -374,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按载能体计量或发票核算的能源量，并使用有记录的换算因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preservation_treatment`
@@ -396,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期间加入路线设备的制冷剂库存核算量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preservation_treatment`
@@ -426,7 +430,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所选保藏处理后的实测放行产品质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preservation_treatment`
@@ -444,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物质分别报告测得排放、质量平衡结果或将有记录因子应用于采集的燃料或制冷剂记录所得结果。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_preservation_treatment`
@@ -472,7 +476,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终包装的实测转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packing`
@@ -486,7 +490,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用组成件数量乘以经核实的单件质量，并与发运单元核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_packing`
@@ -508,7 +512,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程计量电力，或从共享电表进行有记录的分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packing`
@@ -533,12 +537,14 @@ sync_with: pcr.en-US.md
 
 在核对净含量和包装记录后，本输出实现唯一参考流对象。
 
+产出计量　固定为 1 kg 净重产品；不含包装，但包含随产品销售的任何装填介质。
+
 - 选定流：菠萝，以其他方式制备或腌制 `5787a516-5769-4072-a5fc-2ef53e8ba7e4`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定为 1 kg 净重产品；不含包装，但包含随产品销售的任何装填介质。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -553,7 +559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废物或组成件数量核算，不对不同去向进行净额处理。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：设施门口每 1 kg 净重保藏菠萝产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_final_packing`
@@ -579,14 +585,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation` | `pineapple_receiving_preparation` | 进厂菠萝、预处理水、预处理中间物、残余物和废水 | 批次单、秤量记录、水表、排放记录 | lot_id; input_mass_kg; prepared_mass_kg; water_mass_kg; residue_mass_kg_by_destination; wastewater_mass_kg; opening_stock_kg; closing_stock_kg | 按批次记录秤量读数，并对同一生产期间记录水表读数或有记录的水平衡。 | kg | 质量按每批；水按每个抄表区间 | 覆盖正常菠萝和产品组合的已声明代表性生产期间 | 设施内纳入的每条预处理线 | 按产品和路线汇总可兼容记录，调整有记录的库存变化，再除以合格净产出质量。 | 经校准秤或核验记录；水表记录；批次核对；去向记录 |
-| `cp_formulation_filling` | `formulation_filling` | 预处理菠萝、配方成分、包装、已装填产品和损失 | 已批准配方、批次单、物料领用、包装物料清单、秤量和拒收记录 | batch_id; prepared_input_kg; ingredient_kg_by_material; package_count_by_component; component_mass_kg; filled_net_mass_kg; loss_mass_kg_by_destination | 将已批准配方和实际物料领用与测得的装填净含量及拒收物料核对。 | kg | 每批 | 与产出数据相同的已声明代表性生产期间 | 纳入的每条配方与装填线 | 按产品配方和包装形式汇总；以经核实单件质量计算组成件质量；按合格净产出归一化。 | 已批准配方；秤量记录；经核实包装规格；闭合批次平衡 |
-| `cp_preservation_treatment` | `preservation_treatment` | 已装填投入、电力、热载体、制冷剂、保藏产出和直接排放 | 路线日志、公用工程仪表、发票、制冷剂维修记录、放行记录、排放测量或因子记录 | route_id; batch_id; filled_input_kg; preserved_output_kg; electricity_kwh; fuel_or_heat_quantity_by_carrier; conversion_factor; refrigerant_added_kg; direct_emission_kg_by_substance | 每批恰好记录一种主要路线；优先采用路线仪表，并记录共享仪表分配；将制冷剂和直接排放与活动记录核对。 | kg; kWh; MJ | 每批以及每个适用仪表、发票或维修区间 | 与产出数据相同的已声明代表性生产期间 | 纳入的每条保藏线及其可归属公用工程设备 | 仅汇总具有相同主要路线和产品限定信息的批次；采用有记录因子换算载能体；按放行净重产品归一化。 | 路线日志；经校准仪表或发票；换算因子引用；维修记录；产品放行记录 |
-| `cp_final_packing` | `final_packing_dispatch` | 保藏投入、非初级包装、包装用电、最终产出和包装废物 | 转移记录、包装物料清单、组成件领用、电表、发运和拒收记录 | batch_id; preserved_input_kg; package_count_by_component; component_mass_kg; electricity_kwh; dispatched_net_mass_kg; packing_waste_kg_by_material_and_destination | 核对保藏产品、包装领用、计量或分配电力、合格发运单元及拒收物料。 | kg; kWh | 每个包装批次和抄表区间 | 与产出数据相同的已声明代表性生产期间 | 设施内纳入的每条包装线 | 按产品和包装形式汇总，应用有记录的库存变化，并除以合格净产出质量。 | 经核实物料清单；转移和发运记录；电表记录；闭合组成件平衡 |
+| `cp_receiving_preparation` | `pineapple_receiving_preparation` | 进厂菠萝、预处理水、预处理中间物、残余物和废水 | 批次单、秤量记录、水表、排放记录 | lot_id; input_mass_kg; prepared_mass_kg; water_mass_kg; residue_mass_kg_by_destination; wastewater_mass_kg; opening_stock_kg; closing_stock_kg | 按批次记录秤量读数，并对同一生产期间记录水表读数或有记录的水平衡。按产品和路线汇总可兼容记录，调整有记录的库存变化，再除以合格净产出质量。 | kg | 质量按每批；水按每个抄表区间 | 覆盖正常菠萝和产品组合的已声明代表性生产期间 | 设施内纳入的每条预处理线 | 每 1 kg 参考流 | 经校准秤或核验记录；水表记录；批次核对；去向记录 |
+| `cp_formulation_filling` | `formulation_filling` | 预处理菠萝、配方成分、包装、已装填产品和损失 | 已批准配方、批次单、物料领用、包装物料清单、秤量和拒收记录 | batch_id; prepared_input_kg; ingredient_kg_by_material; package_count_by_component; component_mass_kg; filled_net_mass_kg; loss_mass_kg_by_destination | 将已批准配方和实际物料领用与测得的装填净含量及拒收物料核对。按产品配方和包装形式汇总；以经核实单件质量计算组成件质量；按合格净产出归一化。 | kg | 每批 | 与产出数据相同的已声明代表性生产期间 | 纳入的每条配方与装填线 | 每 1 kg 参考流 | 已批准配方；秤量记录；经核实包装规格；闭合批次平衡 |
+| `cp_preservation_treatment` | `preservation_treatment` | 已装填投入、电力、热载体、制冷剂、保藏产出和直接排放 | 路线日志、公用工程仪表、发票、制冷剂维修记录、放行记录、排放测量或因子记录 | route_id; batch_id; filled_input_kg; preserved_output_kg; electricity_kwh; fuel_or_heat_quantity_by_carrier; conversion_factor; refrigerant_added_kg; direct_emission_kg_by_substance | 每批恰好记录一种主要路线；优先采用路线仪表，并记录共享仪表分配；将制冷剂和直接排放与活动记录核对。仅汇总具有相同主要路线和产品限定信息的批次；采用有记录因子换算载能体；按放行净重产品归一化。 | kg; kWh; MJ | 每批以及每个适用仪表、发票或维修区间 | 与产出数据相同的已声明代表性生产期间 | 纳入的每条保藏线及其可归属公用工程设备 | 每 1 kg 参考流 | 路线日志；经校准仪表或发票；换算因子引用；维修记录；产品放行记录 |
+| `cp_final_packing` | `final_packing_dispatch` | 保藏投入、非初级包装、包装用电、最终产出和包装废物 | 转移记录、包装物料清单、组成件领用、电表、发运和拒收记录 | batch_id; preserved_input_kg; package_count_by_component; component_mass_kg; electricity_kwh; dispatched_net_mass_kg; packing_waste_kg_by_material_and_destination | 核对保藏产品、包装领用、计量或分配电力、合格发运单元及拒收物料。按产品和包装形式汇总，应用有记录的库存变化，并除以合格净产出质量。 | kg; kWh | 每个包装批次和抄表区间 | 与产出数据相同的已声明代表性生产期间 | 设施内纳入的每条包装线 | 每 1 kg 参考流 | 经核实物料清单；转移和发运记录；电表记录；闭合组成件平衡 |
 
 ### 计算规则
 

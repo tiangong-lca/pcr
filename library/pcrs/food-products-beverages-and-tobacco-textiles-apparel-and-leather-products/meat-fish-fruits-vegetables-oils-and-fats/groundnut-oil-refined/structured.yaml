@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "Conforming to Codex CXS 210-1999 or a declared equivalent applicable specification, with the refining route and quality basis documented"
   how_long_or_cycle: "One representative continuous or batch refinery production period, normalized to saleable output"
-  reference_flow_link: "The functional unit is represented by the Tiangong product flow and Mass property below"
+  reference_flow_link: "refined_groundnut_oil"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link crude groundnut oil, chemicals, water, electricity, thermal energy, packaging used inside the gate, and external treatment services to geographically and technologically appropriate upstream datasets"
   disclosure: "Declare refining route, included operations, site and period, crude-oil origin and condition, product yield, rework fraction, co-product destinations, external treatment, and any omitted operation"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Groundnut oil, refined"
     uuid: "f3a626d9-6e6e-42c2-9542-4824ab538765"
@@ -132,7 +132,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -154,14 +154,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record water added for hydration, washing, chemical dilution and centrifuge cleaning when attributable to the process."
+          description: "Record water added for hydration, washing, chemical dilution and centrifuge cleaning when attributable to the process. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "metered or batch-sheet water supplied to degumming and neutralisation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_water
@@ -182,14 +182,14 @@ process_inventory:
           flow_ref:
             uuid: "9396269a-cf0d-4b38-ae6d-ab6b91e1dc87"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg active acid"
-          description: "Record phosphoric acid used for acid degumming. If citric acid or another approved agent is used, replace the selected flow with the exact purchased substance and retain the active-substance calculation."
+          description: "Record phosphoric acid used for acid degumming. If citric acid or another approved agent is used, replace the selected flow with the exact purchased substance and retain the active-substance calculation. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "purchased solution mass multiplied by recorded active-acid concentration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_chemicals
@@ -212,14 +212,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg active NaOH"
-          description: "Record sodium hydroxide for the chemical-refining route. Set this row to not applicable for a documented physical-refining route; do not substitute a zero without recording the route."
+          description: "Record sodium hydroxide for the chemical-refining route. Set this row to not applicable for a documented physical-refining route; do not substitute a zero without recording the route. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "purchased solution mass multiplied by recorded NaOH concentration"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_chemicals
@@ -242,14 +242,14 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Record metered electricity for pumping, mixing, heating auxiliaries, centrifugation and process controls. Select the Tiangong electricity flow matching site geography and supply voltage."
+          description: "Record metered electricity for pumping, mixing, heating auxiliaries, centrifugation and process controls. Select the Tiangong electricity flow matching site geography and supply voltage. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "allocated submeter reading or engineering allocation from the refinery electricity meter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_degumming_energy
@@ -280,7 +280,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -293,14 +293,14 @@ process_inventory:
           name: "Soapstock, gums or acid oil; route-specific foreground output"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record separated gums, soapstock, or acid oil as a product output only when it has documented beneficial use and economic value; otherwise classify it as waste with the same measured mass and destination."
+          description: "Record separated gums, soapstock, or acid oil as a product output only when it has documented beneficial use and economic value; otherwise classify it as waste with the same measured mass and destination. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "measured separated-stream mass corrected for water content when the commercial basis requires it"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_waste
@@ -321,14 +321,14 @@ process_inventory:
           name: "Vegetable-oil refinery wastewater; treatment-specific flow to be selected for the site"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record aqueous effluent leaving the process for on-site or external treatment, including the measured pollutant characterization used by the selected treatment dataset."
+          description: "Record aqueous effluent leaving the process for on-site or external treatment, including the measured pollutant characterization used by the selected treatment dataset. Source basis — per 1 kg intermediate oil output."
           amount:
             expression: "metered discharge or water balance, excluding recirculated water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg intermediate oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_waste
@@ -354,14 +354,14 @@ process_inventory:
           name: "Degummed or neutralised groundnut oil; foreground intermediate"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the foreground intermediate received from the preceding process without assigning a second upstream crude-oil burden."
+          description: "Record the foreground intermediate received from the preceding process without assigning a second upstream crude-oil burden. Source basis — per 1 kg bleached oil output."
           amount:
             expression: "measured transfer or reconciled intermediate mass balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg bleached oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_intermediate_balance
@@ -375,14 +375,14 @@ process_inventory:
           flow_ref:
             uuid: "a49e60f4-17c1-45c4-95db-4c0c6e593a85"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record fresh bleaching earth or other adsorbent actually charged. Do not use perlite or a filter aid as a substitute for bleaching earth unless it is separately consumed and recorded."
+          description: "Record fresh bleaching earth or other adsorbent actually charged. Do not use perlite or a filter aid as a substitute for bleaching earth unless it is separately consumed and recorded. Source basis — per 1 kg bleached oil output."
           amount:
             expression: "weigh-ticket, purchase-and-stock balance, or batch charge records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg bleached oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bleaching_materials
@@ -405,14 +405,14 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Record electricity for vacuum generation, agitation, pumping and filtration using a site-appropriate electricity flow."
+          description: "Record electricity for vacuum generation, agitation, pumping and filtration using a site-appropriate electricity flow. Source basis — per 1 kg bleached oil output."
           amount:
             expression: "allocated submeter reading or documented engineering allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg bleached oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bleaching_energy
@@ -443,7 +443,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -457,14 +457,14 @@ process_inventory:
           name: "Spent bleaching earth; site- and treatment-specific waste flow pending dataset selection"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg wet waste"
-          description: "Record wet spent adsorbent, its retained-oil content, recovery practice and final destination. Select a geography- and treatment-specific waste flow rather than assuming the available China-specific Tiangong flow is universally applicable."
+          description: "Record wet spent adsorbent, its retained-oil content, recovery practice and final destination. Select a geography- and treatment-specific waste flow rather than assuming the available China-specific Tiangong flow is universally applicable. Source basis — per 1 kg bleached oil output."
           amount:
             expression: "measured outgoing mass; reconcile against fresh earth plus retained oil and moisture"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg bleached oil output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_waste
@@ -496,7 +496,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -517,7 +517,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -546,7 +546,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -574,13 +574,13 @@ process_inventory:
           flow_ref:
             uuid: "f3a626d9-6e6e-42c2-9542-4824ab538765"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. Count only saleable bulk oil meeting the declared specification; off-specification oil returned to the process is internal rework."
+          description: "This is the quantitative reference output. Count only saleable bulk oil meeting the declared specification; off-specification oil returned to the process is internal rework. Output measurement — fixed reference amount of 1 kg after normalization from measured saleable output."
           amount:
-            expression: "fixed reference amount of 1 kg after normalization from measured saleable output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -598,7 +598,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -626,7 +626,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -654,7 +654,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg saleable refined groundnut oil"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -694,120 +694,120 @@ dataset_production:
       flow_role: "crude oil input"
       record_type: "tank and weighbridge records"
       raw_fields: "receipt mass, tank level, density basis, stock change, supplier, lot"
-      collection_method: "calibrated scale or reconciled tank inventory"
+      collection_method: "calibrated scale or reconciled tank inventory. receipts minus stock increase and non-process transfers"
       unit: "kg"
       frequency: "each receipt and monthly close"
       temporal_coverage: "representative 12 months, or justified campaign"
       site_scope: "reporting refinery"
-      aggregation_rule: "receipts minus stock increase and non-process transfers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoices, stock reconciliation"
     - protocol_id: cp_degumming_water
       process_id: "degumming_neutralisation"
       flow_role: "process water and aqueous discharge"
       record_type: "meter and batch records"
       raw_fields: "meter start and end, batch volume, recirculation, discharge"
-      collection_method: "calibrated flowmeter or batch total"
+      collection_method: "calibrated flowmeter or batch total. net fresh water and net discharge"
       unit: "kg or m3 with density"
       frequency: "batch or daily"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "net fresh water and net discharge"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, water balance"
     - protocol_id: cp_degumming_chemicals
       process_id: "degumming_neutralisation"
       flow_role: "acid and alkali"
       record_type: "batch sheet and purchase-stock record"
       raw_fields: "solution mass, concentration, lot, stock change, route"
-      collection_method: "weigh scale and inventory reconciliation"
+      collection_method: "weigh scale and inventory reconciliation. active substance equals solution mass times concentration"
       unit: "kg solution and mass fraction"
       frequency: "each batch"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "active substance equals solution mass times concentration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "certificate of analysis, scale calibration, stock reconciliation"
     - protocol_id: cp_degumming_energy
       process_id: "degumming_neutralisation"
       flow_role: "electricity"
       record_type: "submeter or engineering allocation"
       raw_fields: "meter readings, operating hours, rated load, allocation driver"
-      collection_method: "submeter preferred; otherwise documented load-hour calculation"
+      collection_method: "submeter preferred; otherwise documented load-hour calculation. sum readings; allocate shared load by measured operating driver"
       unit: "kWh"
       frequency: "daily or batch"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "sum readings; allocate shared load by measured operating driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, equipment log"
     - protocol_id: cp_bleaching_materials
       process_id: "bleaching_filtration"
       flow_role: "bleaching earth"
       record_type: "batch and stock records"
       raw_fields: "charge mass, receipts, stock change, adsorbent grade"
-      collection_method: "calibrated batch scale and inventory reconciliation"
+      collection_method: "calibrated batch scale and inventory reconciliation. charges reconciled to purchase and stock movement"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "charges reconciled to purchase and stock movement"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, invoices, batch sheets"
     - protocol_id: cp_bleaching_energy
       process_id: "bleaching_filtration"
       flow_role: "electricity"
       record_type: "submeter or engineering allocation"
       raw_fields: "meter readings, operating hours, rated load, allocation driver"
-      collection_method: "submeter preferred; otherwise documented load-hour calculation"
+      collection_method: "submeter preferred; otherwise documented load-hour calculation. sum readings; allocate shared load by measured operating driver"
       unit: "kWh"
       frequency: "daily or batch"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "sum readings; allocate shared load by measured operating driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, equipment log"
     - protocol_id: cp_deodorisation_energy
       process_id: "deodorisation_finishing"
       flow_role: "steam heat and electricity"
       record_type: "steam and electricity meters"
       raw_fields: "steam mass, pressure, temperature, condensate state, electricity reading, operating time"
-      collection_method: "calibrated meters and thermodynamic conversion"
+      collection_method: "calibrated meters and thermodynamic conversion. delivered heat from measured enthalpy change; electricity from submeter"
       unit: "kg steam, MJ and kWh"
       frequency: "hourly or batch"
       temporal_coverage: "same period as product output"
       site_scope: "process line"
-      aggregation_rule: "delivered heat from measured enthalpy change; electricity from submeter"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, steam-property method, operating log"
     - protocol_id: cp_intermediate_balance
       process_id: "all_required_processes"
       flow_role: "intermediate oil"
       record_type: "tank and transfer records"
       raw_fields: "opening and closing stock, transfer mass, rework, sampling, measured separated streams"
-      collection_method: "calibrated mass flow or reconciled tanks"
+      collection_method: "calibrated mass flow or reconciled tanks. transfers reconciled across adjacent processes without double counting"
       unit: "kg"
       frequency: "each transfer and monthly close"
       temporal_coverage: "same period as product output"
       site_scope: "reporting refinery"
-      aggregation_rule: "transfers reconciled across adjacent processes without double counting"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, signed transfer record, balance closure"
     - protocol_id: cp_coproduct_waste
       process_id: "all_required_processes"
       flow_role: "co-products and wastes"
       record_type: "weigh tickets and destination records"
       raw_fields: "mass, water or oil content, classification, destination, revenue, treatment"
-      collection_method: "calibrated scale and shipment documentation"
+      collection_method: "calibrated scale and shipment documentation. sum by stream and destination, corrected only on declared commercial basis"
       unit: "kg"
       frequency: "each shipment"
       temporal_coverage: "same period as product output"
       site_scope: "reporting refinery"
-      aggregation_rule: "sum by stream and destination, corrected only on declared commercial basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "weigh tickets, invoices, waste manifests, analyses"
     - protocol_id: cp_direct_air_emissions
       process_id: "deodorisation_finishing"
       flow_role: "direct air emissions"
       record_type: "stack test or continuous measurement"
       raw_fields: "substance, concentration, dry gas flow, temperature, pressure, operating time"
-      collection_method: "accredited stack method or calibrated continuous monitor"
+      collection_method: "accredited stack method or calibrated continuous monitor. concentration times standardized gas flow times operating time"
       unit: "kg substance"
       frequency: "regulatory test or continuous"
       temporal_coverage: "representative operating state in reporting period"
       site_scope: "emission point"
-      aggregation_rule: "concentration times standardized gas flow times operating time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory report, method, detection limits, calibration"
   calculation_rules:
     - id: calculation_rule_1
@@ -867,6 +867,15 @@ dataset_production:
       output: "kg substance per kg product"
       source_ids:
         - jrc-fdm-bref-2019
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: data_quality_1
       applies_to: "Temporal representativeness"
@@ -952,19 +961,19 @@ data_sources:
     used_for: "Normalisation, yield, intermediate reconciliation and mass-balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1be8ef174bbfa8810d7e34edc974863206b8e0e5a92cf085e8719f3dee3611ca"
+  source_sha256: "sha256:10693428a40f095711dec51f701c95823ec0faa8880ad732cf58d1537800ceab"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4937"
+    - unit_id: "normative_4978"
       family: "system_boundary"
       span:
         start:
-          offset: 4937
-          line: 58
+          offset: 4978
+          line: 60
           column: 1
         end:
-          offset: 7224
-          line: 77
+          offset: 7265
+          line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Crude groundnut oil received at the refinery gate, including its water, gums, free-fatty-acid and impurity condition when known |\n| starting_condition_role | Upstream product input to the foreground refining system |\n| product_classification_scope | CPC 3.0 code 21622 for the reference output; crude groundnut oil is CPC 3.0 code 21621 |\n| recursive_input_rule | Purchased refined groundnut oil or externally processed rework entering the system is recorded as a separate product input with its supplier dataset and is not recursively reconstructed inside this PCR |\n| upstream_dataset_requirement | Link crude groundnut oil, chemicals, water, electricity, thermal energy, packaging used inside the gate, and external treatment services to geographically and technologically appropriate upstream datasets |\n| disclosure | Declare refining route, included operations, site and period, crude-oil origin and condition, product yield, rework fraction, co-product destinations, external treatment, and any omitted operation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `system_boundary_rule_1` | Core refinery foreground | Include crude-oil receipt and storage losses, degumming, route-appropriate neutralisation or physical-refining pretreatment, bleaching and filtration, deodorisation, finishing, on-site utilities directly attributable to refining, and bulk product storage through the refinery gate. | `jrc-fdm-bref-2019`; `list-pattee-2020-peanut-oil` |\n| `system_boundary_rule_2` | Upstream and downstream separation | Exclude oilseed cultivation, pressing or solvent extraction and inbound crude-oil transport from the foreground but link them as upstream datasets; exclude retail packaging, distribution, use and end-of-life. | `codex-cxs-210-1999` |\n| `system_boundary_rule_3` | Conditional operations and recursive inputs | Include soapstock splitting, condensate or scrubber handling, and wastewater treatment when operated on-site; otherwise record exported co-products, wastes, emissions, and treatment services. Treat purchased refined oil or external rework according to the declared recursive input rule. | `jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -983,12 +992,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4937
-              line: 58
+              offset: 4978
+              line: 60
               column: 1
             end:
-              offset: 4958
-              line: 58
+              offset: 4999
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1003,16 +1012,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30313"
+    - unit_id: "normative_30657"
       family: "allocation"
       span:
         start:
-          offset: 30313
-          line: 564
+          offset: 30657
+          line: 588
           column: 1
         end:
-          offset: 31490
-          line: 572
+          offset: 31834
+          line: 596
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | Multi-output refinery operations | Avoid allocation by subdivision and direct metering of degumming, bleaching, deodorisation, utilities, wastes and recovered streams wherever technically feasible. | `iso-14044-2006` |\n| `allocation_rule_2` | Soapstock, acid oil, gums and deodoriser distillate | Classify each stream from documented destination and economic value. If a saleable co-product remains after subdivision, allocate the inseparable residual burden using site-specific economic shares averaged over the representative period and report a mass-allocation sensitivity. If the stream is waste, assign treatment without co-product allocation. | `iso-14044-2006`; `jrc-fdm-bref-2019` |\n| `allocation_rule_3` | Recycling, recovery and avoided products | Do not grant an avoided-product credit solely because recovery is possible. A substitution model requires a documented receiving market, substituted product, quality relationship and separate scenario; never count the same stream as both co-product and waste. | `iso-14044-2006` |\n\n"
       headings:
@@ -1031,12 +1040,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30313
-              line: 564
+              offset: 30657
+              line: 588
               column: 1
             end:
-              offset: 30353
-              line: 564
+              offset: 30697
+              line: 588
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1051,16 +1060,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39389"
+    - unit_id: "normative_40522"
       family: "validation"
       span:
         start:
-          offset: 39389
-          line: 610
+          offset: 40522
+          line: 635
           column: 1
         end:
-          offset: 41394
-          line: 621
+          offset: 42527
+          line: 646
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | Product identity and reference flow | Confirm CPC 3.0 code 21622, the refined groundnut-oil flow UUID, Mass flow-property UUID, Units of mass unit-group UUID, 1 kg reference amount, edible quality basis and all required qualifiers. | `codex-cxs-210-1999` |\n| `validation_rule_2` | Route and boundary completeness | Verify that degumming, the declared chemical or physical route branch, bleaching, deodorisation, finishing, utilities and conditional on-site treatment are represented and that crude-oil production is linked upstream rather than counted as foreground refining. | `jrc-fdm-bref-2019`; `list-pattee-2020-peanut-oil` |\n| `validation_rule_3` | Mass and intermediate balance | Reconcile crude oil, chemicals, water and intermediate transfers with refined oil, co-products, wastes, emissions and stock changes for the reporting period; investigate and disclose residuals rather than forcing closure. | `mass-balance-identity` |\n| `validation_rule_4` | Chemicals and energy | Check solution concentration corrections, route applicability, active-substance units, electricity geography and voltage, and steam heat conversion; reject silent substitution of solution mass for active mass or steam mass for delivered heat. | `jrc-fdm-bref-2019` |\n| `validation_rule_5` | Outputs, waste and allocation | Verify each gums, soapstock, acid-oil, spent-earth and distillate destination and economic status; ensure no stream is simultaneously a co-product, waste and avoided-product credit, and reproduce allocation shares and sensitivity. | `iso-14044-2006`; `jrc-fdm-bref-2019` |\n| `validation_rule_6` | Quality, sources and estimates | Confirm saleable output meets the declared Codex or market specification, source ids resolve, source-backed ranges retain their basis, and every remaining reasoned estimate is flagged for replacement or accepted by review. | `codex-cxs-210-1999` |\n\n"
       headings:
@@ -1079,12 +1088,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39389
-              line: 610
+              offset: 40522
+              line: 635
               column: 1
             end:
-              offset: 39411
-              line: 610
+              offset: 40544
+              line: 635
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1103,207 +1112,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_4937"
+      unit_id: "normative_4978"
       source_span:
         start:
-          offset: 6144
-          line: 73
+          offset: 6185
+          line: 75
           column: 1
         end:
-          offset: 6536
-          line: 73
+          offset: 6577
+          line: 75
           column: 393
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_4937"
+      unit_id: "normative_4978"
       source_span:
         start:
-          offset: 6537
-          line: 74
+          offset: 6578
+          line: 76
           column: 1
         end:
-          offset: 6836
-          line: 74
+          offset: 6877
+          line: 76
           column: 300
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_4937"
+      unit_id: "normative_4978"
       source_span:
         start:
-          offset: 6837
-          line: 75
+          offset: 6878
+          line: 77
           column: 1
         end:
-          offset: 7222
-          line: 75
+          offset: 7263
+          line: 77
           column: 386
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_30313"
+      unit_id: "normative_30657"
       source_span:
         start:
-          offset: 30426
-          line: 568
+          offset: 30770
+          line: 592
           column: 1
         end:
-          offset: 30668
-          line: 568
+          offset: 31012
+          line: 592
           column: 243
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_30313"
+      unit_id: "normative_30657"
       source_span:
         start:
-          offset: 30669
-          line: 569
+          offset: 31013
+          line: 593
           column: 1
         end:
-          offset: 31140
-          line: 569
+          offset: 31484
+          line: 593
           column: 472
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_30313"
+      unit_id: "normative_30657"
       source_span:
         start:
-          offset: 31141
-          line: 570
+          offset: 31485
+          line: 594
           column: 1
         end:
-          offset: 31488
-          line: 570
+          offset: 31832
+          line: 594
           column: 348
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 39484
-          line: 614
+          offset: 40617
+          line: 639
           column: 1
         end:
-          offset: 39764
-          line: 614
+          offset: 40897
+          line: 639
           column: 281
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 39765
-          line: 615
+          offset: 40898
+          line: 640
           column: 1
         end:
-          offset: 40138
-          line: 615
+          offset: 41271
+          line: 640
           column: 374
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 40139
-          line: 616
+          offset: 41272
+          line: 641
           column: 1
         end:
-          offset: 40444
-          line: 616
+          offset: 41577
+          line: 641
           column: 306
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 40445
-          line: 617
+          offset: 41578
+          line: 642
           column: 1
         end:
-          offset: 40758
-          line: 617
+          offset: 41891
+          line: 642
           column: 314
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 40759
-          line: 618
+          offset: 41892
+          line: 643
           column: 1
         end:
-          offset: 41087
-          line: 618
+          offset: 42220
+          line: 643
           column: 329
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 41088
-          line: 619
+          offset: 42221
+          line: 644
           column: 1
         end:
-          offset: 41392
-          line: 619
+          offset: 42525
+          line: 644
           column: 305
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4937"
+      unit_id: "normative_4978"
       source_span:
         start:
-          offset: 4937
-          line: 58
+          offset: 4978
+          line: 60
           column: 1
         end:
-          offset: 4958
-          line: 58
+          offset: 4999
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4937"
+      unit_id: "normative_4978"
       source_span:
         start:
-          offset: 4986
-          line: 62
+          offset: 5027
+          line: 64
           column: 1
         end:
-          offset: 6071
-          line: 69
+          offset: 6112
+          line: 71
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30313"
+      unit_id: "normative_30657"
       source_span:
         start:
-          offset: 30313
-          line: 564
+          offset: 30657
+          line: 588
           column: 1
         end:
-          offset: 30353
-          line: 564
+          offset: 30697
+          line: 588
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39389"
+      unit_id: "normative_40522"
       source_span:
         start:
-          offset: 39389
-          line: 610
+          offset: 40522
+          line: 635
           column: 1
         end:
-          offset: 39411
-          line: 610
+          offset: 40544
+          line: 635
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1312,5 +1321,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1be8ef174bbfa8810d7e34edc974863206b8e0e5a92cf085e8719f3dee3611ca"
-  generated_content_sha256: "sha256:68ebae8e8757a8def2a9fd63575a1aca34bd5e26d427aa6fd771411e1c9a66c3"
+    sha256: "sha256:10693428a40f095711dec51f701c95823ec0faa8880ad732cf58d1537800ceab"
+  generated_content_sha256: "sha256:7b63c8a96edad7a20633bca59cfb2c1bd7d7ff784fd6caf35e44260550f0f642"

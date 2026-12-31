@@ -37,7 +37,7 @@ Farm production of cattle milk, production of purchased ingredients and packagin
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cheese from milk of cattle, fresh or processed `221efbce-690d-492b-9d15-79d0ac862e35` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -95,13 +95,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record cattle milk crossing the plant boundary, including accepted and rejected loads, composition, temperature, and upstream dataset identity.
 
+Source basis — per 1 kg finished cheese from the natural/fresh route.
+
 - Selected flow: Raw milk of cattle `aa8aebbb-724a-417b-8372-2dccd499ce71`
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted cattle-milk mass normalized to finished cheese output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese from the natural/fresh route
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_route_batch_balance`
 - Sources: `codex-cxs-283-1978-2024`
@@ -118,13 +120,15 @@ Record cattle milk crossing the plant boundary, including accepted and rejected 
 
 Record each ingredient separately in the data package even when this PCR groups their collection rule. Product specifications determine which cultures, enzymes, salts, water, and permitted ingredients apply.
 
+Source basis — per 1 kg finished cheese from the natural/fresh route.
+
 - Selected flow: Rennet (chymosin) `d71ffeab-e448-497c-9246-30967da0da78`; separate selected flows for cultures, salt, water, and other ingredients
 - Flow property / unit: Mass / kg
 - Amount rule: measured quantity of each ingredient issued to the batch, with concentration and active-content basis disclosed where relevant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished cheese from the natural/fresh route
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_route_batch_balance`
 - Sources: `codex-cxs-283-1978-2024`; `us-epa-ap42-9-6-1-cheese`
@@ -139,14 +143,18 @@ Record each ingredient separately in the data package even when this PCR groups 
 
 ###### Finished cattle-milk cheese (`finished_cattle_milk_cheese`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Record net conforming product mass after the full declared route, including ripening, drying, or grating losses when those operations occur before the plant gate.
+
+Output measurement — fixed reference output supported by measured batch yield.
 
 - Selected flow: Cheese from milk of cattle, fresh or processed `221efbce-690d-492b-9d15-79d0ac862e35`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output supported by measured batch yield
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_natural_route_batch_balance`
@@ -156,13 +164,15 @@ Record net conforming product mass after the full declared route, including ripe
 
 Record wet whey mass, solids content, destination, and whether it is sold, internally processed, fed, digested, or treated as wastewater.
 
+Source basis — per 1 kg finished cheese from the natural/fresh route.
+
 - Selected flow: Whey `7ee9083e-5a51-476e-b96f-1501752e169a`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-calculated whey leaving curd separation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished cheese from the natural/fresh route
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_natural_route_batch_balance`
 - Sources: `us-epa-ap42-9-6-1-cheese`; `eu-2019-2031-fdm-bat`
@@ -181,13 +191,15 @@ Record wet whey mass, solids content, destination, and whether it is sold, inter
 
 Keep food-grade co-products separate from waste. Record off-spec solids and their destination only when they are not recovered as a product.
 
+Source basis — per 1 kg finished cheese from the natural/fresh route.
+
 - Selected flow: route- and destination-specific waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejects, trimmings, floor loss, and unrecovered product solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese from the natural/fresh route
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_route_batch_balance`
 - Sources:
@@ -212,13 +224,15 @@ Keep food-grade co-products separate from waste. Record off-spec solids and thei
 
 Record each natural-cheese input and link its upstream dataset without recursively embedding this PCR in the processed-cheese foreground process.
 
+Source basis — per 1 kg finished processed cheese.
+
 - Selected flow: Cheese from milk of cattle, fresh or processed `221efbce-690d-492b-9d15-79d0ac862e35`
 - Flow property / unit: Mass / kg
 - Amount rule: measured natural-cheese mass charged to the processed-cheese batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished processed cheese
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processed_route_batch_balance`
 - Sources: `us-epa-ap42-9-6-1-cheese`
@@ -235,13 +249,15 @@ Record each natural-cheese input and link its upstream dataset without recursive
 
 Record every formulation component separately with concentration and dry-matter basis. Do not infer permitted ingredients from this PCR; use the applicable product specification and jurisdiction.
 
+Source basis — per 1 kg finished processed cheese.
+
 - Selected flow: separate route-specific product flows for each formulation component
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch formulation quantity for each component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished processed cheese
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processed_route_batch_balance`
 - Sources: `us-epa-ap42-9-6-1-cheese`
@@ -263,7 +279,7 @@ Record net conforming processed cheese after blending, melting/emulsification, f
 - Amount rule: fixed reference output supported by measured batch yield
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_processed_route_batch_balance`
@@ -275,13 +291,15 @@ Record net conforming processed cheese after blending, melting/emulsification, f
 
 Record cleaned rinds, trimmings, start-up losses, and off-spec product by destination; exclude internally reworked material from waste and disclose rework.
 
+Source basis — per 1 kg finished processed cheese.
+
 - Selected flow: route- and destination-specific waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured non-reworked solid loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished processed cheese
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_processed_route_batch_balance`
 - Sources: `us-epa-ap42-9-6-1-cheese`
@@ -306,13 +324,15 @@ Record cleaned rinds, trimmings, start-up losses, and off-spec product by destin
 
 Record electricity, fuels, purchased steam, and recovered heat as separate carriers. Allocate shared site utilities using metering or a documented causal driver.
 
+Source basis — per 1 kg finished cheese at plant gate.
+
 - Selected flow: geography- and carrier-specific electricity, fuel, or steam flow
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: metered or invoice-reconciled carrier-specific use attributable to the declared cheese route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese at plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utility_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -329,13 +349,15 @@ Record electricity, fuels, purchased steam, and recovered heat as separate carri
 
 Record product water, brine make-up, cooling water make-up, cleaning-in-place water, and other water uses separately when meters or engineering balances permit.
 
+Source basis — per 1 kg finished cheese at plant gate.
+
 - Selected flow: geography- and source-specific water supply flow
 - Flow property / unit: Mass or Volume / kg or m3
 - Amount rule: metered water intake minus demonstrably unrelated site uses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese at plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_wastewater_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -352,13 +374,15 @@ Record product water, brine make-up, cooling water make-up, cleaning-in-place wa
 
 Record each primary, secondary, and tertiary packaging material by material type and distinguish reusable transport packaging.
 
+Source basis — per 1 kg packaged finished cheese; zero for declared unpackaged product.
+
 - Selected flow: material- and geography-specific packaging flow
 - Flow property / unit: Mass / kg
 - Amount rule: packaging bill of materials reconciled to packed product output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged finished cheese; zero for declared unpackaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `us-epa-ap42-9-6-1-cheese`
@@ -385,13 +409,15 @@ Record each primary, secondary, and tertiary packaging material by material type
 
 Record wastewater volume or mass, destination, and measured pollutant data; keep recovered whey and saleable solids out of wastewater.
 
+Source basis — per 1 kg finished cheese at plant gate.
+
 - Selected flow: treatment- and destination-specific wastewater flow
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered discharge or validated water balance, net of separately reused water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese at plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_wastewater_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -408,13 +434,15 @@ Record wastewater volume or mass, destination, and measured pollutant data; keep
 
 Record discarded packaging, spent filters, cleaning-agent containers, and sludge by treatment destination; do not merge them with wastewater or product losses.
 
+Source basis — per 1 kg finished cheese at plant gate.
+
 - Selected flow: material- and treatment-specific waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or waste-contractor-recorded mass by waste class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese at plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_wastewater_records`
 - Sources:
@@ -433,13 +461,15 @@ Record discarded packaging, spent filters, cleaning-agent containers, and sludge
 
 Record refrigerant losses and measured or calculated on-site combustion emissions as separate elementary flows with the selected refrigerant or fuel-specific emission factor.
 
+Source basis — per 1 kg finished cheese at plant gate.
+
 - Selected flow: substance- and compartment-specific elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: refrigerant inventory balance and fuel-specific monitored or calculated emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished cheese at plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utility_records`
 - Sources:
@@ -468,11 +498,11 @@ Record refrigerant losses and measured or calculated on-site combustion emission
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_natural_route_batch_balance` | natural_cheese_manufacture | dairy inputs, ingredients, cheese, whey, and solid losses | batch production and laboratory records | batch id; cattle-milk kg; composition; ingredient kg; cheese kg; whey kg; reject kg; moisture/FDM; timestamps | calibrated tanks/scales reconciled with batch sheets and laboratory results | kg and composition units | each batch | representative continuous 12-month period or all batches in declared campaign | all included natural/fresh cheese lines | sum accepted flows by product, apply rework consistently, and normalize to conforming cheese kg | meter/scale calibration, batch reconciliation, laboratory methods, and signed yield review |
-| `cp_processed_route_batch_balance` | processed_cheese_manufacture | natural cheese, formulation ingredients, finished product, and losses | formulation and batch records | batch id; input cheese kg; component kg; rework kg; output kg; reject kg; formulation; timestamps | calibrated scales and recipe system reconciled to packed output | kg | each batch | representative continuous 12-month period or all batches in declared campaign | all included processed-cheese lines | sum non-reworked inputs and outputs by product and normalize to conforming output kg | scale calibration, approved formulation, batch reconciliation, and release record |
-| `cp_site_utility_records` | site_utilities_cleaning_and_dispatch | electricity, fuels, steam, refrigeration, and direct emissions | meter, invoice, fuel, and refrigerant records | carrier; meter id; quantity; unit; period; allocation driver; refrigerant charge/addition/recovery | calibrated submeter where available, otherwise invoice reconciliation and documented engineering allocation | kWh; MJ; kg | monthly with annual reconciliation | same period as production data, normally 12 consecutive months | included plant and attributable shared services | subtract unrelated loads, allocate shared loads by causal driver, and normalize by product output | meter calibration, invoice totals, fuel records, and refrigerant service logs |
-| `cp_cleaning_water_wastewater_records` | site_utilities_cleaning_and_dispatch | water, cleaning chemicals, wastewater, and support waste | meter, chemical issue, discharge, and waste-contractor records | water source; intake; reuse; discharge; cleaning chemical kg; COD/BOD/TSS where available; waste class; destination; period | meters and invoices reconciled by water balance; representative effluent sampling | m3; kg; mg/L | daily or batch capture with monthly aggregation | same period as production data, normally 12 consecutive months | included plant and attributable wastewater system | water intake - reusable/product water = discharge + evaporation/other documented losses; normalize by raw-material and cheese mass | meter calibration, balance closure, sampling plan, laboratory accreditation, and disposal receipts |
-| `cp_packaging_records` | site_utilities_cleaning_and_dispatch | primary, secondary, and tertiary packaging | packaging bill of materials and issue records | packaging item; material; unit mass; units issued; returns; product kg | approved bill of materials reconciled with warehouse issues and packed output | kg | each packaging specification and monthly issue reconciliation | same period as packed production | all packaging supplied with or used to dispatch the declared product | net packaging issued less reusable returns, divided by packed product kg | supplier specification, unit-mass check, and warehouse reconciliation |
+| `cp_natural_route_batch_balance` | natural_cheese_manufacture | dairy inputs, ingredients, cheese, whey, and solid losses | batch production and laboratory records | batch id; cattle-milk kg; composition; ingredient kg; cheese kg; whey kg; reject kg; moisture/FDM; timestamps | calibrated tanks/scales reconciled with batch sheets and laboratory results. sum accepted flows by product, apply rework consistently, and normalize to conforming cheese kg | kg and composition units | each batch | representative continuous 12-month period or all batches in declared campaign | all included natural/fresh cheese lines | per 1 kg reference flow | meter/scale calibration, batch reconciliation, laboratory methods, and signed yield review |
+| `cp_processed_route_batch_balance` | processed_cheese_manufacture | natural cheese, formulation ingredients, finished product, and losses | formulation and batch records | batch id; input cheese kg; component kg; rework kg; output kg; reject kg; formulation; timestamps | calibrated scales and recipe system reconciled to packed output. sum non-reworked inputs and outputs by product and normalize to conforming output kg | kg | each batch | representative continuous 12-month period or all batches in declared campaign | all included processed-cheese lines | per 1 kg reference flow | scale calibration, approved formulation, batch reconciliation, and release record |
+| `cp_site_utility_records` | site_utilities_cleaning_and_dispatch | electricity, fuels, steam, refrigeration, and direct emissions | meter, invoice, fuel, and refrigerant records | carrier; meter id; quantity; unit; period; allocation driver; refrigerant charge/addition/recovery | calibrated submeter where available, otherwise invoice reconciliation and documented engineering allocation. subtract unrelated loads, allocate shared loads by causal driver, and normalize by product output | kWh; MJ; kg | monthly with annual reconciliation | same period as production data, normally 12 consecutive months | included plant and attributable shared services | per 1 kg reference flow | meter calibration, invoice totals, fuel records, and refrigerant service logs |
+| `cp_cleaning_water_wastewater_records` | site_utilities_cleaning_and_dispatch | water, cleaning chemicals, wastewater, and support waste | meter, chemical issue, discharge, and waste-contractor records | water source; intake; reuse; discharge; cleaning chemical kg; COD/BOD/TSS where available; waste class; destination; period | meters and invoices reconciled by water balance; representative effluent sampling. water intake - reusable/product water = discharge + evaporation/other documented losses; normalize by raw-material and cheese mass | m3; kg; mg/L | daily or batch capture with monthly aggregation | same period as production data, normally 12 consecutive months | included plant and attributable wastewater system | per 1 kg reference flow | meter calibration, balance closure, sampling plan, laboratory accreditation, and disposal receipts |
+| `cp_packaging_records` | site_utilities_cleaning_and_dispatch | primary, secondary, and tertiary packaging | packaging bill of materials and issue records | packaging item; material; unit mass; units issued; returns; product kg | approved bill of materials reconciled with warehouse issues and packed output. net packaging issued less reusable returns, divided by packed product kg | kg | each packaging specification and monthly issue reconciliation | same period as packed production | all packaging supplied with or used to dispatch the declared product | per 1 kg reference flow | supplier specification, unit-mass check, and warehouse reconciliation |
 
 ### Calculation Rules
 
@@ -483,6 +513,8 @@ Record refrigerant losses and measured or calculated on-site combustion emission
 | `calculate_bat_energy_indicator` | cheese-dominant installation | annual carrier energy converted to MWh / annual tonnes of raw materials; compare 0.10-0.22 MWh/t raw materials only when cheese is at least 80% of production and the BAT applicability note is met | annual energy by carrier; annual raw-material tonnes | contextual BAT energy indicator and variance explanation | `eu-2019-2031-fdm-bat` |
 | `calculate_bat_wastewater_indicator` | cheese-dominant installation | annual wastewater discharge m3 / annual tonnes of raw materials; compare 0.75-2.5 m3/t raw materials only when cheese is at least 80% of production | annual wastewater discharge; annual raw-material tonnes | contextual BAT wastewater indicator and variance explanation | `eu-2019-2031-fdm-bat` |
 | `calculate_allocation_factors` | multifunctional operations | allocation factor = declared causal physical quantity or other justified allocation variable for each co-product / sum of that variable across co-products | co-product quantities; physical-property or price evidence | allocation factors summing to 1 for the allocated burden | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use finished_cattle_milk_cheese for natural cheese or finished_processed_cheese for processed cheese. Retain the actual natural cheese feed when further processed. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -41,7 +41,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 包装冷藏羊肝净质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 新鲜、冷藏或冷冻的羊食用内脏 `1f8ad4d0-18e1-4ee6-8006-0d578c5e07eb` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | species=Ovis aries; tissue=liver; temperature_state=chilled; gate_core_temperature=0–3 °C; freezing_history=never_frozen; slaughter_route=integrated_slaughterhouse; chilling_route=forced_air_R717; wastewater_route=off_site_treatment; packaging=LDPE_film_and_corrugated_fibreboard; net_mass_excludes_packaging=true |
 
 构建前景数据包时，每项必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。天工宽口径流身份不授权跨器官或跨温度状态平均。
+
+计量口径　1,000 kg 包装冷藏羊肝净质量
 
 ## 4. 计量与单位规则
 
@@ -108,12 +110,14 @@ sync_with: pcr.en-US.md
 
 跨越屠宰场大门的活羊按经核实的羊种特定活重记录，并关联上游养殖与入厂运输数据集。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Live sheep
 - 流属性/单位： Mass / kg live weight
 - 数量规则： verified receiving-scale live weight for sheep slaughtered in the reporting period
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_mass_outputs`
@@ -123,12 +127,14 @@ sync_with: pcr.en-US.md
 
 仅记录屠宰与去内脏作业使用的饮用水；清洁消毒用水归入 `equipment_sanitation`。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 饮用水
 - 流属性/单位： Volume / m3
 - 数量规则： dedicated meter or documented meter allocation for slaughter and evisceration
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_utilities`
@@ -138,12 +144,14 @@ sync_with: pcr.en-US.md
 
 记录屠宰区、去内脏线及其直接相关设备的输入有功电量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： sub-metered electricity or documented allocation from the facility import meter
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_utilities`
@@ -152,12 +160,14 @@ sync_with: pcr.en-US.md
 
 本路线使用集中供应的外购热水提供热服务，不使用现场燃烧。
 
+计算依据　delivered thermal-energy meter or `calc_hot_water_energy` from foreground records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 外购热水
 - 流属性/单位： Energy / MJ
-- 数量规则： delivered thermal-energy meter or `calc_hot_water_energy` from foreground records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_utilities`
@@ -174,12 +184,14 @@ sync_with: pcr.en-US.md
 
 将可销售整修胴体质量与所有内脏和副产物输出分开记录。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： 整修羊胴体
 - 流属性/单位： Mass / kg
 - 数量规则： calibrated hot- or cold-carcass weight with the weighing state disclosed
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_mass_outputs`
@@ -188,12 +200,14 @@ sync_with: pcr.en-US.md
 
 在此转移点，羊肝、羊心、羊肺和气管仍是物理上一体处理的红内脏组合；下一过程再分离各组织。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sheep red-offal pluck
 - 流属性/单位： Mass / kg
 - 数量规则： measured pluck mass transferred to `liver_separation_trimming`
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_mass_outputs`
@@ -203,12 +217,14 @@ sync_with: pcr.en-US.md
 
 单独记录可销售羊皮的质量与去向。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： 羊皮
 - 流属性/单位： Mass / kg
 - 数量规则： measured dispatched sheepskin mass
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_mass_outputs`
@@ -217,12 +233,14 @@ sync_with: pcr.en-US.md
 
 仅记录在封闭系统中收集并作为共产品出售或转移的羊血；进入废水的血液由污染物测量反映。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： Recovered sheep blood
 - 流属性/单位： Mass / kg
 - 数量规则： measured collected blood dispatched as co-product
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_mass_outputs`
@@ -234,12 +252,14 @@ sync_with: pcr.en-US.md
 
 按湿质量与实际去向记录移除的胃肠内容物。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sheep paunch contents waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured container mass net of tare
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_wastes`
@@ -249,12 +269,14 @@ sync_with: pcr.en-US.md
 
 将屠宰产生的判废或不可食固体组织与胃肠内容物及器官线修整物分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Inedible sheep slaughter trim waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured waste-container mass net of tare
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_wastes`
@@ -263,12 +285,14 @@ sync_with: pcr.en-US.md
 
 记录场外污水管网转移边界处的液体体积；下列污染物负荷是该载体的组分，不是额外载体质量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Slaughter wastewater to off-site treatment
 - 流属性/单位： Volume / m3
 - 数量规则： effluent meter volume assigned to slaughter and evisceration
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -278,12 +302,14 @@ sync_with: pcr.en-US.md
 
 将化学需氧量作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and COD concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Chemical oxygen demand in slaughter wastewater
 - 流属性/单位： Mass / kg COD
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -293,12 +319,14 @@ sync_with: pcr.en-US.md
 
 将总氮作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total nitrogen in slaughter wastewater
 - 流属性/单位： Mass / kg N
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -308,12 +336,14 @@ sync_with: pcr.en-US.md
 
 将总磷作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total phosphorus in slaughter wastewater
 - 流属性/单位： Mass / kg P
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -323,12 +353,14 @@ sync_with: pcr.en-US.md
 
 将总悬浮固体作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and TSS concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total suspended solids in slaughter wastewater
 - 流属性/单位： Mass / kg TSS
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -338,12 +370,14 @@ sync_with: pcr.en-US.md
 
 将油脂作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Oil and grease in slaughter wastewater
 - 流属性/单位： Mass / kg
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_slaughter_wastewater`
@@ -361,12 +395,14 @@ sync_with: pcr.en-US.md
 
 使用 `red_offal_pluck` 报告的同一批次关联组合质量，不重复加入上游负担。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sheep red-offal pluck
 - 流属性/单位： Mass / kg
 - 数量规则： batch-linked measured transfer mass equal to `red_offal_pluck`
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -376,12 +412,14 @@ sync_with: pcr.en-US.md
 
 记录分配给该生产线的输送机、作业照明与动力修整设备用电。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： sub-metered electricity or documented allocation from the facility import meter
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -398,12 +436,14 @@ sync_with: pcr.en-US.md
 
 记录经兽医处置、组织分离和可见缺陷修整后接收的羊肝。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 修整后生羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： calibrated scale mass after trimming and before washing
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -413,12 +453,14 @@ sync_with: pcr.en-US.md
 
 单独记录羊心输出，严禁与羊肝平均。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： 可食用羊心
 - 流属性/单位： Mass / kg
 - 数量规则： measured accepted heart mass and destination
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -428,12 +470,14 @@ sync_with: pcr.en-US.md
 
 单独记录羊肺及其实际食品、饲料或炼制去向。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： 羊肺
 - 流属性/单位： Mass / kg
 - 数量规则： measured lungs mass and destination
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -443,12 +487,14 @@ sync_with: pcr.en-US.md
 
 单独记录气管及其实际去向。
 
+原始记录基准　每个屠宰报告期及每 1,000 kg 参考产品。
+
 - 选定流： 羊气管
 - 流属性/单位： Mass / kg
 - 数量规则： measured trachea mass and destination
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每个屠宰报告期及每 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -459,12 +505,14 @@ sync_with: pcr.en-US.md
 
 将移除的血管、结缔组织及其他不可销售羊肝修整物与整肝拒收分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Inedible sheep liver trim waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured trim-container mass net of tare
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -473,12 +521,14 @@ sync_with: pcr.en-US.md
 
 将宰后处置后整只或部分拒收的羊肝与常规修整物分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Rejected sheep liver waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured rejected-liver mass and recorded disposition reason
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_separation_outputs`
@@ -496,12 +546,14 @@ sync_with: pcr.en-US.md
 
 使用与 `trimmed_raw_sheep_liver` 相同的批次关联质量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 修整后生羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： batch-linked measured transfer mass equal to `trimmed_raw_sheep_liver`
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_washing_mass_water`
@@ -510,12 +562,14 @@ sync_with: pcr.en-US.md
 
 只使用饮用水，并记录服务于羊肝清洗线的水表。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 饮用水
 - 流属性/单位： Volume / m3
 - 数量规则： dedicated washing-line meter volume
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_washing_mass_water`
@@ -525,12 +579,14 @@ sync_with: pcr.en-US.md
 
 记录专用清洗泵和生产线设备用电。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： sub-metered electricity or documented allocation from the facility import meter
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_washing_mass_water`
@@ -547,12 +603,14 @@ sync_with: pcr.en-US.md
 
 记录饮用水清洗后、冷却前，按声明沥水时间得到的羊肝质量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 清洗后生羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： calibrated drained-product mass after the declared drip time
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_washing_mass_water`
@@ -563,12 +621,14 @@ sync_with: pcr.en-US.md
 
 记录污水转移边界处的清洗废水体积；各组分负荷在独立卡片中报告。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Liver-washing wastewater to off-site treatment
 - 流属性/单位： Volume / m3
 - 数量规则： dedicated effluent meter or validated water-balance volume
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_washing_wastewater`
@@ -578,12 +638,14 @@ sync_with: pcr.en-US.md
 
 将化学需氧量作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and COD concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Chemical oxygen demand in liver-washing wastewater
 - 流属性/单位： Mass / kg COD
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_washing_wastewater`
@@ -593,12 +655,14 @@ sync_with: pcr.en-US.md
 
 将总氮作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total nitrogen in liver-washing wastewater
 - 流属性/单位： Mass / kg N
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_washing_wastewater`
@@ -608,12 +672,14 @@ sync_with: pcr.en-US.md
 
 将总磷作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total phosphorus in liver-washing wastewater
 - 流属性/单位： Mass / kg P
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_washing_wastewater`
@@ -623,12 +689,14 @@ sync_with: pcr.en-US.md
 
 将总悬浮固体作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and TSS concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total suspended solids in liver-washing wastewater
 - 流属性/单位： Mass / kg TSS
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_washing_wastewater`
@@ -638,12 +706,14 @@ sync_with: pcr.en-US.md
 
 将油脂作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Oil and grease in liver-washing wastewater
 - 流属性/单位： Mass / kg
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_washing_wastewater`
@@ -661,12 +731,14 @@ sync_with: pcr.en-US.md
 
 使用与 `washed_sheep_liver` 相同的批次关联质量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 清洗后生羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： batch-linked measured transfer mass equal to `washed_sheep_liver`
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_energy_temperature`
@@ -675,12 +747,14 @@ sync_with: pcr.en-US.md
 
 记录压缩机、风机、泵及分配的冷藏暂存用电，不包括其他设施制冷负荷。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： refrigeration sub-meter energy allocated by measured liver chamber load and holding time
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_energy_temperature`
@@ -689,12 +763,14 @@ sync_with: pcr.en-US.md
 
 锁定的集中制冷系统使用无水氨（R717）；依据年度制冷剂平衡记录归属于本产品路线的补充量。
 
+计算依据　`calc_refrigerant_loss` allocated by metered refrigeration electricity share。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Anhydrous ammonia refrigerant (R717)
 - 流属性/单位： Mass / kg
-- 数量规则： `calc_refrigerant_loss` allocated by metered refrigeration electricity share
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_refrigerant_inventory`
@@ -711,12 +787,14 @@ sync_with: pcr.en-US.md
 
 记录强制风冷后、包装前的批次质量和核心温度读数。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 冷藏羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： calibrated mass of lots meeting 0–3 °C core-temperature and never-frozen criteria
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_chilling_energy_temperature`
@@ -730,12 +808,14 @@ sync_with: pcr.en-US.md
 
 按补充投入相同的封闭制冷剂库存计算 R717 损失；不得使用集合式制冷剂卡。
 
+计算依据　`calc_refrigerant_loss` allocated by metered refrigeration electricity share。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Ammonia to air from R717 refrigeration leakage
 - 流属性/单位： Mass / kg NH3
-- 数量规则： `calc_refrigerant_loss` allocated by metered refrigeration electricity share
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 技术特定 (`technology_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_refrigerant_inventory`
@@ -750,12 +830,14 @@ sync_with: pcr.en-US.md
 
 使用与 `chilled_sheep_liver` 相同的合格批次质量。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 冷藏羊肝
 - 流属性/单位： Mass / kg
 - 数量规则： batch-linked measured transfer mass equal to `chilled_sheep_liver`
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_materials`
@@ -764,12 +846,14 @@ sync_with: pcr.en-US.md
 
 记录扣除退回未用库存后的低密度聚乙烯薄膜，不得与纸板合并。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 低密度聚乙烯薄膜
 - 流属性/单位： Mass / kg
 - 数量规则： opening inventory plus receipts minus closing inventory minus separately measured trim waste
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_packaging_materials`
@@ -779,12 +863,14 @@ sync_with: pcr.en-US.md
 
 将瓦楞纸板包装箱质量与 LDPE 薄膜分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 瓦楞纸板
 - 流属性/单位： Mass / kg
 - 数量规则： opening inventory plus receipts minus closing inventory minus separately measured trim waste
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_packaging_materials`
@@ -794,12 +880,14 @@ sync_with: pcr.en-US.md
 
 记录封口、贴标和纸箱搬运用电。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： packaging-line sub-meter or documented equipment-runtime calculation
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_energy`
@@ -816,12 +904,14 @@ sync_with: pcr.en-US.md
 
 这是唯一参考产品行；1,000 kg 为不含 LDPE 与纸板皮重的羊肝净质量。
 
+产出计量　1,000 kg net packaged chilled sheep liver。
+
 - 选定流：新鲜、冷藏或冷冻的羊食用内脏 `1f8ad4d0-18e1-4ee6-8006-0d578c5e07eb`
 - 流属性/单位： Mass / kg
-- 数量规则： 1,000 kg net packaged chilled sheep liver
+- 数量规则： 1000 kg
 - 数值来源模式： 固定值 (`fixed_value`)
 - 适用范围： 产品特定 (`product_specific`)
-- 归一化基准： 1,000 kg 参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 身份参考 (`identity_reference`)
 
@@ -831,12 +921,14 @@ sync_with: pcr.en-US.md
 
 将 LDPE 薄膜修边和拒收薄膜与纸板废物分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Low-density polyethylene packaging trim waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured waste-bin mass net of tare
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_waste`
@@ -845,12 +937,14 @@ sync_with: pcr.en-US.md
 
 将破损纸箱和纸板修边与 LDPE 废物分开记录。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Corrugated-fibreboard packaging waste
 - 流属性/单位： Mass / kg
 - 数量规则： measured waste-bin mass net of tare
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_packaging_waste`
@@ -867,12 +961,14 @@ sync_with: pcr.en-US.md
 
 记录整个前景路线清洗和最终漂洗使用的冷饮用水。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 饮用水
 - 流属性/单位： Volume / m3
 - 数量规则： sanitation meter volume or event-level measured volume
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_inputs`
@@ -882,12 +978,14 @@ sync_with: pcr.en-US.md
 
 将外购热水热能与冷水、电力分开记录。
 
+计算依据　delivered thermal-energy meter or `calc_hot_water_energy` from event records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 外购热水
 - 流属性/单位： Energy / MJ
-- 数量规则： delivered thermal-energy meter or `calc_hot_water_energy` from event records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_inputs`
@@ -897,12 +995,14 @@ sync_with: pcr.en-US.md
 
 记录清洁消毒泵、泡沫设备及相关设备用电。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： 电网电力
 - 流属性/单位： Energy / kWh
 - 数量规则： sanitation sub-meter or documented equipment-runtime calculation
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_inputs`
@@ -911,12 +1011,14 @@ sync_with: pcr.en-US.md
 
 锁定路线使用一种氢氧化钠配方碱性清洁剂；分别记录溶液质量与浓度。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sodium-hydroxide-based alkaline detergent solution
 - 流属性/单位： Mass / kg solution
 - 数量规则： purchase and issue records reconciled to sanitation events
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_inputs`
@@ -926,12 +1028,14 @@ sync_with: pcr.en-US.md
 
 锁定路线在清洗后使用一种次氯酸钠配方溶液；分别记录溶液质量与有效氯浓度。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sodium hypochlorite disinfectant solution
 - 流属性/单位： Mass / kg solution
 - 数量规则： purchase and issue records reconciled to sanitation events
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_inputs`
@@ -951,12 +1055,14 @@ sync_with: pcr.en-US.md
 
 记录污水转移边界处的清洁消毒废水体积；各污染物负荷为独立卡片。
 
+原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Sanitation wastewater to off-site treatment
 - 流属性/单位： Volume / m3
 - 数量规则： dedicated effluent meter or validated water-balance volume
 - 数值来源模式： 前景记录 (`foreground_record`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 采集记录 (`collected_record`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -966,12 +1072,14 @@ sync_with: pcr.en-US.md
 
 将化学需氧量作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and COD concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Chemical oxygen demand in sanitation wastewater
 - 流属性/单位： Mass / kg COD
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and COD concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -981,12 +1089,14 @@ sync_with: pcr.en-US.md
 
 将总氮作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total nitrogen in sanitation wastewater
 - 流属性/单位： Mass / kg N
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-nitrogen concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -996,12 +1106,14 @@ sync_with: pcr.en-US.md
 
 将总磷作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total phosphorus in sanitation wastewater
 - 流属性/单位： Mass / kg P
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-phosphorus concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -1011,12 +1123,14 @@ sync_with: pcr.en-US.md
 
 将总悬浮固体作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and TSS concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total suspended solids in sanitation wastewater
 - 流属性/单位： Mass / kg TSS
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and TSS concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -1026,12 +1140,14 @@ sync_with: pcr.en-US.md
 
 将油脂作为转移至场外废水中的独立污染物负荷记录。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Oil and grease in sanitation wastewater
 - 流属性/单位： Mass / kg
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and oil-and-grease concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -1041,12 +1157,14 @@ sync_with: pcr.en-US.md
 
 因锁定路线使用次氯酸钠，故单独记录总余氯负荷。
 
+计算依据　`calc_wastewater_pollutant_load` using matched volume and total-residual-chlorine concentration records。原始记录基准　每 1,000 kg 包装冷藏羊肝。
+
 - 选定流： Total residual chlorine in sanitation wastewater
 - 流属性/单位： Mass / kg as Cl2
-- 数量规则： `calc_wastewater_pollutant_load` using matched volume and total-residual-chlorine concentration records
+- 数量规则： 按上列计算依据确定本行交换量，换算为每 1000 kg 合格产出的数量，只折算一次。
 - 数值来源模式： 计算值 (`calculated_value`)
 - 适用范围： 场址特定 (`site_specific`)
-- 归一化基准： 每 1,000 kg 包装冷藏羊肝
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： 参考流 (`reference_flow`)
 - 证据类型： 由采集数据计算 (`calculated_from_collection`)
 - 采集协议： `cp_sanitation_wastewater`
@@ -1067,24 +1185,26 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_mass_outputs` | `slaughter_evisceration` | live sheep and joint-product masses | receiving, scale and dispatch records | batch_id; slaughter_date; live_weight_kg; carcass_mass_kg; pluck_mass_kg; sheepskin_mass_kg; recovered_blood_mass_kg; scale_id; weighing_state | calibrated scales linked by slaughter batch | kg | every slaughter batch | 完整报告期 | target slaughterhouse | sum each atomic output by row_id; preserve batch links | calibration certificates; receiving tickets; dispatch records; reconciliation sign-off |
-| `cp_slaughter_utilities` | `slaughter_evisceration` | water, electricity and purchased hot water | meter records | timestamp; meter_id; potable_water_m3; grid_electricity_kWh; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; allocation_driver | dedicated meters; documented meter allocation only when no sub-meter exists | m3; kWh; MJ; °C | 每日或更高频 | 完整报告期 | slaughter and evisceration line | sum readings by utility; subtract verified non-route loads | meter calibration; invoices; allocation worksheet |
-| `cp_slaughter_wastes` | `slaughter_evisceration` | paunch contents and inedible trim | waste container and consignment records | date; batch_id; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | calibrated container scale and waste consignment record | kg | every consignment | 完整报告期 | slaughter floor | sum net mass separately by row_id and destination | scale checks; waste manifests; contractor receipts |
-| `cp_slaughter_wastewater` | `slaughter_evisceration` | wastewater carrier and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to effluent volume | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | 完整报告期 | slaughter wastewater substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
-| `cp_separation_outputs` | `liver_separation_trimming` | pluck input, tissue outputs, trim, rejection and electricity | batch scale, disposition and meter records | batch_id; pluck_input_kg; trimmed_liver_kg; heart_kg; lungs_kg; trachea_kg; inedible_trim_kg; rejected_liver_kg; rejection_reason; destination; electricity_kWh | calibrated scales, veterinary disposition records and sub-meter | kg; kWh | 每批次; electricity 每日或更高频 | 完整报告期 | red-offal separation line | sum each atomic row_id; reconcile tissue outputs and wastes to pluck input | scale calibration; inspection record; signed mass-balance review |
-| `cp_washing_mass_water` | `liver_washing` | liver mass, potable water and electricity | batch scale and meter records | batch_id; trimmed_liver_input_kg; washed_liver_drained_kg; drip_time_min; potable_water_m3; electricity_kWh; meter_id | calibrated scales and dedicated meters | kg; min; m3; kWh | 每批次; meters 每日或更高频 | 完整报告期 | liver washing line | sum by row_id; preserve batch transfer equality | calibration records; potable-water compliance record; batch sheet |
-| `cp_washing_wastewater` | `liver_washing` | washing wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to washing volume | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | 完整报告期 | liver washing substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
-| `cp_chilling_energy_temperature` | `air_chilling_cold_holding` | liver mass, electricity, temperature and holding time | batch, sub-meter and temperature logger records | lot_id; washed_liver_input_kg; chilled_liver_output_kg; chamber_id; entry_time; release_time; holding_hours; core_temperature_C; air_temperature_C; electricity_kWh; freezing_deviation | calibrated core probes, continuous air logger and refrigeration sub-meter | kg; h; °C; kWh | 每批产品; continuous temperature | 完整报告期 | R717 liver chilling chamber | accept only lots with all release core readings 0–3 °C and no freezing; sum route electricity | probe calibration; logger audit trail; sub-meter calibration; deviation log |
-| `cp_refrigerant_inventory` | `air_chilling_cold_holding` | R717 replenishment and air loss | refrigerant inventory and service records | period_start; opening_charge_kg; purchases_kg; transfers_in_kg; closing_charge_kg; recovered_kg; returned_kg; transfers_out_kg; service_event; total_refrigeration_kWh; liver_route_refrigeration_kWh | closed annual refrigerant mass balance reconciled to service invoices | kg; kWh | 每次维保事件及年度结算 | 与产品数据集相同的报告期 | central R717 system and liver-route allocation | calculate total loss with `calc_refrigerant_loss`; allocate by metered refrigeration electricity share | technician records; purchase invoices; recovery receipts; signed balance |
-| `cp_packaging_materials` | `primary_packaging` | chilled liver, LDPE and fibreboard | batch and material inventory records | lot_id; chilled_liver_input_kg; packaged_net_liver_kg; material_row_id; opening_stock_kg; receipts_kg; closing_stock_kg; returned_stock_kg; trim_waste_kg | calibrated product scale and material inventory reconciliation | kg | 每批产品; material inventory monthly | 完整报告期 | liver packaging line | calculate consumption separately by material row_id; exclude packaging tare from reference mass | scale calibration; purchase invoices; stock count; reconciliation worksheet |
-| `cp_packaging_energy` | `primary_packaging` | packaging electricity | meter or equipment-runtime records | date; meter_id; electricity_kWh; equipment_id; rated_power_kW; runtime_h; allocation_driver | line sub-meter; runtime calculation only if sub-meter unavailable | kWh; kW; h | 每日或更高频 | 完整报告期 | liver packaging line | sum sub-meter; otherwise sum rated_power_kW * runtime_h with disclosed load factor from measured evidence | meter check; equipment log; calculation review |
-| `cp_packaging_waste` | `primary_packaging` | LDPE and fibreboard waste | waste-bin and consignment records | date; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | dedicated labelled bins and calibrated scale | kg | every waste removal | 完整报告期 | liver packaging line | sum net mass separately by material row_id | scale check; waste manifest; bin labelling audit |
-| `cp_sanitation_inputs` | `equipment_sanitation` | water, hot water, electricity, detergent and disinfectant | sanitation event, meter and chemical issue records | event_id; start_time; end_time; potable_water_m3; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; electricity_kWh; detergent_solution_kg; detergent_NaOH_mass_fraction; hypochlorite_solution_kg; available_chlorine_mass_fraction; covered_area | event-level meters and reconciled chemical issue records | m3; MJ; °C; kWh; kg solution; mass fraction | 每次清洁消毒事件 | 完整报告期 | all route equipment and rooms | sum each atomic input; retain concentration and covered-area evidence | sanitation log; meter calibration; supplier certificate; stock reconciliation |
-| `cp_sanitation_wastewater` | `equipment_sanitation` | sanitation wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; residual_chlorine_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to sanitation volume; grab sample for residual chlorine when method requires | m3; mg/L | representative sample per sanitation regime and permit frequency, whichever is stricter | 完整报告期 | sanitation substream before sewer mixing | calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_slaughter_mass_outputs` | `slaughter_evisceration` | live sheep and joint-product masses | receiving, scale and dispatch records | batch_id; slaughter_date; live_weight_kg; carcass_mass_kg; pluck_mass_kg; sheepskin_mass_kg; recovered_blood_mass_kg; scale_id; weighing_state | calibrated scales linked by slaughter batch。sum each atomic output by row_id; preserve batch links | kg | every slaughter batch | 完整报告期 | target slaughterhouse | 每 1000 kg 参考流 | calibration certificates; receiving tickets; dispatch records; reconciliation sign-off |
+| `cp_slaughter_utilities` | `slaughter_evisceration` | water, electricity and purchased hot water | meter records | timestamp; meter_id; potable_water_m3; grid_electricity_kWh; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; allocation_driver | dedicated meters; documented meter allocation only when no sub-meter exists。sum readings by utility; subtract verified non-route loads | m3; kWh; MJ; °C | 每日或更高频 | 完整报告期 | slaughter and evisceration line | 每 1000 kg 参考流 | meter calibration; invoices; allocation worksheet |
+| `cp_slaughter_wastes` | `slaughter_evisceration` | paunch contents and inedible trim | waste container and consignment records | date; batch_id; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | calibrated container scale and waste consignment record。sum net mass separately by row_id and destination | kg | every consignment | 完整报告期 | slaughter floor | 每 1000 kg 参考流 | scale checks; waste manifests; contractor receipts |
+| `cp_slaughter_wastewater` | `slaughter_evisceration` | wastewater carrier and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to effluent volume。calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | 完整报告期 | slaughter wastewater substream before sewer mixing | 每 1000 kg 参考流 | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_separation_outputs` | `liver_separation_trimming` | pluck input, tissue outputs, trim, rejection and electricity | batch scale, disposition and meter records | batch_id; pluck_input_kg; trimmed_liver_kg; heart_kg; lungs_kg; trachea_kg; inedible_trim_kg; rejected_liver_kg; rejection_reason; destination; electricity_kWh | calibrated scales, veterinary disposition records and sub-meter。sum each atomic row_id; reconcile tissue outputs and wastes to pluck input | kg; kWh | 每批次; electricity 每日或更高频 | 完整报告期 | red-offal separation line | 每 1000 kg 参考流 | scale calibration; inspection record; signed mass-balance review |
+| `cp_washing_mass_water` | `liver_washing` | liver mass, potable water and electricity | batch scale and meter records | batch_id; trimmed_liver_input_kg; washed_liver_drained_kg; drip_time_min; potable_water_m3; electricity_kWh; meter_id | calibrated scales and dedicated meters。sum by row_id; preserve batch transfer equality | kg; min; m3; kWh | 每批次; meters 每日或更高频 | 完整报告期 | liver washing line | 每 1000 kg 参考流 | calibration records; potable-water compliance record; batch sheet |
+| `cp_washing_wastewater` | `liver_washing` | washing wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to washing volume。calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative composite per production day or permit frequency, whichever is stricter | 完整报告期 | liver washing substream before sewer mixing | 每 1000 kg 参考流 | accredited laboratory reports; meter calibration; chain of custody |
+| `cp_chilling_energy_temperature` | `air_chilling_cold_holding` | liver mass, electricity, temperature and holding time | batch, sub-meter and temperature logger records | lot_id; washed_liver_input_kg; chilled_liver_output_kg; chamber_id; entry_time; release_time; holding_hours; core_temperature_C; air_temperature_C; electricity_kWh; freezing_deviation | calibrated core probes, continuous air logger and refrigeration sub-meter。accept only lots with all release core readings 0–3 °C and no freezing; sum route electricity | kg; h; °C; kWh | 每批产品; continuous temperature | 完整报告期 | R717 liver chilling chamber | 每 1000 kg 参考流 | probe calibration; logger audit trail; sub-meter calibration; deviation log |
+| `cp_refrigerant_inventory` | `air_chilling_cold_holding` | R717 replenishment and air loss | refrigerant inventory and service records | period_start; opening_charge_kg; purchases_kg; transfers_in_kg; closing_charge_kg; recovered_kg; returned_kg; transfers_out_kg; service_event; total_refrigeration_kWh; liver_route_refrigeration_kWh | closed annual refrigerant mass balance reconciled to service invoices。calculate total loss with `calc_refrigerant_loss`; allocate by metered refrigeration electricity share | kg; kWh | 每次维保事件及年度结算 | 与产品数据集相同的报告期 | central R717 system and liver-route allocation | 每 1000 kg 参考流 | technician records; purchase invoices; recovery receipts; signed balance |
+| `cp_packaging_materials` | `primary_packaging` | chilled liver, LDPE and fibreboard | batch and material inventory records | lot_id; chilled_liver_input_kg; packaged_net_liver_kg; material_row_id; opening_stock_kg; receipts_kg; closing_stock_kg; returned_stock_kg; trim_waste_kg | calibrated product scale and material inventory reconciliation。calculate consumption separately by material row_id; exclude packaging tare from reference mass | kg | 每批产品; material inventory monthly | 完整报告期 | liver packaging line | 每 1000 kg 参考流 | scale calibration; purchase invoices; stock count; reconciliation worksheet |
+| `cp_packaging_energy` | `primary_packaging` | packaging electricity | meter or equipment-runtime records | date; meter_id; electricity_kWh; equipment_id; rated_power_kW; runtime_h; allocation_driver | line sub-meter; runtime calculation only if sub-meter unavailable。sum sub-meter; otherwise sum rated_power_kW * runtime_h with disclosed load factor from measured evidence | kWh; kW; h | 每日或更高频 | 完整报告期 | liver packaging line | 每 1000 kg 参考流 | meter check; equipment log; calculation review |
+| `cp_packaging_waste` | `primary_packaging` | LDPE and fibreboard waste | waste-bin and consignment records | date; waste_row_id; gross_mass_kg; tare_mass_kg; destination; manifest_id | dedicated labelled bins and calibrated scale。sum net mass separately by material row_id | kg | every waste removal | 完整报告期 | liver packaging line | 每 1000 kg 参考流 | scale check; waste manifest; bin labelling audit |
+| `cp_sanitation_inputs` | `equipment_sanitation` | water, hot water, electricity, detergent and disinfectant | sanitation event, meter and chemical issue records | event_id; start_time; end_time; potable_water_m3; hot_water_energy_MJ; hot_water_volume_m3; supply_temperature_C; return_temperature_C; electricity_kWh; detergent_solution_kg; detergent_NaOH_mass_fraction; hypochlorite_solution_kg; available_chlorine_mass_fraction; covered_area | event-level meters and reconciled chemical issue records。sum each atomic input; retain concentration and covered-area evidence | m3; MJ; °C; kWh; kg solution; mass fraction | 每次清洁消毒事件 | 完整报告期 | all route equipment and rooms | 每 1000 kg 参考流 | sanitation log; meter calibration; supplier certificate; stock reconciliation |
+| `cp_sanitation_wastewater` | `equipment_sanitation` | sanitation wastewater and pollutant loads | flow meter and laboratory records | sample_id; start_time; end_time; wastewater_volume_m3; COD_mg_L; TN_mg_L; TP_mg_L; TSS_mg_L; oil_grease_mg_L; residual_chlorine_mg_L; laboratory_method; sewer_destination | flow-proportional composite sampling matched to sanitation volume; grab sample for residual chlorine when method requires。calculate each pollutant with `calc_wastewater_pollutant_load`; volume-weight across samples | m3; mg/L | representative sample per sanitation regime and permit frequency, whichever is stricter | 完整报告期 | sanitation substream before sewer mixing | 每 1000 kg 参考流 | accredited laboratory reports; meter calibration; chain of custody |
 | `cp_coproduct_prices` | `slaughter_evisceration` | economic allocation evidence | sales invoice and internal transfer ledger | month; product_row_id; saleable_mass_kg; gross_revenue; rebates; transport_after_gate; net_exworks_revenue; currency; exchange_rate; invoice_id; zero_price_reason | invoice reconciliation at common separation gate; no cross-organ price proxy | kg; currency | 每笔销售; 每月结账 | same reporting period, normally 12 consecutive months | all marketable outputs of the joint-production block | mass-weighted net price by product_row_id; preserve every observed monthly price for sensitivity | invoices; audited ledger; exchange-rate source; signed zero-price review |
 
 ### 计算规则

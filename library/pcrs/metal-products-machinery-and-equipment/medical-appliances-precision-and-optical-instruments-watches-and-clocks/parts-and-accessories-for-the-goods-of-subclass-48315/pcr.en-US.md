@@ -33,11 +33,11 @@ The PCR excludes complete CPC 48315 devices; laser diodes; general-purpose faste
 | How much | 1 kg net mass of conforming finished part or accessory, excluding transport packaging |
 | How well | Meets the producer-declared drawing, material grade, dimensional tolerance, cleanliness, interface, compatibility, and functional acceptance criteria applicable to the supplied product |
 | How long or cycle | One factory-gate production and release cycle; no service life is asserted unless a separate study defines it |
-| reference_flow_link | The net mass of the conforming output row `reference_product` equals the 1 kg functional-unit amount |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for the goods of subclass 48315 (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes complete CPC 48315 devices; laser diodes; general-purpose faste
 | Required qualifiers | parent-device family (liquid crystal device n.e.c., laser other than laser diode, or other optical appliance/instrument n.e.c.); part or accessory type and function; model and compatibility; material composition and supplied form; net product mass; manufacturing and cleaning route; acceptance specification and test; production site and geography; reference period; packaging configuration |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The net mass of the conforming output row `reference_product` equals the 1 kg functional-unit amount
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +104,7 @@ Record wrought aluminium alloy only when it is issued to and transformed within 
 - Amount rule: measured net consumed mass from product-specific issue, return, and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -115,7 +119,7 @@ Record stainless steel only when it is present in the product-specific BOM and c
 - Amount rule: measured net consumed mass from product-specific issue, return, and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -130,7 +134,7 @@ Record ABS granulate only when an ABS part is moulded within the foreground rout
 - Amount rule: measured net consumed granulate from product-specific issue, return, and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -145,7 +149,7 @@ Record copper wire rod only when it is drawn or otherwise transformed into an el
 - Amount rule: measured net consumed mass from product-specific issue, return, and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -160,7 +164,7 @@ Record electricity delivered to site equipment for the declared fabrication, cle
 - Amount rule: metered electricity attributable to the declared product and reporting period, converted to MJ before normalization
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -175,7 +179,7 @@ Record process water only when it is supplied for aqueous cleaning or rinsing of
 - Amount rule: metered or invoiced process-water mass attributable to the declared cleaning route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -190,7 +194,7 @@ Record isopropanol only when it is used to clean the declared product, productio
 - Amount rule: purchased plus opening inventory minus closing inventory, returns, and transfers, reconciled with recovered solvent and outputs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -205,7 +209,7 @@ Record corrugated cardboard only when it remains in the delivery configuration a
 - Amount rule: measured packaging mass assigned from the product-specific shipping configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -227,12 +231,14 @@ No elementary input is prescribed. Any directly abstracted resource must be adde
 
 This is the declared reference output after acceptance testing and before shipment; the amount excludes transport packaging.
 
+Output measurement — exactly 1 kg net conforming finished product by definition of the reference flow.
+
 - Selected flow: Parts and accessories for the goods of subclass 48315 (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net conforming finished product by definition of the reference flow
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_product_output`
@@ -249,7 +255,7 @@ Record segregated aluminium chips, swarf, offcuts, and rejected aluminium pieces
 - Amount rule: measured mass transferred from the foreground process to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -264,7 +270,7 @@ Record stainless-steel chips, swarf, offcuts, and rejected stainless-steel piece
 - Amount rule: measured mass transferred from the foreground process to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -279,7 +285,7 @@ Record spent isopropanol collected for on-site recovery, off-site recovery, or d
 - Amount rule: measured mass in waste manifests, recovery records, and closing waste inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_balance`
@@ -294,7 +300,7 @@ Record the aqueous cleaning effluent leaving the foreground process for treatmen
 - Amount rule: measured effluent volume transferred to treatment or discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -311,7 +317,7 @@ Record direct isopropanol releases from cleaning, storage, transfer, and drying 
 - Amount rule: measured release or residual of a documented site solvent mass balance after recovered solvent, spent solvent, wastewater content, and retained solvent are subtracted
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming finished part or accessory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
@@ -328,16 +334,18 @@ Record direct isopropanol releases from cleaning, storage, transfer, and drying 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `parts_manufacturing` | Product-specific material inputs | BOM, issue/return transaction, purchase receipt, and stock record | material identity; grade; supplied form; supplier; lot; gross issued mass; returned mass; inventory change; recycled content; product model; conforming output mass | Reconcile the approved BOM to ERP and stores transactions and retain lot-level exceptions | kg | Per lot, aggregated for the reporting period | One representative production year or a complete declared campaign | All foreground operations at the declared manufacturing site | Sum net consumed mass by atomic material identity and divide by net conforming output mass | Approved BOM revision, transaction extract, supplier specification, scale calibration, and reconciliation sign-off |
-| `cp_electricity` | `parts_manufacturing` | Purchased electricity | Meter, submeter, equipment log, and production record | meter identifier; opening and closing reading; kWh; equipment; process time; product model; reporting period; conforming output mass | Prefer direct submetering; otherwise allocate a reconciled site meter using documented equipment time or throughput | kWh and MJ | Monthly or per campaign | Same period as product output, normally 12 consecutive months | Declared site and all attributable in-scope operations | Convert kWh to MJ, subtract documented out-of-scope loads, allocate shared loads, and divide by net conforming output mass | Meter calibration or invoice reconciliation, allocation worksheet, and production log |
-| `cp_cleaning_inputs` | `parts_manufacturing` | Aqueous cleaning inputs | Water meter, invoice, batch sheet, and cleaning-equipment log | water amount; source; cleaning line; batch; product model; reuse volume or mass; date; conforming output mass | Reconcile meter or invoice totals to batch and equipment records | kg | Per batch or monthly | Same period as product output | Declared site cleaning operations | Sum net water supplied after documented internal reuse and divide by net conforming output mass | Meter or invoice, batch sheets, density record when converted, and reconciliation |
-| `cp_solvent_balance` | `parts_manufacturing` | Isopropanol input, waste, and direct air emission | Purchase, tank or container inventory, issue/return, recovery, waste manifest, wastewater analysis, and emission measurement | opening stock; purchases; transfers; closing stock; recovered mass; reused mass; spent-solvent mass; solvent in wastewater; product retention; measured air release; abatement capture; product model; output mass | Establish a closed-period solvent mass balance and investigate unexplained residuals | kg | Per batch with monthly or campaign closure | Complete reporting period aligned to product output | All isopropanol storage, transfer, cleaning, drying, recovery, and waste points at the site | Reconcile inputs to inventory change, recovery, wastes, retained solvent, and direct emissions; normalize each result to net conforming output mass | Inventory sheets, calibrated scales or meters, recovery logs, waste manifests, analytical results, emission records, and signed balance |
-| `cp_packaging` | `parts_manufacturing` | Factory-gate packaging inputs | Packaging BOM, purchase specification, packing instruction, and sample weigh record | packaging item identity; material; unit mass; units per shipment; products per shipment; reused cycles where verified; product model | Weigh each packaging component or use supplier mass verified by periodic sample weighing | kg | Per packaging configuration and when it changes | Current shipping configuration within the reporting period | Packaging applied before the factory gate | Multiply verified unit mass by units used and allocate by products per shipment, then divide by net product mass | Approved packing instruction, supplier specification, sample scale record, and change control |
-| `cp_waste_outputs` | `parts_manufacturing` | Material scrap and cleaning wastewater | Segregated bin weigh ticket, waste manifest, effluent meter, discharge record, and treatment transfer | waste identity; material or contaminant; mass or volume; date; product model or line; treatment state; recovery or treatment destination; output mass | Keep material-specific waste streams separate and reconcile internal logs to transporter or treatment records | kg or m3 | Per transfer, aggregated monthly | Same period as product output | All in-scope foreground operations and on-site collection points | Sum each atomic waste flow, allocate shared streams with documented causal drivers, and divide by net conforming output mass | Calibrated scale or flow meter, manifest, treatment receipt, analytical profile where relevant, and reconciliation |
+| `cp_bom_materials` | `parts_manufacturing` | Product-specific material inputs | BOM, issue/return transaction, purchase receipt, and stock record | material identity; grade; supplied form; supplier; lot; gross issued mass; returned mass; inventory change; recycled content; product model; conforming output mass | Reconcile the approved BOM to ERP and stores transactions and retain lot-level exceptions. Sum net consumed mass by atomic material identity and divide by net conforming output mass | kg | Per lot, aggregated for the reporting period | One representative production year or a complete declared campaign | All foreground operations at the declared manufacturing site | per 1 kg reference flow | Approved BOM revision, transaction extract, supplier specification, scale calibration, and reconciliation sign-off |
+| `cp_electricity` | `parts_manufacturing` | Purchased electricity | Meter, submeter, equipment log, and production record | meter identifier; opening and closing reading; kWh; equipment; process time; product model; reporting period; conforming output mass | Prefer direct submetering; otherwise allocate a reconciled site meter using documented equipment time or throughput. Convert kWh to MJ, subtract documented out-of-scope loads, allocate shared loads, and divide by net conforming output mass | kWh and MJ | Monthly or per campaign | Same period as product output, normally 12 consecutive months | Declared site and all attributable in-scope operations | per 1 kg reference flow | Meter calibration or invoice reconciliation, allocation worksheet, and production log |
+| `cp_cleaning_inputs` | `parts_manufacturing` | Aqueous cleaning inputs | Water meter, invoice, batch sheet, and cleaning-equipment log | water amount; source; cleaning line; batch; product model; reuse volume or mass; date; conforming output mass | Reconcile meter or invoice totals to batch and equipment records. Sum net water supplied after documented internal reuse and divide by net conforming output mass | kg | Per batch or monthly | Same period as product output | Declared site cleaning operations | per 1 kg reference flow | Meter or invoice, batch sheets, density record when converted, and reconciliation |
+| `cp_solvent_balance` | `parts_manufacturing` | Isopropanol input, waste, and direct air emission | Purchase, tank or container inventory, issue/return, recovery, waste manifest, wastewater analysis, and emission measurement | opening stock; purchases; transfers; closing stock; recovered mass; reused mass; spent-solvent mass; solvent in wastewater; product retention; measured air release; abatement capture; product model; output mass | Establish a closed-period solvent mass balance and investigate unexplained residuals. Reconcile inputs to inventory change, recovery, wastes, retained solvent, and direct emissions; normalize each result to net conforming output mass | kg | Per batch with monthly or campaign closure | Complete reporting period aligned to product output | All isopropanol storage, transfer, cleaning, drying, recovery, and waste points at the site | per 1 kg reference flow | Inventory sheets, calibrated scales or meters, recovery logs, waste manifests, analytical results, emission records, and signed balance |
+| `cp_packaging` | `parts_manufacturing` | Factory-gate packaging inputs | Packaging BOM, purchase specification, packing instruction, and sample weigh record | packaging item identity; material; unit mass; units per shipment; products per shipment; reused cycles where verified; product model | Weigh each packaging component or use supplier mass verified by periodic sample weighing. Multiply verified unit mass by units used and allocate by products per shipment, then divide by net product mass | kg | Per packaging configuration and when it changes | Current shipping configuration within the reporting period | Packaging applied before the factory gate | per 1 kg reference flow | Approved packing instruction, supplier specification, sample scale record, and change control |
+| `cp_waste_outputs` | `parts_manufacturing` | Material scrap and cleaning wastewater | Segregated bin weigh ticket, waste manifest, effluent meter, discharge record, and treatment transfer | waste identity; material or contaminant; mass or volume; date; product model or line; treatment state; recovery or treatment destination; output mass | Keep material-specific waste streams separate and reconcile internal logs to transporter or treatment records. Sum each atomic waste flow, allocate shared streams with documented causal drivers, and divide by net conforming output mass | kg or m3 | Per transfer, aggregated monthly | Same period as product output | All in-scope foreground operations and on-site collection points | per 1 kg reference flow | Calibrated scale or flow meter, manifest, treatment receipt, analytical profile where relevant, and reconciliation |
 | `cp_product_output` | `parts_manufacturing` | Conforming reference product | Production, final inspection, and shipment release record | product identity; parent-device family; model; compatibility; serial or lot; net mass; accepted quantity; rejected quantity; test result; date | Weigh or calculate verified net mass only after final acceptance; reconcile to released production | kg | Per lot | Same period as all foreground inputs and outputs | Declared manufacturing site | Sum accepted net product mass; use it as the denominator for all normalized exchanges | Calibrated scale, final inspection record, test record, release authorization, and production reconciliation |
 
 ### Calculation Rules

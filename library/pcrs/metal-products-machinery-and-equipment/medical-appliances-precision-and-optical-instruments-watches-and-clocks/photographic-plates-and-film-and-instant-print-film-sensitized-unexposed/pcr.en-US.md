@@ -35,11 +35,11 @@ Exclusions are exposed or developed photographic material, separately sold devel
 | How much | 1 kg net mass of saleable sensitized product at the factory gate |
 | How well | Meets the producer's declared format, dimensions, sensitivity/speed, spectral response, image type, shelf-life and defect acceptance specification |
 | How long or cycle | One delivered product lot at release; no use-stage service life is assigned |
-| reference_flow_link | The reference flow is the conforming packaged product output `pack_reference_product`, normalized to 1 kg net product; secondary and tertiary packaging are excluded from reference mass |
+| reference_flow_link | `pack_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Unexposed photosensitive substrate rolls and sheets `e568740b-8b0c-4359-8268-366cb8b6d2a6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Exclusions are exposed or developed photographic material, separately sold devel
 | Required qualifiers | product form (plate, flat film, roll film, or instant film); support material; silver-halide or other imaging chemistry; monochrome or colour; intended application; dimensions or roll width and length; perforation and spool/cassette state; photosensitivity or speed designation; spectral response; coating-side configuration; instant-film type and unit count when applicable; net product mass convention; primary light-tight packaging included in product; production geography; reference year; shelf-life and storage condition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the conforming packaged product output `pack_reference_product`, normalized to 1 kg net product; secondary and tertiary packaging are excluded from reference mass
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Silver nitrate entering precipitation of the photosensitive silver-halide phase 
 - Amount rule: Measured net silver nitrate issued to conforming and rejected emulsion batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_materials`
@@ -119,7 +121,7 @@ Potassium bromide used as the bromide source is recorded separately; another hal
 - Amount rule: Measured net potassium bromide issued to emulsion batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_materials`
@@ -134,7 +136,7 @@ Gelatin incorporated as the hydrophilic colloid binder is recorded by supplied d
 - Amount rule: Measured gelatin dry-equivalent mass issued to emulsion batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_materials`
@@ -149,7 +151,7 @@ Water crossing the process boundary for solution preparation, controlled washing
 - Amount rule: Metered or batch-record water supplied to emulsion preparation, excluding recirculated water until make-up crosses the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_utilities`
@@ -164,7 +166,7 @@ Purchased electrical energy used by reactors, mixing, temperature control, filtr
 - Amount rule: Submetered electricity or allocated meter total for emulsion preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emulsion_utilities`
@@ -197,7 +199,7 @@ Biaxially oriented PET film base is recorded when the declared product uses a po
 - Amount rule: Measured PET film-base mass entering support treatment and coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -212,7 +214,7 @@ Cellulose triacetate film base is recorded only for products using that flexible
 - Amount rule: Measured cellulose triacetate film-base mass entering coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -227,7 +229,7 @@ Unworked sheet glass is recorded when a rigid photographic plate is produced.
 - Amount rule: Measured mass of accepted glass plates entering cleaning and coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -242,7 +244,7 @@ Methanol is recorded only when purchased methanol enters the declared subbing or
 - Amount rule: Measured gross methanol input less documented recovered methanol returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -257,7 +259,7 @@ Acetone is recorded only when purchased acetone enters the declared subbing or c
 - Amount rule: Measured gross acetone input less documented recovered acetone returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -272,7 +274,7 @@ Water supplied for aqueous coating formulations, line cleaning and controlled hu
 - Amount rule: Metered make-up and cleaning water entering support treatment, coating and drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_utilities`
@@ -287,7 +289,7 @@ Electrical energy for web handling, coating, refrigeration, clean-room air handl
 - Amount rule: Submetered electricity or allocated meter total for support treatment, coating and drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_utilities`
@@ -302,7 +304,7 @@ Natural gas is recorded when combusted on site for drying or thermal air conditi
 - Amount rule: Metered gaseous natural gas supplied to coating-line dryers and thermal air systems
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_utilities`
@@ -327,7 +329,7 @@ Wastewater containing silver-bearing emulsion or coating residues is recorded be
 - Amount rule: Measured wastewater mass with silver concentration and treatment destination retained as quality evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_wastewater`
@@ -339,12 +341,14 @@ Wastewater containing silver-bearing emulsion or coating residues is recorded be
 
 Direct fossil carbon dioxide from declared on-site natural-gas combustion is reported; upstream electricity emissions are excluded from this row.
 
+Calculation — Calculate from metered natural gas, supplier carbon content and measured or documented oxidation fraction using `calc_combustion_co2`, or use a verified stack mass balance.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from metered natural gas, supplier carbon content and measured or documented oxidation fraction using `calc_combustion_co2`, or use a verified stack mass balance
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -365,7 +369,7 @@ The image-receiving sheet is recorded only for instant-film designs that physica
 - Amount rule: Measured image-receiving-sheet mass issued to instant-film assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -380,7 +384,7 @@ The sealed processing composition is recorded only for self-developing instant-f
 - Amount rule: Measured filled processing-composition mass accepted into film units, including documented fill loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -395,7 +399,7 @@ The moulded light-tight cassette is recorded when it remains part of the deliver
 - Amount rule: Measured cassette mass assembled into released instant-film packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -410,7 +414,7 @@ The paper or paperboard sales carton crossing the factory gate is recorded separ
 - Amount rule: Measured paper-box mass consumed for shipped saleable product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -425,7 +429,7 @@ Electricity for slitting, perforating, loading, assembly, inspection and packagi
 - Amount rule: Submetered electricity or allocated meter total for converting and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_converting_utilities`
@@ -443,12 +447,14 @@ Electricity for slitting, perforating, loading, assembly, inspection and packagi
 
 Only released, sensitized and unexposed product meeting the declared specification is counted as reference output.
 
+Output measurement — Net mass of conforming product released from the lot, normalized to exactly 1 kg reference flow.
+
 - Selected flow: Unexposed photosensitive substrate rolls and sheets `e568740b-8b0c-4359-8268-366cb8b6d2a6`
 - Flow property / unit: Mass / kg
-- Amount rule: Net mass of conforming product released from the lot, normalized to exactly 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output`
@@ -465,7 +471,7 @@ Coated edge trim and perforation scrap removed during converting are recorded as
 - Amount rule: Measured coated trim and perforation scrap sent to recovery, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -480,7 +486,7 @@ Rejected coated plate, film or assembled instant-film material is recorded separ
 - Amount rule: Measured mass rejected after sensitization and sent to silver recovery, treatment or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -500,20 +506,22 @@ Rejected coated plate, film or assembled instant-film material is recorded separ
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_emulsion_materials` | `emulsion_preparation` | silver nitrate, potassium bromide and gelatin inputs | batch issue and return records | material id; grade; lot; gross issue; return; dry solids; batch id; accepted emulsion | Reconcile warehouse issue/return with signed batch recipes | kg | each batch | representative 12-month period or full shorter campaign | all reporting-site emulsion lines | Sum net consumed mass and normalize through conforming product output | calibrated scales; supplier certificate; recipe revision; batch reconciliation |
-| `cp_emulsion_utilities` | `emulsion_preparation` | process water and electricity | meters and batch utility logs | meter start/end; batch id; make-up water; recirculation; electricity; allocation driver | Use dedicated meters; otherwise reconcile shared meters to operating hours and measured load | kg water; MJ electricity | batch and monthly | same period as product output | all reporting-site emulsion utilities | Sum make-up water and electricity and normalize to conforming output | meter calibration; utility invoice reconciliation; downtime log |
-| `cp_coating_materials` | `support_coating_drying` | support and solvent inputs | roll/plate issue, tank charge and recovery records | support material; lot; input mass; unused return; solvent charge; recovered solvent; coating campaign | Reconcile material issues, tank records and recovery-system returns | kg | each campaign | same period as product output | all coating lines in scope | Sum net external input; exclude verified closed-loop return to the same process | weighbridge or scale checks; bill of materials; solvent inventory balance |
-| `cp_coating_utilities` | `support_coating_drying` | water, electricity and natural gas | utility meters and line logs | meter readings; reference conditions; line id; operating hours; product campaign | Read dedicated meters or allocate reconciled shared meter totals using measured line load and operating time | kg water; MJ electricity; m3 gas | shift, campaign and monthly | same period as product output | coating, drying and associated clean-room utilities | Sum by campaign and normalize to conforming output | meter calibration; invoices; reference-condition record; allocation calculation |
-| `cp_coating_wastewater` | `support_coating_drying` | silver-bearing wastewater | flow meter, tank transfer and laboratory records | wastewater mass or volume; density; silver concentration; stream origin; treatment destination; recovered silver | Measure each segregated stream at the treatment hand-off and pair with a representative laboratory result | kg; mg Ag/L | transfer or daily composite | same period as product output | all in-scope silver-bearing wastewater streams | Convert volume with measured density where needed; sum mass and retain silver load separately | meter calibration; chain of custody; laboratory method; treatment manifest |
-| `cp_combustion_emissions` | `support_coating_drying` | direct fossil carbon dioxide | fuel meter and supplier composition records | gas volume; temperature; pressure; carbon content; oxidation fraction; stack result if available | Reconcile metered fuel with supplier certificate and verified combustion or stack records | m3 gas; kg CO2 | monthly and campaign allocation | same period as product output | all on-site gas combustion assigned to coating/drying | Apply `calc_combustion_co2` and normalize to conforming output | meter calibration; supplier certificate; calculation workbook or stack report |
-| `cp_packaging_materials` | `converting_packaging` | instant-film sheets, composition, cassette and paper box | bill of materials, issue and count records | component id; material; unit mass; issued count; accepted count; rejects; returned mass | Reconcile component issues to released unit count and measured component mass | kg; item | each packaging or assembly campaign | same period as product output | all converting and assembly lines in scope | Sum net consumed component mass and normalize to net product output | approved bill of materials; scale checks; issue/return reconciliation |
-| `cp_converting_utilities` | `converting_packaging` | electricity | submeter and machine log | meter readings; machine id; operating hours; campaign; accepted output | Read line submeter or allocate reconciled meter totals by measured machine load and operating time | MJ | shift and monthly | same period as product output | slitting, perforating, loading, assembly, inspection and packaging | Sum and normalize to conforming output | meter calibration; invoice reconciliation; machine log |
+| `cp_emulsion_materials` | `emulsion_preparation` | silver nitrate, potassium bromide and gelatin inputs | batch issue and return records | material id; grade; lot; gross issue; return; dry solids; batch id; accepted emulsion | Reconcile warehouse issue/return with signed batch recipes. Sum net consumed mass and normalize through conforming product output | kg | each batch | representative 12-month period or full shorter campaign | all reporting-site emulsion lines | per 1 kg reference flow | calibrated scales; supplier certificate; recipe revision; batch reconciliation |
+| `cp_emulsion_utilities` | `emulsion_preparation` | process water and electricity | meters and batch utility logs | meter start/end; batch id; make-up water; recirculation; electricity; allocation driver | Use dedicated meters; otherwise reconcile shared meters to operating hours and measured load. Sum make-up water and electricity and normalize to conforming output | kg water; MJ electricity | batch and monthly | same period as product output | all reporting-site emulsion utilities | per 1 kg reference flow | meter calibration; utility invoice reconciliation; downtime log |
+| `cp_coating_materials` | `support_coating_drying` | support and solvent inputs | roll/plate issue, tank charge and recovery records | support material; lot; input mass; unused return; solvent charge; recovered solvent; coating campaign | Reconcile material issues, tank records and recovery-system returns. Sum net external input; exclude verified closed-loop return to the same process | kg | each campaign | same period as product output | all coating lines in scope | per 1 kg reference flow | weighbridge or scale checks; bill of materials; solvent inventory balance |
+| `cp_coating_utilities` | `support_coating_drying` | water, electricity and natural gas | utility meters and line logs | meter readings; reference conditions; line id; operating hours; product campaign | Read dedicated meters or allocate reconciled shared meter totals using measured line load and operating time. Sum by campaign and normalize to conforming output | kg water; MJ electricity; m3 gas | shift, campaign and monthly | same period as product output | coating, drying and associated clean-room utilities | per 1 kg reference flow | meter calibration; invoices; reference-condition record; allocation calculation |
+| `cp_coating_wastewater` | `support_coating_drying` | silver-bearing wastewater | flow meter, tank transfer and laboratory records | wastewater mass or volume; density; silver concentration; stream origin; treatment destination; recovered silver | Measure each segregated stream at the treatment hand-off and pair with a representative laboratory result. Convert volume with measured density where needed; sum mass and retain silver load separately | kg; mg Ag/L | transfer or daily composite | same period as product output | all in-scope silver-bearing wastewater streams | per 1 kg reference flow | meter calibration; chain of custody; laboratory method; treatment manifest |
+| `cp_combustion_emissions` | `support_coating_drying` | direct fossil carbon dioxide | fuel meter and supplier composition records | gas volume; temperature; pressure; carbon content; oxidation fraction; stack result if available | Reconcile metered fuel with supplier certificate and verified combustion or stack records. Apply `calc_combustion_co2` and normalize to conforming output | m3 gas; kg CO2 | monthly and campaign allocation | same period as product output | all on-site gas combustion assigned to coating/drying | per 1 kg reference flow | meter calibration; supplier certificate; calculation workbook or stack report |
+| `cp_packaging_materials` | `converting_packaging` | instant-film sheets, composition, cassette and paper box | bill of materials, issue and count records | component id; material; unit mass; issued count; accepted count; rejects; returned mass | Reconcile component issues to released unit count and measured component mass. Sum net consumed component mass and normalize to net product output | kg; item | each packaging or assembly campaign | same period as product output | all converting and assembly lines in scope | per 1 kg reference flow | approved bill of materials; scale checks; issue/return reconciliation |
+| `cp_converting_utilities` | `converting_packaging` | electricity | submeter and machine log | meter readings; machine id; operating hours; campaign; accepted output | Read line submeter or allocate reconciled meter totals by measured machine load and operating time. Sum and normalize to conforming output | MJ | shift and monthly | same period as product output | slitting, perforating, loading, assembly, inspection and packaging | per 1 kg reference flow | meter calibration; invoice reconciliation; machine log |
 | `cp_product_output` | `converting_packaging` | conforming reference product | release, count and net-mass records | lot; format; accepted quantity; sampled unit mass; net product mass; packaging convention; release status | Determine lot net mass from calibrated bulk weighing or accepted count times representative measured unit mass | kg | each released lot | same period as all inputs | all released products in declared dataset | Sum released net mass; normalize all exchanges by this amount | release certificate; scale calibration; sampling plan; mass reconciliation |
-| `cp_solid_wastes` | `converting_packaging` | sensitized trim and off-spec material | waste container and recovery records | waste type; sensitized state; mass; silver-bearing status; destination; recovery certificate | Segregate coated trim and off-spec material from clean support and weigh at transfer | kg | each container or transfer | same period as product output | all in-scope converting and quality-reject points | Sum each atomic waste stream separately and normalize to conforming output | scale calibration; waste manifest; recovery receipt; segregation audit |
+| `cp_solid_wastes` | `converting_packaging` | sensitized trim and off-spec material | waste container and recovery records | waste type; sensitized state; mass; silver-bearing status; destination; recovery certificate | Segregate coated trim and off-spec material from clean support and weigh at transfer. Sum each atomic waste stream separately and normalize to conforming output | kg | each container or transfer | same period as product output | all in-scope converting and quality-reject points | per 1 kg reference flow | scale calibration; waste manifest; recovery receipt; segregation audit |
 
 ### Calculation Rules
 

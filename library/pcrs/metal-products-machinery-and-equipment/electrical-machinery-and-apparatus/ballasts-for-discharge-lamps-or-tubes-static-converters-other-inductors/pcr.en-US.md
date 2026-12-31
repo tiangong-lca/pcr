@@ -37,11 +37,11 @@ A photovoltaic inverter, lamp ballast, charger, or any other single subtype shal
 | How much | 1 kg net product mass, excluding external packaging and separately sold accessories |
 | How well | Saleable and conformity-tested, with declared rated electrical interfaces, power or current/inductance basis, efficiency or loss metric, isolation, cooling, and expected service life |
 | How long or cycle | One production reporting period normalized to conforming output; expected service life is a required product qualifier but is not embedded in the 1 kg factory-gate amount |
-| reference_flow_link | Product mass is the manufacturing reference; any downstream service functional unit shall link product quantity, load profile, efficiency/losses, maintenance, and service life explicitly |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Ballasts for discharge lamps or tubes, static converters, other inductors `2753fd9b-d904-40b2-9cae-4642fd5fc5fc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ A photovoltaic inverter, lamp ballast, charger, or any other single subtype shal
 | Required qualifiers | product subtype; model or homogeneous-family identifier; rated power and whether active or apparent, or rated current and inductance for a passive inductor; input and output voltage ranges; AC/DC type and frequency for every port; number of phases for every AC port; power-conversion direction; efficiency or loss metric with load points, test method, temperature, and auxiliary-power treatment; galvanic-isolation topology; cooling method and included coolant; net mass; included controls, firmware, cables and auxiliaries; expected service life with operating profile and evidence; applicable product standard; manufacturing geography and reference year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete. If rated power or efficiency is not a meaningful property for a passive inductor, the package shall state `not applicable` and declare rated current, inductance, frequency, and loss or quality-factor data instead.
+
+Product and gate — Product mass is the manufacturing reference; any downstream service functional unit shall link product quantity, load profile, efficiency/losses, maintenance, and service life explicitly
 
 ## 4. Measurement and Unit Rules
 
@@ -106,13 +108,15 @@ For photovoltaic power conditioners, IEC 61683 may support the declared efficien
 
 Record purchased printed circuit boards, power modules/semiconductors, capacitors, sensors, controllers and other mounted components by supplier part family and mass; do not infer a universal bill of materials.
 
+Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Electronic boards, power semiconductors and components
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted input mass from BOM, receiving and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -121,13 +125,15 @@ Record purchased printed circuit boards, power modules/semiconductors, capacitor
 
 Record solder, flux, adhesives, conformal coating, cleaning agents and process gases that cross the process boundary.
 
+Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Electronic assembly consumables
 - Flow property / unit: Mass / kg
 - Amount rule: issued quantity minus documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -136,13 +142,15 @@ Record solder, flux, adhesives, conformal coating, cleaning agents and process g
 
 Record metered electricity for mounting, soldering, curing, coating, cleaning and local extraction.
 
+Calculation — submetered electricity or allocated meter total under `calc_shared_resource_allocation`. Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Electricity, plant supply mix
 - Flow property / unit: Energy / kWh
-- Amount rule: submetered electricity or allocated meter total under `calc_shared_resource_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources:
@@ -153,13 +161,15 @@ Record metered electricity for mounting, soldering, curing, coating, cleaning an
 
 Record each treatment-relevant waste fraction separately when composition or destination differs.
 
+Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Electronic manufacturing waste, declared fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste leaving the process, net of documented same-process rework return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -170,13 +180,15 @@ Record each treatment-relevant waste fraction separately when composition or des
 
 Record measured or permit-calculated VOC, particulate or other direct releases from soldering, coating and cleaning; absence shall be documented rather than represented by an assumed zero.
 
+Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Declared elementary emission by substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: measured or permit-method release assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -189,13 +201,15 @@ Record measured or permit-calculated VOC, particulate or other direct releases f
 
 Record accepted subassembly mass transferred to integration, including incorporated consumables.
 
+Source basis — per kg accepted electronic assembly output.
+
 - Selected flow: Accepted electronic and power-stage assembly
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted electronic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rework`
 - Sources:
@@ -214,13 +228,15 @@ Record accepted subassembly mass transferred to integration, including incorpora
 
 Record copper or aluminium winding conductor, ferrite/steel/powder cores, bobbins, insulation, varnish, resin and potting materials separately where upstream datasets differ.
 
+Source basis — per kg accepted magnetic assembly output.
+
 - Selected flow: Magnetic-component materials by declared material family
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted input mass from BOM and inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted magnetic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -229,13 +245,15 @@ Record copper or aluminium winding conductor, ferrite/steel/powder cores, bobbin
 
 Record winding, core assembly, impregnation, curing and local ventilation electricity.
 
+Calculation — submetered electricity or allocated meter total under `calc_shared_resource_allocation`. Source basis — per kg accepted magnetic assembly output.
+
 - Selected flow: Electricity, plant supply mix
 - Flow property / unit: Energy / kWh
-- Amount rule: submetered electricity or allocated meter total under `calc_shared_resource_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted magnetic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources:
@@ -246,13 +264,15 @@ Record winding, core assembly, impregnation, curing and local ventilation electr
 
 Record separated metal, core, resin and insulation waste by destination.
 
+Source basis — per kg accepted magnetic assembly output.
+
 - Selected flow: Magnetic-component manufacturing waste, declared fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste leaving the process, net of documented same-process reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted magnetic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -263,13 +283,15 @@ Record separated metal, core, resin and insulation waste by destination.
 
 Record substance-specific direct emissions when varnish, resin, solvents or thermal treatment are used.
 
+Source basis — per kg accepted magnetic assembly output.
+
 - Selected flow: Declared elementary emission by substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: measured or permit-method release assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted magnetic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -282,13 +304,15 @@ Record substance-specific direct emissions when varnish, resin, solvents or ther
 
 Record accepted winding/core assembly mass transferred to integration.
 
+Source basis — per kg accepted magnetic assembly output.
+
 - Selected flow: Accepted magnetic component assembly
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted magnetic assembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rework`
 - Sources:
@@ -307,13 +331,15 @@ Record accepted winding/core assembly mass transferred to integration.
 
 Record enclosures, frames, busbars, terminals, connectors, heatsinks, fans, pumps, heat exchangers, thermal interface materials, insulation and potting by mass and supplier dataset. Cooling liquids are included only when supplied with the product.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Mechanical, electrical-interface, insulation and cooling components
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted input mass from BOM and receiving records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -322,13 +348,15 @@ Record enclosures, frames, busbars, terminals, connectors, heatsinks, fans, pump
 
 Record in-house or purchased electronic and magnetic subassemblies as separate inputs; a purchased same-category assembly follows the recursive input rule.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Declared electronic or magnetic subassembly
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred or purchased mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources:
@@ -337,13 +365,15 @@ Record in-house or purchased electronic and magnetic subassemblies as separate i
 
 Record forming, fastening, welding, potting, curing and thermal-system charging electricity.
 
+Calculation — submetered electricity or allocated meter total under `calc_shared_resource_allocation`. Source basis — per kg integrated unit output.
+
 - Selected flow: Electricity, plant supply mix
 - Flow property / unit: Energy / kWh
-- Amount rule: submetered electricity or allocated meter total under `calc_shared_resource_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources:
@@ -354,13 +384,15 @@ Record forming, fastening, welding, potting, curing and thermal-system charging 
 
 Record metal/plastic offcuts, insulation or potting waste, and spent coolant or cleaning liquid separately by treatment route.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Integration waste, declared fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste leaving the process, net of documented rework/reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -371,13 +403,15 @@ Record metal/plastic offcuts, insulation or potting waste, and spent coolant or 
 
 Record direct substance-specific releases from welding, coating, potting, curing, coolant charging or cleaning when present.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Declared elementary emission by substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: measured or permit-method release assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 - Sources:
@@ -390,13 +424,15 @@ Record direct substance-specific releases from welding, coating, potting, curing
 
 Record accepted integrated unit mass before final configuration, test and packaging.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Integrated ballast, converter or inductor unit
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rework`
 - Sources:
@@ -420,7 +456,7 @@ Record integrated units plus purchased controls, displays, cables, connectors, l
 - Amount rule: measured input mass from production orders and BOM records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -435,7 +471,7 @@ Record gross test/burn-in input electricity and any exported or recovered test e
 - Amount rule: measured test-system input less no undocumented credits; exported/recovered electricity is a separate output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -450,7 +486,7 @@ Record primary and secondary packaging, labels and manuals separately from the n
 - Amount rule: measured packaging issued to conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -467,7 +503,7 @@ Record nonconforming units, replaced parts and packaging waste by rework or trea
 - Amount rule: measured waste leaving the process, excluding documented rework returned to a named process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rework`
@@ -484,7 +520,7 @@ Record coolant, refrigerant, gas or other direct releases caused by testing; doc
 - Amount rule: measured release assigned to final testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -498,12 +534,14 @@ Record coolant, refrigerant, gas or other direct releases caused by testing; doc
 
 Record only products that passed the declared final acceptance test. Product mass excludes external packaging.
 
+Output measurement — fixed normalization output of 1 kg conforming net product.
+
 - Selected flow: Ballasts for discharge lamps or tubes, static converters, other inductors `2753fd9b-d904-40b2-9cae-4642fd5fc5fc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed normalization output of 1 kg conforming net product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_output_and_rework`
@@ -518,7 +556,7 @@ Record electricity exported from bidirectional testing only when separately mete
 - Amount rule: separately metered export; zero is not assumed when no meter exists
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -544,11 +582,11 @@ Record electricity exported from bidirectional testing only when separately mete
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | all applicable processes | materials, components, subassemblies and final-stage parts | BOM, purchase/receiving and inventory records | part id; material family; supplier; accepted quantity; unit mass; incorporated quantity; upstream dataset id; same-category subtype | reconcile released BOM with receiving and production issue/return records | kg | each model revision and monthly reconciliation | same reporting period as production output | every included manufacturing site and supplier route | accepted input minus documented return, mapped to product/process and normalized by accepted output | approved BOM revision; calibrated scale record where weighed; supplier declaration; inventory reconciliation |
-| `cp_process_energy` | all applicable processes | electricity, fuel, heat and recovered test electricity | submeters, equipment logs and invoices | meter id; start/end reading; energy carrier; process; product family; operating time; exported energy meter | prefer dedicated meters; otherwise allocate a reconciled facility total by a causal driver | kWh or MJ | continuous/monthly, and per test campaign where applicable | at least 12 representative months or a justified complete production campaign | every included manufacturing site | gross consumption and export remain separate; normalize after allocation | meter calibration; invoice reconciliation; downtime and shared-load log |
-| `cp_waste_and_emissions` | all applicable processes | waste and direct elementary emissions | waste tickets, manifests, stack/fugitive measurements and permit calculations | substance/material; mass; compartment; treatment destination; measurement method; process; date | weigh waste and use substance-specific monitored or approved calculation methods for direct releases | kg | each shipment and required monitoring interval | same reporting period as production output | every included manufacturing site | sum by process, fraction/substance and destination; subtract only documented same-process reuse | scale tickets; transporter/treatment records; laboratory/monitoring reports; method and detection limit |
-| `cp_output_and_rework` | all applicable processes | accepted output, rejects and rework | production orders, test records and scales | model; subtype; gross output; accepted output; net mass; reject mass; rework destination; test disposition | reconcile serial/lot acceptance records with weighed output and rework movements | kg | each batch/lot; monthly reconciliation | same reporting period as inputs | every included manufacturing site | accepted net output is denominator; rework stays attached to the originating process | final acceptance report; scale calibration; lot genealogy; rework closure |
-| `cp_packaging` | `final_test_packaging` | primary/secondary packaging, labels and manuals | packaging BOM and issue records | packaging part id; material; recycled content if evidenced; issued mass; return/waste mass | reconcile packaging BOM with issued and wasted quantities | kg | each packaging design revision and monthly | same reporting period as production output | every included packaging site | packaging per accepted net product mass, separate from reference-product mass | approved packaging specification; supplier mass data; issue reconciliation |
+| `cp_bom_materials` | all applicable processes | materials, components, subassemblies and final-stage parts | BOM, purchase/receiving and inventory records | part id; material family; supplier; accepted quantity; unit mass; incorporated quantity; upstream dataset id; same-category subtype | reconcile released BOM with receiving and production issue/return records. accepted input minus documented return, mapped to product/process and normalized by accepted output | kg | each model revision and monthly reconciliation | same reporting period as production output | every included manufacturing site and supplier route | per 1 kg reference flow | approved BOM revision; calibrated scale record where weighed; supplier declaration; inventory reconciliation |
+| `cp_process_energy` | all applicable processes | electricity, fuel, heat and recovered test electricity | submeters, equipment logs and invoices | meter id; start/end reading; energy carrier; process; product family; operating time; exported energy meter | prefer dedicated meters; otherwise allocate a reconciled facility total by a causal driver. gross consumption and export remain separate; normalize after allocation | kWh or MJ | continuous/monthly, and per test campaign where applicable | at least 12 representative months or a justified complete production campaign | every included manufacturing site | per 1 kg reference flow | meter calibration; invoice reconciliation; downtime and shared-load log |
+| `cp_waste_and_emissions` | all applicable processes | waste and direct elementary emissions | waste tickets, manifests, stack/fugitive measurements and permit calculations | substance/material; mass; compartment; treatment destination; measurement method; process; date | weigh waste and use substance-specific monitored or approved calculation methods for direct releases. sum by process, fraction/substance and destination; subtract only documented same-process reuse | kg | each shipment and required monitoring interval | same reporting period as production output | every included manufacturing site | per 1 kg reference flow | scale tickets; transporter/treatment records; laboratory/monitoring reports; method and detection limit |
+| `cp_output_and_rework` | all applicable processes | accepted output, rejects and rework | production orders, test records and scales | model; subtype; gross output; accepted output; net mass; reject mass; rework destination; test disposition | reconcile serial/lot acceptance records with weighed output and rework movements. accepted net output is denominator; rework stays attached to the originating process | kg | each batch/lot; monthly reconciliation | same reporting period as inputs | every included manufacturing site | per 1 kg reference flow | final acceptance report; scale calibration; lot genealogy; rework closure |
+| `cp_packaging` | `final_test_packaging` | primary/secondary packaging, labels and manuals | packaging BOM and issue records | packaging part id; material; recycled content if evidenced; issued mass; return/waste mass | reconcile packaging BOM with issued and wasted quantities. packaging per accepted net product mass, separate from reference-product mass | kg | each packaging design revision and monthly | same reporting period as production output | every included packaging site | per 1 kg reference flow | approved packaging specification; supplier mass data; issue reconciliation |
 | `cp_product_performance` | `final_test_packaging` | rated interfaces, efficiency/losses, isolation and cooling | nameplate/specification, type/routine tests and calibration records | subtype; model; input/output voltage; AC/DC; frequency; phases; direction; rated power/current/inductance; load point; input/output power; auxiliaries; temperature; isolation; cooling | use applicable product standard or fully disclosed test procedure; preserve raw paired measurements | V, A, Hz, W, VA, H, %, °C | each model/type test and production routine-test plan | current model revision | each declared product family and test facility | calculate only like-for-like operating points; retain direction and auxiliary boundary | accredited/type-test report where available; procedure revision; instrument calibration; pass/fail record |
 | `cp_service_life_evidence` | published dataset metadata | expected service life and maintenance profile | reliability test, field-return, warranty or engineering-life records | life metric; operating profile; load; temperature; humidity; cooling maintenance; failure criterion; sample size; confidence; source period | choose the model-relevant evidence hierarchy and document extrapolation | years, h or cycles | each model revision or evidence update | evidence period stated explicitly | target market/use conditions | report declared value with operating and maintenance conditions; no category-wide default | test/field study, warranty analysis, engineering sign-off and uncertainty disclosure |
 
@@ -561,6 +599,7 @@ Record electricity exported from bidirectional testing only when separately mete
 | `calc_mass_balance` | each manufacturing process and total foreground | balance gap = mass inputs - product outputs - waste outputs - measured direct mass emissions - documented stock change; investigate rather than force-close material gaps | BOM/receiving mass, output/rework, waste and direct-emission records | process and total mass-balance gap with explanation |  |
 | `calc_shared_resource_allocation` | shared utilities and line inputs | allocated amount = measured shared total × declared causal-driver share; shares shall sum to 1 for the allocation pool | shared meter/invoice total and product-specific causal driver | product/process allocated amount | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_family_scaling` | homogeneous product family only | apply a reviewed equation or interpolation derived from representative products; validate high, low and median/sales-representative cases and disclose sensitive parameters | product LCAs, mass, power range, component architecture, losses, cooling and lifetime | product-specific inventory with uncertainty/sensitivity evidence | `pep-ecopassport-pcr-ed4-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

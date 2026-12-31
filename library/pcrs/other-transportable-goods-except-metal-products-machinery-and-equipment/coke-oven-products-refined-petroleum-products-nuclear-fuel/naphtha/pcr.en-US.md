@@ -35,11 +35,11 @@ This PCR does not cover motor gasoline, gasoline-type or kerosene-type jet fuel,
 | How much | 1,000 kg net saleable naphtha. |
 | How well | Meets the declared buyer, refinery, or regulatory specification; remains within the CPC 33330 category boundary; and has its actual distillation range, grade, treatment status, and key quality properties disclosed. |
 | How long or cycle | One representative production campaign or reporting period, with opening and closing inventory reconciled. |
-| reference_flow_link | Net mass of conforming naphtha transferred at the declared refinery-gate custody-transfer point. |
+| reference_flow_link | `reference_naphtha` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR does not cover motor gasoline, gasoline-type or kerosene-type jet fuel,
 | Required qualifiers | actual initial and final boiling points or declared distillation range; light, heavy, or full-range grade; straight-run, cracked, hydrotreated, sweetened, or blended route; sulfur and benzene or other contractual composition limits; water and sediment basis where specified; refinery technology and feed slate; geography; reference year; allocation method; custody-transfer point; density and reference temperature when volume-to-mass conversion is used |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of conforming naphtha transferred at the declared refinery-gate custody-transfer point.
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record every crude or unfinished petroleum feed entering the included separation units. Keep different feed grades or imported intermediates separate when their upstream burdens or qualities differ materially.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Route-specific crude oil or unfinished refinery feed
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net feed charged to the included units after inventory reconciliation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refinery_mass_balance`
@@ -113,12 +117,14 @@ Record every crude or unfinished petroleum feed entering the included separation
 
 Record metered electricity, steam, process heat, fuel gas, and other energy carriers consumed by feed preparation and fractionation. Recovered heat and internal fuel shall remain visible to prevent double counting.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Carrier-specific electricity, steam, process heat, and fuels
 - Flow property / unit: Energy / MJ or kWh as recorded
 - Amount rule: Metered or engineering-accounted carrier consumption attributable to the included units.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -128,12 +134,14 @@ Record metered electricity, steam, process heat, fuel gas, and other energy carr
 
 Record net process and boiler-feed water, desalting chemicals, corrosion inhibitors, and other purchased chemicals that cross the foreground boundary.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Carrier- or substance-specific water and process chemicals
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Purchased or net-withdrawn quantity attributable to the included units, excluding internal recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_water_records`
@@ -151,12 +159,14 @@ Record net process and boiler-feed water, desalting chemicals, corrosion inhibit
 
 Record the net naphtha cut transferred from separation to treatment or storage. The concrete data package shall declare grade and distillation range rather than treating all side cuts as interchangeable.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net measured transfer mass, reconciled for internal recycle and tank inventory change.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refinery_mass_balance`
@@ -166,13 +176,15 @@ Record the net naphtha cut transferred from separation to treatment or storage. 
 
 Record every co-produced petroleum fraction, refinery gas, water stream reused as a product, or saleable material leaving the separated unit. These quantities define the multifunctional process and allocation factors.
 
+Source basis — per reporting-period throughput before allocation.
+
 - Selected flow: Product-specific refinery co-product flows
 - Flow property / unit: Mass or energy, matching the product / kg or MJ
 - Amount rule: Measured net co-product output by product grade and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reporting-period throughput before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refinery_mass_balance`
 - Sources: `us-epa-ap42-refining-2015`; `eu-pef-2021`
@@ -183,12 +195,14 @@ Record every co-produced petroleum fraction, refinery gas, water stream reused a
 
 Record desalting sludge, tank or separator residues, spent filters, and other wastes generated by the included feed preparation and separation units, by destination and treatment route.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Waste-specific Tiangong waste flow selected for the documented waste and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed quantity or mass-balance estimate supported by disposal and treatment records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -200,12 +214,14 @@ Record desalting sludge, tank or separator residues, spent filters, and other wa
 
 Report direct combustion and process emissions, flares, vents, and equipment leaks by monitored or calculated substance. Select individual Tiangong elementary flows for each reported substance; do not use one unspecified aggregate emission.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Substance-specific elementary flows to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or permit-consistent calculated emissions for the included units, including allocated shared sources.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -215,12 +231,14 @@ Report direct combustion and process emissions, flares, vents, and equipment lea
 
 Report direct releases to water after treatment by substance and receiving compartment. Wastewater sent to another foreground treatment unit remains an internal transfer until final discharge.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Substance- and compartment-specific elementary flows to water
 - Flow property / unit: Mass / kg
 - Amount rule: Measured discharge concentration multiplied by represented discharge volume, corrected for internal recycle and linked to the same period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_releases`
@@ -236,12 +254,14 @@ Report direct releases to water after treatment by substance and receiving compa
 
 Record the actual naphtha stream entering stabilization, hydrotreating, sweetening, fraction adjustment, or specification blending.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net measured input mass after inventory and recycle reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_mass_balance`
@@ -251,12 +271,14 @@ Record the actual naphtha stream entering stabilization, hydrotreating, sweeteni
 
 Record hydrogen, caustic or other treatment chemicals, electricity, steam, fuel, and water separately by carrier or substance. Record only inputs for the treatment actually performed.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Carrier- or substance-specific treatment input flows
 - Flow property / unit: Mass, energy, or volume / kg, MJ, kWh, or m3
 - Amount rule: Metered or purchased quantity attributable to the treatment unit and reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_inputs`
@@ -274,12 +296,14 @@ Record hydrogen, caustic or other treatment chemicals, electricity, steam, fuel,
 
 Record the net conforming naphtha leaving treatment. The same product flow is used only when the output remains within the declared naphtha category; downstream gasoline or chemical products require other product flows.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net measured conforming output after off-spec diversion, recycle, and inventory change.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_mass_balance`
@@ -289,13 +313,15 @@ Record the net conforming naphtha leaving treatment. The same product flow is us
 
 Record recovered refinery gas, sulfur, reusable hydrocarbon streams, and other products by identity and destination. Do not net them against energy or material inputs.
 
+Source basis — per reporting-period treatment throughput before allocation.
+
 - Selected flow: Product-specific recovered or co-product flows
 - Flow property / unit: Mass or energy / kg or MJ
 - Amount rule: Measured net output by stream and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per reporting-period treatment throughput before allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_mass_balance`
 - Sources: `us-epa-ap42-refining-2015`; `eu-refinery-bat-2014`
@@ -306,12 +332,14 @@ Record recovered refinery gas, sulfur, reusable hydrocarbon streams, and other p
 
 Record spent catalysts, spent caustic, filters, sludges, and other treatment wastes by composition and management route.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Waste-specific Tiangong flow selected for the documented material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed replacement or disposal quantity assigned to the represented operating period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -323,12 +351,14 @@ Record spent catalysts, spent caustic, filters, sludges, and other treatment was
 
 Report combustion emissions, process off-gases, fugitive leaks, and final water releases by substance and compartment. Acid gas, sour water, and off-gas sent to another included unit remain internal transfers until their final treatment or release.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Substance- and compartment-specific elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or permit-consistent calculated releases attributable to the included treatment route.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -344,12 +374,14 @@ Report combustion emissions, process off-gases, fugitive leaks, and final water 
 
 Record conforming or blend-component naphtha entering the final tank and loading system, with internal transfers and recirculation identified.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net measured receipt mass after opening and closing inventory reconciliation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch`
@@ -359,12 +391,14 @@ Record conforming or blend-component naphtha entering the final tank and loading
 
 Record electricity or fuel for pumps and vapor controls, blanketing gas, and other ancillary materials consumed in final storage and loading.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Carrier- or substance-specific handling input flows
 - Flow property / unit: Mass or energy / kg, MJ, or kWh
 - Amount rule: Metered or purchased quantity attributable to naphtha storage and loading.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -382,12 +416,14 @@ Record electricity or fuel for pumps and vapor controls, blanketing gas, and oth
 
 This is the reference product transferred at the declared refinery-gate custody point. Off-spec material and internal returns are excluded from net saleable output.
 
+Output measurement — Normalize the reconciled net custody-transfer mass of conforming naphtha to exactly 1,000 kg.
+
 - Selected flow: Naphtha `91cc5451-cf5d-48c7-9dcc-b054eda6fbb0`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Normalize the reconciled net custody-transfer mass of conforming naphtha to exactly 1,000 kg.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch`
@@ -399,12 +435,14 @@ This is the reference product transferred at the declared refinery-gate custody 
 
 Record tank bottoms, contaminated absorbents, unrecovered off-spec material, and other handling wastes by destination. Reworked or internally recycled material is an internal transfer, not waste.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Waste-specific Tiangong flow selected for the documented waste and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed disposal quantity or inventory-supported mass balance for the represented period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -416,12 +454,14 @@ Record tank bottoms, contaminated absorbents, unrecovered off-spec material, and
 
 Report working and breathing losses, loading displacement vapors, equipment leaks, and vapor-control residual emissions by substance. Keep recovered vapors as internal product transfers.
 
+Source basis — per 1,000 kg net saleable naphtha at the refinery gate.
+
 - Selected flow: Substance-specific elementary flows to air, including reported NMVOC and benzene where applicable
 - Flow property / unit: Mass / kg
 - Amount rule: Measured vapor-control outlet emissions or permit-consistent calculation using actual throughput, vapor properties, loading method, capture efficiency, control efficiency, and downtime.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable naphtha at the refinery gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_voc`
@@ -442,16 +482,16 @@ Report working and breathing losses, loading displacement vapors, equipment leak
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_refinery_mass_balance` | `refinery_separation` | refinery feed, separated naphtha, and co-products | custody meters, tank gauges, laboratory release records, and production ledger | stream_id; grade; opening_inventory; receipts; transfers; recycle; closing_inventory; saleable_output; meter_unit; density; reference_temperature | Calibrated mass meter or reconciled volume meter plus density, matched to tank and production records. | kg; source units retained | Per batch or shift; reconciled monthly | At least one representative 12-month period or every campaign for campaign production | All included separation units and connected tanks | Reconcile feed and outputs over a common period; investigate unexplained imbalance; normalize only after allocation. | calibration records; tank reconciliation; laboratory release certificate; signed production ledger |
-| `cp_treatment_mass_balance` | `naphtha_treatment` | naphtha input, conforming output, recycle, off-spec, and co-products | unit meters, tank gauges, laboratory records, and operating log | stream_id; input_mass; output_mass; recycle_mass; offspec_mass; inventory_change; treatment_route; quality_result | Calibrated meters with batch or period mass-balance reconciliation. | kg | Per batch or shift; reconciled monthly | Same period as represented treatment campaign | Every included treatment unit | Reconcile all hydrocarbon inputs and outputs; retain off-spec and recycle separately. | meter calibration; laboratory analysis; operating log; reconciliation approval |
-| `cp_treatment_inputs` | `naphtha_treatment` | hydrogen, treatment chemicals, water, and treatment utilities | flow meters, utility meters, issue records, purchase records, and stock ledger | input_id; quantity; concentration; meter_start; meter_end; opening_stock; receipts; issues; closing_stock; unit | Direct metering by carrier or substance preferred; otherwise reconcile purchases, issues, and stock change for the represented treatment unit. | kg; m3; kWh; MJ; source units retained | Continuous or per issue; reconciled monthly | Same period as represented treatment campaign | Every included treatment unit and its dedicated input storage | Calculate net consumption separately by carrier or substance; keep recovered or returned material distinct and apply shared-utility allocation only after the site balance. | meter calibration; invoice; issue record; stocktake; utility balance; allocation record |
-| `cp_storage_dispatch` | `storage_and_loading` | naphtha receipts, tank inventory, blend transfers, and dispatch | tank gauges, custody-transfer meter, bill of lading, and release certificate | tank_id; opening_inventory; receipts; blend_transfers; returns; closing_inventory; dispatch_mass; grade; destination; custody_point | Custody-transfer mass meter or volume meter with stream-specific density and reference temperature. | kg; L or m3 with conversion evidence | Each transfer; reconciled monthly | Same reporting period as production | All final product tanks and loading systems | Net dispatch equals measured dispatch less returns, with inventory and internal transfers reconciled. | meter proving; gauge records; bill of lading; quality release certificate |
-| `cp_energy_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | electricity, steam, heat, fuel, and recovered energy | utility meters, fuel ledger, and engineering allocation record | carrier; meter_start; meter_end; heating_value; import; export; recovered_energy; unit; allocation_driver | Direct submetering preferred; otherwise documented engineering allocation from a complete site utility balance. | kWh; MJ; kg steam; source units retained | Continuous or shift readings; monthly reconciliation | Same period as represented production | Included units and shared utilities | Net each carrier separately; allocate shared utilities after site balance; do not net different carriers. | meter calibration; invoice; utility balance; allocation workbook |
-| `cp_material_and_water_records` | `refinery_separation`; `naphtha_treatment` | water, hydrogen, catalysts, caustic, and treatment chemicals | purchase, issue, meter, and inventory records | material_id; quantity; concentration; opening_stock; receipts; issues; closing_stock; recycle; unit | Metered use or stock-change reconciliation by substance and concentration. | kg; m3; source units retained | Per issue or continuous meter; monthly reconciliation | Same period as represented production | Included units and storage | Net consumption equals opening stock plus receipts minus closing stock minus documented transfers or returns. | invoice; meter calibration; stocktake; specification or certificate of analysis |
-| `cp_direct_emissions` | `refinery_separation`; `naphtha_treatment` | combustion, process, vent, flare, and fugitive emissions | continuous monitoring, stack tests, leak surveys, flare and activity records, and permit calculations | source_id; pollutant; measured_concentration; flow_rate; duration; activity; factor; control_efficiency; downtime; method | Use applicable direct measurement first; otherwise a documented regulatory or engineering method with current site activity data. | kg pollutant; source units retained | Monitoring frequency required by the applicable permit or method; at least each material operating mode | Same period as represented production, including startups, shutdowns, and abnormal events | All attributable direct sources and shared sources after allocation | Integrate measured releases over time; calculate other releases from activity and method; subtract only verified capture or recovery. | monitoring QA/QC; stack test; leak-detection record; flare log; permit report; calculation file |
-| `cp_wastewater_releases` | `refinery_separation`; `naphtha_treatment` | wastewater and final releases to water | flow meter, composite sample, laboratory result, and treatment log | discharge_point; volume; pollutant; concentration; sample_time; detection_limit; treatment_route; receiving_compartment | Flow-proportional composite sampling where appropriate, paired with represented discharge volume. | m3; mg/L; kg | Permit frequency and after material process changes | Same period as represented production | All included discharge points and outsourced treatment transfers | Pollutant mass equals concentration times represented volume; handle non-detects by a disclosed rule; avoid double counting internal transfers. | accredited laboratory result; sampler log; flow-meter calibration; permit report |
-| `cp_waste_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | sludges, spent treatment materials, tank bottoms, and other wastes | weighbridge ticket, waste manifest, contractor record, and stock ledger | waste_id; composition; mass; date; origin_unit; destination; treatment_route; opening_stock; closing_stock | Direct weighing preferred; otherwise documented stock-change mass balance. | kg | Each shipment and monthly inventory | Same period as represented production, with campaign wastes annualized only when justified | All included units and temporary waste storage | Sum dispatched waste plus inventory change; keep recycling, recovery, treatment, and disposal routes separate. | weighbridge calibration; manifest; contractor certificate; stocktake |
-| `cp_storage_voc` | `storage_and_loading` | tank, loading, and equipment-leak releases | tank parameters, throughput, vapor properties, loading mode, vapor-control monitor, and leak survey | source_id; throughput; liquid_temperature; vapor_pressure; vapor_molecular_weight; loading_mode; capture_efficiency; control_efficiency; downtime; measured_outlet; leak_rate | Direct monitoring where required; otherwise a documented AP-42 or permit-consistent calculation using site-specific inputs. | kg pollutant; source units retained | Each loading event or monthly calculation; continuous control monitoring where installed | Same period as represented dispatch | All naphtha tanks, loading racks, and associated equipment | Calculate by source and substance; add control residuals and uncontrolled downtime; keep recovered vapor internal. | control monitor; calculation file; leak survey; throughput and vapor-property records |
+| `cp_refinery_mass_balance` | `refinery_separation` | refinery feed, separated naphtha, and co-products | custody meters, tank gauges, laboratory release records, and production ledger | stream_id; grade; opening_inventory; receipts; transfers; recycle; closing_inventory; saleable_output; meter_unit; density; reference_temperature | Calibrated mass meter or reconciled volume meter plus density, matched to tank and production records. Reconcile feed and outputs over a common period; investigate unexplained imbalance; normalize only after allocation. | kg; source units retained | Per batch or shift; reconciled monthly | At least one representative 12-month period or every campaign for campaign production | All included separation units and connected tanks | per 1000 kg reference flow | calibration records; tank reconciliation; laboratory release certificate; signed production ledger |
+| `cp_treatment_mass_balance` | `naphtha_treatment` | naphtha input, conforming output, recycle, off-spec, and co-products | unit meters, tank gauges, laboratory records, and operating log | stream_id; input_mass; output_mass; recycle_mass; offspec_mass; inventory_change; treatment_route; quality_result | Calibrated meters with batch or period mass-balance reconciliation. Reconcile all hydrocarbon inputs and outputs; retain off-spec and recycle separately. | kg | Per batch or shift; reconciled monthly | Same period as represented treatment campaign | Every included treatment unit | per 1000 kg reference flow | meter calibration; laboratory analysis; operating log; reconciliation approval |
+| `cp_treatment_inputs` | `naphtha_treatment` | hydrogen, treatment chemicals, water, and treatment utilities | flow meters, utility meters, issue records, purchase records, and stock ledger | input_id; quantity; concentration; meter_start; meter_end; opening_stock; receipts; issues; closing_stock; unit | Direct metering by carrier or substance preferred; otherwise reconcile purchases, issues, and stock change for the represented treatment unit. Calculate net consumption separately by carrier or substance; keep recovered or returned material distinct and apply shared-utility allocation only after the site balance. | kg; m3; kWh; MJ; source units retained | Continuous or per issue; reconciled monthly | Same period as represented treatment campaign | Every included treatment unit and its dedicated input storage | per 1000 kg reference flow | meter calibration; invoice; issue record; stocktake; utility balance; allocation record |
+| `cp_storage_dispatch` | `storage_and_loading` | naphtha receipts, tank inventory, blend transfers, and dispatch | tank gauges, custody-transfer meter, bill of lading, and release certificate | tank_id; opening_inventory; receipts; blend_transfers; returns; closing_inventory; dispatch_mass; grade; destination; custody_point | Custody-transfer mass meter or volume meter with stream-specific density and reference temperature. Net dispatch equals measured dispatch less returns, with inventory and internal transfers reconciled. | kg; L or m3 with conversion evidence | Each transfer; reconciled monthly | Same reporting period as production | All final product tanks and loading systems | per 1000 kg reference flow | meter proving; gauge records; bill of lading; quality release certificate |
+| `cp_energy_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | electricity, steam, heat, fuel, and recovered energy | utility meters, fuel ledger, and engineering allocation record | carrier; meter_start; meter_end; heating_value; import; export; recovered_energy; unit; allocation_driver | Direct submetering preferred; otherwise documented engineering allocation from a complete site utility balance. Net each carrier separately; allocate shared utilities after site balance; do not net different carriers. | kWh; MJ; kg steam; source units retained | Continuous or shift readings; monthly reconciliation | Same period as represented production | Included units and shared utilities | per 1000 kg reference flow | meter calibration; invoice; utility balance; allocation workbook |
+| `cp_material_and_water_records` | `refinery_separation`; `naphtha_treatment` | water, hydrogen, catalysts, caustic, and treatment chemicals | purchase, issue, meter, and inventory records | material_id; quantity; concentration; opening_stock; receipts; issues; closing_stock; recycle; unit | Metered use or stock-change reconciliation by substance and concentration. Net consumption equals opening stock plus receipts minus closing stock minus documented transfers or returns. | kg; m3; source units retained | Per issue or continuous meter; monthly reconciliation | Same period as represented production | Included units and storage | per 1000 kg reference flow | invoice; meter calibration; stocktake; specification or certificate of analysis |
+| `cp_direct_emissions` | `refinery_separation`; `naphtha_treatment` | combustion, process, vent, flare, and fugitive emissions | continuous monitoring, stack tests, leak surveys, flare and activity records, and permit calculations | source_id; pollutant; measured_concentration; flow_rate; duration; activity; factor; control_efficiency; downtime; method | Use applicable direct measurement first; otherwise a documented regulatory or engineering method with current site activity data. Integrate measured releases over time; calculate other releases from activity and method; subtract only verified capture or recovery. | kg pollutant; source units retained | Monitoring frequency required by the applicable permit or method; at least each material operating mode | Same period as represented production, including startups, shutdowns, and abnormal events | All attributable direct sources and shared sources after allocation | per 1000 kg reference flow | monitoring QA/QC; stack test; leak-detection record; flare log; permit report; calculation file |
+| `cp_wastewater_releases` | `refinery_separation`; `naphtha_treatment` | wastewater and final releases to water | flow meter, composite sample, laboratory result, and treatment log | discharge_point; volume; pollutant; concentration; sample_time; detection_limit; treatment_route; receiving_compartment | Flow-proportional composite sampling where appropriate, paired with represented discharge volume. Pollutant mass equals concentration times represented volume; handle non-detects by a disclosed rule; avoid double counting internal transfers. | m3; mg/L; kg | Permit frequency and after material process changes | Same period as represented production | All included discharge points and outsourced treatment transfers | per 1000 kg reference flow | accredited laboratory result; sampler log; flow-meter calibration; permit report |
+| `cp_waste_records` | `refinery_separation`; `naphtha_treatment`; `storage_and_loading` | sludges, spent treatment materials, tank bottoms, and other wastes | weighbridge ticket, waste manifest, contractor record, and stock ledger | waste_id; composition; mass; date; origin_unit; destination; treatment_route; opening_stock; closing_stock | Direct weighing preferred; otherwise documented stock-change mass balance. Sum dispatched waste plus inventory change; keep recycling, recovery, treatment, and disposal routes separate. | kg | Each shipment and monthly inventory | Same period as represented production, with campaign wastes annualized only when justified | All included units and temporary waste storage | per 1000 kg reference flow | weighbridge calibration; manifest; contractor certificate; stocktake |
+| `cp_storage_voc` | `storage_and_loading` | tank, loading, and equipment-leak releases | tank parameters, throughput, vapor properties, loading mode, vapor-control monitor, and leak survey | source_id; throughput; liquid_temperature; vapor_pressure; vapor_molecular_weight; loading_mode; capture_efficiency; control_efficiency; downtime; measured_outlet; leak_rate | Direct monitoring where required; otherwise a documented AP-42 or permit-consistent calculation using site-specific inputs. Calculate by source and substance; add control residuals and uncontrolled downtime; keep recovered vapor internal. | kg pollutant; source units retained | Each loading event or monthly calculation; continuous control monitoring where installed | Same period as represented dispatch | All naphtha tanks, loading racks, and associated equipment | per 1000 kg reference flow | control monitor; calculation file; leak survey; throughput and vapor-property records |
 
 ### Calculation Rules
 
@@ -462,6 +502,7 @@ Report working and breathing losses, loading displacement vapors, equipment leak
 | `calc_normalized_inventory` | every inventory row | Normalized amount = allocated reporting-period row quantity ÷ net reporting-period conforming naphtha output × 1,000 kg. | row quantity; allocation factor; net conforming output | amount per 1,000 kg reference product | `eu-pef-2021` |
 | `calc_pollutant_release` | calculated elementary flows | Pollutant mass = integrated measured mass rate, or activity × applicable factor adjusted by verified capture and control efficiency; method, factor version, operating mode, and downtime shall be retained. | monitoring data or activity; factor; capture efficiency; control efficiency; downtime | pollutant mass by source and compartment | `us-epa-ap42-refining-2015`; `us-epa-ap42-petroleum-liquids-2008`; `eu-refinery-bat-2014` |
 | `calc_allocation_factor` | shared refinery unit or utility burdens | Allocation factor = the naphtha-specific value of the declared allocation driver divided by the sum of that driver across all co-products; apply the same factor consistently to shared inputs, wastes, and releases and document exceptions. | co-product quantities; physical or economic driver; prices and price period when used | naphtha allocation factor | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

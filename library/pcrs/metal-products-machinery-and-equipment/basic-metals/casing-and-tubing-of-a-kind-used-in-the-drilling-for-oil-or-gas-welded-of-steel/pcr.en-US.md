@@ -39,7 +39,7 @@ Excluded reference products are seamless casing, seamless tubing, drill pipe, li
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Casing and tubing, of a kind used in the drilling for oil or gas, welded, of steel `978eed2c-cf59-47ff-a661-c7b865b56140` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -102,12 +102,14 @@ Only exchanges that cross the declared foreground-system boundary are listed. In
 
 Record flat-rolled hot-rolled steel coil or skelp received for the covered pipe, including grade, width, thickness, supplier, and upstream steel dataset.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: steel hot rolled coil `4f1a1835-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of coil or skelp consumed, adjusted for stock change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_erw_production_records`
@@ -117,12 +119,14 @@ Record flat-rolled hot-rolled steel coil or skelp received for the covered pipe,
 
 Record alternating-current electricity metered or allocated to coil handling, edge preparation, roll forming, welding, bead removal, seam annealing, sizing, cutting, and associated extraction.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_erw_production_records`
@@ -132,12 +136,14 @@ Record alternating-current electricity metered or allocated to coil handling, ed
 
 Record make-up process water crossing the boundary for weld cooling and other direct pipe-forming uses; exclude water recirculated inside the system.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water supplied to the process circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_erw_production_records`
@@ -147,12 +153,14 @@ Record make-up process water crossing the boundary for weld cooling and other di
 
 Record fresh cutting fluid added for edge milling and cut-off operations; state formulation, supplied concentration, and whether the circuit is recirculated.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass / kg
 - Amount rule: fresh cutting-fluid make-up crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_erw_production_records`
@@ -178,12 +186,14 @@ Intermediate green pipe remains inside the foreground system and is not represen
 
 Record segregated ferrous scrap leaving the foreground system from slitting, edge preparation, bead cutting, sizing, and cut-off.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Steel scrap `b973529f-a945-4cb9-9600-ecbcc745a4c6`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing scrap mass, net of internal same-site remelt or rework that stays inside the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_erw_production_records`
@@ -203,13 +213,15 @@ No direct elementary output is prescribed here. Report measured welding fume or 
 
 Include only for a separately identified natural-gas-fired grade heat-treatment route; do not combine it with other fuels.
 
+Source basis — per 1,000 kg conforming product receiving full-body heat treatment.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered natural-gas volume consumed by the applicable heat-treatment furnaces
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: cbsa-octg3-2021, eu-2022-2110-fmp-bat
@@ -218,13 +230,15 @@ Include only for a separately identified natural-gas-fired grade heat-treatment 
 
 Record electricity for furnace drives, induction equipment when used, quench circulation, pumps, cooling, and extraction within the conditional heat-treatment process.
 
+Source basis — per 1,000 kg conforming product receiving full-body heat treatment.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: cbsa-octg3-2021, eu-2022-2110-fmp-bat
@@ -233,13 +247,15 @@ Record electricity for furnace drives, induction equipment when used, quench cir
 
 Record only water crossing the boundary as make-up to the quench and cooling circuit; retain blowdown separately if it leaves as waste.
 
+Source basis — per 1,000 kg conforming product receiving water quenching.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured quench-circuit make-up water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving water quenching
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: eu-2022-2110-fmp-bat
@@ -266,13 +282,15 @@ Heat-treated pipe remains inside the foreground system and is not represented as
 
 Record solid iron-oxide scale removed from pipe after full-body heat treatment when it leaves the foreground system.
 
+Source basis — per 1,000 kg conforming product receiving full-body heat treatment.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing dry or as-received scale mass, with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: eu-2022-2110-fmp-bat
@@ -283,13 +301,15 @@ Record solid iron-oxide scale removed from pipe after full-body heat treatment w
 
 Record direct fossil carbon dioxide from fuel combustion in the heat-treatment process. Upstream electricity emissions are excluded from this direct row.
 
+Calculation — measured stack mass or calculated fossil-fuel carbon balance under `calc_direct_combustion_emissions`. Source basis — per 1,000 kg conforming product receiving fuel-fired full-body heat treatment.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: measured stack mass or calculated fossil-fuel carbon balance under `calc_direct_combustion_emissions`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving fuel-fired full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_emission_records`
 - Sources: eu-2022-2110-fmp-bat
@@ -298,13 +318,15 @@ Record direct fossil carbon dioxide from fuel combustion in the heat-treatment p
 
 Record direct stack nitrogen oxides from the heat-treatment furnace on the measurement convention used by the facility; state whether results are expressed as NO2 equivalent.
 
+Source basis — per 1,000 kg conforming product receiving fuel-fired full-body heat treatment.
+
 - Selected flow: Nitrogen oxides `191b44d4-90c9-465a-8802-93a651b4fd52`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculation from monitored concentration and dry-normal gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving fuel-fired full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_emission_records`
 - Sources: eu-2022-2110-fmp-bat
@@ -313,13 +335,15 @@ Record direct stack nitrogen oxides from the heat-treatment furnace on the measu
 
 Record direct stack carbon monoxide from the heat-treatment furnace as a separate elementary exchange.
 
+Source basis — per 1,000 kg conforming product receiving fuel-fired full-body heat treatment.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculation from monitored concentration and dry-normal gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving fuel-fired full-body heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_emission_records`
 - Sources: eu-2022-2110-fmp-bat
@@ -334,12 +358,14 @@ Record direct stack carbon monoxide from the heat-treatment furnace as a separat
 
 Record electricity for straightening, facing, threading, non-destructive testing, hydrostatic testing, handling, marking, coating equipment, and local extraction.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: process-metered electricity, or documented allocation from a site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -349,12 +375,14 @@ Record electricity for straightening, facing, threading, non-destructive testing
 
 Record make-up process water used for hydrostatic testing and direct finishing operations; exclude recirculation within the test circuit.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -364,12 +392,14 @@ Record make-up process water used for hydrostatic testing and direct finishing o
 
 Record fresh cutting fluid added for end facing, beveling, or threading; include only operations performed inside the foreground boundary.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass / kg
 - Amount rule: fresh cutting-fluid make-up crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -379,12 +409,14 @@ Record fresh cutting fluid added for end facing, beveling, or threading; include
 
 Include only when a separately manufactured steel coupling is attached to and sold with the reference product; exclude coupling stock sold as a separate reference product.
 
+Source basis — per 1,000 kg conforming factory-gate product, with coupling inclusion in reference mass declared.
+
 - Selected flow: Steel casing or tubing coupling
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of purchased couplings attached to shipped product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product, with coupling inclusion in reference mass declared
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -394,13 +426,15 @@ Include only when a separately manufactured steel coupling is attached to and so
 
 Include only when a liquid protective varnish is physically applied before shipment. Declare the actual resin, carrier, solids content, and curing system; a different coating material requires its own chemically specific foreground exchange.
 
+Source basis — per 1,000 kg conforming product receiving this coating.
+
 - Selected flow: Mill-applied protective varnish for steel pipe
 - Flow property / unit: Mass / kg
 - Amount rule: coating issued to the line minus documented recoverable return, normalized to conforming coated product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming product receiving this coating
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: jfe-speciality-pipe-tube
@@ -409,13 +443,15 @@ Include only when a liquid protective varnish is physically applied before shipm
 
 Include only ink physically applied for permanent product marking; declare its formulation and supplied state, and do not combine it with protective varnish.
 
+Source basis — per 1,000 kg marked conforming product.
+
 - Selected flow: Industrial steel-product marking ink
 - Flow property / unit: Mass / kg
 - Amount rule: measured ink issued to marking equipment minus recoverable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg marked conforming product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: jfe-speciality-pipe-tube
@@ -436,12 +472,14 @@ No elementary input is prescribed for this process.
 
 This is the reference product at the manufacturing factory gate, after all declared finishing, inspection, testing, marking, coating, and coupling operations.
 
+Output measurement — 1,000 kg net conforming product mass.
+
 - Selected flow: Casing and tubing, of a kind used in the drilling for oil or gas, welded, of steel `978eed2c-cf59-47ff-a661-c7b865b56140`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net conforming product mass
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: un-cpc-3-0-2025, api-5ct-11
@@ -452,12 +490,14 @@ This is the reference product at the manufacturing factory gate, after all decla
 
 Record off-specification pipe, facing cuttings, and thread-cutting steel scrap that leaves the foreground system as ferrous scrap.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Steel scrap `b973529f-a945-4cb9-9600-ecbcc745a4c6`
 - Flow property / unit: Mass / kg
 - Amount rule: measured outgoing ferrous scrap mass from finishing and rejection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -467,12 +507,14 @@ Record off-specification pipe, facing cuttings, and thread-cutting steel scrap t
 
 Record spent cutting fluid removed from facing or threading circuits and sent outside the foreground system; do not combine it with aqueous test water.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Spent coolant `62b6a738-fb6a-4570-a95a-9255ec0dcb2b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass removed for external recovery or treatment, with water content declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -482,12 +524,14 @@ Record spent cutting fluid removed from facing or threading circuits and sent ou
 
 Record aqueous hydrostatic-test water discharged or sent to external treatment after its final use; do not count water recirculated inside the test circuit.
 
+Source basis — per 1,000 kg conforming factory-gate product.
+
 - Selected flow: Spent hydrostatic-test water from steel-pipe testing
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge mass leaving the foreground system, with oil and solids condition declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -507,12 +551,14 @@ Direct volatile-organic-compound releases from coating or marking are not repres
 
 Include only steel strap that leaves the factory gate around a product bundle.
 
+Source basis — per 1,000 kg conforming factory-gate product; excluded from reference-product net mass.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of steel strap supplied with shipped bundles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product; excluded from reference-product net mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shipment_records`
@@ -522,12 +568,14 @@ Include only steel strap that leaves the factory gate around a product bundle.
 
 Include only a polypropylene protector fitted to a threaded pipe end or coupling for shipment; record protectors of another polymer as separate material-specific exchanges.
 
+Source basis — per 1,000 kg threaded conforming product; excluded from reference-product net mass.
+
 - Selected flow: Polypropylene casing or tubing thread protector
 - Flow property / unit: Mass / kg
 - Amount rule: measured or item-count-derived mass of polypropylene protectors supplied with product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg threaded conforming product; excluded from reference-product net mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_shipment_records`
@@ -537,12 +585,14 @@ Include only a polypropylene protector fitted to a threaded pipe end or coupling
 
 Include only kiln-dried softwood blocks, runners, or spacers that accompany the product beyond the factory gate; reusable internal supports are excluded.
 
+Source basis — per 1,000 kg conforming factory-gate product; excluded from reference-product net mass.
+
 - Selected flow: Kiln-dried softwood shipping dunnage
 - Flow property / unit: Mass / kg
 - Amount rule: measured or item-count-derived dry mass of dunnage supplied with product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming factory-gate product; excluded from reference-product net mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_shipment_records`
@@ -585,11 +635,11 @@ No direct elementary output is prescribed for this process.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_erw_production_records` | `erw_forming_welding` | coil, electricity, water, cutting fluid, and steel scrap | scale, meter, stock, purchase, and waste-dispatch records | lot id; coil mass and grade; opening/closing stock; electricity; make-up water; cutting-fluid additions; scrap mass; conforming output mass | calibrated scales and submeters; otherwise documented reconciliation to site meters and inventory records | kg; MJ | per production lot with monthly reconciliation | at least 12 consecutive representative months, or the complete shorter campaign with justification | all equipment and support loads inside the declared forming/welding boundary | sum net boundary-crossing quantities and normalize under `calc_reference_normalization` | calibration, invoices, meter exports, stock reconciliation, and scrap dispatch tickets |
-| `cp_heat_treatment_records` | `grade_heat_treatment` | natural gas, electricity, quench water, quenchant, and scale | meter, batch, chemical-addition, and waste records | heat-treatment lot; grade; route; treated mass; fuel volume and conditions; electricity; water; quenchant additions; scale mass and moisture | dedicated meters and batch logs; documented allocation only when dedicated meters are unavailable | kg; m3; MJ | per furnace batch with monthly reconciliation | same reference period as product data | every included furnace and quench circuit | aggregate only treated lots and normalize to treated conforming output | meter calibration, furnace logs, material issues, and waste tickets |
-| `cp_heat_emission_records` | `grade_heat_treatment` | direct fossil CO2, nitrogen oxides, and carbon monoxide | stack test, continuous monitor, fuel analysis, and gas-flow records | source id; operating hours; concentration; reference oxygen; dry/wet basis; temperature; pressure; gas flow; fuel carbon; treated mass | direct monitored mass preferred; otherwise calculate from monitored concentration and normalized gas flow or a documented fuel carbon balance | kg; mg/Nm3; Nm3; kg C | each monitoring event with period integration | same reference period as heat-treatment activity | all included fuel-fired heat-treatment stacks | integrate mass over included operation and normalize to treated conforming output | analyzer calibration, sampling report, laboratory certificate, and calculation workbook |
-| `cp_finishing_records` | `finishing_testing` | electricity, test water, cutting fluid, coupling, lacquer, ink, product, and wastes | meter, scale, purchase, issue, inspection, and waste records | lot id; product kind; grade; dimensions; connection; coupling mass; coating; test status; input issues; water make-up/discharge; scrap and spent-fluid mass; conforming net mass | calibrated scales/meters and production/quality records | kg; MJ | per lot with monthly reconciliation | same reference period as forming/welding data | all finishing and test operations in scope, including outsourced operations attributed to the product | sum by declared product family and normalize to conforming factory-gate net mass | calibration, inspection and hydrotest records, material certificates, purchase/issue records, and waste tickets |
-| `cp_shipment_records` | `shipment_preparation` | steel strap, polypropylene protectors, and softwood dunnage | issue, bill-of-material, item-count, and shipment records | shipment id; product net mass; material type; item count; unit mass; issued mass; returned mass | weigh representative items and reconcile issued quantities to shipment records | kg; item | per shipment with monthly reconciliation | same reference period as product data | packaging supplied beyond the factory gate only | calculate net supplied mass and normalize to product net mass | weighing record, material specification, bill of materials, and shipment record |
+| `cp_erw_production_records` | `erw_forming_welding` | coil, electricity, water, cutting fluid, and steel scrap | scale, meter, stock, purchase, and waste-dispatch records | lot id; coil mass and grade; opening/closing stock; electricity; make-up water; cutting-fluid additions; scrap mass; conforming output mass | calibrated scales and submeters; otherwise documented reconciliation to site meters and inventory records. sum net boundary-crossing quantities and normalize under `calc_reference_normalization` | kg; MJ | per production lot with monthly reconciliation | at least 12 consecutive representative months, or the complete shorter campaign with justification | all equipment and support loads inside the declared forming/welding boundary | per 1000 kg reference flow | calibration, invoices, meter exports, stock reconciliation, and scrap dispatch tickets |
+| `cp_heat_treatment_records` | `grade_heat_treatment` | natural gas, electricity, quench water, quenchant, and scale | meter, batch, chemical-addition, and waste records | heat-treatment lot; grade; route; treated mass; fuel volume and conditions; electricity; water; quenchant additions; scale mass and moisture | dedicated meters and batch logs; documented allocation only when dedicated meters are unavailable. aggregate only treated lots and normalize to treated conforming output | kg; m3; MJ | per furnace batch with monthly reconciliation | same reference period as product data | every included furnace and quench circuit | per 1000 kg reference flow | meter calibration, furnace logs, material issues, and waste tickets |
+| `cp_heat_emission_records` | `grade_heat_treatment` | direct fossil CO2, nitrogen oxides, and carbon monoxide | stack test, continuous monitor, fuel analysis, and gas-flow records | source id; operating hours; concentration; reference oxygen; dry/wet basis; temperature; pressure; gas flow; fuel carbon; treated mass | direct monitored mass preferred; otherwise calculate from monitored concentration and normalized gas flow or a documented fuel carbon balance. integrate mass over included operation and normalize to treated conforming output | kg; mg/Nm3; Nm3; kg C | each monitoring event with period integration | same reference period as heat-treatment activity | all included fuel-fired heat-treatment stacks | per 1000 kg reference flow | analyzer calibration, sampling report, laboratory certificate, and calculation workbook |
+| `cp_finishing_records` | `finishing_testing` | electricity, test water, cutting fluid, coupling, lacquer, ink, product, and wastes | meter, scale, purchase, issue, inspection, and waste records | lot id; product kind; grade; dimensions; connection; coupling mass; coating; test status; input issues; water make-up/discharge; scrap and spent-fluid mass; conforming net mass | calibrated scales/meters and production/quality records. sum by declared product family and normalize to conforming factory-gate net mass | kg; MJ | per lot with monthly reconciliation | same reference period as forming/welding data | all finishing and test operations in scope, including outsourced operations attributed to the product | per 1000 kg reference flow | calibration, inspection and hydrotest records, material certificates, purchase/issue records, and waste tickets |
+| `cp_shipment_records` | `shipment_preparation` | steel strap, polypropylene protectors, and softwood dunnage | issue, bill-of-material, item-count, and shipment records | shipment id; product net mass; material type; item count; unit mass; issued mass; returned mass | weigh representative items and reconcile issued quantities to shipment records. calculate net supplied mass and normalize to product net mass | kg; item | per shipment with monthly reconciliation | same reference period as product data | packaging supplied beyond the factory gate only | per 1000 kg reference flow | weighing record, material specification, bill of materials, and shipment record |
 
 ### Calculation Rules
 
@@ -600,6 +650,7 @@ No direct elementary output is prescribed for this process.
 | `calc_direct_combustion_emissions` | heat-treatment fossil CO2, nitrogen oxides, and carbon monoxide | Prefer directly integrated monitored mass. Otherwise concentration-based mass = dry-normal concentration × dry-normal gas volume with unit conversion; fossil CO2 may alternatively use a documented fuel-carbon balance corrected for non-CO2 carbon. | concentration; gas flow; time; reference conditions; fuel carbon where applicable; treated output mass | kg pollutant per 1,000 kg treated conforming product | eu-2022-2110-fmp-bat |
 | `calc_shipment_component_mass` | thread protectors and softwood dunnage | supplied mass = item count × verified mean unit mass; reweigh when component design or material changes | item count; sampled unit mass; returned items | kg supplied material per 1,000 kg reference product | api-5ct-11 |
 | `calc_mass_reconciliation` | principal steel and ferrous outputs | Reconcile opening stock + purchased coil + other included steel components with closing stock + conforming product steel mass + exported steel scrap + documented inventory change. Explain unresolved imbalance without forcing closure. | coil and coupling inputs; stock changes; conforming product; steel scrap; internal transfers | documented steel mass-balance residual | cbsa-octg3-2021, jfe-speciality-pipe-tube |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

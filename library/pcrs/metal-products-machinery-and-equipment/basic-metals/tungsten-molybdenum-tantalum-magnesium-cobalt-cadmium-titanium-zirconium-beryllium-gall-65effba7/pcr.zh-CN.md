@@ -35,11 +35,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量 |
 | How well | 满足所声明的牌号或合金成分、几何尺寸或粒径分布、状态或热处理状态、表面光洁度和质量验收要求 |
 | How long or cycle | 工厂厂门状态；不设使用寿命 |
-| reference_flow_link | `reference_product_mass` |
+| reference_flow_link | `mf_titanium_plate` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 钛板 `f32fc628-252f-40fe-8f8d-fd0efb955e92` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 主要金属及合金或牌号；产品形态；尺寸或粒径分布；状态、热处理或粉末状态；表面光洁度；再生含量声明及核算方法；生产路线；工厂地理位置；技术时期；厂门包装状态 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。已确认的参考流仅代表钛板；其他纳入范围的产品必须使用其准确产品流，不得在语义上复用该 UUID。
+
+产品及交付条件　合格钛板取 `mf_titanium_plate`，镁粉取 `mp_magnesium_powder`。其他范围内制品须先确定自身的合格产出，不得用钛板代替。
 
 ## 4. 计量与单位规则
 
@@ -104,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入过程的验收钛坯质量，扣除未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -119,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入过程可归属的计量电力，必要时由 kWh 换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -134,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入热工序可归属的计量天然气体积；无燃烧时使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -149,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入成形与表面处理工序的实测用水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_chemical_records`
@@ -164,7 +168,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测加入系统的新鲜切削液浓缩液或交付产品；稀释水单独披露
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_fluid_records`
@@ -179,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测交付的氢氧化钠产品或溶液质量，并披露浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_chemical_records`
@@ -194,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入工序可归属的计量氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_records`
@@ -216,12 +220,16 @@ sync_with: pcr.en-US.md
 
 仅记录通过所声明产品验收要求的板材。本输出为代表性参考流。
 
+计量依据　计量合格产品净质量；将清单归一化为恰好 1 kg。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：钛板 `f32fc628-252f-40fe-8f8d-fd0efb955e92`
 - 流属性/单位：Mass / kg
-- 数量规则：计量合格产品净质量；将清单归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
@@ -238,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测离开前景边界的钛废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -253,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测从切削液系统排出并转移出厂的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_fluid_records`
@@ -268,7 +276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在转移点计量废水质量，并采用代表性取样确定成分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -285,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或由工厂计算并归属于纳入燃烧的直接化石源二氧化碳质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
@@ -300,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或根据捕集粉尘与经核验的控制性能计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钛板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
@@ -323,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入制粉过程的验收镁原料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -338,7 +346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入镁粉过程可归属的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -353,7 +361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入粉末工序可归属的计量天然气体积；无燃烧时使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -368,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量可归属于镁粉生产的工艺用水；经核验的干法路线使用 `not_applicable`
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_chemical_records`
@@ -395,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量合格粉末净质量；将清单归一化为恰好 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格金属镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_records`
@@ -416,7 +424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或由工厂计算并归属于纳入燃烧的直接化石源二氧化碳质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格镁粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
@@ -433,17 +441,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 原料、合格产品、废料、内部循环和不合格品质量 | 秤量与生产记录 | 时间戳；批次；流身份；合金或牌号；毛重；皮重；净重；去向 | 使用校准秤，并与批次和仓库记录核对 | kg | 每批次或每次转移 | 至少一个有代表性的连续 12 个月；批次型生产则覆盖完整生产期 | 所有纳入生产线和仓储转移点 | 按准确流汇总边界净质量；内部循环单列；以合格产出归一化 | 校准证书；批次核对；期初与期末库存平衡 |
-| `cp_energy_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 电力与天然气 | 仪表、账单与设备日志 | 仪表编号；期初与期末读数；单位；燃料状态；参考条件；运行小时；停机；分配驱动 | 优先分表计量；与账单核对并排除无关负荷 | 仪表原生单位 | 每月及每个生产期 | 与产品产出同期 | 所有纳入设备和共用辅助系统 | 汇总纳入消耗，采用有记录的换算后除以合格产出质量 | 仪表校准；账单核对；分配工作表 |
-| `cp_water_chemical_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 工艺用水与氢氧化钠 | 水表、槽液配制、采购与库存记录 | 水表读数；化学品身份；浓度；交付质量；期初期末库存；槽液补加；排放 | 计量用水，并按库存平衡核对化学品消耗 | kg | 每次槽液配制及每月 | 与产品产出同期 | 纳入的冷却、清洗、蚀刻、漂洗与处理系统 | 产品或溶液质量与浓度、稀释水分开报告 | 仪表检查；供应商证书；槽液日志；库存核对 |
-| `cp_cutting_fluid_records` | `metal_forming_fabrication` | 切削液补加与废切削油 | 流体系统与废物转移记录 | 配方；浓缩液质量；稀释水；油槽库存；更换质量；回收质量；去向 | 核对补加、留存、回收油和转移废物 | kg | 每次补加与更换 | 与产品产出同期 | 所有纳入加工和磨削系统 | 分别汇总新鲜产品和边界废物；不得合并油与水基冷却液 | 供应商 SDS；流体日志；废物联单；质量平衡检查 |
-| `cp_gas_records` | `metal_forming_fabrication` | 工业氧气 | 钢瓶库存或校准流量计 | 气体身份；纯度；压力；温度；流量；钢瓶期初期末质量或体积；工序 | 在声明参考条件下计量流量或核对钢瓶库存 | m3 | 每个生产期或每月 | 与产品产出同期 | 纳入的热切割与加热设备 | 仅汇总准确气体并按合格产出归一化 | 仪表校准；供应商交付记录；钢瓶核对 |
-| `cp_wastewater_records` | `metal_forming_fabrication` | 含钛酸性废水 | 流量计、槽罐转移与代表性样品 | 转移质量或体积；密度；pH；酸种类；钛浓度；其他成分；处理去向 | 计量每次转移，并按书面代表性方案取样 | kg | 每次转移；按代表性频率分析成分 | 与产品产出同期 | 每个纳入的蚀刻、酸洗、漂洗与处理排放点 | 必要时用实测密度换算体积；不同废水流保持分开 | 仪表校准；实验室报告；样品流转记录；处理联单 |
-| `cp_direct_emissions_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 直接化石源 CO2 与金属颗粒物 | CEMS、烟气测试、燃料排放计算或捕集粉尘平衡 | 排放源；期间；实测浓度或质量；烟气流量；燃料记录；排放区室；化学形态；粒径基准；控制效率；不确定性 | 优先直接测量；否则采用基于采集记录的书面工厂计算 | kg | 按适用情况连续、每次测试或每月计算 | 与产品产出同期 | 每个纳入的固定源和无组织排放点 | 按准确基本流和区室汇总；绝不计入上游发电排放 | 校准与烟气测试报告；计算工作簿；控制设备记录 |
+| `cp_material_mass_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 原料、合格产品、废料、内部循环和不合格品质量 | 秤量与生产记录 | 时间戳；批次；流身份；合金或牌号；毛重；皮重；净重；去向 | 使用校准秤，并与批次和仓库记录核对。按准确流汇总边界净质量；内部循环单列；以合格产出归一化 | kg | 每批次或每次转移 | 至少一个有代表性的连续 12 个月；批次型生产则覆盖完整生产期 | 所有纳入生产线和仓储转移点 | 每 1 kg 参考流 | 校准证书；批次核对；期初与期末库存平衡 |
+| `cp_energy_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 电力与天然气 | 仪表、账单与设备日志 | 仪表编号；期初与期末读数；单位；燃料状态；参考条件；运行小时；停机；分配驱动 | 优先分表计量；与账单核对并排除无关负荷。汇总纳入消耗，采用有记录的换算后除以合格产出质量 | 仪表原生单位 | 每月及每个生产期 | 与产品产出同期 | 所有纳入设备和共用辅助系统 | 每 1 kg 参考流 | 仪表校准；账单核对；分配工作表 |
+| `cp_water_chemical_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 工艺用水与氢氧化钠 | 水表、槽液配制、采购与库存记录 | 水表读数；化学品身份；浓度；交付质量；期初期末库存；槽液补加；排放 | 计量用水，并按库存平衡核对化学品消耗。产品或溶液质量与浓度、稀释水分开报告 | kg | 每次槽液配制及每月 | 与产品产出同期 | 纳入的冷却、清洗、蚀刻、漂洗与处理系统 | 每 1 kg 参考流 | 仪表检查；供应商证书；槽液日志；库存核对 |
+| `cp_cutting_fluid_records` | `metal_forming_fabrication` | 切削液补加与废切削油 | 流体系统与废物转移记录 | 配方；浓缩液质量；稀释水；油槽库存；更换质量；回收质量；去向 | 核对补加、留存、回收油和转移废物。分别汇总新鲜产品和边界废物；不得合并油与水基冷却液 | kg | 每次补加与更换 | 与产品产出同期 | 所有纳入加工和磨削系统 | 每 1 kg 参考流 | 供应商 SDS；流体日志；废物联单；质量平衡检查 |
+| `cp_gas_records` | `metal_forming_fabrication` | 工业氧气 | 钢瓶库存或校准流量计 | 气体身份；纯度；压力；温度；流量；钢瓶期初期末质量或体积；工序 | 在声明参考条件下计量流量或核对钢瓶库存。仅汇总准确气体并按合格产出归一化 | m3 | 每个生产期或每月 | 与产品产出同期 | 纳入的热切割与加热设备 | 每 1 kg 参考流 | 仪表校准；供应商交付记录；钢瓶核对 |
+| `cp_wastewater_records` | `metal_forming_fabrication` | 含钛酸性废水 | 流量计、槽罐转移与代表性样品 | 转移质量或体积；密度；pH；酸种类；钛浓度；其他成分；处理去向 | 计量每次转移，并按书面代表性方案取样。必要时用实测密度换算体积；不同废水流保持分开 | kg | 每次转移；按代表性频率分析成分 | 与产品产出同期 | 每个纳入的蚀刻、酸洗、漂洗与处理排放点 | 每 1 kg 参考流 | 仪表校准；实验室报告；样品流转记录；处理联单 |
+| `cp_direct_emissions_records` | `metal_forming_fabrication`; `magnesium_powder_production` | 直接化石源 CO2 与金属颗粒物 | CEMS、烟气测试、燃料排放计算或捕集粉尘平衡 | 排放源；期间；实测浓度或质量；烟气流量；燃料记录；排放区室；化学形态；粒径基准；控制效率；不确定性 | 优先直接测量；否则采用基于采集记录的书面工厂计算。按准确基本流和区室汇总；绝不计入上游发电排放 | kg | 按适用情况连续、每次测试或每月计算 | 与产品产出同期 | 每个纳入的固定源和无组织排放点 | 每 1 kg 参考流 | 校准与烟气测试报告；计算工作簿；控制设备记录 |
 
 ### 计算规则
 
@@ -453,6 +463,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 金属或镁质量 | 核对验收原料 = 合格产品 + 边界废料或残余物 + 期末在制品 - 期初在制品 + 有记录的未计量损失；必须调查实质残差，不得将其隐藏 | 原料、产品、废料、残余物和在制品记录 | 批次及期间质量平衡残差 |  |
 | `calc_energy_conversion` | 电力 | MJ = 实测 kWh × 3.6 | 实测 kWh | MJ 电力 |  |
 | `calc_direct_emissions` | 直接化石源 CO2 与颗粒物 | 仅把有记录的工厂测量或计算方法应用于采集的排放源记录；报告方法、因子、不确定性和区室 | 燃料、CEMS、烟气测试、流量、浓度与控制记录 | 准确基本流的 kg 数量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 合格钛板取 `mf_titanium_plate`，镁粉取 `mp_magnesium_powder`。其他范围内制品须先确定自身的合格产出，不得用钛板代替。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

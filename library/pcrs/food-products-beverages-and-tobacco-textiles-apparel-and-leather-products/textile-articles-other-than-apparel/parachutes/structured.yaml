@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net unpackaged product mass"
   how_well: "Released against the declared specification, inspection plan, functional tests, and applicable certification or standard"
   how_long_or_cycle: "One released production lot normalized to 1 kg; declared service-life or removal limitations are metadata and do not change the reference amount"
-  reference_flow_link: "reference_output in parachute_manufacturing"
+  reference_flow_link: "reference_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link supplier- or geography-representative datasets for every purchased material, component, utility, and packaging exchange; disclose textile pretreatment, dyeing, coating, and finishing routes where relevant"
   disclosure: "Declare which operations are on site, which components are purchased complete, all omitted configuration elements, site and period, textile finish/coating route, release basis, packaging basis, and allocation method"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Parachutes"
     uuid: "887e7332-42b2-496b-aea3-0e9308ff8f17"
@@ -140,14 +140,14 @@ process_inventory:
           name: "Woven polyamide 6.6 parachute-canopy fabric"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Woven polyamide 6.6 parachute-canopy fabric crosses the boundary when issued to cutting for the declared product. Its quantity is the actual issued mass less controlled returns for the production lot."
+          description: "Woven polyamide 6.6 parachute-canopy fabric crosses the boundary when issued to cutting for the declared product. Its quantity is the actual issued mass less controlled returns for the production lot. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued mass minus returned unused fabric for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -159,14 +159,14 @@ process_inventory:
           name: "Woven polyester parachute-canopy fabric"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Woven polyester parachute-canopy fabric crosses the boundary when it is the declared canopy material. Record it independently from polyamide fabric and only for the applicable configuration."
+          description: "Woven polyester parachute-canopy fabric crosses the boundary when it is the declared canopy material. Record it independently from polyamide fabric and only for the applicable configuration. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued mass minus returned unused fabric for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -178,14 +178,14 @@ process_inventory:
           name: "Polyester sewing thread"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyester sewing thread crosses the boundary when issued to seam, reinforcement, and attachment operations. Its mass is obtained from controlled issue/return or verified spool-weight records."
+          description: "Polyester sewing thread crosses the boundary when issued to seam, reinforcement, and attachment operations. Its mass is obtained from controlled issue/return or verified spool-weight records. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued thread mass minus unused returns for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -197,14 +197,14 @@ process_inventory:
           name: "Polyamide 6.6 parachute webbing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyamide 6.6 parachute webbing crosses the boundary when cut and assembled into the declared load-bearing configuration. Use actual issued and returned mass, not a generic harness estimate."
+          description: "Polyamide 6.6 parachute webbing crosses the boundary when cut and assembled into the declared load-bearing configuration. Use actual issued and returned mass, not a generic harness estimate. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued webbing mass minus unused returns for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -216,14 +216,14 @@ process_inventory:
           name: "Braided polyester parachute suspension cord"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Braided polyester parachute suspension cord crosses the boundary when cut, trimmed, and attached for the declared line configuration. Keep this exchange separate from UHMWPE cord."
+          description: "Braided polyester parachute suspension cord crosses the boundary when cut, trimmed, and attached for the declared line configuration. Keep this exchange separate from UHMWPE cord. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued cord mass minus unused returns for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -235,14 +235,14 @@ process_inventory:
           name: "Braided ultra-high-molecular-weight polyethylene parachute suspension cord"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Braided ultra-high-molecular-weight polyethylene parachute suspension cord crosses the boundary when it is used in the declared line configuration. Record it separately because its material identity differs from polyester cord."
+          description: "Braided ultra-high-molecular-weight polyethylene parachute suspension cord crosses the boundary when it is used in the declared line configuration. Record it separately because its material identity differs from polyester cord. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record issued cord mass minus unused returns for the accepted production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -254,14 +254,14 @@ process_inventory:
           name: "Finished stainless-steel parachute connector hardware"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Finished stainless-steel parachute connector hardware crosses the boundary when installed in the declared configuration. Record the actual accepted hardware mass and part identity."
+          description: "Finished stainless-steel parachute connector hardware crosses the boundary when installed in the declared configuration. Record the actual accepted hardware mass and part identity. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record installed mass plus separately recorded rejected units from controlled issue and inspection records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -273,14 +273,14 @@ process_inventory:
           name: "Finished aluminium-alloy parachute connector hardware"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Finished aluminium-alloy parachute connector hardware crosses the boundary when installed in the declared configuration. Record it independently from stainless-steel hardware."
+          description: "Finished aluminium-alloy parachute connector hardware crosses the boundary when installed in the declared configuration. Record it independently from stainless-steel hardware. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record installed mass plus separately recorded rejected units from controlled issue and inspection records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_bom
@@ -292,14 +292,14 @@ process_inventory:
           name: "Alternating-current electricity, below 1 kV, site consumption mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Alternating-current electricity below 1 kV crosses the boundary through site meters for cutting, sewing, assembly, inspection, and packing. The data package must identify the actual supply mix and geography."
+          description: "Alternating-current electricity below 1 kV crosses the boundary through site meters for cutting, sewing, assembly, inspection, and packing. The data package must identify the actual supply mix and geography. Calculation — Record metered electricity for included operations and allocate shared meters using calc_shared_electricity. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
-            expression: "Record metered electricity for included operations and allocate shared meters using calc_shared_electricity."
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_records
@@ -312,14 +312,14 @@ process_inventory:
           flow_ref:
             uuid: "4f197bec-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass / kg"
-          description: "Corrugated board boxes cross the boundary when consumed as sales packaging for the declared product. Record the actual packaging mass and exclude reusable transport packaging unless ownership transfers."
+          description: "Corrugated board boxes cross the boundary when consumed as sales packaging for the declared product. Record the actual packaging mass and exclude reusable transport packaging unless ownership transfers. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record consumed box mass for the released production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -332,14 +332,14 @@ process_inventory:
           flow_ref:
             uuid: "e64eb06c-6dc9-45f1-b003-3dc6c44b27e2"
           property_unit: "Mass / kg"
-          description: "Polyethylene film crosses the boundary when consumed as an individual sales-packaging component for the declared product. Record film separately from the corrugated box."
+          description: "Polyethylene film crosses the boundary when consumed as an individual sales-packaging component for the declared product. Record film separately from the corrugated box. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record consumed film mass for the released production lot."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -358,13 +358,13 @@ process_inventory:
           flow_ref:
             uuid: "887e7332-42b2-496b-aea3-0e9308ff8f17"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The accepted finished parachute is the quantitative reference output after final inspection and functional release. Its fixed amount is the normalization denominator for all other exchanges."
+          description: "The accepted finished parachute is the quantitative reference output after final inspection and functional release. Its fixed amount is the normalization denominator for all other exchanges. Output measurement — Fixed at 1 kg net unpackaged accepted parachute output."
           amount:
-            expression: "Fixed at 1 kg net unpackaged accepted parachute output."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -376,14 +376,14 @@ process_inventory:
           name: "Polyamide 6.6 woven parachute-fabric offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyamide 6.6 woven canopy-fabric offcuts leave the process when cutting losses are not internally reused in the same production period. Record their measured mass and actual destination."
+          description: "Polyamide 6.6 woven canopy-fabric offcuts leave the process when cutting losses are not internally reused in the same production period. Record their measured mass and actual destination. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record segregated offcut mass leaving the process after subtracting documented internal reuse."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -394,14 +394,14 @@ process_inventory:
           name: "Polyester woven parachute-fabric offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyester woven canopy-fabric offcuts leave the process when cutting losses are not internally reused in the same production period. Keep this waste separate from polyamide offcuts."
+          description: "Polyester woven canopy-fabric offcuts leave the process when cutting losses are not internally reused in the same production period. Keep this waste separate from polyamide offcuts. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record segregated offcut mass leaving the process after subtracting documented internal reuse."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -412,14 +412,14 @@ process_inventory:
           name: "Polyester sewing-thread offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyester sewing-thread ends and unusable remnants leave the process as a separate waste exchange. Their mass is determined by segregated weighing or a documented issue-return balance."
+          description: "Polyester sewing-thread ends and unusable remnants leave the process as a separate waste exchange. Their mass is determined by segregated weighing or a documented issue-return balance. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record segregated thread-waste mass leaving the process after subtracting documented internal reuse."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -430,14 +430,14 @@ process_inventory:
           name: "Polyester suspension-cord offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Polyester suspension-cord cut ends and rejected trimmed lengths leave the process as a material-specific waste exchange. Do not combine them with fabric or thread waste."
+          description: "Polyester suspension-cord cut ends and rejected trimmed lengths leave the process as a material-specific waste exchange. Do not combine them with fabric or thread waste. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record segregated cord-waste mass leaving the process after subtracting documented internal reuse."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -448,14 +448,14 @@ process_inventory:
           name: "Rejected stainless-steel parachute connector hardware"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected stainless-steel parachute connector hardware leaves the process when inspection rejects cannot be returned to stock or supplier. Record its mass independently from aluminium hardware."
+          description: "Rejected stainless-steel parachute connector hardware leaves the process when inspection rejects cannot be returned to stock or supplier. Record its mass independently from aluminium hardware. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record weighed rejected hardware mass leaving the process."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -466,14 +466,14 @@ process_inventory:
           name: "Rejected aluminium-alloy parachute connector hardware"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected aluminium-alloy parachute connector hardware leaves the process when inspection rejects cannot be returned to stock or supplier. Record it as its own atomic waste exchange."
+          description: "Rejected aluminium-alloy parachute connector hardware leaves the process when inspection rejects cannot be returned to stock or supplier. Record it as its own atomic waste exchange. Source basis — per 1 kg net unpackaged accepted parachute output."
           amount:
             expression: "Record weighed rejected hardware mass leaving the process."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net unpackaged accepted parachute output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -522,48 +522,48 @@ dataset_production:
       flow_role: "Material and component inputs"
       record_type: "BOM, receipt, issue, return, and inspection records"
       raw_fields: "row_id; material or component name; specification; supplier; part number; lot; issued quantity and mass; return quantity and mass; rejected quantity and mass"
-      collection_method: "Reconcile controlled BOM with warehouse issue/return and calibrated mass records"
+      collection_method: "Reconcile controlled BOM with warehouse issue/return and calibrated mass records. Issued minus unused return, retaining material-specific rows"
       unit: "kg"
       frequency: "Each production lot"
       temporal_coverage: "Same lot or declared production period as output"
       site_scope: "Reporting manufacturing site"
-      aggregation_rule: "Issued minus unused return, retaining material-specific rows"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM; purchase/receipt record; scale calibration; lot traceability"
     - protocol_id: cp_energy_records
       process_id: "parachute_manufacturing"
       flow_role: "low_voltage_electricity_input"
       record_type: "Meter and operating record"
       raw_fields: "meter id; opening and closing readings; interval; machine or area; machine time; allocation driver; supply mix; geography"
-      collection_method: "Read dedicated or shared meters and document the causal allocation driver"
+      collection_method: "Read dedicated or shared meters and document the causal allocation driver. Sum included consumption, subtract documented non-production loads, then allocate by calc_shared_electricity"
       unit: "kWh"
       frequency: "Meter interval and each reporting period"
       temporal_coverage: "Covers the same declared production period"
       site_scope: "Reporting manufacturing site"
-      aggregation_rule: "Sum included consumption, subtract documented non-production loads, then allocate by calc_shared_electricity"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration or utility statement; operating log; allocation worksheet"
     - protocol_id: cp_waste_records
       process_id: "parachute_manufacturing"
       flow_role: "Waste outputs"
       record_type: "Segregated weighing and disposition record"
       raw_fields: "row_id; material identity; container tare; gross and net mass; lot; internal reuse; return to supplier; destination"
-      collection_method: "Weigh each material-specific waste stream and reconcile internal reuse or returns"
+      collection_method: "Weigh each material-specific waste stream and reconcile internal reuse or returns. Sum net mass by row_id; exclude documented same-period internal reuse"
       unit: "kg"
       frequency: "Each waste collection event"
       temporal_coverage: "Same lot or declared production period as output"
       site_scope: "Reporting manufacturing site"
-      aggregation_rule: "Sum net mass by row_id; exclude documented same-period internal reuse"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; waste log; transfer or return record"
     - protocol_id: cp_packaging_records
       process_id: "parachute_manufacturing"
       flow_role: "Packaging inputs"
       record_type: "Packing and material issue record"
       raw_fields: "row_id; packaging specification; quantity; unit mass; total mass; reusable status; ownership transfer; lot"
-      collection_method: "Weigh representative components and reconcile consumed counts to released units"
+      collection_method: "Weigh representative components and reconcile consumed counts to released units. Sum packaging mass that transfers with the product; report reusable transport items separately"
       unit: "kg"
       frequency: "Each released lot"
       temporal_coverage: "Same lot or declared production period as output"
       site_scope: "Reporting manufacturing site"
-      aggregation_rule: "Sum packaging mass that transfers with the product; report reusable transport items separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging specification; scale calibration; packing record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -604,6 +604,15 @@ dataset_production:
       output: "kg packaging per kg reference output"
       source_ids:
         - eu-environmental-footprint-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_configuration
       applies_to: "Reference output and all material rows"
@@ -701,19 +710,19 @@ data_sources:
     used_for: "Life-cycle data quality, supply-chain representativeness, category specificity, reconciliation, and reporting rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d026114baaa0117e2c6d270538c7fd12931f7560b679be93da1316b528d68448"
+  source_sha256: "sha256:898bbc70f898933bbad6dc77430f2bd4b3e840be8011b2ed9db5583c591602af"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5637"
+    - unit_id: "normative_5673"
       family: "system_boundary"
       span:
         start:
-          offset: 5637
-          line: 59
+          offset: 5673
+          line: 61
           column: 1
         end:
-          offset: 8735
-          line: 80
+          offset: 8771
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Qualified purchased fabrics, thread, webbing, suspension cord, connector hardware, deployment components, utilities, and packaging received at the parachute manufacturing site |\n| starting_condition_role | Starting condition for the dry manufacturing foreground; upstream fibre, fabric, coating, finishing, metal-part, electricity-generation, and packaging production remain linked background processes unless performed at the reporting site |\n| product_classification_scope | Finished parachutes and complete parachute assemblies under CPC 3.0 `27170`, separated by declared use class, canopy type, material system, and included component configuration |\n| recursive_input_rule | A purchased finished parachute or same-category complete assembly remains one technosphere product input with its supplier dataset; do not recursively rebuild it inside this foreground process |\n| upstream_dataset_requirement | Link supplier- or geography-representative datasets for every purchased material, component, utility, and packaging exchange; disclose textile pretreatment, dyeing, coating, and finishing routes where relevant |\n| disclosure | Declare which operations are on site, which components are purchased complete, all omitted configuration elements, site and period, textile finish/coating route, release basis, packaging basis, and allocation method |\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `boundary_foreground_operations` | Include receipt inspection, layout and cutting, sewing, suspension-line and webbing operations, connector-hardware and deployment-component integration when performed on site, final inspection, functional release, packing, direct electricity, and separately measured material losses and rejects. | `faa-parachute-rigger-handbook-2015` |\n| `boundary_upstream_textiles` | Treat purchased fibre, fabric, thread, webbing, cord, dyeing, coating, and finishing as upstream background links unless the operation occurs at the reporting site; preserve the actual textile material and wet-processing route in supplier metadata. | `jrc-textiles-bref-2023` |\n| `boundary_configuration_separation` | Keep personnel, cargo, extraction, deceleration, drogue, canopy-shape, fibre-system, coating/finish, and included-assembly configurations separate unless production-weighted foreground records support aggregation. | `faa-parachute-rigger-handbook-2015`; `eu-environmental-footprint-2021` |\n| `boundary_downstream_exclusion` | Exclude transport after the factory gate, installation, packing for use, deployment, repacking, inspection during service, repair, and end-of-life from this manufacturing foreground; retain operating and service-life limitations as product metadata. | `faa-parachute-rigger-handbook-2015` |\n| `boundary_same_category_input` | Record a purchased finished parachute or complete same-category assembly as a single technosphere input and disclose its included mass; do not count its internal materials again. | `iso-14044-2006` |\n\n"
       headings:
@@ -732,12 +741,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5637
-              line: 59
+              offset: 5673
+              line: 61
               column: 1
             end:
-              offset: 5658
-              line: 59
+              offset: 5694
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -752,16 +761,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_24613"
+    - unit_id: "normative_25527"
       family: "allocation"
       span:
         start:
-          offset: 24613
-          line: 373
+          offset: 25527
+          line: 411
           column: 1
         end:
-          offset: 25766
-          line: 382
+          offset: 26680
+          line: 420
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Rule | source_ids |\n| --- | --- | --- |\n| `allocation_avoid` | Prefer process subdivision, dedicated meters, and configuration-specific material records so that allocation is avoided. | `iso-14044-2006`; `eu-environmental-footprint-2021` |\n| `allocation_shared_electricity` | Allocate a shared electricity meter by measured machine time, submetered load, or another documented causal driver; use output mass only when causality is demonstrated and report a sensitivity check for material shared loads. | `iso-14044-2006` |\n| `allocation_configuration_families` | Allocate shared operations among configuration families using production records that preserve the declared product type and configuration; do not use an unweighted average across unlike parachutes. | `eu-environmental-footprint-2021` |\n| `allocation_rework_and_scrap` | Internal rework returned to the same lot is not a second product. Record saleable co-products separately and allocate by a documented physical relationship where feasible; do not apply an avoided-burden credit inside the foreground inventory. | `iso-14044-2006` |\n\n"
       headings:
@@ -780,12 +789,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 24613
-              line: 373
+              offset: 25527
+              line: 411
               column: 1
             end:
-              offset: 24653
-              line: 373
+              offset: 25567
+              line: 411
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -800,16 +809,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32334"
+    - unit_id: "normative_33887"
       family: "validation"
       span:
         start:
-          offset: 32334
-          line: 414
+          offset: 33887
+          line: 453
           column: 1
         end:
-          offset: 34416
-          line: 429
+          offset: 35969
+          line: 468
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | severity |\n| --- | --- | --- |\n| `validate_reference_identity` | The reference output must be Product flow `887e7332-42b2-496b-aea3-0e9308ff8f17`, classified as CPC 27170, with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and unit kg. | error |\n| `validate_reference_amount` | The quantitative reference must equal exactly 1 kg net unpackaged accepted parachute output. | error |\n| `validate_required_qualifiers` | Every required qualifier in section 3 must be present or explicitly marked not applicable with a product-specific justification. | error |\n| `validate_scope_and_configuration` | Product classification, use class, type, configuration, included components, and production route must match the declared data package; unlike configurations must not be silently averaged. | error |\n| `validate_atomic_inventory` | Each inventory card must represent one concrete atomic exchange; collection labels, flow selectors, and combined alternatives are invalid. | error |\n| `validate_foreground_records` | Every non-reference amount must be supported by the linked foreground collection protocol; no AI-authored range or generic default may replace a missing record. | error |\n| `validate_boundary_links` | Every purchased material, component, utility, and packaging exchange must link to a suitable upstream dataset or carry an explicit unresolved dataset gap; on-site and off-site operations must not be double counted. | error |\n| `validate_mass_balance` | Material-family balances must include issued mass, returns, accepted-product incorporation, internal reuse, and outgoing waste, with residuals investigated and disclosed. | error |\n| `validate_energy_reconciliation` | Electricity must reconcile to meter records and any shared-meter allocation must state the causal driver and denominator. | error |\n| `validate_release_evidence` | Accepted output must link to release, inspection, functional-test, mass, lot, and configuration evidence for the declared product. | error |\n\n"
       headings:
@@ -828,12 +837,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32334
-              line: 414
+              offset: 33887
+              line: 453
               column: 1
             end:
-              offset: 32356
-              line: 414
+              offset: 33909
+              line: 453
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -852,298 +861,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 7157
-          line: 74
+          offset: 7193
+          line: 76
           column: 1
         end:
-          offset: 7530
-          line: 74
+          offset: 7566
+          line: 76
           column: 374
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_textiles"
       identity_kind: "explicit"
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 7531
-          line: 75
+          offset: 7567
+          line: 77
           column: 1
         end:
-          offset: 7841
-          line: 75
+          offset: 7877
+          line: 77
           column: 311
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_configuration_separation"
       identity_kind: "explicit"
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 7842
-          line: 76
+          offset: 7878
+          line: 78
           column: 1
         end:
-          offset: 8171
-          line: 76
+          offset: 8207
+          line: 78
           column: 330
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 8172
-          line: 77
+          offset: 8208
+          line: 79
           column: 1
         end:
-          offset: 8498
-          line: 77
+          offset: 8534
+          line: 79
           column: 327
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_same_category_input"
       identity_kind: "explicit"
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 8499
-          line: 78
+          offset: 8535
+          line: 80
           column: 1
         end:
-          offset: 8733
-          line: 78
+          offset: 8769
+          line: 80
           column: 235
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_24613"
+      unit_id: "normative_25527"
       source_span:
         start:
-          offset: 24707
-          line: 377
+          offset: 25621
+          line: 415
           column: 1
         end:
-          offset: 24906
-          line: 377
+          offset: 25820
+          line: 415
           column: 200
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_24613"
+      unit_id: "normative_25527"
       source_span:
         start:
-          offset: 24907
-          line: 378
+          offset: 25821
+          line: 416
           column: 1
         end:
-          offset: 25189
-          line: 378
+          offset: 26103
+          line: 416
           column: 283
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_configuration_families"
       identity_kind: "explicit"
-      unit_id: "normative_24613"
+      unit_id: "normative_25527"
       source_span:
         start:
-          offset: 25190
-          line: 379
+          offset: 26104
+          line: 417
           column: 1
         end:
-          offset: 25466
-          line: 379
+          offset: 26380
+          line: 417
           column: 277
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework_and_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_24613"
+      unit_id: "normative_25527"
       source_span:
         start:
-          offset: 25467
-          line: 380
+          offset: 26381
+          line: 418
           column: 1
         end:
-          offset: 25764
-          line: 380
+          offset: 26678
+          line: 418
           column: 298
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 32408
-          line: 418
+          offset: 33961
+          line: 457
           column: 1
         end:
-          offset: 32675
-          line: 418
+          offset: 34228
+          line: 457
           column: 268
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 32676
-          line: 419
+          offset: 34229
+          line: 458
           column: 1
         end:
-          offset: 32810
-          line: 419
+          offset: 34363
+          line: 458
           column: 135
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 32811
-          line: 420
+          offset: 34364
+          line: 459
           column: 1
         end:
-          offset: 32984
-          line: 420
+          offset: 34537
+          line: 459
           column: 174
     - pointer: "/validation_rules/3"
       rule_id: "validate_scope_and_configuration"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 32985
-          line: 421
+          offset: 34538
+          line: 460
           column: 1
         end:
-          offset: 33222
-          line: 421
+          offset: 34775
+          line: 460
           column: 238
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 33223
-          line: 422
+          offset: 34776
+          line: 461
           column: 1
         end:
-          offset: 33403
-          line: 422
+          offset: 34956
+          line: 461
           column: 181
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_records"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 33404
-          line: 423
+          offset: 34957
+          line: 462
           column: 1
         end:
-          offset: 33608
-          line: 423
+          offset: 35161
+          line: 462
           column: 205
     - pointer: "/validation_rules/6"
       rule_id: "validate_boundary_links"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 33609
-          line: 424
+          offset: 35162
+          line: 463
           column: 1
         end:
-          offset: 33863
-          line: 424
+          offset: 35416
+          line: 463
           column: 255
     - pointer: "/validation_rules/7"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 33864
-          line: 425
+          offset: 35417
+          line: 464
           column: 1
         end:
-          offset: 34072
-          line: 425
+          offset: 35625
+          line: 464
           column: 209
     - pointer: "/validation_rules/8"
       rule_id: "validate_energy_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 34073
-          line: 426
+          offset: 35626
+          line: 465
           column: 1
         end:
-          offset: 34241
-          line: 426
+          offset: 35794
+          line: 465
           column: 169
     - pointer: "/validation_rules/9"
       rule_id: "validate_release_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 34242
-          line: 427
+          offset: 35795
+          line: 466
           column: 1
         end:
-          offset: 34414
-          line: 427
+          offset: 35967
+          line: 466
           column: 173
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 5637
-          line: 59
+          offset: 5673
+          line: 61
           column: 1
         end:
-          offset: 5658
-          line: 59
+          offset: 5694
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5637"
+      unit_id: "normative_5673"
       source_span:
         start:
-          offset: 5686
-          line: 63
+          offset: 5722
+          line: 65
           column: 1
         end:
-          offset: 7103
-          line: 70
+          offset: 7139
+          line: 72
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_24613"
+      unit_id: "normative_25527"
       source_span:
         start:
-          offset: 24613
-          line: 373
+          offset: 25527
+          line: 411
           column: 1
         end:
-          offset: 24653
-          line: 373
+          offset: 25567
+          line: 411
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32334"
+      unit_id: "normative_33887"
       source_span:
         start:
-          offset: 32334
-          line: 414
+          offset: 33887
+          line: 453
           column: 1
         end:
-          offset: 32356
-          line: 414
+          offset: 33909
+          line: 453
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1152,5 +1161,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d026114baaa0117e2c6d270538c7fd12931f7560b679be93da1316b528d68448"
-  generated_content_sha256: "sha256:289641228ff531374c7be3f39a7d6cb96af7ad3cba9881c51bff4da1a1a8af55"
+    sha256: "sha256:898bbc70f898933bbad6dc77430f2bd4b3e840be8011b2ed9db5583c591602af"
+  generated_content_sha256: "sha256:3aed4ee58717a511d1e8631a7549ee59a8cfc370ba1358b511690ee8e9eb3763"

@@ -39,7 +39,7 @@ The default foreground boundary is release development, build, testing, masterin
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | General business productivity and home use applications, packaged `5a4c8133-eca9-4b40-8196-822a97bcd716` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ Electricity consumed by developer workstations and metered or allocated build, t
 - Amount rule: Sum measured or supplier-recorded kWh for included release activities, convert by 3.6 MJ/kWh, allocate to the release, and divide by conforming packaged-product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_development_electricity`
@@ -134,7 +134,7 @@ Electricity used by disc handling, verification, labelling, assembly, and retail
 - Amount rule: Sum metered or allocated packaging-line kWh, convert by 3.6 MJ/kWh, and normalize by conforming packaged-product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_electricity`
@@ -149,7 +149,7 @@ Include the mass of finished recorded optical discs consumed by the declared opt
 - Amount rule: Measured issued disc mass minus genuinely unused returned disc mass, including both mass retained in conforming packages and consumed rejects reported separately as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recorded_disc_mass`
@@ -164,7 +164,7 @@ Include retail paper boxes consumed in packaging, calculated as issued mass minu
 - Amount rule: Measured issued paper-box mass minus genuinely unused returned mass, including both mass retained in conforming packages and consumed box rejects reported separately as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_box_mass`
@@ -179,7 +179,7 @@ Include paper instruction inserts consumed in packaging, calculated as issued ma
 - Amount rule: Measured issued paper-insert mass minus genuinely unused returned mass, including both mass retained in conforming packages and consumed insert rejects reported separately as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_insert_mass`
@@ -197,12 +197,14 @@ Include paper instruction inserts consumed in packaging, calculated as issued ma
 
 This is the conforming producer-gate reference product, including the recorded medium, retail paper box, and paper instruction insert in the declared configuration.
 
+Output measurement — Fixed reference output of 1 kg after normalization from measured conforming packaged-product mass.
+
 - Selected flow: General business productivity and home use applications, packaged `5a4c8133-eca9-4b40-8196-822a97bcd716`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed reference output of 1 kg after normalization from measured conforming packaged-product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg finished packaged application software at producer gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-47821`
@@ -218,7 +220,7 @@ Record coated recorded discs rejected during verification or packaging as one ma
 - Amount rule: Measured mass of rejected recorded optical discs leaving the foreground process, excluding conforming discs and paperboard waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_disc_waste`
@@ -233,7 +235,7 @@ Record paperboard box blanks, damaged boxes, and other cardboard packaging scrap
 - Amount rule: Measured mass of cardboard retail-packaging scrap leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paperboard_waste`
@@ -248,7 +250,7 @@ Record misprinted, damaged, or otherwise rejected paper instruction inserts leav
 - Amount rule: Measured mass of paper instruction-insert scrap leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished packaged application software
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_insert_waste`
@@ -268,19 +270,21 @@ Record misprinted, damaged, or otherwise rejected paper instruction inserts leav
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development_release` | Electricity for included release activities | Meter, utility, cloud-hosting, build-runner, and scheduler records | meter_kWh; supplier_kWh; workload_id; release_id; timestamp; geography; voltage; allocation_resource_time; idle_capacity_rule | Reconcile facility or supplier electricity with release-specific resource-time records and documented exclusions | kWh and resource-time unit | At least monthly and per release/build campaign where available | Full declared reporting period; annual data are the lowest acceptable fallback when finer data are unavailable | All developer facilities and hosted resources included in the release boundary | Convert kWh to MJ, allocate shared electricity to the release, sum, then divide by conforming packaged-product kg | Meter calibration or supplier invoice; workload logs; reconciliation; documented coverage and gaps |
-| `cp_packaging_electricity` | `physical_media_packaging` | Electricity for assembly and packaging | Packaging-line meter and production records | meter_start_kWh; meter_end_kWh; packaged_product_kg; downtime_kWh; line_id; timestamp | Read dedicated meter or allocate a reconciled facility meter by measured line operating time | kWh | Per production run, aggregated monthly | All runs producing the represented release | Every packaging site in scope | Subtract documented out-of-scope loads, convert kWh to MJ, and divide by conforming packaged-product kg | Meter calibration; run log; facility reconciliation; downtime treatment |
-| `cp_recorded_disc_mass` | `physical_media_packaging` | Recorded optical-disc input | Receiving, issue, return, bill-of-material, scale, reject, and stock records | lot_id; issued_disc_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg; release_id | Weigh representative discs and reconcile issued mass with genuine unused returns, retained product, rejects, and stock movements | kg | Per received lot and production run | All lots consumed for the represented release | Every packaging site and supplier lot in scope | Calculate consumed disc mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | Calibrated scale; supplier specification; lot reconciliation; return record; reject log; stock ledger |
-| `cp_paper_box_mass` | `physical_media_packaging` | Retail paper-box input | Bill of materials, supplier, issue, return, scale, reject, and stock records | box_lot_id; box_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | Weigh representative boxes and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements | kg | Per packaging-material lot and production run | All boxes consumed for the represented release | Every packaging site and box supplier in scope | Calculate consumed box mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | Calibrated scale; supplier specification; issue/return records; material reconciliation; stock ledger |
-| `cp_paper_insert_mass` | `physical_media_packaging` | Paper instruction-insert input | Bill of materials, print-order, issue, return, scale, reject, and stock records | insert_lot_id; insert_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | Weigh representative inserts and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements | kg | Per print lot and production run | All inserts consumed for the represented release | Every packaging site and print supplier in scope | Calculate consumed insert mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | Calibrated scale; printer specification; issue/return records; material reconciliation; stock ledger |
+| `cp_development_electricity` | `software_development_release` | Electricity for included release activities | Meter, utility, cloud-hosting, build-runner, and scheduler records | meter_kWh; supplier_kWh; workload_id; release_id; timestamp; geography; voltage; allocation_resource_time; idle_capacity_rule | Reconcile facility or supplier electricity with release-specific resource-time records and documented exclusions. Convert kWh to MJ, allocate shared electricity to the release, sum, then divide by conforming packaged-product kg | kWh and resource-time unit | At least monthly and per release/build campaign where available | Full declared reporting period; annual data are the lowest acceptable fallback when finer data are unavailable | All developer facilities and hosted resources included in the release boundary | per 1 kg reference flow | Meter calibration or supplier invoice; workload logs; reconciliation; documented coverage and gaps |
+| `cp_packaging_electricity` | `physical_media_packaging` | Electricity for assembly and packaging | Packaging-line meter and production records | meter_start_kWh; meter_end_kWh; packaged_product_kg; downtime_kWh; line_id; timestamp | Read dedicated meter or allocate a reconciled facility meter by measured line operating time. Subtract documented out-of-scope loads, convert kWh to MJ, and divide by conforming packaged-product kg | kWh | Per production run, aggregated monthly | All runs producing the represented release | Every packaging site in scope | per 1 kg reference flow | Meter calibration; run log; facility reconciliation; downtime treatment |
+| `cp_recorded_disc_mass` | `physical_media_packaging` | Recorded optical-disc input | Receiving, issue, return, bill-of-material, scale, reject, and stock records | lot_id; issued_disc_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg; release_id | Weigh representative discs and reconcile issued mass with genuine unused returns, retained product, rejects, and stock movements. Calculate consumed disc mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | kg | Per received lot and production run | All lots consumed for the represented release | Every packaging site and supplier lot in scope | per 1 kg reference flow | Calibrated scale; supplier specification; lot reconciliation; return record; reject log; stock ledger |
+| `cp_paper_box_mass` | `physical_media_packaging` | Retail paper-box input | Bill of materials, supplier, issue, return, scale, reject, and stock records | box_lot_id; box_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | Weigh representative boxes and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements. Calculate consumed box mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | kg | Per packaging-material lot and production run | All boxes consumed for the represented release | Every packaging site and box supplier in scope | per 1 kg reference flow | Calibrated scale; supplier specification; issue/return records; material reconciliation; stock ledger |
+| `cp_paper_insert_mass` | `physical_media_packaging` | Paper instruction-insert input | Bill of materials, print-order, issue, return, scale, reject, and stock records | insert_lot_id; insert_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | Weigh representative inserts and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements. Calculate consumed insert mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg | kg | Per print lot and production run | All inserts consumed for the represented release | Every packaging site and print supplier in scope | per 1 kg reference flow | Calibrated scale; printer specification; issue/return records; material reconciliation; stock ledger |
 | `cp_product_mass` | `physical_media_packaging` | Conforming packaged-product output | Finished-goods count and scale records | release_id; product_variant; package_count; sample_unit_mass_kg; total_output_mass_kg; rejected_package_mass_kg | Weigh statistically documented samples or the complete lot and reconcile with finished-goods count | kg | Per production run and release | Full reporting period | Every packaging site in scope | Sum conforming output mass only; use this mass as the normalization denominator | Calibrated scale; sampling plan; finished-goods reconciliation |
-| `cp_optical_disc_waste` | `physical_media_packaging` | Rejected recorded optical-disc waste | Segregated waste container and reject records | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination | Weigh segregated rejected recorded discs before off-site treatment | kg | Per container and production run | Full reporting period | Every packaging site in scope | Sum net rejected-disc mass and divide by conforming packaged-product kg | Calibrated scale; reject log; waste transfer record; contamination check |
-| `cp_paperboard_waste` | `physical_media_packaging` | Paperboard packaging waste | Segregated waste container and material-reconciliation records | container_id; gross_mass_kg; tare_mass_kg; release_id; destination; contamination_note | Weigh segregated cardboard retail-packaging scrap before treatment | kg | Per container and production run | Full reporting period | Every packaging site in scope | Sum net cardboard packaging-waste mass and divide by conforming packaged-product kg | Calibrated scale; material balance; waste transfer record; contamination check |
-| `cp_paper_insert_waste` | `physical_media_packaging` | Paper instruction-insert waste | Segregated waste container, reject, and material-reconciliation records | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination; contamination_note | Weigh segregated paper instruction-insert scrap before treatment | kg | Per container and production run | Full reporting period | Every packaging site in scope | Sum net paper insert-waste mass and divide by conforming packaged-product kg | Calibrated scale; print/reject log; material balance; waste transfer record; contamination check |
+| `cp_optical_disc_waste` | `physical_media_packaging` | Rejected recorded optical-disc waste | Segregated waste container and reject records | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination | Weigh segregated rejected recorded discs before off-site treatment. Sum net rejected-disc mass and divide by conforming packaged-product kg | kg | Per container and production run | Full reporting period | Every packaging site in scope | per 1 kg reference flow | Calibrated scale; reject log; waste transfer record; contamination check |
+| `cp_paperboard_waste` | `physical_media_packaging` | Paperboard packaging waste | Segregated waste container and material-reconciliation records | container_id; gross_mass_kg; tare_mass_kg; release_id; destination; contamination_note | Weigh segregated cardboard retail-packaging scrap before treatment. Sum net cardboard packaging-waste mass and divide by conforming packaged-product kg | kg | Per container and production run | Full reporting period | Every packaging site in scope | per 1 kg reference flow | Calibrated scale; material balance; waste transfer record; contamination check |
+| `cp_paper_insert_waste` | `physical_media_packaging` | Paper instruction-insert waste | Segregated waste container, reject, and material-reconciliation records | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination; contamination_note | Weigh segregated paper instruction-insert scrap before treatment. Sum net paper insert-waste mass and divide by conforming packaged-product kg | kg | Per container and production run | Full reporting period | Every packaging site in scope | per 1 kg reference flow | Calibrated scale; print/reject log; material balance; waste transfer record; contamination check |
 | `cp_hardware_materiality_assessment` | `software_development_release` | Supporting-hardware boundary assessment | Asset register, configuration, hardware LCA, utilization, and cut-off worksheet | asset_id; device_type; model_or_configuration; geography; hardware_dataset_id; TE; TiR; EL; RR; ToR; allocated_burden; cutoff_threshold; inclusion_decision; exclusion_justification | Screen every actual supporting device separately; retain the calculation and add each material device as its own product exchange | Hardware-dataset unit and allocation variables | Per release and whenever assets or utilization change | Full release allocation period | All developer, build, test, storage, and network assets in scope | Evaluate asset-specific allocated burden against the disclosed cut-off; retain material devices and documented exclusions without aggregation | Asset register; procurement/configuration record; hardware LCA source; scheduler/utilization log; signed cut-off worksheet |
 
 ### Calculation Rules

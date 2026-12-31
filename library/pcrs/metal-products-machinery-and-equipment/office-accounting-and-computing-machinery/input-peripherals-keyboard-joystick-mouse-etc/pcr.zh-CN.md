@@ -94,7 +94,7 @@ inclusion_condition：安装该ABS外壳时；明确单一零件编号及树脂�
 - 数量规则：外壳净领用质量，包括报废外壳。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -109,7 +109,7 @@ inclusion_condition：安装外购已装配电路板时；声明已包含的控�
 - 数量规则：已装配电路板净领用质量；不重复计入板载元器件。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -124,7 +124,7 @@ inclusion_condition：机械键盘路线，且单独采购时。
 - 数量规则：由领用数量及实测单件质量计算开关子组件净领用质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -139,7 +139,7 @@ inclusion_condition：薄膜键盘路线，且单独采购时。
 - 数量规则：薄膜净领用质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -154,7 +154,7 @@ inclusion_condition：操纵杆路线；以单一明确型号的机电轴子组�
 - 数量规则：轴机构净领用质量；声明包含的电位器或磁传感器。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -169,7 +169,7 @@ inclusion_condition：光学鼠标路线，且已装配电路板中不包含该�
 - 数量规则：模块净领用质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -184,7 +184,7 @@ inclusion_condition：有线外设或随附充电线时。
 - 数量规则：连接线净领用质量；线缆组件边界包括接头。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -199,7 +199,7 @@ inclusion_condition：配备锂离子电池的可充电型号。
 - 数量规则：电池净领用质量，附化学体系、容量及电池包边界。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -214,7 +214,7 @@ inclusion_condition：随附AA型碱性电池的型号。
 - 数量规则：每kg合格产出对应的电芯净领用件数；保留实测电芯质量以核对物料清单。使用阶段的更换电池不在本生产数据包内。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -229,7 +229,7 @@ inclusion_condition：采用螺钉紧固时。
 - 数量规则：螺钉净领用质量；记录钢材牌号及镀层。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -244,7 +244,7 @@ inclusion_condition：使用电力的全部装配、测试和包装操作。
 - 数量规则：产线电表读数加有依据的辅助用电分摊量，除以合格品产出质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -259,7 +259,7 @@ inclusion_condition：使用瓦楞纸箱出货时。
 - 数量规则：纸箱净领用质量，包括包装损耗；不计入产品净质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -273,12 +273,14 @@ inclusion_condition：使用瓦楞纸箱出货时。
 
 inclusion_condition：每个数据集只对应一种声明的外设型号；该交换为一种实物成品，不混合不同设备功能。
 
+产出计量　1 kg合格设备成品净产出；包括随附电池及一体线缆，不包括零售纸箱。
+
 - 选定流：输入外设（键盘、操纵杆、鼠标等） `fc64e9b7-ebef-47f8-a44c-25b47d5a3a32`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg合格设备成品净产出；包括随附电池及一体线缆，不包括零售纸箱。
+- 数量规则：1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -295,7 +297,7 @@ inclusion_condition：拆出故障电路板并交由厂外处理时。
 - 数量规则：称量交付明确处理单位的废电路板质量。
 - 数值来源模式：`calculated_value`
 - 适用范围：`product_specific`
-- 归一化基准：每1 kg声明型号的合格设备成品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_assembly`
@@ -310,11 +312,13 @@ inclusion_condition：拆出故障电路板并交由厂外处理时。
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_assembly | assembly | 部件、电力、合格产出及废电路板 | 物料清单；库存台账；电表；测试日志；废物转移 | 型号；零件编号；领用/退回数量；kg/件；期初/期末库存；电表读数；测试时间；合格数量/净质量；报废数量；废物kg；供应商边界 | 用校准天平称量有代表性的零件；核对材料台账、合格设备测试及废物单据；分项计量电力 | kg；件；kWh；工位小时 | 每个生产批次；按班次记录电表 | 声明覆盖正常负荷、换线及报废的连续生产时期；论证代表性 | 指定装配场址和声明的型号版本 | 同一时期汇总净消耗及归属用电；除以合格净产出kg | 校准记录；发票；物料清单版本；验收测试；电表日志；供应商声明；废物单据 |
+| cp_assembly | assembly | 部件、电力、合格产出及废电路板 | 物料清单；库存台账；电表；测试日志；废物转移 | 型号；零件编号；领用/退回数量；kg/件；期初/期末库存；电表读数；测试时间；合格数量/净质量；报废数量；废物kg；供应商边界 | 用校准天平称量有代表性的零件；核对材料台账、合格设备测试及废物单据；分项计量电力。同一时期汇总净消耗及归属用电；除以合格净产出kg | kg；件；kWh；工位小时 | 每个生产批次；按班次记录电表 | 声明覆盖正常负荷、换线及报废的连续生产时期；论证代表性 | 指定装配场址和声明的型号版本 | 每 1 kg 参考流 | 校准记录；发票；物料清单版本；验收测试；电表日志；供应商声明；废物单据 |
 
 ### 计算规则
 

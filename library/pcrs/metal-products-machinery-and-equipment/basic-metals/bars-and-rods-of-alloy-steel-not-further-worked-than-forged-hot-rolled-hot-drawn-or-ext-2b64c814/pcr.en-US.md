@@ -33,11 +33,11 @@ Products supplied in irregularly wound coils, cold-formed or cold-finished produ
 | How much | 1,000 kg net product mass, excluding transport packaging |
 | How well | Conforms to the declared alloy grade, dimensions, tolerances, surface condition and delivery specification; excludes high-speed steel and silico-manganese steel |
 | How long or cycle | One completed production batch at the factory gate; no service life is represented |
-| reference_flow_link | The `reference_product` output of `descaling_cooling_finishing` realizes the declared unit |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods of alloy steel, not further worked than forged, hot-rolled, hot-drawn or extruded (except bars or rods of high-speed steel or silico-manganese steel) `c11c7e9a-d020-4b89-a50c-4a82c0f76943` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Products supplied in irregularly wound coils, cold-formed or cold-finished produ
 | Required qualifiers | alloy grade and specification; high-speed-steel exclusion; silico-manganese-steel exclusion; product form and cross-section; hot-working route; dimensions and tolerances; surface condition; delivery condition; production site and geography; reference period; upstream steelmaking dataset; recycled-content accounting; factory-gate boundary |
 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The `reference_product` output of `descaling_cooling_finishing` realizes the declared unit
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +98,14 @@ When constructing a foreground data package, all required qualifiers must be dec
 
 Record each externally supplied billet, bloom or equivalent semi-finished alloy-steel input by grade, supplier and delivery condition.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Alloy-steel billet or bloom
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured net mass received and accepted for the reference-product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_conditioning`
@@ -111,13 +115,15 @@ Record each externally supplied billet, bloom or equivalent semi-finished alloy-
 
 Record metered alternating-current electricity used by saws, grinders, scarfing extraction and material-handling equipment in this process.
 
+Source basis — per kg conditioned feedstock.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: Metered process electricity allocated from a submeter or documented operating-time calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_conditioning`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -134,13 +140,15 @@ Record metered alternating-current electricity used by saws, grinders, scarfing 
 
 This internal intermediate carries the measured alloy grade, mass and surface condition into reheating.
 
+Source basis — per kg conditioned feedstock.
+
 - Selected flow: Conditioned alloy-steel billet or bloom
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured accepted feedstock mass after conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_conditioning`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -151,13 +159,15 @@ This internal intermediate carries the measured alloy grade, mass and surface co
 
 Record offcuts, scarfings or rejected feedstock removed before reheating as one segregated alloy-steel waste flow.
 
+Source basis — per kg conditioned feedstock.
+
 - Selected flow: Alloy-steel conditioning scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Weighed mass removed from accepted feedstock before reheating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_conditioning`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -174,13 +184,15 @@ Record offcuts, scarfings or rejected feedstock removed before reheating as one 
 
 Record the internal conditioned alloy-steel mass charged to the reheating furnace.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: Conditioned alloy-steel billet or bloom
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured furnace-charge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reheating_energy_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -189,13 +201,15 @@ Record the internal conditioned alloy-steel mass charged to the reheating furnac
 
 Include this row only when gaseous natural gas crosses the furnace boundary; every other actual fuel must be added as its own atomic exchange.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66`; Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`; m3
 - Amount rule: Metered natural-gas volume at the declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reheating_energy_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -204,13 +218,15 @@ Include this row only when gaseous natural gas crosses the furnace boundary; eve
 
 Record alternating-current electricity used by furnace drives, fans, pumps, controls and directly associated extraction equipment.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: Metered reheating-process electricity or documented submeter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reheating_energy_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -227,13 +243,15 @@ Record alternating-current electricity used by furnace drives, fans, pumps, cont
 
 This internal intermediate records the alloy-steel mass and discharge temperature delivered to hot working.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: Reheated alloy-steel billet or bloom
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured discharged mass, reconciled with furnace charge and scale loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reheating_energy_mass`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -246,12 +264,14 @@ This internal intermediate records the alloy-steel mass and discharge temperatur
 
 Record fossil carbon dioxide emitted from on-site combustion assigned to the reheating process.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured stack mass or calculated mass from each recorded fuel using documented carbon content and oxidation data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reheating_emissions`
@@ -261,13 +281,15 @@ Record fossil carbon dioxide emitted from on-site combustion assigned to the reh
 
 Record measured fossil carbon monoxide emitted through the reheating furnace stack from on-site fossil-fuel combustion.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Stack concentration multiplied by dry standardized gas flow and operating time, with oxygen-reference correction documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reheating_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -276,13 +298,15 @@ Record measured fossil carbon monoxide emitted through the reheating furnace sta
 
 Record nitrogen monoxide separately when species-resolved monitoring or a documented speciation method is available.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Species-resolved stack concentration multiplied by dry standardized gas flow and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reheating_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -291,13 +315,15 @@ Record nitrogen monoxide separately when species-resolved monitoring or a docume
 
 Record nitrogen dioxide separately; do not duplicate a total-NOx-as-NO2 result in both nitrogen-species rows.
 
+Source basis — per kg reheated feedstock.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Species-resolved stack concentration multiplied by dry standardized gas flow and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg reheated feedstock
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reheating_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -312,13 +338,15 @@ Record nitrogen dioxide separately; do not duplicate a total-NOx-as-NO2 result i
 
 Record the internal reheated alloy-steel feedstock entering the declared hot-working route.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Reheated alloy-steel billet or bloom
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured mass entering the hot-working line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_working_mass_energy`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -327,13 +355,15 @@ Record the internal reheated alloy-steel feedstock entering the declared hot-wor
 
 For the hot-rolling route, record alternating-current electricity consumed by roughing and finishing stands and directly associated drives; other hot-working routes must use a separately metered row with the same atomic-flow discipline.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: Metered rolling-line electricity or documented equipment-level allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_working_mass_energy`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -350,13 +380,15 @@ For the hot-rolling route, record alternating-current electricity consumed by ro
 
 This internal intermediate carries the measured mass, route, section and exit condition into descaling and finishing.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Hot-worked alloy-steel bar or rod
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured line output before final cropping and inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_working_mass_energy`
 - Sources: `un-cpc-3-0-structure-2025`; `ec-jrc-fmp-bref-2022`
@@ -367,13 +399,15 @@ This internal intermediate carries the measured mass, route, section and exit co
 
 Record cropped ends, cobbles and rejected hot-worked product as a segregated alloy-steel waste flow.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Alloy-steel crop and cobble scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Weighed scrap mass removed from the hot-working line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_working_waste_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -382,13 +416,15 @@ Record cropped ends, cobbles and rejected hot-worked product as a segregated all
 
 Record dry iron-oxide scale collected before hydraulic descaling separately from wet scale and sludge.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Dry mill scale from alloy-steel hot working
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Weighed dry mill-scale mass collected from the hot-working process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_working_waste_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -399,13 +435,15 @@ Record dry iron-oxide scale collected before hydraulic descaling separately from
 
 Record captured or emitted iron-oxide particulate mass from mechanical conditioning and hot-working extraction points, using the declared particle-size fraction.
 
+Source basis — per kg hot-worked intermediate.
+
 - Selected flow: Iron-oxide particulate matter to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured concentration multiplied by standardized exhaust-gas flow and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-worked intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hot_working_waste_emissions`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -420,12 +458,14 @@ Record captured or emitted iron-oxide particulate mass from mechanical condition
 
 Record the internal hot-worked alloy-steel bar or rod mass entering final descaling, cooling, cropping and inspection.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Hot-worked alloy-steel bar or rod
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Measured mass entering the finishing section
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_mass_water_energy`
@@ -435,12 +475,14 @@ Record the internal hot-worked alloy-steel bar or rod mass entering final descal
 
 Record make-up water supplied to hydraulic descaling and direct-contact cooling; recirculated water is not counted again as a boundary input.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Metered make-up water crossing the site or process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_mass_water_energy`
@@ -450,12 +492,14 @@ Record make-up water supplied to hydraulic descaling and direct-contact cooling;
 
 Record alternating-current electricity used by descaling pumps, cooling-water circulation attributable to the process, cropping equipment and inspection lines.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Alternating current
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: Metered finishing-process electricity or documented equipment-level allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_mass_water_energy`
@@ -473,12 +517,14 @@ Record alternating-current electricity used by descaling pumps, cooling-water ci
 
 This is the reference product after the declared hot-working route, descaling, cooling, cropping and inspection, with no further working included.
 
+Output measurement — 1,000 kg saleable product meeting the declared specification.
+
 - Selected flow: Bars and rods of alloy steel, not further worked than forged, hot-rolled, hot-drawn or extruded (except bars or rods of high-speed steel or silico-manganese steel) `c11c7e9a-d020-4b89-a50c-4a82c0f76943`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
-- Amount rule: 1,000 kg saleable product meeting the declared specification
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_finishing_mass_water_energy`
@@ -490,12 +536,14 @@ This is the reference product after the declared hot-working route, descaling, c
 
 Record wet iron-oxide scale separated from descaling water; do not combine it with dry scale or wastewater.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Wet mill scale from alloy-steel descaling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Weighed dewatered scale with moisture content reported
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastewater`
@@ -505,12 +553,14 @@ Record wet iron-oxide scale separated from descaling water; do not combine it wi
 
 Record the discharged aqueous waste stream after recirculation, with suspended iron-oxide solids and oil separately characterized in the retained analysis.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Hot-rolling wastewater containing suspended iron oxide solids and oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: Metered wastewater mass discharged from the foreground boundary after internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastewater`
@@ -533,13 +583,13 @@ Record the discharged aqueous waste stream after recirculation, with suspended i
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_conditioning` | `feedstock_conditioning` | Feedstock, electricity, conditioned output and scrap | Scale tickets, batch records, submeters and operating logs | batch_id; supplier; alloy_grade; feedstock_form; received_mass_kg; accepted_mass_kg; scrap_mass_kg; electricity_kWh; meter_id | Reconcile calibrated scales and electricity meters to production batches | kg; kWh | Each batch; meters at least monthly | At least 12 consecutive months unless a shorter representative campaign is justified | Each production site and conditioning line | Sum accepted batches and allocate only documented shared electricity before normalization | Scale calibration; meter calibration; batch reconciliation; exception log |
-| `cp_reheating_energy_mass` | `reheating` | Furnace charge, fuel, electricity and reheated output | Furnace logs, fuel meters, invoices, scales and submeters | batch_id; furnace_id; charge_mass_kg; discharge_mass_kg; inlet_temperature_C; discharge_temperature_C; natural_gas_m3; gas_reference_conditions; electricity_kWh; operating_hours | Read calibrated meters and reconcile charge-to-discharge mass | kg; m3; kWh; degree C; h | Each batch with monthly meter reconciliation | At least 12 consecutive months unless seasonality is immaterial and justified | Each furnace and production line | Sum by furnace and product family, then normalize to measured reheated output | Meter calibration; fuel invoice reconciliation; furnace log completeness |
-| `cp_reheating_emissions` | `reheating` | Fossil CO2, carbon monoxide, nitrogen monoxide and nitrogen dioxide | Continuous or periodic stack monitoring plus fuel-composition records | stack_id; pollutant; concentration; concentration_unit; gas_flow; gas_flow_unit; oxygen_reference; moisture_basis; operating_hours; fuel_carbon_content; oxidation_factor | Apply the site-approved monitoring method and retain species resolution; never duplicate total NOx as both NO and NO2 | kg; mg/Nm3; Nm3/h; h | Continuous where installed or at the permit-compliant campaign frequency | Same representative period as production data | Each reheating emission point | Convert concentration and standardized gas flow to mass, aggregate by operating hours and normalize to reheated output | Calibration certificates; sampling report; detection limits; calculation workbook |
-| `cp_hot_working_mass_energy` | `hot_working` | Reheated feedstock, rolling electricity and hot-worked output | Line scales, production records and electricity submeters | batch_id; route; line_id; input_mass_kg; output_mass_kg; electricity_kWh; passes; section_reduction; product_section | Reconcile line input and output mass with calibrated meters and route records | kg; kWh | Each batch; electricity at least monthly | At least 12 consecutive months or a justified representative campaign | Each hot-working line and route | Aggregate only like route, grade and product-state records before normalization | Scale calibration; meter calibration; route and grade traceability |
-| `cp_hot_working_waste_emissions` | `hot_working` | Scrap, dry mill scale and iron-oxide particulate matter | Waste weights, scale collection records and emission monitoring | batch_id; scrap_mass_kg; dry_scale_mass_kg; scale_moisture; pollutant_fraction; concentration; gas_flow; operating_hours | Weigh segregated solids and calculate emitted mass from monitoring data | kg; mg/Nm3; Nm3/h; h | Each removal or batch; emissions at monitoring frequency | Same representative period as production data | Each line and extraction point | Sum segregated outputs and emission masses, then normalize to hot-worked output | Weighbridge tickets; laboratory analysis; monitoring calibration |
-| `cp_finishing_mass_water_energy` | `descaling_cooling_finishing` | Finishing input, make-up water, electricity and reference product | Product scales, water meters, electricity meters and inspection records | batch_id; input_mass_kg; make_up_water_kg; recirculated_water_kg; electricity_kWh; saleable_mass_kg; rejected_mass_kg; specification; inspection_result | Meter only boundary-crossing make-up water and reconcile saleable output to inspection records | kg; kWh | Each batch; utilities at least monthly | At least 12 consecutive months or a justified representative campaign | Each finishing line | Sum conforming product and attributable utilities, then normalize to 1,000 kg reference product | Scale and meter calibration; inspection release; water-balance check |
-| `cp_finishing_wastewater` | `descaling_cooling_finishing` | Wet mill scale and discharged wastewater | Wastewater flow meters, dewatered-scale weights and laboratory results | discharge_point; wastewater_mass_kg; suspended_solids; oil_and_grease; wet_scale_mass_kg; scale_moisture; treatment_route | Measure net discharge after recirculation and characterize solids and oil separately | kg; mg/L | Continuous flow total with representative composite sampling | Same representative period as production data | Each water circuit and discharge point | Sum net discharge and dewatered scale without counting recirculated water as a new input or output | Flow-meter calibration; sampling chain of custody; laboratory accreditation |
+| `cp_feedstock_conditioning` | `feedstock_conditioning` | Feedstock, electricity, conditioned output and scrap | Scale tickets, batch records, submeters and operating logs | batch_id; supplier; alloy_grade; feedstock_form; received_mass_kg; accepted_mass_kg; scrap_mass_kg; electricity_kWh; meter_id | Reconcile calibrated scales and electricity meters to production batches. Sum accepted batches and allocate only documented shared electricity before normalization | kg; kWh | Each batch; meters at least monthly | At least 12 consecutive months unless a shorter representative campaign is justified | Each production site and conditioning line | per 1000 kg reference flow | Scale calibration; meter calibration; batch reconciliation; exception log |
+| `cp_reheating_energy_mass` | `reheating` | Furnace charge, fuel, electricity and reheated output | Furnace logs, fuel meters, invoices, scales and submeters | batch_id; furnace_id; charge_mass_kg; discharge_mass_kg; inlet_temperature_C; discharge_temperature_C; natural_gas_m3; gas_reference_conditions; electricity_kWh; operating_hours | Read calibrated meters and reconcile charge-to-discharge mass. Sum by furnace and product family, then normalize to measured reheated output | kg; m3; kWh; degree C; h | Each batch with monthly meter reconciliation | At least 12 consecutive months unless seasonality is immaterial and justified | Each furnace and production line | per 1000 kg reference flow | Meter calibration; fuel invoice reconciliation; furnace log completeness |
+| `cp_reheating_emissions` | `reheating` | Fossil CO2, carbon monoxide, nitrogen monoxide and nitrogen dioxide | Continuous or periodic stack monitoring plus fuel-composition records | stack_id; pollutant; concentration; concentration_unit; gas_flow; gas_flow_unit; oxygen_reference; moisture_basis; operating_hours; fuel_carbon_content; oxidation_factor | Apply the site-approved monitoring method and retain species resolution; never duplicate total NOx as both NO and NO2. Convert concentration and standardized gas flow to mass, aggregate by operating hours and normalize to reheated output | kg; mg/Nm3; Nm3/h; h | Continuous where installed or at the permit-compliant campaign frequency | Same representative period as production data | Each reheating emission point | per 1000 kg reference flow | Calibration certificates; sampling report; detection limits; calculation workbook |
+| `cp_hot_working_mass_energy` | `hot_working` | Reheated feedstock, rolling electricity and hot-worked output | Line scales, production records and electricity submeters | batch_id; route; line_id; input_mass_kg; output_mass_kg; electricity_kWh; passes; section_reduction; product_section | Reconcile line input and output mass with calibrated meters and route records. Aggregate only like route, grade and product-state records before normalization | kg; kWh | Each batch; electricity at least monthly | At least 12 consecutive months or a justified representative campaign | Each hot-working line and route | per 1000 kg reference flow | Scale calibration; meter calibration; route and grade traceability |
+| `cp_hot_working_waste_emissions` | `hot_working` | Scrap, dry mill scale and iron-oxide particulate matter | Waste weights, scale collection records and emission monitoring | batch_id; scrap_mass_kg; dry_scale_mass_kg; scale_moisture; pollutant_fraction; concentration; gas_flow; operating_hours | Weigh segregated solids and calculate emitted mass from monitoring data. Sum segregated outputs and emission masses, then normalize to hot-worked output | kg; mg/Nm3; Nm3/h; h | Each removal or batch; emissions at monitoring frequency | Same representative period as production data | Each line and extraction point | per 1000 kg reference flow | Weighbridge tickets; laboratory analysis; monitoring calibration |
+| `cp_finishing_mass_water_energy` | `descaling_cooling_finishing` | Finishing input, make-up water, electricity and reference product | Product scales, water meters, electricity meters and inspection records | batch_id; input_mass_kg; make_up_water_kg; recirculated_water_kg; electricity_kWh; saleable_mass_kg; rejected_mass_kg; specification; inspection_result | Meter only boundary-crossing make-up water and reconcile saleable output to inspection records. Sum conforming product and attributable utilities, then normalize to 1,000 kg reference product | kg; kWh | Each batch; utilities at least monthly | At least 12 consecutive months or a justified representative campaign | Each finishing line | per 1000 kg reference flow | Scale and meter calibration; inspection release; water-balance check |
+| `cp_finishing_wastewater` | `descaling_cooling_finishing` | Wet mill scale and discharged wastewater | Wastewater flow meters, dewatered-scale weights and laboratory results | discharge_point; wastewater_mass_kg; suspended_solids; oil_and_grease; wet_scale_mass_kg; scale_moisture; treatment_route | Measure net discharge after recirculation and characterize solids and oil separately. Sum net discharge and dewatered scale without counting recirculated water as a new input or output | kg; mg/L | Continuous flow total with representative composite sampling | Same representative period as production data | Each water circuit and discharge point | per 1000 kg reference flow | Flow-meter calibration; sampling chain of custody; laboratory accreditation |
 
 ### Calculation Rules
 
@@ -550,6 +600,7 @@ Record the discharged aqueous waste stream after recirculation, with suspended i
 | `calc_stack_mass` | Monitored stack emissions | pollutant mass = dry standardized concentration × dry standardized gas flow × operating time, with unit, oxygen-reference and moisture corrections documented | concentration; standardized gas flow; operating time; correction factors | pollutant mass in kg | `ec-jrc-fmp-bref-2022` |
 | `calc_fossil_co2` | Fossil CO2 from each furnace fuel | Calculate fuel-specific fossil CO2 from collected fuel quantity, supplier carbon content and documented oxidation factor; sum fuels only after each atomic fuel result is retained | fuel quantity; carbon content; oxidation factor | fossil CO2 mass in kg | `worldsteel-lci-methodology-2017` |
 | `calc_process_mass_balance` | Each foreground process and full foreground system | mass-balance difference = total mass inputs - total mass outputs - documented inventory change; explain material differences and avoid double-counting internal transfers | feedstock; product; scrap; scale; dust; wastewater solids; inventory change | reconciled mass-balance difference | `worldsteel-lci-methodology-2017`; `ec-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -36,11 +36,11 @@ Finished watches, finished clocks, complete watch or clock movements, time-recor
 | How much | 1 kg of saleable finished part at the manufacturing-site gate |
 | How well | Conforming to the declared drawing and release specification for material grade, dimensions and tolerances, surface finish or coating, and applicable skin-contact requirements |
 | How long or cycle | One production lot; no use-stage lifetime or timekeeping service is asserted |
-| reference_flow_link | Net mass of conforming saleable parts released from the represented production lot, excluding rejects, process scrap, and removable transport packaging |
+| reference_flow_link | `finished_watch_clock_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished watch or clock part (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,8 @@ Finished watches, finished clocks, complete watch or clock movements, time-recor
 | Required qualifiers | part type and drawing or stock-keeping identity; material and alloy or synthetic-jewel specification; dimensions and tolerance class; surface finish and coating stack; production technology; saleable product state; site and country or region; production period; recycled-content claim where applicable; skin-contact status; mass inclusion and packaging exclusions |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of conforming saleable parts released from the represented production lot, excluding rejects, process scrap, and removable transport packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record purchased stainless steel crossing the foreground gate when the declared 
 - Amount rule: Net purchased stainless-steel mass issued to represented lots, less documented returns to stores, normalized to saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issues`
@@ -117,7 +119,7 @@ Record synthetic-ruby blanks only for a declared jewel-bearing route. The select
 - Amount rule: Net mass of synthetic-ruby blanks issued to represented lots, less documented returns to stores, normalized to saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issues`
@@ -132,7 +134,7 @@ Record electricity consumed by attributable forming, machining, jewel shaping, c
 - Amount rule: Metered or causally allocated electricity for represented lots, converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -147,7 +149,7 @@ Record water supplied for cleaning, rinsing, aqueous machining-fluid preparation
 - Amount rule: Metered or tank-balance process-water input attributable to represented lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -162,7 +164,7 @@ Record sodium hydroxide only when it is added to an alkaline cleaning bath used 
 - Amount rule: Purchased solution mass multiplied by verified sodium-hydroxide mass fraction, adjusted for stock change and normalized to saleable output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using alkaline cleaning
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -177,7 +179,7 @@ Record chromium trioxide only when the declared route uses a hexavalent-chromium
 - Amount rule: Pure chromium-trioxide equivalent added to attributable baths, adjusted for inventory change and documented recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using the hexavalent-chromium route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -192,7 +194,7 @@ Record formulated cutting fluid crossing the foreground boundary when used for m
 - Amount rule: Net mass of cutting-fluid product consumed, including concentrate and make-up but excluding internally recirculated fluid
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using cutting fluid
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
@@ -214,12 +216,14 @@ No direct elementary input is prescribed. Any site-specific resource withdrawal 
 
 Record only parts released as conforming saleable output. The generic reference-product UUID is unresolved because available candidates represented narrower case, movement-component, or kitted-component states.
 
+Output measurement — 1 kg reference product after normalization from measured saleable lot output.
+
 - Selected flow: Finished watch or clock part (Tiangong UUID unresolved)
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference product after normalization from measured saleable lot output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming saleable finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output`
@@ -236,7 +240,7 @@ Record segregated steel chips, turnings, stampings, and rejected steel pieces le
 - Amount rule: Measured net mass of post-industrial steel scrap leaving the represented lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using steel
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_shipments`
@@ -251,7 +255,7 @@ Record waste cutting oil leaving the site only when the machining fluid is oil-b
 - Amount rule: Measured mass of waste cutting oil transferred off site, adjusted for documented retained inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using oil-based cutting fluid
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_shipments`
@@ -266,7 +270,7 @@ Record aqueous effluent containing dissolved or suspended treatment metals when 
 - Amount rule: Metered discharge mass or volume converted to mass with documented density, including attributable rinses and bath dumps and excluding internal recirculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using aqueous surface treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_liquid_waste`
@@ -283,7 +287,7 @@ Record chromium(VI) released after control only when a hexavalent-chromium opera
 - Amount rule: Site-measured controlled release or a documented bath-specific mass balance for the represented lots
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming saleable finished part using a hexavalent-chromium route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -300,17 +304,19 @@ Record chromium(VI) released after control only when a hexavalent-chromium opera
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_issues` | `part_manufacture_release` | stainless-steel stock; synthetic-ruby blanks | purchase, receiving, stores issue, return, and bill-of-material records | material identity; alloy or grade; stock form; supplier; batch; gross issue; returned quantity; recycled content | Reconcile receiving and stores movements to production orders and inventory change | kg | per issue and monthly reconciliation | Representative continuous 12-month period or all lots in a shorter declared campaign | All manufacturing sites in the dataset | Sum net issues by atomic material and divide by conforming saleable output | Purchase specification, receiving inspection, calibrated scale records, and inventory reconciliation |
-| `cp_utility_meters` | `part_manufacture_release` | electricity; process water | utility meters, submeter logs, and production timestamps | opening and closing readings; meter id; unit; route equipment; production order; allocation driver | Read dedicated meters or allocate shared meters using documented machine-hours or throughput | kWh; m3; kg | per batch or shift, aggregated monthly | Same period as represented production | All attributable equipment and on-site controls | Subtract baselines, allocate shared use, convert units, and divide by conforming saleable output | Meter calibration, bills, time logs, and reconciliation to facility totals |
-| `cp_chemical_records` | `part_manufacture_release` | sodium hydroxide; chromium trioxide; cutting fluid | purchase, batch make-up, issue, concentration, recovery, and stock records | chemical identity; concentration; issued quantity; returned or recovered quantity; opening and closing stock; bath or machine id | Reconcile net consumption by chemical and convert formulated product to declared pure-substance basis only where required | kg | per addition and monthly reconciliation | Same period as represented production | All applicable baths and machining equipment | Net additions plus opening stock minus closing stock and recovery, divided by conforming saleable output | Supplier certificate, concentration test, issue log, stock reconciliation, and scale calibration |
+| `cp_material_issues` | `part_manufacture_release` | stainless-steel stock; synthetic-ruby blanks | purchase, receiving, stores issue, return, and bill-of-material records | material identity; alloy or grade; stock form; supplier; batch; gross issue; returned quantity; recycled content | Reconcile receiving and stores movements to production orders and inventory change. Sum net issues by atomic material and divide by conforming saleable output | kg | per issue and monthly reconciliation | Representative continuous 12-month period or all lots in a shorter declared campaign | All manufacturing sites in the dataset | per 1 kg reference flow | Purchase specification, receiving inspection, calibrated scale records, and inventory reconciliation |
+| `cp_utility_meters` | `part_manufacture_release` | electricity; process water | utility meters, submeter logs, and production timestamps | opening and closing readings; meter id; unit; route equipment; production order; allocation driver | Read dedicated meters or allocate shared meters using documented machine-hours or throughput. Subtract baselines, allocate shared use, convert units, and divide by conforming saleable output | kWh; m3; kg | per batch or shift, aggregated monthly | Same period as represented production | All attributable equipment and on-site controls | per 1 kg reference flow | Meter calibration, bills, time logs, and reconciliation to facility totals |
+| `cp_chemical_records` | `part_manufacture_release` | sodium hydroxide; chromium trioxide; cutting fluid | purchase, batch make-up, issue, concentration, recovery, and stock records | chemical identity; concentration; issued quantity; returned or recovered quantity; opening and closing stock; bath or machine id | Reconcile net consumption by chemical and convert formulated product to declared pure-substance basis only where required. Net additions plus opening stock minus closing stock and recovery, divided by conforming saleable output | kg | per addition and monthly reconciliation | Same period as represented production | All applicable baths and machining equipment | per 1 kg reference flow | Supplier certificate, concentration test, issue log, stock reconciliation, and scale calibration |
 | `cp_product_output` | `part_manufacture_release` | conforming finished part | production order, inspection, reject, rework, and dispatch records | part identity; lot; gross output; reject mass; rework return; conforming released mass | Weigh or count released parts and convert counts using `count_to_mass` | kg; item | per lot | Same period as all inputs and outputs | All represented production lines and sites | Sum conforming released mass only; use it as normalization denominator | Release certificate, inspection record, scale calibration, and count-to-mass sample |
-| `cp_waste_shipments` | `part_manufacture_release` | post-industrial steel scrap; waste cutting oil | waste container weights, manifests, recycler receipts, and inventory records | waste identity; source operation; gross and tare mass; moisture or contamination; destination; opening and closing stored mass | Weigh each outbound container and reconcile stored waste | kg | per shipment and monthly inventory | Same period as represented production | All represented production lines and waste storage | Shipments plus closing stored mass minus opening stored mass, divided by conforming saleable output | Calibrated scale ticket, waste manifest, composition evidence, and recycler receipt |
-| `cp_liquid_waste` | `part_manufacture_release` | metal-bearing surface-treatment wastewater | effluent meter, tank transfer, laboratory, and treatment records | flow or transferred volume; density; metal species and concentration; bath origin; treatment route; recirculation | Meter discharge or reconcile tank transfers; convert volume to mass and exclude internal recirculation | m3; kg; mg/L | per discharge or continuously, aggregated monthly | Same period as represented production | All applicable surface-treatment lines and treatment units | Sum net boundary-crossing discharge mass and divide by conforming saleable output | Meter calibration, tank gauge record, laboratory chain of custody, and treatment manifest |
-| `cp_air_emissions` | `part_manufacture_release` | chromium(VI) air emission | stack test, continuous or periodic measurement, bath operation, control-device, and production records | chromium(VI) concentration; gas flow; test duration; control status; bath current-time; represented output; release compartment | Use compliant site measurements where available; otherwise use a disclosed bath-specific mass balance and flag the estimation method | kg; mg/m3; m3/h | each required test and each operating period represented | Same production period or a justified representative test period | Every applicable hexavalent-chromium source and control device | Integrate measured release over operating time and divide by conforming saleable output | Test report, method, detection limit, instrument calibration, operating log, and control inspection |
+| `cp_waste_shipments` | `part_manufacture_release` | post-industrial steel scrap; waste cutting oil | waste container weights, manifests, recycler receipts, and inventory records | waste identity; source operation; gross and tare mass; moisture or contamination; destination; opening and closing stored mass | Weigh each outbound container and reconcile stored waste. Shipments plus closing stored mass minus opening stored mass, divided by conforming saleable output | kg | per shipment and monthly inventory | Same period as represented production | All represented production lines and waste storage | per 1 kg reference flow | Calibrated scale ticket, waste manifest, composition evidence, and recycler receipt |
+| `cp_liquid_waste` | `part_manufacture_release` | metal-bearing surface-treatment wastewater | effluent meter, tank transfer, laboratory, and treatment records | flow or transferred volume; density; metal species and concentration; bath origin; treatment route; recirculation | Meter discharge or reconcile tank transfers; convert volume to mass and exclude internal recirculation. Sum net boundary-crossing discharge mass and divide by conforming saleable output | m3; kg; mg/L | per discharge or continuously, aggregated monthly | Same period as represented production | All applicable surface-treatment lines and treatment units | per 1 kg reference flow | Meter calibration, tank gauge record, laboratory chain of custody, and treatment manifest |
+| `cp_air_emissions` | `part_manufacture_release` | chromium(VI) air emission | stack test, continuous or periodic measurement, bath operation, control-device, and production records | chromium(VI) concentration; gas flow; test duration; control status; bath current-time; represented output; release compartment | Use compliant site measurements where available; otherwise use a disclosed bath-specific mass balance and flag the estimation method. Integrate measured release over operating time and divide by conforming saleable output | kg; mg/m3; m3/h | each required test and each operating period represented | Same production period or a justified representative test period | Every applicable hexavalent-chromium source and control device | per 1 kg reference flow | Test report, method, detection limit, instrument calibration, operating log, and control inspection |
 
 ### Calculation Rules
 

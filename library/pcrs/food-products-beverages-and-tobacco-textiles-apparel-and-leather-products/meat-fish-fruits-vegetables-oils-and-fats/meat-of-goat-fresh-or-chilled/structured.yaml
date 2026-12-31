@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net accepted product mass"
   how_well: "Food-grade goat meat meeting the declared cut, temperature, hygiene, composition and acceptance specification, with no frozen state"
   how_long_or_cycle: "One completed production lot through dispatch; no use-phase duration is assigned"
-  reference_flow_link: "Net accepted fresh-or-chilled goat meat output from packaging_dispatch"
+  reference_flow_link: "reference_goat_meat_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_gate
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Live-goat production, incoming transport, purchased utilities, chemicals, packaging and external treatment services require geographically, temporally and technologically representative upstream datasets"
   disclosure: "Declare animal origin and live mass, slaughter route, product form, bone state, chilling regime, facility and subcontractor boundaries, wastewater route, packaging and all exclusions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Meat of goat, fresh or chilled"
     uuid: "20b4b0eb-d827-48d9-b744-d54842ba57ef"
@@ -164,14 +164,14 @@ process_inventory:
           name: "Live goat"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted live goats cross the slaughterhouse boundary as one livestock product input; weigh the accepted population and preserve origin and head-count records."
+          description: "Accepted live goats cross the slaughterhouse boundary as one livestock product input; weigh the accepted population and preserve origin and head-count records. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured accepted live-goat mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -183,14 +183,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Meter water supplied to reception, lairage and slaughter as one stage-specific water input, excluding water assigned to later sanitation."
+          description: "Meter water supplied to reception, lairage and slaughter as one stage-specific water input, excluding water assigned to later sanitation. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured reception-and-slaughter water volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -202,14 +202,14 @@ process_inventory:
           name: "Electricity, low voltage, at slaughterhouse"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity metered or causally assigned to live-animal handling and slaughter equipment separately from later stages."
+          description: "Record electricity metered or causally assigned to live-animal handling and slaughter equipment separately from later stages. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured or causally allocated reception-and-slaughter electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -227,14 +227,14 @@ process_inventory:
           name: "Bled goat carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The carcass after slaughter and bleeding crosses to dressing; obtain its mass from calibrated rail or batch weighing."
+          description: "The carcass after slaughter and bleeding crosses to dressing; obtain its mass from calibrated rail or batch weighing. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured bled goat carcass mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -246,14 +246,14 @@ process_inventory:
           name: "Goat blood for technical processing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Separately collected goat blood leaving for a declared technical processing route is weighed as one specific co-product."
+          description: "Separately collected goat blood leaving for a declared technical processing route is weighed as one specific co-product. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured separately collected goat-blood mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -266,14 +266,14 @@ process_inventory:
           name: "Goat manure"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Goat manure removed from reception and lairage is weighed separately and linked to its actual receiving treatment."
+          description: "Goat manure removed from reception and lairage is weighed separately and linked to its actual receiving treatment. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured manure mass removed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -285,14 +285,14 @@ process_inventory:
           name: "Condemned whole goat carcass"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "A whole goat condemned before dressing is recorded as a specific animal-tissue waste and is not netted against accepted live input."
+          description: "A whole goat condemned before dressing is recorded as a specific animal-tissue waste and is not netted against accepted live input. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured condemned whole-carcass mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -304,14 +304,14 @@ process_inventory:
           name: "Wastewater from goat slaughter hall"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater physically collected from the goat slaughter hall is measured as one specific waste flow before mixing or treatment; lairage wash water is reported separately when generated."
+          description: "Wastewater physically collected from the goat slaughter hall is measured as one specific waste flow before mixing or treatment; lairage wash water is reported separately when generated. Source basis — per kg bled goat carcass output."
           amount:
             expression: "measured goat slaughter-hall wastewater volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg bled goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reception_slaughter
@@ -329,14 +329,14 @@ process_inventory:
           name: "Bled goat carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The weighed bled carcass enters dressing without combining its mass with blood or condemned animals."
+          description: "The weighed bled carcass enters dressing without combining its mass with blood or condemned animals. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured bled goat carcass mass entering dressing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -348,14 +348,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Meter water supplied to carcass dressing separately from slaughter, cutting and sanitation water."
+          description: "Meter water supplied to carcass dressing separately from slaughter, cutting and sanitation water. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured dressing-water volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -367,14 +367,14 @@ process_inventory:
           name: "Electricity, low voltage, at slaughterhouse"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity metered or causally assigned to dressing equipment as its own stage exchange."
+          description: "Record electricity metered or causally assigned to dressing equipment as its own stage exchange. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured or causally allocated dressing electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -392,14 +392,14 @@ process_inventory:
           name: "Dressed goat carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The accepted dressed carcass leaves after evisceration and hide removal; use calibrated rail or batch mass."
+          description: "The accepted dressed carcass leaves after evisceration and hide removal; use calibrated rail or batch mass. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured accepted dressed-carcass mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -411,14 +411,14 @@ process_inventory:
           name: "Goat liver, edible"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted goat liver sold for food is weighed separately from meat and every other edible organ."
+          description: "Accepted goat liver sold for food is weighed separately from meat and every other edible organ. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured accepted edible goat-liver mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -430,14 +430,14 @@ process_inventory:
           name: "Goat heart, edible"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted goat heart sold for food is weighed as its own edible co-product rather than an offal collection."
+          description: "Accepted goat heart sold for food is weighed as its own edible co-product rather than an offal collection. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured accepted edible goat-heart mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -449,14 +449,14 @@ process_inventory:
           name: "Goat hide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The removed goat hide is weighed separately and assigned its declared sale or treatment route."
+          description: "The removed goat hide is weighed separately and assigned its declared sale or treatment route. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured goat-hide mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -469,14 +469,14 @@ process_inventory:
           name: "Goat stomach contents"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Goat stomach contents removed during evisceration are weighed separately from intestinal contents before treatment."
+          description: "Goat stomach contents removed during evisceration are weighed separately from intestinal contents before treatment. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured goat-stomach-content waste mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -488,14 +488,14 @@ process_inventory:
           name: "Goat intestinal contents"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Goat intestinal contents removed during evisceration are weighed as their own waste exchange before treatment."
+          description: "Goat intestinal contents removed during evisceration are weighed as their own waste exchange before treatment. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured goat-intestinal-content waste mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -507,14 +507,14 @@ process_inventory:
           name: "Condemned goat viscera"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Viscera rejected from food and co-product routes are weighed as a specific condemned tissue waste."
+          description: "Viscera rejected from food and co-product routes are weighed as a specific condemned tissue waste. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured condemned goat-viscera mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -526,14 +526,14 @@ process_inventory:
           name: "Wastewater from goat carcass dressing"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater collected from dressing is measured before mixing with sanitation or cutting wastewater."
+          description: "Wastewater collected from dressing is measured before mixing with sanitation or cutting wastewater. Source basis — per kg dressed goat carcass output."
           amount:
             expression: "measured dressing-wastewater volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dressed goat carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_carcass_dressing
@@ -551,14 +551,14 @@ process_inventory:
           name: "Dressed goat carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The dressed carcass enters the declared cutting or deboning route at its measured accepted mass."
+          description: "The dressed carcass enters the declared cutting or deboning route at its measured accepted mass. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured dressed-carcass mass entering cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -570,14 +570,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water used directly during cutting or deboning is metered separately from scheduled sanitation water."
+          description: "Water used directly during cutting or deboning is metered separately from scheduled sanitation water. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured cutting-room process-water volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -589,14 +589,14 @@ process_inventory:
           name: "Electricity, low voltage, at slaughterhouse"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for cutting, sawing and deboning equipment separately from refrigeration and packaging."
+          description: "Record electricity for cutting, sawing and deboning equipment separately from refrigeration and packaging. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured or causally allocated cutting-and-deboning electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -614,14 +614,14 @@ process_inventory:
           name: "Goat meat cuts, unchilled"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Accepted meat leaving cutting is weighed before chilling and before packaging, with its cut and bone state declared."
+          description: "Accepted meat leaving cutting is weighed before chilling and before packaging, with its cut and bone state declared. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured accepted unchilled goat-meat mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -633,14 +633,14 @@ process_inventory:
           name: "Goat bones for further processing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Bones separated during cutting or deboning are weighed as one specific co-product and assigned their declared route."
+          description: "Bones separated during cutting or deboning are weighed as one specific co-product and assigned their declared route. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured separated goat-bone mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -652,14 +652,14 @@ process_inventory:
           name: "Goat fat for rendering"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Clean goat fat trimmings sent to rendering are weighed separately from meat, bones and condemned tissue."
+          description: "Clean goat fat trimmings sent to rendering are weighed separately from meat, bones and condemned tissue. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured goat-fat trimming mass sent to rendering"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -672,14 +672,14 @@ process_inventory:
           name: "Condemned goat meat trimmings"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Goat meat trimmings rejected from edible and co-product routes are weighed as a separate condemned waste."
+          description: "Goat meat trimmings rejected from edible and co-product routes are weighed as a separate condemned waste. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured condemned goat-meat trimming mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -691,14 +691,14 @@ process_inventory:
           name: "Wastewater from goat-meat cutting"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater arising directly from cutting operations is measured as its own stage flow before common treatment."
+          description: "Wastewater arising directly from cutting operations is measured as its own stage flow before common treatment. Source basis — per kg unchilled accepted goat meat output."
           amount:
             expression: "measured cutting-room wastewater volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unchilled accepted goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_deboning
@@ -716,14 +716,14 @@ process_inventory:
           name: "Goat meat cuts, unchilled"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The accepted unchilled meat enters the declared chilling or fresh-product holding regime at measured mass and temperature."
+          description: "The accepted unchilled meat enters the declared chilling or fresh-product holding regime at measured mass and temperature. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured unchilled goat-meat mass entering temperature control"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -735,14 +735,14 @@ process_inventory:
           name: "Electricity, low voltage, at slaughterhouse"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Meter electricity supplied to refrigeration compressors, fans and cold-room equipment separately from other stages."
+          description: "Meter electricity supplied to refrigeration compressors, fans and cold-room equipment separately from other stages. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured or causally allocated chilling and cold-storage electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -754,14 +754,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water supplied for defrosting or cooling equipment is metered as a separate stage-specific input when used."
+          description: "Water supplied for defrosting or cooling equipment is metered as a separate stage-specific input when used. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured refrigeration-defrost water volume when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -773,14 +773,14 @@ process_inventory:
           name: "Ammonia, anhydrous, refrigerant grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Anhydrous ammonia added to an R717 refrigeration circuit is recorded from maintenance or inventory records when that specific refrigerant is used."
+          description: "Anhydrous ammonia added to an R717 refrigeration circuit is recorded from maintenance or inventory records when that specific refrigerant is used. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured ammonia refrigerant make-up mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -798,14 +798,14 @@ process_inventory:
           name: "Goat meat before packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Meat leaving temperature control is weighed and accepted against the declared non-frozen temperature and quality specification."
+          description: "Meat leaving temperature control is weighed and accepted against the declared non-frozen temperature and quality specification. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured accepted fresh-or-chilled goat-meat mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -819,14 +819,14 @@ process_inventory:
           name: "Wastewater from refrigeration defrosting"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Defrost water leaving the refrigeration system is measured separately before it enters treatment or sewer collection."
+          description: "Defrost water leaving the refrigeration system is measured separately before it enters treatment or sewer collection. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "measured refrigeration-defrost wastewater volume"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -839,14 +839,14 @@ process_inventory:
           name: "Ammonia to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia lost from the R717 circuit is calculated from reconciled refrigerant inventory or measured release records as one air emission."
+          description: "Ammonia lost from the R717 circuit is calculated from reconciled refrigerant inventory or measured release records as one air emission. Source basis — per kg accepted fresh-or-chilled goat meat output."
           amount:
             expression: "calculated ammonia refrigerant loss to air"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg accepted fresh-or-chilled goat meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chilling_storage
@@ -862,14 +862,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water used for scheduled cleaning and sanitation is metered separately from water used directly in meat operations."
+          description: "Water used for scheduled cleaning and sanitation is metered separately from water used directly in meat operations. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured sanitation-water volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -881,14 +881,14 @@ process_inventory:
           name: "Electricity, low voltage, at slaughterhouse"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for pumps, pressure washers and sanitation support equipment as a separate stage exchange."
+          description: "Record electricity for pumps, pressure washers and sanitation support equipment as a separate stage exchange. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured or causally allocated sanitation electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -900,14 +900,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam crossing the facility boundary for sanitation is metered independently from hot water and on-site fuels."
+          description: "Purchased steam crossing the facility boundary for sanitation is metered independently from hot water and on-site fuels. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured purchased steam supplied to sanitation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -919,14 +919,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased hot water crossing the facility boundary is recorded separately from steam and cold process water."
+          description: "Purchased hot water crossing the facility boundary is recorded separately from steam and cold process water. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured purchased hot-water energy supplied to sanitation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -938,14 +938,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Natural gas burned on site to generate sanitation heat is recorded from a dedicated meter or causal allocation when used."
+          description: "Natural gas burned on site to generate sanitation heat is recorded from a dedicated meter or causal allocation when used. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured natural-gas energy supplied to sanitation heat generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -957,14 +957,14 @@ process_inventory:
           name: "Diesel fuel"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Diesel burned on site for sanitation heat is recorded as its own fuel exchange when that equipment is used."
+          description: "Diesel burned on site for sanitation heat is recorded as its own fuel exchange when that equipment is used. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured diesel energy supplied to sanitation heat generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -976,14 +976,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Liquefied petroleum gas burned on site for sanitation heat is recorded independently from natural gas and diesel."
+          description: "Liquefied petroleum gas burned on site for sanitation heat is recorded independently from natural gas and diesel. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured LPG energy supplied to sanitation heat generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -995,14 +995,14 @@ process_inventory:
           name: "Sodium hydroxide cleaning formulation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The supplied sodium-hydroxide cleaning formulation is weighed separately and its active concentration is retained."
+          description: "The supplied sodium-hydroxide cleaning formulation is weighed separately and its active concentration is retained. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured supplied sodium-hydroxide formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -1014,14 +1014,14 @@ process_inventory:
           name: "Peracetic acid disinfectant formulation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The supplied peracetic-acid disinfectant is weighed as one formulation and documented with its active concentration."
+          description: "The supplied peracetic-acid disinfectant is weighed as one formulation and documented with its active concentration. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured supplied peracetic-acid formulation mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -1041,14 +1041,14 @@ process_inventory:
           name: "Wastewater from slaughterhouse sanitation"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Spent cleaning water from sanitation is measured as a specific wastewater flow before equalization or external transfer."
+          description: "Spent cleaning water from sanitation is measured as a specific wastewater flow before equalization or external transfer. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "measured sanitation-wastewater volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_sanitation
@@ -1061,13 +1061,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from the recorded natural-gas input is calculated with a disclosed applicable factor or measured directly."
+          description: "Fossil carbon dioxide from the recorded natural-gas input is calculated with a disclosed applicable factor or measured directly. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured fossil carbon dioxide from natural-gas combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1080,13 +1080,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from natural-gas combustion are measured or calculated separately from the same recorded fuel inventory."
+          description: "Nitrogen oxides from natural-gas combustion are measured or calculated separately from the same recorded fuel inventory. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured nitrogen oxides from natural-gas combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1099,13 +1099,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from the recorded diesel input is calculated with a disclosed applicable factor or measured directly."
+          description: "Fossil carbon dioxide from the recorded diesel input is calculated with a disclosed applicable factor or measured directly. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured fossil carbon dioxide from diesel combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1118,13 +1118,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from diesel combustion are measured or calculated as one distinct elementary exchange."
+          description: "Nitrogen oxides from diesel combustion are measured or calculated as one distinct elementary exchange. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured nitrogen oxides from diesel combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1137,13 +1137,13 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Primary fine particulate matter from diesel combustion is measured or calculated separately from gaseous emissions."
+          description: "Primary fine particulate matter from diesel combustion is measured or calculated separately from gaseous emissions. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured primary PM2.5 from diesel combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1156,13 +1156,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide from the recorded LPG input is calculated with a disclosed applicable factor or measured directly."
+          description: "Fossil carbon dioxide from the recorded LPG input is calculated with a disclosed applicable factor or measured directly. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured fossil carbon dioxide from LPG combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1175,13 +1175,13 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from LPG combustion are measured or calculated as their own air emission."
+          description: "Nitrogen oxides from LPG combustion are measured or calculated as their own air emission. Source basis — per kg reference-product-equivalent production served."
           amount:
             expression: "calculated or measured nitrogen oxides from LPG combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference-product-equivalent production served"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1200,14 +1200,14 @@ process_inventory:
           name: "Equalized goat-slaughterhouse wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "The physically mixed and equalized slaughterhouse wastewater entering on-site treatment is measured at the treatment inlet as one waste exchange."
+          description: "The physically mixed and equalized slaughterhouse wastewater entering on-site treatment is measured at the treatment inlet as one waste exchange. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "measured wastewater volume entering on-site treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_onsite_wastewater
@@ -1225,14 +1225,14 @@ process_inventory:
           name: "Sludge from slaughterhouse wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Sludge removed from the on-site treatment system is weighed as one specific waste and linked to its receiving treatment."
+          description: "Sludge removed from the on-site treatment system is weighed as one specific waste and linked to its receiving treatment. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "measured dewatered wastewater-sludge mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_onsite_wastewater
@@ -1245,14 +1245,14 @@ process_inventory:
           name: "Chemical oxygen demand to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Chemical oxygen demand in final effluent is calculated from measured concentration and discharge volume as one water emission."
+          description: "Chemical oxygen demand in final effluent is calculated from measured concentration and discharge volume as one water emission. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "calculated COD mass in discharged treated effluent"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_wastewater
@@ -1264,14 +1264,14 @@ process_inventory:
           name: "Nitrogen, total, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total nitrogen in final effluent is calculated separately from its measured concentration and discharge volume."
+          description: "Total nitrogen in final effluent is calculated separately from its measured concentration and discharge volume. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "calculated total-nitrogen mass in discharged treated effluent"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_wastewater
@@ -1283,14 +1283,14 @@ process_inventory:
           name: "Phosphorus, total, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total phosphorus in final effluent is calculated as a distinct water emission from measured concentration and volume."
+          description: "Total phosphorus in final effluent is calculated as a distinct water emission from measured concentration and volume. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "calculated total-phosphorus mass in discharged treated effluent"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_wastewater
@@ -1302,14 +1302,14 @@ process_inventory:
           name: "Methane, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Biogenic methane released from on-site wastewater treatment is measured or calculated as one air emission when anaerobic conditions occur."
+          description: "Biogenic methane released from on-site wastewater treatment is measured or calculated as one air emission when anaerobic conditions occur. Source basis — per m3 equalized wastewater treated."
           amount:
             expression: "measured or calculated biogenic methane released from wastewater treatment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per m3 equalized wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_onsite_wastewater
@@ -1331,7 +1331,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1350,7 +1350,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1369,7 +1369,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1388,7 +1388,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1407,7 +1407,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1427,14 +1427,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "20b4b0eb-d827-48d9-b744-d54842ba57ef"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (93a60a57-a4c8-11da-a746-0800200c9a66)"
-          description: "The verified CPC 21116 product leaves the foreground system at exactly 1 kg net accepted fresh-or-chilled goat-meat mass, excluding packaging."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  (93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
+          description: "The verified CPC 21116 product leaves the foreground system at exactly 1 kg net accepted fresh-or-chilled goat-meat mass, excluding packaging. Output measurement — accepted net fresh-or-chilled goat-meat mass normalized to exactly 1 kg."
           amount:
-            expression: "accepted net fresh-or-chilled goat-meat mass normalized to exactly 1 kg"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1454,7 +1454,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1473,7 +1473,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1492,7 +1492,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1536,84 +1536,84 @@ dataset_production:
       flow_role: "live goat, water, electricity, carcass, blood, manure, condemnation and wastewater"
       record_type: "livestock reception; calibrated scales; meters; slaughter and waste logs"
       raw_fields: "lot; origin; head count; live mass; accepted mass; meter readings; carcass mass; blood mass; manure mass; condemned mass; wastewater volume; destinations"
-      collection_method: "Link all readings and outputs to the same accepted slaughter lot"
+      collection_method: "Link all readings and outputs to the same accepted slaughter lot. Sum homogeneous lots, reconcile mass and normalize by bled-carcass output"
       unit: "kg; m3; kWh"
       frequency: "Per lot or shift, aggregated monthly"
       temporal_coverage: "Representative production period, normally 12 months or complete campaign"
       site_scope: "All reception, lairage and slaughter operations and subcontractors"
-      aggregation_rule: "Sum homogeneous lots, reconcile mass and normalize by bled-carcass output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; veterinary acceptance; lot reconciliation; transfer receipts"
     - protocol_id: cp_carcass_dressing
       process_id: "carcass_dressing_byproduct_recovery"
       flow_role: "carcass, water, electricity, dressed carcass, liver, heart, hide, gut contents, condemned viscera and wastewater"
       record_type: "rail scales; organ and hide scales; meters; inspection and transfer logs"
       raw_fields: "lot; input carcass mass; water; electricity; dressed mass; each output mass; wastewater; acceptance status; destination"
-      collection_method: "Weigh each separated output and rejected stream for the same dressing lot"
+      collection_method: "Weigh each separated output and rejected stream for the same dressing lot. Sum by product specification and divide by dressed-carcass output"
       unit: "kg; m3; kWh"
       frequency: "Per lot or shift, aggregated monthly"
       temporal_coverage: "Representative production period"
       site_scope: "All dressing and inspection lines"
-      aggregation_rule: "Sum by product specification and divide by dressed-carcass output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; inspection record; output destination; process mass balance"
     - protocol_id: cp_cutting_deboning
       process_id: "cutting_deboning"
       flow_role: "carcass, water, electricity, meat, bones, fat, condemned trimmings and wastewater"
       record_type: "batch scale; cutting records; meters; waste and co-product logs"
       raw_fields: "product code; bone state; input mass; water; electricity; meat mass; bone mass; fat mass; condemned mass; wastewater"
-      collection_method: "Reconcile every cutting lot from dressed carcass through accepted meat and each separated output"
+      collection_method: "Reconcile every cutting lot from dressed carcass through accepted meat and each separated output. Aggregate only identical cut and bone specifications and normalize to accepted meat"
       unit: "kg; m3; kWh"
       frequency: "Per batch, aggregated monthly"
       temporal_coverage: "Representative production period"
       site_scope: "All cutting and deboning lines and subcontractors"
-      aggregation_rule: "Aggregate only identical cut and bone specifications and normalize to accepted meat"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; cut specification; yield reconciliation; destination receipts"
     - protocol_id: cp_chilling_storage
       process_id: "chilling_cold_storage"
       flow_role: "meat, electricity, defrost water, ammonia make-up, chilled meat, wastewater and ammonia release"
       record_type: "scales; temperature logger; refrigeration meter; water meter; refrigerant inventory and maintenance log"
       raw_fields: "lot; input/output mass; entry/exit temperature; time; electricity; water; ammonia opening stock, additions, recovery and closing stock; wastewater"
-      collection_method: "Link mass, temperature, residence time and utility records to each chilling campaign"
+      collection_method: "Link mass, temperature, residence time and utility records to each chilling campaign. Allocate refrigeration by measured load or documented causal driver and normalize to accepted meat"
       unit: "kg; °C; h; kWh; m3"
       frequency: "Continuous temperature, per batch mass, monthly utilities"
       temporal_coverage: "Representative production period covering seasonal operation"
       site_scope: "All chillers, cold rooms and refrigeration circuits"
-      aggregation_rule: "Allocate refrigeration by measured load or documented causal driver and normalize to accepted meat"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated logger and meters; refrigerant reconciliation; maintenance reports"
     - protocol_id: cp_cleaning_sanitation
       process_id: "cleaning_sanitation"
       flow_role: "water, electricity, steam, hot water, each fuel, each formulation, wastewater and combustion emissions"
       record_type: "sanitation schedule; utility meters; fuel invoices; chemical issue; effluent and stack records"
       raw_fields: "area/equipment; time; water; electricity; steam; hot water; natural gas; diesel; LPG; formulation mass and active content; wastewater; factor or measurement"
-      collection_method: "Record every supplied carrier, fuel and formulation independently for the sanitation event"
+      collection_method: "Record every supplied carrier, fuel and formulation independently for the sanitation event. Allocate shared records with documented causal drivers and calculate each emission from its own fuel"
       unit: "m3; kWh; MJ; kg"
       frequency: "Per sanitation event or shift, aggregated monthly"
       temporal_coverage: "Representative production period"
       site_scope: "All in-scope cleaning systems and heat equipment"
-      aggregation_rule: "Allocate shared records with documented causal drivers and calculate each emission from its own fuel"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoices; SDS; concentration; factor citation; stack result; reconciliation"
     - protocol_id: cp_onsite_wastewater
       process_id: "onsite_wastewater_treatment"
       flow_role: "equalized wastewater, sludge, COD, nitrogen, phosphorus and methane"
       record_type: "inlet/outlet flow meters; laboratory results; sludge scales; gas monitoring"
       raw_fields: "date; inlet and discharge volume; sample time; COD; total nitrogen; total phosphorus concentrations; sludge mass and moisture; methane measurement or model fields"
-      collection_method: "Match representative samples to measured flows and calculate each discharge separately"
+      collection_method: "Match representative samples to measured flows and calculate each discharge separately. Sum mass loads by period and assign them to production using measured wastewater volumes"
       unit: "m3; mg/L; kg"
       frequency: "Flow continuous or daily; sampling per permit and operating plan"
       temporal_coverage: "Representative production period"
       site_scope: "Complete on-site treatment boundary"
-      aggregation_rule: "Sum mass loads by period and assign them to production using measured wastewater volumes"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory accreditation; sampling plan; flow-meter calibration; sludge receipts; calculation file"
     - protocol_id: cp_packaging_dispatch
       process_id: "packaging_dispatch"
       flow_role: "meat, each package component, electricity, reference output and each package waste"
       record_type: "product scale; packaging specification; component counts and tare weights; meter; waste logs"
       raw_fields: "lot; cut; bone state; temperature; net meat mass; package counts; empty unit masses; carton contents; electricity; each waste mass"
-      collection_method: "Reconcile meat and each package component for every packing configuration"
+      collection_method: "Reconcile meat and each package component for every packing configuration. Convert component counts to mass, allocate cartons by contained net meat mass and normalize to 1 kg net meat"
       unit: "kg; item; kWh; °C"
       frequency: "Per packing lot, aggregated monthly"
       temporal_coverage: "Representative production period"
       site_scope: "All packing and dispatch lines"
-      aggregation_rule: "Convert component counts to mass, allocate cartons by contained net meat mass and normalize to 1 kg net meat"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; package specification; packing list; meter identity; waste receipts"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1670,6 +1670,15 @@ dataset_production:
       output: "kg of one packaging component per kg product"
       source_ids:
         - ec-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1788,19 +1797,19 @@ data_sources:
     used_for: "Product-specific inventory, company-specific foreground data, allocation hierarchy, completeness, transparency, data quality and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:b61f9c7decdd642ad97cbf5d9e704aefffa1ef1cca14de56a5830248d9c33564"
+  source_sha256: "sha256:df66f0e0a21d0360ffc637c0d881f45722578a8e522085a476dfdb12fbf6538d"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5004"
+    - unit_id: "normative_5050"
       family: "system_boundary"
       span:
         start:
-          offset: 5004
-          line: 60
+          offset: 5050
+          line: 62
           column: 1
         end:
-          offset: 7461
-          line: 80
+          offset: 7507
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_gate` | foreground operations | Begin at live-goat acceptance at the slaughterhouse and end with accepted fresh-or-chilled goat meat packaged for dispatch; include all in-house and subcontracted slaughter, dressing, cutting, chilling, sanitation, relevant wastewater management and packaging operations. | `jrc-sa-bref-2024`; `ec-pef-method-2021` |\n| `boundary_upstream_live_goat` | live-goat input | Keep goat rearing and incoming transport outside the foreground process inventory, but link the live-goat input to transparent upstream production and transport datasets consistent with the declared animals and geography. | `ec-pef-method-2021` |\n| `boundary_downstream_exclusion` | downstream life cycle | Exclude distribution, retail, cooking, consumption and end-of-life unless a study explicitly adds those stages outside this factory-gate PCR. | `ec-pef-method-2021` |\n| `boundary_actual_route` | conditional operations | Include on-site refrigeration, direct combustion and wastewater treatment only when present, and disclose absent or externally supplied operations without netting their exchanges into another process. | `jrc-sa-bref-2024` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live goats accepted at the slaughterhouse reception point, with accepted head count, measured live mass, origin, arrival time and fitness status recorded |\n| starting_condition_role | Upstream livestock production and transport terminate at a product input to the foreground slaughterhouse system |\n| product_classification_scope | CPC 21116 fresh-or-chilled goat meat only; frozen meat and offal are excluded from the reference product |\n| recursive_input_rule | Any purchased fresh-or-chilled goat meat used in an in-scope lot is recorded as a separate same-category input with its own upstream dataset and is not recursively decomposed inside this PCR |\n| upstream_dataset_requirement | Live-goat production, incoming transport, purchased utilities, chemicals, packaging and external treatment services require geographically, temporally and technologically representative upstream datasets |\n| disclosure | Declare animal origin and live mass, slaughter route, product form, bone state, chilling regime, facility and subcontractor boundaries, wastewater route, packaging and all exclusions |\n\n"
       headings:
@@ -1819,12 +1828,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5004
-              line: 60
+              offset: 5050
+              line: 62
               column: 1
             end:
-              offset: 5025
-              line: 60
+              offset: 5071
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1839,16 +1848,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56292"
+    - unit_id: "normative_58677"
       family: "allocation"
       span:
         start:
-          offset: 56292
-          line: 1210
+          offset: 58677
+          line: 1328
           column: 1
         end:
-          offset: 57907
-          line: 1220
+          offset: 60292
+          line: 1338
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | all foreground operations | First subdivide reception/slaughter, dressing, cutting, chilling, sanitation, wastewater treatment and packaging and directly measure product-specific exchanges before allocation. | `ec-pef-method-2021` |\n| `allocation_saleable_outputs` | meat and saleable blood, liver, heart, hide, fat or bones | Apply a documented physical causal relationship where it represents how burdens arise; when no physical relationship is defensible, apply the PEF allocation hierarchy and disclose any economic allocation period, prices, currency and sensitivity. | `ec-pef-method-2021` |\n| `allocation_waste_outputs` | condemned tissue, gut contents, manure, wastewater, sludge and packaging waste | Assign production burdens to the operation that generated the waste and model the actual receiving treatment; do not create an avoided-product credit without an explicitly justified downstream method. | `ec-pef-method-2021`; `jrc-sa-bref-2024` |\n| `allocation_shared_utilities` | shared electricity, water and heat meters | Allocate each measured utility separately using a causal driver such as operating time multiplied by measured power, water demand or heat demand; retain meter total, numerator, denominator and reconciliation. | `ec-pef-method-2021` |\n| `allocation_packaging` | grouped cartons | Assign a measured empty carton mass to products using contained net product mass for the same packing configuration and period. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -1867,12 +1876,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56292
-              line: 1210
+              offset: 58677
+              line: 1328
               column: 1
             end:
-              offset: 56332
-              line: 1210
+              offset: 58717
+              line: 1328
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1887,16 +1896,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68121"
+    - unit_id: "normative_71220"
       family: "validation"
       span:
         start:
-          offset: 68121
-          line: 1259
+          offset: 71220
+          line: 1378
           column: 1
         end:
-          offset: 70928
-          line: 1275
+          offset: 74027
+          line: 1394
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | The reference UUID must equal `20b4b0eb-d827-48d9-b744-d54842ba57ef`, resolve as a public state-100 Product flow classified to CPC 21116, and use Mass `93a60a56-a3c8-11da-a746-0800200b9a66` with kg from Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`. | `un-cpc-3-0-21116` |\n| `validate_reference_amount` | reference flow | Output must normalize to exactly 1 kg net accepted goat meat, exclude packaging and separated outputs, and retain the measured unnormalized mass. | `ec-pef-method-2021` |\n| `validate_scope_state` | product identity | Product must be goat meat dispatched fresh or chilled; frozen meat, edible offal, prepared meat and separately recovered outputs cannot be included in the reference mass. | `un-cpc-3-0-21116` |\n| `validate_actual_route` | process inventory | Reception/slaughter, dressing, cutting, temperature control, sanitation and packaging must be represented; on-site fuel combustion, refrigeration and wastewater treatment must be included whenever present. | `jrc-sa-bref-2024` |\n| `validate_atomic_rows` | process inventory | Every card must represent one concrete exchange; each utility, fuel, refrigerant, formulation, packaging component, by-product, waste and elementary emission must remain separate. | `ec-pef-method-2021` |\n| `validate_uuid_evidence` | UUID-bearing rows | Store a Tiangong UUID only when both required lookup cores agree on identity, Product type, CPC where applicable and Mass support; otherwise leave it absent and retain a manifest review item. |  |\n| `validate_mass_balance` | foreground processes | Reconcile live mass through carcass, meat, every separated co-product and every waste for each stage; unexplained netting or hidden yield factors are nonconformant. | `jrc-sa-bref-2024` |\n| `validate_temperature` | product state | Retain calibrated time-temperature evidence demonstrating fresh-or-chilled, not frozen, status at dispatch. | `un-cpc-3-0-21116`; `jrc-sa-bref-2024` |\n| `validate_utility_separation` | utilities and fuels | Electricity, steam, hot water, natural gas, diesel and LPG must not be pooled; shared records require meter boundary, period, driver, numerator and denominator. | `ec-pef-method-2021`; `jrc-sa-bref-2024` |\n| `validate_byproduct_separation` | separated outputs | Every actual edible or non-edible output must have its own measured row, declared destination and disclosed allocation treatment. | `jrc-sa-bref-2024`; `ec-pef-method-2021` |\n| `validate_wastewater_emissions` | on-site wastewater treatment | Report wastewater volume, sludge and each monitored emission separately; do not use an aggregate wastewater-pollutants exchange. | `jrc-sa-bref-2024` |\n\n"
       headings:
@@ -1915,12 +1924,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68121
-              line: 1259
+              offset: 71220
+              line: 1378
               column: 1
             end:
-              offset: 68143
-              line: 1259
+              offset: 71242
+              line: 1378
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1939,311 +1948,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 5098
-          line: 64
+          offset: 5144
+          line: 66
           column: 1
         end:
-          offset: 5469
-          line: 64
+          offset: 5515
+          line: 66
           column: 372
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_live_goat"
       identity_kind: "explicit"
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 5470
-          line: 65
+          offset: 5516
+          line: 67
           column: 1
         end:
-          offset: 5768
-          line: 65
+          offset: 5814
+          line: 67
           column: 299
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 5769
-          line: 66
+          offset: 5815
+          line: 68
           column: 1
         end:
-          offset: 5995
-          line: 66
+          offset: 6041
+          line: 68
           column: 227
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_actual_route"
       identity_kind: "explicit"
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 5996
-          line: 67
+          offset: 6042
+          line: 69
           column: 1
         end:
-          offset: 6272
-          line: 67
+          offset: 6318
+          line: 69
           column: 277
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 56405
-          line: 1214
+          offset: 58790
+          line: 1332
           column: 1
         end:
-          offset: 56672
-          line: 1214
+          offset: 59057
+          line: 1332
           column: 268
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_saleable_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 56673
-          line: 1215
+          offset: 59058
+          line: 1333
           column: 1
         end:
-          offset: 57037
-          line: 1215
+          offset: 59422
+          line: 1333
           column: 365
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_waste_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 57038
-          line: 1216
+          offset: 59423
+          line: 1334
           column: 1
         end:
-          offset: 57395
-          line: 1216
+          offset: 59780
+          line: 1334
           column: 358
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 57396
-          line: 1217
+          offset: 59781
+          line: 1335
           column: 1
         end:
-          offset: 57707
-          line: 1217
+          offset: 60092
+          line: 1335
           column: 312
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 57708
-          line: 1218
+          offset: 60093
+          line: 1336
           column: 1
         end:
-          offset: 57905
-          line: 1218
+          offset: 60290
+          line: 1336
           column: 198
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 68216
-          line: 1263
+          offset: 71315
+          line: 1382
           column: 1
         end:
-          offset: 68546
-          line: 1263
+          offset: 71645
+          line: 1382
           column: 331
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 68547
-          line: 1264
+          offset: 71646
+          line: 1383
           column: 1
         end:
-          offset: 68766
-          line: 1264
+          offset: 71865
+          line: 1383
           column: 220
     - pointer: "/validation_rules/2"
       rule_id: "validate_scope_state"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 68767
-          line: 1265
+          offset: 71866
+          line: 1384
           column: 1
         end:
-          offset: 69006
-          line: 1265
+          offset: 72105
+          line: 1384
           column: 240
     - pointer: "/validation_rules/3"
       rule_id: "validate_actual_route"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 69007
-          line: 1266
+          offset: 72106
+          line: 1385
           column: 1
         end:
-          offset: 69283
-          line: 1266
+          offset: 72382
+          line: 1385
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_rows"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 69284
-          line: 1267
+          offset: 72383
+          line: 1386
           column: 1
         end:
-          offset: 69535
-          line: 1267
+          offset: 72634
+          line: 1386
           column: 252
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 69536
-          line: 1268
+          offset: 72635
+          line: 1387
           column: 1
         end:
-          offset: 69781
-          line: 1268
+          offset: 72880
+          line: 1387
           column: 246
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 69782
-          line: 1269
+          offset: 72881
+          line: 1388
           column: 1
         end:
-          offset: 70020
-          line: 1269
+          offset: 73119
+          line: 1388
           column: 239
     - pointer: "/validation_rules/7"
       rule_id: "validate_temperature"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 70021
-          line: 1270
+          offset: 73120
+          line: 1389
           column: 1
         end:
-          offset: 70214
-          line: 1270
+          offset: 73313
+          line: 1389
           column: 194
     - pointer: "/validation_rules/8"
       rule_id: "validate_utility_separation"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 70215
-          line: 1271
+          offset: 73314
+          line: 1390
           column: 1
         end:
-          offset: 70476
-          line: 1271
+          offset: 73575
+          line: 1390
           column: 262
     - pointer: "/validation_rules/9"
       rule_id: "validate_byproduct_separation"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 70477
-          line: 1272
+          offset: 73576
+          line: 1391
           column: 1
         end:
-          offset: 70707
-          line: 1272
+          offset: 73806
+          line: 1391
           column: 231
     - pointer: "/validation_rules/10"
       rule_id: "validate_wastewater_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 70708
-          line: 1273
+          offset: 73807
+          line: 1392
           column: 1
         end:
-          offset: 70926
-          line: 1273
+          offset: 74025
+          line: 1392
           column: 219
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 5004
-          line: 60
+          offset: 5050
+          line: 62
           column: 1
         end:
-          offset: 5025
-          line: 60
+          offset: 5071
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5004"
+      unit_id: "normative_5050"
       source_span:
         start:
-          offset: 6300
-          line: 71
+          offset: 6346
+          line: 73
           column: 1
         end:
-          offset: 7459
-          line: 78
+          offset: 7505
+          line: 80
           column: 200
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56292"
+      unit_id: "normative_58677"
       source_span:
         start:
-          offset: 56292
-          line: 1210
+          offset: 58677
+          line: 1328
           column: 1
         end:
-          offset: 56332
-          line: 1210
+          offset: 58717
+          line: 1328
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68121"
+      unit_id: "normative_71220"
       source_span:
         start:
-          offset: 68121
-          line: 1259
+          offset: 71220
+          line: 1378
           column: 1
         end:
-          offset: 68143
-          line: 1259
+          offset: 71242
+          line: 1378
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2252,5 +2261,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:b61f9c7decdd642ad97cbf5d9e704aefffa1ef1cca14de56a5830248d9c33564"
-  generated_content_sha256: "sha256:a59f619a1983fd6913474cbeaf45e38d80ea655241bea27edda56fa79616a255"
+    sha256: "sha256:df66f0e0a21d0360ffc637c0d881f45722578a8e522085a476dfdb12fbf6538d"
+  generated_content_sha256: "sha256:d1e3952bd9355abf66fa109844a45e12364413fd14860ffa3d68170c570954c9"

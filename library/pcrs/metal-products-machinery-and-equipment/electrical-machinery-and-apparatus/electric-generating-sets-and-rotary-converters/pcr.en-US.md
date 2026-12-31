@@ -35,7 +35,7 @@ The verified Cummins generator-set EPD confirms that configurations vary by rate
 | How much | one complete saleable item |
 | How well | meeting declared rated active/apparent power, voltage, frequency, duty or conversion configuration, and acceptance criteria |
 | How long or cycle | one manufacturing lot and final acceptance event; service life is declared when supporting use-phase comparison |
-| reference_flow_link | accepted output row `reference_product` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The verified Cummins generator-set EPD confirms that configurations vary by rate
 | Required qualifiers | product subtype; prime mover or conversion configuration; rated kW and kVA; input/output voltage; frequency; power factor; duty or operating regime; cooling and enclosure; dry mass; acceptance criterion; site and year; packaging state; service life when used for service comparison |
 
 Every required qualifier must be stated in dataset metadata, product description, process notes, or an equivalent field. Missing qualifiers prevent comparison between materially different configurations.
+
+Product and gate — accepted output row `reference_product`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record the steel base frame received or fabricated for the item; add other steel
 - Amount rule: measured installed mass; attributable fabrication loss is recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -117,7 +119,7 @@ Record aluminium enclosure panels only when present; do not substitute a mixed-m
 - Amount rule: measured or supplier-declared installed panel mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -132,7 +134,7 @@ Apply when magnet wire crosses the site boundary or is issued to on-site winding
 - Amount rule: issue mass minus documented returned unused wire
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -147,7 +149,7 @@ Apply when epoxy resin is used for impregnation, casting, bonding, or insulation
 - Amount rule: batch issue minus recoverable return, assigned to accepted batch output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -162,7 +164,7 @@ Include fabrication, winding, surface preparation, assembly, auxiliaries, and te
 - Amount rule: metered use assigned by direct submetering or a causal driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
@@ -177,7 +179,7 @@ Apply to cleaning, cooling make-up, hydrostatic testing, or another declared pro
 - Amount rule: metered attributable use, with documented volume-to-mass conversion when needed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
@@ -192,7 +194,7 @@ Apply only when an oxygen-consuming operation occurs inside the boundary.
 - Amount rule: corrected meter or delivery volume assigned to accepted units processed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
@@ -207,7 +209,7 @@ Apply only to foreground alkaline cleaning; report sodium-hydroxide mass, not to
 - Amount rule: purchased or make-up sodium-hydroxide mass assigned to accepted units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -222,7 +224,7 @@ Apply when gas is burned on site for attributable heat or testing; distinguish u
 - Amount rule: corrected metered volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_fuels`
@@ -237,7 +239,7 @@ Apply when diesel is burned during attributable factory testing; exclude custome
 - Amount rule: opening stock plus receipts minus closing stock, returns, and unrelated issues
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_fuels`
@@ -252,7 +254,7 @@ Keep retained fill and drained waste distinguishable.
 - Amount rule: issue mass minus unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue`
@@ -267,7 +269,7 @@ Apply only when supplied across the gate; add films, crates, desiccants, and fas
 - Amount rule: measured pallet mass supplied with the item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_packaging`
@@ -285,12 +287,14 @@ Apply only when supplied across the gate; add films, crates, desiccants, and fas
 
 Record only a complete product passing acceptance; the category-wide Tiangong UUID is unresolved.
 
+Output measurement — exactly one complete accepted item.
+
 - Selected flow: Electric generating set or rotary converter (Tiangong UUID unresolved)
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: exactly one complete accepted item
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: one PCR reference flow
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_acceptance`
@@ -307,7 +311,7 @@ Apply only to oil leaving tests, flushing, or rejected fills as waste; retained 
 - Amount rule: measured net container or manifest mass assigned to the test lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -319,12 +323,14 @@ Apply only to oil leaving tests, flushing, or rejected fills as waste; retained 
 
 Include only direct on-site emissions; upstream supply emissions remain in the gas dataset.
 
+Calculation — calculate from collected gas, composition/carbon content, and oxidation under `calc_direct_fossil_co2`. Source basis — per one complete accepted reference item.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: calculate from collected gas, composition/carbon content, and oxidation under `calc_direct_fossil_co2`
+- Amount rule: Determine the natural gas mass from the measured test quantity, gas composition and metering conditions. Multiply by the fossil carbon mass fraction, oxidation fraction and 44/12. Divide the attributable direct CO2 mass once by the number of accepted products represented by the test records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuels`
@@ -334,12 +340,14 @@ Include only direct on-site emissions; upstream supply emissions remain in the g
 
 Include only direct on-site test emissions; upstream supply emissions remain in the fuel dataset.
 
+Calculation — calculate from diesel mass, carbon content, and oxidation under `calc_direct_fossil_co2`. Source basis — per one complete accepted reference item.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
-- Amount rule: calculate from diesel mass, carbon content, and oxidation under `calc_direct_fossil_co2`
+- Amount rule: Multiply the measured mass of diesel burned during testing by the fossil carbon mass fraction, oxidation fraction and 44/12. Divide the attributable direct CO2 mass once by the number of accepted products represented by the test records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete accepted reference item
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuels`
@@ -356,16 +364,18 @@ Include only direct on-site test emissions; upstream supply emissions remain in 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_packaging` | `final_manufacturing_assembly_test` | installed material and packaging | BOM and supplier record | configuration; identity; issue, return, installed, and packaging mass | reconciled ERP bill, scale, supplier specification | kg/item | each configuration | representative year | site and suppliers | sum separate article masses per accepted item | released BOM; calibration; supplier declaration |
-| `cp_material_issue` | `final_manufacturing_assembly_test` | chemical and fill material | issue/return record | identity; grade; opening; receipts; issues; returns; closing; accepted units | stock reconciliation and batch tickets | kg/item | batch or monthly | representative year | foreground site | opening plus receipts minus closing, returns, unrelated issues | reconciliation; specification |
-| `cp_site_utilities` | `final_manufacturing_assembly_test` | electricity, water, oxygen | meter or delivery record | meter; readings; unit; conditions; correction; downtime; units; driver | submetering or meter balance | MJ/item; kg/item; m3/item | batch or monthly | representative year | foreground site | subtract unrelated use and assign by meter or causal driver | calibration; invoice; meter map |
-| `cp_test_fuels` | `final_manufacturing_assembly_test` | test fuel and direct CO2 | test log, issue record, fuel specification | serial; duration; load; fuel; conditions; composition/carbon; oxidation; exported electricity | test-cell meter and stock balance | kg/item; m3/item; kg CO2/item | each test | representative year | test cells | sum attributable fuel and calculate each CO2 flow separately | calibration; test log; specification |
+| `cp_bom_and_packaging` | `final_manufacturing_assembly_test` | installed material and packaging | BOM and supplier record | configuration; identity; issue, return, installed, and packaging mass | reconciled ERP bill, scale, supplier specification. sum separate article masses per accepted item | kg/item | each configuration | representative year | site and suppliers | per reference flow | released BOM; calibration; supplier declaration |
+| `cp_material_issue` | `final_manufacturing_assembly_test` | chemical and fill material | issue/return record | identity; grade; opening; receipts; issues; returns; closing; accepted units | stock reconciliation and batch tickets. opening plus receipts minus closing, returns, unrelated issues | kg/item | batch or monthly | representative year | foreground site | per reference flow | reconciliation; specification |
+| `cp_site_utilities` | `final_manufacturing_assembly_test` | electricity, water, oxygen | meter or delivery record | meter; readings; unit; conditions; correction; downtime; units; driver | submetering or meter balance. subtract unrelated use and assign by meter or causal driver | MJ/item; kg/item; m3/item | batch or monthly | representative year | foreground site | per reference flow | calibration; invoice; meter map |
+| `cp_test_fuels` | `final_manufacturing_assembly_test` | test fuel and direct CO2 | test log, issue record, fuel specification | serial; duration; load; fuel; conditions; composition/carbon; oxidation; exported electricity | test-cell meter and stock balance. sum attributable fuel and calculate each CO2 flow separately | kg/item; m3/item; kg CO2/item | each test | representative year | test cells | per reference flow | calibration; test log; specification |
 | `cp_product_acceptance` | `final_manufacturing_assembly_test` | complete product | acceptance/release record | serial; subtype; configuration; ratings; duty; mass; result; packaging | controlled acceptance record | Item(s) | every item | representative year | manufacturing site | count only released passing items | signed certificate; release; calibration |
-| `cp_waste_records` | `final_manufacturing_assembly_test` | waste oil | weighing and manifest | identity; tare/gross; period; lot; destination; treatment | weighing and manifest reconciliation | kg/item | each shipment | representative year | foreground site | net mass assigned to causal lots without credit | calibration; manifest; container log |
+| `cp_waste_records` | `final_manufacturing_assembly_test` | waste oil | weighing and manifest | identity; tare/gross; period; lot; destination; treatment | weighing and manifest reconciliation. net mass assigned to causal lots without credit | kg/item | each shipment | representative year | foreground site | per reference flow | calibration; manifest; container log |
 
 ### Calculation Rules
 

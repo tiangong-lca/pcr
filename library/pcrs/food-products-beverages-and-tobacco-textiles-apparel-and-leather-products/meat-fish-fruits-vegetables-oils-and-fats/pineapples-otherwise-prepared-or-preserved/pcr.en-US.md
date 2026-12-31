@@ -35,11 +35,11 @@ The foreground boundary begins with pineapple, ingredients, primary packaging, a
 | How much | 1 kg net product, excluding all packaging and including any packing medium sold with the product. |
 | How well | Conforming product of the declared physical form, formulation, packing medium, preservation route, and market temperature state; route-specific specification or conformity status is disclosed. |
 | How long or cycle | One completed production lot at the facility gate; no service duration is assigned. |
-| reference_flow_link | The functional unit is realized by the single Tiangong product flow and reference amount below. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Pineapples, otherwise prepared or preserved `5787a516-5769-4072-a5fc-2ef53e8ba7e4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The foreground boundary begins with pineapple, ingredients, primary packaging, a
 | Required qualifiers | primary preservation route; physical form; pineapple cultivar or declared material specification where material; packing medium or formulation; net-content basis; drained pineapple mass or solids content when applicable; primary packaging format; ambient, chilled, or frozen market state; facility geography; production period |
 
 When constructing a foreground data package, every required qualifier must be recorded in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A liquid-packing-medium product remains normalized to total net product mass; its drained pineapple mass or solids content is an additional required qualifier rather than an alternative reference amount.
+
+Product and gate — The functional unit is realized by the single Tiangong product flow and reference amount below.
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ Record the accepted and rejected incoming pineapple mass crossing the facility g
 - Amount rule: Measured incoming pineapple mass normalized to net preserved pineapple output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
@@ -128,7 +132,7 @@ Record metered or reconciled water used for washing, fluming, peeling, cutting, 
 - Amount rule: Measured preparation water supplied, excluding water demonstrably assigned to another process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
@@ -158,7 +162,7 @@ Record the measured pineapple intermediate transferred to formulation, including
 - Amount rule: Measured transfer mass after preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
@@ -174,7 +178,7 @@ Record each separated material stream by destination and identify whether it lea
 - Amount rule: Measured wet mass by material stream and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation`
@@ -196,7 +200,7 @@ Record wastewater leaving preparation before any separately modelled on-site tre
 - Amount rule: Metered discharge or documented water-balance result for the preparation process.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_preparation`
@@ -226,7 +230,7 @@ Record the transferred prepared pineapple mass and reconcile it with the precedi
 - Amount rule: Measured transfer mass received by formulation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_filling`
@@ -240,7 +244,7 @@ Record water, juice, syrup components, sugar, salt, acids, permitted additives, 
 - Amount rule: Weighed issue, batch recipe reconciliation, or supplier invoice mass by ingredient.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_filling`
@@ -262,7 +266,7 @@ Record each primary package component by material and mass; bulk products record
 - Amount rule: Purchased or issued package count multiplied by verified component mass, reconciled to packed units.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_formulation_filling`
@@ -292,7 +296,7 @@ Record the mass transferred to the declared preservation treatment, including pi
 - Amount rule: Measured or mass-balance-calculated net contents transferred to preservation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_formulation_filling`
@@ -308,7 +312,7 @@ Record spills, off-specification product, and rejected primary packages separate
 - Amount rule: Weighed waste or batch mass-balance result, without netting material sent to different destinations.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_formulation_filling`
@@ -338,7 +342,7 @@ Record the transfer from formulation and filling without duplicating pineapple o
 - Amount rule: Measured or reconciled transfer mass entering the selected preservation route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_treatment`
@@ -352,7 +356,7 @@ Record metered electricity for the selected route, including route equipment and
 - Amount rule: Metered route electricity or documented allocation from a shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_treatment`
@@ -374,7 +378,7 @@ Record purchased fuel, steam, or heat separately when used by `sealed_container_
 - Amount rule: Metered or invoice-reconciled energy by carrier using documented conversion factors.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_treatment`
@@ -396,7 +400,7 @@ Record refrigerant make-up only when mechanical refrigeration is operated inside
 - Amount rule: Inventory reconciliation of refrigerant added to route equipment over the production period.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_treatment`
@@ -426,7 +430,7 @@ Record net product transferred from the selected route, together with route iden
 - Amount rule: Measured released-product mass after the selected preservation treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_treatment`
@@ -444,7 +448,7 @@ Record substance-specific on-site combustion releases and refrigerant leakage wh
 - Amount rule: Measured emission, mass-balance result, or documented factor applied to collected fuel or refrigerant records, reported separately by substance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_treatment`
@@ -472,7 +476,7 @@ Record the released preserved product transferred from the selected preservation
 - Amount rule: Measured transfer mass entering final packing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packing`
@@ -486,7 +490,7 @@ Record cartons, film, trays, pallets, labels, and other non-primary packaging se
 - Amount rule: Issued component count multiplied by verified component mass, reconciled to dispatched units.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_packing`
@@ -508,7 +512,7 @@ Record electricity for coding, conveying, case packing, palletizing, and attribu
 - Amount rule: Metered packing electricity or documented allocation from a shared meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packing`
@@ -533,12 +537,14 @@ Record electricity for coding, conveying, case packing, palletizing, and attribu
 
 This output realizes the single reference-flow object after reconciliation of net contents and packing records.
 
+Output measurement — Fixed at 1 kg net product, excluding packaging and including any packing medium sold with the product.
+
 - Selected flow: Pineapples, otherwise prepared or preserved `5787a516-5769-4072-a5fc-2ef53e8ba7e4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed at 1 kg net product, excluding packaging and including any packing medium sold with the product.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -553,7 +559,7 @@ Record rejected packaging and off-specification packed product separately by mat
 - Amount rule: Weighed waste or component-count reconciliation without netting destinations.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net preserved pineapple output at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_packing`
@@ -579,14 +585,16 @@ Record rejected packaging and off-specification packed product separately by mat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation` | `pineapple_receiving_preparation` | incoming pineapple, preparation water, prepared intermediate, residues, and wastewater | lot sheet, scale record, water meter, discharge record | lot_id; input_mass_kg; prepared_mass_kg; water_mass_kg; residue_mass_kg_by_destination; wastewater_mass_kg; opening_stock_kg; closing_stock_kg | Record scale readings by lot and meter readings or documented water balance for the same production period. | kg | each lot for mass; each meter-reading interval for water | declared representative production period covering normal pineapple and product mix | each included preparation line at the facility | Sum compatible records by product and route, adjust documented stock change, then divide by conforming net output mass. | calibrated-scale or verification record; meter record; lot reconciliation; destination record |
-| `cp_formulation_filling` | `formulation_filling` | prepared pineapple, formulation ingredients, packaging, filled product, and losses | approved recipe, batch sheet, material issue, package bill of materials, scale and rejection record | batch_id; prepared_input_kg; ingredient_kg_by_material; package_count_by_component; component_mass_kg; filled_net_mass_kg; loss_mass_kg_by_destination | Reconcile approved recipe and actual material issues to measured filled net contents and rejected materials. | kg | each batch | same declared representative production period as output data | each included formulation and filling line | Sum by product formulation and package format; calculate component mass from verified item mass; normalize to conforming net output. | approved recipe; scale record; verified package specification; closed batch balance |
-| `cp_preservation_treatment` | `preservation_treatment` | filled input, electricity, thermal carriers, refrigerant, preserved output, and direct emissions | route log, utility meter, invoice, refrigerant service record, release record, emission measurement or factor record | route_id; batch_id; filled_input_kg; preserved_output_kg; electricity_kwh; fuel_or_heat_quantity_by_carrier; conversion_factor; refrigerant_added_kg; direct_emission_kg_by_substance | Record exactly one primary route per batch; use route meters where available and document allocation from shared meters; reconcile refrigerant and direct emissions to activity records. | kg; kWh; MJ | each batch and each applicable meter, invoice, or service interval | same declared representative production period as output data | each included preservation line and its attributable utility equipment | Aggregate only batches with the same primary route and product qualifiers; convert carriers with documented factors; normalize to released net product. | route log; calibrated meter or invoice; conversion-factor reference; service record; product release record |
-| `cp_final_packing` | `final_packing_dispatch` | preserved input, non-primary packaging, packing electricity, final output, and packing waste | transfer record, packaging bill of materials, component issue, electricity meter, dispatch and rejection record | batch_id; preserved_input_kg; package_count_by_component; component_mass_kg; electricity_kwh; dispatched_net_mass_kg; packing_waste_kg_by_material_and_destination | Reconcile preserved product, packaging issues, metered or allocated electricity, conforming dispatched units, and rejected material. | kg; kWh | each packing batch and meter interval | same declared representative production period as output data | each included packing line at the facility | Sum by product and package format, apply documented stock change, and divide by conforming net output mass. | verified bill of materials; transfer and dispatch record; meter record; closed component balance |
+| `cp_receiving_preparation` | `pineapple_receiving_preparation` | incoming pineapple, preparation water, prepared intermediate, residues, and wastewater | lot sheet, scale record, water meter, discharge record | lot_id; input_mass_kg; prepared_mass_kg; water_mass_kg; residue_mass_kg_by_destination; wastewater_mass_kg; opening_stock_kg; closing_stock_kg | Record scale readings by lot and meter readings or documented water balance for the same production period. Sum compatible records by product and route, adjust documented stock change, then divide by conforming net output mass. | kg | each lot for mass; each meter-reading interval for water | declared representative production period covering normal pineapple and product mix | each included preparation line at the facility | per 1 kg reference flow | calibrated-scale or verification record; meter record; lot reconciliation; destination record |
+| `cp_formulation_filling` | `formulation_filling` | prepared pineapple, formulation ingredients, packaging, filled product, and losses | approved recipe, batch sheet, material issue, package bill of materials, scale and rejection record | batch_id; prepared_input_kg; ingredient_kg_by_material; package_count_by_component; component_mass_kg; filled_net_mass_kg; loss_mass_kg_by_destination | Reconcile approved recipe and actual material issues to measured filled net contents and rejected materials. Sum by product formulation and package format; calculate component mass from verified item mass; normalize to conforming net output. | kg | each batch | same declared representative production period as output data | each included formulation and filling line | per 1 kg reference flow | approved recipe; scale record; verified package specification; closed batch balance |
+| `cp_preservation_treatment` | `preservation_treatment` | filled input, electricity, thermal carriers, refrigerant, preserved output, and direct emissions | route log, utility meter, invoice, refrigerant service record, release record, emission measurement or factor record | route_id; batch_id; filled_input_kg; preserved_output_kg; electricity_kwh; fuel_or_heat_quantity_by_carrier; conversion_factor; refrigerant_added_kg; direct_emission_kg_by_substance | Record exactly one primary route per batch; use route meters where available and document allocation from shared meters; reconcile refrigerant and direct emissions to activity records. Aggregate only batches with the same primary route and product qualifiers; convert carriers with documented factors; normalize to released net product. | kg; kWh; MJ | each batch and each applicable meter, invoice, or service interval | same declared representative production period as output data | each included preservation line and its attributable utility equipment | per 1 kg reference flow | route log; calibrated meter or invoice; conversion-factor reference; service record; product release record |
+| `cp_final_packing` | `final_packing_dispatch` | preserved input, non-primary packaging, packing electricity, final output, and packing waste | transfer record, packaging bill of materials, component issue, electricity meter, dispatch and rejection record | batch_id; preserved_input_kg; package_count_by_component; component_mass_kg; electricity_kwh; dispatched_net_mass_kg; packing_waste_kg_by_material_and_destination | Reconcile preserved product, packaging issues, metered or allocated electricity, conforming dispatched units, and rejected material. Sum by product and package format, apply documented stock change, and divide by conforming net output mass. | kg; kWh | each packing batch and meter interval | same declared representative production period as output data | each included packing line at the facility | per 1 kg reference flow | verified bill of materials; transfer and dispatch record; meter record; closed component balance |
 
 ### Calculation Rules
 

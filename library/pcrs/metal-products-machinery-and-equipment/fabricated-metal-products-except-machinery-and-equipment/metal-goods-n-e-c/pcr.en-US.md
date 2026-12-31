@@ -35,11 +35,11 @@ Products assigned to a more specific CPC subclass, machinery, electrical equipme
 | How much | 1 kg net mass of conforming finished product |
 | How well | Meets the declared drawing, alloy or grade, dimensions and tolerances, mechanical performance, surface treatment, coating and acceptance specification |
 | How long or cycle | One manufacturing output at the factory gate; no use-duration equivalence is asserted |
-| reference_flow_link | reference_metal_good |
+| reference_flow_link | `reference_metal_good` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished metal good n.e.c. |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,7 +106,7 @@ Record carbon steel only for a declared iron or steel route; grade and supplied 
 - Amount rule: Measured as-received carbon-steel mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -121,7 +121,7 @@ Record copper wire only for copper-wire cloth, netting, expanded-metal, spring o
 - Amount rule: Measured as-received copper-wire mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -136,7 +136,7 @@ Record aluminium sheet only when it is the declared incoming form for an alumini
 - Amount rule: Measured as-received aluminium-sheet mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -151,7 +151,7 @@ Record zinc sheet only for fabricated zinc building components or another route 
 - Amount rule: Measured as-received zinc-sheet mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -166,7 +166,7 @@ Record the nickel sheet form only for a declared nickel-product route; retain al
 - Amount rule: Measured as-received nickel-sheet mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -181,7 +181,7 @@ Record lead sheet only when the declared product route and incoming material cer
 - Amount rule: Measured as-received lead-sheet mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -196,7 +196,7 @@ Record tin sheet only when the declared product route and incoming material cert
 - Amount rule: Measured as-received tin-sheet mass issued to the product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -211,7 +211,7 @@ Record metered electricity for cutting, forming, machining, joining, handling, e
 - Amount rule: Metered electricity allocated to the declared product routing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -226,7 +226,7 @@ Record natural gas only when it is burned on site for stock heating, heat treatm
 - Amount rule: Metered natural-gas volume allocated to the declared product routing at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_inputs`
@@ -241,7 +241,7 @@ Record oxygen only when oxy-fuel cutting, heating or another oxygen-assisted ope
 - Amount rule: Metered oxygen volume allocated to the declared product routing at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_inputs`
@@ -263,12 +263,14 @@ No elementary input is prescribed for the baseline route.
 
 Record the accepted finished output after all processes included in the declared route.
 
+Output measurement — Fixed reference output of 1 kg conforming finished product.
+
 - Selected flow: Finished metal good n.e.c.
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference output of 1 kg conforming finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -285,7 +287,7 @@ Record segregated steel offcuts, turnings or rejected steel parts only for the d
 - Amount rule: Weighed segregated steel scrap leaving the foreground boundary for recycling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_output`
@@ -302,7 +304,7 @@ Record only direct fossil carbon dioxide released from natural gas burned inside
 - Amount rule: Facility-reported direct fossil CO2 allocated to forming and fabrication over the same reference period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -318,12 +320,14 @@ Record only direct fossil carbon dioxide released from natural gas burned inside
 
 Record fresh make-up and rinse water crossing the site boundary; exclude internally recirculated water.
 
+Source basis — per 1 kg conforming finished product, with treated surface area retained.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered process-water input to included aqueous treatment lines
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product, with treated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_inputs`
@@ -338,7 +342,7 @@ Record sodium hydroxide only when used in an included alkaline cleaning, etching
 - Amount rule: As-received sodium-hydroxide mass from purchasing and batch-addition records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with solution concentration retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_inputs`
@@ -348,12 +352,14 @@ Record sodium hydroxide only when used in an included alkaline cleaning, etching
 
 Record electricity for electrochemical reactions, pumps, extraction, heating and drying that is metered to the included treatment line.
 
+Source basis — per 1 kg conforming finished product, with treated surface area retained.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the included aqueous treatment line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with treated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -384,7 +390,7 @@ Record spent alkaline bath solution when it leaves the foreground line for on-si
 - Amount rule: Weighed or volume-and-density-calculated spent bath transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with bath composition retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_wastes`
@@ -394,12 +400,14 @@ Record spent alkaline bath solution when it leaves the foreground line for on-si
 
 Record wastewater leaving the treatment line or site boundary after declaring metal species, concentration basis, treatment state and destination.
 
+Source basis — per 1 kg conforming finished product, with treated surface area retained.
+
 - Selected flow: Metal-bearing surface-treatment wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge mass, or measured volume converted with documented density, allocated to the included treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with treated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_wastes`
@@ -419,12 +427,14 @@ No generic elementary water emission is prescribed. When treated water is releas
 
 Record the as-received formulated solvent-based paint applied to the declared metal good; retain solids and volatile fractions.
 
+Source basis — per 1 kg conforming finished product, with coated surface area retained.
+
 - Selected flow: Paint (Solvent-based) `d8cbeec3-56d9-4b41-a5f6-6a754958182c`
 - Flow property / unit: Mass / kg
 - Amount rule: As-received paint mass issued to the included coating line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product, with coated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -434,12 +444,14 @@ Record the as-received formulated solvent-based paint applied to the declared me
 
 Record electricity for application, ventilation, abatement, handling and curing equipment assigned to the coating line.
 
+Source basis — per 1 kg conforming finished product, with coated surface area retained.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the included solvent-based coating line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with coated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_inputs`
@@ -449,12 +461,14 @@ Record electricity for application, ventilation, abatement, handling and curing 
 
 Record natural gas only when burned on site for drying or curing the solvent-based coating.
 
+Source basis — per 1 kg conforming finished product, with coated surface area retained.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural-gas volume allocated to coating drying or curing at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with coated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_inputs`
@@ -485,7 +499,7 @@ Record unused mixed paint, overspray capture residue and paint cleanup residue t
 - Amount rule: Weighed waste paint transferred to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished product, with waste composition retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_wastes`
@@ -497,12 +511,14 @@ Record unused mixed paint, overspray capture residue and paint cleanup residue t
 
 Record direct non-methane VOC released to air from coating, flash-off, drying, curing and solvent cleaning after capture and abatement; exclude upstream emissions.
 
+Source basis — per 1 kg conforming finished product, with coated surface area retained.
+
 - Selected flow: non-methane volatile organic compounds `08a91e70-3ddc-11dd-a302-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack and fugitive NMVOC or facility-approved coating mass balance over the same production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product, with coated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -512,12 +528,14 @@ Record direct non-methane VOC released to air from coating, flash-off, drying, c
 
 Record only direct fossil carbon dioxide released from natural gas burned for drying or curing; exclude upstream fuel-supply emissions.
 
+Source basis — per 1 kg conforming finished product, with coated surface area retained.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Facility-reported direct fossil CO2 allocated to coating drying or curing over the same reference period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product, with coated surface area retained
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emissions`
@@ -534,20 +552,22 @@ Record only direct fossil carbon dioxide released from natural gas burned for dr
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `forming_and_fabrication` | metal feedstock | receiving, inventory-issue and material-certificate records | material identity; alloy or grade; supplied form; supplier; lot; gross issued mass; returns; opening and closing inventory | Reconcile purchasing, stores and production issue records by product routing | kg | Each receipt and issue; aggregate monthly | At least 12 representative months or the full campaign for campaign production | Every included production site and declared product route | Net issued mass = issues minus documented returns, normalized to accepted output | Material certificates, calibrated scale records and stock reconciliation |
-| `cp_energy_inputs` | all applicable processes | electricity | submeter and production records | meter id; opening and closing readings; process coverage; downtime; product quantity; allocation driver | Read dedicated meters where available and reconcile with site electricity balance | kWh and MJ | Continuous or each batch; aggregate monthly | Same period as product output | Every included site and line | Convert kWh to MJ and allocate only shared meters with the declared causal driver | Meter calibration, utility invoice reconciliation and allocation check |
-| `cp_gas_inputs` | `forming_and_fabrication`; `organic_coating` | natural gas and oxygen | flowmeter, cylinder, tank and batch records | gas identity; meter or container id; volume; reference temperature; reference pressure; process; batch; product quantity | Read process meters or reconcile container deliveries and inventory change | m3 | Each batch or continuous; aggregate monthly | Same period as product output | Every included combustion or oxygen-assisted operation | Allocate by measured process use; shared use requires time or heat-duty driver | Meter calibration, supplier statement and reference-condition record |
+| `cp_material_inputs` | `forming_and_fabrication` | metal feedstock | receiving, inventory-issue and material-certificate records | material identity; alloy or grade; supplied form; supplier; lot; gross issued mass; returns; opening and closing inventory | Reconcile purchasing, stores and production issue records by product routing. Net issued mass = issues minus documented returns, normalized to accepted output | kg | Each receipt and issue; aggregate monthly | At least 12 representative months or the full campaign for campaign production | Every included production site and declared product route | per 1 kg reference flow | Material certificates, calibrated scale records and stock reconciliation |
+| `cp_energy_inputs` | all applicable processes | electricity | submeter and production records | meter id; opening and closing readings; process coverage; downtime; product quantity; allocation driver | Read dedicated meters where available and reconcile with site electricity balance. Convert kWh to MJ and allocate only shared meters with the declared causal driver | kWh and MJ | Continuous or each batch; aggregate monthly | Same period as product output | Every included site and line | per 1 kg reference flow | Meter calibration, utility invoice reconciliation and allocation check |
+| `cp_gas_inputs` | `forming_and_fabrication`; `organic_coating` | natural gas and oxygen | flowmeter, cylinder, tank and batch records | gas identity; meter or container id; volume; reference temperature; reference pressure; process; batch; product quantity | Read process meters or reconcile container deliveries and inventory change. Allocate by measured process use; shared use requires time or heat-duty driver | m3 | Each batch or continuous; aggregate monthly | Same period as product output | Every included combustion or oxygen-assisted operation | per 1 kg reference flow | Meter calibration, supplier statement and reference-condition record |
 | `cp_product_output` | `forming_and_fabrication` | conforming finished product | production and quality-release records | product subtype; drawing; grade; finish; accepted mass; rejected mass; batch; release status | Weigh or calculate from verified unit mass and accepted count | kg | Each batch | Same period as all inputs and outputs | Every included site and product subtype | Sum accepted released mass only | Calibrated scale, unit-mass validation and quality release |
-| `cp_scrap_output` | `forming_and_fabrication` | steel scrap | scrap-bin, weighbridge and recycler records | material family; mass; contamination; destination; recovery route; batch or period | Weigh segregated scrap at transfer and reconcile with recycler ticket | kg | Each transfer; aggregate monthly | Same period as product output | Every included steel route | Sum outgoing segregated steel scrap and exclude internal recirculation | Weighbridge ticket, recycler receipt and material balance |
-| `cp_aqueous_inputs` | `aqueous_surface_treatment` | water and sodium hydroxide | water meter, purchase, bath make-up and laboratory records | water mass or volume; density; sodium-hydroxide mass; concentration; bath id; treated mass; treated area | Meter water and reconcile chemical additions with purchasing and bath logs | kg and m2 | Each batch or daily; aggregate monthly | Same period as treated output | Every included aqueous-treatment line | Sum external make-up only and normalize to finished mass while retaining treated area | Meter calibration, purchase records, bath log and concentration test |
-| `cp_aqueous_wastes` | `aqueous_surface_treatment` | spent liquor and metal-bearing wastewater | tank, discharge, manifest and laboratory records | stream identity; mass or volume; density; metal species; concentration; pH; treatment state; destination | Meter transfers or discharges and sample by the site monitoring plan | kg, m3 and concentration units | Each transfer or monitoring interval; aggregate monthly | Same period as treated output | Every included aqueous-treatment line and discharge point | Keep spent bath and wastewater separate; convert volume only with documented density | Waste manifest, meter calibration, chain-of-custody sample and laboratory result |
-| `cp_coating_materials` | `organic_coating` | solvent-based paint | purchase, issue, return and formulation records | product name; batch; issued mass; returned mass; solids; volatile fraction; coated mass; coated area | Reconcile stores issue and return records with coating batches | kg and m2 | Each batch; aggregate monthly | Same period as coated output | Every included coating line | Net paint input = issued minus documented uncontaminated return | Supplier technical data, scale calibration and batch reconciliation |
-| `cp_coating_wastes` | `organic_coating` | waste paint | waste-container and manifest records | waste identity; mass; composition; hazardous status; destination; batch or period | Weigh sealed waste containers at transfer | kg | Each transfer; aggregate monthly | Same period as coated output | Every included coating line | Sum waste paint separately from emitted solvent and reusable returned paint | Scale record, waste manifest and treatment receipt |
-| `cp_air_emissions` | `forming_and_fabrication`; `organic_coating` | direct fossil CO2 and NMVOC | stack tests, continuous monitoring, approved emission reports and coating mass balance | pollutant; source; measured concentration and flow or approved mass-balance fields; capture; abatement; operating hours; product quantity | Use regulatory or quality-assured site method and reconcile source coverage | kg | Per monitoring plan; aggregate to production period | Same period as related fuel or coating use and product output | Every included emission point plus documented fugitive sources | Sum direct on-site releases only and allocate shared sources with declared driver | Method, calibration, laboratory accreditation, mass-balance closure and emission report |
+| `cp_scrap_output` | `forming_and_fabrication` | steel scrap | scrap-bin, weighbridge and recycler records | material family; mass; contamination; destination; recovery route; batch or period | Weigh segregated scrap at transfer and reconcile with recycler ticket. Sum outgoing segregated steel scrap and exclude internal recirculation | kg | Each transfer; aggregate monthly | Same period as product output | Every included steel route | per 1 kg reference flow | Weighbridge ticket, recycler receipt and material balance |
+| `cp_aqueous_inputs` | `aqueous_surface_treatment` | water and sodium hydroxide | water meter, purchase, bath make-up and laboratory records | water mass or volume; density; sodium-hydroxide mass; concentration; bath id; treated mass; treated area | Meter water and reconcile chemical additions with purchasing and bath logs. Sum external make-up only and normalize to finished mass while retaining treated area | kg and m2 | Each batch or daily; aggregate monthly | Same period as treated output | Every included aqueous-treatment line | per 1 kg reference flow | Meter calibration, purchase records, bath log and concentration test |
+| `cp_aqueous_wastes` | `aqueous_surface_treatment` | spent liquor and metal-bearing wastewater | tank, discharge, manifest and laboratory records | stream identity; mass or volume; density; metal species; concentration; pH; treatment state; destination | Meter transfers or discharges and sample by the site monitoring plan. Keep spent bath and wastewater separate; convert volume only with documented density | kg, m3 and concentration units | Each transfer or monitoring interval; aggregate monthly | Same period as treated output | Every included aqueous-treatment line and discharge point | per 1 kg reference flow | Waste manifest, meter calibration, chain-of-custody sample and laboratory result |
+| `cp_coating_materials` | `organic_coating` | solvent-based paint | purchase, issue, return and formulation records | product name; batch; issued mass; returned mass; solids; volatile fraction; coated mass; coated area | Reconcile stores issue and return records with coating batches. Net paint input = issued minus documented uncontaminated return | kg and m2 | Each batch; aggregate monthly | Same period as coated output | Every included coating line | per 1 kg reference flow | Supplier technical data, scale calibration and batch reconciliation |
+| `cp_coating_wastes` | `organic_coating` | waste paint | waste-container and manifest records | waste identity; mass; composition; hazardous status; destination; batch or period | Weigh sealed waste containers at transfer. Sum waste paint separately from emitted solvent and reusable returned paint | kg | Each transfer; aggregate monthly | Same period as coated output | Every included coating line | per 1 kg reference flow | Scale record, waste manifest and treatment receipt |
+| `cp_air_emissions` | `forming_and_fabrication`; `organic_coating` | direct fossil CO2 and NMVOC | stack tests, continuous monitoring, approved emission reports and coating mass balance | pollutant; source; measured concentration and flow or approved mass-balance fields; capture; abatement; operating hours; product quantity | Use regulatory or quality-assured site method and reconcile source coverage. Sum direct on-site releases only and allocate shared sources with declared driver | kg | Per monitoring plan; aggregate to production period | Same period as related fuel or coating use and product output | Every included emission point plus documented fugitive sources | per 1 kg reference flow | Method, calibration, laboratory accreditation, mass-balance closure and emission report |
 
 ### Calculation Rules
 

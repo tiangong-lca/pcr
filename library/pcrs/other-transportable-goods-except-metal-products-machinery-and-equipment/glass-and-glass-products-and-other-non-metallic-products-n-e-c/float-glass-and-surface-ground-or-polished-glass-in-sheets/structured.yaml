@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net accepted product at the declared factory gate"
   how_well: "Glass kind, processing state, thickness, dimensions, density basis, iron content or optical specification, coating status, cullet statement and quality-acceptance basis declared"
   how_long_or_cycle: "One reporting period representative of continuous production, normally at least 12 consecutive months"
-  reference_flow_link: "Tiangong process identity candidate d6c1bf92-3556-448b-92d3-b8485d4c8e89; identity only, with no inventory values inherited"
+  reference_flow_link: "accepted_sheet_glass"
 system_boundary:
   rules:
     - rule_id: boundary_inputs
@@ -62,7 +62,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "link purchased materials, fuels, electricity, water, gases and packaging to geographically and technologically appropriate upstream datasets"
   disclosure: "identify product mix, glass kind, thickness mix, coating/polishing route, cullet origin, furnace and energy carriers, site(s), period, gate and included packaging"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Float glass and surface ground or polished glass, in sheets"
     uuid: "1b43024e-16ea-42d2-830d-329c4a2abc3d"
@@ -188,13 +188,13 @@ process_inventory:
           name: "Site-selected virgin glass batch material flows, one row per material in the produced dataset"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record silica sand, soda ash, limestone, dolomite and every minor batch constituent as separate site-selected product flows; preserve composition and moisture records rather than using an undeclared generic batch."
+          description: "Record silica sand, soda ash, limestone, dolomite and every minor batch constituent as separate site-selected product flows; preserve composition and moisture records rather than using an undeclared generic batch. Source basis — per 1,000 kg net accepted sheet product."
           amount:
             expression: "dry mass charged by constituent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net accepted sheet product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -207,13 +207,13 @@ process_inventory:
           name: "Site-selected glass cullet product flows separated by origin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record internal return cullet, pre-consumer external cullet and post-consumer cullet as distinct inputs. Supplier or site classification evidence is required for external fractions."
+          description: "Record internal return cullet, pre-consumer external cullet and post-consumer cullet as distinct inputs. Supplier or site classification evidence is required for external fractions. Source basis — per kg total dry batch input and per 1,000 kg reference product."
           amount:
             expression: "dry charged mass by cullet origin"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg total dry batch input and per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -242,13 +242,13 @@ process_inventory:
           name: "Prepared flat-glass batch"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The mixed batch output carries the measured constituent and cullet masses to the melting process."
+          description: "The mixed batch output carries the measured constituent and cullet masses to the melting process. Source basis — batch transferred to melting per 1,000 kg reference product."
           amount:
             expression: "calculated from charged constituents, retained moisture corrections and preparation losses"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "batch transferred to melting per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -268,13 +268,13 @@ process_inventory:
           name: "Site-selected natural gas, fuel oil or other furnace fuel flows"
           flow_type: "product"
           property_unit: "Energy / MJ lower heating value, with physical units retained"
-          description: "Record each fuel by lower heating value and physical quantity; identify oxy-fuel, air-fuel, electric-boost or other furnace configuration."
+          description: "Record each fuel by lower heating value and physical quantity; identify oxy-fuel, air-fuel, electric-boost or other furnace configuration. Source basis — per tonne molten glass and per 1,000 kg reference product."
           amount:
             expression: "metered fuel consumption by carrier"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per tonne molten glass and per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -296,14 +296,14 @@ process_inventory:
           name: "Site- and market-appropriate electricity supply flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity separately from fuels, including electric boosting and furnace auxiliaries assigned to this process; use the supplier or residual/grid mix required by the study framework."
+          description: "Record metered electricity separately from fuels, including electric boosting and furnace auxiliaries assigned to this process; use the supplier or residual/grid mix required by the study framework. Source basis — per tonne molten glass and per 1,000 kg reference product."
           amount:
             expression: "metered electricity assigned to melting and refining"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per tonne molten glass and per 1,000 kg reference product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carriers
@@ -328,7 +328,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -349,7 +349,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -366,14 +366,14 @@ process_inventory:
           name: "Site-selected tin, nitrogen, hydrogen and sulfur-dioxide supply flows, one row per material in the produced dataset"
           flow_type: "product"
           property_unit: "Mass / kg or gas volume converted with declared conditions"
-          description: "Record nitrogen, hydrogen, sulfur dioxide and tin make-up actually used to maintain the bath atmosphere and equipment; do not assume these inputs are zero."
+          description: "Record nitrogen, hydrogen, sulfur dioxide and tin make-up actually used to maintain the bath atmosphere and equipment; do not assume these inputs are zero. Source basis — per tonne ribbon leaving the tin bath and per 1,000 kg reference product."
           amount:
             expression: "metered, purchased or inventory-adjusted use"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per tonne ribbon leaving the tin bath and per 1,000 kg reference product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_materials
@@ -397,7 +397,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -417,14 +417,14 @@ process_inventory:
           name: "Site-selected lehr fuel and electricity supply flows"
           flow_type: "product"
           property_unit: "Energy / MJ and kWh"
-          description: "Record lehr fuel and electricity separately by carrier using meters or a documented allocation from shared utilities."
+          description: "Record lehr fuel and electricity separately by carrier using meters or a documented allocation from shared utilities. Source basis — per tonne annealed ribbon and per 1,000 kg reference product."
           amount:
             expression: "metered or documented shared-utility assignment by carrier"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per tonne annealed ribbon and per 1,000 kg reference product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carriers
@@ -448,7 +448,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -468,14 +468,14 @@ process_inventory:
           name: "Site-selected abrasive, water and electricity flows"
           flow_type: "product"
           property_unit: "Mass / kg, water / m3 and energy / kWh"
-          description: "When this route applies, record abrasives, water, electricity and other consumables separately and declare the treated surface and removed thickness."
+          description: "When this route applies, record abrasives, water, electricity and other consumables separately and declare the treated surface and removed thickness. Source basis — per 1,000 kg surface-finished output."
           amount:
             expression: "measured consumption attributable to surface grinding or polishing"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg surface-finished output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditional_process_inputs
@@ -493,13 +493,13 @@ process_inventory:
           name: "Surface-ground or polished glass ribbon"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted ground or polished glass mass and route it to inspection/cutting; declare whether one or both faces were treated."
+          description: "Record accepted ground or polished glass mass and route it to inspection/cutting; declare whether one or both faces were treated. Source basis — per 1,000 kg surface-finished reference product."
           amount:
             expression: "measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg surface-finished reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -519,14 +519,14 @@ process_inventory:
           name: "Site-selected coating precursor, carrier-gas and utility flows"
           flow_type: "product"
           property_unit: "Mass / kg and energy / kWh or MJ"
-          description: "When an online coating is present, record precursor chemistry, carrier gases and energy within this process. Offline or later coating is outside this PCR boundary."
+          description: "When an online coating is present, record precursor chemistry, carrier gases and energy within this process. Offline or later coating is outside this PCR boundary. Source basis — per 1,000 kg online-coated output."
           amount:
             expression: "metered or reconciled consumption for online coating"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg online-coated output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditional_process_inputs
@@ -545,13 +545,13 @@ process_inventory:
           name: "Online-coated float glass ribbon"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record coated ribbon mass and declare coating chemistry/function, coated face and quality acceptance; do not apply it to uncoated production."
+          description: "Record coated ribbon mass and declare coating chemistry/function, coated face and quality acceptance; do not apply it to uncoated production. Source basis — per 1,000 kg online-coated reference product."
           amount:
             expression: "measured accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg online-coated reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -577,7 +577,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -599,13 +599,13 @@ process_inventory:
           flow_ref:
             uuid: "1b43024e-16ea-42d2-830d-329c4a2abc3d"
           property_unit: "Mass / kg"
-          description: "This is the reference product output after inspection and cutting, before including packaging mass."
+          description: "This is the reference product output after inspection and cutting, before including packaging mass. Output measurement — sum accepted sheet masses at the declared dimensions and thicknesses; normalize to 1,000 kg. Source basis — 1,000 kg net accepted unpacked sheet product."
           amount:
-            expression: "sum accepted sheet masses at the declared dimensions and thicknesses; normalize to 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net accepted unpacked sheet product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -618,14 +618,14 @@ process_inventory:
           name: "Site-selected glass cullet or waste flow by destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Measure edge trim, offcuts, quality rejects and breakage. Record the internal-remelt fraction separately from cullet transferred outside the site and final waste treatment."
+          description: "Measure edge trim, offcuts, quality rejects and breakage. Record the internal-remelt fraction separately from cullet transferred outside the site and final waste treatment. Source basis — per kg ribbon entering inspection/cutting and per 1,000 kg reference product."
           amount:
             expression: "measured mass by cause and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg ribbon entering inspection/cutting and per 1,000 kg reference product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_yield
@@ -676,132 +676,132 @@ dataset_production:
       flow_role: "virgin batch materials and prepared batch"
       record_type: "batch ticket and stock reconciliation"
       raw_fields: "material id; supplier; wet mass; moisture; dry mass; formulation; batch id"
-      collection_method: "calibrated scale plus stock reconciliation"
+      collection_method: "calibrated scale plus stock reconciliation. sum dry constituent masses and normalize to accepted output"
       unit: "kg dry"
       frequency: "per batch and monthly reconciliation"
       temporal_coverage: "representative reporting period, normally 12 months"
       site_scope: "each included float line/site"
-      aggregation_rule: "sum dry constituent masses and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; batch tickets; purchase/stock records"
     - protocol_id: cp_cullet_inputs
       process_id: "batch_preparation"
       flow_role: "internal and external cullet"
       record_type: "cullet charge and origin record"
       raw_fields: "mass; internal/external; pre/post-consumer; contamination; supplier; batch"
-      collection_method: "calibrated scale and origin documentation"
+      collection_method: "calibrated scale and origin documentation. sum by origin; calculate fractions on total dry batch input"
       unit: "kg dry"
       frequency: "per charge or lot"
       temporal_coverage: "same period as output"
       site_scope: "each included site"
-      aggregation_rule: "sum by origin; calculate fractions on total dry batch input"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; supplier declarations; internal return log"
     - protocol_id: cp_energy_carriers
       process_id: "melting_refining_annealing"
       flow_role: "fuel and electricity"
       record_type: "meter, invoice and lower-heating-value record"
       raw_fields: "carrier; physical quantity; energy; meter id; process assignment; supplier/grid mix"
-      collection_method: "calibrated meter; invoice reconciliation; documented shared-meter allocation"
+      collection_method: "calibrated meter; invoice reconciliation; documented shared-meter allocation. sum by carrier and allocate only after subdivision"
       unit: "MJ LHV; kWh"
       frequency: "continuous/monthly"
       temporal_coverage: "same period as output"
       site_scope: "each furnace and included utilities"
-      aggregation_rule: "sum by carrier and allocate only after subdivision"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; allocation worksheet"
     - protocol_id: cp_furnace_mass_balance
       process_id: "melting_refining"
       flow_role: "molten refined glass"
       record_type: "furnace production balance"
       raw_fields: "batch input; cullet; volatilization estimate; pull rate; transferred mass; period"
-      collection_method: "production controls reconciled to mass inputs and outputs"
+      collection_method: "production controls reconciled to mass inputs and outputs. reconcile furnace pull to downstream ribbon and losses"
       unit: "kg"
       frequency: "shift/daily, monthly reconciliation"
       temporal_coverage: "same period as output"
       site_scope: "each furnace"
-      aggregation_rule: "reconcile furnace pull to downstream ribbon and losses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "control-system export; signed reconciliation"
     - protocol_id: cp_direct_emissions
       process_id: "melting_refining"
       flow_role: "direct furnace emissions"
       record_type: "stack monitoring and calculation record"
       raw_fields: "substance; compartment; concentration; gas flow; fuel/carbonate input; method; uncertainty"
-      collection_method: "continuous/periodic monitoring or documented mass/emission calculation"
+      collection_method: "continuous/periodic monitoring or documented mass/emission calculation. calculate by substance and normalize to accepted output"
       unit: "kg"
       frequency: "permit frequency, aggregated monthly"
       temporal_coverage: "same period as output"
       site_scope: "each included stack"
-      aggregation_rule: "calculate by substance and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitoring QA/QC; laboratory report; calculation file"
     - protocol_id: cp_process_materials
       process_id: "float_forming"
       flow_role: "tin-bath operating inputs"
       record_type: "meter and stock record"
       raw_fields: "material; purchase; opening/closing stock; replenishment; gas conditions"
-      collection_method: "meter or inventory reconciliation"
+      collection_method: "meter or inventory reconciliation. convert gas volume with declared conditions and sum by flow"
       unit: "kg; Nm3 with conditions"
       frequency: "continuous/monthly"
       temporal_coverage: "same period as output"
       site_scope: "each tin bath"
-      aggregation_rule: "convert gas volume with declared conditions and sum by flow"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; inventory reconciliation"
     - protocol_id: cp_ribbon_output
       process_id: "float_forming_annealing"
       flow_role: "ribbon output"
       record_type: "line production record"
       raw_fields: "timestamp; width; length; thickness; density basis; mass; product group"
-      collection_method: "line sensors reconciled with weighbridge/product records"
+      collection_method: "line sensors reconciled with weighbridge/product records. calculate mass by group and reconcile to accepted output plus cullet"
       unit: "m2; mm; kg"
       frequency: "continuous"
       temporal_coverage: "same period as output"
       site_scope: "each included line"
-      aggregation_rule: "calculate mass by group and reconcile to accepted output plus cullet"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "sensor calibration; production reports"
     - protocol_id: cp_conditional_process_inputs
       process_id: "surface_finishing_online_coating"
       flow_role: "conditional process inputs"
       record_type: "meter, recipe and issue record"
       raw_fields: "product group; material; chemistry; quantity; meter; treated area/mass"
-      collection_method: "process meter and material issue reconciliation"
+      collection_method: "process meter and material issue reconciliation. sum only for products receiving the operation"
       unit: "kg; m3; kWh; MJ"
       frequency: "per campaign/monthly"
       temporal_coverage: "same period as conditional output"
       site_scope: "each applicable process"
-      aggregation_rule: "sum only for products receiving the operation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "recipes; meter calibration; issue records"
     - protocol_id: cp_conditional_process_outputs
       process_id: "surface_finishing_online_coating"
       flow_role: "conditional process output"
       record_type: "production and quality record"
       raw_fields: "input mass; accepted output; rejects; treated face; removed thickness or coating specification"
-      collection_method: "production system and quality inspection"
+      collection_method: "production system and quality inspection. sum accepted output by declared treatment"
       unit: "kg; m2; mm"
       frequency: "per lot/campaign"
       temporal_coverage: "same period as output"
       site_scope: "each applicable process"
-      aggregation_rule: "sum accepted output by declared treatment"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "inspection/test reports; production records"
     - protocol_id: cp_cutting_packing_inputs
       process_id: "inspection_cutting_packing"
       flow_role: "cutting electricity and packaging"
       record_type: "meter and material issue record"
       raw_fields: "electricity; material id; issue mass; returned stock; product group"
-      collection_method: "submeter or documented allocation plus stock reconciliation"
+      collection_method: "submeter or documented allocation plus stock reconciliation. sum by input and normalize to accepted output"
       unit: "kWh; kg"
       frequency: "monthly"
       temporal_coverage: "same period as output"
       site_scope: "each cutting/packing area"
-      aggregation_rule: "sum by input and normalize to accepted output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter data; purchase/stock reconciliation"
     - protocol_id: cp_cutting_yield
       process_id: "inspection_cutting_packing"
       flow_role: "edge trim, rejects and breakage"
       record_type: "cutting and rejection log"
       raw_fields: "ribbon input mass; accepted mass; edge trim; reject reason; breakage; internal return; external destination"
-      collection_method: "line mass/area records and calibrated scales"
+      collection_method: "line mass/area records and calibrated scales. yield = accepted mass / ribbon input; reconcile every residual by destination"
       unit: "kg"
       frequency: "shift/lot, monthly reconciliation"
       temporal_coverage: "same period as output"
       site_scope: "each included line"
-      aggregation_rule: "yield = accepted mass / ribbon input; reconcile every residual by destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale/sensor calibration; rejection and transfer records"
     - protocol_id: cp_accepted_sheet_output
       process_id: "inspection_cutting_packing"
@@ -862,6 +862,15 @@ dataset_production:
       output: "reconciled mass balance and residual"
       source_ids:
         - eu-jrc-glass-bref-2013
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_representativeness
       applies_to: "foreground period and product mix"
@@ -980,19 +989,19 @@ data_sources:
     used_for: "manufacturer-specific corroboration of clear, low-iron and tinted variants and process sequence; no category-wide default values"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:41a31bc105ab79a3a025cfd1e6a923e2d34a24e086e0c95c8d51266dca5b0d71"
+  source_sha256: "sha256:913b5c2ba31a50685a9820cbca9504bd6db45f1eb1b624774681813c459674dc"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6986"
+    - unit_id: "normative_7025"
       family: "system_boundary"
       span:
         start:
-          offset: 6986
-          line: 64
+          offset: 7025
+          line: 66
           column: 1
         end:
-          offset: 9725
-          line: 86
+          offset: 9764
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_inputs` | cradle-to-gate foreground data package | Include receiving and preparation of virgin batch materials, separately identified cullet, fuels, electricity, water, process gases, tin make-up, coating or polishing materials when applicable, and packaging. | `nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013` |\n| `boundary_core` | required manufacturing | Include batching, melting/refining, float forming on molten tin, annealing, inspection, edge trimming, cutting, internal cullet return, quality rejection and packing. | `eu-jrc-glass-bref-2013`; `eurofloat-epd-2024`; `vitro-flat-glass-epd-2024` |\n| `boundary_conditionals` | route-specific manufacturing | Include online coating and surface grinding/polishing only when performed before the declared gate; record them as separate conditional processes. | `unsd-hs-7005`; `eu-jrc-glass-bref-2013` |\n| `boundary_gate` | delivery state | End at the factory gate with quality-accepted, unworked sheets in the declared jumbo or cut stock-sheet and packing state. | `nga-flat-glass-pcr-2020`; `eurofloat-epd-2024` |\n| `boundary_exclusions` | downstream products and use/end-of-life | Exclude tempering, heat strengthening, laminating, insulating-unit assembly, silvering/mirror manufacture, offline/downstream coating, installation, use and end-of-life; model any brought-in operation separately and do not relabel it as category-wide float-glass production. | `unsd-cpc-3-0-explanatory-notes-2025`; `unsd-hs-7005`; `nga-flat-glass-pcr-2020` |\n| `boundary_cutoff` | omitted flows | Seek complete mass and energy balance. Any cutoff shall be disclosed and justified; a flow expected to be environmentally relevant shall be included regardless of mass. | `nga-flat-glass-pcr-2020` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | batch_materials_and_cullet_received_at_float_glass_site |\n| starting_condition_role | purchased_or_transferred_inputs_to_continuous_flat_glass_manufacture |\n| product_classification_scope | CPC 3.0 `37113`, unworked float or surface-ground/polished glass in sheets |\n| recursive_input_rule | same-category glass input shall remain visible as purchased or transferred cullet/sheet input and shall not be silently absorbed into the reference output |\n| upstream_dataset_requirement | link purchased materials, fuels, electricity, water, gases and packaging to geographically and technologically appropriate upstream datasets |\n| disclosure | identify product mix, glass kind, thickness mix, coating/polishing route, cullet origin, furnace and energy carriers, site(s), period, gate and included packaging |\n\n"
       headings:
@@ -1011,12 +1020,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6986
-              line: 64
+              offset: 7025
+              line: 66
               column: 1
             end:
-              offset: 7007
-              line: 64
+              offset: 7046
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1031,16 +1040,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26775"
+    - unit_id: "normative_27396"
       family: "allocation"
       span:
         start:
-          offset: 26775
-          line: 471
+          offset: 27396
+          line: 499
           column: 1
         end:
-          offset: 28379
-          line: 481
+          offset: 29000
+          line: 509
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | product groups, lines and conditional processes | First avoid allocation through meter separation, production-line or campaign subdivision, and separate modelling of online coating or surface finishing. | `nga-flat-glass-pcr-2020` |\n| `allocation_recycled_glass` | internal and external cullet | Internal edge trim and rejects returned within the site carry forward the burdens already inside the system and receive no recycled-content credit. External cullet shall use the recycled-material convention required by the declared study framework, with origin and any collection/processing burdens disclosed. | `nga-flat-glass-pcr-2020` |\n| `allocation_shared_energy` | shared furnace, utilities and lehr | After subdivision is exhausted, allocate shared mass/energy-driven burdens by a documented physical relationship such as mass, energy demand or operating time that reflects causality. | `nga-flat-glass-pcr-2020` |\n| `allocation_coproducts` | saleable co-products | If a co-product with material economic value remains and physical causality cannot be established, use economic allocation with contemporaneous prices and disclose a sensitivity result. | `nga-flat-glass-pcr-2020` |\n| `allocation_no_avoided_burden` | exported cullet, heat or by-products | Do not subtract an avoided burden inside the core product inventory unless the declared LCA framework explicitly requires system expansion; report exports and method separately. | `nga-flat-glass-pcr-2020` |\n\n"
       headings:
@@ -1059,12 +1068,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26775
-              line: 471
+              offset: 27396
+              line: 499
               column: 1
             end:
-              offset: 26815
-              line: 471
+              offset: 27436
+              line: 499
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1079,16 +1088,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37668"
+    - unit_id: "normative_39146"
       family: "validation"
       span:
         start:
-          offset: 37668
-          line: 522
+          offset: 39146
+          line: 551
           column: 1
         end:
-          offset: 40085
-          line: 536
+          offset: 41563
+          line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference product | The product resolves to CPC 3.0 37113 and declares glass kind, applicable surface state, thickness, dimensions, delivery state and online-coating status. | `unsd-cpc-3-0-explanatory-notes-2025`; `unsd-hs-7005` |\n| `validate_reference_flow` | reference flow | Net accepted unpacked output equals 1,000 kg and uses product flow `1b43024e-16ea-42d2-830d-329c4a2abc3d`, Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass group `93a60a57-a4c8-11da-a746-0800200b9a66`, and kg. |  |\n| `validate_area_mass` | geometry conversion | Every area-to-mass conversion identifies area, thickness and density; use of 2,500 kg/m3 is limited to the disclosed EN 572-1 conventional soda-lime-silicate calculation value. | `en-572-1-2012` |\n| `validate_optical_iron` | product qualifier | Iron content or applicable light-transmittance evidence is product-group specific and identifies the test/specification method; no category-wide value is inferred. | `en-572-1-2012` |\n| `validate_cullet` | cullet statement | Internal, pre-consumer external and post-consumer cullet masses and fractions are separately reported and reconcile to total dry batch input. | `nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013` |\n| `validate_processes` | process map | Melting/fuels/electricity, tin bath, annealing and inspection/cutting are present; surface finishing and online coating are included only when applicable and remain separately visible. | `eu-jrc-glass-bref-2013` |\n| `validate_yield` | cutting and mass balance | Ribbon input, accepted output, internal return, external waste and stock change reconcile, and cutting yield is reported; a value outside the reasoned-estimate screen triggers review but not automatic nonconformance. |  |\n| `validate_exclusions` | scope protection | Tempering, laminating, insulating-unit assembly, mirrors, offline coating and downstream fabrication are excluded or modelled as explicitly separate downstream processes; photovoltaic cover glass is not generalized to the whole category. | `unsd-hs-7005`; `nga-flat-glass-pcr-2020` |\n| `validate_sources` | evidence and estimates | Every source ID resolves in the data-source register, site measurements retain quality evidence, and any reasoned estimate is labelled provisional and replaceable. |  |\n\n"
       headings:
@@ -1107,12 +1116,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37668
-              line: 522
+              offset: 39146
+              line: 551
               column: 1
             end:
-              offset: 37690
-              line: 522
+              offset: 39168
+              line: 551
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1131,311 +1140,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 7080
-          line: 68
+          offset: 7119
+          line: 70
           column: 1
         end:
-          offset: 7407
-          line: 68
+          offset: 7446
+          line: 70
           column: 328
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_core"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 7408
-          line: 69
+          offset: 7447
+          line: 71
           column: 1
         end:
-          offset: 7699
-          line: 69
+          offset: 7738
+          line: 71
           column: 292
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditionals"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 7700
-          line: 70
+          offset: 7739
+          line: 72
           column: 1
         end:
-          offset: 7950
-          line: 70
+          offset: 7989
+          line: 72
           column: 251
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 7951
-          line: 71
+          offset: 7990
+          line: 73
           column: 1
         end:
-          offset: 8162
-          line: 71
+          offset: 8201
+          line: 73
           column: 212
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 8163
-          line: 72
+          offset: 8202
+          line: 74
           column: 1
         end:
-          offset: 8590
-          line: 72
+          offset: 8629
+          line: 74
           column: 428
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 8591
-          line: 73
+          offset: 8630
+          line: 75
           column: 1
         end:
-          offset: 8827
-          line: 73
+          offset: 8866
+          line: 75
           column: 237
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 26888
-          line: 475
+          offset: 27509
+          line: 503
           column: 1
         end:
-          offset: 27143
-          line: 475
+          offset: 27764
+          line: 503
           column: 256
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recycled_glass"
       identity_kind: "explicit"
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 27144
-          line: 476
+          offset: 27765
+          line: 504
           column: 1
         end:
-          offset: 27546
-          line: 476
+          offset: 28167
+          line: 504
           column: 403
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_energy"
       identity_kind: "explicit"
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 27547
-          line: 477
+          offset: 28168
+          line: 505
           column: 1
         end:
-          offset: 27828
-          line: 477
+          offset: 28449
+          line: 505
           column: 282
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 27829
-          line: 478
+          offset: 28450
+          line: 506
           column: 1
         end:
-          offset: 28095
-          line: 478
+          offset: 28716
+          line: 506
           column: 267
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 28096
-          line: 479
+          offset: 28717
+          line: 507
           column: 1
         end:
-          offset: 28377
-          line: 479
+          offset: 28998
+          line: 507
           column: 282
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 37763
-          line: 526
+          offset: 39241
+          line: 555
           column: 1
         end:
-          offset: 38018
-          line: 526
+          offset: 39496
+          line: 555
           column: 256
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38019
-          line: 527
+          offset: 39497
+          line: 556
           column: 1
         end:
-          offset: 38299
-          line: 527
+          offset: 39777
+          line: 556
           column: 281
     - pointer: "/validation_rules/2"
       rule_id: "validate_area_mass"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38300
-          line: 528
+          offset: 39778
+          line: 557
           column: 1
         end:
-          offset: 38543
-          line: 528
+          offset: 40021
+          line: 557
           column: 244
     - pointer: "/validation_rules/3"
       rule_id: "validate_optical_iron"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38544
-          line: 529
+          offset: 40022
+          line: 558
           column: 1
         end:
-          offset: 38775
-          line: 529
+          offset: 40253
+          line: 558
           column: 232
     - pointer: "/validation_rules/4"
       rule_id: "validate_cullet"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 38776
-          line: 530
+          offset: 40254
+          line: 559
           column: 1
         end:
-          offset: 39014
-          line: 530
+          offset: 40492
+          line: 559
           column: 239
     - pointer: "/validation_rules/5"
       rule_id: "validate_processes"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39015
-          line: 531
+          offset: 40493
+          line: 560
           column: 1
         end:
-          offset: 39267
-          line: 531
+          offset: 40745
+          line: 560
           column: 253
     - pointer: "/validation_rules/6"
       rule_id: "validate_yield"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39268
-          line: 532
+          offset: 40746
+          line: 561
           column: 1
         end:
-          offset: 39537
-          line: 532
+          offset: 41015
+          line: 561
           column: 270
     - pointer: "/validation_rules/7"
       rule_id: "validate_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39538
-          line: 533
+          offset: 41016
+          line: 562
           column: 1
         end:
-          offset: 39866
-          line: 533
+          offset: 41344
+          line: 562
           column: 329
     - pointer: "/validation_rules/8"
       rule_id: "validate_sources"
       identity_kind: "explicit"
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 39867
-          line: 534
+          offset: 41345
+          line: 563
           column: 1
         end:
-          offset: 40083
-          line: 534
+          offset: 41561
+          line: 563
           column: 217
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 6986
-          line: 64
+          offset: 7025
+          line: 66
           column: 1
         end:
-          offset: 7007
-          line: 64
+          offset: 7046
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6986"
+      unit_id: "normative_7025"
       source_span:
         start:
-          offset: 8855
-          line: 77
+          offset: 8894
+          line: 79
           column: 1
         end:
-          offset: 9723
-          line: 84
+          offset: 9762
+          line: 86
           column: 180
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26775"
+      unit_id: "normative_27396"
       source_span:
         start:
-          offset: 26775
-          line: 471
+          offset: 27396
+          line: 499
           column: 1
         end:
-          offset: 26815
-          line: 471
+          offset: 27436
+          line: 499
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37668"
+      unit_id: "normative_39146"
       source_span:
         start:
-          offset: 37668
-          line: 522
+          offset: 39146
+          line: 551
           column: 1
         end:
-          offset: 37690
-          line: 522
+          offset: 39168
+          line: 551
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1444,5 +1453,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:41a31bc105ab79a3a025cfd1e6a923e2d34a24e086e0c95c8d51266dca5b0d71"
-  generated_content_sha256: "sha256:d9cc1c31fa288b9194b87218fe061339aa315f798a20cd59ea8cb2e911f9acee"
+    sha256: "sha256:913b5c2ba31a50685a9820cbca9504bd6db45f1eb1b624774681813c459674dc"
+  generated_content_sha256: "sha256:70914f0ba0188b943448000b1db69bd1429f9c97050142fcdfd22544ec849e3a"

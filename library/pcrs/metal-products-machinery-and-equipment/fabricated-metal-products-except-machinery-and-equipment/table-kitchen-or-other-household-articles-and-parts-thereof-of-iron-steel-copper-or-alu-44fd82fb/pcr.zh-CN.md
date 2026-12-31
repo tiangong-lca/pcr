@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门处 1 kg 成品净质量，不含包装 |
 | How well | 符合已声明的合金、结构、尺寸、表面处理、组件配置以及适用产品性能或安全规范 |
 | How long or cycle | 声明该具体物品的设计使用寿命或额定循环次数；需披露寿命，但工厂门清单仍按 1 kg 归一化 |
-| reference_flow_link | 参考流是实现已声明产品功能所需的成品净质量；全部前景投入和产出归一化到 1 kg 成品净质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品净质量，不含瓦楞纸箱和 LDPE 保护膜 |
+| 参考数量 | 1 |
 | 参考产品流 | 金属制家用物品成品 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 具体产品族和功能；主要金属和合金牌号；产品净质量；单件质量和件数；尺寸或容量；制造路线；表面处理和涂层；连接组件和非金属组件；再生成分声明及证据；工厂地域和技术；包装配置；质量或安全规范；设计使用寿命或额定循环次数 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流是实现已声明产品功能所需的成品净质量；全部前景投入和产出归一化到 1 kg 成品净质量
+
+计量口径　1 kg 成品净质量，不含瓦楞纸箱和 LDPE 保护膜
 
 ## 4. 计量与单位规则
 
@@ -111,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格坯料和接收阶段不合格品的收货质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -126,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于原料接收和坯料准备的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -148,13 +152,15 @@ sync_with: pcr.en-US.md
 
 成形前称量合格切割坯料，或根据核验件数和实测平均坯料质量计算。
 
+原始记录基准　每 kg 已准备坯料产出。
+
 - 选定流：已准备不锈钢坯料
 - 流属性/单位：Mass / kg
 - 数量规则：转入成形的实测或件数换算坯料质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已准备坯料产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -170,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已声明去向的实测接收不合格品和落料废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_waste`
@@ -190,13 +196,15 @@ sync_with: pcr.en-US.md
 
 记录内部坯料转移以保持过程级质量平衡。
 
+原始记录基准　每 kg 成形件产出。
+
 - 选定流：已准备不锈钢坯料
 - 流属性/单位：Mass / kg
 - 数量规则：从原料准备过程转入的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成形件产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -210,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于成形和修边的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -225,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减去未改变的退回量和回收复用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_fluid`
@@ -247,13 +255,15 @@ sync_with: pcr.en-US.md
 
 在任何热处理或精整步骤之前记录已成形和修边的内部本体。
 
+原始记录基准　每 kg 成形件产出。
+
 - 选定流：成形不锈钢家用物品本体
 - 流属性/单位：Mass / kg
 - 数量规则：从成形转出的实测或件数换算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成形件产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -269,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已声明去向的实测成形和修边废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_waste`
@@ -284,7 +294,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移出场的实测废切削油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_fluid`
@@ -304,13 +314,15 @@ sync_with: pcr.en-US.md
 
 仅在需要退火、消除应力或其他热调理时记录此内部转移。
 
+原始记录基准　每 kg 热处理件产出。
+
 - 选定流：成形不锈钢家用物品本体
 - 流属性/单位：Mass / kg
 - 数量规则：装入热处理单元的成形件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热处理件产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -324,7 +336,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于已纳入热处理的计量天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thermal_fuel`
@@ -346,13 +358,15 @@ sync_with: pcr.en-US.md
 
 炉次结束时称量调理后的本体，或根据件数换算质量。
 
+原始记录基准　每 kg 热处理件产出。
+
 - 选定流：热处理不锈钢家用物品本体
 - 流属性/单位：Mass / kg
 - 数量规则：转入精整的实测或件数换算本体质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热处理件产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -372,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测直接排放，或所采集天然气乘以有文件依据的场址特定碳含量和氧化方法
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_co2`
@@ -388,13 +402,15 @@ sync_with: pcr.en-US.md
 
 进入精整的内部本体反映成形以及任何适用热处理后的已声明路线。
 
+原始记录基准　每 kg 包装前检验合格物品产出。
+
 - 选定流：待表面处理成形不锈钢家用物品本体
 - 流属性/单位：Mass / kg
 - 数量规则：转入精整线的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装前检验合格物品产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_mass_transfer`
 - 来源：`us-epa-fabricated-metal-sector-notebook-1995`
@@ -408,7 +424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于表面精整和清洗的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -423,7 +439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：槽液配制和补加消耗的外购或领用纯品当量质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_inputs`
@@ -438,7 +454,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入清洗、漂洗和槽液配制的实测工艺用水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_inputs`
@@ -453,7 +469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用质量减去内部回收的洁净复用磨料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_inputs`
@@ -475,13 +491,15 @@ sync_with: pcr.en-US.md
 
 包装前称量符合已声明表面和检验要求的干燥物品。
 
+原始记录基准　每 kg 包装前检验合格物品产出。
+
 - 选定流：包装前检验合格不锈钢家用物品
 - 流属性/单位：Mass / kg
 - 数量规则：转入包装的实测或件数换算合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装前检验合格物品产出
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product`
 - 来源：`ec-pef-method-2021`
@@ -497,7 +515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开精整线边界的实测废水质量，保留 pH 和金属含量限定信息
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -512,7 +530,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往已声明处理去向的实测捕集粉尘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_and_pm`
@@ -529,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景场址的源测试或经验证计算的直接 PM10 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_and_pm`
@@ -550,7 +568,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从精整转入包装的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_product`
@@ -565,7 +583,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于最终检验和包装的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -580,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品消耗的包装物料清单质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_materials`
@@ -595,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品消耗的包装物料清单质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_materials`
@@ -617,12 +635,14 @@ sync_with: pcr.en-US.md
 
 合格物品按不含包装的净质量称量，并关联完整产品规范；未找到精确公共 Tiangong 参考产品 UUID。
 
+产出计量　固定参考产出 1 kg 成品净质量。
+
 - 选定流：金属制家用物品成品
 - 流属性/单位：Mass / kg
-- 数量规则：固定参考产出 1 kg 成品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：工厂门处 1 kg 成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-2025`
@@ -650,18 +670,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `stock_receipt_and_preparation` | 不锈钢原料 | 地磅单、收货记录和物料清单 | 收货质量；合格质量；合金牌号；厚度；供应商；再生成分；批次号 | 将校准收货秤与采购和生产领料记录核对 | kg | 每批交货和生产批次 | 代表性连续 12 个月或已声明生产期 | 服务于纳入生产的全部接收点 | 汇总可归属合格及不合格质量，再按合格净产品归一化 | 秤校准、材料证书和核对日志 |
-| `cp_process_energy` | 全部适用过程 | 电力 | 分表或表组日志 | 起止读数；kWh；表号；过程；产品批次；运行时间 | 优先直接分表；否则按稳定表组的有文件依据机器时间分配 | kWh 和 MJ | 每批或至少每月 | 与生产相同期间 | 全部纳入工厂过程 | 扣除有文件依据的非生产负荷，kWh 转 MJ 后归一化 | 表计校准和分配工作表 |
-| `cp_intermediate_mass_transfer` | 原料、成形、热处理和精整过程 | 内部产品转移 | 秤或经核验计数记录 | 毛重；皮重；件数；平均单件质量；来源过程；去向过程；批次号 | 称量转移容器，或以实测平均单件质量换算核验件数 | kg | 每批 | 与生产相同期间 | 全部纳入转移 | 按批次核对匹配的投入和产出转移 | 秤校准、抽样记录和转移核对 |
-| `cp_scrap_waste` | 原料和成形过程 | 工业后钢废料 | 废料容器称重和废物转移记录 | 毛重；皮重；牌号；污染；来源过程；去向；日期 | 内部回收或外送前称量分类废料容器 | kg | 每容器或每批外送 | 与生产相同期间 | 全部纳入废料点 | 按来源过程和产品分配汇总净废料 | 秤校准和去向收据 |
-| `cp_cutting_fluid` | `forming_and_trimming` | 切削液和废切削油 | 库存领用、退回、回收和废物转移记录 | 领用质量；未改变退回量；回收量；废物质量；配方；含水率；批次号 | 平衡购入或领用液、可复用退回和外送废物 | kg | 每次补加和废物外送 | 与生产相同期间 | 纳入的修边设备 | 消耗量等于领用减可复用退回，并校正库存变化 | 库存核对和废物联单 |
-| `cp_thermal_fuel` | `thermal_treatment` | 天然气 | 校准燃气表和炉次日志 | 体积；温度；压力；干湿基；表号；炉次；产品质量 | 读取专用表，或采用有文件依据的共用表分配 | m3 | 每炉次或每日 | 与热处理生产相同期间 | 纳入的炉体 | 按产品炉次汇总参考条件体积 | 表计校准和换算记录 |
-| `cp_direct_co2` | `thermal_treatment` | 化石二氧化碳 | 直接监测或燃料碳计算记录 | 实测 CO2；燃料体积；碳含量；氧化因子；参考条件；炉次 | 直接测量，或使用所采集燃料和有文件依据的场址特定碳数据计算 | kg | 每炉次或报告月 | 与燃料记录相同期间 | 纳入的现场燃烧源 | 汇总直接化石 CO2 后归一化；排除上游燃料和电力排放 | 监测仪校准，或签署计算表和供应商碳数据 |
-| `cp_surface_treatment_inputs` | `surface_finishing_and_cleaning` | 水、氢氧化钠和磨料 | 生产线表计、槽液日志和物料领用记录 | 水；化学溶液质量；浓度；磨料领用；回收磨料；槽号；产品批次 | 计量水，并核对化学品或磨料领用、退回和库存变化 | kg | 每班或每批 | 与成品生产相同期间 | 全部纳入精整操作 | 计算纯化学品和磨料净消耗后归一化 | 表计校准、槽液分析和库存核对 |
-| `cp_wastewater` | `surface_finishing_and_cleaning` | 碱性精整废水 | 排放表、槽容变化和实验室记录 | 废水质量或体积；密度；pH；金属浓度；处理；去向；时间 | 计量排放，或采用校准槽容变化和密度换算 | kg | 每次排放或连续 | 与精整生产相同期间 | 全部纳入精整排水点 | 稀释前汇总，避免重复计算处理回流 | 表计校准、实验室报告和转移收据 |
-| `cp_dust_and_pm` | `surface_finishing_and_cleaning` | 捕集粉尘和直接 PM10 | 滤料称重、容器称重、源测试或经验证计算 | 毛重和皮重；换滤；PM10 结果；风量；运行时间；排放点；隔室 | 分别称量捕集粉尘，并针对确认排放点测量或计算未捕集 PM10 | kg | 每次换滤或换容器及每次所需源测试 | 代表性生产期 | 全部纳入精整抽排点 | 核对捕集和排放颗粒物，避免重复计算 | 秤校准、源测试报告和排放点记录 |
-| `cp_packaging_materials` | `final_inspection_and_packaging` | 瓦楞纸箱和 LDPE 薄膜 | 包装物料清单和供应商规范 | 组件号；单件质量；领用件数；退回；废物；产品件数；批次 | 通过称量核验单件质量，并核对领用和退回 | kg | 每包装批次 | 与成品生产相同期间 | 全部纳入包装线 | 随合格产品提供的组件净质量除以产品净质量 | 供应商规范、抽样称量和库存核对 |
-| `cp_finished_product` | 精整和包装过程 | 检验合格产品和参考产品 | 最终称重、件数和放行记录 | 产品净质量；件数；平均单件质量；不合格品；规范；包装皮重；批次号 | 包装前称量合格干燥产品并核对放行数量 | kg | 每生产批次 | 代表性 12 个月或已声明生产期 | 全部纳入产品线 | 汇总合格净质量并将参考产出设为 1 kg | 秤校准、检验放行和件数换算记录 |
+| `cp_material_receipts` | `stock_receipt_and_preparation` | 不锈钢原料 | 地磅单、收货记录和物料清单 | 收货质量；合格质量；合金牌号；厚度；供应商；再生成分；批次号 | 将校准收货秤与采购和生产领料记录核对。汇总可归属合格及不合格质量，再按合格净产品归一化 | kg | 每批交货和生产批次 | 代表性连续 12 个月或已声明生产期 | 服务于纳入生产的全部接收点 | 每 1 kg 参考流 | 秤校准、材料证书和核对日志 |
+| `cp_process_energy` | 全部适用过程 | 电力 | 分表或表组日志 | 起止读数；kWh；表号；过程；产品批次；运行时间 | 优先直接分表；否则按稳定表组的有文件依据机器时间分配。扣除有文件依据的非生产负荷，kWh 转 MJ 后归一化 | kWh 和 MJ | 每批或至少每月 | 与生产相同期间 | 全部纳入工厂过程 | 每 1 kg 参考流 | 表计校准和分配工作表 |
+| `cp_intermediate_mass_transfer` | 原料、成形、热处理和精整过程 | 内部产品转移 | 秤或经核验计数记录 | 毛重；皮重；件数；平均单件质量；来源过程；去向过程；批次号 | 称量转移容器，或以实测平均单件质量换算核验件数。按批次核对匹配的投入和产出转移 | kg | 每批 | 与生产相同期间 | 全部纳入转移 | 每 1 kg 参考流 | 秤校准、抽样记录和转移核对 |
+| `cp_scrap_waste` | 原料和成形过程 | 工业后钢废料 | 废料容器称重和废物转移记录 | 毛重；皮重；牌号；污染；来源过程；去向；日期 | 内部回收或外送前称量分类废料容器。按来源过程和产品分配汇总净废料 | kg | 每容器或每批外送 | 与生产相同期间 | 全部纳入废料点 | 每 1 kg 参考流 | 秤校准和去向收据 |
+| `cp_cutting_fluid` | `forming_and_trimming` | 切削液和废切削油 | 库存领用、退回、回收和废物转移记录 | 领用质量；未改变退回量；回收量；废物质量；配方；含水率；批次号 | 平衡购入或领用液、可复用退回和外送废物。消耗量等于领用减可复用退回，并校正库存变化 | kg | 每次补加和废物外送 | 与生产相同期间 | 纳入的修边设备 | 每 1 kg 参考流 | 库存核对和废物联单 |
+| `cp_thermal_fuel` | `thermal_treatment` | 天然气 | 校准燃气表和炉次日志 | 体积；温度；压力；干湿基；表号；炉次；产品质量 | 读取专用表，或采用有文件依据的共用表分配。按产品炉次汇总参考条件体积 | m3 | 每炉次或每日 | 与热处理生产相同期间 | 纳入的炉体 | 每 1 kg 参考流 | 表计校准和换算记录 |
+| `cp_direct_co2` | `thermal_treatment` | 化石二氧化碳 | 直接监测或燃料碳计算记录 | 实测 CO2；燃料体积；碳含量；氧化因子；参考条件；炉次 | 直接测量，或使用所采集燃料和有文件依据的场址特定碳数据计算。汇总直接化石 CO2 后归一化；排除上游燃料和电力排放 | kg | 每炉次或报告月 | 与燃料记录相同期间 | 纳入的现场燃烧源 | 每 1 kg 参考流 | 监测仪校准，或签署计算表和供应商碳数据 |
+| `cp_surface_treatment_inputs` | `surface_finishing_and_cleaning` | 水、氢氧化钠和磨料 | 生产线表计、槽液日志和物料领用记录 | 水；化学溶液质量；浓度；磨料领用；回收磨料；槽号；产品批次 | 计量水，并核对化学品或磨料领用、退回和库存变化。计算纯化学品和磨料净消耗后归一化 | kg | 每班或每批 | 与成品生产相同期间 | 全部纳入精整操作 | 每 1 kg 参考流 | 表计校准、槽液分析和库存核对 |
+| `cp_wastewater` | `surface_finishing_and_cleaning` | 碱性精整废水 | 排放表、槽容变化和实验室记录 | 废水质量或体积；密度；pH；金属浓度；处理；去向；时间 | 计量排放，或采用校准槽容变化和密度换算。稀释前汇总，避免重复计算处理回流 | kg | 每次排放或连续 | 与精整生产相同期间 | 全部纳入精整排水点 | 每 1 kg 参考流 | 表计校准、实验室报告和转移收据 |
+| `cp_dust_and_pm` | `surface_finishing_and_cleaning` | 捕集粉尘和直接 PM10 | 滤料称重、容器称重、源测试或经验证计算 | 毛重和皮重；换滤；PM10 结果；风量；运行时间；排放点；隔室 | 分别称量捕集粉尘，并针对确认排放点测量或计算未捕集 PM10。核对捕集和排放颗粒物，避免重复计算 | kg | 每次换滤或换容器及每次所需源测试 | 代表性生产期 | 全部纳入精整抽排点 | 每 1 kg 参考流 | 秤校准、源测试报告和排放点记录 |
+| `cp_packaging_materials` | `final_inspection_and_packaging` | 瓦楞纸箱和 LDPE 薄膜 | 包装物料清单和供应商规范 | 组件号；单件质量；领用件数；退回；废物；产品件数；批次 | 通过称量核验单件质量，并核对领用和退回。随合格产品提供的组件净质量除以产品净质量 | kg | 每包装批次 | 与成品生产相同期间 | 全部纳入包装线 | 每 1 kg 参考流 | 供应商规范、抽样称量和库存核对 |
+| `cp_finished_product` | 精整和包装过程 | 检验合格产品和参考产品 | 最终称重、件数和放行记录 | 产品净质量；件数；平均单件质量；不合格品；规范；包装皮重；批次号 | 包装前称量合格干燥产品并核对放行数量。汇总合格净质量并将参考产出设为 1 kg | kg | 每生产批次 | 代表性 12 个月或已声明生产期 | 全部纳入产品线 | 每 1 kg 参考流 | 秤校准、检验放行和件数换算记录 |
 
 ### 计算规则
 
@@ -673,6 +693,7 @@ sync_with: pcr.en-US.md
 | `calc_cutting_fluid_consumption` | 切削液 | 消耗质量 = 期初库存 + 购入或领用 - 期末库存 - 未改变退回 - 洁净回收液 | 库存、领用、退回和回收记录 | 切削液净消耗 | `us-epa-fabricated-metal-sector-notebook-1995` |
 | `calc_direct_fossil_co2` | 天然气燃烧 | 优先采用直接实测 CO2；否则对采集燃气应用有文件依据的场址特定燃料碳和氧化计算 | 直接监测，或燃气体积、碳含量和氧化方法 | kg 直接化石 CO2 | `ec-pef-method-2021` |
 | `calc_metal_balance` | 含金属流 | 金属投入质量 = 产品净金属 + 外送废料 + 捕集含金属粉尘 + 直接金属排放 + 有文件依据的库存变化和留存中间体 | 原料、产品、废料、粉尘、排放和库存记录 | 质量平衡差及核对比率 | `us-epa-fabricated-metal-sector-notebook-1995` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

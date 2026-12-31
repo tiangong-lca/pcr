@@ -37,11 +37,11 @@ The product category needs a canonical methodology because turbine mass, alloy s
 | How much | 1,000 kg net mass of the declared complete turbine or turbine package at the manufacturer's dispatch gate |
 | How well | Meeting the declared rated shaft or generator output, inlet and exhaust steam conditions, rotational speed and frequency where applicable, drive duty, acceptance criteria, and included package scope |
 | How long or cycle | The declared design life and duty profile are reported as product metadata; this manufacturing reference flow does not divide factory burdens by lifetime operation |
-| reference_flow_link | One output row `steam_turbine_product` from `p_assembly_testing` equals the 1,000 kg reference amount |
+| reference_flow_link | `steam_turbine_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net shipment-ready turbine mass |
+| Reference amount | 1000 |
 | Reference product flow | Steam turbines and other vapour turbines `d073d1e4-584a-4467-878f-0845a4f0c868` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The product category needs a canonical methodology because turbine mass, alloy s
 | Required qualifiers | turbine type and model; bare turbine or package scope; generator-drive or mechanical-drive duty; rated output; inlet pressure and temperature; exhaust or back-pressure condition; reheat and extraction configuration; rotational speed; grid frequency if applicable; net product mass; included modules and auxiliaries; manufacturing site and geography; reporting period; acceptance-test state |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow definition incomplete.
+
+Product and gate — One output row `steam_turbine_product` from `p_assembly_testing` equals the 1,000 kg reference amount
+
+Quantity basis — 1,000 kg net shipment-ready turbine mass
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +104,14 @@ When constructing a foreground data package, every required qualifier must be de
 
 Record the measured mass of delivered low-alloy steel forgings consumed for rotors, blades, shafts, or other turbine components. Grade, forging state, heat treatment, component role, supplier, and included upstream processing must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Low-alloy steel forging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured net mass issued to the product order, adjusted for documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -115,12 +121,14 @@ Record the measured mass of delivered low-alloy steel forgings consumed for roto
 
 Record titanium billet only when the declared turbine includes titanium blades or another billet-derived titanium component manufactured within the product system. Do not substitute plate, tube, or profile identity.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Titanium billet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured titanium billet issued to the product order; zero only when no billet-derived titanium component is in scope
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -130,12 +138,14 @@ Record titanium billet only when the declared turbine includes titanium blades o
 
 Record purchased electricity for manufacturer-controlled machining, heat treatment, joining, cleaning, balancing preparation, and shop services assigned to component fabrication.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: separately metered use or allocated measured shop electricity for the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -145,12 +155,14 @@ Record purchased electricity for manufacturer-controlled machining, heat treatme
 
 Record gaseous natural gas only when it is burned within the foreground boundary for heat treatment or other component fabrication. Supplier, composition, metering reference conditions, combustion technology, and allocation must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or invoiced volume assigned to the product order; zero when no foreground natural-gas combustion occurs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -160,12 +172,14 @@ Record gaseous natural gas only when it is burned within the foreground boundary
 
 Record process water crossing the foreground boundary for machining, cooling, aqueous cleaning, or surface preparation. Water source, quality, density conversion, recirculation boundary, and discharge route must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured make-up water assigned to the product order, excluding internally recirculated volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -175,12 +189,14 @@ Record process water crossing the foreground boundary for machining, cooling, aq
 
 Record cutting fluid make-up consumed in machining turbine components. Formulation, water content, concentration, recycled-loop boundary, and supplier must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured make-up mass issued to machining for the product order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -190,12 +206,14 @@ Record cutting fluid make-up consumed in machining turbine components. Formulati
 
 Record flux-cored welding wire only when flux-cored arc welding is used on the declared turbine or package. Wire grade, deposited-metal specification, return, and unused remainder must be documented.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured wire consumed by the product order; zero when flux-cored wire is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -205,12 +223,14 @@ Record flux-cored welding wire only when flux-cored arc welding is used on the d
 
 Record industrial argon only when it is supplied for welding or another inert-gas fabrication operation. Purity, blend composition, supply state, metering reference conditions, and loss boundary must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Industrial argon
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or supplier-recorded argon volume assigned to the product order; zero when argon is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -220,12 +240,14 @@ Record industrial argon only when it is supplied for welding or another inert-ga
 
 Record industrial oxygen only when it is supplied for oxy-fuel cutting or another foreground fabrication operation. Purity, pressure, reference conditions, supplier, and operation must be declared.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3 `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or supplier-recorded oxygen volume assigned to the product order; zero when oxygen is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -245,12 +267,14 @@ Record industrial oxygen only when it is supplied for oxy-fuel cutting or anothe
 
 Record segregated steel offcuts, chips, swarf, and rejected steel pieces leaving the foreground as post-industrial scrap. Report alloy family, contamination, wet or dry basis, recovery destination, and any cutting-fluid content separately.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed net mass transferred off site or into a separately modelled recovery process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -260,12 +284,14 @@ Record segregated steel offcuts, chips, swarf, and rejected steel pieces leaving
 
 Record oil-based waste cutting fluid only when it is separately removed from the machining system. Do not combine it with aqueous coolant, metal chips, or wastewater.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Waste cutting oil `80d926e3-0f76-4a19-9b1e-ffec9deb1216`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed waste cutting oil transferred for treatment; zero when no oil-based cutting-fluid waste is generated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -275,12 +301,14 @@ Record oil-based waste cutting fluid only when it is separately removed from the
 
 Record the aqueous wastewater stream generated by component cleaning or surface treatment only when it leaves the recirculation system for treatment or discharge. Declare composition, treatment state, solids separation, mass basis, and receiving boundary.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Metal-finishing wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured wastewater mass leaving the foreground water loop; zero when no such stream leaves the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -292,12 +320,14 @@ Record the aqueous wastewater stream generated by component cleaning or surface 
 
 Record only direct fossil carbon dioxide released by natural-gas combustion inside the foreground fabrication boundary. Upstream fuel-supply emissions and purchased-electricity emissions remain in their upstream datasets.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured stack inventory or calculated fossil CO2 from assigned fuel volume, supplier composition or carbon content, and a documented oxidation basis; zero when no foreground fossil-fuel combustion occurs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -313,12 +343,14 @@ Record only direct fossil carbon dioxide released by natural-gas combustion insi
 
 Record purchased electricity for assembly, rotor handling, balancing, pumps, test stands, controls, and acceptance activities within the declared factory boundary.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / MJ `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: separately metered use or allocated measured assembly-and-test electricity for the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -328,12 +360,14 @@ Record purchased electricity for assembly, rotor handling, balancing, pumps, tes
 
 Record lubricating oil that is consumed in testing or retained in the transferred turbine or included oil system. Declare mineral or synthetic base, grade, viscosity, quantity recovered after testing, retained fill, and package scope.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured make-up plus retained final fill attributable to the product order, net of recovered reusable oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -343,12 +377,14 @@ Record lubricating oil that is consumed in testing or retained in the transferre
 
 Record process water crossing the boundary for hydrostatic tests, flushing, or cleaning. Exclude recirculated water until make-up enters or a wastewater stream leaves the foreground.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured make-up water assigned to testing and acceptance for the product order
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_meters`
@@ -366,12 +402,14 @@ Record process water crossing the boundary for hydrostatic tests, flushing, or c
 
 Record the accepted shipment-ready turbine or declared package after assembly and factory acceptance. The output name and UUID identify the whole product, not separately supplied parts or downstream electricity generation.
 
+Output measurement — exactly 1,000 kg accepted net reference product after normalization. Source basis — 1,000 kg accepted net turbine or declared package mass.
+
 - Selected flow: Steam turbines and other vapour turbines `d073d1e4-584a-4467-878f-0845a4f0c868`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1,000 kg accepted net reference product after normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg accepted net turbine or declared package mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-2025`; `siemens-energy-industrial-steam-turbines-2021`
@@ -390,12 +428,14 @@ Record the accepted shipment-ready turbine or declared package after assembly an
 
 Record this primer only when the actual preservation system uses a two-component epoxy zinc-rich coating before dispatch. Keep other coating formulations as separately identified foreground flows rather than substituting a generic primer UUID.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Two-component epoxy zinc-rich primer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured mixed coating mass consumed for the declared product, net of separately recorded waste; zero when this formulation is not used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -405,12 +445,14 @@ Record this primer only when the actual preservation system uses a two-component
 
 Record wooden pallets, skids, or load boards consumed or transferred with the dispatch unit. Declare wood species or product description, treatment, moisture basis, reuse status, and whether the item crosses the dispatch gate.
 
+Source basis — per 1,000 kg accepted net turbine mass.
+
 - Selected flow: Pallets, box pallets and other load boards, of wood, pallet collars of wood `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured mass consumed or transferred with the product order; zero when no wooden load board crosses the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted net turbine mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -439,14 +481,16 @@ Record wooden pallets, skids, or load boards consumed or transferred with the di
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `p_material_fabrication`; `p_assembly_testing`; `p_preservation_dispatch` | Product-specific material, gas, fluid, coating, and dispatch inputs | Approved bill of materials, purchase and issue records, return records, cylinder records, coating mix sheets, and final-fill sheets | product order; item identity; grade or formulation; supplier; delivered state; gross issue; return; retained amount; unit; included package element; date | Reconcile approved BOM with stores, supplier, production, coating, gas-cylinder, and fill records | kg or m3 at declared conditions | Per product order, reconciled at acceptance | Entire manufacture of each accepted product order; aggregate only orders within the declared reporting period | All reporting-site operations and declared supplier component gates | Net consumption equals issue plus direct receipt minus documented return and reusable recovery; normalize by accepted net product mass | Signed BOM revision, traceable material certificates, calibrated scales, supplier invoices, issue/return records, cylinder tickets, and acceptance configuration |
-| `cp_utility_meters` | `p_material_fabrication`; `p_assembly_testing` | Electricity, natural gas, and process water | Meter readings, invoices, equipment logs, production hours, and allocation-driver records | meter id; opening and closing reading; unit; time; product order; machine or furnace; load; runtime; reference conditions; allocation driver | Prefer submetering; otherwise reconcile site meter totals and assign only with the allocation hierarchy | kWh, MJ, m3, or kg | Continuous or batch readings with at least monthly reconciliation | Complete product-order manufacturing window and a representative reporting period | Reporting site and identified shop, furnace, test stand, or water loop | Convert units after retaining raw readings; assign by subdivision or documented causal driver; normalize by accepted net mass | Meter calibration, invoices, total-versus-submeter reconciliation, downtime and occupancy logs, and stated grid and gas conditions |
-| `cp_waste_records` | `p_material_fabrication` | Post-industrial steel scrap, waste cutting oil, and metal-finishing wastewater | Weighbridge tickets, container weights, manifests, wastewater meters, laboratory records, and treatment receipts | product order or campaign; waste identity; gross and tare mass; water or oil content; contamination; treatment state; destination; date; allocation driver | Weigh each transfer or measure wastewater leaving the recirculation loop and reconcile to site waste totals | kg | Per transfer with monthly and product-order reconciliation | Complete manufacturing window for included product orders | Reporting site through the waste handover or declared treatment boundary | Subtract tare; avoid double counting liquid retained on scrap; allocate shared transfers using documented generation drivers | Calibrated scale or meter, transfer manifest, laboratory result where composition matters, and treatment acceptance receipt |
-| `cp_direct_emissions` | `p_material_fabrication` | Direct fossil carbon dioxide | Stack measurement or fuel records with supplier composition, carbon content, oxidation basis, and furnace assignment | measured CO2 or fuel volume; reference conditions; carbon factor; oxidation factor; operating time; furnace load; product order; biogenic fraction | Prefer verified direct monitoring; otherwise calculate from collected fuel and documented supplier or site factor | kg CO2 or m3 fuel | Per run or reporting period with product-order assignment | Complete period of foreground combustion for included orders | Reporting-site combustion only | Exclude upstream fuel and electricity emissions; assign direct fossil CO2 consistently with the same fuel allocation | Instrument calibration or supplier fuel certificate, factor provenance, calculation sheet, and reconciliation to reported fuel use |
+| `cp_bom_materials` | `p_material_fabrication`; `p_assembly_testing`; `p_preservation_dispatch` | Product-specific material, gas, fluid, coating, and dispatch inputs | Approved bill of materials, purchase and issue records, return records, cylinder records, coating mix sheets, and final-fill sheets | product order; item identity; grade or formulation; supplier; delivered state; gross issue; return; retained amount; unit; included package element; date | Reconcile approved BOM with stores, supplier, production, coating, gas-cylinder, and fill records. Net consumption equals issue plus direct receipt minus documented return and reusable recovery; normalize by accepted net product mass | kg or m3 at declared conditions | Per product order, reconciled at acceptance | Entire manufacture of each accepted product order; aggregate only orders within the declared reporting period | All reporting-site operations and declared supplier component gates | per 1000 kg reference flow | Signed BOM revision, traceable material certificates, calibrated scales, supplier invoices, issue/return records, cylinder tickets, and acceptance configuration |
+| `cp_utility_meters` | `p_material_fabrication`; `p_assembly_testing` | Electricity, natural gas, and process water | Meter readings, invoices, equipment logs, production hours, and allocation-driver records | meter id; opening and closing reading; unit; time; product order; machine or furnace; load; runtime; reference conditions; allocation driver | Prefer submetering; otherwise reconcile site meter totals and assign only with the allocation hierarchy. Convert units after retaining raw readings; assign by subdivision or documented causal driver; normalize by accepted net mass | kWh, MJ, m3, or kg | Continuous or batch readings with at least monthly reconciliation | Complete product-order manufacturing window and a representative reporting period | Reporting site and identified shop, furnace, test stand, or water loop | per 1000 kg reference flow | Meter calibration, invoices, total-versus-submeter reconciliation, downtime and occupancy logs, and stated grid and gas conditions |
+| `cp_waste_records` | `p_material_fabrication` | Post-industrial steel scrap, waste cutting oil, and metal-finishing wastewater | Weighbridge tickets, container weights, manifests, wastewater meters, laboratory records, and treatment receipts | product order or campaign; waste identity; gross and tare mass; water or oil content; contamination; treatment state; destination; date; allocation driver | Weigh each transfer or measure wastewater leaving the recirculation loop and reconcile to site waste totals. Subtract tare; avoid double counting liquid retained on scrap; allocate shared transfers using documented generation drivers | kg | Per transfer with monthly and product-order reconciliation | Complete manufacturing window for included product orders | Reporting site through the waste handover or declared treatment boundary | per 1000 kg reference flow | Calibrated scale or meter, transfer manifest, laboratory result where composition matters, and treatment acceptance receipt |
+| `cp_direct_emissions` | `p_material_fabrication` | Direct fossil carbon dioxide | Stack measurement or fuel records with supplier composition, carbon content, oxidation basis, and furnace assignment | measured CO2 or fuel volume; reference conditions; carbon factor; oxidation factor; operating time; furnace load; product order; biogenic fraction | Prefer verified direct monitoring; otherwise calculate from collected fuel and documented supplier or site factor. Exclude upstream fuel and electricity emissions; assign direct fossil CO2 consistently with the same fuel allocation | kg CO2 or m3 fuel | Per run or reporting period with product-order assignment | Complete period of foreground combustion for included orders | Reporting-site combustion only | per 1000 kg reference flow | Instrument calibration or supplier fuel certificate, factor provenance, calculation sheet, and reconciliation to reported fuel use |
 | `cp_product_acceptance` | `p_assembly_testing` | Accepted turbine output and reference denominator | Final mass statement, configuration baseline, acceptance certificate, and dispatch release | product order; model; serial number; net mass; package inclusions; rated output; steam conditions; speed; frequency; test status; acceptance date | Use approved engineering mass roll-up or calibrated weighing and reconcile to the accepted configuration | kg | Per accepted turbine or package | Each product order in the declared reporting period | Reporting manufacturer and dispatch gate | Sum only accepted products of matching declared scope; normalize all exchanges to 1,000 kg net mass | Approved as-built configuration, mass statement, signed acceptance evidence, and dispatch release |
 
 ### Calculation Rules

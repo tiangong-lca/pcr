@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜或加工的牛乳奶酪 `221efbce-690d-492b-9d15-79d0ac862e35` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -95,13 +95,15 @@ sync_with: pcr.en-US.md
 
 记录跨越工厂边界的牛乳，包括接收和拒收批次、组成、温度及上游数据集身份。
 
+原始记录基准　天然/鲜制路线每 1 kg 奶酪成品。
+
 - 选定流：鲜牛奶 `aa8aebbb-724a-417b-8372-2dccd499ce71`
 - 流属性/单位：Mass / kg
 - 数量规则：计量的已接收牛乳质量，归一化到奶酪成品输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：天然/鲜制路线每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_route_batch_balance`
 - 来源：`codex-cxs-283-1978-2024`
@@ -118,13 +120,15 @@ sync_with: pcr.en-US.md
 
 即使本 PCR 将其采集规则归为一组，数据包仍应逐项记录配料。产品规范决定适用的菌种、酶、盐、水和允许配料。
 
+原始记录基准　天然/鲜制路线每 1 kg 奶酪成品。
+
 - 选定流：凝乳酶（凝乳蛋白酶，chymosin） `d71ffeab-e448-497c-9246-30967da0da78`；菌种、盐、水和其他配料使用各自独立选定流
 - 流属性/单位：Mass / kg
 - 数量规则：计量每批发料数量；相关时披露浓度和活性成分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：天然/鲜制路线每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_route_batch_balance`
 - 来源：`codex-cxs-283-1978-2024`; `us-epa-ap42-9-6-1-cheese`
@@ -139,14 +143,18 @@ sync_with: pcr.en-US.md
 
 ###### 牛乳奶酪成品（`finished_cattle_milk_cheese`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 记录完整声明路线后的合格产品净质量；若熟成、干燥或磨碎发生在工厂门口之前，应包含相应损失。
+
+产出计量　由实测批次收率支持的固定参考输出。
 
 - 选定流：新鲜或加工的牛乳奶酪 `221efbce-690d-492b-9d15-79d0ac862e35`
 - 流属性/单位：Mass / kg
-- 数量规则：由实测批次收率支持的固定参考输出
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_natural_route_batch_balance`
@@ -156,13 +164,15 @@ sync_with: pcr.en-US.md
 
 记录湿乳清质量、固形物含量和去向，并声明其为销售、厂内加工、饲用、厌氧消化或废水处理。
 
+原始记录基准　天然/鲜制路线每 1 kg 奶酪成品。
+
 - 选定流：乳清 `7ee9083e-5a51-476e-b96f-1501752e169a`
 - 流属性/单位：Mass / kg
 - 数量规则：从凝乳分离环节实测或通过质量平衡计算的乳清量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：天然/鲜制路线每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_natural_route_batch_balance`
 - 来源：`us-epa-ap42-9-6-1-cheese`; `eu-2019-2031-fdm-bat`
@@ -181,13 +191,15 @@ sync_with: pcr.en-US.md
 
 食品级共产品应与废物分开。仅在不作为产品回收时，记录不合格固形物及其去向。
 
+原始记录基准　天然/鲜制路线每 1 kg 奶酪成品。
+
 - 选定流：路线和去向特定的废物流
 - 流属性/单位：Mass / kg
 - 数量规则：计量的拒收物、修边料、落地损失和未回收产品固形物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：天然/鲜制路线每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_route_batch_balance`
 - 来源：
@@ -212,13 +224,15 @@ sync_with: pcr.en-US.md
 
 记录每种天然奶酪投入并链接其上游数据集，不得在加工奶酪前景过程内递归嵌入本 PCR。
 
+原始记录基准　每 1 kg 加工奶酪成品。
+
 - 选定流：新鲜或加工的牛乳奶酪 `221efbce-690d-492b-9d15-79d0ac862e35`
 - 流属性/单位：Mass / kg
 - 数量规则：计量加入加工奶酪批次的天然奶酪质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 加工奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_processed_route_batch_balance`
 - 来源：`us-epa-ap42-9-6-1-cheese`
@@ -235,13 +249,15 @@ sync_with: pcr.en-US.md
 
 逐项记录配方组分及其浓度和干物质基准。不得由本 PCR 推断允许的配料，应采用适用产品规范和管辖要求。
 
+原始记录基准　每 1 kg 加工奶酪成品。
+
 - 选定流：每种配方组分对应的路线特定独立产品流
 - 流属性/单位：Mass / kg
 - 数量规则：每种组分的批次配方实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 加工奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_processed_route_batch_balance`
 - 来源：`us-epa-ap42-9-6-1-cheese`
@@ -263,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由实测批次收率支持的固定参考输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_processed_route_batch_balance`
@@ -275,13 +291,15 @@ sync_with: pcr.en-US.md
 
 按去向记录清理的奶酪皮、修边料、开机损失和不合格产品；内部返工物料不计为废物，并应披露返工。
 
+原始记录基准　每 1 kg 加工奶酪成品。
+
 - 选定流：路线和去向特定的废物流
 - 流属性/单位：Mass / kg
 - 数量规则：计量的非返工固体损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 加工奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_processed_route_batch_balance`
 - 来源：`us-epa-ap42-9-6-1-cheese`
@@ -306,13 +324,15 @@ sync_with: pcr.en-US.md
 
 将电力、燃料、外购蒸汽和回收热作为独立能源载体记录。共享场址公用工程按分项计量或有文件依据的因果驱动量分配。
 
+原始记录基准　工厂门口每 1 kg 奶酪成品。
+
 - 选定流：地理和载体特定的电力、燃料或蒸汽流
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：可归属于所声明奶酪路线的分载体计量或发票核对用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_utility_records`
 - 来源：`eu-2019-2031-fdm-bat`
@@ -329,13 +349,15 @@ sync_with: pcr.en-US.md
 
 在仪表或工程平衡允许时，分别记录产品用水、盐水补水、冷却水补水、原位清洗用水和其他用水。
 
+原始记录基准　工厂门口每 1 kg 奶酪成品。
+
 - 选定流：地理和水源特定的供水流
 - 流属性/单位：Mass 或 Volume / kg 或 m3
 - 数量规则：计量进水扣除经证明与本产品无关的场址用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_wastewater_records`
 - 来源：`eu-2019-2031-fdm-bat`
@@ -352,13 +374,15 @@ sync_with: pcr.en-US.md
 
 按材料类型记录每种初级、二级和三级包装，并区分可重复使用的运输包装。
 
+原始记录基准　每 1 kg 已包装奶酪成品；声明为未包装时为零。
+
 - 选定流：材料和地理特定的包装流
 - 流属性/单位：Mass / kg
 - 数量规则：包装物料清单与已包装产品输出核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装奶酪成品；声明为未包装时为零
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
 - 来源：`us-epa-ap42-9-6-1-cheese`
@@ -385,13 +409,15 @@ sync_with: pcr.en-US.md
 
 记录废水体积或质量、去向和实测污染物数据；回收乳清及可销售固形物不得并入废水。
 
+原始记录基准　工厂门口每 1 kg 奶酪成品。
+
 - 选定流：处理方式和去向特定的废水流
 - 流属性/单位：Volume 或 Mass / m3 或 kg
 - 数量规则：计量排放量或经验证水量平衡，扣除单独再利用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_wastewater_records`
 - 来源：`eu-2019-2031-fdm-bat`
@@ -408,13 +434,15 @@ sync_with: pcr.en-US.md
 
 按处理去向记录废弃包装、废过滤材料、清洗剂容器和污泥；不得与废水或产品损失合并。
 
+原始记录基准　工厂门口每 1 kg 奶酪成品。
+
 - 选定流：材料和处理方式特定的废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按废物类别计量或由废物承包商记录的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_wastewater_records`
 - 来源：
@@ -433,13 +461,15 @@ sync_with: pcr.en-US.md
 
 将制冷剂损失与现场燃烧的实测或计算排放分别记录为基本流，并选择制冷剂或燃料特定排放因子。
 
+原始记录基准　工厂门口每 1 kg 奶酪成品。
+
 - 选定流：物质和环境介质特定的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：制冷剂库存平衡以及燃料特定的监测或计算排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1 kg 奶酪成品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_site_utility_records`
 - 来源：
@@ -468,11 +498,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_natural_route_batch_balance` | natural_cheese_manufacture | 乳品投入、配料、奶酪、乳清和固体损失 | 批次生产与实验室记录 | 批次编号；牛乳 kg；组成；配料 kg；奶酪 kg；乳清 kg；拒收物 kg；水分/FDM；时间戳 | 校准罐/秤，与批次单和实验室结果核对 | kg 和组成单位 | 每批 | 代表性连续 12 个月或所声明生产期的全部批次 | 所纳入天然/鲜制奶酪生产线 | 按产品汇总接收流，统一处理返工，并归一化到合格奶酪 kg | 仪表/秤校准、批次核对、实验室方法和签字收率复核 |
-| `cp_processed_route_batch_balance` | processed_cheese_manufacture | 天然奶酪、配方配料、成品和损失 | 配方和批次记录 | 批次编号；投入奶酪 kg；组分 kg；返工 kg；输出 kg；拒收物 kg；配方；时间戳 | 校准秤和配方系统，与包装输出核对 | kg | 每批 | 代表性连续 12 个月或所声明生产期的全部批次 | 所纳入加工奶酪生产线 | 按产品汇总非返工投入和输出，并归一化到合格输出 kg | 秤校准、批准配方、批次核对和放行记录 |
-| `cp_site_utility_records` | site_utilities_cleaning_and_dispatch | 电力、燃料、蒸汽、制冷和直接排放 | 仪表、发票、燃料和制冷剂记录 | 载体；仪表编号；数量；单位；期间；分配驱动量；制冷剂充注/补加/回收 | 优先采用校准分表，否则采用发票核对和有文件依据的工程分配 | kWh；MJ；kg | 每月并年度核对 | 与生产数据相同，通常连续 12 个月 | 纳入工厂及可归属共享服务 | 扣除无关负荷，按因果驱动量分配共享负荷，并按产品输出归一化 | 仪表校准、发票总量、燃料记录和制冷剂维护日志 |
-| `cp_cleaning_water_wastewater_records` | site_utilities_cleaning_and_dispatch | 用水、清洗化学品、废水和支持废物 | 仪表、化学品领用、排放和废物承包商记录 | 水源；进水；再利用；排放；清洗化学品 kg；可用时 COD/BOD/TSS；废物类别；去向；期间 | 仪表和发票通过水量平衡核对；代表性排放采样 | m3；kg；mg/L | 日或批次采集并按月汇总 | 与生产数据相同，通常连续 12 个月 | 纳入工厂及可归属废水系统 | 进水 - 再利用/产品水 = 排放 + 蒸发/其他有文件依据损失；按原料和奶酪质量归一化 | 仪表校准、平衡闭合、采样计划、实验室认可和处置凭证 |
-| `cp_packaging_records` | site_utilities_cleaning_and_dispatch | 初级、二级和三级包装 | 包装物料清单和领用记录 | 包装项目；材料；单位质量；领用数量；返还；产品 kg | 批准物料清单与仓库领用和包装输出核对 | kg | 每个包装规范并每月核对领用 | 与已包装生产相同期间 | 随声明产品供应或用于其发运的全部包装 | 包装净领用量减可重复使用返还量，除以已包装产品 kg | 供应商规范、单位质量检查和仓库核对 |
+| `cp_natural_route_batch_balance` | natural_cheese_manufacture | 乳品投入、配料、奶酪、乳清和固体损失 | 批次生产与实验室记录 | 批次编号；牛乳 kg；组成；配料 kg；奶酪 kg；乳清 kg；拒收物 kg；水分/FDM；时间戳 | 校准罐/秤，与批次单和实验室结果核对。按产品汇总接收流，统一处理返工，并归一化到合格奶酪 kg | kg 和组成单位 | 每批 | 代表性连续 12 个月或所声明生产期的全部批次 | 所纳入天然/鲜制奶酪生产线 | 每 1 kg 参考流 | 仪表/秤校准、批次核对、实验室方法和签字收率复核 |
+| `cp_processed_route_batch_balance` | processed_cheese_manufacture | 天然奶酪、配方配料、成品和损失 | 配方和批次记录 | 批次编号；投入奶酪 kg；组分 kg；返工 kg；输出 kg；拒收物 kg；配方；时间戳 | 校准秤和配方系统，与包装输出核对。按产品汇总非返工投入和输出，并归一化到合格输出 kg | kg | 每批 | 代表性连续 12 个月或所声明生产期的全部批次 | 所纳入加工奶酪生产线 | 每 1 kg 参考流 | 秤校准、批准配方、批次核对和放行记录 |
+| `cp_site_utility_records` | site_utilities_cleaning_and_dispatch | 电力、燃料、蒸汽、制冷和直接排放 | 仪表、发票、燃料和制冷剂记录 | 载体；仪表编号；数量；单位；期间；分配驱动量；制冷剂充注/补加/回收 | 优先采用校准分表，否则采用发票核对和有文件依据的工程分配。扣除无关负荷，按因果驱动量分配共享负荷，并按产品输出归一化 | kWh；MJ；kg | 每月并年度核对 | 与生产数据相同，通常连续 12 个月 | 纳入工厂及可归属共享服务 | 每 1 kg 参考流 | 仪表校准、发票总量、燃料记录和制冷剂维护日志 |
+| `cp_cleaning_water_wastewater_records` | site_utilities_cleaning_and_dispatch | 用水、清洗化学品、废水和支持废物 | 仪表、化学品领用、排放和废物承包商记录 | 水源；进水；再利用；排放；清洗化学品 kg；可用时 COD/BOD/TSS；废物类别；去向；期间 | 仪表和发票通过水量平衡核对；代表性排放采样。进水 - 再利用/产品水 = 排放 + 蒸发/其他有文件依据损失；按原料和奶酪质量归一化 | m3；kg；mg/L | 日或批次采集并按月汇总 | 与生产数据相同，通常连续 12 个月 | 纳入工厂及可归属废水系统 | 每 1 kg 参考流 | 仪表校准、平衡闭合、采样计划、实验室认可和处置凭证 |
+| `cp_packaging_records` | site_utilities_cleaning_and_dispatch | 初级、二级和三级包装 | 包装物料清单和领用记录 | 包装项目；材料；单位质量；领用数量；返还；产品 kg | 批准物料清单与仓库领用和包装输出核对。包装净领用量减可重复使用返还量，除以已包装产品 kg | kg | 每个包装规范并每月核对领用 | 与已包装生产相同期间 | 随声明产品供应或用于其发运的全部包装 | 每 1 kg 参考流 | 供应商规范、单位质量检查和仓库核对 |
 
 ### 计算规则
 
@@ -483,6 +513,8 @@ sync_with: pcr.en-US.md
 | `calculate_bat_energy_indicator` | 奶酪主产品工厂 | 年度载体能源换算为 MWh / 年度原料吨数；仅当奶酪占产量至少 80% 且满足 BAT 适用说明时，与 0.10-0.22 MWh/t 原料比较 | 分载体年度能源；年度原料吨数 | 背景性 BAT 能源指标及偏差说明 | `eu-2019-2031-fdm-bat` |
 | `calculate_bat_wastewater_indicator` | 奶酪主产品工厂 | 年度废水排放 m3 / 年度原料吨数；仅当奶酪占产量至少 80% 时，与 0.75-2.5 m3/t 原料比较 | 年度废水排放；年度原料吨数 | 背景性 BAT 废水指标及偏差说明 | `eu-2019-2031-fdm-bat` |
 | `calculate_allocation_factors` | 多功能操作 | 分配因子 = 各共产品所声明的因果物理量或其他有依据分配变量 / 所有共产品该变量之和 | 共产品数量；物理属性或价格证据 | 对所分配负荷合计为 1 的分配因子 | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 天然奶酪取 finished_cattle_milk_cheese，加工奶酪取 finished_processed_cheese。继续加工时保留天然奶酪的实际投料量。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

@@ -39,7 +39,7 @@ This PCR excludes line telephone sets with cordless handsets; wired telephone an
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Telephones for cellular networks or for other wireless networks `1fdb2343-534a-4818-814d-5dc99b291ac1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ Record every purchased battery cell, pack, battery-management assembly, housing,
 - Amount rule: Accepted quantity and mass from BOM, purchase, receiving, and lot records, adjusted for stock change and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_purchased_parts`
@@ -120,7 +120,7 @@ Record purchased PCBAs, printed circuit boards, integrated circuits, memory, rad
 - Amount rule: Accepted BOM quantity and mass from purchase and receiving records, including outsourced PCBA or module production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_purchased_parts`
@@ -135,7 +135,7 @@ Record actual display assemblies, camera assemblies, microphones, speakers, butt
 - Amount rule: Accepted BOM quantity and mass from purchase and receiving records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_purchased_parts`
@@ -150,7 +150,7 @@ Record enclosures, frames, covers, fasteners, seals, thermal parts, labels, and 
 - Amount rule: Accepted BOM quantity and mass from purchase and receiving records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_purchased_parts`
@@ -167,7 +167,7 @@ Record rejected parts, damaged inbound items, and receiving or kitting waste by 
 - Amount rule: Measured rejected or discarded mass by lot and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
@@ -190,7 +190,7 @@ This internal intermediate output transfers accepted BOM items to controlled ass
 - Amount rule: Accepted input mass adjusted for documented stock change and incoming rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_purchased_parts`
@@ -214,13 +214,15 @@ No default elementary-flow output is prescribed.
 
 Record the actual boards, electronic parts, battery elements, cables, connectors, and modules assembled in the reporting facility. Purchased completed modules remain separately linked upstream inputs.
 
+Source basis — per kg conforming assembled module output.
+
 - Selected flow: Product-specific purchased or internal part flows with Tiangong UUIDs resolved per selected flow
 - Flow property / unit: Mass / kg
 - Amount rule: Material issue quantity and mass reconciled to BOM, work orders, returns, and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming assembled module output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -229,13 +231,15 @@ Record the actual boards, electronic parts, battery elements, cables, connectors
 
 Record metered electricity for controlled printing, placement, reflow, curing, inspection, cleaning, and module assembly. Shared electricity is allocated under section 7.
 
+Source basis — per kg conforming assembled module output and then per kg conforming finished telephone output.
+
 - Selected flow: Site- and market-specific electricity product flow with Tiangong UUID resolved at foreground-package construction
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or allocated electricity consumption for the declared work orders and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming assembled module output and then per kg conforming finished telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_utilities`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -244,13 +248,15 @@ Record metered electricity for controlled printing, placement, reflow, curing, i
 
 Record solder, paste, flux, adhesives, cleaners, protective gases, water, compressed air, and other consumables only when actually used, each as a separate selected product flow.
 
+Source basis — per kg conforming assembled module output.
+
 - Selected flow: Actual consumable or utility flow resolved individually in Tiangong
 - Flow property / unit: Flow-appropriate property and unit; retain mass, volume, or energy without unsupported conversion
 - Amount rule: Meter, issue, purchase, or batch-recipe record allocated to conforming module output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming assembled module output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -261,13 +267,15 @@ Record solder, paste, flux, adhesives, cleaners, protective gases, water, compre
 
 Record failed boards, component losses, solder residues, spent chemicals, wastewater, and other wastes as separate waste flows with measured quantities and destinations.
 
+Source basis — per kg conforming assembled module output.
+
 - Selected flow: Waste-specific Tiangong flow resolved for each actual waste stream
 - Flow property / unit: Flow-appropriate property and unit, normally Mass / kg
 - Amount rule: Measured waste output reconciled to work orders, manifests, returns, and recovery records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming assembled module output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -284,13 +292,15 @@ Add each monitored direct air or water release as an individual selected element
 
 Record good assembled module mass transferred to final assembly, including reworked units only after they pass acceptance.
 
+Source basis — per kg conforming assembled module output.
+
 - Selected flow: Product-specific internal PCBA or module flow; no finished-telephone UUID assigned
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated good output mass from accepted count by product family and verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming assembled module output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_yield_rework`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -313,13 +323,15 @@ No default elementary-flow output is prescribed.
 
 Record all accepted internal and purchased parts entering final assembly, including the battery, enclosure, display, electronics, cameras, audio parts, antennas, connectors, and model-specific integral items.
 
+Source basis — per kg conforming tested telephone output.
+
 - Selected flow: Product-specific internal and purchased flows with Tiangong UUIDs resolved per selected flow
 - Flow property / unit: Mass / kg
 - Amount rule: Material issue quantity and mass reconciled to work orders, BOM, returns, and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming tested telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated`
@@ -328,13 +340,15 @@ Record all accepted internal and purchased parts entering final assembly, includ
 
 Record electricity for mechanical and electrical assembly, firmware or operating-system loading, charging for test, functional and radio test, burn-in when used, repair stations, and line handling.
 
+Source basis — per kg conforming tested telephone output.
+
 - Selected flow: Site- and market-specific electricity product flow with Tiangong UUID resolved at foreground-package construction
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered or physically allocated electricity for the declared lines, work orders, and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming tested telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_utilities`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -343,13 +357,15 @@ Record electricity for mechanical and electrical assembly, firmware or operating
 
 Record adhesives, fasteners, labels, cleaners, protective films used as integral production items, compressed air, water, and other actual consumables as separate selected flows.
 
+Source basis — per kg conforming tested telephone output.
+
 - Selected flow: Actual consumable or utility flow resolved individually in Tiangong
 - Flow property / unit: Flow-appropriate property and unit
 - Amount rule: Meter, issue, purchase, or batch-recipe record allocated to conforming tested output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming tested telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -360,13 +376,15 @@ Record adhesives, fasteners, labels, cleaners, protective films used as integral
 
 Record failed devices routed to rework, scrapped devices, removed parts, consumable waste, and other losses separately so that rework is counted once and final scrap has a documented destination.
 
+Source basis — per kg conforming tested telephone output.
+
 - Selected flow: Internal rework product flow or waste-specific Tiangong flow resolved for each actual stream
 - Flow property / unit: Mass / kg and device count where applicable
 - Amount rule: Test, repair, rejection, scrap, and waste-manifest records reconciled to production orders
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming tested telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_yield_rework`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -383,13 +401,15 @@ Add each monitored direct release as an individual selected elementary flow; no 
 
 Record the net mass and count of complete devices that have passed the declared functional and radio tests and are released to packaging.
 
+Source basis — per kg conforming tested telephone output.
+
 - Selected flow: Telephones for cellular networks or for other wireless networks `1fdb2343-534a-4818-814d-5dc99b291ac1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Good-device count by model multiplied by verified net device mass, or direct calibrated-scale measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming tested telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_yield_rework`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -412,13 +432,15 @@ No default elementary-flow output is prescribed.
 
 Transfer tested devices without changing the finished-product identity or net mass basis.
 
+Source basis — per kg net finished telephone output.
+
 - Selected flow: Telephones for cellular networks or for other wireless networks `1fdb2343-534a-4818-814d-5dc99b291ac1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net good-device mass released from final testing and accepted into packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished telephone output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_accessories`
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -432,7 +454,7 @@ Record packaging materials, external chargers, cables, documentation, and other 
 - Amount rule: Packaging BOM, purchase, issue, and packed-unit records by sales configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_accessories`
@@ -447,7 +469,7 @@ Record packaging-line, finished-goods storage, and dispatch-release electricity 
 - Amount rule: Metered or physically allocated packaging and warehouse electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_utilities`
@@ -464,7 +486,7 @@ Record damaged packaging, trim, rejected packed units, pallets, films, cartons, 
 - Amount rule: Measured waste mass from packaging records and waste manifests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_records`
@@ -482,12 +504,14 @@ Add each monitored direct release as an individual selected elementary flow; no 
 
 This is the sole reference product: complete, configured, tested, and dispatch-released telephones. Packaging and separately bundled accessories remain separate inventory inputs and do not increase reference mass.
 
+Output measurement — Fixed normalization to 1 kg net conforming finished telephone output.
+
 - Selected flow: Telephones for cellular networks or for other wireless networks `1fdb2343-534a-4818-814d-5dc99b291ac1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed normalization to 1 kg net conforming finished telephone output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net conforming finished telephone output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `etsi-es-203-199-v1-4-1-2025`
@@ -516,11 +540,11 @@ No default elementary-flow output is prescribed.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_purchased_parts` | `parts_and_subassemblies_supply` | purchased BOM items and accepted component kits | BOM, purchase order, supplier declaration, goods receipt, inspection, stock ledger | product family; model; part id; part category; supplier; lot; quantity; unit; verified unit mass; accepted quantity; rejected quantity; stock change; upstream dataset id | Reconcile engineering BOM to purchasing, receiving, quality, and inventory records; resolve each selected upstream flow identity | kg and piece; battery energy or display/PCB area retained when relevant | Per lot and production order; aggregate for the reporting period | Full declared representative production period | Every manufacturing site and outsourced supplier step represented by the dataset | Sum accepted inputs plus stock change by product family; normalize to net conforming output mass | Approved BOM revision, supplier record, receiving record, scale calibration, reconciliation log |
-| `cp_process_energy_utilities` | `pcba_module_assembly`; `final_assembly_configuration_test`; `packaging_warehousing_dispatch` | electricity, fuel, heat, compressed air, and metered utilities | Submeter, equipment meter, utility invoice, runtime and rated-load record | meter id; start and end; unit; timestamp; line; equipment; work order; product family; allocation driver; downtime | Prefer dedicated submeters; otherwise allocate shared totals by a documented physical driver | kWh, MJ, m3, or native metered unit | Continuous, shift, batch, or invoice period | Same period as production output, including normal operating variation | All controlled lines and shared utilities serving them | Subtract documented non-production loads, allocate shared use physically, then normalize to conforming output | Meter calibration, invoice reconciliation, runtime record, allocation worksheet |
-| `cp_material_waste_records` | all process ids | consumables, rejects, scrap, and wastes | Material issue and return, batch recipe, stock ledger, scale ticket, waste manifest | flow identity; supplier; lot; issued amount; returned amount; reject amount; waste amount; unit; destination; hazardous status; work order | Reconcile purchased, issued, returned, recovered, stock-change, and manifested quantities | Flow-appropriate unit, normally kg | Per batch, lot, and waste shipment | Same period as production output | All controlled processes and waste destinations | Net consumed equals issued minus returned and recovered stock; wastes aggregated by flow and destination | Calibrated scale, inventory reconciliation, waste manifest, treatment receipt |
-| `cp_output_yield_rework` | `pcba_module_assembly`; `final_assembly_configuration_test` | conforming output, yield, test failure, rework, and final scrap | Production order, test system, repair log, quality release, scale record | product family; model; work order; input count; good count; failed count; reworked count; scrapped count; verified net unit mass; output mass | Reconcile automated test and production records to quality release and calibrated mass measurements | kg and piece | Per work order and shift | Full declared representative production period | Every final and module assembly line represented | Count reworked units once at final disposition; calculate net good mass by homogeneous product family | Test-system audit trail, quality release, scale calibration, yield reconciliation |
-| `cp_packaging_accessories` | `packaging_warehousing_dispatch` | sales packaging, bundled accessories, and dispatch-released net product | Packaging BOM, accessory BOM, pack-out instruction, material issue, packed-unit and dispatch record | sales configuration; packaging item; accessory item; quantity; unit mass; included/excluded reference mass; device count; net device mass; packed mass | Reconcile packaging and accessory issues to packed and dispatched units; weigh representative configurations | kg and piece | Per sales configuration and production order | Same period as reference output | Every packaging site and sales configuration in scope | Sum packaging and accessory mass separately; normalize each to net device kg | Approved pack-out specification, scale calibration, issue and dispatch reconciliation |
+| `cp_bom_purchased_parts` | `parts_and_subassemblies_supply` | purchased BOM items and accepted component kits | BOM, purchase order, supplier declaration, goods receipt, inspection, stock ledger | product family; model; part id; part category; supplier; lot; quantity; unit; verified unit mass; accepted quantity; rejected quantity; stock change; upstream dataset id | Reconcile engineering BOM to purchasing, receiving, quality, and inventory records; resolve each selected upstream flow identity. Sum accepted inputs plus stock change by product family; normalize to net conforming output mass | kg and piece; battery energy or display/PCB area retained when relevant | Per lot and production order; aggregate for the reporting period | Full declared representative production period | Every manufacturing site and outsourced supplier step represented by the dataset | per 1 kg reference flow | Approved BOM revision, supplier record, receiving record, scale calibration, reconciliation log |
+| `cp_process_energy_utilities` | `pcba_module_assembly`; `final_assembly_configuration_test`; `packaging_warehousing_dispatch` | electricity, fuel, heat, compressed air, and metered utilities | Submeter, equipment meter, utility invoice, runtime and rated-load record | meter id; start and end; unit; timestamp; line; equipment; work order; product family; allocation driver; downtime | Prefer dedicated submeters; otherwise allocate shared totals by a documented physical driver. Subtract documented non-production loads, allocate shared use physically, then normalize to conforming output | kWh, MJ, m3, or native metered unit | Continuous, shift, batch, or invoice period | Same period as production output, including normal operating variation | All controlled lines and shared utilities serving them | per 1 kg reference flow | Meter calibration, invoice reconciliation, runtime record, allocation worksheet |
+| `cp_material_waste_records` | all process ids | consumables, rejects, scrap, and wastes | Material issue and return, batch recipe, stock ledger, scale ticket, waste manifest | flow identity; supplier; lot; issued amount; returned amount; reject amount; waste amount; unit; destination; hazardous status; work order | Reconcile purchased, issued, returned, recovered, stock-change, and manifested quantities. Net consumed equals issued minus returned and recovered stock; wastes aggregated by flow and destination | Flow-appropriate unit, normally kg | Per batch, lot, and waste shipment | Same period as production output | All controlled processes and waste destinations | per 1 kg reference flow | Calibrated scale, inventory reconciliation, waste manifest, treatment receipt |
+| `cp_output_yield_rework` | `pcba_module_assembly`; `final_assembly_configuration_test` | conforming output, yield, test failure, rework, and final scrap | Production order, test system, repair log, quality release, scale record | product family; model; work order; input count; good count; failed count; reworked count; scrapped count; verified net unit mass; output mass | Reconcile automated test and production records to quality release and calibrated mass measurements. Count reworked units once at final disposition; calculate net good mass by homogeneous product family | kg and piece | Per work order and shift | Full declared representative production period | Every final and module assembly line represented | per 1 kg reference flow | Test-system audit trail, quality release, scale calibration, yield reconciliation |
+| `cp_packaging_accessories` | `packaging_warehousing_dispatch` | sales packaging, bundled accessories, and dispatch-released net product | Packaging BOM, accessory BOM, pack-out instruction, material issue, packed-unit and dispatch record | sales configuration; packaging item; accessory item; quantity; unit mass; included/excluded reference mass; device count; net device mass; packed mass | Reconcile packaging and accessory issues to packed and dispatched units; weigh representative configurations. Sum packaging and accessory mass separately; normalize each to net device kg | kg and piece | Per sales configuration and production order | Same period as reference output | Every packaging site and sales configuration in scope | per 1 kg reference flow | Approved pack-out specification, scale calibration, issue and dispatch reconciliation |
 | `cp_direct_releases` | all process ids | water use and direct elementary releases | Water meter, emissions monitor, laboratory result, permit report | flow identity; compartment; amount; unit; timestamp; source point; process; treatment; detection limit; allocation driver | Use calibrated meters or validated monitoring methods; create one inventory row per actual elementary flow | Flow-appropriate unit | Monitoring or permit frequency | Same period as production output | Every controlled emission point and water source serving the included production | Aggregate by flow and compartment, allocate physically, normalize to conforming output | Calibration, laboratory QA/QC, permit report, mass-balance cross-check |
 
 ### Calculation Rules
@@ -532,6 +556,7 @@ No default elementary-flow output is prescribed.
 | `reconcile_component_mass` | BOM parts, intermediate outputs, rejects, and stock | Reconcile accepted input mass with conforming output, documented stock change, returned material, rework inventory, and waste; investigate rather than force-close unexplained differences | BOM and receiving mass; issue and return; output mass; stock change; reject and waste mass | Mass-balance reconciliation and unexplained difference | `etsi-es-203-199-v1-4-1-2025` |
 | `allocate_shared_facility_data` | shared energy, utilities, and facility burdens | Subdivide first; otherwise allocate by relevant physical driver. Use economic allocation only when physical data are insufficient and perform a sensitivity check. | Shared total; product-system driver values; output identities; price data only for fallback | Attributable shared amount by product system | `etsi-es-203-199-v1-4-1-2025` |
 | `separate_packaging_and_accessories` | packed sales configurations | Report device net mass, packaging mass, and bundled-accessory mass separately; normalize packaging and accessory amounts by net device kg without adding them to reference mass | Packaging BOM; accessory BOM; net device mass; packed count | Separate kg packaging/kg device and kg accessory/kg device | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

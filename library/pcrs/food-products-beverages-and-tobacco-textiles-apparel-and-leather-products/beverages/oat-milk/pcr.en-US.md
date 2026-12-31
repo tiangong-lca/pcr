@@ -37,11 +37,11 @@ This candidate PCR provides data-production rules. Its provisional screening ran
 | How much | 1 kg of packaged oat milk at the manufacturing facility gate |
 | How well | Meets the declared recipe, oat content, fortification, sensory and microbiological release specifications, heat-treatment route, packaging format, and storage condition |
 | How long or cycle | At factory release; shelf life and storage regime are declared qualifiers, not a service-duration conversion |
-| reference_flow_link | One kilogram of conforming packaged oat milk is the quantitative reference for normalising all included foreground flows |
+| reference_flow_link | `oat_milk_reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Oat milk `ad17fd2f-4977-4a51-b80b-f52061c153ec` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This candidate PCR provides data-production rules. Its provisional screening ran
 | Required qualifiers | oat share and oat ingredient form; recipe or product variant; solids or dry-matter basis where available; fortification and sweetener status; enzymatic treatment; heat-treatment route; homogenisation; packaging format and net fill; ambient or refrigerated storage; geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One kilogram of conforming packaged oat milk is the quantitative reference for normalising all included foreground flows
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record the mass of the actual oat-derived ingredient entering the foreground pro
 - Amount rule: mass received into the represented production period, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -128,7 +130,7 @@ Record water added to the product stream during soaking, grinding, extraction, e
 - Amount rule: measured or metered water delivered to product-contact preparation steps
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -150,7 +152,7 @@ Record enzymes, pH-control agents, and other aids that are actually used; omit a
 - Amount rule: issued quantity minus documented return, by product-contact preparation step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -164,7 +166,7 @@ Record metered or allocated electricity for receiving, conveying, milling, mixin
 - Amount rule: submetered use or documented allocation from a facility meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -189,13 +191,15 @@ Record metered or allocated electricity for receiving, conveying, milling, mixin
 
 Record the transferred intermediate as a calculated internal product flow so that preparation yield and transfers reconcile with the next process.
 
+Source basis — per production-period output from slurry preparation.
+
 - Selected flow: Prepared oat slurry or extract, internal intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or tank-volume change converted with product-specific density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production-period output from slurry preparation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_intermediate_yield`
 
@@ -210,7 +214,7 @@ Record screenings, foreign material, spills, and rejected oat material leaving p
 - Amount rule: measured waste container mass or calculated difference supported by inventory records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_and_wastewater`
@@ -235,13 +239,15 @@ Record screenings, foreign material, spills, and rejected oat material leaving p
 
 Record the internal intermediate transferred from slurry preparation on the same mass and period basis.
 
+Source basis — per production-period formulated oat-base output.
+
 - Selected flow: Prepared oat slurry or extract, internal intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: matched transfer from `prepared_oat_slurry_output`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production-period formulated oat-base output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_intermediate_yield`
 
@@ -254,7 +260,7 @@ Record oils, sweeteners, salt, flavours, stabilisers, minerals, vitamins, and ot
 - Amount rule: issued quantity minus return for each ingredient and recipe variant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -268,7 +274,7 @@ Record electricity for screens, centrifuges, decanters, pumps, blending, cooling
 - Amount rule: submetered use or documented allocation from a facility meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -293,13 +299,15 @@ Record electricity for screens, centrifuges, decanters, pumps, blending, cooling
 
 Record the formulated liquid transferred to final heat treatment on the same production-period mass basis.
 
+Source basis — per production-period output from formulation.
+
 - Selected flow: Formulated oat base, internal intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or tank-volume change converted with product-specific density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production-period output from formulation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_intermediate_yield`
 
@@ -312,7 +320,7 @@ Record separated oat solids as a product output only when the facility controls 
 - Amount rule: measured wet mass plus measured or representative dry-matter fraction for the declared period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_and_wastewater`
@@ -336,7 +344,7 @@ Use this row instead of `oat_solids_coproduct_output` when the separated materia
 - Amount rule: measured wet mass and declared dry-matter fraction sent to each waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_and_wastewater`
@@ -361,13 +369,15 @@ Use this row instead of `oat_solids_coproduct_output` when the separated materia
 
 Record the internal formulated base transferred from formulation and reconcile it to final product, losses, and stock change.
 
+Source basis — per production-period released oat milk.
+
 - Selected flow: Formulated oat base, internal intermediate (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: matched transfer from `formulated_oat_base_output`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per production-period released oat milk
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_intermediate_yield`
 
@@ -380,7 +390,7 @@ Record steam, hot water, direct fuel, or other heat supplied for product treatme
 - Amount rule: metered carrier use or calculated heat use from measured carrier quantity and documented conversion efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -402,7 +412,7 @@ Record electricity for homogenisation, pumping, cooling, sterilisation auxiliari
 - Amount rule: submetered use or documented allocation from a facility meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -424,7 +434,7 @@ Record each primary package, closure, label, seal, and directly product-associat
 - Amount rule: issued packaging mass or component count multiplied by verified component mass, net of returned stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -449,12 +459,14 @@ Record each primary package, closure, label, seal, and directly product-associat
 
 Record only released product meeting the declared quality specification as the quantitative reference output.
 
+Output measurement — 1 kg reference output after normalising released net product mass.
+
 - Selected flow: Oat milk `ad17fd2f-4977-4a51-b80b-f52061c153ec`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference output after normalising released net product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -469,7 +481,7 @@ Record oat beverage that is not released, including start-up, changeover, fillin
 - Amount rule: measured rejected mass plus package-content mass from rejected units, minus documented same-period rework
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_and_intermediate_yield`
@@ -491,7 +503,7 @@ Record unused, damaged, trim, and rejected packaging by material and treatment r
 - Amount rule: measured scrap mass or issued mass minus packed-product packaging mass and returned stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -521,7 +533,7 @@ Record water used for cleaning-in-place, rinsing, sanitation, and product-contac
 - Amount rule: metered cleaning water or recipe-based cycle volume multiplied by verified cycle count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -543,7 +555,7 @@ Record formulated cleaning chemicals or active substances consistently, includin
 - Amount rule: issued formulated-product mass or calculated active mass from concentration and dosing records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -557,7 +569,7 @@ Record electricity and thermal energy for cleaning, compressed air, refrigeratio
 - Amount rule: submetered use or documented allocation from shared facility meters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -589,7 +601,7 @@ Record wastewater leaving the facility or entering on-site treatment, including 
 - Amount rule: effluent meter reading or water-balance calculation, separated by treatment route where possible
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_waste_and_wastewater`
@@ -613,7 +625,7 @@ Record direct refrigerant losses to air when refrigeration or cooling equipment 
 - Amount rule: annual or campaign refrigerant additions plus documented losses allocated to the represented production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming packaged oat milk released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_energy`
@@ -634,11 +646,11 @@ Record direct refrigerant losses to air when refrigeration or cooling equipment 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_materials_and_packaging` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | Oat ingredients, formulation materials, processing aids, and packaging | receiving, issue, return, recipe, bill-of-material, and stock records | material id; supplier; lot; received mass; issued mass; returned mass; moisture or concentration; package count; component mass; recipe variant | calibrated receiving or line scales, inventory system, supplier certificate, and verified bill of material | kg; item; mass fraction | each delivery and production issue; aggregate monthly | continuous 12 months or a declared representative campaign | representative facility and declared product variants | reconcile opening stock + receipts - closing stock - returns to issued or consumed mass; normalise by released net product mass | calibration records; stock reconciliation; supplier specifications; approved recipe and bill of material |
-| `cp_water_and_energy` | all processes | Process water, electricity, heat, fuel, refrigeration, and shared utilities | meter, submeter, invoice, fuel receipt, and operating-hour records | meter id; opening and closing reading; unit; carrier; process or line; operating period; production period; allocation driver; heat-recovery transfer | calibrated meter or submeter preferred; otherwise documented engineering allocation from facility totals | kg; m3; kWh; MJ; carrier-specific unit | continuous or each batch where available; aggregate monthly | continuous 12 months or a declared representative campaign | represented production lines plus disclosed shared services | subtract documented non-production use and double-counted submeters; allocate shared totals using a causal driver; preserve carrier identity | meter calibration or verification; invoice reconciliation; allocation worksheet; operating log |
-| `cp_product_and_intermediate_yield` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | Intermediate transfers, final product, rework, rejects, and stock change | tank, flowmeter, filling-counter, weighbridge, release, rejection, and inventory records | batch id; start and end tank mass or volume; density; transfer mass; filled count; net fill; released mass; rejected mass; rework mass; stock change | calibrated tank or flow measurement and released-package reconciliation | kg; L with density conversion; item | each batch or campaign; aggregate by product variant and month | continuous 12 months or a declared representative campaign | represented process train and declared product variants | reconcile matched transfers and normalise only by conforming released net product mass | calibration; release certificate; density measurement; filling-control check; batch reconciliation |
-| `cp_residue_waste_and_wastewater` | all processes | Oat solids, rejects, waste, and wastewater | container scale, weighbridge, dry-matter test, effluent meter, manifest, and treatment invoice | material type; wet mass; dry-matter fraction; destination; product or waste status; treatment route; effluent volume; sampling result; period | weigh each shipment or container; meter effluent; sample according to facility plan | kg wet; kg dry matter; m3; concentration unit | each shipment and continuous or batch effluent reading; aggregate monthly | continuous 12 months or a declared representative campaign | all represented waste and co-product destinations | separate product outputs from waste; convert wet to dry mass when used for allocation; reconcile waste shipments and effluent totals | scale or meter calibration; laboratory result; receiving specification; transfer note; treatment manifest |
-| `cp_cleaning_records` | `cleaning_and_utilities` | Cleaning water, chemicals, cycles, and sanitation energy | cleaning-in-place recipe, dosing, cycle counter, water meter, chemical issue, and temperature-time log | circuit; cycle type; cycle count; water volume; chemical product; concentration; dose; temperature; duration; product line served | automated cleaning log and submeter preferred; otherwise validated recipe multiplied by cycle count | kg; m3; L; mass fraction; cycle; kWh; MJ | every cleaning cycle; aggregate monthly | continuous 12 months or a declared representative campaign | circuits and shared systems serving represented oat-milk production | assign dedicated cycles directly; allocate shared cycles by causal driver such as cleaned circuit time or product-contact volume | validated cleaning recipe; dosing calibration; sanitation verification; meter record |
+| `cp_materials_and_packaging` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | Oat ingredients, formulation materials, processing aids, and packaging | receiving, issue, return, recipe, bill-of-material, and stock records | material id; supplier; lot; received mass; issued mass; returned mass; moisture or concentration; package count; component mass; recipe variant | calibrated receiving or line scales, inventory system, supplier certificate, and verified bill of material. reconcile opening stock + receipts - closing stock - returns to issued or consumed mass; normalise by released net product mass | kg; item; mass fraction | each delivery and production issue; aggregate monthly | continuous 12 months or a declared representative campaign | representative facility and declared product variants | per 1 kg reference flow | calibration records; stock reconciliation; supplier specifications; approved recipe and bill of material |
+| `cp_water_and_energy` | all processes | Process water, electricity, heat, fuel, refrigeration, and shared utilities | meter, submeter, invoice, fuel receipt, and operating-hour records | meter id; opening and closing reading; unit; carrier; process or line; operating period; production period; allocation driver; heat-recovery transfer | calibrated meter or submeter preferred; otherwise documented engineering allocation from facility totals. subtract documented non-production use and double-counted submeters; allocate shared totals using a causal driver; preserve carrier identity | kg; m3; kWh; MJ; carrier-specific unit | continuous or each batch where available; aggregate monthly | continuous 12 months or a declared representative campaign | represented production lines plus disclosed shared services | per 1 kg reference flow | meter calibration or verification; invoice reconciliation; allocation worksheet; operating log |
+| `cp_product_and_intermediate_yield` | `prepare_oat_slurry`; `separate_and_formulate`; `treat_fill_release` | Intermediate transfers, final product, rework, rejects, and stock change | tank, flowmeter, filling-counter, weighbridge, release, rejection, and inventory records | batch id; start and end tank mass or volume; density; transfer mass; filled count; net fill; released mass; rejected mass; rework mass; stock change | calibrated tank or flow measurement and released-package reconciliation. reconcile matched transfers and normalise only by conforming released net product mass | kg; L with density conversion; item | each batch or campaign; aggregate by product variant and month | continuous 12 months or a declared representative campaign | represented process train and declared product variants | per 1 kg reference flow | calibration; release certificate; density measurement; filling-control check; batch reconciliation |
+| `cp_residue_waste_and_wastewater` | all processes | Oat solids, rejects, waste, and wastewater | container scale, weighbridge, dry-matter test, effluent meter, manifest, and treatment invoice | material type; wet mass; dry-matter fraction; destination; product or waste status; treatment route; effluent volume; sampling result; period | weigh each shipment or container; meter effluent; sample according to facility plan. separate product outputs from waste; convert wet to dry mass when used for allocation; reconcile waste shipments and effluent totals | kg wet; kg dry matter; m3; concentration unit | each shipment and continuous or batch effluent reading; aggregate monthly | continuous 12 months or a declared representative campaign | all represented waste and co-product destinations | per 1 kg reference flow | scale or meter calibration; laboratory result; receiving specification; transfer note; treatment manifest |
+| `cp_cleaning_records` | `cleaning_and_utilities` | Cleaning water, chemicals, cycles, and sanitation energy | cleaning-in-place recipe, dosing, cycle counter, water meter, chemical issue, and temperature-time log | circuit; cycle type; cycle count; water volume; chemical product; concentration; dose; temperature; duration; product line served | automated cleaning log and submeter preferred; otherwise validated recipe multiplied by cycle count. assign dedicated cycles directly; allocate shared cycles by causal driver such as cleaned circuit time or product-contact volume | kg; m3; L; mass fraction; cycle; kWh; MJ | every cleaning cycle; aggregate monthly | continuous 12 months or a declared representative campaign | circuits and shared systems serving represented oat-milk production | per 1 kg reference flow | validated cleaning recipe; dosing calibration; sanitation verification; meter record |
 
 ### Calculation Rules
 
@@ -650,6 +662,7 @@ Record direct refrigerant losses to air when refrigeration or cooling equipment 
 | `cr_dry_matter` | Oat ingredients and separated solids | dry-matter mass = wet mass x measured dry-matter fraction | wet mass; dry-matter fraction | kg dry matter | `mass-balance-identity` |
 | `cr_mass_balance` | Each process and represented period | residual = total mass inputs + opening stock - product outputs - co-product outputs - waste outputs - measured elementary mass outputs - closing stock; investigate and disclose material residuals without forcing them into an invented flow | all measured mass flows; opening and closing stock | mass-balance residual and reconciliation note | `mass-balance-identity` |
 | `cr_coproduct_fraction` | Unavoidable physical allocation | allocation fraction for output i = selected physical quantity of output i / sum of the selected physical quantity for all co-products; use the same wet- or dry-matter basis for all outputs | output quantities on common physical basis | allocation fractions summing to 1 | `iso-14044-2006`; `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

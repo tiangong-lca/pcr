@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 李子干净质量 |
 | How well | 符合声明的等级或合同规格及含水率要求；说明去核状态、处理情况和包装形式 |
 | How long or cycle | 一次设施门口交付；不赋予使用时长功能 |
-| reference_flow_link | 功能单位由下列唯一的天工产品流实现 |
+| reference_flow_link | `dried_plums_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 李子干 `f5f0869e-5528-4563-97be-b319c24516b2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 干燥路线：日晒或机械；已知时的品种或商品类型；去核或带核；含水率结果及湿基或干基约定；等级或合同规格；处理剂和加工助剂状态；散装或零售包装形式；地理范围和参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由下列唯一的天工产品流实现
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -104,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给所表示生产批次的实测接收净量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_mass_and_quality`
@@ -126,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于所表示批次的实测准备用水；只有在未发生用水准备且有记录证明时才能记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -151,13 +155,15 @@ sync_with: pcr.en-US.md
 
 准备完成且被接收的李子离开接收与准备过程，并进入严格一条干燥路线。
 
+原始记录基准　每 kg 转移的已准备李子。
+
 - 选定流：Prepared fresh plums
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移量，或以接收鲜李子减去有记录的剔除物和其他准备损失计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移的已准备李子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_lot_mass_and_quality`
 
@@ -167,13 +173,15 @@ sync_with: pcr.en-US.md
 
 按去向记录干燥前剔除的果实、果梗、叶片、果核以及其他分离的准备残余物。
 
+原始记录基准　每 kg 接收鲜李子投入。
+
 - 选定流：Preparation rejects and residues
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测或由质量平衡计算的数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收鲜李子投入
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reject_and_residue_records`
 - 数量范围：临时物理筛选范围；在代表性生产期取得称量的剔除物记录后替换
@@ -194,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于所表示批次的实测排放量或水量平衡结果
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
@@ -219,13 +227,15 @@ sync_with: pcr.en-US.md
 
 本转移仅适用于声明为日晒干燥的批次，并应与分配给该路线的准备过程输出一致。
 
+原始记录基准　每 kg 日晒干燥中间产品输出。
+
 - 选定流：Prepared fresh plums
 - 流属性/单位：Mass / kg
 - 数量规则：转入日晒路线的实测或核对后批次数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 日晒干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route_batch_balance`
 
@@ -233,13 +243,15 @@ sync_with: pcr.en-US.md
 
 在实际使用时记录风机、翻动、输送、控制或其他路线设备的电力；没有记录时不得向被动操作分配电力。
 
+原始记录基准　每 kg 日晒干燥中间产品输出。
+
 - 选定流：Site electricity supply
 - 流属性/单位：Energy / kWh
 - 数量规则：日晒干燥批次的计量电力或按设备运行时间分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 日晒干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：临时条件性筛选范围；在代表性日晒生产期取得计量或有理据的电力分配记录后替换
@@ -263,13 +275,15 @@ sync_with: pcr.en-US.md
 
 记录达到声明干燥终点后、进入共同后处理之前的路线输出。
 
+原始记录基准　每 kg 日晒干燥中间产品输出。
+
 - 选定流：Sun-dried plums, intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：在声明含水率终点实测的路线净输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 日晒干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_batch_balance`
 
@@ -281,13 +295,15 @@ sync_with: pcr.en-US.md
 
 当建模系统要求时，将干燥去除的水分表示为质量平衡基本流；不得把水量平衡以外的量推定为实测大气排放。
 
+原始记录基准　每 kg 进入日晒干燥的已准备李子。
+
 - 选定流：Water to air
 - 流属性/单位：Mass / kg
 - 数量规则：在一致的含水率与质量基准上，以已准备李子输入减去干燥中间产品、剔除物和其他有记录的转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 进入日晒干燥的已准备李子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route_batch_balance`
 - 数量范围：临时质量平衡筛选范围；由所表示路线的批次含水率和称重记录替换
@@ -309,13 +325,15 @@ sync_with: pcr.en-US.md
 
 本转移仅适用于声明为机械脱水的批次，并应与分配给该路线的准备过程输出一致。
 
+原始记录基准　每 kg 机械干燥中间产品输出。
+
 - 选定流：Prepared fresh plums
 - 流属性/单位：Mass / kg
 - 数量规则：转入机械脱水的实测或核对后批次数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 机械干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route_batch_balance`
 
@@ -323,13 +341,15 @@ sync_with: pcr.en-US.md
 
 记录所表示批次使用的风机、输送、控制、热泵和电加热的计量电力或按设备运行时间分配的电力。
 
+原始记录基准　每 kg 机械干燥中间产品输出。
+
 - 选定流：Site electricity supply
 - 流属性/单位：Energy / kWh
 - 数量规则：机械脱水的计量电力或有理据的分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 机械干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：临时候选筛选范围；在代表性机械干燥生产期取得计量或有理据的电力分配记录后替换
@@ -345,13 +365,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种燃料或购入热力载能体。没有记录换算时，不得合并低位与高位热值数量或不同载能体数据集。
 
+原始记录基准　每 kg 机械干燥中间产品输出。
+
 - 选定流：Declared fuel or purchased heat supply
 - 流属性/单位：Energy / MJ，并保留载能体数量的原始记录单位
 - 数量规则：机械脱水的计量、发票或有理据分配的热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 机械干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 数量范围：临时候选筛选范围；在代表性机械干燥生产期取得载能体特定的燃料或购入热力记录后替换
@@ -375,13 +397,15 @@ sync_with: pcr.en-US.md
 
 记录达到声明干燥终点后、进入共同后处理之前的路线输出。
 
+原始记录基准　每 kg 机械干燥中间产品输出。
+
 - 选定流：Mechanically dried plums, intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：在声明含水率终点实测的路线净输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 机械干燥中间产品输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_batch_balance`
 
@@ -393,13 +417,15 @@ sync_with: pcr.en-US.md
 
 当建模系统要求时，将脱水去除的水分表示为质量平衡基本流；不得把水量平衡以外的量推定为实测大气排放。
 
+原始记录基准　每 kg 进入机械脱水的已准备李子。
+
 - 选定流：Water to air
 - 流属性/单位：Mass / kg
 - 数量规则：在一致的含水率与质量基准上，以已准备李子输入减去干燥中间产品、剔除物和其他有记录的转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 进入机械脱水的已准备李子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_route_batch_balance`
 - 数量范围：临时质量平衡筛选范围；由所表示路线的批次含水率和称重记录替换
@@ -415,13 +441,15 @@ sync_with: pcr.en-US.md
 
 当场内燃烧燃料时，本汇总卡要求完成的数据集中列出逐项基本流；不同物质之间不存在通用数量。
 
+原始记录基准　完成的逐物质清单按每 kg 机械干燥中间产品输出归一化。
+
 - 选定流：Substance-specific elementary flows from on-site combustion
 - 流属性/单位：描述性记录；完成的数据集对每种物质使用 Mass / kg
 - 数量规则：本汇总卡不适用数量；使用实测载能体用量和已声明来源的因子分别计算每种排放物质
 - 数值来源模式：不适用（`not_applicable`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：完成的逐物质清单按每 kg 机械干燥中间产品输出归一化
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`eu-pef-2021-2279`
 
@@ -440,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自所选干燥路线的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_batch_balance`
@@ -454,7 +482,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所表示输出分配的实测物料清单数量，或由采购与库存平衡得到的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -476,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：后处理与包装的计量电力或按设备运行时间分配的电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 李子干净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -501,12 +529,14 @@ sync_with: pcr.en-US.md
 
 该输出在声明的后处理与包装作业后实现参考流。
 
+产出计量　分配和归一化后恰好 1 kg 李子干净输出。
+
 - 选定流：李子干 `f5f0869e-5528-4563-97be-b319c24516b2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：分配和归一化后恰好 1 kg 李子干净输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -516,13 +546,15 @@ sync_with: pcr.en-US.md
 
 按去向记录分离的果核、等外果和其他后处理残余物；只有在相应作业未发生且有记录证明时才能记为零。
 
+原始记录基准　每 kg 进入后处理的李子干中间产品。
+
 - 选定流：Pits and finishing residues
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测或由质量平衡计算的数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 进入后处理的李子干中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reject_and_residue_records`
 - 数量范围：临时物理筛选范围；在代表性后处理生产期取得称量的果核和剔除物记录后替换
@@ -550,13 +582,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_and_quality` | `receipt_and_preparation` | 鲜李子接收、接收后转移和成品批次质量 | 秤单和质量控制记录 | lot_id; date; origin; cultivar_or_type; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture_result; moisture_basis; condition_or_grade | 经校准称重，并采用有记录的取样和测试方法 | kg；含水率使用 % 或 kg/kg | 每个接收批次和成品批次 | 至少一个代表性生产期以及所声明参考期 | 所表示的所有设施和供应商 | 汇总可追溯批次数量；归一化前核对接收投入、转移和输出 | 校准记录、取样方案、测试方法、批次追溯和异常记录 |
-| `cp_utility_records` | `all_applicable_processes` | 水、电力、燃料和购入热力 | 仪表、发票、罐存或设备运行时间记录 | period; process_or_equipment; carrier; opening_reading; closing_reading; purchase_quantity; allocation_driver; unit; heating_value_basis | 优先采用分表计量；否则采用有记录的工程分配至所表示批次 | kg；m3；kWh；MJ；载能体原始单位 | 每批次或最长每月 | 与生产相同的代表性生产期和参考期 | 每个范围内设施和外包作业 | 扣除非生产用途，使用已披露的驱动量分配，保留载能体身份，并按过程输出归一化 | 仪表校准、发票、运行日志、换算因子和分配工作表 |
-| `cp_reject_and_residue_records` | `receipt_and_preparation_and_finishing` | 准备剔除物、果核和后处理残余物 | 秤单、容器数量和去向记录 | batch_id; residue_type; gross_mass; tare_mass; destination; sale_or_disposal_status; moisture_basis_if_material | 称量每股物流，或采用经验证并定期复核的容器因子 | kg | 每批次或每次发运 | 与生产相同的代表性生产期和参考期 | 所表示的全部设施 | 按物流和去向汇总；与过程投入和输出核对 | 秤具检查、容器因子验证、去向凭证和质量平衡核对 |
-| `cp_water_balance` | `receipt_and_preparation` | 准备用水和废水 | 供水与排放仪表记录或有记录的水量平衡 | batch_or_period; supplied_water; retained_water; discharged_water; evaporation_or_other_loss; allocation_driver | 可行时计量供水和排放；否则使用已披露的平衡项计算 | kg 或 m3，并进行密度换算 | 每批次或最长每月 | 与生产相同的代表性生产期和参考期 | 所有用水准备作业 | 核对供水、排放、带出水和其他损失；按最终输出归一化 | 仪表校准、密度换算、排放记录和平衡闭合 |
-| `cp_route_batch_balance` | `selected_drying_route` | 路线投入、干燥中间产品、含水率变化和转移 | 批次称重、含水率测试、路线日志和转移记录 | batch_id; drying_route; input_mass; input_moisture; output_mass; output_moisture; rejects; other_transfers; start_time; end_time | 称量路线投入和输出，并按同一声明基准测试含水率 | kg；含水率使用 % 或 kg/kg | 每个干燥批次 | 至少一个覆盖声明路线条件的代表性生产期 | 所表示的每个干燥场址和路线 | 在一致的质量和含水率基准上计算去除水量和得率；保持路线批次相互独立 | 秤具校准、含水率方法、路线日志和闭合的批次平衡 |
+| `cp_lot_mass_and_quality` | `receipt_and_preparation` | 鲜李子接收、接收后转移和成品批次质量 | 秤单和质量控制记录 | lot_id; date; origin; cultivar_or_type; gross_mass; tare_mass; accepted_mass; rejected_mass; moisture_result; moisture_basis; condition_or_grade | 经校准称重，并采用有记录的取样和测试方法。汇总可追溯批次数量；归一化前核对接收投入、转移和输出 | kg；含水率使用 % 或 kg/kg | 每个接收批次和成品批次 | 至少一个代表性生产期以及所声明参考期 | 所表示的所有设施和供应商 | 每 1 kg 参考流 | 校准记录、取样方案、测试方法、批次追溯和异常记录 |
+| `cp_utility_records` | `all_applicable_processes` | 水、电力、燃料和购入热力 | 仪表、发票、罐存或设备运行时间记录 | period; process_or_equipment; carrier; opening_reading; closing_reading; purchase_quantity; allocation_driver; unit; heating_value_basis | 优先采用分表计量；否则采用有记录的工程分配至所表示批次。扣除非生产用途，使用已披露的驱动量分配，保留载能体身份，并按过程输出归一化 | kg；m3；kWh；MJ；载能体原始单位 | 每批次或最长每月 | 与生产相同的代表性生产期和参考期 | 每个范围内设施和外包作业 | 每 1 kg 参考流 | 仪表校准、发票、运行日志、换算因子和分配工作表 |
+| `cp_reject_and_residue_records` | `receipt_and_preparation_and_finishing` | 准备剔除物、果核和后处理残余物 | 秤单、容器数量和去向记录 | batch_id; residue_type; gross_mass; tare_mass; destination; sale_or_disposal_status; moisture_basis_if_material | 称量每股物流，或采用经验证并定期复核的容器因子。按物流和去向汇总；与过程投入和输出核对 | kg | 每批次或每次发运 | 与生产相同的代表性生产期和参考期 | 所表示的全部设施 | 每 1 kg 参考流 | 秤具检查、容器因子验证、去向凭证和质量平衡核对 |
+| `cp_water_balance` | `receipt_and_preparation` | 准备用水和废水 | 供水与排放仪表记录或有记录的水量平衡 | batch_or_period; supplied_water; retained_water; discharged_water; evaporation_or_other_loss; allocation_driver | 可行时计量供水和排放；否则使用已披露的平衡项计算。核对供水、排放、带出水和其他损失；按最终输出归一化 | kg 或 m3，并进行密度换算 | 每批次或最长每月 | 与生产相同的代表性生产期和参考期 | 所有用水准备作业 | 每 1 kg 参考流 | 仪表校准、密度换算、排放记录和平衡闭合 |
+| `cp_route_batch_balance` | `selected_drying_route` | 路线投入、干燥中间产品、含水率变化和转移 | 批次称重、含水率测试、路线日志和转移记录 | batch_id; drying_route; input_mass; input_moisture; output_mass; output_moisture; rejects; other_transfers; start_time; end_time | 称量路线投入和输出，并按同一声明基准测试含水率。在一致的质量和含水率基准上计算去除水量和得率；保持路线批次相互独立 | kg；含水率使用 % 或 kg/kg | 每个干燥批次 | 至少一个覆盖声明路线条件的代表性生产期 | 所表示的每个干燥场址和路线 | 每 1 kg 参考流 | 秤具校准、含水率方法、路线日志和闭合的批次平衡 |
 | `cp_combustion_inventory` | `mechanical_dehydration` | 场内燃烧基本流 | 燃料记录、设备日志和有记录的排放因子 | carrier; quantity; unit; heating_value_basis; substance; factor; factor_unit; factor_source; control_efficiency | 使用实测载能体数量和明确引用且适用的因子计算每种物质 | 每种物质 kg | 每批次或与燃料记录一致的报告期 | 与机械脱水相同的代表性生产期和参考期 | 所表示的每个场内燃烧源 | 汇总逐物质结果并按机械路线输出归一化，不得合并载能体或因子基准 | 燃料核对、因子引用、适用性检查和计算工作表 |
-| `cp_packaging_records` | `finishing_and_packaging` | 初级、次级和三级包装 | 物料清单、采购记录和包装输出记录 | package_format; material; component_mass; units_used; recycled_content_if_claimed; packed_net_output; losses | 称量代表性部件或使用经验证的供应商规格，并核对采购和库存 | kg | 每种包装设计和生产期 | 声明参考期内的现行包装设计 | 所表示的每种包装形式 | 按材料汇总部件质量和包装损失；按净包装输出归一化 | 部件称重记录、供应商规格、物料清单版本和库存核对 |
+| `cp_packaging_records` | `finishing_and_packaging` | 初级、次级和三级包装 | 物料清单、采购记录和包装输出记录 | package_format; material; component_mass; units_used; recycled_content_if_claimed; packed_net_output; losses | 称量代表性部件或使用经验证的供应商规格，并核对采购和库存。按材料汇总部件质量和包装损失；按净包装输出归一化 | kg | 每种包装设计和生产期 | 声明参考期内的现行包装设计 | 所表示的每种包装形式 | 每 1 kg 参考流 | 部件称重记录、供应商规格、物料清单版本和库存核对 |
 
 ### 计算规则
 
@@ -566,6 +598,7 @@ sync_with: pcr.en-US.md
 | `calc_drying_water_balance` | 所选干燥路线 | 转移至空气的水 = 路线输入质量 - 干燥中间产品质量 - 剔除物 - 其他有记录的质量转移，所有项采用一致的测量基准 | 输入和输出称重；含水率基准；剔除物；其他转移 | 每路线基准的水转移 kg 数 |  |
 | `calc_direct_combustion_releases` | 场内燃料燃烧 | 物质数量 = 实测载能体数量 × 适用且有记录的因子 ×（1 - 有记录的控制效率），并核对载能体和因子单位 | 载能体数量；适用时的热值基准；物质因子；控制效率 | 每项基本流的 kg 数 |  |
 | `calc_route_selection` | 干燥过程图 | 每个所表示批次恰好一个路线标志为真；只有在独立归一化后才能汇总分别计量的路线批次 | batch_id; sun_route_flag; mechanical_route_flag; route-specific output | 经验证的互斥路线分配 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

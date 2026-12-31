@@ -37,11 +37,11 @@ The foreground boundary is processing-site gate-to-gate. Upstream capture or aqu
 | How much | 1 kg net mass of conforming saleable product, excluding packaging |
 | How well | Meets the producer's declared species, grade, moisture, salt-content, food-safety, and market specifications; is not frozen, smoked, salt-cured, or preserved in brine |
 | How long or cycle | One production batch through the factory gate; no shelf-life service is credited |
-| reference_flow_link | One kilogram of the reference product flow defined below |
+| reference_flow_link | `reference_dried_cephalopod_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming saleable product at factory gate, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Dried cephalopod products `ae437668-712c-407b-b8d5-7f3daf53040e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The foreground boundary is processing-site gate-to-gate. Upstream capture or aqu
 | Required qualifiers | species or declared species group; dried preservation route; source material state at reception; declared drying technology; batch and site; net-mass basis excluding packaging; moisture content on a declared wet or dry basis and test method; salt content or salinity and test method; ice-glaze fraction declared as zero or not applicable; drained mass declared as not applicable; product grade; geographic and temporal coverage |
 
 When constructing a foreground data package, all required qualifiers must be declared in metadata, process notes, the reference-flow comment, product description, or an equivalent field. A non-zero glaze, an applicable drained-mass basis, or frozen, smoked, salt-cured, or brined market state fails this representative PCR's scope.
+
+Product and gate — One kilogram of the reference product flow defined below
+
+Quantity basis — 1 kg net conforming saleable product at factory gate, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record the mass and state of edible cuttlefish or squid material crossing the si
 - Amount rule: Measured received mass allocated to the declared dried-product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception_mass_and_state`
@@ -129,7 +133,7 @@ Record water crossing the foreground boundary for washing, thawing only when the
 - Amount rule: Metered or batch-allocated water use, net of documented recirculation without counting the same water twice
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utilities`
@@ -151,7 +155,7 @@ Record metered or allocated electricity for reception, washing, cutting, pumping
 - Amount rule: Metered electricity or calculated share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_utilities`
@@ -181,7 +185,7 @@ Calculate the prepared edible material transferred to drying after separately me
 - Amount rule: Measured transfer mass; reconcile received material, residues, wastewater-carried solids, and retained material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reception_mass_and_state`
@@ -205,7 +209,7 @@ Record heads, viscera, skin, pens, trimmings, spoiled material, or other residue
 - Amount rule: Measured residue mass by destination and regulatory status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_wastewater`
@@ -227,7 +231,7 @@ Record wastewater leaving the site boundary or entering on-site treatment, inclu
 - Amount rule: Metered discharge or water-balance calculation, linked to the actual treatment destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_residue_and_wastewater`
@@ -257,7 +261,7 @@ Record the measured prepared mass and moisture basis entering the declared dryin
 - Amount rule: Measured feed mass with moisture content and sampling basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_controls`
@@ -279,7 +283,7 @@ Record fans, heaters, controls, conveyors, dehumidification, and auxiliary elect
 - Amount rule: Metered route-specific electricity or calculated value from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_energy`
@@ -301,7 +305,7 @@ Record each fuel or purchased-heat carrier separately for heated-air or declared
 - Amount rule: Metered carrier quantity converted with a disclosed net-calorific-value or delivered-heat basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_energy`
@@ -331,7 +335,7 @@ Record dried bulk output before final grading and packing, with moisture content
 - Amount rule: Measured dried-bulk mass at declared moisture and salt bases
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_controls`
@@ -355,7 +359,7 @@ Record scorched, contaminated, dropped, or otherwise rejected dried material by 
 - Amount rule: Measured reject mass by batch, cause, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_batch_controls`
@@ -374,12 +378,14 @@ Record scorched, contaminated, dropped, or otherwise rejected dried material by 
 
 Calculate evaporated water from measured feed and output masses and moisture contents. Do not treat this calculated water balance as a measured emission factor.
 
+Calculation — Calculated by the wet-mass and moisture balance in `calc_drying_water_loss`.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculated by the wet-mass and moisture balance in `calc_drying_water_loss`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_batch_controls`
@@ -407,7 +413,7 @@ Record the batch-linked dried bulk product entering equilibration, sorting, grad
 - Amount rule: Measured transfer mass linked to the drying batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_release`
@@ -429,7 +435,7 @@ Record primary, secondary, and tertiary packaging by material and measured mass;
 - Amount rule: Purchased or issued packaging mass minus documented returns, normalized to saleable product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_finishing_utilities`
@@ -451,7 +457,7 @@ Record electricity for equilibration controls, sorting, sealing, coding, and pac
 - Amount rule: Metered electricity or calculated share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_finishing_utilities`
@@ -476,12 +482,14 @@ Record electricity for equilibration controls, sorting, sealing, coding, and pac
 
 This is the quantitative reference output. Record net product mass after final quality release and exclude all packaging.
 
+Output measurement — Fixed at 1 kg net conforming saleable product per reference flow.
+
 - Selected flow: Dried cephalopod products `ae437668-712c-407b-b8d5-7f3daf53040e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed at 1 kg net conforming saleable product per reference flow
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `eu-pef-2021-2279`
@@ -497,7 +505,7 @@ Record product rejects, rework transfers, and packaging scrap separately by mate
 - Amount rule: Measured waste or rework mass by batch, material, cause, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable dried product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_finishing_utilities`
@@ -522,17 +530,19 @@ Record product rejects, rework transfers, and packaging scrap separately by mate
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_reception_mass_and_state` | `raw_material_reception_and_preparation` | received and prepared cephalopod mass and state | batch receipt and transfer records | batch id; species group; origin; capture or aquaculture status; supplier; received mass; prepared mass; temperature; prior preservation; moisture result and basis | calibrated scales plus receiving and transfer logs | kg; °C; kg/kg | every batch | representative production period, normally 12 consecutive months or the full campaign if shorter | each included site and line | retain batch values, then mass-weight by saleable output; do not average incompatible material states without disclosure | scale calibration; supplier documents; laboratory method; reconciliation sign-off |
-| `cp_preparation_utilities` | `raw_material_reception_and_preparation` | preparation water and electricity | meter, submeter, or equipment log | meter openings and closings; recirculation; equipment power; run time; batch allocation driver | direct metering preferred; otherwise documented engineering calculation | kg water; kWh | each batch or at least daily with justified allocation | same period as reference-product output | each included site and utility system | subtract documented recirculation only once and allocate shared use using measured time, mass throughput, or another disclosed driver | meter calibration; invoices; equipment specifications; allocation worksheet |
-| `cp_residue_and_wastewater` | `raw_material_reception_and_preparation` | residues and wastewater | weigh tickets, discharge meter, treatment and destination records | residue type; mass; by-product or waste status; destination; water discharge; monitored load where available | weigh each batch or reconciled container; meter discharge or calculate site water balance | kg | every batch or disposal event | same period as production | each site and treatment route | aggregate separately by material status and destination; link treatment datasets without merging unlike routes | scale or meter calibration; manifests; treatment invoices; water-balance reconciliation |
-| `cp_drying_batch_controls` | `route_specific_drying` | feed, dried output, moisture, salt, rejects, and operating controls | batch production and laboratory records | route id; feed and output mass; feed and output moisture with basis; salt content; time; temperature; humidity or equivalent control; rejects; rework | calibrated scales and documented test methods; retain route-control logs consistent with the Codex code | kg; kg/kg; °C; h | every batch | representative production period by technology route | each dryer, line, or controlled drying area | keep routes separate; aggregate only batches with the same declared technology and compatible product specification | scale and sensor calibration; test reports; route log; release record |
-| `cp_drying_energy` | `route_specific_drying` | electricity and thermal energy by carrier | meters, fuel purchase and inventory, heat meter, equipment log | route id; electricity; fuel quantity; net calorific value; purchased heat; start and end inventory; run time; allocation driver | direct metering preferred; reconcile fuel inventory and invoices; document conversions | kWh; MJ; carrier unit | every batch or at least daily with batch allocation | same period as route-specific output | each dryer and energy system | report each carrier separately; forbid duplicate fuel and delivered-heat accounting; disclose hybrid split | meter calibration; invoices; tank reconciliation; conversion source; allocation worksheet |
-| `cp_finished_product_release` | `finishing_and_packaging` | saleable net mass and required qualifiers | batch release, weigh, and laboratory records | batch id; dried-bulk input; saleable net mass; grade; moisture and basis; salt content; glaze declaration; drained-mass applicability; rejects | calibrated scales and documented quality tests before release | kg; kg/kg | every batch | same period as included production | each finishing line and product specification | sum only conforming saleable net product; exclude packaging; retain product-specific moisture and salt results | scale calibration; laboratory report; release authorization; label specification |
-| `cp_packaging_and_finishing_utilities` | `finishing_and_packaging` | packaging, finishing electricity, and waste | bills of materials, issue records, meter or equipment log, waste records | packaging material and mass; returns; electricity; equipment time; product rejects; packaging scrap; destination | measured issue and return records; metering or documented calculation; waste weighing | kg; kWh | every batch or production day | same period as saleable output | each finishing line | normalize net packaging use and utility share to saleable net product; keep each material and destination separate | supplier specification; stock reconciliation; meter or equipment evidence; waste manifest |
+| `cp_reception_mass_and_state` | `raw_material_reception_and_preparation` | received and prepared cephalopod mass and state | batch receipt and transfer records | batch id; species group; origin; capture or aquaculture status; supplier; received mass; prepared mass; temperature; prior preservation; moisture result and basis | calibrated scales plus receiving and transfer logs. retain batch values, then mass-weight by saleable output; do not average incompatible material states without disclosure | kg; °C; kg/kg | every batch | representative production period, normally 12 consecutive months or the full campaign if shorter | each included site and line | per 1 kg reference flow | scale calibration; supplier documents; laboratory method; reconciliation sign-off |
+| `cp_preparation_utilities` | `raw_material_reception_and_preparation` | preparation water and electricity | meter, submeter, or equipment log | meter openings and closings; recirculation; equipment power; run time; batch allocation driver | direct metering preferred; otherwise documented engineering calculation. subtract documented recirculation only once and allocate shared use using measured time, mass throughput, or another disclosed driver | kg water; kWh | each batch or at least daily with justified allocation | same period as reference-product output | each included site and utility system | per 1 kg reference flow | meter calibration; invoices; equipment specifications; allocation worksheet |
+| `cp_residue_and_wastewater` | `raw_material_reception_and_preparation` | residues and wastewater | weigh tickets, discharge meter, treatment and destination records | residue type; mass; by-product or waste status; destination; water discharge; monitored load where available | weigh each batch or reconciled container; meter discharge or calculate site water balance. aggregate separately by material status and destination; link treatment datasets without merging unlike routes | kg | every batch or disposal event | same period as production | each site and treatment route | per 1 kg reference flow | scale or meter calibration; manifests; treatment invoices; water-balance reconciliation |
+| `cp_drying_batch_controls` | `route_specific_drying` | feed, dried output, moisture, salt, rejects, and operating controls | batch production and laboratory records | route id; feed and output mass; feed and output moisture with basis; salt content; time; temperature; humidity or equivalent control; rejects; rework | calibrated scales and documented test methods; retain route-control logs consistent with the Codex code. keep routes separate; aggregate only batches with the same declared technology and compatible product specification | kg; kg/kg; °C; h | every batch | representative production period by technology route | each dryer, line, or controlled drying area | per 1 kg reference flow | scale and sensor calibration; test reports; route log; release record |
+| `cp_drying_energy` | `route_specific_drying` | electricity and thermal energy by carrier | meters, fuel purchase and inventory, heat meter, equipment log | route id; electricity; fuel quantity; net calorific value; purchased heat; start and end inventory; run time; allocation driver | direct metering preferred; reconcile fuel inventory and invoices; document conversions. report each carrier separately; forbid duplicate fuel and delivered-heat accounting; disclose hybrid split | kWh; MJ; carrier unit | every batch or at least daily with batch allocation | same period as route-specific output | each dryer and energy system | per 1 kg reference flow | meter calibration; invoices; tank reconciliation; conversion source; allocation worksheet |
+| `cp_finished_product_release` | `finishing_and_packaging` | saleable net mass and required qualifiers | batch release, weigh, and laboratory records | batch id; dried-bulk input; saleable net mass; grade; moisture and basis; salt content; glaze declaration; drained-mass applicability; rejects | calibrated scales and documented quality tests before release. sum only conforming saleable net product; exclude packaging; retain product-specific moisture and salt results | kg; kg/kg | every batch | same period as included production | each finishing line and product specification | per 1 kg reference flow | scale calibration; laboratory report; release authorization; label specification |
+| `cp_packaging_and_finishing_utilities` | `finishing_and_packaging` | packaging, finishing electricity, and waste | bills of materials, issue records, meter or equipment log, waste records | packaging material and mass; returns; electricity; equipment time; product rejects; packaging scrap; destination | measured issue and return records; metering or documented calculation; waste weighing. normalize net packaging use and utility share to saleable net product; keep each material and destination separate | kg; kWh | every batch or production day | same period as saleable output | each finishing line | per 1 kg reference flow | supplier specification; stock reconciliation; meter or equipment evidence; waste manifest |
 
 ### Calculation Rules
 

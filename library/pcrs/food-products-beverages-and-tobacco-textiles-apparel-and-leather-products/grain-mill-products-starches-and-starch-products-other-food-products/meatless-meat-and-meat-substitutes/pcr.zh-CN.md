@@ -37,11 +37,15 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净可食用产品，不含包装质量 |
 | How well | 符合所声明的产品规格、组成、水分含量、食品安全放行状态、储存条件和预期烹饪用途 |
 | How long or cycle | 一个生产批次，归一化到 1 kg 工厂门参考；食品产品不赋予服务期限 |
-| reference_flow_link | 参考流是最后一个范围内后处理步骤后离开所声明工厂门的合格产品净质量；不得用含包装的总质量替代净产品质量 |
+| reference_flow_link | `pack_reference_product` |
+
+在包装和储存后放行时取 `pack_reference_product`。按保藏和储存损耗核对 `finish_reference_product` 与放行可食部分的净质量。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 工厂门处 1 kg 净可食用产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 无肉肉类和肉类替代品 `f072db26-a3e4-4979-b9ad-d883d280bfe6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +53,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | actual_product_name; route_family; principal_ingredient_or_species_and_tissue; product_format; net_moisture_content_or_solids_basis; market_state; storage_temperature_class; production_technology; geography; reference_period; packaging_configuration |
 
 构建前景数据包时，`必需限定信息` 中每一项都必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。对于培养肉，`principal_ingredient_or_species_and_tissue` 标识来源物种以及组织或细胞类型。对于植物基或传统路线，它标识主要配料和任何实质性蛋白来源。缺少必需限定信息时，参考流定义不完整。
+
+产品及交付条件　参考流是最后一个范围内后处理步骤后离开所声明工厂门的合格产品净质量；不得用含包装的总质量替代净产品质量
+
+计量口径　工厂门处 1 kg 净可食用产品
 
 ## 4. 计量与单位规则
 
@@ -107,14 +115,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“小麦粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -123,14 +133,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“豌豆蛋白浓缩物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Pea protein concentrate `218fc918-14a6-4085-bb6a-f8a52632c8d6`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -139,14 +151,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“大豆分离蛋白”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Soy protein isolate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -155,14 +169,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“马铃薯淀粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Potato starch `1acb7b11-0259-4f61-b05b-83f1f3f11eda`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -171,14 +187,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“木薯淀粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Cassava starch `00f8688a-9af4-40bf-95fd-8529f7bc70ce`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -187,14 +205,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“精炼植物油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -203,14 +223,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“豆腐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Tofu
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -219,14 +241,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天贝”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Tempeh
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -235,14 +259,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“面筋制品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Seitan
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -251,14 +277,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“合格培养细胞接种物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Qualified cultivated-cell inoculum
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -267,14 +295,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“一水葡萄糖”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Dextrose monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -283,14 +313,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“L-谷氨酰胺”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: L-glutamine
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -299,14 +331,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级盐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -315,14 +349,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“碳酸氢钠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -331,14 +367,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“胰岛素”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Insulin
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -347,14 +385,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“转铁蛋白”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Transferrin
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -363,14 +403,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级胶原支架”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Food-grade collagen scaffold
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -379,14 +421,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工艺水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -395,14 +439,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“去离子水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -411,14 +457,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级硫酸钙”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Food-grade calcium sulfate
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -427,14 +475,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级氯化镁”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Food-grade magnesium chloride
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -451,14 +501,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“热处理大豆浆”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Heat-treated soy slurry `fa4e7afd-e43c-4284-afd2-8af068c5eceb`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -467,14 +519,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制备植物蛋白混合物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Prepared plant-protein blend
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -483,14 +537,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“合格培养细胞接种物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Qualified cultivated-cell inoculum
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -499,14 +555,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制备直接配方混合物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Prepared direct-formulation blend
 - 流属性/单位: Mass / kg
 - 适用性: 仅在制备物料不经植物转化或培养细胞生产而直接进入后处理时适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_material_batch`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -517,14 +575,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“过滤残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -533,14 +593,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品残渣”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每单位物料制备输出。
+
 - 选定流: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每单位物料制备输出
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -557,14 +619,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“小麦粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -573,14 +637,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“豌豆蛋白浓缩物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Pea protein concentrate `218fc918-14a6-4085-bb6a-f8a52632c8d6`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -589,14 +655,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“大豆分离蛋白”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Soy protein isolate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -605,14 +673,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“马铃薯淀粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Potato starch `1acb7b11-0259-4f61-b05b-83f1f3f11eda`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -621,14 +691,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“木薯淀粉”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Cassava starch `00f8688a-9af4-40bf-95fd-8529f7bc70ce`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -637,14 +709,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“精炼植物油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -653,14 +727,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“豆腐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Tofu
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -669,14 +745,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天贝”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Tempeh
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -685,14 +763,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“面筋制品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Seitan
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -701,14 +781,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“热处理大豆浆”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Heat-treated soy slurry `fa4e7afd-e43c-4284-afd2-8af068c5eceb`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -717,14 +799,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“低于1 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -733,14 +817,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1–35 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -749,14 +835,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -765,14 +853,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV光伏电技术混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -781,14 +871,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -797,14 +889,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工业热水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Industrial hot water
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -813,14 +907,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“冷却水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -829,14 +925,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压缩空气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位: Volume / m3
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -845,14 +943,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天然气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -861,14 +961,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“柴油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -877,14 +979,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“液化石油气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -893,14 +997,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“木颗粒”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -917,14 +1023,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“组织化植物蛋白中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Textured plant-protein intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于产生该单一中间体的声明植物路线；替代路线输出不得重复作为同一批次定量参考。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -933,14 +1041,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压制豆凝乳中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Pressed soybean-curd intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于产生该单一中间体的声明植物路线；替代路线输出不得重复作为同一批次定量参考。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -949,14 +1059,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“发酵大豆饼”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Fermented soybean cake
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于产生该单一中间体的声明植物路线；替代路线输出不得重复作为同一批次定量参考。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -965,14 +1077,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“洗涤小麦面筋中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Washed wheat-gluten intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于产生该单一中间体的声明植物路线；替代路线输出不得重复作为同一批次定量参考。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_plant_conversion_batch`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -983,14 +1097,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“豆渣”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Bean pulp `e99c058b-8acc-4db6-b730-a1b6b04371b9`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -999,14 +1115,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品残渣”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1015,14 +1133,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“过滤残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1031,14 +1151,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品加工废水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克合格植物路线中间体。
+
 - 选定流: Food-processing wastewater
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克合格植物路线中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1055,14 +1177,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“合格培养细胞接种物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Qualified cultivated-cell inoculum
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1071,14 +1195,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“一水葡萄糖”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Dextrose monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1087,14 +1213,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“L-谷氨酰胺”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: L-glutamine
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1103,14 +1231,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级盐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1119,14 +1249,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“碳酸氢钠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1135,14 +1267,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“胰岛素”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Insulin
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1151,14 +1285,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“转铁蛋白”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Transferrin
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1167,14 +1303,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级胶原支架”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Food-grade collagen scaffold
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1183,14 +1321,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工艺水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1199,14 +1339,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“去离子水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1215,14 +1357,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“低于1 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1231,14 +1375,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1–35 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1247,14 +1393,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1263,14 +1411,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV光伏电技术混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1279,14 +1429,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1295,14 +1447,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工业热水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Industrial hot water
 - 流属性/单位: Energy / MJ
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1311,14 +1465,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“冷却水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1327,14 +1483,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压缩空气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位: Volume / m3
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1343,14 +1501,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天然气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1359,14 +1519,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“氧气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
 - 流属性/单位: Volume / m3
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1375,14 +1537,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“氮气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - 流属性/单位: Volume / m3
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1391,14 +1555,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级二氧化碳”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Food-grade carbon dioxide
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1415,14 +1581,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“收获的培养生物质”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Harvested cultivated biomass `b36f0fe8-8cac-4b68-b24a-a5ed52e54886`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_cultivated_batch`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1433,14 +1601,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“废培养基”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Spent culture medium
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1449,14 +1619,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“不合格培养细胞生物质”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Off-spec cultivated-cell biomass
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1465,14 +1637,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“废食品级支架”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Spent food-grade scaffold
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1481,14 +1655,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“一次性生物反应器塑料废物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Single-use bioreactor plastic waste
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1497,14 +1673,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“过滤残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每千克收获可食细胞或组织中间体。
+
 - 选定流: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每千克收获可食细胞或组织中间体
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `fao-who-cell-based-food-2023`
@@ -1521,14 +1699,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“组织化植物蛋白中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Textured plant-protein intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1537,14 +1717,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压制豆凝乳中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Pressed soybean-curd intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1553,14 +1735,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“发酵大豆饼”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Fermented soybean cake
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1569,14 +1753,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“洗涤小麦面筋中间体”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Washed wheat-gluten intermediate
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的植物基或传统路线且发生该单一交换时；纯培养路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1585,14 +1771,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“收获的培养生物质”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Harvested cultivated biomass `b36f0fe8-8cac-4b68-b24a-a5ed52e54886`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于声明的培养细胞路线且发生该单一交换时；纯植物路线批次记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1601,14 +1789,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工艺水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1617,14 +1807,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“精炼植物油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1633,14 +1825,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“甲基纤维素”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Methylcellulose
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1649,14 +1843,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“卡拉胶”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Carrageenan
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1665,14 +1861,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级盐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1681,14 +1879,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“维生素B12”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Vitamin B12
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1697,14 +1897,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“面包糠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Breadcrumb
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1713,14 +1915,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“纤维素香肠肠衣”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Cellulose sausage casing
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1729,14 +1933,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“碳酸氢钠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1745,14 +1951,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“低于1 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1761,14 +1969,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1–35 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1777,14 +1987,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1793,14 +2005,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV光伏电技术混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1809,14 +2023,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1825,14 +2041,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工业热水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Industrial hot water
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1841,14 +2059,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“冷却水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1857,14 +2077,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压缩空气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位: Volume / m3
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1873,14 +2095,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天然气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1889,14 +2113,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“柴油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1905,14 +2131,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“液化石油气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1929,14 +2157,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“无肉肉类及肉类替代品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于符合声明配方、路线、形态和市场状态的放行净可食产品；包装质量另计。
 - 数量规则: 恰好1 kg合格净可食产品
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_finishing_batch`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1947,14 +2177,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品残渣”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1963,14 +2195,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“肉类替代品修边料”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Meat-substitute product trimmings
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1979,14 +2213,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“面包糠涂层残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Breadcrumb coating residue
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1995,14 +2231,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品加工废水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克包装前合格净可食产品。
+
 - 选定流: Food-processing wastewater
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克包装前合格净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -2019,14 +2257,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“聚乙烯薄膜”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Polyethylene film `e64eb06c-6dc9-45f1-b003-3dc6c44b27e2`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2035,14 +2275,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“聚丙烯食品托盘”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Polypropylene food tray
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2051,14 +2293,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“聚对苯二甲酸乙二醇酯食品托盘”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Polyethylene terephthalate food tray
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2067,14 +2311,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“纸盒”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Paper box `12d5d744-7725-4dbc-b102-43c80547f777`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2083,14 +2329,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“纸标签”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Paper label `7b25a54f-baa6-4593-9670-4240a3315eed`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2099,14 +2347,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“铝箔”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Aluminium foil `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2115,14 +2365,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“玻璃罐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Glass jar `eca48ea8-ab83-444f-98b2-15ab82570c80`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2131,14 +2383,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“钢制食品罐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Steel food can `f09b782f-b3db-4b1e-8473-597edcc5b6d7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2147,14 +2401,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“木托盘”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Wood pallet `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2163,14 +2419,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“低于1 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2179,14 +2437,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1–35 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2195,14 +2455,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2211,14 +2473,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV光伏电技术混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2227,14 +2491,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制冷剂R134a”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Refrigerant R134a `a4facd51-1e5c-422e-8461-e9562c045164`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在维修记录显示补充该单一制冷剂时适用；替代制冷剂不得共用同一补充量。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2243,14 +2509,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制冷剂R404A”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Refrigerant R404A `76513c71-a148-484e-865f-2ab54afb4331`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在维修记录显示补充该单一制冷剂时适用；替代制冷剂不得共用同一补充量。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2259,14 +2527,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制冷剂R717”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Refrigerant R717
 - 流属性/单位: Mass / kg
 - 适用性: 仅在维修记录显示补充该单一制冷剂时适用；替代制冷剂不得共用同一补充量。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2275,14 +2545,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制冷剂R744”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Refrigerant R744
 - 流属性/单位: Mass / kg
 - 适用性: 仅在维修记录显示补充该单一制冷剂时适用；替代制冷剂不得共用同一补充量。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2299,14 +2571,20 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“无肉肉类及肉类替代品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
+计量依据　恰好1 kg合格净可食产品。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - 流属性/单位: Mass / kg
 - 适用性: 仅适用于符合声明配方、路线、形态和市场状态的放行净可食产品；包装质量另计。
-- 数量规则: 恰好1 kg合格净可食产品
+- 数量规则: 1 kg
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_packaging_storage`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2317,14 +2595,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“塑料包装废物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Plastic packaging waste `919351c4-3e25-4092-9934-73ecec021a3b`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2333,14 +2613,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“纸和纸板包装废物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Paper and cardboard packaging waste `a318022d-c960-4eb5-a81c-04a9c4dda7e4`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2349,14 +2631,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“破损包装肉类替代品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　每1千克工厂门净可食产品。
+
 - 选定流: Damaged packaged meatless-meat product
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 每1千克工厂门净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2373,14 +2657,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“低于1 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2389,14 +2675,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1–35 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2405,14 +2693,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV交流电消费混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2421,14 +2711,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“35–330 kV光伏电技术混合”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - 流属性/单位: Energy / kWh
 - 适用性: 仅用于该电压及供给情景的耗电；同一计量用电只能选择一个电压/供给情景，不得叠加替代情景。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2437,14 +2729,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“天然气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2453,14 +2747,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“柴油”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2469,14 +2765,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“液化石油气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2485,14 +2783,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“木颗粒”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在实际消耗该单一燃料时适用；每种不同燃料均保留为独立卡片。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 技术特定 (`technology_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2501,14 +2801,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“蒸汽”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2517,14 +2819,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工业热水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Industrial hot water
 - 流属性/单位: Energy / MJ
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2533,14 +2837,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“冷却水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2549,14 +2855,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“压缩空气”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位: Volume / m3
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2565,14 +2873,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“工艺水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2581,14 +2891,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“软化水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Softened water `f80e7700-5324-4c6f-b4db-686a84e4b274`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 分表计量消耗、维修日志数量或对生产批次的物理归属量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2597,14 +2909,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“氢氧化钠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2613,14 +2927,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“硝酸50%溶液”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Nitric acid, 50% solution `db613797-10b0-4252-b818-659b99ce85dd`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2629,14 +2945,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“过氧化氢50%溶液”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Hydrogen peroxide, 50% solution `afda772f-b130-4c32-9a89-c4e79ba4e0e8`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2645,14 +2963,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“次氯酸钠”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Sodium hypochlorite `28c4ca0f-c924-4d2a-93dd-b9ac93009d25`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2661,14 +2981,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“正磷酸”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Orthophosphoric acid `9102d985-3980-4e5d-a870-f5164ff2e977`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2677,14 +2999,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品级盐”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 根据批次和批号记录实测领用、消耗或转移质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 产品特定 (`product_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2703,14 +3027,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品加工废水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Food-processing wastewater
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2719,14 +3045,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“食品加工废水处理污泥”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Food-processing wastewater-treatment sludge
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2735,14 +3063,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“过滤残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2751,14 +3081,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“肉类替代品生产清洁残余物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Cleaning residue from meat-substitute production
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2767,14 +3099,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“废食品生产个人防护用品”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Used food-production personal protective equipment
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2783,14 +3117,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“塑料包装废物”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Plastic packaging waste `919351c4-3e25-4092-9934-73ecec021a3b`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在声明配方或操作中发生该单一交换时适用；否则记为不适用。
 - 数量规则: 按物料、水分状态和去向实测质量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_waste_coproduct`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2801,14 +3137,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“化石二氧化碳排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Carbon dioxide, fossil, to air, unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2817,14 +3155,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“化石甲烷排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Methane, fossil, to air, unspecified `08a91e70-3ddc-11dd-9610-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2833,14 +3173,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“一氧化二氮排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Dinitrogen monoxide to air, unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2849,14 +3191,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“氮氧化物排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Nitrogen oxides to air, unspecified
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2865,14 +3209,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“硫氧化物排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Sulfur oxides to air, unspecified `fe0acd60-3ddc-11dd-a207-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2881,14 +3227,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“粒径小于2.5 µm颗粒物排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Particulate matter, less than 2.5 µm, to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2897,14 +3245,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“氨排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Ammonia to air, unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2913,14 +3263,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“化学需氧量排放至水体（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Chemical oxygen demand to water, unspecified `e57fc631-2c77-457a-aa30-be79e357792b`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2929,14 +3281,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“总氮排放至淡水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Nitrogen, total, to freshwater `e1716164-e906-48e4-ad77-8f2ec4a9a4c5`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2945,14 +3299,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“总磷排放至淡水”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Phosphorus, total, to freshwater `f9df3107-6b59-4067-b920-3c61cf3630c7`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2961,14 +3317,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“1,1,1,2-四氟乙烷排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: 1,1,1,2-Tetrafluoroethane to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2977,14 +3335,16 @@ sync_with: pcr.en-US.md
 
 本卡片仅记录“制冷剂R404A排放至空气（未指定）”这一项原子交换；其数量、状态和去向不得与其他物质合并。
 
+原始记录基准　经因果归属和有记录分配后的每1千克净可食产品。
+
 - 选定流: Refrigerant R404A to air, unspecified
 - 流属性/单位: Mass / kg
 - 适用性: 仅在监测、物料衡算或经核实计算表明该单一污染物直接排入所述环境介质时适用。
 - 数量规则: 按污染物和受纳环境介质实测排放量或采用有记录的计算量
 - 数值来源模式: 前景记录 (`foreground_record`)
 - 适用范围: 场址特定 (`site_specific`)
-- 归一化基准: 经因果归属和有记录分配后的每1千克净可食产品
-- 基准类型: 过程输出 (`process_output`)
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录 (`collected_record`)
 - 采集协议: `cp_support_utilities`
 - 来源: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -3008,13 +3368,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch` | `material_preparation` | 采购和制备物料、细胞、培养基、支架、水及制备残余物 | 接收、库存领用、配方、秤量、浓度和转移记录 | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | 将接收和库存变动与批记录及校准秤或计量表记录核对 | kg 和所声明浓度基准 | 每个批号和批次 | 参考期内所有批次 | 每个范围内设施和制备线 | 经库存变动和退货后汇总接受的消耗；归一化前保留批号级追溯 | 校准记录；供应商规格；批次证书；库存核对；批次签核 |
-| `cp_plant_conversion_batch` | `plant_conversion` | 植物路线物料、公用工程、中间体和残余物 | 配方、批次、发酵、挤压、熟制、干燥、水和公用工程记录 | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | 使用批记录和分表；保留与技术身份相关的实际操作顺序和设定 | kg、kWh、MJ、h 和路线特定设定 | 每批；连续计量表按班次或批次分辨率 | 参考期内所有植物路线批次 | 每条纳入的植物转化线 | 只汇总相同产品和技术；除以合格中间体输出 | 仪表校准；批次放行；水分检验；生产日志；废物票据 |
-| `cp_cultivated_batch` | `cultivated_cell_production` | 细胞、培养基、支架、气体、公用工程、收获组织、废培养基和残余物 | 细胞库、培养基配方、生物反应器、收获、清洗和批次放行记录 | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | 将合格细胞库和培养基批号与设备日志、分表和收获测量关联 | kg、kWh、MJ、m3、h 和所声明细胞或固形物基准 | 每个培养和收获批次 | 参考期内所有培养路线批次 | 每个纳入的培养、分化、成熟和收获系统 | 保留阶段级数据；归一化前只汇总相同路线和设备状态 | 细胞库资质；培养基批记录；传感器校准；无菌和放行记录；质量平衡 |
-| `cp_finishing_batch` | `finishing_and_preservation` | 配方投入、后处理公用工程、合格产品和残余物 | 配方、秤量、成型、熟制、保藏、冷却、放行和返工记录 | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | 将领用配料和设备记录与校准净产品质量及质量放行核对 | kg、kWh、MJ、h 和过程特定设定 | 每个后处理批次 | 参考期内所有后处理批次 | 每条纳入的后处理线 | 只按已放行净可食用产品归一化；扣除包装和未解析待检库存 | 校准；配方控制；过程日志；放行证书；返工和废品处置 |
-| `cp_packaging_storage` | `packaging_and_storage` | 包装、包装单元、场内储存能源、制冷剂和储存损失 | 包装领用、包装单元、仓库、制冷和库存记录 | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | 核对包装库存和包装数量；计量储存能源，或按经核实设备和占用记录计算 | kg、数量、kWh、h 或 day | 每个包装批次；储存计量表至少每月 | 参考期内生产的完整门前停留期 | 每条包装线和使用的场内仓库 | 仅在不能直接分批计量时，按核实的质量-时间或托盘-时间分配储存 | 净含量检查；包装规格；计量记录；制冷剂服务日志；库存核对 |
-| `cp_support_utilities` | `facility_support` | 共用公用工程、清洗剂、废水、辅助废物和直接排放 | 公用工程发票和计量、卫生、废水、废物转移和排放记录 | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | 优先使用分表和卫生日志；将设施总量与已归属和未归属消耗核对 | 载能体特定单位、kg、m3、kWh 或 MJ | 按班次、批次或月份读表；每次卫生事件 | 包含与生产相关停机和换线的完整参考期 | 整个设施，并在可能时分离到产线 | 按因果关系归属到产线/批次，随后仅对未解析余额按第 7 节分配 | 仪表校准；发票；卫生验证；排放报告；废物联单；排放计算记录 |
-| `cp_waste_coproduct` | `all_processes` | 废物、返工、残余物和共产品 | 称重票据、容器、转移、销售和处理记录 | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | 按流和去向测量；核实由数量或体积进行的任何换算 | kg 并带水分基准；适用时采用去向特定服务单位 | 每次转移或发运 | 完整参考期 | 所有范围内过程和承包商 | 核对产生、内部返工、外部转移和储存量，不得重复计数 | 地磅或校准秤；转移联单；发票；处理证书；库存核对 |
+| `cp_material_batch` | `material_preparation` | 采购和制备物料、细胞、培养基、支架、水及制备残余物 | 接收、库存领用、配方、秤量、浓度和转移记录 | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | 将接收和库存变动与批记录及校准秤或计量表记录核对。经库存变动和退货后汇总接受的消耗；归一化前保留批号级追溯 | kg 和所声明浓度基准 | 每个批号和批次 | 参考期内所有批次 | 每个范围内设施和制备线 | 每 1 kg 参考流 | 校准记录；供应商规格；批次证书；库存核对；批次签核 |
+| `cp_plant_conversion_batch` | `plant_conversion` | 植物路线物料、公用工程、中间体和残余物 | 配方、批次、发酵、挤压、熟制、干燥、水和公用工程记录 | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | 使用批记录和分表；保留与技术身份相关的实际操作顺序和设定。只汇总相同产品和技术；除以合格中间体输出 | kg、kWh、MJ、h 和路线特定设定 | 每批；连续计量表按班次或批次分辨率 | 参考期内所有植物路线批次 | 每条纳入的植物转化线 | 每 1 kg 参考流 | 仪表校准；批次放行；水分检验；生产日志；废物票据 |
+| `cp_cultivated_batch` | `cultivated_cell_production` | 细胞、培养基、支架、气体、公用工程、收获组织、废培养基和残余物 | 细胞库、培养基配方、生物反应器、收获、清洗和批次放行记录 | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | 将合格细胞库和培养基批号与设备日志、分表和收获测量关联。保留阶段级数据；归一化前只汇总相同路线和设备状态 | kg、kWh、MJ、m3、h 和所声明细胞或固形物基准 | 每个培养和收获批次 | 参考期内所有培养路线批次 | 每个纳入的培养、分化、成熟和收获系统 | 每 1 kg 参考流 | 细胞库资质；培养基批记录；传感器校准；无菌和放行记录；质量平衡 |
+| `cp_finishing_batch` | `finishing_and_preservation` | 配方投入、后处理公用工程、合格产品和残余物 | 配方、秤量、成型、熟制、保藏、冷却、放行和返工记录 | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | 将领用配料和设备记录与校准净产品质量及质量放行核对。只按已放行净可食用产品归一化；扣除包装和未解析待检库存 | kg、kWh、MJ、h 和过程特定设定 | 每个后处理批次 | 参考期内所有后处理批次 | 每条纳入的后处理线 | 每 1 kg 参考流 | 校准；配方控制；过程日志；放行证书；返工和废品处置 |
+| `cp_packaging_storage` | `packaging_and_storage` | 包装、包装单元、场内储存能源、制冷剂和储存损失 | 包装领用、包装单元、仓库、制冷和库存记录 | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | 核对包装库存和包装数量；计量储存能源，或按经核实设备和占用记录计算。仅在不能直接分批计量时，按核实的质量-时间或托盘-时间分配储存 | kg、数量、kWh、h 或 day | 每个包装批次；储存计量表至少每月 | 参考期内生产的完整门前停留期 | 每条包装线和使用的场内仓库 | 每 1 kg 参考流 | 净含量检查；包装规格；计量记录；制冷剂服务日志；库存核对 |
+| `cp_support_utilities` | `facility_support` | 共用公用工程、清洗剂、废水、辅助废物和直接排放 | 公用工程发票和计量、卫生、废水、废物转移和排放记录 | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | 优先使用分表和卫生日志；将设施总量与已归属和未归属消耗核对。按因果关系归属到产线/批次，随后仅对未解析余额按第 7 节分配 | 载能体特定单位、kg、m3、kWh 或 MJ | 按班次、批次或月份读表；每次卫生事件 | 包含与生产相关停机和换线的完整参考期 | 整个设施，并在可能时分离到产线 | 每 1 kg 参考流 | 仪表校准；发票；卫生验证；排放报告；废物联单；排放计算记录 |
+| `cp_waste_coproduct` | `all_processes` | 废物、返工、残余物和共产品 | 称重票据、容器、转移、销售和处理记录 | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | 按流和去向测量；核实由数量或体积进行的任何换算。核对产生、内部返工、外部转移和储存量，不得重复计数 | kg 并带水分基准；适用时采用去向特定服务单位 | 每次转移或发运 | 完整参考期 | 所有范围内过程和承包商 | 每 1 kg 参考流 | 地磅或校准秤；转移联单；发票；处理证书；库存核对 |
 
 ### 计算规则
 
@@ -3026,6 +3386,8 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 每个过程和前景总计 | balance_gap = total_mass_inputs - total_mass_outputs - measured_direct_mass_emissions；显式列出产品含水、蒸发、废水、库存变动和水分基准换算 | all mass inputs; products; co-products; wastes; wastewater; mass emissions; stock change; moisture conversions | 带符号的 kg 差额及占投入质量百分比；报告时不虚构通过阈值 | `eu-environmental-footprint-2021` |
 | `calc_shared_support` | 设施辅助 | assigned_support = directly_metered_support + unresolved_support × documented_allocation_factor；所有接收者的分配因子总和必须为一 | facility total; direct meters; operating records; allocation basis | 分配至每批次的公用工程或辅助数量 | `eu-environmental-footprint-2021` |
 | `calc_allocation_factor` | 多输出过程 | factor_i = documented_physical_or_other_basis_i / sum(documented_basis_all_outputs)；只把同一因子用于不可分离的投入和输出，并保留未分配的直接记录 | co-product quantities; causal basis; price or other basis where approved | 各输出的分配因子和已分配清单 | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 按储存后最终放行的 `pack_reference_product` 申报。根据保藏和储存损耗核对 `finish_reference_product` 与放行可食部分的净质量。放行产品只计一次。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

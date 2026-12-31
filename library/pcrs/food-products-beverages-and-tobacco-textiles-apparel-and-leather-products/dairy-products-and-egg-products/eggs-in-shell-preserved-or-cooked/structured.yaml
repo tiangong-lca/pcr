@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific untreated-shell-egg data when available; otherwise use a geographically and technologically representative upstream dataset and disclose the substitution"
   disclosure: "Declare species, source geography, incoming grade/condition, treatment route, route share, treatment validation basis, cleaning route, package format, storage condition, losses, and any excluded or shared operation"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Eggs, in shell, preserved or cooked"
     uuid: ""
@@ -150,7 +150,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg final marketable eggs in shell"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -169,7 +169,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg final marketable eggs in shell"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -187,14 +187,14 @@ process_inventory:
           name: "Accepted graded bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass accepted for cleaning or direct treatment after sorting and grading."
+          description: "Record the mass accepted for cleaning or direct treatment after sorting and grading. Source basis — per receiving process output."
           amount:
             expression: "Measured accepted mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receiving process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receipt_grading_records
@@ -207,14 +207,14 @@ process_inventory:
           name: "Broken or leaking bird egg waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected eggs whose contents remain with the broken or leaking egg waste stream."
+          description: "Record rejected eggs whose contents remain with the broken or leaking egg waste stream. Source basis — per receiving process output."
           amount:
             expression: "Measured rejected mass sent to the declared waste treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receiving process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receipt_grading_records
@@ -226,14 +226,14 @@ process_inventory:
           name: "Bird eggshell waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record shell fragments collected separately from broken egg contents."
+          description: "Record shell fragments collected separately from broken egg contents. Source basis — per receiving process output."
           amount:
             expression: "Measured separately collected shell-fragment mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receiving process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receipt_grading_records
@@ -250,14 +250,14 @@ process_inventory:
           name: "Accepted graded bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record accepted eggs entering the declared dry or wet cleaning route."
+          description: "Record accepted eggs entering the declared dry or wet cleaning route. Source basis — per cleaning process output."
           amount:
             expression: "Measured mass entering cleaning"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_material_records
@@ -269,14 +269,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include only for a permitted wet-cleaning route; record make-up and rinse water crossing the process boundary."
+          description: "Include only for a permitted wet-cleaning route; record make-up and rinse water crossing the process boundary. Source basis — per cleaning process output."
           amount:
             expression: "Metered wash and rinse water input"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_material_records
@@ -288,14 +288,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by dry-cleaning equipment or wet-washing, pumping, sanitising, and drying equipment."
+          description: "Record electricity used by dry-cleaning equipment or wet-washing, pumping, sanitising, and drying equipment. Source basis — per cleaning process output."
           amount:
             expression: "Metered electricity assigned to cleaning"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_utility_records
@@ -306,14 +306,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include only when steam crosses the cleaning boundary for water heating."
+          description: "Include only when steam crosses the cleaning boundary for water heating. Source basis — per cleaning process output."
           amount:
             expression: "Metered or calculated delivered steam energy assigned to cleaning"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_utility_records
@@ -324,14 +324,14 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when the facility formulation uses sodium hydroxide as the egg-compatible alkaline detergent."
+          description: "Include only when the facility formulation uses sodium hydroxide as the egg-compatible alkaline detergent. Source basis — per cleaning process output."
           amount:
             expression: "Measured active sodium hydroxide charged to wash solution"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_material_records
@@ -343,14 +343,14 @@ process_inventory:
           name: "Sodium hypochlorite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when sodium hypochlorite is the approved shell sanitiser used by the facility."
+          description: "Include only when sodium hypochlorite is the approved shell sanitiser used by the facility. Source basis — per cleaning process output."
           amount:
             expression: "Measured active sodium hypochlorite charged to sanitising solution"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_material_records
@@ -362,14 +362,14 @@ process_inventory:
           name: "Food-grade mineral oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include when a food-grade mineral-oil coating is applied after dry cleaning or washing."
+          description: "Include when a food-grade mineral-oil coating is applied after dry cleaning or washing. Source basis — per cleaning process output."
           amount:
             expression: "Measured oil make-up applied to eggs"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_material_records
@@ -387,14 +387,14 @@ process_inventory:
           name: "Cleaned bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record eggs leaving cleaning after dry cleaning or washing, sanitising, drying, and optional oiling."
+          description: "Record eggs leaving cleaning after dry cleaning or washing, sanitising, drying, and optional oiling. Source basis — per cleaning process output."
           amount:
             expression: "Measured accepted mass leaving cleaning"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_output_records
@@ -407,14 +407,14 @@ process_inventory:
           name: "Egg-wash wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater transferred to onsite or offsite treatment; do not combine it with sludge."
+          description: "Record wastewater transferred to onsite or offsite treatment; do not combine it with sludge. Source basis — per cleaning process output."
           amount:
             expression: "Metered wastewater leaving the cleaning process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_output_records
@@ -425,14 +425,14 @@ process_inventory:
           name: "Egg-wash sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record settled or filtered solids removed from egg-wash water as a separate waste stream."
+          description: "Record settled or filtered solids removed from egg-wash water as a separate waste stream. Source basis — per cleaning process output."
           amount:
             expression: "Measured wet mass, with dry-matter fraction disclosed"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_output_records
@@ -443,14 +443,14 @@ process_inventory:
           name: "Broken bird egg waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record eggs broken during cleaning whose contents remain in the rejected waste stream."
+          description: "Record eggs broken during cleaning whose contents remain in the rejected waste stream. Source basis — per cleaning process output."
           amount:
             expression: "Measured rejected mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_output_records
@@ -462,14 +462,14 @@ process_inventory:
           name: "Bird eggshell waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separately collected shell fragments from cleaning breakage."
+          description: "Record separately collected shell fragments from cleaning breakage. Source basis — per cleaning process output."
           amount:
             expression: "Measured shell-fragment mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per cleaning process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_output_records
@@ -486,14 +486,14 @@ process_inventory:
           name: "Prepared bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record eggs entering the declared in-shell cooking, pasteurization, or preservation route."
+          description: "Record eggs entering the declared in-shell cooking, pasteurization, or preservation route. Source basis — per treatment process output."
           amount:
             expression: "Measured mass entering the treatment route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_recipe_records
@@ -506,14 +506,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include water charged to a hot-water cooking or moist-heat pasteurization system."
+          description: "Include water charged to a hot-water cooking or moist-heat pasteurization system. Source basis — per treatment process output."
           amount:
             expression: "Metered make-up water charged to treatment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_utility_records
@@ -525,14 +525,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by heaters, microwave or radio-frequency equipment, pumps, conveyors, mixers, and controls."
+          description: "Record electricity used by heaters, microwave or radio-frequency equipment, pumps, conveyors, mixers, and controls. Source basis — per treatment process output."
           amount:
             expression: "Metered electricity assigned to the declared treatment route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_utility_records
@@ -544,14 +544,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include delivered steam only when it crosses the treatment boundary."
+          description: "Include delivered steam only when it crosses the treatment boundary. Source basis — per treatment process output."
           amount:
             expression: "Metered or calculated delivered steam energy"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_treatment_utility_records
@@ -563,14 +563,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include natural gas combusted onsite for treatment heat; do not combine it with other fuels."
+          description: "Include natural gas combusted onsite for treatment heat; do not combine it with other fuels. Source basis — per treatment process output."
           amount:
             expression: "Metered natural-gas consumption on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_utility_records
@@ -582,14 +582,14 @@ process_inventory:
           name: "Liquefied petroleum gas"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Include liquefied petroleum gas combusted onsite; do not combine it with natural gas."
+          description: "Include liquefied petroleum gas combusted onsite; do not combine it with natural gas. Source basis — per treatment process output."
           amount:
             expression: "Metered LPG consumption on the declared heating-value basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_utility_records
@@ -600,14 +600,14 @@ process_inventory:
           name: "Sodium silicate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only for a declared sodium-silicate preservation bath or coating route."
+          description: "Include only for a declared sodium-silicate preservation bath or coating route. Source basis — per treatment process output."
           amount:
             expression: "Measured sodium silicate charged, expressed on the declared commercial-product or active-mass basis"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_treatment_recipe_records
@@ -618,14 +618,14 @@ process_inventory:
           name: "Calcium hydroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when calcium hydroxide is charged to the declared alkaline preservation recipe."
+          description: "Include only when calcium hydroxide is charged to the declared alkaline preservation recipe. Source basis — per treatment process output."
           amount:
             expression: "Measured calcium hydroxide charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_recipe_records
@@ -636,14 +636,14 @@ process_inventory:
           name: "Sodium chloride"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when sodium chloride is charged to the declared preservation recipe."
+          description: "Include only when sodium chloride is charged to the declared preservation recipe. Source basis — per treatment process output."
           amount:
             expression: "Measured sodium chloride charged"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_recipe_records
@@ -654,14 +654,14 @@ process_inventory:
           name: "Food-grade mineral oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when oil coating is the declared preservation treatment rather than a cleaning after-step."
+          description: "Include only when oil coating is the declared preservation treatment rather than a cleaning after-step. Source basis — per treatment process output."
           amount:
             expression: "Measured mineral-oil make-up applied"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_recipe_records
@@ -679,14 +679,14 @@ process_inventory:
           name: "Treated bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming eggs leaving the declared treatment with their shell retained."
+          description: "Record conforming eggs leaving the declared treatment with their shell retained. Source basis — per treatment process output."
           amount:
             expression: "Measured conforming treated mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_output_records
@@ -700,14 +700,14 @@ process_inventory:
           name: "In-shell egg treatment wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record spent thermal-treatment water or aqueous preservation liquor transferred for treatment."
+          description: "Record spent thermal-treatment water or aqueous preservation liquor transferred for treatment. Source basis — per treatment process output."
           amount:
             expression: "Metered wastewater leaving treatment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_output_records
@@ -718,14 +718,14 @@ process_inventory:
           name: "In-shell egg treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record settled solids from a preservation bath or treatment-water system separately from wastewater."
+          description: "Record settled solids from a preservation bath or treatment-water system separately from wastewater. Source basis — per treatment process output."
           amount:
             expression: "Measured wet mass, with dry-matter fraction disclosed"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_output_records
@@ -736,14 +736,14 @@ process_inventory:
           name: "Broken treated bird egg waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record nonconforming eggs broken during treatment whose contents remain with the waste."
+          description: "Record nonconforming eggs broken during treatment whose contents remain with the waste. Source basis — per treatment process output."
           amount:
             expression: "Measured rejected mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_output_records
@@ -754,14 +754,14 @@ process_inventory:
           name: "Bird eggshell waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separately collected shell fragments from treatment breakage."
+          description: "Record separately collected shell fragments from treatment breakage. Source basis — per treatment process output."
           amount:
             expression: "Measured shell-fragment mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_output_records
@@ -773,14 +773,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include only for onsite natural-gas or LPG combustion and exclude upstream fuel-production emissions."
+          description: "Include only for onsite natural-gas or LPG combustion and exclude upstream fuel-production emissions. Source basis — per treatment process output."
           amount:
             expression: "Measured stack release or calculated from metered fuel and a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_combustion_emissions
@@ -791,14 +791,14 @@ process_inventory:
           name: "Carbon monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include measured or factor-calculated carbon monoxide as its own direct emission."
+          description: "Include measured or factor-calculated carbon monoxide as its own direct emission. Source basis — per treatment process output."
           amount:
             expression: "Measured stack release or calculated from metered fuel and a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_combustion_emissions
@@ -809,14 +809,14 @@ process_inventory:
           name: "Nitrogen oxides, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include measured or factor-calculated nitrogen oxides as its own direct emission."
+          description: "Include measured or factor-calculated nitrogen oxides as its own direct emission. Source basis — per treatment process output."
           amount:
             expression: "Measured stack release or calculated from metered fuel and a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_combustion_emissions
@@ -827,14 +827,14 @@ process_inventory:
           name: "Methane, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include measured or factor-calculated unburned fossil methane as its own direct emission."
+          description: "Include measured or factor-calculated unburned fossil methane as its own direct emission. Source basis — per treatment process output."
           amount:
             expression: "Measured stack release or calculated from metered fuel and a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_combustion_emissions
@@ -845,14 +845,14 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include measured or factor-calculated particulate matter at or below 2.5 micrometres as its own direct emission."
+          description: "Include measured or factor-calculated particulate matter at or below 2.5 micrometres as its own direct emission. Source basis — per treatment process output."
           amount:
             expression: "Measured stack release or calculated from metered fuel and a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per treatment process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_combustion_emissions
@@ -867,14 +867,14 @@ process_inventory:
           name: "Hot treated bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record heat-treated eggs entering the cooling operation."
+          description: "Record heat-treated eggs entering the cooling operation. Source basis — per cooling process output."
           amount:
             expression: "Measured mass entering cooling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -885,14 +885,14 @@ process_inventory:
           name: "Cooling water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Include water crossing the boundary in immersion, spray, or once-through cooling."
+          description: "Include water crossing the boundary in immersion, spray, or once-through cooling. Source basis — per cooling process output."
           amount:
             expression: "Metered make-up water supplied to cooling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -903,14 +903,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by chillers, pumps, fans, conveyors, and controls."
+          description: "Record electricity used by chillers, pumps, fans, conveyors, and controls. Source basis — per cooling process output."
           amount:
             expression: "Metered electricity assigned to cooling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -921,14 +921,14 @@ process_inventory:
           name: "Ammonia, anhydrous"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when the cooling system uses R-717 ammonia."
+          description: "Include only when the cooling system uses R-717 ammonia. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance make-up assigned to cooling equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -939,14 +939,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when the cooling system uses HFC-134a."
+          description: "Include only when the cooling system uses HFC-134a. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance make-up assigned to cooling equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -957,14 +957,14 @@ process_inventory:
           name: "Refrigerant R-404A"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when the cooling system uses the R-404A refrigerant blend."
+          description: "Include only when the cooling system uses the R-404A refrigerant blend. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance make-up assigned to cooling equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -981,14 +981,14 @@ process_inventory:
           name: "Cooled treated bird eggs in shell"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming treated eggs leaving cooling at the declared temperature."
+          description: "Record conforming treated eggs leaving cooling at the declared temperature. Source basis — per cooling process output."
           amount:
             expression: "Measured mass leaving cooling"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -1001,14 +1001,14 @@ process_inventory:
           name: "Egg-cooling wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record cooling water discharged to onsite or offsite treatment."
+          description: "Record cooling water discharged to onsite or offsite treatment. Source basis — per cooling process output."
           amount:
             expression: "Metered wastewater leaving cooling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cooling_records
@@ -1020,14 +1020,14 @@ process_inventory:
           name: "Ammonia, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only R-717 leakage assigned to cooling equipment."
+          description: "Record only R-717 leakage assigned to cooling equipment. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -1038,14 +1038,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only HFC-134a leakage assigned to cooling equipment."
+          description: "Record only HFC-134a leakage assigned to cooling equipment. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -1056,14 +1056,14 @@ process_inventory:
           name: "Refrigerant R-404A, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only R-404A blend leakage assigned to cooling equipment."
+          description: "Record only R-404A blend leakage assigned to cooling equipment. Source basis — per cooling process output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per cooling process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cooling_refrigerant_balance
@@ -1078,14 +1078,14 @@ process_inventory:
           name: "Treated bird eggs in shell ready for packing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record treated eggs entering packing, whether cooled or held under another validated condition."
+          description: "Record treated eggs entering packing, whether cooled or held under another validated condition. Source basis — per final product output."
           amount:
             expression: "Measured mass entering packing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1096,14 +1096,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by packing, coding, check-weighing, and conveying equipment."
+          description: "Record electricity used by packing, coding, check-weighing, and conveying equipment. Source basis — per final product output."
           amount:
             expression: "Metered electricity assigned to packing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_energy_records
@@ -1114,13 +1114,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity used by the declared storage room, refrigeration, fans, lighting, and controls."
+          description: "Record electricity used by the declared storage room, refrigeration, fans, lighting, and controls. Source basis — per final product output."
           amount:
             expression: "Metered storage electricity allocated by occupied capacity and storage time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1133,14 +1133,14 @@ process_inventory:
           name: "Molded-pulp egg tray"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include the net mass of molded-pulp trays incorporated into the delivered package."
+          description: "Include the net mass of molded-pulp trays incorporated into the delivered package. Source basis — per final product output."
           amount:
             expression: "Count multiplied by supplier mass per tray, reconciled to purchase records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_records
@@ -1151,14 +1151,14 @@ process_inventory:
           name: "Corrugated fiberboard box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include the net mass of corrugated boxes incorporated into the delivered package."
+          description: "Include the net mass of corrugated boxes incorporated into the delivered package. Source basis — per final product output."
           amount:
             expression: "Count multiplied by supplier mass per box, reconciled to purchase records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_records
@@ -1169,14 +1169,14 @@ process_inventory:
           name: "Polyethylene terephthalate egg carton"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only for a polyethylene-terephthalate carton format."
+          description: "Include only for a polyethylene-terephthalate carton format. Source basis — per final product output."
           amount:
             expression: "Count multiplied by supplier mass per carton, reconciled to purchase records"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_records
@@ -1187,14 +1187,14 @@ process_inventory:
           name: "Polyethylene packaging film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when polyethylene film is applied to the finished package."
+          description: "Include only when polyethylene film is applied to the finished package. Source basis — per final product output."
           amount:
             expression: "Issued film mass minus separately measured scrap"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_records
@@ -1205,14 +1205,14 @@ process_inventory:
           name: "Paper label"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include paper labels affixed to the delivered package."
+          description: "Include paper labels affixed to the delivered package. Source basis — per final product output."
           amount:
             expression: "Label count multiplied by supplier mass per label"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_material_records
@@ -1223,14 +1223,14 @@ process_inventory:
           name: "Water-based acrylic adhesive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when this adhesive is applied onsite to package labels."
+          description: "Include only when this adhesive is applied onsite to package labels. Source basis — per final product output."
           amount:
             expression: "Measured adhesive make-up consumed, with water content disclosed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_material_records
@@ -1241,13 +1241,13 @@ process_inventory:
           name: "Ammonia, anhydrous"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when pre-dispatch storage uses R-717 ammonia."
+          description: "Include only when pre-dispatch storage uses R-717 ammonia. Source basis — per final product output."
           amount:
             expression: "Inventory-balance make-up assigned to storage refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1259,13 +1259,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when pre-dispatch storage uses HFC-134a."
+          description: "Include only when pre-dispatch storage uses HFC-134a. Source basis — per final product output."
           amount:
             expression: "Inventory-balance make-up assigned to storage refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1277,13 +1277,13 @@ process_inventory:
           name: "Refrigerant R-404A"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Include only when pre-dispatch storage uses the R-404A refrigerant blend."
+          description: "Include only when pre-dispatch storage uses the R-404A refrigerant blend. Source basis — per final product output."
           amount:
             expression: "Inventory-balance make-up assigned to storage refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1301,13 +1301,13 @@ process_inventory:
           name: "Eggs, in shell, preserved or cooked"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record net marketable mass of preserved or cooked eggs retaining their shell at the facility gate."
+          description: "Record net marketable mass of preserved or cooked eggs retaining their shell at the facility gate. Output measurement — 1 kg reference product."
           amount:
-            expression: "1 kg reference product"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "source_rule"
@@ -1320,14 +1320,14 @@ process_inventory:
           name: "Molded-pulp packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record offcuts and rejected molded-pulp trays separately."
+          description: "Record offcuts and rejected molded-pulp trays separately. Source basis — per final product output."
           amount:
             expression: "Measured scrap mass sent to the declared treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1338,14 +1338,14 @@ process_inventory:
           name: "Corrugated fiberboard packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record corrugated box offcuts and rejects separately."
+          description: "Record corrugated box offcuts and rejects separately. Source basis — per final product output."
           amount:
             expression: "Measured scrap mass sent to the declared treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1356,14 +1356,14 @@ process_inventory:
           name: "Polyethylene terephthalate packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected PET cartons separately from other packaging scrap."
+          description: "Record rejected PET cartons separately from other packaging scrap. Source basis — per final product output."
           amount:
             expression: "Measured scrap mass sent to the declared treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1374,14 +1374,14 @@ process_inventory:
           name: "Polyethylene packaging film waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record polyethylene film trim and rejects separately from PET and fibre packaging."
+          description: "Record polyethylene film trim and rejects separately from PET and fibre packaging. Source basis — per final product output."
           amount:
             expression: "Measured scrap mass sent to the declared treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1392,14 +1392,14 @@ process_inventory:
           name: "Broken treated bird egg waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record damaged eggs whose contents remain with the rejected product."
+          description: "Record damaged eggs whose contents remain with the rejected product. Source basis — per final product output."
           amount:
             expression: "Measured rejected mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1410,14 +1410,14 @@ process_inventory:
           name: "Bird eggshell waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separately collected shell fragments from packing or storage breakage."
+          description: "Record separately collected shell fragments from packing or storage breakage. Source basis — per final product output."
           amount:
             expression: "Measured shell-fragment mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_output_records
@@ -1429,13 +1429,13 @@ process_inventory:
           name: "Ammonia, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only R-717 leakage assigned to pre-dispatch storage."
+          description: "Record only R-717 leakage assigned to pre-dispatch storage. Source basis — per final product output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1447,13 +1447,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only HFC-134a leakage assigned to pre-dispatch storage."
+          description: "Record only HFC-134a leakage assigned to pre-dispatch storage. Source basis — per final product output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1465,13 +1465,13 @@ process_inventory:
           name: "Refrigerant R-404A, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record only R-404A blend leakage assigned to pre-dispatch storage."
+          description: "Record only R-404A blend leakage assigned to pre-dispatch storage. Source basis — per final product output."
           amount:
             expression: "Inventory-balance refrigerant loss"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per final product output"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1511,192 +1511,192 @@ dataset_production:
       flow_role: "received, accepted, broken-egg, and shell-fragment mass"
       record_type: "weighbridge, scale, grader, and rejection log"
       raw_fields: "lot_id; species; supplier; incoming_condition; received_mass; accepted_mass; broken_egg_mass; shell_fragment_mass"
-      collection_method: "Calibrated weighing reconciled to lot and grader records"
+      collection_method: "Calibrated weighing reconciled to lot and grader records. sum by lot, then normalize to final conforming mass"
       unit: "kg"
       frequency: "each lot"
       temporal_coverage: "representative continuous production period"
       site_scope: "all included receiving lines"
-      aggregation_rule: "sum by lot, then normalize to final conforming mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; lot reconciliation; rejection disposition"
     - protocol_id: cp_receiving_electricity
       process_id: "egg_receiving_grading"
       flow_role: "electricity"
       record_type: "submeter or equipment log"
       raw_fields: "meter_start; meter_end; production_time; lot_id"
-      collection_method: "Submeter preferred; otherwise rated-load calculation with runtime"
+      collection_method: "Submeter preferred; otherwise rated-load calculation with runtime. subtract idle baseline and allocate by processed mass"
       unit: "kWh"
       frequency: "each shift or lot"
       temporal_coverage: "same period as production mass"
       site_scope: "all included receiving/grading equipment"
-      aggregation_rule: "subtract idle baseline and allocate by processed mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration or equipment rating and runtime log"
     - protocol_id: cp_cleaning_material_records
       process_id: "shell_cleaning"
       flow_role: "eggs, water, detergent, sanitiser, and oil"
       record_type: "batch sheet, flow meter, dosing log, and scale"
       raw_fields: "route; egg_mass_in; water_in; chemical_product_mass; active_fraction; oil_mass"
-      collection_method: "Meter or weigh each charged material; retain formulation and approval record"
+      collection_method: "Meter or weigh each charged material; retain formulation and approval record. sum actual route inputs and normalize to cleaned output"
       unit: "kg or m3"
       frequency: "each batch or shift"
       temporal_coverage: "same period as cleaning output"
       site_scope: "each cleaning line"
-      aggregation_rule: "sum actual route inputs and normalize to cleaned output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; supplier specification; dosing verification"
     - protocol_id: cp_cleaning_utility_records
       process_id: "shell_cleaning"
       flow_role: "electricity and steam"
       record_type: "utility submeter and steam log"
       raw_fields: "electricity; steam_mass; pressure; temperature; condensate_return"
-      collection_method: "Meter utilities and calculate delivered steam energy from recorded state"
+      collection_method: "Meter utilities and calculate delivered steam energy from recorded state. subtract idle use and normalize to cleaned output"
       unit: "kWh or MJ"
       frequency: "each shift"
       temporal_coverage: "same period as cleaning output"
       site_scope: "each cleaning line"
-      aggregation_rule: "subtract idle use and normalize to cleaned output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "utility invoices; meter calibration; steam-state record"
     - protocol_id: cp_cleaning_output_records
       process_id: "shell_cleaning"
       flow_role: "cleaned eggs, wastewater, sludge, broken eggs, and shell fragments"
       record_type: "scale, effluent meter, filter/sludge log, and rejection log"
       raw_fields: "cleaned_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass"
-      collection_method: "Measure each output separately and retain treatment destination"
+      collection_method: "Measure each output separately and retain treatment destination. mass/volume totals normalized to cleaned output"
       unit: "kg or m3"
       frequency: "each batch or shift"
       temporal_coverage: "same period as cleaning inputs"
       site_scope: "each cleaning line"
-      aggregation_rule: "mass/volume totals normalized to cleaned output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "balance reconciliation; destination ticket; sampling record"
     - protocol_id: cp_treatment_recipe_records
       process_id: "in_shell_treatment"
       flow_role: "eggs and preservation recipe inputs"
       record_type: "treatment batch record and formulation sheet"
       raw_fields: "route; egg_mass_in; chemical_product_mass; active_fraction; oil_mass; recipe_id"
-      collection_method: "Weigh each charge and link to the declared treatment route"
+      collection_method: "Weigh each charge and link to the declared treatment route. sum by route and normalize to treated output"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "same period as treated output"
       site_scope: "each treatment line"
-      aggregation_rule: "sum by route and normalize to treated output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales; approved recipe; lot traceability"
     - protocol_id: cp_treatment_utility_records
       process_id: "in_shell_treatment"
       flow_role: "water, electricity, steam, natural gas, and LPG"
       record_type: "flow meter, submeter, fuel meter, and batch controller"
       raw_fields: "water; electricity; steam_mass; steam_state; natural_gas; lpg; heating_value_basis; route; batch_id"
-      collection_method: "Meter each utility and fuel separately"
+      collection_method: "Meter each utility and fuel separately. convert consistently and normalize by route output"
       unit: "m3, kWh, MJ, or fuel purchase unit"
       frequency: "each batch or shift"
       temporal_coverage: "same period as treated output"
       site_scope: "each treatment line and heat source"
-      aggregation_rule: "convert consistently and normalize by route output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; controller record"
     - protocol_id: cp_treatment_output_records
       process_id: "in_shell_treatment"
       flow_role: "treated eggs, wastewater, sludge, broken eggs, and shell fragments"
       record_type: "scale, effluent meter, sludge log, and rejection log"
       raw_fields: "treated_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass"
-      collection_method: "Measure outputs separately and record destination"
+      collection_method: "Measure outputs separately and record destination. sum by route and normalize to treated output"
       unit: "kg or m3"
       frequency: "each batch"
       temporal_coverage: "same period as treatment inputs"
       site_scope: "each treatment line"
-      aggregation_rule: "sum by route and normalize to treated output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "mass balance; treatment record; destination ticket"
     - protocol_id: cp_direct_combustion_emissions
       process_id: "in_shell_treatment"
       flow_role: "direct combustion emissions"
       record_type: "stack test or fuel-factor calculation"
       raw_fields: "fuel_type; fuel_quantity; heating_value_basis; emission_factor; factor_source; measured_concentration; flue_gas_volume"
-      collection_method: "Prefer representative stack measurement; otherwise use documented fuel-specific factors"
+      collection_method: "Prefer representative stack measurement; otherwise use documented fuel-specific factors. calculate each pollutant separately and normalize to treatment output"
       unit: "kg"
       frequency: "test campaign plus each production period"
       temporal_coverage: "representative operating states"
       site_scope: "each onsite combustor"
-      aggregation_rule: "calculate each pollutant separately and normalize to treatment output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "stack report or factor source; fuel-meter reconciliation"
     - protocol_id: cp_cooling_records
       process_id: "post_treatment_cooling"
       flow_role: "eggs, water, electricity, wastewater, and outlet temperature"
       record_type: "batch log, flow meter, submeter, and temperature recorder"
       raw_fields: "egg_mass_in; egg_mass_out; water_in; wastewater_out; electricity; inlet_temperature; outlet_temperature; time"
-      collection_method: "Meter utilities and masses; continuously record critical time-temperature values"
+      collection_method: "Meter utilities and masses; continuously record critical time-temperature values. normalize to cooled output"
       unit: "kg, m3, kWh, °C, and time"
       frequency: "each batch"
       temporal_coverage: "all cooling batches in reporting period"
       site_scope: "each cooling system"
-      aggregation_rule: "normalize to cooled output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated temperature recorder; meter calibration; batch release record"
     - protocol_id: cp_cooling_refrigerant_balance
       process_id: "post_treatment_cooling"
       flow_role: "refrigerant make-up and release"
       record_type: "refrigerant inventory and service log"
       raw_fields: "refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis"
-      collection_method: "Annual or campaign mass balance by named refrigerant and equipment"
+      collection_method: "Annual or campaign mass balance by named refrigerant and equipment. loss = opening + additions - recoveries - closing; allocate by causal equipment use"
       unit: "kg"
       frequency: "each service event and reporting period"
       temporal_coverage: "full reporting period"
       site_scope: "cooling equipment only"
-      aggregation_rule: "loss = opening + additions - recoveries - closing; allocate by causal equipment use"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "service invoices; recovery records; charge verification"
     - protocol_id: cp_packaging_material_records
       process_id: "packing_and_storage"
       flow_role: "each packaging component"
       record_type: "purchase, issue, bill-of-material, and supplier mass record"
       raw_fields: "component_identity; count; unit_mass; issued_mass; returned_mass; scrap_mass"
-      collection_method: "Weigh or count each component separately and reconcile to inventory"
+      collection_method: "Weigh or count each component separately and reconcile to inventory. incorporated mass = issued - returned - scrap"
       unit: "kg"
       frequency: "each lot or shift"
       temporal_coverage: "same period as final product"
       site_scope: "all included packing lines"
-      aggregation_rule: "incorporated mass = issued - returned - scrap"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier specification; stock reconciliation; scale calibration"
     - protocol_id: cp_packing_energy_records
       process_id: "packing_and_storage"
       flow_role: "packing electricity"
       record_type: "submeter or equipment log"
       raw_fields: "meter_start; meter_end; runtime; product_mass"
-      collection_method: "Submeter preferred; otherwise rated-load calculation"
+      collection_method: "Submeter preferred; otherwise rated-load calculation. subtract idle baseline and normalize to packed output"
       unit: "kWh"
       frequency: "each shift"
       temporal_coverage: "same period as packed output"
       site_scope: "included packing equipment"
-      aggregation_rule: "subtract idle baseline and normalize to packed output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration or equipment rating and runtime"
     - protocol_id: cp_storage_energy_records
       process_id: "packing_and_storage"
       flow_role: "storage electricity"
       record_type: "room submeter and occupancy log"
       raw_fields: "electricity; storage_time; occupied_capacity; product_mass; room_id"
-      collection_method: "Meter each storage room and record product occupancy-time"
+      collection_method: "Meter each storage room and record product occupancy-time. allocate by occupied capacity × verified time"
       unit: "kWh and kg·h"
       frequency: "daily or shift"
       temporal_coverage: "full declared storage period"
       site_scope: "all included storage rooms"
-      aggregation_rule: "allocate by occupied capacity × verified time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "submeter calibration; inventory timestamps; room log"
     - protocol_id: cp_storage_refrigerant_balance
       process_id: "packing_and_storage"
       flow_role: "refrigerant make-up and release"
       record_type: "refrigerant inventory and service log"
       raw_fields: "refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis"
-      collection_method: "Annual or campaign mass balance by named refrigerant and equipment"
+      collection_method: "Annual or campaign mass balance by named refrigerant and equipment. loss = opening + additions - recoveries - closing; allocate by occupied capacity-time"
       unit: "kg"
       frequency: "each service event and reporting period"
       temporal_coverage: "full reporting period"
       site_scope: "storage refrigeration only"
-      aggregation_rule: "loss = opening + additions - recoveries - closing; allocate by occupied capacity-time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "service invoices; recovery records; charge verification"
     - protocol_id: cp_packing_output_records
       process_id: "packing_and_storage"
       flow_role: "final product, packaging scrap, broken eggs, and shell fragments"
       record_type: "checkweigher, scrap scale, rejection log, and dispatch record"
       raw_fields: "product_mass; package_mass; each_scrap_mass; broken_egg_mass; shell_mass; dispatch_time"
-      collection_method: "Measure every output stream separately and reconcile to packed input"
+      collection_method: "Measure every output stream separately and reconcile to packed input. normalize to final marketable product mass"
       unit: "kg"
       frequency: "each lot"
       temporal_coverage: "same period as packing inputs"
       site_scope: "all included packing lines and storage rooms"
-      aggregation_rule: "normalize to final marketable product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; dispatch record; waste destination ticket"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1759,6 +1759,15 @@ dataset_production:
       output: "balance closure and explanation"
       source_ids:
         - iso-14044-2006
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Product and treatment route"
@@ -1867,18 +1876,18 @@ data_sources:
     used_for: "Boundary consistency, subdivision, allocation hierarchy, inventory completeness, and mass-balance validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:ccac301cc339c824ff5725b73a2db0bee52f7db88c998a3744024d75bb363b90"
+  source_sha256: "sha256:e3df2ac4e09f40cf3fd7c202918324b32579696eec9afdf48d15ee4588c9c871"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4964"
+    - unit_id: "normative_4961"
       family: "system_boundary"
       span:
         start:
-          offset: 4964
+          offset: 4961
           line: 58
           column: 1
         end:
-          offset: 7664
+          offset: 7661
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_steps` | Foreground processing | Include receiving and grading, applicable shell cleaning, the declared cooking/pasteurization/preservation treatment, required cooling, packaging, and storage. Record excluded route steps as not applicable with the reason. | `codex-cxc-15-1976`; `shenga-et-al-2010-in-shell-pasteurization` |\n| `boundary_upstream_eggs` | Untreated shell-egg input | Link a supplier-specific or representative upstream dataset for untreated eggs in shell; do not reproduce farm production inside this foreground processing dataset. | `unsd-cpc-22300` |\n| `boundary_downstream` | Facility-gate output | Exclude retail, consumer cooking, food-service use, and packaging end of life unless the study explicitly expands the boundary and reports those additions separately. | `unsd-cpc-22300` |\n| `boundary_route_separation` | Multiple treatment routes | Subdivide separately metered cooking, pasteurization, oil-coating, and alkaline/silicate-preservation routes. Do not average routes unless production shares and route-specific inventories are retained. | `iso-14044-2006` |\n| `boundary_waste_emissions` | Foreground losses and releases | Include broken egg, loose eggshell, wastewater, sludge, packaging scrap, refrigerant loss, and every measured direct combustion or treatment emission as separate exchanges. | `iso-14044-2006` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Untreated edible eggs in shell received at the processing facility, with supplier, species, laying date or age information where available, lot mass, shell condition, and incoming storage condition declared |\n| starting_condition_role | Upstream product input to foreground preservation or cooking |\n| product_classification_scope | Eggs that remain in shell and become preserved or cooked product; fresh eggs and eggs not in shell are outside this PCR |\n| recursive_input_rule | If preserved or cooked eggs in shell are used as an input to another in-scope step, record the input once at receipt and link its upstream dataset; do not recursively recreate its earlier preservation or cooking inventory |\n| upstream_dataset_requirement | Use supplier-specific untreated-shell-egg data when available; otherwise use a geographically and technologically representative upstream dataset and disclose the substitution |\n| disclosure | Declare species, source geography, incoming grade/condition, treatment route, route share, treatment validation basis, cleaning route, package format, storage condition, losses, and any excluded or shared operation |\n\n"
@@ -1898,11 +1907,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4964
+              offset: 4961
               line: 58
               column: 1
             end:
-              offset: 4985
+              offset: 4982
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -1918,16 +1927,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54341"
+    - unit_id: "normative_57078"
       family: "allocation"
       span:
         start:
-          offset: 54341
-          line: 1230
+          offset: 57078
+          line: 1366
           column: 1
         end:
-          offset: 55758
-          line: 1240
+          offset: 58495
+          line: 1376
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared operations and multiple products | First avoid allocation through process subdivision, route-specific metering, and separate lot records. | `iso-14044-2006` |\n| `allocation_direct_assignment` | Cleaning, treatment, cooling, packaging, and storage | Directly assign measured material, utility, waste, and emission records to the product route that caused them. | `iso-14044-2006` |\n| `allocation_shared_storage` | Shared chilled or ambient storage | Allocate storage electricity and refrigerant loss using occupied capacity multiplied by verified storage time; disclose any alternative causal driver. | `iso-14044-2006` |\n| `allocation_waste_default` | Broken egg, eggshell, sludge, and packaging scrap | Treat the stream as waste at the point generated and include its treatment. If a stream is sold or intentionally produced as a co-product, document the changed status, subdivide where possible, and apply a justified physical or economic allocation consistently. | `iso-14044-2006` |\n| `allocation_no_avoided_burden` | Recycling or valorisation claims | Do not credit avoided products inside the foreground inventory unless the governing study method explicitly requires substitution and the substituted product, quality, and factor are documented. | `iso-14044-2006` |\n\n"
       headings:
@@ -1946,12 +1955,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54341
-              line: 1230
+              offset: 57078
+              line: 1366
               column: 1
             end:
-              offset: 54381
-              line: 1230
+              offset: 57118
+              line: 1366
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1966,16 +1975,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68255"
+    - unit_id: "normative_71931"
       family: "validation"
       span:
         start:
-          offset: 68255
-          line: 1288
+          offset: 71931
+          line: 1425
           column: 1
         end:
-          offset: 70379
-          line: 1302
+          offset: 74055
+          line: 1439
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | Product identity | Fail if the final product is fresh untreated, not in shell, or peeled before the reference-flow gate. | `unsd-cpc-22300` |\n| `validate_reference_mass` | Reference flow | Confirm exactly 1 kg net marketable egg mass excluding packaging and verify count-to-mass conversion from lot records. |  |\n| `validate_process_route` | Process map | Require receiving/grading, one declared in-shell treatment route, packaging/storage, and each conditionally applicable cleaning or cooling process. | `codex-cxc-15-1976`; `shenga-et-al-2010-in-shell-pasteurization` |\n| `validate_atomic_exchange` | Inventory rows | Reject any combined utility, fuel, chemical, packaging, waste, refrigerant, or emission row; every selected flow must be one resolvable exchange. |  |\n| `validate_treatment` | Treatment batch | Confirm that monitored route conditions meet the approved cooking, pasteurization, or preservation specification and that deviations are excluded or corrected. | `codex-cxc-15-1976`; `shenga-et-al-2010-in-shell-pasteurization` |\n| `validate_mass_balance` | Each process | Check measured inputs against product, waste, retained, and released outputs and require an explanation for material imbalance. | `iso-14044-2006` |\n| `validate_waste_emissions` | Foreground outputs | Confirm separate records and destinations for wastewater, sludge, broken egg, eggshell, packaging scrap, each refrigerant release, and each direct combustion emission that applies. | `iso-14044-2006` |\n| `validate_bilingual_rows` | English and Chinese PCR | Confirm identical ordered process ids, row ids, directions, flow types, controlled values, and source ids; confirm that every non-UUID Chinese selected-flow name is an accurate translation. |  |\n| `validate_range_evidence` | Quantitative ranges | Do not add an empirical range unless at least two independent original sources are boundary-, unit-, product-state-, and normalization-compatible, or an authoritative source explicitly prescribes an interval. |  |\n\n"
       headings:
@@ -1994,12 +2003,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68255
-              line: 1288
+              offset: 71931
+              line: 1425
               column: 1
             end:
-              offset: 68277
-              line: 1288
+              offset: 71953
+              line: 1425
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2018,298 +2027,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_steps"
       identity_kind: "explicit"
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 5058
+          offset: 5055
           line: 62
           column: 1
         end:
-          offset: 5403
+          offset: 5400
           line: 62
           column: 346
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_eggs"
       identity_kind: "explicit"
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 5404
+          offset: 5401
           line: 63
           column: 1
         end:
-          offset: 5646
+          offset: 5643
           line: 63
           column: 243
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 5647
+          offset: 5644
           line: 64
           column: 1
         end:
-          offset: 5883
+          offset: 5880
           line: 64
           column: 237
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 5884
+          offset: 5881
           line: 65
           column: 1
         end:
-          offset: 6166
+          offset: 6163
           line: 65
           column: 283
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_waste_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 6167
+          offset: 6164
           line: 66
           column: 1
         end:
-          offset: 6424
+          offset: 6421
           line: 66
           column: 258
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 54454
-          line: 1234
+          offset: 57191
+          line: 1370
           column: 1
         end:
-          offset: 54642
-          line: 1234
+          offset: 57379
+          line: 1370
           column: 189
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_direct_assignment"
       identity_kind: "explicit"
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 54643
-          line: 1235
+          offset: 57380
+          line: 1371
           column: 1
         end:
-          offset: 54864
-          line: 1235
+          offset: 57601
+          line: 1371
           column: 222
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_shared_storage"
       identity_kind: "explicit"
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 54865
-          line: 1236
+          offset: 57602
+          line: 1372
           column: 1
         end:
-          offset: 55104
-          line: 1236
+          offset: 57841
+          line: 1372
           column: 240
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_default"
       identity_kind: "explicit"
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 55105
-          line: 1237
+          offset: 57842
+          line: 1373
           column: 1
         end:
-          offset: 55470
-          line: 1237
+          offset: 58207
+          line: 1373
           column: 366
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_avoided_burden"
       identity_kind: "explicit"
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 55471
-          line: 1238
+          offset: 58208
+          line: 1374
           column: 1
         end:
-          offset: 55756
-          line: 1238
+          offset: 58493
+          line: 1374
           column: 286
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 68350
-          line: 1292
+          offset: 72026
+          line: 1429
           column: 1
         end:
-          offset: 68512
-          line: 1292
+          offset: 72188
+          line: 1429
           column: 163
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 68513
-          line: 1293
+          offset: 72189
+          line: 1430
           column: 1
         end:
-          offset: 68683
-          line: 1293
+          offset: 72359
+          line: 1430
           column: 171
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 68684
-          line: 1294
+          offset: 72360
+          line: 1431
           column: 1
         end:
-          offset: 68943
-          line: 1294
+          offset: 72619
+          line: 1431
           column: 260
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_exchange"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 68944
-          line: 1295
+          offset: 72620
+          line: 1432
           column: 1
         end:
-          offset: 69142
-          line: 1295
+          offset: 72818
+          line: 1432
           column: 199
     - pointer: "/validation_rules/4"
       rule_id: "validate_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 69143
-          line: 1296
+          offset: 72819
+          line: 1433
           column: 1
         end:
-          offset: 69414
-          line: 1296
+          offset: 73090
+          line: 1433
           column: 272
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 69415
-          line: 1297
+          offset: 73091
+          line: 1434
           column: 1
         end:
-          offset: 69606
-          line: 1297
+          offset: 73282
+          line: 1434
           column: 192
     - pointer: "/validation_rules/6"
       rule_id: "validate_waste_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 69607
-          line: 1298
+          offset: 73283
+          line: 1435
           column: 1
         end:
-          offset: 69860
-          line: 1298
+          offset: 73536
+          line: 1435
           column: 254
     - pointer: "/validation_rules/7"
       rule_id: "validate_bilingual_rows"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 69861
-          line: 1299
+          offset: 73537
+          line: 1436
           column: 1
         end:
-          offset: 70111
-          line: 1299
+          offset: 73787
+          line: 1436
           column: 251
     - pointer: "/validation_rules/8"
       rule_id: "validate_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 70112
-          line: 1300
+          offset: 73788
+          line: 1437
           column: 1
         end:
-          offset: 70377
-          line: 1300
+          offset: 74053
+          line: 1437
           column: 266
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 4964
+          offset: 4961
           line: 58
           column: 1
         end:
-          offset: 4985
+          offset: 4982
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4964"
+      unit_id: "normative_4961"
       source_span:
         start:
-          offset: 6452
+          offset: 6449
           line: 70
           column: 1
         end:
-          offset: 7662
+          offset: 7659
           line: 77
           column: 232
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54341"
+      unit_id: "normative_57078"
       source_span:
         start:
-          offset: 54341
-          line: 1230
+          offset: 57078
+          line: 1366
           column: 1
         end:
-          offset: 54381
-          line: 1230
+          offset: 57118
+          line: 1366
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68255"
+      unit_id: "normative_71931"
       source_span:
         start:
-          offset: 68255
-          line: 1288
+          offset: 71931
+          line: 1425
           column: 1
         end:
-          offset: 68277
-          line: 1288
+          offset: 71953
+          line: 1425
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2318,5 +2327,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:ccac301cc339c824ff5725b73a2db0bee52f7db88c998a3744024d75bb363b90"
-  generated_content_sha256: "sha256:2f2e139a8fbe3b9d3b9fe402bfbe20645663030937ed37f37b88be52cfe5869a"
+    sha256: "sha256:e3df2ac4e09f40cf3fd7c202918324b32579696eec9afdf48d15ee4588c9c871"
+  generated_content_sha256: "sha256:4cacd7c3e8caeec83f9429a5641ff54bac97e89f4a51ad966e68d1fee0a2482c"

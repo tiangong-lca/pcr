@@ -39,7 +39,7 @@ Optical-disc and magnetic-tape routes are alternatives. A data package shall dec
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other non-musical audio discs and tapes `c034b78e-2758-4e41-a0dd-6932715d2beb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ Record the net mass of compatible unrecorded optical media entering the included
 - Amount rule: measured campaign input mass of unrecorded optical media
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished recorded media for the optical-disc route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign_mass_balance`
@@ -117,7 +117,7 @@ Record the net mass of compatible unrecorded magnetic media entering the include
 - Amount rule: measured campaign input mass of unrecorded magnetic media
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished recorded media for the magnetic-tape route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign_mass_balance`
@@ -131,7 +131,7 @@ Record delivered electricity consumed by recording or replication, verification,
 - Amount rule: metered campaign electricity less documented non-production loads, allocated under section 7 when a shared meter cannot be subdivided
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished recorded media
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_campaign_electricity`
@@ -148,12 +148,14 @@ Record delivered electricity consumed by recording or replication, verification,
 
 Record only media that pass the declared content-integrity and playback acceptance checks and meet the product boundary in section 1.
 
+Output measurement — exactly 1 kg after campaign normalization.
+
 - Selected flow: Other non-musical audio discs and tapes `c034b78e-2758-4e41-a0dd-6932715d2beb`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after campaign normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_campaign_mass_balance`
@@ -169,7 +171,7 @@ Record the mass of recorded optical media rejected by content-integrity, playbac
 - Amount rule: measured or mass-balance-reconciled optical-route reject mass crossing the foreground boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished recorded media for the optical-disc route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_campaign_mass_balance`
@@ -183,7 +185,7 @@ Record the mass of recorded magnetic media rejected by content-integrity, playba
 - Amount rule: measured or mass-balance-reconciled magnetic-route reject mass crossing the foreground boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished recorded media for the magnetic-tape route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_campaign_mass_balance`
@@ -200,12 +202,14 @@ Record the mass of recorded magnetic media rejected by content-integrity, playba
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_campaign_mass_balance` | `recording_finishing` | unrecorded medium input, accepted finished product, and route-specific rejects | weighbridge, calibrated scale, production count, and reject log | campaign_id; format; route; input_mass_kg; accepted_count; accepted_sample_mass_kg; accepted_output_mass_kg; optical_reject_mass_kg; magnetic_reject_mass_kg; waste_destination | Weigh batch inputs and rejects; weigh accepted output directly or convert counts using a campaign-specific measured mean mass | kg | each campaign, with every reject batch logged | representative production period covering normal formats and operating conditions | each recording or replication site and line | Sum route-specific masses by campaign; reconcile input, accepted output, retained work in progress, and rejects; normalize to 1 kg accepted output | current calibration record; signed production and reject logs; count-to-mass sample record; documented reconciliation |
-| `cp_campaign_electricity` | `recording_finishing` | delivered electricity | revenue meter, submeter, equipment logger, and production schedule | meter_id; reading_start_kWh; reading_end_kWh; logger_kWh; campaign_start; campaign_end; downtime_kWh; non_production_kWh; accepted_output_mass_kg | Prefer campaign submetering; otherwise reconcile meter readings to operating logs and apply the allocation rules | kWh retained and MJ projected | each campaign or continuous logging aggregated by campaign | same production period as the mass balance | each site and included line | Net campaign kWh = end minus start minus documented downtime and non-production use; divide by accepted output kg; multiply by 3.6 for MJ/kg | meter specification or calibration evidence; timestamped readings; production schedule; allocation record |
+| `cp_campaign_mass_balance` | `recording_finishing` | unrecorded medium input, accepted finished product, and route-specific rejects | weighbridge, calibrated scale, production count, and reject log | campaign_id; format; route; input_mass_kg; accepted_count; accepted_sample_mass_kg; accepted_output_mass_kg; optical_reject_mass_kg; magnetic_reject_mass_kg; waste_destination | Weigh batch inputs and rejects; weigh accepted output directly or convert counts using a campaign-specific measured mean mass. Sum route-specific masses by campaign; reconcile input, accepted output, retained work in progress, and rejects; normalize to 1 kg accepted output | kg | each campaign, with every reject batch logged | representative production period covering normal formats and operating conditions | each recording or replication site and line | per 1 kg reference flow | current calibration record; signed production and reject logs; count-to-mass sample record; documented reconciliation |
+| `cp_campaign_electricity` | `recording_finishing` | delivered electricity | revenue meter, submeter, equipment logger, and production schedule | meter_id; reading_start_kWh; reading_end_kWh; logger_kWh; campaign_start; campaign_end; downtime_kWh; non_production_kWh; accepted_output_mass_kg | Prefer campaign submetering; otherwise reconcile meter readings to operating logs and apply the allocation rules. Net campaign kWh = end minus start minus documented downtime and non-production use; divide by accepted output kg; multiply by 3.6 for MJ/kg | kWh retained and MJ projected | each campaign or continuous logging aggregated by campaign | same production period as the mass balance | each site and included line | per 1 kg reference flow | meter specification or calibration evidence; timestamped readings; production schedule; allocation record |
 
 ### Calculation Rules
 

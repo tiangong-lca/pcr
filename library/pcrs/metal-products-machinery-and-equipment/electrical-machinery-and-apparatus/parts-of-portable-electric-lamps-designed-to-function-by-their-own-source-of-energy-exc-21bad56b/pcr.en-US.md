@@ -35,11 +35,11 @@ Complete lamps and lighting fittings, lamps for cycles or motor vehicles, electr
 | How much | 1 kg net mass of saleable parts, excluding transport packaging |
 | How well | Conforms to the declared drawing, material/alloy, dimensions and tolerances, finish/coating, host-product interface, electrical-content declaration, and release inspection criteria |
 | How long or cycle | One factory-gate delivery; no use-stage service duration is credited at part level, and any required durability or cycle rating shall be declared as a product qualifier |
-| reference_flow_link | One kilogram of finished lighting-equipment part output `finished_lighting_part` |
+| reference_flow_link | `finished_lighting_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished lighting-equipment part |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Complete lamps and lighting fittings, lamps for cycles or motor vehicles, electr
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or an equivalent field. Missing required qualifiers make the reference flow incomplete for that data package.
 
 Tiangong audit receipt `fd0dd520-46b8-49d5-b2e6-427dc6c94d03` directly read five public state-100 candidates and found no exact reference-product flow. Its highest-ranked candidate was rejected with `classification_mismatch` because: The public flow is aluminium/alloy bars, rods and profiles (CPC 41532), not a finished lighting-equipment part in the assigned category. The other candidates were likewise upstream aluminium materials or unrelated aluminium products, so `finished_lighting_part` remains explicitly unresolved.
+
+Product and gate — One kilogram of finished lighting-equipment part output `finished_lighting_part`
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Purchased aluminium sheet crosses the site boundary as the representative metal 
 - Amount rule: Record delivered sheet mass charged to the production batch, net of stock returned unused to inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch_records`
@@ -121,7 +123,7 @@ Metered electricity for cutting, stamping, forming, machining and local extracti
 - Amount rule: Record submetered electricity or allocate a reconciled production-area meter by documented machine time for the declared batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -136,7 +138,7 @@ Cutting fluid is recorded when machining uses a supplied coolant or lubricant. F
 - Amount rule: Record fresh concentrate plus make-up fluid charged to the batch, excluding internally recirculated fluid
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_fluid_records`
@@ -159,7 +161,7 @@ The shaped part leaves fabrication for the declared next operation. This is a pr
 - Amount rule: Record measured conforming and nonconforming part mass transferred out of fabrication; tag the accepted transfer separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_transfer_records`
@@ -176,7 +178,7 @@ Aluminium offcuts, punchings and separated chips leaving fabrication as scrap ar
 - Amount rule: Record weighed aluminium scrap leaving the process, net of clean material returned directly to the same batch; disclose contamination and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_waste_records`
@@ -191,7 +193,7 @@ Spent coolant removed from the recirculating system or batch is recorded when it
 - Amount rule: Record mass removed from service and transferred off process, excluding coolant retained in active recirculation inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_waste_records`
@@ -214,7 +216,7 @@ The product-specific fabricated part enters the conditional surface process as a
 - Amount rule: Record measured part mass accepted into the surface-treatment batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_transfer_records`
@@ -229,7 +231,7 @@ Water supplied to cleaning baths, rinses and make-up crosses the process boundar
 - Amount rule: Record metered fresh and make-up process water entering the surface-treatment process, excluding recirculated internal water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_material_records`
@@ -244,7 +246,7 @@ Sodium hydroxide is recorded as one concrete alkaline-cleaning chemical when use
 - Amount rule: Record 100% sodium-hydroxide-equivalent mass added to the bath from purchase and replenishment records; separately retain supplied solution mass and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_material_records`
@@ -259,7 +261,7 @@ Fresh powder coating crossing into the booth is recorded separately from recover
 - Amount rule: Record fresh powder charged from inventory, excluding recovered powder recirculated within the same foreground process; disclose resin and pigment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_material_records`
@@ -274,7 +276,7 @@ Electricity for pumps, ventilation, drying, powder application, recovery equipme
 - Amount rule: Record submetered electricity or allocate a reconciled line meter by documented operating time and throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -297,7 +299,7 @@ The coated product leaves the conditional surface process as a product-specific 
 - Amount rule: Record dry part mass transferred from the coating line after cure and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_transfer_records`
@@ -314,7 +316,7 @@ Wastewater leaving alkaline cleaning and rinsing is recorded as one concrete pro
 - Amount rule: Record measured wastewater mass leaving the process after internal reuse, with pH, dissolved-metal information and treatment destination retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_output_records`
@@ -329,7 +331,7 @@ Unrecovered overspray and booth clean-out powder leaving the process is recorded
 - Amount rule: Record weighed powder-coating waste transferred for treatment or disposal, net of powder returned to the coating feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_output_records`
@@ -352,7 +354,7 @@ The last applicable fabrication or finishing step supplies the product-specific 
 - Amount rule: Record net dry mass entering final inspection and reconcile it to accepted, rework and rejected outcomes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -367,7 +369,7 @@ Electricity for dimensional, optical, coating, continuity or other declared rele
 - Amount rule: Record submetered inspection electricity or allocate a reconciled test-area meter by documented inspection time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -385,12 +387,14 @@ Electricity for dimensional, optical, coating, continuity or other declared rele
 
 Accepted parts leave the foreground system at factory gate. No exact public state-100 reference-product UUID was confirmed, so the final dataset shall create or resolve the product-specific flow before publication.
 
+Output measurement — Exactly 1 kg accepted net product mass as the reference-flow normalization output.
+
 - Selected flow: Finished lighting-equipment part
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: Exactly 1 kg accepted net product mass as the reference-flow normalization output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished lighting-equipment part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-recommendation-2021-2279`
@@ -410,18 +414,20 @@ Accepted parts leave the foreground system at factory gate. No exact public stat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch_records` | `metal_part_fabrication` | aluminium sheet input | purchase receipt plus batch issue/return record | material UUID; alloy; temper; thickness; recycled-content basis; supplier; issued mass; returned mass; batch id; timestamp | Reconcile calibrated receiving or inventory scales with production issue and return records | kg | Each receipt and production batch | At least 12 representative months or the full campaign when shorter | Each manufacturing site and declared part family | Sum net issued mass for accepted reference-product batches, then normalize by accepted net output mass | Scale calibration; material certificate; supplier lot; inventory reconciliation; exception log |
-| `cp_energy_records` | `metal_part_fabrication`; `surface_preparation_and_coating`; `inspection_and_release` | electricity inputs | production electricity meter and allocation records | meter id; opening and closing reading; multiplier; operating time; line state; batch id; electricity supplier and grid geography | Prefer submetering; otherwise reconcile the site meter and allocate with documented machine/line/test time and load | kWh and MJ | Each batch or shift; meter reconciliation monthly | At least 12 representative months or the full campaign when shorter | Each site and process area | Subtract idle/non-production loads when measured, allocate only residual shared load, convert kWh to MJ, normalize by accepted mass | Meter calibration; invoices; meter reconciliation; downtime log; allocation worksheet |
-| `cp_cutting_fluid_records` | `metal_part_fabrication` | cutting-fluid input | purchase, issue and inventory records | product identity; concentrate mass; make-up mass; dilution water; opening and closing inventory; recirculation status; batch id | Reconcile purchase, issue and inventory records; exclude fluid still in internal circulation | kg | Each charge and disposal event | At least 12 representative months or the full campaign when shorter | Each machining system | Net fresh fluid charged divided by accepted reference-product mass | Product safety/technical sheet; inventory reconciliation; batch log |
-| `cp_intermediate_transfer_records` | `metal_part_fabrication`; `surface_preparation_and_coating` | internal part outputs and inputs | transfer tickets and work-order records | part id; source process; destination process; accepted mass; rejected mass; rework mass; timestamp | Weigh or count with a validated count-to-mass conversion at every process transfer | kg | Each batch transfer | Full production campaign | Each foreground process boundary | Reconcile source output to destination input and explain timing or inventory differences | Scale calibration; transfer ticket; work-order reconciliation; rework log |
-| `cp_fabrication_waste_records` | `metal_part_fabrication` | aluminium scrap and spent coolant | dispatch, manifest and storage records | waste UUID; container tare/gross/net mass; alloy/contamination; coolant type; destination; manifest/receipt; batch link | Weigh each dispatched container and reconcile temporary storage change | kg | Each container movement and monthly stocktake | At least 12 representative months or the full campaign when shorter | Each site and waste destination | Opening stock plus generation minus closing stock and returns, normalized by accepted product mass | Scale calibration; waste manifest; recycler/treatment receipt; storage reconciliation |
-| `cp_surface_material_records` | `surface_preparation_and_coating` | process water, sodium hydroxide, powder coating | meter, purchase, issue and bath records | meter readings; chemical product mass; active concentration; powder issue/return; recovered powder; bath id; batch id | Meter water and reconcile chemical/coating purchase, issue, return and bath records | kg and concentration fraction | Each batch or bath addition; water meter each shift | At least 12 representative months or the full campaign when shorter | Each treatment and coating line | Count only fresh boundary inputs; calculate active NaOH mass as supplied solution mass times verified mass fraction; normalize by accepted output mass | Meter/scale calibration; chemical certificate; concentration test; inventory and bath logs |
-| `cp_surface_output_records` | `surface_preparation_and_coating` | cleaning wastewater and powder-coating waste | discharge, waste transfer and recovery records | wastewater mass/volume; density; pH; dissolved-metal indicator; treatment destination; powder waste net mass; recovered powder; batch/date | Meter wastewater or document tank transfer; weigh powder waste; reconcile internal reuse and recovery | kg | Each discharge or waste transfer; reconcile monthly | At least 12 representative months or the full campaign when shorter | Each line, treatment route and destination | Net external waste output after internal reuse/recovery, normalized by accepted output mass | Meter/scale calibration; laboratory result; waste manifest; treatment receipt; recovery reconciliation |
-| `cp_release_records` | `inspection_and_release` | inspection input and accepted reference product | production and release-inspection records | part id; input mass/count; inspected count; accepted count/mass; rework; reject; drawing revision; inspection criteria; timestamp | Use calibrated scales or validated count-to-mass conversion and controlled inspection records | kg and item count | Each production batch | Full production campaign | Each site and part number | Reconcile input to accepted, rework and rejected outcomes; normalize all exchanges by accepted net mass | Scale calibration; inspection plan; signed release record; nonconformance and rework log |
+| `cp_material_batch_records` | `metal_part_fabrication` | aluminium sheet input | purchase receipt plus batch issue/return record | material UUID; alloy; temper; thickness; recycled-content basis; supplier; issued mass; returned mass; batch id; timestamp | Reconcile calibrated receiving or inventory scales with production issue and return records. Sum net issued mass for accepted reference-product batches, then normalize by accepted net output mass | kg | Each receipt and production batch | At least 12 representative months or the full campaign when shorter | Each manufacturing site and declared part family | per 1 kg reference flow | Scale calibration; material certificate; supplier lot; inventory reconciliation; exception log |
+| `cp_energy_records` | `metal_part_fabrication`; `surface_preparation_and_coating`; `inspection_and_release` | electricity inputs | production electricity meter and allocation records | meter id; opening and closing reading; multiplier; operating time; line state; batch id; electricity supplier and grid geography | Prefer submetering; otherwise reconcile the site meter and allocate with documented machine/line/test time and load. Subtract idle/non-production loads when measured, allocate only residual shared load, convert kWh to MJ, normalize by accepted mass | kWh and MJ | Each batch or shift; meter reconciliation monthly | At least 12 representative months or the full campaign when shorter | Each site and process area | per 1 kg reference flow | Meter calibration; invoices; meter reconciliation; downtime log; allocation worksheet |
+| `cp_cutting_fluid_records` | `metal_part_fabrication` | cutting-fluid input | purchase, issue and inventory records | product identity; concentrate mass; make-up mass; dilution water; opening and closing inventory; recirculation status; batch id | Reconcile purchase, issue and inventory records; exclude fluid still in internal circulation. Net fresh fluid charged divided by accepted reference-product mass | kg | Each charge and disposal event | At least 12 representative months or the full campaign when shorter | Each machining system | per 1 kg reference flow | Product safety/technical sheet; inventory reconciliation; batch log |
+| `cp_intermediate_transfer_records` | `metal_part_fabrication`; `surface_preparation_and_coating` | internal part outputs and inputs | transfer tickets and work-order records | part id; source process; destination process; accepted mass; rejected mass; rework mass; timestamp | Weigh or count with a validated count-to-mass conversion at every process transfer. Reconcile source output to destination input and explain timing or inventory differences | kg | Each batch transfer | Full production campaign | Each foreground process boundary | per 1 kg reference flow | Scale calibration; transfer ticket; work-order reconciliation; rework log |
+| `cp_fabrication_waste_records` | `metal_part_fabrication` | aluminium scrap and spent coolant | dispatch, manifest and storage records | waste UUID; container tare/gross/net mass; alloy/contamination; coolant type; destination; manifest/receipt; batch link | Weigh each dispatched container and reconcile temporary storage change. Opening stock plus generation minus closing stock and returns, normalized by accepted product mass | kg | Each container movement and monthly stocktake | At least 12 representative months or the full campaign when shorter | Each site and waste destination | per 1 kg reference flow | Scale calibration; waste manifest; recycler/treatment receipt; storage reconciliation |
+| `cp_surface_material_records` | `surface_preparation_and_coating` | process water, sodium hydroxide, powder coating | meter, purchase, issue and bath records | meter readings; chemical product mass; active concentration; powder issue/return; recovered powder; bath id; batch id | Meter water and reconcile chemical/coating purchase, issue, return and bath records. Count only fresh boundary inputs; calculate active NaOH mass as supplied solution mass times verified mass fraction; normalize by accepted output mass | kg and concentration fraction | Each batch or bath addition; water meter each shift | At least 12 representative months or the full campaign when shorter | Each treatment and coating line | per 1 kg reference flow | Meter/scale calibration; chemical certificate; concentration test; inventory and bath logs |
+| `cp_surface_output_records` | `surface_preparation_and_coating` | cleaning wastewater and powder-coating waste | discharge, waste transfer and recovery records | wastewater mass/volume; density; pH; dissolved-metal indicator; treatment destination; powder waste net mass; recovered powder; batch/date | Meter wastewater or document tank transfer; weigh powder waste; reconcile internal reuse and recovery. Net external waste output after internal reuse/recovery, normalized by accepted output mass | kg | Each discharge or waste transfer; reconcile monthly | At least 12 representative months or the full campaign when shorter | Each line, treatment route and destination | per 1 kg reference flow | Meter/scale calibration; laboratory result; waste manifest; treatment receipt; recovery reconciliation |
+| `cp_release_records` | `inspection_and_release` | inspection input and accepted reference product | production and release-inspection records | part id; input mass/count; inspected count; accepted count/mass; rework; reject; drawing revision; inspection criteria; timestamp | Use calibrated scales or validated count-to-mass conversion and controlled inspection records. Reconcile input to accepted, rework and rejected outcomes; normalize all exchanges by accepted net mass | kg and item count | Each production batch | Full production campaign | Each site and part number | per 1 kg reference flow | Scale calibration; inspection plan; signed release record; nonconformance and rework log |
 
 ### Calculation Rules
 

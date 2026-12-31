@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link compatible datasets for animal farming, inbound transport, purchased utilities, chemicals, packaging, and any off-site waste or wastewater treatment"
   disclosure: "Declare species, product presentation, fresh-or-chilled condition, cut-off, upstream links, on-site versus off-site treatment, allocation method, destinations, packaging, geography, technology, period, and data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Meat of rabbits and hares, fresh or chilled"
     uuid: "6fb95713-8813-4a4e-a0cd-1a3139e8347a"
@@ -153,14 +153,14 @@ process_inventory:
           name: "Live rabbit at slaughterhouse gate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Live rabbit at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Live rabbit at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured live mass accepted into the reception area; applicable only to rabbit lots"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -173,14 +173,14 @@ process_inventory:
           name: "Live hare at slaughterhouse gate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Live hare at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Live hare at slaughterhouse gate crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured live mass accepted into the reception area; applicable only to hare lots"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -193,14 +193,14 @@ process_inventory:
           name: "Process water supplied to animal reception"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This product input records only Process water supplied to animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Process water supplied to animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Metered water supplied to reception pens and animal handling equipment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -213,14 +213,14 @@ process_inventory:
           name: "Electricity supplied to animal reception equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to animal reception equipment crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to animal reception equipment crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Submetered electricity or documented equipment allocation for reception and holding"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -239,14 +239,14 @@ process_inventory:
           name: "Accepted live rabbit for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Accepted live rabbit for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Accepted live rabbit for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured rabbit live mass transferred to slaughter after inspection"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_animal_receiving
@@ -259,14 +259,14 @@ process_inventory:
           name: "Accepted live hare for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Accepted live hare for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Accepted live hare for slaughter crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured hare live mass transferred to slaughter after inspection"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_animal_receiving
@@ -280,14 +280,14 @@ process_inventory:
           name: "Rabbit carcass dead on arrival"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured mass of rabbit carcasses rejected before slaughter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -300,14 +300,14 @@ process_inventory:
           name: "Hare carcass dead on arrival"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare carcass dead on arrival crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured mass of hare carcasses rejected before slaughter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -320,14 +320,14 @@ process_inventory:
           name: "Rabbit manure from reception pens"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured or container-weighed rabbit manure removed from reception pens"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -340,14 +340,14 @@ process_inventory:
           name: "Hare manure from reception pens"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare manure from reception pens crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Measured or container-weighed hare manure removed from reception pens"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_animal_receiving
@@ -360,14 +360,14 @@ process_inventory:
           name: "Lairage wastewater from animal reception"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste output records only Lairage wastewater from animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Lairage wastewater from animal reception crossing the animal reception and holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg accepted live animal output."
           amount:
             expression: "Metered or balance-calculated wastewater transferred to the wastewater process"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted live animal output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_animal_receiving
@@ -386,14 +386,14 @@ process_inventory:
           name: "Accepted live rabbit for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Accepted live rabbit for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Accepted live rabbit for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured rabbit live mass transferred from reception"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -406,14 +406,14 @@ process_inventory:
           name: "Accepted live hare for slaughter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Accepted live hare for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Accepted live hare for slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured hare live mass transferred from reception"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -426,14 +426,14 @@ process_inventory:
           name: "Process water supplied to slaughter and dressing"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This product input records only Process water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Process water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Metered water used for slaughter, carcass washing, and dressing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -446,14 +446,14 @@ process_inventory:
           name: "Electricity supplied to slaughter and dressing equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to slaughter and dressing equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to slaughter and dressing equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Submetered electricity or documented equipment allocation for slaughter and dressing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -466,14 +466,14 @@ process_inventory:
           name: "Purchased steam supplied to slaughter and dressing"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This product input records only Purchased steam supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Purchased steam supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Metered purchased steam supplied to this process; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -486,14 +486,14 @@ process_inventory:
           name: "Purchased hot water supplied to slaughter and dressing"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This product input records only Purchased hot water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Purchased hot water supplied to slaughter and dressing crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Metered purchased hot-water energy supplied to this process; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -506,14 +506,14 @@ process_inventory:
           name: "Natural gas combusted for slaughterhouse thermal demand"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This product input records only Natural gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Natural gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Metered lower-heating-value energy of natural gas used by equipment serving this process; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -526,14 +526,14 @@ process_inventory:
           name: "Diesel combusted for slaughterhouse thermal demand"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This product input records only Diesel combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Diesel combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Fuel issue records converted to lower-heating-value energy for equipment serving this process; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -546,14 +546,14 @@ process_inventory:
           name: "Liquefied petroleum gas combusted for slaughterhouse thermal demand"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This product input records only Liquefied petroleum gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Liquefied petroleum gas combusted for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Fuel issue records converted to lower-heating-value energy for equipment serving this process; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -566,14 +566,14 @@ process_inventory:
           name: "Sodium hydroxide cleaning solution supplied to slaughter equipment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Sodium hydroxide cleaning solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Sodium hydroxide cleaning solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured solution mass and recorded active concentration; not applicable when this chemical is absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -586,14 +586,14 @@ process_inventory:
           name: "Peracetic acid disinfectant solution supplied to slaughter equipment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Peracetic acid disinfectant solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Peracetic acid disinfectant solution supplied to slaughter equipment crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured solution mass and recorded active concentration; not applicable when this disinfectant is absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -612,14 +612,14 @@ process_inventory:
           name: "Rabbit dressed carcass after evisceration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured rabbit dressed-carcass mass after bleeding, skinning, and evisceration"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -632,14 +632,14 @@ process_inventory:
           name: "Rabbit liver for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming rabbit liver mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -652,14 +652,14 @@ process_inventory:
           name: "Rabbit heart for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming rabbit heart mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -672,14 +672,14 @@ process_inventory:
           name: "Rabbit kidney for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming rabbit kidney mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -692,14 +692,14 @@ process_inventory:
           name: "Hare dressed carcass after evisceration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare dressed carcass after evisceration crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured hare dressed-carcass mass after bleeding, skinning, and evisceration"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -712,14 +712,14 @@ process_inventory:
           name: "Hare liver for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare liver for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming hare liver mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -732,14 +732,14 @@ process_inventory:
           name: "Hare heart for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare heart for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming hare heart mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -752,14 +752,14 @@ process_inventory:
           name: "Hare kidney for human consumption"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare kidney for human consumption crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured conforming hare kidney mass transferred as an edible co-product"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -773,14 +773,14 @@ process_inventory:
           name: "Rabbit blood from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured or balance-calculated rabbit blood sent to the documented destination"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -793,14 +793,14 @@ process_inventory:
           name: "Rabbit skin from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured rabbit skin mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -813,14 +813,14 @@ process_inventory:
           name: "Rabbit inedible viscera from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured rabbit inedible-viscera mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -833,14 +833,14 @@ process_inventory:
           name: "Rabbit digestive-tract content from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured or balance-calculated rabbit digestive-tract content removed during evisceration"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -853,14 +853,14 @@ process_inventory:
           name: "Hare blood from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare blood from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured or balance-calculated hare blood sent to the documented destination"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -873,14 +873,14 @@ process_inventory:
           name: "Hare skin from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare skin from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured hare skin mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -893,14 +893,14 @@ process_inventory:
           name: "Hare inedible viscera from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare inedible viscera from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured hare inedible-viscera mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_slaughter_dressing
@@ -913,14 +913,14 @@ process_inventory:
           name: "Hare digestive-tract content from slaughter"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare digestive-tract content from slaughter crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Measured or balance-calculated hare digestive-tract content removed during evisceration"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -933,14 +933,14 @@ process_inventory:
           name: "Slaughter and carcass-washing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste output records only Slaughter and carcass-washing wastewater crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Slaughter and carcass-washing wastewater crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Metered or balance-calculated wastewater transferred to the wastewater process"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -954,14 +954,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Recorded natural gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -973,14 +973,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Recorded diesel energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -992,14 +992,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand crossing the slaughter, bleeding, skinning, and evisceration boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg dressed carcass output."
           amount:
             expression: "Recorded liquefied petroleum gas energy multiplied by a documented site, supplier, or regulatory fossil-carbon factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg dressed carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_slaughter_dressing
@@ -1015,14 +1015,14 @@ process_inventory:
           name: "Rabbit dressed carcass after evisceration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Rabbit dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Rabbit dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured rabbit dressed-carcass mass received from slaughter and dressing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1035,14 +1035,14 @@ process_inventory:
           name: "Hare dressed carcass after evisceration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Hare dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Hare dressed carcass after evisceration crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured hare dressed-carcass mass received from slaughter and dressing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1055,14 +1055,14 @@ process_inventory:
           name: "Process water supplied to carcass finishing and cutting"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This product input records only Process water supplied to carcass finishing and cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Process water supplied to carcass finishing and cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Metered water used for carcass finishing, cutting, and food-contact rinsing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1075,14 +1075,14 @@ process_inventory:
           name: "Electricity supplied to carcass cutting equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to carcass cutting equipment crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to carcass cutting equipment crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Submetered electricity or documented equipment allocation for carcass finishing and cutting"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1101,14 +1101,14 @@ process_inventory:
           name: "Rabbit meat prepared for chilling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured net rabbit carcass or cut mass transferred to chilling"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting_portioning
@@ -1121,14 +1121,14 @@ process_inventory:
           name: "Rabbit edible fat trimming"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured conforming rabbit fat trimming transferred for food use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1141,14 +1141,14 @@ process_inventory:
           name: "Rabbit edible meat trimming"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured conforming rabbit meat trimming transferred for food use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1161,14 +1161,14 @@ process_inventory:
           name: "Hare meat prepared for chilling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare meat prepared for chilling crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured net hare carcass or cut mass transferred to chilling"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting_portioning
@@ -1181,14 +1181,14 @@ process_inventory:
           name: "Hare edible fat trimming"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare edible fat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured conforming hare fat trimming transferred for food use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1201,14 +1201,14 @@ process_inventory:
           name: "Hare edible meat trimming"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare edible meat trimming crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured conforming hare meat trimming transferred for food use"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1222,14 +1222,14 @@ process_inventory:
           name: "Rabbit bone from carcass cutting"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured rabbit bone mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1242,14 +1242,14 @@ process_inventory:
           name: "Rabbit inedible trimming from carcass cutting"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured rabbit inedible-trimming mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1262,14 +1262,14 @@ process_inventory:
           name: "Hare bone from carcass cutting"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare bone from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured hare bone mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1282,14 +1282,14 @@ process_inventory:
           name: "Hare inedible trimming from carcass cutting"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare inedible trimming from carcass cutting crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Measured hare inedible-trimming mass sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cutting_portioning
@@ -1302,14 +1302,14 @@ process_inventory:
           name: "Carcass-cutting and food-contact-rinse wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste output records only Carcass-cutting and food-contact-rinse wastewater crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Carcass-cutting and food-contact-rinse wastewater crossing the carcass finishing and standard cutting boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg prepared meat output."
           amount:
             expression: "Metered or balance-calculated wastewater transferred to the wastewater process"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg prepared meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cutting_portioning
@@ -1328,14 +1328,14 @@ process_inventory:
           name: "Rabbit meat prepared for chilling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Rabbit meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Rabbit meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured rabbit meat mass received from carcass finishing and cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1348,14 +1348,14 @@ process_inventory:
           name: "Hare meat prepared for chilling"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Hare meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Hare meat prepared for chilling crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured hare meat mass received from carcass finishing and cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1368,14 +1368,14 @@ process_inventory:
           name: "Electricity supplied to meat chilling and cold-storage equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to meat chilling and cold-storage equipment crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to meat chilling and cold-storage equipment crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Submetered electricity or documented refrigeration-system allocation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1388,14 +1388,14 @@ process_inventory:
           name: "Ammonia (R-717) refrigerant make-up"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Ammonia (R-717) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Ammonia (R-717) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured refrigerant make-up supplied to the chilling system; not applicable when R-717 is absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1408,14 +1408,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured refrigerant make-up supplied to the chilling system; not applicable when R-134a is absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1434,14 +1434,14 @@ process_inventory:
           name: "Rabbit meat, fresh or chilled, before packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Rabbit meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Rabbit meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured conforming rabbit meat mass after chilling and refrigerated holding"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chilling_storage
@@ -1454,14 +1454,14 @@ process_inventory:
           name: "Hare meat, fresh or chilled, before packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output records only Hare meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Hare meat, fresh or chilled, before packaging crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured conforming hare meat mass after chilling and refrigerated holding"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chilling_storage
@@ -1475,14 +1475,14 @@ process_inventory:
           name: "Rabbit meat rejected after chilling temperature deviation"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured rabbit meat mass rejected for documented temperature or time nonconformity"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1495,14 +1495,14 @@ process_inventory:
           name: "Hare meat rejected after chilling temperature deviation"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare meat rejected after chilling temperature deviation crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Measured hare meat mass rejected for documented temperature or time nonconformity"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chilling_storage
@@ -1516,14 +1516,14 @@ process_inventory:
           name: "Ammonia (R-717), to air from meat refrigeration"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Ammonia (R-717), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Ammonia (R-717), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Refrigerant charge balance using opening charge, make-up, closing charge, recovery, and documented transfers"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chilling_storage
@@ -1536,14 +1536,14 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only 1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration crossing the chilling and refrigerated holding boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg conforming chilled meat output."
           amount:
             expression: "Refrigerant charge balance using opening charge, make-up, closing charge, recovery, and documented transfers"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming chilled meat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_chilling_storage
@@ -1560,14 +1560,14 @@ process_inventory:
           name: "Process water supplied to plant cleaning and sanitation"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This product input records only Process water supplied to plant cleaning and sanitation crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Process water supplied to plant cleaning and sanitation crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Metered water used for cleaning and sanitation within the included plant"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1580,14 +1580,14 @@ process_inventory:
           name: "Electricity supplied to slaughterhouse wastewater treatment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Submetered electricity or documented equipment allocation for wastewater treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1600,14 +1600,14 @@ process_inventory:
           name: "Sodium hydroxide solution supplied to wastewater treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Sodium hydroxide solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Sodium hydroxide solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured solution mass and active concentration; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1620,14 +1620,14 @@ process_inventory:
           name: "Ferric chloride solution supplied to wastewater treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Ferric chloride solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Ferric chloride solution supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured solution mass and active concentration; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1640,14 +1640,14 @@ process_inventory:
           name: "Anionic polyacrylamide flocculant supplied to wastewater treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Anionic polyacrylamide flocculant supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Anionic polyacrylamide flocculant supplied to wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured product mass; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1661,14 +1661,14 @@ process_inventory:
           name: "Lairage wastewater from animal reception"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste input records only Lairage wastewater from animal reception crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste input records only Lairage wastewater from animal reception crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Metered reception wastewater entering treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1681,14 +1681,14 @@ process_inventory:
           name: "Slaughter and carcass-washing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste input records only Slaughter and carcass-washing wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste input records only Slaughter and carcass-washing wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Metered slaughter wastewater entering treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1701,14 +1701,14 @@ process_inventory:
           name: "Carcass-cutting and food-contact-rinse wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "This waste input records only Carcass-cutting and food-contact-rinse wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste input records only Carcass-cutting and food-contact-rinse wastewater crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Metered cutting wastewater entering treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1727,14 +1727,14 @@ process_inventory:
           name: "Screenings from slaughterhouse wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Screenings from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Screenings from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured dewatered screenings sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1747,14 +1747,14 @@ process_inventory:
           name: "Dissolved-air-flotation sludge from slaughterhouse wastewater treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Dissolved-air-flotation sludge from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Dissolved-air-flotation sludge from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured dewatered flotation sludge sent to the documented destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1768,14 +1768,14 @@ process_inventory:
           name: "Water, to surface water from slaughterhouse wastewater treatment"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "This elementary output records only Water, to surface water from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Water, to surface water from slaughterhouse wastewater treatment crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Metered treated effluent discharged to surface water; not applicable when transferred off site"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1788,14 +1788,14 @@ process_inventory:
           name: "Biochemical oxygen demand (BOD5), to surface water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Biochemical oxygen demand (BOD5), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Biochemical oxygen demand (BOD5), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured effluent volume multiplied by the matched laboratory concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1808,14 +1808,14 @@ process_inventory:
           name: "Chemical oxygen demand (COD), to surface water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Chemical oxygen demand (COD), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Chemical oxygen demand (COD), to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured effluent volume multiplied by the matched laboratory concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1828,14 +1828,14 @@ process_inventory:
           name: "Total suspended solids, to surface water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Total suspended solids, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Total suspended solids, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured effluent volume multiplied by the matched laboratory concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1848,14 +1848,14 @@ process_inventory:
           name: "Nitrogen, total, to surface water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Nitrogen, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Nitrogen, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured effluent volume multiplied by the matched laboratory concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1868,14 +1868,14 @@ process_inventory:
           name: "Phosphorus, total, to surface water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "This elementary output records only Phosphorus, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This elementary output records only Phosphorus, total, to surface water crossing the cleaning, sanitation, and wastewater treatment boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 m3 treated effluent output."
           amount:
             expression: "Measured effluent volume multiplied by the matched laboratory concentration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 treated effluent output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cleaning_wastewater
@@ -1892,14 +1892,14 @@ process_inventory:
           name: "Rabbit meat, fresh or chilled, before packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Rabbit meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Rabbit meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured conforming rabbit meat mass received from chilled holding"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1912,14 +1912,14 @@ process_inventory:
           name: "Hare meat, fresh or chilled, before packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Hare meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Hare meat, fresh or chilled, before packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured conforming hare meat mass received from chilled holding"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1932,14 +1932,14 @@ process_inventory:
           name: "Polypropylene tray for chilled meat packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Polypropylene tray for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Polypropylene tray for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled tray mass used for the declared packaging format; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1952,14 +1952,14 @@ process_inventory:
           name: "Polyethylene lidding film for chilled meat packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Polyethylene lidding film for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Polyethylene lidding film for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled film mass used for the declared packaging format; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1972,14 +1972,14 @@ process_inventory:
           name: "Cellulose absorbent pad for chilled meat packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Cellulose absorbent pad for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Cellulose absorbent pad for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled pad mass used for the declared packaging format; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1992,14 +1992,14 @@ process_inventory:
           name: "Paper label for chilled meat packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Paper label for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Paper label for chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled label mass used for the declared packaging format; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2012,14 +2012,14 @@ process_inventory:
           name: "Corrugated paperboard carton for chilled meat transport"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product input records only Corrugated paperboard carton for chilled meat transport crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Corrugated paperboard carton for chilled meat transport crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled carton mass used for the declared packaging format; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2032,14 +2032,14 @@ process_inventory:
           name: "Electricity supplied to meat packaging and final-inspection equipment"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This product input records only Electricity supplied to meat packaging and final-inspection equipment crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product input records only Electricity supplied to meat packaging and final-inspection equipment crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Submetered electricity or documented equipment allocation for packaging and final inspection"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2060,13 +2060,13 @@ process_inventory:
           flow_ref:
             uuid: "6fb95713-8813-4a4e-a0cd-1a3139e8347a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This product output records only Meat of rabbits and hares, fresh or chilled crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This product output records only Meat of rabbits and hares, fresh or chilled crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Output measurement — Measured net mass of conforming reference product released at the plant gate."
           amount:
-            expression: "Measured net mass of conforming reference product released at the plant gate"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net conforming fresh or chilled reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2081,14 +2081,14 @@ process_inventory:
           name: "Rabbit meat rejected during final inspection"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Rabbit meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Rabbit meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured net rabbit meat mass rejected at final inspection"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2101,14 +2101,14 @@ process_inventory:
           name: "Hare meat rejected during final inspection"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Hare meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Hare meat rejected during final inspection crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured net hare meat mass rejected at final inspection"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2121,14 +2121,14 @@ process_inventory:
           name: "Waste polypropylene tray from chilled meat packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Waste polypropylene tray from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Waste polypropylene tray from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled packaging material discarded before product release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2141,14 +2141,14 @@ process_inventory:
           name: "Waste polyethylene film from chilled meat packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Waste polyethylene film from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Waste polyethylene film from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled packaging material discarded before product release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2161,14 +2161,14 @@ process_inventory:
           name: "Waste cellulose absorbent pad from chilled meat packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Waste cellulose absorbent pad from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Waste cellulose absorbent pad from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled packaging material discarded before product release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2181,14 +2181,14 @@ process_inventory:
           name: "Waste paper label from chilled meat packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Waste paper label from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Waste paper label from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled packaging material discarded before product release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2201,14 +2201,14 @@ process_inventory:
           name: "Waste corrugated paperboard carton from chilled meat packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste output records only Waste corrugated paperboard carton from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange."
+          description: "This waste output records only Waste corrugated paperboard carton from chilled meat packaging crossing the packaging, final inspection, and release boundary. Its quantity is obtained from the stated foreground rule and is not combined with another exchange. Source basis — per 1 kg net reference product."
           amount:
             expression: "Measured or purchase-reconciled packaging material discarded before product release"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -2247,72 +2247,72 @@ dataset_production:
       flow_role: "Live-animal, water, electricity, acceptance, mortality, manure, and reception-wastewater records"
       record_type: "lot receipt, scale, inspection, meter, pen-cleaning, and waste records"
       raw_fields: "species; lot; supplier; arrival time; live mass; accepted mass; dead-on-arrival mass; water; electricity; manure; wastewater"
-      collection_method: "Calibrated livestock scales, meters, inspection logs, and destination records"
+      collection_method: "Calibrated livestock scales, meters, inspection logs, and destination records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "kg; m3; kWh"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
     - protocol_id: cp_slaughter_dressing
       process_id: "slaughter_dressing"
       flow_role: "Species-specific carcass, edible organ, non-edible output, water, utility, fuel, chemical, wastewater, and emission records"
       record_type: "slaughter lot, scale, meter, fuel, chemical issue, sanitation, and destination records"
       raw_fields: "species; live input; carcass; liver; heart; kidney; blood; skin; viscera; digestive content; water; electricity; steam; hot water; each fuel; each chemical; wastewater"
-      collection_method: "Calibrated scales and meters reconciled to slaughter lots and signed destination records"
+      collection_method: "Calibrated scales and meters reconciled to slaughter lots and signed destination records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "kg; m3; kWh; MJ"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
     - protocol_id: cp_cutting_portioning
       process_id: "cutting_portioning"
       flow_role: "Carcass input, prepared meat, edible trimming, bone, inedible trimming, water, electricity, and wastewater records"
       record_type: "cutting lot, scale, cutting plan, meter, reject, and destination records"
       raw_fields: "species; carcass input; market presentation; prepared meat; edible fat; edible meat trim; bone; inedible trim; water; electricity; wastewater"
-      collection_method: "Calibrated scales and meters reconciled to cutting plans and lot records"
+      collection_method: "Calibrated scales and meters reconciled to cutting plans and lot records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "kg; m3; kWh"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
     - protocol_id: cp_chilling_storage
       process_id: "chilling_storage"
       flow_role: "Prepared meat, chilled output, temperature reject, electricity, refrigerant, and cold-room records"
       record_type: "lot, scale, temperature logger, electricity meter, refrigerant service, and reject records"
       raw_fields: "species; input mass; output mass; product temperature; time; electricity; refrigerant identity; opening charge; make-up; recovery; closing charge; reject mass"
-      collection_method: "Calibrated scales, continuous temperature records, electricity meters, and refrigerant service logs"
+      collection_method: "Calibrated scales, continuous temperature records, electricity meters, and refrigerant service logs. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "kg; kWh; degree C; h"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
     - protocol_id: cp_cleaning_wastewater
       process_id: "cleaning_wastewater"
       flow_role: "Wastewater inflow, sanitation water, treatment electricity, chemical, residual, effluent, and pollutant records"
       record_type: "flow meter, chemical issue, laboratory, sludge, screening, discharge, and transfer records"
       raw_fields: "source stream; inflow; water; electricity; each chemical; screenings; sludge; effluent volume; BOD5; COD; TSS; total nitrogen; total phosphorus; discharge route"
-      collection_method: "Calibrated flow meters, accredited laboratory results, chemical records, and signed waste destinations"
+      collection_method: "Calibrated flow meters, accredited laboratory results, chemical records, and signed waste destinations. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "m3; kg; kWh; mg/L"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
     - protocol_id: cp_packaging_release
       process_id: "packaging_release"
       flow_role: "Species-specific chilled meat, net product, packaging item, packaging waste, electricity, reject, and release records"
       record_type: "lot, scale, BOM, purchase, issue, meter, inspection, reject, and dispatch records"
       raw_fields: "species; presentation; fresh-or-chilled state; input mass; net released mass; each packaging mass; each packaging waste; electricity; reject; dispatch"
-      collection_method: "Calibrated scales and meters reconciled to the product BOM, inspection, and dispatch records"
+      collection_method: "Calibrated scales and meters reconciled to the product BOM, inspection, and dispatch records. Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
       unit: "kg; kWh"
       frequency: "Per production lot with monthly reconciliation"
       temporal_coverage: "At least one representative continuous 12-month period or the complete production campaign"
       site_scope: "All included equipment and operating areas for this process"
-      aggregation_rule: "Sum each atomic flow separately by species and lot, reconcile balances, then normalize to the process quantitative reference"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, approved specifications, signed logs, laboratory reports where applicable, and mass-balance review"
   calculation_rules:
     - id: calc_receiving_balance
@@ -2395,6 +2395,15 @@ dataset_production:
       output: "Net kg reference product"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -2486,18 +2495,18 @@ data_sources:
     used_for: "Product-specific inventory, company-specific manufacturing data, complete LCI, allocation hierarchy, transparency, data quality, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a3ed03668a43e8aff6208df845c0166e37f6f43c40bb70fb8bb32114dd0a04ce"
+  source_sha256: "sha256:44101e89d331acc61e0b04ea1b4f35ef4e5c9504c3c8dac446677f85f6203524"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4647"
+    - unit_id: "normative_4644"
       family: "system_boundary"
       span:
         start:
-          offset: 4647
+          offset: 4644
           line: 59
           column: 1
         end:
-          offset: 7183
+          offset: 7180
           line: 79
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live rabbit or live hare received at the slaughterhouse gate with species, lot, supplier, live mass, arrival time, condition, and acceptance result declared |\n| starting_condition_role | Foreground gate condition; farming and inbound animal transport are linked upstream datasets rather than foreground slaughter operations |\n| product_classification_scope | CPC 21114 only: rabbit or hare meat supplied fresh or chilled, excluding frozen meat and edible offal as the reference product |\n| recursive_input_rule | If fresh or chilled rabbit or hare meat re-enters an included process, record it as one species-specific product input and link its upstream dataset rather than recursively recreating its production |\n| upstream_dataset_requirement | Link compatible datasets for animal farming, inbound transport, purchased utilities, chemicals, packaging, and any off-site waste or wastewater treatment |\n| disclosure | Declare species, product presentation, fresh-or-chilled condition, cut-off, upstream links, on-site versus off-site treatment, allocation method, destinations, packaging, geography, technology, period, and data gaps |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_gate` | foreground system boundary | Start with live rabbits or live hares received at the slaughterhouse gate and end with net conforming fresh or chilled meat released at the processing-plant gate. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `boundary_required_operations` | included operations | Include animal reception, slaughter, bleeding, skinning, evisceration, carcass finishing or standard cutting, chilling, refrigerated holding, cleaning, sanitation, wastewater handling, final inspection, and packaging when used. | `ec-jrc-sa-bref-2024` |\n| `boundary_exclusions` | excluded foreground operations | Exclude animal farming, feed production, transport to the slaughterhouse, retail, distribution after the plant gate, cooking or use, and end-of-life; represent them with linked datasets only when the study expands beyond this foreground package. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `boundary_product_state` | product state | Exclude frozen meat and edible offal from the reference product; record edible offal and other saleable outputs separately and disclose whether the reference product is fresh or chilled without freezing. | `un-cpc-v3-2025`, `ec-jrc-sa-bref-2024` |\n\n"
@@ -2517,11 +2526,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4647
+              offset: 4644
               line: 59
               column: 1
             end:
-              offset: 4668
+              offset: 4665
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -2537,16 +2546,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_96869"
+    - unit_id: "normative_100918"
       family: "allocation"
       span:
         start:
-          offset: 96869
-          line: 1705
+          offset: 100918
+          line: 1905
           column: 1
         end:
-          offset: 98179
-          line: 1714
+          offset: 102228
+          line: 1914
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | slaughter, dressing, and cutting | Use subdivision or direct metering to assign separately measurable operations to rabbit meat, hare meat, edible organs, skins, blood, fat, meat trimmings, and other outputs before applying allocation. | `eu-pef-2021` |\n| `allocation_causal_then_economic` | unavoidable multifunctionality | When subdivision cannot eliminate multifunctionality, apply a documented physical causal relationship; if no defensible physical relationship exists, use representative economic values and disclose prices, period, geography, and sensitivity. | `eu-pef-2021` |\n| `allocation_gross_output_records` | all co-products and wastes | Record the gross measured mass and destination of each specific output before allocation and do not net revenues, treatment credits, or avoided products against foreground inventory quantities. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `allocation_waste_boundary` | waste treatment | Assign waste handling to the producer up to the documented waste-system boundary; any downstream recycling or substitution credit belongs to the declared downstream model and must not be embedded silently. | `eu-pef-2021` |\n\n"
       headings:
@@ -2565,12 +2574,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 96869
-              line: 1705
+              offset: 100918
+              line: 1905
               column: 1
             end:
-              offset: 96909
-              line: 1705
+              offset: 100958
+              line: 1905
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2585,16 +2594,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_108679"
+    - unit_id: "normative_113417"
       family: "validation"
       span:
         start:
-          offset: 108679
-          line: 1750
+          offset: 113417
+          line: 1951
           column: 1
         end:
-          offset: 110703
-          line: 1763
+          offset: 115441
+          line: 1964
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | Confirm CPC 21114, species, fresh-or-chilled state, exclusion of frozen meat and offal, net mass, presentation, and plant-gate release. | `un-cpc-v3-2025` |\n| `validate_reference_uuid` | reference flow | Confirm that the reference output alone uses UUID 6fb95713-8813-4a4e-a0cd-1a3139e8347a, Mass 93a60a56-a3c8-11da-a746-0800200b9a66, unit group 93a60a57-a4c8-11da-a746-0800200c9a66, and kg. |  |\n| `validate_process_completeness` | foreground process map | Confirm all six required process records exist and that any off-site wastewater treatment is linked rather than omitted. | `ec-jrc-sa-bref-2024` |\n| `validate_atomic_inventory` | inventory | Reject collection labels and require separate rows for each species, material, utility, fuel, refrigerant, chemical, packaging item, waste, co-product, and elementary emission. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `validate_mass_balance` | receiving, slaughter, cutting, chilling, and packaging | Reconcile measured inputs, conforming outputs, specific co-products, specific wastes, rejects, and stock change for every lot and investigate unexplained differences. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `validate_energy_refrigerant` | utilities and refrigeration | Reconcile stage electricity and each thermal fuel separately; reconcile each refrigerant from opening charge, make-up, recovery, closing charge, and transfer records. | `ec-jrc-sa-bref-2024`, `eu-pef-2021` |\n| `validate_effluent` | wastewater treatment | Match effluent volume and each reported pollutant load to the same sampling period, analytical result, discharge route, and operating record. | `ec-jrc-sa-bref-2024` |\n| `validate_transparency` | published dataset | Retain company-specific records, allocation choices, exclusions, data gaps, factors, representativeness, and quality evidence sufficient for independent review. | `eu-pef-2021` |\n\n"
       headings:
@@ -2613,12 +2622,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 108679
-              line: 1750
+              offset: 113417
+              line: 1951
               column: 1
             end:
-              offset: 108701
-              line: 1750
+              offset: 113439
+              line: 1951
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2637,259 +2646,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 5968
+          offset: 5965
           line: 74
           column: 1
         end:
-          offset: 6231
+          offset: 6228
           line: 74
           column: 264
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 6232
+          offset: 6229
           line: 75
           column: 1
         end:
-          offset: 6542
+          offset: 6539
           line: 75
           column: 311
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 6543
+          offset: 6540
           line: 76
           column: 1
         end:
-          offset: 6888
+          offset: 6885
           line: 76
           column: 346
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 6889
+          offset: 6886
           line: 77
           column: 1
         end:
-          offset: 7181
+          offset: 7178
           line: 77
           column: 293
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_96869"
+      unit_id: "normative_100918"
       source_span:
         start:
-          offset: 96982
-          line: 1709
+          offset: 101031
+          line: 1909
           column: 1
         end:
-          offset: 97270
-          line: 1709
+          offset: 101319
+          line: 1909
           column: 289
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_causal_then_economic"
       identity_kind: "explicit"
-      unit_id: "normative_96869"
+      unit_id: "normative_100918"
       source_span:
         start:
-          offset: 97271
-          line: 1710
+          offset: 101320
+          line: 1910
           column: 1
         end:
-          offset: 97601
-          line: 1710
+          offset: 101650
+          line: 1910
           column: 331
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_gross_output_records"
       identity_kind: "explicit"
-      unit_id: "normative_96869"
+      unit_id: "normative_100918"
       source_span:
         start:
-          offset: 97602
-          line: 1711
+          offset: 101651
+          line: 1911
           column: 1
         end:
-          offset: 97903
-          line: 1711
+          offset: 101952
+          line: 1911
           column: 302
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_96869"
+      unit_id: "normative_100918"
       source_span:
         start:
-          offset: 97904
-          line: 1712
+          offset: 101953
+          line: 1912
           column: 1
         end:
-          offset: 98177
-          line: 1712
+          offset: 102226
+          line: 1912
           column: 274
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 108774
-          line: 1754
+          offset: 113512
+          line: 1955
           column: 1
         end:
-          offset: 108984
-          line: 1754
+          offset: 113722
+          line: 1955
           column: 211
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 108985
-          line: 1755
+          offset: 113723
+          line: 1956
           column: 1
         end:
-          offset: 109224
-          line: 1755
+          offset: 113962
+          line: 1956
           column: 240
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 109225
-          line: 1756
+          offset: 113963
+          line: 1957
           column: 1
         end:
-          offset: 109432
-          line: 1756
+          offset: 114170
+          line: 1957
           column: 208
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 109433
-          line: 1757
+          offset: 114171
+          line: 1958
           column: 1
         end:
-          offset: 109694
-          line: 1757
+          offset: 114432
+          line: 1958
           column: 262
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 109695
-          line: 1758
+          offset: 114433
+          line: 1959
           column: 1
         end:
-          offset: 109987
-          line: 1758
+          offset: 114725
+          line: 1959
           column: 293
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_refrigerant"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 109988
-          line: 1759
+          offset: 114726
+          line: 1960
           column: 1
         end:
-          offset: 110259
-          line: 1759
+          offset: 114997
+          line: 1960
           column: 272
     - pointer: "/validation_rules/6"
       rule_id: "validate_effluent"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 110260
-          line: 1760
+          offset: 114998
+          line: 1961
           column: 1
         end:
-          offset: 110474
-          line: 1760
+          offset: 115212
+          line: 1961
           column: 215
     - pointer: "/validation_rules/7"
       rule_id: "validate_transparency"
       identity_kind: "explicit"
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 110475
-          line: 1761
+          offset: 115213
+          line: 1962
           column: 1
         end:
-          offset: 110701
-          line: 1761
+          offset: 115439
+          line: 1962
           column: 227
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 4647
+          offset: 4644
           line: 59
           column: 1
         end:
-          offset: 4668
+          offset: 4665
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4647"
+      unit_id: "normative_4644"
       source_span:
         start:
-          offset: 4696
+          offset: 4693
           line: 63
           column: 1
         end:
-          offset: 5895
+          offset: 5892
           line: 70
           column: 233
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_96869"
+      unit_id: "normative_100918"
       source_span:
         start:
-          offset: 96869
-          line: 1705
+          offset: 100918
+          line: 1905
           column: 1
         end:
-          offset: 96909
-          line: 1705
+          offset: 100958
+          line: 1905
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_108679"
+      unit_id: "normative_113417"
       source_span:
         start:
-          offset: 108679
-          line: 1750
+          offset: 113417
+          line: 1951
           column: 1
         end:
-          offset: 108701
-          line: 1750
+          offset: 113439
+          line: 1951
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2898,5 +2907,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a3ed03668a43e8aff6208df845c0166e37f6f43c40bb70fb8bb32114dd0a04ce"
-  generated_content_sha256: "sha256:ef73dfe2e1a943a424821ad884e35b00c3ded63f84bf7913831df3cc713f971b"
+    sha256: "sha256:44101e89d331acc61e0b04ea1b4f35ef4e5c9504c3c8dac446677f85f6203524"
+  generated_content_sha256: "sha256:6f96274c6c21a18039ad46ae081986d1f7cd21c2c54f6004b2a376fe8db8ff53"

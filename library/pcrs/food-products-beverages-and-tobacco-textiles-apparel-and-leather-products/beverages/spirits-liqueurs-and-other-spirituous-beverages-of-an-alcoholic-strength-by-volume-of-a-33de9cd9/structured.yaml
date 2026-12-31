@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg packaged product"
   how_well: "Product identity, formulation, legal name, packaging format and alcoholic strength by volume at 20 °C are declared; ABV is about 40% vol"
   how_long_or_cycle: "One production lot delivered at the packaging gate; no use duration is assigned"
-  reference_flow_link: "The reference amount below is the mass of packaged product leaving the foreground packaging process"
+  reference_flow_link: "packaged_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_selection
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supplier-, geography- and period-representative datasets are required for all purchased materials, utilities, fuels and packaging"
   disclosure: "Declare route, feedstock and formulation, process technology, maturation, co-product status, allocation, geography, period, exclusions and any proxy datasets"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Packaged spirit, liqueur or other spirituous beverage, about 40% vol"
     uuid: ""
@@ -186,7 +186,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -205,7 +205,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -224,7 +224,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -244,7 +244,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -263,7 +263,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -282,7 +282,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -301,7 +301,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -320,7 +320,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -339,14 +339,14 @@ process_inventory:
           name: "Prepared fermentable mash"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the wet mass transferred to fermentation."
+          description: "Record the wet mass transferred to fermentation. Source basis — per production lot."
           amount:
             expression: "measured transfer mass or volume converted with batch density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_raw_material_records
@@ -365,7 +365,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -385,14 +385,14 @@ process_inventory:
           name: "Prepared fermentable mash"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared mash entering the fermentation vessel."
+          description: "Record prepared mash entering the fermentation vessel. Source basis — per production lot."
           amount:
             expression: "measured transfer mass or volume converted with batch density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fermentation_records
@@ -410,7 +410,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -430,7 +430,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -448,7 +448,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -467,7 +467,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -486,7 +486,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -505,14 +505,14 @@ process_inventory:
           name: "Fermented spirit mash"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record fermented mash transferred to distillation."
+          description: "Record fermented mash transferred to distillation. Source basis — per production lot."
           amount:
             expression: "measured transfer mass or volume converted with batch density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fermentation_records
@@ -531,7 +531,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -551,7 +551,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -568,14 +568,14 @@ process_inventory:
           name: "Fermented spirit mash"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record fermented mash charged to the still."
+          description: "Record fermented mash charged to the still. Source basis — per distillation batch."
           amount:
             expression: "measured charge mass or volume converted with batch density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per distillation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_distillation_records
@@ -593,7 +593,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -613,7 +613,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -633,7 +633,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -652,7 +652,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -672,7 +672,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -691,7 +691,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -710,14 +710,14 @@ process_inventory:
           name: "New-make distilled spirit"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the retained distillate, including mass and LPA, before maturation or blending."
+          description: "Record the retained distillate, including mass and LPA, before maturation or blending. Source basis — per distillation batch."
           amount:
             expression: "measured retained-cut mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per distillation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_distillation_records
@@ -736,7 +736,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -756,7 +756,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -777,7 +777,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -791,13 +791,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate fossil carbon dioxide from each collected fossil-fuel record and the documented fuel factor."
+          description: "Calculate fossil carbon dioxide from each collected fossil-fuel record and the documented fuel factor. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "fuel-specific calculation from measured natural gas and fuel-oil use"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -810,13 +810,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate biogenic carbon dioxide from collected wood-pellet use and keep it separate from fossil carbon dioxide."
+          description: "Calculate biogenic carbon dioxide from collected wood-pellet use and keep it separate from fossil carbon dioxide. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "fuel-specific calculation from measured biomass use"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -829,13 +829,13 @@ process_inventory:
           name: "Nitrogen oxides, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured stack emissions or calculate nitrogen oxides separately for each fuel and combustion unit."
+          description: "Record measured stack emissions or calculate nitrogen oxides separately for each fuel and combustion unit. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "stack measurement or fuel-specific factor applied to measured fuel use"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -848,13 +848,13 @@ process_inventory:
           name: "Sulfur dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record sulfur dioxide for sulfur-bearing fuels and zero it only with verified fuel composition or monitoring."
+          description: "Record sulfur dioxide for sulfur-bearing fuels and zero it only with verified fuel composition or monitoring. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "stack measurement or sulfur-balance calculation from measured fuel use"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -867,13 +867,13 @@ process_inventory:
           name: "Particulate matter, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record particulate matter from the applicable combustion plant, especially biomass or fuel-oil firing."
+          description: "Record particulate matter from the applicable combustion plant, especially biomass or fuel-oil firing. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "stack measurement or technology-specific factor applied to measured fuel use"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -892,7 +892,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -909,14 +909,14 @@ process_inventory:
           name: "New-make distilled spirit"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record spirit filled into casks with mass and LPA at filling."
+          description: "Record spirit filled into casks with mass and LPA at filling. Source basis — per maturation lot."
           amount:
             expression: "measured cask-fill mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per maturation lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_maturation_records
@@ -935,7 +935,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -949,13 +949,13 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record warehouse electricity allocated over the declared maturation period."
+          description: "Record warehouse electricity allocated over the declared maturation period. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "metered warehouse electricity allocated by occupied cask-volume-time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -974,14 +974,14 @@ process_inventory:
           name: "Matured distilled spirit"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record withdrawn matured spirit with mass, LPA and maturation duration."
+          description: "Record withdrawn matured spirit with mass, LPA and maturation duration. Source basis — per maturation lot."
           amount:
             expression: "measured withdrawal mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per maturation lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_maturation_records
@@ -997,13 +997,13 @@ process_inventory:
           name: "Ethanol, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate ethanol lost to air from the difference between cask-fill and withdrawal alcohol, adjusted for transfers and samples."
+          description: "Calculate ethanol lost to air from the difference between cask-fill and withdrawal alcohol, adjusted for transfers and samples. Source basis — per 1 kg packaged reference product."
           amount:
             expression: "cask or lot pure-alcohol mass balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1026,7 +1026,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1045,7 +1045,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1064,7 +1064,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1083,7 +1083,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1102,7 +1102,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1121,7 +1121,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1141,7 +1141,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1160,7 +1160,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1179,14 +1179,14 @@ process_inventory:
           name: "Prepared liqueur base"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mixed and dissolved liqueur base transferred to maceration or blending."
+          description: "Record the mixed and dissolved liqueur base transferred to maceration or blending. Source basis — per formulation batch."
           amount:
             expression: "measured transfer mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per formulation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_liqueur_preparation_records
@@ -1206,14 +1206,14 @@ process_inventory:
           name: "Prepared liqueur base"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared liqueur base entering maceration or extraction."
+          description: "Record prepared liqueur base entering maceration or extraction. Source basis — per extraction batch."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per extraction batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_maceration_records
@@ -1231,7 +1231,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1250,7 +1250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1269,7 +1269,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1288,14 +1288,14 @@ process_inventory:
           name: "Flavoured liqueur base"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record clarified extract or macerated base transferred to blending."
+          description: "Record clarified extract or macerated base transferred to blending. Source basis — per extraction batch."
           amount:
             expression: "measured transfer mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per extraction batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_maceration_records
@@ -1314,7 +1314,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1332,7 +1332,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1350,7 +1350,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1368,14 +1368,14 @@ process_inventory:
           name: "Distilled spirit for blending"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record matured or unmatured Route A spirit entering blending; it is not applicable to Route B."
+          description: "Record matured or unmatured Route A spirit entering blending; it is not applicable to Route B. Source basis — per blending batch."
           amount:
             expression: "measured mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_records
@@ -1387,14 +1387,14 @@ process_inventory:
           name: "Liqueur base for blending"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared or flavoured Route B liqueur base entering blending; it is not applicable to Route A."
+          description: "Record prepared or flavoured Route B liqueur base entering blending; it is not applicable to Route A. Source basis — per blending batch."
           amount:
             expression: "measured mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_records
@@ -1412,7 +1412,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1432,7 +1432,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1451,7 +1451,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1470,7 +1470,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1489,14 +1489,14 @@ process_inventory:
           name: "Blended spirituous beverage, about 40% vol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record blended beverage transferred to filtration with mass and certified ABV."
+          description: "Record blended beverage transferred to filtration with mass and certified ABV. Source basis — per blending batch."
           amount:
             expression: "measured transfer mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per blending batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_blending_records
@@ -1516,14 +1516,14 @@ process_inventory:
           name: "Blended spirituous beverage, about 40% vol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record blended beverage entering the declared filtration technology."
+          description: "Record blended beverage entering the declared filtration technology. Source basis — per filtration batch."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per filtration batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filtration_records
@@ -1540,7 +1540,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1558,7 +1558,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1576,7 +1576,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1594,7 +1594,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1613,7 +1613,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1632,7 +1632,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1651,14 +1651,14 @@ process_inventory:
           name: "Filtered spirituous beverage, about 40% vol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record filtered beverage transferred to packaging."
+          description: "Record filtered beverage transferred to packaging. Source basis — per filtration batch."
           amount:
             expression: "measured transfer mass and ABV at 20 °C"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per filtration batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_filtration_records
@@ -1676,7 +1676,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1694,7 +1694,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1712,7 +1712,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1731,7 +1731,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1750,7 +1750,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1767,14 +1767,14 @@ process_inventory:
           name: "Filtered spirituous beverage, about 40% vol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record filtered beverage entering the filler."
+          description: "Record filtered beverage entering the filler. Source basis — per packaging lot."
           amount:
             expression: "measured filler-feed mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packaging lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -1791,7 +1791,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1809,7 +1809,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1827,7 +1827,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1845,7 +1845,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1863,7 +1863,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1881,7 +1881,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1899,7 +1899,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1917,7 +1917,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1936,13 +1936,13 @@ process_inventory:
           name: "Packaged spirit, liqueur or other spirituous beverage, about 40% vol"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record conforming packaged product at the packaging gate."
+          description: "Record conforming packaged product at the packaging gate. Output measurement — fixed reference amount of conforming packaged output."
           amount:
-            expression: "fixed reference amount of conforming packaged output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -1961,7 +1961,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1979,7 +1979,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1997,7 +1997,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2015,7 +2015,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2033,7 +2033,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2051,7 +2051,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2069,7 +2069,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2087,7 +2087,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2111,7 +2111,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2130,7 +2130,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2149,7 +2149,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2168,7 +2168,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2187,7 +2187,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2206,7 +2206,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2233,7 +2233,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2252,7 +2252,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packaged reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2297,120 +2297,120 @@ dataset_production:
       flow_role: "named feedstocks, water, enzymes, prepared mash and spent grain"
       record_type: "weighbridge, batch sheet, meter and laboratory record"
       raw_fields: "lot id; material id; accepted mass; water; enzyme dose; mash transfer; spent-grain wet mass; moisture"
-      collection_method: "reconcile receipts, issues, transfers and residues by lot"
+      collection_method: "reconcile receipts, issues, transfers and residues by lot. sum inputs and outputs by product lot, then normalize to packaged output"
       unit: "kg"
       frequency: "each lot"
       temporal_coverage: "representative 12 months and all seasonal campaigns"
       site_scope: "all included preparation lines"
-      aggregation_rule: "sum inputs and outputs by product lot, then normalize to packaged output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales/meters; supplier identity; moisture method; reconciliation"
     - protocol_id: cp_fermentation_records
       process_id: "fermentation"
       flow_role: "mash, yeast, nutrient, water, electricity, cooling, fermented mash, spent yeast and carbon dioxide"
       record_type: "batch, meter and laboratory record"
       raw_fields: "fermenter id; charge mass; doses; utilities; ABV; transferred mass; captured CO2; yeast residue"
-      collection_method: "collect each fermentation batch and reconcile carbon and alcohol"
+      collection_method: "collect each fermentation batch and reconcile carbon and alcohol. aggregate only batches assigned to the declared product"
       unit: "kg; kWh; % vol"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all included fermenters"
-      aggregation_rule: "aggregate only batches assigned to the declared product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; ABV method; batch completeness; carbon-balance check"
     - protocol_id: cp_distillation_records
       process_id: "distillation"
       flow_role: "mash, steam, electricity, cooling water, each fuel, spirit, residues, co-products and air emissions"
       record_type: "still log, meters, tank records and monitoring"
       raw_fields: "charge; retained cuts; ABV; steam; electricity; cooling water; fuel by type; residues; stack data"
-      collection_method: "collect each run and reconcile mass and pure alcohol"
+      collection_method: "collect each run and reconcile mass and pure alcohol. submeter first; otherwise allocate with documented causal driver"
       unit: "kg; MJ; kWh; LPA"
       frequency: "each run; continuous meters monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "all stills and thermal units serving the product"
-      aggregation_rule: "submeter first; otherwise allocate with documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; fuel certificates; ABV test; monitoring method; balance closure"
     - protocol_id: cp_maturation_records
       process_id: "maturation"
       flow_role: "casks, spirit stocks, electricity and ethanol loss"
       record_type: "cask ledger, warehouse meter and stocktake"
       raw_fields: "cask id; mass; prior use; fill/withdrawal date; fill/withdrawal mass and ABV; electricity"
-      collection_method: "follow cask or homogeneous maturation lot from fill to withdrawal"
+      collection_method: "follow cask or homogeneous maturation lot from fill to withdrawal. allocate warehouse service by occupied cask-volume-time"
       unit: "kg; LPA; kWh; day"
       frequency: "each cask movement; monthly meter"
       temporal_coverage: "full declared maturation period"
       site_scope: "all warehouses holding the product"
-      aggregation_rule: "allocate warehouse service by occupied cask-volume-time"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "cask traceability; stocktake; meter calibration; loss reconciliation"
     - protocol_id: cp_liqueur_preparation_records
       process_id: "liqueur_preparation"
       flow_role: "neutral alcohol, each ingredient, water, electricity, steam and prepared base"
       record_type: "receipt certificate, recipe, dosing and meter record"
       raw_fields: "batch id; alcohol mass and ABV; each ingredient mass; water; utilities; transfer mass"
-      collection_method: "reconcile certified receipts and actual dosing to prepared base"
+      collection_method: "reconcile certified receipts and actual dosing to prepared base. aggregate batches for the declared formulation only"
       unit: "kg; LPA; kWh; MJ"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all preparation vessels"
-      aggregation_rule: "aggregate batches for the declared formulation only"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "supplier certificates; calibrated dosing; approved recipe; ABV test"
     - protocol_id: cp_maceration_records
       process_id: "maceration_extraction"
       flow_role: "base, each botanical, flavoured base and each spent botanical"
       record_type: "batch and weigh record"
       raw_fields: "batch id; base mass; botanical identity and mass; duration; output mass; spent wet mass and moisture"
-      collection_method: "follow each extraction batch and keep botanical records separate"
+      collection_method: "follow each extraction batch and keep botanical records separate. normalize declared product batches to packaged output"
       unit: "kg; day"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all extraction vessels"
-      aggregation_rule: "normalize declared product batches to packaged output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "material identity; calibrated scale; batch reconciliation"
     - protocol_id: cp_blending_records
       process_id: "blending_reduction"
       flow_role: "route-specific base, reduction water, finishing ingredients, electricity and blended beverage"
       record_type: "batch, recipe, meter and laboratory record"
       raw_fields: "route; input masses and ABV; water; additives; electricity; output mass and ABV"
-      collection_method: "reconcile mass and pure alcohol for each blend"
+      collection_method: "reconcile mass and pure alcohol for each blend. aggregate only conforming declared-product batches"
       unit: "kg; LPA; kWh"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all blend tanks"
-      aggregation_rule: "aggregate only conforming declared-product batches"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "approved recipe; ABV test at 20 °C; calibrated meters; balance closure"
     - protocol_id: cp_filtration_records
       process_id: "filtration"
       flow_role: "beverage, each filter medium, electricity, filtered beverage and each spent medium"
       record_type: "issue, meter, transfer and waste record"
       raw_fields: "technology; input/output mass; each medium mass; electricity; spent wet mass"
-      collection_method: "collect each filtration campaign and retain media separately"
+      collection_method: "collect each filtration campaign and retain media separately. reconcile input, output, retained product and waste"
       unit: "kg; kWh"
       frequency: "each campaign"
       temporal_coverage: "representative 12 months"
       site_scope: "all filters serving the product"
-      aggregation_rule: "reconcile input, output, retained product and waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale and meter calibration; waste tickets; campaign completeness"
     - protocol_id: cp_packaging_records
       process_id: "packaging"
       flow_role: "beverage, each packaging component, electricity, packaged output, rejects and each packaging waste"
       record_type: "bill of materials, line count, unit mass, meter and waste record"
       raw_fields: "SKU; filled mass; component count and unit mass; electricity; conforming units; reject mass; waste by material"
-      collection_method: "reconcile issued components and beverage to conforming output and rejects"
+      collection_method: "reconcile issued components and beverage to conforming output and rejects. calculate material mass from verified unit mass and count; allocate pallets by use cycles"
       unit: "kg; kWh; item"
       frequency: "each packaging lot"
       temporal_coverage: "representative 12 months"
       site_scope: "all packaging lines for the SKU"
-      aggregation_rule: "calculate material mass from verified unit mass and count; allocate pallets by use cycles"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "approved bill of materials; checkweigher; unit-mass sample; waste tickets"
     - protocol_id: cp_site_utility_waste_records
       process_id: "site_cleaning_treatment"
       flow_role: "cleaning water, electricity, steam, each chemical, wastewater and sludge"
       record_type: "CIP log, meters, chemical issue, discharge and treatment record"
       raw_fields: "circuit; water; steam; electricity; solution mass and concentration; discharge; COD/BOD/TSS/pH/alcohol; sludge wet and dry mass"
-      collection_method: "meter each cleaning circuit and treatment output; retain source-process tags"
+      collection_method: "meter each cleaning circuit and treatment output; retain source-process tags. submeter first; otherwise allocate by cleaning cycle or measured pollutant load"
       unit: "kg; kWh; MJ"
       frequency: "each clean; continuous discharge with composite sampling"
       temporal_coverage: "representative 12 months"
       site_scope: "all included foreground operations and treatment units"
-      aggregation_rule: "submeter first; otherwise allocate by cleaning cycle or measured pollutant load"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; chemical certificates; laboratory QA; discharge and sludge records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2480,6 +2480,15 @@ dataset_production:
       output: "allocated item mass"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -2591,19 +2600,19 @@ data_sources:
     used_for: "Reference normalization and process closure calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c94ee4a730e8002690020ac566e5717a22ad7941d5c5c89c1d91659c68fdfb70"
+  source_sha256: "sha256:23117cc58ba47ae5173c742c52f8c5c3069510dc8fd35716d8d5bd47e437c91a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5311"
+    - unit_id: "normative_5354"
       family: "system_boundary"
       span:
         start:
-          offset: 5311
-          line: 59
+          offset: 5354
+          line: 61
           column: 1
         end:
-          offset: 7800
-          line: 80
+          offset: 7843
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_selection` | foreground production | Include exactly one declared product route and its applicable shared finishing operations; do not combine both routes unless the data package explicitly models two separate products. | `eu-spirit-drinks-regulation-2019`; `eu-fdm-bref-2019` |\n| `boundary_foreground_gate` | manufacturing system | Begin at receipt of agricultural/sugar feedstock for Route A or purchased neutral agricultural alcohol and formulation ingredients for Route B; end with packaged sale-ready product. | `eu-fdm-bref-2019` |\n| `boundary_complete_inventory` | all foreground processes | Include all environmentally relevant material, energy, water, packaging, waste and elementary exchanges, including measured losses and treatment outputs. | `eu-pef-method-2021` |\n| `boundary_upstream_links` | purchased inputs | Link upstream datasets for every purchased feedstock, ingredient, chemical, fuel, utility, barrel, filter medium and packaging component; do not recursively recreate the same product category. | `eu-pef-method-2021` |\n| `boundary_downstream_exclusion` | distribution and use | Keep distribution, retail, consumer use and packaging end-of-life outside the foreground package unless the declared study adds them as separate downstream processes. | `whiskey-lca-ireland-2025` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Route A: received named agricultural or sugar feedstock; Route B: received neutral ethyl alcohol of agricultural origin and named formulation ingredients |\n| starting_condition_role | Foreground manufacturing gate; upstream production is represented by linked datasets |\n| product_classification_scope | Spirits, liqueurs and other spirituous beverages at about 40% ABV; CPC 3.0 code 24131 is classification context, not PCR identity |\n| recursive_input_rule | A purchased spirit within this same category is recorded as an input with a separately identified upstream dataset and shall not trigger recursive reconstruction of its production |\n| upstream_dataset_requirement | Supplier-, geography- and period-representative datasets are required for all purchased materials, utilities, fuels and packaging |\n| disclosure | Declare route, feedstock and formulation, process technology, maturation, co-product status, allocation, geography, period, exclusions and any proxy datasets |\n\n"
       headings:
@@ -2622,12 +2631,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5311
-              line: 59
+              offset: 5354
+              line: 61
               column: 1
             end:
-              offset: 5332
-              line: 59
+              offset: 5375
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2642,16 +2651,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_76924"
+    - unit_id: "normative_76970"
       family: "allocation"
       span:
         start:
-          offset: 76924
-          line: 1776
+          offset: 76970
+          line: 1826
           column: 1
         end:
-          offset: 78602
-          line: 1786
+          offset: 78648
+          line: 1836
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared processes and utilities | Avoid allocation first by submetering and subdividing route-, process- and product-specific records; system expansion may be used only when the added function and reporting scope are explicit. | `eu-pef-method-2021` |\n| `allocation_physical_second` | inseparable shared burdens | If subdivision or system expansion is not feasible, use a documented relevant physical relationship, such as process time, delivered heat or occupied cask-volume-time, that causally represents the shared service. | `eu-pef-method-2021` |\n| `allocation_other_last` | remaining multifunctionality | Use another relationship such as economic allocation only after documenting why subdivision, system expansion and physical allocation are not feasible; retain prices, period, geography and sensitivity. | `eu-pef-method-2021` |\n| `allocation_distillery_coproducts` | spent grain, pot ale, spent wash, captured carbon dioxide and fusel oil | Record each output before choosing waste or co-product status. Do not apply avoided burdens by default. State the destination and apply the declared allocation method consistently to upstream and foreground burdens. | `eu-fdm-bref-2019`; `whiskey-lca-ireland-2025`; `scottish-whisky-byproducts-lca-2018` |\n| `allocation_rework` | off-specification beverage | Burdens remain with the product system when off-specification beverage is internally reworked; exported recovery or disposal is modelled at the point the material leaves the foreground boundary. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -2670,12 +2679,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 76924
-              line: 1776
+              offset: 76970
+              line: 1826
               column: 1
             end:
-              offset: 76964
-              line: 1776
+              offset: 77010
+              line: 1826
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2690,16 +2699,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_88743"
+    - unit_id: "normative_89578"
       family: "validation"
       span:
         start:
-          offset: 88743
-          line: 1827
+          offset: 89578
+          line: 1878
           column: 1
         end:
-          offset: 90707
-          line: 1840
+          offset: 91542
+          line: 1891
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_route_exactly_one` | product and process map | Fail when neither route or both routes are selected, or when inventory from both routes is silently combined. | `eu-spirit-drinks-regulation-2019` |\n| `validate_reference_product` | reference flow | Fail unless the output is 1 kg of packaged sale-ready product with declared product identity, packaging and ABV at 20 °C about 40% vol. | `unsd-cpc-3-0-24131`; `eu-spirit-drinks-regulation-2019` |\n| `validate_atomic_inventory` | every inventory row | Fail any selected flow that combines materials, utilities, fuels, refrigerants, wastes, packaging or emissions; each exchange shall be individually named. | `eu-pef-method-2021` |\n| `validate_mass_alcohol_balance` | each process and production lot | Report closure and fail unexplained material or pure-alcohol imbalance outside the site's documented measurement uncertainty. | `mass-balance-identity` |\n| `validate_applicability` | conditional rows and processes | Require an explicit applicable/not-applicable decision supported by route, formulation and technology; absence of a record is not proof of zero. | `eu-fdm-bref-2019` |\n| `validate_energy_emissions` | thermal supply | Require each fuel separately and require matching fossil/biogenic carbon dioxide and applicable NOx, SO2 and particulate calculations or monitored results. | `eu-fdm-bref-2019` |\n| `validate_residues_wastewater` | residues and treatment | Require spent grain, pot ale/spent wash as applicable, wastewater, sludge, off-spec product and each packaging waste with measured quantity and destination. | `eu-fdm-bref-2019`; `whiskey-lca-ireland-2025` |\n| `validate_data_quality` | dataset | Require completeness, technological/geographical/time representativeness, precision, documentation, nomenclature and review evidence; disclose data gaps and proxies. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -2718,12 +2727,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 88743
-              line: 1827
+              offset: 89578
+              line: 1878
               column: 1
             end:
-              offset: 88765
-              line: 1827
+              offset: 89600
+              line: 1878
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2742,285 +2751,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 5405
-          line: 63
+          offset: 5448
+          line: 65
           column: 1
         end:
-          offset: 5701
-          line: 63
+          offset: 5744
+          line: 65
           column: 297
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 5702
-          line: 64
+          offset: 5745
+          line: 66
           column: 1
         end:
-          offset: 5960
-          line: 64
+          offset: 6003
+          line: 66
           column: 259
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_complete_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 5961
-          line: 65
+          offset: 6004
+          line: 67
           column: 1
         end:
-          offset: 6200
-          line: 65
+          offset: 6243
+          line: 67
           column: 240
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 6201
-          line: 66
+          offset: 6244
+          line: 68
           column: 1
         end:
-          offset: 6467
-          line: 66
+          offset: 6510
+          line: 68
           column: 267
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 6468
-          line: 67
+          offset: 6511
+          line: 69
           column: 1
         end:
-          offset: 6724
-          line: 67
+          offset: 6767
+          line: 69
           column: 257
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 77037
-          line: 1780
+          offset: 77083
+          line: 1830
           column: 1
         end:
-          offset: 77322
-          line: 1780
+          offset: 77368
+          line: 1830
           column: 286
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_second"
       identity_kind: "explicit"
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 77323
-          line: 1781
+          offset: 77369
+          line: 1831
           column: 1
         end:
-          offset: 77622
-          line: 1781
+          offset: 77668
+          line: 1831
           column: 300
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_last"
       identity_kind: "explicit"
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 77623
-          line: 1782
+          offset: 77669
+          line: 1832
           column: 1
         end:
-          offset: 77908
-          line: 1782
+          offset: 77954
+          line: 1832
           column: 286
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_distillery_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 77909
-          line: 1783
+          offset: 77955
+          line: 1833
           column: 1
         end:
-          offset: 78327
-          line: 1783
+          offset: 78373
+          line: 1833
           column: 419
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 78328
-          line: 1784
+          offset: 78374
+          line: 1834
           column: 1
         end:
-          offset: 78600
-          line: 1784
+          offset: 78646
+          line: 1834
           column: 273
     - pointer: "/validation_rules/0"
       rule_id: "validate_route_exactly_one"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 88838
-          line: 1831
+          offset: 89673
+          line: 1882
           column: 1
         end:
-          offset: 89045
-          line: 1831
+          offset: 89880
+          line: 1882
           column: 208
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_product"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 89046
-          line: 1832
+          offset: 89881
+          line: 1883
           column: 1
         end:
-          offset: 89292
-          line: 1832
+          offset: 90127
+          line: 1883
           column: 247
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 89293
-          line: 1833
+          offset: 90128
+          line: 1884
           column: 1
         end:
-          offset: 89526
-          line: 1833
+          offset: 90361
+          line: 1884
           column: 234
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_alcohol_balance"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 89527
-          line: 1834
+          offset: 90362
+          line: 1885
           column: 1
         end:
-          offset: 89750
-          line: 1834
+          offset: 90585
+          line: 1885
           column: 224
     - pointer: "/validation_rules/4"
       rule_id: "validate_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 89751
-          line: 1835
+          offset: 90586
+          line: 1886
           column: 1
         end:
-          offset: 89980
-          line: 1835
+          offset: 90815
+          line: 1886
           column: 230
     - pointer: "/validation_rules/5"
       rule_id: "validate_energy_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 89981
-          line: 1836
+          offset: 90816
+          line: 1887
           column: 1
         end:
-          offset: 90208
-          line: 1836
+          offset: 91043
+          line: 1887
           column: 228
     - pointer: "/validation_rules/6"
       rule_id: "validate_residues_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 90209
-          line: 1837
+          offset: 91044
+          line: 1888
           column: 1
         end:
-          offset: 90476
-          line: 1837
+          offset: 91311
+          line: 1888
           column: 268
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 90477
-          line: 1838
+          offset: 91312
+          line: 1889
           column: 1
         end:
-          offset: 90705
-          line: 1838
+          offset: 91540
+          line: 1889
           column: 229
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 5311
-          line: 59
+          offset: 5354
+          line: 61
           column: 1
         end:
-          offset: 5332
-          line: 59
+          offset: 5375
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5311"
+      unit_id: "normative_5354"
       source_span:
         start:
-          offset: 6752
-          line: 71
+          offset: 6795
+          line: 73
           column: 1
         end:
-          offset: 7798
-          line: 78
+          offset: 7841
+          line: 80
           column: 175
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_76924"
+      unit_id: "normative_76970"
       source_span:
         start:
-          offset: 76924
-          line: 1776
+          offset: 76970
+          line: 1826
           column: 1
         end:
-          offset: 76964
-          line: 1776
+          offset: 77010
+          line: 1826
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_88743"
+      unit_id: "normative_89578"
       source_span:
         start:
-          offset: 88743
-          line: 1827
+          offset: 89578
+          line: 1878
           column: 1
         end:
-          offset: 88765
-          line: 1827
+          offset: 89600
+          line: 1878
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3029,5 +3038,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c94ee4a730e8002690020ac566e5717a22ad7941d5c5c89c1d91659c68fdfb70"
-  generated_content_sha256: "sha256:808bbbc4007dd16c45eeae91a4f8c894ffef8460ebac22163daea498e1c7fbd1"
+    sha256: "sha256:23117cc58ba47ae5173c742c52f8c5c3069510dc8fd35716d8d5bd47e437c91a"
+  generated_content_sha256: "sha256:bba2bc79a3d8a96956965674f6274e6f7c19dde40c8ee630e5425751e5e8049a"

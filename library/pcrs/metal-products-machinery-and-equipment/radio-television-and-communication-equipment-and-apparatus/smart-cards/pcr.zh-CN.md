@@ -35,11 +35,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格智能卡；除非明确纳入并单独报告，否则不含包装 |
 | How well | 满足所声明的物理、接口、电气、外观、个性化和质量验收规范 |
 | How long or cycle | 一个生产批次或报告期；使用寿命单独披露，不作为归一化基准 |
-| reference_flow_link | `p_final_test_packaging` 的合格参考产品产出；若个性化和单独最终包装不在声明边界内，则为 `p_lamination_print_cut` 的产出 |
+| reference_flow_link | `reference_smart_cards` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 接口：接触式/非接触式/双界面；卡体材料和层结构；芯片/模块类型及其以裸芯片、模块或嵌体供货；适用时的天线导体、基材和集成路线；单芯片或多芯片实现；长宽厚；实测单卡质量；个性化状态及纳入的个性化操作；应用类别；合格卡数量和质量；废料、拒品和返工的数量与质量；是否纳入包装；制造地域和报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`p_final_test_packaging` 的合格参考产品产出；若个性化和单独最终包装不在声明边界内，则为 `p_lamination_print_cut` 的产出
 
 ## 4. 计量与单位规则
 
@@ -102,13 +106,15 @@ sync_with: pcr.en-US.md
 
 记录跨越前景边界的每种树脂、聚合物片材、纸/纤维层、涂层、覆盖层、再生含量原料或其他声明卡体材料。材料族、牌号、再生或生物基含量、供应商数据集以及领用/退回质量须可区分。
 
+原始记录基准　每 kg 预制卡体产出。
+
 - 选定流：路线特定卡体材料或预制片材；由声明的材料画像选择准确天工 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用质量减去有记录的未用退回量，按预制卡体产出归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 预制卡体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_card_body_records`
 - 来源：`iso-iec-7810-2019`
@@ -117,13 +123,15 @@ sync_with: pcr.en-US.md
 
 记录本过程配混、片材制备、印刷准备、成形或卡坯制备使用的计量电力、热力、压缩空气和其他能源。
 
+原始记录基准　每 kg 预制卡体产出。
+
 - 选定流：场址和能源载体特定的能源流
 - 流属性/单位：Energy / MJ 或按仪表记录的 kWh
 - 数量规则：分配给声明生产批次的实测过程能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预制卡体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_card_body_records`
 
@@ -139,13 +147,15 @@ sync_with: pcr.en-US.md
 
 记录转入天线/嵌体、模块或层压操作的合格中间产出，并保留材料结构和尺寸。
 
+原始记录基准　每 kg 预制卡体产出。
+
 - 选定流：预制智能卡卡体片材或卡坯；若存在匹配的已发布行则选择准确天工 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 预制卡体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_card_body_records`
 
@@ -155,13 +165,15 @@ sync_with: pcr.en-US.md
 
 按材料族和去向分别记录边料、开机损失、不合格片材和拒收卡坯。内部回收物不得同时作为废物产出和新的外部投入计数。
 
+原始记录基准　每 kg 预制卡体产出。
+
 - 选定流：路线和材料特定的生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：实测离开过程的废物，与内部返工或回收材料分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预制卡体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_card_body_records`
 
@@ -177,13 +189,15 @@ sync_with: pcr.en-US.md
 
 对非接触式或双界面卡，记录导体材料和几何路线、嵌体基材、导电胶或连接材料及外购天线/嵌体投入。接触式产品应省略此行并声明不适用。
 
+原始记录基准　每 kg 合格嵌体或带天线卡体。
+
 - 选定流：路线特定天线导体、基材和连接材料；由声明设计选择准确天工 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：合格嵌体产出对应的实测材料领用量减有记录退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格嵌体或带天线卡体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_antenna_inlay_records`
 - 来源：`iso-iec-14443-1-2018`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -192,13 +206,15 @@ sync_with: pcr.en-US.md
 
 记录埋线、蚀刻、印刷、粘接、测试和其他纳入天线或嵌体操作的实测能源。
 
+原始记录基准　每 kg 合格嵌体或带天线卡体。
+
 - 选定流：场址和能源载体特定的能源流
 - 流属性/单位：Energy / MJ 或按仪表记录的 kWh
 - 数量规则：分配给声明批次的实测过程能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格嵌体或带天线卡体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_antenna_inlay_records`
 
@@ -214,13 +230,15 @@ sync_with: pcr.en-US.md
 
 记录连续性、谐振或其他声明电气验收测试后的产出质量和数量。
 
+原始记录基准　每 kg 合格嵌体或带天线卡体。
+
 - 选定流：产品特定的非接触式天线嵌体或带天线卡体
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格产出质量和合格数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格嵌体或带天线卡体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_antenna_inlay_records`
 
@@ -230,13 +248,15 @@ sync_with: pcr.en-US.md
 
 按材料和去向记录导体、基材、连接和电气测试拒品。
 
+原始记录基准　每 kg 合格嵌体或带天线卡体。
+
 - 选定流：路线特定的天线/嵌体生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：扣除成功返工后实测离开过程的拒品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格嵌体或带天线卡体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_antenna_inlay_records`
 
@@ -252,13 +272,15 @@ sync_with: pcr.en-US.md
 
 记录准确的安全 IC 形态和接口配置：裸芯片、接触式模块、非接触式模块/嵌体或双界面模块/嵌体。不得用已核验的接触式模块流替代仅非接触式或双界面产品。
 
+原始记录基准　每 kg 合格装模块卡结构。
+
 - 选定流：产品和接口特定的芯片/模块/嵌体；画像匹配后选择准确天工 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：实测接收和领用质量，并与模块数量和抽样单件质量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格装模块卡结构
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_module_embedding_records`
 - 来源：`emvco-contact-chip`; `iso-iec-14443-1-2018`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -267,13 +289,15 @@ sync_with: pcr.en-US.md
 
 记录所声明安装路线使用的槽位制备、胶黏剂、导电连接、封装料、焊料或键合材料及实测能源。
 
+原始记录基准　每 kg 合格装模块卡结构。
+
 - 选定流：路线特定的安装材料和能源流
 - 流属性/单位：材料为 Mass / kg；能源载体为 Energy / MJ 或 kWh
 - 数量规则：分配给声明批次的实测材料领用量和能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格装模块卡结构
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_module_embedding_records`
 
@@ -289,13 +313,15 @@ sync_with: pcr.en-US.md
 
 记录连接和基本电气检查后的合格产出质量与数量。
 
+原始记录基准　每 kg 合格装模块卡结构。
+
 - 选定流：产品特定的装模块智能卡结构
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格产出质量和合格数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格装模块卡结构
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_module_embedding_records`
 
@@ -305,13 +331,15 @@ sync_with: pcr.en-US.md
 
 分别记录损坏芯片/模块、连接失败、拒收卡体及回收元件，并保留最终去向。
 
+原始记录基准　每 kg 合格装模块卡结构。
+
 - 选定流：路线特定的电子和卡体生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录的回收和成功返工后实测离开过程的拒品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格装模块卡结构
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_module_embedding_records`
 
@@ -327,13 +355,15 @@ sync_with: pcr.en-US.md
 
 记录进入声明操作的预制卡体、适用时的天线/嵌体、装模块结构、覆盖层、油墨、涂层、胶黏剂以及安全或表面特征材料。
 
+原始记录基准　每 kg 合格未个性化卡。
+
 - 选定流：产品特定预制结构和路线特定材料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转入的中间体质量加辅料净领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格未个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lamination_print_cut_records`
 - 来源：`iso-iec-7810-2019`; `nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -342,13 +372,15 @@ sync_with: pcr.en-US.md
 
 记录层组装、层压/压制、印刷、固化、后处理、冲切和裁切使用的实测电力、热力、压缩空气和其他能源。
 
+原始记录基准　每 kg 合格未个性化卡。
+
 - 选定流：场址和能源载体特定的能源流
 - 流属性/单位：Energy / MJ 或按仪表记录的 kWh
 - 数量规则：分配给声明批次的实测过程能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lamination_print_cut_records`
 
@@ -364,13 +396,15 @@ sync_with: pcr.en-US.md
 
 记录产品特定个性化之前尺寸、外观和电气均合格的卡。若该卡为参考产品，应链接声明的参考流并说明排除个性化。
 
+原始记录基准　每 kg 合格未个性化卡。
+
 - 选定流：未个性化智能卡（嵌入模块，覆膜/成品） `d0e27754-4f25-412f-b693-80d41310168e`
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格产出质量和合格数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格未个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lamination_print_cut_records`
 
@@ -380,13 +414,15 @@ sync_with: pcr.en-US.md
 
 按材料/电子含量和去向分别记录边料、分层、印刷拒品、尺寸拒品和受损电子结构。
 
+原始记录基准　每 kg 合格未个性化卡。
+
 - 选定流：路线特定的复合材料或含电子元件生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：扣除成功返工后实测离开过程的拒品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lamination_print_cut_records`
 
@@ -402,13 +438,15 @@ sync_with: pcr.en-US.md
 
 按质量、数量、接口、材料结构、芯片/模块、天线配置、尺寸和先前个性化状态记录来料实体卡。不得在本过程中重建上游卡数据集。
 
+原始记录基准　每 kg 合格个性化卡。
+
 - 选定流：未个性化智能卡（嵌入模块，覆膜/成品） `d0e27754-4f25-412f-b693-80d41310168e`
 - 流属性/单位：Mass / kg
 - 数量规则：实测来料批次质量并与卡数量和单卡质量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_personalization_records`
 - 来源：`nist-fips-201-3-front-end`; `lindgreen-debit-card-lca-2017`
@@ -417,13 +455,15 @@ sync_with: pcr.en-US.md
 
 记录覆盖膜、色带、油墨、激光耗材、标签、载具、密钥注入或编码设备能源及其他实体投入。数字配置文件或订阅服务不是实体卡的质量投入，不得建模为智能卡产品。
 
+原始记录基准　每 kg 合格个性化卡。
+
 - 选定流：路线特定个性化材料和能源流
 - 流属性/单位：材料为 Mass / kg；能源载体为 Energy / MJ 或 kWh
 - 数量规则：分配给声明批次的实测材料领用量和能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_personalization_records`
 - 来源：`nist-fips-201-3-front-end`; `gsma-sgp22-v3-1`
@@ -440,13 +480,15 @@ sync_with: pcr.en-US.md
 
 记录所需逻辑、外观和接口测试后的质量与数量，并声明个性化状态和应用类别。
 
+原始记录基准　每 kg 合格个性化卡。
+
 - 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格产出质量，或合格数量乘以具有代表性的实测单卡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_personalization_records`
 
@@ -456,13 +498,15 @@ sync_with: pcr.en-US.md
 
 按数量、质量、原因和去向记录错误订单、编码失败、外观缺陷、安全拒品、成功返工和安全销毁。
 
+原始记录基准　每 kg 合格个性化卡。
+
 - 选定流：路线特定的含电子元件拒品卡废物
 - 流属性/单位：Mass / kg
 - 数量规则：减去成功返工卡后实测离开过程的拒品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格个性化卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_personalization_records`
 - 来源：`lindgreen-debit-card-lca-2017`
@@ -479,13 +523,15 @@ sync_with: pcr.en-US.md
 
 按先前个性化状态记录来料卡，并将质量和数量与放行、返工和拒收产出核对。
 
+原始记录基准　每 kg 合格参考卡。
+
 - 选定流：产品特定的未个性化、预个性化或个性化智能卡
 - 流属性/单位：Mass / kg
 - 数量规则：实测来料质量并与卡数量和代表性单卡质量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release_records`
 
@@ -493,13 +539,15 @@ sync_with: pcr.en-US.md
 
 记录托盘、载具、信封、纸箱、标签、防护材料和实测测试/包装能源。除非另有明确声明，包装质量不计入智能卡参考质量。
 
+原始记录基准　每 kg 合格参考卡。
+
 - 选定流：包装材料和场址特定能源流
 - 流属性/单位：包装为 Mass / kg；能源载体为 Energy / MJ 或 kWh
 - 数量规则：分配给放行批次的实测包装领用量和能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考卡
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release_records`
 
@@ -513,14 +561,20 @@ sync_with: pcr.en-US.md
 
 ###### 合格参考智能卡（`reference_smart_cards`）
 
-按声明产品画像记录净包装质量、卡数量、尺寸和实测单卡质量，并将全部前景清单归一化到此产出。
+记录合格智能卡的验收质量、卡数量、实测单卡质量、接口、材料结构、芯片或模块、适用时的天线、尺寸、个性化状态及包装纳入情况。
+
+计算依据　实测合格批次质量；仅可依据 `calc_reference_mass` 使用数量换算质量。
+
+计量依据　按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：智能卡 `da4b294a-b663-486c-8e61-05dc1a40ad40`
 - 流属性/单位：Mass / kg
-- 数量规则：实测合格批次质量；仅可依据 `calc_reference_mass` 使用数量换算质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格参考智能卡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release_records`
@@ -536,7 +590,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测离开最终放行过程的废物质量，不含仍处于开放返工状态的卡，并避免与上游拒品行重复计数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格参考卡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_release_records`
@@ -559,12 +613,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_card_body_records` | `p_card_body` | 材料、能源、合格产出、边料和拒品 | 采购/领用/退回日志；仪表；生产和废物单据 | material_id; material_family; grade; recycled_or_biobased_content; issued_mass; returned_mass; energy_by_carrier; accepted_mass; accepted_count; trim_mass; reject_mass; destination | 按批次核对仓储记录、校准仪表、产线计数器和废物单据 | kg; card; kWh; MJ | 每批次并按月核对 | 代表性报告期，通常至少 12 个月；季节性/短期生产则覆盖全部生产期 | 范围内全部前景卡体产线 | 按批次汇总净材料和能源；内部回收单列；按合格产出归一化 | 校准记录；材料规范；供应商记录；批次核对；废物转移证据 |
-| `cp_antenna_inlay_records` | `p_antenna_inlay` | 导体/基材/连接投入、能源、合格嵌体、拒品 | 物料清单；领用/退回日志；仪表；电气测试和拒品日志 | interface; antenna_route; conductor; substrate; connection_material; issued_mass; returned_mass; energy; processed_count; accepted_count; reject_count; reject_mass; test_result; destination | 核对材料领用与嵌体数量和质量；保留连续性/谐振或声明的验收结果 | kg; item; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部非接触式/双界面嵌体产线 | 净领用量和能源除以合格产出；成功返工单列 | 材料证书；仪表校准；电气测试记录；废物单据 |
-| `cp_module_embedding_records` | `p_module_embedding` | 芯片/模块/嵌体投入、安装材料、能源、合格产出、拒品 | 接收、领用、贴装/键合、电气测试、返工和拒品记录 | interface; module_id; chip_form; chip_count; module_count; sampled_unit_mass; issued_mass; attachment_material; energy; accepted_count; reject_count; reject_mass; recovered_count; destination | 核对安全元件序列号/数量记录、材料质量、产线产出和缺陷处置 | kg; item; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部模块安装产线 | 用批次实测质量或统计支持的单件质量计算；净投入按合格产出归一化 | 供应商规范；数量核对；抽样计划；测试和销毁记录 |
-| `cp_lamination_print_cut_records` | `p_lamination_print_cut` | 分层投入、辅料、能源、尺寸、合格卡、边料和缺陷 | 批次配方；领用/退回日志；仪表；尺寸/外观/电气质检；废物单据 | layer_construction; input_mass; overlay_ink_adhesive_mass; energy; sheet_count; card_count; length_mm; width_mm; thickness_mm; unit_mass; accepted_count; accepted_mass; trim_mass; defect_mass; rework_count; destination | 核对批次记录、校准的尺寸和质量抽样、计数器及废物记录 | kg; card; mm; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部层压/印刷/裁切产线 | 汇总合格和拒收产出；净材料与能源按合格未个性化卡质量归一化 | 配方批准；仪器校准；质检抽样计划；废物转移证据 |
-| `cp_personalization_records` | `p_personalization` | 来料卡、个性化材料/能源、合格卡、返工和拒品 | 安全库存、作业、编码/密钥注入、可视个性化、测试、返工和销毁记录 | application_class; incoming_state; target_state; interface; incoming_count; incoming_mass; material_issue; energy; accepted_count; accepted_mass; rework_count; reject_count; reject_mass; defect_reason; destruction_destination | 核对安全卡保管与作业完成和销毁证据，不在 LCA 数据集中存储秘密凭证 | kg; card; kWh; MJ | 每个性化作业/批次 | 代表性报告期 | 范围内全部个性化设施 | 来料 = 合格 + 开放返工 + 拒收，仅按有记录转移调整；按合格质量归一化 | 保管核对；设备日志；验收测试；安全销毁证书 |
-| `cp_final_release_records` | `p_final_test_packaging` | 最终测试投入、合格参考产出、包装、返工、拒品和废物 | 最终质检；校准批次称量；卡数量；包装领用；返工和废物记录 | interface; material_system; module; antenna; dimensions; personalization_state; input_count; accepted_count; accepted_mass; sampled_unit_mass; sample_size; packaging_mass; energy; rework_count; reject_count; reject_mass; destination | 对放行批次进行净包装称量，或采用获批的代表性单卡质量抽样计划；核对全部处置 | kg; card; mm; kWh; MJ | 每放行批次 | 代表性报告期 | 范围内全部最终放行和包装产线 | 合格参考质量加单独报告的包装；核对投入和全部产出处置 | 秤校准；抽样计划；放行证书；包装规范；废物/销毁证据 |
+| `cp_card_body_records` | `p_card_body` | 材料、能源、合格产出、边料和拒品 | 采购/领用/退回日志；仪表；生产和废物单据 | material_id; material_family; grade; recycled_or_biobased_content; issued_mass; returned_mass; energy_by_carrier; accepted_mass; accepted_count; trim_mass; reject_mass; destination | 按批次核对仓储记录、校准仪表、产线计数器和废物单据。按批次汇总净材料和能源；内部回收单列；按合格产出归一化 | kg; card; kWh; MJ | 每批次并按月核对 | 代表性报告期，通常至少 12 个月；季节性/短期生产则覆盖全部生产期 | 范围内全部前景卡体产线 | 每 1 kg 参考流 | 校准记录；材料规范；供应商记录；批次核对；废物转移证据 |
+| `cp_antenna_inlay_records` | `p_antenna_inlay` | 导体/基材/连接投入、能源、合格嵌体、拒品 | 物料清单；领用/退回日志；仪表；电气测试和拒品日志 | interface; antenna_route; conductor; substrate; connection_material; issued_mass; returned_mass; energy; processed_count; accepted_count; reject_count; reject_mass; test_result; destination | 核对材料领用与嵌体数量和质量；保留连续性/谐振或声明的验收结果。净领用量和能源除以合格产出；成功返工单列 | kg; item; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部非接触式/双界面嵌体产线 | 每 1 kg 参考流 | 材料证书；仪表校准；电气测试记录；废物单据 |
+| `cp_module_embedding_records` | `p_module_embedding` | 芯片/模块/嵌体投入、安装材料、能源、合格产出、拒品 | 接收、领用、贴装/键合、电气测试、返工和拒品记录 | interface; module_id; chip_form; chip_count; module_count; sampled_unit_mass; issued_mass; attachment_material; energy; accepted_count; reject_count; reject_mass; recovered_count; destination | 核对安全元件序列号/数量记录、材料质量、产线产出和缺陷处置。用批次实测质量或统计支持的单件质量计算；净投入按合格产出归一化 | kg; item; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部模块安装产线 | 每 1 kg 参考流 | 供应商规范；数量核对；抽样计划；测试和销毁记录 |
+| `cp_lamination_print_cut_records` | `p_lamination_print_cut` | 分层投入、辅料、能源、尺寸、合格卡、边料和缺陷 | 批次配方；领用/退回日志；仪表；尺寸/外观/电气质检；废物单据 | layer_construction; input_mass; overlay_ink_adhesive_mass; energy; sheet_count; card_count; length_mm; width_mm; thickness_mm; unit_mass; accepted_count; accepted_mass; trim_mass; defect_mass; rework_count; destination | 核对批次记录、校准的尺寸和质量抽样、计数器及废物记录。汇总合格和拒收产出；净材料与能源按合格未个性化卡质量归一化 | kg; card; mm; kWh; MJ | 每批次 | 代表性报告期 | 范围内全部层压/印刷/裁切产线 | 每 1 kg 参考流 | 配方批准；仪器校准；质检抽样计划；废物转移证据 |
+| `cp_personalization_records` | `p_personalization` | 来料卡、个性化材料/能源、合格卡、返工和拒品 | 安全库存、作业、编码/密钥注入、可视个性化、测试、返工和销毁记录 | application_class; incoming_state; target_state; interface; incoming_count; incoming_mass; material_issue; energy; accepted_count; accepted_mass; rework_count; reject_count; reject_mass; defect_reason; destruction_destination | 核对安全卡保管与作业完成和销毁证据，不在 LCA 数据集中存储秘密凭证。来料 = 合格 + 开放返工 + 拒收，仅按有记录转移调整；按合格质量归一化 | kg; card; kWh; MJ | 每个性化作业/批次 | 代表性报告期 | 范围内全部个性化设施 | 每 1 kg 参考流 | 保管核对；设备日志；验收测试；安全销毁证书 |
+| `cp_final_release_records` | `p_final_test_packaging` | 最终测试投入、合格参考产出、包装、返工、拒品和废物 | 最终质检；校准批次称量；卡数量；包装领用；返工和废物记录 | interface; material_system; module; antenna; dimensions; personalization_state; input_count; accepted_count; accepted_mass; sampled_unit_mass; sample_size; packaging_mass; energy; rework_count; reject_count; reject_mass; destination | 对放行批次进行净包装称量，或采用获批的代表性单卡质量抽样计划；核对全部处置。合格参考质量加单独报告的包装；核对投入和全部产出处置 | kg; card; mm; kWh; MJ | 每放行批次 | 代表性报告期 | 范围内全部最终放行和包装产线 | 每 1 kg 参考流 | 秤校准；抽样计划；放行证书；包装规范；废物/销毁证据 |
 
 ### 计算规则
 
@@ -576,6 +630,8 @@ sync_with: pcr.en-US.md
 | `calc_rework_rate_count` | 各过程 | rework_rate_count_percent = 100 x cards_entering_rework / processed_card_count；报告后续合格比例和报废比例。 | processed_card_count; rework_entry_count; rework_accepted_count; rework_scrapped_count | 返工率和处置比例 |  |
 | `calc_normalized_inventory` | 全部前景行 | 对共享操作应用有记录的分配后，normalized_amount = reconciled lot amount / accepted reference mass_kg。 | reconciled lot amount; accepted reference mass; allocation driver | 每 1 kg 合格智能卡的量 |  |
 | `calc_mass_reconciliation` | 各过程 | 比较净质量投入与合格产出、废料/拒品产出、回收元件、实测排放和库存变化。调查并披露无法解释的不平衡；不得虚构流以强制平衡。 | net mass inputs; conforming outputs; wastes; recoveries; measured releases; opening/closing inventory | 质量核对结果和无法解释的差额 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 最终测试放行取 `reference_smart_cards`。个性化和单独最终包装均在边界外且裁切后直接放行时取 `unpersonalized_cards`。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

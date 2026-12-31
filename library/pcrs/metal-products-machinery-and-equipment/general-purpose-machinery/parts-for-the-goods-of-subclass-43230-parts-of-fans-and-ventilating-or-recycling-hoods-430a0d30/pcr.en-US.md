@@ -35,7 +35,7 @@ The CPC identity is verified from the official CPC 3.0 structure and explanatory
 | How much | 1 kg net mass of accepted saleable part |
 | How well | Meets the declared material grade, dimensions and tolerances, balance or fit requirements where applicable, surface condition, and acceptance test |
 | How long or cycle | One production and release cycle to the reporting-site factory gate; service life is not part of this mass-based functional unit |
-| reference_flow_link | The reference product output row `reference_product_output` equals the 1 kg reference flow |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The CPC identity is verified from the official CPC 3.0 structure and explanatory
 | Required qualifiers | exact part name and drawing/model identifier; intended equipment type; material and grade; manufacturing route; coated/uncoated state and coating system; packaged/unpackaged state; accepted net mass; production site and geography; reporting period; recycled-content claim where relevant |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference product output row `reference_product_output` equals the 1 kg reference flow
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record this row only when cold-rolled steel sheet is actually consumed for the d
 - Amount rule: measured net sheet mass consumed, including attributable offcuts, normalized to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -121,7 +123,7 @@ Record this row only when primary aluminium alloy sheet is actually consumed. De
 - Amount rule: measured net alloy-sheet mass consumed, including attributable offcuts, normalized to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -136,7 +138,7 @@ Record this row only when polypropylene granulate is actually moulded into the d
 - Amount rule: measured net granulate issued to the moulding route, less verified closed-loop return to inventory, normalized to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -151,7 +153,7 @@ Record fresh make-up cutting fluid crossing the site boundary when machining use
 - Amount rule: purchased or issued make-up mass minus documented return to inventory, normalized to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -166,7 +168,7 @@ Record electrical energy metered or defensibly submetered to the actual fabricat
 - Amount rule: metered kWh converted to MJ and allocated to accepted product using documented operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_energy_water`
@@ -181,7 +183,7 @@ Record this row only when natural gas is burned on site for heat treatment, dryi
 - Amount rule: corrected metered gas volume attributable to fabrication, normalized to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_energy_water`
@@ -196,7 +198,7 @@ Record process water crossing the site boundary for actual fabrication cleaning 
 - Amount rule: metered or tank-balanced make-up water mass attributable to fabrication, normalized to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_energy_water`
@@ -221,7 +223,7 @@ Record segregated steel offcuts, chips, and rejected steel material leaving the 
 - Amount rule: measured mass transferred to the declared treatment or recycling destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -236,7 +238,7 @@ Record aluminium offcuts, chips, and rejected aluminium material leaving the for
 - Amount rule: measured mass transferred to the declared treatment or recycling destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -251,7 +253,7 @@ Record polypropylene runners, purge, off-spec parts, or other polypropylene mate
 - Amount rule: measured polypropylene waste mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_wastes`
@@ -268,7 +270,7 @@ Record direct fossil carbon dioxide to air only when natural gas is burned insid
 - Amount rule: site-measured emission or calculation from collected fuel carbon, oxidation, and flue-gas records; do not prescribe a generic emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
@@ -289,7 +291,7 @@ Record sodium hydroxide only when used in an alkaline cleaning, etching, or trea
 - Amount rule: net purchased sodium-hydroxide product mass charged or replenished, normalized to accepted treated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable part treated
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_inputs`
@@ -304,7 +306,7 @@ Record make-up water supplied to aqueous baths and rinses; do not count internal
 - Amount rule: metered make-up water mass for the declared bath and rinse sequence, normalized to accepted treated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable part treated
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_inputs`
@@ -319,7 +321,7 @@ Record electricity for pumps, rectifiers, bath heating, ventilation, and associa
 - Amount rule: metered kWh converted to MJ and normalized to accepted treated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part treated
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_inputs`
@@ -344,7 +346,7 @@ Record wastewater transferred to on-site or off-site treatment with its origin, 
 - Amount rule: measured discharged or transferred wastewater mass, normalized to accepted treated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part treated
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_wastewater`
@@ -367,7 +369,7 @@ Record the actual powder coating issued to the line, net of verified same-specif
 - Amount rule: issued coating mass minus documented same-specification return to inventory, normalized to accepted coated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable coated part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_inputs`
@@ -382,7 +384,7 @@ Record electricity for application, booth ventilation, recovery, and electric cu
 - Amount rule: metered kWh converted to MJ and normalized to accepted coated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable coated part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_inputs`
@@ -397,7 +399,7 @@ Record this row only when natural gas is burned in a coating cure oven inside th
 - Amount rule: corrected metered gas volume attributable to the cure oven, normalized to accepted coated output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable coated part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_inputs`
@@ -422,7 +424,7 @@ Record overspray, colour-change purge, filter catch, or off-spec powder that lea
 - Amount rule: measured powder-coating waste mass transferred to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted saleable coated part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_waste`
@@ -445,7 +447,7 @@ Record corrugated boxes only when disposable boxes leave the factory with the de
 - Amount rule: measured box mass issued to accepted shipped product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -460,7 +462,7 @@ Record electricity for inspection and packing equipment under site control; excl
 - Amount rule: metered kWh converted to MJ and normalized to accepted released output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted saleable part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_records`
@@ -478,12 +480,14 @@ Record electricity for inspection and packing equipment under site control; excl
 
 Record only parts that pass the declared release criteria. Rejected parts remain in the appropriate material-specific waste row or are reworked without double counting.
 
+Output measurement — fixed reference output of 1 kg accepted saleable part.
+
 - Selected flow: Parts for the goods of subclass 43230, parts of fans and ventilating or recycling hoods incorporating a fan `dcfd2be0-e784-4045-9407-9e9d782120c3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg accepted saleable part
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -503,19 +507,21 @@ Record only parts that pass the declared release criteria. Rejected parts remain
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_inputs` | `component_fabrication` | material and cutting-fluid inputs | purchase, issue, return, stock, and production-order records | material identity; grade; opening stock; receipts; issues; returns; closing stock; order; accepted mass | reconcile ERP/material-issue records to stock movement and production orders | kg | each lot or order; reconcile monthly | representative reporting year or declared campaign | all in-scope fabrication lines at reporting site | net consumption divided by accepted allocated output mass | supplier certificate; issue/return tickets; stock reconciliation; scale calibration |
-| `cp_fabrication_energy_water` | `component_fabrication` | electricity, natural gas, and process-water inputs | meters, submeters, run time, and production records | meter start/end; correction factor; kWh; gas m3; gas conditions; water mass or volume; run time; accepted mass | read calibrated meters; allocate only residual shared loads by documented causal driver | kWh, m3, kg | continuous or each shift; reconcile monthly | representative reporting year or declared campaign | in-scope fabrication equipment and directly associated utilities | corrected quantity divided by accepted allocated output mass; electricity converted to MJ | meter calibration; bills; submeter map; downtime and allocation log |
-| `cp_fabrication_wastes` | `component_fabrication` | material-specific wastes | segregated bin weights, transfer notes, and production records | waste identity; origin; gross/tare/net mass; destination; order; accepted mass | weigh each segregated transfer and reconcile to material balance | kg | each transfer; reconcile monthly | representative reporting year or declared campaign | in-scope fabrication lines | net waste mass divided by accepted allocated output mass | calibrated scale; waste transfer note; segregation audit |
-| `cp_combustion_emissions` | `component_fabrication` | direct fossil carbon dioxide | stack measurement or site fuel-carbon calculation records | fuel quantity; composition or carbon content; oxidation basis; measured CO2 where available; operating period; accepted mass | use site measurement or documented site calculation; retain factor provenance and do not use electricity emissions here | kg | each test or reporting period | same period as attributed gas use | on-site combustion inside foreground boundary | direct fossil CO2 divided by accepted allocated output mass | monitoring report; laboratory result; calculation workbook; permit record |
-| `cp_surface_inputs` | `aqueous_surface_treatment` | sodium hydroxide, water, and electricity | bath additions, concentration tests, meters, and treated-production records | chemical concentration; solution mass; NaOH product mass; water; kWh; bath and rinse id; treated accepted mass | reconcile chemical issues and bath additions; read meters; convert electricity to MJ | kg, kWh | each addition and shift; reconcile monthly | representative reporting year or declared campaign | in-scope aqueous line and associated treatment | quantity divided by accepted treated and allocated output mass | chemical certificate; titration result; meter calibration; bath log |
-| `cp_surface_wastewater` | `aqueous_surface_treatment` | wastewater output | effluent meter, tank transfer, sampling, and destination records | flow or mass; density if converted; bath/rinse origin; pH and declared analytes; destination; treated accepted mass | measure discharge or transfer and reconcile with bath/rinse water balance | kg | each discharge or continuous meter; reconcile monthly | same period as surface inputs | aqueous line and included on-site treatment | wastewater mass divided by accepted treated and allocated output mass | effluent meter calibration; sample chain of custody; transfer note; water balance |
-| `cp_coating_inputs` | `powder_coating` | powder coating, electricity, and cure gas | coating issue/return, meters, oven, and production records | coating identity; issued and returned mass; kWh; gas m3 and conditions; cure schedule; accepted coated mass | reconcile same-specification reclaim separately; meter line and oven energy | kg, kWh, m3 | each batch or shift; reconcile monthly | representative reporting year or declared campaign | in-scope coating line and cure oven | net coating and energy divided by accepted coated and allocated output mass | coating certificate; issue/return log; meter calibration; cure record |
-| `cp_coating_waste` | `powder_coating` | powder-coating waste | segregated catch, purge, filter, transfer, and production records | waste identity; source; gross/tare/net mass; reclaim status; destination; accepted coated mass | weigh material leaving the reclaim loop and reconcile to coating mass balance | kg | each transfer; reconcile monthly | same period as coating inputs | in-scope powder-coating line | waste mass divided by accepted coated and allocated output mass | calibrated scale; transfer note; coating mass balance |
-| `cp_release_records` | `final_release` | packaging, inspection electricity, and accepted product | packing issue, electricity, inspection, rejection, and shipment records | box identity and mass; kWh; accepted net product mass; rejected mass; drawing/model; shipment state | reconcile packing issues and release records; weigh accepted output net of reusable fixtures | kg, kWh | each order or shipment; reconcile monthly | representative reporting year or declared campaign | final inspection and packing under site control | inputs divided by accepted released mass; reference output set to 1 kg | release certificate; scale and meter calibration; packing list; rejection log |
+| `cp_fabrication_inputs` | `component_fabrication` | material and cutting-fluid inputs | purchase, issue, return, stock, and production-order records | material identity; grade; opening stock; receipts; issues; returns; closing stock; order; accepted mass | reconcile ERP/material-issue records to stock movement and production orders. net consumption divided by accepted allocated output mass | kg | each lot or order; reconcile monthly | representative reporting year or declared campaign | all in-scope fabrication lines at reporting site | per 1 kg reference flow | supplier certificate; issue/return tickets; stock reconciliation; scale calibration |
+| `cp_fabrication_energy_water` | `component_fabrication` | electricity, natural gas, and process-water inputs | meters, submeters, run time, and production records | meter start/end; correction factor; kWh; gas m3; gas conditions; water mass or volume; run time; accepted mass | read calibrated meters; allocate only residual shared loads by documented causal driver. corrected quantity divided by accepted allocated output mass; electricity converted to MJ | kWh, m3, kg | continuous or each shift; reconcile monthly | representative reporting year or declared campaign | in-scope fabrication equipment and directly associated utilities | per 1 kg reference flow | meter calibration; bills; submeter map; downtime and allocation log |
+| `cp_fabrication_wastes` | `component_fabrication` | material-specific wastes | segregated bin weights, transfer notes, and production records | waste identity; origin; gross/tare/net mass; destination; order; accepted mass | weigh each segregated transfer and reconcile to material balance. net waste mass divided by accepted allocated output mass | kg | each transfer; reconcile monthly | representative reporting year or declared campaign | in-scope fabrication lines | per 1 kg reference flow | calibrated scale; waste transfer note; segregation audit |
+| `cp_combustion_emissions` | `component_fabrication` | direct fossil carbon dioxide | stack measurement or site fuel-carbon calculation records | fuel quantity; composition or carbon content; oxidation basis; measured CO2 where available; operating period; accepted mass | use site measurement or documented site calculation; retain factor provenance and do not use electricity emissions here. direct fossil CO2 divided by accepted allocated output mass | kg | each test or reporting period | same period as attributed gas use | on-site combustion inside foreground boundary | per 1 kg reference flow | monitoring report; laboratory result; calculation workbook; permit record |
+| `cp_surface_inputs` | `aqueous_surface_treatment` | sodium hydroxide, water, and electricity | bath additions, concentration tests, meters, and treated-production records | chemical concentration; solution mass; NaOH product mass; water; kWh; bath and rinse id; treated accepted mass | reconcile chemical issues and bath additions; read meters; convert electricity to MJ. quantity divided by accepted treated and allocated output mass | kg, kWh | each addition and shift; reconcile monthly | representative reporting year or declared campaign | in-scope aqueous line and associated treatment | per 1 kg reference flow | chemical certificate; titration result; meter calibration; bath log |
+| `cp_surface_wastewater` | `aqueous_surface_treatment` | wastewater output | effluent meter, tank transfer, sampling, and destination records | flow or mass; density if converted; bath/rinse origin; pH and declared analytes; destination; treated accepted mass | measure discharge or transfer and reconcile with bath/rinse water balance. wastewater mass divided by accepted treated and allocated output mass | kg | each discharge or continuous meter; reconcile monthly | same period as surface inputs | aqueous line and included on-site treatment | per 1 kg reference flow | effluent meter calibration; sample chain of custody; transfer note; water balance |
+| `cp_coating_inputs` | `powder_coating` | powder coating, electricity, and cure gas | coating issue/return, meters, oven, and production records | coating identity; issued and returned mass; kWh; gas m3 and conditions; cure schedule; accepted coated mass | reconcile same-specification reclaim separately; meter line and oven energy. net coating and energy divided by accepted coated and allocated output mass | kg, kWh, m3 | each batch or shift; reconcile monthly | representative reporting year or declared campaign | in-scope coating line and cure oven | per 1 kg reference flow | coating certificate; issue/return log; meter calibration; cure record |
+| `cp_coating_waste` | `powder_coating` | powder-coating waste | segregated catch, purge, filter, transfer, and production records | waste identity; source; gross/tare/net mass; reclaim status; destination; accepted coated mass | weigh material leaving the reclaim loop and reconcile to coating mass balance. waste mass divided by accepted coated and allocated output mass | kg | each transfer; reconcile monthly | same period as coating inputs | in-scope powder-coating line | per 1 kg reference flow | calibrated scale; transfer note; coating mass balance |
+| `cp_release_records` | `final_release` | packaging, inspection electricity, and accepted product | packing issue, electricity, inspection, rejection, and shipment records | box identity and mass; kWh; accepted net product mass; rejected mass; drawing/model; shipment state | reconcile packing issues and release records; weigh accepted output net of reusable fixtures. inputs divided by accepted released mass; reference output set to 1 kg | kg, kWh | each order or shipment; reconcile monthly | representative reporting year or declared campaign | final inspection and packing under site control | per 1 kg reference flow | release certificate; scale and meter calibration; packing list; rejection log |
 
 ### Calculation Rules
 

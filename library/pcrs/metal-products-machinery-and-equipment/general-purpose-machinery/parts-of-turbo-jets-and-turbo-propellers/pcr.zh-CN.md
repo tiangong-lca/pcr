@@ -31,11 +31,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 已验收成品零件净质量 |
 | How well | 符合所声明的零件号、图样版次、材料规范、工艺路线和验收准则 |
 | How long or cycle | 一个完整制造与验收周期；不计入使用寿命服务 |
-| reference_flow_link | `rf_finished_engine_part` |
+| reference_flow_link | `finished_engine_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 涡轮喷气发动机和涡轮螺旋桨发动机的零件 `4dfe38dc-4e31-4840-b627-49ca65a2accd` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件号；图样版次；发动机型号或获批适用性；合金和材料规范；关键性类别；制造路线；生产场址及地域；生产期；新零件状态；验收与检验状态；净质量计量基准；未包装厂门状态 |
 
 构建前景数据包时，应在数据集元数据、过程说明、参考流备注或等效字段中声明全部必需限定信息。
+
+产品及交付条件　`rf_finished_engine_part`
 
 ## 4. 计量与单位规则
 
@@ -100,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按生产订单发料的已验收预制件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量机加工单元电力；无直接分表时按设备时间分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -136,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产订单应占的补水和清洗用水实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -151,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测消耗的浓缩液补加量；排除系统中留存并循环使用的工作液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -170,7 +172,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类收集的切屑、碎屑和废品；零件不含镍基高温合金时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -185,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类收集的切屑、碎屑和废品；零件不含钛合金时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -200,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类收集的切屑、碎屑和废品；零件不含不锈钢时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -215,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类收集的切屑、碎屑和废品；零件不含铝合金时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -236,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入的热处理循环消耗的计量天然气；全电炉不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -251,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入的炉次及辅助设备计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -270,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用烟气实测，或依据炉用燃料计量值和有记录的燃料碳含量计算直接化石源 CO2；排除上游电力排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -291,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入表面工序的补水和漂洗水实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_records`
@@ -306,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据实测溶液补加质量和记录浓度换算氢氧化钠质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -321,7 +323,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入的槽体、通风、涂层和清洗设备应占的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -340,7 +342,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排入现场处理或外运处置的湿质量实测值；识别处理去向和主要受控成分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_records`
@@ -361,7 +363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：尺寸检验、无损检验和验收设备的计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收成品零件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -375,12 +377,14 @@ sync_with: pcr.en-US.md
 
 记录通过最终验收并实现参考流的未包装合格成品零件。
 
+产出计量　按参考流定义，已验收零件净输出恰为 1 kg。
+
 - 选定流：涡轮喷气发动机和涡轮螺旋桨发动机的零件 `4dfe38dc-4e31-4840-b627-49ca65a2accd`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：按参考流定义，已验收零件净输出恰为 1 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-structure-2025`; `faa-ac-33-8-2009`
@@ -396,14 +400,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `preform_receipt`; `precision_machining` | 预制件、水、切削液及分类废料 | 收货记录；发料单；称量记录；废物联单 | 零件号；批次；合金；毛重和皮重；发料量；退料量；废料流 | 校准秤及相互核对的生产订单记录 | kg | 每批和每个生产订单 | 有代表性的连续 12 个月或完整生产活动 | 所有纳入生产线 | 汇总投入输出并扣除退料，再除以合格产品净质量 | 校准、批次追溯、质量平衡核对 |
-| `cp_energy_records` | `precision_machining`; `thermal_processing`; `surface_processing`; `final_inspection` | 电力和天然气 | 分表；公用工程表；设备运行日志 | 表计起止值；燃料体积；基准条件；设备时间；负荷；生产订单 | 优先直接分表；否则按设备时间和负荷分配场区计量能源 | MJ; m3 | 每批或按月并具订单驱动量 | 有代表性的连续 12 个月或完整生产活动 | 所有纳入设备和共用服务 | 扣除非生产负荷，按记录的物理驱动量分配并归一化到合格 kg | 仪表校准、账单核对、分配校验 |
-| `cp_surface_records` | `surface_processing` | 水、氢氧化钠和废水 | 槽液补加日志；浓度检测；水表；排放记录 | 溶液质量；NaOH 浓度；补水和漂洗水；废水湿质量；处理去向 | 校准仪表或秤加实验室浓度记录 | kg | 每次槽液补加和排放 | 有代表性的连续 12 个月或完整生产活动 | 每条纳入表面处理线 | 计算纯 NaOH 质量，汇总水和废水并归一化到合格 kg | 浓度证书、仪表校准、排放联单 |
-| `cp_direct_emissions` | `thermal_processing` | 直接化石源 CO2 | 烟气实测或燃料碳核算记录 | 燃料体积；基准条件；碳含量；氧化基准；实测 CO2 | 经验证的烟气方法或有记录的碳平衡计算 | kg | 每次测试活动或报告期 | 与燃料记录同期 | 所有纳入燃气设备 | 扣除生物源碳，避免与上游数据集重复并归一化到合格 kg | 方法记录、燃料证书、计算复核 |
+| `cp_material_mass_balance` | `preform_receipt`; `precision_machining` | 预制件、水、切削液及分类废料 | 收货记录；发料单；称量记录；废物联单 | 零件号；批次；合金；毛重和皮重；发料量；退料量；废料流 | 校准秤及相互核对的生产订单记录。汇总投入输出并扣除退料，再除以合格产品净质量 | kg | 每批和每个生产订单 | 有代表性的连续 12 个月或完整生产活动 | 所有纳入生产线 | 每 1 kg 参考流 | 校准、批次追溯、质量平衡核对 |
+| `cp_energy_records` | `precision_machining`; `thermal_processing`; `surface_processing`; `final_inspection` | 电力和天然气 | 分表；公用工程表；设备运行日志 | 表计起止值；燃料体积；基准条件；设备时间；负荷；生产订单 | 优先直接分表；否则按设备时间和负荷分配场区计量能源。扣除非生产负荷，按记录的物理驱动量分配并归一化到合格 kg | MJ; m3 | 每批或按月并具订单驱动量 | 有代表性的连续 12 个月或完整生产活动 | 所有纳入设备和共用服务 | 每 1 kg 参考流 | 仪表校准、账单核对、分配校验 |
+| `cp_surface_records` | `surface_processing` | 水、氢氧化钠和废水 | 槽液补加日志；浓度检测；水表；排放记录 | 溶液质量；NaOH 浓度；补水和漂洗水；废水湿质量；处理去向 | 校准仪表或秤加实验室浓度记录。计算纯 NaOH 质量，汇总水和废水并归一化到合格 kg | kg | 每次槽液补加和排放 | 有代表性的连续 12 个月或完整生产活动 | 每条纳入表面处理线 | 每 1 kg 参考流 | 浓度证书、仪表校准、排放联单 |
+| `cp_direct_emissions` | `thermal_processing` | 直接化石源 CO2 | 烟气实测或燃料碳核算记录 | 燃料体积；基准条件；碳含量；氧化基准；实测 CO2 | 经验证的烟气方法或有记录的碳平衡计算。扣除生物源碳，避免与上游数据集重复并归一化到合格 kg | kg | 每次测试活动或报告期 | 与燃料记录同期 | 所有纳入燃气设备 | 每 1 kg 参考流 | 方法记录、燃料证书、计算复核 |
 
 ### 计算规则
 

@@ -37,11 +37,15 @@ This PCR does not treat mass-equivalent products as nutritionally or functionall
 | How much | 1 kg net edible product, excluding packaging mass |
 | How well | Conforms to the declared product specification, composition, moisture content, food-safety release status, storage condition and intended culinary use |
 | How long or cycle | One production campaign normalized to the 1 kg factory-gate reference; no service duration is assigned to the food product |
-| reference_flow_link | The reference flow is the net mass of conforming product leaving the declared factory gate; gross packed mass shall not be substituted for net product mass |
+| reference_flow_link | `pack_reference_product` |
+
+Use `pack_reference_product` at release from packaging and storage. Reconcile `finish_reference_product` to the released edible mass after any preservation and storage losses.
+
+Keep the flow identity of the selected output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net edible product at the declared factory gate |
+| Reference amount | 1 |
 | Reference product flow | Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +53,10 @@ This PCR does not treat mass-equivalent products as nutritionally or functionall
 | Required qualifiers | actual_product_name; route_family; principal_ingredient_or_species_and_tissue; product_format; net_moisture_content_or_solids_basis; market_state; storage_temperature_class; production_technology; geography; reference_period; packaging_configuration |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions or equivalent fields. For cultivated meat, `principal_ingredient_or_species_and_tissue` identifies the source species and tissue or cell type. For a plant-based or traditional route, it identifies the principal ingredient and any material protein source. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference flow is the net mass of conforming product leaving the declared factory gate; gross packed mass shall not be substituted for net product mass
+
+Quantity basis — 1 kg net edible product at the declared factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -107,14 +115,16 @@ The following rules define the default factory-gate foreground boundary:
 
 This card records only the atomic Wheat flour exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -123,14 +133,16 @@ This card records only the atomic Wheat flour exchange; its amount, state and de
 
 This card records only the atomic Pea protein concentrate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Pea protein concentrate `218fc918-14a6-4085-bb6a-f8a52632c8d6`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -139,14 +151,16 @@ This card records only the atomic Pea protein concentrate exchange; its amount, 
 
 This card records only the atomic Soy protein isolate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Soy protein isolate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -155,14 +169,16 @@ This card records only the atomic Soy protein isolate exchange; its amount, stat
 
 This card records only the atomic Potato starch exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Potato starch `1acb7b11-0259-4f61-b05b-83f1f3f11eda`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -171,14 +187,16 @@ This card records only the atomic Potato starch exchange; its amount, state and 
 
 This card records only the atomic Cassava starch exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Cassava starch `00f8688a-9af4-40bf-95fd-8529f7bc70ce`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -187,14 +205,16 @@ This card records only the atomic Cassava starch exchange; its amount, state and
 
 This card records only the atomic Refined vegetable oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -203,14 +223,16 @@ This card records only the atomic Refined vegetable oil exchange; its amount, st
 
 This card records only the atomic Tofu exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Tofu
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -219,14 +241,16 @@ This card records only the atomic Tofu exchange; its amount, state and destinati
 
 This card records only the atomic Tempeh exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Tempeh
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -235,14 +259,16 @@ This card records only the atomic Tempeh exchange; its amount, state and destina
 
 This card records only the atomic Seitan exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Seitan
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -251,14 +277,16 @@ This card records only the atomic Seitan exchange; its amount, state and destina
 
 This card records only the atomic Qualified cultivated-cell inoculum exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Qualified cultivated-cell inoculum
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -267,14 +295,16 @@ This card records only the atomic Qualified cultivated-cell inoculum exchange; i
 
 This card records only the atomic Dextrose monohydrate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Dextrose monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -283,14 +313,16 @@ This card records only the atomic Dextrose monohydrate exchange; its amount, sta
 
 This card records only the atomic L-glutamine exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: L-glutamine
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -299,14 +331,16 @@ This card records only the atomic L-glutamine exchange; its amount, state and de
 
 This card records only the atomic Food-grade salt exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -315,14 +349,16 @@ This card records only the atomic Food-grade salt exchange; its amount, state an
 
 This card records only the atomic Sodium bicarbonate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -331,14 +367,16 @@ This card records only the atomic Sodium bicarbonate exchange; its amount, state
 
 This card records only the atomic Insulin exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Insulin
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -347,14 +385,16 @@ This card records only the atomic Insulin exchange; its amount, state and destin
 
 This card records only the atomic Transferrin exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Transferrin
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -363,14 +403,16 @@ This card records only the atomic Transferrin exchange; its amount, state and de
 
 This card records only the atomic Food-grade collagen scaffold exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Food-grade collagen scaffold
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -379,14 +421,16 @@ This card records only the atomic Food-grade collagen scaffold exchange; its amo
 
 This card records only the atomic Process water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -395,14 +439,16 @@ This card records only the atomic Process water exchange; its amount, state and 
 
 This card records only the atomic Deionised water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -411,14 +457,16 @@ This card records only the atomic Deionised water exchange; its amount, state an
 
 This card records only the atomic Food-grade calcium sulfate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Food-grade calcium sulfate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -427,14 +475,16 @@ This card records only the atomic Food-grade calcium sulfate exchange; its amoun
 
 This card records only the atomic Food-grade magnesium chloride exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Food-grade magnesium chloride
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -451,14 +501,16 @@ This card records only the atomic Food-grade magnesium chloride exchange; its am
 
 This card records only the atomic Heat-treated soy slurry exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Heat-treated soy slurry `fa4e7afd-e43c-4284-afd2-8af068c5eceb`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -467,14 +519,16 @@ This card records only the atomic Heat-treated soy slurry exchange; its amount, 
 
 This card records only the atomic Prepared plant-protein blend exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Prepared plant-protein blend
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -483,14 +537,16 @@ This card records only the atomic Prepared plant-protein blend exchange; its amo
 
 This card records only the atomic Qualified cultivated-cell inoculum exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Qualified cultivated-cell inoculum
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -499,14 +555,16 @@ This card records only the atomic Qualified cultivated-cell inoculum exchange; i
 
 This card records only the atomic Prepared direct-formulation blend exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Prepared direct-formulation blend
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when prepared material passes directly to finishing without plant conversion or cultivated-cell production.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_batch`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -517,14 +575,16 @@ This card records only the atomic Prepared direct-formulation blend exchange; it
 
 This card records only the atomic Filtration residue exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -533,14 +593,16 @@ This card records only the atomic Filtration residue exchange; its amount, state
 
 This card records only the atomic Food debris exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per material-preparation output.
+
 - Selected flow: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per material-preparation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `fao-who-cell-based-food-2023`
@@ -557,14 +619,16 @@ This card records only the atomic Food debris exchange; its amount, state and de
 
 This card records only the atomic Wheat flour exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Wheat flour `f87532de-91ec-4971-8cde-7cb05b236b0f`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -573,14 +637,16 @@ This card records only the atomic Wheat flour exchange; its amount, state and de
 
 This card records only the atomic Pea protein concentrate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Pea protein concentrate `218fc918-14a6-4085-bb6a-f8a52632c8d6`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -589,14 +655,16 @@ This card records only the atomic Pea protein concentrate exchange; its amount, 
 
 This card records only the atomic Soy protein isolate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Soy protein isolate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -605,14 +673,16 @@ This card records only the atomic Soy protein isolate exchange; its amount, stat
 
 This card records only the atomic Potato starch exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Potato starch `1acb7b11-0259-4f61-b05b-83f1f3f11eda`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -621,14 +691,16 @@ This card records only the atomic Potato starch exchange; its amount, state and 
 
 This card records only the atomic Cassava starch exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Cassava starch `00f8688a-9af4-40bf-95fd-8529f7bc70ce`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -637,14 +709,16 @@ This card records only the atomic Cassava starch exchange; its amount, state and
 
 This card records only the atomic Refined vegetable oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -653,14 +727,16 @@ This card records only the atomic Refined vegetable oil exchange; its amount, st
 
 This card records only the atomic Tofu exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Tofu
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -669,14 +745,16 @@ This card records only the atomic Tofu exchange; its amount, state and destinati
 
 This card records only the atomic Tempeh exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Tempeh
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -685,14 +763,16 @@ This card records only the atomic Tempeh exchange; its amount, state and destina
 
 This card records only the atomic Seitan exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Seitan
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -701,14 +781,16 @@ This card records only the atomic Seitan exchange; its amount, state and destina
 
 This card records only the atomic Heat-treated soy slurry exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Heat-treated soy slurry `fa4e7afd-e43c-4284-afd2-8af068c5eceb`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -717,14 +799,16 @@ This card records only the atomic Heat-treated soy slurry exchange; its amount, 
 
 This card records only the atomic Alternating-current electricity, below 1 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -733,14 +817,16 @@ This card records only the atomic Alternating-current electricity, below 1 kV, c
 
 This card records only the atomic Alternating-current electricity, 1–35 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -749,14 +835,16 @@ This card records only the atomic Alternating-current electricity, 1–35 kV, co
 
 This card records only the atomic Alternating-current electricity, 35–330 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -765,14 +853,16 @@ This card records only the atomic Alternating-current electricity, 35–330 kV, 
 
 This card records only the atomic Photovoltaic electricity, 35–330 kV, technology mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -781,14 +871,16 @@ This card records only the atomic Photovoltaic electricity, 35–330 kV, technol
 
 This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -797,14 +889,16 @@ This card records only the atomic Steam exchange; its amount, state and destinat
 
 This card records only the atomic Industrial hot water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Industrial hot water
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -813,14 +907,16 @@ This card records only the atomic Industrial hot water exchange; its amount, sta
 
 This card records only the atomic Cooling water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -829,14 +925,16 @@ This card records only the atomic Cooling water exchange; its amount, state and 
 
 This card records only the atomic Compressed air exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -845,14 +943,16 @@ This card records only the atomic Compressed air exchange; its amount, state and
 
 This card records only the atomic Natural gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -861,14 +961,16 @@ This card records only the atomic Natural gas exchange; its amount, state and de
 
 This card records only the atomic Diesel oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -877,14 +979,16 @@ This card records only the atomic Diesel oil exchange; its amount, state and des
 
 This card records only the atomic Liquefied petroleum gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -893,14 +997,16 @@ This card records only the atomic Liquefied petroleum gas exchange; its amount, 
 
 This card records only the atomic Wood pellets exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -917,14 +1023,16 @@ This card records only the atomic Wood pellets exchange; its amount, state and d
 
 This card records only the atomic Textured plant-protein intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Textured plant-protein intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to the declared plant route producing this one intermediate; alternative route outputs must not be duplicated as the same campaign reference.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -933,14 +1041,16 @@ This card records only the atomic Textured plant-protein intermediate exchange; 
 
 This card records only the atomic Pressed soybean-curd intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Pressed soybean-curd intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to the declared plant route producing this one intermediate; alternative route outputs must not be duplicated as the same campaign reference.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -949,14 +1059,16 @@ This card records only the atomic Pressed soybean-curd intermediate exchange; it
 
 This card records only the atomic Fermented soybean cake exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Fermented soybean cake
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to the declared plant route producing this one intermediate; alternative route outputs must not be duplicated as the same campaign reference.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -965,14 +1077,16 @@ This card records only the atomic Fermented soybean cake exchange; its amount, s
 
 This card records only the atomic Washed wheat-gluten intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Washed wheat-gluten intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to the declared plant route producing this one intermediate; alternative route outputs must not be duplicated as the same campaign reference.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_plant_conversion_batch`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -983,14 +1097,16 @@ This card records only the atomic Washed wheat-gluten intermediate exchange; its
 
 This card records only the atomic Bean pulp exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Bean pulp `e99c058b-8acc-4db6-b730-a1b6b04371b9`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -999,14 +1115,16 @@ This card records only the atomic Bean pulp exchange; its amount, state and dest
 
 This card records only the atomic Food debris exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1015,14 +1133,16 @@ This card records only the atomic Food debris exchange; its amount, state and de
 
 This card records only the atomic Filtration residue exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1031,14 +1151,16 @@ This card records only the atomic Filtration residue exchange; its amount, state
 
 This card records only the atomic Food-processing wastewater exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg conforming plant-route intermediate.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming plant-route intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `un-cpc-3-23998`; `gfi-plant-meat-manufacturing-2019`
@@ -1055,14 +1177,16 @@ This card records only the atomic Food-processing wastewater exchange; its amoun
 
 This card records only the atomic Qualified cultivated-cell inoculum exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Qualified cultivated-cell inoculum
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1071,14 +1195,16 @@ This card records only the atomic Qualified cultivated-cell inoculum exchange; i
 
 This card records only the atomic Dextrose monohydrate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Dextrose monohydrate `8f56ee97-f5f8-4685-a958-74f586b40cd9`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1087,14 +1213,16 @@ This card records only the atomic Dextrose monohydrate exchange; its amount, sta
 
 This card records only the atomic L-glutamine exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: L-glutamine
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1103,14 +1231,16 @@ This card records only the atomic L-glutamine exchange; its amount, state and de
 
 This card records only the atomic Food-grade salt exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1119,14 +1249,16 @@ This card records only the atomic Food-grade salt exchange; its amount, state an
 
 This card records only the atomic Sodium bicarbonate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1135,14 +1267,16 @@ This card records only the atomic Sodium bicarbonate exchange; its amount, state
 
 This card records only the atomic Insulin exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Insulin
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1151,14 +1285,16 @@ This card records only the atomic Insulin exchange; its amount, state and destin
 
 This card records only the atomic Transferrin exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Transferrin
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1167,14 +1303,16 @@ This card records only the atomic Transferrin exchange; its amount, state and de
 
 This card records only the atomic Food-grade collagen scaffold exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Food-grade collagen scaffold
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1183,14 +1321,16 @@ This card records only the atomic Food-grade collagen scaffold exchange; its amo
 
 This card records only the atomic Process water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1199,14 +1339,16 @@ This card records only the atomic Process water exchange; its amount, state and 
 
 This card records only the atomic Deionised water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1215,14 +1357,16 @@ This card records only the atomic Deionised water exchange; its amount, state an
 
 This card records only the atomic Alternating-current electricity, below 1 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1231,14 +1375,16 @@ This card records only the atomic Alternating-current electricity, below 1 kV, c
 
 This card records only the atomic Alternating-current electricity, 1–35 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1247,14 +1393,16 @@ This card records only the atomic Alternating-current electricity, 1–35 kV, co
 
 This card records only the atomic Alternating-current electricity, 35–330 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1263,14 +1411,16 @@ This card records only the atomic Alternating-current electricity, 35–330 kV, 
 
 This card records only the atomic Photovoltaic electricity, 35–330 kV, technology mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1279,14 +1429,16 @@ This card records only the atomic Photovoltaic electricity, 35–330 kV, technol
 
 This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1295,14 +1447,16 @@ This card records only the atomic Steam exchange; its amount, state and destinat
 
 This card records only the atomic Industrial hot water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Industrial hot water
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1311,14 +1465,16 @@ This card records only the atomic Industrial hot water exchange; its amount, sta
 
 This card records only the atomic Cooling water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1327,14 +1483,16 @@ This card records only the atomic Cooling water exchange; its amount, state and 
 
 This card records only the atomic Compressed air exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1343,14 +1501,16 @@ This card records only the atomic Compressed air exchange; its amount, state and
 
 This card records only the atomic Natural gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1359,14 +1519,16 @@ This card records only the atomic Natural gas exchange; its amount, state and de
 
 This card records only the atomic Oxygen exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Oxygen `f804eb52-65c3-4db0-9d2d-e463b29e6e4b`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1375,14 +1537,16 @@ This card records only the atomic Oxygen exchange; its amount, state and destina
 
 This card records only the atomic Nitrogen gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1391,14 +1555,16 @@ This card records only the atomic Nitrogen gas exchange; its amount, state and d
 
 This card records only the atomic Food-grade carbon dioxide exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Food-grade carbon dioxide
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1415,14 +1581,16 @@ This card records only the atomic Food-grade carbon dioxide exchange; its amount
 
 This card records only the atomic Harvested cultivated biomass exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Harvested cultivated biomass `b36f0fe8-8cac-4b68-b24a-a5ed52e54886`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivated_batch`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1433,14 +1601,16 @@ This card records only the atomic Harvested cultivated biomass exchange; its amo
 
 This card records only the atomic Spent culture medium exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Spent culture medium
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1449,14 +1619,16 @@ This card records only the atomic Spent culture medium exchange; its amount, sta
 
 This card records only the atomic Off-spec cultivated-cell biomass exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Off-spec cultivated-cell biomass
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1465,14 +1637,16 @@ This card records only the atomic Off-spec cultivated-cell biomass exchange; its
 
 This card records only the atomic Spent food-grade scaffold exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Spent food-grade scaffold
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1481,14 +1655,16 @@ This card records only the atomic Spent food-grade scaffold exchange; its amount
 
 This card records only the atomic Single-use bioreactor plastic waste exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Single-use bioreactor plastic waste
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1497,14 +1673,16 @@ This card records only the atomic Single-use bioreactor plastic waste exchange; 
 
 This card records only the atomic Filtration residue exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per kg harvested edible cell or tissue intermediate.
+
 - Selected flow: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg harvested edible cell or tissue intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `fao-who-cell-based-food-2023`
@@ -1521,14 +1699,16 @@ This card records only the atomic Filtration residue exchange; its amount, state
 
 This card records only the atomic Textured plant-protein intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Textured plant-protein intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1537,14 +1717,16 @@ This card records only the atomic Textured plant-protein intermediate exchange; 
 
 This card records only the atomic Pressed soybean-curd intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Pressed soybean-curd intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1553,14 +1735,16 @@ This card records only the atomic Pressed soybean-curd intermediate exchange; it
 
 This card records only the atomic Fermented soybean cake exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Fermented soybean cake
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1569,14 +1753,16 @@ This card records only the atomic Fermented soybean cake exchange; its amount, s
 
 This card records only the atomic Washed wheat-gluten intermediate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Washed wheat-gluten intermediate
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared plant-based or traditional route when this one exchange occurs; cultivated-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1585,14 +1771,16 @@ This card records only the atomic Washed wheat-gluten intermediate exchange; its
 
 This card records only the atomic Harvested cultivated biomass exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Harvested cultivated biomass `b36f0fe8-8cac-4b68-b24a-a5ed52e54886`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to a declared cultivated-cell route when this one exchange occurs; plant-only campaigns record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1601,14 +1789,16 @@ This card records only the atomic Harvested cultivated biomass exchange; its amo
 
 This card records only the atomic Process water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1617,14 +1807,16 @@ This card records only the atomic Process water exchange; its amount, state and 
 
 This card records only the atomic Refined vegetable oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Refined vegetable oil `4c682796-f13c-4585-8046-f1b0b08edc1c`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1633,14 +1825,16 @@ This card records only the atomic Refined vegetable oil exchange; its amount, st
 
 This card records only the atomic Methylcellulose exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Methylcellulose
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1649,14 +1843,16 @@ This card records only the atomic Methylcellulose exchange; its amount, state an
 
 This card records only the atomic Carrageenan exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Carrageenan
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1665,14 +1861,16 @@ This card records only the atomic Carrageenan exchange; its amount, state and de
 
 This card records only the atomic Food-grade salt exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1681,14 +1879,16 @@ This card records only the atomic Food-grade salt exchange; its amount, state an
 
 This card records only the atomic Vitamin B12 exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Vitamin B12
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1697,14 +1897,16 @@ This card records only the atomic Vitamin B12 exchange; its amount, state and de
 
 This card records only the atomic Breadcrumb exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Breadcrumb
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1713,14 +1915,16 @@ This card records only the atomic Breadcrumb exchange; its amount, state and des
 
 This card records only the atomic Cellulose sausage casing exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Cellulose sausage casing
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1729,14 +1933,16 @@ This card records only the atomic Cellulose sausage casing exchange; its amount,
 
 This card records only the atomic Sodium bicarbonate exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Sodium bicarbonate `4aef6625-223e-4097-8b0d-97eb9a3e1cb1`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1745,14 +1951,16 @@ This card records only the atomic Sodium bicarbonate exchange; its amount, state
 
 This card records only the atomic Alternating-current electricity, below 1 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1761,14 +1969,16 @@ This card records only the atomic Alternating-current electricity, below 1 kV, c
 
 This card records only the atomic Alternating-current electricity, 1–35 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1777,14 +1987,16 @@ This card records only the atomic Alternating-current electricity, 1–35 kV, co
 
 This card records only the atomic Alternating-current electricity, 35–330 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1793,14 +2005,16 @@ This card records only the atomic Alternating-current electricity, 35–330 kV, 
 
 This card records only the atomic Photovoltaic electricity, 35–330 kV, technology mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1809,14 +2023,16 @@ This card records only the atomic Photovoltaic electricity, 35–330 kV, technol
 
 This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1825,14 +2041,16 @@ This card records only the atomic Steam exchange; its amount, state and destinat
 
 This card records only the atomic Industrial hot water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Industrial hot water
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1841,14 +2059,16 @@ This card records only the atomic Industrial hot water exchange; its amount, sta
 
 This card records only the atomic Cooling water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1857,14 +2077,16 @@ This card records only the atomic Cooling water exchange; its amount, state and 
 
 This card records only the atomic Compressed air exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1873,14 +2095,16 @@ This card records only the atomic Compressed air exchange; its amount, state and
 
 This card records only the atomic Natural gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1889,14 +2113,16 @@ This card records only the atomic Natural gas exchange; its amount, state and de
 
 This card records only the atomic Diesel oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1905,14 +2131,16 @@ This card records only the atomic Diesel oil exchange; its amount, state and des
 
 This card records only the atomic Liquefied petroleum gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1929,14 +2157,16 @@ This card records only the atomic Liquefied petroleum gas exchange; its amount, 
 
 This card records only the atomic Meatless meat and meat substitutes exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to released net edible product conforming to the declared recipe, route, format and market state; packaging mass is separate.
 - Amount rule: exactly 1 kg conforming net edible product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1947,14 +2177,16 @@ This card records only the atomic Meatless meat and meat substitutes exchange; i
 
 This card records only the atomic Food debris exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Food debris `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1963,14 +2195,16 @@ This card records only the atomic Food debris exchange; its amount, state and de
 
 This card records only the atomic Meat-substitute product trimmings exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Meat-substitute product trimmings
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1979,14 +2213,16 @@ This card records only the atomic Meat-substitute product trimmings exchange; it
 
 This card records only the atomic Breadcrumb coating residue exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Breadcrumb coating residue
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -1995,14 +2231,16 @@ This card records only the atomic Breadcrumb coating residue exchange; its amoun
 
 This card records only the atomic Food-processing wastewater exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg conforming net edible product before packaging.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net edible product before packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `codex-cxc-1-1969-2022`
@@ -2019,14 +2257,16 @@ This card records only the atomic Food-processing wastewater exchange; its amoun
 
 This card records only the atomic Polyethylene film exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Polyethylene film `e64eb06c-6dc9-45f1-b003-3dc6c44b27e2`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2035,14 +2275,16 @@ This card records only the atomic Polyethylene film exchange; its amount, state 
 
 This card records only the atomic Polypropylene food tray exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Polypropylene food tray
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2051,14 +2293,16 @@ This card records only the atomic Polypropylene food tray exchange; its amount, 
 
 This card records only the atomic Polyethylene terephthalate food tray exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Polyethylene terephthalate food tray
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2067,14 +2311,16 @@ This card records only the atomic Polyethylene terephthalate food tray exchange;
 
 This card records only the atomic Paper box exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Paper box `12d5d744-7725-4dbc-b102-43c80547f777`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2083,14 +2329,16 @@ This card records only the atomic Paper box exchange; its amount, state and dest
 
 This card records only the atomic Paper label exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Paper label `7b25a54f-baa6-4593-9670-4240a3315eed`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2099,14 +2347,16 @@ This card records only the atomic Paper label exchange; its amount, state and de
 
 This card records only the atomic Aluminium foil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Aluminium foil `d3e373a5-987f-4e3a-9f5b-8feaa9aa01e2`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2115,14 +2365,16 @@ This card records only the atomic Aluminium foil exchange; its amount, state and
 
 This card records only the atomic Glass jar exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Glass jar `eca48ea8-ab83-444f-98b2-15ab82570c80`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2131,14 +2383,16 @@ This card records only the atomic Glass jar exchange; its amount, state and dest
 
 This card records only the atomic Steel food can exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Steel food can `f09b782f-b3db-4b1e-8473-597edcc5b6d7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2147,14 +2401,16 @@ This card records only the atomic Steel food can exchange; its amount, state and
 
 This card records only the atomic Wood pallet exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Wood pallet `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2163,14 +2419,16 @@ This card records only the atomic Wood pallet exchange; its amount, state and de
 
 This card records only the atomic Alternating-current electricity, below 1 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2179,14 +2437,16 @@ This card records only the atomic Alternating-current electricity, below 1 kV, c
 
 This card records only the atomic Alternating-current electricity, 1–35 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2195,14 +2455,16 @@ This card records only the atomic Alternating-current electricity, 1–35 kV, co
 
 This card records only the atomic Alternating-current electricity, 35–330 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2211,14 +2473,16 @@ This card records only the atomic Alternating-current electricity, 35–330 kV, 
 
 This card records only the atomic Photovoltaic electricity, 35–330 kV, technology mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2227,14 +2491,16 @@ This card records only the atomic Photovoltaic electricity, 35–330 kV, technol
 
 This card records only the atomic Refrigerant R134a exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Refrigerant R134a `a4facd51-1e5c-422e-8461-e9562c045164`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when service records show make-up of this one refrigerant; alternative refrigerants must not share the same make-up amount.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2243,14 +2509,16 @@ This card records only the atomic Refrigerant R134a exchange; its amount, state 
 
 This card records only the atomic Refrigerant R404A exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Refrigerant R404A `76513c71-a148-484e-865f-2ab54afb4331`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when service records show make-up of this one refrigerant; alternative refrigerants must not share the same make-up amount.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2259,14 +2527,16 @@ This card records only the atomic Refrigerant R404A exchange; its amount, state 
 
 This card records only the atomic Refrigerant R717 exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Refrigerant R717
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when service records show make-up of this one refrigerant; alternative refrigerants must not share the same make-up amount.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2275,14 +2545,16 @@ This card records only the atomic Refrigerant R717 exchange; its amount, state a
 
 This card records only the atomic Refrigerant R744 exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Refrigerant R744
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when service records show make-up of this one refrigerant; alternative refrigerants must not share the same make-up amount.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2299,14 +2571,20 @@ This card records only the atomic Refrigerant R744 exchange; its amount, state a
 
 This card records only the atomic Meatless meat and meat substitutes exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
+Measurement basis — exactly 1 kg conforming net edible product.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Meatless meat and meat substitutes `f072db26-a3e4-4979-b9ad-d883d280bfe6`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only to released net edible product conforming to the declared recipe, route, format and market state; packaging mass is separate.
-- Amount rule: exactly 1 kg conforming net edible product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2317,14 +2595,16 @@ This card records only the atomic Meatless meat and meat substitutes exchange; i
 
 This card records only the atomic Plastic packaging waste exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Plastic packaging waste `919351c4-3e25-4092-9934-73ecec021a3b`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2333,14 +2613,16 @@ This card records only the atomic Plastic packaging waste exchange; its amount, 
 
 This card records only the atomic Paper and cardboard packaging waste exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Paper and cardboard packaging waste `a318022d-c960-4eb5-a81c-04a9c4dda7e4`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2349,14 +2631,16 @@ This card records only the atomic Paper and cardboard packaging waste exchange; 
 
 This card records only the atomic Damaged packaged meatless-meat product exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product at the factory gate.
+
 - Selected flow: Damaged packaged meatless-meat product
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product at the factory gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `gfi-plant-meat-manufacturing-2019`; `eu-environmental-footprint-2021`
@@ -2373,14 +2657,16 @@ This card records only the atomic Damaged packaged meatless-meat product exchang
 
 This card records only the atomic Alternating-current electricity, below 1 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Alternating-current electricity, below 1 kV, consumption mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2389,14 +2675,16 @@ This card records only the atomic Alternating-current electricity, below 1 kV, c
 
 This card records only the atomic Alternating-current electricity, 1–35 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Alternating-current electricity, 1–35 kV, consumption mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2405,14 +2693,16 @@ This card records only the atomic Alternating-current electricity, 1–35 kV, co
 
 This card records only the atomic Alternating-current electricity, 35–330 kV, consumption mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Alternating-current electricity, 35–330 kV, consumption mix `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2421,14 +2711,16 @@ This card records only the atomic Alternating-current electricity, 35–330 kV, 
 
 This card records only the atomic Photovoltaic electricity, 35–330 kV, technology mix exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Photovoltaic electricity, 35–330 kV, technology mix `3c8f0942-49e6-4a85-8acd-0c6653d21386`
 - Flow property / unit: Energy / kWh
 - Applicability: Use only for electricity consumed at this voltage and supply scenario. For one metered consumption, select exactly one voltage/supply scenario and do not add an alternative scenario.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2437,14 +2729,16 @@ This card records only the atomic Photovoltaic electricity, 35–330 kV, technol
 
 This card records only the atomic Natural gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2453,14 +2747,16 @@ This card records only the atomic Natural gas exchange; its amount, state and de
 
 This card records only the atomic Diesel oil exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2469,14 +2765,16 @@ This card records only the atomic Diesel oil exchange; its amount, state and des
 
 This card records only the atomic Liquefied petroleum gas exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Liquefied petroleum gas `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2485,14 +2783,16 @@ This card records only the atomic Liquefied petroleum gas exchange; its amount, 
 
 This card records only the atomic Wood pellets exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Wood pellets `4905586c-0722-4c91-923f-112215546a41`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one fuel is physically consumed; every different fuel remains a separate card.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2501,14 +2801,16 @@ This card records only the atomic Wood pellets exchange; its amount, state and d
 
 This card records only the atomic Steam exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2517,14 +2819,16 @@ This card records only the atomic Steam exchange; its amount, state and destinat
 
 This card records only the atomic Industrial hot water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Industrial hot water
 - Flow property / unit: Energy / MJ
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2533,14 +2837,16 @@ This card records only the atomic Industrial hot water exchange; its amount, sta
 
 This card records only the atomic Cooling water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Cooling water `df413bba-3c03-412b-a80a-c6082b6b9b33`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2549,14 +2855,16 @@ This card records only the atomic Cooling water exchange; its amount, state and 
 
 This card records only the atomic Compressed air exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2565,14 +2873,16 @@ This card records only the atomic Compressed air exchange; its amount, state and
 
 This card records only the atomic Process water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2581,14 +2891,16 @@ This card records only the atomic Process water exchange; its amount, state and 
 
 This card records only the atomic Softened water exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Softened water `f80e7700-5324-4c6f-b4db-686a84e4b274`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: submetered consumption, service-log quantity or physical assignment to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2597,14 +2909,16 @@ This card records only the atomic Softened water exchange; its amount, state and
 
 This card records only the atomic Sodium hydroxide exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2613,14 +2927,16 @@ This card records only the atomic Sodium hydroxide exchange; its amount, state a
 
 This card records only the atomic Nitric acid, 50% solution exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Nitric acid, 50% solution `db613797-10b0-4252-b818-659b99ce85dd`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2629,14 +2945,16 @@ This card records only the atomic Nitric acid, 50% solution exchange; its amount
 
 This card records only the atomic Hydrogen peroxide, 50% solution exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Hydrogen peroxide, 50% solution `afda772f-b130-4c32-9a89-c4e79ba4e0e8`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2645,14 +2963,16 @@ This card records only the atomic Hydrogen peroxide, 50% solution exchange; its 
 
 This card records only the atomic Sodium hypochlorite exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Sodium hypochlorite `28c4ca0f-c924-4d2a-93dd-b9ac93009d25`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2661,14 +2981,16 @@ This card records only the atomic Sodium hypochlorite exchange; its amount, stat
 
 This card records only the atomic Orthophosphoric acid exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Orthophosphoric acid `9102d985-3980-4e5d-a870-f5164ff2e977`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2677,14 +2999,16 @@ This card records only the atomic Orthophosphoric acid exchange; its amount, sta
 
 This card records only the atomic Food-grade salt exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Food-grade salt `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured issued, consumed or transferred mass from lot and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2703,14 +3027,16 @@ This card records only the atomic Food-grade salt exchange; its amount, state an
 
 This card records only the atomic Food-processing wastewater exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2719,14 +3045,16 @@ This card records only the atomic Food-processing wastewater exchange; its amoun
 
 This card records only the atomic Food-processing wastewater-treatment sludge exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Food-processing wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2735,14 +3063,16 @@ This card records only the atomic Food-processing wastewater-treatment sludge ex
 
 This card records only the atomic Filtration residue exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Filtration residue `f1b6f4e0-72d1-4e9b-afcc-cfca4e75b184`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2751,14 +3081,16 @@ This card records only the atomic Filtration residue exchange; its amount, state
 
 This card records only the atomic Cleaning residue from meat-substitute production exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Cleaning residue from meat-substitute production
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2767,14 +3099,16 @@ This card records only the atomic Cleaning residue from meat-substitute producti
 
 This card records only the atomic Used food-production personal protective equipment exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Used food-production personal protective equipment
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2783,14 +3117,16 @@ This card records only the atomic Used food-production personal protective equip
 
 This card records only the atomic Plastic packaging waste exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Plastic packaging waste `919351c4-3e25-4092-9934-73ecec021a3b`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when this one exchange occurs in the declared recipe or operation; otherwise record not applicable.
 - Amount rule: measured mass by material, moisture state and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_coproduct`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2801,14 +3137,16 @@ This card records only the atomic Plastic packaging waste exchange; its amount, 
 
 This card records only the atomic Carbon dioxide, fossil, to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Carbon dioxide, fossil, to air, unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2817,14 +3155,16 @@ This card records only the atomic Carbon dioxide, fossil, to air, unspecified ex
 
 This card records only the atomic Methane, fossil, to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Methane, fossil, to air, unspecified `08a91e70-3ddc-11dd-9610-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2833,14 +3173,16 @@ This card records only the atomic Methane, fossil, to air, unspecified exchange;
 
 This card records only the atomic Dinitrogen monoxide to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Dinitrogen monoxide to air, unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2849,14 +3191,16 @@ This card records only the atomic Dinitrogen monoxide to air, unspecified exchan
 
 This card records only the atomic Nitrogen oxides to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Nitrogen oxides to air, unspecified
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2865,14 +3209,16 @@ This card records only the atomic Nitrogen oxides to air, unspecified exchange; 
 
 This card records only the atomic Sulfur oxides to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Sulfur oxides to air, unspecified `fe0acd60-3ddc-11dd-a207-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2881,14 +3227,16 @@ This card records only the atomic Sulfur oxides to air, unspecified exchange; it
 
 This card records only the atomic Particulate matter, less than 2.5 µm, to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Particulate matter, less than 2.5 µm, to air, unspecified `08a91e70-3ddc-11dd-9293-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2897,14 +3245,16 @@ This card records only the atomic Particulate matter, less than 2.5 µm, to air,
 
 This card records only the atomic Ammonia to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Ammonia to air, unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2913,14 +3263,16 @@ This card records only the atomic Ammonia to air, unspecified exchange; its amou
 
 This card records only the atomic Chemical oxygen demand to water, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Chemical oxygen demand to water, unspecified `e57fc631-2c77-457a-aa30-be79e357792b`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2929,14 +3281,16 @@ This card records only the atomic Chemical oxygen demand to water, unspecified e
 
 This card records only the atomic Nitrogen, total, to freshwater exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Nitrogen, total, to freshwater `e1716164-e906-48e4-ad77-8f2ec4a9a4c5`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2945,14 +3299,16 @@ This card records only the atomic Nitrogen, total, to freshwater exchange; its a
 
 This card records only the atomic Phosphorus, total, to freshwater exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Phosphorus, total, to freshwater `f9df3107-6b59-4067-b920-3c61cf3630c7`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2961,14 +3317,16 @@ This card records only the atomic Phosphorus, total, to freshwater exchange; its
 
 This card records only the atomic 1,1,1,2-Tetrafluoroethane to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -2977,14 +3335,16 @@ This card records only the atomic 1,1,1,2-Tetrafluoroethane to air, unspecified 
 
 This card records only the atomic Refrigerant R404A to air, unspecified exchange; its amount, state and destination must not be combined with another substance.
 
+Source basis — per 1 kg net edible product after causal assignment and documented allocation.
+
 - Selected flow: Refrigerant R404A to air, unspecified
 - Flow property / unit: Mass / kg
 - Applicability: Applicable only when monitoring, mass balance or a verified calculation shows this one pollutant is emitted directly to the stated compartment.
 - Amount rule: measured discharge or documented calculation by pollutant and receiving compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible product after causal assignment and documented allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_support_utilities`
 - Sources: `codex-cxc-1-1969-2022`; `eu-environmental-footprint-2021`
@@ -3008,13 +3368,13 @@ Apply the following hierarchy and preserve the decision evidence:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_batch` | `material_preparation` | Purchased and prepared materials, cells, media, scaffolds, water and preparation residues | Receiving, inventory issue, recipe, scale, concentration and transfer records | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | Reconcile receiving and inventory movements to batch sheets and calibrated scale or meter records | kg and declared concentration basis | Each lot and batch | All campaigns in the reference period | Every in-scope facility and preparation line | Sum accepted consumption after stock change and returns; preserve lot-level traceability before normalization | Calibration records; supplier specifications; lot certificates; inventory reconciliation; batch sign-off |
-| `cp_plant_conversion_batch` | `plant_conversion` | Plant-route material, utilities, intermediate and residuals | Recipe, batch, fermentation, extrusion, cooking, drying, water and utility records | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | Use batch sheets and submeters; retain the actual operation sequence and settings relevant to technology identity | kg, kWh, MJ, h and route-specific settings | Each batch; continuous meters at shift or campaign resolution | All plant-route campaigns in the reference period | Each included plant-conversion line | Aggregate like products and technologies only; divide by conforming intermediate output | Meter calibration; batch release; moisture tests; production log; waste tickets |
-| `cp_cultivated_batch` | `cultivated_cell_production` | Cells, media, scaffolds, gases, utilities, harvested tissue, spent media and residuals | Cell-bank, media-recipe, bioreactor, harvest, cleaning and batch-release records | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | Link qualified cell-bank and media lots to equipment logs, submeters and harvest measurements | kg, kWh, MJ, m3, h and declared cell or solids basis | Each culture and harvest lot | All cultivated-route campaigns in the reference period | Each included culture, differentiation, maturation and harvest system | Preserve stage-level data; aggregate only identical route and equipment states before normalization | Cell-bank qualification; media lot records; sensor calibration; sterility and release records; mass balance |
-| `cp_finishing_batch` | `finishing_and_preservation` | Formulation inputs, finishing utilities, conforming product and residues | Recipe, scale, forming, cooking, preservation, cooling, release and rework records | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | Reconcile issued ingredients and equipment records to calibrated net-product mass and quality release | kg, kWh, MJ, h and process-specific settings | Each finishing batch | All finishing campaigns in the reference period | Each included finishing line | Normalize only released net edible product; deduct packaging and unresolved hold stock | Calibration; recipe control; process log; release certificate; rework and reject disposition |
-| `cp_packaging_storage` | `packaging_and_storage` | Packaging, packed units, on-site storage energy, refrigerant and storage loss | Packaging issue, packed-unit, warehouse, refrigeration and inventory records | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | Reconcile packaging inventory and packed counts; meter storage energy or calculate from verified equipment and occupancy records | kg, count, kWh, h or day | Each packaging run; storage meters at least monthly | Complete residence through the gate for all reference-period production | Each packaging line and on-site warehouse used | Allocate storage by verified mass-time or pallet-time only when direct batch metering is unavailable | Net-content checks; packaging specifications; meter records; refrigerant service log; stock reconciliation |
-| `cp_support_utilities` | `facility_support` | Shared utilities, cleaning agents, wastewater, support waste and direct emissions | Utility invoice and meter, sanitation, wastewater, waste-transfer and emissions records | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | Use submeters and sanitation logs first; reconcile facility totals to assigned and unassigned consumption | Carrier-specific unit, kg, m3, kWh or MJ | Meter reading by shift, campaign or month; sanitation by event | Complete reference period including shutdown and changeover associated with production | Entire facility with line-level separation where possible | Assign causally to lines/campaigns, then allocate only the unresolved balance under section 7 | Meter calibration; invoices; sanitation verification; discharge report; waste manifest; emissions calculation record |
-| `cp_waste_coproduct` | `all_processes` | Waste, rework, residues and co-products | Weigh-ticket, container, transfer, sale and treatment records | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | Measure by flow and destination; verify any conversion from count or volume | kg with moisture basis; destination-specific service unit where applicable | Each transfer or shipment | Complete reference period | All in-scope processes and contractors | Reconcile generated, internally reworked, externally transferred and stored quantities without double counting | Weighbridge or calibrated scale; transfer manifest; invoice; treatment certificate; stock reconciliation |
+| `cp_material_batch` | `material_preparation` | Purchased and prepared materials, cells, media, scaffolds, water and preparation residues | Receiving, inventory issue, recipe, scale, concentration and transfer records | lot_id; supplier; material_identity; route_role; received_mass; issued_mass; returns; moisture_or_solids; concentration; prepared_output_mass; reject_mass; destination | Reconcile receiving and inventory movements to batch sheets and calibrated scale or meter records. Sum accepted consumption after stock change and returns; preserve lot-level traceability before normalization | kg and declared concentration basis | Each lot and batch | All campaigns in the reference period | Every in-scope facility and preparation line | per 1 kg reference flow | Calibration records; supplier specifications; lot certificates; inventory reconciliation; batch sign-off |
+| `cp_plant_conversion_batch` | `plant_conversion` | Plant-route material, utilities, intermediate and residuals | Recipe, batch, fermentation, extrusion, cooking, drying, water and utility records | batch_id; route; equipment_id; input_mass; process_water; electricity; thermal_energy; time; temperature; pressure; moisture; intermediate_mass; reject_mass; wastewater | Use batch sheets and submeters; retain the actual operation sequence and settings relevant to technology identity. Aggregate like products and technologies only; divide by conforming intermediate output | kg, kWh, MJ, h and route-specific settings | Each batch; continuous meters at shift or campaign resolution | All plant-route campaigns in the reference period | Each included plant-conversion line | per 1 kg reference flow | Meter calibration; batch release; moisture tests; production log; waste tickets |
+| `cp_cultivated_batch` | `cultivated_cell_production` | Cells, media, scaffolds, gases, utilities, harvested tissue, spent media and residuals | Cell-bank, media-recipe, bioreactor, harvest, cleaning and batch-release records | culture_lot; species; tissue_or_cell_type; cell_bank_input; media_component_mass; water; gas; scaffold_mass; vessel_volume; electricity; heat; cooling; culture_time; harvest_mass; moisture_or_solids; spent_media; reject_biomass | Link qualified cell-bank and media lots to equipment logs, submeters and harvest measurements. Preserve stage-level data; aggregate only identical route and equipment states before normalization | kg, kWh, MJ, m3, h and declared cell or solids basis | Each culture and harvest lot | All cultivated-route campaigns in the reference period | Each included culture, differentiation, maturation and harvest system | per 1 kg reference flow | Cell-bank qualification; media lot records; sensor calibration; sterility and release records; mass balance |
+| `cp_finishing_batch` | `finishing_and_preservation` | Formulation inputs, finishing utilities, conforming product and residues | Recipe, scale, forming, cooking, preservation, cooling, release and rework records | batch_id; intermediate_mass; ingredient_mass; water; energy; process_time; temperature_or_pressure; conforming_net_mass; rework; off_spec_mass; moisture; release_status | Reconcile issued ingredients and equipment records to calibrated net-product mass and quality release. Normalize only released net edible product; deduct packaging and unresolved hold stock | kg, kWh, MJ, h and process-specific settings | Each finishing batch | All finishing campaigns in the reference period | Each included finishing line | per 1 kg reference flow | Calibration; recipe control; process log; release certificate; rework and reject disposition |
+| `cp_packaging_storage` | `packaging_and_storage` | Packaging, packed units, on-site storage energy, refrigerant and storage loss | Packaging issue, packed-unit, warehouse, refrigeration and inventory records | packaging_item; packaging_mass; units_packed; net_mass_per_unit; storage_state; storage_time; electricity; refrigerant_makeup; damaged_units; expired_units | Reconcile packaging inventory and packed counts; meter storage energy or calculate from verified equipment and occupancy records. Allocate storage by verified mass-time or pallet-time only when direct batch metering is unavailable | kg, count, kWh, h or day | Each packaging run; storage meters at least monthly | Complete residence through the gate for all reference-period production | Each packaging line and on-site warehouse used | per 1 kg reference flow | Net-content checks; packaging specifications; meter records; refrigerant service log; stock reconciliation |
+| `cp_support_utilities` | `facility_support` | Shared utilities, cleaning agents, wastewater, support waste and direct emissions | Utility invoice and meter, sanitation, wastewater, waste-transfer and emissions records | meter_id; start_reading; end_reading; fuel; water; detergent; disinfectant; cleaning_time; wastewater; sludge; waste_mass; destination; direct_emission; factor_source | Use submeters and sanitation logs first; reconcile facility totals to assigned and unassigned consumption. Assign causally to lines/campaigns, then allocate only the unresolved balance under section 7 | Carrier-specific unit, kg, m3, kWh or MJ | Meter reading by shift, campaign or month; sanitation by event | Complete reference period including shutdown and changeover associated with production | Entire facility with line-level separation where possible | per 1 kg reference flow | Meter calibration; invoices; sanitation verification; discharge report; waste manifest; emissions calculation record |
+| `cp_waste_coproduct` | `all_processes` | Waste, rework, residues and co-products | Weigh-ticket, container, transfer, sale and treatment records | flow_identity; source_process; wet_mass; dry_mass_or_moisture; rework_destination; external_destination; revenue_or_function; treatment; transport_record | Measure by flow and destination; verify any conversion from count or volume. Reconcile generated, internally reworked, externally transferred and stored quantities without double counting | kg with moisture basis; destination-specific service unit where applicable | Each transfer or shipment | Complete reference period | All in-scope processes and contractors | per 1 kg reference flow | Weighbridge or calibrated scale; transfer manifest; invoice; treatment certificate; stock reconciliation |
 
 ### Calculation Rules
 
@@ -3026,6 +3386,8 @@ Apply the following hierarchy and preserve the decision evidence:
 | `calc_mass_balance` | Each process and total foreground | balance_gap = total_mass_inputs - total_mass_outputs - measured_direct_mass_emissions; water incorporation, evaporation, wastewater, stock change and moisture-basis conversions shall be explicit | all mass inputs; products; co-products; wastes; wastewater; mass emissions; stock change; moisture conversions | signed kg gap and percent of input mass, reported without an invented pass threshold | `eu-environmental-footprint-2021` |
 | `calc_shared_support` | Facility support | assigned_support = directly_metered_support + unresolved_support × documented_allocation_factor; allocation factors shall sum to one across recipients | facility total; direct meters; operating records; allocation basis | assigned utility or support amount per campaign | `eu-environmental-footprint-2021` |
 | `calc_allocation_factor` | Multi-output process | factor_i = documented_physical_or_other_basis_i / sum(documented_basis_all_outputs); apply the same factor to only those inseparable inputs and outputs and preserve unallocated direct records | co-product quantities; causal basis; price or other basis where approved | allocation factor and allocated inventory by output | `eu-environmental-footprint-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `pack_reference_product` at final release from storage. Reconcile `finish_reference_product` with the released edible mass after any preservation and storage losses. Count the released product once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

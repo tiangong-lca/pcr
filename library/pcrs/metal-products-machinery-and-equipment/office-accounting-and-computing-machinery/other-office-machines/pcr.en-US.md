@@ -39,7 +39,7 @@ The PCR supports cradle-to-gate foreground data packages for a declared machine 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other office machine |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record cold-rolled steel sheet issued to cutting, stamping, bending, or forming 
 - Amount rule: measured steel-sheet issues minus documented unused returns for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass_balance`
@@ -119,7 +119,7 @@ Record ABS granulate issued to molding only when ABS component molding occurs in
 - Amount rule: measured ABS granulate issues minus documented unused resin returns for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass_balance`
@@ -134,7 +134,7 @@ Record purchased electricity consumed by in-boundary metal forming and ABS moldi
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_fabrication_electricity`
@@ -159,7 +159,7 @@ Record segregated ferrous offcuts and rejected formed steel parts leaving the pr
 - Amount rule: measured net mass transferred out as ferrous manufacturing scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass_balance`
@@ -174,7 +174,7 @@ Record segregated ABS sprues, runners, purge, and rejected ABS parts that leave 
 - Amount rule: measured net ABS scrap transferred out after any documented in-process regrind return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass_balance`
@@ -197,7 +197,7 @@ Record each printed wire board incorporated into the declared model when the ele
 - Amount rule: measured mass of printed wire boards issued minus unused returns for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_component_mass_balance`
@@ -212,7 +212,7 @@ Record the motor incorporated into motorized models; declare motor type, rated o
 - Amount rule: measured mass of motors issued minus unused returns for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_component_mass_balance`
@@ -227,7 +227,7 @@ Record purchased electricity used for board population or connection, motor inte
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_integration_electricity`
@@ -252,7 +252,7 @@ Record populated boards rejected from integration or testing and transferred as 
 - Amount rule: measured net mass of rejected populated boards transferred to waste management
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrical_component_mass_balance`
@@ -275,7 +275,7 @@ Record purchased electricity consumed by final assembly tools, functional accept
 - Amount rule: submetered electricity or a documented allocation from a calibrated site meter for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_electricity`
@@ -290,7 +290,7 @@ Record the corrugated board box delivered with the declared model; dimensions, r
 - Amount rule: measured mass of corrugated board boxes consumed for conforming finished units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -308,12 +308,14 @@ Record the corrugated board box delivered with the declared model; dimensions, r
 
 Record only conforming machines released after acceptance testing. The selected flow remains without a TianGong UUID until an exact CPC 45160 state-100 identity is available.
 
+Output measurement — measured net mass of conforming finished machines before transport packaging.
+
 - Selected flow: Other office machine
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of conforming finished machines before transport packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished machine output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_mass`
@@ -334,16 +336,18 @@ Record only conforming machines released after acceptance testing. The selected 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass_balance` | `mechanical_component_fabrication` | steel and ABS inputs; steel and ABS scrap outputs | material issue, return, production, and waste-transfer records | material_id; grade; lot; issued_mass; returned_mass; conforming_part_mass; scrap_mass; destination | Reconcile calibrated scale records, warehouse transactions, and waste-transfer tickets by material and production order. | kg | each production lot | all lots in the declared reporting period | every in-boundary fabrication site | Sum net issues and outbound scrap by material, then normalize to conforming finished-product net mass. | scale calibration; transaction reconciliation; signed waste-transfer record |
-| `cp_component_fabrication_electricity` | `mechanical_component_fabrication` | fabrication electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; operating_time; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented equipment time and load. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every in-boundary fabrication site | Sum energy for the process and normalize to conforming finished-product net mass. | meter calibration; bill reconciliation; allocation worksheet |
-| `cp_electrical_component_mass_balance` | `electrical_component_integration` | printed wire board and motor inputs; rejected populated-board output | bill of materials, issue, return, rejection, and waste-transfer records | component_id; specification; supplier; issued_mass; returned_mass; accepted_mass; rejected_mass; waste_destination | Reconcile production-order component transactions and calibrated mass measurements. | kg | each production lot | all lots in the declared reporting period | every in-boundary electrical integration site | Sum net component issues and rejected-board waste, then normalize to conforming finished-product net mass. | approved bill of materials; scale calibration; rejection disposition |
-| `cp_electrical_integration_electricity` | `electrical_component_integration` | integration and test electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; test_cycles; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented equipment time and load. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every in-boundary electrical integration site | Sum energy for the process and normalize to conforming finished-product net mass. | meter calibration; bill reconciliation; allocation worksheet |
-| `cp_final_assembly_electricity` | `final_assembly_testing_packaging` | assembly and acceptance-test electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; accepted_units; test_cycles; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented line time and load. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every final assembly site | Sum energy for assembly and release testing and normalize to conforming finished-product net mass. | meter calibration; bill reconciliation; acceptance-test log |
-| `cp_packaging_mass` | `final_assembly_testing_packaging` | corrugated board box input | packaging specification, purchase, issue, and return records | packaging_id; material; supplier; issued_mass; returned_mass; packed_units | Reconcile approved packaging specifications with warehouse transactions and calibrated sample masses. | kg | each packaging configuration and lot | all configurations in the declared reporting period | every final assembly site | Sum net box mass consumed and normalize to conforming finished-product net mass. | approved packaging specification; scale calibration; stock reconciliation |
+| `cp_component_mass_balance` | `mechanical_component_fabrication` | steel and ABS inputs; steel and ABS scrap outputs | material issue, return, production, and waste-transfer records | material_id; grade; lot; issued_mass; returned_mass; conforming_part_mass; scrap_mass; destination | Reconcile calibrated scale records, warehouse transactions, and waste-transfer tickets by material and production order. Sum net issues and outbound scrap by material, then normalize to conforming finished-product net mass. | kg | each production lot | all lots in the declared reporting period | every in-boundary fabrication site | per 1 kg reference flow | scale calibration; transaction reconciliation; signed waste-transfer record |
+| `cp_component_fabrication_electricity` | `mechanical_component_fabrication` | fabrication electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; operating_time; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented equipment time and load. Sum energy for the process and normalize to conforming finished-product net mass. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every in-boundary fabrication site | per 1 kg reference flow | meter calibration; bill reconciliation; allocation worksheet |
+| `cp_electrical_component_mass_balance` | `electrical_component_integration` | printed wire board and motor inputs; rejected populated-board output | bill of materials, issue, return, rejection, and waste-transfer records | component_id; specification; supplier; issued_mass; returned_mass; accepted_mass; rejected_mass; waste_destination | Reconcile production-order component transactions and calibrated mass measurements. Sum net component issues and rejected-board waste, then normalize to conforming finished-product net mass. | kg | each production lot | all lots in the declared reporting period | every in-boundary electrical integration site | per 1 kg reference flow | approved bill of materials; scale calibration; rejection disposition |
+| `cp_electrical_integration_electricity` | `electrical_component_integration` | integration and test electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; test_cycles; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented equipment time and load. Sum energy for the process and normalize to conforming finished-product net mass. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every in-boundary electrical integration site | per 1 kg reference flow | meter calibration; bill reconciliation; allocation worksheet |
+| `cp_final_assembly_electricity` | `final_assembly_testing_packaging` | assembly and acceptance-test electricity | submeter or site-meter interval record | meter_id; start_reading; end_reading; production_order; accepted_units; test_cycles; allocation_driver | Read dedicated submeters or allocate a calibrated site meter using documented line time and load. Sum energy for assembly and release testing and normalize to conforming finished-product net mass. | MJ | each lot or monthly with lot allocation | representative consecutive reporting period | every final assembly site | per 1 kg reference flow | meter calibration; bill reconciliation; acceptance-test log |
+| `cp_packaging_mass` | `final_assembly_testing_packaging` | corrugated board box input | packaging specification, purchase, issue, and return records | packaging_id; material; supplier; issued_mass; returned_mass; packed_units | Reconcile approved packaging specifications with warehouse transactions and calibrated sample masses. Sum net box mass consumed and normalize to conforming finished-product net mass. | kg | each packaging configuration and lot | all configurations in the declared reporting period | every final assembly site | per 1 kg reference flow | approved packaging specification; scale calibration; stock reconciliation |
 | `cp_finished_product_mass` | `final_assembly_testing_packaging` | conforming finished product output | acceptance and calibrated mass records | model_id; serial_or_lot; configuration; accepted_quantity; net_mass; excluded_accessories; test_status | Weigh a documented representative sample or every unit after acceptance testing and before transport packaging. | kg | each model and configuration; each lot | all conforming output in the declared reporting period | every final assembly site | Sum accepted net product mass; retain sample design and expansion calculations when not every unit is weighed. | scale calibration; acceptance record; sampling record |
 
 ### Calculation Rules

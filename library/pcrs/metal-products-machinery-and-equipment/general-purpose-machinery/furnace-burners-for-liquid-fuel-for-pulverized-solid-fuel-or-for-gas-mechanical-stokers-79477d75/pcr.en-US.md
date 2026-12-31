@@ -39,7 +39,7 @@ Because products within this category differ materially in fuel, rated thermal i
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Furnace burners for liquid fuel, for pulverized solid fuel or for gas, mechanical stokers, mechanical grates, mechanical ash dischargers and similar appliances `25b61b3f-31a8-4618-9025-db11814c43e2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record further-worked alloy-steel sheet actually issued to the covered product. 
 - Amount rule: Product-specific issued mass minus documented unused material returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -119,7 +119,7 @@ Record stainless-steel sheet only when it is present in the product-specific bil
 - Amount rule: Product-specific issued mass minus documented unused material returned to stock; zero only when the declared model contains no stainless-steel sheet
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -134,7 +134,7 @@ Record cast-iron material embodied in purchased or onsite-produced cast componen
 - Amount rule: Product-specific cast-iron component mass entering assembly; avoid double counting material already represented by a purchased component dataset
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -149,7 +149,7 @@ Record electricity delivered to fabrication, machining, welding, assembly, venti
 - Amount rule: Metered electricity attributable to the declared product and reporting period, converted under `electricity_conversion`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -164,7 +164,7 @@ Record purchased industrial oxygen consumed in oxy-fuel cutting or another docum
 - Amount rule: Supplier-delivery or flow-meter volume consumed by applicable onsite fabrication under declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_fuel_records`
@@ -182,12 +182,14 @@ Record purchased industrial oxygen consumed in oxy-fuel cutting or another docum
 
 Record the net finished mass of the completed and accepted appliance in the declared sales configuration.
 
+Output measurement — Exactly 1 kg after normalization from measured finished-product mass.
+
 - Selected flow: Furnace burners for liquid fuel, for pulverized solid fuel or for gas, mechanical stokers, mechanical grates, mechanical ash dischargers and similar appliances `25b61b3f-31a8-4618-9025-db11814c43e2`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg after normalization from measured finished-product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-2025`
@@ -203,7 +205,7 @@ Record steel offcuts, chips, and rejected steel parts leaving fabrication as seg
 - Amount rule: Weighed outbound scrap attributable to the declared product, or product-specific metal mass balance where direct weighing is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -220,7 +222,7 @@ Record direct particulate matter released to unspecified air from cutting, grind
 - Amount rule: Representative measured release or documented site calculation for the reporting period, allocated to the declared product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -241,7 +243,7 @@ Record water crossing the site boundary for applicable aqueous cleaning, rinsing
 - Amount rule: Metered or batch-recorded water supplied to included onsite aqueous surface-treatment operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance receiving this treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -256,7 +258,7 @@ Record sodium hydroxide consumed in an onsite alkaline cleaning or treatment bat
 - Amount rule: Pure sodium hydroxide mass calculated from dosed solution mass and verified concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance receiving this treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -281,7 +283,7 @@ Record the aqueous waste stream leaving onsite cleaning, rinsing, or surface tre
 - Amount rule: Discharge-flow or tank-transfer record converted to mass using documented density, with destination and composition declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance receiving this treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_sludge_records`
@@ -296,7 +298,7 @@ Record dewatered sludge leaving onsite treatment of metal-finishing wastewater. 
 - Amount rule: As-dispatched weighed mass, with moisture or dry-solids content and destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance receiving this treatment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_sludge_records`
@@ -319,7 +321,7 @@ Record gaseous natural gas combusted onsite only for the included product's docu
 - Amount rule: Corrected test-meter volume attributed to the declared product under `gas_volume_basis`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_fuel_records`
@@ -346,7 +348,7 @@ Record direct fossil carbon dioxide released by the included onsite natural-gas 
 - Amount rule: Direct measurement or natural-gas consumption multiplied by a documented site-appropriate fossil carbon dioxide factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -361,7 +363,7 @@ Record aggregated direct nitrogen oxides released to unspecified air from the in
 - Amount rule: Representative measured release or documented site calculation attributed to the declared product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -382,7 +384,7 @@ Record diesel fuel combusted onsite only for the included product's documented f
 - Amount rule: Test-tank mass balance or metered volume converted with documented density and attributed to the declared product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_gas_and_fuel_records`
@@ -409,7 +411,7 @@ Record direct fossil carbon dioxide released by the included onsite diesel test.
 - Amount rule: Direct measurement or diesel consumption multiplied by a documented site-appropriate fossil carbon dioxide factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -424,7 +426,7 @@ Record aggregated direct nitrogen oxides released to unspecified air from the in
 - Amount rule: Representative measured release or documented site calculation attributed to the declared product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished covered appliance subjected to this test
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -441,18 +443,20 @@ Record aggregated direct nitrogen oxides released to unspecified air from the in
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_mass` | `fabrication_assembly` | finished reference product | final inspection and dispatch record | model; serial or batch; accepted quantity; net finished mass; included components; packaging convention; timestamp | calibrated scale or controlled engineering mass record reconciled to dispatch | kg | each accepted unit or homogeneous batch | same reporting period as inventory | all manufacturing sites in scope | sum accepted net mass; normalize inventory to 1 kg | calibration record; acceptance record; reconciliation to dispatch |
-| `cp_bom_materials` | `fabrication_assembly` | material inputs | product-specific bill of materials and stock issue | model; material identity; grade; form; supplier; issued mass; returned mass; purchased-component dataset; batch | reconcile controlled BOM, purchase receipt, and stock issue/return records | kg | each production order | representative annual period or declared campaign | all included fabrication and assembly sites | issued minus returned mass by atomic material and product order | approved BOM revision; supplier specification; stock reconciliation |
-| `cp_energy_records` | `fabrication_assembly` | electricity input | meter and production record | meter id; opening and closing readings; unit; loss boundary; product output; machine time; allocation driver; grid supplier | read calibrated submeters where available; otherwise reconcile invoice totals and documented allocation | kWh and MJ | monthly or each campaign | at least 12 consecutive months unless campaign production is justified | all included sites and shared utilities | subtract excluded loads; allocate under Section 7; convert kWh to MJ | meter calibration; invoices; allocation worksheet; production reconciliation |
-| `cp_gas_and_fuel_records` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | industrial oxygen and test fuels | supplier delivery, meter, tank, and test log | product model; test id; gas or fuel identity; opening and closing readings; delivered quantity; returns; temperature; pressure; moisture; density; test duration | reconcile corrected meters or tank/cylinder mass balance to individual test logs | m3 or kg | each delivery and test | all tests in reporting period | included cutting equipment and test cells | net consumption by atomic gas or fuel; allocate only documented shared losses | meter calibration; supplier ticket; tank reconciliation; signed test log |
-| `cp_water_and_chemical_records` | `aqueous_surface_treatment` | process water and sodium hydroxide | meter, batch sheet, and chemical issue | bath id; water reading; solution mass; concentration; make-up; disposal; treated product mass; timestamp | reconcile water meter and batch dosing records to treated production | kg | each bath make-up and monthly meter close | all applicable treatment batches in reporting period | included onsite aqueous treatment lines | convert solution to pure chemical plus carrier water; allocate by treated mass or measured load | meter calibration; certificate of analysis; batch record; inventory reconciliation |
-| `cp_waste_records` | `fabrication_assembly` | post-industrial steel scrap | segregated weigh ticket and waste manifest | material; gross and tare mass; contamination; destination; date; product order or allocation driver | weigh segregated containers or perform reconciled product-specific mass balance | kg | each shipment; allocate monthly | same reporting period as production | all included fabrication sites | sum net mass by waste identity; allocate under Section 7 | calibrated scale; manifest; recycler receipt; mass-balance check |
-| `cp_wastewater_and_sludge_records` | `aqueous_surface_treatment` | wastewater and sludge | discharge meter, tank transfer, laboratory, and manifest | flow or volume; density; pH; relevant metals; treatment point; sludge gross/tare; moisture or dry solids; destination | measure discharge/transfer and weigh sludge; retain representative composition and moisture tests | kg | continuous or each batch/dispatch | all applicable treatment operation in reporting period | included treatment lines and onsite wastewater treatment | convert volume to mass using documented density; aggregate separately by waste state | meter calibration; laboratory report; manifest; tank or mass reconciliation |
-| `cp_direct_emissions` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | direct air emissions | stack/fugitive monitoring and calculation file | source; pollutant; concentration or factor; flow; operating time; fuel use; abatement; test id; compartment; method | representative measurement where available or documented calculation from collected activity data and approved factor | kg | monitoring schedule adequate for representative data; calculations each reporting period | same period and operating conditions as activity data | every included onsite source | calculate released mass after abatement; allocate causally and normalize to product mass | accredited or documented method; calibration; raw results; factor provenance; uncertainty review |
+| `cp_bom_materials` | `fabrication_assembly` | material inputs | product-specific bill of materials and stock issue | model; material identity; grade; form; supplier; issued mass; returned mass; purchased-component dataset; batch | reconcile controlled BOM, purchase receipt, and stock issue/return records. issued minus returned mass by atomic material and product order | kg | each production order | representative annual period or declared campaign | all included fabrication and assembly sites | per 1 kg reference flow | approved BOM revision; supplier specification; stock reconciliation |
+| `cp_energy_records` | `fabrication_assembly` | electricity input | meter and production record | meter id; opening and closing readings; unit; loss boundary; product output; machine time; allocation driver; grid supplier | read calibrated submeters where available; otherwise reconcile invoice totals and documented allocation. subtract excluded loads; allocate under Section 7; convert kWh to MJ | kWh and MJ | monthly or each campaign | at least 12 consecutive months unless campaign production is justified | all included sites and shared utilities | per 1 kg reference flow | meter calibration; invoices; allocation worksheet; production reconciliation |
+| `cp_gas_and_fuel_records` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | industrial oxygen and test fuels | supplier delivery, meter, tank, and test log | product model; test id; gas or fuel identity; opening and closing readings; delivered quantity; returns; temperature; pressure; moisture; density; test duration | reconcile corrected meters or tank/cylinder mass balance to individual test logs. net consumption by atomic gas or fuel; allocate only documented shared losses | m3 or kg | each delivery and test | all tests in reporting period | included cutting equipment and test cells | per 1 kg reference flow | meter calibration; supplier ticket; tank reconciliation; signed test log |
+| `cp_water_and_chemical_records` | `aqueous_surface_treatment` | process water and sodium hydroxide | meter, batch sheet, and chemical issue | bath id; water reading; solution mass; concentration; make-up; disposal; treated product mass; timestamp | reconcile water meter and batch dosing records to treated production. convert solution to pure chemical plus carrier water; allocate by treated mass or measured load | kg | each bath make-up and monthly meter close | all applicable treatment batches in reporting period | included onsite aqueous treatment lines | per 1 kg reference flow | meter calibration; certificate of analysis; batch record; inventory reconciliation |
+| `cp_waste_records` | `fabrication_assembly` | post-industrial steel scrap | segregated weigh ticket and waste manifest | material; gross and tare mass; contamination; destination; date; product order or allocation driver | weigh segregated containers or perform reconciled product-specific mass balance. sum net mass by waste identity; allocate under Section 7 | kg | each shipment; allocate monthly | same reporting period as production | all included fabrication sites | per 1 kg reference flow | calibrated scale; manifest; recycler receipt; mass-balance check |
+| `cp_wastewater_and_sludge_records` | `aqueous_surface_treatment` | wastewater and sludge | discharge meter, tank transfer, laboratory, and manifest | flow or volume; density; pH; relevant metals; treatment point; sludge gross/tare; moisture or dry solids; destination | measure discharge/transfer and weigh sludge; retain representative composition and moisture tests. convert volume to mass using documented density; aggregate separately by waste state | kg | continuous or each batch/dispatch | all applicable treatment operation in reporting period | included treatment lines and onsite wastewater treatment | per 1 kg reference flow | meter calibration; laboratory report; manifest; tank or mass reconciliation |
+| `cp_direct_emissions` | `fabrication_assembly`; `gas_hot_test`; `diesel_hot_test` | direct air emissions | stack/fugitive monitoring and calculation file | source; pollutant; concentration or factor; flow; operating time; fuel use; abatement; test id; compartment; method | representative measurement where available or documented calculation from collected activity data and approved factor. calculate released mass after abatement; allocate causally and normalize to product mass | kg | monitoring schedule adequate for representative data; calculations each reporting period | same period and operating conditions as activity data | every included onsite source | per 1 kg reference flow | accredited or documented method; calibration; raw results; factor provenance; uncertainty review |
 
 ### Calculation Rules
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 一个成品零件 |
 | How well | 符合所声明图样、材料牌号、尺寸、公差、表面状态、硬度或热处理状态及检验准则 |
 | How long or cycle | 一次工厂门口交付；仅在下游功能研究包含最终应用时声明使用寿命 |
-| reference_flow_link | `packaging_and_release` 的输出行 `reference_product` |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) 成品滚动轴承零件 |
+| 参考数量 | 1 |
 | 参考产品流 | 成品滚动轴承零件 |
 | 参考流属性 | 数量 `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | 数量 `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件类型；轴承应用或接口；材料和牌号；零件净质量；尺寸和公差；硬度或热处理状态；表面光洁度或涂层；防护状态；包装；制造场址和地理范围；报告期；纳入的路线步骤 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确声明。
+
+产品及交付条件　`packaging_and_release` 的输出行 `reference_product`
+
+计量口径　1 Item(s) 成品滚动轴承零件
 
 ## 4. 计量与单位规则
 
@@ -106,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用交付质量减去未改变退回的坯料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -121,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用交付质量减去未改变退回的钢丝质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -136,7 +140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用交付质量减去未改变退回的钢板质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -151,7 +155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所追溯批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -166,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至所追溯批次的计量补水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -191,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开所追溯批次的称重废钢
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_records`
@@ -206,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开批次的称重废液，或按体积和密度计算的废液
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_records`
@@ -229,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所追溯批次消耗的校正计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个合格热处理零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -244,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所追溯批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个合格热处理零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -259,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购领用量减去未改变退回量，并分配至所追溯批次
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个合格热处理零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_treatment_records`
@@ -284,7 +288,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开所追溯系统的称重废油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格热处理零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_records`
@@ -301,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟气实测质量，或按计量天然气和有文件依据的场址燃料碳因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格热处理零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_heat_treatment_records`
@@ -322,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所追溯精加工批次的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -337,7 +341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至所追溯精加工批次的计量补水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -352,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：浓缩物领用量减去未改变退回量，并分配至所追溯批次
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_records`
@@ -377,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：清运时称量湿质量，并保留干固体比例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格成品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -400,7 +404,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所追溯批次的计量补水和冲洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格清洗零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_records`
@@ -415,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按领用溶液质量和声明浓度计算的干氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个合格清洗零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -430,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购领用量减去回收的未改变油量，并分配至合格零件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格防护零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -455,7 +459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放质量，或按体积和实测密度换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格清洗零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_records`
@@ -478,7 +482,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按合格包装件分配的包装物料清单质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格包装零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -493,7 +497,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按合格包装件分配的包装物料清单质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个合格包装零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -508,7 +512,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格包装零件的计量或合理分表电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个合格包装零件
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -526,12 +530,14 @@ sync_with: pcr.en-US.md
 
 仅在检验合格并完成声明的防护和包装后记录。
 
+产出计量　恰好一个合格成品零件。
+
 - 选定流：成品滚动轴承零件
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：恰好一个合格成品零件
+- 数量规则：1 Item(s)
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一个声明参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -552,15 +558,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_forming_records` | `primary_forming_and_machining` | 材料、电力、水、废钢和废液 | 领用、计量、称重、批次流转 | 坯料身份和牌号；领退质量；电力；水；合格件数；废钢；废液 | 按同一批次核对仓储、仪表、生产和废物记录 | kg; MJ; Item(s) | 每批，按月汇总 | 代表性年度或声明的生产期 | 全部受控成形产线 | 汇总已分配交换并除以合格件数 | 校准记录；证书；流转单；废物记录 |
-| `cp_heat_treatment_records` | `heat_treatment` | 天然气、电力、油、废油、直接 CO2 | 仪表、炉日志、领用、废物和排放记录 | 处理件数；配方；气体条件；电力；油；CO2 或因子 | 将炉次和仪表关联到批次 | m3; MJ; kg; Item(s) | 每炉，按月汇总 | 代表性年度或生产期 | 全部受控热处理设备 | 按处理质量或炉占用分配并除以合格件数 | 仪表；炉日志；燃料规格；排放证据 |
-| `cp_finishing_records` | `precision_finishing_and_inspection` | 电力、水、磨削液、污泥、合格件数 | 仪表、领用、污泥转移、检验 | 产线；批次；电力；水；浓缩物；污泥及干固体比例；件数 | 将产线记录与检验批次核对 | MJ; kg; Item(s) | 每批，按月汇总 | 代表性年度或生产期 | 全部受控精加工产线 | 已分配交换除以合格件数 | 仪表；领用；污泥分析；检验放行 |
-| `cp_surface_records` | `cleaning_and_surface_protection` | 水、氢氧化钠、防锈油、废水 | 仪表、槽液日志、领用、排放、流转 | 槽液；水；溶液质量和浓度；油；废水和分析；件数 | 将槽液添加和排放与处理零件核对 | kg; Item(s) | 每次添加或排放，按月汇总 | 代表性年度或生产期 | 全部受控清洗产线 | 计算干化学品，按处理质量或面积分配并除以合格件数 | 仪表；供应商证书；槽液和废水分析 |
-| `cp_packaging_records` | `packaging_and_release` | 包装、电力、参考产品 | 物料清单、仪表、放行记录 | 包装身份和质量；再生含量；电力；包装件数；净质量；放行 | 将包装规格和能源关联到放行批次 | kg; MJ; Item(s) | 每放行批，按月汇总 | 代表性年度或生产期 | 全部受控包装操作 | 包装和能源除以合格放行件数 | 规格；声明；称重；放行记录 |
+| `cp_forming_records` | `primary_forming_and_machining` | 材料、电力、水、废钢和废液 | 领用、计量、称重、批次流转 | 坯料身份和牌号；领退质量；电力；水；合格件数；废钢；废液 | 按同一批次核对仓储、仪表、生产和废物记录。汇总已分配交换并除以合格件数 | kg; MJ; Item(s) | 每批，按月汇总 | 代表性年度或声明的生产期 | 全部受控成形产线 | 每个参考流 | 校准记录；证书；流转单；废物记录 |
+| `cp_heat_treatment_records` | `heat_treatment` | 天然气、电力、油、废油、直接 CO2 | 仪表、炉日志、领用、废物和排放记录 | 处理件数；配方；气体条件；电力；油；CO2 或因子 | 将炉次和仪表关联到批次。按处理质量或炉占用分配并除以合格件数 | m3; MJ; kg; Item(s) | 每炉，按月汇总 | 代表性年度或生产期 | 全部受控热处理设备 | 每个参考流 | 仪表；炉日志；燃料规格；排放证据 |
+| `cp_finishing_records` | `precision_finishing_and_inspection` | 电力、水、磨削液、污泥、合格件数 | 仪表、领用、污泥转移、检验 | 产线；批次；电力；水；浓缩物；污泥及干固体比例；件数 | 将产线记录与检验批次核对。已分配交换除以合格件数 | MJ; kg; Item(s) | 每批，按月汇总 | 代表性年度或生产期 | 全部受控精加工产线 | 每个参考流 | 仪表；领用；污泥分析；检验放行 |
+| `cp_surface_records` | `cleaning_and_surface_protection` | 水、氢氧化钠、防锈油、废水 | 仪表、槽液日志、领用、排放、流转 | 槽液；水；溶液质量和浓度；油；废水和分析；件数 | 将槽液添加和排放与处理零件核对。计算干化学品，按处理质量或面积分配并除以合格件数 | kg; Item(s) | 每次添加或排放，按月汇总 | 代表性年度或生产期 | 全部受控清洗产线 | 每个参考流 | 仪表；供应商证书；槽液和废水分析 |
+| `cp_packaging_records` | `packaging_and_release` | 包装、电力、参考产品 | 物料清单、仪表、放行记录 | 包装身份和质量；再生含量；电力；包装件数；净质量；放行 | 将包装规格和能源关联到放行批次。包装和能源除以合格放行件数 | kg; MJ; Item(s) | 每放行批，按月汇总 | 代表性年度或生产期 | 全部受控包装操作 | 每个参考流 | 规格；声明；称重；放行记录 |
 
 ### 计算规则
 

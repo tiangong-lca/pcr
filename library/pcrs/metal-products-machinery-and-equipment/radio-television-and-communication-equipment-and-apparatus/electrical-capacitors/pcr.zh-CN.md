@@ -32,7 +32,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 同一已声明产品规格的合格电容器净质量 |
 | How well | 声明电容量、容差、交直流额定电压、等效串联电阻或损耗因数、漏电、介质类别及测试温度和频率 |
 | How long or cycle | 一次出厂交付；不推定使用寿命。使用阶段扩展须声明负载周期、温度、寿命及更换率。 |
-| reference_flow_link | 将批次合格产出归一化至 1 kg；质量是中间产品声明单位，不表明不同设计的功能等价。 |
+| reference_flow_link | `finished_capacitor` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -44,6 +44,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 介质与电解液身份；固定或可变设计；电容量与容差；交直流额定电压；等效串联电阻和漏电测试条件；尺寸与单件净质量；路线和购入材料状态；供应商与场址地域；生产期间；成品率；边界与上游覆盖 |
 
 数据包须声明全部限定信息。中间产品参考约定依据 `ghg-protocol-product-standard-2011`；路线特定性能描述依据 `nichicon-aluminum-technical-notes` 和 `tdk-film-capacitors-primer`。
+
+产品及交付条件　将批次合格产出归一化至 1 kg；质量是中间产品声明单位，不表明不同设计的功能等价。
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_ceramic`
@@ -116,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_ceramic`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_ceramic`
@@ -150,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_ceramic`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -188,7 +190,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -203,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -218,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -254,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_electrolytic`
@@ -275,7 +277,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_film_winding`
@@ -294,7 +296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_film_winding`
@@ -315,7 +317,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -330,7 +332,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -345,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -362,7 +364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -376,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -391,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -408,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -421,14 +423,16 @@ sync_with: pcr.en-US.md
 
 所有路线：记录通过测试的合格电容器净质量和数量；不含包装和不合格品；保留电容量、电压和测试条件。
 
+产出计量　采集上述批次数量并除以合格批次净产出的 kg 数。
+
 - 选定流：电容器 `df93339b-f27d-4f3e-b672-9d2ef0c536f6`
 - 流属性/单位：Mass / kg
 - 流属性 UUID：`93a60a56-a3c8-11da-a746-0800200b9a66`
 - 单位组 UUID：`93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
+- 数量规则：1 kg
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -445,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_finishing`
@@ -467,7 +471,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_utilities`
@@ -484,7 +488,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_utilities`
@@ -501,7 +505,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_utilities`
@@ -522,7 +526,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集上述批次数量并除以合格批次净产出的 kg 数。
 - 数值来源模式：`foreground_record`
 - 适用范围：`site_specific`
-- 归一化基准：每 1 kg 合格电容器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`collected_record`
 - 采集协议：`cp_utilities`
@@ -538,15 +542,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_ceramic | ceramic | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
-| cp_electrolytic | electrolytic | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
-| cp_film_winding | film_winding | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
-| cp_finishing | finishing | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
-| cp_utilities | utilities | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
+| cp_ceramic | ceramic | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录。对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 每 1 kg 参考流 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
+| cp_electrolytic | electrolytic | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录。对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 每 1 kg 参考流 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
+| cp_film_winding | film_winding | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录。对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 每 1 kg 参考流 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
+| cp_finishing | finishing | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录。对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 每 1 kg 参考流 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
+| cp_utilities | utilities | 各项交换及成品率 | 初级批次台账 | 行标识；材料牌号；期初期末库存；收货；退回；表计读数；合格净质量；不合格品；在制品；测试条件；供应商运输距离和方式 | 校准衡器和表计、物料清单核对、供应商证书及处理联单；每种物质分别记录。对同一产品路线的核对后数量求和，再除以合格净产出，保留分配及库存变化 | kg；MJ；带参考条件的 m3 | 每批及每个计量区间 | 声明有代表性的连续生产期间，包括启动、待机及季节条件 | 已声明场址、生产线及外包阶段 | 每 1 kg 参考流 | 校准；发票；物料清单；测试证书；成品率及质量平衡核对 |
 
 ### 计算规则
 

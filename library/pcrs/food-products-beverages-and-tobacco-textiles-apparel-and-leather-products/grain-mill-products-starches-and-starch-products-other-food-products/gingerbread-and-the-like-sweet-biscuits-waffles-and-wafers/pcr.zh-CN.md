@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 包装线出口 1 kg 可销售夹心饼干净质量，不含包装质量 |
 | How well | 产品符合所声明的配方族、饼壳类型、夹心类型及质量分数、最终水分或水分活度规格、尺寸或件数-质量基准和可销售质量标准 |
 | How long or cycle | 一个声明的生产批次并归一化至 1 kg 输出；声明保质期，但保质期内下游储存不在前景边界内 |
-| reference_flow_link | 过程 `primary_packaging` 中的参考产品输出行 `packaged_sandwich_biscuit` |
+| reference_flow_link | `packaged_sandwich_biscuit` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 夹心饼干/注心饼干/威化饼干 `80a32a82-0f7d-4112-a92e-5adcc89f1db3` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类 = 奶油夹心甜饼干；饼壳配方和几何形态；夹心类型与夹心质量分数；最终水分或水分活度；净质量和件数-质量基准；包装配置；返工政策；生产技术；场址地理；数据期；市场状态 = 常温稳定包装产品 |
 
 构建前景数据包时，所有`必需限定信息`应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息会使参考流不完整。
+
+产品及交付条件　过程 `primary_packaging` 中的参考产品输出行 `packaged_sandwich_biscuit`
+
+计量口径　1 kg 产品净质量
 
 ## 4. 计量与单位规则
 
@@ -110,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测批次面粉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -133,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测批次甜味料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -156,7 +160,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测饼壳批次油脂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -179,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测面团加水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -202,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按配料实测或批次表数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_and_batch_mass`
@@ -212,13 +216,15 @@ sync_with: pcr.en-US.md
 
 优先使用分表；否则按运行时间和核验设备负荷因果分配产线用电。
 
+原始记录基准　每 1 kg 混合面团，再换算至参考流。
+
 - 选定流：声明电网或供应商组合的电力；Tiangong UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：分表或因果分配电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 混合面团，再换算至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
 - 来源：`us-epa-energy-star-baking-2012`
@@ -237,13 +243,15 @@ sync_with: pcr.en-US.md
 
 记录未内部返工而离开过程的材料，并识别处理路线。
 
+原始记录基准　每 1 kg 混合面团。
+
 - 选定流：有机食品生产废物；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测处置或外部回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 混合面团
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -266,13 +274,15 @@ sync_with: pcr.en-US.md
 
 记录成形前面团毛产量，并与配方投入、容器残留、洒落和取样核对。
 
+原始记录基准　每个面团批次。
+
 - 选定流：Mixed biscuit dough；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测批次输出或按配方质量扣除实测损失计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个面团批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_recipe_and_batch_mass`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -299,13 +309,15 @@ sync_with: pcr.en-US.md
 
 从 `mixed_dough_output` 转移面团毛质量，不重复计算上游配料。
 
+原始记录基准　每 1 kg 烘烤饼壳。
+
 - 选定流：Mixed biscuit dough；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测转入成形线的面团质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 烘烤饼壳
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -314,13 +326,15 @@ sync_with: pcr.en-US.md
 
 天然气、其他燃料、蒸汽和购入热分开记录。外部范围仅用于烘焙行业筛查，不能替代场址计量。
 
+原始记录基准　每 1 kg 烘烤饼壳，再换算至参考流。
+
 - 选定流：声明的烤炉燃料、蒸汽或购入热；Tiangong UUID 未解析
 - 流属性/单位：Energy / MJ
 - 数量规则：按载能体计量烤炉热投入，共用时分配至声明批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 烘烤饼壳，再换算至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
 - 来源：`eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -338,13 +352,15 @@ sync_with: pcr.en-US.md
 
 通过分表或因果分配记录成形驱动、输送、烤炉风机、控制及电加热炉用电。
 
+原始记录基准　每 1 kg 烘烤饼壳，再换算至参考流。
+
 - 选定流：声明电网或供应商组合的电力；Tiangong UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：分表或因果分配的成形与烘烤用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 烘烤饼壳，再换算至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
 - 来源：`eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -368,13 +384,15 @@ sync_with: pcr.en-US.md
 
 测量离炉并进入冷却前的合格饼壳，记录残余水分或水分活度取样基准。
 
+原始记录基准　每个成形烘烤批次。
+
 - 选定流：Baked sweet biscuit shells；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测离炉合格饼壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个成形烘烤批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -393,13 +411,15 @@ sync_with: pcr.en-US.md
 
 记录未作为内部返工返回的焦化、欠烤、破碎或污染饼壳。
 
+原始记录基准　每 1 kg 烘烤饼壳。
+
 - 选定流：Rejected biscuit waste；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 烘烤饼壳
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -418,12 +438,14 @@ sync_with: pcr.en-US.md
 
 场内燃烧燃料时，直接烟气排放与上游燃料生产分开计算和报告；保留燃料量、组成、因子来源、氧化假设和烟气测量。
 
+原始记录基准　每 1 kg 烘烤饼壳，再换算至参考流。
+
 - 选定流：载能体特定的直接燃烧排放；Tiangong UUID 未解析
 - 流属性/单位：各基本流 Mass / kg
 - 数量规则：计量燃料量乘以经批准的载能体和技术特定因子；需要时由实测排放替代
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 烘烤饼壳，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel_meters`
@@ -439,13 +461,15 @@ sync_with: pcr.en-US.md
 
 将烤炉出口合格饼壳实测质量转入冷却阶段。
 
+原始记录基准　每 1 kg 冷却饼壳。
+
 - 选定流：Baked sweet biscuit shells；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入冷却的饼壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却饼壳
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -454,13 +478,15 @@ sync_with: pcr.en-US.md
 
 纳入归属于饼壳冷却的输送、风机、除湿和调节空气负荷。
 
+原始记录基准　每 1 kg 冷却饼壳，再换算至参考流。
+
 - 选定流：声明电网或供应商组合的电力；Tiangong UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：分表或因果分配的冷却用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷却饼壳，再换算至参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
 - 来源：`eu-jrc-fdm-bref-2019`; `us-epa-energy-star-baking-2012`
@@ -485,13 +511,15 @@ sync_with: pcr.en-US.md
 
 按声明的时间、温度和水分或水分活度检查后记录放行至夹心工序的饼壳。
 
+原始记录基准　每个冷却批次。
+
 - 选定流：Cooled sweet biscuit shells；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格冷却饼壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个冷却批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -502,13 +530,15 @@ sync_with: pcr.en-US.md
 
 记录离开路线的破碎或污染饼壳，并区分外部回收和处置。
 
+原始记录基准　每 1 kg 冷却饼壳。
+
 - 选定流：Rejected biscuit waste；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测破碎质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷却饼壳
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -533,13 +563,15 @@ sync_with: pcr.en-US.md
 
 转入冷却饼壳质量，不重复计算饼壳配料或上游负荷。
 
+原始记录基准　每 1 kg 组合夹心饼干。
+
 - 选定流：Cooled sweet biscuit shells；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测发至组合线的饼壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 组合夹心饼干
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_and_assembly`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -553,7 +585,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按夹心配料实测批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_and_assembly`
@@ -571,13 +603,15 @@ sync_with: pcr.en-US.md
 
 纳入常温稳定夹心的混合或调温、泵、沉积机、组合设备、输送和直接归属调节负荷。
 
+原始记录基准　每 1 kg 组合夹心饼干。
+
 - 选定流：声明电网或供应商组合的电力；Tiangong UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：分表或因果分配的夹心与组合用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 组合夹心饼干
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -602,13 +636,15 @@ sync_with: pcr.en-US.md
 
 测量包装前合格组合产品毛产量，并记录夹心分数、件数和净质量检查。
 
+原始记录基准　每个组合批次。
+
 - 选定流：Unpackaged sandwich biscuits；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格组合饼干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个组合批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_and_assembly`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -627,13 +663,15 @@ sync_with: pcr.en-US.md
 
 按实际去向记录未返工夹心残留、错配饼干和污染产品。
 
+原始记录基准　每 1 kg 组合夹心饼干。
+
 - 选定流：有机食品生产废物；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测离开路线的损失质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 组合夹心饼干
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -658,13 +696,15 @@ sync_with: pcr.en-US.md
 
 将实测组合输出转入包装，并保留投入、可销售输出、样品和不合格品之间的核对。
 
+原始记录基准　每个包装批次。
+
 - 选定流：Unpackaged sandwich biscuits；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入包装的未包装饼干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_and_output`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -678,7 +718,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装物料清单与领用及废料记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_material_and_output`
@@ -701,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表或因果分配的包装用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_meters`
@@ -725,12 +765,14 @@ sync_with: pcr.en-US.md
 
 本行是定量参考输出。记录扣除全部包装质量后的饼干净质量。
 
+产出计量　固定参考量 1 kg 可销售饼干净质量。
+
 - 选定流：夹心饼干/注心饼干/威化饼干 `80a32a82-0f7d-4112-a92e-5adcc89f1db3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考量 1 kg 可销售饼干净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -755,7 +797,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向实测包装废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_and_output`
@@ -778,7 +820,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测产品损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售夹心饼干净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_outputs_rework_and_waste`
@@ -804,12 +846,14 @@ sync_with: pcr.en-US.md
 
 清洁、卫生和受控湿清洁用水与配方水分开记录；共用清洁按清洁设备面积、清洁时间、批次数或其他因果驱动分配。
 
+原始记录基准　每生产批次，再换算至参考流。
+
 - 选定流：Process water；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：计量或因果分配的清洁用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_effluent`
@@ -827,12 +871,14 @@ sync_with: pcr.en-US.md
 
 洗涤剂、消毒剂和其他清洁化学品按供应产品质量记录，并披露稀释计算。
 
+原始记录基准　每生产批次，再换算至参考流。
+
 - 选定流：声明的清洁化学品；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：采购或领用记录与浓度和投加日志核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_water_chemicals_and_effluent`
@@ -850,12 +896,14 @@ sync_with: pcr.en-US.md
 
 纳入未分配给其他过程的压缩空气、暖通、照明、清洁热和共用公用工程，避免与过程分表能量重复。
 
+原始记录基准　每生产批次，再换算至参考流。
+
 - 选定流：电力和热分开记录；Tiangong UUID 未解析
 - 流属性/单位：Energy / kWh 电力和 MJ 热
 - 数量规则：按有文件依据的因果驱动分配计量共用公用工程
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel_meters`
@@ -883,12 +931,14 @@ sync_with: pcr.en-US.md
 
 记录实测排放质量或体积、去向及相关负荷指标；考虑蒸发、留存水和其他用途后方可与用水量核对。
 
+原始记录基准　每生产批次，再换算至参考流。
+
 - 选定流：送往声明处理的废水；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg 或 Volume / m3，并记录换算
 - 数量规则：按因果基础将计量排放分配至批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_effluent`
@@ -906,12 +956,14 @@ sync_with: pcr.en-US.md
 
 按去向记录扫集碎屑、过滤残渣、污染吸附物和其他固体清洁废物。
 
+原始记录基准　每生产批次，再换算至参考流。
+
 - 选定流：固体食品生产或清洁废物；Tiangong UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测或记录容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产批次，再换算至参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_effluent`
@@ -945,12 +997,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_and_batch_mass` | `ingredient_and_dough_preparation` | 配方配料与混合面团 | 批次配方、称量记录、领料记录、水分规格 | batch_id; product_id; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; timestamp; dough_output_mass | 校准秤记录与批准配方和领料记录核对 | kg | 每批 | 完整声明数据期，含开机和换产批次 | 所有生产声明产品的产线和批次 | 按批汇总配料和面团质量，完成批次核对后归一化 | 秤校准；批准配方版本；批号追溯；异常日志 |
-| `cp_energy_and_fuel_meters` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging`; `shared_cleaning_and_utilities` | 电力、燃料、蒸汽、热、压缩空气和直接燃烧排放 | 公用工程表、燃料发票、分表、运行日志、排放因子记录 | meter_id; carrier; opening_reading; closing_reading; unit; start_time; end_time; product_output; equipment_runtime; factor_id; factor_value | 在批次边界读取校准表或使用区间数据，并与场址总量和燃料采购核对 | kWh; MJ; 载能体单位; kg 排放 | 每批或不长于一个月的区间并分配到批次 | 条件允许时至少 12 个代表月；否则覆盖完整较短周期并披露季节性局限 | 制造场址及所有直接支持公用工程 | 扣除非生产及已分表负荷，剩余共用量按有文件依据的因果驱动分配并归一化 | 仪表校准；发票核对；设备运行时间；因子来源和版本；场址能量平衡 |
-| `cp_outputs_rework_and_waste` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging` | 过程输出、内部返工、不合格品和废物去向 | 生产计数、称量单、不合格品日志、返工日志、废物联单 | batch_id; process_id; gross_output_mass; acceptable_output_mass; rework_mass; waste_mass; destination; moisture_or_aw; timestamp | 在各过程转移点测量输出和损失，内部返工与离开前景路线的材料分开 | kg | 每批或每班 | 完整声明数据期 | 所有代表路线产线和废物去向 | 按过程核对投入、合格输出、返工、废物、样品和已记录蒸发 | 校准秤；签字废物记录；质量放行；质量平衡异常调查 |
-| `cp_filling_and_assembly` | `filling_and_assembly` | 夹心配方、饼壳投入、夹心分数和组合输出 | 夹心批次表、称量、沉积机设定、检重记录 | filling_batch_id; ingredient_id; ingredient_mass; shell_mass; filling_mass; assembled_mass; unit_count; sample_net_mass; reject_mass | 夹心批次配料与沉积质量和组合饼干输出核对；代表性取样核验夹心分数 | kg; count; fraction | 每夹心批次和产品换产 | 完整声明数据期 | 代表路线内全部声明产品变体 | 由实测夹心和最终产品质量计算夹心分数，并按可销售输出加权 | 秤和检重机校准；批准夹心配方；取样方案；偏差记录 |
-| `cp_packaging_material_and_output` | `primary_packaging` | 包装材料、包装废料和参考输出 | 包装物料清单、领用、废料、检重和成品记录 | material_id; material_mass; packs_produced; net_mass_per_pack; packaging_scrap_mass; product_reject_mass; saleable_net_product_mass | 包装领用与可销售包装、废料和余料核对，食品净质量单独确定 | kg; count | 每包装批次 | 完整声明数据期 | 范围内所有初级包装格式 | 材料特定包装质量汇总后除以可销售产品净质量；包装不计入参考质量 | 批准包装规格；检重校准；库存核对；废料去向记录 |
-| `cp_cleaning_water_chemicals_and_effluent` | `shared_cleaning_and_utilities` | 清洁用水、化学品、废水和固体残渣 | 水表、化学品领用、清洁日志、废水表或样品、废物记录 | cleaning_event_id; equipment_or_area; water_volume; water_temperature; chemical_product_mass; dilution; effluent_volume; COD_or_other_load; solid_waste_mass; destination | 可行时计量用水和废水，化学品与投加记录核对；共用事件按清洁面积、时长或批次数分配 | kg; m3; concentration; kg load | 每次清洁并按月核对 | 完整声明数据期，含重大卫生事件 | 服务声明路线的设备和区域 | 采用有文件依据的密度换算体积；仅按因果驱动分配共用部分并归一化 | 仪表校准；清洁计划；投加核验；实验室报告；处理发票或联单 |
+| `cp_recipe_and_batch_mass` | `ingredient_and_dough_preparation` | 配方配料与混合面团 | 批次配方、称量记录、领料记录、水分规格 | batch_id; product_id; ingredient_id; supplier_lot; gross_mass; tare_mass; net_mass; moisture_basis; timestamp; dough_output_mass | 校准秤记录与批准配方和领料记录核对。按批汇总配料和面团质量，完成批次核对后归一化 | kg | 每批 | 完整声明数据期，含开机和换产批次 | 所有生产声明产品的产线和批次 | 每 1 kg 参考流 | 秤校准；批准配方版本；批号追溯；异常日志 |
+| `cp_energy_and_fuel_meters` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging`; `shared_cleaning_and_utilities` | 电力、燃料、蒸汽、热、压缩空气和直接燃烧排放 | 公用工程表、燃料发票、分表、运行日志、排放因子记录 | meter_id; carrier; opening_reading; closing_reading; unit; start_time; end_time; product_output; equipment_runtime; factor_id; factor_value | 在批次边界读取校准表或使用区间数据，并与场址总量和燃料采购核对。扣除非生产及已分表负荷，剩余共用量按有文件依据的因果驱动分配并归一化 | kWh; MJ; 载能体单位; kg 排放 | 每批或不长于一个月的区间并分配到批次 | 条件允许时至少 12 个代表月；否则覆盖完整较短周期并披露季节性局限 | 制造场址及所有直接支持公用工程 | 每 1 kg 参考流 | 仪表校准；发票核对；设备运行时间；因子来源和版本；场址能量平衡 |
+| `cp_outputs_rework_and_waste` | `ingredient_and_dough_preparation`; `forming_and_baking`; `cooling`; `filling_and_assembly`; `primary_packaging` | 过程输出、内部返工、不合格品和废物去向 | 生产计数、称量单、不合格品日志、返工日志、废物联单 | batch_id; process_id; gross_output_mass; acceptable_output_mass; rework_mass; waste_mass; destination; moisture_or_aw; timestamp | 在各过程转移点测量输出和损失，内部返工与离开前景路线的材料分开。按过程核对投入、合格输出、返工、废物、样品和已记录蒸发 | kg | 每批或每班 | 完整声明数据期 | 所有代表路线产线和废物去向 | 每 1 kg 参考流 | 校准秤；签字废物记录；质量放行；质量平衡异常调查 |
+| `cp_filling_and_assembly` | `filling_and_assembly` | 夹心配方、饼壳投入、夹心分数和组合输出 | 夹心批次表、称量、沉积机设定、检重记录 | filling_batch_id; ingredient_id; ingredient_mass; shell_mass; filling_mass; assembled_mass; unit_count; sample_net_mass; reject_mass | 夹心批次配料与沉积质量和组合饼干输出核对；代表性取样核验夹心分数。由实测夹心和最终产品质量计算夹心分数，并按可销售输出加权 | kg; count; fraction | 每夹心批次和产品换产 | 完整声明数据期 | 代表路线内全部声明产品变体 | 每 1 kg 参考流 | 秤和检重机校准；批准夹心配方；取样方案；偏差记录 |
+| `cp_packaging_material_and_output` | `primary_packaging` | 包装材料、包装废料和参考输出 | 包装物料清单、领用、废料、检重和成品记录 | material_id; material_mass; packs_produced; net_mass_per_pack; packaging_scrap_mass; product_reject_mass; saleable_net_product_mass | 包装领用与可销售包装、废料和余料核对，食品净质量单独确定。材料特定包装质量汇总后除以可销售产品净质量；包装不计入参考质量 | kg; count | 每包装批次 | 完整声明数据期 | 范围内所有初级包装格式 | 每 1 kg 参考流 | 批准包装规格；检重校准；库存核对；废料去向记录 |
+| `cp_cleaning_water_chemicals_and_effluent` | `shared_cleaning_and_utilities` | 清洁用水、化学品、废水和固体残渣 | 水表、化学品领用、清洁日志、废水表或样品、废物记录 | cleaning_event_id; equipment_or_area; water_volume; water_temperature; chemical_product_mass; dilution; effluent_volume; COD_or_other_load; solid_waste_mass; destination | 可行时计量用水和废水，化学品与投加记录核对；共用事件按清洁面积、时长或批次数分配。采用有文件依据的密度换算体积；仅按因果驱动分配共用部分并归一化 | kg; m3; concentration; kg load | 每次清洁并按月核对 | 完整声明数据期，含重大卫生事件 | 服务声明路线的设备和区域 | 每 1 kg 参考流 | 仪表校准；清洁计划；投加核验；实验室报告；处理发票或联单 |
 
 ### 计算规则
 
@@ -964,6 +1016,7 @@ sync_with: pcr.en-US.md
 | `calc_combustion_releases` | 场内燃料燃烧 | 直接排放 = 计量燃料量 × 声明的载能体和技术特定因子，并按测量或氧化假设修正；各基本流分开报告 | 燃料量；组成；因子身份和值；可用烟气测量 | 每参考流直接基本流质量 | `eu-jrc-fdm-bref-2019` |
 | `calc_packaging_mass` | 初级包装 | 每参考流包装质量 = 包装领用 - 退库 - 材料特定废料，再除以可销售饼干净质量，并与物料清单核对 | 包装领用；退库；废料；包装件数；产品净质量 | kg 包装材料/kg 净产品 | `environdec-pcr-2025-03` |
 | `calc_rework_netting` | 内部返工 | 保持返工产生与返回毛量可见；内部转移不作为外部投入输出，但保留额外资源和未返工损失 | 返工产生；返工返回；返工资源；返工处置 | 净外部废物和透明内部回路记录 | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

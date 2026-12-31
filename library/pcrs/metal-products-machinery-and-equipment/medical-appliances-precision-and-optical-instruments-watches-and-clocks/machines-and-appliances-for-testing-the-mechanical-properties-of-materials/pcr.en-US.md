@@ -35,11 +35,11 @@ Standalone parts and accessories supplied separately are excluded because CPC 3.
 | How much | 1 kg net mass of the released complete machine, excluding separately supplied accessories and outbound packaging unless explicitly included in the declared sales configuration |
 | How well | Complete, functional, and released after the applicable general inspection, measurement-system calibration or verification, and configuration-specific performance checks |
 | How long or cycle | One declared production period or production lot; service life and number of tests performed are reported as metadata when known but do not change the mass reference flow |
-| reference_flow_link | The output `released_testing_machine` of process `calibration_verification_and_release` |
+| reference_flow_link | `released_testing_machine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Machines and appliances for testing the mechanical properties of materials `f88ff979-7acf-4c6d-8a10-710337b61179` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Standalone parts and accessories supplied separately are excluded because CPC 3.
 | Required qualifiers | test principle and supported test modes; rated force or capacity; drive type; frame or body configuration; force-measurement class or declared accuracy; displacement and strain-measurement configuration; included load cells, grips, fixtures, extensometers, controller, computer, and software-bearing hardware; net product mass; included and excluded accessories; packaging inclusion; production geography; production period; applicable release and calibration standards |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The output `released_testing_machine` of process `calibration_verification_and_release`
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record all received structural metals, castings, machined parts, columns, screws
 - Amount rule: Received quantity attributable to conforming production, reconciled to purchase, stock, and BOM records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_receipts`
@@ -119,7 +121,7 @@ Record electricity, fuels, water, cutting fluids, cleaners, abrasives, coatings,
 - Amount rule: Metered, invoice-supported, batch-issued, or otherwise traceable consumption allocated to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operations_energy_consumables`
@@ -142,7 +144,7 @@ Record the measured or reconciled mass transferred from preparation to final ass
 - Amount rule: BOM-reconciled transfer mass after recorded preparation losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_and_receipts`
@@ -158,7 +160,7 @@ Record metal chips and offcuts, rejected parts, spent abrasives and fluids, wast
 - Amount rule: Weighed or manifested waste attributable to represented production; reusable internal returns remain separately visible and are not counted as waste sent off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_direct_emissions`
@@ -174,7 +176,7 @@ Record measured or calculated releases from included machining, cleaning, coatin
 - Amount rule: Site measurement or calculation from collected activity data using a cited applicable method or factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_direct_emissions`
@@ -194,7 +196,7 @@ Transfer the prepared frame or body, drive, measurement-chain components, contro
 - Amount rule: Equal to the upstream internal transfer quantity after any documented inter-process stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_integration`
@@ -208,7 +210,7 @@ Record electricity, compressed air, fuels, lubricants, adhesives, solder, wiring
 - Amount rule: Metered, invoice-supported, work-order-issued, or otherwise traceable consumption allocated to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_integration`
@@ -231,7 +233,7 @@ Record the complete assembled configuration entering final inspection and calibr
 - Amount rule: Measured or BOM-reconciled assembled mass transferred to release testing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_integration`
@@ -248,7 +250,7 @@ Record rejected electronic or mechanical parts, cable and metal offcuts, spent c
 - Amount rule: Weighed, counted with measured representative mass, or manifested waste attributable to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_integration`
@@ -270,7 +272,7 @@ Transfer the assembled machine into final inspection and calibration without rep
 - Amount rule: Equal to the internal output entering release testing after documented stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_calibration_release`
@@ -284,7 +286,7 @@ Record electricity, hydraulic or pneumatic energy, test specimens and expendable
 - Amount rule: Metered, issued, or purchase-supported quantity attributable to inspection, calibration, verification, rework, and declared packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calibration_release`
@@ -302,12 +304,14 @@ Record electricity, hydraulic or pneumatic energy, test specimens and expendable
 
 This is the quantitative reference product. It is a complete CPC 3.0:48262 machine or appliance in the declared delivered configuration and has passed the applicable release checks.
 
+Output measurement — Exactly 1 kg net released product mass after normalization.
+
 - Selected flow: Machines and appliances for testing the mechanical properties of materials `f88ff979-7acf-4c6d-8a10-710337b61179`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net released product mass after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-2025`
@@ -323,7 +327,7 @@ Record consumed or damaged specimens, replaced components, discarded packaging, 
 - Amount rule: Weighed, counted with measured representative mass, or manifested waste attributable to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calibration_release`
@@ -339,7 +343,7 @@ Record direct releases from fuel use, hydraulic-fluid losses, refrigerants, or o
 - Amount rule: Site measurement or calculation from collected activity data using a cited applicable method or factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg of net released complete machine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_calibration_release`
@@ -356,15 +360,17 @@ Record direct releases from fuel use, hydraulic-fluid losses, refrigerants, or o
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_receipts` | `component_receipt_and_preparation` | Purchased inputs and prepared-component transfer | Product-specific BOM, purchase and receipt records, stock movements, part mass records, supplier specifications | model_id; configuration_id; part_id; material_or_component; supplier; supplier_state; quantity_received; unit; measured_or_spec_mass; opening_stock; closing_stock; quantity_transferred; upstream_dataset_ref | Reconcile released serial numbers or work orders to the BOM, receipt, inventory, and measured or controlled part-mass records | original record unit and kg | Each lot or work order; aggregate at least monthly | Same representative period as released output, normally 12 consecutive months or the full production campaign if shorter | All sites contributing foreground preparation to the represented product | Sum attributable inputs, adjust for stock change, and normalize through `calc_reference_normalization`; retain model/configuration stratification | Approved BOM revision, purchase or receipt record, stock ledger, weighing/calibration evidence, supplier specification, upstream dataset selection record |
-| `cp_operations_energy_consumables` | `component_receipt_and_preparation` | Preparation energy, water, supplies, and applicable in-house operations | Meter, invoice, batch issue, work-order, and operating log | operation_id; work_order; energy_or_supply_id; opening_reading; closing_reading; quantity; unit; allocation_driver; downtime; included_models | Prefer submetering and work-order issues; otherwise reconcile site meters or invoices to operating logs and a justified allocation driver | exact source unit | Continuous or per batch; aggregate monthly | Same representative period as released output | Each foreground preparation site | Subtract non-production use where evidenced, allocate under section 7, and normalize through `calc_reference_normalization` | Meter calibration, invoices, issue tickets, work orders, operating hours, allocation worksheet |
-| `cp_waste_and_direct_emissions` | `component_receipt_and_preparation` | Preparation waste, scrap, and direct emissions | Weigh tickets, waste manifests, treatment records, emission monitoring, activity records and factors | waste_or_substance_id; quantity; unit; destination_or_compartment; treatment_route; internal_return; activity_data; factor; factor_source; calculation | Weigh or manifest waste by route; measure emissions or calculate from collected activity data using a cited applicable method | kg or exact monitoring unit | Per shipment, batch, or monitoring interval; aggregate monthly | Same representative period as released output | Each foreground preparation site | Separate internal returns from off-site waste, calculate emissions by substance and compartment, and normalize through `calc_reference_normalization` | Weigh ticket, manifest, laboratory or continuous-monitoring record, calculation sheet, source for factor |
-| `cp_assembly_integration` | `machine_assembly_and_integration` | Internal component transfer, assembly inputs, energy, waste, and assembled-machine output | Work orders, serial-number build records, issue records, meters, BOM reconciliation, non-conformance and waste records | serial_or_lot; configuration_id; input_transfer_mass; assembly_input_id; quantity; unit; energy_reading; assembly_hours; rework_quantity; waste_quantity; waste_route; assembled_mass | Trace records to represented serial numbers, configurations, or work orders; reconcile internal transfers and assembled mass | original record unit and kg | Each work order or shift; aggregate monthly | Same representative period as released output | Every site performing final mechanical or electrical integration | Sum configuration-specific quantities, allocate only residual shared burdens under section 7, and normalize through `calc_reference_normalization` | Work order, BOM issue record, calibrated meter, non-conformance report, weighing record, waste manifest |
-| `cp_calibration_release` | `calibration_verification_and_release` | Release-test inputs, calibration evidence, packaging, rework, rejects, and released product | Serial-level inspection and calibration records, applicable standard and class, test logs, meter and issue records, packaging BOM, release certificate, net mass | serial_id; configuration_id; applicable_standard; force_or_measurement_class; inspection_record; calibration_record; verification_result; test_energy; specimen_or_consumable; rework_parts; reject_mass; packaging_item; packaging_mass; net_released_mass; release_date | Link each released serial or sampled lot to applicable inspection, calibration, verification, rework, packaging, and net-mass records | exact source unit and kg | Each released serial or defined lot; energy aggregated at least monthly when serial metering is unavailable | Same representative period as released output | Every release and packaging site | Include failed attempts and rework attributable to conforming output, separate packaging, and normalize through `calc_reference_normalization` | Calibration certificate, traceable standard or procedure, inspection checklist, test log, release certificate, calibrated scale record, packaging specification |
+| `cp_bom_and_receipts` | `component_receipt_and_preparation` | Purchased inputs and prepared-component transfer | Product-specific BOM, purchase and receipt records, stock movements, part mass records, supplier specifications | model_id; configuration_id; part_id; material_or_component; supplier; supplier_state; quantity_received; unit; measured_or_spec_mass; opening_stock; closing_stock; quantity_transferred; upstream_dataset_ref | Reconcile released serial numbers or work orders to the BOM, receipt, inventory, and measured or controlled part-mass records. Sum attributable inputs, adjust for stock change, and normalize through `calc_reference_normalization`; retain model/configuration stratification | original record unit and kg | Each lot or work order; aggregate at least monthly | Same representative period as released output, normally 12 consecutive months or the full production campaign if shorter | All sites contributing foreground preparation to the represented product | per 1 kg reference flow | Approved BOM revision, purchase or receipt record, stock ledger, weighing/calibration evidence, supplier specification, upstream dataset selection record |
+| `cp_operations_energy_consumables` | `component_receipt_and_preparation` | Preparation energy, water, supplies, and applicable in-house operations | Meter, invoice, batch issue, work-order, and operating log | operation_id; work_order; energy_or_supply_id; opening_reading; closing_reading; quantity; unit; allocation_driver; downtime; included_models | Prefer submetering and work-order issues; otherwise reconcile site meters or invoices to operating logs and a justified allocation driver. Subtract non-production use where evidenced, allocate under section 7, and normalize through `calc_reference_normalization` | exact source unit | Continuous or per batch; aggregate monthly | Same representative period as released output | Each foreground preparation site | per 1 kg reference flow | Meter calibration, invoices, issue tickets, work orders, operating hours, allocation worksheet |
+| `cp_waste_and_direct_emissions` | `component_receipt_and_preparation` | Preparation waste, scrap, and direct emissions | Weigh tickets, waste manifests, treatment records, emission monitoring, activity records and factors | waste_or_substance_id; quantity; unit; destination_or_compartment; treatment_route; internal_return; activity_data; factor; factor_source; calculation | Weigh or manifest waste by route; measure emissions or calculate from collected activity data using a cited applicable method. Separate internal returns from off-site waste, calculate emissions by substance and compartment, and normalize through `calc_reference_normalization` | kg or exact monitoring unit | Per shipment, batch, or monitoring interval; aggregate monthly | Same representative period as released output | Each foreground preparation site | per 1 kg reference flow | Weigh ticket, manifest, laboratory or continuous-monitoring record, calculation sheet, source for factor |
+| `cp_assembly_integration` | `machine_assembly_and_integration` | Internal component transfer, assembly inputs, energy, waste, and assembled-machine output | Work orders, serial-number build records, issue records, meters, BOM reconciliation, non-conformance and waste records | serial_or_lot; configuration_id; input_transfer_mass; assembly_input_id; quantity; unit; energy_reading; assembly_hours; rework_quantity; waste_quantity; waste_route; assembled_mass | Trace records to represented serial numbers, configurations, or work orders; reconcile internal transfers and assembled mass. Sum configuration-specific quantities, allocate only residual shared burdens under section 7, and normalize through `calc_reference_normalization` | original record unit and kg | Each work order or shift; aggregate monthly | Same representative period as released output | Every site performing final mechanical or electrical integration | per 1 kg reference flow | Work order, BOM issue record, calibrated meter, non-conformance report, weighing record, waste manifest |
+| `cp_calibration_release` | `calibration_verification_and_release` | Release-test inputs, calibration evidence, packaging, rework, rejects, and released product | Serial-level inspection and calibration records, applicable standard and class, test logs, meter and issue records, packaging BOM, release certificate, net mass | serial_id; configuration_id; applicable_standard; force_or_measurement_class; inspection_record; calibration_record; verification_result; test_energy; specimen_or_consumable; rework_parts; reject_mass; packaging_item; packaging_mass; net_released_mass; release_date | Link each released serial or sampled lot to applicable inspection, calibration, verification, rework, packaging, and net-mass records. Include failed attempts and rework attributable to conforming output, separate packaging, and normalize through `calc_reference_normalization` | exact source unit and kg | Each released serial or defined lot; energy aggregated at least monthly when serial metering is unavailable | Same representative period as released output | Every release and packaging site | per 1 kg reference flow | Calibration certificate, traceable standard or procedure, inspection checklist, test log, release certificate, calibrated scale record, packaging specification |
 
 ### Calculation Rules
 

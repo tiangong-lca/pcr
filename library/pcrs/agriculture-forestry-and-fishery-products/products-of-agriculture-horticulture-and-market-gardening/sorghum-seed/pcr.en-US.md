@@ -35,11 +35,13 @@ It excludes sorghum grown as grain or feed rather than specifically for seed, sw
 | How much | 1 kg net marketable seed, excluding packaging |
 | How well | Species and variety identified; hybrid/open-pollinated status, seed class, germination, analytical purity, varietal purity, moisture, treatment/coating, and certification scheme or no-claim status declared |
 | How long or cycle | One seed-production crop cycle plus post-harvest handling and storage through producer-gate dispatch |
-| reference_flow_link | rf_sorghum_seed_mass |
+| reference_flow_link | `final_sorghum_seed` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ It excludes sorghum grown as grain or feed rather than specifically for seed, sw
 | Required qualifiers | species and variety/cultivar; hybrid or open-pollinated status; seed class/generation; production geography and crop year; certification or QDS scheme and claim status; germination test result/method/date; analytical and varietal purity result/method/date; moisture content and measurement basis; treatment/coating active substance and loading or untreated status; packaging state; storage duration and conditions; net seed mass |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications.
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ Record the identified sowing seed lot crossing into the represented crop cycle. 
 - Amount rule: measured net seed mass sown
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -126,7 +130,7 @@ Record each fertiliser, manure, compost, lime, urea, and other amendment as a se
 - Amount rule: purchase, application, and nutrient-analysis records reconciled to the field
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -149,7 +153,7 @@ Record withdrawn and delivered irrigation water separately when metering or the 
 - Amount rule: metered volume converted with measured or documented water density, or mass meter record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -171,7 +175,7 @@ Record each diesel, other fuel, and electricity carrier separately with the geog
 - Amount rule: reconciled fuel issue, invoice, and meter records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -200,12 +204,14 @@ Record land occupation, water withdrawal, and other elementary resource inputs w
 
 Record the wet harvested seed-purpose lot as an intermediate product. Do not substitute the CPC 01142 `Sorghum, other` flow merely because a process name resembles seed cultivation.
 
+Source basis — per crop cycle and normalized to 1 kg final marketable seed.
+
 - Selected flow: Unresolved seed-purpose intermediate; semantically exact Tiangong UUID required before separate-dataset publication
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured harvested lot mass with moisture and lot identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per crop cycle and normalized to 1 kg final marketable seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -221,7 +227,7 @@ Record only residue mass that leaves the field boundary; residues retained on fi
 - Amount rule: measured removed residue mass and moisture/dry-matter fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cultivation_records`
@@ -233,12 +239,14 @@ Record only residue mass that leaves the field boundary; residues retained on fi
 
 Calculate direct managed-soil N2O using applicable nitrogen activity data and the selected IPCC tier or a documented higher-tier method.
 
+Calculation — `calc_managed_soil_n2o`.
+
 - Selected flow: nitrous oxide `29061478-6556-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: `calc_managed_soil_n2o`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable sorghum seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cultivation_records`
@@ -254,13 +262,15 @@ Calculate direct managed-soil N2O using applicable nitrogen activity data and th
 
 Preserve the cultivation lot identity, mass, and moisture at receipt.
 
+Source basis — per 1 kg dried seed lot output.
+
 - Selected flow: Same unresolved seed-purpose intermediate as `cultivated_seed_lot`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured received mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dried seed lot output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_records`
 
@@ -268,13 +278,15 @@ Preserve the cultivation lot identity, mass, and moisture at receipt.
 
 Record electricity and each fuel carrier separately; a zero active-drying value requires a declared passive-drying route.
 
+Source basis — per 1 kg dried seed lot output.
+
 - Selected flow: Dataset-specific electricity or fuel flow; no geography-free default is selected
 - Flow property / unit: Carrier-specific / kWh, MJ, or kg fuel
 - Amount rule: meter, invoice, or batch fuel record allocated to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried seed lot output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_records`
 - Range: Replaceable provisional drying-energy QA screen
@@ -302,13 +314,15 @@ Record direct combustion resource inputs as applicable to the selected fuel data
 
 Record dried intermediate mass, moisture, drying route, and lot identity.
 
+Source basis — per 1 kg dried seed lot output.
+
 - Selected flow: Unresolved dried seed-purpose intermediate; semantically exact Tiangong UUID required before separate-dataset publication
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured output mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dried seed lot output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_records`
 
@@ -322,13 +336,15 @@ Record spills and nonrecoverable losses as measured waste outputs.
 
 Calculate water removed by the wet-basis moisture mass balance and reconcile it with measured input and output masses.
 
+Calculation — `calc_drying_water_balance`. Source basis — per 1 kg dried seed lot output.
+
 - Selected flow: water vapour `2905ed3f-6556-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: `calc_drying_water_balance`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg dried seed lot output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_records`
 - Sources: `mass-balance-identity`
@@ -343,13 +359,15 @@ Calculate water removed by the wet-basis moisture mass balance and reconcile it 
 
 Record the linked dried lot and preserve mass, moisture, and lot identity.
 
+Source basis — per 1 kg conditioned seed output.
+
 - Selected flow: Same unresolved seed-purpose intermediate as `dried_seed_lot`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured received mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 
@@ -357,13 +375,15 @@ Record the linked dried lot and preserve mass, moisture, and lot identity.
 
 Record metered or batch-allocated electricity using a geography- and voltage-specific supply flow.
 
+Source basis — per 1 kg conditioned seed output.
+
 - Selected flow: Dataset-specific electricity flow; no geography-free default is selected
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or batch-allocated electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 
@@ -383,13 +403,15 @@ No default elementary input is specified.
 
 Use the target flow only after the lot meets the declared market and quality state; retain actual test results rather than inferring quality from the flow name.
 
+Source basis — per 1 kg conditioned seed output.
+
 - Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net conditioned seed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `fao-qds-2006`; `oecd-seed-schemes-2026`
@@ -400,13 +422,15 @@ Use the target flow only after the lot meets the declared market and quality sta
 
 Measure off-size seed, broken seed, foreign material, and dust fractions separately where their fate differs; classify saleable diverted material as a co-product rather than waste.
 
+Source basis — per 1 kg conditioned seed output.
+
 - Selected flow: Dataset-specific reject, residue, or co-product flow according to actual fate
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject fractions by outlet and fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 - Range: Replaceable provisional cleaning-reject QA screen
@@ -437,7 +461,7 @@ Preserve the conditioned lot identity and quality-test linkage.
 - Amount rule: measured received mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final marketable seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_lot_records`
@@ -451,7 +475,7 @@ Record each active substance, formulated treatment, coating, colorant, inoculant
 - Amount rule: batch formulation, purchase, and packaging issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg final marketable seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_lot_records`
@@ -468,12 +492,14 @@ Record each active substance, formulated treatment, coating, colorant, inoculant
 
 Record metered or floor-area/time-allocated electricity and fuels for the declared storage duration and conditions.
 
+Source basis — per 1 kg final marketable seed and declared storage duration.
+
 - Selected flow: Dataset-specific electricity or fuel flow
 - Flow property / unit: Carrier-specific / kWh, MJ, or kg fuel
 - Amount rule: metered or documented allocation to the seed lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable seed and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_lot_records`
@@ -494,12 +520,16 @@ Record direct treatment or fumigation emissions only when they cross the environ
 
 This is the reference product. Report 1 kg net seed mass and all required qualifiers; packaging mass is separate.
 
+Measurement basis — fixed reference amount of 1 kg net marketable seed.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net marketable seed
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -514,7 +544,7 @@ Record unused treatment mixtures, spills, rejected packaging, and damaged seed s
 - Amount rule: measured waste log and mass reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_lot_records`
@@ -538,10 +568,10 @@ No default elementary output is specified.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cultivation_records` | `seed_crop_cultivation` | seed, nutrient, water, energy, yield, residues, emissions activity | field and lot records | field_id; lot_id; area; dates; seed_mass; fertiliser_product_mass; nutrient_N_P_K; amendment_mass; crop_protection_product_and_active; irrigation; fuel; electricity; harvested_mass; moisture; residue_mass_and_fate | calibrated meters/scales, invoices, application logs, field logs, and laboratory analysis | native unit plus kg, kg nutrient, kWh, MJ, ha | each application and harvest event | complete represented crop cycle | each included field/site | reconcile purchases, applications, stocks, and harvested lots; normalize only after final marketable output is known | calibration, invoice, batch, application, sampling, and lot-chain records |
-| `cp_postharvest_records` | `postharvest_drying` | received seed, energy, dried seed, water removal, losses | batch records | lot_id; input_mass; input_moisture; output_mass; output_moisture; drying_route; electricity; fuel; losses; timestamps | calibrated scales and moisture meter, energy meter, fuel records | kg, moisture fraction, kWh, MJ, kg fuel | each batch | all batches represented | each dryer/handling site | batch mass and dry-matter balance; aggregate by output mass | calibration, meter, moisture-test, and batch records |
-| `cp_conditioning_records` | `seed_cleaning_conditioning` | input, electricity, marketable seed, rejects | conditioning batch and quality records | lot_id; input_mass; output_mass; reject_mass_by_fate; electricity; germination; analytical_purity; varietal_purity; moisture; test_method; test_date | scales, meter, cleaning logs, representative laboratory samples | kg, kWh, percent or fraction | each lot/batch | all represented lots | each conditioning line/site | reconcile mass by lot; aggregate by conditioned output mass | calibration, batch, sampling, laboratory report, and lot-chain records |
-| `cp_final_lot_records` | `treatment_packaging_storage` | treatment, packaging, energy, final product, wastes | formulation, packaging, storage, and dispatch records | lot_id; active_substance; formulation_mass; coating_mass; packaging_material_mass; electricity; fuel; storage_duration; temperature_humidity; final_net_mass; waste_mass_and_fate | batch sheets, issue records, meters, scales, storage logs, dispatch records | kg, kWh, MJ, day | each lot and storage period | from conditioning to producer-gate dispatch | each treatment, packing, and storage site | aggregate by dispatched net seed mass and declared storage duration | batch sign-off, calibration, inventory reconciliation, label, and dispatch record |
+| `cp_cultivation_records` | `seed_crop_cultivation` | seed, nutrient, water, energy, yield, residues, emissions activity | field and lot records | field_id; lot_id; area; dates; seed_mass; fertiliser_product_mass; nutrient_N_P_K; amendment_mass; crop_protection_product_and_active; irrigation; fuel; electricity; harvested_mass; moisture; residue_mass_and_fate | calibrated meters/scales, invoices, application logs, field logs, and laboratory analysis. reconcile purchases, applications, stocks, and harvested lots; normalize only after final marketable output is known | native unit plus kg, kg nutrient, kWh, MJ, ha | each application and harvest event | complete represented crop cycle | each included field/site | per 1 kg reference flow | calibration, invoice, batch, application, sampling, and lot-chain records |
+| `cp_postharvest_records` | `postharvest_drying` | received seed, energy, dried seed, water removal, losses | batch records | lot_id; input_mass; input_moisture; output_mass; output_moisture; drying_route; electricity; fuel; losses; timestamps | calibrated scales and moisture meter, energy meter, fuel records. batch mass and dry-matter balance; aggregate by output mass | kg, moisture fraction, kWh, MJ, kg fuel | each batch | all batches represented | each dryer/handling site | per 1 kg reference flow | calibration, meter, moisture-test, and batch records |
+| `cp_conditioning_records` | `seed_cleaning_conditioning` | input, electricity, marketable seed, rejects | conditioning batch and quality records | lot_id; input_mass; output_mass; reject_mass_by_fate; electricity; germination; analytical_purity; varietal_purity; moisture; test_method; test_date | scales, meter, cleaning logs, representative laboratory samples. reconcile mass by lot; aggregate by conditioned output mass | kg, kWh, percent or fraction | each lot/batch | all represented lots | each conditioning line/site | per 1 kg reference flow | calibration, batch, sampling, laboratory report, and lot-chain records |
+| `cp_final_lot_records` | `treatment_packaging_storage` | treatment, packaging, energy, final product, wastes | formulation, packaging, storage, and dispatch records | lot_id; active_substance; formulation_mass; coating_mass; packaging_material_mass; electricity; fuel; storage_duration; temperature_humidity; final_net_mass; waste_mass_and_fate | batch sheets, issue records, meters, scales, storage logs, dispatch records. aggregate by dispatched net seed mass and declared storage duration | kg, kWh, MJ, day | each lot and storage period | from conditioning to producer-gate dispatch | each treatment, packing, and storage site | per 1 kg reference flow | batch sign-off, calibration, inventory reconciliation, label, and dispatch record |
 
 ### Calculation Rules
 
@@ -551,6 +581,8 @@ No default elementary output is specified.
 | `calc_drying_water_balance` | `drying_water_vapour` | Dry matter = wet mass × (1 − wet-basis moisture fraction); water removed = input water mass − output water mass. Investigate rather than force-close unexplained imbalance. | input/output mass and moisture | kg water removed and mass-balance discrepancy | `mass-balance-identity` |
 | `calc_managed_soil_n2o` | Direct and indirect field N2O | Apply the appropriate IPCC 2019 Chapter 11 Tier 1, Tier 2, or documented higher-tier equations to synthetic N, organic N, crop residues, volatilisation, and leaching/runoff; convert N2O-N to N2O consistently and prevent double counting. | kg N by source; residue N; applicable factors; climate/soil/management context | kg direct and indirect N2O per reference flow | `ipcc-2019-managed-soils` |
 | `calc_coproduct_allocation` | Saleable residues and rejects | Implement the declared hierarchy and calculate shares from the recorded physical relation or contemporaneous economic values; shares across allocated outputs must sum to 1. | output quantities, moisture, functions, prices, allocation choice | allocated inventory per output | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `final_sorghum_seed` after seed treatment, packing or storage. If the lot is released directly after conditioning, use `conditioned_seed_output` once it meets sowing specifications. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

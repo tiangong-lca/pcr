@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 按已声明调湿或商业质量基准计的 1 kg 可销售织物 |
 | How well | 满足已声明的纤维组成、绒头结构、幅宽、单位面积质量、整理规格和质量等级 |
 | How long or cycle | 一个生产批次通过已声明的工厂门路线 |
-| reference_flow_link | 最终检验后离开工厂的合格可销售织物质量 |
+| reference_flow_link | `final_reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other woven pile fabrics and chenille fabrics (other than terry towelling and narrow fabrics) `91e48617-c5a4-423e-870d-696c311f7b05` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 纤维质量组成；地组织和绒头/绳绒结构；织物幅宽；单位面积质量；整理状态；适用时的颜色或图案；含湿率或调湿基准；质量等级；生产地域；声明门点；包装纳入情况 |
 
 构建前景数据包时，所有必需限定信息都必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少任一必需限定信息时，参考流不完整。
+
+产品及交付条件　最终检验后离开工厂的合格可销售织物质量
 
 ## 4. 计量与单位规则
 
@@ -100,13 +102,15 @@ sync_with: pcr.en-US.md
 
 本交换表示该批次消耗的一种地经纱规格；组成、供应商、纱支或染色状态不同的纱线必须另设卡片。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：已声明 CPC 26830 纺织材料的地经纱
 - 流属性/单位：Mass / kg
 - 数量规则：发出质量减退回未使用纱线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -115,13 +119,15 @@ sync_with: pcr.en-US.md
 
 本交换表示形成该批次表面效果的一种已声明纱线规格；不同纱线规格必须保持为不同交换。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：已声明 CPC 26830 结构和纺织材料的效果纱
 - 流属性/单位：Mass / kg
 - 数量规则：发出质量减退回未使用纱线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -130,13 +136,15 @@ sync_with: pcr.en-US.md
 
 本交换表示该批次消耗的一种纬纱规格；每种实质不同的纬纱必须保持为不同交换。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：已声明 CPC 26830 纺织材料的纬纱
 - 流属性/单位：Mass / kg
 - 数量规则：发出质量减退回未使用纱线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -145,13 +153,15 @@ sync_with: pcr.en-US.md
 
 本交换记录织机、绒头形成设备、局部抽风及直接相关辅助设备的计量或分配电力。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：外购中压电力
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：过程分表读数；否则按书面因果驱动从全厂电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_record`
 - 来源：`eu-textiles-bat-2022`
@@ -164,13 +174,15 @@ sync_with: pcr.en-US.md
 
 本交换表示织物形成后、任何已声明湿加工和最终检验之前离开的合格本色或其他未整理中间产品。
 
+原始记录基准　过程参考输出。
+
 - 选定流：已声明结构和纺织材料的未整理 CPC 26830 织物
 - 流属性/单位：Mass / kg
 - 数量规则：按已声明调湿基准实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程参考输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabric_output_mass`
 - 来源：`iso-3801-1977`
@@ -181,13 +193,15 @@ sync_with: pcr.en-US.md
 
 本交换记录由开机、尾纱、断头和织机清洁产生的一种已声明组成废纱及其去向。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：已声明 CPC 26830 纺织材料的废纱
 - 流属性/单位：Mass / kg
 - 数量规则：称量转移至已声明去向的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_and_destination`
 - 来源：`eu-textiles-bat-2022`
@@ -196,13 +210,15 @@ sync_with: pcr.en-US.md
 
 本交换记录一种具有已声明织物组成和去向的分类裁边废物流。
 
+原始记录基准　每 1 kg 未整理合格织物输出。
+
 - 选定流：已声明结构和纺织材料的 CPC 26830 织物裁边
 - 流属性/单位：Mass / kg
 - 数量规则：称量转移至已声明去向的裁边质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 未整理合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_and_destination`
 - 来源：`eu-textiles-bat-2022`
@@ -217,13 +233,15 @@ sync_with: pcr.en-US.md
 
 本交换记录进入水相加工的准确未整理中间批次。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：已声明结构和纺织材料的未整理 CPC 26830 织物
 - 流属性/单位：Mass / kg
 - 数量规则：按已声明调湿基准实测输入批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
 - 来源：`iso-3801-1977`
@@ -232,13 +250,15 @@ sync_with: pcr.en-US.md
 
 本交换记录跨越湿加工边界、用于配制、浴液、水洗、漂洗和设备清洁的水。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量或由槽体体积推导的供水量，减去实测返回同一过程的内部回用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_record`
 - 来源：`eu-textiles-bat-2022`；`costa-textile-dyeing-2021`
@@ -247,13 +267,15 @@ sync_with: pcr.en-US.md
 
 仅当路线发出工业级固体氢氧化钠时适用；其他浓度的溶液是不同交换。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：称量或发票记录的批次供货态发出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_issue_record`
 - 来源：`eu-textiles-bat-2022`；`roos-textile-chemicals-2018`
@@ -262,13 +284,15 @@ sync_with: pcr.en-US.md
 
 仅当记录的漂白配方使用质量分数 50% 的过氧化氢溶液时适用。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：过氧化氢溶液，水溶液50% `f151f740-6c3a-42b9-abed-e44220792750`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：称量、计量或发票记录的批次供货态溶液发出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_issue_record`
 - 来源：`eu-textiles-bat-2022`；`roos-textile-chemicals-2018`
@@ -277,13 +301,15 @@ sync_with: pcr.en-US.md
 
 本交换记录由外购或独立计量蒸汽向湿加工设备交付的热量。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：蒸汽工艺热 `fcf9e128-688f-42f0-9dca-85d2319cfac5`
 - 流属性/单位：Gross calorific value `93a60a56-a3c8-14da-a746-0800200c9a66` / MJ
 - 数量规则：热表记录，或使用已记录的供汽状态与焓基准由蒸汽质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_heat_record`
 - 来源：`eu-textiles-bat-2022`；`costa-textile-dyeing-2021`
@@ -292,13 +318,15 @@ sync_with: pcr.en-US.md
 
 本交换记录准备、染色、水洗、脱水、干燥辅助、加药及直接相关泵的电力。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：外购中压电力
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：过程分表读数；否则按书面因果驱动从全厂电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_record`
 - 来源：`eu-textiles-bat-2022`；`costa-textile-dyeing-2021`
@@ -311,13 +339,15 @@ sync_with: pcr.en-US.md
 
 本交换表示已声明前处理、染色、水洗和湿法整理序列后的合格中间产品。
 
+原始记录基准　过程参考输出。
+
 - 选定流：已声明结构和纺织材料的湿加工 CPC 26830 织物
 - 流属性/单位：Mass / kg
 - 数量规则：按已声明调湿基准实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：过程参考输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabric_output_mass`
 - 来源：`iso-3801-1977`
@@ -328,13 +358,15 @@ sync_with: pcr.en-US.md
 
 本交换记录一股具有明确转移去向的废水；直接排放与转移处理是不同交换。
 
+原始记录基准　每 1 kg 湿加工合格织物输出。
+
 - 选定流：转移处理的纺织湿加工废水
 - 流属性/单位：Mass / kg
 - 数量规则：流量计记录的废水质量，或使用已记录密度由实测体积换算，并按去向分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 湿加工合格织物输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_record`
 - 来源：`eu-textiles-bat-2022`；`costa-textile-dyeing-2021`
@@ -354,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已声明调湿基准实测输入批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
@@ -369,7 +401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已声明调湿基准实测输入批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_mass`
@@ -384,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程分表读数；否则按书面因果驱动从全厂电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_record`
@@ -398,12 +430,14 @@ sync_with: pcr.en-US.md
 
 本交换表示在已声明工厂门放行的合格机织绒头织物或绳绒织物。
 
+产出计量　实测合格产品净质量。
+
 - 选定流：其他机织绒头织物及绳绒织物（毛巾织物和狭幅毛圈织物除外） `91e48617-c5a4-423e-870d-696c311f7b05`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测合格产品净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product_mass`
@@ -420,7 +454,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转移至已声明再利用、回收、处理或处置去向的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass_and_destination`
@@ -442,14 +476,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_material_input_mass | weaving_and_pile_formation; wet_processing; final_finishing_and_inspection | 每项原子纱线、织物或化学品输入 | 收货、库存发料、退料和批次记录 | 材料 id；供应商；组成；适用时的浓度；批号；发出质量；退回质量；日期；过程 | 校准秤、储槽计量，或经库存发料核对的发票 | kg 供货态 | 每批或每次发料 | 完整报告期 | 每个纳入的生产场址和固定供应商操作 | 按准确流身份汇总净发出质量并归一化到合格过程输出 | 校准证书、发票、库存台账、配方和批次票 |
-| cp_electricity_record | weaving_and_pile_formation; wet_processing; final_finishing_and_inspection | 外购电力 | 分表和运行日志 | 电表 id；起止读数；时间戳；过程；停机；共享时的分配驱动 | 校准分表；共享电表仅可使用书面因果分配 | kWh | 连续或每班 | 完整报告期 | 每个纳入过程区域 | 扣除经核实的非过程用电，按过程汇总并归一化到合格输出 | 电表校准、能源发票核对和运行日志 |
-| cp_fabric_output_mass | weaving_and_pile_formation; wet_processing | 合格中间织物 | 生产批次和质量放行记录 | 批号；毛重；皮重；净重；调湿基准；幅宽；单位面积质量；拒收质量 | 校准秤；使用换算时附 ISO 3801 兼容的面积质量或长度质量测量 | kg | 每批 | 完整报告期 | 每个纳入过程 | 按统一声明调湿基准汇总合格净输出 | 秤校准、试样记录和质量放行 |
-| cp_waste_mass_and_destination | weaving_and_pile_formation; final_finishing_and_inspection | 每项原子固体废物流 | 废物转移和内部回收记录 | 废物 id；组成；质量；容器皮重；日期；去向；回收状态 | 校准秤或经核实的废物承包商记录 | kg | 每次转移 | 完整报告期 | 每个纳入过程 | 按准确废物身份和去向汇总；内部回收单独核对 | 称量票、承包商收据和库存核对 |
-| cp_process_water_record | wet_processing | Process Water | 水表和批次记录 | 水表 id；进水；回用返回；批次 id；过程步骤；时间戳 | 校准流量计或校准储槽体积变化 | kg 或 m3，并记录密度 | 连续或每批 | 完整报告期 | 湿加工区域 | 按过程计算净供水并归一化到合格湿加工输出 | 水表校准、水量平衡和批次日志 |
-| cp_chemical_issue_record | wet_processing | 每项原子工艺化学品 | 配方、库存发料、发票和加药记录 | 化学品身份；适用时的 CAS 或染料索引；供应商；浓度；供货态质量；批次 id；过程步骤 | 校准加药表或秤，并与库存移动核对 | kg 供货态 | 每批 | 完整报告期 | 湿加工区域 | 按准确化学品及浓度汇总；有效成分另行保留计算 | 安全数据表、配方、校准、发票和库存核对 |
-| cp_steam_heat_record | wet_processing | Process heat from steam | 蒸汽或热表及供给状态记录 | 仪表 id；蒸汽质量或热量；压力；温度；凝结水回收；时间戳；过程 | 校准热表，或使用书面焓计算的蒸汽表 | MJ；源记录可保留 kg 蒸汽 | 连续或每批 | 完整报告期 | 湿加工区域 | 按过程汇总净交付热量并归一化到合格输出 | 校准、锅炉或供应商记录及焓基准 |
-| cp_wastewater_record | wet_processing | 转移处理的纺织湿加工废水 | 废水流量和转移记录 | 流 id；流量；用于质量换算时的密度；pH；温度；去向；采样期 | 校准流量计和按去向区分的转移记录 | kg 或 m3，并记录密度 | 连续；适用时按批排放 | 完整报告期 | 每股分类湿加工流和排放点 | 按流和去向汇总；不得合并直接排放与转移处理 | 仪表校准、流量平衡、样品监管链和处理收据 |
+| cp_material_input_mass | weaving_and_pile_formation; wet_processing; final_finishing_and_inspection | 每项原子纱线、织物或化学品输入 | 收货、库存发料、退料和批次记录 | 材料 id；供应商；组成；适用时的浓度；批号；发出质量；退回质量；日期；过程 | 校准秤、储槽计量，或经库存发料核对的发票。按准确流身份汇总净发出质量并归一化到合格过程输出 | kg 供货态 | 每批或每次发料 | 完整报告期 | 每个纳入的生产场址和固定供应商操作 | 每 1 kg 参考流 | 校准证书、发票、库存台账、配方和批次票 |
+| cp_electricity_record | weaving_and_pile_formation; wet_processing; final_finishing_and_inspection | 外购电力 | 分表和运行日志 | 电表 id；起止读数；时间戳；过程；停机；共享时的分配驱动 | 校准分表；共享电表仅可使用书面因果分配。扣除经核实的非过程用电，按过程汇总并归一化到合格输出 | kWh | 连续或每班 | 完整报告期 | 每个纳入过程区域 | 每 1 kg 参考流 | 电表校准、能源发票核对和运行日志 |
+| cp_fabric_output_mass | weaving_and_pile_formation; wet_processing | 合格中间织物 | 生产批次和质量放行记录 | 批号；毛重；皮重；净重；调湿基准；幅宽；单位面积质量；拒收质量 | 校准秤；使用换算时附 ISO 3801 兼容的面积质量或长度质量测量。按统一声明调湿基准汇总合格净输出 | kg | 每批 | 完整报告期 | 每个纳入过程 | 每 1 kg 参考流 | 秤校准、试样记录和质量放行 |
+| cp_waste_mass_and_destination | weaving_and_pile_formation; final_finishing_and_inspection | 每项原子固体废物流 | 废物转移和内部回收记录 | 废物 id；组成；质量；容器皮重；日期；去向；回收状态 | 校准秤或经核实的废物承包商记录。按准确废物身份和去向汇总；内部回收单独核对 | kg | 每次转移 | 完整报告期 | 每个纳入过程 | 每 1 kg 参考流 | 称量票、承包商收据和库存核对 |
+| cp_process_water_record | wet_processing | Process Water | 水表和批次记录 | 水表 id；进水；回用返回；批次 id；过程步骤；时间戳 | 校准流量计或校准储槽体积变化。按过程计算净供水并归一化到合格湿加工输出 | kg 或 m3，并记录密度 | 连续或每批 | 完整报告期 | 湿加工区域 | 每 1 kg 参考流 | 水表校准、水量平衡和批次日志 |
+| cp_chemical_issue_record | wet_processing | 每项原子工艺化学品 | 配方、库存发料、发票和加药记录 | 化学品身份；适用时的 CAS 或染料索引；供应商；浓度；供货态质量；批次 id；过程步骤 | 校准加药表或秤，并与库存移动核对。按准确化学品及浓度汇总；有效成分另行保留计算 | kg 供货态 | 每批 | 完整报告期 | 湿加工区域 | 每 1 kg 参考流 | 安全数据表、配方、校准、发票和库存核对 |
+| cp_steam_heat_record | wet_processing | Process heat from steam | 蒸汽或热表及供给状态记录 | 仪表 id；蒸汽质量或热量；压力；温度；凝结水回收；时间戳；过程 | 校准热表，或使用书面焓计算的蒸汽表。按过程汇总净交付热量并归一化到合格输出 | MJ；源记录可保留 kg 蒸汽 | 连续或每批 | 完整报告期 | 湿加工区域 | 每 1 kg 参考流 | 校准、锅炉或供应商记录及焓基准 |
+| cp_wastewater_record | wet_processing | 转移处理的纺织湿加工废水 | 废水流量和转移记录 | 流 id；流量；用于质量换算时的密度；pH；温度；去向；采样期 | 校准流量计和按去向区分的转移记录。按流和去向汇总；不得合并直接排放与转移处理 | kg 或 m3，并记录密度 | 连续；适用时按批排放 | 完整报告期 | 每股分类湿加工流和排放点 | 每 1 kg 参考流 | 仪表校准、流量平衡、样品监管链和处理收据 |
 | cp_reference_product_mass | final_finishing_and_inspection | 可销售参考产品 | 最终检验和出厂记录 | 产品 id；批号；纤维组成；结构；幅宽；单位面积质量；毛重；皮重；净重；调湿基准；等级；整理状态 | 校准秤和最终质量放行 | kg | 每批 | 完整报告期 | 每个纳入场址 | 按已声明调湿基准汇总合格净产品质量 | 秤校准、ISO 3801 兼容试验记录和放行证书 |
 
 ### 计算规则
@@ -462,6 +496,7 @@ sync_with: pcr.en-US.md
 | calculate_net_process_water | 湿加工 | 供水减实测返回同一过程的内部回用水；其他回用转移单独报告 | cp_process_water_record | 每 1 kg 湿加工输出的 kg 或 m3 净工艺水 | `eu-textiles-bat-2022` |
 | calculate_steam_heat | 蒸汽记录 | 优先采用直接热量测量；否则由实测蒸汽质量和已记录供汽/凝结水焓状态计算 | cp_steam_heat_record | 每 1 kg 湿加工输出的 MJ 交付工艺热 | `eu-textiles-bat-2022` |
 | calculate_active_chemical | 配制化学品 | 供货态质量乘记录的有效质量分数；保留两者且不得覆盖供货态清单交换 | cp_chemical_issue_record | 作为伴随计算的 kg 有效物质 | `roos-textile-chemicals-2018` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

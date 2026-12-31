@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品 |
 | How well | 无配方；天然全蛋蛋黄—蛋白比例；经验证热巴氏杀菌；无可见蛋壳或异物；门点产品温度不高于 4 °C |
 | How long or cycle | 一个生产批次直至冷库门；冷藏持续时间以小时声明 |
-| reference_flow_link | 下表参考数量与产品流 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Eggs, not in shell, and egg yolks, fresh or preserved, egg albumin `8ee52550-935f-4209-b758-c2d060bba326` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | species=chicken; product_form=liquid_whole_egg; formulation=unformulated; lethality_route=thermal_pasteurization; preservation_state=refrigerated_not_frozen; gate=processor_cold_store; product_temperature_c; storage_duration_h; packaging_route=ldpe_lined_reusable_stainless_steel_bulk_tote; thermal_supply_route; refrigeration_refrigerant=R717_ammonia |
 
 全部必需限定信息必须在数据集元数据或等效机器可读字段中声明。天工流身份覆盖更宽的 CPC 子类；上述限定信息把数据集收窄为本 PCR 管辖的单一产品形态。
+
+计量口径　1 kg net product
 
 ## 4. 计量与单位规则
 
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按供应商批次计量、扣除接收拒收后的合格带壳蛋质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量输送、检验、清洗机、干燥机、破蛋机、泵及控制系统用电
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -169,7 +171,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅当前景设施进行蛋壳清洗时计量用水
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -189,7 +191,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 蛋壳清洗使用独立供应热水回路时计量热水服务
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -209,7 +211,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅蛋壳清洗使用次氯酸钠时计量投料
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -228,6 +230,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　quantitative reference of this process。
+
 - Flow name: `untreated_liquid_whole_egg`
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -237,8 +241,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量转入过滤工序的液态全蛋质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: quantitative reference of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
 - Quality evidence: `calibrated_tank_load_cell; transfer_batch_record; shell_to_liquid_mass_balance`
@@ -247,6 +251,8 @@ sync_with: pcr.en-US.md
 ###### 回收蛋壳共产品（`recovered_eggshell_coproduct`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　per shell-egg breaking batch。
 
 - Flow name: `eggshell_coproduct`
 - Direction: Outputs (`outputs`)
@@ -257,8 +263,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅蛋壳材料符合书面产品规范并移交有益利用时计量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per shell-egg breaking batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
 - Quality evidence: `calibrated_scale_record; product_specification; consignee_transfer_record`
@@ -279,7 +285,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅蛋壳被废弃时计量；同一质量与回收蛋壳共产品互斥
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -307,7 +313,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量破损、渗漏、脏污、腐败或其他不适用、在破蛋前剔除的蛋
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -327,7 +333,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分开排放时单独计量，不同 CIP 废水合并
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -346,6 +352,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　per filtration batch。
+
 - Flow name: `untreated_liquid_whole_egg`
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -355,8 +363,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量匹配破蛋批次的转入质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per filtration batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
 - Quality evidence: `tank_load_cell_record; batch_linkage; transfer_reconciliation`
@@ -375,7 +383,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量过滤器、泵、搅拌器及适用时均质机用电
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -402,6 +410,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　quantitative reference of this process。
+
 - Flow name: `filtered_blended_liquid_whole_egg`
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -411,8 +421,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量无添加配料、放行至巴氏杀菌的批次质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: quantitative reference of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
 - Quality evidence: `calibrated_tank_load_cell; filtration_release_record; formulation_zero_addition_check`
@@ -433,7 +443,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量检验与过滤移除的残渣
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -452,6 +462,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　per pasteurization batch。
+
 - Flow name: `filtered_blended_liquid_whole_egg`
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -461,8 +473,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量匹配批次的杀菌机进料质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per pasteurization batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
 - Quality evidence: `tank_load_cell_record; batch_linkage; pasteurizer_feed_totalizer`
@@ -481,7 +493,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量产品泵、控制、换热、制冷及 R717 压缩机用电并分配至匹配批次
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -501,7 +513,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅 thermal_supply_route=purchased_steam 时计量；同一热负荷与天然气供热互斥
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -521,7 +533,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅 thermal_supply_route=onsite_natural_gas 时计量；同一热负荷与外购蒸汽互斥
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_combustion_records`
@@ -541,7 +553,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量闭式或直流水冷却回路净补水
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -561,7 +573,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计算报告期内分配至冷却和冷藏的 R717 补加量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -580,6 +592,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　quantitative reference of this process。
+
 - Flow name: `pasteurized_cooled_liquid_whole_egg`
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
@@ -589,8 +603,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅巴氏杀菌和冷却记录合格后计量放行批次质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: quantitative reference of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pasteurization_and_cold_chain_records`
 - Quality evidence: `continuous_temperature_chart; legal_hold_time_test; flow_diversion_test; release_authorization; calibrated_outlet_mass_totalizer`
@@ -611,7 +625,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量启动、停机、低温或未放行产品并按返工或废弃分开
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -633,7 +647,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅现场天然气燃烧时计算；选择外购蒸汽时不得添加
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion_records`
@@ -653,7 +667,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由天然气能量和有据锅炉因子单独计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion_records`
@@ -673,7 +687,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由天然气能量和有据锅炉因子单独计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_combustion_records`
@@ -693,7 +707,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由充注、采购、回收、转移和期末库存计算 R717 损失，重大事故另记
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -710,6 +724,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　per filling batch。
+
 - Flow name: `pasteurized_cooled_liquid_whole_egg`
 - Direction: Inputs (`inputs`)
 - Flow type: Product (`product`)
@@ -719,8 +735,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量匹配批次转入灌装的质量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per filling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_product_mass_records`
 - Quality evidence: `calibrated_tank_load_cell; batch_linkage; transfer_reconciliation`
@@ -739,7 +755,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量灌装机、泵、控制、冷库风机及声明储存时段内分配的 R717 压缩用电
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -767,7 +783,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由内衬领用数及供应商或实测皮重计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -787,7 +803,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 每个灌装周转容器记一次使用，以有据寿命周转次数分配制造负荷；不得每次计入完整容器质量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -805,16 +821,18 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+产出计量　灌装质量核对与冷链放行后的固定参考数量。
+
 - Flow name: `refrigerated_pasteurized_liquid_whole_egg`
 - Direction: Outputs (`outputs`)
 - Flow type: Product (`product`)
 - Selected flow: Eggs, not in shell, and egg yolks, fresh or preserved, egg albumin `8ee52550-935f-4209-b758-c2d060bba326`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Measurement basis: `net_filled_product_mass_excluding_liner_and_tote`
-- Amount rule: 灌装质量核对与冷链放行后的固定参考数量
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: reference flow
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_material_and_product_mass_records`
@@ -836,7 +854,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按去向计量溢洒、设备滞留、灌装不合格和冷库过期产品
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -865,7 +883,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按回收、再利用或处置去向计量 LDPE 边角料
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -893,7 +911,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按 CIP 回路和清洗周期计量用水
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cip_cycle_records`
@@ -913,7 +931,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量 CIP 泵、加药、回收及适用时电加热用电
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -941,7 +959,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按清洗周期计量热水服务
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utility_records`
@@ -961,7 +979,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按 CIP 周期计量投加与回流并记录活性浓度
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -981,7 +999,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按酸洗 CIP 周期计量投加与回流并记录活性浓度
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -1001,7 +1019,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅终末消毒使用过氧乙酸时计量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -1031,7 +1049,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量送场外处理或现场处理进水的总量，明确路线与产品损失
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1060,7 +1078,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 仅现场处理产生污泥时计量，并记录去向和含水率
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_and_waste_records`
@@ -1084,7 +1102,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由认可实验室处理后混合样与直接排水量计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1104,7 +1122,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由认可实验室处理后混合样与直接排水量计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1124,7 +1142,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由认可实验室处理后混合样与直接排水量计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1144,7 +1162,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由认可实验室处理后混合样与直接排水量计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1164,7 +1182,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由认可实验室处理后混合样与直接排水量计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1189,17 +1207,17 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_product_mass_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | raw_intermediate_and_final_product_mass | `batch_mass_record` | `batch_id; supplier_lot; product_state; gross_mass; tare_mass; net_mass; timestamp; scale_id; disposition` | `calibrated_scale_tank_load_cell_or_mass_totalizer` | `kg` | `each_batch_and_transfer` | `complete_reporting_period` | `foreground_facility_and_declared_gate` | `reconcile_each_transfer_then_normalize_to_reference_product_mass` | `calibration_certificate; signed_batch_record; mass_balance` |
-| `cp_electricity_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage; cip_and_wastewater_management | unit_operation_electricity | `meter_and_runtime_record` | `meter_id; opening_kwh; closing_kwh; timestamp; process_id; runtime_h; rated_kw; allocation_basis; production_mass_kg` | `revenue_meter_submeter_or_validated_runtime_allocation` | `kWh` | `continuous_or_each_batch` | `complete_reporting_period` | `foreground_facility` | `submeter_first_else_runtime_times_rated_load_then_normalize` | `utility_invoice; meter_calibration; runtime_log; allocation_worksheet` |
-| `cp_water_and_wastewater_records` | shell_egg_receipt_and_breaking; thermal_pasteurization_and_rapid_cooling; cip_and_wastewater_management | water_intake_recirculation_wastewater_and_direct_discharge | `meter_and_composite_sample_record` | `meter_id; intake_m3; recirculated_m3; makeup_m3; discharge_m3; route; sample_id; bod5_mg_l; cod_mg_l; total_n_mg_l; total_p_mg_l; tss_mg_l; timestamp` | `calibrated_flowmeter_and_accredited_composite_sampling` | `m3; mg/L` | `daily_and_each_sampling_event` | `complete_reporting_period` | `foreground_facility_and_discharge_point` | `reconcile_net_withdrawal_and_discharge_then_calculate_each_pollutant_mass` | `meter_calibration; chain_of_custody; accredited_lab_report; permit_record` |
-| `cp_thermal_utility_records` | shell_egg_receipt_and_breaking; thermal_pasteurization_and_rapid_cooling; cip_and_wastewater_management | steam_and_hot_water | `utility_meter_record` | `route; meter_id; carrier_quantity; unit; pressure; inlet_temperature_c; outlet_temperature_c; condensate_return; timestamp; process_id; production_mass_kg` | `steam_meter_flowmeter_and_temperature_pressure_log` | `kg; m3; MJ; °C` | `continuous_or_each_batch` | `complete_reporting_period` | `foreground_facility` | `calculate_net_thermal_energy_then_normalize_without_route_averaging` | `meter_calibration; sensor_calibration; supplier_invoice; cycle_log` |
-| `cp_fuel_and_combustion_records` | thermal_pasteurization_and_rapid_cooling | natural_gas_and_combustion_emissions | `fuel_meter_and_factor_record` | `fuel_type; quantity; unit; lower_heating_value_mj_unit; boiler_id; technology; timestamp; process_id; co2_factor; ch4_factor; n2o_factor; factor_source` | `custody_transfer_meter_and_documented_factor_calculation` | `kg; m3; MJ; kg_emission` | `continuous_or_each_reporting_period` | `complete_reporting_period` | `foreground_boiler` | `fuel_energy_times_substance_specific_factor_then_normalize` | `fuel_invoice; meter_calibration; heating_value_certificate; boiler_record; factor_citation; calculation_sheet` |
-| `cp_refrigerant_records` | thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | r717_charge_makeup_recovery_and_loss | `refrigerant_mass_balance_record` | `refrigerant=R717_ammonia; equipment_id; opening_charge_kg; purchases_kg; additions_kg; recovered_kg; transferred_kg; closing_charge_kg; incident_loss_kg; service_date` | `service_log_cylinder_scale_and_annual_mass_balance` | `kg` | `each_service_event_and_annual_reconciliation` | `complete_reporting_period` | `foreground_refrigeration_system` | `loss=opening_charge+purchases+additions-recovered-transferred-closing_charge` | `purchase_invoice; service_log; scale_calibration; leak_detection_record; reconciliation` |
-| `cp_cleaning_chemical_records` | shell_egg_receipt_and_breaking; cip_and_wastewater_management | sodium_hypochlorite_sodium_hydroxide_nitric_acid_and_peracetic_acid | `chemical_issue_and_concentration_record` | `chemical_name; solution_mass_kg; active_fraction; batch_id; dosing_pump_id; cycle_id; return_mass_kg; timestamp; process_id` | `inventory_issue_dosing_meter_and_concentration_test` | `kg_solution; kg_active` | `each_cleaning_cycle` | `complete_reporting_period` | `foreground_sanitation_system` | `calculate_active_mass_by_named_chemical_then_normalize_separately` | `supplier_coa; dosing_calibration; concentration_test; cip_recipe_log` |
-| `cp_cip_cycle_records` | cip_and_wastewater_management | cip_water_energy_chemicals_and_wastewater | `cip_cycle_record` | `cycle_id; equipment_id; recipe_id; water_m3; electricity_kwh; thermal_utility_quantity; chemical_name; chemical_mass_kg; wastewater_m3; start_time; end_time; allocated_product_mass_kg` | `validated_cip_controller_meter_issue_log_and_cycle_reconciliation` | `m3; kWh; kg; h` | `each_cip_cycle` | `complete_reporting_period` | `foreground_cip_system` | `reconcile_each_cycle_and_allocate_once_to_linked_production_lots` | `controller_export; meter_calibration; chemical_issue_log; operator_signoff; cycle_mass_balance` |
-| `cp_packaging_records` | bulk_filling_and_refrigerated_storage | ldpe_liner_and_reusable_stainless_steel_tote | `packaging_issue_and_asset_record` | `batch_id; liner_count; liner_tare_kg; tote_id; tote_capacity_kg; tote_tare_kg; lifetime_trip_count; current_trip; damaged_scrap_kg; disposition` | `warehouse_issue_log_sampled_tare_and_asset_register` | `kg; item-use` | `each_filling_batch` | `complete_reporting_period` | `filling_area_and_tote_pool` | `liner_mass=count_times_tare; tote_service=one_use_divided_by_verified_lifetime_trips` | `supplier_specification; tare_measurement; issue_log; asset_register; retirement_record` |
-| `cp_residue_and_waste_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage; cip_and_wastewater_management | eggshell_reject_residue_product_loss_packaging_scrap_and_sludge | `waste_and_recovery_record` | `batch_id; material_name; wet_mass_kg; dry_mass_kg; moisture_fraction; reason; product_or_waste_status; destination; manifest_id; timestamp` | `segregated_container_weighing_and_manifest_reconciliation` | `kg` | `each_event_or_batch` | `complete_reporting_period` | `foreground_facility_and_first_receiver` | `sum_each_named_material_by_status_and_fate_then_normalize` | `scale_calibration; product_specification_if_coproduct; transfer_record; waste_manifest; mass_balance` |
-| `cp_pasteurization_and_cold_chain_records` | thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | time_temperature_flow_diversion_cooling_and_storage | `critical_control_and_release_record` | `batch_id; formulation; total_solids_percent; inlet_temperature_c; legal_temperature_c; holding_time_min; flow_rate; diversion_events; outlet_temperature_c; cooling_end_time; cold_store_temperature_c; storage_duration_h; release_status` | `validated_continuous_recorder_flow_test_and_batch_release_review` | `°C; min; kg/h; h` | `continuous_and_each_batch_release` | `complete_batch_and_storage_to_gate` | `pasteurizer_cooler_and_cold_store` | `accept_only_forward_flow_and_released_mass_meeting_validated_schedule_and_temperature_gate` | `recorder_calibration; holding_time_test; diversion_test; chart_review; release_signature; cold_store_log` |
+| `cp_material_and_product_mass_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | raw_intermediate_and_final_product_mass | `batch_mass_record` | `batch_id; supplier_lot; product_state; gross_mass; tare_mass; net_mass; timestamp; scale_id; disposition` | `calibrated_scale_tank_load_cell_or_mass_totalizer`。`reconcile_each_transfer_then_normalize_to_reference_product_mass` | `kg` | `each_batch_and_transfer` | `complete_reporting_period` | `foreground_facility_and_declared_gate` | 每 1 kg 参考流 | `calibration_certificate; signed_batch_record; mass_balance` |
+| `cp_electricity_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage; cip_and_wastewater_management | unit_operation_electricity | `meter_and_runtime_record` | `meter_id; opening_kwh; closing_kwh; timestamp; process_id; runtime_h; rated_kw; allocation_basis; production_mass_kg` | `revenue_meter_submeter_or_validated_runtime_allocation`。`submeter_first_else_runtime_times_rated_load_then_normalize` | `kWh` | `continuous_or_each_batch` | `complete_reporting_period` | `foreground_facility` | 每 1 kg 参考流 | `utility_invoice; meter_calibration; runtime_log; allocation_worksheet` |
+| `cp_water_and_wastewater_records` | shell_egg_receipt_and_breaking; thermal_pasteurization_and_rapid_cooling; cip_and_wastewater_management | water_intake_recirculation_wastewater_and_direct_discharge | `meter_and_composite_sample_record` | `meter_id; intake_m3; recirculated_m3; makeup_m3; discharge_m3; route; sample_id; bod5_mg_l; cod_mg_l; total_n_mg_l; total_p_mg_l; tss_mg_l; timestamp` | `calibrated_flowmeter_and_accredited_composite_sampling`。`reconcile_net_withdrawal_and_discharge_then_calculate_each_pollutant_mass` | `m3; mg/L` | `daily_and_each_sampling_event` | `complete_reporting_period` | `foreground_facility_and_discharge_point` | 每 1 kg 参考流 | `meter_calibration; chain_of_custody; accredited_lab_report; permit_record` |
+| `cp_thermal_utility_records` | shell_egg_receipt_and_breaking; thermal_pasteurization_and_rapid_cooling; cip_and_wastewater_management | steam_and_hot_water | `utility_meter_record` | `route; meter_id; carrier_quantity; unit; pressure; inlet_temperature_c; outlet_temperature_c; condensate_return; timestamp; process_id; production_mass_kg` | `steam_meter_flowmeter_and_temperature_pressure_log`。`calculate_net_thermal_energy_then_normalize_without_route_averaging` | `kg; m3; MJ; °C` | `continuous_or_each_batch` | `complete_reporting_period` | `foreground_facility` | 每 1 kg 参考流 | `meter_calibration; sensor_calibration; supplier_invoice; cycle_log` |
+| `cp_fuel_and_combustion_records` | thermal_pasteurization_and_rapid_cooling | natural_gas_and_combustion_emissions | `fuel_meter_and_factor_record` | `fuel_type; quantity; unit; lower_heating_value_mj_unit; boiler_id; technology; timestamp; process_id; co2_factor; ch4_factor; n2o_factor; factor_source` | `custody_transfer_meter_and_documented_factor_calculation`。`fuel_energy_times_substance_specific_factor_then_normalize` | `kg; m3; MJ; kg_emission` | `continuous_or_each_reporting_period` | `complete_reporting_period` | `foreground_boiler` | 每 1 kg 参考流 | `fuel_invoice; meter_calibration; heating_value_certificate; boiler_record; factor_citation; calculation_sheet` |
+| `cp_refrigerant_records` | thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | r717_charge_makeup_recovery_and_loss | `refrigerant_mass_balance_record` | `refrigerant=R717_ammonia; equipment_id; opening_charge_kg; purchases_kg; additions_kg; recovered_kg; transferred_kg; closing_charge_kg; incident_loss_kg; service_date` | `service_log_cylinder_scale_and_annual_mass_balance`。`loss=opening_charge+purchases+additions-recovered-transferred-closing_charge` | `kg` | `each_service_event_and_annual_reconciliation` | `complete_reporting_period` | `foreground_refrigeration_system` | 每 1 kg 参考流 | `purchase_invoice; service_log; scale_calibration; leak_detection_record; reconciliation` |
+| `cp_cleaning_chemical_records` | shell_egg_receipt_and_breaking; cip_and_wastewater_management | sodium_hypochlorite_sodium_hydroxide_nitric_acid_and_peracetic_acid | `chemical_issue_and_concentration_record` | `chemical_name; solution_mass_kg; active_fraction; batch_id; dosing_pump_id; cycle_id; return_mass_kg; timestamp; process_id` | `inventory_issue_dosing_meter_and_concentration_test`。`calculate_active_mass_by_named_chemical_then_normalize_separately` | `kg_solution; kg_active` | `each_cleaning_cycle` | `complete_reporting_period` | `foreground_sanitation_system` | 每 1 kg 参考流 | `supplier_coa; dosing_calibration; concentration_test; cip_recipe_log` |
+| `cp_cip_cycle_records` | cip_and_wastewater_management | cip_water_energy_chemicals_and_wastewater | `cip_cycle_record` | `cycle_id; equipment_id; recipe_id; water_m3; electricity_kwh; thermal_utility_quantity; chemical_name; chemical_mass_kg; wastewater_m3; start_time; end_time; allocated_product_mass_kg` | `validated_cip_controller_meter_issue_log_and_cycle_reconciliation`。`reconcile_each_cycle_and_allocate_once_to_linked_production_lots` | `m3; kWh; kg; h` | `each_cip_cycle` | `complete_reporting_period` | `foreground_cip_system` | 每 1 kg 参考流 | `controller_export; meter_calibration; chemical_issue_log; operator_signoff; cycle_mass_balance` |
+| `cp_packaging_records` | bulk_filling_and_refrigerated_storage | ldpe_liner_and_reusable_stainless_steel_tote | `packaging_issue_and_asset_record` | `batch_id; liner_count; liner_tare_kg; tote_id; tote_capacity_kg; tote_tare_kg; lifetime_trip_count; current_trip; damaged_scrap_kg; disposition` | `warehouse_issue_log_sampled_tare_and_asset_register`。`liner_mass=count_times_tare; tote_service=one_use_divided_by_verified_lifetime_trips` | `kg; item-use` | `each_filling_batch` | `complete_reporting_period` | `filling_area_and_tote_pool` | 每 1 kg 参考流 | `supplier_specification; tare_measurement; issue_log; asset_register; retirement_record` |
+| `cp_residue_and_waste_records` | shell_egg_receipt_and_breaking; filtration_and_whole_egg_blending; thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage; cip_and_wastewater_management | eggshell_reject_residue_product_loss_packaging_scrap_and_sludge | `waste_and_recovery_record` | `batch_id; material_name; wet_mass_kg; dry_mass_kg; moisture_fraction; reason; product_or_waste_status; destination; manifest_id; timestamp` | `segregated_container_weighing_and_manifest_reconciliation`。`sum_each_named_material_by_status_and_fate_then_normalize` | `kg` | `each_event_or_batch` | `complete_reporting_period` | `foreground_facility_and_first_receiver` | 每 1 kg 参考流 | `scale_calibration; product_specification_if_coproduct; transfer_record; waste_manifest; mass_balance` |
+| `cp_pasteurization_and_cold_chain_records` | thermal_pasteurization_and_rapid_cooling; bulk_filling_and_refrigerated_storage | time_temperature_flow_diversion_cooling_and_storage | `critical_control_and_release_record` | `batch_id; formulation; total_solids_percent; inlet_temperature_c; legal_temperature_c; holding_time_min; flow_rate; diversion_events; outlet_temperature_c; cooling_end_time; cold_store_temperature_c; storage_duration_h; release_status` | `validated_continuous_recorder_flow_test_and_batch_release_review`。`accept_only_forward_flow_and_released_mass_meeting_validated_schedule_and_temperature_gate` | `°C; min; kg/h; h` | `continuous_and_each_batch_release` | `complete_batch_and_storage_to_gate` | `pasteurizer_cooler_and_cold_store` | 每 1 kg 参考流 | `recorder_calibration; holding_time_test; diversion_test; chart_review; release_signature; cold_store_log` |
 
 ### 计算规则
 
@@ -1213,6 +1231,7 @@ sync_with: pcr.en-US.md
 | `calculate_direct_water_emission` | each direct-to-water elementary flow | `emission_kg = post_treatment_concentration_mg_l * direct_discharge_volume_m3 / 1000` | `substance_specific_concentration_mg_l; direct_discharge_volume_m3` | `kg_substance_per_1_kg_reference_product` | `us-epa-egg-processing-waste-1971` |
 | `calculate_ldpe_liner_mass` | LDPE liner input | `liner_mass_kg = liner_count * verified_liner_tare_kg` | `liner_count; verified_liner_tare_kg` | `kg_LDPE_per_1_kg_reference_product` | `mass-balance-identity` |
 | `calculate_tote_service` | reusable stainless-steel tote | `allocated_tote_item_use = filled_tote_count / verified_lifetime_trip_count` | `filled_tote_count; verified_lifetime_trip_count` | `item_use_per_1_kg_reference_product` | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

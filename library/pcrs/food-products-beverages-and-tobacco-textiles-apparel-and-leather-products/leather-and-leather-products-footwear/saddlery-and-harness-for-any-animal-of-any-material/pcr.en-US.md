@@ -35,11 +35,11 @@ Excluded products are luggage and handbags, human belts or protective equipment,
 | How much | 1 kg net mass of conforming finished product, excluding all packaging mass |
 | How well | Conforms to the declared product specification for animal/use class, materials, dimensions, load or restraint duty, stitching, hardware, finish and inspection criteria |
 | How long or cycle | One manufacturing reporting period; expected service life may be disclosed but is not imposed by this factory-gate mass reference |
-| reference_flow_link | `reference_product_output` in `final_inspection_packaging` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Saddlery and harness, for any animal, of any material `850d448a-711c-4151-8745-7aece3fc2acb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Excluded products are luggage and handbags, human belts or protective equipment,
 | Required qualifiers | product subtype; animal and intended use; material bill of materials; product dimensions or size; declared load/restraint class where applicable; construction and stitching; hardware alloys and finishes; coating/adhesive system; packaging configuration; production geography and period |
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment or an equivalent field. A missing qualifier makes the data package incomplete.
+
+Product and gate — `reference_product_output` in `final_inspection_packaging`
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Finished bovine leather crosses the material preparation and cutting boundary as
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -122,7 +124,7 @@ Polyurethane-coated polyester fabric crosses the material preparation and cuttin
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -137,7 +139,7 @@ Woven polyester webbing crosses the material preparation and cutting boundary as
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -152,7 +154,7 @@ Ethylene-vinyl acetate foam padding crosses the material preparation and cutting
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -167,7 +169,7 @@ Marker paper crosses the material preparation and cutting boundary as one separa
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -182,7 +184,7 @@ Electricity, facility supply crosses the material preparation and cutting bounda
 - Amount rule: Record the dedicated meter value or an allocated share of a reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -212,7 +214,7 @@ Cut saddlery component kit is the separately recorded intermediate output transf
 - Amount rule: Record the weighed or batch-reconciled mass transferred to the next process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -230,7 +232,7 @@ Finished bovine leather offcut leaves the material preparation and cutting proce
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -245,7 +247,7 @@ Polyurethane-coated polyester fabric offcut leaves the material preparation and 
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -260,7 +262,7 @@ Woven polyester webbing offcut leaves the material preparation and cutting proce
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -275,7 +277,7 @@ Ethylene-vinyl acetate foam offcut leaves the material preparation and cutting p
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -290,7 +292,7 @@ Waste marker paper leaves the material preparation and cutting process as one se
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_cutting_records`
@@ -317,7 +319,7 @@ Cut saddlery component kit crosses the sewing and hardware assembly boundary as 
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -332,7 +334,7 @@ Polyester sewing thread crosses the sewing and hardware assembly boundary as one
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -347,7 +349,7 @@ Stainless steel saddlery buckle crosses the sewing and hardware assembly boundar
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -362,7 +364,7 @@ Stainless steel D-ring crosses the sewing and hardware assembly boundary as one 
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -377,7 +379,7 @@ Stainless steel saddlery rivet crosses the sewing and hardware assembly boundary
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -392,7 +394,7 @@ Brass saddlery eyelet crosses the sewing and hardware assembly boundary as one s
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -407,7 +409,7 @@ Waterborne polyurethane adhesive crosses the sewing and hardware assembly bounda
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -422,7 +424,7 @@ Electricity, facility supply crosses the sewing and hardware assembly boundary a
 - Amount rule: Record the dedicated meter value or an allocated share of a reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -437,7 +439,7 @@ Compressed air, facility supply crosses the sewing and hardware assembly boundar
 - Amount rule: Record the delivered or metered volume at the declared pressure and measurement condition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -467,7 +469,7 @@ Assembled unfinished saddlery or harness is the separately recorded intermediate
 - Amount rule: Record the weighed or batch-reconciled mass transferred to the next process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -485,7 +487,7 @@ Waste polyester sewing thread leaves the sewing and hardware assembly process as
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -500,7 +502,7 @@ Rejected stainless steel saddlery hardware leaves the sewing and hardware assemb
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -515,7 +517,7 @@ Waste waterborne polyurethane adhesive leaves the sewing and hardware assembly p
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_hardware_records`
@@ -542,7 +544,7 @@ Assembled unfinished saddlery or harness crosses the edge treatment, surface fin
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -557,7 +559,7 @@ Waterborne acrylic leather edge coating crosses the edge treatment, surface fini
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -572,7 +574,7 @@ Waterborne polyurethane leather topcoat crosses the edge treatment, surface fini
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -587,7 +589,7 @@ Isopropanol crosses the edge treatment, surface finishing and drying boundary as
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -602,7 +604,7 @@ Process water crosses the edge treatment, surface finishing and drying boundary 
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -617,7 +619,7 @@ Electricity, facility supply crosses the edge treatment, surface finishing and d
 - Amount rule: Record the dedicated meter value or an allocated share of a reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_utility_records`
@@ -632,7 +634,7 @@ Natural gas crosses the edge treatment, surface finishing and drying boundary as
 - Amount rule: Record the dedicated meter value or an allocated share of a reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_utility_records`
@@ -662,7 +664,7 @@ Finished unpacked saddlery or harness is the separately recorded intermediate ou
 - Amount rule: Record the weighed or batch-reconciled mass transferred to the next process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -680,7 +682,7 @@ Waste waterborne acrylic leather edge coating leaves the edge treatment, surface
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -695,7 +697,7 @@ Waste waterborne polyurethane leather topcoat leaves the edge treatment, surface
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -710,7 +712,7 @@ Waste isopropanol cleaning solvent leaves the edge treatment, surface finishing 
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -725,7 +727,7 @@ Aqueous leather surface-finishing wastewater leaves the edge treatment, surface 
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_finishing_material_records`
@@ -743,7 +745,7 @@ Isopropanol, to air leaves the edge treatment, surface finishing and drying proc
 - Amount rule: Calculate from the measured isopropanol input, separately measured recovery and waste quantities, and any direct emission measurement; document the solvent balance.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing_emission_records`
@@ -758,7 +760,7 @@ Carbon dioxide, fossil, to air leaves the edge treatment, surface finishing and 
 - Amount rule: Calculate from measured natural-gas energy and a source-appropriate, cited emission factor or use a direct stack measurement; retain the calculation record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing_emission_records`
@@ -773,7 +775,7 @@ Nitrogen dioxide, to air leaves the edge treatment, surface finishing and drying
 - Amount rule: Calculate from measured natural-gas energy and a source-appropriate, cited emission factor or use a direct stack measurement; retain the calculation record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_finishing_emission_records`
@@ -795,7 +797,7 @@ Finished unpacked saddlery or harness crosses the final inspection and packaging
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -810,7 +812,7 @@ Electricity, facility supply crosses the final inspection and packaging boundary
 - Amount rule: Record the dedicated meter value or an allocated share of a reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -825,7 +827,7 @@ Paper hangtag crosses the final inspection and packaging boundary as one separat
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -840,7 +842,7 @@ Low-density polyethylene protective bag crosses the final inspection and packagi
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -855,7 +857,7 @@ Corrugated paperboard shipping carton crosses the final inspection and packaging
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -870,7 +872,7 @@ Polypropylene packing tape crosses the final inspection and packaging boundary a
 - Amount rule: Record the weighed, invoiced or stock-reconciled quantity crossing this process boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -895,12 +897,14 @@ No direct exchanges of this flow type are expected; document any exception as a 
 
 The conforming finished reference product leaves the reporting facility after inspection. Its net product mass excludes hangtag, protective bag, carton and tape mass.
 
+Output measurement — Fixed at 1 kg net mass of conforming finished product; packaging mass is excluded.
+
 - Selected flow: Saddlery and harness, for any animal, of any material `850d448a-711c-4151-8745-7aece3fc2acb`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed at 1 kg net mass of conforming finished product; packaging mass is excluded.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_reference_output_records`
@@ -918,7 +922,7 @@ Waste corrugated paperboard leaves the final inspection and packaging process as
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -933,7 +937,7 @@ Waste low-density polyethylene film leaves the final inspection and packaging pr
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -948,7 +952,7 @@ Waste polypropylene packing tape leaves the final inspection and packaging proce
 - Amount rule: Record the weighed or container-reconciled quantity leaving the process and its actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net mass of conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -971,16 +975,18 @@ No direct exchanges of this flow type are expected; document any exception as a 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_cutting_records` | `material_cutting` | material, electricity, intermediate and offcut rows | purchase/stock, cutting batch, submeter and waste records | flow name; material specification; opening/closing stock; purchases; batch issue; output; waste; kWh; timestamp | reconcile stock and batch issues; weigh output/offcuts; read meter or allocate reconciled meter | kg; kWh | each batch, aggregated monthly | same reporting period as reference output | reporting facility | sum atomic rows, then divide by conforming reference-product mass | calibration, invoices, stock ledger, batch sheet, meter record and waste ticket |
-| `cp_assembly_hardware_records` | `assembly_hardware` | thread, each hardware item, adhesive, electricity, compressed air, intermediate and waste rows | bill of materials, issue/return, machine, meter and waste records | atomic item; alloy/formulation; quantity; mass; batch; machine time; kWh; m3; waste; destination | reconcile BOM with issue/return and batch output; separately meter or allocate utilities | kg; kWh; m3 | each batch, aggregated monthly | same reporting period | reporting facility | sum by atomic flow and normalize to reference mass | approved BOM, supplier specification, batch record, meter record and waste ticket |
-| `cp_surface_finishing_material_records` | `surface_finishing` | coating, solvent, water, intermediate and waste/wastewater rows | formulation, issue/return, batch, water meter and waste records | formulation; solids; input mass; returned mass; water; output; waste; wastewater; destination | reconcile issued and returned chemicals; weigh waste; meter water; document route applicability | kg | each finishing batch | same reporting period | finishing area at reporting facility | sum each atomic flow and normalize to reference mass | supplier SDS/specification, batch sheet, water record, waste manifest and wastewater record |
-| `cp_surface_finishing_utility_records` | `surface_finishing` | electricity and natural-gas rows | submeter, gas invoice and equipment log | kWh; gas volume; calorific value; MJ; machine time; batch; timestamp | read submeter and gas meter; convert gas using period supplier calorific value | kWh; MJ | each batch or meter interval, aggregated monthly | same reporting period | finishing/drying equipment | direct sum or causal allocation documented by machine time | meter calibration, invoices and equipment logs |
-| `cp_surface_finishing_emission_records` | `surface_finishing` | isopropanol, fossil CO2 and nitrogen dioxide air rows | solvent balance, stack measurement or emission-factor calculation | measured inputs; recovery; waste; retained mass; gas MJ; factor; measured concentration; flow; duration | calculate solvent residual and combustion emissions or use direct measurement; cite every factor | kg | each campaign or reporting period | same reporting period | finishing/drying emission points | aggregate each chemical species separately | calculation sheet, factor citation, sampling report and mass-balance closure |
-| `cp_final_packaging_records` | `final_inspection_packaging` | unpacked product, electricity, each package component and package waste | inspection, packaging BOM, issue/return, meter and waste records | accepted/rejected mass; packaging item; issued/returned mass; kWh; waste; destination | reconcile accepted output and each packaging component; weigh package waste; read or allocate electricity meter | kg; kWh | each batch, aggregated monthly | same reporting period | inspection and packing area | sum atomic rows and normalize to accepted net product mass | inspection release, packaging specification, stock record, meter record and waste ticket |
+| `cp_material_cutting_records` | `material_cutting` | material, electricity, intermediate and offcut rows | purchase/stock, cutting batch, submeter and waste records | flow name; material specification; opening/closing stock; purchases; batch issue; output; waste; kWh; timestamp | reconcile stock and batch issues; weigh output/offcuts; read meter or allocate reconciled meter. sum atomic rows, then divide by conforming reference-product mass | kg; kWh | each batch, aggregated monthly | same reporting period as reference output | reporting facility | per 1 kg reference flow | calibration, invoices, stock ledger, batch sheet, meter record and waste ticket |
+| `cp_assembly_hardware_records` | `assembly_hardware` | thread, each hardware item, adhesive, electricity, compressed air, intermediate and waste rows | bill of materials, issue/return, machine, meter and waste records | atomic item; alloy/formulation; quantity; mass; batch; machine time; kWh; m3; waste; destination | reconcile BOM with issue/return and batch output; separately meter or allocate utilities. sum by atomic flow and normalize to reference mass | kg; kWh; m3 | each batch, aggregated monthly | same reporting period | reporting facility | per 1 kg reference flow | approved BOM, supplier specification, batch record, meter record and waste ticket |
+| `cp_surface_finishing_material_records` | `surface_finishing` | coating, solvent, water, intermediate and waste/wastewater rows | formulation, issue/return, batch, water meter and waste records | formulation; solids; input mass; returned mass; water; output; waste; wastewater; destination | reconcile issued and returned chemicals; weigh waste; meter water; document route applicability. sum each atomic flow and normalize to reference mass | kg | each finishing batch | same reporting period | finishing area at reporting facility | per 1 kg reference flow | supplier SDS/specification, batch sheet, water record, waste manifest and wastewater record |
+| `cp_surface_finishing_utility_records` | `surface_finishing` | electricity and natural-gas rows | submeter, gas invoice and equipment log | kWh; gas volume; calorific value; MJ; machine time; batch; timestamp | read submeter and gas meter; convert gas using period supplier calorific value. direct sum or causal allocation documented by machine time | kWh; MJ | each batch or meter interval, aggregated monthly | same reporting period | finishing/drying equipment | per 1 kg reference flow | meter calibration, invoices and equipment logs |
+| `cp_surface_finishing_emission_records` | `surface_finishing` | isopropanol, fossil CO2 and nitrogen dioxide air rows | solvent balance, stack measurement or emission-factor calculation | measured inputs; recovery; waste; retained mass; gas MJ; factor; measured concentration; flow; duration | calculate solvent residual and combustion emissions or use direct measurement; cite every factor. aggregate each chemical species separately | kg | each campaign or reporting period | same reporting period | finishing/drying emission points | per 1 kg reference flow | calculation sheet, factor citation, sampling report and mass-balance closure |
+| `cp_final_packaging_records` | `final_inspection_packaging` | unpacked product, electricity, each package component and package waste | inspection, packaging BOM, issue/return, meter and waste records | accepted/rejected mass; packaging item; issued/returned mass; kWh; waste; destination | reconcile accepted output and each packaging component; weigh package waste; read or allocate electricity meter. sum atomic rows and normalize to accepted net product mass | kg; kWh | each batch, aggregated monthly | same reporting period | inspection and packing area | per 1 kg reference flow | inspection release, packaging specification, stock record, meter record and waste ticket |
 | `cp_reference_output_records` | `final_inspection_packaging` | reference product | final release and net-mass records | product subtype; qualifiers; accepted units; net mass; packaging tare; batch; date | weigh conforming product before packaging and reconcile with final release records | kg | each released batch | same reporting period | reporting facility | sum accepted net mass; normalize to exactly 1 kg | calibrated scale record, batch release and declared qualifiers |
 
 ### Calculation Rules

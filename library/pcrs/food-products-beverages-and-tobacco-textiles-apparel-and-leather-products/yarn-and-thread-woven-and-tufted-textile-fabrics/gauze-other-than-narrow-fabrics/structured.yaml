@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net dry mass of saleable gauze fabric, excluding paperboard core, film, carton, pallet and all other packaging tare"
   how_well: "Standing/ground and crossing/doup warp construction with weft passing through the formed loops; finished width greater than 30 cm; declared fibre composition, mass per unit area, moisture/conditioning basis, colour and finish state; passes the producer's saleable quality specification"
   how_long_or_cycle: "One factory-gate delivery of the declared production lot; no use-stage service life is claimed"
-  reference_flow_link: "The reference amount below realizes this functional unit on a net-product-mass basis"
+  reference_flow_link: "reference_gauze_output"
 system_boundary:
   rules:
     - rule_id: boundary_received_yarn_to_gate
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Fibre and yarn production, purchased electricity, purchased steam or heat, fuels, chemicals, water supply, packaging and external waste treatment require geographically and technologically representative upstream datasets"
   disclosure: "Declare fibre and yarn origin, weave and width, finish-state route, outsourced operations, internal intermediate transfers, utility route, wastewater route, packaging tare, cut-off decisions, allocation decisions and unresolved data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg net dry saleable gauze fabric"
+  reference_amount: "1"
   product_flow_ref:
     name: "Woven gauze fabric, other than narrow fabric, dry and saleable at factory gate"
     uuid: ""
@@ -206,7 +206,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -225,7 +225,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,12 +240,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers winding, warping and beaming equipment."
           amount:
-            expression: "Submetered electricity or allocated main-meter electricity for yarn preparation"
+            expression: "Submetered electricity or allocated main-meter electricity for yarn preparation. Retain the process rate (per kg prepared warp and weft issued to weaving) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared warp and weft issued to weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yarn_preparation
@@ -266,12 +266,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The full-width warp beam is the measured intermediate product passed to sizing or directly to weaving."
           amount:
-            expression: "Conditioned mass of warp yarn on the beam, excluding reusable beam hardware"
+            expression: "Conditioned mass of warp yarn on the beam, excluding reusable beam hardware. Retain the process rate (per kg prepared warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yarn_preparation
@@ -286,12 +286,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Broken, tangled and unusable yarn removed during winding, warping and beaming leaves the process as textile waste."
           amount:
-            expression: "Weighed waste by lot, excluding yarn returned to the same process before normalization"
+            expression: "Weighed waste by lot, excluding yarn returned to the same process before normalization. Retain the process rate (per kg prepared warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yarn_preparation
@@ -311,12 +311,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The prepared warp beam enters sizing only when the declared route applies size at the reporting site."
           amount:
-            expression: "Conditioned warp mass charged to the sizing range"
+            expression: "Conditioned warp mass charged to the sizing range. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -330,12 +330,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Corn starch is recorded separately when it is an actual constituent of the applied warp-size formulation."
           amount:
-            expression: "As-used starch mass from batch recipe and issue record"
+            expression: "As-used starch mass from batch recipe and issue record. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_warp_sizing
@@ -349,12 +349,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Polyvinyl alcohol is a distinct conditional exchange and is not combined with starch or other sizing agents."
           amount:
-            expression: "As-used PVA mass from batch recipe and issue record; zero only when confirmed absent"
+            expression: "As-used PVA mass from batch recipe and issue record; zero only when confirmed absent. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_warp_sizing
@@ -368,12 +368,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied make-up water added to the size preparation and application system is measured separately from cooling, domestic and internally recovered water."
           amount:
-            expression: "Metered external make-up water supplied to sizing; report internally recovered water separately and do not add it to this product exchange"
+            expression: "Metered external make-up water supplied to sizing; report internally recovered water separately and do not add it to this product exchange. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -388,12 +388,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers size preparation, pumps, drives and controls."
           amount:
-            expression: "Submetered sizing electricity or documented allocation from a common meter"
+            expression: "Submetered sizing electricity or documented allocation from a common meter. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -408,12 +408,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam transferred to the sizing range is one thermal product exchange; its upstream source is purchased steam or the conditional on-site thermal-supply process."
           amount:
-            expression: "Metered steam delivered to size cooking and beam drying, with condensate treatment disclosed"
+            expression: "Metered steam delivered to size cooking and beam drying, with condensate treatment disclosed. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -433,12 +433,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The sized warp beam is transferred to gauze weaving with size add-on and dry mass recorded."
           amount:
-            expression: "Conditioned mass of warp plus retained dry size, excluding reusable beam hardware"
+            expression: "Conditioned mass of warp plus retained dry size, excluding reusable beam hardware. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -453,12 +453,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Discarded size liquor and sizing-equipment wash water leave as a specific wastewater stream before treatment."
           amount:
-            expression: "Metered or tank-volume-derived wastewater sent to treatment or external disposal"
+            expression: "Metered or tank-volume-derived wastewater sent to treatment or external disposal. Retain the process rate (per kg sized warp beam) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg sized warp beam"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_warp_sizing
@@ -479,12 +479,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "One prepared or sized warp-beam product enters the loom; the route qualifier states whether sizing occurred."
           amount:
-            expression: "Conditioned warp mass issued to gauze looms"
+            expression: "Conditioned warp mass issued to gauze looms. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -499,12 +499,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Weft yarn is inserted through loops formed by the crossing/doup and ground warp systems."
           amount:
-            expression: "Conditioned weft mass issued to the gauze looms"
+            expression: "Conditioned weft mass issued to the gauze looms. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -519,12 +519,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers the loom, take-up, let-off, controls and local material handling."
           amount:
-            expression: "Submetered loom-area electricity or documented machine-power allocation over the same production period"
+            expression: "Submetered loom-area electricity or documented machine-power allocation over the same production period. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -539,12 +539,12 @@ process_inventory:
           property_unit: "Standard volume / Nm3"
           description: "Compressed air is included only for an air-jet loom route and is not averaged with rapier, shuttle, projectile or water-jet routes."
           amount:
-            expression: "Metered compressed air delivered to air-jet looms, with pressure and standard conditions declared"
+            expression: "Metered compressed air delivered to air-jet looms, with pressure and standard conditions declared. Retain the process rate (per kg greige gauze from air-jet looms) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg greige gauze from air-jet looms"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -558,12 +558,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied make-up water is included only when a water-jet loom actually supplies the weft-insertion jet; internally recirculated water is disclosed separately."
           amount:
-            expression: "Metered external make-up water supplied to water-jet looms; retain internally recirculated water as a separate raw field without adding it to this exchange"
+            expression: "Metered external make-up water supplied to water-jet looms; retain internally recirculated water as a separate raw field without adding it to this exchange. Retain the process rate (per kg greige gauze from water-jet looms) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg greige gauze from water-jet looms"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -583,12 +583,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Greige gauze is the loom-state product with the required ground and crossing/doup warp construction."
           amount:
-            expression: "Conditioned mass leaving gauze looms before wet preparation or final inspection"
+            expression: "Conditioned mass leaving gauze looms before wet preparation or final inspection. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -604,12 +604,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Broken ends, loom start-up cloth, selvedge waste and unusable greige sections leave as one measured weaving-waste stream only when physically collected together."
           amount:
-            expression: "Weighed waste removed from gauze looms and not returned to the same production lot"
+            expression: "Weighed waste removed from gauze looms and not returned to the same production lot. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -623,12 +623,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Water discharged from water-jet weaving is a route-specific wastewater flow and is absent from dry-loom routes."
           amount:
-            expression: "Metered discharge from water-jet loom circulation and purge systems"
+            expression: "Metered discharge from water-jet loom circulation and purge systems. Retain the process rate (per kg greige gauze from water-jet looms) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg greige gauze from water-jet looms"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gauze_weaving
@@ -643,12 +643,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Measured textile dust emitted beyond capture equipment is recorded as a direct air emission, not as a product or waste flow."
           amount:
-            expression: "Stack or room-exhaust measurement over the production period; include only releases crossing the environment boundary"
+            expression: "Stack or room-exhaust measurement over the production period; include only releases crossing the environment boundary. Retain the process rate (per kg greige gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg greige gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_gauze_weaving
@@ -666,12 +666,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Greige gauze enters only when the declared route removes size or natural and processing impurities at the reporting site."
           amount:
-            expression: "Conditioned mass charged to the desizing and scouring line"
+            expression: "Conditioned mass charged to the desizing and scouring line. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -686,12 +686,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied make-up process water for desizing, scouring, washing and neutralisation is measured at the line boundary; internally recovered water is tracked separately."
           amount:
-            expression: "Metered external make-up water supplied to the line; retain internally recovered water as a separate raw field without adding it to this exchange"
+            expression: "Metered external make-up water supplied to the line; retain internally recovered water as a separate raw field without adding it to this exchange. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -706,12 +706,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam transferred to wet preparation is recorded separately from electricity and direct fuel."
           amount:
-            expression: "Metered steam delivered to desizing, scouring and washing, with condensate return disclosed"
+            expression: "Metered steam delivered to desizing, scouring and washing, with condensate return disclosed. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -725,12 +725,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers bath circulation, washing, dosing, extraction and controls."
           amount:
-            expression: "Submetered electricity for the applicable wet-preparation campaign"
+            expression: "Submetered electricity for the applicable wet-preparation campaign. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -745,12 +745,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sodium hydroxide is recorded as a separate chemical when used for alkaline scouring."
           amount:
-            expression: "Active sodium-hydroxide mass calculated from batch issue and solution concentration"
+            expression: "Active sodium-hydroxide mass calculated from batch issue and solution concentration. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_desizing_scouring
@@ -765,12 +765,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "An amylase enzyme preparation is recorded only when starch or modified-starch size is removed by the declared enzymatic-desizing route."
           amount:
-            expression: "As-used enzyme-preparation mass from the approved recipe and issue record; retain enzyme activity and formulation concentration as quality evidence"
+            expression: "As-used enzyme-preparation mass from the approved recipe and issue record; retain enzyme activity and formulation concentration as quality evidence. Retain the process rate (per kg prepared gauze from enzymatic starch desizing) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared gauze from enzymatic starch desizing"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_desizing_scouring
@@ -785,12 +785,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "The biodegradable nonionic surfactant is an atomic formulation constituent and is included only when present in the actual recipe."
           amount:
-            expression: "Active surfactant mass from formulation, concentration and batch issue record"
+            expression: "Active surfactant mass from formulation, concentration and batch issue record. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_desizing_scouring
@@ -805,12 +805,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Acetic acid is recorded separately when it neutralises residual alkali after scouring."
           amount:
-            expression: "Active acetic-acid mass from batch issue and concentration record"
+            expression: "Active acetic-acid mass from batch issue and concentration record. Retain the process rate (per kg prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_desizing_scouring
@@ -830,12 +830,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Prepared gauze leaves after desizing, scouring, washing, neutralisation and mechanical water extraction."
           amount:
-            expression: "Wet mass and separately determined dry textile mass transferred to sale finishing, bleaching or dyeing"
+            expression: "Wet mass and separately determined dry textile mass transferred to sale finishing, bleaching or dyeing. Retain the process rate (per kg dry prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -851,12 +851,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Spent baths and wash water from wet preparation leave as a measured wastewater stream before treatment."
           amount:
-            expression: "Metered discharge from applicable baths, washes and purges"
+            expression: "Metered discharge from applicable baths, washes and purges. Retain the process rate (per kg dry prepared gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry prepared gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_desizing_scouring
@@ -877,12 +877,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Prepared gauze enters this mutually gated route only when peroxide bleaching is declared."
           amount:
-            expression: "Dry textile mass charged to the peroxide-bleaching line"
+            expression: "Dry textile mass charged to the peroxide-bleaching line. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -897,12 +897,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied make-up water for bleaching, washing and neutralisation is measured independently of water used in preceding steps; internally recovered water is tracked separately."
           amount:
-            expression: "Metered external make-up water supplied to the bleaching line; retain internally recovered water as a separate raw field without adding it to this exchange"
+            expression: "Metered external make-up water supplied to the bleaching line; retain internally recovered water as a separate raw field without adding it to this exchange. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -917,12 +917,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam transferred to the bleaching line is recorded as one thermal product flow."
           amount:
-            expression: "Metered steam delivered to heating and washing, with condensate return disclosed"
+            expression: "Metered steam delivered to heating and washing, with condensate return disclosed. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -936,12 +936,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers circulation, dosing, washing, extraction and controls."
           amount:
-            expression: "Submetered electricity for the peroxide-bleaching campaign"
+            expression: "Submetered electricity for the peroxide-bleaching campaign. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -956,12 +956,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Hydrogen peroxide is the declared bleaching agent and is not combined with chlorine-based alternatives."
           amount:
-            expression: "Active hydrogen-peroxide mass from purchased-solution concentration and batch issue record"
+            expression: "Active hydrogen-peroxide mass from purchased-solution concentration and batch issue record. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_peroxide_bleaching
@@ -976,12 +976,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sodium hydroxide used to establish the bleaching bath alkalinity is measured separately."
           amount:
-            expression: "Active sodium-hydroxide mass from concentration and batch issue record"
+            expression: "Active sodium-hydroxide mass from concentration and batch issue record. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_peroxide_bleaching
@@ -995,12 +995,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Acetic acid is included when used for post-bleach neutralisation."
           amount:
-            expression: "Active acetic-acid mass from concentration and batch issue record"
+            expression: "Active acetic-acid mass from concentration and batch issue record. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_peroxide_bleaching
@@ -1020,12 +1020,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Bleached gauze leaves the line with dry textile mass, residual moisture and whiteness specification recorded."
           amount:
-            expression: "Wet mass and separately determined dry textile mass transferred to drying or further finishing"
+            expression: "Wet mass and separately determined dry textile mass transferred to drying or further finishing. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -1041,12 +1041,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Spent bleaching bath, wash water and neutralisation rinse leave as a specific wastewater stream before treatment."
           amount:
-            expression: "Metered discharge from the peroxide-bleaching and wash sequence"
+            expression: "Metered discharge from the peroxide-bleaching and wash sequence. Retain the process rate (per kg dry bleached gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry bleached gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_peroxide_bleaching
@@ -1067,12 +1067,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Prepared or bleached cellulosic gauze enters only when a reactive piece-dyed product state is declared."
           amount:
-            expression: "Dry textile mass charged to the declared dye lot"
+            expression: "Dry textile mass charged to the declared dye lot. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1087,12 +1087,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied make-up water for dye application, fixation and washing is measured for the declared dye lot; internally recovered water is tracked separately."
           amount:
-            expression: "Metered external make-up water supplied to the dye bath and wash sequence; retain internally recovered water as a separate raw field without adding it to this exchange"
+            expression: "Metered external make-up water supplied to the dye bath and wash sequence; retain internally recovered water as a separate raw field without adding it to this exchange. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1107,12 +1107,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam transferred to dyeing and washing is separated from electricity and direct fuel."
           amount:
-            expression: "Metered steam delivered to dyeing, fixation and washing, with condensate return disclosed"
+            expression: "Metered steam delivered to dyeing, fixation and washing, with condensate return disclosed. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1126,12 +1126,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers dosing, liquor circulation, washing, extraction and controls."
           amount:
-            expression: "Submetered electricity for the declared reactive-dye campaign"
+            expression: "Submetered electricity for the declared reactive-dye campaign. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1146,12 +1146,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sodium chloride is a distinct conditional electrolyte input and is never combined with dye or alkali."
           amount:
-            expression: "As-used sodium-chloride mass from recipe and batch issue record"
+            expression: "As-used sodium-chloride mass from recipe and batch issue record. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reactive_dyeing
@@ -1165,12 +1165,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sodium carbonate is recorded separately when used to establish fixation alkalinity."
           amount:
-            expression: "As-used sodium-carbonate mass from recipe and batch issue record"
+            expression: "As-used sodium-carbonate mass from recipe and batch issue record. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_reactive_dyeing
@@ -1190,12 +1190,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Dyed gauze leaves with colour identity, shade, dry mass and residual moisture recorded."
           amount:
-            expression: "Wet mass and separately determined dry textile mass transferred to drying"
+            expression: "Wet mass and separately determined dry textile mass transferred to drying. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1211,12 +1211,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Spent dye bath, fixation liquor and wash water leave as a specific wastewater stream before treatment."
           amount:
-            expression: "Metered discharge from dye application, fixation and washing"
+            expression: "Metered discharge from dye application, fixation and washing. Retain the process rate (per kg dry dyed gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry dyed gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reactive_dyeing
@@ -1237,12 +1237,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Prepared, bleached or dyed wet gauze enters with route identity and dry textile mass preserved."
           amount:
-            expression: "Wet mass entering mechanical extraction or drying, with dry textile mass separately determined"
+            expression: "Wet mass entering mechanical extraction or drying, with dry textile mass separately determined. Retain the process rate (per kg dry finished gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry finished gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_finishing
@@ -1257,12 +1257,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers hydroextraction, drives, fans, controls and heat-setting equipment."
           amount:
-            expression: "Submetered electricity over the applicable drying and heat-setting campaign"
+            expression: "Submetered electricity over the applicable drying and heat-setting campaign. Retain the process rate (per kg dry finished gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry finished gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_finishing
@@ -1277,12 +1277,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam is recorded only when an indirect steam-heated dryer or stenter supplies heat to the declared route; it is not combined with direct-fired natural gas or another heat carrier."
           amount:
-            expression: "Metered steam delivered to the applicable dryer or stenter, with pressure, temperature and condensate return disclosed"
+            expression: "Metered steam delivered to the applicable dryer or stenter, with pressure, temperature and condensate return disclosed. Retain the process rate (per kg dry finished gauze from indirect steam drying) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry finished gauze from indirect steam drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_finishing
@@ -1297,12 +1297,12 @@ process_inventory:
           property_unit: "Net calorific energy / MJ"
           description: "Natural gas crosses the foreground boundary only when a direct-fired dryer or stenter burns gas in this process; purchased heat and on-site steam are recorded through their own routes."
           amount:
-            expression: "Metered gas volume converted with supplier net calorific value for the direct-fired equipment"
+            expression: "Metered gas volume converted with supplier net calorific value for the direct-fired equipment. Retain the process rate (per kg dry finished gauze from direct-fired drying) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry finished gauze from direct-fired drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_finishing
@@ -1323,12 +1323,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Dry finished gauze leaves with conditioned net mass, width, mass per area and finish state measured."
           amount:
-            expression: "Conditioned dry mass transferred to inspection and rolling"
+            expression: "Conditioned dry mass transferred to inspection and rolling. Retain the process rate (per kg dry finished gauze) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry finished gauze"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_finishing
@@ -1346,12 +1346,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Fossil carbon dioxide released by direct natural-gas combustion is recorded only for the direct-fired route."
           amount:
-            expression: "Stack measurement or calculated from metered natural-gas carbon content using a disclosed method"
+            expression: "Stack measurement or calculated from metered natural-gas carbon content using a disclosed method. Retain the process rate (per kg dry finished gauze from direct-fired drying) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry finished gauze from direct-fired drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_finishing
@@ -1365,12 +1365,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Nitrogen oxides released to air are kept separate from carbon dioxide and other stack emissions."
           amount:
-            expression: "Stack concentration multiplied by standardized dry-gas volume over the production period"
+            expression: "Stack concentration multiplied by standardized dry-gas volume over the production period. Retain the process rate (per kg dry finished gauze from direct-fired drying) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry finished gauze from direct-fired drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_finishing
@@ -1392,7 +1392,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1412,7 +1412,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1431,7 +1431,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1450,7 +1450,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1469,7 +1469,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1488,13 +1488,13 @@ process_inventory:
           name: "Woven gauze fabric, other than narrow fabric, dry and saleable at factory gate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the exact unresolved reference product flow; packaging tare is measured but not included in its mass."
+          description: "This is the exact unresolved reference product flow; packaging tare is measured but not included in its mass. Use the conditioned net mass of saleable gauze after deducting the tare of cores, film, cartons, pallets and other packaging."
           amount:
-            expression: "1 kg net conditioned gauze mass after subtracting core, film, carton, pallet and other packaging tare"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1515,7 +1515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1534,7 +1534,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1553,7 +1553,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net saleable gauze"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1574,12 +1574,12 @@ process_inventory:
           property_unit: "Net calorific energy / MJ"
           description: "Natural gas enters only when an on-site boiler supplies foreground steam; purchased steam excludes this internal fuel row."
           amount:
-            expression: "Metered boiler gas converted with supplier net calorific value"
+            expression: "Metered boiler gas converted with supplier net calorific value. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_thermal_supply
@@ -1594,12 +1594,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Externally supplied boiler make-up water is the product exchange; returned condensate is an internal loop quantity retained separately in the raw records."
           amount:
-            expression: "Metered external make-up water supplied to the boiler; disclose returned condensate separately and do not add it to this exchange"
+            expression: "Metered external make-up water supplied to the boiler; disclose returned condensate separately and do not add it to this exchange. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_supply
@@ -1613,12 +1613,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers boiler fans, pumps, controls and water preparation."
           amount:
-            expression: "Submetered boiler-house electricity over the steam-production period"
+            expression: "Submetered boiler-house electricity over the steam-production period. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_supply
@@ -1638,12 +1638,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Steam supplied internally is the measured product passed to sizing and wet-processing users."
           amount:
-            expression: "Metered delivered steam, with pressure, temperature and condensate-return basis declared"
+            expression: "Metered delivered steam, with pressure, temperature and condensate-return basis declared. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_supply
@@ -1658,12 +1658,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "Boiler blowdown leaves as a specific utility wastewater stream before treatment or discharge."
           amount:
-            expression: "Metered or calculated from blowdown events and vessel volume"
+            expression: "Metered or calculated from blowdown events and vessel volume. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_supply
@@ -1678,12 +1678,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Fossil carbon dioxide from on-site natural-gas combustion is separated from purchased-energy background emissions."
           amount:
-            expression: "Stack measurement or calculation from metered gas carbon content using a disclosed method"
+            expression: "Stack measurement or calculation from metered gas carbon content using a disclosed method. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_thermal_supply
@@ -1697,12 +1697,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Nitrogen oxides leaving the boiler stack are measured independently of carbon dioxide."
           amount:
-            expression: "Stack concentration multiplied by standardized dry-gas volume over the steam-production period"
+            expression: "Stack concentration multiplied by standardized dry-gas volume over the steam-production period. Retain the process rate (per kg steam supplied) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg steam supplied"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_thermal_supply
@@ -1720,12 +1720,12 @@ process_inventory:
           property_unit: "Energy / kWh"
           description: "Electricity powers equalisation, pumping, aeration, clarification, sludge dewatering and controls."
           amount:
-            expression: "Submetered treatment-plant electricity over the same wastewater volume and reporting period"
+            expression: "Submetered treatment-plant electricity over the same wastewater volume and reporting period. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -1740,12 +1740,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Ferric chloride is recorded only when it is the actual coagulation chemical used by the on-site plant."
           amount:
-            expression: "Active ferric-chloride mass from purchased solution concentration and dosing record"
+            expression: "Active ferric-chloride mass from purchased solution concentration and dosing record. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1760,12 +1760,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sodium hydroxide is a separate conditional input when used for pH control in wastewater treatment."
           amount:
-            expression: "Active sodium-hydroxide mass from concentration and dosing record"
+            expression: "Active sodium-hydroxide mass from concentration and dosing record. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1780,12 +1780,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "This physically combined mill effluent is measured at the treatment inlet; upstream sizing, weaving, preparation, bleaching and dyeing wastewater rows remain separately quantified and reconciled."
           amount:
-            expression: "Treatment-inlet flow meter total reconciled to each generating process and utility wastewater stream"
+            expression: "Treatment-inlet flow meter total reconciled to each generating process and utility wastewater stream. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -1806,12 +1806,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Sludge removed from treatment is a waste flow; its wet mass and dry-solids fraction are both retained."
           amount:
-            expression: "Weighed dewatered sludge with measured dry-solids fraction and disposition route"
+            expression: "Weighed dewatered sludge with measured dry-solids fraction and disposition route. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -1836,12 +1836,12 @@ process_inventory:
           property_unit: "Volume / m3"
           description: "The treated effluent volume crossing the site boundary to a freshwater receiving environment is an elementary water flow."
           amount:
-            expression: "Permitted discharge-flow meter total; use another receiving compartment as a separate row when applicable"
+            expression: "Permitted discharge-flow meter total; use another receiving compartment as a separate row when applicable. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -1855,12 +1855,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "BOD mass is calculated from a measured concentration and the matched discharged-water volume."
           amount:
-            expression: "Laboratory BOD concentration multiplied by matched effluent volume"
+            expression: "Laboratory BOD concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1874,12 +1874,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "COD mass is kept distinct from BOD and other water pollutants."
           amount:
-            expression: "Laboratory COD concentration multiplied by matched effluent volume"
+            expression: "Laboratory COD concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1893,12 +1893,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Total suspended solids are reported separately from oxygen-demand and nutrient indicators."
           amount:
-            expression: "Laboratory total-suspended-solids concentration multiplied by matched effluent volume"
+            expression: "Laboratory total-suspended-solids concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1912,12 +1912,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Total nitrogen mass is calculated from the matched laboratory result and discharged volume."
           amount:
-            expression: "Total-nitrogen concentration multiplied by matched effluent volume"
+            expression: "Total-nitrogen concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1931,12 +1931,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "Total phosphorus is reported as a separate elementary emission."
           amount:
-            expression: "Total-phosphorus concentration multiplied by matched effluent volume"
+            expression: "Total-phosphorus concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1950,12 +1950,12 @@ process_inventory:
           property_unit: "Mass / kg"
           description: "AOX is included only when measured or when chlorine-bearing inputs make it relevant; it is not merged with COD."
           amount:
-            expression: "AOX concentration multiplied by matched effluent volume"
+            expression: "AOX concentration multiplied by matched effluent volume. Retain the process rate (per m3 textile wastewater treated) and scale it to the finished reference flow under section 8."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 textile wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -1996,125 +1996,125 @@ dataset_production:
       flow_role: "yarn, electricity, prepared beam and yarn waste"
       record_type: "weigh tickets, ERP issues, submeters and waste logs"
       raw_fields: "yarn lot; fibre composition; gross/tare/net mass; conditioning basis; kWh; prepared-beam mass; waste mass"
-      collection_method: "Calibrated scales, supplier/ERP reconciliation, submeter or documented main-meter allocation"
+      collection_method: "Calibrated scales, supplier/ERP reconciliation, submeter or documented main-meter allocation. Sum matched records and normalize by conditioned prepared output and final reference mass."
       unit: "kg; kWh"
       frequency: "each lot and monthly meter close"
       temporal_coverage: "At least 12 representative months or the complete shorter campaign"
       site_scope: "All winding, warping and beaming equipment serving the declared output"
-      aggregation_rule: "Sum matched records and normalize by conditioned prepared output and final reference mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter calibration; lot genealogy; invoice/ERP reconciliation; missing-record log"
     - protocol_id: cp_warp_sizing
       process_id: "warp_sizing"
       flow_role: "warp, each size constituent, water, electricity, steam, sized beam and wastewater"
       record_type: "batch recipe, chemical issue, concentration, meters, mass and tank records"
       raw_fields: "warp mass; each chemical mass and concentration; water; kWh; steam; sized mass; effluent volume"
-      collection_method: "Recipe-to-issue reconciliation with calibrated meters and scales"
+      collection_method: "Recipe-to-issue reconciliation with calibrated meters and scales. Calculate active constituent mass separately; sum utilities; normalize by sized warp and reference output."
       unit: "kg; m3; kWh"
       frequency: "each sizing batch and monthly meter close"
       temporal_coverage: "Same period as sized warp used in declared gauze"
       site_scope: "All applicable sizing ranges"
-      aggregation_rule: "Calculate active constituent mass separately; sum utilities; normalize by sized warp and reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Recipe approval; concentration certificate; meter calibration; mass-balance review"
     - protocol_id: cp_gauze_weaving
       process_id: "gauze_weaving"
       flow_role: "warp, weft, loom utilities, greige gauze, waste, wastewater and dust"
       record_type: "loom production log, yarn issue, submeter, flow meter, waste scale and air test"
       raw_fields: "loom type; warp/weft mass; kWh; Nm3 air; m3 water; greige mass; waste; exhaust concentration and volume"
-      collection_method: "Lot-level loom records with route-specific meters or documented equipment allocation"
+      collection_method: "Lot-level loom records with route-specific meters or documented equipment allocation. Preserve route totals; normalize by conditioned greige output."
       unit: "kg; kWh; Nm3; m3"
       frequency: "each lot; utilities at least shift or monthly"
       temporal_coverage: "Representative campaign covering declared loom routes"
       site_scope: "All looms producing the declared gauze"
-      aggregation_rule: "Preserve route totals; normalize by conditioned greige output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Loom genealogy; calibration; downtime record; waste reconciliation; laboratory report"
     - protocol_id: cp_desizing_scouring
       process_id: "desizing_scouring"
       flow_role: "greige input, each chemical and enzyme preparation, water, steam, electricity, prepared gauze and wastewater"
       record_type: "batch sheet, issue records, formulation concentration or enzyme activity, meters, mass and effluent logs"
       raw_fields: "textile dry mass; each chemical or enzyme-preparation mass; concentration or activity; water; steam; kWh; output dry mass; wastewater"
-      collection_method: "Batch reconciliation and calibrated line meters"
+      collection_method: "Batch reconciliation and calibrated line meters. Keep each chemical or enzyme preparation atomic; sum utilities; normalize by dry prepared gauze."
       unit: "kg; m3; kWh"
       frequency: "each batch and monthly close"
       temporal_coverage: "Same wet-preparation campaigns as declared output"
       site_scope: "All desizing/scouring lines in scope"
-      aggregation_rule: "Keep each chemical or enzyme preparation atomic; sum utilities; normalize by dry prepared gauze"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Recipe version; formulation certificate or enzyme-activity evidence; meter calibration; inlet/output dry-mass test; effluent reconciliation"
     - protocol_id: cp_peroxide_bleaching
       process_id: "peroxide_bleaching"
       flow_role: "prepared input, peroxide, alkali, acid, water, steam, electricity, bleached gauze and wastewater"
       record_type: "batch sheet, chemical issues, meters, whiteness and mass tests"
       raw_fields: "input/output dry mass; active H2O2, NaOH and acetic acid; water; steam; kWh; wastewater"
-      collection_method: "Batch-level chemical and utility reconciliation"
+      collection_method: "Batch-level chemical and utility reconciliation. Keep chemicals atomic; normalize by dry bleached gauze."
       unit: "kg; m3; kWh"
       frequency: "each bleach batch and monthly close"
       temporal_coverage: "Same bleach campaigns as declared output"
       site_scope: "All peroxide-bleaching lines in scope"
-      aggregation_rule: "Keep chemicals atomic; normalize by dry bleached gauze"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Recipe and concentration evidence; calibration; whiteness test; wastewater log"
     - protocol_id: cp_reactive_dyeing
       process_id: "reactive_piece_dyeing"
       flow_role: "textile, each dye/auxiliary, water, steam, electricity, dyed gauze and wastewater"
       record_type: "colour recipe, issue records, meters, shade and mass tests"
       raw_fields: "Colour Index identity; formulation concentration; each chemical mass; textile dry mass; water; steam; kWh; wastewater"
-      collection_method: "Recipe-to-issue reconciliation and calibrated meters"
+      collection_method: "Recipe-to-issue reconciliation and calibrated meters. Never aggregate dyes or auxiliaries into a collection row; normalize by dry dyed gauze."
       unit: "kg; m3; kWh"
       frequency: "each dye lot and monthly close"
       temporal_coverage: "Same dye campaigns as declared output"
       site_scope: "Each declared reactive-dyeing line"
-      aggregation_rule: "Never aggregate dyes or auxiliaries into a collection row; normalize by dry dyed gauze"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved colour recipe; SDS/certificate; shade result; meter calibration; effluent log"
     - protocol_id: cp_drying_finishing
       process_id: "drying_heat_setting"
       flow_role: "wet textile, electricity, indirect steam, direct gas, dry textile and stack emissions"
       record_type: "dryer batch log, moisture tests, electricity, steam and gas meters, and stack reports"
       raw_fields: "wet/dry mass; kWh; steam mass and conditions; gas volume; net calorific value; stack concentrations and gas volume"
-      collection_method: "Matched batch, energy and emissions records"
+      collection_method: "Matched batch, energy and emissions records. Preserve indirect-steam, direct-fired and other separately declared heat routes; normalize by dry output."
       unit: "kg; kWh; MJ"
       frequency: "each campaign; fuel, steam and electricity monthly; stack per permit"
       temporal_coverage: "Representative period for each drying technology"
       site_scope: "Each dryer/stenter route in scope"
-      aggregation_rule: "Preserve indirect-steam, direct-fired and other separately declared heat routes; normalize by dry output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Moisture test; meter calibration; steam balance; fuel invoice; stack method and laboratory accreditation"
     - protocol_id: cp_final_finishing_packaging
       process_id: "inspection_rolling_packaging"
       flow_role: "inspected gauze, electricity, each packaging material, reference output and wastes"
       record_type: "inspection log, scales, packaging issues, meter and waste log"
       raw_fields: "width; length; mass/area; gross/tare/net mass; kWh; core, film and board mass; rejects and scraps"
-      collection_method: "Calibrated product and tare weighing with lot genealogy"
+      collection_method: "Calibrated product and tare weighing with lot genealogy. Sum net product only for reference flow; separately normalize every packaging and waste row."
       unit: "kg; cm; m; g/m2; kWh"
       frequency: "each saleable roll or batch and monthly reconciliation"
       temporal_coverage: "Complete declared output period"
       site_scope: "All inspection, rolling and packaging lines"
-      aggregation_rule: "Sum net product only for reference flow; separately normalize every packaging and waste row"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; width and mass/area test; inspection release; packaging bill and waste receipts"
     - protocol_id: cp_thermal_supply
       process_id: "thermal_supply"
       flow_role: "gas, feedwater, electricity, steam, blowdown and stack emissions"
       record_type: "fuel, water, electricity and steam meters; fuel certificate; stack tests"
       raw_fields: "gas volume; NCV; feedwater; condensate return; kWh; steam mass/conditions; blowdown; stack results"
-      collection_method: "Calibrated utility meters and permit-compliant stack measurement"
+      collection_method: "Calibrated utility meters and permit-compliant stack measurement. Calculate fuel energy from measured volume and NCV; normalize by delivered steam and final output."
       unit: "MJ; m3; kWh; kg"
       frequency: "continuous or monthly; stack per permit"
       temporal_coverage: "Same period as consuming processes"
       site_scope: "Boiler units supplying foreground steam"
-      aggregation_rule: "Calculate fuel energy from measured volume and NCV; normalize by delivered steam and final output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; supplier NCV; steam balance; stack report; blowdown log"
     - protocol_id: cp_wastewater_treatment
       process_id: "wastewater_treatment"
       flow_role: "inlet wastewater, electricity, each treatment chemical, discharged water, pollutants and sludge"
       record_type: "inlet/outlet flow, dosing, laboratory, electricity, sludge and disposal records"
       raw_fields: "m3; each chemical mass/concentration; kWh; pH; BOD; COD; TSS; TN; TP; AOX; sludge wet/dry mass"
-      collection_method: "Composite sampling matched to calibrated flow and dosing records"
+      collection_method: "Composite sampling matched to calibrated flow and dosing records. Concentration x matched volume; keep pollutant rows separate; normalize both per m3 and reference output."
       unit: "m3; kg; kWh; mg/L"
       frequency: "flow continuous; chemistry at permit frequency; monthly mass balance"
       temporal_coverage: "Same period as generating wet operations"
       site_scope: "Entire on-site treatment system and declared outfalls"
-      aggregation_rule: "Concentration x matched volume; keep pollutant rows separate; normalize both per m3 and reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Accredited laboratory; chain of custody; flow-meter calibration; permit; sludge receipt; inlet/outlet reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
       applies_to: "every inventory row"
-      rule: "Normalized amount = period amount attributable to declared route / net kg saleable gauze from the same route and period."
+      rule: "Normalized amount = period amount attributable to declared route / net kg saleable gauze from the same route and period. For a process rate, multiply by the matched quantity attributable to the route (kg of the specified textile output, kg of steam supplied or m3 of wastewater treated) before dividing by the same period’s net saleable gauze mass. Keep the local rate for process checks. Do not rescale a value already stated per kg of net saleable gauze."
       inputs:
         - "Matched flow record"
         - "route allocation"
@@ -2276,18 +2276,18 @@ data_sources:
     used_for: "Functional unit and reference flow, system boundary, company-specific data, allocation hierarchy, data quality, reporting and verification/validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a941acec3c6210773fcebcc3ecd96a44e3da939c3b6f08566e5f0db3281721c5"
+  source_sha256: "sha256:a0d16af0f119c925fb601a94ace91ee38203d3946110c2af199b585f271799e4"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7749"
+    - unit_id: "normative_7656"
       family: "system_boundary"
       span:
         start:
-          offset: 7749
+          offset: 7656
           line: 65
           column: 1
         end:
-          offset: 10633
+          offset: 10540
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Warp and weft yarn received at the gauze-manufacturing site, with fibre composition, supplier, mass, moisture basis and upstream dataset references declared |\n| starting_condition_role | Upstream product input to the foreground gauze-manufacturing system |\n| product_classification_scope | Woven gauze fabric in the piece, CPC 3.0 26860 classification context; wider than 30 cm; not a made-up or medical article |\n| recursive_input_rule | If purchased gauze of the same category is processed, record it as a separate upstream product input with its own dataset; do not silently merge its mass or upstream burdens with site-produced gauze |\n| upstream_dataset_requirement | Fibre and yarn production, purchased electricity, purchased steam or heat, fuels, chemicals, water supply, packaging and external waste treatment require geographically and technologically representative upstream datasets |\n| disclosure | Declare fibre and yarn origin, weave and width, finish-state route, outsourced operations, internal intermediate transfers, utility route, wastewater route, packaging tare, cut-off decisions, allocation decisions and unresolved data gaps |\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_received_yarn_to_gate` | foreground system | Include every operated step from yarn receipt through saleable gauze inspection/rolling and packaging, plus on-site utility generation and wastewater treatment; exclude fibre/yarn production from foreground but require upstream datasets. | `ifc-textile-ehs-2007`; `ec-ef-method-2021` |\n| `boundary_route_gate` | conditional manufacturing routes | Include sizing, wet preparation, bleaching, dyeing, heat setting, direct-fired drying, on-site steam generation and wastewater treatment only when the declared lot actually uses the operation; preserve separate route totals and never average mutually exclusive states or technologies. | `jrc-textiles-bref-2023`; `ifc-textile-ehs-2007` |\n| `boundary_packaging_tare` | reference output and packaging | Include packaging production and packaging losses in inventory, but exclude all packaging tare from the 1 kg reference-product mass. | `ec-ef-method-2021` |\n| `boundary_outsourced_steps` | outsourced processing | Include an outsourced operation through a specific upstream process dataset and transport where it lies between received yarn and the declared gate; disclose that it is outsourced and avoid duplicating site utility or emission records. | `ec-ef-method-2021` |\n| `boundary_post_gate_exclusion` | downstream stages | Exclude distribution after the factory gate, conversion into medical or made-up articles, sterilisation, use and end of life from this foreground package. | `unsd-cpc-3-0-2025`; `eu-cn-gauze-narrow-fabric-1989` |\n\n"
@@ -2307,11 +2307,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7749
+              offset: 7656
               line: 65
               column: 1
             end:
-              offset: 7770
+              offset: 7677
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -2327,15 +2327,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_75732"
+    - unit_id: "normative_83820"
       family: "allocation"
       span:
         start:
-          offset: 75732
+          offset: 83820
           line: 1552
           column: 1
         end:
-          offset: 77576
+          offset: 85664
           line: 1562
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared processes and utilities | Avoid allocation by subdividing independently metered yarn preparation, weaving, wet-processing, finishing, utility and treatment operations, or by expanding the system only when the substituted function is explicit and justified. | `ec-ef-method-2021` |\n| `allocation_physical_relation` | unavoidable shared burdens | When subdivision cannot remove a shared burden, use a measured physical causal relationship such as machine time, metered energy, bath volume, steam enthalpy or treated wastewater volume. Do not use net product mass merely because it is available if it does not drive the burden. | `ec-ef-method-2021` |\n| `allocation_economic_last` | residual multifunctionality | Use economic allocation only when no defensible physical relationship exists; disclose prices, period, currency, volatility and sensitivity, and do not mix economic and physical allocation for the same burden. | `ec-ef-method-2021` |\n| `allocation_internal_recycling` | yarn, size liquor, water, condensate and textile scrap returned within the system | Treat verified same-system reuse as an internal loop: record gross input, recovered amount, purge or loss and loop energy, but do not create a co-product credit for material returned to the same foreground system. | `ec-ef-method-2021`; `ifc-textile-ehs-2007` |\n| `allocation_external_scrap` | sold or transferred yarn, gauze, polymer, paperboard or sludge outputs | Keep each external output mass and disposition separate. Apply the chosen multifunctionality hierarchy consistently; no avoided-burden credit may be asserted without a documented substituted product and compatible downstream boundary. | `ec-ef-method-2021` |\n\n"
@@ -2355,11 +2355,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 75732
+              offset: 83820
               line: 1552
               column: 1
             end:
-              offset: 75772
+              offset: 83860
               line: 1552
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -2375,15 +2375,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_89403"
+    - unit_id: "normative_98087"
       family: "validation"
       span:
         start:
-          offset: 89403
+          offset: 98087
           line: 1601
           column: 1
         end:
-          offset: 92511
+          offset: 101195
           line: 1616
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | Confirm gauze/leno warp construction, width greater than 30 cm, net conditioned mass and excluded medical/made-up identities; fail if a broader fabric or medical product UUID is used. | `unsd-cpc-3-0-2025`; `eu-cn-gauze-narrow-fabric-1989` |\n| `validate_reference_uuid` | Tiangong identity | Before publication, require an exact Product flow UUID plus directly verified CPC 26860, English and Chinese baseName, Mass property UUID, unit-group UUID and reference unit from a `state_code=100` read; unresolved status fails publication but not candidate authoring. |  |\n| `validate_atomic_inventory` | every process inventory | Reject plural selectors or combined carriers. Require one physical or chemical exchange per card and a separate row for every actual dye, auxiliary, fuel, packaging material, waste and elementary emission. |  |\n| `validate_route_gates` | conditional processes | Reject averaging of mutually exclusive greige, bleached, dyed, loom, drying and thermal-supply routes; each included process must have an affirmative production record and each excluded route an explicit not-applicable basis. | `ifc-textile-ehs-2007`; `jrc-textiles-bref-2023` |\n| `validate_mass_balance` | textile chain | Reconcile conditioned yarn, retained size, intermediate transfers, saleable gauze, textile wastes and inventory change; investigate and disclose residuals. | `ec-ef-method-2021` |\n| `validate_packaging_tare` | reference output | Confirm reference mass excludes core, film, carton, pallet and other packaging while each consumed packaging component remains in inventory. | `ec-ef-method-2021` |\n| `validate_wet_finish_resource_qa` | boundary-compatible full woven-fabric-finishing route | Compare aggregate foreground totals, not individual steps, with IFC comparative ranges: electricity 0.5-1.5 kWh/kg, thermal energy 30-70 MJ/kg and water 50-100 L/kg woven fabric finished. These ranges come from limited installations and are QA flags only; explain deviations and never replace measured data. | `ifc-textile-ehs-2007` |\n| `validate_effluent_qa` | final on-site freshwater discharge | Compare representative discharge with the more stringent applicable permit or IFC guideline values, including pH 6-9, BOD 30 mg/L, COD 160 mg/L, TSS 50 mg/L, AOX 1 mg/L, total phosphorus 2 mg/L and total nitrogen 10 mg/L; report exceedance and do not convert the threshold into an inventory default. | `ifc-textile-ehs-2007` |\n| `validate_allocation` | shared burdens and external outputs | Require the documented hierarchy of subdivision/system expansion, physical causality and economic allocation; reject unexplained allocation and duplicate recycling credits. | `ec-ef-method-2021` |\n| `validate_evidence` | final foreground package | Verify coverage, precision, completeness, representativeness, consistency, reproducibility, sources and uncertainty through document review and model validation; retain access to underlying records. | `ec-ef-method-2021` |\n\n"
@@ -2403,11 +2403,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 89403
+              offset: 98087
               line: 1601
               column: 1
             end:
-              offset: 89425
+              offset: 98109
               line: 1601
               column: 23
           text: "## 9. Validation Rules"
@@ -2427,310 +2427,310 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_received_yarn_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 9086
+          offset: 8993
           line: 80
           column: 1
         end:
-          offset: 9428
+          offset: 9335
           line: 80
           column: 343
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 9429
+          offset: 9336
           line: 81
           column: 1
         end:
-          offset: 9827
+          offset: 9734
           line: 81
           column: 399
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_packaging_tare"
       identity_kind: "explicit"
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 9828
+          offset: 9735
           line: 82
           column: 1
         end:
-          offset: 10047
+          offset: 9954
           line: 82
           column: 220
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_outsourced_steps"
       identity_kind: "explicit"
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 10048
+          offset: 9955
           line: 83
           column: 1
         end:
-          offset: 10363
+          offset: 10270
           line: 83
           column: 316
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_post_gate_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 10364
+          offset: 10271
           line: 84
           column: 1
         end:
-          offset: 10631
+          offset: 10538
           line: 84
           column: 268
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 75845
+          offset: 83933
           line: 1556
           column: 1
         end:
-          offset: 76165
+          offset: 84253
           line: 1556
           column: 321
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 76166
+          offset: 84254
           line: 1557
           column: 1
         end:
-          offset: 76533
+          offset: 84621
           line: 1557
           column: 368
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_last"
       identity_kind: "explicit"
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 76534
+          offset: 84622
           line: 1558
           column: 1
         end:
-          offset: 76828
+          offset: 84916
           line: 1558
           column: 295
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 76829
+          offset: 84917
           line: 1559
           column: 1
         end:
-          offset: 77210
+          offset: 85298
           line: 1559
           column: 382
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_external_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 77211
+          offset: 85299
           line: 1560
           column: 1
         end:
-          offset: 77574
+          offset: 85662
           line: 1560
           column: 364
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 89498
+          offset: 98182
           line: 1605
           column: 1
         end:
-          offset: 89793
+          offset: 98477
           line: 1605
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 89794
+          offset: 98478
           line: 1606
           column: 1
         end:
-          offset: 90117
+          offset: 98801
           line: 1606
           column: 324
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 90118
+          offset: 98802
           line: 1607
           column: 1
         end:
-          offset: 90386
+          offset: 99070
           line: 1607
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validate_route_gates"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 90387
+          offset: 99071
           line: 1608
           column: 1
         end:
-          offset: 90716
+          offset: 99400
           line: 1608
           column: 330
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 90717
+          offset: 99401
           line: 1609
           column: 1
         end:
-          offset: 90940
+          offset: 99624
           line: 1609
           column: 224
     - pointer: "/validation_rules/5"
       rule_id: "validate_packaging_tare"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 90941
+          offset: 99625
           line: 1610
           column: 1
         end:
-          offset: 91154
+          offset: 99838
           line: 1610
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validate_wet_finish_resource_qa"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 91155
+          offset: 99839
           line: 1611
           column: 1
         end:
-          offset: 91583
+          offset: 100267
           line: 1611
           column: 429
     - pointer: "/validation_rules/7"
       rule_id: "validate_effluent_qa"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 91584
+          offset: 100268
           line: 1612
           column: 1
         end:
-          offset: 91974
+          offset: 100658
           line: 1612
           column: 391
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 91975
+          offset: 100659
           line: 1613
           column: 1
         end:
-          offset: 92235
+          offset: 100919
           line: 1613
           column: 261
     - pointer: "/validation_rules/9"
       rule_id: "validate_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 92236
+          offset: 100920
           line: 1614
           column: 1
         end:
-          offset: 92509
+          offset: 101193
           line: 1614
           column: 274
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 7749
+          offset: 7656
           line: 65
           column: 1
         end:
-          offset: 7770
+          offset: 7677
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7749"
+      unit_id: "normative_7656"
       source_span:
         start:
-          offset: 7798
+          offset: 7705
           line: 69
           column: 1
         end:
-          offset: 9013
+          offset: 8920
           line: 76
           column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_75732"
+      unit_id: "normative_83820"
       source_span:
         start:
-          offset: 75732
+          offset: 83820
           line: 1552
           column: 1
         end:
-          offset: 75772
+          offset: 83860
           line: 1552
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_89403"
+      unit_id: "normative_98087"
       source_span:
         start:
-          offset: 89403
+          offset: 98087
           line: 1601
           column: 1
         end:
-          offset: 89425
+          offset: 98109
           line: 1601
           column: 23
 projection_metadata:
@@ -2740,5 +2740,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a941acec3c6210773fcebcc3ecd96a44e3da939c3b6f08566e5f0db3281721c5"
-  generated_content_sha256: "sha256:8d6c3f9505f699900ea6208c60b7e582b384444f96b845d57dae5849ae732071"
+    sha256: "sha256:a0d16af0f119c925fb601a94ace91ee38203d3946110c2af199b585f271799e4"
+  generated_content_sha256: "sha256:795cddd9399819f92f5c3357d621509995668dce30940e72a60d3ae956107f85"

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 按所声明交付含湿状态计的 1 kg 合格织物 |
 | How well | 羊毛和动物细毛合计至少占质量的 85%；采用粗梳而非精梳纱线路线；产品符合所声明的组织、整理和质量规格 |
 | How long or cycle | 厂门放行的一个生产批次；不表示使用阶段的服务期限 |
-| reference_flow_link | 过程 `finishing_and_inspection` 的输出 `final_fabric_output` |
+| reference_flow_link | `final_fabric_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 含羊毛或动物细毛的重量达85%或85%以上的粗梳羊毛或粗梳动物细毛机织织物 `d5a61944-e4b9-4a9c-9b26-b2f2b413d7d0` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 羊毛和动物细毛质量分数；纤维物种；粗梳纱路线；织物组织和织法；幅宽和单位面积质量；颜色和整理；交付含湿状态；生产场址；生产期间；湿法整理路线；热力整理路线；包装纳入情况 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `finishing_and_inspection` 的输出 `final_fabric_output`
 
 ## 4. 计量与单位规则
 
@@ -97,13 +99,15 @@ sync_with: pcr.en-US.md
 
 该外购纱线建立所声明的起始条件。批次记录必须证明粗梳路线，且所得织物中羊毛和动物细毛合计含量至少为 85%。
 
+原始记录基准　每 kg 可上机纱线输出。
+
 - 选定流：Carded wool or carded fine animal hair yarn containing at least 85% wool or fine animal hair
 - 流属性/单位：Mass / kg
 - 数量规则：投入纱线准备批次的合格纱线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 可上机纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_mass`
 - 来源：`unsd-cpc-3-0`
@@ -112,13 +116,15 @@ sync_with: pcr.en-US.md
 
 仅在本过程中记录络筒、整经、适用时的上浆设备、通风和过程控制所消耗的计量电力。
 
+原始记录基准　每 kg 可上机纱线输出。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：纱线准备批次的计量或分摊电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 可上机纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
 - 来源：`eu-textiles-bat-2022`
@@ -135,13 +141,15 @@ sync_with: pcr.en-US.md
 
 该内部产品流记录准备后获准进入织造的纱线。
 
+原始记录基准　每个纱线准备批次。
+
 - 选定流：Prepared warp and weft yarn of carded wool or carded fine animal hair
 - 流属性/单位：Mass / kg
 - 数量规则：转移至织造的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个纱线准备批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -152,13 +160,15 @@ sync_with: pcr.en-US.md
 
 将织造前产生的纱头、损坏纱线和不可用纱线作为该独立废物流收集。
 
+原始记录基准　每 kg 可上机纱线输出。
+
 - 选定流：Carded wool or fine-animal-hair yarn waste
 - 流属性/单位：Mass / kg
 - 数量规则：离开纱线准备过程的纱线废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 可上机纱线输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_waste_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -175,13 +185,15 @@ sync_with: pcr.en-US.md
 
 该内部输入是从纱线准备转入的实测可上机纱线。
 
+原始记录基准　每 kg 坯布输出。
+
 - 选定流：Prepared warp and weft yarn of carded wool or carded fine animal hair
 - 流属性/单位：Mass / kg
 - 数量规则：投入织造批次的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -190,13 +202,15 @@ sync_with: pcr.en-US.md
 
 通过场址计量方法记录织机、适用时归属于织机的压缩空气制备、局部通风和织造控制用电。
 
+原始记录基准　每 kg 坯布输出。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：织造批次的计量或分摊电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
 - 来源：`eu-textiles-bat-2022`
@@ -213,13 +227,15 @@ sync_with: pcr.en-US.md
 
 该内部产品流是织造后、路线适用整理前的织物。
 
+原始记录基准　每个织造批次。
+
 - 选定流：Grey woven fabric of carded wool or carded fine animal hair containing at least 85% wool or fine animal hair
 - 流属性/单位：Mass / kg
 - 数量规则：转移至整理和检验的合格坯布实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个织造批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_mass`
 - 来源：`unsd-cpc-3-0`; `eu-textiles-bat-2022`
@@ -230,13 +246,15 @@ sync_with: pcr.en-US.md
 
 将布边、开机布、损坏机织物和修剪损失记录为一个成分特定的固体废物流；不得与纱线废料或废水合并。
 
+原始记录基准　每 kg 坯布输出。
+
 - 选定流：Woven-fabric offcuts of carded wool or carded fine animal hair
 - 流属性/单位：Mass / kg
 - 数量规则：离开织造过程的织物边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 坯布输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_waste_mass`
 - 来源：`eu-textiles-bat-2022`
@@ -258,7 +276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入整理和检验批次的坯布实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_mass`
@@ -273,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供给适用整理批次的计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meter`
@@ -288,7 +306,7 @@ sync_with: pcr.en-US.md
 - 数量规则：输送至适用整理批次的计量或发票蒸汽量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_meter`
@@ -303,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批准配方发料并依据化学品库存记录核实的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_issue_mass`
@@ -318,7 +336,7 @@ sync_with: pcr.en-US.md
 - 数量规则：整理和检验批次的计量或分摊电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meter`
@@ -333,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于适用整理批次的计量天然气消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_gas_meter`
@@ -351,12 +369,14 @@ sync_with: pcr.en-US.md
 
 这是全部适用整理和最终检验后的声明参考产品。
 
+产出计量　按合格产品质量归一化后的 1 kg。
+
 - 选定流：含羊毛或动物细毛的重量达85%或85%以上的粗梳羊毛或粗梳动物细毛机织织物 `d5a61944-e4b9-4a9c-9b26-b2f2b413d7d0`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按合格产品质量归一化后的 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -373,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用整理批次的计量废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_meter`
@@ -390,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于适用整理批次的化石二氧化碳实测排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格最终织物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_air_emission_mass`
@@ -411,15 +431,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_lot_mass` | `yarn_preparation`; `weaving`; `finishing_and_inspection` | yarn, grey fabric, accepted fabric | 地磅、校准秤、生产工单、物料清单、质量放行 | lot_id; material_id; fibre_species; carded_route; wool_fine_hair_fraction; gross_mass; accepted_mass; moisture_condition; timestamp | 将校准质量记录和质量放行与每个生产批次关联。 | kg | 每批 | 完整报告期间 | 全部范围内产线和外包步骤 | 按过程和批次汇总合格、发料、转移和不合格质量，再进行参考流归一化。 | 校准证书；供应商成分证据；批次质量放行；核对记录 |
-| `cp_electricity_meter` | `yarn_preparation`; `weaving`; `finishing_and_inspection` | medium-voltage electricity | 分表、生产电表，或带分摊记录的发票 | meter_id; start_reading; end_reading; timestamp; process_id; lot_id; allocation_driver | 有过程分表时读取分表；否则记录场址电表向机器或批次分摊的方法。 | kWh | 每批或每个计量间隔 | 完整报告期间 | 全部范围内设备 | 按过程汇总消耗；仅分摊有文件依据的共表余量。 | 电表校准或电费发票；分摊工作表 |
-| `cp_water_meter` | `finishing_and_inspection` | process water | 流量计和湿处理批次记录 | meter_id; start_reading; end_reading; lot_id; operation; reuse_volume; timestamp | 对每个适用湿法整理批次分别记录供水、回用水和循环水。 | m3 | 每批或每个计量间隔 | 完整报告期间 | 全部湿法整理线 | 按批次汇总外部净水输入，不与废水净额相抵。 | 流量计检查；水平衡；批次记录 |
-| `cp_steam_meter` | `finishing_and_inspection` | purchased steam | 蒸汽表或供应商发票 | meter_id; delivered_quantity; pressure; temperature; condensate_return; lot_id; timestamp | 测量输送蒸汽，并保留能量换算所用的压力、温度和凝结水返回信息。 | kg or MJ | 每批或每个计量间隔 | 完整报告期间 | 全部范围内用汽设备 | 仅按有文件依据的焓基准换算；按批次汇总。 | 仪表检查；发票；换算工作表 |
-| `cp_chemical_issue_mass` | `finishing_and_inspection` | acetic acid | 批准配方、批次单、化学品领退料记录 | chemical_name; supplier_product; concentration; issued_mass; returned_mass; lot_id; operation; timestamp | 将配方投加量与批次净领料量核对，并保留浓度。 | kg | 每批 | 完整报告期间 | 全部适用整理配方 | 仅汇总该化学品的净领料质量；每种其他化学品均建立单独原子记录。 | 配方批准；库存核对；安全数据表 |
-| `cp_natural_gas_meter` | `finishing_and_inspection` | natural gas | 燃气表或供应商发票 | meter_id; start_reading; end_reading; energy_basis; lot_id; equipment; timestamp | 使用有文件依据的运行记录，将计量燃料归属于运行设备和批次。 | m3 or MJ | 每批或每个计量间隔 | 完整报告期间 | 全部范围内燃烧设备 | 保留原始体积和热值基准；按批次汇总能量。 | 仪表检查；发票；热值证书 |
-| `cp_solid_waste_mass` | `yarn_preparation`; `weaving` | yarn waste and fabric offcuts | 分类废物容器秤和转运记录 | waste_name; composition; container_id; gross_mass; tare_mass; destination; lot_id; timestamp | 称量每项分类废物流，并关联其产生过程和批次。 | kg | 每容器或每次转运 | 完整报告期间 | 全部范围内产线 | 按原子废物身份、过程和去向汇总净质量。 | 秤具检查；废物转移记录；分类记录 |
-| `cp_wastewater_meter` | `finishing_and_inspection` | wool-fabric finishing wastewater | 废水流量计和批次日志 | meter_id; flow; pH; temperature; conductivity; lot_id; discharge_route; timestamp | 将受污染整理水流与可回用或未污染水流分开计量。 | m3 | 每批或每个计量间隔 | 完整报告期间 | 全部湿法整理排放点 | 按批次和路线汇总排放；不得从工艺水输入中扣减。 | 仪表检查；水平衡；排放日志 |
-| `cp_direct_air_emission_mass` | `finishing_and_inspection` | fossil carbon dioxide to air | 经校准的连续或周期排放测量 | emission_point; compartment; measured_concentration; gas_flow; duration; lot_id; method; timestamp | 使用适用的批准方法测量已识别排放点，仅归属服务于该批次的运行时段。 | kg | 适用测量间隔 | 代表报告期间和运行路线 | 全部相关范围内排放点 | 对归属运行时段内的实测质量流量积分；不得替换为无来源因子。 | 校准；实验室报告；运行日志；方法记录 |
+| `cp_material_lot_mass` | `yarn_preparation`; `weaving`; `finishing_and_inspection` | yarn, grey fabric, accepted fabric | 地磅、校准秤、生产工单、物料清单、质量放行 | lot_id; material_id; fibre_species; carded_route; wool_fine_hair_fraction; gross_mass; accepted_mass; moisture_condition; timestamp | 将校准质量记录和质量放行与每个生产批次关联。按过程和批次汇总合格、发料、转移和不合格质量，再进行参考流归一化。 | kg | 每批 | 完整报告期间 | 全部范围内产线和外包步骤 | 每 1 kg 参考流 | 校准证书；供应商成分证据；批次质量放行；核对记录 |
+| `cp_electricity_meter` | `yarn_preparation`; `weaving`; `finishing_and_inspection` | medium-voltage electricity | 分表、生产电表，或带分摊记录的发票 | meter_id; start_reading; end_reading; timestamp; process_id; lot_id; allocation_driver | 有过程分表时读取分表；否则记录场址电表向机器或批次分摊的方法。按过程汇总消耗；仅分摊有文件依据的共表余量。 | kWh | 每批或每个计量间隔 | 完整报告期间 | 全部范围内设备 | 每 1 kg 参考流 | 电表校准或电费发票；分摊工作表 |
+| `cp_water_meter` | `finishing_and_inspection` | process water | 流量计和湿处理批次记录 | meter_id; start_reading; end_reading; lot_id; operation; reuse_volume; timestamp | 对每个适用湿法整理批次分别记录供水、回用水和循环水。按批次汇总外部净水输入，不与废水净额相抵。 | m3 | 每批或每个计量间隔 | 完整报告期间 | 全部湿法整理线 | 每 1 kg 参考流 | 流量计检查；水平衡；批次记录 |
+| `cp_steam_meter` | `finishing_and_inspection` | purchased steam | 蒸汽表或供应商发票 | meter_id; delivered_quantity; pressure; temperature; condensate_return; lot_id; timestamp | 测量输送蒸汽，并保留能量换算所用的压力、温度和凝结水返回信息。仅按有文件依据的焓基准换算；按批次汇总。 | kg or MJ | 每批或每个计量间隔 | 完整报告期间 | 全部范围内用汽设备 | 每 1 kg 参考流 | 仪表检查；发票；换算工作表 |
+| `cp_chemical_issue_mass` | `finishing_and_inspection` | acetic acid | 批准配方、批次单、化学品领退料记录 | chemical_name; supplier_product; concentration; issued_mass; returned_mass; lot_id; operation; timestamp | 将配方投加量与批次净领料量核对，并保留浓度。仅汇总该化学品的净领料质量；每种其他化学品均建立单独原子记录。 | kg | 每批 | 完整报告期间 | 全部适用整理配方 | 每 1 kg 参考流 | 配方批准；库存核对；安全数据表 |
+| `cp_natural_gas_meter` | `finishing_and_inspection` | natural gas | 燃气表或供应商发票 | meter_id; start_reading; end_reading; energy_basis; lot_id; equipment; timestamp | 使用有文件依据的运行记录，将计量燃料归属于运行设备和批次。保留原始体积和热值基准；按批次汇总能量。 | m3 or MJ | 每批或每个计量间隔 | 完整报告期间 | 全部范围内燃烧设备 | 每 1 kg 参考流 | 仪表检查；发票；热值证书 |
+| `cp_solid_waste_mass` | `yarn_preparation`; `weaving` | yarn waste and fabric offcuts | 分类废物容器秤和转运记录 | waste_name; composition; container_id; gross_mass; tare_mass; destination; lot_id; timestamp | 称量每项分类废物流，并关联其产生过程和批次。按原子废物身份、过程和去向汇总净质量。 | kg | 每容器或每次转运 | 完整报告期间 | 全部范围内产线 | 每 1 kg 参考流 | 秤具检查；废物转移记录；分类记录 |
+| `cp_wastewater_meter` | `finishing_and_inspection` | wool-fabric finishing wastewater | 废水流量计和批次日志 | meter_id; flow; pH; temperature; conductivity; lot_id; discharge_route; timestamp | 将受污染整理水流与可回用或未污染水流分开计量。按批次和路线汇总排放；不得从工艺水输入中扣减。 | m3 | 每批或每个计量间隔 | 完整报告期间 | 全部湿法整理排放点 | 每 1 kg 参考流 | 仪表检查；水平衡；排放日志 |
+| `cp_direct_air_emission_mass` | `finishing_and_inspection` | fossil carbon dioxide to air | 经校准的连续或周期排放测量 | emission_point; compartment; measured_concentration; gas_flow; duration; lot_id; method; timestamp | 使用适用的批准方法测量已识别排放点，仅归属服务于该批次的运行时段。对归属运行时段内的实测质量流量积分；不得替换为无来源因子。 | kg | 适用测量间隔 | 代表报告期间和运行路线 | 全部相关范围内排放点 | 每 1 kg 参考流 | 校准；实验室报告；运行日志；方法记录 |
 
 ### 计算规则
 
@@ -428,6 +448,7 @@ sync_with: pcr.en-US.md
 | `normalize_to_reference_mass` | 全部采集清单行 | 归一化数量 = 采集的过程或批次数量 / 合格最终织物质量 | 采集数量；合格最终织物质量 | 每 1 kg 合格最终织物的数量 | `iso-14044-2006` |
 | `fabric_mass_from_area` | 按面积或长度记录的批次 | 织物质量 = 合格长度 × 合格幅宽 × 批次特定单位面积质量 | 合格长度；合格幅宽；实测单位面积质量 | 合格织物质量 | `iso-14044-2006` |
 | `process_mass_reconciliation` | 纱线准备、织造和整理 | 将实测产品输入与合格产品输出、单独计量的废物、在制品和有记录的库存变化核对；调查未解释余量，不得强行闭合。 | 输入质量；输出质量；废物质量；在制品；库存变化 | 过程质量平衡发现 | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

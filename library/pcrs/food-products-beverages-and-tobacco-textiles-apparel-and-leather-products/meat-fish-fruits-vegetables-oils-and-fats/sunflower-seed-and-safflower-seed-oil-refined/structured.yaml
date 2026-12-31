@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each crude-oil feed, utility, chemical, and other technosphere input to a geographically and temporally appropriate upstream dataset; disclose proxy use and any omitted transport"
   disclosure: "Declare refining route, included unit operations, facility geography, production period, crude-oil botanical shares, co-products and residues, wastewater treatment hand-off, direct-emission coverage, and packaging exclusion"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Sunflower-seed and safflower-seed oil, refined"
     uuid: "1b88e515-861e-4552-b494-67bb3d645aa7"
@@ -124,7 +124,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -150,7 +150,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -177,7 +177,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -230,7 +230,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -257,7 +257,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -286,13 +286,13 @@ process_inventory:
           flow_ref:
             uuid: "1b88e515-861e-4552-b494-67bb3d645aa7"
           property_unit: "Mass / kg"
-          description: "The quantitative reference is the net mass of conforming bulk refined oil released from the foreground refinery."
+          description: "The quantitative reference is the net mass of conforming bulk refined oil released from the foreground refinery. Output measurement — fixed quantitative reference of 1 kg net refined oil."
           amount:
-            expression: "fixed quantitative reference of 1 kg net refined oil"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -309,7 +309,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -336,7 +336,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -363,7 +363,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net refined oil output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -409,36 +409,36 @@ dataset_production:
       flow_role: "crude oil, process water, bleaching aids, and refining chemicals"
       record_type: "weighbridge ticket, tank dip or calibrated meter, stock ledger, purchase record, laboratory concentration record"
       raw_fields: "date; batch; material identity; botanical source; gross and tare mass or meter reading; moisture or active concentration; returns; meter id"
-      collection_method: "reconcile batch records to inventory movement and production output"
+      collection_method: "reconcile batch records to inventory movement and production output. sum net inputs by material and divide by conforming net refined-oil output; avoid double counting transfers"
       unit: "kg; concentration as mass fraction where applicable"
       frequency: "per delivery or batch, aggregated monthly"
       temporal_coverage: "representative continuous 12-month period or complete declared campaign"
       site_scope: "all refining lines and storage feeding the reported output"
-      aggregation_rule: "sum net inputs by material and divide by conforming net refined-oil output; avoid double counting transfers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration record; inventory reconciliation; supplier specification; laboratory result; exception log"
     - protocol_id: cp_energy_inputs
       process_id: "oil_refining"
       flow_role: "electricity, steam, and fuel"
       record_type: "utility meter, invoice, boiler log, steam flow and condition record"
       raw_fields: "timestamp; meter id; opening and closing reading; fuel quantity; steam pressure and temperature where used; allocation driver; downtime"
-      collection_method: "direct submetering preferred; otherwise reconcile the complete facility balance and document allocation"
+      collection_method: "direct submetering preferred; otherwise reconcile the complete facility balance and document allocation. subtract verified non-production use, convert with documented factors, and normalise to net refined-oil output"
       unit: "kWh; MJ; kg steam; fuel-specific unit"
       frequency: "continuous or per shift, aggregated monthly"
       temporal_coverage: "same period as production output"
       site_scope: "all utilities serving the reported refining route"
-      aggregation_rule: "subtract verified non-production use, convert with documented factors, and normalise to net refined-oil output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; conversion-factor source; allocation worksheet"
     - protocol_id: cp_outputs_and_wastes
       process_id: "oil_refining"
       flow_role: "refined oil, co-products, spent residue, and wastewater"
       record_type: "certified production mass, dispatch ticket, tank reconciliation, waste manifest, wastewater meter and test"
       raw_fields: "date; batch; output identity; net mass; moisture; retained oil; destination; economic status; wastewater volume or mass; treatment route"
-      collection_method: "reconcile certified output, tank change, dispatch, and waste records"
+      collection_method: "reconcile certified output, tank change, dispatch, and waste records. sum each distinct output; convert volumes only with measured or justified density; normalise to reference output"
       unit: "kg; m3 only when density and conversion are documented"
       frequency: "per batch or dispatch, aggregated monthly"
       temporal_coverage: "same period as inputs"
       site_scope: "all reported refining lines, storage, and waste hand-offs"
-      aggregation_rule: "sum each distinct output; convert volumes only with measured or justified density; normalise to reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "product release certificate; weighbridge record; waste manifest; treatment receipt; meter calibration; mass-balance review"
   calculation_rules:
     - id: calc_normalise_reference
@@ -565,18 +565,18 @@ data_sources:
     used_for: "technological, geographical, and temporal representativeness; modelling and allocation disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0ecf94db80c7b69d983cfa961b40a0c2bd4e5f393f50327e06c29fcfd8dcd4d3"
+  source_sha256: "sha256:6c89dd86bc4b34485dbfce69b157754dafda622225c8074107918f4c21d5bd97"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5517"
+    - unit_id: "normative_5514"
       family: "system_boundary"
       span:
         start:
-          offset: 5517
+          offset: 5514
           line: 58
           column: 1
         end:
-          offset: 8028
+          offset: 8025
           line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Crude sunflower-seed oil, crude safflower-seed oil, or their declared blend received at the refinery gate, with mass, botanical source, quality state, supplier or upstream dataset, and receipt period recorded |\n| starting_condition_role | Foreground refining feed and boundary hand-off from upstream oil extraction and transport |\n| product_classification_scope | Refined sunflower-seed and safflower-seed oils only; CPC 3.0:21632 is classification context rather than canonical identity |\n| recursive_input_rule | Any purchased refined sunflower/safflower oil entering the same category shall be recorded as a technosphere input with supplier dataset and shall not cause recursive reapplication of this foreground refining PCR |\n| upstream_dataset_requirement | Link each crude-oil feed, utility, chemical, and other technosphere input to a geographically and temporally appropriate upstream dataset; disclose proxy use and any omitted transport |\n| disclosure | Declare refining route, included unit operations, facility geography, production period, crude-oil botanical shares, co-products and residues, wastewater treatment hand-off, direct-emission coverage, and packaging exclusion |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | foreground refinery | Include operations from measured crude-oil receipt through release of bulk refined oil from plant storage, together with onsite utilities, refining aids, residues, wastewater, and direct releases attributable to that route. | `ec-jrc-fdm-bref-2019`; `nucci-et-al-2014-sunflower-oil-lca` |\n| `boundary_route_disclosure` | chemical, physical, or combined refining | Include only operations actually used and explicitly disclose omitted or substituted steps; chemical neutralisation and washing are conditional when physical refining is used. | `nucci-et-al-2014-sunflower-oil-lca` |\n| `boundary_upstream_handoff` | purchased crude oil and other technosphere inputs | Keep upstream production outside the foreground refinery but require linked upstream datasets and disclose any proxy, cut-off, or missing transport. | `ghg-protocol-product-standard-2011` |\n| `boundary_quality_state` | reference product | The output shall be released as refined oil in the declared food-market state; virgin, cold-pressed, crude, and packaged retail products are outside scope. | `codex-cxs-210-1999` |\n\n"
@@ -596,11 +596,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5517
+              offset: 5514
               line: 58
               column: 1
             end:
-              offset: 5538
+              offset: 5535
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -616,16 +616,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19768"
+    - unit_id: "normative_19722"
       family: "allocation"
       span:
         start:
-          offset: 19768
-          line: 327
+          offset: 19722
+          line: 329
           column: 1
         end:
-          offset: 21240
-          line: 336
+          offset: 21194
+          line: 338
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared refinery operations and utilities | Avoid allocation where separately metered or otherwise separable operations can be subdivided. Do not allocate upstream crude-oil production to the foreground refinery. | `ghg-protocol-product-standard-2011` |\n| `allocation_physical_first` | inseparable multi-output refining operations | If subdivision is not practicable, use a documented physical relationship that reflects the causation of inputs, energy use, residues, and emissions. Mass allocation shall not be used automatically when it does not reflect the physical relationship. | `ghg-protocol-product-standard-2011` |\n| `allocation_economic_fallback` | saleable co-products lacking a defensible physical relationship | Economic allocation may be used only after documenting why subdivision, system expansion, and physical allocation are not practicable; use contemporaneous plant-gate values and disclose the price period and sensitivity. | `ghg-protocol-product-standard-2011` |\n| `allocation_waste_status` | soapstock, acid oil, spent bleaching earth, filter residue, and wastewater | Classify an output as product or waste from its documented destination and economic status. Do not assign co-product credit to a waste output without a verified recovery function and receiving dataset. | `ghg-protocol-product-standard-2011` |\n\n"
       headings:
@@ -644,12 +644,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19768
-              line: 327
+              offset: 19722
+              line: 329
               column: 1
             end:
-              offset: 19808
-              line: 327
+              offset: 19762
+              line: 329
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -664,16 +664,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27189"
+    - unit_id: "normative_27360"
       family: "validation"
       span:
         start:
-          offset: 27189
-          line: 365
+          offset: 27360
+          line: 369
           column: 1
         end:
-          offset: 29229
-          line: 378
+          offset: 29400
+          line: 382
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Verify exact flow UUID, Mass property UUID, Units of mass UUID, kg unit, botanical-source qualifier, refining route, and bulk plant-gate state. | `codex-cxs-210-1999` |\n| `validate_reference_amount` | quantitative reference | Require exactly 1 kg net refined oil and exclude packaging or container mass. |  |\n| `validate_route_coverage` | process boundary | Confirm that every operated refining step, onsite utility, material aid, residue, wastewater hand-off, and direct release is included or explicitly justified as excluded. | `ec-jrc-fdm-bref-2019`; `nucci-et-al-2014-sunflower-oil-lca` |\n| `validate_mass_balance` | mass-bearing inventory | Recalculate the period mass balance on consistent wet/dry and concentration bases; any unexplained residual or forced closure is a finding requiring disclosure and correction. |  |\n| `validate_no_double_counting` | utilities and upstream links | Reject simultaneous counting of purchased steam and the fuel used by an upstream steam dataset, or purchased crude oil and duplicated upstream extraction within the same foreground process. | `ghg-protocol-product-standard-2011` |\n| `validate_allocation` | co-products and wastes | Confirm the allocation hierarchy, output economic status, factor period, and sensitivity disclosure; reject undocumented mass or economic allocation. | `ghg-protocol-product-standard-2011` |\n| `validate_quality_state` | released reference product | Confirm the product is refined and meets the declared applicable food-grade identity and quality specification; reject crude, virgin, cold-pressed, off-spec, or packaged output as the reference product. | `codex-cxs-210-1999` |\n| `validate_provisional_ranges` | reasoned-estimate ranges | Treat every `reasoned_estimate` range as a non-conformance screen only; do not substitute it for foreground data, and flag it for replacement before publication-critical use. |  |\n\n"
       headings:
@@ -692,12 +692,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27189
-              line: 365
+              offset: 27360
+              line: 369
               column: 1
             end:
-              offset: 27211
-              line: 365
+              offset: 27382
+              line: 369
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -716,259 +716,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 6892
+          offset: 6889
           line: 73
           column: 1
         end:
-          offset: 7230
+          offset: 7227
           line: 73
           column: 339
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 7231
+          offset: 7228
           line: 74
           column: 1
         end:
-          offset: 7522
+          offset: 7519
           line: 74
           column: 292
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_handoff"
       identity_kind: "explicit"
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 7523
+          offset: 7520
           line: 75
           column: 1
         end:
-          offset: 7796
+          offset: 7793
           line: 75
           column: 274
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_quality_state"
       identity_kind: "explicit"
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 7797
+          offset: 7794
           line: 76
           column: 1
         end:
-          offset: 8026
+          offset: 8023
           line: 76
           column: 230
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_19768"
+      unit_id: "normative_19722"
       source_span:
         start:
-          offset: 19881
-          line: 331
+          offset: 19835
+          line: 333
           column: 1
         end:
-          offset: 20156
-          line: 331
+          offset: 20110
+          line: 333
           column: 276
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_first"
       identity_kind: "explicit"
-      unit_id: "normative_19768"
+      unit_id: "normative_19722"
       source_span:
         start:
-          offset: 20157
-          line: 332
+          offset: 20111
+          line: 334
           column: 1
         end:
-          offset: 20526
-          line: 332
+          offset: 20480
+          line: 334
           column: 370
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_19768"
+      unit_id: "normative_19722"
       source_span:
         start:
-          offset: 20527
-          line: 333
+          offset: 20481
+          line: 335
           column: 1
         end:
-          offset: 20888
-          line: 333
+          offset: 20842
+          line: 335
           column: 362
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_19768"
+      unit_id: "normative_19722"
       source_span:
         start:
-          offset: 20889
-          line: 334
+          offset: 20843
+          line: 336
           column: 1
         end:
-          offset: 21238
-          line: 334
+          offset: 21192
+          line: 336
           column: 350
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 27284
-          line: 369
+          offset: 27455
+          line: 373
           column: 1
         end:
-          offset: 27503
-          line: 369
+          offset: 27674
+          line: 373
           column: 220
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 27504
-          line: 370
+          offset: 27675
+          line: 374
           column: 1
         end:
-          offset: 27643
-          line: 370
+          offset: 27814
+          line: 374
           column: 140
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 27644
-          line: 371
+          offset: 27815
+          line: 375
           column: 1
         end:
-          offset: 27928
-          line: 371
+          offset: 28099
+          line: 375
           column: 285
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 27929
-          line: 372
+          offset: 28100
+          line: 376
           column: 1
         end:
-          offset: 28162
-          line: 372
+          offset: 28333
+          line: 376
           column: 234
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_double_counting"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 28163
-          line: 373
+          offset: 28334
+          line: 377
           column: 1
         end:
-          offset: 28458
-          line: 373
+          offset: 28629
+          line: 377
           column: 296
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 28459
-          line: 374
+          offset: 28630
+          line: 378
           column: 1
         end:
-          offset: 28700
-          line: 374
+          offset: 28871
+          line: 378
           column: 242
     - pointer: "/validation_rules/6"
       rule_id: "validate_quality_state"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 28701
-          line: 375
+          offset: 28872
+          line: 379
           column: 1
         end:
-          offset: 28986
-          line: 375
+          offset: 29157
+          line: 379
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 28987
-          line: 376
+          offset: 29158
+          line: 380
           column: 1
         end:
-          offset: 29227
-          line: 376
+          offset: 29398
+          line: 380
           column: 241
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 5517
+          offset: 5514
           line: 58
           column: 1
         end:
-          offset: 5538
+          offset: 5535
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5517"
+      unit_id: "normative_5514"
       source_span:
         start:
-          offset: 5566
+          offset: 5563
           line: 62
           column: 1
         end:
-          offset: 6819
+          offset: 6816
           line: 69
           column: 241
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19768"
+      unit_id: "normative_19722"
       source_span:
         start:
-          offset: 19768
-          line: 327
+          offset: 19722
+          line: 329
           column: 1
         end:
-          offset: 19808
-          line: 327
+          offset: 19762
+          line: 329
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27189"
+      unit_id: "normative_27360"
       source_span:
         start:
-          offset: 27189
-          line: 365
+          offset: 27360
+          line: 369
           column: 1
         end:
-          offset: 27211
-          line: 365
+          offset: 27382
+          line: 369
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -977,5 +977,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0ecf94db80c7b69d983cfa961b40a0c2bd4e5f393f50327e06c29fcfd8dcd4d3"
-  generated_content_sha256: "sha256:0d17ae002ca673e2c11b6c4811033e9e573b6201e684eaabd2457074dd604ed0"
+    sha256: "sha256:6c89dd86bc4b34485dbfce69b157754dafda622225c8074107918f4c21d5bd97"
+  generated_content_sha256: "sha256:8273477b3a116c410bc2bbe5beb3b5c10ca06e5fb8ca02233de90cee58137035"

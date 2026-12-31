@@ -35,11 +35,11 @@ This PCR does not cover yarn with less than 85% wool by mass, retail yarn packag
 | How much | 1 kg of finished yarn at the declared conditioning state |
 | How well | At least 85% wool by mass and conforming to the declared linear density, twist direction and level, ply count, dye state, winding form, and quality specification |
 | How long or cycle | One completed production batch or campaign measured at the yarn-mill gate |
-| reference_flow_link | wool_yarn_output |
+| reference_flow_link | `wool_yarn_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn of wool, containing 85% or more by weight of wool, not put up for retail sale `10c7de33-bef0-4310-98e7-734d8e2e4c9f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -97,13 +97,15 @@ When constructing a foreground data package, all required qualifiers shall be de
 
 Record scoured, degreased wool when it is the prepared-wool starting input to onsite opening, blending, or carding. Do not use this row for greasy raw wool.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: Scoured Wool `1f286780-8831-47b4-88dd-582d6b7f8947`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured received mass reconciled to stock movements for the reporting batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_materials`
 - Sources: `bianco-et-al-2023-wool-lca`
@@ -112,13 +114,15 @@ Record scoured, degreased wool when it is the prepared-wool starting input to on
 
 Record purchased wool top only when it crosses the foreground boundary as a separately measured feedstock. Its UUID remains unresolved because the retrieved candidate carried an incompatible yarn classification.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: Wool top
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass reconciled to stock movements for the reporting batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_materials`
 - Sources: `bianco-et-al-2023-wool-lca`
@@ -127,13 +131,15 @@ Record purchased wool top only when it crosses the foreground boundary as a sepa
 
 Record electricity consumed by opening, blending, carding, gilling, combing, drawing, roving, extraction, and directly attributable auxiliary equipment in this process.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: Alternating current; less than 1 kV; consumption mix at user; electricity mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: process-submeter reading or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_energy`
 - Sources: `bianco-et-al-2023-wool-lca`; `eu-textiles-bat-2022`
@@ -150,13 +156,15 @@ Record electricity consumed by opening, blending, carding, gilling, combing, dra
 
 Record the single prepared wool sliver intermediate leaving fibre preparation. Keep woollen and worsted route identity in the batch record.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: Prepared wool sliver
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass at the process hand-off
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_materials`
 - Sources: `bianco-et-al-2023-wool-lca`
@@ -167,13 +175,15 @@ Record the single prepared wool sliver intermediate leaving fibre preparation. K
 
 Record the measured wool fibre waste removed during opening, carding, combing, and related preparation. Disclose whether it is recycled, sold, treated, or disposed.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: Wool fibre preparation waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_waste`
 - Sources: `bianco-et-al-2023-wool-lca`; `eu-textiles-bat-2022`
@@ -184,13 +194,15 @@ Record the measured wool fibre waste removed during opening, carding, combing, a
 
 Record PM10 only for channelled fibre-preparation emissions released to the verified urban-air high-stack compartment. Use a different atomic elementary flow when the actual receiving compartment differs.
 
+Source basis — per kg prepared wool sliver transferred to spinning.
+
 - Selected flow: particles (PM10), emissions to urban air high stack `9fbb5096-ed5b-11e6-bc64-92361f002671`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission mass or a documented calculation from airflow and concentration records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared wool sliver transferred to spinning
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fibre_air_emissions`
 - Sources: `eu-textiles-bat-2022`
@@ -205,13 +217,15 @@ Record PM10 only for channelled fibre-preparation emissions released to the veri
 
 Record the same physical prepared wool sliver transferred from the preceding foreground process.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: Prepared wool sliver
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled with prepared_wool_sliver_output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_materials`
 - Sources: `bianco-et-al-2023-wool-lca`
@@ -220,13 +234,15 @@ Record the same physical prepared wool sliver transferred from the preceding for
 
 Record electricity consumed by spinning, optional plying, winding, extraction, compressed-air generation attributable to this process, and directly attributable auxiliary equipment.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: Alternating current; less than 1 kV; consumption mix at user; electricity mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: process-submeter reading or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_energy`
 - Sources: `bianco-et-al-2023-wool-lca`; `eu-textiles-bat-2022`
@@ -235,13 +251,15 @@ Record electricity consumed by spinning, optional plying, winding, extraction, c
 
 Record this lubricant only when a mineral-oil-based wool spinning lubricant is actually dosed. Other lubricants shall be added as their own atomic product flows rather than substituted into this row.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: Mineral-oil-based wool spinning lubricant
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass minus documented returned stock for the reporting batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_materials`
 - Sources: `eu-textiles-bat-2022`
@@ -258,13 +276,15 @@ Record this lubricant only when a mineral-oil-based wool spinning lubricant is a
 
 Record the single non-retail yarn intermediate before final conditioning and packing. It shall contain at least 85% wool by mass.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: Unconditioned bulk wool yarn containing at least 85% wool by mass
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass before final conditioning and industrial packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_materials`
 - Sources: `bianco-et-al-2023-wool-lca`
@@ -275,13 +295,15 @@ Record the single non-retail yarn intermediate before final conditioning and pac
 
 Record the measured soft waste and hard waste leaving spinning and winding as this single wool-spinning-waste flow only when they share the same treatment route; otherwise split treatment-distinct wastes into separate atomic rows.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: wool spinning waste `db23708c-5c2f-4b7e-9098-910948275caa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_spinning_waste`
 - Sources: `bianco-et-al-2023-wool-lca`; `eu-textiles-bat-2022`
@@ -292,13 +314,15 @@ Record the measured soft waste and hard waste leaving spinning and winding as th
 
 Record PM10 only for channelled spinning or winding emissions released to the verified urban-air high-stack compartment. Use a different atomic elementary flow when the actual receiving compartment differs.
 
+Source basis — per kg unconditioned bulk wool yarn transferred to final conditioning and packing.
+
 - Selected flow: particles (PM10), emissions to urban air high stack `9fbb5096-ed5b-11e6-bc64-92361f002671`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission mass or a documented calculation from airflow and concentration records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg unconditioned bulk wool yarn transferred to final conditioning and packing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spinning_air_emissions`
 - Sources: `eu-textiles-bat-2022`
@@ -313,13 +337,15 @@ Record PM10 only for channelled spinning or winding emissions released to the ve
 
 Record the same physical unconditioned yarn transferred from spinning and winding.
 
+Source basis — per kg accepted finished wool yarn.
+
 - Selected flow: Unconditioned bulk wool yarn containing at least 85% wool by mass
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled with unconditioned_wool_yarn_output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished wool yarn
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_materials`
 
@@ -327,13 +353,15 @@ Record the same physical unconditioned yarn transferred from spinning and windin
 
 Record electricity consumed by conditioning equipment, final winding, inspection, extraction, and packing equipment.
 
+Source basis — per kg accepted finished wool yarn.
+
 - Selected flow: Alternating current; less than 1 kV; consumption mix at user; electricity mix `50657322-939c-4829-a87b-47c093bfa6a7`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / kWh
 - Amount rule: process-submeter reading or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wool yarn
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -342,13 +370,15 @@ Record electricity consumed by conditioning equipment, final winding, inspection
 
 Record process water only when it crosses the process boundary for direct yarn humidification or conditioning. Water used by an offsite utility remains in that utility dataset.
 
+Source basis — per kg accepted finished wool yarn.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured water delivered to the conditioning operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wool yarn
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_water`
 - Sources: `eu-textiles-bat-2022`
@@ -357,13 +387,15 @@ Record process water only when it crosses the process boundary for direct yarn h
 
 Record the paperboard tube or paper core incorporated into the industrial yarn delivery form.
 
+Source basis — per kg accepted finished wool yarn.
+
 - Selected flow: Cardboard tube or Paper core `78bf7f6e-519e-4b3d-82f0-eda15b2fee61`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or purchase-record mass of tubes consumed for accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wool yarn
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_materials`
 
@@ -371,13 +403,15 @@ Record the paperboard tube or paper core incorporated into the industrial yarn d
 
 Record corrugated board boxes used for non-retail industrial delivery. Do not use this row for paper cores, plastic film, pallets, or other packing components.
 
+Source basis — per kg accepted finished wool yarn.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or purchase-record mass of boxes consumed for accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wool yarn
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_materials`
 
@@ -393,12 +427,14 @@ Record corrugated board boxes used for non-retail industrial delivery. Do not us
 
 Record the accepted finished yarn after final conditioning and industrial packing checks. Packing mass is excluded from the reference amount.
 
+Output measurement — measured net accepted yarn mass at the declared conditioning state.
+
 - Selected flow: Yarn of wool, containing 85% or more by weight of wool, not put up for retail sale `10c7de33-bef0-4310-98e7-734d8e2e4c9f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net accepted yarn mass at the declared conditioning state
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished wool yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product`
@@ -423,18 +459,18 @@ Record the accepted finished yarn after final conditioning and industrial packin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_fibre_materials | fibre_preparation | scoured_wool_input; wool_top_input; prepared_wool_sliver_output | weighbridge, scale, and stock records | batch_id, material_id, fibre_composition, opening_stock, received_mass, closing_stock, transfer_mass, moisture_state | calibrated scales plus stock reconciliation | kg | each batch | all batches in reporting period | each reporting mill | sum batch inputs and transfers, then normalize to prepared sliver output | calibration records, supplier specification, stock reconciliation |
-| cp_fibre_energy | fibre_preparation | fibre_preparation_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, batch_output | process submeter or documented site-meter allocation | kWh | each batch or shift | representative full reporting period | each reporting mill | net consumption allocated to fibre preparation and normalized to prepared sliver output | meter calibration and allocation worksheet |
-| cp_fibre_waste | fibre_preparation | fibre_preparation_waste_output | waste scale and dispatch records | batch_id, waste_type, gross_mass, tare_mass, destination, returned_mass | weigh each waste container or reconcile dispatch records | kg | each batch and dispatch | all batches in reporting period | each reporting mill | sum net waste by destination and normalize to prepared sliver output | scale calibration, transfer note, destination evidence |
-| cp_fibre_air_emissions | fibre_preparation | fibre_preparation_pm10_output | stack monitoring record | stack_id, airflow, PM10_concentration, operating_time, treated_output | direct measurement or calculation from measured airflow and concentration | kg | monitoring campaign and operating period | period representative of reported operation | each applicable emission point | calculate emitted mass and normalize to prepared sliver output | method, instrument calibration, sampling report |
-| cp_spinning_materials | spinning_and_winding | prepared_wool_sliver_input; spinning_lubricant_input; unconditioned_wool_yarn_output | scales, issue records, and batch production log | batch_id, material_id, input_mass, lubricant_issued, lubricant_returned, yarn_transfer_mass, fibre_composition | calibrated scales and stores reconciliation | kg | each batch | all batches in reporting period | each reporting mill | sum net inputs and output by batch, then normalize to unconditioned yarn output | calibration records, issue vouchers, batch reconciliation |
-| cp_spinning_energy | spinning_and_winding | spinning_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, yarn_output | process submeter or documented site-meter allocation | kWh | each batch or shift | representative full reporting period | each reporting mill | net consumption allocated to spinning and winding and normalized to unconditioned yarn output | meter calibration and allocation worksheet |
-| cp_spinning_waste | spinning_and_winding | spinning_waste_output | waste scale and dispatch records | batch_id, waste_type, gross_mass, tare_mass, destination, returned_mass | weigh each waste container or reconcile dispatch records | kg | each batch and dispatch | all batches in reporting period | each reporting mill | sum net waste by destination and normalize to unconditioned yarn output | scale calibration, transfer note, destination evidence |
-| cp_spinning_air_emissions | spinning_and_winding | spinning_pm10_output | stack monitoring record | stack_id, airflow, PM10_concentration, operating_time, yarn_output | direct measurement or calculation from measured airflow and concentration | kg | monitoring campaign and operating period | period representative of reported operation | each applicable emission point | calculate emitted mass and normalize to unconditioned yarn output | method, instrument calibration, sampling report |
-| cp_final_materials | conditioning_and_packing | unconditioned_wool_yarn_input | scale and transfer records | batch_id, input_mass, moisture_state, transfer_time | calibrated scale at process receipt | kg | each batch | all batches in reporting period | each reporting mill | sum process input and reconcile to upstream transfer | calibration and reconciliation record |
-| cp_final_energy | conditioning_and_packing | conditioning_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, accepted_yarn_mass | process submeter or documented site-meter allocation | kWh | each batch or shift | representative full reporting period | each reporting mill | net consumption allocated to final preparation and normalized to accepted yarn | meter calibration and allocation worksheet |
-| cp_conditioning_water | conditioning_and_packing | conditioning_process_water_input | water meter | meter_id, start_reading, end_reading, operating_time, accepted_yarn_mass | direct process-water meter | kg | each batch or shift | representative full reporting period | each reporting mill | net direct conditioning water normalized to accepted yarn | meter calibration and water balance |
-| cp_packing_materials | conditioning_and_packing | paperboard_tube_input; corrugated_box_input | purchase, issue, and mass records | component_id, component_mass, quantity_issued, quantity_returned, accepted_yarn_mass | weighed representative component plus issue reconciliation | kg | each packing batch | all batches in reporting period | each reporting mill | net component mass consumed and normalized to accepted yarn | scale calibration, purchase specification, issue record |
+| cp_fibre_materials | fibre_preparation | scoured_wool_input; wool_top_input; prepared_wool_sliver_output | weighbridge, scale, and stock records | batch_id, material_id, fibre_composition, opening_stock, received_mass, closing_stock, transfer_mass, moisture_state | calibrated scales plus stock reconciliation. sum batch inputs and transfers, then normalize to prepared sliver output | kg | each batch | all batches in reporting period | each reporting mill | per 1 kg reference flow | calibration records, supplier specification, stock reconciliation |
+| cp_fibre_energy | fibre_preparation | fibre_preparation_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, batch_output | process submeter or documented site-meter allocation. net consumption allocated to fibre preparation and normalized to prepared sliver output | kWh | each batch or shift | representative full reporting period | each reporting mill | per 1 kg reference flow | meter calibration and allocation worksheet |
+| cp_fibre_waste | fibre_preparation | fibre_preparation_waste_output | waste scale and dispatch records | batch_id, waste_type, gross_mass, tare_mass, destination, returned_mass | weigh each waste container or reconcile dispatch records. sum net waste by destination and normalize to prepared sliver output | kg | each batch and dispatch | all batches in reporting period | each reporting mill | per 1 kg reference flow | scale calibration, transfer note, destination evidence |
+| cp_fibre_air_emissions | fibre_preparation | fibre_preparation_pm10_output | stack monitoring record | stack_id, airflow, PM10_concentration, operating_time, treated_output | direct measurement or calculation from measured airflow and concentration. calculate emitted mass and normalize to prepared sliver output | kg | monitoring campaign and operating period | period representative of reported operation | each applicable emission point | per 1 kg reference flow | method, instrument calibration, sampling report |
+| cp_spinning_materials | spinning_and_winding | prepared_wool_sliver_input; spinning_lubricant_input; unconditioned_wool_yarn_output | scales, issue records, and batch production log | batch_id, material_id, input_mass, lubricant_issued, lubricant_returned, yarn_transfer_mass, fibre_composition | calibrated scales and stores reconciliation. sum net inputs and output by batch, then normalize to unconditioned yarn output | kg | each batch | all batches in reporting period | each reporting mill | per 1 kg reference flow | calibration records, issue vouchers, batch reconciliation |
+| cp_spinning_energy | spinning_and_winding | spinning_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, yarn_output | process submeter or documented site-meter allocation. net consumption allocated to spinning and winding and normalized to unconditioned yarn output | kWh | each batch or shift | representative full reporting period | each reporting mill | per 1 kg reference flow | meter calibration and allocation worksheet |
+| cp_spinning_waste | spinning_and_winding | spinning_waste_output | waste scale and dispatch records | batch_id, waste_type, gross_mass, tare_mass, destination, returned_mass | weigh each waste container or reconcile dispatch records. sum net waste by destination and normalize to unconditioned yarn output | kg | each batch and dispatch | all batches in reporting period | each reporting mill | per 1 kg reference flow | scale calibration, transfer note, destination evidence |
+| cp_spinning_air_emissions | spinning_and_winding | spinning_pm10_output | stack monitoring record | stack_id, airflow, PM10_concentration, operating_time, yarn_output | direct measurement or calculation from measured airflow and concentration. calculate emitted mass and normalize to unconditioned yarn output | kg | monitoring campaign and operating period | period representative of reported operation | each applicable emission point | per 1 kg reference flow | method, instrument calibration, sampling report |
+| cp_final_materials | conditioning_and_packing | unconditioned_wool_yarn_input | scale and transfer records | batch_id, input_mass, moisture_state, transfer_time | calibrated scale at process receipt. sum process input and reconcile to upstream transfer | kg | each batch | all batches in reporting period | each reporting mill | per 1 kg reference flow | calibration and reconciliation record |
+| cp_final_energy | conditioning_and_packing | conditioning_electricity_input | electricity meter | meter_id, start_reading, end_reading, shared_load_basis, accepted_yarn_mass | process submeter or documented site-meter allocation. net consumption allocated to final preparation and normalized to accepted yarn | kWh | each batch or shift | representative full reporting period | each reporting mill | per 1 kg reference flow | meter calibration and allocation worksheet |
+| cp_conditioning_water | conditioning_and_packing | conditioning_process_water_input | water meter | meter_id, start_reading, end_reading, operating_time, accepted_yarn_mass | direct process-water meter. net direct conditioning water normalized to accepted yarn | kg | each batch or shift | representative full reporting period | each reporting mill | per 1 kg reference flow | meter calibration and water balance |
+| cp_packing_materials | conditioning_and_packing | paperboard_tube_input; corrugated_box_input | purchase, issue, and mass records | component_id, component_mass, quantity_issued, quantity_returned, accepted_yarn_mass | weighed representative component plus issue reconciliation. net component mass consumed and normalized to accepted yarn | kg | each packing batch | all batches in reporting period | each reporting mill | per 1 kg reference flow | scale calibration, purchase specification, issue record |
 | cp_final_product | conditioning_and_packing | wool_yarn_output | final scale and quality-release record | batch_id, gross_mass, packing_mass, net_yarn_mass, moisture_state, wool_fraction, linear_density_tex, twist, ply_count, dye_state, winding_form, accepted_quantity | calibrated final-product scale plus laboratory or certificate checks | kg | each released batch | all released batches in reporting period | each reporting mill | sum accepted net yarn mass only | calibration, test report, release certificate |
 
 ### Calculation Rules
@@ -445,6 +481,7 @@ Record the accepted finished yarn after final conditioning and industrial packin
 | calc_net_packing_mass | final reference yarn | Net accepted yarn mass equals measured gross packed mass minus the separately measured mass of every packing component. | gross packed mass, paper-core mass, box mass, other individually recorded packing masses | net accepted yarn mass | `iso-2060-1994` |
 | calc_pm10_mass | channelled PM10 rows | Calculate emitted mass from measured concentration, measured dry-gas flow, and operating time using compatible units; preserve sampling and averaging metadata. | PM10 concentration, airflow, operating time | PM10 emitted mass | `eu-textiles-bat-2022` |
 | calc_route_weighting | aggregated multi-route dataset | Weight route-specific normalized inventories by accepted production mass and disclose every route share; retain route-specific results. | route inventories, accepted mass by route | production-weighted aggregate inventory | `bianco-et-al-2023-wool-lca` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

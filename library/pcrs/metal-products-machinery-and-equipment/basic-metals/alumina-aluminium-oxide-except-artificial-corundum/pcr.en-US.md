@@ -33,11 +33,11 @@ The reporting facility shall declare bauxite mineralogy and moisture basis, alum
 | How much | 1,000 kg |
 | How well | Declared aluminium-oxide content, impurities, particle specification, and moisture basis |
 | How long or cycle | Production during the declared reporting period, normally 12 consecutive months |
-| reference_flow_link | Net saleable alumina output at the refinery gate |
+| reference_flow_link | `calc_alumina` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Alumina (aluminium oxide), except artificial corundum `2b64b550-00d6-4210-aa50-7c061511518d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The reporting facility shall declare bauxite mineralogy and moisture basis, alum
 | Required qualifiers | dry-mass basis; aluminium-oxide grade and impurity specification; non-fused state; Bayer route; plant geography; reporting period; packaging or bulk-delivery state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net saleable alumina output at the refinery gate
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +98,14 @@ Exclude bauxite mining and beneficiation before the declared gate, manufacture o
 
 Record the as-received bauxite transferred into refinery handling and grinding.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Bauxite
 - Flow property / unit: Mass / kg
 - Amount rule: Net weighbridge or conveyor mass corrected to the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rmh_bauxite`
@@ -111,12 +115,14 @@ Record the as-received bauxite transferred into refinery handling and grinding.
 
 Record metered alternating-current electricity consumed by bauxite handling and grinding.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity, or documented allocation of a shared meter by operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rmh_electricity`
@@ -138,12 +144,14 @@ Record metered alternating-current electricity consumed by bauxite handling and 
 
 Record total particulate matter released to air after controls from bauxite handling and grinding.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Total particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack or ambient-source measurement; otherwise a documented site-specific mass balance or approved emission factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rmh_total_particulate`
@@ -159,12 +167,14 @@ Record total particulate matter released to air after controls from bauxite hand
 
 Record process make-up water crossing this process boundary; exclude internal recirculation.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered net make-up water, excluding documented internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_process_water`
@@ -174,12 +184,14 @@ Record process make-up water crossing this process boundary; exclude internal re
 
 Record purchased sodium hydroxide make-up entering the liquor circuit.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Invoice or tank change corrected to 100 percent sodium-hydroxide equivalent using measured concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_sodium_hydroxide`
@@ -189,12 +201,14 @@ Record purchased sodium hydroxide make-up entering the liquor circuit.
 
 Record calcium oxide supplied as refinery lime on a chemically specified mass basis.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Calcium oxide
 - Flow property / unit: Mass / kg
 - Amount rule: Delivered mass multiplied by measured calcium-oxide fraction; exclude water and inert fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_calcium_oxide`
@@ -204,12 +218,14 @@ Record calcium oxide supplied as refinery lime on a chemically specified mass ba
 
 Record alternating-current electricity consumed by this process group.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity, or documented allocation of a shared meter by operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_electricity`
@@ -219,12 +235,14 @@ Record alternating-current electricity consumed by this process group.
 
 Record steam delivered to digestion and related refinery users, whether purchased or supplied from the conditional on-site process.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Industrial steam `ea4e839d-d854-4a7a-a362-b4ccb8dc61ff`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered delivered steam mass net of separately measured condensate return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_industrial_steam`
@@ -244,12 +262,14 @@ Record steam delivered to digestion and related refinery users, whether purchase
 
 Record red mud separated from pregnant liquor and transferred to residue management.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Redmud from bauxite digestion `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured slurry or solids mass with dry-solids fraction and entrained-liquor basis retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dcp_red_mud`
@@ -267,12 +287,14 @@ Record red mud separated from pregnant liquor and transferred to residue managem
 
 Record gaseous natural gas combusted directly in calcination.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered gas volume at documented reference conditions assigned to calcination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calc_natural_gas`
@@ -282,12 +304,14 @@ Record gaseous natural gas combusted directly in calcination.
 
 Record alternating-current electricity consumed in calcination, cooling, recovery, and product handling.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity, or documented allocation of a shared meter by operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calc_electricity`
@@ -305,12 +329,14 @@ Record alternating-current electricity consumed in calcination, cooling, recover
 
 Record net conforming alumina dispatched from the refinery, excluding internal recycle and off-specification material retained on site.
 
+Output measurement — Net saleable dry mass at the refinery gate. Source basis — 1,000 kg dry alumina output.
+
 - Selected flow: Alumina (aluminium oxide), except artificial corundum `2b64b550-00d6-4210-aa50-7c061511518d`
 - Flow property / unit: Mass / kg
-- Amount rule: Net saleable dry mass at the refinery gate
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calc_alumina`
@@ -324,12 +350,14 @@ Record net conforming alumina dispatched from the refinery, excluding internal r
 
 Record direct fossil carbon dioxide from calcination fuel combustion; exclude upstream electricity emissions.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or fuel carbon balance using site fuel quantity, composition, and oxidation basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calc_fossil_carbon_dioxide`
@@ -339,12 +367,14 @@ Record direct fossil carbon dioxide from calcination fuel combustion; exclude up
 
 Record total particulate matter released to air after controls from calcination and product handling.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Total particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement; otherwise a documented site-specific mass balance or approved emission factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_calc_total_particulate`
@@ -360,12 +390,14 @@ Record total particulate matter released to air after controls from calcination 
 
 Record make-up process water used within the residue-management boundary.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered net make-up water excluding internal recovered water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_process_water`
@@ -375,12 +407,14 @@ Record make-up process water used within the residue-management boundary.
 
 Record alternating-current electricity used for pumping, thickening, filtration, or other declared residue operations.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Submetered electricity, or documented allocation of a shared meter by equipment operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_electricity`
@@ -392,12 +426,14 @@ Record alternating-current electricity used for pumping, thickening, filtration,
 
 Record red mud entering this process from clarification, preserving the same moisture and solids basis as the corresponding output.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Redmud from bauxite digestion `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - Flow property / unit: Mass / kg
 - Amount rule: Transfer mass reconciled to the upstream red-mud output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_red_mud_input`
@@ -415,12 +451,14 @@ Record red mud entering this process from clarification, preserving the same moi
 
 Record red mud leaving the managed foreground process for the declared storage, treatment, use, or disposal route.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Redmud from bauxite digestion `2d27a130-27dc-48d9-bc6a-c2428bb6907b`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with dry-solids fraction, moisture, destination, and stock change reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_red_mud_output`
@@ -438,12 +476,14 @@ Record red mud leaving the managed foreground process for the declared storage, 
 
 Record gaseous natural gas combusted in facility-operated boilers when this conditional process applies.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered boiler gas volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_natural_gas`
@@ -453,12 +493,14 @@ Record gaseous natural gas combusted in facility-operated boilers when this cond
 
 Record net process water supplied as boiler feedwater when on-site steam generation applies.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered feedwater less separately measured condensate return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_process_water`
@@ -476,12 +518,14 @@ Record net process water supplied as boiler feedwater when on-site steam generat
 
 Record industrial steam delivered from facility-operated boilers to refinery users.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: Industrial steam `ea4e839d-d854-4a7a-a362-b4ccb8dc61ff`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered delivered steam mass with pressure and temperature retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_industrial_steam`
@@ -495,12 +539,14 @@ Record industrial steam delivered from facility-operated boilers to refinery use
 
 Record direct fossil carbon dioxide from boiler natural-gas combustion when this conditional process applies.
 
+Source basis — per 1,000 kg dry alumina output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or fuel carbon balance using site fuel quantity, composition, and oxidation basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry alumina output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fossil_carbon_dioxide`
@@ -519,32 +565,34 @@ Avoid allocation by submetering the five process groups and reconciling internal
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rmh_bauxite` | `raw_material_handling` | `rmh_bauxite` | weighbridge and moisture records | gross mass; returns; moisture; dry solids | reconcile receipts and conveyor totals | kg | each delivery and monthly | reporting period | refinery | net mass normalized to reference flow | calibrated scale; moisture laboratory results |
-| `cp_rmh_electricity` | `raw_material_handling` | `rmh_electricity` | electricity meter | kWh; meter id; timestamps | submeter or allocate shared meter | MJ | hourly or monthly | reporting period | process group | sum, convert at 3.6 MJ/kWh, normalize | calibration and meter coverage |
-| `cp_rmh_total_particulate` | `raw_material_handling` | `rmh_total_particulate` | emissions record | concentration; gas flow; hours; control status | measured release or documented calculation | kg | test campaign and monthly operation | representative operation in reporting period | release point | sum release after controls | test report and control uptime |
-| `cp_dcp_process_water` | `digestion_clarification_precipitation` | `dcp_process_water` | water meter | volume or mass; density; recycle | net make-up meter | kg | daily or monthly | reporting period | process group | subtract documented recycle, normalize | meter calibration and water balance |
-| `cp_dcp_sodium_hydroxide` | `digestion_clarification_precipitation` | `dcp_sodium_hydroxide` | tank and assay record | solution mass; concentration; stock change | material balance | kg | delivery and monthly | reporting period | process group | 100 percent NaOH equivalent | tank calibration and assay |
-| `cp_dcp_calcium_oxide` | `digestion_clarification_precipitation` | `dcp_calcium_oxide` | receipt and assay | delivered mass; CaO fraction; stock change | material balance | kg | delivery and monthly | reporting period | process group | pure CaO equivalent | scale and certificate or assay |
-| `cp_dcp_electricity` | `digestion_clarification_precipitation` | `dcp_electricity` | electricity meter | kWh; meter id; timestamps | submeter or causal allocation | MJ | hourly or monthly | reporting period | process group | sum, convert, normalize | calibration and allocation record |
-| `cp_dcp_industrial_steam` | `digestion_clarification_precipitation` | `dcp_industrial_steam` | steam meter | mass; pressure; temperature; condensate return | net delivered steam metering | kg | hourly or monthly | reporting period | process group | sum net delivery, normalize | calibration and steam balance |
-| `cp_dcp_red_mud` | `digestion_clarification_precipitation` | `dcp_red_mud` | residue meter and assay | slurry mass; solids; moisture; liquor | transfer measurement and solids balance | kg | daily or monthly | reporting period | process group | report declared wet or dry basis consistently | meter and laboratory solids |
-| `cp_calc_natural_gas` | `calcination_product_handling` | `calc_natural_gas` | gas meter | volume; temperature; pressure; composition | dedicated meter | m3 | hourly or monthly | reporting period | calcination | sum at declared conditions, normalize | meter calibration and gas quality |
-| `cp_calc_electricity` | `calcination_product_handling` | `calc_electricity` | electricity meter | kWh; meter id; timestamps | submeter or causal allocation | MJ | hourly or monthly | reporting period | process group | sum, convert, normalize | calibration and allocation record |
+| `cp_rmh_bauxite` | `raw_material_handling` | `rmh_bauxite` | weighbridge and moisture records | gross mass; returns; moisture; dry solids | reconcile receipts and conveyor totals. net mass normalized to reference flow | kg | each delivery and monthly | reporting period | refinery | per 1000 kg reference flow | calibrated scale; moisture laboratory results |
+| `cp_rmh_electricity` | `raw_material_handling` | `rmh_electricity` | electricity meter | kWh; meter id; timestamps | submeter or allocate shared meter. sum, convert at 3.6 MJ/kWh, normalize | MJ | hourly or monthly | reporting period | process group | per 1000 kg reference flow | calibration and meter coverage |
+| `cp_rmh_total_particulate` | `raw_material_handling` | `rmh_total_particulate` | emissions record | concentration; gas flow; hours; control status | measured release or documented calculation. sum release after controls | kg | test campaign and monthly operation | representative operation in reporting period | release point | per 1000 kg reference flow | test report and control uptime |
+| `cp_dcp_process_water` | `digestion_clarification_precipitation` | `dcp_process_water` | water meter | volume or mass; density; recycle | net make-up meter. subtract documented recycle, normalize | kg | daily or monthly | reporting period | process group | per 1000 kg reference flow | meter calibration and water balance |
+| `cp_dcp_sodium_hydroxide` | `digestion_clarification_precipitation` | `dcp_sodium_hydroxide` | tank and assay record | solution mass; concentration; stock change | material balance. 100 percent NaOH equivalent | kg | delivery and monthly | reporting period | process group | per 1000 kg reference flow | tank calibration and assay |
+| `cp_dcp_calcium_oxide` | `digestion_clarification_precipitation` | `dcp_calcium_oxide` | receipt and assay | delivered mass; CaO fraction; stock change | material balance. pure CaO equivalent | kg | delivery and monthly | reporting period | process group | per 1000 kg reference flow | scale and certificate or assay |
+| `cp_dcp_electricity` | `digestion_clarification_precipitation` | `dcp_electricity` | electricity meter | kWh; meter id; timestamps | submeter or causal allocation. sum, convert, normalize | MJ | hourly or monthly | reporting period | process group | per 1000 kg reference flow | calibration and allocation record |
+| `cp_dcp_industrial_steam` | `digestion_clarification_precipitation` | `dcp_industrial_steam` | steam meter | mass; pressure; temperature; condensate return | net delivered steam metering. sum net delivery, normalize | kg | hourly or monthly | reporting period | process group | per 1000 kg reference flow | calibration and steam balance |
+| `cp_dcp_red_mud` | `digestion_clarification_precipitation` | `dcp_red_mud` | residue meter and assay | slurry mass; solids; moisture; liquor | transfer measurement and solids balance. report declared wet or dry basis consistently | kg | daily or monthly | reporting period | process group | per 1000 kg reference flow | meter and laboratory solids |
+| `cp_calc_natural_gas` | `calcination_product_handling` | `calc_natural_gas` | gas meter | volume; temperature; pressure; composition | dedicated meter. sum at declared conditions, normalize | m3 | hourly or monthly | reporting period | calcination | per 1000 kg reference flow | meter calibration and gas quality |
+| `cp_calc_electricity` | `calcination_product_handling` | `calc_electricity` | electricity meter | kWh; meter id; timestamps | submeter or causal allocation. sum, convert, normalize | MJ | hourly or monthly | reporting period | process group | per 1000 kg reference flow | calibration and allocation record |
 | `cp_calc_alumina` | `calcination_product_handling` | `calc_alumina` | product scale and quality | mass; moisture; grade; off-spec; returns | dispatch and production reconciliation | kg | batch and monthly | reporting period | refinery gate | net dry conforming mass | calibrated scale and laboratory results |
-| `cp_calc_fossil_carbon_dioxide` | `calcination_product_handling` | `calc_fossil_carbon_dioxide` | emissions or fuel record | CO2; fuel; carbon; oxidation | direct measure or carbon balance | kg | continuous or monthly | reporting period | calciner sources | sum direct fossil CO2 | monitor QA or fuel certificates |
-| `cp_calc_total_particulate` | `calcination_product_handling` | `calc_total_particulate` | emissions record | concentration; gas flow; hours; control status | measured release or documented calculation | kg | test campaign and monthly operation | representative operation in reporting period | release point | sum release after controls | test report and control uptime |
-| `cp_residue_process_water` | `red_mud_management` | `residue_process_water` | water meter | volume or mass; density; recovered water | net make-up meter | kg | daily or monthly | reporting period | residue area | subtract recovered water, normalize | calibration and water balance |
-| `cp_residue_electricity` | `red_mud_management` | `residue_electricity` | electricity meter | kWh; equipment hours | submeter or causal allocation | MJ | hourly or monthly | reporting period | residue area | sum, convert, normalize | calibration and operating log |
-| `cp_residue_red_mud_input` | `red_mud_management` | `residue_red_mud_input` | transfer record | mass; solids; moisture | reconcile with upstream output | kg | daily or monthly | reporting period | process transfer | same-basis transfer total | mass and solids reconciliation |
-| `cp_residue_red_mud_output` | `red_mud_management` | `residue_red_mud_output` | transfer and stock record | mass; solids; moisture; destination; stock | destination and inventory balance | kg | each transfer and monthly | reporting period | residue area | output plus stock change reconciled to input | survey, scale, assay, destination record |
-| `cp_utility_natural_gas` | `onsite_steam_generation` | `utility_natural_gas` | gas meter | volume; conditions; composition | boiler meter | m3 | hourly or monthly | reporting period | on-site boilers | sum at declared conditions, normalize | calibration and gas quality |
-| `cp_utility_process_water` | `onsite_steam_generation` | `utility_process_water` | water meter | feedwater; condensate return | net feedwater metering | kg | hourly or monthly | reporting period | on-site boilers | feedwater less condensate return | calibration and steam-water balance |
-| `cp_utility_industrial_steam` | `onsite_steam_generation` | `utility_industrial_steam` | steam meter | mass; pressure; temperature | delivered steam metering | kg | hourly or monthly | reporting period | on-site boilers | sum delivery, normalize | calibration and steam balance |
-| `cp_utility_fossil_carbon_dioxide` | `onsite_steam_generation` | `utility_fossil_carbon_dioxide` | emissions or fuel record | CO2; fuel; carbon; oxidation | direct measure or carbon balance | kg | continuous or monthly | reporting period | boiler sources | sum direct fossil CO2 | monitor QA or fuel certificates |
+| `cp_calc_fossil_carbon_dioxide` | `calcination_product_handling` | `calc_fossil_carbon_dioxide` | emissions or fuel record | CO2; fuel; carbon; oxidation | direct measure or carbon balance. sum direct fossil CO2 | kg | continuous or monthly | reporting period | calciner sources | per 1000 kg reference flow | monitor QA or fuel certificates |
+| `cp_calc_total_particulate` | `calcination_product_handling` | `calc_total_particulate` | emissions record | concentration; gas flow; hours; control status | measured release or documented calculation. sum release after controls | kg | test campaign and monthly operation | representative operation in reporting period | release point | per 1000 kg reference flow | test report and control uptime |
+| `cp_residue_process_water` | `red_mud_management` | `residue_process_water` | water meter | volume or mass; density; recovered water | net make-up meter. subtract recovered water, normalize | kg | daily or monthly | reporting period | residue area | per 1000 kg reference flow | calibration and water balance |
+| `cp_residue_electricity` | `red_mud_management` | `residue_electricity` | electricity meter | kWh; equipment hours | submeter or causal allocation. sum, convert, normalize | MJ | hourly or monthly | reporting period | residue area | per 1000 kg reference flow | calibration and operating log |
+| `cp_residue_red_mud_input` | `red_mud_management` | `residue_red_mud_input` | transfer record | mass; solids; moisture | reconcile with upstream output. same-basis transfer total | kg | daily or monthly | reporting period | process transfer | per 1000 kg reference flow | mass and solids reconciliation |
+| `cp_residue_red_mud_output` | `red_mud_management` | `residue_red_mud_output` | transfer and stock record | mass; solids; moisture; destination; stock | destination and inventory balance. output plus stock change reconciled to input | kg | each transfer and monthly | reporting period | residue area | per 1000 kg reference flow | survey, scale, assay, destination record |
+| `cp_utility_natural_gas` | `onsite_steam_generation` | `utility_natural_gas` | gas meter | volume; conditions; composition | boiler meter. sum at declared conditions, normalize | m3 | hourly or monthly | reporting period | on-site boilers | per 1000 kg reference flow | calibration and gas quality |
+| `cp_utility_process_water` | `onsite_steam_generation` | `utility_process_water` | water meter | feedwater; condensate return | net feedwater metering. feedwater less condensate return | kg | hourly or monthly | reporting period | on-site boilers | per 1000 kg reference flow | calibration and steam-water balance |
+| `cp_utility_industrial_steam` | `onsite_steam_generation` | `utility_industrial_steam` | steam meter | mass; pressure; temperature | delivered steam metering. sum delivery, normalize | kg | hourly or monthly | reporting period | on-site boilers | per 1000 kg reference flow | calibration and steam balance |
+| `cp_utility_fossil_carbon_dioxide` | `onsite_steam_generation` | `utility_fossil_carbon_dioxide` | emissions or fuel record | CO2; fuel; carbon; oxidation | direct measure or carbon balance. sum direct fossil CO2 | kg | continuous or monthly | reporting period | boiler sources | per 1000 kg reference flow | monitor QA or fuel certificates |
 
 ### Calculation Rules
 

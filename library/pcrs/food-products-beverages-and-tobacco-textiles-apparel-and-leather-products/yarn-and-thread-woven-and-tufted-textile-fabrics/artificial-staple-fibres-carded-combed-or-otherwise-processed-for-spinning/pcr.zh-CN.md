@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1 kg 已加工人工短纤维 |
 | How well | 符合声明纤维家族、混纺组成、加工路线、交付形态、含水率基准、处理剂状态和产品规范 |
 | How long or cycle | 使用期限功能不适用；一个工厂生产批次归一化为 1 kg 输出 |
-| reference_flow_link | 下列 Tiangong 产品流是 CPC 26220 的精确通用身份；不编码具体纤维、路线、含水率或形态，必须附全部限定信息 |
+| reference_flow_link | `prepared_artificial_staple_fibres` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗梳、精梳或用别的方法纺前加工的人造纺织纤维 `4f65996d-819a-4b51-8c1a-e3c3ecaa96b2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 人工纤维家族和纤维名称；单纤维或混纺质量组成；来料形态与供应商；实际操作路线；交付状态；可得时的长度与线密度；含水率基准；处理剂、润滑剂或抗静电剂；再生含量；场址、技术、地理和期间；分配；包装 |
 
 构建数据包时须声明全部限定信息。产品流核验信息为 version 01.01.000、state_code=100、Product flow、CPC 26220、Mass；PCR 仅存 UUID，且该核验不提供清单数值。
+
+产品及交付条件　下列 Tiangong 产品流是 CPC 26220 的精确通用身份；不编码具体纤维、路线、含水率或形态，必须附全部限定信息
 
 ## 4. 计量与单位规则
 
@@ -112,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -145,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -178,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -211,7 +213,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -244,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -277,7 +279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -310,7 +312,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -343,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -376,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：Metered electricity in kWh multiplied by 3.6 MJ/kWh and assigned to active preparation equipment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -442,7 +444,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -475,7 +477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -508,7 +510,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -541,7 +543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -574,7 +576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -607,7 +609,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -640,7 +642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -673,7 +675,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -706,7 +708,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -739,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -772,7 +774,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -805,7 +807,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -838,7 +840,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -871,7 +873,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量归属于声明纤维家族、路线和生产批次的该单一投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -892,6 +894,8 @@ sync_with: pcr.en-US.md
 
 原子流名称：Artificial staple fibres, carded, combed or otherwise processed for spinning。方向与流类型由所在标题继承。适用条件：始终适用，并附全部纤维家族与路线限定信息。数量基准：每 1 kg 工厂门口输出。数据源 ID：采集协议 `cp_atomic_inventory_records`。UUID 状态：已核验的精确通用 Tiangong 产品流；作者编写时核验 version 01.01.000、state_code=100，但 PCR 不存版本。来源 ID 或状态：`cp_atomic_inventory_records`；候选范围为归一化恒等式。
 
+产出计量　以采集的包装后输出质量归一化，参考流固定为 1 kg。
+
 - flow_name: Artificial staple fibres, carded, combed or otherwise processed for spinning
 - direction: output
 - flow_type: product
@@ -905,10 +909,10 @@ sync_with: pcr.en-US.md
 - uuid_status: verified by flow-hybrid-search and Tiangong flow get; state_code 100; Product flow; Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; version 01.01.000
 - 选定流：粗梳、精梳或用别的方法纺前加工的人造纺织纤维 `4f65996d-819a-4b51-8c1a-e3c3ecaa96b2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：以采集的包装后输出质量归一化，参考流固定为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -942,7 +946,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -977,7 +981,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1012,7 +1016,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1047,7 +1051,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1082,7 +1086,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1117,7 +1121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1152,7 +1156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1187,7 +1191,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一输出，并记录品质、去向与销售或转移状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1222,7 +1226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1255,7 +1259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1288,7 +1292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1321,7 +1325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1354,7 +1358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1387,7 +1391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1420,7 +1424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1453,7 +1457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1486,7 +1490,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1519,7 +1523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1552,7 +1556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1585,7 +1589,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1618,7 +1622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1651,7 +1655,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1684,7 +1688,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1717,7 +1721,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1750,7 +1754,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1783,7 +1787,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1816,7 +1820,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1849,7 +1853,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1882,7 +1886,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1915,7 +1919,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1948,7 +1952,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -1981,7 +1985,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2014,7 +2018,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2047,7 +2051,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2080,7 +2084,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2113,7 +2117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2146,7 +2150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2179,7 +2183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2212,7 +2216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2245,7 +2249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2278,7 +2282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2311,7 +2315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2344,7 +2348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量该单一废物流，并按实际处理去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2379,7 +2383,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用实测浓度、排气体积和运行时间计算治理后的未捕集排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口已加工人工短纤维
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_atomic_inventory_records`
@@ -2403,11 +2407,13 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | 每个原子纤维投入、能源载体、水、供应商配方、包装材料、产品、次级产品、废物、废水和基本流 | 批次、物料清单、仪表、发票、维修、废物、销售和排放记录 | lot_id; fibre_name; supplier; composition; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; formulation_SKU; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | 每个原子流和实际路线独立记录；保留计量、供应商 SKU/SDS/TDS、制冷剂维修和排放监测证据 | kg; kWh; Nm3; operating hour; 适用的浓度与排气体积 | 每批次；公用系统按仪表间隔；维修和排放按事件/监测间隔 | 至少连续 12 个代表性月份，较短生产期覆盖全部批次 | 每条纳入生产线和共享服务 | 不合并不同纤维、载能体、配方、包装、废物、废水或排放；协调库存和内部返料一次，再归一化 | 校准、仪表、发票、纤维证书、配方、SDS/TDS、包装规范、维修、废物、销售、排放及签署的协调记录 |
+| `cp_atomic_inventory_records` | `prepared_fibre_gate_to_gate` | 每个原子纤维投入、能源载体、水、供应商配方、包装材料、产品、次级产品、废物、废水和基本流 | 批次、物料清单、仪表、发票、维修、废物、销售和排放记录 | lot_id; fibre_name; supplier; composition; moisture_basis; route_steps; atomic_flow_name; flow_direction; flow_type; Tiangong_uuid_or_unresolved_status; quantity; unit; formulation_SKU; treatment_destination; exhaust_flow; particulate_concentration; operating_time; allocation_driver | 每个原子流和实际路线独立记录；保留计量、供应商 SKU/SDS/TDS、制冷剂维修和排放监测证据。不合并不同纤维、载能体、配方、包装、废物、废水或排放；协调库存和内部返料一次，再归一化 | kg; kWh; Nm3; operating hour; 适用的浓度与排气体积 | 每批次；公用系统按仪表间隔；维修和排放按事件/监测间隔 | 至少连续 12 个代表性月份，较短生产期覆盖全部批次 | 每条纳入生产线和共享服务 | 每 1 kg 参考流 | 校准、仪表、发票、纤维证书、配方、SDS/TDS、包装规范、维修、废物、销售、排放及签署的协调记录 |
 
 ### 计算规则
 

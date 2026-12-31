@@ -37,11 +37,11 @@ The inventory below uses a representative potato–chickpea vegetable meal to ma
 | How much | 1,000 kg net prepared meal, excluding packaging, at the manufacturing-site gate |
 | How well | Meets the declared recipe, ingredient predominance, food-safety controls, preservation route, packaging integrity, storage condition, and applicable product specification |
 | How long or cycle | One production reporting period; shelf life is a required product qualifier rather than an extension of the reference amount |
-| reference_flow_link | `reference_product_flow` |
+| reference_flow_link | `final_prepared_meal` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net prepared meal |
+| Reference amount | 1000 |
 | Reference product flow | Prepared vegetable-, pulse-, or potato-based dish or meal |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The inventory below uses a representative potato–chickpea vegetable meal to ma
 | Required qualifiers | actual recipe and ingredient mass fractions; dominant ingredient basis; ambient/chilled/frozen market state; ready-to-eat or reheating status; preservation route; net mass and packaging exclusion; manufacturing geography and technology; storage temperature; declared shelf life; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `reference_product_flow`
+
+Quantity basis — 1,000 kg net prepared meal
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +106,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Raw potatoes enter preparation as a separately weighed recipe ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Potato, raw
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net accepted mass from receiving and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
@@ -117,12 +123,14 @@ Raw potatoes enter preparation as a separately weighed recipe ingredient.
 
 Raw carrots enter preparation as a separately weighed recipe ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carrot, raw
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net accepted mass from receiving and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
@@ -132,12 +140,14 @@ Raw carrots enter preparation as a separately weighed recipe ingredient.
 
 Raw onions enter preparation as a separately weighed recipe ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Onion, raw
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net accepted mass from receiving and batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
@@ -147,12 +157,14 @@ Raw onions enter preparation as a separately weighed recipe ingredient.
 
 Dry chickpeas enter the representative pulse hydration route as a separately weighed ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Chickpea, dry
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net accepted dry mass from receiving and batch records; not applicable when no chickpea is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
@@ -162,12 +174,14 @@ Dry chickpeas enter the representative pulse hydration route as a separately wei
 
 Water used for washing, peeling assistance, and pulse hydration is metered separately from recipe and sanitation water.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Water, process
 - Flow property / unit: Volume / m3
 - Amount rule: Process-area water meter less separately metered sanitation water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -177,12 +191,14 @@ Water used for washing, peeling assistance, and pulse hydration is metered separ
 
 Electricity powers sorting, cutting, peeling, pumping, and preparation equipment.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered preparation electricity or documented allocation from a shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -192,12 +208,14 @@ Electricity powers sorting, cutting, peeling, pumping, and preparation equipment
 
 Sodium hypochlorite is recorded only when used to disinfect incoming produce.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Active-product mass issued to the preparation line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -215,13 +233,15 @@ Sodium hypochlorite is recorded only when used to disinfect incoming produce.
 
 Washed, peeled as applicable, and cut potato leaves preparation for cooking.
 
+Source basis — per kg prepared potato output.
+
 - Selected flow: Potato, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured transfer mass or input mass less separately measured potato losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared potato output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_mass_balance`
 - Sources: `rasines-et-al-2024-precooked-vegetables`
@@ -230,13 +250,15 @@ Washed, peeled as applicable, and cut potato leaves preparation for cooking.
 
 Washed and cut carrot leaves preparation for cooking.
 
+Source basis — per kg prepared carrot output.
+
 - Selected flow: Carrot, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured transfer mass or input mass less separately measured carrot losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared carrot output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_mass_balance`
 - Sources: `rasines-et-al-2024-precooked-vegetables`
@@ -245,13 +267,15 @@ Washed and cut carrot leaves preparation for cooking.
 
 Peeled and cut onion leaves preparation for cooking.
 
+Source basis — per kg prepared onion output.
+
 - Selected flow: Onion, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured transfer mass or input mass less separately measured onion losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared onion output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_mass_balance`
 - Sources: `rasines-et-al-2024-precooked-vegetables`
@@ -260,13 +284,15 @@ Peeled and cut onion leaves preparation for cooking.
 
 Hydrated chickpeas leave preparation for cooking when the dry-pulse route is used.
 
+Source basis — per kg hydrated chickpea output.
+
 - Selected flow: Chickpea, hydrated
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured drained mass after hydration; not applicable for pre-cooked or absent chickpeas
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hydrated chickpea output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_mass_balance`
 - Sources: `un-cpc-3-0`
@@ -277,12 +303,14 @@ Hydrated chickpeas leave preparation for cooking when the dry-pulse route is use
 
 Potato peel removed on site is weighed as a distinct biodegradable waste stream.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Potato peel waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured mass sent to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -292,12 +320,14 @@ Potato peel removed on site is weighed as a distinct biodegradable waste stream.
 
 Rejected edible and inedible vegetable matter other than potato peel is kept separate from other solid waste.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Rejected vegetable matter
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured mass by destination and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -307,12 +337,14 @@ Rejected edible and inedible vegetable matter other than potato peel is kept sep
 
 Wastewater from washing and preparation is measured before mixing with other site wastewater where practicable.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Wastewater from vegetable preparation
 - Flow property / unit: Volume / m3
 - Amount rule: Measured or water-balance-derived volume sent to on-site or off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -330,12 +362,14 @@ Wastewater from washing and preparation is measured before mixing with other sit
 
 Prepared potato is transferred into recipe formulation.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Potato, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -345,12 +379,14 @@ Prepared potato is transferred into recipe formulation.
 
 Prepared carrot is transferred into recipe formulation.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carrot, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -360,12 +396,14 @@ Prepared carrot is transferred into recipe formulation.
 
 Prepared onion is transferred into recipe formulation.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Onion, prepared for cooking
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -375,12 +413,14 @@ Prepared onion is transferred into recipe formulation.
 
 Hydrated chickpeas are dosed separately into the representative recipe.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Chickpea, hydrated
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose; not applicable when no chickpea is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -390,12 +430,14 @@ Hydrated chickpeas are dosed separately into the representative recipe.
 
 Tomato puree is a separately weighed sauce ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Tomato puree
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -405,12 +447,14 @@ Tomato puree is a separately weighed sauce ingredient.
 
 Sunflower oil is a separately weighed recipe ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sunflower oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -420,12 +464,14 @@ Sunflower oil is a separately weighed recipe ingredient.
 
 Salt is a separately weighed recipe ingredient.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured batch dose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -435,12 +481,14 @@ Salt is a separately weighed recipe ingredient.
 
 Water incorporated into the meal is recorded separately from preparation and sanitation water.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Water, potable
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Metered or batch-dosed mass incorporated into product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_batch`
@@ -450,12 +498,14 @@ Water incorporated into the meal is recorded separately from preparation and san
 
 Electricity used by mixers, pumps, electric cooking equipment, and controls is submetered.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered formulation and cooking electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -465,12 +515,14 @@ Electricity used by mixers, pumps, electric cooking equipment, and controls is s
 
 Purchased or site-generated steam delivered to cooking equipment is recorded as steam.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Steam-meter reading or mass and enthalpy calculation for the cooking line
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -480,12 +532,14 @@ Purchased or site-generated steam delivered to cooking equipment is recorded as 
 
 Purchased hot water or district heat is recorded separately when it crosses the site boundary.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Heat, district or industrial
 - Flow property / unit: Energy / MJ
 - Amount rule: Supplier meter or invoice attributable to cooking; not applicable when no heat is purchased
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -495,12 +549,14 @@ Purchased hot water or district heat is recorded separately when it crosses the 
 
 Natural gas combusted on site for boilers or direct heating is recorded separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Natural gas
 - Flow property / unit: Volume / m3
 - Amount rule: Fuel meter reading attributable to this product and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -510,12 +566,14 @@ Natural gas combusted on site for boilers or direct heating is recorded separate
 
 Liquefied petroleum gas is recorded only for equipment that consumes it.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Tank issue or invoice attributable to this product; not applicable when unused
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -525,12 +583,14 @@ Liquefied petroleum gas is recorded only for equipment that consumes it.
 
 Light fuel oil is recorded separately for boilers or backup thermal equipment that consumes it.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Light fuel oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Tank issue or invoice attributable to this product; not applicable when unused
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -548,13 +608,15 @@ Light fuel oil is recorded separately for boilers or backup thermal equipment th
 
 The cooked, formulated meal leaves the cooker before primary packaging.
 
+Source basis — per kg bulk cooked meal.
+
 - Selected flow: Prepared vegetable and chickpea meal, bulk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured bulk cooked output corrected for returned or held material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg bulk cooked meal
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
 - Sources: `rasines-et-al-2024-precooked-vegetables`; `schmidt-rivera-et-al-2014-convenience-food`
@@ -565,12 +627,14 @@ The cooked, formulated meal leaves the cooker before primary packaging.
 
 Cooked material rejected before packaging is weighed separately from preparation residues.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Off-specification cooked food
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured mass by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -582,12 +646,14 @@ Cooked material rejected before packaging is weighed separately from preparation
 
 Fossil carbon dioxide from on-site combustion is reported as a direct air emission.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured stack mass or fuel-specific calculation from collected fuel records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -597,12 +663,14 @@ Fossil carbon dioxide from on-site combustion is reported as a direct air emissi
 
 Carbon monoxide from on-site combustion is reported separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured stack load over the production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -612,12 +680,14 @@ Carbon monoxide from on-site combustion is reported separately.
 
 Nitrogen oxides from on-site combustion are reported as NOx on the facility's declared measurement basis.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured stack load over the production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -627,12 +697,14 @@ Nitrogen oxides from on-site combustion are reported as NOx on the facility's de
 
 Sulfur dioxide is reported separately when sulfur-containing fuel is combusted on site.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured stack load or sulfur mass-balance calculation; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -642,12 +714,14 @@ Sulfur dioxide is reported separately when sulfur-containing fuel is combusted o
 
 Particulate matter from a channelled combustion source is reported separately when present.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Particulate matter, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured stack load over the production period; not applicable without a channelled particulate source
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -663,12 +737,14 @@ Particulate matter from a channelled combustion source is reported separately wh
 
 Bulk cooked meal is transferred to filling equipment.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Prepared vegetable and chickpea meal, bulk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured filler feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -678,12 +754,14 @@ Bulk cooked meal is transferred to filling equipment.
 
 Each PET primary tray is recorded by material mass.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Polyethylene terephthalate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Purchased mass issued to the product minus verified unused returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -693,12 +771,14 @@ Each PET primary tray is recorded by material mass.
 
 Polyethylene lidding film is recorded separately from the rigid tray.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Roll consumption attributable to saleable and rejected packages
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -708,12 +788,14 @@ Polyethylene lidding film is recorded separately from the rigid tray.
 
 Paper labels are recorded as a separate primary-packaging component.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Paper label
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Count multiplied by measured unit mass, including rejected labels
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -723,12 +805,14 @@ Paper labels are recorded as a separate primary-packaging component.
 
 Corrugated cartons used for distribution packing are recorded separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Corrugated board box
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Carton count multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -738,12 +822,14 @@ Corrugated cartons used for distribution packing are recorded separately.
 
 One-way pallet mass or the attributable loss of reusable pallets is recorded.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: One-way pallet mass plus measured replacement mass of reusable pallets
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -753,12 +839,14 @@ One-way pallet mass or the attributable loss of reusable pallets is recorded.
 
 Pallet stretch film is recorded separately from primary lidding film.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Low-density polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Roll consumption attributable to palletised product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -768,12 +856,14 @@ Pallet stretch film is recorded separately from primary lidding film.
 
 Electricity for filling, sealing, labelling, conveying, and pallet wrapping is recorded.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Packaging-line submeter or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -791,13 +881,15 @@ Electricity for filling, sealing, labelling, conveying, and pallet wrapping is r
 
 Sealed meal units leave the packaging line before final preservation or storage.
 
+Source basis — per kg packaged-meal net content.
+
 - Selected flow: Packaged prepared vegetable and chickpea meal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net food mass of accepted sealed units; packaging mass retained separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged-meal net content
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output`
 - Sources: `rasines-et-al-2024-precooked-vegetables`
@@ -808,12 +900,14 @@ Sealed meal units leave the packaging line before final preservation or storage.
 
 Rejected PET trays and trim are weighed separately by destination.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Waste polyethylene terephthalate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured scrap mass by recycling or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -823,12 +917,14 @@ Rejected PET trays and trim are weighed separately by destination.
 
 Rejected lidding and stretch film are weighed separately from rigid plastics.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Waste polyethylene
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured scrap mass by recycling or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -838,12 +934,14 @@ Rejected lidding and stretch film are weighed separately from rigid plastics.
 
 Rejected cartons and labels are weighed as a fibre-packaging waste stream.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Waste paperboard
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured scrap mass by recycling or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -861,12 +959,14 @@ Rejected cartons and labels are weighed as a fibre-packaging waste stream.
 
 Accepted sealed meal units enter the declared preservation and storage route.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Packaged prepared vegetable and chickpea meal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Net food mass entering preservation and storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -876,12 +976,14 @@ Accepted sealed meal units enter the declared preservation and storage route.
 
 Electricity for cooling, freezing, and on-site temperature-controlled storage is separately recorded.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered energy allocated by measured occupancy, mass, and storage time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_storage`
@@ -891,12 +993,14 @@ Electricity for cooling, freezing, and on-site temperature-controlled storage is
 
 Ammonia charged to refrigeration equipment is recorded separately when used.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Purchases plus opening inventory minus closing inventory, recovered quantity, and transfers; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -906,12 +1010,14 @@ Ammonia charged to refrigeration equipment is recorded separately when used.
 
 Carbon dioxide charged to refrigeration equipment is recorded separately when used.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carbon dioxide, refrigerant grade
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Purchases plus opening inventory minus closing inventory, recovered quantity, and transfers; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -921,12 +1027,14 @@ Carbon dioxide charged to refrigeration equipment is recorded separately when us
 
 R134a is recorded separately only where legacy or existing equipment uses it.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Purchases plus opening inventory minus closing inventory, recovered quantity, and transfers; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -944,12 +1052,14 @@ R134a is recorded separately only where legacy or existing equipment uses it.
 
 The saleable meal leaves the site in the declared ambient, chilled, or frozen state.
 
+Output measurement — Net mass of saleable product released at the manufacturing-site gate. Source basis — 1,000 kg net prepared meal.
+
 - Selected flow: Prepared vegetable-, pulse-, or potato-based dish or meal
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Net mass of saleable product released at the manufacturing-site gate
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -961,12 +1071,14 @@ The saleable meal leaves the site in the declared ambient, chilled, or frozen st
 
 Packaged units rejected after preservation or storage are weighed with packaging and food portions distinguishable in records.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Off-specification packaged prepared meal
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured rejected net food mass; packaging is reported in its material-specific scrap row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -978,12 +1090,14 @@ Packaged units rejected after preservation or storage are weighed with packaging
 
 Ammonia lost from the refrigeration system is reported as a direct air emission.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Refrigerant mass-balance loss assigned to the product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -993,12 +1107,14 @@ Ammonia lost from the refrigeration system is reported as a direct air emission.
 
 Refrigerant-grade carbon dioxide lost from the refrigeration system is reported separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Carbon dioxide, refrigerant, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Refrigerant mass-balance loss assigned to the product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1008,12 +1124,14 @@ Refrigerant-grade carbon dioxide lost from the refrigeration system is reported 
 
 R134a lost from existing refrigeration equipment is reported as a distinct direct air emission.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Refrigerant mass-balance loss assigned to the product; not applicable when no R134a is used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1029,12 +1147,14 @@ R134a lost from existing refrigeration equipment is reported as a distinct direc
 
 Water used for equipment and area cleaning is metered separately from preparation and recipe water.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Water, process
 - Flow property / unit: Volume / m3
 - Amount rule: Sanitation submeter or documented water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1044,12 +1164,14 @@ Water used for equipment and area cleaning is metered separately from preparatio
 
 Electricity for cleaning-in-place pumps and on-site wastewater treatment is separately recorded.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Sanitation and treatment submeter or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1059,12 +1181,14 @@ Electricity for cleaning-in-place pumps and on-site wastewater treatment is sepa
 
 Sodium hydroxide used for alkaline cleaning is recorded as one chemical.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Product mass issued, with concentration retained in records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -1074,12 +1198,14 @@ Sodium hydroxide used for alkaline cleaning is recorded as one chemical.
 
 Nitric acid used for acid cleaning is recorded separately from alkaline cleaner.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Product mass issued, with concentration retained in records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -1089,12 +1215,14 @@ Nitric acid used for acid cleaning is recorded separately from alkaline cleaner.
 
 Peracetic acid used for equipment disinfection is recorded as one chemical.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Product mass issued, with active concentration retained in records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -1104,12 +1232,14 @@ Peracetic acid used for equipment disinfection is recorded as one chemical.
 
 Sodium hypochlorite used in sanitation is recorded separately from produce-disinfection use.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Product mass issued to sanitation, with active concentration retained in records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
@@ -1129,12 +1259,14 @@ Sodium hypochlorite used in sanitation is recorded separately from produce-disin
 
 Combined factory wastewater sent to off-site treatment is reported as a waste flow; direct discharge pollutants are reported separately below.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Wastewater from food manufacturing
 - Flow property / unit: Volume / m3
 - Amount rule: Calibrated discharge meter over the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1144,12 +1276,14 @@ Combined factory wastewater sent to off-site treatment is reported as a waste fl
 
 Sludge leaving on-site wastewater treatment is weighed by treatment destination.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Sludge from food-industry wastewater treatment
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Wet mass and dry-solids fraction measured for each dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1159,12 +1293,14 @@ Sludge leaving on-site wastewater treatment is weighed by treatment destination.
 
 Non-hazardous mixed solid waste not represented by a more specific food or packaging row is weighed separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Mixed municipal solid waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured mass by disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1174,12 +1310,14 @@ Non-hazardous mixed solid waste not represented by a more specific food or packa
 
 Source-separated biodegradable food residue sent to animal feed, anaerobic digestion, composting, or another declared route is recorded separately.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Food-processing residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Measured dispatched mass by destination and legal status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1191,12 +1329,14 @@ Source-separated biodegradable food residue sent to animal feed, anaerobic diges
 
 COD is reported as a distinct direct water-emission load when treated effluent leaves the site to a receiving water body.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1206,12 +1346,14 @@ COD is reported as a distinct direct water-emission load when treated effluent l
 
 BOD is reported separately from COD for direct discharge where monitored.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Biochemical oxygen demand, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1221,12 +1363,14 @@ BOD is reported separately from COD for direct discharge where monitored.
 
 Total nitrogen is reported as its own direct water-emission load.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Nitrogen, total, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1236,12 +1380,14 @@ Total nitrogen is reported as its own direct water-emission load.
 
 Total phosphorus is reported as its own direct water-emission load.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Phosphorus, total, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1251,12 +1397,14 @@ Total phosphorus is reported as its own direct water-emission load.
 
 Total suspended solids are reported as a distinct direct water-emission load.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Suspended solids, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1266,12 +1414,14 @@ Total suspended solids are reported as a distinct direct water-emission load.
 
 Chloride is reported separately where relevant to direct discharge.
 
+Source basis — per 1,000 kg net prepared meal.
+
 - Selected flow: Chloride, to water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: Flow-proportional concentration multiplied by matched discharge volume; not applicable for wholly off-site treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net prepared meal
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
@@ -1293,20 +1443,20 @@ Chloride is reported separately where relevant to direct discharge.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_mass` | `ingredient_preparation` | individual received ingredient | receiving and batch record | ingredient identity, supplier lot, gross mass, tare, accepted mass, moisture/solids where relevant | calibrated receiving scale reconciled to batch issue | kg | each lot and batch | representative production period, normally at least 12 consecutive months | each manufacturing site | sum accepted mass by ingredient and product, then normalize | calibration, lot traceability, recipe reconciliation |
-| `cp_preparation_mass_balance` | `ingredient_preparation` | prepared ingredient and preparation loss | batch mass balance | input mass, prepared transfer mass, peel, reject, retained work-in-process | calibrated line scales and inventory reconciliation | kg | each batch | same period as reference-product output | each preparation line | input equals transfers plus measured losses and inventory change | scale calibration, signed batch record, closure result |
-| `cp_recipe_batch` | `formulation_cooking` | individual recipe ingredient | recipe and dosing record | recipe version, ingredient id, dose, returned amount, batch output | calibrated dosing equipment or verified manual weigh sheet | kg | each batch | same period as reference-product output | each cooking line | sum net doses by ingredient and recipe version | recipe authorization, calibration, batch traceability |
-| `cp_energy_records` | all | electricity, steam, and purchased heat | meter, invoice, and operating log | meter ids, opening/closing readings, steam mass/pressure, heat quantity, operating time, product throughput | calibrated submeter preferred; documented physical allocation otherwise | kWh, MJ, kg steam | continuous or each billing interval | full reporting period | site and relevant line | reconcile process totals to site purchase/generation and normalize | meter calibration, invoices, reconciliation |
-| `cp_fuel_records` | `formulation_cooking` | each on-site fuel | tank, meter, and invoice record | fuel identity, quantity, density, heating-value basis, opening/closing inventory, equipment | calibrated meter or inventory balance | kg or m3 | each delivery and reporting interval | full reporting period | each combustion unit | reconcile receipts, inventory change, and consumption by unit | invoices, tank calibration, fuel certificate |
-| `cp_water_balance` | `ingredient_preparation`; `sanitation_wastewater` | preparation, recipe, sanitation, and discharge water | meter and water-balance record | meter ids, readings, recipe addition, discharge, evaporation estimate, product water, losses | calibrated submeters and site water balance | m3 and kg | continuous or daily | full reporting period | each water-use area and discharge point | reconcile intake with product, discharge, evaporation, and inventory change | meter calibration, balance closure, maintenance log |
-| `cp_packaging_records` | `filling_packaging` | each packaging component | purchase, issue, count, and scrap record | material, specification, unit mass, issued count/mass, unused returns, scrap | verified bill of materials plus line issue and scrap weights | kg | each production order | full reporting period | each packaging line | issued minus return equals saleable packaging plus scrap | supplier specification, unit-mass check, reconciliation |
-| `cp_product_output` | all | intermediate and final product | production and release record | batch id, gross/net mass, packaging tare, hold/rework/reject, market state | calibrated checkweigher and release records | kg | each batch | full reporting period | each line and site | sum released net mass; exclude packaging and unresolved holds | checkweigher calibration, release authorization, mass balance |
-| `cp_waste_records` | all | each solid or liquid waste stream | container weight and transfer note | waste identity, legal status, wet mass, dry solids where relevant, destination, treatment | calibrated weighbridge/scale and transfer documentation | kg or m3 | each dispatch | full reporting period | each site | sum by atomic waste identity and destination; no netting with credits | transfer note, scale ticket, destination evidence |
-| `cp_chemical_records` | `ingredient_preparation`; `sanitation_wastewater` | each processing or cleaning chemical | issue and concentration record | chemical identity, product mass, active concentration, return/reuse, process area | inventory issue records and dosing-system totalizer | kg | each batch or cleaning cycle | full reporting period | each dosing system | calculate active and formulated product amounts without merging chemicals | safety data sheet, concentration certificate, dosing calibration |
-| `cp_cold_storage` | `preservation_storage` | storage electricity | submeter and occupancy log | electricity, product mass, occupied volume, entry/exit time, temperature, route | calibrated meter linked to warehouse management records | kWh, kg, h | continuous | full reporting period including seasonal variation | each cold room or freezer | allocate by a justified mass-volume-time driver and reconcile to meter | meter calibration, temperature log, occupancy record |
-| `cp_refrigerant_balance` | `preservation_storage` | each refrigerant and direct leak | refrigerant inventory and service record | refrigerant identity, opening stock, purchases, additions, recovery, transfer, closing stock, equipment | annual equipment-level mass balance supported by service records | kg | each service event and annual close | full reporting period | each refrigeration system | calculate loss separately for ammonia, carbon dioxide, and R134a; allocate with documented storage driver | technician record, cylinder weights, inventory reconciliation |
-| `cp_air_emissions` | `formulation_cooking` | each direct combustion emission | stack measurement and fuel record | source, operating hours, gas flow, pollutant concentration, oxygen/reference conditions, fuel use | representative stack test or continuous monitoring; matched-period load calculation | kg | permit or risk-based frequency and each material change | representative operation within reporting period | each emission source | concentration times matched flow and time, then reconcile to fuel operation | laboratory accreditation, instrument calibration, sampling report |
-| `cp_wastewater_monitoring` | `sanitation_wastewater` | wastewater volume and each direct pollutant | flow meter and laboratory result | volume, sampling time, pH, temperature, COD, BOD, TN, TP, TSS, chloride, treatment route | flow-proportional composite sampling where applicable and matched discharge metering | m3, mg/L, kg | site permit or BAT frequency and each material change | full reporting period with representative sampling | each final discharge point | concentration times matched volume; report off-site wastewater as waste, not direct emission | accredited analysis, meter calibration, chain of custody |
+| `cp_ingredient_mass` | `ingredient_preparation` | individual received ingredient | receiving and batch record | ingredient identity, supplier lot, gross mass, tare, accepted mass, moisture/solids where relevant | calibrated receiving scale reconciled to batch issue. sum accepted mass by ingredient and product, then normalize | kg | each lot and batch | representative production period, normally at least 12 consecutive months | each manufacturing site | per 1000 kg reference flow | calibration, lot traceability, recipe reconciliation |
+| `cp_preparation_mass_balance` | `ingredient_preparation` | prepared ingredient and preparation loss | batch mass balance | input mass, prepared transfer mass, peel, reject, retained work-in-process | calibrated line scales and inventory reconciliation. input equals transfers plus measured losses and inventory change | kg | each batch | same period as reference-product output | each preparation line | per 1000 kg reference flow | scale calibration, signed batch record, closure result |
+| `cp_recipe_batch` | `formulation_cooking` | individual recipe ingredient | recipe and dosing record | recipe version, ingredient id, dose, returned amount, batch output | calibrated dosing equipment or verified manual weigh sheet. sum net doses by ingredient and recipe version | kg | each batch | same period as reference-product output | each cooking line | per 1000 kg reference flow | recipe authorization, calibration, batch traceability |
+| `cp_energy_records` | all | electricity, steam, and purchased heat | meter, invoice, and operating log | meter ids, opening/closing readings, steam mass/pressure, heat quantity, operating time, product throughput | calibrated submeter preferred; documented physical allocation otherwise. reconcile process totals to site purchase/generation and normalize | kWh, MJ, kg steam | continuous or each billing interval | full reporting period | site and relevant line | per 1000 kg reference flow | meter calibration, invoices, reconciliation |
+| `cp_fuel_records` | `formulation_cooking` | each on-site fuel | tank, meter, and invoice record | fuel identity, quantity, density, heating-value basis, opening/closing inventory, equipment | calibrated meter or inventory balance. reconcile receipts, inventory change, and consumption by unit | kg or m3 | each delivery and reporting interval | full reporting period | each combustion unit | per 1000 kg reference flow | invoices, tank calibration, fuel certificate |
+| `cp_water_balance` | `ingredient_preparation`; `sanitation_wastewater` | preparation, recipe, sanitation, and discharge water | meter and water-balance record | meter ids, readings, recipe addition, discharge, evaporation estimate, product water, losses | calibrated submeters and site water balance. reconcile intake with product, discharge, evaporation, and inventory change | m3 and kg | continuous or daily | full reporting period | each water-use area and discharge point | per 1000 kg reference flow | meter calibration, balance closure, maintenance log |
+| `cp_packaging_records` | `filling_packaging` | each packaging component | purchase, issue, count, and scrap record | material, specification, unit mass, issued count/mass, unused returns, scrap | verified bill of materials plus line issue and scrap weights. issued minus return equals saleable packaging plus scrap | kg | each production order | full reporting period | each packaging line | per 1000 kg reference flow | supplier specification, unit-mass check, reconciliation |
+| `cp_product_output` | all | intermediate and final product | production and release record | batch id, gross/net mass, packaging tare, hold/rework/reject, market state | calibrated checkweigher and release records. sum released net mass; exclude packaging and unresolved holds | kg | each batch | full reporting period | each line and site | per 1000 kg reference flow | checkweigher calibration, release authorization, mass balance |
+| `cp_waste_records` | all | each solid or liquid waste stream | container weight and transfer note | waste identity, legal status, wet mass, dry solids where relevant, destination, treatment | calibrated weighbridge/scale and transfer documentation. sum by atomic waste identity and destination; no netting with credits | kg or m3 | each dispatch | full reporting period | each site | per 1000 kg reference flow | transfer note, scale ticket, destination evidence |
+| `cp_chemical_records` | `ingredient_preparation`; `sanitation_wastewater` | each processing or cleaning chemical | issue and concentration record | chemical identity, product mass, active concentration, return/reuse, process area | inventory issue records and dosing-system totalizer. calculate active and formulated product amounts without merging chemicals | kg | each batch or cleaning cycle | full reporting period | each dosing system | per 1000 kg reference flow | safety data sheet, concentration certificate, dosing calibration |
+| `cp_cold_storage` | `preservation_storage` | storage electricity | submeter and occupancy log | electricity, product mass, occupied volume, entry/exit time, temperature, route | calibrated meter linked to warehouse management records. allocate by a justified mass-volume-time driver and reconcile to meter | kWh, kg, h | continuous | full reporting period including seasonal variation | each cold room or freezer | per 1000 kg reference flow | meter calibration, temperature log, occupancy record |
+| `cp_refrigerant_balance` | `preservation_storage` | each refrigerant and direct leak | refrigerant inventory and service record | refrigerant identity, opening stock, purchases, additions, recovery, transfer, closing stock, equipment | annual equipment-level mass balance supported by service records. calculate loss separately for ammonia, carbon dioxide, and R134a; allocate with documented storage driver | kg | each service event and annual close | full reporting period | each refrigeration system | per 1000 kg reference flow | technician record, cylinder weights, inventory reconciliation |
+| `cp_air_emissions` | `formulation_cooking` | each direct combustion emission | stack measurement and fuel record | source, operating hours, gas flow, pollutant concentration, oxygen/reference conditions, fuel use | representative stack test or continuous monitoring; matched-period load calculation. concentration times matched flow and time, then reconcile to fuel operation | kg | permit or risk-based frequency and each material change | representative operation within reporting period | each emission source | per 1000 kg reference flow | laboratory accreditation, instrument calibration, sampling report |
+| `cp_wastewater_monitoring` | `sanitation_wastewater` | wastewater volume and each direct pollutant | flow meter and laboratory result | volume, sampling time, pH, temperature, COD, BOD, TN, TP, TSS, chloride, treatment route | flow-proportional composite sampling where applicable and matched discharge metering. concentration times matched volume; report off-site wastewater as waste, not direct emission | m3, mg/L, kg | site permit or BAT frequency and each material change | full reporting period with representative sampling | each final discharge point | per 1000 kg reference flow | accredited analysis, meter calibration, chain of custody |
 
 ### Calculation Rules
 
@@ -1318,6 +1468,7 @@ Chloride is reported separately where relevant to direct discharge.
 | `calc_refrigerant_loss` | each refrigerant | loss = opening inventory + purchases + additions received − closing inventory − recovered quantity − transfers out; negative or unexplained results require correction | equipment-level refrigerant records | direct loss by refrigerant | `eu-fdm-bat-2019` |
 | `calc_emission_load` | each direct air or water pollutant | load = representative concentration × matched flow integrated over the same operating or discharge period, with documented unit conversion | concentration, flow, duration, reference conditions | pollutant mass | `eu-fdm-bat-2019` |
 | `calc_packaging_balance` | each packaging component | purchased/issued mass − unused returns = mass on saleable packages + separately measured scrap + inventory change | component issue, return, product count, unit mass, scrap | component mass and scrap | `rasines-et-al-2024-precooked-vegetables` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

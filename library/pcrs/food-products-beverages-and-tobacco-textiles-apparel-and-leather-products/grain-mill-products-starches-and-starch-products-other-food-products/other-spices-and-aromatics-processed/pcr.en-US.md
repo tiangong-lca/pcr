@@ -41,7 +41,7 @@ Live plants, bulbs, tubers, roots, cuttings, slips, and mushroom spawn classifie
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Spice `4425d417-e7f4-4569-9985-3468985b4a1f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,13 +105,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Saffron stigmas
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the saffron route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -119,13 +121,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Turmeric rhizomes
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the turmeric route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -133,13 +137,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Dill herb
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the dill-herb route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -147,13 +153,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Dill seed
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the dill-seed route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -161,13 +169,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Thyme herb
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the thyme route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -175,13 +185,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Bay leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the bay-leaf route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -189,13 +201,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Xylopia aethiopica seeds
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the Guinea-pepper route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -203,13 +217,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Angelica stems
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the angelica-stem route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -217,13 +233,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Hop cones
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier lot mass accepted into the hop-cone route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -231,13 +249,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity for conveyors, aspirators, screens, magnets, detectors, washers, and cutters.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -245,13 +265,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg washed material.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water only when washing or soaking is performed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg washed material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 
@@ -263,13 +285,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed accepted output after sorting and cleaning, with product identity and moisture recorded.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -279,13 +303,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Waste stones and mineral matter
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed stones, soil, and mineral fraction removed from the lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -293,13 +319,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Waste plant debris
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed chaff, stalk fragments, leaves, and other removed plant matter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -307,13 +335,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Waste spice material
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed mouldy, infested, contaminated, or off-specification material rejected from food use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -321,13 +351,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg washed material.
+
 - Selected flow: Wastewater from food washing
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or water-balance wastewater sent to on-site or off-site treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg washed material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
 
@@ -337,13 +369,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg accepted cleaned material.
+
 - Selected flow: Particulate matter, unspecified, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack or workplace-exhaust measurement, or calculation from captured and uncaptured dust records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted cleaned material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -357,13 +391,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed cleaned material entering drying, with moisture measured.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -371,13 +407,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered fan, conveyor, heat-pump, control, and auxiliary electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -385,13 +423,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural gas for direct or indirect dryer heat; zero only when demonstrably absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 
@@ -399,13 +439,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or invoiced LPG consumed by the dryer; zero only when demonstrably absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 
@@ -413,13 +455,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Tank or purchase-record diesel consumed by the dryer; zero only when demonstrably absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 
@@ -431,13 +475,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed output at measured final moisture.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -447,13 +493,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Waste spice fines
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed fines collected from trays, cyclones, and filters and sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -463,12 +511,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Carbon dioxide, fossil, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate separately from each recorded fuel using a declared combustion factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -477,12 +527,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Methane, fossil, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from each recorded fuel and declared combustion factor or use stack measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -491,12 +543,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Carbon monoxide, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from each recorded fuel and a declared combustion factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -505,12 +559,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Dinitrogen monoxide, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from each recorded fuel and declared combustion factor or use stack measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -519,12 +575,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Nitrogen oxides, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from each recorded fuel and declared factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -533,12 +591,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Sulfur dioxide, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel-sulfur calculation for each recorded fuel.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -547,13 +607,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Particulate matter, unspecified, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from dust-control capture records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -561,13 +623,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg dried output.
+
 - Selected flow: Volatile organic compounds, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or route-specific calculation where combustion or product volatilization produces a direct release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -581,13 +645,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg size-reduced output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed material entering cutter or mill.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg size-reduced output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -595,13 +661,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg size-reduced output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered cutter, mill, sieve, extraction, and conveying electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg size-reduced output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -613,13 +681,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed cut, broken, ground, or powdered output meeting the declared particle-size specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
 
@@ -629,13 +699,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg size-reduced output.
+
 - Selected flow: Waste ground spice
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed material not reworked and sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg size-reduced output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -645,13 +717,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg size-reduced output.
+
 - Selected flow: Particulate matter, unspecified, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measurement or balance of captured versus uncaptured mill dust.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg size-reduced output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -665,13 +739,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Turmeric powder
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulation input when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -679,13 +755,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Cumin powder
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulation input when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -693,13 +771,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Coriander powder
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulation input when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -707,13 +787,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Chilli powder
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulation input when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -721,13 +803,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Fenugreek powder
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulation input when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -735,13 +819,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed salt input when present in the declared formulation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -749,13 +835,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg curry paste.
+
 - Selected flow: Rapeseed oil
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed oil input when present in curry paste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg curry paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -763,13 +851,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg curry paste.
+
 - Selected flow: Potable water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or weighed water incorporated into curry paste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg curry paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -777,13 +867,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg curry paste.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed acetic acid input when present in the declared curry-paste recipe.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg curry paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -791,13 +883,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered grinder, blender, mixer, pump, and homogenizer electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -809,13 +903,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulated output; every actual recipe ingredient must have its own atomic input row in the concrete data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -825,13 +921,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg formulated output.
+
 - Selected flow: Waste curry blend
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulated product not reworked and sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -847,13 +945,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg heat-treated paste.
+
 - Selected flow: Curry paste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulated paste entering a declared cooking or pasteurization step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg heat-treated paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_records`
 
@@ -861,13 +961,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg heat-treated paste.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered cooking, pasteurization, pumping, vacuum, and cooling electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -875,13 +977,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg heat-treated paste.
+
 - Selected flow: Saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered steam supplied to cooking or pasteurization when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -889,13 +993,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg cooled paste.
+
 - Selected flow: Cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water supplied to the paste-cooling system when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cooled paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 
@@ -907,13 +1013,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed paste released after declared time/temperature and cooling controls.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
 
@@ -923,13 +1031,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg heat-treated paste.
+
 - Selected flow: Wastewater from food heat treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or steam/water-balance condensate and blowdown sent to the declared destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated paste
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
 
@@ -945,13 +1055,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg treated output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed material entering the validated treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
 
@@ -959,13 +1071,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg treated output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered treatment and auxiliary electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -973,13 +1087,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg steam-treated output.
+
 - Selected flow: Saturated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased or on-site steam delivered to the product-treatment system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg steam-treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -987,13 +1103,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg irradiated output.
+
 - Selected flow: Food irradiation service
 - Flow property / unit: Mass treated / kg
 - Amount rule: Provider record for mass treated and declared absorbed-dose specification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg irradiated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
 
@@ -1001,13 +1119,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg gas-treated output.
+
 - Selected flow: Ethylene oxide
 - Flow property / unit: Mass / kg
 - Amount rule: Metered treatment-agent consumption only where legally permitted and actually used; otherwise not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg gas-treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
 
@@ -1019,13 +1139,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed output released after the validated treatment and verification test.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
 
@@ -1035,13 +1157,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg steam-treated output.
+
 - Selected flow: Wastewater from steam treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or steam-balance condensate sent to the declared destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg steam-treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
 
@@ -1051,13 +1175,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg gas-treated output.
+
 - Selected flow: Ethylene oxide, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or treatment-agent mass balance for the gas-treatment route.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg gas-treated output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -1076,7 +1202,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed unpacked product entering the filler.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -1090,7 +1216,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Submetered filling, sealing, labelling, and case-packing electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1104,7 +1230,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified pack weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1118,7 +1244,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified sack weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1132,7 +1258,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified box weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1146,7 +1272,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified jar weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1160,7 +1286,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified closure weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1174,7 +1300,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified label weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1188,7 +1314,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Component mass from packaging bill of materials and verified foil weight when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -1202,7 +1328,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Metered or cylinder-balance nitrogen used for gas-tight packing when present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -1215,12 +1341,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Output measurement — Exactly 1 kg net saleable product, excluding package tare, at the declared moisture or solids basis.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net saleable product, excluding package tare, at the declared moisture or solids basis.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -1235,7 +1363,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed LDPE trim and rejected film sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1249,7 +1377,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed rejected polypropylene material sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1263,7 +1391,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed box scrap and rejected boxes sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1277,7 +1405,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed broken or rejected jars sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1291,7 +1419,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed rejected closures sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1305,7 +1433,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed rejected labels and backing paper sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1319,7 +1447,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 - Amount rule: Weighed foil trim and rejected foil sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net packed product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1336,12 +1464,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg product released from storage.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed packed product entering the declared storage period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg product released from storage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_records`
@@ -1350,12 +1480,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg product and declared storage-days.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered lighting, ventilation, dehumidification, and refrigeration electricity over the declared storage period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg product and declared storage-days
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_records`
@@ -1364,12 +1496,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg refrigerated product and declared storage-days.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass / kg
 - Amount rule: Maintenance-record make-up allocated to the refrigerated storage system when it contains R-134a.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refrigerated product and declared storage-days
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1378,12 +1512,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg refrigerated product and declared storage-days.
+
 - Selected flow: Refrigerant R-404A
 - Flow property / unit: Mass / kg
 - Amount rule: Maintenance-record make-up allocated to the refrigerated storage system when it contains R-404A.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refrigerated product and declared storage-days
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1396,12 +1532,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — process output.
+
 - Selected flow: Spice `4425d417-e7f4-4569-9985-3468985b4a1f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed product released at the facility gate after the declared storage period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_records`
@@ -1412,12 +1550,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg product released from storage.
+
 - Selected flow: Waste packaged spice
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed product discarded after moisture damage, infestation, expiry, or package failure.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg product released from storage
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1428,12 +1568,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg refrigerated product and declared storage-days.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant mass balance for equipment containing R-134a.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refrigerated product and declared storage-days
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1442,12 +1584,14 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg refrigerated product and declared storage-days.
+
 - Selected flow: Refrigerant R-404A, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Refrigerant mass balance for equipment containing R-404A.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refrigerated product and declared storage-days
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1462,13 +1606,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered vacuum, wash, drying, and sanitation-equipment electricity allocated to the lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1476,13 +1622,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered water only when wet cleaning is necessary; dry cleaning is preferred for dry-product areas.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1490,13 +1638,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Purchase or dosing record for sodium hydroxide used in wet cleaning when applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1504,13 +1654,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Ethanol
 - Flow property / unit: Mass / kg
 - Amount rule: Purchase or dosing record for alcohol-based spot disinfection when applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1518,13 +1670,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Paper cleaning wipes
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or purchase-record wipes consumed by the lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1538,13 +1692,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Waste spice dust
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed vacuumed or swept residue sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -1552,13 +1708,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Wastewater from equipment cleaning
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or water-balance wastewater sent to the declared treatment destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_records`
 
@@ -1566,13 +1724,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Waste paper cleaning wipes
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed used wipes sent to the declared destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 
@@ -1582,13 +1742,15 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 This atomic exchange is recorded separately for the declared route; its amount is obtained by the rule below.
 
+Source basis — per kg processed product.
+
 - Selected flow: Ethanol, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: Solvent mass balance for alcohol-based sanitation, net of recovered or wastewater fractions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg processed product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 
@@ -1607,18 +1769,18 @@ This atomic exchange is recorded separately for the declared route; its amount i
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `receiving_cleaning`; `drying_conditioning`; `size_reduction`; `packaging` | material inputs, intermediates, and saleable output | weighbridge, scale, moisture, and batch record | lot_id; product_identity; gross_mass; tare_mass; net_mass; moisture_or_solids; timestamp | calibrated scales and representative moisture test | kg; % wet basis or % solids | every lot and process hand-off | representative 12 months or declared campaign | all included lines and sites | sum net masses by product route and reconcile inputs, outputs, moisture change, and stocks | calibration certificates; batch sheets; moisture laboratory records |
-| `cp_recipe_records` | `blending_paste` | every formulation ingredient and formulated output | approved recipe and batch dosing record | batch_id; ingredient_identity; supplier_lot; target_mass; actual_mass; output_mass; rework_mass | calibrated dosing and batch reconciliation | kg | every batch | representative 12 months or declared campaign | all included mixers and sites | sum actual ingredient mass and output by recipe; no ingredient may remain under a collective label | approved recipe; scale calibration; signed batch record |
-| `cp_energy_records` | all applicable processes | electricity and steam | meter, invoice, and operating log | meter_id; opening; closing; unit; process; lot; runtime; steam_mass_or_energy | submeter preferred; otherwise documented causal allocation | kWh; MJ; kg steam | continuous or every batch | representative 12 months or declared campaign | all included equipment and sites | subtract non-production use and allocate by measured driver | meter calibration; invoices; operating logs |
-| `cp_fuel_records` | `drying_conditioning` | each fuel | tank, mass, volume, invoice, and heating-value record | fuel_identity; quantity; unit; LHV_or_HHV; stock_change; process; lot | meter or stock balance for each fuel separately | kg; m3; MJ | every delivery and reporting period | representative 12 months or declared campaign | all included combustion equipment | opening stock + purchases - closing stock, normalized to dried output | invoices; tank calibration; fuel specification |
-| `cp_water_records` | `receiving_cleaning`; `microbial_reduction` | process water and wastewater | meter and water balance | meter_id; input_volume; condensate; recirculation; wastewater_volume; lot | submeter or documented balance | m3 | every batch or daily | representative 12 months or declared campaign | all included wet operations | net make-up and discharge normalized to route output | meter calibration; discharge log; balance check |
-| `cp_packaging_bom` | `packaging` | each packaging component | bill of materials and component weighing | component_id; material; unit_mass; units_used; rejects; product_net_mass | supplier specification verified by representative weighing | kg | each packaging specification and change | current package specification | every declared package format | component unit mass x units consumed, reconciled with scrap | supplier specification; scale record; approved packaging BOM |
-| `cp_waste_records` | all applicable processes | each waste stream | container weighing and transfer record | waste_identity; mass_or_volume; source_process; destination; treatment; lot; date | weigh each segregated stream or use verified container mass | kg; m3 | every removal | representative 12 months or declared campaign | all included processes and sites | sum by atomic waste identity and destination; subtract documented rework | waste tickets; transporter and treatment records |
-| `cp_emission_records` | `receiving_cleaning`; `drying_conditioning`; `size_reduction`; `microbial_reduction`; `sanitation` | each direct air or water emission | measurement or activity-factor calculation | pollutant_identity; measurement; fuel_or_agent_activity; factor; control_efficiency; method; period | stack/effluent measurement preferred; otherwise declared factor calculation | kg | per permit, campaign, or reporting period | representative 12 months or declared campaign | every direct release point | calculate each pollutant separately and normalize to route output | laboratory report; factor source; control log; calculation sheet |
-| `cp_treatment_records` | `microbial_reduction` | treatment inputs and treated output | treatment batch and provider record | treatment_type; input_mass; output_mass; electricity; steam; agent; absorbed_dose_or_process_parameter; validation_result | validated treatment record and release test | kg; kWh; MJ; route-specific parameter | every treated lot | representative 12 months or declared campaign | all on-site and outsourced treatment | aggregate by treatment route only after identity and parameters match | validation study; provider certificate; release result |
-| `cp_storage_records` | `storage` | storage energy, time, throughput, and losses | inventory, meter, and environmental log | product_mass_in; product_mass_out; storage_days; temperature; humidity; electricity; loss_reason | inventory ledger linked to storage-zone meter | kg; day; kWh | daily or every lot movement | representative 12 months or declared campaign | every included warehouse or cold room | mass-weight energy by storage-days and retain loss cause | meter record; inventory ledger; temperature/humidity log |
-| `cp_refrigerant_records` | `storage` | each refrigerant input and emission | maintenance and equipment record | equipment_id; refrigerant_identity; initial_charge; make_up; recovery; final_charge; service_date | refrigerant mass balance by chemical identity | kg | every service and annually | representative 12 months | every included refrigeration unit | initial + make-up - recovery - final; allocate by refrigerated storage-days | service invoice; technician log; charge plate |
-| `cp_sanitation_records` | `sanitation` | cleaning electricity, water, chemical, and wipe inputs | sanitation log, meter, and dosing record | area_or_equipment; method; electricity; water; chemical_identity; dose; wipe_mass; drying_completion; lot | record each cleaning event and chemical separately | kWh; m3; kg | every cleaning event | representative 12 months or declared campaign | all product-contact and processing areas | allocate by documented causal driver and verify dry restart | sanitation schedule; dosing record; inspection release |
+| `cp_material_mass_balance` | `receiving_cleaning`; `drying_conditioning`; `size_reduction`; `packaging` | material inputs, intermediates, and saleable output | weighbridge, scale, moisture, and batch record | lot_id; product_identity; gross_mass; tare_mass; net_mass; moisture_or_solids; timestamp | calibrated scales and representative moisture test. sum net masses by product route and reconcile inputs, outputs, moisture change, and stocks | kg; % wet basis or % solids | every lot and process hand-off | representative 12 months or declared campaign | all included lines and sites | per 1 kg reference flow | calibration certificates; batch sheets; moisture laboratory records |
+| `cp_recipe_records` | `blending_paste` | every formulation ingredient and formulated output | approved recipe and batch dosing record | batch_id; ingredient_identity; supplier_lot; target_mass; actual_mass; output_mass; rework_mass | calibrated dosing and batch reconciliation. sum actual ingredient mass and output by recipe; no ingredient may remain under a collective label | kg | every batch | representative 12 months or declared campaign | all included mixers and sites | per 1 kg reference flow | approved recipe; scale calibration; signed batch record |
+| `cp_energy_records` | all applicable processes | electricity and steam | meter, invoice, and operating log | meter_id; opening; closing; unit; process; lot; runtime; steam_mass_or_energy | submeter preferred; otherwise documented causal allocation. subtract non-production use and allocate by measured driver | kWh; MJ; kg steam | continuous or every batch | representative 12 months or declared campaign | all included equipment and sites | per 1 kg reference flow | meter calibration; invoices; operating logs |
+| `cp_fuel_records` | `drying_conditioning` | each fuel | tank, mass, volume, invoice, and heating-value record | fuel_identity; quantity; unit; LHV_or_HHV; stock_change; process; lot | meter or stock balance for each fuel separately. opening stock + purchases - closing stock, normalized to dried output | kg; m3; MJ | every delivery and reporting period | representative 12 months or declared campaign | all included combustion equipment | per 1 kg reference flow | invoices; tank calibration; fuel specification |
+| `cp_water_records` | `receiving_cleaning`; `microbial_reduction` | process water and wastewater | meter and water balance | meter_id; input_volume; condensate; recirculation; wastewater_volume; lot | submeter or documented balance. net make-up and discharge normalized to route output | m3 | every batch or daily | representative 12 months or declared campaign | all included wet operations | per 1 kg reference flow | meter calibration; discharge log; balance check |
+| `cp_packaging_bom` | `packaging` | each packaging component | bill of materials and component weighing | component_id; material; unit_mass; units_used; rejects; product_net_mass | supplier specification verified by representative weighing. component unit mass x units consumed, reconciled with scrap | kg | each packaging specification and change | current package specification | every declared package format | per 1 kg reference flow | supplier specification; scale record; approved packaging BOM |
+| `cp_waste_records` | all applicable processes | each waste stream | container weighing and transfer record | waste_identity; mass_or_volume; source_process; destination; treatment; lot; date | weigh each segregated stream or use verified container mass. sum by atomic waste identity and destination; subtract documented rework | kg; m3 | every removal | representative 12 months or declared campaign | all included processes and sites | per 1 kg reference flow | waste tickets; transporter and treatment records |
+| `cp_emission_records` | `receiving_cleaning`; `drying_conditioning`; `size_reduction`; `microbial_reduction`; `sanitation` | each direct air or water emission | measurement or activity-factor calculation | pollutant_identity; measurement; fuel_or_agent_activity; factor; control_efficiency; method; period | stack/effluent measurement preferred; otherwise declared factor calculation. calculate each pollutant separately and normalize to route output | kg | per permit, campaign, or reporting period | representative 12 months or declared campaign | every direct release point | per 1 kg reference flow | laboratory report; factor source; control log; calculation sheet |
+| `cp_treatment_records` | `microbial_reduction` | treatment inputs and treated output | treatment batch and provider record | treatment_type; input_mass; output_mass; electricity; steam; agent; absorbed_dose_or_process_parameter; validation_result | validated treatment record and release test. aggregate by treatment route only after identity and parameters match | kg; kWh; MJ; route-specific parameter | every treated lot | representative 12 months or declared campaign | all on-site and outsourced treatment | per 1 kg reference flow | validation study; provider certificate; release result |
+| `cp_storage_records` | `storage` | storage energy, time, throughput, and losses | inventory, meter, and environmental log | product_mass_in; product_mass_out; storage_days; temperature; humidity; electricity; loss_reason | inventory ledger linked to storage-zone meter. mass-weight energy by storage-days and retain loss cause | kg; day; kWh | daily or every lot movement | representative 12 months or declared campaign | every included warehouse or cold room | per 1 kg reference flow | meter record; inventory ledger; temperature/humidity log |
+| `cp_refrigerant_records` | `storage` | each refrigerant input and emission | maintenance and equipment record | equipment_id; refrigerant_identity; initial_charge; make_up; recovery; final_charge; service_date | refrigerant mass balance by chemical identity. initial + make-up - recovery - final; allocate by refrigerated storage-days | kg | every service and annually | representative 12 months | every included refrigeration unit | per 1 kg reference flow | service invoice; technician log; charge plate |
+| `cp_sanitation_records` | `sanitation` | cleaning electricity, water, chemical, and wipe inputs | sanitation log, meter, and dosing record | area_or_equipment; method; electricity; water; chemical_identity; dose; wipe_mass; drying_completion; lot | record each cleaning event and chemical separately. allocate by documented causal driver and verify dry restart | kWh; m3; kg | every cleaning event | representative 12 months or declared campaign | all product-contact and processing areas | per 1 kg reference flow | sanitation schedule; dosing record; inspection release |
 
 ### Calculation Rules
 
@@ -1629,6 +1791,7 @@ This atomic exchange is recorded separately for the declared route; its amount i
 | `calc_recipe_balance` | curry powder and paste | sum every separately identified ingredient plus rework and reconcile with formulated output, waste, and stock change | ingredient masses; rework; output; waste; stock change | recipe mass-balance residual | `eu-pef-2021-2279` |
 | `calc_packaging_mass` | each packaging component | packaging mass = verified unit component mass x units consumed / net product mass | component unit mass; units consumed; net product mass | kg component/kg net product | `eu-pef-2021-2279` |
 | `calc_refrigerant_release` | each refrigerant | release = initial charge + make-up - recovered amount - final charge, never combining chemicals | charge and service records by refrigerant | kg refrigerant emitted | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -110,7 +110,7 @@ Record this external exchange through the specified collection protocol.
 - Amount rule: Net external resin consumed, excluding internally recirculated sprues; weigh both DVD halves.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
@@ -125,7 +125,7 @@ Inclusion condition (`inclusion_condition`): Monometal silver reflector is used;
 - Amount rule: Weighed silver target consumption and reconciled target inventory; distinguish deposited silver, recoverable target remnants and coating-chamber losses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
@@ -140,7 +140,7 @@ Inclusion condition (`inclusion_condition`): Verified product recipe uses an azo
 - Amount rule: Weigh one supplied coating formulation; retain formulation identifier, dye identity, solids fraction and every solvent mass fraction. Do not also count its constituents as purchased inputs.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
@@ -155,7 +155,7 @@ Inclusion condition (`inclusion_condition`): Purchased gaseous argon feeds sputt
 - Amount rule: Meter delivered gas and convert to mass using supplier density at declared pressure and temperature; exclude internal gas circulation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
@@ -170,7 +170,7 @@ Inclusion condition (`inclusion_condition`): Equipment cleaning uses isopropanol
 - Amount rule: Weighed external isopropanol use corrected for stock changes; identify purity and exclude internal recovered-solvent circulation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_materials`
@@ -189,7 +189,7 @@ Inclusion condition (`inclusion_condition`): Uncoated polycarbonate is discarded
 - Amount rule: Weigh clean uncoated polymer scrap leaving the site for treatment; disclose destination and distinguish internal regrind.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -204,7 +204,7 @@ Inclusion condition (`inclusion_condition`): Coated or bonded discs fail quality
 - Amount rule: Weigh rejected coated discs by composition and treatment destination; include recording tests that consume saleable output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -219,7 +219,7 @@ Inclusion condition (`inclusion_condition`): Azo coating solution is discarded r
 - Amount rule: Weigh externally discarded liquid of the same declared coating formulation; retain solvent composition, solids and treatment destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -234,7 +234,7 @@ Inclusion condition (`inclusion_condition`): Isopropanol cleaning generates a se
 - Amount rule: Weigh the isopropanol cleaning waste solution and measure its solvent fraction; document contamination and recovery or treatment destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -251,7 +251,7 @@ Inclusion condition (`inclusion_condition`): Isopropanol crosses to outdoor air;
 - Amount rule: Measured release or species-resolved solvent balance after recovery and abatement; subtract solvent retained in waste and product.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_releases`
@@ -268,7 +268,7 @@ TianGong supplies no Chinese baseName for this flow; the aligned Chinese Selecte
 - Amount rule: Calculate only this species from the documented coating formulation and measured recovery, retention and abatement; do not equate all VOC to this compound.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_releases`
@@ -289,7 +289,7 @@ Inclusion condition (`inclusion_condition`): The declared disc construction uses
 - Amount rule: Weigh the complete supplied adhesive formulation issued to bonding, corrected for recoverable returns and inventory; record cured mass retained in discs.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bonding`
@@ -310,7 +310,7 @@ Inclusion condition (`inclusion_condition`): A CD route has a UV-curable acrylat
 - Amount rule: Weigh one supplied lacquer formulation net of returned liquid; record composition and cured retention.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lacquer`
@@ -331,7 +331,7 @@ Record this external exchange through the specified collection protocol.
 - Amount rule: Meter all attributable drying, moulding, coating, vacuum, curing, testing, packing, compressed-air generation and cooling electricity, including allocated standby. Convert kWh to MJ.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -346,7 +346,7 @@ Inclusion condition (`inclusion_condition`): The site takes supplied process wat
 - Amount rule: Meter supplied make-up water mass; record supply quality, source and density conversion. Do not count recirculating cooling-loop throughput.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
@@ -365,7 +365,7 @@ Inclusion condition (`inclusion_condition`): Evaporative cooling produces blowdo
 - Amount rule: Meter blowdown mass and composition to external treatment; retain water chemistry and destination, without treating this as an elementary emission.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
@@ -382,7 +382,7 @@ Inclusion condition (`inclusion_condition`): Evaporative water loss occurs.
 - Amount rule: Measure or calculate evaporation from make-up minus blowdown, retained water, drift and inventory change; report drift separately if present.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
@@ -403,7 +403,7 @@ Inclusion condition (`inclusion_condition`): Corrugated board boxes accompany th
 - Amount rule: Count boxes used and multiply by measured tare mass per box; include packing rejects and identify recycled fibre content.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -418,7 +418,7 @@ Inclusion condition (`inclusion_condition`): A polypropylene spindle is supplied
 - Amount rule: Count polypropylene spindle components and multiply by measured component mass; a cover of another polymer requires a separate exchange.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -432,12 +432,14 @@ Inclusion condition (`inclusion_condition`): A polypropylene spindle is supplied
 
 Record this external exchange through the specified collection protocol.
 
+Output measurement — Normalize accepted net media output to 1 kg, excluding detachable packaging and rejected or test-recorded discs; retain accepted count and measured mean disc mass.
+
 - Selected flow: Optical media, not recorded `714535e8-24d4-44bf-8496-4837f638fdd4`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Normalize accepted net media output to 1 kg, excluding detachable packaging and rejected or test-recorded discs; retain accepted count and measured mean disc mass.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted media at factory gate; common denominator Q
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
@@ -453,20 +455,22 @@ Record this external exchange through the specified collection protocol.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 The following are PCR-designed collection protocols. Collect a representative continuous reporting period that captures normal production, startups, changeovers, rejects and idle operation; declare dates and explain representativeness. Every raw record carries site, line, campaign, model, unit, date, source-record identifier and responsible reviewer. Do not substitute a patent example for a plant record.
 
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_materials` | disc_manufacture | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | external consumption by material divided by accepted mass Q | calibrated scales; BOM; formulation sheet; reconciled ledger |
-| `cp_bonding` | disc_bonding | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | external consumption by material divided by accepted mass Q | calibrated scales; BOM; formulation sheet; reconciled ledger |
-| `cp_lacquer` | disc_lacquering | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | external consumption by material divided by accepted mass Q | calibrated scales; BOM; formulation sheet; reconciled ledger |
-| `cp_energy` | site_services | electricity | meter records | opening and closing meter; kWh; line runtime; standby; shared load; allocation driver | interval submetering and utility-bill reconciliation | kWh and MJ | each meter interval and campaign | same period as Q | site and production/support submeters | attributable meter differences times 3.6 divided by Q | calibration; bill check; allocation calculation |
-| `cp_water` | site_services | make-up, blowdown and evaporation separately | meters and water balance | incoming mass or volume; density; blowdown; evaporation; drift; retained water; stock changes; composition; treatment destination | meter each boundary stream; close water balance | kg; original m3 | each campaign and discharge event | same period as Q | attributable cooling and process-water systems | each stream divided by Q; internal recirculation excluded | meter calibration; analysis; destination records; balance residual |
-| `cp_waste` | disc_manufacture | individual waste streams | transfer and test records | stream id; wet mass; polymer or solvent fraction; metal content; rejected count; internal recovery; destination | separate weighing and waste-composition records | kg and count | each transfer and reject lot | same period as Q | each generating line and external recipient | total external stream mass divided by Q | weighing tickets; treatment contract; test log |
-| `cp_releases` | disc_manufacture | each named atmospheric species | emission measurement or solvent balance | species; formulation mass fraction; input; recovery; retained product and waste; abatement; release compartment | integrate concentration and exhaust volume or use species-resolved balance | kg per species | each campaign with operating-state coverage | same period as Q | coating and cleaning emission points | direct post-abatement species mass divided by Q | method report; recovery records; detection limits; uncertainty |
-| `cp_packaging` | pack_release | box and spindle separately | packing counts and tare | component identity; polymer or fibre grade; issued count; component mass; returns; rejected packaging | count and representative component weighing | count and kg | each packaging configuration and lot | same period as Q | packing lines | each component count times mean mass divided by Q | packing BOM; sampled tare; reconciliation |
+| `cp_materials` | disc_manufacture | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification. external consumption by material divided by accepted mass Q | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | per 1 kg reference flow | calibrated scales; BOM; formulation sheet; reconciled ledger |
+| `cp_bonding` | disc_bonding | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification. external consumption by material divided by accepted mass Q | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | per 1 kg reference flow | calibrated scales; BOM; formulation sheet; reconciled ledger |
+| `cp_lacquer` | disc_lacquering | individual material inputs | stock and dosing records | material and formulation id; composition; receipts; opening and closing stock; external returns; internal recovery; issued mass; density; gas conditions | weigh issues and returns; reconcile with purchases; retain supplier specification. external consumption by material divided by accepted mass Q | kg; original gas volume | each lot and stock reconciliation | full declared campaign series | each manufacturing line and outsourced step | per 1 kg reference flow | calibrated scales; BOM; formulation sheet; reconciled ledger |
+| `cp_energy` | site_services | electricity | meter records | opening and closing meter; kWh; line runtime; standby; shared load; allocation driver | interval submetering and utility-bill reconciliation. attributable meter differences times 3.6 divided by Q | kWh and MJ | each meter interval and campaign | same period as Q | site and production/support submeters | per 1 kg reference flow | calibration; bill check; allocation calculation |
+| `cp_water` | site_services | make-up, blowdown and evaporation separately | meters and water balance | incoming mass or volume; density; blowdown; evaporation; drift; retained water; stock changes; composition; treatment destination | meter each boundary stream; close water balance. each stream divided by Q; internal recirculation excluded | kg; original m3 | each campaign and discharge event | same period as Q | attributable cooling and process-water systems | per 1 kg reference flow | meter calibration; analysis; destination records; balance residual |
+| `cp_waste` | disc_manufacture | individual waste streams | transfer and test records | stream id; wet mass; polymer or solvent fraction; metal content; rejected count; internal recovery; destination | separate weighing and waste-composition records. total external stream mass divided by Q | kg and count | each transfer and reject lot | same period as Q | each generating line and external recipient | per 1 kg reference flow | weighing tickets; treatment contract; test log |
+| `cp_releases` | disc_manufacture | each named atmospheric species | emission measurement or solvent balance | species; formulation mass fraction; input; recovery; retained product and waste; abatement; release compartment | integrate concentration and exhaust volume or use species-resolved balance. direct post-abatement species mass divided by Q | kg per species | each campaign with operating-state coverage | same period as Q | coating and cleaning emission points | per 1 kg reference flow | method report; recovery records; detection limits; uncertainty |
+| `cp_packaging` | pack_release | box and spindle separately | packing counts and tare | component identity; polymer or fibre grade; issued count; component mass; returns; rejected packaging | count and representative component weighing. each component count times mean mass divided by Q | count and kg | each packaging configuration and lot | same period as Q | packing lines | per 1 kg reference flow | packing BOM; sampled tare; reconciliation |
 | `cp_output` | pack_release | reference product and yield | production and acceptance records | model; interstage counts; accepted count; net disc mass sample; rejects; destructive-test count; WIP changes; nominal capacity; specification | calibrated weighing, counters and documented optical acceptance testing | kg; count; declared capacity unit | each production lot | same period as inputs | every included production stage | Q is accepted count times measured mean net mass, reconciled with stock | signed release; test results; tare check; counter and scale calibration |
 
 ### Calculation Rules

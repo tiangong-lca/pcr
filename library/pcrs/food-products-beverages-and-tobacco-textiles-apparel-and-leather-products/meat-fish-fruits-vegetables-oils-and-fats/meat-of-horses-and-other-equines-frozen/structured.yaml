@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product, excluding every packaging component"
   how_well: "Meets the declared commercial and food-safety release specification; species, carcass or cut form, bone state, and frozen state are declared"
   how_long_or_cycle: "One production lot through frozen-store release; storage duration and release condition are declared"
-  reference_flow_link: "Reference output row pkg_reference_frozen_equine_meat in process packaging_frozen_storage_and_release"
+  reference_flow_link: "pkg_reference_frozen_equine_meat"
 system_boundary:
   rules:
     - rule_id: sb_foreground_gate_to_gate
@@ -65,7 +65,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link transparent upstream datasets for animal raising, feed, veterinary inputs, mortality, and inbound transport when the study extends upstream"
   disclosure: "Declare gate location, equine species, incoming condition, lot basis, foreground start time, upstream links, exclusions, and data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg net conforming frozen product; packaging mass excluded"
+  reference_amount: "1"
   product_flow_ref:
     name: "Meat of horses and other equines, frozen"
     uuid: "b1d61fc0-90f2-4ef0-959b-b62596caca1a"
@@ -227,14 +227,14 @@ process_inventory:
           name: "Live equine animal"
           flow_type: "product"
           property_unit: "Mass / kg live weight"
-          description: "The live equine animal crosses the foreground boundary at the slaughter facility gate; species and supplier lot remain declared attributes of this one input."
+          description: "The live equine animal crosses the foreground boundary at the slaughter facility gate; species and supplier lot remain declared attributes of this one input. Source basis — per kg accepted live equine animal."
           amount:
             expression: "Record verified net live weight by lot from calibrated scales after tare correction."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -253,8 +253,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -273,8 +273,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -293,8 +293,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -313,8 +313,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -333,8 +333,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -353,8 +353,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -373,8 +373,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -399,8 +399,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -420,8 +420,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -440,8 +440,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -460,8 +460,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -481,8 +481,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -501,8 +501,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -521,8 +521,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -541,8 +541,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted live equine animal"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_live_equine_receiving_records
@@ -559,14 +559,14 @@ process_inventory:
           name: "Accepted live equine animal"
           flow_type: "product"
           property_unit: "Mass / kg live weight"
-          description: "The accepted live animal enters slaughter as the quantified internal input from reception."
+          description: "The accepted live animal enters slaughter as the quantified internal input from reception. Source basis — per kg equine carcass output."
           amount:
             expression: "Use the reconciled accepted live weight transferred from reception by lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -585,8 +585,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -605,8 +605,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -625,8 +625,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -645,8 +645,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -665,8 +665,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -685,8 +685,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -705,8 +705,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -731,8 +731,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -751,8 +751,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -771,8 +771,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -791,8 +791,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -812,8 +812,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -832,8 +832,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -852,8 +852,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -872,8 +872,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -892,8 +892,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -912,8 +912,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -932,8 +932,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_slaughter_records
@@ -953,8 +953,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_slaughter_records
@@ -973,8 +973,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_slaughter_records
@@ -993,8 +993,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_slaughter_records
@@ -1013,8 +1013,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg equine carcass output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_slaughter_records
@@ -1031,14 +1031,14 @@ process_inventory:
           name: "Equine carcass"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The equine carcass enters dressing and cutting as the quantified internal product from slaughter."
+          description: "The equine carcass enters dressing and cutting as the quantified internal product from slaughter. Source basis — per kg unfrozen equine meat cuts."
           amount:
             expression: "Use the reconciled carcass mass transferred from slaughter by lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1057,8 +1057,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1077,8 +1077,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1097,8 +1097,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1117,8 +1117,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1137,8 +1137,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1157,8 +1157,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1177,8 +1177,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1203,8 +1203,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1223,8 +1223,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1243,8 +1243,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1263,8 +1263,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1284,8 +1284,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1304,8 +1304,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1324,8 +1324,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1344,8 +1344,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1364,8 +1364,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_equine_cutting_records
@@ -1385,8 +1385,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_cutting_records
@@ -1405,8 +1405,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_cutting_records
@@ -1425,8 +1425,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_cutting_records
@@ -1445,8 +1445,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg unfrozen equine meat cuts"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_equine_cutting_records
@@ -1463,14 +1463,14 @@ process_inventory:
           name: "Unfrozen equine meat cuts"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Unfrozen equine meat cuts enter prechilling and freezing as the quantified internal product from cutting."
+          description: "Unfrozen equine meat cuts enter prechilling and freezing as the quantified internal product from cutting. Source basis — per kg frozen equine meat before packaging."
           amount:
             expression: "Use the reconciled net meat mass transferred from cutting by lot."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1489,8 +1489,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1509,8 +1509,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1529,8 +1529,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1549,8 +1549,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1569,8 +1569,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1589,8 +1589,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1609,8 +1609,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1629,8 +1629,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1649,8 +1649,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1675,8 +1675,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1696,8 +1696,8 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1717,8 +1717,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1737,8 +1737,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1757,8 +1757,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1777,8 +1777,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1797,8 +1797,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1817,8 +1817,8 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg frozen equine meat before packaging"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_prechilling_freezing_records
@@ -1841,7 +1841,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1861,7 +1861,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1881,7 +1881,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1901,7 +1901,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1921,7 +1921,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1941,7 +1941,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1961,7 +1961,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1981,7 +1981,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2001,7 +2001,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2021,7 +2021,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2041,7 +2041,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2061,7 +2061,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2081,7 +2081,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2101,7 +2101,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2121,7 +2121,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2143,13 +2143,13 @@ process_inventory:
           flow_ref:
             uuid: "b1d61fc0-90f2-4ef0-959b-b62596caca1a"
           property_unit: "Mass / kg"
-          description: "The verified Tiangong Product flow is the sole reference output; it represents net conforming frozen equine meat at frozen-store release, excluding packaging mass."
+          description: "The verified Tiangong Product flow is the sole reference output; it represents net conforming frozen equine meat at frozen-store release, excluding packaging mass. Output measurement — Set exactly 1 kg net reference product after excluding all packaging mass."
           amount:
-            expression: "Set exactly 1 kg net reference product after excluding all packaging mass."
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -2170,7 +2170,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2190,7 +2190,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2210,7 +2210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2230,7 +2230,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2250,7 +2250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2270,7 +2270,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2290,7 +2290,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2310,7 +2310,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2331,7 +2331,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2351,7 +2351,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2371,7 +2371,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2391,7 +2391,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2411,7 +2411,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2431,7 +2431,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2455,7 +2455,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2475,7 +2475,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2495,7 +2495,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2515,7 +2515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2535,7 +2535,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2555,7 +2555,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2575,7 +2575,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2595,7 +2595,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2615,7 +2615,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2635,7 +2635,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2655,7 +2655,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2683,7 +2683,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2704,7 +2704,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2724,7 +2724,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2744,7 +2744,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2764,7 +2764,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using a documented sanitation allocation driver"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2782,13 +2782,13 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Process water crosses the on-site wastewater treatment boundary for equipment operation, washing, or hygiene duties assigned to this stage."
+          description: "Process water crosses the on-site wastewater treatment boundary for equipment operation, washing, or hygiene duties assigned to this stage. Source basis — per 1 kg net reference product using measured treated volume."
           amount:
             expression: "Record the metered or reconciled volume consumed by this stage during the reporting period."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2808,7 +2808,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2828,7 +2828,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2848,7 +2848,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2868,7 +2868,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2888,7 +2888,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2908,7 +2908,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2928,7 +2928,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2948,7 +2948,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2969,7 +2969,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2989,7 +2989,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3009,7 +3009,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3029,7 +3029,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3049,7 +3049,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3069,7 +3069,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3089,7 +3089,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3115,7 +3115,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3135,7 +3135,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3155,7 +3155,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -3176,7 +3176,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3196,7 +3196,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3216,7 +3216,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3236,7 +3236,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3256,7 +3256,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3276,7 +3276,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3296,7 +3296,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3316,7 +3316,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net reference product using measured treated volume"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -3365,84 +3365,84 @@ dataset_production:
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;evidence_ref"
-      collection_method: "direct_measurement_plus_record_reconciliation"
+      collection_method: "direct_measurement_plus_record_reconciliation. sum_valid_records_then_normalize_to_process_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_meter_or_per_lot_record"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_normalize_to_process_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration_log;weigh_ticket;meter_log;invoice;stock_record;dispatch_record"
     - protocol_id: cp_equine_slaughter_records
       process_id: "equine_slaughter_bleeding_skinning_evisceration"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;lot_id;flow_name;gross_amount;tare_amount;net_amount;meter_reading;unit;destination;inspection_status;evidence_ref"
-      collection_method: "direct_measurement_plus_mass_balance_reconciliation"
+      collection_method: "direct_measurement_plus_mass_balance_reconciliation. sum_valid_records_then_normalize_to_process_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_meter_or_per_lot_record"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_normalize_to_process_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record"
     - protocol_id: cp_equine_cutting_records
       process_id: "equine_carcass_dressing_and_cutting"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;unit;destination;inspection_status;evidence_ref"
-      collection_method: "direct_measurement_plus_mass_balance_reconciliation"
+      collection_method: "direct_measurement_plus_mass_balance_reconciliation. sum_valid_records_then_normalize_to_process_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_meter_or_per_lot_record"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_normalize_to_process_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration_log;weigh_ticket;meter_log;invoice;inspection_record;dispatch_record"
     - protocol_id: cp_prechilling_freezing_records
       process_id: "prechilling_and_freezing"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;lot_id;flow_name;input_mass;output_mass;meter_reading;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref"
-      collection_method: "direct_measurement_plus_inventory_balance"
+      collection_method: "direct_measurement_plus_inventory_balance. sum_valid_records_then_normalize_to_process_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_meter_or_per_lot_record"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_normalize_to_process_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration_log;weigh_ticket;meter_log;invoice;refrigerant_service_log;stock_record"
     - protocol_id: cp_packaging_frozen_storage_release_records
       process_id: "packaging_frozen_storage_and_release"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;lot_id;flow_name;issued_mass;returned_mass;waste_mass;product_net_mass;meter_reading;storage_duration;refrigerant_opening_stock;refrigerant_addition;refrigerant_closing_stock;refrigerant_recovery;unit;evidence_ref"
-      collection_method: "direct_measurement_plus_inventory_balance"
+      collection_method: "direct_measurement_plus_inventory_balance. sum_valid_records_then_normalize_to_reference_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_meter_or_per_lot_record"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_normalize_to_reference_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration_log;weigh_ticket;meter_log;invoice;packaging_issue_record;release_record;refrigerant_service_log"
     - protocol_id: cp_cleaning_disinfection_records
       process_id: "cleaning_and_disinfection"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;cleaning_event;flow_name;issued_mass;solution_concentration;meter_reading;discharge_volume;unit;served_area;served_process;evidence_ref"
-      collection_method: "direct_measurement_plus_sanitation_allocation"
+      collection_method: "direct_measurement_plus_sanitation_allocation. sum_valid_records_then_allocate_with_documented_sanitation_driver"
       unit: "native_record_unit_then_card_unit"
       frequency: "per_cleaning_event_plus_continuous_meter"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "sum_valid_records_then_allocate_with_documented_sanitation_driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter_log;dosing_log;stock_record;cleaning_schedule;calibration_log"
     - protocol_id: cp_onsite_wastewater_treatment_records
       process_id: "onsite_wastewater_treatment"
       flow_role: "all_atomic_exchanges"
       record_type: "site_measurement_record"
       raw_fields: "timestamp;flow_name;inlet_volume;outlet_volume;chemical_dose;wet_residue_mass;sample_time;concentration;unit;destination;evidence_ref"
-      collection_method: "direct_measurement_plus_matched_flow_concentration_calculation"
+      collection_method: "direct_measurement_plus_matched_flow_concentration_calculation. time_align_valid_records_then_normalize_to_reference_output"
       unit: "native_record_unit_then_card_unit"
       frequency: "continuous_flow_plus_each_compliance_sample"
       temporal_coverage: "declared_reporting_period_covering_all_in_scope_operations"
       site_scope: "reporting_facility"
-      aggregation_rule: "time_align_valid_records_then_normalize_to_reference_output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "flow_meter_log;laboratory_report;chain_of_custody;dosing_log;residue_dispatch_record;calibration_log"
   calculation_rules:
     - id: calc_receiving_mass_balance
@@ -3558,6 +3558,15 @@ dataset_production:
       source_ids:
         - un-cpc-3-0
         - eu-recommendation-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_technological
       applies_to: "all foreground stages"
@@ -3707,19 +3716,19 @@ data_sources:
     used_for: "Product-specific bill of materials, company-specific foreground data, complete life-cycle inventory, allocation hierarchy, data quality, transparency, and verification"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:027690e3a7c897de6178a58c260af7f9267146be61542195312a8b5c2b17a319"
+  source_sha256: "sha256:e0291070406e9d3e44f17ff6b0bbc6b02b199cd4a661b5388f14c002fb1b9ddc"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5900"
+    - unit_id: "normative_5975"
       family: "system_boundary"
       span:
         start:
-          offset: 5900
-          line: 68
+          offset: 5975
+          line: 72
           column: 1
         end:
-          offset: 9363
-          line: 93
+          offset: 9438
+          line: 97
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Live equine animals received at the slaughter-facility gate, with species, supplier lot, net live weight, and reception time declared |\n| starting_condition_role | Foreground product input; raising and inbound transport remain linked upstream activities |\n| product_classification_scope | CPC 3.0 subclass 21138 frozen meat of horses and other equines; fresh or chilled equine meat and edible offal excluded |\n| recursive_input_rule | Record any same-category frozen equine meat input once as an explicit product input with its upstream dataset; do not re-enter this PCR recursively inside the foreground system |\n| upstream_dataset_requirement | Link transparent upstream datasets for animal raising, feed, veterinary inputs, mortality, and inbound transport when the study extends upstream |\n| disclosure | Declare gate location, equine species, incoming condition, lot basis, foreground start time, upstream links, exclusions, and data gaps |\n\n### Normative Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate_to_gate` | foreground_system_boundary | Begin at receipt of live equine animals at the slaughter-facility gate and end at release of 1 kg net conforming frozen equine meat from frozen storage; include reception, slaughter, dressing, cutting, prechilling, freezing, packaging, frozen storage, sanitation, and conditional on-site wastewater treatment. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `sb_upstream_exclusions` | upstream_boundary | Equine raising and inbound transport remain outside the foreground boundary; a cradle-to-gate study links transparent upstream datasets without folding those activities into these foreground process records. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `sb_downstream_exclusions` | downstream_boundary | Outbound distribution, retail, thawing, cooking, use, and end-of-life activities remain outside the foreground boundary. | `un-cpc-3-0`; `eu-recommendation-2021-2279-pef` |\n| `sb_product_scope` | product_classification_scope | The reference product is CPC 3.0 subclass 21138 frozen meat of horses and other equines; fresh or chilled equine meat and edible offal are excluded as reference products. | `un-cpc-3-0` |\n| `sb_same_category_recursion` | recursive_product_input | If a frozen equine meat input within this same category enters the foreground system, record it once as an explicit product input and link its upstream dataset; do not recursively reapply this PCR to that input inside the same foreground boundary. | `eu-recommendation-2021-2279-pef` |\n| `sb_inventory_completeness` | foreground_inventory | Collect every known raw-material, utility, product, co-product, waste, and elementary exchange for each included process; retain electricity, steam, hot water, each fuel, each refrigerant, each chemical, each packaging material, each waste, and each emission as separate records. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `sb_conditional_treatment` | onsite_wastewater_treatment | Include on-site wastewater treatment only when operated by the reporting facility for in-scope wastewater; otherwise keep each wastewater stream as a transfer leaving the foreground system and disclose its destination. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -3738,12 +3747,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5900
-              line: 68
+              offset: 5975
+              line: 72
               column: 1
             end:
-              offset: 5921
-              line: 68
+              offset: 5996
+              line: 72
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -3758,16 +3767,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_135331"
+    - unit_id: "normative_132808"
       family: "allocation"
       span:
         start:
-          offset: 135331
-          line: 2499
+          offset: 132808
+          line: 2515
           column: 1
         end:
-          offset: 137257
-          line: 2510
+          offset: 134734
+          line: 2526
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_subdivision_first` | separable_processes | Avoid allocation first by subdividing metered operations and directly assigning stage utilities, packaging, chemicals, wastes, and emissions to the process output that causes them. | `eu-recommendation-2021-2279-pef` |\n| `alloc_product_waste_status` | all_non_reference_outputs | Classify every blood, hide, organ, fat, bone, trimming, condemned-material, digestive-content, sludge, screening, and packaging output as a product, co-product, or waste from documented legal, technical, and destination evidence; do not infer saleable status. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `alloc_physical_relation` | joint_products | When subdivision cannot avoid burden sharing and a causal physical relation can be demonstrated, allocate the residual burden with that documented physical relation and report the driver values. | `eu-recommendation-2021-2279-pef` |\n| `alloc_economic_fallback` | joint_products | When no defensible physical relation exists, use a documented economic relation for the same representative period and disclose prices, currency, geography, period, and sensitivity; this PCR supplies no default shares. | `eu-recommendation-2021-2279-pef` |\n| `alloc_waste_no_credit` | waste_outputs | Assign no co-product credit to a waste output unless the foreground record demonstrates recovered product status and a receiving product use; preserve treatment burdens and destination records otherwise. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `alloc_reference_consistency` | reference_product | Normalize only after applying one consistently documented allocation method across the reporting period, and reconcile allocated burdens to the unallocated foreground total. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -3786,12 +3795,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 135331
-              line: 2499
+              offset: 132808
+              line: 2515
               column: 1
             end:
-              offset: 135371
-              line: 2499
+              offset: 132848
+              line: 2515
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -3806,16 +3815,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_149084"
+    - unit_id: "normative_147275"
       family: "validation"
       span:
         start:
-          offset: 149084
-          line: 2556
+          offset: 147275
+          line: 2573
           column: 1
         end:
-          offset: 153357
-          line: 2576
+          offset: 151548
+          line: 2593
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | reference_flow | The sole reference flow UUID shall be b1d61fc0-90f2-4ef0-959b-b62596caca1a, public state 100, version 01.01.000, Product, exact CPC 21138, Mass property 93a60a56-a3c8-11da-a746-0800200b9a66, Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66, and kg. | `un-cpc-3-0` |\n| `val_reference_mass` | reference_quantity | The quantitative reference shall equal exactly 1 kg net conforming frozen product, and every packaging-component mass shall be excluded from that net mass. | `un-cpc-3-0`; `eu-recommendation-2021-2279-pef` |\n| `val_scope_state` | product_scope | Dataset metadata shall identify frozen equine meat and shall not present fresh or chilled meat or edible offal as the reference product. | `un-cpc-3-0` |\n| `val_process_coverage` | process_map | All six required processes shall contain records; on-site wastewater treatment shall be present when its inclusion condition is met and explicitly marked not applicable with evidence otherwise. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_atomic_inventory` | process_inventory | Every inventory card shall contain one named atomic exchange; no utility, refrigerant, chemical, packaging, waste, or emission selector may replace a flow identity. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_uuid_integrity` | inventory_flow_identity | Only the verified reference UUID may be populated from the supplied evidence; every non-reference UUID remains blank until hybrid discovery and public state-100 direct read independently confirm exact semantics, type, property, unit group, and unit, with unresolved row metadata updated together. | `eu-recommendation-2021-2279-pef` |\n| `val_value_mode` | inventory_amounts | The reference output alone uses fixed_value; measured records use foreground_record, derived balances use calculated_value, and no author-estimated range or default amount is permitted. | `eu-recommendation-2021-2279-pef` |\n| `val_card_completeness` | process_inventory | Every card shall have a non-empty description, selected flow, property and unit, amount rule, controlled value mode, specificity, basis, basis kind, evidence kind, collection protocol, and source ids. | `eu-recommendation-2021-2279-pef` |\n| `val_mass_balance` | foreground_mass_flows | Reception, slaughter, cutting, freezing, packaging, and wastewater volume or mass balances shall be reconciled and residuals explained without inserting a default yield. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_stage_energy` | energy_inventory | Electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG shall remain separate by stage, with shared-meter allocation drivers documented. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_refrigerants` | refrigeration_inventory | Make-up and air emission shall be separately balanced for each named refrigerant at freezing and frozen storage; any additional site-used refrigerant requires its own atomic input and emission records before release. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_wastewater` | wastewater_inventory | Each originating wastewater stream, treated wastewater, sludge, screenings, and each water emission shall be separately reconciled to flow and analytical records with destination disclosed. | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_allocation` | allocation | Every joint-output burden decision shall follow the declared hierarchy, disclose data and period, preserve waste status evidence, and reconcile allocated totals. | `eu-recommendation-2021-2279-pef` |\n| `val_sources` | evidence | Method claims shall cite only the three declared sources; foreground quantities shall trace to facility records rather than a source-derived default. | `un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |\n| `val_bilingual_alignment` | localized_markdown | English and Chinese files shall preserve identical ordered process_id, row_id, direction, flow_type, UUID, controlled amount fields, collection protocol, and source-id sequences. | `eu-recommendation-2021-2279-pef` |\n\n"
       headings:
@@ -3834,12 +3843,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 149084
-              line: 2556
+              offset: 147275
+              line: 2573
               column: 1
             end:
-              offset: 149106
-              line: 2556
+              offset: 147297
+              line: 2573
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3858,415 +3867,415 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 7061
-          line: 85
+          offset: 7136
+          line: 89
           column: 1
         end:
-          offset: 7493
-          line: 85
+          offset: 7568
+          line: 89
           column: 433
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 7494
-          line: 86
+          offset: 7569
+          line: 90
           column: 1
         end:
-          offset: 7811
-          line: 86
+          offset: 7886
+          line: 90
           column: 318
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 7812
-          line: 87
+          offset: 7887
+          line: 91
           column: 1
         end:
-          offset: 8037
-          line: 87
+          offset: 8112
+          line: 91
           column: 226
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 8038
-          line: 88
+          offset: 8113
+          line: 92
           column: 1
         end:
-          offset: 8279
-          line: 88
+          offset: 8354
+          line: 92
           column: 242
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_same_category_recursion"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 8280
-          line: 89
+          offset: 8355
+          line: 93
           column: 1
         end:
-          offset: 8624
-          line: 89
+          offset: 8699
+          line: 93
           column: 345
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 8625
-          line: 90
+          offset: 8700
+          line: 94
           column: 1
         end:
-          offset: 9020
-          line: 90
+          offset: 9095
+          line: 94
           column: 396
     - pointer: "/system_boundary/rules/6"
       rule_id: "sb_conditional_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 9021
-          line: 91
+          offset: 9096
+          line: 95
           column: 1
         end:
-          offset: 9361
-          line: 91
+          offset: 9436
+          line: 95
           column: 341
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 135444
-          line: 2503
+          offset: 132921
+          line: 2519
           column: 1
         end:
-          offset: 135714
-          line: 2503
+          offset: 133191
+          line: 2519
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_product_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 135715
-          line: 2504
+          offset: 133192
+          line: 2520
           column: 1
         end:
-          offset: 136096
-          line: 2504
+          offset: 133573
+          line: 2520
           column: 382
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 136097
-          line: 2505
+          offset: 133574
+          line: 2521
           column: 1
         end:
-          offset: 136376
-          line: 2505
+          offset: 133853
+          line: 2521
           column: 280
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 136377
-          line: 2506
+          offset: 133854
+          line: 2522
           column: 1
         end:
-          offset: 136680
-          line: 2506
+          offset: 134157
+          line: 2522
           column: 304
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 136681
-          line: 2507
+          offset: 134158
+          line: 2523
           column: 1
         end:
-          offset: 136989
-          line: 2507
+          offset: 134466
+          line: 2523
           column: 309
     - pointer: "/allocation_rules/5"
       rule_id: "alloc_reference_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 136990
-          line: 2508
+          offset: 134467
+          line: 2524
           column: 1
         end:
-          offset: 137255
-          line: 2508
+          offset: 134732
+          line: 2524
           column: 266
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149179
-          line: 2560
+          offset: 147370
+          line: 2577
           column: 1
         end:
-          offset: 149482
-          line: 2560
+          offset: 147673
+          line: 2577
           column: 304
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149483
-          line: 2561
+          offset: 147674
+          line: 2578
           column: 1
         end:
-          offset: 149736
-          line: 2561
+          offset: 147927
+          line: 2578
           column: 254
     - pointer: "/validation_rules/2"
       rule_id: "val_scope_state"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149737
-          line: 2562
+          offset: 147928
+          line: 2579
           column: 1
         end:
-          offset: 149928
-          line: 2562
+          offset: 148119
+          line: 2579
           column: 192
     - pointer: "/validation_rules/3"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149929
-          line: 2563
+          offset: 148120
+          line: 2580
           column: 1
         end:
-          offset: 150224
-          line: 2563
+          offset: 148415
+          line: 2580
           column: 296
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150225
-          line: 2564
+          offset: 148416
+          line: 2581
           column: 1
         end:
-          offset: 150497
-          line: 2564
+          offset: 148688
+          line: 2581
           column: 273
     - pointer: "/validation_rules/5"
       rule_id: "val_uuid_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150498
-          line: 2565
+          offset: 148689
+          line: 2582
           column: 1
         end:
-          offset: 150883
-          line: 2565
+          offset: 149074
+          line: 2582
           column: 386
     - pointer: "/validation_rules/6"
       rule_id: "val_value_mode"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 150884
-          line: 2566
+          offset: 149075
+          line: 2583
           column: 1
         end:
-          offset: 151148
-          line: 2566
+          offset: 149339
+          line: 2583
           column: 265
     - pointer: "/validation_rules/7"
       rule_id: "val_card_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 151149
-          line: 2567
+          offset: 149340
+          line: 2584
           column: 1
         end:
-          offset: 151435
-          line: 2567
+          offset: 149626
+          line: 2584
           column: 287
     - pointer: "/validation_rules/8"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 151436
-          line: 2568
+          offset: 149627
+          line: 2585
           column: 1
         end:
-          offset: 151713
-          line: 2568
+          offset: 149904
+          line: 2585
           column: 278
     - pointer: "/validation_rules/9"
       rule_id: "val_stage_energy"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 151714
-          line: 2569
+          offset: 149905
+          line: 2586
           column: 1
         end:
-          offset: 151977
-          line: 2569
+          offset: 150168
+          line: 2586
           column: 264
     - pointer: "/validation_rules/10"
       rule_id: "val_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 151978
-          line: 2570
+          offset: 150169
+          line: 2587
           column: 1
         end:
-          offset: 152304
-          line: 2570
+          offset: 150495
+          line: 2587
           column: 327
     - pointer: "/validation_rules/11"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 152305
-          line: 2571
+          offset: 150496
+          line: 2588
           column: 1
         end:
-          offset: 152599
-          line: 2571
+          offset: 150790
+          line: 2588
           column: 295
     - pointer: "/validation_rules/12"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 152600
-          line: 2572
+          offset: 150791
+          line: 2589
           column: 1
         end:
-          offset: 152833
-          line: 2572
+          offset: 151024
+          line: 2589
           column: 234
     - pointer: "/validation_rules/13"
       rule_id: "val_sources"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 152834
-          line: 2573
+          offset: 151025
+          line: 2590
           column: 1
         end:
-          offset: 153087
-          line: 2573
+          offset: 151278
+          line: 2590
           column: 254
     - pointer: "/validation_rules/14"
       rule_id: "val_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 153088
-          line: 2574
+          offset: 151279
+          line: 2591
           column: 1
         end:
-          offset: 153355
-          line: 2574
+          offset: 151546
+          line: 2591
           column: 268
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5900"
+      unit_id: "normative_5975"
       source_span:
         start:
-          offset: 5900
-          line: 68
-          column: 1
-        end:
-          offset: 5921
-          line: 68
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5900"
-      source_span:
-        start:
-          offset: 5949
+          offset: 5975
           line: 72
           column: 1
         end:
-          offset: 6958
-          line: 79
+          offset: 5996
+          line: 72
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5975"
+      source_span:
+        start:
+          offset: 6024
+          line: 76
+          column: 1
+        end:
+          offset: 7033
+          line: 83
           column: 152
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_135331"
+      unit_id: "normative_132808"
       source_span:
         start:
-          offset: 135331
-          line: 2499
+          offset: 132808
+          line: 2515
           column: 1
         end:
-          offset: 135371
-          line: 2499
+          offset: 132848
+          line: 2515
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_149084"
+      unit_id: "normative_147275"
       source_span:
         start:
-          offset: 149084
-          line: 2556
+          offset: 147275
+          line: 2573
           column: 1
         end:
-          offset: 149106
-          line: 2556
+          offset: 147297
+          line: 2573
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -4275,5 +4284,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:027690e3a7c897de6178a58c260af7f9267146be61542195312a8b5c2b17a319"
-  generated_content_sha256: "sha256:4d63ad3ba99851f4f61a4f455782aec676e09aa37a046ff5e1d72a302bb1907a"
+    sha256: "sha256:e0291070406e9d3e44f17ff6b0bbc6b02b199cd4a661b5388f14c002fb1b9ddc"
+  generated_content_sha256: "sha256:778d65a41dffd3b8aa690130b7945eeea9ba984a028b7137c802d5394768cc37"

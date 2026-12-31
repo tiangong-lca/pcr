@@ -35,7 +35,7 @@ Prior CPC explanatory material is used only to interpret the continuing fuel-oil
 | How much | 1 MJ of net calorific value. |
 | How well | The batch or reporting-period output meets its declared fuel-oil grade or contractual specification and reports sulfur content, density, viscosity with test temperature, water and sediment, net calorific value method, and route. |
 | How long or cycle | One production batch or one internally consistent reporting period, normally not longer than 12 months. |
-| reference_flow_link | The functional unit is realized by the Tiangong product flow `6908344a-d905-4a65-a5e6-9511198fde88`, constrained by the CPC 33370 classification and all Required qualifiers below. |
+| reference_flow_link | `fuel_oil_at_gate` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ Prior CPC explanatory material is used only to interpret the continuing fuel-oil
 | Required qualifiers | CPC 33370 product identity; commercial grade or specification; residual, distillate, or blend type; component and feedstock basis; production and treating route; sulfur content; density and reference temperature; kinematic viscosity and test temperature; water and sediment; net calorific value and measurement or calculation method; biogenic, synthetic, recycled, or waste-derived share if present; production geography; facility-gate condition; batch or reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The generic Tiangong flow name does not authorize use for another fuel category.
+
+Product and gate — The functional unit is realized by the Tiangong product flow `6908344a-d905-4a65-a5e6-9511198fde88`, constrained by the CPC 33370 classification and all Required qualifiers below.
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +102,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record each feed crossing into the foreground separation system by source, grade, mass, density, and energy-content record where relevant.
 
+Source basis — per 1 MJ net calorific value of released fuel oil.
+
 - Selected flow: Feed-specific Tiangong product flow selected for the declared crude oil or unfinished refinery stream
 - Flow property / unit: Mass / kg
 - Amount rule: measured receipt plus opening inventory minus closing inventory for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 MJ net calorific value of released fuel oil
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_refining_records`
@@ -115,13 +119,15 @@ Record each feed crossing into the foreground separation system by source, grade
 
 Record metered electricity, steam, process fuel, and water attributable to separation and residue production; do not include a shared utility twice.
 
+Source basis — per process output, subsequently normalized to 1 MJ released fuel oil.
+
 - Selected flow: Utility-specific Tiangong product flow selected for each metered utility
 - Flow property / unit: utility-specific property / metered unit
 - Amount rule: measured or invoice-reconciled utility use allocated to the included unit operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per process output, subsequently normalized to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_refining_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -138,13 +144,15 @@ Record metered electricity, steam, process fuel, and water attributable to separ
 
 Record each separated residue or heavy gas-oil component by batch or tank transfer, including disposition to the reference product, another product, or inventory.
 
+Source basis — per primary-refining process output.
+
 - Selected flow: Component-specific Tiangong product flow selected from the declared refinery stream identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to feed, co-products, inventory change, wastes, and losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per primary-refining process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_primary_refining_records`
 - Sources: `mass-balance-identity`; `unsd-cpc-33370`
@@ -155,13 +163,15 @@ Record each separated residue or heavy gas-oil component by batch or tank transf
 
 Record oily water, sludges, tank or desalter residues, and other wastes leaving the process by named waste stream and destination.
 
+Source basis — per process output, subsequently normalized to 1 MJ released fuel oil.
+
 - Selected flow: Waste-specific Tiangong waste flow selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer, treatment log, or documented mass-balance calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per process output, subsequently normalized to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_primary_refining_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -178,13 +188,15 @@ Record oily water, sludges, tank or desalter residues, and other wastes leaving 
 
 Record each residue, heavy fraction, or intermediate entering an included conversion or treating unit, preserving its source process and transfer mass.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: Feed-specific Tiangong product flow selected for the declared refinery intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured unit feed reconciled to transfer and tank records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -193,13 +205,15 @@ Record each residue, heavy fraction, or intermediate entering an included conver
 
 Record hydrogen, treating chemicals, catalyst make-up, electricity, steam, and process fuel separately for every included unit.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: Substance- or utility-specific Tiangong product flow selected during dataset construction
 - Flow property / unit: material- or energy-specific property / recorded unit
 - Amount rule: measured consumption, purchasing reconciliation, or catalyst make-up record attributable to the unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -216,13 +230,15 @@ Record hydrogen, treating chemicals, catalyst make-up, electricity, steam, and p
 
 Record the treated or converted component, its measured mass, sulfur and relevant quality changes, and the quantity transferred to blending.
 
+Source basis — per conversion or treating process output.
+
 - Selected flow: Component-specific Tiangong product flow selected for the declared treated refinery stream
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled by unit mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per conversion or treating process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `mass-balance-identity`; `us-epa-ap42-petroleum-refining`
@@ -231,13 +247,15 @@ Record the treated or converted component, its measured mass, sulfur and relevan
 
 Record saleable sulfur, gases, distillates, coke, or other co-products separately; retain measured quantities and the allocation decision.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: Co-product-specific Tiangong product flow selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product output and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -248,13 +266,15 @@ Record saleable sulfur, gases, distillates, coke, or other co-products separatel
 
 Record spent catalysts, sludges, spent caustic, and other named treatment wastes with treatment or recovery destination.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: Waste-specific Tiangong waste flow selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatch or treatment record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -265,13 +285,15 @@ Record spent catalysts, sludges, spent caustic, and other named treatment wastes
 
 Record direct fossil carbon dioxide from unit-specific monitoring or a documented carbon and fuel calculation; upstream electricity emissions remain upstream.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected fuel and carbon records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -280,13 +302,15 @@ Record direct fossil carbon dioxide from unit-specific monitoring or a documente
 
 Record direct sulfur dioxide by emission point, distinguishing monitored releases from calculations and retaining sulfur-balance inputs.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: sulfur dioxide `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected sulfur and control records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -295,13 +319,15 @@ Record direct sulfur dioxide by emission point, distinguishing monitored release
 
 Record direct nitrogen oxides from monitored points or documented unit-specific calculations.
 
+Source basis — per treated blend-component output.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected operating and emission-control records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treated blend-component output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conversion_treating_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -316,13 +342,15 @@ Record direct nitrogen oxides from monitored points or documented unit-specific 
 
 Record every on-site or purchased component by tank or batch, mass, density, net calorific value where used, and sulfur and viscosity contribution.
 
+Source basis — per blending batch, subsequently normalized to 1 MJ released fuel oil.
+
 - Selected flow: Component-specific Tiangong product flow selected for each declared blend component
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch charge or transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch, subsequently normalized to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_release_records`
 - Sources: `unsd-cpc-33370`; `mass-balance-identity`
@@ -331,13 +359,15 @@ Record every on-site or purchased component by tank or batch, mass, density, net
 
 Record cutter stocks separately from additives and record metered heating, circulation, and pumping energy for the batch or reporting period.
 
+Source basis — per blending batch, subsequently normalized to 1 MJ released fuel oil.
+
 - Selected flow: Material- or utility-specific Tiangong product flow selected during dataset construction
 - Flow property / unit: material- or energy-specific property / recorded unit
 - Amount rule: measured batch charge, purchasing reconciliation, or metered utility use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch, subsequently normalized to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_release_records`
 - Sources: `astm-d396-21`; `iso-8217-2024`
@@ -354,12 +384,14 @@ Record cutter stocks separately from additives and record metered heating, circu
 
 Only saleable output passing the declared release specification is normalized to the reference flow. Off-specification material retained for rework is not saleable output.
 
+Source basis — 1 MJ net calorific value of released fuel oil.
+
 - Selected flow: fuels `6908344a-d905-4a65-a5e6-9511198fde88`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: exactly 1 MJ after batch-matched saleable mass and net calorific value normalization
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 MJ net calorific value of released fuel oil
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_blending_release_records`
@@ -369,13 +401,15 @@ Only saleable output passing the declared release specification is normalized to
 
 Record material returned to blending or another process as an internal transfer; material leaving the product system must instead be recorded as a waste or co-product according to its disposition.
 
+Source basis — per blending batch.
+
 - Selected flow: Product-specific internal flow selected for the declared off-specification material
 - Flow property / unit: Mass / kg
 - Amount rule: measured rework transfer mass and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per blending batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_release_records`
 - Sources: `mass-balance-identity`
@@ -394,13 +428,15 @@ Record material returned to blending or another process as an internal transfer;
 
 Record the released batch transferred to saleable storage and retain tank identity, mass or volume, density, and energy content.
 
+Source basis — per storage and transfer process output.
+
 - Selected flow: fuels `6908344a-d905-4a65-a5e6-9511198fde88`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: measured transfer energy calculated from batch mass and net calorific value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage and transfer process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_transfer_records`
 - Sources: `mass-balance-identity`
@@ -409,12 +445,14 @@ Record the released batch transferred to saleable storage and retain tank identi
 
 Record tank heating, circulation, pumping, and loading energy attributable to the included product tanks and transfer period.
 
+Source basis — per 1 MJ fuel oil transferred at the facility gate.
+
 - Selected flow: alternating current `3d76981f-964a-4865-b588-0e067a2a1163` for purchased electricity; route-specific product flow for other energy carriers
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ or kWh within Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: submetered use or documented equipment-level allocation from collected operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 MJ fuel oil transferred at the facility gate
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_transfer_records`
@@ -432,12 +470,14 @@ Record tank heating, circulation, pumping, and loading energy attributable to th
 
 Record net saleable energy transferred at the gate after inventory reconciliation, excluding downstream transport and user storage.
 
+Output measurement — exactly 1 MJ after gate-transfer and inventory-loss normalization.
+
 - Selected flow: fuels `6908344a-d905-4a65-a5e6-9511198fde88`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
-- Amount rule: exactly 1 MJ after gate-transfer and inventory-loss normalization
+- Amount rule: 1 MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 MJ net calorific value transferred at the facility gate
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_transfer_records`
@@ -449,12 +489,14 @@ Record net saleable energy transferred at the gate after inventory reconciliatio
 
 Record tank bottoms, drainage, oily water, spill recovery, and contaminated absorbents by measured quantity and destination.
 
+Source basis — per 1 MJ fuel oil transferred at the facility gate.
+
 - Selected flow: Waste-specific Tiangong waste flow selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured removal or documented inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 MJ fuel oil transferred at the facility gate
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_transfer_records`
@@ -466,12 +508,14 @@ Record tank bottoms, drainage, oily water, spill recovery, and contaminated abso
 
 Record substance-specific measured or modelled breathing, working, loading, and fugitive emissions. Do not report one unidentified aggregate VOC flow when substance-resolved data are available.
 
+Source basis — per 1 MJ fuel oil transferred at the facility gate.
+
 - Selected flow: Substance-specific Tiangong elementary flow selected for each reported air emission
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or documented tank and transfer model calculated from collected throughput, tank, product, and control data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 MJ fuel oil transferred at the facility gate
+- Normalization basis: per 1 MJ reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_transfer_records`
@@ -487,13 +531,15 @@ Record substance-specific measured or modelled breathing, working, loading, and 
 
 Record all inputs to included on-site utility and treatment systems, then allocate only the attributable service share to the foreground fuel-oil route.
 
+Source basis — per unit of utility or treatment service delivered.
+
 - Selected flow: Input-specific Tiangong product flow selected for each utility or treatment input
 - Flow property / unit: material- or energy-specific property / recorded unit
 - Amount rule: metered, purchased, or stock-reconciled input assigned to delivered service
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per unit of utility or treatment service delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -510,13 +556,15 @@ Record all inputs to included on-site utility and treatment systems, then alloca
 
 Record steam, heat, electricity, hydrogen, sulfur-recovery, wastewater-treatment, or other service delivered to each foreground process without double counting purchased supply.
 
+Source basis — per unit of service delivered.
+
 - Selected flow: Service-specific Tiangong product flow selected during dataset construction
 - Flow property / unit: service-specific property / service unit
 - Amount rule: metered service delivery or engineering calculation from collected operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per unit of service delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -527,13 +575,15 @@ Record steam, heat, electricity, hydrogen, sulfur-recovery, wastewater-treatment
 
 Record treated or untreated wastewater, sludge, ash, recovered residues, and final disposal flows separately with destination and treatment status.
 
+Source basis — per delivered utility or treatment service, then allocated to 1 MJ released fuel oil.
+
 - Selected flow: Waste-specific Tiangong waste flow selected during dataset construction
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge, dispatch, or documented treatment mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per delivered utility or treatment service, then allocated to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -544,13 +594,15 @@ Record treated or untreated wastewater, sludge, ash, recovered residues, and fin
 
 Record attributable direct fossil carbon dioxide from measured releases or calculations based on collected fuel and carbon records.
 
+Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected fuel and carbon records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per delivered utility service, then allocated to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -559,13 +611,15 @@ Record attributable direct fossil carbon dioxide from measured releases or calcu
 
 Record attributable direct sulfur dioxide using monitored emissions or a documented sulfur and control calculation.
 
+Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil.
+
 - Selected flow: sulfur dioxide `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected sulfur and control records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per delivered utility service, then allocated to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -574,13 +628,15 @@ Record attributable direct sulfur dioxide using monitored emissions or a documen
 
 Record attributable direct nitrogen oxides from monitoring or a documented unit-specific calculation.
 
+Source basis — per delivered utility service, then allocated to 1 MJ released fuel oil.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculated value from collected operating and emission-control records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per delivered utility service, then allocated to 1 MJ released fuel oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 MJ reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_utility_treatment_records`
 - Sources: `us-epa-ap42-petroleum-refining`
@@ -597,15 +653,17 @@ Record attributable direct nitrogen oxides from monitoring or a documented unit-
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable exchanges by the measured energy of the transferred fuel in MJ on the declared calorific basis. Retain the batch mass and calorific value separately.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_primary_refining_records` | `primary_refining` | feeds, utilities, components, wastes | meter, tank, laboratory, invoice, and waste records | material id; source; opening and closing inventory; receipt; transfer; mass or volume; density; temperature; NCV; destination | reconcile meters and tank movements to unit operating logs | recorded mass, volume, energy, and test units | batch and monthly reconciliation | same period as product output | included separation units and associated tanks | sum by material and unit; calculate inventory-adjusted totals; normalize after allocation | calibrated meters; tank tables; laboratory certificates; signed reconciliation |
-| `cp_conversion_treating_records` | `conversion_and_treating` | feeds, auxiliaries, outputs, wastes, direct emissions | unit feed and output meters; chemical logs; catalyst records; continuous monitoring; stack tests; waste manifests | unit id; operating hours; feed; output; hydrogen; utilities; sulfur; controls; emissions; waste | reconcile unit records and emission calculations by operating campaign | recorded material, energy, concentration, and emission units | continuous or batch records aggregated monthly | same period as product output | each included conversion or treating unit | aggregate only homogeneous routes; retain unit-level calculations before allocation | calibration; laboratory data; monitoring QA; calculation worksheets; waste receipts |
-| `cp_blending_release_records` | `blending_and_quality_control` | components, auxiliaries, released product, rework | blend ticket, tank transfer, laboratory release, meter, invoice | batch id; component ids and quantities; density; viscosity and temperature; sulfur; water; sediment; NCV; specification; pass or fail | reconcile batch recipe, tank movement, and release certificate | kg, recorded volume unit, MJ/kg, and property-specific test units | every released batch | all batches in reporting period | blending assets and release laboratory | calculate saleable output only from passing batches; mass-weight reporting-period properties where valid | controlled recipe; calibrated meter; accredited or documented test method; release approval |
-| `cp_storage_transfer_records` | `storage_and_transfer` | stored product, energy, gate output, wastes, air releases | tank gauges, transfer meters, loading tickets, energy meters, maintenance and emission-model inputs | tank id; opening and closing stock; receipts; dispatch; density; temperature; NCV; heating energy; waste removal; tank and control parameters | reconcile stock and transfer records and apply documented substance-specific emission method | kg, recorded volume unit, MJ, kWh, and kg emission | each transfer with monthly reconciliation | same period as product output | included product tanks, pumps, and loading points | gate output equals dispatch adjusted to consistent mass and energy basis; allocate tank emissions by defensible throughput or causal driver | meter calibration; tank table; loading ticket; model input review; inventory sign-off |
-| `cp_onsite_utility_treatment_records` | `onsite_utilities_and_treatment` | utility inputs, services, treatment outputs, direct emissions | fuel and utility meters, operating logs, monitoring, discharge records, waste manifests | system id; inputs; service output; fuel composition; emission controls; emissions; wastewater; sludge; destination | calculate service efficiencies and attributable outputs from reconciled operating records | recorded material, energy, service, discharge, and emission units | continuous or shift records aggregated monthly | same period as product output | included on-site support systems | allocate delivered service and residuals using section 7 hierarchy | calibrated instruments; laboratory and monitoring QA; operator sign-off; disposal receipts |
+| `cp_primary_refining_records` | `primary_refining` | feeds, utilities, components, wastes | meter, tank, laboratory, invoice, and waste records | material id; source; opening and closing inventory; receipt; transfer; mass or volume; density; temperature; NCV; destination | reconcile meters and tank movements to unit operating logs. sum by material and unit; calculate inventory-adjusted totals; normalize after allocation | recorded mass, volume, energy, and test units | batch and monthly reconciliation | same period as product output | included separation units and associated tanks | per 1 MJ reference flow | calibrated meters; tank tables; laboratory certificates; signed reconciliation |
+| `cp_conversion_treating_records` | `conversion_and_treating` | feeds, auxiliaries, outputs, wastes, direct emissions | unit feed and output meters; chemical logs; catalyst records; continuous monitoring; stack tests; waste manifests | unit id; operating hours; feed; output; hydrogen; utilities; sulfur; controls; emissions; waste | reconcile unit records and emission calculations by operating campaign. aggregate only homogeneous routes; retain unit-level calculations before allocation | recorded material, energy, concentration, and emission units | continuous or batch records aggregated monthly | same period as product output | each included conversion or treating unit | per 1 MJ reference flow | calibration; laboratory data; monitoring QA; calculation worksheets; waste receipts |
+| `cp_blending_release_records` | `blending_and_quality_control` | components, auxiliaries, released product, rework | blend ticket, tank transfer, laboratory release, meter, invoice | batch id; component ids and quantities; density; viscosity and temperature; sulfur; water; sediment; NCV; specification; pass or fail | reconcile batch recipe, tank movement, and release certificate. calculate saleable output only from passing batches; mass-weight reporting-period properties where valid | kg, recorded volume unit, MJ/kg, and property-specific test units | every released batch | all batches in reporting period | blending assets and release laboratory | per 1 MJ reference flow | controlled recipe; calibrated meter; accredited or documented test method; release approval |
+| `cp_storage_transfer_records` | `storage_and_transfer` | stored product, energy, gate output, wastes, air releases | tank gauges, transfer meters, loading tickets, energy meters, maintenance and emission-model inputs | tank id; opening and closing stock; receipts; dispatch; density; temperature; NCV; heating energy; waste removal; tank and control parameters | reconcile stock and transfer records and apply documented substance-specific emission method. gate output equals dispatch adjusted to consistent mass and energy basis; allocate tank emissions by defensible throughput or causal driver | kg, recorded volume unit, MJ, kWh, and kg emission | each transfer with monthly reconciliation | same period as product output | included product tanks, pumps, and loading points | per 1 MJ reference flow | meter calibration; tank table; loading ticket; model input review; inventory sign-off |
+| `cp_onsite_utility_treatment_records` | `onsite_utilities_and_treatment` | utility inputs, services, treatment outputs, direct emissions | fuel and utility meters, operating logs, monitoring, discharge records, waste manifests | system id; inputs; service output; fuel composition; emission controls; emissions; wastewater; sludge; destination | calculate service efficiencies and attributable outputs from reconciled operating records. allocate delivered service and residuals using section 7 hierarchy | recorded material, energy, service, discharge, and emission units | continuous or shift records aggregated monthly | same period as product output | included on-site support systems | per 1 MJ reference flow | calibrated instruments; laboratory and monitoring QA; operator sign-off; disposal receipts |
 
 ### Calculation Rules
 
@@ -615,6 +673,7 @@ Record attributable direct nitrogen oxides from monitoring or a documented unit-
 | `calc_reference_normalization` | every foreground inventory amount | normalized amount = allocated reporting-period amount ÷ total saleable output energy; multiply by 1 MJ reference amount | allocated amount; saleable output MJ | amount per 1 MJ NCV output | `mass-balance-identity` |
 | `calc_liquid_mass` | volume-metered liquid | mass = corrected volume × density at the same reference condition; do not mix density and volume reference temperatures | raw volume; meter correction; density; reference temperature | kg material | `astm-d396-21` |
 | `calc_mass_reconciliation` | each unit, blend batch, and storage system | inputs + opening inventory = products + co-products + wastes + measured releases + closing inventory + quantified unexplained difference | measured input, output, waste, release, and stock records | balanced mass and disclosed residual | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive transferred fuel energy in MJ on the declared calorific basis for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 MJ reference flow |  |
 
 ### Data Quality Requirements
 

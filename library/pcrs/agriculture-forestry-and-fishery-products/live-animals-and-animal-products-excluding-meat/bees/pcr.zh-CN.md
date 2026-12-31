@@ -33,15 +33,15 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 活蜂质量 |
 | How well | 声明物种、生命阶段、蜂群角色组成、蜂群或蜂包单元、蜂王状态、群势、健康状态，以及活蜂质量或数量换算 |
 | How long or cycle | 一个声明的蜂群生产、分群、蜂王生产、蜂包生产或发运周期 |
-| reference_flow_link | 见下方参考数量和产品流 |
+| reference_flow_link | `healthy_live_bee_unit_for_dispatch` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Bees `0be7ee1d-758e-458f-9dba-56d8c5298875` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg live bee mass |
+| Reference unit | kg |
 | Required qualifiers | species; life stage; caste mix; colony, nucleus, package, queen, brood-frame, or other unit type; queen presence and status; colony strength or bee count basis; health or certification status; geography and declared gate; transport inclusion status |
 
 构建前景数据包时，`Required qualifiers` 中列出的项目必须在数据集元数据、过程说明、参考流注释、产品描述或等效字段中声明。缺少这些限定信息会使该数据包的参考流定义不完整。
@@ -103,13 +103,14 @@ sync_with: pcr.en-US.md
 ###### 亲本蜂群或购买活蜂种群（`parent_colony_or_purchased_live_bee_stock`）
 
 亲本蜂群、购买蜂王、蜂包、小群、子脾或类似活蜂种群作为活蜂起始条件记录。
+原始计量基准 — 每个活蜂种群进入批次
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - 流属性/单位：Mass / kg live bee mass
 - 数量规则：按单元类型实测活蜂质量或有文件支持的数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个活蜂种群进入批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_stock_entry_records`
@@ -126,13 +127,14 @@ sync_with: pcr.en-US.md
 ###### 种群进入用蜂箱消耗品（`hive_consumables_for_stock_entry`）
 
 当巢框、巢础、笼具、饲喂罐、网片和短寿命蜂箱消耗品为了活蜂生产跨越前景边界时记录。
+原始计量基准 — 每个活蜂种群进入批次
 
 - 选定流：Select applicable hive, cage, frame, wax foundation, or packaging material flow
 - 流属性/单位：Mass or number of items / kg or item
 - 数量规则：实测材料质量或件数；按件数记录时给出单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个活蜂种群进入批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hive_material_and_packaging_records`
@@ -160,13 +162,14 @@ sync_with: pcr.en-US.md
 ###### 接收并进入管理的活蜂种群（`accepted_live_bee_stock_for_management`）
 
 接收的活蜂种群是进入蜂群管理和饲喂的活蜂输出。
+原始计量基准 — stock entry process output
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - 流属性/单位：Mass / kg live bee mass
 - 数量规则：种群进入检查后的接收活蜂质量或数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：stock entry process output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_stock_entry_records`
@@ -185,13 +188,14 @@ sync_with: pcr.en-US.md
 ###### 种群进入时拒收或死亡的蜜蜂（`rejected_or_dead_bees_at_stock_entry`）
 
 死亡蜜蜂、拒收蜂王、失败蜂包或被判定不合格的种群，应记录质量或数量换算及去向。
+原始计量基准 — 每个活蜂种群进入批次
 
 - 选定流：Select applicable bee mortality, biological waste, or rejected live-animal flow
 - 流属性/单位：Mass / kg
 - 数量规则：实测或估算活蜂质量和处置路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个活蜂种群进入批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_escape_and_reject_records`
@@ -218,13 +222,14 @@ sync_with: pcr.en-US.md
 ###### 管理中的活蜂种群（`live_bee_stock_under_management`）
 
 管理中的活蜂种群是为转移而维持、分群、换王或育成的已接收种群。
+原始计量基准 — 每个受管理活蜂单元
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - 流属性/单位：Mass / kg live bee mass
 - 数量规则：按蜂群、蜂包、蜂王、小群或子脾单元实测质量或有文件支持的数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个受管理活蜂单元
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_colony_management_records`
@@ -240,13 +245,14 @@ sync_with: pcr.en-US.md
 ###### 补充糖饲料（`supplemental_sugar_feed`）
 
 糖浆、糖饼、糖膏、干糖和类似补充碳水饲料按产品质量和糖浓度记录。
+原始计量基准 — 每个管理蜂群、蜂包、育王批次或 kg 活蜂输出
 
 - 选定流：Glucose `7c6f0597-0a8b-4677-abca-a5f59b1c012c`; sugar syrup or feed selected from site records
 - 流属性/单位：Mass / kg sugar, kg dry matter, or kg as-fed
 - 数量规则：实测饲喂量和浓度或干物质基础
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个管理蜂群、蜂包、育王批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_and_water_records`
@@ -263,13 +269,14 @@ sync_with: pcr.en-US.md
 ###### 蛋白饲料和补充料（`protein_feed_and_supplements`）
 
 使用花粉替代物、花粉饼、蛋白补充料、矿物或维生素补充料时记录。
+原始计量基准 — 每个管理蜂群、批次或 kg 活蜂输出
 
 - 选定流：Prepared fermentable feed `b25e209d-4bef-4a2f-8fad-46e4d7de3d76`
 - 流属性/单位：Mass / kg as-fed and kg dry matter where available
 - 数量规则：实测饲喂量和声明组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个管理蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_and_water_records`
@@ -285,13 +292,14 @@ sync_with: pcr.en-US.md
 ###### 饲喂和处理用水（`water_for_feeding_and_handling`）
 
 用于配制饲料、维持蜜蜂、清洁设备或暂养支持的水，应按水源和用途记录。
+原始计量基准 — 每个管理蜂群、批次或 kg 活蜂输出
 
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass or volume / kg, L, or m3
 - 数量规则：实测用水或配制饲料中的水分计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个管理蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_and_water_records`
@@ -307,13 +315,14 @@ sync_with: pcr.en-US.md
 ###### 蜂场能源和移群燃料（`apiary_energy_and_movement_fuel`）
 
 用于蜂场巡查、搬运、饲喂、通风、短距离移群、制冷和暂养的电力和燃料按能源载体记录。
+原始计量基准 — 每个管理蜂群、批次、路线或 kg 活蜂输出
 
 - 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
 - 流属性/单位：Net calorific value / MJ or kWh
 - 数量规则：实测电表、燃料发票、设备日志或路线分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个管理蜂群、批次、路线或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_movement_records`
@@ -335,13 +344,14 @@ sync_with: pcr.en-US.md
 ###### 活蜂管理取水（`water_withdrawal_for_live_bee_management`）
 
 当报告基本水流时，取水量从饲料配制、清洁和暂养用水记录计算。
+原始计量基准 — 每 kg 活蜂输出
 
 - 选定流：water `419682fe-60fb-4b43-be89-bf2824b51104`
 - 流属性/单位：Mass / kg
 - 数量规则：由水源和数量记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_feed_and_water_records`
@@ -361,13 +371,14 @@ sync_with: pcr.en-US.md
 ###### 管理后的活蜂单元（`managed_live_bee_unit`）
 
 管理后的活蜂单元是准备进入健康处理、维护或发运的蜂群、小群、蜂包、蜂王批次或子脾单元。
+原始计量基准 — colony management process output
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - 流属性/单位：Mass / kg live bee mass
 - 数量规则：实测质量或有文件支持的数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：colony management process output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_colony_management_records`
@@ -386,13 +397,14 @@ sync_with: pcr.en-US.md
 ###### 死蜂、失败蜂王和分蜂损失（`dead_bees_failed_queens_and_swarm_loss`）
 
 死蜂、失败蜂王、非商品蜂群、分蜂损失和逃逸损失应记录质量或数量换算及去向。
+原始计量基准 — 每个管理蜂群、批次或 kg 活蜂输出
 
 - 选定流：Select applicable bee mortality, biological waste, escaped live-animal, or rejected live-bee flow
 - 流属性/单位：Mass / kg
 - 数量规则：按事件和去向记录的实测或估算活蜂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个管理蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_escape_and_reject_records`
@@ -411,13 +423,14 @@ sync_with: pcr.en-US.md
 ###### 蜂场能源化石二氧化碳（`fossil_carbon_dioxide_from_apiary_energy`）
 
 蜂场能源化石二氧化碳根据燃料和电力记录以及声明排放因子计算。
+原始计量基准 — per fuel inventory
 
 - 选定流：carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：能源数量乘以声明燃料或电力排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：per fuel inventory
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_movement_records`
@@ -439,13 +452,14 @@ sync_with: pcr.en-US.md
 ###### 兽医和害虫防治处理（`veterinary_and_pest_control_treatments`）
 
 蜂药、瓦螨或害虫处理、消毒剂、卫生化学品和其他健康投入在施用或对认证有实质影响时记录。
+原始计量基准 — 每个处理蜂群、批次或 kg 活蜂输出
 
 - 选定流：Veterinary Chemical Drug Raw Materials `b2891b2b-41b0-46b5-bf2f-e5726c977d74`; Cypermethrin `7fcf6100-764e-41ca-af06-056495e2b8c4` only when specifically used
 - 流属性/单位：Mass or product-specific unit / kg active ingredient, kg product, dose, or item
 - 数量规则：实测产品用量、可用时的活性成分、处理蜂群数、日期和处理目的
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个处理蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_and_health_records`
@@ -462,13 +476,14 @@ sync_with: pcr.en-US.md
 ###### 蜂箱修理和维护材料（`hive_repair_and_maintenance_materials`）
 
 替换巢框、巢础、笼具、网片、紧固件、油漆、清洁材料和其他短寿命材料在使用时记录。
+原始计量基准 — 每个维护蜂群、批次或 kg 活蜂输出
 
 - 选定流：Select applicable hive repair, frame, wax foundation, cage, screen, or maintenance material flow
 - 流属性/单位：Mass or number of items / kg or item
 - 数量规则：实测材料质量或件数；按件数记录时给出单件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个维护蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hive_material_and_packaging_records`
@@ -495,15 +510,20 @@ sync_with: pcr.en-US.md
 
 ###### 待发运健康活蜂单元（`healthy_live_bee_unit_for_dispatch`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+
+交接点计量依据为检查或处理后的实测质量或有文件支持的数量到质量换算。
 待发运健康活蜂单元是经过处理或检查的活蜂产品输出。
+原始计量基准 — health treatment process output
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- 流属性/单位：Mass / kg live bee mass
-- 数量规则：检查或处理后的实测质量或有文件支持的数量到质量换算
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：health treatment process output
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_health_inspection_and_certification_records`
 - 数量范围：健康活蜂输出身份
@@ -512,7 +532,7 @@ sync_with: pcr.en-US.md
   - 上限：1
   - 单位：kg/kg health treatment process output
   - 基准：处理或检查后活蜂过程输出
-  - 基准类型：过程输出（`process_output`）
+  - 基准类型：参考流（`reference_flow`）
   - 证据类型：方法公式（`method_formula`）
   - 来源：`mass-balance-identity`
 
@@ -521,13 +541,14 @@ sync_with: pcr.en-US.md
 ###### 处理残余物和判废蜂材料（`treatment_residues_and_condemned_bee_material`）
 
 处理包装、污染巢脾、判废蜜蜂、病蜂群和拒收蜂箱材料应记录质量和去向。
+原始计量基准 — 每个处理蜂群、批次或 kg 活蜂输出
 
 - 选定流：Select applicable treatment residue, biological waste, contaminated comb, or rejected hive material flow
 - 流属性/单位：Mass / kg
 - 数量规则：实测残余物或判废材料质量和处理路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个处理蜂群、批次或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_residue_and_waste_records`
@@ -554,13 +575,14 @@ sync_with: pcr.en-US.md
 ###### 进入包装的活蜂单元（`live_bee_unit_entering_pack_out`）
 
 当装笼、蜂包组装、蜂王发运、暂养、装载或交付位于声明门以内时，记录进入包装的活蜂。
+原始计量基准 — pack-out input
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - 流属性/单位：Mass / kg live bee mass
 - 数量规则：进入包装时的实测质量或数量到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：pack-out input
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_packing_dispatch_records`
@@ -576,13 +598,14 @@ sync_with: pcr.en-US.md
 ###### 活蜂包装和暂养材料（`live_bee_packaging_and_holding_materials`）
 
 笼具、蜂包盒、网片、罐、蜂王笼、标签、运输饲料、吸收材料和其他发运材料按件数和可用质量记录。
+原始计量基准 — 每个蜂包、蜂王发运、蜂群发运或 kg 活蜂输出
 
 - 选定流：Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; specific cage or package material selected from site records
 - 流属性/单位：Mass or number of items / kg or item
 - 数量规则：实测件数、材料质量和单元容量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个蜂包、蜂王发运、蜂群发运或 kg 活蜂输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hive_material_and_packaging_records`
@@ -598,13 +621,14 @@ sync_with: pcr.en-US.md
 ###### 发运能源和运输服务（`dispatch_energy_and_transport_service`）
 
 当声明门包括相关活动时，记录电力、通风、制冷、燃料和路线特定运输服务。
+原始计量基准 — 每发运 kg 活蜂质量
 
 - 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; electricity or transport service selected from route records
 - 流属性/单位：Net calorific value or transport service / MJ, kWh, or tonne-km
 - 数量规则：实测燃料、电力、承运人发票、路线距离或 tonne-km
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每发运 kg 活蜂质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_energy_and_transport_records`
@@ -632,13 +656,14 @@ sync_with: pcr.en-US.md
 ###### 声明转移活蜂（`declared_transferred_live_bees`）
 
 声明转移活蜂是在声明门的参考产品输出。
+按声明转移门的实测质量或有文件支持的数量到质量换算结果计量。
 
 - 选定流：Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- 流属性/单位：Mass / kg live bee mass
-- 数量规则：声明转移门的实测质量或有文件支持的数量到质量换算
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：PCR reference output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bee_packing_dispatch_records`
@@ -657,13 +682,14 @@ sync_with: pcr.en-US.md
 ###### 发运死亡和退回包装（`dispatch_mortalities_and_returned_packaging`）
 
 暂养或发运期间死蜂、失败发运、退回笼具、饲喂罐和包装废物应记录质量和去向。
+原始计量基准 — 每发运 kg 活蜂质量
 
 - 选定流：Select applicable bee mortality, biological waste, packaging waste, or returned package material flow
 - 流属性/单位：Mass / kg
 - 数量规则：实测或估算死蜂质量、包装材料质量，以及处置或再用路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每发运 kg 活蜂质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_mortality_and_packaging_waste_records`
@@ -681,13 +707,14 @@ sync_with: pcr.en-US.md
 ###### 发运能源化石二氧化碳（`fossil_carbon_dioxide_from_dispatch_energy`）
 
 发运能源化石二氧化碳根据燃料和能源记录计算。
+原始计量基准 — per dispatch energy inventory
 
 - 选定流：carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：发运燃料或能源数量乘以声明排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：per dispatch energy inventory
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch_energy_and_transport_records`
@@ -717,18 +744,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_live_bee_stock_entry_records | live_bee_stock_entry | parent colony or purchased live bee stock | purchase, split, queen, package, nucleus, brood-frame, or receiving record | source; species; unit type; queen status; life stage; caste mix; colony strength; bee count or mass; health status; acquisition date; upstream burden treatment | receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion | kg live bee mass, colony, nucleus, package, queen, frame, or head | per stock entry or batch | production cycle | apiary, breeder, or stock-entry lot | 将单元记录换算为活蜂质量，并核对接收、拒收、死亡或逃逸蜜蜂 | scale record, receiving record, health certificate, inspection record |
-| cp_live_bee_colony_management_records | colony_management_and_feeding | managed live bee stock | colony inspection, split, queen rearing, package production, or apiary management record | colony id; unit type; queen status; brood stage; adult bee estimate; frame or seam count; date; management action | apiary log, inspection record, production batch record, or breeder log | colony, frame, seam, head, or kg live bee mass | inspection, batch, week, month, or production cycle | production cycle | apiary, breeder yard, queen yard, or package production unit | 按单元类型和质量换算核对活蜂进入、分群、损失和输出 | apiary log, inspection sheet, breeder record |
-| cp_feed_and_water_records | colony_management_and_feeding | supplemental feed and water | feed issue, syrup preparation, water, or feeding record | feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date | feed log, invoice, syrup mixing sheet, meter, or tank record | kg, L, m3, kg dry matter, kg sugar | per feeding event, batch, or reporting period | production cycle | apiary, feed room, or production batch | 必要时换算为 kg 糖或干物质，并按蜂群、批次或活蜂输出分配 | invoice, feed log, mixing sheet, meter record |
-| cp_energy_and_movement_records | colony_management_and_feeding | apiary energy and movement fuel | electricity, fuel, equipment, or movement record | carrier; quantity; route; operation; colonies served; period; allocation method | utility bill, fuel invoice, route log, equipment log, or telematics | kWh, MJ, L, kg fuel, km, or tonne-km | operation, route, month, or cycle | production cycle | apiary, route, holding room, or production site | 换算为 MJ 或 kWh，并按有文件支持的基础分配到活蜂生产 | invoice, meter record, fuel log, route record |
-| cp_treatment_and_health_records | health_treatment_and_hive_maintenance | veterinary and pest-control treatments | treatment, pest monitoring, medicine, or certification record | product; active ingredient; dose; treated colony count; date; target pest or disease; certification relevance | treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record | kg, L, dose, strip, item, or product-specific unit | per treatment or inspection event | production cycle | apiary, colony, queen yard, or package lot | 汇总活性成分或产品用量，并归一化到处理单元和活蜂输出 | treatment log, product label, inspection result, health certificate |
-| cp_hive_material_and_packaging_records | live_bee_stock_entry; health_treatment_and_hive_maintenance; live_bee_packing_and_dispatch | hive consumables and packaging | material purchase, cage, frame, comb, package, or dispatch material record | material type; mass; item count; capacity; reuse status; batch or shipment | inventory issue record, packing log, invoice, or unit mass specification | kg or item | per batch, shipment, replacement, or reporting period | production cycle or dispatch period | apiary, shop, packing room, or shipment | 汇总材料质量和件数；只有在范围内时按声明再用或折旧规则分配可重复使用材料 | invoice, packing log, inventory record |
-| cp_health_inspection_and_certification_records | health_treatment_and_hive_maintenance | healthy live bee unit for dispatch | inspection, certification, or release record | species; unit type; queen status; colony strength; disease or pest status; treatment status; release date | apiary inspection, veterinary certificate, lab result, or dispatch approval | kg live bee mass, colony, package, queen, or frame | per inspection, lot, or shipment | dispatch cycle | apiary, breeder, or dispatch lot | 识别接收的活蜂单元并换算到参考质量 | certificate, inspection record, laboratory result |
-| cp_treatment_residue_and_waste_records | health_treatment_and_hive_maintenance | treatment residues and condemned bee material | residue, contaminated comb, condemned colony, or disposal record | waste type; mass; treatment product; colony or batch; fate | scale record, disposal ticket, treatment log, or inspection record | kg | per event or reporting period | production cycle | apiary, treatment area, or waste route | 按去向汇总残余物和判废材料质量 | disposal ticket, treatment log, inspection record |
-| cp_live_bee_packing_dispatch_records | live_bee_packing_and_dispatch | declared transferred live bees | package, queen cage, colony, nucleus, brood frame, or shipment record | unit type; unit count; bee count or mass; queen status; shipment id; gate; date; receiver; health status | packing log, scale record, shipping document, certificate, or count-to-mass conversion | kg live bee mass, package, colony, queen, frame, or head | per shipment or batch | dispatch period | packing room, apiary, holding room, or route | 将蜂包或蜂群记录换算为 kg 活蜂质量并核对发运输出 | packing log, scale record, dispatch note, health certificate |
-| cp_dispatch_energy_and_transport_records | live_bee_packing_and_dispatch | dispatch energy and transport | holding, ventilation, cooling, carrier, fuel, or route record | route; distance; vehicle; energy; fuel; carrier invoice; shipment mass; holding duration | carrier invoice, route log, fuel log, utility meter, or dispatch record | kWh, MJ, L fuel, km, tonne-km | per shipment or dispatch period | dispatch period | holding room, loading area, route, or declared gate | 将路线特定能源归一化到发运 kg 活蜂质量 | carrier invoice, route record, fuel or energy record |
-| cp_mortality_escape_and_reject_records | live_bee_stock_entry; colony_management_and_feeding | mortality, rejected bees, and swarm loss | dead bee, failed queen, rejected stock, swarm, escape, or non-marketable colony record | unit id; event date; unit type; estimated mass or count; cause where available; fate | apiary log, inspection record, disposal record, or count-to-mass estimate | kg live bee mass, head, colony, queen, or package | per event or reporting period | production cycle | apiary, breeder yard, holding room, or shipment | 将事件记录换算为质量，按去向汇总，并归一化到活蜂输出 | apiary log, inspection record, disposal record |
-| cp_dispatch_mortality_and_packaging_waste_records | live_bee_packing_and_dispatch | dispatch mortalities and returned packaging | shipment loss, returned package, cage, feed can, or waste record | shipment id; dead bee count or mass; returned material; waste mass; fate | receiving claim, return record, scale ticket, or waste contractor record | kg or item | per shipment or return | dispatch period | route, receiver, packing room, or waste route | 按去向汇总发运死亡和包装废物 | claim record, return log, disposal ticket |
+| cp_live_bee_stock_entry_records | live_bee_stock_entry | parent colony or purchased live bee stock | purchase, split, queen, package, nucleus, brood-frame, or receiving record | source; species; unit type; queen status; life stage; caste mix; colony strength; bee count or mass; health status; acquisition date; upstream burden treatment | receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion。将单元记录换算为活蜂质量，并核对接收、拒收、死亡或逃逸蜜蜂 | kg live bee mass, colony, nucleus, package, queen, frame, or head | per stock entry or batch | production cycle | apiary, breeder, or stock-entry lot | 每 1 kg 参考流 | scale record, receiving record, health certificate, inspection record |
+| cp_live_bee_colony_management_records | colony_management_and_feeding | managed live bee stock | colony inspection, split, queen rearing, package production, or apiary management record | colony id; unit type; queen status; brood stage; adult bee estimate; frame or seam count; date; management action | apiary log, inspection record, production batch record, or breeder log。按单元类型和质量换算核对活蜂进入、分群、损失和输出 | colony, frame, seam, head, or kg live bee mass | inspection, batch, week, month, or production cycle | production cycle | apiary, breeder yard, queen yard, or package production unit | 每 1 kg 参考流 | apiary log, inspection sheet, breeder record |
+| cp_feed_and_water_records | colony_management_and_feeding | supplemental feed and water | feed issue, syrup preparation, water, or feeding record | feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date | feed log, invoice, syrup mixing sheet, meter, or tank record。必要时换算为 kg 糖或干物质，并按蜂群、批次或活蜂输出分配 | kg, L, m3, kg dry matter, kg sugar | per feeding event, batch, or reporting period | production cycle | apiary, feed room, or production batch | 每 1 kg 参考流 | invoice, feed log, mixing sheet, meter record |
+| cp_energy_and_movement_records | colony_management_and_feeding | apiary energy and movement fuel | electricity, fuel, equipment, or movement record | carrier; quantity; route; operation; colonies served; period; allocation method | utility bill, fuel invoice, route log, equipment log, or telematics。换算为 MJ 或 kWh，并按有文件支持的基础分配到活蜂生产 | kWh, MJ, L, kg fuel, km, or tonne-km | operation, route, month, or cycle | production cycle | apiary, route, holding room, or production site | 每 1 kg 参考流 | invoice, meter record, fuel log, route record |
+| cp_treatment_and_health_records | health_treatment_and_hive_maintenance | veterinary and pest-control treatments | treatment, pest monitoring, medicine, or certification record | product; active ingredient; dose; treated colony count; date; target pest or disease; certification relevance | treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record。汇总活性成分或产品用量，并归一化到处理单元和活蜂输出 | kg, L, dose, strip, item, or product-specific unit | per treatment or inspection event | production cycle | apiary, colony, queen yard, or package lot | 每 1 kg 参考流 | treatment log, product label, inspection result, health certificate |
+| cp_hive_material_and_packaging_records | live_bee_stock_entry; health_treatment_and_hive_maintenance; live_bee_packing_and_dispatch | hive consumables and packaging | material purchase, cage, frame, comb, package, or dispatch material record | material type; mass; item count; capacity; reuse status; batch or shipment | inventory issue record, packing log, invoice, or unit mass specification。汇总材料质量和件数；只有在范围内时按声明再用或折旧规则分配可重复使用材料 | kg or item | per batch, shipment, replacement, or reporting period | production cycle or dispatch period | apiary, shop, packing room, or shipment | 每 1 kg 参考流 | invoice, packing log, inventory record |
+| cp_health_inspection_and_certification_records | health_treatment_and_hive_maintenance | healthy live bee unit for dispatch | inspection, certification, or release record | species; unit type; queen status; colony strength; disease or pest status; treatment status; release date | apiary inspection, veterinary certificate, lab result, or dispatch approval。识别接收的活蜂单元并换算到参考质量 | kg live bee mass, colony, package, queen, or frame | per inspection, lot, or shipment | dispatch cycle | apiary, breeder, or dispatch lot | 每 1 kg 参考流 | certificate, inspection record, laboratory result |
+| cp_treatment_residue_and_waste_records | health_treatment_and_hive_maintenance | treatment residues and condemned bee material | residue, contaminated comb, condemned colony, or disposal record | waste type; mass; treatment product; colony or batch; fate | scale record, disposal ticket, treatment log, or inspection record。按去向汇总残余物和判废材料质量 | kg | per event or reporting period | production cycle | apiary, treatment area, or waste route | 每 1 kg 参考流 | disposal ticket, treatment log, inspection record |
+| cp_live_bee_packing_dispatch_records | live_bee_packing_and_dispatch | declared transferred live bees | package, queen cage, colony, nucleus, brood frame, or shipment record | unit type; unit count; bee count or mass; queen status; shipment id; gate; date; receiver; health status | packing log, scale record, shipping document, certificate, or count-to-mass conversion。将蜂包或蜂群记录换算为 kg 活蜂质量并核对发运输出 | kg live bee mass, package, colony, queen, frame, or head | per shipment or batch | dispatch period | packing room, apiary, holding room, or route | 每 1 kg 参考流 | packing log, scale record, dispatch note, health certificate |
+| cp_dispatch_energy_and_transport_records | live_bee_packing_and_dispatch | dispatch energy and transport | holding, ventilation, cooling, carrier, fuel, or route record | route; distance; vehicle; energy; fuel; carrier invoice; shipment mass; holding duration | carrier invoice, route log, fuel log, utility meter, or dispatch record。将路线特定能源归一化到发运 kg 活蜂质量 | kWh, MJ, L fuel, km, tonne-km | per shipment or dispatch period | dispatch period | holding room, loading area, route, or declared gate | 每 1 kg 参考流 | carrier invoice, route record, fuel or energy record |
+| cp_mortality_escape_and_reject_records | live_bee_stock_entry; colony_management_and_feeding | mortality, rejected bees, and swarm loss | dead bee, failed queen, rejected stock, swarm, escape, or non-marketable colony record | unit id; event date; unit type; estimated mass or count; cause where available; fate | apiary log, inspection record, disposal record, or count-to-mass estimate。将事件记录换算为质量，按去向汇总，并归一化到活蜂输出 | kg live bee mass, head, colony, queen, or package | per event or reporting period | production cycle | apiary, breeder yard, holding room, or shipment | 每 1 kg 参考流 | apiary log, inspection record, disposal record |
+| cp_dispatch_mortality_and_packaging_waste_records | live_bee_packing_and_dispatch | dispatch mortalities and returned packaging | shipment loss, returned package, cage, feed can, or waste record | shipment id; dead bee count or mass; returned material; waste mass; fate | receiving claim, return record, scale ticket, or waste contractor record。按去向汇总发运死亡和包装废物 | kg or item | per shipment or return | dispatch period | route, receiver, packing room, or waste route | 每 1 kg 参考流 | claim record, return log, disposal ticket |
 
 ### 计算规则
 
@@ -740,6 +767,7 @@ sync_with: pcr.en-US.md
 | calculate_apiary_energy_co2 | apiary energy fossil CO2 | 燃料和电力数量乘以声明排放因子，并归一化到活蜂输出 | cp_energy_and_movement_records | kg fossil CO2 per reference output |  |
 | calculate_dispatch_energy_co2 | dispatch energy fossil CO2 | 发运能源或燃料数量乘以声明排放因子，并归一化到发运活蜂质量 | cp_dispatch_energy_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_colony_coproducts | co-products | 当前景边界内计入蜂蜜、蜂蜡、授粉服务、育王服务或其他共产品时，进行过程细分或分配 | cp_live_bee_colony_management_records; co-product records | allocation factors or subdivision rule | `fao-leap-guidelines` |
+| `calc_route_output` | 参考数量与路线选择 | 直接放行取 healthy_live_bee_unit_for_dispatch。含包装或交付时取交接点的 declared_transferred_live_bees。按称量或有记录的数量换算核对活蜂质量，扣除包装。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

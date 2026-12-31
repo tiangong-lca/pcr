@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 所声明工厂门口 1,000 kg 验收合格产品净质量 |
 | How well | 声明玻璃种类、加工状态、厚度、尺寸、密度依据、铁含量或光学规范、涂层状态、碎玻璃说明和质量验收依据 |
 | How long or cycle | 代表连续生产的一个报告期，通常至少连续 12 个月 |
-| reference_flow_link | Tiangong 过程身份候选 `d6c1bf92-3556-448b-92d3-b8485d4c8e89`；仅作身份核对，不继承其清单数值 |
+| reference_flow_link | `accepted_sheet_glass` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 浮法玻璃及表面经研磨或抛光的平板玻璃 `1b43024e-16ea-42d2-830d-329c4a2abc3d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 玻璃种类：普通无色、低铁、着色或乳浊；浮法或表面磨光/抛光状态；公称与实测厚度；验收面积与净质量；实测密度或声明的换算依据；铁含量或适用的透光性能规范及试验方法；有/无在线涂层及有涂层时的化学组成/功能；内部、外部生产前和消费后碎玻璃比例；熔窑类型与燃料/电力载体；锡槽和退火路线；切割良率；交付片材尺寸与包装状态；地理范围；报告期；工厂门口 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　Tiangong 过程身份候选 `d6c1bf92-3556-448b-92d3-b8485d4c8e89`；仅作身份核对，不继承其清单数值
 
 ## 4. 计量与单位规则
 
@@ -107,12 +109,14 @@ sync_with: pcr.en-US.md
 
 将硅砂、纯碱、石灰石、白云石及所有少量配料分别记录为场址选定的产品流；保留组成和水分记录，不使用未声明的通用配合料。
 
+原始记录基准　每 1,000 kg 验收合格片材产品。
+
 - 选定流：场址选定的原生玻璃配料材料流，在成品数据集中每种材料一行
 - 流属性/单位：质量 / kg
 - 数量规则：按组分计入的干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格片材产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_materials`
@@ -122,12 +126,14 @@ sync_with: pcr.en-US.md
 
 将内部回用碎玻璃、外部生产前碎玻璃和消费后碎玻璃分开记录。外部比例须有供应商或场址分类证据。
 
+原始记录基准　每 kg 干基总配合料投入及每 1,000 kg 参考产品。
+
 - 选定流：按来源拆分的场址选定玻璃碎料产品流
 - 流属性/单位：质量 / kg
 - 数量规则：按碎玻璃来源计入的干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干基总配合料投入及每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cullet_inputs`
@@ -150,12 +156,14 @@ sync_with: pcr.en-US.md
 
 混合配合料产出将实测组分与碎玻璃质量传递至熔化过程。
 
+原始记录基准　每 1,000 kg 参考产品送往熔化的配合料。
+
 - 选定流：平板玻璃制备配合料
 - 流属性/单位：质量 / kg
 - 数量规则：由计入组分、保留的水分修正和制备损失计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品送往熔化的配合料
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_materials`
@@ -171,12 +179,14 @@ sync_with: pcr.en-US.md
 
 按低位热值和实物量记录各燃料；声明全氧燃烧、空气燃烧、电助熔或其他熔窑配置。
 
+原始记录基准　每吨熔融玻璃及每 1,000 kg 参考产品。
+
 - 选定流：场址选定的天然气、燃料油或其他熔窑燃料流
 - 流属性/单位：能量 / MJ 低位热值，并保留实物单位
 - 数量规则：按载体计量的燃料消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每吨熔融玻璃及每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carriers`
@@ -195,13 +205,15 @@ sync_with: pcr.en-US.md
 
 将电力与燃料分开记录，包括分配至本过程的电助熔和熔窑辅机；采用研究框架要求的供应商或剩余/电网组合。
 
+原始记录基准　每吨熔融玻璃及每 1,000 kg 参考产品。
+
 - 选定流：场址及市场适当的电力供应流
 - 流属性/单位：能量 / kWh
 - 数量规则：分配至熔化澄清的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨熔融玻璃及每 1,000 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carriers`
 - 来源：`nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013`
@@ -219,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算由熔窑送往成形的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_furnace_mass_balance`
@@ -236,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物质监测或计算的年度排放，并声明方法
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -252,13 +264,15 @@ sync_with: pcr.en-US.md
 
 记录实际用于维持锡槽气氛和设备的氮气、氢气、二氧化硫和补锡，不得假定这些投入为零。
 
+原始记录基准　每吨离开锡槽的玻璃带及每 1,000 kg 参考产品。
+
 - 选定流：场址选定的锡、氮气、氢气和二氧化硫供应流，在成品数据集中每种材料一行
 - 流属性/单位：质量 / kg，或按声明条件换算的气体体积
 - 数量规则：计量、购入或库存平衡用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每吨离开锡槽的玻璃带及每 1,000 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_materials`
 - 来源：`eu-jrc-glass-bref-2013`
@@ -276,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算或实测送往退火窑的玻璃带质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_ribbon_output`
@@ -292,13 +306,15 @@ sync_with: pcr.en-US.md
 
 按载体分别记录退火窑燃料和电力，使用仪表或共享公用工程的书面分配。
 
+原始记录基准　每吨退火玻璃带及每 1,000 kg 参考产品。
+
 - 选定流：场址选定的退火窑燃料与电力供应流
 - 流属性/单位：能量 / MJ 和 kWh
 - 数量规则：按载体计量或书面分配的共享公用工程用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每吨退火玻璃带及每 1,000 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_carriers`
 - 来源：`eu-jrc-glass-bref-2013`
@@ -316,7 +332,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算或实测离开退火窑的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_ribbon_output`
@@ -332,13 +348,15 @@ sync_with: pcr.en-US.md
 
 路线适用时，分别记录磨料、水、电力等消耗品，并声明处理表面和去除厚度。
 
+原始记录基准　每 1,000 kg 表面处理产出。
+
 - 选定流：场址选定的磨料、水和电力流
 - 流属性/单位：质量 / kg，水 / m3，能量 / kWh
 - 数量规则：归属于表面磨光或抛光的实测消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 表面处理产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditional_process_inputs`
 - 来源：`unsd-cpc-3-0-explanatory-notes-2025`
@@ -351,12 +369,14 @@ sync_with: pcr.en-US.md
 
 记录验收合格的磨光或抛光玻璃质量并送往检验/切割；声明单面或双面处理。
 
+原始记录基准　每 1,000 kg 表面处理参考产品。
+
 - 选定流：表面磨光或抛光玻璃带
 - 流属性/单位：质量 / kg
 - 数量规则：实测验收合格产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 表面处理参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditional_process_outputs`
@@ -372,13 +392,15 @@ sync_with: pcr.en-US.md
 
 存在在线涂层时，在本过程中记录前驱体化学组成、载气和能源。离线或后续涂层不在本 PCR 边界内。
 
+原始记录基准　每 1,000 kg 在线涂层产出。
+
 - 选定流：场址选定的涂层前驱体、载气和公用工程流
 - 流属性/单位：质量 / kg，能量 / kWh 或 MJ
 - 数量规则：在线涂层的计量或平衡消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 在线涂层产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditional_process_inputs`
 - 来源：`unsd-hs-7005`; `eu-jrc-glass-bref-2013`
@@ -391,12 +413,14 @@ sync_with: pcr.en-US.md
 
 记录涂层玻璃带质量，并声明涂层化学组成/功能、涂覆面和质量验收；不得应用于未涂层生产。
 
+原始记录基准　每 1,000 kg 在线涂层参考产品。
+
 - 选定流：在线涂层浮法玻璃带
 - 流属性/单位：质量 / kg
 - 数量规则：实测验收合格产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 在线涂层参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditional_process_outputs`
@@ -417,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电力以及购入/领用包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_packing_inputs`
@@ -431,12 +455,14 @@ sync_with: pcr.en-US.md
 
 这是检验和切割后的参考产品产出，不含包装质量。
 
+产出计量　按声明尺寸和厚度汇总验收片材质量并归一化至 1,000 kg。原始记录基准　1,000 kg 验收合格且不含包装的片材净质量。
+
 - 选定流：浮法玻璃及表面经研磨或抛光的平板玻璃 `1b43024e-16ea-42d2-830d-329c4a2abc3d`
 - 流属性/单位：质量 / kg
-- 数量规则：按声明尺寸和厚度汇总验收片材质量并归一化至 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 验收合格且不含包装的片材净质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_accepted_sheet_output`
@@ -448,13 +474,15 @@ sync_with: pcr.en-US.md
 
 计量切边、余料、质量剔除和破损。将内部回炉比例与外运碎玻璃及最终废物处理分开记录。
 
+原始记录基准　每 kg 进入检验/切割的玻璃带及每 1,000 kg 参考产品。
+
 - 选定流：按去向选定的场址玻璃碎料或废物流
 - 流属性/单位：质量 / kg
 - 数量规则：按原因和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 进入检验/切割的玻璃带及每 1,000 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_yield`
 - 来源：`nga-flat-glass-pcr-2020`; `eu-jrc-glass-bref-2013`
@@ -484,17 +512,17 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_materials` | batch_preparation | 原生配料与制备配合料 | 配料单和库存平衡 | 材料 id；供应商；湿质量；水分；干质量；配方；批次 id | 校准秤与库存平衡 | kg 干基 | 每批及每月平衡 | 代表性报告期，通常 12 个月 | 每条纳入的浮法线/场址 | 汇总各组分干质量并按验收产出归一化 | 秤校准；配料单；采购/库存记录 |
-| `cp_cullet_inputs` | batch_preparation | 内外部碎玻璃 | 碎玻璃投料与来源记录 | 质量；内/外部；生产前/消费后；污染；供应商；批次 | 校准秤与来源文件 | kg 干基 | 每次投料或每批 | 与产出同期 | 每个纳入场址 | 按来源汇总并以干基总配合料计算比例 | 秤校准；供应商声明；内部回用台账 |
-| `cp_energy_carriers` | melting_refining; annealing | 燃料与电力 | 仪表、账单和低位热值记录 | 载体；实物量；能量；仪表 id；过程归属；供应商/电网组合 | 校准仪表；账单平衡；共享仪表书面分配 | MJ LHV；kWh | 连续/每月 | 与产出同期 | 每座熔窑及纳入的公用工程 | 按载体汇总，细分后再分配 | 仪表校准；账单；分配工作表 |
-| `cp_furnace_mass_balance` | melting_refining | 熔融澄清玻璃 | 熔窑生产平衡 | 配合料投入；碎玻璃；挥发估计；拉引量；转移质量；时期 | 生产控制与质量投入产出平衡 | kg | 班/日，每月平衡 | 与产出同期 | 每座熔窑 | 将熔窑拉引量与下游玻璃带及损失平衡 | 控制系统导出；签署的平衡表 |
-| `cp_direct_emissions` | melting_refining | 熔窑直接排放 | 烟气监测和计算记录 | 物质；介质；浓度；烟气量；燃料/碳酸盐投入；方法；不确定度 | 连续/定期监测或书面质量/排放计算 | kg | 许可要求频率，按月汇总 | 与产出同期 | 每个纳入排口 | 按物质计算并按验收产出归一化 | 监测 QA/QC；实验室报告；计算文件 |
-| `cp_process_materials` | float_forming | 锡槽运行投入 | 仪表和库存记录 | 材料；采购；期初/期末库存；补充；气体条件 | 仪表或库存平衡 | kg；注明条件的 Nm3 | 连续/每月 | 与产出同期 | 每个锡槽 | 按声明条件换算气体体积并按流汇总 | 仪表校准；库存平衡 |
-| `cp_ribbon_output` | float_forming; annealing | 玻璃带产出 | 生产线记录 | 时间；宽度；长度；厚度；密度依据；质量；产品组 | 生产线传感器与地磅/产品记录平衡 | m2；mm；kg | 连续 | 与产出同期 | 每条纳入生产线 | 按组计算质量，并与验收产出和碎玻璃平衡 | 传感器校准；生产报表 |
-| `cp_conditional_process_inputs` | surface_finishing; online_coating | 条件过程投入 | 仪表、配方和领料记录 | 产品组；材料；化学组成；数量；仪表；处理面积/质量 | 过程仪表和领料平衡 | kg；m3；kWh；MJ | 每生产期/每月 | 与条件产出同期 | 每个适用过程 | 仅汇总接受该操作的产品 | 配方；仪表校准；领料记录 |
-| `cp_conditional_process_outputs` | surface_finishing; online_coating | 条件过程产出 | 生产与质量记录 | 投入质量；验收产出；剔除；处理面；去除厚度或涂层规范 | 生产系统和质量检验 | kg；m2；mm | 每批/生产期 | 与产出同期 | 每个适用过程 | 按所声明处理汇总验收产出 | 检验/试验报告；生产记录 |
-| `cp_cutting_packing_inputs` | inspection_cutting_packing | 切割电力与包装 | 仪表和领料记录 | 电力；材料 id；领用质量；退库；产品组 | 分表或书面分配加库存平衡 | kWh；kg | 每月 | 与产出同期 | 每个切割/包装区 | 按投入汇总并按验收产出归一化 | 仪表数据；采购/库存平衡 |
-| `cp_cutting_yield` | inspection_cutting_packing | 切边、剔除与破损 | 切割和剔除记录 | 玻璃带投入质量；验收质量；切边；剔除原因；破损；内部回用；外部去向 | 生产线质量/面积记录和校准秤 | kg | 班/批，每月平衡 | 与产出同期 | 每条纳入生产线 | 良率 = 验收质量/玻璃带投入；按去向平衡全部残差 | 秤/传感器校准；剔除与转移记录 |
+| `cp_batch_materials` | batch_preparation | 原生配料与制备配合料 | 配料单和库存平衡 | 材料 id；供应商；湿质量；水分；干质量；配方；批次 id | 校准秤与库存平衡。汇总各组分干质量并按验收产出归一化 | kg 干基 | 每批及每月平衡 | 代表性报告期，通常 12 个月 | 每条纳入的浮法线/场址 | 每 1000 kg 参考流 | 秤校准；配料单；采购/库存记录 |
+| `cp_cullet_inputs` | batch_preparation | 内外部碎玻璃 | 碎玻璃投料与来源记录 | 质量；内/外部；生产前/消费后；污染；供应商；批次 | 校准秤与来源文件。按来源汇总并以干基总配合料计算比例 | kg 干基 | 每次投料或每批 | 与产出同期 | 每个纳入场址 | 每 1000 kg 参考流 | 秤校准；供应商声明；内部回用台账 |
+| `cp_energy_carriers` | melting_refining; annealing | 燃料与电力 | 仪表、账单和低位热值记录 | 载体；实物量；能量；仪表 id；过程归属；供应商/电网组合 | 校准仪表；账单平衡；共享仪表书面分配。按载体汇总，细分后再分配 | MJ LHV；kWh | 连续/每月 | 与产出同期 | 每座熔窑及纳入的公用工程 | 每 1000 kg 参考流 | 仪表校准；账单；分配工作表 |
+| `cp_furnace_mass_balance` | melting_refining | 熔融澄清玻璃 | 熔窑生产平衡 | 配合料投入；碎玻璃；挥发估计；拉引量；转移质量；时期 | 生产控制与质量投入产出平衡。将熔窑拉引量与下游玻璃带及损失平衡 | kg | 班/日，每月平衡 | 与产出同期 | 每座熔窑 | 每 1000 kg 参考流 | 控制系统导出；签署的平衡表 |
+| `cp_direct_emissions` | melting_refining | 熔窑直接排放 | 烟气监测和计算记录 | 物质；介质；浓度；烟气量；燃料/碳酸盐投入；方法；不确定度 | 连续/定期监测或书面质量/排放计算。按物质计算并按验收产出归一化 | kg | 许可要求频率，按月汇总 | 与产出同期 | 每个纳入排口 | 每 1000 kg 参考流 | 监测 QA/QC；实验室报告；计算文件 |
+| `cp_process_materials` | float_forming | 锡槽运行投入 | 仪表和库存记录 | 材料；采购；期初/期末库存；补充；气体条件 | 仪表或库存平衡。按声明条件换算气体体积并按流汇总 | kg；注明条件的 Nm3 | 连续/每月 | 与产出同期 | 每个锡槽 | 每 1000 kg 参考流 | 仪表校准；库存平衡 |
+| `cp_ribbon_output` | float_forming; annealing | 玻璃带产出 | 生产线记录 | 时间；宽度；长度；厚度；密度依据；质量；产品组 | 生产线传感器与地磅/产品记录平衡。按组计算质量，并与验收产出和碎玻璃平衡 | m2；mm；kg | 连续 | 与产出同期 | 每条纳入生产线 | 每 1000 kg 参考流 | 传感器校准；生产报表 |
+| `cp_conditional_process_inputs` | surface_finishing; online_coating | 条件过程投入 | 仪表、配方和领料记录 | 产品组；材料；化学组成；数量；仪表；处理面积/质量 | 过程仪表和领料平衡。仅汇总接受该操作的产品 | kg；m3；kWh；MJ | 每生产期/每月 | 与条件产出同期 | 每个适用过程 | 每 1000 kg 参考流 | 配方；仪表校准；领料记录 |
+| `cp_conditional_process_outputs` | surface_finishing; online_coating | 条件过程产出 | 生产与质量记录 | 投入质量；验收产出；剔除；处理面；去除厚度或涂层规范 | 生产系统和质量检验。按所声明处理汇总验收产出 | kg；m2；mm | 每批/生产期 | 与产出同期 | 每个适用过程 | 每 1000 kg 参考流 | 检验/试验报告；生产记录 |
+| `cp_cutting_packing_inputs` | inspection_cutting_packing | 切割电力与包装 | 仪表和领料记录 | 电力；材料 id；领用质量；退库；产品组 | 分表或书面分配加库存平衡。按投入汇总并按验收产出归一化 | kWh；kg | 每月 | 与产出同期 | 每个切割/包装区 | 每 1000 kg 参考流 | 仪表数据；采购/库存平衡 |
+| `cp_cutting_yield` | inspection_cutting_packing | 切边、剔除与破损 | 切割和剔除记录 | 玻璃带投入质量；验收质量；切边；剔除原因；破损；内部回用；外部去向 | 生产线质量/面积记录和校准秤。良率 = 验收质量/玻璃带投入；按去向平衡全部残差 | kg | 班/批，每月平衡 | 与产出同期 | 每条纳入生产线 | 每 1000 kg 参考流 | 秤/传感器校准；剔除与转移记录 |
 | `cp_accepted_sheet_output` | inspection_cutting_packing | 验收参考产品 | 出货、包装与质量记录 | 产品组；玻璃种类；状态；厚度；尺寸；面积；净质量；包装质量；涂层；光学/铁结果 | 校准秤或与验收关联的经验证面积-厚度-密度计算 | kg；m2；mm | 每包/批 | 与投入同期 | 每个纳入的切割与包装区 | 按产品组汇总验收净质量；排除包装质量 | 校准；计算复核；试验证书；出货记录 |
 
 ### 计算规则
@@ -506,6 +534,7 @@ sync_with: pcr.en-US.md
 | `calc_cutting_yield` | 检验/切割良率 | 切割良率 = 验收合格不含包装片材净质量 / 进入检验切割的退火玻璃带质量 | cp_ribbon_output; cp_cutting_yield; cp_accepted_sheet_output | kg/kg 玻璃带投入 |  |
 | `calc_reference_normalization` | 所有清单交换 | 归一化交换 = 报告期交换 × 1,000 kg / 报告期参考产品验收净质量 | 所有适用采集协议 | 每 1,000 kg 参考产品的交换 |  |
 | `calc_mass_balance` | 各过程及完整前景系统 | 投入质量 = 产品产出 + 内部转移碎玻璃 + 外运废物 + 排放 + 书面库存变化；解释非实测残差 | 配料、熔窑、玻璃带、切割和产出记录 | 平衡后的质量账及残差 | `eu-jrc-glass-bref-2013` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

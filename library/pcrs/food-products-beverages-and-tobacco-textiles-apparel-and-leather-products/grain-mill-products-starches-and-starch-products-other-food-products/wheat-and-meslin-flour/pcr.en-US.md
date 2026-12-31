@@ -38,11 +38,11 @@ This PCR supports plant-specific foreground data packages and mill-gate secondar
 | How much | 1 kg as-produced finished flour at the mill gate |
 | How well | Food-grade; declared grain composition, flour grade or extraction basis, moisture, additives or fortification, and packaging state |
 | How long or cycle | One representative production batch or campaign, including storage until transfer at the mill gate |
-| reference_flow_link | The quantitative reference is 1 kg of the selected Tiangong product flow output from `blending_finishing_packaging` |
+| reference_flow_link | `finished_flour_reference` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg as-produced finished flour |
+| Reference amount | 1 |
 | Reference product flow | Wheat and meslin flour `2e07a69d-fe87-4f0f-9d12-b50ecdb9d8b4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ This PCR supports plant-specific foreground data packages and mill-gate secondar
 | Required qualifiers | wheat or meslin identity and wheat/rye shares; species or grain class where relevant; refined, straight-grade, high-extraction, or wholemeal designation; extraction-rate basis; as-produced flour moisture; additive, fortification, bleaching, or treatment status; bulk or packaged state and packaging bill of materials; plant geography and technology; applicable food specification |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The quantitative reference is 1 kg of the selected Tiangong product flow output from `blending_finishing_packaging`
+
+Quantity basis — 1 kg as-produced finished flour
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record wheat and rye or pre-mixed meslin received for the represented flour. No 
 - Amount rule: Weighed received mass assigned to accepted production lots, corrected only through the explicit moisture rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grain_lot_mass_quality`
@@ -123,7 +127,7 @@ Record metered electricity and fuels for conveying, aspiration, separation, stor
 - Amount rule: Metered consumption less unrelated loads, normalized to accepted clean grain or finished flour
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -140,7 +144,7 @@ Record stones, foreign material, rejected grain, and other cleaning residues by 
 - Amount rule: Weighed or reconciled residue mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass_balance`
@@ -158,13 +162,15 @@ Record no particulate elementary flow here unless an air-compartment flow and a 
 
 Transfer cleaned grain as an internal foreground flow with lot identity and moisture preserved.
 
+Source basis — per kg clean grain output.
+
 - Selected flow: Cleaned milling grain, internal flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-reconciled clean grain released to tempering
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg clean grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grain_lot_mass_quality`
 - Sources: `us-epa-ap42-wheat-milling-2003`
@@ -187,13 +193,15 @@ No default elementary output is prescribed.
 
 Carry the internal cleaned-grain lot into conditioning without duplicating its upstream burden.
 
+Source basis — per kg conditioned grain output.
+
 - Selected flow: Cleaned milling grain, internal flow
 - Flow property / unit: Mass / kg
 - Amount rule: Equal to the transferred output from `cleaned_grain_internal`, subject to documented storage change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tempering_water_moisture`
 - Sources: `usda-ars-soft-wheat-milling-methods`
@@ -202,13 +210,15 @@ Carry the internal cleaned-grain lot into conditioning without duplicating its u
 
 Record actual water added to reach the declared target moisture and include losses or recirculation separately when material.
 
+Source basis — per kg conditioned grain output.
+
 - Selected flow: Process water appropriate to the plant supply
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or batch-dosed water addition reconciled against before-and-after grain mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tempering_water_moisture`
 - Sources: `usda-ars-soft-wheat-milling-methods`
@@ -222,7 +232,7 @@ Record metered conveying, water preparation, and conditioning energy where separ
 - Amount rule: Metered use or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -244,13 +254,15 @@ No default elementary input is prescribed.
 
 Transfer conditioned grain to milling with measured moisture and tempering time.
 
+Source basis — per kg conditioned grain output.
+
 - Selected flow: Conditioned wheat or meslin grain, internal flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conditioned-grain mass after water addition and holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tempering_water_moisture`
 - Sources: `usda-ars-soft-wheat-milling-methods`
@@ -278,7 +290,7 @@ Use the transferred conditioned-grain mass as the extraction-rate denominator an
 - Amount rule: Equal to the transferred output from `conditioned_grain_internal`, less separately measured handling loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass_balance`
@@ -293,7 +305,7 @@ Record electricity and other mill energy for break and reduction rolls, sifters,
 - Amount rule: Metered milling-stage energy normalized to finished flour; use the range only as a screen, never as a default value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -319,7 +331,7 @@ Record captured dust and non-saleable residue by measured mass and treatment. Do
 - Amount rule: Weighed collection or reconciled dust-control record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_and_air_records`
@@ -336,7 +348,7 @@ Record only measured, permitted, or otherwise supported releases after control, 
 - Amount rule: Stack or permit result after control, or a documented site-specific factor multiplied by throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_and_air_records`
@@ -355,7 +367,7 @@ Record all flour streams sent to blending or finishing and distinguish any strea
 - Amount rule: Weighed flour output by stream and grade
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass_balance`
@@ -379,7 +391,7 @@ Record each saleable fraction as a product co-product with its actual name, mois
 - Amount rule: Weighed output by fraction and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass_balance`
@@ -408,7 +420,7 @@ Transfer measured flour streams without duplicating their upstream burden.
 - Amount rule: Sum of transferred flour streams assigned to the represented product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass_balance`
@@ -423,7 +435,7 @@ Record only materials actually added and distinguish retained ingredients from p
 - Amount rule: Batch-sheet or dosing-system quantity assigned to released product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blend_pack_dispatch`
@@ -438,7 +450,7 @@ Record the actual primary, secondary, and tertiary packaging supplied with the p
 - Amount rule: Purchased or issued packaging less verified losses, divided by packaged flour output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blend_pack_dispatch`
@@ -453,7 +465,7 @@ Record metered energy for blending, pneumatic transfer, storage, packing, and lo
 - Amount rule: Metered use or documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -475,12 +487,14 @@ No default elementary input is prescribed.
 
 This output carries the quantitative reference and all required product qualifiers.
 
+Output measurement — exactly 1 kg as-produced released finished flour at the mill gate.
+
 - Selected flow: Wheat and meslin flour `2e07a69d-fe87-4f0f-9d12-b50ecdb9d8b4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg as-produced released finished flour at the mill gate
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg finished flour at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_blend_pack_dispatch`
@@ -509,12 +523,12 @@ No default elementary output is prescribed.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_grain_lot_mass_quality` | `grain_receiving_cleaning` | received grain and clean grain | weighbridge, intake, and laboratory records | lot id; supplier; species; wheat/rye shares; gross and net mass; moisture; quality class; rejection | Calibrated scale plus representative moisture and quality sampling | kg; mass % | each lot | all lots in representative period | reporting mill | Sum accepted lot masses; preserve lot-weighted moisture and composition | calibration, sampling, and acceptance records |
-| `cp_tempering_water_moisture` | `conditioning_tempering` | cleaned grain, water, conditioned grain | batch and laboratory records | batch id; before and after grain mass; before and after moisture; added water; hold time | Calibrated dosing meter or batch addition plus moisture test | kg; mass %; h | each batch or shift | representative campaigns and seasons | reporting mill | Reconcile water addition and moisture change by batch, then mass-weight | meter checks, moisture method, batch reconciliation |
-| `cp_process_energy` | all foreground processes | electricity and fuel | meter, invoice, runtime, and equipment records | meter id; start and end reading; carrier; equipment hours; production quantity; allocation driver | Submeter preferred; otherwise documented shared-meter allocation | kWh; MJ; carrier unit | continuous or each shift; monthly invoice reconciliation | at least 12 representative months where seasonality is material | reporting mill | Subtract unrelated loads, convert documented units, and normalize to released flour | meter calibration, invoices, runtime logs, reconciliation |
-| `cp_output_mass_balance` | `grain_receiving_cleaning`; `milling_fractionation`; `blending_finishing_packaging` | flour, co-products, residues, and transfers | production, silo, bagging, dispatch, and waste records | input and output masses; moisture; stream identity; destination; rework; stock change | Calibrated scales and inventory reconciliation | kg; mass % | each batch or shift | representative production period including stock opening and closing | reporting mill | Sum by stream, account for stock change, and reconcile on as-produced and dry-matter bases | scale calibration, silo reconciliation, signed dispatch or waste records |
-| `cp_dust_and_air_records` | `grain_receiving_cleaning`; `milling_fractionation` | captured dust and particulate releases | collection, stack-test, permit, and control records | source; particle fraction; compartment; control state; captured mass; released concentration; gas flow; hours | Weigh captured material and use site test or permit data for releases | kg; mg/m3; m3; h | each collection event and test; operating-period reconciliation | representative operating period | all relevant emission points | Keep captured material separate from released elementary flows and aggregate by particle fraction | test report, permit, control-operation log |
-| `cp_blend_pack_dispatch` | `blending_finishing_packaging` | ingredients, packaging, finished flour | batch sheet, dosing, packaging issue, and dispatch records | formula; dose; packaging material and mass; packed or bulk quantity; product moisture; release specification | Calibrated dosing and packing equipment plus release testing | kg; mass % | each batch or product code | representative product mix | reporting mill | Attribute directly by product code; reconcile issued packaging and released output | batch approval, packaging BOM, release certificate |
+| `cp_grain_lot_mass_quality` | `grain_receiving_cleaning` | received grain and clean grain | weighbridge, intake, and laboratory records | lot id; supplier; species; wheat/rye shares; gross and net mass; moisture; quality class; rejection | Calibrated scale plus representative moisture and quality sampling. Sum accepted lot masses; preserve lot-weighted moisture and composition | kg; mass % | each lot | all lots in representative period | reporting mill | per 1 kg reference flow | calibration, sampling, and acceptance records |
+| `cp_tempering_water_moisture` | `conditioning_tempering` | cleaned grain, water, conditioned grain | batch and laboratory records | batch id; before and after grain mass; before and after moisture; added water; hold time | Calibrated dosing meter or batch addition plus moisture test. Reconcile water addition and moisture change by batch, then mass-weight | kg; mass %; h | each batch or shift | representative campaigns and seasons | reporting mill | per 1 kg reference flow | meter checks, moisture method, batch reconciliation |
+| `cp_process_energy` | all foreground processes | electricity and fuel | meter, invoice, runtime, and equipment records | meter id; start and end reading; carrier; equipment hours; production quantity; allocation driver | Submeter preferred; otherwise documented shared-meter allocation. Subtract unrelated loads, convert documented units, and normalize to released flour | kWh; MJ; carrier unit | continuous or each shift; monthly invoice reconciliation | at least 12 representative months where seasonality is material | reporting mill | per 1 kg reference flow | meter calibration, invoices, runtime logs, reconciliation |
+| `cp_output_mass_balance` | `grain_receiving_cleaning`; `milling_fractionation`; `blending_finishing_packaging` | flour, co-products, residues, and transfers | production, silo, bagging, dispatch, and waste records | input and output masses; moisture; stream identity; destination; rework; stock change | Calibrated scales and inventory reconciliation. Sum by stream, account for stock change, and reconcile on as-produced and dry-matter bases | kg; mass % | each batch or shift | representative production period including stock opening and closing | reporting mill | per 1 kg reference flow | scale calibration, silo reconciliation, signed dispatch or waste records |
+| `cp_dust_and_air_records` | `grain_receiving_cleaning`; `milling_fractionation` | captured dust and particulate releases | collection, stack-test, permit, and control records | source; particle fraction; compartment; control state; captured mass; released concentration; gas flow; hours | Weigh captured material and use site test or permit data for releases. Keep captured material separate from released elementary flows and aggregate by particle fraction | kg; mg/m3; m3; h | each collection event and test; operating-period reconciliation | representative operating period | all relevant emission points | per 1 kg reference flow | test report, permit, control-operation log |
+| `cp_blend_pack_dispatch` | `blending_finishing_packaging` | ingredients, packaging, finished flour | batch sheet, dosing, packaging issue, and dispatch records | formula; dose; packaging material and mass; packed or bulk quantity; product moisture; release specification | Calibrated dosing and packing equipment plus release testing. Attribute directly by product code; reconcile issued packaging and released output | kg; mass % | each batch or product code | representative product mix | reporting mill | per 1 kg reference flow | batch approval, packaging BOM, release certificate |
 
 ### Calculation Rules
 
@@ -526,6 +540,7 @@ No default elementary output is prescribed.
 | `calc_rule_4` | energy conversion | `MJ = kWh × 3.6`; do not convert primary-energy literature values into electricity without a documented primary-energy factor. | metered kWh | final energy, MJ |  |
 | `calc_rule_5` | process mass balance | Reconcile grain, tempering water, retained ingredients, outputs, waste, measured releases, and stock change on both as-produced and dry-matter bases; investigate unexplained differences before release. | all process inputs, outputs, moisture, and stock change | balance closure and unexplained difference | `eu-pef-method-2021` |
 | `calc_rule_6` | allocation | Apply the ordered hierarchy in section 7 to the reconciled joint inventory and retain unallocated quantities and factors for audit. | joint inventory; co-product quantities; causal relation or economic data | allocated inventory per reference flow | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

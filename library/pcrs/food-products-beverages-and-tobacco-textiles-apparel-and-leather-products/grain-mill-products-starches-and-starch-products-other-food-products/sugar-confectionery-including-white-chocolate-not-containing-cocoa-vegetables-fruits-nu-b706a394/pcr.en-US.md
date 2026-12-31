@@ -37,11 +37,11 @@ This PCR excludes cocoa-containing chocolate and cocoa preparations, flour confe
 | How much | 1 kg net mass of saleable product, excluding primary, secondary, and tertiary packaging. |
 | How well | Conforms to the declared route, formulation/product subclass, product state, applicable food specification, and quality release criteria. |
 | How long or cycle | One completed production and release cycle at the manufacturing gate; no use-stage duration is represented. |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sugar confectionery (including white chocolate), not containing cocoa, vegetables, fruits, nuts, fruit-peel and other parts of plants, preserved by sugar `db6192c0-b83b-4376-95e2-df5c7ad09297` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This PCR excludes cocoa-containing chocolate and cocoa preparations, flour confe
 | Required qualifiers | product route and formulation family; product subclass and physical form; absence of cocoa solids or declared white-chocolate identity; sugar-preservation state for plant products; net moisture or soluble-solids control where relevant; included primary packaging state; manufacturing geography; technology; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below.
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +112,7 @@ Record each purchased sugar, syrup, plant material, cocoa butter, milk ingredien
 - Amount rule: Mass accepted into the reporting-period ingredient ledger, adjusted for opening and closing inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_records`
@@ -137,7 +139,7 @@ Track materials released from storage to the applicable foreground route as an i
 - Amount rule: Measured issue quantity from batch sheets, scales, tanks or inventory-control records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_records`
@@ -154,7 +156,7 @@ Record expired, damaged, spilled, contaminated or otherwise rejected ingredients
 - Amount rule: Measured reject and loss mass by reason and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_records`
@@ -178,13 +180,15 @@ Record expired, damaged, spilled, contaminated or otherwise rejected ingredients
 
 Record the internal ingredient transfer used for the declared recipe, including sugar and syrups plus route-specific fats, dairy materials, gelatin, starch, gums, acids, flavours, colours and other additions.
 
+Source basis — per 1 kg unpackaged conforming sugar-confectionery output.
+
 - Selected flow: Internal ingredient transfer from `ingredient_receipt`
 - Flow property / unit: Mass / kg
 - Amount rule: Sum of recipe issues to included sugar-confectionery batches, less measured returns to storage.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unpackaged conforming sugar-confectionery output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sugar_route_records`
 - Sources: `fao-sugar-confectionery-1992`; `uk-ea-pontefract-confectionery-2016`
@@ -201,13 +205,15 @@ Record the internal ingredient transfer used for the declared recipe, including 
 
 Record water added to recipes and water crossing the process boundary for contact cooling or other route operations; keep non-contact cooling water separate when metered.
 
+Source basis — per 1,000 kg unpackaged conforming sugar-confectionery output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or batch-record water volume attributable to included sugar-confectionery batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg unpackaged conforming sugar-confectionery output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sugar_route_records`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -224,13 +230,15 @@ Record water added to recipes and water crossing the process boundary for contac
 
 Record electricity and each thermal-energy carrier separately for mixing, boiling, vacuum cooking, cooling, beating, extrusion, moulding, curing and finishing.
 
+Source basis — per 1 kg unpackaged conforming sugar-confectionery output.
+
 - Selected flow: Carrier-specific electricity, fuel, steam, heat or cooling service
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Submetered use or calculated attribution from operating time, rated load and verified load factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg unpackaged conforming sugar-confectionery output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sugar_route_records`
 - Sources: `fao-sugar-confectionery-1992`; `eu-fdm-bat-2019-2031`
@@ -251,13 +259,15 @@ Record electricity and each thermal-energy carrier separately for mixing, boilin
 
 Record released route output after cooking, cooling, forming, curing and finishing and before primary packaging.
 
+Source basis — per batch or campaign before normalization.
+
 - Selected flow: Internal unpackaged sugar-confectionery intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming output mass transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign before normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sugar_route_records`
 - Sources: `fao-sugar-confectionery-1992`; `uk-ea-pontefract-confectionery-2016`
@@ -268,13 +278,15 @@ Record released route output after cooking, cooling, forming, curing and finishi
 
 Record product not suitable for sale, unrecovered moulding starch, coatings, residues and other route wastes by treatment destination; keep internal rework separate from waste.
 
+Source basis — per 1 kg unpackaged conforming output.
+
 - Selected flow: Route-specific food-process waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste mass after subtracting verified internal rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged conforming output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sugar_route_records`
 - Sources: `uk-ea-pontefract-confectionery-2016`; `eu-fdm-bat-2019-2031`
@@ -297,13 +309,15 @@ Record product not suitable for sale, unrecovered moulding starch, coatings, res
 
 Record accepted vegetables, fruits, nuts, peel or other plant parts, sugar and syrup ingredients used in the declared drained, glacé, candied or crystallized route.
 
+Source basis — per 1 kg unpackaged conforming sugar-preserved output.
+
 - Selected flow: Plant-material-specific and sugar/syrup product flows
 - Flow property / unit: Mass / kg
 - Amount rule: Recipe and issue mass to included sugar-preservation batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unpackaged conforming sugar-preserved output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fruit_route_records`
 - Sources: `codex-gsfa-candied-fruit-2025`; `fao-candied-fruit-2004`
@@ -320,13 +334,15 @@ Record accepted vegetables, fruits, nuts, peel or other plant parts, sugar and s
 
 Record water and each energy carrier separately for washing, blanching when used, syrup preparation, staged impregnation, equilibration, draining and drying.
 
+Source basis — per 1,000 kg unpackaged conforming sugar-preserved output.
+
 - Selected flow: Process water and carrier-specific energy flows
 - Flow property / unit: Volume and energy / m3, kWh or MJ
 - Amount rule: Metered use or documented equipment-based attribution to included batches.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg unpackaged conforming sugar-preserved output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fruit_route_records`
 - Sources: `fao-candied-fruit-2004`; `eu-fdm-bat-2019-2031`
@@ -347,13 +363,15 @@ Record water and each energy carrier separately for washing, blanching when used
 
 Record drained, glacé, candied or crystallized product after the declared sugar-preservation and drying/equilibration endpoint and before packaging.
 
+Source basis — per batch or campaign before normalization.
+
 - Selected flow: Internal unpackaged sugar-preserved plant intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming output mass transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign before normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fruit_route_records`
 - Sources: `codex-gsfa-candied-fruit-2025`; `fao-candied-fruit-2004`
@@ -364,13 +382,15 @@ Record drained, glacé, candied or crystallized product after the declared sugar
 
 Record solid plant rejects, syrup that is not reused as product input, and wastewater separately by mass or volume and destination.
 
+Source basis — per 1,000 kg unpackaged conforming output.
+
 - Selected flow: Material-specific organic waste, spent syrup and wastewater flows
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Measured disposal, treatment or discharge quantity after subtracting verified reuse.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg unpackaged conforming output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fruit_route_records`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -393,13 +413,15 @@ Record solid plant rejects, syrup that is not reused as product input, and waste
 
 Record sugar, cocoa butter, milk solids and every other formulation ingredient separately; exclude cocoa mass, cocoa powder and other fat-free cocoa solids from the declared product boundary.
 
+Source basis — per 1 kg unpackaged conforming white-chocolate output.
+
 - Selected flow: Ingredient-specific product flows
 - Flow property / unit: Mass / kg
 - Amount rule: Recipe and issue mass to included white-chocolate batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unpackaged conforming white-chocolate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_white_route_records`
 - Sources: `codex-cxs-87-1981`
@@ -416,13 +438,15 @@ Record sugar, cocoa butter, milk solids and every other formulation ingredient s
 
 Record electricity, heat and cooling separately for mixing, refining/conching when used, tempering, forming and cooling.
 
+Source basis — per 1 kg unpackaged conforming white-chocolate output.
+
 - Selected flow: Carrier-specific electricity, heat and cooling service
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Submetered use or documented equipment-based attribution to included batches.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg unpackaged conforming white-chocolate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_white_route_records`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -443,13 +467,15 @@ Record electricity, heat and cooling separately for mixing, refining/conching wh
 
 Record released white-chocolate output after tempering, forming and cooling and before primary packaging.
 
+Source basis — per batch or campaign before normalization.
+
 - Selected flow: Internal unpackaged white-chocolate intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming output mass transferred to packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch or campaign before normalization
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_white_route_records`
 - Sources: `codex-cxs-87-1981`
@@ -460,13 +486,15 @@ Record released white-chocolate output after tempering, forming and cooling and 
 
 Record off-spec product, filter residues and unrecovered line residues by destination; keep documented internal rework separate from waste.
 
+Source basis — per 1 kg unpackaged conforming output.
+
 - Selected flow: White-chocolate process waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste mass after subtracting verified internal rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged conforming output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_white_route_records`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -494,7 +522,7 @@ Record internal unpackaged product transferred from the selected route or produc
 - Amount rule: Measured transfer mass reconciled to route outputs, packaging rejects and saleable output.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_site_records`
@@ -509,7 +537,7 @@ Record each film, wrapper, foil, tray, jar, lid, label, carton or other primary-
 - Amount rule: Purchased or issued packaging adjusted for inventory change, returns and separately measured waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_site_records`
@@ -527,12 +555,14 @@ Record each film, wrapper, foil, tray, jar, lid, label, carton or other primary-
 
 Record cleaning water and chemicals and each shared utility carrier allocated to included production; retain electricity, fuel, steam, heat, cooling and compressed air as separate flows.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Material- and carrier-specific site-service inputs
 - Flow property / unit: Mass, volume or energy / kg, m3, kWh or MJ
 - Amount rule: Metered totals attributed by submeter, operating time, mass throughput or another documented causal driver.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_site_records`
@@ -554,12 +584,14 @@ Record cleaning water and chemicals and each shared utility carrier allocated to
 
 Record net released food-product mass separately from packaging mass and normalize the completed foreground package to this output.
 
+Output measurement — Exactly 1 kg net saleable product after normalization.
+
 - Selected flow: Sugar confectionery (including white chocolate), not containing cocoa, vegetables, fruits, nuts, fruit-peel and other parts of plants, preserved by sugar `db6192c0-b83b-4376-95e2-df5c7ad09297`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net saleable product after normalization.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -575,7 +607,7 @@ Record packaging trim, damaged packaging and packed-product rejects separately b
 - Amount rule: Measured waste mass after subtracting verified reuse or product recovery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_site_records`
@@ -593,12 +625,14 @@ Record packaging trim, damaged packaging and packed-product rejects separately b
 
 Record wastewater sent to sewer, on-site treatment, off-site treatment or reuse, with non-contact cooling water kept separate where possible.
 
+Source basis — per 1,000 kg net saleable reference product.
+
 - Selected flow: Destination-specific wastewater flow
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or collection volume attributed to included production, with destination and treatment route.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_site_records`
@@ -618,12 +652,14 @@ Record wastewater sent to sewer, on-site treatment, off-site treatment or reuse,
 
 Calculate direct fossil carbon dioxide and other relevant boiler or heater emissions from measured fuel use and documented factors; do not duplicate upstream fuel-production emissions.
 
+Source basis — per 1 kg net saleable reference product.
+
 - Selected flow: Pollutant-specific elementary flows to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured fuel use multiplied by documented pollutant-specific emission factors, with biogenic and fossil carbon kept separate.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_site_records`
@@ -646,7 +682,7 @@ Record each refrigerant substance separately using stock reconciliation and main
 - Amount rule: Opening stock plus additions minus closing stock, recovery and documented transfers, allocated to included production.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_site_records`
@@ -677,11 +713,11 @@ Record each refrigerant substance separately using stock reconciliation and main
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_records` | `ingredient_receipt` | purchased ingredients, internal releases and rejects | purchase, inventory, scale, tank and batch issue records | material_id; supplier; received_state; opening_stock; receipts; closing_stock; returns; issued_mass; reject_mass; destination | Reconcile calibrated scales, tank levels and inventory records by material and lot. | kg | each receipt and batch; monthly reconciliation | full declared reporting period | all receiving and storage areas serving included products | opening + receipts - closing - returns = issues + rejects + unexplained difference; normalize through saleable output | calibration records; lot traceability; inventory reconciliation; reject tickets |
-| `cp_sugar_route_records` | `sugar_confectionery_manufacture` | recipe inputs, water, energy, output, rework and waste | batch sheet, meter, equipment log and quality release record | batch_id; recipe_id; ingredient_mass; water_volume; energy_by_carrier; temperature; time; output_mass; rework_mass; waste_mass; destination | Collect per batch or homogeneous campaign and reconcile against route output. | kg; m3; kWh; MJ; °C; h | each batch or campaign | representative full reporting period including product mix | all included sugar-confectionery lines | aggregate separately by route and product family, then production-weight by released net mass | meter/calibration status; signed batch sheets; release tests; waste tickets |
-| `cp_fruit_route_records` | `sugar_preserved_plant_manufacture` | plant inputs, syrup, water, energy, soluble solids/moisture, output and wastes | batch, refractometer, moisture, meter and waste records | batch_id; plant_mass; sugar_mass; syrup_mass; water_volume; energy_by_carrier; Brix; moisture; soak_time; output_mass; spent_syrup; solid_waste; wastewater | Collect each impregnation/drying batch and preserve staged syrup and endpoint records. | kg; m3; kWh; MJ; °Brix; mass %; h | each batch | full declared production season or reporting period | all included sugar-preservation lines | reconcile plant, sugar, syrup, water removal, retained product, reuse and waste; normalize by conforming output | instrument calibration; batch traceability; endpoint test; waste and effluent records |
-| `cp_white_route_records` | `white_chocolate_manufacture` | formulation, energy, output, rework and waste | recipe, batch, meter, composition and release records | batch_id; ingredient_mass; cocoa_butter_fraction; milk_solids_fraction; energy_by_carrier; process_time; output_mass; rework_mass; waste_mass | Collect each batch or homogeneous campaign and verify the declared white-chocolate specification. | kg; kWh; MJ; mass %; h | each batch or campaign | full declared reporting period | all included white-chocolate lines | aggregate by formulation family, reconcile mass and normalize by conforming output | recipe authorization; composition evidence; meter status; release record |
-| `cp_packaging_site_records` | `packaging_and_site_services` | packaging, saleable output, cleaning, shared utilities, wastewater, emissions and refrigerants | packaging issue, production release, utility meter, cleaning, waste, effluent, fuel and refrigerant records | product_mass; packaging_material_mass; packaging_waste; water_volume; chemical_mass; energy_by_carrier; fuel_use; wastewater_volume; treatment_destination; refrigerant_stock; additions; recovery; emission_factor | Combine line records with calibrated site/submeters and documented allocation drivers; retain carrier and destination detail. | kg; m3; kWh; MJ | batch or shift for output and packaging; meter interval for utilities; each service event | full declared reporting period | all directly controlled site services attributable to included products | reconcile net output and packaging; allocate shared services causally; calculate direct emissions and normalize to 1 kg net saleable output | meter/calibration certificates; invoices; release records; cleaning logs; waste manifests; refrigerant service logs |
+| `cp_ingredient_records` | `ingredient_receipt` | purchased ingredients, internal releases and rejects | purchase, inventory, scale, tank and batch issue records | material_id; supplier; received_state; opening_stock; receipts; closing_stock; returns; issued_mass; reject_mass; destination | Reconcile calibrated scales, tank levels and inventory records by material and lot. opening + receipts - closing - returns = issues + rejects + unexplained difference; normalize through saleable output | kg | each receipt and batch; monthly reconciliation | full declared reporting period | all receiving and storage areas serving included products | per 1 kg reference flow | calibration records; lot traceability; inventory reconciliation; reject tickets |
+| `cp_sugar_route_records` | `sugar_confectionery_manufacture` | recipe inputs, water, energy, output, rework and waste | batch sheet, meter, equipment log and quality release record | batch_id; recipe_id; ingredient_mass; water_volume; energy_by_carrier; temperature; time; output_mass; rework_mass; waste_mass; destination | Collect per batch or homogeneous campaign and reconcile against route output. aggregate separately by route and product family, then production-weight by released net mass | kg; m3; kWh; MJ; °C; h | each batch or campaign | representative full reporting period including product mix | all included sugar-confectionery lines | per 1 kg reference flow | meter/calibration status; signed batch sheets; release tests; waste tickets |
+| `cp_fruit_route_records` | `sugar_preserved_plant_manufacture` | plant inputs, syrup, water, energy, soluble solids/moisture, output and wastes | batch, refractometer, moisture, meter and waste records | batch_id; plant_mass; sugar_mass; syrup_mass; water_volume; energy_by_carrier; Brix; moisture; soak_time; output_mass; spent_syrup; solid_waste; wastewater | Collect each impregnation/drying batch and preserve staged syrup and endpoint records. reconcile plant, sugar, syrup, water removal, retained product, reuse and waste; normalize by conforming output | kg; m3; kWh; MJ; °Brix; mass %; h | each batch | full declared production season or reporting period | all included sugar-preservation lines | per 1 kg reference flow | instrument calibration; batch traceability; endpoint test; waste and effluent records |
+| `cp_white_route_records` | `white_chocolate_manufacture` | formulation, energy, output, rework and waste | recipe, batch, meter, composition and release records | batch_id; ingredient_mass; cocoa_butter_fraction; milk_solids_fraction; energy_by_carrier; process_time; output_mass; rework_mass; waste_mass | Collect each batch or homogeneous campaign and verify the declared white-chocolate specification. aggregate by formulation family, reconcile mass and normalize by conforming output | kg; kWh; MJ; mass %; h | each batch or campaign | full declared reporting period | all included white-chocolate lines | per 1 kg reference flow | recipe authorization; composition evidence; meter status; release record |
+| `cp_packaging_site_records` | `packaging_and_site_services` | packaging, saleable output, cleaning, shared utilities, wastewater, emissions and refrigerants | packaging issue, production release, utility meter, cleaning, waste, effluent, fuel and refrigerant records | product_mass; packaging_material_mass; packaging_waste; water_volume; chemical_mass; energy_by_carrier; fuel_use; wastewater_volume; treatment_destination; refrigerant_stock; additions; recovery; emission_factor | Combine line records with calibrated site/submeters and documented allocation drivers; retain carrier and destination detail. reconcile net output and packaging; allocate shared services causally; calculate direct emissions and normalize to 1 kg net saleable output | kg; m3; kWh; MJ | batch or shift for output and packaging; meter interval for utilities; each service event | full declared reporting period | all directly controlled site services attributable to included products | per 1 kg reference flow | meter/calibration certificates; invoices; release records; cleaning logs; waste manifests; refrigerant service logs |
 
 ### Calculation Rules
 
@@ -693,6 +729,8 @@ Record each refrigerant substance separately using stock reconciliation and main
 | `calc_water_effluent_balance` | process water and wastewater | reconcile incoming metered water with water retained in product, evaporation, separately discharged non-contact water, wastewater and documented difference | water meters; product moisture; evaporation estimate; wastewater meters | water-use and wastewater amount per reference flow | `eu-fdm-bat-2019-2031` |
 | `calc_refrigerant_loss` | cooling and refrigeration | loss = opening stock + additions - closing stock - recovered quantity - documented transfers; report negative or unexplained balances as findings | refrigerant stock and service records | kg loss by refrigerant substance per reference flow | `eu-fdm-bat-2019-2031` |
 | `calc_allocation_share` | shared multi-product processes | calculate the declared allocation share from directly attributable records or the selected physical/economic driver; shares across outputs shall sum to 1 within rounding tolerance | process totals; product-specific records; allocation driver | attributable inventory by product family | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

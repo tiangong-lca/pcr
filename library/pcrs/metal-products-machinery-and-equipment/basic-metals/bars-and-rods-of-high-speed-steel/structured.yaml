@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net product mass"
   how_well: "Conforming to the purchaser-declared high-speed-steel grade, dimensions, form, surface condition and delivery condition"
   how_long_or_cycle: "One completed production and dispatch lot; no use-phase service life is represented"
-  reference_flow_link: "1 kg of conforming mill-gate product output equals 1 kg of the reference flow"
+  reference_flow_link: "pr_hss_bars_rods"
 system_boundary:
   rules:
     - rule_id: sb_foreground_start_end
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use an upstream high-speed-steel billet dataset compatible with declared grade, steelmaking and casting route, geography, time period, recycled-content or end-of-life allocation convention and delivery condition"
   disclosure: "Declare billet grade and source, hot-working technology, included conditioning steps, product form and dimensions, site and geography, reference period, energy and water supply, internal recycling, exported recovered materials, waste treatment and direct-emission measurement basis"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Bars and rods of high-speed steel"
     uuid: ""
@@ -127,7 +127,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -148,7 +148,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -168,7 +168,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -189,7 +189,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output when oxygen enrichment is used"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -210,7 +210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,7 +232,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output when NaOH cleaning is used"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -251,13 +251,13 @@ process_inventory:
           name: "Bars and rods of high-speed steel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the reference product output after every producer-applied operation in the declared delivery condition. Keep the UUID empty until an exact public state-100 flow for this product category is verified."
+          description: "This is the reference product output after every producer-applied operation in the declared delivery condition. Keep the UUID empty until an exact public state-100 flow for this product category is verified. Output measurement — 1 kg reference product output; retain the measured lot output before normalization."
           amount:
-            expression: "1 kg reference product output; retain the measured lot output before normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg conforming mill-gate product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -278,7 +278,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -300,7 +300,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output when alkaline cleaning is used"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -322,7 +322,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming high-speed-steel bar or rod output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -358,60 +358,60 @@ dataset_production:
       flow_role: "Billet, product, sodium hydroxide, mill scale and spent alkaline liquor"
       record_type: "Calibrated scale tickets, batch sheets, purchase records, bath records and storage inventory"
       raw_fields: "lot_id; grade; input_mass_kg; output_mass_kg; solution_mass_kg; concentration_mass_fraction; waste_mass_kg; opening_inventory_kg; closing_inventory_kg"
-      collection_method: "Reconcile physical receipts, issues, returns, product weights and waste dispatches by grade and lot"
+      collection_method: "Reconcile physical receipts, issues, returns, product weights and waste dispatches by grade and lot. Sum boundary-crossing quantities plus closing inventory minus opening inventory, assign only documented shared quantities, then divide by conforming product mass"
       unit: "kg"
       frequency: "Each lot; aggregate monthly and annually"
       temporal_coverage: "Prefer one representative year; justify any shorter period and cover all declared operating modes"
       site_scope: "Producing site and named foreground line"
-      aggregation_rule: "Sum boundary-crossing quantities plus closing inventory minus opening inventory, assign only documented shared quantities, then divide by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; stock reconciliation; certificates; bath analyses; waste transfer records; exception log"
     - protocol_id: cp_gas_metering
       process_id: "billet_to_bar_rod"
       flow_role: "Natural gas and industrial oxygen"
       record_type: "Calibrated furnace or supply meters and supplier statements"
       raw_fields: "timestamp; meter_id; gas_identity; volume; temperature; pressure; wet_dry_basis; product_lot; furnace_status"
-      collection_method: "Read meters at lot or campaign boundaries and reconcile to supplier totals; normalize to one declared volume reference condition"
+      collection_method: "Read meters at lot or campaign boundaries and reconcile to supplier totals; normalize to one declared volume reference condition. Sum normalized gas volume assigned by measured furnace operation or documented causal allocation, then divide by conforming product mass"
       unit: "m3"
       frequency: "Continuous or each shift; reconcile monthly"
       temporal_coverage: "Same representative period as product output and all applicable furnace modes"
       site_scope: "Producing site and applicable furnaces"
-      aggregation_rule: "Sum normalized gas volume assigned by measured furnace operation or documented causal allocation, then divide by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; supplier reconciliation; furnace log; allocation rationale"
     - protocol_id: cp_energy_metering
       process_id: "billet_to_bar_rod"
       flow_role: "Purchased electricity"
       record_type: "Revenue, submeter or equipment-meter records"
       raw_fields: "timestamp; meter_id; kWh; voltage_level; supplier_or_grid; product_lot; equipment_status"
-      collection_method: "Prefer process submeters; otherwise reconcile site purchases and allocate with documented equipment load, time or processed mass"
+      collection_method: "Prefer process submeters; otherwise reconcile site purchases and allocate with documented equipment load, time or processed mass. Subtract documented exports and out-of-scope uses, convert kWh to MJ, allocate only residual shared use, then divide by conforming product mass"
       unit: "kWh and MJ"
       frequency: "Continuous or each shift; reconcile monthly"
       temporal_coverage: "Same representative period as product output and all declared route states"
       site_scope: "Producing site and foreground equipment"
-      aggregation_rule: "Subtract documented exports and out-of-scope uses, convert kWh to MJ, allocate only residual shared use, then divide by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; load study; grid or supplier evidence"
     - protocol_id: cp_water_metering
       process_id: "billet_to_bar_rod"
       flow_role: "Process-water make-up"
       record_type: "Calibrated make-up meters, tank records and water-balance records"
       raw_fields: "timestamp; meter_id; source; volume_or_mass; temperature; density; recycle_flow; discharge_flow; product_lot"
-      collection_method: "Meter net water crossing the foreground boundary and reconcile make-up, recycle, evaporation and discharge"
+      collection_method: "Meter net water crossing the foreground boundary and reconcile make-up, recycle, evaporation and discharge. Convert volume using documented density when needed, subtract out-of-scope transfers, and divide net make-up by conforming product mass"
       unit: "kg"
       frequency: "Continuous or daily; reconcile monthly"
       temporal_coverage: "Same representative period as product output, including shutdown and maintenance effects where material"
       site_scope: "Producing site and descaling or cooling circuits"
-      aggregation_rule: "Convert volume using documented density when needed, subtract out-of-scope transfers, and divide net make-up by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; annual water balance; maintenance log; reconciliation variance"
     - protocol_id: cp_direct_air_emissions
       process_id: "billet_to_bar_rod"
       flow_role: "Direct fossil carbon dioxide"
       record_type: "Stack monitoring, regulated emissions report or fuel-carbon inventory"
       raw_fields: "source_id; timestamp; fossil_CO2_kg; measurement_method; natural_gas_volume; carbon_factor; oxidation_factor; product_lot"
-      collection_method: "Use source-specific monitoring where available; otherwise retain a transparent fuel-carbon calculation and reconcile it to the gas meter"
+      collection_method: "Use source-specific monitoring where available; otherwise retain a transparent fuel-carbon calculation and reconcile it to the gas meter. Sum direct fossil CO2 from included sources, exclude upstream electricity and off-site supply emissions, then divide by conforming product mass"
       unit: "kg"
       frequency: "Continuous, campaign or reporting-period basis; reconcile annually"
       temporal_coverage: "Same representative period and foreground combustion sources as the natural-gas record"
       site_scope: "Producing site and foreground furnaces only"
-      aggregation_rule: "Sum direct fossil CO2 from included sources, exclude upstream electricity and off-site supply emissions, then divide by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Monitoring QA/QC; calculation workbook; fuel certificate; regulatory or inventory reconciliation"
   calculation_rules:
     - id: calc_normalize_mass
@@ -542,19 +542,19 @@ data_sources:
     used_for: "Steel-product system boundary, bar and rod process chain, technology/geography/time representativeness, inventory completeness, recycling and co-product treatment"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4908dd6f25abfa2be371bcde39788f66d25bf3c139a4eddc20e0fce6834ea5cd"
+  source_sha256: "sha256:db84b7018b50f367b75c80f70e3ba2290c0b8b8c5c65297edb1246f2c50742be"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5889"
+    - unit_id: "normative_5925"
       family: "system_boundary"
       span:
         start:
-          offset: 5889
-          line: 59
+          offset: 5925
+          line: 61
           column: 1
         end:
-          offset: 8890
-          line: 79
+          offset: 8926
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_start_end` | Billet-to-mill-gate foreground system | Start when a grade-identified high-speed-steel billet crosses the producing-site boundary. End when conforming bars or rods are weighed at the mill gate after all producer-applied conditioning. Include reheating, hot working, cooling, internal handling, applicable heat treatment and surface conditioning, utilities, separated wastes and direct emissions. | `eu-2022-2110-ferrous-metals-processing`; `worldsteel-lci-methodology-2017` |\n| `sb_upstream_billet` | Received high-speed-steel billet | Primary steelmaking, alloying, refining and casting are represented by an upstream billet dataset with compatible grade, route, geography, period and recycled-content method; do not reconstruct those burdens from a generic non-alloy billet. | `worldsteel-lci-methodology-2017` |\n| `sb_route_conditionals` | Route-conditioned operations | Include oxygen enrichment only when supplied industrial oxygen is used, alkaline cleaning only when performed, and heat treatment or surface finishing only when applied to the reference product. Mark an atomic row not applicable only from production records; do not average absent routes into a zero quantity. | `eu-2022-2110-ferrous-metals-processing` |\n| `sb_excluded_downstream` | Scope exclusions | Exclude packaging, outbound customer transport, customer machining, tool manufacture, use and end-of-life from this foreground dataset. If a study adds one of these stages, report it as a separate process without changing this reference flow. | `worldsteel-lci-methodology-2017` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Grade-identified high-speed-steel billet received at the producing site, before reheating for bar or rod hot working |\n| starting_condition_role | Upstream product input and foreground conversion starting point |\n| product_classification_scope | CPC 3.0 code 41271 is classification context; canonical identity remains high-speed-steel bars and rods at the declared mill-gate delivery condition |\n| recursive_input_rule | If off-site bars or rods of the same canonical category are used as feedstock, record their purchased mass as a separate upstream product input and disclose the reuse or rerolling route; do not recursively expand this PCR inside the same foreground process |\n| upstream_dataset_requirement | Use an upstream high-speed-steel billet dataset compatible with declared grade, steelmaking and casting route, geography, time period, recycled-content or end-of-life allocation convention and delivery condition |\n| disclosure | Declare billet grade and source, hot-working technology, included conditioning steps, product form and dimensions, site and geography, reference period, energy and water supply, internal recycling, exported recovered materials, waste treatment and direct-emission measurement basis |\n\n"
       headings:
@@ -573,12 +573,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5889
-              line: 59
+              offset: 5925
+              line: 61
               column: 1
             end:
-              offset: 5910
-              line: 59
+              offset: 5946
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -593,16 +593,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_18914"
+    - unit_id: "normative_18600"
       family: "allocation"
       span:
         start:
-          offset: 18914
-          line: 256
+          offset: 18600
+          line: 260
           column: 1
         end:
-          offset: 20421
-          line: 265
+          offset: 20107
+          line: 269
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivision_first` | Shared equipment and site utilities | Avoid allocation by submetering or subdividing reheating, hot-working, treatment and finishing operations. If shared-meter allocation is unavoidable, use a documented causal driver such as furnace occupancy, machine time or processed mass and test sensitivity for materially different grades. | `worldsteel-lci-methodology-2017` |\n| `al_internal_recirculation` | Internally returned steel or scale-bearing material | Record internal recovery as output from the generating operation and input to the receiving operation, then report the net boundary-crossing balance; do not claim an external avoided burden for internal circulation. | `worldsteel-lci-methodology-2017` |\n| `al_exported_scale` | Mill scale exported for recovery | Treat exported mill scale as a co-product only when a documented market use and substitution function exist. Apply transparent system expansion for the identified substituted product; otherwise retain it as waste and include its treatment without an avoided-product credit. | `worldsteel-lci-methodology-2017` |\n| `al_recycling_consistency` | Upstream billet and downstream study | Preserve and disclose the billet dataset's recycling convention. Do not add a second recycled-content burden or end-of-life credit inside this billet-to-gate foreground process. | `worldsteel-lci-methodology-2017` |\n\n"
       headings:
@@ -621,12 +621,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 18914
-              line: 256
+              offset: 18600
+              line: 260
               column: 1
             end:
-              offset: 18954
-              line: 256
+              offset: 18640
+              line: 260
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -641,16 +641,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28398"
+    - unit_id: "normative_28351"
       family: "validation"
       span:
         start:
-          offset: 28398
-          line: 297
+          offset: 28351
+          line: 303
           column: 1
         end:
-          offset: 30430
-          line: 309
+          offset: 30383
+          line: 315
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity` | Reference product | Fail conformance if grade evidence does not establish high-speed steel, if product form is not bar or rod, or if the reference flow lacks grade, form, dimensions, delivery condition, site, period or net-mass qualifiers. | `un-cpc-3-0-structure-2025` |\n| `val_reference_amount` | Reference flow | Verify that the normalized conforming product output is exactly 1 kg and that packaging mass is excluded. |  |\n| `val_boundary` | Foreground system | Verify that the dataset begins with a grade-compatible high-speed-steel billet, includes every actual producer-applied route step and direct foreground exchange, and does not double-count upstream billet, electricity-supply or downstream fabrication burdens. | `worldsteel-lci-methodology-2017` |\n| `val_mass_balance` | Steel-bearing inventory | Require a documented steel-bearing mass balance and investigation of unexplained variance; mill scale, internal returns, work in process and any other real steel-bearing output shall be recorded separately. | `worldsteel-lci-methodology-2017` |\n| `val_meter_reconciliation` | Energy, gases and water | Verify meter calibration, common temporal coverage, supplier or site reconciliation, conversion factors and the allocation of shared use to the declared product. | `eu-2022-2110-ferrous-metals-processing`; `worldsteel-lci-methodology-2017` |\n| `val_conditional_exchange` | Oxygen, sodium hydroxide and waste alkaline liquor | Verify that each conditional exchange is included only when its specific operation occurred and that input, inventory-change and waste records are mutually consistent. | `eu-2022-2110-ferrous-metals-processing` |\n| `val_uuid_integrity` | UUID-bearing rows | Verify every UUID by direct public state-100 read for semantic identity, flow type, property and unit group. Reject proxies and keep the three declared unresolved UUID rows empty until exact records are confirmed. |  |\n\n"
       headings:
@@ -669,12 +669,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28398
-              line: 297
+              offset: 28351
+              line: 303
               column: 1
             end:
-              offset: 28420
-              line: 297
+              offset: 28373
+              line: 303
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -693,246 +693,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_start_end"
       identity_kind: "explicit"
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 5983
-          line: 63
+          offset: 6019
+          line: 65
           column: 1
         end:
-          offset: 6488
-          line: 63
+          offset: 6524
+          line: 65
           column: 506
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_billet"
       identity_kind: "explicit"
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 6489
-          line: 64
+          offset: 6525
+          line: 66
           column: 1
         end:
-          offset: 6827
-          line: 64
+          offset: 6863
+          line: 66
           column: 339
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_route_conditionals"
       identity_kind: "explicit"
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 6828
-          line: 65
+          offset: 6864
+          line: 67
           column: 1
         end:
-          offset: 7241
-          line: 65
+          offset: 7277
+          line: 67
           column: 414
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_excluded_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 7242
-          line: 66
+          offset: 7278
+          line: 68
           column: 1
         end:
-          offset: 7570
-          line: 66
+          offset: 7606
+          line: 68
           column: 329
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_18914"
+      unit_id: "normative_18600"
       source_span:
         start:
-          offset: 19027
-          line: 260
+          offset: 18713
+          line: 264
           column: 1
         end:
-          offset: 19422
-          line: 260
+          offset: 19108
+          line: 264
           column: 396
     - pointer: "/allocation_rules/1"
       rule_id: "al_internal_recirculation"
       identity_kind: "explicit"
-      unit_id: "normative_18914"
+      unit_id: "normative_18600"
       source_span:
         start:
-          offset: 19423
-          line: 261
+          offset: 19109
+          line: 265
           column: 1
         end:
-          offset: 19762
-          line: 261
+          offset: 19448
+          line: 265
           column: 340
     - pointer: "/allocation_rules/2"
       rule_id: "al_exported_scale"
       identity_kind: "explicit"
-      unit_id: "normative_18914"
+      unit_id: "normative_18600"
       source_span:
         start:
-          offset: 19763
-          line: 262
+          offset: 19449
+          line: 266
           column: 1
         end:
-          offset: 20133
-          line: 262
+          offset: 19819
+          line: 266
           column: 371
     - pointer: "/allocation_rules/3"
       rule_id: "al_recycling_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_18914"
+      unit_id: "normative_18600"
       source_span:
         start:
-          offset: 20134
-          line: 263
+          offset: 19820
+          line: 267
           column: 1
         end:
-          offset: 20419
-          line: 263
+          offset: 20105
+          line: 267
           column: 286
     - pointer: "/validation_rules/0"
       rule_id: "val_identity"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 28493
-          line: 301
+          offset: 28446
+          line: 307
           column: 1
         end:
-          offset: 28783
-          line: 301
+          offset: 28736
+          line: 307
           column: 291
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 28784
-          line: 302
+          offset: 28737
+          line: 308
           column: 1
         end:
-          offset: 28938
-          line: 302
+          offset: 28891
+          line: 308
           column: 155
     - pointer: "/validation_rules/2"
       rule_id: "val_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 28939
-          line: 303
+          offset: 28892
+          line: 309
           column: 1
         end:
-          offset: 29274
-          line: 303
+          offset: 29227
+          line: 309
           column: 336
     - pointer: "/validation_rules/3"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 29275
-          line: 304
+          offset: 29228
+          line: 310
           column: 1
         end:
-          offset: 29568
-          line: 304
+          offset: 29521
+          line: 310
           column: 294
     - pointer: "/validation_rules/4"
       rule_id: "val_meter_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 29569
-          line: 305
+          offset: 29522
+          line: 311
           column: 1
         end:
-          offset: 29867
-          line: 305
+          offset: 29820
+          line: 311
           column: 299
     - pointer: "/validation_rules/5"
       rule_id: "val_conditional_exchange"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 29868
-          line: 306
+          offset: 29821
+          line: 312
           column: 1
         end:
-          offset: 30164
-          line: 306
+          offset: 30117
+          line: 312
           column: 297
     - pointer: "/validation_rules/6"
       rule_id: "val_uuid_integrity"
       identity_kind: "explicit"
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 30165
-          line: 307
+          offset: 30118
+          line: 313
           column: 1
         end:
-          offset: 30428
-          line: 307
+          offset: 30381
+          line: 313
           column: 264
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 5889
-          line: 59
+          offset: 5925
+          line: 61
           column: 1
         end:
-          offset: 5910
-          line: 59
+          offset: 5946
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5889"
+      unit_id: "normative_5925"
       source_span:
         start:
-          offset: 7598
-          line: 70
+          offset: 7634
+          line: 72
           column: 1
         end:
-          offset: 8888
-          line: 77
+          offset: 8924
+          line: 79
           column: 299
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_18914"
+      unit_id: "normative_18600"
       source_span:
         start:
-          offset: 18914
-          line: 256
+          offset: 18600
+          line: 260
           column: 1
         end:
-          offset: 18954
-          line: 256
+          offset: 18640
+          line: 260
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28398"
+      unit_id: "normative_28351"
       source_span:
         start:
-          offset: 28398
-          line: 297
+          offset: 28351
+          line: 303
           column: 1
         end:
-          offset: 28420
-          line: 297
+          offset: 28373
+          line: 303
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -941,5 +941,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4908dd6f25abfa2be371bcde39788f66d25bf3c139a4eddc20e0fce6834ea5cd"
-  generated_content_sha256: "sha256:ec8ef44550f67c64090c7d61e1aae38ae33556b99ef892cdec625086fcf9585b"
+    sha256: "sha256:db84b7018b50f367b75c80f70e3ba2290c0b8b8c5c65297edb1246f2c50742be"
+  generated_content_sha256: "sha256:d92677bd0e612718dee031392bfdaa06e8e78825bd0cba47b3a93d84aab59263"

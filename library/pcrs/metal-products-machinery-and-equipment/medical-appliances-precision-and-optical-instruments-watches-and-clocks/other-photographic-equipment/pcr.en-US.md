@@ -37,7 +37,7 @@ The foreground boundary is factory-gate production from received materials, comp
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other photographic equipment (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -97,7 +97,7 @@ Record this exchange when aluminium sheet enters the foreground process as a pur
 - Amount rule: measured net input during the reporting period, less returned unopened material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -112,7 +112,7 @@ Record ABS granulate only when the reporting site moulds ABS parts or consumes p
 - Amount rule: measured net granulate charged to site-performed moulding, including documented process loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -127,7 +127,7 @@ Record each purchased printed wire board entering an electronic equipment route.
 - Amount rule: supplier-declared or weighed board mass entering accepted and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -142,7 +142,7 @@ Record this component only for equipment whose declared BOM contains a separatel
 - Amount rule: supplier-declared or weighed lens mass entering accepted and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -157,7 +157,7 @@ Record this component only for xenon-discharge photographic flash products. The 
 - Amount rule: supplier-declared or weighed flash-tube mass entering accepted and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -172,7 +172,7 @@ Record this component only for electronic flash products whose BOM contains a di
 - Amount rule: supplier-declared or weighed capacitor mass entering accepted and rejected units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -187,7 +187,7 @@ Record this exchange only for projection-screen products using a polyester-based
 - Amount rule: supplier-declared or weighed finished fabric mass entering accepted and rejected screens
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -202,7 +202,7 @@ Record electricity consumed by site-performed fabrication, assembly, cleaning or
 - Amount rule: metered or invoice-reconciled electricity attributable to the reporting process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meter`
@@ -217,7 +217,7 @@ Record process water only when aqueous cleaning occurs at the reporting site. Wa
 - Amount rule: measured water supplied to product or component cleaning during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -232,7 +232,7 @@ Record the formed corrugated-board box supplied with the finished equipment; do 
 - Amount rule: supplier-declared or weighed box mass packed with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -247,7 +247,7 @@ Record PE-LD film only when it is supplied with the product as sales or protecti
 - Amount rule: supplier-declared or weighed PE-LD film mass packed with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -265,12 +265,14 @@ Record PE-LD film only when it is supplied with the product as sales or protecti
 
 This is the reference product crossing the factory gate after assembly, acceptance testing, and packing. Record net equipment mass separately from sales packaging.
 
+Output measurement — measured net mass of accepted finished equipment produced in the reporting period.
+
 - Selected flow: Other photographic equipment (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of accepted finished equipment produced in the reporting period
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output_mass`
@@ -287,7 +289,7 @@ Record rejected electronic assemblies only for electronic routes and before down
 - Amount rule: measured mass transferred from production control to a waste-treatment or recovery route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -302,7 +304,7 @@ Record wastewater only when aqueous cleaning occurs. Characterize contaminants a
 - Amount rule: measured wastewater transferred to onsite or offsite treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_mass`
@@ -317,7 +319,7 @@ Record aluminium scrap only when sheet forming, trimming, or rejection occurs at
 - Amount rule: measured mass transferred to recovery or waste treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished equipment
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -337,16 +339,18 @@ No generic elementary-emission row is prescribed. Record each measured direct em
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass` | `final_assembly_test_pack` | BOM material, component, accessory, or packaging input | supplier declaration plus receiving and issue record | item code; material description; supplier; lot; quantity; unit mass; returned mass; BOM revision; accepted and rejected unit counts | Reconcile approved BOM to purchasing/warehouse records and verify representative unit mass by calibrated scale | kg | Per lot, aggregated monthly | Complete reporting period | All lines and outsourced steps included in declared site boundary | Sum net issued mass by item and map each item once to an atomic flow | BOM approval, supplier mass evidence, scale calibration, reconciliation record |
-| `cp_energy_meter` | `final_assembly_test_pack` | electricity input | meter interval or utility invoice | meter id; start/end reading; interval consumption; voltage; grid supplier; onsite generation/export; allocation driver | Read dedicated meter or reconcile submeter totals to invoices | kWh and MJ | At least monthly | Complete reporting period | All included fabrication, assembly, cleaning, testing, and packing operations | Convert kWh to MJ and allocate shared consumption using section 7 | Meter calibration or invoice reconciliation and allocation worksheet |
-| `cp_water_meter` | `final_assembly_test_pack` | process-water input | meter, batch log, or supplier record | source; meter id; volume or mass; temperature; density source; batch; cleaning route | Meter or weigh water supplied to included aqueous cleaning | kg | Per batch or monthly | Complete reporting period | Included cleaning equipment only | Convert documented volume to mass when needed and normalize by accepted output mass | Meter calibration, density record, and batch reconciliation |
+| `cp_bom_mass` | `final_assembly_test_pack` | BOM material, component, accessory, or packaging input | supplier declaration plus receiving and issue record | item code; material description; supplier; lot; quantity; unit mass; returned mass; BOM revision; accepted and rejected unit counts | Reconcile approved BOM to purchasing/warehouse records and verify representative unit mass by calibrated scale. Sum net issued mass by item and map each item once to an atomic flow | kg | Per lot, aggregated monthly | Complete reporting period | All lines and outsourced steps included in declared site boundary | per 1 kg reference flow | BOM approval, supplier mass evidence, scale calibration, reconciliation record |
+| `cp_energy_meter` | `final_assembly_test_pack` | electricity input | meter interval or utility invoice | meter id; start/end reading; interval consumption; voltage; grid supplier; onsite generation/export; allocation driver | Read dedicated meter or reconcile submeter totals to invoices. Convert kWh to MJ and allocate shared consumption using section 7 | kWh and MJ | At least monthly | Complete reporting period | All included fabrication, assembly, cleaning, testing, and packing operations | per 1 kg reference flow | Meter calibration or invoice reconciliation and allocation worksheet |
+| `cp_water_meter` | `final_assembly_test_pack` | process-water input | meter, batch log, or supplier record | source; meter id; volume or mass; temperature; density source; batch; cleaning route | Meter or weigh water supplied to included aqueous cleaning. Convert documented volume to mass when needed and normalize by accepted output mass | kg | Per batch or monthly | Complete reporting period | Included cleaning equipment only | per 1 kg reference flow | Meter calibration, density record, and batch reconciliation |
 | `cp_product_output_mass` | `final_assembly_test_pack` | accepted finished-product output | production and acceptance record | model; serial or batch; BOM revision; accepted count; rejected count; measured unit mass; included accessories; packaging excluded | Reconcile acceptance-test release records with calibrated mass measurements | kg | Per batch | Complete reporting period | Every covered model produced at the site | Sum accepted net product mass by model and reporting period | Acceptance record, scale calibration, and production reconciliation |
-| `cp_waste_mass` | `final_assembly_test_pack` | solid manufacturing waste output | waste transfer and internal scrap record | waste type; source process; container tare/gross mass; contamination; destination; treatment route; date | Weigh each waste transfer and reconcile internal scrap movements | kg | Per transfer, aggregated monthly | Complete reporting period | All included production waste destinations | Sum net mass by atomic waste identity without netting revenue | Scale calibration, transfer note, and treatment receipt |
-| `cp_wastewater_mass` | `final_assembly_test_pack` | cleaning-wastewater output | effluent meter and characterization record | volume or mass; temperature; density source; contaminants; treatment state; destination; batch/date | Meter wastewater and retain representative characterization | kg | Per batch or monthly | Complete reporting period | Included aqueous-cleaning discharges only | Convert documented volume to mass when needed and normalize by accepted output mass | Meter calibration, sampling record, and treatment receipt |
+| `cp_waste_mass` | `final_assembly_test_pack` | solid manufacturing waste output | waste transfer and internal scrap record | waste type; source process; container tare/gross mass; contamination; destination; treatment route; date | Weigh each waste transfer and reconcile internal scrap movements. Sum net mass by atomic waste identity without netting revenue | kg | Per transfer, aggregated monthly | Complete reporting period | All included production waste destinations | per 1 kg reference flow | Scale calibration, transfer note, and treatment receipt |
+| `cp_wastewater_mass` | `final_assembly_test_pack` | cleaning-wastewater output | effluent meter and characterization record | volume or mass; temperature; density source; contaminants; treatment state; destination; batch/date | Meter wastewater and retain representative characterization. Convert documented volume to mass when needed and normalize by accepted output mass | kg | Per batch or monthly | Complete reporting period | Included aqueous-cleaning discharges only | per 1 kg reference flow | Meter calibration, sampling record, and treatment receipt |
 
 ### Calculation Rules
 

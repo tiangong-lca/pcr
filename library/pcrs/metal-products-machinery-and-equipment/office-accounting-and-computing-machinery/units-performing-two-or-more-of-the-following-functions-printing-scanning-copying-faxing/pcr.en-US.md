@@ -33,7 +33,7 @@ The foreground route starts with purchased finished components and ends after as
 | How much | 1 kg of saleable device; disclose measured kg per device and device count |
 | How well | Pass model-specific tests for each declared function; disclose print speed, image resolution, colour capability, media size, duplexing and connectivity |
 | How long or cycle | One completed production cycle; no assumed service lifetime. Service comparison requires a separate declared lifetime, page workload and operating-mode schedule |
-| reference_flow_link | `reference_product`; device count equals reference mass divided by measured net device mass |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -43,6 +43,8 @@ The foreground route starts with purchased finished components and ends after as
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | model; function combination; marking technology; new or refurbished state; production site and year; device net mass; included cartridge and accessory masses; print speed; resolution; media size; colour capability; duplexing; network configuration; test acceptance criteria |
+
+For the same configuration, equivalent device count equals reference mass divided by measured net mass per device, excluding external packaging.
 
 ## 4. Measurement and Unit Rules
 
@@ -94,10 +96,10 @@ Where a finished ABS housing is purchased separately; other polymers require sep
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a finished ABS housing is purchased separately; other polymers require separate specific rows.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -111,10 +113,10 @@ Where a steel chassis is purchased separately from the print engine.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a steel chassis is purchased separately from the print engine.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -128,10 +130,10 @@ Where a populated control board is purchased separately; exclude boards embedded
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a populated control board is purchased separately; exclude boards embedded in recorded modules.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -145,10 +147,10 @@ Where a document-scanner module is installed; exclude standalone scanner devices
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a document-scanner module is installed; exclude standalone scanner devices.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -162,10 +164,10 @@ Where a complete print-engine assembly is purchased; declare marking technology 
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a complete print-engine assembly is purchased; declare marking technology and embedded parts; do not duplicate separately recorded components.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -179,10 +181,10 @@ Where a printer power supply is purchased separately from recorded modules.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a printer power supply is purchased separately from recorded modules.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -196,10 +198,10 @@ Where a copper power cable crosses the boundary separately; record insulation an
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a copper power cable crosses the boundary separately; record insulation and termination state.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -213,10 +215,10 @@ Where a corrugated shipping box is supplied; exclude the device mass and record 
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a corrugated shipping box is supplied; exclude the device mass and record delivered box output separately.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -230,10 +232,10 @@ Where new uncoated paper is consumed in function tests; reused originals are not
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where new uncoated paper is consumed in function tests; reused originals are not repeatedly entered.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -247,10 +249,10 @@ Where the model uses a black toner cartridge; record gross issues and residual f
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where the model uses a black toner cartridge; record gross issues and residual fill after testing; colour cartridges require individual added rows.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -264,10 +266,10 @@ Where the model uses a black ink cartridge; record gross issues and residual fil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where the model uses a black ink cartridge; record gross issues and residual fill after testing; colour cartridges require individual added rows.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom`
@@ -281,10 +283,10 @@ All attributable assembly, configuration, test and packing electricity, includin
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Unit group: `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Inclusion condition: All attributable assembly, configuration, test and packing electricity, including common loads allocated by cp_energy.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -296,16 +298,16 @@ All attributable assembly, configuration, test and packing electricity, includin
 
 ###### Units performing two or more of the following functions: printing, scanning, copying, faxing (`reference_product`)
 
-Accepted configured device mass excluding external packaging; include installed cartridge residuals.
+Accepted configured device mass excluding external packaging; include installed cartridge residuals. Accepted device mass normalized to 1 kg; retain actual batch mass and count.
 
 - Selected flow: Units performing two or more of the following functions: printing, scanning, copying, faxing `3389a683-0d35-45b8-8b91-25cc03fab92c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Accepted configured device mass excluding external packaging; include installed cartridge residuals.
-- Amount rule: Accepted device mass normalized to 1 kg; retain actual batch mass and count.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
@@ -319,10 +321,10 @@ Delivered corrugated box mass as accompanying packaging; no co-product allocatio
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Delivered corrugated box mass as accompanying packaging; no co-product allocation or credit.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
@@ -338,10 +340,10 @@ Where printed test sheets leave the site as segregated paper waste.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where printed test sheets leave the site as segregated paper waste.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
@@ -355,10 +357,10 @@ Where a terminal rejected complete device leaves for treatment; internal repair 
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Unit group: `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Inclusion condition: Where a terminal rejected complete device leaves for treatment; internal repair and rework are not external waste outputs.
-- Amount rule: Net recorded exchange divided by accepted device mass for the same period; apply normalize.
+- Amount rule: Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted configured device, excluding external packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output`
@@ -375,9 +377,9 @@ Where a terminal rejected complete device leaves for treatment; internal repair 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_bom | assembly_test | component, consumable and packaging exchanges | BOM and stock records | model; part number; material; quantity issued; returns; opening and closing stocks; component mass; supplier boundary; included subparts | Reconcile weighed BOM with warehouse issues and supplier invoices; retain cartridge residual-fill measurements | kg | each model and batch | Complete declared production period including rework | Assembly site and attributable subcontracted operations | Net issues divided by accepted device mass; exclude embedded duplicates | Scale calibration; BOM revision; invoices; signed stock reconciliation |
-| cp_energy | assembly_test | electricity | submeter records | meter start and end; unit; station; model; time; grid region; voltage; shared-load allocation | Meter assembly and all function tests; document allocation where direct submetering is unavailable | MJ or kWh | each batch or shift | Same period as accepted output | Assembly and test stations plus attributable common loads | Sum allocated energy divided by accepted device mass | Meter calibration and station-time logs |
-| cp_output | assembly_test | saleable device and waste | acceptance and waste records | serial count; configured net mass; tested functions; failed count; rework transfers; waste type and mass; destination | Weigh accepted devices and separate waste consignments; reconcile acceptance logs and waste transfer records | kg | each batch and consignment | Same period as input records | Assembly site gate | Sum terminal outputs by exchange; normalize by accepted device mass | Test reports; weighbridge tickets; waste manifests; mass reconciliation |
+| cp_bom | assembly_test | component, consumable and packaging exchanges | BOM and stock records | model; part number; material; quantity issued; returns; opening and closing stocks; component mass; supplier boundary; included subparts | Reconcile weighed BOM with warehouse issues and supplier invoices; retain cartridge residual-fill measurements. Net issues divided by accepted device mass; exclude embedded duplicates | kg | each model and batch | Complete declared production period including rework | Assembly site and attributable subcontracted operations | per 1 kg reference flow | Scale calibration; BOM revision; invoices; signed stock reconciliation |
+| cp_energy | assembly_test | electricity | submeter records | meter start and end; unit; station; model; time; grid region; voltage; shared-load allocation | Meter assembly and all function tests; document allocation where direct submetering is unavailable. Sum allocated energy divided by accepted device mass | MJ or kWh | each batch or shift | Same period as accepted output | Assembly and test stations plus attributable common loads | per 1 kg reference flow | Meter calibration and station-time logs |
+| cp_output | assembly_test | saleable device and waste | acceptance and waste records | serial count; configured net mass; tested functions; failed count; rework transfers; waste type and mass; destination | Weigh accepted devices and separate waste consignments; reconcile acceptance logs and waste transfer records. Sum terminal outputs by exchange; normalize by accepted device mass | kg | each batch and consignment | Same period as input records | Assembly site gate | per 1 kg reference flow | Test reports; weighbridge tickets; waste manifests; mass reconciliation |
 
 ### Calculation Rules
 

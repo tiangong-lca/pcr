@@ -37,7 +37,7 @@ The PCR covers purchased component manufacture through linked upstream datasets 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other electric sound or visual signalling apparatus, except for cycles or motor vehicles, and except electromechanical traffic control equipment for transport facilities `a17e1609-603f-43f6-beec-b5a86d7d295a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,7 +98,7 @@ Record the purchased populated board mass when a board assembly crosses the site
 - Amount rule: Sum accepted populated-board mass issued to the production lot, including replacements consumed in rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_records`
@@ -113,7 +113,7 @@ Record this component only for an apparatus using a buzzer or siren element; oth
 - Amount rule: Sum accepted buzzer-or-siren-element mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_records`
@@ -127,7 +127,7 @@ Record this component only for a visual-signalling apparatus that contains an LE
 - Amount rule: Sum accepted LED-module mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_records`
@@ -141,7 +141,7 @@ Record this component only when a complete plastic housing is purchased. A metal
 - Amount rule: Sum accepted plastic-housing mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_records`
@@ -155,7 +155,7 @@ Record electricity delivered to assembly, cleaning, testing, rework, and factory
 - Amount rule: Metered or allocated purchased electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -169,7 +169,7 @@ Record process water only when it is supplied to aqueous cleaning or rinsing wit
 - Amount rule: Metered or batch-recorded process water supplied to the applicable production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate for the aqueous-cleaning route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -184,7 +184,7 @@ Record the mass of the converted corrugated box supplied with the factory-gate p
 - Amount rule: Sum corrugated-box mass issued for conforming units in the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate, with box mass excluded from the denominator
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_and_packaging_records`
@@ -205,12 +205,14 @@ No elementary input is prescribed. Add directly abstracted water, land occupatio
 
 Record only units that pass the declared release test and satisfy the reference-product qualifiers.
 
+Output measurement — Net measured mass of conforming apparatus released at the factory gate, excluding separately reported transport packaging.
+
 - Selected flow: Other electric sound or visual signalling apparatus, except for cycles or motor vehicles, and except electromechanical traffic control equipment for transport facilities `a17e1609-603f-43f6-beec-b5a86d7d295a`
 - Flow property / unit: Mass / kg
-- Amount rule: Net measured mass of conforming apparatus released at the factory gate, excluding separately reported transport packaging
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_reject_records`
@@ -227,7 +229,7 @@ Record rejected or scrapped populated boards separately from bare-board scrap, s
 - Amount rule: Measured mass handed to the declared internal or external treatment route, net of successfully reworked boards
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming apparatus at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_reject_records`
@@ -247,14 +249,16 @@ No default direct emission is prescribed. When soldering, solvent cleaning, coat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_and_packaging_records` | `apparatus_manufacture` | purchased component or packaging input | purchase receipt, bill of materials, issue record, specification | item identity; supplier; material or component state; received mass; issued quantity; unit mass; lot; rejects returned; packaging inclusion | Reconcile approved bill of materials and stock issues to supplier receipts; measure representative unit mass when records are count-based. | kg and item count | each production lot, aggregated for the reference period | representative continuous 12-month period or disclosed campaign | all manufacturing lines producing the declared model | Net issued mass = issued plus replacements minus unused returns; divide by conforming unpackaged product mass. | signed receiving records; calibrated balance records; bill-of-materials revision; reconciliation result |
-| `cp_energy_records` | `apparatus_manufacture` | purchased electricity | utility meter, submeter, machine log | meter start and end; submeter coverage; machine time; production lot; downtime; conforming output mass; loss boundary | Prefer line or equipment submeters; otherwise allocate facility-meter consumption using documented machine time after excluding non-production loads. | kWh | meter interval and each production lot, aggregated monthly | representative continuous 12-month period or disclosed campaign | assembly, cleaning, testing, rework, and packaging equipment in scope | Convert allocated kWh to MJ by multiplying by 3.6; divide by conforming unpackaged product mass. | meter calibration; invoice reconciliation; allocation worksheet; downtime log |
-| `cp_water_records` | `apparatus_manufacture` | aqueous-cleaning process water | water meter, batch sheet | meter start and end or batch volume; water identity; density basis; cleaning route; lot; conforming output mass | Read a dedicated meter or sum batch additions for production cleaning only; exclude cooling and sanitary water. | kg or measured volume with density | each cleaning batch, aggregated monthly | representative continuous 12-month period or disclosed campaign | all in-scope aqueous-cleaning equipment | Convert volume to mass using documented density when needed; divide by conforming unpackaged product mass. | meter calibration; batch-sheet sign-off; density source; water-balance reconciliation |
-| `cp_output_and_reject_records` | `apparatus_manufacture` | conforming product and rejected populated-board output | release log, scale record, nonconformance and waste manifest | model; lot; passed units; net unit mass; packaging mass; failed units; rework outcome; waste identity; waste mass; destination | Reconcile released units and measured net mass with production and nonconformance records; weigh segregated populated-board waste at hand-off. | kg and item count | each production lot and waste hand-off | representative continuous 12-month period or disclosed campaign | all lines and waste collection points in scope | Conforming mass excludes separately reported packaging; waste mass excludes items successfully returned to production; normalize both to 1 kg conforming product. | calibrated scale; signed release record; nonconformance disposition; waste manifest |
+| `cp_component_and_packaging_records` | `apparatus_manufacture` | purchased component or packaging input | purchase receipt, bill of materials, issue record, specification | item identity; supplier; material or component state; received mass; issued quantity; unit mass; lot; rejects returned; packaging inclusion | Reconcile approved bill of materials and stock issues to supplier receipts; measure representative unit mass when records are count-based. Net issued mass = issued plus replacements minus unused returns; divide by conforming unpackaged product mass. | kg and item count | each production lot, aggregated for the reference period | representative continuous 12-month period or disclosed campaign | all manufacturing lines producing the declared model | per 1 kg reference flow | signed receiving records; calibrated balance records; bill-of-materials revision; reconciliation result |
+| `cp_energy_records` | `apparatus_manufacture` | purchased electricity | utility meter, submeter, machine log | meter start and end; submeter coverage; machine time; production lot; downtime; conforming output mass; loss boundary | Prefer line or equipment submeters; otherwise allocate facility-meter consumption using documented machine time after excluding non-production loads. Convert allocated kWh to MJ by multiplying by 3.6; divide by conforming unpackaged product mass. | kWh | meter interval and each production lot, aggregated monthly | representative continuous 12-month period or disclosed campaign | assembly, cleaning, testing, rework, and packaging equipment in scope | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet; downtime log |
+| `cp_water_records` | `apparatus_manufacture` | aqueous-cleaning process water | water meter, batch sheet | meter start and end or batch volume; water identity; density basis; cleaning route; lot; conforming output mass | Read a dedicated meter or sum batch additions for production cleaning only; exclude cooling and sanitary water. Convert volume to mass using documented density when needed; divide by conforming unpackaged product mass. | kg or measured volume with density | each cleaning batch, aggregated monthly | representative continuous 12-month period or disclosed campaign | all in-scope aqueous-cleaning equipment | per 1 kg reference flow | meter calibration; batch-sheet sign-off; density source; water-balance reconciliation |
+| `cp_output_and_reject_records` | `apparatus_manufacture` | conforming product and rejected populated-board output | release log, scale record, nonconformance and waste manifest | model; lot; passed units; net unit mass; packaging mass; failed units; rework outcome; waste identity; waste mass; destination | Reconcile released units and measured net mass with production and nonconformance records; weigh segregated populated-board waste at hand-off. Conforming mass excludes separately reported packaging; waste mass excludes items successfully returned to production; normalize both to 1 kg conforming product. | kg and item count | each production lot and waste hand-off | representative continuous 12-month period or disclosed campaign | all lines and waste collection points in scope | per 1 kg reference flow | calibrated scale; signed release record; nonconformance disposition; waste manifest |
 
 ### Calculation Rules
 

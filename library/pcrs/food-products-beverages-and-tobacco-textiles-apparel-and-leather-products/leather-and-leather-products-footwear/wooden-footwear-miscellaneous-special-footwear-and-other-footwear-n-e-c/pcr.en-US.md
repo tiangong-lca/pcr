@@ -35,11 +35,11 @@ The foreground boundary begins with accepted materials, components, and packagin
 | How much | 1 kg of conforming finished footwear at factory gate, excluding packaging |
 | How well | Conforming to the declared model, intended use, size range, material construction, route, applicable performance specification, and quality grade |
 | How long or cycle | Declared intended service life or use-cycle basis; no default lifetime is imposed without product-specific evidence |
-| reference_flow_link | Net mass of conforming finished CPC 29520 footwear required to provide the declared function; this factory-gate declared unit is 1 kg |
+| reference_flow_link | `reference_finished_footwear` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Wooden footwear, miscellaneous special footwear and other footwear n.e.c. `e377f482-0635-4972-8954-9279707bfd7e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground boundary begins with accepted materials, components, and packagin
 | Required qualifiers | CPC 29520 inclusion rationale; footwear model and intended function; construction route; all-wood, wooden-hybrid, or non-wood special-footwear route; wood species and moisture state when wood is used; upper/strap material; sole, midsole, and insole materials; fastening and bonding route; size range and size mix; net product mass; bill of materials by mass; applicable durability or safety specification; packaging configuration; factory-gate geography; production period; included sites and subcontractors |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of conforming finished CPC 29520 footwear required to provide the declared function; this factory-gate declared unit is 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Record each accepted solid-wood species and lot used to make a wooden body, sole
 - Amount rule: Measured accepted as-received mass issued to the batch, with moisture state recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
@@ -124,7 +126,7 @@ Record laminated veneer or other laminated wood only when it is the declared woo
 - Amount rule: Measured accepted mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
@@ -134,13 +136,15 @@ Record laminated veneer or other laminated wood only when it is the declared woo
 
 Electricity for cutting, copying, carving, milling, drilling, sanding, extraction, and associated wood-component equipment is recorded independently.
 
+Source basis — per kg accepted shaped wooden component.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered consumption or equipment power multiplied by verified operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -149,13 +153,15 @@ Electricity for cutting, copying, carving, milling, drilling, sanding, extractio
 
 Purchased heat is recorded only when externally supplied thermal energy conditions or dries the wooden component.
 
+Source basis — per kg accepted conditioned wooden component.
+
 - Selected flow: Purchased heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced purchased heat attributable to wood conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted conditioned wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -164,13 +170,15 @@ Purchased heat is recorded only when externally supplied thermal energy conditio
 
 Waterborne varnish is a distinct formulated input when applied to the wooden component.
 
+Source basis — per kg accepted finished wooden component.
+
 - Selected flow: Waterborne wood varnish
 - Flow property / unit: Mass / kg
 - Amount rule: Formulated product mass issued minus returned unused varnish
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted finished wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`; `eu-ecolabel-footwear-2016`
@@ -179,13 +187,15 @@ Waterborne varnish is a distinct formulated input when applied to the wooden com
 
 Solventborne varnish is recorded separately and only when used; retain its supplier VOC composition.
 
+Source basis — per kg accepted finished wooden component.
+
 - Selected flow: Solventborne wood varnish
 - Flow property / unit: Mass / kg
 - Amount rule: Formulated product mass issued minus returned unused varnish
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted finished wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`; `eu-ecolabel-footwear-2016`
@@ -202,13 +212,15 @@ Solventborne varnish is recorded separately and only when used; retain its suppl
 
 The accepted solid-wood body, sole, or heel is weighed after machining and any declared conditioning or finishing.
 
+Source basis — per wood-component batch.
+
 - Selected flow: Shaped solid-wood footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted component mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per wood-component batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -217,13 +229,15 @@ The accepted solid-wood body, sole, or heel is weighed after machining and any d
 
 The accepted laminated-wood body, sole, or heel is kept separate from solid-wood components.
 
+Source basis — per wood-component batch.
+
 - Selected flow: Shaped laminated-wood footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted component mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per wood-component batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -234,13 +248,15 @@ The accepted laminated-wood body, sole, or heel is kept separate from solid-wood
 
 Reusable pieces retained in stock are not waste; only solid-wood offcuts leaving the process for the declared route are recorded here.
 
+Source basis — per kg accepted shaped solid-wood component.
+
 - Selected flow: Solid-wood footwear-component offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured solid-wood offcut mass sent to the documented recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped solid-wood component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -249,13 +265,15 @@ Reusable pieces retained in stock are not waste; only solid-wood offcuts leaving
 
 Laminated-wood offcuts are measured separately because adhesive-containing material may follow a different treatment route.
 
+Source basis — per kg accepted shaped laminated-wood component.
+
 - Selected flow: Laminated-wood footwear-component offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured laminated-wood offcut mass sent to the documented recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped laminated-wood component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -264,13 +282,15 @@ Laminated-wood offcuts are measured separately because adhesive-containing mater
 
 Collected sawdust and sanding residue leaving as a waste flow are weighed independently from airborne wood dust.
 
+Source basis — per kg accepted shaped wooden component.
+
 - Selected flow: Wood sawdust from footwear-component machining
 - Flow property / unit: Mass / kg
 - Amount rule: Measured collected sawdust and sanding residue sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -279,13 +299,15 @@ Collected sawdust and sanding residue leaving as a waste flow are weighed indepe
 
 Unusable waterborne varnish and captured residue are recorded as their own waste stream.
 
+Source basis — per kg accepted finished wooden component.
+
 - Selected flow: Waste waterborne wood varnish
 - Flow property / unit: Mass / kg
 - Amount rule: Measured residue mass transferred to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -294,13 +316,15 @@ Unusable waterborne varnish and captured residue are recorded as their own waste
 
 Unusable solventborne varnish and captured residue are not combined with waterborne-varnish waste.
 
+Source basis — per kg accepted finished wooden component.
+
 - Selected flow: Waste solventborne wood varnish
 - Flow property / unit: Mass / kg
 - Amount rule: Measured residue mass transferred to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -311,13 +335,15 @@ Unusable solventborne varnish and captured residue are not combined with waterbo
 
 Wood dust not captured as solid waste is quantified as an elementary emission using measurements or an approved site-specific balance.
 
+Source basis — per kg accepted shaped wooden component.
+
 - Selected flow: Wood dust, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured uncaptured wood-dust emission or calculated value from collected dust and capture records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted shaped wooden component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wood_component_records`
 - Sources: `eu-sts-bref-2020`
@@ -337,7 +363,7 @@ Finished leather used for an upper or strap is recorded by species, finish, thic
 - Amount rule: Measured accepted leather mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
@@ -352,7 +378,7 @@ The declared woven textile used for an upper or lining is recorded independently
 - Amount rule: Measured accepted textile mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
@@ -367,7 +393,7 @@ Plastic sheet used to cut a strap or upper component is recorded as its declared
 - Amount rule: Measured accepted sheet mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
@@ -377,13 +403,15 @@ Plastic sheet used to cut a strap or upper component is recorded as its declared
 
 Polyester thread is recorded only when used and is not combined with fabric or other fastening materials.
 
+Source basis — per kg accepted sewn component.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Spool mass issued minus return and separately measured thread waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted sewn component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -392,13 +420,15 @@ Polyester thread is recorded only when used and is not combined with fabric or o
 
 Electricity for die-cutting, skiving, sewing, and extraction is recorded for this process only.
 
+Source basis — per kg accepted prepared flexible component.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered consumption or equipment power multiplied by verified operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared flexible component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`; `rusu-et-al-footwear-lca-2024`
@@ -415,13 +445,15 @@ Electricity for die-cutting, skiving, sewing, and extraction is recorded for thi
 
 Accepted leather components are weighed after cutting and sewing and retain their batch identity.
 
+Source basis — per flexible-component batch.
+
 - Selected flow: Prepared leather footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted leather-component mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per flexible-component batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `fao-forest-handicrafts-clogs`; `af-pefcr-v3-1-2025`
@@ -430,13 +462,15 @@ Accepted leather components are weighed after cutting and sewing and retain thei
 
 The accepted textile upper is weighed independently from leather or plastic components.
 
+Source basis — per flexible-component batch.
+
 - Selected flow: Prepared woven-textile footwear upper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted textile-upper mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per flexible-component batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -445,13 +479,15 @@ The accepted textile upper is weighed independently from leather or plastic comp
 
 The accepted plastic strap is weighed independently from other upper components.
 
+Source basis — per flexible-component batch.
+
 - Selected flow: Prepared plastic footwear strap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted plastic-strap mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per flexible-component batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -462,13 +498,15 @@ The accepted plastic strap is weighed independently from other upper components.
 
 Leather cutting offcuts is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted prepared leather component.
+
 - Selected flow: Footwear leather cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured leather offcut mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared leather component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -477,13 +515,15 @@ Leather cutting offcuts is recorded as one atomic exchange for the declared rout
 
 Textile cutting offcuts is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted prepared textile component.
+
 - Selected flow: Woven-textile footwear cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured textile offcut mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared textile component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -492,13 +532,15 @@ Textile cutting offcuts is recorded as one atomic exchange for the declared rout
 
 Plastic sheet offcuts is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted prepared plastic component.
+
 - Selected flow: Plastic footwear-strap sheet offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured plastic offcut mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared plastic component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -507,13 +549,15 @@ Plastic sheet offcuts is recorded as one atomic exchange for the declared route 
 
 Sewing thread offcuts is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted sewn component.
+
 - Selected flow: Polyester sewing-thread offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured thread offcut and unusable-thread mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted sewn component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flexible_component_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -535,7 +579,7 @@ Natural rubber compound is recorded as one atomic exchange for the declared rout
 - Amount rule: Measured compound mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
@@ -550,7 +594,7 @@ Ethylene-vinyl acetate compound is recorded as one atomic exchange for the decla
 - Amount rule: Measured compound mass issued minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
@@ -565,7 +609,7 @@ Record the declared two-component or formulated polyurethane sole system as supp
 - Amount rule: Measured formulated-system mass charged minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
@@ -575,13 +619,15 @@ Record the declared two-component or formulated polyurethane sole system as supp
 
 Electricity for bottom forming is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed bottom component.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered forming-process consumption or equipment power multiplied by verified operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -590,13 +636,15 @@ Electricity for bottom forming is recorded as one atomic exchange for the declar
 
 Purchased steam for bottom forming is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed bottom component.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced steam attributable to bottom forming and curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted formed bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -605,13 +653,15 @@ Purchased steam for bottom forming is recorded as one atomic exchange for the de
 
 Cooling water for bottom forming is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed bottom component.
+
 - Selected flow: Process cooling water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water entering the foreground process, excluding recirculated internal water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -628,13 +678,15 @@ Cooling water for bottom forming is recorded as one atomic exchange for the decl
 
 Formed natural-rubber outsole is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per bottom-forming batch.
+
 - Selected flow: Formed natural-rubber footwear outsole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted outsole mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-forming batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -643,13 +695,15 @@ Formed natural-rubber outsole is recorded as one atomic exchange for the declare
 
 Formed EVA midsole is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per bottom-forming batch.
+
 - Selected flow: Formed ethylene-vinyl acetate footwear midsole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted midsole mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-forming batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -658,13 +712,15 @@ Formed EVA midsole is recorded as one atomic exchange for the declared route and
 
 Formed polyurethane sole is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per bottom-forming batch.
+
 - Selected flow: Formed polyurethane footwear sole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted sole mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per bottom-forming batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`; `rusu-et-al-footwear-lca-2024`
@@ -675,13 +731,15 @@ Formed polyurethane sole is recorded as one atomic exchange for the declared rou
 
 Natural-rubber forming scrap is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed natural-rubber outsole.
+
 - Selected flow: Natural-rubber footwear forming scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed natural-rubber outsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -690,13 +748,15 @@ Natural-rubber forming scrap is recorded as one atomic exchange for the declared
 
 EVA forming scrap is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed EVA midsole.
+
 - Selected flow: Ethylene-vinyl acetate footwear forming scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed EVA midsole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -705,13 +765,15 @@ EVA forming scrap is recorded as one atomic exchange for the declared route and 
 
 Polyurethane forming scrap is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed polyurethane sole.
+
 - Selected flow: Polyurethane footwear-sole forming scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared recovery or treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed polyurethane sole
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -720,13 +782,15 @@ Polyurethane forming scrap is recorded as one atomic exchange for the declared r
 
 Bottom-forming wastewater is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted formed bottom component.
+
 - Selected flow: Wastewater from footwear bottom forming
 - Flow property / unit: Mass / kg
 - Amount rule: Metered wastewater discharged to the declared treatment route, excluding internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed bottom component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bottom_forming_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -743,13 +807,15 @@ Bottom-forming wastewater is recorded as one atomic exchange for the declared ro
 
 Shaped solid-wood component for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Shaped solid-wood footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from wood-component manufacturing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -758,13 +824,15 @@ Shaped solid-wood component for assembly is recorded as one atomic exchange for 
 
 Shaped laminated-wood component for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Shaped laminated-wood footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from wood-component manufacturing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -773,13 +841,15 @@ Shaped laminated-wood component for assembly is recorded as one atomic exchange 
 
 Prepared leather component for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Prepared leather footwear component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from flexible-component preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `fao-forest-handicrafts-clogs`; `af-pefcr-v3-1-2025`
@@ -788,13 +858,15 @@ Prepared leather component for assembly is recorded as one atomic exchange for t
 
 Prepared textile upper for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Prepared woven-textile footwear upper
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from flexible-component preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -803,13 +875,15 @@ Prepared textile upper for assembly is recorded as one atomic exchange for the d
 
 Prepared plastic strap for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Prepared plastic footwear strap
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from flexible-component preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `fao-forest-handicrafts-clogs`
@@ -818,13 +892,15 @@ Prepared plastic strap for assembly is recorded as one atomic exchange for the d
 
 Formed natural-rubber outsole for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Formed natural-rubber footwear outsole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from bottom forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -833,13 +909,15 @@ Formed natural-rubber outsole for assembly is recorded as one atomic exchange fo
 
 Formed EVA midsole for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Formed ethylene-vinyl acetate footwear midsole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from bottom forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -848,13 +926,15 @@ Formed EVA midsole for assembly is recorded as one atomic exchange for the decla
 
 Formed polyurethane sole for assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per assembly batch.
+
 - Selected flow: Formed polyurethane footwear sole
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass received from bottom forming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -868,7 +948,7 @@ Steel nails are recorded separately when used to fasten a strap or upper to a wo
 - Amount rule: Measured fastener mass incorporated in accepted footwear
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
@@ -878,13 +958,15 @@ Steel nails are recorded separately when used to fasten a strap or upper to a wo
 
 Waterborne polyurethane adhesive is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Waterborne polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Formulated adhesive mass issued minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -893,13 +975,15 @@ Waterborne polyurethane adhesive is recorded as one atomic exchange for the decl
 
 Solventborne polyurethane adhesive is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Solventborne polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Formulated adhesive mass issued minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -908,13 +992,15 @@ Solventborne polyurethane adhesive is recorded as one atomic exchange for the de
 
 Acetone cleaner is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Acetone
 - Flow property / unit: Mass / kg
 - Amount rule: Measured acetone input from issue, return, and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -923,13 +1009,15 @@ Acetone cleaner is recorded as one atomic exchange for the declared route and me
 
 Ethyl acetate cleaner is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Ethyl acetate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured ethyl acetate input from issue, return, and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -938,13 +1026,15 @@ Ethyl acetate cleaner is recorded as one atomic exchange for the declared route 
 
 Electricity for final assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered stockfitting, fastening, bonding, finishing, extraction, inspection, and rework electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -953,13 +1043,15 @@ Electricity for final assembly is recorded as one atomic exchange for the declar
 
 Purchased heat for final assembly is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Purchased heat
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or invoiced externally supplied heat for conditioning, adhesive activation, or curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `rusu-et-al-footwear-lca-2024`
@@ -976,13 +1068,15 @@ Purchased heat for final assembly is recorded as one atomic exchange for the dec
 
 Accepted unboxed footwear is weighed after inspection and rework before packaging.
 
+Source basis — per final-assembly batch.
+
 - Selected flow: Unboxed finished CPC 29520 footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted net mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final-assembly batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_output_records`
 - Sources: `un-cpc-v3-2025`; `af-pefcr-v3-1-2025`
@@ -993,13 +1087,15 @@ Accepted unboxed footwear is weighed after inspection and rework before packagin
 
 Waste waterborne polyurethane adhesive is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Waste waterborne polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unusable adhesive and captured residue transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1008,13 +1104,15 @@ Waste waterborne polyurethane adhesive is recorded as one atomic exchange for th
 
 Waste solventborne polyurethane adhesive is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Waste solventborne polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured unusable adhesive and captured residue transferred to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1023,13 +1121,15 @@ Waste solventborne polyurethane adhesive is recorded as one atomic exchange for 
 
 Waste acetone is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Waste acetone
 - Flow property / unit: Mass / kg
 - Amount rule: Measured collected acetone transferred for recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1038,13 +1138,15 @@ Waste acetone is recorded as one atomic exchange for the declared route and meas
 
 Waste ethyl acetate is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Waste ethyl acetate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured collected ethyl acetate transferred for recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1053,13 +1155,15 @@ Waste ethyl acetate is recorded as one atomic exchange for the declared route an
 
 Defective finished footwear is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Defective finished CPC 29520 footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected product mass leaving rework for the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_output_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -1070,13 +1174,15 @@ Defective finished footwear is recorded as one atomic exchange for the declared 
 
 Acetone released to air is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Acetone, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated acetone input minus returned, recovered, captured, incorporated, and waste acetone, reconciled with emission measurements when available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_voc_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1085,13 +1191,15 @@ Acetone released to air is recorded as one atomic exchange for the declared rout
 
 Ethyl acetate released to air is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per kg accepted unboxed footwear.
+
 - Selected flow: Ethyl acetate, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated ethyl acetate input minus returned, recovered, captured, incorporated, and waste ethyl acetate, reconciled with emission measurements when available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted unboxed footwear
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_voc_records`
 - Sources: `eu-ecolabel-footwear-2016`
@@ -1106,13 +1214,15 @@ Ethyl acetate released to air is recorded as one atomic exchange for the declare
 
 Unboxed finished footwear for packaging is recorded as one atomic exchange for the declared route and measured using the stated amount rule.
 
+Source basis — per packaging batch.
+
 - Selected flow: Unboxed finished CPC 29520 footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted net mass received from final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `af-pefcr-v3-1-2025`
@@ -1126,7 +1236,7 @@ Corrugated cardboard shoebox is recorded as one atomic exchange for the declared
 - Amount rule: Measured box mass consumed, adjusted for documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1141,7 +1251,7 @@ Cellulose tissue paper is recorded as one atomic exchange for the declared route
 - Amount rule: Measured tissue-paper mass consumed, adjusted for documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1156,7 +1266,7 @@ LDPE packaging film is recorded as one atomic exchange for the declared route an
 - Amount rule: Measured film mass consumed, adjusted for documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1171,7 +1281,7 @@ Paper product label is recorded as one atomic exchange for the declared route an
 - Amount rule: Measured paper-label mass consumed, adjusted for documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1186,7 +1296,7 @@ Electricity for packaging is recorded as one atomic exchange for the declared ro
 - Amount rule: Submetered or calculated packaging-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1204,12 +1314,14 @@ Electricity for packaging is recorded as one atomic exchange for the declared ro
 
 This is the only UUID-bearing inventory output. Its reported mass excludes all packaging even though packaging components are modelled in the same foreground data package.
 
+Output measurement — exactly 1 kg accepted net finished footwear after normalization.
+
 - Selected flow: Wooden footwear, miscellaneous special footwear and other footwear n.e.c. `e377f482-0635-4972-8954-9279707bfd7e`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: exactly 1 kg accepted net finished footwear after normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-v3-2025`
@@ -1225,7 +1337,7 @@ Corrugated-cardboard packaging waste is recorded as one atomic exchange for the 
 - Amount rule: Measured box trim and rejected-box mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1240,7 +1352,7 @@ Tissue-paper packaging waste is recorded as one atomic exchange for the declared
 - Amount rule: Measured tissue-paper trim and rejected-paper mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1255,7 +1367,7 @@ LDPE film packaging waste is recorded as one atomic exchange for the declared ro
 - Amount rule: Measured film trim and rejected-film mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1270,7 +1382,7 @@ Paper-label waste is recorded as one atomic exchange for the declared route and 
 - Amount rule: Measured rejected-label mass sent to the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished footwear
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1294,13 +1406,13 @@ Paper-label waste is recorded as one atomic exchange for the declared route and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_wood_component_records` | `wood_component_manufacturing` | wood, electricity, purchased heat, varnish, accepted component, waste, and dust | meter, issue-return ledger, scale, moisture record, waste transfer note, emission measurement | batch_id; material_id; species; laminate_type; supplier_lot; issued_mass; returned_mass; moisture_content; accepted_output_mass; electricity; purchased_heat; varnish_id; varnish_mass; waste_mass; dust_measurement; destination | Calibrated scales and meters reconciled to production and waste records | kg; kWh; MJ | each batch, meter period, or transfer | representative production period covering declared seasonal operation | every included wood-component site and controlled subcontractor | Sum by atomic flow and normalize to accepted shaped-component mass and then reference output | calibration records; supplier specifications; moisture records; meter coverage; waste receipts; capture-system records |
-| `cp_flexible_component_records` | `flexible_component_preparation` | leather, textile, plastic sheet, thread, electricity, accepted components, and offcuts | issue-return ledger, scale, meter, cutting and sewing log | batch_id; material_id; supplier_lot; issued_mass; returned_mass; accepted_component_mass; offcut_mass; thread_mass; electricity; destination | Batch reconciliation using calibrated scales and submeter or verified equipment runtime | kg; kWh | each batch | representative production period | every included cutting and sewing site | Sum each material separately and normalize to accepted component and reference output | supplier composition; scale calibration; meter coverage; cutting plan; waste receipts |
-| `cp_bottom_forming_records` | `nonwood_bottom_forming` | rubber, EVA, polyurethane system, electricity, steam, cooling water, accepted components, scrap, and wastewater | formulation and charge sheet, scale, meter, water balance, wastewater transfer record | batch_id; formulation_id; charge_mass; returned_mass; accepted_output_mass; scrap_mass; electricity; steam; make_up_water; wastewater_mass; destination | Batch charge and output reconciliation with calibrated utilities meters | kg; kWh; MJ | each batch and utility meter period | representative production period | every included forming site | Keep each compound and carrier separate; normalize to accepted component and reference output | formulation certificate; calibration; meter coverage; wastewater and waste receipts |
-| `cp_final_assembly_records` | `final_assembly_finishing` | intermediate components, nails, adhesives, cleaners, electricity, heat, accepted output, residues, and rejects | bill of materials, issue-return ledger, scale, meter, chemical inventory, inspection and rework log | batch_id; model; component_id; component_mass; fastener_mass; chemical_id; issued_mass; returned_mass; residue_mass; electricity; heat; accepted_output_mass; reject_mass | Batch-level material and utility reconciliation from controlled records | kg; kWh; MJ | each batch | representative production period | every included assembly and finishing site | Sum each atomic exchange, allocate shared utilities by documented causal driver, and normalize to accepted unboxed output | BOM; supplier SDS and VOC content; calibration; meter coverage; inspection and waste records |
-| `cp_voc_records` | `wood_component_manufacturing`; `final_assembly_finishing` | varnish, cleaner, and adhesive VOC emissions | supplier formulation, chemical ledger, capture/recovery record, stack or workplace exhaust measurement | chemical_id; chemical_mass; voc_species; voc_fraction; returned_mass; recovered_mass; waste_mass; retained_mass; captured_mass; emitted_mass; measurement_method | Species-level mass balance reconciled to measurement; a dataset shall add one atomic elementary-flow row for every emitted named VOC and shall not use a generic VOC or NMVOC row | kg | each chemical lot and reporting period | same period as chemical consumption | every emitting site and controlled subcontractor | Calculate each named VOC separately and prevent overlap between chemically specific emissions | SDS; EN 14602-aligned calculation documentation when applicable; instrument records; capture and waste receipts |
-| `cp_reference_output_records` | `final_assembly_finishing`; `packaging` | accepted and rejected footwear output | calibrated scale, production count, inspection and rework record | batch_id; model; size; count; sampled_net_mass; total_net_mass; accepted_mass; rejected_mass; rework_mass; packaging_mass | Weigh accepted net footwear separately from packaging; reconcile pair count to mass | kg; pair; item | each batch | full reporting period | all final-assembly and packaging sites | Sum accepted net product and normalize to exactly 1 kg; keep packaging outside product mass | scale calibration; inspection release; count-to-mass sample record; rework log |
-| `cp_packaging_records` | `packaging` | box, tissue paper, LDPE film, paper label, electricity, and packaging wastes | packaging BOM, issue-return ledger, scale, meter, waste transfer note | batch_id; packaging_component_id; issued_mass; returned_mass; incorporated_mass; waste_mass; electricity; packed_count; destination | Component-level mass reconciliation and metered or calculated packaging-line electricity | kg; kWh | each packaging batch | representative production period | all packaging sites | Normalize each packaging component and its waste separately to 1 kg net footwear | packaging specifications; scale calibration; meter coverage; waste receipts |
+| `cp_wood_component_records` | `wood_component_manufacturing` | wood, electricity, purchased heat, varnish, accepted component, waste, and dust | meter, issue-return ledger, scale, moisture record, waste transfer note, emission measurement | batch_id; material_id; species; laminate_type; supplier_lot; issued_mass; returned_mass; moisture_content; accepted_output_mass; electricity; purchased_heat; varnish_id; varnish_mass; waste_mass; dust_measurement; destination | Calibrated scales and meters reconciled to production and waste records. Sum by atomic flow and normalize to accepted shaped-component mass and then reference output | kg; kWh; MJ | each batch, meter period, or transfer | representative production period covering declared seasonal operation | every included wood-component site and controlled subcontractor | per 1 kg reference flow | calibration records; supplier specifications; moisture records; meter coverage; waste receipts; capture-system records |
+| `cp_flexible_component_records` | `flexible_component_preparation` | leather, textile, plastic sheet, thread, electricity, accepted components, and offcuts | issue-return ledger, scale, meter, cutting and sewing log | batch_id; material_id; supplier_lot; issued_mass; returned_mass; accepted_component_mass; offcut_mass; thread_mass; electricity; destination | Batch reconciliation using calibrated scales and submeter or verified equipment runtime. Sum each material separately and normalize to accepted component and reference output | kg; kWh | each batch | representative production period | every included cutting and sewing site | per 1 kg reference flow | supplier composition; scale calibration; meter coverage; cutting plan; waste receipts |
+| `cp_bottom_forming_records` | `nonwood_bottom_forming` | rubber, EVA, polyurethane system, electricity, steam, cooling water, accepted components, scrap, and wastewater | formulation and charge sheet, scale, meter, water balance, wastewater transfer record | batch_id; formulation_id; charge_mass; returned_mass; accepted_output_mass; scrap_mass; electricity; steam; make_up_water; wastewater_mass; destination | Batch charge and output reconciliation with calibrated utilities meters. Keep each compound and carrier separate; normalize to accepted component and reference output | kg; kWh; MJ | each batch and utility meter period | representative production period | every included forming site | per 1 kg reference flow | formulation certificate; calibration; meter coverage; wastewater and waste receipts |
+| `cp_final_assembly_records` | `final_assembly_finishing` | intermediate components, nails, adhesives, cleaners, electricity, heat, accepted output, residues, and rejects | bill of materials, issue-return ledger, scale, meter, chemical inventory, inspection and rework log | batch_id; model; component_id; component_mass; fastener_mass; chemical_id; issued_mass; returned_mass; residue_mass; electricity; heat; accepted_output_mass; reject_mass | Batch-level material and utility reconciliation from controlled records. Sum each atomic exchange, allocate shared utilities by documented causal driver, and normalize to accepted unboxed output | kg; kWh; MJ | each batch | representative production period | every included assembly and finishing site | per 1 kg reference flow | BOM; supplier SDS and VOC content; calibration; meter coverage; inspection and waste records |
+| `cp_voc_records` | `wood_component_manufacturing`; `final_assembly_finishing` | varnish, cleaner, and adhesive VOC emissions | supplier formulation, chemical ledger, capture/recovery record, stack or workplace exhaust measurement | chemical_id; chemical_mass; voc_species; voc_fraction; returned_mass; recovered_mass; waste_mass; retained_mass; captured_mass; emitted_mass; measurement_method | Species-level mass balance reconciled to measurement; a dataset shall add one atomic elementary-flow row for every emitted named VOC and shall not use a generic VOC or NMVOC row. Calculate each named VOC separately and prevent overlap between chemically specific emissions | kg | each chemical lot and reporting period | same period as chemical consumption | every emitting site and controlled subcontractor | per 1 kg reference flow | SDS; EN 14602-aligned calculation documentation when applicable; instrument records; capture and waste receipts |
+| `cp_reference_output_records` | `final_assembly_finishing`; `packaging` | accepted and rejected footwear output | calibrated scale, production count, inspection and rework record | batch_id; model; size; count; sampled_net_mass; total_net_mass; accepted_mass; rejected_mass; rework_mass; packaging_mass | Weigh accepted net footwear separately from packaging; reconcile pair count to mass. Sum accepted net product and normalize to exactly 1 kg; keep packaging outside product mass | kg; pair; item | each batch | full reporting period | all final-assembly and packaging sites | per 1 kg reference flow | scale calibration; inspection release; count-to-mass sample record; rework log |
+| `cp_packaging_records` | `packaging` | box, tissue paper, LDPE film, paper label, electricity, and packaging wastes | packaging BOM, issue-return ledger, scale, meter, waste transfer note | batch_id; packaging_component_id; issued_mass; returned_mass; incorporated_mass; waste_mass; electricity; packed_count; destination | Component-level mass reconciliation and metered or calculated packaging-line electricity. Normalize each packaging component and its waste separately to 1 kg net footwear | kg; kWh | each packaging batch | representative production period | all packaging sites | per 1 kg reference flow | packaging specifications; scale calibration; meter coverage; waste receipts |
 
 ### Calculation Rules
 
@@ -1313,6 +1425,7 @@ Paper-label waste is recorded as one atomic exchange for the declared route and 
 | `calc_energy_attribution` | shared electricity or thermal meters | attributed energy = metered period energy × documented causal driver for the batch / total driver over the same period | meter total; machine time, submeter share, or processed mass driver | kWh or MJ assigned to process and batch | `eu-pef-2021` |
 | `calc_voc_mass_balance` | each VOC-bearing formulated product | named VOC emission = chemical input × supplier mass fraction − named VOC in unused return, product retention, captured material, recovered material, and waste; reconcile against direct measurement | chemical issue and return; formulation; retained, captured, recovered, waste, and measured emission mass | kg of each named VOC to air in a separate atomic row | `eu-ecolabel-footwear-2016`; `eu-sts-bref-2020` |
 | `calc_mass_balance` | each process and reporting period | input mass + opening in-process stock = accepted product + returned material + closing stock + each waste output + each measured mass emission; investigate material-specific imbalance before release | atomic material inputs and outputs; stock; emissions | reconciliation difference and documented resolution | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

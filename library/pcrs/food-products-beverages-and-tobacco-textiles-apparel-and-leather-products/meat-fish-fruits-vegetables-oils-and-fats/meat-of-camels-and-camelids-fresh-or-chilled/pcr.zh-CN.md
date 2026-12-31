@@ -31,11 +31,11 @@ sync_with: pcr.en-US.md
 | How much | 验收合格肉净质量 1 kg，不含单独列入清单的包装和非肉类共产品。 |
 | How well | 符合已声明食品安全、检验、温度、物种、分割、带骨状态和包装规格，且未冷冻。 |
 | How long or cycle | 一次工厂门口屠宰加工输出；不表示零售货架期、烹饪得率或消费。 |
-| reference_flow_link | `reference_meat_output`，位于 `p5_packaging_storage` 过程。 |
+| reference_flow_link | `reference_meat_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 骆驼和驼科动物肉，新鲜或冷藏 `43edde93-b716-4329-93a4-2eb708e1e7e3` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 驼科物种；实质相关时的性别或生产类别；胴体、半胴体、四分体或分割形式；带骨或去骨状态；鲜或冷藏状态；产品温度和验收点；屠宰和分割路线；可食产品范围；包装配置；屠宰场址；地域；技术；报告期 |
 
 全部必需限定信息须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。
+
+产品及交付条件　`reference_meat_output`，位于 `p5_packaging_storage` 过程。
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Live camelid for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：按动物、批次、秤重、领用或转移记录计量净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量工艺水体积，或按有记录物理规则分配完整场址水量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -146,13 +154,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Low-sulphur diesel fuel
 - 流属性/单位：Energy / MJ
 - 数量规则：将实测燃料数量用有记录低位热值换算并归至本过程。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -168,13 +178,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Stunned camelid for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：计量转入下一前景过程的合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -184,13 +196,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Camelid manure
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -199,13 +213,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Waste straw bedding
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -214,13 +230,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：Dead-on-arrival camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -230,13 +248,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -245,13 +265,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 已致昏活体动物。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已致昏活体动物
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p1_reception_records`
 - 来源：`jrc-sa-bref-2024`
@@ -267,13 +289,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Stunned camelid for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：按动物、批次、秤重、领用或转移记录计量净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -282,13 +306,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量工艺水体积，或按有记录物理规则分配完整场址水量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -297,13 +323,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：热水
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付热水能量，或由实测体积和温差计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -312,13 +340,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -327,13 +357,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付蒸汽能量，或由实测质量和蒸汽状态计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -342,13 +374,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：将实测燃料数量用有记录低位热值换算并归至本过程。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -357,13 +391,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：将实测燃料数量用有记录低位热值换算并归至本过程。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -379,13 +415,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Hot dressed camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：计量转入下一前景过程的合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -394,13 +432,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Camelid blood
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -409,13 +449,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Camelid hide
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -424,13 +466,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Camelid slaughter fat
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -439,13 +483,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Edible camelid liver
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -454,13 +500,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Edible camelid heart
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -469,13 +517,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Edible camelid kidney
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -484,13 +534,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Inedible camelid viscera
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -500,13 +552,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Camelid digestive tract contents
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -515,13 +569,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Condemned camelid tissue
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -530,13 +586,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：Untreated wastewater from camelid slaughter
 - 流属性/单位：Volume / m3
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -546,13 +604,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -561,13 +621,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -576,13 +638,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 热胴体。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 热胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p2_slaughter_records`
 - 来源：`jrc-sa-bref-2024`
@@ -598,13 +662,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Hot dressed camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：按动物、批次、秤重、领用或转移记录计量净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -613,13 +679,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -628,13 +696,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量工艺水体积，或按有记录物理规则分配完整场址水量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -643,13 +713,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Refrigerant R-717 ammonia
 - 流属性/单位：Mass / kg
 - 数量规则：期初库存加购入减期末库存、回收量及有记录转移量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -658,13 +730,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Refrigerant R-404A
 - 流属性/单位：Mass / kg
 - 数量规则：期初库存加购入减期末库存、回收量及有记录转移量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -680,13 +754,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Chilled dressed camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：计量转入下一前景过程的合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -696,13 +772,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Wastewater from camelid carcass chilling
 - 流属性/单位：Volume / m3
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -711,13 +789,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Condemned chilled camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -727,13 +807,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -742,13 +824,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 冷藏胴体。
+
 - 选定流：Refrigerant R-404A to air
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p3_chilling_records`
 - 来源：`jrc-sa-bref-2024`
@@ -764,13 +848,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Chilled dressed camelid carcass
 - 流属性/单位：Mass / kg
 - 数量规则：按动物、批次、秤重、领用或转移记录计量净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -779,13 +865,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -794,13 +882,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为进入本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量工艺水体积，或按有记录物理规则分配完整场址水量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -816,13 +906,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Unpacked chilled camelid meat cuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量转入下一前景过程的合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -831,13 +923,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Camelid bones
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -846,13 +940,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Camelid fat trimmings
 - 流属性/单位：Mass / kg
 - 数量规则：计量分开收集质量，并声明可食/不可食状态及销售、处理或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -862,13 +958,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Condemned camelid meat
 - 流属性/单位：Mass / kg
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -877,13 +975,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：Wastewater from camelid meat cutting
 - 流属性/单位：Volume / m3
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -893,13 +993,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -908,13 +1010,15 @@ sync_with: pcr.en-US.md
 
 适用时，将该单一命名交换作为离开本过程的原子流记录；保留实测身份、路线条件和去向。
 
+原始记录基准　每 kg 未包装鲜或冷藏肉。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装鲜或冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p4_cutting_records`
 - 来源：`jrc-sa-bref-2024`
@@ -935,7 +1039,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量从胴体冷却转入的合格质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -950,7 +1054,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按动物、批次、秤重、领用或转移记录计量净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -965,7 +1069,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -980,7 +1084,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初库存加购入减期末库存、回收量及有记录转移量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -995,7 +1099,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初库存加购入减期末库存、回收量及有记录转移量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1010,7 +1114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由规格、采购记录和产品特定包装数量计算包装质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1025,7 +1129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由规格、采购记录和产品特定包装数量计算包装质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1040,7 +1144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由规格、采购记录和产品特定包装数量计算包装质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1055,7 +1159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按有记录使用次数分配实测补充或损失质量；不得把循环箱周转量记为消耗。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1070,7 +1174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由规格、采购记录和产品特定包装数量计算包装质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1087,12 +1191,14 @@ sync_with: pcr.en-US.md
 
 这是验收合格的工厂门口参考产品，不含冷冻肉、可食或不可食内脏，也不含单独列入清单的包装质量。
 
+产出计量　验收合格鲜或冷藏肉净质量正好 1 kg。
+
 - 选定流：骆驼和驼科动物肉，新鲜或冷藏 `43edde93-b716-4329-93a4-2eb708e1e7e3`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：验收合格鲜或冷藏肉净质量正好 1 kg。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  in Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -1107,7 +1213,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1122,7 +1228,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1137,7 +1243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1152,7 +1258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1167,7 +1273,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1183,7 +1289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1198,7 +1304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p5_packaging_records`
@@ -1220,7 +1326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用计量工艺水体积，或按有记录物理规则分配完整场址水量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1235,7 +1341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量交付热水能量，或由实测体积和温差计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1250,7 +1356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1265,7 +1371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量交付蒸汽能量，或由实测质量和蒸汽状态计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1280,7 +1386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将实测燃料数量用有记录低位热值换算并归至本过程。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1295,7 +1401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由化学品领用、浓度和溶液用量记录计算活性产品质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1310,7 +1416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由化学品领用、浓度和溶液用量记录计算活性产品质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1325,7 +1431,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由化学品领用、浓度和溶液用量记录计算活性产品质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1349,7 +1455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1364,7 +1470,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1380,7 +1486,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p6_sanitation_records`
@@ -1402,7 +1508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用分表用量，或按有记录物理动因分配完整仪表总量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1417,7 +1523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由化学品领用、浓度和溶液用量记录计算活性产品质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1432,7 +1538,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由化学品领用、浓度和溶液用量记录计算活性产品质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1448,7 +1554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1463,7 +1569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1478,7 +1584,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1493,7 +1599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1515,7 +1621,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量该命名废水流在所述过程或处理边界的体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1530,7 +1636,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1545,7 +1651,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按命名材料和去向计量分开收集的废物转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1561,7 +1667,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1576,7 +1682,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1591,7 +1697,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1606,7 +1712,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用实测排放，或由监测活动数据及有记录因子或浓度计算负荷。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_p7_wastewater_records`
@@ -1629,13 +1735,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_p1_reception_records` | `p1_reception_stunning` | 活体、公用工程、粪便、垫料、死亡、排放 | 接收；秤；待宰圈；燃料和仪表日志 | 物种；批次；数量；活重；接收时间；水；电；柴油；粪便；垫料；死亡 | 将接收动物和接收记录匹配至致昏动物输出。 | kg; count; m3; kWh; MJ | 每次接收和班次 | 已声明有代表性时期 | 全部接收/致昏区 | 按物种/类别汇总并核对数量/质量。 | 经校准秤；追溯；仪表 |
-| `cp_p2_slaughter_records` | `p2_slaughter_dressing` | 动物、公用工程、胴体、共产品、废物、废水、排放 | 屠宰批次；秤；检验；转移 | 批次；数量；活重；热胴体；各输出质量；去向；公用工程；废水；排放活动 | 将每批关联至胴体、各共产品、判废和公用工程记录。 | kg; count; m3; kWh; MJ | 每批和班次 | 已声明有代表性时期 | 全部屠宰/处理线 | 归一化前核对批次质量。 | 经校准秤/仪表；检验；凭证；平衡 |
-| `cp_p3_chilling_records` | `p3_carcass_chilling` | 胴体、制冷、水、拒收、废水、排放 | 秤；温度；仪表；维护 | 批次；热质量；冷藏质量；时间；温度；电；水；制冷剂；拒收；废水 | 将质量和温度历史匹配至制冷记录。 | kg; Celsius; kWh; m3 | 每批及连续温度 | 已声明有代表性时期 | 全部冷藏间 | 归一化至合格冷藏质量。 | 秤；记录仪；仪表；维护记录 |
-| `cp_p4_cutting_records` | `p4_cutting_deboning` | 胴体、公用工程、肉、骨、脂肪、拒收、废水 | 分割批次；分割表；秤；仪表 | 批次；投入；分割肉；骨；脂肪；判废；水；电；废水 | 按产品形式和带骨状态核对每批。 | kg; kWh; m3 | 每批和班次 | 已声明有代表性时期 | 全部分割间 | 批次平衡后汇总相容分割肉。 | 秤/仪表；分割表；检验 |
-| `cp_p5_packaging_records` | `p5_packaging_storage` | 肉、制冷、包装、拒收、废物、参考输出 | 包装批次；秤；规格；冷库仪表 | 批次；形式；净质量；各包装质量；合格；拒收；电；制冷剂；温度 | 将包装批次和冷库记录匹配至合格净输出。 | kg; kWh; Celsius | 每批及连续温度 | 已声明有代表性时期 | 全部包装/冷库 | 归一化至正好 1 kg 净肉。 | 秤；规格；记录仪；维护记录 |
-| `cp_p6_sanitation_records` | `p6_cleaning_sanitation` | 水、热、公用工程、化学品、废水 | 计划；化学品领用；仪表；浓度 | 区域；循环；水；热水；蒸汽；电；气；各溶液；浓度；废水 | 将清洗循环匹配至服务区域和批次。 | kg; m3; kWh; MJ | 每次清洗循环 | 已声明有代表性时期 | 全部服务区域 | 计算活性化学品并按已核清洗动因分配。 | 签字；SDS；浓度；仪表 |
-| `cp_p7_wastewater_records` | `p7_wastewater_treatment` | 废水、化学品、电力、出水、筛渣、污泥、水排放 | 流量计；处理日志；领用；采样 | 来源；体积；电；化学品；出水；筛渣；污泥；COD；N；P；TSS | 保持来源流分开并核对处理输出和负荷。 | m3; kg; kWh | 连续流量及采样 | 已声明有代表性时期 | 场内处理 | 由匹配流量/浓度计算负荷。 | 校准；实验室 QA；样品链；平衡 |
+| `cp_p1_reception_records` | `p1_reception_stunning` | 活体、公用工程、粪便、垫料、死亡、排放 | 接收；秤；待宰圈；燃料和仪表日志 | 物种；批次；数量；活重；接收时间；水；电；柴油；粪便；垫料；死亡 | 将接收动物和接收记录匹配至致昏动物输出。按物种/类别汇总并核对数量/质量。 | kg; count; m3; kWh; MJ | 每次接收和班次 | 已声明有代表性时期 | 全部接收/致昏区 | 每 1 kg 参考流 | 经校准秤；追溯；仪表 |
+| `cp_p2_slaughter_records` | `p2_slaughter_dressing` | 动物、公用工程、胴体、共产品、废物、废水、排放 | 屠宰批次；秤；检验；转移 | 批次；数量；活重；热胴体；各输出质量；去向；公用工程；废水；排放活动 | 将每批关联至胴体、各共产品、判废和公用工程记录。归一化前核对批次质量。 | kg; count; m3; kWh; MJ | 每批和班次 | 已声明有代表性时期 | 全部屠宰/处理线 | 每 1 kg 参考流 | 经校准秤/仪表；检验；凭证；平衡 |
+| `cp_p3_chilling_records` | `p3_carcass_chilling` | 胴体、制冷、水、拒收、废水、排放 | 秤；温度；仪表；维护 | 批次；热质量；冷藏质量；时间；温度；电；水；制冷剂；拒收；废水 | 将质量和温度历史匹配至制冷记录。归一化至合格冷藏质量。 | kg; Celsius; kWh; m3 | 每批及连续温度 | 已声明有代表性时期 | 全部冷藏间 | 每 1 kg 参考流 | 秤；记录仪；仪表；维护记录 |
+| `cp_p4_cutting_records` | `p4_cutting_deboning` | 胴体、公用工程、肉、骨、脂肪、拒收、废水 | 分割批次；分割表；秤；仪表 | 批次；投入；分割肉；骨；脂肪；判废；水；电；废水 | 按产品形式和带骨状态核对每批。批次平衡后汇总相容分割肉。 | kg; kWh; m3 | 每批和班次 | 已声明有代表性时期 | 全部分割间 | 每 1 kg 参考流 | 秤/仪表；分割表；检验 |
+| `cp_p5_packaging_records` | `p5_packaging_storage` | 肉、制冷、包装、拒收、废物、参考输出 | 包装批次；秤；规格；冷库仪表 | 批次；形式；净质量；各包装质量；合格；拒收；电；制冷剂；温度 | 将包装批次和冷库记录匹配至合格净输出。归一化至正好 1 kg 净肉。 | kg; kWh; Celsius | 每批及连续温度 | 已声明有代表性时期 | 全部包装/冷库 | 每 1 kg 参考流 | 秤；规格；记录仪；维护记录 |
+| `cp_p6_sanitation_records` | `p6_cleaning_sanitation` | 水、热、公用工程、化学品、废水 | 计划；化学品领用；仪表；浓度 | 区域；循环；水；热水；蒸汽；电；气；各溶液；浓度；废水 | 将清洗循环匹配至服务区域和批次。计算活性化学品并按已核清洗动因分配。 | kg; m3; kWh; MJ | 每次清洗循环 | 已声明有代表性时期 | 全部服务区域 | 每 1 kg 参考流 | 签字；SDS；浓度；仪表 |
+| `cp_p7_wastewater_records` | `p7_wastewater_treatment` | 废水、化学品、电力、出水、筛渣、污泥、水排放 | 流量计；处理日志；领用；采样 | 来源；体积；电；化学品；出水；筛渣；污泥；COD；N；P；TSS | 保持来源流分开并核对处理输出和负荷。由匹配流量/浓度计算负荷。 | m3; kg; kWh | 连续流量及采样 | 已声明有代表性时期 | 场内处理 | 每 1 kg 参考流 | 校准；实验室 QA；样品链；平衡 |
 
 ### 计算规则
 
@@ -1651,6 +1757,7 @@ sync_with: pcr.en-US.md
 | `calc_active_chemical` | 单项化学品 | 活性质量 = 溶液质量 × 有记录活性浓度 | 溶液；浓度 | kg 活性物 | jrc-sa-bref-2024 |
 | `calc_effluent_load` | 单项水排放 | 负荷 = 匹配出水体积 × 有代表性浓度并换算单位 | 体积；浓度 | 排入水的 kg | jrc-sa-bref-2024 |
 | `calc_economic_allocation` | 剩余共产品分配 | 比例 = 命名输出收入 ÷ 全部被分配输出同期总收入 | 质量；价格；时期 | 负荷比例 | ec-pef-method-2021 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

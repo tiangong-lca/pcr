@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 已放行且合格的批次，并披露必需的产品和市场限定信息 |
 | How long or cycle | 用于构建产量加权数据集的设施报告期；不包括使用阶段服务时长 |
-| reference_flow_link | motor_gasoline_ref |
+| reference_flow_link | `motor_gasoline_ref` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 汽油 `e6677cd5-b574-4e00-a3bd-c373ac796135` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -110,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经文件化库存转移和退货调整的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_separation_records`
@@ -125,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料计量、开票或库存核对的消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_separation_records`
@@ -147,13 +147,15 @@ sync_with: pcr.en-US.md
 
 记录石脑油和其他馏分从初级分离转移至转化、精制、调合、燃料或共产品路线的实测量。
 
+原始记录基准　每单位过程产出，并与设施报告期核对。
+
 - 选定流：按物流身份分列的炼厂中间物流
 - 流属性/单位：质量 / kg
 - 数量规则：由经校准的转移流量计和储罐库存变化计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位过程产出，并与设施报告期核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_feedstock_separation_records`
 - 来源：`epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -169,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：保留组成或干物质基准的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_separation_records`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测排放量或依据运行记录采用监管认可方法计算的排放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_feedstock_separation_records`
@@ -202,13 +204,15 @@ sync_with: pcr.en-US.md
 
 记录进入路线特定转化与精制单元并用于汽油调合物的每种内部或外购进料物流。
 
+原始记录基准　每单位过程产出和设施报告期。
+
 - 选定流：按单元和物流身份分列的炼厂中间进料
 - 流属性/单位：质量 / kg
 - 数量规则：跨单元边界核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位过程产出和设施报告期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -217,13 +221,15 @@ sync_with: pcr.en-US.md
 
 按消耗单元记录外购和内部供应的氢气、催化剂补加、烧碱、胺、溶剂及其他过程化学品。
 
+原始记录基准　每单位过程产出，并归一化为 1 kg 成品车用汽油。
+
 - 选定流：按独立产品流记录的氢气、催化剂和精制化学品
 - 流属性/单位：质量 / kg
 - 数量规则：归属于所含单元的计量、发票、批次装填或催化剂库存消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位过程产出，并归一化为 1 kg 成品车用汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`eu-jrc-ref-bref-2015`
@@ -244,13 +250,15 @@ sync_with: pcr.en-US.md
 
 记录转移至最终调合的每种路线特定汽油组分，并保留其来源单元和实测性质。
 
+原始记录基准　每单位过程产出，并归一化为 1 kg 成品车用汽油。
+
 - 选定流：精制汽油馏分调合组分
 - 流属性/单位：质量 / kg
 - 数量规则：扣除单元回流和库存变化后的实测组分净产量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位过程产出，并归一化为 1 kg 成品车用汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`epa-ap42-petroleum-refining-2015`; `eu-jrc-ref-bref-2015`
@@ -259,13 +267,15 @@ sync_with: pcr.en-US.md
 
 分别记录 LPG、炼厂燃料气、含硫物流、焦炭及其他共产品，识别内部消耗和对外销售，避免重复计数。
 
+原始记录基准　每单位过程产出和设施报告期。
+
 - 选定流：单元特定炼厂共产品和内部燃料
 - 流属性/单位：带文件化换算的质量或能量 / kg 或 MJ
 - 数量规则：按去向和库存状态计量的净产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位过程产出和设施报告期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
 - 来源：`eu-jrc-ref-bref-2015`
@@ -281,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明湿基或干基上称重的发运量或库存变化量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_treating_records`
@@ -298,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：连续监测、烟道测试、物料平衡或依据运行记录采用监管认可方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_conversion_treating_records`
@@ -319,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用所声明公用工程分配驱动量归属于所含作业的计量或开票数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities_environment_records`
@@ -331,13 +341,15 @@ sync_with: pcr.en-US.md
 
 记录从所含前景单元转移至共享场内处理系统的废水、含油污泥、废碱液和其他残余物。
 
+原始记录基准　每设施报告期，并分配至 1 kg 成品车用汽油。
+
 - 选定流：按来源和类型分列的炼厂废水和处理进料废物
 - 流属性/单位：带组成的体积与质量 / m3 和 kg
 - 数量规则：与处理厂进水核对的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每设施报告期，并分配至 1 kg 成品车用汽油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_environment_records`
 - 来源：`eu-jrc-ref-bref-2015`
@@ -354,13 +366,15 @@ sync_with: pcr.en-US.md
 
 记录输送至所含单元的内部蒸汽、电力和氢气，以及按去向记录的回收硫或其他可售处理产品。
 
+原始记录基准　每单位服务产出和设施报告期。
+
 - 选定流：按独立产品流记录的蒸汽、电力、氢气和回收产品
 - 流属性/单位：能量或质量 / MJ、kWh 或 kg
 - 数量规则：计量产出扣除有文件记录的输配损失，并按接收单元或分配池分列
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位服务产出和设施报告期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities_environment_records`
 - 来源：`eu-jrc-ref-bref-2015`
@@ -376,7 +390,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明含水基准上称重的发运量或库存变化量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_environment_records`
@@ -393,7 +407,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用获批准场址方法，根据燃料、火炬、进水、出水和运行记录监测或计算排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities_environment_records`
@@ -409,12 +423,14 @@ sync_with: pcr.en-US.md
 
 记录进入成品调合物的每种组分，包括来源单元或供应商、化石或生物属性、实测量和相关质量性质。
 
+原始记录基准　每个已放行成品批次，并归一化为 1 kg 成品车用汽油。
+
 - 选定流：按独立产品流记录的汽油调合组分、含氧化合物和添加剂
 - 流属性/单位：质量 / kg，同时保留要求的体积分数记录
 - 数量规则：经库存和转移差异修正的实测批次加料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个已放行成品批次，并归一化为 1 kg 成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_certification_records`
@@ -424,12 +440,14 @@ sync_with: pcr.en-US.md
 
 将外购车用汽油、退回批次材料或内部返工作为独立同类别投入记录，并连接到递归投入规则所选的上游或前一批次数据集。
 
+原始记录基准　每个已放行成品批次，并归一化为 1 kg 成品车用汽油。
+
 - 选定流：汽油 `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按供应商或前一批次身份实测的投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个已放行成品批次，并归一化为 1 kg 成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_certification_records`
@@ -451,12 +469,14 @@ sync_with: pcr.en-US.md
 
 只记录通过适用规范和设施放行决定的批次；不合格物料仍为返工料或不合格库存。
 
+原始记录基准　每个已放行批次，并归一化为 1 kg 成品车用汽油。
+
 - 选定流：汽油 `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：由认证体积和批次密度计算，或直接按质量计量的已放行批次质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个已放行批次，并归一化为 1 kg 成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_blending_certification_records`
@@ -473,7 +493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自批次处置和储罐核对记录的实测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blending_certification_records`
@@ -490,7 +510,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据批次和控制系统记录监测或通过物料平衡计算的排放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_blending_certification_records`
@@ -506,12 +526,14 @@ sync_with: pcr.en-US.md
 
 按批次和牌号记录从调合接收的已放行汽油，并采用与发运核对一致的密度和温度基准。
 
+原始记录基准　每储存期间，并归一化为 1 kg 发运车用汽油。
+
 - 选定流：汽油 `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：来自认证批次记录和储罐接收记录的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每储存期间，并归一化为 1 kg 发运车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_records`
@@ -533,12 +555,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出。在计入退货和文件化库存变化后，计量跨越所声明大门转移的合格汽油净量。
 
+产出计量　实测净发运质量；将完整数据集归一化为恰好 1 kg。
+
 - 选定流：汽油 `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测净发运质量；将完整数据集归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_records`
@@ -555,7 +579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：保留水分和烃含量的实测移除或回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_dispatch_records`
@@ -572,7 +596,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用实际吞吐量、控制和运行条件监测或采用获批准储罐/装载方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在所声明大门发运的成品车用汽油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_dispatch_records`
@@ -595,11 +619,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_separation_records` | `feedstock_separation` | 原料接收、分离物流、脱盐投入、残余物和直接排放 | 校准流量计；储罐计量；发票；实验室分析；运行和排放记录 | 时间戳；材料/物流 id；供应商/来源；质量或体积；密度和温度；水分/硫或其他相关分析；期初/期末库存；去向；仪表 id；不确定性；污染物和监测基准 | 按物流和报告期核对接收、单元转移、储罐库存、残余物和监测排放 | kg；m3；kg 污染物 | 连续或每次转移、每批次和每报告期 | 完整前景报告期，包括开车、停车和异常事件 | 所有纳入的接收、脱盐和初级分离单元 | 汇总实测量，用批次密度换算体积，核对库存变化，分配后再归一化 | 仪表校准；实验室方法；发票/储罐核对；数据缺口和异常事件日志 |
-| `cp_conversion_treating_records` | `conversion_treating` | 转化进料、辅助物、组分、共产品、废物料和直接排放 | 单元仪表；生产日志；催化剂和化学品库存；实验室分析；连续监测和认可计算 | 单元 id；路线；进/出物流；质量；能量；氢气；催化剂/化学品装填；回流；库存变化；运行小时；污染物；监测方法；控制状态 | 在聚合前核对每个所含单元，并保留路线特定转移和排放 | kg；MJ；kWh；kg 污染物 | 连续、批次装填和报告期 | 完整前景报告期，包括停机和异常运行 | 每个纳入的转化和精制单元 | 计算单元净产出和直接排放，再用所声明驱动量分派或分配 | 仪表校准；化验；催化剂库存；CEMS/烟道测试记录；单元物料与能量平衡 |
-| `cp_utilities_environment_records` | `utilities_environment` | 外购及厂内公用工程、环保处理负荷、回收产品、残余物和排放 | 公用工程仪表；燃料分析；发票；火炬日志；氢/蒸汽/电力平衡；废水和废物记录 | 服务 id；来源；仪表；数量；能量基准；接收单元；进出水数量和组成；火炬流量/组成；废物质量/含水率；回收产品质量 | 核对生成、外购、输配、外送和损失服务；核对处理进料与产出 | MJ；kWh；kg；m3；kg 污染物 | 连续/月度和报告期 | 与生产相同期间，包括异常运行 | 服务于所含过程的全部共享公用工程和环保控制系统 | 优先分派直接计量服务；其余共享服务按所声明因果驱动量分配 | 校准仪表；燃料分析；处理实验室数据；火炬和废物联单；分配核对 |
-| `cp_blending_certification_records` | `blending_certification` | 调合组分、同类别投入、放行批次、不合格物料和调合排放 | 批次单；调合控制系统；储罐计量；组分证书；认可实验室试验；放行/处置记录 | 批次 id；组分 id/来源；化石/生物属性；质量/体积；密度/温度；辛烷值；硫；苯；含氧组分；挥发性/RVP；馏程；牌号；规范；放行状态；返工去向 | 每批保留一套组分和质量记录，并将调合投入与放行、返工和损失数量核对 | kg；m3；性质特定单位 | 每次组分转移和每个成品批次 | 报告期内每个已放行和不合格批次 | 全部成品汽油调合罐和认证点 | 计算组分比例和批次质量；仅将合格放行批次聚合至所声明牌号组合 | 校准；分析证书；实验室方法；交接链；签署的放行/处置记录 |
-| `cp_storage_dispatch_records` | `storage_dispatch` | 成品汽油接收、库存、发运、退货、残余物和排放 | 交接计量；储罐计量；发运单；蒸气控制记录；泄漏和残余物记录 | 批次/牌号；储罐；期初/期末库存；接收；发运；退货；密度/温度；仪表 id；去向；蒸气控制状态；残余物或泄漏处置 | 在汇总炼厂大门净发运前，按同一质量基准核对每个储罐和牌号 | kg；m3；kg 污染物 | 每次转移和报告期 | 完整前景报告期 | 所声明大门内全部成品储罐和发运点 | 接收 + 期初库存 - 期末库存 - 净发运 - 文件化转移 = 已核对损失或未解释差异；排放另行计算 | 交接仪表校准；储罐容积表；发运文件；蒸气控制运行；差异调查 |
+| `cp_feedstock_separation_records` | `feedstock_separation` | 原料接收、分离物流、脱盐投入、残余物和直接排放 | 校准流量计；储罐计量；发票；实验室分析；运行和排放记录 | 时间戳；材料/物流 id；供应商/来源；质量或体积；密度和温度；水分/硫或其他相关分析；期初/期末库存；去向；仪表 id；不确定性；污染物和监测基准 | 按物流和报告期核对接收、单元转移、储罐库存、残余物和监测排放。汇总实测量，用批次密度换算体积，核对库存变化，分配后再归一化 | kg；m3；kg 污染物 | 连续或每次转移、每批次和每报告期 | 完整前景报告期，包括开车、停车和异常事件 | 所有纳入的接收、脱盐和初级分离单元 | 每 1 kg 参考流 | 仪表校准；实验室方法；发票/储罐核对；数据缺口和异常事件日志 |
+| `cp_conversion_treating_records` | `conversion_treating` | 转化进料、辅助物、组分、共产品、废物料和直接排放 | 单元仪表；生产日志；催化剂和化学品库存；实验室分析；连续监测和认可计算 | 单元 id；路线；进/出物流；质量；能量；氢气；催化剂/化学品装填；回流；库存变化；运行小时；污染物；监测方法；控制状态 | 在聚合前核对每个所含单元，并保留路线特定转移和排放。计算单元净产出和直接排放，再用所声明驱动量分派或分配 | kg；MJ；kWh；kg 污染物 | 连续、批次装填和报告期 | 完整前景报告期，包括停机和异常运行 | 每个纳入的转化和精制单元 | 每 1 kg 参考流 | 仪表校准；化验；催化剂库存；CEMS/烟道测试记录；单元物料与能量平衡 |
+| `cp_utilities_environment_records` | `utilities_environment` | 外购及厂内公用工程、环保处理负荷、回收产品、残余物和排放 | 公用工程仪表；燃料分析；发票；火炬日志；氢/蒸汽/电力平衡；废水和废物记录 | 服务 id；来源；仪表；数量；能量基准；接收单元；进出水数量和组成；火炬流量/组成；废物质量/含水率；回收产品质量 | 核对生成、外购、输配、外送和损失服务；核对处理进料与产出。优先分派直接计量服务；其余共享服务按所声明因果驱动量分配 | MJ；kWh；kg；m3；kg 污染物 | 连续/月度和报告期 | 与生产相同期间，包括异常运行 | 服务于所含过程的全部共享公用工程和环保控制系统 | 每 1 kg 参考流 | 校准仪表；燃料分析；处理实验室数据；火炬和废物联单；分配核对 |
+| `cp_blending_certification_records` | `blending_certification` | 调合组分、同类别投入、放行批次、不合格物料和调合排放 | 批次单；调合控制系统；储罐计量；组分证书；认可实验室试验；放行/处置记录 | 批次 id；组分 id/来源；化石/生物属性；质量/体积；密度/温度；辛烷值；硫；苯；含氧组分；挥发性/RVP；馏程；牌号；规范；放行状态；返工去向 | 每批保留一套组分和质量记录，并将调合投入与放行、返工和损失数量核对。计算组分比例和批次质量；仅将合格放行批次聚合至所声明牌号组合 | kg；m3；性质特定单位 | 每次组分转移和每个成品批次 | 报告期内每个已放行和不合格批次 | 全部成品汽油调合罐和认证点 | 每 1 kg 参考流 | 校准；分析证书；实验室方法；交接链；签署的放行/处置记录 |
+| `cp_storage_dispatch_records` | `storage_dispatch` | 成品汽油接收、库存、发运、退货、残余物和排放 | 交接计量；储罐计量；发运单；蒸气控制记录；泄漏和残余物记录 | 批次/牌号；储罐；期初/期末库存；接收；发运；退货；密度/温度；仪表 id；去向；蒸气控制状态；残余物或泄漏处置 | 在汇总炼厂大门净发运前，按同一质量基准核对每个储罐和牌号。接收 + 期初库存 - 期末库存 - 净发运 - 文件化转移 = 已核对损失或未解释差异；排放另行计算 | kg；m3；kg 污染物 | 每次转移和报告期 | 完整前景报告期 | 所声明大门内全部成品储罐和发运点 | 每 1 kg 参考流 | 交接仪表校准；储罐容积表；发运文件；蒸气控制运行；差异调查 |
 
 ### 计算规则
 
@@ -611,6 +635,7 @@ sync_with: pcr.en-US.md
 | `calc_allocation_factor` | shared unit or refinery burden | 分配系数 = 汽油所选因果或物理驱动量 ÷ 全部共产品相同驱动量之和；分配池内系数在舍入容差内合计为 1 | 计量驱动量；产品能量或其他物理关系；共产品集合 | 负荷分配系数 | `iso-14044-2006`; `argonne-refinery-allocation-2003` |
 | `calc_reference_normalization` | completed foreground inventory | 归一化量 = 已分配报告期数量 ÷ 在所声明大门净发运的合格车用汽油 kg | 已分配清单；参考发运质量 | 每 1 kg 参考流的清单量 | `eu-pef-method-2021` |
 | `calc_storage_reconciliation` | finished-product tankage and dispatch | 先核对接收、发运、退货和库存变化；仅将有支持证据的释放分类为排放或废物，未解释差异保留为数据质量发现 | 储罐和交接记录；泄漏、蒸气和残余物记录 | 净发运、有支持的损失流和未解释差异 | `eu-jrc-ref-bref-2015` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

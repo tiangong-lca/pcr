@@ -37,11 +37,11 @@ The Tiangong flow Cucumbers `54b947e7-ab56-45c8-8210-9c91b85eb845` is a narrower
 | How much | 1 kg net product mass, including edible packing medium where sold with the product and excluding primary, secondary, and tertiary packaging |
 | How well | Conforming to the declared product identity, route, presentation, packing medium, legally applicable quality and safety specification, and an equilibrium pH of 4.6 or less for products modelled under the cited Codex acid-preserved product definitions |
 | How long or cycle | One production lot at the factory gate after stabilization; no use-duration service is claimed |
-| reference_flow_link | 1 kg of final preserved product output from `filling_sealing_stabilization` |
+| reference_flow_link | `final_preserved_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product mass |
+| Reference amount | 1 |
 | Reference product flow | Cucumbers `54b947e7-ab56-45c8-8210-9c91b85eb845` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The Tiangong flow Cucumbers `54b947e7-ab56-45c8-8210-9c91b85eb845` is a narrower
 | Required qualifiers | biological product identity; cucumber versus non-cucumber status; direct-acidulation or cured/fermented route; fresh or cured starting condition; whole or cut presentation; vinegar or acetic-acid medium; formulation and relevant salt or soluble-solids specification; equilibrium pH test basis; net mass; drained mass where applicable; package material and size; stabilization method; production geography; reference period |
 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, the reference flow comment, the product description, or an equivalent data-package field. The selected Tiangong UUID does not resolve the broader category identity: it may be used only for cucumber datasets. A non-cucumber dataset is incomplete until a semantically appropriate product flow has been selected and documented.
+
+Product and gate — 1 kg of final preserved product output from `filling_sealing_stabilization`
+
+Quantity basis — 1 kg net product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +106,15 @@ All ranges below are deliberately broad candidate-stage QA screens based on reas
 
 Record the actual biological material crossing the facility gate, including its species, fresh or cured state, supplier, lot, and prior treatment. Do not assign the Cucumbers UUID to non-cucumber material.
 
+Source basis — per kg prepared material transferred.
+
 - Selected flow: Facility-specific vegetable, pulse, or potato material
 - Flow property / unit: Mass / kg
 - Amount rule: Net accepted mass issued to receiving and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `unsd-cpc-3-0-21340`; `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -125,13 +131,15 @@ Record the actual biological material crossing the facility gate, including its 
 
 Record metered or batch-derived water entering washing, rinsing, soaking, or preparation and keep recycled internal water from being double counted.
 
+Source basis — per kg prepared material transferred.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: Net make-up water entering the preparation boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared material transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `eu-pef-2021-2279`; `codex-cxs-260-2007`
@@ -148,13 +156,15 @@ Record metered or batch-derived water entering washing, rinsing, soaking, or pre
 
 Record metered electricity and other energy services used for sorting, washing, trimming, cutting, pumping, and internal handling.
 
+Source basis — per kg prepared material transferred.
+
 - Selected flow: Facility-specific electricity and energy carriers
 - Flow property / unit: Energy / kWh or MJ by carrier
 - Amount rule: Metered process energy or documented share of a submetered total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared material transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `eu-pef-2021-2279`
@@ -179,13 +189,15 @@ Record metered electricity and other energy services used for sorting, washing, 
 
 Record the net mass of inspected, washed, trimmed, and cut material transferred to the selected preservation route.
 
+Source basis — process transfer mass.
+
 - Selected flow: Prepared vegetable, pulse, or potato material
 - Flow property / unit: Mass / kg
 - Amount rule: Net transfer mass accepted by the preservation process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process transfer mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -204,13 +216,15 @@ Record the net mass of inspected, washed, trimmed, and cut material transferred 
 
 Record separately weighed rejected product, peel, stems, damaged units, and trimmings leaving the process, with destination and moisture condition.
 
+Source basis — per kg prepared material transferred.
+
 - Selected flow: Product-specific organic preparation waste
 - Flow property / unit: Mass / kg
 - Amount rule: Net waste mass leaving preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared material transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `eu-pef-2021-2279`
@@ -227,13 +241,15 @@ Record separately weighed rejected product, peel, stems, damaged units, and trim
 
 Record wastewater discharged from washing, rinsing, soaking, and cleaning, net of internally reused water, with destination and treatment route.
 
+Source basis — per kg prepared material transferred.
+
 - Selected flow: Preparation wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge or documented water-balance result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared material transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_preparation_records`
 - Sources: `eu-pef-2021-2279`
@@ -258,13 +274,15 @@ Record wastewater discharged from washing, rinsing, soaking, and cleaning, net o
 
 Use only prepared material assigned to the direct-acidulation route and preserve its product and lot identity.
 
+Source basis — per kg acidulated lot transferred.
+
 - Selected flow: Prepared vegetable, pulse, or potato material
 - Flow property / unit: Mass / kg
 - Amount rule: Net prepared mass charged to the direct-acidulation lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg acidulated lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -281,13 +299,15 @@ Use only prepared material assigned to the direct-acidulation route and preserve
 
 Record the actual vinegar or food-grade acetic-acid solution, concentration, supplier, and mass added; do not infer acid mass from final pH alone.
 
+Source basis — per kg acidulated lot transferred.
+
 - Selected flow: Product-specific vinegar or food-grade acetic-acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: Net mass charged from batch formulation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg acidulated lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -304,13 +324,15 @@ Record the actual vinegar or food-grade acetic-acid solution, concentration, sup
 
 Record each formulation input individually in the foreground dataset even though this compact PCR card groups their collection rule. Preserve ingredient identity, concentration, and mass.
 
+Source basis — per kg acidulated lot transferred.
+
 - Selected flow: Product-specific formulation water, salt, sweetener, herbs, spices, and permitted ingredients
 - Flow property / unit: Mass / kg for each ingredient
 - Amount rule: Individual net ingredient mass from approved batch formulation and issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg acidulated lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -327,13 +349,15 @@ Record each formulation input individually in the foreground dataset even though
 
 Record mixing, pumping, heating, cooling, holding, and other route-specific energy without including the later filling and stabilization stage.
 
+Source basis — per kg acidulated lot transferred.
+
 - Selected flow: Facility-specific electricity and energy carriers
 - Flow property / unit: Energy / kWh or MJ by carrier
 - Amount rule: Metered route energy or documented share of submetered energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg acidulated lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `eu-pef-2021-2279`
@@ -358,13 +382,15 @@ Record mixing, pumping, heating, cooling, holding, and other route-specific ener
 
 Record the total product-and-medium mass transferred to filling and retain formulation, time, temperature, and equilibrium-pH links.
 
+Source basis — process transfer mass.
+
 - Selected flow: Directly acidulated vegetable, pulse, or potato lot
 - Flow property / unit: Mass / kg
 - Amount rule: Net transfer mass to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process transfer mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `codex-cxs-260-2007`; `codex-cxs-115-1981`
@@ -383,13 +409,15 @@ Record the total product-and-medium mass transferred to filling and retain formu
 
 Record off-specification mixture and discharged acid or brine separately in the foreground dataset, with treatment or recovery destination.
 
+Source basis — per kg acidulated lot transferred.
+
 - Selected flow: Product-specific off-specification mixture and process effluent
 - Flow property / unit: Mass / kg for each waste stream
 - Amount rule: Measured or mass-balance-verified waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg acidulated lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_acidulation_records`
 - Sources: `eu-pef-2021-2279`
@@ -414,13 +442,15 @@ Record off-specification mixture and discharged acid or brine separately in the 
 
 Use only material assigned to the cured or fermented route. If curing occurred at a supplier, receive the cured input in `receiving_preparation` and link the supplier operation upstream instead of repeating it here.
 
+Source basis — per kg cured and acid-adjusted lot transferred.
+
 - Selected flow: Prepared vegetable, pulse, or potato material
 - Flow property / unit: Mass / kg
 - Amount rule: Net prepared mass charged to the foreground curing or fermentation lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cured and acid-adjusted lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `codex-cxs-115-1981`
@@ -437,13 +467,15 @@ Use only material assigned to the cured or fermented route. If curing occurred a
 
 Record make-up water, salt, reused brine, and other curing-medium inputs separately, with concentration and reuse cycle documented.
 
+Source basis — per kg cured and acid-adjusted lot transferred.
+
 - Selected flow: Product-specific curing brine, salt, and water
 - Flow property / unit: Mass / kg for each input
 - Amount rule: Individual net charge from batch and tank records, excluding internal recirculation from repeated input counting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cured and acid-adjusted lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `codex-cxs-115-1981`
@@ -460,13 +492,15 @@ Record make-up water, salt, reused brine, and other curing-medium inputs separat
 
 Record vinegar or food-grade acetic-acid solution and each ingredient added after or during curing, including concentration and actual mass.
 
+Source basis — per kg cured and acid-adjusted lot transferred.
+
 - Selected flow: Product-specific vinegar or acetic-acid medium and formulation ingredients
 - Flow property / unit: Mass / kg for each input
 - Amount rule: Individual net mass from approved formulation and issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cured and acid-adjusted lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `codex-cxs-115-1981`; `codex-cxs-260-2007`
@@ -483,13 +517,15 @@ Record vinegar or food-grade acetic-acid solution and each ingredient added afte
 
 Record pumping, agitation, temperature control, refrigeration, heating, and holding energy attributable to the foreground curing or fermentation tanks and acid adjustment.
 
+Source basis — per kg cured and acid-adjusted lot transferred.
+
 - Selected flow: Facility-specific electricity and energy carriers
 - Flow property / unit: Energy / kWh or MJ by carrier
 - Amount rule: Metered route energy or documented share based on equipment use and holding time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cured and acid-adjusted lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `eu-pef-2021-2279`
@@ -514,13 +550,15 @@ Record pumping, agitation, temperature control, refrigeration, heating, and hold
 
 Record the total product-and-medium mass transferred to filling and retain links to tank, fermentation or curing duration, formulation, and equilibrium-pH records.
 
+Source basis — process transfer mass.
+
 - Selected flow: Cured and acid-adjusted vegetable, pulse, or potato lot
 - Flow property / unit: Mass / kg
 - Amount rule: Net transfer mass to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process transfer mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `codex-cxs-115-1981`; `codex-cxs-260-2007`
@@ -539,13 +577,15 @@ Record the total product-and-medium mass transferred to filling and retain links
 
 Record spent brine, wash or desalting wastewater, tank residues, and off-specification product as separate streams in the foreground dataset, with recovery or treatment destination.
 
+Source basis — per kg cured and acid-adjusted lot transferred.
+
 - Selected flow: Product-specific spent brine, wastewater, residues, and off-specification product
 - Flow property / unit: Mass / kg for each waste stream
 - Amount rule: Measured or mass-balance-verified waste mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cured and acid-adjusted lot transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cured_route_records`
 - Sources: `eu-pef-2021-2279`
@@ -575,7 +615,7 @@ Receive output from exactly one route for each product lot and preserve the rout
 - Amount rule: Net product-and-medium mass issued to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -598,7 +638,7 @@ Record primary container, closure, seal, label, and attributable secondary and t
 - Amount rule: Issued packaging less verified returns, divided by conforming net product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -621,7 +661,7 @@ Record filling, closing, pasteurization or other stabilization, cooling, refrige
 - Amount rule: Metered line energy or documented share of submetered equipment energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -644,7 +684,7 @@ Record make-up water used for package rinsing, stabilization, cooling, and clean
 - Amount rule: Metered or water-balance-derived make-up water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -670,12 +710,14 @@ Record make-up water used for package rinsing, stabilization, cooling, and clean
 
 This is the quantitative reference. The net edible mass includes sold packing medium and excludes packaging.
 
+Output measurement — exactly 1 kg reference product after batch normalization.
+
 - Selected flow: Cucumbers `54b947e7-ab56-45c8-8210-9c91b85eb845`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg reference product after batch normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021-2279`
@@ -700,7 +742,7 @@ Record broken containers, closure and seal losses, label and film scrap, and rej
 - Amount rule: Net measured packaging waste leaving the line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -723,7 +765,7 @@ Record spilled product, start-up and shutdown losses, samples not returned, and 
 - Amount rule: Net measured product waste leaving the line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -746,7 +788,7 @@ Record package-rinse, cooling, and cleaning wastewater leaving the process, net 
 - Amount rule: Metered discharge or documented water-balance result
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg final net product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_stabilization_records`
@@ -776,10 +818,10 @@ Record package-rinse, cooling, and cleaning wastewater leaving the process, net 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_preparation_records` | `receiving_preparation` | All received material, preparation water and energy, prepared output, rejects, and wastewater | Lot, scale, meter, issue, transfer, and waste records | product identity; supplier and lot; fresh or cured state; gross, tare, and net mass; water meter; energy meter and carrier; prepared transfer mass; reject mass; wastewater volume or mass; destination; timestamps | Reconcile calibrated scale tickets, batch sheets, utility meters, and waste manifests to the same lot or declared allocation period | kg; m3 with measured density conversion; kWh; MJ | Each lot for materials and outputs; meter interval aligned to production | Declared representative production period covering normal product and operating variation | All facilities and lines included in the dataset | Sum lot records by product and route, subtract documented returns and internal reuse, then normalize through `calc_reference_normalization` | Scale and meter calibration; signed batch record; supplier specification; reconciliation and exception log |
-| `cp_direct_acidulation_records` | `direct_acidulation` | Prepared material, acid medium, every formulation ingredient, energy, transfer output, pH, and waste | Lot formulation, issue, meter, transfer, laboratory, and waste records | route id; product lot; ingredient id and concentration; individual charge mass; energy by carrier; transfer mass; equilibrium pH, sample phase and time; waste stream and destination | Link approved formulation and actual issues to calibrated masses, submetered utilities, transfer records, and lot test results | kg; kWh; MJ; pH units | Each lot; continuous or interval utility data allocated to documented equipment operation | Declared representative period for the direct route | All direct-acidulation lines in scope | Keep ingredient rows separate, reconcile input and output mass, and normalize only direct-route output | Approved formulation; calibration; laboratory method and calibration; batch release; mass-balance review |
-| `cp_cured_route_records` | `curing_fermentation_acid_adjustment` | Prepared material, brine and salt, acid and ingredients, energy, tank output, duration, pH, spent brine, wastewater, and product waste | Lot, tank, formulation, issue, meter, laboratory, transfer, and waste records | route id; product lot; tank id; charge and discharge mass; brine concentration and reuse; ingredient concentration and mass; start and end time; temperature; energy by carrier; equilibrium pH; each waste stream and destination | Reconcile tank logs, approved formulation, actual issues, calibrated masses, meters, laboratory results, and waste records | kg; h; degrees C; kWh; MJ; pH units | Each lot or tank; interval utilities aligned to occupied tank time | Declared representative period for the cured or fermented route | All curing or fermentation tanks and acid-adjustment lines in scope | Exclude internal brine recirculation from repeated inputs, keep waste streams separate, reconcile mass, and normalize route output | Tank and batch record; calibration; laboratory method and calibration; release record; mass-balance and reuse log |
-| `cp_filling_stabilization_records` | `filling_sealing_stabilization` | Preserved lot, packaging, water, energy, finished product, package scrap, product loss, wastewater, pH, and stabilization conditions | Lot, package bill, issue, meter, process-control, release, waste, and laboratory records | source route and lot; product-and-medium mass; package component and issue mass; conforming unit count; net mass; drained mass where applicable; time and temperature or other stabilization parameter; water and energy; equilibrium pH; each waste mass and destination | Link route transfer to package issues, calibrated checkweigher or scale, process controls, utility meters, waste records, and release tests | kg; count; kWh; MJ; degrees C and time; pH units | Each lot; utility and process-control intervals aligned to the filling campaign | Declared representative period covering package and stabilization variants | All filling and stabilization lines in scope | Calculate conforming net product mass, separate packaging mass, reconcile product and package losses, and normalize to 1 kg | Package specification; scale and meter calibration; process-control record; release record; laboratory evidence; reconciliation log |
+| `cp_receiving_preparation_records` | `receiving_preparation` | All received material, preparation water and energy, prepared output, rejects, and wastewater | Lot, scale, meter, issue, transfer, and waste records | product identity; supplier and lot; fresh or cured state; gross, tare, and net mass; water meter; energy meter and carrier; prepared transfer mass; reject mass; wastewater volume or mass; destination; timestamps | Reconcile calibrated scale tickets, batch sheets, utility meters, and waste manifests to the same lot or declared allocation period. Sum lot records by product and route, subtract documented returns and internal reuse, then normalize through `calc_reference_normalization` | kg; m3 with measured density conversion; kWh; MJ | Each lot for materials and outputs; meter interval aligned to production | Declared representative production period covering normal product and operating variation | All facilities and lines included in the dataset | per 1 kg reference flow | Scale and meter calibration; signed batch record; supplier specification; reconciliation and exception log |
+| `cp_direct_acidulation_records` | `direct_acidulation` | Prepared material, acid medium, every formulation ingredient, energy, transfer output, pH, and waste | Lot formulation, issue, meter, transfer, laboratory, and waste records | route id; product lot; ingredient id and concentration; individual charge mass; energy by carrier; transfer mass; equilibrium pH, sample phase and time; waste stream and destination | Link approved formulation and actual issues to calibrated masses, submetered utilities, transfer records, and lot test results. Keep ingredient rows separate, reconcile input and output mass, and normalize only direct-route output | kg; kWh; MJ; pH units | Each lot; continuous or interval utility data allocated to documented equipment operation | Declared representative period for the direct route | All direct-acidulation lines in scope | per 1 kg reference flow | Approved formulation; calibration; laboratory method and calibration; batch release; mass-balance review |
+| `cp_cured_route_records` | `curing_fermentation_acid_adjustment` | Prepared material, brine and salt, acid and ingredients, energy, tank output, duration, pH, spent brine, wastewater, and product waste | Lot, tank, formulation, issue, meter, laboratory, transfer, and waste records | route id; product lot; tank id; charge and discharge mass; brine concentration and reuse; ingredient concentration and mass; start and end time; temperature; energy by carrier; equilibrium pH; each waste stream and destination | Reconcile tank logs, approved formulation, actual issues, calibrated masses, meters, laboratory results, and waste records. Exclude internal brine recirculation from repeated inputs, keep waste streams separate, reconcile mass, and normalize route output | kg; h; degrees C; kWh; MJ; pH units | Each lot or tank; interval utilities aligned to occupied tank time | Declared representative period for the cured or fermented route | All curing or fermentation tanks and acid-adjustment lines in scope | per 1 kg reference flow | Tank and batch record; calibration; laboratory method and calibration; release record; mass-balance and reuse log |
+| `cp_filling_stabilization_records` | `filling_sealing_stabilization` | Preserved lot, packaging, water, energy, finished product, package scrap, product loss, wastewater, pH, and stabilization conditions | Lot, package bill, issue, meter, process-control, release, waste, and laboratory records | source route and lot; product-and-medium mass; package component and issue mass; conforming unit count; net mass; drained mass where applicable; time and temperature or other stabilization parameter; water and energy; equilibrium pH; each waste mass and destination | Link route transfer to package issues, calibrated checkweigher or scale, process controls, utility meters, waste records, and release tests. Calculate conforming net product mass, separate packaging mass, reconcile product and package losses, and normalize to 1 kg | kg; count; kWh; MJ; degrees C and time; pH units | Each lot; utility and process-control intervals aligned to the filling campaign | Declared representative period covering package and stabilization variants | All filling and stabilization lines in scope | per 1 kg reference flow | Package specification; scale and meter calibration; process-control record; release record; laboratory evidence; reconciliation log |
 
 ### Calculation Rules
 
@@ -789,6 +831,7 @@ Record package-rinse, cooling, and cleaning wastewater leaving the process, net 
 | `calc_route_exclusivity` | Preservation-route inventories | Assign each lot to exactly one route id. Aggregate route results only as sum(route-normalized amount × route conforming product mass) / total conforming product mass. | lot route id; route-specific flow totals; route-specific conforming product mass | reporting-period route-weighted inventory | `codex-cxs-115-1981`; `codex-cxs-260-2007`; `eu-pef-2021-2279` |
 | `calc_mass_reconciliation` | Each process and production lot | mass_balance_gap = total measured mass inputs − total measured product, waste, recovered material, retained inventory change, and measured discharges. Investigate and disclose material gaps; do not create an elementary emission solely to force closure. | input masses; product and waste masses; inventory change; discharge masses | process mass-balance gap and reconciliation status | `eu-pef-2021-2279` |
 | `calc_shared_utility` | Shared metered utilities | Allocate only after attempted subdivision. Use measured equipment consumption or a causal driver such as operating time and rated load; document the driver and reconcile allocated shares to the meter total. | meter total; equipment measurement or causal driver; production records | attributable utility amount by process and route | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

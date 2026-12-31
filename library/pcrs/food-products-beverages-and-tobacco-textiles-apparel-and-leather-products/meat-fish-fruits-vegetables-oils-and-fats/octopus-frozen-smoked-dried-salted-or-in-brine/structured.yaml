@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net octopus product, excluding packaging and, where applicable, protective ice glaze or free packing brine."
   how_well: "Meets the declared commercial and food-safety specification, with product form, cooked/raw state, moisture or salt condition, and storage condition disclosed."
   how_long_or_cycle: "One supply at the processing-facility gate; declare represented storage duration, temperature, and labelled shelf life."
-  reference_flow_link: "Exactly 1 kg of the reference product flow under the applicable route-specific measurement rule."
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: sb_foreground_gate
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Require upstream datasets for every purchased product input, utility, fuel, chemical, refrigerant, smoke material, and packaging component."
   disclosure: "Disclose facility, period, route, species, incoming state, product form, yield, route equipment, actual fuels and refrigerants, packaging, storage, wastewater destination, and exclusions."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Octopus, frozen, smoked, dried, salted or in brine"
     uuid: "5c8cdbc1-2f53-47ac-aa4a-e44125c18761"
@@ -160,14 +160,14 @@ process_inventory:
           name: "Received octopus"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Received octopus is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Received octopus is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "measured accepted mass by lot; record supplier, species, state, temperature, and form"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -179,14 +179,14 @@ process_inventory:
           name: "Food-grade water ice"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Food-grade water ice is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Food-grade water ice is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "measured purchased or produced ice entering the foreground process; do not combine with liquid water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_common_inputs
@@ -200,14 +200,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Process Water is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Process Water is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "metered new liquid water for actual thawing, washing and preparation operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_common_inputs
@@ -221,14 +221,14 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "submetered electricity for thawing, washing, grading and preparation equipment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_common_inputs
@@ -239,14 +239,14 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hydroxide is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Sodium hydroxide is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "active sodium hydroxide mass actually assigned to preparation-line cleaning; applicable only when used and excluded from the facility-wide sanitation row"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_common_inputs
@@ -258,14 +258,14 @@ process_inventory:
           name: "Sodium hypochlorite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hypochlorite is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Sodium hypochlorite is recorded as one separate product flow entering Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "active sodium hypochlorite mass actually assigned to preparation-line disinfection; applicable only when used and excluded from the facility-wide sanitation row"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_common_inputs
@@ -283,14 +283,14 @@ process_inventory:
           name: "Prepared octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared octopus intermediate is recorded as one separate product flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Prepared octopus intermediate is recorded as one separate product flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured prepared output mass by lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -302,14 +302,14 @@ process_inventory:
           name: "Octopus preparation residues"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Octopus preparation residues is recorded as one separate waste flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Octopus preparation residues is recorded as one separate waste flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg received octopus."
           amount:
             expression: "measured viscera, skin, damaged material and grading rejects leaving the process"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg received octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -320,14 +320,14 @@ process_inventory:
           name: "Untreated seafood-processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Untreated seafood-processing wastewater is recorded as one separate waste flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Untreated seafood-processing wastewater is recorded as one separate waste flow leaving Receiving, thawing, washing, cleaning and grading. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus."
           amount:
             expression: "measured wastewater from thawing, washing and preparation sent to the declared treatment destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared octopus"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -344,14 +344,14 @@ process_inventory:
           name: "Prepared octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared octopus intermediate is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Prepared octopus intermediate is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "measured mass entering the frozen route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -364,14 +364,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Process Water is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Process Water is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "measured water applied as protective glaze; apply only when glazing is performed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_frozen_route
@@ -385,14 +385,14 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "submetered electricity for freezers, pumps, fans and controls"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_frozen_route
@@ -405,13 +405,13 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus for represented holding duration."
           amount:
             expression: "metered cold-room electricity allocated by temperature-zone mass-time before packaging transfer"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per kg frozen octopus for represented holding duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -425,14 +425,14 @@ process_inventory:
           flow_ref:
             uuid: "6928be4f-282b-4448-8f2a-f8c746621303"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Ammonia, anhydrous, liquid is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Ammonia, anhydrous, liquid is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "ledgered make-up assigned to freezing equipment; apply only to verified R717 systems"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refrigerant_balance
@@ -445,14 +445,14 @@ process_inventory:
           flow_ref:
             uuid: "76513c71-a148-484e-865f-2ab54afb4331"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Refrigerant R404A is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Refrigerant R404A is recorded as one separate product flow entering Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "ledgered make-up assigned to freezing equipment; apply only to verified R404A systems"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refrigerant_balance
@@ -469,14 +469,14 @@ process_inventory:
           name: "Frozen octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Frozen octopus intermediate is recorded as one separate product flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Frozen octopus intermediate is recorded as one separate product flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured frozen output before final packaging, excluding protective glaze for yield normalization"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -488,14 +488,14 @@ process_inventory:
           name: "Octopus freezing loss"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Octopus freezing loss is recorded as one separate waste flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Octopus freezing loss is recorded as one separate waste flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus entering freezing."
           amount:
             expression: "measured product drip, dehydration loss and off-specification frozen octopus leaving the route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared octopus entering freezing"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -507,14 +507,14 @@ process_inventory:
           name: "Ammonia (R717), to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia (R717), to air, declared compartment is recorded as one separate elementary flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Ammonia (R717), to air, declared compartment is recorded as one separate elementary flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "refrigerant mass balance or measured release; apply only to R717 equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -525,14 +525,14 @@ process_inventory:
           name: "Refrigerant R404A, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Refrigerant R404A, to air, declared compartment is recorded as one separate elementary flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Refrigerant R404A, to air, declared compartment is recorded as one separate elementary flow leaving Freezing and frozen holding. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg frozen octopus output."
           amount:
             expression: "refrigerant mass balance or measured release; apply only to R404A equipment"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg frozen octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_balance
@@ -547,14 +547,14 @@ process_inventory:
           name: "Prepared octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared octopus intermediate is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Prepared octopus intermediate is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured mass entering the smoked route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -567,14 +567,14 @@ process_inventory:
           flow_ref:
             uuid: "3a5fa711-4648-4d58-b94d-67b79e7476c7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Salt is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Salt is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured food-grade salt issued; apply only when dry salting is performed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -586,14 +586,14 @@ process_inventory:
           name: "Food-grade sodium chloride brine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Food-grade sodium chloride brine is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Food-grade sodium chloride brine is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured prepared brine entering the fish-contact system; apply only when brining is performed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -607,14 +607,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Process Water is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Process Water is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "metered new water used to make smoking brine; do not double count purchased brine"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -626,14 +626,14 @@ process_inventory:
           name: "Untreated food-smoking wood chips"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Untreated food-smoking wood chips is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Untreated food-smoking wood chips is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured wood-chip issue with species and moisture basis declared; apply only to wood-chip smoke generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -648,14 +648,14 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "submetered electricity for smoke generator, chamber, fans, pumps, cooling and controls"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -668,14 +668,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Steam is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Steam is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "metered 11.0 MPaG steam crossing the route boundary; apply only when this verified grade is actually supplied"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -688,14 +688,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "natural gas in the gaseous state is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "natural gas in the gaseous state is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured natural gas combusted for the smoked route; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -708,14 +708,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Diesel fuel is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Diesel fuel is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured diesel combusted for the smoked route; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -728,14 +728,14 @@ process_inventory:
           flow_ref:
             uuid: "d54ae71a-1245-4e3f-b694-dbf2b22bbf7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Liquefied petroleum gas is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Liquefied petroleum gas is recorded as one separate product flow entering Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured LPG combusted for the smoked route; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -752,14 +752,14 @@ process_inventory:
           name: "Smoked octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Smoked octopus intermediate is recorded as one separate product flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Smoked octopus intermediate is recorded as one separate product flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured smoked output before final packaging"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -773,14 +773,14 @@ process_inventory:
           flow_ref:
             uuid: "76ab69b6-6fa7-461c-be07-bc54e581a699"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "High-concentration saline wastewater is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "High-concentration saline wastewater is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured brine leaving the reuse loop; apply only when brining is performed"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -791,14 +791,14 @@ process_inventory:
           name: "Rejected smoked octopus"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected smoked octopus is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Rejected smoked octopus is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus entering smoking."
           amount:
             expression: "measured off-specification smoked product leaving the route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared octopus entering smoking"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -809,14 +809,14 @@ process_inventory:
           name: "Wood ash from food-smoking smoke generation"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Wood ash from food-smoking smoke generation is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Wood ash from food-smoking smoke generation is recorded as one separate waste flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured ash removed; apply only to an on-site solid smoke fuel"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_smoked_route
@@ -828,14 +828,14 @@ process_inventory:
           name: "carbon dioxide (fossil), to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "carbon dioxide (fossil), to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "carbon dioxide (fossil), to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "fuel-specific calculation from each consumed fossil fuel; exclude biogenic carbon"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -847,14 +847,14 @@ process_inventory:
           name: "methane, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "methane, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "methane, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -866,14 +866,14 @@ process_inventory:
           name: "nitrous oxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "nitrous oxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "nitrous oxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -885,14 +885,14 @@ process_inventory:
           name: "nitrogen oxides, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "nitrogen oxides, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "nitrogen oxides, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured stack release or fuel- and equipment-specific calculation after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -905,14 +905,14 @@ process_inventory:
           name: "sulfur dioxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "sulfur dioxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "sulfur dioxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured stack release or fuel sulfur balance after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -925,14 +925,14 @@ process_inventory:
           name: "carbon monoxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "carbon monoxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "carbon monoxide, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured stack release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -945,14 +945,14 @@ process_inventory:
           name: "particles, PM2.5, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "particles, PM2.5, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "particles, PM2.5, to air, declared compartment is recorded as one separate elementary flow leaving Salting, smoking and route cooling. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg smoked octopus output."
           amount:
             expression: "measured stack release or equipment-specific calculation after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg smoked octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -969,14 +969,14 @@ process_inventory:
           name: "Prepared octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared octopus intermediate is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Prepared octopus intermediate is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured mass entering the dried route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -989,14 +989,14 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "submetered electricity for dryer, fans, pumps, conveyors and controls"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dried_route
@@ -1009,14 +1009,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Steam is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Steam is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "metered 11.0 MPaG steam crossing the dryer boundary; apply only when this verified grade is supplied"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dried_route
@@ -1029,14 +1029,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "natural gas in the gaseous state is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "natural gas in the gaseous state is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured natural gas combusted for drying; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -1049,14 +1049,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Diesel fuel is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Diesel fuel is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured diesel combusted for drying; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -1069,14 +1069,14 @@ process_inventory:
           flow_ref:
             uuid: "d54ae71a-1245-4e3f-b694-dbf2b22bbf7d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Liquefied petroleum gas is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Liquefied petroleum gas is recorded as one separate product flow entering Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured LPG combusted for drying; apply only when this fuel is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_combustion_fuels
@@ -1093,14 +1093,14 @@ process_inventory:
           name: "Dried octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Dried octopus intermediate is recorded as one separate product flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Dried octopus intermediate is recorded as one separate product flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured dried output before final packaging"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1112,14 +1112,14 @@ process_inventory:
           name: "Rejected dried octopus"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected dried octopus is recorded as one separate waste flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Rejected dried octopus is recorded as one separate waste flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus entering drying."
           amount:
             expression: "measured trims and off-specification product leaving the dried route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared octopus entering drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1131,14 +1131,14 @@ process_inventory:
           name: "water vapour, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "water vapour, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "water vapour, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "calculated from inlet and dried-product moisture balance, corrected for liquid losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_mass_balance
@@ -1151,14 +1151,14 @@ process_inventory:
           name: "carbon dioxide (fossil), to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "carbon dioxide (fossil), to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "carbon dioxide (fossil), to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "fuel-specific calculation from each consumed fossil fuel"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1170,14 +1170,14 @@ process_inventory:
           name: "methane, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "methane, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "methane, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1189,14 +1189,14 @@ process_inventory:
           name: "nitrous oxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "nitrous oxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "nitrous oxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1208,14 +1208,14 @@ process_inventory:
           name: "nitrogen oxides, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "nitrogen oxides, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "nitrogen oxides, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured stack release or fuel- and equipment-specific calculation after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1228,14 +1228,14 @@ process_inventory:
           name: "sulfur dioxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "sulfur dioxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "sulfur dioxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured stack release or fuel sulfur balance after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1248,14 +1248,14 @@ process_inventory:
           name: "carbon monoxide, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "carbon monoxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "carbon monoxide, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured stack release or fuel- and equipment-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1268,14 +1268,14 @@ process_inventory:
           name: "particles, PM2.5, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "particles, PM2.5, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "particles, PM2.5, to air, declared compartment is recorded as one separate elementary flow leaving Drying. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg dried octopus output."
           amount:
             expression: "measured stack release or equipment-specific calculation after controls"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dried octopus output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emissions
@@ -1292,14 +1292,14 @@ process_inventory:
           name: "Prepared octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared octopus intermediate is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Prepared octopus intermediate is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured mass entering the salted or in-brine route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1312,14 +1312,14 @@ process_inventory:
           flow_ref:
             uuid: "3a5fa711-4648-4d58-b94d-67b79e7476c7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Salt is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Salt is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured salt issued to the actual dry-salting or brine recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_salted_brined_route
@@ -1333,14 +1333,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Process Water is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Process Water is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "metered new water used in the actual recipe or rinse; do not double count purchased brine"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_salted_brined_route
@@ -1351,14 +1351,14 @@ process_inventory:
           name: "Food-grade sodium chloride brine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Food-grade sodium chloride brine is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Food-grade sodium chloride brine is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured brine contacting product; separately reconcile salt and water used on site"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_salted_brined_route
@@ -1370,14 +1370,14 @@ process_inventory:
           name: "Food-grade acetic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Food-grade acetic acid is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Food-grade acetic acid is recorded as one separate product flow entering Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured recipe quantity; apply only when acetic acid is actually used and list every other additive in its own atomic row"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_salted_brined_route
@@ -1394,14 +1394,14 @@ process_inventory:
           name: "Salted octopus intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Salted octopus intermediate is recorded as one separate product flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Salted octopus intermediate is recorded as one separate product flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured output; apply only to primary route salted"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1412,14 +1412,14 @@ process_inventory:
           name: "Octopus in brine intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Octopus in brine intermediate is recorded as one separate product flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Octopus in brine intermediate is recorded as one separate product flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per production lot."
           amount:
             expression: "measured drained octopus output; apply only to primary route in_brine"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1433,14 +1433,14 @@ process_inventory:
           flow_ref:
             uuid: "76ab69b6-6fa7-461c-be07-bc54e581a699"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "High-concentration saline wastewater is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "High-concentration saline wastewater is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured brine leaving the reuse loop for treatment or disposal"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1451,14 +1451,14 @@ process_inventory:
           name: "Rejected salted or brined octopus"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected salted or brined octopus is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Rejected salted or brined octopus is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg prepared octopus entering the route."
           amount:
             expression: "measured product loss and off-specification octopus by route and disposition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared octopus entering the route"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_mass_balance
@@ -1469,14 +1469,14 @@ process_inventory:
           name: "Untreated seafood-processing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Untreated seafood-processing wastewater is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Untreated seafood-processing wastewater is recorded as one separate waste flow leaving Salting or brine packing. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg route output."
           amount:
             expression: "measured non-brine wash and rinse wastewater sent to the declared treatment destination"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg route output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater
@@ -1499,7 +1499,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1517,7 +1517,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1535,7 +1535,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1553,7 +1553,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1571,7 +1571,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1591,7 +1591,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1611,7 +1611,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1629,7 +1629,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1647,7 +1647,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1661,13 +1661,13 @@ process_inventory:
           flow_ref:
             uuid: "50657322-939c-4829-a87b-47c093bfa6a7"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / kWh"
-          description: "Alternating current is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Alternating current is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg reference product for represented storage duration."
           amount:
             expression: "metered storage electricity allocated by temperature-zone occupied mass-time"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per kg reference product for represented storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1681,13 +1681,13 @@ process_inventory:
           flow_ref:
             uuid: "6928be4f-282b-4448-8f2a-f8c746621303"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Ammonia, anhydrous, liquid is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Ammonia, anhydrous, liquid is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg reference product for represented storage duration."
           amount:
             expression: "ledgered make-up assigned to storage; apply only to verified R717 systems"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg reference product for represented storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -1701,13 +1701,13 @@ process_inventory:
           flow_ref:
             uuid: "76513c71-a148-484e-865f-2ab54afb4331"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Refrigerant R404A is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Refrigerant R404A is recorded as one separate product flow entering Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg reference product for represented storage duration."
           amount:
             expression: "ledgered make-up assigned to storage; apply only to verified R404A systems"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per kg reference product for represented storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -1726,14 +1726,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "5c8cdbc1-2f53-47ac-aa4a-e44125c18761"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Octopus, frozen, smoked, dried, salted or in brine is recorded as one separate product flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Octopus, frozen, smoked, dried, salted or in brine is recorded as one separate product flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Output measurement — exactly 1 kg after applicable net, deglazed or drained normalization; modelling identity, not an empirical range."
           amount:
-            expression: "exactly 1 kg after applicable net, deglazed or drained normalization; modelling identity, not an empirical range"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1752,7 +1752,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1770,7 +1770,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1788,7 +1788,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1806,7 +1806,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1819,13 +1819,13 @@ process_inventory:
           name: "Ammonia (R717), to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Ammonia (R717), to air, declared compartment is recorded as one separate elementary flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Ammonia (R717), to air, declared compartment is recorded as one separate elementary flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg reference product for represented storage duration."
           amount:
             expression: "refrigerant mass balance or measured release; apply only to R717 storage systems"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per kg reference product for represented storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1837,13 +1837,13 @@ process_inventory:
           name: "Refrigerant R404A, to air, declared compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Refrigerant R404A, to air, declared compartment is recorded as one separate elementary flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below."
+          description: "Refrigerant R404A, to air, declared compartment is recorded as one separate elementary flow leaving Packaging and route-required storage. Its quantity is obtained using the row-specific amount rule and collection protocol below. Source basis — per kg reference product for represented storage duration."
           amount:
             expression: "refrigerant mass balance or measured release; apply only to R404A storage systems"
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per kg reference product for represented storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1867,7 +1867,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1886,7 +1886,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1904,7 +1904,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1922,7 +1922,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1942,7 +1942,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1962,7 +1962,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1982,7 +1982,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2006,7 +2006,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2024,7 +2024,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2043,7 +2043,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2062,7 +2062,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2081,7 +2081,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2100,7 +2100,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2119,7 +2119,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2138,7 +2138,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2169,156 +2169,156 @@ dataset_production:
       flow_role: "each octopus input, intermediate, saleable output, loss, reject and rework row"
       record_type: "scales, batch sheets, moisture and disposition records"
       raw_fields: "lot_id; route; species; incoming_state; gross_mass; tare_mass; intermediate_mass; final_mass; glaze_mass; drained_mass; moisture; reject_mass; rework_mass"
-      collection_method: "Calibrated weighing and route-specific lot reconciliation."
+      collection_method: "Calibrated weighing and route-specific lot reconciliation. Close each route separately and normalize to qualified saleable mass."
       unit: "kg; percent"
       frequency: "each lot"
       temporal_coverage: "Full representative period."
       site_scope: "Every represented line and site."
-      aggregation_rule: "Close each route separately and normalize to qualified saleable mass."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, lot traceability and signed reconciliation."
     - protocol_id: cp_common_inputs
       process_id: "common_preparation"
       flow_role: "ice, liquid water, electricity, each cleaner and each disinfectant"
       record_type: "meters, invoices, production and issue logs"
       raw_fields: "lot_id; flow_id; quantity; active_fraction; unit; meter_start; meter_end; stock_start; stock_end; assigned_process"
-      collection_method: "Meter or reconcile each atomic input separately and prevent double counting with facility sanitation."
+      collection_method: "Meter or reconcile each atomic input separately and prevent double counting with facility sanitation. Normalize to prepared output without combining ice, water, electricity or chemicals."
       unit: "kg; kWh"
       frequency: "per lot or monthly with traceable allocation"
       temporal_coverage: "Same period as mass balance."
       site_scope: "All preparation lines."
-      aggregation_rule: "Normalize to prepared output without combining ice, water, electricity or chemicals."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, active-fraction record and stock/invoice reconciliation."
     - protocol_id: cp_frozen_route
       process_id: "frozen_route"
       flow_role: "glaze water, freezing electricity, holding electricity and freezing loss"
       record_type: "meters, glaze records, freezer and cold-room logs"
       raw_fields: "lot_id; freezer_id; water; electricity; temperature; start_time; end_time; product_mass; loss_mass"
-      collection_method: "Direct meter or engineering allocation by documented equipment time and mass-time."
+      collection_method: "Direct meter or engineering allocation by documented equipment time and mass-time. Keep freezing and holding electricity separate."
       unit: "kg; kWh; degree Celsius; hour"
       frequency: "each lot and monthly reconciliation"
       temporal_coverage: "Same period as mass balance."
       site_scope: "All freezers and pre-packaging cold rooms."
-      aggregation_rule: "Keep freezing and holding electricity separate."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration and temperature-log completeness."
     - protocol_id: cp_smoked_route
       process_id: "smoked_route"
       flow_role: "salt, brine, water, wood chips, electricity, steam, ash and smoke-route residues"
       record_type: "recipes, meters, issue and stack records"
       raw_fields: "lot_id; salt; brine; water; wood_species; wood_moisture; electricity; steam; ash; process_time; temperature"
-      collection_method: "Reconcile each material and utility separately by lot."
+      collection_method: "Reconcile each material and utility separately by lot. Do not combine smoke material, electricity, steam or fuel."
       unit: "kg; kWh; hour; degree Celsius"
       frequency: "each lot"
       temporal_coverage: "Same period as mass balance."
       site_scope: "Every smoking line."
-      aggregation_rule: "Do not combine smoke material, electricity, steam or fuel."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved recipe, meter calibration and material ledger."
     - protocol_id: cp_dried_route
       process_id: "dried_route"
       flow_role: "drying electricity, steam, moisture and rejects"
       record_type: "meters, moisture tests, dryer and batch logs"
       raw_fields: "lot_id; inlet_mass; outlet_mass; inlet_moisture; outlet_moisture; electricity; steam; time; temperature; reject_mass"
-      collection_method: "Meter utilities and close a moisture balance by lot."
+      collection_method: "Meter utilities and close a moisture balance by lot. Calculate removed water from compatible moisture measurements."
       unit: "kg; kWh; percent"
       frequency: "each lot"
       temporal_coverage: "Same period as mass balance."
       site_scope: "Every dryer."
-      aggregation_rule: "Calculate removed water from compatible moisture measurements."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter and moisture-method QA."
     - protocol_id: cp_salted_brined_route
       process_id: "salted_brined_route"
       flow_role: "salt, water, brine and each additive"
       record_type: "recipes, scales, meters and issue records"
       raw_fields: "lot_id; route; ingredient_id; quantity; concentration; returned_quantity; reused_brine"
-      collection_method: "Reconcile each ingredient and brine loop separately."
+      collection_method: "Reconcile each ingredient and brine loop separately. Never combine additives or net discharged brine from input."
       unit: "kg; percent"
       frequency: "each lot"
       temporal_coverage: "Same period as mass balance."
       site_scope: "Every salting/brining line."
-      aggregation_rule: "Never combine additives or net discharged brine from input."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Recipe approval and scale/meter calibration."
     - protocol_id: cp_combustion_fuels
       process_id: "smoked_route_dried_route"
       flow_role: "natural gas, diesel and LPG"
       record_type: "fuel meters, invoices, tank and cylinder ledgers"
       raw_fields: "equipment_id; fuel_id; quantity; unit; stock_start; stock_end; net_calorific_value; operating_time"
-      collection_method: "Reconcile each actual fuel separately to equipment and route."
+      collection_method: "Reconcile each actual fuel separately to equipment and route. No generic thermal-energy or combined-fuel row."
       unit: "kg; MJ"
       frequency: "monthly with lot allocation"
       temporal_coverage: "Same period as route production."
       site_scope: "Every on-site combustion source."
-      aggregation_rule: "No generic thermal-energy or combined-fuel row."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter, invoice and stock reconciliation."
     - protocol_id: cp_combustion_emissions
       process_id: "smoked_route_dried_route"
       flow_role: "CO2, CH4, N2O, NOx, SO2, CO and PM2.5"
       record_type: "stack monitoring and fuel-specific calculations"
       raw_fields: "source_id; pollutant; measured_concentration; gas_flow; fuel_quantity; factor; factor_source; control_efficiency"
-      collection_method: "Prefer source-specific monitoring; otherwise use documented fuel- and equipment-specific factors."
+      collection_method: "Prefer source-specific monitoring; otherwise use documented fuel- and equipment-specific factors. Calculate each pollutant separately after controls."
       unit: "kg"
       frequency: "monitoring campaign or monthly calculation"
       temporal_coverage: "Same period as fuel records."
       site_scope: "Every stack or direct smoke source."
-      aggregation_rule: "Calculate each pollutant separately after controls."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Monitoring QA, fuel specification and factor provenance."
     - protocol_id: cp_refrigerant_balance
       process_id: "frozen_route_packaging_storage"
       flow_role: "each refrigerant make-up and release"
       record_type: "refrigerant ledger and service records"
       raw_fields: "equipment_id; refrigerant_id; charge_start; purchases; additions; recovery; charge_end; measured_release"
-      collection_method: "Close a separate mass balance for each refrigerant identity and equipment group."
+      collection_method: "Close a separate mass balance for each refrigerant identity and equipment group. Never combine refrigerants or assume R717 and R404A both apply."
       unit: "kg"
       frequency: "each service event and annual closure"
       temporal_coverage: "Same period as product data."
       site_scope: "Every refrigeration system."
-      aggregation_rule: "Never combine refrigerants or assume R717 and R404A both apply."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Technician records and reconciled ledger."
     - protocol_id: cp_packaging_storage
       process_id: "packaging_storage"
       flow_role: "each packaging component, scrap, storage electricity and storage condition"
       record_type: "BOM, issue records, packed counts, warehouse meters and logs"
       raw_fields: "component_id; flow_uuid; mass; units; scrap; destination; stored_mass; temperature; start; end; electricity"
-      collection_method: "Reconcile each component separately and allocate storage electricity by compatible temperature-zone mass-time."
+      collection_method: "Reconcile each component separately and allocate storage electricity by compatible temperature-zone mass-time. No combined packaging-material or packaging-waste row."
       unit: "kg; kWh; day"
       frequency: "each campaign and monthly"
       temporal_coverage: "Same period as product data."
       site_scope: "All packaging lines and storage rooms."
-      aggregation_rule: "No combined packaging-material or packaging-waste row."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "BOM revision, stock reconciliation and temperature logs."
     - protocol_id: cp_wastewater
       process_id: "all_wastewater_generating_processes"
       flow_role: "each non-saline wastewater and spent-brine stream"
       record_type: "flow meters, batch and discharge records"
       raw_fields: "source_process; stream_id; volume; mass; salinity; chloride; destination; start; end"
-      collection_method: "Meter each saline and non-saline stream before mixing."
+      collection_method: "Meter each saline and non-saline stream before mixing. Keep brine separate from ordinary wastewater."
       unit: "m3; kg"
       frequency: "daily or per batch"
       temporal_coverage: "Same period as production."
       site_scope: "Every discharge point."
-      aggregation_rule: "Keep brine separate from ordinary wastewater."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration and destination documentation."
     - protocol_id: cp_sanitation_treatment
       process_id: "sanitation_wastewater"
       flow_role: "sanitation water, each chemical, electricity, effluent and sludge"
       record_type: "sanitation logs, chemical ledgers, meters and treatment records"
       raw_fields: "chemical_id; active_fraction; quantity; water; electricity; influent; effluent; sludge; dry_solids; destination"
-      collection_method: "Record each chemical and treatment output separately."
+      collection_method: "Record each chemical and treatment output separately. Normalize after reconciling stock and wastewater flow."
       unit: "kg; m3; kWh"
       frequency: "daily or sanitation event"
       temporal_coverage: "Same period as production."
       site_scope: "Whole represented facility."
-      aggregation_rule: "Normalize after reconciling stock and wastewater flow."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved sanitation schedule, meter and laboratory QA."
     - protocol_id: cp_effluent_quality
       process_id: "sanitation_wastewater"
       flow_role: "COD, BOD, TN, TP, TSS and chloride"
       record_type: "accredited sampling and laboratory records"
       raw_fields: "sample_id; point; date; flow; parameter; concentration; method; detection_limit"
-      collection_method: "Pair representative concentration with same-period effluent flow."
+      collection_method: "Pair representative concentration with same-period effluent flow. pollutant load = concentration × compatible effluent volume."
       unit: "mg/L; m3"
       frequency: "permit/BAT-compatible frequency"
       temporal_coverage: "Same period as effluent flow."
       site_scope: "Final discharge and key treatment points."
-      aggregation_rule: "pollutant load = concentration × compatible effluent volume."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Chain of custody, method, blanks, calibration and accreditation."
   calculation_rules:
     - id: calc_reference_normalization
@@ -2373,6 +2373,15 @@ dataset_production:
       output: "kWh per kg for declared duration"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_route
       applies_to: "product and process"
@@ -2471,19 +2480,19 @@ data_sources:
     used_for: "Fuel-specific CO2, CH4 and N2O calculation method when source measurements are unavailable; no default factor is copied into this PCR."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:2b6066b3f73f401799034ae039c348161759c64a798afa47f203f17ab465848c"
+  source_sha256: "sha256:ade9d2c552305e0c1b10034656f523598c7c0ba7a2522fd707dd0a2e8375056c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4844"
+    - unit_id: "normative_4881"
       family: "system_boundary"
       span:
         start:
-          offset: 4844
-          line: 59
+          offset: 4881
+          line: 61
           column: 1
         end:
-          offset: 6950
-          line: 79
+          offset: 6987
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Octopus received at the processing facility, with supplier, origin, species or commercial designation, fresh/chilled/frozen state, temperature, form, and accepted mass recorded. |\n| starting_condition_role | Purchased octopus input to gate-to-gate preparation, preservation, packaging, storage, sanitation, and on-site wastewater treatment. |\n| product_classification_scope | Finished reference product is CPC 3.0 21267; incoming fresh/chilled octopus is an upstream input. |\n| recursive_input_rule | Record a purchased CPC 21267 intermediate with its own upstream dataset and do not reconstruct its earlier preservation burdens inside this foreground package. |\n| upstream_dataset_requirement | Require upstream datasets for every purchased product input, utility, fuel, chemical, refrigerant, smoke material, and packaging component. |\n| disclosure | Disclose facility, period, route, species, incoming state, product form, yield, route equipment, actual fuels and refrigerants, packaging, storage, wastewater destination, and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_gate` | foreground production | Include common preparation, exactly one primary preservation route, packaging, gate storage, sanitation, and on-site wastewater treatment actually performed. | `codex-cxc-52-2003`; `eu-pef-2021-2279` |\n| `sb_route_exclusivity` | preservation | Include only the declared route and its actual integral substeps, fuels, refrigerants, materials, wastes, and direct emissions. | `codex-cxc-52-2003`; `codex-cxc-68-2009` |\n| `sb_complete_inventory` | all included processes | Keep every material, energy carrier, packaging component, waste, wastewater stream, and elementary emission as a separate exchange. | `eu-fdm-bat-2019-2031`; `eu-pef-2021-2279` |\n| `sb_upstream_inputs` | purchased inputs | Keep capture/aquaculture outside the foreground boundary but link an upstream dataset for each purchased input. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2502,12 +2511,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4844
-              line: 59
+              offset: 4881
+              line: 61
               column: 1
             end:
-              offset: 4865
-              line: 59
+              offset: 4902
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2522,16 +2531,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_88742"
+    - unit_id: "normative_91694"
       family: "allocation"
       span:
         start:
-          offset: 88742
-          line: 1628
+          offset: 91694
+          line: 1774
           column: 1
         end:
-          offset: 89450
-          line: 1636
+          offset: 92402
+          line: 1782
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid` | shared or multi-output processes | First avoid allocation by route subdivision and direct metering of each named input, waste and emission. | `eu-pef-2021-2279` |\n| `alloc_physical` | unavoidable shared operations | Use a documented physical causal relation, such as occupied mass-time for a common temperature zone, when subdivision is impossible. | `eu-pef-2021-2279` |\n| `alloc_economic_last_resort` | co-products without defensible physical relation | Use economic allocation only as a last resort and disclose market, price period and sensitivity. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2550,12 +2559,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 88742
-              line: 1628
+              offset: 91694
+              line: 1774
               column: 1
             end:
-              offset: 88782
-              line: 1628
+              offset: 91734
+              line: 1774
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2570,16 +2579,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_100130"
+    - unit_id: "normative_103933"
       family: "validation"
       span:
         start:
-          offset: 100130
-          line: 1677
+          offset: 103933
+          line: 1824
           column: 1
         end:
-          offset: 101980
-          line: 1690
+          offset: 105783
+          line: 1837
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | Require product UUID `5c8cdbc1-2f53-47ac-aa4a-e44125c18761`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, kg, and reference amount 1. | `unstats-cpc-v3-2025` |\n| `val_route_one_of` | route | Require exactly one of `frozen`, `smoked`, `dried`, `salted`, or `in_brine`; reject application of all route rows. | `codex-cxc-52-2003` |\n| `val_route_completeness` | applicable route | Require every applicable named material, electricity row, steam row, actual fuel, refrigerant, waste, product loss and direct pollutant; accept non-applicability only with process evidence. | `codex-cxc-52-2003`; `codex-cxc-68-2009`; `eu-pef-2021-2279` |\n| `val_no_collection_flows` | inventory | Reject a selected flow that is a plural collection, carrier list, material list, utility list, input/output placeholder, or selector instruction. | `eu-pef-2021-2279` |\n| `val_refrigerant_pairing` | freezing and storage | For each actual refrigerant require separate make-up and release rows; do not imply R717 and R404A are both used. | `eu-pef-2021-2279` |\n| `val_wastewater_pollutants` | on-site treatment and discharge | Require separate wastewater, brine, sludge, COD, BOD, TN, TP, TSS and applicable chloride records with sampling point and destination. | `eu-fdm-bat-2019-2031` |\n| `val_mass_balance` | each lot or period | Reconcile inputs, route output, loss, reject, moisture, glaze and brine changes and disclose unexplained imbalance. | `codex-cxc-52-2003` |\n| `val_range_evidence` | any authored range | Reject equal lower/upper empirical ranges and any inferred external range lacking at least two independent, original, boundary-compatible sources. |  |\n\n"
       headings:
@@ -2598,12 +2607,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 100130
-              line: 1677
+              offset: 103933
+              line: 1824
               column: 1
             end:
-              offset: 100152
-              line: 1677
+              offset: 103955
+              line: 1824
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2622,246 +2631,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 6072
-          line: 74
+          offset: 6109
+          line: 76
           column: 1
         end:
-          offset: 6322
-          line: 74
+          offset: 6359
+          line: 76
           column: 251
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 6323
-          line: 75
+          offset: 6360
+          line: 77
           column: 1
         end:
-          offset: 6537
-          line: 75
+          offset: 6574
+          line: 77
           column: 215
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_complete_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 6538
-          line: 76
+          offset: 6575
+          line: 78
           column: 1
         end:
-          offset: 6769
-          line: 76
+          offset: 6806
+          line: 78
           column: 232
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 6770
-          line: 77
+          offset: 6807
+          line: 79
           column: 1
         end:
-          offset: 6948
-          line: 77
+          offset: 6985
+          line: 79
           column: 179
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_88742"
+      unit_id: "normative_91694"
       source_span:
         start:
-          offset: 88855
-          line: 1632
+          offset: 91807
+          line: 1778
           column: 1
         end:
-          offset: 89035
-          line: 1632
+          offset: 91987
+          line: 1778
           column: 181
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_physical"
       identity_kind: "explicit"
-      unit_id: "normative_88742"
+      unit_id: "normative_91694"
       source_span:
         start:
-          offset: 89036
-          line: 1633
+          offset: 91988
+          line: 1779
           column: 1
         end:
-          offset: 89244
-          line: 1633
+          offset: 92196
+          line: 1779
           column: 209
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_economic_last_resort"
       identity_kind: "explicit"
-      unit_id: "normative_88742"
+      unit_id: "normative_91694"
       source_span:
         start:
-          offset: 89245
-          line: 1634
+          offset: 92197
+          line: 1780
           column: 1
         end:
-          offset: 89448
-          line: 1634
+          offset: 92400
+          line: 1780
           column: 204
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 100225
-          line: 1681
+          offset: 104028
+          line: 1828
           column: 1
         end:
-          offset: 100494
-          line: 1681
+          offset: 104297
+          line: 1828
           column: 270
     - pointer: "/validation_rules/1"
       rule_id: "val_route_one_of"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 100495
-          line: 1682
+          offset: 104298
+          line: 1829
           column: 1
         end:
-          offset: 100664
-          line: 1682
+          offset: 104467
+          line: 1829
           column: 170
     - pointer: "/validation_rules/2"
       rule_id: "val_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 100665
-          line: 1683
+          offset: 104468
+          line: 1830
           column: 1
         end:
-          offset: 100967
-          line: 1683
+          offset: 104770
+          line: 1830
           column: 303
     - pointer: "/validation_rules/3"
       rule_id: "val_no_collection_flows"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 100968
-          line: 1684
+          offset: 104771
+          line: 1831
           column: 1
         end:
-          offset: 101178
-          line: 1684
+          offset: 104981
+          line: 1831
           column: 211
     - pointer: "/validation_rules/4"
       rule_id: "val_refrigerant_pairing"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 101179
-          line: 1685
+          offset: 104982
+          line: 1832
           column: 1
         end:
-          offset: 101368
-          line: 1685
+          offset: 105171
+          line: 1832
           column: 190
     - pointer: "/validation_rules/5"
       rule_id: "val_wastewater_pollutants"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 101369
-          line: 1686
+          offset: 105172
+          line: 1833
           column: 1
         end:
-          offset: 101596
-          line: 1686
+          offset: 105399
+          line: 1833
           column: 228
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 101597
-          line: 1687
+          offset: 105400
+          line: 1834
           column: 1
         end:
-          offset: 101780
-          line: 1687
+          offset: 105583
+          line: 1834
           column: 184
     - pointer: "/validation_rules/7"
       rule_id: "val_range_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 101781
-          line: 1688
+          offset: 105584
+          line: 1835
           column: 1
         end:
-          offset: 101978
-          line: 1688
+          offset: 105781
+          line: 1835
           column: 198
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 4844
-          line: 59
+          offset: 4881
+          line: 61
           column: 1
         end:
-          offset: 4865
-          line: 59
+          offset: 4902
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4844"
+      unit_id: "normative_4881"
       source_span:
         start:
-          offset: 4893
-          line: 63
+          offset: 4930
+          line: 65
           column: 1
         end:
-          offset: 5999
-          line: 70
+          offset: 6036
+          line: 72
           column: 205
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_88742"
+      unit_id: "normative_91694"
       source_span:
         start:
-          offset: 88742
-          line: 1628
+          offset: 91694
+          line: 1774
           column: 1
         end:
-          offset: 88782
-          line: 1628
+          offset: 91734
+          line: 1774
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_100130"
+      unit_id: "normative_103933"
       source_span:
         start:
-          offset: 100130
-          line: 1677
+          offset: 103933
+          line: 1824
           column: 1
         end:
-          offset: 100152
-          line: 1677
+          offset: 103955
+          line: 1824
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2870,5 +2879,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:2b6066b3f73f401799034ae039c348161759c64a798afa47f203f17ab465848c"
-  generated_content_sha256: "sha256:1dfcb52273f4a75ed3402fed09afe7ef4cdc0eadbe5e127216463c1257ab2a51"
+    sha256: "sha256:ade9d2c552305e0c1b10034656f523598c7c0ba7a2522fd707dd0a2e8375056c"
+  generated_content_sha256: "sha256:50045f65f45a1b03ea1fe42041b8da04367b6709086f5519cc5fcb2bd1eeb2ce"

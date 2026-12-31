@@ -37,7 +37,7 @@ Agricultural cultivation, harvested-pea transport to the factory, manufacture of
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net frozen peas |
+| Reference amount | 1 |
 | Reference product flow | Peas, frozen `7ee41d34-76b1-42c5-8f39-c3cdae327118` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Agricultural cultivation, harvested-pea transport to the factory, manufacture of
 | Required qualifiers | pea species and declared variety or type; sized or unsized and declared size class; IQF or block-frozen presentation; ingredient and additive statement; applicable grade or quality specification; bulk or packaging format; net-mass basis; fresh-pea input state at receipt; production geography and period; freezing technology; product release temperature; on-site frozen-storage duration; foreground allocation method; cold-chain boundary |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, the product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Quantity basis — 1 kg net frozen peas
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record the as-received fresh pea mass crossing the site gate, including pods onl
 - Amount rule: measured accepted and rejected receipt mass attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -120,13 +122,15 @@ Record the as-received fresh pea mass crossing the site gate, including pods onl
 
 Record net purchased water used for washing, fluming and preparation; meter recirculated water separately without counting it again as a purchased input.
 
+Source basis — per 1,000 kg raw peas processed.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered or invoice-reconciled net water supplied to preparation, allocated by process meter or documented engineering calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg raw peas processed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_metering`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -144,13 +148,15 @@ Record net purchased water used for washing, fluming and preparation; meter reci
 
 Record electricity for conveyors, shellers, sorters, washers and preparation equipment.
 
+Source basis — per 1,000 kg frozen peas produced.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or operating-hours multiplied by measured equipment demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg frozen peas produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -181,7 +187,7 @@ Record peas accepted after shelling, cleaning, sorting and washing as the interm
 - Amount rule: measured transfer mass or fresh-pea input minus measured preparation rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -198,7 +204,7 @@ Record pods, stones, soil, foreign plant material and peas rejected during prepa
 - Amount rule: measured reject mass by destination; do not subtract saleable material without applying the allocation rules
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_wastewater`
@@ -229,7 +235,7 @@ Record the transferred prepared-pea mass without creating a second upstream burd
 - Amount rule: equal to `prepared_peas_output` after documented transfer losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -239,13 +245,15 @@ Record the transferred prepared-pea mass without creating a second upstream burd
 
 Record purchased steam, fuel or heat used to achieve the validated blanching schedule, keeping each carrier separate.
 
+Source basis — per 1 kg cooled blanched peas.
+
 - Selected flow: Purchased steam, fuel or heat
 - Flow property / unit: Energy or Mass / MJ, kWh, or kg
 - Amount rule: metered carrier use or calculated use from boiler fuel and documented efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cooled blanched peas
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `codex-cxc-8-1976`; `eu-jrc-fdm-bref-2019`
@@ -262,13 +270,15 @@ Record purchased steam, fuel or heat used to achieve the validated blanching sch
 
 Record electricity for blancher drives, pumps, fans and process cooling assigned to this stage.
 
+Source basis — per 1,000 kg frozen peas produced.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or operating-hours multiplied by measured equipment demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg frozen peas produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -299,7 +309,7 @@ Record peas after the validated blanching schedule, cooling and draining, immedi
 - Amount rule: measured transfer mass; reconcile with prepared-pea mass, removed solids and wastewater-associated product loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -311,13 +321,15 @@ Record peas after the validated blanching schedule, cooling and draining, immedi
 
 Record discharged blanching and cooling water after internal reuse, together with treatment destination and available load indicators.
 
+Source basis — per 1,000 kg frozen peas produced.
+
 - Selected flow: Food-processing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume allocated to the lot; retain BOD, COD, suspended-solids, nitrogen and phosphorus analyses when available
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg frozen peas produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_wastewater`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -347,7 +359,7 @@ Record the drained, cooled peas transferred to the quick-freezing equipment.
 - Amount rule: equal to `cooled_blanched_peas` after documented transfer loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -357,13 +369,15 @@ Record the drained, cooled peas transferred to the quick-freezing equipment.
 
 Record electricity for the freezing system, fans, conveyors, pumps and assigned defrost operation, net of separately recorded cold-storage electricity.
 
+Source basis — per 1,000 kg frozen peas at freezer exit.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or allocated compressor-system electricity using documented operating data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg frozen peas at freezer exit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
 - Sources: `eu-jrc-fdm-bref-2019`
@@ -386,7 +400,7 @@ Record refrigerant purchased or added to systems serving freezing and on-site co
 - Amount rule: beginning inventory plus purchases minus ending inventory and documented recovery, allocated between freezing and storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -417,7 +431,7 @@ Record frozen peas only after the thermal-centre temperature reaches -18 °C or 
 - Amount rule: measured net frozen-pea mass transferred to inspection and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -436,7 +450,7 @@ Record verified leakage by refrigerant species; do not report total make-up as a
 - Amount rule: refrigerant mass balance minus documented recovery and retained inventory, allocated to the production period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
@@ -465,7 +479,7 @@ Record the transfer from quick freezing without adding another upstream product 
 - Amount rule: equal to `frozen_peas_bulk` after documented transfer losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lot_mass_quality`
@@ -480,7 +494,7 @@ Record primary, secondary and tertiary packaging by material and mass, including
 - Amount rule: purchase or bill-of-material mass adjusted for inventory change and allocated to packed net product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -498,12 +512,14 @@ Record primary, secondary and tertiary packaging by material and mass, including
 
 Record electricity attributable to on-site storage between freezer exit and factory release using volume, pallet-space, mass-time or direct submetering.
 
+Source basis — per m3 occupied cold-storage volume per year.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use or documented allocation from cold-store electricity, occupied volume and storage duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 occupied cold-storage volume per year
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_temperature_storage`
@@ -530,12 +546,14 @@ Record electricity attributable to on-site storage between freezer exit and fact
 
 This is the packaged or declared bulk frozen-pea output that realizes the functional unit at factory cold-store release.
 
+Output measurement — exactly 1 kg net product after normalization; packaging excluded.
+
 - Selected flow: Peas, frozen `7ee41d34-76b1-42c5-8f39-c3cdae327118`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net product after normalization; packaging excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `codex-cxs-320-2015`; `eu-pef-2021-2279`
@@ -551,7 +569,7 @@ Record damaged packaging, off-specification peas and spillages by material and d
 - Amount rule: measured reject mass minus documented internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen peas released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_wastewater`
@@ -582,13 +600,13 @@ Record damaged packaging, off-specification peas and spillages by material and d
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_quality` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | Pea inputs, intermediates, final output and product quality | Scale tickets, batch records and laboratory or quality-control records | lot_id; timestamp; gross_mass; tare_mass; net_mass; process_point; supplier; pea_type; size_grade; reject_reason; blanch_schedule; freezer_exit_temperature; final_grade | Calibrated scales and documented sampling or release tests linked by lot | kg; °C; min | Each lot and each material transfer | Full declared production campaign; aggregate no less than one complete representative campaign | All foreground lines and storage locations represented by the dataset | Sum compatible net masses; retain lot traceability; calculate mass-weighted values per kg released product | Calibration records; tare checks; sampling plan; release authorization; outlier log |
-| `cp_water_metering` | `pea_receipt_preparation`; `blanching_cooling` | Purchased, reused and discharged water | Meter logs, invoices and reuse-loop records | meter_id; opening_reading; closing_reading; timestamp; process_area; reuse_volume; downtime; production_mass | Calibrated meters reconciled to invoices; estimate only with documented engineering calculation | m3 | Daily or per batch, reconciled monthly | Same period as production data | Site and process-area meters covering washing, blanching, cooling and sanitation | Net purchased water equals gross supply minus documented non-production uses; internal reuse reported separately | Meter calibration; invoice reconciliation; missing-data log |
-| `cp_energy_metering` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | Electricity and thermal-energy carriers | Submeters, fuel invoices, boiler and equipment logs | carrier; meter_id; opening_reading; closing_reading; fuel_mass_or_volume; steam_mass; operating_hours; equipment_power; production_mass | Carrier-specific meter or invoice reconciliation; engineering calculation only where submetering is absent | kWh; MJ; kg; m3 | Continuous or daily, reconciled monthly | Same period as production data and seasonal campaign | All processing, refrigeration, storage and shared utilities assigned to the declared site | Preserve carrier; subtract documented non-production use; allocate shared loads by causal driver | Meter calibration; invoice reconciliation; equipment run logs; conversion-factor source |
-| `cp_waste_wastewater` | `pea_receipt_preparation`; `blanching_cooling`; `packing_cold_storage` | Solid residues, rejects, packaging waste and wastewater | Weighbridge tickets, waste manifests, discharge meters and laboratory results | waste_type; mass; volume; destination; regulatory_status; rework_mass; BOD; COD; TSS; nitrogen; phosphorus; sampling_time | Weighing and metering by stream; laboratory analysis under the site's applicable method | kg; m3; mg/L | Each shipment or continuous discharge with representative sampling | Same period as production data | All on-site waste and wastewater outlets | Sum by stream and destination; exclude documented internal rework from outgoing waste | Scale and meter checks; manifests; laboratory reports; chain of custody |
-| `cp_refrigerant_inventory` | `quick_freezing`; `packing_cold_storage` | Refrigerant make-up, recovery and release | Refrigerant inventory, purchase, maintenance and recovery records | refrigerant_species; opening_inventory; purchases; additions; recovered_mass; closing_inventory; equipment_id; service_date | Annual or campaign mass balance by refrigerant species and equipment system | kg | Each service event; reconciled annually or per complete campaign | Same period as production data, including shutdown service | All refrigeration equipment serving freezing and on-site storage | Release equals opening plus purchases minus closing inventory and documented recovery, with unexplained imbalance disclosed | Certified service records; cylinder weights; inventory reconciliation |
-| `cp_packaging_records` | `packing_cold_storage` | Packaging material inputs | Bills of materials, purchase and inventory records | packaging_format; material; unit_mass; units_used; opening_stock; purchases; closing_stock; packed_product_mass | Verified bill of materials reconciled to stock change | kg | Each packaging format; reconciled monthly | Same period as production data | All primary, secondary and attributable tertiary packaging | Material mass per kg net packed product; bulk unpackaged product reported as zero with evidence | Supplier specification; sample weigh checks; stock reconciliation |
-| `cp_temperature_storage` | `quick_freezing`; `packing_cold_storage` | Freezer completion, cold-store temperature and storage electricity allocation | Product-probe readings, continuous logger data and warehouse records | lot_id; probe_id; location; timestamp; product_temperature; store_temperature; pallet_days; occupied_volume; electricity; alarms; corrective_action | Validated temperature probes and continuous cold-store monitoring linked to inventory movements | °C; day; m3; kWh | Each lot at freezer exit; continuous storage monitoring | Entire on-site storage period for included lots | Freezer exits and all cold rooms used by the dataset | Calculate mass- or volume-time-weighted storage demand; retain excursions separately | Probe calibration; logger completeness; alarm and corrective-action records |
+| `cp_lot_mass_quality` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | Pea inputs, intermediates, final output and product quality | Scale tickets, batch records and laboratory or quality-control records | lot_id; timestamp; gross_mass; tare_mass; net_mass; process_point; supplier; pea_type; size_grade; reject_reason; blanch_schedule; freezer_exit_temperature; final_grade | Calibrated scales and documented sampling or release tests linked by lot. Sum compatible net masses; retain lot traceability; calculate mass-weighted values per kg released product | kg; °C; min | Each lot and each material transfer | Full declared production campaign; aggregate no less than one complete representative campaign | All foreground lines and storage locations represented by the dataset | per 1 kg reference flow | Calibration records; tare checks; sampling plan; release authorization; outlier log |
+| `cp_water_metering` | `pea_receipt_preparation`; `blanching_cooling` | Purchased, reused and discharged water | Meter logs, invoices and reuse-loop records | meter_id; opening_reading; closing_reading; timestamp; process_area; reuse_volume; downtime; production_mass | Calibrated meters reconciled to invoices; estimate only with documented engineering calculation. Net purchased water equals gross supply minus documented non-production uses; internal reuse reported separately | m3 | Daily or per batch, reconciled monthly | Same period as production data | Site and process-area meters covering washing, blanching, cooling and sanitation | per 1 kg reference flow | Meter calibration; invoice reconciliation; missing-data log |
+| `cp_energy_metering` | `pea_receipt_preparation`; `blanching_cooling`; `quick_freezing`; `packing_cold_storage` | Electricity and thermal-energy carriers | Submeters, fuel invoices, boiler and equipment logs | carrier; meter_id; opening_reading; closing_reading; fuel_mass_or_volume; steam_mass; operating_hours; equipment_power; production_mass | Carrier-specific meter or invoice reconciliation; engineering calculation only where submetering is absent. Preserve carrier; subtract documented non-production use; allocate shared loads by causal driver | kWh; MJ; kg; m3 | Continuous or daily, reconciled monthly | Same period as production data and seasonal campaign | All processing, refrigeration, storage and shared utilities assigned to the declared site | per 1 kg reference flow | Meter calibration; invoice reconciliation; equipment run logs; conversion-factor source |
+| `cp_waste_wastewater` | `pea_receipt_preparation`; `blanching_cooling`; `packing_cold_storage` | Solid residues, rejects, packaging waste and wastewater | Weighbridge tickets, waste manifests, discharge meters and laboratory results | waste_type; mass; volume; destination; regulatory_status; rework_mass; BOD; COD; TSS; nitrogen; phosphorus; sampling_time | Weighing and metering by stream; laboratory analysis under the site's applicable method. Sum by stream and destination; exclude documented internal rework from outgoing waste | kg; m3; mg/L | Each shipment or continuous discharge with representative sampling | Same period as production data | All on-site waste and wastewater outlets | per 1 kg reference flow | Scale and meter checks; manifests; laboratory reports; chain of custody |
+| `cp_refrigerant_inventory` | `quick_freezing`; `packing_cold_storage` | Refrigerant make-up, recovery and release | Refrigerant inventory, purchase, maintenance and recovery records | refrigerant_species; opening_inventory; purchases; additions; recovered_mass; closing_inventory; equipment_id; service_date | Annual or campaign mass balance by refrigerant species and equipment system. Release equals opening plus purchases minus closing inventory and documented recovery, with unexplained imbalance disclosed | kg | Each service event; reconciled annually or per complete campaign | Same period as production data, including shutdown service | All refrigeration equipment serving freezing and on-site storage | per 1 kg reference flow | Certified service records; cylinder weights; inventory reconciliation |
+| `cp_packaging_records` | `packing_cold_storage` | Packaging material inputs | Bills of materials, purchase and inventory records | packaging_format; material; unit_mass; units_used; opening_stock; purchases; closing_stock; packed_product_mass | Verified bill of materials reconciled to stock change. Material mass per kg net packed product; bulk unpackaged product reported as zero with evidence | kg | Each packaging format; reconciled monthly | Same period as production data | All primary, secondary and attributable tertiary packaging | per 1 kg reference flow | Supplier specification; sample weigh checks; stock reconciliation |
+| `cp_temperature_storage` | `quick_freezing`; `packing_cold_storage` | Freezer completion, cold-store temperature and storage electricity allocation | Product-probe readings, continuous logger data and warehouse records | lot_id; probe_id; location; timestamp; product_temperature; store_temperature; pallet_days; occupied_volume; electricity; alarms; corrective_action | Validated temperature probes and continuous cold-store monitoring linked to inventory movements. Calculate mass- or volume-time-weighted storage demand; retain excursions separately | °C; day; m3; kWh | Each lot at freezer exit; continuous storage monitoring | Entire on-site storage period for included lots | Freezer exits and all cold rooms used by the dataset | per 1 kg reference flow | Probe calibration; logger completeness; alarm and corrective-action records |
 
 ### Calculation Rules
 
@@ -599,6 +617,8 @@ Record damaged packaging, off-specification peas and spillages by material and d
 | `calc_net_water` | Purchased and reused water | net technosphere water input = gross site supply - documented non-production use; internal reuse is reported but not added again | Meter and invoice fields from `cp_water_metering` | Net purchased water and reuse indicator | `eu-jrc-fdm-bref-2019` |
 | `calc_refrigerant_release` | Refrigeration systems | release = opening inventory + purchases - closing inventory - documented recovery; negative or unexplained values require investigation | Refrigerant fields from `cp_refrigerant_inventory` | Species-specific direct air emission | `codex-cxc-8-1976` |
 | `calc_storage_energy` | On-site cold storage | allocated storage electricity = cold-store electricity × lot occupied-volume-time / total occupied-volume-time, unless direct submetering is available | kWh, occupied m3 and duration from `cp_temperature_storage` | kWh per kg reference flow | `eu-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

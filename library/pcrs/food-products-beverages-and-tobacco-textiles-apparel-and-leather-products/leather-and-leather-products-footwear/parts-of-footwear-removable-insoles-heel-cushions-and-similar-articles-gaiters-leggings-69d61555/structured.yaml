@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of the declared conforming finished product at factory gate"
   how_well: "Meeting the declared part-family, material, construction, size, performance, and quality specification"
   how_long_or_cycle: "Declare the intended service-life or use-cycle relationship to the footwear or protective article; no cross-category default lifetime is imposed"
-  reference_flow_link: "The net mass of the one declared finished product needed to provide its stated function; packaging is outside the 1 kg reference amount and is inventoried separately"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -47,7 +47,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use traceable upstream datasets for each purchased leather, textile, foam, polymer compound, board, thread, adhesive, release agent, electricity, and packaging input; disclose proxies and missing datasets."
   disclosure: "Declare the exact product, route, sites and subcontractors, bill of materials, loss and reject routes, electricity supply, packaging, allocation, geography, reporting period, data gaps, and any excluded operation."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Parts of footwear, removable insoles, heel cushions and similar articles, gaiters, leggings and similar articles, and parts thereof"
     uuid: "13caecd4-f313-436a-8ab4-2abfbab600bb"
@@ -144,14 +144,14 @@ process_inventory:
           name: "Expanded ethylene-vinyl acetate foam sheet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the exact EVA sheet grade only when it is converted into the declared insole, heel cushion, sole layer or similar part."
+          description: "Record the exact EVA sheet grade only when it is converted into the declared insole, heel cushion, sole layer or similar part. Source basis — per kg accepted cut EVA part."
           amount:
             expression: "Accepted sheet mass issued minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted cut EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -163,14 +163,14 @@ process_inventory:
           name: "Finished bovine upper leather"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record finished bovine leather separately when cutting a declared footwear upper or another leather footwear part."
+          description: "Record finished bovine leather separately when cutting a declared footwear upper or another leather footwear part. Source basis — per kg accepted cut leather part."
           amount:
             expression: "Accepted leather mass issued minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted cut leather part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -183,14 +183,14 @@ process_inventory:
           name: "Polyester woven fabric, declared construction"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the declared woven polyester construction separately when it is cut for a gaiter, legging or footwear upper."
+          description: "Record the declared woven polyester construction separately when it is cut for a gaiter, legging or footwear upper. Source basis — per kg accepted cut polyester part."
           amount:
             expression: "Accepted fabric mass issued minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted cut polyester part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -202,14 +202,14 @@ process_inventory:
           name: "Cellulose insole board"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record cellulose board separately when it becomes the structural layer of the declared insole, heel cushion or other part."
+          description: "Record cellulose board separately when it becomes the structural layer of the declared insole, heel cushion or other part. Source basis — per kg accepted cut cellulose-board part."
           amount:
             expression: "Accepted board mass issued minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg accepted cut cellulose-board part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -221,14 +221,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for cutting, splitting, skiving, punching, extraction, conveyors and associated preparation equipment in this process."
+          description: "Record electricity for cutting, splitting, skiving, punching, extraction, conveyors and associated preparation equipment in this process. Source basis — per kg accepted cut part."
           amount:
             expression: "Submetered consumption or equipment power multiplied by operating time and documented load factor"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted cut part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -247,14 +247,14 @@ process_inventory:
           name: "Die-cut EVA removable-insole blank"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming EVA blanks."
+          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming EVA blanks. Source basis — per converting batch."
           amount:
             expression: "Measured accepted blank mass transferred to finishing or further assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per converting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -266,14 +266,14 @@ process_inventory:
           name: "Cut bovine-leather footwear upper panel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming bovine-leather panels."
+          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming bovine-leather panels. Source basis — per converting batch."
           amount:
             expression: "Measured accepted panel mass transferred to assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per converting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -285,14 +285,14 @@ process_inventory:
           name: "Cut polyester gaiter panel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming polyester panels."
+          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming polyester panels. Source basis — per converting batch."
           amount:
             expression: "Measured accepted panel mass transferred to assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per converting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -304,14 +304,14 @@ process_inventory:
           name: "Cut cellulose heel-cushion blank"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming cellulose blanks."
+          description: "This product output crosses the converting-process boundary after cutting; determine its quantity from the measured mass of conforming cellulose blanks. Source basis — per converting batch."
           amount:
             expression: "Measured accepted blank mass transferred to finishing or further assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per converting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -324,14 +324,14 @@ process_inventory:
           name: "EVA foam cutting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the converting-process boundary as separately identified EVA cutting scrap; weigh it by the declared recovery or treatment route."
+          description: "This waste crosses the converting-process boundary as separately identified EVA cutting scrap; weigh it by the declared recovery or treatment route. Source basis — per kg accepted cut EVA part."
           amount:
             expression: "Measured offcut mass by declared recycling, recovery or disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted cut EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -343,14 +343,14 @@ process_inventory:
           name: "Bovine upper-leather cutting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the converting-process boundary as separately identified bovine-leather cutting scrap; weigh it by the declared recovery or treatment route."
+          description: "This waste crosses the converting-process boundary as separately identified bovine-leather cutting scrap; weigh it by the declared recovery or treatment route. Source basis — per kg accepted cut leather part."
           amount:
             expression: "Measured offcut mass by declared recycling, recovery or disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted cut leather part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -362,14 +362,14 @@ process_inventory:
           name: "Polyester fabric cutting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the converting-process boundary as separately identified polyester cutting scrap; weigh it by the declared recovery or treatment route."
+          description: "This waste crosses the converting-process boundary as separately identified polyester cutting scrap; weigh it by the declared recovery or treatment route. Source basis — per kg accepted cut polyester part."
           amount:
             expression: "Measured offcut mass by declared recycling, recovery or disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted cut polyester part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -381,14 +381,14 @@ process_inventory:
           name: "Cellulose insole-board cutting offcuts"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the converting-process boundary as separately identified cellulose-board cutting scrap; weigh it by the declared recovery or treatment route."
+          description: "This waste crosses the converting-process boundary as separately identified cellulose-board cutting scrap; weigh it by the declared recovery or treatment route. Source basis — per kg accepted cut cellulose-board part."
           amount:
             expression: "Measured offcut mass by declared recycling, recovery or disposal route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted cut cellulose-board part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sheet_part_converting
@@ -406,14 +406,14 @@ process_inventory:
           name: "Expandable ethylene-vinyl acetate footwear compound"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This compound crosses the moulding-process boundary as the declared polymer feed; determine its quantity from batch issue and return records reconciled to measured mass."
+          description: "This compound crosses the moulding-process boundary as the declared polymer feed; determine its quantity from batch issue and return records reconciled to measured mass. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Accepted compound mass fed to the moulding machine minus documented return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -425,14 +425,14 @@ process_inventory:
           name: "Silicone-based mould release agent"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This agent crosses the moulding-process boundary when applied to the mould; determine its quantity from batch issue records or calibrated dispensing records."
+          description: "This agent crosses the moulding-process boundary when applied to the mould; determine its quantity from batch issue records or calibrated dispensing records. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Measured agent issued to moulding minus documented return"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -444,14 +444,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This electricity crosses the moulding-process boundary to operate heating, injection, compression, cooling and auxiliary equipment; meter or allocate it from a documented submeter."
+          description: "This electricity crosses the moulding-process boundary to operate heating, injection, compression, cooling and auxiliary equipment; meter or allocate it from a documented submeter. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Submetered injection-moulding, temperature-control, grinding and auxiliary electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -470,14 +470,14 @@ process_inventory:
           name: "Moulded EVA footwear outsole"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the moulding-process boundary after trimming and inspection; determine its quantity from the measured mass of conforming EVA outsoles."
+          description: "This product output crosses the moulding-process boundary after trimming and inspection; determine its quantity from the measured mass of conforming EVA outsoles. Source basis — per moulding batch."
           amount:
             expression: "Measured conforming part mass after gate, runner and excess-material removal"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per moulding batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -490,14 +490,14 @@ process_inventory:
           name: "Crosslinked EVA injection-moulding gates"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the moulding-process boundary as separately removed crosslinked EVA gates; weigh it by the declared internal-recovery or off-site-treatment route."
+          description: "This waste crosses the moulding-process boundary as separately removed crosslinked EVA gates; weigh it by the declared internal-recovery or off-site-treatment route. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Measured gate mass by declared internal recovery or off-site treatment route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -509,14 +509,14 @@ process_inventory:
           name: "Crosslinked EVA injection-moulding runners"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the moulding-process boundary as separately removed crosslinked EVA runners; weigh it by the declared internal-recovery or off-site-treatment route."
+          description: "This waste crosses the moulding-process boundary as separately removed crosslinked EVA runners; weigh it by the declared internal-recovery or off-site-treatment route. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Measured runner mass by declared internal recovery or off-site treatment route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -528,14 +528,14 @@ process_inventory:
           name: "Defective moulded EVA footwear part"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the moulding-process boundary after inspection rejects a moulded part; weigh it by the declared internal-recovery or off-site-treatment route."
+          description: "This waste crosses the moulding-process boundary after inspection rejects a moulded part; weigh it by the declared internal-recovery or off-site-treatment route. Source basis — per kg conforming moulded EVA part."
           amount:
             expression: "Measured rejected part mass by declared internal recovery or off-site treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming moulded EVA part"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_eva_part_moulding
@@ -553,14 +553,14 @@ process_inventory:
           name: "Cut bovine-leather footwear upper panel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model."
+          description: "This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model. Source basis — per assembly batch."
           amount:
             expression: "Measured accepted panel mass received from cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembly batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -572,14 +572,14 @@ process_inventory:
           name: "Cut polyester gaiter panel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model."
+          description: "This cut panel crosses into sewn assembly as a product input; determine its quantity from issued and returned panel mass reconciled to the declared model. Source basis — per assembly batch."
           amount:
             expression: "Measured accepted panel mass received from cutting"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembly batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -591,14 +591,14 @@ process_inventory:
           name: "Polyester sewing thread"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This thread crosses into sewn assembly as a material input; determine its quantity from issued and returned mass or a validated length-to-mass conversion."
+          description: "This thread crosses into sewn assembly as a material input; determine its quantity from issued and returned mass or a validated length-to-mass conversion. Source basis — per kg conforming assembled article."
           amount:
             expression: "Measured thread issued minus returned spool mass and unused thread"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming assembled article"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -610,14 +610,14 @@ process_inventory:
           name: "Polyurethane footwear adhesive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This adhesive crosses into sewn assembly when bonding the declared part; determine its quantity from issue-and-return records or calibrated dispensing records."
+          description: "This adhesive crosses into sewn assembly when bonding the declared part; determine its quantity from issue-and-return records or calibrated dispensing records. Source basis — per kg conforming bonded article."
           amount:
             expression: "Measured formulated adhesive issued minus documented return"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming bonded article"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -629,14 +629,14 @@ process_inventory:
           name: "Electricity, low voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This electricity crosses the assembly-process boundary to operate stitching, adhesive application, pressing and auxiliary equipment; meter or allocate it from a documented submeter."
+          description: "This electricity crosses the assembly-process boundary to operate stitching, adhesive application, pressing and auxiliary equipment; meter or allocate it from a documented submeter. Source basis — per kg conforming assembled article."
           amount:
             expression: "Submetered sewing, adhesive application, pressing, extraction and conveyor electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming assembled article"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -655,14 +655,14 @@ process_inventory:
           name: "Assembled footwear upper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model uppers."
+          description: "This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model uppers. Source basis — per assembly batch."
           amount:
             expression: "Measured conforming upper mass transferred to finishing or footwear assembly"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembly batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -674,14 +674,14 @@ process_inventory:
           name: "Assembled textile gaiter"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model gaiters."
+          description: "This product output crosses the assembly-process boundary after stitching and bonding; determine its quantity from the measured mass of conforming declared-model gaiters. Source basis — per assembly batch."
           amount:
             expression: "Measured conforming gaiter mass transferred to finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembly batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -694,14 +694,14 @@ process_inventory:
           name: "Cured polyurethane adhesive residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "This waste crosses the assembly-process boundary as separately collected cured adhesive residue; weigh it by the declared treatment route."
+          description: "This waste crosses the assembly-process boundary as separately collected cured adhesive residue; weigh it by the declared treatment route. Source basis — per kg conforming bonded article."
           amount:
             expression: "Measured cured residue sent to the declared treatment route"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming bonded article"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sewn_part_assembly
@@ -719,14 +719,14 @@ process_inventory:
           name: "Unboxed declared CPC 29600 footwear part"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This is the one specific conforming part from the applicable upstream route, not a mixture of part families."
+          description: "This is the one specific conforming part from the applicable upstream route, not a mixture of part families. Source basis — per finishing batch."
           amount:
             expression: "Measured accepted mass received from the applicable manufacturing route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finishing batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_packaging
@@ -744,7 +744,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -763,7 +763,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -782,7 +782,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming net finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -803,13 +803,13 @@ process_inventory:
           flow_ref:
             uuid: "13caecd4-f313-436a-8ab4-2abfbab600bb"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the conforming declared product that crosses the factory gate; weigh net finished-product mass excluding packaging and normalize the dataset to 1 kg."
+          description: "This is the conforming declared product that crosses the factory gate; weigh net finished-product mass excluding packaging and normalize the dataset to 1 kg. Output measurement — Exactly 1 kg net conforming finished product after normalization."
           amount:
-            expression: "Exactly 1 kg net conforming finished product after normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -827,7 +827,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming net finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -866,48 +866,48 @@ dataset_production:
       flow_role: "material, electricity, accepted part and offcut exchanges"
       record_type: "purchase, issue/return, scale, meter and waste-dispatch records"
       raw_fields: "material id; lot; issued mass; returned mass; accepted cut mass; offcut mass; treatment route; kWh; machine time; output model and size"
-      collection_method: "Reconcile signed material movements and calibrated weighing with stage electricity records"
+      collection_method: "Reconcile signed material movements and calibrated weighing with stage electricity records. Sum by atomic flow and treatment route, allocate only under section 7, normalize to accepted cut output and reference product"
       unit: "kg; kWh"
       frequency: "Each batch with monthly reconciliation"
       temporal_coverage: "At least one representative production year or the full shorter campaign"
       site_scope: "Every included cutting site and subcontractor"
-      aggregation_rule: "Sum by atomic flow and treatment route, allocate only under section 7, normalize to accepted cut output and reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration; invoices; issue/return slips; cutting plan; production log; waste transfer record"
     - protocol_id: cp_eva_part_moulding
       process_id: "eva_part_moulding"
       flow_role: "EVA compound, release agent, electricity, product, gate/runner and reject exchanges"
       record_type: "batch recipe, hopper issue, scale, meter, machine and waste records"
       raw_fields: "compound lot and formulation; virgin and recovered mass; release-agent mass; kWh; conforming part mass; gate/runner mass; reject mass; recovery or disposal route"
-      collection_method: "Reconcile each moulding batch and retain machine-cycle and recovery records"
+      collection_method: "Reconcile each moulding batch and retain machine-cycle and recovery records. Sum by atomic flow and waste route; separately report internally recovered material; normalize to conforming moulded output and reference product"
       unit: "kg; kWh"
       frequency: "Each batch with monthly reconciliation"
       temporal_coverage: "At least one representative production year or the full shorter campaign"
       site_scope: "Every included moulding site and subcontractor"
-      aggregation_rule: "Sum by atomic flow and waste route; separately report internally recovered material; normalize to conforming moulded output and reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales/meters; recipe; machine log; reject log; waste transfer record"
     - protocol_id: cp_sewn_part_assembly
       process_id: "sewn_part_assembly"
       flow_role: "panels, thread, adhesive, electricity, assembled article and residue exchanges"
       record_type: "issue/return, scale, meter, sewing, bonding and waste records"
       raw_fields: "panel mass; thread mass; adhesive formulation and mass; kWh; conforming output mass and units; residue mass; reject mass"
-      collection_method: "Reconcile material issue and return with accepted output and residue for each model and size mix"
+      collection_method: "Reconcile material issue and return with accepted output and residue for each model and size mix. Sum by atomic flow; use unit allocation only under section 7; normalize using measured output mass"
       unit: "kg; kWh; item"
       frequency: "Each batch with monthly reconciliation"
       temporal_coverage: "At least one representative production year or the full shorter campaign"
       site_scope: "Every included sewing or bonding site and subcontractor"
-      aggregation_rule: "Sum by atomic flow; use unit allocation only under section 7; normalize using measured output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale/meter calibration; bill of materials; work order; adhesive record; inspection and waste record"
     - protocol_id: cp_finishing_packaging
       process_id: "finishing_packaging"
       flow_role: "unboxed product, electricity, paperboard box, LDPE bag, conforming output and reject exchanges"
       record_type: "receipt, scale, meter, packaging issue and inspection records"
       raw_fields: "incoming mass; kWh; box count and unit mass; bag count and unit mass; conforming net mass; reject mass and treatment route"
-      collection_method: "Reconcile accepted incoming part, packaging issued, conforming net output and rejects"
+      collection_method: "Reconcile accepted incoming part, packaging issued, conforming net output and rejects. Sum by atomic flow; keep packaging outside net product; normalize to 1 kg conforming net output"
       unit: "kg; kWh; item"
       frequency: "Each batch with monthly reconciliation"
       temporal_coverage: "At least one representative production year or the full shorter campaign"
       site_scope: "Every included finishing and packaging site"
-      aggregation_rule: "Sum by atomic flow; keep packaging outside net product; normalize to 1 kg conforming net output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales/meters; packaging specification; inspection log; production and waste records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -951,6 +951,15 @@ dataset_production:
       output: "process electricity by declared product"
       source_ids:
         - af-pefcr-3-1-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1049,19 +1058,19 @@ data_sources:
     used_for: "Open-access full-text EVA injection-moulding route, release agent, energy and consumable inventory, gate/runner and reject waste, recovery and treatment accounting"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:e2adb5b1c588216aa7aa4a8ccdc349fa448c85281d3898248cdb2447a3adc0cd"
+  source_sha256: "sha256:a163e76e26a560316f127342bffff1886339dc7a80f33840d1d57d77edd16b30"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6109"
+    - unit_id: "normative_6153"
       family: "system_boundary"
       span:
         start:
-          offset: 6109
-          line: 59
+          offset: 6153
+          line: 61
           column: 1
         end:
-          offset: 8387
-          line: 79
+          offset: 8431
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Accepted purchased materials or semi-finished components at the first factory or subcontractor gate included in the declared product route |\n| starting_condition_role | Foreground manufacturing start; upstream production is represented by traceable product datasets |\n| product_classification_scope | One explicitly declared finished CPC 29600 part family and model, not a pooled average of dissimilar part families |\n| recursive_input_rule | A purchased product already within CPC 29600 is recorded once as an upstream product input with its own dataset and is not recursively decomposed inside the foreground package. |\n| upstream_dataset_requirement | Use traceable upstream datasets for each purchased leather, textile, foam, polymer compound, board, thread, adhesive, release agent, electricity, and packaging input; disclose proxies and missing datasets. |\n| disclosure | Declare the exact product, route, sites and subcontractors, bill of materials, loss and reject routes, electricity supply, packaging, allocation, geography, reporting period, data gaps, and any excluded operation. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground system | Include every process in the actual product route from accepted purchased input through conforming packaged product at factory gate, including subcontracted component manufacturing. | `af-pefcr-3-1-2025`; `eu-pef-method-2021` |\n| `boundary_route_specific` | CPC 29600 product diversity | Include only the route applicable to the declared product, but cover the complete preparation and manufacturing chain for that route; do not substitute an unrelated footwear-part route. | `af-pefcr-3-1-2025` |\n| `boundary_upstream_products` | purchased inputs | Keep product-specific purchase quantities in foreground data and represent their production with upstream datasets rather than recreating upstream manufacture inside this boundary. | `eu-pef-method-2021`; `af-pefcr-3-1-2025` |\n| `boundary_classification` | product identity | Require the finished output to remain within CPC 29600 and exclude complete footwear and raw materials. | `un-cpc-3-2025` |\n\n"
       headings:
@@ -1080,12 +1089,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6109
-              line: 59
+              offset: 6153
+              line: 61
               column: 1
             end:
-              offset: 6130
-              line: 59
+              offset: 6174
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1100,16 +1109,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36408"
+    - unit_id: "normative_37602"
       family: "allocation"
       span:
         start:
-          offset: 36408
-          line: 674
+          offset: 37602
+          line: 736
           column: 1
         end:
-          offset: 37582
-          line: 683
+          offset: 38776
+          line: 745
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | shared processes | Prefer submetering, batch records, line time and material issue records to subdivide the actual route before allocation. | `eu-pef-method-2021` |\n| `allocation_mass_operations` | compound forming, die-cutting, insole production, stockfitting and finishing | When subdivision is not possible, allocate shared inputs and outputs by measured product mass for the same reporting period. | `af-pefcr-3-1-2025` |\n| `allocation_unit_operations` | sewing and assembly | When subdivision is not possible, allocate shared sewing or assembly burdens by processed units, then convert the represented model and size mix to the 1 kg reference flow using measured mass. | `af-pefcr-3-1-2025` |\n| `allocation_recycled_scrap` | internally recovered EVA or other process scrap | Record scrap generation, recovery input and substitution explicitly; prevent double counting of avoided virgin material or waste treatment and disclose the selected recycling allocation method. | `eu-pef-method-2021`; `bianchi-recycled-eva-footwear-2023` |\n\n"
       headings:
@@ -1128,12 +1137,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36408
-              line: 674
+              offset: 37602
+              line: 736
               column: 1
             end:
-              offset: 36448
-              line: 674
+              offset: 37642
+              line: 736
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1148,16 +1157,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44515"
+    - unit_id: "normative_46348"
       family: "validation"
       span:
         start:
-          offset: 44515
-          line: 715
+          offset: 46348
+          line: 778
           column: 1
         end:
-          offset: 46366
-          line: 727
+          offset: 48199
+          line: 790
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference flow | Require state-100 Product flow UUID `13caecd4-f313-436a-8ab4-2abfbab600bb`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and reference amount 1. |  |\n| `validate_scope` | product identity | Require one named CPC 29600 part family and model; reject complete footwear, raw materials, and pooled results that mix unrelated part families or routes. | `un-cpc-3-2025` |\n| `validate_route_completeness` | process map | Require finishing and packaging plus every conditional process and subcontractor operation actually used; require evidence for every not-applicable route. | `af-pefcr-3-1-2025` |\n| `validate_atomic_inventory` | inventory rows | Require separate exchanges for each material, electricity input, packaging component, waste material and direct emission; reject collection labels or combined carriers. | `af-pefcr-3-1-2025`; `eu-pef-method-2021` |\n| `validate_mass_balance` | each included process | Require accepted input, returns, conforming output, measured waste and stock change to reconcile within the declared measurement uncertainty. | `af-pefcr-3-1-2025` |\n| `validate_no_case_range` | quantitative screening | Reject any lower-equals-upper range or empirical interval derived from one plant, product or paper; require two independent boundary-compatible original sources and a documented synthesis before accepting a cross-category empirical range. |  |\n| `validate_bilingual_alignment` | localized PCR | Require identical ordered rule ids, process ids, row ids, UUIDs, controlled tokens and source ids in English and Chinese, with the exact Tiangong Chinese baseName for the UUID-bearing reference product. |  |\n\n"
       headings:
@@ -1176,12 +1185,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44515
-              line: 715
+              offset: 46348
+              line: 778
               column: 1
             end:
-              offset: 44537
-              line: 715
+              offset: 46370
+              line: 778
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1200,246 +1209,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 7388
-          line: 74
+          offset: 7432
+          line: 76
           column: 1
         end:
-          offset: 7663
-          line: 74
+          offset: 7707
+          line: 76
           column: 276
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specific"
       identity_kind: "explicit"
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 7664
-          line: 75
+          offset: 7708
+          line: 77
           column: 1
         end:
-          offset: 7933
-          line: 75
+          offset: 7977
+          line: 77
           column: 270
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_products"
       identity_kind: "explicit"
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 7934
-          line: 76
+          offset: 7978
+          line: 78
           column: 1
         end:
-          offset: 8212
-          line: 76
+          offset: 8256
+          line: 78
           column: 279
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_classification"
       identity_kind: "explicit"
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 8213
-          line: 77
+          offset: 8257
+          line: 79
           column: 1
         end:
-          offset: 8385
-          line: 77
+          offset: 8429
+          line: 79
           column: 173
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_36408"
+      unit_id: "normative_37602"
       source_span:
         start:
-          offset: 36521
-          line: 678
+          offset: 37715
+          line: 740
           column: 1
         end:
-          offset: 36708
-          line: 678
+          offset: 37902
+          line: 740
           column: 188
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass_operations"
       identity_kind: "explicit"
-      unit_id: "normative_36408"
+      unit_id: "normative_37602"
       source_span:
         start:
-          offset: 36709
-          line: 679
+          offset: 37903
+          line: 741
           column: 1
         end:
-          offset: 36969
-          line: 679
+          offset: 38163
+          line: 741
           column: 261
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_unit_operations"
       identity_kind: "explicit"
-      unit_id: "normative_36408"
+      unit_id: "normative_37602"
       source_span:
         start:
-          offset: 36970
-          line: 680
+          offset: 38164
+          line: 742
           column: 1
         end:
-          offset: 37241
-          line: 680
+          offset: 38435
+          line: 742
           column: 272
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycled_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_36408"
+      unit_id: "normative_37602"
       source_span:
         start:
-          offset: 37242
-          line: 681
+          offset: 38436
+          line: 743
           column: 1
         end:
-          offset: 37580
-          line: 681
+          offset: 38774
+          line: 743
           column: 339
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 44610
-          line: 719
+          offset: 46443
+          line: 782
           column: 1
         end:
-          offset: 44883
-          line: 719
+          offset: 46716
+          line: 782
           column: 274
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 44884
-          line: 720
+          offset: 46717
+          line: 783
           column: 1
         end:
-          offset: 45098
-          line: 720
+          offset: 46931
+          line: 783
           column: 215
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 45099
-          line: 721
+          offset: 46932
+          line: 784
           column: 1
         end:
-          offset: 45325
-          line: 721
+          offset: 47158
+          line: 784
           column: 227
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 45326
-          line: 722
+          offset: 47159
+          line: 785
           column: 1
         end:
-          offset: 45589
-          line: 722
+          offset: 47422
+          line: 785
           column: 264
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 45590
-          line: 723
+          offset: 47423
+          line: 786
           column: 1
         end:
-          offset: 45807
-          line: 723
+          offset: 47640
+          line: 786
           column: 218
     - pointer: "/validation_rules/5"
       rule_id: "validate_no_case_range"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 45808
-          line: 724
+          offset: 47641
+          line: 787
           column: 1
         end:
-          offset: 46105
-          line: 724
+          offset: 47938
+          line: 787
           column: 298
     - pointer: "/validation_rules/6"
       rule_id: "validate_bilingual_alignment"
       identity_kind: "explicit"
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 46106
-          line: 725
+          offset: 47939
+          line: 788
           column: 1
         end:
-          offset: 46364
-          line: 725
+          offset: 48197
+          line: 788
           column: 259
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 6109
-          line: 59
+          offset: 6153
+          line: 61
           column: 1
         end:
-          offset: 6130
-          line: 59
+          offset: 6174
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6109"
+      unit_id: "normative_6153"
       source_span:
         start:
-          offset: 6158
-          line: 63
+          offset: 6202
+          line: 65
           column: 1
         end:
-          offset: 7315
-          line: 70
+          offset: 7359
+          line: 72
           column: 231
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36408"
+      unit_id: "normative_37602"
       source_span:
         start:
-          offset: 36408
-          line: 674
+          offset: 37602
+          line: 736
           column: 1
         end:
-          offset: 36448
-          line: 674
+          offset: 37642
+          line: 736
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44515"
+      unit_id: "normative_46348"
       source_span:
         start:
-          offset: 44515
-          line: 715
+          offset: 46348
+          line: 778
           column: 1
         end:
-          offset: 44537
-          line: 715
+          offset: 46370
+          line: 778
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1448,5 +1457,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:e2adb5b1c588216aa7aa4a8ccdc349fa448c85281d3898248cdb2447a3adc0cd"
-  generated_content_sha256: "sha256:b40e0e093e21e9dae53c968a19d45c765fe812b46a65d63adcc6e944ab8cf8ed"
+    sha256: "sha256:a163e76e26a560316f127342bffff1886339dc7a80f33840d1d57d77edd16b30"
+  generated_content_sha256: "sha256:0a9063748e4964ffac073cea2715a1a9bbded2ace698f062c4cb000ba696b728"

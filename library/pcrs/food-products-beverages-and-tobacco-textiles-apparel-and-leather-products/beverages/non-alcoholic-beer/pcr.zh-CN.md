@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 饮料净质量 |
 | How well | 放行产品符合所声明酒精含量、配方、碳酸化、稳定化和包装规格 |
 | How long or cycle | 生产厂门口的一个已放行生产批次；不包含储存或服务期 |
-| reference_flow_link | 参考流为实现功能单位所需的饮料净质量；包装作为单独投入记录 |
+| reference_flow_link | `packaged_non_alcoholic_beer` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 无醇啤酒 `6fe10289-5a7d-4ca7-a73c-e698bca5a320` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 适用无醇定义及阈值；实测酒精含量和检测方法；配方类别；发酵与酒精控制路线；碳酸化状态；巴氏杀菌或无菌灌装状态；初级包装形式；生产地域和期间；以体积换算质量时的密度与温度 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流为实现功能单位所需的饮料净质量；包装作为单独投入记录
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由计量或批次配方得到的麦汁及配方工序用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -130,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次单、称量或供应商交付记录中的验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -153,7 +155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由批次和库存记录确定的生产批次领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -176,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：工序实测能耗，或由核实的仪表和运行记录计算的设施能源分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_brewhouse_energy_records`
@@ -208,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测容器转移质量，或由实测密度换算的体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -231,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：为有益用途发运的实测湿质量，并在相关时记录干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -256,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由糖化间送往处理或处置的实测湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brewhouse_batch_records`
@@ -281,7 +283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：污染物特定的实测排放，或根据燃料记录和经批准因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_brewhouse_energy_records`
@@ -310,7 +312,7 @@ sync_with: pcr.en-US.md
 - 数量规则：匹配的过程间转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -333,7 +335,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源，或由共享制冷和公用工程仪表核实分配的能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -356,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应商数量或发至产品批次的质量流量记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -387,7 +389,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或由实测密度换算的体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -410,7 +412,7 @@ sync_with: pcr.en-US.md
 - 数量规则：具有去向和质量记录的实测回收产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -435,7 +437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量的湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -460,7 +462,7 @@ sync_with: pcr.en-US.md
 - 数量规则：污染物特定的实测排放，或根据发酵记录和经批准因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fermentation_batch_records`
@@ -489,7 +491,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量和入口酒精含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alcohol_control_records`
@@ -507,13 +509,15 @@ sync_with: pcr.en-US.md
 
 按路线分别记录电力、热、真空、水、膜或吸附剂更换及其他加工助剂，并保留各项原始单位。
 
+原始记录基准　每 1 kg 酒精受控饮料产出。
+
 - 选定流：Alcohol-control energy and process media
 - 流属性/单位：Energy / MJ
 - 数量规则：实测能源及单独记录的更换介质；各项保留原始单位
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 酒精受控饮料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alcohol_control_records`
 - 来源：
@@ -543,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过所声明酒精规格的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_alcohol_control_records`
@@ -566,7 +570,7 @@ sync_with: pcr.en-US.md
 - 数量规则：具有组成和去向记录的实测回收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alcohol_control_records`
@@ -586,13 +590,15 @@ sync_with: pcr.en-US.md
 
 按实际处理路线记录废水、废膜、吸附剂和未回收浓缩物。
 
+原始记录基准　每 1 kg 酒精受控饮料产出。
+
 - 选定流：Alcohol-control waste
 - 流属性/单位：Mass / kg
 - 数量规则：实测废物质量，或由实测密度换算的排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 酒精受控饮料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_alcohol_control_records`
 - 来源：
@@ -622,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装过程的匹配转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -645,7 +651,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测部件质量乘以验收包装件数，并按所记录废品调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -668,7 +674,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装线实测能源，或由包装线运行记录核实分配的能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -694,12 +700,14 @@ sync_with: pcr.en-US.md
 
 这是所声明参考产品产出。其数量为饮料净质量，包装不计入 1 kg 参考量。
 
+产出计量　1 kg 通过产品和酒精含量检查的已放行饮料净质量。
+
 - 选定流：无醇啤酒 `6fe10289-5a7d-4ca7-a73c-e698bca5a320`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 通过产品和酒精含量检查的已放行饮料净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -725,7 +733,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装投入饮料质量减去已放行产品、库存变化和有记录回收量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -748,7 +756,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废品质量，或将不合格部件件数乘以部件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -779,7 +787,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址或子系统计量水量减去单独计量配方用水，并按有记录服务驱动因素分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_site_service_records`
@@ -802,7 +810,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到报告产品和期间的库存领用或加药记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_site_service_records`
@@ -825,7 +833,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用有记录运行小时、负荷或服务需求驱动因素分配的场址剩余实测能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_site_service_records`
@@ -858,7 +866,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或与进入产品的水、蒸发和其他产出核对的水平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_site_service_records`
@@ -881,7 +889,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量或干质量，并声明基准和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_site_service_records`
@@ -906,7 +914,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或根据燃料、处理和制冷剂活动记录及经批准因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行饮料净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_site_service_records`
@@ -935,12 +943,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_brewhouse_batch_records` | `brewhouse_preparation` | 原料、用水、麦汁、残余物和废物 | 批次单、称量记录、罐位、密度试验和发运记录 | batch_id; material_id; input_mass; input_volume; density; temperature; wort_output; residue_mass; destination | 将签字批次和库存记录与容器转移核对 | kg; L; kg/L; °C | 每批 | 至少一个有代表性的连续 12 个月；生产期不足时覆盖全部批次 | 生产所声明产品的全部前景糖化间生产线 | 汇总批次数量，调整期初期末库存，再按已放行饮料净质量归一化 | 校准的秤或仪表；批次签字；密度试验；物料和去向可追溯性 |
-| `cp_brewhouse_energy_records` | `brewhouse_preparation` | 电力、热、燃料和直接排放 | 分表、燃料发票、蒸汽记录、运行日志和排放试验或因子记录 | meter_id; start_reading; end_reading; fuel_quantity; steam_quantity; operating_hours; pollutant; factor; factor_source | 有条件时读取专用仪表，并记录共享供应的因果分配 | kWh; MJ; kg fuel; kg pollutant | 每月及每次重要生产活动 | 与产品产出相同期间 | 范围内全部糖化间设备和场内残余物干燥 | 换算为 MJ，按污染物计算排放，并按已放行饮料净质量归一化 | 仪表校准；发票核对；因子身份与版本；分配工作表 |
-| `cp_fermentation_batch_records` | `fermentation_conditioning` | 麦汁、能源、发酵产出、残余物和大气排放 | 转移仪表、发酵日志、制冷仪表、气体流量记录、实验室结果和废物联单 | batch_id; inlet_mass; inlet_density; yeast_mass; energy; outlet_mass; alcohol_content; recovered_co2; recovered_yeast; residue_mass; vent_measurement | 对每批次核对容器转移和实验室放行记录 | kg; L; kg/L; MJ; % vol | 每批并按月核对公用工程 | 与产品产出相同期间 | 范围内全部发酵、陈酿、过滤和后熟容器 | 按批次计算转移、回收、损失和排放，再按已放行饮料净质量归一化 | 经校准转移和气体仪表；实验室 QA；容器核对；废物去向记录 |
-| `cp_alcohol_control_records` | `alcohol_control` | 入口和出口饮料、酒精含量、能源、介质、回收酒精和废物 | 工序运行日志、转移仪表、实验室结果、能源仪表、介质更换、回收记录和废物联单 | run_id; route; inlet_mass; inlet_abv; outlet_mass; outlet_abv; energy; water; media_mass; recovered_ethanol; wastewater; waste_destination | 记录每次酒精控制运行，保留入口/出口质量和酒精分析 | kg; L; % vol; MJ | 每次运行 | 与产品产出相同期间 | 产品使用的每套酒精控制设备或外包操作 | 核对路线特定质量和酒精平衡，并按已放行饮料净质量归一化合格产出 | 分析方法和校准；仪表记录；回收物规格；外包时的承包方数据 |
-| `cp_packaging_release_records` | `packaging_release` | 散装饮料、包装、能源、放行产品、灌装损失和废品 | 灌装机计数、罐位、部件规格、称量检查、生产线仪表、放行证书和废品日志 | lot_id; inlet_mass; density; packed_units; net_content; component_mass; energy; rejected_units; beverage_loss; release_abv | 对每个产品-形式批次核对生产线投入、放行产出、废品和库存变化 | kg; item; kg/item; MJ; % vol | 每个包装批次 | 与产品产出相同期间 | 生产所声明产品的全部灌装和包装线 | 按形式计算饮料净产出和部件质量，再归一化至 1 kg 饮料净质量 | 法定计量或检重记录；部件规格；放行批准；酒精检测；生产线核对 |
-| `cp_site_service_records` | `site_services` | 服务用水、化学品、共享能源、废水、污泥和直接排放 | 场址及分表读数、化学品库存、公用工程发票、排放仪表、实验室分析、废物联单和制冷剂日志 | period; meter_id; water; energy; chemical_mass; wastewater; concentration; sludge_mass; refrigerant_added; fuel; allocation_driver | 将场址总量与分过程计量核对，并记录剩余服务分配 | kg; m3; kWh; MJ; mg/L; kg pollutant | 每月并年度核对 | 与产品产出相同的代表期间 | 完整前景设施，分配前排除有记录的无关生产 | 扣除直接归属用量，按因果驱动因素分配剩余服务，再按已放行饮料净质量归一化 | 经校准仪表；发票平衡；排放实验室 QA；废物联单；制冷剂维护记录；分配复核 |
+| `cp_brewhouse_batch_records` | `brewhouse_preparation` | 原料、用水、麦汁、残余物和废物 | 批次单、称量记录、罐位、密度试验和发运记录 | batch_id; material_id; input_mass; input_volume; density; temperature; wort_output; residue_mass; destination | 将签字批次和库存记录与容器转移核对。汇总批次数量，调整期初期末库存，再按已放行饮料净质量归一化 | kg; L; kg/L; °C | 每批 | 至少一个有代表性的连续 12 个月；生产期不足时覆盖全部批次 | 生产所声明产品的全部前景糖化间生产线 | 每 1 kg 参考流 | 校准的秤或仪表；批次签字；密度试验；物料和去向可追溯性 |
+| `cp_brewhouse_energy_records` | `brewhouse_preparation` | 电力、热、燃料和直接排放 | 分表、燃料发票、蒸汽记录、运行日志和排放试验或因子记录 | meter_id; start_reading; end_reading; fuel_quantity; steam_quantity; operating_hours; pollutant; factor; factor_source | 有条件时读取专用仪表，并记录共享供应的因果分配。换算为 MJ，按污染物计算排放，并按已放行饮料净质量归一化 | kWh; MJ; kg fuel; kg pollutant | 每月及每次重要生产活动 | 与产品产出相同期间 | 范围内全部糖化间设备和场内残余物干燥 | 每 1 kg 参考流 | 仪表校准；发票核对；因子身份与版本；分配工作表 |
+| `cp_fermentation_batch_records` | `fermentation_conditioning` | 麦汁、能源、发酵产出、残余物和大气排放 | 转移仪表、发酵日志、制冷仪表、气体流量记录、实验室结果和废物联单 | batch_id; inlet_mass; inlet_density; yeast_mass; energy; outlet_mass; alcohol_content; recovered_co2; recovered_yeast; residue_mass; vent_measurement | 对每批次核对容器转移和实验室放行记录。按批次计算转移、回收、损失和排放，再按已放行饮料净质量归一化 | kg; L; kg/L; MJ; % vol | 每批并按月核对公用工程 | 与产品产出相同期间 | 范围内全部发酵、陈酿、过滤和后熟容器 | 每 1 kg 参考流 | 经校准转移和气体仪表；实验室 QA；容器核对；废物去向记录 |
+| `cp_alcohol_control_records` | `alcohol_control` | 入口和出口饮料、酒精含量、能源、介质、回收酒精和废物 | 工序运行日志、转移仪表、实验室结果、能源仪表、介质更换、回收记录和废物联单 | run_id; route; inlet_mass; inlet_abv; outlet_mass; outlet_abv; energy; water; media_mass; recovered_ethanol; wastewater; waste_destination | 记录每次酒精控制运行，保留入口/出口质量和酒精分析。核对路线特定质量和酒精平衡，并按已放行饮料净质量归一化合格产出 | kg; L; % vol; MJ | 每次运行 | 与产品产出相同期间 | 产品使用的每套酒精控制设备或外包操作 | 每 1 kg 参考流 | 分析方法和校准；仪表记录；回收物规格；外包时的承包方数据 |
+| `cp_packaging_release_records` | `packaging_release` | 散装饮料、包装、能源、放行产品、灌装损失和废品 | 灌装机计数、罐位、部件规格、称量检查、生产线仪表、放行证书和废品日志 | lot_id; inlet_mass; density; packed_units; net_content; component_mass; energy; rejected_units; beverage_loss; release_abv | 对每个产品-形式批次核对生产线投入、放行产出、废品和库存变化。按形式计算饮料净产出和部件质量，再归一化至 1 kg 饮料净质量 | kg; item; kg/item; MJ; % vol | 每个包装批次 | 与产品产出相同期间 | 生产所声明产品的全部灌装和包装线 | 每 1 kg 参考流 | 法定计量或检重记录；部件规格；放行批准；酒精检测；生产线核对 |
+| `cp_site_service_records` | `site_services` | 服务用水、化学品、共享能源、废水、污泥和直接排放 | 场址及分表读数、化学品库存、公用工程发票、排放仪表、实验室分析、废物联单和制冷剂日志 | period; meter_id; water; energy; chemical_mass; wastewater; concentration; sludge_mass; refrigerant_added; fuel; allocation_driver | 将场址总量与分过程计量核对，并记录剩余服务分配。扣除直接归属用量，按因果驱动因素分配剩余服务，再按已放行饮料净质量归一化 | kg; m3; kWh; MJ; mg/L; kg pollutant | 每月并年度核对 | 与产品产出相同的代表期间 | 完整前景设施，分配前排除有记录的无关生产 | 每 1 kg 参考流 | 经校准仪表；发票平衡；排放实验室 QA；废物联单；制冷剂维护记录；分配复核 |
 
 ### 计算规则
 
@@ -953,6 +961,7 @@ sync_with: pcr.en-US.md
 | `calc_batch_mass_balance` | 每个生产和包装阶段 | 投入质量 + 期初库存 = 产出 + 期末库存 + 回收产品 + 废物 + 实测或估算排放；调查并披露残差 | 所有批次质量记录和库存变化 | 阶段平衡及未解释残差 | iso-14044-lca-2006 |
 | `calc_alcohol_compliance` | 产品资格判定和酒精控制产出 | 将实测酒精含量与明确声明的司法辖区或市场阈值比较，并保留分析方法和判定记录 | 实测酒精含量；分析方法；适用阈值 | 通过或不通过及声明值 | ttb-malt-beverage-alcohol-content-2023 |
 | `calc_wastewater_load` | 有浓度数据的废水排放 | 污染物负荷 = 排放体积 × 实测浓度，并记录单位换算和采样代表性 | 排放体积；污染物浓度；采样期间 | 每 1 kg 已放行饮料净质量的污染物 kg |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

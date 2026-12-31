@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 申报鸡肉产品净质量，不含包装、游离冰以及单独销售的食用杂碎或其他共产品 |
 | How well | 产品身份、形态、卫生处置、冷却方式、发运温度和包装状态符合适用法律及客户规范；产品未经冷冻或进一步加工 |
 | How long or cycle | 一个可识别生产批次经过屠宰、冷却、申报的可选加工和工厂门口发运；冷藏条件保持至工厂门口 |
-| reference_flow_link | 一个功能单位由工厂门口恰好 1 kg 申报参考产品流实现 |
+| reference_flow_link | `reference_chicken_meat` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 工厂门口 1 kg 鲜或冷藏鸡肉净质量 |
+| Reference amount | 1 |
 | Reference product flow | Meat of chickens, fresh or chilled `562d85c5-f2c0-4a72-b866-5b3587bf4f29` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 鸡的物种和生产类别；整胴体或具名分割部位；带骨或去骨；带皮或去皮；鲜或冷藏状态；冷却方式；门口实测产品温度；净质量基准和沥水约定；包装状态；工厂门口地理范围；生产批次期间；纳入的切割、去骨、包装、废水处理和副产品处理操作 |
 
 构建前景数据包时，必须在数据集元数据、过程备注、参考流注释、产品描述或等效字段中申报 `Required qualifiers` 所列项目。缺少任何必需限定项，均使该数据包的参考流定义不完整。
+
+产品及交付条件　一个功能单位由工厂门口恰好 1 kg 申报参考产品流实现
+
+计量口径　工厂门口 1 kg 鲜或冷藏鸡肉净质量
 
 ## 4. 测量与单位规则
 
@@ -100,12 +104,14 @@ sync_with: pcr.en-US.md
 
 合格鸡只在屠宰场接收处跨入前景边界。按批次记录活体净质量和只数；上游饲养保留在链接的活鸡数据集中。
 
+原始记录基准　工厂门口每 1,000 kg 合格鲜或冷藏鸡肉净质量。
+
 - 选定流：获准屠宰的活鸡；使用与申报鸡只及市场状态匹配且质量单位适配的天工产品流
 - 流属性/单位：Mass / kg live weight
 - 数量规则：进入屠宰路线的合格鸡只实测活体净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：工厂门口每 1,000 kg 合格鲜或冷藏鸡肉净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_bird_receipt`
@@ -123,12 +129,14 @@ sync_with: pcr.en-US.md
 
 电力用于屠宰线设备、泵、通风、冷却、冷藏暂存、可选切割和包装，以及纳入边界的厂内处理。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：与场址和电压相适配的外购电力产品流
 - 流属性/单位：Energy / kWh
 - 数量规则：分配给纳入操作的计量外购电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -138,12 +146,14 @@ sync_with: pcr.en-US.md
 
 记录浸烫、热水、卫生、空间调节及纳入处理操作使用的燃料、蒸汽或外供热；不得把不同产品合并成不可追溯的单一数量。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：场址特定燃料、蒸汽或热产品流；对实质不同的能源载体在产出数据集中建立独立清单行
 - 流属性/单位：Energy / kWh（经记录的换算后）
 - 数量规则：按能源载体计量或与发票核对的纳入操作净能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -153,12 +163,14 @@ sync_with: pcr.en-US.md
 
 记录浸烫、胴体清洗、冷却、清洁、卫生及纳入处理操作使用的供水。非接触冷却水须分开。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：与地理范围适配的饮用水或工艺水产品流
 - 流属性/单位：Volume / m3
 - 数量规则：计量工艺及卫生供水减去单独计量的非工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -177,12 +189,14 @@ sync_with: pcr.en-US.md
 
 记录纳入区域所用每种实质不同的清洁或消毒产品；活性成分浓度和稀释水必须保持可追溯。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：产品特定清洁剂或消毒剂流
 - 流属性/单位：Mass / kg product，并在相关时记录 kg active ingredient
 - 数量规则：领用量减退库量，并与清洁记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_consumables_records`
@@ -192,12 +206,14 @@ sync_with: pcr.en-US.md
 
 仅当申报产品在工厂门口前包装时，包装才跨入前景边界。对薄膜、托盘、吸水垫、标签、纸箱和可重复使用容器损耗按重要性分别记录。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：材料特定初级包装产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按材料记录合格产品包装领用量及可归属包装废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -215,12 +231,14 @@ sync_with: pcr.en-US.md
 
 记录服务于纳入路线的制冷系统所添加制冷剂。共享系统按有记录的计量、工程负荷或运行小时证据分配。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：制冷剂特定产品流
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于纳入冷却和冷藏暂存的年度或生产期实测补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -242,12 +260,14 @@ sync_with: pcr.en-US.md
 
 这是在工厂门口完成检验、冷却、申报的可选加工和沥水后的合格参考产出。
 
+原始记录基准　1,000 kg 参考产品净质量。批次核对时，称量合格鸡肉净质量。每 1,000 kg 的清单除以 1,000 后按 1 kg 申报。
+
 - 选定流：鸡肉，新鲜或冷藏 `562d85c5-f2c0-4a72-b866-5b3587bf4f29`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格产品净质量归一化为恰好 1,000 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output_records`
@@ -257,12 +277,14 @@ sync_with: pcr.en-US.md
 
 食用器官及其他食用杂碎不属于参考产品身份，须与鸡肉分开记录；适用时区分冷藏、冷冻和其他状态。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：与物种和状态适配的食用鸡杂碎产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按产品和处置记录实测可售食用杂碎
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_stream_records`
@@ -272,12 +294,14 @@ sync_with: pcr.en-US.md
 
 仅当血液、脚、头、羽毛、脂肪、皮和其他物料符合适用产品定义且有记录的用途或市场去向时，才作为独立产品产出记录。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：物料和去向特定共产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按共产品类型和处置记录实测发运质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_stream_records`
@@ -289,12 +313,14 @@ sync_with: pcr.en-US.md
 
 按风险类别和去向记录到厂死亡鸡、判废胴体或部位、肠内容物、固体和其他不可食用物料。不得与可售共产品合并。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：风险类别和处理方式特定的禽类加工废物流
 - 流属性/单位：Mass / kg
 - 数量规则：送往各厂内或厂外处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_stream_records`
@@ -304,12 +330,14 @@ sync_with: pcr.en-US.md
 
 记录离开纳入操作或厂内处理边界的工艺废水。单独排放的非接触冷却水和雨水须分开。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：与去向和处理状态适配的禽类加工废水流
 - 流属性/单位：Volume / m3
 - 数量规则：按处理路线计量废水排放量，并与场址水平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -330,12 +358,14 @@ sync_with: pcr.en-US.md
 
 记录服务于纳入冷却和冷藏的系统直接排入空气的制冷剂。没有有记录的库存平衡时，不得把补充制冷剂同时作为投入和排放。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：制冷剂特定的空气排放流
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于纳入路线的实测泄漏或充注平衡损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -345,12 +375,14 @@ sync_with: pcr.en-US.md
 
 逐项记录纳入厂内燃烧的实测直接排放。若采用计算而非测量，产出数据集必须注明燃料记录、因子来源、氧化约定和污染物特定公式。
 
+原始记录基准　每 1,000 kg 参考产品净质量。
+
 - 选定流：污染物和环境区室特定基本流
 - 流属性/单位：Mass / kg pollutant
 - 数量规则：场址排放测量，或基于实测燃料用量并单独引用的计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -373,15 +405,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_bird_receipt` | `slaughter_chill_gate` | 合格活鸡 | 接收秤、只数、供应商、死亡和检验记录 | lot_id; supplier_id; farm_origin; arrival_time; gross_vehicle_mass; tare_mass; net_live_mass; bird_count; dead_on_arrival_count; rejected_mass; accepted_mass; inspection_disposition | 与接收及检验记录链接的经校准地磅或台秤 | kg; item | 每个进厂批次 | 报告期全部批次 | 向申报产品供料的全部供应商和接收线 | 汇总合格活体质量和只数；判退与到厂死亡流分开 | 校准证书；批次日志；检验记录；与屠宰计划核对 |
+| `cp_live_bird_receipt` | `slaughter_chill_gate` | 合格活鸡 | 接收秤、只数、供应商、死亡和检验记录 | lot_id; supplier_id; farm_origin; arrival_time; gross_vehicle_mass; tare_mass; net_live_mass; bird_count; dead_on_arrival_count; rejected_mass; accepted_mass; inspection_disposition | 与接收及检验记录链接的经校准地磅或台秤。汇总合格活体质量和只数；判退与到厂死亡流分开 | kg; item | 每个进厂批次 | 报告期全部批次 | 向申报产品供料的全部供应商和接收线 | 每 1 kg 参考流 | 校准证书；批次日志；检验记录；与屠宰计划核对 |
 | `cp_product_output_records` | `slaughter_chill_gate` | 参考鸡肉 | 产品秤、温度、沥水、分级和发运记录 | lot_id; product_form; bone_status; skin_status; chilling_method; pre_chill_mass; post_drain_mass; packaging_tare; net_product_mass; product_temperature; temperature_limit; disposition | 按批次抽样计划使用经校准产品秤和温度设备 | kg; °C | 每个生产和发运批次 | 报告期全部合格生产 | 范围内全部生产线、冷却器、切割间和发运点 | 扣皮后汇总合格净质量；判退、返工、冷冻和降级产品分开 | 秤和温度计校准；批次追溯；温度日志；检验与放行记录 |
-| `cp_energy_records` | `slaughter_chill_gate` | 电力和工艺热 | 分表、总表、燃料发票、蒸汽表和运行日志 | meter_id; opening_reading; closing_reading; electricity_kWh; fuel_quantity; fuel_unit; heating_value_basis; steam_or_heat_kWh; included_area; allocation_driver; downtime | 优先直接分表；将分配记录与场址总量和发票核对 | kWh 加燃料原始单位 | 每日或每班；每月发票核对 | 代表性连续期间，通常至少 12 个月或完整季节性生产期 | 纳入的全部屠宰、冷却、冷藏暂存、可选加工和厂内处理设备 | 按载体汇总并换算 kWh；共享系统用有记录的驱动因子分配；与场址总量核对 | 仪表校准；发票；换算因子；运行小时和制冷负荷记录 |
-| `cp_water_wastewater_records` | `slaughter_chill_gate` | 供水和废水 | 水表、废水流量计、生产日志和水平衡记录 | supply_meter_readings; non_contact_cooling_water; stormwater; process_water; wastewater_volume; discharge_route; pre_treatment_status; product_mass; carcass_basis_mass | 供水和排放点直接计量；仅对有记录缺口使用工程平衡 | m3 | 每日或每班；每月核对 | 与生产和能源记录同期 | 纳入的全部用水和排放点 | 分别汇总工艺水和废水；排除单独排放的冷却水和雨水；核对未解释差额 | 仪表校准；水流图；仪表图；排放和处理记录 |
-| `cp_consumables_records` | `slaughter_chill_gate` | 清洁和消毒剂 | 库存领用、采购、浓度和清洁计划记录 | product_name; active_ingredient; concentration; issued_mass; returned_mass; dilution_ratio; application_area; lot_id | 与卫生记录链接的库存核对 | kg product; kg active ingredient | 每次领用；每月核对 | 与生产相同报告期 | 全部纳入清洁卫生区域 | 按产品和活性成分汇总净领用；排除无关设施用途 | 发票；安全数据表；库存台账；卫生日志 |
-| `cp_packaging_records` | `slaughter_chill_gate` | 初级包装 | 物料清单、领用、废料和包装产出记录 | material; item_mass; items_issued; returned_items; scrap_mass; reusable_loss; packed_product_mass | 单件质量核验加库存核对 | kg | 每次包装运行；每月核对 | 报告期全部包装批次 | 全部申报初级包装线 | 按材料汇总；包括可归属废料；除实测损失外不计周转资产 | 供应商规范；抽样称重；库存台账；废料记录 |
-| `cp_output_stream_records` | `slaughter_chill_gate` | 食用共产品、可售副产品和有机废物 | 专用秤、容器、发运、检验和处理记录 | stream_id; material_name; edible_status; risk_class; measured_mass; destination; product_or_waste_status; buyer_or_treatment_provider; lot_id | 称量各流，或采用经核验的容器皮重和毛重 | kg | 每个容器、批次或发运 | 报告期全部产出流 | 全部去内脏、切割、分拣、储存和副产品区域 | 按物料、状态和去向汇总；禁止产品与废物之间无解释冲抵 | 秤校准；检验处置；发运单；处理收据；购买者记录 |
-| `cp_refrigerant_records` | `slaughter_chill_gate` | 制冷剂补充与直接损失 | 制冷维护、充注、回收和泄漏记录 | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; leak_event; system_id; served_areas; operating_hours | 维护记录和充注平衡；可用时直接测量泄漏 | kg | 每次维护或泄漏事件；年度核对 | 完整报告年或含年化披露的申报生产期 | 服务于纳入操作的全部制冷系统 | 补充减回收和有记录库存变化；共享系统按有记录工程驱动因子分配 | 技师报告；采购与回收记录；检漏记录；设备台账 |
-| `cp_direct_emission_records` | `slaughter_chill_gate` | 厂内燃烧排放 | 烟道测试、连续监测、燃料和运行记录 | source_id; pollutant; measured_concentration; gas_flow; operating_time; emitted_mass; fuel_quantity; factor_reference | 优先直接测量；计算值须单独引用污染物因子 | kg pollutant; source units | 按许可和运行计划 | 代表性正常和重大异常运行 | 全部纳入厂内燃烧源 | 按污染物和区室汇总实测质量；计算结果分开 | 认可测试报告；监测 QA；燃料发票；因子来源和公式 |
+| `cp_energy_records` | `slaughter_chill_gate` | 电力和工艺热 | 分表、总表、燃料发票、蒸汽表和运行日志 | meter_id; opening_reading; closing_reading; electricity_kWh; fuel_quantity; fuel_unit; heating_value_basis; steam_or_heat_kWh; included_area; allocation_driver; downtime | 优先直接分表；将分配记录与场址总量和发票核对。按载体汇总并换算 kWh；共享系统用有记录的驱动因子分配；与场址总量核对 | kWh 加燃料原始单位 | 每日或每班；每月发票核对 | 代表性连续期间，通常至少 12 个月或完整季节性生产期 | 纳入的全部屠宰、冷却、冷藏暂存、可选加工和厂内处理设备 | 每 1 kg 参考流 | 仪表校准；发票；换算因子；运行小时和制冷负荷记录 |
+| `cp_water_wastewater_records` | `slaughter_chill_gate` | 供水和废水 | 水表、废水流量计、生产日志和水平衡记录 | supply_meter_readings; non_contact_cooling_water; stormwater; process_water; wastewater_volume; discharge_route; pre_treatment_status; product_mass; carcass_basis_mass | 供水和排放点直接计量；仅对有记录缺口使用工程平衡。分别汇总工艺水和废水；排除单独排放的冷却水和雨水；核对未解释差额 | m3 | 每日或每班；每月核对 | 与生产和能源记录同期 | 纳入的全部用水和排放点 | 每 1 kg 参考流 | 仪表校准；水流图；仪表图；排放和处理记录 |
+| `cp_consumables_records` | `slaughter_chill_gate` | 清洁和消毒剂 | 库存领用、采购、浓度和清洁计划记录 | product_name; active_ingredient; concentration; issued_mass; returned_mass; dilution_ratio; application_area; lot_id | 与卫生记录链接的库存核对。按产品和活性成分汇总净领用；排除无关设施用途 | kg product; kg active ingredient | 每次领用；每月核对 | 与生产相同报告期 | 全部纳入清洁卫生区域 | 每 1 kg 参考流 | 发票；安全数据表；库存台账；卫生日志 |
+| `cp_packaging_records` | `slaughter_chill_gate` | 初级包装 | 物料清单、领用、废料和包装产出记录 | material; item_mass; items_issued; returned_items; scrap_mass; reusable_loss; packed_product_mass | 单件质量核验加库存核对。按材料汇总；包括可归属废料；除实测损失外不计周转资产 | kg | 每次包装运行；每月核对 | 报告期全部包装批次 | 全部申报初级包装线 | 每 1 kg 参考流 | 供应商规范；抽样称重；库存台账；废料记录 |
+| `cp_output_stream_records` | `slaughter_chill_gate` | 食用共产品、可售副产品和有机废物 | 专用秤、容器、发运、检验和处理记录 | stream_id; material_name; edible_status; risk_class; measured_mass; destination; product_or_waste_status; buyer_or_treatment_provider; lot_id | 称量各流，或采用经核验的容器皮重和毛重。按物料、状态和去向汇总；禁止产品与废物之间无解释冲抵 | kg | 每个容器、批次或发运 | 报告期全部产出流 | 全部去内脏、切割、分拣、储存和副产品区域 | 每 1 kg 参考流 | 秤校准；检验处置；发运单；处理收据；购买者记录 |
+| `cp_refrigerant_records` | `slaughter_chill_gate` | 制冷剂补充与直接损失 | 制冷维护、充注、回收和泄漏记录 | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; leak_event; system_id; served_areas; operating_hours | 维护记录和充注平衡；可用时直接测量泄漏。补充减回收和有记录库存变化；共享系统按有记录工程驱动因子分配 | kg | 每次维护或泄漏事件；年度核对 | 完整报告年或含年化披露的申报生产期 | 服务于纳入操作的全部制冷系统 | 每 1 kg 参考流 | 技师报告；采购与回收记录；检漏记录；设备台账 |
+| `cp_direct_emission_records` | `slaughter_chill_gate` | 厂内燃烧排放 | 烟道测试、连续监测、燃料和运行记录 | source_id; pollutant; measured_concentration; gas_flow; operating_time; emitted_mass; fuel_quantity; factor_reference | 优先直接测量；计算值须单独引用污染物因子。按污染物和区室汇总实测质量；计算结果分开 | kg pollutant; source units | 按许可和运行计划 | 代表性正常和重大异常运行 | 全部纳入厂内燃烧源 | 每 1 kg 参考流 | 认可测试报告；监测 QA；燃料发票；因子来源和公式 |
 
 ### 计算规则
 
@@ -395,6 +427,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 制冷系统 | 制冷剂损失 = 期初充注 + 补充 − 回收 − 期末充注，并按有记录转移调整 | 充注和维护记录 | 按制冷剂身份记录的排放 kg | `ec-bat-slaughterhouses-2023` |
 | `calc_mass_balance` | 屠宰路线 | 比较合格活体质量及其他物料投入与参考鸡肉、共产品、废物、滞留水变化和有记录库存变化；解释残差而非强制闭合 | 全部物料投入产出；库存变化；水分或吸水 | 质量平衡残差及相对闭合度 | `mass-balance-identity`; `ifc-poultry-processing-ehs-2007` |
 | `calc_allocation_fractions` | 共享负荷 | 各共产品分配份额 = 该共产品所选分配数量 / 所有产品产出的所选分配数量之和；份额在舍入容差内合计为 1 | 直接归属；产品质量或其他物理驱动；或有记录市场价值 | 各产出的分配份额和分配负荷 | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | 同一最终产品每 1,000 kg 的核算结果 | 申报每 1 kg 结果时仅除以 1,000 一次。核对范围保留原基准。工序强度、批次总量及已按每千克申报的结果均不使用此换算。 | 每 1,000 kg 最终产品的交换量 | 每 1 kg 最终产品的交换量 |  |
 
 ### 数据质量要求
 

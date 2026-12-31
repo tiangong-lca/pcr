@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格刺绣品，不含运输包装 |
 | How well | 符合已声明的成幅、成条或花纹图案形态，以及基材、刺绣线、衬料、针迹结构、尺寸、外观要求和整理状态 |
 | How long or cycle | 工厂门口一个前景生产批次；该中间纺织产品不分配使用阶段服务寿命 |
-| reference_flow_link | ref_embroidery_output |
+| reference_flow_link | `reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 成幅、成条或成花纹图案的刺绣品 `0fed9734-6186-489c-a6a0-cca6894e944d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态：成幅/成条/花纹图案；基材纤维组成和结构；刺绣线组成及支数或线密度；衬料或稳定材料及是否保留；针迹类型和针数或针迹密度；刺绣面积和总体尺寸；颜色数；净产品质量和调湿状态；机器或手工导引路线；整理状态；场址和生产期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　ref_embroidery_output
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用的基材称量值，扣除已记录的未开封退料并按在制品变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用的衬料或稳定材料称量值，扣除未开封退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -127,13 +129,15 @@ sync_with: pcr.en-US.md
 
 记录裁切、装框、绷框、稳定以及可直接归属的准备设备用电。纯手工准备以路线证据记录计量电量为零。
 
+原始记录基准　每 kg 转入刺绣的已准备基材。
+
 - 选定流：Site electricity supply for substrate preparation
 - 流属性/单位：Energy / kWh
 - 数量规则：准备批次的分表用电量或设备电表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入刺绣的已准备基材
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 - 来源：`cay-embroidery-energy-2018`
@@ -155,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入刺绣的称量或受控转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -167,13 +171,15 @@ sync_with: pcr.en-US.md
 
 按精确材料和处理去向分别记录离开准备工序的衬料或稳定材料边角料。
 
+原始记录基准　每 kg 转入刺绣的已准备基材。
+
 - 选定流：Embroidery-backing offcuts, exact composition and destination declared
 - 流属性/单位：Mass / kg
 - 数量规则：从批次中移除的边角料称量值，扣除经核实的内部再利用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入刺绣的已准备基材
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：
@@ -195,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入刺绣的称量或受控转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -210,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：刺绣线领用称量值减去退回可用线，并与线筒剩余量及剪线废物核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thread_mass_balance`
@@ -225,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：刺绣线领用称量值减去退回可用线，并与线筒剩余量及剪线废物核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thread_mass_balance`
@@ -240,7 +246,7 @@ sync_with: pcr.en-US.md
 - 数量规则：刺绣线领用称量值减去退回可用线，并与线筒剩余量及剪线废物核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thread_mass_balance`
@@ -255,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：刺绣线领用称量值减去退回可用线，并与线筒剩余量及剪线废物核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_thread_mass_balance`
@@ -270,7 +276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次分表用电；一个电表服务多条生产线时，保留电表总量和形成文件的分配驱动因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -293,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：刺绣后的称量或受控转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_quality_records`
@@ -310,7 +316,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从批次中移除的剪线废物称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -325,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终检验前移除的刺绣次品称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -348,7 +354,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终检验的称量或受控转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_quality_records`
@@ -363,7 +369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于已包装合格产出的薄膜领用称量值，扣除未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -378,7 +384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于已包装合格产出的瓦楞纸板领用称量值，扣除未用退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -393,7 +399,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次的分表用电量或专用设备电表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -411,12 +417,14 @@ sync_with: pcr.en-US.md
 
 记录添加运输包装前经检验的净产品质量，并链接至声明的成幅、成条或花纹图案形态及全部必需限定信息。
 
+产出计量　声明调湿状态下 1 kg 净合格刺绣品。
+
 - 选定流：成幅、成条或成花纹图案的刺绣品 `0fed9734-6186-489c-a6a0-cca6894e944d`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：声明调湿状态下 1 kg 净合格刺绣品
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_quality_records`
@@ -433,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从合格产出中移除的最终不合格品称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格刺绣品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -456,12 +464,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `substrate_preparation`; `embroidery_operation` | 基材、衬料和中间产品 | 仓库领用、退料、称量和在制品记录 | batch_id; supplier_product_id; material_composition; opening_mass; issued_mass; returned_mass; closing_mass; transfer_mass; moisture_or_conditioning_state | 校准称量和批次核对 | kg | 每批次 | 代表性连续 12 个月或较短声明生产期内的全部批次 | 全部范围内生产线和储存点 | 按精确材料汇总净领用和转移量；核对期初 + 收料 - 退料 - 期末库存与产出及废物；归一化至净合格产出 | 衡器校准；供应商规格；库存核对；异常日志 |
-| `cp_thread_mass_balance` | `embroidery_operation` | 每种刺绣线材料 | 线筒领用/退回记录、线筒质量和剪线收集记录 | batch_id; thread_product_id; fibre_composition; colour_lot; linear_density; full_cone_mass; issued_cones; returned_cone_mass; empty_cone_mass; trimming_mass | 按精确产品称量领用、退回、剩余和剪下的刺绣线 | kg | 每批次及每种刺绣线产品 | 与参考产出相同生产期 | 每台范围内机器及刺绣线库 | 刺绣线净消耗 = 领用质量 - 可用退回质量 - 未变化库存；与并入产品的线和剪线废物核对 | 校准天平；线筒皮重控制；批次追溯；核对差异 |
-| `cp_electricity_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | 电力 | 公用电表、分表、机器电表和运行日志 | meter_id; opening_reading; closing_reading; batch_id; machine_id; operating_time; stitch_count; compressor_operating_time; allocation_driver | 优先使用分表；否则保留总表数据和因果物理分配驱动因子 | kWh | 每个抄表区间及每批次 | 代表性连续 12 个月或声明生产期 | 全部范围内机器和直接支持系统 | 计算电表读数差；仅扣除单独计量的范围外负荷；用声明驱动因子分配共用负荷；归一化至净合格质量 | 电表校准或电费账单核对；机器日志；分配工作表 |
-| `cp_waste_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | 衬料边角料、剪线废物、刺绣次品和最终不合格品 | 分类容器质量和废物转移记录 | batch_id; waste_id; material_composition; gross_mass; tare_mass; net_mass; internal_reuse_mass; destination; transporter_or_treatment_reference | 称量每项具体废物流并记录去向 | kg | 每批次或每容器 | 与参考产出相同生产期 | 全部范围内废物收集点 | 按精确组成和去向汇总净废物；仅扣除经核实返回同一清单的内部再利用 | 衡器检查；照片或标签；转移联单；回收商或处理收据 |
-| `cp_product_and_quality_records` | `embroidery_operation`; `inspection_and_packing` | 中间产品和合格刺绣产品 | 生产订单、针迹程序、质量检验、尺寸、计数和称量记录 | batch_id; product_form; substrate_id; thread_ids; backing_id; stitch_type; stitch_count; stitch_density; colour_count; embroidered_area; piece_or_strip_dimensions; gross_output_mass; reject_mass; net_saleable_mass; conditioning_state | 将生产和检验记录链接至校准的产出称量 | kg; m2; count; m | 每批次 | 与清单相同生产期 | 全部范围内刺绣和检验生产线 | 汇总最终检验后的净合格质量；单独保留不合格品；将全部交换归一化至合格质量 | 衡器校准；批准规格；针迹程序修订；检验报告；批次谱系 |
-| `cp_packaging_records` | `inspection_and_packing` | 每项包装组件 | 包装领用、退回、规格和包装单元记录 | batch_id; packaging_product_id; material_grade; recycled_content; issued_mass; returned_mass; packed_units | 称量每项组件，或用经核实的单件质量乘以包装数量 | kg | 每批次和每项包装组件 | 与参考产出相同生产期 | 全部范围内包装线 | 包装净领用 = 领用 - 退回；与参考产品质量分开报告 | 供应商规格；单件质量核验；库存核对 |
+| `cp_material_mass_balance` | `substrate_preparation`; `embroidery_operation` | 基材、衬料和中间产品 | 仓库领用、退料、称量和在制品记录 | batch_id; supplier_product_id; material_composition; opening_mass; issued_mass; returned_mass; closing_mass; transfer_mass; moisture_or_conditioning_state | 校准称量和批次核对。按精确材料汇总净领用和转移量；核对期初 + 收料 - 退料 - 期末库存与产出及废物；归一化至净合格产出 | kg | 每批次 | 代表性连续 12 个月或较短声明生产期内的全部批次 | 全部范围内生产线和储存点 | 每 1 kg 参考流 | 衡器校准；供应商规格；库存核对；异常日志 |
+| `cp_thread_mass_balance` | `embroidery_operation` | 每种刺绣线材料 | 线筒领用/退回记录、线筒质量和剪线收集记录 | batch_id; thread_product_id; fibre_composition; colour_lot; linear_density; full_cone_mass; issued_cones; returned_cone_mass; empty_cone_mass; trimming_mass | 按精确产品称量领用、退回、剩余和剪下的刺绣线。刺绣线净消耗 = 领用质量 - 可用退回质量 - 未变化库存；与并入产品的线和剪线废物核对 | kg | 每批次及每种刺绣线产品 | 与参考产出相同生产期 | 每台范围内机器及刺绣线库 | 每 1 kg 参考流 | 校准天平；线筒皮重控制；批次追溯；核对差异 |
+| `cp_electricity_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | 电力 | 公用电表、分表、机器电表和运行日志 | meter_id; opening_reading; closing_reading; batch_id; machine_id; operating_time; stitch_count; compressor_operating_time; allocation_driver | 优先使用分表；否则保留总表数据和因果物理分配驱动因子。计算电表读数差；仅扣除单独计量的范围外负荷；用声明驱动因子分配共用负荷；归一化至净合格质量 | kWh | 每个抄表区间及每批次 | 代表性连续 12 个月或声明生产期 | 全部范围内机器和直接支持系统 | 每 1 kg 参考流 | 电表校准或电费账单核对；机器日志；分配工作表 |
+| `cp_waste_records` | `substrate_preparation`; `embroidery_operation`; `inspection_and_packing` | 衬料边角料、剪线废物、刺绣次品和最终不合格品 | 分类容器质量和废物转移记录 | batch_id; waste_id; material_composition; gross_mass; tare_mass; net_mass; internal_reuse_mass; destination; transporter_or_treatment_reference | 称量每项具体废物流并记录去向。按精确组成和去向汇总净废物；仅扣除经核实返回同一清单的内部再利用 | kg | 每批次或每容器 | 与参考产出相同生产期 | 全部范围内废物收集点 | 每 1 kg 参考流 | 衡器检查；照片或标签；转移联单；回收商或处理收据 |
+| `cp_product_and_quality_records` | `embroidery_operation`; `inspection_and_packing` | 中间产品和合格刺绣产品 | 生产订单、针迹程序、质量检验、尺寸、计数和称量记录 | batch_id; product_form; substrate_id; thread_ids; backing_id; stitch_type; stitch_count; stitch_density; colour_count; embroidered_area; piece_or_strip_dimensions; gross_output_mass; reject_mass; net_saleable_mass; conditioning_state | 将生产和检验记录链接至校准的产出称量。汇总最终检验后的净合格质量；单独保留不合格品；将全部交换归一化至合格质量 | kg; m2; count; m | 每批次 | 与清单相同生产期 | 全部范围内刺绣和检验生产线 | 每 1 kg 参考流 | 衡器校准；批准规格；针迹程序修订；检验报告；批次谱系 |
+| `cp_packaging_records` | `inspection_and_packing` | 每项包装组件 | 包装领用、退回、规格和包装单元记录 | batch_id; packaging_product_id; material_grade; recycled_content; issued_mass; returned_mass; packed_units | 称量每项组件，或用经核实的单件质量乘以包装数量。包装净领用 = 领用 - 退回；与参考产品质量分开报告 | kg | 每批次和每项包装组件 | 与参考产出相同生产期 | 全部范围内包装线 | 每 1 kg 参考流 | 供应商规格；单件质量核验；库存核对 |
 
 ### 计算规则
 
@@ -472,6 +480,7 @@ sync_with: pcr.en-US.md
 | `calc_batch_mass_balance` | 基材、衬料、刺绣线、产品、废次品、废物和在制品 | 质量平衡残差 = 材料总投入 + 期初在制品 - 净合格产出 - 单独计量废物 - 期末在制品 - 已记录退料；调查并披露非零残差 | 材料、产出、废物、退料和在制品记录 | kg 和材料投入百分比 |  |
 | `calc_shared_electricity` | 共用电表 | 分配电力 = 共用电表耗电量 × 声明的因果驱动因子份额；报告电表总量、全部分配份额和残差 | 电表耗电量；机器时间、针数、空压机时间、处理质量或其他形成文件的因果驱动因子 | 分配至批次的 kWh | `eu-pef-method-2021`; `cay-embroidery-energy-2018` |
 | `calc_supplementary_area` | 成幅、成条或花纹图案报告 | 依据受控尺寸或设计数据确定产品面积和刺绣面积；说明循环单元、开孔和不完整花纹图案的处理 | 宽度；长度；花纹图案数量；花纹图案尺寸；数字化刺绣面积 | m2/kg 及声明形态特定的补充结果 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净酪蛋白产品，不含包装 |
 | How well | 识别为酸酪蛋白或凝乳酶/其他酶凝固酪蛋白，并声明食用级或工业级、水分或干物质基准、物理形态和适用产品规范 |
 | How long or cycle | 一次工厂门口交付的生产输出；不适用服务期限 |
-| reference_flow_link | rf_casein |
+| reference_flow_link | `casein_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 酪蛋白 `53f7b47f-8d1a-4420-8e79-e931990656e6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 凝固路线；食用级或工业级；水分或干物质基准及试验方法；乳动物来源；物理形态；产品规范；设施和地理范围；生产期间；包装状态 |
 
 构建前景数据包时，每项必需限定信息都应在数据集元数据、过程说明、参考流备注、产品描述或等效字段中声明。缺失限定信息时，参考流定义不完整。
+
+产品及交付条件　rf_casein
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于批次或报告期间的接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coagulation_batch_records`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于酸路线批次的购入或制备量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酸酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coagulation_batch_records`
@@ -149,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于酶路线批次的商业制剂用量并披露制剂强度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酶凝固酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coagulation_batch_records`
@@ -172,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电表计量，或由已核验分表和运行记录计算分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resource_meter_records`
@@ -195,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源载体用量，以有记录因子换算并分配到实际路线
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resource_meter_records`
@@ -222,7 +224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次实测湿凝块质量并计算干物质当量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coagulation_batch_records`
@@ -245,7 +247,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量，或用实测密度换算体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coagulation_batch_records`
@@ -273,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测内部转移并与凝固输出核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_washing_dewatering_records`
@@ -295,7 +297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：补充水加单独记录的回收水投入，过程内循环不得重复计数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_washing_dewatering_records`
@@ -318,7 +320,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电表计量，或由已核验分表和运行记录计算分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resource_meter_records`
@@ -345,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，只按实测水分或干物质校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_washing_dewatering_records`
@@ -369,7 +371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放/转移体积，以实测或有依据密度换算并与过程水量平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_washing_dewatering_records`
@@ -398,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测内部转移，只按实测水分或干物质校正
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_finishing_records`
@@ -420,7 +422,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电表计量，或由已核验分表和运行记录计算分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resource_meter_records`
@@ -443,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测能源载体用量，以有记录因子换算并分配到干燥批次
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resource_meter_records`
@@ -466,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按包装类型记录发出量减已核验退回和未用材料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_finishing_records`
@@ -488,12 +490,14 @@ sync_with: pcr.en-US.md
 
 报告制造厂门口净干酪蛋白。UUID、流属性、单位组和单位由第 3 节固定，产品质量值仍是实测前景限定信息。
 
+产出计量　归一化后恰为 1 kg 净参考产品。
+
 - 选定流：酪蛋白 `53f7b47f-8d1a-4420-8e79-e931990656e6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰为 1 kg 净参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一个 PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`un-cpc-3-0-casein`; `codex-cxs-290-1995`
@@ -518,7 +522,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量废物转移，扣除有文件记录的内部返工
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_finishing_records`
@@ -542,7 +546,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测浓度与废气流量按运行时间积分，或采用另一项有文件记录的场址方法
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_and_wastewater_records`
@@ -571,7 +575,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于酪蛋白生产的处理进水并与上游废水输出核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_and_wastewater_records`
@@ -596,7 +600,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量可归属于酪蛋白废水的电力和化学品领用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_and_wastewater_records`
@@ -623,7 +627,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量并声明干固体含量和去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_and_wastewater_records`
@@ -648,7 +652,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测流量与相关物质场址实测浓度/负荷结合
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 干酪蛋白参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_and_wastewater_records`
@@ -673,15 +677,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coagulation_batch_records` | `casein_coagulation` | 原料、路线药剂、凝块和乳清 | 批次生产记录 | 批次编号；路线；原料身份和质量；酸化剂、发酵剂或酶身份和用量；凝块质量；乳清质量或体积与密度；水分或干物质；时间戳 | 校准秤、罐液位、流量计、配方记录和实验室结果按批次核对 | kg；L；kg/L；质量分数 | 每批次，或具有明确切分点的连续生产活动 | 声明报告期间的全部批次或生产活动 | 每个生产设施和路线 | 汇总可归属记录，以实测密度换算体积，以实测水分计算干质量并归一化到净干酪蛋白输出 | 校准记录；批次单；实验室证书；平衡签核 |
-| `cp_washing_dewatering_records` | `curd_recovery_washing` | 凝块转移、水、脱水凝块和废水 | 批次和仪表记录 | 批次编号；入口凝块质量和水分；补充水和回收水；出口凝块质量和水分；废水流量；循环量；去向 | 转移秤、水表和废水表、水分试验及批次质量平衡 | kg；L；质量分数 | 每批次并汇总每次生产活动仪表总量 | 声明报告期间的全部生产日 | 每条洗涤和脱水线 | 核对入口、出口、循环和废水，内部循环只计一次并归一化到净干酪蛋白 | 仪表校准；实验室结果；签核水量平衡；去向记录 |
-| `cp_drying_finishing_records` | `drying_finishing` | 干燥进料、酪蛋白产品、包装、废物和内部返工 | 批次、库存和质量记录 | 生产活动编号；路线；湿进料质量和水分；净酪蛋白质量和水分；等级；产品规范；包装领用和退回；不合格质量；细粉；返工；去向 | 校准秤、水分试验、仓库领用、质量放行和废物联单 | kg；质量分数 | 每批次或干燥生产活动 | 声明报告期间的全部生产活动 | 每台干燥器和整理线 | 核对干固体，内部返工净计一次，从参考产品质量排除包装并归一化至 1 kg 净酪蛋白 | 秤校准；实验室证书；放行记录；库存核对；废物联单 |
-| `cp_resource_meter_records` | `casein_coagulation`; `curd_recovery_washing`; `drying_finishing` | 电力和热能 | 仪表和公用工程记录 | 仪表编号；过程或生产线；时间戳；起止读数；能源载体；蒸汽或燃料量；换算因子；运行时间；分配驱动因子 | 优先采用校准分表；否则以总表和运行记录作有文件依据的工程分配 | kWh；MJ；载体特定单位 | 仪表间隔和每次生产活动 | 完整声明报告期间，包括可归属的停机和清洗 | 每个设施、路线和主要过程 | 扣除已核验非生产负荷，以有记录因果驱动分配共享用量，分别保留电力和热能并归一化到净酪蛋白 | 仪表校准；账单；换算因子来源；分配工作表；运行日志 |
-| `cp_emission_and_wastewater_records` | `drying_finishing`; `onsite_wastewater_treatment` | 颗粒物排放、处理投入、污泥和处理后排放 | 监测和转移记录 | 排放源编号；流量；浓度；参数；采样时间；运行时间；处理电力和化学品；污泥质量和固体；受纳区室；去向 | 场址监测、实验室分析、流量计、排放计算、化学品领用和废物转移记录 | kg；kg/h；mg/Nm3；m3；mg/L；kWh；质量分数 | 按许可证和监测计划，并在每次重大运行变化时 | 代表性正常运行和声明报告期间 | 每个相关排放点和处理系统 | 对实测浓度与流量按可归属运行积分，计算负荷，归一化到净酪蛋白并保留未检出值处理方式 | 监测报告；实验室认可；校准；样品流转；许可证记录；计算工作表 |
+| `cp_coagulation_batch_records` | `casein_coagulation` | 原料、路线药剂、凝块和乳清 | 批次生产记录 | 批次编号；路线；原料身份和质量；酸化剂、发酵剂或酶身份和用量；凝块质量；乳清质量或体积与密度；水分或干物质；时间戳 | 校准秤、罐液位、流量计、配方记录和实验室结果按批次核对。汇总可归属记录，以实测密度换算体积，以实测水分计算干质量并归一化到净干酪蛋白输出 | kg；L；kg/L；质量分数 | 每批次，或具有明确切分点的连续生产活动 | 声明报告期间的全部批次或生产活动 | 每个生产设施和路线 | 每 1 kg 参考流 | 校准记录；批次单；实验室证书；平衡签核 |
+| `cp_washing_dewatering_records` | `curd_recovery_washing` | 凝块转移、水、脱水凝块和废水 | 批次和仪表记录 | 批次编号；入口凝块质量和水分；补充水和回收水；出口凝块质量和水分；废水流量；循环量；去向 | 转移秤、水表和废水表、水分试验及批次质量平衡。核对入口、出口、循环和废水，内部循环只计一次并归一化到净干酪蛋白 | kg；L；质量分数 | 每批次并汇总每次生产活动仪表总量 | 声明报告期间的全部生产日 | 每条洗涤和脱水线 | 每 1 kg 参考流 | 仪表校准；实验室结果；签核水量平衡；去向记录 |
+| `cp_drying_finishing_records` | `drying_finishing` | 干燥进料、酪蛋白产品、包装、废物和内部返工 | 批次、库存和质量记录 | 生产活动编号；路线；湿进料质量和水分；净酪蛋白质量和水分；等级；产品规范；包装领用和退回；不合格质量；细粉；返工；去向 | 校准秤、水分试验、仓库领用、质量放行和废物联单。核对干固体，内部返工净计一次，从参考产品质量排除包装并归一化至 1 kg 净酪蛋白 | kg；质量分数 | 每批次或干燥生产活动 | 声明报告期间的全部生产活动 | 每台干燥器和整理线 | 每 1 kg 参考流 | 秤校准；实验室证书；放行记录；库存核对；废物联单 |
+| `cp_resource_meter_records` | `casein_coagulation`; `curd_recovery_washing`; `drying_finishing` | 电力和热能 | 仪表和公用工程记录 | 仪表编号；过程或生产线；时间戳；起止读数；能源载体；蒸汽或燃料量；换算因子；运行时间；分配驱动因子 | 优先采用校准分表；否则以总表和运行记录作有文件依据的工程分配。扣除已核验非生产负荷，以有记录因果驱动分配共享用量，分别保留电力和热能并归一化到净酪蛋白 | kWh；MJ；载体特定单位 | 仪表间隔和每次生产活动 | 完整声明报告期间，包括可归属的停机和清洗 | 每个设施、路线和主要过程 | 每 1 kg 参考流 | 仪表校准；账单；换算因子来源；分配工作表；运行日志 |
+| `cp_emission_and_wastewater_records` | `drying_finishing`; `onsite_wastewater_treatment` | 颗粒物排放、处理投入、污泥和处理后排放 | 监测和转移记录 | 排放源编号；流量；浓度；参数；采样时间；运行时间；处理电力和化学品；污泥质量和固体；受纳区室；去向 | 场址监测、实验室分析、流量计、排放计算、化学品领用和废物转移记录。对实测浓度与流量按可归属运行积分，计算负荷，归一化到净酪蛋白并保留未检出值处理方式 | kg；kg/h；mg/Nm3；m3；mg/L；kWh；质量分数 | 按许可证和监测计划，并在每次重大运行变化时 | 代表性正常运行和声明报告期间 | 每个相关排放点和处理系统 | 每 1 kg 参考流 | 监测报告；实验室认可；校准；样品流转；许可证记录；计算工作表 |
 
 ### 计算规则
 

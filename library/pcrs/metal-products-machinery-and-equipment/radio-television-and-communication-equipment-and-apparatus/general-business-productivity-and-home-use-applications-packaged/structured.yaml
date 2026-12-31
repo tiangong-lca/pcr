@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Electricity, recorded optical disc, paper box, paper insert, and any added medium or packaging component require geography-, technology-, and product-state-appropriate upstream datasets"
   disclosure: "Declare included software components, release/build/test infrastructure, physical medium, packaging configuration, producer-gate geography, reporting period, allocation denominator, exclusions, and the asset-by-asset supporting-hardware assessment with inclusion or cut-off decisions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "General business productivity and home use applications, packaged"
     uuid: "5a4c8133-eca9-4b40-8196-822a97bcd716"
@@ -128,7 +128,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -164,7 +164,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -183,7 +183,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -203,7 +203,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -223,7 +223,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -243,13 +243,13 @@ process_inventory:
           flow_ref:
             uuid: "5a4c8133-eca9-4b40-8196-822a97bcd716"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the conforming producer-gate reference product, including the recorded medium, retail paper box, and paper instruction insert in the declared configuration."
+          description: "This is the conforming producer-gate reference product, including the recorded medium, retail paper box, and paper instruction insert in the declared configuration. Output measurement — Fixed reference output of 1 kg after normalization from measured conforming packaged-product mass."
           amount:
-            expression: "Fixed reference output of 1 kg after normalization from measured conforming packaged-product mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1 kg finished packaged application software at producer gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -268,7 +268,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -288,7 +288,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -308,7 +308,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished packaged application software"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -350,60 +350,60 @@ dataset_production:
       flow_role: "Electricity for included release activities"
       record_type: "Meter, utility, cloud-hosting, build-runner, and scheduler records"
       raw_fields: "meter_kWh; supplier_kWh; workload_id; release_id; timestamp; geography; voltage; allocation_resource_time; idle_capacity_rule"
-      collection_method: "Reconcile facility or supplier electricity with release-specific resource-time records and documented exclusions"
+      collection_method: "Reconcile facility or supplier electricity with release-specific resource-time records and documented exclusions. Convert kWh to MJ, allocate shared electricity to the release, sum, then divide by conforming packaged-product kg"
       unit: "kWh and resource-time unit"
       frequency: "At least monthly and per release/build campaign where available"
       temporal_coverage: "Full declared reporting period; annual data are the lowest acceptable fallback when finer data are unavailable"
       site_scope: "All developer facilities and hosted resources included in the release boundary"
-      aggregation_rule: "Convert kWh to MJ, allocate shared electricity to the release, sum, then divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration or supplier invoice; workload logs; reconciliation; documented coverage and gaps"
     - protocol_id: cp_packaging_electricity
       process_id: "physical_media_packaging"
       flow_role: "Electricity for assembly and packaging"
       record_type: "Packaging-line meter and production records"
       raw_fields: "meter_start_kWh; meter_end_kWh; packaged_product_kg; downtime_kWh; line_id; timestamp"
-      collection_method: "Read dedicated meter or allocate a reconciled facility meter by measured line operating time"
+      collection_method: "Read dedicated meter or allocate a reconciled facility meter by measured line operating time. Subtract documented out-of-scope loads, convert kWh to MJ, and divide by conforming packaged-product kg"
       unit: "kWh"
       frequency: "Per production run, aggregated monthly"
       temporal_coverage: "All runs producing the represented release"
       site_scope: "Every packaging site in scope"
-      aggregation_rule: "Subtract documented out-of-scope loads, convert kWh to MJ, and divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; run log; facility reconciliation; downtime treatment"
     - protocol_id: cp_recorded_disc_mass
       process_id: "physical_media_packaging"
       flow_role: "Recorded optical-disc input"
       record_type: "Receiving, issue, return, bill-of-material, scale, reject, and stock records"
       raw_fields: "lot_id; issued_disc_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg; release_id"
-      collection_method: "Weigh representative discs and reconcile issued mass with genuine unused returns, retained product, rejects, and stock movements"
+      collection_method: "Weigh representative discs and reconcile issued mass with genuine unused returns, retained product, rejects, and stock movements. Calculate consumed disc mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per received lot and production run"
       temporal_coverage: "All lots consumed for the represented release"
       site_scope: "Every packaging site and supplier lot in scope"
-      aggregation_rule: "Calculate consumed disc mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; supplier specification; lot reconciliation; return record; reject log; stock ledger"
     - protocol_id: cp_paper_box_mass
       process_id: "physical_media_packaging"
       flow_role: "Retail paper-box input"
       record_type: "Bill of materials, supplier, issue, return, scale, reject, and stock records"
       raw_fields: "box_lot_id; box_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg"
-      collection_method: "Weigh representative boxes and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements"
+      collection_method: "Weigh representative boxes and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements. Calculate consumed box mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per packaging-material lot and production run"
       temporal_coverage: "All boxes consumed for the represented release"
       site_scope: "Every packaging site and box supplier in scope"
-      aggregation_rule: "Calculate consumed box mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; supplier specification; issue/return records; material reconciliation; stock ledger"
     - protocol_id: cp_paper_insert_mass
       process_id: "physical_media_packaging"
       flow_role: "Paper instruction-insert input"
       record_type: "Bill of materials, print-order, issue, return, scale, reject, and stock records"
       raw_fields: "insert_lot_id; insert_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg"
-      collection_method: "Weigh representative inserts and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements"
+      collection_method: "Weigh representative inserts and reconcile issued mass with genuine unused returns, retained product, scrap, and stock movements. Calculate consumed insert mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per print lot and production run"
       temporal_coverage: "All inserts consumed for the represented release"
       site_scope: "Every packaging site and print supplier in scope"
-      aggregation_rule: "Calculate consumed insert mass as issued mass minus genuinely unused returned mass; include consumed rejects, then divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; printer specification; issue/return records; material reconciliation; stock ledger"
     - protocol_id: cp_product_mass
       process_id: "physical_media_packaging"
@@ -422,36 +422,36 @@ dataset_production:
       flow_role: "Rejected recorded optical-disc waste"
       record_type: "Segregated waste container and reject records"
       raw_fields: "container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination"
-      collection_method: "Weigh segregated rejected recorded discs before off-site treatment"
+      collection_method: "Weigh segregated rejected recorded discs before off-site treatment. Sum net rejected-disc mass and divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per container and production run"
       temporal_coverage: "Full reporting period"
       site_scope: "Every packaging site in scope"
-      aggregation_rule: "Sum net rejected-disc mass and divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; reject log; waste transfer record; contamination check"
     - protocol_id: cp_paperboard_waste
       process_id: "physical_media_packaging"
       flow_role: "Paperboard packaging waste"
       record_type: "Segregated waste container and material-reconciliation records"
       raw_fields: "container_id; gross_mass_kg; tare_mass_kg; release_id; destination; contamination_note"
-      collection_method: "Weigh segregated cardboard retail-packaging scrap before treatment"
+      collection_method: "Weigh segregated cardboard retail-packaging scrap before treatment. Sum net cardboard packaging-waste mass and divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per container and production run"
       temporal_coverage: "Full reporting period"
       site_scope: "Every packaging site in scope"
-      aggregation_rule: "Sum net cardboard packaging-waste mass and divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; material balance; waste transfer record; contamination check"
     - protocol_id: cp_paper_insert_waste
       process_id: "physical_media_packaging"
       flow_role: "Paper instruction-insert waste"
       record_type: "Segregated waste container, reject, and material-reconciliation records"
       raw_fields: "container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination; contamination_note"
-      collection_method: "Weigh segregated paper instruction-insert scrap before treatment"
+      collection_method: "Weigh segregated paper instruction-insert scrap before treatment. Sum net paper insert-waste mass and divide by conforming packaged-product kg"
       unit: "kg"
       frequency: "Per container and production run"
       temporal_coverage: "Full reporting period"
       site_scope: "Every packaging site in scope"
-      aggregation_rule: "Sum net paper insert-waste mass and divide by conforming packaged-product kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; print/reject log; material balance; waste transfer record; contamination check"
     - protocol_id: cp_hardware_materiality_assessment
       process_id: "software_development_release"
@@ -617,18 +617,18 @@ data_sources:
     used_for: "Software-system boundary, electricity measurement, functional scaling, shared-resource and hardware embodied-burden allocation, reporting, and data granularity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:01cf5ed508ae689cf23482f4168803799a25b742f1fa9a1a849f3bf2e235dab0"
+  source_sha256: "sha256:6047472b915753d02d298b6045b26bb0e78bdf5b2584d263b5d44527979645e9"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6233"
+    - unit_id: "normative_6230"
       family: "system_boundary"
       span:
         start:
-          offset: 6233
+          offset: 6230
           line: 59
           column: 1
         end:
-          offset: 9754
+          offset: 9751
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Project or release initiation with software requirements, pre-existing source components, third-party dependencies, and the intended physical packaged-product configuration identified |\n| starting_condition_role | Starting inventory condition for release development and for tracing purchased components that enter the physical packaged product |\n| product_classification_scope | Published general business productivity and home-use application software supplied as a physical packaged product; download-only application files belong to a separate CPC subclass and are outside this PCR |\n| recursive_input_rule | A purchased component already classified as the same packaged application category shall be recorded once as an upstream product input with a conforming upstream dataset; do not recursively reconstruct its development and packaging inside the receiving process |\n| upstream_dataset_requirement | Electricity, recorded optical disc, paper box, paper insert, and any added medium or packaging component require geography-, technology-, and product-state-appropriate upstream datasets |\n| disclosure | Declare included software components, release/build/test infrastructure, physical medium, packaging configuration, producer-gate geography, reporting period, allocation denominator, exclusions, and the asset-by-asset supporting-hardware assessment with inclusion or cut-off decisions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_physical_packaged_product` | Product eligibility | Include only published physical packaged application software within the covered functions; exclude download-only application files and hosted or custom software services. | `un-cpc-3-0-47821`; `un-cpc-3-0-84342` |\n| `boundary_release_production` | Required foreground processes | Include release development, build, testing, mastering, and physical assembly and retail packaging through the packaged product at the producer gate. | `gsf-sci-1-1`; `un-cpc-3-0-47821` |\n| `boundary_supporting_infrastructure` | Material supporting infrastructure | Include measured electricity for development/build/test and packaging. Screen each actual developer workstation, build/test server, storage device, and network device supporting the release using a documented asset-specific materiality assessment. Add every material asset as its own concrete product exchange linked to an appropriate hardware dataset and allocate it by disclosed time and resource shares. Exclude an asset only under a disclosed quantitative cut-off calculation retained with the dataset; absence of a claim or missing data is not a zero. Preserve the device type, model or configuration, asset identifier, geography, lifetime basis, and allocation variables, and never aggregate different devices into an umbrella hardware row. | `gsf-sci-1-1` |\n| `boundary_background_emissions` | Purchased electricity and materials | Use upstream datasets for emissions embodied in purchased electricity and materials; do not duplicate those emissions as direct elementary outputs unless the foreground process directly releases them. |  |\n| `boundary_optional_modules` | Distribution, operation, maintenance, and end of life | Keep these outside the default producer-gate dataset. When a study adds one, report it as a separate module with its own functional basis, scenario, inventory, and exclusions. | `gsf-sci-1-1` |\n\n"
@@ -648,11 +648,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6233
+              offset: 6230
               line: 59
               column: 1
             end:
-              offset: 6254
+              offset: 6251
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -668,16 +668,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19553"
+    - unit_id: "normative_19349"
       family: "allocation"
       span:
         start:
-          offset: 19553
-          line: 259
+          offset: 19349
+          line: 261
           column: 1
         end:
-          offset: 21446
-          line: 269
+          offset: 21242
+          line: 271
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_release` | Release-specific development, build, test, mastering, and packaging | Prefer direct metering and release-specific job, build, and equipment records. Subdivide shared infrastructure by release and activity before applying allocation. | `gsf-sci-1-1` |\n| `allocation_shared_compute` | Shared development or build infrastructure | When subdivision is impracticable, allocate electricity by measured or scheduler-recorded resource time for the represented release; disclose the resource metric, idle-capacity treatment, reporting period, and excluded workloads. | `gsf-sci-1-1` |\n| `allocation_hardware_embodied` | Each material supporting-hardware asset | For each actual device retained by the materiality assessment, allocate its asset-specific hardware dataset by time share and resource share using `TE × (TiR / EL) × (RR / ToR)`, then normalize by conforming packaged-product mass. Disclose every term, data source, device identity, and any justified cut-off; do not combine unlike assets into one exchange. | `gsf-sci-1-1` |\n| `allocation_mass_normalization` | Release-level burden and multiple physical packaged units | Divide the represented release burden by the total verified kg of conforming physical CPC 47821 packaged product produced in the same allocation period. Download-only units, SaaS subscriptions, and products outside this PCR shall not enter the denominator. | `un-cpc-3-0-47821`; `un-cpc-3-0-84342` |\n| `allocation_waste_no_credit` | Recorded-disc, paperboard-box, and paper-insert waste | Report consumed material inputs and each outgoing waste separately. Do not assign recycling or avoided-burden credits inside the producer-gate process; model any treatment or credit in a separately declared downstream module. |  |\n\n"
       headings:
@@ -696,12 +696,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19553
-              line: 259
+              offset: 19349
+              line: 261
               column: 1
             end:
-              offset: 19593
-              line: 259
+              offset: 19389
+              line: 261
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -716,16 +716,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33816"
+    - unit_id: "normative_33954"
       family: "validation"
       span:
         start:
-          offset: 33816
-          line: 308
+          offset: 33954
+          line: 312
           column: 1
         end:
-          offset: 36484
-          line: 322
+          offset: 36622
+          line: 326
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_route` | Product eligibility | Fail if the declared product is download-only, hosted/SaaS, custom-developed, a computer game, system software, or another excluded software subclass; verify the physical packaged-product configuration and covered function. | `un-cpc-3-0-47821`; `un-cpc-3-0-84342` |\n| `validate_reference_flow` | Reference flow | Require exactly 1 kg after normalization, the confirmed product-flow UUID, Mass property, kg unit, and every required qualifier. |  |\n| `validate_inventory_completeness` | Process inventory | Require both process sections and all nine prescribed row ids; require a value, measured zero, or explicit not-applicable state for each route-applicable row. Every material device from the hardware assessment shall appear as its own additional exchange. |  |\n| `validate_atomic_flows` | Inventory identity | Reject umbrella utility, packaging, hardware, waste, or emissions labels. Each row shall represent one exchange; `recorded_optical_disc_input` and `waste_recorded_optical_disc_output` remain UUID-empty until exact state-code 100 identities are confirmed. |  |\n| `validate_electricity_conversion` | Electricity rows | Recalculate kWh-to-MJ conversion and release/output normalization; require one grid geography and delivery boundary for each electricity dataset used. | `gsf-sci-1-1` |\n| `validate_mass_balance` | Physical-media assembly and packaging | Check separately for discs, boxes, and inserts that issued mass minus genuine unused returns equals retained conforming-product component mass plus measured outgoing material waste and documented stock or measurement adjustments within disclosed uncertainty. Consumed rejects must remain in inputs; unexplained residuals are findings. |  |\n| `validate_hardware_boundary` | Supporting infrastructure | Require the asset-by-asset materiality screen. Fail when a material asset is omitted, unlike devices are combined in one row, an exclusion lacks its quantitative cut-off calculation, or missing data are treated as zero. | `gsf-sci-1-1` |\n| `validate_allocation` | Shared infrastructure and release burden | Recalculate allocation denominators; exclude download-only units and other products; require consistent period, resource metric, and idle-capacity rule. | `gsf-sci-1-1`; `un-cpc-3-0-84342` |\n| `validate_no_duplicate_background_emissions` | Purchased electricity and materials | Reject direct elementary emissions copied from upstream electricity or material datasets unless they are independently measured direct foreground releases. |  |\n\n"
       headings:
@@ -744,12 +744,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33816
-              line: 308
+              offset: 33954
+              line: 312
               column: 1
             end:
-              offset: 33838
-              line: 308
+              offset: 33976
+              line: 312
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -768,298 +768,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_physical_packaged_product"
       identity_kind: "explicit"
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 7816
+          offset: 7813
           line: 74
           column: 1
         end:
-          offset: 8093
+          offset: 8090
           line: 74
           column: 278
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_release_production"
       identity_kind: "explicit"
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 8094
+          offset: 8091
           line: 75
           column: 1
         end:
-          offset: 8347
+          offset: 8344
           line: 75
           column: 254
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_supporting_infrastructure"
       identity_kind: "explicit"
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 8348
+          offset: 8345
           line: 76
           column: 1
         end:
-          offset: 9190
+          offset: 9187
           line: 76
           column: 843
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_background_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 9191
+          offset: 9188
           line: 77
           column: 1
         end:
-          offset: 9470
+          offset: 9467
           line: 77
           column: 280
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_optional_modules"
       identity_kind: "explicit"
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 9471
+          offset: 9468
           line: 78
           column: 1
         end:
-          offset: 9752
+          offset: 9749
           line: 78
           column: 282
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_release"
       identity_kind: "explicit"
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 19666
-          line: 263
+          offset: 19462
+          line: 265
           column: 1
         end:
-          offset: 19951
-          line: 263
+          offset: 19747
+          line: 265
           column: 286
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_compute"
       identity_kind: "explicit"
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 19952
-          line: 264
+          offset: 19748
+          line: 266
           column: 1
         end:
-          offset: 20276
-          line: 264
+          offset: 20072
+          line: 266
           column: 325
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_hardware_embodied"
       identity_kind: "explicit"
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 20277
-          line: 265
+          offset: 20073
+          line: 267
           column: 1
         end:
-          offset: 20728
-          line: 265
+          offset: 20524
+          line: 267
           column: 452
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_mass_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 20729
-          line: 266
+          offset: 20525
+          line: 268
           column: 1
         end:
-          offset: 21124
-          line: 266
+          offset: 20920
+          line: 268
           column: 396
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_waste_no_credit"
       identity_kind: "explicit"
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 21125
-          line: 267
+          offset: 20921
+          line: 269
           column: 1
         end:
-          offset: 21444
-          line: 267
+          offset: 21240
+          line: 269
           column: 320
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 33911
-          line: 312
+          offset: 34049
+          line: 316
           column: 1
         end:
-          offset: 34233
-          line: 312
+          offset: 34371
+          line: 316
           column: 323
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 34234
-          line: 313
+          offset: 34372
+          line: 317
           column: 1
         end:
-          offset: 34414
-          line: 313
+          offset: 34552
+          line: 317
           column: 181
     - pointer: "/validation_rules/2"
       rule_id: "validate_inventory_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 34415
-          line: 314
+          offset: 34553
+          line: 318
           column: 1
         end:
-          offset: 34732
-          line: 314
+          offset: 34870
+          line: 318
           column: 318
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 34733
-          line: 315
+          offset: 34871
+          line: 319
           column: 1
         end:
-          offset: 35041
-          line: 315
+          offset: 35179
+          line: 319
           column: 309
     - pointer: "/validation_rules/4"
       rule_id: "validate_electricity_conversion"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 35042
-          line: 316
+          offset: 35180
+          line: 320
           column: 1
         end:
-          offset: 35267
-          line: 316
+          offset: 35405
+          line: 320
           column: 226
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 35268
-          line: 317
+          offset: 35406
+          line: 321
           column: 1
         end:
-          offset: 35675
-          line: 317
+          offset: 35813
+          line: 321
           column: 408
     - pointer: "/validation_rules/6"
       rule_id: "validate_hardware_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 35676
-          line: 318
+          offset: 35814
+          line: 322
           column: 1
         end:
-          offset: 35974
-          line: 318
+          offset: 36112
+          line: 322
           column: 299
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 35975
-          line: 319
+          offset: 36113
+          line: 323
           column: 1
         end:
-          offset: 36234
-          line: 319
+          offset: 36372
+          line: 323
           column: 260
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_duplicate_background_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 36235
-          line: 320
+          offset: 36373
+          line: 324
           column: 1
         end:
-          offset: 36482
-          line: 320
+          offset: 36620
+          line: 324
           column: 248
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 6233
+          offset: 6230
           line: 59
           column: 1
         end:
-          offset: 6254
+          offset: 6251
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6233"
+      unit_id: "normative_6230"
       source_span:
         start:
-          offset: 6282
+          offset: 6279
           line: 63
           column: 1
         end:
-          offset: 7743
+          offset: 7740
           line: 70
           column: 301
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19553"
+      unit_id: "normative_19349"
       source_span:
         start:
-          offset: 19553
-          line: 259
+          offset: 19349
+          line: 261
           column: 1
         end:
-          offset: 19593
-          line: 259
+          offset: 19389
+          line: 261
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33816"
+      unit_id: "normative_33954"
       source_span:
         start:
-          offset: 33816
-          line: 308
+          offset: 33954
+          line: 312
           column: 1
         end:
-          offset: 33838
-          line: 308
+          offset: 33976
+          line: 312
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1068,5 +1068,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:01cf5ed508ae689cf23482f4168803799a25b742f1fa9a1a849f3bf2e235dab0"
-  generated_content_sha256: "sha256:00547429f1f6b4b6ad182e1fdfea7ad735ac4796fa1403e52493502947b904bc"
+    sha256: "sha256:6047472b915753d02d298b6045b26bb0e78bdf5b2584d263b5d44527979645e9"
+  generated_content_sha256: "sha256:c8fe1691a7bcbae79ce9cc88dfb912e14cd19df639bd949f2df7dc13c21e1283"

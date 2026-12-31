@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of saleable device; disclose measured kg per device and device count"
   how_well: "Pass model-specific tests for each declared function; disclose print speed, image resolution, colour capability, media size, duplexing and connectivity"
   how_long_or_cycle: "One completed production cycle; no assumed service lifetime. Service comparison requires a separate declared lifetime, page workload and operating-mode schedule"
-  reference_flow_link: "reference_product; device count equals reference mass divided by measured net device mass"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -111,11 +111,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a finished ABS housing is purchased separately; other polymers require separate specific rows."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -129,11 +129,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a steel chassis is purchased separately from the print engine."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -147,11 +147,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a populated control board is purchased separately; exclude boards embedded in recorded modules."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -165,11 +165,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a document-scanner module is installed; exclude standalone scanner devices."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -183,11 +183,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a complete print-engine assembly is purchased; declare marking technology and embedded parts; do not duplicate separately recorded components."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -201,11 +201,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a printer power supply is purchased separately from recorded modules."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -219,11 +219,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a copper power cable crosses the boundary separately; record insulation and termination state."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -239,11 +239,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a corrugated shipping box is supplied; exclude the device mass and record delivered box output separately."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -257,11 +257,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where new uncoated paper is consumed in function tests; reused originals are not repeatedly entered."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -275,11 +275,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where the model uses a black toner cartridge; record gross issues and residual fill after testing; colour cartridges require individual added rows."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -293,11 +293,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where the model uses a black ink cartridge; record gross issues and residual fill after testing; colour cartridges require individual added rows."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -313,11 +313,11 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "All attributable assembly, configuration, test and packing electricity, including common loads allocated by cp_energy."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -337,13 +337,13 @@ process_inventory:
           flow_ref:
             uuid: "3389a683-0d35-45b8-8b91-25cc03fab92c"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Accepted configured device mass excluding external packaging; include installed cartridge residuals."
+          description: "Accepted configured device mass excluding external packaging; include installed cartridge residuals. Accepted device mass normalized to 1 kg; retain actual batch mass and count."
           amount:
-            expression: "Accepted device mass normalized to 1 kg; retain actual batch mass and count."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -359,11 +359,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Delivered corrugated box mass as accompanying packaging; no co-product allocation or credit."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -378,11 +378,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where printed test sheets leave the site as segregated paper waste."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -396,11 +396,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Where a terminal rejected complete device leaves for treatment; internal repair and rework are not external waste outputs."
           amount:
-            expression: "Net recorded exchange divided by accepted device mass for the same period; apply normalize."
+            expression: "Net recorded exchange for the period / accepted net device mass (kg) for the same period, excluding external packaging."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted configured device, excluding external packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -425,36 +425,36 @@ dataset_production:
       flow_role: "component, consumable and packaging exchanges"
       record_type: "BOM and stock records"
       raw_fields: "model; part number; material; quantity issued; returns; opening and closing stocks; component mass; supplier boundary; included subparts"
-      collection_method: "Reconcile weighed BOM with warehouse issues and supplier invoices; retain cartridge residual-fill measurements"
+      collection_method: "Reconcile weighed BOM with warehouse issues and supplier invoices; retain cartridge residual-fill measurements. Net issues divided by accepted device mass; exclude embedded duplicates"
       unit: "kg"
       frequency: "each model and batch"
       temporal_coverage: "Complete declared production period including rework"
       site_scope: "Assembly site and attributable subcontracted operations"
-      aggregation_rule: "Net issues divided by accepted device mass; exclude embedded duplicates"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration; BOM revision; invoices; signed stock reconciliation"
     - protocol_id: cp_energy
       process_id: "assembly_test"
       flow_role: "electricity"
       record_type: "submeter records"
       raw_fields: "meter start and end; unit; station; model; time; grid region; voltage; shared-load allocation"
-      collection_method: "Meter assembly and all function tests; document allocation where direct submetering is unavailable"
+      collection_method: "Meter assembly and all function tests; document allocation where direct submetering is unavailable. Sum allocated energy divided by accepted device mass"
       unit: "MJ or kWh"
       frequency: "each batch or shift"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Assembly and test stations plus attributable common loads"
-      aggregation_rule: "Sum allocated energy divided by accepted device mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration and station-time logs"
     - protocol_id: cp_output
       process_id: "assembly_test"
       flow_role: "saleable device and waste"
       record_type: "acceptance and waste records"
       raw_fields: "serial count; configured net mass; tested functions; failed count; rework transfers; waste type and mass; destination"
-      collection_method: "Weigh accepted devices and separate waste consignments; reconcile acceptance logs and waste transfer records"
+      collection_method: "Weigh accepted devices and separate waste consignments; reconcile acceptance logs and waste transfer records. Sum terminal outputs by exchange; normalize by accepted device mass"
       unit: "kg"
       frequency: "each batch and consignment"
       temporal_coverage: "Same period as input records"
       site_scope: "Assembly site gate"
-      aggregation_rule: "Sum terminal outputs by exchange; normalize by accepted device mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test reports; weighbridge tickets; waste manifests; mass reconciliation"
   calculation_rules:
     - id: normalize
@@ -538,19 +538,19 @@ data_sources:
     used_for: "Verified component locations and disassembly sequence support illustrative scanner, chassis, board, cartridge and power-supply decomposition; model-specific quantities are not category amounts"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:61ed1b2cc57ab3d2d8ebef203fe7939fe8e934292e317a44f773c8f240a77f35"
+  source_sha256: "sha256:018f54ca88bebc471b4daee1faa30f523e332732ca37c5e05e7a4d6da12c844b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4764"
+    - unit_id: "normative_4838"
       family: "system_boundary"
       span:
         start:
-          offset: 4764
-          line: 56
+          offset: 4838
+          line: 58
           column: 1
         end:
-          offset: 6749
-          line: 73
+          offset: 6823
+          line: 75
           column: 1
       markdown: "## 5. System Boundary\n\n1. Include all site assembly and test inputs, packaging, actual rejects and attributable electricity. Require upstream datasets for every purchased component; supplier fabrication is upstream rather than an unrecorded zero burden. The BOM collection protocol defines this foreground boundary.\n2. Exclude customer operation, maintenance, distribution after the gate and final device disposal from the production result. A life-cycle extension must report these modules separately with workload, lifetime, geography, operating-mode energy and cartridge replacement records; the operating-mode distinction is supported by `epa-imaging-equipment-v1-2`.\n3. Component cards represent disjoint purchased articles. A print-engine module must exclude any housing, chassis, board, power supply or cable already entered separately. Add a separately identified atomic exchange for every additional BOM item or actual site chemical, waste or emission; the common inventory is not permission to omit site-specific exchanges.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased finished components received at the assembly site |\n| starting_condition_role | Foreground assembly input boundary |\n| product_classification_scope | Integrated multifunction imaging device, CPC 3.0 45266 |\n| recursive_input_rule | If a complete multifunction device enters for refurbishment, record it once as an input with prior-life burden convention; do not recursively expand identical device assembly without an explicit upstream dataset. Report refurbishment as a separate route |\n| upstream_dataset_requirement | Supplier-specific or justified secondary datasets for components, cartridges, packaging and electricity with matching delivery state and geography |\n| disclosure | BOM coverage; subcontracting; inbound transport treatment; device configuration; upstream dataset gaps; excluded life-cycle modules; refurbished input convention |\n\n"
       headings:
@@ -569,12 +569,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4764
-              line: 56
+              offset: 4838
+              line: 58
               column: 1
             end:
-              offset: 4785
-              line: 56
+              offset: 4859
+              line: 58
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -589,16 +589,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22302"
+    - unit_id: "normative_22129"
       family: "allocation"
       span:
         start:
-          offset: 22302
-          line: 367
+          offset: 22129
+          line: 369
           column: 1
         end:
-          offset: 23027
-          line: 372
+          offset: 22854
+          line: 374
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n1. Apply the BOM and meter protocol to subdivide model-specific assembly and testing before allocating common resources. Allocate shared electricity by measured station energy or documented machine-time and power observations; disclose the driver and denominator. Do not divide a device's manufacturing burden among its functions and then add it again for each function.\n2. Record rejects and external waste treatment without an automatic avoided-virgin-material credit. Internal rework remains in the same batch balance; only terminal saleable output enters the normalization denominator. Report any alternative recycling allocation separately with the selected downstream method.\n\n"
       headings:
@@ -617,12 +617,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22302
-              line: 367
+              offset: 22129
+              line: 369
               column: 1
             end:
-              offset: 22342
-              line: 367
+              offset: 22169
+              line: 369
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -637,16 +637,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26823"
+    - unit_id: "normative_26725"
       family: "validation"
       span:
         start:
-          offset: 26823
-          line: 399
+          offset: 26725
+          line: 401
           column: 1
         end:
-          offset: 27776
-          line: 406
+          offset: 27678
+          line: 408
           column: 1
       markdown: "## 9. Validation Rules\n\n1. Reject a reference definition missing its function combination, device configuration or kg-per-device conversion. Confirm that the selected device satisfies at least two functions under `un-cpc-3-0-structure-2025`.\n2. Check complete BOM coverage, absence of duplicated subassemblies, cartridge depletion balance, positive accepted output and reconciliation of rework. Investigate balance residuals against documented measurement uncertainty; no arbitrary percentage tolerance is prescribed.\n3. Require each inventory row's flow type, property and unit to agree with its selected identity. Missing flow identity or upstream dataset coverage must be disclosed and resolved before claiming complete database-linked coverage.\n4. Check that all records share the declared production period and boundary; factory-gate results must not be advertised as whole-life or equal-service comparisons without the separate service scenario.\n\n"
       headings:
@@ -665,12 +665,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26823
-              line: 399
+              offset: 26725
+              line: 401
               column: 1
             end:
-              offset: 26845
-              line: 399
+              offset: 26747
+              line: 401
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -689,168 +689,168 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4764"
+      unit_id: "normative_4838"
       source_span:
         start:
-          offset: 4787
-          line: 58
+          offset: 4861
+          line: 60
           column: 1
         end:
-          offset: 5079
-          line: 58
+          offset: 5153
+          line: 60
           column: 293
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4764"
+      unit_id: "normative_4838"
       source_span:
         start:
-          offset: 5080
-          line: 59
+          offset: 5154
+          line: 61
           column: 1
         end:
-          offset: 5435
-          line: 59
+          offset: 5509
+          line: 61
           column: 356
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_4764"
+      unit_id: "normative_4838"
       source_span:
         start:
-          offset: 5436
-          line: 60
+          offset: 5510
+          line: 62
           column: 1
         end:
-          offset: 5797
-          line: 60
+          offset: 5871
+          line: 62
           column: 362
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22302"
+      unit_id: "normative_22129"
       source_span:
         start:
-          offset: 22344
-          line: 369
+          offset: 22171
+          line: 371
           column: 1
         end:
-          offset: 22714
-          line: 369
+          offset: 22541
+          line: 371
           column: 371
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22302"
+      unit_id: "normative_22129"
       source_span:
         start:
-          offset: 22715
-          line: 370
+          offset: 22542
+          line: 372
           column: 1
         end:
-          offset: 23025
-          line: 370
+          offset: 22852
+          line: 372
           column: 311
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_26823"
+      unit_id: "normative_26725"
       source_span:
         start:
-          offset: 26847
-          line: 401
+          offset: 26749
+          line: 403
           column: 1
         end:
-          offset: 27064
-          line: 401
+          offset: 26966
+          line: 403
           column: 218
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_26823"
+      unit_id: "normative_26725"
       source_span:
         start:
-          offset: 27065
-          line: 402
+          offset: 26967
+          line: 404
           column: 1
         end:
-          offset: 27340
-          line: 402
+          offset: 27242
+          line: 404
           column: 276
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_26823"
+      unit_id: "normative_26725"
       source_span:
         start:
-          offset: 27341
-          line: 403
+          offset: 27243
+          line: 405
           column: 1
         end:
-          offset: 27571
-          line: 403
+          offset: 27473
+          line: 405
           column: 231
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_26823"
+      unit_id: "normative_26725"
       source_span:
         start:
-          offset: 27572
-          line: 404
+          offset: 27474
+          line: 406
           column: 1
         end:
-          offset: 27774
-          line: 404
+          offset: 27676
+          line: 406
           column: 203
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4764"
+      unit_id: "normative_4838"
       source_span:
         start:
-          offset: 4764
-          line: 56
+          offset: 4838
+          line: 58
           column: 1
         end:
-          offset: 4785
-          line: 56
+          offset: 4859
+          line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4764"
+      unit_id: "normative_4838"
       source_span:
         start:
-          offset: 5825
-          line: 64
+          offset: 5899
+          line: 66
           column: 1
         end:
-          offset: 6747
-          line: 71
+          offset: 6821
+          line: 73
           column: 179
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22302"
+      unit_id: "normative_22129"
       source_span:
         start:
-          offset: 22302
-          line: 367
+          offset: 22129
+          line: 369
           column: 1
         end:
-          offset: 22342
-          line: 367
+          offset: 22169
+          line: 369
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26823"
+      unit_id: "normative_26725"
       source_span:
         start:
-          offset: 26823
-          line: 399
+          offset: 26725
+          line: 401
           column: 1
         end:
-          offset: 26845
-          line: 399
+          offset: 26747
+          line: 401
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -859,5 +859,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:61ed1b2cc57ab3d2d8ebef203fe7939fe8e934292e317a44f773c8f240a77f35"
-  generated_content_sha256: "sha256:61fdae9293da85c4f5b1557b249c050331e54f79d65b145d6642f94e47778cf3"
+    sha256: "sha256:018f54ca88bebc471b4daee1faa30f523e332732ca37c5e05e7a4d6da12c844b"
+  generated_content_sha256: "sha256:9bf813169482c51992fdc787210fb989926cd02cb2cda27fbefdeffe8d2ac48b"

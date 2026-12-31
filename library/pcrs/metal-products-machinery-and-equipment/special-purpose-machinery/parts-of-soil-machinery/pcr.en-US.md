@@ -39,7 +39,7 @@ The foreground boundary begins with delivered material, energy, water, and auxil
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Finished part of soil preparation or cultivation machinery |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ Carbon-steel plate crosses the foreground boundary as the principal metal input 
 - Amount rule: Measured net plate consumption, including issued plate and stock change, when the fabricated-plate route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_materials`
@@ -121,7 +121,7 @@ Alloy-steel bar crosses the foreground boundary as the principal forging stock f
 - Amount rule: Measured net alloy-steel bar consumption when the forging route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_materials`
@@ -136,7 +136,7 @@ External cast-iron charge crosses the boundary as the principal metal input for 
 - Amount rule: Measured net external cast-iron charge entering melting, excluding documented internal returns, when the foundry route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_materials`
@@ -151,7 +151,7 @@ Purchased silica sand crosses the foreground boundary as new moulding-sand make-
 - Amount rule: Measured net new silica-sand make-up, excluding documented internally reclaimed sand, when green-sand moulding is performed on site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_materials`
@@ -166,7 +166,7 @@ Bentonite crosses the foreground boundary as fresh clay binder only for the decl
 - Amount rule: Measured net bentonite make-up entering green-sand preparation when this binder is used on site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_materials`
@@ -181,7 +181,7 @@ Foundry-grade coal dust crosses the foreground boundary only when it is delibera
 - Amount rule: Measured net mass of the actual coal-dust grade added to green sand; document coal rank and formulation, and mark not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_materials`
@@ -196,7 +196,7 @@ Purchased electricity supplies route-applicable manufacturing equipment and shar
 - Amount rule: Metered or defensibly allocated purchased electricity for route-applicable preparation, forming, furnaces, machining, ventilation, and controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_energy`
@@ -210,7 +210,7 @@ Natural gas crosses the boundary only for directly fired manufacturing operation
 - Amount rule: Metered natural gas combusted in route-applicable billet heating, melting, heat treatment, or drying; not applicable for fully electric routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_energy`
@@ -224,7 +224,7 @@ Industrial oxygen crosses the boundary only when the declared manufacturing rout
 - Amount rule: Metered or supplier-recorded oxygen consumed only when oxygen-fuel cutting is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_fluids`
@@ -238,7 +238,7 @@ Process water crosses the boundary as net make-up for route-applicable manufactu
 - Amount rule: Net make-up water crossing the facility boundary for route-applicable cooling, machining, cleaning, or quenching; exclude closed-loop recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_fluids`
@@ -252,7 +252,7 @@ Fresh cutting fluid crosses the boundary as machining make-up when wet machining
 - Amount rule: Net fresh cutting-fluid make-up crossing the boundary, including concentrate and premix mass as supplied, when wet machining applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_fluids`
@@ -275,7 +275,7 @@ The accepted uncoated part leaves manufacturing and is transferred to coating or
 - Amount rule: Weighed accepted uncoated output transferred to coating or final release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_outputs`
@@ -291,7 +291,7 @@ Separately collected carbon-steel scrap leaves the foreground manufacturing proc
 - Amount rule: Separately weighed carbon-steel offcuts, turnings, and rejected pieces exported from the fabricated route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_outputs`
@@ -306,7 +306,7 @@ Trimmed alloy-steel flash leaves the closed-die forging operation for external r
 - Amount rule: Separately weigh exported forging flash from the closed-die alloy-steel route; exclude flash returned internally to the same product system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_outputs`
@@ -321,7 +321,7 @@ Rejected low-alloy-steel forgings cross the foreground boundary as scrap only wh
 - Amount rule: Weigh quality-rejected low-alloy-steel forgings exported as scrap, by rejection reason and destination; exclude documented internal return or rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_outputs`
@@ -336,7 +336,7 @@ Oxide scale removed from alloy-steel forging stock or forgings leaves the route 
 - Amount rule: Separately weigh forging-generated oxide scale exported for recovery or treatment after deducting documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forging_outputs`
@@ -351,7 +351,7 @@ Spent silica moulding sand leaves the cast-iron green-sand route after on-site r
 - Amount rule: Weigh spent silica moulding sand exported for recovery or disposal; declare binder, coal, metal, moisture, and reclamation status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_outputs`
@@ -366,7 +366,7 @@ Slag or dross skimmed from the cast-iron melting operation leaves the foreground
 - Amount rule: Separately weigh slag or dross exported from cast-iron melt preparation, identifying furnace, charge, treatment, and destination; exclude documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_outputs`
@@ -381,7 +381,7 @@ Rejected cast-iron castings cross the foreground boundary only when they are exp
 - Amount rule: Weigh rejected cast-iron castings exported for recovery or treatment, by rejection reason and destination; exclude documented internal return to melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_outputs`
@@ -396,7 +396,7 @@ Separately collected cast-iron chips leave machining for external recovery or tr
 - Amount rule: Separately weighed cast-iron chips exported from machining after deduction of documented internal return to melting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_outputs`
@@ -410,7 +410,7 @@ Spent water-miscible cutting fluid leaves machining as a separately managed wast
 - Amount rule: Weighed spent cutting-fluid mixture exported for treatment or recovery; declare water content and do not combine with waste oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_outputs`
@@ -427,7 +427,7 @@ Particle-size-unspecified particulate matter crosses the foreground boundary as 
 - Amount rule: Measure or calculate residual direct particulate releases from the on-site closed-die forging route by source and control device; mark not applicable only when forging is outsourced or absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_particulate`
@@ -442,7 +442,7 @@ Particle-size-unspecified particulate matter crosses the foreground boundary as 
 - Amount rule: Measure or calculate residual direct particulate releases from the on-site cast-iron green-sand route by source and control device; mark not applicable only when casting is outsourced or absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_particulate`
@@ -457,7 +457,7 @@ Residual carbon monoxide crosses the foreground boundary as a direct air emissio
 - Amount rule: Measure or calculate residual stack and fugitive carbon monoxide after capture and control for the on-site cast-iron green-sand route; apply only when the verified sand formulation contains coal dust or another carbonaceous substitute, and do not use carbon monoxide as a quantitative surrogate for benzene, toluene, xylene, or carbon dioxide
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_additive_gases`
@@ -472,7 +472,7 @@ Fossil carbon dioxide from oxidation or destruction of coal dust or another foss
 - Amount rule: Measure or calculate residual fossil CO2 attributable to the verified carbonaceous sand additive, including controlled destruction products, using source data and the additive-carbon fate balance; exclude fuel-combustion CO2, biogenic carbon, retained carbon, and carbon exported in residues
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_foundry_additive_gases`
@@ -487,7 +487,7 @@ Residual benzene from thermal degradation of coal dust or another applicable gre
 - Amount rule: Measure or calculate residual stack and fugitive benzene from pouring, cooling, and shake-out after capture and control; apply only when supported by the actual additive formulation and source assessment, and document absence rather than assigning zero when no benzene-forming additive is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_additive_gases`
@@ -502,7 +502,7 @@ Residual toluene from thermal degradation of coal dust or another applicable gre
 - Amount rule: Measure or calculate residual stack and fugitive toluene from pouring, cooling, and shake-out after capture and control; apply only when supported by the actual additive formulation and source assessment, and document absence rather than assigning zero when no toluene-forming additive is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_additive_gases`
@@ -517,7 +517,7 @@ Residual xylene isomers from thermal degradation of coal dust or another applica
 - Amount rule: Measure or calculate residual stack and fugitive xylene from pouring, cooling, and shake-out after capture and control; retain the reported isomer or mixed-xylene basis, apply only when supported by the actual additive formulation and source assessment, and do not duplicate separately reported isomers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_foundry_additive_gases`
@@ -532,7 +532,7 @@ Fossil carbon dioxide crosses the foreground boundary as a direct air emission f
 - Amount rule: Direct on-site fossil CO2 from manufacturing fuel combustion, from monitored records or a documented facility calculation; exclude upstream fuel and electricity emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_emissions`
@@ -554,7 +554,7 @@ The accepted uncoated part crosses from manufacturing into the conditional coati
 - Amount rule: Weighed uncoated part mass entering the coating line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -568,7 +568,7 @@ Purchased electricity supplies the conditional coating line and its associated c
 - Amount rule: Metered or defensibly allocated coating-line electricity for pretreatment, application, ventilation, controls, and capture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_energy`
@@ -582,7 +582,7 @@ Natural gas crosses the boundary only when the coating line uses direct-fired fl
 - Amount rule: Metered natural gas combusted for coating flash-off or curing; not applicable for electric or externally supplied heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_energy`
@@ -597,7 +597,7 @@ Process water crosses the boundary as net make-up for coating pretreatment and r
 - Amount rule: Net make-up water for the declared pretreatment and rinse stages, excluding recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -611,7 +611,7 @@ Sodium hydroxide crosses the boundary as active alkali in the conditional cleani
 - Amount rule: Active sodium-hydroxide mass entering alkaline cleaner, calculated from supplied solution mass and verified concentration; not applicable when absent
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_materials`
@@ -626,7 +626,7 @@ Liquid paint crosses the boundary as the coating material applied to the declare
 - Amount rule: Net liquid paint consumed from issued mass, returns, recovered overspray, and stock change; record formulation, carrier, and solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_materials`
@@ -649,7 +649,7 @@ The accepted coated soil-machinery subassembly leaves coating and is transferred
 - Amount rule: Weighed accepted coated subassembly output transferred to final release; not applicable to individual coated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -663,7 +663,7 @@ An accepted coated individual soil-machinery part leaves coating and is transfer
 - Amount rule: Weighed accepted coated individual-part output transferred to final release; not applicable to subassemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -679,7 +679,7 @@ Collected liquid paint residue and unrecovered overspray leave the coating line 
 - Amount rule: Weighed liquid paint residue and unrecovered overspray exported as waste; exclude separately recorded rinse wastewater and containers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -694,7 +694,7 @@ The separately routed aqueous rinse stream leaves the coating line after alkalin
 - Amount rule: Measured mass of the separately routed aqueous rinse stream after alkaline cleaning, with pH and relevant contaminants declared; exclude spent concentrated bath liquor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -709,7 +709,7 @@ Spent concentrated alkaline cleaning bath liquor leaves the coating line separat
 - Amount rule: Weigh spent concentrated alkaline bath exported for treatment or recovery, with composition, concentration, contaminants, water content, and destination; exclude bath retained or regenerated within the product system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -726,7 +726,7 @@ Residual non-methane volatile organic compounds cross the boundary as a direct c
 - Amount rule: Measured or facility-approved coating mass-balance release after capture and destruction, including application, flash-off, curing, stack, and fugitive releases; do not add separately speciated compounds
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_emissions`
@@ -741,7 +741,7 @@ Fossil carbon dioxide crosses the foreground boundary as a direct air emission f
 - Amount rule: Direct on-site fossil CO2 from coating-line fuel combustion, from monitored records or a documented facility calculation; exclude upstream fuel and electricity emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_emissions`
@@ -761,7 +761,7 @@ The accepted uncoated part enters final release only for a product declared with
 - Amount rule: Weighed accepted uncoated part entering final release only when coating is not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -775,7 +775,7 @@ The accepted coated subassembly enters final release only for a subassembly foll
 - Amount rule: Weighed accepted coated subassembly entering final release only when coating applies to a subassembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -789,7 +789,7 @@ The accepted coated individual part enters final release under the UUID-empty in
 - Amount rule: Weighed accepted coated individual part entering final release; not applicable to subassemblies or uncoated products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -806,12 +806,14 @@ The accepted coated individual part enters final release under the UUID-empty in
 
 The quality-accepted finished part leaves the foreground system as the reference product.
 
+Output measurement — Accepted finished output mass normalized to exactly 1 kg; coating state and all required qualifiers declared.
+
 - Selected flow: Finished part of soil preparation or cultivation machinery
 - Flow property / unit: Mass / kg
-- Amount rule: Accepted finished output mass normalized to exactly 1 kg; coating state and all required qualifiers declared
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_release`
@@ -828,7 +830,7 @@ A part rejected at final inspection crosses the foreground boundary as a distinc
 - Amount rule: Weigh final-inspection rejects exported for recovery or treatment by material, coating state, rejection reason, and destination; exclude internal rework returns and link them in lot genealogy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_release`
@@ -846,25 +848,27 @@ A part rejected at final inspection crosses the foreground boundary as a distinc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_manufacturing_materials` | `manufacture_uncoated_part` | route-specific metal inputs | weighbridge, ERP issue, purchase, and inventory records | material identity; grade; opening stock; receipts; issues; returns; closing stock; internal return | Reconcile each alloy/form separately to covered lots | kg | each receipt/issue and period close | all covered lots and reporting period | all included manufacturing sites | retain raw opening + receipts - closing - returns excluding verified internal loops, then normalize once by accepted final mass from `cp_final_release` | calibrated scales; supplier certificates; stock reconciliation |
-| `cp_manufacturing_energy` | `manufacture_uncoated_part` | electricity and natural gas | meter, invoice, and allocation records | meter id; opening/closing reading; unit; fuel; temperature/pressure; shared-driver quantity | Direct submetering preferred; otherwise documented causal allocation | MJ; m3 | meter interval or invoice period | full reporting period | included route equipment and shared services | retain raw route quantity and normalize once by accepted final mass from `cp_final_release` | meter calibration; invoices; allocation worksheet |
-| `cp_manufacturing_fluids` | `manufacture_uncoated_part` | oxygen, water, and cutting fluid | meters, cylinder delivery, chemical issue, and stock records | substance; formulation; concentration; quantity; returns; stock change; recirculation | Separate each substance and calculate only net boundary input | m3; kg | each issue/delivery and period close | all covered lots | included manufacturing operations | retain raw net input by substance and normalize once by accepted final mass from `cp_final_release` | delivery tickets; meter checks; concentration certificate |
-| `cp_foundry_materials` | `manufacture_uncoated_part` | silica sand, bentonite, and coal dust for cast-iron green-sand moulding | purchase, batch, sand-system, inventory, and reclamation records | material identity; grade; new make-up; internal reclaimed mass; binder/additive formulation; opening/closing stock | Reconcile each atomic moulding material separately and exclude internal reclaimed sand from new boundary input | kg | each batch and period close | all represented cast-iron green-sand lots | included on-site green-sand preparation | retain raw new make-up by material and normalize once by accepted final mass from `cp_final_release` | supplier specifications; batch sheets; stock and reclamation reconciliation |
-| `cp_forging_outputs` | `manufacture_uncoated_part` | forging flash, rejected low-alloy-steel forgings, and forging scale | production, trim, scale-bin, rejection, recovery, and dispatch records | output identity; mass; alloy; source step; rejection reason; internal return; destination | Weigh each output separately; distinguish exported material from internal rework or remelting | kg | each lot or dispatch | all represented closed-die forging lots | included on-site forging operations | retain raw mass by atomic flow, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | calibrated scales; rejection log; recovery or waste manifest |
-| `cp_foundry_outputs` | `manufacture_uncoated_part` | spent silica moulding sand, foundry slag or dross, and rejected cast-iron castings | sand-reclamation, furnace, rejection, scale, recovery, and dispatch records | output identity; mass; furnace; charge; binder; contaminants; moisture; internal return; destination | Weigh each output separately after deducting documented on-site sand reclamation or metal return | kg | each batch or dispatch | all represented cast-iron green-sand lots | included on-site casting operations | retain raw mass by atomic flow, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | reclamation balance; furnace log; rejection log; waste or recovery manifest |
-| `cp_manufacturing_outputs` | `manufacture_uncoated_part` | accepted uncoated part, fabricated-route scrap, cast-iron machining chips, and spent cutting fluid | production, scale, waste manifest, and recovery records | output identity; mass; alloy; rejection reason; water/oil content; internal return; destination | Weigh accepted output and each waste stream separately | kg | each lot or dispatch | all covered lots | included manufacturing operations | retain raw mass by flow identity, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | calibrated scale; production release; waste manifest |
-| `cp_route_particulate` | `manufacture_uncoated_part` | direct particulate matter from forging and foundry operations | stack and fugitive monitoring, source test, control-device, and operating records | route; source; operation; particle-size basis; measured release; capture; control efficiency; operating hours | Quantify residual releases separately for forging and foundry sources using one documented facility-approved method | kg | monitoring or reporting interval | all represented on-site forging or foundry operations | included source, capture, control, stack, and fugitive points | retain raw release by route and source and normalize once by accepted final mass from `cp_final_release` | monitoring QA; source-test report; control logs; calculation file |
-| `cp_foundry_additive_gases` | `manufacture_uncoated_part` | carbon monoxide, fossil carbon dioxide, benzene, toluene, and xylene from carbonaceous green-sand additives | sand-formulation, additive issue, casting campaign, stack and fugitive monitoring, capture/control, and residue-characterisation records | additive identity; coal rank or substitute; fossil and biogenic carbon fractions; batch mass; pouring/cooling/shake-out source; species and isomer basis; captured mass; destruction efficiency; retained carbon; residual release; operating hours | First document the actual sand formulation. When coal dust or a carbonaceous substitute is present, quantify each applicable named residual species separately across stack and fugitive points after control; when absent, retain formulation evidence for non-applicability. Do not infer one species from carbon monoxide or a total-organic measurement. | kg | each formulation, campaign, and monitoring/reporting interval | all represented on-site cast-iron green-sand campaigns | sand preparation, pouring, cooling, shake-out, capture, control, stacks, fugitive points, retained sand, and exported residues within the declared product system | retain raw species-specific releases and carbon-fate terms, close `calc_foundry_additive_carbon_fate`, then normalize once by accepted final mass from `cp_final_release` | supplier specification or SDS; batch sheet; source-test or monitoring QA; control logs; residue analysis; carbon-balance worksheet |
-| `cp_manufacturing_emissions` | `manufacture_uncoated_part` | direct fossil carbon dioxide | continuous/periodic monitoring or approved facility calculation record | source; fuel quantity; carbon basis; factor/method; oxidation; measured emission; operating hours | Use monitored result or documented jurisdiction/facility method without duplicating upstream emissions | kg | monitoring/reporting interval | all covered thermal operations | included direct combustion sources | retain raw source emission and normalize once by accepted final mass from `cp_final_release` | monitoring QA; calculation file; fuel records |
-| `cp_coating_materials` | `surface_coating` | uncoated part, water, sodium hydroxide, and paint | batch, meter, issue, formulation, concentration, and stock records | part mass; water reading; chemical mass; solution concentration; paint issues/returns/recovery; solids | Reconcile each material through the declared coating campaign | kg | each batch/issue and period close | all coated lots | included coating line | retain raw net input by atomic flow and normalize once by accepted final mass from `cp_final_release` | batch sheet; meter calibration; SDS/specification; stock reconciliation |
-| `cp_coating_energy` | `surface_coating` | electricity and natural gas | line meters, invoices, and operating records | meter id; readings; unit; operating hours; temperature/pressure; shared driver | Submeter line energy or allocate with documented line operating driver | MJ; m3 | meter interval | all coating campaigns | included coating line and controls | retain raw quantity by energy flow and normalize once by accepted final mass from `cp_final_release` | calibration; invoice; allocation worksheet |
-| `cp_coating_outputs` | `surface_coating` | coated subassembly or individual part, waste paint, alkaline rinse wastewater, and spent alkaline bath | scale, batch, bath, waste manifest, and discharge records | product form; coated mass; reject or rework mass; waste mass; water mass; bath inventory; pH; concentration; contaminants; water content; destination | Measure each output separately; reconcile bath opening, additions, retained inventory, regeneration, discharge, and internal return | kg | each batch, bath change, or dispatch | all coating campaigns | included coating line | retain raw output by atomic flow and normalize once by accepted final mass from `cp_final_release` | release record; scale check; bath balance; waste/discharge manifest; laboratory result |
-| `cp_coating_emissions` | `surface_coating` | NMVOC and direct fossil carbon dioxide | stack/fugitive monitoring, coating mass balance, control-device, and fuel records | paint/solvent composition; usage; captured mass; destruction efficiency; measured release; fuel; method | Apply one documented facility-approved method and avoid double counting speciated and aggregate NMVOC | kg | each campaign and reporting interval | all coating campaigns and cure operation | application, flash-off, curing, control, stack, and fugitive points | retain raw release by atomic flow and normalize once by accepted final mass from `cp_final_release` | monitoring QA; formulation data; control logs; calculation file |
-| `cp_final_release` | `final_release` | uncoated, coated-subassembly, or coated-individual route input; accepted reference product; exported final reject | inspection, nonconformance, rework, lot genealogy, dispatch, and calibrated scale records | part id; drawing/revision; route; product form; coating state; input mass; accepted mass; rejected mass; internal rework return; exported reject; lot; site | Link accepted and rejected output to exactly one route, weigh net product, and distinguish internal rework from exported rejects | kg | each lot | all represented lots | all included release locations | use accepted final mass as the sole denominator for every normalized exchange; retain reject and rework masses for transfer balance | inspection release; nonconformance and rework record; scale calibration; lot genealogy; waste or recovery manifest |
+| `cp_manufacturing_materials` | `manufacture_uncoated_part` | route-specific metal inputs | weighbridge, ERP issue, purchase, and inventory records | material identity; grade; opening stock; receipts; issues; returns; closing stock; internal return | Reconcile each alloy/form separately to covered lots. retain raw opening + receipts - closing - returns excluding verified internal loops, then normalize once by accepted final mass from `cp_final_release` | kg | each receipt/issue and period close | all covered lots and reporting period | all included manufacturing sites | per 1 kg reference flow | calibrated scales; supplier certificates; stock reconciliation |
+| `cp_manufacturing_energy` | `manufacture_uncoated_part` | electricity and natural gas | meter, invoice, and allocation records | meter id; opening/closing reading; unit; fuel; temperature/pressure; shared-driver quantity | Direct submetering preferred; otherwise documented causal allocation. retain raw route quantity and normalize once by accepted final mass from `cp_final_release` | MJ; m3 | meter interval or invoice period | full reporting period | included route equipment and shared services | per 1 kg reference flow | meter calibration; invoices; allocation worksheet |
+| `cp_manufacturing_fluids` | `manufacture_uncoated_part` | oxygen, water, and cutting fluid | meters, cylinder delivery, chemical issue, and stock records | substance; formulation; concentration; quantity; returns; stock change; recirculation | Separate each substance and calculate only net boundary input. retain raw net input by substance and normalize once by accepted final mass from `cp_final_release` | m3; kg | each issue/delivery and period close | all covered lots | included manufacturing operations | per 1 kg reference flow | delivery tickets; meter checks; concentration certificate |
+| `cp_foundry_materials` | `manufacture_uncoated_part` | silica sand, bentonite, and coal dust for cast-iron green-sand moulding | purchase, batch, sand-system, inventory, and reclamation records | material identity; grade; new make-up; internal reclaimed mass; binder/additive formulation; opening/closing stock | Reconcile each atomic moulding material separately and exclude internal reclaimed sand from new boundary input. retain raw new make-up by material and normalize once by accepted final mass from `cp_final_release` | kg | each batch and period close | all represented cast-iron green-sand lots | included on-site green-sand preparation | per 1 kg reference flow | supplier specifications; batch sheets; stock and reclamation reconciliation |
+| `cp_forging_outputs` | `manufacture_uncoated_part` | forging flash, rejected low-alloy-steel forgings, and forging scale | production, trim, scale-bin, rejection, recovery, and dispatch records | output identity; mass; alloy; source step; rejection reason; internal return; destination | Weigh each output separately; distinguish exported material from internal rework or remelting. retain raw mass by atomic flow, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | kg | each lot or dispatch | all represented closed-die forging lots | included on-site forging operations | per 1 kg reference flow | calibrated scales; rejection log; recovery or waste manifest |
+| `cp_foundry_outputs` | `manufacture_uncoated_part` | spent silica moulding sand, foundry slag or dross, and rejected cast-iron castings | sand-reclamation, furnace, rejection, scale, recovery, and dispatch records | output identity; mass; furnace; charge; binder; contaminants; moisture; internal return; destination | Weigh each output separately after deducting documented on-site sand reclamation or metal return. retain raw mass by atomic flow, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | kg | each batch or dispatch | all represented cast-iron green-sand lots | included on-site casting operations | per 1 kg reference flow | reclamation balance; furnace log; rejection log; waste or recovery manifest |
+| `cp_manufacturing_outputs` | `manufacture_uncoated_part` | accepted uncoated part, fabricated-route scrap, cast-iron machining chips, and spent cutting fluid | production, scale, waste manifest, and recovery records | output identity; mass; alloy; rejection reason; water/oil content; internal return; destination | Weigh accepted output and each waste stream separately. retain raw mass by flow identity, deduct documented internal returns, and normalize once by accepted final mass from `cp_final_release` | kg | each lot or dispatch | all covered lots | included manufacturing operations | per 1 kg reference flow | calibrated scale; production release; waste manifest |
+| `cp_route_particulate` | `manufacture_uncoated_part` | direct particulate matter from forging and foundry operations | stack and fugitive monitoring, source test, control-device, and operating records | route; source; operation; particle-size basis; measured release; capture; control efficiency; operating hours | Quantify residual releases separately for forging and foundry sources using one documented facility-approved method. retain raw release by route and source and normalize once by accepted final mass from `cp_final_release` | kg | monitoring or reporting interval | all represented on-site forging or foundry operations | included source, capture, control, stack, and fugitive points | per 1 kg reference flow | monitoring QA; source-test report; control logs; calculation file |
+| `cp_foundry_additive_gases` | `manufacture_uncoated_part` | carbon monoxide, fossil carbon dioxide, benzene, toluene, and xylene from carbonaceous green-sand additives | sand-formulation, additive issue, casting campaign, stack and fugitive monitoring, capture/control, and residue-characterisation records | additive identity; coal rank or substitute; fossil and biogenic carbon fractions; batch mass; pouring/cooling/shake-out source; species and isomer basis; captured mass; destruction efficiency; retained carbon; residual release; operating hours | First document the actual sand formulation. When coal dust or a carbonaceous substitute is present, quantify each applicable named residual species separately across stack and fugitive points after control; when absent, retain formulation evidence for non-applicability. Do not infer one species from carbon monoxide or a total-organic measurement. retain raw species-specific releases and carbon-fate terms, close `calc_foundry_additive_carbon_fate`, then normalize once by accepted final mass from `cp_final_release` | kg | each formulation, campaign, and monitoring/reporting interval | all represented on-site cast-iron green-sand campaigns | sand preparation, pouring, cooling, shake-out, capture, control, stacks, fugitive points, retained sand, and exported residues within the declared product system | per 1 kg reference flow | supplier specification or SDS; batch sheet; source-test or monitoring QA; control logs; residue analysis; carbon-balance worksheet |
+| `cp_manufacturing_emissions` | `manufacture_uncoated_part` | direct fossil carbon dioxide | continuous/periodic monitoring or approved facility calculation record | source; fuel quantity; carbon basis; factor/method; oxidation; measured emission; operating hours | Use monitored result or documented jurisdiction/facility method without duplicating upstream emissions. retain raw source emission and normalize once by accepted final mass from `cp_final_release` | kg | monitoring/reporting interval | all covered thermal operations | included direct combustion sources | per 1 kg reference flow | monitoring QA; calculation file; fuel records |
+| `cp_coating_materials` | `surface_coating` | uncoated part, water, sodium hydroxide, and paint | batch, meter, issue, formulation, concentration, and stock records | part mass; water reading; chemical mass; solution concentration; paint issues/returns/recovery; solids | Reconcile each material through the declared coating campaign. retain raw net input by atomic flow and normalize once by accepted final mass from `cp_final_release` | kg | each batch/issue and period close | all coated lots | included coating line | per 1 kg reference flow | batch sheet; meter calibration; SDS/specification; stock reconciliation |
+| `cp_coating_energy` | `surface_coating` | electricity and natural gas | line meters, invoices, and operating records | meter id; readings; unit; operating hours; temperature/pressure; shared driver | Submeter line energy or allocate with documented line operating driver. retain raw quantity by energy flow and normalize once by accepted final mass from `cp_final_release` | MJ; m3 | meter interval | all coating campaigns | included coating line and controls | per 1 kg reference flow | calibration; invoice; allocation worksheet |
+| `cp_coating_outputs` | `surface_coating` | coated subassembly or individual part, waste paint, alkaline rinse wastewater, and spent alkaline bath | scale, batch, bath, waste manifest, and discharge records | product form; coated mass; reject or rework mass; waste mass; water mass; bath inventory; pH; concentration; contaminants; water content; destination | Measure each output separately; reconcile bath opening, additions, retained inventory, regeneration, discharge, and internal return. retain raw output by atomic flow and normalize once by accepted final mass from `cp_final_release` | kg | each batch, bath change, or dispatch | all coating campaigns | included coating line | per 1 kg reference flow | release record; scale check; bath balance; waste/discharge manifest; laboratory result |
+| `cp_coating_emissions` | `surface_coating` | NMVOC and direct fossil carbon dioxide | stack/fugitive monitoring, coating mass balance, control-device, and fuel records | paint/solvent composition; usage; captured mass; destruction efficiency; measured release; fuel; method | Apply one documented facility-approved method and avoid double counting speciated and aggregate NMVOC. retain raw release by atomic flow and normalize once by accepted final mass from `cp_final_release` | kg | each campaign and reporting interval | all coating campaigns and cure operation | application, flash-off, curing, control, stack, and fugitive points | per 1 kg reference flow | monitoring QA; formulation data; control logs; calculation file |
+| `cp_final_release` | `final_release` | uncoated, coated-subassembly, or coated-individual route input; accepted reference product; exported final reject | inspection, nonconformance, rework, lot genealogy, dispatch, and calibrated scale records | part id; drawing/revision; route; product form; coating state; input mass; accepted mass; rejected mass; internal rework return; exported reject; lot; site | Link accepted and rejected output to exactly one route, weigh net product, and distinguish internal rework from exported rejects. use accepted final mass as the sole denominator for every normalized exchange; retain reject and rework masses for transfer balance | kg | each lot | all represented lots | all included release locations | per 1 kg reference flow | inspection release; nonconformance and rework record; scale calibration; lot genealogy; waste or recovery manifest |
 
 ### Calculation Rules
 

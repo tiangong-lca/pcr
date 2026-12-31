@@ -33,15 +33,15 @@ Excluded products are natural honey, beeswax, propolis, royal jelly, venom, poll
 | How much | 1 kg live bee mass |
 | How well | declared species, life stage, caste mix, colony or package unit, queen status, colony strength, health status, and live-bee mass or count conversion |
 | How long or cycle | one declared colony production, split, queen production, package production, or dispatch cycle |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `healthy_live_bee_unit_for_dispatch` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Bees `0be7ee1d-758e-458f-9dba-56d8c5298875` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg live bee mass |
+| Reference unit | kg |
 | Required qualifiers | species; life stage; caste mix; colony, nucleus, package, queen, brood-frame, or other unit type; queen presence and status; colony strength or bee count basis; health or certification status; geography and declared gate; transport inclusion status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
@@ -103,13 +103,14 @@ This boundary is a data-production abstraction. Declared parent colonies, purcha
 ###### Parent colony or purchased live bee stock (`parent_colony_or_purchased_live_bee_stock`)
 
 Parent colonies, purchased queens, packages, nucleus colonies, brood frames, or comparable live-bee stock are recorded as the live-bee starting condition.
+Source basis — per live-bee stock entry lot
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - Flow property / unit: Mass / kg live bee mass
 - Amount rule: measured live bee mass or documented count-to-mass conversion by unit type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per live-bee stock entry lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_stock_entry_records`
@@ -126,13 +127,14 @@ Parent colonies, purchased queens, packages, nucleus colonies, brood frames, or 
 ###### Hive consumables for stock entry (`hive_consumables_for_stock_entry`)
 
 Frames, comb foundation, cages, feed cans, screens, and short-life hive consumables are recorded when they cross the foreground boundary for live-bee production.
+Source basis — per live-bee stock entry lot
 
 - Selected flow: Select applicable hive, cage, frame, wax foundation, or packaging material flow
 - Flow property / unit: Mass or number of items / kg or item
 - Amount rule: measured material mass or item count, with unit mass where count-based
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per live-bee stock entry lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hive_material_and_packaging_records`
@@ -160,13 +162,14 @@ No elementary input is normally required beyond land or site occupation when the
 ###### Accepted live bee stock for management (`accepted_live_bee_stock_for_management`)
 
 Accepted live bee stock is the live-bee output entering colony management and feeding.
+Source basis — stock entry process output
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - Flow property / unit: Mass / kg live bee mass
 - Amount rule: accepted live bee mass or count-to-mass conversion after stock-entry inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: stock entry process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_stock_entry_records`
@@ -185,13 +188,14 @@ Accepted live bee stock is the live-bee output entering colony management and fe
 ###### Rejected or dead bees at stock entry (`rejected_or_dead_bees_at_stock_entry`)
 
 Dead bees, rejected queens, failed packages, or condemned stock are recorded with mass or count conversion and fate.
+Source basis — per live-bee stock entry lot
 
 - Selected flow: Select applicable bee mortality, biological waste, or rejected live-animal flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or estimated live bee mass and disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per live-bee stock entry lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_escape_and_reject_records`
@@ -218,13 +222,14 @@ Record direct site emissions only when site-specific records show material emiss
 ###### Live bee stock under management (`live_bee_stock_under_management`)
 
 Live bee stock under management is the accepted stock maintained, split, requeened, or grown for transfer.
+Source basis — per managed live-bee unit
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - Flow property / unit: Mass / kg live bee mass
 - Amount rule: measured mass or documented count-to-mass conversion by colony, package, queen, nucleus, or brood unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per managed live-bee unit
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_colony_management_records`
@@ -240,13 +245,14 @@ Live bee stock under management is the accepted stock maintained, split, requeen
 ###### Supplemental sugar feed (`supplemental_sugar_feed`)
 
 Sugar syrup, candy, fondant, dry sugar, and similar supplemental carbohydrate feeds are recorded by product mass and sugar concentration.
+Source basis — per managed colony, package, queen-production batch, or kg live-bee output
 
 - Selected flow: Glucose `7c6f0597-0a8b-4677-abca-a5f59b1c012c`; sugar syrup or feed selected from site records
 - Flow property / unit: Mass / kg sugar, kg dry matter, or kg as-fed
 - Amount rule: measured feed issue and concentration or dry matter basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per managed colony, package, queen-production batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_and_water_records`
@@ -263,13 +269,14 @@ Sugar syrup, candy, fondant, dry sugar, and similar supplemental carbohydrate fe
 ###### Protein feed and supplements (`protein_feed_and_supplements`)
 
 Pollen substitute, pollen patties, protein supplements, and mineral or vitamin supplements are recorded when used.
+Source basis — per managed colony, batch, or kg live-bee output
 
 - Selected flow: Prepared fermentable feed `b25e209d-4bef-4a2f-8fad-46e4d7de3d76`
 - Flow property / unit: Mass / kg as-fed and kg dry matter where available
 - Amount rule: measured feed issue and declared composition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per managed colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_and_water_records`
@@ -285,13 +292,14 @@ Pollen substitute, pollen patties, protein supplements, and mineral or vitamin s
 ###### Water for feeding and handling (`water_for_feeding_and_handling`)
 
 Water used to mix feed, maintain bees, clean equipment, or support holding is recorded by source and use.
+Source basis — per managed colony, batch, or kg live-bee output
 
 - Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Flow property / unit: Mass or volume / kg, L, or m3
 - Amount rule: measured water use or calculated water content of prepared feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per managed colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_and_water_records`
@@ -307,13 +315,14 @@ Water used to mix feed, maintain bees, clean equipment, or support holding is re
 ###### Apiary energy and movement fuel (`apiary_energy_and_movement_fuel`)
 
 Electricity and fuel used for apiary visits, lifting, feeding, ventilation, short-distance movement, refrigeration, and holding are recorded by carrier.
+Source basis — per managed colony, batch, route, or kg live-bee output
 
 - Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured meter, fuel invoice, equipment log, or route allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per managed colony, batch, route, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_movement_records`
@@ -335,13 +344,14 @@ No waste input is normally required for colony management. Include recovered fee
 ###### Water withdrawal for live bee management (`water_withdrawal_for_live_bee_management`)
 
 Water withdrawal is calculated from feed-mixing, cleaning, and holding water records when elementary water flows are reported.
+Source basis — per kg live-bee output
 
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from water source and quantity records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feed_and_water_records`
@@ -361,13 +371,14 @@ Water withdrawal is calculated from feed-mixing, cleaning, and holding water rec
 ###### Managed live bee unit (`managed_live_bee_unit`)
 
 Managed live bee unit is the colony, nucleus, package, queen batch, or brood unit prepared for health treatment, maintenance, or dispatch.
+Source basis — colony management process output
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - Flow property / unit: Mass / kg live bee mass
 - Amount rule: measured mass or documented count-to-mass conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: colony management process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_colony_management_records`
@@ -386,13 +397,14 @@ Managed live bee unit is the colony, nucleus, package, queen batch, or brood uni
 ###### Dead bees, failed queens, and swarm loss (`dead_bees_failed_queens_and_swarm_loss`)
 
 Dead bees, failed queens, non-marketable colonies, swarm losses, and escape losses are recorded with mass or count conversion and fate.
+Source basis — per managed colony, batch, or kg live-bee output
 
 - Selected flow: Select applicable bee mortality, biological waste, escaped live-animal, or rejected live-bee flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or estimated live bee mass by event and fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per managed colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_escape_and_reject_records`
@@ -411,13 +423,14 @@ Dead bees, failed queens, non-marketable colonies, swarm losses, and escape loss
 ###### Fossil carbon dioxide from apiary energy (`fossil_carbon_dioxide_from_apiary_energy`)
 
 Fossil carbon dioxide from apiary energy is calculated from fuel and electricity records with declared emission factors.
+Source basis — per fuel inventory
 
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: energy quantity multiplied by declared fuel or electricity emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per fuel inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_movement_records`
@@ -439,13 +452,14 @@ Fossil carbon dioxide from apiary energy is calculated from fuel and electricity
 ###### Veterinary and pest-control treatments (`veterinary_and_pest_control_treatments`)
 
 Bee medicines, varroa or pest treatments, disinfectants, sanitation chemicals, and other health inputs are recorded when applied or material to certification.
+Source basis — per treated colony, batch, or kg live-bee output
 
 - Selected flow: Veterinary Chemical Drug Raw Materials `b2891b2b-41b0-46b5-bf2f-e5726c977d74`; Cypermethrin `7fcf6100-764e-41ca-af06-056495e2b8c4` only when specifically used
 - Flow property / unit: Mass or product-specific unit / kg active ingredient, kg product, dose, or item
 - Amount rule: measured product amount, active ingredient where available, treated colony count, date, and treatment purpose
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treated colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_and_health_records`
@@ -462,13 +476,14 @@ Bee medicines, varroa or pest treatments, disinfectants, sanitation chemicals, a
 ###### Hive repair and maintenance materials (`hive_repair_and_maintenance_materials`)
 
 Replacement frames, comb foundation, cages, screens, fasteners, paint, cleaning materials, and other short-life materials are recorded when used.
+Source basis — per maintained colony, batch, or kg live-bee output
 
 - Selected flow: Select applicable hive repair, frame, wax foundation, cage, screen, or maintenance material flow
 - Flow property / unit: Mass or number of items / kg or item
 - Amount rule: measured material mass or item count, with unit mass where count-based
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per maintained colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hive_material_and_packaging_records`
@@ -495,15 +510,20 @@ Include direct emissions from treatment application only when the declared metho
 
 ###### Healthy live bee unit for dispatch (`healthy_live_bee_unit_for_dispatch`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+
+Gate measurement — measured mass or documented count-to-mass conversion after inspection or treatment.
 Healthy live bee unit for dispatch is the treated or inspected live-bee product output.
+Source basis — health treatment process output
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- Flow property / unit: Mass / kg live bee mass
-- Amount rule: measured mass or documented count-to-mass conversion after inspection or treatment
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: health treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_health_inspection_and_certification_records`
 - Range: Healthy live-bee output identity
@@ -512,7 +532,7 @@ Healthy live bee unit for dispatch is the treated or inspected live-bee product 
   - Upper: 1
   - Unit: kg/kg health treatment process output
   - Basis: treated or inspected live-bee process output
-  - Basis kind: Process output (`process_output`)
+  - Basis kind: Reference flow (`reference_flow`)
   - Evidence kind: Method formula (`method_formula`)
   - Sources: `mass-balance-identity`
 
@@ -521,13 +541,14 @@ Healthy live bee unit for dispatch is the treated or inspected live-bee product 
 ###### Treatment residues and condemned bee material (`treatment_residues_and_condemned_bee_material`)
 
 Treatment packaging, contaminated comb, condemned bees, diseased colonies, and rejected hive materials are recorded with mass and fate.
+Source basis — per treated colony, batch, or kg live-bee output
 
 - Selected flow: Select applicable treatment residue, biological waste, contaminated comb, or rejected hive material flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue or condemned material mass and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treated colony, batch, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_residue_and_waste_records`
@@ -554,13 +575,14 @@ Declare product-specific direct emissions only when a treatment method, measurem
 ###### Live bee unit entering pack-out (`live_bee_unit_entering_pack_out`)
 
 Live bees entering pack-out are recorded when caging, package assembly, queen shipment, holding, loading, or delivery is inside the declared gate.
+Source basis — pack-out input
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
 - Flow property / unit: Mass / kg live bee mass
 - Amount rule: measured mass or count-to-mass conversion entering pack-out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: pack-out input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_packing_dispatch_records`
@@ -576,13 +598,14 @@ Live bees entering pack-out are recorded when caging, package assembly, queen sh
 ###### Live bee packaging and holding materials (`live_bee_packaging_and_holding_materials`)
 
 Cages, package boxes, screens, cans, queen cages, labels, feed for transit, absorbents, and other dispatch materials are recorded by item count and mass where available.
+Source basis — per package, queen shipment, colony shipment, or kg live-bee output
 
 - Selected flow: Packaging materials, unspecified `7336a8ee-9e4d-49a6-9fe5-ce285f613245`; specific cage or package material selected from site records
 - Flow property / unit: Mass or number of items / kg or item
 - Amount rule: measured item count, material mass, and unit capacity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per package, queen shipment, colony shipment, or kg live-bee output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hive_material_and_packaging_records`
@@ -598,13 +621,14 @@ Cages, package boxes, screens, cans, queen cages, labels, feed for transit, abso
 ###### Dispatch energy and transport service (`dispatch_energy_and_transport_service`)
 
 Electricity, ventilation, cooling, fuel, and route-specific transport service are recorded when included in the declared gate.
+Source basis — per dispatched kg live bee mass
 
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; electricity or transport service selected from route records
 - Flow property / unit: Net calorific value or transport service / MJ, kWh, or tonne-km
 - Amount rule: measured fuel, electricity, carrier invoice, route distance, or tonne-km
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per dispatched kg live bee mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_energy_and_transport_records`
@@ -632,13 +656,14 @@ Include direct combustion emissions from dispatch only when fuel is combusted in
 ###### Declared transferred live bees (`declared_transferred_live_bees`)
 
 Declared transferred live bees are the reference product output at the declared gate.
+Use the measured mass or a documented count-to-mass conversion at the declared transfer gate.
 
 - Selected flow: Bees `0be7ee1d-758e-458f-9dba-56d8c5298875`
-- Flow property / unit: Mass / kg live bee mass
-- Amount rule: measured mass or documented count-to-mass conversion at declared transfer gate
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: PCR reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bee_packing_dispatch_records`
@@ -657,13 +682,14 @@ Declared transferred live bees are the reference product output at the declared 
 ###### Dispatch mortalities and returned packaging (`dispatch_mortalities_and_returned_packaging`)
 
 Dead bees during holding or dispatch, failed shipments, returned cages, feed cans, and packaging waste are recorded with mass and fate.
+Source basis — per dispatched kg live bee mass
 
 - Selected flow: Select applicable bee mortality, biological waste, packaging waste, or returned package material flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or estimated dead bee mass, package material mass, and disposal or reuse route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per dispatched kg live bee mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_mortality_and_packaging_waste_records`
@@ -681,13 +707,14 @@ Dead bees during holding or dispatch, failed shipments, returned cages, feed can
 ###### Fossil carbon dioxide from dispatch energy (`fossil_carbon_dioxide_from_dispatch_energy`)
 
 Fossil carbon dioxide from dispatch energy is calculated from fuel and energy records.
+Source basis — per dispatch energy inventory
 
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: dispatch fuel or energy quantity multiplied by declared emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per dispatch energy inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_energy_and_transport_records`
@@ -717,18 +744,18 @@ Preferred hierarchy:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_live_bee_stock_entry_records | live_bee_stock_entry | parent colony or purchased live bee stock | purchase, split, queen, package, nucleus, brood-frame, or receiving record | source; species; unit type; queen status; life stage; caste mix; colony strength; bee count or mass; health status; acquisition date; upstream burden treatment | receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion | kg live bee mass, colony, nucleus, package, queen, frame, or head | per stock entry or batch | production cycle | apiary, breeder, or stock-entry lot | convert unit records to live bee mass and reconcile accepted, rejected, dead, or escaped bees | scale record, receiving record, health certificate, inspection record |
-| cp_live_bee_colony_management_records | colony_management_and_feeding | managed live bee stock | colony inspection, split, queen rearing, package production, or apiary management record | colony id; unit type; queen status; brood stage; adult bee estimate; frame or seam count; date; management action | apiary log, inspection record, production batch record, or breeder log | colony, frame, seam, head, or kg live bee mass | inspection, batch, week, month, or production cycle | production cycle | apiary, breeder yard, queen yard, or package production unit | reconcile live-bee stock entries, splits, losses, and outputs by unit type and mass conversion | apiary log, inspection sheet, breeder record |
-| cp_feed_and_water_records | colony_management_and_feeding | supplemental feed and water | feed issue, syrup preparation, water, or feeding record | feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date | feed log, invoice, syrup mixing sheet, meter, or tank record | kg, L, m3, kg dry matter, kg sugar | per feeding event, batch, or reporting period | production cycle | apiary, feed room, or production batch | convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output | invoice, feed log, mixing sheet, meter record |
-| cp_energy_and_movement_records | colony_management_and_feeding | apiary energy and movement fuel | electricity, fuel, equipment, or movement record | carrier; quantity; route; operation; colonies served; period; allocation method | utility bill, fuel invoice, route log, equipment log, or telematics | kWh, MJ, L, kg fuel, km, or tonne-km | operation, route, month, or cycle | production cycle | apiary, route, holding room, or production site | convert to MJ or kWh and allocate to live-bee production using documented basis | invoice, meter record, fuel log, route record |
-| cp_treatment_and_health_records | health_treatment_and_hive_maintenance | veterinary and pest-control treatments | treatment, pest monitoring, medicine, or certification record | product; active ingredient; dose; treated colony count; date; target pest or disease; certification relevance | treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record | kg, L, dose, strip, item, or product-specific unit | per treatment or inspection event | production cycle | apiary, colony, queen yard, or package lot | sum active ingredient or product amount and normalize to treated units and live-bee output | treatment log, product label, inspection result, health certificate |
-| cp_hive_material_and_packaging_records | live_bee_stock_entry; health_treatment_and_hive_maintenance; live_bee_packing_and_dispatch | hive consumables and packaging | material purchase, cage, frame, comb, package, or dispatch material record | material type; mass; item count; capacity; reuse status; batch or shipment | inventory issue record, packing log, invoice, or unit mass specification | kg or item | per batch, shipment, replacement, or reporting period | production cycle or dispatch period | apiary, shop, packing room, or shipment | sum material mass and item count; allocate reusable materials by declared reuse or depreciation rule only when in scope | invoice, packing log, inventory record |
-| cp_health_inspection_and_certification_records | health_treatment_and_hive_maintenance | healthy live bee unit for dispatch | inspection, certification, or release record | species; unit type; queen status; colony strength; disease or pest status; treatment status; release date | apiary inspection, veterinary certificate, lab result, or dispatch approval | kg live bee mass, colony, package, queen, or frame | per inspection, lot, or shipment | dispatch cycle | apiary, breeder, or dispatch lot | identify accepted live-bee units and convert to reference mass | certificate, inspection record, laboratory result |
-| cp_treatment_residue_and_waste_records | health_treatment_and_hive_maintenance | treatment residues and condemned bee material | residue, contaminated comb, condemned colony, or disposal record | waste type; mass; treatment product; colony or batch; fate | scale record, disposal ticket, treatment log, or inspection record | kg | per event or reporting period | production cycle | apiary, treatment area, or waste route | sum residue and condemned material mass by fate | disposal ticket, treatment log, inspection record |
-| cp_live_bee_packing_dispatch_records | live_bee_packing_and_dispatch | declared transferred live bees | package, queen cage, colony, nucleus, brood frame, or shipment record | unit type; unit count; bee count or mass; queen status; shipment id; gate; date; receiver; health status | packing log, scale record, shipping document, certificate, or count-to-mass conversion | kg live bee mass, package, colony, queen, frame, or head | per shipment or batch | dispatch period | packing room, apiary, holding room, or route | convert package or colony records to kg live bee mass and reconcile dispatched output | packing log, scale record, dispatch note, health certificate |
-| cp_dispatch_energy_and_transport_records | live_bee_packing_and_dispatch | dispatch energy and transport | holding, ventilation, cooling, carrier, fuel, or route record | route; distance; vehicle; energy; fuel; carrier invoice; shipment mass; holding duration | carrier invoice, route log, fuel log, utility meter, or dispatch record | kWh, MJ, L fuel, km, tonne-km | per shipment or dispatch period | dispatch period | holding room, loading area, route, or declared gate | normalize route-specific energy to dispatched kg live bee mass | carrier invoice, route record, fuel or energy record |
-| cp_mortality_escape_and_reject_records | live_bee_stock_entry; colony_management_and_feeding | mortality, rejected bees, and swarm loss | dead bee, failed queen, rejected stock, swarm, escape, or non-marketable colony record | unit id; event date; unit type; estimated mass or count; cause where available; fate | apiary log, inspection record, disposal record, or count-to-mass estimate | kg live bee mass, head, colony, queen, or package | per event or reporting period | production cycle | apiary, breeder yard, holding room, or shipment | convert event records to mass, sum by fate, and normalize to live-bee output | apiary log, inspection record, disposal record |
-| cp_dispatch_mortality_and_packaging_waste_records | live_bee_packing_and_dispatch | dispatch mortalities and returned packaging | shipment loss, returned package, cage, feed can, or waste record | shipment id; dead bee count or mass; returned material; waste mass; fate | receiving claim, return record, scale ticket, or waste contractor record | kg or item | per shipment or return | dispatch period | route, receiver, packing room, or waste route | sum dispatch mortality and package waste by fate | claim record, return log, disposal ticket |
+| cp_live_bee_stock_entry_records | live_bee_stock_entry | parent colony or purchased live bee stock | purchase, split, queen, package, nucleus, brood-frame, or receiving record | source; species; unit type; queen status; life stage; caste mix; colony strength; bee count or mass; health status; acquisition date; upstream burden treatment | receiving record, breeder certificate, health certificate, scale record, colony inspection, or count-to-mass conversion. Convert unit records to live bee mass and reconcile accepted, rejected, dead, or escaped bees. | kg live bee mass, colony, nucleus, package, queen, frame, or head | per stock entry or batch | production cycle | apiary, breeder, or stock-entry lot | per 1 kg reference flow | scale record, receiving record, health certificate, inspection record |
+| cp_live_bee_colony_management_records | colony_management_and_feeding | managed live bee stock | colony inspection, split, queen rearing, package production, or apiary management record | colony id; unit type; queen status; brood stage; adult bee estimate; frame or seam count; date; management action | apiary log, inspection record, production batch record, or breeder log. Reconcile live-bee stock entries, splits, losses, and outputs by unit type and mass conversion. | colony, frame, seam, head, or kg live bee mass | inspection, batch, week, month, or production cycle | production cycle | apiary, breeder yard, queen yard, or package production unit | per 1 kg reference flow | apiary log, inspection sheet, breeder record |
+| cp_feed_and_water_records | colony_management_and_feeding | supplemental feed and water | feed issue, syrup preparation, water, or feeding record | feed type; sugar concentration; dry matter or as-fed basis; product mass; water quantity; treated colonies; date | feed log, invoice, syrup mixing sheet, meter, or tank record. Convert to kg sugar or dry matter where needed and allocate by colony, batch, or live-bee output. | kg, L, m3, kg dry matter, kg sugar | per feeding event, batch, or reporting period | production cycle | apiary, feed room, or production batch | per 1 kg reference flow | invoice, feed log, mixing sheet, meter record |
+| cp_energy_and_movement_records | colony_management_and_feeding | apiary energy and movement fuel | electricity, fuel, equipment, or movement record | carrier; quantity; route; operation; colonies served; period; allocation method | utility bill, fuel invoice, route log, equipment log, or telematics. Convert to MJ or kWh and allocate to live-bee production using documented basis. | kWh, MJ, L, kg fuel, km, or tonne-km | operation, route, month, or cycle | production cycle | apiary, route, holding room, or production site | per 1 kg reference flow | invoice, meter record, fuel log, route record |
+| cp_treatment_and_health_records | health_treatment_and_hive_maintenance | veterinary and pest-control treatments | treatment, pest monitoring, medicine, or certification record | product; active ingredient; dose; treated colony count; date; target pest or disease; certification relevance | treatment log, veterinary record, product label, laboratory result, health certificate, or inspection record. Sum active ingredient or product amount and normalize to treated units and live-bee output. | kg, L, dose, strip, item, or product-specific unit | per treatment or inspection event | production cycle | apiary, colony, queen yard, or package lot | per 1 kg reference flow | treatment log, product label, inspection result, health certificate |
+| cp_hive_material_and_packaging_records | live_bee_stock_entry; health_treatment_and_hive_maintenance; live_bee_packing_and_dispatch | hive consumables and packaging | material purchase, cage, frame, comb, package, or dispatch material record | material type; mass; item count; capacity; reuse status; batch or shipment | inventory issue record, packing log, invoice, or unit mass specification. Sum material mass and item count; allocate reusable materials by declared reuse or depreciation rule only when in scope. | kg or item | per batch, shipment, replacement, or reporting period | production cycle or dispatch period | apiary, shop, packing room, or shipment | per 1 kg reference flow | invoice, packing log, inventory record |
+| cp_health_inspection_and_certification_records | health_treatment_and_hive_maintenance | healthy live bee unit for dispatch | inspection, certification, or release record | species; unit type; queen status; colony strength; disease or pest status; treatment status; release date | apiary inspection, veterinary certificate, lab result, or dispatch approval. Identify accepted live-bee units and convert to reference mass. | kg live bee mass, colony, package, queen, or frame | per inspection, lot, or shipment | dispatch cycle | apiary, breeder, or dispatch lot | per 1 kg reference flow | certificate, inspection record, laboratory result |
+| cp_treatment_residue_and_waste_records | health_treatment_and_hive_maintenance | treatment residues and condemned bee material | residue, contaminated comb, condemned colony, or disposal record | waste type; mass; treatment product; colony or batch; fate | scale record, disposal ticket, treatment log, or inspection record. Sum residue and condemned material mass by fate. | kg | per event or reporting period | production cycle | apiary, treatment area, or waste route | per 1 kg reference flow | disposal ticket, treatment log, inspection record |
+| cp_live_bee_packing_dispatch_records | live_bee_packing_and_dispatch | declared transferred live bees | package, queen cage, colony, nucleus, brood frame, or shipment record | unit type; unit count; bee count or mass; queen status; shipment id; gate; date; receiver; health status | packing log, scale record, shipping document, certificate, or count-to-mass conversion. Convert package or colony records to kg live bee mass and reconcile dispatched output. | kg live bee mass, package, colony, queen, frame, or head | per shipment or batch | dispatch period | packing room, apiary, holding room, or route | per 1 kg reference flow | packing log, scale record, dispatch note, health certificate |
+| cp_dispatch_energy_and_transport_records | live_bee_packing_and_dispatch | dispatch energy and transport | holding, ventilation, cooling, carrier, fuel, or route record | route; distance; vehicle; energy; fuel; carrier invoice; shipment mass; holding duration | carrier invoice, route log, fuel log, utility meter, or dispatch record. Normalize route-specific energy to dispatched kg live bee mass. | kWh, MJ, L fuel, km, tonne-km | per shipment or dispatch period | dispatch period | holding room, loading area, route, or declared gate | per 1 kg reference flow | carrier invoice, route record, fuel or energy record |
+| cp_mortality_escape_and_reject_records | live_bee_stock_entry; colony_management_and_feeding | mortality, rejected bees, and swarm loss | dead bee, failed queen, rejected stock, swarm, escape, or non-marketable colony record | unit id; event date; unit type; estimated mass or count; cause where available; fate | apiary log, inspection record, disposal record, or count-to-mass estimate. Convert event records to mass, sum by fate, and normalize to live-bee output. | kg live bee mass, head, colony, queen, or package | per event or reporting period | production cycle | apiary, breeder yard, holding room, or shipment | per 1 kg reference flow | apiary log, inspection record, disposal record |
+| cp_dispatch_mortality_and_packaging_waste_records | live_bee_packing_and_dispatch | dispatch mortalities and returned packaging | shipment loss, returned package, cage, feed can, or waste record | shipment id; dead bee count or mass; returned material; waste mass; fate | receiving claim, return record, scale ticket, or waste contractor record. Sum dispatch mortality and package waste by fate. | kg or item | per shipment or return | dispatch period | route, receiver, packing room, or waste route | per 1 kg reference flow | claim record, return log, disposal ticket |
 
 ### Calculation Rules
 
@@ -740,6 +767,7 @@ Preferred hierarchy:
 | calculate_apiary_energy_co2 | apiary energy fossil CO2 | fuel and electricity quantity multiplied by declared emission factors and normalized to live-bee output | cp_energy_and_movement_records | kg fossil CO2 per reference output |  |
 | calculate_dispatch_energy_co2 | dispatch energy fossil CO2 | dispatch energy or fuel quantity multiplied by declared emission factor and normalized to dispatched live-bee mass | cp_dispatch_energy_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_colony_coproducts | co-products | subdivide or allocate burdens when honey, wax, pollination service, queen breeding service, or other co-products are credited inside the foreground boundary | cp_live_bee_colony_management_records; co-product records | allocation factors or subdivision rule | `fao-leap-guidelines` |
+| `calc_route_output` | Reference quantity and route selection | For direct release use healthy_live_bee_unit_for_dispatch. If packing or delivery is included use declared_transferred_live_bees at transfer. Reconcile live bee mass using weighing or the documented count conversion, excluding packaging. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

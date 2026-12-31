@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 产品净质量，不含三级运输包装 |
 | How well | 符合所声明的物种、切分形态、烟熏路线、盐处理、包装、储存条件、食品安全计划及市场规范 |
 | How long or cycle | 一个生产批次直至设施门口的包装产品；声明任何现场暂存时长 |
-| reference_flow_link | `cool_pack_store` 的包装烟熏鱼净产出 |
+| reference_flow_link | `packaged_smoked_fish` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼，包括鱼片，熏制 `6d9e8d0f-edaf-4960-b9db-557ef8220d26` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 物种及学名或认可的市场名称；整鱼、切段或鱼片形态；来料为鲜、冷藏或冷冻状态；热熏或冷熏路线；直接烟气或再生烟气及烟熏介质；盐渍或盐水腌制路线；受控时的最终水分或水分活度规范；净质量；包装形式和材料；冷藏、冷冻或其他经验证的储存状态及温度；原料鱼来源和生产系统；加工地理位置；生产与暂存日期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`cool_pack_store` 的包装烟熏鱼净产出
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该产品形态的实测合格接收质量，扣除运输包装与拒收批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_fish_receipts`
@@ -115,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该产品形态的实测合格接收质量，扣除运输包装与拒收批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_fish_receipts`
@@ -124,13 +126,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于生产批次、用于解冻、清洗、产品接触清洁和制备操作的计量或分配用水。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：计量用水，或依据校准共享水表形成的书面分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 数量范围：暂定制备用水 QA 筛选范围
@@ -146,13 +150,15 @@ sync_with: pcr.en-US.md
 
 记录接收后使用的外购或现场制冰；不得重复计算现场制冰所用的水与能源。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Ice for food processing
 - 流属性/单位：Mass / kg
 - 数量规则：采购质量或生产与领用记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ice_records`
 - 数量范围：暂定用冰 QA 筛选范围
@@ -176,13 +182,15 @@ sync_with: pcr.en-US.md
 
 依据批次称量记录计算解冻、清洗、切割和沥水后转移的湿质量。
 
+原始记录基准　每个制备批次。
+
 - 选定流：Prepared fish intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量；否则依据采集的接收、残余物和损失记录闭合质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个制备批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_preparation_mass_balance`
 - 数量范围：暂定制备产率 QA 筛选范围
@@ -200,13 +208,15 @@ sync_with: pcr.en-US.md
 
 将制备期间去除的鱼头作为独立材料流记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish heads from preparation
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -214,13 +224,15 @@ sync_with: pcr.en-US.md
 
 将制备期间去除的鱼内脏作为独立材料流记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish viscera from preparation
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -228,13 +240,15 @@ sync_with: pcr.en-US.md
 
 将制备期间去除的鱼骨作为独立材料流记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish bones from preparation
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -242,13 +256,15 @@ sync_with: pcr.en-US.md
 
 将制备期间去除的鱼皮作为独立材料流记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish skin from preparation
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -256,13 +272,15 @@ sync_with: pcr.en-US.md
 
 将切割或片鱼期间去除的鱼类修整物作为独立材料流记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish trimmings from preparation
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -270,13 +288,15 @@ sync_with: pcr.en-US.md
 
 将接收或制备后拒收的原料鱼与去除的解剖材料分别记录。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Rejected raw fish
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测容器或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -284,13 +304,15 @@ sync_with: pcr.en-US.md
 
 记录离开制备工序的废水、其去向，以及数量是实测还是由水量平衡推导。
 
+原始记录基准　每 1 kg 制备鱼产出。
+
 - 选定流：Fish-preparation wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放量，或保留假设的水量平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 制备鱼产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
 
@@ -308,13 +330,15 @@ sync_with: pcr.en-US.md
 
 记录与 `receive_prepare` 匹配的转移质量，不得创建第二个上游鱼类投入。
 
+原始记录基准　每个烟熏批次。
+
 - 选定流：Prepared fish intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：来自 `prepared_fish` 的匹配批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个烟熏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_mass_balance`
 
@@ -322,13 +346,15 @@ sync_with: pcr.en-US.md
 
 将用于干盐渍或新鲜盐水配制的食品级氯化钠与循环盐水分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：食盐 `3a5fa711-4648-4d58-b94d-67b79e7476c7`
 - 流属性/单位：Mass / kg
 - 数量规则：采购、领用、配方和盐水补加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_salt_brine_records`
 - 数量范围：暂定食盐投入 QA 筛选范围
@@ -344,13 +370,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于批次或期间、用于配制盐水、漂洗及烟熏区产品接触清洁的水。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：计量用水，或依据校准共享水表形成的书面分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 数量范围：暂定烟熏区用水 QA 筛选范围
@@ -366,13 +394,15 @@ sync_with: pcr.en-US.md
 
 当未处理硬木段直接用作烟气发生介质时记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Untreated hardwood logs for food smoking
 - 流属性/单位：Mass / kg
 - 数量规则：采购与批次领用记录，扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_medium_records`
 
@@ -380,13 +410,15 @@ sync_with: pcr.en-US.md
 
 当未处理硬木片直接用作烟气发生介质时记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Untreated hardwood chips for food smoking
 - 流属性/单位：Mass / kg
 - 数量规则：采购与批次领用记录，扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_medium_records`
 
@@ -394,13 +426,15 @@ sync_with: pcr.en-US.md
 
 当未处理硬木锯末直接用作烟气发生介质时记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Untreated hardwood sawdust for food smoking
 - 流属性/单位：Mass / kg
 - 数量规则：采购与批次领用记录，扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_medium_records`
 
@@ -408,13 +442,15 @@ sync_with: pcr.en-US.md
 
 当再生烟气或液态烟熏制剂跨越前景边界时，记录食品级烟气冷凝物。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Food-grade liquid smoke condensate
 - 流属性/单位：Mass / kg
 - 数量规则：采购与批次领用记录，扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_medium_records`
 
@@ -422,13 +458,15 @@ sync_with: pcr.en-US.md
 
 当低于 1 kV 的电压与公共电网供给情景适用时记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Grid electricity, low voltage
 - 流属性/单位：Energy / kWh
 - 数量规则：计量用电，或依据设备负荷与运行时间计算并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -436,13 +474,15 @@ sync_with: pcr.en-US.md
 
 当 1–35 kV 的电压与公共电网供给情景适用时记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：中压电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量用电，或依据设备负荷与运行时间计算并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -450,13 +490,15 @@ sync_with: pcr.en-US.md
 
 单独记录外购蒸汽，并保留供汽压力、温度和凝结水回流条件。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Purchased process steam
 - 流属性/单位：Mass / kg
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -464,13 +506,15 @@ sync_with: pcr.en-US.md
 
 单独记录外购热水，并保留供水与回水温度。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Purchased industrial hot water
 - 流属性/单位：Energy / MJ
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -478,13 +522,15 @@ sync_with: pcr.en-US.md
 
 将供给现场供热的天然气与其他各类燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：天然气 `4bfd1abb-9106-495a-a291-ce410f205691`
 - 流属性/单位：Gross calorific value / MJ
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -492,13 +538,15 @@ sync_with: pcr.en-US.md
 
 将供给现场供热的液化石油气与其他各类燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：液化石油气 `d54ae71a-1245-4e3f-b694-dbf2b22bbf7d`
 - 流属性/单位：Mass / kg
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -506,13 +554,15 @@ sync_with: pcr.en-US.md
 
 将供给现场供热的柴油与其他各类燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Diesel oil
 - 流属性/单位：Mass / kg
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -520,13 +570,15 @@ sync_with: pcr.en-US.md
 
 将供给现场供热的重质燃料油与其他各类燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：重质燃料油
 - 流属性/单位：Mass / kg
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -534,13 +586,15 @@ sync_with: pcr.en-US.md
 
 将作为生物质燃料供应的未处理木颗粒与烟熏介质及其他各类燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Untreated wood pellets
 - 流属性/单位：Mass / kg
 - 数量规则：计量载能介质或燃料数量，并使用有记录的热值与效率假设换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -548,13 +602,15 @@ sync_with: pcr.en-US.md
 
 将供给气动过程设备的压缩空气与电力和燃料分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 流属性/单位：Volume / m3
 - 数量规则：计量压缩空气体积，或依据压缩机负荷与运行时间计算并与设施总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 
@@ -570,13 +626,15 @@ sync_with: pcr.en-US.md
 
 记录已冷却或待冷却烟熏鱼的转移质量，并关联烟熏控制记录。
 
+原始记录基准　每个烟熏批次。
+
 - 选定流：Smoked fish intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：烟熏后、最终包装前的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个烟熏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_batch_records`
 - 数量范围：暂定烟熏产率 QA 筛选范围
@@ -594,13 +652,15 @@ sync_with: pcr.en-US.md
 
 将废弃腌制盐水与其他废水和固体残余物分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Spent high-salinity brine
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测收集或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -608,13 +668,15 @@ sync_with: pcr.en-US.md
 
 将烟气发生后炭化或耗用的硬木段作为独立废弃材料记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Spent hardwood smoking logs
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测收集或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -622,13 +684,15 @@ sync_with: pcr.en-US.md
 
 将烟气发生后的废硬木片作为独立废弃材料记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Spent hardwood smoking chips
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测收集或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -636,13 +700,15 @@ sync_with: pcr.en-US.md
 
 将烟气发生后的废硬木锯末作为独立废弃材料记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Spent hardwood smoking sawdust
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测收集或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -650,13 +716,15 @@ sync_with: pcr.en-US.md
 
 将产品完成前拒收的烟熏鱼与烟熏介质和盐水残余物分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Off-specification smoked fish
 - 流属性/单位：Mass / kg
 - 数量规则：该材料的实测收集或发运质量，与其他残余物和去向分别记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
 
@@ -664,13 +732,15 @@ sync_with: pcr.en-US.md
 
 将腌制和烟熏区清洁产生的非废盐水废水单独记录，并保留盐负荷、处理和去向记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Saline fish-processing wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放量，或保留假设的水量平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
 - 数量范围：暂定烟熏废水 QA 筛选范围
@@ -688,13 +758,15 @@ sync_with: pcr.en-US.md
 
 将现场化石燃料燃烧产生的化石二氧化碳作为独立基本流记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -702,13 +774,15 @@ sync_with: pcr.en-US.md
 
 将烟熏木材或生物质燃料产生的生物源二氧化碳作为独立基本流记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：二氧化碳（生物源） `08a91e70-3ddc-11dd-9c15-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -716,13 +790,15 @@ sync_with: pcr.en-US.md
 
 将现场化石燃料燃烧产生的化石源一氧化碳单独记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -730,13 +806,15 @@ sync_with: pcr.en-US.md
 
 将烟熏木材或生物质燃料产生的生物源一氧化碳单独记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Carbon monoxide (biogenic), to air
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -744,13 +822,15 @@ sync_with: pcr.en-US.md
 
 按监测或因子规定的报告基准记录氮氧化物，并保留该基准。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -758,13 +838,15 @@ sync_with: pcr.en-US.md
 
 将现场燃料或烟气发生形成的二氧化硫作为独立基本流记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：二氧化硫 `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -772,13 +854,15 @@ sync_with: pcr.en-US.md
 
 按所述粒径区间记录细颗粒物，并保留监测烟囱或释放情景。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Particles (PM0.2 - PM2.5) to air
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -786,13 +870,15 @@ sync_with: pcr.en-US.md
 
 将化石燃料燃烧产生的甲烷与生物质来源甲烷分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Methane (fossil), to air
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -800,13 +886,15 @@ sync_with: pcr.en-US.md
 
 将烟熏木材或生物质燃料产生的甲烷与化石来源甲烷分别记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：Methane (biogenic), to air
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -814,13 +902,15 @@ sync_with: pcr.en-US.md
 
 将现场燃料或烟气发生形成的一氧化二氮作为独立基本流记录。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：一氧化二氮 `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -828,13 +918,15 @@ sync_with: pcr.en-US.md
 
 按监测或因子规定的报告基准记录非甲烷挥发性有机物。
 
+原始记录基准　每 1 kg 包装前烟熏鱼。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：监测结果，或依据采集的活动数据和经评审排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装前烟熏鱼
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emission_records`
 
@@ -848,13 +940,15 @@ sync_with: pcr.en-US.md
 
 按批次和质量将该投入与 `smoked_fish_intermediate` 匹配。
 
+原始记录基准　每个产品完成批次。
+
 - 选定流：Smoked fish intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：匹配的批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个产品完成批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoking_batch_records`
 
@@ -867,7 +961,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或依据设备负荷、运行时间、产量和设施总量形成的书面分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -881,7 +975,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或依据设备负荷、运行时间、产量和设施总量形成的书面分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -895,7 +989,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该组件的采购与领用记录，与包装单元核对并扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -909,7 +1003,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该组件的采购与领用记录，与包装单元核对并扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -923,7 +1017,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该组件的采购与领用记录，与包装单元核对并扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -937,7 +1031,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该组件的采购与领用记录，与包装单元核对并扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -951,7 +1045,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该组件的采购与领用记录，与包装单元核对并扣除退回的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -965,7 +1059,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该制冷剂的服务发票、钢瓶质量核对或维护系统添加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -979,7 +1073,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该制冷剂的服务发票、钢瓶质量核对或维护系统添加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -993,7 +1087,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该制冷剂的服务发票、钢瓶质量核对或维护系统添加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -1007,7 +1101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该制冷剂的服务发票、钢瓶质量核对或维护系统添加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -1024,12 +1118,14 @@ sync_with: pcr.en-US.md
 
 记录不含包装的可销售产品净质量；这是参考流产出。
 
+产出计量　依据实测合格批次产出归一化后的 1 kg 净质量。
+
 - 选定流：鱼，包括鱼片，熏制 `6d9e8d0f-edaf-4960-b9db-557ef8220d26`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：依据实测合格批次产出归一化后的 1 kg 净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 采集协议：`cp_product_output_records`
@@ -1045,7 +1141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1059,7 +1155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1073,7 +1169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1087,7 +1183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1101,7 +1197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1115,7 +1211,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该材料的实测废弃物容器、库存核对或发运记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -1131,7 +1227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据该制冷剂的采集平衡计算；不得以二氧化碳当量质量替代物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1145,7 +1241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据该制冷剂的采集平衡计算；不得以二氧化碳当量质量替代物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1159,7 +1255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据该制冷剂的采集平衡计算；不得以二氧化碳当量质量替代物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1173,7 +1269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据该制冷剂的采集平衡计算；不得以二氧化碳当量质量替代物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装烟熏鱼净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1193,19 +1289,19 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_fish_receipts` | `receive_prepare` | received fish | supplier and receiving records | supplier; species; origin; capture_or_aquaculture; cut; state; gross_mass; tare; accepted_mass; receipt_temperature; date; lot | 校准秤及接收与追溯记录 | kg; °C | 每批 | 完整研究期间 | 纳入场址的全部供应路线 | 按产品和批次合计合格净质量 | 秤校准；供应商追溯；拒收日志 |
-| `cp_water_records` | `receive_prepare`; `cure_smoke` | process water | meter and production records | opening_meter; closing_meter; shared_use_allocation; lot; process; date | 分表计量，或依据校准场址总表形成的书面分配 | kg or m3 | 每日或每批 | 具有季节覆盖的完整研究期间 | 全部纳入用水单元 | 重大时按记录条件换算体积；用书面因果驱动因素分配共享用水 | 水表校准；与发票或总表核对 |
-| `cp_ice_records` | `receive_prepare` | ice | purchase or production records | purchased_mass; produced_mass; issued_mass; returned_mass; lot; date | 称量、发票及领用记录 | kg | 每批或每日 | 完整研究期间 | 纳入的制备操作 | 净领用冰；现场制冰水和能源单独核算 | 称量记录；发票；生产日志 |
-| `cp_preparation_mass_balance` | `receive_prepare` | preparation transfers | batch mass balance | accepted_fish; prepared_transfer; residues; wastewater; stock_change; lot | 校准批次秤及经核对的生产记录 | kg | 每批 | 完整研究期间 | 纳入的制备线 | 计算批次平衡并以质量加权聚合 | 校准；批次核对；不平衡解释 |
-| `cp_salt_brine_records` | `cure_smoke` | salt and brine | formulation and issue records | ingredient; concentration; fresh_makeup; recirculated_mass; discard_mass; lot; date | 配方表、校准称量及罐体记录 | kg; mass fraction | 每批 | 完整研究期间 | 全部纳入腌制系统 | 新鲜投入只计一次；内部追踪循环量 | 配方批准；秤校准；罐体核对 |
-| `cp_smoking_medium_records` | `cure_smoke` | smoking medium | purchase and issue records | medium_type; supplier; mass; moisture_basis; returned_mass; batch | 校准称量及库存核对 | kg | 每批或每次交付 | 完整研究期间 | 服务于纳入生产的全部烟气发生器 | 按介质和批次计算净消耗质量 | 发票；秤校准；库存核对 |
-| `cp_energy_records` | `cure_smoke`; `cool_pack_store` | electricity and thermal energy | meters, fuel records, and runtime logs | meter_start; meter_end; fuel_quantity; heating_value_basis; equipment; runtime; throughput; holding_duration; date | 优先分表计量；否则采用与设施总量核对的书面工程分配 | kWh; MJ; fuel unit | 每批、每日或每月表计期间 | 至少一个代表性年度或有依据的完整生产季 | 全部纳入设备和储存区 | 按能源载体聚合，并以因果驱动因素分配共享用能 | 仪表校准；发票核对；设备日志 |
-| `cp_smoking_batch_records` | `cure_smoke` | smoking controls and output | validated food-safety and batch records | species; cut; salting_or_brining; smoke_route; medium; chamber_time; chamber_temperature; product_temperature; moisture_or_aw_if_controlled; input_mass; output_mass; deviations; disposition | 经批准的批次记录及校准控制仪器 | kg; time; °C; declared moisture or aw unit | 每批 | 完整研究期间 | 每个纳入的烟熏室和产品路线 | 保留批次值；仅在偏差审查后进行质量加权聚合 | 仪器校准；食品安全计划；放行授权 |
-| `cp_residue_records` | `receive_prepare`; `cure_smoke`; `cool_pack_store` | residues and waste | weighing and destination records | material; mass; destination; product_or_waste_status; transporter; date; lot | 校准秤、容器记录及发运文件 | kg | 每批或每次发运 | 完整研究期间 | 全部纳入过程废弃物及回收产出 | 按材料、状态和去向合计；不得抵消不同产出 | 校准；废弃物转移单；适用时的销售记录 |
-| `cp_wastewater_records` | `receive_prepare`; `cure_smoke` | wastewater | meter, balance, and treatment records | inflow; discharge; stock_change; evaporation; stream; salt_load_if_measured; treatment; destination; period | 优先排放计量；否则采用书面水量平衡 | kg or m3; concentration where measured | 每日、每批或账单期间 | 完整研究期间 | 全部纳入排水口和分流物流 | 按物流和处理路线换算并聚合 | 水表校准；采样记录；处理发票；平衡闭合 |
-| `cp_air_emission_records` | `cure_smoke` | direct air emissions | monitoring or factor calculation records | pollutant; measured_concentration; gas_flow; fuel; smoking_medium; factor; factor_source; runtime; control_device | 烟道监测，或使用有记录的活动和经评审因子计算 | pollutant-specific mass | 监测活动或每个计算期间 | 研究期间的代表性运行模式 | 全部纳入现场燃烧和烟气发生 | 污染物特定质量；保留方法和不确定性 | 实验室报告；仪器校准；因子参考 |
-| `cp_packaging_records` | `cool_pack_store` | packaging | bill of materials and issue records | component; material; unit_mass; units_packed; scrap; returned_material; supplier | 部件称量及库存核对 | kg | 每项包装规范和报告期间 | 完整研究期间 | 全部纳入包装形式 | 部件质量乘包装单元数，再加可归属的实测边角料 | 规范；校准秤；采购核对 |
-| `cp_refrigerant_records` | `cool_pack_store` | refrigerant | service and stock-balance records | substance; opening_stock; purchases; additions; recovery; closing_stock; equipment; throughput; period | 维护系统、发票及钢瓶质量平衡 | kg by substance | 每次服务及年度闭合 | 完整研究期间 | 服务于纳入操作的全部制冷系统 | 补充量扣除有记录的回收和库存转移，并按设备因果使用分配 | 服务发票；技术人员记录；钢瓶核对 |
+| `cp_raw_fish_receipts` | `receive_prepare` | received fish | supplier and receiving records | supplier; species; origin; capture_or_aquaculture; cut; state; gross_mass; tare; accepted_mass; receipt_temperature; date; lot | 校准秤及接收与追溯记录。按产品和批次合计合格净质量 | kg; °C | 每批 | 完整研究期间 | 纳入场址的全部供应路线 | 每 1 kg 参考流 | 秤校准；供应商追溯；拒收日志 |
+| `cp_water_records` | `receive_prepare`; `cure_smoke` | process water | meter and production records | opening_meter; closing_meter; shared_use_allocation; lot; process; date | 分表计量，或依据校准场址总表形成的书面分配。重大时按记录条件换算体积；用书面因果驱动因素分配共享用水 | kg or m3 | 每日或每批 | 具有季节覆盖的完整研究期间 | 全部纳入用水单元 | 每 1 kg 参考流 | 水表校准；与发票或总表核对 |
+| `cp_ice_records` | `receive_prepare` | ice | purchase or production records | purchased_mass; produced_mass; issued_mass; returned_mass; lot; date | 称量、发票及领用记录。净领用冰；现场制冰水和能源单独核算 | kg | 每批或每日 | 完整研究期间 | 纳入的制备操作 | 每 1 kg 参考流 | 称量记录；发票；生产日志 |
+| `cp_preparation_mass_balance` | `receive_prepare` | preparation transfers | batch mass balance | accepted_fish; prepared_transfer; residues; wastewater; stock_change; lot | 校准批次秤及经核对的生产记录。计算批次平衡并以质量加权聚合 | kg | 每批 | 完整研究期间 | 纳入的制备线 | 每 1 kg 参考流 | 校准；批次核对；不平衡解释 |
+| `cp_salt_brine_records` | `cure_smoke` | salt and brine | formulation and issue records | ingredient; concentration; fresh_makeup; recirculated_mass; discard_mass; lot; date | 配方表、校准称量及罐体记录。新鲜投入只计一次；内部追踪循环量 | kg; mass fraction | 每批 | 完整研究期间 | 全部纳入腌制系统 | 每 1 kg 参考流 | 配方批准；秤校准；罐体核对 |
+| `cp_smoking_medium_records` | `cure_smoke` | smoking medium | purchase and issue records | medium_type; supplier; mass; moisture_basis; returned_mass; batch | 校准称量及库存核对。按介质和批次计算净消耗质量 | kg | 每批或每次交付 | 完整研究期间 | 服务于纳入生产的全部烟气发生器 | 每 1 kg 参考流 | 发票；秤校准；库存核对 |
+| `cp_energy_records` | `cure_smoke`; `cool_pack_store` | electricity and thermal energy | meters, fuel records, and runtime logs | meter_start; meter_end; fuel_quantity; heating_value_basis; equipment; runtime; throughput; holding_duration; date | 优先分表计量；否则采用与设施总量核对的书面工程分配。按能源载体聚合，并以因果驱动因素分配共享用能 | kWh; MJ; fuel unit | 每批、每日或每月表计期间 | 至少一个代表性年度或有依据的完整生产季 | 全部纳入设备和储存区 | 每 1 kg 参考流 | 仪表校准；发票核对；设备日志 |
+| `cp_smoking_batch_records` | `cure_smoke` | smoking controls and output | validated food-safety and batch records | species; cut; salting_or_brining; smoke_route; medium; chamber_time; chamber_temperature; product_temperature; moisture_or_aw_if_controlled; input_mass; output_mass; deviations; disposition | 经批准的批次记录及校准控制仪器。保留批次值；仅在偏差审查后进行质量加权聚合 | kg; time; °C; declared moisture or aw unit | 每批 | 完整研究期间 | 每个纳入的烟熏室和产品路线 | 每 1 kg 参考流 | 仪器校准；食品安全计划；放行授权 |
+| `cp_residue_records` | `receive_prepare`; `cure_smoke`; `cool_pack_store` | residues and waste | weighing and destination records | material; mass; destination; product_or_waste_status; transporter; date; lot | 校准秤、容器记录及发运文件。按材料、状态和去向合计；不得抵消不同产出 | kg | 每批或每次发运 | 完整研究期间 | 全部纳入过程废弃物及回收产出 | 每 1 kg 参考流 | 校准；废弃物转移单；适用时的销售记录 |
+| `cp_wastewater_records` | `receive_prepare`; `cure_smoke` | wastewater | meter, balance, and treatment records | inflow; discharge; stock_change; evaporation; stream; salt_load_if_measured; treatment; destination; period | 优先排放计量；否则采用书面水量平衡。按物流和处理路线换算并聚合 | kg or m3; concentration where measured | 每日、每批或账单期间 | 完整研究期间 | 全部纳入排水口和分流物流 | 每 1 kg 参考流 | 水表校准；采样记录；处理发票；平衡闭合 |
+| `cp_air_emission_records` | `cure_smoke` | direct air emissions | monitoring or factor calculation records | pollutant; measured_concentration; gas_flow; fuel; smoking_medium; factor; factor_source; runtime; control_device | 烟道监测，或使用有记录的活动和经评审因子计算。污染物特定质量；保留方法和不确定性 | pollutant-specific mass | 监测活动或每个计算期间 | 研究期间的代表性运行模式 | 全部纳入现场燃烧和烟气发生 | 每 1 kg 参考流 | 实验室报告；仪器校准；因子参考 |
+| `cp_packaging_records` | `cool_pack_store` | packaging | bill of materials and issue records | component; material; unit_mass; units_packed; scrap; returned_material; supplier | 部件称量及库存核对。部件质量乘包装单元数，再加可归属的实测边角料 | kg | 每项包装规范和报告期间 | 完整研究期间 | 全部纳入包装形式 | 每 1 kg 参考流 | 规范；校准秤；采购核对 |
+| `cp_refrigerant_records` | `cool_pack_store` | refrigerant | service and stock-balance records | substance; opening_stock; purchases; additions; recovery; closing_stock; equipment; throughput; period | 维护系统、发票及钢瓶质量平衡。补充量扣除有记录的回收和库存转移，并按设备因果使用分配 | kg by substance | 每次服务及年度闭合 | 完整研究期间 | 服务于纳入操作的全部制冷系统 | 每 1 kg 参考流 | 服务发票；技术人员记录；钢瓶核对 |
 | `cp_product_output_records` | `cool_pack_store` | reference product | packing and dispatch records | product_code; species; form; smoke_route; pack_count; gross_mass; tare; net_mass; rejects; lot; date | 校准检重秤或与放行记录关联的批次秤 | kg | 每批 | 完整研究期间 | 全部纳入最终产品 | 合计不含包装的合格净质量 | 校准；放行记录；库存核对 |
 
 ### 计算规则
@@ -1218,6 +1314,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 废水行 | 废水 = 实测排放量，或水和冰投入加相关产品析出水，减去保留水、蒸发及其他有记录产出 | 水；冰；盐水；库存变化；保留水；蒸发 | 按物流的 kg 废水 | eu-pef-2021-2279 |
 | `calc_refrigerant_loss` | `refrigerant_r717_emission`; `refrigerant_r404a_emission`; `refrigerant_r134a_emission`; `refrigerant_r744_emission` | 物质损失 = 补充量 + 期初库存 + 采购 - 回收 - 期末库存 - 有记录转移，并限定在设备边界内 | 物质特定的制冷剂记录 | kg 物质排放 | eu-pef-2021-2279 |
 | `calc_mass_balance` | 每个过程及整个前景系统 | 投入 + 期初库存 = 产品 + 共产品 + 废弃物 + 实测排放 + 期末库存 + 有记录的水分变化和不确定性 | 全部质量记录 | 闭合率和无法解释的不平衡 | eu-pef-2021-2279 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

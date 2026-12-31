@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 宽度为600毫米及以上、除冷轧外未经进一步加工的非合金钢平板轧材 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,12 +96,14 @@ sync_with: pcr.en-US.md
 
 仅在纳入范围的烧结机点火实际消耗时记录。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位： Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - 数量规则： 声明条件下的计量体积
 - 数值来源模式： `foreground_record`
 - 适用范围： `technology_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_steelmaking_inventory`
@@ -111,12 +113,14 @@ sync_with: pcr.en-US.md
 
 仅在采用吹氧精炼时记录。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位： Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - 数量规则： 声明标准状态下的计量体积
 - 数值来源模式： `foreground_record`
 - 适用范围： `technology_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_steelmaking_inventory`
@@ -126,12 +130,14 @@ sync_with: pcr.en-US.md
 
 记录纳入的生产、公用工程和污染治理的核对后用电量。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 钢铁厂使用点电力
 - 流属性/单位： Energy / kWh
 - 数量规则： 核对后的电表耗电量
 - 数值来源模式： `foreground_record`
 - 适用范围： `site_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_steelmaking_inventory`
@@ -153,12 +159,14 @@ sync_with: pcr.en-US.md
 
 仅记录精炼直接排放；不含上游电力排放。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则： 直接测量或有记录的碳平衡计算
 - 数值来源模式： `calculated_value`
 - 适用范围： `technology_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `calculated_from_collection`
 - 采集协议： `cp_steelmaking_inventory`
@@ -174,12 +182,14 @@ sync_with: pcr.en-US.md
 
 记录除鳞、轧制、冷却、卷取、公用工程和污染治理用电。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 钢铁厂使用点电力
 - 流属性/单位： Energy / kWh
 - 数量规则： 核对后的电表耗电量
 - 数值来源模式： `foreground_record`
 - 适用范围： `site_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_hot_strip_inventory`
@@ -197,12 +207,14 @@ sync_with: pcr.en-US.md
 
 记录送往酸洗的进料卷。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 热轧钢卷 `4f1a1835-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则： 计量的放行卷材质量
 - 数值来源模式： `calculated_value`
 - 适用范围： `product_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `calculated_from_collection`
 - 采集协议： `cp_hot_strip_inventory`
@@ -222,12 +234,14 @@ sync_with: pcr.en-US.md
 
 记录冷轧边界处的未涂镀进料卷。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 热轧钢卷 `4f1a1835-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则： 称量的进料卷质量
 - 数值来源模式： `foreground_record`
 - 适用范围： `product_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_cold_rolling_inventory`
@@ -237,12 +251,14 @@ sync_with: pcr.en-US.md
 
 记录酸洗、冷轧减薄及声明适用精整工序的用电。
 
+原始记录基准　每1,000 kg可销售参考产品。
+
 - 选定流： 钢铁厂使用点电力
 - 流属性/单位： Energy / kWh
 - 数量规则： 核对后的电表耗电量
 - 数值来源模式： `foreground_record`
 - 适用范围： `site_specific`
-- 归一化基准： 每1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `collected_record`
 - 采集协议： `cp_cold_rolling_inventory`
@@ -260,12 +276,14 @@ sync_with: pcr.en-US.md
 
 本行是与参考流定义匹配的产品输出。其天工产品流 UUID 明确处于未解决状态；仅记录符合声明边界的净可销售产品。
 
+产出计量　净可销售质量归一化为恰好1,000 kg。原始记录基准　1,000 kg可销售参考产品。
+
 - 选定流： 宽度为600毫米及以上、除冷轧外未经进一步加工的非合金钢平板轧材
-- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则： 净可销售质量归一化为恰好1,000 kg
+- 流属性/单位： Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则： 1000 kg
 - 数值来源模式： `calculated_value`
 - 适用范围： `product_specific`
-- 归一化基准： 1,000 kg可销售参考产品
+- 归一化基准： 每 1000 kg 参考流
 - 基准类型： `reference_flow`
 - 证据类型： `calculated_from_collection`
 - 采集协议： `cp_cold_rolling_inventory`
@@ -287,13 +305,15 @@ sync_with: pcr.en-US.md
 
 ## 8. Foreground Data Collection, Calculation, and Quality 规则s
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_建模角色 | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steelmaking_inventory` | `steelmaking_and_casting` | listed rows | meters, stack data, production records | quantity; unit; time; route; gas condition; boundary | reconcile process and meter records | row-specific | monthly | >= 12 representative months | controlled steelmaking and abatement | normalize after stock and transfer reconciliation | calibration; route balance |
-| `cp_hot_strip_inventory` | `hot_strip_production` | listed rows | coil scales and meters | quantity; unit; time; coil; boundary | reconcile campaigns to released coil | row-specific | monthly | >= 12 representative months | controlled hot-strip operations | normalize after transfer reconciliation | calibration; genealogy |
-| `cp_cold_rolling_inventory` | `cold_rolling_and_finishing` | listed rows | feed/product scales and meters | quantity; unit; time; coil; grade; dimensions; finishing flags | trace feed through saleable output | row-specific | monthly | >= 12 representative months | cold rolling and applicable finishing | normalize to net saleable output | genealogy; calibration; inspection |
+| `cp_steelmaking_inventory` | `steelmaking_and_casting` | listed rows | meters, stack data, production records | quantity; unit; time; route; gas condition; boundary | reconcile process and meter records。normalize after stock and transfer reconciliation | row-specific | monthly | >= 12 representative months | controlled steelmaking and abatement | 每 1000 kg 参考流 | calibration; route balance |
+| `cp_hot_strip_inventory` | `hot_strip_production` | listed rows | coil scales and meters | quantity; unit; time; coil; boundary | reconcile campaigns to released coil。normalize after transfer reconciliation | row-specific | monthly | >= 12 representative months | controlled hot-strip operations | 每 1000 kg 参考流 | calibration; genealogy |
+| `cp_cold_rolling_inventory` | `cold_rolling_and_finishing` | listed rows | feed/product scales and meters | quantity; unit; time; coil; grade; dimensions; finishing flags | trace feed through saleable output。normalize to net saleable output | row-specific | monthly | >= 12 representative months | cold rolling and applicable finishing | 每 1000 kg 参考流 | genealogy; calibration; inspection |
 
 ### Calculation 规则s
 

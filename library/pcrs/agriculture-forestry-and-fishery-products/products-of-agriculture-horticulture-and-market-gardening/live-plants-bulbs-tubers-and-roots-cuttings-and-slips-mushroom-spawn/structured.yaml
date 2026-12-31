@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable material on the declared as-sold mass basis"
   how_well: "Meets the declared species or taxon, cultivar or strain, propagation-material type, viability or establishment criterion, phytosanitary or contamination status, size or grade, and carrier or growing-medium specification"
   how_long_or_cycle: "One completed production batch or crop cycle ending at the producer gate; production duration and any dormancy, storage, or incubation interval declared"
-  reference_flow_link: "The reference flow is the final saleable output of grading_and_gate_preparation, normalized to 1 kg net saleable material"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_required_foreground
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use a supplier-specific or representative upstream dataset for purchased same-category propagation material, growing media, carriers, fertilizers, energy, containers, and other material inputs; disclose any proxy, geography mismatch, or omitted upstream burden."
   disclosure: "Declare source-material origin and health status, production route, protected or open production, soil or soilless system, container and growing-medium configuration, mushroom-spawn carrier, producer-gate point, excluded downstream stages, and any same-category input treated by the recursive rule."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Planting or propagation material; exact Tiangong product-flow UUID pending correction of the CPC-matched generic flow's reference-property defect"
     uuid: ""
@@ -167,14 +167,14 @@ process_inventory:
           name: "Route-specific propagation material; use a verified species- and state-appropriate Tiangong flow when available"
           flow_type: "product"
           property_unit: "Mass / kg and, where meaningful, number of items / item"
-          description: "Purchased or internally transferred plants, bulbs, roots, cuttings, slips, cultures, inoculum, or other source material crosses the setup boundary when it is assigned to the production batch."
+          description: "Purchased or internally transferred plants, bulbs, roots, cuttings, slips, cultures, inoculum, or other source material crosses the setup boundary when it is assigned to the production batch. Source basis — per established propagation batch."
           amount:
             expression: "Measured received or transferred quantity assigned to the batch, with internally maintained mother stock allocated only for measured renewal, maintenance, or harvested propagule burdens"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per established propagation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_source_material
@@ -188,14 +188,14 @@ process_inventory:
           flow_ref:
             uuid: "23acdfcc-398e-4755-b93b-8a246fc992e5"
           property_unit: "Mass / kg"
-          description: "Growing medium is recorded when it is filled into beds, trays, pots, plugs, or other propagation units. The peat-free Tiangong flow below is selected only when the recorded product matches that description; other formulations require a verified formulation-appropriate flow."
+          description: "Growing medium is recorded when it is filled into beds, trays, pots, plugs, or other propagation units. The peat-free Tiangong flow below is selected only when the recorded product matches that description; other formulations require a verified formulation-appropriate flow. Source basis — per established propagation batch."
           amount:
             expression: "Measured batch mass by formulation, including moisture condition and any reused fraction"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per established propagation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_medium_and_carrier
@@ -210,14 +210,14 @@ process_inventory:
           flow_ref:
             uuid: "12da5e7d-9b93-4404-8c7d-08f98bec6238"
           property_unit: "Mass / kg"
-          description: "For mushroom spawn, record the sterilized carrier receiving the fungal culture. The wheat flow is selected only for wheat carrier; sorghum, millet, sawdust, compost, or other carriers require a verified carrier-specific flow."
+          description: "For mushroom spawn, record the sterilized carrier receiving the fungal culture. The wheat flow is selected only for wheat carrier; sorghum, millet, sawdust, compost, or other carriers require a verified carrier-specific flow. Source basis — per inoculated spawn batch."
           amount:
             expression: "Measured dry and as-loaded carrier mass assigned to the spawn batch; report carrier identity and moisture basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per inoculated spawn batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_medium_and_carrier
@@ -231,14 +231,14 @@ process_inventory:
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Volume / m3"
-          description: "Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is consumed within this process."
+          description: "Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is consumed within this process. Source basis — per established propagation batch."
           amount:
             expression: "Metered process volume or allocated supplier volume; separate water incorporated in product from cleaning discharge"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per established propagation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water
@@ -257,14 +257,14 @@ process_inventory:
           name: "Internal established propagation batch; no external product-flow UUID required"
           flow_type: "product"
           property_unit: "Mass / kg and batch count / batch"
-          description: "The prepared, planted, rooted, grafted, or inoculated batch is an internal product output transferred to nursery growth or spawn incubation."
+          description: "The prepared, planted, rooted, grafted, or inoculated batch is an internal product output transferred to nursery growth or spawn incubation. Source basis — per established propagation batch."
           amount:
             expression: "Calculated from source material, medium or carrier, water retained, containers, and measured setup rejects"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per established propagation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_setup_yield
@@ -278,14 +278,14 @@ process_inventory:
           name: "Route-specific biological or mixed setup waste; select a verified waste flow in the concrete dataset"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Non-conforming source material, contaminated carrier, spilled medium, and unusable setup material are recorded before on-site treatment, composting, disinfection, or off-site transfer."
+          description: "Non-conforming source material, contaminated carrier, spilled medium, and unusable setup material are recorded before on-site treatment, composting, disinfection, or off-site transfer. Source basis — per established propagation batch."
           amount:
             expression: "Measured reject mass by material and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per established propagation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -304,14 +304,14 @@ process_inventory:
           name: "Internal established propagation batch"
           flow_type: "product"
           property_unit: "Mass / kg and batch count / batch"
-          description: "The internal output from propagation_setup is transferred without adding an upstream burden a second time."
+          description: "The internal output from propagation_setup is transferred without adding an upstream burden a second time. Source basis — per growth or incubation batch."
           amount:
             expression: "Equal to the transferred output of established_batch"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per growth or incubation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_setup_yield
@@ -326,14 +326,14 @@ process_inventory:
           flow_ref:
             uuid: "419682fe-60fb-4b43-be89-bf2824b51104"
           property_unit: "Volume / m3"
-          description: "Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record recirculated water separately from make-up water and purge or discharge."
+          description: "Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record recirculated water separately from make-up water and purge or discharge. Source basis — per viable batch transferred to grading."
           amount:
             expression: "Metered make-up water and other blue water use allocated to the declared crop or spawn batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per viable batch transferred to grading"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water
@@ -348,14 +348,14 @@ process_inventory:
           flow_ref:
             uuid: "82940075-2add-45f5-8fdd-8126dcd0c759"
           property_unit: "Mass / kg product; kg N, P, and K reported separately"
-          description: "Record fertilizer and amendment products for nursery-grown plants. Mushroom-spawn nutrients already present in the declared carrier are not duplicated here."
+          description: "Record fertilizer and amendment products for nursery-grown plants. Mushroom-spawn nutrients already present in the declared carrier are not duplicated here. Source basis — per viable batch transferred to grading."
           amount:
             expression: "Purchased or mixed formulated-product mass applied to the batch, reconciled with opening stock, receipts, closing stock, and losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per viable batch transferred to grading"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_nutrients_and_treatments
@@ -369,14 +369,14 @@ process_inventory:
           flow_ref:
             uuid: "4b5aaf18-4297-4ff1-aaef-237d08e4b8f1"
           property_unit: "Mass / kg formulated product and kg active ingredient"
-          description: "Include plant-protection products, disinfectants, and sanitation chemicals actually applied. Keep biological crop protection and physical treatments separately identifiable."
+          description: "Include plant-protection products, disinfectants, and sanitation chemicals actually applied. Keep biological crop protection and physical treatments separately identifiable. Source basis — per viable batch transferred to grading."
           amount:
             expression: "Measured product use assigned to the batch by application or sanitation log"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per viable batch transferred to grading"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_nutrients_and_treatments
@@ -391,14 +391,14 @@ process_inventory:
           flow_ref:
             uuid: "3d76981f-964a-4865-b588-0e067a2a1163"
           property_unit: "Energy / kWh"
-          description: "Include electricity for pumps, lighting, ventilation, cooling, environmental control, clean areas, incubation, monitoring, and handling. Select a verified geography- and voltage-appropriate electricity flow in the concrete dataset."
+          description: "Include electricity for pumps, lighting, ventilation, cooling, environmental control, clean areas, incubation, monitoring, and handling. Select a verified geography- and voltage-appropriate electricity flow in the concrete dataset. Source basis — per viable batch transferred to grading."
           amount:
             expression: "Metered electricity or documented submeter allocation to the declared batch and production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per viable batch transferred to grading"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy
@@ -413,14 +413,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg steam and associated energy / MJ; other fuels in their native units"
-          description: "Include route-specific heating of protected production, carrier sterilization, pasteurization, hot-water treatment, or humidity control. Preserve the actual carrier and do not add steam if its generating fuel or purchased heat is already recorded for the same service."
+          description: "Include route-specific heating of protected production, carrier sterilization, pasteurization, hot-water treatment, or humidity control. Preserve the actual carrier and do not add steam if its generating fuel or purchased heat is already recorded for the same service. Source basis — per viable batch transferred to grading."
           amount:
             expression: "Metered thermal carrier or fuel quantity assigned to the batch; for in-house generation retain efficiency and exported-energy records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per viable batch transferred to grading"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy
@@ -440,14 +440,14 @@ process_inventory:
           name: "Internal viable propagation batch"
           flow_type: "product"
           property_unit: "Mass / kg and item or package count where applicable"
-          description: "The nursery-grown or incubated batch meeting the internal transfer criterion is weighed or counted before final grading."
+          description: "The nursery-grown or incubated batch meeting the internal transfer criterion is weighed or counted before final grading. Source basis — per growth or incubation batch."
           amount:
             expression: "Measured transfer mass and count after growth or incubation, before final grading"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per growth or incubation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_yield_and_quality
@@ -461,14 +461,14 @@ process_inventory:
           name: "Route-specific biological waste; select a verified waste flow in the concrete dataset"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Dead, diseased, off-grade, contaminated, or otherwise non-saleable material removed during growth or incubation is recorded before any sanitation, reprocessing, composting, or disposal."
+          description: "Dead, diseased, off-grade, contaminated, or otherwise non-saleable material removed during growth or incubation is recorded before any sanitation, reprocessing, composting, or disposal. Source basis — per growth or incubation batch."
           amount:
             expression: "Measured cull or contamination mass by reason and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per growth or incubation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -481,14 +481,14 @@ process_inventory:
           name: "Route- and treatment-specific wastewater flow selected in the concrete dataset"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater and nutrient-solution purge leaving the foreground site are recorded by destination, with measured volume and available nutrient, disinfectant, or contaminant concentrations."
+          description: "Wastewater and nutrient-solution purge leaving the foreground site are recorded by destination, with measured volume and available nutrient, disinfectant, or contaminant concentrations. Source basis — per growth or incubation batch."
           amount:
             expression: "Metered discharge volume by destination; composition calculated only from paired volume and representative concentration measurements"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per growth or incubation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -501,14 +501,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows selected in the concrete dataset"
           flow_type: "elementary"
           property_unit: "Mass / kg emitted substance"
-          description: "Record measured emissions or calculate them with a declared reviewed method from foreground applications, recirculation losses, discharges, and treatment records. Do not infer a universal emission factor from purchased product mass."
+          description: "Record measured emissions or calculate them with a declared reviewed method from foreground applications, recirculation losses, discharges, and treatment records. Do not infer a universal emission factor from purchased product mass. Source basis — per growth or incubation batch."
           amount:
             expression: "Measured discharge or declared method calculation from collected foreground inputs and site conditions"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per growth or incubation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_discharge
@@ -524,14 +524,14 @@ process_inventory:
           name: "Internal viable propagation batch"
           flow_type: "product"
           property_unit: "Mass / kg and item or package count where applicable"
-          description: "The viable batch from growth or incubation enters final grading without duplicating prior burdens."
+          description: "The viable batch from growth or incubation enters final grading without duplicating prior burdens. Source basis — per final grading batch."
           amount:
             expression: "Equal to the transferred output of viable_batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per final grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_yield_and_quality
@@ -544,14 +544,14 @@ process_inventory:
           name: "Material- and article-specific packaging flows selected in the concrete dataset"
           flow_type: "product"
           property_unit: "Mass / kg and number of items / item"
-          description: "Record pots, plugs, trays, sleeves, bags, bottles, labels, ties, and other packaging delivered with the product. Reusable transport items are amortized by documented trips and losses and remain excluded from reference-product mass."
+          description: "Record pots, plugs, trays, sleeves, bags, bottles, labels, ties, and other packaging delivered with the product. Reusable transport items are amortized by documented trips and losses and remain excluded from reference-product mass. Source basis — per saleable grading batch."
           amount:
             expression: "Measured packaging mass and count assigned to saleable output, with recycled content and reuse rate retained where claimed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per saleable grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging
@@ -564,14 +564,14 @@ process_inventory:
           name: "Utility-specific verified flows selected in the concrete dataset"
           flow_type: "product"
           property_unit: "kWh, MJ, m3, or kg as applicable"
-          description: "Include electricity, water, and treatment products used for final cleaning, grading, weighing, labelling, and gate storage when not already captured by a whole-site allocation."
+          description: "Include electricity, water, and treatment products used for final cleaning, grading, weighing, labelling, and gate storage when not already captured by a whole-site allocation. Source basis — per saleable grading batch."
           amount:
             expression: "Metered or documented allocation to final grading and gate preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per saleable grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy
@@ -589,13 +589,13 @@ process_inventory:
           name: "Planting or propagation material; exact verified Tiangong product-flow UUID pending"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The final marketable output is weighed on the declared net as-sold basis and carries all required reference-flow qualifiers. The exact CPC-matched Tiangong generic product-flow UUID is withheld until its reference-property defect is corrected or a suitable replacement is published."
+          description: "The final marketable output is weighed on the declared net as-sold basis and carries all required reference-flow qualifiers. The exact CPC-matched Tiangong generic product-flow UUID is withheld until its reference-property defect is corrected or a suitable replacement is published. Output measurement — 1 kg net saleable output, excluding detachable containers and packaging and including declared inseparable carrier or growing medium."
           amount:
-            expression: "1 kg net saleable output, excluding detachable containers and packaging and including declared inseparable carrier or growing medium"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -610,14 +610,14 @@ process_inventory:
           name: "Material-specific waste flows selected in the concrete dataset"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Final off-grade product, trimming, broken containers, damaged packaging, and laboratory or phytosanitary samples not returned to the saleable lot are recorded before treatment or transfer."
+          description: "Final off-grade product, trimming, broken containers, damaged packaging, and laboratory or phytosanitary samples not returned to the saleable lot are recorded before treatment or transfer. Source basis — per final grading batch."
           amount:
             expression: "Measured mass by waste type, cause, and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per final grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_discharge
@@ -661,108 +661,108 @@ dataset_production:
       flow_role: "Source biological propagation material"
       record_type: "Supplier receipt, internal transfer, and lot-identity record"
       raw_fields: "supplier; source lot; taxon; cultivar, clone, or strain; material type; origin; received mass; count; health or contamination status; treatment; destination batch"
-      collection_method: "Reconcile receiving, transfer, quarantine, and production records by lot"
+      collection_method: "Reconcile receiving, transfer, quarantine, and production records by lot. Sum mass and count by source lot and destination batch; retain rejected receipts separately"
       unit: "kg; item; lot"
       frequency: "Every receipt or transfer"
       temporal_coverage: "Full represented production period"
       site_scope: "All source-material receiving points for included sites"
-      aggregation_rule: "Sum mass and count by source lot and destination batch; retain rejected receipts separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier document, lot label, inspection or test record, and forward/backward traceability"
     - protocol_id: cp_medium_and_carrier
       process_id: "propagation_setup"
       flow_role: "Growing medium, substrate, or spawn carrier"
       record_type: "Batch formulation and issue record"
       raw_fields: "material identity; supplier; formulation; dry or as-received mass; moisture; reused mass; container or bed destination; carrier treatment"
-      collection_method: "Weigh ingredients and reconcile inventory issues to prepared batches"
+      collection_method: "Weigh ingredients and reconcile inventory issues to prepared batches. Sum by formulation and batch; do not combine peat, coir, mineral, soil, grain, or other materially different carriers without disclosure"
       unit: "kg; % moisture"
       frequency: "Every preparation batch"
       temporal_coverage: "Full represented production period"
       site_scope: "All media and carrier preparation for included products"
-      aggregation_rule: "Sum by formulation and batch; do not combine peat, coir, mineral, soil, grain, or other materially different carriers without disclosure"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale record, formulation sheet, supplier specification, and treatment log"
     - protocol_id: cp_water
       process_id: "propagation_setup_growth_and_incubation"
       flow_role: "Water input, recirculation, and discharge"
       record_type: "Meter, supplier invoice, tank, and irrigation-control record"
       raw_fields: "source; meter opening and closing; make-up volume; recirculated volume; incorporated volume; discharge volume; allocation driver; date"
-      collection_method: "Read dedicated meters where available; otherwise reconcile site balance and documented allocation"
+      collection_method: "Read dedicated meters where available; otherwise reconcile site balance and documented allocation. Sum make-up water by source; keep recirculation and discharge separate; normalize to saleable output"
       unit: "m3"
       frequency: "Meter interval and each batch or irrigation cycle where available"
       temporal_coverage: "Full production cycle and at least the represented annual operating period for continuous sites"
       site_scope: "All included production zones and water sources"
-      aggregation_rule: "Sum make-up water by source; keep recirculation and discharge separate; normalize to saleable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated meter, invoice reconciliation, irrigation controller export, and water-balance check"
     - protocol_id: cp_nutrients_and_treatments
       process_id: "growth_and_incubation"
       flow_role: "Fertilizers, amendments, crop protection, disinfectants, and sanitation products"
       record_type: "Purchase, stock, mixing, and application record"
       raw_fields: "product; formulation; active ingredient; N, P, K content; opening stock; receipts; closing stock; applied mass; batch or area; date; treatment reason"
-      collection_method: "Reconcile stock balance and application logs; retain product labels and concentration calculations"
+      collection_method: "Reconcile stock balance and application logs; retain product labels and concentration calculations. Sum formulated product and active or nutrient mass by product and batch; report unexplained stock variance"
       unit: "kg product; kg nutrient or active ingredient"
       frequency: "Every application or sanitation event; stock reconciliation at least monthly"
       temporal_coverage: "Full represented production period"
       site_scope: "All included production areas and clean or incubation rooms"
-      aggregation_rule: "Sum formulated product and active or nutrient mass by product and batch; report unexplained stock variance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Invoice, stock record, application log, calibration record, label or safety data sheet"
     - protocol_id: cp_energy
       process_id: "growth_and_incubation_grading_and_gate_preparation"
       flow_role: "Electricity, fuel, heat, steam, cooling, and gate utilities"
       record_type: "Meter, fuel receipt, boiler, CHP, chamber-cycle, and equipment log"
       raw_fields: "carrier; meter opening and closing; purchased quantity; generated quantity; exports; efficiency; equipment; batch; operating time; allocation driver"
-      collection_method: "Use submeters first; otherwise reconcile site energy and documented causal allocation"
+      collection_method: "Use submeters first; otherwise reconcile site energy and documented causal allocation. Preserve carriers; sum by process and batch; subtract exports only as separately reported outputs"
       unit: "kWh; MJ; kg steam; native fuel unit"
       frequency: "Meter interval and every sterilization or major thermal cycle"
       temporal_coverage: "Full production cycle and represented annual operating period"
       site_scope: "All included buildings, fields, greenhouses, clean rooms, incubators, and gate areas"
-      aggregation_rule: "Preserve carriers; sum by process and batch; subtract exports only as separately reported outputs"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, fuel log, boiler or CHP record, and cycle record"
     - protocol_id: cp_setup_yield
       process_id: "propagation_setup"
       flow_role: "Established propagation batch and setup rejects"
       record_type: "Batch mass-balance record"
       raw_fields: "source mass; medium or carrier mass; retained water; container mass; established batch mass; setup reject mass; unexplained difference"
-      collection_method: "Weigh or count inputs, internal output, and rejects for the same batch boundary"
+      collection_method: "Weigh or count inputs, internal output, and rejects for the same batch boundary. Reconcile inputs to established batch, separately delivered container mass, rejects, and measured stock change"
       unit: "kg; item; batch"
       frequency: "Every setup batch or representative sampled batches with coverage declared"
       temporal_coverage: "Full represented production period"
       site_scope: "All included setup routes"
-      aggregation_rule: "Reconcile inputs to established batch, separately delivered container mass, rejects, and measured stock change"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Signed batch sheet, scale checks, and mass-balance review"
     - protocol_id: cp_batch_yield_and_quality
       process_id: "growth_and_incubation_grading_and_gate_preparation"
       flow_role: "Viable transfer batch, saleable output, grade, and viability"
       record_type: "Production, grading, inspection, test, and packing record"
       raw_fields: "batch; taxon or strain; start date; end date; route; input count or mass; viable transfer mass; saleable net mass; count; grade; viability or establishment test; pest or contamination finding; rejected mass; weighing condition"
-      collection_method: "Weigh and count the same lot; apply declared quality test and retain sample plan"
+      collection_method: "Weigh and count the same lot; apply declared quality test and retain sample plan. Sum saleable net mass and count by homogeneous product and route; calculate weighted quality metrics from tested units"
       unit: "kg; item; % viability; lot"
       frequency: "Every saleable batch"
       temporal_coverage: "Full production cycle; aggregate only comparable batches"
       site_scope: "All included production and grading sites"
-      aggregation_rule: "Sum saleable net mass and count by homogeneous product and route; calculate weighted quality metrics from tested units"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale, packing record, inspection or laboratory result, sample plan, and traceability record"
     - protocol_id: cp_packaging
       process_id: "grading_and_gate_preparation"
       flow_role: "Containers and packaging"
       record_type: "Bill of materials, issue, return, and reuse record"
       raw_fields: "article; material; mass per item; item count; recycled content; reusable trips; losses; supplier; destination batch"
-      collection_method: "Weigh representative articles and reconcile issued and returned counts"
+      collection_method: "Weigh representative articles and reconcile issued and returned counts. Multiply verified mass per item by net issued count; divide reusable packaging by documented completed trips and include loss replacements"
       unit: "kg; item; trip"
       frequency: "Each packaging specification and saleable batch"
       temporal_coverage: "Full represented production period"
       site_scope: "All gate preparation and packing operations"
-      aggregation_rule: "Multiply verified mass per item by net issued count; divide reusable packaging by documented completed trips and include loss replacements"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification, sample weighing, stock reconciliation, and return log"
     - protocol_id: cp_waste_and_discharge
       process_id: "all_processes"
       flow_role: "Biological rejects, contaminated material, packaging waste, wastewater, and direct emissions"
       record_type: "Waste ticket, on-site treatment log, discharge meter, sample, and calculation record"
       raw_fields: "waste type; origin batch; mass or volume; contamination reason; treatment; destination; discharge volume; concentration; sample time; calculation method"
-      collection_method: "Weigh transfers; meter discharges; pair representative samples with matching volumes; document on-site treatment"
+      collection_method: "Weigh transfers; meter discharges; pair representative samples with matching volumes; document on-site treatment. Sum gross outputs by type and destination; never net recycling or treatment credits against input quantities"
       unit: "kg; m3; kg substance"
       frequency: "Every transfer or treatment batch; discharge sampling at declared frequency"
       temporal_coverage: "Full represented production period"
       site_scope: "All included waste and discharge points"
-      aggregation_rule: "Sum gross outputs by type and destination; never net recycling or treatment credits against input quantities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Licensed transfer record, scale ticket, treatment log, laboratory result, and mass or water balance"
   calculation_rules:
     - id: calc_reference_mass
@@ -830,6 +830,15 @@ dataset_production:
       output: "Allocated amount and allocation share"
       source_ids:
         - wur-floripefcr-2024
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_traceability
       applies_to: "Product and source material"
@@ -946,19 +955,19 @@ data_sources:
     used_for: "Corroboration of nursery and greenhouse foreground stages and the material relevance of energy, substrate, containers, fertilizer, and route-specific production conditions"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:cc8c13569f2b0e0ef8f1315ecaf40d6e0d3fdabeac8ed41f3fc03ebc3ed16db1"
+  source_sha256: "sha256:e13e285f068f413d7ada8195d7d4a1ef66ce619b53d1b894bc26045dd6f0d77c"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7973"
+    - unit_id: "normative_8010"
       family: "system_boundary"
       span:
         start:
-          offset: 7973
-          line: 78
+          offset: 8010
+          line: 80
           column: 1
         end:
-          offset: 11463
-          line: 99
+          offset: 11500
+          line: 101
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Source plant, bulb, root, cutting, slip, tissue culture, mother-stock derivative, fungal culture, spawn inoculum, or other propagation input as received or established for the declared route |\n| starting_condition_role | Upstream propagation input or internally maintained biological source entering the foreground production system |\n| product_classification_scope | Products conforming to the semantic boundary of CPC 3.0 code 01961; classification is mapping context and does not define the canonical PCR identity |\n| recursive_input_rule | A purchased input that is itself in this product category is recorded once as an upstream product input. Do not recursively reconstruct its nursery or spawn-production inventory inside the receiving process. |\n| upstream_dataset_requirement | Use a supplier-specific or representative upstream dataset for purchased same-category propagation material, growing media, carriers, fertilizers, energy, containers, and other material inputs; disclose any proxy, geography mismatch, or omitted upstream burden. |\n| disclosure | Declare source-material origin and health status, production route, protected or open production, soil or soilless system, container and growing-medium configuration, mushroom-spawn carrier, producer-gate point, excluded downstream stages, and any same-category input treated by the recursive rule. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_required_foreground` | All datasets | Include propagation setup, nursery growth or spawn incubation, grading, quality screening, and producer-gate preparation performed by or for the reporting producer. Include associated water, energy, growing media or carriers, nutrient and crop-protection inputs, containers, packaging, yields, rejects, wastewater, and on-site waste handling. | `wur-floripefcr-2024`; `fao-quality-planting-material` |\n| `boundary_route_conditionals` | Route-specific operations | Include sterilization, aseptic transfer, inoculation, incubation, and contamination removal for mushroom-spawn production when performed. Include protected-environment heating, cooling, lighting, ventilation, irrigation recirculation, field operations, and phytosanitary treatment only when they occur in the declared plant-production route. | `fao-mushroom-cultivation-2001`; `ippc-ispm-36-2012`; `wur-floripefcr-2024` |\n| `boundary_recursive_input` | Same-category propagation inputs | Stop category recursion at the declared starting condition: represent purchased same-category material with an upstream dataset and a disclosed quantity, supplier, health or quality state, and proxy status. | `ippc-ispm-36-2012` |\n| `boundary_downstream_exclusion` | Post-gate stages | Exclude outbound distribution, retail, planting at the customer site, subsequent cultivation, harvest of crops or mushrooms, use-stage care, and end-of-life unless the study goal explicitly expands the boundary and reports those stages separately. | `wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants` |\n| `boundary_traceability` | Biological identity and plant health | Maintain forward and backward lot traceability, source-material identity, examinations, pest or contamination findings, corrective actions, treatments, and sanitation records for the foreground production period. | `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001` |\n\n"
       headings:
@@ -977,12 +986,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7973
-              line: 78
+              offset: 8010
+              line: 80
               column: 1
             end:
-              offset: 7994
-              line: 78
+              offset: 8031
+              line: 80
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -997,16 +1006,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33653"
+    - unit_id: "normative_34543"
       family: "allocation"
       span:
         start:
-          offset: 33653
-          line: 526
+          offset: 34543
+          line: 570
           column: 1
         end:
-          offset: 35732
-          line: 536
+          offset: 36622
+          line: 580
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | Shared production lines and operations | Subdivide processes and use meters, batch logs, material issues, or direct labour or equipment records before applying allocation. Keep nursery production, spawn production, and materially different protected, field, or laboratory routes separate where records permit. | `wur-floripefcr-2024` |\n| `allocation_shared_space_time` | Shared nursery, greenhouse, field, clean-room, incubator, and gate utilities | Allocate unmetered shared burdens using the closest causal driver: occupied area-time and plant density for nursery space; measured load, chamber volume-time, or cycle time for sterilizers and incubators; throughput mass or handling time for grading. Report the driver and sensitivity. | `wur-floripefcr-2024` |\n| `allocation_saleable_and_rejects` | Saleable product and non-saleable biological material | Treat rejects and contaminated material as waste when they have no intended product function or revenue. Do not assign an avoided-burden credit merely because they are composted, disinfected, reused, or sent to another treatment. | `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001` |\n| `allocation_multiple_saleable_products` | Multiple saleable species, grades, propagule types, or co-products | Prefer separate batch inventories or physical allocation by measured mass, occupied area-time, batch load, or another demonstrated causal relation. If no defensible physical relation exists, economic allocation may be used only with prices, period, currency, shares, and sensitivity disclosed. | `wur-floripefcr-2024` |\n| `allocation_mother_stock` | Mother plants, stock cultures, and reusable source systems | Allocate measured maintenance and renewal burdens across the propagules or spawn batches produced during the represented productive period. Do not allocate historic establishment burdens without a documented service life and output basis. | `ippc-ispm-36-2012` |\n\n"
       headings:
@@ -1025,12 +1034,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33653
-              line: 526
+              offset: 34543
+              line: 570
               column: 1
             end:
-              offset: 33693
-              line: 526
+              offset: 34583
+              line: 570
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1045,16 +1054,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48215"
+    - unit_id: "normative_49869"
       family: "validation"
       span:
         start:
-          offset: 48215
-          line: 575
+          offset: 49869
+          line: 620
           column: 1
         end:
-          offset: 52028
-          line: 592
+          offset: 53682
+          line: 637
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Product identity | Fail when the required qualifiers do not identify a homogeneous product, route, market state, and producer-gate point, or when food, cut flowers, seed, substrate-only, harvested mushroom, or downstream cultivation is included without separation. |  |\n| `validation_reference_mass` | Reference flow | Fail when net saleable mass cannot be reconciled to gross lot mass, included carrier or growing medium, detachable containers and packaging, and free water, or when count-to-mass conversion does not use the same representative lot. | `wur-floripefcr-2024` |\n| `validation_process_coverage` | Process inventory | Fail when any of `propagation_setup`, `growth_and_incubation`, or `grading_and_gate_preparation` is missing, or when route-conditional sterilization, incubation, protected-environment control, field operations, or phytosanitary treatment occurs but is omitted. | `fao-mushroom-cultivation-2001`; `ippc-ispm-36-2012`; `wur-floripefcr-2024` |\n| `validation_recursive_input` | Same-category inputs | Fail when a purchased same-category propagation input is neither linked to an upstream dataset nor disclosed as a proxy, or when its burdens are recursively reconstructed and double counted. |  |\n| `validation_water_energy` | Water and utilities | Fail when make-up water, recirculation, discharge, electricity, heat, steam, or fuels are silently netted, duplicated, or merged across carriers, or when shared-site allocation lacks a causal driver and shares summing to one. | `wur-floripefcr-2024` |\n| `validation_material_inputs` | Media, carriers, nutrients, treatments, containers, and packaging | Fail when formulation or material identity, gross quantity, unit, and allocation to the represented batch are missing, or when nutrient or active-ingredient mass substitutes for formulated-product mass. | `wur-floripefcr-2024` |\n| `validation_spawn_route` | Mushroom spawn | Fail when carrier identity and moisture, sterilization or pasteurization record, inoculation and incubation batch, contamination screening, rejects, or product strain and viability criterion are missing. | `fao-mushroom-cultivation-2001` |\n| `validation_plant_health` | Plants for planting | Fail when source and lot traceability, examinations, pest or disease findings, sanitation, treatment, and corrective-action records required by the declared production or trade context are absent. | `ippc-ispm-36-2012` |\n| `validation_yield_waste_balance` | Yield, rejects, wastewater, and emissions | Fail when saleable output, setup rejects, culls, contaminated material, wastewater, and other material outputs are not gross-reported and reconciled, or when treatment or recycling credits are silently netted. | `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001` |\n| `validation_allocation` | Shared or multi-output systems | Fail when subdivision was feasible but not attempted, the chosen driver is unrelated to burden causation, economic allocation lacks price basis and sensitivity, or mother-stock burdens lack a documented productive period and output basis. | `wur-floripefcr-2024` |\n| `validation_no_functional_equivalence` | Interpretation and comparison | Fail any claim that equal kg results establish functional equivalence among different species, grades, propagule types, count per kg, viability, establishment performance, or spawn formulations. |  |\n| `validation_tiangong_reference_identity` | Reference product flow | Validation remains inconclusive until a published Tiangong product flow semantically matching the declared planting or propagation material also carries a compatible mass flow property; do not substitute the CPC-matched CTUe-referenced generic flow. |  |\n\n"
       headings:
@@ -1073,12 +1082,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48215
-              line: 575
+              offset: 49869
+              line: 620
               column: 1
             end:
-              offset: 48237
-              line: 575
+              offset: 49891
+              line: 620
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1097,337 +1106,337 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_required_foreground"
       identity_kind: "explicit"
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 9525
-          line: 93
+          offset: 9562
+          line: 95
           column: 1
         end:
-          offset: 9976
-          line: 93
+          offset: 10013
+          line: 95
           column: 452
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_conditionals"
       identity_kind: "explicit"
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 9977
-          line: 94
+          offset: 10014
+          line: 96
           column: 1
         end:
-          offset: 10460
-          line: 94
+          offset: 10497
+          line: 96
           column: 484
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 10461
-          line: 95
+          offset: 10498
+          line: 97
           column: 1
         end:
-          offset: 10757
-          line: 95
+          offset: 10794
+          line: 97
           column: 297
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 10758
-          line: 96
+          offset: 10795
+          line: 98
           column: 1
         end:
-          offset: 11124
-          line: 96
+          offset: 11161
+          line: 98
           column: 367
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 11125
-          line: 97
+          offset: 11162
+          line: 99
           column: 1
         end:
-          offset: 11461
-          line: 97
+          offset: 11498
+          line: 99
           column: 337
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 33766
-          line: 530
+          offset: 34656
+          line: 574
           column: 1
         end:
-          offset: 34136
-          line: 530
+          offset: 35026
+          line: 574
           column: 371
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_space_time"
       identity_kind: "explicit"
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 34137
-          line: 531
+          offset: 35027
+          line: 575
           column: 1
         end:
-          offset: 34562
-          line: 531
+          offset: 35452
+          line: 575
           column: 426
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_saleable_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 34563
-          line: 532
+          offset: 35453
+          line: 576
           column: 1
         end:
-          offset: 34943
-          line: 532
+          offset: 35833
+          line: 576
           column: 381
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_multiple_saleable_products"
       identity_kind: "explicit"
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 34944
-          line: 533
+          offset: 35834
+          line: 577
           column: 1
         end:
-          offset: 35376
-          line: 533
+          offset: 36266
+          line: 577
           column: 433
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_mother_stock"
       identity_kind: "explicit"
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 35377
-          line: 534
+          offset: 36267
+          line: 578
           column: 1
         end:
-          offset: 35730
-          line: 534
+          offset: 36620
+          line: 578
           column: 354
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 48310
-          line: 579
+          offset: 49964
+          line: 624
           column: 1
         end:
-          offset: 48605
-          line: 579
+          offset: 50259
+          line: 624
           column: 296
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 48606
-          line: 580
+          offset: 50260
+          line: 625
           column: 1
         end:
-          offset: 48912
-          line: 580
+          offset: 50566
+          line: 625
           column: 307
     - pointer: "/validation_rules/2"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 48913
-          line: 581
+          offset: 50567
+          line: 626
           column: 1
         end:
-          offset: 49307
-          line: 581
+          offset: 50961
+          line: 626
           column: 395
     - pointer: "/validation_rules/3"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 49308
-          line: 582
+          offset: 50962
+          line: 627
           column: 1
         end:
-          offset: 49559
-          line: 582
+          offset: 51213
+          line: 627
           column: 252
     - pointer: "/validation_rules/4"
       rule_id: "validation_water_energy"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 49560
-          line: 583
+          offset: 51214
+          line: 628
           column: 1
         end:
-          offset: 49863
-          line: 583
+          offset: 51517
+          line: 628
           column: 304
     - pointer: "/validation_rules/5"
       rule_id: "validation_material_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 49864
-          line: 584
+          offset: 51518
+          line: 629
           column: 1
         end:
-          offset: 50193
-          line: 584
+          offset: 51847
+          line: 629
           column: 330
     - pointer: "/validation_rules/6"
       rule_id: "validation_spawn_route"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 50194
-          line: 585
+          offset: 51848
+          line: 630
           column: 1
         end:
-          offset: 50479
-          line: 585
+          offset: 52133
+          line: 630
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validation_plant_health"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 50480
-          line: 586
+          offset: 52134
+          line: 631
           column: 1
         end:
-          offset: 50752
-          line: 586
+          offset: 52406
+          line: 631
           column: 273
     - pointer: "/validation_rules/8"
       rule_id: "validation_yield_waste_balance"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 50753
-          line: 587
+          offset: 52407
+          line: 632
           column: 1
         end:
-          offset: 51100
-          line: 587
+          offset: 52754
+          line: 632
           column: 348
     - pointer: "/validation_rules/9"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 51101
-          line: 588
+          offset: 52755
+          line: 633
           column: 1
         end:
-          offset: 51426
-          line: 588
+          offset: 53080
+          line: 633
           column: 326
     - pointer: "/validation_rules/10"
       rule_id: "validation_no_functional_equivalence"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 51427
-          line: 589
+          offset: 53081
+          line: 634
           column: 1
         end:
-          offset: 51701
-          line: 589
+          offset: 53355
+          line: 634
           column: 275
     - pointer: "/validation_rules/11"
       rule_id: "validation_tiangong_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 51702
-          line: 590
+          offset: 53356
+          line: 635
           column: 1
         end:
-          offset: 52026
-          line: 590
+          offset: 53680
+          line: 635
           column: 325
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 7973
-          line: 78
+          offset: 8010
+          line: 80
           column: 1
         end:
-          offset: 7994
-          line: 78
+          offset: 8031
+          line: 80
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7973"
+      unit_id: "normative_8010"
       source_span:
         start:
-          offset: 8022
-          line: 82
+          offset: 8059
+          line: 84
           column: 1
         end:
-          offset: 9452
-          line: 89
+          offset: 9489
+          line: 91
           column: 316
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33653"
+      unit_id: "normative_34543"
       source_span:
         start:
-          offset: 33653
-          line: 526
+          offset: 34543
+          line: 570
           column: 1
         end:
-          offset: 33693
-          line: 526
+          offset: 34583
+          line: 570
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48215"
+      unit_id: "normative_49869"
       source_span:
         start:
-          offset: 48215
-          line: 575
+          offset: 49869
+          line: 620
           column: 1
         end:
-          offset: 48237
-          line: 575
+          offset: 49891
+          line: 620
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1436,5 +1445,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:cc8c13569f2b0e0ef8f1315ecaf40d6e0d3fdabeac8ed41f3fc03ebc3ed16db1"
-  generated_content_sha256: "sha256:aff9129c2d34897e9ace3df12528df207765643f20a8c082abda493d82b133f4"
+    sha256: "sha256:e13e285f068f413d7ada8195d7d4a1ef66ce619b53d1b894bc26045dd6f0d77c"
+  generated_content_sha256: "sha256:0e57f6921916a557a9fb23e1bcaed151733781058f64774615581efab6fa2711"

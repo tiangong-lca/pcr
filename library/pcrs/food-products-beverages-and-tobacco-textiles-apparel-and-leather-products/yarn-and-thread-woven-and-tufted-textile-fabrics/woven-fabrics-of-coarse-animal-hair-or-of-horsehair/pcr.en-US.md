@@ -33,11 +33,11 @@ The PCR excludes yarn, unspun or merely prepared fibre, woven fabrics of wool or
 | How much | 1 kg net mass of saleable fabric at the factory gate |
 | How well | Conforms to the producer's declared fibre composition, weave construction, width, mass per area, moisture-conditioning basis, finishing state, and quality acceptance criteria |
 | How long or cycle | One production lot at factory gate; no use-stage service duration is assigned |
-| reference_flow_link | The reference amount is the net mass of accepted fabric output, excluding cores, wrapping, pallets, and other dispatch packaging |
+| reference_flow_link | `reference_fabric_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of coarse animal hair or of horsehair `1c5ad852-86e2-4185-a68b-cdb7e3e5eb9c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes yarn, unspun or merely prepared fibre, woven fabrics of wool or
 | Required qualifiers | fibre route: coarse animal hair or horsehair; animal species or commercial fibre designation; complete fibre composition by mass; weave construction; fabric width; mass per area; moisture-conditioning basis; greige/dyed/printed/coated/finished state; production site and reporting period; packaging excluded from reference mass |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the net mass of accepted fabric output, excluding cores, wrapping, pallets, and other dispatch packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -96,13 +98,15 @@ The foreground boundary begins when purchased coarse-animal-hair yarn or horseha
 
 Record this row only for a coarse-animal-hair route. It is separate from horsehair yarn and from wool or fine-animal-hair yarn.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Yarn of coarse animal hair
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or supplier-delivery mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue_records`
 - Sources: `unsd-cpc-3-0-explanatory-notes-2025`
@@ -111,13 +115,15 @@ Record this row only for a coarse-animal-hair route. It is separate from horseha
 
 Record this row only for a horsehair route. Do not merge it with coarse-animal-hair yarn in the foreground inventory.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Horsehair yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or supplier-delivery mass issued to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_issue_records`
 - Sources: `unsd-cpc-3-0-explanatory-notes-2025`
@@ -126,13 +132,15 @@ Record this row only for a horsehair route. Do not merge it with coarse-animal-h
 
 Record metered or allocated electricity consumed by winding, warping, sizing, loom operation, extraction, and other equipment in this process.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or an allocation from a reconciled site meter for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -141,13 +149,15 @@ Record metered or allocated electricity consumed by winding, warping, sizing, lo
 
 Record this row only when cassava starch is the actual sizing chemical issued to the lot. Other sizing chemicals must be represented by their own specific atomic product-flow rows.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Cassava Starch `00f8688a-9af4-40bf-95fd-8529f7bc70ce`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed cassava starch issued according to the lot recipe, net of returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -156,13 +166,15 @@ Record this row only when cassava starch is the actual sizing chemical issued to
 
 Record lubricating oil actually added to loom and yarn-preparation equipment during the reporting period; exclude oil retained in capital equipment before the period.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Lubricating oil
 - Flow property / unit: Mass / kg
 - Amount rule: Opening stock plus receipts minus closing stock and separately recovered oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -183,13 +195,15 @@ No elementary input is prescribed for this process; water and fuels crossing the
 
 Record the woven fabric mass accepted by the next on-site process or, for a greige route, by final inspection.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Woven fabrics of coarse animal hair or of horsehair `1c5ad852-86e2-4185-a68b-cdb7e3e5eb9c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Conditioned and weighed accepted fabric output from the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_output_records`
 - Sources: `unsd-cpc-3-0-explanatory-notes-2025`
@@ -200,13 +214,15 @@ Record the woven fabric mass accepted by the next on-site process or, for a grei
 
 Record separately collected coarse-animal-hair yarn waste from breaks, ends, and rejected yarn only on the coarse-animal-hair route.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Coarse animal hair yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste transferred from the process during the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -215,13 +231,15 @@ Record separately collected coarse-animal-hair yarn waste from breaks, ends, and
 
 Record separately collected horsehair yarn waste from breaks, ends, and rejected yarn only on the horsehair route.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Horsehair yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste transferred from the process during the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -230,13 +248,15 @@ Record separately collected horsehair yarn waste from breaks, ends, and rejected
 
 Record coarse-animal-hair fabric selvedges and rejected pieces separately from yarn waste.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Coarse animal hair fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed offcuts and rejected woven pieces transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -245,13 +265,15 @@ Record coarse-animal-hair fabric selvedges and rejected pieces separately from y
 
 Record horsehair fabric selvedges and rejected pieces separately from yarn waste.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Horsehair fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed offcuts and rejected woven pieces transferred from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -262,13 +284,15 @@ Record horsehair fabric selvedges and rejected pieces separately from yarn waste
 
 Record this route-specific elementary emission only when coarse-animal-hair fibre dust crosses the site boundary to air after extraction and abatement; collected dust is a separate waste flow.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Coarse animal hair fibre dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Site monitoring record or a documented mass-balance result based on collected dust and abatement performance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -277,13 +301,15 @@ Record this route-specific elementary emission only when coarse-animal-hair fibr
 
 Record this route-specific elementary emission only when horsehair fibre dust crosses the site boundary to air after extraction and abatement; collected dust is a separate waste flow.
 
+Source basis — per 1 kg accepted woven fabric leaving yarn preparation and weaving.
+
 - Selected flow: Horsehair fibre dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Site monitoring record or a documented mass-balance result based on collected dust and abatement performance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted woven fabric leaving yarn preparation and weaving
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -298,13 +324,15 @@ Record this route-specific elementary emission only when horsehair fibre dust cr
 
 Record the actual mass transferred from weaving into wet or thermal processing.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Woven fabrics of coarse animal hair or of horsehair `1c5ad852-86e2-4185-a68b-cdb7e3e5eb9c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Conditioned and weighed fabric input to the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_transfer_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -313,13 +341,15 @@ Record the actual mass transferred from weaving into wet or thermal processing.
 
 Record process water supplied to washing, scouring, bleaching, dyeing, rinsing, or aqueous finishing for this product route.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered water supplied to the wet-processing lot, excluding separately metered domestic use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter_records`
 - Sources: `jrc-textiles-bref-2023`; `eu-textiles-bat-2022`
@@ -328,13 +358,15 @@ Record process water supplied to washing, scouring, bleaching, dyeing, rinsing, 
 
 Record electricity used by wet-treatment equipment, pumps, dosing, extraction, drying, heat-setting, and abatement assigned to this route.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or an allocation from a reconciled site meter for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -343,13 +375,15 @@ Record electricity used by wet-treatment equipment, pumps, dosing, extraction, d
 
 Record purchased steam heat only when it crosses the foreground boundary; do not merge it with electricity or on-site natural gas.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Heat, steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Supplier meter or invoice assigned to the wet-processing lot, with condensate treatment documented separately when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_meter_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -358,13 +392,15 @@ Record purchased steam heat only when it crosses the foreground boundary; do not
 
 Record sodium carbonate only when it is issued to the declared preparation, dyeing, or finishing recipe.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Sodium carbonate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed product mass issued to the wet-processing lot, net of returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -373,13 +409,15 @@ Record sodium carbonate only when it is issued to the declared preparation, dyei
 
 Record hydrogen peroxide only when it is issued to the declared bleaching or treatment recipe.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulated-product mass and concentration issued to the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -388,13 +426,15 @@ Record hydrogen peroxide only when it is issued to the declared bleaching or tre
 
 Record acetic acid only when it is issued to the declared pH-control, dyeing, or finishing recipe.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed formulated-product mass and concentration issued to the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -403,13 +443,15 @@ Record acetic acid only when it is issued to the declared pH-control, dyeing, or
 
 Record natural gas only when it is consumed on-site for direct heating, drying, heat-setting, or an associated boiler within this process boundary.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Natural gas `4bfd1abb-9106-495a-a291-ce410f205691`
 - Flow property / unit: Gross calorific value `93a60a56-a3c8-14da-a746-0800200c9a66` / MJ
 - Amount rule: Metered gas energy on the supplier-declared gross-calorific-value basis assigned to the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter_records`
 - Sources: `eu-textiles-bat-2022`
@@ -430,13 +472,15 @@ No elementary input is prescribed for this process.
 
 Record the accepted fabric leaving the declared wet and thermal treatment route.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Woven fabrics of coarse animal hair or of horsehair `1c5ad852-86e2-4185-a68b-cdb7e3e5eb9c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Conditioned and weighed accepted fabric output from the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_output_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -447,13 +491,15 @@ Record the accepted fabric leaving the declared wet and thermal treatment route.
 
 Record the wastewater stream transferred to on-site or off-site treatment. Do not also record its contained substances as direct elementary emissions unless they cross the environment boundary after treatment.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Wastewater, textile process (to water) `48438fa9-4988-405c-ba44-646f134e2ecc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered wastewater mass or documented conversion from measured volume assigned to the wet-processing lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `eu-textiles-bat-2022`
@@ -464,13 +510,15 @@ Record the wastewater stream transferred to on-site or off-site treatment. Do no
 
 Record fossil carbon dioxide crossing the site boundary from on-site natural-gas combustion assigned to this process. Do not include upstream fuel-production emissions in this foreground row.
 
+Source basis — per 1 kg accepted wet-processed fabric output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack monitoring record or a documented site combustion calculation retained with the foreground evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission_records`
 - Sources: `eu-textiles-bat-2022`
@@ -490,7 +538,7 @@ Record the accepted fabric transferred from weaving or wet processing into final
 - Amount rule: Conditioned and weighed fabric entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_transfer_records`
@@ -505,7 +553,7 @@ Record electricity used by inspection, trimming, rolling, local extraction, and 
 - Amount rule: Metered electricity or an allocation from a reconciled site meter for the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter_records`
@@ -520,7 +568,7 @@ Record the mass of paperboard cores incorporated into dispatched rolls separatel
 - Amount rule: Weighed cores issued to dispatched rolls in the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_issue_records`
@@ -535,7 +583,7 @@ Record polyethylene film applied to dispatched fabric rolls; do not merge it wit
 - Amount rule: Weighed film issued to dispatched rolls in the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_issue_records`
@@ -557,12 +605,14 @@ No elementary input is prescribed for this process.
 
 Record the net mass of saleable fabric after inspection and trimming, excluding all dispatch packaging.
 
+Output measurement — Conditioned and calibrated net weighing record for accepted fabric.
+
 - Selected flow: Woven fabrics of coarse animal hair or of horsehair `1c5ad852-86e2-4185-a68b-cdb7e3e5eb9c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Conditioned and calibrated net weighing record for accepted fabric
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabric_output_records`
@@ -579,7 +629,7 @@ Record coarse-animal-hair fabric removed during final trimming separately from w
 - Amount rule: Weighed final-trimming offcuts transferred from the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -594,7 +644,7 @@ Record horsehair fabric removed during final trimming separately from weaving wa
 - Amount rule: Weighed final-trimming offcuts transferred from the reporting lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -619,19 +669,19 @@ No elementary output is prescribed for this process; any directly monitored emis
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_issue_records` | `yarn_preparation_and_weaving` | route-specific yarn inputs | purchase receipt, stock ledger, and lot issue record | supplier; material name; fibre route; lot id; gross mass; tare; net mass; issue and return mass | reconcile receipts, stock movement, and lot issues | kg | each receipt and production lot | complete reporting period | all yarn stores and weaving lines in scope | sum net issues minus documented returns by route and lot | calibrated scale record, supplier document, and stock reconciliation |
-| `cp_electricity_meter_records` | all processes | process electricity | submeter or reconciled main-meter record | meter id; start and end reading; timestamp; process; downtime; allocation key | read submeters or allocate a reconciled site meter using documented operating records | kWh | at least monthly and by lot when available | complete reporting period | all included equipment and shared services | sum readings and allocate only the reconciled shared remainder | meter calibration or utility invoice and reconciliation |
-| `cp_chemical_recipe_records` | `yarn_preparation_and_weaving`; `wet_processing` | each individual chemical product | batch recipe, issue ticket, return, and concentration record | product name; formulation or concentration; supplier; batch id; issued mass; returned mass | record every recipe chemical as its own product flow | kg | each batch | complete wet-processing and sizing campaigns | all in-scope dosing points | sum net product mass by exact chemical product and batch | approved recipe, issue ticket, and concentration certificate |
-| `cp_lubricant_records` | `yarn_preparation_and_weaving` | loom lubricating oil | stock and maintenance issue record | product name; opening stock; receipts; closing stock; recovered mass; process | stock balance supported by maintenance issues | kg | monthly | complete reporting period | all included weaving and preparation equipment | opening plus receipts minus closing and separately recovered oil | stock reconciliation and maintenance log |
-| `cp_fabric_transfer_records` | `wet_processing`; `inspection_cutting_packaging` | intermediate fabric | lot transfer and weighing record | lot id; route; source process; destination process; conditioned mass; timestamp | weigh and reconcile transfers between process steps | kg | each lot transfer | complete reporting period | all included production lines | sum conditioned transfers by route and lot | calibrated scale and signed transfer record |
-| `cp_fabric_output_records` | all processes | accepted fabric output | production and quality-release record | lot id; fibre route; composition; weave; width; length; area; mass per area; moisture basis; net mass; rejects | condition, weigh, and release accepted output | kg | each lot | complete reporting period | all included lines | sum accepted net mass; keep rejected mass separate | calibration, conditioning record, and quality release |
-| `cp_solid_waste_records` | `yarn_preparation_and_weaving`; `inspection_cutting_packaging` | each route-specific solid waste | container weighing and waste transfer record | waste name; fibre route; process; container id; gross mass; tare; net mass; destination | weigh each segregated waste stream at transfer | kg | each transfer | complete reporting period | all in-scope waste collection points | sum net mass by exact waste identity, process, and destination | scale record and transfer receipt |
-| `cp_air_emission_records` | `yarn_preparation_and_weaving`; `wet_processing` | each direct air emission | stack or workplace-extraction monitoring and supporting calculation | pollutant identity; source; method; concentration; gas flow; duration; abatement state; result | use compliant monitoring or retain the complete site calculation evidence | kg | permit or BAT-consistent frequency and each material process change | representative operation within the reporting period | all included emission points | aggregate only the same pollutant and compartment after source-level records are retained | laboratory report, method, calibration, and operating-state evidence |
-| `cp_water_meter_records` | `wet_processing` | process water | water submeter or reconciled supply record | meter id; readings; timestamp; process; batch; excluded domestic use | meter wet-process supply and reconcile with site supply | kg or m3 | each batch or at least monthly | complete wet-processing period | all in-scope wet lines | sum readings by process; document volume-to-mass conversion | meter calibration, supply invoice, and reconciliation |
-| `cp_steam_meter_records` | `wet_processing` | purchased steam heat | supplier or submeter record | meter id; steam quantity; pressure; enthalpy or invoiced energy; condensate return; batch | use supplier meter or calibrated submeter and preserve energy basis | MJ | each batch or at least monthly | complete wet-processing period | all in-scope steam users | sum supplied energy and allocate only reconciled shared use | meter calibration, invoice, and energy-basis calculation |
-| `cp_fuel_meter_records` | `wet_processing` | on-site natural gas | gas meter and supplier calorific-value statement | meter readings; volume or energy; pressure; temperature; gross calorific value; timestamp; equipment | reconcile process meters to supplier totals and retain the gross-calorific-value basis | MJ | at least monthly | complete reporting period | all in-scope direct heaters and boilers | sum metered gross-calorific-value energy by process | meter calibration and supplier statement |
-| `cp_wastewater_records` | `wet_processing` | textile process wastewater | effluent meter, sampling, and transfer or discharge record | discharge route; meter readings; volume or mass; density basis; sampling time; treatment destination | meter each route and reconcile with water input and retained water | kg or m3 | continuous or batch-total measurement with BAT-consistent sampling | complete wet-processing period | all in-scope discharge and transfer points | aggregate by route only after source-level records are retained | meter calibration, sampling report, and treatment receipt |
-| `cp_packaging_issue_records` | `inspection_cutting_packaging` | each packaging component | packaging stock and issue record | component name; material; unit mass; count; issued mass; returned mass; lot | weigh or calculate from verified unit mass and count for each component separately | kg | each dispatch lot | complete reporting period | all in-scope packing stations | sum net issued mass by exact packaging component | unit-mass verification, stock reconciliation, and dispatch record |
+| `cp_material_issue_records` | `yarn_preparation_and_weaving` | route-specific yarn inputs | purchase receipt, stock ledger, and lot issue record | supplier; material name; fibre route; lot id; gross mass; tare; net mass; issue and return mass | reconcile receipts, stock movement, and lot issues. sum net issues minus documented returns by route and lot | kg | each receipt and production lot | complete reporting period | all yarn stores and weaving lines in scope | per 1 kg reference flow | calibrated scale record, supplier document, and stock reconciliation |
+| `cp_electricity_meter_records` | all processes | process electricity | submeter or reconciled main-meter record | meter id; start and end reading; timestamp; process; downtime; allocation key | read submeters or allocate a reconciled site meter using documented operating records. sum readings and allocate only the reconciled shared remainder | kWh | at least monthly and by lot when available | complete reporting period | all included equipment and shared services | per 1 kg reference flow | meter calibration or utility invoice and reconciliation |
+| `cp_chemical_recipe_records` | `yarn_preparation_and_weaving`; `wet_processing` | each individual chemical product | batch recipe, issue ticket, return, and concentration record | product name; formulation or concentration; supplier; batch id; issued mass; returned mass | record every recipe chemical as its own product flow. sum net product mass by exact chemical product and batch | kg | each batch | complete wet-processing and sizing campaigns | all in-scope dosing points | per 1 kg reference flow | approved recipe, issue ticket, and concentration certificate |
+| `cp_lubricant_records` | `yarn_preparation_and_weaving` | loom lubricating oil | stock and maintenance issue record | product name; opening stock; receipts; closing stock; recovered mass; process | stock balance supported by maintenance issues. opening plus receipts minus closing and separately recovered oil | kg | monthly | complete reporting period | all included weaving and preparation equipment | per 1 kg reference flow | stock reconciliation and maintenance log |
+| `cp_fabric_transfer_records` | `wet_processing`; `inspection_cutting_packaging` | intermediate fabric | lot transfer and weighing record | lot id; route; source process; destination process; conditioned mass; timestamp | weigh and reconcile transfers between process steps. sum conditioned transfers by route and lot | kg | each lot transfer | complete reporting period | all included production lines | per 1 kg reference flow | calibrated scale and signed transfer record |
+| `cp_fabric_output_records` | all processes | accepted fabric output | production and quality-release record | lot id; fibre route; composition; weave; width; length; area; mass per area; moisture basis; net mass; rejects | condition, weigh, and release accepted output. sum accepted net mass; keep rejected mass separate | kg | each lot | complete reporting period | all included lines | per 1 kg reference flow | calibration, conditioning record, and quality release |
+| `cp_solid_waste_records` | `yarn_preparation_and_weaving`; `inspection_cutting_packaging` | each route-specific solid waste | container weighing and waste transfer record | waste name; fibre route; process; container id; gross mass; tare; net mass; destination | weigh each segregated waste stream at transfer. sum net mass by exact waste identity, process, and destination | kg | each transfer | complete reporting period | all in-scope waste collection points | per 1 kg reference flow | scale record and transfer receipt |
+| `cp_air_emission_records` | `yarn_preparation_and_weaving`; `wet_processing` | each direct air emission | stack or workplace-extraction monitoring and supporting calculation | pollutant identity; source; method; concentration; gas flow; duration; abatement state; result | use compliant monitoring or retain the complete site calculation evidence. aggregate only the same pollutant and compartment after source-level records are retained | kg | permit or BAT-consistent frequency and each material process change | representative operation within the reporting period | all included emission points | per 1 kg reference flow | laboratory report, method, calibration, and operating-state evidence |
+| `cp_water_meter_records` | `wet_processing` | process water | water submeter or reconciled supply record | meter id; readings; timestamp; process; batch; excluded domestic use | meter wet-process supply and reconcile with site supply. sum readings by process; document volume-to-mass conversion | kg or m3 | each batch or at least monthly | complete wet-processing period | all in-scope wet lines | per 1 kg reference flow | meter calibration, supply invoice, and reconciliation |
+| `cp_steam_meter_records` | `wet_processing` | purchased steam heat | supplier or submeter record | meter id; steam quantity; pressure; enthalpy or invoiced energy; condensate return; batch | use supplier meter or calibrated submeter and preserve energy basis. sum supplied energy and allocate only reconciled shared use | MJ | each batch or at least monthly | complete wet-processing period | all in-scope steam users | per 1 kg reference flow | meter calibration, invoice, and energy-basis calculation |
+| `cp_fuel_meter_records` | `wet_processing` | on-site natural gas | gas meter and supplier calorific-value statement | meter readings; volume or energy; pressure; temperature; gross calorific value; timestamp; equipment | reconcile process meters to supplier totals and retain the gross-calorific-value basis. sum metered gross-calorific-value energy by process | MJ | at least monthly | complete reporting period | all in-scope direct heaters and boilers | per 1 kg reference flow | meter calibration and supplier statement |
+| `cp_wastewater_records` | `wet_processing` | textile process wastewater | effluent meter, sampling, and transfer or discharge record | discharge route; meter readings; volume or mass; density basis; sampling time; treatment destination | meter each route and reconcile with water input and retained water. aggregate by route only after source-level records are retained | kg or m3 | continuous or batch-total measurement with BAT-consistent sampling | complete wet-processing period | all in-scope discharge and transfer points | per 1 kg reference flow | meter calibration, sampling report, and treatment receipt |
+| `cp_packaging_issue_records` | `inspection_cutting_packaging` | each packaging component | packaging stock and issue record | component name; material; unit mass; count; issued mass; returned mass; lot | weigh or calculate from verified unit mass and count for each component separately. sum net issued mass by exact packaging component | kg | each dispatch lot | complete reporting period | all in-scope packing stations | per 1 kg reference flow | unit-mass verification, stock reconciliation, and dispatch record |
 
 ### Calculation Rules
 
@@ -642,6 +692,7 @@ No elementary output is prescribed for this process; any directly monitored emis
 | `calc_energy_conversion` | electricity and steam records | convert only with documented unit identities and conversion factors; retain original readings and converted values | meter or invoice value; original unit; conversion factor | kWh or MJ per kg process output |  |
 | `calc_gas_energy` | natural gas | gas energy = measured gas quantity × supplier-declared gross calorific value on a consistent pressure and temperature basis | metered gas quantity; supplier gross calorific value; basis conditions | MJ gross calorific value per kg process output | `eu-textiles-bat-2022` |
 | `calc_water_mass` | process water and wastewater | when mass is not directly measured, converted mass = measured volume × documented density at the stated condition | volume; density; condition | kg per kg process output |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

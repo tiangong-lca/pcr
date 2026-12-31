@@ -33,15 +33,15 @@ Excluded products are live horses, mules and hinnies, meat of equines, hides and
 | How much | 1 kg live weight |
 | How well | declared age class, sex, breed or type, intended use, health status, live-weight measurement basis, and production system |
 | How long or cycle | one animal rearing cycle from declared starting condition to transfer gate; herd maintenance period declared when breeding herd burdens are included |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `marketable_live_ass_at_farm_gate` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg live weight |
+| Reference unit | kg |
 | Required qualifiers | age class; sex; breed or type; intended use; live-weight measurement method; production system; health or certification status; geography and declared gate; transport inclusion status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
@@ -103,13 +103,14 @@ This boundary is a data-production abstraction. Declared breeding stock, purchas
 ###### Declared breeding herd or purchased stock entry (`declared_breeding_herd_or_purchased_stock_entry`)
 
 Declared breeding herd, foals, or purchased replacement animals are recorded as the live-animal starting condition for the foreground package.
+Source basis — per animal lot or herd entering the foreground system
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - Flow property / unit: Mass / kg live weight
 - Amount rule: measured live weight and head count at system entry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal lot or herd entering the foreground system
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_entry_records`
@@ -125,13 +126,14 @@ Declared breeding herd, foals, or purchased replacement animals are recorded as 
 ###### Purchased feed and forage for breeding basis (`purchased_feed_and_forage_for_breeding_basis`)
 
 Feed and forage used to maintain breeding or replacement stock before allocation to marketable animals are recorded by feed type and moisture basis.
+Source basis — per herd maintenance period or allocated kg live-weight output
 
 - Selected flow: Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - Flow property / unit: Mass / kg dry matter and kg as-fed
 - Amount rule: measured purchased or produced feed mass, converted to dry matter where needed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per herd maintenance period or allocated kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_and_forage_records`
@@ -154,13 +156,14 @@ No waste input is normally required for stock entry. Include recovered bedding, 
 ###### Grazing or housing land occupation (`grazing_or_housing_land_occupation`)
 
 Land occupation is recorded when grazing area, yard area, housing area, or feedlot occupation is included in the foreground scope.
+Source basis — per herd maintenance period or animal lot
 
 - Selected flow: Select applicable land occupation elementary flow
 - Flow property / unit: Area-time / ha a or m2 a
 - Amount rule: measured area and occupation duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per herd maintenance period or animal lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_land_and_housing_records`
@@ -172,13 +175,14 @@ Land occupation is recorded when grazing area, yard area, housing area, or feedl
 ###### Live ass stock entering rearing (`live_ass_stock_entering_rearing`)
 
 Live ass stock entering rearing is recorded as the product output from stock entry and breeding basis.
+Source basis — stock entry process output
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - Flow property / unit: Mass / kg live weight
 - Amount rule: measured live weight at transfer into rearing or husbandry process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: stock entry process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_entry_records`
@@ -188,13 +192,14 @@ Live ass stock entering rearing is recorded as the product output from stock ent
 ###### Non-marketable mortality or cull from stock entry (`non_marketable_mortality_or_cull_from_stock_entry`)
 
 Mortality or non-marketable cull animals are recorded with mass and fate when they occur before rearing allocation.
+Source basis — per animal lot
 
 - Selected flow: Select applicable animal mortality, carcass, or biological waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or estimated live weight or carcass mass and disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_and_cull_records`
@@ -220,13 +225,14 @@ Record enteric and manure emissions under the manure and excreta management proc
 ###### Live ass stock for rearing (`live_ass_stock_for_rearing`)
 
 Live ass stock for rearing is the animal input from breeding, purchase, or stock entry records.
+Source basis — per animal lot
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - Flow property / unit: Mass / kg live weight
 - Amount rule: measured live weight entering the rearing period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_weight_records`
@@ -234,13 +240,14 @@ Live ass stock for rearing is the animal input from breeding, purchase, or stock
 ###### Feed and forage consumed during rearing (`feed_and_forage_consumed_during_rearing`)
 
 Feed, forage, crop residues, grazing intake estimates, concentrates, mineral supplements, and purchased feed are recorded separately when records allow.
+Source basis — per kg live-weight output or animal-day
 
 - Selected flow: Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - Flow property / unit: Mass / kg dry matter and kg as-fed
 - Amount rule: measured feed issue, grazing estimate, or feed balance by animal class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-weight output or animal-day
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_and_forage_records`
@@ -257,13 +264,14 @@ Feed, forage, crop residues, grazing intake estimates, concentrates, mineral sup
 ###### Drinking and husbandry water (`drinking_and_husbandry_water`)
 
 Water used for drinking, cleaning, cooling, and animal handling is recorded by source and use where possible.
+Source basis — per kg live-weight output or animal-day
 
 - Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Flow property / unit: Mass or volume / kg, L, or m3
 - Amount rule: measured water meter, tank fill, well pump, or estimated drinking-water use by animal class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-weight output or animal-day
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -279,13 +287,14 @@ Water used for drinking, cleaning, cooling, and animal handling is recorded by s
 ###### Bedding and housing materials (`bedding_and_housing_materials`)
 
 Bedding, litter, disinfectants, and housing consumables are recorded when they cross the foreground boundary.
+Source basis — per animal-day or kg live-weight output
 
 - Selected flow: Select applicable bedding or housing material flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured purchased or produced bedding mass and bedding replacement frequency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal-day or kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bedding_and_housing_records`
@@ -293,13 +302,14 @@ Bedding, litter, disinfectants, and housing consumables are recorded when they c
 ###### Veterinary and animal health inputs (`veterinary_and_animal_health_inputs`)
 
 Veterinary products, vaccines, medicines, disinfectants, ear tags, and identification materials are recorded when material to the study goal and scope.
+Source basis — per animal lot or kg live-weight output
 
 - Selected flow: Select applicable veterinary, medicine, disinfectant, or identification material flow
 - Flow property / unit: Mass, volume, or number of items
 - Amount rule: measured product amount, dose, or item count by animal lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per animal lot or kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_veterinary_and_health_records`
@@ -307,13 +317,14 @@ Veterinary products, vaccines, medicines, disinfectants, ear tags, and identific
 ###### Farm energy for husbandry (`farm_energy_for_husbandry`)
 
 Electricity and fuel used for pumping, lighting, housing, feed handling, manure movement, weighing, and internal transport are recorded by carrier.
+Source basis — per animal lot or kg live-weight output
 
 - Selected flow: Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured meter, fuel invoice, equipment log, or allocation to animal class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal lot or kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -335,13 +346,14 @@ No waste input is normally required for rearing and husbandry. Include waste-der
 ###### Water withdrawal for animal production (`water_withdrawal_for_animal_production`)
 
 Water withdrawal is calculated from drinking and husbandry water records when the data package reports elementary water flows.
+Source basis — per kg live-weight output
 
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from water source and quantity records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
@@ -360,14 +372,18 @@ Water withdrawal is calculated from drinking and husbandry water records when th
 
 ###### Marketable live ass at farm gate (`marketable_live_ass_at_farm_gate`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
+
+Gate measurement — measured live weight at declared gate.
 Marketable live ass at farm gate is the reference product output.
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- Flow property / unit: Mass / kg live weight
-- Amount rule: measured live weight at declared gate
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: PCR reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_weight_records`
@@ -386,13 +402,14 @@ Marketable live ass at farm gate is the reference product output.
 ###### Mortality and non-marketable culls (`mortality_and_non_marketable_culls`)
 
 Mortality and non-marketable culls are recorded with mass, cause category when available, and fate.
+Source basis — per kg live-weight output
 
 - Selected flow: Select applicable animal mortality, carcass, or biological waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or estimated mass by event and disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mortality_and_cull_records`
@@ -410,13 +427,14 @@ Mortality and non-marketable culls are recorded with mass, cause category when a
 ###### Fossil carbon dioxide from farm energy (`fossil_carbon_dioxide_from_farm_energy`)
 
 Fossil carbon dioxide from farm energy is calculated from fuel and electricity records with declared emission factors.
+Source basis — per fuel inventory
 
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: energy quantity multiplied by declared fuel or electricity emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per fuel inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -438,13 +456,14 @@ Fossil carbon dioxide from farm energy is calculated from fuel and electricity r
 ###### Manure, urine, and bedding entering management (`manure_urine_and_bedding_entering_management`)
 
 Manure, urine, bedding, and excreta are tracked from housing, yards, storage, grazing deposition, or collection systems into the declared management route.
+Source basis — per animal lot or kg live-weight output
 
 - Selected flow: Fecal fertilizer `e7f0099e-ecb6-48b5-a683-c0da022022b4`
 - Flow property / unit: Mass / kg wet mass, kg dry matter, kg volatile solids, and kg N where applicable
 - Amount rule: measured manure mass, bedding mass, manure storage records, or calculated excretion by animal class
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per animal lot or kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -473,13 +492,14 @@ No elementary input is normally required beyond water, land, and air exchange al
 ###### Marketable manure or nutrient co-product (`marketable_manure_or_nutrient_coproduct`)
 
 Manure, compost, or nutrient products are product outputs only when sold, transferred, or intentionally used as a co-product outside the live-animal reference flow.
+Source basis — per manure product output and kg live-weight output
 
 - Selected flow: Fecal fertilizer `e7f0099e-ecb6-48b5-a683-c0da022022b4`
 - Flow property / unit: Mass / kg and kg N where applicable
 - Amount rule: measured manure product mass and nutrient content when marketed or transferred
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per manure product output and kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -497,13 +517,14 @@ Manure, compost, or nutrient products are product outputs only when sold, transf
 ###### Manure sent to treatment or disposal (`manure_sent_to_treatment_or_disposal`)
 
 Manure, soiled bedding, and deadstock residues sent to treatment or disposal are waste outputs when no co-product credit is claimed.
+Source basis — per kg live-weight output
 
 - Selected flow: Select applicable manure, bedding, or biological waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass and fate by management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -521,13 +542,14 @@ Manure, soiled bedding, and deadstock residues sent to treatment or disposal are
 ###### Enteric methane to air (`enteric_methane_to_air`)
 
 Enteric methane is calculated using the declared IPCC tier or reviewed regional method for non-ruminant equines.
+Source basis — per animal-year or kg live-weight output
 
 - Selected flow: methane (biogenic) `fe0acd60-3ddc-11dd-a8ea-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from animal population, animal class, live weight, feed intake, and declared IPCC or regional emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per animal-year or kg live-weight output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_live_weight_records`
@@ -544,13 +566,14 @@ Enteric methane is calculated using the declared IPCC tier or reviewed regional 
 ###### Manure methane to air (`manure_methane_to_air`)
 
 Manure methane is calculated from manure-management system, climate, volatile solids, and storage or deposition route.
+Source basis — per manure-management route
 
 - Selected flow: methane (biogenic) `fe0acd60-3ddc-11dd-a8ea-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from volatile solids and declared manure-management methane method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per manure-management route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -567,13 +590,14 @@ Manure methane is calculated from manure-management system, climate, volatile so
 ###### Manure nitrous oxide to air (`manure_nitrous_oxide_to_air`)
 
 Manure nitrous oxide is calculated from nitrogen excretion, manure-management system, and direct or indirect N2O method.
+Source basis — per manure-management route or N input
 
 - Selected flow: nitrous oxide, emissions to air unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from manure nitrogen and declared direct or indirect N2O method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per manure-management route or N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -590,13 +614,14 @@ Manure nitrous oxide is calculated from nitrogen excretion, manure-management sy
 ###### Ammonia volatilization from manure (`ammonia_volatilization_from_manure`)
 
 Ammonia volatilization is calculated or recorded for housing, storage, field application under farm control, and grazing deposition where in scope.
+Source basis — per manure-management route or N input
 
 - Selected flow: ammonia, emissions to air unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from manure nitrogen, management route, climate or storage condition, and declared NH3 method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per manure-management route or N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_manure_and_excreta_records`
@@ -611,13 +636,14 @@ Ammonia volatilization is calculated or recorded for housing, storage, field app
 ###### Live ass entering farm-gate handling (`live_ass_entering_farm_gate_handling`)
 
 Live animals entering pre-sale holding, quarantine, sorting, loading, or delivery are recorded when those activities are inside the declared gate.
+Source basis — handling process input
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - Flow property / unit: Mass / kg live weight
 - Amount rule: measured live weight entering handling or delivery period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: handling process input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_weight_records`
@@ -625,13 +651,14 @@ Live animals entering pre-sale holding, quarantine, sorting, loading, or deliver
 ###### Handling energy and delivery transport (`handling_energy_and_delivery_transport`)
 
 Electricity, fuel, loading equipment, and route-specific transport service are recorded when the declared gate includes handling or delivery beyond normal farm-gate transfer.
+Source basis — per delivered kg live weight
 
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; electricity or transport service selected from route records
 - Flow property / unit: Net calorific value or transport service / MJ, kWh, or tonne-km
 - Amount rule: measured fuel, electricity, carrier invoice, or route-specific transport service
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per delivered kg live weight
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gate_handling_and_transport_records`
@@ -659,13 +686,14 @@ Include direct combustion emissions from farm-gate handling and delivery when fu
 ###### Declared transferred live ass (`declared_transferred_live_ass`)
 
 Declared transferred live ass is the live animal output at the declared gate.
+Use the measured live weight at the declared transfer gate.
 
 - Selected flow: Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- Flow property / unit: Mass / kg live weight
-- Amount rule: measured live weight at declared transfer gate
+- Flow property / unit: Mass / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: PCR reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_weight_records`
@@ -679,13 +707,14 @@ Declare bedding waste, manure, mortalities, or rejected animals from handling se
 ###### Fossil carbon dioxide from handling and delivery energy (`fossil_carbon_dioxide_from_handling_and_delivery_energy`)
 
 Fossil carbon dioxide from handling and delivery energy is calculated from fuel and energy records.
+Source basis — per delivery or handling energy inventory
 
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: energy or transport fuel quantity multiplied by declared emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per delivery or handling energy inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_gate_handling_and_transport_records`
@@ -715,17 +744,17 @@ Preferred hierarchy:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_stock_entry_records | stock_entry_and_breeding_basis | declared breeding herd or purchased stock entry | animal receiving, birth, purchase, or herd inventory record | animal or lot id; source; age class; sex; breed or type; intended use; live weight; acquisition or birth date; health status; upstream burden treatment | scale record, veterinary certificate, herd book, purchase invoice, or birth record | head and kg live weight | per birth, purchase, transfer, or inventory period | rearing cycle or herd maintenance period | declared herd, farm, or lot | sum live weight by animal class and allocate breeding-basis burdens to live-weight output when included | scale calibration, herd book, animal movement record, purchase invoice, health certificate |
-| cp_live_weight_records | rearing_and_husbandry; farm_gate_handling_and_delivery | live ass weight and output | weighing, sale, dispatch, or animal movement record | animal or lot id; age class; sex; breed or type; weighing date; live weight; gate; buyer or destination; health status | calibrated scale, weigh tape with conversion, sale ticket, or animal movement record | kg live weight and head | per weighing, sale, or dispatch event | rearing cycle and delivery period | animal lot, farm, and transfer gate | sum live weight at declared gate and reconcile with entries, births, purchases, deaths, and sales | scale calibration, sale ticket, movement certificate, dispatch note |
-| cp_feed_and_forage_records | stock_entry_and_breeding_basis; rearing_and_husbandry | feed and forage | feed purchase, grazing, feed issue, or feed balance record | feed type; source; dry matter or as-fed basis; quantity; moisture; animal class; feeding period | invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record | kg as-fed and kg dry matter | daily, batch, month, or feeding period | rearing cycle or herd maintenance period | farm, pasture, housing unit, or animal class | convert to dry matter where needed; allocate by animal-days, live weight, or documented ration group | invoice, feed analysis, inventory reconciliation, pasture record |
-| cp_water_records | rearing_and_husbandry | drinking and husbandry water | water meter, tank fill, pump, well, or use estimate record | source; volume; period; animal class; use type; allocation method | meter reading, pump log, water invoice, tank record, or documented estimate | L, m3, or kg | daily, month, batch, or reporting period | rearing cycle | water source, housing unit, pasture, or animal lot | sum by source and convert to kg where needed; allocate by animal-days or live weight | meter calibration, pump log, water invoice, documented estimate |
-| cp_bedding_and_housing_records | rearing_and_husbandry | bedding and housing materials | bedding purchase, issue, or replacement record | material type; quantity; moisture where relevant; replacement frequency; housing unit; fate | invoice, stock issue log, housing operation record, or bedding balance | kg | per delivery, replacement, or reporting period | rearing cycle | housing unit or animal lot | sum bedding input and assign to manure or waste route where relevant | invoice, inventory log, housing record |
-| cp_veterinary_and_health_records | rearing_and_husbandry | veterinary and animal health inputs | treatment, vaccine, medicine, disinfectant, or identification record | product; active ingredient if applicable; dose; item count; treated animals; date; reason | veterinary log, invoice, product label, treatment certificate, or farm health record | kg, L, dose, item, or product-specific unit | per treatment event or reporting period | rearing cycle | animal lot or farm | sum product amount by animal lot and normalize to live-weight output when material | veterinary record, invoice, treatment log, product label |
-| cp_energy_records | rearing_and_husbandry | farm energy | electricity, fuel, equipment, or service energy record | carrier; quantity; meter or invoice id; operation; period; allocation method | utility bill, meter reading, fuel invoice, equipment log, or telematics | kWh, MJ, L, or kg fuel | month, batch, or operation | rearing cycle | farm, housing unit, pump, feed system, or manure system | convert to MJ or kWh and allocate to live-ass production using documented basis | invoice, meter record, fuel log, equipment record |
-| cp_manure_and_excreta_records | manure_and_excreta_management | manure, urine, bedding, and excreta | manure collection, storage, grazing, field application, transfer, or treatment record | animal class; manure-management system; mass or volume; dry matter; volatile solids; N content where available; storage duration; climate or temperature; fate | scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket | kg wet mass, kg dry matter, kg VS, kg N, m3 | daily, batch, storage cycle, application event, or reporting period | rearing cycle and manure storage period | housing, yard, pasture, storage, field, or transfer point | reconcile manure generated, stored, treated, deposited, transferred, sold, or disposed; calculate emissions by declared method | manure analysis, storage log, transfer ticket, application record, IPCC or EMEP method documentation |
-| cp_mortality_and_cull_records | stock_entry_and_breeding_basis; rearing_and_husbandry | mortality and non-marketable culls | animal death, cull, disposal, or rendering record | animal id or lot; date; age class; estimated live weight or carcass mass; cause category when available; fate | farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record | head and kg | per event or reporting period | rearing cycle | farm or animal lot | sum mortality and cull mass by fate and normalize to live-weight output | veterinary note, disposal ticket, mortality log |
-| cp_land_and_housing_records | stock_entry_and_breeding_basis; rearing_and_husbandry | land occupation and housing area | pasture, yard, housing, or GIS area record | area; duration; animal class; stocking period; housing or grazing system | GIS record, pasture map, farm record, housing plan, or stocking log | ha a, m2 a, ha, or m2 | season, month, or rearing cycle | rearing cycle | pasture, yard, housing unit, or farm | multiply area by occupation duration and allocate by animal-days or live weight | GIS file, farm map, stocking log |
-| cp_gate_handling_and_transport_records | farm_gate_handling_and_delivery | handling and delivery | pre-sale holding, loading, quarantine, carrier, or transport record | gate; holding duration; live weight; route; distance; vehicle; fuel; electricity; carrier invoice; tonne-km | dispatch note, carrier invoice, route log, fuel log, or meter record | kg live weight, km, tonne-km, L fuel, kWh, MJ | per shipment or handling period | delivery period | declared gate, holding area, and delivery route | normalize handling and route-specific energy to delivered kg live weight | dispatch record, carrier invoice, route record, fuel or energy record |
+| cp_stock_entry_records | stock_entry_and_breeding_basis | declared breeding herd or purchased stock entry | animal receiving, birth, purchase, or herd inventory record | animal or lot id; source; age class; sex; breed or type; intended use; live weight; acquisition or birth date; health status; upstream burden treatment | scale record, veterinary certificate, herd book, purchase invoice, or birth record. Sum live weight by animal class and allocate breeding-basis burdens to live-weight output when included. | head and kg live weight | per birth, purchase, transfer, or inventory period | rearing cycle or herd maintenance period | declared herd, farm, or lot | per 1 kg reference flow | scale calibration, herd book, animal movement record, purchase invoice, health certificate |
+| cp_live_weight_records | rearing_and_husbandry; farm_gate_handling_and_delivery | live ass weight and output | weighing, sale, dispatch, or animal movement record | animal or lot id; age class; sex; breed or type; weighing date; live weight; gate; buyer or destination; health status | calibrated scale, weigh tape with conversion, sale ticket, or animal movement record. Sum live weight at declared gate and reconcile with entries, births, purchases, deaths, and sales. | kg live weight and head | per weighing, sale, or dispatch event | rearing cycle and delivery period | animal lot, farm, and transfer gate | per 1 kg reference flow | scale calibration, sale ticket, movement certificate, dispatch note |
+| cp_feed_and_forage_records | stock_entry_and_breeding_basis; rearing_and_husbandry | feed and forage | feed purchase, grazing, feed issue, or feed balance record | feed type; source; dry matter or as-fed basis; quantity; moisture; animal class; feeding period | invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record. Convert to dry matter where needed; allocate by animal-days, live weight, or documented ration group. | kg as-fed and kg dry matter | daily, batch, month, or feeding period | rearing cycle or herd maintenance period | farm, pasture, housing unit, or animal class | per 1 kg reference flow | invoice, feed analysis, inventory reconciliation, pasture record |
+| cp_water_records | rearing_and_husbandry | drinking and husbandry water | water meter, tank fill, pump, well, or use estimate record | source; volume; period; animal class; use type; allocation method | meter reading, pump log, water invoice, tank record, or documented estimate. Sum by source and convert to kg where needed; allocate by animal-days or live weight. | L, m3, or kg | daily, month, batch, or reporting period | rearing cycle | water source, housing unit, pasture, or animal lot | per 1 kg reference flow | meter calibration, pump log, water invoice, documented estimate |
+| cp_bedding_and_housing_records | rearing_and_husbandry | bedding and housing materials | bedding purchase, issue, or replacement record | material type; quantity; moisture where relevant; replacement frequency; housing unit; fate | invoice, stock issue log, housing operation record, or bedding balance. Sum bedding input and assign to manure or waste route where relevant. | kg | per delivery, replacement, or reporting period | rearing cycle | housing unit or animal lot | per 1 kg reference flow | invoice, inventory log, housing record |
+| cp_veterinary_and_health_records | rearing_and_husbandry | veterinary and animal health inputs | treatment, vaccine, medicine, disinfectant, or identification record | product; active ingredient if applicable; dose; item count; treated animals; date; reason | veterinary log, invoice, product label, treatment certificate, or farm health record. Sum product amount by animal lot and normalize to live-weight output when material. | kg, L, dose, item, or product-specific unit | per treatment event or reporting period | rearing cycle | animal lot or farm | per 1 kg reference flow | veterinary record, invoice, treatment log, product label |
+| cp_energy_records | rearing_and_husbandry | farm energy | electricity, fuel, equipment, or service energy record | carrier; quantity; meter or invoice id; operation; period; allocation method | utility bill, meter reading, fuel invoice, equipment log, or telematics. Convert to MJ or kWh and allocate to live-ass production using documented basis. | kWh, MJ, L, or kg fuel | month, batch, or operation | rearing cycle | farm, housing unit, pump, feed system, or manure system | per 1 kg reference flow | invoice, meter record, fuel log, equipment record |
+| cp_manure_and_excreta_records | manure_and_excreta_management | manure, urine, bedding, and excreta | manure collection, storage, grazing, field application, transfer, or treatment record | animal class; manure-management system; mass or volume; dry matter; volatile solids; N content where available; storage duration; climate or temperature; fate | scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket. Reconcile manure generated, stored, treated, deposited, transferred, sold, or disposed; calculate emissions by declared method. | kg wet mass, kg dry matter, kg VS, kg N, m3 | daily, batch, storage cycle, application event, or reporting period | rearing cycle and manure storage period | housing, yard, pasture, storage, field, or transfer point | per 1 kg reference flow | manure analysis, storage log, transfer ticket, application record, IPCC or EMEP method documentation |
+| cp_mortality_and_cull_records | stock_entry_and_breeding_basis; rearing_and_husbandry | mortality and non-marketable culls | animal death, cull, disposal, or rendering record | animal id or lot; date; age class; estimated live weight or carcass mass; cause category when available; fate | farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record. Sum mortality and cull mass by fate and normalize to live-weight output. | head and kg | per event or reporting period | rearing cycle | farm or animal lot | per 1 kg reference flow | veterinary note, disposal ticket, mortality log |
+| cp_land_and_housing_records | stock_entry_and_breeding_basis; rearing_and_husbandry | land occupation and housing area | pasture, yard, housing, or GIS area record | area; duration; animal class; stocking period; housing or grazing system | GIS record, pasture map, farm record, housing plan, or stocking log. Multiply area by occupation duration and allocate by animal-days or live weight. | ha a, m2 a, ha, or m2 | season, month, or rearing cycle | rearing cycle | pasture, yard, housing unit, or farm | per 1 kg reference flow | GIS file, farm map, stocking log |
+| cp_gate_handling_and_transport_records | farm_gate_handling_and_delivery | handling and delivery | pre-sale holding, loading, quarantine, carrier, or transport record | gate; holding duration; live weight; route; distance; vehicle; fuel; electricity; carrier invoice; tonne-km | dispatch note, carrier invoice, route log, fuel log, or meter record. Normalize handling and route-specific energy to delivered kg live weight. | kg live weight, km, tonne-km, L fuel, kWh, MJ | per shipment or handling period | delivery period | declared gate, holding area, and delivery route | per 1 kg reference flow | dispatch record, carrier invoice, route record, fuel or energy record |
 
 ### Calculation Rules
 
@@ -739,6 +768,7 @@ Preferred hierarchy:
 | calculate_manure_nh3 | manure ammonia | apply declared EMEP/EEA or regional ammonia method using manure nitrogen, housing, storage, field application, grazing deposition, and climate or management data where required | cp_manure_and_excreta_records | kg NH3 per reference output | `emep-eea-2023-manure-management` |
 | calculate_energy_co2 | farm energy fossil CO2 | energy or fuel quantity multiplied by declared emission factor and normalized to live-weight output | cp_energy_records; cp_gate_handling_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_breeding_basis | breeding herd burdens | allocate breeding herd maintenance burdens to marketable live-ass output using documented herd output basis when breeding herd is inside scope | cp_stock_entry_records; cp_feed_and_forage_records; cp_live_weight_records | breeding-basis burden per kg live-weight output |  |
+| `calc_route_output` | Reference quantity and route selection | Use marketable_live_ass_at_farm_gate for farm release. For included handling or delivery use declared_transferred_live_ass at transfer. Reconcile actual live weights at both gates. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

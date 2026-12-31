@@ -35,11 +35,11 @@ The factory-gate result does not represent installation, distribution, operation
 | How much | One accepted item, represented by its measured net product mass in kg |
 | How well | Conforms to the declared equipment subtype, rated cooling and/or heating capacity, temperature class, electrical supply, refrigerant species and factory charge, and final acceptance-test criteria |
 | How long or cycle | One factory-gate production and acceptance cycle; operation over service life is excluded |
-| reference_flow_link | The output `finished_equipment` is the sole quantitative reference for all foreground exchanges |
+| reference_flow_link | `finished_equipment` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Actual net mass in kg of one accepted equipment item |
+| Reference amount | M |
 | Reference product flow | Refrigerating and freezing equipment and heat pumps, except household type equipment `0c1bef08-e0fc-465a-aff0-c3a43837edbc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The factory-gate result does not represent installation, distribution, operation
 | Required qualifiers | equipment subtype and model or production family; rated cooling and/or heating capacity with test standard and conditions; operating temperature class; refrigerant species and factory charge; heat-source and heat-sink configuration; electrical supply; net product mass; installation configuration; factory-gate geography; production period; packaging status |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The exact TianGong product identity is mass-based; item count is descriptive and must be accompanied by the measured mass of the accepted item.
+
+Product and gate — The output `finished_equipment` is the sole quantitative reference for all foreground exchanges
+
+Quantity basis — Actual net mass in kg of one accepted equipment item
 
 ## 4. Measurement and Unit Rules
 
@@ -57,6 +61,7 @@ When constructing a foreground data package, every required qualifier must be de
 | `electricity_energy` | `manufacturing_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve the metered kWh record and convert only for projection using 1 kWh = 3.6 MJ; document meter boundary, allocation driver, voltage level, geography, and grid contract. |
 | `refrigerant_species_balance` | Refrigerant inputs and factory refrigerant emissions | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Keep every refrigerant species or blend in a separate row and close the model-period mass balance from opening stock, receipts, closing stock, charged product, recovery, returns, and measured or calculated loss; never substitute one refrigerant for another. |
 | `gas_reference_conditions` | `gaseous_nitrogen_test_gas` and `helium_test_gas` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | If the source record is volumetric, retain temperature and pressure and convert to mass only with a supplier certificate or documented density at matching reference conditions. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -98,13 +103,15 @@ When constructing a foreground data package, every required qualifier must be de
 
 Carbon-steel sheet crosses the factory boundary when cut or formed into panels, frames, bases, tanks, or brackets for the modeled item.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Carbon-steel sheet
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net issued mass attributable to one accepted item from stock issues, cut plans, or the model-specific BOM; include this row only when carbon-steel sheet is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -113,13 +120,15 @@ Carbon-steel sheet crosses the factory boundary when cut or formed into panels, 
 
 Aluminium sheet crosses the factory boundary when incorporated into casings, panels, fins, or other model-specific parts.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Record BOM or stock-issue mass per accepted item; include only when aluminium sheet is incorporated.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources:
@@ -128,13 +137,15 @@ Aluminium sheet crosses the factory boundary when incorporated into casings, pan
 
 Copper tubing crosses the factory boundary as refrigerant or hydraulic circuit tubing incorporated into the item.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Copper tubing `0d80f4b8-8f26-4eee-8b81-df499c4c9dff`
 - Flow property / unit: Mass / kg
 - Amount rule: Record model-specific BOM, measured issue, or length converted with documented tube dimensions and density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -143,13 +154,15 @@ Copper tubing crosses the factory boundary as refrigerant or hydraulic circuit t
 
 The complete hermetic compressor is recorded as a purchased component only for models that incorporate this compressor type.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Hermetic refrigeration compressor `a2a3427c-5d93-494b-a1fd-bcab42fea432`
 - Flow property / unit: Mass / kg
 - Amount rule: Sum verified supplier masses for the quantity installed in one accepted item; do not use this row for semi-hermetic, open, or other compressor types.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -158,13 +171,15 @@ The complete hermetic compressor is recorded as a purchased component only for m
 
 A purchased finned heat exchanger crosses the boundary when installed as a complete coil or exchanger assembly.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Finned heat exchanger
 - Flow property / unit: Mass / kg
 - Amount rule: Sum supplier-certified or receiving masses for finned heat exchangers installed in one accepted item; include only for purchased complete exchangers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -173,13 +188,15 @@ A purchased finned heat exchanger crosses the boundary when installed as a compl
 
 A purchased electric axial fan crosses the boundary when installed for air movement in the modeled item.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Electric axial fan
 - Flow property / unit: Mass / kg
 - Amount rule: Sum supplier-certified or receiving masses for electric axial fans installed in one accepted item; include only for this fan type.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -188,13 +205,15 @@ A purchased electric axial fan crosses the boundary when installed for air movem
 
 The electronic control unit is recorded as a purchased component when incorporated into the declared model.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Electronic control unit `ff5a65c8-7726-48b4-b794-6bacd21ab77e`
 - Flow property / unit: Mass / kg
 - Amount rule: Sum supplier-certified or BOM masses for the control units installed in one accepted item.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources: `epd-international-25543`
@@ -203,13 +222,15 @@ The electronic control unit is recorded as a purchased component when incorporat
 
 Rigid polyurethane insulation foam crosses the factory boundary when incorporated into insulated panels, tanks, cabinets, or piping.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Rigid polyurethane insulation foam
 - Flow property / unit: Mass / kg
 - Amount rule: Record the cured foam mass incorporated per accepted item from BOM, dispensing records, or panel supplier declarations; include only when this insulation is present.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
 - Sources:
@@ -218,13 +239,15 @@ Rigid polyurethane insulation foam crosses the factory boundary when incorporate
 
 Purchased electricity crosses the factory boundary for attributable cutting, forming, brazing, assembly, evacuation, testing, and supporting operations.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Allocate metered electricity to accepted model output using submetering or a documented causal driver; convert retained kWh records using `electricity_energy`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_electricity`
 - Sources:
@@ -241,13 +264,15 @@ Purchased electricity crosses the factory boundary for attributable cutting, for
 
 Segregated steel offcuts and rejected steel parts leave the assembly process as waste when generated on site.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Steel scrap `b973529f-a945-4cb9-9600-ecbcc745a4c6`
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured steel scrap generated and removed from the modeled production boundary per accepted item; include only for in-house steel preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_scrap_records`
 - Sources:
@@ -256,13 +281,15 @@ Segregated steel offcuts and rejected steel parts leave the assembly process as 
 
 Segregated aluminium offcuts and rejected aluminium parts leave the assembly process as waste when generated on site.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured aluminium scrap generated and removed from the modeled production boundary per accepted item; include only for in-house aluminium preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_scrap_records`
 - Sources:
@@ -271,13 +298,15 @@ Segregated aluminium offcuts and rejected aluminium parts leave the assembly pro
 
 Segregated copper-tube offcuts and rejected copper parts leave the assembly process as waste when generated on site.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Copper Scrap `4fbbb5f1-560a-4052-ba0c-652c5dfc282e`
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured copper scrap generated and removed from the modeled production boundary per accepted item; include only for in-house copper preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_scrap_records`
 - Sources:
@@ -294,13 +323,15 @@ Segregated copper-tube offcuts and rejected copper parts leave the assembly proc
 
 Gaseous nitrogen crosses the boundary when consumed for circuit pressurization, purging, or leak testing.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Gaseous nitrogen test gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record cylinder or bulk-stock withdrawal less measured recovery per accepted item; include only when gaseous nitrogen is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_materials`
 - Sources: `epd-international-25543`
@@ -309,13 +340,15 @@ Gaseous nitrogen crosses the boundary when consumed for circuit pressurization, 
 
 Helium crosses the boundary when consumed as a tracer gas for leak detection.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Helium test gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record cylinder or bulk-stock withdrawal less measured recovery per accepted item; include only when helium leak testing is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_materials`
 - Sources: `epd-international-25543`
@@ -324,13 +357,15 @@ Helium crosses the boundary when consumed as a tracer gas for leak detection.
 
 Process water crosses the boundary only when consumed in factory hydraulic testing, cleaning, or wet commissioning included in the declared route.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered or batch-accounted water entering included operations, net of separately measured recirculation; do not use this row for cooling water or discharged wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_materials`
 - Sources:
@@ -339,13 +374,15 @@ Process water crosses the boundary only when consumed in factory hydraulic testi
 
 R410A crosses the boundary as a product input only for equipment factory-charged with this blend.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Refrigerant R410A `7d38fb13-97b6-4c65-a866-0d89444afbe4`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the R410A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -354,13 +391,15 @@ R410A crosses the boundary as a product input only for equipment factory-charged
 
 R404A crosses the boundary as a product input only for equipment factory-charged with this blend.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Refrigerant, R404A `33db0143-ba65-4036-a57b-e32dcdecb779`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the R404A mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -369,13 +408,15 @@ R404A crosses the boundary as a product input only for equipment factory-charged
 
 R134a crosses the boundary as a product input only for equipment factory-charged with this refrigerant.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Refrigerant R134a `1ed335ef-341f-46cc-be90-6bf805244f28`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the R134a mass retained in the accepted item, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -384,13 +425,15 @@ R134a crosses the boundary as a product input only for equipment factory-charged
 
 Refrigerant-grade propane crosses the boundary only for equipment factory-charged with R290.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Propane `9c0d706a-c414-4afb-ad0c-4777c4072311`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the refrigerant-grade R290 mass retained in the accepted item, including declared purity, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -399,13 +442,15 @@ Refrigerant-grade propane crosses the boundary only for equipment factory-charge
 
 Refrigerant-grade carbon dioxide crosses the boundary only for equipment factory-charged with R744.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Refrigerant-grade carbon dioxide (R744)
 - Flow property / unit: Mass / kg
 - Amount rule: Record the R744 mass retained in the accepted item, including declared purity and supply state, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `jrc91168-commercial-refrigeration`; `eu-2024-573-fgas`
@@ -414,13 +459,15 @@ Refrigerant-grade carbon dioxide crosses the boundary only for equipment factory
 
 Anhydrous refrigerant-grade ammonia crosses the boundary only for equipment factory-charged with R717.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Ammonia `9874382d-672c-4601-a3ce-9a4ae21e663b`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the anhydrous refrigerant-grade R717 mass retained in the accepted item, including declared purity, reconciled to the species-specific factory mass balance; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `eu-2024-573-fgas`
@@ -441,13 +488,15 @@ Anhydrous refrigerant-grade ammonia crosses the boundary only for equipment fact
 
 R410A is recorded as an elementary output only when a species-specific factory mass balance demonstrates an unrecovered atmospheric loss.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Refrigerant R410A to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate non-negative R410A loss from the closed factory mass balance after charge, recovery, returns, and closing stock; do not include upstream refrigerant-production emissions or substitute constituent emissions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
 - Sources: `eu-2024-573-fgas`
@@ -462,13 +511,15 @@ R410A is recorded as an elementary output only when a species-specific factory m
 
 Corrugated-board boxes cross the boundary as release packaging when supplied with the declared factory-gate item.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual packaging BOM or scale mass attributable to one released item; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
 - Sources: `epd-international-25543`
@@ -477,13 +528,15 @@ Corrugated-board boxes cross the boundary as release packaging when supplied wit
 
 A EURO-format wooden pallet crosses the boundary when shipped with the item and is not a reusable factory fixture.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Wooden pallet (EURO) `96b2b9ac-cfb6-46bf-8ad1-c056e338950a`
 - Flow property / unit: Mass / kg
 - Amount rule: Record pallet mass divided by the actual number of released items carried; otherwise mark not applicable and disclose reusable pooling separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
 - Sources: `epd-international-25543`
@@ -492,13 +545,15 @@ A EURO-format wooden pallet crosses the boundary when shipped with the item and 
 
 Low-density polyethylene film crosses the boundary when used to wrap or protect the released item.
 
+Source basis — per one accepted equipment item.
+
 - Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
 - Amount rule: Record packaging BOM, roll-consumption, or scale mass attributable to one released item; otherwise mark not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
 - Sources: `epd-international-25543`
@@ -515,13 +570,15 @@ Low-density polyethylene film crosses the boundary when used to wrap or protect 
 
 The complete accepted item leaves the foreground manufacturing boundary as the reference product after required final tests and release disposition.
 
+Output measurement — Record the measured or auditable BOM-derived net mass of one accepted item and reconcile it to the declared item count and packaging exclusion. Source basis — one accepted equipment item.
+
 - Selected flow: Refrigerating and freezing equipment and heat pumps, except household type equipment `0c1bef08-e0fc-465a-aff0-c3a43837edbc`
 - Flow property / unit: Mass / kg
-- Amount rule: Record the measured or auditable BOM-derived net mass of one accepted item and reconcile it to the declared item count and packaging exclusion.
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one accepted equipment item
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_record`
 - Sources: `un-cpc-3-0-structure-2025`; `epd-international-25543`
@@ -545,13 +602,14 @@ The complete accepted item leaves the foreground manufacturing boundary as the r
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_preparation_and_assembly` | Structural materials and incorporated components | Model BOM, purchase specification, goods receipt, stock issue, cut plan | model, part number, material specification, quantity, unit mass, issued mass, incorporated mass, supplier | Reconcile approved BOM to production-order issues and supplier mass evidence | kg | Each model revision and production order | Representative production period, normally at least 12 consecutive months or the complete shorter campaign | Reporting factory | Sum conforming incorporated quantities and attributable issues; normalize to accepted items | Approved BOM revision, supplier datasheet or invoice, stock ledger, production-order reconciliation |
-| `cp_factory_electricity` | `component_preparation_and_assembly` | Manufacturing electricity | Main/submeter readings, interval data, production hours | meter id, opening and closing reading, kWh, area or machine, model output, downtime | Submeter preferred; otherwise reconcile site bill and allocate with a causal operating driver | kWh retained; MJ projected | Monthly or finer | Same representative period as production output | Reporting factory and included production areas | Subtract excluded loads, allocate included load, divide by accepted items, convert at 3.6 MJ/kWh | Calibrated meter record, utility invoice, reconciliation and allocation worksheet |
-| `cp_scrap_records` | `component_preparation_and_assembly` | Segregated steel, aluminium, and copper scrap | Weigh ticket, bin log, recycler receipt | material, gross and tare mass, date, production area, disposition | Weigh each segregated stream and reconcile opening/closing bin inventory | kg | Each removal, aggregated monthly | Same representative period as production output | Reporting factory | Sum net generated mass by material and normalize to accepted items | Calibrated scale or external weighbridge ticket and recycler receipt |
-| `cp_test_materials` | `refrigerant_circuit_charging_and_test` | Nitrogen, helium, and process water | Cylinder/bulk inventory, meter, batch test log | medium, purity, opening stock, receipts, closing stock, recovered amount, reference conditions, water meter | Close medium-specific stock balance and link use to tested serial numbers | kg | Each batch, cylinder change, or meter period | Same representative period as tested accepted output | Charging and test stations | Net consumed mass divided by accepted tested items; retain gas conversion evidence | Cylinder certificate, calibrated meter, recovery log, test record |
-| `cp_refrigerant_balance` | `refrigerant_circuit_charging_and_test` | Refrigerant charge and factory loss by species | Refrigerant stock, receipt, charging-machine, recovery, return, and serial charge logs | species, blend designation, purity, opening stock, receipts, closing stock, charged mass, recovered mass, returned mass, serial number | Close a separate mass balance for each refrigerant species or blend | kg | Each charging event with monthly closure | Same representative period as charged accepted output | All factory storage and charging points | Charged product mass is the accepted serial charge; loss is balance residual after recovery and returns, never below zero without investigation | Calibrated charging equipment, purchase/return records, recovery logs, signed balance worksheet |
-| `cp_packaging_bom` | `final_packaging_and_release` | Corrugated boxes, EURO pallets, and LDPE film | Packaging BOM, issue record, scale record | packaging type, material, unit mass, issued quantity, reusable status, items per pallet | Reconcile issued packaging to released serial numbers and weigh representative packs | kg | Each packaging design revision and production order | Same representative period as released output | Reporting factory dispatch boundary | Sum packaging supplied with one item; allocate shared pallet by actual item count | Approved packaging specification, scale record, issue and dispatch reconciliation |
+| `cp_component_bom` | `component_preparation_and_assembly` | Structural materials and incorporated components | Model BOM, purchase specification, goods receipt, stock issue, cut plan | model, part number, material specification, quantity, unit mass, issued mass, incorporated mass, supplier | Reconcile approved BOM to production-order issues and supplier mass evidence. Sum conforming incorporated quantities and attributable issues; normalize to accepted items | kg | Each model revision and production order | Representative production period, normally at least 12 consecutive months or the complete shorter campaign | Reporting factory | per reference flow | Approved BOM revision, supplier datasheet or invoice, stock ledger, production-order reconciliation |
+| `cp_factory_electricity` | `component_preparation_and_assembly` | Manufacturing electricity | Main/submeter readings, interval data, production hours | meter id, opening and closing reading, kWh, area or machine, model output, downtime | Submeter preferred; otherwise reconcile site bill and allocate with a causal operating driver. Subtract excluded loads, allocate included load, divide by accepted items, convert at 3.6 MJ/kWh | kWh retained; MJ projected | Monthly or finer | Same representative period as production output | Reporting factory and included production areas | per reference flow | Calibrated meter record, utility invoice, reconciliation and allocation worksheet |
+| `cp_scrap_records` | `component_preparation_and_assembly` | Segregated steel, aluminium, and copper scrap | Weigh ticket, bin log, recycler receipt | material, gross and tare mass, date, production area, disposition | Weigh each segregated stream and reconcile opening/closing bin inventory. Sum net generated mass by material and normalize to accepted items | kg | Each removal, aggregated monthly | Same representative period as production output | Reporting factory | per reference flow | Calibrated scale or external weighbridge ticket and recycler receipt |
+| `cp_test_materials` | `refrigerant_circuit_charging_and_test` | Nitrogen, helium, and process water | Cylinder/bulk inventory, meter, batch test log | medium, purity, opening stock, receipts, closing stock, recovered amount, reference conditions, water meter | Close medium-specific stock balance and link use to tested serial numbers. Net consumed mass divided by accepted tested items; retain gas conversion evidence | kg | Each batch, cylinder change, or meter period | Same representative period as tested accepted output | Charging and test stations | per reference flow | Cylinder certificate, calibrated meter, recovery log, test record |
+| `cp_refrigerant_balance` | `refrigerant_circuit_charging_and_test` | Refrigerant charge and factory loss by species | Refrigerant stock, receipt, charging-machine, recovery, return, and serial charge logs | species, blend designation, purity, opening stock, receipts, closing stock, charged mass, recovered mass, returned mass, serial number | Close a separate mass balance for each refrigerant species or blend. Charged product mass is the accepted serial charge; loss is balance residual after recovery and returns, never below zero without investigation | kg | Each charging event with monthly closure | Same representative period as charged accepted output | All factory storage and charging points | per reference flow | Calibrated charging equipment, purchase/return records, recovery logs, signed balance worksheet |
+| `cp_packaging_bom` | `final_packaging_and_release` | Corrugated boxes, EURO pallets, and LDPE film | Packaging BOM, issue record, scale record | packaging type, material, unit mass, issued quantity, reusable status, items per pallet | Reconcile issued packaging to released serial numbers and weigh representative packs. Sum packaging supplied with one item; allocate shared pallet by actual item count | kg | Each packaging design revision and production order | Same representative period as released output | Reporting factory dispatch boundary | per reference flow | Approved packaging specification, scale record, issue and dispatch reconciliation |
 | `cp_acceptance_record` | `final_packaging_and_release` | Finished equipment reference product | Serial, model, net-mass, performance, electrical and release records | serial, model, subtype, capacity, test standard and conditions, temperature class, electrical supply, refrigerant, charge, net mass, acceptance status, release date | Link calibrated final-test results and mass record to each accepted serial or statistically controlled model family | item and kg | Each accepted item | Same representative period as all input records | Final test and dispatch gate | Count accepted items and report measured or BOM-reconciled net mass per item | Signed acceptance record, calibrated test result, scale or controlled BOM, nonconformance disposition |
+| `cp_accepted_unit_mass` | `final_packaging_and_release` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or the auditable model-specific bill of materials. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -562,6 +620,8 @@ The complete accepted item leaves the foreground manufacturing boundary as the r
 | `calc_refrigerant_charge` | Refrigerant input rows | Sum verified charge retained in accepted serials for each refrigerant separately and divide by accepted charged items of that design. | serial charge logs; accepted charged item count | refrigerant charge in kg per accepted item | `eu-2015-1095-professional-refrigeration`; `eu-2024-573-fgas` |
 | `calc_refrigerant_loss` | `r410a_emission_to_air` | loss = opening stock + receipts − closing stock − accepted product charge − recovered mass − returned mass; investigate negative or unexplained balances and report only demonstrated non-negative atmospheric loss. | stock, receipts, charges, recovery, returns | R410A emitted to air in kg per accepted item | `eu-2024-573-fgas` |
 | `calc_scrap_by_material` | Metal scrap outputs | For each metal separately, generated scrap = outbound scrap + closing on-site scrap − opening on-site scrap; normalize to accepted items after model attribution. | material-specific bin inventory and outbound weights | waste mass by metal per accepted item |  |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive accepted count for the same configuration for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per M kg reference flow |  |
 
 ### Data Quality Requirements
 

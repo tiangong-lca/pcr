@@ -35,11 +35,13 @@ The PCR is not a default inventory. Seed, nutrient, water, crop-protection, ener
 | How much | 1,000 kg |
 | How well | Product is not seed or sweet sorghum; moisture content, foreign matter or grade, and included conditioning are declared |
 | How long or cycle | One declared crop cycle; the data period shall include the full rotation cycle when rotation materially affects inputs, yield, residues, or soil emissions |
-| reference_flow_link | The final included foreground process shall provide exactly 1,000 kg of the Tiangong product flow stated below |
+| reference_flow_link | `farm_gate_sorghum` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ The PCR is not a default inventory. Seed, nutrient, water, crop-protection, ener
 | Required qualifiers | geography; field or farm scope; crop year or season; cultivar or species; rainfed or irrigated route; rotation and prior land use; harvested area; harvest yield; harvest moisture; reference moisture; included cleaning, drying, or storage; residue fate; co-product allocation method |
 
 When constructing a foreground data package, all required qualifiers shall be present in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The final included foreground process shall provide exactly 1,000 kg of the Tiangong product flow stated below
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +104,14 @@ When constructing a foreground data package, all required qualifiers shall be pr
 
 Record purchased or retained sowing seed entering the field process. The selected Tiangong flow is explicitly the seed product and is not the reference product.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Sorghum, seed `0ad65fec-228e-47cf-8d8d-6d00f56c18ed`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of viable seed sown, including re-sowing, allocated to the harvested area represented by the data package
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -114,12 +120,14 @@ Record purchased or retained sowing seed entering the field process. The selecte
 
 Record each product separately with formulation, nutrient content, application rate, placement, and timing. Select the exact Tiangong product flow for the reported formulation; no universal fertilizer UUID is prescribed by this PCR.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Product-specific fertilizer, manure, lime, urea, or soil-amendment flow selected for the foreground record
 - Flow property / unit: Mass / kg product and kg nutrient
 - Amount rule: Measured purchased and applied product mass, nutrient analysis, and field allocation; include unused returns and losses separately where material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -129,12 +137,14 @@ Record each product separately with formulation, nutrient content, application r
 
 Record herbicides, insecticides, fungicides, biological controls, and seed treatments separately by formulated product and active ingredient when applied.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Product-specific crop-protection flow; generic Pesticide `23a65bba-3eb5-406c-ad26-6841bd151f9c` is a fallback identity only when no exact formulation flow exists
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: Measured formulated-product amount applied and active-ingredient content, including repeat applications
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -144,12 +154,14 @@ Record herbicides, insecticides, fungicides, biological controls, and seed treat
 
 Record irrigation withdrawals and deliveries when the route is irrigated; keep source, withdrawal point, delivery point, and losses distinguishable.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Irrigation water `7b6bcebb-c84d-46b1-9568-1c1c9c6c8701`
 - Flow property / unit: Mass / kg, with raw metered m3 retained
 - Amount rule: Metered or otherwise documented irrigation water delivered to the represented field, with conversion and conveyance boundary declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -159,12 +171,14 @@ Record irrigation withdrawals and deliveries when the route is irrigated; keep s
 
 Record diesel consumed by directly controlled cultivation and harvest machinery. Do not also add direct combustion emissions when the linked combustion dataset already contains them.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg, with purchased L retained where applicable
 - Amount rule: Measured fuel issue, purchase, or machine-use record allocated to the represented field operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -173,12 +187,14 @@ Record diesel consumed by directly controlled cultivation and harvest machinery.
 
 Record electricity, other fuels, and contracted machinery energy separately when used by irrigation, field operations, or harvest.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Energy-carrier-specific Tiangong product flow matching the foreground record
 - Flow property / unit: Energy or delivered product property / kWh, MJ, kg, or L
 - Amount rule: Metered, invoiced, or equipment-log amount by energy carrier and operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_inputs`
@@ -195,12 +211,14 @@ Record electricity, other fuels, and contracted machinery energy separately when
 
 Record gross and marketable harvested grain and moisture. This row carries the reference amount only when field cultivation is the final included foreground process.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured harvested mass adjusted only through the declared dry-matter-conserving moisture calculation; set final output to 1,000 kg when no later foreground process is included
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvest_outputs`
@@ -209,12 +227,14 @@ Record gross and marketable harvested grain and moisture. This row carries the r
 
 Record straw, stover, panicles, or other harvested biomass only when removed from the field or managed as a co-product. Biomass retained or incorporated on the field remains in residue-management and emission calculations.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Site-specific sorghum residue or biomass flow; no universal UUID is selected
 - Flow property / unit: Mass / kg wet and kg dry matter
 - Amount rule: Measured or calculated removed biomass by use and destination, with moisture and nutrient content retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvest_outputs`
@@ -226,12 +246,14 @@ Record straw, stover, panicles, or other harvested biomass only when removed fro
 
 Record destroyed grain, collected contaminated material, packaging, and other waste only when it crosses the field-process boundary; retain destination and treatment route.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Waste-specific Tiangong flow matching the recorded material and treatment destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste mass by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvest_outputs`
@@ -242,12 +264,14 @@ Record destroyed grain, collected contaminated material, packaging, and other wa
 
 Calculate direct and indirect N2O from applicable synthetic and organic N inputs, crop-residue N, mineralization terms, volatilization, and leaching or runoff according to the declared IPCC tier or a justified regional method.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: nitrous oxide `29061478-6556-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg N2O
 - Amount rule: Apply the declared IPCC or reviewed regional equations to collected N activity data, retain N2O-N intermediate results, and convert N2O-N to N2O with 44/28
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: N input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_emission_activity`
@@ -266,12 +290,14 @@ Calculate direct and indirect N2O from applicable synthetic and organic N inputs
 
 Record ammonia or other volatilized N needed by the chosen direct and indirect emission method without duplicating background fertilizer-manufacturing emissions.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: ammonia `08a91e70-3ddc-11dd-96ae-0050c2490048`
 - Flow property / unit: Mass / kg NH3 or kg N, as required by the selected method
 - Amount rule: Calculate from collected N application by fertilizer or amendment type using the declared method and partitioning factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: N input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_emission_activity`
@@ -281,12 +307,14 @@ Record ammonia or other volatilized N needed by the chosen direct and indirect e
 
 Record nitrogen leaching and runoff only where the declared method and site conditions indicate that the pathway occurs.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Compartment-specific nitrogen or nitrate elementary flow selected for the receiving water compartment
 - Flow property / unit: Mass / kg N or kg nitrate, with species basis declared
 - Amount rule: Calculate from collected N activity data and the declared leaching or runoff method; preserve the conversion between N and chemical-species mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: N input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_emission_activity`
@@ -296,12 +324,14 @@ Record nitrogen leaching and runoff only where the declared method and site cond
 
 Record CO2 from lime and urea application when those products are used and the chosen inventory method requires the pathway.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Compartment-specific carbon dioxide elementary flow selected for the declared method
 - Flow property / unit: Mass / kg CO2
 - Amount rule: Calculate from collected lime and urea application by product type using the declared IPCC or reviewed regional method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_emission_activity`
@@ -317,13 +347,15 @@ Record CO2 from lime and urea application when those products are used and the c
 
 Record the internal transfer from field cultivation and any separately sourced grain. Separately sourced grain remains visible with its own upstream dataset.
 
+Source basis — per 1,000 kg final reference product.
+
 - Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured incoming mass, moisture, and source lot before cleaning, drying, or storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg final reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_balance`
 
@@ -331,13 +363,15 @@ Record the internal transfer from field cultivation and any separately sourced g
 
 Record each electricity, fuel, and heat carrier used for cleaning, conveying, drying, aeration, and storage.
 
+Source basis — per 1,000 kg conditioned sorghum output.
+
 - Selected flow: Energy-carrier-specific Tiangong product flow matching the foreground record
 - Flow property / unit: Energy or delivered product property / kWh, MJ, kg, or L
 - Amount rule: Metered, invoiced, or equipment-log amount by operation and energy carrier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conditioned sorghum output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_balance`
 - Sources: `fao-leap-feed-2016`; `icrisat-sorghum-handbook-2020`
@@ -354,12 +388,18 @@ Record each electricity, fuel, and heat carrier used for cleaning, conveying, dr
 
 This is the reference product when on-farm post-harvest conditioning is included.
 
+Source basis — 1,000 kg final reference product.
+
+Measurement basis — Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Sorghum, other `ff8b6c96-9f97-4952-8832-abfbc4295b65`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1,000 kg net output at the declared reference moisture and cleanliness or grade
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg final reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Reference-flow conformance interval
@@ -377,13 +417,15 @@ This is the reference product when on-farm post-harvest conditioning is included
 
 Record removed foreign matter, screenings, spoiled grain, dust collected as waste, and packaging waste separately by destination; saleable co-products remain product outputs.
 
+Source basis — per 1,000 kg conditioned sorghum output.
+
 - Selected flow: Waste-specific Tiangong flow matching the material and destination
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or mass-balance-calculated output by type, moisture, and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned sorghum output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_balance`
 
@@ -393,13 +435,15 @@ Record removed foreign matter, screenings, spoiled grain, dust collected as wast
 
 Calculate water removed from the measured incoming and outgoing grain moisture balance; do not count it as product loss.
 
+Source basis — per 1,000 kg conditioned sorghum output.
+
 - Selected flow: Compartment-appropriate water or water-vapour elementary flow when required by the dataset convention
 - Flow property / unit: Mass / kg water
 - Amount rule: Dry-matter-conserving difference between incoming and outgoing grain water plus separately measured water releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conditioned sorghum output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_balance`
 
@@ -419,10 +463,10 @@ Calculate water removed from the measured incoming and outgoing grain moisture b
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_field_inputs` | `field_cultivation` | seed, fertilizers, amendments, crop protection, irrigation, fuel, electricity, and other field energy | invoices, issue logs, application logs, meter readings, machinery logs | field_id; operation; date; product_id; formulation; nutrient_or_active_content; quantity; raw_unit; treated_area; irrigation_source; meter_start; meter_end; equipment | Reconcile purchase, stock, application, meter, and machinery records to each represented field and crop cycle | kg; kg nutrient; kg active ingredient; m3; L; kWh; MJ; ha | Each application or operation | Full crop cycle and full rotation period where material | All fields and directly controlled operations represented by the package | Sum by field, product, and operation; convert only with documented factors; normalize after yield and allocation are resolved | invoices; calibrated-meter records; application logs; equipment logs; stock reconciliation |
-| `cp_harvest_outputs` | `field_cultivation` | harvested grain, residues, co-products, and field waste | weighbridge tickets, yield monitor, moisture tests, area records, destination logs | field_id; harvest_date; harvested_area; gross_mass; marketable_mass; moisture; residue_mass; residue_moisture; destination; waste_mass | Reconcile harvested mass and area across all represented fields and retain moisture by lot | kg; kg dry matter; fraction moisture; ha | Each harvest lot | Complete harvest for the represented crop cycle | All represented fields and storage-transfer points | Sum by lot and field; conserve dry matter for moisture conversion; retain excluded and lost masses | scale calibration; moisture-method record; ticket or yield-monitor export; destination evidence |
-| `cp_emission_activity` | `field_cultivation` | managed-soil N2O, volatilization, leaching or runoff, and lime or urea CO2 | nutrient applications, residue records, soil and climate data, method parameters | N_by_source; application_date; fertilizer_type; organic_N; residue_dry_mass; residue_N_content; lime_type_mass; urea_mass; soil_class; climate_class; leaching_condition; factor_id | Assemble activity data from `cp_field_inputs` and `cp_harvest_outputs`; select one declared IPCC tier or reviewed regional method and retain every factor | kg N; kg product; kg dry matter; kg C; dimensionless factors | Each activity event, aggregated once per crop cycle | Full crop cycle and method-required lag or rotation period | All represented managed fields | Apply equations once per pathway; retain N2O-N before 44/28 conversion and prevent overlap between direct and indirect terms | source records; factor table and version; formula workbook or reproducible calculation; reviewer check |
-| `cp_postharvest_balance` | `on_farm_postharvest` | incoming grain, conditioned grain, energy, screenings, waste, and water removal | scale tickets, moisture tests, meters, fuel and heat logs, storage records | lot_id; input_mass; input_moisture; output_mass; output_moisture; screenings_mass; reject_mass; energy_carrier; energy_amount; storage_days; destination | Maintain lot-level input-output, moisture, and energy balance for each included operation | kg; fraction moisture; kWh; MJ; L; day | Each lot and meter period | All included conditioning and storage before farm gate | All on-farm equipment and stores represented by the package | Conserve dry matter, sum energy by carrier and operation, and normalize to final output | calibrated scales and moisture meter; utility or fuel records; lot reconciliation; storage log |
+| `cp_field_inputs` | `field_cultivation` | seed, fertilizers, amendments, crop protection, irrigation, fuel, electricity, and other field energy | invoices, issue logs, application logs, meter readings, machinery logs | field_id; operation; date; product_id; formulation; nutrient_or_active_content; quantity; raw_unit; treated_area; irrigation_source; meter_start; meter_end; equipment | Reconcile purchase, stock, application, meter, and machinery records to each represented field and crop cycle. Sum by field, product, and operation; convert only with documented factors; normalize after yield and allocation are resolved | kg; kg nutrient; kg active ingredient; m3; L; kWh; MJ; ha | Each application or operation | Full crop cycle and full rotation period where material | All fields and directly controlled operations represented by the package | per 1000 kg reference flow | invoices; calibrated-meter records; application logs; equipment logs; stock reconciliation |
+| `cp_harvest_outputs` | `field_cultivation` | harvested grain, residues, co-products, and field waste | weighbridge tickets, yield monitor, moisture tests, area records, destination logs | field_id; harvest_date; harvested_area; gross_mass; marketable_mass; moisture; residue_mass; residue_moisture; destination; waste_mass | Reconcile harvested mass and area across all represented fields and retain moisture by lot. Sum by lot and field; conserve dry matter for moisture conversion; retain excluded and lost masses | kg; kg dry matter; fraction moisture; ha | Each harvest lot | Complete harvest for the represented crop cycle | All represented fields and storage-transfer points | per 1000 kg reference flow | scale calibration; moisture-method record; ticket or yield-monitor export; destination evidence |
+| `cp_emission_activity` | `field_cultivation` | managed-soil N2O, volatilization, leaching or runoff, and lime or urea CO2 | nutrient applications, residue records, soil and climate data, method parameters | N_by_source; application_date; fertilizer_type; organic_N; residue_dry_mass; residue_N_content; lime_type_mass; urea_mass; soil_class; climate_class; leaching_condition; factor_id | Assemble activity data from `cp_field_inputs` and `cp_harvest_outputs`; select one declared IPCC tier or reviewed regional method and retain every factor. Apply equations once per pathway; retain N2O-N before 44/28 conversion and prevent overlap between direct and indirect terms | kg N; kg product; kg dry matter; kg C; dimensionless factors | Each activity event, aggregated once per crop cycle | Full crop cycle and method-required lag or rotation period | All represented managed fields | per 1000 kg reference flow | source records; factor table and version; formula workbook or reproducible calculation; reviewer check |
+| `cp_postharvest_balance` | `on_farm_postharvest` | incoming grain, conditioned grain, energy, screenings, waste, and water removal | scale tickets, moisture tests, meters, fuel and heat logs, storage records | lot_id; input_mass; input_moisture; output_mass; output_moisture; screenings_mass; reject_mass; energy_carrier; energy_amount; storage_days; destination | Maintain lot-level input-output, moisture, and energy balance for each included operation. Conserve dry matter, sum energy by carrier and operation, and normalize to final output | kg; fraction moisture; kWh; MJ; L; day | Each lot and meter period | All included conditioning and storage before farm gate | All on-farm equipment and stores represented by the package | per 1000 kg reference flow | calibrated scales and moisture meter; utility or fuel records; lot reconciliation; storage log |
 
 ### Calculation Rules
 
@@ -434,6 +478,8 @@ Calculate water removed from the measured incoming and outgoing grain moisture b
 | `calculate_lime_urea_co2` | lime and urea application | Apply the declared IPCC or reviewed regional method separately by lime material and urea mass; do not merge this pathway with upstream manufacture | lime mass and type; urea mass; method factors | field CO2 from lime and urea application | `ipcc-2019-managed-soils` |
 | `calculate_allocation_shares` | inseparable co-products | Derive shares from the declared causal or economic basis and divide each product basis by the sum across the complete co-product set | complete co-product quantities; causal parameter or representative prices | allocation shares summing to 1 | `fao-leap-feed-2016` |
 | `screen_yield_context` | reported field yield | Compare foreground yield only with matching geography, crop definition, and period in an official dataset; a difference is a review flag, not a replacement value or conformance failure | foreground yield; geography; year; official comparator | documented plausibility review | `faostat-crops-livestock` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | With postharvest handling use `farm_gate_sorghum`. When the boundary ends at harvest use `harvested_sorghum` on the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

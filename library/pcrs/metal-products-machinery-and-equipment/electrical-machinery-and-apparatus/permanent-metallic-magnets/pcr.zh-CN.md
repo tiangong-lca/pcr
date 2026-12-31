@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格磁体产品净质量 |
 | How well | 符合声明的合金体系、牌号或成分规范、磁性能试验、尺寸与公差、涂层规范、充磁方向和磁极配置 |
 | How long or cycle | 制造商出厂门处的一次交付产品；本从摇篮到大门参考不声明使用寿命 |
-| reference_flow_link | 计入全部制造不合格品、机械加工损失和涂层增加量后的合格产品净质量 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 磁铁 `0286ac90-a513-4ed7-9f8e-c2df707e5dbb` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 金属磁体合金体系；牌号或声明成分；烧结或铸造路线；原生、再生或混合原料占比；产品几何形状和尺寸；产品净质量；涂层材料和厚度或无涂层状态；充磁方向和磁极配置；磁性能验收试验及结果；制造场址和地域；报告期 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明全部必需限定信息。只有与这些限定信息一起使用时，通用的 TianGong 产品流身份才完整。
+
+产品及交付条件　计入全部制造不合格品、机械加工损失和涂层增加量后的合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或计算投入纳入制造操作的干磁粉质量，扣除单独记录的返还物料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或计算投入纳入制造操作的干燥钐钴磁性原料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或计算投入纳入制造操作的铝镍钴合金
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量适用处理过程的氢气供应量，并保留基准状态和吹扫气去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_and_energy_records`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总纳入操作的结算电表和分表记录，并与经分配的场址总量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_and_energy_records`
@@ -174,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量纳入操作使用的天然气，并保留基准状态和低位热值数据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gas_and_energy_records`
@@ -189,7 +191,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量跨越场址边界的补充水，并核对循环、蒸发、进入产品和排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -204,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据阳极消耗或经核实的镀液平衡测定镍消耗量，扣除可回收返还镍
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -219,7 +221,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据外购溶液质量和经核实的浓度计算纯 NaOH 质量，并校正库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_records`
@@ -234,7 +236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据外购溶液质量和经核实的浓度计算纯 H2SO4 质量，并校正库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_records`
@@ -252,12 +254,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过已声明的尺寸、涂层、充磁和磁性能验收要求的磁体成品本体。
 
+产出计量　在制造商出厂门放行的合格成品磁体实测净质量。
+
 - 选定流：磁铁 `0286ac90-a513-4ed7-9f8e-c2df707e5dbb`
 - 流属性/单位：Mass / kg
-- 数量规则：在制造商出厂门放行的合格成品磁体实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_and_quality_records`
@@ -274,7 +278,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将实测外运钕铁硼废物与投入、合格输出、库存变化和内部循环核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -289,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将实测外运钐钴废物与投入、合格输出、库存变化和内部循环核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -304,7 +308,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将实测外运铝镍钴废物与投入、合格输出、库存变化和内部循环核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -319,7 +323,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送至场内或场外处理的废水，并与表面处理水量平衡核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -336,7 +340,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据计量的前景天然气消耗和已披露的碳含量或排放因子方法计算，或采用质量受控的直接测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -351,7 +355,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用烟道测试、连续或定期监测，或基于实测活动量和污染控制绩效的获准场址计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格金属永磁体净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -368,16 +372,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `magnet_manufacturing` | 特定路线的磁性原料和物料损失 | 称量单、批次记录、库存记录和废物转移记录 | alloy_family; grade; physical_state; supplier; recycled_content; opening_inventory_kg; receipts_kg; charge_kg; accepted_output_kg; internal_return_kg; off_site_loss_kg; closing_inventory_kg | 采用经校准的衡器进行批次级物料核对 | kg | 每批或每个生产周期采集并按月汇总 | 至少 12 个有代表性的月份；按生产周期生产时覆盖完整周期 | 声明场址内全部纳入生产线 | 汇总外部投入和输出；内部返料不得重复；按合格产品质量归一化 | 衡器校准、签署的批次记录、库存核对、废物转移记录和未闭合平衡说明 |
-| `cp_gas_and_energy_records` | `magnet_manufacturing` | 电力、天然气和氢气 | 公用工程计量、账单、设备分表和批次记录 | meter_id; opening_reading; closing_reading; unit; temperature; pressure; gas_basis; lower_heating_value; operation; lot_or_campaign; allocation_driver | 将场址账单与纳入设备核对，仅分配其余共用耗量 | MJ; m3 | 每月；有分表时按批次 | 与产品输出相同的期间，通常至少 12 个有代表性的月份 | 纳入的生产和污染控制设备 | 电力按 3.6 MJ/kWh 换算；经书面分配后按合格输出归一化 | 仪表校准、账单核对、分表覆盖率、换算记录和分配工作表 |
-| `cp_water_balance` | `magnet_manufacturing` | 工艺用水和镀镍废水 | 取水与排水计量、槽罐记录、处理记录和水质记录 | intake_mass_or_volume; density; recirculated_water; evaporation; product_incorporation; wastewater_mass_or_volume; destination; nickel_concentration; sludge_mass | 对纳入操作的取水、回用、损失和废水排放进行核对 | kg; m3 | 每月；适用时关联涂覆批次 | 与产品输出相同的期间 | 纳入的全部冷却、机械加工、清洗、涂覆和处理系统 | 按已披露密度换算体积；分别报告补充水和废水；按合格输出归一化 | 仪表校准、实验室分析、处理联单和水量平衡闭合 |
-| `cp_surface_treatment_records` | `magnet_manufacturing` | 镍、氢氧化钠和硫酸 | 采购、镀液配制、浓度、阳极、带出液和库存记录 | coating_system; coated_area_m2; thickness; chemical_name; solution_mass; concentration; anode_mass_change; opening_inventory; additions; returns; closing_inventory | 按涂覆批次分别核对每种化学品和金属 | kg; m2; µm | 每个涂覆批次并按月汇总 | 与涂覆产品输出相同的期间 | 纳入的表面处理线 | 根据溶液质量和浓度计算纯化学品质量；按合格磁体质量归一化并保留处理面积 | 浓度证书、镀液分析、经校准衡器、涂层厚度试验和库存核对 |
+| `cp_material_mass_balance` | `magnet_manufacturing` | 特定路线的磁性原料和物料损失 | 称量单、批次记录、库存记录和废物转移记录 | alloy_family; grade; physical_state; supplier; recycled_content; opening_inventory_kg; receipts_kg; charge_kg; accepted_output_kg; internal_return_kg; off_site_loss_kg; closing_inventory_kg | 采用经校准的衡器进行批次级物料核对。汇总外部投入和输出；内部返料不得重复；按合格产品质量归一化 | kg | 每批或每个生产周期采集并按月汇总 | 至少 12 个有代表性的月份；按生产周期生产时覆盖完整周期 | 声明场址内全部纳入生产线 | 每 1 kg 参考流 | 衡器校准、签署的批次记录、库存核对、废物转移记录和未闭合平衡说明 |
+| `cp_gas_and_energy_records` | `magnet_manufacturing` | 电力、天然气和氢气 | 公用工程计量、账单、设备分表和批次记录 | meter_id; opening_reading; closing_reading; unit; temperature; pressure; gas_basis; lower_heating_value; operation; lot_or_campaign; allocation_driver | 将场址账单与纳入设备核对，仅分配其余共用耗量。电力按 3.6 MJ/kWh 换算；经书面分配后按合格输出归一化 | MJ; m3 | 每月；有分表时按批次 | 与产品输出相同的期间，通常至少 12 个有代表性的月份 | 纳入的生产和污染控制设备 | 每 1 kg 参考流 | 仪表校准、账单核对、分表覆盖率、换算记录和分配工作表 |
+| `cp_water_balance` | `magnet_manufacturing` | 工艺用水和镀镍废水 | 取水与排水计量、槽罐记录、处理记录和水质记录 | intake_mass_or_volume; density; recirculated_water; evaporation; product_incorporation; wastewater_mass_or_volume; destination; nickel_concentration; sludge_mass | 对纳入操作的取水、回用、损失和废水排放进行核对。按已披露密度换算体积；分别报告补充水和废水；按合格输出归一化 | kg; m3 | 每月；适用时关联涂覆批次 | 与产品输出相同的期间 | 纳入的全部冷却、机械加工、清洗、涂覆和处理系统 | 每 1 kg 参考流 | 仪表校准、实验室分析、处理联单和水量平衡闭合 |
+| `cp_surface_treatment_records` | `magnet_manufacturing` | 镍、氢氧化钠和硫酸 | 采购、镀液配制、浓度、阳极、带出液和库存记录 | coating_system; coated_area_m2; thickness; chemical_name; solution_mass; concentration; anode_mass_change; opening_inventory; additions; returns; closing_inventory | 按涂覆批次分别核对每种化学品和金属。根据溶液质量和浓度计算纯化学品质量；按合格磁体质量归一化并保留处理面积 | kg; m2; µm | 每个涂覆批次并按月汇总 | 与涂覆产品输出相同的期间 | 纳入的表面处理线 | 每 1 kg 参考流 | 浓度证书、镀液分析、经校准衡器、涂层厚度试验和库存核对 |
 | `cp_product_and_quality_records` | `magnet_manufacturing` | 合格金属永磁体 | 最终称量、检验和放行记录 | alloy_family; grade; route; dimensions; coating; magnetization_direction; pole_configuration; mass_kg; magnetic_test_method; test_result; accepted_or_rejected | 采用经校准的最终称量并实施书面尺寸与磁性能验收试验 | kg | 每个生产批次 | 与清单记录相同的期间 | 全部参考产品批次 | 仅汇总合格产品净质量；不含包装和不合格品 | 衡器校准、检验报告、试验设备校准和放行批准 |
-| `cp_direct_emissions` | `magnet_manufacturing` | 直接化石源 CO2 和 PM2.5 | 燃料记录、烟道测试、监测数据、污染控制日志和获准计算表 | emission_source; fuel_volume; fuel_carbon_content; factor; stack_flow; concentration; test_duration; abatement_status; operating_hours | 采用源特定测量或基于采集的前景活动数据计算 | kg | 按规定测试计划并按月计算 | 与产品输出相同的期间 | 每个纳入的直接排放源 | 汇总污染控制后的源排放并按合格产品质量归一化；不含上游供应排放 | 实验室认可、监测仪校准、因子来源、计算复核和异常事件日志 |
+| `cp_direct_emissions` | `magnet_manufacturing` | 直接化石源 CO2 和 PM2.5 | 燃料记录、烟道测试、监测数据、污染控制日志和获准计算表 | emission_source; fuel_volume; fuel_carbon_content; factor; stack_flow; concentration; test_duration; abatement_status; operating_hours | 采用源特定测量或基于采集的前景活动数据计算。汇总污染控制后的源排放并按合格产品质量归一化；不含上游供应排放 | kg | 按规定测试计划并按月计算 | 与产品输出相同的期间 | 每个纳入的直接排放源 | 每 1 kg 参考流 | 实验室认可、监测仪校准、因子来源、计算复核和异常事件日志 |
 
 ### 计算规则
 

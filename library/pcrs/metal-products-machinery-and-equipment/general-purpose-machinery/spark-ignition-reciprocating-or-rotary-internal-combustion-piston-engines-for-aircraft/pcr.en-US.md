@@ -35,11 +35,11 @@ The scope excludes loose replacement parts, aircraft, propellers, turbine and re
 | How much | 1 kg net dry mass of the accepted engine at the factory gate |
 | How well | Conforms to the declared engine model or type design, release requirements, configuration, rated power, and fuel, oil, cooling, and ignition specifications |
 | How long or cycle | One completed manufacturing and factory-release cycle; use, maintenance, overhaul, and service life are outside this factory-gate functional unit |
-| reference_flow_link | The reference flow is exactly 1 kg of the declared accepted engine configuration; every inventory amount is normalized to that mass |
+| reference_flow_link | `reference_aircraft_engine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Spark-ignition reciprocating or rotary internal combustion piston engines for aircraft `c2f3c29e-d5cd-4267-a518-74b0131a7914` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The scope excludes loose replacement parts, aircraft, propellers, turbine and re
 | Required qualifiers | manufacturer and model; reciprocating or rotary architecture; cylinder arrangement or rotor configuration; ignition and fuel-system type; cooling method; displacement; supercharging status; rated power and conditions; approved fuel and oil specifications; included accessories; net-dry mass method and exclusions; certification or release basis; production route; site and geography; reporting period; factory-gate state |
 
 All `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference flow is exactly 1 kg of the declared accepted engine configuration; every inventory amount is normalized to that mass
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record unwrought aluminium alloy only when that state crosses the site boundary;
 - Amount rule: measured mass issued to conforming-engine production, net of returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -120,7 +122,7 @@ Record the declared hot-worked alloy-steel bar or rod grade; other forms require
 - Amount rule: measured mass issued to conforming-engine production, net of returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -135,7 +137,7 @@ Record electrical energy metered or allocated to manufacture, machining, assembl
 - Amount rule: metered energy after documented shared-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_utilities`
@@ -150,7 +152,7 @@ Record make-up cutting fluid and disclose formulation, concentration, water addi
 - Amount rule: issued make-up mass less documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_consumables`
@@ -165,7 +167,7 @@ Record oil consumed by product-dedicated operations; exclude oil reported again 
 - Amount rule: issued mass less documented recovered or returned mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_consumables`
@@ -183,12 +185,14 @@ Record oil consumed by product-dedicated operations; exclude oil reported again 
 
 Record only engines meeting the declared release state and net-dry convention.
 
+Output measurement — 1 kg after normalization from measured conforming-engine net dry mass.
+
 - Selected flow: Spark-ignition reciprocating or rotary internal combustion piston engines for aircraft `c2f3c29e-d5cd-4267-a518-74b0131a7914`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg after normalization from measured conforming-engine net dry mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ec-pef-method-2021`, `faa-ac-33-2b`
@@ -204,7 +208,7 @@ Keep aluminium scrap separate from ferrous and mixed scrap; disclose contaminati
 - Amount rule: measured aluminium scrap transferred out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_wastes`
@@ -219,7 +223,7 @@ Keep steel scrap separate from aluminium and mixed scrap; disclose alloy family,
 - Amount rule: measured steel scrap transferred out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_wastes`
@@ -234,7 +238,7 @@ Record spent cutting oil leaving for recovery or treatment; do not combine it wi
 - Amount rule: measured spent cutting-oil mass transferred out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_wastes`
@@ -257,7 +261,7 @@ Record electrical energy for treatment baths, rectifiers, pumps, ventilation, ri
 - Amount rule: metered energy attributable to included treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -272,7 +276,7 @@ Record treatment, cleaning, and rinsing water; cooling water requires a separate
 - Amount rule: measured process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -287,7 +291,7 @@ Record only when an alkaline cleaning, etching, or treatment step uses it; state
 - Amount rule: measured issued mass on the declared concentration basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -302,7 +306,7 @@ Record only direct foreground combustion for included bath heating or drying.
 - Amount rule: metered volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -327,7 +331,7 @@ Record wastewater leaving treatment or rinsing before offsite treatment; state c
 - Amount rule: measured mass or converted metered volume transferred out
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -339,12 +343,14 @@ Record wastewater leaving treatment or rinsing before offsite treatment; state c
 
 Record only direct foreground fossil carbon dioxide; exclude upstream supply emissions.
 
+Source basis — per 1 kg net dry mass released.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack emission or carbon-balance calculation from metered fuel
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -365,7 +371,7 @@ Record only when the test uses aviation gasoline; state grade, lead status, sche
 - Amount rule: measured fuel supplied minus unused fuel returned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_engine_test_records`
@@ -380,7 +386,7 @@ Record test-cell controls, instruments, ventilation, pumps, and dynamometer load
 - Amount rule: metered test-cell electricity after documented allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_engine_test_records`
@@ -395,7 +401,7 @@ Record oil consumed or removed from the balance; exclude oil retained when the r
 - Amount rule: oil charged minus recovered oil and oil retained in the declared product state
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_engine_test_records`
@@ -417,12 +423,14 @@ Record oil consumed or removed from the balance; exclude oil retained when the r
 
 Record direct test-cell fossil carbon dioxide; exclude upstream fuel production emissions.
 
+Source basis — per 1 kg net dry mass released.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured exhaust mass or carbon-balance calculation from consumed fossil carbon
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_engine_test_records`
@@ -432,12 +440,14 @@ Record direct test-cell fossil carbon dioxide; exclude upstream fuel production 
 
 Record direct fossil carbon monoxide emitted to air during the included schedule.
 
+Source basis — per 1 kg net dry mass released.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured concentration integrated with exhaust flow and test duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_engine_test_records`
@@ -447,12 +457,14 @@ Record direct fossil carbon monoxide emitted to air during the included schedule
 
 Record measured nitrogen oxides under the declared reporting convention. No exact TianGong UUID is confirmed; keep the species convention and reported-as basis explicit.
 
+Source basis — per 1 kg net dry mass released.
+
 - Selected flow: Nitrogen oxides emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured concentration integrated with exhaust flow and test duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net dry mass released
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_engine_test_records`
@@ -469,16 +481,18 @@ Record measured nitrogen oxides under the declared reporting convention. No exac
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `engine_manufacturing_and_assembly` | aluminium alloy and alloy-steel inputs | ERP issues/returns, receipts, and bill of materials | UUID; specification; state; supplier; lot; issued and returned mass; model; output mass | reconcile net issues to model-specific production orders | kg | each transaction; monthly aggregation | common period, normally at least 12 months | every included site | sum net issues by atomic material and divide by conforming output mass | approved bill; certificates; scale and ERP reconciliation |
-| `cp_manufacturing_utilities` | `engine_manufacturing_and_assembly` | electricity | dedicated/shared meters | meter; readings; multiplier; allocation driver; downtime; output mass | dedicated meter or reconciled causal allocation | kWh and MJ | continuous/shift; monthly | full reporting period | included operations | subtract nonproduction loads, allocate, convert, normalize | calibration; invoices; allocation and hours |
-| `cp_manufacturing_consumables` | `engine_manufacturing_and_assembly` | cutting fluid and lubricating oil | purchase, issue, make-up, recovery, and return | UUID; formulation; concentration; issued, returned and recovered mass; destination; model | mass balance each named consumable | kg | each transaction; monthly | full reporting period | included machining and assembly | issue minus return and recovery, normalized | stock reconciliation; tickets; specifications; scales |
-| `cp_manufacturing_wastes` | `engine_manufacturing_and_assembly` | aluminium scrap, steel scrap, and waste cutting oil | transfer notes and container weights | UUID; material; contamination; gross/tare; destination; route; order | weigh each segregated transfer and reconcile stocks | kg | each transfer; monthly | full period with opening/closing stock | included operations | transfers plus closing minus opening stock, normalized | manifests; scale calibration; inventory; receipt |
-| `cp_surface_treatment_records` | `chemical_surface_treatment` | utilities, sodium hydroxide, wastewater, and CO2 | meters, bath sheets, issues, wastewater and fuel records | route; readings; concentration; mass; batch; treated basis; wastewater; density; gas conditions; carbon factor | collect each atomic exchange and reconcile balances | kg, m3, kWh, and MJ | batch/continuous; monthly | every included campaign | each included treatment line | causal treated-area, batch-time, or mass allocation, normalized | calibration; bath logs; analysis; invoices; transfers |
-| `cp_engine_test_records` | `engine_test` | fuel, electricity, oil, and exhaust | fuel/oil balances, meters, schedule, exhaust measurements, fuel analysis | serial/model; test; time/load/speed; fuel; mass in/return; electricity; oil; exhaust flow; CO/NOx/CO2; carbon | collect every test with calibrated instruments or approved carbon balance | kg, kWh, MJ, m3, concentration | every test | all included tests | included test cell and engines | sum by model, subtract returns, normalize | test report; calibration; fuel certificate; release; workbook |
+| `cp_bom_materials` | `engine_manufacturing_and_assembly` | aluminium alloy and alloy-steel inputs | ERP issues/returns, receipts, and bill of materials | UUID; specification; state; supplier; lot; issued and returned mass; model; output mass | reconcile net issues to model-specific production orders. sum net issues by atomic material and divide by conforming output mass | kg | each transaction; monthly aggregation | common period, normally at least 12 months | every included site | per 1 kg reference flow | approved bill; certificates; scale and ERP reconciliation |
+| `cp_manufacturing_utilities` | `engine_manufacturing_and_assembly` | electricity | dedicated/shared meters | meter; readings; multiplier; allocation driver; downtime; output mass | dedicated meter or reconciled causal allocation. subtract nonproduction loads, allocate, convert, normalize | kWh and MJ | continuous/shift; monthly | full reporting period | included operations | per 1 kg reference flow | calibration; invoices; allocation and hours |
+| `cp_manufacturing_consumables` | `engine_manufacturing_and_assembly` | cutting fluid and lubricating oil | purchase, issue, make-up, recovery, and return | UUID; formulation; concentration; issued, returned and recovered mass; destination; model | mass balance each named consumable. issue minus return and recovery, normalized | kg | each transaction; monthly | full reporting period | included machining and assembly | per 1 kg reference flow | stock reconciliation; tickets; specifications; scales |
+| `cp_manufacturing_wastes` | `engine_manufacturing_and_assembly` | aluminium scrap, steel scrap, and waste cutting oil | transfer notes and container weights | UUID; material; contamination; gross/tare; destination; route; order | weigh each segregated transfer and reconcile stocks. transfers plus closing minus opening stock, normalized | kg | each transfer; monthly | full period with opening/closing stock | included operations | per 1 kg reference flow | manifests; scale calibration; inventory; receipt |
+| `cp_surface_treatment_records` | `chemical_surface_treatment` | utilities, sodium hydroxide, wastewater, and CO2 | meters, bath sheets, issues, wastewater and fuel records | route; readings; concentration; mass; batch; treated basis; wastewater; density; gas conditions; carbon factor | collect each atomic exchange and reconcile balances. causal treated-area, batch-time, or mass allocation, normalized | kg, m3, kWh, and MJ | batch/continuous; monthly | every included campaign | each included treatment line | per 1 kg reference flow | calibration; bath logs; analysis; invoices; transfers |
+| `cp_engine_test_records` | `engine_test` | fuel, electricity, oil, and exhaust | fuel/oil balances, meters, schedule, exhaust measurements, fuel analysis | serial/model; test; time/load/speed; fuel; mass in/return; electricity; oil; exhaust flow; CO/NOx/CO2; carbon | collect every test with calibrated instruments or approved carbon balance. sum by model, subtract returns, normalize | kg, kWh, MJ, m3, concentration | every test | all included tests | included test cell and engines | per 1 kg reference flow | test report; calibration; fuel certificate; release; workbook |
 
 ### Calculation Rules
 

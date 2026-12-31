@@ -37,11 +37,11 @@ Because performance, configuration, mass, duty cycle, and manufacturing route va
 | How much | 1 kg net mass of conforming finished apparatus, excluding delivery packaging |
 | How well | Passed the declared product-specific functional, safety, radio-frequency, navigation, remote-control, environmental, and customer acceptance requirements that apply to the selected apparatus |
 | How long or cycle | One completed manufacturing accounting period or production campaign; service life is not part of this mass-declared manufacturing reference |
-| reference_flow_link | Output `finished_apparatus` from `packaging_and_dispatch` |
+| reference_flow_link | `finished_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Radar apparatus, radio navigational aid apparatus and radio remote control apparatus `1423adf5-00aa-48ab-a228-5935b58a21ed` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Because performance, configuration, mass, duty cycle, and manufacturing route va
 | Required qualifiers | apparatus subtype; model and configuration; intended application; manufacturer and production geography; production period; assembly route and ownership boundary; net product mass; PCB and electronic configuration; radio-frequency, antenna, waveguide, transceiver, or receiver configuration as applicable; power-supply, cooling, and battery presence; software or firmware configuration affecting hardware or testing; acceptance-test protocol; packaging exclusion and separately reported packaging mass; reference service life and operating profile when used downstream |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or equivalent data-package fields. Missing required qualifiers make the reference-flow definition incomplete for that data package.
+
+Product and gate — Output `finished_apparatus` from `packaging_and_dispatch`
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record every purchased material, electronic component, PCB or PCBA, integrated c
 - Amount rule: measured purchased or received quantity corrected for inventory change and attributable to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_inputs`
@@ -118,12 +120,14 @@ Record every purchased material, electronic component, PCB or PCBA, integrated c
 
 Record transport of purchased materials, components, subassemblies, and delivery packaging from supplier dispatch points to the first controlled manufacturing or receiving site by mode.
 
+Source basis — per 1 kg accepted net apparatus.
+
 - Selected flow: Select exact Tiangong transport-service Product flows for each declared mode and geography
 - Flow property / unit: Transport service / tkm or mode-specific service unit
 - Amount rule: shipped mass multiplied by documented route distance, adjusted for the declared load and return-trip assumptions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_inbound_logistics`
@@ -146,7 +150,7 @@ Record the measured quantity of accepted inputs released from receiving inspecti
 - Amount rule: measured accepted received mass by configured input role
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_and_supplier_inputs`
@@ -163,7 +167,7 @@ Record supplier packaging removed at receiving and components or materials rejec
 - Amount rule: measured receiving waste and rejected-input mass sent to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_rework_and_treatment`
@@ -181,13 +185,15 @@ Record supplier packaging removed at receiving and components or materials rejec
 
 Record bare boards, electronic components, integrated circuits, solders, radio-frequency components, antennas, waveguides, transceivers, receivers, power electronics, cables, connectors, and configured parts entering controlled subassembly operations.
 
+Source basis — per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus.
+
 - Selected flow: Select exact Tiangong Product flows for the declared subassembly bill of materials
 - Flow property / unit: Mass / kg, plus item count where required
 - Amount rule: measured issue-to-production quantity corrected for returns and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_subassembly_materials`
 - Sources: `chalmers-active-safety-radar-2023`; `chalmers-surface-radar-2023`
@@ -196,13 +202,15 @@ Record bare boards, electronic components, integrated circuits, solders, radio-f
 
 Record metered or allocated electricity, compressed air, thermal energy, and fuels used by PCB, electronic, radio-frequency, antenna, waveguide, transceiver, receiver, soldering, coating, cleaning, curing, and subassembly stations.
 
+Source basis — per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus.
+
 - Selected flow: Select exact Tiangong energy-carrier Product flows for the site and period
 - Flow property / unit: Energy / kWh, MJ, or carrier-specific unit
 - Amount rule: measured station energy or justified allocation of metered shared energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `chalmers-active-safety-radar-2023`
@@ -211,13 +219,15 @@ Record metered or allocated electricity, compressed air, thermal energy, and fue
 
 Record solder and paste not already represented in the bill of materials, fluxes, cleaning agents, coatings, adhesives, gases, water, filters, protective materials, and other consumed process supplies.
 
+Source basis — per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus.
+
 - Selected flow: Select exact Tiangong Product flows after the process chemistry and material identity are confirmed
 - Flow property / unit: Mass or volume / kg, L, or substance-specific unit
 - Amount rule: measured issue, purchase, or tank balance attributable to the declared subassembly output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted subassembly transferred to final assembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_consumables`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -234,13 +244,15 @@ Record solder and paste not already represented in the bill of materials, fluxes
 
 Record accepted PCBAs and other electronic or radio-frequency subassemblies transferred to final assembly, by configuration and measured mass.
 
+Source basis — per kg accepted subassembly and normalized per 1 kg apparatus.
+
 - Selected flow: Internal intermediate Product flow linked to the declared subassembly configuration
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted subassembly mass transferred to final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted subassembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_subassembly_output_and_yield`
 - Sources: `chalmers-active-safety-radar-2023`
@@ -251,13 +263,15 @@ Record accepted PCBAs and other electronic or radio-frequency subassemblies tran
 
 Record rejected boards and components, solder dross, offcuts, spent chemicals, wastewater, filters, wipes, packaging, and other waste by material, hazard classification, and treatment route.
 
+Source basis — per kg accepted subassembly and normalized per 1 kg apparatus.
+
 - Selected flow: Select exact Tiangong Waste flows after waste identity and treatment are declared
 - Flow property / unit: Mass or volume / kg, L, or treatment-specific unit
 - Amount rule: measured waste transferred to each documented treatment route, excluding material returned to controlled rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted subassembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_rework_and_treatment`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `chalmers-active-safety-radar-2023`
@@ -268,13 +282,15 @@ Record rejected boards and components, solder dross, offcuts, spent chemicals, w
 
 Record measured or permit-reported releases to air, water, or soil from soldering, cleaning, coating, curing, machining, or other controlled subassembly operations; do not duplicate emissions already represented in upstream energy or treatment datasets.
 
+Source basis — per kg accepted subassembly and normalized per 1 kg apparatus.
+
 - Selected flow: Select exact Tiangong Elementary flows for each measured substance and compartment
 - Flow property / unit: Substance mass / kg or reported emission unit
 - Amount rule: measured or permit-calculated direct release attributable to the declared subassembly output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted subassembly and normalized per 1 kg apparatus
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -294,7 +310,7 @@ Record accepted electronic, radio-frequency, antenna, waveguide, transceiver, re
 - Amount rule: measured issue-to-assembly quantity corrected for returns and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_assembly_inputs`
@@ -309,7 +325,7 @@ Record metered or allocated electricity, compressed air, thermal energy, and fue
 - Amount rule: measured equipment and station energy or justified allocation of metered shared energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -324,7 +340,7 @@ Record fasteners not included in the bill of materials, adhesives, sealants, cle
 - Amount rule: measured issue, purchase, or stock balance attributable to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_consumables`
@@ -347,7 +363,7 @@ Record apparatus that passed the declared acceptance protocol, by subtype, confi
 - Amount rule: measured accepted net apparatus mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_acceptance_and_mass`
@@ -364,7 +380,7 @@ Record scrapped units and parts, replaced components, cable and mechanical offcu
 - Amount rule: measured waste sent to each treatment route after subtracting materials returned to controlled rework or inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_rework_and_treatment`
@@ -381,7 +397,7 @@ Record measured or permit-reported direct releases from final integration, calib
 - Amount rule: measured or permit-calculated direct release attributable to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -402,7 +418,7 @@ Record cartons, crates, pallets, films, foams, desiccants, protective caps, docu
 - Amount rule: measured packaging issued to dispatched accepted products, net of returned reusable packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -417,7 +433,7 @@ Record metered or allocated energy used for packaging, preservation, labelling, 
 - Amount rule: measured packaging-line energy or justified allocation of metered shared energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -435,12 +451,14 @@ Record metered or allocated energy used for packaging, preservation, labelling, 
 
 This is the PCR reference output. The packaging accompanies delivery but is not included in the 1 kg net apparatus reference amount.
 
+Output measurement — 1 kg after normalizing the measured accepted net apparatus mass dispatched during the accounting period.
+
 - Selected flow: Radar apparatus, radio navigational aid apparatus and radio remote control apparatus `1423adf5-00aa-48ab-a228-5935b58a21ed`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg after normalizing the measured accepted net apparatus mass dispatched during the accounting period
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted net apparatus excluding delivery packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_acceptance_and_mass`
@@ -457,7 +475,7 @@ Record packaging offcuts, damaged packaging, temporary protective materials, and
 - Amount rule: measured packaging waste transferred to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_rework_and_treatment`
@@ -481,17 +499,17 @@ Record packaging offcuts, damaged packaging, temporary protective materials, and
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_supplier_inputs` | `supplier_inputs_and_inbound_logistics` | purchased components and materials; received inputs | approved bill of materials, purchase receipt, goods issue, supplier declaration, inventory record | part id; description; supplier; country; Tiangong flow id; quantity; unit; measured mass; configuration; lot; receipt date; opening and closing inventory | reconcile approved configuration BOM to receipts, inventory movements, and production issues; retain supplier evidence for composition and upstream dataset choice | kg and item | each lot with accounting-period reconciliation | complete production accounting period, normally a representative year or full campaign | every manufacturing site and supplier route in scope | attributable received or issued quantity divided by accepted net apparatus mass | approved BOM revision, receipts, weighing records, inventory reconciliation, supplier declarations, and unresolved-composition log |
-| `cp_inbound_logistics` | `supplier_inputs_and_inbound_logistics` | inbound transport service | shipment, carrier, route, and freight record | origin; destination; mode; distance; shipped mass; load factor; return trip; allocation basis; shipment date | calculate service separately by route and mode from documented shipment mass and distance | tkm or mode-specific service unit | each shipment or representative route sample | same period as production inputs | every material supplier route and receiving site in scope | sum attributable transport service by mode and divide by accepted net apparatus mass | bills of lading, carrier records, route evidence, and documented assumptions |
-| `cp_subassembly_materials` | `electronic_and_rf_assembly` | electronic and radio-frequency parts | material issue, pick list, machine feed, return, and inventory record | part id; subassembly id; lot; issued quantity; returned quantity; measured mass; configuration; site; date | reconcile material issued to the accepted subassembly configuration, returns, rejects, and inventory change | kg and item | each lot or batch | full production period for each included route | each controlled electronic or radio-frequency assembly site | net issued quantity divided by accepted subassembly mass and then by accepted apparatus mass | controlled recipe or BOM, issue and return records, and mass reconciliation |
-| `cp_process_energy` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration`; `packaging_and_dispatch` | process energy | meter, equipment log, fuel invoice, compressed-air or thermal-energy record | carrier; meter id; start and end readings; equipment or station; operating time; batch; site; period; allocation driver | use direct meters where available; otherwise allocate a reconciled site or line meter with the documented causal driver | kWh, MJ, or carrier-specific unit | continuous, each batch, or monthly according to metering | full production period, with seasonal and campaign coverage where relevant | every included manufacturing, test, and packaging site | attributable carrier quantity divided by accepted process output and normalized to accepted net apparatus mass | calibrated meters, invoices, equipment logs, reconciliation to site totals, and allocation worksheet |
-| `cp_process_consumables` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration` | consumables and process chemicals | purchase, issue, tank, recipe, or stock record | material identity; CAS or specification where applicable; quantity; unit; opening and closing stock; returned quantity; waste quantity; process; batch | reconcile net consumption from issue or stock balance and map to the exact process chemistry | kg, L, item, or protocol-specific unit | each batch or monthly | full production period | every included assembly and test site | net attributable consumption divided by accepted process output and normalized to accepted net apparatus mass | purchase and issue records, recipes, tank measurements, SDS or specification, and stock reconciliation |
-| `cp_subassembly_output_and_yield` | `electronic_and_rf_assembly` | accepted subassembly output and yield | production count, test result, transfer, and weighing record | subassembly id; configuration; input count and mass; accepted count and mass; reject count and mass; rework count; transfer date | reconcile accepted transfer mass, rejects, rework, and inventory change for each subassembly route | kg and item | each batch | full production period | each included subassembly site and line | accepted transferred mass divided by total accepted apparatus mass using configuration linkage | calibrated scales, production and test records, rework log, and mass balance |
-| `cp_final_assembly_inputs` | `final_assembly_testing_and_calibration` | final assembly inputs | assembly BOM, pick list, serial genealogy, issue, return, and inventory record | apparatus serial or batch; configuration; part or subassembly id; quantity; measured mass; issue and return; site; date | reconcile serial or batch genealogy and net material issues to accepted output | kg and item | each unit or batch | full production period | every final assembly site | net attributable input divided by accepted net apparatus mass | approved configuration BOM, serial genealogy, issue and return records, and mass reconciliation |
-| `cp_output_acceptance_and_mass` | `final_assembly_testing_and_calibration`; `packaging_and_dispatch` | accepted reference output | calibrated weighing, production release, acceptance-test, serial, and dispatch record | apparatus subtype; model; configuration; serial or batch; net mass; packaging mass; acceptance result; test protocol; release date; dispatch date | sum the net mass of products passing the declared acceptance protocol; keep packaging mass separate | kg and item | each released apparatus or batch | full production period | every final assembly and final logistics site | all attributable inputs and outputs divided by accepted net apparatus mass; final reference output equals 1 kg | calibrated scale certificate, acceptance and calibration reports, release authorization, dispatch record, and rejected-unit log |
-| `cp_waste_rework_and_treatment` | all included processes | receiving waste, process waste, rejects, rework, and treatment | waste ticket, internal scrap, rework, recovery, and treatment record | waste identity; hazard class; source process; mass or volume; rework status; recovered quantity; destination; treatment; date | reconcile generated waste, controlled rework, internal recovery, off-site transfer, and inventory change without double counting | kg, L, item, or treatment-specific unit | each transfer with monthly or batch reconciliation | full production period | every included site and treatment route | attributable quantity divided by accepted process output and normalized to accepted net apparatus mass | calibrated weighbridge or scale records, waste manifests, rework genealogy, treatment certificates, and mass balance |
-| `cp_direct_emissions` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration` | direct emissions to air, water, and soil | stack or discharge measurement, continuous monitor, laboratory analysis, permit calculation | substance; compartment; concentration; flow rate; duration; calculation factor; process; site; date; detection limit | use measured releases or documented permit calculation; subtract neither upstream nor treatment emissions already represented elsewhere | kg or reported emission unit | monitoring or permit frequency | full production period including representative operating states | every emitting operation in scope | attributable direct release divided by accepted process output and normalized to accepted net apparatus mass | calibration, laboratory report, permit method, detection-limit treatment, and duplicate-check against background datasets |
-| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | delivery packaging and dispatch | packaging BOM, issue, return, reuse-cycle, weighing, and dispatch record | packaging material; item; mass; reusable identifier; use count; return rate; apparatus configuration; dispatch date | reconcile packaging issued to dispatched accepted products, reusable packaging cycles, returns, and packaging waste | kg and item or reuse cycle | each shipment or batch | full production period | every packaging and final logistics site | attributable packaging quantity divided by accepted net apparatus mass | packaging specification, calibrated weighing, issue and return records, and dispatch reconciliation |
+| `cp_bom_and_supplier_inputs` | `supplier_inputs_and_inbound_logistics` | purchased components and materials; received inputs | approved bill of materials, purchase receipt, goods issue, supplier declaration, inventory record | part id; description; supplier; country; Tiangong flow id; quantity; unit; measured mass; configuration; lot; receipt date; opening and closing inventory | reconcile approved configuration BOM to receipts, inventory movements, and production issues; retain supplier evidence for composition and upstream dataset choice. attributable received or issued quantity divided by accepted net apparatus mass | kg and item | each lot with accounting-period reconciliation | complete production accounting period, normally a representative year or full campaign | every manufacturing site and supplier route in scope | per 1 kg reference flow | approved BOM revision, receipts, weighing records, inventory reconciliation, supplier declarations, and unresolved-composition log |
+| `cp_inbound_logistics` | `supplier_inputs_and_inbound_logistics` | inbound transport service | shipment, carrier, route, and freight record | origin; destination; mode; distance; shipped mass; load factor; return trip; allocation basis; shipment date | calculate service separately by route and mode from documented shipment mass and distance. sum attributable transport service by mode and divide by accepted net apparatus mass | tkm or mode-specific service unit | each shipment or representative route sample | same period as production inputs | every material supplier route and receiving site in scope | per 1 kg reference flow | bills of lading, carrier records, route evidence, and documented assumptions |
+| `cp_subassembly_materials` | `electronic_and_rf_assembly` | electronic and radio-frequency parts | material issue, pick list, machine feed, return, and inventory record | part id; subassembly id; lot; issued quantity; returned quantity; measured mass; configuration; site; date | reconcile material issued to the accepted subassembly configuration, returns, rejects, and inventory change. net issued quantity divided by accepted subassembly mass and then by accepted apparatus mass | kg and item | each lot or batch | full production period for each included route | each controlled electronic or radio-frequency assembly site | per 1 kg reference flow | controlled recipe or BOM, issue and return records, and mass reconciliation |
+| `cp_process_energy` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration`; `packaging_and_dispatch` | process energy | meter, equipment log, fuel invoice, compressed-air or thermal-energy record | carrier; meter id; start and end readings; equipment or station; operating time; batch; site; period; allocation driver | use direct meters where available; otherwise allocate a reconciled site or line meter with the documented causal driver. attributable carrier quantity divided by accepted process output and normalized to accepted net apparatus mass | kWh, MJ, or carrier-specific unit | continuous, each batch, or monthly according to metering | full production period, with seasonal and campaign coverage where relevant | every included manufacturing, test, and packaging site | per 1 kg reference flow | calibrated meters, invoices, equipment logs, reconciliation to site totals, and allocation worksheet |
+| `cp_process_consumables` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration` | consumables and process chemicals | purchase, issue, tank, recipe, or stock record | material identity; CAS or specification where applicable; quantity; unit; opening and closing stock; returned quantity; waste quantity; process; batch | reconcile net consumption from issue or stock balance and map to the exact process chemistry. net attributable consumption divided by accepted process output and normalized to accepted net apparatus mass | kg, L, item, or protocol-specific unit | each batch or monthly | full production period | every included assembly and test site | per 1 kg reference flow | purchase and issue records, recipes, tank measurements, SDS or specification, and stock reconciliation |
+| `cp_subassembly_output_and_yield` | `electronic_and_rf_assembly` | accepted subassembly output and yield | production count, test result, transfer, and weighing record | subassembly id; configuration; input count and mass; accepted count and mass; reject count and mass; rework count; transfer date | reconcile accepted transfer mass, rejects, rework, and inventory change for each subassembly route. accepted transferred mass divided by total accepted apparatus mass using configuration linkage | kg and item | each batch | full production period | each included subassembly site and line | per 1 kg reference flow | calibrated scales, production and test records, rework log, and mass balance |
+| `cp_final_assembly_inputs` | `final_assembly_testing_and_calibration` | final assembly inputs | assembly BOM, pick list, serial genealogy, issue, return, and inventory record | apparatus serial or batch; configuration; part or subassembly id; quantity; measured mass; issue and return; site; date | reconcile serial or batch genealogy and net material issues to accepted output. net attributable input divided by accepted net apparatus mass | kg and item | each unit or batch | full production period | every final assembly site | per 1 kg reference flow | approved configuration BOM, serial genealogy, issue and return records, and mass reconciliation |
+| `cp_output_acceptance_and_mass` | `final_assembly_testing_and_calibration`; `packaging_and_dispatch` | accepted reference output | calibrated weighing, production release, acceptance-test, serial, and dispatch record | apparatus subtype; model; configuration; serial or batch; net mass; packaging mass; acceptance result; test protocol; release date; dispatch date | sum the net mass of products passing the declared acceptance protocol; keep packaging mass separate. all attributable inputs and outputs divided by accepted net apparatus mass; final reference output equals 1 kg | kg and item | each released apparatus or batch | full production period | every final assembly and final logistics site | per 1 kg reference flow | calibrated scale certificate, acceptance and calibration reports, release authorization, dispatch record, and rejected-unit log |
+| `cp_waste_rework_and_treatment` | all included processes | receiving waste, process waste, rejects, rework, and treatment | waste ticket, internal scrap, rework, recovery, and treatment record | waste identity; hazard class; source process; mass or volume; rework status; recovered quantity; destination; treatment; date | reconcile generated waste, controlled rework, internal recovery, off-site transfer, and inventory change without double counting. attributable quantity divided by accepted process output and normalized to accepted net apparatus mass | kg, L, item, or treatment-specific unit | each transfer with monthly or batch reconciliation | full production period | every included site and treatment route | per 1 kg reference flow | calibrated weighbridge or scale records, waste manifests, rework genealogy, treatment certificates, and mass balance |
+| `cp_direct_emissions` | `electronic_and_rf_assembly`; `final_assembly_testing_and_calibration` | direct emissions to air, water, and soil | stack or discharge measurement, continuous monitor, laboratory analysis, permit calculation | substance; compartment; concentration; flow rate; duration; calculation factor; process; site; date; detection limit | use measured releases or documented permit calculation; subtract neither upstream nor treatment emissions already represented elsewhere. attributable direct release divided by accepted process output and normalized to accepted net apparatus mass | kg or reported emission unit | monitoring or permit frequency | full production period including representative operating states | every emitting operation in scope | per 1 kg reference flow | calibration, laboratory report, permit method, detection-limit treatment, and duplicate-check against background datasets |
+| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | delivery packaging and dispatch | packaging BOM, issue, return, reuse-cycle, weighing, and dispatch record | packaging material; item; mass; reusable identifier; use count; return rate; apparatus configuration; dispatch date | reconcile packaging issued to dispatched accepted products, reusable packaging cycles, returns, and packaging waste. attributable packaging quantity divided by accepted net apparatus mass | kg and item or reuse cycle | each shipment or batch | full production period | every packaging and final logistics site | per 1 kg reference flow | packaging specification, calibrated weighing, issue and return records, and dispatch reconciliation |
 
 ### Calculation Rules
 
@@ -502,6 +520,7 @@ Record packaging offcuts, damaged packaging, temporary protective materials, and
 | `calc_transport_service` | inbound transport | transport service by mode = attributable shipped mass in tonnes × route distance in kilometres, with declared load and return-trip treatment | shipment mass; distance; mode; allocation assumptions | tkm or mode-specific transport service | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_shared_operation_allocation` | shared energy, materials, water, emissions, and wastes | attributable amount = measured shared amount × declared causal-driver share; use subdivision or direct metering before allocation | shared meter or record; physical driver; production population | allocated foreground amount and allocation factor | `pep-ecopassport-pcr-ed4-2021` |
 | `calc_yield_rework_reconciliation` | subassembly and final assembly | reconcile input, accepted output, controlled rework, rejects, waste, returned material, and inventory change; disclose residual imbalance | material issues; outputs; rework; rejects; waste; returns; inventory | yield, waste, rework, and mass-balance residual | `chalmers-active-safety-radar-2023`; `pep-ecopassport-pcr-ed4-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg of conforming refined palm oil"
   how_well: "The declared physical or chemical refining route, product grade, specification, geography, and bulk state are met; edible product claims must identify the applicable food specification, such as Codex CXS 210-1999"
   how_long_or_cycle: "One production batch or the declared reporting period, normalised to 1,000 kg of conforming output; no use duration is assigned"
-  reference_flow_link: "The reference product output of palm_oil_refining, before fractionation or retail packaging"
+  reference_flow_link: "refined_palm_oil_output"
 system_boundary:
   rules:
     - rule_id: boundary_refinery_operations
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Crude palm oil and other purchased product inputs require upstream datasets matching declared geography, technology, time, and delivery condition; cultivation and milling burdens must not be silently treated as zero."
   disclosure: "Declare physical or chemical refining, edible or technical grade, product specification, crude-palm-oil origin, inbound transport treatment, boiler-fuel mix, wastewater treatment, co-product status, allocation basis, reporting period, and whether any fractionation or packaging is added."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Palm oil, refined"
     uuid: "029b6008-a809-4d77-8612-47451f7c98fa"
@@ -146,13 +146,13 @@ process_inventory:
           name: "Freight transport service by the actual mode"
           flow_type: "product"
           property_unit: "Transport service / tkm"
-          description: "Record the loaded movement that brings crude palm oil to the refinery when this process is in scope."
+          description: "Record the loaded movement that brings crude palm oil to the refinery when this process is in scope. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "transported CPO mass in tonnes multiplied by loaded distance in kilometres"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -182,13 +182,13 @@ process_inventory:
           flow_ref:
             uuid: "c25748fe-ebcf-4a0e-bcf9-544edb1645b1"
           property_unit: "Mass / kg"
-          description: "Record all crude palm oil crossing the refinery gate for the reporting period, reconciled for opening and closing tank stocks."
+          description: "Record all crude palm oil crossing the refinery gate for the reporting period, reconciled for opening and closing tank stocks. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured accepted CPO mass adjusted for inventory change and normalised to conforming refined palm oil output; compare the result with the MPOB multi-refinery benchmark of 1.055 kg CPO per kg RBD palm oil without substituting that benchmark for foreground data"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -201,13 +201,13 @@ process_inventory:
           name: "Route-specific refining aid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each refining aid separately, including phosphoric or citric acid, bleaching earth or clay, caustic soda for chemical refining, and any other route-specific chemical."
+          description: "Record each refining aid separately, including phosphoric or citric acid, bleaching earth or clay, caustic soda for chemical refining, and any other route-specific chemical. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured issue or dosing quantity by named material; do not aggregate different substances into one mass"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -220,13 +220,13 @@ process_inventory:
           name: "Electricity supply matching the declared grid and voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity used by refining, pumps, vacuum systems, cooling, filtration, storage, and allocated common utilities."
+          description: "Record metered electricity used by refining, pumps, vacuum systems, cooling, filtration, storage, and allocated common utilities. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "meter readings or documented sub-meter allocation for the reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -239,13 +239,13 @@ process_inventory:
           name: "Purchased steam or named boiler fuel"
           flow_type: "product"
           property_unit: "Declared carrier property / MJ, kg, or m3 as measured"
-          description: "Record purchased steam and every fuel used to produce refinery steam separately; do not double count boiler fuel and purchased steam."
+          description: "Record purchased steam and every fuel used to produce refinery steam separately; do not double count boiler fuel and purchased steam. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured purchase, tank balance, or calibrated flow-meter quantity by carrier"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -258,13 +258,13 @@ process_inventory:
           name: "Water supply matching the actual source"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record freshwater and other supplied water used for steam generation, washing, cooling make-up, and route-specific refining operations."
+          description: "Record freshwater and other supplied water used for steam generation, washing, cooling make-up, and route-specific refining operations. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "metered withdrawal or documented tank balance by water source"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -285,13 +285,13 @@ process_inventory:
           flow_ref:
             uuid: "029b6008-a809-4d77-8612-47451f7c98fa"
           property_unit: "Mass / kg"
-          description: "Record only conforming bulk refined palm oil before fractionation or retail packaging as the reference product."
+          description: "Record only conforming bulk refined palm oil before fractionation or retail packaging as the reference product. Output measurement — exactly 1,000 kg after rejection, rework, and tank-stock adjustments. Source basis — 1,000 kg conforming refined palm oil output."
           amount:
-            expression: "exactly 1,000 kg after rejection, rework, and tank-stock adjustments"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -306,13 +306,13 @@ process_inventory:
           flow_ref:
             uuid: "3c7cf631-4a11-4b19-a183-b19aa396dab3"
           property_unit: "Mass / kg"
-          description: "Record PFAD separated during physical deacidification and deodorisation when it leaves the process for sale, recovery, transfer, or further use."
+          description: "Record PFAD separated during physical deacidification and deodorisation when it leaves the process for sale, recovery, transfer, or further use. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured PFAD tank, weighbridge, or dispatch mass adjusted for stock change"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -325,13 +325,13 @@ process_inventory:
           name: "Soapstock or palm acid oil matching the actual material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "For chemical refining, separately record soapstock and palm acid oil when generated, recovered, sold, or transferred."
+          description: "For chemical refining, separately record soapstock and palm acid oil when generated, recovered, sold, or transferred. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured output by named co-product and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -345,13 +345,13 @@ process_inventory:
           name: "Spent bleaching earth or named filter residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent bleaching earth and other filter residues with oil recovery, sale, treatment, or disposal destination distinguished."
+          description: "Record spent bleaching earth and other filter residues with oil recovery, sale, treatment, or disposal destination distinguished. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured outgoing mass adjusted for storage change and recovered oil"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -364,13 +364,13 @@ process_inventory:
           name: "Wastewater to the declared treatment route"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater sent to onsite or external treatment; keep volume and measured quality parameters such as BOD and COD with the receiving treatment route."
+          description: "Record wastewater sent to onsite or external treatment; keep volume and measured quality parameters such as BOD and COD with the receiving treatment route. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured discharge volume after internal recycle and before the selected treatment process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -384,13 +384,13 @@ process_inventory:
           name: "Substance-specific elementary emission to the correct compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Calculate direct emissions from measured fuel use and controlled emission factors or stack measurements; keep biogenic and fossil carbon flows separate."
+          description: "Calculate direct emissions from measured fuel use and controlled emission factors or stack measurements; keep biogenic and fossil carbon flows separate. Source basis — per 1,000 kg conforming refined palm oil output."
           amount:
             expression: "measured stack emission or measured fuel quantity multiplied by a documented carrier-, technology-, and geography-specific emission factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming refined palm oil output"
+              text: "per 1000 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -407,14 +407,14 @@ process_inventory:
           name: "Treatment input or service matching the actual system"
           flow_type: "product"
           property_unit: "Property and unit appropriate to each input"
-          description: "Record purchased treatment services, electricity, chemicals, and other inputs when wastewater treatment is within the foreground boundary."
+          description: "Record purchased treatment services, electricity, chemicals, and other inputs when wastewater treatment is within the foreground boundary. Source basis — per m3 refinery wastewater treated."
           amount:
             expression: "measured or invoiced quantity assigned to refinery wastewater"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 refinery wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -434,14 +434,14 @@ process_inventory:
           name: "Treatment residue matching the actual material"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record sludge and other treatment residues by measured mass and destination."
+          description: "Record sludge and other treatment residues by measured mass and destination. Source basis — per m3 refinery wastewater treated."
           amount:
             expression: "measured outgoing mass adjusted for storage change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per m3 refinery wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -454,14 +454,14 @@ process_inventory:
           name: "Substance-specific elementary emission to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured pollutant loads discharged to water after treatment using concentration and flow data for the same period."
+          description: "Record measured pollutant loads discharged to water after treatment using concentration and flow data for the same period. Source basis — per m3 refinery wastewater treated."
           amount:
             expression: "matched-period treated-water volume multiplied by measured discharge concentration, with unit conversion documented"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per m3 refinery wastewater treated"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_treatment
@@ -506,60 +506,60 @@ dataset_production:
       flow_role: "crude palm oil delivery"
       record_type: "weighbridge and logistics records"
       raw_fields: "shipment_mass_t; origin; destination; loaded_distance_km; mode; vehicle_class; empty_return"
-      collection_method: "Match shipment-level weighbridge tickets to route or carrier records"
+      collection_method: "Match shipment-level weighbridge tickets to route or carrier records. Sum shipment mass times loaded distance; treat empty returns separately"
       unit: "t; km"
       frequency: "Per shipment"
       temporal_coverage: "Same reporting period as refinery output"
       site_scope: "All included CPO deliveries"
-      aggregation_rule: "Sum shipment mass times loaded distance; treat empty returns separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Weighbridge tickets, carrier invoices, route evidence, and reconciliation to CPO receipts"
     - protocol_id: cp_material_balance
       process_id: "palm_oil_refining"
       flow_role: "crude palm oil and refining aids"
       record_type: "weighbridge, tank, invoice, and dosing records"
       raw_fields: "opening_stock; receipts; issues_or_dosing; returns; closing_stock; rejected_or_reworked_mass; material_identity"
-      collection_method: "Reconcile calibrated meters, tank measurements, weighbridge tickets, invoices, and batch dosing logs"
+      collection_method: "Reconcile calibrated meters, tank measurements, weighbridge tickets, invoices, and batch dosing logs. Consumption equals opening stock plus receipts minus closing stock minus documented transfers; normalise by conforming output"
       unit: "kg by material"
       frequency: "Per batch with monthly reconciliation"
       temporal_coverage: "Complete declared reporting period and representative operating conditions"
       site_scope: "All refinery lines and storage tanks serving the declared product"
-      aggregation_rule: "Consumption equals opening stock plus receipts minus closing stock minus documented transfers; normalise by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration records, stock reconciliation, supplier identity, batch logs, and exception records"
     - protocol_id: cp_energy_and_water
       process_id: "palm_oil_refining"
       flow_role: "electricity, steam, boiler fuel, water, and direct emissions"
       record_type: "meter, purchase, tank, boiler, and stack records"
       raw_fields: "meter_readings; purchases; stocks; carrier_identity; heating_value; steam_import; water_source; emission_measurement_or_factor"
-      collection_method: "Use calibrated sub-meters where available; otherwise document allocation of common utilities from plant totals"
+      collection_method: "Use calibrated sub-meters where available; otherwise document allocation of common utilities from plant totals. Reconcile purchases and stocks, prevent steam/fuel double counting, and normalise by conforming output"
       unit: "kWh; MJ; kg; m3; emission kg"
       frequency: "Continuous or per shift, aggregated monthly"
       temporal_coverage: "Same reporting period as product output"
       site_scope: "All utility systems serving the declared refinery process"
-      aggregation_rule: "Reconcile purchases and stocks, prevent steam/fuel double counting, and normalise by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoices, boiler logs, fuel analysis, factor provenance, and reconciliation"
     - protocol_id: cp_outputs_and_wastes
       process_id: "palm_oil_refining"
       flow_role: "refined oil, co-products, wastes, and wastewater"
       record_type: "tank, weighbridge, dispatch, waste-transfer, and laboratory records"
       raw_fields: "opening_stock; production; dispatch; closing_stock; destination; market_status; wastewater_volume; BOD; COD"
-      collection_method: "Reconcile production and dispatch records with tanks and waste manifests; sample wastewater using the applicable site method"
+      collection_method: "Reconcile production and dispatch records with tanks and waste manifests; sample wastewater using the applicable site method. Sum net output after stock change by named product or waste and preserve destination"
       unit: "kg; m3; mg/L"
       frequency: "Per batch or shipment; wastewater per permit or operating plan"
       temporal_coverage: "Same reporting period as material and utility inputs"
       site_scope: "All output tanks and waste routes for the declared product"
-      aggregation_rule: "Sum net output after stock change by named product or waste and preserve destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibrated scales or tanks, sales records, waste manifests, sample chain of custody, and laboratory reports"
     - protocol_id: cp_wastewater_treatment
       process_id: "wastewater_treatment"
       flow_role: "treatment inputs, residues, and treated-water emissions"
       record_type: "treatment meter, chemical, sludge, and laboratory records"
       raw_fields: "influent_volume; effluent_volume; chemical_use; energy_use; sludge_mass; analyte; concentration; sampling_time"
-      collection_method: "Match influent, effluent, chemical, energy, sludge, and laboratory records for the same treatment period"
+      collection_method: "Match influent, effluent, chemical, energy, sludge, and laboratory records for the same treatment period. Calculate loads from matched flow and concentration; normalise treatment inventory per m3 treated"
       unit: "m3; kg; kWh; mg/L"
       frequency: "Continuous or per treatment batch; sampling per permit"
       temporal_coverage: "Same reporting period as refinery wastewater"
       site_scope: "Onsite system or documented external treatment route"
-      aggregation_rule: "Calculate loads from matched flow and concentration; normalise treatment inventory per m3 treated"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, treatment log, laboratory QA/QC, waste transfer record, and mass/load reconciliation"
     - protocol_id: cp_product_quality
       process_id: "palm_oil_refining"
@@ -624,6 +624,15 @@ dataset_production:
       output: "Mass-balance gap and reconciliation statement"
       source_ids:
         - mpob-yung-2020-refining-lca
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference output"
@@ -718,19 +727,19 @@ data_sources:
     used_for: "Functional unit, physical-refining process decomposition, gate-to-gate boundary, inventory coverage, foreground collection practice, co-product allocation, quantitative benchmark context, data quality, and validation rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:91cf0e8d6206aeece2fb1318c41ad1d7f98892993e790c09ee4b168e348ac744"
+  source_sha256: "sha256:7351bf39fbbaaab6ffc4cb5e108ea661e89e2712d167c083a451cbd5dbc7ade2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5558"
+    - unit_id: "normative_5600"
       family: "system_boundary"
       span:
         start:
-          offset: 5558
-          line: 59
+          offset: 5600
+          line: 61
           column: 1
         end:
-          offset: 8772
-          line: 81
+          offset: 8814
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_refinery_operations` | Foreground palm oil refinery | Include crude palm oil receipt and storage, degumming, bleaching and spent-earth removal, route-specific deacidification or neutralisation, deodorisation, cooling, polishing filtration, bulk storage, utilities, direct emissions, wastewater, wastes, and co-products. | `mpob-yung-2020-refining-lca` |\n| `boundary_inbound_transport` | Crude palm oil delivery | Include inbound transport when controlled by the refinery or included in the declared study scope; otherwise disclose its exclusion and retain the upstream delivery condition. | `mpob-yung-2020-refining-lca` |\n| `boundary_upstream_linkage` | Purchased crude palm oil and other product inputs | Keep upstream production outside the foreground refinery process but link every purchased input to a geographically and temporally appropriate upstream dataset. | `mpob-yung-2020-refining-lca` |\n| `boundary_route_specificity` | Physical and chemical refining | Declare the route. Physical refining must represent PFAD from deodorisation; chemical refining must represent caustic neutralisation and its soapstock or palm-acid-oil route when present. | `mpob-yung-2020-refining-lca` |\n| `boundary_downstream_exclusions` | Fractionation and downstream stages | Exclude fractionation, retail packaging, distribution, use, biodiesel conversion, and end-of-life from the default foreground system; add them only as explicitly separate processes for an expanded study scope. | `mpob-yung-2020-refining-lca` |\n| `boundary_completeness` | Foreground inventory | Do not omit crude palm oil, electricity, steam or boiler fuel, refining aids, refined oil, route-specific co-products, spent bleaching earth, wastewater, or direct fuel-combustion emissions. Disclose and justify any other omitted flow and assess its materiality. | `mpob-yung-2020-refining-lca` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Crude palm oil is received at the refinery inlet with supplier, origin, delivery condition, mass, grade, and transport inclusion status declared. |\n| starting_condition_role | Upstream product input to the foreground refining system |\n| product_classification_scope | Refined palm oil before fractionation, blending, formulation, or retail packaging |\n| recursive_input_rule | Any refined palm oil entering the foreground system remains an explicit product input linked to a separate upstream dataset; it must not be merged into the reference output or recursively re-modelled as its own production. |\n| upstream_dataset_requirement | Crude palm oil and other purchased product inputs require upstream datasets matching declared geography, technology, time, and delivery condition; cultivation and milling burdens must not be silently treated as zero. |\n| disclosure | Declare physical or chemical refining, edible or technical grade, product specification, crude-palm-oil origin, inbound transport treatment, boiler-fuel mix, wastewater treatment, co-product status, allocation basis, reporting period, and whether any fractionation or packaging is added. |\n\n"
       headings:
@@ -749,12 +758,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5558
-              line: 59
+              offset: 5600
+              line: 61
               column: 1
             end:
-              offset: 5579
-              line: 59
+              offset: 5621
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -769,16 +778,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22355"
+    - unit_id: "normative_23087"
       family: "allocation"
       span:
         start:
-          offset: 22355
-          line: 370
+          offset: 23087
+          line: 402
           column: 1
         end:
-          offset: 24309
-          line: 381
+          offset: 25041
+          line: 413
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_where_separable` | Separately metered processes and product campaigns | Prefer subdivision or direct measurement so burdens are assigned to the process or product that causes them before applying allocation. | `mpob-yung-2020-refining-lca` |\n| `allocation_pfads_economic` | RBD palm oil and PFAD from physical refining | When PFAD is a marketable co-product and subdivision is not possible, allocate shared refining burdens by the contemporaneous economic value of RBD palm oil and PFAD using masses and representative prices from the same declared period and market. | `mpob-yung-2020-refining-lca` |\n| `allocation_chemical_route` | Soapstock, palm acid oil, and other chemical-refining outputs | Classify each output as co-product, internally recovered material, or waste from documented destination and market evidence; apply the same economic-allocation rule to marketable co-products and assign treatment burdens to wastes. | `mpob-yung-2020-refining-lca` |\n| `allocation_internal_recovery` | Internally recycled oil or material | Do not allocate burdens to an internally recycled flow as a separate product; keep recovery operations and any displaced fresh input visible in the foreground mass balance. | `mpob-yung-2020-refining-lca` |\n| `allocation_price_evidence` | Economic allocation | Retain product masses, price sources, currency, price basis, averaging period, and calculation. Do not reuse the historical 96.2:3.8 RBD-palm-oil:PFAD ratio without demonstrating that its market period represents the study. | `mpob-yung-2020-refining-lca` |\n| `allocation_sensitivity` | Material multi-output results | Report a mass-allocation sensitivity when the allocation choice materially affects interpretation, and disclose the result beside the primary economic-allocation result. | `mpob-yung-2020-refining-lca` |\n\n"
       headings:
@@ -797,12 +806,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22355
-              line: 370
+              offset: 23087
+              line: 402
               column: 1
             end:
-              offset: 22395
-              line: 370
+              offset: 23127
+              line: 402
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -817,16 +826,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32978"
+    - unit_id: "normative_34399"
       family: "validation"
       span:
         start:
-          offset: 32978
-          line: 417
+          offset: 34399
+          line: 450
           column: 1
         end:
-          offset: 35398
-          line: 430
+          offset: 36819
+          line: 463
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | The reference output must use Palm oil, refined `029b6008-a809-4d77-8612-47451f7c98fa`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and exactly 1,000 kg. | `codex-cxs-210-1999` |\n| `validate_required_qualifiers` | Dataset identity | All required qualifiers must be present and must identify the refining route, grade, specification, geography, time, bulk state, fractionation status, and allocation basis. | `codex-cxs-210-1999`; `mpob-yung-2020-refining-lca` |\n| `validate_route_inventory` | Process inventory | Physical refining must include degumming, bleaching, spent bleaching earth, deodorisation, PFAD, electricity, thermal energy, water, wastewater, and direct emissions; chemical refining must replace the FFA-removal and co-product rules with its documented caustic-neutralisation route. | `mpob-yung-2020-refining-lca` |\n| `validate_boundary_links` | System boundary | Upstream crude palm oil and every purchased input must have an upstream dataset or an explicit unresolved gap; fractionation and packaging must not be silently included in the reference process. | `mpob-yung-2020-refining-lca` |\n| `validate_mass_balance` | Material balance | The normalised material balance must include stock changes, rework, co-products, wastes, and documented measurement terms, and every unexplained gap must be reported as a finding. | `mpob-yung-2020-refining-lca` |\n| `validate_allocation` | Co-products | PFAD and any other marketable co-product must have documented status and allocation; economic allocation must use representative study-period evidence and must not copy a historical ratio without justification. | `mpob-yung-2020-refining-lca` |\n| `validate_foreground_evidence` | Data production | Every foreground-record or calculated value must link to its collection protocol and retained source evidence for the declared period. | `mpob-yung-2020-refining-lca` |\n| `validate_completeness` | Publication readiness | Validation must report accepted inputs, checks performed, checks skipped, findings, and completeness; missing identity, unresolved mass balance, missing required flow, unsupported allocation, or absent source record is an error or an inconclusive result. | `mpob-yung-2020-refining-lca` |\n\n"
       headings:
@@ -845,12 +854,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32978
-              line: 417
+              offset: 34399
+              line: 450
               column: 1
             end:
-              offset: 33000
-              line: 417
+              offset: 34421
+              line: 450
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -869,311 +878,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_refinery_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 5652
-          line: 63
+          offset: 5694
+          line: 65
           column: 1
         end:
-          offset: 6017
-          line: 63
+          offset: 6059
+          line: 65
           column: 366
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_inbound_transport"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 6018
-          line: 64
+          offset: 6060
+          line: 66
           column: 1
         end:
-          offset: 6286
-          line: 64
+          offset: 6328
+          line: 66
           column: 269
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 6287
-          line: 65
+          offset: 6329
+          line: 67
           column: 1
         end:
-          offset: 6565
-          line: 65
+          offset: 6607
+          line: 67
           column: 279
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 6566
-          line: 66
+          offset: 6608
+          line: 68
           column: 1
         end:
-          offset: 6853
-          line: 66
+          offset: 6895
+          line: 68
           column: 288
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 6854
-          line: 67
+          offset: 6896
+          line: 69
           column: 1
         end:
-          offset: 7172
-          line: 67
+          offset: 7214
+          line: 69
           column: 319
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 7173
-          line: 68
+          offset: 7215
+          line: 70
           column: 1
         end:
-          offset: 7520
-          line: 68
+          offset: 7562
+          line: 70
           column: 348
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_where_separable"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 22468
-          line: 374
+          offset: 23200
+          line: 406
           column: 1
         end:
-          offset: 22729
-          line: 374
+          offset: 23461
+          line: 406
           column: 262
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_pfads_economic"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 22730
-          line: 375
+          offset: 23462
+          line: 407
           column: 1
         end:
-          offset: 23089
-          line: 375
+          offset: 23821
+          line: 407
           column: 360
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_chemical_route"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 23090
-          line: 376
+          offset: 23822
+          line: 408
           column: 1
         end:
-          offset: 23450
-          line: 376
+          offset: 24182
+          line: 408
           column: 361
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 23451
-          line: 377
+          offset: 24183
+          line: 409
           column: 1
         end:
-          offset: 23730
-          line: 377
+          offset: 24462
+          line: 409
           column: 280
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_price_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 23731
-          line: 378
+          offset: 24463
+          line: 410
           column: 1
         end:
-          offset: 24042
-          line: 378
+          offset: 24774
+          line: 410
           column: 312
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_sensitivity"
       identity_kind: "explicit"
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 24043
-          line: 379
+          offset: 24775
+          line: 411
           column: 1
         end:
-          offset: 24307
-          line: 379
+          offset: 25039
+          line: 411
           column: 265
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 33073
-          line: 421
+          offset: 34494
+          line: 454
           column: 1
         end:
-          offset: 33357
-          line: 421
+          offset: 34778
+          line: 454
           column: 285
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 33358
-          line: 422
+          offset: 34779
+          line: 455
           column: 1
         end:
-          offset: 33640
-          line: 422
+          offset: 35061
+          line: 455
           column: 283
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 33641
-          line: 423
+          offset: 35062
+          line: 456
           column: 1
         end:
-          offset: 34010
-          line: 423
+          offset: 35431
+          line: 456
           column: 370
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary_links"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34011
-          line: 424
+          offset: 35432
+          line: 457
           column: 1
         end:
-          offset: 34287
-          line: 424
+          offset: 35708
+          line: 457
           column: 277
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34288
-          line: 425
+          offset: 35709
+          line: 458
           column: 1
         end:
-          offset: 34548
-          line: 425
+          offset: 35969
+          line: 458
           column: 261
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34549
-          line: 426
+          offset: 35970
+          line: 459
           column: 1
         end:
-          offset: 34833
-          line: 426
+          offset: 36254
+          line: 459
           column: 285
     - pointer: "/validation_rules/6"
       rule_id: "validate_foreground_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 34834
-          line: 427
+          offset: 36255
+          line: 460
           column: 1
         end:
-          offset: 35055
-          line: 427
+          offset: 36476
+          line: 460
           column: 222
     - pointer: "/validation_rules/7"
       rule_id: "validate_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 35056
-          line: 428
+          offset: 36477
+          line: 461
           column: 1
         end:
-          offset: 35396
-          line: 428
+          offset: 36817
+          line: 461
           column: 341
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 5558
-          line: 59
+          offset: 5600
+          line: 61
           column: 1
         end:
-          offset: 5579
-          line: 59
+          offset: 5621
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5558"
+      unit_id: "normative_5600"
       source_span:
         start:
-          offset: 7548
-          line: 72
+          offset: 7590
+          line: 74
           column: 1
         end:
-          offset: 8770
-          line: 79
+          offset: 8812
+          line: 81
           column: 305
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22355"
+      unit_id: "normative_23087"
       source_span:
         start:
-          offset: 22355
-          line: 370
+          offset: 23087
+          line: 402
           column: 1
         end:
-          offset: 22395
-          line: 370
+          offset: 23127
+          line: 402
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32978"
+      unit_id: "normative_34399"
       source_span:
         start:
-          offset: 32978
-          line: 417
+          offset: 34399
+          line: 450
           column: 1
         end:
-          offset: 33000
-          line: 417
+          offset: 34421
+          line: 450
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1182,5 +1191,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:91cf0e8d6206aeece2fb1318c41ad1d7f98892993e790c09ee4b168e348ac744"
-  generated_content_sha256: "sha256:d7995d937650cf08e920eff3c691f09f5b52901d1b8d84bbaf1749790c9159df"
+    sha256: "sha256:7351bf39fbbaaab6ffc4cb5e108ea661e89e2712d167c083a451cbd5dbc7ade2"
+  generated_content_sha256: "sha256:7e5d1b7c8fa4c4da65f79150cc4f7041f0c6ba09e20d5b06b2381463cc4328b6"

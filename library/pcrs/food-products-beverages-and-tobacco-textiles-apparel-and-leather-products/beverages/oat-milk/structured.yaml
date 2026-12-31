@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of packaged oat milk at the manufacturing facility gate"
   how_well: "Meets the declared recipe, oat content, fortification, sensory and microbiological release specifications, heat-treatment route, packaging format, and storage condition"
   how_long_or_cycle: "At factory release; shelf life and storage regime are declared qualifiers, not a service-duration conversion"
-  reference_flow_link: "One kilogram of conforming packaged oat milk is the quantitative reference for normalising all included foreground flows"
+  reference_flow_link: "oat_milk_reference_output"
 system_boundary:
   rules:
     - rule_id: sb_foreground_minimum
@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative datasets for oats or oat ingredients, additives, fortificants, oils, sweeteners, packaging, water, electricity, fuels, heat, and externally treated wastes when included in the study boundary"
   disclosure: "Declare the oat ingredient form and origin, foreground facility and period, recipe variant, included unit operations, co-product and waste status, allocation choice, packaging format, storage regime, excluded stages, and all upstream dataset substitutions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Oat milk"
     uuid: "ad17fd2f-4977-4a51-b80b-f52061c153ec"
@@ -148,7 +148,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -174,7 +174,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,7 +200,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -218,7 +218,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -244,14 +244,14 @@ process_inventory:
           name: "Prepared oat slurry or extract, internal intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the transferred intermediate as a calculated internal product flow so that preparation yield and transfers reconcile with the next process."
+          description: "Record the transferred intermediate as a calculated internal product flow so that preparation yield and transfers reconcile with the next process. Source basis — per production-period output from slurry preparation."
           amount:
             expression: "measured transfer mass or tank-volume change converted with product-specific density"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per production-period output from slurry preparation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_and_intermediate_yield
@@ -269,7 +269,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -295,14 +295,14 @@ process_inventory:
           name: "Prepared oat slurry or extract, internal intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal intermediate transferred from slurry preparation on the same mass and period basis."
+          description: "Record the internal intermediate transferred from slurry preparation on the same mass and period basis. Source basis — per production-period formulated oat-base output."
           amount:
             expression: "matched transfer from prepared_oat_slurry_output"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per production-period formulated oat-base output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_and_intermediate_yield
@@ -319,7 +319,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -337,7 +337,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -363,14 +363,14 @@ process_inventory:
           name: "Formulated oat base, internal intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the formulated liquid transferred to final heat treatment on the same production-period mass basis."
+          description: "Record the formulated liquid transferred to final heat treatment on the same production-period mass basis. Source basis — per production-period output from formulation."
           amount:
             expression: "measured transfer mass or tank-volume change converted with product-specific density"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per production-period output from formulation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_and_intermediate_yield
@@ -387,7 +387,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -414,7 +414,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -440,14 +440,14 @@ process_inventory:
           name: "Formulated oat base, internal intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal formulated base transferred from formulation and reconcile it to final product, losses, and stock change."
+          description: "Record the internal formulated base transferred from formulation and reconcile it to final product, losses, and stock change. Source basis — per production-period released oat milk."
           amount:
             expression: "matched transfer from formulated_oat_base_output"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per production-period released oat milk"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_and_intermediate_yield
@@ -464,7 +464,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -490,7 +490,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -516,7 +516,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -544,13 +544,13 @@ process_inventory:
           flow_ref:
             uuid: "ad17fd2f-4977-4a51-b80b-f52061c153ec"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record only released product meeting the declared quality specification as the quantitative reference output."
+          description: "Record only released product meeting the declared quality specification as the quantitative reference output. Output measurement — 1 kg reference output after normalising released net product mass."
           amount:
-            expression: "1 kg reference output after normalising released net product mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -568,7 +568,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -594,7 +594,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -626,7 +626,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -652,7 +652,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -670,7 +670,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -704,7 +704,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -731,7 +731,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming packaged oat milk released"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -775,60 +775,60 @@ dataset_production:
       flow_role: "Oat ingredients, formulation materials, processing aids, and packaging"
       record_type: "receiving, issue, return, recipe, bill-of-material, and stock records"
       raw_fields: "material id; supplier; lot; received mass; issued mass; returned mass; moisture or concentration; package count; component mass; recipe variant"
-      collection_method: "calibrated receiving or line scales, inventory system, supplier certificate, and verified bill of material"
+      collection_method: "calibrated receiving or line scales, inventory system, supplier certificate, and verified bill of material. reconcile opening stock + receipts - closing stock - returns to issued or consumed mass; normalise by released net product mass"
       unit: "kg; item; mass fraction"
       frequency: "each delivery and production issue; aggregate monthly"
       temporal_coverage: "continuous 12 months or a declared representative campaign"
       site_scope: "representative facility and declared product variants"
-      aggregation_rule: "reconcile opening stock + receipts - closing stock - returns to issued or consumed mass; normalise by released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; stock reconciliation; supplier specifications; approved recipe and bill of material"
     - protocol_id: cp_water_and_energy
       process_id: "all_processes"
       flow_role: "Process water, electricity, heat, fuel, refrigeration, and shared utilities"
       record_type: "meter, submeter, invoice, fuel receipt, and operating-hour records"
       raw_fields: "meter id; opening and closing reading; unit; carrier; process or line; operating period; production period; allocation driver; heat-recovery transfer"
-      collection_method: "calibrated meter or submeter preferred; otherwise documented engineering allocation from facility totals"
+      collection_method: "calibrated meter or submeter preferred; otherwise documented engineering allocation from facility totals. subtract documented non-production use and double-counted submeters; allocate shared totals using a causal driver; preserve carrier identity"
       unit: "kg; m3; kWh; MJ; carrier-specific unit"
       frequency: "continuous or each batch where available; aggregate monthly"
       temporal_coverage: "continuous 12 months or a declared representative campaign"
       site_scope: "represented production lines plus disclosed shared services"
-      aggregation_rule: "subtract documented non-production use and double-counted submeters; allocate shared totals using a causal driver; preserve carrier identity"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration or verification; invoice reconciliation; allocation worksheet; operating log"
     - protocol_id: cp_product_and_intermediate_yield
       process_id: "prepare_oat_slurry_separate_and_formulate_treat_fill_release"
       flow_role: "Intermediate transfers, final product, rework, rejects, and stock change"
       record_type: "tank, flowmeter, filling-counter, weighbridge, release, rejection, and inventory records"
       raw_fields: "batch id; start and end tank mass or volume; density; transfer mass; filled count; net fill; released mass; rejected mass; rework mass; stock change"
-      collection_method: "calibrated tank or flow measurement and released-package reconciliation"
+      collection_method: "calibrated tank or flow measurement and released-package reconciliation. reconcile matched transfers and normalise only by conforming released net product mass"
       unit: "kg; L with density conversion; item"
       frequency: "each batch or campaign; aggregate by product variant and month"
       temporal_coverage: "continuous 12 months or a declared representative campaign"
       site_scope: "represented process train and declared product variants"
-      aggregation_rule: "reconcile matched transfers and normalise only by conforming released net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; release certificate; density measurement; filling-control check; batch reconciliation"
     - protocol_id: cp_residue_waste_and_wastewater
       process_id: "all_processes"
       flow_role: "Oat solids, rejects, waste, and wastewater"
       record_type: "container scale, weighbridge, dry-matter test, effluent meter, manifest, and treatment invoice"
       raw_fields: "material type; wet mass; dry-matter fraction; destination; product or waste status; treatment route; effluent volume; sampling result; period"
-      collection_method: "weigh each shipment or container; meter effluent; sample according to facility plan"
+      collection_method: "weigh each shipment or container; meter effluent; sample according to facility plan. separate product outputs from waste; convert wet to dry mass when used for allocation; reconcile waste shipments and effluent totals"
       unit: "kg wet; kg dry matter; m3; concentration unit"
       frequency: "each shipment and continuous or batch effluent reading; aggregate monthly"
       temporal_coverage: "continuous 12 months or a declared representative campaign"
       site_scope: "all represented waste and co-product destinations"
-      aggregation_rule: "separate product outputs from waste; convert wet to dry mass when used for allocation; reconcile waste shipments and effluent totals"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale or meter calibration; laboratory result; receiving specification; transfer note; treatment manifest"
     - protocol_id: cp_cleaning_records
       process_id: "cleaning_and_utilities"
       flow_role: "Cleaning water, chemicals, cycles, and sanitation energy"
       record_type: "cleaning-in-place recipe, dosing, cycle counter, water meter, chemical issue, and temperature-time log"
       raw_fields: "circuit; cycle type; cycle count; water volume; chemical product; concentration; dose; temperature; duration; product line served"
-      collection_method: "automated cleaning log and submeter preferred; otherwise validated recipe multiplied by cycle count"
+      collection_method: "automated cleaning log and submeter preferred; otherwise validated recipe multiplied by cycle count. assign dedicated cycles directly; allocate shared cycles by causal driver such as cleaned circuit time or product-contact volume"
       unit: "kg; m3; L; mass fraction; cycle; kWh; MJ"
       frequency: "every cleaning cycle; aggregate monthly"
       temporal_coverage: "continuous 12 months or a declared representative campaign"
       site_scope: "circuits and shared systems serving represented oat-milk production"
-      aggregation_rule: "assign dedicated cycles directly; allocate shared cycles by causal driver such as cleaned circuit time or product-contact volume"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "validated cleaning recipe; dosing calibration; sanitation verification; meter record"
   calculation_rules:
     - id: cr_reference_normalisation
@@ -890,6 +890,15 @@ dataset_production:
       source_ids:
         - iso-14044-2006
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and recipe"
@@ -1002,19 +1011,19 @@ data_sources:
     used_for: "Transfer reconciliation, dry-matter conversion, packaging calculation, mass balance, and allocation-fraction QA"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5c15dff083486f0770db0bed2ae6e80626ddd516e08f602dcc253ae2c4de6085"
+  source_sha256: "sha256:384c48915779ce3e6752c2e3242f45f172eda706688de77bd004168a153381b0"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5903"
+    - unit_id: "normative_5948"
       family: "system_boundary"
       span:
         start:
-          offset: 5903
-          line: 63
+          offset: 5948
+          line: 65
           column: 1
         end:
-          offset: 8645
-          line: 83
+          offset: 8690
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased oats or oat ingredient, formulation materials, primary packaging, water, and utilities are received at the oat-milk manufacturing facility boundary |\n| starting_condition_role | Foreground collection begins with facility-controlled receiving and processing; upstream agricultural and purchased-material burdens are linked through separate datasets |\n| product_classification_scope | Finished oat beverages corresponding to CPC 3.0 code 24425, subject to the semantic inclusions and exclusions in this PCR |\n| recursive_input_rule | If oat milk or an oat-milk intermediate within the same category enters the foreground system, record it once as a product input with its upstream dataset and declared processing stage; do not recursively recreate its production inside the receiving process |\n| upstream_dataset_requirement | Link representative datasets for oats or oat ingredients, additives, fortificants, oils, sweeteners, packaging, water, electricity, fuels, heat, and externally treated wastes when included in the study boundary |\n| disclosure | Declare the oat ingredient form and origin, foreground facility and period, recipe variant, included unit operations, co-product and waste status, allocation choice, packaging format, storage regime, excluded stages, and all upstream dataset substitutions |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_minimum` | Facility foreground boundary | Include all facility-controlled operations from receipt of oat ingredients and other inputs through extraction or slurry preparation, formulation, heat treatment, filling, cleaning, and release when they occur for the declared product. | `eu-jrc-fdm-bref-2019`; `epd-international-pcr-2025-03` |\n| `sb_upstream_links` | Complete cradle-to-gate model | Represent purchased oats, ingredients, packaging, and energy carriers with disclosed upstream datasets; do not treat their arrival at the plant as burden-free. | `eu-pef-2021-2279`; `epd-international-pcr-2025-03` |\n| `sb_route_specificity` | Route-dependent operations | Include optional enzymatic treatment, dehulling or milling, chilled storage, aseptic treatment, and external treatment only when they occur or are required by the declared route; identify exclusions explicitly. | `eu-jrc-fdm-bref-2019` |\n| `sb_downstream_scope` | Distribution, retail, use, and end-of-life | Exclude downstream stages from the default plant-gate foreground package; add them as explicit downstream scenarios when the study goal or applicable declaration programme requires them. | `eu-pef-2021-2279`; `epd-international-pcr-2025-03` |\n\n"
       headings:
@@ -1033,12 +1042,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5903
-              line: 63
+              offset: 5948
+              line: 65
               column: 1
             end:
-              offset: 5924
-              line: 63
+              offset: 5969
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1053,16 +1062,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35651"
+    - unit_id: "normative_35432"
       family: "allocation"
       span:
         start:
-          offset: 35651
-          line: 621
+          offset: 35432
+          line: 633
           column: 1
         end:
-          offset: 37483
-          line: 631
+          offset: 37264
+          line: 643
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_avoid_first` | Multi-output and shared processes | Avoid allocation first by separately metering or subdividing oat-milk operations, recipes, packaging lines, cleaning cycles, and utilities whenever the records support it. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `al_residue_status` | Separated oat solids | Classify separated solids as product/co-product only when a documented beneficial destination and receiving specification exist; otherwise model them as waste with the actual treatment route. Do not record the same mass in both rows. | `iso-14044-2006`; `mass-balance-identity` |\n| `al_physical_basis` | Unavoidable co-product allocation | When subdivision cannot resolve shared burdens and the applicable study or programme does not prescribe another method, use a documented physical relationship that reflects the process, such as dry-matter mass for oat milk and separated solids. Record wet mass, dry-matter measurements, formula, and allocation fractions; fractions shall sum to one. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `al_economic_exception` | Co-products lacking a defensible physical relationship | Use economic allocation only when a physical relationship is not defensible or an applicable programme requires it. Use a representative price period, identify price basis and currency, disclose volatility, and test sensitivity. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `al_recycling_substitution` | Avoided-product or substitution claims | Do not apply substitution or avoided-burden credit unless required by the declared study method. Identify the substituted function, dataset, displacement ratio, and sensitivity separately from the foreground inventory. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1081,12 +1090,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35651
-              line: 621
+              offset: 35432
+              line: 633
               column: 1
             end:
-              offset: 35691
-              line: 621
+              offset: 35472
+              line: 633
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1101,16 +1110,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46864"
+    - unit_id: "normative_47309"
       family: "validation"
       span:
         start:
-          offset: 46864
-          line: 666
+          offset: 47309
+          line: 679
           column: 1
         end:
-          offset: 49467
-          line: 680
+          offset: 49912
+          line: 693
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `va_product_identity` | Product metadata | Fail identity validation when the product is not predominantly oat-based, contains dairy milk as a blended base, is not a finished liquid beverage, or lacks the required product and route qualifiers. | `cpc-3-24425`; `eu-jrc-fdm-bref-2019` |\n| `va_reference_flow` | Quantitative reference | Require exactly one reference output using Oat milk `ad17fd2f-4977-4a51-b80b-f52061c153ec`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit group `93a60a57-a4c8-11da-a746-0800200c9a66`, and 1 kg after normalisation. |  |\n| `va_process_coverage` | Process map and inventory | Require all four `required` processes or an explicit disclosed aggregation that preserves their inputs, outputs, yields, cleaning, and utility burdens without double counting. | `eu-jrc-fdm-bref-2019` |\n| `va_transfer_reconciliation` | Internal intermediates | Require `prepared_oat_slurry_output` to match `prepared_oat_slurry_input` and `formulated_oat_base_output` to match `formulated_oat_base_input` for the same period after documented stock changes and losses. | `mass-balance-identity` |\n| `va_mass_balance` | Each foreground process | Calculate and report `cr_mass_balance`; investigate material residuals and do not close the balance by adding an unsupported emission, waste, or water flow. | `mass-balance-identity` |\n| `va_residue_exclusivity` | Separated oat solids | Reject simultaneous reporting of the same separated-solids mass as both `oat_solids_coproduct_output` and `oat_solids_waste_output`; require destination, status, wet mass, and dry-matter evidence. | `iso-14044-2006`; `mass-balance-identity` |\n| `va_allocation` | Multi-output and shared processes | Require documented avoidance effort, selected allocation rule, causal or physical basis, formulas, source records, and fractions summing to one; require sensitivity disclosure for economic allocation. | `iso-14044-2006`; `eu-pef-2021-2279` |\n| `va_range_use` | Provisional ranges | Flag every `reasoned_estimate` as provisional and fail publication-critical validation if it has been used as a final foreground value without an accepted scenario or replacement evidence. |  |\n| `va_completeness` | Dataset package | Require raw-record links or documented gaps for oat ingredients, formulation materials, process and cleaning water, electricity, thermal energy, packaging, product yield, residues, waste, wastewater, and direct refrigerant emissions where applicable. | `eu-jrc-fdm-bref-2019`; `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1129,12 +1138,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46864
-              line: 666
+              offset: 47309
+              line: 679
               column: 1
             end:
-              offset: 46886
-              line: 666
+              offset: 47331
+              line: 679
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1153,285 +1162,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_minimum"
       identity_kind: "explicit"
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 7409
-          line: 78
+          offset: 7454
+          line: 80
           column: 1
         end:
-          offset: 7763
-          line: 78
+          offset: 7808
+          line: 80
           column: 355
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 7764
-          line: 79
+          offset: 7809
+          line: 81
           column: 1
         end:
-          offset: 8035
-          line: 79
+          offset: 8080
+          line: 81
           column: 272
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 8036
-          line: 80
+          offset: 8081
+          line: 82
           column: 1
         end:
-          offset: 8329
-          line: 80
+          offset: 8374
+          line: 82
           column: 294
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_downstream_scope"
       identity_kind: "explicit"
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 8330
-          line: 81
+          offset: 8375
+          line: 83
           column: 1
         end:
-          offset: 8643
-          line: 81
+          offset: 8688
+          line: 83
           column: 314
     - pointer: "/allocation_rules/0"
       rule_id: "al_avoid_first"
       identity_kind: "explicit"
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 35764
-          line: 625
+          offset: 35545
+          line: 637
           column: 1
         end:
-          offset: 36033
-          line: 625
+          offset: 35814
+          line: 637
           column: 270
     - pointer: "/allocation_rules/1"
       rule_id: "al_residue_status"
       identity_kind: "explicit"
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 36034
-          line: 626
+          offset: 35815
+          line: 638
           column: 1
         end:
-          offset: 36360
-          line: 626
+          offset: 36141
+          line: 638
           column: 327
     - pointer: "/allocation_rules/2"
       rule_id: "al_physical_basis"
       identity_kind: "explicit"
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 36361
-          line: 627
+          offset: 36142
+          line: 639
           column: 1
         end:
-          offset: 36811
-          line: 627
+          offset: 36592
+          line: 639
           column: 451
     - pointer: "/allocation_rules/3"
       rule_id: "al_economic_exception"
       identity_kind: "explicit"
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 36812
-          line: 628
+          offset: 36593
+          line: 640
           column: 1
         end:
-          offset: 37166
-          line: 628
+          offset: 36947
+          line: 640
           column: 355
     - pointer: "/allocation_rules/4"
       rule_id: "al_recycling_substitution"
       identity_kind: "explicit"
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 37167
-          line: 629
+          offset: 36948
+          line: 641
           column: 1
         end:
-          offset: 37481
-          line: 629
+          offset: 37262
+          line: 641
           column: 315
     - pointer: "/validation_rules/0"
       rule_id: "va_product_identity"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 46959
-          line: 670
+          offset: 47404
+          line: 683
           column: 1
         end:
-          offset: 47245
-          line: 670
+          offset: 47690
+          line: 683
           column: 287
     - pointer: "/validation_rules/1"
       rule_id: "va_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47246
-          line: 671
+          offset: 47691
+          line: 684
           column: 1
         end:
-          offset: 47517
-          line: 671
+          offset: 47962
+          line: 684
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "va_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47518
-          line: 672
+          offset: 47963
+          line: 685
           column: 1
         end:
-          offset: 47774
-          line: 672
+          offset: 48219
+          line: 685
           column: 257
     - pointer: "/validation_rules/3"
       rule_id: "va_transfer_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 47775
-          line: 673
+          offset: 48220
+          line: 686
           column: 1
         end:
-          offset: 48067
-          line: 673
+          offset: 48512
+          line: 686
           column: 293
     - pointer: "/validation_rules/4"
       rule_id: "va_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48068
-          line: 674
+          offset: 48513
+          line: 687
           column: 1
         end:
-          offset: 48300
-          line: 674
+          offset: 48745
+          line: 687
           column: 233
     - pointer: "/validation_rules/5"
       rule_id: "va_residue_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48301
-          line: 675
+          offset: 48746
+          line: 688
           column: 1
         end:
-          offset: 48595
-          line: 675
+          offset: 49040
+          line: 688
           column: 295
     - pointer: "/validation_rules/6"
       rule_id: "va_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48596
-          line: 676
+          offset: 49041
+          line: 689
           column: 1
         end:
-          offset: 48893
-          line: 676
+          offset: 49338
+          line: 689
           column: 298
     - pointer: "/validation_rules/7"
       rule_id: "va_range_use"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 48894
-          line: 677
+          offset: 49339
+          line: 690
           column: 1
         end:
-          offset: 49127
-          line: 677
+          offset: 49572
+          line: 690
           column: 234
     - pointer: "/validation_rules/8"
       rule_id: "va_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 49128
-          line: 678
+          offset: 49573
+          line: 691
           column: 1
         end:
-          offset: 49465
-          line: 678
+          offset: 49910
+          line: 691
           column: 338
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 5903
-          line: 63
+          offset: 5948
+          line: 65
           column: 1
         end:
-          offset: 5924
-          line: 63
+          offset: 5969
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5903"
+      unit_id: "normative_5948"
       source_span:
         start:
-          offset: 5952
-          line: 67
+          offset: 5997
+          line: 69
           column: 1
         end:
-          offset: 7336
-          line: 74
+          offset: 7381
+          line: 76
           column: 273
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35651"
+      unit_id: "normative_35432"
       source_span:
         start:
-          offset: 35651
-          line: 621
+          offset: 35432
+          line: 633
           column: 1
         end:
-          offset: 35691
-          line: 621
+          offset: 35472
+          line: 633
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46864"
+      unit_id: "normative_47309"
       source_span:
         start:
-          offset: 46864
-          line: 666
+          offset: 47309
+          line: 679
           column: 1
         end:
-          offset: 46886
-          line: 666
+          offset: 47331
+          line: 679
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1440,5 +1449,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5c15dff083486f0770db0bed2ae6e80626ddd516e08f602dcc253ae2c4de6085"
-  generated_content_sha256: "sha256:8f139c2fbbcd9fdbf4bd5c90b654fbb2803c72f597ba0470d5d4259c98a7e865"
+    sha256: "sha256:384c48915779ce3e6752c2e3242f45f172eda706688de77bd004168a153381b0"
+  generated_content_sha256: "sha256:cfecb5163974a7544274572f458b545a8025527e16d0ef636f68dbb9ba988a72"

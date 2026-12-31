@@ -35,11 +35,11 @@ The foreground gate starts when conforming refined soybean oil, hydrogen, suppor
 | How much | 1,000 kg net partly hydrogenated soybean oil |
 | How well | Conforms to the buyer specification and applicable food law; declares iodine value or equivalent saturation indicator, trans-fat content, residual nickel result, moisture/volatile matter, insoluble impurities, acid value, peroxide value and post-deodorization status |
 | How long or cycle | One production batch or campaign delivered at the facility gate; storage time between production and dispatch is declared |
-| reference_flow_link | Net mass of conforming packaged or bulk partly hydrogenated soybean oil ready for dispatch |
+| reference_flow_link | `packaged_hydrogenated_soybean_oil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Partly hydrogenated soybean oil |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground gate starts when conforming refined soybean oil, hydrogen, suppor
 | Required qualifiers | soybean oil identity; refined/bleached/deodorized feed status; partial hydrogenation target and measured endpoint; supported nickel catalyst identity; batch or semi-continuous reactor; hydrogen source; catalyst filtration method; post-deodorization yes/no; bulk or packaged dispatch; packaging specification; production geography; production period; trans-fat result and applicable market limit |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Net mass of conforming packaged or bulk partly hydrogenated soybean oil ready for dispatch
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Food-grade refined, bleached and deodorized soybean oil is the only vegetable-oi
 - Amount rule: received net mass attributable to conforming product, corrected for tank opening and closing inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_oil_preparation`
@@ -122,7 +124,7 @@ Electricity for unloading, pumping, filtration, vacuum drying and instrumentatio
 - Amount rule: submetered electricity for the preparation process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_oil_preparation`
@@ -137,7 +139,7 @@ Steam used for tank heating or vacuum-drying duty is recorded as one utility flo
 - Amount rule: measured steam supplied to preparation heat exchangers and jackets
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_oil_preparation`
@@ -152,7 +154,7 @@ Nitrogen used to inert the feed tank and drying system is kept separate from hyd
 - Amount rule: mass from metered nitrogen use at recorded pressure, temperature and purity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_oil_preparation`
@@ -175,7 +177,7 @@ The measured dry, inerted oil transferred to the hydrogenation reactor is an int
 - Amount rule: transfer-meter or calibrated tank-difference mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_oil_preparation`
@@ -192,7 +194,7 @@ Drainage, sampling and retained oil that is not transferred onward is recorded s
 - Amount rule: measured collected waste oil plus documented unrecovered equipment hold-up
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_oil_preparation`
@@ -209,7 +211,7 @@ Any measured organic vent loss from heated preparation and vacuum systems is rep
 - Amount rule: measured vent load or validated site-specific calculation from vent flow and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_oil_preparation`
@@ -230,7 +232,7 @@ Natural gas is the only boiler fuel in the selected route; no generic fuel bundl
 - Amount rule: metered fuel energy using the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_generation`
@@ -245,7 +247,7 @@ Fresh and recovered-condensate feedwater are reconciled; only make-up water cros
 - Amount rule: metered make-up water assigned to steam used by the foreground processes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -260,7 +262,7 @@ Electricity for combustion air, feedwater pumps, controls and treatment is separ
 - Amount rule: submetered boiler-house electricity allocated by delivered steam mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -283,7 +285,7 @@ Steam output is measured at the boiler header and assigned to consuming processe
 - Amount rule: measured steam delivered to foreground users
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_generation`
@@ -300,7 +302,7 @@ Boiler blowdown is recorded as a separate aqueous waste stream.
 - Amount rule: metered or tank-difference blowdown sent to wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_generation`
@@ -317,7 +319,7 @@ Fossil carbon dioxide from natural-gas combustion is calculated independently fr
 - Amount rule: measured natural-gas use multiplied by the facility-specific or supplier carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -332,7 +334,7 @@ Unburned fossil methane in the boiler stack is reported as its own elementary em
 - Amount rule: measured fuel use multiplied by a documented site-specific or applicable combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -347,7 +349,7 @@ Combustion-related nitrous oxide is reported separately from nitrogen oxides.
 - Amount rule: measured fuel use multiplied by a documented site-specific or applicable combustion factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -362,7 +364,7 @@ Nitrogen oxides in the boiler stack are reported on the declared nitrogen-dioxid
 - Amount rule: stack measurement or measured fuel use multiplied by a documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -377,7 +379,7 @@ Carbon monoxide from incomplete natural-gas combustion is quantified as a separa
 - Amount rule: stack measurement or measured fuel use multiplied by a documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -392,7 +394,7 @@ Sulfur dioxide is retained as an atomic emission even when low-sulfur natural ga
 - Amount rule: stack measurement or sulfur mass balance from the measured natural-gas batch; report zero only with supporting gas-composition evidence
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -407,7 +409,7 @@ Particulate matter discharged in the boiler stack is recorded independently from
 - Amount rule: stack measurement or measured fuel use multiplied by a documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_generation`
@@ -428,7 +430,7 @@ The prepared dry soybean oil is measured when it is charged to the hydrogenation
 - Amount rule: measured reactor charge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -443,7 +445,7 @@ Hydrogen is measured from the supply meter or storage mass balance and is not co
 - Amount rule: hydrogen supplied minus separately measured recovered or vented hydrogen, using recorded gas conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -458,7 +460,7 @@ Record the as-supplied catalyst mass and nickel concentration; no other metal ca
 - Amount rule: weighed fresh and regenerated catalyst charged to the reactor, reported separately in raw records and summed only after nickel concentration is retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -473,7 +475,7 @@ Electricity used by agitation, compression, vacuum and controls is assigned to t
 - Amount rule: submetered agitation, compression, vacuum and control electricity for the hydrogenation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -488,7 +490,7 @@ Steam supplied for reactor heat-up and temperature control is measured independe
 - Amount rule: measured steam used to heat and control the reactor batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -503,7 +505,7 @@ Nitrogen used for purging and inert transfer is kept distinct from reactive hydr
 - Amount rule: mass used for purging, leak testing and inert transfer, excluding nitrogen used in other processes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -518,7 +520,7 @@ Cooling-water make-up assigned to reactor heat removal is reported; closed-loop 
 - Amount rule: measured cooling-water make-up and discharge assigned to hydrogenation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -541,7 +543,7 @@ The reactor output contains the hydrogenated oil and suspended catalyst before f
 - Amount rule: measured reactor discharge mass, reconciled with retained heel and samples
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -560,7 +562,7 @@ Hydrogen released through documented purge or safety venting is recorded rather 
 - Amount rule: measured vent mass or engineering calculation from vent volume, pressure, temperature and composition
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -575,7 +577,7 @@ Organic material released through the reactor or vacuum vent is reported as NMVO
 - Amount rule: measured or validated calculation of organic vent load from the reactor and vacuum system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_batch`
@@ -596,7 +598,7 @@ Crude hydrogenated soybean oil containing suspended catalyst is measured at the 
 - Amount rule: measured mass charged to catalyst-removal filters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -611,7 +613,7 @@ The specific filter aid is recorded separately from the nickel catalyst.
 - Amount rule: weighed fresh filter aid charged to the filtration system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -626,7 +628,7 @@ Electricity used by filtration pumps, pressure or vacuum equipment and controls 
 - Amount rule: submetered pumps, pressure or vacuum filters and controls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -641,7 +643,7 @@ Steam used to preserve oil fluidity and assist filter recovery is recorded as a 
 - Amount rule: measured steam used to maintain oil filterability and recover oil from the filter system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -664,7 +666,7 @@ Filtered oil is measured after the supported nickel catalyst and filter solids h
 - Amount rule: calibrated tank or transfer-meter mass after catalyst removal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -681,7 +683,7 @@ Spent catalyst removed for regeneration, metal recovery or hazardous-waste treat
 - Amount rule: measured wet mass leaving the process with solids and nickel content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -696,7 +698,7 @@ Filter aid, fine catalyst and retained oil are recorded as one physically handle
 - Amount rule: measured wet cake mass with oil and nickel analyses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -711,7 +713,7 @@ Free off-specification oil routed to rework or disposal is recorded separately f
 - Amount rule: measured free oil removed from the conforming-product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -728,7 +730,7 @@ Organic vent losses from heated catalyst-removal filtration are reported as NMVO
 - Amount rule: measured or validated calculation of organic vent load during heated filtration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_catalyst_filtration`
@@ -751,7 +753,7 @@ When deodorization applies, filtered hydrogenated oil is measured at the deodori
 - Amount rule: measured charge mass when post-hydrogenation deodorization is performed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -766,7 +768,7 @@ Stripping and heating steam supplied to the deodorizer is measured separately fr
 - Amount rule: measured stripping and heating steam used by the deodorizer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -781,7 +783,7 @@ Electricity for vacuum, pumping, cooling and deodorizer controls is separately m
 - Amount rule: submetered vacuum, pumping, cooling and control electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -796,7 +798,7 @@ Cooling-water make-up and discharge assigned to condensation and product cooling
 - Amount rule: measured make-up and discharge assigned to deodorizer condensation and product cooling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_deodorization`
@@ -811,7 +813,7 @@ Nitrogen used for inert deodorizer transfer and blanketing is measured independe
 - Amount rule: mass used for inert transfer and deodorizer blanketing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_deodorization`
@@ -834,7 +836,7 @@ The post-deodorization oil is measured only for batches that actually undergo th
 - Amount rule: measured oil mass after deodorization and cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -851,7 +853,7 @@ Condensed fatty acids and other stripped oil constituents are weighed and classi
 - Amount rule: measured collected distillate mass with destination and market status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -866,7 +868,7 @@ Contaminated vacuum-system or condenser water is kept separate from clean coolin
 - Amount rule: measured contaminated water sent to wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_deodorization`
@@ -883,7 +885,7 @@ Residual organic material leaving the deodorizer vent after condensation or abat
 - Amount rule: measured waste-gas load after any condenser or abatement system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_deodorization`
@@ -904,7 +906,7 @@ This is filtered oil when deodorization is omitted and deodorized oil when the c
 - Amount rule: measured transfer mass from the last applicable post-treatment step
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -919,7 +921,7 @@ Electricity for cooling, agitation, pumping and filling is assigned to the stora
 - Amount rule: submetered cooling, tank agitation, pumping and filling electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -934,7 +936,7 @@ Cooling-water make-up and discharge attributable to final product cooling are re
 - Amount rule: measured make-up and discharge attributable to final product cooling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -949,7 +951,7 @@ Nitrogen used for storage-tank blanketing and transfer purging is measured indep
 - Amount rule: mass used for storage-tank blanketing and transfer purging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -964,7 +966,7 @@ Steam is included only when needed to maintain pumpable semi-solid oil; the actu
 - Amount rule: measured steam supplied to storage tanks and transfer lines
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -974,12 +976,14 @@ Steam is included only when needed to maintain pumpable semi-solid oil; the actu
 
 HDPE drums are the primary packaging for the declared packaged configuration; bulk dispatch records this configuration as not used.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: High-density polyethylene drum
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased drum mass issued to conforming packed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -989,12 +993,14 @@ HDPE drums are the primary packaging for the declared packaged configuration; bu
 
 LDPE stretch film used to secure the declared drum-and-pallet packaging is recorded as one packaging material.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: Low-density polyethylene stretch film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased film mass issued to packed product, net of recorded trim waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -1004,12 +1010,14 @@ LDPE stretch film used to secure the declared drum-and-pallet packaging is recor
 
 Wooden pallets used under the declared packaged configuration are accounted for with verified reuse records.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: pallet mass issued to packed product after accounting for documented reuse cycles
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -1027,12 +1035,14 @@ Wooden pallets used under the declared packaged configuration are accounted for 
 
 This is the reference product; packaging mass is excluded from the 1,000 kg reference amount.
 
+Output measurement — exactly 1,000 kg net conforming reference product after normalization.
+
 - Selected flow: Partly hydrogenated soybean oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg net conforming reference product after normalization
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021`
@@ -1048,7 +1058,7 @@ Oil spilled, drained or rejected during storage and filling is recorded separate
 - Amount rule: measured collected oil plus reconciled filling loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -1058,12 +1068,14 @@ Oil spilled, drained or rejected during storage and filling is recorded separate
 
 Rejected or damaged HDPE drums are recorded as a specific packaging-waste flow by destination.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: Waste high-density polyethylene drum
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured rejected or damaged drum mass by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -1073,12 +1085,14 @@ Rejected or damaged HDPE drums are recorded as a specific packaging-waste flow b
 
 Film trim and rejected LDPE film are recorded independently from damaged drums and pallets.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: Waste low-density polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured film trim and rejected film mass by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging`
@@ -1088,12 +1102,14 @@ Film trim and rejected LDPE film are recorded independently from damaged drums a
 
 Pallets leaving the reuse pool as waste are measured as a specific wooden packaging-waste flow.
 
+Source basis — per 1,000 kg packaged reference product.
+
 - Selected flow: Waste wooden pallet
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured pallet waste assigned after documented reuse cycles
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -1110,7 +1126,7 @@ Organic losses from storage-tank and filling vents are reported as NMVOC after c
 - Amount rule: measured or validated calculation of tank and filling vent load after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_packaging`
@@ -1131,7 +1147,7 @@ Fresh water used for rinsing and clean-in-place operations is recorded separatel
 - Amount rule: metered water for the cleaning campaign allocated to the reference product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1146,7 +1162,7 @@ Sodium hydroxide is the specified alkaline cleaning chemical; it is not describe
 - Amount rule: weighed solution mass with concentration, density and recovered-reuse quantity retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1161,7 +1177,7 @@ Electricity for pumping, aeration, separation and sludge handling is assigned to
 - Amount rule: submetered pumping, aeration, separation and sludge-handling electricity allocated by treated load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1186,7 +1202,7 @@ Alkaline wash water containing saponified residual oil is measured before treatm
 - Amount rule: measured wastewater mass with pH, temperature, COD or TOC, suspended solids and oil-and-grease load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1201,7 +1217,7 @@ Sludge from oil separation, neutralization and biological or physical treatment 
 - Amount rule: measured wet sludge mass with dry-solids fraction and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1218,7 +1234,7 @@ Only actual on-site discharge is reported here; off-site wastewater treatment in
 - Amount rule: measured treated-effluent mass with flow, pH, temperature, COD or TOC, total nitrogen, total phosphorus and suspended-solids records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -1235,17 +1251,19 @@ Only actual on-site discharge is reported here; off-site wastewater treatment in
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_oil_preparation` | `refined_oil_reception_preparation` | oil, electricity, steam, nitrogen, prepared oil, oil loss and vent | weighbridge, tank gauge, transfer meter, utility submeter, batch sheet and vent record | batch id; supplier oil id; opening and closing inventory; received and transferred mass; electricity; steam; nitrogen pressure/temperature/composition; waste oil; vent flow/concentration | calibrated direct measurement with batch mass reconciliation | kg; kWh | every batch; utilities at meter interval | at least 12 consecutive representative months or all batches for a shorter campaign | all preparation equipment serving the declared product | sum batch records and normalize by conforming product mass; reconcile opening stock + receipts = transfers + closing stock + losses | calibration certificates, supplier certificate, batch sheet, stock reconciliation and exception log |
-| `cp_steam_generation` | `natural_gas_steam_generation` | fuel, water, electricity, steam, blowdown and stack emissions | fuel meter, water meter, electricity meter, steam meter, gas-composition certificate and stack monitoring | fuel energy and heating-value basis; gas carbon/sulfur; feedwater; condensate return; electricity; steam; blowdown; stack flow and pollutant concentrations | calibrated meters and documented emission calculations | MJ; kg; kWh | continuous or per shift; stack frequency per permit | same period as product data | boiler and steam header supplying the foreground route | allocate delivered steam by measured process use; calculate each pollutant separately from measured fuel or stack load | meter calibration, gas certificate, stack report, calculation workbook and steam balance |
-| `cp_hydrogenation_batch` | `nickel_catalytic_hydrogenation` | oil, hydrogen, nickel catalyst, electricity, steam, nitrogen, cooling water, product and vents | reactor batch sheet, scales, gas meter, utility submeters, laboratory release results and vent log | oil charge; catalyst mass and nickel content; hydrogen supply/recovery/vent conditions; nitrogen; electricity; steam; cooling-water make-up/discharge; reactor heel; product mass; time/temperature/pressure/agitation; iodine value; trans fat | calibrated measurement and batch mass balance | kg; kWh; process-condition units | every batch | all representative batches in reporting period | every reactor producing the declared product | calculate batch totals and normalize by released conforming product; do not pool different catalysts or oils | calibration, catalyst certificate, batch record, laboratory chromatogram, deviation and vent records |
-| `cp_catalyst_filtration` | `catalyst_removal_post_treatment` | crude oil, filter aid, utilities, filtered oil, catalyst, cake, off-spec oil and vent | scales, transfer meters, filter log, waste manifest and laboratory analysis | inlet/outlet oil; filter aid; electricity; steam; spent catalyst wet mass and nickel; cake mass/oil/nickel; free off-spec oil; vent flow/concentration | direct weighing, calibrated flow measurement and representative sampling | kg; kWh | every filtration batch | same period as hydrogenation data | all filters serving the route | reconcile oil and solids without double counting oil in cake as free oil loss | calibration, laboratory results, filter log, waste manifest and mass balance |
-| `cp_deodorization` | `conditional_deodorization` | oil, steam, electricity, cooling water, nitrogen, product, distillate, wastewater and vent | batch sheet, utility meters, tank gauge, condensate receiver, wastewater meter and stack or vent record | inlet/outlet oil; steam; electricity; cooling water; nitrogen; distillate; wastewater; vent flow/concentration; vacuum, time and temperature | direct measurement when the process is included | kg; kWh | every deodorized batch | all included batches in reporting period | every deodorizer serving the declared product | normalize only included batches and declare the share of reference product deodorized | calibration, batch sheet, quality release, distillate/waste records and inclusion declaration |
-| `cp_storage_packaging` | `cooling_storage_packaging` | product, electricity, cooling water, nitrogen, steam, packaging, product loss, packaging waste and vent | tank gauge, filling scale, utility submeter, packaging issue records, waste records and vent record | inlet oil; shipped net oil; electricity; cooling water; nitrogen; steam; HDPE drum mass; LDPE film mass; pallet mass/reuse; product loss; each packaging waste; vent flow/concentration | direct measurement and packaging mass reconciliation | kg; kWh | each lot and dispatch | same period as product data | all product tanks and filling lines | exclude packaging from net reference mass; separate bulk and packaged configurations | calibrated filling scales, packaging purchase/issue records, reuse log, waste tickets and stock balance |
-| `cp_cleaning_wastewater` | `cleaning_wastewater_treatment` | cleaning water, sodium hydroxide, treatment electricity, wash water, sludge and effluent | CIP log, water and chemical meters, treatment submeter, influent/effluent meter, sludge scale and laboratory results | water; NaOH solution/concentration; recovered cleaner; electricity; wastewater flow/pH/temperature/COD or TOC/oil/solids; sludge wet and dry mass; effluent TN/TP/TSS | calibrated meters, batch chemical issue and representative sampling | kg; kWh; concentration and load units | every cleaning event; effluent monitoring per permit | same reporting period as product data | cleaning circuits and on-site treatment serving the route | allocate campaign records by cleaned batches and pollutant load; keep uncontaminated cooling water separate | CIP record, calibration, laboratory chain of custody, treatment log and discharge record |
+| `cp_oil_preparation` | `refined_oil_reception_preparation` | oil, electricity, steam, nitrogen, prepared oil, oil loss and vent | weighbridge, tank gauge, transfer meter, utility submeter, batch sheet and vent record | batch id; supplier oil id; opening and closing inventory; received and transferred mass; electricity; steam; nitrogen pressure/temperature/composition; waste oil; vent flow/concentration | calibrated direct measurement with batch mass reconciliation. sum batch records and normalize by conforming product mass; reconcile opening stock + receipts = transfers + closing stock + losses | kg; kWh | every batch; utilities at meter interval | at least 12 consecutive representative months or all batches for a shorter campaign | all preparation equipment serving the declared product | per 1000 kg reference flow | calibration certificates, supplier certificate, batch sheet, stock reconciliation and exception log |
+| `cp_steam_generation` | `natural_gas_steam_generation` | fuel, water, electricity, steam, blowdown and stack emissions | fuel meter, water meter, electricity meter, steam meter, gas-composition certificate and stack monitoring | fuel energy and heating-value basis; gas carbon/sulfur; feedwater; condensate return; electricity; steam; blowdown; stack flow and pollutant concentrations | calibrated meters and documented emission calculations. allocate delivered steam by measured process use; calculate each pollutant separately from measured fuel or stack load | MJ; kg; kWh | continuous or per shift; stack frequency per permit | same period as product data | boiler and steam header supplying the foreground route | per 1000 kg reference flow | meter calibration, gas certificate, stack report, calculation workbook and steam balance |
+| `cp_hydrogenation_batch` | `nickel_catalytic_hydrogenation` | oil, hydrogen, nickel catalyst, electricity, steam, nitrogen, cooling water, product and vents | reactor batch sheet, scales, gas meter, utility submeters, laboratory release results and vent log | oil charge; catalyst mass and nickel content; hydrogen supply/recovery/vent conditions; nitrogen; electricity; steam; cooling-water make-up/discharge; reactor heel; product mass; time/temperature/pressure/agitation; iodine value; trans fat | calibrated measurement and batch mass balance. calculate batch totals and normalize by released conforming product; do not pool different catalysts or oils | kg; kWh; process-condition units | every batch | all representative batches in reporting period | every reactor producing the declared product | per 1000 kg reference flow | calibration, catalyst certificate, batch record, laboratory chromatogram, deviation and vent records |
+| `cp_catalyst_filtration` | `catalyst_removal_post_treatment` | crude oil, filter aid, utilities, filtered oil, catalyst, cake, off-spec oil and vent | scales, transfer meters, filter log, waste manifest and laboratory analysis | inlet/outlet oil; filter aid; electricity; steam; spent catalyst wet mass and nickel; cake mass/oil/nickel; free off-spec oil; vent flow/concentration | direct weighing, calibrated flow measurement and representative sampling. reconcile oil and solids without double counting oil in cake as free oil loss | kg; kWh | every filtration batch | same period as hydrogenation data | all filters serving the route | per 1000 kg reference flow | calibration, laboratory results, filter log, waste manifest and mass balance |
+| `cp_deodorization` | `conditional_deodorization` | oil, steam, electricity, cooling water, nitrogen, product, distillate, wastewater and vent | batch sheet, utility meters, tank gauge, condensate receiver, wastewater meter and stack or vent record | inlet/outlet oil; steam; electricity; cooling water; nitrogen; distillate; wastewater; vent flow/concentration; vacuum, time and temperature | direct measurement when the process is included. normalize only included batches and declare the share of reference product deodorized | kg; kWh | every deodorized batch | all included batches in reporting period | every deodorizer serving the declared product | per 1000 kg reference flow | calibration, batch sheet, quality release, distillate/waste records and inclusion declaration |
+| `cp_storage_packaging` | `cooling_storage_packaging` | product, electricity, cooling water, nitrogen, steam, packaging, product loss, packaging waste and vent | tank gauge, filling scale, utility submeter, packaging issue records, waste records and vent record | inlet oil; shipped net oil; electricity; cooling water; nitrogen; steam; HDPE drum mass; LDPE film mass; pallet mass/reuse; product loss; each packaging waste; vent flow/concentration | direct measurement and packaging mass reconciliation. exclude packaging from net reference mass; separate bulk and packaged configurations | kg; kWh | each lot and dispatch | same period as product data | all product tanks and filling lines | per 1000 kg reference flow | calibrated filling scales, packaging purchase/issue records, reuse log, waste tickets and stock balance |
+| `cp_cleaning_wastewater` | `cleaning_wastewater_treatment` | cleaning water, sodium hydroxide, treatment electricity, wash water, sludge and effluent | CIP log, water and chemical meters, treatment submeter, influent/effluent meter, sludge scale and laboratory results | water; NaOH solution/concentration; recovered cleaner; electricity; wastewater flow/pH/temperature/COD or TOC/oil/solids; sludge wet and dry mass; effluent TN/TP/TSS | calibrated meters, batch chemical issue and representative sampling. allocate campaign records by cleaned batches and pollutant load; keep uncontaminated cooling water separate | kg; kWh; concentration and load units | every cleaning event; effluent monitoring per permit | same reporting period as product data | cleaning circuits and on-site treatment serving the route | per 1000 kg reference flow | CIP record, calibration, laboratory chain of custody, treatment log and discharge record |
 
 ### Calculation Rules
 

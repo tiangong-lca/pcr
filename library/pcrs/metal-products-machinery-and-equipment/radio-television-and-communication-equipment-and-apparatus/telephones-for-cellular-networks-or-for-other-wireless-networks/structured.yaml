@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use supplier-specific or technically representative upstream datasets for applicable battery cells and packs, PCBAs, integrated circuits, displays, electromechanical parts, enclosures, cables and connectors, cameras and audio modules, other BOM items, packaging materials, and inbound transport; disclose substitutions and missing supplier coverage"
   disclosure: "Declare product mix, device count, net mass, installed battery and integral-part treatment, packaging and accessory treatment, owned and outsourced steps, site, geography, period, yield, rework, allocation, cut-offs, upstream dataset choices, and any boundary extension"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Telephones for cellular networks or for other wireless networks"
     uuid: "1fdb2343-534a-4818-814d-5dc99b291ac1"
@@ -145,7 +145,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -165,7 +165,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,7 +184,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -225,7 +225,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -248,7 +248,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -269,14 +269,14 @@ process_inventory:
           name: "Product-specific purchased or internal part flows with Tiangong UUIDs resolved per selected flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the actual boards, electronic parts, battery elements, cables, connectors, and modules assembled in the reporting facility. Purchased completed modules remain separately linked upstream inputs."
+          description: "Record the actual boards, electronic parts, battery elements, cables, connectors, and modules assembled in the reporting facility. Purchased completed modules remain separately linked upstream inputs. Source basis — per kg conforming assembled module output."
           amount:
             expression: "Material issue quantity and mass reconciled to BOM, work orders, returns, and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming assembled module output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_waste_records
@@ -288,14 +288,14 @@ process_inventory:
           name: "Site- and market-specific electricity product flow with Tiangong UUID resolved at foreground-package construction"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for controlled printing, placement, reflow, curing, inspection, cleaning, and module assembly. Shared electricity is allocated under section 7."
+          description: "Record metered electricity for controlled printing, placement, reflow, curing, inspection, cleaning, and module assembly. Shared electricity is allocated under section 7. Source basis — per kg conforming assembled module output and then per kg conforming finished telephone output."
           amount:
             expression: "Metered or allocated electricity consumption for the declared work orders and period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming assembled module output and then per kg conforming finished telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy_utilities
@@ -307,14 +307,14 @@ process_inventory:
           name: "Actual consumable or utility flow resolved individually in Tiangong"
           flow_type: "product"
           property_unit: "Flow-appropriate property and unit; retain mass, volume, or energy without unsupported conversion"
-          description: "Record solder, paste, flux, adhesives, cleaners, protective gases, water, compressed air, and other consumables only when actually used, each as a separate selected product flow."
+          description: "Record solder, paste, flux, adhesives, cleaners, protective gases, water, compressed air, and other consumables only when actually used, each as a separate selected product flow. Source basis — per kg conforming assembled module output."
           amount:
             expression: "Meter, issue, purchase, or batch-recipe record allocated to conforming module output"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming assembled module output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_waste_records
@@ -327,14 +327,14 @@ process_inventory:
           name: "Waste-specific Tiangong flow resolved for each actual waste stream"
           flow_type: "waste"
           property_unit: "Flow-appropriate property and unit, normally Mass / kg"
-          description: "Record failed boards, component losses, solder residues, spent chemicals, wastewater, and other wastes as separate waste flows with measured quantities and destinations."
+          description: "Record failed boards, component losses, solder residues, spent chemicals, wastewater, and other wastes as separate waste flows with measured quantities and destinations. Source basis — per kg conforming assembled module output."
           amount:
             expression: "Measured waste output reconciled to work orders, manifests, returns, and recovery records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming assembled module output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_waste_records
@@ -350,14 +350,14 @@ process_inventory:
           name: "Product-specific internal PCBA or module flow; no finished-telephone UUID assigned"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record good assembled module mass transferred to final assembly, including reworked units only after they pass acceptance."
+          description: "Record good assembled module mass transferred to final assembly, including reworked units only after they pass acceptance. Source basis — per kg conforming assembled module output."
           amount:
             expression: "Measured or calculated good output mass from accepted count by product family and verified unit mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming assembled module output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_output_yield_rework
@@ -377,14 +377,14 @@ process_inventory:
           name: "Product-specific internal and purchased flows with Tiangong UUIDs resolved per selected flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record all accepted internal and purchased parts entering final assembly, including the battery, enclosure, display, electronics, cameras, audio parts, antennas, connectors, and model-specific integral items."
+          description: "Record all accepted internal and purchased parts entering final assembly, including the battery, enclosure, display, electronics, cameras, audio parts, antennas, connectors, and model-specific integral items. Source basis — per kg conforming tested telephone output."
           amount:
             expression: "Material issue quantity and mass reconciled to work orders, BOM, returns, and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming tested telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_waste_records
@@ -397,14 +397,14 @@ process_inventory:
           name: "Site- and market-specific electricity product flow with Tiangong UUID resolved at foreground-package construction"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity for mechanical and electrical assembly, firmware or operating-system loading, charging for test, functional and radio test, burn-in when used, repair stations, and line handling."
+          description: "Record electricity for mechanical and electrical assembly, firmware or operating-system loading, charging for test, functional and radio test, burn-in when used, repair stations, and line handling. Source basis — per kg conforming tested telephone output."
           amount:
             expression: "Metered or physically allocated electricity for the declared lines, work orders, and reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming tested telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy_utilities
@@ -416,14 +416,14 @@ process_inventory:
           name: "Actual consumable or utility flow resolved individually in Tiangong"
           flow_type: "product"
           property_unit: "Flow-appropriate property and unit"
-          description: "Record adhesives, fasteners, labels, cleaners, protective films used as integral production items, compressed air, water, and other actual consumables as separate selected flows."
+          description: "Record adhesives, fasteners, labels, cleaners, protective films used as integral production items, compressed air, water, and other actual consumables as separate selected flows. Source basis — per kg conforming tested telephone output."
           amount:
             expression: "Meter, issue, purchase, or batch-recipe record allocated to conforming tested output"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg conforming tested telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_waste_records
@@ -436,14 +436,14 @@ process_inventory:
           name: "Internal rework product flow or waste-specific Tiangong flow resolved for each actual stream"
           flow_type: "waste"
           property_unit: "Mass / kg and device count where applicable"
-          description: "Record failed devices routed to rework, scrapped devices, removed parts, consumable waste, and other losses separately so that rework is counted once and final scrap has a documented destination."
+          description: "Record failed devices routed to rework, scrapped devices, removed parts, consumable waste, and other losses separately so that rework is counted once and final scrap has a documented destination. Source basis — per kg conforming tested telephone output."
           amount:
             expression: "Test, repair, rejection, scrap, and waste-manifest records reconciled to production orders"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg conforming tested telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_yield_rework
@@ -461,14 +461,14 @@ process_inventory:
           flow_ref:
             uuid: "1fdb2343-534a-4818-814d-5dc99b291ac1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record the net mass and count of complete devices that have passed the declared functional and radio tests and are released to packaging."
+          description: "Record the net mass and count of complete devices that have passed the declared functional and radio tests and are released to packaging. Source basis — per kg conforming tested telephone output."
           amount:
             expression: "Good-device count by model multiplied by verified net device mass, or direct calibrated-scale measurement"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming tested telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_output_yield_rework
@@ -490,14 +490,14 @@ process_inventory:
           flow_ref:
             uuid: "1fdb2343-534a-4818-814d-5dc99b291ac1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Transfer tested devices without changing the finished-product identity or net mass basis."
+          description: "Transfer tested devices without changing the finished-product identity or net mass basis. Source basis — per kg net finished telephone output."
           amount:
             expression: "Net good-device mass released from final testing and accepted into packaging"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished telephone output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_accessories
@@ -515,7 +515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg net finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -535,7 +535,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -555,7 +555,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg net finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -574,13 +574,13 @@ process_inventory:
           flow_ref:
             uuid: "1fdb2343-534a-4818-814d-5dc99b291ac1"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the sole reference product: complete, configured, tested, and dispatch-released telephones. Packaging and separately bundled accessories remain separate inventory inputs and do not increase reference mass."
+          description: "This is the sole reference product: complete, configured, tested, and dispatch-released telephones. Packaging and separately bundled accessories remain separate inventory inputs and do not increase reference mass. Output measurement — Fixed normalization to 1 kg net conforming finished telephone output."
           amount:
-            expression: "Fixed normalization to 1 kg net conforming finished telephone output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "1 kg net conforming finished telephone output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -625,60 +625,60 @@ dataset_production:
       flow_role: "purchased BOM items and accepted component kits"
       record_type: "BOM, purchase order, supplier declaration, goods receipt, inspection, stock ledger"
       raw_fields: "product family; model; part id; part category; supplier; lot; quantity; unit; verified unit mass; accepted quantity; rejected quantity; stock change; upstream dataset id"
-      collection_method: "Reconcile engineering BOM to purchasing, receiving, quality, and inventory records; resolve each selected upstream flow identity"
+      collection_method: "Reconcile engineering BOM to purchasing, receiving, quality, and inventory records; resolve each selected upstream flow identity. Sum accepted inputs plus stock change by product family; normalize to net conforming output mass"
       unit: "kg and piece; battery energy or display/PCB area retained when relevant"
       frequency: "Per lot and production order; aggregate for the reporting period"
       temporal_coverage: "Full declared representative production period"
       site_scope: "Every manufacturing site and outsourced supplier step represented by the dataset"
-      aggregation_rule: "Sum accepted inputs plus stock change by product family; normalize to net conforming output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM revision, supplier record, receiving record, scale calibration, reconciliation log"
     - protocol_id: cp_process_energy_utilities
       process_id: "pcba_module_assembly_final_assembly_configuration_test_packaging_warehousing_dispatch"
       flow_role: "electricity, fuel, heat, compressed air, and metered utilities"
       record_type: "Submeter, equipment meter, utility invoice, runtime and rated-load record"
       raw_fields: "meter id; start and end; unit; timestamp; line; equipment; work order; product family; allocation driver; downtime"
-      collection_method: "Prefer dedicated submeters; otherwise allocate shared totals by a documented physical driver"
+      collection_method: "Prefer dedicated submeters; otherwise allocate shared totals by a documented physical driver. Subtract documented non-production loads, allocate shared use physically, then normalize to conforming output"
       unit: "kWh, MJ, m3, or native metered unit"
       frequency: "Continuous, shift, batch, or invoice period"
       temporal_coverage: "Same period as production output, including normal operating variation"
       site_scope: "All controlled lines and shared utilities serving them"
-      aggregation_rule: "Subtract documented non-production loads, allocate shared use physically, then normalize to conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoice reconciliation, runtime record, allocation worksheet"
     - protocol_id: cp_material_waste_records
       process_id: "all_process_ids"
       flow_role: "consumables, rejects, scrap, and wastes"
       record_type: "Material issue and return, batch recipe, stock ledger, scale ticket, waste manifest"
       raw_fields: "flow identity; supplier; lot; issued amount; returned amount; reject amount; waste amount; unit; destination; hazardous status; work order"
-      collection_method: "Reconcile purchased, issued, returned, recovered, stock-change, and manifested quantities"
+      collection_method: "Reconcile purchased, issued, returned, recovered, stock-change, and manifested quantities. Net consumed equals issued minus returned and recovered stock; wastes aggregated by flow and destination"
       unit: "Flow-appropriate unit, normally kg"
       frequency: "Per batch, lot, and waste shipment"
       temporal_coverage: "Same period as production output"
       site_scope: "All controlled processes and waste destinations"
-      aggregation_rule: "Net consumed equals issued minus returned and recovered stock; wastes aggregated by flow and destination"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale, inventory reconciliation, waste manifest, treatment receipt"
     - protocol_id: cp_output_yield_rework
       process_id: "pcba_module_assembly_final_assembly_configuration_test"
       flow_role: "conforming output, yield, test failure, rework, and final scrap"
       record_type: "Production order, test system, repair log, quality release, scale record"
       raw_fields: "product family; model; work order; input count; good count; failed count; reworked count; scrapped count; verified net unit mass; output mass"
-      collection_method: "Reconcile automated test and production records to quality release and calibrated mass measurements"
+      collection_method: "Reconcile automated test and production records to quality release and calibrated mass measurements. Count reworked units once at final disposition; calculate net good mass by homogeneous product family"
       unit: "kg and piece"
       frequency: "Per work order and shift"
       temporal_coverage: "Full declared representative production period"
       site_scope: "Every final and module assembly line represented"
-      aggregation_rule: "Count reworked units once at final disposition; calculate net good mass by homogeneous product family"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test-system audit trail, quality release, scale calibration, yield reconciliation"
     - protocol_id: cp_packaging_accessories
       process_id: "packaging_warehousing_dispatch"
       flow_role: "sales packaging, bundled accessories, and dispatch-released net product"
       record_type: "Packaging BOM, accessory BOM, pack-out instruction, material issue, packed-unit and dispatch record"
       raw_fields: "sales configuration; packaging item; accessory item; quantity; unit mass; included/excluded reference mass; device count; net device mass; packed mass"
-      collection_method: "Reconcile packaging and accessory issues to packed and dispatched units; weigh representative configurations"
+      collection_method: "Reconcile packaging and accessory issues to packed and dispatched units; weigh representative configurations. Sum packaging and accessory mass separately; normalize each to net device kg"
       unit: "kg and piece"
       frequency: "Per sales configuration and production order"
       temporal_coverage: "Same period as reference output"
       site_scope: "Every packaging site and sales configuration in scope"
-      aggregation_rule: "Sum packaging and accessory mass separately; normalize each to net device kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved pack-out specification, scale calibration, issue and dispatch reconciliation"
     - protocol_id: cp_direct_releases
       process_id: "all_process_ids"
@@ -747,6 +747,15 @@ dataset_production:
       source_ids:
         - etsi-es-203-199-v1-4-1-2025
         - eu-regulation-2023-1670-consolidated
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and product mix"
@@ -862,18 +871,18 @@ data_sources:
     used_for: "Distinguishing mobile and smartphone products from cordless line phones, and official terminology for batteries, displays, cameras, audio parts, ports, and accessories; not used to narrow CPC 47222 to EU-regulated products"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:12969a942637c5aea2e597c9974dde06e606aa368e6616d7bff7cbbcce21f3e4"
+  source_sha256: "sha256:880c51813244383c2e9b7642efc9be1cbd2cd87a22f9c42ba4a13189866a3ee5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6424"
+    - unit_id: "normative_6421"
       family: "system_boundary"
       span:
         start:
-          offset: 6424
+          offset: 6421
           line: 59
           column: 1
         end:
-          offset: 10346
+          offset: 10343
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground collection boundary begins with purchased materials, parts, and subassemblies received at the manufacturing site and ends with conforming finished telephone products packaged as declared and released for dispatch. Supplier production and inbound transport remain visible upstream product inputs. Manufacturing-site electricity, fuels, water, consumables, direct releases, rejects, rework, packaging, and shared support burdens are included when they serve the declared production.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased materials, parts, and subassemblies received at the manufacturing site with supplier, lot, quantity, mass, and acceptance status identified |\n| starting_condition_role | Foreground collection boundary for manufacturer-controlled receiving, assembly, configuration, testing, packaging, warehousing, and dispatch; upstream production remains linked through supplier or representative datasets |\n| product_classification_scope | Complete finished telephones within CPC 3.0:47222; not components, fixed cordless line phones, wired apparatus, or network equipment |\n| recursive_input_rule | A complete CPC 47222 telephone received as an input remains a separately quantified product input with its upstream dataset and declared purpose; it shall not be decomposed into invented raw-material quantities or silently merged with the reference output |\n| upstream_dataset_requirement | Use supplier-specific or technically representative upstream datasets for applicable battery cells and packs, PCBAs, integrated circuits, displays, electromechanical parts, enclosures, cables and connectors, cameras and audio modules, other BOM items, packaging materials, and inbound transport; disclose substitutions and missing supplier coverage |\n| disclosure | Declare product mix, device count, net mass, installed battery and integral-part treatment, packaging and accessory treatment, owned and outsourced steps, site, geography, period, yield, rework, allocation, cut-offs, upstream dataset choices, and any boundary extension |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `include_applicable_parts_and_assembly` | product composition and production stage | Define the applicable part types and their amounts from the actual BOM. Include or link applicable part production and include PCBA or module assembly, final assembly, warehousing, and packaging; an outsourced step requires an upstream dataset rather than omission. | `etsi-es-203-199-v1-4-1-2025` |\n| `foreground_control_boundary` | manufacturer-controlled processes | Collect primary activity data for operations under the reporting manufacturer's operational control and link purchased inputs to supplier-specific or technically representative upstream datasets. | `etsi-es-203-199-v1-4-1-2025` |\n| `cutoff_significance` | all processes and flows in scope | Avoid cut-off. A process or flow may be excluded only after mass, energy, and environmental significance have all been assessed, cumulative exclusions have been checked, and the exclusion and sensitivity are documented. | `etsi-es-203-199-v1-4-1-2025` |\n| `software_and_configuration_boundary` | software-related production activities | Include plant-side firmware or operating-system loading, configuration, and testing. Include software-development support burdens only when the declared study scope does so explicitly and report their allocation separately. | `etsi-es-203-199-v1-4-1-2025` |\n| `manufacturing_only_profile` | published foreground data package | Keep network operation, product use, repair, refurbishment, and end-of-life outside this manufacturing profile. Any extension shall be a separately documented module and shall not change the CPC 47222 finished-product identity. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n\n"
@@ -893,11 +902,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6424
+              offset: 6421
               line: 59
               column: 1
             end:
-              offset: 6445
+              offset: 6442
               line: 59
               column: 22
           text: "## 5. System Boundary"
@@ -913,16 +922,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_33290"
+    - unit_id: "normative_33585"
       family: "allocation"
       span:
         start:
-          offset: 33290
-          line: 503
+          offset: 33585
+          line: 527
           column: 1
         end:
-          offset: 35157
-          line: 513
+          offset: 35452
+          line: 537
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `subdivide_before_allocation` | separable production lines, work orders, and process steps | Use direct measurement and process subdivision before allocation. Preserve model-family or homogeneous-product work orders when materially different products share a site. | `etsi-es-203-199-v1-4-1-2025` |\n| `physical_allocation_priority` | shared production and facility data | Allocate shared burdens using the most relevant physical driver: measured line time or equipment energy where available, PCB area for board production, good die area for integrated circuits, and mass for other components or outputs. Apply one consistent method to all environmental loads from the common process. | `etsi-es-203-199-v1-4-1-2025` |\n| `economic_allocation_fallback` | shared processes lacking defensible physical data | Use economic allocation only when relevant physical data are insufficient; disclose the affected process, products, price basis, period, calculation, and sensitivity. | `etsi-es-203-199-v1-4-1-2025` |\n| `rework_and_scrap_accounting` | rework, rejects, and recovered materials | Keep rework burdens with the production that caused them and count a reworked unit only after final acceptance. Report recyclable scrap as a waste output with destination; do not apply an avoided-burden credit inside this foreground package unless a separately declared downstream method requires it. | `etsi-es-203-199-v1-4-1-2025` |\n| `packaging_and_accessory_separation` | sales packaging and bundled accessories | Assign attributable packaging and accessory burdens to the declared production mix but report their masses and flows separately from the 1 kg net telephone reference product. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n\n"
       headings:
@@ -941,12 +950,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 33290
-              line: 503
+              offset: 33585
+              line: 527
               column: 1
             end:
-              offset: 33330
-              line: 503
+              offset: 33625
+              line: 527
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -961,16 +970,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45306"
+    - unit_id: "normative_46265"
       family: "validation"
       span:
         start:
-          offset: 45306
-          line: 549
+          offset: 46265
+          line: 574
           column: 1
         end:
-          offset: 48515
-          line: 564
+          offset: 49474
+          line: 589
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_exact_reference_identity` | reference flow | The reference product flow shall be `1fdb2343-534a-4818-814d-5dc99b291ac1`, a complete CPC 47222 Product flow with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`; reject component, named-model, fixed-telephone, wired-apparatus, or network-equipment proxies. | `unsd-cpc-3-0`; `eu-regulation-2023-1670-consolidated` |\n| `validate_reference_normalization` | reference amount | The dataset shall normalize to exactly 1 kg net conforming finished telephone output after final testing and shall disclose device count per kg and product-mix weighting. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_required_qualifiers` | dataset identity | Every required qualifier in section 3 shall be present and internally consistent across product description, process records, and flow comments. | `iec-63366-2025`; `etsi-es-203-199-v1-4-1-2025` |\n| `validate_bom_and_part_coverage` | purchased inputs | The actual BOM and applicable battery, electronic, display, electromechanical, enclosure, cable, camera, audio, and remaining part categories shall be quantified or explicitly declared absent; upstream datasets and substitutions shall be listed. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n| `validate_process_coverage` | production stage | Parts production links, PCBA or module assembly, final assembly, configuration and test, packaging, warehousing, and dispatch shall be represented; outsourcing changes data source, not inclusion. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_foreground_records` | controlled production quantities | Required energy, material, utility, yield, rework, reject, packaging, waste, and direct-release quantities shall come from declared foreground records or calculations linked to collection protocols; no generic named-model quantity may substitute for them. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_mass_and_yield_reconciliation` | each production period | Purchased and issued mass, internal transfers, net good output, stock change, returns, rework, and waste shall reconcile; unexplained differences shall be reported and investigated. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_allocation_and_cutoff` | shared burdens and exclusions | Allocation shall follow section 7, allocated totals shall reconcile, and every cut-off shall pass mass, energy, environmental, cumulative, and sensitivity checks. | `etsi-es-203-199-v1-4-1-2025` |\n| `validate_packaging_accessory_separation` | reference mass and inventory | Sales packaging and separately bundled accessories shall be inventoried and disclosed separately and shall not be counted in the 1 kg net telephone reference mass. | `etsi-es-203-199-v1-4-1-2025`; `eu-regulation-2023-1670-consolidated` |\n| `validate_inventory_flow_identity` | concrete foreground package | Each concrete product, waste, and elementary flow shall have a semantically exact Tiangong identity and flow-appropriate property and unit before publication; unresolved role descriptions in this candidate PCR are not permission to invent UUIDs. | `iec-63366-2025` |\n\n"
       headings:
@@ -989,12 +998,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45306
-              line: 549
+              offset: 46265
+              line: 574
               column: 1
             end:
-              offset: 45328
-              line: 549
+              offset: 46287
+              line: 574
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1013,324 +1022,324 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 6447
+          offset: 6444
           line: 61
           column: 1
         end:
-          offset: 6942
+          offset: 6939
           line: 61
           column: 496
     - pointer: "/system_boundary/rules/1"
       rule_id: "include_applicable_parts_and_assembly"
       identity_kind: "explicit"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 8631
+          offset: 8628
           line: 76
           column: 1
         end:
-          offset: 9017
+          offset: 9014
           line: 76
           column: 387
     - pointer: "/system_boundary/rules/2"
       rule_id: "foreground_control_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 9018
+          offset: 9015
           line: 77
           column: 1
         end:
-          offset: 9317
+          offset: 9314
           line: 77
           column: 300
     - pointer: "/system_boundary/rules/3"
       rule_id: "cutoff_significance"
       identity_kind: "explicit"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 9318
+          offset: 9315
           line: 78
           column: 1
         end:
-          offset: 9632
+          offset: 9629
           line: 78
           column: 315
     - pointer: "/system_boundary/rules/4"
       rule_id: "software_and_configuration_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 9633
+          offset: 9630
           line: 79
           column: 1
         end:
-          offset: 9973
+          offset: 9970
           line: 79
           column: 341
     - pointer: "/system_boundary/rules/5"
       rule_id: "manufacturing_only_profile"
       identity_kind: "explicit"
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 9974
+          offset: 9971
           line: 80
           column: 1
         end:
-          offset: 10344
+          offset: 10341
           line: 80
           column: 371
     - pointer: "/allocation_rules/0"
       rule_id: "subdivide_before_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 33403
-          line: 507
+          offset: 33698
+          line: 531
           column: 1
         end:
-          offset: 33703
-          line: 507
+          offset: 33998
+          line: 531
           column: 301
     - pointer: "/allocation_rules/1"
       rule_id: "physical_allocation_priority"
       identity_kind: "explicit"
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 33704
-          line: 508
+          offset: 33999
+          line: 532
           column: 1
         end:
-          offset: 34123
-          line: 508
+          offset: 34418
+          line: 532
           column: 420
     - pointer: "/allocation_rules/2"
       rule_id: "economic_allocation_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 34124
-          line: 509
+          offset: 34419
+          line: 533
           column: 1
         end:
-          offset: 34411
-          line: 509
+          offset: 34706
+          line: 533
           column: 288
     - pointer: "/allocation_rules/3"
       rule_id: "rework_and_scrap_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 34412
-          line: 510
+          offset: 34707
+          line: 534
           column: 1
         end:
-          offset: 34823
-          line: 510
+          offset: 35118
+          line: 534
           column: 412
     - pointer: "/allocation_rules/4"
       rule_id: "packaging_and_accessory_separation"
       identity_kind: "explicit"
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 34824
-          line: 511
+          offset: 35119
+          line: 535
           column: 1
         end:
-          offset: 35155
-          line: 511
+          offset: 35450
+          line: 535
           column: 332
     - pointer: "/validation_rules/0"
       rule_id: "validate_exact_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 45401
-          line: 553
+          offset: 46360
+          line: 578
           column: 1
         end:
-          offset: 45780
-          line: 553
+          offset: 46739
+          line: 578
           column: 380
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_normalization"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 45781
-          line: 554
+          offset: 46740
+          line: 579
           column: 1
         end:
-          offset: 46043
-          line: 554
+          offset: 47002
+          line: 579
           column: 263
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46044
-          line: 555
+          offset: 47003
+          line: 580
           column: 1
         end:
-          offset: 46294
-          line: 555
+          offset: 47253
+          line: 580
           column: 251
     - pointer: "/validation_rules/3"
       rule_id: "validate_bom_and_part_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46295
-          line: 556
+          offset: 47254
+          line: 581
           column: 1
         end:
-          offset: 46670
-          line: 556
+          offset: 47629
+          line: 581
           column: 376
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46671
-          line: 557
+          offset: 47630
+          line: 582
           column: 1
         end:
-          offset: 46951
-          line: 557
+          offset: 47910
+          line: 582
           column: 281
     - pointer: "/validation_rules/5"
       rule_id: "validate_foreground_records"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 46952
-          line: 558
+          offset: 47911
+          line: 583
           column: 1
         end:
-          offset: 47310
-          line: 558
+          offset: 48269
+          line: 583
           column: 359
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_and_yield_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47311
-          line: 559
+          offset: 48270
+          line: 584
           column: 1
         end:
-          offset: 47596
-          line: 559
+          offset: 48555
+          line: 584
           column: 286
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation_and_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47597
-          line: 560
+          offset: 48556
+          line: 585
           column: 1
         end:
-          offset: 47862
-          line: 560
+          offset: 48821
+          line: 585
           column: 266
     - pointer: "/validation_rules/8"
       rule_id: "validate_packaging_accessory_separation"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 47863
-          line: 561
+          offset: 48822
+          line: 586
           column: 1
         end:
-          offset: 48177
-          line: 561
+          offset: 49136
+          line: 586
           column: 315
     - pointer: "/validation_rules/9"
       rule_id: "validate_inventory_flow_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 48178
-          line: 562
+          offset: 49137
+          line: 587
           column: 1
         end:
-          offset: 48513
-          line: 562
+          offset: 49472
+          line: 587
           column: 336
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 6424
+          offset: 6421
           line: 59
           column: 1
         end:
-          offset: 6445
+          offset: 6442
           line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6424"
+      unit_id: "normative_6421"
       source_span:
         start:
-          offset: 6970
+          offset: 6967
           line: 65
           column: 1
         end:
-          offset: 8558
+          offset: 8555
           line: 72
           column: 287
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_33290"
+      unit_id: "normative_33585"
       source_span:
         start:
-          offset: 33290
-          line: 503
+          offset: 33585
+          line: 527
           column: 1
         end:
-          offset: 33330
-          line: 503
+          offset: 33625
+          line: 527
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45306"
+      unit_id: "normative_46265"
       source_span:
         start:
-          offset: 45306
-          line: 549
+          offset: 46265
+          line: 574
           column: 1
         end:
-          offset: 45328
-          line: 549
+          offset: 46287
+          line: 574
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1339,5 +1348,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:12969a942637c5aea2e597c9974dde06e606aa368e6616d7bff7cbbcce21f3e4"
-  generated_content_sha256: "sha256:2720af787effc0792b2466bdee9d0374d1255f1564257d42d0489fbf1329f8f8"
+    sha256: "sha256:880c51813244383c2e9b7642efc9be1cbd2cd87a22f9c42ba4a13189866a3ee5"
+  generated_content_sha256: "sha256:0a6e7541b0e88e41f839de713af0723a4b584db2ed13a429d84e59e1d2e85a93"

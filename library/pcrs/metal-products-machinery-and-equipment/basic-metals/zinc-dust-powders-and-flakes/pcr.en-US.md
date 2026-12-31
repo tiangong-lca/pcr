@@ -36,11 +36,13 @@ The boundary starts with purchased zinc, zinc oxide, zinc powder, energy carrier
 | How much | 1 kg net conforming product, excluding packaging unless packaging is explicitly included in the study boundary |
 | How well | Meets the producer's declared zinc content or alloy composition, particle-size distribution, morphology, apparent or tapped density, and moisture or residual-solvent specification |
 | How long or cycle | One production batch or campaign; no service lifetime is assigned |
-| reference_flow_link | The reference amount equals the net mass of conforming product after internal recycle, off-spec material, and retained process media are accounted for |
+| reference_flow_link | `ar_zinc_dust_out` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +50,8 @@ The boundary starts with purchased zinc, zinc oxide, zinc powder, energy carrier
 | Required qualifiers | product form; zinc content or alloy composition; particle-size distribution; particle morphology; apparent or tapped density; production route; dry or solvent-wetted state; moisture or residual-solvent content; surface treatment and additives; packaging inclusion; geography; technology; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount equals the net mass of conforming product after internal recycle, off-spec material, and retained process media are accounted for
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ Received metallic zinc is weighed when it enters the melter.
 - Amount rule: Metered or batch-weighed external zinc feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_melting_inputs`
@@ -116,13 +120,15 @@ Received metallic zinc is weighed when it enters the melter.
 
 Meter electricity used by charging, induction or resistance heating, pumps, and local extraction assigned to this process.
 
+Source basis — per 1 kg molten zinc transferred.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the melting campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg molten zinc transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_melting_inputs`
 - Sources:
@@ -131,13 +137,15 @@ Meter electricity used by charging, induction or resistance heating, pumps, and 
 
 Include only when gaseous natural gas is combusted in the melter or holding furnace.
 
+Source basis — per 1 kg molten zinc transferred.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Reference-condition-corrected metered natural-gas volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg molten zinc transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_melting_inputs`
 - Sources:
@@ -154,13 +162,15 @@ Include only when gaseous natural gas is combusted in the melter or holding furn
 
 This is a foreground-only intermediate linked directly to `ar_molten_zinc_in`.
 
+Source basis — per melting campaign.
+
 - Selected flow: Molten zinc
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or mass-balance-calculated molten zinc transferred from the melter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per melting campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feed_melting_outputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -171,13 +181,15 @@ This is a foreground-only intermediate linked directly to `ar_molten_zinc_in`.
 
 Record net zinc dross leaving the foreground after any measured internal return.
 
+Source basis — per 1 kg molten zinc transferred.
+
 - Selected flow: Zinc dross
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed net dross by destination and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg molten zinc transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_melting_outputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -188,13 +200,15 @@ Record net zinc dross leaving the foreground after any measured internal return.
 
 Include direct fossil carbon dioxide only when on-site natural-gas combustion occurs.
 
+Source basis — per 1 kg molten zinc transferred.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from metered fuel using a documented carbon-balance factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg molten zinc transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feed_melting_outputs`
 - Sources:
@@ -203,13 +217,15 @@ Include direct fossil carbon dioxide only when on-site natural-gas combustion oc
 
 Report measured zinc passing the final air-emission control boundary.
 
+Source basis — per 1 kg molten zinc transferred.
+
 - Selected flow: zinc `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentration multiplied by corrected dry gas volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg molten zinc transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feed_melting_outputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -224,13 +240,15 @@ Report measured zinc passing the final air-emission control boundary.
 
 Use the same foreground internal-flow identity and quantity as `fm_molten_zinc_out`, or measure purchased molten zinc at receipt.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: Molten zinc
 - Flow property / unit: Mass / kg
 - Amount rule: Matched inter-process transfer or measured purchased molten-zinc mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_inputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -239,13 +257,15 @@ Use the same foreground internal-flow identity and quantity as `fm_molten_zinc_o
 
 Meter electricity for pressure generation, atomizer drives, cooling, conveying, filtration, and classification.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the atomization campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_inputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -254,13 +274,15 @@ Meter electricity for pressure generation, atomizer drives, cooling, conveying, 
 
 Include only for air-atomized production and record delivered air at declared reference conditions.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume / m3
 - Amount rule: Reference-condition-corrected metered compressed-air volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_inputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -269,13 +291,15 @@ Include only for air-atomized production and record delivered air at declared re
 
 Include only water crossing the foreground boundary for water atomization or cooling-system make-up; exclude recirculated internal water.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water mass or volume converted using documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_inputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -284,13 +308,15 @@ Include only water crossing the foreground boundary for water atomization or coo
 
 Include when purchased or on-site-supplied gaseous nitrogen crosses the atomizer boundary.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: Nitrogen gas `92233c86-8e75-441c-94de-03cc91bc7c10`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or supplier-recorded nitrogen gas mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_inputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -307,12 +333,16 @@ Include when purchased or on-site-supplied gaseous nitrogen crosses the atomizer
 
 Record saleable material after cooling, fabric-filter recovery, classification, and internal recycle.
 
+Measurement basis — Weighed net conforming product leaving the foreground boundary.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - Flow property / unit: Mass / kg
-- Amount rule: Weighed net conforming product leaving the foreground boundary
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_atomization_outputs`
@@ -326,13 +356,15 @@ Record saleable material after cooling, fabric-filter recovery, classification, 
 
 Report measured zinc passing the final fabric filter or other air-emission control boundary.
 
+Source basis — per 1 kg net conforming atomized product.
+
 - Selected flow: zinc `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentration multiplied by corrected dry gas volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming atomized product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_atomization_outputs`
 - Sources: `eu-jrc-nfm-bref-2017`
@@ -347,13 +379,15 @@ Report measured zinc passing the final fabric filter or other air-emission contr
 
 Include only externally supplied zinc oxide crossing the selected recovery-process boundary.
 
+Source basis — per 1 kg net conforming recovered zinc dust.
+
 - Selected flow: zinc oxide `1512d759-45f7-4cf2-a42c-d02a8f71a19f`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry-basis zinc oxide feed with composition recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming recovered zinc dust
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_recovery_inputs`
 - Sources: `eu-cn-explanatory-notes-zinc-2019`
@@ -362,13 +396,15 @@ Include only externally supplied zinc oxide crossing the selected recovery-proce
 
 Meter electricity for recovery equipment, conveying, filtration, and classification.
 
+Source basis — per 1 kg net conforming recovered zinc dust.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the recovery campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming recovered zinc dust
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_recovery_inputs`
 - Sources:
@@ -390,7 +426,7 @@ Record the mass of saleable recovered zinc dust after classification and interna
 - Amount rule: Weighed net conforming recovered product leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_recovery_outputs`
@@ -404,13 +440,15 @@ Record the mass of saleable recovered zinc dust after classification and interna
 
 Report measured zinc passing the final air-emission control boundary.
 
+Source basis — per 1 kg net conforming recovered zinc dust.
+
 - Selected flow: zinc `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentration multiplied by corrected dry gas volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming recovered zinc dust
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dust_recovery_outputs`
 - Sources:
@@ -425,13 +463,15 @@ Report measured zinc passing the final air-emission control boundary.
 
 Record purchased or transferred zinc particles used as the milling feed and declare their grade and particle-size distribution.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: Zinc dust `4d92b8d4-6633-4238-b0e2-9096db3e8882`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed zinc-particle feed to the milling campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_inputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -440,13 +480,15 @@ Record purchased or transferred zinc particles used as the milling feed and decl
 
 Meter electricity for milling, cooling, solvent recovery, drying, conveying, and classification.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity allocated to the flake-production campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_inputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -455,13 +497,15 @@ Meter electricity for milling, cooling, solvent recovery, drying, conveying, and
 
 Include only fresh and externally supplied white spirit used as the wet-milling solvent; account for recovered internal solvent separately in the mass balance.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: White spirit and special boiling point industrial spirits `5fb93398-c4c6-4b60-bb16-ca956bc35985`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed fresh solvent make-up entering the milling campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_inputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -470,13 +514,15 @@ Include only fresh and externally supplied white spirit used as the wet-milling 
 
 Include only when stearic acid is actually added to the milling recipe; record other lubricants as separate atomic rows.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: Stearic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Batch-weighed fresh stearic acid addition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_inputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -485,13 +531,15 @@ Include only when stearic acid is actually added to the milling recipe; record o
 
 Include only water crossing the foreground boundary as cooling-system make-up; exclude recirculated internal water.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up water mass or volume converted using documented density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_inputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -513,7 +561,7 @@ Record saleable flake after milling, media separation, drying when applicable, c
 - Amount rule: Weighed net conforming flake leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_flake_milling_outputs`
@@ -527,13 +575,15 @@ Record saleable flake after milling, media separation, drying when applicable, c
 
 Report measured zinc passing the final air-emission control boundary.
 
+Source basis — per 1 kg net conforming zinc flake.
+
 - Selected flow: zinc `08a91e70-3ddc-11dd-94e3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentration multiplied by corrected dry gas volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming zinc flake
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_flake_milling_outputs`
 - Sources: `us-patent-7021573-zinc-flake`
@@ -553,14 +603,14 @@ Report measured zinc passing the final air-emission control boundary.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_melting_inputs` | `feed_melting` | External zinc, electricity, and natural-gas inputs | Scale tickets; batch sheets; electricity meter; gas meter | input identity; gross and tare mass; meter opening and closing; reference conditions; batch id | Reconcile calibrated meters and batch weights to the same campaign | kg; MJ; m3 | Each batch and monthly meter reconciliation | Complete declared representative production period | All equipment serving the declared melting route | Sum external inputs; allocate shared meters by documented operating time or submeter; normalize to molten zinc transferred | Calibration records; invoices; batch reconciliation; meter logs |
-| `cp_feed_melting_outputs` | `feed_melting` | Molten zinc, dross, fossil CO2, and zinc-to-air outputs | Transfer scale; residue tickets; fuel analysis; stack records | transferred mass; dross mass; fuel carbon; gas flow; zinc concentration; moisture; oxygen; operating hours | Match output and emission records to the melting campaign and final abatement boundary | kg; Nm3 | Each transfer or residue shipment; emissions at permit frequency | Same period as melting inputs | Melter, holding furnace, and assigned abatement | Calculate net transferred zinc and period emissions; retain destination-specific dross totals | Scale calibration; laboratory reports; stack-test QA; carbon-balance worksheet |
-| `cp_atomization_inputs` | `atomization_finishing` | Molten zinc, electricity, compressed air, process water, and nitrogen | Transfer scale; batch sheet; utility meters | zinc mass; electricity; gas or air volume and reference conditions; water make-up; route id | Record only utilities used by the declared atomization route | kg; MJ; m3 | Each campaign with monthly reconciliation | Complete declared representative production period | Atomizer, cooling, conveying, and filtration equipment | Sum by campaign; exclude recirculated water and internal gases; normalize to conforming output | Calibration; batch route record; meter reconciliation |
-| `cp_atomization_outputs` | `atomization_finishing` | Conforming product and zinc-to-air emission | Product scales; classifier records; filter records; stack measurements | product mass; product grade; particle-size distribution; gas flow; zinc concentration | Reconcile product, internal returns, collected dust, and emitted zinc | kg; Nm3 | Each batch; emissions at permit frequency | Same period as atomization inputs | Atomizer through final classifier and abatement outlet | Net saleable product equals dispatched conforming mass; calculate emitted zinc from corrected gas and concentration | Scale calibration; particle-size report; stack-test QA; mass balance |
-| `cp_dust_recovery_inputs` | `dust_recovery_finishing` | Zinc oxide and electricity inputs | Feed scale; composition certificate; electricity meter | dry feed mass; zinc content; moisture; electricity; campaign id | Reconcile dry-basis feed and energy to each recovery campaign | kg; MJ | Each campaign with monthly reconciliation | Complete declared representative production period | Recovery bed, conveying, and classification equipment | Convert feed to dry basis; sum electricity; normalize to conforming recovered dust | Scale and meter calibration; supplier certificate; laboratory assay |
-| `cp_dust_recovery_outputs` | `dust_recovery_finishing` | Conforming recovered dust and zinc-to-air emission | Product scales; classifier records; stack measurements | product mass; zinc content; particle-size distribution; gas flow; zinc concentration | Reconcile recovered dust and measured final releases to the campaign | kg; Nm3 | Each batch; emissions at permit frequency | Same period as recovery inputs | Recovery unit through final classifier and abatement outlet | Sum net conforming product and calculate period zinc release | Scale calibration; laboratory assay; stack-test QA; mass balance |
-| `cp_flake_milling_inputs` | `flake_milling_finishing` | Zinc feed, electricity, solvent, lubricant, and cooling-water inputs | Batch sheets; scales; utility meters; solvent inventory | zinc mass; electricity; fresh solvent; recovered solvent; lubricant; water make-up; route id | Record fresh external inputs separately from internal recovery | kg; MJ | Each milling campaign with monthly reconciliation | Complete declared representative production period | Mill, cooling, solvent recovery, drying, and classifier | Sum fresh inputs by campaign; do not count recovered internal solvent as a new external input | Scale and meter calibration; material issue slips; solvent inventory closure |
-| `cp_flake_milling_outputs` | `flake_milling_finishing` | Conforming zinc flake and zinc-to-air emission | Product scales; morphology and size tests; stack measurements | product mass; zinc content; morphology; particle-size distribution; gas flow; zinc concentration | Reconcile product, internal returns, retained solvent, and final zinc release | kg; Nm3 | Each batch; emissions at permit frequency | Same period as milling inputs | Mill through final classifier and abatement outlet | Sum net conforming product; calculate period zinc emission; normalize to reference flow | Scale calibration; morphology and size reports; stack-test QA; campaign mass balance |
+| `cp_feed_melting_inputs` | `feed_melting` | External zinc, electricity, and natural-gas inputs | Scale tickets; batch sheets; electricity meter; gas meter | input identity; gross and tare mass; meter opening and closing; reference conditions; batch id | Reconcile calibrated meters and batch weights to the same campaign. Sum external inputs; allocate shared meters by documented operating time or submeter; normalize to molten zinc transferred | kg; MJ; m3 | Each batch and monthly meter reconciliation | Complete declared representative production period | All equipment serving the declared melting route | per 1 kg reference flow | Calibration records; invoices; batch reconciliation; meter logs |
+| `cp_feed_melting_outputs` | `feed_melting` | Molten zinc, dross, fossil CO2, and zinc-to-air outputs | Transfer scale; residue tickets; fuel analysis; stack records | transferred mass; dross mass; fuel carbon; gas flow; zinc concentration; moisture; oxygen; operating hours | Match output and emission records to the melting campaign and final abatement boundary. Calculate net transferred zinc and period emissions; retain destination-specific dross totals | kg; Nm3 | Each transfer or residue shipment; emissions at permit frequency | Same period as melting inputs | Melter, holding furnace, and assigned abatement | per 1 kg reference flow | Scale calibration; laboratory reports; stack-test QA; carbon-balance worksheet |
+| `cp_atomization_inputs` | `atomization_finishing` | Molten zinc, electricity, compressed air, process water, and nitrogen | Transfer scale; batch sheet; utility meters | zinc mass; electricity; gas or air volume and reference conditions; water make-up; route id | Record only utilities used by the declared atomization route. Sum by campaign; exclude recirculated water and internal gases; normalize to conforming output | kg; MJ; m3 | Each campaign with monthly reconciliation | Complete declared representative production period | Atomizer, cooling, conveying, and filtration equipment | per 1 kg reference flow | Calibration; batch route record; meter reconciliation |
+| `cp_atomization_outputs` | `atomization_finishing` | Conforming product and zinc-to-air emission | Product scales; classifier records; filter records; stack measurements | product mass; product grade; particle-size distribution; gas flow; zinc concentration | Reconcile product, internal returns, collected dust, and emitted zinc. Net saleable product equals dispatched conforming mass; calculate emitted zinc from corrected gas and concentration | kg; Nm3 | Each batch; emissions at permit frequency | Same period as atomization inputs | Atomizer through final classifier and abatement outlet | per 1 kg reference flow | Scale calibration; particle-size report; stack-test QA; mass balance |
+| `cp_dust_recovery_inputs` | `dust_recovery_finishing` | Zinc oxide and electricity inputs | Feed scale; composition certificate; electricity meter | dry feed mass; zinc content; moisture; electricity; campaign id | Reconcile dry-basis feed and energy to each recovery campaign. Convert feed to dry basis; sum electricity; normalize to conforming recovered dust | kg; MJ | Each campaign with monthly reconciliation | Complete declared representative production period | Recovery bed, conveying, and classification equipment | per 1 kg reference flow | Scale and meter calibration; supplier certificate; laboratory assay |
+| `cp_dust_recovery_outputs` | `dust_recovery_finishing` | Conforming recovered dust and zinc-to-air emission | Product scales; classifier records; stack measurements | product mass; zinc content; particle-size distribution; gas flow; zinc concentration | Reconcile recovered dust and measured final releases to the campaign. Sum net conforming product and calculate period zinc release | kg; Nm3 | Each batch; emissions at permit frequency | Same period as recovery inputs | Recovery unit through final classifier and abatement outlet | per 1 kg reference flow | Scale calibration; laboratory assay; stack-test QA; mass balance |
+| `cp_flake_milling_inputs` | `flake_milling_finishing` | Zinc feed, electricity, solvent, lubricant, and cooling-water inputs | Batch sheets; scales; utility meters; solvent inventory | zinc mass; electricity; fresh solvent; recovered solvent; lubricant; water make-up; route id | Record fresh external inputs separately from internal recovery. Sum fresh inputs by campaign; do not count recovered internal solvent as a new external input | kg; MJ | Each milling campaign with monthly reconciliation | Complete declared representative production period | Mill, cooling, solvent recovery, drying, and classifier | per 1 kg reference flow | Scale and meter calibration; material issue slips; solvent inventory closure |
+| `cp_flake_milling_outputs` | `flake_milling_finishing` | Conforming zinc flake and zinc-to-air emission | Product scales; morphology and size tests; stack measurements | product mass; zinc content; morphology; particle-size distribution; gas flow; zinc concentration | Reconcile product, internal returns, retained solvent, and final zinc release. Sum net conforming product; calculate period zinc emission; normalize to reference flow | kg; Nm3 | Each batch; emissions at permit frequency | Same period as milling inputs | Mill through final classifier and abatement outlet | per 1 kg reference flow | Scale calibration; morphology and size reports; stack-test QA; campaign mass balance |
 
 ### Calculation Rules
 
@@ -571,6 +621,8 @@ Report measured zinc passing the final air-emission control boundary.
 | `calc_zinc_air_release` | zinc elementary-flow rows | Zinc released = corrected dry-gas volume multiplied by measured zinc mass concentration, with unit conversion | dry-gas volume; zinc concentration; sampling duration | kg zinc released | `eu-jrc-nfm-bref-2017` |
 | `calc_internal_transfer_match` | `fm_molten_zinc_out`; `ar_molten_zinc_in` | The paired internal transfer quantities shall be equal for the same campaign after inventory-boundary reconciliation | transfer mass; batch id | matched internal molten-zinc mass |  |
 | `calc_net_external_input` | recycled zinc or solvent | Net external input = purchased input crossing the boundary; internally recovered material is tracked in the process balance but not added again as an external input | purchase records; internal return records | net external input |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Select `ar_zinc_dust_out` for atomized dust, `dr_zinc_dust_out` for recovered dust or `fl_zinc_flake_out` for flake. Dust sent for milling is an intermediate. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

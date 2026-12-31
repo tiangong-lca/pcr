@@ -34,11 +34,11 @@ This PCR applies to CPC 3.0 code 28330: artificial fur in roll or made-up form a
 | How much | 1 kg net product mass |
 | How well | Meets the manufacturer's released specification and is accepted after final inspection |
 | How long or cycle | One manufacturing reporting period, normally twelve consecutive months, with deviations disclosed |
-| reference_flow_link | Tiangong flow `ac47239d-883f-4063-bcc1-fc64b2ffc8fc`, Product flow, CPC 3.0 `28330`, state code `100` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1` |
+| Reference amount | 1 |
 | Reference product flow | Artificial fur and articles thereof (except headgear) (`ac47239d-883f-4063-bcc1-fc64b2ffc8fc`) |
 | Reference flow property | Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) |
 | Reference unit group | Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) |
@@ -46,6 +46,8 @@ This PCR applies to CPC 3.0 code 28330: artificial fur in roll or made-up form a
 | Required qualifiers | Product form (fabric or article); fibre composition by mass; pile-construction technology; backing/coating/lamination status; dyeing and finishing route; included foreground processes; site and geography; reporting period; production mix; at-plant market state; recycled-content claim if any |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Tiangong flow `ac47239d-883f-4063-bcc1-fc64b2ffc8fc`, Product flow, CPC 3.0 `28330`, state code `100`
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +103,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record received acrylic fibre used to form the pile as one material exchange.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Acrylic staple fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass issued to the process, less documented returns to stores.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -116,13 +120,15 @@ Record received acrylic fibre used to form the pile as one material exchange.
 
 Record received polyester fibre used to form the pile separately from acrylic fibre.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Polyester staple fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass issued to the process, less documented returns to stores.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -131,13 +137,15 @@ Record received polyester fibre used to form the pile separately from acrylic fi
 
 Record backing yarn crossing into pile formation as one yarn exchange.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Polyester filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net yarn mass consumed after deducting reusable returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`
@@ -146,13 +154,15 @@ Record backing yarn crossing into pile formation as one yarn exchange.
 
 Record electricity used by knitting, weaving, tufting, trimming, and local extraction equipment.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for this process; allocate only residual shared use under Section 7.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `pef-apparel-footwear-v3-1-2025`
@@ -169,13 +179,15 @@ Record electricity used by knitting, weaving, tufting, trimming, and local extra
 
 Record accepted greige artificial-fur fabric leaving pile formation.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Greige artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass at the process gate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -186,13 +198,15 @@ Record accepted greige artificial-fur fabric leaving pile formation.
 
 Record acrylic lint, trim, and rejected acrylic pile fibre sent to waste management.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Waste acrylic fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass leaving the process as acrylic-fibre waste; exclude internal rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `pef-apparel-footwear-v3-1-2025`
@@ -201,13 +215,15 @@ Record acrylic lint, trim, and rejected acrylic pile fibre sent to waste managem
 
 Record polyester lint, trim, and rejected polyester pile fibre sent to waste management.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Waste polyester fibre
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass leaving the process as polyester-fibre waste; exclude internal rework.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`, `pef-apparel-footwear-v3-1-2025`
@@ -218,13 +234,15 @@ Record polyester lint, trim, and rejected polyester pile fibre sent to waste man
 
 Record direct synthetic-fibre dust released after abatement; captured lint remains a waste flow.
 
+Source basis — 1 kg greige artificial-fur fabric.
+
 - Selected flow: Synthetic fibre dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant-specific monitored or calculated release after abatement.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg greige artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pile_fabric_formation`
 - Sources: `jrc-textiles-bref-2023`
@@ -241,13 +259,15 @@ Each dye and auxiliary actually used shall be added to the foreground package as
 
 Record greige artificial-fur fabric entering dyeing and finishing.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Greige artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured process input mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -256,13 +276,15 @@ Record greige artificial-fur fabric entering dyeing and finishing.
 
 Record water supplied to dyeing, washing, and other wet finishing separately from steam.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process-water intake reconciled to the wet-finishing area.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -271,13 +293,15 @@ Record water supplied to dyeing, washing, and other wet finishing separately fro
 
 Record basic dye as one chemical exchange when it is used for acrylic coloration.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Basic dye
 - Flow property / unit: Mass / kg
 - Amount rule: Actual dry-active dye mass dosed from recipe and batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -286,13 +310,15 @@ Record basic dye as one chemical exchange when it is used for acrylic coloration
 
 Record disperse dye as one chemical exchange when it is used for polyester coloration.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Disperse dye
 - Flow property / unit: Mass / kg
 - Amount rule: Actual dry-active dye mass dosed from recipe and batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -301,13 +327,15 @@ Record disperse dye as one chemical exchange when it is used for polyester color
 
 Record electricity used by wet-treatment, drying, heat-setting, raising, brushing, and extraction equipment.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered process electricity; allocate only residual shared use under Section 7.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`, `pef-apparel-footwear-v3-1-2025`
@@ -316,13 +344,15 @@ Record electricity used by wet-treatment, drying, heat-setting, raising, brushin
 
 Record natural gas combusted on site for this process separately from purchased steam.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered gas converted on a documented lower-heating-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -331,13 +361,15 @@ Record natural gas combusted on site for this process separately from purchased 
 
 Record purchased steam as a carrier distinct from fuel and electricity.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered steam quantity converted using documented supply enthalpy.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -354,13 +386,15 @@ Record purchased steam as a carrier distinct from fuel and electricity.
 
 Record accepted fabric after dyeing and finishing.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Finished artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass after conditioning to the declared moisture state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -371,13 +405,15 @@ Record accepted fabric after dyeing and finishing.
 
 Record the aqueous waste stream transferred to on-site or off-site wastewater treatment.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Textile dyeing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge volume at the wet-finishing boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -388,13 +424,15 @@ Record the aqueous waste stream transferred to on-site or off-site wastewater tr
 
 Record direct fossil carbon dioxide from on-site natural-gas combustion.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from measured gas use and a documented facility-specific factor.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -403,13 +441,15 @@ Record direct fossil carbon dioxide from on-site natural-gas combustion.
 
 Record direct nitrogen oxides from on-site combustion as a separate pollutant.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from measured gas use and a documented facility-specific factor.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -418,13 +458,15 @@ Record direct nitrogen oxides from on-site combustion as a separate pollutant.
 
 Record direct non-methane volatile organic compound emissions from drying, curing, or finishing.
 
+Source basis — 1 kg finished artificial-fur fabric.
+
 - Selected flow: Non-methane volatile organic compounds, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant-specific monitored or calculated release after abatement.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg finished artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dyeing_and_finishing`
 - Sources: `jrc-textiles-bref-2023`
@@ -441,13 +483,15 @@ Each binder, coating component, solvent, and adhesive actually used shall be add
 
 Record finished artificial-fur fabric entering backing or lamination.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Finished artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured process input mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -456,13 +500,15 @@ Record finished artificial-fur fabric entering backing or lamination.
 
 Record aqueous styrene-butadiene latex as one binder exchange when used.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Styrene-butadiene latex, aqueous
 - Flow property / unit: Mass / kg
 - Amount rule: Actual wet product mass dosed from batch and purchase records, with solids content disclosed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -471,13 +517,15 @@ Record aqueous styrene-butadiene latex as one binder exchange when used.
 
 Record polyurethane adhesive as one material exchange when used for lamination.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Polyurethane adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Actual wet product mass dosed from batch and purchase records, with solids content disclosed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -486,13 +534,15 @@ Record polyurethane adhesive as one material exchange when used for lamination.
 
 Record coating-line, laminator, ventilation, and curing electricity.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered process electricity; allocate only residual shared use under Section 7.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`, `pef-apparel-footwear-v3-1-2025`
@@ -501,13 +551,15 @@ Record coating-line, laminator, ventilation, and curing electricity.
 
 Record natural gas combusted on site for drying or curing this process.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered gas converted on a documented lower-heating-value basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -524,13 +576,15 @@ Record natural gas combusted on site for drying or curing this process.
 
 Record accepted coated or laminated artificial-fur fabric.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Backed artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted output mass after curing and conditioning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -541,13 +595,15 @@ Record accepted coated or laminated artificial-fur fabric.
 
 Record unused or rejected styrene-butadiene latex sent to waste management.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Waste styrene-butadiene latex
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet mass discarded; exclude recovered material returned to the same process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -556,13 +612,15 @@ Record unused or rejected styrene-butadiene latex sent to waste management.
 
 Record unused or rejected polyurethane adhesive sent to waste management.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Waste polyurethane adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet mass discarded; exclude recovered material returned to the same process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -573,13 +631,15 @@ Record unused or rejected polyurethane adhesive sent to waste management.
 
 Record direct fossil carbon dioxide from coating-line combustion.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from measured gas use and a documented facility-specific factor.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -588,13 +648,15 @@ Record direct fossil carbon dioxide from coating-line combustion.
 
 Record direct nitrogen oxides from coating-line combustion separately.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or calculation from measured gas use and a documented facility-specific factor.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -603,13 +665,15 @@ Record direct nitrogen oxides from coating-line combustion separately.
 
 Record direct non-methane volatile organic compound emissions from coating, lamination, drying, and curing.
 
+Source basis — 1 kg backed artificial-fur fabric.
+
 - Selected flow: Non-methane volatile organic compounds, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Pollutant-specific monitored or calculated release after abatement.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg backed artificial-fur fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_and_lamination`
 - Sources: `jrc-textiles-bref-2023`
@@ -626,13 +690,15 @@ Only the fabric construction actually consumed shall be recorded; do not report 
 
 Record unbacked finished artificial-fur fabric actually consumed by cutting.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Finished artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured issued mass less reusable fabric returned to inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -641,13 +707,15 @@ Record unbacked finished artificial-fur fabric actually consumed by cutting.
 
 Record backed artificial-fur fabric actually consumed by cutting separately from unbacked fabric.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Backed artificial-fur fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured issued mass less reusable fabric returned to inventory.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -656,13 +724,15 @@ Record backed artificial-fur fabric actually consumed by cutting separately from
 
 Record polyester sewing thread used in assembly as one material exchange.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Measured issued thread mass less documented returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -671,13 +741,15 @@ Record polyester sewing thread used in assembly as one material exchange.
 
 Record polyester lining fabric when it is physically incorporated in the article.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Polyester lining fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Measured issued lining mass less reusable returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -686,13 +758,15 @@ Record polyester lining fabric when it is physically incorporated in the article
 
 Record cutting, sewing, local extraction, and assembly electricity.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered process electricity; allocate only residual shared use under Section 7.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`, `ziouzios-et-al-2026-artificial-fur-processing`
@@ -709,13 +783,15 @@ Record cutting, sewing, local extraction, and assembly electricity.
 
 Record conforming assembled output before final packaging.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Artificial fur and articles thereof (except headgear) (`ac47239d-883f-4063-bcc1-fc64b2ffc8fc`)
 - Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg
 - Amount rule: Measured conforming output mass before sales packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `unsd-cpc-3-0-2025`, `pef-apparel-footwear-v3-1-2025`
@@ -726,13 +802,15 @@ Record conforming assembled output before final packaging.
 
 Record composite cutting offcuts as the actual managed waste stream; disclose composition.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Artificial-fur cutting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Measured offcut mass leaving the process; exclude reusable pieces returned to production.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -741,13 +819,15 @@ Record composite cutting offcuts as the actual managed waste stream; disclose co
 
 Record rejected or trimmed polyester sewing thread separately from fabric offcuts.
 
+Source basis — 1 kg conforming artificial-fur product.
+
 - Selected flow: Waste polyester thread
 - Flow property / unit: Mass / kg
 - Amount rule: Measured thread waste leaving the process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg conforming artificial-fur product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_and_assembly`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -769,8 +849,8 @@ Record the conforming or inspected product entering final release and packaging.
 - Amount rule: Measured net product mass entering this process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `unsd-cpc-3-0-2025`, `pef-apparel-footwear-v3-1-2025`
@@ -784,8 +864,8 @@ Record low-density polyethylene bags as one packaging component.
 - Amount rule: Measured or purchase-reconciled mass incorporated in delivered packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -799,8 +879,8 @@ Record corrugated cardboard boxes separately from plastic and paper labels.
 - Amount rule: Measured or purchase-reconciled mass incorporated in delivered packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -814,8 +894,8 @@ Record paper labels as one packaging component.
 - Amount rule: Measured or purchase-reconciled mass incorporated in delivered packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -829,8 +909,8 @@ Record inspection, conveying, sealing, and packaging electricity.
 - Amount rule: Metered process electricity; allocate only residual shared use under Section 7.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -847,12 +927,14 @@ Record inspection, conveying, sealing, and packaging electricity.
 
 Record one kilogram of released net product; packaging mass is an input and is excluded from this reference amount.
 
+Output measurement — Exactly 1 kg net conforming product per reference flow after annual normalization.
+
 - Selected flow: Artificial fur and articles thereof (except headgear) (`ac47239d-883f-4063-bcc1-fc64b2ffc8fc`)
 - Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg
-- Amount rule: Exactly 1 kg net conforming product per reference flow after annual normalization.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
@@ -869,8 +951,8 @@ Record inspected product rejected and sent to waste management; reworked product
 - Amount rule: Measured rejected net product mass not returned to production.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_inspection_and_packaging`
 - Sources: `pef-apparel-footwear-v3-1-2025`
@@ -892,11 +974,11 @@ Record inspected product rejected and sent to waste management; reworked product
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_pile_fabric_formation | pile_fabric_formation | all atomic exchanges | Batch production, stores, meter, waste, and emission records | input mass; electricity; accepted output; fibre waste; dust; rework | Reconcile batch tickets, calibrated scales, submeter readings, waste transfer records, and dust monitoring or filter balance. | kg; kWh | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground formation site | Sum by site and material or pollutant identity, then normalize to accepted greige-fabric mass. | Batch tickets, scale calibration, meter records, waste tickets, monitoring reports |
-| cp_dyeing_and_finishing | dyeing_and_finishing | all atomic exchanges | Recipe, batch, water, utility, output, wastewater, and stack records | greige mass; each dye and auxiliary; water; electricity; gas; steam; finished mass; wastewater; each pollutant | Reconcile recipes and dosing records with purchase data, utility meters, product scales, wastewater meters, and pollutant-specific monitoring or calculations. | kg; m3; kWh; MJ | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground finishing site | Sum each atomic flow by site, then normalize to accepted finished-fabric mass. | Recipe sheets, dosing calibration, meters, invoices, scale records, discharge and stack reports |
-| cp_coating_and_lamination | coating_and_lamination | all atomic exchanges | Recipe, batch, utility, output, waste, and stack records | fabric mass; each binder or adhesive; solids content; electricity; gas; backed mass; each chemical waste; each pollutant | Reconcile line recipes and purchase records with calibrated dosing, utility meters, output scales, waste tickets, and pollutant-specific monitoring or calculations. | kg; kWh; MJ | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground coating or lamination site | Sum each atomic flow by site, then normalize to accepted backed-fabric mass. | Recipe sheets, safety and supplier data, dosing calibration, meters, scale records, waste and stack reports |
-| cp_cutting_and_assembly | cutting_and_assembly | all atomic exchanges | Bill of materials, issue, cutting, sewing, meter, output, and waste records | each fabric mass; thread; lining; electricity; product mass; offcuts; thread waste; rework | Reconcile the bill of materials with material issues and returns, calibrated output and waste scales, and electricity submeters. | kg; kWh | Per production order and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground assembly site | Sum each atomic flow by site and product form, then normalize to conforming product mass. | BOM, issue and return tickets, cutting reports, scale calibration, meter records |
-| cp_inspection_and_packaging | inspection_and_packaging | all atomic exchanges | Inspection, packaging issue, meter, released-output, and reject records | unpacked product; each packaging component; electricity; released net product; rejected product | Reconcile inspection and release counts with net product weights, packaging issues and returns, meter data, and reject records. | kg; kWh | Per production order and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground final-release site | Sum each atomic flow by site, then normalize to released net product mass excluding packaging. | Inspection records, BOM, issue and return tickets, scale calibration, meter records |
+| cp_pile_fabric_formation | pile_fabric_formation | all atomic exchanges | Batch production, stores, meter, waste, and emission records | input mass; electricity; accepted output; fibre waste; dust; rework | Reconcile batch tickets, calibrated scales, submeter readings, waste transfer records, and dust monitoring or filter balance. Sum by site and material or pollutant identity, then normalize to accepted greige-fabric mass. | kg; kWh | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground formation site | per 1 kg reference flow | Batch tickets, scale calibration, meter records, waste tickets, monitoring reports |
+| cp_dyeing_and_finishing | dyeing_and_finishing | all atomic exchanges | Recipe, batch, water, utility, output, wastewater, and stack records | greige mass; each dye and auxiliary; water; electricity; gas; steam; finished mass; wastewater; each pollutant | Reconcile recipes and dosing records with purchase data, utility meters, product scales, wastewater meters, and pollutant-specific monitoring or calculations. Sum each atomic flow by site, then normalize to accepted finished-fabric mass. | kg; m3; kWh; MJ | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground finishing site | per 1 kg reference flow | Recipe sheets, dosing calibration, meters, invoices, scale records, discharge and stack reports |
+| cp_coating_and_lamination | coating_and_lamination | all atomic exchanges | Recipe, batch, utility, output, waste, and stack records | fabric mass; each binder or adhesive; solids content; electricity; gas; backed mass; each chemical waste; each pollutant | Reconcile line recipes and purchase records with calibrated dosing, utility meters, output scales, waste tickets, and pollutant-specific monitoring or calculations. Sum each atomic flow by site, then normalize to accepted backed-fabric mass. | kg; kWh; MJ | Per batch and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground coating or lamination site | per 1 kg reference flow | Recipe sheets, safety and supplier data, dosing calibration, meters, scale records, waste and stack reports |
+| cp_cutting_and_assembly | cutting_and_assembly | all atomic exchanges | Bill of materials, issue, cutting, sewing, meter, output, and waste records | each fabric mass; thread; lining; electricity; product mass; offcuts; thread waste; rework | Reconcile the bill of materials with material issues and returns, calibrated output and waste scales, and electricity submeters. Sum each atomic flow by site and product form, then normalize to conforming product mass. | kg; kWh | Per production order and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground assembly site | per 1 kg reference flow | BOM, issue and return tickets, cutting reports, scale calibration, meter records |
+| cp_inspection_and_packaging | inspection_and_packaging | all atomic exchanges | Inspection, packaging issue, meter, released-output, and reject records | unpacked product; each packaging component; electricity; released net product; rejected product | Reconcile inspection and release counts with net product weights, packaging issues and returns, meter data, and reject records. Sum each atomic flow by site, then normalize to released net product mass excluding packaging. | kg; kWh | Per production order and monthly reconciliation | One representative consecutive 12-month period or disclosed shorter campaign | Each foreground final-release site | per 1 kg reference flow | Inspection records, BOM, issue and return tickets, scale calibration, meter records |
 
 ### Calculation Rules
 
@@ -908,6 +990,7 @@ Record inspected product rejected and sent to waste management; reworked product
 | calc_direct_combustion_emissions | On-site natural-gas combustion | Prefer pollutant-specific monitoring; otherwise calculate `emission = measured fuel energy × documented facility-specific emission factor` for each pollutant. | Fuel energy; pollutant-specific factor or monitored concentration and gas flow | One direct elementary flow per pollutant | `jrc-textiles-bref-2023` |
 | calc_shared_utility_allocation | Shared electricity, steam, and fuel | Use direct submetering first; otherwise apply the physical allocation selected under Section 7 and document the driver and denominator. | Shared utility total; process-specific physical driver | Utility quantity assigned to one process | `eu-pef-recommendation-2021-2279`, `pef-apparel-footwear-v3-1-2025` |
 | calc_bom_coverage | Final product composition | Reconcile the bill of materials to net product mass; the reported BOM shall cover at least 95% of product mass and 100% of main fabric, lining, padding, and metal components that are present. | Component masses; net product mass | BOM coverage and disclosed omissions | `pef-apparel-footwear-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

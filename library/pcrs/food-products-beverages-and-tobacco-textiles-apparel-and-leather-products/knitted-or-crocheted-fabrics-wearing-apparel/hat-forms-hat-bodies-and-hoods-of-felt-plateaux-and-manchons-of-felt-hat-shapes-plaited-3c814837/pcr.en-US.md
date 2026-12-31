@@ -41,7 +41,7 @@ Two route families are permitted and shall not be averaged without a disclosed r
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net reference product |
+| Reference amount | 1 |
 | Reference product flow | Hat-forms, hat bodies and hoods of felt, plateaux and manchons of felt, hat-shapes, plaited or made by assembling strips of any material `ef72f4d7-8f9e-401f-bcff-8dc295e94396` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Two route families are permitted and shall not be averaged without a disclosed r
 | Required qualifiers | route; fibre species or strip material and composition; product form; unblocked/no-made-brim state; lining and trimming absence where applicable; moisture content at weighing; dyeing/fulling status; geography; technology; reference year; packaging inclusion |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Packaging is reported as an input but excluded from the 1 kg net product mass.
+
+Quantity basis — 1 kg net reference product
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +112,7 @@ Scoured wool fibre crosses the foreground boundary when wool is the declared fel
 - Amount rule: Record the accepted mass from calibrated receiving or batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fibre_records`
@@ -125,7 +127,7 @@ Prepared rabbit fur fibre crosses the foreground boundary only for the declared 
 - Amount rule: Record the accepted dry mass from receiving and batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fibre_records`
@@ -140,7 +142,7 @@ Electricity is recorded for foreground fibre opening, blending, carding, air han
 - Amount rule: Record submetered electricity or calculate it from equipment-level meter readings allocated to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fibre_records`
@@ -159,7 +161,7 @@ The prepared web is the measured intermediate transferred to the felt-forming an
 - Amount rule: Record the transferred mass at the process hand-off.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fibre_records`
@@ -176,7 +178,7 @@ Coarse hairs, contaminated fibre, and carding rejects leaving the process are re
 - Amount rule: Weigh each separately managed reject lot leaving the process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fibre_records`
@@ -188,12 +190,14 @@ Coarse hairs, contaminated fibre, and carding rejects leaving the process are re
 
 Uncaptured animal-fibre particulate released across the environment boundary is recorded separately from collected solid rejects.
 
+Calculation — Measure the emission or calculate it from inlet fibre, product, collected reject, and captured-dust records using `calc_fibre_dust_release`.
+
 - Selected flow: Animal fibre dust to air
 - Flow property / unit: Mass / kg
-- Amount rule: Measure the emission or calculate it from inlet fibre, product, collected reject, and captured-dust records using `calc_fibre_dust_release`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fibre_dust_records`
@@ -215,7 +219,7 @@ The measured prepared web enters cone deposition, hardening, rolling, pressing, 
 - Amount rule: Record the transferred mass entering the process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -230,7 +234,7 @@ Water entering hot-water formation, fulling, washing, or rinsing is recorded as 
 - Amount rule: Record metered water delivered to the process; do not infer it from a generic industry average.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -245,7 +249,7 @@ Electricity used by cone-forming, pumps, rollers, presses, and fulling equipment
 - Amount rule: Record submetered electricity or calculate it from calibrated equipment meters and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -260,7 +264,7 @@ Purchased steam crossing the facility boundary for heating, boiling, or steaming
 - Amount rule: Record supplier-metered delivered steam energy or calculate it from measured steam mass and documented enthalpy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -275,7 +279,7 @@ Sodium carbonate is recorded only when the declared alkaline-fulling or neutrali
 - Amount rule: Record issued mass from batch recipe and chemical inventory records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -290,7 +294,7 @@ Sulfuric acid is recorded only for a declared acid-fulling recipe and never comb
 - Amount rule: Record the mass of formulated acid issued to conforming batches, with concentration retained in metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -305,7 +309,7 @@ Hydrogen peroxide is recorded separately when it is used in the declared acid-fu
 - Amount rule: Record the mass of formulated peroxide issued to conforming batches, with concentration retained in metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -324,7 +328,7 @@ The compacted wet form or body is weighed or calculated at the process hand-off 
 - Amount rule: Record wet mass and moisture content at the process hand-off.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -341,7 +345,7 @@ The discharged fulling bath is recorded as one specific wastewater exchange, sep
 - Amount rule: Record effluent-meter mass or volume converted using measured or documented density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -356,7 +360,7 @@ Wastewater from post-fulling washing and rinsing is recorded independently from 
 - Amount rule: Record effluent-meter mass or volume converted using measured or documented density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_fulling_records`
@@ -378,7 +382,7 @@ The wet felt body enters only the conditioning operations performed before the d
 - Amount rule: Record the transferred wet mass and moisture content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -393,7 +397,7 @@ Water supplied to in-house dyeing and post-dye rinsing is recorded separately fr
 - Amount rule: Record metered process water for the included batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -408,7 +412,7 @@ Electricity used by dye vessels, pumps, centrifuges, fans, and dryers is recorde
 - Amount rule: Record submetered electricity or calculate it from calibrated equipment meters and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -423,7 +427,7 @@ Purchased steam is recorded when delivered across the facility boundary for dye-
 - Amount rule: Record delivered steam energy or calculate it from measured steam mass and documented enthalpy.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -438,7 +442,7 @@ Natural gas is recorded only when it is combusted onsite for steam generation, d
 - Amount rule: Record metered lower-heating-value energy assigned to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -457,7 +461,7 @@ The dried form, body, hood, plateau, or manchon is the route-specific intermedia
 - Amount rule: Record net dry product mass and declared moisture content at the process hand-off.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -474,7 +478,7 @@ The discharged dye bath is recorded as one specific wastewater exchange, separat
 - Amount rule: Record effluent-meter mass or volume converted using measured or documented density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -489,7 +493,7 @@ Wastewater from rinsing after felt dyeing is recorded independently from the spe
 - Amount rule: Record effluent-meter mass or volume converted using measured or documented density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -504,7 +508,7 @@ Felt removed only to establish the unfinished CPC 28261 body or hood edge is rec
 - Amount rule: Weigh collected offcuts from included batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_felt_conditioning_records`
@@ -516,12 +520,14 @@ Felt removed only to establish the unfinished CPC 28261 body or hood edge is rec
 
 Direct fossil carbon dioxide is reported only when natural gas is combusted within the foreground boundary.
 
+Calculation — Calculate from metered natural-gas energy and the disclosed approved factor using `calc_natural_gas_emissions`.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from metered natural-gas energy and the disclosed approved factor using `calc_natural_gas_emissions`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -531,12 +537,14 @@ Direct fossil carbon dioxide is reported only when natural gas is combusted with
 
 Direct nitrogen oxides are reported separately from carbon dioxide when natural gas is combusted onsite.
 
+Calculation — Calculate from metered natural-gas energy and the disclosed approved factor or use stack-test records via `calc_natural_gas_emissions`.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate from metered natural-gas energy and the disclosed approved factor or use stack-test records via `calc_natural_gas_emissions`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -558,7 +566,7 @@ Wheat-straw splints cross the process boundary when the facility makes its own s
 - Amount rule: Record accepted splint mass from receiving and batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_straw_plaiting_records`
@@ -573,7 +581,7 @@ Electricity used by rollers, cutters, and plaiting machinery is recorded separat
 - Amount rule: Record submetered electricity or calculate it from equipment meters and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_straw_plaiting_records`
@@ -592,7 +600,7 @@ The flattened and plaited wheat-straw intermediate is measured at transfer to ha
 - Amount rule: Record transferred plait mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_straw_plaiting_records`
@@ -609,7 +617,7 @@ Ends clipped while splints are fed into the plait are recorded as a specific sol
 - Amount rule: Weigh collected straw clippings.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_straw_plaiting_records`
@@ -621,12 +629,14 @@ Ends clipped while splints are fed into the plait are recorded as a specific sol
 
 Uncaptured particulate from rolling and clipping wheat-straw splints is recorded separately from collected clippings.
 
+Calculation — Measure particulate release or calculate it from a documented process mass balance using `calc_straw_dust_release`.
+
 - Selected flow: Wheat-straw dust to air
 - Flow property / unit: Mass / kg
-- Amount rule: Measure particulate release or calculate it from a documented process mass balance using `calc_straw_dust_release`.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_straw_dust_records`
@@ -648,7 +658,7 @@ Wheat-straw plait, whether purchased or transferred from onsite plaiting, enters
 - Amount rule: Record issued plait mass assigned to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -663,7 +673,7 @@ Paper strip is recorded only when it is the declared assembled-strip material.
 - Amount rule: Record issued paper-strip mass assigned to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -678,7 +688,7 @@ Polypropylene strip is recorded separately when it is the declared assembled-str
 - Amount rule: Record issued polypropylene-strip mass assigned to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -693,7 +703,7 @@ Cotton textile strip is recorded separately when it is the declared assembled-st
 - Amount rule: Record issued cotton-strip mass assigned to conforming batches.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -708,7 +718,7 @@ Cotton sewing thread joining the continuous coil is recorded independently from 
 - Amount rule: Record issued thread mass less documented returned unused thread.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -723,7 +733,7 @@ Electricity used by plait-milling and sewing equipment is recorded for the assem
 - Amount rule: Record submetered electricity or calculate it from machine meters and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -742,7 +752,7 @@ The sewn or assembled rough hat shape is transferred before final blocking, made
 - Amount rule: Record net transferred mass and confirm the excluded finishing states are absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -759,7 +769,7 @@ Wheat-straw plait pieces removed during assembly are recorded independently from
 - Amount rule: Weigh collected straw-plait offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -774,7 +784,7 @@ Paper strip pieces removed during assembly are recorded as a separate waste only
 - Amount rule: Weigh collected paper-strip offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -789,7 +799,7 @@ Polypropylene strip pieces removed during assembly are recorded as a separate wa
 - Amount rule: Weigh collected polypropylene-strip offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -804,7 +814,7 @@ Cotton textile strip pieces removed during assembly are recorded as a separate w
 - Amount rule: Weigh collected cotton-strip offcuts.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_strip_assembly_records`
@@ -826,7 +836,7 @@ The felt-route intermediate enters final inspection without model-specific block
 - Amount rule: Record accepted route input mass and moisture content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -841,7 +851,7 @@ The strip-route intermediate enters final inspection before excluded finishing o
 - Amount rule: Record accepted route input mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -856,7 +866,7 @@ Electricity for inspection equipment, scales, conveyors, and packaging equipment
 - Amount rule: Record submetered electricity or calculate it from equipment meters and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -871,7 +881,7 @@ Kraft paper used to wrap the unfinished product crosses the packaging boundary a
 - Amount rule: Record issued packaging mass attributable to delivered reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -886,7 +896,7 @@ Corrugated fibreboard used for shipping cases is recorded separately from paper 
 - Amount rule: Record issued box mass attributable to delivered reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -901,7 +911,7 @@ Low-density polyethylene film used as a protective bag is recorded as its own pa
 - Amount rule: Record issued film-bag mass attributable to delivered reference product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -915,12 +925,14 @@ Low-density polyethylene film used as a protective bag is recorded as its own pa
 
 This is the sole reference exchange: conforming unfinished hat-forms, bodies, hoods, plateaux, manchons, or unblocked plaited or strip-assembled hat-shapes at the factory gate.
 
+Output measurement — Exactly 1 kg net reference product; transport packaging mass is excluded.
+
 - Selected flow: Hat-forms, hat bodies and hoods of felt, plateaux and manchons of felt, hat-shapes, plaited or made by assembling strips of any material `ef72f4d7-8f9e-401f-bcff-8dc295e94396`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net reference product; transport packaging mass is excluded.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -937,7 +949,7 @@ Rejected felt forms, bodies, hoods, plateaux, or manchons leaving final inspecti
 - Amount rule: Weigh rejected felt-route product sent to its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -952,7 +964,7 @@ Rejected plaited or strip-assembled hat shapes leaving final inspection are reco
 - Amount rule: Weigh rejected strip-route product sent to its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging_records`
@@ -971,19 +983,21 @@ Rejected plaited or strip-assembled hat shapes leaving final inspection are reco
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_felt_fibre_records` | `felt_fibre_preparation` | fibre, electricity, intermediate, and reject quantities | receiving tickets; batch sheets; calibrated scale and electricity-meter records | date; lot; species; supplier; input kg; web kg; reject kg; kWh; moisture | Reconcile receiving, batch, hand-off, reject, and submeter records by conforming batch | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign when shorter | all foreground fibre-preparation equipment | Sum conforming batches and normalize to net reference-product mass | calibration certificates; lot traceability; reconciliation sign-off |
-| `cp_fibre_dust_records` | `felt_fibre_preparation` | uncaptured animal-fibre dust | stack/room-air test or mass-balance records | test result; sampled hours; inlet fibre; product; collected reject; captured dust | Prefer representative direct measurement; otherwise retain every mass-balance term | kg | representative test plus monthly balance | same period as production data | all relevant opening, carding, and air-handling points | Calculate by `calc_fibre_dust_release` and normalize to reference mass | test report or signed balance; capture-system maintenance record |
-| `cp_felt_fulling_records` | `felt_body_formation_fulling` | material, water, utilities, chemicals, intermediate, and wastewater | batch recipes; issue logs; water/steam/electricity meters; scales; effluent meter | batch; input kg; output kg; moisture; water kg; kWh; steam kg or MJ; chemical name; concentration; chemical kg; wastewater kg | Capture every included batch and keep each chemical as a separate ledger line | kg; kWh; MJ | each batch with monthly reconciliation | at least 12 representative months or full campaign | all cone-forming, hardening, fulling, washing, and rinsing equipment | Sum applicable atomic records and normalize to reference mass | meter calibration; recipe approval; chemical SDS/specification; batch reconciliation |
-| `cp_felt_conditioning_records` | `felt_body_conditioning` | felt body, water, utilities, packaging-stage hand-off, and wastes | batch sheets; water/energy meters; fuel invoices; scales; effluent meter | batch; wet kg; dry kg; moisture; water kg; kWh; steam MJ; natural gas MJ; wastewater kg; offcut kg | Record only operations occurring before the declared CPC 28261 gate state | kg; kWh; MJ | each batch with monthly reconciliation | at least 12 representative months or full campaign | all included dyeing, rinsing, generic opening, and drying equipment | Sum included batches and normalize to net reference mass | meter calibration; route/state sign-off; mass-balance review |
-| `cp_combustion_emission_records` | `felt_body_conditioning` | direct natural-gas combustion emissions | fuel meter; stack test where available; approved factor record | natural gas MJ; factor name; factor unit; factor value; stack result; operating hours | Pair metered fuel with a disclosed current factor or representative stack test | MJ; kg | monthly and after burner/factor changes | same period as conditioning data | all in-boundary gas-fired units | Apply `calc_natural_gas_emissions` separately for each pollutant | fuel-meter calibration; factor citation/version; stack-test report |
-| `cp_straw_plaiting_records` | `straw_plait_preparation` | straw, electricity, plait, and clippings | receiving tickets; batch sheets; scales; electricity meter | lot; splint kg; plait kg; clipping kg; kWh | Reconcile each plait batch and retain straw grade and moisture | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or full campaign | all onsite straw-preparation and plaiting equipment | Sum batches and normalize to net reference mass | scale/meter calibration; lot traceability; mass-balance sign-off |
-| `cp_straw_dust_records` | `straw_plait_preparation` | uncaptured wheat-straw dust | direct particulate test or documented mass balance | sampled hours; splint kg; plait kg; clippings kg; captured dust kg; emission kg | Prefer direct measurement; otherwise retain all terms in `calc_straw_dust_release` | kg | representative test plus monthly balance | same period as plait production | all rolling, clipping, and collection points | Normalize calculated or measured release to reference mass | test report or signed balance; collector maintenance record |
-| `cp_strip_assembly_records` | `strip_hat_shape_assembly` | plait/strip, thread, electricity, intermediate, and material-specific offcuts | material issue/return logs; batch traveler; scales; sewing-machine meter | batch; material identity; issued kg; returned kg; thread kg; kWh; output kg; each offcut kg | Keep each material identity on its own atomic ledger line; no generic strip balance | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or full campaign | all plait milling and sewing/assembly equipment | Sum conforming batches by declared material and normalize to reference mass | material specification; lot traceability; scale/meter calibration |
-| `cp_final_packaging_records` | `final_inspection_packaging` | route input, reference output, packaging, and route-specific rejects | inspection log; calibrated scale; packaging issue log; reject log | batch; route; product form; input kg; output kg; moisture; paper kg; box kg; LDPE kg; reject kg; state checks | Verify every lot against the unfinished-state qualifiers and weigh net product separately from packaging | kg; kWh | each shipment lot with monthly reconciliation | same period as production data | all final inspection and packaging stations | Sum conforming net output to 1 kg reference mass; retain packaging separately | scale/meter calibration; inspection checklist; shipment and reject traceability |
+| `cp_felt_fibre_records` | `felt_fibre_preparation` | fibre, electricity, intermediate, and reject quantities | receiving tickets; batch sheets; calibrated scale and electricity-meter records | date; lot; species; supplier; input kg; web kg; reject kg; kWh; moisture | Reconcile receiving, batch, hand-off, reject, and submeter records by conforming batch. Sum conforming batches and normalize to net reference-product mass | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or the full campaign when shorter | all foreground fibre-preparation equipment | per 1 kg reference flow | calibration certificates; lot traceability; reconciliation sign-off |
+| `cp_fibre_dust_records` | `felt_fibre_preparation` | uncaptured animal-fibre dust | stack/room-air test or mass-balance records | test result; sampled hours; inlet fibre; product; collected reject; captured dust | Prefer representative direct measurement; otherwise retain every mass-balance term. Calculate by `calc_fibre_dust_release` and normalize to reference mass | kg | representative test plus monthly balance | same period as production data | all relevant opening, carding, and air-handling points | per 1 kg reference flow | test report or signed balance; capture-system maintenance record |
+| `cp_felt_fulling_records` | `felt_body_formation_fulling` | material, water, utilities, chemicals, intermediate, and wastewater | batch recipes; issue logs; water/steam/electricity meters; scales; effluent meter | batch; input kg; output kg; moisture; water kg; kWh; steam kg or MJ; chemical name; concentration; chemical kg; wastewater kg | Capture every included batch and keep each chemical as a separate ledger line. Sum applicable atomic records and normalize to reference mass | kg; kWh; MJ | each batch with monthly reconciliation | at least 12 representative months or full campaign | all cone-forming, hardening, fulling, washing, and rinsing equipment | per 1 kg reference flow | meter calibration; recipe approval; chemical SDS/specification; batch reconciliation |
+| `cp_felt_conditioning_records` | `felt_body_conditioning` | felt body, water, utilities, packaging-stage hand-off, and wastes | batch sheets; water/energy meters; fuel invoices; scales; effluent meter | batch; wet kg; dry kg; moisture; water kg; kWh; steam MJ; natural gas MJ; wastewater kg; offcut kg | Record only operations occurring before the declared CPC 28261 gate state. Sum included batches and normalize to net reference mass | kg; kWh; MJ | each batch with monthly reconciliation | at least 12 representative months or full campaign | all included dyeing, rinsing, generic opening, and drying equipment | per 1 kg reference flow | meter calibration; route/state sign-off; mass-balance review |
+| `cp_combustion_emission_records` | `felt_body_conditioning` | direct natural-gas combustion emissions | fuel meter; stack test where available; approved factor record | natural gas MJ; factor name; factor unit; factor value; stack result; operating hours | Pair metered fuel with a disclosed current factor or representative stack test. Apply `calc_natural_gas_emissions` separately for each pollutant | MJ; kg | monthly and after burner/factor changes | same period as conditioning data | all in-boundary gas-fired units | per 1 kg reference flow | fuel-meter calibration; factor citation/version; stack-test report |
+| `cp_straw_plaiting_records` | `straw_plait_preparation` | straw, electricity, plait, and clippings | receiving tickets; batch sheets; scales; electricity meter | lot; splint kg; plait kg; clipping kg; kWh | Reconcile each plait batch and retain straw grade and moisture. Sum batches and normalize to net reference mass | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or full campaign | all onsite straw-preparation and plaiting equipment | per 1 kg reference flow | scale/meter calibration; lot traceability; mass-balance sign-off |
+| `cp_straw_dust_records` | `straw_plait_preparation` | uncaptured wheat-straw dust | direct particulate test or documented mass balance | sampled hours; splint kg; plait kg; clippings kg; captured dust kg; emission kg | Prefer direct measurement; otherwise retain all terms in `calc_straw_dust_release`. Normalize calculated or measured release to reference mass | kg | representative test plus monthly balance | same period as plait production | all rolling, clipping, and collection points | per 1 kg reference flow | test report or signed balance; collector maintenance record |
+| `cp_strip_assembly_records` | `strip_hat_shape_assembly` | plait/strip, thread, electricity, intermediate, and material-specific offcuts | material issue/return logs; batch traveler; scales; sewing-machine meter | batch; material identity; issued kg; returned kg; thread kg; kWh; output kg; each offcut kg | Keep each material identity on its own atomic ledger line; no generic strip balance. Sum conforming batches by declared material and normalize to reference mass | kg; kWh | each batch with monthly reconciliation | at least 12 representative months or full campaign | all plait milling and sewing/assembly equipment | per 1 kg reference flow | material specification; lot traceability; scale/meter calibration |
+| `cp_final_packaging_records` | `final_inspection_packaging` | route input, reference output, packaging, and route-specific rejects | inspection log; calibrated scale; packaging issue log; reject log | batch; route; product form; input kg; output kg; moisture; paper kg; box kg; LDPE kg; reject kg; state checks | Verify every lot against the unfinished-state qualifiers and weigh net product separately from packaging. Sum conforming net output to 1 kg reference mass; retain packaging separately | kg; kWh | each shipment lot with monthly reconciliation | same period as production data | all final inspection and packaging stations | per 1 kg reference flow | scale/meter calibration; inspection checklist; shipment and reject traceability |
 
 ### Calculation Rules
 

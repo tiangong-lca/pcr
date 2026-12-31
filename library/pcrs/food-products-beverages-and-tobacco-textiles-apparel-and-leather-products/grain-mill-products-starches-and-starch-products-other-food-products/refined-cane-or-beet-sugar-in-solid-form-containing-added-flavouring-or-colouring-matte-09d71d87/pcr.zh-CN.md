@@ -36,11 +36,15 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不含包装 |
 | How well | 满足声明的配方、物态、可溶性固形物或水分规格、食品安全放行标准及市场规格 |
 | How long or cycle | 一个完整生产批次或生产期，归一化为 1 kg 放行产品 |
-| reference_flow_link | 最终质量待检完成后、配送前的单一放行产品净质量 |
+| reference_flow_link | `packaged_maple_syrup` |
+
+仅 B 类枫糖浆取 `packaged_maple_syrup`。B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。放行净质量扣除包装。
+
+沿用所选产出的产品身份。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 枫糖浆 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +52,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品族 A 或 B；准确产品名称；产品族 A 的蔗糖、甜菜糖或声明混合比例；产品族 A 的香料与着色状态；产品族 B 的糖浆或固体糖；枫树种或树汁来源；配方代码；是否干燥；过滤技术；是否采用反渗透；蒸发器和供热技术；燃料种类；包装配置；地理范围；报告期 |
 
 具体前景数据包必须为其声明产品使用一个准确产品流。由于作者化期间未解析到准确 Tiangong UUID，`枫糖浆` 仅作为代表性身份；该 UUID 缺口已登记在 manifest 中，须在评审或发布前关闭。
+
+产品及交付条件　最终质量待检完成后、配送前的单一放行产品净质量
 
 ## 4. 计量与单位规则
 
@@ -102,13 +108,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：精制蔗糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量验收质量；只使用甜菜糖时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -116,13 +124,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：精制甜菜糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量验收质量；只使用蔗糖时为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -130,13 +140,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：食品用香料制剂
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按准确商业配料计量配方加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -144,13 +156,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：食品着色剂
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按准确色素物质或制剂计量配方加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -158,13 +172,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：食品级二氧化硅
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量配方加入量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -172,13 +188,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：麦芽糊精
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量载体加入量；购入制剂无需另加载体时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_bom`
 
@@ -186,13 +204,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：过程水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：液体包衣或配方中计量或称量加入的水；全干混合时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_operations`
 
@@ -200,13 +220,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：计量配料、混合、包衣、输送、通风和适用时干燥的用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_operations`
 
@@ -214,13 +236,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：蒸汽
 - 流属性/单位：能量 / MJ
 - 数量规则：计量用于包衣或干燥的购入蒸汽；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_operations`
 
@@ -228,13 +252,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：热能
 - 流属性/单位：能量 / MJ
 - 数量规则：计量用于包衣或干燥的购入热；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_operations`
 
@@ -250,13 +276,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每批次或生产期。
+
 - 选定流：配方精制糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：混合/包衣后以及适用时干燥后的计量合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次或生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_a_operations`
 
@@ -266,13 +294,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 配方糖产出。
+
 - 选定流：不合格配方糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量作为该单一废物流离开的洒落糖、设备滞留粉末、包衣过喷、拒收品及未回收开停机糖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 配方糖产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 
@@ -288,13 +318,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：枫树汁
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：前景门验收的计量树汁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`cornell-maple-beginners-notebook-2019`
@@ -303,13 +335,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：食品级硅藻土
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量助滤剂加入量；未用助滤剂时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`cornell-maple-beginners-notebook-2019`
@@ -318,13 +352,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：纤维素滤纸
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量消耗滤纸质量；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`penn-state-maple-syrup-production`
@@ -333,13 +369,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：聚酯滤布
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量补充质量并按记录使用寿命分摊；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`penn-state-maple-syrup-production`
@@ -348,13 +386,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：过程水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量滤器准备、反冲或产品接触加工用水，不含单列清洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 
@@ -362,13 +402,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：计量泵送、过滤、可选反渗透、蒸发辅助及适用时结晶用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`checkoway-et-al-maple-footprint-2024`
@@ -377,13 +419,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：蒸汽
 - 流属性/单位：能量 / MJ
 - 数量规则：计量蒸发或结晶用购入蒸汽；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 
@@ -391,13 +435,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：热能
 - 流属性/单位：能量 / MJ
 - 数量规则：计量蒸发或结晶用购入热；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 
@@ -413,13 +459,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每批次或生产期。
+
 - 选定流：枫糖浆
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：浓缩和最终过滤后的计量合格糖浆；完全继续转为固体枫糖时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次或生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`cornell-maple-beginners-notebook-2019`
@@ -428,13 +476,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每批次或生产期。
+
 - 选定流：颗粒枫糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：糖浆浓缩、结晶、搅拌和筛分后的计量合格糖；仅适用于固体枫糖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次或生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_b_operations`
 - 来源：`cornell-maple-beginners-notebook-2019`
@@ -445,13 +495,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：混有废硅藻土的糖砂
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量糖浆过滤去除的湿残渣；实际废物不含助滤剂时改用独立糖砂行
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 - 来源：`penn-state-maple-syrup-production`
@@ -460,13 +512,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：废纤维素滤纸
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量弃置滤纸质量；未产生时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 
@@ -474,13 +528,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：废聚酯滤布
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量弃置滤布并分摊至记录服务量；未产生时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_release`
 
@@ -488,13 +544,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：枫加工废水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量或质量平衡得到的过程废水，不含单列清洗废水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 
@@ -502,13 +560,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：不合格枫糖浆
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量不合格枫糖浆；仅在产品族 B 生产糖浆时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 
@@ -516,13 +576,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：不合格枫糖
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量不合格固体枫糖；仅在产品族 B 包含结晶和固体糖整理时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
 
@@ -532,13 +594,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 1 kg 枫产品产出。
+
 - 选定流：排入空气的水蒸气
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：由计量树汁、产品、液体废物和留存水的质量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 枫产品产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_route_b_operations`
 
@@ -552,12 +616,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：天然气
 - 流属性/单位：能量 / MJ
 - 数量规则：计量数量按有记录的低位热值换算；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_heat`
@@ -566,12 +632,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：液化石油气
 - 流属性/单位：能量 / MJ
 - 数量规则：计量数量按有记录的低位热值换算；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_heat`
@@ -580,12 +648,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：馏分燃料油
 - 流属性/单位：能量 / MJ
 - 数量规则：计量数量按有记录的低位热值换算；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_heat`
@@ -595,12 +665,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：燃料木材
 - 流属性/单位：能量 / MJ
 - 数量规则：计量干基或入炉质量并按有记录的水分和低位热值换算；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_heat`
@@ -610,13 +682,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：锅炉给水
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量进入现场产汽的补水；直接干热时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_heat`
 
@@ -624,13 +698,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：计量燃烧器、风机、泵、给料和控制用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_heat`
 
@@ -646,13 +722,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每报告期。
+
 - 选定流：现场锅炉蒸汽
 - 流属性/单位：能量 / MJ
 - 数量规则：计量输送蒸汽能量；只产生直接热时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每报告期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_and_heat`
 
@@ -660,13 +738,15 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每报告期。
+
 - 选定流：现场燃烧产生的热能
 - 流属性/单位：能量 / MJ
 - 数量规则：计量或按效率计算输送有用热；只转移计量蒸汽时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每报告期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_fuel_and_heat`
 
@@ -676,12 +756,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：锅炉木灰
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量送往声明处理去向的灰；不使用燃料木材时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -692,12 +774,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：排入空气的化石二氧化碳
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按每种化石燃料能量输入和适用排放因子分别计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ipcc-2006-stationary-combustion`
@@ -706,12 +790,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：排入空气的生物源二氧化碳
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按燃料木材能量和适用排放因子单独计算；不使用木材时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ipcc-2006-stationary-combustion`
@@ -720,12 +806,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：排入空气的甲烷
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：汇总由各燃烧燃料和技术因子分别计算的甲烷排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ipcc-2006-stationary-combustion`
@@ -734,12 +822,14 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+原始记录基准　每 MJ 输送有用热或每 kg 输送蒸汽。
+
 - 选定流：排入空气的氧化亚氮
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：汇总由各燃烧燃料和技术因子分别计算的氧化亚氮排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 MJ 输送有用热或每 kg 输送蒸汽
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`ipcc-2006-stationary-combustion`
@@ -759,7 +849,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于选定路线的清洗消毒用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -773,7 +863,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量配制产品质量和浓度；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -787,7 +877,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量配制产品质量和浓度；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -801,7 +891,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量原位清洗泵及消毒设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -815,7 +905,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量消毒用蒸汽；未使用时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -839,7 +929,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放或按进水质量平衡计算，与枫加工废水分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning`
@@ -853,7 +943,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量湿质量并记录固形物和处理去向；场外处理且无污泥离开前景时不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -875,7 +965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转入包装质量；仅适用于产品族 A
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -889,7 +979,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转入包装质量；仅适用于产品族 B 糖浆
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -903,7 +993,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转入包装质量；仅适用于产品族 B 固体糖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -917,7 +1007,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -931,7 +1021,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -945,7 +1035,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -959,7 +1049,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -973,7 +1063,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -987,7 +1077,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量购入质量并分摊至放行单位；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1001,7 +1091,7 @@ sync_with: pcr.en-US.md
 - 数量规则：封盖计数乘核验单件质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1015,7 +1105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：封盖计数乘核验单件质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1029,7 +1119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：标签计数乘核验单件质量；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1043,7 +1133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：购入纸箱质量按包装放行单位分摊；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1057,7 +1147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量薄膜质量并按托盘放行产品分摊；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1071,7 +1161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：购入或池化托盘质量按有记录周转次数和放行产品分摊；未使用时不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -1085,7 +1175,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量灌装、封口、贴标和码垛用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -1107,7 +1197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量净放行产品；仅适用于产品族 A
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考数量 1 kg
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1116,12 +1206,16 @@ sync_with: pcr.en-US.md
 
 本卡记录规定路线条件下该项具名原子交换。
 
+计量依据　计量净放行产品；仅适用于产品族 B 糖浆。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：枫糖浆
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：计量净放行产品；仅适用于产品族 B 糖浆
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考数量 1 kg
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1136,7 +1230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量净放行产品；仅适用于产品族 B 固体糖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考数量 1 kg
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1153,7 +1247,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量灌装、封口、检验和换线时未回收的产品族 A 产品损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1167,7 +1261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量灌装、封口、检验和换线时未回收的枫糖浆损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1181,7 +1275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量灌装、封口、检验和换线时未回收的固体枫糖损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1195,7 +1289,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用或破损玻璃包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1209,7 +1303,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用 PET 包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1223,7 +1317,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用 HDPE 包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1237,7 +1331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用罐和封盖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1251,7 +1345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用食品用牛皮纸袋
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1265,7 +1359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用纸标签
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1279,7 +1373,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用瓦楞纸板箱
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1293,7 +1387,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量送往声明去向的拒用袋和缠绕膜
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_release`
@@ -1307,7 +1401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量离开复用池送处理的托盘并分摊至选定产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_release`
@@ -1329,13 +1423,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_a_bom` | `route_a_formulation` | 产品族 A 各配料 | 配方和收货记录 | 配料身份、供应商、批号、验收质量、加入质量、配方代码 | 核对受控配方、秤单和库存领用 | kg | 每批 | 完整声明报告期 | 各配方场址和产品 | 各配料分别汇总后除以合格配方产出 | 校准秤记录、配方批准、供应商规格、库存核对 |
-| `cp_route_a_operations` | `route_a_formulation` | 水、电、蒸汽、热和产出 | 计量及批记录 | 表计起止、批号、干燥状态、进出质量、水分、拒收品 | 分表计量或按有记录物理驱动量分配 | kg、kWh、MJ | 每批或计量区间 | 完整声明报告期 | 各配方线 | 只汇总同一声明产品和路线批次 | 表计校准、批记录、水分检验、分配工作表 |
-| `cp_route_b_operations` | `route_b_maple_processing` | 树汁、过滤材料、公用工程和枫产品 | 秤、表计和过程记录 | 树汁质量、初末可溶性固形物、RO 状态、过滤介质、蒸发产出、结晶状态、糖浆/糖质量 | 适用时直接计量并使用密度计/折光仪和设备日志 | kg、kWh、MJ | 每次熬煮或每批 | 完整声明枫糖生产期 | 各糖舍和技术路线 | 只汇总等效糖浆或固体糖路线 | 仪器校准、熬煮记录、过滤记录、产品放行记录 |
-| `cp_fuel_and_heat` | `onsite_heat_generation` | 各燃料和输送热/蒸汽 | 发票、储罐、秤、水分和表计记录 | 燃料身份、质量或体积、密度、水分、低位热值、蒸汽/热输送 | 核对购入量和库存变化；各燃料分别换算 | kg、m3、MJ、kWh | 每次交付和报告区间 | 完整声明报告期 | 各燃烧装置 | 各燃料能量分别计算后才汇总输送能量 | 发票、罐/秤校准、热值来源、锅炉表计、效率证据 |
-| `cp_cleaning` | `equipment_cleaning` | 水、清洗剂、能源和废水 | 原位清洗和消毒日志 | 服务路线、水、化学品、浓度、电、蒸汽、排放 | 计量、称量或采用经验证投加记录 | kg、kWh、MJ | 每次清洗 | 完整声明报告期 | 各共享或专用清洗系统 | 优先直接归属，否则使用声明物理分配量 | 清洗日志、投加校准、化学品规格、排放表计 |
-| `cp_packaging` | `packaging` | 各包装组件和包装用电 | 采购、规格、计数和产线记录 | 材料身份、单件质量、使用件数、拒用量、复用次数、电力 | 核验组件质量并核对采购、库存和包装单位 | kg、件、kWh | 每包装批及报告区间 | 完整声明报告期 | 各包装线和产品 | 各组件分别计算至每 kg 净放行产品 | 供应商规格、抽样称重、库存核对、产线表计 |
-| `cp_waste_and_release` | all | 产品、损失、残渣、废水、污泥、灰和包装废物 | 秤量、排放、处理和放行记录 | 流身份、湿质量、适用时干固体、去向、放行产品质量 | 分别称量或计量各流并进行质量平衡核对 | kg | 每批或每次废物转移 | 完整声明报告期 | 各场址和产品 | 按物理身份和去向保持分流 | 秤/表计校准、废物转移单、产品放行、质量平衡表 |
+| `cp_route_a_bom` | `route_a_formulation` | 产品族 A 各配料 | 配方和收货记录 | 配料身份、供应商、批号、验收质量、加入质量、配方代码 | 核对受控配方、秤单和库存领用。各配料分别汇总后除以合格配方产出 | kg | 每批 | 完整声明报告期 | 各配方场址和产品 | 每 1 kg 参考流 | 校准秤记录、配方批准、供应商规格、库存核对 |
+| `cp_route_a_operations` | `route_a_formulation` | 水、电、蒸汽、热和产出 | 计量及批记录 | 表计起止、批号、干燥状态、进出质量、水分、拒收品 | 分表计量或按有记录物理驱动量分配。只汇总同一声明产品和路线批次 | kg、kWh、MJ | 每批或计量区间 | 完整声明报告期 | 各配方线 | 每 1 kg 参考流 | 表计校准、批记录、水分检验、分配工作表 |
+| `cp_route_b_operations` | `route_b_maple_processing` | 树汁、过滤材料、公用工程和枫产品 | 秤、表计和过程记录 | 树汁质量、初末可溶性固形物、RO 状态、过滤介质、蒸发产出、结晶状态、糖浆/糖质量 | 适用时直接计量并使用密度计/折光仪和设备日志。只汇总等效糖浆或固体糖路线 | kg、kWh、MJ | 每次熬煮或每批 | 完整声明枫糖生产期 | 各糖舍和技术路线 | 每 1 kg 参考流 | 仪器校准、熬煮记录、过滤记录、产品放行记录 |
+| `cp_fuel_and_heat` | `onsite_heat_generation` | 各燃料和输送热/蒸汽 | 发票、储罐、秤、水分和表计记录 | 燃料身份、质量或体积、密度、水分、低位热值、蒸汽/热输送 | 核对购入量和库存变化；各燃料分别换算。各燃料能量分别计算后才汇总输送能量 | kg、m3、MJ、kWh | 每次交付和报告区间 | 完整声明报告期 | 各燃烧装置 | 每 1 kg 参考流 | 发票、罐/秤校准、热值来源、锅炉表计、效率证据 |
+| `cp_cleaning` | `equipment_cleaning` | 水、清洗剂、能源和废水 | 原位清洗和消毒日志 | 服务路线、水、化学品、浓度、电、蒸汽、排放 | 计量、称量或采用经验证投加记录。优先直接归属，否则使用声明物理分配量 | kg、kWh、MJ | 每次清洗 | 完整声明报告期 | 各共享或专用清洗系统 | 每 1 kg 参考流 | 清洗日志、投加校准、化学品规格、排放表计 |
+| `cp_packaging` | `packaging` | 各包装组件和包装用电 | 采购、规格、计数和产线记录 | 材料身份、单件质量、使用件数、拒用量、复用次数、电力 | 核验组件质量并核对采购、库存和包装单位。各组件分别计算至每 kg 净放行产品 | kg、件、kWh | 每包装批及报告区间 | 完整声明报告期 | 各包装线和产品 | 每 1 kg 参考流 | 供应商规格、抽样称重、库存核对、产线表计 |
+| `cp_waste_and_release` | all | 产品、损失、残渣、废水、污泥、灰和包装废物 | 秤量、排放、处理和放行记录 | 流身份、湿质量、适用时干固体、去向、放行产品质量 | 分别称量或计量各流并进行质量平衡核对。按物理身份和去向保持分流 | kg | 每批或每次废物转移 | 完整声明报告期 | 各场址和产品 | 每 1 kg 参考流 | 秤/表计校准、废物转移单、产品放行、质量平衡表 |
 
 ### 计算规则
 
@@ -1346,6 +1440,8 @@ sync_with: pcr.en-US.md
 | `calc_combustion_emissions` | CO2、CH4 和 N2O | 各气体各燃料排放 = 燃料能量 × 适用燃料/技术排放因子；保留燃料分项后才汇总 | 各燃料 MJ、各气体各燃料排放因子 | kg 化石 CO2、kg 生物源 CO2、kg CH4、kg N2O | `ipcc-2006-stationary-combustion` |
 | `calc_mass_balance` | 各选定路线 | 质量平衡差 = 总计量质量投入 - 产品 - 分别计量废物 - 废水 - 已计蒸发水或留存水；调查未解释差值 | 配料或树汁、水、产品、废物、废水、水蒸气 | 路线质量平衡残差 |  |
 | `calc_packaging_mass` | 各包装组件 | 组件质量 = 核验单件质量 × 使用件数，适用时按有记录复用次数调整 | 单件质量、使用件数、复用次数、放行产品 | 每 1 kg 产品的组件 kg | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | B 类枫糖浆取 `packaged_maple_syrup`，B 类固体枫糖取 `packaged_maple_sugar`，A 类配制糖取 `packaged_formulated_sugar`。仅计量放行产品的净含量。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

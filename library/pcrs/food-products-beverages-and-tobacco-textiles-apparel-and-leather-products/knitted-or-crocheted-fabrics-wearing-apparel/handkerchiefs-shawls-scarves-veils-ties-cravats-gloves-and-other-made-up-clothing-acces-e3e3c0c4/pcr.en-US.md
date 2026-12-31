@@ -37,11 +37,11 @@ Each applicable material, utility, waste and direct emission shall be represente
 | How much | 1 kg net conforming product, excluding sale and transport packaging mass |
 | How well | Factory-gate product meeting the declared accessory or part type, dimensions or size, fibre composition, textile construction, component design, finish, trim and quality specification |
 | How long or cycle | One completed production batch or declared representative production period ending at factory-gate release |
-| reference_flow_link | reference_accessory_or_part_output |
+| reference_flow_link | `reference_accessory_or_part_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Handkerchiefs, shawls, scarves, veils, ties, cravats, gloves and other made-up clothing accessories, of textile fabric, not knitted or crocheted; parts of garments or of clothing accessories, of textile fabric, not knitted or crocheted n.e.c. `4cbb1b61-4222-4c6b-8eb2-3e6622e784c7` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -109,7 +109,7 @@ Record cotton woven fabric issued for handkerchiefs, scarves, gloves, parts or o
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -124,7 +124,7 @@ Record the actual silk woven fabric issued for a declared shawl, scarf, tie, vei
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -139,7 +139,7 @@ Record polyester woven fabric only for the declared polyester portion of the pro
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -154,7 +154,7 @@ Record wool woven fabric when it forms a declared shawl, scarf, glove or other c
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -169,7 +169,7 @@ Record the declared viscose, modal or lyocell woven portion represented by this 
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -184,7 +184,7 @@ Record polyester nonwoven interlining used in ties, cravats, collars, cuffs or o
 - Amount rule: measured issued mass minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -194,13 +194,15 @@ Record polyester nonwoven interlining used in ties, cravats, collars, cuffs or o
 
 Record electricity delivered to marker, spreading, die-cutting, blade-cutting and directly associated extraction equipment.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Electricity supplied to textile cutting equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: measured process electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `afw-pefcr-3-1`
@@ -217,13 +219,15 @@ Record electricity delivered to marker, spreading, die-cutting, blade-cutting an
 
 Record the internal transfer of accepted cut components to edge making, sewing and assembly.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Cut woven clothing-accessory components
 - Flow property / unit: Mass / kg
 - Amount rule: calculated fabric and interlining inputs minus unused returns, material-specific offcuts and cutting rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -234,13 +238,15 @@ Record the internal transfer of accepted cut components to edge making, sewing a
 
 Keep cotton woven offcuts separate from other fibre compositions and record their treatment destination.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Cotton woven fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured cotton woven offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -249,13 +255,15 @@ Keep cotton woven offcuts separate from other fibre compositions and record thei
 
 Keep silk woven offcuts separate when silk fabric is used and record their treatment destination.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Silk woven fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured silk woven offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -264,13 +272,15 @@ Keep silk woven offcuts separate when silk fabric is used and record their treat
 
 Keep polyester woven offcuts separate from cotton, silk, wool and viscose offcuts.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Polyester woven fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured polyester woven offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -279,13 +289,15 @@ Keep polyester woven offcuts separate from cotton, silk, wool and viscose offcut
 
 Keep wool woven offcuts separate when wool fabric is used and record their destination.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Wool woven fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured wool woven offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -294,13 +306,15 @@ Keep wool woven offcuts separate when wool fabric is used and record their desti
 
 Keep viscose-family woven offcuts separate when this material is used.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Viscose woven fabric offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured viscose woven offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -309,13 +323,15 @@ Keep viscose-family woven offcuts separate when this material is used.
 
 Keep polyester nonwoven interlining offcuts separate from woven-fabric offcuts.
 
+Source basis — per kg cut components produced.
+
 - Selected flow: Polyester nonwoven interlining offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured polyester interlining offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cut components produced
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
 - Sources: `afw-pefcr-3-1`
@@ -332,13 +348,15 @@ Keep polyester nonwoven interlining offcuts separate from woven-fabric offcuts.
 
 Record the accepted component mass transferred internally from `p1_cutting` to assembly.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Cut woven clothing-accessory components
 - Flow property / unit: Mass / kg
 - Amount rule: equal to the recorded `cut_accessory_components_output` transferred to assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `afw-pefcr-3-1`
@@ -347,13 +365,15 @@ Record the accepted component mass transferred internally from `p1_cutting` to a
 
 Record polyester thread issued and consumed for hemming, seaming, edge making or component attachment when present in the BOM.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -362,13 +382,15 @@ Record polyester thread issued and consumed for hemming, seaming, edge making or
 
 Record cotton sewing thread separately from polyester thread when it occurs in the product BOM.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Cotton sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue minus documented unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -377,13 +399,15 @@ Record cotton sewing thread separately from polyester thread when it occurs in t
 
 Record metal press fasteners when used; every other metal clasp, hook or buckle requires its own atomic row.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Metal press fastener
 - Flow property / unit: Mass / kg
 - Amount rule: counted fasteners multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -392,13 +416,15 @@ Record metal press fasteners when used; every other metal clasp, hook or buckle 
 
 Record plastic snap fasteners separately from metal press fasteners when used; other plastic fastener types require their own rows.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Plastic snap fastener
 - Flow property / unit: Mass / kg
 - Amount rule: counted fasteners multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -407,13 +433,15 @@ Record plastic snap fasteners separately from metal press fasteners when used; o
 
 Record elastic tape or narrow elastic fabric used in gloves or another declared accessory or garment part.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Elastic narrow fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued length multiplied by verified linear mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -422,13 +450,15 @@ Record elastic tape or narrow elastic fabric used in gloves or another declared 
 
 Record a sewn-in woven textile label separately from paperboard hangtags and packaging.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Woven textile label
 - Flow property / unit: Mass / kg
 - Amount rule: counted labels multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials`
 - Sources: `afw-pefcr-3-1`
@@ -437,13 +467,15 @@ Record a sewn-in woven textile label separately from paperboard hangtags and pac
 
 Record electricity used by sewing, overlocking, hemming, fusing, attaching and directly associated assembly equipment.
 
+Source basis — per item assembled and converted to 1 kg net product.
+
 - Selected flow: Electricity supplied to textile accessory assembly equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: measured process electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per item assembled and converted to 1 kg net product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `afw-pefcr-3-1`
@@ -460,13 +492,15 @@ Record electricity used by sewing, overlocking, hemming, fusing, attaching and d
 
 Record the internal transfer of an accepted sewn or otherwise assembled product before final finishing and quality release.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Assembled woven clothing accessory or garment part
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted assembly output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `afw-pefcr-3-1`
@@ -477,13 +511,15 @@ Record the internal transfer of an accepted sewn or otherwise assembled product 
 
 Record polyester thread ends and unusable polyester sewing thread separately from cotton thread and fabric offcuts.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Polyester sewing thread offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured polyester sewing thread waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `afw-pefcr-3-1`
@@ -492,13 +528,15 @@ Record polyester thread ends and unusable polyester sewing thread separately fro
 
 Record cotton thread ends and unusable cotton sewing thread separately when cotton thread is used.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Cotton sewing thread offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured cotton sewing thread waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources: `afw-pefcr-3-1`
@@ -507,13 +545,15 @@ Record cotton thread ends and unusable cotton sewing thread separately when cott
 
 Record irreparable assembly rejects; repairable units remain rework-in-process and are not waste.
 
+Source basis — per kg assembled accessory or part output.
+
 - Selected flow: Rejected woven clothing accessories or garment parts
 - Flow property / unit: Mass / kg
 - Amount rule: measured irreparable reject mass leaving assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled accessory or part output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_and_rework`
 - Sources: `afw-pefcr-3-1`
@@ -530,13 +570,15 @@ Record irreparable assembly rejects; repairable units remain rework-in-process a
 
 Record the accepted assembled product transferred from `p2_assembly` to applicable finishing and inspection.
 
+Source basis — per kg conforming unpackaged output.
+
 - Selected flow: Assembled woven clothing accessory or garment part
 - Flow property / unit: Mass / kg
 - Amount rule: equal to accepted `assembled_accessory_or_part_output` transferred to finishing and inspection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unpackaged output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `afw-pefcr-3-1`
@@ -545,13 +587,15 @@ Record the accepted assembled product transferred from `p2_assembly` to applicab
 
 Record electricity for inspection, pressing, drying and other finishing equipment that actually operates at the reporting site.
 
+Source basis — per kg conforming unpackaged output.
+
 - Selected flow: Electricity supplied to textile accessory finishing equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: measured process electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unpackaged output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
 - Sources: `afw-pefcr-3-1`
@@ -560,13 +604,15 @@ Record electricity for inspection, pressing, drying and other finishing equipmen
 
 Record purchased steam separately when used for pressing, drying or finishing; on-site steam generation requires a separate support process with atomic fuel and emission exchanges.
 
+Source basis — per kg conforming unpackaged output.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplier steam delivered to applicable finishing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming unpackaged output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `afw-pefcr-3-1`; `eu-textiles-bat-2022-2508`
@@ -575,13 +621,15 @@ Record purchased steam separately when used for pressing, drying or finishing; o
 
 Record supplied process water only when product washing or another wet finishing route is performed on site.
 
+Source basis — per kg wet-finished output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured water supplied to the declared wet finishing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg wet-finished output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `afw-pefcr-3-1`; `eu-textiles-bat-2022-2508`
@@ -590,13 +638,15 @@ Record supplied process water only when product washing or another wet finishing
 
 Record this specific detergent only when used in product washing; every other chemical shall have its own atomic row.
 
+Source basis — per kg wet-finished output.
+
 - Selected flow: Non-ionic textile detergent
 - Flow property / unit: Mass / kg
 - Amount rule: measured chemical issue to the declared washing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg wet-finished output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -613,13 +663,15 @@ Record this specific detergent only when used in product washing; every other ch
 
 Record conforming product after applicable finishing, inspection and documented rework and before sale packaging.
 
+Source basis — per kg conforming unpackaged output.
+
 - Selected flow: Finished unpackaged woven clothing accessory or garment part
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming net output mass released to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unpackaged output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `afw-pefcr-3-1`
@@ -630,13 +682,15 @@ Record conforming product after applicable finishing, inspection and documented 
 
 Record wastewater only for an on-site wet route and keep it separate from solid residues and rejected products.
 
+Source basis — per kg wet-finished output.
+
 - Selected flow: Textile accessory finishing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharged wastewater mass or documented water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg wet-finished output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_and_qc`
 - Sources: `eu-textiles-bat-2022-2508`
@@ -645,13 +699,15 @@ Record wastewater only for an on-site wet route and keep it separate from solid 
 
 Record irreparable rejects from finishing or final inspection separately from rework returned to the process.
 
+Source basis — per kg conforming unpackaged output.
+
 - Selected flow: Rejected finished woven clothing accessories or garment parts
 - Flow property / unit: Mass / kg
 - Amount rule: measured irreparable reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming unpackaged output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_and_rework`
 - Sources: `afw-pefcr-3-1`
@@ -673,7 +729,7 @@ Record the conforming unpackaged product transferred internally from `p3_finishi
 - Amount rule: equal to conforming product mass released to packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_release`
@@ -688,7 +744,7 @@ Record the mass of individual LDPE bags or wrapping film applied to the product 
 - Amount rule: counted packaging pieces multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_release`
@@ -703,7 +759,7 @@ Record paperboard hangtags separately from sewn-in textile labels.
 - Amount rule: counted hangtags multiplied by verified unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_release`
@@ -718,7 +774,7 @@ Record the allocated mass of corrugated board transport cartons leaving the fact
 - Amount rule: carton count multiplied by verified empty carton mass and allocated by contained net product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_release`
@@ -733,7 +789,7 @@ Record electricity for labelling, sealing, folding and packing equipment used fo
 - Amount rule: measured process electricity or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -751,12 +807,14 @@ Record electricity for labelling, sealing, folding and packing equipment used fo
 
 This is the only reference product output and its amount excludes every packaging component.
 
+Output measurement — exactly 1 kg net conforming product.
+
 - Selected flow: Handkerchiefs, shawls, scarves, veils, ties, cravats, gloves and other made-up clothing accessories, of textile fabric, not knitted or crocheted; parts of garments or of clothing accessories, of textile fabric, not knitted or crocheted n.e.c. `4cbb1b61-4222-4c6b-8eb2-3e6622e784c7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_and_release`
@@ -773,7 +831,7 @@ Record rejected bags and film trim generated during packaging as one specific po
 - Amount rule: measured LDPE packaging scrap mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release`
@@ -788,7 +846,7 @@ Record rejected or trimmed paperboard hangtag material separately from corrugate
 - Amount rule: measured paperboard scrap mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release`
@@ -803,7 +861,7 @@ Record unusable corrugated board generated during carton preparation as a separa
 - Amount rule: measured corrugated board scrap mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_release`
@@ -828,13 +886,13 @@ Record unusable corrugated board generated during carton preparation as a separa
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `p1_cutting`, `p2_assembly` | fabrics, interlining, thread and trims | BOM, stock issue, return, count and purchase records | product subtype; material identity; composition; supplier; lot; issued mass, length or count; unused return; unit mass or linear mass | reconcile the approved product BOM with warehouse issue and return records | kg, item, m | each batch | representative current production period | all reporting-factory stores and lines in scope | sum net issued amount by atomic material and normalize to conforming net output | approved BOM; supplier specification; calibrated scale record; stock reconciliation |
-| `cp_cutting_mass_balance` | `p1_cutting` | cut components and composition-specific offcuts | lay, marker, pattern, cut-output and waste records | input and return mass by material; accepted component mass; offcut mass; cutting reject mass | weigh material inputs, accepted components and segregated offcuts for the same batch | kg | each batch | representative current production period | all cutting operations in scope | reconcile each material input to unused returns, accepted components, offcuts and rejects | marker or pattern record; calibrated scale record; waste ticket; signed batch reconciliation |
-| `cp_assembly_records` | `p2_assembly` | assembled products, trims and assembly losses | production-line and material-consumption records | item count; net mass per item; accepted output mass; thread issue and return; trim counts; rejects | reconcile line output with component and trim records | kg, item | each batch or shift | representative current production period | all assembly lines in scope | aggregate by subtype and route, then convert unit-based activity to 1 kg net output | production log; BOM; quality disposition; calibrated scale record |
-| `cp_process_electricity` | `p1_cutting`, `p2_assembly`, `p3_finishing_qc`, `p4_packaging` | process electricity | meter, equipment and operating-time records | meter start and end; equipment identifier; rated or measured power; operating time; products processed; downtime | sub-meter directly or calculate power multiplied by operating time | kWh | batch, shift or meter interval | representative current production period | all included equipment and shared services | subtract documented non-production load and allocate by the approved process rule | meter certificate; bill reconciliation; equipment plate; operating log |
-| `cp_finishing_and_qc` | `p3_finishing_qc` | finishing inputs, outputs and wastewater | route, recipe, meter, batch, quality and discharge records | finishing route; input mass; electricity; steam; water; each chemical; output mass; wastewater; rework; rejects | collect only for operations actually performed and reconcile each wet batch separately | kg, kWh | each finishing batch | representative current production period | all included finishing and inspection operations | aggregate separately by finishing route before normalization | route sheet; batch recipe; meter record; chemical issue; discharge record; inspection report |
-| `cp_quality_and_rework` | `p2_assembly`, `p3_finishing_qc` | rejects and rework | defect and disposition records | defect code; item count; mass; repair action; re-entry process; final disposition | track each failed unit to completed rework or waste exit | item, kg | each batch | representative current production period | all included assembly and finishing lines | count rework once and exclude recovered rework from waste | quality report; rework traveller; waste transfer ticket |
-| `cp_packaging_and_release` | `p4_packaging` | packaging and reference output | packing specification, issue, count, mass and release records | product count; product net mass; packaging type; piece count; unit mass; packaging scrap; released mass | reconcile packaging material issue with packed-product release | kg, item | each batch | representative current production period | all packaging lines and factory-gate releases | allocate grouped cartons by contained net product mass and normalize packaging separately to 1 kg product | packing specification; scale record; warehouse release; scrap record |
+| `cp_bom_materials` | `p1_cutting`, `p2_assembly` | fabrics, interlining, thread and trims | BOM, stock issue, return, count and purchase records | product subtype; material identity; composition; supplier; lot; issued mass, length or count; unused return; unit mass or linear mass | reconcile the approved product BOM with warehouse issue and return records. sum net issued amount by atomic material and normalize to conforming net output | kg, item, m | each batch | representative current production period | all reporting-factory stores and lines in scope | per 1 kg reference flow | approved BOM; supplier specification; calibrated scale record; stock reconciliation |
+| `cp_cutting_mass_balance` | `p1_cutting` | cut components and composition-specific offcuts | lay, marker, pattern, cut-output and waste records | input and return mass by material; accepted component mass; offcut mass; cutting reject mass | weigh material inputs, accepted components and segregated offcuts for the same batch. reconcile each material input to unused returns, accepted components, offcuts and rejects | kg | each batch | representative current production period | all cutting operations in scope | per 1 kg reference flow | marker or pattern record; calibrated scale record; waste ticket; signed batch reconciliation |
+| `cp_assembly_records` | `p2_assembly` | assembled products, trims and assembly losses | production-line and material-consumption records | item count; net mass per item; accepted output mass; thread issue and return; trim counts; rejects | reconcile line output with component and trim records. aggregate by subtype and route, then convert unit-based activity to 1 kg net output | kg, item | each batch or shift | representative current production period | all assembly lines in scope | per 1 kg reference flow | production log; BOM; quality disposition; calibrated scale record |
+| `cp_process_electricity` | `p1_cutting`, `p2_assembly`, `p3_finishing_qc`, `p4_packaging` | process electricity | meter, equipment and operating-time records | meter start and end; equipment identifier; rated or measured power; operating time; products processed; downtime | sub-meter directly or calculate power multiplied by operating time. subtract documented non-production load and allocate by the approved process rule | kWh | batch, shift or meter interval | representative current production period | all included equipment and shared services | per 1 kg reference flow | meter certificate; bill reconciliation; equipment plate; operating log |
+| `cp_finishing_and_qc` | `p3_finishing_qc` | finishing inputs, outputs and wastewater | route, recipe, meter, batch, quality and discharge records | finishing route; input mass; electricity; steam; water; each chemical; output mass; wastewater; rework; rejects | collect only for operations actually performed and reconcile each wet batch separately. aggregate separately by finishing route before normalization | kg, kWh | each finishing batch | representative current production period | all included finishing and inspection operations | per 1 kg reference flow | route sheet; batch recipe; meter record; chemical issue; discharge record; inspection report |
+| `cp_quality_and_rework` | `p2_assembly`, `p3_finishing_qc` | rejects and rework | defect and disposition records | defect code; item count; mass; repair action; re-entry process; final disposition | track each failed unit to completed rework or waste exit. count rework once and exclude recovered rework from waste | item, kg | each batch | representative current production period | all included assembly and finishing lines | per 1 kg reference flow | quality report; rework traveller; waste transfer ticket |
+| `cp_packaging_and_release` | `p4_packaging` | packaging and reference output | packing specification, issue, count, mass and release records | product count; product net mass; packaging type; piece count; unit mass; packaging scrap; released mass | reconcile packaging material issue with packed-product release. allocate grouped cartons by contained net product mass and normalize packaging separately to 1 kg product | kg, item | each batch | representative current production period | all packaging lines and factory-gate releases | per 1 kg reference flow | packing specification; scale record; warehouse release; scrap record |
 
 ### Calculation Rules
 
@@ -846,6 +904,7 @@ Record unusable corrugated board generated during carton preparation as a separa
 | `calc_unit_to_mass` | sewing and assembly | burden per kg = total assembly burden / accepted item count / measured net mass per accepted item. | assembly burden; accepted item count; net mass per item | assembly burden per 1 kg reference flow | `afw-pefcr-3-1` |
 | `calc_shared_electricity` | shared electrical equipment | assigned electricity = total metered electricity × product-specific operating-time × equipment-power term / sum of all operating-time × equipment-power terms. | meter total; equipment time; equipment power | kWh assigned to product | `afw-pefcr-3-1` |
 | `calc_packaging_mass` | grouped packaging | packaging per kg = packaging piece count × verified unit mass / contained net product mass. | piece count; unit mass; contained net product mass | kg packaging per kg net product | `afw-pefcr-3-1` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ Upstream production of steel, polymers, chemicals, water, and electricity is rep
 | How much | 1 kg net saleable unpackaged product at the factory gate |
 | How well | Conforms to the manufacturer's released specification for the declared product form, dimensions, blade geometry, material grade, coating state, and assembly state |
 | How long or cycle | One completed manufacturing campaign to factory-gate release; no use-life or replacement credit is included |
-| reference_flow_link | The reference amount and product-flow object below represent the same net saleable output |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Razors and razor blades (including razor blade blanks in strips) `6c5d6033-a2c9-40f0-bc7d-077549573ace` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Upstream production of steel, polymers, chemicals, water, and electricity is rep
 | Required qualifiers | product form; blade count where applicable; blade alloy and grade; blank, sharpened or assembled state; coating material and coating state; housing or handle inclusion and polymer; recycled content; manufacturing geography; production period; net dry mass basis; factory-gate definition |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The reference amount and product-flow object below represent the same net saleable output
 
 ## 4. Measurement and Unit Rules
 
@@ -98,7 +100,7 @@ Purchased cold-rolled martensitic stainless-steel strip enters forming, heat tre
 - Amount rule: measured received mass consumed by the included production campaign, net of unchanged returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blade_steel_strip`
@@ -113,7 +115,7 @@ Purchased electricity supplies forming, electric heat treatment, grinding, clean
 - Amount rule: metered purchased electricity attributable to the included campaign, converted from kWh where necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_electricity`
@@ -128,7 +130,7 @@ Process water crosses the boundary for aqueous cleaning, rinsing, cooling, and P
 - Amount rule: measured make-up process water supplied to the included campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -143,7 +145,7 @@ Sodium hydroxide is recorded only when an alkaline cleaning bath is used. Report
 - Amount rule: as-received cleaning-solution mass multiplied by batch-specific sodium-hydroxide mass fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product; not applicable when no sodium-hydroxide cleaner is used
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sodium_hydroxide`
@@ -158,7 +160,7 @@ PTFE resin crosses the boundary only for a declared fluoropolymer low-friction b
 - Amount rule: as-applied dispersion mass multiplied by batch-specific PTFE solids fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product; not applicable for products without PTFE coating
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ptfe_resin`
@@ -173,7 +175,7 @@ Polypropylene enters injection moulding only when it is the declared razor or ca
 - Amount rule: measured polypropylene resin charged to housing moulding, net of verified internal regrind returned within the same campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product; not applicable for blade-only products or non-polypropylene housings
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polypropylene`
@@ -191,12 +193,14 @@ Polypropylene enters injection moulding only when it is the declared razor or ca
 
 Only conforming unpackaged product released at the factory gate is reference output. Rejects, retained samples, rework awaiting release, and packaging are excluded from this mass.
 
+Output measurement — measured net saleable output normalized to exactly 1 kg reference product.
+
 - Selected flow: Razors and razor blades (including razor blade blanks in strips) `6c5d6033-a2c9-40f0-bc7d-077549573ace`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net saleable output normalized to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_product_output`
@@ -213,7 +217,7 @@ Segregated steel offcuts, punched skeletons, trimming losses, and rejected steel
 - Amount rule: measured steel scrap leaving the campaign after deducting verified internal remelt or direct reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postindustrial_steel_scrap`
@@ -228,7 +232,7 @@ Spent aqueous cleaning and rinsing water leaving the foreground process for trea
 - Amount rule: measured wastewater mass leaving the included campaign, or volume converted using documented density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -243,7 +247,7 @@ Dry dust collected from blade-edge grinding, honing, and associated filtration i
 - Amount rule: measured dry captured dust leaving the included campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_dust`
@@ -258,7 +262,7 @@ Segregated polypropylene runners, sprues, trim, purge, and rejected mouldings le
 - Amount rule: measured polypropylene waste leaving the campaign after deducting verified internal regrind
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product; not applicable for blade-only products or non-polypropylene housings
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polypropylene_waste`
@@ -277,21 +281,23 @@ Segregated polypropylene runners, sprues, trim, purge, and rejected mouldings le
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_blade_steel_strip` | `razor_product_manufacturing` | Blade-grade stainless-steel strip | receiving, issue, and return record | lot id; supplier; alloy grade; strip thickness; received mass; issued mass; returned mass; recycled content | calibrated scale and inventory reconciliation | kg | per lot and campaign | declared representative production period covering complete campaigns | all included lines at the declared site | sum issued mass minus unchanged returned mass and normalize to released output | scale calibration; supplier certificate; lot traceability; inventory reconciliation |
-| `cp_manufacturing_electricity` | `razor_product_manufacturing` | Manufacturing electricity | meter record | meter id; start and end readings; kWh; covered equipment; allocation driver; downtime | revenue-grade site or submeter | kWh and MJ | per billing interval and campaign where available | declared representative production period covering complete campaigns | all included equipment and auxiliaries | subtract excluded loads, allocate shared load by approved physical driver, convert kWh × 3.6, normalize to released output | meter calibration; one-line diagram; reconciliation to utility invoice |
-| `cp_process_water` | `razor_product_manufacturing` | Process water | meter and water-balance record | source; meter id; make-up volume or mass; recycle volume; discharge volume; density if converted | calibrated water meter or tank mass balance | kg | per meter interval or campaign | declared representative production period covering complete campaigns | all included water-using operations | count boundary make-up once, reconcile intake, recycle, losses and outputs, normalize to released output | meter calibration; water mass balance; treatment log |
-| `cp_sodium_hydroxide` | `razor_product_manufacturing` | Sodium hydroxide active substance | chemical batch and concentration record | batch id; solution mass; NaOH mass fraction; bath make-up; inventory change; disposal | calibrated scale plus certificate or verified titration | kg active NaOH | per batch | declared representative production period covering complete campaigns | included alkaline cleaning baths | sum solution mass × batch concentration, adjust for inventory change, normalize to released output | scale calibration; certificate of analysis or titration; bath log |
-| `cp_ptfe_resin` | `razor_product_manufacturing` | PTFE resin for edge coating | coating batch record | batch id; dispersion mass; PTFE solids fraction; recovered coating; inventory change; coated product mass | calibrated scale plus formulation or certificate | kg dry PTFE | per coating batch | declared representative production period covering complete campaigns | included PTFE coating line | sum dispersion mass × verified solids fraction, subtract recovered unchanged material, normalize to released output | scale calibration; formulation; certificate of analysis; batch log |
-| `cp_polypropylene` | `razor_product_manufacturing` | Polypropylene for razor housing | resin issue and regrind record | lot id; resin grade; virgin mass; external recycled resin mass; internal regrind charged; returned stock; housing output | calibrated hopper or platform scale | kg | per moulding batch | declared representative production period covering complete campaigns | included polypropylene moulding lines | sum externally supplied resin consumed; disclose but do not double-count internal regrind; normalize to released output | scale calibration; supplier certificate; batch genealogy |
+| `cp_blade_steel_strip` | `razor_product_manufacturing` | Blade-grade stainless-steel strip | receiving, issue, and return record | lot id; supplier; alloy grade; strip thickness; received mass; issued mass; returned mass; recycled content | calibrated scale and inventory reconciliation. sum issued mass minus unchanged returned mass and normalize to released output | kg | per lot and campaign | declared representative production period covering complete campaigns | all included lines at the declared site | per 1 kg reference flow | scale calibration; supplier certificate; lot traceability; inventory reconciliation |
+| `cp_manufacturing_electricity` | `razor_product_manufacturing` | Manufacturing electricity | meter record | meter id; start and end readings; kWh; covered equipment; allocation driver; downtime | revenue-grade site or submeter. subtract excluded loads, allocate shared load by approved physical driver, convert kWh × 3.6, normalize to released output | kWh and MJ | per billing interval and campaign where available | declared representative production period covering complete campaigns | all included equipment and auxiliaries | per 1 kg reference flow | meter calibration; one-line diagram; reconciliation to utility invoice |
+| `cp_process_water` | `razor_product_manufacturing` | Process water | meter and water-balance record | source; meter id; make-up volume or mass; recycle volume; discharge volume; density if converted | calibrated water meter or tank mass balance. count boundary make-up once, reconcile intake, recycle, losses and outputs, normalize to released output | kg | per meter interval or campaign | declared representative production period covering complete campaigns | all included water-using operations | per 1 kg reference flow | meter calibration; water mass balance; treatment log |
+| `cp_sodium_hydroxide` | `razor_product_manufacturing` | Sodium hydroxide active substance | chemical batch and concentration record | batch id; solution mass; NaOH mass fraction; bath make-up; inventory change; disposal | calibrated scale plus certificate or verified titration. sum solution mass × batch concentration, adjust for inventory change, normalize to released output | kg active NaOH | per batch | declared representative production period covering complete campaigns | included alkaline cleaning baths | per 1 kg reference flow | scale calibration; certificate of analysis or titration; bath log |
+| `cp_ptfe_resin` | `razor_product_manufacturing` | PTFE resin for edge coating | coating batch record | batch id; dispersion mass; PTFE solids fraction; recovered coating; inventory change; coated product mass | calibrated scale plus formulation or certificate. sum dispersion mass × verified solids fraction, subtract recovered unchanged material, normalize to released output | kg dry PTFE | per coating batch | declared representative production period covering complete campaigns | included PTFE coating line | per 1 kg reference flow | scale calibration; formulation; certificate of analysis; batch log |
+| `cp_polypropylene` | `razor_product_manufacturing` | Polypropylene for razor housing | resin issue and regrind record | lot id; resin grade; virgin mass; external recycled resin mass; internal regrind charged; returned stock; housing output | calibrated hopper or platform scale. sum externally supplied resin consumed; disclose but do not double-count internal regrind; normalize to released output | kg | per moulding batch | declared representative production period covering complete campaigns | included polypropylene moulding lines | per 1 kg reference flow | scale calibration; supplier certificate; batch genealogy |
 | `cp_reference_product_output` | `razor_product_manufacturing` | Net saleable reference product | final release and mass record | product code; product form; blade count; alloy; coating; housing material; gross mass; packaging tare; rejected mass; released mass | calibrated scale linked to lot-release record | kg | per released lot | declared representative production period covering complete campaigns | all included final inspection and release points | sum released net unpackaged mass and normalize all exchanges to 1 kg | scale calibration; release authorization; tare verification; mass reconciliation |
-| `cp_postindustrial_steel_scrap` | `razor_product_manufacturing` | Post-industrial steel scrap | scrap container and dispatch record | container id; alloy where known; gross mass; tare; internal reuse; destination; date | calibrated floor or dispatch scale | kg | per container or dispatch | same period as product output | all included forming, trimming, and rejection points | sum net scrap leaving the boundary, exclude internal reuse, normalize to released output | scale calibration; dispatch ticket; material segregation record |
-| `cp_cleaning_wastewater` | `razor_product_manufacturing` | Cleaning wastewater | effluent meter and treatment record | source operation; volume or mass; density; pH; metals; oil; treatment status; destination | calibrated meter or tank mass balance with representative sampling | kg | continuous or per discharge batch | same period as product output | all included cleaning and rinsing operations | sum effluent leaving the boundary, exclude internal recycle, convert volume only with documented density, normalize to released output | meter calibration; sample chain of custody; laboratory result; water balance |
-| `cp_grinding_dust` | `razor_product_manufacturing` | Captured grinding dust | dust collector clean-out record | collector id; gross mass; tare; moisture; metal content; abrasive content; destination | calibrated scale at each clean-out | kg dry mass | per clean-out | same period as product output | all included dry grinding and filtration systems | sum dry net dust leaving the boundary and normalize to released output | scale calibration; collector log; waste characterization; dispatch ticket |
-| `cp_polypropylene_waste` | `razor_product_manufacturing` | Polypropylene moulding waste | scrap and regrind record | batch id; runners; sprues; purge; rejects; internal regrind; mass leaving; destination | calibrated scale and batch reconciliation | kg | per moulding batch | same period as product output | included polypropylene moulding lines | sum polypropylene waste leaving the boundary after internal regrind, normalize to released output | scale calibration; batch record; waste dispatch ticket |
+| `cp_postindustrial_steel_scrap` | `razor_product_manufacturing` | Post-industrial steel scrap | scrap container and dispatch record | container id; alloy where known; gross mass; tare; internal reuse; destination; date | calibrated floor or dispatch scale. sum net scrap leaving the boundary, exclude internal reuse, normalize to released output | kg | per container or dispatch | same period as product output | all included forming, trimming, and rejection points | per 1 kg reference flow | scale calibration; dispatch ticket; material segregation record |
+| `cp_cleaning_wastewater` | `razor_product_manufacturing` | Cleaning wastewater | effluent meter and treatment record | source operation; volume or mass; density; pH; metals; oil; treatment status; destination | calibrated meter or tank mass balance with representative sampling. sum effluent leaving the boundary, exclude internal recycle, convert volume only with documented density, normalize to released output | kg | continuous or per discharge batch | same period as product output | all included cleaning and rinsing operations | per 1 kg reference flow | meter calibration; sample chain of custody; laboratory result; water balance |
+| `cp_grinding_dust` | `razor_product_manufacturing` | Captured grinding dust | dust collector clean-out record | collector id; gross mass; tare; moisture; metal content; abrasive content; destination | calibrated scale at each clean-out. sum dry net dust leaving the boundary and normalize to released output | kg dry mass | per clean-out | same period as product output | all included dry grinding and filtration systems | per 1 kg reference flow | scale calibration; collector log; waste characterization; dispatch ticket |
+| `cp_polypropylene_waste` | `razor_product_manufacturing` | Polypropylene moulding waste | scrap and regrind record | batch id; runners; sprues; purge; rejects; internal regrind; mass leaving; destination | calibrated scale and batch reconciliation. sum polypropylene waste leaving the boundary after internal regrind, normalize to released output | kg | per moulding batch | same period as product output | included polypropylene moulding lines | per 1 kg reference flow | scale calibration; batch record; waste dispatch ticket |
 
 ### Calculation Rules
 

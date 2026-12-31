@@ -35,11 +35,11 @@ The category excludes glass slivers, rovings and yarn sold before weaving; chopp
 | How much | 1 kg net fabric mass, excluding removable transport packaging |
 | How well | Meets the producer's declared weave, nominal width, nominal areal mass, glass type, yarn specification, sizing or finish state and acceptance criteria |
 | How long or cycle | One production campaign or another declared representative production period at the plant gate |
-| reference_flow_link | The functional unit is realized by the UUID-backed reference product flow below and normalized to its Mass property in kg |
+| reference_flow_link | `woven_glass_fabric_reference` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics (including narrow fabrics) of glass fibres `59caf1b9-5a05-4eef-8ba2-bc94aa28f43f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The category excludes glass slivers, rovings and yarn sold before weaving; chopp
 | Required qualifiers | weave architecture; broad or narrow construction; nominal width; nominal areal mass; glass type; warp and weft yarn or roving specification; sizing or finish state; plant geography; production period; plant-gate state |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The functional unit is realized by the UUID-backed reference product flow below and normalized to its Mass property in kg
+
+Quantity basis — 1 kg net conforming product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +105,15 @@ When constructing a foreground data package, every required qualifier must be de
 
 Purchased continuous-filament glass yarn or roving crosses the plant boundary and is assembled into the warp. The receipt mass, returned material and opening stock must be traceable to supplier and warehouse records.
 
+Source basis — per kg warped glass-fibre yarn delivered on beam.
+
 - Selected flow: Glass fiber yarn `52480783-8003-4f68-9f65-0c61335127d8`
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted input mass consumed by the warping campaign after stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg warped glass-fibre yarn delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warping_mass_balance`
 - Sources: `ec-jrc-glass-bref-2013`, `ec-jrc-textiles-bref-2023`
@@ -116,13 +122,15 @@ Purchased continuous-filament glass yarn or roving crosses the plant boundary an
 
 Electricity drives creels, tension control, warpers and directly attributable material handling. Its final UUID must match the site's geography, voltage and supply mix.
 
+Source basis — per kg warped glass-fibre yarn delivered on beam.
+
 - Selected flow: Alternating current supplied to the warping line
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: Record submetered consumption or documented meter difference attributable to the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg warped glass-fibre yarn delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warping_electricity`
 - Sources: `ec-jrc-textiles-bref-2023`, `toffe-et-al-2019`
@@ -139,13 +147,15 @@ Electricity drives creels, tension control, warpers and directly attributable ma
 
 This intermediate is the measured warp output transferred to sizing or directly to weaving. It is not the finished product and therefore remains a separate foreground intermediate.
 
+Source basis — per warping campaign.
+
 - Selected flow: Warped glass-fibre yarn on beam
 - Flow property / unit: Mass / kg
 - Amount rule: Record net beam mass less the verified empty-beam tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per warping campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warping_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -156,13 +166,15 @@ This intermediate is the measured warp output transferred to sizing or directly 
 
 Broken ends, tangled yarn and unrecoverable warp losses leaving the process are recorded separately from internally reused material.
 
+Source basis — per kg warped glass-fibre yarn delivered on beam.
+
 - Selected flow: Waste glass-fibre yarn from warping
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh collected waste by destination and reconcile it with yarn input, output and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg warped glass-fibre yarn delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warping_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -179,13 +191,15 @@ Broken ends, tangled yarn and unrecoverable warp losses leaving the process are 
 
 Warped yarn enters this conditional process only when the plant prepares or applies size. Purchased pre-sized yarn bypasses this process and its inherited size is disclosed upstream.
 
+Source basis — per kg sized glass-fibre warp delivered on beam.
+
 - Selected flow: Warped glass-fibre yarn on beam entering sizing
 - Flow property / unit: Mass / kg
 - Amount rule: Record net beam mass entering the sizing campaign after empty-beam tare correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sized glass-fibre warp delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -194,13 +208,15 @@ Warped yarn enters this conditional process only when the plant prepares or appl
 
 Water used to prepare or dilute the sizing bath crosses the process boundary as one atomic input. Cleaning water is added as a separate atomic card when it is attributable to the sizing campaign.
 
+Source basis — per kg sized glass-fibre warp delivered on beam.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered or batch-recipe water charged to the sizing preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sized glass-fibre warp delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -209,13 +225,15 @@ Water used to prepare or dilute the sizing bath crosses the process boundary as 
 
 Polyvinyl alcohol is recorded only when it is present in the site formulation. Every other starch, polymer, lubricant, antistatic agent or additive actually used must be added as its own atomic exchange.
 
+Source basis — per kg sized glass-fibre warp delivered on beam.
+
 - Selected flow: Polyvinyl alcohol `cea707dd-98a3-451d-bc43-2dcc145091e9`
 - Flow property / unit: Mass / kg
 - Amount rule: Record supplied product mass and dry-solids fraction from batch sheets and supplier specifications
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg sized glass-fibre warp delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -224,13 +242,15 @@ Polyvinyl alcohol is recorded only when it is present in the site formulation. E
 
 Electricity drives preparation, pumping, application and drying equipment used by the sizing operation. Its UUID remains site-dependent.
 
+Source basis — per kg sized glass-fibre warp delivered on beam.
+
 - Selected flow: Alternating current supplied to the sizing line
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: Record submetered consumption or documented meter difference attributable to the sizing campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sized glass-fibre warp delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_electricity`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -247,13 +267,15 @@ Electricity drives preparation, pumping, application and drying equipment used b
 
 This intermediate contains the measured glass-fibre warp plus retained size and proceeds to the loom. The retained dry size must be supported by a mass balance or product test.
 
+Source basis — per sizing campaign.
+
 - Selected flow: Sized glass-fibre warp on beam
 - Flow property / unit: Mass / kg
 - Amount rule: Record net output-beam mass and retained size state for the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per sizing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -264,13 +286,15 @@ This intermediate contains the measured glass-fibre warp plus retained size and 
 
 Wastewater discharged from bath preparation, application or attributable cleaning is recorded with its destination and measured solids or pollutant data. Recirculated water remains internal until discharged.
 
+Source basis — per kg sized glass-fibre warp delivered on beam.
+
 - Selected flow: Wastewater from glass-fibre warp sizing
 - Flow property / unit: Mass / kg
 - Amount rule: Record metered discharge or reconciled batch volume and retain measured dry solids, COD and treatment route as separate attributes or exchanges
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg sized glass-fibre warp delivered on beam
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sizing_wastewater`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -287,13 +311,15 @@ Wastewater discharged from bath preparation, application or attributable cleanin
 
 The actual warped input to the loom is recorded with its sized or unsized state. This single intermediate must not be replaced by the finished-fabric reference flow.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Glass-fibre warp yarn on loom beam
 - Flow property / unit: Mass / kg
 - Amount rule: Record net beam mass consumed, correcting for returned warp and verified empty-beam tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -302,13 +328,15 @@ The actual warped input to the loom is recorded with its sized or unsized state.
 
 Continuous-filament glass yarn or roving inserted as weft crosses the loom boundary separately from warp. Warehouse issues and returned packages support the consumed mass.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Glass fiber yarn `52480783-8003-4f68-9f65-0c61335127d8`
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted weft mass issued to and consumed by the weaving campaign after stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_mass_balance`
 - Sources: `ec-jrc-glass-bref-2013`, `ec-jrc-textiles-bref-2023`
@@ -317,13 +345,15 @@ Continuous-filament glass yarn or roving inserted as weft crosses the loom bound
 
 Electricity powers the loom, controls, local extraction and directly attributable handling. Campaign metering must separate productive, idle and excluded finishing loads where material.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Alternating current supplied to the weaving line
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: Record loom-line submeter data or documented meter differences over the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_electricity`
 - Sources: `ec-jrc-textiles-bref-2023`, `toffe-et-al-2019`
@@ -332,13 +362,15 @@ Electricity powers the loom, controls, local extraction and directly attributabl
 
 Make-up lubricating oil consumed by the loom is recorded as one specific product input after the site declares the actual grade. Oil remaining in durable equipment is not treated as consumed inventory.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Lubricating oil consumed by the glass-fibre weaving loom
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued make-up mass less returned usable oil for the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_lubricant`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -355,13 +387,15 @@ Make-up lubricating oil consumed by the loom is recorded as one specific product
 
 The loom output is weighed before inspection losses and removable packaging. Its construction and sizing state must match the campaign record.
 
+Source basis — per weaving campaign.
+
 - Selected flow: Greige woven glass-fibre fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Record net greige roll mass after tare correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per weaving campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`, `techfab-pwc-glass-fabric-2025`
@@ -372,13 +406,15 @@ The loom output is weighed before inspection losses and removable packaging. Its
 
 Start-up strips, damaged selvedges and rejected loom material leaving the process are weighed separately by management destination. Internally reused material is recorded as an internal loop, not a waste output.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Waste woven glass-fibre fabric from weaving
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh collected loom waste and reconcile it with warp, weft, retained size, output and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_mass_balance`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -389,13 +425,15 @@ Start-up strips, damaged selvedges and rejected loom material leaving the proces
 
 Direct glass-fibre particulate released beyond capture equipment is included only from measured or permitted emission records. Captured dust sent to waste management is a separate waste flow.
 
+Source basis — per kg greige woven glass-fibre fabric.
+
 - Selected flow: Glass-fibre dust emitted to air from weaving
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured stack or workplace-extraction discharge attributable to the campaign; do not infer a release from handled mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige woven glass-fibre fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_air_emissions`
 - Sources: `ec-jrc-textiles-bref-2023`
@@ -415,7 +453,7 @@ Greige roll mass enters inspection and any required edge trimming or slitting. I
 - Amount rule: Record net incoming roll mass after core and packaging tare correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -430,7 +468,7 @@ Electricity powers inspection frames, slitters, winders and directly attributabl
 - Amount rule: Record submetered consumption or documented allocated meter difference for the campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_electricity`
@@ -445,7 +483,7 @@ The paperboard core shipped with the finished roll is recorded separately from p
 - Amount rule: Record purchased or weighed core mass shipped with conforming rolls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -460,7 +498,7 @@ Polyethylene film applied to the roll is one packaging input. The producer must 
 - Amount rule: Record purchased or issued film mass consumed by the packaged campaign after stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -478,12 +516,14 @@ Polyethylene film applied to the roll is one packaging input. The producer must 
 
 The conforming net fabric output realizes the reference flow. Removable cores, film, pallets and other transport packaging are recorded separately and excluded from this mass.
 
+Output measurement — Record calibrated net conforming fabric mass and normalize the data package to 1 kg.
+
 - Selected flow: Woven fabrics (including narrow fabrics) of glass fibres `59caf1b9-5a05-4eef-8ba2-bc94aa28f43f`
 - Flow property / unit: Mass / kg
-- Amount rule: Record calibrated net conforming fabric mass and normalize the data package to 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -500,7 +540,7 @@ Fabric rejected during inspection or generated by slitting is recorded by actual
 - Amount rule: Weigh rejected fabric and reconcile it with incoming greige mass, conforming output and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -515,7 +555,7 @@ Damaged cores and other paperboard packaging discarded at the plant are recorded
 - Amount rule: Weigh or reconcile paperboard packaging discarded during the campaign by management destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net conforming woven glass-fibre fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_balance`
@@ -540,17 +580,17 @@ Damaged cores and other paperboard packaging discarded at the plant are recorded
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_warping_mass_balance` | `warping` | warp yarn, warped beam and yarn waste | Warehouse issue, scale ticket and campaign log | item id, glass type, yarn specification, lot, opening stock, issued mass, returned mass, beam gross mass, beam tare, waste mass, destination | Reconcile calibrated weights and stock movements by campaign | kg | Each campaign | Representative production period | All included warping lines | Sum accepted records; keep internal reuse separate; normalize only after mass reconciliation | Calibration certificate, warehouse ledger, campaign log, waste ticket |
-| `cp_warping_electricity` | `warping` | electricity | Submeter or main-meter interval record | meter id, start, end, kWh, line state, campaign id, included auxiliaries | Submeter difference; otherwise documented allocation from coincident main-meter data | kWh | Each campaign or interval | Representative production period | All included warping lines | Sum productive and attributable auxiliary intervals; disclose idle treatment | Meter register, interval export, allocation worksheet |
-| `cp_sizing_mass_balance` | `sizing` | warped yarn, water, PVA, other formulation components and sized output | Batch sheet, recipe, meter and scale record | batch id, input beam mass, water, chemical product mass, dry solids, output beam mass, returns, residues | Reconcile batch inputs, retained size and outputs | kg | Each sizing batch | Representative production period | All included sizing lines | Sum valid batches by product; retain supplied and dry-solids bases | Approved recipe, supplier specification, scale and meter records |
-| `cp_sizing_electricity` | `sizing` | electricity | Submeter or main-meter interval record | meter id, start, end, kWh, batch id, dryer and pump state | Submeter difference; otherwise documented equipment-time allocation | kWh | Each batch or interval | Representative production period | All included sizing lines | Sum attributable intervals by batch | Meter register, interval export, allocation worksheet |
-| `cp_sizing_wastewater` | `sizing` | wastewater | Effluent meter, batch balance and laboratory record | discharge mass or volume, density basis, COD, dry solids, treatment route, sample time, batch id | Use effluent meter and representative sampling; reconcile with batch water | kg | Each batch with periodic analysis | Representative production period | All included sizing discharges | Aggregate volume-weighted analytical results and retain treatment routing | Meter calibration, laboratory report, discharge manifest |
-| `cp_weaving_mass_balance` | `weaving` | warp, weft, greige output and loom waste | Beam record, warehouse issue, roll scale and waste ticket | campaign id, product code, warp input, weft issue and return, greige roll gross mass, tare, waste mass, stock change | Reconcile calibrated masses for each loom campaign | kg | Each campaign | Representative production period | All included looms | Sum accepted campaigns after mass-balance review | Scale calibration, loom ticket, warehouse ledger, waste ticket |
-| `cp_weaving_electricity` | `weaving` | electricity | Loom-line submeter or interval record | meter id, loom id, start, end, kWh, operating time, idle time, campaign id | Submeter by campaign; otherwise allocate coincident interval use by recorded loom-hours | kWh | Each campaign or interval | Representative production period | All included looms and direct extraction | Sum attributable intervals; disclose allocation and idle load | Meter register, machine log, allocation worksheet |
-| `cp_weaving_lubricant` | `weaving` | lubricating oil | Stores issue and maintenance record | product id, grade, issued mass, returned mass, machine id, date, campaign | Reconcile make-up oil issued and returned | kg | Each issue, aggregated by campaign | Representative production period | All included looms | Sum net consumed make-up oil by machine campaign | Safety data sheet, stores ledger, maintenance record |
-| `cp_weaving_air_emissions` | `weaving` | glass-fibre dust to air | Stack test, extraction record or permit report | source id, sampling method, concentration, gas flow, operating time, capture status, campaign | Calculate released mass only from measured source data aligned to production | kg | Each valid measurement period | Representative operating condition | All relevant direct release points | Integrate concentration and flow over aligned time; no unsupported inference | Accredited test report, permit record, operating log |
-| `cp_packaging_mass_balance` | `inspection_packaging` | greige input, reference output, rejects, cores, film and paperboard waste | Roll ticket, scale, packaging issue and waste record | roll id, incoming gross and tare, conforming net mass, reject mass, core mass, film issue, other packaging, waste mass, destination | Reconcile calibrated roll and packaging masses by campaign | kg | Each roll or campaign | Representative production period | All included inspection and packaging lines | Sum accepted rolls and packaging issues; exclude removable packaging from product mass | Scale calibration, roll ticket, bill of materials, waste ticket |
-| `cp_packaging_electricity` | `inspection_packaging` | electricity | Submeter or interval record | meter id, start, end, kWh, equipment state, campaign id | Submeter difference; otherwise documented equipment-time allocation | kWh | Each campaign or interval | Representative production period | All included inspection and packaging equipment | Sum attributable intervals by campaign | Meter register, equipment log, allocation worksheet |
+| `cp_warping_mass_balance` | `warping` | warp yarn, warped beam and yarn waste | Warehouse issue, scale ticket and campaign log | item id, glass type, yarn specification, lot, opening stock, issued mass, returned mass, beam gross mass, beam tare, waste mass, destination | Reconcile calibrated weights and stock movements by campaign. Sum accepted records; keep internal reuse separate; normalize only after mass reconciliation | kg | Each campaign | Representative production period | All included warping lines | per 1 kg reference flow | Calibration certificate, warehouse ledger, campaign log, waste ticket |
+| `cp_warping_electricity` | `warping` | electricity | Submeter or main-meter interval record | meter id, start, end, kWh, line state, campaign id, included auxiliaries | Submeter difference; otherwise documented allocation from coincident main-meter data. Sum productive and attributable auxiliary intervals; disclose idle treatment | kWh | Each campaign or interval | Representative production period | All included warping lines | per 1 kg reference flow | Meter register, interval export, allocation worksheet |
+| `cp_sizing_mass_balance` | `sizing` | warped yarn, water, PVA, other formulation components and sized output | Batch sheet, recipe, meter and scale record | batch id, input beam mass, water, chemical product mass, dry solids, output beam mass, returns, residues | Reconcile batch inputs, retained size and outputs. Sum valid batches by product; retain supplied and dry-solids bases | kg | Each sizing batch | Representative production period | All included sizing lines | per 1 kg reference flow | Approved recipe, supplier specification, scale and meter records |
+| `cp_sizing_electricity` | `sizing` | electricity | Submeter or main-meter interval record | meter id, start, end, kWh, batch id, dryer and pump state | Submeter difference; otherwise documented equipment-time allocation. Sum attributable intervals by batch | kWh | Each batch or interval | Representative production period | All included sizing lines | per 1 kg reference flow | Meter register, interval export, allocation worksheet |
+| `cp_sizing_wastewater` | `sizing` | wastewater | Effluent meter, batch balance and laboratory record | discharge mass or volume, density basis, COD, dry solids, treatment route, sample time, batch id | Use effluent meter and representative sampling; reconcile with batch water. Aggregate volume-weighted analytical results and retain treatment routing | kg | Each batch with periodic analysis | Representative production period | All included sizing discharges | per 1 kg reference flow | Meter calibration, laboratory report, discharge manifest |
+| `cp_weaving_mass_balance` | `weaving` | warp, weft, greige output and loom waste | Beam record, warehouse issue, roll scale and waste ticket | campaign id, product code, warp input, weft issue and return, greige roll gross mass, tare, waste mass, stock change | Reconcile calibrated masses for each loom campaign. Sum accepted campaigns after mass-balance review | kg | Each campaign | Representative production period | All included looms | per 1 kg reference flow | Scale calibration, loom ticket, warehouse ledger, waste ticket |
+| `cp_weaving_electricity` | `weaving` | electricity | Loom-line submeter or interval record | meter id, loom id, start, end, kWh, operating time, idle time, campaign id | Submeter by campaign; otherwise allocate coincident interval use by recorded loom-hours. Sum attributable intervals; disclose allocation and idle load | kWh | Each campaign or interval | Representative production period | All included looms and direct extraction | per 1 kg reference flow | Meter register, machine log, allocation worksheet |
+| `cp_weaving_lubricant` | `weaving` | lubricating oil | Stores issue and maintenance record | product id, grade, issued mass, returned mass, machine id, date, campaign | Reconcile make-up oil issued and returned. Sum net consumed make-up oil by machine campaign | kg | Each issue, aggregated by campaign | Representative production period | All included looms | per 1 kg reference flow | Safety data sheet, stores ledger, maintenance record |
+| `cp_weaving_air_emissions` | `weaving` | glass-fibre dust to air | Stack test, extraction record or permit report | source id, sampling method, concentration, gas flow, operating time, capture status, campaign | Calculate released mass only from measured source data aligned to production. Integrate concentration and flow over aligned time; no unsupported inference | kg | Each valid measurement period | Representative operating condition | All relevant direct release points | per 1 kg reference flow | Accredited test report, permit record, operating log |
+| `cp_packaging_mass_balance` | `inspection_packaging` | greige input, reference output, rejects, cores, film and paperboard waste | Roll ticket, scale, packaging issue and waste record | roll id, incoming gross and tare, conforming net mass, reject mass, core mass, film issue, other packaging, waste mass, destination | Reconcile calibrated roll and packaging masses by campaign. Sum accepted rolls and packaging issues; exclude removable packaging from product mass | kg | Each roll or campaign | Representative production period | All included inspection and packaging lines | per 1 kg reference flow | Scale calibration, roll ticket, bill of materials, waste ticket |
+| `cp_packaging_electricity` | `inspection_packaging` | electricity | Submeter or interval record | meter id, start, end, kWh, equipment state, campaign id | Submeter difference; otherwise documented equipment-time allocation. Sum attributable intervals by campaign | kWh | Each campaign or interval | Representative production period | All included inspection and packaging equipment | per 1 kg reference flow | Meter register, equipment log, allocation worksheet |
 
 ### Calculation Rules
 
@@ -561,6 +601,7 @@ Damaged cores and other paperboard packaging discarded at the plant are recorded
 | `calc_mass_balance` | Each material-processing stage | Reconcile opening stock plus inputs with outputs, closing stock, internal returns and waste; investigate rather than force-close unexplained differences. | Opening stock; inputs; product and intermediate outputs; returns; waste; closing stock | Documented mass-balance difference | `iso-14044-2006`, `techfab-pwc-glass-fabric-2025` |
 | `calc_dry_size` | Sizing formulation and discharge | Dry sizing-agent mass equals supplied product mass multiplied by supplier or measured dry-solids fraction; keep water mass separate. | Supplied product mass; dry-solids fraction | Dry sizing-agent mass in kg | `ec-jrc-textiles-bref-2023` |
 | `calc_measured_dust` | Direct glass-fibre dust release | Released mass equals measured concentration multiplied by aligned dry gas volume or flow-time integral, with unit conversions documented. | Measured concentration; gas flow or volume; aligned operating time | Released particulate mass in kg | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

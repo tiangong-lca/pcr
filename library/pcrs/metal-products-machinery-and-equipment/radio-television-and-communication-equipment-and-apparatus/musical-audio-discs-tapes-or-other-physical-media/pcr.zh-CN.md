@@ -130,7 +130,7 @@ sync_with: pcr.en-US.md
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -162,7 +162,7 @@ sync_with: pcr.en-US.md
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -188,7 +188,7 @@ sync_with: pcr.en-US.md
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -214,7 +214,7 @@ CD 使用此声明的保护漆配方时：保留配方、固含量、净领用�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -240,7 +240,7 @@ CD 使用此声明的保护漆配方时：保留配方、固含量、净领用�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -270,7 +270,7 @@ CD 使用此声明的保护漆配方时：保留配方、固含量、净领用�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -302,7 +302,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -332,7 +332,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -364,7 +364,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -390,7 +390,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -416,7 +416,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -446,7 +446,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -478,7 +478,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -502,7 +502,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -526,7 +526,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -554,7 +554,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -580,7 +580,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -610,7 +610,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -636,7 +636,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -662,7 +662,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -688,7 +688,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -714,7 +714,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -740,7 +740,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -764,7 +764,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -782,19 +782,21 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 每个数据集对应一种明确的介质结构；对合格载有音乐的产品计数并称量；包含本体壳体及标签，不含可拆卸包装。
 
+产出计量　1 kg 合格已录制介质；保留实测件数及单件净质量。
+
 - inclusion_condition: 声明路线中实际存在该物理交换时
 
 - 选定流：音乐音频光盘、磁带或其他实体介质 `db247acc-87c3-406b-b093-15268b24a617`
 
-- 流属性/单位：Mass / kg; 属性 `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
+- 流属性/单位：Mass; 属性 `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 
-- 数量规则：1 kg 合格已录制介质；保留实测件数及单件净质量
+- 数量规则：1 kg
 
 - 数值来源模式：`fixed_value`
 
 - 适用范围：`product_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -822,7 +824,7 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 - 适用范围：`site_specific`
 
-- 归一化基准：每 1 kg 合格已录制介质，分母不含包装
+- 归一化基准：每 1 kg 参考流
 
 - 基准类型：`reference_flow`
 
@@ -843,16 +845,18 @@ PVC 唱片压制时：采集配方、颜色、外部再生料比例及净投料�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mastering | mastering | 压模台账 | batch_and_meter_records | tool_id; title_id; format; mass_kg; installation/removal_date; good_copies; failed_copies; supplier | 称量外购压模，核对更换及寿命期批次日志。 | kg; count | 每次压模更换及生产批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 按实际合格复制数量分配准备负荷，再按合格介质质量归一化。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
-| cp_optical | optical | 光盘批次日志 | batch_and_meter_records | lot_id; optical_route; resin_grade; resin_kg; target_before/after_kg; lacquer_kg; solids_fraction; blank_count; blank_mass_kg; accepted_count; reject_kg; internal_regrind_kg | 称量领退料；记录产线运行；抽检内容可读性及表面缺陷。 | kg; count | 每个生产批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 采用外部净消耗，计入启动及不合格品，分开 CD-R 与复制工艺数据。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
-| cp_vinyl_pressing | vinyl_pressing | 压制批次日志 | batch_and_meter_records | lot_id; compound_formula; external_recycled_fraction; feed_kg; internal_trim_return_kg; exported_trim_kg; accepted_count; net_record_mass_kg | 核对料斗领料及称量边料，检查音频和唱片外观质量。 | kg; count | 每个压制批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 归一化前区分厂内回用、外部投料及外送废物。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
-| cp_tape_duplication | tape_duplication | 复制及装带日志 | batch_and_meter_records | lot_id; tape_type; length_m; linear_mass_kg_per_m; shell_count; shell_mass_kg; splice_length_m; splice_linear_mass; accepted_count; reject_tape_kg; programme_minutes | 测量磁带耗用及组件质量，核对装带计数并按批准母版抽检回放。 | m; kg; count; min | 每个复制批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 使用实测值将长度及件数换算为质量，计入引带与裁切损失。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
-| cp_site_energy | site_energy | 计量及排放台账 | batch_and_meter_records | meter_id; time_start/end; kWh; gas_m3; gas_reference_conditions; water_kg; blowdown_kg; emission_measurement_or_factor; allocation_driver; operating_hours | 使用经校准仪表、账单及排放测量或经核验场址特定因子，保留因子来源与边界。 | kWh; MJ; m3; kg | 按计量间隔记录并在每个报告期核对 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 将分配份额与厂区总量核对，仅按批次合格质量归一化一次。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
-| cp_finishing | finishing | 放行、包装及供给台账 | batch_and_meter_records | lot_id; medium_format; programme_id; accepted_count; unit_mass_kg; packing_count; component_mass_kg; net_ink_kg; stock_changes; waste_kg; supplier_dataset; inbound_transport; delivery_boundary | 称量载体及每种包装组件，核对发票、库存变动、供应商生产和运输覆盖及放行检验。 | kg; count; min; tonne-km | 每批及每个报告期 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 以合格载体质量为分母，包装质量与供给链接分别保持可追溯。 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_mastering | mastering | 压模台账 | batch_and_meter_records | tool_id; title_id; format; mass_kg; installation/removal_date; good_copies; failed_copies; supplier | 称量外购压模，核对更换及寿命期批次日志。按实际合格复制数量分配准备负荷，再按合格介质质量归一化。 | kg; count | 每次压模更换及生产批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_optical | optical | 光盘批次日志 | batch_and_meter_records | lot_id; optical_route; resin_grade; resin_kg; target_before/after_kg; lacquer_kg; solids_fraction; blank_count; blank_mass_kg; accepted_count; reject_kg; internal_regrind_kg | 称量领退料；记录产线运行；抽检内容可读性及表面缺陷。采用外部净消耗，计入启动及不合格品，分开 CD-R 与复制工艺数据。 | kg; count | 每个生产批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_vinyl_pressing | vinyl_pressing | 压制批次日志 | batch_and_meter_records | lot_id; compound_formula; external_recycled_fraction; feed_kg; internal_trim_return_kg; exported_trim_kg; accepted_count; net_record_mass_kg | 核对料斗领料及称量边料，检查音频和唱片外观质量。归一化前区分厂内回用、外部投料及外送废物。 | kg; count | 每个压制批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_tape_duplication | tape_duplication | 复制及装带日志 | batch_and_meter_records | lot_id; tape_type; length_m; linear_mass_kg_per_m; shell_count; shell_mass_kg; splice_length_m; splice_linear_mass; accepted_count; reject_tape_kg; programme_minutes | 测量磁带耗用及组件质量，核对装带计数并按批准母版抽检回放。使用实测值将长度及件数换算为质量，计入引带与裁切损失。 | m; kg; count; min | 每个复制批次 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_site_energy | site_energy | 计量及排放台账 | batch_and_meter_records | meter_id; time_start/end; kWh; gas_m3; gas_reference_conditions; water_kg; blowdown_kg; emission_measurement_or_factor; allocation_driver; operating_hours | 使用经校准仪表、账单及排放测量或经核验场址特定因子，保留因子来源与边界。将分配份额与厂区总量核对，仅按批次合格质量归一化一次。 | kWh; MJ; m3; kg | 按计量间隔记录并在每个报告期核对 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
+| cp_finishing | finishing | 放行、包装及供给台账 | batch_and_meter_records | lot_id; medium_format; programme_id; accepted_count; unit_mass_kg; packing_count; component_mass_kg; net_ink_kg; stock_changes; waste_kg; supplier_dataset; inbound_transport; delivery_boundary | 称量载体及每种包装组件，核对发票、库存变动、供应商生产和运输覆盖及放行检验。以合格载体质量为分母，包装质量与供给链接分别保持可追溯。 | kg; count; min; tonne-km | 每批及每个报告期 | 完整声明报告期及生产批次；保留日期与产品组合 | 具名工厂及纳入供应商；不得无记录合并多个场址 | 每 1 kg 参考流 | 校准、发票、库存核对、抽样计划、不确定度及验收记录 |
 
 
 

@@ -35,11 +35,11 @@ The FAO manuals support process decomposition and route controls only. Their exa
 | How much | 1 kg net conforming edible product; packaging mass is excluded. |
 | How well | Meets the declared route-specific finished-product specification, ingredient declaration, preservation endpoint, microbiological and sensory release criteria, storage condition and legal market requirements. |
 | How long or cycle | One released production lot; declared shelf life and storage condition are product qualifiers rather than an added service quantity. |
-| reference_flow_link | One-to-one: 1 kg net conforming released product equals 1 kg of the reference product flow. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Bovine meat, salted, dried or smoked `b022bdb0-0f92-4323-b5eb-2c5fb085bd19` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The FAO manuals support process decomposition and route controls only. Their exa
 | Required qualifiers | locked route id; ordered process sequence; bovine cut and bone state; incoming meat state; ingredient list with exact identities; salting method; drying technology; direct wood species or exact liquid smoke condensate when applicable; heat-treatment endpoint when applicable; final moisture or water-activity specification when applicable; net product mass; packaging components; release temperature; storage condition; geography; production period; facility and line |
 
 Every `Required qualifiers` item shall be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — One-to-one: 1 kg net conforming released product equals 1 kg of the reference product flow.
 
 ## 4. Measurement and Unit Rules
 
@@ -119,7 +121,7 @@ Fresh boneless bovine meat is recorded as one atomic exchange at the Meat receiv
 - Amount rule: Record the measured or stock-reconciled mass of Fresh boneless bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -134,7 +136,7 @@ Chilled boneless bovine meat is recorded as one atomic exchange at the Meat rece
 - Amount rule: Record the measured or stock-reconciled mass of Chilled boneless bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -149,7 +151,7 @@ Frozen boneless bovine meat is recorded as one atomic exchange at the Meat recei
 - Amount rule: Record the measured or stock-reconciled mass of Frozen boneless bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -164,7 +166,7 @@ Purchased salted bovine meat is recorded as one atomic exchange at the Meat rece
 - Amount rule: Record the measured or stock-reconciled mass of Purchased salted bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -179,7 +181,7 @@ Purchased dried bovine meat is recorded as one atomic exchange at the Meat recei
 - Amount rule: Record the measured or stock-reconciled mass of Purchased dried bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -194,7 +196,7 @@ Purchased smoked bovine meat is recorded as one atomic exchange at the Meat rece
 - Amount rule: Record the measured or stock-reconciled mass of Purchased smoked bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -209,7 +211,7 @@ Process water is recorded as one atomic exchange at the Meat receiving and prepa
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -224,7 +226,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Meat 
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -239,7 +241,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Meat receiv
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -254,7 +256,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Meat
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -269,7 +271,7 @@ R404A refrigerant is recorded as one atomic exchange at the Meat receiving and p
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -292,7 +294,7 @@ Prepared bovine meat cuts is recorded as one atomic exchange at the Meat receivi
 - Amount rule: Record the measured or stock-reconciled mass of Prepared bovine meat cuts attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -307,7 +309,7 @@ Food-grade bovine meat trimmings is recorded as one atomic exchange at the Meat 
 - Amount rule: Record the measured or stock-reconciled mass of Food-grade bovine meat trimmings attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -322,7 +324,7 @@ Recovered bovine fat is recorded as one atomic exchange at the Meat receiving an
 - Amount rule: Record the measured or stock-reconciled mass of Recovered bovine fat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -339,7 +341,7 @@ Rejected incoming bovine meat is recorded as one atomic exchange at the Meat rec
 - Amount rule: Record the measured or stock-reconciled mass of Rejected incoming bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -354,7 +356,7 @@ Non-food bovine trimming waste is recorded as one atomic exchange at the Meat re
 - Amount rule: Record the measured or stock-reconciled mass of Non-food bovine trimming waste attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -369,7 +371,7 @@ Meat-preparation wastewater is recorded as one atomic exchange at the Meat recei
 - Amount rule: Record the metered volume of Meat-preparation wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -384,7 +386,7 @@ Waste low-density polyethylene transport liner is recorded as one atomic exchang
 - Amount rule: Record the measured or stock-reconciled mass of Waste low-density polyethylene transport liner attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -399,7 +401,7 @@ Waste corrugated fibreboard shipping box is recorded as one atomic exchange at t
 - Amount rule: Record the measured or stock-reconciled mass of Waste corrugated fibreboard shipping box attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -411,12 +413,14 @@ Waste corrugated fibreboard shipping box is recorded as one atomic exchange at t
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Meat receiving and preparation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -426,12 +430,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Meat receiving a
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Meat receiving and preparation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -441,12 +447,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Meat rece
 
 R404A refrigerant to air is recorded as one atomic exchange at the Meat receiving and preparation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_receiving_preparation`
@@ -468,7 +476,7 @@ Prepared bovine meat cuts is recorded as one atomic exchange at the Salt curing 
 - Amount rule: Record the measured or stock-reconciled mass of Prepared bovine meat cuts attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -483,7 +491,7 @@ Sodium chloride is recorded as one atomic exchange at the Salt curing boundary. 
 - Amount rule: Record the measured or stock-reconciled mass of Sodium chloride attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -498,7 +506,7 @@ Sodium nitrite is recorded as one atomic exchange at the Salt curing boundary. R
 - Amount rule: Record the measured or stock-reconciled mass of Sodium nitrite attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -513,7 +521,7 @@ Sodium nitrate is recorded as one atomic exchange at the Salt curing boundary. R
 - Amount rule: Record the measured or stock-reconciled mass of Sodium nitrate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -528,7 +536,7 @@ Sucrose is recorded as one atomic exchange at the Salt curing boundary. Record t
 - Amount rule: Record the measured or stock-reconciled mass of Sucrose attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -543,7 +551,7 @@ Dextrose is recorded as one atomic exchange at the Salt curing boundary. Record 
 - Amount rule: Record the measured or stock-reconciled mass of Dextrose attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -558,7 +566,7 @@ Sodium ascorbate is recorded as one atomic exchange at the Salt curing boundary.
 - Amount rule: Record the measured or stock-reconciled mass of Sodium ascorbate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -573,7 +581,7 @@ Lactic acid is recorded as one atomic exchange at the Salt curing boundary. Reco
 - Amount rule: Record the measured or stock-reconciled mass of Lactic acid attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -588,7 +596,7 @@ Acetic acid is recorded as one atomic exchange at the Salt curing boundary. Reco
 - Amount rule: Record the measured or stock-reconciled mass of Acetic acid attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -603,7 +611,7 @@ Black pepper is recorded as one atomic exchange at the Salt curing boundary. Rec
 - Amount rule: Record the measured or stock-reconciled mass of Black pepper attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -618,7 +626,7 @@ Garlic powder is recorded as one atomic exchange at the Salt curing boundary. Re
 - Amount rule: Record the measured or stock-reconciled mass of Garlic powder attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -633,7 +641,7 @@ Paprika powder is recorded as one atomic exchange at the Salt curing boundary. R
 - Amount rule: Record the measured or stock-reconciled mass of Paprika powder attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -648,7 +656,7 @@ Process water is recorded as one atomic exchange at the Salt curing boundary. Re
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -663,7 +671,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Salt 
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -678,7 +686,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Salt curing
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -693,7 +701,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Salt
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -708,7 +716,7 @@ R404A refrigerant is recorded as one atomic exchange at the Salt curing boundary
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -731,7 +739,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Salt c
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -748,7 +756,7 @@ Spent curing brine is recorded as one atomic exchange at the Salt curing boundar
 - Amount rule: Record the metered volume of Spent curing brine attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -763,7 +771,7 @@ Used sodium chloride is recorded as one atomic exchange at the Salt curing bound
 - Amount rule: Record the measured or stock-reconciled mass of Used sodium chloride attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -778,7 +786,7 @@ Salt-bearing meat-juice wastewater is recorded as one atomic exchange at the Sal
 - Amount rule: Record the metered volume of Salt-bearing meat-juice wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -793,7 +801,7 @@ Rejected salted bovine meat is recorded as one atomic exchange at the Salt curin
 - Amount rule: Record the measured or stock-reconciled mass of Rejected salted bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_salt_curing`
@@ -805,12 +813,14 @@ Rejected salted bovine meat is recorded as one atomic exchange at the Salt curin
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Salt curing boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_salt_curing`
@@ -820,12 +830,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Salt curing boun
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Salt curing boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_salt_curing`
@@ -835,12 +847,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Salt curi
 
 R404A refrigerant to air is recorded as one atomic exchange at the Salt curing boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_salt_curing`
@@ -862,7 +876,7 @@ Prepared bovine meat cuts is recorded as one atomic exchange at the Controlled d
 - Amount rule: Record the measured or stock-reconciled mass of Prepared bovine meat cuts attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -877,7 +891,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Contro
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -892,7 +906,7 @@ Soybean oil is recorded as one atomic exchange at the Controlled drying boundary
 - Amount rule: Record the measured or stock-reconciled mass of Soybean oil attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -907,7 +921,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Contr
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -922,7 +936,7 @@ Purchased saturated steam is recorded as one atomic exchange at the Controlled d
 - Amount rule: Record the metered or supplier-billed energy of Purchased saturated steam attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -937,7 +951,7 @@ Purchased hot water is recorded as one atomic exchange at the Controlled drying 
 - Amount rule: Record the metered or supplier-billed energy of Purchased hot water attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -952,7 +966,7 @@ Natural gas is recorded as one atomic exchange at the Controlled drying boundary
 - Amount rule: Record the metered or supplier-billed energy of Natural gas attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -967,7 +981,7 @@ Low-sulfur diesel fuel is recorded as one atomic exchange at the Controlled dryi
 - Amount rule: Record the measured or stock-reconciled mass of Low-sulfur diesel fuel attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -982,7 +996,7 @@ Liquefied petroleum gas is recorded as one atomic exchange at the Controlled dry
 - Amount rule: Record the measured or stock-reconciled mass of Liquefied petroleum gas attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -997,7 +1011,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Controlled 
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1012,7 +1026,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Cont
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1027,7 +1041,7 @@ R404A refrigerant is recorded as one atomic exchange at the Controlled drying bo
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1050,7 +1064,7 @@ Dried bovine meat intermediate is recorded as one atomic exchange at the Control
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1067,7 +1081,7 @@ Drying condensate wastewater is recorded as one atomic exchange at the Controlle
 - Amount rule: Record the metered volume of Drying condensate wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1082,7 +1096,7 @@ Rejected dried bovine meat is recorded as one atomic exchange at the Controlled 
 - Amount rule: Record the measured or stock-reconciled mass of Rejected dried bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1097,7 +1111,7 @@ Dried bovine meat particles is recorded as one atomic exchange at the Controlled
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat particles attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_controlled_drying`
@@ -1109,12 +1123,14 @@ Dried bovine meat particles is recorded as one atomic exchange at the Controlled
 
 Water to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_evaporated_water` from measured batch masses and moisture data; do not apply a default drying loss.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_evaporated_water` from measured batch masses and moisture data; do not apply a default drying loss.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1124,12 +1140,14 @@ Water to air is recorded as one atomic exchange at the Controlled drying boundar
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1139,12 +1157,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Controlled dryin
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1154,12 +1174,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Controlle
 
 R404A refrigerant to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1169,12 +1191,14 @@ R404A refrigerant to air is recorded as one atomic exchange at the Controlled dr
 
 Carbon dioxide, fossil to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1184,12 +1208,14 @@ Carbon dioxide, fossil to air is recorded as one atomic exchange at the Controll
 
 Nitrogen oxides to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1199,12 +1225,14 @@ Nitrogen oxides to air is recorded as one atomic exchange at the Controlled dryi
 
 Sulfur dioxide to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1214,12 +1242,14 @@ Sulfur dioxide to air is recorded as one atomic exchange at the Controlled dryin
 
 Particulate matter, <2.5 µm to air is recorded as one atomic exchange at the Controlled drying boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Particulate matter, <2.5 µm to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_controlled_drying`
@@ -1241,7 +1271,7 @@ Prepared bovine meat cuts is recorded as one atomic exchange at the Direct wood 
 - Amount rule: Record the measured or stock-reconciled mass of Prepared bovine meat cuts attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1256,7 +1286,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Direct
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1271,7 +1301,7 @@ Dried bovine meat intermediate is recorded as one atomic exchange at the Direct 
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1286,7 +1316,7 @@ Beech wood chips is recorded as one atomic exchange at the Direct wood smoking b
 - Amount rule: Record the measured or stock-reconciled mass of Beech wood chips attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1301,7 +1331,7 @@ Oak wood chips is recorded as one atomic exchange at the Direct wood smoking bou
 - Amount rule: Record the measured or stock-reconciled mass of Oak wood chips attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1316,7 +1346,7 @@ Hickory wood chips is recorded as one atomic exchange at the Direct wood smoking
 - Amount rule: Record the measured or stock-reconciled mass of Hickory wood chips attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1331,7 +1361,7 @@ Process water is recorded as one atomic exchange at the Direct wood smoking boun
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1346,7 +1376,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Direc
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1361,7 +1391,7 @@ Purchased saturated steam is recorded as one atomic exchange at the Direct wood 
 - Amount rule: Record the metered or supplier-billed energy of Purchased saturated steam attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1376,7 +1406,7 @@ Purchased hot water is recorded as one atomic exchange at the Direct wood smokin
 - Amount rule: Record the metered or supplier-billed energy of Purchased hot water attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1391,7 +1421,7 @@ Natural gas is recorded as one atomic exchange at the Direct wood smoking bounda
 - Amount rule: Record the metered or supplier-billed energy of Natural gas attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1406,7 +1436,7 @@ Low-sulfur diesel fuel is recorded as one atomic exchange at the Direct wood smo
 - Amount rule: Record the measured or stock-reconciled mass of Low-sulfur diesel fuel attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1421,7 +1451,7 @@ Liquefied petroleum gas is recorded as one atomic exchange at the Direct wood sm
 - Amount rule: Record the measured or stock-reconciled mass of Liquefied petroleum gas attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1436,7 +1466,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Direct wood
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1451,7 +1481,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Dire
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1466,7 +1496,7 @@ R404A refrigerant is recorded as one atomic exchange at the Direct wood smoking 
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1489,7 +1519,7 @@ Direct wood-smoked bovine meat intermediate is recorded as one atomic exchange a
 - Amount rule: Record the measured or stock-reconciled mass of Direct wood-smoked bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1506,7 +1536,7 @@ Beech wood ash is recorded as one atomic exchange at the Direct wood smoking bou
 - Amount rule: Record the measured or stock-reconciled mass of Beech wood ash attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1521,7 +1551,7 @@ Oak wood ash is recorded as one atomic exchange at the Direct wood smoking bound
 - Amount rule: Record the measured or stock-reconciled mass of Oak wood ash attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1536,7 +1566,7 @@ Hickory wood ash is recorded as one atomic exchange at the Direct wood smoking b
 - Amount rule: Record the measured or stock-reconciled mass of Hickory wood ash attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1551,7 +1581,7 @@ Smokehouse soot is recorded as one atomic exchange at the Direct wood smoking bo
 - Amount rule: Record the measured or stock-reconciled mass of Smokehouse soot attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1566,7 +1596,7 @@ Smokehouse wastewater is recorded as one atomic exchange at the Direct wood smok
 - Amount rule: Record the metered volume of Smokehouse wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1581,7 +1611,7 @@ Rejected direct wood-smoked bovine meat is recorded as one atomic exchange at th
 - Amount rule: Record the measured or stock-reconciled mass of Rejected direct wood-smoked bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1593,12 +1623,14 @@ Rejected direct wood-smoked bovine meat is recorded as one atomic exchange at th
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1608,12 +1640,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Direct wood smok
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1623,12 +1657,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Direct wo
 
 R404A refrigerant to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1638,12 +1674,14 @@ R404A refrigerant to air is recorded as one atomic exchange at the Direct wood s
 
 Carbon dioxide, biogenic to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon dioxide, biogenic to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1653,12 +1691,14 @@ Carbon dioxide, biogenic to air is recorded as one atomic exchange at the Direct
 
 Carbon monoxide to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1668,12 +1708,14 @@ Carbon monoxide to air is recorded as one atomic exchange at the Direct wood smo
 
 Non-methane volatile organic compounds to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Non-methane volatile organic compounds to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured named wood input and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1683,12 +1725,14 @@ Non-methane volatile organic compounds to air is recorded as one atomic exchange
 
 Carbon dioxide, fossil to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1698,12 +1742,14 @@ Carbon dioxide, fossil to air is recorded as one atomic exchange at the Direct w
 
 Nitrogen oxides to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1713,12 +1759,14 @@ Nitrogen oxides to air is recorded as one atomic exchange at the Direct wood smo
 
 Sulfur dioxide to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1728,12 +1776,14 @@ Sulfur dioxide to air is recorded as one atomic exchange at the Direct wood smok
 
 Particulate matter, <2.5 µm to air is recorded as one atomic exchange at the Direct wood smoking boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Particulate matter, <2.5 µm to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_wood_smoking`
@@ -1755,7 +1805,7 @@ Prepared bovine meat cuts is recorded as one atomic exchange at the Liquid smoke
 - Amount rule: Record the measured or stock-reconciled mass of Prepared bovine meat cuts attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1770,7 +1820,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Liquid
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1785,7 +1835,7 @@ Dried bovine meat intermediate is recorded as one atomic exchange at the Liquid 
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1800,7 +1850,7 @@ Food-grade liquid smoke condensate is recorded as one atomic exchange at the Liq
 - Amount rule: Record the measured or stock-reconciled mass of Food-grade liquid smoke condensate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1815,7 +1865,7 @@ Process water is recorded as one atomic exchange at the Liquid smoke application
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1830,7 +1880,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Liqui
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1853,7 +1903,7 @@ Liquid-smoke-treated bovine meat intermediate is recorded as one atomic exchange
 - Amount rule: Record the measured or stock-reconciled mass of Liquid-smoke-treated bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1870,7 +1920,7 @@ Spent liquid smoke solution wastewater is recorded as one atomic exchange at the
 - Amount rule: Record the metered volume of Spent liquid smoke solution wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1885,7 +1935,7 @@ Rejected liquid-smoke-treated bovine meat is recorded as one atomic exchange at 
 - Amount rule: Record the measured or stock-reconciled mass of Rejected liquid-smoke-treated bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_smoke_application`
@@ -1909,7 +1959,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Therma
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1924,7 +1974,7 @@ Dried bovine meat intermediate is recorded as one atomic exchange at the Thermal
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1939,7 +1989,7 @@ Direct wood-smoked bovine meat intermediate is recorded as one atomic exchange a
 - Amount rule: Record the measured or stock-reconciled mass of Direct wood-smoked bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1954,7 +2004,7 @@ Liquid-smoke-treated bovine meat intermediate is recorded as one atomic exchange
 - Amount rule: Record the measured or stock-reconciled mass of Liquid-smoke-treated bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1969,7 +2019,7 @@ Process water is recorded as one atomic exchange at the Thermal finishing and co
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1984,7 +2034,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Therm
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -1999,7 +2049,7 @@ Purchased saturated steam is recorded as one atomic exchange at the Thermal fini
 - Amount rule: Record the metered or supplier-billed energy of Purchased saturated steam attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2014,7 +2064,7 @@ Purchased hot water is recorded as one atomic exchange at the Thermal finishing 
 - Amount rule: Record the metered or supplier-billed energy of Purchased hot water attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2029,7 +2079,7 @@ Natural gas is recorded as one atomic exchange at the Thermal finishing and cool
 - Amount rule: Record the metered or supplier-billed energy of Natural gas attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2044,7 +2094,7 @@ Low-sulfur diesel fuel is recorded as one atomic exchange at the Thermal finishi
 - Amount rule: Record the measured or stock-reconciled mass of Low-sulfur diesel fuel attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2059,7 +2109,7 @@ Liquefied petroleum gas is recorded as one atomic exchange at the Thermal finish
 - Amount rule: Record the measured or stock-reconciled mass of Liquefied petroleum gas attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2074,7 +2124,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Thermal fin
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2089,7 +2139,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Ther
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2104,7 +2154,7 @@ R404A refrigerant is recorded as one atomic exchange at the Thermal finishing an
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2127,7 +2177,7 @@ Thermally finished preserved bovine meat is recorded as one atomic exchange at t
 - Amount rule: Record the measured or stock-reconciled mass of Thermally finished preserved bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2144,7 +2194,7 @@ Thermal-processing liquor wastewater is recorded as one atomic exchange at the T
 - Amount rule: Record the metered volume of Thermal-processing liquor wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2159,7 +2209,7 @@ Rejected thermally finished bovine meat is recorded as one atomic exchange at th
 - Amount rule: Record the measured or stock-reconciled mass of Rejected thermally finished bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2171,12 +2221,14 @@ Rejected thermally finished bovine meat is recorded as one atomic exchange at th
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2186,12 +2238,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Thermal finishin
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2201,12 +2255,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Thermal f
 
 R404A refrigerant to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2216,12 +2272,14 @@ R404A refrigerant to air is recorded as one atomic exchange at the Thermal finis
 
 Water to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_evaporated_water` from measured batch masses and moisture data.
+
 - Selected flow: Water to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_evaporated_water` from measured batch masses and moisture data.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2231,12 +2289,14 @@ Water to air is recorded as one atomic exchange at the Thermal finishing and coo
 
 Carbon dioxide, fossil to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2246,12 +2306,14 @@ Carbon dioxide, fossil to air is recorded as one atomic exchange at the Thermal 
 
 Nitrogen oxides to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2261,12 +2323,14 @@ Nitrogen oxides to air is recorded as one atomic exchange at the Thermal finishi
 
 Sulfur dioxide to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2276,12 +2340,14 @@ Sulfur dioxide to air is recorded as one atomic exchange at the Thermal finishin
 
 Particulate matter, <2.5 µm to air is recorded as one atomic exchange at the Thermal finishing and cooling boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Particulate matter, <2.5 µm to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel or named smoking wood and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_finishing_cooling`
@@ -2303,7 +2369,7 @@ Salted bovine meat intermediate is recorded as one atomic exchange at the Packag
 - Amount rule: Record the measured or stock-reconciled mass of Salted bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2318,7 +2384,7 @@ Dried bovine meat intermediate is recorded as one atomic exchange at the Packagi
 - Amount rule: Record the measured or stock-reconciled mass of Dried bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2333,7 +2399,7 @@ Direct wood-smoked bovine meat intermediate is recorded as one atomic exchange a
 - Amount rule: Record the measured or stock-reconciled mass of Direct wood-smoked bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2348,7 +2414,7 @@ Liquid-smoke-treated bovine meat intermediate is recorded as one atomic exchange
 - Amount rule: Record the measured or stock-reconciled mass of Liquid-smoke-treated bovine meat intermediate attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2363,7 +2429,7 @@ Thermally finished preserved bovine meat is recorded as one atomic exchange at t
 - Amount rule: Record the measured or stock-reconciled mass of Thermally finished preserved bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2378,7 +2444,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Packa
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2393,7 +2459,7 @@ Ammonia refrigerant (R717) is recorded as one atomic exchange at the Packaging a
 - Amount rule: Record the measured or stock-reconciled mass of Ammonia refrigerant (R717) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2408,7 +2474,7 @@ Carbon dioxide refrigerant (R744) is recorded as one atomic exchange at the Pack
 - Amount rule: Record the measured or stock-reconciled mass of Carbon dioxide refrigerant (R744) attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2423,7 +2489,7 @@ R404A refrigerant is recorded as one atomic exchange at the Packaging and condit
 - Amount rule: Record the measured or stock-reconciled mass of R404A refrigerant attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2438,7 +2504,7 @@ Polyamide/polyethylene multilayer vacuum pouch is recorded as one atomic exchang
 - Amount rule: Record the measured or stock-reconciled mass of Polyamide/polyethylene multilayer vacuum pouch attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2453,7 +2519,7 @@ Low-density polyethylene film is recorded as one atomic exchange at the Packagin
 - Amount rule: Record the measured or stock-reconciled mass of Low-density polyethylene film attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2468,7 +2534,7 @@ Aluminium foil is recorded as one atomic exchange at the Packaging and condition
 - Amount rule: Record the measured or stock-reconciled mass of Aluminium foil attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2483,7 +2549,7 @@ Regenerated cellulose film is recorded as one atomic exchange at the Packaging a
 - Amount rule: Record the measured or stock-reconciled mass of Regenerated cellulose film attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2498,7 +2564,7 @@ Jute sack is recorded as one atomic exchange at the Packaging and conditioned st
 - Amount rule: Record the measured or stock-reconciled mass of Jute sack attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2513,7 +2579,7 @@ Corrugated fibreboard box is recorded as one atomic exchange at the Packaging an
 - Amount rule: Record the measured or stock-reconciled mass of Corrugated fibreboard box attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2528,7 +2594,7 @@ Polypropylene strapping is recorded as one atomic exchange at the Packaging and 
 - Amount rule: Record the measured or stock-reconciled mass of Polypropylene strapping attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2543,7 +2609,7 @@ Paper label is recorded as one atomic exchange at the Packaging and conditioned 
 - Amount rule: Record the measured or stock-reconciled mass of Paper label attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2558,7 +2624,7 @@ Wooden pallet is recorded as one atomic exchange at the Packaging and conditione
 - Amount rule: Record the measured or stock-reconciled mass of Wooden pallet attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2576,12 +2642,14 @@ Wooden pallet is recorded as one atomic exchange at the Packaging and conditione
 
 Bovine meat, salted, dried or smoked is recorded as one atomic exchange at the Packaging and conditioned storage boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Output measurement — Exactly 1 kg net conforming product; packaging mass is excluded.
+
 - Selected flow: Bovine meat, salted, dried or smoked `b022bdb0-0f92-4323-b5eb-2c5fb085bd19`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net conforming product; packaging mass is excluded.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2598,7 +2666,7 @@ Waste polyamide/polyethylene multilayer vacuum pouch is recorded as one atomic e
 - Amount rule: Record the measured or stock-reconciled mass of Waste polyamide/polyethylene multilayer vacuum pouch attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2613,7 +2681,7 @@ Waste low-density polyethylene film is recorded as one atomic exchange at the Pa
 - Amount rule: Record the measured or stock-reconciled mass of Waste low-density polyethylene film attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2628,7 +2696,7 @@ Waste aluminium foil is recorded as one atomic exchange at the Packaging and con
 - Amount rule: Record the measured or stock-reconciled mass of Waste aluminium foil attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2643,7 +2711,7 @@ Waste regenerated cellulose film is recorded as one atomic exchange at the Packa
 - Amount rule: Record the measured or stock-reconciled mass of Waste regenerated cellulose film attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2658,7 +2726,7 @@ Waste jute sack is recorded as one atomic exchange at the Packaging and conditio
 - Amount rule: Record the measured or stock-reconciled mass of Waste jute sack attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2673,7 +2741,7 @@ Waste corrugated fibreboard box is recorded as one atomic exchange at the Packag
 - Amount rule: Record the measured or stock-reconciled mass of Waste corrugated fibreboard box attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2688,7 +2756,7 @@ Waste polypropylene strapping is recorded as one atomic exchange at the Packagin
 - Amount rule: Record the measured or stock-reconciled mass of Waste polypropylene strapping attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2703,7 +2771,7 @@ Waste paper label is recorded as one atomic exchange at the Packaging and condit
 - Amount rule: Record the measured or stock-reconciled mass of Waste paper label attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2718,7 +2786,7 @@ Waste wooden pallet is recorded as one atomic exchange at the Packaging and cond
 - Amount rule: Record the measured or stock-reconciled mass of Waste wooden pallet attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2733,7 +2801,7 @@ Rejected packaged preserved bovine meat is recorded as one atomic exchange at th
 - Amount rule: Record the measured or stock-reconciled mass of Rejected packaged preserved bovine meat attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2745,12 +2813,14 @@ Rejected packaged preserved bovine meat is recorded as one atomic exchange at th
 
 Ammonia (R717) to air is recorded as one atomic exchange at the Packaging and conditioned storage boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Ammonia (R717) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2760,12 +2830,14 @@ Ammonia (R717) to air is recorded as one atomic exchange at the Packaging and co
 
 Carbon dioxide (R744) to air is recorded as one atomic exchange at the Packaging and conditioned storage boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: Carbon dioxide (R744) to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2775,12 +2847,14 @@ Carbon dioxide (R744) to air is recorded as one atomic exchange at the Packaging
 
 R404A refrigerant to air is recorded as one atomic exchange at the Packaging and conditioned storage boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+
 - Selected flow: R404A refrigerant to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_refrigerant_stock_balance` from opening charge, additions, closing charge and recovered mass.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_conditioned_storage`
@@ -2802,7 +2876,7 @@ Process water is recorded as one atomic exchange at the Cleaning and sanitation 
 - Amount rule: Record the metered volume of Process water attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2817,7 +2891,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the Clean
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2832,7 +2906,7 @@ Purchased saturated steam is recorded as one atomic exchange at the Cleaning and
 - Amount rule: Record the metered or supplier-billed energy of Purchased saturated steam attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2847,7 +2921,7 @@ Purchased hot water is recorded as one atomic exchange at the Cleaning and sanit
 - Amount rule: Record the metered or supplier-billed energy of Purchased hot water attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2862,7 +2936,7 @@ Natural gas is recorded as one atomic exchange at the Cleaning and sanitation bo
 - Amount rule: Record the metered or supplier-billed energy of Natural gas attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2877,7 +2951,7 @@ Low-sulfur diesel fuel is recorded as one atomic exchange at the Cleaning and sa
 - Amount rule: Record the measured or stock-reconciled mass of Low-sulfur diesel fuel attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2892,7 +2966,7 @@ Liquefied petroleum gas is recorded as one atomic exchange at the Cleaning and s
 - Amount rule: Record the measured or stock-reconciled mass of Liquefied petroleum gas attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2907,7 +2981,7 @@ Sodium hydroxide is recorded as one atomic exchange at the Cleaning and sanitati
 - Amount rule: Record the measured or stock-reconciled mass of Sodium hydroxide attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2922,7 +2996,7 @@ Nitric acid is recorded as one atomic exchange at the Cleaning and sanitation bo
 - Amount rule: Record the measured or stock-reconciled mass of Nitric acid attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2937,7 +3011,7 @@ Phosphoric acid is recorded as one atomic exchange at the Cleaning and sanitatio
 - Amount rule: Record the measured or stock-reconciled mass of Phosphoric acid attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2952,7 +3026,7 @@ Sodium hypochlorite is recorded as one atomic exchange at the Cleaning and sanit
 - Amount rule: Record the measured or stock-reconciled mass of Sodium hypochlorite attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2967,7 +3041,7 @@ Peracetic acid is recorded as one atomic exchange at the Cleaning and sanitation
 - Amount rule: Record the measured or stock-reconciled mass of Peracetic acid attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2982,7 +3056,7 @@ Hydrogen peroxide is recorded as one atomic exchange at the Cleaning and sanitat
 - Amount rule: Record the measured or stock-reconciled mass of Hydrogen peroxide attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -2997,7 +3071,7 @@ Benzalkonium chloride is recorded as one atomic exchange at the Cleaning and san
 - Amount rule: Record the measured or stock-reconciled mass of Benzalkonium chloride attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3022,7 +3096,7 @@ Cleaning and sanitation wastewater is recorded as one atomic exchange at the Cle
 - Amount rule: Record the metered volume of Cleaning and sanitation wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3037,7 +3111,7 @@ Waste high-density polyethylene chemical drum is recorded as one atomic exchange
 - Amount rule: Record the measured or stock-reconciled mass of Waste high-density polyethylene chemical drum attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3052,7 +3126,7 @@ Waste polypropylene chemical pail is recorded as one atomic exchange at the Clea
 - Amount rule: Record the measured or stock-reconciled mass of Waste polypropylene chemical pail attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3067,7 +3141,7 @@ Used polyester cleaning cloth is recorded as one atomic exchange at the Cleaning
 - Amount rule: Record the measured or stock-reconciled mass of Used polyester cleaning cloth attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3079,12 +3153,14 @@ Used polyester cleaning cloth is recorded as one atomic exchange at the Cleaning
 
 Carbon dioxide, fossil to air is recorded as one atomic exchange at the Cleaning and sanitation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3094,12 +3170,14 @@ Carbon dioxide, fossil to air is recorded as one atomic exchange at the Cleaning
 
 Nitrogen oxides to air is recorded as one atomic exchange at the Cleaning and sanitation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3109,12 +3187,14 @@ Nitrogen oxides to air is recorded as one atomic exchange at the Cleaning and sa
 
 Sulfur dioxide to air is recorded as one atomic exchange at the Cleaning and sanitation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3124,12 +3204,14 @@ Sulfur dioxide to air is recorded as one atomic exchange at the Cleaning and san
 
 Particulate matter, <2.5 µm to air is recorded as one atomic exchange at the Cleaning and sanitation boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+
 - Selected flow: Particulate matter, <2.5 µm to air
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_stationary_combustion_emission` from each measured fuel and a documented applicable factor, or use direct monitoring.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sanitation`
@@ -3151,7 +3233,7 @@ Grid electricity, medium voltage is recorded as one atomic exchange at the On-si
 - Amount rule: Record the metered or supplier-billed energy of Grid electricity, medium voltage attributable to this process for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3166,7 +3248,7 @@ Ferric chloride is recorded as one atomic exchange at the On-site wastewater tre
 - Amount rule: Record the measured or stock-reconciled mass of Ferric chloride attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3181,7 +3263,7 @@ Sodium hydroxide is recorded as one atomic exchange at the On-site wastewater tr
 - Amount rule: Record the measured or stock-reconciled mass of Sodium hydroxide attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3196,7 +3278,7 @@ Calcium hydroxide is recorded as one atomic exchange at the On-site wastewater t
 - Amount rule: Record the measured or stock-reconciled mass of Calcium hydroxide attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3211,7 +3293,7 @@ Anionic polyacrylamide is recorded as one atomic exchange at the On-site wastewa
 - Amount rule: Record the measured or stock-reconciled mass of Anionic polyacrylamide attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3228,7 +3310,7 @@ Meat-preparation wastewater is recorded as one atomic exchange at the On-site wa
 - Amount rule: Record the metered volume of Meat-preparation wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3243,7 +3325,7 @@ Spent curing brine is recorded as one atomic exchange at the On-site wastewater 
 - Amount rule: Record the metered volume of Spent curing brine attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3258,7 +3340,7 @@ Salt-bearing meat-juice wastewater is recorded as one atomic exchange at the On-
 - Amount rule: Record the metered volume of Salt-bearing meat-juice wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3273,7 +3355,7 @@ Drying condensate wastewater is recorded as one atomic exchange at the On-site w
 - Amount rule: Record the metered volume of Drying condensate wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3288,7 +3370,7 @@ Smokehouse wastewater is recorded as one atomic exchange at the On-site wastewat
 - Amount rule: Record the metered volume of Smokehouse wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3303,7 +3385,7 @@ Spent liquid smoke solution wastewater is recorded as one atomic exchange at the
 - Amount rule: Record the metered volume of Spent liquid smoke solution wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3318,7 +3400,7 @@ Thermal-processing liquor wastewater is recorded as one atomic exchange at the O
 - Amount rule: Record the metered volume of Thermal-processing liquor wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3333,7 +3415,7 @@ Cleaning and sanitation wastewater is recorded as one atomic exchange at the On-
 - Amount rule: Record the metered volume of Cleaning and sanitation wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3356,7 +3438,7 @@ Treated meat-processing wastewater is recorded as one atomic exchange at the On-
 - Amount rule: Record the metered volume of Treated meat-processing wastewater attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3371,7 +3453,7 @@ Dewatered biological wastewater sludge is recorded as one atomic exchange at the
 - Amount rule: Record the measured or stock-reconciled mass of Dewatered biological wastewater sludge attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3386,7 +3468,7 @@ Meat-processing wastewater screenings is recorded as one atomic exchange at the 
 - Amount rule: Record the measured or stock-reconciled mass of Meat-processing wastewater screenings attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3401,7 +3483,7 @@ Waste bovine fat from wastewater treatment is recorded as one atomic exchange at
 - Amount rule: Record the measured or stock-reconciled mass of Waste bovine fat from wastewater treatment attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3416,7 +3498,7 @@ Wastewater-treatment grit is recorded as one atomic exchange at the On-site wast
 - Amount rule: Record the measured or stock-reconciled mass of Wastewater-treatment grit attributable to the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3433,7 +3515,7 @@ Water to surface water is recorded as one atomic exchange at the On-site wastewa
 - Amount rule: Use the measured discharged-water mass, or convert the measured volume with a documented density.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3443,12 +3525,14 @@ Water to surface water is recorded as one atomic exchange at the On-site wastewa
 
 Chemical oxygen demand to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3458,12 +3542,14 @@ Chemical oxygen demand to water is recorded as one atomic exchange at the On-sit
 
 Biochemical oxygen demand, 5 days to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Biochemical oxygen demand, 5 days to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3473,12 +3559,14 @@ Biochemical oxygen demand, 5 days to water is recorded as one atomic exchange at
 
 Suspended solids to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Suspended solids to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3488,12 +3576,14 @@ Suspended solids to water is recorded as one atomic exchange at the On-site wast
 
 Chloride to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Chloride to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3503,12 +3593,14 @@ Chloride to water is recorded as one atomic exchange at the On-site wastewater t
 
 Total nitrogen to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3518,12 +3610,14 @@ Total nitrogen to water is recorded as one atomic exchange at the On-site wastew
 
 Total phosphorus to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3533,12 +3627,14 @@ Total phosphorus to water is recorded as one atomic exchange at the On-site wast
 
 Nitrate to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Nitrate to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3548,12 +3644,14 @@ Nitrate to water is recorded as one atomic exchange at the On-site wastewater tr
 
 Nitrite to water is recorded as one atomic exchange at the On-site wastewater treatment boundary. Record this exact flow only when it occurs in the locked route and finished-product specification.
 
+Calculation — Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+
 - Selected flow: Nitrite to water
 - Flow property / unit: Mass / kg
-- Amount rule: Calculate by `calc_wastewater_pollutant_load` from matched discharge volume and measured concentration.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3568,7 +3666,7 @@ Methane, biogenic to air is recorded as one atomic exchange at the On-site waste
 - Amount rule: Use direct monitoring or calculate from measured treatment activity with a documented applicable factor; no PCR default factor is provided.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3583,7 +3681,7 @@ Dinitrogen monoxide to air is recorded as one atomic exchange at the On-site was
 - Amount rule: Use direct monitoring or calculate from measured treatment activity with a documented applicable factor; no PCR default factor is provided.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_wastewater_treatment`
@@ -3602,19 +3700,21 @@ Dinitrogen monoxide to air is recorded as one atomic exchange at the On-site was
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_meat_receiving_preparation` | `meat_receiving_preparation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_salt_curing` | `salt_curing` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_controlled_drying` | `controlled_drying` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_direct_wood_smoking` | `direct_wood_smoking` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_liquid_smoke_application` | `liquid_smoke_application` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_thermal_finishing_cooling` | `thermal_finishing_cooling` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_packaging_conditioned_storage` | `packaging_conditioned_storage` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_meat_receiving_preparation` | `meat_receiving_preparation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_salt_curing` | `salt_curing` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_controlled_drying` | `controlled_drying` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_direct_wood_smoking` | `direct_wood_smoking` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_liquid_smoke_application` | `liquid_smoke_application` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_thermal_finishing_cooling` | `thermal_finishing_cooling` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_packaging_conditioned_storage` | `packaging_conditioned_storage` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | `atomic_exchanges` | `batch_meter_stock_emission_record` | locked_route_id; finished_spec_id; batch_id; exact_flow_identity; opening_stock; receipts; closing_stock; measured_quantity; meter_period; allocation_key; product_mass; waste_mass; emission_measurement; laboratory_result; destination | Collect signed batch sheets, formulation and issue records, calibrated scales and meters, maintenance ledgers, laboratory reports, waste transfer notes and verified factor records. Keep each atomic flow separately. aggregate only the same route and specification; allocate shared records with a documented causal key, then apply `calc_reference_normalization` | native record unit; normalize to kg, m3, kWh or MJ per reference flow | every batch; continuous or billing-period meters allocated to the same campaign | representative campaign with reporting period and shutdowns declared | all lines, rooms, utilities and treatment assets serving the locked route and specification | per 1 kg reference flow | route approval; source document; calibration; completeness reconciliation; sign-off; factor provenance |
 
 ### Calculation Rules
 

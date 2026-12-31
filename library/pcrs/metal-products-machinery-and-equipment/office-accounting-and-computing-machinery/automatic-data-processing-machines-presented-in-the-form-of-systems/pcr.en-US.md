@@ -35,11 +35,11 @@ The foreground boundary covers component and subassembly receipt, system integra
 | How much | 1 kg net mass of the finished system hardware; separately supplied transport packaging is excluded from net product mass and inventoried separately. |
 | How well | The delivered hardware set is complete against the configuration-controlled BOM and factory acceptance record, and every included compute, storage, network/control, I/O, chassis/rack, power, thermal-management, cabling, and bundled peripheral class is disclosed. |
 | How long or cycle | One accepted production lot or configuration release at the factory gate; this mass reference is not a use-year or computing-service functional unit. |
-| reference_flow_link | One-to-one with the accepted reference product output exchange, normalized from the measured net mass of the delivered configuration to 1 kg. |
+| reference_flow_link | `finished_adp_system_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Automatic data processing machines presented in the form of systems `5476c8d0-2b87-4bb4-8024-ec5c7e3213b4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The foreground boundary covers component and subassembly receipt, system integra
 | Required qualifiers | system configuration ID and BOM revision; product family or model range; number and type of compute, storage, network/control, and I/O units; installed processor/socket, accelerator, memory, and storage configuration; chassis/rack, power-supply/distribution, thermal-management, cabling, and bundled-peripheral inclusion; net hardware mass; packaging inclusion and mass; factory-gate geography; production period; acceptance-test basis |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A missing configuration, BOM, or delivered-hardware disclosure makes the reference flow incomplete.
+
+Product and gate — One-to-one with the accepted reference product output exchange, normalized from the measured net mass of the delivered configuration to 1 kg.
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record every compute node, processor board, blade, accelerator-bearing unit, mai
 - Amount rule: Measured or supplier-documented mass of each included compute-hardware BOM line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_bom`
@@ -118,7 +120,7 @@ Record installed memory modules, storage devices, storage enclosures, controller
 - Amount rule: BOM-line quantity multiplied by measured or supplier-documented unit mass, reconciled to installed configuration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_configuration_bom`
@@ -133,7 +135,7 @@ Record switches, network interfaces, control units, I/O units, interconnect modu
 - Amount rule: Configuration-controlled BOM mass for each included hardware class
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_configuration_bom`
@@ -148,7 +150,7 @@ Record chassis, racks or frames, enclosures, power supplies, power-distribution 
 - Amount rule: Configuration-controlled BOM mass for hardware within the contracted delivery boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_configuration_bom`
@@ -163,7 +165,7 @@ Record fasteners, brackets, adhesives, solder or joining materials, labels, and 
 - Amount rule: Material issues to the production lot minus documented returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_packaging_and_utilities`
@@ -178,7 +180,7 @@ Record primary, secondary, and reusable packaging supplied with the finished sys
 - Amount rule: Packaging BOM or measured packaging issued per accepted delivery configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_packaging_and_utilities`
@@ -193,7 +195,7 @@ Record metered electricity for mechanical assembly, cabling, firmware or softwar
 - Amount rule: Metered integration-stage electricity minus documented non-production baseline, allocated to accepted output by causal stage records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_stage_energy`
@@ -208,7 +210,7 @@ Record electricity consumed by configuration-specific diagnostics, functional te
 - Amount rule: Test-bench or system meter reading for the accepted lot, including attributable retest and excluding unrelated laboratory loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_energy`
@@ -223,7 +225,7 @@ Record only media consumed by foreground integration, leak testing, thermal vali
 - Amount rule: Meter, issue, and return records for the declared configuration and production lot; zero only with documented non-applicability
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_packaging_and_utilities`
@@ -241,12 +243,14 @@ Record only media consumed by foreground integration, leak testing, thermal vali
 
 The output is the complete configured and acceptance-tested system represented by the exact generic CPC 45240 product flow. Packaging is inventoried separately from net product mass.
 
+Output measurement — Fixed reference output after normalization from measured accepted net system mass.
+
 - Selected flow: Automatic data processing machines presented in the form of systems `5476c8d0-2b87-4bb4-8024-ec5c7e3213b4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed reference output after normalization from measured accepted net system mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_output_and_acceptance`
@@ -263,7 +267,7 @@ Record rejected boards, modules, drives, cables, metal or plastic hardware, and 
 - Amount rule: Weighed waste-transfer and production-reject records attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_acceptance`
@@ -278,7 +282,7 @@ Record incoming packaging waste, spent consumables, wastewater, and spent coolan
 - Amount rule: Weighed waste manifests, service records, or measured discharge quantities attributable to the accepted lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_acceptance`
@@ -295,7 +299,7 @@ Record measured or permit-calculated refrigerant releases, volatile compounds, p
 - Amount rule: Metered, mass-balance, or permit-calculated direct release for the production lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished-system hardware
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_acceptance`
@@ -312,14 +316,16 @@ Record measured or permit-calculated refrigerant releases, volatile compounds, p
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_configuration_bom` | `system_integration_test_and_factory_release` | Delivered hardware and subassembly inputs | Configuration-controlled BOM, supplier specification, receiving record, and measured mass | configuration_id; bom_revision; bom_line_id; component_class; supplier_model; quantity; unit_mass_kg; mass_source; upstream_dataset_uuid; integrated_or_bundled; production_lot | Export the released as-built BOM; verify quantities against receiving and build records; use calibrated weighing or supplier mass; map each material class to an upstream dataset. | item and kg | Every configuration revision and production lot | Full declared reporting period; retain the BOM effective dates | Every integration site in scope | Sum line mass as quantity × unit mass within configuration and lot; aggregate only homogeneous lines with the same technology and upstream dataset. | Approved BOM; engineering change record; supplier specification; scale calibration; receiving/build record; upstream-dataset mapping |
-| `cp_materials_packaging_and_utilities` | `system_integration_test_and_factory_release` | Consumables, packaging, water, coolant, and refrigerant | Material issue/return record, packaging BOM, meter, purchase record, and service log | configuration_id; lot_id; material_id; material_state; issued_quantity; returned_quantity; incorporated_quantity; packaging_level; reusable_cycles; meter_start; meter_end; refill_or_recovery_mass | Reconcile stores issues and returns; weigh packaging; read dedicated meters where present; reconcile coolant and refrigerant issues, recovery, and retained fill. | kg and m3 where the source record uses volume | Each lot, delivery, meter interval, or service event | Full declared reporting period | Every integration and test site in scope | Net issues = issued − returned; convert volume to mass only with measured or documented density and conditions; normalize to accepted net system mass. | Stores ledger; packaging specification; calibrated meter/scale; purchase invoice; refrigerant or coolant service log |
-| `cp_stage_energy` | `system_integration_test_and_factory_release` | Integration and acceptance-test electricity | Meter interval, equipment log, test-bench log, and production schedule | site_id; meter_id; stage_code; start_time; end_time; meter_start_kwh; meter_end_kwh; baseline_kwh; configuration_id; lot_id; test_profile; accepted_output_kg | Use dedicated stage or equipment meters where available; otherwise reconcile facility submeter data to production and test logs with a documented causal allocation driver. | kWh | Every production or test interval | Full declared reporting period, including representative operating conditions | Every integration and test site in scope | Net stage energy = end reading − start reading − documented non-production baseline; assign by measured equipment power and time or another causal physical driver. | Meter calibration; timestamped readings; test report; production schedule; baseline study |
-| `cp_output_and_acceptance` | `system_integration_test_and_factory_release` | Accepted system output, rejects, wastes, and direct releases | Factory acceptance record, calibrated net-mass record, reject/rework log, waste manifest, and emission or service record | configuration_id; bom_revision; lot_id; accepted_units; net_system_mass_kg; packaging_mass_kg; acceptance_test_id; reject_id; rework_action; waste_type; waste_mass_kg; treatment_route; substance; compartment; released_mass_kg | Weigh accepted net hardware separately from packaging; link each unit or lot to acceptance tests; reconcile rejects and rework; collect waste and direct-release records by route and substance. | item and kg | Every accepted lot, reject, waste shipment, and release event | Full declared reporting period | Every integration and test site in scope | Sum accepted net mass by configuration; keep packaging separate; assign rejects, rework, waste, and releases to the causing lot before normalization. | Scale calibration; signed acceptance report; serial/lot trace; reject disposition; waste transfer note; permit or service calculation |
+| `cp_configuration_bom` | `system_integration_test_and_factory_release` | Delivered hardware and subassembly inputs | Configuration-controlled BOM, supplier specification, receiving record, and measured mass | configuration_id; bom_revision; bom_line_id; component_class; supplier_model; quantity; unit_mass_kg; mass_source; upstream_dataset_uuid; integrated_or_bundled; production_lot | Export the released as-built BOM; verify quantities against receiving and build records; use calibrated weighing or supplier mass; map each material class to an upstream dataset. Sum line mass as quantity × unit mass within configuration and lot; aggregate only homogeneous lines with the same technology and upstream dataset. | item and kg | Every configuration revision and production lot | Full declared reporting period; retain the BOM effective dates | Every integration site in scope | per 1 kg reference flow | Approved BOM; engineering change record; supplier specification; scale calibration; receiving/build record; upstream-dataset mapping |
+| `cp_materials_packaging_and_utilities` | `system_integration_test_and_factory_release` | Consumables, packaging, water, coolant, and refrigerant | Material issue/return record, packaging BOM, meter, purchase record, and service log | configuration_id; lot_id; material_id; material_state; issued_quantity; returned_quantity; incorporated_quantity; packaging_level; reusable_cycles; meter_start; meter_end; refill_or_recovery_mass | Reconcile stores issues and returns; weigh packaging; read dedicated meters where present; reconcile coolant and refrigerant issues, recovery, and retained fill. Net issues = issued − returned; convert volume to mass only with measured or documented density and conditions; normalize to accepted net system mass. | kg and m3 where the source record uses volume | Each lot, delivery, meter interval, or service event | Full declared reporting period | Every integration and test site in scope | per 1 kg reference flow | Stores ledger; packaging specification; calibrated meter/scale; purchase invoice; refrigerant or coolant service log |
+| `cp_stage_energy` | `system_integration_test_and_factory_release` | Integration and acceptance-test electricity | Meter interval, equipment log, test-bench log, and production schedule | site_id; meter_id; stage_code; start_time; end_time; meter_start_kwh; meter_end_kwh; baseline_kwh; configuration_id; lot_id; test_profile; accepted_output_kg | Use dedicated stage or equipment meters where available; otherwise reconcile facility submeter data to production and test logs with a documented causal allocation driver. Net stage energy = end reading − start reading − documented non-production baseline; assign by measured equipment power and time or another causal physical driver. | kWh | Every production or test interval | Full declared reporting period, including representative operating conditions | Every integration and test site in scope | per 1 kg reference flow | Meter calibration; timestamped readings; test report; production schedule; baseline study |
+| `cp_output_and_acceptance` | `system_integration_test_and_factory_release` | Accepted system output, rejects, wastes, and direct releases | Factory acceptance record, calibrated net-mass record, reject/rework log, waste manifest, and emission or service record | configuration_id; bom_revision; lot_id; accepted_units; net_system_mass_kg; packaging_mass_kg; acceptance_test_id; reject_id; rework_action; waste_type; waste_mass_kg; treatment_route; substance; compartment; released_mass_kg | Weigh accepted net hardware separately from packaging; link each unit or lot to acceptance tests; reconcile rejects and rework; collect waste and direct-release records by route and substance. Sum accepted net mass by configuration; keep packaging separate; assign rejects, rework, waste, and releases to the causing lot before normalization. | item and kg | Every accepted lot, reject, waste shipment, and release event | Full declared reporting period | Every integration and test site in scope | per 1 kg reference flow | Scale calibration; signed acceptance report; serial/lot trace; reject disposition; waste transfer note; permit or service calculation |
 
 ### Calculation Rules
 

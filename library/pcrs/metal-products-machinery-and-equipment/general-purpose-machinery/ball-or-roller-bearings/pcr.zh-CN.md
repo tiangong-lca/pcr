@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格轴承产品净质量，不含另行报告的包装 |
 | How well | 符合已申报产品规格，并通过适用的尺寸、内部游隙、表面、外观、旋转灵活性、振动或噪声及标识检验 |
 | How long or cycle | 工厂大门申报单位，不表示使用寿命周期。下游研究若建模使用阶段，须另行申报应用、载荷、转速、润滑、环境、维护和寿命假设。 |
-| reference_flow_link | 输出行 `final_bearing_output` 为参考流并严格归一化为 1 kg。 |
+| reference_flow_link | `final_bearing_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 滚珠轴承或滚柱轴承 `9b10184f-db9d-4cc7-94b5-02ab19ca370d` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 制造商和场址地理；报告期；产品代号；滚珠或滚柱类型及子型；径向或推力结构；内径、外径和宽度；轴承净质量；套圈和滚动体材料牌号；保持架材料及有无；密封或防尘盖状态；润滑剂类型和填充量；防锈状态；精度与内部游隙等级；基本额定载荷或已申报性能规格；自制与外包制造步骤；分配方法；包装组成和质量 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　输出行 `final_bearing_output` 为参考流并严格归一化为 1 kg。
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收质量减去有记录的退回和报告期库存增加，并归属于合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -123,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测阶段电力换算为 MJ 并归属于合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -154,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程并进入内部回收或外部处理的实测湿态或干态切屑质量，同时申报测量状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测热处理电力换算为 MJ 并归属于合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -194,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已申报参考条件下的计量气体体积；全电或外包路线记录零值和不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_gas`
@@ -224,12 +226,14 @@ sync_with: pcr.en-US.md
 
 仅记录前景边界内天然气燃烧直接排入空气的化石二氧化碳，不得把上游电力或燃料供应排放复制到本行。
 
+计算依据　实测烟气质量，或依据 `calc_direct_fossil_co2` 由计量燃料和供应商特定碳含量计算化石 CO2。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：实测烟气质量，或依据 `calc_direct_fossil_co2` 由计量燃料和供应商特定碳含量计算化石 CO2
+- 数量规则：按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_combustion`
@@ -250,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测阶段电力换算为 MJ 并归属于合格产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -265,7 +269,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越场址或过程边界的实测补充水；不得重复报告循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -296,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以已申报湿态或干态离开过程并进入回收或处理的实测磨屑质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -311,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越所选处理边界的实测废水质量，扣除有记录的内部循环量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -336,7 +340,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向合格轴承发放的实测润滑脂，减去有记录的可回收退料和报告期库存增加
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_mass`
@@ -351,7 +355,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发油量减去有记录的退回量，并核对留存和废弃部分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_mass`
@@ -394,7 +398,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向已包装合格轴承产出发放的实测纸箱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格轴承成品产出；包装不计入参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -416,12 +420,14 @@ sync_with: pcr.en-US.md
 
 仅记录在完成适用游隙、旋转灵活性、振动或噪声、外观、尺寸、标识、防锈和包装检查后放行的合格产品。包装质量不属于 1 kg 轴承净产出。
 
+产出计量　根据参考流定义严格为 1 kg 合格轴承净产出。
+
 - 选定流：滚珠轴承或滚柱轴承 `9b10184f-db9d-4cc7-94b5-02ab19ca370d`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：根据参考流定义严格为 1 kg 合格轴承净产出
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -446,19 +452,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `forming_and_turning` | `bearing_steel_input` | 秤量与库存记录 | 合金牌号；交付形态；毛重和皮重；期初期末库存；退回；在制品 | 按合金和路线称量投料钢材，核对库存、退回、切屑和在制品。 | kg | 每次接收和生产批次 | 代表性报告期 | 报告场址及归属的合同成形 | 净归属质量除以合格产出质量 | 秤具身份、校准状态、库存核对、供应商记录 |
-| `cp_stage_electricity` | `forming_and_turning`; `heat_treatment`; `grinding_honing_cleaning` | `forming_electricity`; `heat_treatment_electricity`; `grinding_electricity` | 电表记录 | 表读数；时间戳；计量边界；阶段；批次；共用负荷驱动因子 | 分阶段计量；共用电表只按有记录的机器时间、经核验额定负荷或炉内占用分配。 | kWh 和 MJ | 连续或每批次 | 与产出同期 | 每个纳入场址和外包操作 | 阶段总量换算 MJ 后除以合格产出质量 | 电表身份、校准、分配表、电费账单核对 |
-| `cp_waste_mass` | `forming_and_turning`; `grinding_honing_cleaning` | `steel_machining_chips`; `steel_grinding_swarf` | 废物称量和转移记录 | 毛重；皮重；干湿状态；合金；夹带液体；去向；废物终止状态 | 每次移出时分别称量，并扣除有记录容器皮重。 | kg | 每次移出 | 与产出同期 | 每个废物产生操作 | 净废物流质量除以合格产出质量 | 过磅单、皮重记录、废物转移单、水分或夹带液体说明 |
-| `cp_natural_gas` | `heat_treatment` | `natural_gas_heat_treatment` | 气表或核对后的账单记录 | 体积；温度；压力；时间戳；炉体；组成或热值 | 读取热处理气表，或将账单体积与炉体运行核对并注明参考条件。 | m3 | 连续或每炉批次 | 与热处理产出同期 | 前景边界内燃气热处理 | 归属的参考条件体积除以合格产出质量 | 仪表身份、校准、账单核对、供应商规格 |
-| `cp_direct_combustion` | `heat_treatment` | `fossil_co2_heat_treatment` | 烟气结果或燃料碳计算 | 烟气质量或燃料量；碳含量或排放因子；氧化率；单位换算 | 优先使用现场烟气或燃料碳记录；否则按计量燃气、供应商因子和氧化假设计算。 | kg | 每监测期或炉批次 | 与燃料记录同期 | 仅前景燃气设备 | 直接化石 CO2 除以合格产出质量 | 烟气报告或完整因子出处与计算表 |
-| `cp_process_water` | `grinding_honing_cleaning` | `process_water_cleaning` | 水表或秤量记录 | 补充量；水源；水质；温度；密度；循环边界 | 计量或称量交付清洗的净补充水，排除总循环流。 | kg | 连续或每清洗批次 | 与清洗产出同期 | 前景水基清洗系统 | 净补充水质量除以合格产出质量 | 仪表身份、校准、密度换算、水平衡 |
-| `cp_cleaning_wastewater` | `grinding_honing_cleaning` | `cleaning_wastewater` | 出水仪表、秤量和转移记录 | 数量；温度；密度；去向；污染物表征 | 计量或称量离开前景边界的废水，并与用水、留存和蒸发核对。 | kg | 连续或每次排放 | 与清洗输入同期 | 前景水基清洗系统 | 跨边界废水质量除以合格产出质量 | 仪表或过磅单、密度换算、水平衡、处理记录 |
-| `cp_auxiliary_mass` | `assembly_lubrication_preservation` | `bearing_lubricating_grease`; `bearing_rust_preventive_oil` | 秤量、采购与库存记录 | 产品名；牌号；供应商；批号；毛重皮重；期初期末库存 | 称量或核对每种实际使用或留存在轴承上的具体辅助品。 | kg | 每批次和报告期 | 与装配产出同期 | 装配和防锈操作 | 净归属产品质量除以合格产出质量 | 秤具校准、采购库存核对、产品规格或安全数据标识 |
-| `cp_packaging_mass` | `inspection_packaging` | `packaging_corrugated_boxes` | 包装称量和领用记录 | 箱体规格；毛重皮重；领用、未用和退回量；再生含量 | 称量已申报产出使用的纸箱，扣除未用和退回量，并与轴承净质量分开。 | kg | 每包装批次 | 与包装产出同期 | 最终包装操作 | 纸箱质量除以合格轴承净质量 | 秤具校准、包装领用核对、供应商规格 |
+| `cp_material_mass` | `forming_and_turning` | `bearing_steel_input` | 秤量与库存记录 | 合金牌号；交付形态；毛重和皮重；期初期末库存；退回；在制品 | 按合金和路线称量投料钢材，核对库存、退回、切屑和在制品。净归属质量除以合格产出质量 | kg | 每次接收和生产批次 | 代表性报告期 | 报告场址及归属的合同成形 | 每 1 kg 参考流 | 秤具身份、校准状态、库存核对、供应商记录 |
+| `cp_stage_electricity` | `forming_and_turning`; `heat_treatment`; `grinding_honing_cleaning` | `forming_electricity`; `heat_treatment_electricity`; `grinding_electricity` | 电表记录 | 表读数；时间戳；计量边界；阶段；批次；共用负荷驱动因子 | 分阶段计量；共用电表只按有记录的机器时间、经核验额定负荷或炉内占用分配。阶段总量换算 MJ 后除以合格产出质量 | kWh 和 MJ | 连续或每批次 | 与产出同期 | 每个纳入场址和外包操作 | 每 1 kg 参考流 | 电表身份、校准、分配表、电费账单核对 |
+| `cp_waste_mass` | `forming_and_turning`; `grinding_honing_cleaning` | `steel_machining_chips`; `steel_grinding_swarf` | 废物称量和转移记录 | 毛重；皮重；干湿状态；合金；夹带液体；去向；废物终止状态 | 每次移出时分别称量，并扣除有记录容器皮重。净废物流质量除以合格产出质量 | kg | 每次移出 | 与产出同期 | 每个废物产生操作 | 每 1 kg 参考流 | 过磅单、皮重记录、废物转移单、水分或夹带液体说明 |
+| `cp_natural_gas` | `heat_treatment` | `natural_gas_heat_treatment` | 气表或核对后的账单记录 | 体积；温度；压力；时间戳；炉体；组成或热值 | 读取热处理气表，或将账单体积与炉体运行核对并注明参考条件。归属的参考条件体积除以合格产出质量 | m3 | 连续或每炉批次 | 与热处理产出同期 | 前景边界内燃气热处理 | 每 1 kg 参考流 | 仪表身份、校准、账单核对、供应商规格 |
+| `cp_direct_combustion` | `heat_treatment` | `fossil_co2_heat_treatment` | 烟气结果或燃料碳计算 | 烟气质量或燃料量；碳含量或排放因子；氧化率；单位换算 | 优先使用现场烟气或燃料碳记录；否则按计量燃气、供应商因子和氧化假设计算。直接化石 CO2 除以合格产出质量 | kg | 每监测期或炉批次 | 与燃料记录同期 | 仅前景燃气设备 | 每 1 kg 参考流 | 烟气报告或完整因子出处与计算表 |
+| `cp_process_water` | `grinding_honing_cleaning` | `process_water_cleaning` | 水表或秤量记录 | 补充量；水源；水质；温度；密度；循环边界 | 计量或称量交付清洗的净补充水，排除总循环流。净补充水质量除以合格产出质量 | kg | 连续或每清洗批次 | 与清洗产出同期 | 前景水基清洗系统 | 每 1 kg 参考流 | 仪表身份、校准、密度换算、水平衡 |
+| `cp_cleaning_wastewater` | `grinding_honing_cleaning` | `cleaning_wastewater` | 出水仪表、秤量和转移记录 | 数量；温度；密度；去向；污染物表征 | 计量或称量离开前景边界的废水，并与用水、留存和蒸发核对。跨边界废水质量除以合格产出质量 | kg | 连续或每次排放 | 与清洗输入同期 | 前景水基清洗系统 | 每 1 kg 参考流 | 仪表或过磅单、密度换算、水平衡、处理记录 |
+| `cp_auxiliary_mass` | `assembly_lubrication_preservation` | `bearing_lubricating_grease`; `bearing_rust_preventive_oil` | 秤量、采购与库存记录 | 产品名；牌号；供应商；批号；毛重皮重；期初期末库存 | 称量或核对每种实际使用或留存在轴承上的具体辅助品。净归属产品质量除以合格产出质量 | kg | 每批次和报告期 | 与装配产出同期 | 装配和防锈操作 | 每 1 kg 参考流 | 秤具校准、采购库存核对、产品规格或安全数据标识 |
+| `cp_packaging_mass` | `inspection_packaging` | `packaging_corrugated_boxes` | 包装称量和领用记录 | 箱体规格；毛重皮重；领用、未用和退回量；再生含量 | 称量已申报产出使用的纸箱，扣除未用和退回量，并与轴承净质量分开。纸箱质量除以合格轴承净质量 | kg | 每包装批次 | 与包装产出同期 | 最终包装操作 | 每 1 kg 参考流 | 秤具校准、包装领用核对、供应商规格 |
 | `cp_output_mass` | `inspection_packaging` | `final_bearing_output` | 放行秤量和生产记录 | 产品代号；净质量；合格数量；不合格品；在制品；发运 | 放行检验后、运输包装前称量合格轴承净质量，并核对生产和发运。 | kg | 每放行批次 | 代表性报告期 | 所有纳入的轴承生产场址 | 合格净质量为分母并归一化为 1 kg | 秤具校准、检验放行、生产与发运核对 |
 
 ### 计算规则

@@ -33,11 +33,11 @@ Complete microscopes and diffraction apparatus, optical microscopes and their pa
 | How much | 1 kg of conforming finished product |
 | How well | Meets the declared drawing, material grade, dimensional tolerances, surface condition, cleanliness, and acceptance criteria |
 | How long or cycle | One production period represented by the foreground data, with no use-life equivalence claimed |
-| reference_flow_link | The output row `finished_reference_product` realizes the functional unit after normalization to conforming output mass |
+| reference_flow_link | `finished_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts and accessories for the goods of subclass 48261 |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Complete microscopes and diffraction apparatus, optical microscopes and their pa
 | Required qualifiers | instrument family and dedicated function; part number or drawing revision; material grade; manufacturing route; dimensional and surface acceptance criteria; cleanliness requirement; site geography; production period; allocation method; excluded operations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The output row `finished_reference_product` realizes the functional unit after normalization to conforming output mass
 
 ## 4. Measurement and Unit Rules
 
@@ -97,7 +99,7 @@ Stainless-steel sheet crosses the site gate as the material stock for the repres
 - Amount rule: Net stainless-steel sheet consumed from purchase and stock records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -112,7 +114,7 @@ Purchased electricity crosses the site boundary to power machining, handling, in
 - Amount rule: Metered electricity attributable to the represented production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -130,12 +132,14 @@ Purchased electricity crosses the site boundary to power machining, handling, in
 
 The quality-released unpackaged part or accessory is the reference output. Record conforming net mass separately from rejects and work in progress.
 
+Output measurement — 1 kg after normalization from measured conforming output mass.
+
 - Selected flow: Parts and accessories for the goods of subclass 48261
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg after normalization from measured conforming output mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_mass`
@@ -152,7 +156,7 @@ Stainless-steel offcuts, chips, and turnings leaving the foreground boundary as 
 - Amount rule: Measured segregated stainless-steel scrap leaving the site, adjusted for stored scrap inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_mass`
@@ -170,14 +174,16 @@ Stainless-steel offcuts, chips, and turnings leaving the foreground boundary as 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `precision_part_manufacturing` | stainless-steel sheet input | purchase, receiving, issue, and stock records | supplier; grade; form; received mass; issued mass; opening stock; closing stock; product link | Reconcile traceable material records to the represented product and period | kg | each receipt and issue; period close | Same production period as output | All included production areas at the site | issued mass plus opening stock minus closing stock, net of documented transfers | purchase documents; material certificates; stock reconciliation; scale calibration |
-| `cp_electricity_meter` | `precision_part_manufacturing` | purchased electricity input | utility invoice, main meter, and submeter records | meter id; opening reading; closing reading; multiplier; kWh; production link; shared-meter driver | Read calibrated meters and reconcile submeters to the site total | kWh, converted to MJ | continuous or at least monthly | Same production period as output | Included equipment and directly attributable support loads | sum validated readings, subtract excluded loads, then apply documented shared-meter allocation | invoices; meter logs; calibration or verification records; allocation worksheet |
+| `cp_material_receipts` | `precision_part_manufacturing` | stainless-steel sheet input | purchase, receiving, issue, and stock records | supplier; grade; form; received mass; issued mass; opening stock; closing stock; product link | Reconcile traceable material records to the represented product and period. issued mass plus opening stock minus closing stock, net of documented transfers | kg | each receipt and issue; period close | Same production period as output | All included production areas at the site | per 1 kg reference flow | purchase documents; material certificates; stock reconciliation; scale calibration |
+| `cp_electricity_meter` | `precision_part_manufacturing` | purchased electricity input | utility invoice, main meter, and submeter records | meter id; opening reading; closing reading; multiplier; kWh; production link; shared-meter driver | Read calibrated meters and reconcile submeters to the site total. sum validated readings, subtract excluded loads, then apply documented shared-meter allocation | kWh, converted to MJ | continuous or at least monthly | Same production period as output | Included equipment and directly attributable support loads | per 1 kg reference flow | invoices; meter logs; calibration or verification records; allocation worksheet |
 | `cp_output_mass` | `precision_part_manufacturing` | conforming reference output | production and quality-release records | part number; drawing revision; batch; accepted quantity; unit net mass or batch net mass; rejected quantity | Weigh accepted output or multiply verified unit net mass by accepted count | kg | each batch | Same production period as inputs | All conforming output from the included site | sum conforming net mass; exclude packaging, rejects, and unfinished work | calibrated scale record; release record; count-to-mass check |
-| `cp_scrap_mass` | `precision_part_manufacturing` | stainless-steel scrap output | scrap scale tickets and scrap-stock records | waste stream id; material grade; measured mass; opening stock; closing stock; destination | Weigh segregated scrap and reconcile stored scrap inventory | kg | each dispatch and period close | Same production period as output | All included production areas at the site | dispatched mass plus closing stock minus opening stock, net of documented transfers | scale ticket; segregation record; inventory reconciliation; destination record |
+| `cp_scrap_mass` | `precision_part_manufacturing` | stainless-steel scrap output | scrap scale tickets and scrap-stock records | waste stream id; material grade; measured mass; opening stock; closing stock; destination | Weigh segregated scrap and reconcile stored scrap inventory. dispatched mass plus closing stock minus opening stock, net of documented transfers | kg | each dispatch and period close | Same production period as output | All included production areas at the site | per 1 kg reference flow | scale ticket; segregation record; inventory reconciliation; destination record |
 
 ### Calculation Rules
 

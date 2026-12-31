@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of conforming saleable product on the declared dry or conditioned mass basis at the manufacturing gate."
   how_well: "Meets the declared fibre composition, construction route, width or dimensions, mass per unit length or area, colour, finish, tensile or appearance requirements and acceptance grade."
   how_long_or_cycle: "One completed production lot or reporting-period production mix delivered at the plant gate; no use-stage lifetime is assigned."
-  reference_flow_link: "The reference flow is the mass of conforming saleable CPC 27911 product required to provide the functional unit."
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_rule_1
@@ -153,14 +153,14 @@ process_inventory:
           name: "Cotton yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Cotton yarn crosses the foreground boundary when it is physically issued to the declared product route. Record only the mass attributable to the represented lot."
+          description: "Cotton yarn crosses the foreground boundary when it is physically issued to the declared product route. Record only the mass attributable to the represented lot. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured issue mass adjusted for returned yarn and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -171,14 +171,14 @@ process_inventory:
           name: "Polyester filament yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyester filament yarn crosses the boundary when the declared product bill of materials specifies it. Record it separately from every other fibre input."
+          description: "Polyester filament yarn crosses the boundary when the declared product bill of materials specifies it. Record it separately from every other fibre input. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured issue mass adjusted for returned yarn and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -189,14 +189,14 @@ process_inventory:
           name: "Polyamide filament yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Polyamide filament yarn is recorded when it is consumed in the represented product. Its mass shall not be merged with polyester or elastane."
+          description: "Polyamide filament yarn is recorded when it is consumed in the represented product. Its mass shall not be merged with polyester or elastane. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured issue mass adjusted for returned yarn and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -207,14 +207,14 @@ process_inventory:
           name: "Viscose filament yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Viscose filament yarn is recorded as one separate material exchange when used in the represented construction."
+          description: "Viscose filament yarn is recorded as one separate material exchange when used in the represented construction. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured issue mass adjusted for returned yarn and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -225,14 +225,14 @@ process_inventory:
           name: "Elastane yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Elastane yarn is recorded when elasticity is provided by this constituent. Record its issued mass independently of structural yarns."
+          description: "Elastane yarn is recorded when elasticity is provided by this constituent. Record its issued mass independently of structural yarns. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured issue mass adjusted for returned yarn and stock change"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -243,14 +243,14 @@ process_inventory:
           name: "Water-based acrylic adhesive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Water-based acrylic adhesive crosses the boundary only for a route that assembles warp ends by adhesive or applies that exact adhesive formulation. Record supplied product mass and retained solids separately in the raw record."
+          description: "Water-based acrylic adhesive crosses the boundary only for a route that assembles warp ends by adhesive or applies that exact adhesive formulation. Record supplied product mass and retained solids separately in the raw record. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured adhesive issue mass minus returned unused adhesive"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -261,14 +261,14 @@ process_inventory:
           name: "Electricity, supplied"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Purchased electricity operates looms, braiders, adhesive-assembly equipment, drives, compressed-air systems and attributable room conditioning."
+          description: "Purchased electricity operates looms, braiders, adhesive-assembly equipment, drives, compressed-air systems and attributable room conditioning. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "metered or physically allocated electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -286,14 +286,14 @@ process_inventory:
           name: "Unfinished narrow woven polyester tape"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The unfinished narrow textile is the measured output transferred to finishing or final conversion. Its subtype and construction shall match the represented route."
+          description: "The unfinished narrow textile is the measured output transferred to finishing or final conversion. Its subtype and construction shall match the represented route. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured transfer mass of unfinished narrow textile"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -305,14 +305,14 @@ process_inventory:
           name: "Waste polyester textile tape"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Off-spec polyester tape, broken ends and edge trim that leave the process as waste are weighed by destination. Rework returned to forming remains an internal transfer."
+          description: "Off-spec polyester tape, broken ends and edge trim that leave the process as waste are weighed by destination. Rework returned to forming remains an internal transfer. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured waste mass sent to the declared recovery or disposal destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -325,14 +325,14 @@ process_inventory:
           name: "Particulate matter, unspecified, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Particulate matter released from the forming area is recorded only when a direct air emission crosses the site boundary after any capture system."
+          description: "Particulate matter released from the forming area is recorded only when a direct air emission crosses the site boundary after any capture system. Source basis — per 1 kg unfinished narrow textile output."
           amount:
             expression: "measured outlet mass or a documented site emission calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg unfinished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_forming_material_energy
@@ -348,14 +348,14 @@ process_inventory:
           name: "Unfinished narrow woven polyester tape"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The measured unfinished narrow textile enters only when on-site wet or thermal finishing is part of the represented route."
+          description: "The measured unfinished narrow textile enters only when on-site wet or thermal finishing is part of the represented route. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured lot input mass on the common textile mass basis"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -366,14 +366,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water supplied to washing, bleaching, dyeing, rinsing, chemical finishing and equipment cleaning is metered separately from internal reuse."
+          description: "Water supplied to washing, bleaching, dyeing, rinsing, chemical finishing and equipment cleaning is metered separately from internal reuse. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied water for included finishing operations"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -385,14 +385,14 @@ process_inventory:
           name: "Sodium hydroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium hydroxide is recorded as one chemical exchange when consumed in the declared cleaning, scouring or pH-control recipe."
+          description: "Sodium hydroxide is recorded as one chemical exchange when consumed in the declared cleaning, scouring or pH-control recipe. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied product mass attributable to the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -404,14 +404,14 @@ process_inventory:
           name: "Hydrogen peroxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Hydrogen peroxide is recorded independently when the represented route uses it for bleaching or another declared treatment."
+          description: "Hydrogen peroxide is recorded independently when the represented route uses it for bleaching or another declared treatment. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied product mass attributable to the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -423,14 +423,14 @@ process_inventory:
           name: "Sodium chloride"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sodium chloride is one separately recorded process chemical when it is added to the declared dyeing recipe."
+          description: "Sodium chloride is one separately recorded process chemical when it is added to the declared dyeing recipe. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied salt mass attributable to the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -442,14 +442,14 @@ process_inventory:
           name: "Reactive Blue 19"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Reactive Blue 19 is recorded only when this exact dye is consumed for the represented colour recipe; it is not a placeholder for other colorants."
+          description: "Reactive Blue 19 is recorded only when this exact dye is consumed for the represented colour recipe; it is not a placeholder for other colorants. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied dye product mass attributable to the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -461,14 +461,14 @@ process_inventory:
           name: "Acetic acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Acetic acid is separately recorded when used for pH adjustment, neutralisation or the declared finishing recipe."
+          description: "Acetic acid is separately recorded when used for pH adjustment, neutralisation or the declared finishing recipe. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured supplied acid mass attributable to the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -480,14 +480,14 @@ process_inventory:
           name: "Electricity, supplied"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Purchased electricity operates finishing machines, pumps, dosing, ventilation, drying drives and controls."
+          description: "Purchased electricity operates finishing machines, pumps, dosing, ventilation, drying drives and controls. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "metered or physically allocated electricity consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -499,14 +499,14 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Natural gas is recorded separately when combusted on site for direct or indirect heating of the included finishing route."
+          description: "Natural gas is recorded separately when combusted on site for direct or indirect heating of the included finishing route. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "metered gas consumption with documented net-calorific-value conversion"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -518,14 +518,14 @@ process_inventory:
           name: "Steam, purchased"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Purchased steam crossing the site boundary is recorded independently of on-site natural gas and electricity."
+          description: "Purchased steam crossing the site boundary is recorded independently of on-site natural gas and electricity. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "metered steam energy or metered mass converted with recorded pressure, temperature and enthalpy"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -543,14 +543,14 @@ process_inventory:
           name: "Finished dyed narrow woven polyester tape"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The finished narrow textile is weighed after the declared wet and thermal operations and before final conversion and inspection."
+          description: "The finished narrow textile is weighed after the declared wet and thermal operations and before final conversion and inspection. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured conforming transfer mass from finishing"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -562,14 +562,14 @@ process_inventory:
           name: "Textile finishing wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater leaving the finishing process is recorded by measured volume and destination before treatment, reuse or off-site transfer."
+          description: "Wastewater leaving the finishing process is recorded by measured volume and destination before treatment, reuse or off-site transfer. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured wastewater volume leaving included finishing operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -582,14 +582,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide is recorded when natural gas is combusted in an included on-site finishing heat source and the emission crosses the site boundary."
+          description: "Fossil carbon dioxide is recorded when natural gas is combusted in an included on-site finishing heat source and the emission crosses the site boundary. Source basis — per 1 kg finished narrow textile output."
           amount:
             expression: "measured emission or documented site calculation from metered natural gas"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg finished narrow textile output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_material_energy_water
@@ -611,7 +611,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming saleable product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -629,7 +629,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming saleable product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -647,7 +647,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming saleable product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -668,13 +668,13 @@ process_inventory:
           flow_ref:
             uuid: "706a70f1-432b-41bc-b000-ddf409e94f3f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The accepted dry or conditioned saleable output is the quantitative reference and shall carry all required product qualifiers."
+          description: "The accepted dry or conditioned saleable output is the quantitative reference and shall carry all required product qualifiers. Output measurement — measured accepted output mass normalized to the 1 kg reference flow."
           amount:
-            expression: "measured accepted output mass normalized to the 1 kg reference flow"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming saleable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -693,7 +693,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming saleable product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -712,14 +712,14 @@ process_inventory:
           name: "Textile finishing wastewater"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Wastewater from the included finishing route enters the on-site treatment system as one measured transfer."
+          description: "Wastewater from the included finishing route enters the on-site treatment system as one measured transfer. Source basis — per 1 m3 wastewater treated."
           amount:
             expression: "measured wastewater volume entering on-site treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -731,14 +731,14 @@ process_inventory:
           name: "Electricity, supplied"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Purchased electricity operates pumps, aeration, dosing and sludge-handling equipment attributable to the treated textile wastewater."
+          description: "Purchased electricity operates pumps, aeration, dosing and sludge-handling equipment attributable to the treated textile wastewater. Source basis — per 1 m3 wastewater treated."
           amount:
             expression: "metered or physically allocated treatment electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -758,14 +758,14 @@ process_inventory:
           name: "Textile wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Sludge leaving on-site treatment is weighed on a declared wet or dry-solids basis and assigned to its actual destination."
+          description: "Sludge leaving on-site treatment is weighed on a declared wet or dry-solids basis and assigned to its actual destination. Source basis — per 1 m3 wastewater treated."
           amount:
             expression: "measured sludge mass with moisture or dry-solids content recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -778,14 +778,14 @@ process_inventory:
           name: "Water, treated, to surface water"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Treated water crossing the site boundary is measured at the discharge point and kept separate from water internally reused."
+          description: "Treated water crossing the site boundary is measured at the discharge point and kept separate from water internally reused. Source basis — per 1 m3 wastewater treated."
           amount:
             expression: "measured discharge volume at the site boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 m3 wastewater treated"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wastewater_treatment
@@ -815,48 +815,48 @@ dataset_production:
       flow_role: "yarns, adhesive, electricity, unfinished output, waste and dust"
       record_type: "issue records, BOM, stock ledger, meters, production log, waste tickets and emission records"
       raw_fields: "product code; lot; constituent identity; supplier; opening stock; issues; returns; closing stock; meter readings; output mass; waste mass and destination; dust measurement or calculation"
-      collection_method: "collect by lot and reconcile material and energy records to the forming line"
+      collection_method: "collect by lot and reconcile material and energy records to the forming line. sum accepted records, subtract returns and stock increase, allocate shared meters with a documented physical driver, then divide by unfinished output"
       unit: "kg, kWh"
       frequency: "each lot with monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period or documented campaign"
       site_scope: "all equipment and shared services attributable to forming"
-      aggregation_rule: "sum accepted records, subtract returns and stock increase, allocate shared meters with a documented physical driver, then divide by unfinished output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated scales and meters; BOM approval; stock reconciliation; waste tickets; emission method and control-device status"
     - protocol_id: cp_finishing_material_energy_water
       process_id: "wet_thermal_finishing"
       flow_role: "incoming textile, each listed chemical, water, energy, finished output, wastewater and direct emissions"
       record_type: "lot sheet, chemical issue, water and energy meters, production log, discharge meter and emission record"
       raw_fields: "incoming and outgoing textile mass; supplied chemical identity and concentration; chemical issue mass; supplied and reused water; electricity; natural gas; steam; wastewater volume; direct-emission result"
-      collection_method: "collect by recipe and lot, with process-level annual reconciliation"
+      collection_method: "collect by recipe and lot, with process-level annual reconciliation. sum measured inputs and outputs by recipe, preserve each chemical and energy carrier, and divide by finished output"
       unit: "kg, m3, kWh, MJ"
       frequency: "each lot with monthly and annual reconciliation"
       temporal_coverage: "representative continuous 12-month period or documented campaign"
       site_scope: "all included wet and thermal finishing equipment"
-      aggregation_rule: "sum measured inputs and outputs by recipe, preserve each chemical and energy carrier, and divide by finished output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meters; recipe approval; supplier specification; laboratory record; discharge record; process-change log"
     - protocol_id: cp_conversion_inspection
       process_id: "conversion_inspection"
       flow_role: "textile input, electricity, accepted product and off-cuts"
       record_type: "transfer ticket, meter, inspection log, scale and waste ticket"
       raw_fields: "incoming state and mass; electricity; accepted product subtype and mass; reject mass; off-cut mass; rework; destination"
-      collection_method: "collect each production lot through final acceptance"
+      collection_method: "collect each production lot through final acceptance. reconcile incoming textile with accepted output, rework, stock change and waste, then normalize to accepted output"
       unit: "kg, kWh"
       frequency: "each lot"
       temporal_coverage: "representative continuous 12-month period or documented campaign"
       site_scope: "all final conversion and inspection operations"
-      aggregation_rule: "reconcile incoming textile with accepted output, rework, stock change and waste, then normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; acceptance specification; inspection record; waste ticket; rework log"
     - protocol_id: cp_wastewater_treatment
       process_id: "wastewater_treatment"
       flow_role: "wastewater input, electricity, treated discharge and sludge"
       record_type: "inlet and outlet meters, electricity meter, laboratory report and sludge ticket"
       raw_fields: "inlet volume; outlet volume; reuse volume; electricity; discharge point; sludge mass; moisture or dry solids; destination; monitored parameters"
-      collection_method: "monitor at treatment inlet, final outlet and sludge transfer point"
+      collection_method: "monitor at treatment inlet, final outlet and sludge transfer point. reconcile inlet, reuse, discharge and retained water; allocate shared treatment by measured pollutant load or volume with justification"
       unit: "m3, kWh, kg"
       frequency: "continuous or per batch with monthly and annual reconciliation"
       temporal_coverage: "same period as represented finishing production"
       site_scope: "complete on-site wastewater treatment system attributable to included operations"
-      aggregation_rule: "reconcile inlet, reuse, discharge and retained water; allocate shared treatment by measured pollutant load or volume with justification"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; sampling plan; laboratory accreditation; permit report; sludge transfer documentation"
   calculation_rules:
     - id: calc_rule_1
@@ -905,6 +905,15 @@ dataset_production:
       output: "allocated utility amount"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_requirement_1
       applies_to: "product identity"
@@ -980,19 +989,19 @@ data_sources:
     used_for: "Functional unit and reference flow, system boundary, allocation hierarchy, normalization, cut-off disclosure, data quality and representativeness."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f41255977e7b48486f04c6890624b812998736bb665418dae9f368f4aa2720bf"
+  source_sha256: "sha256:02fef4707fe862e8d2c881df7d89b313c8ac76b9ac5a19d4ffe25e148f4c76bb"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7499"
+    - unit_id: "normative_7546"
       family: "system_boundary"
       span:
         start:
-          offset: 7499
-          line: 64
+          offset: 7546
+          line: 66
           column: 1
         end:
-          offset: 10191
-          line: 84
+          offset: 10238
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Specified textile yarns or filaments and, where applicable, water-based acrylic adhesive received at the narrow-textile manufacturing site, with supplier, composition, yarn or filament specification, moisture basis and upstream dataset references declared. |\n| starting_condition_role | Gate-to-gate foreground starting point; fibre, polymer and yarn production are linked upstream datasets. |\n| product_classification_scope | Products within CPC 3.0 code 27911 and the inclusions and exclusions stated in this PCR. |\n| recursive_input_rule | If a CPC 27911 product is received for further finishing or conversion, record it once as a separate input with its state, amount and upstream dataset; do not recreate its earlier production inside the same foreground process. |\n| upstream_dataset_requirement | Link composition-, technology- and geography-representative datasets for each yarn or filament, adhesive, process chemical, water supply, electricity, natural gas, steam and off-site treatment service crossing the boundary. |\n| disclosure | Declare product subtype, route, starting and saleable states, on-site and outsourced operations, shared utilities, internal recycling, wastewater route, direct emissions, allocation decisions and every data gap or cut-off. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_rule_1` | foreground production | Include every on-site operation that transforms received yarns, filaments or an incoming narrow textile into the declared saleable product, together with material, chemical, water, energy, waste, wastewater and direct-emission exchanges. | eu-textiles-bat-2022 |\n| `boundary_rule_2` | route selection | Include narrow weaving, braiding, adhesive assembly, wet processing, thermal finishing and wastewater treatment only when performed for the declared product, and disclose each excluded or outsourced operation with its linked upstream dataset. | eu-textiles-bat-2022 |\n| `boundary_rule_3` | first foreground inventory | Build a process-level inventory of consumed textile materials, chemicals, water and energy and generated wastewater, waste and direct emissions; disclose an unavailable identified exchange as a data gap rather than silently cutting it off. | eu-textiles-bat-2022; eu-pef-2021 |\n| `boundary_rule_4` | upstream and downstream stages | Keep fibre and yarn production, off-site treatment, distribution, use and end-of-life outside the plant-gate foreground system unless the study explicitly extends the boundary; extended results shall remain separable. | eu-pef-2021 |\n\n"
       headings:
@@ -1011,12 +1020,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7499
-              line: 64
+              offset: 7546
+              line: 66
               column: 1
             end:
-              offset: 7520
-              line: 64
+              offset: 7567
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1031,16 +1040,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35103"
+    - unit_id: "normative_36210"
       family: "allocation"
       span:
         start:
-          offset: 35103
-          line: 635
+          offset: 36210
+          line: 693
           column: 1
         end:
-          offset: 36118
-          line: 643
+          offset: 37225
+          line: 701
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | multi-product equipment and shared utilities | First meter or subdivide by process and product route. When subdivision is not feasible, use a documented physical driver that reflects causality, such as machine time, textile throughput, bath volume or measured energy demand. | eu-pef-2021 |\n| `allocation_rule_2` | recovered textile material and wastewater sludge | Record the measured output and actual destination. Do not assign an avoided-product credit inside the plant-gate foreground inventory unless the chosen downstream method explicitly requires and documents it. | eu-pef-2021 |\n| `allocation_rule_3` | unavoidable residual multi-functionality | Apply economic allocation only after subdivision and causal physical allocation are shown impracticable; disclose prices, reference period, sensitivity and the fraction assigned to the reference product. | eu-pef-2021 |\n\n"
       headings:
@@ -1059,12 +1068,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35103
-              line: 635
+              offset: 36210
+              line: 693
               column: 1
             end:
-              offset: 35143
-              line: 635
+              offset: 36250
+              line: 693
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1079,16 +1088,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_43026"
+    - unit_id: "normative_44772"
       family: "validation"
       span:
         start:
-          offset: 43026
-          line: 673
+          offset: 44772
+          line: 732
           column: 1
         end:
-          offset: 44752
-          line: 684
+          offset: 46498
+          line: 743
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | reference flow | Reject a package unless the reference product uses UUID `706a70f1-432b-41bc-b000-ddf409e94f3f`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, unit kg, and all required qualifiers are present. | un-cpc-3-2025 |\n| `validation_rule_2` | route consistency | Reject a package when process rows contradict the declared route: a performed operation is absent, an unperformed conditional operation carries non-zero exchanges, or an outsourced operation lacks a linked upstream dataset. | eu-textiles-bat-2022 |\n| `validation_rule_3` | atomic exchange identity | Reject a process inventory that combines multiple yarns, chemicals, energy carriers, wastes or emissions in one exchange; each represented exchange shall name one physical or chemical flow and use one row. | eu-textiles-bat-2022 |\n| `validation_rule_4` | mass and stock reconciliation | Require reconciliation of incoming textile and adhesive solids with accepted product, waste, emissions, stock change and moisture change; investigate and disclose any residual beyond declared measurement uncertainty. | eu-textiles-bat-2022 |\n| `validation_rule_5` | wet-process inventory | When wet processing is included, require process-level records for supplied and reused water, each consumed chemical, electricity, each thermal-energy carrier, wastewater by destination, waste and direct emissions. | eu-textiles-bat-2022 |\n| `validation_rule_6` | allocation and data quality | Reject undocumented allocation, silent cut-offs, unit conversions without factors, or proxy upstream datasets without representativeness disclosure. | eu-pef-2021 |\n\n"
       headings:
@@ -1107,12 +1116,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 43026
-              line: 673
+              offset: 44772
+              line: 732
               column: 1
             end:
-              offset: 43048
-              line: 673
+              offset: 44794
+              line: 732
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1131,220 +1140,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 8955
-          line: 79
+          offset: 9002
+          line: 81
           column: 1
         end:
-          offset: 9263
-          line: 79
+          offset: 9310
+          line: 81
           column: 309
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 9264
-          line: 80
+          offset: 9311
+          line: 82
           column: 1
         end:
-          offset: 9571
-          line: 80
+          offset: 9618
+          line: 82
           column: 308
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 9572
-          line: 81
+          offset: 9619
+          line: 83
           column: 1
         end:
-          offset: 9900
-          line: 81
+          offset: 9947
+          line: 83
           column: 329
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 9901
-          line: 82
+          offset: 9948
+          line: 84
           column: 1
         end:
-          offset: 10189
-          line: 82
+          offset: 10236
+          line: 84
           column: 289
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_35103"
+      unit_id: "normative_36210"
       source_span:
         start:
-          offset: 35216
-          line: 639
+          offset: 36323
+          line: 697
           column: 1
         end:
-          offset: 35530
-          line: 639
+          offset: 36637
+          line: 697
           column: 315
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_35103"
+      unit_id: "normative_36210"
       source_span:
         start:
-          offset: 35531
-          line: 640
+          offset: 36638
+          line: 698
           column: 1
         end:
-          offset: 35829
-          line: 640
+          offset: 36936
+          line: 698
           column: 299
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_35103"
+      unit_id: "normative_36210"
       source_span:
         start:
-          offset: 35830
-          line: 641
+          offset: 36937
+          line: 699
           column: 1
         end:
-          offset: 36116
-          line: 641
+          offset: 37223
+          line: 699
           column: 287
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 43121
-          line: 677
+          offset: 44867
+          line: 736
           column: 1
         end:
-          offset: 43370
-          line: 677
+          offset: 45116
+          line: 736
           column: 250
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 43371
-          line: 678
+          offset: 45117
+          line: 737
           column: 1
         end:
-          offset: 43663
-          line: 678
+          offset: 45409
+          line: 737
           column: 293
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 43664
-          line: 679
+          offset: 45410
+          line: 738
           column: 1
         end:
-          offset: 43945
-          line: 679
+          offset: 45691
+          line: 738
           column: 282
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 43946
-          line: 680
+          offset: 45692
+          line: 739
           column: 1
         end:
-          offset: 44243
-          line: 680
+          offset: 45989
+          line: 739
           column: 298
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 44244
-          line: 681
+          offset: 45990
+          line: 740
           column: 1
         end:
-          offset: 44531
-          line: 681
+          offset: 46277
+          line: 740
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 44532
-          line: 682
+          offset: 46278
+          line: 741
           column: 1
         end:
-          offset: 44750
-          line: 682
+          offset: 46496
+          line: 741
           column: 219
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 7499
-          line: 64
+          offset: 7546
+          line: 66
           column: 1
         end:
-          offset: 7520
-          line: 64
+          offset: 7567
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7499"
+      unit_id: "normative_7546"
       source_span:
         start:
-          offset: 7548
-          line: 68
+          offset: 7595
+          line: 70
           column: 1
         end:
-          offset: 8882
-          line: 75
+          offset: 8929
+          line: 77
           column: 240
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35103"
+      unit_id: "normative_36210"
       source_span:
         start:
-          offset: 35103
-          line: 635
+          offset: 36210
+          line: 693
           column: 1
         end:
-          offset: 35143
-          line: 635
+          offset: 36250
+          line: 693
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_43026"
+      unit_id: "normative_44772"
       source_span:
         start:
-          offset: 43026
-          line: 673
+          offset: 44772
+          line: 732
           column: 1
         end:
-          offset: 43048
-          line: 673
+          offset: 44794
+          line: 732
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1353,5 +1362,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f41255977e7b48486f04c6890624b812998736bb665418dae9f368f4aa2720bf"
-  generated_content_sha256: "sha256:a83b71c5ce300d9541ad3455bf44c78aaf361ef091439b7da909131f075db535"
+    sha256: "sha256:02fef4707fe862e8d2c881df7d89b313c8ac76b9ac5a19d4ffe25e148f4c76bb"
+  generated_content_sha256: "sha256:07594bfca90d09095a9bb665b838ee50e60e1e8c46568eb62fe3cfb270f6032d"

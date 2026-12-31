@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 织物净质量，不含可移除运输包装 |
 | How well | 符合生产者声明的织物组织、名义幅宽、名义面密度、玻璃类型、纱线规格、上浆或整理状态及验收标准 |
 | How long or cycle | 工厂大门处一个生产批次或其他已声明的代表性生产期间 |
-| reference_flow_link | 功能单位由下列 UUID 参考产品流实现，并按其 Mass 属性以 kg 归一化 |
+| reference_flow_link | `woven_glass_fabric_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 合格产品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 玻璃纤维织物（包括狭幅织物） `59caf1b9-5a05-4eef-8ba2-bc94aa28f43f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 织物组织；宽幅或窄幅结构；名义幅宽；名义面密度；玻璃类型；经纬纱或粗纱规格；上浆或整理状态；工厂地理位置；生产期间；工厂大门状态 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息即视为参考流定义不完整。
+
+产品及交付条件　功能单位由下列 UUID 参考产品流实现，并按其 Mass 属性以 kg 归一化
+
+计量口径　1 kg 合格产品净质量
 
 ## 4. 计量与单位规则
 
@@ -101,13 +105,15 @@ sync_with: pcr.en-US.md
 
 外购连续玻璃纤维纱或粗纱跨越工厂边界并组成经纱。接收质量、退料和期初库存必须可追溯至供应商及仓库记录。
 
+原始记录基准　每 kg 送至经轴的整经玻璃纤维纱。
+
 - 选定流：玻璃纤维纱 `52480783-8003-4f68-9f65-0c61335127d8`
 - 流属性/单位：Mass / kg
 - 数量规则：库存核对后，记录整经批次消耗的合格投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 送至经轴的整经玻璃纤维纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_warping_mass_balance`
 - 来源：`ec-jrc-glass-bref-2013`, `ec-jrc-textiles-bref-2023`
@@ -116,13 +122,15 @@ sync_with: pcr.en-US.md
 
 电力驱动筒子架、张力控制、整经机和直接归属的物料搬运。最终 UUID 必须匹配工厂地理位置、电压等级和供电组合。
 
+原始记录基准　每 kg 送至经轴的整经玻璃纤维纱。
+
 - 选定流：供应至整经线的交流电
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：记录分表用量或可归属于该批次且有记录的电表差值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送至经轴的整经玻璃纤维纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_warping_electricity`
 - 来源：`ec-jrc-textiles-bref-2023`, `toffe-et-al-2019`
@@ -139,13 +147,15 @@ sync_with: pcr.en-US.md
 
 该中间产品是转入上浆或直接转入织造的实测经纱输出；它不是成品，必须作为独立前景中间产品记录。
 
+原始记录基准　每个整经批次。
+
 - 选定流：经轴上的整经玻璃纤维纱
 - 流属性/单位：Mass / kg
 - 数量规则：记录经轴毛质量减去经核实的空轴皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个整经批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_warping_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -156,13 +166,15 @@ sync_with: pcr.en-US.md
 
 断头、缠结纱及离开过程且不可回收的经纱损失应与内部回用材料分开记录。
 
+原始记录基准　每 kg 送至经轴的整经玻璃纤维纱。
+
 - 选定流：整经产生的废玻璃纤维纱
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称量收集废物，并与纱线投入、输出和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送至经轴的整经玻璃纤维纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_warping_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -179,13 +191,15 @@ sync_with: pcr.en-US.md
 
 仅在工厂制备或施加浆料时，整经纱才进入该条件性过程。外购预上浆纱跳过此过程，并在上游声明继承的浆料状态。
 
+原始记录基准　每 kg 送至经轴的上浆玻璃纤维经纱。
+
 - 选定流：进入上浆的经轴整经玻璃纤维纱
 - 流属性/单位：Mass / kg
 - 数量规则：经空轴皮重修正后，记录进入上浆批次的经轴净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 送至经轴的上浆玻璃纤维经纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -194,13 +208,15 @@ sync_with: pcr.en-US.md
 
 配制或稀释浆液的水作为一个原子投入跨越过程边界。可归属于上浆批次的清洗水在使用时另增独立原子卡。
 
+原始记录基准　每 kg 送至经轴的上浆玻璃纤维经纱。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：记录加入配浆过程的计量水量或批次配方水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送至经轴的上浆玻璃纤维经纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -209,13 +225,15 @@ sync_with: pcr.en-US.md
 
 仅当现场配方含聚乙烯醇时记录该流。实际使用的其他淀粉、聚合物、润滑剂、抗静电剂或添加剂必须分别新增原子交换。
 
+原始记录基准　每 kg 送至经轴的上浆玻璃纤维经纱。
+
 - 选定流：聚乙烯醇 `cea707dd-98a3-451d-bc43-2dcc145091e9`
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次单和供应商规格记录供应产品质量及干固含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 送至经轴的上浆玻璃纤维经纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -224,13 +242,15 @@ sync_with: pcr.en-US.md
 
 电力驱动上浆过程使用的制备、泵送、施加及干燥设备，其 UUID 取决于现场条件。
 
+原始记录基准　每 kg 送至经轴的上浆玻璃纤维经纱。
+
 - 选定流：供应至上浆线的交流电
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：记录分表用量或可归属于上浆批次且有记录的电表差值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送至经轴的上浆玻璃纤维经纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_electricity`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -247,13 +267,15 @@ sync_with: pcr.en-US.md
 
 该中间产品包括实测玻璃纤维经纱和保留浆料，并转入织机。保留干浆量必须由质量平衡或产品测试支持。
 
+原始记录基准　每个上浆批次。
+
 - 选定流：经轴上的上浆玻璃纤维经纱
 - 流属性/单位：Mass / kg
 - 数量规则：记录该批次输出经轴净质量及保留浆料状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个上浆批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -264,13 +286,15 @@ sync_with: pcr.en-US.md
 
 记录配浆、施浆或可归属清洗产生的外排废水及其去向、实测固体或污染物数据。循环水在排放前保持为内部流。
 
+原始记录基准　每 kg 送至经轴的上浆玻璃纤维经纱。
+
 - 选定流：玻璃纤维经纱上浆废水
 - 流属性/单位：Mass / kg
 - 数量规则：记录计量排放量或核算的批次体积，并将实测干固体、COD 和处理路线保留为独立属性或交换
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送至经轴的上浆玻璃纤维经纱
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sizing_wastewater`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -287,13 +311,15 @@ sync_with: pcr.en-US.md
 
 记录进入织机的实际整经投入及其已上浆或未上浆状态。不得用成品参考流替代该中间产品。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：织机经轴上的玻璃纤维经纱
 - 流属性/单位：Mass / kg
 - 数量规则：修正退回经纱和经核实的空轴皮重后，记录消耗的经轴净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -302,13 +328,15 @@ sync_with: pcr.en-US.md
 
 作为纬纱引入的连续玻璃纤维纱或粗纱与经纱分别跨越织机边界。仓库领料和退回包装支持其消耗质量。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：玻璃纤维纱 `52480783-8003-4f68-9f65-0c61335127d8`
 - 流属性/单位：Mass / kg
 - 数量规则：库存核对后记录织造批次领用并消耗的合格纬纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_mass_balance`
 - 来源：`ec-jrc-glass-bref-2013`, `ec-jrc-textiles-bref-2023`
@@ -317,13 +345,15 @@ sync_with: pcr.en-US.md
 
 电力驱动织机、控制系统、局部抽风和直接归属的搬运。影响显著时，批次计量必须区分生产、空闲及排除的整理负荷。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：供应至织造线的交流电
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：记录批次期间织造线分表数据或有记录的电表差值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_electricity`
 - 来源：`ec-jrc-textiles-bref-2023`, `toffe-et-al-2019`
@@ -332,13 +362,15 @@ sync_with: pcr.en-US.md
 
 工厂声明实际牌号后，记录织机消耗的补充润滑油这一种具体产品投入。留在耐用设备中的油不作为已消耗清单。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：玻璃纤维织机消耗的润滑油
 - 流属性/单位：Mass / kg
 - 数量规则：记录批次领用补充质量减去退回的可用油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_lubricant`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -355,13 +387,15 @@ sync_with: pcr.en-US.md
 
 织机输出在检验损失和可移除包装之前称量，其结构和上浆状态必须与批次记录一致。
 
+原始记录基准　每个织造批次。
+
 - 选定流：玻璃纤维机织坯布
 - 流属性/单位：Mass / kg
 - 数量规则：皮重修正后记录坯布卷净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个织造批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`, `techfab-pwc-glass-fabric-2025`
@@ -372,13 +406,15 @@ sync_with: pcr.en-US.md
 
 离开过程的开机布、损坏布边和不合格织机材料按管理去向分别称量。内部回用材料作为内部循环记录，而非废物输出。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：织造产生的废玻璃纤维机织物
 - 流属性/单位：Mass / kg
 - 数量规则：称量织机废物，并与经纱、纬纱、保留浆料、输出和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_mass_balance`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -389,13 +425,15 @@ sync_with: pcr.en-US.md
 
 仅依据实测或许可排放记录纳入越过捕集设备的玻璃纤维颗粒直接排放。送废物管理的捕集粉尘应另设废物流。
 
+原始记录基准　每 kg 玻璃纤维机织坯布。
+
 - 选定流：织造排入空气的玻璃纤维粉尘
 - 流属性/单位：Mass / kg
 - 数量规则：记录可归属于批次的烟道或工作场所抽风排放实测值；不得由处理质量推断排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 玻璃纤维机织坯布
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_weaving_air_emissions`
 - 来源：`ec-jrc-textiles-bref-2023`
@@ -415,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：修正纸管和包装皮重后记录进料卷净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -430,7 +468,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录该批次分表用量或有记录的分配电表差值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_electricity`
@@ -445,7 +483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录随合格布卷交付的外购或实称纸管质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -460,7 +498,7 @@ sync_with: pcr.en-US.md
 - 数量规则：库存核对后记录包装批次购买或领用并消耗的薄膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -478,12 +516,14 @@ sync_with: pcr.en-US.md
 
 合格织物净输出实现参考流。可移除纸管、薄膜、托盘和其他运输包装应分别记录，不计入该质量。
 
+产出计量　记录经校准的合格织物净质量，并将数据包归一化至 1 kg。
+
 - 选定流：玻璃纤维织物（包括狭幅织物） `59caf1b9-5a05-4eef-8ba2-bc94aa28f43f`
 - 流属性/单位：Mass / kg
-- 数量规则：记录经校准的合格织物净质量，并将数据包归一化至 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -500,7 +540,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量不合格织物，并与进料坯布质量、合格输出和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -515,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按管理去向称量或核算该批次丢弃的纸板包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格玻璃纤维机织物净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass_balance`
@@ -540,17 +580,17 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_warping_mass_balance` | `warping` | 经纱、经轴和纱线废料 | 仓库领料、称量单和批次日志 | 物料 id、玻璃类型、纱规格、批号、期初库存、领用质量、退回质量、经轴毛重、经轴皮重、废物质量、去向 | 按批次核对经校准称量和库存移动 | kg | 每批次 | 代表性生产期间 | 所有纳入整经线 | 汇总有效记录；内部回用分开；仅在质量核对后归一化 | 校准证书、仓库台账、批次日志、废物联单 |
-| `cp_warping_electricity` | `warping` | 电力 | 分表或主表区间记录 | 电表 id、起止时间、kWh、生产线状态、批次 id、纳入辅机 | 分表差值；否则由同期主表数据形成有记录的分配 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入整经线 | 汇总生产及可归属辅机区间；声明空闲处理 | 电表台账、区间导出、分配工作表 |
-| `cp_sizing_mass_balance` | `sizing` | 整经纱、水、PVA、其他配方组分和上浆输出 | 批次单、配方、仪表和称量记录 | 批次 id、输入经轴质量、水、化学产品质量、干固含量、输出经轴质量、退料、残余物 | 核对批次投入、保留浆料和输出 | kg | 每个上浆批次 | 代表性生产期间 | 所有纳入上浆线 | 按产品汇总有效批次；保留供应和干固体基准 | 批准配方、供应商规格、秤和仪表记录 |
-| `cp_sizing_electricity` | `sizing` | 电力 | 分表或主表区间记录 | 电表 id、起止时间、kWh、批次 id、干燥机和泵状态 | 分表差值；否则按有记录的设备时间分配 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入上浆线 | 按批次汇总可归属区间 | 电表台账、区间导出、分配工作表 |
-| `cp_sizing_wastewater` | `sizing` | 废水 | 排水计、批次平衡和实验室记录 | 排放质量或体积、密度基准、COD、干固体、处理路线、采样时间、批次 id | 使用排水计和代表性采样；与批次用水核对 | kg | 每批次并定期分析 | 代表性生产期间 | 所有纳入上浆排水 | 体积加权汇总分析结果并保留处理路线 | 仪表校准、实验室报告、排放联单 |
-| `cp_weaving_mass_balance` | `weaving` | 经纱、纬纱、坯布输出和织机废物 | 经轴记录、仓库领料、布卷称量和废物联单 | 批次 id、产品代码、经纱投入、纬纱领退、坯布卷毛重、皮重、废物质量、库存变化 | 核对各织机批次经校准质量 | kg | 每批次 | 代表性生产期间 | 所有纳入织机 | 质量平衡审核后汇总有效批次 | 秤校准、织机工单、仓库台账、废物联单 |
-| `cp_weaving_electricity` | `weaving` | 电力 | 织造线分表或区间记录 | 电表 id、织机 id、起止时间、kWh、运行时间、空闲时间、批次 id | 按批次分表；否则按有记录的织机小时分配同期区间用电 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入织机和直接抽风 | 汇总可归属区间；声明分配与空闲负荷 | 电表台账、设备日志、分配工作表 |
-| `cp_weaving_lubricant` | `weaving` | 润滑油 | 库房领料和维护记录 | 产品 id、牌号、领用质量、退回质量、设备 id、日期、批次 | 核对补充油领用和退回 | kg | 每次领用并按批次汇总 | 代表性生产期间 | 所有纳入织机 | 按设备批次汇总净消耗补充油 | 安全数据表、库房台账、维护记录 |
-| `cp_weaving_air_emissions` | `weaving` | 排入空气的玻璃纤维粉尘 | 烟道测试、抽风记录或许可报告 | 排放源 id、采样方法、浓度、气体流量、运行时间、捕集状态、批次 | 仅由与生产对齐的实测排放源数据计算释放质量 | kg | 每个有效测量期间 | 代表性运行条件 | 所有相关直接排放点 | 对齐时间后积分浓度与流量；不作无依据推断 | 认可测试报告、许可记录、运行日志 |
-| `cp_packaging_mass_balance` | `inspection_packaging` | 坯布投入、参考输出、不合格品、纸管、薄膜和纸板废物 | 布卷工单、称量、包装领料和废物记录 | 布卷 id、进料毛重和皮重、合格净质量、不合格质量、纸管质量、薄膜领料、其他包装、废物质量、去向 | 按批次核对经校准布卷和包装质量 | kg | 每卷或批次 | 代表性生产期间 | 所有纳入检验与包装线 | 汇总合格布卷和包装领料；产品质量排除可移除包装 | 秤校准、布卷工单、材料清单、废物联单 |
-| `cp_packaging_electricity` | `inspection_packaging` | 电力 | 分表或区间记录 | 电表 id、起止时间、kWh、设备状态、批次 id | 分表差值；否则按有记录的设备时间分配 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入检验与包装设备 | 按批次汇总可归属区间 | 电表台账、设备日志、分配工作表 |
+| `cp_warping_mass_balance` | `warping` | 经纱、经轴和纱线废料 | 仓库领料、称量单和批次日志 | 物料 id、玻璃类型、纱规格、批号、期初库存、领用质量、退回质量、经轴毛重、经轴皮重、废物质量、去向 | 按批次核对经校准称量和库存移动。汇总有效记录；内部回用分开；仅在质量核对后归一化 | kg | 每批次 | 代表性生产期间 | 所有纳入整经线 | 每 1 kg 参考流 | 校准证书、仓库台账、批次日志、废物联单 |
+| `cp_warping_electricity` | `warping` | 电力 | 分表或主表区间记录 | 电表 id、起止时间、kWh、生产线状态、批次 id、纳入辅机 | 分表差值；否则由同期主表数据形成有记录的分配。汇总生产及可归属辅机区间；声明空闲处理 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入整经线 | 每 1 kg 参考流 | 电表台账、区间导出、分配工作表 |
+| `cp_sizing_mass_balance` | `sizing` | 整经纱、水、PVA、其他配方组分和上浆输出 | 批次单、配方、仪表和称量记录 | 批次 id、输入经轴质量、水、化学产品质量、干固含量、输出经轴质量、退料、残余物 | 核对批次投入、保留浆料和输出。按产品汇总有效批次；保留供应和干固体基准 | kg | 每个上浆批次 | 代表性生产期间 | 所有纳入上浆线 | 每 1 kg 参考流 | 批准配方、供应商规格、秤和仪表记录 |
+| `cp_sizing_electricity` | `sizing` | 电力 | 分表或主表区间记录 | 电表 id、起止时间、kWh、批次 id、干燥机和泵状态 | 分表差值；否则按有记录的设备时间分配。按批次汇总可归属区间 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入上浆线 | 每 1 kg 参考流 | 电表台账、区间导出、分配工作表 |
+| `cp_sizing_wastewater` | `sizing` | 废水 | 排水计、批次平衡和实验室记录 | 排放质量或体积、密度基准、COD、干固体、处理路线、采样时间、批次 id | 使用排水计和代表性采样；与批次用水核对。体积加权汇总分析结果并保留处理路线 | kg | 每批次并定期分析 | 代表性生产期间 | 所有纳入上浆排水 | 每 1 kg 参考流 | 仪表校准、实验室报告、排放联单 |
+| `cp_weaving_mass_balance` | `weaving` | 经纱、纬纱、坯布输出和织机废物 | 经轴记录、仓库领料、布卷称量和废物联单 | 批次 id、产品代码、经纱投入、纬纱领退、坯布卷毛重、皮重、废物质量、库存变化 | 核对各织机批次经校准质量。质量平衡审核后汇总有效批次 | kg | 每批次 | 代表性生产期间 | 所有纳入织机 | 每 1 kg 参考流 | 秤校准、织机工单、仓库台账、废物联单 |
+| `cp_weaving_electricity` | `weaving` | 电力 | 织造线分表或区间记录 | 电表 id、织机 id、起止时间、kWh、运行时间、空闲时间、批次 id | 按批次分表；否则按有记录的织机小时分配同期区间用电。汇总可归属区间；声明分配与空闲负荷 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入织机和直接抽风 | 每 1 kg 参考流 | 电表台账、设备日志、分配工作表 |
+| `cp_weaving_lubricant` | `weaving` | 润滑油 | 库房领料和维护记录 | 产品 id、牌号、领用质量、退回质量、设备 id、日期、批次 | 核对补充油领用和退回。按设备批次汇总净消耗补充油 | kg | 每次领用并按批次汇总 | 代表性生产期间 | 所有纳入织机 | 每 1 kg 参考流 | 安全数据表、库房台账、维护记录 |
+| `cp_weaving_air_emissions` | `weaving` | 排入空气的玻璃纤维粉尘 | 烟道测试、抽风记录或许可报告 | 排放源 id、采样方法、浓度、气体流量、运行时间、捕集状态、批次 | 仅由与生产对齐的实测排放源数据计算释放质量。对齐时间后积分浓度与流量；不作无依据推断 | kg | 每个有效测量期间 | 代表性运行条件 | 所有相关直接排放点 | 每 1 kg 参考流 | 认可测试报告、许可记录、运行日志 |
+| `cp_packaging_mass_balance` | `inspection_packaging` | 坯布投入、参考输出、不合格品、纸管、薄膜和纸板废物 | 布卷工单、称量、包装领料和废物记录 | 布卷 id、进料毛重和皮重、合格净质量、不合格质量、纸管质量、薄膜领料、其他包装、废物质量、去向 | 按批次核对经校准布卷和包装质量。汇总合格布卷和包装领料；产品质量排除可移除包装 | kg | 每卷或批次 | 代表性生产期间 | 所有纳入检验与包装线 | 每 1 kg 参考流 | 秤校准、布卷工单、材料清单、废物联单 |
+| `cp_packaging_electricity` | `inspection_packaging` | 电力 | 分表或区间记录 | 电表 id、起止时间、kWh、设备状态、批次 id | 分表差值；否则按有记录的设备时间分配。按批次汇总可归属区间 | kWh | 每批次或区间 | 代表性生产期间 | 所有纳入检验与包装设备 | 每 1 kg 参考流 | 电表台账、设备日志、分配工作表 |
 
 ### 计算规则
 
@@ -561,6 +601,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 各物料加工阶段 | 核对期初库存加投入与输出、期末库存、内部退料和废物；调查无法解释的差异，不得强行闭合。 | 期初库存；投入；产品和中间产品输出；退料；废物；期末库存 | 有记录的质量平衡差异 | `iso-14044-2006`, `techfab-pwc-glass-fabric-2025` |
 | `calc_dry_size` | 上浆配方和排放 | 上浆剂干质量等于供应产品质量乘以供应商或实测干固含量；水质量单独保留。 | 供应产品质量；干固含量 | 上浆剂干质量 kg | `ec-jrc-textiles-bref-2023` |
 | `calc_measured_dust` | 玻璃纤维粉尘直接排放 | 释放质量等于实测浓度乘以对齐的干气体积或流量时间积分，并记录单位换算。 | 实测浓度；气体流量或体积；对齐运行时间 | 颗粒物释放质量 kg | `ec-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

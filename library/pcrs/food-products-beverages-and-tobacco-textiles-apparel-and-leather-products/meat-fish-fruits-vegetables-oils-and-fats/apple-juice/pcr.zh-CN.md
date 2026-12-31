@@ -39,11 +39,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 按现状质量计的苹果汁，不含单独包装的质量 |
 | How well | 声明直接榨取/NFC 或浓缩还原路线、仅含苹果的产品身份、实际可溶性固形物、清/浑或果肉状态、保藏方式、包装/散装状态、贮存条件及适用的食品安全放行状态 |
 | How long or cycle | 制造厂门口的一个生产批次；所声明货架期和温度条件是产品限定信息，不延长前景时间边界 |
-| reference_flow_link | 以下参考数量和具有 UUID 的产品流实现功能单位 |
+| reference_flow_link | `apple_juice_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 在所声明制造厂门口的 1 kg 按现状质量计苹果汁 |
+| 参考数量 | 1 |
 | 参考产品流 | 苹果汁 `3db6b381-99a9-4976-8955-aa9b65903844` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 直接榨取/NFC 或浓缩还原路线；国家或市场规范；实测可溶性固形物及测量条件；清/浑及果肉状态；保藏方式；包装类型和规格或散装状态；常温/冷藏/冷冻贮存条件；制造地域和门口；货架期；仅含苹果或任何已声明的允许配料 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　以下参考数量和具有 UUID 的产品流实现功能单位
+
+计量口径　在所声明制造厂门口的 1 kg 按现状质量计苹果汁
 
 ## 4. 计量与单位规则
 
@@ -106,14 +110,16 @@ sync_with: pcr.en-US.md
 
 记录跨越接收门口的苹果质量，并保留供应商、已知时的品种或混合、采收/贮存状态、批次身份和验收结果。
 
+原始记录基准　每 kg 送入破碎的合格苹果，并最终归一化到 1 kg 参考苹果汁。
+
 - 选定流：苹果 `dae75a0f-16b9-47ff-9ee7-63058aebcfe2`
 - 适用条件：仅适用于整苹果路线；与外购果汁或外购浓缩汁作为声明起始条件的路线互斥
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：去除拒收果之前的实称接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果，并最终归一化到 1 kg 参考苹果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -122,14 +128,16 @@ sync_with: pcr.en-US.md
 
 将破碎前接触苹果的水与清洁剂和消毒剂投加量分别记录。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：自来水 `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
 - 适用条件：仅适用于饮用水清洗路线；循环水须先分开补水与排污后方可计入
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于接收和准备的计量清洗补水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -138,14 +146,16 @@ sync_with: pcr.en-US.md
 
 将次氯酸钠与水及非氯消毒剂分别记录。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：次氯酸钠 `28c4ca0f-c924-4d2a-93dd-b9ac93009d25`
 - 适用条件：仅适用于含氯消毒清洗路线；同一剂量与过氧乙酸消毒剂互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称或经投加系统核对的次氯酸钠投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -154,14 +164,16 @@ sync_with: pcr.en-US.md
 
 在以过氧乙酸替代含氯消毒剂时单独记录。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：过氧乙酸
 - 适用条件：仅适用于过氧乙酸消毒路线；同一剂量与次氯酸钠互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称或经投加系统核对的过氧乙酸投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -178,14 +190,16 @@ sync_with: pcr.en-US.md
 
 计量离开分选和清洗并送往破碎的合格苹果；保持内部转移可识别，避免重复计为外部产品。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：准备后苹果
 - 适用条件：仅适用于整苹果路线；该产出与 `prepared_apples_input` 使用同一内部交换
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实称或通过质量平衡计算的送往提取的合格苹果
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -196,14 +210,16 @@ sync_with: pcr.en-US.md
 
 按去向分别记录发霉、腐烂、受损或其他原因被拒收的苹果，并按废物或回收材料分类。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：拒收苹果
 - 适用条件：仅包含破碎前拒收的苹果；不得包含叶片、枝条、石块或包装杂物
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按批次和去向实称的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -212,14 +228,16 @@ sync_with: pcr.en-US.md
 
 将接收苹果中去除的叶片、枝条、石块和非水果杂物与拒收果分别记录。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：水果产线分选杂物
 - 适用条件：仅包含接收和分选时去除的非水果杂物
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和去向实称的杂物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`codex-cxc-50-2003`
@@ -228,14 +246,16 @@ sync_with: pcr.en-US.md
 
 记录废水体积或质量、排放去向和单独管理的固体；若未计入携带水分和损失，不得仅从水投入推定废水量。
 
+原始记录基准　每 kg 送入破碎的合格苹果。
+
 - 选定流：苹果清洗废水
 - 适用条件：仅用于接收和清洗排水；单独处置的消毒浓缩废液应另列废物流
 - 流属性/单位：Volume / m3 或 Mass / kg，保留实测属性和换算基准
 - 数量规则：接收和清洗的计量排放或有记录的水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 送入破碎的合格苹果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -252,14 +272,16 @@ sync_with: pcr.en-US.md
 
 将本内部投入链接至 `prepared_apples`；若外购准备后水果跨越所声明门口，则明确记录。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：准备后苹果
 - 适用条件：仅适用于整苹果提取路线；该投入与 `prepared_apples` 为同一内部交换
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：在计入有记录库存变化后，与上个过程产出相同的转移数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_extraction_records`
 - 来源：`codex-cxc-50-2003`; `fao-fruit-juice-processing-2001`
@@ -268,14 +290,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：低压电网电力
 - 适用条件：仅适用于低压电网供给；同一计量时段与中压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至低压电网供给的破碎和压榨计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -284,14 +308,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：中压电网电力
 - 适用条件：仅适用于中压电网供给；同一计量时段与低压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至中压电网供给的破碎和压榨计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -300,14 +326,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 适用条件：仅适用于外购蒸汽路线；同一交付热量与燃料投入互斥
 - 流属性/单位：Mass / kg
 - 数量规则：供应提取设备的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -316,14 +344,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：天然气 `4bfd1abb-9106-495a-a291-ce410f205691`
 - 适用条件：仅适用于场内天然气供热；每笔燃烧记录与柴油和液化石油气互斥
 - 流属性/单位：Gross calorific value / MJ
 - 数量规则：用于提取供热的计量天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -332,14 +362,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 适用条件：仅适用于场内柴油供热；每笔燃烧记录与天然气和液化石油气互斥
 - 流属性/单位：Mass / kg
 - 数量规则：用于提取供热的实称或经发票核对柴油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -348,14 +380,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：液化石油气 `3786072f-d3ce-4941-9249-ed5d346b21a6`
 - 适用条件：仅适用于场内液化石油气供热；每笔燃烧记录与天然气和柴油互斥
 - 流属性/单位：Mass / kg
 - 数量规则：用于提取供热的实称或经发票核对液化石油气量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -364,14 +398,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 适用条件：仅适用于气动破碎或压榨设备
 - 流属性/单位：Volume / m3
 - 数量规则：可归属于提取过程的计量压缩空气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -380,14 +416,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 适用条件：仅用于提取工艺水投入；不得与清洗水合并
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于破碎和压榨的计量工艺水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -396,14 +434,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：过滤布 `117b035a-6255-425d-92b9-6c65ff1be2ab`
 - 适用条件：仅适用于压榨布路线；可重复使用滤布须量化更换损失后计入
 - 流属性/单位：Mass / kg
 - 数量规则：经库存变化和有记录复用调整的领用滤布质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -420,14 +460,16 @@ sync_with: pcr.en-US.md
 
 计量压榨后、精制损失前的原汁。记录可溶性固形物、温度以及自流汁与压榨汁是否混合。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：提取苹果原汁
 - 适用条件：仅适用于前景提取路线；与外购单倍浓度苹果汁作为精制投入的路线互斥
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实称或经罐位核对的原汁产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`codex-cxc-50-2003`; `fao-fruit-juice-processing-2001`
@@ -438,14 +480,16 @@ sync_with: pcr.en-US.md
 
 若果渣、籽、筛出物和压榨损失的去向不同，应分别记录。只有具备去向和收益或实际利用证据时，才将销售或利用的材料分类为共产品；否则保留适当废物流。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：苹果果渣
 - 适用条件：仅包含压榨后分离的湿果渣；苹果籽和筛余物使用各自行
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg 湿重；相关时记录含水率
 - 数量规则：按报告期实称产出或提取质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -454,14 +498,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：苹果籽
 - 适用条件：仅适用于从果渣中单独回收的籽粒部分
 - 流属性/单位：Mass / kg
 - 数量规则：报告期内实称籽粒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -470,14 +516,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：苹果提取筛余物
 - 适用条件：仅包含提取筛网去除的固体
 - 流属性/单位：Mass / kg
 - 数量规则：报告期内实称筛余物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -486,14 +534,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 离开提取过程的原汁。
+
 - 选定流：损失的苹果原汁
 - 适用条件：仅适用于作为单独计量损失离开产品路径的原汁
 - 流属性/单位：Mass / kg
 - 数量规则：罐体、地面损失或质量平衡记录的原汁损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 离开提取过程的原汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -510,14 +560,16 @@ sync_with: pcr.en-US.md
 
 记录进入实际精制线的原汁或外购单倍浓度苹果汁，包括可溶性固形物和清/浑状态。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：单倍浓度苹果汁
 - 适用条件：仅适用于精制路线；每笔交换须在内部原汁与外购单倍浓度果汁之间确定一个来源
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入精制过程的实称或罐位核对投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -526,14 +578,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：果胶酶
 - 适用条件：仅适用于酶法脱胶路线；未处理浑汁路线不适用
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称果胶酶剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -542,14 +596,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：淀粉酶 `ec31f8f1-1870-4f41-846a-3632072a5d9f`
 - 适用条件：仅适用于酶法淀粉处理路线；未投加淀粉酶时不适用
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称淀粉酶剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -558,14 +614,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：明胶 `aa9b81c7-64ab-40a2-9419-50fedc25a2c7`
 - 适用条件：仅适用于明胶澄清路线；非明胶澄清不适用
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称明胶剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -574,14 +632,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：膨润土 `e01d9941-db32-46cb-b577-ebc584597a2d`
 - 适用条件：仅适用于膨润土澄清路线；非膨润土澄清不适用
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称膨润土剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -590,14 +650,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：活性炭 `6b978f9e-864d-421d-8e63-8e44f17c5874`
 - 适用条件：仅适用于活性炭处理路线
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称活性炭剂量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -606,14 +668,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：硅藻土助滤剂 `af13e1e4-290c-412d-b3fe-dcba0b4c5b81`
 - 适用条件：仅适用于硅藻土过滤路线；每次滤料装填与珍珠岩互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称滤料初装和补加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -622,14 +686,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：珍珠岩助滤剂 `45203225-538a-422b-bf66-16f2e7931f18`
 - 适用条件：仅适用于珍珠岩过滤路线；每次滤料装填与硅藻土互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称滤料初装和补加质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -638,14 +704,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：过滤布 `117b035a-6255-425d-92b9-6c65ff1be2ab`
 - 适用条件：仅适用于滤布过滤路线；更换损失不含仍在役复用滤布
 - 流属性/单位：Mass / kg
 - 数量规则：经库存和复用调整的滤布更换质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -654,14 +722,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 适用条件：仅适用于跨越精制边界的用水；就地清洗排水列入 `finishing_wastewater`
 - 流属性/单位：Mass / kg
 - 数量规则：精制用计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -670,14 +740,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：低压电网电力
 - 适用条件：仅适用于低压电网供给；同一计量时段与中压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至低压供给的精制计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -686,14 +758,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：中压电网电力
 - 适用条件：仅适用于中压电网供给；同一计量时段与低压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至中压供给的精制计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -702,14 +776,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 适用条件：仅适用于蒸汽加热精制路线；同一热负荷与热水互斥
 - 流属性/单位：Mass / kg
 - 数量规则：精制操作使用的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -718,14 +794,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：工业热水
 - 适用条件：仅适用于热水加热精制路线；同一热负荷与蒸汽互斥
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付热水热量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -734,14 +812,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 适用条件：仅适用于气动精制设备
 - 流属性/单位：Volume / m3
 - 数量规则：可归属于精制过程的计量压缩空气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -758,14 +838,16 @@ sync_with: pcr.en-US.md
 
 计量离开精制线的果汁，并记录清/浑状态、可溶性固形物、果肉或浊度描述和温度。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：精制中间苹果汁
 - 适用条件：仅适用于所声明精制路线；清汁、浑汁和含果肉批次分别记录
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：精制过程的实称或罐位核对产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -776,14 +858,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：截留苹果固形物
 - 适用条件：仅包含精制过程中从果汁去除的固体
 - 流属性/单位：Mass / kg
 - 数量规则：实称湿固体并保留含水率
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -792,14 +876,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：废膨润土
 - 适用条件：仅适用于膨润土澄清路线
 - 流属性/单位：Mass / kg
 - 数量规则：实称废膨润土和截留固形物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -808,14 +894,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：废活性炭 `aff33890-3f08-40f9-9310-a7f77213de05`
 - 适用条件：仅适用于活性炭处理路线
 - 流属性/单位：Mass / kg
 - 数量规则：实称废活性炭
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -824,14 +912,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：废硅藻土
 - 适用条件：仅适用于硅藻土过滤路线
 - 流属性/单位：Mass / kg
 - 数量规则：实称废硅藻土和截留固形物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -840,14 +930,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：废珍珠岩
 - 适用条件：仅适用于珍珠岩过滤路线
 - 流属性/单位：Mass / kg
 - 数量规则：实称废珍珠岩和截留固形物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -856,14 +948,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：废滤布
 - 适用条件：仅包含废弃的滤布介质
 - 流属性/单位：Mass / kg
 - 数量规则：实称废弃滤布
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -872,14 +966,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 精制中间果汁。
+
 - 选定流：苹果汁精制废水
 - 适用条件：仅包含精制及其清洗周期的液态排放
 - 流属性/单位：Mass / kg
 - 数量规则：与用水和产品损失记录核对的计量排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精制中间果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -896,14 +992,16 @@ sync_with: pcr.en-US.md
 
 记录进入浓缩过程的苹果汁质量和可溶性固形物，并将内部转移或外购投入链接至其上游数据集。
 
+原始记录基准　每 kg 浓缩汁产出，并最终折算至每 1 kg 参考苹果汁。
+
 - 选定流：单倍浓度苹果汁
 - 适用条件：仅适用于浓缩路线；同一质量不得同时作为复原进料记录
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：具有实测可溶性固形物的实称或罐位核对进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 浓缩汁产出，并最终折算至每 1 kg 参考苹果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -912,14 +1010,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：低压电网电力
 - 适用条件：仅适用于低压电网供给；同一计量时段与中压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至低压供给的浓缩计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -928,14 +1028,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：中压电网电力
 - 适用条件：仅适用于中压电网供给；同一计量时段与低压供给互斥
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至中压供给的浓缩计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -944,14 +1046,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：蒸汽 `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - 适用条件：仅适用于外购蒸汽蒸发路线；同一热负荷与热水或燃料互斥
 - 流属性/单位：Mass / kg
 - 数量规则：供应蒸发器的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -960,14 +1064,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：工业热水
 - 适用条件：仅适用于热水加热浓缩路线；同一热负荷与蒸汽互斥
 - 流属性/单位：Energy / MJ
 - 数量规则：计量交付热水热量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -976,14 +1082,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：天然气 `4bfd1abb-9106-495a-a291-ce410f205691`
 - 适用条件：仅适用于场内天然气供热；每笔燃烧记录与柴油、燃料油和液化石油气互斥
 - 流属性/单位：Gross calorific value / MJ
 - 数量规则：可归属于浓缩的计量天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -992,14 +1100,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 适用条件：仅适用于场内柴油供热；每笔燃烧记录与天然气、燃料油和液化石油气互斥
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于浓缩的实称或经发票核对柴油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1008,14 +1118,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：重质燃料油
 - 适用条件：仅适用于场内重质燃料油供热；每笔燃烧记录与天然气、柴油和液化石油气互斥
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于浓缩的实称或经发票核对重质燃料油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1024,14 +1136,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：液化石油气 `3786072f-d3ce-4941-9249-ed5d346b21a6`
 - 适用条件：仅适用于场内液化石油气供热；每笔燃烧记录与天然气、柴油和燃料油互斥
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于浓缩的实称或经发票核对液化石油气量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1040,14 +1154,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - 适用条件：仅适用于气动或真空控制设备
 - 流属性/单位：Volume / m3
 - 数量规则：可归属于浓缩的计量压缩空气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1056,14 +1172,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：工业冷却水
 - 适用条件：仅适用于直流或闭路冷却补水；两种系统在源记录中分别核算
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于浓缩的计量冷却补水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1072,14 +1190,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 适用条件：仅适用于蒸发器和香气系统清洗水投入
 - 流属性/单位：Mass / kg
 - 数量规则：可归属于浓缩批次的计量清洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1088,14 +1208,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 适用条件：仅适用于碱性就地清洗步骤；每笔化学品投加与硝酸互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称或经投加系统核对的氢氧化钠投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1104,14 +1226,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：50% 硝酸水溶液
 - 适用条件：仅适用于酸性就地清洗步骤；每笔化学品投加与氢氧化钠互斥
 - 流属性/单位：Mass / kg
 - 数量规则：实称或经投加系统核对的硝酸溶液投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1128,14 +1252,16 @@ sync_with: pcr.en-US.md
 
 计量浓缩汁质量和可溶性固形物。在本 PCR 下它是内部或外购投入类别中间品；浓缩汁作为浓缩汁销售时，不属于本 PCR 的参考产出。
 
+原始记录基准　每 kg 浓缩汁产出，并最终折算至每 1 kg 参考苹果汁。
+
 - 选定流：苹果浓缩汁
 - 适用条件：仅适用于浓缩路线；该中间品不是本 PCR 的参考产出
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：具有实测可溶性固形物的实称浓缩汁产出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 浓缩汁产出，并最终折算至每 1 kg 参考苹果汁
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1144,14 +1270,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：回收苹果香气
 - 适用条件：仅适用于具有记录复用或销售去向的香气回收路线
 - 流属性/单位：Mass / kg
 - 数量规则：计量或通过质量平衡计算的回收香气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -1160,14 +1288,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：可复用苹果汁蒸发冷凝液
 - 适用条件：仅适用于具有记录内部用途或外部产品去向的冷凝液
 - 流属性/单位：Mass / kg
 - 数量规则：转移至记录用途的计量冷凝液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`fao-fruit-juice-processing-2001`
@@ -1178,14 +1308,16 @@ sync_with: pcr.en-US.md
 
 按实际处理去向记录废弃冷凝液、清洗废水、不合格浓缩汁和其他损失。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：苹果汁浓缩废水
 - 适用条件：仅包含浓缩和香气处理的水相排放
 - 流属性/单位：Mass / kg
 - 数量规则：浓缩过程的计量排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1194,14 +1326,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：不合格苹果浓缩汁
 - 适用条件：仅包含从产品路径拒收的浓缩汁
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实称的不合格浓缩汁
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1210,14 +1344,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：废碱液 `ce738ef0-a711-4650-a38b-34479efd7559`
 - 适用条件：仅包含废氢氧化钠清洗液
 - 流属性/单位：Mass / kg
 - 数量规则：计量或经罐体核对的废碱液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1226,14 +1362,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 浓缩汁产出。
+
 - 选定流：废酸 `5fc1e55d-c7b8-4e60-b514-f0bfdd99eea9`
 - 适用条件：仅包含废硝酸清洗液
 - 流属性/单位：Mass / kg
 - 数量规则：计量或经罐体核对的废酸液
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 浓缩汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_concentration_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1250,14 +1388,16 @@ sync_with: pcr.en-US.md
 
 记录每个浓缩汁批次的质量、实测可溶性固形物、来源和上游数据集。若无固形物平衡，不得将浓缩汁建模为单倍浓度苹果汁。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：苹果浓缩汁
 - 适用条件：仅适用于浓缩还原路线；与单倍浓度果汁作为复原起始投入的路线互斥
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按批次实称的浓缩汁投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1266,14 +1406,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：自来水 `d1e0e36c-07f0-4a75-bdcb-efb5d9e2ac36`
 - 适用条件：仅适用于浓缩还原路线；不含设备清洗水
 - 流属性/单位：Mass / kg
 - 数量规则：按批次计量的配制水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1282,14 +1424,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：恢复苹果香气
 - 适用条件：仅适用于具有记录香气恢复的浓缩还原路线
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称或经投加系统核对的香气添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1298,14 +1442,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：苹果果肉
 - 适用条件：仅适用于果肉恢复路线；未恢复果肉的清汁不适用
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称苹果果肉添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1314,14 +1460,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：抗坏血酸
 - 适用条件：仅适用于允许且实际投加抗坏血酸的配方路线
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实称抗坏血酸添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1338,14 +1486,16 @@ sync_with: pcr.en-US.md
 
 根据采集的质量和可溶性固形物测量结果计算并验证产出；保留适用真实性和市场规范符合性证据。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：复原苹果汁
 - 适用条件：仅适用于浓缩还原路线；批次须通过可溶性固形物平衡后才可转移
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：通过配料质量和可溶性固形物平衡验证的批次产出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`codex-cxs-247-2005-2025`
@@ -1356,14 +1506,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：溢洒复原苹果汁
 - 适用条件：仅适用于离开产品路径的实测溢洒
 - 流属性/单位：Mass / kg
 - 数量规则：与批次平衡核对的溢洒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1372,14 +1524,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：不合格复原苹果汁
 - 适用条件：仅包含离开产品路径的拒收复原批次
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实称的拒收批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1388,14 +1542,16 @@ sync_with: pcr.en-US.md
 
 按所述适用条件单独记录该原子交换。
 
+原始记录基准　每 kg 复原苹果汁产出。
+
 - 选定流：苹果汁复原废水
 - 适用条件：仅包含复原罐体和管线清洗排放
 - 流属性/单位：Mass / kg
 - 数量规则：与用水和产品损失记录核对的计量排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 复原苹果汁产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reconstitution_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -1418,7 +1574,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实称或罐位核对的果汁投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1434,7 +1590,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至低压电网供给的最终处理计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1450,7 +1606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至中压电网供给的最终处理计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1466,7 +1622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终处理消耗的计量光伏电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1482,7 +1638,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终处理消耗的计量热电联产电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1498,7 +1654,7 @@ sync_with: pcr.en-US.md
 - 数量规则：保藏和灌装使用的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1514,7 +1670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：保藏和灌装使用的计量热水热量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1530,7 +1686,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于最终处理的计量天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1546,7 +1702,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于最终处理的实称或经发票核对柴油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1562,7 +1718,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于最终处理的实称或经发票核对重质燃料油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1578,7 +1734,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于最终处理的实称或经发票核对液化石油气量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1594,7 +1750,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于最终处理的计量压缩空气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1610,7 +1766,7 @@ sync_with: pcr.en-US.md
 - 数量规则：灌装使用的计量气态氮
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1626,7 +1782,7 @@ sync_with: pcr.en-US.md
 - 数量规则：灌装使用的实称液氮
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1642,7 +1798,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修记录中的补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1658,7 +1814,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修记录中的补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1674,7 +1830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修记录中的补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1690,7 +1846,7 @@ sync_with: pcr.en-US.md
 - 数量规则：维修记录中的补充质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1706,7 +1862,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的玻璃瓶领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1722,7 +1878,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的 PET 瓶领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1738,7 +1894,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的无菌纸盒领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1754,7 +1910,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的内袋领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1770,7 +1926,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按记录复用次数分摊并经废品调整的钢桶质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -1786,7 +1942,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按记录复用次数分摊并经废品调整的 IBC 质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -1802,7 +1958,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的瓶盖领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1818,7 +1974,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的瓶盖领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1834,7 +1990,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的标签领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1850,7 +2006,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的瓦楞纸板领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1866,7 +2022,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经库存变化和废品调整的收缩膜领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1882,7 +2038,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按记录复用次数和已放行产品质量分摊的托盘质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -1900,12 +2056,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过所声明质量和放行标准的产品。类别流具有代表性；当更具体公开流匹配实际产品状态时应替换，并保留全部必需限定信息。
 
+产出计量　制造厂门口 1 kg 净的按现状质量计已放行苹果汁。
+
 - 选定流：苹果汁 `3db6b381-99a9-4976-8955-aa9b65903844`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：制造厂门口 1 kg 净的按现状质量计已放行苹果汁
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-247-2005-2025`
@@ -1922,7 +2080,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收果汁
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1938,7 +2096,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收玻璃瓶
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1954,7 +2112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收 PET 瓶
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1970,7 +2128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收无菌纸盒
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -1986,7 +2144,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收聚乙烯包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -2002,7 +2160,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收铝旋盖
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -2018,7 +2176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的纸和纸板包装废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -2034,7 +2192,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实称的拒收托盘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -2050,7 +2208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终处理操作的计量排放或有记录的水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finalisation_records`
@@ -2068,7 +2226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：充注损失乘以有记录的制冷剂质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -2084,7 +2242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R404A 充注损失乘以有记录的 HFC-125 质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -2100,7 +2258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R404A 充注损失乘以有记录的 HFC-143a 质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -2116,7 +2274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R717 充注平衡或维修损失计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -2132,7 +2290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：R744 充注平衡或维修损失计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考苹果汁产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finalisation_records`
@@ -2153,12 +2311,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `apple_receiving_preparation` | apples; water; cleaners; prepared apples; rejects; wastewater | 地磅、接收、投料、计量、质量和排放记录 | lot_id; supplier; received_mass_kg; accepted_mass_kg; rejected_mass_kg; water_m3; density; cleaner_mass_kg; wastewater_m3; destination; stock_change | 经校准秤和仪表，并与批次验收和发运记录核对 | kg; m3 | 每批或每批次，按月汇总 | 覆盖季节性苹果供应的代表性生产期 | 每条纳入的接收和准备线 | 汇总合格生产记录；共享清洗按实测运行时间或有记录驱动因素分摊；核对库存变化 | 校准、批次验收、发票、仪表、清洗和废物转移记录 |
-| `cp_extraction_records` | `juice_extraction` | prepared apples; energy; aids; raw juice; pomace | 批次、称重、罐体、仪表、投料和残余物记录 | batch_id; apple_mass_kg; juice_mass_kg; juice_brix; pomace_mass_kg; pomace_moisture; electricity_kWh; steam_kg; aid_mass_kg; destination | 经校准秤、罐体测量、仪表和生产日志 | kg; kWh | 每批次或生产运行，按月汇总 | 覆盖运行模式的代表性生产期 | 每条纳入的破碎和压榨线 | 归一化前核对投入、产出、残余物、含水率、蒸发和库存变化 | 秤和仪表校准、批次日志、实验室结果和残余物发运记录 |
-| `cp_finishing_records` | `juice_finishing` | juice input; processing aids; utilities; finished juice; residues; wastewater | 罐体、投料、仪表、实验室、滤材更换和排放记录 | batch_id; input_mass_kg; output_mass_kg; input_brix; output_brix; aid_mass_kg; energy; water_m3; residue_mass_kg; wastewater_m3; technology | 经校准罐体/称重测量、投料记录、仪表和质量检测 | kg; m3; kWh | 每批次或过滤周期，按月汇总 | 覆盖每条所声明精制路线的代表性生产期 | 每条纳入的精制线 | 清/浑技术分开；核对滤材滞留产品和清洗损失 | 校准、批次配方、过滤日志、实验室结果和废物记录 |
-| `cp_concentration_records` | `juice_concentration` | juice feed; utilities; concentrate; recovered products; condensate and losses | 罐体、固形物、公用工程仪表、香气回收和排放记录 | campaign_id; feed_mass_kg; feed_brix; concentrate_mass_kg; concentrate_brix; steam; electricity; cooling; recovered_mass; condensate_m3; losses; stock_change | 经校准质量/罐体测量、可溶性固形物分析、公用工程仪表和回收日志 | kg; m3; kWh; degree Brix | 每个浓缩周期，按月汇总 | 覆盖蒸发器负荷和清洗周期的代表性期间 | 每套纳入的浓缩和香气回收线 | 应用总质量和可溶性固形物平衡；按去向分别保留有用回收物流 | 校准、实验室、公用工程、回收、清洗和排放记录 |
-| `cp_reconstitution_records` | `juice_reconstitution` | concentrate; water; permitted ingredients; reconstituted juice; losses | 批次、配方、称重、投料、水表、罐体和实验室记录 | batch_id; concentrate_lot; concentrate_mass_kg; concentrate_brix; water_mass_kg; ingredient_mass_kg; output_mass_kg; output_brix; losses; market_specification | 经校准秤/仪表加经批准批次配方和实验室验证 | kg; degree Brix | 每批次 | 覆盖配方和供应商的代表性期间 | 每条纳入的复原线和配方 | 汇总前对每批闭合总质量和可溶性固形物平衡 | 校准、供应商证书、批准配方、实验室结果和偏差记录 |
-| `cp_finalisation_records` | `preservation_packaging_dispatch` | juice input; energy; packaging; released juice; rejects; wastewater; refrigerant | 罐体/称重、热或非热控制、公用工程仪表、包装领用、放行、废物、清洗和维修记录 | batch_id; juice_input_kg; process_parameters; energy; packaging_item_mass; items_used; product_output_kg; held_or_rejected_kg; wastewater_m3; refrigerant_charge_and_makeup_kg; release_status | 经校准仪表和秤，并与产线、放行、仓库、废物和维修记录核对 | kg; m3; kWh; route-specific control unit | 每批次和包装运行，按月汇总 | 覆盖产品形式和运行模式的代表性期间 | 每套纳入的保藏、灌装、贮存和散装发运系统 | 仅纳入已放行产出；加权汇总前分开形式和路线 | 校准、经验证工艺记录、包装规范、质量放行、仓库、废物和维修证据 |
+| `cp_receiving_records` | `apple_receiving_preparation` | apples; water; cleaners; prepared apples; rejects; wastewater | 地磅、接收、投料、计量、质量和排放记录 | lot_id; supplier; received_mass_kg; accepted_mass_kg; rejected_mass_kg; water_m3; density; cleaner_mass_kg; wastewater_m3; destination; stock_change | 经校准秤和仪表，并与批次验收和发运记录核对。汇总合格生产记录；共享清洗按实测运行时间或有记录驱动因素分摊；核对库存变化 | kg; m3 | 每批或每批次，按月汇总 | 覆盖季节性苹果供应的代表性生产期 | 每条纳入的接收和准备线 | 每 1 kg 参考流 | 校准、批次验收、发票、仪表、清洗和废物转移记录 |
+| `cp_extraction_records` | `juice_extraction` | prepared apples; energy; aids; raw juice; pomace | 批次、称重、罐体、仪表、投料和残余物记录 | batch_id; apple_mass_kg; juice_mass_kg; juice_brix; pomace_mass_kg; pomace_moisture; electricity_kWh; steam_kg; aid_mass_kg; destination | 经校准秤、罐体测量、仪表和生产日志。归一化前核对投入、产出、残余物、含水率、蒸发和库存变化 | kg; kWh | 每批次或生产运行，按月汇总 | 覆盖运行模式的代表性生产期 | 每条纳入的破碎和压榨线 | 每 1 kg 参考流 | 秤和仪表校准、批次日志、实验室结果和残余物发运记录 |
+| `cp_finishing_records` | `juice_finishing` | juice input; processing aids; utilities; finished juice; residues; wastewater | 罐体、投料、仪表、实验室、滤材更换和排放记录 | batch_id; input_mass_kg; output_mass_kg; input_brix; output_brix; aid_mass_kg; energy; water_m3; residue_mass_kg; wastewater_m3; technology | 经校准罐体/称重测量、投料记录、仪表和质量检测。清/浑技术分开；核对滤材滞留产品和清洗损失 | kg; m3; kWh | 每批次或过滤周期，按月汇总 | 覆盖每条所声明精制路线的代表性生产期 | 每条纳入的精制线 | 每 1 kg 参考流 | 校准、批次配方、过滤日志、实验室结果和废物记录 |
+| `cp_concentration_records` | `juice_concentration` | juice feed; utilities; concentrate; recovered products; condensate and losses | 罐体、固形物、公用工程仪表、香气回收和排放记录 | campaign_id; feed_mass_kg; feed_brix; concentrate_mass_kg; concentrate_brix; steam; electricity; cooling; recovered_mass; condensate_m3; losses; stock_change | 经校准质量/罐体测量、可溶性固形物分析、公用工程仪表和回收日志。应用总质量和可溶性固形物平衡；按去向分别保留有用回收物流 | kg; m3; kWh; degree Brix | 每个浓缩周期，按月汇总 | 覆盖蒸发器负荷和清洗周期的代表性期间 | 每套纳入的浓缩和香气回收线 | 每 1 kg 参考流 | 校准、实验室、公用工程、回收、清洗和排放记录 |
+| `cp_reconstitution_records` | `juice_reconstitution` | concentrate; water; permitted ingredients; reconstituted juice; losses | 批次、配方、称重、投料、水表、罐体和实验室记录 | batch_id; concentrate_lot; concentrate_mass_kg; concentrate_brix; water_mass_kg; ingredient_mass_kg; output_mass_kg; output_brix; losses; market_specification | 经校准秤/仪表加经批准批次配方和实验室验证。汇总前对每批闭合总质量和可溶性固形物平衡 | kg; degree Brix | 每批次 | 覆盖配方和供应商的代表性期间 | 每条纳入的复原线和配方 | 每 1 kg 参考流 | 校准、供应商证书、批准配方、实验室结果和偏差记录 |
+| `cp_finalisation_records` | `preservation_packaging_dispatch` | juice input; energy; packaging; released juice; rejects; wastewater; refrigerant | 罐体/称重、热或非热控制、公用工程仪表、包装领用、放行、废物、清洗和维修记录 | batch_id; juice_input_kg; process_parameters; energy; packaging_item_mass; items_used; product_output_kg; held_or_rejected_kg; wastewater_m3; refrigerant_charge_and_makeup_kg; release_status | 经校准仪表和秤，并与产线、放行、仓库、废物和维修记录核对。仅纳入已放行产出；加权汇总前分开形式和路线 | kg; m3; kWh; route-specific control unit | 每批次和包装运行，按月汇总 | 覆盖产品形式和运行模式的代表性期间 | 每套纳入的保藏、灌装、贮存和散装发运系统 | 每 1 kg 参考流 | 校准、经验证工艺记录、包装规范、质量放行、仓库、废物和维修证据 |
 
 ### 计算规则
 
@@ -2169,6 +2327,7 @@ sync_with: pcr.en-US.md
 | `calc_reconstitution_solids` | 复原果汁批次 | 干固形物代理平衡 = 各项（投入质量 x 实测可溶性固形物分数）之和，与产出质量 x 实测产出可溶性固形物分数比较；仅将其作为 QA 平衡，不作为 Brix 到干物质的通用换算 | 浓缩汁、水、配料和产出质量；实测可溶性固形物 | 批次固形物平衡检查和复原比例 | `codex-cxs-247-2005-2025` |
 | `calc_packaging_mass` | 包装苹果汁 | 每 kg 果汁包装质量 = 各项（使用数量 x 经核实单件质量）之和 / 已放行果汁质量，并按废品和有记录重复使用周期调整 | 包装数量；单件质量；废品；重复使用周期；已放行果汁质量 | 每 1 kg 参考产品的包装清单 | `fao-fruit-juice-processing-2001` |
 | `calc_allocation_factor` | 有证据的共产品 | 根据选定物理关系，或根据共同门口的同期产出数量 x 价格计算因子；一个过程的因子总和必须为一 | 产出数量；物理关系或价格；期间和币种 | 已披露分配因子，以及具有实质影响时的敏感性结果 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

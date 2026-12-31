@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 精炼椰子油净质量 |
 | How well | 由椰仁制得，符合已声明的食用级或工业级规范及已声明污染物控制要求的精炼椰子油 |
 | How long or cycle | 在精炼厂厂门交付的一个生产批次；不适用服务持续时间 |
-| reference_flow_link | `deodorization_finishing` 输出的 1 kg 已声明精炼椰子油成品 |
+| reference_flow_link | `refined_coconut_oil_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 精炼椰子油 `570397b9-62ae-4576-b584-56691c7fed08` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 椰子来源；精炼状态；化学或物理精炼路线；食用级或工业级；适用产品规范；生产场址与地理；批次或平均期；散装或包装状态；回收油、皂脚、废白土和脱臭馏出物的分配处理 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`deodorization_finishing` 输出的 1 kg 已声明精炼椰子油成品
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ status: candidate
 - 数量规则：批次或报告期实际消耗的粗椰子油净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -124,7 +126,7 @@ status: candidate
 - 数量规则：计量水量加按物料拆分的称量或发票添加物用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
@@ -155,7 +157,7 @@ status: candidate
 - 数量规则：期初库存加粗油投入，减期末库存、分离残余物、废水含油及已测损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集值计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_transfer_balance`
@@ -172,7 +174,7 @@ status: candidate
 - 数量规则：按去向拆分的计量排放、清运凭证、罐转移或质量平衡残差
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_wastewater_records`
@@ -198,13 +200,15 @@ status: candidate
 
 记录进入各路线适用脱胶或碱炼操作的调理油。
 
+原始记录基准　每 kg 处理油输出。
+
 - 选定流：Conditioned crude coconut oil intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：进入该操作的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_balance`
 - 来源：`codex-cxc-79-2019`
@@ -213,13 +217,15 @@ status: candidate
 
 分别记录水、酸、碱及其他加工助剂，且仅纳入实际执行操作所用物料。
 
+原始记录基准　每 kg 处理油输出。
+
 - 选定流：Water, degumming acid, alkali, and declared processing aids
 - 流属性/单位：Mass / kg
 - 数量规则：按物料计量、称量或发票记录的用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`codex-cxc-79-2019`
@@ -244,13 +250,15 @@ status: candidate
 
 计算扣除路线特定分离损失后送至脱色的处理油。
 
+原始记录基准　每 kg 处理油输出。
+
 - 选定流：Degummed or neutralized coconut oil intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：采集的进料减去实测胶质、皂脚、废水含油及其他损失，并与转移仪表核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集值计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_transfer_balance`
 - 来源：`codex-cxc-79-2019`
@@ -261,13 +269,15 @@ status: candidate
 
 分别记录胶质、皂脚、酸化油、废水及回收油，包括去向及是否产生经济价值。
 
+原始记录基准　每 kg 处理油输出。
+
 - 选定流：Gums, soapstock, acid oil, and wastewater
 - 流属性/单位：Mass or Volume / kg or m3
 - 数量规则：分离质量、废水流量及去向记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 处理油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_wastewater_records`
 - 来源：`codex-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -292,13 +302,15 @@ status: candidate
 
 记录进入脱色容器的实际路线特定油料。
 
+原始记录基准　每 kg 脱色油输出。
+
 - 选定流：Degummed, neutralized, or otherwise conditioned coconut oil intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：进入脱色的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_balance`
 - 来源：`codex-cxc-79-2019`
@@ -307,13 +319,15 @@ status: candidate
 
 按物料记录白土、活性炭和助滤剂；与污染物控制有关时声明含氯相关规格。
 
+原始记录基准　每 kg 脱色油输出。
+
 - 选定流：Bleaching earth and filter aids
 - 流属性/单位：Mass / kg
 - 数量规则：称量或发票用量，并按库存变化修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_records`
 - 来源：`codex-cxc-79-2019`
@@ -330,13 +344,15 @@ status: candidate
 
 按载能体分别记录用于加热、真空、搅拌、泵送和过滤的电力、蒸汽或燃料。
 
+原始记录基准　每 kg 脱色油输出。
+
 - 选定流：Purchased electricity, steam, and fuels
 - 流属性/单位：Energy or carrier-specific property / kWh, MJ, or kg
 - 数量规则：过程计量用量或按因果驱动分配的场址公用工程记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bat-2019`
@@ -361,13 +377,15 @@ status: candidate
 
 计算转入脱臭的过滤后脱色油。
 
+原始记录基准　每 kg 脱色油输出。
+
 - 选定流：Bleached coconut oil intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移量，并与进料、介质、废白土、回收油及其他损失核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集值计算（`calculated_from_collection`）
 - 采集协议：`cp_intermediate_transfer_balance`
 - 来源：`codex-cxc-79-2019`
@@ -378,13 +396,15 @@ status: candidate
 
 记录湿废白土、过滤残余物、回收油及去向；不得重复计算返回过程的回收油。
 
+原始记录基准　每 kg 脱色油输出。
+
 - 选定流：Spent bleaching earth and filtration residues
 - 流属性/单位：Mass / kg
 - 数量规则：实测清运质量及回收油转移记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 脱色油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_wastewater_records`
 - 来源：`codex-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -414,7 +434,7 @@ status: candidate
 - 数量规则：实测新鲜进料加单独实测返工进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_transfer_balance`
@@ -437,7 +457,7 @@ status: candidate
 - 数量规则：过程计量用量或采用已记录因子的场址公用工程分配记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -460,7 +480,7 @@ status: candidate
 - 数量规则：计量取水与回路补水，循环次数不得重复计入取水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -486,12 +506,14 @@ status: candidate
 
 仅将精炼厂厂门处的合格精炼椰子油成品记录为定量参考输出。
 
+产出计量　归一化后恰好 1 kg 合格产品。
+
 - 选定流：精炼椰子油 `570397b9-62ae-4576-b584-56691c7fed08`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰好 1 kg 合格产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-210-1999`
@@ -505,7 +527,7 @@ status: candidate
 - 数量规则：按库存变化修正的接收器实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_wastewater_records`
@@ -530,7 +552,7 @@ status: candidate
 - 数量规则：精炼厂系统边界的计量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_wastewater_records`
@@ -556,7 +578,7 @@ status: candidate
 - 数量规则：烟道或通风口测量、经验证工程计算或污染物特定质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 精炼椰子油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集值计算（`calculated_from_collection`）
 - 采集协议：`cp_emission_monitoring_records`
@@ -585,12 +607,12 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_records` | `receipt_pretreatment`; `degumming_neutralization`; `bleaching_filtration` | 粗油、水、酸、碱、脱色介质和助滤剂 | 地磅、校准罐、批记录、采购及库存记录 | material_id; supplier; batch_id; opening_stock; receipts; returns; closing_stock; measured_mass; moisture_or_concentration; timestamp | 按物料及批次或报告期核对校准测量与库存变动 | kg; concentration fraction | 每批，按月汇总 | 有代表性的生产期，通常为连续 12 个月 | 全部前景精炼单元与储罐 | Consumption = opening stock + receipts - returns - closing stock；仅在合格产品质量明确后归一化 | 校准记录；库存核对；供应商规格；批次授权 |
-| `cp_intermediate_transfer_balance` | all foreground processes | 中间油进料与输出 | 罐计量、质量流量计、批次转移和损失记录 | process_id; batch_id; opening_inventory; input_transfer; output_transfer; closing_inventory; recovered_oil; residue_oil; timestamp | 核对相邻过程的每次转移并调查不匹配转移 | kg | 每批 | 与所代表生产相同的期间 | 全部中间油罐与转移点 | Intermediate output = opening + inputs - closing - separated outputs - documented losses | 仪表校准；罐容表；签署的批次核对 |
-| `cp_utility_records` | all foreground processes | 电力、燃料、蒸汽与工艺热 | 分表、锅炉记录、发票及运行小时分配 | carrier; meter_start; meter_end; import; export; steam_mass; pressure; temperature; fuel_mass_or_volume; heating_value_basis; process_hours | 优先使用过程仪表；共享公用工程按因果驱动分配并披露 | kWh; MJ; kg steam; carrier unit | 连续或每批，按月汇总 | 与所代表生产相同的期间 | 前景精炼厂及其使用的共享公用工程 | 按载能体计算净用量；采用有记录因子换算；换算前不得合计异种单位 | 仪表校准；发票核对；锅炉效率与换算因子记录 |
-| `cp_water_wastewater_records` | all foreground processes | 取水、循环水、冷凝水与废水 | 水表、回路平衡、排水表及实验室分析 | source; withdrawal; recirculation; makeup; condensate_return; discharge; pH; temperature; COD_or_TOC; TSS; chloride; conductivity; sample_time | 测量净取水和排放，保留路线特定水量平衡和采样结果 | m3; parameter-specific units | 可行时连续测流；按适用监管或管理频次取样 | 与所代表生产相同的期间，并保留采样日期 | 精炼厂水系统与排放点 | 净取水排除循环次数；排放量归一化到合格产品 | 仪表校准；实验室方法；样品交接；水量平衡闭合 |
-| `cp_residue_wastewater_records` | all foreground processes | 残余物、共产品、回收物料与废物 | 接收器称重、清运凭证、实验室结果及去向记录 | stream_id; mass_or_volume; moisture; oil_content; destination; economic_value; waste_code_if_applicable; timestamp | 各去向单独记录，并将回收油与内部返回核对 | kg or m3 | 每批或每次发运 | 与所代表生产相同的期间 | 全部前景分离及废物处理点 | 按流身份与去向汇总；不得将销售与处置部分相互抵销 | 校准秤；承运凭证；处理或销售记录；实验室结果 |
-| `cp_emission_monitoring_records` | `deodorization_finishing` | 直接大气排放 | 烟道/通风口测量或基于采集运行数据的工程计算 | pollutant; concentration; gas_flow; operating_time; capture_efficiency; calculation_inputs; method; timestamp | 在已识别排放点采用适用监测方法并保留原始结果 | kg pollutant; concentration and flow units | 按监测批次或适用监测频次 | 生产期内有代表性的运行监测批次 | 边界内脱臭器、真空、储存及处理通风口 | Emission = measured concentration x flow x time 或经验证质量平衡；捕集物料仅扣除一次 | 采样报告；仪器校准；计算复核；处理绩效记录 |
+| `cp_material_mass_records` | `receipt_pretreatment`; `degumming_neutralization`; `bleaching_filtration` | 粗油、水、酸、碱、脱色介质和助滤剂 | 地磅、校准罐、批记录、采购及库存记录 | material_id; supplier; batch_id; opening_stock; receipts; returns; closing_stock; measured_mass; moisture_or_concentration; timestamp | 按物料及批次或报告期核对校准测量与库存变动。Consumption = opening stock + receipts - returns - closing stock；仅在合格产品质量明确后归一化 | kg; concentration fraction | 每批，按月汇总 | 有代表性的生产期，通常为连续 12 个月 | 全部前景精炼单元与储罐 | 每 1 kg 参考流 | 校准记录；库存核对；供应商规格；批次授权 |
+| `cp_intermediate_transfer_balance` | all foreground processes | 中间油进料与输出 | 罐计量、质量流量计、批次转移和损失记录 | process_id; batch_id; opening_inventory; input_transfer; output_transfer; closing_inventory; recovered_oil; residue_oil; timestamp | 核对相邻过程的每次转移并调查不匹配转移。Intermediate output = opening + inputs - closing - separated outputs - documented losses | kg | 每批 | 与所代表生产相同的期间 | 全部中间油罐与转移点 | 每 1 kg 参考流 | 仪表校准；罐容表；签署的批次核对 |
+| `cp_utility_records` | all foreground processes | 电力、燃料、蒸汽与工艺热 | 分表、锅炉记录、发票及运行小时分配 | carrier; meter_start; meter_end; import; export; steam_mass; pressure; temperature; fuel_mass_or_volume; heating_value_basis; process_hours | 优先使用过程仪表；共享公用工程按因果驱动分配并披露。按载能体计算净用量；采用有记录因子换算；换算前不得合计异种单位 | kWh; MJ; kg steam; carrier unit | 连续或每批，按月汇总 | 与所代表生产相同的期间 | 前景精炼厂及其使用的共享公用工程 | 每 1 kg 参考流 | 仪表校准；发票核对；锅炉效率与换算因子记录 |
+| `cp_water_wastewater_records` | all foreground processes | 取水、循环水、冷凝水与废水 | 水表、回路平衡、排水表及实验室分析 | source; withdrawal; recirculation; makeup; condensate_return; discharge; pH; temperature; COD_or_TOC; TSS; chloride; conductivity; sample_time | 测量净取水和排放，保留路线特定水量平衡和采样结果。净取水排除循环次数；排放量归一化到合格产品 | m3; parameter-specific units | 可行时连续测流；按适用监管或管理频次取样 | 与所代表生产相同的期间，并保留采样日期 | 精炼厂水系统与排放点 | 每 1 kg 参考流 | 仪表校准；实验室方法；样品交接；水量平衡闭合 |
+| `cp_residue_wastewater_records` | all foreground processes | 残余物、共产品、回收物料与废物 | 接收器称重、清运凭证、实验室结果及去向记录 | stream_id; mass_or_volume; moisture; oil_content; destination; economic_value; waste_code_if_applicable; timestamp | 各去向单独记录，并将回收油与内部返回核对。按流身份与去向汇总；不得将销售与处置部分相互抵销 | kg or m3 | 每批或每次发运 | 与所代表生产相同的期间 | 全部前景分离及废物处理点 | 每 1 kg 参考流 | 校准秤；承运凭证；处理或销售记录；实验室结果 |
+| `cp_emission_monitoring_records` | `deodorization_finishing` | 直接大气排放 | 烟道/通风口测量或基于采集运行数据的工程计算 | pollutant; concentration; gas_flow; operating_time; capture_efficiency; calculation_inputs; method; timestamp | 在已识别排放点采用适用监测方法并保留原始结果。Emission = measured concentration x flow x time 或经验证质量平衡；捕集物料仅扣除一次 | kg pollutant; concentration and flow units | 按监测批次或适用监测频次 | 生产期内有代表性的运行监测批次 | 边界内脱臭器、真空、储存及处理通风口 | 每 1 kg 参考流 | 采样报告；仪器校准；计算复核；处理绩效记录 |
 | `cp_product_quality_records` | `deodorization_finishing` | 合格精炼椰子油 | 分析证书、批次放行及规范记录 | batch_id; origin; grade; specification; fatty_acid_profile; acidity; peroxide_value; moisture_and_volatiles; contaminants_if_required; release_status | 采用适用方法检测或核验是否符合已声明市场规范 | parameter-specific units | 每个放行批次或有理据的批组 | 生产期所代表的全部放行批次 | 成品罐与装载点 | 仅已放行的合格质量进入参考输出 | 实验室认可或方法记录；签署的分析证书；放行决定 |
 
 ### 计算规则
@@ -601,6 +623,7 @@ status: candidate
 | `calc_oil_mass_balance` | 各油加工阶段及精炼厂整体 | opening oil inventory + oil-bearing inputs = closing oil inventory + intermediate/final oil outputs + measured oil in residues/wastewater + documented losses；残余不平衡须单独报告 | transfer, stock, residue oil, recovered oil, and product records | 阶段及精炼厂质量平衡闭合 | `eu-fdm-bat-2019` |
 | `calc_water_balance` | 精炼厂水系统 | net withdrawal = gross withdrawal - returned water received from outside the reporting system；循环、蒸发、冷凝水回收和排放须分别报告 | water meter and loop records | 每参考流水清单 | `eu-fdm-bat-2019` |
 | `calc_allocation_factor` | 无法避免的负荷分配 | output i allocation factor = documented physical or other relationship value for output i / sum of the same relationship values for all co-products；一致应用于共享投入与排放 | subdivision result; co-product quantities; physical relation or economic values | 已披露分配因子及分配清单 | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

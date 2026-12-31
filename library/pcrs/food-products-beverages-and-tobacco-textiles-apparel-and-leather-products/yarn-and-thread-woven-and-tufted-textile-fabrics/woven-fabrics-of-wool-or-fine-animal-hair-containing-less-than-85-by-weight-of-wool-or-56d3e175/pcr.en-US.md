@@ -33,11 +33,11 @@ The PCR excludes fabrics containing 85% or more wool or fine animal hair, knitte
 | How much | 1 kg net fabric mass |
 | How well | Conforming output with declared wool/fine-animal-hair share below 85% by mass and declared blend, weave, width, mass per area, colour, and finish |
 | How long or cycle | One reported production lot at factory gate; no use-life duration is assigned |
-| reference_flow_link | 1 kg of compliant reference-product output from `integrated_woven_fabric_manufacturing` |
+| reference_flow_link | `reference_fabric_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of wool or fine animal hair, containing less than 85% by weight of wool or fine animal hair `89be6289-db50-45f3-9a41-389357845e7f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes fabrics containing 85% or more wool or fine animal hair, knitte
 | Required qualifiers | fibre composition by mass; wool and fine-animal-hair mass share; other fibre constituents; weave construction; fabric width; mass per area; greige/dyed/finished state; colour or shade; finish and treatment route; production geography; production period; dispatch and packaging state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of compliant reference-product output from `integrated_woven_fabric_manufacturing`
 
 ## 4. Measurement and Unit Rules
 
@@ -97,7 +99,7 @@ Wool-blend weaving yarn is recorded separately when wool-bearing yarn crosses th
 - Amount rule: foreground-recorded received mass attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_inputs`
@@ -112,7 +114,7 @@ Fine-animal-hair-blend weaving yarn is recorded separately when such yarn crosse
 - Amount rule: foreground-recorded received mass attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_inputs`
@@ -127,7 +129,7 @@ Process water is recorded when it is supplied to on-site sizing, washing, dyeing
 - Amount rule: foreground-recorded process-water mass attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -142,7 +144,7 @@ Medium-voltage electricity supplied to yarn preparation, weaving, on-site finish
 - Amount rule: foreground-recorded metered or allocated electricity use attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -157,7 +159,7 @@ Purchased steam is recorded when it crosses the site boundary for lot-attributab
 - Amount rule: foreground-recorded purchased steam mass attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam`
@@ -172,7 +174,7 @@ The paperboard core is recorded when it is supplied with the dispatched fabric r
 - Amount rule: foreground-recorded mass of paperboard cores supplied with the reported lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_packaging`
@@ -187,7 +189,7 @@ Low-density polyethylene film is recorded when it wraps or protects the dispatch
 - Amount rule: foreground-recorded mass of low-density polyethylene packaging film supplied with the reported lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_packaging`
@@ -205,12 +207,14 @@ Low-density polyethylene film is recorded when it wraps or protects the dispatch
 
 The compliant factory-gate woven fabric is the quantitative reference for all lot-normalized exchanges.
 
+Output measurement — foreground-recorded net compliant fabric mass at the declared conditioning or moisture state.
+
 - Selected flow: Woven fabrics of wool or fine animal hair, containing less than 85% by weight of wool or fine animal hair `89be6289-db50-45f3-9a41-389357845e7f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: foreground-recorded net compliant fabric mass at the declared conditioning or moisture state
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -227,7 +231,7 @@ Edge trimmings, rejected pieces, and other solid offcuts matching the reported f
 - Amount rule: foreground-recorded mass leaving the foreground process as this specific offcut waste stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_textile_offcuts`
@@ -242,7 +246,7 @@ Textile wet-processing wastewater is recorded when it leaves an on-site wet proc
 - Amount rule: foreground-recorded wastewater mass attributable to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net compliant reference-product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing_wastewater`
@@ -260,18 +264,20 @@ Textile wet-processing wastewater is recorded when it leaves an on-site wet proc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_inputs` | `integrated_woven_fabric_manufacturing` | wool-blend and fine-animal-hair-blend yarn inputs | goods receipt, issue record, and fibre-composition certificate | yarn identity; supplier; lot; fibre composition by mass; received mass; issued mass; returned mass | reconcile purchase/receipt and production issue records to the reported fabric lot | kg | each receipt and lot issue | full reporting period and reported lot | reporting factory | sum net yarn mass attributable to the lot by exact yarn identity | calibrated scale record; supplier certificate; lot traceability |
-| `cp_process_water` | `integrated_woven_fabric_manufacturing` | process water input | meter, batch record, or tank balance | meter start/end; batch volume or mass; density when volume is converted to mass; reuse quantity; lot link | read process-level meters or documented batch balances and exclude internally recycled water from repeated boundary counting | kg | each batch or meter interval | full reporting period and reported lot | reporting factory | aggregate net boundary input attributable to the lot | meter calibration; water balance; batch log |
-| `cp_electricity` | `integrated_woven_fabric_manufacturing` | medium-voltage electricity input | electricity meter and machine runtime record | meter start/end; machine line; runtime; lot; allocation driver | use submetered consumption where available and document any allocation of shared electricity | kWh | each meter interval or production lot | full reporting period and reported lot | reporting factory | aggregate lot-attributable electricity without upstream generation losses | meter calibration; energy audit; runtime log |
-| `cp_steam` | `integrated_woven_fabric_manufacturing` | purchased steam input | steam meter and batch record | steam meter start/end; supplier; pressure or condition; condensate return; lot link | use boundary steam-meter readings and assign only the net purchased quantity to the lot | kg | each meter interval or batch | full reporting period and reported lot | reporting factory | aggregate lot-attributable purchased steam | meter calibration; supplier invoice; batch log |
-| `cp_dispatch_packaging` | `integrated_woven_fabric_manufacturing` | paperboard core and LDPE film inputs | packaging issue and dispatch record | component identity; material; component mass; quantity issued; returned quantity; lot link | reconcile packaging-store issues with dispatched rolls | kg | each dispatch lot | full reporting period and reported lot | reporting factory | sum each packaging component separately; exclude packaging from product mass | scale record; packaging specification; dispatch record |
+| `cp_yarn_inputs` | `integrated_woven_fabric_manufacturing` | wool-blend and fine-animal-hair-blend yarn inputs | goods receipt, issue record, and fibre-composition certificate | yarn identity; supplier; lot; fibre composition by mass; received mass; issued mass; returned mass | reconcile purchase/receipt and production issue records to the reported fabric lot. sum net yarn mass attributable to the lot by exact yarn identity | kg | each receipt and lot issue | full reporting period and reported lot | reporting factory | per 1 kg reference flow | calibrated scale record; supplier certificate; lot traceability |
+| `cp_process_water` | `integrated_woven_fabric_manufacturing` | process water input | meter, batch record, or tank balance | meter start/end; batch volume or mass; density when volume is converted to mass; reuse quantity; lot link | read process-level meters or documented batch balances and exclude internally recycled water from repeated boundary counting. aggregate net boundary input attributable to the lot | kg | each batch or meter interval | full reporting period and reported lot | reporting factory | per 1 kg reference flow | meter calibration; water balance; batch log |
+| `cp_electricity` | `integrated_woven_fabric_manufacturing` | medium-voltage electricity input | electricity meter and machine runtime record | meter start/end; machine line; runtime; lot; allocation driver | use submetered consumption where available and document any allocation of shared electricity. aggregate lot-attributable electricity without upstream generation losses | kWh | each meter interval or production lot | full reporting period and reported lot | reporting factory | per 1 kg reference flow | meter calibration; energy audit; runtime log |
+| `cp_steam` | `integrated_woven_fabric_manufacturing` | purchased steam input | steam meter and batch record | steam meter start/end; supplier; pressure or condition; condensate return; lot link | use boundary steam-meter readings and assign only the net purchased quantity to the lot. aggregate lot-attributable purchased steam | kg | each meter interval or batch | full reporting period and reported lot | reporting factory | per 1 kg reference flow | meter calibration; supplier invoice; batch log |
+| `cp_dispatch_packaging` | `integrated_woven_fabric_manufacturing` | paperboard core and LDPE film inputs | packaging issue and dispatch record | component identity; material; component mass; quantity issued; returned quantity; lot link | reconcile packaging-store issues with dispatched rolls. sum each packaging component separately; exclude packaging from product mass | kg | each dispatch lot | full reporting period and reported lot | reporting factory | per 1 kg reference flow | scale record; packaging specification; dispatch record |
 | `cp_reference_product` | `integrated_woven_fabric_manufacturing` | reference woven fabric output | production and quality release record | product identity; lot; gross mass; tare; net mass; fibre composition; width; mass per area; finish; moisture or conditioning state; accepted and rejected mass | use calibrated net-mass measurement for quality-released output | kg | each production lot | full reporting period and reported lot | reporting factory | sum compliant net fabric mass only | calibrated scale; quality release; composition test or supplier traceability |
-| `cp_textile_offcuts` | `integrated_woven_fabric_manufacturing` | woven-fabric offcuts output | waste weighing and transfer record | waste identity; source line; lot; mass; storage change; destination | weigh the specific offcut stream and reconcile transfers and inventory change | kg | each transfer and reporting-period close | full reporting period and reported lot | reporting factory | sum net mass leaving as the declared offcut stream | calibrated scale; waste transfer note; inventory reconciliation |
-| `cp_wet_processing_wastewater` | `integrated_woven_fabric_manufacturing` | wet-processing wastewater output | effluent meter and treatment/discharge record | flow or mass; density when converted; batch or line; destination; recycled quantity; lot link | meter the wastewater boundary flow and exclude water recycled within the same foreground process | kg | each discharge interval or batch | full reporting period and reported lot | reporting factory | aggregate net wastewater leaving the process boundary | meter calibration; water balance; treatment or discharge record |
+| `cp_textile_offcuts` | `integrated_woven_fabric_manufacturing` | woven-fabric offcuts output | waste weighing and transfer record | waste identity; source line; lot; mass; storage change; destination | weigh the specific offcut stream and reconcile transfers and inventory change. sum net mass leaving as the declared offcut stream | kg | each transfer and reporting-period close | full reporting period and reported lot | reporting factory | per 1 kg reference flow | calibrated scale; waste transfer note; inventory reconciliation |
+| `cp_wet_processing_wastewater` | `integrated_woven_fabric_manufacturing` | wet-processing wastewater output | effluent meter and treatment/discharge record | flow or mass; density when converted; batch or line; destination; recycled quantity; lot link | meter the wastewater boundary flow and exclude water recycled within the same foreground process. aggregate net wastewater leaving the process boundary | kg | each discharge interval or batch | full reporting period and reported lot | reporting factory | per 1 kg reference flow | meter calibration; water balance; treatment or discharge record |
 
 ### Calculation Rules
 

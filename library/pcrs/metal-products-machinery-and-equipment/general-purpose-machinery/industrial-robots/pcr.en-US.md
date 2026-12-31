@@ -49,11 +49,11 @@ itself a full product carbon-footprint result.
 | How much | One finished industrial robot sales unit delivered at the factory gate |
 | How well | Meet the declared robot type, payload, reach, number of axes, positioning accuracy or repeatability, motion speed, controller configuration, and applicable functional-safety specifications |
 | How long or cycle | One delivered robot; declare the design or reference service life for downstream comparability, while excluding use and maintenance from this factory-gate dataset |
-| reference_flow_link | The functional-unit robot is linked to the measured net mass of that same finished sales unit; packaging mass is reported separately and is not part of the reference-product mass |
+| reference_flow_link | `industrial_robot` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one finished industrial robot sales unit |
+| Reference amount | M |
 | Reference product flow | Industrial robots `f3a1c3db-6e8f-4406-b490-2d174edfc7a8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -64,6 +64,10 @@ When constructing a foreground data package, the items listed in `Required quali
 metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing
 required qualifiers make the reference flow definition incomplete for that data package.
 
+Product and gate — The functional-unit robot is linked to the measured net mass of that same finished sales unit; packaging mass is reported separately and is not part of the reference-product mass
+
+Quantity basis — Measured net mass in kg of one finished industrial robot sales unit
+
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
@@ -73,6 +77,7 @@ required qualifiers make the reference flow definition incomplete for that data 
 | `electrical_energy` | Purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the electricity meter basis and convert kWh to MJ with 1 kWh = 3.6 MJ. Record voltage level, grid geography, losses boundary, and whether shared utilities were allocated. |
 | `gas_volume` | Gaseous natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Report volume at disclosed reference temperature and pressure. If supplier records use energy or mass, retain the original value and documented conversion, composition, and reference conditions. |
 | `one_robot_consistency` | Functional unit and reference flow | Mass and item identity | one robot and kg | The item count must be exactly one robot and the reference mass must describe the same model, controller scope, accessories, and factory-gate state. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -120,7 +125,7 @@ product form. Do not also count the aluminium contained in a purchased finished 
 - Amount rule: Net issued mass minus documented returns to stock, normalized to the reference robot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials_components`
@@ -137,7 +142,7 @@ embedded in separately inventoried purchased components.
 - Amount rule: Net issued mass minus documented returns to stock, normalized to the reference robot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials_components`
@@ -154,7 +159,7 @@ in purchased motors, cables, drives, or printed circuit boards.
 - Amount rule: Net issued mass minus documented returns to stock, normalized to the reference robot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials_components`
@@ -171,7 +176,7 @@ mix those states in one dataset without separate upstream identities.
 - Amount rule: BOM and issue-record mass normalized to the reference robot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials_components`
@@ -188,7 +193,7 @@ type and whether its mass is included in a separately inventoried controller.
 - Amount rule: BOM item count multiplied by measured or supplier mass per board
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials_components`
@@ -205,7 +210,7 @@ separately add its embedded copper or steel unless the motor is manufactured ins
 - Amount rule: BOM item count multiplied by measured or supplier mass per motor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials_components`
@@ -221,7 +226,7 @@ Record the concrete joint gear reducer as purchased, including reducer type and 
 - Amount rule: BOM item count multiplied by measured or supplier mass per reducer
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_materials_components`
@@ -237,7 +242,7 @@ Record the mass of power, signal, and communication cable supplied with the robo
 - Amount rule: BOM or kitting-record mass normalized to the reference robot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials_components`
@@ -254,7 +259,7 @@ and packaging. Upstream grid emissions are represented by the linked electricity
 - Amount rule: Submetered consumption or justified shared-meter allocation for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_fuels`
@@ -271,7 +276,7 @@ foreground boundary. Declare source, quality, delivery boundary, and any density
 - Amount rule: Metered or tank-balance water supplied to included processes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -288,7 +293,7 @@ operations. Do not include gas absent from the declared manufacturing route.
 - Amount rule: Supplier-meter or dedicated submeter volume at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_fuels`
@@ -305,7 +310,7 @@ attributable to robot manufacturing; exclude employee travel and non-attributabl
 - Amount rule: Fuel issue, tank-balance, or equipment-meter record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_fuels`
@@ -322,7 +327,7 @@ solution concentration and convert solution records to both solution mass and co
 - Amount rule: Purchasing and bath make-up records adjusted for stock change and concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_chemicals`
@@ -339,7 +344,7 @@ reference conditions.
 - Amount rule: Cylinder stock balance or bulk-gas meter at disclosed reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_chemicals`
@@ -356,7 +361,7 @@ packaging materials in this row.
 - Amount rule: Weighed packaging mass or packaging specification for the exact sales configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -373,7 +378,7 @@ separate concrete flow row in the foreground data package.
 - Amount rule: Weighed film mass or packaging specification for the exact sales configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -397,13 +402,15 @@ No elementary input is prescribed. Resource extraction belongs to linked upstrea
 Record the measured net mass of the exact factory-tested sales configuration. Packaging is excluded from this mass
 and reported in its material rows.
 
+Output measurement — Measured net product mass for one finished robot.
+
 - Selected flow: Industrial robots `f3a1c3db-6e8f-4406-b490-2d174edfc7a8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Inclusion condition: Always include exactly one finished reference robot.
-- Amount rule: Measured net product mass for one finished robot
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one finished industrial robot sales unit
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product`
@@ -422,7 +429,7 @@ it with aluminium, copper, electronic, or municipal waste.
 - Amount rule: Scale-ticket or container mass balance for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -439,7 +446,7 @@ or mixed-metal waste separate when it follows a different treatment route.
 - Amount rule: Scale-ticket or container mass balance for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -456,7 +463,7 @@ destination. Do not combine it with stormwater or sanitary wastewater.
 - Amount rule: Discharge meter, tank transfer, or documented water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -469,13 +476,15 @@ destination. Do not combine it with stormwater or sanitary wastewater.
 Record fossil CO2 released directly at the factory from the natural gas or diesel rows. Exclude upstream fuel-supply
 emissions and all emissions embodied in purchased electricity.
 
+Calculation — Direct measurement or calculation from collected fuel quantity, composition, and disclosed carbon-balance factor using `calc_fossil_co2`.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Inclusion condition: Include when fossil fuel in an included operation is combusted on site.
-- Amount rule: Direct measurement or calculation from collected fuel quantity, composition, and disclosed carbon-balance factor using `calc_fossil_co2`
+- Amount rule: Use the calculation above for the declared accepted unit, with one allocation of shared quantities.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured net kg of one finished industrial robot
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_fuels`
@@ -498,11 +507,12 @@ emissions and all emissions embodied in purchased electricity.
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_reference_product` | `robot_manufacturing` | reference product identity and mass | product specification, final inspection record, calibrated scale record | model; serial or lot; configuration; controller and accessory scope; end-effector scope; axes; payload; reach; accuracy or repeatability; speed; net mass; packaging mass; release count | Link released units to controlled specifications and weigh a representative complete sales unit without packaging | robot; kg | each model or material configuration change, with reporting-period release count | Same reporting period as inputs | Reporting factory and declared product line | Reconcile released unit count and net product mass to production records; normalize inventory to the exact reference robot | Calibration certificate; approved specification; final inspection and release record |
-| `cp_bom_materials_components` | `robot_manufacturing` | material and purchased component inputs | approved BOM, ERP issue and return records, supplier specifications | item id; material or component name; grade or model; procurement state; supplier; quantity; unit; mass per item; stock change; returned quantity; included product models | Reconcile approved BOM to actual issue, return, and inventory records; prevent double counting embedded materials and purchased components | kg; item | batch or monthly, aggregated for the reporting period | At least one representative production year when available | Reporting factory and included product line | Net input = opening stock + receipts - closing stock - documented returns or diversions; allocate shared model inputs under section 7 | BOM revision; ERP extract; supplier mass specification; stock reconciliation |
-| `cp_energy_fuels` | `robot_manufacturing` | purchased electricity, natural gas, diesel, and direct fuel-combustion CO2 | utility invoice, submeter, fuel issue, tank balance, gas-quality record | meter id; opening and closing reading; purchased quantity; unit; voltage; gas temperature and pressure; fuel composition; equipment; operating time; calibration; allocation driver | Prefer dedicated meters; otherwise reconcile invoices and equipment operating records to an explicit allocation | MJ; m3; kg | continuous or monthly | Same reporting period as product output | Included factory operations only | Sum net consumption, convert units under section 4, allocate shared consumption under section 7, and calculate direct CO2 under `calc_fossil_co2` | Invoice; meter calibration; fuel certificate; tank reconciliation; equipment log |
-| `cp_water_chemicals` | `robot_manufacturing` | process water, sodium hydroxide, and industrial oxygen | water meter, tank or cylinder balance, purchasing and bath records | material identity; concentration or purity; quantity; unit; opening and closing stock; make-up; discarded bath; temperature and pressure for gases; process served | Meter or reconcile stock and purchase records for each concrete material | kg; m3 | batch or monthly | Same reporting period as product output | Included wet, thermal, cutting, or welding operations | Net consumption = receipts + opening stock - closing stock - documented return; report chemical solution and contained substance consistently | Meter calibration; certificate of analysis; purchase record; bath or cylinder log |
-| `cp_packaging` | `robot_manufacturing` | corrugated cardboard and polyethylene film | packaging specification, kitting record, scale record | product model; packaging component; material identity; item count; mass per item; reused fraction; returnable status | Weigh each packaging component for the exact sales configuration and reconcile to packaging issue records | kg; item | each packaging design change, checked during reporting period | Current packaging specification and reporting period | Packaging applied at the reporting factory | Sum each material separately; exclude returnable packaging that does not leave with the product and disclose its handling | Approved packaging drawing; scale calibration; issue record |
-| `cp_waste_outputs` | `robot_manufacturing` | steel scrap, aluminium scrap, and industrial wastewater | scale ticket, container log, discharge meter, treatment manifest | waste identity; generating operation; quantity; unit; storage change; destination; treatment route; transporter; date | Weigh or meter each segregated waste stream and reconcile internal accumulation to transfers | kg | each transfer, aggregated monthly | Same reporting period as product output | Waste generated by included operations | Generation = transferred quantity + closing storage - opening storage; keep materials and treatment routes separate | Scale or meter calibration; waste manifest; treatment receipt; water balance |
+| `cp_bom_materials_components` | `robot_manufacturing` | material and purchased component inputs | approved BOM, ERP issue and return records, supplier specifications | item id; material or component name; grade or model; procurement state; supplier; quantity; unit; mass per item; stock change; returned quantity; included product models | Reconcile approved BOM to actual issue, return, and inventory records; prevent double counting embedded materials and purchased components. Net input = opening stock + receipts - closing stock - documented returns or diversions; allocate shared model inputs under section 7 | kg; item | batch or monthly, aggregated for the reporting period | At least one representative production year when available | Reporting factory and included product line | per reference flow | BOM revision; ERP extract; supplier mass specification; stock reconciliation |
+| `cp_energy_fuels` | `robot_manufacturing` | purchased electricity, natural gas, diesel, and direct fuel-combustion CO2 | utility invoice, submeter, fuel issue, tank balance, gas-quality record | meter id; opening and closing reading; purchased quantity; unit; voltage; gas temperature and pressure; fuel composition; equipment; operating time; calibration; allocation driver | Prefer dedicated meters; otherwise reconcile invoices and equipment operating records to an explicit allocation. Sum net consumption, convert units under section 4, allocate shared consumption under section 7, and calculate direct CO2 under `calc_fossil_co2` | MJ; m3; kg | continuous or monthly | Same reporting period as product output | Included factory operations only | per reference flow | Invoice; meter calibration; fuel certificate; tank reconciliation; equipment log |
+| `cp_water_chemicals` | `robot_manufacturing` | process water, sodium hydroxide, and industrial oxygen | water meter, tank or cylinder balance, purchasing and bath records | material identity; concentration or purity; quantity; unit; opening and closing stock; make-up; discarded bath; temperature and pressure for gases; process served | Meter or reconcile stock and purchase records for each concrete material. Net consumption = receipts + opening stock - closing stock - documented return; report chemical solution and contained substance consistently | kg; m3 | batch or monthly | Same reporting period as product output | Included wet, thermal, cutting, or welding operations | per reference flow | Meter calibration; certificate of analysis; purchase record; bath or cylinder log |
+| `cp_packaging` | `robot_manufacturing` | corrugated cardboard and polyethylene film | packaging specification, kitting record, scale record | product model; packaging component; material identity; item count; mass per item; reused fraction; returnable status | Weigh each packaging component for the exact sales configuration and reconcile to packaging issue records. Sum each material separately; exclude returnable packaging that does not leave with the product and disclose its handling | kg; item | each packaging design change, checked during reporting period | Current packaging specification and reporting period | Packaging applied at the reporting factory | per reference flow | Approved packaging drawing; scale calibration; issue record |
+| `cp_waste_outputs` | `robot_manufacturing` | steel scrap, aluminium scrap, and industrial wastewater | scale ticket, container log, discharge meter, treatment manifest | waste identity; generating operation; quantity; unit; storage change; destination; treatment route; transporter; date | Weigh or meter each segregated waste stream and reconcile internal accumulation to transfers. Generation = transferred quantity + closing storage - opening storage; keep materials and treatment routes separate | kg | each transfer, aggregated monthly | Same reporting period as product output | Waste generated by included operations | per reference flow | Scale or meter calibration; waste manifest; treatment receipt; water balance |
+| `cp_accepted_unit_mass` | `robot_manufacturing` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or controlled specifications for the exact sales configuration. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -514,6 +524,7 @@ emissions and all emissions embodied in purchased electricity.
 | `calc_solution_mass` | Sodium-hydroxide solution | Contained NaOH mass = net solution mass × measured mass fraction. Preserve solution mass, concentration, and contained NaOH mass. | net solution mass; concentration | kg sodium hydroxide |  |
 | `calc_fossil_co2` | On-site fossil fuel combustion | Calculate fossil CO2 from collected fuel quantity, carbon content or a disclosed fuel-specific factor, oxidation treatment, and unit conversions. Do not calculate upstream fuel or purchased-electricity emissions in this row. | natural-gas or diesel quantity; composition or factor; oxidation basis | kg direct fossil CO2 | `t-cesa-1450-2025-robot-carbon-footprint` |
 | `calc_mass_reconciliation` | Product, material, component, packaging, and solid-waste records | Reconcile net mass inputs to product, packaging, stored work in progress, waste, and documented mass-changing operations. Investigate unexplained imbalance rather than forcing it to zero. | input masses; product mass; packaging mass; waste mass; stock changes | disclosed mass-balance check |  |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

@@ -101,13 +101,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：使用 CMOS 模组且与已贴装电路板分开购入；CCD 机型须另设具有明确身份的传感器行。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：CMOS 图像传感器模组
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的模组质量（包括基板及封装）除以合格装配净质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：`nikon-z8-reference-guide`
@@ -116,13 +118,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：已贴装相机电路板跨越场址边界；识别该电路板已包含的全部器件。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：已贴装数码照相机电路板组件
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的已贴装电路板质量除以合格装配净质量；已安装电子器件仅计一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：
@@ -131,13 +135,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：从供应商接收成品外壳；记录材料组成及表面处理。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：成品数码照相机外壳
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的成品外壳质量除以合格装配净质量；制造移入场内时增设记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：
@@ -146,13 +152,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：包含内置物镜或指定套机镜头；仅机身配置须有证据支持其不适用。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：数码照相机物镜组件
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的完整镜头组件质量除以合格净配置质量；不得再次添加其上游玻璃。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：
@@ -161,13 +169,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：申报相机装有单独供货的 LCD 模组；其他显示技术须设置独立原子行。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：数码照相机液晶显示模组
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的已组装 LCD 模组质量除以合格装配净质量；包括随附的控制器。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：`nikon-z8-reference-guide`
@@ -176,13 +186,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：净配置含随附工作锂离子电池，可已装入或随相机转入包装；其他化学体系另列。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：可充电锂离子相机电池组
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的完整电池组质量（含外壳和保护电路）除以合格装配净质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：`cipa-camera-battery-guidance`; `nikon-z8-reference-guide`
@@ -191,13 +203,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：使用单独领用的钢螺钉，且未包含在已购组件质量中。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：钢螺钉 `895204f6-6425-4814-afc5-cb97e530e892`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：领用钢螺钉净质量除以合格装配净质量；保留牌号、镀层及尺寸记录。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_components`
 - 来源：
@@ -206,13 +220,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：电力用于装配、固件加载、光学测试、返工或可归属的共用环境服务。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：实测且有合理分配依据的 MJ 除以合格装配净质量；包括失败测试。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_energy`
 - 来源：
@@ -233,13 +249,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：配置相机通过成像验收并以未装箱状态离开装配；所含套机镜头及工作电池随同转移。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：数码相机 `9e283879-4269-4280-9b6e-8f09891ec5ed`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：合格净配置质量除以相同过程产出质量；记录与包装配对的转移。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_camera_transfer`
 - 来源：
@@ -250,13 +268,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：失败相机确认不再返工后作为废物离开边界；单独拆除的电池或零件须另列废物行。
 
+原始记录基准　每 1 kg 合格未包装净相机配置。
+
 - 选定流：废弃数码照相机
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：扣除已识别拆出部件后的实测废弃相机质量除以合格装配净质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未包装净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_waste`
 - 来源：
@@ -275,13 +295,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：接收装配阶段相同的合格未装箱配置；这是内部产品连接，不是新增采购。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：数码相机 `9e283879-4269-4280-9b6e-8f09891ec5ed`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：配对接收的净配置质量除以放行净质量，并核对库存及拒收转移。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_camera_transfer`
 - 来源：
@@ -290,13 +312,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：供货配置消耗瓦楞运输箱或销售纸箱。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：瓦楞纸箱 `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的成型纸箱质量除以放行净相机质量；保留纸箱等级及再生成分证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：
@@ -305,13 +329,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：包装使用模塑纸浆保护内衬。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：模塑纸浆包装内衬 `2452c680-7e60-4e7d-b170-fb98ac7a9fe2`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的内衬质量除以放行净相机质量；不得与说明书纸页或塑料内衬合并。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：
@@ -320,13 +346,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：相机或随附附件使用 LDPE 包装袋；核验聚合物等级。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：低密度聚乙烯包装袋
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的包装袋质量除以放行净相机质量；与其他聚合物包装分列。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：
@@ -335,13 +363,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：地区供货附件清单包含 USB 线缆；声明连接器类型及长度。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：USB 线缆
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：随附完整 USB 线缆质量除以放行净相机质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：`nikon-z8-reference-guide`
@@ -350,13 +380,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：随货提供专用充电器；单独销售的充电器不属于本产品包装。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：相机锂离子电池充电器
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的完整充电器质量除以放行净相机质量；识别所含电源线，避免重复计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：`nikon-z8-reference-guide`
@@ -365,13 +397,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：申报配置随附成品相机颈带。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：相机颈带
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：消耗的颈带质量（含扣件）除以放行净相机质量；记录纺织物及配件组成。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_items`
 - 来源：`nikon-z8-reference-guide`
@@ -380,13 +414,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：包装设备消耗电力；共用电表与装配阶段仅分配一次。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ；能量 `93a60a57-a3c8-11da-a746-0800200c9a66`
 - 数量规则：实测分配的包装 MJ 除以放行净相机质量；纯手工包装须记录不存在该消耗的证据。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_energy`
 - 来源：
@@ -407,13 +443,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：已检验相机配置以申报包装状态在工厂门口放行。
 
+产出计量　放行净相机质量除以其自身，得到 1 kg 参考产出；分别保留相机台数和发货毛重。原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：数码相机 `9e283879-4269-4280-9b6e-8f09891ec5ed`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：放行净相机质量除以其自身，得到 1 kg 参考产出；分别保留相机台数和发货毛重。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_release`
 - 来源：
@@ -424,13 +462,15 @@ sync_with: pcr.en-US.md
 
 纳入条件（inclusion_condition）：破损或裁切瓦楞纸板作为独立收集废物离开包装阶段。
 
+原始记录基准　每 1 kg 放行净相机配置。
+
 - 选定流：分选废瓦楞纸板
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
 - 数量规则：称量分选废瓦楞纸板后除以放行净相机质量；披露含水及污染情况。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行净相机配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_waste`
 - 来源：
@@ -456,14 +496,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_components | assembly | 各项购入零部件 | 物料清单与库存台账 | 机型；版本；part_id；单件质量；领料；退料；期初库存；期末库存；供应商；内含子部件 | 称量代表性零件；核对已批准物料清单、仓库记录及供应商声明 | kg 和件数 | 每批及物料清单变更时 | 完整申报生产期，包括失败批次 | 装配线及供料仓库 | 分别计算每个零件的消耗质量，再除以合格装配净质量 | 秤校准；发票；签核物料清单；库存核对 |
-| cp_assembly_energy | assembly | 电力 | 电表及设备日志 | meter_id；期初MJ；期末MJ；机型；通电测试时长；实测负载；空载时间；分配依据 | 分表计量装配、固件加载、光学测试及可归属的环境服务；核对共用供电 | MJ；kWh；h | 每班及换型时 | 与合格产出记录同期 | 装配测试设备及申报共用服务 | 将实测时段能耗分配一次，再除以合格装配净质量 | 电表校准；工位日志；与总表核对 |
-| cp_camera_transfer | assembly | 合格相机与内部转移 | 验收及库存记录 | 序列号或批次；机型；净配置；合格台数；合格质量；转移质量；库存变化；返工状态 | 称量合格配置，将转移记录与包装接收记录配对 | kg 和相机台数 | 每批转移时 | 相同报告期，包含期初期末在制品 | 装配出口及包装接收点 | 匹配净质量与批次；按接收过程产出计算转移量，避免重复计算 | 验收试验；称量证据；双向转移台账 |
-| cp_assembly_waste | assembly | 废弃数码照相机 | 废物交接记录 | 批次；失效原因；净质量；是否含电池；拆除零件；去向；处理方式 | 称量废弃相机，先分别记录拆除部件；保留承包商交接单 | kg | 每次废物发运 | 与装配消耗相同批群 | 不合格品区至场外接收方 | 将实际废弃相机质量与返工分开汇总，再按合格装配质量归一化 | 废物票据；拆解台账；接收方处理证据 |
-| cp_packing_items | packing | 每项随附附件或包装制品 | 包装物料清单与库存台账 | 机型；销售地区；item_id；领用件数；退回件数；单件质量；期初库存；期末库存 | 分别称量每项物品；核验区域包装内容及出库记录 | kg 和件数 | 每个包装批次及配置变更时 | 与相机放行同期 | 包装线及仓库 | 分别核算每项消耗并按放行净相机质量归一化 | 秤核验；包装物料清单；区域供货声明 |
-| cp_packing_energy | packing | 电力 | 电表日志 | meter_id；时段能耗；机型；运行时长；分配依据 | 计量包装封装线能耗，核对其共用供电份额 | MJ；kWh | 每班 | 相同报告期 | 包装设备 | 将实测分配能耗按放行净相机质量归一化 | 电表核验；班次日志；与装配电表无重复 |
+| cp_components | assembly | 各项购入零部件 | 物料清单与库存台账 | 机型；版本；part_id；单件质量；领料；退料；期初库存；期末库存；供应商；内含子部件 | 称量代表性零件；核对已批准物料清单、仓库记录及供应商声明。分别计算每个零件的消耗质量，再除以合格装配净质量 | kg 和件数 | 每批及物料清单变更时 | 完整申报生产期，包括失败批次 | 装配线及供料仓库 | 每 1 kg 参考流 | 秤校准；发票；签核物料清单；库存核对 |
+| cp_assembly_energy | assembly | 电力 | 电表及设备日志 | meter_id；期初MJ；期末MJ；机型；通电测试时长；实测负载；空载时间；分配依据 | 分表计量装配、固件加载、光学测试及可归属的环境服务；核对共用供电。将实测时段能耗分配一次，再除以合格装配净质量 | MJ；kWh；h | 每班及换型时 | 与合格产出记录同期 | 装配测试设备及申报共用服务 | 每 1 kg 参考流 | 电表校准；工位日志；与总表核对 |
+| cp_camera_transfer | assembly | 合格相机与内部转移 | 验收及库存记录 | 序列号或批次；机型；净配置；合格台数；合格质量；转移质量；库存变化；返工状态 | 称量合格配置，将转移记录与包装接收记录配对。匹配净质量与批次；按接收过程产出计算转移量，避免重复计算 | kg 和相机台数 | 每批转移时 | 相同报告期，包含期初期末在制品 | 装配出口及包装接收点 | 每 1 kg 参考流 | 验收试验；称量证据；双向转移台账 |
+| cp_assembly_waste | assembly | 废弃数码照相机 | 废物交接记录 | 批次；失效原因；净质量；是否含电池；拆除零件；去向；处理方式 | 称量废弃相机，先分别记录拆除部件；保留承包商交接单。将实际废弃相机质量与返工分开汇总，再按合格装配质量归一化 | kg | 每次废物发运 | 与装配消耗相同批群 | 不合格品区至场外接收方 | 每 1 kg 参考流 | 废物票据；拆解台账；接收方处理证据 |
+| cp_packing_items | packing | 每项随附附件或包装制品 | 包装物料清单与库存台账 | 机型；销售地区；item_id；领用件数；退回件数；单件质量；期初库存；期末库存 | 分别称量每项物品；核验区域包装内容及出库记录。分别核算每项消耗并按放行净相机质量归一化 | kg 和件数 | 每个包装批次及配置变更时 | 与相机放行同期 | 包装线及仓库 | 每 1 kg 参考流 | 秤核验；包装物料清单；区域供货声明 |
+| cp_packing_energy | packing | 电力 | 电表日志 | meter_id；时段能耗；机型；运行时长；分配依据 | 计量包装封装线能耗，核对其共用供电份额。将实测分配能耗按放行净相机质量归一化 | MJ；kWh | 每班 | 相同报告期 | 包装设备 | 每 1 kg 参考流 | 电表核验；班次日志；与装配电表无重复 |
 | cp_release | packing | 成品相机 | 放行台账 | 机型；合格台数；净质量；附件质量；包装质量；发货毛重；期初库存；期末库存 | 分别称量净配置与包装后产品，核对放行台数 | kg 和相机台数 | 每个放行批次 | 完整报告期 | 工厂门口 | 汇总放行净相机质量，保留台数换算及毛重核对 | 放行授权；秤校准；发货记录 |
-| cp_packing_waste | packing | 废瓦楞纸板 | 废物台账 | 干质量；含水状态；纸箱等级；来源批次；污染情况；去向 | 称量分选纸板，保留收运票据 | kg | 每次废物收运 | 与包装记录同期 | 包装区至接收方 | 按放行净相机质量归一化废瓦楞纸板量 | 地磅或秤记录；废物票据 |
+| cp_packing_waste | packing | 废瓦楞纸板 | 废物台账 | 干质量；含水状态；纸箱等级；来源批次；污染情况；去向 | 称量分选纸板，保留收运票据。按放行净相机质量归一化废瓦楞纸板量 | kg | 每次废物收运 | 与包装记录同期 | 包装区至接收方 | 每 1 kg 参考流 | 地磅或秤记录；废物票据 |
 
 ### 计算规则
 
@@ -474,6 +514,7 @@ sync_with: pcr.en-US.md
 | `calc_transfer` | 装配至包装连接 | 包装对合格相机的需求量 = 配对接收净质量 / 放行净质量。按该需求缩放装配过程，汇总时抵消所连接中间交换 | cp_camera_transfer；cp_release；在制品及不合格品记录 | 内部一致的制造连接模型 | |
 | `calc_count` | 下游台数换算 | 每台相机清单 = 每 kg 清单乘以相同配置的实测净 kg/台 | cp_release；归一化清单 | 标明质量基准的每台数据集 | |
 | `calc_yield` | 装配验收 | 闭合批群的验收合格率 = 合格相机台数 / 投产相机台数；保留在制品及返工记录解释分母 | cp_camera_transfer；投产日志 | 实测批群合格率，不预设类别值 | |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

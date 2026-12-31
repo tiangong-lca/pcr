@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of complete finished luminaire product, excluding packaging"
   how_well: "The declared configuration passes applicable luminaire safety and functional checks and has documented outgoing luminous flux, total on-mode power, assigned lifetime, LED replaceability, driver or control-gear configuration, and reference control settings"
   how_long_or_cycle: "One representative production period; retain the product data needed to convert the result to 1,000 lm of outgoing artificial luminous flux for 35,000 operating hours"
-  reference_flow_link: "led_luminaire_finished_mass"
+  reference_flow_link: "finished_led_luminaire"
 system_boundary:
   rules:
     - rule_id: sb_complete_product
@@ -55,7 +55,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supplier-specific or representative datasets are required for material and component production, inbound transport, and purchased subassemblies; dataset identity, geography, technology, recycled content claims, and data period must be retained"
   disclosure: "Declare which parts are manufactured on site or purchased, the complete bill of materials, supplied accessories, integrated and replaceable elements, production sites, cut-offs, allocation, packaging, test rejects, and the downstream scenarios included or excluded"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources"
     uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
@@ -176,14 +176,14 @@ process_inventory:
           name: "Supplier-specific material, component or subassembly flow matching the recorded item"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each material and component family separately, including structure and housing materials, heat sinks, optical glass or polymers, reflectors and diffusers, LED modules or light sources, printed circuit assemblies, driver or control gear, wiring, connectors, seals, fasteners, sensors, controls, coatings, labels, and supplied mounting accessories."
+          description: "Record each material and component family separately, including structure and housing materials, heat sinks, optical glass or polymers, reflectors and diffusers, LED modules or light sources, printed circuit assemblies, driver or control gear, wiring, connectors, seals, fasteners, sensors, controls, coatings, labels, and supplied mounting accessories. Source basis — per accepted component and subassembly output and ultimately per 1 kg finished luminaire."
           amount:
             expression: "Received mass consumed in accepted production, corrected for returns and inventory change; component count must be converted with measured unit mass where mass invoices are unavailable"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted component and subassembly output and ultimately per 1 kg finished luminaire"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bom_component_receipts
@@ -196,14 +196,14 @@ process_inventory:
           name: "Site- and carrier-specific electricity, fuel or thermal-energy flow"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record metered electricity, fuel and purchased thermal energy for casting, forming, machining, moulding, coating, printed-circuit assembly, soldering, curing and other on-site component operations. Supplier operations represented by complete upstream datasets are not counted again."
+          description: "Record metered electricity, fuel and purchased thermal energy for casting, forming, machining, moulding, coating, printed-circuit assembly, soldering, curing and other on-site component operations. Supplier operations represented by complete upstream datasets are not counted again. Source basis — per accepted component and subassembly output."
           amount:
             expression: "Metered process energy or an engineering allocation of reconciled facility energy to the declared production line"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per accepted component and subassembly output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -221,14 +221,14 @@ process_inventory:
           name: "Accepted luminaire component and subassembly set"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted component and subassembly mass transferred to luminaire assembly, separated by the same families used in the bill of materials."
+          description: "Record the accepted component and subassembly mass transferred to luminaire assembly, separated by the same families used in the bill of materials. Source basis — process output."
           amount:
             expression: "Measured or reconciled accepted output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_component_output
@@ -241,14 +241,14 @@ process_inventory:
           name: "Material- and treatment-specific manufacturing waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record metal, polymer, glass, electronic, coating, solvent, sludge and mixed scrap separately by treatment route, including rejected purchased parts not returned to suppliers."
+          description: "Record metal, polymer, glass, electronic, coating, solvent, sludge and mixed scrap separately by treatment route, including rejected purchased parts not returned to suppliers. Source basis — per accepted component and subassembly output."
           amount:
             expression: "Weighed waste dispatched from the process, reconciled with storage change and supplier returns"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per accepted component and subassembly output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_rejects
@@ -262,14 +262,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flow"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or permit-reported direct emissions to air and water from on-site fabrication, finishing, coating, soldering, cleaning or wastewater treatment. Do not duplicate releases already included in purchased energy or supplier datasets."
+          description: "Record measured or permit-reported direct emissions to air and water from on-site fabrication, finishing, coating, soldering, cleaning or wastewater treatment. Do not duplicate releases already included in purchased energy or supplier datasets. Source basis — per accepted component and subassembly output."
           amount:
             expression: "Stack, discharge, solvent-balance or permit record attributable to the declared process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per accepted component and subassembly output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_direct_releases
@@ -285,14 +285,14 @@ process_inventory:
           name: "Accepted luminaire component and subassembly set"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted component set entering assembly, including every item necessary to make the declared luminaire function as sold or specified."
+          description: "Record the accepted component set entering assembly, including every item necessary to make the declared luminaire function as sold or specified. Source basis — per assembled luminaire output."
           amount:
             expression: "Issued-to-production mass and count reconciled to accepted assembly output and returns"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per assembled luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_material_issue
@@ -304,14 +304,14 @@ process_inventory:
           name: "Product-specific auxiliary-material flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record solder, wire, connectors, thermal-interface materials, adhesives, sealants, lubricants, cleaning agents, coatings, labels and other consumables that cross the assembly boundary."
+          description: "Record solder, wire, connectors, thermal-interface materials, adhesives, sealants, lubricants, cleaning agents, coatings, labels and other consumables that cross the assembly boundary. Source basis — per assembled luminaire output."
           amount:
             expression: "Purchased or issued amount corrected for stock change, returns and separately recorded waste"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per assembled luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_auxiliary_materials
@@ -323,14 +323,14 @@ process_inventory:
           name: "Site- and carrier-specific electricity, fuel or thermal-energy flow"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity, fuel and thermal energy for assembly, wiring, fastening, sealing, curing, cleaning and finishing."
+          description: "Record electricity, fuel and thermal energy for assembly, wiring, fastening, sealing, curing, cleaning and finishing. Source basis — per assembled luminaire output."
           amount:
             expression: "Metered line energy or documented allocation of reconciled facility energy"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per assembled luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_energy
@@ -350,14 +350,14 @@ process_inventory:
           flow_ref:
             uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
           property_unit: "Mass / kg"
-          description: "Record the mass and count of complete assembled luminaires transferred to testing, including integrated or specified LED source and control gear."
+          description: "Record the mass and count of complete assembled luminaires transferred to testing, including integrated or specified LED source and control gear. Source basis — process output."
           amount:
             expression: "Measured or reconciled assembled mass and accepted unit count"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_assembly_output
@@ -370,14 +370,14 @@ process_inventory:
           name: "Material- and treatment-specific assembly waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separated electronic, metal, polymer, glass, cable, solder, adhesive, solvent, wipe and mixed wastes, including rework losses that leave the process."
+          description: "Record separated electronic, metal, polymer, glass, cable, solder, adhesive, solvent, wipe and mixed wastes, including rework losses that leave the process. Source basis — per assembled luminaire output."
           amount:
             expression: "Weighed waste and rejected-unit mass dispatched from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per assembled luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_rejects
@@ -397,14 +397,14 @@ process_inventory:
           flow_ref:
             uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
           property_unit: "Mass / kg"
-          description: "Record the mass and count of assembled complete luminaires submitted for functional, safety, electrical and photometric acceptance."
+          description: "Record the mass and count of assembled complete luminaires submitted for functional, safety, electrical and photometric acceptance. Source basis — per conforming tested luminaire output."
           amount:
             expression: "Tested mass and unit count from test-lot records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per conforming tested luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_test_performance
@@ -417,14 +417,14 @@ process_inventory:
           name: "Site-specific electricity supply flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record electricity consumed during burn-in, safety, electrical, control-function and photometric tests that is not already included in facility allocation."
+          description: "Record electricity consumed during burn-in, safety, electrical, control-function and photometric tests that is not already included in facility allocation. Source basis — per conforming tested luminaire output."
           amount:
             expression: "Metered test-bench electricity or tested power multiplied by recorded test duration"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per conforming tested luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_test_performance
@@ -444,14 +444,14 @@ process_inventory:
           flow_ref:
             uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
           property_unit: "Mass / kg"
-          description: "Record the net product mass, accepted count, outgoing luminous flux, total on-mode power, control settings, assigned lifetime evidence and applicable safety or conformity report identifiers for the exact declared configuration."
+          description: "Record the net product mass, accepted count, outgoing luminous flux, total on-mode power, control settings, assigned lifetime evidence and applicable safety or conformity report identifiers for the exact declared configuration. Source basis — process output."
           amount:
             expression: "Accepted tested net mass excluding packaging"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_test_performance
@@ -466,14 +466,14 @@ process_inventory:
           name: "Product- and treatment-specific electronic equipment waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected luminaires and failed LED modules, drivers, control gear and other replaced parts by mass and treatment route; units successfully reworked remain in the product balance and their added materials and energy are recorded."
+          description: "Record rejected luminaires and failed LED modules, drivers, control gear and other replaced parts by mass and treatment route; units successfully reworked remain in the product balance and their added materials and energy are recorded. Source basis — per conforming tested luminaire output."
           amount:
             expression: "Weighed failed units and parts leaving the test or rework system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per conforming tested luminaire output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_rejects
@@ -493,14 +493,14 @@ process_inventory:
           flow_ref:
             uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
           property_unit: "Mass / kg"
-          description: "Record the complete conforming luminaire mass and count transferred to final inspection and packaging."
+          description: "Record the complete conforming luminaire mass and count transferred to final inspection and packaging. Source basis — per finished luminaire at manufacturer gate."
           amount:
             expression: "Transferred net product mass and count"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finished luminaire at manufacturer gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -512,14 +512,14 @@ process_inventory:
           name: "Material-specific packaging flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record boxes, paper and plastic protection, films, foams, pallets, labels and manuals by material and mass; document reusable packaging cycles separately."
+          description: "Record boxes, paper and plastic protection, films, foams, pallets, labels and manuals by material and mass; document reusable packaging cycles separately. Source basis — per finished luminaire at manufacturer gate."
           amount:
             expression: "Packaging issued per packed product, corrected for reuse and packaging scrap"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per finished luminaire at manufacturer gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -540,13 +540,13 @@ process_inventory:
           flow_ref:
             uuid: "3253c9d6-cf81-41e6-8997-f59f437c3f2d"
           property_unit: "Mass / kg"
-          description: "This output is the reference product. Packaging is inventoried with the product system but excluded from the 1 kg product mass."
+          description: "This output is the reference product. Packaging is inventoried with the product system but excluded from the 1 kg product mass. Output measurement — fixed reference output of 1 kg net complete luminaire, with product count retained."
           amount:
-            expression: "fixed reference output of 1 kg net complete luminaire, with product count retained"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "not_applicable"
             basis:
-              text: "reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -559,14 +559,14 @@ process_inventory:
           name: "Material- and treatment-specific packaging waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record damaged and trimmed cardboard, paper, film, foam, wood and other packaging waste by mass and treatment route."
+          description: "Record damaged and trimmed cardboard, paper, film, foam, wood and other packaging waste by mass and treatment route. Source basis — per finished luminaire at manufacturer gate."
           amount:
             expression: "Weighed packaging waste from the declared packing operation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per finished luminaire at manufacturer gate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_rejects
@@ -590,7 +590,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared complete-luminaire configuration or service reference"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -609,7 +609,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per declared complete-luminaire configuration or service reference"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -635,7 +635,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per declared complete-luminaire configuration or service reference"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -655,7 +655,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared complete-luminaire configuration or service reference"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -683,7 +683,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per declared complete-luminaire configuration or service reference"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -701,14 +701,14 @@ process_inventory:
           name: "Material-specific recovered product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only material outputs that meet the declared end-of-waste boundary, separated by material and supported by treatment records. Keep optional substitution benefits outside the product-system inventory and report them separately."
+          description: "Record only material outputs that meet the declared end-of-waste boundary, separated by material and supported by treatment records. Keep optional substitution benefits outside the product-system inventory and report them separately. Source basis — per treated used-luminaire mass."
           amount:
             expression: "Measured or operator-reported recovered mass after treatment"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per treated used-luminaire mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_end_of_life
@@ -722,14 +722,14 @@ process_inventory:
           name: "Material- and treatment-specific final residue flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record residues to recycling, energy recovery, incineration and landfill without using unverified generic rates in place of actual scenario evidence."
+          description: "Record residues to recycling, energy recovery, incineration and landfill without using unverified generic rates in place of actual scenario evidence. Source basis — per treated used-luminaire mass."
           amount:
             expression: "Treatment-operator mass balance by route"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per treated used-luminaire mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_end_of_life
@@ -743,14 +743,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flow"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record treatment-facility direct emissions to air, water and soil when they are not already represented in the selected treatment datasets."
+          description: "Record treatment-facility direct emissions to air, water and soil when they are not already represented in the selected treatment datasets. Source basis — per treated used-luminaire mass."
           amount:
             expression: "Treatment-operator measurement, permit report or verified facility inventory"
             value_mode: "foreground_record"
             specificity: "scenario_specific"
             basis:
-              text: "per treated used-luminaire mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_end_of_life
@@ -786,156 +786,156 @@ dataset_production:
       flow_role: "material, component and subassembly inputs"
       record_type: "ERP purchase, goods-receipt, BOM and supplier record"
       raw_fields: "item id; supplier; site; quantity; unit; unit mass; material family; recycled content; returned quantity; opening and closing stock; upstream dataset ref"
-      collection_method: "reconcile BOM issues, receipts, returns and stock change; verify representative unit masses"
+      collection_method: "reconcile BOM issues, receipts, returns and stock change; verify representative unit masses. aggregate by item and site, then normalize to accepted component output and 1 kg finished product"
       unit: "kg; item"
       frequency: "per lot or receipt"
       temporal_coverage: "representative production period, normally at least 12 consecutive months"
       site_scope: "every production and subcontracting site in scope"
-      aggregation_rule: "aggregate by item and site, then normalize to accepted component output and 1 kg finished product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "approved BOM; invoice or receipt; calibrated scale record; supplier declaration; upstream dataset identity"
     - protocol_id: cp_process_energy
       process_id: "component_and_subassembly_supply_luminaire_assembly"
       flow_role: "fabrication, assembly and finishing energy"
       record_type: "meter, fuel delivery and utility invoice"
       raw_fields: "meter id; carrier; start and end reading; fuel amount; conversion factor; line runtime; facility total; allocation driver"
-      collection_method: "prefer submetering; otherwise reconcile invoices and allocate using documented causal driver"
+      collection_method: "prefer submetering; otherwise reconcile invoices and allocate using documented causal driver. sum by carrier and site, subtract excluded loads, allocate and normalize to process output"
       unit: "kWh; MJ"
       frequency: "monthly and per campaign where available"
       temporal_coverage: "same period as production output"
       site_scope: "each included site and line"
-      aggregation_rule: "sum by carrier and site, subtract excluded loads, allocate and normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_component_output
       process_id: "component_and_subassembly_supply"
       flow_role: "accepted components and subassemblies"
       record_type: "production and quality record"
       raw_fields: "item id; accepted mass; accepted count; reject mass; date; destination"
-      collection_method: "calibrated weighing or accepted count multiplied by verified unit mass"
+      collection_method: "calibrated weighing or accepted count multiplied by verified unit mass. sum accepted output by family and reconcile to inputs and waste"
       unit: "kg; item"
       frequency: "per lot"
       temporal_coverage: "representative production period"
       site_scope: "each included fabrication or supplier site"
-      aggregation_rule: "sum accepted output by family and reconcile to inputs and waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; quality-release record; unit-mass study"
     - protocol_id: cp_waste_and_rejects
       process_id: "component_and_subassembly_supply_luminaire_assembly_functional_safety_photometric_testing_final_packaging"
       flow_role: "scrap, rejects and process waste"
       record_type: "waste ticket, reject log and storage record"
       raw_fields: "waste type; material; mass; treatment route; haulier; receiver; rejected item count; returned-to-supplier quantity; opening and closing storage"
-      collection_method: "weigh dispatched waste and reconcile reject logs, returns and storage change"
+      collection_method: "weigh dispatched waste and reconcile reject logs, returns and storage change. aggregate by process, material and treatment route; normalize to accepted output"
       unit: "kg"
       frequency: "per shipment and monthly"
       temporal_coverage: "same period as production output"
       site_scope: "all included sites"
-      aggregation_rule: "aggregate by process, material and treatment route; normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated weighbridge; waste transfer note; receiver certificate; reject disposition record"
     - protocol_id: cp_direct_releases
       process_id: "component_and_subassembly_supply"
       flow_role: "direct releases to air, water and soil"
       record_type: "stack, discharge, solvent-balance and permit record"
       raw_fields: "substance; compartment; measured concentration; flow; duration; calculated mass; method; detection limit"
-      collection_method: "use facility monitoring or documented mass balance and isolate the declared process contribution"
+      collection_method: "use facility monitoring or documented mass balance and isolate the declared process contribution. calculate mass by substance and allocate only with documented causal driver"
       unit: "kg"
       frequency: "as monitored and at least annually"
       temporal_coverage: "same period as production output"
       site_scope: "every emitting site in scope"
-      aggregation_rule: "calculate mass by substance and allocate only with documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory report; permit report; monitoring calibration; mass-balance worksheet"
     - protocol_id: cp_assembly_material_issue
       process_id: "luminaire_assembly"
       flow_role: "components issued and assembled product"
       record_type: "work order, material issue and return record"
       raw_fields: "work order; product configuration; item id; issued quantity; returned quantity; accepted unit count; product mass"
-      collection_method: "reconcile issued and returned items to accepted assembly output"
+      collection_method: "reconcile issued and returned items to accepted assembly output. aggregate by configuration and site, then normalize to assembled output"
       unit: "kg; item"
       frequency: "per work order"
       temporal_coverage: "representative production period"
       site_scope: "each assembly site"
-      aggregation_rule: "aggregate by configuration and site, then normalize to assembled output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "controlled BOM; work-order closeout; scale record"
     - protocol_id: cp_auxiliary_materials
       process_id: "luminaire_assembly"
       flow_role: "solder, adhesives, sealants, cleaning and other auxiliaries"
       record_type: "purchase, issue and stock record"
       raw_fields: "material id; amount; unit; stock change; returned amount; waste amount"
-      collection_method: "reconcile purchases or issues with stock change and waste"
+      collection_method: "reconcile purchases or issues with stock change and waste. aggregate by material and normalize to assembled output"
       unit: "kg"
       frequency: "monthly or per campaign"
       temporal_coverage: "representative production period"
       site_scope: "each assembly site"
-      aggregation_rule: "aggregate by material and normalize to assembled output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice; material issue; inventory reconciliation; safety data sheet"
     - protocol_id: cp_assembly_output
       process_id: "luminaire_assembly"
       flow_role: "assembled complete luminaire"
       record_type: "production completion record"
       raw_fields: "configuration; accepted count; net unit mass; rework count; date"
-      collection_method: "accepted count multiplied by verified unit mass or total calibrated weighing"
+      collection_method: "accepted count multiplied by verified unit mass or total calibrated weighing. sum accepted mass and count; reconcile to component inputs and waste"
       unit: "kg; item"
       frequency: "per lot"
       temporal_coverage: "representative production period"
       site_scope: "each assembly site"
-      aggregation_rule: "sum accepted mass and count; reconcile to component inputs and waste"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; final assembly record; BOM reconciliation"
     - protocol_id: cp_test_performance
       process_id: "functional_safety_photometric_testing"
       flow_role: "tested product, test electricity and declared performance"
       record_type: "test-lot record and accredited or controlled test report"
       raw_fields: "configuration; serial or lot id; tested count; pass/fail; test duration; power; outgoing luminous flux; control setting; supply voltage; CCT; IP/IK where applicable; lifetime evidence; report id"
-      collection_method: "apply the relevant luminaire test method to the complete declared configuration; link results to production lots"
+      collection_method: "apply the relevant luminaire test method to the complete declared configuration; link results to production lots. aggregate routine test energy and rejects; retain configuration-specific performance without averaging incompatible variants"
       unit: "kg; item; h; W; kWh; lm; K"
       frequency: "per qualification and routine test plan"
       temporal_coverage: "current product design and production period"
       site_scope: "each tested configuration and responsible laboratory"
-      aggregation_rule: "aggregate routine test energy and rejects; retain configuration-specific performance without averaging incompatible variants"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "laboratory accreditation or competence evidence; test method; equipment calibration; signed report; conformity record"
     - protocol_id: cp_packaging_records
       process_id: "final_packaging"
       flow_role: "product and packaging at manufacturer gate"
       record_type: "packaging BOM, issue, reuse and shipment record"
       raw_fields: "packaging item; material; mass; units per product; reuse cycles; product count; net product mass; shipment date"
-      collection_method: "weigh representative packaging items and reconcile issues to packed output"
+      collection_method: "weigh representative packaging items and reconcile issues to packed output. aggregate by material, divide reusable packaging by documented uses, and normalize to 1 kg net product"
       unit: "kg; item; reuse cycle"
       frequency: "per packaging design and shipment period"
       temporal_coverage: "representative production period"
       site_scope: "each packing site"
-      aggregation_rule: "aggregate by material, divide reusable packaging by documented uses, and normalize to 1 kg net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "packaging specification; scale record; issue record; reuse log"
     - protocol_id: cp_distribution_installation
       process_id: "distribution_installation_use_maintenance"
       flow_role: "distribution and installation scenario"
       record_type: "shipment and installation record"
       raw_fields: "origin; destination; mode; distance; load factor; product and packaging mass; remote power supply; fixing and connector items; installation waste"
-      collection_method: "use actual logistics and installation records or a separately identified justified scenario"
+      collection_method: "use actual logistics and installation records or a separately identified justified scenario. calculate transport work and installed-item inventory per declared configuration"
       unit: "kg; km; tkm"
       frequency: "per route or project"
       temporal_coverage: "declared scenario period"
       site_scope: "declared market and installation sites"
-      aggregation_rule: "calculate transport work and installed-item inventory per declared configuration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "bill of lading; route evidence; installation specification; project record"
     - protocol_id: cp_use_maintenance
       process_id: "distribution_installation_use_maintenance"
       flow_role: "use electricity, service and replacements"
       record_type: "power test, operating schedule, control log and maintenance record"
       raw_fields: "on-mode power; standby power; control setting; operating hours; outgoing luminous flux; assigned lifetime; component lifetime; replacement date and mass; electricity geography"
-      collection_method: "combine complete-luminaire power at reference settings with recorded or explicitly scenario-defined operating hours; use actual maintenance records where available"
+      collection_method: "combine complete-luminaire power at reference settings with recorded or explicitly scenario-defined operating hours; use actual maintenance records where available. calculate energy and replacements per configuration and service reference; keep measured facts separate from scenario assumptions"
       unit: "W; kWh; h; lm; kg"
       frequency: "continuous or per operating and maintenance event"
       temporal_coverage: "declared service scenario"
       site_scope: "declared application and geography"
-      aggregation_rule: "calculate energy and replacements per configuration and service reference; keep measured facts separate from scenario assumptions"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "power and photometric test report; control-system log; maintenance order; component declaration"
     - protocol_id: cp_end_of_life
       process_id: "end_of_life_treatment"
       flow_role: "collection, sorting, recovery and final residues"
       record_type: "take-back, recycler and treatment record"
       raw_fields: "collected mass; component or material category; transport; treatment route; recovered output; residue; destination; operator and permit"
-      collection_method: "use actual scheme or operator mass balance; identify any separately modelled scenario"
+      collection_method: "use actual scheme or operator mass balance; identify any separately modelled scenario. reconcile input mass to recovered outputs and residues and normalize to treated product"
       unit: "kg; km; tkm"
       frequency: "per batch or reporting year"
       temporal_coverage: "declared end-of-life scenario"
       site_scope: "declared market and treatment system"
-      aggregation_rule: "reconcile input mass to recovered outputs and residues and normalize to treated product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "transfer note; treatment certificate; operator mass balance; permit; producer-responsibility evidence"
   calculation_rules:
     - id: normalize_inventory_to_kg_product
@@ -1009,6 +1009,15 @@ dataset_production:
       source_ids:
         - pep-ecopassport-pcr-ed4-2021
         - eu-2012-19-weee
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product"
@@ -1128,19 +1137,19 @@ data_sources:
     used_for: "separate collection, recovery, recycling, treatment and evidence requirements for lighting-equipment end-of-life scenarios"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:9c4ac451f4f79ecc5a7cf625b7a19bfb36d714c03002a6ada876c79e7c982c78"
+  source_sha256: "sha256:72f4c1095b7b63f704b032496e59572d7cb73f31259572a63e1bcac8ac79594f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7558"
+    - unit_id: "normative_7600"
       family: "system_boundary"
       span:
         start:
-          offset: 7558
-          line: 62
+          offset: 7600
+          line: 64
           column: 1
         end:
-          offset: 10914
-          line: 83
+          offset: 10956
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | accepted_material_component_and_subassembly_lots |\n| starting_condition_role | supplier-traceable inputs to complete LED-luminaire production |\n| product_classification_scope | complete LED-only luminaires and lighting fittings; CPC 3.0 `46533` is classification context and does not include LED modules, drivers, lamp parts, or non-LED fittings |\n| recursive_input_rule | A purchased input that is itself a complete CPC 46533 luminaire must be recorded as an upstream complete-luminaire dataset and disclosed; it must not be relabelled as an ordinary component or counted again as newly manufactured product |\n| upstream_dataset_requirement | Supplier-specific or representative datasets are required for material and component production, inbound transport, and purchased subassemblies; dataset identity, geography, technology, recycled content claims, and data period must be retained |\n| disclosure | Declare which parts are manufactured on site or purchased, the complete bill of materials, supplied accessories, integrated and replaceable elements, production sites, cut-offs, allocation, packaging, test rejects, and the downstream scenarios included or excluded |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_complete_product` | reference product and manufacturing boundary | Include the structure or housing, thermal and optical parts, LED light source or module, driver or control gear, wiring, connectors, seals, fasteners, and all accessories supplied or required for the declared complete configuration. A component-only system cannot conform. | `pep-ecopassport-psr-0014-2023`; `iec-60598-1-2024` |\n| `sb_cradle_to_gate` | manufacturer-gate foreground dataset | Include upstream production and inbound transport of materials, components and subassemblies; on-site part preparation; assembly; wiring; finishing; testing; rework; production waste treatment; and primary and secondary packaging production. | `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023` |\n| `sb_supplier_components` | purchased LED module, driver, control gear, PCB, optic, housing or other subassembly | Use upstream datasets for purchased components and do not replace a component inventory with only its delivered mass. Record supplier, technology, geography and recycled-content evidence when available. | `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023` |\n| `sb_downstream_projection` | lifecyclemodel or cradle-to-grave result | When downstream stages are claimed, include distribution, installation items, electricity at declared power and control settings, maintenance and replacement of light sources and control gear, and end-of-life collection and treatment. Report manufacturing separately from use and end-of-life. | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources`; `eu-2012-19-weee` |\n| `sb_cutoff_disclosure` | all foreground and upstream inventory | Do not omit a material, component, hazardous substance, energy input, direct release or waste stream merely because its mass is small when it may materially affect results, safety, toxicity, scarcity or end-of-life treatment. Every applied cut-off and its effect must be disclosed. | `pep-ecopassport-pcr-ed4-2021` |\n\n"
       headings:
@@ -1159,12 +1168,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7558
-              line: 62
+              offset: 7600
+              line: 64
               column: 1
             end:
-              offset: 7579
-              line: 62
+              offset: 7621
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1179,16 +1188,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35904"
+    - unit_id: "normative_36588"
       family: "allocation"
       span:
         start:
-          offset: 35904
-          line: 562
+          offset: 36588
+          line: 606
           column: 1
         end:
-          offset: 37310
-          line: 571
+          offset: 37994
+          line: 615
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `alloc_avoid_where_possible` | multi-output foreground operations | Subdivide processes or use direct metering and physical tracking before applying allocation. Document the unallocated inventory and the reason subdivision is not feasible. | `pep-ecopassport-pcr-ed4-2021` |\n| `alloc_coproduct_mass` | process that produces more than one valuable co-product | Allocate residual shared burdens by the mass of output co-products when direct assignment or subdivision is not feasible, and disclose output masses and the calculation. | `pep-ecopassport-psr-0014-2023` |\n| `alloc_recycling_boundary` | production scrap and end-of-life recovery | Assign collection and treatment to the stage that generates the waste through the declared end-of-waste point. Do not subtract avoided virgin-material or energy burdens from the foreground inventory; report optional benefits beyond the boundary separately. | `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023` |\n| `alloc_rework_and_rejects` | reworked and rejected luminaires or components | Assign added materials, energy and treatment to the production that generated the rework or reject. Returned supplier parts must be reconciled and must not be counted both as consumed input and on-site waste. | `pep-ecopassport-pcr-ed4-2021` |\n\n"
       headings:
@@ -1207,12 +1216,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35904
-              line: 562
+              offset: 36588
+              line: 606
               column: 1
             end:
-              offset: 35944
-              line: 562
+              offset: 36628
+              line: 606
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1227,16 +1236,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52153"
+    - unit_id: "normative_53701"
       family: "validation"
       span:
         start:
-          offset: 52153
-          line: 616
+          offset: 53701
+          line: 661
           column: 1
         end:
-          offset: 55286
-          line: 631
+          offset: 56834
+          line: 676
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_reference_identity` | reference flow | The reference product flow UUID must be `3253c9d6-cf81-41e6-8997-f59f437c3f2d`, flow type Product flow, CPC 46533, state code 100, with Mass property `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. |  |\n| `val_complete_luminaire` | product identity and BOM | Reject datasets for a single LED die, package, module, lamp, driver, power supply, optical part, housing, generic lamp part, non-LED fitting, or an incomplete configuration. | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |\n| `val_reference_amount` | reference output | The normalized output must equal 1 kg net complete luminaire excluding packaging, and the corresponding product count must be declared. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_required_qualifiers` | dataset metadata | All required qualifiers in the reference-flow table must be present and traceable to the declared product configuration and production period. | `pep-ecopassport-psr-0014-2023` |\n| `val_process_coverage` | manufacturer-gate dataset | Component and subassembly supply or fabrication, assembly and finishing, testing and rework, final packaging, production wastes, direct releases and upstream datasets must be covered or explicitly documented as not applicable without hiding a supplied component. | `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023` |\n| `val_performance_evidence` | outgoing flux, power and lifetime | Outgoing flux and power must be for the complete luminaire at recorded reference control settings; lifetime and replaceability must be supported and must distinguish luminaire, LED source and control gear. | `pep-ecopassport-psr-0014-2023`; `iec-60598-1-2024`; `eu-2019-2020-light-sources` |\n| `val_mass_balance` | product, component, packaging and waste records | Product and packaging mass balances must reconcile for aligned periods. Packaging must not be included in the product reference mass, and supplier returns or rework must not be double counted. | `pep-ecopassport-pcr-ed4-2021` |\n| `val_allocation` | shared facilities and co-products | Every allocated flow must identify the unallocated total, allocation driver and receiving outputs. Residual co-product allocation must use output mass unless a reviewed direct assignment or subdivision is documented. | `pep-ecopassport-psr-0014-2023` |\n| `val_lifecycle_claim` | lifecyclemodel or lighting-service result | A claim covering the lighting service or cradle-to-grave result must include distribution, installation, use electricity, maintenance and replacements, and end-of-life; it must not present the 1 kg manufacturer-gate dataset alone as a full lifecycle result. | `pep-ecopassport-psr-0014-2023`; `eu-2012-19-weee` |\n| `val_evidence_and_estimates` | quantitative and source records | Reject unsupported fixed values, unlabelled estimates, missing source references for external rules, or reasoned estimates presented as final evidence. | `pep-ecopassport-pcr-ed4-2021` |\n\n"
       headings:
@@ -1255,12 +1264,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52153
-              line: 616
+              offset: 53701
+              line: 661
               column: 1
             end:
-              offset: 52175
-              line: 616
+              offset: 53723
+              line: 661
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1279,298 +1288,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_complete_product"
       identity_kind: "explicit"
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 8915
-          line: 77
+          offset: 8957
+          line: 79
           column: 1
         end:
-          offset: 9316
-          line: 77
+          offset: 9358
+          line: 79
           column: 402
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 9317
-          line: 78
+          offset: 9359
+          line: 80
           column: 1
         end:
-          offset: 9689
-          line: 78
+          offset: 9731
+          line: 80
           column: 373
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_supplier_components"
       identity_kind: "explicit"
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 9690
-          line: 79
+          offset: 9732
+          line: 81
           column: 1
         end:
-          offset: 10076
-          line: 79
+          offset: 10118
+          line: 81
           column: 387
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_downstream_projection"
       identity_kind: "explicit"
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 10077
-          line: 80
+          offset: 10119
+          line: 82
           column: 1
         end:
-          offset: 10528
-          line: 80
+          offset: 10570
+          line: 82
           column: 452
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 10529
-          line: 81
+          offset: 10571
+          line: 83
           column: 1
         end:
-          offset: 10912
-          line: 81
+          offset: 10954
+          line: 83
           column: 384
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid_where_possible"
       identity_kind: "explicit"
-      unit_id: "normative_35904"
+      unit_id: "normative_36588"
       source_span:
         start:
-          offset: 36017
-          line: 566
+          offset: 36701
+          line: 610
           column: 1
         end:
-          offset: 36293
-          line: 566
+          offset: 36977
+          line: 610
           column: 277
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_coproduct_mass"
       identity_kind: "explicit"
-      unit_id: "normative_35904"
+      unit_id: "normative_36588"
       source_span:
         start:
-          offset: 36294
-          line: 567
+          offset: 36978
+          line: 611
           column: 1
         end:
-          offset: 36584
-          line: 567
+          offset: 37268
+          line: 611
           column: 291
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_recycling_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_35904"
+      unit_id: "normative_36588"
       source_span:
         start:
-          offset: 36585
-          line: 568
+          offset: 37269
+          line: 612
           column: 1
         end:
-          offset: 36984
-          line: 568
+          offset: 37668
+          line: 612
           column: 400
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_35904"
+      unit_id: "normative_36588"
       source_span:
         start:
-          offset: 36985
-          line: 569
+          offset: 37669
+          line: 613
           column: 1
         end:
-          offset: 37308
-          line: 569
+          offset: 37992
+          line: 613
           column: 324
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 52248
-          line: 620
+          offset: 53796
+          line: 665
           column: 1
         end:
-          offset: 52550
-          line: 620
+          offset: 54098
+          line: 665
           column: 303
     - pointer: "/validation_rules/1"
       rule_id: "val_complete_luminaire"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 52551
-          line: 621
+          offset: 54099
+          line: 666
           column: 1
         end:
-          offset: 52846
-          line: 621
+          offset: 54394
+          line: 666
           column: 296
     - pointer: "/validation_rules/2"
       rule_id: "val_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 52847
-          line: 622
+          offset: 54395
+          line: 667
           column: 1
         end:
-          offset: 53063
-          line: 622
+          offset: 54611
+          line: 667
           column: 217
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53064
-          line: 623
+          offset: 54612
+          line: 668
           column: 1
         end:
-          offset: 53291
-          line: 623
+          offset: 54839
+          line: 668
           column: 228
     - pointer: "/validation_rules/4"
       rule_id: "val_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53292
-          line: 624
+          offset: 54840
+          line: 669
           column: 1
         end:
-          offset: 53677
-          line: 624
+          offset: 55225
+          line: 669
           column: 386
     - pointer: "/validation_rules/5"
       rule_id: "val_performance_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 53678
-          line: 625
+          offset: 55226
+          line: 670
           column: 1
         end:
-          offset: 54036
-          line: 625
+          offset: 55584
+          line: 670
           column: 359
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54037
-          line: 626
+          offset: 55585
+          line: 671
           column: 1
         end:
-          offset: 54337
-          line: 626
+          offset: 55885
+          line: 671
           column: 301
     - pointer: "/validation_rules/7"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54338
-          line: 627
+          offset: 55886
+          line: 672
           column: 1
         end:
-          offset: 54647
-          line: 627
+          offset: 56195
+          line: 672
           column: 310
     - pointer: "/validation_rules/8"
       rule_id: "val_lifecycle_claim"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 54648
-          line: 628
+          offset: 56196
+          line: 673
           column: 1
         end:
-          offset: 55030
-          line: 628
+          offset: 56578
+          line: 673
           column: 383
     - pointer: "/validation_rules/9"
       rule_id: "val_evidence_and_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 55031
-          line: 629
+          offset: 56579
+          line: 674
           column: 1
         end:
-          offset: 55284
-          line: 629
+          offset: 56832
+          line: 674
           column: 254
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 7558
-          line: 62
+          offset: 7600
+          line: 64
           column: 1
         end:
-          offset: 7579
-          line: 62
+          offset: 7621
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7558"
+      unit_id: "normative_7600"
       source_span:
         start:
-          offset: 7607
-          line: 66
+          offset: 7649
+          line: 68
           column: 1
         end:
-          offset: 8842
-          line: 73
+          offset: 8884
+          line: 75
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35904"
+      unit_id: "normative_36588"
       source_span:
         start:
-          offset: 35904
-          line: 562
+          offset: 36588
+          line: 606
           column: 1
         end:
-          offset: 35944
-          line: 562
+          offset: 36628
+          line: 606
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52153"
+      unit_id: "normative_53701"
       source_span:
         start:
-          offset: 52153
-          line: 616
+          offset: 53701
+          line: 661
           column: 1
         end:
-          offset: 52175
-          line: 616
+          offset: 53723
+          line: 661
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1579,5 +1588,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:9c4ac451f4f79ecc5a7cf625b7a19bfb36d714c03002a6ada876c79e7c982c78"
-  generated_content_sha256: "sha256:aeaca80fce79c536215340ece0e5ba4dcbb68b570ca53e51c2205525ac87a261"
+    sha256: "sha256:72f4c1095b7b63f704b032496e59572d7cb73f31259572a63e1bcac8ac79594f"
+  generated_content_sha256: "sha256:8639536567b53ff6317812b2bd1d12e5b9e921e7e02ed7f8c8e882ed04719628"

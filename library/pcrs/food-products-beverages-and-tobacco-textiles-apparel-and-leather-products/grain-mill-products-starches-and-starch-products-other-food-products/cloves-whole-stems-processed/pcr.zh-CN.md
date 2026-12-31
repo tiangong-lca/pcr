@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格放行产品，不含任何包装。 |
 | How well | 声明形态符合适用的身份、水分、物理缺陷、污染物、微生物控制和粒度规格；禁止跨形态或跨路线平均。 |
 | How long or cycle | 一个前景生产批次直至包装产品放行；声明贮存时长和条件，不另计服务寿命收益。 |
-| reference_flow_link | `packaging_storage_release` 的固定产出行 `reference_product_output`。 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净放行产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 丁香（全茎），加工 `c848928e-35e4-4713-aba4-2f2d01ac641d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 植物学身份和学名；来料 CPC 01656 状态及水分；产地和批次；最终形态；粒度或筛分规格；干燥路线和条件；微生物减除处理状态；添加剂身份和浓度；包装材料清单；贮存条件；地域和参考期 |
 
 构建前景数据包时，`必需限定信息` 中每项信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　`packaging_storage_release` 的固定产出行 `reference_product_output`。
+
+计量口径　1 kg 净放行产品
 
 ## 4. 计量与单位规则
 
@@ -115,7 +119,7 @@ Unprocessed whole cloves (CPC 01656) 作为一个独立产品流进入生丁香�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -130,7 +134,7 @@ Grid electricity 作为一个单独产品流进入生丁香接收与批次验收
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -157,7 +161,7 @@ Accepted unprocessed whole cloves 作为一个独立产品流离开生丁香接�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -174,7 +178,7 @@ Mould-damaged clove rejects 作为一个单独废物流离开生丁香接收与�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -189,7 +193,7 @@ Insect-damaged clove rejects 作为一个单独废物流离开生丁香接收与
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -204,7 +208,7 @@ Headless clove rejects 作为一个单独废物流离开生丁香接收与批次
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -219,7 +223,7 @@ Mother clove rejects 作为一个单独废物流离开生丁香接收与批次�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -234,7 +238,7 @@ Khoker clove rejects 作为一个单独废物流离开生丁香接收与批次�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -249,7 +253,7 @@ Animal-excreta-contaminated clove rejects 作为一个单独废物流离开生�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -264,7 +268,7 @@ Discarded jute sacks 作为一个单独废物流离开生丁香接收与批次�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -279,7 +283,7 @@ Discarded polypropylene woven sacks 作为一个单独废物流离开生丁香�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_lot_records`
@@ -305,7 +309,7 @@ Accepted unprocessed whole cloves 作为一个独立产品流进入丁香清理�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -320,7 +324,7 @@ Grid electricity 作为一个单独产品流进入丁香清理与分选。仅在
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -335,7 +339,7 @@ Dry filtered compressed air 作为一个单独产品流进入丁香清理与分�
 - 数量规则：记录本过程计量的干燥压缩空气用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -350,7 +354,7 @@ Potable cleaning water 作为一个单独产品流进入丁香清理与分选。
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -365,7 +369,7 @@ Sodium hypochlorite aqueous solution 作为一个单独产品流进入丁香清�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -380,7 +384,7 @@ Peracetic acid aqueous solution 作为一个单独产品流进入丁香清理与
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -395,7 +399,7 @@ Purchased hot water 作为一个单独产品流进入丁香清理与分选。仅
 - 数量规则：记录本过程消耗的外购或内部转移热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -422,7 +426,7 @@ Processed whole cloves 作为一个独立产品流离开丁香清理与分选。
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -437,7 +441,7 @@ Saleable clove stem screenings 作为一个单独产品流离开丁香清理与�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -454,7 +458,7 @@ Clove stem screenings for disposal 作为一个单独废物流离开丁香清理
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -469,7 +473,7 @@ Foreign plant debris removed from cloves 作为一个单独废物流离开丁香
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -484,7 +488,7 @@ Stones and mineral grit removed from cloves 作为一个单独废物流离开丁
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -499,7 +503,7 @@ Ferrous metal fragments removed from cloves 作为一个单独废物流离开丁
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -514,7 +518,7 @@ Non-ferrous metal fragments removed from cloves 作为一个单独废物流离�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -529,7 +533,7 @@ Captured clove dust from cleaning 作为一个单独废物流离开丁香清理�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -544,7 +548,7 @@ Wastewater from clove wet cleaning 作为一个单独废物流离开丁香清理
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -559,7 +563,7 @@ Settled clove wash solids 作为一个单独废物流离开丁香清理与分选
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -576,7 +580,7 @@ Clove particulate matter to air 作为一个单项空气排放离开丁香清理
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -591,7 +595,7 @@ Chemical oxygen demand to water 作为一个单项水环境排放离开丁香清
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -606,7 +610,7 @@ Biochemical oxygen demand, 5 days, to water 作为一个单项水环境排放离
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -621,7 +625,7 @@ Total suspended solids to water 作为一个单项水环境排放离开丁香清
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -636,7 +640,7 @@ Chloride to water 作为一个单项水环境排放离开丁香清理与分选�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -651,7 +655,7 @@ Free chlorine to water 作为一个单项水环境排放离开丁香清理与分
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_sorting_records`
@@ -673,7 +677,7 @@ Processed whole cloves 作为一个独立产品流进入丁香干燥与水分调
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -688,7 +692,7 @@ Grid electricity 作为一个单独产品流进入丁香干燥与水分调理。
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -703,7 +707,7 @@ Purchased saturated steam 作为一个单独产品流进入丁香干燥与水分
 - 数量规则：记录本过程消耗的外购或内部转移热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -718,7 +722,7 @@ Purchased hot water 作为一个单独产品流进入丁香干燥与水分调理
 - 数量规则：记录本过程消耗的外购或内部转移热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -733,7 +737,7 @@ Heated drying air 作为一个单独产品流进入丁香干燥与水分调理�
 - 数量规则：记录本过程消耗的外购或内部转移热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -760,7 +764,7 @@ Processed whole cloves 作为一个独立产品流离开丁香干燥与水分调
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -777,7 +781,7 @@ Heat-damaged clove rejects 作为一个单独废物流离开丁香干燥与水�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -792,7 +796,7 @@ Dryer condensate wastewater 作为一个单独废物流离开丁香干燥与水�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -809,7 +813,7 @@ Water vapour to air 作为一个单项空气排放离开丁香干燥与水分调
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
@@ -824,7 +828,7 @@ Clove particulate matter to air 作为一个单项空气排放离开丁香干燥
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
@@ -846,7 +850,7 @@ Processed whole cloves 作为一个独立产品流进入丁香破碎、研磨与
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -861,7 +865,7 @@ Grid electricity 作为一个单独产品流进入丁香破碎、研磨与粒度
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -876,7 +880,7 @@ Dry filtered compressed air 作为一个单独产品流进入丁香破碎、研�
 - 数量规则：记录本过程计量的干燥压缩空气用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -903,7 +907,7 @@ Crushed cloves 作为一个独立产品流离开丁香破碎、研磨与粒度�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -918,7 +922,7 @@ Ground cloves 作为一个独立产品流离开丁香破碎、研磨与粒度分
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -933,7 +937,7 @@ Clove powder 作为一个独立产品流离开丁香破碎、研磨与粒度分�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -948,7 +952,7 @@ Saleable clove stem screenings 作为一个单独产品流离开丁香破碎、�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -965,7 +969,7 @@ Clove stem screenings for disposal 作为一个单独废物流离开丁香破碎
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -980,7 +984,7 @@ Oversized clove particles for disposal 作为一个单独废物流离开丁香�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -995,7 +999,7 @@ Captured clove dust from size reduction 作为一个单独废物流离开丁香�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -1010,7 +1014,7 @@ Ferrous metal fragments removed after milling 作为一个单独废物流离开�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -1025,7 +1029,7 @@ Non-ferrous metal fragments removed after milling 作为一个单独废物流离
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -1040,7 +1044,7 @@ Spent polyester dust-filter bags 作为一个单独废物流离开丁香破碎�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_size_reduction_records`
@@ -1057,7 +1061,7 @@ Clove particulate matter to air 作为一个单项空气排放离开丁香破碎
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_size_reduction_records`
@@ -1079,7 +1083,7 @@ Processed whole cloves 作为一个独立产品流进入蒸汽微生物减除。
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1094,7 +1098,7 @@ Crushed cloves 作为一个独立产品流进入蒸汽微生物减除。仅记�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1109,7 +1113,7 @@ Ground cloves 作为一个独立产品流进入蒸汽微生物减除。仅记录
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1124,7 +1128,7 @@ Clove powder 作为一个独立产品流进入蒸汽微生物减除。仅记录�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1139,7 +1143,7 @@ Purchased saturated steam 作为一个单独产品流进入蒸汽微生物减除
 - 数量规则：记录本过程消耗的外购或内部转移热能
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1154,7 +1158,7 @@ Grid electricity 作为一个单独产品流进入蒸汽微生物减除。仅在
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1181,7 +1185,7 @@ Processed whole cloves 作为一个独立产品流离开蒸汽微生物减除。
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1196,7 +1200,7 @@ Crushed cloves 作为一个独立产品流离开蒸汽微生物减除。仅记�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1211,7 +1215,7 @@ Ground cloves 作为一个独立产品流离开蒸汽微生物减除。仅记录
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1226,7 +1230,7 @@ Clove powder 作为一个独立产品流离开蒸汽微生物减除。仅记录�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1243,7 +1247,7 @@ Steam-treatment condensate wastewater 作为一个单独废物流离开蒸汽微
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1258,7 +1262,7 @@ Off-spec steam-treated whole clove waste 作为一个单独废物流离开蒸汽
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1273,7 +1277,7 @@ Off-spec steam-treated crushed clove waste 作为一个单独废物流离开蒸�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1288,7 +1292,7 @@ Off-spec steam-treated ground clove waste 作为一个单独废物流离开蒸�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1303,7 +1307,7 @@ Off-spec steam-treated clove powder waste 作为一个单独废物流离开蒸�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1320,7 +1324,7 @@ Water vapour to air 作为一个单项空气排放离开蒸汽微生物减除。
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1335,7 +1339,7 @@ Clove particulate matter to air 作为一个单项空气排放离开蒸汽微生
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_steam_treatment_records`
@@ -1357,7 +1361,7 @@ Ground cloves 作为一个独立产品流进入无定形二氧化硅投料。仅
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1372,7 +1376,7 @@ Clove powder 作为一个独立产品流进入无定形二氧化硅投料。仅�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1387,7 +1391,7 @@ Amorphous silicon dioxide (INS 551) 作为一个单独产品流进入无定形�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1402,7 +1406,7 @@ Grid electricity 作为一个单独产品流进入无定形二氧化硅投料。
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1429,7 +1433,7 @@ Ground cloves with amorphous silicon dioxide 作为一个独立产品流离开�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1444,7 +1448,7 @@ Clove powder with amorphous silicon dioxide 作为一个独立产品流离开无
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1461,7 +1465,7 @@ Spilled ground clove waste 作为一个单独废物流离开无定形二氧化�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1476,7 +1480,7 @@ Spilled clove powder waste 作为一个单独废物流离开无定形二氧化�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1491,7 +1495,7 @@ Spilled amorphous silicon dioxide waste 作为一个单独废物流离开无定�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1508,7 +1512,7 @@ Amorphous silicon dioxide particulate matter to air 作为一个单项空气排�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1523,7 +1527,7 @@ Clove particulate matter to air 作为一个单项空气排放离开无定形二
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_additive_dosing_records`
@@ -1545,7 +1549,7 @@ Potable boiler makeup water 作为一个单独产品流进入场内蒸汽、热�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1560,7 +1564,7 @@ Grid electricity 作为一个单独产品流进入场内蒸汽、热水与干燥
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1575,7 +1579,7 @@ Natural gas 作为一个单独产品流进入场内蒸汽、热水与干燥热�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1590,7 +1594,7 @@ Diesel fuel 作为一个单独产品流进入场内蒸汽、热水与干燥热�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1605,7 +1609,7 @@ Liquefied petroleum gas 作为一个单独产品流进入场内蒸汽、热水�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1632,7 +1636,7 @@ Saturated steam 作为一个单独产品流离开场内蒸汽、热水与干燥�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1647,7 +1651,7 @@ Hot water 作为一个单独产品流离开场内蒸汽、热水与干燥热风�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1662,7 +1666,7 @@ Heated drying air 作为一个单独产品流离开场内蒸汽、热水与干�
 - 数量规则：记录离开本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1679,7 +1683,7 @@ Boiler blowdown wastewater 作为一个单独废物流离开场内蒸汽、热�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_generation_records`
@@ -1696,7 +1700,7 @@ Carbon dioxide, fossil, to air 作为一个单项空气排放离开场内蒸汽�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1711,7 +1715,7 @@ Nitrogen monoxide to air 作为一个单项空气排放离开场内蒸汽、热�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1726,7 +1730,7 @@ Nitrogen dioxide to air 作为一个单项空气排放离开场内蒸汽、热�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1741,7 +1745,7 @@ Sulfur dioxide to air 作为一个单项空气排放离开场内蒸汽、热水�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1756,7 +1760,7 @@ Sulfur trioxide to air 作为一个单项空气排放离开场内蒸汽、热水
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1771,7 +1775,7 @@ Particulate matter, less than 2.5 micrometres, to air 作为一个单项空气�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1786,7 +1790,7 @@ Particulate matter, 2.5 to 10 micrometres, to air 作为一个单项空气排放
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_generation_records`
@@ -1808,7 +1812,7 @@ Processed whole cloves 作为一个独立产品流进入包装、受控贮存与
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1823,7 +1827,7 @@ Crushed cloves 作为一个独立产品流进入包装、受控贮存与产品�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1838,7 +1842,7 @@ Ground cloves 作为一个独立产品流进入包装、受控贮存与产品放
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1853,7 +1857,7 @@ Clove powder 作为一个独立产品流进入包装、受控贮存与产品放�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1868,7 +1872,7 @@ Ground cloves with amorphous silicon dioxide 作为一个独立产品流进入�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1883,7 +1887,7 @@ Clove powder with amorphous silicon dioxide 作为一个独立产品流进入包
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1898,7 +1902,7 @@ Grid electricity 作为一个单独产品流进入包装、受控贮存与产品
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1913,7 +1917,7 @@ Low-density polyethylene inner liner 作为一个单独包装组件进入包装�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1928,7 +1932,7 @@ Polypropylene woven sack 作为一个单独包装组件进入包装、受控贮�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1943,7 +1947,7 @@ Multiwall kraft paper sack 作为一个单独包装组件进入包装、受控�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1958,7 +1962,7 @@ Biaxially oriented polypropylene pouch 作为一个单独包装组件进入包�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1973,7 +1977,7 @@ Corrugated fibreboard box 作为一个单独包装组件进入包装、受控贮
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -1988,7 +1992,7 @@ Wooden pallet 作为一个单独包装组件进入包装、受控贮存与产品
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2003,7 +2007,7 @@ Linear low-density polyethylene stretch film 作为一个单独包装组件进�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2018,7 +2022,7 @@ Paper pressure-sensitive label 作为一个单独包装组件进入包装、受�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2033,7 +2037,7 @@ R-717 ammonia refrigerant 在包装、受控贮存与产品放行中作为一个
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2048,7 +2052,7 @@ R-744 carbon dioxide refrigerant 在包装、受控贮存与产品放行中作�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2063,7 +2067,7 @@ R-290 propane refrigerant 在包装、受控贮存与产品放行中作为一个
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2078,7 +2082,7 @@ R-449A refrigerant blend 在包装、受控贮存与产品放行中作为一个�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2093,7 +2097,7 @@ R-1234ze(E) refrigerant 在包装、受控贮存与产品放行中作为一个�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2115,12 +2119,14 @@ _本过程在此方向未定义基本流原子交换。_
 
 Cloves (whole stems), processed 作为唯一参考产品流从包装、受控贮存与产品放行放行。数据包只选择一个声明产品形态和一条加工路线，参考数量为不含包装的 1 kg 净产品。
 
+产出计量　1 kg 净放行产品。
+
 - 选定流：丁香（全茎），加工 `c848928e-35e4-4713-aba4-2f2d01ac641d`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 净放行产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_release_records`
@@ -2137,7 +2143,7 @@ Spilled processed whole clove waste 作为一个单独废物流离开包装、�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2152,7 +2158,7 @@ Spilled crushed clove waste 作为一个单独废物流离开包装、受控贮�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2167,7 +2173,7 @@ Spilled ground clove waste 作为一个单独废物流离开包装、受控贮�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2182,7 +2188,7 @@ Spilled clove powder waste 作为一个单独废物流离开包装、受控贮�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2197,7 +2203,7 @@ Low-density polyethylene film scrap 作为一个单独废物流离开包装、�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2212,7 +2218,7 @@ Polypropylene woven-sack scrap 作为一个单独废物流离开包装、受控�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2227,7 +2233,7 @@ Kraft paper sack scrap 作为一个单独废物流离开包装、受控贮存与
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2242,7 +2248,7 @@ Biaxially oriented polypropylene film scrap 作为一个单独废物流离开包
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2257,7 +2263,7 @@ Corrugated fibreboard scrap 作为一个单独废物流离开包装、受控贮�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2272,7 +2278,7 @@ Damaged wooden pallet 作为一个单独废物流离开包装、受控贮存与�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2287,7 +2293,7 @@ Linear low-density polyethylene stretch-film scrap 作为一个单独废物流�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2302,7 +2308,7 @@ Paper label waste 作为一个单独废物流离开包装、受控贮存与产�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -2319,7 +2325,7 @@ R-717 ammonia refrigerant to air 在包装、受控贮存与产品放行中作�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2334,7 +2340,7 @@ R-744 carbon dioxide refrigerant to air 在包装、受控贮存与产品放行�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2349,7 +2355,7 @@ R-290 propane refrigerant to air 在包装、受控贮存与产品放行中作�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2364,7 +2370,7 @@ R-449A refrigerant blend to air 在包装、受控贮存与产品放行中作为
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2379,7 +2385,7 @@ R-1234ze(E) refrigerant to air 在包装、受控贮存与产品放行中作为�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2394,7 +2400,7 @@ Clove particulate matter to air 作为一个单项空气排放离开包装、受
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -2416,7 +2422,7 @@ Grid electricity 作为一个单独产品流进入卫生清洁、粉尘收集与
 - 数量规则：记录本过程计量的电力消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2431,7 +2437,7 @@ Dry filtered compressed air 作为一个单独产品流进入卫生清洁、粉�
 - 数量规则：记录本过程计量的干燥压缩空气用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2446,7 +2452,7 @@ Potable sanitation water 作为一个单独产品流进入卫生清洁、粉尘�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2461,7 +2467,7 @@ Ethanol disinfectant solution, 70 percent by mass 作为一个单独产品流进
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2476,7 +2482,7 @@ Sodium hydroxide aqueous solution 作为一个单独产品流进入卫生清洁�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2491,7 +2497,7 @@ Sodium hypochlorite aqueous solution 作为一个单独产品流进入卫生清�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2506,7 +2512,7 @@ Peracetic acid aqueous solution 作为一个单独产品流进入卫生清洁、
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2521,7 +2527,7 @@ Ferric chloride aqueous solution 作为一个单独产品流进入卫生清洁�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2536,7 +2542,7 @@ Anionic polyacrylamide flocculant 作为一个单独产品流进入卫生清洁�
 - 数量规则：记录进入本过程的净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2567,7 +2573,7 @@ Wastewater from controlled wet sanitation 作为一个单独废物流离开卫�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2582,7 +2588,7 @@ Captured clove dust from sanitation 作为一个单独废物流离开卫生清�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2597,7 +2603,7 @@ Spent polyester dust-filter bags 作为一个单独废物流离开卫生清洁�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2612,7 +2618,7 @@ Spent cotton cleaning cloths 作为一个单独废物流离开卫生清洁、粉
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2627,7 +2633,7 @@ Clove solids from wastewater screening 作为一个单独废物流离开卫生�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2642,7 +2648,7 @@ Dewatered biological wastewater sludge 作为一个单独废物流离开卫生�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2657,7 +2663,7 @@ Treated process wastewater sent to municipal sewer 作为一个单独废物流�
 - 数量规则：记录单独称量或以其他方式测量的离开本过程数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2674,7 +2680,7 @@ Ethanol to air 作为一个单项空气排放离开卫生清洁、粉尘收集�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2689,7 +2695,7 @@ Clove particulate matter to air 作为一个单项空气排放离开卫生清洁
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2704,7 +2710,7 @@ Chemical oxygen demand to water 作为一个单项水环境排放离开卫生清
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2719,7 +2725,7 @@ Biochemical oxygen demand, 5 days, to water 作为一个单项水环境排放离
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2734,7 +2740,7 @@ Total suspended solids to water 作为一个单项水环境排放离开卫生清
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2749,7 +2755,7 @@ Total nitrogen to water 作为一个单项水环境排放离开卫生清洁、�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2764,7 +2770,7 @@ Total phosphorus to water 作为一个单项水环境排放离开卫生清洁、
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2779,7 +2785,7 @@ Chloride to water 作为一个单项水环境排放离开卫生清洁、粉尘�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2794,7 +2800,7 @@ Methane to air 作为一个单项空气排放离开卫生清洁、粉尘收集�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2809,7 +2815,7 @@ Nitrous oxide to air 作为一个单项空气排放离开卫生清洁、粉尘�
 - 数量规则：依据直接监测或已采集活动数据，按指定计算规则计算该单项排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：从采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_environment_records`
@@ -2827,19 +2833,21 @@ Nitrous oxide to air 作为一个单项空气排放离开卫生清洁、粉尘�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_lot_records` | `raw_clove_receipt` | 生原料批次、验收质量、缺陷剔除物和来料包装废物 | 地磅、台秤、检验和实验室记录 | 批次号；供应商；产地；学名；来料质量；水分；验收质量；各剔除类别；包装皮重和废弃质量 | 校准称量及批次特定的目视与实验室验收记录 | kg、% | 每批 | 完整参考期 | 每个纳入工厂及供应商批次 | 按批求和，保持剔除类别分开后再归一化 | 校准、抽样方案、照片或检验记录、水分和检测报告 |
-| `cp_cleaning_sorting_records` | `clove_cleaning_sorting` | 干式和湿式清理交换 | 计量表、投料日志、台秤、探测器和排放记录 | 进出口质量；电力；压缩空气；水；各化学品；热水；各筛下物；各异物；粉尘；废水量；污染物浓度 | 分阶段计量和批次日志，并设置独立废物容器和排放采样 | kg、kWh、Nm3、MJ | 每批及每次排放 | 完整参考期 | 每条纳入清理线 | 按批汇总每个原子交换；纯干式批次不填湿洗路线值 | 计量校准、化学品发票、探测记录、废物联单和实验室报告 |
-| `cp_drying_records` | `clove_drying_conditioning` | 干燥投入、产出和水分 | 批次日志、计量表、台秤和水分检测 | 进出口产品质量；进出口水分；电力；蒸汽；热水；热风；冷凝水；剔除物；排气粉尘 | 校准质量与水分检测及公用工程计量 | kg、%、kWh、MJ | 每个干燥批次 | 完整参考期 | 每台纳入干燥设备 | 计算批次特定去除水量并从同一批次归一化 | 校准、水分方法、时间-温度-湿度日志和尾气控制记录 |
-| `cp_size_reduction_records` | `clove_size_reduction` | 破碎、研磨、筛分和粉尘 | 台秤、电表、压缩空气表和筛分检测 | 完整形态投入；声明产出形态；粒度分布；电力；压缩空气；各筛下物；金属；粉尘；滤袋 | 批次称量、计量读数和留存筛分分析 | kg、kWh、Nm3、%、mm 或 µm | 每批 | 完整参考期 | 每台纳入磨机或破碎机 | 保持破碎、研磨和粉末批次分开并闭合质量平衡 | 校准、筛分方法、探测记录、滤袋维护日志和批次追溯 |
-| `cp_steam_treatment_records` | `steam_microbial_reduction` | 处理投入、产出、剔除物和排放 | 处理批次记录、计量表、台秤和验证记录 | 形态；产品质量；蒸汽；电力；时间；温度；压力；冷凝水；进出口水分；各形态剔除物；水蒸气；粉尘 | 与产品批次关联的经验证处理日志和公用工程计量 | kg、kWh、MJ、°C、时间、压力 | 每个处理批次 | 完整参考期 | 每台纳入处理设备 | 每种产品形态和处理配方分别记录 | 现行验证、关键限值记录、校准和纠正措施记录 |
-| `cp_additive_dosing_records` | `anticaking_agent_dosing` | INS 551 配方和损失 | 配方、台秤、发票和批次记录 | 产品形态；丁香投入；INS 551 质量和规格；电力；配方产出；各洒落物；粉尘 | 校准投料和批次核对 | kg、kWh | 每个配方批次 | 完整参考期 | 每条纳入投料线 | 按声明产品批次计算添加剂浓度 | 供应商规格、法规适用性检查、台秤校准和批次放行记录 |
-| `cp_utility_generation_records` | `onsite_heat_generation` | 燃料、水、产热、排污水和烟气物种 | 燃料表、发票、水表、热量表和烟气记录 | 每种燃料；水；电力；蒸汽；热水；热风；排污水；各空气物种；运行小时 | 专用计量或基于共用公用工程记录的书面分配；烟气测量或经批准计算 | kg、kWh、MJ | 连续或每个运行班次 | 完整参考期 | 每台纳入锅炉或加热器 | 每种燃料和物种分别保留；仅在穷尽细分后分配 | 计量校准、燃料证书、热平衡、烟气报告和因子来源 |
-| `cp_packaging_release_records` | `packaging_storage_release` | 最终形态、包装、贮存、制冷剂和放行 | 批次、包装 BOM、台秤、电力、制冷和放行记录 | 准确丁香形态；净产品；各包装组件；电力；贮存时长和湿度；各制冷剂充注、购买、回收和期末库存；各废料；各洒落物；放行质量 | 与仓储和制冷日志关联的产品特定 BOM 和批次台秤 | kg、kWh、时间、温度、湿度 | 每个包装批次；制冷剂按维护事件和期末 | 完整参考期 | 每个纳入包装和贮存场址 | 每条路线仅一个形态和包装；仅汇总匹配设备与期间的维护记录 | 台秤校准、BOM、供应商发票、包装规格、泄漏/维护日志和放行证书 |
-| `cp_sanitation_environment_records` | `sanitation_wastewater_control` | 卫生化学品、粉尘、废水、污泥和直接排放 | 清洁日志、计量表、化学品日志、废物联单、处理和实验室记录 | 电力；压缩空气；水；各化学品；各废物；废水量；各污染物浓度；甲烷和氧化亚氮活动数据 | 书面干式或受控湿式卫生清洁及流量比例或代表性排放采样 | kg、kWh、Nm3、m3 | 每次卫生清洁；每次排放采样；期末 | 完整参考期 | 每个纳入卫生区域和处理单元 | 干式和湿式事件分开；以匹配流量和时间计算各污染物负荷 | 清洁验证、校准、化学品发票、实验室 QA、废物联单和处理日志 |
+| `cp_receipt_lot_records` | `raw_clove_receipt` | 生原料批次、验收质量、缺陷剔除物和来料包装废物 | 地磅、台秤、检验和实验室记录 | 批次号；供应商；产地；学名；来料质量；水分；验收质量；各剔除类别；包装皮重和废弃质量 | 校准称量及批次特定的目视与实验室验收记录。按批求和，保持剔除类别分开后再归一化 | kg、% | 每批 | 完整参考期 | 每个纳入工厂及供应商批次 | 每 1 kg 参考流 | 校准、抽样方案、照片或检验记录、水分和检测报告 |
+| `cp_cleaning_sorting_records` | `clove_cleaning_sorting` | 干式和湿式清理交换 | 计量表、投料日志、台秤、探测器和排放记录 | 进出口质量；电力；压缩空气；水；各化学品；热水；各筛下物；各异物；粉尘；废水量；污染物浓度 | 分阶段计量和批次日志，并设置独立废物容器和排放采样。按批汇总每个原子交换；纯干式批次不填湿洗路线值 | kg、kWh、Nm3、MJ | 每批及每次排放 | 完整参考期 | 每条纳入清理线 | 每 1 kg 参考流 | 计量校准、化学品发票、探测记录、废物联单和实验室报告 |
+| `cp_drying_records` | `clove_drying_conditioning` | 干燥投入、产出和水分 | 批次日志、计量表、台秤和水分检测 | 进出口产品质量；进出口水分；电力；蒸汽；热水；热风；冷凝水；剔除物；排气粉尘 | 校准质量与水分检测及公用工程计量。计算批次特定去除水量并从同一批次归一化 | kg、%、kWh、MJ | 每个干燥批次 | 完整参考期 | 每台纳入干燥设备 | 每 1 kg 参考流 | 校准、水分方法、时间-温度-湿度日志和尾气控制记录 |
+| `cp_size_reduction_records` | `clove_size_reduction` | 破碎、研磨、筛分和粉尘 | 台秤、电表、压缩空气表和筛分检测 | 完整形态投入；声明产出形态；粒度分布；电力；压缩空气；各筛下物；金属；粉尘；滤袋 | 批次称量、计量读数和留存筛分分析。保持破碎、研磨和粉末批次分开并闭合质量平衡 | kg、kWh、Nm3、%、mm 或 µm | 每批 | 完整参考期 | 每台纳入磨机或破碎机 | 每 1 kg 参考流 | 校准、筛分方法、探测记录、滤袋维护日志和批次追溯 |
+| `cp_steam_treatment_records` | `steam_microbial_reduction` | 处理投入、产出、剔除物和排放 | 处理批次记录、计量表、台秤和验证记录 | 形态；产品质量；蒸汽；电力；时间；温度；压力；冷凝水；进出口水分；各形态剔除物；水蒸气；粉尘 | 与产品批次关联的经验证处理日志和公用工程计量。每种产品形态和处理配方分别记录 | kg、kWh、MJ、°C、时间、压力 | 每个处理批次 | 完整参考期 | 每台纳入处理设备 | 每 1 kg 参考流 | 现行验证、关键限值记录、校准和纠正措施记录 |
+| `cp_additive_dosing_records` | `anticaking_agent_dosing` | INS 551 配方和损失 | 配方、台秤、发票和批次记录 | 产品形态；丁香投入；INS 551 质量和规格；电力；配方产出；各洒落物；粉尘 | 校准投料和批次核对。按声明产品批次计算添加剂浓度 | kg、kWh | 每个配方批次 | 完整参考期 | 每条纳入投料线 | 每 1 kg 参考流 | 供应商规格、法规适用性检查、台秤校准和批次放行记录 |
+| `cp_utility_generation_records` | `onsite_heat_generation` | 燃料、水、产热、排污水和烟气物种 | 燃料表、发票、水表、热量表和烟气记录 | 每种燃料；水；电力；蒸汽；热水；热风；排污水；各空气物种；运行小时 | 专用计量或基于共用公用工程记录的书面分配；烟气测量或经批准计算。每种燃料和物种分别保留；仅在穷尽细分后分配 | kg、kWh、MJ | 连续或每个运行班次 | 完整参考期 | 每台纳入锅炉或加热器 | 每 1 kg 参考流 | 计量校准、燃料证书、热平衡、烟气报告和因子来源 |
+| `cp_packaging_release_records` | `packaging_storage_release` | 最终形态、包装、贮存、制冷剂和放行 | 批次、包装 BOM、台秤、电力、制冷和放行记录 | 准确丁香形态；净产品；各包装组件；电力；贮存时长和湿度；各制冷剂充注、购买、回收和期末库存；各废料；各洒落物；放行质量 | 与仓储和制冷日志关联的产品特定 BOM 和批次台秤。每条路线仅一个形态和包装；仅汇总匹配设备与期间的维护记录 | kg、kWh、时间、温度、湿度 | 每个包装批次；制冷剂按维护事件和期末 | 完整参考期 | 每个纳入包装和贮存场址 | 每 1 kg 参考流 | 台秤校准、BOM、供应商发票、包装规格、泄漏/维护日志和放行证书 |
+| `cp_sanitation_environment_records` | `sanitation_wastewater_control` | 卫生化学品、粉尘、废水、污泥和直接排放 | 清洁日志、计量表、化学品日志、废物联单、处理和实验室记录 | 电力；压缩空气；水；各化学品；各废物；废水量；各污染物浓度；甲烷和氧化亚氮活动数据 | 书面干式或受控湿式卫生清洁及流量比例或代表性排放采样。干式和湿式事件分开；以匹配流量和时间计算各污染物负荷 | kg、kWh、Nm3、m3 | 每次卫生清洁；每次排放采样；期末 | 完整参考期 | 每个纳入卫生区域和处理单元 | 每 1 kg 参考流 | 清洁验证、校准、化学品发票、实验室 QA、废物联单和处理日志 |
 
 ### 计算规则
 

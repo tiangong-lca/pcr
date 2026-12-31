@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net product mass; packaging is recorded separately and is not included in the 1,000 kg"
   how_well: "Conforms to the declared chemical composition, purity or alloy designation, physical form, acceptance specification, and moisture or surface-condition requirement"
   how_long_or_cycle: "One representative production period, normalized to producer-gate output; the data package shall state the period and production-weighting method"
-  reference_flow_link: "The reference flow is the net conforming product leaving product_forming_dispatch; internal return material and packaging are not part of the reference amount"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use geographically, technologically, and temporally representative datasets for every material, energy carrier, transport service, and external treatment outside the foreground; disclose proxy use and coverage gaps"
   disclosure: "Declare route, facilities and unit processes included, integrated versus purchased feed stages, primary/secondary feed shares and basis, scrap waste/product status, recycled-content method, co-product treatment, cut-offs, internal loops, abatement, residue destinations, geography, technology, and reference period"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Copper and copper alloys"
     uuid: "39b46f9b-dec5-4c9a-9b23-9f38911fe7f7"
@@ -154,13 +154,13 @@ process_inventory:
           name: "Route-specific copper-bearing feed or alloying material"
           flow_type: "product"
           property_unit: "Mass / kg material and kg declared element"
-          description: "Record each accepted feed lot or period stream separately as ore, concentrate, unrefined copper or anode, prepared secondary material, refined copper, segregated copper or alloy scrap, master alloy, or elemental alloying addition. Preserve product/waste status and composition rather than merging unlike feeds."
+          description: "Record each accepted feed lot or period stream separately as ore, concentrate, unrefined copper or anode, prepared secondary material, refined copper, segregated copper or alloy scrap, master alloy, or elemental alloying addition. Preserve product/waste status and composition rather than merging unlike feeds. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured accepted mass and matched assay for each feed class"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -173,13 +173,13 @@ process_inventory:
           name: "Route-specific electricity, fuel, steam, or heat carrier"
           flow_type: "product"
           property_unit: "Energy or mass / kWh, MJ, or kg as metered"
-          description: "Record metered electricity and each fuel or purchased heat carrier used for unloading, sorting, size reduction, drying, de-oiling, decoating, blending, or other declared preparation."
+          description: "Record metered electricity and each fuel or purchased heat carrier used for unloading, sorting, size reduction, drying, de-oiling, decoating, blending, or other declared preparation. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured carrier use allocated to accepted prepared feed by documented meter or operating-hour records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -192,13 +192,13 @@ process_inventory:
           name: "Route-specific water and preparation aids"
           flow_type: "product"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record water, fluxes, reductants, de-oiling media, and other aids only when consumed in a declared preparation operation; keep distinct chemical identities."
+          description: "Record water, fluxes, reductants, de-oiling media, and other aids only when consumed in a declared preparation operation; keep distinct chemical identities. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured deliveries, tank changes, or meter readings minus documented returns"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -217,14 +217,14 @@ process_inventory:
           name: "Prepared route-specific feed"
           flow_type: "product"
           property_unit: "Mass / kg material and kg declared element"
-          description: "Record the mass, moisture basis, copper and alloying-element composition, and destination of feed transferred to recovery, refining, or alloying."
+          description: "Record the mass, moisture basis, copper and alloying-element composition, and destination of feed transferred to recovery, refining, or alloying. Source basis — per process output and reconciled to 1,000 kg reference product."
           amount:
             expression: "transfer mass calculated from accepted feed, recorded removals, moisture change, and inventory change"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per process output and reconciled to 1,000 kg reference product"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_balance_records
@@ -237,13 +237,13 @@ process_inventory:
           name: "Route-specific preparation reject or residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record sorted rejects, removed coatings, oils, dust, fines, moisture-bearing sludge, and other preparation residues by destination and waste/product status."
+          description: "Record sorted rejects, removed coatings, oils, dust, fines, moisture-bearing sludge, and other preparation residues by destination and waste/product status. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured transfer mass by residue class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -257,13 +257,13 @@ process_inventory:
           name: "Individually identified elementary release to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured dust, metals, combustion emissions, volatile organic compounds, and water releases from included preparation operations after control."
+          description: "Record measured dust, metals, combustion emissions, volatile organic compounds, and water releases from included preparation operations after control. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured concentration multiplied by matched flow and operating time, or direct mass measurement"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -280,14 +280,14 @@ process_inventory:
           name: "Prepared copper-bearing feed"
           flow_type: "product"
           property_unit: "Mass / kg material and kg copper"
-          description: "Record the prepared feed crossing into the declared pyrometallurgical, hydrometallurgical, or secondary refining route and reconcile it to prepared_feed."
+          description: "Record the prepared feed crossing into the declared pyrometallurgical, hydrometallurgical, or secondary refining route and reconcile it to prepared_feed. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured process feed with matched composition and inventory change"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_balance_records
@@ -300,14 +300,14 @@ process_inventory:
           name: "Route-specific electricity, fuel, oxygen, steam, or recovered energy"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / kWh, MJ, kg, or Nm3"
-          description: "Record electricity, fuels, oxygen, steam, and recovered energy separately for drying, smelting, converting, fire refining, electrorefining, leaching, solvent extraction, or electrowinning operations included in the route."
+          description: "Record electricity, fuels, oxygen, steam, and recovered energy separately for drying, smelting, converting, fire refining, electrorefining, leaching, solvent extraction, or electrowinning operations included in the route. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured use by carrier and included unit operation, net of separately metered exported energy"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_records
@@ -320,14 +320,14 @@ process_inventory:
           name: "Route-specific water, flux, reductant, or process reagent"
           flow_type: "product"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record water and route-specific fluxes, reductants, sulphuric acid, extraction reagents, electrolyte additions, and other process chemicals by identity."
+          description: "Record water and route-specific fluxes, reductants, sulphuric acid, extraction reagents, electrolyte additions, and other process chemicals by identity. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured consumption from meters, stock reconciliation, or issue records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_auxiliary_material_records
@@ -348,14 +348,14 @@ process_inventory:
           flow_ref:
             uuid: "176d7abf-4f6c-4584-a720-f9a518ce7d2d"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record conforming refined copper mass and assay at the transfer point, including cathode, electrowon copper, or other accepted refined form; do not include anode copper or internal return material."
+          description: "Record conforming refined copper mass and assay at the transfer point, including cathode, electrowon copper, or other accepted refined form; do not include anode copper or internal return material. Source basis — per recovery and refining process output."
           amount:
             expression: "measured conforming transfer mass and matched purity result"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per recovery and refining process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_acceptance_records
@@ -368,14 +368,14 @@ process_inventory:
           name: "Individually identified recovered co-product or exported energy carrier"
           flow_type: "product"
           property_unit: "Mass or energy / kg, kWh, or MJ"
-          description: "Record each saleable or transferred co-product separately, such as sulphuric acid, iron silicate, precious-metal-bearing anode slime, nickel or copper sulphate, recovered lead/tin material, zinc-rich dust, or exported steam."
+          description: "Record each saleable or transferred co-product separately, such as sulphuric acid, iron silicate, precious-metal-bearing anode slime, nickel or copper sulphate, recovered lead/tin material, zinc-rich dust, or exported steam. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured dispatch or transfer amount adjusted for inventory change and specification acceptance"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_dispatch_records
@@ -389,14 +389,14 @@ process_inventory:
           name: "Individually identified recovery or refining residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record slags, dusts, spent electrolyte, bleed treatment residues, sludges, hazardous waste, and unrecovered materials by composition, treatment status, and destination; separate internal returns from external waste transfers."
+          description: "Record slags, dusts, spent electrolyte, bleed treatment residues, sludges, hazardous waste, and unrecovered materials by composition, treatment status, and destination; separate internal returns from external waste transfers. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured transfer mass by residue class and destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_transfer_records
@@ -410,14 +410,14 @@ process_inventory:
           name: "Individually identified elementary release to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record individually measured releases to air and water after control, including route-relevant dust, metals, sulphur dioxide, nitrogen oxides, carbon monoxide, greenhouse gases, acid mist, chemical oxygen demand, and dissolved metals."
+          description: "Record individually measured releases to air and water after control, including route-relevant dust, metals, sulphur dioxide, nitrogen oxides, carbon monoxide, greenhouse gases, acid mist, chemical oxygen demand, and dissolved metals. Source basis — per 1,000 kg refined copper output."
           amount:
             expression: "measured concentration multiplied by matched flow and operating time, or direct mass measurement"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg refined copper output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_release_monitoring
@@ -433,14 +433,14 @@ process_inventory:
           name: "Refined copper, segregated copper-alloy scrap, master alloy, or alloying addition"
           flow_type: "product"
           property_unit: "Mass / kg material and kg declared element"
-          description: "Record refined copper, clean segregated internal or external scrap, master alloys, and elemental alloying additions separately by grade, mass, assay, and waste/product status."
+          description: "Record refined copper, clean segregated internal or external scrap, master alloys, and elemental alloying additions separately by grade, mass, assay, and waste/product status. Source basis — per 1,000 kg conforming alloy or master-alloy melt."
           amount:
             expression: "measured furnace charge mass with matched composition certificate or assay"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming alloy or master-alloy melt"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_input_records
@@ -452,14 +452,14 @@ process_inventory:
           name: "Route-specific energy carrier or alloy-melting process aid"
           flow_type: "product"
           property_unit: "Energy or mass / kWh, MJ, or kg"
-          description: "Record electricity or fuel, fluxes, cover materials, deoxidants, sampling consumables, and mould or launder treatments by carrier or material identity."
+          description: "Record electricity or fuel, fluxes, cover materials, deoxidants, sampling consumables, and mould or launder treatments by carrier or material identity. Source basis — per 1,000 kg conforming alloy or master-alloy melt."
           amount:
             expression: "measured carrier use and material issue records for the declared melt campaign"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming alloy or master-alloy melt"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_and_aid_campaign_records
@@ -477,14 +477,14 @@ process_inventory:
           name: "Declared copper alloy or copper master alloy"
           flow_type: "product"
           property_unit: "Mass / kg material and kg declared element"
-          description: "Record the accepted melt mass and final composition after sampling and adjustment, before transfer to casting."
+          description: "Record the accepted melt mass and final composition after sampling and adjustment, before transfer to casting. Source basis — per alloying process output."
           amount:
             expression: "measured transferred melt mass and matched final composition result"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per alloying process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_acceptance_records
@@ -497,14 +497,14 @@ process_inventory:
           name: "Individually identified alloying residue or off-specification metal"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record dross, slag, captured dust, spills, and off-specification metal separately; identify internal remelt, external recovery, or waste treatment destination."
+          description: "Record dross, slag, captured dust, spills, and off-specification metal separately; identify internal remelt, external recovery, or waste treatment destination. Source basis — per 1,000 kg conforming alloy or master-alloy melt."
           amount:
             expression: "measured recovery or transfer mass by destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming alloy or master-alloy melt"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residue_transfer_records
@@ -517,14 +517,14 @@ process_inventory:
           name: "Individually identified elementary release to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured dust, metals, zinc oxide, phosphorus compounds, beryllium where relevant, combustion emissions, and other route-specific releases after control."
+          description: "Record measured dust, metals, zinc oxide, phosphorus compounds, beryllium where relevant, combustion emissions, and other route-specific releases after control. Source basis — per 1,000 kg conforming alloy or master-alloy melt."
           amount:
             expression: "measured concentration multiplied by matched flow and operating time, or direct mass measurement"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming alloy or master-alloy melt"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_release_monitoring
@@ -540,13 +540,13 @@ process_inventory:
           name: "Accepted refined copper or conforming copper-alloy melt"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the accepted metal entering cathode stripping and finishing, ingot or billet casting, shot formation, or another declared unwrought-form operation."
+          description: "Record the accepted metal entering cathode stripping and finishing, ingot or billet casting, shot formation, or another declared unwrought-form operation. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured transfer mass reconciled with upstream process output"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -560,13 +560,13 @@ process_inventory:
           name: "Route-specific energy, water, forming aid, or packaging material"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / kWh, MJ, kg, or m3"
-          description: "Record electricity, fuel, cooling and washing water, release agents, strapping, pallets, wraps, and other packaging separately; packaging does not enter reference product mass."
+          description: "Record electricity, fuel, cooling and washing water, release agents, strapping, pallets, wraps, and other packaging separately; packaging does not enter reference product mass. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured use or stock reconciliation for accepted output"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -588,13 +588,13 @@ process_inventory:
           flow_ref:
             uuid: "39b46f9b-dec5-4c9a-9b23-9f38911fe7f7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record exactly 1,000 kg net conforming refined copper, unwrought copper alloy, or copper master alloy with the required qualifiers and product acceptance evidence."
+          description: "Record exactly 1,000 kg net conforming refined copper, unwrought copper alloy, or copper master alloy with the required qualifiers and product acceptance evidence. Output measurement — 1,000 kg net conforming product at the producer gate."
           amount:
-            expression: "1,000 kg net conforming product at the producer gate"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "external_source"
@@ -617,13 +617,13 @@ process_inventory:
           name: "Internally returned copper or copper-alloy material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record cropped cathode, sprues, spills, off-specification metal, and other internal returns separately and link them to the receiving unit; they are neither reference product nor external recycled-content input."
+          description: "Record cropped cathode, sprues, spills, off-specification metal, and other internal returns separately and link them to the receiving unit; they are neither reference product nor external recycled-content input. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured internal transfer mass by source, destination, and composition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -637,13 +637,13 @@ process_inventory:
           name: "Individually identified forming or packaging waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record non-returned metal losses, spent mould treatments, damaged packaging, and other waste by material and destination."
+          description: "Record non-returned metal losses, spent mould treatments, damaged packaging, and other waste by material and destination. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured transfer mass by waste class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -657,13 +657,13 @@ process_inventory:
           name: "Individually identified elementary release to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured combustion, casting, cooling, washing, and packaging-operation releases after control."
+          description: "Record measured combustion, casting, cooling, washing, and packaging-operation releases after control. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured concentration multiplied by matched flow and operating time, or direct mass measurement"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -680,13 +680,13 @@ process_inventory:
           name: "Route-specific energy carrier or treatment reagent"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / kWh, MJ, kg, or m3"
-          description: "Record electricity, fuel, water, lime, flocculants, sorbents, filter media, and other treatment inputs by the control system served."
+          description: "Record electricity, fuel, water, lime, flocculants, sorbents, filter media, and other treatment inputs by the control system served. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured use or stock reconciliation assigned to included foreground operations"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -700,13 +700,13 @@ process_inventory:
           name: "Individually identified off-gas, wastewater, bleed, slag, dust, or residue stream"
           flow_type: "waste"
           property_unit: "Mass or volume / kg, Nm3, or m3"
-          description: "Record each controlled stream at its origin and receiving control system without duplicating the same mass as a final release."
+          description: "Record each controlled stream at its origin and receiving control system without duplicating the same mass as a final release. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured transfer or matched flow record to the control system"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -723,13 +723,13 @@ process_inventory:
           name: "Individually identified recovered material, water, or energy carrier"
           flow_type: "product"
           property_unit: "Mass, volume, or energy / kg, m3, kWh, or MJ"
-          description: "Record recovered copper-bearing dust, zinc oxide, acid, metals, water, or heat as internal return or external co-product according to its actual destination and acceptance status."
+          description: "Record recovered copper-bearing dust, zinc oxide, acid, metals, water, or heat as internal return or external co-product according to its actual destination and acceptance status. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured recovered amount by destination and acceptance status"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -744,13 +744,13 @@ process_inventory:
           name: "Individually identified final treatment residue or waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record filter dust, gypsum, water-treatment sludge, spent media, hazardous residues, and other final transfers by composition, classification, and destination."
+          description: "Record filter dust, gypsum, water-treatment sludge, spent media, hazardous residues, and other final transfers by composition, classification, and destination. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured transfer mass by residue class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -764,13 +764,13 @@ process_inventory:
           name: "Individually identified elementary release to air or water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record each measured release after treatment using the final discharge point, matched flow, operating period, and detection-limit treatment."
+          description: "Record each measured release after treatment using the final discharge point, matched flow, operating period, and detection-limit treatment. Source basis — per 1,000 kg net conforming reference product."
           amount:
             expression: "measured concentration multiplied by matched discharge flow and operating time, or direct mass measurement"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net conforming reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -814,144 +814,144 @@ dataset_production:
       flow_role: "Copper-bearing feed and alloy additions"
       record_type: "Weighbridge, scale, receiving, batch, certificate, and assay records"
       raw_fields: "material_id; supplier_or_source; product_or_waste_status; gross_mass; tare_mass; moisture; copper_fraction; alloying_element_fractions; lot_time; destination"
-      collection_method: "Reconcile accepted net mass to inventory movement and match each lot with representative composition evidence"
+      collection_method: "Reconcile accepted net mass to inventory movement and match each lot with representative composition evidence. Sum accepted dry or as-received mass consistently; calculate elemental mass only from matched mass and composition"
       unit: "kg material; kg element; mass fraction"
       frequency: "Per lot, aggregated monthly"
       temporal_coverage: "At least 12 representative consecutive months or the full shorter campaign"
       site_scope: "Every included facility and route"
-      aggregation_rule: "Sum accepted dry or as-received mass consistently; calculate elemental mass only from matched mass and composition"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; assay method; certificate traceability; stock reconciliation"
     - protocol_id: cp_energy_records
       process_id: "feed_preparation_copper_recovery_refining"
       flow_role: "Electricity, fuel, oxygen, steam, and heat"
       record_type: "Meter, invoice, tank, and operating-hour records"
       raw_fields: "carrier_id; meter_start; meter_end; purchase; stock_change; export; lower_or_higher_heating_value; unit_operation; period"
-      collection_method: "Prefer submetering; otherwise allocate by documented operating driver and reconcile to site totals"
+      collection_method: "Prefer submetering; otherwise allocate by documented operating driver and reconcile to site totals. Net carrier use equals measured input plus stock decrease minus export and documented non-foreground use"
       unit: "kWh; MJ; kg; Nm3"
       frequency: "Continuous or per delivery, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included unit operation and shared utility"
-      aggregation_rule: "Net carrier use equals measured input plus stock decrease minus export and documented non-foreground use"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; heating-value source; allocation rationale"
     - protocol_id: cp_auxiliary_material_records
       process_id: "feed_preparation_copper_recovery_refining"
       flow_role: "Water, fluxes, reductants, acids, extraction reagents, electrolyte additions, and other aids"
       record_type: "Meter, issue, purchase, tank, and stock records"
       raw_fields: "material_id; quantity; concentration; opening_stock; closing_stock; return; unit_operation; period"
-      collection_method: "Reconcile deliveries and stock changes; record solution concentration and recovered returns separately"
+      collection_method: "Reconcile deliveries and stock changes; record solution concentration and recovered returns separately. Consumption equals receipts plus opening stock minus closing stock minus documented returns or transfers"
       unit: "kg; m3; mass fraction"
       frequency: "Per delivery or batch, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included unit operation"
-      aggregation_rule: "Consumption equals receipts plus opening stock minus closing stock minus documented returns or transfers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; inventory reconciliation; chemical specification"
     - protocol_id: cp_material_balance_records
       process_id: "feed_preparation_copper_recovery_refining_product_forming_dispatch"
       flow_role: "Process transfers and metal balance"
       record_type: "Transfer scales, inventories, assays, and production logs"
       raw_fields: "stream_id; input_mass; output_mass; inventory_start; inventory_end; moisture; element_fraction; internal_return; period"
-      collection_method: "Reconcile total material and copper or declared alloying elements over matched boundaries and periods"
+      collection_method: "Reconcile total material and copper or declared alloying elements over matched boundaries and periods. Input plus inventory decrease equals output, transfer, release, and residue within documented uncertainty"
       unit: "kg material; kg element"
       frequency: "Per batch where available, reconciled monthly and annually"
       temporal_coverage: "Same period as product output"
       site_scope: "Each included process and facility"
-      aggregation_rule: "Input plus inventory decrease equals output, transfer, release, and residue within documented uncertainty"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Balance closure; scale calibration; matched assays; investigation log"
     - protocol_id: cp_product_acceptance_records
       process_id: "copper_recovery_refining_alloy_master_alloy_melting_product_forming_dispatch"
       flow_role: "Refined copper, alloy melt, and producer-gate product"
       record_type: "Scale, batch, laboratory, and release records"
       raw_fields: "product_id; grade; form; net_mass; copper_fraction; alloying_element_fractions; impurity_results; release_status; timestamp"
-      collection_method: "Match net mass with the released batch or period and the applicable composition or purity specification"
+      collection_method: "Match net mass with the released batch or period and the applicable composition or purity specification. Sum only released conforming product; track off-specification and internal returns separately"
       unit: "kg; mass fraction"
       frequency: "Per batch or dispatch"
       temporal_coverage: "Full reference period"
       site_scope: "Every included production line and product grade"
-      aggregation_rule: "Sum only released conforming product; track off-specification and internal returns separately"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; laboratory QA; product certificate; release authorization"
     - protocol_id: cp_coproduct_dispatch_records
       process_id: "copper_recovery_refining_emission_residue_control"
       flow_role: "Co-products, recovered outputs, and exported energy"
       record_type: "Scale, meter, inventory, sales, and transfer records"
       raw_fields: "output_id; mass_or_energy; composition; acceptance_status; destination; revenue_basis_if_used; timestamp"
-      collection_method: "Match physical dispatch or internal transfer to specification and destination"
+      collection_method: "Match physical dispatch or internal transfer to specification and destination. Sum accepted dispatches and adjust for inventory change; keep internal returns separate"
       unit: "kg; kWh; MJ"
       frequency: "Per dispatch, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included facility"
-      aggregation_rule: "Sum accepted dispatches and adjust for inventory change; keep internal returns separate"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale or meter calibration; certificate; destination receipt; price-period evidence if allocated economically"
     - protocol_id: cp_residue_transfer_records
       process_id: "all_processes"
       flow_role: "Rejects, slag, dross, dust, sludge, spent media, wastewater residue, and waste"
       record_type: "Scale, manifest, laboratory, and destination records"
       raw_fields: "residue_id; mass; moisture; composition; hazard_status; internal_or_external; destination; treatment; timestamp"
-      collection_method: "Measure transfer mass and retain classification and destination evidence"
+      collection_method: "Measure transfer mass and retain classification and destination evidence. Sum by residue identity and destination; subtract documented internal returns from external transfers"
       unit: "kg; mass fraction"
       frequency: "Per transfer, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included facility"
-      aggregation_rule: "Sum by residue identity and destination; subtract documented internal returns from external transfers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration; waste manifest; assay; treatment receipt"
     - protocol_id: cp_direct_release_monitoring
       process_id: "all_processes"
       flow_role: "Direct air and water releases"
       record_type: "Continuous monitor, stack test, discharge sampling, flow meter, and operating records"
       raw_fields: "release_id; compartment; concentration; flow; duration; detection_limit; oxygen_or_moisture_reference; control_status; period"
-      collection_method: "Match concentration with representative flow and operating time; preserve below-detection treatment and reference conditions"
+      collection_method: "Match concentration with representative flow and operating time; preserve below-detection treatment and reference conditions. Calculate mass release per point and pollutant, then sum without duplicating controlled streams and final discharge"
       unit: "kg; mg/Nm3; mg/L; Nm3; m3"
       frequency: "Continuous where available and at permit or representative test frequency"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included discharge point"
-      aggregation_rule: "Calculate mass release per point and pollutant, then sum without duplicating controlled streams and final discharge"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Calibration; accredited test; sampling plan; permit report; data-coverage statement"
     - protocol_id: cp_energy_and_aid_campaign_records
       process_id: "alloy_master_alloy_melting"
       flow_role: "Campaign energy and process aids"
       record_type: "Meter, furnace log, batch, issue, and stock records"
       raw_fields: "campaign_id; product_grade; carrier_use; aid_mass; charge_mass; tap_mass; start_time; end_time"
-      collection_method: "Reconcile campaign-specific use to accepted melt and record shared-load allocation"
+      collection_method: "Reconcile campaign-specific use to accepted melt and record shared-load allocation. Production-weight accepted campaigns; disclose excluded or abnormal campaigns"
       unit: "kWh; MJ; kg"
       frequency: "Per melt campaign"
       temporal_coverage: "Representative campaigns covering the reference period"
       site_scope: "Each alloy or master-alloy furnace and grade family"
-      aggregation_rule: "Production-weight accepted campaigns; disclose excluded or abnormal campaigns"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration; batch log; stock reconciliation; campaign coverage"
     - protocol_id: cp_forming_packaging_records
       process_id: "product_forming_dispatch"
       flow_role: "Forming inputs and packaging"
       record_type: "Meter, batch, packaging issue, and dispatch records"
       raw_fields: "product_grade; accepted_mass; energy; water; mould_treatment; packaging_material; packaging_mass; pallet_mass; dispatch_id"
-      collection_method: "Match forming and packaging inputs to accepted dispatched output"
+      collection_method: "Match forming and packaging inputs to accepted dispatched output. Sum by product grade; keep packaging outside net metal reference mass"
       unit: "kWh; MJ; kg; m3"
       frequency: "Per batch or dispatch, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Every included forming and dispatch line"
-      aggregation_rule: "Sum by product grade; keep packaging outside net metal reference mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Dispatch reconciliation; packaging specification; meter calibration"
     - protocol_id: cp_internal_return_records
       process_id: "product_forming_dispatch"
       flow_role: "Internal metal returns"
       record_type: "Transfer scale, batch, source, and destination records"
       raw_fields: "return_id; source_process; destination_process; mass; composition; timestamp"
-      collection_method: "Record one transfer identity at source and destination"
+      collection_method: "Record one transfer identity at source and destination. Count once in each process balance but eliminate as an external foreground input/output at system level"
       unit: "kg"
       frequency: "Per transfer, aggregated monthly"
       temporal_coverage: "Same period as product output"
       site_scope: "Entire included foreground"
-      aggregation_rule: "Count once in each process balance but eliminate as an external foreground input/output at system level"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Transfer reconciliation; scale calibration; matched source and destination logs"
     - protocol_id: cp_abatement_records
       process_id: "emission_residue_control"
       flow_role: "Controlled streams and treatment inputs"
       record_type: "Control-system meter, operating, maintenance, reagent, and transfer records"
       raw_fields: "control_id; source_stream; flow; operating_time; reagent; energy; captured_mass; discharge_point; downtime"
-      collection_method: "Match control operation to source operation and final release or residue records"
+      collection_method: "Match control operation to source operation and final release or residue records. Reconcile received stream, captured output, residual release, and inventory change"
       unit: "kg; m3; Nm3; kWh; h"
       frequency: "Continuous or per batch, aggregated monthly"
       temporal_coverage: "Same period as served production"
       site_scope: "Every included control system"
-      aggregation_rule: "Reconcile received stream, captured output, residual release, and inventory change"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Monitor calibration; maintenance log; downtime record; reagent reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1017,6 +1017,15 @@ dataset_production:
       output: "kg release per pollutant and discharge point"
       source_ids:
         - eu-jrc-nfm-bref-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and all route outputs"
@@ -1119,19 +1128,19 @@ data_sources:
     used_for: "Copper cathode route coverage, cradle-to-gate boundary, 1,000 kg functional unit, primary and secondary data collection, co-product identities, and co-product treatment alternatives"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d5a19cff7210421297c751e58af8dbf90d0c72ed76345f4624c36841f5acab2a"
+  source_sha256: "sha256:db09c82d5fe34d971672985d9ba101d5e501547b9eb78e68999f8fedb3d77db6"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6555"
+    - unit_id: "normative_6598"
       family: "system_boundary"
       span:
         start:
-          offset: 6555
-          line: 61
+          offset: 6598
+          line: 63
           column: 1
         end:
-          offset: 10577
-          line: 83
+          offset: 10620
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins at the declared starting condition for the selected route and ends with conforming unwrought product and separately recorded packaging at the producer gate. It includes route-relevant feed preparation, smelting or leaching and solvent extraction/electrowinning, converting, fire refining, electrorefining, remelting, alloying, master-alloy addition, casting or cathode finishing, internal material returns, on-site utilities where measured, air- and water-pollution control, recovery of saleable co-products, and management of process residues and wastes up to transfer or final on-site treatment. Upstream extraction, concentration, secondary-material preparation, electricity and fuel production, purchased reagent production, transport, and external waste treatment require compatible upstream datasets when they fall outside the declared foreground.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Route-specific receipt or extraction point: ore for an integrated hydrometallurgical route; concentrate or copper-bearing intermediate for a pyrometallurgical route; prepared secondary copper-bearing material for a secondary route; or refined copper, segregated copper scrap, and alloying additions for an alloy or master-alloy route |\n| starting_condition_role | First mass-accounted feed condition crossing the foreground boundary, with ownership, waste/product status, composition, moisture basis, origin, and preparation state declared |\n| product_classification_scope | Refined copper, unwrought copper alloys, and copper master alloys only; intermediate matte, anode copper, residues, recovered metals, and downstream semi-fabricated forms retain their own flow identities |\n| recursive_input_rule | A refined copper, unwrought copper-alloy, or copper master-alloy input used for remelting or composition adjustment is recorded as a distinct upstream product input with its own dataset and is not recursively expanded inside this foreground package |\n| upstream_dataset_requirement | Use geographically, technologically, and temporally representative datasets for every material, energy carrier, transport service, and external treatment outside the foreground; disclose proxy use and coverage gaps |\n| disclosure | Declare route, facilities and unit processes included, integrated versus purchased feed stages, primary/secondary feed shares and basis, scrap waste/product status, recycled-content method, co-product treatment, cut-offs, internal loops, abatement, residue destinations, geography, technology, and reference period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_declaration` | selected foreground route | Include every on-site unit operation between the declared starting condition and producer-gate product, and identify any integrated mining, concentration, secondary-feed preparation, acid production, utilities, recovery, or residue-treatment operation separately. | `eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018` |\n| `boundary_relevant_flows` | foreground inventory completeness | Account for all environmentally relevant product, waste, and elementary flows, including energy, water, process chemicals, direct air and water releases, slags, dusts, sludges, spent electrolyte, anode slime, dross, recovered metals, sulphuric acid, and other route-specific co-products. | `epd-pcr-2023-01-v2-0-1`; `eu-jrc-nfm-bref-2017` |\n| `boundary_no_silent_recursion` | same-category product inputs | Stop recursion at a separately identified same-category input and link an upstream dataset; do not count its production both upstream and again within the consuming foreground process. | `epd-pcr-2023-01-v2-0-1` |\n| `boundary_packaging_separation` | packaging | Include packaging production and treatment when within the study boundary, but report packaging mass separately from the 1,000 kg metal reference amount. | `epd-pcr-2023-01-v2-0-1` |\n\n"
       headings:
@@ -1150,12 +1159,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6555
-              line: 61
+              offset: 6598
+              line: 63
               column: 1
             end:
-              offset: 6576
-              line: 61
+              offset: 6619
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1170,16 +1179,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38808"
+    - unit_id: "normative_40122"
       family: "allocation"
       span:
         start:
-          offset: 38808
-          line: 628
+          offset: 40122
+          line: 688
           column: 1
         end:
-          offset: 40815
-          line: 638
+          offset: 42129
+          line: 698
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | shared foreground operations | First avoid allocation by subdividing unit operations or using separately metered material, energy, emission, and production records. Document the subdivision and retained shared services. | `epd-pcr-2023-01-v2-0-1`; `ica-copper-environmental-profile-2018` |\n| `allocation_internal_loops` | internal copper, alloy, dust, acid, water, and energy returns | Keep internal returns inside the foreground mass and energy balances. Do not treat an internal loop as a co-product, recycled-content input, avoided burden, or duplicate upstream input. | `epd-pcr-2023-01-v2-0-1` |\n| `allocation_coproducts` | saleable metals, acid, slag products, recovered compounds, and exported energy | Identify each co-product and its point of separation. When subdivision is not possible, use a documented physical causal relation; if none can be supported, use economic allocation with a declared representative price period and sensitivity check. Do not apply substitution credit silently. | `ica-copper-environmental-profile-2018`; `epd-pcr-2023-01-v2-0-1` |\n| `allocation_scrap_status` | secondary copper-bearing inputs and metal outputs sent for recycling | Declare whether each stream is waste or a product at the foreground boundary and the end-of-waste basis used. Unknown-origin scrapyard material is treated as waste for the EPD-PCR allocation convention; report alternative conventions separately rather than mixing them. | `epd-pcr-2023-01-v2-0-1` |\n| `allocation_route_transparency` | primary, secondary, mixed, alloy, and master-alloy datasets | Report primary and secondary feed shares, copper-content basis, internal return share, co-product method, and allocated burdens by route. A mixed dataset shall be production-weighted from separately documented route inventories. | `ica-copper-environmental-profile-2018`; `eu-jrc-nfm-bref-2017` |\n\n"
       headings:
@@ -1198,12 +1207,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38808
-              line: 628
+              offset: 40122
+              line: 688
               column: 1
             end:
-              offset: 38848
-              line: 628
+              offset: 40162
+              line: 688
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1218,16 +1227,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_54042"
+    - unit_id: "normative_56241"
       family: "validation"
       span:
         start:
-          offset: 54042
-          line: 680
+          offset: 56241
+          line: 741
           column: 1
         end:
-          offset: 56380
-          line: 693
+          offset: 58579
+          line: 754
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail if the product is not a refined copper, unwrought copper alloy, or copper master alloy, or if grade/composition, unwrought form, route, producer gate, and reference period are missing. | `unsd-cpc-3-0`; `epd-pcr-2023-01-v2-0-1` |\n| `validate_reference_mass` | Reference amount | Fail unless the net conforming reference product is exactly 1,000 kg on the Mass property and packaging and internal returns are excluded from that mass. | `epd-pcr-2023-01-v2-0-1`; `ica-copper-environmental-profile-2018` |\n| `validate_route_processes` | Process map | Fail if a route-relevant recovery, refining, alloying, master-alloy, product-forming, abatement, or residue-management operation is omitted without an upstream dataset or explicit exclusion rationale. | `eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018` |\n| `validate_feed_status` | Primary and secondary feed | Fail if feed identity, mass basis, composition, product/waste status, origin, or internal-return treatment is missing or inconsistent across receipt and process transfer records. | `epd-pcr-2023-01-v2-0-1`; `eu-jrc-nfm-bref-2017` |\n| `validate_balance` | Material and element balances | Fail if material and copper or declared alloying-element balances are absent, use unmatched periods, or contain an unexplained closure difference hidden as an unspecified loss. | `eu-jrc-nfm-bref-2017` |\n| `validate_direct_releases` | Air and water inventory | Fail if controlled streams are counted both before and after treatment, or if a calculated release lacks matched concentration, flow, duration, units, and detection-limit treatment. | `eu-jrc-nfm-bref-2017` |\n| `validate_coproduct_allocation` | Co-products and shared operations | Fail if a co-product is omitted, an internal return is credited as a co-product, or an allocation/substitution method lacks a separation point, rationale, representative period, and reproducible calculation. | `ica-copper-environmental-profile-2018`; `epd-pcr-2023-01-v2-0-1` |\n| `validate_data_coverage` | Foreground period | Fail if temporal, facility, route, or product-grade coverage is not reported, or if missing data and proxies are not disclosed. | `epd-pcr-2023-01-v2-0-1` |\n\n"
       headings:
@@ -1246,12 +1255,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 54042
-              line: 680
+              offset: 56241
+              line: 741
               column: 1
             end:
-              offset: 54064
-              line: 680
+              offset: 56263
+              line: 741
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1270,285 +1279,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 6578
-          line: 63
+          offset: 6621
+          line: 65
           column: 1
         end:
-          offset: 7462
-          line: 63
+          offset: 7505
+          line: 65
           column: 885
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_declaration"
       identity_kind: "explicit"
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 9265
-          line: 78
+          offset: 9308
+          line: 80
           column: 1
         end:
-          offset: 9657
-          line: 78
+          offset: 9700
+          line: 80
           column: 393
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_relevant_flows"
       identity_kind: "explicit"
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 9658
-          line: 79
+          offset: 9701
+          line: 81
           column: 1
         end:
-          offset: 10064
-          line: 79
+          offset: 10107
+          line: 81
           column: 407
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_no_silent_recursion"
       identity_kind: "explicit"
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 10065
-          line: 80
+          offset: 10108
+          line: 82
           column: 1
         end:
-          offset: 10344
-          line: 80
+          offset: 10387
+          line: 82
           column: 280
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_packaging_separation"
       identity_kind: "explicit"
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 10345
-          line: 81
+          offset: 10388
+          line: 83
           column: 1
         end:
-          offset: 10575
-          line: 81
+          offset: 10618
+          line: 83
           column: 231
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 38921
-          line: 632
+          offset: 40235
+          line: 692
           column: 1
         end:
-          offset: 39237
-          line: 632
+          offset: 40551
+          line: 692
           column: 317
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_loops"
       identity_kind: "explicit"
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 39238
-          line: 633
+          offset: 40552
+          line: 693
           column: 1
         end:
-          offset: 39548
-          line: 633
+          offset: 40862
+          line: 693
           column: 311
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 39549
-          line: 634
+          offset: 40863
+          line: 694
           column: 1
         end:
-          offset: 40018
-          line: 634
+          offset: 41332
+          line: 694
           column: 470
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap_status"
       identity_kind: "explicit"
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 40019
-          line: 635
+          offset: 41333
+          line: 695
           column: 1
         end:
-          offset: 40418
-          line: 635
+          offset: 41732
+          line: 695
           column: 400
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_route_transparency"
       identity_kind: "explicit"
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 40419
-          line: 636
+          offset: 41733
+          line: 696
           column: 1
         end:
-          offset: 40813
-          line: 636
+          offset: 42127
+          line: 696
           column: 395
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 54137
-          line: 684
+          offset: 56336
+          line: 745
           column: 1
         end:
-          offset: 54422
-          line: 684
+          offset: 56621
+          line: 745
           column: 286
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 54423
-          line: 685
+          offset: 56622
+          line: 746
           column: 1
         end:
-          offset: 54695
-          line: 685
+          offset: 56894
+          line: 746
           column: 273
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 54696
-          line: 686
+          offset: 56895
+          line: 747
           column: 1
         end:
-          offset: 55009
-          line: 686
+          offset: 57208
+          line: 747
           column: 314
     - pointer: "/validation_rules/3"
       rule_id: "validate_feed_status"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 55010
-          line: 687
+          offset: 57209
+          line: 748
           column: 1
         end:
-          offset: 55297
-          line: 687
+          offset: 57496
+          line: 748
           column: 288
     - pointer: "/validation_rules/4"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 55298
-          line: 688
+          offset: 57497
+          line: 749
           column: 1
         end:
-          offset: 55556
-          line: 688
+          offset: 57755
+          line: 749
           column: 259
     - pointer: "/validation_rules/5"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 55557
-          line: 689
+          offset: 57756
+          line: 750
           column: 1
         end:
-          offset: 55822
-          line: 689
+          offset: 58021
+          line: 750
           column: 266
     - pointer: "/validation_rules/6"
       rule_id: "validate_coproduct_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 55823
-          line: 690
+          offset: 58022
+          line: 751
           column: 1
         end:
-          offset: 56172
-          line: 690
+          offset: 58371
+          line: 751
           column: 350
     - pointer: "/validation_rules/7"
       rule_id: "validate_data_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 56173
-          line: 691
+          offset: 58372
+          line: 752
           column: 1
         end:
-          offset: 56378
-          line: 691
+          offset: 58577
+          line: 752
           column: 206
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 6555
-          line: 61
+          offset: 6598
+          line: 63
           column: 1
         end:
-          offset: 6576
-          line: 61
+          offset: 6619
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6555"
+      unit_id: "normative_6598"
       source_span:
         start:
-          offset: 7490
-          line: 67
+          offset: 7533
+          line: 69
           column: 1
         end:
-          offset: 9192
-          line: 74
+          offset: 9235
+          line: 76
           column: 332
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38808"
+      unit_id: "normative_40122"
       source_span:
         start:
-          offset: 38808
-          line: 628
+          offset: 40122
+          line: 688
           column: 1
         end:
-          offset: 38848
-          line: 628
+          offset: 40162
+          line: 688
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_54042"
+      unit_id: "normative_56241"
       source_span:
         start:
-          offset: 54042
-          line: 680
+          offset: 56241
+          line: 741
           column: 1
         end:
-          offset: 54064
-          line: 680
+          offset: 56263
+          line: 741
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1557,5 +1566,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d5a19cff7210421297c751e58af8dbf90d0c72ed76345f4624c36841f5acab2a"
-  generated_content_sha256: "sha256:394f63972670ab5d03b3fd21720263dcdfc108effb98c7a14b085c511432802f"
+    sha256: "sha256:db09c82d5fe34d971672985d9ba101d5e501547b9eb78e68999f8fedb3d77db6"
+  generated_content_sha256: "sha256:9002b6d6d60e3e1addcafbf38e8449f735a114257ae597bf3321b8326f48dcd8"

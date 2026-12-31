@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口 1 kg 可销售光缆，不含发运包装质量 |
 | How well | 满足已声明的光学衰减、光纤类型与数量、抗拉、抗压、抗冲击、弯曲、温度、阻水及适用燃烧性能规范 |
 | How long or cycle | 工厂门口的一次制造输出；本“从摇篮到工厂门口”PCR 不按使用寿命归一化 |
-| reference_flow_link | 过程损耗后 1 kg 经测试合格的可销售光缆输出，并披露每千克光缆长度和光纤公里数以进行功能比较 |
+| reference_flow_link | `reference_optical_fibre_cable` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 由每根被覆光纤组成的光缆 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 光缆结构与应用；光纤类型与数量；每千克的光纤公里数和光缆长度；护套聚合物与燃烧性能等级；阻水与加强系统；金属铠装或内置电导体的类型和质量；连接器状态与接口；工厂地理位置与技术；发运包装；参考产品 UUID 尚未解决 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明全部必需限定信息。质量参考量用于材料和制造清单归一化；由于传输功能取决于产品结构，还必须披露光缆长度和光纤公里数。
+
+产品及交付条件　过程损耗后 1 kg 经测试合格的可销售光缆输出，并披露每千克光缆长度和光纤公里数以进行功能比较
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入可销售光缆和不合格光缆的净消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -118,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量 PBT 净消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量纱线净消耗质量；仅在材料清单证明不存在时记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -148,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量 HDPE 配混料净消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -163,7 +165,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量产品内含质量并加上单独记录的生产边角料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -178,7 +180,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量芳纶纱净消耗质量；仅在材料清单证明不存在时记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -193,7 +195,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量纳入参考光缆的质量；仅在产品规范确认无电导体时记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -208,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量纳入参考光缆的连接器质量；仅在光缆以无端接状态供应时记为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -223,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按库存平衡计算油墨消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -238,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将实测 kWh 换算为 MJ，并按第 7 节进行分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算值（`calculated_from_collection`）
 - 采集协议：`cp_electricity`
@@ -253,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于参考光缆发运批次的包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -268,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于参考光缆发运批次的包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -283,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量归属于参考光缆发运批次的包装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -303,12 +305,14 @@ sync_with: pcr.en-US.md
 
 记录不含木制电缆卷筒、钢带和保护膜质量的合格光缆输出。精确的 TianGong 参考产品 UUID 尚未解决。
 
+产出计量　根据实测可销售净输出归一化为 1 kg。
+
 - 选定流：由每根被覆光纤组成的光缆
 - 流属性/单位：质量 / kg
-- 数量规则：根据实测可销售净输出归一化为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算值（`calculated_from_collection`）
 - 采集协议：`cp_output_mass`
@@ -325,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量送出场外的废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -340,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量送出场外的废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -355,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量送出场外的废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -370,7 +374,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量送出场外的废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 经测试合格的可销售光缆输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -391,15 +395,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `cable_manufacturing_and_packaging` | 各光缆材料投入 | ERP 领退料记录、采购收料、库存盘点、材料清单 | 材料身份；供应商；牌号；期初库存；收料；期末库存；退料；内部回料；光缆产品代码 | 将库存平衡与光缆生产线领料记录和批准的材料清单核对 | kg | 每批次，按月核对 | 有代表性的连续十二个月或有理由的生产批期 | 各纳入工厂和光缆生产线 | 按材料和产品代码计算净消耗；仅按第 7 节分配共享余量 | 采购文件、供应商规格、库存核对和批准的材料清单 |
-| `cp_electricity` | `cable_manufacturing_and_packaging` | 外购电力 | 公用事业账单和经校准的分表读数 | 表计标识；期初与期末读数；kWh；电压；供应商；电网产品；生产线工时；报告期 | 优先使用光缆生产线专用表计；将分表与场址账单核对并分配有记录的共享负荷 | kWh | 连续或按批次，按月核对 | 与产出记录相同期间 | 各纳入工厂和光缆生产线 | 将 kWh 换算为 MJ，再除以已分配的可销售光缆质量 | 账单、表计校准或核查、核对记录和分配工作表 |
-| `cp_packaging_mass` | `cable_manufacturing_and_packaging` | 各发运包装组件 | 装箱单、包装领用记录和称量记录 | 组件身份；材料；供应商；重复使用状态；毛重；皮重；发运批次；光缆产品代码 | 分别称量各组件，或以经核证的供应商单件质量乘发运数量 | kg | 每发运批次 | 与产出记录相同期间 | 各纳入工厂 | 分别汇总各组件，再除以相关可销售光缆质量 | 装箱单、称量记录或供应商规格以及重复使用周期证据 |
+| `cp_material_mass` | `cable_manufacturing_and_packaging` | 各光缆材料投入 | ERP 领退料记录、采购收料、库存盘点、材料清单 | 材料身份；供应商；牌号；期初库存；收料；期末库存；退料；内部回料；光缆产品代码 | 将库存平衡与光缆生产线领料记录和批准的材料清单核对。按材料和产品代码计算净消耗；仅按第 7 节分配共享余量 | kg | 每批次，按月核对 | 有代表性的连续十二个月或有理由的生产批期 | 各纳入工厂和光缆生产线 | 每 1 kg 参考流 | 采购文件、供应商规格、库存核对和批准的材料清单 |
+| `cp_electricity` | `cable_manufacturing_and_packaging` | 外购电力 | 公用事业账单和经校准的分表读数 | 表计标识；期初与期末读数；kWh；电压；供应商；电网产品；生产线工时；报告期 | 优先使用光缆生产线专用表计；将分表与场址账单核对并分配有记录的共享负荷。将 kWh 换算为 MJ，再除以已分配的可销售光缆质量 | kWh | 连续或按批次，按月核对 | 与产出记录相同期间 | 各纳入工厂和光缆生产线 | 每 1 kg 参考流 | 账单、表计校准或核查、核对记录和分配工作表 |
+| `cp_packaging_mass` | `cable_manufacturing_and_packaging` | 各发运包装组件 | 装箱单、包装领用记录和称量记录 | 组件身份；材料；供应商；重复使用状态；毛重；皮重；发运批次；光缆产品代码 | 分别称量各组件，或以经核证的供应商单件质量乘发运数量。分别汇总各组件，再除以相关可销售光缆质量 | kg | 每发运批次 | 与产出记录相同期间 | 各纳入工厂 | 每 1 kg 参考流 | 装箱单、称量记录或供应商规格以及重复使用周期证据 |
 | `cp_output_mass` | `cable_manufacturing_and_packaging` | 经测试合格的可销售光缆输出 | 生产计数器、长度计、秤和最终测试记录 | 产品代码；批次；光缆长度；光缆净质量；光纤数量；测试处置；卷筒皮重；包装质量 | 称量光缆净质量，或用毛重减经核证的包装皮重；将长度和质量与合格测试处置核对 | kg, m, fibre-km | 每成品卷筒或批次 | 与投入记录相同期间 | 各纳入工厂和光缆生产线 | 汇总合格光缆净质量；排除不合格输出和发运包装 | 经校准的秤和长度计、测试证书及生产核对 |
-| `cp_waste_mass` | `cable_manufacturing_and_packaging` | 各明确废物输出 | 废物称量单、容器日志和承包商接收凭证 | 废物身份；来源工序；毛重与皮重；含水率；污染；内部回料；目的地；处理路线 | 在发运时分别称量每种废物；与承包商凭证核对并排除内部回料 | kg | 每次发运，按月核对 | 与投入和产出记录相同期间 | 各纳入工厂和光缆生产线 | 按身份和路线计算每种废物净量，再除以可销售光缆质量 | 称量单、承包商凭证、容器日志和质量平衡核对 |
+| `cp_waste_mass` | `cable_manufacturing_and_packaging` | 各明确废物输出 | 废物称量单、容器日志和承包商接收凭证 | 废物身份；来源工序；毛重与皮重；含水率；污染；内部回料；目的地；处理路线 | 在发运时分别称量每种废物；与承包商凭证核对并排除内部回料。按身份和路线计算每种废物净量，再除以可销售光缆质量 | kg | 每次发运，按月核对 | 与投入和产出记录相同期间 | 各纳入工厂和光缆生产线 | 每 1 kg 参考流 | 称量单、承包商凭证、容器日志和质量平衡核对 |
 
 ### 计算规则
 

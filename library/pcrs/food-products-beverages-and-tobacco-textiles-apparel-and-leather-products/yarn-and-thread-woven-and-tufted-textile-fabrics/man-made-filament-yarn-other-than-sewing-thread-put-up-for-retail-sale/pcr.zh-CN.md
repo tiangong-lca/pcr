@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净纱线质量，不含纸板卷芯、标签、外膜及其他包装。 |
 | How well | 成品且可销售，并声明纤维身份、纱线结构、线密度、颜色和后整理状态以及零售包装形式。 |
 | How long or cycle | 一个完整的前景零售卷绕与包装批次；不规定使用期限。 |
-| reference_flow_link | `retail_winding_packaging` 输出的合格零售纱线实测净质量。 |
+| reference_flow_link | `retail_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净纱线质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 用于零售的人造长丝纱线（缝纫线除外） `561c51b1-b4f9-4eea-b081-e096bf93820b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 纤维来源为合成或人造；聚合物或再生纤维素纤维类别及质量分数；单丝或复丝形态；纱线结构及股数或合股状态；以 tex 表示的线密度及其测量或换算依据；颜色及染色或后整理状态；零售包装形式；不含包装的净纱线质量；前景生产地理范围；电力供应场景 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`retail_winding_packaging` 输出的合格零售纱线实测净质量。
+
+计量口径　1 kg 净纱线质量
 
 ## 4. 计量与单位规则
 
@@ -99,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录投入零售卷绕批次的经校准净质量，并按有记录的期初和期末在制品调整。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -114,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录零售卷绕与包装批次的分表电量或电表分配电量，以可审计方式将记录单位换算为 MJ，并按实测净纱线产出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_metering`
@@ -129,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录领用卷芯数量和实测代表性单件质量，核对未用退回量，并计算装入该批次的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -144,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录领用标签数量和实测代表性单件质量，核对未用退回量，并计算装入该批次的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -159,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录领用膜卷或袋质量、未用退回量和实测同材质废物，并计算装入该批次的质量。仅在有证据证明未使用外膜时记录零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -179,12 +183,14 @@ sync_with: pcr.en-US.md
 
 这是合格前景输出和参考产品。记录数量为净纱线质量，不含任何包装质量。
 
+产出计量　记录合格包装的经校准毛重和皮重，并报告批次净纱线质量。
+
 - 选定流：用于零售的人造长丝纱线（缝纫线除外） `561c51b1-b4f9-4eea-b081-e096bf93820b`
 - 流属性/单位：Mass / kg
-- 数量规则：记录合格包装的经校准毛重和皮重，并报告批次净纱线质量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_mass_balance`
@@ -201,7 +207,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量每批次纱线废物，并保留其声明的回收或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_tracking`
@@ -216,7 +222,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次分别称量不合格纸板卷芯，并保留其回收或处置去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_tracking`
@@ -231,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次分别称量 LDPE 薄膜废物并保留其回收或处置去向。仅在未使用 LDPE 薄膜且有缺失证据时记录零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 实测净零售纱线输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_tracking`
@@ -251,14 +257,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_mass_balance` | `retail_winding_packaging` | received_nonretail_filament_yarn; retail_product | 秤重与批次生产记录 | lot_id; batch_id; fibre_family; composition; construction; linear_density; colour_finish; opening_wip_mass; received_net_mass; closing_wip_mass; product_gross_mass; product_tare_mass; product_net_mass | 将经校准秤重读数关联到批号和批次标识，并保留毛重、皮重和净重记录。 | kg | 每个批号和批次 | 报告期完整且不遗漏任何生产批次 | 所声明前景场址的全部零售卷绕线 | 按批次求和、核对在制品，然后按合格净纱线输出归一化 | 秤校准状态；签署的批次记录；批号追溯；毛重-皮重-净重核对 |
-| `cp_electricity_metering` | `retail_winding_packaging` | cn_medium_voltage_electricity | 电表和机器运行记录 | meter_id; start_reading; end_reading; recorded_unit; reading_time; machine_id; operating_time; batch_id; allocation_parameter | 优先采用专用分表；否则采用有记录的物理参数把场址电表用电分配到批次。 | 原始电表单位及换算后的 MJ | 每批次，或关联批次的每班次 | 完整报告期，包含按声明规则分配的启动、停机和空载能耗 | 前景边界内全部卷绕、输送、贴标和薄膜包装设备 | 相减连续读数，仅在必要时分配，以可审计方式换算为 MJ，并按净纱线产出归一化 | 电表标识及校准；读数证据；运行日志；换算因子来源；分配计算 |
-| `cp_packaging_components` | `retail_winding_packaging` | paperboard_yarn_core; paper_retail_label; ldpe_retail_packaging_film | 库房领用、退回、供应商规格及代表性称量记录 | component_id; material; supplier_lot; issued_count_or_mass; returned_unused_count_or_mass; sampled_unit_mass; incorporated_count; batch_id | 核对领用与退回组件；通过直接称量或计数乘以当前实测代表性单件质量确定组件质量。 | 件数和 kg | 每个包装批号和生产批次 | 完整报告期 | 前景场址内全部包装工位 | 分别计算每种材料和组件，并将装入质量按净纱线产出归一化 | 供应商规格；抽样称量记录；秤校准；领退核对 |
-| `cp_waste_tracking` | `retail_winding_packaging` | filament_yarn_winding_waste; waste_paperboard_yarn_core; waste_ldpe_packaging_film | 分类废物称量与去向记录 | waste_row_id; batch_id; container_tare; gross_mass; net_mass; material_identity; destination; transfer_date; transfer_record | 分类并称量每个命名废物流，禁止跨材料合并。 | kg | 每个废物容器及其批次分配 | 完整报告期 | 前景边界内全部废物产生点 | 按批次汇总每个 row_id，并在不计避免负荷抵扣的情况下按净纱线产出归一化 | 秤校准；容器标签；转移联单；再生或处置凭证 |
+| `cp_yarn_mass_balance` | `retail_winding_packaging` | received_nonretail_filament_yarn; retail_product | 秤重与批次生产记录 | lot_id; batch_id; fibre_family; composition; construction; linear_density; colour_finish; opening_wip_mass; received_net_mass; closing_wip_mass; product_gross_mass; product_tare_mass; product_net_mass | 将经校准秤重读数关联到批号和批次标识，并保留毛重、皮重和净重记录。按批次求和、核对在制品，然后按合格净纱线输出归一化 | kg | 每个批号和批次 | 报告期完整且不遗漏任何生产批次 | 所声明前景场址的全部零售卷绕线 | 每 1 kg 参考流 | 秤校准状态；签署的批次记录；批号追溯；毛重-皮重-净重核对 |
+| `cp_electricity_metering` | `retail_winding_packaging` | cn_medium_voltage_electricity | 电表和机器运行记录 | meter_id; start_reading; end_reading; recorded_unit; reading_time; machine_id; operating_time; batch_id; allocation_parameter | 优先采用专用分表；否则采用有记录的物理参数把场址电表用电分配到批次。相减连续读数，仅在必要时分配，以可审计方式换算为 MJ，并按净纱线产出归一化 | 原始电表单位及换算后的 MJ | 每批次，或关联批次的每班次 | 完整报告期，包含按声明规则分配的启动、停机和空载能耗 | 前景边界内全部卷绕、输送、贴标和薄膜包装设备 | 每 1 kg 参考流 | 电表标识及校准；读数证据；运行日志；换算因子来源；分配计算 |
+| `cp_packaging_components` | `retail_winding_packaging` | paperboard_yarn_core; paper_retail_label; ldpe_retail_packaging_film | 库房领用、退回、供应商规格及代表性称量记录 | component_id; material; supplier_lot; issued_count_or_mass; returned_unused_count_or_mass; sampled_unit_mass; incorporated_count; batch_id | 核对领用与退回组件；通过直接称量或计数乘以当前实测代表性单件质量确定组件质量。分别计算每种材料和组件，并将装入质量按净纱线产出归一化 | 件数和 kg | 每个包装批号和生产批次 | 完整报告期 | 前景场址内全部包装工位 | 每 1 kg 参考流 | 供应商规格；抽样称量记录；秤校准；领退核对 |
+| `cp_waste_tracking` | `retail_winding_packaging` | filament_yarn_winding_waste; waste_paperboard_yarn_core; waste_ldpe_packaging_film | 分类废物称量与去向记录 | waste_row_id; batch_id; container_tare; gross_mass; net_mass; material_identity; destination; transfer_date; transfer_record | 分类并称量每个命名废物流，禁止跨材料合并。按批次汇总每个 row_id，并在不计避免负荷抵扣的情况下按净纱线产出归一化 | kg | 每个废物容器及其批次分配 | 完整报告期 | 前景边界内全部废物产生点 | 每 1 kg 参考流 | 秤校准；容器标签；转移联单；再生或处置凭证 |
 
 ### 计算规则
 

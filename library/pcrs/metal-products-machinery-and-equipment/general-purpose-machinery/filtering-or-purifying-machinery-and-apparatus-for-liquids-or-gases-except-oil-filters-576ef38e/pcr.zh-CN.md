@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 液体或气体过滤或净化机械及装置 |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -102,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去有记录的退库量，再归一化至合格装置
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_bom`
@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去有记录的退库量，再归一化至合格装置
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_bom`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于纳入范围加工和表面处理的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_utilities`
@@ -147,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入范围加工和表面处理的计量净工艺用水投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_utilities`
@@ -162,7 +162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：焊丝实测领用量减去有记录的未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用药芯焊接的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_bom`
@@ -177,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于纳入范围清洗的外购或领用氢氧化钠活性质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用碱性清洗的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_bom`
@@ -200,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从纳入范围加工过程转移给有记录接收方的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_wastes`
@@ -215,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从纳入范围加工过程转移给有记录接收方的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_wastes`
@@ -230,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移出本过程的废切削油实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用油基机加工的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_wastes`
@@ -245,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从纳入范围金属表面处理转移出的实测净废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用水基金属表面处理的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_wastes`
@@ -262,7 +262,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在有记录的高架排气筒排放点实测或试验推导的 PM10 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：监测期内每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_air_emissions`
@@ -283,7 +283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自产品特定物料清单或经核实称量的已安装干态滤芯质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
@@ -298,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自产品特定物料清单或经核实称量的已安装密封盖质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套采用该密封盖的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
@@ -313,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于装配、试验和包装的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_utilities`
@@ -328,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入合格产品试验的计量新鲜水和补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套接受水基试验的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_utilities`
@@ -343,7 +343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以领用记录或称量核实的包装规格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格且已包装装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
@@ -358,7 +358,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至合格装置的已交付欧标托盘质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套采用欧标托盘的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
@@ -373,7 +373,7 @@ sync_with: pcr.en-US.md
 - 数量规则：以领用记录或称量核实的产品特定包装规格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格且已包装装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_bom`
@@ -391,12 +391,14 @@ sync_with: pcr.en-US.md
 
 本行为 PCR 参考产品输出。装置仅在满足声明的验收准则，并包含前景清单所表示的配置和包装后计为一套；类别范围的天工产品 UUID 仍未解决。
 
+产出计量　恰好 1 套已验收并包装的装置。
+
 - 选定流：液体或气体过滤或净化机械及装置
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：恰好 1 套已验收并包装的装置
+- 数量规则：1 Item(s)
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-structure-2025`
@@ -412,7 +414,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开试验水循环的实测废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套接受水基试验的合格装置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_wastewater`
@@ -432,18 +434,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_bom` | `fabrication_finishing` | 产品特定材料和工艺化学品投入 | 工程物料清单、采购和领料记录、退库、库存变化 | 产品型号；材料身份和牌号；供应商；领用质量；退库质量；期初和期末库存；合格数量 | 核对工程物料清单、仓储记录和生产订单记录 | kg | 每个生产订单；按月汇总 | 具有代表性的报告期，或批量生产的完整生产期 | 实施纳入范围加工的全部场址 | 归属于合格品的净领用质量除以合格品数量 | 已批准的物料清单版本；发票；校准秤或供应商质量；领退料记录；核对签字 |
-| `cp_fabrication_utilities` | `fabrication_finishing` | 电力和工艺用水投入 | 分表、公用工程表计或设备计量日志 | 表计编号；期初和期末读数；单位；运行期；纳入设备；合格数量 | 读取校准表计并与场址总量核对 | 表计原生单位及换算后的 MJ 或 kg | 每班或每批；按月汇总 | 具有代表性的报告期或完整生产期 | 覆盖纳入范围加工和表面处理的表计 | 扣除有记录内部回收后的净用量除以合格品数量，并按第 7 节分配 | 校准记录；表计照片或导出数据；场址公用工程核对；换算工作表 |
-| `cp_fabrication_wastes` | `fabrication_finishing` | 分类废料、废切削油和废水输出 | 秤单、废物转移联单、储罐或流量计 | 废物身份；牌号或成分；质量或体积；换算时的密度；日期；接收方；处理去向；合格数量 | 对每次转移称重或计量，并核对储存量变化 | kg | 每次转移；按月汇总 | 与生产清单相同期间 | 全部纳入范围加工和表面处理线 | 转移量经储存量变化调整后按第 7 节分配 | 衡器校准；转移联单；废物分类；接收方凭证；储存核对 |
-| `cp_fabrication_air_emissions` | `fabrication_finishing` | 高架排气筒 PM10 排放 | 连续监测或具有代表性的排气筒测试及运行记录 | 排气筒编号和区室；粒径定义；浓度；流量；测试时长；运行负荷；合格数量 | 仅对有记录的城市空气高架排气筒区室计算排放质量 | kg | 连续汇总或每次有效测试期 | 报告期内有代表性的运行状态 | 每个纳入范围排放点 | 实测浓度乘以干烟气流量和时长，再分配至合格品 | 有资质的测试报告或监测 QA；校准；流量和含湿量修正；运行日志 |
-| `cp_assembly_bom` | `assembly_testing_packaging` | 已安装过滤和密封部件及随产品交付包装 | 产品特定物料清单、包装规范、领料记录、称量 | 型号和配置；部件身份；材料；数量；单位质量；领用质量；退库；包装情景 | 核对已发布物料清单、包装规范、仓储记录和抽样称量 | kg | 每次型号修订和生产订单；按月汇总 | 具有代表性的报告期或完整生产期 | 全部装配和包装场址 | 净安装或交付质量除以合格品数量 | 已发布图纸和物料清单；供应商声明；领料记录；校准抽样称量 |
-| `cp_assembly_utilities` | `assembly_testing_packaging` | 电力和新鲜试验水投入 | 装配和试验表计、试验日志 | 表计编号；读数；单位；试验方法；补充水；循环利用；合格数量 | 计量纳入范围装配、试验、干燥和包装作业 | 表计原生单位及换算后的 MJ 或 kg | 每个试验批；按月汇总 | 具有代表性的报告期或完整生产期 | 全部纳入范围装配和试验工位 | 净用量除以合格品数量，并按第 7 节分配 | 校准；试验日志；表计导出数据；场址总量核对；换算工作表 |
+| `cp_fabrication_bom` | `fabrication_finishing` | 产品特定材料和工艺化学品投入 | 工程物料清单、采购和领料记录、退库、库存变化 | 产品型号；材料身份和牌号；供应商；领用质量；退库质量；期初和期末库存；合格数量 | 核对工程物料清单、仓储记录和生产订单记录。归属于合格品的净领用质量除以合格品数量 | kg | 每个生产订单；按月汇总 | 具有代表性的报告期，或批量生产的完整生产期 | 实施纳入范围加工的全部场址 | 每个参考流 | 已批准的物料清单版本；发票；校准秤或供应商质量；领退料记录；核对签字 |
+| `cp_fabrication_utilities` | `fabrication_finishing` | 电力和工艺用水投入 | 分表、公用工程表计或设备计量日志 | 表计编号；期初和期末读数；单位；运行期；纳入设备；合格数量 | 读取校准表计并与场址总量核对。扣除有记录内部回收后的净用量除以合格品数量，并按第 7 节分配 | 表计原生单位及换算后的 MJ 或 kg | 每班或每批；按月汇总 | 具有代表性的报告期或完整生产期 | 覆盖纳入范围加工和表面处理的表计 | 每个参考流 | 校准记录；表计照片或导出数据；场址公用工程核对；换算工作表 |
+| `cp_fabrication_wastes` | `fabrication_finishing` | 分类废料、废切削油和废水输出 | 秤单、废物转移联单、储罐或流量计 | 废物身份；牌号或成分；质量或体积；换算时的密度；日期；接收方；处理去向；合格数量 | 对每次转移称重或计量，并核对储存量变化。转移量经储存量变化调整后按第 7 节分配 | kg | 每次转移；按月汇总 | 与生产清单相同期间 | 全部纳入范围加工和表面处理线 | 每个参考流 | 衡器校准；转移联单；废物分类；接收方凭证；储存核对 |
+| `cp_fabrication_air_emissions` | `fabrication_finishing` | 高架排气筒 PM10 排放 | 连续监测或具有代表性的排气筒测试及运行记录 | 排气筒编号和区室；粒径定义；浓度；流量；测试时长；运行负荷；合格数量 | 仅对有记录的城市空气高架排气筒区室计算排放质量。实测浓度乘以干烟气流量和时长，再分配至合格品 | kg | 连续汇总或每次有效测试期 | 报告期内有代表性的运行状态 | 每个纳入范围排放点 | 每个参考流 | 有资质的测试报告或监测 QA；校准；流量和含湿量修正；运行日志 |
+| `cp_assembly_bom` | `assembly_testing_packaging` | 已安装过滤和密封部件及随产品交付包装 | 产品特定物料清单、包装规范、领料记录、称量 | 型号和配置；部件身份；材料；数量；单位质量；领用质量；退库；包装情景 | 核对已发布物料清单、包装规范、仓储记录和抽样称量。净安装或交付质量除以合格品数量 | kg | 每次型号修订和生产订单；按月汇总 | 具有代表性的报告期或完整生产期 | 全部装配和包装场址 | 每个参考流 | 已发布图纸和物料清单；供应商声明；领料记录；校准抽样称量 |
+| `cp_assembly_utilities` | `assembly_testing_packaging` | 电力和新鲜试验水投入 | 装配和试验表计、试验日志 | 表计编号；读数；单位；试验方法；补充水；循环利用；合格数量 | 计量纳入范围装配、试验、干燥和包装作业。净用量除以合格品数量，并按第 7 节分配 | 表计原生单位及换算后的 MJ 或 kg | 每个试验批；按月汇总 | 具有代表性的报告期或完整生产期 | 全部纳入范围装配和试验工位 | 每个参考流 | 校准；试验日志；表计导出数据；场址总量核对；换算工作表 |
 | `cp_assembly_output` | `assembly_testing_packaging` | 已验收完整装置 | 序列号登记和验收记录 | 型号；序列号；配置；试验结果；完工日期；包装状态；干态运输质量 | 仅计数符合所声明配置且已验收并包装的单位 | Item(s) | 每个完工单位 | 与投入和废物数据相同期间 | 全部最终装配场址 | 合格品数量作为参考流归一化分母 | 签字验收记录；序列号登记；包装放行；不合格品日志 |
-| `cp_assembly_wastewater` | `assembly_testing_packaging` | 水基验收试验废水 | 试验循环表计、储罐记录或废物转移记录 | 进水量；回收量；废水量；密度；排放日期；去向；试验数量 | 计量离开循环回路的废水，并核对进水、回收和储存 | kg | 每次排放；按月汇总 | 与用水投入和合格生产相同期间 | 全部水基试验工位 | 离开过程的净废水量除以合格品数量 | 校准表计或储罐；排放记录；水量平衡；处理或排水凭证 |
+| `cp_assembly_wastewater` | `assembly_testing_packaging` | 水基验收试验废水 | 试验循环表计、储罐记录或废物转移记录 | 进水量；回收量；废水量；密度；排放日期；去向；试验数量 | 计量离开循环回路的废水，并核对进水、回收和储存。离开过程的净废水量除以合格品数量 | kg | 每次排放；按月汇总 | 与用水投入和合格生产相同期间 | 全部水基试验工位 | 每个参考流 | 校准表计或储罐；排放记录；水量平衡；处理或排水凭证 |
 
 ### 计算规则
 

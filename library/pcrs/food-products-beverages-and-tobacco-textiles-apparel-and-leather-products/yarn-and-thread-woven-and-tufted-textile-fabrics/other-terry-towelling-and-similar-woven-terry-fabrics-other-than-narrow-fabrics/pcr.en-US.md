@@ -39,7 +39,7 @@ The foreground gate-to-gate production boundary starts with purchased ground-war
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other terry towelling and similar woven terry fabrics (other than narrow fabrics) `93944c2a-106d-4c2d-9785-58ec3fc17a42` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,13 +99,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Ground-warp yarn forms the load-bearing ground structure of the terry fabric and crosses the mill boundary as a purchased material. Quantity is obtained from batch issue records reconciled to inventory change and returned yarn.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Ground-warp yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured net ground-warp yarn charged to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input`
 - Sources: `eu-textiles-bat-2022`; `jrc-textiles-bref-2023`; `gutarowska-et-al-2020-terry`
@@ -114,13 +116,15 @@ Ground-warp yarn forms the load-bearing ground structure of the terry fabric and
 
 Pile-warp yarn creates the terry loops and is a distinct exchange from ground-warp yarn. Quantity is obtained from the pile-warp batch issue and return records.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Pile-warp yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured net pile-warp yarn charged to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input`
 - Sources: `eu-textiles-bat-2022`; `jrc-textiles-bref-2023`; `gutarowska-et-al-2020-terry`
@@ -129,13 +133,15 @@ Pile-warp yarn creates the terry loops and is a distinct exchange from ground-wa
 
 Weft yarn interlaces with the warp systems to form the woven terry structure. Quantity is obtained from batch issue records net of returned packages.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Weft yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured net weft yarn charged to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input`
 - Sources: `eu-textiles-bat-2022`; `jrc-textiles-bref-2023`; `gutarowska-et-al-2020-terry`
@@ -144,13 +150,15 @@ Weft yarn interlaces with the warp systems to form the woven terry structure. Qu
 
 Warp sizing agent is recorded only when sizing is performed inside this foreground process. The specific commercial formulation shall be declared, and quantity is taken from recipe dosing or stock withdrawal records.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Warp sizing agent
 - Flow property / unit: Mass / kg
 - Amount rule: measured sizing-agent formulation dosed to the declared product batch; not applicable when sized yarn is purchased and no on-site sizing occurs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`; `jrc-textiles-bref-2023`
@@ -159,13 +167,15 @@ Warp sizing agent is recorded only when sizing is performed inside this foregrou
 
 Electricity powers yarn preparation, loom operation, ventilation, and directly attributable auxiliary equipment. Quantity is taken from a process submeter or an auditable allocation of a site meter.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Electricity supplied to the weaving process
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to yarn preparation and terry weaving during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -186,13 +196,15 @@ None specified as inputs.
 
 Greige terry fabric is the woven intermediate passed either to wet processing or directly to final finishing. Quantity is measured after weaving and before downstream treatment on the declared moisture basis.
 
+Source basis — process output mass.
+
 - Selected flow: Greige terry fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming greige terry fabric leaving the weaving process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
 - Sources: `un-cpc-3-26850`; `jrc-textiles-bref-2023`
@@ -203,13 +215,15 @@ Greige terry fabric is the woven intermediate passed either to wet processing or
 
 Yarn waste comprises measured unusable yarn removed during setup, breakage handling, and batch completion. Quantity is obtained from segregated waste weighing records.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Textile yarn waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured textile yarn waste leaving the weaving process, separated by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_output`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -220,13 +234,15 @@ Yarn waste comprises measured unusable yarn removed during setup, breakage handl
 
 Textile dust is recorded when it crosses the environmental boundary through channelled or quantified diffuse emissions from yarn preparation or weaving. Quantity is based on monitored emissions or a site-specific calculation from measured activity and a documented factor.
 
+Source basis — per kg of greige terry fabric output.
+
 - Selected flow: Textile dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured or site-specifically calculated textile dust released to air from the weaving process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of greige terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission`
 - Sources: `eu-textiles-bat-2022`
@@ -241,13 +257,15 @@ Textile dust is recorded when it crosses the environmental boundary through chan
 
 Greige terry fabric enters wet processing when the declared route includes pretreatment, dyeing, washing, or rinsing. Quantity is taken from the wet-processing batch loading record.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Greige terry fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured greige terry fabric loaded to wet processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_input`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -256,13 +274,15 @@ Greige terry fabric enters wet processing when the declared route includes pretr
 
 Process water enters desizing, scouring, bleaching, dyeing, washing, rinsing, and equipment cleaning when those operations are performed. Quantity is obtained from process-level water meters or an auditable batch-volume record.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered water entering the declared wet-processing operations, net of water reused within the same process record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -271,13 +291,15 @@ Process water enters desizing, scouring, bleaching, dyeing, washing, rinsing, an
 
 Sodium hydroxide is recorded as its own exchange when present in a scouring, bleaching, dyeing, or neutralisation recipe. Quantity is obtained from batch dosing records and expressed as product mass with concentration declared.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured sodium hydroxide product dosed to the batch, with product concentration retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -286,13 +308,15 @@ Sodium hydroxide is recorded as its own exchange when present in a scouring, ble
 
 Hydrogen peroxide is recorded when peroxide bleaching is performed. Quantity is obtained from batch dosing records and retains the supplied formulation concentration.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured hydrogen peroxide product dosed to the bleaching batch, with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -301,13 +325,15 @@ Hydrogen peroxide is recorded when peroxide bleaching is performed. Quantity is 
 
 Reactive dye formulation is recorded only for a route that uses this dye family. The dataset shall name the specific commercial formulation so the exchange remains one formulation rather than an unspecified collection of dyes.
 
+Source basis — per kg of dyed terry fabric output.
+
 - Selected flow: Reactive dye formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured commercial reactive dye formulation dosed to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of dyed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -316,13 +342,15 @@ Reactive dye formulation is recorded only for a route that uses this dye family.
 
 Disperse dye formulation is recorded only for a route that uses this dye family, such as applicable polyester-containing fabric. The exact commercial formulation is identified in the foreground record.
 
+Source basis — per kg of dyed terry fabric output.
+
 - Selected flow: Disperse dye formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured commercial disperse dye formulation dosed to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of dyed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`
@@ -331,13 +359,15 @@ Disperse dye formulation is recorded only for a route that uses this dye family,
 
 Acid dye formulation is recorded only for a route that uses this dye family, such as applicable wool or polyamide-containing fabric. The exact commercial formulation is identified in the foreground record.
 
+Source basis — per kg of dyed terry fabric output.
+
 - Selected flow: Acid dye formulation
 - Flow property / unit: Mass / kg
 - Amount rule: measured commercial acid dye formulation dosed to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of dyed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`
@@ -346,13 +376,15 @@ Acid dye formulation is recorded only for a route that uses this dye family, suc
 
 Sodium chloride is recorded separately when used by the declared dyeing recipe. Quantity is obtained from batch dosing or weighed issue records.
 
+Source basis — per kg of dyed terry fabric output.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: measured sodium chloride dosed to the dyeing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of dyed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`
@@ -361,13 +393,15 @@ Sodium chloride is recorded separately when used by the declared dyeing recipe. 
 
 Sodium carbonate is recorded separately when used to control the declared dyeing recipe. Quantity is obtained from batch dosing or weighed issue records.
 
+Source basis — per kg of dyed terry fabric output.
+
 - Selected flow: Sodium carbonate
 - Flow property / unit: Mass / kg
 - Amount rule: measured sodium carbonate dosed to the dyeing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of dyed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`
@@ -376,13 +410,15 @@ Sodium carbonate is recorded separately when used to control the declared dyeing
 
 Acetic acid is recorded when used for neutralisation or pH control in the declared wet-processing recipe. Quantity is taken from dosing records with formulation concentration declared.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: measured acetic acid product dosed to the batch, with concentration declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -391,13 +427,15 @@ Acetic acid is recorded when used for neutralisation or pH control in the declar
 
 Electricity powers wet-processing machinery, pumps, controls, and directly attributable auxiliaries. Quantity is obtained from a process submeter or auditable site-meter allocation.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Electricity supplied to wet processing
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity attributable to pretreatment, dyeing, washing, and rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -406,13 +444,15 @@ Electricity powers wet-processing machinery, pumps, controls, and directly attri
 
 Steam is recorded when it crosses the wet-processing boundary for bath heating or related operations. Quantity is obtained from a steam meter or a documented site balance based on measured generation and distribution.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Steam supplied to wet processing
 - Flow property / unit: Energy / MJ
 - Amount rule: metered or balanced steam energy supplied to the declared wet-processing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -433,13 +473,15 @@ None specified as inputs.
 
 This intermediate is the conforming terry fabric leaving the declared wet-processing route and entering finishing. Quantity is measured after the last wash or rinse on a declared moisture basis.
 
+Source basis — process output mass.
+
 - Selected flow: Dyed terry fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming dyed or otherwise wet-processed terry fabric leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
 - Sources: `eu-textiles-bat-2022`; `gutarowska-et-al-2020-terry`
@@ -450,13 +492,15 @@ This intermediate is the conforming terry fabric leaving the declared wet-proces
 
 Wastewater leaving pretreatment, dyeing, washing, or rinsing is recorded at the point it leaves this process for on-site treatment, external treatment, or discharge. Quantity and destination are obtained from flow meters and wastewater routing records.
 
+Source basis — per kg of wet-processed terry fabric output.
+
 - Selected flow: Textile wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured wastewater volume leaving the declared wet-processing operations, separated by destination when streams are managed separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of wet-processed terry fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
 - Sources: `eu-textiles-bat-2022`; `eu-pef-2021`
@@ -480,7 +524,7 @@ Greige terry fabric enters final finishing when no separate wet-processing proce
 - Amount rule: measured greige terry fabric entering final finishing for the declared batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_input`
@@ -495,7 +539,7 @@ Dyed or otherwise wet-processed terry fabric enters final finishing when the wet
 - Amount rule: measured dyed or otherwise wet-processed terry fabric entering final finishing for the declared batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_input`
@@ -510,7 +554,7 @@ Process water is recorded when used for a wet finishing application, washing, or
 - Amount rule: metered water attributable to final finishing and related cleaning for the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -525,7 +569,7 @@ Softening agent is recorded when applied to achieve the declared handle. The exa
 - Amount rule: measured commercial softening-agent formulation dosed to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
@@ -540,7 +584,7 @@ A route-specific finishing agent is recorded as one formulation only when it is 
 - Amount rule: measured quantity of one named commercial finishing formulation dosed to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_recipe`
@@ -555,7 +599,7 @@ Electricity powers finishing, drying auxiliaries, inspection, rolling, and packi
 - Amount rule: metered electricity attributable to finishing, inspection, rolling, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -570,7 +614,7 @@ Steam is recorded when supplied for finishing, drying, or indirect heating. Quan
 - Amount rule: metered or balanced steam energy attributable to finishing and drying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
@@ -585,7 +629,7 @@ Natural gas is recorded when combusted for direct heating, drying, or heat-setti
 - Amount rule: metered natural-gas energy attributable to direct heating, drying, or heat-setting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel`
@@ -600,7 +644,7 @@ The paperboard core is recorded when it leaves the plant with rolled fabric. Qua
 - Amount rule: measured paperboard core mass shipped with the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -615,7 +659,7 @@ Polyethylene film is recorded when it leaves the plant as protective packaging f
 - Amount rule: measured polyethylene film mass shipped with the declared product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -637,12 +681,14 @@ None specified as inputs.
 
 This is the specification-conforming reference product after finishing, inspection, and packing, excluding packaging mass. Quantity is obtained from calibrated final-product weighing or a verified roll mass calculation.
 
+Output measurement — measured net saleable fabric mass at the plant gate, excluding packaging.
+
 - Selected flow: Other terry towelling and similar woven terry fabrics (other than narrow fabrics) `93944c2a-106d-4c2d-9785-58ec3fc17a42`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net saleable fabric mass at the plant gate, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg of reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -659,7 +705,7 @@ Textile offcuts and rejected fabric leave the process when they cannot be includ
 - Amount rule: measured textile offcuts and rejected fabric leaving final finishing and inspection, separated by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_output`
@@ -674,7 +720,7 @@ Finishing wastewater is recorded when a wet finishing or cleaning stream leaves 
 - Amount rule: measured wastewater volume leaving finishing and attributable cleaning operations, separated by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -691,7 +737,7 @@ Volatile organic compounds are recorded when identified as relevant in the finis
 - Amount rule: measured or site-specifically calculated volatile organic compound emissions from finishing and thermal treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission`
@@ -706,7 +752,7 @@ Ammonia is recorded separately when the chemical recipe and monitoring programme
 - Amount rule: measured or site-specifically calculated ammonia emissions from finishing and associated thermal treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_air_emission`
@@ -727,18 +773,18 @@ Ammonia is recorded separately when the chemical recipe and monitoring programme
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input` | `terry_weaving` | Each named yarn input | Batch issue, return, and inventory record | row_id; material identity; supplier; lot; issued mass; returned mass; moisture basis; batch_id | Reconcile weighed issue and return records to stock movement | kg | Each production batch | Complete reporting period | All in-scope weaving lines | Sum net issued mass by row_id and batch, then normalise to conforming process output | Scale calibration; signed batch sheet; inventory reconciliation |
-| `cp_chemical_recipe` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | One named chemical formulation per row_id | Recipe, dosing, and stock record | row_id; commercial product identity; concentration; lot; dose; returned quantity; batch_id | Use automated dosing total or verified weighed addition for each formulation | kg | Each batch or recipe make-up | Complete reporting period | All in-scope sizing, wet-processing, and finishing equipment | Sum net formulation mass by row_id; do not merge formulations | Dosing calibration; recipe approval; safety data sheet; stock reconciliation |
-| `cp_electricity` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | Process electricity | Submeter and operating record | meter_id; opening; closing; process_id; batch_id; downtime; shared-load basis | Read calibrated process meter; if shared, document allocation driver | kWh | Continuous or each batch, reconciled monthly | Complete reporting period | All in-scope process equipment and attributable auxiliaries | Net meter consumption less documented exports, allocated only under Section 7 | Meter calibration; utility invoice reconciliation; allocation record |
-| `cp_thermal_energy` | `pretreatment_dyeing`; `finishing_packing` | Process steam | Steam meter or boiler balance | meter_id; steam mass or energy; pressure; condensate return; process_id; batch_id | Read process steam meter or derive from a documented measured site balance | kg steam or MJ | Continuous or each batch, reconciled monthly | Complete reporting period | All in-scope wet-processing and finishing equipment | Convert with documented measured conditions and normalise to process output | Meter calibration; boiler log; balance closure |
-| `cp_fuel` | `finishing_packing` | Natural gas for direct heating | Fuel meter and burner operating record | meter_id; opening; closing; calorific basis; equipment_id; batch_id | Read dedicated fuel meter or auditable site balance | m3 or MJ | Continuous or each batch, reconciled monthly | Complete reporting period | In-scope direct-fired drying and heat-setting equipment | Convert using documented billing or measured calorific value | Meter calibration; fuel invoice; burner log |
-| `cp_water` | `pretreatment_dyeing`; `finishing_packing` | Process water | Water meter and batch-liquor record | meter_id; opening; closing; process step; batch_id; reused volume | Read process meter or verified machine fill volumes and identify reused water | m3 | Each batch or daily, reconciled monthly | Complete reporting period | All in-scope wet-processing and finishing operations | Sum fresh make-up water by process after separately recording internal reuse | Meter calibration; water balance; batch record |
-| `cp_product_input` | `pretreatment_dyeing`; `finishing_packing` | Intermediate fabric input | Batch transfer and weighing record | row_id; product identity; batch_id; mass; moisture basis; source_process | Weigh transferred fabric or use verified roll masses | kg | Each batch transfer | Complete reporting period | All in-scope inter-process transfers | Sum by row_id and receiving process without double counting internal transfers | Scale calibration; transfer ticket; batch genealogy |
-| `cp_product_output` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | Conforming process output | Production and quality-release record | row_id; batch_id; roll_id; gross mass; packaging mass; net mass; moisture basis; grade; disposition | Weigh net fabric or verify roll length times measured mass per unit area | kg | Each roll and batch | Complete reporting period | All in-scope output and inspection stations | Sum conforming net mass; exclude packaging and rejected fabric | Scale calibration; inspection release; roll reconciliation |
-| `cp_packaging` | `finishing_packing` | Each packaging component | Packaging issue and packed-unit record | row_id; material identity; unit mass; quantity issued; returns; roll_id | Weigh component or use verified component specification and packed count | kg | Each packing batch | Complete reporting period | All in-scope packed reference product | Sum net packaging mass shipped by row_id | Specification; scale calibration; issue-return reconciliation |
-| `cp_waste_output` | `terry_weaving`; `finishing_packing` | Each named solid waste | Segregated waste weighing and destination record | row_id; waste identity; container tare; gross mass; destination; manifest_id; batch_id | Weigh each segregated waste stream net of tare | kg | Each collection event | Complete reporting period | All in-scope production and inspection areas | Sum net mass by row_id and destination | Scale calibration; waste manifest; contractor receipt |
-| `cp_wastewater` | `pretreatment_dyeing`; `finishing_packing` | Wastewater leaving a process | Flow meter, routing, and monitoring record | row_id; meter_id; volume; origin process; destination; sampling_id; batch_id | Meter discharge and preserve separately managed stream identity | m3 | Continuous or each discharge event | Complete reporting period | All in-scope wet-process and finishing outlets | Sum by row_id, origin, and destination; do not combine routes before disclosure | Meter calibration; water balance; treatment or discharge record |
-| `cp_air_emission` | `terry_weaving`; `finishing_packing` | One named direct air emission per row_id | Stack or diffuse-emission monitoring record | row_id; emission point; measured concentration; gas flow; duration; method; batch_id | Use direct measurement where available; otherwise calculate from site-specific activity data and a documented factor | kg | At the applicable monitoring frequency and for material process changes | Representative of complete reporting period | All relevant in-scope emission points | Calculate mass emission by row_id and aggregate only after retaining point-level evidence | Laboratory report; method and calibration record; activity-factor trace |
+| `cp_material_input` | `terry_weaving` | Each named yarn input | Batch issue, return, and inventory record | row_id; material identity; supplier; lot; issued mass; returned mass; moisture basis; batch_id | Reconcile weighed issue and return records to stock movement. Sum net issued mass by row_id and batch, then normalise to conforming process output | kg | Each production batch | Complete reporting period | All in-scope weaving lines | per 1 kg reference flow | Scale calibration; signed batch sheet; inventory reconciliation |
+| `cp_chemical_recipe` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | One named chemical formulation per row_id | Recipe, dosing, and stock record | row_id; commercial product identity; concentration; lot; dose; returned quantity; batch_id | Use automated dosing total or verified weighed addition for each formulation. Sum net formulation mass by row_id; do not merge formulations | kg | Each batch or recipe make-up | Complete reporting period | All in-scope sizing, wet-processing, and finishing equipment | per 1 kg reference flow | Dosing calibration; recipe approval; safety data sheet; stock reconciliation |
+| `cp_electricity` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | Process electricity | Submeter and operating record | meter_id; opening; closing; process_id; batch_id; downtime; shared-load basis | Read calibrated process meter; if shared, document allocation driver. Net meter consumption less documented exports, allocated only under Section 7 | kWh | Continuous or each batch, reconciled monthly | Complete reporting period | All in-scope process equipment and attributable auxiliaries | per 1 kg reference flow | Meter calibration; utility invoice reconciliation; allocation record |
+| `cp_thermal_energy` | `pretreatment_dyeing`; `finishing_packing` | Process steam | Steam meter or boiler balance | meter_id; steam mass or energy; pressure; condensate return; process_id; batch_id | Read process steam meter or derive from a documented measured site balance. Convert with documented measured conditions and normalise to process output | kg steam or MJ | Continuous or each batch, reconciled monthly | Complete reporting period | All in-scope wet-processing and finishing equipment | per 1 kg reference flow | Meter calibration; boiler log; balance closure |
+| `cp_fuel` | `finishing_packing` | Natural gas for direct heating | Fuel meter and burner operating record | meter_id; opening; closing; calorific basis; equipment_id; batch_id | Read dedicated fuel meter or auditable site balance. Convert using documented billing or measured calorific value | m3 or MJ | Continuous or each batch, reconciled monthly | Complete reporting period | In-scope direct-fired drying and heat-setting equipment | per 1 kg reference flow | Meter calibration; fuel invoice; burner log |
+| `cp_water` | `pretreatment_dyeing`; `finishing_packing` | Process water | Water meter and batch-liquor record | meter_id; opening; closing; process step; batch_id; reused volume | Read process meter or verified machine fill volumes and identify reused water. Sum fresh make-up water by process after separately recording internal reuse | m3 | Each batch or daily, reconciled monthly | Complete reporting period | All in-scope wet-processing and finishing operations | per 1 kg reference flow | Meter calibration; water balance; batch record |
+| `cp_product_input` | `pretreatment_dyeing`; `finishing_packing` | Intermediate fabric input | Batch transfer and weighing record | row_id; product identity; batch_id; mass; moisture basis; source_process | Weigh transferred fabric or use verified roll masses. Sum by row_id and receiving process without double counting internal transfers | kg | Each batch transfer | Complete reporting period | All in-scope inter-process transfers | per 1 kg reference flow | Scale calibration; transfer ticket; batch genealogy |
+| `cp_product_output` | `terry_weaving`; `pretreatment_dyeing`; `finishing_packing` | Conforming process output | Production and quality-release record | row_id; batch_id; roll_id; gross mass; packaging mass; net mass; moisture basis; grade; disposition | Weigh net fabric or verify roll length times measured mass per unit area. Sum conforming net mass; exclude packaging and rejected fabric | kg | Each roll and batch | Complete reporting period | All in-scope output and inspection stations | per 1 kg reference flow | Scale calibration; inspection release; roll reconciliation |
+| `cp_packaging` | `finishing_packing` | Each packaging component | Packaging issue and packed-unit record | row_id; material identity; unit mass; quantity issued; returns; roll_id | Weigh component or use verified component specification and packed count. Sum net packaging mass shipped by row_id | kg | Each packing batch | Complete reporting period | All in-scope packed reference product | per 1 kg reference flow | Specification; scale calibration; issue-return reconciliation |
+| `cp_waste_output` | `terry_weaving`; `finishing_packing` | Each named solid waste | Segregated waste weighing and destination record | row_id; waste identity; container tare; gross mass; destination; manifest_id; batch_id | Weigh each segregated waste stream net of tare. Sum net mass by row_id and destination | kg | Each collection event | Complete reporting period | All in-scope production and inspection areas | per 1 kg reference flow | Scale calibration; waste manifest; contractor receipt |
+| `cp_wastewater` | `pretreatment_dyeing`; `finishing_packing` | Wastewater leaving a process | Flow meter, routing, and monitoring record | row_id; meter_id; volume; origin process; destination; sampling_id; batch_id | Meter discharge and preserve separately managed stream identity. Sum by row_id, origin, and destination; do not combine routes before disclosure | m3 | Continuous or each discharge event | Complete reporting period | All in-scope wet-process and finishing outlets | per 1 kg reference flow | Meter calibration; water balance; treatment or discharge record |
+| `cp_air_emission` | `terry_weaving`; `finishing_packing` | One named direct air emission per row_id | Stack or diffuse-emission monitoring record | row_id; emission point; measured concentration; gas flow; duration; method; batch_id | Use direct measurement where available; otherwise calculate from site-specific activity data and a documented factor. Calculate mass emission by row_id and aggregate only after retaining point-level evidence | kg | At the applicable monitoring frequency and for material process changes | Representative of complete reporting period | All relevant in-scope emission points | per 1 kg reference flow | Laboratory report; method and calibration record; activity-factor trace |
 
 ### Calculation Rules
 
@@ -749,6 +795,7 @@ Ammonia is recorded separately when the chemical recipe and monitoring programme
 | `calc_area_to_mass` | Area-only fabric records | Multiply measured fabric area by batch-specific measured mass per unit area, then convert to kg with the measurement basis documented. | Fabric area; measured mass per unit area | Fabric mass | `eu-pef-2021` |
 | `calc_water_balance` | Wet processing and finishing | Reconcile water input, internal reuse, wastewater output, retained water, evaporation, and documented losses for the same process and period; investigate unexplained imbalance. | Metered water and wastewater; reuse; process records | Audited process water balance | `eu-textiles-bat-2022` |
 | `calc_mass_reconciliation` | Yarn-to-fabric and final finishing | Reconcile input fabric and material mass to conforming output, waste, retained process material, and documented moisture-basis change without using the reconciliation to invent missing exchanges. | Material inputs; product outputs; waste; moisture records | Audited process mass reconciliation | `eu-textiles-bat-2022`; `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net seed mass, excluding secondary and tertiary transport packaging"
   how_well: "Meets the lot specification and applicable scheme for identity, varietal and analytical purity, germination, moisture, health, treatment, packaging, sealing, and labelling"
   how_long_or_cycle: "One declared multiplication and conditioning campaign, including storage up to dispatch; storage duration is reported"
-  reference_flow_link: "Output of treatment_testing_packaging_storage; the related TianGong generic conditioning process c1933b4e-86c6-4282-a27f-a06bf7ce85f7 may be used only as an identity reference after maize-seed scope and exchanges are verified"
+  reference_flow_link: "saleable_maize_seed"
 system_boundary:
   rules:
     - rule_id: system_boundary_multiplication_cycle
@@ -57,7 +57,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Prefer a dataset matching geography, parent or source-seed class, treatment status, production year, and declared scheme. If unavailable, use the closest reviewed seed dataset and disclose the proxy, temporal gap, geography, and sensitivity."
   disclosure: "Report the starting seed class and generation, supplier or producing site, lot, upstream dataset or proxy, allocation method, included field and conditioning stages, excluded stages, storage duration, and any estimate used because primary records were unavailable."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Corn Seeds"
     uuid: "23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6"
@@ -165,13 +165,13 @@ process_inventory:
           flow_ref:
             uuid: "23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record parent, pre-basic, basic, or other authorised source seed that establishes the multiplication crop. Preserve variety or hybrid, parental line, generation, lot, treatment, moisture, and upstream-dataset identity."
+          description: "Record parent, pre-basic, basic, or other authorised source seed that establishes the multiplication crop. Preserve variety or hybrid, parental line, generation, lot, treatment, moisture, and upstream-dataset identity. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured source-seed mass issued to the declared fields"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -191,13 +191,13 @@ process_inventory:
           name: "Fertiliser or organic amendment product selected for the actual formulation"
           flow_type: "product"
           property_unit: "Mass / kg product and kg nutrient"
-          description: "Record each product separately with formulation, quantity, nutrient composition, application date, field, and application method. Do not treat nutrient mass as formulated-product mass."
+          description: "Record each product separately with formulation, quantity, nutrient composition, application date, field, and application method. Do not treat nutrient mass as formulated-product mass. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured purchases adjusted for opening stock, closing stock, transfers, and returned material, reconciled to field application logs"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -217,13 +217,13 @@ process_inventory:
           name: "Crop-protection product selected for the actual formulation"
           flow_type: "product"
           property_unit: "Mass / kg formulated product and kg active ingredient"
-          description: "Record each formulated herbicide, insecticide, fungicide, desiccant, or biological control product actually applied, including active ingredient fraction and treated area."
+          description: "Record each formulated herbicide, insecticide, fungicide, desiccant, or biological control product actually applied, including active ingredient fraction and treated area. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured issued quantity reconciled to application and return records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -243,13 +243,13 @@ process_inventory:
           name: "Actual fuel products and electricity supply mix"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / MJ, kg, L, or kWh as recorded"
-          description: "Record fuel by type and metered electricity used for land preparation, sowing, irrigation pumping, field operations, genetic-purity work, and harvest. Labour travel is included only when the study scope requires it and must be separate."
+          description: "Record fuel by type and metered electricity used for land preparation, sowing, irrigation pumping, field operations, genetic-purity work, and harvest. Labour travel is included only when the study scope requires it and must be separate. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "meter, invoice, tank, and equipment logs allocated to the declared seed fields"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -269,13 +269,13 @@ process_inventory:
           name: "Irrigation water supply selected for the actual source and treatment state"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record water delivered as a technosphere product when a water-supply or irrigation-service dataset crosses the foreground boundary. Do not duplicate the same volume as elementary abstraction."
+          description: "Record water delivered as a technosphere product when a water-supply or irrigation-service dataset crosses the foreground boundary. Do not duplicate the same volume as elementary abstraction. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "metered or calculated delivered irrigation volume by field"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -298,13 +298,13 @@ process_inventory:
           name: "Water, selected environmental source and compartment"
           flow_type: "elementary"
           property_unit: "Volume / m3"
-          description: "Record irrigation water withdrawn directly from the environment by source and compartment. Use this row instead of supplied-water product flow for the same volume unless both represent distinct stages."
+          description: "Record irrigation water withdrawn directly from the environment by source and compartment. Use this row instead of supplied-water product flow for the same volume unless both represent distinct stages. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "metered or pump-runtime-derived abstraction minus separately recorded non-field delivery losses when those losses cross a different boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -326,13 +326,13 @@ process_inventory:
           name: "Harvested maize seed crop, route-specific intermediate product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record the wet mass leaving the seed field, distinguishing ears, shelled seed, and any separately marketed non-seed maize. Link the lot to field and harvest records."
+          description: "Record the wet mass leaving the seed field, distinguishing ears, shelled seed, and any separately marketed non-seed maize. Link the lot to field and harvest records. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "calibrated scale or reconciled container mass at field dispatch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -352,13 +352,13 @@ process_inventory:
           name: "Actual non-seed maize product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record separately marketed male-row grain, downgraded grain, or other usable maize only when it leaves the system as a product with an evidenced use. Otherwise classify it by actual waste or residue fate."
+          description: "Record separately marketed male-row grain, downgraded grain, or other usable maize only when it leaves the system as a product with an evidenced use. Otherwise classify it by actual waste or residue fate. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured mass by destination and product grade"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -371,13 +371,13 @@ process_inventory:
           name: "Agricultural residue or waste selected for the actual fate"
           flow_type: "waste"
           property_unit: "Mass / kg dry matter or kg wet mass with moisture"
-          description: "Record rogued plants, tassels, cobs, stalks, and other removed material by mass or an approved residue model, moisture, and actual fate. Material left on field remains within the managed-soil model and is not an avoided product."
+          description: "Record rogued plants, tassels, cobs, stalks, and other removed material by mass or an approved residue model, moisture, and actual fate. Material left on field remains within the managed-soil model and is not an avoided product. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured or field-sampling-derived quantity by fate"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -398,13 +398,13 @@ process_inventory:
           name: "Nitrous oxide to air, agricultural soil compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg N2O"
-          description: "Calculate direct and indirect N2O from recorded synthetic and organic N inputs, returned crop-residue N, volatilisation, leaching and runoff conditions, and soil-organic-matter mineralisation where applicable. Prefer valid national or site-specific Tier 2 or Tier 3 factors; otherwise use the applicable IPCC method and disclose every factor."
+          description: "Calculate direct and indirect N2O from recorded synthetic and organic N inputs, returned crop-residue N, volatilisation, leaching and runoff conditions, and soil-organic-matter mineralisation where applicable. Prefer valid national or site-specific Tier 2 or Tier 3 factors; otherwise use the applicable IPCC method and disclose every factor. Calculation — calc_managed_soil_n2o. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
-            expression: "calc_managed_soil_n2o"
+            expression: "Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -424,13 +424,13 @@ process_inventory:
           name: "Carbon dioxide, fossil or biogenic classification required by the selected method"
           flow_type: "elementary"
           property_unit: "Mass / kg CO2"
-          description: "Include where lime, dolomite, or urea is applied and the selected study method requires field CO2. Do not duplicate upstream fertiliser-production emissions."
+          description: "Include where lime, dolomite, or urea is applied and the selected study method requires field CO2. Do not duplicate upstream fertiliser-production emissions. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "calculate from recorded material and the applicable IPCC or national factor; zero only when records prove no applicable material was used"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -446,13 +446,13 @@ process_inventory:
           name: "Freight transport service for the actual mode and geography"
           flow_type: "product"
           property_unit: "Transport work / tkm"
-          description: "Record each route, vehicle or mode, payload, distance, empty return assumption, and transported wet mass. Exclude this row only when field and conditioning operations are demonstrably co-located and transport energy is already captured elsewhere."
+          description: "Record each route, vehicle or mode, payload, distance, empty return assumption, and transported wet mass. Exclude this row only when field and conditioning operations are demonstrably co-located and transport energy is already captured elsewhere. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "transported tonnes x loaded distance, with empty return modelled separately when applicable"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "calculated_from_collection"
@@ -478,13 +478,13 @@ process_inventory:
           name: "Harvested maize seed crop, route-specific intermediate product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record the received mass and moisture for transport reconciliation; this is the same lot as field output adjusted only for evidenced in-transit losses or moisture change."
+          description: "Record the received mass and moisture for transport reconciliation; this is the same lot as field output adjusted only for evidenced in-transit losses or moisture change. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "receiving-scale mass reconciled to field dispatch mass"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -504,13 +504,13 @@ process_inventory:
           name: "Harvested maize seed crop, route-specific intermediate product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record lot identity, received form, mass, moisture, impurities, and inventory location before processing. Keep lots segregated or document controlled commingling."
+          description: "Record lot identity, received form, mass, moisture, impurities, and inventory location before processing. Keep lots segregated or document controlled commingling. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "calibrated receiving-scale mass by lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -522,14 +522,14 @@ process_inventory:
           name: "Electricity supply mix for the conditioning site"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Include electricity for receiving, conveying, drying auxiliaries, shelling, cleaning, grading, dust control, and compressed air."
+          description: "Include electricity for receiving, conveying, drying auxiliaries, shelling, cleaning, grading, dust control, and compressed air. Source basis — per 1,000 kg clean graded seed output."
           amount:
             expression: "submetered consumption or facility meter allocated by documented equipment time or throughput"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg clean graded seed output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_energy
@@ -548,14 +548,14 @@ process_inventory:
           name: "Actual fuel or heat supply"
           flow_type: "product"
           property_unit: "Energy, mass, or volume / MJ, kg, L, or kWh as recorded"
-          description: "Include purchased fuel or heat used to reduce seed moisture. Record inlet and outlet moisture and protect seed viability by documenting temperature and residence-time controls (fao-seeds-toolkit-processing-2018; fao-seeds-toolkit-quality-2018)."
+          description: "Include purchased fuel or heat used to reduce seed moisture. Record inlet and outlet moisture and protect seed viability by documenting temperature and residence-time controls (fao-seeds-toolkit-processing-2018; fao-seeds-toolkit-quality-2018). Source basis — per 1,000 kg clean graded seed output."
           amount:
             expression: "metered or purchase-and-stock-reconciled drying energy by lot or campaign"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg clean graded seed output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_energy
@@ -580,13 +580,13 @@ process_inventory:
           name: "Clean graded maize seed, route-specific intermediate product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record clean seed mass, moisture, grade, and lot after drying, shelling, cleaning, and grading. This intermediate remains linked to the incoming field lot or documented blend."
+          description: "Record clean seed mass, moisture, grade, and lot after drying, shelling, cleaning, and grading. This intermediate remains linked to the incoming field lot or documented blend. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "calibrated scale and inventory reconciliation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -599,14 +599,14 @@ process_inventory:
           name: "Seed-conditioning residue or waste selected for the actual fate"
           flow_type: "waste"
           property_unit: "Mass / kg at measured moisture where relevant"
-          description: "Record husk, cob, dust, broken seed, undersize or oversize fractions, foreign material, and off-specification seed by measured mass and actual destination. A marketed by-product is reclassified as a product output and handled under allocation rules."
+          description: "Record husk, cob, dust, broken seed, undersize or oversize fractions, foreign material, and off-specification seed by measured mass and actual destination. A marketed by-product is reclassified as a product output and handled under allocation rules. Source basis — per 1,000 kg clean graded seed output."
           amount:
             expression: "measured container or destination mass reconciled with the conditioning mass balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg clean graded seed output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_conditioning_mass_balance
@@ -626,14 +626,14 @@ process_inventory:
           name: "Particulate matter to air, size fraction and compartment selected for the measurement method"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or method-modelled particulate releases after dust collection. Captured dust belongs in conditioning_rejects and must not also be emitted here."
+          description: "Record measured or method-modelled particulate releases after dust collection. Captured dust belongs in conditioning_rejects and must not also be emitted here. Source basis — per 1,000 kg clean graded seed output."
           amount:
             expression: "stack or workplace-exhaust measurement, approved factor, or zero with documented fully closed recovery and mass-balance evidence"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg clean graded seed output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_conditioning_mass_balance
@@ -648,13 +648,13 @@ process_inventory:
           name: "Clean graded maize seed, route-specific intermediate product"
           flow_type: "product"
           property_unit: "Mass / kg at measured moisture"
-          description: "Record the lot mass and moisture entering treatment or, for untreated seed, entering testing and packaging."
+          description: "Record the lot mass and moisture entering treatment or, for untreated seed, entering testing and packaging. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "calibrated scale and inventory reconciliation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -666,14 +666,14 @@ process_inventory:
           name: "Actual treatment, colourant, inoculant, polymer, or coating product"
           flow_type: "product"
           property_unit: "Mass / kg formulated product and kg active ingredient"
-          description: "Include only products actually applied. Record formulation, active ingredient, carrier water, application rate, batch, treated mass, and retained safety or regulatory documentation; untreated seed records zero with evidence."
+          description: "Include only products actually applied. Record formulation, active ingredient, carrier water, application rate, batch, treated mass, and retained safety or regulatory documentation; untreated seed records zero with evidence. Source basis — per 1,000 kg treated saleable maize seed."
           amount:
             expression: "issued quantity minus returns and residual stock, reconciled to applicator records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg treated saleable maize seed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_and_packaging_inputs
@@ -692,13 +692,13 @@ process_inventory:
           name: "Actual packaging material by material and format"
           flow_type: "product"
           property_unit: "Mass and item count / kg and item"
-          description: "Record bags, liners, tags, seals, and other packaging delivered with the seed. Pallets and secondary or tertiary packaging remain inventory inputs but are excluded from reference-product mass."
+          description: "Record bags, liners, tags, seals, and other packaging delivered with the seed. Pallets and secondary or tertiary packaging remain inventory inputs but are excluded from reference-product mass. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "packaging issued minus returns and unused stock, reconciled to packed units"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -718,13 +718,13 @@ process_inventory:
           name: "Electricity supply mix for the final-preparation site"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Include treatment, coating, testing, packing, ventilation, climate control, lighting allocated to storage, and dispatch handling."
+          description: "Include treatment, coating, testing, packing, ventilation, climate control, lighting allocated to storage, and dispatch handling. Source basis — per 1,000 kg saleable maize seed and declared storage duration."
           amount:
             expression: "submetered consumption or facility meter allocated by documented operating time, floor area, or throughput"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed and declared storage duration"
+              text: "per 1000 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -752,13 +752,13 @@ process_inventory:
           flow_ref:
             uuid: "23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. It must be linked to the declared lot and the quality-test, treatment, packaging, storage, and dispatch records."
+          description: "This is the quantitative reference output. It must be linked to the declared lot and the quality-test, treatment, packaging, storage, and dispatch records. Output measurement — set to 1,000 kg after calc_normalize_reference_output using measured net saleable output. Source basis — 1,000 kg net saleable maize seed at dispatch."
           amount:
-            expression: "set to 1,000 kg after calc_normalize_reference_output using measured net saleable output"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "not_applicable"
             basis:
-              text: "1,000 kg net saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -771,13 +771,13 @@ process_inventory:
           name: "Seed or packaging waste selected for the actual fate"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record destructive test samples, spilled seed, off-specification lots or fractions, residual treatment mix, and packaging waste by actual fate. Returned or reprocessed seed remains a visible internal flow and is not automatically waste."
+          description: "Record destructive test samples, spilled seed, off-specification lots or fractions, residual treatment mix, and packaging waste by actual fate. Returned or reprocessed seed remains a visible internal flow and is not automatically waste. Source basis — per 1,000 kg saleable maize seed at dispatch."
           amount:
             expression: "measured sample, reject, spill, residual, and waste mass reconciled to final inventory"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg saleable maize seed at dispatch"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -832,132 +832,132 @@ dataset_production:
       flow_role: "source seed and lot identity"
       record_type: "purchase, certificate, issue, and sowing records"
       raw_fields: "supplier; lot; species; variety or hybrid; parental line; generation or class; scheme; treatment; mass; moisture; field; sowing date; upstream dataset"
-      collection_method: "reconcile received, issued, returned, and sown quantities to field maps"
+      collection_method: "reconcile received, issued, returned, and sown quantities to field maps. sum source-seed mass by lot and field; retain identity without blending unlike classes"
       unit: "kg and % moisture"
       frequency: "each lot and field"
       temporal_coverage: "full declared multiplication campaign"
       site_scope: "all included seed fields"
-      aggregation_rule: "sum source-seed mass by lot and field; retain identity without blending unlike classes"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier record; certificate or quality declaration; calibrated scale; field map; reconciliation"
     - protocol_id: cp_field_material_inputs
       process_id: "seed_crop_production"
       flow_role: "fertiliser, amendment, and crop-protection inputs"
       record_type: "invoice, stock, formulation, and application records"
       raw_fields: "product; formulation; active ingredient or nutrient fraction; quantity; stock movement; field; treated area; date; method"
-      collection_method: "reconcile purchases and stocks to application logs"
+      collection_method: "reconcile purchases and stocks to application logs. sum by product and field, calculate nutrient or active-ingredient mass, then normalize by saleable output"
       unit: "kg product; kg nutrient; kg active ingredient; ha"
       frequency: "each application and monthly stock close"
       temporal_coverage: "full declared multiplication campaign"
       site_scope: "all included fields"
-      aggregation_rule: "sum by product and field, calculate nutrient or active-ingredient mass, then normalize by saleable output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoices; batch labels; stock ledger; calibrated applicator; field log"
     - protocol_id: cp_field_energy
       process_id: "seed_crop_production"
       flow_role: "field fuel and electricity"
       record_type: "fuel issue, invoice, meter, and equipment-hour records"
       raw_fields: "fuel type; quantity; meter reading; equipment; operation; field; date; allocation driver"
-      collection_method: "direct meter or tank record; allocate shared use by measured hours or field area with justification"
+      collection_method: "direct meter or tank record; allocate shared use by measured hours or field area with justification. sum by energy carrier and operation, preserve original units, normalize by saleable output"
       unit: "L; kg; MJ; kWh; h"
       frequency: "each operation, delivery, or meter period"
       temporal_coverage: "full declared multiplication campaign"
       site_scope: "all included fields and directly controlled equipment"
-      aggregation_rule: "sum by energy carrier and operation, preserve original units, normalize by saleable output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoices; meter calibration; tank reconciliation; equipment logs"
     - protocol_id: cp_irrigation_water
       process_id: "seed_crop_production"
       flow_role: "supplied or directly abstracted irrigation water"
       record_type: "meter, pump, source, and irrigation-event records"
       raw_fields: "source; compartment; delivered or abstracted volume; pump runtime; flow rate; field; date; loss boundary"
-      collection_method: "calibrated meter preferred; otherwise runtime x verified flow rate"
+      collection_method: "calibrated meter preferred; otherwise runtime x verified flow rate. sum by source and field; prohibit duplication between product supply and elementary abstraction"
       unit: "m3"
       frequency: "each irrigation event or meter period"
       temporal_coverage: "full irrigation season"
       site_scope: "all irrigated included fields"
-      aggregation_rule: "sum by source and field; prohibit duplication between product supply and elementary abstraction"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; pump test; water right or supplier invoice; field log"
     - protocol_id: cp_field_output_and_residues
       process_id: "seed_crop_production"
       flow_role: "harvested seed crop, co-products, rejects, and residues"
       record_type: "scale, container, field-sampling, moisture, and destination records"
       raw_fields: "field; lot; output type; wet mass; moisture; dry matter; destination; date"
-      collection_method: "calibrated scale; approved stratified field sampling for retained residues"
+      collection_method: "calibrated scale; approved stratified field sampling for retained residues. reconcile field output and fate by lot; convert moisture basis explicitly; normalize by saleable output"
       unit: "kg wet; kg dry matter; % moisture"
       frequency: "each harvest load and residue survey"
       temporal_coverage: "harvest period for the full campaign"
       site_scope: "all included fields"
-      aggregation_rule: "reconcile field output and fate by lot; convert moisture basis explicitly; normalize by saleable output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale tickets; moisture tests; field sampling plan; destination receipts"
     - protocol_id: cp_field_transport
       process_id: "field_to_conditioner_transport"
       flow_role: "harvested-seed transport"
       record_type: "dispatch, receiving, route, payload, and fuel or freight records"
       raw_fields: "lot; wet mass; dispatch moisture; received mass; received moisture; origin; destination; mode; vehicle; loaded distance; empty return"
-      collection_method: "weighbridge and route records; distance from verified route"
+      collection_method: "weighbridge and route records; distance from verified route. calculate tkm by load and route; reconcile dispatch and receipt after moisture adjustment"
       unit: "kg; t; km; tkm"
       frequency: "each load"
       temporal_coverage: "all field-to-conditioning movements in campaign"
       site_scope: "all included routes"
-      aggregation_rule: "calculate tkm by load and route; reconcile dispatch and receipt after moisture adjustment"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale tickets; bill of lading; route evidence; receiving record"
     - protocol_id: cp_conditioning_mass_balance
       process_id: "conditioning_and_grading"
       flow_role: "seed input, clean output, rejects, dust, and stock change"
       record_type: "scale, moisture, bin, batch, reject, and destination records"
       raw_fields: "lot; operation; input mass and moisture; output mass and moisture; reject type; captured dust; uncaptured dust measurement; opening and closing stock"
-      collection_method: "calibrated scales and bin inventory; direct dust measurement or approved factor"
+      collection_method: "calibrated scales and bin inventory; direct dust measurement or approved factor. reconcile moisture-adjusted input = products + wastes + samples + stock change within measurement uncertainty"
       unit: "kg; % moisture"
       frequency: "each batch with campaign inventory close"
       temporal_coverage: "full conditioning campaign"
       site_scope: "all included conditioning lines and stores"
-      aggregation_rule: "reconcile moisture-adjusted input = products + wastes + samples + stock change within measurement uncertainty"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; moisture tests; batch sheets; waste receipts; dust-control records"
     - protocol_id: cp_conditioning_energy
       process_id: "conditioning_and_grading"
       flow_role: "electricity, fuel, and heat"
       record_type: "meter, invoice, fuel stock, dryer, and equipment-hour records"
       raw_fields: "carrier; quantity; meter period; dryer inlet and outlet moisture; temperature; runtime; throughput; allocation driver"
-      collection_method: "submeter preferred; otherwise documented allocation of facility meter or fuel stock"
+      collection_method: "submeter preferred; otherwise documented allocation of facility meter or fuel stock. sum by carrier; allocate shared energy by causal measured driver; normalize to clean graded seed"
       unit: "kWh; MJ; kg; L; h"
       frequency: "each batch, delivery, or meter period"
       temporal_coverage: "full conditioning campaign"
       site_scope: "all included conditioning equipment"
-      aggregation_rule: "sum by carrier; allocate shared energy by causal measured driver; normalize to clean graded seed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice; fuel reconciliation; dryer log; equipment runtime"
     - protocol_id: cp_treatment_and_packaging_inputs
       process_id: "treatment_testing_packaging_storage"
       flow_role: "treatment, coating, packaging, and label inputs"
       record_type: "formulation, batch, issue, return, bill-of-material, and packed-unit records"
       raw_fields: "product; active fraction; issued and returned quantity; treated mass; packaging material; item mass; item count; lot"
-      collection_method: "reconcile stock movement to applicator and packing records"
+      collection_method: "reconcile stock movement to applicator and packing records. sum by material and lot; calculate application rate; normalize by saleable output"
       unit: "kg product; kg active ingredient; kg packaging; item"
       frequency: "each treatment and packing batch"
       temporal_coverage: "full final-preparation campaign"
       site_scope: "all included treatment and packing lines"
-      aggregation_rule: "sum by material and lot; calculate application rate; normalize by saleable output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "product label; batch certificate; calibrated applicator; stock ledger; packaging specification"
     - protocol_id: cp_final_energy_and_storage
       process_id: "treatment_testing_packaging_storage"
       flow_role: "treatment, testing, packing, storage, and dispatch energy"
       record_type: "submeter, facility meter, equipment runtime, occupancy, temperature, and inventory records"
       raw_fields: "carrier; meter period; equipment; runtime; stored mass; floor area; storage start and dispatch date; temperature-control status"
-      collection_method: "submeter preferred; otherwise documented causal allocation"
+      collection_method: "submeter preferred; otherwise documented causal allocation. allocate shared energy by measured equipment time, throughput, or mass-days; disclose driver"
       unit: "kWh; MJ; kg; L; day"
       frequency: "meter period and each lot dispatch"
       temporal_coverage: "from final preparation through dispatch"
       site_scope: "all included final-preparation and storage areas"
-      aggregation_rule: "allocate shared energy by measured equipment time, throughput, or mass-days; disclose driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoices; equipment logs; warehouse inventory; dispatch record"
     - protocol_id: cp_final_mass_balance
       process_id: "treatment_testing_packaging_storage"
       flow_role: "saleable seed, samples, rejects, spills, returns, and stock"
       record_type: "scale, pack count, net content, sample, reject, rework, and stock records"
       raw_fields: "lot; input mass and moisture; packed units; net unit mass; saleable mass; samples; rejects; rework; opening and closing stock"
-      collection_method: "calibrated scales and package net-content checks"
+      collection_method: "calibrated scales and package net-content checks. reconcile input = saleable output + samples + rejects + stock change after documented moisture adjustment"
       unit: "kg; item; % moisture"
       frequency: "each batch and lot close"
       temporal_coverage: "full final-preparation campaign"
       site_scope: "all included final-preparation lines and stores"
-      aggregation_rule: "reconcile input = saleable output + samples + rejects + stock change after documented moisture adjustment"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; packing report; sample register; reject log; stock reconciliation"
     - protocol_id: cp_quality_tests
       process_id: "treatment_testing_packaging_storage"
@@ -1044,6 +1044,15 @@ dataset_production:
       output: "allocation factors summing to 1 for allocated products"
       source_ids:
         - eu-environmental-footprint-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_lot_traceability
       applies_to: "all seed flows"
@@ -1166,19 +1175,19 @@ data_sources:
     used_for: "Boundary completeness, upstream and secondary-data disclosure, allocation hierarchy, representativeness, data quality, exclusions, and sensitivity"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6f54204cfd7776a3b164a77220a7b449dc008ff35632302705372c6d2d8566e7"
+  source_sha256: "sha256:55402810acd3978728a4600be964872a4e6626016f07c19308f21153b7277cd1"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7294"
+    - unit_id: "normative_7332"
       family: "system_boundary"
       span:
         start:
-          offset: 7294
-          line: 62
+          offset: 7332
+          line: 64
           column: 1
         end:
-          offset: 10954
-          line: 84
+          offset: 10992
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `system_boundary_multiplication_cycle` | foreground_system_boundary | Include all directly controlled operations from receipt of authorised source seed through dispatch of saleable maize seed, including field genetic-purity operations, harvest, conditioning, testing, packaging, and storage. | `fao-seeds-toolkit-processing-2018`; `oecd-seed-schemes-2026` |\n| `system_boundary_upstream_inputs` | purchased_inputs | Link source seed, fertilisers, amendments, crop-protection products, fuels, electricity, water supply, treatment products, and packaging to representative upstream datasets; prevent double counting between purchased energy and direct-combustion emissions. | `eu-environmental-footprint-2021` |\n| `system_boundary_field_emissions` | managed_soil_and_field_emissions | Include direct and indirect managed-soil N2O attributable to synthetic and organic N, crop residues, and soil-organic-matter mineralisation where applicable; include CO2 from lime or urea and other material field emissions when the declared method requires them. | `ipcc-2019-managed-soils` |\n| `system_boundary_quality_and_traceability` | seed_quality_operations | Include representative sampling, testing, rejected sample mass, conditioning losses, sealing, and labelling needed to establish the saleable lot; administrative policy development and crop-breeding R&D are outside the default boundary. | `fao-seeds-toolkit-quality-2018`; `eu-cereal-seed-directive-66-402` |\n| `system_boundary_exclusions` | downstream_and_capital_goods | Exclude distribution after facility dispatch, sowing, and cultivation of the commercial maize crop. Capital goods may be excluded only with a documented materiality assessment; excluded flows and their estimated significance must be disclosed. | `eu-environmental-footprint-2021` |\n| `system_boundary_no_silent_cutoff` | completeness | Do not omit a required process, major material or energy input, reject stream, or relevant elementary flow solely because its foreground value is unavailable; use a disclosed secondary estimate or record a data gap for review. | `eu-environmental-footprint-2021` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Authorised parent, pre-basic, basic, or other source seed is received for the declared maize-seed multiplication cycle, with seed identity, generation or class, treatment status, lot, quantity, moisture, origin, and certification or quality-declaration status recorded |\n| starting_condition_role | The source seed is the recursion boundary and an upstream product input, not burden-free material |\n| product_classification_scope | CPC 3.0 code 01121 classification context; semantic scope is maize seed intended for sowing |\n| recursive_input_rule | Record same-category source seed as a visible product input. Link one representative upstream maize-seed dataset for the purchased class and stop recursive lineage expansion at that link; never delete the input or model it as zero burden. |\n| upstream_dataset_requirement | Prefer a dataset matching geography, parent or source-seed class, treatment status, production year, and declared scheme. If unavailable, use the closest reviewed seed dataset and disclose the proxy, temporal gap, geography, and sensitivity. |\n| disclosure | Report the starting seed class and generation, supplier or producing site, lot, upstream dataset or proxy, allocation method, included field and conditioning stages, excluded stages, storage duration, and any estimate used because primary records were unavailable. |\n\n"
       headings:
@@ -1197,12 +1206,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7294
-              line: 62
+              offset: 7332
+              line: 64
               column: 1
             end:
-              offset: 7315
-              line: 62
+              offset: 7353
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1217,16 +1226,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_40507"
+    - unit_id: "normative_41829"
       family: "allocation"
       span:
         start:
-          offset: 40507
-          line: 653
+          offset: 41829
+          line: 705
           column: 1
         end:
-          offset: 42596
-          line: 664
+          offset: 43918
+          line: 716
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_by_subdivision` | separately_measured_fields_lots_and_operations | Avoid allocation by subdividing field blocks, parental rows, batches, conditioning lines, storage zones, and separately metered operations whenever records allow direct assignment. | `eu-environmental-footprint-2021` |\n| `allocation_recycling_internal_flows` | reprocessed_seed_and_internal_returns | Return reprocessed seed, recovered treatment mix, and internal packaging returns to the process as explicit internal flows; do not assign an avoided-product credit without an evidenced external function. | `eu-environmental-footprint-2021` |\n| `allocation_physical_relationship` | unavoidable_joint_field_or_conditioning_burdens | When subdivision or system expansion is not practicable, allocate using an evidenced causal physical relationship. Use dry-mass allocation only when dry mass reasonably represents the shared process driver and preserve moisture measurements. | `eu-environmental-footprint-2021` |\n| `allocation_economic_fallback` | co_products_without_causal_physical_relationship | If no defensible physical relationship exists, use a documented economic relationship based on contemporaneous prices at the point of separation, report the price basis and period, and test sensitivity to price variability. | `eu-environmental-footprint-2021` |\n| `allocation_residue_fate` | residues_rejects_and_nonseed_maize | Treat material as a co-product only when it has an evidenced external function and destination. Waste treatment receives the measured waste flow; material left on field remains in the field process and is not credited as an avoided product. | `eu-environmental-footprint-2021` |\n| `allocation_disclosure` | all_multifunctional_processes | Report the selected hierarchy step, products and wastes at each separation point, quantities and moisture, allocation factors, prices or physical relationship, and sensitivity result. | `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -1245,12 +1254,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 40507
-              line: 653
+              offset: 41829
+              line: 705
               column: 1
             end:
-              offset: 40547
-              line: 653
+              offset: 41869
+              line: 705
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1265,16 +1274,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56970"
+    - unit_id: "normative_59149"
       family: "validation"
       span:
         start:
-          offset: 56970
-          line: 708
+          offset: 59149
+          line: 761
           column: 1
         end:
-          offset: 60502
-          line: 723
+          offset: 62681
+          line: 776
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_and_scope` | product_identity | Confirm *Zea mays* seed intended for sowing, CPC classification context, variety or hybrid, seed class or generation, scheme and jurisdiction, treatment status, lot, geography, production year, and conditioning site; reject food, feed, industrial, forage, silage, sweet-corn, or rejected seed scope. | `oecd-seed-schemes-2026`; `eu-cereal-seed-directive-66-402` |\n| `validate_reference_flow` | reference_product | Confirm exactly 1,000 kg net saleable `Corn Seeds` flow `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6` using Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg, at declared dispatch moisture. |  |\n| `validate_process_coverage` | foreground_system | Confirm every required process is present, each conditional operation is declared as included or not applicable with evidence, and downstream crop cultivation is excluded. | `fao-seeds-toolkit-processing-2018` |\n| `validate_recursion_boundary` | source_seed_input | Confirm same-category source seed remains a non-zero product input linked to a representative upstream dataset or disclosed proxy, with no recursive deletion or double counting. | `eu-environmental-footprint-2021` |\n| `validate_mass_balance` | field_conditioning_and_final_preparation | Confirm moisture conventions are consistent and each lot or campaign mass balance closes within combined measurement uncertainty; investigate unexplained residuals and prohibit negative wastes or stock changes used to force closure. | `fao-seeds-toolkit-processing-2018`; `fao-seeds-toolkit-quality-2018` |\n| `validate_field_emissions` | managed_soil_and_field_emissions | Confirm N inputs, residue fate, volatilisation and leaching conditions, applicable factors, 44/28 conversion, compartments, and selected IPCC or national tier are recorded; confirm lime and urea CO2 applicability and no upstream double counting. | `ipcc-2019-managed-soils` |\n| `validate_seed_quality` | saleable_lot | Confirm representative sampling and lot-specific identity, purity, germination, moisture, health, treatment, sealing, and labelling evidence satisfy the declared applicable scheme; do not apply EU or OECD thresholds outside their declared jurisdiction without justification. | `fao-seeds-toolkit-quality-2018`; `oecd-seed-schemes-2026`; `eu-cereal-seed-directive-66-402` |\n| `validate_treatment_and_packaging` | final_preparation | Confirm treatment products, active ingredients, loading, treated mass, packaging materials, storage duration, and sample or off-specification fate reconcile to stock and lot records; untreated seed must have explicit evidence. | `fao-seeds-toolkit-processing-2018` |\n| `validate_allocation` | multifunctional_processes | Confirm subdivision was attempted first, every co-product has an evidenced function and destination, allocation factors sum to 1 at each separation point, waste is not credited, and physical or economic fallback and sensitivity are disclosed. | `eu-environmental-footprint-2021` |\n| `validate_data_quality_and_estimates` | dataset_readiness | Confirm full temporal coverage, calibration, geography and technology representativeness, data-gap treatment, and uncertainty disclosure. `reasoned_estimate` ranges may screen records but may not replace required foreground amounts or become publication-critical allowed ranges without review. | `eu-environmental-footprint-2021` |\n\n"
       headings:
@@ -1293,12 +1302,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56970
-              line: 708
+              offset: 59149
+              line: 761
               column: 1
             end:
-              offset: 56992
-              line: 708
+              offset: 59171
+              line: 761
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1317,337 +1326,337 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_multiplication_cycle"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 7388
-          line: 66
+          offset: 7426
+          line: 68
           column: 1
         end:
-          offset: 7747
-          line: 66
+          offset: 7785
+          line: 68
           column: 360
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 7748
-          line: 67
+          offset: 7786
+          line: 69
           column: 1
         end:
-          offset: 8098
-          line: 67
+          offset: 8136
+          line: 69
           column: 351
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 8099
-          line: 68
+          offset: 8137
+          line: 70
           column: 1
         end:
-          offset: 8464
-          line: 68
+          offset: 8502
+          line: 70
           column: 366
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_quality_and_traceability"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 8465
-          line: 69
+          offset: 8503
+          line: 71
           column: 1
         end:
-          offset: 8845
-          line: 69
+          offset: 8883
+          line: 71
           column: 381
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 8846
-          line: 70
+          offset: 8884
+          line: 72
           column: 1
         end:
-          offset: 9191
-          line: 70
+          offset: 9229
+          line: 72
           column: 346
     - pointer: "/system_boundary/rules/5"
       rule_id: "system_boundary_no_silent_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 9192
-          line: 71
+          offset: 9230
+          line: 73
           column: 1
         end:
-          offset: 9510
-          line: 71
+          offset: 9548
+          line: 73
           column: 319
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 40620
-          line: 657
+          offset: 41942
+          line: 709
           column: 1
         end:
-          offset: 40925
-          line: 657
+          offset: 42247
+          line: 709
           column: 306
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recycling_internal_flows"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 40926
-          line: 658
+          offset: 42248
+          line: 710
           column: 1
         end:
-          offset: 41249
-          line: 658
+          offset: 42571
+          line: 710
           column: 324
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 41250
-          line: 659
+          offset: 42572
+          line: 711
           column: 1
         end:
-          offset: 41618
-          line: 659
+          offset: 42940
+          line: 711
           column: 369
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 41619
-          line: 660
+          offset: 42941
+          line: 712
           column: 1
         end:
-          offset: 41966
-          line: 660
+          offset: 43288
+          line: 712
           column: 348
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_residue_fate"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 41967
-          line: 661
+          offset: 43289
+          line: 713
           column: 1
         end:
-          offset: 42312
-          line: 661
+          offset: 43634
+          line: 713
           column: 346
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 42313
-          line: 662
+          offset: 43635
+          line: 714
           column: 1
         end:
-          offset: 42594
-          line: 662
+          offset: 43916
+          line: 714
           column: 282
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_and_scope"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 57065
-          line: 712
+          offset: 59244
+          line: 765
           column: 1
         end:
-          offset: 57481
-          line: 712
+          offset: 59660
+          line: 765
           column: 417
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 57482
-          line: 713
+          offset: 59661
+          line: 766
           column: 1
         end:
-          offset: 57775
-          line: 713
+          offset: 59954
+          line: 766
           column: 294
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 57776
-          line: 714
+          offset: 59955
+          line: 767
           column: 1
         end:
-          offset: 58039
-          line: 714
+          offset: 60218
+          line: 767
           column: 264
     - pointer: "/validation_rules/3"
       rule_id: "validate_recursion_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 58040
-          line: 715
+          offset: 60219
+          line: 768
           column: 1
         end:
-          offset: 58309
-          line: 715
+          offset: 60488
+          line: 768
           column: 270
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 58310
-          line: 716
+          offset: 60489
+          line: 769
           column: 1
         end:
-          offset: 58687
-          line: 716
+          offset: 60866
+          line: 769
           column: 378
     - pointer: "/validation_rules/5"
       rule_id: "validate_field_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 58688
-          line: 717
+          offset: 60867
+          line: 770
           column: 1
         end:
-          offset: 59029
-          line: 717
+          offset: 61208
+          line: 770
           column: 342
     - pointer: "/validation_rules/6"
       rule_id: "validate_seed_quality"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59030
-          line: 718
+          offset: 61209
+          line: 771
           column: 1
         end:
-          offset: 59445
-          line: 718
+          offset: 61624
+          line: 771
           column: 416
     - pointer: "/validation_rules/7"
       rule_id: "validate_treatment_and_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59446
-          line: 719
+          offset: 61625
+          line: 772
           column: 1
         end:
-          offset: 59771
-          line: 719
+          offset: 61950
+          line: 772
           column: 326
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 59772
-          line: 720
+          offset: 61951
+          line: 773
           column: 1
         end:
-          offset: 60106
-          line: 720
+          offset: 62285
+          line: 773
           column: 335
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality_and_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 60107
-          line: 721
+          offset: 62286
+          line: 774
           column: 1
         end:
-          offset: 60500
-          line: 721
+          offset: 62679
+          line: 774
           column: 394
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 7294
-          line: 62
+          offset: 7332
+          line: 64
           column: 1
         end:
-          offset: 7315
-          line: 62
+          offset: 7353
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7294"
+      unit_id: "normative_7332"
       source_span:
         start:
-          offset: 9538
-          line: 75
+          offset: 9576
+          line: 77
           column: 1
         end:
-          offset: 10952
-          line: 82
+          offset: 10990
+          line: 84
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_40507"
+      unit_id: "normative_41829"
       source_span:
         start:
-          offset: 40507
-          line: 653
+          offset: 41829
+          line: 705
           column: 1
         end:
-          offset: 40547
-          line: 653
+          offset: 41869
+          line: 705
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56970"
+      unit_id: "normative_59149"
       source_span:
         start:
-          offset: 56970
-          line: 708
+          offset: 59149
+          line: 761
           column: 1
         end:
-          offset: 56992
-          line: 708
+          offset: 59171
+          line: 761
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1656,5 +1665,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6f54204cfd7776a3b164a77220a7b449dc008ff35632302705372c6d2d8566e7"
-  generated_content_sha256: "sha256:a3259c6d3fa5139e707103f39d9dc047ada25dfd250a39455ab198c4a7fb8858"
+    sha256: "sha256:55402810acd3978728a4600be964872a4e6626016f07c19308f21153b7277cd1"
+  generated_content_sha256: "sha256:1d203c15b3aa30ea0fa92dfcbb951e3961396520eb225690e6d9e8ee68ad39a5"

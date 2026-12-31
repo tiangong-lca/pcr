@@ -35,11 +35,11 @@ Frozen buffalo meat, edible offal, non-edible offal, hides, blood, fat, bones, a
 | How much | 1 kg net accepted product |
 | How well | Declared buffalo species, cut, bone state, fat trim, fresh-or-chilled state, release temperature, and packaging inclusion; conforming to the producer's release specification |
 | How long or cycle | One production batch at facility-gate release; no use-stage service duration |
-| reference_flow_link | `accepted_reference_product_output` in `final_inspection_and_sale_packaging` |
+| reference_flow_link | `accepted_reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net accepted fresh or chilled buffalo meat |
+| Reference amount | 1 |
 | Reference product flow | Meat of buffalo, fresh or chilled `e96ba1cf-ce0b-4a35-ac5b-8cabebb56116` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Frozen buffalo meat, edible offal, non-edible offal, hides, blood, fat, bones, a
 | Required qualifiers | Buffalo species; carcass or cut; bone-in or boneless; fat-trim specification; fresh or chilled state; release temperature; net mass basis; packaging inclusion; facility and country; production period; batch; allocation method; co-product and waste destinations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `accepted_reference_product_output` in `final_inspection_and_sale_packaging`
+
+Quantity basis — 1 kg net accepted fresh or chilled buffalo meat
 
 ## 4. Measurement and Unit Rules
 
@@ -104,13 +108,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record Live buffalo as one separate exchange when always record the live animal crossing the slaughterhouse gate; farming and transport remain upstream. Its quantity is obtained as follows: Net live mass received from calibrated weighbridge or animal-receipt records.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Live buffalo
 - Flow property / unit: Mass / kg
 - Amount rule: Net live mass received from calibrated weighbridge or animal-receipt records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_animal_receipts`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -119,13 +125,15 @@ Record Live buffalo as one separate exchange when always record the live animal 
 
 Record Process water as one separate exchange when record only water crossing this process boundary. Its quantity is obtained as follows: Metered water attributed to lairage, slaughter, hide removal, carcass washing, and equipment rinsing.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water attributed to lairage, slaughter, hide removal, carcass washing, and equipment rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -134,13 +142,15 @@ Record Process water as one separate exchange when record only water crossing th
 
 Record Electricity as one separate exchange when record electricity used by restraining, stunning, hoisting, conveyors, pumps, and ventilation. Its quantity is obtained as follows: Submetered electricity or calculated allocation from a documented slaughter-area meter.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or calculated allocation from a documented slaughter-area meter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -149,13 +159,15 @@ Record Electricity as one separate exchange when record electricity used by rest
 
 Record Purchased steam as one separate exchange when record conditionally when purchased steam supplies process heat across the boundary. Its quantity is obtained as follows: Supplier-metered steam converted with documented pressure, condensate state, and enthalpy.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Supplier-metered steam converted with documented pressure, condensate state, and enthalpy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -164,13 +176,15 @@ Record Purchased steam as one separate exchange when record conditionally when p
 
 Record Hot water as one separate exchange when record conditionally when hot water is purchased and crosses the process boundary. Its quantity is obtained as follows: Metered supplied hot-water mass with supply and return temperatures retained.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered supplied hot-water mass with supply and return temperatures retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -179,13 +193,15 @@ Record Hot water as one separate exchange when record conditionally when hot wat
 
 Record Natural gas as one separate exchange when record conditionally when natural gas is combusted on site for in-scope heat. Its quantity is obtained as follows: Metered natural-gas energy attributed to the slaughter-area boiler or heater.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy attributed to the slaughter-area boiler or heater
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_fuel_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -194,13 +210,15 @@ Record Natural gas as one separate exchange when record conditionally when natur
 
 Record Diesel fuel as one separate exchange when record conditionally when a diesel generator actually supplies the slaughter process. Its quantity is obtained as follows: Tank issue and return balance assigned to hours serving in-scope slaughter loads.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Mass / kg
 - Amount rule: Tank issue and return balance assigned to hours serving in-scope slaughter loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_fuel_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -209,13 +227,15 @@ Record Diesel fuel as one separate exchange when record conditionally when a die
 
 Record Liquefied petroleum gas as one separate exchange when record conditionally when LPG-powered equipment handles carcasses or slaughter materials. Its quantity is obtained as follows: Cylinder or bulk-tank issue balance assigned to in-scope handling equipment.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass / kg
 - Amount rule: Cylinder or bulk-tank issue balance assigned to in-scope handling equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_fuel_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -232,13 +252,15 @@ Record Liquefied petroleum gas as one separate exchange when record conditionall
 
 Record Dressed buffalo carcass as one separate exchange when record the accepted dressed carcass as the single intermediate product transfer. Its quantity is obtained as follows: Measured accepted carcass mass transferred to evisceration and cutting.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Dressed buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted carcass mass transferred to evisceration and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -247,13 +269,15 @@ Record Dressed buffalo carcass as one separate exchange when record the accepted
 
 Record Buffalo blood as one separate exchange when record only blood collected as a separately managed co-product; otherwise classify the actual waste destination. Its quantity is obtained as follows: Measured mass collected separately for declared edible or technical use.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Buffalo blood
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass collected separately for declared edible or technical use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -262,13 +286,15 @@ Record Buffalo blood as one separate exchange when record only blood collected a
 
 Record Buffalo hide as one separate exchange when record hides leaving dressing as one separately managed co-product. Its quantity is obtained as follows: Measured hide mass transferred for further processing.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Buffalo hide
 - Flow property / unit: Mass / kg
 - Amount rule: Measured hide mass transferred for further processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -279,13 +305,15 @@ Record Buffalo hide as one separate exchange when record hides leaving dressing 
 
 Record Buffalo gut contents waste as one separate exchange when record gut contents separately from tissue residues and wastewater. Its quantity is obtained as follows: Measured container mass or calculated mass difference sent to the documented treatment destination.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Buffalo gut contents waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured container mass or calculated mass difference sent to the documented treatment destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -294,13 +322,15 @@ Record Buffalo gut contents waste as one separate exchange when record gut conte
 
 Record Non-edible buffalo slaughter tissue waste as one separate exchange when record non-edible tissue separately from blood, hide, gut contents, and cutting waste. Its quantity is obtained as follows: Measured separately collected tissue mass sent to the documented destination.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Non-edible buffalo slaughter tissue waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured separately collected tissue mass sent to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -309,13 +339,15 @@ Record Non-edible buffalo slaughter tissue waste as one separate exchange when r
 
 Record Slaughterhouse wastewater as one separate exchange when record this wastewater transfer separately from cutting and chiller wastewater. Its quantity is obtained as follows: Metered wastewater mass transferred from slaughter and dressing to wastewater treatment.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Slaughterhouse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered wastewater mass transferred from slaughter and dressing to wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -326,13 +358,15 @@ Record Slaughterhouse wastewater as one separate exchange when record this waste
 
 Record Carbon dioxide, fossil as one separate exchange when record only direct fossil carbon dioxide released from on-site natural gas, diesel, or LPG combustion. Its quantity is obtained as follows: Fuel-specific carbon balance or monitored mass attributed to in-scope combustion.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Carbon dioxide, fossil
 - Flow property / unit: Mass / kg
 - Amount rule: Fuel-specific carbon balance or monitored mass attributed to in-scope combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -341,13 +375,15 @@ Record Carbon dioxide, fossil as one separate exchange when record only direct f
 
 Record Nitrogen oxides as one separate exchange when record direct nitrogen oxides to air as one emission distinct from carbon dioxide. Its quantity is obtained as follows: Stack monitoring or fuel- and equipment-specific calculation attributed to in-scope combustion.
 
+Source basis — per 1 kg accepted dressed buffalo carcass transferred.
+
 - Selected flow: Nitrogen oxides
 - Flow property / unit: Mass / kg
 - Amount rule: Stack monitoring or fuel- and equipment-specific calculation attributed to in-scope combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted dressed buffalo carcass transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -362,13 +398,15 @@ Record Nitrogen oxides as one separate exchange when record direct nitrogen oxid
 
 Record Dressed buffalo carcass as one separate exchange when record the carcass entering evisceration and cutting as one intermediate input. Its quantity is obtained as follows: Measured carcass transfer mass received from dressing.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Dressed buffalo carcass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured carcass transfer mass received from dressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_input_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -377,13 +415,15 @@ Record Dressed buffalo carcass as one separate exchange when record the carcass 
 
 Record Process water as one separate exchange when record water supplied to this cutting process separately from slaughter and sanitation water. Its quantity is obtained as follows: Metered water attributed to carcass rinsing, cutting, deboning, and equipment rinsing.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water attributed to carcass rinsing, cutting, deboning, and equipment rinsing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -392,13 +432,15 @@ Record Process water as one separate exchange when record water supplied to this
 
 Record Electricity as one separate exchange when record electricity for saws, knives, conveyors, extraction, and room services. Its quantity is obtained as follows: Submetered electricity or calculated allocation from documented cutting-room equipment loads.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or calculated allocation from documented cutting-room equipment loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -407,13 +449,15 @@ Record Electricity as one separate exchange when record electricity for saws, kn
 
 Record Hot water as one separate exchange when record conditionally when purchased hot water crosses the cutting-process boundary. Its quantity is obtained as follows: Metered hot-water mass used within the cutting process with temperatures retained.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered hot-water mass used within the cutting process with temperatures retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -422,13 +466,15 @@ Record Hot water as one separate exchange when record conditionally when purchas
 
 Record Sodium hydroxide solution as one separate exchange when record conditionally when a sodium-hydroxide cleaner is used in this process. Its quantity is obtained as follows: Chemical issue mass corrected for returned stock and solution concentration.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Sodium hydroxide solution
 - Flow property / unit: Mass / kg
 - Amount rule: Chemical issue mass corrected for returned stock and solution concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_chemical_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -437,13 +483,15 @@ Record Sodium hydroxide solution as one separate exchange when record conditiona
 
 Record Peracetic acid solution as one separate exchange when record conditionally when peracetic acid is the documented disinfectant. Its quantity is obtained as follows: Chemical issue mass corrected for returned stock and active concentration.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Peracetic acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: Chemical issue mass corrected for returned stock and active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_chemical_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -460,13 +508,15 @@ Record Peracetic acid solution as one separate exchange when record conditionall
 
 Record Fresh buffalo meat before chilling as one separate exchange when record the declared bone-in or boneless meat cuts before chilling as one intermediate output. Its quantity is obtained as follows: Measured accepted meat mass transferred to chilling.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Fresh buffalo meat before chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted meat mass transferred to chilling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -475,13 +525,15 @@ Record Fresh buffalo meat before chilling as one separate exchange when record t
 
 Record Buffalo liver, edible as one separate exchange when record edible liver separately as a co-product and never include it in the CPC 21112 reference meat output. Its quantity is obtained as follows: Measured liver mass separately accepted for food use.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Buffalo liver, edible
 - Flow property / unit: Mass / kg
 - Amount rule: Measured liver mass separately accepted for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -490,13 +542,15 @@ Record Buffalo liver, edible as one separate exchange when record edible liver s
 
 Record Buffalo heart, edible as one separate exchange when record edible heart separately as a co-product and exclude it from the reference meat mass. Its quantity is obtained as follows: Measured heart mass separately accepted for food use.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Buffalo heart, edible
 - Flow property / unit: Mass / kg
 - Amount rule: Measured heart mass separately accepted for food use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -505,13 +559,15 @@ Record Buffalo heart, edible as one separate exchange when record edible heart s
 
 Record Buffalo fat as one separate exchange when record separated fat as one co-product when it has a documented further use. Its quantity is obtained as follows: Measured separately collected fat mass transferred for food or technical processing.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Buffalo fat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured separately collected fat mass transferred for food or technical processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -520,13 +576,15 @@ Record Buffalo fat as one separate exchange when record separated fat as one co-
 
 Record Buffalo bones as one separate exchange when record bones as one separately managed co-product when a further-use destination is documented. Its quantity is obtained as follows: Measured separately collected bone mass transferred for further processing.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Buffalo bones
 - Flow property / unit: Mass / kg
 - Amount rule: Measured separately collected bone mass transferred for further processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_output_mass_balance`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -537,13 +595,15 @@ Record Buffalo bones as one separate exchange when record bones as one separatel
 
 Record Non-edible buffalo cutting tissue waste as one separate exchange when record this cutting residue separately from edible organs, fat, bones, and rejected meat. Its quantity is obtained as follows: Measured tissue residue mass sent to the documented treatment destination.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Non-edible buffalo cutting tissue waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured tissue residue mass sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -552,13 +612,15 @@ Record Non-edible buffalo cutting tissue waste as one separate exchange when rec
 
 Record Meat cutting wastewater as one separate exchange when record cutting wastewater separately from slaughter and chiller wastewater. Its quantity is obtained as follows: Metered wastewater mass transferred from cutting and deboning to treatment.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Meat cutting wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered wastewater mass transferred from cutting and deboning to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -567,13 +629,15 @@ Record Meat cutting wastewater as one separate exchange when record cutting wast
 
 Record Rejected buffalo meat waste as one separate exchange when record rejected meat separately from routine trim and non-edible tissue. Its quantity is obtained as follows: Measured rejected meat mass by disposition code.
 
+Source basis — per 1 kg accepted buffalo meat before chilling.
+
 - Selected flow: Rejected buffalo meat waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected meat mass by disposition code
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted buffalo meat before chilling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -590,13 +654,15 @@ Record Rejected buffalo meat waste as one separate exchange when record rejected
 
 Record Fresh buffalo meat before chilling as one separate exchange when record the meat transfer entering chilling as one product input. Its quantity is obtained as follows: Measured accepted transfer mass entering the chilling system.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Fresh buffalo meat before chilling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass entering the chilling system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_product_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -605,13 +671,15 @@ Record Fresh buffalo meat before chilling as one separate exchange when record t
 
 Record Electricity as one separate exchange when record refrigeration electricity separately from slaughter, cutting, wastewater, and packaging electricity. Its quantity is obtained as follows: Submetered electricity or calculated allocation from compressor, fan, pump, and cold-room loads.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or calculated allocation from compressor, fan, pump, and cold-room loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chilling_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -620,13 +688,15 @@ Record Electricity as one separate exchange when record refrigeration electricit
 
 Record Ammonia as one separate exchange when record conditionally only when the in-scope refrigeration system uses R717 ammonia and receives a recharge. Its quantity is obtained as follows: Measured maintenance recharge assigned to the refrigeration system and reporting period.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass / kg
 - Amount rule: Measured maintenance recharge assigned to the refrigeration system and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -635,13 +705,15 @@ Record Ammonia as one separate exchange when record conditionally only when the 
 
 Record Process water as one separate exchange when record only water supplied to chilling and cold-storage equipment. Its quantity is obtained as follows: Metered water attributed to in-scope chilling, glazing if applicable, and defrosting.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water attributed to in-scope chilling, glazing if applicable, and defrosting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_utility_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -658,13 +730,15 @@ Record Process water as one separate exchange when record only water supplied to
 
 Record Chilled buffalo meat as one separate exchange when record only accepted buffalo meat in the declared fresh or chilled state; frozen meat is excluded. Its quantity is obtained as follows: Measured net accepted meat mass released from chilling to final inspection or packaging.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Chilled buffalo meat
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net accepted meat mass released from chilling to final inspection or packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_product_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -675,13 +749,15 @@ Record Chilled buffalo meat as one separate exchange when record only accepted b
 
 Record Chiller defrost wastewater as one separate exchange when record defrost wastewater separately from slaughter and cutting wastewater. Its quantity is obtained as follows: Metered defrost wastewater mass transferred to treatment.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Chiller defrost wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered defrost wastewater mass transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -690,13 +766,15 @@ Record Chiller defrost wastewater as one separate exchange when record defrost w
 
 Record Spoiled buffalo meat waste as one separate exchange when record cold-storage spoilage separately from cutting rejects and packaging rejects. Its quantity is obtained as follows: Measured spoiled or temperature-deviated meat mass by disposition record.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Spoiled buffalo meat waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured spoiled or temperature-deviated meat mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling_waste_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -707,13 +785,15 @@ Record Spoiled buffalo meat waste as one separate exchange when record cold-stor
 
 Record Ammonia as one separate exchange when record direct ammonia release only when monitoring or a verified balance demonstrates a loss; input presence alone is insufficient. Its quantity is obtained as follows: Leak monitoring or verified refrigerant inventory balance assigned to the reporting period.
 
+Source basis — per 1 kg accepted chilled buffalo meat transferred.
+
 - Selected flow: Ammonia
 - Flow property / unit: Mass / kg
 - Amount rule: Leak monitoring or verified refrigerant inventory balance assigned to the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted chilled buffalo meat transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -728,13 +808,15 @@ Record Ammonia as one separate exchange when record direct ammonia release only 
 
 Record Electricity as one separate exchange when record wastewater-treatment electricity separately from production-stage electricity. Its quantity is obtained as follows: Submetered electricity or calculated allocation from pumps, aeration, mixing, and dewatering loads.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity or calculated allocation from pumps, aeration, mixing, and dewatering loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_input_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -743,13 +825,15 @@ Record Electricity as one separate exchange when record wastewater-treatment ele
 
 Record Ferric chloride solution as one separate exchange when record conditionally when ferric chloride is actually dosed for coagulation or phosphorus removal. Its quantity is obtained as follows: Chemical issue mass corrected for returned stock and active concentration.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Ferric chloride solution
 - Flow property / unit: Mass / kg
 - Amount rule: Chemical issue mass corrected for returned stock and active concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_input_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -758,13 +842,15 @@ Record Ferric chloride solution as one separate exchange when record conditional
 
 Record Sodium hydroxide solution as one separate exchange when record conditionally when sodium hydroxide is actually dosed for pH control. Its quantity is obtained as follows: Chemical issue mass corrected for returned stock and solution concentration.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Sodium hydroxide solution
 - Flow property / unit: Mass / kg
 - Amount rule: Chemical issue mass corrected for returned stock and solution concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment_input_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -775,13 +861,15 @@ Record Sodium hydroxide solution as one separate exchange when record conditiona
 
 Record Slaughterhouse wastewater as one separate exchange when record the waste transfer from slaughter and dressing separately. Its quantity is obtained as follows: Metered slaughter wastewater mass entering on-site treatment.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Slaughterhouse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered slaughter wastewater mass entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_influent_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -790,13 +878,15 @@ Record Slaughterhouse wastewater as one separate exchange when record the waste 
 
 Record Meat cutting wastewater as one separate exchange when record the waste transfer from cutting and deboning separately. Its quantity is obtained as follows: Metered cutting wastewater mass entering on-site treatment.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Meat cutting wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered cutting wastewater mass entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_influent_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -805,13 +895,15 @@ Record Meat cutting wastewater as one separate exchange when record the waste tr
 
 Record Chiller defrost wastewater as one separate exchange when record the defrost waste transfer separately from slaughter and cutting wastewater. Its quantity is obtained as follows: Metered chiller defrost wastewater mass entering on-site treatment.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Chiller defrost wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered chiller defrost wastewater mass entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_influent_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -828,13 +920,15 @@ Record Chiller defrost wastewater as one separate exchange when record the defro
 
 Record Slaughterhouse wastewater-treatment sludge as one separate exchange when record sludge separately from screenings and liquid effluent. Its quantity is obtained as follows: Measured dewatered sludge mass with dry-matter content and destination retained.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Slaughterhouse wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dewatered sludge mass with dry-matter content and destination retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_output_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -843,13 +937,15 @@ Record Slaughterhouse wastewater-treatment sludge as one separate exchange when 
 
 Record Slaughterhouse wastewater screenings as one separate exchange when record screenings as one solid waste distinct from sludge. Its quantity is obtained as follows: Measured screenings mass sent to the documented treatment destination.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Slaughterhouse wastewater screenings
 - Flow property / unit: Mass / kg
 - Amount rule: Measured screenings mass sent to the documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_output_records`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -860,13 +956,15 @@ Record Slaughterhouse wastewater screenings as one separate exchange when record
 
 Record Chemical oxygen demand as one separate exchange when record COD to water as one monitored emission when treated effluent is directly discharged. Its quantity is obtained as follows: Effluent concentration multiplied by compliant discharge volume for the matching period.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Chemical oxygen demand
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent concentration multiplied by compliant discharge volume for the matching period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -875,13 +973,15 @@ Record Chemical oxygen demand as one separate exchange when record COD to water 
 
 Record Nitrogen, total as one separate exchange when record total nitrogen to water separately from COD and phosphorus. Its quantity is obtained as follows: Effluent total-nitrogen concentration multiplied by compliant discharge volume for the matching period.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Nitrogen, total
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent total-nitrogen concentration multiplied by compliant discharge volume for the matching period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -890,13 +990,15 @@ Record Nitrogen, total as one separate exchange when record total nitrogen to wa
 
 Record Phosphorus, total as one separate exchange when record total phosphorus to water separately from COD and nitrogen. Its quantity is obtained as follows: Effluent total-phosphorus concentration multiplied by compliant discharge volume for the matching period.
 
+Source basis — per 1 kg treated slaughterhouse wastewater.
+
 - Selected flow: Phosphorus, total
 - Flow property / unit: Mass / kg
 - Amount rule: Effluent total-phosphorus concentration multiplied by compliant discharge volume for the matching period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg treated slaughterhouse wastewater
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent_monitoring`
 - Sources: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -916,7 +1018,7 @@ Record Chilled buffalo meat as one separate exchange when record the chilled mea
 - Amount rule: Measured accepted transfer mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_records`
@@ -931,7 +1033,7 @@ Record Electricity as one separate exchange when record this electricity separat
 - Amount rule: Submetered electricity or calculated allocation from inspection, sealing, labelling, and packing equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_input_records`
@@ -946,7 +1048,7 @@ Record Polyethylene packaging film as one separate exchange when record conditio
 - Amount rule: Net film mass issued to conforming sale packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_input_records`
@@ -961,7 +1063,7 @@ Record Corrugated fibreboard carton as one separate exchange when record conditi
 - Amount rule: Net carton mass issued to conforming sale packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_input_records`
@@ -976,7 +1078,7 @@ Record Paper product label as one separate exchange when record conditionally wh
 - Amount rule: Net paper-label mass issued to conforming sale packs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_input_records`
@@ -994,12 +1096,14 @@ Record Paper product label as one separate exchange when record conditionally wh
 
 Record Meat of buffalo, fresh or chilled as one separate exchange when record exactly the CPC 21112 product released at the facility gate; exclude frozen meat, offal, packaging mass, and rejected product. Its quantity is obtained as follows: Fixed reference amount of 1 kg net accepted fresh or chilled buffalo meat.
 
+Output measurement — Fixed reference amount of 1 kg net accepted fresh or chilled buffalo meat.
+
 - Selected flow: Meat of buffalo, fresh or chilled `e96ba1cf-ce0b-4a35-ac5b-8cabebb56116`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed reference amount of 1 kg net accepted fresh or chilled buffalo meat
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -1016,7 +1120,7 @@ Record Polyethylene packaging-film scrap as one separate exchange when record pa
 - Amount rule: Measured film scrap mass by documented recovery or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1031,7 +1135,7 @@ Record Corrugated fibreboard carton scrap as one separate exchange when record c
 - Amount rule: Measured carton scrap mass by documented recovery or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1046,7 +1150,7 @@ Record Paper product-label scrap as one separate exchange when record label scra
 - Amount rule: Measured label scrap mass by documented recovery or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1061,7 +1165,7 @@ Record Rejected buffalo meat waste as one separate exchange when record final-in
 - Amount rule: Measured rejected meat mass by final-inspection disposition code
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
@@ -1085,28 +1189,28 @@ Record Rejected buffalo meat waste as one separate exchange when record final-in
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_animal_receipts` | `animal_receiving_slaughter_and_dressing` | live buffalo | weighbridge ticket and animal receipt | batch id; species; animal count; origin; supplier; arrival time; gross, tare, and net mass; calibration id | Reconcile calibrated scale tickets to animal-receipt and acceptance records | kg | each received lot | complete reporting period | receiving area | Sum accepted net live mass by lot; retain rejected or dead-on-arrival animals separately | scale calibration; signed receipt; animal identity and health acceptance | undefined |
-| `cp_slaughter_utility_records` | `animal_receiving_slaughter_and_dressing` | water, electricity, steam, and hot water | meters, supplier invoices, and operating logs | meter id; opening and closing readings; timestamps; pressure; temperatures; condensate state; production hours | Use dedicated meters where available; otherwise calculate from documented shared-meter drivers | kg; kWh; MJ | daily or batch | representative full production period | slaughter and dressing area | Subtract non-production use and normalize to accepted carcass transfer mass | meter calibration; invoices; boundary diagram; allocation calculation | undefined |
-| `cp_slaughter_fuel_records` | `animal_receiving_slaughter_and_dressing` | natural gas, diesel, and LPG | fuel meters, tank balance, cylinder issues, and equipment logs | fuel identity; opening stock; receipts; issues; returns; closing stock; heating value; equipment hours | Reconcile fuel inventory and assign only consumption serving in-scope equipment | kg; MJ | daily or delivery cycle | complete reporting period | on-site slaughter heat and handling equipment | Calculate net consumption and normalize to accepted carcass transfer mass | fuel invoice; tank reconciliation; equipment log; heating-value record | undefined |
-| `cp_slaughter_output_mass_balance` | `animal_receiving_slaughter_and_dressing` | carcass, blood, and hide | calibrated scales and transfer records | batch id; output identity; gross; tare; net mass; acceptance status; destination; timestamp | Weigh each separately managed output and reconcile with received live mass | kg | each batch | complete reporting period | slaughter and dressing line | Sum accepted output by identity; retain stock and moisture changes separately | scale calibration; transfer ticket; destination record; mass-balance review | undefined |
-| `cp_slaughter_waste_records` | `animal_receiving_slaughter_and_dressing` | gut contents, tissue waste, and slaughter wastewater | waste scales, containers, flow meters, and consignment records | waste identity; gross; tare; net mass; meter reading; moisture; destination; treatment code | Measure each waste stream separately and reconcile internal wastewater transfer | kg | each batch or removal | complete reporting period | slaughter and dressing line | Sum by row identity and destination; do not combine solid waste with wastewater | scale or meter calibration; consignment record; treatment acceptance | undefined |
-| `cp_combustion_emissions` | `animal_receiving_slaughter_and_dressing` | fossil carbon dioxide and nitrogen oxides | fuel balance, stack monitoring, and equipment factors | fuel consumed; carbon content; heating value; monitored concentration; gas flow; operating hours | Use matched-period monitoring or fuel- and equipment-specific calculations | kg | reporting period | same period as fuel records | on-site combustion equipment | Attribute direct emissions using documented equipment service and normalize to process output | monitoring QA; fuel certificate; calculation workbook; equipment log | undefined |
-| `cp_cutting_input_records` | `evisceration_cutting_and_deboning` | dressed carcass | transfer scale record | batch id; gross; tare; net mass; temperature; acceptance status; transfer time | Reconcile received carcass transfer to the upstream accepted output | kg | each batch | complete reporting period | cutting and deboning line | Sum accepted incoming carcass mass by batch | scale calibration; matched transfer record; temperature record | undefined |
-| `cp_cutting_utility_records` | `evisceration_cutting_and_deboning` | water, electricity, and hot water | meters and operating logs | meter id; readings; timestamps; temperatures; equipment hours; production batch | Use dedicated meters or documented equipment-load allocation | kg; kWh | daily or batch | representative full production period | cutting and deboning rooms | Subtract idle and unrelated use; normalize to accepted meat before chilling | meter calibration; load study; boundary diagram; production log | undefined |
-| `cp_cutting_chemical_records` | `evisceration_cutting_and_deboning` | sodium hydroxide and peracetic acid | chemical issue, return, and concentration records | chemical identity; formulation; active concentration; opening stock; issues; returns; closing stock; batch | Reconcile each chemical separately and calculate solution or active mass consistently | kg | daily or sanitation cycle | complete reporting period | cutting equipment sanitation attributable to the process | Calculate net issued mass by chemical and normalize to accepted meat before chilling | supplier specification; stock ledger; dosing record; concentration check | undefined |
-| `cp_cutting_output_mass_balance` | `evisceration_cutting_and_deboning` | meat, liver, heart, fat, and bones | calibrated scales and transfer records | batch id; output identity; net mass; edible status; destination; timestamp | Weigh each accepted output separately and reconcile with incoming carcass mass | kg | each batch | complete reporting period | cutting and deboning line | Sum by output identity; retain stock, moisture, and rework separately | scale calibration; disposition record; mass-balance review | undefined |
-| `cp_cutting_waste_records` | `evisceration_cutting_and_deboning` | tissue waste, cutting wastewater, and rejected meat | waste scales, flow meters, and disposition records | row identity; mass or meter reading; rejection reason; contamination; destination; timestamp | Measure each waste separately and link it to its treatment or disposition | kg | each batch or removal | complete reporting period | cutting and deboning line | Sum by row identity and destination; reconcile with process mass balance | scale or meter calibration; waste consignment; rejection log | undefined |
-| `cp_chilling_product_records` | `chilling_and_cold_storage` | fresh meat input and chilled meat output | transfer scales, temperature logs, and release records | batch id; cut; bone state; net mass; entry and release temperatures; timestamps; acceptance | Match incoming and released mass to continuous temperature records | kg | each batch | complete reporting period | chilling and cold rooms | Account for stock change, drip loss, rejected mass, and transfer timing | scale calibration; temperature calibration; release authorization; stock record | undefined |
-| `cp_chilling_utility_records` | `chilling_and_cold_storage` | electricity and water | submeters, equipment logs, and water meters | meter id; readings; timestamps; compressor and fan hours; room temperatures; water use | Use dedicated refrigeration meters or documented load allocation | kWh; kg | daily | representative seasonal production period | chilling and cold-storage system | Allocate by measured equipment load and refrigerated mass-time; normalize to released chilled meat | meter calibration; load study; temperature log; allocation workbook | undefined |
-| `cp_refrigerant_records` | `chilling_and_cold_storage` | R717 ammonia input and air release | refrigerant inventory and maintenance records | refrigerant identity; opening charge; additions; recoveries; closing charge; service event; leak test | Reconcile system-specific inventory; calculate release only from verified loss or monitoring | kg | each service event and annual balance | complete reporting period | in-scope refrigeration system | Assign verified recharge and loss to released chilled meat; disclose balance residual | maintenance certificate; cylinder weights; leak test; inventory reconciliation | undefined |
-| `cp_chilling_waste_records` | `chilling_and_cold_storage` | defrost wastewater and spoiled meat | water meter, waste scale, and disposition records | row identity; mass; timestamp; rejection cause; destination; batch | Measure each waste separately and link it to treatment | kg | each defrost event or batch | complete reporting period | chilling and cold-storage area | Sum by row identity; normalize to released chilled meat | meter or scale calibration; disposition record; temperature-deviation report | undefined |
-| `cp_wastewater_influent_records` | `wastewater_treatment` | process-specific wastewater inputs | source flow meters and transfer logs | source process; meter id; volume or mass; temperature; sampling time; solids or fat indicator | Measure each source stream separately before mixing | kg | daily | complete reporting period | on-site wastewater-treatment inlet | Sum by source process; retain unmetered inflow and stormwater separately | meter calibration; source map; sampling record | undefined |
-| `cp_wastewater_treatment_input_records` | `wastewater_treatment` | electricity and treatment chemicals | submeters, stock ledgers, and dosing logs | meter readings; chemical identity; concentration; issues; returns; closing stock; dosing time | Measure electricity and reconcile each chemical separately | kWh; kg | daily | complete reporting period | on-site wastewater-treatment plant | Normalize inputs to treated wastewater mass; disclose bypasses | meter calibration; supplier specification; dosing record; stock reconciliation | undefined |
-| `cp_wastewater_treatment_output_records` | `wastewater_treatment` | sludge and screenings | scales and waste consignment records | waste identity; gross; tare; net mass; dry matter; destination; removal time | Weigh sludge and screenings separately and retain destination evidence | kg | each removal | complete reporting period | on-site wastewater-treatment plant | Sum by waste identity and destination; normalize to treated wastewater mass | scale calibration; laboratory dry matter; consignment record | undefined |
-| `cp_effluent_monitoring` | `wastewater_treatment` | COD, total nitrogen, and total phosphorus to water | compliant sampling and discharge-flow records | parameter; method; sample time; concentration; discharge volume; discharge point; QA result | Multiply matched-period compliant concentration by discharge volume for each parameter | kg | permit or monitoring frequency | complete reporting period | declared direct discharge point | Calculate each pollutant separately; treat non-detects and missing samples transparently | laboratory accreditation; chain of custody; flow-meter calibration; permit report | undefined |
-| `cp_final_product_records` | `final_inspection_and_sale_packaging` | chilled meat input and accepted reference output | transfer scales, inspection, release, and product specifications | batch id; species; cut; bone state; fat trim; net mass; temperature; acceptance; packaging inclusion | Weigh net product and verify CPC 21112 state before release | kg | each batch | complete reporting period | final inspection and dispatch gate | Exclude packaging, offal, frozen meat, and rejects; normalize accepted output to exactly 1 kg | scale calibration; product specification; release authorization; batch traceability | undefined |
-| `cp_packaging_input_records` | `final_inspection_and_sale_packaging` | electricity and each packaging component | submeter, packaging issue, return, and specification records | meter readings; packaging identity; grade; opening stock; issues; returns; closing stock; batch | Reconcile electricity and each packaging material separately | kWh; kg | daily or batch | complete reporting period | final inspection and packing area | Calculate net input by row identity and normalize to 1 kg net accepted product | meter calibration; packaging specification; stock ledger; batch packing record | undefined |
-| `cp_packaging_waste_records` | `final_inspection_and_sale_packaging` | packaging scrap and rejected meat | waste scales and disposition records | row identity; gross; tare; net mass; rejection reason; contamination; destination; batch | Weigh each scrap or reject separately and retain treatment destination | kg | each batch or removal | complete reporting period | final inspection and packing area | Sum by row identity and destination; normalize to 1 kg net accepted product | scale calibration; rejection log; waste consignment | undefined |
+| `cp_live_animal_receipts` | `animal_receiving_slaughter_and_dressing` | live buffalo | weighbridge ticket and animal receipt | batch id; species; animal count; origin; supplier; arrival time; gross, tare, and net mass; calibration id | Reconcile calibrated scale tickets to animal-receipt and acceptance records. Sum accepted net live mass by lot; retain rejected or dead-on-arrival animals separately | kg | each received lot | complete reporting period | receiving area | per 1 kg reference flow | scale calibration; signed receipt; animal identity and health acceptance |
+| `cp_slaughter_utility_records` | `animal_receiving_slaughter_and_dressing` | water, electricity, steam, and hot water | meters, supplier invoices, and operating logs | meter id; opening and closing readings; timestamps; pressure; temperatures; condensate state; production hours | Use dedicated meters where available; otherwise calculate from documented shared-meter drivers. Subtract non-production use and normalize to accepted carcass transfer mass | kg; kWh; MJ | daily or batch | representative full production period | slaughter and dressing area | per 1 kg reference flow | meter calibration; invoices; boundary diagram; allocation calculation |
+| `cp_slaughter_fuel_records` | `animal_receiving_slaughter_and_dressing` | natural gas, diesel, and LPG | fuel meters, tank balance, cylinder issues, and equipment logs | fuel identity; opening stock; receipts; issues; returns; closing stock; heating value; equipment hours | Reconcile fuel inventory and assign only consumption serving in-scope equipment. Calculate net consumption and normalize to accepted carcass transfer mass | kg; MJ | daily or delivery cycle | complete reporting period | on-site slaughter heat and handling equipment | per 1 kg reference flow | fuel invoice; tank reconciliation; equipment log; heating-value record |
+| `cp_slaughter_output_mass_balance` | `animal_receiving_slaughter_and_dressing` | carcass, blood, and hide | calibrated scales and transfer records | batch id; output identity; gross; tare; net mass; acceptance status; destination; timestamp | Weigh each separately managed output and reconcile with received live mass. Sum accepted output by identity; retain stock and moisture changes separately | kg | each batch | complete reporting period | slaughter and dressing line | per 1 kg reference flow | scale calibration; transfer ticket; destination record; mass-balance review |
+| `cp_slaughter_waste_records` | `animal_receiving_slaughter_and_dressing` | gut contents, tissue waste, and slaughter wastewater | waste scales, containers, flow meters, and consignment records | waste identity; gross; tare; net mass; meter reading; moisture; destination; treatment code | Measure each waste stream separately and reconcile internal wastewater transfer. Sum by row identity and destination; do not combine solid waste with wastewater | kg | each batch or removal | complete reporting period | slaughter and dressing line | per 1 kg reference flow | scale or meter calibration; consignment record; treatment acceptance |
+| `cp_combustion_emissions` | `animal_receiving_slaughter_and_dressing` | fossil carbon dioxide and nitrogen oxides | fuel balance, stack monitoring, and equipment factors | fuel consumed; carbon content; heating value; monitored concentration; gas flow; operating hours | Use matched-period monitoring or fuel- and equipment-specific calculations. Attribute direct emissions using documented equipment service and normalize to process output | kg | reporting period | same period as fuel records | on-site combustion equipment | per 1 kg reference flow | monitoring QA; fuel certificate; calculation workbook; equipment log |
+| `cp_cutting_input_records` | `evisceration_cutting_and_deboning` | dressed carcass | transfer scale record | batch id; gross; tare; net mass; temperature; acceptance status; transfer time | Reconcile received carcass transfer to the upstream accepted output. Sum accepted incoming carcass mass by batch | kg | each batch | complete reporting period | cutting and deboning line | per 1 kg reference flow | scale calibration; matched transfer record; temperature record |
+| `cp_cutting_utility_records` | `evisceration_cutting_and_deboning` | water, electricity, and hot water | meters and operating logs | meter id; readings; timestamps; temperatures; equipment hours; production batch | Use dedicated meters or documented equipment-load allocation. Subtract idle and unrelated use; normalize to accepted meat before chilling | kg; kWh | daily or batch | representative full production period | cutting and deboning rooms | per 1 kg reference flow | meter calibration; load study; boundary diagram; production log |
+| `cp_cutting_chemical_records` | `evisceration_cutting_and_deboning` | sodium hydroxide and peracetic acid | chemical issue, return, and concentration records | chemical identity; formulation; active concentration; opening stock; issues; returns; closing stock; batch | Reconcile each chemical separately and calculate solution or active mass consistently. Calculate net issued mass by chemical and normalize to accepted meat before chilling | kg | daily or sanitation cycle | complete reporting period | cutting equipment sanitation attributable to the process | per 1 kg reference flow | supplier specification; stock ledger; dosing record; concentration check |
+| `cp_cutting_output_mass_balance` | `evisceration_cutting_and_deboning` | meat, liver, heart, fat, and bones | calibrated scales and transfer records | batch id; output identity; net mass; edible status; destination; timestamp | Weigh each accepted output separately and reconcile with incoming carcass mass. Sum by output identity; retain stock, moisture, and rework separately | kg | each batch | complete reporting period | cutting and deboning line | per 1 kg reference flow | scale calibration; disposition record; mass-balance review |
+| `cp_cutting_waste_records` | `evisceration_cutting_and_deboning` | tissue waste, cutting wastewater, and rejected meat | waste scales, flow meters, and disposition records | row identity; mass or meter reading; rejection reason; contamination; destination; timestamp | Measure each waste separately and link it to its treatment or disposition. Sum by row identity and destination; reconcile with process mass balance | kg | each batch or removal | complete reporting period | cutting and deboning line | per 1 kg reference flow | scale or meter calibration; waste consignment; rejection log |
+| `cp_chilling_product_records` | `chilling_and_cold_storage` | fresh meat input and chilled meat output | transfer scales, temperature logs, and release records | batch id; cut; bone state; net mass; entry and release temperatures; timestamps; acceptance | Match incoming and released mass to continuous temperature records. Account for stock change, drip loss, rejected mass, and transfer timing | kg | each batch | complete reporting period | chilling and cold rooms | per 1 kg reference flow | scale calibration; temperature calibration; release authorization; stock record |
+| `cp_chilling_utility_records` | `chilling_and_cold_storage` | electricity and water | submeters, equipment logs, and water meters | meter id; readings; timestamps; compressor and fan hours; room temperatures; water use | Use dedicated refrigeration meters or documented load allocation. Allocate by measured equipment load and refrigerated mass-time; normalize to released chilled meat | kWh; kg | daily | representative seasonal production period | chilling and cold-storage system | per 1 kg reference flow | meter calibration; load study; temperature log; allocation workbook |
+| `cp_refrigerant_records` | `chilling_and_cold_storage` | R717 ammonia input and air release | refrigerant inventory and maintenance records | refrigerant identity; opening charge; additions; recoveries; closing charge; service event; leak test | Reconcile system-specific inventory; calculate release only from verified loss or monitoring. Assign verified recharge and loss to released chilled meat; disclose balance residual | kg | each service event and annual balance | complete reporting period | in-scope refrigeration system | per 1 kg reference flow | maintenance certificate; cylinder weights; leak test; inventory reconciliation |
+| `cp_chilling_waste_records` | `chilling_and_cold_storage` | defrost wastewater and spoiled meat | water meter, waste scale, and disposition records | row identity; mass; timestamp; rejection cause; destination; batch | Measure each waste separately and link it to treatment. Sum by row identity; normalize to released chilled meat | kg | each defrost event or batch | complete reporting period | chilling and cold-storage area | per 1 kg reference flow | meter or scale calibration; disposition record; temperature-deviation report |
+| `cp_wastewater_influent_records` | `wastewater_treatment` | process-specific wastewater inputs | source flow meters and transfer logs | source process; meter id; volume or mass; temperature; sampling time; solids or fat indicator | Measure each source stream separately before mixing. Sum by source process; retain unmetered inflow and stormwater separately | kg | daily | complete reporting period | on-site wastewater-treatment inlet | per 1 kg reference flow | meter calibration; source map; sampling record |
+| `cp_wastewater_treatment_input_records` | `wastewater_treatment` | electricity and treatment chemicals | submeters, stock ledgers, and dosing logs | meter readings; chemical identity; concentration; issues; returns; closing stock; dosing time | Measure electricity and reconcile each chemical separately. Normalize inputs to treated wastewater mass; disclose bypasses | kWh; kg | daily | complete reporting period | on-site wastewater-treatment plant | per 1 kg reference flow | meter calibration; supplier specification; dosing record; stock reconciliation |
+| `cp_wastewater_treatment_output_records` | `wastewater_treatment` | sludge and screenings | scales and waste consignment records | waste identity; gross; tare; net mass; dry matter; destination; removal time | Weigh sludge and screenings separately and retain destination evidence. Sum by waste identity and destination; normalize to treated wastewater mass | kg | each removal | complete reporting period | on-site wastewater-treatment plant | per 1 kg reference flow | scale calibration; laboratory dry matter; consignment record |
+| `cp_effluent_monitoring` | `wastewater_treatment` | COD, total nitrogen, and total phosphorus to water | compliant sampling and discharge-flow records | parameter; method; sample time; concentration; discharge volume; discharge point; QA result | Multiply matched-period compliant concentration by discharge volume for each parameter. Calculate each pollutant separately; treat non-detects and missing samples transparently | kg | permit or monitoring frequency | complete reporting period | declared direct discharge point | per 1 kg reference flow | laboratory accreditation; chain of custody; flow-meter calibration; permit report |
+| `cp_final_product_records` | `final_inspection_and_sale_packaging` | chilled meat input and accepted reference output | transfer scales, inspection, release, and product specifications | batch id; species; cut; bone state; fat trim; net mass; temperature; acceptance; packaging inclusion | Weigh net product and verify CPC 21112 state before release. Exclude packaging, offal, frozen meat, and rejects; normalize accepted output to exactly 1 kg | kg | each batch | complete reporting period | final inspection and dispatch gate | per 1 kg reference flow | scale calibration; product specification; release authorization; batch traceability |
+| `cp_packaging_input_records` | `final_inspection_and_sale_packaging` | electricity and each packaging component | submeter, packaging issue, return, and specification records | meter readings; packaging identity; grade; opening stock; issues; returns; closing stock; batch | Reconcile electricity and each packaging material separately. Calculate net input by row identity and normalize to 1 kg net accepted product | kWh; kg | daily or batch | complete reporting period | final inspection and packing area | per 1 kg reference flow | meter calibration; packaging specification; stock ledger; batch packing record |
+| `cp_packaging_waste_records` | `final_inspection_and_sale_packaging` | packaging scrap and rejected meat | waste scales and disposition records | row identity; gross; tare; net mass; rejection reason; contamination; destination; batch | Weigh each scrap or reject separately and retain treatment destination. Sum by row identity and destination; normalize to 1 kg net accepted product | kg | each batch or removal | complete reporting period | final inspection and packing area | per 1 kg reference flow | scale calibration; rejection log; waste consignment |
 
 ### Calculation Rules
 
@@ -1119,6 +1223,7 @@ Record Rejected buffalo meat waste as one separate exchange when record final-in
 | `calc_shared_utility` | shared_utility_meters | allocated utility = shared-meter net use × documented causal driver share | meter readings; equipment load or operating time; throughput or mass-time | row-specific allocated utility | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
 | `calc_effluent_emission` | direct_water_emissions | emitted mass = matched-period compliant concentration × direct-discharge volume with unit conversion | laboratory concentration; discharge flow; time coverage; unit conversion | kg of one pollutant released to water | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
 | `calc_refrigerant_loss` | ammonia_refrigerant | verified loss = opening charge + additions - recoveries - closing charge - documented transfers; use monitoring when superior | system inventory; maintenance additions; recoveries; charge records; leak monitoring | kg ammonia released to air, or zero when no verified loss | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

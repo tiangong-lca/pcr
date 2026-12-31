@@ -35,7 +35,7 @@ The foreground is purchased-component assembly, priming, functional testing and 
 | How much | Declared production unit: 1 kg net configured printer; one printer equals its measured net mass m kg |
 | How well | Declare model, media format, resolution, colour capability, duplexing and acceptance test; mass alone does not establish functional equivalence |
 | How long or cycle | One declared production reporting period. A downstream service comparison must independently declare lifetime, page count, print coverage and duty cycle |
-| reference_flow_link | All production amounts divided by accepted net printer output Q kg; multiply by m for one printer. This is not a lifetime printing-service functional unit |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -46,6 +46,8 @@ The foreground is purchased-component assembly, priming, functional testing and 
 | Reference unit | kg |
 | Required qualifiers | model; single-function status; inkjet technology; supplied configuration; net mass per unit; ink formulation and fill; media format; resolution; colour and duplex capability; test protocol; factory and country; reporting period; supplier boundaries; packaging mass; grid voltage and geography |
 
+
+Product and gate — All production amounts divided by accepted net printer output Q kg; multiply by m for one printer. This is not a lifetime printing-service functional unit
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Housing mass from the component bill of materials; include moulding in its suppl
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -115,7 +117,7 @@ Record the purchased formed chassis mass and supplier fabrication boundary; not 
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -129,7 +131,7 @@ Record the populated controller board mass, including mounted components; exclud
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -143,7 +145,7 @@ Record printhead mass and thermal or piezoelectric technology. Record attached f
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -157,7 +159,7 @@ Record installed drive motor mass and rated power; sum identical motors without 
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -171,7 +173,7 @@ Record complete power supply mass and supplied cable boundary; avoid counting th
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -185,7 +187,7 @@ Measure ink issued minus returned stock, separating shipped fill from priming an
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -199,7 +201,7 @@ Weigh test paper or convert sheet counts with measured sheet area and grammage. 
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -213,7 +215,7 @@ Meter assembly, firmware loading, priming, testing and allocated production supp
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -231,7 +233,7 @@ Weigh accepted unpacked printers with declared supplied configuration; transfer 
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -247,7 +249,7 @@ Weigh discarded test sheets including deposited ink; record receiving treatment 
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -261,7 +263,7 @@ inclusion_condition: complete assembled printers rejected and sent off site. Rec
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_assembly_test`
@@ -281,7 +283,7 @@ Use the matched assembly transfer quantity; reconcile work-in-progress inventory
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_packing`
@@ -295,7 +297,7 @@ Record purchased box mass per shipped unit, including packing losses; disclose c
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_packing`
@@ -309,7 +311,7 @@ inclusion_condition: LDPE protective film is used. Record film mass and thicknes
 - Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_packing`
@@ -322,12 +324,14 @@ inclusion_condition: LDPE protective film is used. Record film mass and thicknes
 
 Record accepted shipped printer mass excluding transport packaging; retain item count and net mass per configured unit.
 
+Output measurement — Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
+
 - Selected flow: Inkjet printers used with data processing machines `02f03b13-dc7c-4249-be05-1a895cc160b6`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the process-period quantity under the linked protocol, reconcile stock and normalize to accepted output Q.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg accepted net configured printer at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_packing`
@@ -343,12 +347,14 @@ Record accepted shipped printer mass excluding transport packaging; retain item 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_assembly_test` | `assembly_test` | Each component, ink, paper, electricity, transfer and waste row | BOM, meters, batch and waste records | part identity; supplier state; quantity; stock change; net unit mass; accepted and rejected count; meter readings; test ink split; destination; time | Weigh components and outputs; reconcile purchase and issue records; read calibrated electricity meter; retain full BOM and test logs | kg; MJ | Each batch and meter interval | One declared representative reporting period including normal losses and rework | Named assembly plant and supplier interfaces | Sum net quantities by atomic identity; divide by Q; reconcile internal transfers and stock | Calibration; invoices; supplier BOM; test acceptance; waste receipts; mass closure |
-| `cp_packing` | `packing` | Transfer, box, film and accepted output | Packing and dispatch records | incoming printer mass; output count and net mass; box and film mass; losses; inventory | Weigh individual packing components; reconcile dispatch count and accepted printer mass | kg | Each dispatch batch | Same reporting period as assembly | Named packing plant | Net packaging issued divided by Q; packaging excluded from Q | Scales; packing BOM; dispatch reconciliation |
+| `cp_assembly_test` | `assembly_test` | Each component, ink, paper, electricity, transfer and waste row | BOM, meters, batch and waste records | part identity; supplier state; quantity; stock change; net unit mass; accepted and rejected count; meter readings; test ink split; destination; time | Weigh components and outputs; reconcile purchase and issue records; read calibrated electricity meter; retain full BOM and test logs. Sum net quantities by atomic identity; divide by Q; reconcile internal transfers and stock | kg; MJ | Each batch and meter interval | One declared representative reporting period including normal losses and rework | Named assembly plant and supplier interfaces | per 1 kg reference flow | Calibration; invoices; supplier BOM; test acceptance; waste receipts; mass closure |
+| `cp_packing` | `packing` | Transfer, box, film and accepted output | Packing and dispatch records | incoming printer mass; output count and net mass; box and film mass; losses; inventory | Weigh individual packing components; reconcile dispatch count and accepted printer mass. Net packaging issued divided by Q; packaging excluded from Q | kg | Each dispatch batch | Same reporting period as assembly | Named packing plant | per 1 kg reference flow | Scales; packing BOM; dispatch reconciliation |
 
 ### Calculation Rules
 

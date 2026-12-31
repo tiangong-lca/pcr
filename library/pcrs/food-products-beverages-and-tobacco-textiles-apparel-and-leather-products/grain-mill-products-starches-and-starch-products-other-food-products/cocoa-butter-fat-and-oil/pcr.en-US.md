@@ -37,11 +37,11 @@ This PCR excludes cocoa mass/liquor sold as the reference product, cocoa cake an
 | How much | 1 kg net mass of factory-gate product |
 | How well | Meets the declared commercial specification and product name; when conformance to Codex CXS 86-1981 is claimed, free fatty acids expressed as oleic acid are no more than 1.75% m/m and unsaponifiable matter is no more than 0.7% m/m, or no more than 0.35% m/m for press cocoa butter |
 | How long or cycle | One production batch or campaign at factory-gate release; no service life is assigned to this intermediate ingredient |
-| reference_flow_link | Output `cocoa_butter_product` from process `butter_finishing_and_release` |
+| reference_flow_link | `cocoa_butter_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cocoa butter, fat and oil `402dbf23-610a-4be9-a34f-333ec03580a9` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This PCR excludes cocoa mass/liquor sold as the reference product, cocoa cake an
 | Required qualifiers | starting material; recovery route; press or non-press designation; refining or deodorization state; grade or specification; physical state and dispatch temperature; production geography; data period; packaging state |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing required qualifiers make the reference flow incomplete for that data package.
+
+Product and gate — Output `cocoa_butter_product` from process `butter_finishing_and_release`
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +103,15 @@ When constructing a foreground data package, every item listed in `Required qual
 
 Record the cocoa beans or nibs entering foreground preparation. Cocoa liquor purchased as a ready recovery feed bypasses this process and is recorded directly in `cocoa_fat_recovery`.
 
+Source basis — per kg prepared recovery feed and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa beans or cocoa nibs; route-specific Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-received mass accepted into the represented batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared recovery feed and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -116,13 +120,15 @@ Record the cocoa beans or nibs entering foreground preparation. Cocoa liquor pur
 
 Record metered electricity for conveying, cleaning, roasting auxiliaries, winnowing, grinding, and dust control assigned to the represented preparation route.
 
+Source basis — per kg prepared recovery feed and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Electricity supplied to the facility; Tiangong flow UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or sub-metered electricity attributable to cocoa material preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared recovery feed and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Range: Provisional preparation-electricity screening estimate
@@ -138,13 +144,15 @@ Record metered electricity for conveying, cleaning, roasting auxiliaries, winnow
 
 Record purchased heat or each fuel used for roasting and thermal conditioning without combining unlike carriers.
 
+Source basis — per kg prepared recovery feed and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Purchased heat or route-specific fuel; Tiangong flow UUID unresolved
 - Flow property / unit: Energy / MJ, or carrier-specific mass or volume
 - Amount rule: metered heat or fuel consumption attributable to cocoa material preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared recovery feed and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Range: Provisional preparation-heat screening estimate
@@ -166,13 +174,15 @@ Record purchased heat or each fuel used for roasting and thermal conditioning wi
 
 Record cocoa liquor or another declared press-ready or extraction-ready cocoa feed leaving material preparation.
 
+Source basis — per batch and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa mass or cocoa liquor; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared feed transferred to cocoa fat recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -183,13 +193,15 @@ Record cocoa liquor or another declared press-ready or extraction-ready cocoa fe
 
 Record separated shells, foreign material, dust collector solids, and rejected cocoa material by destination; classify as co-product only when a documented economic use exists.
 
+Source basis — per kg prepared recovery feed and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa preparation residues; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by residue type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared recovery feed and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 
@@ -199,13 +211,15 @@ Record separated shells, foreign material, dust collector solids, and rejected c
 
 Record measured particulate matter and other directly emitted substances from roasting, cooling, breaking, winnowing, grinding, and onsite combustion after control equipment.
 
+Source basis — per kg prepared recovery feed and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Substance-specific emissions to air; Tiangong elementary-flow UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement, validated emission calculation, or mass balance by emitted substance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared recovery feed and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emissions`
 
@@ -219,13 +233,15 @@ Record measured particulate matter and other directly emitted substances from ro
 
 Record purchased cocoa liquor, internally prepared liquor, nibs, or other declared cocoa feed entering the selected pressing or extraction route.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa mass, cocoa liquor, nibs, or declared cocoa-derived recovery feed; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass entering recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -243,13 +259,15 @@ Record purchased cocoa liquor, internally prepared liquor, nibs, or other declar
 
 Record electricity for pumping, hydraulic pressing, expelling, extraction, separation, cooling, and solvent recovery assigned to the selected route.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Electricity supplied to the facility; Tiangong flow UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or sub-metered electricity attributable to cocoa fat recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Range: Provisional recovery-electricity screening estimate
@@ -265,13 +283,15 @@ Record electricity for pumping, hydraulic pressing, expelling, extraction, separ
 
 Record heat or fuel used to maintain liquor flow, support extraction or solvent recovery, and condition the press or separation line.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Purchased heat or route-specific fuel; Tiangong flow UUID unresolved
 - Flow property / unit: Energy / MJ, or carrier-specific mass or volume
 - Amount rule: metered heat or fuel attributable to cocoa fat recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Range: Provisional recovery-heat screening estimate
@@ -287,13 +307,15 @@ Record heat or fuel used to maintain liquor flow, support extraction or solvent 
 
 Record solvent make-up only when a non-press extraction route is used; preserve solvent identity and separate recovered solvent from new input.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Route-specific extraction solvent; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured solvent delivered to the recovery system minus separately inventoried returned or recovered solvent, without netting direct releases
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `codex-cxs-86-1981`
@@ -308,13 +330,15 @@ Record solvent make-up only when a non-press extraction route is used; preserve 
 
 Record the recovered cocoa fat transferred to finishing, before any finishing losses are applied.
 
+Source basis — per batch and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa butter, fat and oil `402dbf23-610a-4be9-a34f-333ec03580a9`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured crude or press cocoa fat transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per batch and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `icco-processing-cocoa`; `codex-cxs-86-1981`
@@ -323,13 +347,15 @@ Record the recovered cocoa fat transferred to finishing, before any finishing lo
 
 Record cake or defatted solids as a co-product when it has an economic use; otherwise record it as waste with its treatment destination. Codex defines cocoa cake as the product obtained by partial or complete removal of fat from cocoa nib or cocoa mass.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Cocoa cake or route-specific defatted cocoa solids; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product mass at the recovery-process exit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `codex-cxs-141-1983`; `icco-processing-cocoa`
@@ -340,13 +366,15 @@ Record cake or defatted solids as a co-product when it has an economic use; othe
 
 Record unrecoverable solids, spent treatment media, spills, and off-spec material not internally reworked, with treatment destination and any recovered value.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Route-specific cocoa recovery waste; Tiangong flow UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
 
@@ -356,13 +384,15 @@ Record unrecoverable solids, spent treatment media, spills, and off-spec materia
 
 Record direct substance-specific releases from extraction, solvent recovery, pressing, onsite combustion, and wastewater treatment after controls.
 
+Source basis — per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter.
+
 - Selected flow: Substance-specific emissions to air, water, or soil; Tiangong elementary-flow UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or validated calculation from solvent, fuel, discharge, and control-device records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude cocoa fat recovered and normalized to 1 kg released cocoa butter
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emissions`
 
@@ -381,7 +411,7 @@ Record crude or press cocoa fat entering filtration, conditioning, optional deod
 - Amount rule: measured cocoa fat mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -396,7 +426,7 @@ Record electricity for filtration, pumping, cooling, deodorization or refining a
 - Amount rule: metered or sub-metered electricity attributable to finishing and release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -418,7 +448,7 @@ Record purchased heat or fuel for melting, conditioning, deodorization or refini
 - Amount rule: metered heat or fuel attributable to finishing and release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -440,7 +470,7 @@ Record water that crosses the process boundary for cleaning, cooling losses, ste
 - Amount rule: metered make-up water attributable to finishing and release by use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -462,7 +492,7 @@ Record each consumed filter aid, refining or deodorization aid, inert gas, and p
 - Amount rule: purchased inventory adjusted for stock change and measured recovery or return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_materials`
@@ -477,12 +507,14 @@ Record each consumed filter aid, refining or deodorization aid, inert gas, and p
 
 This is the PCR reference product at the declared dispatch condition and shall carry every required qualifier.
 
+Output measurement — fixed reference amount of 1 kg net product after finishing losses and before container tare.
+
 - Selected flow: Cocoa butter, fat and oil `402dbf23-610a-4be9-a34f-333ec03580a9`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net product after finishing losses and before container tare
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg released cocoa butter, fat, or oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `codex-cxs-86-1981`
@@ -498,7 +530,7 @@ Record spent filter media, refining residues, product losses, off-spec product n
 - Amount rule: measured waste or discharge quantity by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -514,7 +546,7 @@ Record substance-specific releases from deodorization, refining, heated storage,
 - Amount rule: measured release or validated calculation from operational and control-device records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released cocoa butter
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -535,13 +567,13 @@ Record substance-specific releases from deodorization, refining, heated storage,
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `cocoa_material_preparation`; `cocoa_fat_recovery`; `butter_finishing_and_release` | cocoa materials entering each process | weighbridge, calibrated scale, batch ticket, supplier certificate | material identity; lot; gross mass; tare; net mass; moisture or dry matter when used; fat fraction when measured; origin; timestamp | reconcile receiving and batch records to physical inventory | kg; % m/m | each lot or batch | representative production year or justified campaign | all facilities and lines represented | sum accepted net mass by material and batch; reconcile opening and closing stock | calibration record; lot certificate; stock reconciliation; rejected-lot record |
-| `cp_energy_and_fuel` | all included processes | electricity, heat, and fuel | meter, sub-meter, invoice, fuel issue, runtime record | meter start/end; fuel quantity; unit; heating value source; equipment hours; batch assignment | direct sub-metering preferred; otherwise documented engineering allocation | kWh; MJ; carrier mass or volume | continuous or each batch; monthly reconciliation | same period as production output | all included meters, boilers, and lines | subtract non-production loads; allocate shared utilities with documented causal driver | meter calibration; invoices; fuel specification; allocation worksheet |
-| `cp_process_outputs` | `cocoa_material_preparation`; `cocoa_fat_recovery` | prepared feed, crude fat, cake, and other outputs | batch scale, tank gauge, production log | output identity; net mass; moisture; fat content where relevant; destination; timestamp | measure each transfer or batch and reconcile tanks and stock | kg; % m/m | each batch | same period as input data | every represented recovery line | sum by product and destination; retain internal-transfer links | calibration; laboratory certificate; batch reconciliation |
-| `cp_solvent_balance` | `cocoa_fat_recovery` | solvent make-up, recovery, residue, and release | purchase and stock records, recovery meter, product test, waste manifest, emission monitor | solvent identity; opening stock; purchases; closing stock; recovered quantity; product residue; waste; direct release | complete solvent mass balance for each reporting period | kg; mg/kg product | each batch plus period reconciliation | same period as extraction production | every solvent-using line and recovery system | make-up plus opening stock equals recovered, closing stock, product residue, waste, and release within disclosed balance closure | inventory reconciliation; laboratory result; monitor calibration; waste manifest |
-| `cp_water_records` | all included processes | make-up water and wastewater | water meter, sub-meter, discharge meter, cleaning log | source; meter readings; use; recirculation; discharge volume; treatment route; batch assignment | meter make-up and discharge separately; do not count recirculated volume as repeated input | m3 | continuous or each cleaning event; monthly reconciliation | same period as production output | all included water systems | sum net make-up and discharge by use and normalize to product | meter calibration; utility bill; discharge record; cleaning log |
-| `cp_finishing_materials` | `butter_finishing_and_release` | filter media, aids, inert gas, and packaging | purchase, issue, return, stock, and batch records | material identity; lot; opening stock; receipts; issues; returns; closing stock; recovered amount; batch | inventory difference cross-checked to batch issues | kg or material-specific unit | each batch; monthly reconciliation | same period as production output | all finishing and packaging lines | opening plus receipts minus closing, returns, and recovered amount; allocate to batches by documented use | invoices; stock count; issue ticket; supplier specification |
-| `cp_waste_and_emissions` | all included processes | wastes and direct releases | scale, waste manifest, discharge sample, stack test, continuous monitor, validated calculation input | substance or waste identity; quantity; medium; destination; treatment; concentration; flow rate; operating time; control efficiency | direct measurement preferred; calculation retains formula and measured inputs | kg; m3; concentration and flow units | each shipment or sampling event; continuous where monitored | same period as production output | all included release points and waste destinations | calculate substance mass from concentration and flow where required; sum by medium and destination | calibration; laboratory report; manifest; formula review; control-device record |
+| `cp_material_receipts` | `cocoa_material_preparation`; `cocoa_fat_recovery`; `butter_finishing_and_release` | cocoa materials entering each process | weighbridge, calibrated scale, batch ticket, supplier certificate | material identity; lot; gross mass; tare; net mass; moisture or dry matter when used; fat fraction when measured; origin; timestamp | reconcile receiving and batch records to physical inventory. sum accepted net mass by material and batch; reconcile opening and closing stock | kg; % m/m | each lot or batch | representative production year or justified campaign | all facilities and lines represented | per 1 kg reference flow | calibration record; lot certificate; stock reconciliation; rejected-lot record |
+| `cp_energy_and_fuel` | all included processes | electricity, heat, and fuel | meter, sub-meter, invoice, fuel issue, runtime record | meter start/end; fuel quantity; unit; heating value source; equipment hours; batch assignment | direct sub-metering preferred; otherwise documented engineering allocation. subtract non-production loads; allocate shared utilities with documented causal driver | kWh; MJ; carrier mass or volume | continuous or each batch; monthly reconciliation | same period as production output | all included meters, boilers, and lines | per 1 kg reference flow | meter calibration; invoices; fuel specification; allocation worksheet |
+| `cp_process_outputs` | `cocoa_material_preparation`; `cocoa_fat_recovery` | prepared feed, crude fat, cake, and other outputs | batch scale, tank gauge, production log | output identity; net mass; moisture; fat content where relevant; destination; timestamp | measure each transfer or batch and reconcile tanks and stock. sum by product and destination; retain internal-transfer links | kg; % m/m | each batch | same period as input data | every represented recovery line | per 1 kg reference flow | calibration; laboratory certificate; batch reconciliation |
+| `cp_solvent_balance` | `cocoa_fat_recovery` | solvent make-up, recovery, residue, and release | purchase and stock records, recovery meter, product test, waste manifest, emission monitor | solvent identity; opening stock; purchases; closing stock; recovered quantity; product residue; waste; direct release | complete solvent mass balance for each reporting period. make-up plus opening stock equals recovered, closing stock, product residue, waste, and release within disclosed balance closure | kg; mg/kg product | each batch plus period reconciliation | same period as extraction production | every solvent-using line and recovery system | per 1 kg reference flow | inventory reconciliation; laboratory result; monitor calibration; waste manifest |
+| `cp_water_records` | all included processes | make-up water and wastewater | water meter, sub-meter, discharge meter, cleaning log | source; meter readings; use; recirculation; discharge volume; treatment route; batch assignment | meter make-up and discharge separately; do not count recirculated volume as repeated input. sum net make-up and discharge by use and normalize to product | m3 | continuous or each cleaning event; monthly reconciliation | same period as production output | all included water systems | per 1 kg reference flow | meter calibration; utility bill; discharge record; cleaning log |
+| `cp_finishing_materials` | `butter_finishing_and_release` | filter media, aids, inert gas, and packaging | purchase, issue, return, stock, and batch records | material identity; lot; opening stock; receipts; issues; returns; closing stock; recovered amount; batch | inventory difference cross-checked to batch issues. opening plus receipts minus closing, returns, and recovered amount; allocate to batches by documented use | kg or material-specific unit | each batch; monthly reconciliation | same period as production output | all finishing and packaging lines | per 1 kg reference flow | invoices; stock count; issue ticket; supplier specification |
+| `cp_waste_and_emissions` | all included processes | wastes and direct releases | scale, waste manifest, discharge sample, stack test, continuous monitor, validated calculation input | substance or waste identity; quantity; medium; destination; treatment; concentration; flow rate; operating time; control efficiency | direct measurement preferred; calculation retains formula and measured inputs. calculate substance mass from concentration and flow where required; sum by medium and destination | kg; m3; concentration and flow units | each shipment or sampling event; continuous where monitored | same period as production output | all included release points and waste destinations | per 1 kg reference flow | calibration; laboratory report; manifest; formula review; control-device record |
 
 ### Calculation Rules
 
@@ -553,6 +585,7 @@ Record substance-specific releases from deodorization, refining, heated storage,
 | `calc_liquor_fat_check` | cocoa mass or liquor feed | compare measured or supplier-declared cocoa-butter fraction with 0.47–0.60 kg/kg only when CXS 141-1983 conformity is applicable; do not use that interval as a default recovery yield | cocoa liquor mass; cocoa-butter fraction; product conformity claim | composition QA finding | `codex-cxs-141-1983` |
 | `calc_solvent_balance` | solvent extraction route | solvent loss = opening stock + purchases − closing stock − recovered solvent − solvent in products − solvent in wastes; negative or unexplained results require reconciliation | solvent inventory, purchase, recovery, product-test, waste, and release records | kg solvent loss per kg product and closure finding | `codex-cxs-86-1981` |
 | `calc_allocation_share` | shared preparation and recovery burdens | calculate the cocoa-butter share using the disclosed subdivision and allocation hierarchy; allocated shares across co-products shall sum to one | sub-process records; output quantities; physical parameter or prices | allocation share by output | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

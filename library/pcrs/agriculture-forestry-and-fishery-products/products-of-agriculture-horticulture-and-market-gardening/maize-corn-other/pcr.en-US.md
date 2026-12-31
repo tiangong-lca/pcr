@@ -33,11 +33,13 @@ The PCR covers field crop production, harvest, shelling or threshing where neede
 | How much | 1 kg |
 | How well | declared moisture basis, grain class or variety where relevant, grade or quality specification, intended use category, and declared gate |
 | How long or cycle | one maize crop cycle; drying, storage, and delivery duration declared separately when included |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `saleable_maize_grain` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +100,15 @@ The foreground data package covers maize grain production to the declared gate. 
 
 Maize seed input is recorded as a product input to establish the crop cycle.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Corn Seeds `23f01fdc-33b5-4cc9-bd0f-b0cb39d7daa6`
 - Flow property / unit: Mass / kg
 - Amount rule: measured seed mass or seed count converted to mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_input_records`
 - Range: Provisional maize seed input screen
@@ -120,13 +124,15 @@ Maize seed input is recorded as a product input to establish the crop cycle.
 
 Nitrogen fertilizer carrier is recorded as measured product mass and nutrient content.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Urea `3f8850c0-f718-4c4b-8fcb-8fd42e03aa8e`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass and kg N
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -143,13 +149,15 @@ Nitrogen fertilizer carrier is recorded as measured product mass and nutrient co
 
 Phosphate fertilizer is recorded when applied to the maize field.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Phosphate fertilizer `9c196b01-6aad-4252-a6e8-f853853a830c`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass and nutrient content where available
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Range: Provisional phosphate fertilizer screen
@@ -165,13 +173,15 @@ Phosphate fertilizer is recorded when applied to the maize field.
 
 Potassium fertilizer is recorded when applied to the maize field.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Potassium fertilizer `dd008d87-16e4-4e85-a048-b9949f6fbca6`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass and nutrient content where available
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Range: Provisional potassium fertilizer screen
@@ -187,13 +197,15 @@ Potassium fertilizer is recorded when applied to the maize field.
 
 Irrigation water supplied as a product input is recorded when water crosses a managed supply boundary.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Irrigation water `4ad684b1-8e85-4dee-8d9c-55d1fa2d4432`
 - Flow property / unit: Mass / kg
 - Amount rule: measured irrigation water mass or volume converted to mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_irrigation_water_records`
 - Range: Provisional irrigation water screen
@@ -209,13 +221,15 @@ Irrigation water supplied as a product input is recorded when water crosses a ma
 
 Field machinery fuel covers diesel or equivalent fuel used in field operations.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Diesel, burned in agricultural machinery `57e0b1a3-2d05-46b2-b61b-cf7b5b167c6f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured field fuel use by operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_fuel_records`
 - Range: Provisional field machinery fuel screen
@@ -231,13 +245,15 @@ Field machinery fuel covers diesel or equivalent fuel used in field operations.
 
 Crop protection products include herbicides, insecticides, fungicides, seed-applied products used in field establishment, and comparable products.
 
+Source basis — per active ingredient or formulated product and per 1,000 kg harvested maize grain.
+
 - Selected flow: Herbicide `c1370404-9e2b-4ed6-ba96-c094f74e0f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass by application
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per active ingredient or formulated product and per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_protection_records`
 - Range: Provisional crop protection product screen
@@ -259,12 +275,14 @@ No waste input is normally required for field maize production. Include manure, 
 
 Land occupation is recorded for the cultivated maize area and crop duration.
 
+Source basis — per crop cycle.
+
 - Selected flow: Select applicable elementary flow for land occupation
 - Flow property / unit: Area-time / ha a
 - Amount rule: measured field area and crop duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per crop cycle
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_land_use_records`
@@ -273,13 +291,15 @@ Land occupation is recorded for the cultivated maize area and crop duration.
 
 Water withdrawal is calculated from irrigation water records when irrigation is included.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from irrigation water source, volume, and conversion basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_irrigation_water_records`
 - Range: Provisional water withdrawal screen
@@ -299,13 +319,15 @@ Water withdrawal is calculated from irrigation water records when irrigation is 
 
 Harvested maize grain is the field process output before post-harvest drying and cleaning adjustments.
 
+Source basis — field subprocess quantitative reference.
+
 - Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured harvested mass at recorded moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: field subprocess quantitative reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvested_grain_records`
 - Range: Harvested grain output identity
@@ -322,13 +344,15 @@ Harvested maize grain is the field process output before post-harvest drying and
 
 Maize residues are product outputs only when removed from the field and credited or sold.
 
+Source basis — per 1,000 kg harvested maize grain.
+
 - Selected flow: Maize stover, cobs, husks, or field residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass when it crosses the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_management_records`
 - Range: Provisional maize residue removal screen
@@ -350,12 +374,14 @@ Declare field waste, removed plastics, empty agrochemical containers, or rejecte
 
 Direct soil N2O emission is calculated from nitrogen inputs and soil emission method.
 
+Source basis — per N input.
+
 - Selected flow: nitrous oxide, emissions to air unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from N inputs using declared IPCC tier or reviewed regional method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -372,12 +398,14 @@ Direct soil N2O emission is calculated from nitrogen inputs and soil emission me
 
 Nitrate leaching is calculated when the declared nitrogen method or study scope includes leaching and runoff.
 
+Source basis — per N input.
+
 - Selected flow: nitrate, emissions to fresh water `4d9a8790-3ddd-11dd-8d68-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific or regional emission method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -394,12 +422,14 @@ Nitrate leaching is calculated when the declared nitrogen method or study scope 
 
 Fossil carbon dioxide from field energy is calculated from field fuel records and the declared emission factor.
 
+Source basis — per fuel inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from field fuel records and emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per fuel inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_field_fuel_records`
@@ -422,13 +452,15 @@ Fossil carbon dioxide from field energy is calculated from field fuel records an
 
 Harvested maize grain input is transferred from field production into drying, shelling, cleaning, grading, or storage.
 
+Source basis — per 1,000 kg saleable maize grain output.
+
 - Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured harvested mass adjusted to the declared moisture basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_harvested_grain_records`
 - Sources: `fao-maize-postharvest-operations`, `fao-grain-drying-storage`
@@ -445,13 +477,15 @@ Harvested maize grain input is transferred from field production into drying, sh
 
 Drying and handling energy includes electricity, thermal fuel, fans, conveyors, shelling or threshing, cleaning, grading, and elevator equipment.
 
+Source basis — per 1,000 kg saleable maize grain output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured electricity, fuel, or equipment-hour calculation by process line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_postharvest_energy_records`
 - Sources: `fao-grain-drying-storage`
@@ -468,12 +502,14 @@ Drying and handling energy includes electricity, thermal fuel, fans, conveyors, 
 
 Storage pest-control or fumigation product is recorded only when applied inside the declared boundary.
 
+Source basis — per treated grain mass or storage period.
+
 - Selected flow: Insecticide `ba2ec0c8-d5da-4ca8-bf9f-317478a1ce1b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treated grain mass or storage period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_treatment_records`
@@ -502,12 +538,16 @@ Include direct dust emissions, combustion emissions, and water use when plant re
 
 Saleable maize grain is the cleaned, dried, graded, and accepted output at the declared moisture basis.
 
+Measurement basis — measured saleable grain mass at declared moisture basis.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Corn `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - Flow property / unit: Mass / kg
-- Amount rule: measured saleable grain mass at declared moisture basis
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: PCR reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_saleable_grain_records`
@@ -528,13 +568,15 @@ Saleable maize grain is the cleaned, dried, graded, and accepted output at the d
 
 Screenings, broken grain, dust, and spoiled grain are recorded by fate.
 
+Source basis — per 1,000 kg saleable maize grain output.
+
 - Selected flow: Rejects `e6d6aa78-105e-4acc-a84b-46f68765a1cc`
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass and declared fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg saleable maize grain output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_and_loss_records`
 - Sources: `fao-maize-postharvest-operations`
@@ -553,12 +595,14 @@ Screenings, broken grain, dust, and spoiled grain are recorded by fate.
 
 Fossil carbon dioxide from post-harvest energy is calculated from drying, handling, and storage energy records.
 
+Source basis — per fuel inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from post-harvest energy records and declared emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per fuel inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_postharvest_energy_records`
@@ -581,12 +625,14 @@ Fossil carbon dioxide from post-harvest energy is calculated from drying, handli
 
 Storage electricity is recorded when the declared gate includes storage after drying and cleaning.
 
+Source basis — per storage duration.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured storage electricity use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_energy_records`
@@ -603,12 +649,14 @@ Storage electricity is recorded when the declared gate includes storage after dr
 
 Delivery transport fuel is recorded when the declared gate is a delivered grain point.
 
+Source basis — per tonne-km or delivered grain mass.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivery fuel or route fuel estimate
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per tonne-km or delivered grain mass
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_transport_records`
@@ -642,7 +690,7 @@ Declared delivered maize grain is the output when the reference flow is delivere
 - Amount rule: measured delivered grain mass at declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: if reference flow is delivered grain
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivered_grain_records`
@@ -653,13 +701,15 @@ Declared delivered maize grain is the output when the reference flow is delivere
 
 Storage loss or damaged grain is recorded when grain is lost, spoiled, rejected, or disposed during storage.
 
+Source basis — per 1,000 kg stored maize grain.
+
 - Selected flow: Rejects `e6d6aa78-105e-4acc-a84b-46f68765a1cc`
 - Flow property / unit: Mass / kg
 - Amount rule: measured storage loss or damaged grain mass and declared fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg stored maize grain
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loss_records`
 - Range: Provisional storage loss screen
@@ -677,12 +727,14 @@ Storage loss or damaged grain is recorded when grain is lost, spoiled, rejected,
 
 Fossil carbon dioxide from storage or transport energy is calculated from storage energy and delivery transport records.
 
+Source basis — per process inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from storage energy and delivery transport records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per process inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_transport_records`
@@ -713,22 +765,22 @@ Residue fate must be declared as field return, removal for feed, bedding, fuel, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_seed_input_records | field_maize_production | maize seed input | planting record | seed product; variety or hybrid; seed count or mass; field id; planting date | invoice, seed tag, planter monitor, or farm log | kg or seed count converted to kg | per planting event | crop cycle | maize field | sum seed input and normalize to harvested grain output | invoice, seed tag, farm log, or planter monitor |
-| cp_fertilizer_input_records | field_maize_production | fertilizer inputs | fertilizer application record | product; nutrient content; product mass; application date; field id | invoice, applicator record, or farm operation log | kg product and kg nutrient | per application | crop cycle | maize field | sum product and nutrient mass and normalize to harvested grain output | invoice, applicator record, or farm log |
-| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated maize field | sum irrigation water and convert to mass where needed | meter record, pumping log, or water invoice |
-| cp_field_fuel_records | field_maize_production | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics | kg or L converted to kg | per field operation | crop cycle | maize field | sum fuel by operation and normalize to harvested grain output | fuel log, invoice, or telematics record |
-| cp_crop_protection_records | field_maize_production | crop protection product | crop protection application record | product; active ingredient; formulated product mass; application date; field id | spray log, applicator record, or product invoice | kg active ingredient or kg product | per application | crop cycle | maize field | sum active ingredient or product mass and normalize to harvested grain output | spray log, product label, applicator record |
-| cp_land_use_records | field_maize_production | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record | ha and crop duration | per crop cycle | crop cycle | maize field | multiply area by crop duration where area-time is required | field map, GIS record, or farm record |
-| cp_harvested_grain_records | field_maize_production | harvested maize grain | harvest and receiving record | field id; harvest date; harvested mass; moisture content; grain destination | combine monitor, weighbridge, calibrated scale, or elevator ticket | kg at recorded moisture basis | per harvest event | crop cycle | maize field and receiving point | sum harvested mass and convert to declared moisture basis | scale ticket, elevator ticket, or harvest log |
-| cp_residue_management_records | field_maize_production | maize stover, cobs, husks, or field residue | residue handling record | field id; residue stream; mass or area; fate | baling ticket, scale record, field log, or residue management plan | kg, bale count converted to kg, or ha | per residue handling event | crop cycle | maize field | sum residue mass crossing the boundary and declare fate | scale record, baling ticket, or field log |
-| cp_postharvest_energy_records | harvest_and_postharvest_handling | drying and handling energy | facility energy record | meter id; fuel type; energy quantity; process line; grain mass and moisture change | meter reading, utility bill, fuel invoice, dryer log, or equipment log | kWh, MJ, kg fuel, or L fuel | per drying batch, storage campaign, or reporting period | post-harvest campaign | dryer, cleaner, storage, or elevator facility | allocate energy to maize grain and normalize to saleable grain output | meter record, fuel invoice, dryer log, or utility bill |
-| cp_storage_treatment_records | harvest_and_postharvest_handling | storage pest-control or fumigation product | treatment record | product; active ingredient; dose; treated mass; storage bin; date | treatment log or contractor certificate | kg active ingredient or kg product | per treatment | storage period | storage bin or facility | sum treatment mass and normalize by treated grain mass or storage duration | treatment log, product label, or contractor certificate |
-| cp_saleable_grain_records | harvest_and_postharvest_handling | saleable maize grain | saleable output record | lot id; accepted mass; moisture basis; grade; destination | calibrated scale, elevator ticket, or dispatch record | kg | per lot or shipment | post-harvest campaign | declared gate | sum accepted saleable grain at declared moisture basis | scale calibration, grade record, and dispatch ticket |
-| cp_reject_and_loss_records | harvest_and_postharvest_handling | screenings, broken grain, dust, and spoiled grain | reject or loss record | batch id; reject stream; mass; fate | scale record, bin reconciliation, or waste contractor record | kg | per batch or reporting period | post-harvest campaign | dryer, cleaner, or storage facility | sum reject and loss streams by fate | scale ticket, inventory reconciliation, or waste record |
-| cp_storage_energy_records | storage_and_delivery | storage electricity | storage energy record | meter id; energy quantity; storage period; stored mass | meter reading or utility bill | kWh or MJ | per storage period | declared storage duration | storage site | allocate storage energy by stored mass and duration | meter record or utility bill |
-| cp_delivery_transport_records | storage_and_delivery | delivery transport fuel | transport service record | route; distance; vehicle; fuel quantity or tonne-km; delivered mass | fuel log, carrier invoice, dispatch record, or route model | kg fuel or tonne-km | per shipment | delivery period | declared delivery route | sum route-specific transport service and normalize to delivered grain | carrier invoice, dispatch record, or fuel log |
-| cp_delivered_grain_records | storage_and_delivery | declared delivered maize grain | delivery or dispatch record | lot id; delivered mass; delivery date; receiver or gate; moisture basis | weighbridge, calibrated scale, or dispatch record | kg | per shipment | delivery period | declared delivery route | sum delivered grain mass at declared moisture basis | dispatch record, scale ticket, or delivery note |
-| cp_storage_loss_records | storage_and_delivery | storage loss or damaged grain | storage loss record | lot id; loss mass; damage category; fate | inventory reconciliation, scale record, or disposal record | kg | per storage period or lot | declared storage duration | storage site | sum storage loss and declare fate | inventory reconciliation, scale record, or disposal record |
+| cp_seed_input_records | field_maize_production | maize seed input | planting record | seed product; variety or hybrid; seed count or mass; field id; planting date | invoice, seed tag, planter monitor, or farm log. sum seed input and normalize to harvested grain output | kg or seed count converted to kg | per planting event | crop cycle | maize field | per 1 kg reference flow | invoice, seed tag, farm log, or planter monitor |
+| cp_fertilizer_input_records | field_maize_production | fertilizer inputs | fertilizer application record | product; nutrient content; product mass; application date; field id | invoice, applicator record, or farm operation log. sum product and nutrient mass and normalize to harvested grain output | kg product and kg nutrient | per application | crop cycle | maize field | per 1 kg reference flow | invoice, applicator record, or farm log |
+| cp_irrigation_water_records | field_maize_production | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated maize field | per 1 kg reference flow | meter record, pumping log, or water invoice |
+| cp_field_fuel_records | field_maize_production | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics. sum fuel by operation and normalize to harvested grain output | kg or L converted to kg | per field operation | crop cycle | maize field | per 1 kg reference flow | fuel log, invoice, or telematics record |
+| cp_crop_protection_records | field_maize_production | crop protection product | crop protection application record | product; active ingredient; formulated product mass; application date; field id | spray log, applicator record, or product invoice. sum active ingredient or product mass and normalize to harvested grain output | kg active ingredient or kg product | per application | crop cycle | maize field | per 1 kg reference flow | spray log, product label, applicator record |
+| cp_land_use_records | field_maize_production | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record. multiply area by crop duration where area-time is required | ha and crop duration | per crop cycle | crop cycle | maize field | per 1 kg reference flow | field map, GIS record, or farm record |
+| cp_harvested_grain_records | field_maize_production | harvested maize grain | harvest and receiving record | field id; harvest date; harvested mass; moisture content; grain destination | combine monitor, weighbridge, calibrated scale, or elevator ticket. sum harvested mass and convert to declared moisture basis | kg at recorded moisture basis | per harvest event | crop cycle | maize field and receiving point | per 1 kg reference flow | scale ticket, elevator ticket, or harvest log |
+| cp_residue_management_records | field_maize_production | maize stover, cobs, husks, or field residue | residue handling record | field id; residue stream; mass or area; fate | baling ticket, scale record, field log, or residue management plan. sum residue mass crossing the boundary and declare fate | kg, bale count converted to kg, or ha | per residue handling event | crop cycle | maize field | per 1 kg reference flow | scale record, baling ticket, or field log |
+| cp_postharvest_energy_records | harvest_and_postharvest_handling | drying and handling energy | facility energy record | meter id; fuel type; energy quantity; process line; grain mass and moisture change | meter reading, utility bill, fuel invoice, dryer log, or equipment log. allocate energy to maize grain and normalize to saleable grain output | kWh, MJ, kg fuel, or L fuel | per drying batch, storage campaign, or reporting period | post-harvest campaign | dryer, cleaner, storage, or elevator facility | per 1 kg reference flow | meter record, fuel invoice, dryer log, or utility bill |
+| cp_storage_treatment_records | harvest_and_postharvest_handling | storage pest-control or fumigation product | treatment record | product; active ingredient; dose; treated mass; storage bin; date | treatment log or contractor certificate. sum treatment mass and normalize by treated grain mass or storage duration | kg active ingredient or kg product | per treatment | storage period | storage bin or facility | per 1 kg reference flow | treatment log, product label, or contractor certificate |
+| cp_saleable_grain_records | harvest_and_postharvest_handling | saleable maize grain | saleable output record | lot id; accepted mass; moisture basis; grade; destination | calibrated scale, elevator ticket, or dispatch record. sum accepted saleable grain at declared moisture basis | kg | per lot or shipment | post-harvest campaign | declared gate | per 1 kg reference flow | scale calibration, grade record, and dispatch ticket |
+| cp_reject_and_loss_records | harvest_and_postharvest_handling | screenings, broken grain, dust, and spoiled grain | reject or loss record | batch id; reject stream; mass; fate | scale record, bin reconciliation, or waste contractor record. sum reject and loss streams by fate | kg | per batch or reporting period | post-harvest campaign | dryer, cleaner, or storage facility | per 1 kg reference flow | scale ticket, inventory reconciliation, or waste record |
+| cp_storage_energy_records | storage_and_delivery | storage electricity | storage energy record | meter id; energy quantity; storage period; stored mass | meter reading or utility bill. allocate storage energy by stored mass and duration | kWh or MJ | per storage period | declared storage duration | storage site | per 1 kg reference flow | meter record or utility bill |
+| cp_delivery_transport_records | storage_and_delivery | delivery transport fuel | transport service record | route; distance; vehicle; fuel quantity or tonne-km; delivered mass | fuel log, carrier invoice, dispatch record, or route model. sum route-specific transport service and normalize to delivered grain | kg fuel or tonne-km | per shipment | delivery period | declared delivery route | per 1 kg reference flow | carrier invoice, dispatch record, or fuel log |
+| cp_delivered_grain_records | storage_and_delivery | declared delivered maize grain | delivery or dispatch record | lot id; delivered mass; delivery date; receiver or gate; moisture basis | weighbridge, calibrated scale, or dispatch record. sum delivered grain mass at declared moisture basis | kg | per shipment | delivery period | declared delivery route | per 1 kg reference flow | dispatch record, scale ticket, or delivery note |
+| cp_storage_loss_records | storage_and_delivery | storage loss or damaged grain | storage loss record | lot id; loss mass; damage category; fate | inventory reconciliation, scale record, or disposal record. sum storage loss and declare fate | kg | per storage period or lot | declared storage duration | storage site | per 1 kg reference flow | inventory reconciliation, scale record, or disposal record |
 
 ### Calculation Rules
 
@@ -740,6 +792,9 @@ Residue fate must be declared as field return, removal for feed, bedding, fuel, 
 | calculate_field_energy_co2 | field energy fossil CO2 | fuel quantity multiplied by declared fuel emission factor, normalized to harvested grain output | cp_field_fuel_records; cp_harvested_grain_records | kg fossil CO2 from field energy per reference output |  |
 | calculate_postharvest_energy_co2 | post-harvest energy fossil CO2 | drying, handling, and storage energy multiplied by declared emission factors, normalized to saleable grain output | cp_postharvest_energy_records; cp_saleable_grain_records | kg fossil CO2 from post-harvest energy per reference output |  |
 | reconcile_grain_mass_balance | grain, residue, and loss mass balance | reconcile harvested grain input with saleable grain, moisture change, screenings, dust, broken grain, spoiled grain, and storage loss | cp_harvested_grain_records; cp_saleable_grain_records; cp_reject_and_loss_records; cp_storage_loss_records | mass-balance reconciliation and loss rate | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
+| `calc_route_output` | Reference quantity and route selection | At farm release use `saleable_maize_grain`. For delivered grain use `declared_delivered_maize_grain`, reconciling storage losses and the declared moisture basis. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

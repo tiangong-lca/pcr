@@ -33,11 +33,11 @@ The PCR excludes live-chicken farming as a foreground activity, frozen chicken m
 | How much | 1 kg net mass of the declared chicken-meat product, excluding packaging, free ice, and separately marketed offal or other co-products |
 | How well | Product identity, form, hygiene disposition, chilling method, dispatch temperature, and packaging state meet the applicable legal and customer specification; the product has not been frozen or further prepared |
 | How long or cycle | One identified production lot through slaughter, chilling, declared optional preparation, and plant-gate dispatch; chilled conditions are maintained through the gate |
-| reference_flow_link | One functional unit is realized by exactly 1 kg of the declared reference product flow at the plant gate |
+| reference_flow_link | `reference_chicken_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net fresh or chilled chicken meat at plant gate |
+| Reference amount | 1 |
 | Reference product flow | Meat of chickens, fresh or chilled `562d85c5-f2c0-4a72-b866-5b3587bf4f29` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes live-chicken farming as a foreground activity, frozen chicken m
 | Required qualifiers | chicken species and production class; whole carcass or named cut; bone-in or boneless; skin-on or skinless; fresh or chilled state; chilling method; measured product temperature at gate; net mass basis and drainage convention; packaging state; plant-gate geography; production-lot period; included cutting, deboning, packaging, wastewater-treatment, and by-product-treatment operations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One functional unit is realized by exactly 1 kg of the declared reference product flow at the plant gate
+
+Quantity basis — 1 kg net fresh or chilled chicken meat at plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +104,14 @@ Tiangong process identity reference for the representative route: Chicken slaugh
 
 Accepted birds cross the foreground boundary at slaughterhouse reception. Record net live mass and bird count by lot; upstream husbandry remains in the linked live-chicken dataset.
 
+Source basis — per 1,000 kg net conforming fresh or chilled chicken meat at plant gate.
+
 - Selected flow: Live chickens, accepted for slaughter; use a mass-compatible Tiangong product flow matching the declared bird and market state
 - Flow property / unit: Mass / kg live weight
 - Amount rule: measured net live weight of accepted birds entering the slaughter route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming fresh or chilled chicken meat at plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bird_receipt`
@@ -123,12 +129,14 @@ Accepted birds cross the foreground boundary at slaughterhouse reception. Record
 
 Electricity supplies slaughter-line equipment, pumps, ventilation, chilling, cold holding, optional cutting and packaging, and on-site treatment included in the boundary.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Site- and voltage-appropriate purchased electricity product flow
 - Flow property / unit: Energy / kWh
 - Amount rule: metered purchased electricity allocated to the included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -138,12 +146,14 @@ Electricity supplies slaughter-line equipment, pumps, ventilation, chilling, col
 
 Record fuels, steam, or supplied heat used for scalding, hot water, sanitation, space conditioning, and any included treatment operation without combining unlike products into one untraceable amount.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Site-specific fuel, steam, or heat product flow; create separate inventory rows in the produced dataset for materially different energy carriers
 - Flow property / unit: Energy / kWh after documented conversion
 - Amount rule: metered or invoice-reconciled net energy by carrier for included operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -153,12 +163,14 @@ Record fuels, steam, or supplied heat used for scalding, hot water, sanitation, 
 
 Record supplied water used for scalding, carcass washing, chilling, cleaning, sanitation, and included treatment operations. Keep non-contact cooling water separate.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Geography-appropriate potable or process-water product flow
 - Flow property / unit: Volume / m3
 - Amount rule: metered supplied process and sanitation water minus separately metered non-process uses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -177,12 +189,14 @@ Record supplied water used for scalding, carcass washing, chilling, cleaning, sa
 
 Record each materially different cleaning or disinfection product used in included areas; active ingredient concentration and dilution water must remain traceable.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Product-specific cleaning or disinfection agent flow
 - Flow property / unit: Mass / kg product and kg active ingredient where relevant
 - Amount rule: issued quantity minus returned stock, reconciled to cleaning records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_consumables_records`
@@ -192,12 +206,14 @@ Record each materially different cleaning or disinfection product used in includ
 
 Packaging crosses the foreground boundary only when the declared product is packed before the plant gate. Record films, trays, absorbent pads, labels, cartons, and reusable-container losses separately where material.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Material-specific primary packaging product flow
 - Flow property / unit: Mass / kg
 - Amount rule: packaging issued to conforming product plus attributable packaging scrap, by material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -215,12 +231,14 @@ Packaging crosses the foreground boundary only when the declared product is pack
 
 Record refrigerant added to refrigeration systems serving the included route. Allocate shared systems using documented metering, engineering load, or operating-hour evidence.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Refrigerant-specific product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured annual or campaign make-up attributable to included chilling and cold holding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -242,12 +260,14 @@ Record direct water withdrawal as an elementary input only when the facility ext
 
 This is the conforming reference output after inspection, chilling, declared optional preparation, and drainage at the plant gate.
 
+Source basis — 1,000 kg net reference product. For batch reconciliation, weigh conforming net meat. Divide the inventory for 1,000 kg by 1,000 to report 1 kg.
+
 - Selected flow: Meat of chickens, fresh or chilled `562d85c5-f2c0-4a72-b866-5b3587bf4f29`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: net conforming product mass normalized to exactly 1,000 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_output_records`
@@ -257,12 +277,14 @@ This is the conforming reference output after inspection, chilling, declared opt
 
 Record edible organs and other edible offal separately from chicken meat because they are outside the reference-product identity. Distinguish chilled, frozen, and other states where relevant.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Species- and state-appropriate edible chicken offal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable edible offal by product and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_stream_records`
@@ -272,12 +294,14 @@ Record edible organs and other edible offal separately from chicken meat because
 
 Record blood, feet, heads, feathers, fat, skin, and other material as separate product outputs only when they meet the applicable product definition and have a documented use or market destination.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Material- and destination-specific co-product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched mass by co-product type and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_stream_records`
@@ -289,12 +313,14 @@ Record blood, feet, heads, feathers, fat, skin, and other material as separate p
 
 Record dead-on-arrival birds, condemned carcasses or parts, intestinal contents, solids, and other inedible material by risk class and destination. Do not combine these streams with saleable co-products.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Risk-class- and treatment-specific poultry-processing waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to each on-site or off-site treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_stream_records`
@@ -304,12 +330,14 @@ Record dead-on-arrival birds, condemned carcasses or parts, intestinal contents,
 
 Record process wastewater leaving the included operations or the on-site treatment boundary. Keep separately discharged non-contact cooling water and stormwater distinct.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Destination- and treatment-state-appropriate poultry-processing wastewater flow
 - Flow property / unit: Volume / m3
 - Amount rule: metered wastewater discharge by treatment route, reconciled with the site water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -330,12 +358,14 @@ Record process wastewater leaving the included operations or the on-site treatme
 
 Record refrigerant released directly to air from systems serving included chilling and cold storage. Do not treat make-up refrigerant as both an input and an emission without a documented stock balance.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Refrigerant-specific emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured leak or charge-balance loss attributable to the included route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -345,12 +375,14 @@ Record refrigerant released directly to air from systems serving included chilli
 
 Record measured direct emissions from included on-site combustion individually. When calculated rather than measured, the produced dataset must identify the fuel record, factor source, oxidation convention, and pollutant-specific formula.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Pollutant- and compartment-specific elementary flow
 - Flow property / unit: Mass / kg pollutant
 - Amount rule: site emission measurement, or a separately cited calculation from measured fuel use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -373,15 +405,15 @@ Record measured direct emissions from included on-site combustion individually. 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_bird_receipt` | `slaughter_chill_gate` | accepted live chickens | receiving scale, bird-count, supplier, mortality, and inspection records | lot_id; supplier_id; farm_origin; arrival_time; gross_vehicle_mass; tare_mass; net_live_mass; bird_count; dead_on_arrival_count; rejected_mass; accepted_mass; inspection_disposition | calibrated weighbridge or platform scale linked to receiving and inspection records | kg; item | each incoming lot | all lots in reporting period | all suppliers and receiving lines feeding the declared product | sum accepted live mass and counts; keep rejected and dead-on-arrival streams separate | calibration certificate; lot log; inspection record; reconciliation to slaughter schedule |
+| `cp_live_bird_receipt` | `slaughter_chill_gate` | accepted live chickens | receiving scale, bird-count, supplier, mortality, and inspection records | lot_id; supplier_id; farm_origin; arrival_time; gross_vehicle_mass; tare_mass; net_live_mass; bird_count; dead_on_arrival_count; rejected_mass; accepted_mass; inspection_disposition | calibrated weighbridge or platform scale linked to receiving and inspection records. sum accepted live mass and counts; keep rejected and dead-on-arrival streams separate | kg; item | each incoming lot | all lots in reporting period | all suppliers and receiving lines feeding the declared product | per 1 kg reference flow | calibration certificate; lot log; inspection record; reconciliation to slaughter schedule |
 | `cp_product_output_records` | `slaughter_chill_gate` | reference chicken meat | product scale, temperature, drainage, grading, and dispatch records | lot_id; product_form; bone_status; skin_status; chilling_method; pre_chill_mass; post_drain_mass; packaging_tare; net_product_mass; product_temperature; temperature_limit; disposition | calibrated product scale and calibrated temperature device under the lot sampling plan | kg; °C | each production lot and dispatch lot | all conforming production in reporting period | all lines, chillers, cutting rooms, and dispatch points in scope | sum net conforming mass after tare; retain rejected, reworked, frozen, and downgraded product separately | scale and thermometer calibration; lot traceability; temperature log; inspection and release record |
-| `cp_energy_records` | `slaughter_chill_gate` | electricity and process heat | submeter, main meter, fuel invoice, steam meter, and operating log | meter_id; opening_reading; closing_reading; electricity_kWh; fuel_quantity; fuel_unit; heating_value_basis; steam_or_heat_kWh; included_area; allocation_driver; downtime | direct submetering preferred; reconcile allocated records to site totals and invoices | kWh plus native fuel unit | daily or shift; monthly invoice reconciliation | representative continuous period, normally at least 12 months or a complete seasonal campaign | all included slaughter, chilling, cold holding, optional processing, and on-site treatment equipment | sum by carrier; convert to kWh; allocate shared systems with documented driver; reconcile to site total | meter calibration; invoices; conversion factors; operating-hour and refrigeration-load records |
-| `cp_water_wastewater_records` | `slaughter_chill_gate` | supplied water and wastewater | water meters, wastewater flow meters, production logs, and water-balance records | supply_meter_readings; non_contact_cooling_water; stormwater; process_water; wastewater_volume; discharge_route; pre_treatment_status; product_mass; carcass_basis_mass | direct meters at supply and discharge; engineering balance only for documented gaps | m3 | daily or shift; monthly reconciliation | same period as production and energy records | all included water uses and discharge points | sum process water and wastewater separately; exclude separately discharged cooling water and stormwater; reconcile unexplained balance | meter calibration; water flow diagram; meter map; discharge and treatment records |
-| `cp_consumables_records` | `slaughter_chill_gate` | cleaning and disinfection agents | stock issue, purchase, concentration, and cleaning schedule records | product_name; active_ingredient; concentration; issued_mass; returned_mass; dilution_ratio; application_area; lot_id | inventory reconciliation linked to sanitation records | kg product; kg active ingredient | each issue; monthly reconciliation | same reporting period as production | all included cleaning and sanitation areas | sum net issue by product and active ingredient; exclude unrelated facility use | invoices; safety data sheet; stock ledger; sanitation log |
-| `cp_packaging_records` | `slaughter_chill_gate` | primary packaging | bill of materials, stock issue, scrap, and packed-output records | material; item_mass; items_issued; returned_items; scrap_mass; reusable_loss; packed_product_mass | mass-per-item verification plus inventory reconciliation | kg | each packaging run; monthly reconciliation | all packed lots in reporting period | all declared primary packaging lines | aggregate by material; include attributable scrap; exclude returnable assets except measured losses | supplier specification; sample weighing; stock ledger; scrap record |
-| `cp_output_stream_records` | `slaughter_chill_gate` | edible co-products, marketable by-products, and organic waste | dedicated scale, container, dispatch, inspection, and treatment records | stream_id; material_name; edible_status; risk_class; measured_mass; destination; product_or_waste_status; buyer_or_treatment_provider; lot_id | weigh each stream or use verified container tare and gross mass | kg | each container, batch, or dispatch | all output streams in reporting period | all evisceration, cutting, sorting, storage, and by-product areas | sum by material, status, and destination; prohibit unexplained netting between products and wastes | scale calibration; inspection disposition; dispatch ticket; treatment receipt; buyer record |
-| `cp_refrigerant_records` | `slaughter_chill_gate` | refrigerant make-up and direct loss | refrigeration service, charge, recovery, and leak records | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; leak_event; system_id; served_areas; operating_hours | service records and charge balance; direct leak measurement where available | kg | every service or leak event; annual reconciliation | complete reporting year or declared campaign with annualized disclosure | all refrigeration systems serving included operations | additions minus recovery and documented stock change; allocate shared systems by documented engineering driver | technician report; purchase and recovery record; leak-test record; equipment register |
-| `cp_direct_emission_records` | `slaughter_chill_gate` | on-site combustion emissions | stack test, continuous monitor, fuel, and operating records | source_id; pollutant; measured_concentration; gas_flow; operating_time; emitted_mass; fuel_quantity; factor_reference | direct measurement preferred; calculated values require separately cited pollutant factors | kg pollutant; source units | per permit and operating plan | representative normal and material abnormal operation | all included on-site combustion sources | sum measured mass by pollutant and compartment; keep calculated results distinct | accredited test report; monitor QA; fuel invoice; factor source and formula |
+| `cp_energy_records` | `slaughter_chill_gate` | electricity and process heat | submeter, main meter, fuel invoice, steam meter, and operating log | meter_id; opening_reading; closing_reading; electricity_kWh; fuel_quantity; fuel_unit; heating_value_basis; steam_or_heat_kWh; included_area; allocation_driver; downtime | direct submetering preferred; reconcile allocated records to site totals and invoices. sum by carrier; convert to kWh; allocate shared systems with documented driver; reconcile to site total | kWh plus native fuel unit | daily or shift; monthly invoice reconciliation | representative continuous period, normally at least 12 months or a complete seasonal campaign | all included slaughter, chilling, cold holding, optional processing, and on-site treatment equipment | per 1 kg reference flow | meter calibration; invoices; conversion factors; operating-hour and refrigeration-load records |
+| `cp_water_wastewater_records` | `slaughter_chill_gate` | supplied water and wastewater | water meters, wastewater flow meters, production logs, and water-balance records | supply_meter_readings; non_contact_cooling_water; stormwater; process_water; wastewater_volume; discharge_route; pre_treatment_status; product_mass; carcass_basis_mass | direct meters at supply and discharge; engineering balance only for documented gaps. sum process water and wastewater separately; exclude separately discharged cooling water and stormwater; reconcile unexplained balance | m3 | daily or shift; monthly reconciliation | same period as production and energy records | all included water uses and discharge points | per 1 kg reference flow | meter calibration; water flow diagram; meter map; discharge and treatment records |
+| `cp_consumables_records` | `slaughter_chill_gate` | cleaning and disinfection agents | stock issue, purchase, concentration, and cleaning schedule records | product_name; active_ingredient; concentration; issued_mass; returned_mass; dilution_ratio; application_area; lot_id | inventory reconciliation linked to sanitation records. sum net issue by product and active ingredient; exclude unrelated facility use | kg product; kg active ingredient | each issue; monthly reconciliation | same reporting period as production | all included cleaning and sanitation areas | per 1 kg reference flow | invoices; safety data sheet; stock ledger; sanitation log |
+| `cp_packaging_records` | `slaughter_chill_gate` | primary packaging | bill of materials, stock issue, scrap, and packed-output records | material; item_mass; items_issued; returned_items; scrap_mass; reusable_loss; packed_product_mass | mass-per-item verification plus inventory reconciliation. aggregate by material; include attributable scrap; exclude returnable assets except measured losses | kg | each packaging run; monthly reconciliation | all packed lots in reporting period | all declared primary packaging lines | per 1 kg reference flow | supplier specification; sample weighing; stock ledger; scrap record |
+| `cp_output_stream_records` | `slaughter_chill_gate` | edible co-products, marketable by-products, and organic waste | dedicated scale, container, dispatch, inspection, and treatment records | stream_id; material_name; edible_status; risk_class; measured_mass; destination; product_or_waste_status; buyer_or_treatment_provider; lot_id | weigh each stream or use verified container tare and gross mass. sum by material, status, and destination; prohibit unexplained netting between products and wastes | kg | each container, batch, or dispatch | all output streams in reporting period | all evisceration, cutting, sorting, storage, and by-product areas | per 1 kg reference flow | scale calibration; inspection disposition; dispatch ticket; treatment receipt; buyer record |
+| `cp_refrigerant_records` | `slaughter_chill_gate` | refrigerant make-up and direct loss | refrigeration service, charge, recovery, and leak records | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; leak_event; system_id; served_areas; operating_hours | service records and charge balance; direct leak measurement where available. additions minus recovery and documented stock change; allocate shared systems by documented engineering driver | kg | every service or leak event; annual reconciliation | complete reporting year or declared campaign with annualized disclosure | all refrigeration systems serving included operations | per 1 kg reference flow | technician report; purchase and recovery record; leak-test record; equipment register |
+| `cp_direct_emission_records` | `slaughter_chill_gate` | on-site combustion emissions | stack test, continuous monitor, fuel, and operating records | source_id; pollutant; measured_concentration; gas_flow; operating_time; emitted_mass; fuel_quantity; factor_reference | direct measurement preferred; calculated values require separately cited pollutant factors. sum measured mass by pollutant and compartment; keep calculated results distinct | kg pollutant; source units | per permit and operating plan | representative normal and material abnormal operation | all included on-site combustion sources | per 1 kg reference flow | accredited test report; monitor QA; fuel invoice; factor source and formula |
 
 ### Calculation Rules
 
@@ -395,6 +427,7 @@ Record measured direct emissions from included on-site combustion individually. 
 | `calc_refrigerant_loss` | Refrigeration systems | refrigerant loss = opening charge + additions − recovered refrigerant − closing charge, adjusted for documented transfers | charge and service records | kg refrigerant emitted by identity | `ec-bat-slaughterhouses-2023` |
 | `calc_mass_balance` | Slaughter route | compare accepted live mass and other material inputs with reference meat, co-products, wastes, retained water change, and documented stock changes; explain the residual rather than forcing closure | all material inputs and outputs; stock changes; moisture or uptake | mass-balance residual and relative closure | `mass-balance-identity`; `ifc-poultry-processing-ehs-2007` |
 | `calc_allocation_fractions` | Shared burdens | allocation fraction for each co-product = selected allocation quantity for that co-product / sum of selected allocation quantities for all product outputs; fractions must sum to 1 within rounding tolerance | direct assignments; product masses or other physical driver; or documented market values | allocation fraction and allocated burden by output | `eu-pef-2021-2279` |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

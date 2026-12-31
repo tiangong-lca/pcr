@@ -40,11 +40,11 @@ No inventory amount or range in this candidate PCR is a category default. Every 
 | How much | 1 kg net conforming product at manufacturing-gate release. |
 | How well | Meets the declared recipe, anatomical identity, product-form, preservation-process, package-integrity, food-safety, legal-market, and release specifications; package mass is excluded. |
 | How long or cycle | One production lot from factory-gate receipt through finished-product release; storage duration and temperature are lot-specific records. |
-| reference_flow_link | The 1 kg net reference amount is the UUID-bearing output of `packaging_storage_release`; all foreground exchanges are normalized through measured stage transfers to that output. |
+| reference_flow_link | `packaging_storage_release_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product, excluding packaging. |
+| Reference amount | 1 |
 | Reference product flow | Other prepared or preserved meat, meat offal or blood `61b39162-1ed6-4d66-b54b-9c0889bd9fc4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ No inventory amount or range in this candidate PCR is a category default. Every 
 | Required qualifiers | Exact animal species; exact anatomical tissue or blood source for every animal-origin recipe input; incoming chilled or frozen state; concrete non-sausage product form; exactly one preservation route; recipe and additive specification; final ambient or chilled state; primary and secondary package specification; net-mass method; lot and site; time period; allocation choice; waste and co-product destinations; lawful sourcing declaration where relevant. |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The 1 kg net reference amount is the UUID-bearing output of `packaging_storage_release`; all foreground exchanges are normalized through measured stage transfers to that output.
+
+Quantity basis — 1 kg net conforming product, excluding packaging.
 
 ## 4. Measurement and Unit Rules
 
@@ -111,13 +115,15 @@ This process uses 1 kg accepted animal-origin material released to preparation a
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -126,13 +132,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -141,13 +149,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -156,13 +166,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -171,13 +183,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -186,13 +200,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -201,13 +217,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -216,13 +234,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -231,13 +251,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Ammonia refrigerant R717 make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -246,13 +268,15 @@ Ammonia refrigerant R717 make-up is a single product exchange. Record it only fo
 
 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -261,13 +285,15 @@ Ammonia refrigerant R717 make-up is a single product exchange. Record it only fo
 
 R404A refrigerant blend make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: R404A refrigerant blend
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -276,13 +302,15 @@ R404A refrigerant blend make-up is a single product exchange. Record it only for
 
 Potable ice is recorded separately when it enters direct product contact or temperature control at receipt.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable ice
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net quantity crossing this process boundary from calibrated foreground records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -291,13 +319,15 @@ Potable ice is recorded separately when it enters direct product contact or temp
 
 Chilled beef skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled beef skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -306,13 +336,15 @@ Chilled beef skeletal muscle is one exact animal-origin ingredient crossing the 
 
 Frozen beef skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen beef skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -321,13 +353,15 @@ Frozen beef skeletal muscle is one exact animal-origin ingredient crossing the f
 
 Chilled pork skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled pork skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -336,13 +370,15 @@ Chilled pork skeletal muscle is one exact animal-origin ingredient crossing the 
 
 Frozen pork skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen pork skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -351,13 +387,15 @@ Frozen pork skeletal muscle is one exact animal-origin ingredient crossing the f
 
 Chilled mutton skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled mutton skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -366,13 +404,15 @@ Chilled mutton skeletal muscle is one exact animal-origin ingredient crossing th
 
 Frozen mutton skeletal muscle is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen mutton skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -381,13 +421,15 @@ Frozen mutton skeletal muscle is one exact animal-origin ingredient crossing the
 
 Chilled rabbit meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled rabbit meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -396,13 +438,15 @@ Chilled rabbit meat is one exact animal-origin ingredient crossing the factory-g
 
 Frozen rabbit meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen rabbit meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -411,13 +455,15 @@ Frozen rabbit meat is one exact animal-origin ingredient crossing the factory-ga
 
 Chilled chicken meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled chicken meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -426,13 +472,15 @@ Chilled chicken meat is one exact animal-origin ingredient crossing the factory-
 
 Frozen chicken meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen chicken meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -441,13 +489,15 @@ Frozen chicken meat is one exact animal-origin ingredient crossing the factory-g
 
 Chilled duck meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled duck meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -456,13 +506,15 @@ Chilled duck meat is one exact animal-origin ingredient crossing the factory-gat
 
 Frozen duck meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen duck meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -471,13 +523,15 @@ Frozen duck meat is one exact animal-origin ingredient crossing the factory-gate
 
 Chilled frog legs is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -486,13 +540,15 @@ Chilled frog legs is one exact animal-origin ingredient crossing the factory-gat
 
 Frozen frog legs is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -501,13 +557,15 @@ Frozen frog legs is one exact animal-origin ingredient crossing the factory-gate
 
 Chilled seal meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled seal meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -516,13 +574,15 @@ Chilled seal meat is one exact animal-origin ingredient crossing the factory-gat
 
 Frozen seal meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen seal meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -531,13 +591,15 @@ Frozen seal meat is one exact animal-origin ingredient crossing the factory-gate
 
 Chilled whale meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled whale meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -546,13 +608,15 @@ Chilled whale meat is one exact animal-origin ingredient crossing the factory-ga
 
 Frozen whale meat is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen whale meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -561,13 +625,15 @@ Frozen whale meat is one exact animal-origin ingredient crossing the factory-gat
 
 Chilled beef liver is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled beef liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -576,13 +642,15 @@ Chilled beef liver is one exact animal-origin ingredient crossing the factory-ga
 
 Frozen beef liver is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen beef liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -591,13 +659,15 @@ Frozen beef liver is one exact animal-origin ingredient crossing the factory-gat
 
 Chilled pork liver is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled pork liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -606,13 +676,15 @@ Chilled pork liver is one exact animal-origin ingredient crossing the factory-ga
 
 Frozen pork liver is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen pork liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -621,13 +693,15 @@ Frozen pork liver is one exact animal-origin ingredient crossing the factory-gat
 
 Chilled beef heart is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled beef heart
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -636,13 +710,15 @@ Chilled beef heart is one exact animal-origin ingredient crossing the factory-ga
 
 Frozen beef heart is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen beef heart
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -651,13 +727,15 @@ Frozen beef heart is one exact animal-origin ingredient crossing the factory-gat
 
 Chilled beef tongue is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled beef tongue
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -666,13 +744,15 @@ Chilled beef tongue is one exact animal-origin ingredient crossing the factory-g
 
 Frozen beef tongue is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen beef tongue
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -681,13 +761,15 @@ Frozen beef tongue is one exact animal-origin ingredient crossing the factory-ga
 
 Chilled pig blood is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled pig blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -696,13 +778,15 @@ Chilled pig blood is one exact animal-origin ingredient crossing the factory-gat
 
 Frozen pig blood is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen pig blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -711,13 +795,15 @@ Frozen pig blood is one exact animal-origin ingredient crossing the factory-gate
 
 Chilled bovine blood is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chilled bovine blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact chilled animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -726,13 +812,15 @@ Chilled bovine blood is one exact animal-origin ingredient crossing the factory-
 
 Frozen bovine blood is one exact animal-origin ingredient crossing the factory-gate boundary. It is not a proxy for another species, tissue, blood source, or receipt state.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frozen bovine blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the net received mass of this exact frozen animal, tissue, or blood identity after subtracting transport packaging; preserve supplier lot and receipt-temperature records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -747,13 +835,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -762,13 +852,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_resource`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -781,13 +873,15 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 Accepted beef skeletal muscle is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -796,13 +890,15 @@ Accepted beef skeletal muscle is a single internal product transfer after receip
 
 Accepted pork skeletal muscle is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pork skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -811,13 +907,15 @@ Accepted pork skeletal muscle is a single internal product transfer after receip
 
 Accepted mutton skeletal muscle is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted mutton skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -826,13 +924,15 @@ Accepted mutton skeletal muscle is a single internal product transfer after rece
 
 Accepted rabbit meat is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted rabbit meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -841,13 +941,15 @@ Accepted rabbit meat is a single internal product transfer after receipt inspect
 
 Accepted chicken meat is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted chicken meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -856,13 +958,15 @@ Accepted chicken meat is a single internal product transfer after receipt inspec
 
 Accepted duck meat is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted duck meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -871,13 +975,15 @@ Accepted duck meat is a single internal product transfer after receipt inspectio
 
 Accepted frog legs is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -886,13 +992,15 @@ Accepted frog legs is a single internal product transfer after receipt inspectio
 
 Accepted seal meat is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted seal meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -901,13 +1009,15 @@ Accepted seal meat is a single internal product transfer after receipt inspectio
 
 Accepted whale meat is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted whale meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -916,13 +1026,15 @@ Accepted whale meat is a single internal product transfer after receipt inspecti
 
 Accepted beef liver is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -931,13 +1043,15 @@ Accepted beef liver is a single internal product transfer after receipt inspecti
 
 Accepted pork liver is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pork liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -946,13 +1060,15 @@ Accepted pork liver is a single internal product transfer after receipt inspecti
 
 Accepted beef heart is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef heart
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -961,13 +1077,15 @@ Accepted beef heart is a single internal product transfer after receipt inspecti
 
 Accepted beef tongue is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef tongue
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -976,13 +1094,15 @@ Accepted beef tongue is a single internal product transfer after receipt inspect
 
 Accepted pig blood is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pig blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -991,13 +1111,15 @@ Accepted pig blood is a single internal product transfer after receipt inspectio
 
 Accepted bovine blood is a single internal product transfer after receipt inspection, with species and anatomical identity preserved.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted bovine blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass released to preparation after inspection; retain the incoming chilled or frozen state in lot metadata.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_material`
 - Sources: `unsd-cpc-3-21189`, `eu-reg-853-2004`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1008,13 +1130,15 @@ Accepted bovine blood is a single internal product transfer after receipt inspec
 
 Recovered Ammonia refrigerant R717 is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1023,13 +1147,15 @@ Recovered Ammonia refrigerant R717 is a separate maintenance waste exchange from
 
 Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1038,13 +1164,15 @@ Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a is a separate maintenan
 
 Recovered R404A refrigerant blend is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered R404A refrigerant blend
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1053,13 +1181,15 @@ Recovered R404A refrigerant blend is a separate maintenance waste exchange from 
 
 Rejected beef skeletal muscle is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected beef skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1068,13 +1198,15 @@ Rejected beef skeletal muscle is a single species- and tissue-specific waste str
 
 Rejected pork skeletal muscle is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pork skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1083,13 +1215,15 @@ Rejected pork skeletal muscle is a single species- and tissue-specific waste str
 
 Rejected mutton skeletal muscle is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected mutton skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1098,13 +1232,15 @@ Rejected mutton skeletal muscle is a single species- and tissue-specific waste s
 
 Rejected rabbit meat is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected rabbit meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1113,13 +1249,15 @@ Rejected rabbit meat is a single species- and tissue-specific waste stream from 
 
 Rejected chicken meat is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected chicken meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1128,13 +1266,15 @@ Rejected chicken meat is a single species- and tissue-specific waste stream from
 
 Rejected duck meat is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected duck meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1143,13 +1283,15 @@ Rejected duck meat is a single species- and tissue-specific waste stream from re
 
 Rejected frog legs is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1158,13 +1300,15 @@ Rejected frog legs is a single species- and tissue-specific waste stream from re
 
 Rejected seal meat is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seal meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1173,13 +1317,15 @@ Rejected seal meat is a single species- and tissue-specific waste stream from re
 
 Rejected whale meat is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected whale meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1188,13 +1334,15 @@ Rejected whale meat is a single species- and tissue-specific waste stream from r
 
 Rejected beef liver is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected beef liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1203,13 +1351,15 @@ Rejected beef liver is a single species- and tissue-specific waste stream from r
 
 Rejected pork liver is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pork liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1218,13 +1368,15 @@ Rejected pork liver is a single species- and tissue-specific waste stream from r
 
 Rejected beef heart is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected beef heart
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1233,13 +1385,15 @@ Rejected beef heart is a single species- and tissue-specific waste stream from r
 
 Rejected beef tongue is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected beef tongue
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1248,13 +1402,15 @@ Rejected beef tongue is a single species- and tissue-specific waste stream from 
 
 Rejected pig blood is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pig blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1263,13 +1419,15 @@ Rejected pig blood is a single species- and tissue-specific waste stream from re
 
 Rejected bovine blood is a single species- and tissue-specific waste stream from receipt inspection.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected bovine blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately weighed rejected mass and documented waste destination; do not net it against accepted material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1278,13 +1436,15 @@ Rejected bovine blood is a single species- and tissue-specific waste stream from
 
 Discarded low-density polyethylene raw-material liner is one material-specific inbound packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded low-density polyethylene raw-material liner
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed material becoming waste at receipt; exclude returned reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-pef-2021-2279`
@@ -1293,13 +1453,15 @@ Discarded low-density polyethylene raw-material liner is one material-specific i
 
 Discarded corrugated fibreboard raw-material box is one material-specific inbound packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded corrugated fibreboard raw-material box
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed material becoming waste at receipt; exclude returned reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-pef-2021-2279`
@@ -1308,13 +1470,15 @@ Discarded corrugated fibreboard raw-material box is one material-specific inboun
 
 Discarded high-density polyethylene raw-material tote is one material-specific inbound packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded high-density polyethylene raw-material tote
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed material becoming waste at receipt; exclude returned reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-pef-2021-2279`
@@ -1323,13 +1487,15 @@ Discarded high-density polyethylene raw-material tote is one material-specific i
 
 Discarded wooden raw-material pallet is one material-specific inbound packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded wooden raw-material pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed material becoming waste at receipt; exclude returned reusable items.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-pef-2021-2279`
@@ -1338,13 +1504,15 @@ Discarded wooden raw-material pallet is one material-specific inbound packaging 
 
 Raw-material thawing wastewater is a distinct aqueous waste stream from receipt handling and is not pooled with another process wastewater card.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Raw-material thawing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density and preserve its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1353,13 +1521,15 @@ Raw-material thawing wastewater is a distinct aqueous waste stream from receipt 
 
 Raw-material drip-loss wastewater is a distinct aqueous waste stream from receipt handling and is not pooled with another process wastewater card.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Raw-material drip-loss wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density and preserve its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_receipt_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1370,13 +1540,15 @@ Raw-material drip-loss wastewater is a distinct aqueous waste stream from receip
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1385,13 +1557,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1400,13 +1574,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1415,13 +1591,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1430,13 +1608,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1445,13 +1625,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1460,13 +1642,15 @@ Particulate matter from 2.5 to 10 micrometres to air is reported as one direct e
 
 Ammonia to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1475,13 +1659,15 @@ Ammonia to air is one refrigerant species emitted to air and must not be combine
 
 1,1,1,2-Tetrafluoroethane HFC-134a to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane HFC-134a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1490,13 +1676,15 @@ Ammonia to air is one refrigerant species emitted to air and must not be combine
 
 Pentafluoroethane HFC-125 to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pentafluoroethane HFC-125 to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1505,13 +1693,15 @@ Pentafluoroethane HFC-125 to air is one refrigerant species emitted to air and m
 
 1,1,1-Trifluoroethane HFC-143a to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1-Trifluoroethane HFC-143a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_material_receipt_emission`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -1528,13 +1718,15 @@ This process uses 1 kg declared route precursor released as its quantitative ref
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1543,13 +1735,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1558,13 +1752,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1573,13 +1769,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1588,13 +1786,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1603,13 +1803,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1618,13 +1820,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1633,13 +1837,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1648,13 +1854,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Accepted beef skeletal muscle is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1663,13 +1871,15 @@ Accepted beef skeletal muscle is one exact internal ingredient transfer into pre
 
 Accepted pork skeletal muscle is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pork skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1678,13 +1888,15 @@ Accepted pork skeletal muscle is one exact internal ingredient transfer into pre
 
 Accepted mutton skeletal muscle is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted mutton skeletal muscle
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1693,13 +1905,15 @@ Accepted mutton skeletal muscle is one exact internal ingredient transfer into p
 
 Accepted rabbit meat is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted rabbit meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1708,13 +1922,15 @@ Accepted rabbit meat is one exact internal ingredient transfer into preparation 
 
 Accepted chicken meat is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted chicken meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1723,13 +1939,15 @@ Accepted chicken meat is one exact internal ingredient transfer into preparation
 
 Accepted duck meat is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted duck meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1738,13 +1956,15 @@ Accepted duck meat is one exact internal ingredient transfer into preparation an
 
 Accepted frog legs is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1753,13 +1973,15 @@ Accepted frog legs is one exact internal ingredient transfer into preparation an
 
 Accepted seal meat is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted seal meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1768,13 +1990,15 @@ Accepted seal meat is one exact internal ingredient transfer into preparation an
 
 Accepted whale meat is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted whale meat
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1783,13 +2007,15 @@ Accepted whale meat is one exact internal ingredient transfer into preparation a
 
 Accepted beef liver is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1798,13 +2024,15 @@ Accepted beef liver is one exact internal ingredient transfer into preparation a
 
 Accepted pork liver is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pork liver
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1813,13 +2041,15 @@ Accepted pork liver is one exact internal ingredient transfer into preparation a
 
 Accepted beef heart is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef heart
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1828,13 +2058,15 @@ Accepted beef heart is one exact internal ingredient transfer into preparation a
 
 Accepted beef tongue is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted beef tongue
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1843,13 +2075,15 @@ Accepted beef tongue is one exact internal ingredient transfer into preparation 
 
 Accepted pig blood is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted pig blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1858,13 +2092,15 @@ Accepted pig blood is one exact internal ingredient transfer into preparation an
 
 Accepted bovine blood is one exact internal ingredient transfer into preparation and formulation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Accepted bovine blood
 - Flow property / unit: Mass / kg
 - Amount rule: Record accepted mass entering preparation from the receipt lot record; preserve exact species and anatomical identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1873,13 +2109,15 @@ Accepted bovine blood is one exact internal ingredient transfer into preparation
 
 Beef tallow is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef tallow
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of beef tallow; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1888,13 +2126,15 @@ Beef tallow is one exact recipe ingredient or additive. Its use is conditional o
 
 Pork lard is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork lard
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of pork lard; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1903,13 +2143,15 @@ Pork lard is one exact recipe ingredient or additive. Its use is conditional on 
 
 Chicken fat is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken fat
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of chicken fat; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1918,13 +2160,15 @@ Chicken fat is one exact recipe ingredient or additive. Its use is conditional o
 
 Sodium chloride is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium chloride; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1933,13 +2177,15 @@ Sodium chloride is one exact recipe ingredient or additive. Its use is condition
 
 Sucrose is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sucrose
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sucrose; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1948,13 +2194,15 @@ Sucrose is one exact recipe ingredient or additive. Its use is conditional on th
 
 Black pepper powder is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Black pepper powder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of black pepper powder; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1963,13 +2211,15 @@ Black pepper powder is one exact recipe ingredient or additive. Its use is condi
 
 Paprika powder is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Paprika powder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of paprika powder; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1978,13 +2228,15 @@ Paprika powder is one exact recipe ingredient or additive. Its use is conditiona
 
 Garlic powder is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Garlic powder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of garlic powder; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -1993,13 +2245,15 @@ Garlic powder is one exact recipe ingredient or additive. Its use is conditional
 
 Onion powder is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Onion powder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of onion powder; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2008,13 +2262,15 @@ Onion powder is one exact recipe ingredient or additive. Its use is conditional 
 
 Sodium nitrite is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium nitrite
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium nitrite; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2023,13 +2279,15 @@ Sodium nitrite is one exact recipe ingredient or additive. Its use is conditiona
 
 Sodium nitrate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium nitrate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium nitrate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2038,13 +2296,15 @@ Sodium nitrate is one exact recipe ingredient or additive. Its use is conditiona
 
 Sodium erythorbate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium erythorbate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium erythorbate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2053,13 +2313,15 @@ Sodium erythorbate is one exact recipe ingredient or additive. Its use is condit
 
 Sodium ascorbate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium ascorbate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium ascorbate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2068,13 +2330,15 @@ Sodium ascorbate is one exact recipe ingredient or additive. Its use is conditio
 
 Sodium tripolyphosphate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium tripolyphosphate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium tripolyphosphate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2083,13 +2347,15 @@ Sodium tripolyphosphate is one exact recipe ingredient or additive. Its use is c
 
 Carrageenan is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carrageenan
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of carrageenan; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2098,13 +2364,15 @@ Carrageenan is one exact recipe ingredient or additive. Its use is conditional o
 
 Potato starch is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potato starch
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of potato starch; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2113,13 +2381,15 @@ Potato starch is one exact recipe ingredient or additive. Its use is conditional
 
 Maize starch is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Maize starch
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of maize starch; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2128,13 +2398,15 @@ Maize starch is one exact recipe ingredient or additive. Its use is conditional 
 
 Soy protein isolate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Soy protein isolate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of soy protein isolate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2143,13 +2415,15 @@ Soy protein isolate is one exact recipe ingredient or additive. Its use is condi
 
 Milk protein concentrate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Milk protein concentrate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of milk protein concentrate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2158,13 +2432,15 @@ Milk protein concentrate is one exact recipe ingredient or additive. Its use is 
 
 Dried egg white is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Dried egg white
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of dried egg white; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2173,13 +2449,15 @@ Dried egg white is one exact recipe ingredient or additive. Its use is condition
 
 Acetic acid is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of acetic acid; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2188,13 +2466,15 @@ Acetic acid is one exact recipe ingredient or additive. Its use is conditional o
 
 Lactic acid is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Lactic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of lactic acid; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2203,13 +2483,15 @@ Lactic acid is one exact recipe ingredient or additive. Its use is conditional o
 
 Citric acid is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Citric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of citric acid; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2218,13 +2500,15 @@ Citric acid is one exact recipe ingredient or additive. Its use is conditional o
 
 Wheat breadcrumbs is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Wheat breadcrumbs
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of wheat breadcrumbs; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2233,13 +2517,15 @@ Wheat breadcrumbs is one exact recipe ingredient or additive. Its use is conditi
 
 Spinach leaves is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spinach leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of spinach leaves; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2248,13 +2534,15 @@ Spinach leaves is one exact recipe ingredient or additive. Its use is conditiona
 
 Carrot pieces is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carrot pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of carrot pieces; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2263,13 +2551,15 @@ Carrot pieces is one exact recipe ingredient or additive. Its use is conditional
 
 Pork stock is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork stock
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of pork stock; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2278,13 +2568,15 @@ Pork stock is one exact recipe ingredient or additive. Its use is conditional on
 
 Beef stock is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef stock
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of beef stock; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2293,13 +2585,15 @@ Beef stock is one exact recipe ingredient or additive. Its use is conditional on
 
 Edible bovine gelatine is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Edible bovine gelatine
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of edible bovine gelatine; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2308,13 +2602,15 @@ Edible bovine gelatine is one exact recipe ingredient or additive. Its use is co
 
 Sodium lactate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium lactate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of sodium lactate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2323,13 +2619,15 @@ Sodium lactate is one exact recipe ingredient or additive. Its use is conditiona
 
 Potassium sorbate is one exact recipe ingredient or additive. Its use is conditional on the locked product formulation and is never a proxy for another ingredient.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potassium sorbate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the recipe-batch issue mass of potassium sorbate; retain supplier specification, food-law compliance, lot, and allergen declaration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2344,13 +2642,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2359,13 +2659,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2378,13 +2680,15 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 Seasoned beef skeletal-muscle pieces for cooking is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned beef skeletal-muscle pieces for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2393,13 +2697,15 @@ Seasoned beef skeletal-muscle pieces for cooking is one concrete product-form tr
 
 Coated chicken meat pieces for frying is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Coated chicken meat pieces for frying
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2408,13 +2714,15 @@ Coated chicken meat pieces for frying is one concrete product-form transfer. A d
 
 Seasoned pork skeletal-muscle pieces for roasting is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned pork skeletal-muscle pieces for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2423,13 +2731,15 @@ Seasoned pork skeletal-muscle pieces for roasting is one concrete product-form t
 
 Seasoned frog legs for steaming is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned frog legs for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2438,13 +2748,15 @@ Seasoned frog legs for steaming is one concrete product-form transfer. A data pa
 
 Stuffed duck meat roll for roasting is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Stuffed duck meat roll for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2453,13 +2765,15 @@ Stuffed duck meat roll for roasting is one concrete product-form transfer. A dat
 
 Pork liver pâté mixture for cooking is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork liver pâté mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2468,13 +2782,15 @@ Pork liver pâté mixture for cooking is one concrete product-form transfer. A d
 
 Beef meat-paste mixture for cooking is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef meat-paste mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2483,13 +2799,15 @@ Beef meat-paste mixture for cooking is one concrete product-form transfer. A dat
 
 Pork rillettes mixture for cooking is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork rillettes mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2498,13 +2816,15 @@ Pork rillettes mixture for cooking is one concrete product-form transfer. A data
 
 Chicken galantine mixture for cooking is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken galantine mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2513,13 +2833,15 @@ Chicken galantine mixture for cooking is one concrete product-form transfer. A d
 
 Pig-blood curd mixture for steaming is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pig-blood curd mixture for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2528,13 +2850,15 @@ Pig-blood curd mixture for steaming is one concrete product-form transfer. A dat
 
 Seasoned seal meat pieces for canning is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned seal meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2543,13 +2867,15 @@ Seasoned seal meat pieces for canning is one concrete product-form transfer. A d
 
 Seasoned whale meat pieces for canning is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned whale meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2558,13 +2884,15 @@ Seasoned whale meat pieces for canning is one concrete product-form transfer. A 
 
 Pork skeletal-muscle pieces for vinegar pickling is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork skeletal-muscle pieces for vinegar pickling
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2573,13 +2901,15 @@ Pork skeletal-muscle pieces for vinegar pickling is one concrete product-form tr
 
 Unpreserved seasoned minced mutton patty is one concrete product-form transfer. A data package selects it only with the matching declared formulation and route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Unpreserved seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass released to the one declared preservation route from batch-scale records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2588,13 +2918,15 @@ Unpreserved seasoned minced mutton patty is one concrete product-form transfer. 
 
 Bovine bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Bovine bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2603,13 +2935,15 @@ Bovine bone is a single animal-specific co-product exchange only when it has a d
 
 Porcine bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Porcine bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2618,13 +2952,15 @@ Porcine bone is a single animal-specific co-product exchange only when it has a 
 
 Ovine bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ovine bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2633,13 +2969,15 @@ Ovine bone is a single animal-specific co-product exchange only when it has a do
 
 Rabbit bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rabbit bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2648,13 +2986,15 @@ Rabbit bone is a single animal-specific co-product exchange only when it has a d
 
 Chicken bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2663,13 +3003,15 @@ Chicken bone is a single animal-specific co-product exchange only when it has a 
 
 Duck bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Duck bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2678,13 +3020,15 @@ Duck bone is a single animal-specific co-product exchange only when it has a doc
 
 Frog bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frog bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2693,13 +3037,15 @@ Frog bone is a single animal-specific co-product exchange only when it has a doc
 
 Seal bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seal bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2708,13 +3054,15 @@ Seal bone is a single animal-specific co-product exchange only when it has a doc
 
 Whale bone is a single animal-specific co-product exchange only when it has a documented function and market destination.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Whale bone
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered bone leaving for a documented beneficial use; otherwise classify it as the matching waste destination in the data package.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2723,13 +3071,15 @@ Whale bone is a single animal-specific co-product exchange only when it has a do
 
 Beef adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2738,13 +3088,15 @@ Beef adipose tissue for rendering is a single animal-specific co-product transfe
 
 Pork adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2753,13 +3105,15 @@ Pork adipose tissue for rendering is a single animal-specific co-product transfe
 
 Mutton adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Mutton adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2768,13 +3122,15 @@ Mutton adipose tissue for rendering is a single animal-specific co-product trans
 
 Rabbit adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rabbit adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2783,13 +3139,15 @@ Rabbit adipose tissue for rendering is a single animal-specific co-product trans
 
 Chicken adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2798,13 +3156,15 @@ Chicken adipose tissue for rendering is a single animal-specific co-product tran
 
 Duck adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Duck adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2813,13 +3173,15 @@ Duck adipose tissue for rendering is a single animal-specific co-product transfe
 
 Seal adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seal adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2828,13 +3190,15 @@ Seal adipose tissue for rendering is a single animal-specific co-product transfe
 
 Whale adipose tissue for rendering is a single animal-specific co-product transfer when recovery is documented.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Whale adipose tissue for rendering
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed adipose tissue leaving for documented rendering; do not assign a co-product function without evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_material`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -2845,13 +3209,15 @@ Whale adipose tissue for rendering is a single animal-specific co-product transf
 
 Rejected seasoned beef skeletal-muscle pieces for cooking is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned beef skeletal-muscle pieces for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2860,13 +3226,15 @@ Rejected seasoned beef skeletal-muscle pieces for cooking is a single product-fo
 
 Rejected coated chicken meat pieces for frying is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected coated chicken meat pieces for frying
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2875,13 +3243,15 @@ Rejected coated chicken meat pieces for frying is a single product-form-specific
 
 Rejected seasoned pork skeletal-muscle pieces for roasting is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned pork skeletal-muscle pieces for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2890,13 +3260,15 @@ Rejected seasoned pork skeletal-muscle pieces for roasting is a single product-f
 
 Rejected seasoned frog legs for steaming is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned frog legs for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2905,13 +3277,15 @@ Rejected seasoned frog legs for steaming is a single product-form-specific proce
 
 Rejected stuffed duck meat roll for roasting is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected stuffed duck meat roll for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2920,13 +3294,15 @@ Rejected stuffed duck meat roll for roasting is a single product-form-specific p
 
 Rejected pork liver pâté mixture for cooking is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pork liver pâté mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2935,13 +3311,15 @@ Rejected pork liver pâté mixture for cooking is a single product-form-specific
 
 Rejected beef meat-paste mixture for cooking is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected beef meat-paste mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2950,13 +3328,15 @@ Rejected beef meat-paste mixture for cooking is a single product-form-specific p
 
 Rejected pork rillettes mixture for cooking is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pork rillettes mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2965,13 +3345,15 @@ Rejected pork rillettes mixture for cooking is a single product-form-specific pr
 
 Rejected chicken galantine mixture for cooking is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected chicken galantine mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2980,13 +3362,15 @@ Rejected chicken galantine mixture for cooking is a single product-form-specific
 
 Rejected pig-blood curd mixture for steaming is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pig-blood curd mixture for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -2995,13 +3379,15 @@ Rejected pig-blood curd mixture for steaming is a single product-form-specific p
 
 Rejected seasoned seal meat pieces for canning is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned seal meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3010,13 +3396,15 @@ Rejected seasoned seal meat pieces for canning is a single product-form-specific
 
 Rejected seasoned whale meat pieces for canning is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned whale meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3025,13 +3413,15 @@ Rejected seasoned whale meat pieces for canning is a single product-form-specifi
 
 Rejected pork skeletal-muscle pieces for vinegar pickling is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected pork skeletal-muscle pieces for vinegar pickling
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3040,13 +3430,15 @@ Rejected pork skeletal-muscle pieces for vinegar pickling is a single product-fo
 
 Rejected unpreserved seasoned minced mutton patty is a single product-form-specific process waste.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected unpreserved seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed precursor rejected before preservation and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3055,13 +3447,15 @@ Rejected unpreserved seasoned minced mutton patty is a single product-form-speci
 
 Beef skeletal muscle trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef skeletal muscle trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3070,13 +3464,15 @@ Beef skeletal muscle trimming waste is a single species- and tissue-specific sol
 
 Pork skeletal muscle trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork skeletal muscle trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3085,13 +3481,15 @@ Pork skeletal muscle trimming waste is a single species- and tissue-specific sol
 
 Mutton skeletal muscle trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Mutton skeletal muscle trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3100,13 +3498,15 @@ Mutton skeletal muscle trimming waste is a single species- and tissue-specific s
 
 Rabbit meat trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rabbit meat trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3115,13 +3515,15 @@ Rabbit meat trimming waste is a single species- and tissue-specific solid waste 
 
 Chicken meat trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken meat trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3130,13 +3532,15 @@ Chicken meat trimming waste is a single species- and tissue-specific solid waste
 
 Duck meat trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Duck meat trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3145,13 +3549,15 @@ Duck meat trimming waste is a single species- and tissue-specific solid waste st
 
 Frog legs trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Frog legs trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3160,13 +3566,15 @@ Frog legs trimming waste is a single species- and tissue-specific solid waste st
 
 Seal meat trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seal meat trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3175,13 +3583,15 @@ Seal meat trimming waste is a single species- and tissue-specific solid waste st
 
 Whale meat trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Whale meat trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3190,13 +3600,15 @@ Whale meat trimming waste is a single species- and tissue-specific solid waste s
 
 Beef liver trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef liver trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3205,13 +3617,15 @@ Beef liver trimming waste is a single species- and tissue-specific solid waste s
 
 Pork liver trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork liver trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3220,13 +3634,15 @@ Pork liver trimming waste is a single species- and tissue-specific solid waste s
 
 Beef heart trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef heart trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3235,13 +3651,15 @@ Beef heart trimming waste is a single species- and tissue-specific solid waste s
 
 Beef tongue trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef tongue trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3250,13 +3668,15 @@ Beef tongue trimming waste is a single species- and tissue-specific solid waste 
 
 Pig blood trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pig blood trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3265,13 +3685,15 @@ Pig blood trimming waste is a single species- and tissue-specific solid waste st
 
 Bovine blood trimming waste is a single species- and tissue-specific solid waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Bovine blood trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed trimming mass for this exact animal or anatomical identity and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3280,13 +3702,15 @@ Bovine blood trimming waste is a single species- and tissue-specific solid waste
 
 Cutting-equipment wash wastewater is one point-of-generation aqueous waste stream and is not pooled with another wastewater card.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cutting-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3295,13 +3719,15 @@ Cutting-equipment wash wastewater is one point-of-generation aqueous waste strea
 
 Mincing-equipment wash wastewater is one point-of-generation aqueous waste stream and is not pooled with another wastewater card.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Mincing-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3310,13 +3736,15 @@ Mincing-equipment wash wastewater is one point-of-generation aqueous waste strea
 
 Formulation-equipment wash wastewater is one point-of-generation aqueous waste stream and is not pooled with another wastewater card.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Formulation-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3325,13 +3753,15 @@ Formulation-equipment wash wastewater is one point-of-generation aqueous waste s
 
 Discarded kraft-paper ingredient bag is one material-specific empty ingredient-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded kraft-paper ingredient bag
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed empty ingredient packaging becoming waste; retain the material identity and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-pef-2021-2279`
@@ -3340,13 +3770,15 @@ Discarded kraft-paper ingredient bag is one material-specific empty ingredient-p
 
 Discarded low-density polyethylene ingredient liner is one material-specific empty ingredient-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded low-density polyethylene ingredient liner
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed empty ingredient packaging becoming waste; retain the material identity and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-pef-2021-2279`
@@ -3355,13 +3787,15 @@ Discarded low-density polyethylene ingredient liner is one material-specific emp
 
 Discarded high-density polyethylene ingredient drum is one material-specific empty ingredient-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded high-density polyethylene ingredient drum
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed empty ingredient packaging becoming waste; retain the material identity and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_formulation_residue`
 - Sources: `eu-pef-2021-2279`
@@ -3372,13 +3806,15 @@ Discarded high-density polyethylene ingredient drum is one material-specific emp
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3387,13 +3823,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3402,13 +3840,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3417,13 +3857,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3432,13 +3874,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3447,13 +3891,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_formulation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -3470,13 +3916,15 @@ This process uses 1 kg thermally processed product released as its quantitative 
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3485,13 +3933,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3500,13 +3950,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3515,13 +3967,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3530,13 +3984,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3545,13 +4001,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3560,13 +4018,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3575,13 +4035,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3590,13 +4052,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Seasoned beef skeletal-muscle pieces for cooking is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned beef skeletal-muscle pieces for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3605,13 +4069,15 @@ Seasoned beef skeletal-muscle pieces for cooking is one concrete precursor enter
 
 Coated chicken meat pieces for frying is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Coated chicken meat pieces for frying
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3620,13 +4086,15 @@ Coated chicken meat pieces for frying is one concrete precursor entering its nam
 
 Seasoned pork skeletal-muscle pieces for roasting is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned pork skeletal-muscle pieces for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3635,13 +4103,15 @@ Seasoned pork skeletal-muscle pieces for roasting is one concrete precursor ente
 
 Seasoned frog legs for steaming is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned frog legs for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3650,13 +4120,15 @@ Seasoned frog legs for steaming is one concrete precursor entering its named the
 
 Stuffed duck meat roll for roasting is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Stuffed duck meat roll for roasting
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3665,13 +4137,15 @@ Stuffed duck meat roll for roasting is one concrete precursor entering its named
 
 Pork liver pâté mixture for cooking is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork liver pâté mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3680,13 +4154,15 @@ Pork liver pâté mixture for cooking is one concrete precursor entering its nam
 
 Beef meat-paste mixture for cooking is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef meat-paste mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3695,13 +4171,15 @@ Beef meat-paste mixture for cooking is one concrete precursor entering its named
 
 Pork rillettes mixture for cooking is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork rillettes mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3710,13 +4188,15 @@ Pork rillettes mixture for cooking is one concrete precursor entering its named 
 
 Chicken galantine mixture for cooking is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken galantine mixture for cooking
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3725,13 +4205,15 @@ Chicken galantine mixture for cooking is one concrete precursor entering its nam
 
 Pig-blood curd mixture for steaming is one concrete precursor entering its named thermal treatment; it is not interchangeable with another product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pig-blood curd mixture for steaming
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the one locked thermal route from batch transfer records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3740,13 +4222,15 @@ Pig-blood curd mixture for steaming is one concrete precursor entering its named
 
 Rapeseed oil is one exact frying-medium exchange, applicable only when that oil is actually used.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rapeseed oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record rapeseed oil added to the fryer from issue records and fryer inventory change; do not combine it with the other frying oil.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3755,13 +4239,15 @@ Rapeseed oil is one exact frying-medium exchange, applicable only when that oil 
 
 Sunflower oil is one exact frying-medium exchange, applicable only when that oil is actually used.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sunflower oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record sunflower oil added to the fryer from issue records and fryer inventory change; do not combine it with the other frying oil.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3776,13 +4262,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3791,13 +4279,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3810,13 +4300,15 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 Cooked beef skeletal-muscle pieces is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked beef skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3825,13 +4317,15 @@ Cooked beef skeletal-muscle pieces is one concrete processed product transfer pr
 
 Fried chicken meat pieces is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Fried chicken meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3840,13 +4334,15 @@ Fried chicken meat pieces is one concrete processed product transfer produced on
 
 Roasted pork skeletal-muscle pieces is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasted pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3855,13 +4351,15 @@ Roasted pork skeletal-muscle pieces is one concrete processed product transfer p
 
 Steamed frog legs is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steamed frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3870,13 +4368,15 @@ Steamed frog legs is one concrete processed product transfer produced only by th
 
 Roasted stuffed duck meat roll is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasted stuffed duck meat roll
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3885,13 +4385,15 @@ Roasted stuffed duck meat roll is one concrete processed product transfer produc
 
 Cooked pork liver pâté is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked pork liver pâté
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3900,13 +4402,15 @@ Cooked pork liver pâté is one concrete processed product transfer produced onl
 
 Cooked beef meat paste is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked beef meat paste
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3915,13 +4419,15 @@ Cooked beef meat paste is one concrete processed product transfer produced only 
 
 Cooked pork rillettes is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked pork rillettes
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3930,13 +4436,15 @@ Cooked pork rillettes is one concrete processed product transfer produced only b
 
 Cooked chicken galantine is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked chicken galantine
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3945,13 +4453,15 @@ Cooked chicken galantine is one concrete processed product transfer produced onl
 
 Steamed pig-blood curd is one concrete processed product transfer produced only by the matching declared thermal route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steamed pig-blood curd
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented time-temperature process and cooling step.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -3960,13 +4470,15 @@ Steamed pig-blood curd is one concrete processed product transfer produced only 
 
 Recovered beef cooking broth is a single named co-product exchange conditional on documented beneficial use.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered beef cooking broth
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered material only when it has a documented function and market destination; otherwise use the matching waste card.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -3975,13 +4487,15 @@ Recovered beef cooking broth is a single named co-product exchange conditional o
 
 Recovered pork-liver cooking broth is a single named co-product exchange conditional on documented beneficial use.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered pork-liver cooking broth
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered material only when it has a documented function and market destination; otherwise use the matching waste card.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -3990,13 +4504,15 @@ Recovered pork-liver cooking broth is a single named co-product exchange conditi
 
 Recovered chicken cooking broth is a single named co-product exchange conditional on documented beneficial use.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered chicken cooking broth
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered material only when it has a documented function and market destination; otherwise use the matching waste card.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4005,13 +4521,15 @@ Recovered chicken cooking broth is a single named co-product exchange conditiona
 
 Pork roasting drippings is a single named co-product exchange conditional on documented beneficial use.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork roasting drippings
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered material only when it has a documented function and market destination; otherwise use the matching waste card.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4020,13 +4538,15 @@ Pork roasting drippings is a single named co-product exchange conditional on doc
 
 Duck roasting drippings is a single named co-product exchange conditional on documented beneficial use.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Duck roasting drippings
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed recovered material only when it has a documented function and market destination; otherwise use the matching waste card.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_material`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4037,13 +4557,15 @@ Duck roasting drippings is a single named co-product exchange conditional on doc
 
 Rejected cooked beef skeletal-muscle pieces is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected cooked beef skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4052,13 +4574,15 @@ Rejected cooked beef skeletal-muscle pieces is one product-form-specific waste s
 
 Rejected fried chicken meat pieces is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected fried chicken meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4067,13 +4591,15 @@ Rejected fried chicken meat pieces is one product-form-specific waste stream.
 
 Rejected roasted pork skeletal-muscle pieces is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected roasted pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4082,13 +4608,15 @@ Rejected roasted pork skeletal-muscle pieces is one product-form-specific waste 
 
 Rejected steamed frog legs is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected steamed frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4097,13 +4625,15 @@ Rejected steamed frog legs is one product-form-specific waste stream.
 
 Rejected roasted stuffed duck meat roll is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected roasted stuffed duck meat roll
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4112,13 +4642,15 @@ Rejected roasted stuffed duck meat roll is one product-form-specific waste strea
 
 Rejected cooked pork liver pâté is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected cooked pork liver pâté
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4127,13 +4659,15 @@ Rejected cooked pork liver pâté is one product-form-specific waste stream.
 
 Rejected cooked beef meat paste is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected cooked beef meat paste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4142,13 +4676,15 @@ Rejected cooked beef meat paste is one product-form-specific waste stream.
 
 Rejected cooked pork rillettes is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected cooked pork rillettes
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4157,13 +4693,15 @@ Rejected cooked pork rillettes is one product-form-specific waste stream.
 
 Rejected cooked chicken galantine is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected cooked chicken galantine
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4172,13 +4710,15 @@ Rejected cooked chicken galantine is one product-form-specific waste stream.
 
 Rejected steamed pig-blood curd is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected steamed pig-blood curd
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming processed product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4187,13 +4727,15 @@ Rejected steamed pig-blood curd is one product-form-specific waste stream.
 
 Spent rapeseed frying oil is one oil-specific spent frying-medium waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent rapeseed frying oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately drained spent oil mass and the documented recovery or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4202,13 +4744,15 @@ Spent rapeseed frying oil is one oil-specific spent frying-medium waste exchange
 
 Spent sunflower frying oil is one oil-specific spent frying-medium waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent sunflower frying oil
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately drained spent oil mass and the documented recovery or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4217,13 +4761,15 @@ Spent sunflower frying oil is one oil-specific spent frying-medium waste exchang
 
 Spent beef cooking liquor is one product-source-specific liquid waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent beef cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured material sent to the documented waste destination; do not also report it as a recovered co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4232,13 +4778,15 @@ Spent beef cooking liquor is one product-source-specific liquid waste exchange.
 
 Spent pork-liver cooking liquor is one product-source-specific liquid waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent pork-liver cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured material sent to the documented waste destination; do not also report it as a recovered co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4247,13 +4795,15 @@ Spent pork-liver cooking liquor is one product-source-specific liquid waste exch
 
 Spent chicken cooking liquor is one product-source-specific liquid waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent chicken cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured material sent to the documented waste destination; do not also report it as a recovered co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4262,13 +4812,15 @@ Spent chicken cooking liquor is one product-source-specific liquid waste exchang
 
 Spent pork roasting drippings is one product-source-specific liquid waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent pork roasting drippings
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured material sent to the documented waste destination; do not also report it as a recovered co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4277,13 +4829,15 @@ Spent pork roasting drippings is one product-source-specific liquid waste exchan
 
 Spent duck roasting drippings is one product-source-specific liquid waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent duck roasting drippings
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured material sent to the documented waste destination; do not also report it as a recovered co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `fao-meat-processing-2007`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4292,13 +4846,15 @@ Spent duck roasting drippings is one product-source-specific liquid waste exchan
 
 Cooking-kettle wastewater is one route-specific point-of-generation wastewater exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooking-kettle wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving its point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4307,13 +4863,15 @@ Cooking-kettle wastewater is one route-specific point-of-generation wastewater e
 
 Fryer-cleaning wastewater is one route-specific point-of-generation wastewater exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Fryer-cleaning wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving its point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4322,13 +4880,15 @@ Fryer-cleaning wastewater is one route-specific point-of-generation wastewater e
 
 Roasting-oven wash wastewater is one route-specific point-of-generation wastewater exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasting-oven wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving its point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4337,13 +4897,15 @@ Roasting-oven wash wastewater is one route-specific point-of-generation wastewat
 
 Steam-cooker condensate wastewater is one route-specific point-of-generation wastewater exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steam-cooker condensate wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density, preserving its point of generation and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_preservation_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -4354,13 +4916,15 @@ Steam-cooker condensate wastewater is one route-specific point-of-generation was
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4369,13 +4933,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4384,13 +4950,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4399,13 +4967,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4414,13 +4984,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4429,13 +5001,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -4444,13 +5018,15 @@ Particulate matter from 2.5 to 10 micrometres to air is reported as one direct e
 
 Rapeseed oil aerosol to air is one oil-species-specific direct air exchange from frying.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rapeseed oil aerosol to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate emitted oil mass from measured capture-system loading, exhaust-flow sampling, or a documented site-specific mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4459,13 +5035,15 @@ Rapeseed oil aerosol to air is one oil-species-specific direct air exchange from
 
 Sunflower oil aerosol to air is one oil-species-specific direct air exchange from frying.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sunflower oil aerosol to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate emitted oil mass from measured capture-system loading, exhaust-flow sampling, or a documented site-specific mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_preservation_emission`
 - Sources: `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4482,13 +5060,15 @@ This process uses 1 kg net canned product released, excluding container mass as 
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4497,13 +5077,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4512,13 +5094,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4527,13 +5111,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4542,13 +5128,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4557,13 +5145,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4572,13 +5162,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4587,13 +5179,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4602,13 +5196,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Seasoned seal meat pieces for canning is one concrete canning precursor and is not interchangeable with another animal source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned seal meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass filled into the declared hermetic container from batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4617,13 +5213,15 @@ Seasoned seal meat pieces for canning is one concrete canning precursor and is n
 
 Seasoned whale meat pieces for canning is one concrete canning precursor and is not interchangeable with another animal source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned whale meat pieces for canning
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass filled into the declared hermetic container from batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4632,13 +5230,15 @@ Seasoned whale meat pieces for canning is one concrete canning precursor and is 
 
 Tinplate steel can body is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Tinplate steel can body
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4647,13 +5247,15 @@ Tinplate steel can body is one exact hermetic-container component or sealing mat
 
 Tinplate steel can end is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Tinplate steel can end
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4662,13 +5264,15 @@ Tinplate steel can end is one exact hermetic-container component or sealing mate
 
 Aluminium can body is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Aluminium can body
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4677,13 +5281,15 @@ Aluminium can body is one exact hermetic-container component or sealing material
 
 Aluminium can end is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Aluminium can end
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4692,13 +5298,15 @@ Aluminium can end is one exact hermetic-container component or sealing material.
 
 Glass jar is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Glass jar
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4707,13 +5315,15 @@ Glass jar is one exact hermetic-container component or sealing material.
 
 Steel twist-off lid is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steel twist-off lid
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4722,13 +5332,15 @@ Steel twist-off lid is one exact hermetic-container component or sealing materia
 
 Polyethylene terephthalate–aluminium–polypropylene retort pouch is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polyethylene terephthalate–aluminium–polypropylene retort pouch
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4737,13 +5349,15 @@ Polyethylene terephthalate–aluminium–polypropylene retort pouch is one exact
 
 Butyl-rubber can-seam sealant is one exact hermetic-container component or sealing material.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Butyl-rubber can-seam sealant
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted with the lot-specific measured item mass; keep this component separate from every other container component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4758,13 +5372,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4773,13 +5389,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_resource`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4792,13 +5410,15 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 Canned seal meat pieces is one concrete hermetically canned product transfer with container mass excluded from product mass.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Canned seal meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record drained or net conforming product mass after the documented scheduled process, cooling, and container-integrity release; exclude container mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4807,13 +5427,15 @@ Canned seal meat pieces is one concrete hermetically canned product transfer wit
 
 Canned whale meat pieces is one concrete hermetically canned product transfer with container mass excluded from product mass.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Canned whale meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record drained or net conforming product mass after the documented scheduled process, cooling, and container-integrity release; exclude container mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_material`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4824,13 +5446,15 @@ Canned whale meat pieces is one concrete hermetically canned product transfer wi
 
 Rejected canned seal meat pieces is one animal-source-specific canning reject stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected canned seal meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product from containers rejected after scheduled-process or integrity review and its controlled destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4839,13 +5463,15 @@ Rejected canned seal meat pieces is one animal-source-specific canning reject st
 
 Rejected canned whale meat pieces is one animal-source-specific canning reject stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected canned whale meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product from containers rejected after scheduled-process or integrity review and its controlled destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4854,13 +5480,15 @@ Rejected canned whale meat pieces is one animal-source-specific canning reject s
 
 Rejected tinplate steel can body is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected tinplate steel can body
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4869,13 +5497,15 @@ Rejected tinplate steel can body is one material-specific canning-package waste 
 
 Rejected tinplate steel can end is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected tinplate steel can end
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4884,13 +5514,15 @@ Rejected tinplate steel can end is one material-specific canning-package waste e
 
 Rejected aluminium can body is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected aluminium can body
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4899,13 +5531,15 @@ Rejected aluminium can body is one material-specific canning-package waste excha
 
 Rejected aluminium can end is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected aluminium can end
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4914,13 +5548,15 @@ Rejected aluminium can end is one material-specific canning-package waste exchan
 
 Rejected glass jar is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected glass jar
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4929,13 +5565,15 @@ Rejected glass jar is one material-specific canning-package waste exchange.
 
 Rejected steel twist-off lid is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected steel twist-off lid
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4944,13 +5582,15 @@ Rejected steel twist-off lid is one material-specific canning-package waste exch
 
 Rejected polyethylene terephthalate–aluminium–polypropylene retort pouch is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected polyethylene terephthalate–aluminium–polypropylene retort pouch
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4959,13 +5599,15 @@ Rejected polyethylene terephthalate–aluminium–polypropylene retort pouch is 
 
 Rejected butyl-rubber can-seam sealant is one material-specific canning-package waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected butyl-rubber can-seam sealant
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed rejected component mass from closure, integrity, or line inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4974,13 +5616,15 @@ Rejected butyl-rubber can-seam sealant is one material-specific canning-package 
 
 Container-rinse wastewater is one canning-stage aqueous waste stream and remains separate from another wastewater stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Container-rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with documented density, preserving batch and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -4989,13 +5633,15 @@ Container-rinse wastewater is one canning-stage aqueous waste stream and remains
 
 Retort-cooling wastewater is one canning-stage aqueous waste stream and remains separate from another wastewater stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Retort-cooling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with documented density, preserving batch and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hermetic_canning_residue`
 - Sources: `codex-cxc-23-1979`, `fao-meat-processing-2007`, `eu-pef-2021-2279`
@@ -5006,13 +5652,15 @@ Retort-cooling wastewater is one canning-stage aqueous waste stream and remains 
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5021,13 +5669,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5036,13 +5686,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5051,13 +5703,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5066,13 +5720,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5081,13 +5737,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hermetic_canning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5104,13 +5762,15 @@ This process uses 1 kg pickled or seasoned product released as its quantitative 
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5119,13 +5779,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5134,13 +5796,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5149,13 +5813,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5164,13 +5830,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5179,13 +5847,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5194,13 +5864,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5209,13 +5881,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5224,13 +5898,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Pork skeletal-muscle pieces for vinegar pickling is one concrete precursor entering its named preservation route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork skeletal-muscle pieces for vinegar pickling
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the declared pickling or seasoning route from batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5239,13 +5915,15 @@ Pork skeletal-muscle pieces for vinegar pickling is one concrete precursor enter
 
 Unpreserved seasoned minced mutton patty is one concrete precursor entering its named preservation route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Unpreserved seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record net precursor mass entering the declared pickling or seasoning route from batch records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5254,13 +5932,15 @@ Unpreserved seasoned minced mutton patty is one concrete precursor entering its 
 
 Distilled white vinegar is one exact pickling medium and is not a generic acid mixture selector.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Distilled white vinegar
 - Flow property / unit: Mass / kg
 - Amount rule: Record vinegar mass issued to the declared pickling batch; keep it separate from pure acetic acid.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5275,13 +5955,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5290,13 +5972,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_resource`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5309,13 +5993,15 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 Vinegar-pickled pork skeletal-muscle pieces is one concrete preserved product transfer produced only by the matching declared route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Vinegar-pickled pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented residence time and formulation controls.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5324,13 +6010,15 @@ Vinegar-pickled pork skeletal-muscle pieces is one concrete preserved product tr
 
 Seasoned minced mutton patty is one concrete preserved product transfer produced only by the matching declared route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass released after the documented residence time and formulation controls.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_material`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5341,13 +6029,15 @@ Seasoned minced mutton patty is one concrete preserved product transfer produced
 
 Rejected vinegar-pickled pork skeletal-muscle pieces is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected vinegar-pickled pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5356,13 +6046,15 @@ Rejected vinegar-pickled pork skeletal-muscle pieces is one product-form-specifi
 
 Rejected seasoned minced mutton patty is one product-form-specific waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rejected seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed nonconforming product and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5371,13 +6063,15 @@ Rejected seasoned minced mutton patty is one product-form-specific waste stream.
 
 Spent vinegar liquor is one pickling-stage aqueous waste stream and is not pooled with another wastewater flow.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent vinegar liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured waste mass or volume converted with documented density and preserve its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5386,13 +6080,15 @@ Spent vinegar liquor is one pickling-stage aqueous waste stream and is not poole
 
 Pickling-vessel wash wastewater is one pickling-stage aqueous waste stream and is not pooled with another wastewater flow.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pickling-vessel wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured waste mass or volume converted with documented density and preserve its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_seasoning_residue`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5403,13 +6099,15 @@ Pickling-vessel wash wastewater is one pickling-stage aqueous waste stream and i
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5418,13 +6116,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5433,13 +6133,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5448,13 +6150,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5463,13 +6167,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5478,13 +6184,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -5493,13 +6201,15 @@ Particulate matter from 2.5 to 10 micrometres to air is reported as one direct e
 
 Acetic acid to air is one chemical-specific direct emission from the declared pickling route.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Acetic acid to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate emitted acetic-acid mass from measured exhaust flow and concentration or a documented site-specific mass balance; no default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pickling_seasoning_emission`
 - Sources: `fao-meat-processing-2007`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5516,13 +6226,15 @@ This process uses 1 kg net conforming reference product released as its quantita
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5531,13 +6243,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5546,13 +6260,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5561,13 +6277,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5576,13 +6294,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5591,13 +6311,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5606,13 +6328,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5621,13 +6345,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5636,13 +6362,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Ammonia refrigerant R717 make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5651,13 +6379,15 @@ Ammonia refrigerant R717 make-up is a single product exchange. Record it only fo
 
 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5666,13 +6396,15 @@ Ammonia refrigerant R717 make-up is a single product exchange. Record it only fo
 
 R404A refrigerant blend make-up is a single product exchange. Record it only for the named installed refrigerant system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: R404A refrigerant blend
 - Flow property / unit: Mass / kg
 - Amount rule: Record actual refrigerant make-up mass from maintenance issue records for the declared refrigeration system.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -5681,13 +6413,15 @@ R404A refrigerant blend make-up is a single product exchange. Record it only for
 
 Cooked beef skeletal-muscle pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked beef skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5696,13 +6430,15 @@ Cooked beef skeletal-muscle pieces is one concrete route output entering final p
 
 Fried chicken meat pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Fried chicken meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5711,13 +6447,15 @@ Fried chicken meat pieces is one concrete route output entering final packaging 
 
 Roasted pork skeletal-muscle pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasted pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5726,13 +6464,15 @@ Roasted pork skeletal-muscle pieces is one concrete route output entering final 
 
 Steamed frog legs is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steamed frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5741,13 +6481,15 @@ Steamed frog legs is one concrete route output entering final packaging or relea
 
 Roasted stuffed duck meat roll is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasted stuffed duck meat roll
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5756,13 +6498,15 @@ Roasted stuffed duck meat roll is one concrete route output entering final packa
 
 Cooked pork liver pâté is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked pork liver pâté
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5771,13 +6515,15 @@ Cooked pork liver pâté is one concrete route output entering final packaging o
 
 Cooked beef meat paste is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked beef meat paste
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5786,13 +6532,15 @@ Cooked beef meat paste is one concrete route output entering final packaging or 
 
 Cooked pork rillettes is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked pork rillettes
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5801,13 +6549,15 @@ Cooked pork rillettes is one concrete route output entering final packaging or r
 
 Cooked chicken galantine is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooked chicken galantine
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5816,13 +6566,15 @@ Cooked chicken galantine is one concrete route output entering final packaging o
 
 Steamed pig-blood curd is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steamed pig-blood curd
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5831,13 +6583,15 @@ Steamed pig-blood curd is one concrete route output entering final packaging or 
 
 Canned seal meat pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Canned seal meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5846,13 +6600,15 @@ Canned seal meat pieces is one concrete route output entering final packaging or
 
 Canned whale meat pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Canned whale meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5861,13 +6617,15 @@ Canned whale meat pieces is one concrete route output entering final packaging o
 
 Vinegar-pickled pork skeletal-muscle pieces is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Vinegar-pickled pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5876,13 +6634,15 @@ Vinegar-pickled pork skeletal-muscle pieces is one concrete route output enterin
 
 Seasoned minced mutton patty is one concrete route output entering final packaging or release and cannot represent another form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record net conforming product mass entering final packaging or finished-product storage; preserve the exact product form and route identity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5891,13 +6651,15 @@ Seasoned minced mutton patty is one concrete route output entering final packagi
 
 Polyethylene terephthalate tray is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polyethylene terephthalate tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5906,13 +6668,15 @@ Polyethylene terephthalate tray is one exact packaging article or material used 
 
 Polypropylene tray is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polypropylene tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5921,13 +6685,15 @@ Polypropylene tray is one exact packaging article or material used only when dec
 
 Aluminium foil tray is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Aluminium foil tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5936,13 +6702,15 @@ Aluminium foil tray is one exact packaging article or material used only when de
 
 Polyamide–ethylene-vinyl alcohol–polyethylene barrier film is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polyamide–ethylene-vinyl alcohol–polyethylene barrier film
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5951,13 +6719,15 @@ Polyamide–ethylene-vinyl alcohol–polyethylene barrier film is one exact pack
 
 Low-density polyethylene film is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5966,13 +6736,15 @@ Low-density polyethylene film is one exact packaging article or material used on
 
 Polypropylene cup is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polypropylene cup
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5981,13 +6753,15 @@ Polypropylene cup is one exact packaging article or material used only when decl
 
 Paperboard folding carton is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Paperboard folding carton
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -5996,13 +6770,15 @@ Paperboard folding carton is one exact packaging article or material used only w
 
 Corrugated fibreboard shipping box is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Corrugated fibreboard shipping box
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6011,13 +6787,15 @@ Corrugated fibreboard shipping box is one exact packaging article or material us
 
 Wooden pallet is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6026,13 +6804,15 @@ Wooden pallet is one exact packaging article or material used only when declared
 
 Low-density polyethylene stretch film is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Low-density polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6041,13 +6821,15 @@ Low-density polyethylene stretch film is one exact packaging article or material
 
 Paper pressure-sensitive label is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Paper pressure-sensitive label
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6056,13 +6838,15 @@ Paper pressure-sensitive label is one exact packaging article or material used o
 
 Acrylic pressure-sensitive adhesive is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Acrylic pressure-sensitive adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6071,13 +6855,15 @@ Acrylic pressure-sensitive adhesive is one exact packaging article or material u
 
 Polyester strapping is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polyester strapping
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6086,13 +6872,15 @@ Polyester strapping is one exact packaging article or material used only when de
 
 Polypropylene strapping is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Polypropylene strapping
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6101,13 +6889,15 @@ Polypropylene strapping is one exact packaging article or material used only whe
 
 Oxygen-absorber sachet is one exact packaging article or material used only when declared for the selected product form.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Oxygen-absorber sachet
 - Flow property / unit: Mass / kg
 - Amount rule: Record issued mass or item count converted using the lot-specific measured item mass; keep this component separate from every other package component.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6116,13 +6906,15 @@ Oxygen-absorber sachet is one exact packaging article or material used only when
 
 Nitrogen gas is one gas-species-specific modified-atmosphere exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately metered or cylinder-balance mass of nitrogen gas used in the declared package atmosphere.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6131,13 +6923,15 @@ Nitrogen gas is one gas-species-specific modified-atmosphere exchange.
 
 Carbon dioxide gas is one gas-species-specific modified-atmosphere exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately metered or cylinder-balance mass of carbon dioxide gas used in the declared package atmosphere.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6146,13 +6940,15 @@ Carbon dioxide gas is one gas-species-specific modified-atmosphere exchange.
 
 Oxygen gas is one gas-species-specific modified-atmosphere exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Oxygen gas
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately metered or cylinder-balance mass of oxygen gas used in the declared package atmosphere.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_material`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6167,13 +6963,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6182,13 +6980,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_resource`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6201,12 +7001,14 @@ Surface water is one distinct water-source exchange for this process and is not 
 
 This is the only UUID-bearing reference product exchange. The data package must lock one concrete animal or tissue recipe, one listed non-sausage product form, one preservation route, and one ambient or chilled market state.
 
+Output measurement — Normalize the measured net conforming product mass to exactly 1 kg; exclude every package component from product mass.
+
 - Selected flow: Other prepared or preserved meat, meat offal or blood `61b39162-1ed6-4d66-b54b-9c0889bd9fc4`
 - Flow property / unit: Mass / kg
-- Amount rule: Normalize the measured net conforming product mass to exactly 1 kg; exclude every package component from product mass.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_material`
@@ -6218,13 +7020,15 @@ This is the only UUID-bearing reference product exchange. The data package must 
 
 Recovered Ammonia refrigerant R717 is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered Ammonia refrigerant R717
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6233,13 +7037,15 @@ Recovered Ammonia refrigerant R717 is a separate maintenance waste exchange from
 
 Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6248,13 +7054,15 @@ Recovered 1,1,1,2-Tetrafluoroethane refrigerant HFC-134a is a separate maintenan
 
 Recovered R404A refrigerant blend is a separate maintenance waste exchange from the declared refrigeration system.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Recovered R404A refrigerant blend
 - Flow property / unit: Mass / kg
 - Amount rule: Record refrigerant mass recovered for reclamation or controlled disposal from maintenance records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6263,13 +7071,15 @@ Recovered R404A refrigerant blend is a separate maintenance waste exchange from 
 
 Packaging reject for cooked beef skeletal-muscle pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for cooked beef skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6278,13 +7088,15 @@ Packaging reject for cooked beef skeletal-muscle pieces is one product-form-spec
 
 Packaging reject for fried chicken meat pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for fried chicken meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6293,13 +7105,15 @@ Packaging reject for fried chicken meat pieces is one product-form-specific wast
 
 Packaging reject for roasted pork skeletal-muscle pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for roasted pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6308,13 +7122,15 @@ Packaging reject for roasted pork skeletal-muscle pieces is one product-form-spe
 
 Packaging reject for steamed frog legs is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for steamed frog legs
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6323,13 +7139,15 @@ Packaging reject for steamed frog legs is one product-form-specific waste exchan
 
 Packaging reject for roasted stuffed duck meat roll is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for roasted stuffed duck meat roll
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6338,13 +7156,15 @@ Packaging reject for roasted stuffed duck meat roll is one product-form-specific
 
 Packaging reject for cooked pork liver pâté is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for cooked pork liver pâté
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6353,13 +7173,15 @@ Packaging reject for cooked pork liver pâté is one product-form-specific waste
 
 Packaging reject for cooked beef meat paste is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for cooked beef meat paste
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6368,13 +7190,15 @@ Packaging reject for cooked beef meat paste is one product-form-specific waste e
 
 Packaging reject for cooked pork rillettes is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for cooked pork rillettes
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6383,13 +7207,15 @@ Packaging reject for cooked pork rillettes is one product-form-specific waste ex
 
 Packaging reject for cooked chicken galantine is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for cooked chicken galantine
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6398,13 +7224,15 @@ Packaging reject for cooked chicken galantine is one product-form-specific waste
 
 Packaging reject for steamed pig-blood curd is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for steamed pig-blood curd
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6413,13 +7241,15 @@ Packaging reject for steamed pig-blood curd is one product-form-specific waste e
 
 Packaging reject for canned seal meat pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for canned seal meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6428,13 +7258,15 @@ Packaging reject for canned seal meat pieces is one product-form-specific waste 
 
 Packaging reject for canned whale meat pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for canned whale meat pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6443,13 +7275,15 @@ Packaging reject for canned whale meat pieces is one product-form-specific waste
 
 Packaging reject for vinegar-pickled pork skeletal-muscle pieces is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for vinegar-pickled pork skeletal-muscle pieces
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6458,13 +7292,15 @@ Packaging reject for vinegar-pickled pork skeletal-muscle pieces is one product-
 
 Packaging reject for seasoned minced mutton patty is one product-form-specific waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging reject for seasoned minced mutton patty
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed product rejected by seal, label, package-integrity, temperature, or release inspection and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6473,13 +7309,15 @@ Packaging reject for seasoned minced mutton patty is one product-form-specific w
 
 Discarded polyethylene terephthalate tray is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polyethylene terephthalate tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6488,13 +7326,15 @@ Discarded polyethylene terephthalate tray is one material-specific packaging was
 
 Discarded polypropylene tray is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polypropylene tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6503,13 +7343,15 @@ Discarded polypropylene tray is one material-specific packaging waste exchange.
 
 Discarded aluminium foil tray is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded aluminium foil tray
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6518,13 +7360,15 @@ Discarded aluminium foil tray is one material-specific packaging waste exchange.
 
 Discarded polyamide–ethylene-vinyl alcohol–polyethylene barrier film is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polyamide–ethylene-vinyl alcohol–polyethylene barrier film
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6533,13 +7377,15 @@ Discarded polyamide–ethylene-vinyl alcohol–polyethylene barrier film is one 
 
 Discarded low-density polyethylene film is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6548,13 +7394,15 @@ Discarded low-density polyethylene film is one material-specific packaging waste
 
 Discarded polypropylene cup is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polypropylene cup
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6563,13 +7411,15 @@ Discarded polypropylene cup is one material-specific packaging waste exchange.
 
 Discarded paperboard folding carton is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded paperboard folding carton
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6578,13 +7428,15 @@ Discarded paperboard folding carton is one material-specific packaging waste exc
 
 Discarded corrugated fibreboard shipping box is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded corrugated fibreboard shipping box
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6593,13 +7445,15 @@ Discarded corrugated fibreboard shipping box is one material-specific packaging 
 
 Discarded wooden pallet is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded wooden pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6608,13 +7462,15 @@ Discarded wooden pallet is one material-specific packaging waste exchange.
 
 Discarded low-density polyethylene stretch film is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded low-density polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6623,13 +7479,15 @@ Discarded low-density polyethylene stretch film is one material-specific packagi
 
 Discarded paper pressure-sensitive label is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded paper pressure-sensitive label
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6638,13 +7496,15 @@ Discarded paper pressure-sensitive label is one material-specific packaging wast
 
 Discarded acrylic pressure-sensitive adhesive is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded acrylic pressure-sensitive adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6653,13 +7513,15 @@ Discarded acrylic pressure-sensitive adhesive is one material-specific packaging
 
 Discarded polyester strapping is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polyester strapping
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6668,13 +7530,15 @@ Discarded polyester strapping is one material-specific packaging waste exchange.
 
 Discarded polypropylene strapping is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polypropylene strapping
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6683,13 +7547,15 @@ Discarded polypropylene strapping is one material-specific packaging waste excha
 
 Discarded oxygen-absorber sachet is one material-specific packaging waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded oxygen-absorber sachet
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed unused, trimmed, damaged, or rejected material and its documented destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6698,13 +7564,15 @@ Discarded oxygen-absorber sachet is one material-specific packaging waste exchan
 
 Discarded paper release liner is one fibre-based label-application waste exchange.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded paper release liner
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately weighed release-liner waste from label application and its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `codex-cxc-23-1979`, `eu-pef-2021-2279`
@@ -6713,13 +7581,15 @@ Discarded paper release liner is one fibre-based label-application waste exchang
 
 Packaging-line wash wastewater is one point-of-generation aqueous waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging-line wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record measured wastewater mass or volume converted with a documented density and preserve its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_storage_release_residue`
 - Sources: `codex-cxc-58-2005`, `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6730,13 +7600,15 @@ Packaging-line wash wastewater is one point-of-generation aqueous waste stream.
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6745,13 +7617,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6760,13 +7634,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6775,13 +7651,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6790,13 +7668,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6805,13 +7685,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -6820,13 +7702,15 @@ Particulate matter from 2.5 to 10 micrometres to air is reported as one direct e
 
 Ammonia to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6835,13 +7719,15 @@ Ammonia to air is one refrigerant species emitted to air and must not be combine
 
 1,1,1,2-Tetrafluoroethane HFC-134a to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane HFC-134a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6850,13 +7736,15 @@ Ammonia to air is one refrigerant species emitted to air and must not be combine
 
 Pentafluoroethane HFC-125 to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pentafluoroethane HFC-125 to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6865,13 +7753,15 @@ Pentafluoroethane HFC-125 to air is one refrigerant species emitted to air and m
 
 1,1,1-Trifluoroethane HFC-143a to air is one refrigerant species emitted to air and must not be combined with another refrigerant species.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: 1,1,1-Trifluoroethane HFC-143a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the emitted mass from a documented refrigerant inventory balance; split R404A loss into its individual HFC components using the supplier composition record.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_storage_release_emission`
 - Sources: `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6888,13 +7778,15 @@ This process uses Sanitation records allocated to the same production lot as its
 
 Grid electricity is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Grid electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Record the separately metered or invoiced grid electricity used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6903,13 +7795,15 @@ Grid electricity is an individual purchased resource for this process. It remain
 
 Purchased steam is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased steam used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6918,13 +7812,15 @@ Purchased steam is an individual purchased resource for this process. It remains
 
 Purchased hot water is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced purchased hot water used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6933,13 +7829,15 @@ Purchased hot water is an individual purchased resource for this process. It rem
 
 Natural gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced natural gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6948,13 +7846,15 @@ Natural gas is an individual purchased resource for this process. It remains a d
 
 Diesel is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Diesel
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced diesel used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6963,13 +7863,15 @@ Diesel is an individual purchased resource for this process. It remains a distin
 
 Liquefied petroleum gas is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the separately metered or invoiced liquefied petroleum gas used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6978,13 +7880,15 @@ Liquefied petroleum gas is an individual purchased resource for this process. It
 
 Purchased compressed air is an individual purchased resource for this process. It remains a distinct card even when a shared meter requires a documented allocation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Purchased compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: Record the separately metered or invoiced purchased compressed air used by this process; do not combine it with another energy carrier.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -6993,13 +7897,15 @@ Purchased compressed air is an individual purchased resource for this process. I
 
 Potable mains water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Mass / kg
 - Amount rule: Record potable mains water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7008,13 +7914,15 @@ Potable mains water is one distinct water-source exchange for this process and i
 
 Sodium hydroxide is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual sodium hydroxide issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7023,13 +7931,15 @@ Sodium hydroxide is one exact cleaning, disinfection, or wastewater-treatment ch
 
 Nitric acid is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual nitric acid issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7038,13 +7948,15 @@ Nitric acid is one exact cleaning, disinfection, or wastewater-treatment chemica
 
 Phosphoric acid is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Phosphoric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual phosphoric acid issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7053,13 +7965,15 @@ Phosphoric acid is one exact cleaning, disinfection, or wastewater-treatment che
 
 Sodium hypochlorite is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual sodium hypochlorite issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7068,13 +7982,15 @@ Sodium hypochlorite is one exact cleaning, disinfection, or wastewater-treatment
 
 Peracetic acid is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual peracetic acid issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7083,13 +7999,15 @@ Peracetic acid is one exact cleaning, disinfection, or wastewater-treatment chem
 
 Hydrogen peroxide is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual hydrogen peroxide issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7098,13 +8016,15 @@ Hydrogen peroxide is one exact cleaning, disinfection, or wastewater-treatment c
 
 Benzalkonium chloride is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Benzalkonium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual benzalkonium chloride issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7113,13 +8033,15 @@ Benzalkonium chloride is one exact cleaning, disinfection, or wastewater-treatme
 
 Ethanol is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ethanol
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual ethanol issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7128,13 +8050,15 @@ Ethanol is one exact cleaning, disinfection, or wastewater-treatment chemical ap
 
 Ferric chloride is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ferric chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual ferric chloride issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7143,13 +8067,15 @@ Ferric chloride is one exact cleaning, disinfection, or wastewater-treatment che
 
 Aluminium sulfate is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Aluminium sulfate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual aluminium sulfate issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7158,13 +8084,15 @@ Aluminium sulfate is one exact cleaning, disinfection, or wastewater-treatment c
 
 Calcium hydroxide is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Calcium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual calcium hydroxide issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7173,13 +8101,15 @@ Calcium hydroxide is one exact cleaning, disinfection, or wastewater-treatment c
 
 Anionic polyacrylamide is one exact cleaning, disinfection, or wastewater-treatment chemical applicable only when actually dosed.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Anionic polyacrylamide
 - Flow property / unit: Mass / kg
 - Amount rule: Record the actual anionic polyacrylamide issue mass from concentration-specific purchase and dosing records; do not combine it with another cleaning, disinfection, or treatment chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_material`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7190,13 +8120,15 @@ Anionic polyacrylamide is one exact cleaning, disinfection, or wastewater-treatm
 
 Raw-material thawing wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Raw-material thawing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7205,13 +8137,15 @@ Raw-material thawing wastewater is one traceable point-of-generation waste input
 
 Raw-material drip-loss wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Raw-material drip-loss wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7220,13 +8154,15 @@ Raw-material drip-loss wastewater is one traceable point-of-generation waste inp
 
 Cutting-equipment wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cutting-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7235,13 +8171,15 @@ Cutting-equipment wash wastewater is one traceable point-of-generation waste inp
 
 Mincing-equipment wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Mincing-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7250,13 +8188,15 @@ Mincing-equipment wash wastewater is one traceable point-of-generation waste inp
 
 Formulation-equipment wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Formulation-equipment wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7265,13 +8205,15 @@ Formulation-equipment wash wastewater is one traceable point-of-generation waste
 
 Spent beef cooking liquor is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent beef cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7280,13 +8222,15 @@ Spent beef cooking liquor is one traceable point-of-generation waste input to co
 
 Spent pork-liver cooking liquor is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent pork-liver cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7295,13 +8239,15 @@ Spent pork-liver cooking liquor is one traceable point-of-generation waste input
 
 Spent chicken cooking liquor is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent chicken cooking liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7310,13 +8256,15 @@ Spent chicken cooking liquor is one traceable point-of-generation waste input to
 
 Cooking-kettle wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Cooking-kettle wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7325,13 +8273,15 @@ Cooking-kettle wastewater is one traceable point-of-generation waste input to co
 
 Fryer-cleaning wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Fryer-cleaning wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7340,13 +8290,15 @@ Fryer-cleaning wastewater is one traceable point-of-generation waste input to co
 
 Roasting-oven wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Roasting-oven wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7355,13 +8307,15 @@ Roasting-oven wash wastewater is one traceable point-of-generation waste input t
 
 Steam-cooker condensate wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Steam-cooker condensate wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7370,13 +8324,15 @@ Steam-cooker condensate wastewater is one traceable point-of-generation waste in
 
 Container-rinse wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Container-rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7385,13 +8341,15 @@ Container-rinse wastewater is one traceable point-of-generation waste input to c
 
 Retort-cooling wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Retort-cooling wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7400,13 +8358,15 @@ Retort-cooling wastewater is one traceable point-of-generation waste input to co
 
 Spent vinegar liquor is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent vinegar liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7415,13 +8375,15 @@ Spent vinegar liquor is one traceable point-of-generation waste input to conditi
 
 Pickling-vessel wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pickling-vessel wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7430,13 +8392,15 @@ Pickling-vessel wash wastewater is one traceable point-of-generation waste input
 
 Packaging-line wash wastewater is one traceable point-of-generation waste input to conditional on-site treatment.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Packaging-line wash wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record only the mass transferred to on-site treatment from the matching point-of-generation record; omit this treatment input when sent directly to external management.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7447,13 +8411,15 @@ Packaging-line wash wastewater is one traceable point-of-generation waste input 
 
 Groundwater is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Groundwater
 - Flow property / unit: Mass / kg
 - Amount rule: Record groundwater withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7462,13 +8428,15 @@ Groundwater is one distinct water-source exchange for this process and is not po
 
 Surface water is one distinct water-source exchange for this process and is not pooled with another water source.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Surface water
 - Flow property / unit: Mass / kg
 - Amount rule: Record surface water withdrawn or supplied to this process from a calibrated meter; keep this source separate from the other water sources.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_resource`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7485,13 +8453,15 @@ No exchange is prescribed in this flow-type group for this process.
 
 Spent sodium-hydroxide cleaning solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent sodium-hydroxide cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7500,13 +8470,15 @@ Spent sodium-hydroxide cleaning solution is one active-chemical-specific sanitat
 
 Spent nitric-acid cleaning solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent nitric-acid cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7515,13 +8487,15 @@ Spent nitric-acid cleaning solution is one active-chemical-specific sanitation w
 
 Spent phosphoric-acid cleaning solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent phosphoric-acid cleaning solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7530,13 +8504,15 @@ Spent phosphoric-acid cleaning solution is one active-chemical-specific sanitati
 
 Spent sodium-hypochlorite sanitising solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent sodium-hypochlorite sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7545,13 +8521,15 @@ Spent sodium-hypochlorite sanitising solution is one active-chemical-specific sa
 
 Spent peracetic-acid sanitising solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent peracetic-acid sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7560,13 +8538,15 @@ Spent peracetic-acid sanitising solution is one active-chemical-specific sanitat
 
 Spent hydrogen-peroxide sanitising solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent hydrogen-peroxide sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7575,13 +8555,15 @@ Spent hydrogen-peroxide sanitising solution is one active-chemical-specific sani
 
 Spent benzalkonium-chloride sanitising solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent benzalkonium-chloride sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7590,13 +8572,15 @@ Spent benzalkonium-chloride sanitising solution is one active-chemical-specific 
 
 Spent ethanol sanitising solution is one active-chemical-specific sanitation waste stream.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Spent ethanol sanitising solution
 - Flow property / unit: Mass / kg
 - Amount rule: Record the separately measured spent solution mass and its on-site treatment or external management destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7605,13 +8589,15 @@ Spent ethanol sanitising solution is one active-chemical-specific sanitation was
 
 Treated prepared-meat effluent sent to sewer is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Treated prepared-meat effluent sent to sewer
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7620,13 +8606,15 @@ Treated prepared-meat effluent sent to sewer is one named treatment-output waste
 
 Wastewater inlet-screen residue is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Wastewater inlet-screen residue
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7635,13 +8623,15 @@ Wastewater inlet-screen residue is one named treatment-output waste stream and r
 
 Dissolved-air-flotation sludge is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Dissolved-air-flotation sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7650,13 +8640,15 @@ Dissolved-air-flotation sludge is one named treatment-output waste stream and re
 
 Biological wastewater-treatment sludge is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Biological wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7665,13 +8657,15 @@ Biological wastewater-treatment sludge is one named treatment-output waste strea
 
 Wastewater-treatment spent activated carbon is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Wastewater-treatment spent activated carbon
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7680,13 +8674,15 @@ Wastewater-treatment spent activated carbon is one named treatment-output waste 
 
 Discarded polymeric wastewater-treatment membrane is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Discarded polymeric wastewater-treatment membrane
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7695,13 +8691,15 @@ Discarded polymeric wastewater-treatment membrane is one named treatment-output 
 
 Wastewater-treatment grit is one named treatment-output waste stream and remains separate from every other residue.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Wastewater-treatment grit
 - Flow property / unit: Mass / kg
 - Amount rule: Record separately measured mass leaving the declared treatment operation and its documented destination; do not net it against removed pollutant load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastewater_residue`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7712,13 +8710,15 @@ Wastewater-treatment grit is one named treatment-output waste stream and remains
 
 Carbon dioxide, fossil to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, fossil to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7727,13 +8727,15 @@ Carbon dioxide, fossil to air is reported as one direct elementary exchange from
 
 Nitrogen monoxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7742,13 +8744,15 @@ Nitrogen monoxide to air is reported as one direct elementary exchange from on-s
 
 Nitrogen dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7757,13 +8761,15 @@ Nitrogen dioxide to air is reported as one direct elementary exchange from on-si
 
 Sulfur dioxide to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7772,13 +8778,15 @@ Sulfur dioxide to air is reported as one direct elementary exchange from on-site
 
 Particulate matter below 2.5 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter below 2.5 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7787,13 +8795,15 @@ Particulate matter below 2.5 micrometres to air is reported as one direct elemen
 
 Particulate matter from 2.5 to 10 micrometres to air is reported as one direct elementary exchange from on-site combustion assigned to this process.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Particulate matter from 2.5 to 10 micrometres to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate the mass of this single emitted substance from the separately metered fuel use and a documented facility-, equipment-, or supplier-specific factor; do not use an uncited PCR default.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `eu-pef-2021-2279`
@@ -7802,13 +8812,15 @@ Particulate matter from 2.5 to 10 micrometres to air is reported as one direct e
 
 Chemical oxygen demand to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chemical oxygen demand to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7817,13 +8829,15 @@ Chemical oxygen demand to freshwater is one separately quantified elementary exc
 
 Biochemical oxygen demand to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Biochemical oxygen demand to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7832,13 +8846,15 @@ Biochemical oxygen demand to freshwater is one separately quantified elementary 
 
 Suspended solids to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Suspended solids to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7847,13 +8863,15 @@ Suspended solids to freshwater is one separately quantified elementary exchange 
 
 Ammonium to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonium to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7862,13 +8880,15 @@ Ammonium to freshwater is one separately quantified elementary exchange from a d
 
 Nitrate to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrate to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7877,13 +8897,15 @@ Nitrate to freshwater is one separately quantified elementary exchange from a do
 
 Nitrite to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Nitrite to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7892,13 +8914,15 @@ Nitrite to freshwater is one separately quantified elementary exchange from a do
 
 Phosphate to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Phosphate to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7907,13 +8931,15 @@ Phosphate to freshwater is one separately quantified elementary exchange from a 
 
 Chloride to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chloride to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7922,13 +8948,15 @@ Chloride to freshwater is one separately quantified elementary exchange from a d
 
 Acetic acid to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Acetic acid to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7937,13 +8965,15 @@ Acetic acid to freshwater is one separately quantified elementary exchange from 
 
 Peracetic acid to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Peracetic acid to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7952,13 +8982,15 @@ Peracetic acid to freshwater is one separately quantified elementary exchange fr
 
 Chlorine to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chlorine to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7967,13 +8999,15 @@ Chlorine to freshwater is one separately quantified elementary exchange from a d
 
 Beef tallow to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Beef tallow to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7982,13 +9016,15 @@ Beef tallow to freshwater is one separately quantified elementary exchange from 
 
 Pork lard to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Pork lard to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -7997,13 +9033,15 @@ Pork lard to freshwater is one separately quantified elementary exchange from a 
 
 Mutton fat to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Mutton fat to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8012,13 +9050,15 @@ Mutton fat to freshwater is one separately quantified elementary exchange from a
 
 Rabbit fat to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rabbit fat to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8027,13 +9067,15 @@ Rabbit fat to freshwater is one separately quantified elementary exchange from a
 
 Chicken fat to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Chicken fat to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8042,13 +9084,15 @@ Chicken fat to freshwater is one separately quantified elementary exchange from 
 
 Duck fat to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Duck fat to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8057,13 +9101,15 @@ Duck fat to freshwater is one separately quantified elementary exchange from a d
 
 Seal oil to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Seal oil to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8072,13 +9118,15 @@ Seal oil to freshwater is one separately quantified elementary exchange from a d
 
 Whale oil to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Whale oil to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8087,13 +9135,15 @@ Whale oil to freshwater is one separately quantified elementary exchange from a 
 
 Rapeseed oil to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Rapeseed oil to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8102,13 +9152,15 @@ Rapeseed oil to freshwater is one separately quantified elementary exchange from
 
 Sunflower oil to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Sunflower oil to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8117,13 +9169,15 @@ Sunflower oil to freshwater is one separately quantified elementary exchange fro
 
 Water to freshwater is one separately quantified elementary exchange from a documented direct discharge. It is not reported when the effluent goes to sewer without a direct freshwater release.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Water to freshwater
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single discharged substance or water quantity from matched effluent-flow and sampling records for the reporting period; use non-detect treatment and units stated by the laboratory, with no PCR default concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8132,13 +9186,15 @@ Water to freshwater is one separately quantified elementary exchange from a docu
 
 Carbon dioxide, biogenic to air is one chemical-species-specific direct emission from the declared on-site treatment operation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Carbon dioxide, biogenic to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single air emission from facility monitoring or a documented site-specific treatment mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8147,13 +9203,15 @@ Carbon dioxide, biogenic to air is one chemical-species-specific direct emission
 
 Methane, biogenic to air is one chemical-species-specific direct emission from the declared on-site treatment operation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Methane, biogenic to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single air emission from facility monitoring or a documented site-specific treatment mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8162,13 +9220,15 @@ Methane, biogenic to air is one chemical-species-specific direct emission from t
 
 Dinitrogen monoxide to air is one chemical-species-specific direct emission from the declared on-site treatment operation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Dinitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single air emission from facility monitoring or a documented site-specific treatment mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8177,13 +9237,15 @@ Dinitrogen monoxide to air is one chemical-species-specific direct emission from
 
 Ammonia to air is one chemical-species-specific direct emission from the declared on-site treatment operation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single air emission from facility monitoring or a documented site-specific treatment mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8192,13 +9254,15 @@ Ammonia to air is one chemical-species-specific direct emission from the declare
 
 Hydrogen sulfide to air is one chemical-species-specific direct emission from the declared on-site treatment operation.
 
+Source basis — per 1 kg output from this process.
+
 - Selected flow: Hydrogen sulfide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate this single air emission from facility monitoring or a documented site-specific treatment mass balance; no PCR default factor is supplied.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg output from this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater_emission`
 - Sources: `eu-jrc-sa-bref-2024`, `codex-cxc-58-2005`, `eu-pef-2021-2279`
@@ -8220,34 +9284,34 @@ Hydrogen sulfide to air is one chemical-species-specific direct emission from th
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_receipt_material` | `raw_material_receipt` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_raw_material_receipt_resource` | `raw_material_receipt` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_raw_material_receipt_residue` | `raw_material_receipt` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_raw_material_receipt_emission` | `raw_material_receipt` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_preparation_formulation_material` | `preparation_formulation` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_preparation_formulation_resource` | `preparation_formulation` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_preparation_formulation_residue` | `preparation_formulation` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_preparation_formulation_emission` | `preparation_formulation` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_thermal_preservation_material` | `thermal_preservation` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_thermal_preservation_resource` | `thermal_preservation` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_thermal_preservation_residue` | `thermal_preservation` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_thermal_preservation_emission` | `thermal_preservation` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_hermetic_canning_material` | `hermetic_canning` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_hermetic_canning_resource` | `hermetic_canning` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_hermetic_canning_residue` | `hermetic_canning` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_hermetic_canning_emission` | `hermetic_canning` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_pickling_seasoning_material` | `pickling_seasoning` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_pickling_seasoning_resource` | `pickling_seasoning` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_pickling_seasoning_residue` | `pickling_seasoning` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_pickling_seasoning_emission` | `pickling_seasoning` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_packaging_storage_release_material` | `packaging_storage_release` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_packaging_storage_release_resource` | `packaging_storage_release` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_packaging_storage_release_residue` | `packaging_storage_release` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_packaging_storage_release_emission` | `packaging_storage_release` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
-| `cp_sanitation_wastewater_material` | `sanitation_wastewater` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
-| `cp_sanitation_wastewater_resource` | `sanitation_wastewater` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
-| `cp_sanitation_wastewater_residue` | `sanitation_wastewater` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | Sum by exact row_id and destination; never net against co-product output or pollutant removal. | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
-| `cp_sanitation_wastewater_emission` | `sanitation_wastewater` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_raw_material_receipt_material` | `raw_material_receipt` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_raw_material_receipt_resource` | `raw_material_receipt` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_raw_material_receipt_residue` | `raw_material_receipt` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_raw_material_receipt_emission` | `raw_material_receipt` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_preparation_formulation_material` | `preparation_formulation` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_preparation_formulation_resource` | `preparation_formulation` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_preparation_formulation_residue` | `preparation_formulation` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_preparation_formulation_emission` | `preparation_formulation` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_thermal_preservation_material` | `thermal_preservation` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_thermal_preservation_resource` | `thermal_preservation` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_thermal_preservation_residue` | `thermal_preservation` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_thermal_preservation_emission` | `thermal_preservation` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_hermetic_canning_material` | `hermetic_canning` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_hermetic_canning_resource` | `hermetic_canning` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_hermetic_canning_residue` | `hermetic_canning` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_hermetic_canning_emission` | `hermetic_canning` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_pickling_seasoning_material` | `pickling_seasoning` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_pickling_seasoning_resource` | `pickling_seasoning` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_pickling_seasoning_residue` | `pickling_seasoning` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_pickling_seasoning_emission` | `pickling_seasoning` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_packaging_storage_release_material` | `packaging_storage_release` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_packaging_storage_release_resource` | `packaging_storage_release` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_packaging_storage_release_residue` | `packaging_storage_release` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_packaging_storage_release_emission` | `packaging_storage_release` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
+| `cp_sanitation_wastewater_material` | `sanitation_wastewater` | Individual atomic product input, transfer, package article, co-product, or conforming output | Lot-scale mass, count, recipe, transfer, package issue, or release record | lot_id; exact flow identity; supplier; animal species; tissue or blood source; product form; route; gross_mass; tare_mass; item_count; item_mass; timestamp; equipment_id; destination | Collect from calibrated scales, recipe systems, stock issues, transfer tickets, package counts, and release records; reconcile to the same lot. Sum only records with the same row_id after lot reconciliation; normalize through measured process outputs. | kg or converted kg | Each production lot and every material issue or transfer | Complete declared reporting period | Every foreground line and storage location used for the declared product | per 1 kg reference flow | Calibration, lot genealogy, supplier specification, recipe authorization, release record, and reconciliation sign-off |
+| `cp_sanitation_wastewater_resource` | `sanitation_wastewater` | One named electricity, heat, fuel, compressed-air, water-source, ice, or refrigerant exchange | Meter, invoice, tank, cylinder, maintenance, or withdrawal record | timestamp; process_id; meter_id; carrier_name; opening_reading; closing_reading; invoice_quantity; unit; calorific_value; water_source; refrigerant_type; opening_stock; make_up; recovered_mass; closing_stock | Read dedicated meters where available; otherwise allocate a shared reading with documented operating time or measured load while preserving each carrier identity. Aggregate by process_id and exact row_id only; never combine energy carriers, water sources, or refrigerants. | native unit plus kWh, MJ, m3, or kg | At each meter interval, delivery, batch, or maintenance event | Complete declared reporting period | All on-site equipment supplying the declared process | per 1 kg reference flow | Meter calibration, invoice, tank dip, cylinder issue, maintenance log, allocation worksheet, and reviewer sign-off |
+| `cp_sanitation_wastewater_residue` | `sanitation_wastewater` | One named reject, point-of-generation wastewater, spent solution, sludge, package waste, or treatment residue | Scale, tank, flow-meter, waste manifest, destination, or treatment log | timestamp; lot_id; row_id; point_of_generation; gross_mass; tare_mass; volume; density; destination; waste_code; recovery_status; treatment_record | Measure at the point of generation or dispatch; convert volume only with documented density; match internal treatment inputs to the originating row. Sum by exact row_id and destination; never net against co-product output or pollutant removal. | kg or converted kg | Each lot, discharge batch, container, or waste dispatch | Complete declared reporting period | All foreground generation points and on-site treatment units | per 1 kg reference flow | Scale or meter calibration, manifest, tank record, destination receipt, internal transfer match, and mass-balance sign-off |
+| `cp_sanitation_wastewater_emission` | `sanitation_wastewater` | One named air species, refrigerant species, discharged water substance, or discharged water quantity | Fuel record, factor provenance, refrigerant balance, exhaust measurement, effluent flow, or laboratory result | interval_start; interval_end; row_id; fuel_quantity; factor_value; factor_unit; factor_source; exhaust_flow; concentration; effluent_flow; sample_time; laboratory_method; detection_limit; compartment | Match activity and measurement intervals; calculate one substance and compartment at a time; retain raw observations, factor provenance, non-detect treatment, and calculation workbook. Sum only the same species, direction, and compartment after unit checks; no cross-substance aggregation. | kg | Each monitoring or balance interval, aggregated to the reporting period | Complete declared reporting period with matched activity coverage | Every direct emission point assigned to the declared foreground processes | per 1 kg reference flow | Accredited or documented laboratory result, stack record, factor source, refrigerant service log, calculation workbook, and independent review |
 
 ### Calculation Rules
 
@@ -8262,6 +9326,7 @@ Hydrogen sulfide to air is one chemical-species-specific direct emission from th
 | cr_process_mass_balance | Each foreground process and lot | Mass-balance discrepancy = material inputs − conforming product outputs − co-product outputs − waste outputs − closing stock + opening stock. Investigate and disclose rather than forcing the discrepancy to zero. | Atomic material rows; stock change; process transfers | Documented process mass balance and unresolved discrepancy | `eu-pef-2021-2279` |
 | cr_reference_net_mass | Reference product | Reference net mass = gross released package mass − measured package-component mass − nonconforming product mass excluded from release. Normalize to exactly 1 kg only after reconciliation. | Gross release mass; each package mass; excluded product mass | 1 kg net conforming reference product | `eu-pef-2021-2279` |
 | cr_allocation_share | Unavoidable shared multi-output operation | Allocated exchange = shared exchange × documented physical or economic allocation share; all shares for the same exchange must sum to one, with unrounded inputs retained. | Shared exchange; causal parameter or contemporaneous price; co-product quantities | Allocated atomic exchange by product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -41,7 +41,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗棕榈油 `c25748fe-ebcf-4a0e-bcf9-544edb1645b1` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测地磅或校准秤接收质量，并按有记录的拒收和库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ffb_receipt`
@@ -129,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用量，或由校准批次容积、循环次数和冷凝水回用量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_energy_records`
@@ -157,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或根据接收果实、拒收果实、空果串、冷凝水和库存变化进行质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测质量或有记录的质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -189,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测流量，或由罐体和循环平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -210,7 +210,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在记录转移损失和库存变化后等于 `prepared_fruit_transfer`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用水，或根据校准容器容积和运行循环计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_energy_records`
@@ -249,7 +249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量，或由油厂总表和有记录的设备运行数据分配计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_energy_records`
@@ -272,12 +272,14 @@ sync_with: pcr.en-US.md
 
 记录澄清和干燥后、精炼或分提前的可销售粗棕榈油。不合格油和回收工业油单独记录。
 
+产出计量　基于校准罐、秤或交接计量记录的固定参考数量。
+
 - 选定流：粗棕榈油 `c25748fe-ebcf-4a0e-bcf9-544edb1645b1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：基于校准罐、秤或交接计量记录的固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -291,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运质量加库存变化，仅使用有记录的水分数据修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -308,7 +310,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按残余物类型和去向实测质量或有记录的质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -323,7 +325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测流量和取样组成，或带有记录不确定性的水量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -353,7 +355,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按残余物类型和水分含量实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_energy_records`
@@ -368,7 +370,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按能源载体使用发票、校准表计或罐存记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_energy_records`
@@ -394,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录回收和库存变化后，等于所记录的上游残余物转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -413,7 +415,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量生成量和内部交付量，并记录转换效率
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_energy_records`
@@ -428,7 +430,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按共产品实测发运量加库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_residue_records`
@@ -445,7 +447,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发运质量或有记录的处理质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -462,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接测量，或活动数据乘以有记录、由研究选定的排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -477,7 +479,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量乘以取样浓度，并记录取样覆盖和检出限处理
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗棕榈油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_effluent_emissions`
@@ -494,14 +496,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ffb_receipt` | `ffb_reception_preparation` | 鲜果串接收与来源 | 地磅单、供应者记录、收获或发运记录 | 时间戳；供应者或种植园；毛重；皮重；净重；拒收质量；来源；运输方式和距离；接收状态 | 校准地磅或秤，并与供应者和库存记录核对 | kg | 每次交付或批次 | 完整报告期 | 声明油厂接收的全部果实 | 按来源汇总接收净质量；核对拒收及期初或期末库存 | 校准证书；票据序列检查；供应者对账 |
-| `cp_water_energy_records` | `all_processes` | 水、电力、燃料、蒸汽和厂内自发能源 | 表计读数、发票、罐存记录、燃料分析、运行日志 | 表计 id；期初和期末读数；采购量；燃料类型；热值基准；生物质水分；蒸汽或电力产量；内部交付；停机时间 | 校准表计及发票或库存核对；仅使用有记录运行数据进行工程计算 | 水 kg；电力 kWh；燃料或蒸汽 MJ | 连续或每次接收，按月汇总 | 完整报告期 | 所有前景操作和共享公用工程 | 扣除有记录的非本 PCR 用户和库存变化；将可归属净用量归一化至粗棕榈油输出 | 表计校准；发票；燃料证书；核对工作表 |
-| `cp_coproduct_residue_records` | `all_processes` | 粗油、棕榈仁、内部转移、共产品、残余物和库存变化 | 校准秤或罐记录、发运单、实验室水分结果、库存记录 | 流类型；来源过程；目的地；毛重和净重；水分；质量等级；期初库存；期末库存；发运量；收益状态 | 直接称量，或使用带密度和温度记录的校准罐体积；无法直接称量时采用有记录质量平衡 | kg | 每批次或发运，按月汇总 | 完整报告期 | 所有生产线、储罐和残余物去向 | 按流和目的地汇总；仅以实测水分、密度和库存数据修正 | 秤或罐校准；发运核对；实验室结果；质量平衡审查 |
-| `cp_effluent_emissions` | `mill_energy_residue_management` | 废水、处理、最终废物和直接排放 | 流量计、取样结果、燃料记录、处理日志、废物联单、排放监测记录 | 流量或质量；取样时间；浓度；检出限；处理技术；捕集或火炬运行；燃料量；因子身份；排放介质；废物去向 | 连续或批次流量测量加具有代表性的取样；直接排放监测，或由采集活动数据和有引用因子计算 | kg；m3；kg 物质；运行小时 | 连续或每批次，并按有记录的代表性频率取样 | 包括停机和异常事件的完整报告期 | 每个处理单元、排放点、锅炉、发电机、火炬和最终废物路线 | 实测流量乘浓度计算污染物负荷；按介质和事件汇总；仅当测量支持时保留零值 | 表计校准；实验室 QA/QC；监管链；因子引用；处理和火炬日志；废物联单 |
+| `cp_ffb_receipt` | `ffb_reception_preparation` | 鲜果串接收与来源 | 地磅单、供应者记录、收获或发运记录 | 时间戳；供应者或种植园；毛重；皮重；净重；拒收质量；来源；运输方式和距离；接收状态 | 校准地磅或秤，并与供应者和库存记录核对。按来源汇总接收净质量；核对拒收及期初或期末库存 | kg | 每次交付或批次 | 完整报告期 | 声明油厂接收的全部果实 | 每 1 kg 参考流 | 校准证书；票据序列检查；供应者对账 |
+| `cp_water_energy_records` | `all_processes` | 水、电力、燃料、蒸汽和厂内自发能源 | 表计读数、发票、罐存记录、燃料分析、运行日志 | 表计 id；期初和期末读数；采购量；燃料类型；热值基准；生物质水分；蒸汽或电力产量；内部交付；停机时间 | 校准表计及发票或库存核对；仅使用有记录运行数据进行工程计算。扣除有记录的非本 PCR 用户和库存变化；将可归属净用量归一化至粗棕榈油输出 | 水 kg；电力 kWh；燃料或蒸汽 MJ | 连续或每次接收，按月汇总 | 完整报告期 | 所有前景操作和共享公用工程 | 每 1 kg 参考流 | 表计校准；发票；燃料证书；核对工作表 |
+| `cp_coproduct_residue_records` | `all_processes` | 粗油、棕榈仁、内部转移、共产品、残余物和库存变化 | 校准秤或罐记录、发运单、实验室水分结果、库存记录 | 流类型；来源过程；目的地；毛重和净重；水分；质量等级；期初库存；期末库存；发运量；收益状态 | 直接称量，或使用带密度和温度记录的校准罐体积；无法直接称量时采用有记录质量平衡。按流和目的地汇总；仅以实测水分、密度和库存数据修正 | kg | 每批次或发运，按月汇总 | 完整报告期 | 所有生产线、储罐和残余物去向 | 每 1 kg 参考流 | 秤或罐校准；发运核对；实验室结果；质量平衡审查 |
+| `cp_effluent_emissions` | `mill_energy_residue_management` | 废水、处理、最终废物和直接排放 | 流量计、取样结果、燃料记录、处理日志、废物联单、排放监测记录 | 流量或质量；取样时间；浓度；检出限；处理技术；捕集或火炬运行；燃料量；因子身份；排放介质；废物去向 | 连续或批次流量测量加具有代表性的取样；直接排放监测，或由采集活动数据和有引用因子计算。实测流量乘浓度计算污染物负荷；按介质和事件汇总；仅当测量支持时保留零值 | kg；m3；kg 物质；运行小时 | 连续或每批次，并按有记录的代表性频率取样 | 包括停机和异常事件的完整报告期 | 每个处理单元、排放点、锅炉、发电机、火炬和最终废物路线 | 每 1 kg 参考流 | 表计校准；实验室 QA/QC；监管链；因子引用；处理和火炬日志；废物联单 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 | How much | 1 kg 不含包装的成品净质量 |
 | How well | 符合申报的产品类型、材料构造、尺寸、整理、部件规格和验收准则 |
 | How long or cycle | 一个报告生产期；不包含消费者使用寿命声明 |
-| reference_flow_link | 包装过程合格成品净质量输出，归一化为 1 kg |
+| reference_flow_link | `reference_finished_headgear_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 不含包装的合格成品头饰 |
+| 参考数量 | 1 |
 | 参考产品流 | 以各种材料的组合带编织或制成的或针织的、钩编的或以花边或整幅其他纺织品制成的毡呢帽子与其他头饰，发网 `b00baec8-ce3f-4e11-99c7-8a40167d2f4f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 | 必需限定信息 | 产品类型；主要材料及纤维成分；构造路线；参考尺寸；每 kg 成品件数；适用时毡帽体或编条来源；适用时针织或钩编规格；湿法整理操作；里料、汗带、骨架、弹性件与装饰配置；工厂地理位置；生产期；包装配置 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　包装过程合格成品净质量输出，归一化为 1 kg
+
+计量口径　1 kg 不含包装的合格成品头饰
 
 ## 4. 计量与单位规则
 
@@ -103,13 +107,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 购入毡帽体或帽兜进入裁边、阻帽或装配；按申报毡材料的收货及领料记录取得质量。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Felt hat body
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用毡帽体质量减去退库未用帽体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -118,13 +124,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 以螺旋缝合或连接条带形成帽体时，编条跨越边界；记录特定材料的领用质量。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Plaited strip for headgear
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用编条质量减去退库未用编条
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -133,13 +141,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 成品机织、针织、钩编或其他非花边整幅织物进入版样裁剪；随领料质量申报纤维成分、构造和整理。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Finished textile fabric in the piece
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用织物质量减去退库未用织物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -148,13 +158,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 花边与其他纺织物分开记录，使其材料身份和裁剪损失可追溯。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Finished lace fabric
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用花边质量减去退库未用花边
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`un-cpc-3-0-28262`
@@ -163,13 +175,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 工厂内针织或钩编头饰、发网时纱线进入过程；具体数据集按每项申报纱线规格拆分交换。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Textile yarn for knitted or crocheted headgear
 - 流属性/单位：Mass / kg
 - 数量规则：实测领用纱线质量减去退库未用纱线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -178,13 +192,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 连接编条或裁片的缝纫线为一个并入产品的材料投入，以线轴领退称重或经记录的耗线计算确定质量。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：实测或计算的消耗缝纫线质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -193,13 +209,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 针织/钩编机、裁剪机、抽排及连接设备用电由专表或场址总表的文件化分配取得。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：低压电力，工厂供电
 - 流属性/单位：Energy / kWh
 - 数量规则：实测帽体形成过程耗电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -216,13 +234,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 合格帽体或裁片组离开形成过程进入阻帽或最终装配；通过批次称重或产品特定质量平衡确定。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Formed textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格已形成帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：
@@ -233,13 +253,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 版样裁剪产生的织物边角料按成分特定废物流实测质量并记录去向。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Waste textile cutting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：实测纺织物裁剪边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -248,13 +270,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 申报编条的端头和不合格段与其他纺织废物分开称重并关联接收处理。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Waste plaited strip offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：实测编条边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -263,13 +287,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 纱头、开机废料及不合格针织/钩编材料作为一个申报纤维成分的废物流收集。
 
+原始记录基准　每 kg 合格已形成帽体输出。
+
 - 选定流：Waste textile yarn
 - 流属性/单位：Mass / kg
 - 数量规则：实测纱线废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已形成帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_body_formation_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -286,13 +312,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 已形成的毡制、编条、针织/钩编或织物帽体进入调湿成形，并保留路线及实测质量。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Formed textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入阻帽的已形成帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ilo-isco-68-hatmaking`; `historic-england-plaiters-lea-2011`
@@ -301,13 +329,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 喷洒、浇注或调湿帽体的水由过程水表或批次加水记录取得。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：实测阻帽过程用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -316,13 +346,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 进入阻帽设备的外购或单独生成蒸汽与热水及燃料分别计量。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Steam supplied to headgear blocking
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应阻帽的蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -331,13 +363,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 作为载热体跨越阻帽边界的热水独立记录，不计入蒸汽。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Hot water supplied to headgear blocking
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应阻帽的热水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -346,13 +380,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 压机、阻帽机、泵、抽排和直接辅助设备用电由计量或物理分配取得。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：低压电力，工厂供电
 - 流属性/单位：Energy / kWh
 - 数量规则：实测阻帽过程耗电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -361,13 +397,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 仅在前景边界内燃烧供阻帽热时记录天然气，不与 LPG 或外购蒸汽合并。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Natural gas burned for blocking heat
 - 流属性/单位：Energy / MJ
 - 数量规则：实测分配至阻帽的天然气消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ec-pef-method-2021`
@@ -376,13 +414,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 仅在前景边界内燃烧供阻帽热时将 LPG 作为独立燃料记录。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Liquefied petroleum gas burned for blocking heat
 - 流属性/单位：Mass / kg
 - 数量规则：实测分配至阻帽的 LPG 消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ec-pef-method-2021`
@@ -399,13 +439,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 合格成形帽体在记录的含湿状态称重后转入整理或装配。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Blocked and shaped textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格成形帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -416,13 +458,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 离开阻帽过程的水在处理或转移前计量，不与固体废物合并。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：Wastewater from headgear blocking
 - 流属性/单位：Mass / kg
 - 数量规则：实测阻帽废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_blocking_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -433,13 +477,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 由分别记录的天然气或 LPG 消耗及披露的适用因子计算直接化石二氧化碳。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：计算前景阻帽燃料燃烧的直接化石 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ec-pef-method-2021`
@@ -448,13 +494,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 直接氮氧化物由烟气实测，或按各燃料记录和披露的技术特定因子计算。
 
+原始记录基准　每 kg 合格已成形帽体输出。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测或计算前景阻帽燃料燃烧氮氧化物
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格已成形帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_blocking_records`
 - 来源：`ec-pef-method-2021`
@@ -469,13 +517,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 成形帽体进入洗涤、染色、挺括或防水，保留实测进料质量和含湿状态。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Blocked and shaped textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入湿法整理的成形帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -484,13 +534,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 洗涤、染色、漂洗、挺括或防水加水由水表或批次配方取得。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：实测湿法整理用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -499,13 +551,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 进入湿法整理设备的蒸汽与热水和电力分别计量。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Steam supplied to textile finishing
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应湿法整理的蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -514,13 +568,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 作为载热体供应的热水独立计量，不与蒸汽或常温过程水合并。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Hot water supplied to textile finishing
 - 流属性/单位：Mass / kg
 - 数量规则：实测供应湿法整理的热水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -529,13 +585,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 槽体、泵、干燥机、抽排和直接辅助设备用电由计量或物理分配取得。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：低压电力，工厂供电
 - 流属性/单位：Energy / kWh
 - 数量规则：实测湿法整理耗电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -544,13 +602,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 实际颜色对应的配制染料与挺括剂、防水剂和洗涤剂分别记录。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Textile dye formulation
 - 流属性/单位：Mass / kg
 - 数量规则：实测染料配方加料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -559,13 +619,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 用于定型帽体或帽檐时，将申报挺括剂作为单一化学品投入记录。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Textile stiffening agent formulation
 - 流属性/单位：Mass / kg
 - 数量规则：实测挺括配方加料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -574,13 +636,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 使用时单独记录产品特定防水配方，并保留化学身份和固含量。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Textile water-repellent agent formulation
 - 流属性/单位：Mass / kg
 - 数量规则：实测防水配方加料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -589,13 +653,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 前景洗涤所用洗涤剂作为一个配方记录，不与染料或整理剂合并。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Textile detergent formulation
 - 流属性/单位：Mass / kg
 - 数量规则：实测洗涤剂配方加料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -612,13 +678,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 合格帽体经干燥并调节至记录含湿状态后离开湿法整理。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Finished textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格湿法整理帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：
@@ -629,13 +697,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 申报湿法整理线的合并水相排放在处理前计量，并按工厂采样方案表征。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：Wastewater from textile headgear finishing
 - 流属性/单位：Mass / kg
 - 数量规则：实测湿法整理废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -646,13 +716,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 仅当整理配方或干燥操作产生经证实的释放时，以实测或配方质量平衡记录直接 NMVOC。
 
+原始记录基准　每 kg 合格已整理帽体输出。
+
 - 选定流：非甲烷挥发性有机物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测或计算湿法整理直接 NMVOC 排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格已整理帽体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`jrc-textiles-bref-2023`
@@ -667,13 +739,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 合格的已形成、成形或湿法整理帽体进入最终装配，并保留路线和进料质量。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Finished textile headgear body
 - 流属性/单位：Mass / kg
 - 数量规则：实测进入最终装配的帽体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -682,13 +756,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 申报里料织物与帽壳分开记录，由领用裁片实测或计算并入质量。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Textile lining fabric
 - 流属性/单位：Mass / kg
 - 数量规则：实测或计算并入的里料质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`ilo-isco-68-hatmaking`; `afw-pefcr-v3-1-2025`
@@ -697,13 +773,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 指定汗带作为单一组件跨越装配边界，以实测或供应商申报质量记录。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Textile sweatband
 - 流属性/单位：Mass / kg
 - 数量规则：实测并入的汗带质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -712,13 +790,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 外部帽带或装饰用织带按纤维成分及并入质量独立记录。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Textile ribbon trim
 - 流属性/单位：Mass / kg
 - 数量规则：实测并入的织带质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`historic-england-plaiters-lea-2011`
@@ -727,13 +807,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 帽檐或内部骨架用钢丝作为一个金属组件记录，不与纺织辅料合并。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Steel wire headgear frame
 - 流属性/单位：Mass / kg
 - 数量规则：实测并入的钢丝质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -742,13 +824,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 用于保持贴合的弹性带按申报聚合物/纺织成分和并入质量单独记录。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Textile elastic band
 - 流属性/单位：Mass / kg
 - 数量规则：实测并入的弹性带质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -757,13 +841,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 连接里料、帽带、装饰或裁片的缝纫线由线轴领退或文件化耗线法计算。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：实测或计算装配缝纫线消耗质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`ilo-isco-68-hatmaking`
@@ -772,13 +858,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 固定装饰或组件的实际胶粘剂配方与挺括剂和涂层分开记录。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Headgear assembly adhesive
 - 流属性/单位：Mass / kg
 - 数量规则：实测胶粘剂配方消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -787,13 +875,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 缝制、修边、压整、抽排和检验设备用电由计量或物理分配取得。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：低压电力，工厂供电
 - 流属性/单位：Energy / kWh
 - 数量规则：实测最终装配耗电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -810,13 +900,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 检验后的合格品不含包装称重，并与不合格品及所有并入组件核对。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Accepted finished textile headgear
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格成品头饰净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -827,13 +919,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 纺织里料边角料作为一个成分特定废物交换称重并关联接收处理；其他每种装配废物材料均在实施数据集中单列。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Waste textile lining offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：实测纺织装配废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -842,13 +936,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 钢丝端头及不合格骨架件与纺织废物分开称重并记录去向。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Waste steel wire offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：实测钢丝边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -857,13 +953,15 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 作为废物离开过程的不合格成品单独称重并关联实际接收处理。
 
+原始记录基准　每 kg 合格成品头饰输出。
+
 - 选定流：Waste defective textile headgear
 - 流属性/单位：Mass / kg
 - 数量规则：实测不合格成品头饰质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格成品头饰输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`afw-pefcr-v3-1-2025`
@@ -885,7 +983,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测进入包装的合格头饰净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -900,7 +998,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测使用的纸板帽盒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -915,7 +1013,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测使用的薄页纸质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -930,7 +1028,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测使用的聚乙烯袋质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -945,7 +1043,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测使用的纸吊牌质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -960,7 +1058,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：计算分配给参考产品的瓦楞纸箱质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -975,7 +1073,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测包装过程耗电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -993,12 +1091,14 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 经核验 CPC 28262 产品流以恰好 1 kg 合格头饰净质量离开包装，包装保持独立。
 
+产出计量　合格成品头饰净质量归一化为恰好 1 kg。
+
 - 选定流：以各种材料的组合带编织或制成的或针织的、钩编的或以花边或整幅其他纺织品制成的毡呢帽子与其他头饰，发网 `b00baec8-ce3f-4e11-99c7-8a40167d2f4f`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- 数量规则：合格成品头饰净质量归一化为恰好 1 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1015,7 +1115,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测瓦楞运输纸箱废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1030,7 +1130,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 - 数量规则：实测聚乙烯包装废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1054,11 +1154,11 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_body_formation_records` | `headgear_body_formation` | 材料投入、电力、合格帽体和形成废物 | BOM；领退料单；秤；设备或区域电表；废物转移记录 | 产品代码；路线；材料规格；领用/退料质量；电表起止；合格输出；各废物质量与去向 | 按批次核对领料、合格输出和分别称量的废物 | kg; kWh | 每批，按月汇总 | 通常至少连续 12 个月或完整生产期 | 全部形成线及分包商 | 按产品规格汇总后除以合格帽体质量 | 秤校准；表计身份；签署领退料；BOM 版本；废物凭证；平衡差 |
-| `cp_blocking_records` | `blocking_shaping` | 帽体、水、公用工程、燃料、输出、废水和直接排放 | 批记录；各表计；秤；烟气数据 | 产品代码；帽体质量；水；蒸汽；热水；电力；天然气；LPG；输出；废水；因子或烟气结果 | 各载能体分别记录，并核对调湿投入、成形输出和水分变化 | kg; kWh; MJ | 每批或班次，按月汇总 | 代表性生产期 | 全部阻帽设备及直接供热 | 归一化至合格成形帽体；仅由已记录燃料计算排放 | 表计校准；燃料发票核对；含湿记录；烟气报告或因子；操作日志 |
-| `cp_wet_finishing_records` | `wet_finishing` | 帽体、水、公用工程、各配方、输出、废水和 NMVOC | 批配方；化学品领用；表计；秤；废水和空气监测 | 产品代码；配方；进出质量/含湿；水；蒸汽；热水；电力；各配方质量/成分；废水；NMVOC | 每项配方加料及监测排放关联到批次和操作 | kg; kWh | 每批，按月汇总 | 代表性生产期 | 全部湿法整理和干燥线 | 按产品和操作汇总，扣除退料后除以合格干态帽体质量 | 配方批准；SDS/规格；表计校准；实验结果；含湿方法；排放记录 |
-| `cp_final_assembly_records` | `final_assembly_inspection` | 帽体、组件、电力、合格产品和各废物 | BOM；组件领退；秤；电表；检验和废物记录 | 产品代码；BOM 版本；各组件规格/质量；电力；合格件数/质量；纺织废物；金属废物；不合格品；去向 | 按产品规格核对并入组件、不合格材料和合格净产品 | kg; item; kWh | 每批，按月汇总 | 代表性生产期 | 全部最终装配、检验线及分包商 | 同质批次汇总后除以合格头饰净质量 | BOM 覆盖；秤校准；检验准则；不合格日志；废物凭证；平衡差 |
-| `cp_packaging_records` | `packaging` | 净产品、各包装组件、电力和包装废物 | 包装规格；计数；皮重称量；电表；废物记录 | 产品代码；净产品件数/质量；各包装件数/空重；分组纸箱内容；电力；纸废物；聚乙烯废物 | 称量代表性空包装并核对领用、退回、使用和废弃 | kg; item; kWh | 每种包装配置及月度汇总 | 代表性生产期 | 全部包装线 | 件数转质量，分组包装按所含净产品质量分配，再归一化至 1 kg | 校准秤；包装规格；领退记录；装箱单；表计身份；废物凭证 |
+| `cp_body_formation_records` | `headgear_body_formation` | 材料投入、电力、合格帽体和形成废物 | BOM；领退料单；秤；设备或区域电表；废物转移记录 | 产品代码；路线；材料规格；领用/退料质量；电表起止；合格输出；各废物质量与去向 | 按批次核对领料、合格输出和分别称量的废物。按产品规格汇总后除以合格帽体质量 | kg; kWh | 每批，按月汇总 | 通常至少连续 12 个月或完整生产期 | 全部形成线及分包商 | 每 1 kg 参考流 | 秤校准；表计身份；签署领退料；BOM 版本；废物凭证；平衡差 |
+| `cp_blocking_records` | `blocking_shaping` | 帽体、水、公用工程、燃料、输出、废水和直接排放 | 批记录；各表计；秤；烟气数据 | 产品代码；帽体质量；水；蒸汽；热水；电力；天然气；LPG；输出；废水；因子或烟气结果 | 各载能体分别记录，并核对调湿投入、成形输出和水分变化。归一化至合格成形帽体；仅由已记录燃料计算排放 | kg; kWh; MJ | 每批或班次，按月汇总 | 代表性生产期 | 全部阻帽设备及直接供热 | 每 1 kg 参考流 | 表计校准；燃料发票核对；含湿记录；烟气报告或因子；操作日志 |
+| `cp_wet_finishing_records` | `wet_finishing` | 帽体、水、公用工程、各配方、输出、废水和 NMVOC | 批配方；化学品领用；表计；秤；废水和空气监测 | 产品代码；配方；进出质量/含湿；水；蒸汽；热水；电力；各配方质量/成分；废水；NMVOC | 每项配方加料及监测排放关联到批次和操作。按产品和操作汇总，扣除退料后除以合格干态帽体质量 | kg; kWh | 每批，按月汇总 | 代表性生产期 | 全部湿法整理和干燥线 | 每 1 kg 参考流 | 配方批准；SDS/规格；表计校准；实验结果；含湿方法；排放记录 |
+| `cp_final_assembly_records` | `final_assembly_inspection` | 帽体、组件、电力、合格产品和各废物 | BOM；组件领退；秤；电表；检验和废物记录 | 产品代码；BOM 版本；各组件规格/质量；电力；合格件数/质量；纺织废物；金属废物；不合格品；去向 | 按产品规格核对并入组件、不合格材料和合格净产品。同质批次汇总后除以合格头饰净质量 | kg; item; kWh | 每批，按月汇总 | 代表性生产期 | 全部最终装配、检验线及分包商 | 每 1 kg 参考流 | BOM 覆盖；秤校准；检验准则；不合格日志；废物凭证；平衡差 |
+| `cp_packaging_records` | `packaging` | 净产品、各包装组件、电力和包装废物 | 包装规格；计数；皮重称量；电表；废物记录 | 产品代码；净产品件数/质量；各包装件数/空重；分组纸箱内容；电力；纸废物；聚乙烯废物 | 称量代表性空包装并核对领用、退回、使用和废弃。件数转质量，分组包装按所含净产品质量分配，再归一化至 1 kg | kg; item; kWh | 每种包装配置及月度汇总 | 代表性生产期 | 全部包装线 | 每 1 kg 参考流 | 校准秤；包装规格；领退记录；装箱单；表计身份；废物凭证 |
 
 ### 计算规则
 
@@ -1071,6 +1171,7 @@ CPC 28261 未加工帽坯、帽体和帽兜不作为本成品参考流。安全�
 | `calc_shared_electricity` | 共用电表 | 过程电量 = 总表电量 × 因果驱动 / 驱动总和 | 总表；设备时间与功率或经验证驱动 | 分配过程 kWh | `afw-pefcr-v3-1-2025` |
 | `calc_direct_combustion_emissions` | 阻帽燃料燃烧 | 由各燃料记录及适用因子分别计算每种排放，或采用直接实测 | 燃料量/属性；因子或烟气实测 | 一种指定基本流 kg | `ec-pef-method-2021` |
 | `calc_group_packaging` | 瓦楞纸箱等分组包装 | 分配包装质量 = 空包装质量 × 参考产品净质量 / 包含产品净质量 | 空包装质量；所含产品件数和净质量 | 分配包装 kg | `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

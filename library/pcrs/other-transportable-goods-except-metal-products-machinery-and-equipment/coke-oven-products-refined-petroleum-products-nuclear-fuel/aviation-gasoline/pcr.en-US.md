@@ -35,11 +35,11 @@ Jet A, Jet A-1, other kerosene-type turbine fuels, gasoline-type jet fuel, autom
 | How much | 1 kg |
 | How well | Conforms to the declared applicable aviation-gasoline specification and grade, with batch-release evidence retained |
 | How long or cycle | One representative reporting period, normalized from released production batches |
-| reference_flow_link | aviation_gasoline_output |
+| reference_flow_link | `aviation_gasoline_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Aviation gasoline `60324705-7a75-4213-82e6-30e7b9a24bc9` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ Record each blend component separately where records permit, including the compo
 - Amount rule: measured component mass charged to released batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_components`
@@ -124,7 +124,7 @@ Record each additive actually used and preserve its function, grade applicabilit
 - Amount rule: measured additive mass injected into released batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_components`
@@ -147,7 +147,7 @@ Record metered electricity used for component receipt, blending, pumping, additi
 - Amount rule: metered or invoice-reconciled electricity attributable to the blending and release process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_utilities`
@@ -170,7 +170,7 @@ Record water that crosses the process boundary for equipment cleaning, laborator
 - Amount rule: measured or allocated water use attributable to released aviation-gasoline batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_utilities`
@@ -196,12 +196,14 @@ Record water that crosses the process boundary for equipment cleaning, laborator
 
 The reference product is released only after the declared batch specification and grade have been verified. The normalized amount is derived from released batch mass, not from nominal vessel capacity.
 
+Output measurement — released aviation-gasoline mass divided by the released aviation-gasoline mass for the reporting period.
+
 - Selected flow: Aviation gasoline `60324705-7a75-4213-82e6-30e7b9a24bc9`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: released aviation-gasoline mass divided by the released aviation-gasoline mass for the reporting period
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_product_release`
@@ -218,7 +220,7 @@ Record off-specification material, contaminated product, laboratory discard, and
 - Amount rule: measured mass sent to each waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rework`
@@ -241,7 +243,7 @@ Record wastewater crossing the foreground boundary, including measured volume or
 - Amount rule: measured wastewater sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rework`
@@ -266,7 +268,7 @@ Record measured or engineering-calculated releases from vents, equipment leaks, 
 - Amount rule: monitored release or site-specific engineering calculation using actual throughput, material properties, equipment, controls, and operating conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released aviation gasoline
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -290,13 +292,15 @@ Record measured or engineering-calculated releases from vents, equipment leaks, 
 
 Record the internal transfer of specification-released aviation gasoline into the storage and loading stage. This is an internal foreground link and is not recursively expanded as another product system.
 
+Source basis — per 1 kg aviation gasoline loaded at the plant gate.
+
 - Selected flow: Aviation gasoline `60324705-7a75-4213-82e6-30e7b9a24bc9`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass transferred into released-product storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg aviation gasoline loaded at the plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loading_throughput`
 - Sources: `epa-ap42-5-2`
@@ -313,13 +317,15 @@ Record the internal transfer of specification-released aviation gasoline into th
 
 Record metered electricity for tank circulation, pumping, instrumentation, vapor control, and loading attributable to released aviation gasoline.
 
+Source basis — per 1 kg aviation gasoline loaded at the plant gate.
+
 - Selected flow: Site-selected electricity supply product flow
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or invoice-reconciled electricity attributable to storage and loading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg aviation gasoline loaded at the plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loading_utilities`
 - Sources: `eu-pef-2021-2279`
@@ -349,7 +355,7 @@ Record the measured mass loaded into the custody-transfer container or conveyanc
 - Amount rule: loaded custody-transfer mass normalized to 1 kg at the plant gate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg aviation gasoline loaded at the plant gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_loading_throughput`
@@ -361,13 +367,15 @@ Record the measured mass loaded into the custody-transfer container or conveyanc
 
 Record slop, contaminated drainage, and unrecovered loading spill sent to treatment. Separately record material recovered to rework.
 
+Source basis — per 1 kg aviation gasoline loaded at the plant gate.
+
 - Selected flow: Site-selected waste flows matching actual material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to treatment from storage and loading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg aviation gasoline loaded at the plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loading_losses`
 - Sources: `epa-ap42-5-2`
@@ -386,13 +394,15 @@ Record slop, contaminated drainage, and unrecovered loading spill sent to treatm
 
 Record breathing, working, standing, loading, and fugitive losses using monitoring or a site-specific engineering method. Preserve throughput, temperature, vapor pressure, loading method, vapor-control collection efficiency, control efficiency, and downtime inputs when they are used.
 
+Source basis — per 1 kg aviation gasoline loaded at the plant gate.
+
 - Selected flow: Site-selected elementary flows for the substances released to air
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or site-specific engineering calculation for storage and loading
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg aviation gasoline loaded at the plant gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_loading_losses`
 - Sources: `epa-ap42-5-2`
@@ -420,14 +430,14 @@ Record breathing, working, standing, loading, and fugitive losses using monitori
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_components` | `blending_release` | `base_blend_components`; `grade_specific_additives` | batch tickets, tank gauges, mass meters, formulation sheets, supplier records | batch_id; component_id; supplier_or_on_site_source; mass; unit; additive_function; specification; grade; lead_content; oxygenate_status; timestamp | reconcile charged masses to formulation and batch records | kg | each batch | complete reporting period | all blending trains in scope | sum accepted charges and normalize by released product mass | calibrated meter or gauge records; signed formulation; supplier lot traceability |
-| `cp_blending_utilities` | `blending_release` | `blending_electricity`; `blending_water` | submeter, invoice, laboratory and cleaning logs | meter_id; opening; closing; unit; timestamp; process_scope; allocation_driver | direct submetering preferred; otherwise documented subdivision or causal allocation | kWh; kg | continuous or each billing period | complete reporting period | all blending, testing, and cleaning operations in scope | subtract unrelated loads, aggregate, then normalize by released product mass | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_batch_components` | `blending_release` | `base_blend_components`; `grade_specific_additives` | batch tickets, tank gauges, mass meters, formulation sheets, supplier records | batch_id; component_id; supplier_or_on_site_source; mass; unit; additive_function; specification; grade; lead_content; oxygenate_status; timestamp | reconcile charged masses to formulation and batch records. sum accepted charges and normalize by released product mass | kg | each batch | complete reporting period | all blending trains in scope | per 1 kg reference flow | calibrated meter or gauge records; signed formulation; supplier lot traceability |
+| `cp_blending_utilities` | `blending_release` | `blending_electricity`; `blending_water` | submeter, invoice, laboratory and cleaning logs | meter_id; opening; closing; unit; timestamp; process_scope; allocation_driver | direct submetering preferred; otherwise documented subdivision or causal allocation. subtract unrelated loads, aggregate, then normalize by released product mass | kWh; kg | continuous or each billing period | complete reporting period | all blending, testing, and cleaning operations in scope | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
 | `cp_finished_product_release` | `blending_release` | `aviation_gasoline_output` | batch release certificate and custody or tank mass records | batch_id; released_mass; unit; specification; edition; grade; lead_status; lead_content; oxygenate_status; test_results; release_decision; timestamp | verify specification-grade identity and sum only released product | kg | each released batch | complete reporting period | all released batches in scope | sum released mass; retain rejected and reworked batches separately | signed certificate; laboratory accreditation or QA record; calibrated mass or density-volume measurement |
-| `cp_waste_and_rework` | `blending_release` | `off_spec_and_spill_waste`; `blending_wastewater` | waste manifests, spill logs, wastewater meters, rework tickets | event_or_batch_id; material_identity; mass_or_volume; density; destination; treatment_route; rework_status; timestamp | measure each exit and reconcile with batch mass balance | kg | each event and monthly reconciliation | complete reporting period | all blending-related waste and wastewater | aggregate by material and route; convert volume with measured density | manifest or meter; incident record; treatment receipt; mass-balance reconciliation |
-| `cp_direct_air_emissions` | `blending_release` | `blending_air_emissions` | monitoring results, leak surveys, throughput and engineering-calculation inputs | source_id; substance; measured_concentration_or_factor; throughput; vapor_pressure; temperature; control_status; collection_efficiency; control_efficiency; downtime; result_mass; method | direct monitoring preferred; otherwise site-specific documented engineering calculation | kg | monitoring schedule plus each material event | complete reporting period | all vents, leaks, displaced vapors, and spills in scope | aggregate by named substance and normalize by released product mass | method reference; instrument QA; input records; calculation workbook |
-| `cp_storage_loading_throughput` | `storage_loading` | `released_product_to_storage`; `plant_gate_aviation_gasoline` | tank inventory, transfer meter, custody-transfer and batch records | tank_id; batch_id; opening_mass; receipts; loaded_mass; closing_mass; density; temperature; timestamp | reconcile storage inventory change and custody transfers | kg | each transfer with monthly reconciliation | complete reporting period | all released-product tanks and loading racks in scope | mass balance by tank and batch; normalize to loaded plant-gate mass | calibrated transfer meter; gauge record; custody document; reconciliation sign-off |
-| `cp_storage_loading_utilities` | `storage_loading` | `storage_loading_electricity` | submeter and invoice records | meter_id; opening; closing; unit; timestamp; equipment_scope; allocation_driver | direct submetering preferred; otherwise documented causal allocation | kWh | continuous or each billing period | complete reporting period | tanks, pumps, vapor control, and loading equipment in scope | aggregate attributable use and normalize by loaded mass | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_storage_loading_losses` | `storage_loading` | `storage_loading_waste`; `storage_loading_air_emissions` | tank and loading logs, spill records, vapor-control logs, monitoring and calculation inputs | tank_or_rack_id; substance_or_material; throughput; temperature; vapor_pressure; loading_method; control_status; collection_efficiency; control_efficiency; downtime; waste_mass; emission_mass; timestamp | monitoring or site-specific storage and loading calculation plus material reconciliation | kg | each loading event where available and monthly reconciliation | complete reporting period | all tanks and loading racks in scope | aggregate by substance or waste route and normalize by loaded mass | control-device record; inspection log; incident record; method and calculation workbook |
+| `cp_waste_and_rework` | `blending_release` | `off_spec_and_spill_waste`; `blending_wastewater` | waste manifests, spill logs, wastewater meters, rework tickets | event_or_batch_id; material_identity; mass_or_volume; density; destination; treatment_route; rework_status; timestamp | measure each exit and reconcile with batch mass balance. aggregate by material and route; convert volume with measured density | kg | each event and monthly reconciliation | complete reporting period | all blending-related waste and wastewater | per 1 kg reference flow | manifest or meter; incident record; treatment receipt; mass-balance reconciliation |
+| `cp_direct_air_emissions` | `blending_release` | `blending_air_emissions` | monitoring results, leak surveys, throughput and engineering-calculation inputs | source_id; substance; measured_concentration_or_factor; throughput; vapor_pressure; temperature; control_status; collection_efficiency; control_efficiency; downtime; result_mass; method | direct monitoring preferred; otherwise site-specific documented engineering calculation. aggregate by named substance and normalize by released product mass | kg | monitoring schedule plus each material event | complete reporting period | all vents, leaks, displaced vapors, and spills in scope | per 1 kg reference flow | method reference; instrument QA; input records; calculation workbook |
+| `cp_storage_loading_throughput` | `storage_loading` | `released_product_to_storage`; `plant_gate_aviation_gasoline` | tank inventory, transfer meter, custody-transfer and batch records | tank_id; batch_id; opening_mass; receipts; loaded_mass; closing_mass; density; temperature; timestamp | reconcile storage inventory change and custody transfers. mass balance by tank and batch; normalize to loaded plant-gate mass | kg | each transfer with monthly reconciliation | complete reporting period | all released-product tanks and loading racks in scope | per 1 kg reference flow | calibrated transfer meter; gauge record; custody document; reconciliation sign-off |
+| `cp_storage_loading_utilities` | `storage_loading` | `storage_loading_electricity` | submeter and invoice records | meter_id; opening; closing; unit; timestamp; equipment_scope; allocation_driver | direct submetering preferred; otherwise documented causal allocation. aggregate attributable use and normalize by loaded mass | kWh | continuous or each billing period | complete reporting period | tanks, pumps, vapor control, and loading equipment in scope | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_storage_loading_losses` | `storage_loading` | `storage_loading_waste`; `storage_loading_air_emissions` | tank and loading logs, spill records, vapor-control logs, monitoring and calculation inputs | tank_or_rack_id; substance_or_material; throughput; temperature; vapor_pressure; loading_method; control_status; collection_efficiency; control_efficiency; downtime; waste_mass; emission_mass; timestamp | monitoring or site-specific storage and loading calculation plus material reconciliation. aggregate by substance or waste route and normalize by loaded mass | kg | each loading event where available and monthly reconciliation | complete reporting period | all tanks and loading racks in scope | per 1 kg reference flow | control-device record; inspection log; incident record; method and calculation workbook |
 
 ### Calculation Rules
 
@@ -438,6 +448,7 @@ Record breathing, working, standing, loading, and fugitive losses using monitori
 | `calc_batch_mass_balance` | blending and storage stages | opening inventory + receipts + transfers in = closing inventory + released or loaded product + transfers out + rework + waste + wastewater-borne product + direct losses; investigate and disclose residual imbalance | inventory, throughput, rework, waste, wastewater, spill, and emission records | reconciled mass balance and residual | `eu-pef-2021-2279` |
 | `calc_direct_air_release` | blending, storage, and loading emissions | use measured mass where available; otherwise apply a documented engineering method with the actual liquid properties, throughput, equipment, loading method, control collection efficiency, control efficiency, and downtime | monitoring or facility-specific method inputs | kg of each named substance released | `epa-ap42-5-1`; `epa-ap42-5-2` |
 | `calc_shared_operation_allocation` | shared utilities and direct emissions | subdivide first; if impossible, allocated amount = shared amount × documented causal physical driver share; use another relationship only with justification and sensitivity | shared amount; driver totals; product driver; allocation justification | amount assigned to aviation gasoline | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

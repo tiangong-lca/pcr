@@ -40,11 +40,11 @@ Excluded products include baked foods and dough products, fermentation services,
 | How much | 1 kg net mass of conforming declared product |
 | How well | Meets the declared product specification for identity, biological activity or dead/inactive state, physical form, moisture or dry matter, grade, formulation where applicable, and packaging state |
 | How long or cycle | One production batch or reporting-period output at the factory gate; no use-stage duration is implied |
-| reference_flow_link | The reference product output of `packaging_and_dispatch`, normalized to 1 kg net declared product |
+| reference_flow_link | `factory_gate_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net declared product at factory gate |
+| Reference amount | 1 |
 | Reference product flow | dried yeast, feed-grade `3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ Excluded products include baked foods and dough products, fermentation services,
 | Required qualifiers | product family; organism and strain when applicable; active, inactive, or dead state; product form; moisture or dry-matter basis; grade and intended use; formulation or ingredient classes when applicable; production route; geography; technology and reporting period; packaging state; exact Tiangong flow-match decision |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. The `dried yeast` UUID may be retained only when the declared product actually matches the dried-yeast, feed-grade identity. For every other product or form, the producer shall use a more accurate real flow when available; if none is available, the identity gap shall remain explicit rather than being hidden by the representative UUID.
+
+Product and gate — The reference product output of `packaging_and_dispatch`, normalized to 1 kg net declared product
+
+Quantity basis — 1 kg net declared product at factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +115,7 @@ Record all as-received primary materials for the selected route: culture and car
 - Amount rule: Measured as-received mass transferred into the batch or reporting period, corrected for documented returns and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net declared product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_preparation`
@@ -126,7 +130,7 @@ Record water entering dilution, cleaning, clarification, sanitation, or other ro
 - Amount rule: Metered or batch-recorded water attributable to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net declared product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_preparation`
@@ -141,7 +145,7 @@ Record purchased electricity and thermal-energy carriers used for receiving, sto
 - Amount rule: Metered or allocated energy use for the applicable preparation operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net declared product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_preparation`
@@ -159,13 +163,15 @@ Record purchased electricity and thermal-energy carriers used for receiving, sto
 
 Record the prepared material transferred to cultivation, recovery, or formulation without treating the intermediate as the reference product.
 
+Source basis — Per process output transferred to the next applicable process.
+
 - Selected flow: Route-specific prepared feed or ingredient intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per process output transferred to the next applicable process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_preparation`
 - Sources:
@@ -181,7 +187,7 @@ Record rejected ingredients, clarification residues, cleaning wastewater, and ot
 - Amount rule: Weighed, metered, or transfer-document amount by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net declared product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_preparation`
@@ -199,13 +205,15 @@ Record rejected ingredients, clarification residues, cleaning wastewater, and ot
 
 Record prepared carbon source, inoculum, nutrients, vitamins, pH-control agents, and other product inputs actually used in cultivation.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Product-specific cultivation feed, inoculum, nutrients, and additives
 - Flow property / unit: Mass / kg
 - Amount rule: Batch or reporting-period material issue records reconciled with returns and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -214,13 +222,15 @@ Record prepared carbon source, inoculum, nutrients, vitamins, pH-control agents,
 
 Record process and cleaning water attributable to cultivation, distinguishing water retained in product from wastewater where measured.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered or batch-recorded cultivation and cleaning water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -229,13 +239,15 @@ Record process and cleaning water attributable to cultivation, distinguishing wa
 
 Record electricity for aeration, agitation, pumps and controls and thermal energy for sterilization or temperature control by actual carrier.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Purchased electricity and thermal-energy carriers by carrier
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered use or justified equipment-level allocation for cultivation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -252,13 +264,15 @@ Record electricity for aeration, agitation, pumps and controls and thermal energ
 
 Record the mass and solids or dry-matter content of broth or wet biomass transferred to recovery.
 
+Source basis — Per cultivation batch.
+
 - Selected flow: Product-specific cultivation broth or wet biomass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with measured solids or dry-matter fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per cultivation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -269,13 +283,15 @@ Record the mass and solids or dry-matter content of broth or wet biomass transfe
 
 Record discharged or treated broth, cleaning liquid, and other cultivation wastewater by treatment destination.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Cultivation wastewater or discarded broth
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Metered discharge or treatment-transfer amount
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -286,13 +302,15 @@ Record discharged or treated broth, cleaning liquid, and other cultivation waste
 
 Record biogenic or fossil carbon dioxide released directly from cultivation according to the declared carbon accounting method; do not infer zero from missing default data.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Carbon dioxide to air, with fossil or biogenic identity declared
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or an approved carbon-balance calculation from collected foreground records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -301,13 +319,15 @@ Record biogenic or fossil carbon dioxide released directly from cultivation acco
 
 Record facility-specific volatile organic compound releases when applicable. EPA AP-42 factors shall not replace site records without an explicit suitability review because the source reports high variation among facilities and batches.
 
+Source basis — Per kg recovered-broth or culture output.
+
 - Selected flow: Product- and jurisdiction-appropriate VOC elementary flow to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or facility-approved calculated release by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg recovered-broth or culture output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_microbial_biomass_production`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -322,13 +342,15 @@ Record facility-specific volatile organic compound releases when applicable. EPA
 
 Record the incoming microbial intermediate with measured mass and solids or dry-matter content.
 
+Source basis — Per kg finished microbial product.
+
 - Selected flow: Product-specific cultivation broth or wet biomass
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass reconciled to the cultivation output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg finished microbial product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -337,13 +359,15 @@ Record the incoming microbial intermediate with measured mass and solids or dry-
 
 Record water, emulsifiers, cutting oils, carriers, anti-caking agents, and other aids only when actually used, with the product-specific function disclosed.
 
+Source basis — Per kg finished microbial product.
+
 - Selected flow: Product-specific recovery and finishing aids
 - Flow property / unit: Mass / kg
 - Amount rule: Batch issue or dosing record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg finished microbial product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -352,13 +376,15 @@ Record water, emulsifiers, cutting oils, carriers, anti-caking agents, and other
 
 Record electricity and thermal energy for centrifugation, filtration, inactivation, extrusion, drying, milling, cooling and other applicable finishing operations by carrier.
 
+Source basis — Per kg finished microbial product.
+
 - Selected flow: Purchased electricity and thermal-energy carriers by carrier
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered use or justified equipment-level allocation for the applicable operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg finished microbial product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -375,13 +401,15 @@ Record electricity and thermal energy for centrifugation, filtration, inactivati
 
 Record the conforming active or inactive yeast or other dead single-cell microbial product in its declared as-sold form, together with moisture or dry-matter and biological-state evidence.
 
+Source basis — Per recovery and finishing batch.
+
 - Selected flow: Product-specific finished microbial product
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming product mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per recovery and finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources:
@@ -392,13 +420,15 @@ Record the conforming active or inactive yeast or other dead single-cell microbi
 
 Record separation liquid, rejected biomass, filter residues, off-specification material, and cleaning wastewater separately by treatment or recovery route.
 
+Source basis — Per kg finished microbial product.
+
 - Selected flow: Route-specific recovery waste or wastewater
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Weighed, metered, or transfer-document amount by waste type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg finished microbial product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -409,13 +439,15 @@ Record separation liquid, rejected biomass, filter residues, off-specification m
 
 Record direct dust, particulate, VOC, combustion, or other releases from applicable recovery and drying equipment using facility-specific measurement or approved calculations.
 
+Source basis — Per kg finished microbial product.
+
 - Selected flow: Pollutant-specific elementary flows to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or facility-approved calculated releases by pollutant and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg finished microbial product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_biomass_recovery_finishing`
 - Sources: `us-epa-ap42-yeast-1995`
@@ -430,13 +462,15 @@ Record direct dust, particulate, VOC, combustion, or other releases from applica
 
 Record the actual sodium or potassium bicarbonate ingredient by supplier, grade, and lot.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Sodium or potassium bicarbonate used in the declared formulation
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed batch dose reconciled with inventory issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources: `canada-cfcs-baking-powder`
@@ -445,13 +479,15 @@ Record the actual sodium or potassium bicarbonate ingredient by supplier, grade,
 
 Record each acid-reacting material in the declared formulation by chemical identity, supplier, grade, and lot.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Declared acid-reacting material
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed batch dose reconciled with inventory issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources: `canada-cfcs-baking-powder`
@@ -460,13 +496,15 @@ Record each acid-reacting material in the declared formulation by chemical ident
 
 Record starch or other neutral material in the declared formulation by material identity, supplier, grade, and lot.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Declared starch or neutral carrier
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed batch dose reconciled with inventory issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources: `canada-cfcs-baking-powder`
@@ -475,13 +513,15 @@ Record starch or other neutral material in the declared formulation by material 
 
 Record electricity and other energy used for conveying, sieving, dosing, blending, dust collection, quality control, and bulk transfer.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Purchased electricity and other energy carriers by carrier
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered use or justified equipment-level allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources:
@@ -498,13 +538,15 @@ Record electricity and other energy used for conveying, sieving, dosing, blendin
 
 Record the conforming bulk blend with formulation identifier and product-quality release evidence before packaging.
 
+Source basis — Per formulation batch.
+
 - Selected flow: Prepared baking powder matching the declared formulation
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming product mass released to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per formulation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources: `canada-cfcs-baking-powder`
@@ -515,13 +557,15 @@ Record the conforming bulk blend with formulation identifier and product-quality
 
 Record off-specification blend, recovered dust, spills, and cleaning residues separately by reuse, rework, treatment, or disposal destination.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Prepared-baking-powder production waste by destination
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste, rework, or transfer amount by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources:
@@ -532,13 +576,15 @@ Record off-specification blend, recovered dust, spills, and cleaning residues se
 
 Record direct particulate or ingredient-specific air releases after control when applicable; a dust-collection record alone is not evidence that the release is zero.
 
+Source basis — Per kg conforming prepared baking powder.
+
 - Selected flow: Pollutant-specific elementary flows to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or facility-approved calculated release by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg conforming prepared baking powder
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_baking_powder_formulation`
 - Sources:
@@ -553,13 +599,15 @@ Record direct particulate or ingredient-specific air releases after control when
 
 Record the conforming microbial product or prepared baking powder transferred into packaging or bulk dispatch.
 
+Source basis — Per kg net declared product dispatched.
+
 - Selected flow: Declared bulk conforming product
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass reconciled with the applicable upstream process output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg net declared product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
 - Sources:
@@ -573,7 +621,7 @@ Record primary, secondary, and tertiary packaging placed on the market or consum
 - Amount rule: Purchased or issued packaging reconciled with packaged output, rejects, returns, and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg net declared product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -588,7 +636,7 @@ Record electricity and other energy used for filling, sealing, labelling, pallet
 - Amount rule: Metered use or justified equipment-level allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net declared product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -606,12 +654,14 @@ Record electricity and other energy used for filling, sealing, labelling, pallet
 
 This is the reference output. The selected Tiangong UUID represents dried yeast, feed-grade only. Replace it for any non-matching product or form and retain the product-flow identity decision with the data package.
 
+Output measurement — 1 kg net conforming declared product at factory gate; packaging mass is excluded.
+
 - Selected flow: dried yeast, feed-grade `3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net conforming declared product at factory gate; packaging mass is excluded
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -628,7 +678,7 @@ Record rejected packaging, damaged product, recovered product, spills, and dispa
 - Amount rule: Weighed or documented waste and recovery amount
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net declared product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -652,11 +702,11 @@ Record rejected packaging, damaged product, recovered product, spills, and dispa
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_preparation` | `raw_material_preparation` | Primary materials, water, energy, intermediate output, residues, wastewater | Purchase and issue records; scales; meters; batch and cleaning logs; waste transfers | material_id; supplier; lot; opening_stock; receipts; issues; returns; closing_stock; measured_mass; water_volume; energy_by_carrier; intermediate_mass; waste_mass; wastewater_volume; timestamp | Reconcile material and utility records to each batch or stable reporting period and retain route-specific identities | kg; m3; kWh; MJ | Each batch with reporting-period reconciliation | Declared representative production period covering routine and material campaign variation | Every facility included in the dataset | Sum verified inputs and outputs, apply stock-change corrections, then normalize to net conforming factory-gate output | Calibrated scale and meter records; signed batch sheets; invoices; stock reconciliation; waste manifests |
-| `cp_microbial_biomass_production` | `microbial_biomass_production` | Cultivation inputs, wet biomass, wastewater, direct CO2 and VOC | Fermentor batch records; dosing systems; utility meters; laboratory solids tests; discharge and emission records | strain; batch_id; feed_mass; inoculum_mass; nutrient_mass; water; electricity; thermal_energy; aeration; broth_mass; solids_fraction; wastewater; measured_emissions; operating_time | Collect per fermentor or campaign and reconcile transfers to recovery; distinguish measured emissions from calculations | kg; m3; kWh; MJ; h | Each cultivation batch or campaign | Declared representative period including material product and seasonal variation | Each cultivation line and facility included | Aggregate only comparable product and operating states; normalize to measured recovered-broth or culture output and then to reference product | Batch release records; calibrated meters; laboratory results; emission-monitoring method and calculation file |
-| `cp_biomass_recovery_finishing` | `biomass_recovery_and_finishing` | Recovery inputs, finished microbial product, wastes, wastewater, and direct air releases | Transfer scales; moisture or solids tests; dosing and utility records; dryer and filter logs; waste and emission records | batch_id; incoming_mass; incoming_solids; aids; water; electricity; thermal_energy; product_mass; moisture; biological_state_test; waste_mass; wastewater; pollutant_mass | Reconcile each recovery and finishing batch from incoming intermediate through conforming product and all losses | kg; m3; kWh; MJ | Each batch with reporting-period reconciliation | Declared representative period covering all included product forms and technologies | Each recovery, inactivation, drying, or finishing line included | Normalize to conforming product at the declared moisture basis; keep routes and forms separate unless representativeness is demonstrated | Calibrated scale and meter records; laboratory moisture and state tests; equipment logs; waste manifests; emission records |
-| `cp_baking_powder_formulation` | `baking_powder_formulation` | Formulation ingredients, energy, conforming blend, off-specification material, recovered dust, and releases | Supplier and lot records; calibrated dosing scales; batch sheets; utility meters; release tests; dust and waste records | formulation_id; ingredient_identity; supplier; lot; dose_mass; opening_stock; closing_stock; energy; product_mass; release_result; rework_mass; waste_mass; collected_dust; emitted_dust | Collect each ingredient dose and output by batch and reconcile the complete formulation mass balance | kg; kWh; MJ | Each formulation batch | Declared representative period covering all included formulations | Each blending line and facility included | Keep formulations separate unless a weighted average is justified by production volumes and equivalent performance | Approved formulation; supplier certificates; calibrated scale records; signed batch and release records; waste and dust-control records |
-| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | Bulk product, packaging, energy, reference output, rejects and dispatch losses | Transfer and dispatch scales; packaging issue records; component weights; utility meters; packing logs; waste records | product_id; batch_id; bulk_mass; package_component; component_mass; component_count; energy; dispatched_net_mass; packaging_mass; reject_mass; recovered_product; timestamp | Reconcile bulk input, net dispatched product, packaging issued, rejects, recovered product, and stock change | kg; item; kWh; MJ | Each packing or bulk-dispatch batch | Same period as upstream foreground production | Every packing line, bulk-loading line, and facility included | Sum net conforming dispatch mass and normalize all inventory to 1 kg net product; exclude packaging mass from reference amount | Calibrated dispatch scale; packaging specifications; issue records; shipment records; waste records |
+| `cp_raw_material_preparation` | `raw_material_preparation` | Primary materials, water, energy, intermediate output, residues, wastewater | Purchase and issue records; scales; meters; batch and cleaning logs; waste transfers | material_id; supplier; lot; opening_stock; receipts; issues; returns; closing_stock; measured_mass; water_volume; energy_by_carrier; intermediate_mass; waste_mass; wastewater_volume; timestamp | Reconcile material and utility records to each batch or stable reporting period and retain route-specific identities. Sum verified inputs and outputs, apply stock-change corrections, then normalize to net conforming factory-gate output | kg; m3; kWh; MJ | Each batch with reporting-period reconciliation | Declared representative production period covering routine and material campaign variation | Every facility included in the dataset | per 1 kg reference flow | Calibrated scale and meter records; signed batch sheets; invoices; stock reconciliation; waste manifests |
+| `cp_microbial_biomass_production` | `microbial_biomass_production` | Cultivation inputs, wet biomass, wastewater, direct CO2 and VOC | Fermentor batch records; dosing systems; utility meters; laboratory solids tests; discharge and emission records | strain; batch_id; feed_mass; inoculum_mass; nutrient_mass; water; electricity; thermal_energy; aeration; broth_mass; solids_fraction; wastewater; measured_emissions; operating_time | Collect per fermentor or campaign and reconcile transfers to recovery; distinguish measured emissions from calculations. Aggregate only comparable product and operating states; normalize to measured recovered-broth or culture output and then to reference product | kg; m3; kWh; MJ; h | Each cultivation batch or campaign | Declared representative period including material product and seasonal variation | Each cultivation line and facility included | per 1 kg reference flow | Batch release records; calibrated meters; laboratory results; emission-monitoring method and calculation file |
+| `cp_biomass_recovery_finishing` | `biomass_recovery_and_finishing` | Recovery inputs, finished microbial product, wastes, wastewater, and direct air releases | Transfer scales; moisture or solids tests; dosing and utility records; dryer and filter logs; waste and emission records | batch_id; incoming_mass; incoming_solids; aids; water; electricity; thermal_energy; product_mass; moisture; biological_state_test; waste_mass; wastewater; pollutant_mass | Reconcile each recovery and finishing batch from incoming intermediate through conforming product and all losses. Normalize to conforming product at the declared moisture basis; keep routes and forms separate unless representativeness is demonstrated | kg; m3; kWh; MJ | Each batch with reporting-period reconciliation | Declared representative period covering all included product forms and technologies | Each recovery, inactivation, drying, or finishing line included | per 1 kg reference flow | Calibrated scale and meter records; laboratory moisture and state tests; equipment logs; waste manifests; emission records |
+| `cp_baking_powder_formulation` | `baking_powder_formulation` | Formulation ingredients, energy, conforming blend, off-specification material, recovered dust, and releases | Supplier and lot records; calibrated dosing scales; batch sheets; utility meters; release tests; dust and waste records | formulation_id; ingredient_identity; supplier; lot; dose_mass; opening_stock; closing_stock; energy; product_mass; release_result; rework_mass; waste_mass; collected_dust; emitted_dust | Collect each ingredient dose and output by batch and reconcile the complete formulation mass balance. Keep formulations separate unless a weighted average is justified by production volumes and equivalent performance | kg; kWh; MJ | Each formulation batch | Declared representative period covering all included formulations | Each blending line and facility included | per 1 kg reference flow | Approved formulation; supplier certificates; calibrated scale records; signed batch and release records; waste and dust-control records |
+| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | Bulk product, packaging, energy, reference output, rejects and dispatch losses | Transfer and dispatch scales; packaging issue records; component weights; utility meters; packing logs; waste records | product_id; batch_id; bulk_mass; package_component; component_mass; component_count; energy; dispatched_net_mass; packaging_mass; reject_mass; recovered_product; timestamp | Reconcile bulk input, net dispatched product, packaging issued, rejects, recovered product, and stock change. Sum net conforming dispatch mass and normalize all inventory to 1 kg net product; exclude packaging mass from reference amount | kg; item; kWh; MJ | Each packing or bulk-dispatch batch | Same period as upstream foreground production | Every packing line, bulk-loading line, and facility included | per 1 kg reference flow | Calibrated dispatch scale; packaging specifications; issue records; shipment records; waste records |
 
 ### Calculation Rules
 
@@ -668,6 +718,7 @@ Record rejected packaging, damaged product, recovered product, spills, and dispa
 | `calc_shared_utility_allocation` | Shared utility meters | Use direct submeters first; otherwise allocate by a measured causal driver such as equipment power multiplied by operating time and document unallocated baseload. | meter total; submeter values; equipment power; operating time; throughput | Product- and process-specific utility amount | `iso-14044-2006` |
 | `calc_direct_emissions` | Direct air and water releases | Use validated facility measurement or a documented calculation from collected concentration, flow, operating time, carbon balance, or mass balance. Do not treat AP-42 factors as product defaults. | measured concentration; standardized gas or water flow; operating time; collected material and carbon records | Pollutant-specific direct release | `us-epa-ap42-yeast-1995`; `iso-14044-2006` |
 | `calc_packaging_normalization` | Packaging | Packaging per reference flow = reconciled component mass placed on the market divided by net conforming product mass dispatched. | packaging component counts and masses; net dispatched product mass; rejects and returns | kg packaging component per 1 kg net product | `eu-commission-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

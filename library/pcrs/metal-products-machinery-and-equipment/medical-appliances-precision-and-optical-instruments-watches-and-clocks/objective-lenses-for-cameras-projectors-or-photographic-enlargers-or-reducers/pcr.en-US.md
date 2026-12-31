@@ -35,11 +35,11 @@ The CPC leaf verifies the product identity but does not determine the manufactur
 | How much | 1 kg of accepted objective-lens assemblies at the manufacturer factory gate |
 | How well | Meets the declared optical, mechanical, interface, cleanliness, and acceptance-test specifications for the represented product family |
 | How long or cycle | One production reporting period; use-life performance is outside this factory-gate reference flow |
-| reference_flow_link | Accepted output `assembly_objective_lens` from `objective_lens_assembly_testing_packaging`, normalized by measured net finished-product mass |
+| reference_flow_link | `assembly_objective_lens` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Objective lenses for cameras, projectors or photographic enlargers or reducers `cfef9f14-3271-428b-bebe-47ded2db11d4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The CPC leaf verifies the product identity but does not determine the manufactur
 | Required qualifiers | intended application; product family or model; focal-length range; maximum aperture or f-number; image format or projection format; mount and interface; substrate materials; coating specification; focusing and aperture mechanisms; electronic content; factory-gate packaging state; production geography; technology; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Accepted output `assembly_objective_lens` from `objective_lens_assembly_testing_packaging`, normalized by measured net finished-product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record purchased pressing blanks that enter in-house optical finishing.
 - Amount rule: measured net mass issued to production, less documented unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -123,7 +125,7 @@ Record cerium oxide only when it is actually issued to the polishing route; othe
 - Amount rule: measured cerium-oxide mass consumed, corrected for returned or internally recovered compound
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -138,7 +140,7 @@ Record supplied process water that crosses the process boundary; closed-loop rec
 - Amount rule: measured make-up and once-through process-water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -153,7 +155,7 @@ Record metered delivered electricity for pressing, grinding, polishing, centerin
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -176,7 +178,7 @@ Record the accepted internal intermediate after grinding, polishing, centering, 
 - Amount rule: measured accepted intermediate mass transferred to coating or assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -193,7 +195,7 @@ Record captured optical-glass grinding fines leaving the process. Offcuts and re
 - Amount rule: measured dry mass of captured optical-glass grinding fines leaving the process, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -208,7 +210,7 @@ Record the wet waste stream containing water, glass fines, and polishing residue
 - Amount rule: measured wet wastewater mass with solids-content record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glass_fabrication_records`
@@ -233,7 +235,7 @@ Record PMMA molding granulate when PMMA optical elements are produced.
 - Amount rule: measured PMMA granulate issued, net of documented clean regrind returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -248,7 +250,7 @@ Record polycarbonate molding granulate when polycarbonate optical elements are p
 - Amount rule: measured polycarbonate granulate issued, net of documented clean regrind returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -263,7 +265,7 @@ Record optical-grade cyclic olefin copolymer resin only when that polymer route 
 - Amount rule: measured cyclic olefin copolymer resin issued, net of documented clean regrind returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -278,7 +280,7 @@ Record metered delivered electricity for drying, molding, mold-temperature contr
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -301,7 +303,7 @@ Record accepted molded optical elements as an internal intermediate, preserving 
 - Amount rule: measured accepted intermediate mass transferred to coating or assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -318,7 +320,7 @@ Record off-spec molded optical elements leaving the process as waste, with polym
 - Amount rule: measured reject mass not returned as clean regrind
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_polymer_molding_records`
@@ -343,7 +345,7 @@ Record the internal transfer of accepted uncoated glass elements when the glass 
 - Amount rule: measured uncoated glass-element mass entering coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -358,7 +360,7 @@ Record the internal transfer of accepted uncoated polymer elements when the poly
 - Amount rule: measured uncoated polymer-element mass entering coating
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -373,7 +375,7 @@ Record magnesium fluoride only when the declared coating recipe uses it; other t
 - Amount rule: measured virgin target or precursor mass consumed, corrected for recovered material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -388,7 +390,7 @@ Record metered delivered electricity for cleaning, drying, vacuum generation, de
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_records`
@@ -403,7 +405,7 @@ Record supplied process water when wet or ultrasonic cleaning uses water before 
 - Amount rule: measured make-up and once-through cleaning-water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -426,7 +428,7 @@ Record accepted coated elements as an internal intermediate, preserving substrat
 - Amount rule: measured accepted coated-element mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_records`
@@ -453,7 +455,7 @@ Record aluminium-magnesium alloy only for product families whose in-house machin
 - Amount rule: measured alloy stock issued to component fabrication, less unopened returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_fabrication_records`
@@ -468,7 +470,7 @@ Record metered delivered electricity for machining, molding, cleaning, inspectio
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_optomechanical_fabrication_records`
@@ -491,7 +493,7 @@ Record the accepted machined objective-lens barrel transferred to assembly. Ever
 - Amount rule: measured accepted machined-barrel mass transferred to assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_fabrication_records`
@@ -508,7 +510,7 @@ Record segregated aluminium scrap leaving in-house component fabrication; contam
 - Amount rule: measured aluminium scrap mass handed to internal recovery or an external receiver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_fabrication_records`
@@ -533,7 +535,7 @@ Record coated optical elements entering final assembly, whether internally produ
 - Amount rule: measured coated-element mass issued to accepted and rejected assembly lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -548,7 +550,7 @@ Record the individual machined objective-lens barrel entering assembly. Spacers,
 - Amount rule: measured or bill-of-materials barrel mass issued to accepted and rejected assembly lots, reconciled with returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -563,7 +565,7 @@ Record formulated epoxy adhesive only when used to secure optical or mechanical 
 - Amount rule: measured mixed adhesive mass applied plus documented uncured loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -578,7 +580,7 @@ Record metered delivered electricity for cleaning, assembly, alignment, focus or
 - Amount rule: measured delivered electricity converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -593,7 +595,7 @@ Record the measured mass of corrugated boxes supplied with the finished product;
 - Amount rule: measured corrugated-box mass packed with accepted product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -611,12 +613,14 @@ Record the measured mass of corrugated boxes supplied with the finished product;
 
 Record only assemblies that pass the declared optical, mechanical, cleanliness, and packaging acceptance criteria.
 
+Output measurement — accepted net finished-product mass normalized to exactly 1 kg.
+
 - Selected flow: Objective lenses for cameras, projectors or photographic enlargers or reducers `cfef9f14-3271-428b-bebe-47ded2db11d4`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
-- Amount rule: accepted net finished-product mass normalized to exactly 1 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -633,7 +637,7 @@ Record final assemblies rejected and leaving the process without complete disass
 - Amount rule: measured net rejected-assembly mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted objective-lens assemblies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_testing_packaging_records`
@@ -652,15 +656,17 @@ Record final assemblies rejected and leaving the process without complete disass
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_glass_fabrication_records` | `glass_lens_element_fabrication` | Optical-glass materials, water, electricity, accepted elements, glass waste, and wastewater | Batch issue, meter, production, and waste records | product model; glass grade; blank mass; cerium-oxide issue and return; water meter; electricity meter; accepted element mass; glass-waste mass; wastewater mass; solids content; treatment route | Reconcile material issues, calibrated meters, accepted-output records, and waste transfer tickets by production lot | kg; kWh; MJ | Per lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and applicable production cell | Sum by process and product family, subtract documented internal returns, convert units, then divide by accepted objective-lens mass | Purchase and issue records; meter calibration; lot travelers; inspection results; waste tickets; mass-balance reconciliation |
-| `cp_polymer_molding_records` | `polymer_lens_element_molding` | Polymer granulates, electricity, accepted molded elements, and rejects | Batch issue, meter, molding, and reject records | model; polymer grade; virgin granulate mass; regrind return; electricity; accepted element mass; reject mass; treatment route | Reconcile dryer and molding-cell records with material issues and inspected lot output | kg; kWh; MJ | Per molding lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and molding cell | Sum virgin input and unrecovered rejects by polymer and product family, convert electricity, then normalize to accepted objective-lens mass | Resin certificates; issue records; machine logs; meter records; inspection and reject records |
-| `cp_coating_records` | `optical_coating` | Lens elements, coating materials, cleaning water, electricity, and accepted coated elements | Coating batch, target issue, meter, cleaning, and inspection records | substrate identity; layer recipe; target or precursor issue and return; lens mass in and accepted out; water; electricity; rejected mass; chamber and batch id | Reconcile coating travelers, target mass change or issue records, meters, and acceptance inspection | kg; kWh; MJ | Per coating batch, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility, cleaning line, and coating chamber | Aggregate only batches with the same declared technology and recipe, then normalize to accepted objective-lens mass | Recipe authorization; target issue or weighing record; calibrated meters; chamber logs; coating inspection |
-| `cp_optomechanical_fabrication_records` | `optomechanical_component_fabrication` | Alloy input, electricity, accepted components, and aluminium scrap | Material issue, machine, meter, inspection, and scrap records | product model; alloy grade; stock mass; electricity; accepted component mass; aluminium scrap mass; coolant-contamination status; recovery route | Reconcile stock issues and returns with accepted component and segregated scrap weights | kg; kWh; MJ | Per lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and machining cell | Sum by alloy and component family, convert electricity, then normalize to accepted objective-lens mass | Material certificate; weigh tickets; machine and meter records; inspection results; recycler receipt |
-| `cp_assembly_testing_packaging_records` | `objective_lens_assembly_testing_packaging` | Components, adhesive, electricity, packaging, accepted product, and final rejects | Bill of material, batch issue, meter, test, packing, and reject records | model; optical-element mass; component-set mass; adhesive mix and loss; electricity; each packaging-component mass; accepted net product mass; test result; reject mass and route | Reconcile BOM issues with serial or lot acceptance, packing records, and rejected-assembly disposition | kg; kWh; MJ | Per assembly lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and assembly or test line | Sum accepted and rejected lots by product family, convert electricity, and divide every exchange by accepted net finished-product mass | BOM revision; issue records; meter calibration; test reports; serial or lot acceptance; packing specification; waste ticket |
+| `cp_glass_fabrication_records` | `glass_lens_element_fabrication` | Optical-glass materials, water, electricity, accepted elements, glass waste, and wastewater | Batch issue, meter, production, and waste records | product model; glass grade; blank mass; cerium-oxide issue and return; water meter; electricity meter; accepted element mass; glass-waste mass; wastewater mass; solids content; treatment route | Reconcile material issues, calibrated meters, accepted-output records, and waste transfer tickets by production lot. Sum by process and product family, subtract documented internal returns, convert units, then divide by accepted objective-lens mass | kg; kWh; MJ | Per lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and applicable production cell | per 1 kg reference flow | Purchase and issue records; meter calibration; lot travelers; inspection results; waste tickets; mass-balance reconciliation |
+| `cp_polymer_molding_records` | `polymer_lens_element_molding` | Polymer granulates, electricity, accepted molded elements, and rejects | Batch issue, meter, molding, and reject records | model; polymer grade; virgin granulate mass; regrind return; electricity; accepted element mass; reject mass; treatment route | Reconcile dryer and molding-cell records with material issues and inspected lot output. Sum virgin input and unrecovered rejects by polymer and product family, convert electricity, then normalize to accepted objective-lens mass | kg; kWh; MJ | Per molding lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and molding cell | per 1 kg reference flow | Resin certificates; issue records; machine logs; meter records; inspection and reject records |
+| `cp_coating_records` | `optical_coating` | Lens elements, coating materials, cleaning water, electricity, and accepted coated elements | Coating batch, target issue, meter, cleaning, and inspection records | substrate identity; layer recipe; target or precursor issue and return; lens mass in and accepted out; water; electricity; rejected mass; chamber and batch id | Reconcile coating travelers, target mass change or issue records, meters, and acceptance inspection. Aggregate only batches with the same declared technology and recipe, then normalize to accepted objective-lens mass | kg; kWh; MJ | Per coating batch, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility, cleaning line, and coating chamber | per 1 kg reference flow | Recipe authorization; target issue or weighing record; calibrated meters; chamber logs; coating inspection |
+| `cp_optomechanical_fabrication_records` | `optomechanical_component_fabrication` | Alloy input, electricity, accepted components, and aluminium scrap | Material issue, machine, meter, inspection, and scrap records | product model; alloy grade; stock mass; electricity; accepted component mass; aluminium scrap mass; coolant-contamination status; recovery route | Reconcile stock issues and returns with accepted component and segregated scrap weights. Sum by alloy and component family, convert electricity, then normalize to accepted objective-lens mass | kg; kWh; MJ | Per lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and machining cell | per 1 kg reference flow | Material certificate; weigh tickets; machine and meter records; inspection results; recycler receipt |
+| `cp_assembly_testing_packaging_records` | `objective_lens_assembly_testing_packaging` | Components, adhesive, electricity, packaging, accepted product, and final rejects | Bill of material, batch issue, meter, test, packing, and reject records | model; optical-element mass; component-set mass; adhesive mix and loss; electricity; each packaging-component mass; accepted net product mass; test result; reject mass and route | Reconcile BOM issues with serial or lot acceptance, packing records, and rejected-assembly disposition. Sum accepted and rejected lots by product family, convert electricity, and divide every exchange by accepted net finished-product mass | kg; kWh; MJ | Per assembly lot, with utility aggregation no coarser than monthly | Representative continuous 12-month period or documented campaign | Each reporting facility and assembly or test line | per 1 kg reference flow | BOM revision; issue records; meter calibration; test reports; serial or lot acceptance; packing specification; waste ticket |
 
 ### Calculation Rules
 

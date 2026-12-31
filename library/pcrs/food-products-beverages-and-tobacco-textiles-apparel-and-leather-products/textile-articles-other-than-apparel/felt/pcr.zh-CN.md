@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 按已声明调湿或干质量基准计的 1 kg 成品毛毡 |
 | How well | 符合已声明单位面积质量、规定压力下厚度、纤维组成、路线、粘合剂/整理剂附着量和验收规格 |
 | How long or cycle | 工厂门口的一个生产批次；不主张使用寿命等效性 |
-| reference_flow_link | 离开最终检验、计入已声明包装状态的成品毛毡净验收质量 |
+| reference_flow_link | `finished_felt` |
 
 | 字段 | 值 |
 | --- | --- |
-| reference_amount | 1 kg |
+| reference_amount | 1 |
 | reference_product_flow | Felt `144717eb-3301-402a-89c8-3ba5a969425a` |
 | reference_flow_property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | reference_unit_group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | required_qualifiers | 纺织纤维名称及质量百分比; 原生/再生比例; 湿法毡化/缩绒或针刺路线; 单位面积质量 g/m2; 厚度 mm 及施加压力/试验方法; 含湿率/调湿基准; 粘合剂与整理剂身份/附着量; 颜色或染色状态; 卷/片尺寸; 包装纳入情况; 生产地域和参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　离开最终检验、计入已声明包装状态的成品毛毡净验收质量
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用羊毛纤维净质量，并按库存变化和退料调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_receipts`
@@ -116,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用聚酯短纤维净质量，并按库存变化和退料调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_receipts`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用粘胶短纤维净质量，并按库存变化和退料调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_receipts`
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至生产批次或期间的分表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_prep_electricity`
@@ -169,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从纤维准备转出的纤维网或毡胎实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_web_output`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除有记录厂内再用后的过程外运废物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_prep_waste`
@@ -203,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期间监测或试验得到的颗粒物排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fibre_prep_pm`
@@ -224,7 +226,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入针刺生产线的纤维网实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needling_material`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至针刺生产批次或期间的分表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needling_electricity`
@@ -262,7 +264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入整理的中间品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needling_outputs`
@@ -279,7 +281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从针刺过程外运的废物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_needling_outputs`
@@ -302,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入湿法毡化或缩绒的毡胎实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_materials`
@@ -317,7 +319,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次工艺分表读数或槽体积记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_water`
@@ -332,7 +334,7 @@ sync_with: pcr.en-US.md
 - 数量规则：湿法毡化批次领用化学品净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_materials`
@@ -347,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：供应至湿法毡化和缩绒的计量蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_steam`
@@ -370,7 +372,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入干燥和整理的中间品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_outputs_waste`
@@ -387,7 +389,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与湿法毡化生产期间关联的实测排放体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_outputs_waste`
@@ -402,7 +404,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外运湿污泥和干固体的实测质量，并说明质量基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_outputs_waste`
@@ -425,7 +427,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入整理的中间品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -440,7 +442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入干燥和整理的中间品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -455,7 +457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至整理生产批次或期间的分表读数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_energy`
@@ -470,7 +472,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已记录低位或高位热值基准计量的燃气消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_energy`
@@ -485,7 +487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用湿粘合剂净质量，并保留固含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -500,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于验收成品毛毡的包装实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -515,7 +517,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于验收成品毛毡的薄膜实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging`
@@ -533,12 +535,14 @@ sync_with: pcr.en-US.md
 
 仅记录通过最终检验的可销售毛毡；不合格材料进入独立废物或返工记录。
 
+产出计量　按已声明调湿基准计的验收净质量。
+
 - 选定流：毛毡 `144717eb-3301-402a-89c8-3ba5a969425a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按已声明调湿基准计的验收净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_felt`
@@ -555,7 +559,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向计量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_wastes`
@@ -570,7 +574,7 @@ sync_with: pcr.en-US.md
 - 数量规则：整理生产期间转入处理的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_wastes`
@@ -587,7 +591,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期间烟道实测排放；不得替换为无来源通用因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_combustion_emissions`
@@ -602,7 +606,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期间烟道监测排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品毛毡
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_combustion_emissions`
@@ -619,28 +623,30 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_receipts` | `p_fibre_web` | `raw_wool_fibre`; `polyester_staple_fibre`; `viscose_staple_fibre` | 地磅、秤、领用和库存记录 | 材料身份；供应商批次；毛/皮/净质量；含湿率基准；期初库存；期末库存；退料；再生比例 | 校准称量和库存核对 | kg | 每次接收和领用 | 代表性生产期，至少一个完整批次 | 供应已声明产品的全部纤维库 | 净领用量 = 领用 + 期初库存 - 期末库存 - 有记录退料 | 校准证书；供应商规格；组成分析；库存核对 |
-| `cp_fibre_prep_electricity` | `p_fibre_web` | `electricity_fibre_prep` | 分表记录 | 表号；起止读数；倍率；停机；加工产品和质量 | 专用电表或有记录共表分配 | kWh | 班次或批次 | 与产品质量同期间 | 纤维准备线及相关抽风 | 汇总修正读数，仅分配有记录共用负荷 | 电表校准；读数导出；分配日志 |
-| `cp_fibre_web_output` | `p_fibre_web` | `prepared_fibre_web` | 中间品转移记录 | 批号；混合组成；网取向；单位面积质量；宽度；调湿质量 | 校准在线或批次称量 | kg | 每次转移 | 完整批次 | 纤维准备输出 | 汇总转入各成毡路线的验收转移量 | 秤检查；批次谱系；操作员签字 |
-| `cp_fibre_prep_waste` | `p_fibre_web` | `fibre_preparation_waste` | 废物容器记录 | 废物类型；纤维组成；毛/皮/净质量；厂内返回；去向 | 容器称量和外运核对 | kg | 每个容器 | 与产品质量同期间 | 开松、梳理、铺网、过滤器和清洁 | 外运质量减有记录厂内返回 | 秤校准；废物联单；回用日志 |
-| `cp_fibre_prep_pm` | `p_fibre_web` | `particulate_matter_fibre_prep` | 烟道或工作区排风监测 | 取样点；粒径组分；浓度；气体体积；运行小时；治理状态 | 适用验证监测方法 | kg | 许可或监测活动频率 | 代表性运行 | 全部相关排风点 | 浓度乘修正气体体积并按区室汇总 | 实验室报告；方法；检出限；运行日志 |
-| `cp_needling_material` | `p_needle_felting` | `prepared_web_input` | 转移和秤记录 | 批号；纤维网质量；混合组成；宽度；单位面积质量 | 校准称量 | kg | 每批 | 完整针刺批次 | 针刺线投入 | 汇总转移纤维网质量 | 秤检查；批次谱系 |
-| `cp_needling_electricity` | `p_needle_felting` | `electricity_needling` | 分表记录 | 表读数；倍率；运行时间；产品质量 | 专用电表或有记录共表分配 | kWh | 班次或批次 | 与产品质量同期间 | 针刺机和相关设备 | 汇总修正读数 | 校准；读数导出；分配日志 |
-| `cp_needling_outputs` | `p_needle_felting` | `needle_felt_intermediate`; `needle_trim_waste` | 生产和废物记录 | 合格中间品质量；针刺密度；刺入深度；通过次数；裁边/不合格质量；厂内返工；去向 | 校准称量和批次核对 | kg | 每批 | 完整针刺批次 | 针刺线 | 分别报告合格输出、总不合格和厂内返回 | 秤检查；机器配方；废物联单；批次核对 |
-| `cp_wet_materials` | `p_wet_felting` | `wool_batt_input`; `sodium_carbonate_wet_felting` | 秤、配方和领用记录 | 批号；毡胎质量；化学品身份；等级；浓度；领用/退回质量 | 校准称量和批准配方核对 | kg | 每批 | 完整湿法毡化批次 | 湿法毡化/缩绒设备 | 按原子材料记录净领用质量 | 秤校准；SDS/规格；签字配方和批记录 |
-| `cp_wet_water` | `p_wet_felting` | `process_water_wet_felting` | 水分表或槽记录 | 水源；起止读数；槽体积；批号；漂洗次数 | 校准分表或经核验槽体积计算 | m3 | 批次或班次 | 与产品质量同期间 | 润湿、缩绒、洗涤和漂洗 | 记录总进水，不以废水抵扣 | 校准；表计导出；批记录 |
-| `cp_wet_steam` | `p_wet_felting` | `steam_wet_felting` | 蒸汽表记录 | 质量/能量读数；压力；冷凝水回收；供应商边界 | 校准蒸汽表 | MJ | 批次或班次 | 与产品质量同期间 | 湿法毡化用热设备 | 按已声明能量基准汇总供汽 | 校准；压力记录；供应商账单 |
-| `cp_wet_outputs_waste` | `p_wet_felting` | `wet_felt_intermediate`; `wet_felting_wastewater`; `wool_fibre_sludge` | 输出秤、废水表和废物记录 | 中间品质量/含湿率；废水体积；污泥湿/干质量；去向 | 校准称量、流量计量和外运核对 | kg 或 m3 | 每批或每次排放 | 完整湿法批次及匹配处理期 | 湿过程及处理交接 | 分别报告每个原子输出并说明湿/干基准 | 校准；实验室固含量结果；废物联单；批次核对 |
-| `cp_finishing_materials` | `p_finishing_packing` | `needle_felt_input_finishing`; `wet_felt_input_finishing`; `acrylic_latex_binder` | 转移、秤、配方和领用记录 | 中间品身份/质量；粘合剂身份；湿质量；固含量；退料 | 校准称量和配方核对 | kg | 每批 | 完整理批次 | 整理线 | 按原子材料记录净领用质量 | 秤校准；供应商规格；签字配方；批次谱系 |
-| `cp_finishing_energy` | `p_finishing_packing` | `electricity_finishing`; `natural_gas_drying` | 电力和燃气表记录 | 读数；倍率；热值基准；运行时间；产品质量 | 校准表计和有记录共表分配 | kWh 或 MJ | 班次或批次 | 与产品质量同期间 | 干燥、压光、裁切和包装设备 | 按能源载体汇总修正读数 | 校准；表计导出；账单；分配日志 |
-| `cp_packaging` | `p_finishing_packing` | `corrugated_paperboard_box`; `ldpe_packaging_film` | 包装领用记录 | 材料身份；供应商批次；单位质量；领用数量；退料；对应产品质量 | 数量乘核验单位质量或直接称量 | kg | 每包装批 | 完整产品批次 | 包装区 | 按包装组件记录净领用质量 | 单位质量检查；供应商规格；领退记录 |
+| `cp_fibre_receipts` | `p_fibre_web` | `raw_wool_fibre`; `polyester_staple_fibre`; `viscose_staple_fibre` | 地磅、秤、领用和库存记录 | 材料身份；供应商批次；毛/皮/净质量；含湿率基准；期初库存；期末库存；退料；再生比例 | 校准称量和库存核对。净领用量 = 领用 + 期初库存 - 期末库存 - 有记录退料 | kg | 每次接收和领用 | 代表性生产期，至少一个完整批次 | 供应已声明产品的全部纤维库 | 每 1 kg 参考流 | 校准证书；供应商规格；组成分析；库存核对 |
+| `cp_fibre_prep_electricity` | `p_fibre_web` | `electricity_fibre_prep` | 分表记录 | 表号；起止读数；倍率；停机；加工产品和质量 | 专用电表或有记录共表分配。汇总修正读数，仅分配有记录共用负荷 | kWh | 班次或批次 | 与产品质量同期间 | 纤维准备线及相关抽风 | 每 1 kg 参考流 | 电表校准；读数导出；分配日志 |
+| `cp_fibre_web_output` | `p_fibre_web` | `prepared_fibre_web` | 中间品转移记录 | 批号；混合组成；网取向；单位面积质量；宽度；调湿质量 | 校准在线或批次称量。汇总转入各成毡路线的验收转移量 | kg | 每次转移 | 完整批次 | 纤维准备输出 | 每 1 kg 参考流 | 秤检查；批次谱系；操作员签字 |
+| `cp_fibre_prep_waste` | `p_fibre_web` | `fibre_preparation_waste` | 废物容器记录 | 废物类型；纤维组成；毛/皮/净质量；厂内返回；去向 | 容器称量和外运核对。外运质量减有记录厂内返回 | kg | 每个容器 | 与产品质量同期间 | 开松、梳理、铺网、过滤器和清洁 | 每 1 kg 参考流 | 秤校准；废物联单；回用日志 |
+| `cp_fibre_prep_pm` | `p_fibre_web` | `particulate_matter_fibre_prep` | 烟道或工作区排风监测 | 取样点；粒径组分；浓度；气体体积；运行小时；治理状态 | 适用验证监测方法。浓度乘修正气体体积并按区室汇总 | kg | 许可或监测活动频率 | 代表性运行 | 全部相关排风点 | 每 1 kg 参考流 | 实验室报告；方法；检出限；运行日志 |
+| `cp_needling_material` | `p_needle_felting` | `prepared_web_input` | 转移和秤记录 | 批号；纤维网质量；混合组成；宽度；单位面积质量 | 校准称量。汇总转移纤维网质量 | kg | 每批 | 完整针刺批次 | 针刺线投入 | 每 1 kg 参考流 | 秤检查；批次谱系 |
+| `cp_needling_electricity` | `p_needle_felting` | `electricity_needling` | 分表记录 | 表读数；倍率；运行时间；产品质量 | 专用电表或有记录共表分配。汇总修正读数 | kWh | 班次或批次 | 与产品质量同期间 | 针刺机和相关设备 | 每 1 kg 参考流 | 校准；读数导出；分配日志 |
+| `cp_needling_outputs` | `p_needle_felting` | `needle_felt_intermediate`; `needle_trim_waste` | 生产和废物记录 | 合格中间品质量；针刺密度；刺入深度；通过次数；裁边/不合格质量；厂内返工；去向 | 校准称量和批次核对。分别报告合格输出、总不合格和厂内返回 | kg | 每批 | 完整针刺批次 | 针刺线 | 每 1 kg 参考流 | 秤检查；机器配方；废物联单；批次核对 |
+| `cp_wet_materials` | `p_wet_felting` | `wool_batt_input`; `sodium_carbonate_wet_felting` | 秤、配方和领用记录 | 批号；毡胎质量；化学品身份；等级；浓度；领用/退回质量 | 校准称量和批准配方核对。按原子材料记录净领用质量 | kg | 每批 | 完整湿法毡化批次 | 湿法毡化/缩绒设备 | 每 1 kg 参考流 | 秤校准；SDS/规格；签字配方和批记录 |
+| `cp_wet_water` | `p_wet_felting` | `process_water_wet_felting` | 水分表或槽记录 | 水源；起止读数；槽体积；批号；漂洗次数 | 校准分表或经核验槽体积计算。记录总进水，不以废水抵扣 | m3 | 批次或班次 | 与产品质量同期间 | 润湿、缩绒、洗涤和漂洗 | 每 1 kg 参考流 | 校准；表计导出；批记录 |
+| `cp_wet_steam` | `p_wet_felting` | `steam_wet_felting` | 蒸汽表记录 | 质量/能量读数；压力；冷凝水回收；供应商边界 | 校准蒸汽表。按已声明能量基准汇总供汽 | MJ | 批次或班次 | 与产品质量同期间 | 湿法毡化用热设备 | 每 1 kg 参考流 | 校准；压力记录；供应商账单 |
+| `cp_wet_outputs_waste` | `p_wet_felting` | `wet_felt_intermediate`; `wet_felting_wastewater`; `wool_fibre_sludge` | 输出秤、废水表和废物记录 | 中间品质量/含湿率；废水体积；污泥湿/干质量；去向 | 校准称量、流量计量和外运核对。分别报告每个原子输出并说明湿/干基准 | kg 或 m3 | 每批或每次排放 | 完整湿法批次及匹配处理期 | 湿过程及处理交接 | 每 1 kg 参考流 | 校准；实验室固含量结果；废物联单；批次核对 |
+| `cp_finishing_materials` | `p_finishing_packing` | `needle_felt_input_finishing`; `wet_felt_input_finishing`; `acrylic_latex_binder` | 转移、秤、配方和领用记录 | 中间品身份/质量；粘合剂身份；湿质量；固含量；退料 | 校准称量和配方核对。按原子材料记录净领用质量 | kg | 每批 | 完整理批次 | 整理线 | 每 1 kg 参考流 | 秤校准；供应商规格；签字配方；批次谱系 |
+| `cp_finishing_energy` | `p_finishing_packing` | `electricity_finishing`; `natural_gas_drying` | 电力和燃气表记录 | 读数；倍率；热值基准；运行时间；产品质量 | 校准表计和有记录共表分配。按能源载体汇总修正读数 | kWh 或 MJ | 班次或批次 | 与产品质量同期间 | 干燥、压光、裁切和包装设备 | 每 1 kg 参考流 | 校准；表计导出；账单；分配日志 |
+| `cp_packaging` | `p_finishing_packing` | `corrugated_paperboard_box`; `ldpe_packaging_film` | 包装领用记录 | 材料身份；供应商批次；单位质量；领用数量；退料；对应产品质量 | 数量乘核验单位质量或直接称量。按包装组件记录净领用质量 | kg | 每包装批 | 完整产品批次 | 包装区 | 每 1 kg 参考流 | 单位质量检查；供应商规格；领退记录 |
 | `cp_finished_felt` | `p_finishing_packing` | `finished_felt` | 最终秤和检验记录 | 批号；毛/皮/净质量；调湿基准；单位面积质量；厚度/压力；组成；路线；整理；合格/不合格状态 | 校准称量和规格试验 | kg | 每验收批 | 完整生产批次 | 最终检验和出厂边界 | 仅汇总验收净质量 | 校准；ISO/等效试验报告；分析证书；检验放行 |
-| `cp_finishing_wastes` | `p_finishing_packing` | `felt_offcuts`; `finishing_wastewater` | 废物秤、废水表和外运记录 | 废物身份；质量/体积；厂内返工；处理去向；排放期间 | 校准称量或流量计量 | kg 或 m3 | 每容器或每次排放 | 与产品质量同期间 | 裁切、整理和清洗 | 扣除有记录厂内返回后报告外运废物 | 校准；废物联单；废水记录；返工日志 |
-| `cp_combustion_emissions` | `p_finishing_packing` | `carbon_dioxide_fossil_drying`; `nitrogen_oxides_drying` | 烟道监测记录 | 污染物种类；浓度；气体体积；氧校正；运行小时；燃料用量 | 适用验证烟气试验或连续监测 | kg | 许可或监测活动频率 | 代表性燃烧运行 | 现场天然气排气点 | 仅以实测浓度和修正气体体积计算 | 试验报告；方法；校准气；检出限；运行日志 |
+| `cp_finishing_wastes` | `p_finishing_packing` | `felt_offcuts`; `finishing_wastewater` | 废物秤、废水表和外运记录 | 废物身份；质量/体积；厂内返工；处理去向；排放期间 | 校准称量或流量计量。扣除有记录厂内返回后报告外运废物 | kg 或 m3 | 每容器或每次排放 | 与产品质量同期间 | 裁切、整理和清洗 | 每 1 kg 参考流 | 校准；废物联单；废水记录；返工日志 |
+| `cp_combustion_emissions` | `p_finishing_packing` | `carbon_dioxide_fossil_drying`; `nitrogen_oxides_drying` | 烟道监测记录 | 污染物种类；浓度；气体体积；氧校正；运行小时；燃料用量 | 适用验证烟气试验或连续监测。仅以实测浓度和修正气体体积计算 | kg | 许可或监测活动频率 | 代表性燃烧运行 | 现场天然气排气点 | 每 1 kg 参考流 | 试验报告；方法；校准气；检出限；运行日志 |
 
 ### 计算规则
 

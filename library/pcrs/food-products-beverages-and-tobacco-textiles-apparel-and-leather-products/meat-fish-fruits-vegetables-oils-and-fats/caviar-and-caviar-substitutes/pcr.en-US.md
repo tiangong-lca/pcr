@@ -35,11 +35,11 @@ The category excludes fresh untreated roe, frozen untreated roe, cooked or smoke
 | How much | 1 kg net product mass, excluding all packaging |
 | How well | Conforming to the declared fish species, roe state, formulation, preservation route, food-safety specification, and market specification |
 | How long or cycle | One production lot released at the factory gate; shelf-life and storage conditions are declared attributes rather than an additional service duration |
-| reference_flow_link | Net mass of conforming packaged product released from cold storage |
+| reference_flow_link | `reference_product_caviar_or_substitute` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Caviar or caviar substitute |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The category excludes fresh untreated roe, frozen untreated roe, cooked or smoke
 | Required qualifiers | product type: sturgeon caviar or caviar substitute; fish common and scientific name; farmed or wild origin; ovulated or non-ovulated roe where applicable; received roe state; ingredient and additive formulation; salt specification; preservation route; pasteurization status; primary-container material and size; net mass; production lot; storage temperature regime; allocation method applied upstream and in the foreground |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. For a substitute species other than lumpfish, replace the lumpfish-specific candidate cards with separate species-specific atomic exchanges; do not relabel a lumpfish flow as generic fish roe.
+
+Product and gate — Net mass of conforming packaged product released from cold storage
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record Chilled sturgeon ovary at this process boundary and quantify it using the
 - Amount rule: Supplier delivery mass accepted into the sturgeon-caviar route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -122,7 +126,7 @@ Record Chilled or thawed lumpfish roe at this process boundary and quantify it u
 - Amount rule: Supplier delivery mass accepted into the representative substitute route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -137,7 +141,7 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 - Amount rule: Metered electricity for receipt-room cooling, pumps, handling, and holding equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
@@ -152,7 +156,7 @@ Record Refrigerant R-134a at this process boundary and quantify it using the sta
 - Amount rule: Maintenance-record make-up assigned to receipt and raw-material holding equipment when R-134a is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -166,7 +170,7 @@ Record Refrigerant R-404A at this process boundary and quantify it using the sta
 - Amount rule: Maintenance-record make-up assigned to receipt and raw-material holding equipment when R-404A is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -183,13 +187,15 @@ Record Refrigerant R-404A at this process boundary and quantify it using the sta
 
 Record Temperature-controlled sturgeon ovary at this process boundary and quantify it using the stated amount rule: Accepted sturgeon ovary transferred to separation.
 
+Source basis — per kg receipt-process output.
+
 - Selected flow: Temperature-controlled sturgeon ovary
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Accepted sturgeon ovary transferred to separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg receipt-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -197,13 +203,15 @@ Record Temperature-controlled sturgeon ovary at this process boundary and quanti
 
 Record Temperature-controlled lumpfish roe at this process boundary and quantify it using the stated amount rule: Accepted lumpfish roe transferred to separation.
 
+Source basis — per kg receipt-process output.
+
 - Selected flow: Temperature-controlled lumpfish roe
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Accepted lumpfish roe transferred to separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg receipt-process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -218,7 +226,7 @@ Record Rejected sturgeon ovary at this process boundary and quantify it using th
 - Amount rule: Weighed rejected sturgeon ovary sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -232,7 +240,7 @@ Record Rejected lumpfish roe at this process boundary and quantify it using the 
 - Amount rule: Weighed rejected lumpfish roe sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -248,7 +256,7 @@ Record 1,1,1,2-Tetrafluoroethane (HFC-134a), to air at this process boundary and
 - Amount rule: Refrigerant inventory loss assigned to receipt and raw-material holding equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -262,7 +270,7 @@ Record Refrigerant R-404A, to air at this process boundary and quantify it using
 - Amount rule: Refrigerant inventory loss assigned to receipt and raw-material holding equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -277,13 +285,15 @@ Record Refrigerant R-404A, to air at this process boundary and quantify it using
 
 Record Temperature-controlled sturgeon ovary at this process boundary and quantify it using the stated amount rule: Transfer mass entering cutting and sieving.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Temperature-controlled sturgeon ovary
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering cutting and sieving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `codex-cxc-52-2003`
@@ -292,13 +302,15 @@ Record Temperature-controlled sturgeon ovary at this process boundary and quanti
 
 Record Temperature-controlled lumpfish roe at this process boundary and quantify it using the stated amount rule: Transfer mass entering washing and draining.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Temperature-controlled lumpfish roe
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering washing and draining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 - Sources: `codex-gsfa-09-3-3`
@@ -307,13 +319,15 @@ Record Temperature-controlled lumpfish roe at this process boundary and quantify
 
 Record Potable process water at this process boundary and quantify it using the stated amount rule: Metered cold water used for ovary preparation, egg washing, and equipment rinsing assigned to this process.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Potable process water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered cold water used for ovary preparation, egg washing, and equipment rinsing assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
 - Sources: `codex-cxc-52-2003`
@@ -322,13 +336,15 @@ Record Potable process water at this process boundary and quantify it using the 
 
 Record Food-grade sodium chloride at this process boundary and quantify it using the stated amount rule: Weighed salt added to cold wash water when that route is used.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Food-grade sodium chloride
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed salt added to cold wash water when that route is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-cxc-52-2003`
@@ -337,13 +353,15 @@ Record Food-grade sodium chloride at this process boundary and quantify it using
 
 Record Electricity, facility supply at this process boundary and quantify it using the stated amount rule: Metered electricity for sieves, pumps, chilled-room operation, and draining equipment.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for sieves, pumps, chilled-room operation, and draining equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
 
@@ -359,13 +377,15 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 
 Record Clean drained sturgeon eggs at this process boundary and quantify it using the stated amount rule: Weighed eggs released to salting and grading.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Clean drained sturgeon eggs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed eggs released to salting and grading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -373,13 +393,15 @@ Record Clean drained sturgeon eggs at this process boundary and quantify it usin
 
 Record Clean drained lumpfish eggs at this process boundary and quantify it using the stated amount rule: Weighed eggs released to formulation and grading.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Clean drained lumpfish eggs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed eggs released to formulation and grading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -389,13 +411,15 @@ Record Clean drained lumpfish eggs at this process boundary and quantify it usin
 
 Record Sturgeon ovarian membrane at this process boundary and quantify it using the stated amount rule: Weighed connective tissue removed during cutting and sieving.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Sturgeon ovarian membrane
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed connective tissue removed during cutting and sieving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `codex-cxc-52-2003`
@@ -404,13 +428,15 @@ Record Sturgeon ovarian membrane at this process boundary and quantify it using 
 
 Record Sturgeon ovarian fatty tissue at this process boundary and quantify it using the stated amount rule: Weighed fatty tissue removed from sturgeon eggs.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Sturgeon ovarian fatty tissue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed fatty tissue removed from sturgeon eggs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `codex-cxc-52-2003`
@@ -419,13 +445,15 @@ Record Sturgeon ovarian fatty tissue at this process boundary and quantify it us
 
 Record Fish blood clots at this process boundary and quantify it using the stated amount rule: Weighed blood clots removed during washing and inspection.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Fish blood clots
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed blood clots removed during washing and inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 - Sources: `codex-cxc-52-2003`
@@ -434,13 +462,15 @@ Record Fish blood clots at this process boundary and quantify it using the state
 
 Record Broken fish eggs at this process boundary and quantify it using the stated amount rule: Weighed broken or quality-rejected eggs removed during separation and draining.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Broken fish eggs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed broken or quality-rejected eggs removed during separation and draining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -448,13 +478,15 @@ Record Broken fish eggs at this process boundary and quantify it using the state
 
 Record Roe-processing wastewater at this process boundary and quantify it using the stated amount rule: Metered or mass-balance-calculated wastewater leaving separation and washing.
 
+Source basis — per kg clean drained eggs.
+
 - Selected flow: Roe-processing wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or mass-balance-calculated wastewater leaving separation and washing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg clean drained eggs
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_balance`
 
@@ -470,13 +502,15 @@ Record Roe-processing wastewater at this process boundary and quantify it using 
 
 Record Clean drained sturgeon eggs at this process boundary and quantify it using the stated amount rule: Transfer mass entering salting and grading.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Clean drained sturgeon eggs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering salting and grading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -484,13 +518,15 @@ Record Clean drained sturgeon eggs at this process boundary and quantify it usin
 
 Record Clean drained lumpfish eggs at this process boundary and quantify it using the stated amount rule: Transfer mass entering substitute formulation and grading.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Clean drained lumpfish eggs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering substitute formulation and grading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -498,13 +534,15 @@ Record Clean drained lumpfish eggs at this process boundary and quantify it usin
 
 Record Food-grade sodium chloride at this process boundary and quantify it using the stated amount rule: Calibrated-scale mass added to the specific formulation lot.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Food-grade sodium chloride
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calibrated-scale mass added to the specific formulation lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-cxs-291-2010`; `codex-cxc-52-2003`
@@ -513,13 +551,15 @@ Record Food-grade sodium chloride at this process boundary and quantify it using
 
 Record Sodium benzoate at this process boundary and quantify it using the stated amount rule: Calibrated-scale mass used only when the declared substitute formulation and applicable law permit it.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Sodium benzoate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calibrated-scale mass used only when the declared substitute formulation and applicable law permit it
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-gsfa-09-3-3`
@@ -528,13 +568,15 @@ Record Sodium benzoate at this process boundary and quantify it using the stated
 
 Record Potassium sorbate at this process boundary and quantify it using the stated amount rule: Calibrated-scale mass used only when the declared substitute formulation and applicable law permit it.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Potassium sorbate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calibrated-scale mass used only when the declared substitute formulation and applicable law permit it
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-gsfa-09-3-3`
@@ -543,13 +585,15 @@ Record Potassium sorbate at this process boundary and quantify it using the stat
 
 Record Allura Red AC at this process boundary and quantify it using the stated amount rule: Calibrated-scale mass used only for a legally permitted declared substitute formulation.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Allura Red AC
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calibrated-scale mass used only for a legally permitted declared substitute formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-gsfa-09-3-3`
@@ -558,13 +602,15 @@ Record Allura Red AC at this process boundary and quantify it using the stated a
 
 Record Brilliant Blue FCF at this process boundary and quantify it using the stated amount rule: Calibrated-scale mass used only for a legally permitted declared substitute formulation.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Brilliant Blue FCF
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Calibrated-scale mass used only for a legally permitted declared substitute formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_mass`
 - Sources: `codex-gsfa-09-3-3`
@@ -573,13 +619,15 @@ Record Brilliant Blue FCF at this process boundary and quantify it using the sta
 
 Record Electricity, facility supply at this process boundary and quantify it using the stated amount rule: Metered electricity for chilled-room conditioning, scales, mixers, and grading equipment.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for chilled-room conditioning, scales, mixers, and grading equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
 
@@ -595,13 +643,15 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 
 Record Salted sturgeon caviar before filling at this process boundary and quantify it using the stated amount rule: Weighed conforming formulated output transferred to filling.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Salted sturgeon caviar before filling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed conforming formulated output transferred to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -609,13 +659,15 @@ Record Salted sturgeon caviar before filling at this process boundary and quanti
 
 Record Formulated lumpfish caviar substitute before filling at this process boundary and quantify it using the stated amount rule: Weighed conforming formulated output transferred to filling.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Formulated lumpfish caviar substitute before filling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed conforming formulated output transferred to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -625,13 +677,15 @@ Record Formulated lumpfish caviar substitute before filling at this process boun
 
 Record Rejected formulated fish roe at this process boundary and quantify it using the stated amount rule: Weighed spills, retained mixer residue, and quality-rejected formulated roe.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Rejected formulated fish roe
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed spills, retained mixer residue, and quality-rejected formulated roe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -639,13 +693,15 @@ Record Rejected formulated fish roe at this process boundary and quantify it usi
 
 Record Spent sodium-chloride brine at this process boundary and quantify it using the stated amount rule: Weighed or mass-balance-calculated liquid drained from formulated roe.
 
+Source basis — per kg formulated roe.
+
 - Selected flow: Spent sodium-chloride brine
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or mass-balance-calculated liquid drained from formulated roe
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated roe
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_balance`
 
@@ -661,13 +717,15 @@ Record Spent sodium-chloride brine at this process boundary and quantify it usin
 
 Record Salted sturgeon caviar before filling at this process boundary and quantify it using the stated amount rule: Transfer mass entering the filling line.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Salted sturgeon caviar before filling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering the filling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -675,13 +733,15 @@ Record Salted sturgeon caviar before filling at this process boundary and quanti
 
 Record Formulated lumpfish caviar substitute before filling at this process boundary and quantify it using the stated amount rule: Transfer mass entering the filling line.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Formulated lumpfish caviar substitute before filling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Transfer mass entering the filling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
 
@@ -689,13 +749,15 @@ Record Formulated lumpfish caviar substitute before filling at this process boun
 
 Record Food-grade lacquered steel tin at this process boundary and quantify it using the stated amount rule: Issued count multiplied by measured component tare mass for the steel-tin route.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Food-grade lacquered steel tin
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued count multiplied by measured component tare mass for the steel-tin route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 - Sources: `codex-cxs-291-2010`
@@ -704,13 +766,15 @@ Record Food-grade lacquered steel tin at this process boundary and quantify it u
 
 Record Food-grade glass jar at this process boundary and quantify it using the stated amount rule: Issued count multiplied by measured component tare mass for the glass-jar route.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Food-grade glass jar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued count multiplied by measured component tare mass for the glass-jar route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 - Sources: `codex-cxs-291-2010`
@@ -719,13 +783,15 @@ Record Food-grade glass jar at this process boundary and quantify it using the s
 
 Record Food-grade polypropylene jar at this process boundary and quantify it using the stated amount rule: Issued count multiplied by measured component tare mass for the plastic-container route.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Food-grade polypropylene jar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued count multiplied by measured component tare mass for the plastic-container route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 - Sources: `eu-caviar-aquitaine-2024`
@@ -734,13 +800,15 @@ Record Food-grade polypropylene jar at this process boundary and quantify it usi
 
 Record Food-grade coated steel lid at this process boundary and quantify it using the stated amount rule: Issued count multiplied by measured lid tare mass.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Food-grade coated steel lid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued count multiplied by measured lid tare mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -748,13 +816,15 @@ Record Food-grade coated steel lid at this process boundary and quantify it usin
 
 Record Food-grade polypropylene closure at this process boundary and quantify it using the stated amount rule: Issued count multiplied by measured closure tare mass for the applicable jar route.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Food-grade polypropylene closure
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued count multiplied by measured closure tare mass for the applicable jar route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -762,13 +832,15 @@ Record Food-grade polypropylene closure at this process boundary and quantify it
 
 Record Printed paper label at this process boundary and quantify it using the stated amount rule: Applied count multiplied by measured label mass.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Printed paper label
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Applied count multiplied by measured label mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -776,13 +848,15 @@ Record Printed paper label at this process boundary and quantify it using the st
 
 Record Corrugated-board shipping carton at this process boundary and quantify it using the stated amount rule: Issued carton count multiplied by measured carton tare mass and allocated to packed units.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Corrugated-board shipping carton
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Issued carton count multiplied by measured carton tare mass and allocated to packed units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -790,13 +864,15 @@ Record Corrugated-board shipping carton at this process boundary and quantify it
 
 Record Polyethylene stretch film at this process boundary and quantify it using the stated amount rule: Roll inventory loss or direct mass issued to packed lots.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Polyethylene stretch film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Roll inventory loss or direct mass issued to packed lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -804,13 +880,15 @@ Record Polyethylene stretch film at this process boundary and quantify it using 
 
 Record Potable process water at this process boundary and quantify it using the stated amount rule: Metered water used to clean permitted reusable or pre-cleaned packaging components.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Potable process water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered water used to clean permitted reusable or pre-cleaned packaging components
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
 - Sources: `codex-cxc-52-2003`
@@ -819,13 +897,15 @@ Record Potable process water at this process boundary and quantify it using the 
 
 Record Electricity, facility supply at this process boundary and quantify it using the stated amount rule: Metered electricity for filling, vacuum sealing, coding, weighing, and package handling.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity for filling, vacuum sealing, coding, weighing, and package handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
 
@@ -833,13 +913,15 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 
 Record Purchased steam at this process boundary and quantify it using the stated amount rule: Metered purchased steam used only by the pasteurized route.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered purchased steam used only by the pasteurized route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
 - Sources: `codex-cxc-52-2003`
@@ -848,13 +930,15 @@ Record Purchased steam at this process boundary and quantify it using the stated
 
 Record Natural gas at this process boundary and quantify it using the stated amount rule: Metered natural-gas energy used by an on-site pasteurization boiler when this route applies.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas energy used by an on-site pasteurization boiler when this route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter`
 
@@ -862,13 +946,15 @@ Record Natural gas at this process boundary and quantify it using the stated amo
 
 Record Liquefied petroleum gas at this process boundary and quantify it using the stated amount rule: Weighed or invoiced liquefied petroleum gas used by an on-site pasteurization boiler when this route applies.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or invoiced liquefied petroleum gas used by an on-site pasteurization boiler when this route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_meter`
 
@@ -884,13 +970,15 @@ Record Liquefied petroleum gas at this process boundary and quantify it using th
 
 Record Packaged sturgeon caviar at this process boundary and quantify it using the stated amount rule: Net product mass sealed and transferred to maturation or cold storage.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Packaged sturgeon caviar
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net product mass sealed and transferred to maturation or cold storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -898,13 +986,15 @@ Record Packaged sturgeon caviar at this process boundary and quantify it using t
 
 Record Packaged lumpfish caviar substitute at this process boundary and quantify it using the stated amount rule: Net product mass sealed and transferred to maturation or cold storage.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Packaged lumpfish caviar substitute
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net product mass sealed and transferred to maturation or cold storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
 
@@ -914,13 +1004,15 @@ Record Packaged lumpfish caviar substitute at this process boundary and quantify
 
 Record Waste packaging glass at this process boundary and quantify it using the stated amount rule: Weighed broken or rejected glass jars.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste packaging glass
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed broken or rejected glass jars
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -928,13 +1020,15 @@ Record Waste packaging glass at this process boundary and quantify it using the 
 
 Record Waste steel packaging at this process boundary and quantify it using the stated amount rule: Weighed rejected tins and steel lids.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste steel packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected tins and steel lids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -942,13 +1036,15 @@ Record Waste steel packaging at this process boundary and quantify it using the 
 
 Record Waste polypropylene packaging at this process boundary and quantify it using the stated amount rule: Weighed rejected polypropylene jars and closures.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste polypropylene packaging
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected polypropylene jars and closures
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -956,13 +1052,15 @@ Record Waste polypropylene packaging at this process boundary and quantify it us
 
 Record Waste paper labels at this process boundary and quantify it using the stated amount rule: Weighed or count-and-tare-calculated rejected labels.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste paper labels
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed or count-and-tare-calculated rejected labels
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
 
@@ -970,13 +1068,15 @@ Record Waste paper labels at this process boundary and quantify it using the sta
 
 Record Waste corrugated board at this process boundary and quantify it using the stated amount rule: Weighed rejected or damaged cartons.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste corrugated board
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected or damaged cartons
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -984,13 +1084,15 @@ Record Waste corrugated board at this process boundary and quantify it using the
 
 Record Waste polyethylene film at this process boundary and quantify it using the stated amount rule: Weighed rejected film and roll ends.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Waste polyethylene film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed rejected film and roll ends
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -998,13 +1100,15 @@ Record Waste polyethylene film at this process boundary and quantify it using th
 
 Record Rejected packaged fish-roe product at this process boundary and quantify it using the stated amount rule: Net product mass rejected during filling, sealing, pasteurization, or package inspection.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Rejected packaged fish-roe product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net product mass rejected during filling, sealing, pasteurization, or package inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
 
@@ -1012,13 +1116,15 @@ Record Rejected packaged fish-roe product at this process boundary and quantify 
 
 Record Packaging-cleaning wastewater at this process boundary and quantify it using the stated amount rule: Metered or mass-balance-calculated water discharged from packaging cleaning and pasteurization cooling.
 
+Source basis — per kg packaged product.
+
 - Selected flow: Packaging-cleaning wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or mass-balance-calculated water discharged from packaging cleaning and pasteurization cooling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_balance`
 
@@ -1028,13 +1134,15 @@ Record Packaging-cleaning wastewater at this process boundary and quantify it us
 
 Record Carbon dioxide, fossil, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel-specific calculation from collected natural-gas or LPG use.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel-specific calculation from collected natural-gas or LPG use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1042,13 +1150,15 @@ Record Carbon dioxide, fossil, to air at this process boundary and quantify it u
 
 Record Methane, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel- and technology-specific calculation.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Methane, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel- and technology-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1056,13 +1166,15 @@ Record Methane, to air at this process boundary and quantify it using the stated
 
 Record Nitrous oxide, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel- and technology-specific calculation.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Nitrous oxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel- and technology-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1070,13 +1182,15 @@ Record Nitrous oxide, to air at this process boundary and quantify it using the 
 
 Record Nitrogen oxides, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel- and technology-specific calculation.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel- and technology-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1084,13 +1198,15 @@ Record Nitrogen oxides, to air at this process boundary and quantify it using th
 
 Record Carbon monoxide, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel- and technology-specific calculation.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel- and technology-specific calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1098,13 +1214,15 @@ Record Carbon monoxide, to air at this process boundary and quantify it using th
 
 Record Particulate matter, to air at this process boundary and quantify it using the stated amount rule: Measured stack release or fuel- and technology-specific calculation with particle-size definition disclosed.
 
+Source basis — per kg pasteurized packaged product.
+
 - Selected flow: Particulate matter, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured stack release or fuel- and technology-specific calculation with particle-size definition disclosed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pasteurized packaged product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emissions`
 
@@ -1123,7 +1241,7 @@ Record Packaged sturgeon caviar at this process boundary and quantify it using t
 - Amount rule: Net mass entering maturation and cold storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -1137,7 +1255,7 @@ Record Packaged lumpfish caviar substitute at this process boundary and quantify
 - Amount rule: Net mass entering maturation and cold storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -1151,7 +1269,7 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 - Amount rule: Metered cold-store electricity allocated by occupied volume-time, pallet-time, or measured submetering
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_storage`
@@ -1166,7 +1284,7 @@ Record Refrigerant R-134a at this process boundary and quantify it using the sta
 - Amount rule: Maintenance-record make-up assigned to finished-product equipment when R-134a is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1180,7 +1298,7 @@ Record Refrigerant R-404A at this process boundary and quantify it using the sta
 - Amount rule: Maintenance-record make-up assigned to finished-product equipment when R-404A is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1197,12 +1315,14 @@ Record Refrigerant R-404A at this process boundary and quantify it using the sta
 
 Record Caviar or caviar substitute at this process boundary and quantify it using the stated amount rule: Net mass of the conforming route-specific product released from cold storage; the declared product type and fish species determine whether the exchange is sturgeon caviar or a caviar substitute.
 
+Output measurement — Net mass of the conforming route-specific product released from cold storage; record exactly one declared product route per dataset.
+
 - Selected flow: Caviar or caviar substitute
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Net mass of the conforming route-specific product released from cold storage; record exactly one declared product route per dataset
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -1218,7 +1338,7 @@ Record Rejected stored sturgeon caviar at this process boundary and quantify it 
 - Amount rule: Net mass rejected during maturation, storage, or release inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1232,7 +1352,7 @@ Record Rejected stored lumpfish caviar substitute at this process boundary and q
 - Amount rule: Net mass rejected during maturation, storage, or release inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1248,7 +1368,7 @@ Record 1,1,1,2-Tetrafluoroethane (HFC-134a), to air at this process boundary and
 - Amount rule: Refrigerant inventory loss assigned to finished-product cold storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1262,7 +1382,7 @@ Record Refrigerant R-404A, to air at this process boundary and quantify it using
 - Amount rule: Refrigerant inventory loss assigned to finished-product cold storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1282,7 +1402,7 @@ Record Potable process water at this process boundary and quantify it using the 
 - Amount rule: Metered water used for cleaning and sanitation and not already assigned to another process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_meter`
@@ -1297,7 +1417,7 @@ Record Electricity, facility supply at this process boundary and quantify it usi
 - Amount rule: Metered electricity for cleaning pumps, foamers, and effluent handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter`
@@ -1311,7 +1431,7 @@ Record Sodium hydroxide at this process boundary and quantify it using the state
 - Amount rule: Active-ingredient mass issued for alkaline cleaning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_chemical`
@@ -1325,7 +1445,7 @@ Record Sodium hypochlorite at this process boundary and quantify it using the st
 - Amount rule: Active-ingredient mass issued when hypochlorite sanitation is used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_chemical`
@@ -1339,7 +1459,7 @@ Record Peracetic acid at this process boundary and quantify it using the stated 
 - Amount rule: Active-ingredient mass issued when peracetic-acid sanitation is used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_chemical`
@@ -1363,7 +1483,7 @@ Record Food-processing sanitation wastewater at this process boundary and quanti
 - Amount rule: Metered or mass-balance-calculated sanitation effluent sent to the declared treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_balance`
@@ -1377,7 +1497,7 @@ Record Food-processing wastewater sludge at this process boundary and quantify i
 - Amount rule: Wet mass and solids content of sludge removed by on-site pretreatment when generated
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1391,7 +1511,7 @@ Record Waste high-density polyethylene chemical container at this process bounda
 - Amount rule: Weighed empty high-density polyethylene containers attributable to cleaning chemicals
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -1414,19 +1534,19 @@ Record Waste high-density polyethylene chemical container at this process bounda
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | all production processes | Each named roe or intermediate product | Scale and lot record | date; lot_id; species; material_state; gross_mass; tare_mass; net_mass; destination_process | Calibrated scale reconciled to lot movement | kg | Every lot and transfer | Full reporting period | All included lines | Sum net mass by species, route, and process; normalize only after yield reconciliation | Calibration certificate; supplier lot record; transfer record |
-| `cp_ingredient_mass` | `egg_separation_washing`; `formulation_grading` | Each named salt or additive | Batch formulation record | batch_id; ingredient_name; supplier_lot; gross_mass; tare_mass; net_mass; active_fraction; legal_authorization | Calibrated scale and formulation sign-off | kg | Every batch | Full reporting period | All formulations | Sum active or as-used mass separately for each named ingredient | Scale calibration; recipe approval; certificate of analysis |
-| `cp_output_mass` | all production processes | Each named conforming product output | Release and transfer record | lot_id; product_name; species; package_route; gross_mass; tare_mass; net_mass; release_status | Calibrated scale | kg | Every lot | Full reporting period | All included products | Sum released net mass by route; rejected mass remains outside the denominator | Calibration certificate; release record; net-content check |
-| `cp_utility_meter` | all production processes | Electricity or purchased steam | Meter or invoice | meter_id; carrier; start_reading; end_reading; unit; timestamp; process_assignment; downtime | Submeter preferred; otherwise invoice reconciled to a documented driver | kWh or MJ | Continuous or each invoice period | Full reporting period | All included equipment and shared services | Difference readings, subtract documented non-PCR loads, allocate with disclosed driver | Meter calibration; invoice; allocation worksheet |
-| `cp_water_meter` | `egg_separation_washing`; `filling_preservation`; `sanitation_effluent` | Potable process water | Water meter | meter_id; start_reading; end_reading; unit; temperature; process_assignment | Submeter or calibrated batch vessel | kg or m3 | Each batch or daily | Full reporting period | All included water points | Convert volume to mass with declared density; avoid double counting between process and sanitation | Meter calibration; water-quality record; conversion record |
-| `cp_packaging_mass` | `filling_preservation` | Each named packaging component | Issue, count, and tare record | component_id; material; supplier_lot; count_issued; count_rejected; mean_tare_mass; measured_total_mass | Count plus representative tare weighing, or direct warehouse mass | kg | Each packaging lot | Full reporting period | All primary, closure, label, and secondary components | Calculate component mass separately and reconcile issued, packed, and rejected counts | Tare sample record; specification; warehouse issue record |
-| `cp_fuel_meter` | `filling_preservation` | Each named on-site fuel | Meter, tank, or invoice | fuel_name; quantity; unit; lower_heating_value; start_stock; receipts; end_stock; equipment | Meter or stock balance reconciled to invoices | kg, m3, or MJ | Each batch and monthly reconciliation | Full reporting period | All pasteurization boilers | Calculate use separately by fuel; preserve heating-value source | Meter or tank calibration; invoice; stock reconciliation |
-| `cp_refrigerant_balance` | `roe_receipt_cold_holding`; `finished_cold_storage` | Each named refrigerant input and emission | Refrigerant maintenance log | refrigerant_name; equipment_id; opening_charge; additions; recoveries; closing_charge; service_date; process_assignment | Equipment-level inventory balance | kg | Each service event and annual reconciliation | Full reporting period plus opening and closing inventories | All included refrigeration equipment | Loss equals opening plus additions minus recovery and closing; allocate only with equipment-specific service basis | Technician log; cylinder weights; equipment register |
-| `cp_waste_mass` | all production processes | Each named solid, organic, packaging, sludge, or rejected-product waste | Waste scale and consignment record | waste_name; source_process; gross_mass; tare_mass; net_mass; moisture_or_solids; destination; treatment | Calibrated scale or verified container count and tare | kg | Each dispatch or batch | Full reporting period | All included waste destinations | Sum each waste identity separately; do not net against co-products or recycling receipts | Scale calibration; consignment note; treatment receipt |
-| `cp_wastewater_balance` | `egg_separation_washing`; `formulation_grading`; `filling_preservation`; `sanitation_effluent` | Each named wastewater or brine stream | Effluent meter and mass balance | stream_name; meter_reading; batch_water_input; retained_water; sampled_solids; salinity; destination | Effluent meter preferred; otherwise water-input mass balance | kg or m3 | Continuous, daily, or every batch | Full reporting period | All included discharge points | Calculate each stream separately; reconcile to water input and disclose unmeasured evaporation or carry-over | Meter calibration; laboratory result; discharge record |
-| `cp_cleaning_chemical` | `sanitation_effluent` | Each named cleaner or disinfectant | Chemical issue and dilution record | chemical_name; concentrate_mass; active_fraction; dilution_water; application_area; batch_id | Warehouse issue plus concentration record | kg active ingredient | Each sanitation event | Full reporting period | All included sanitation zones | Multiply concentrate mass by certified active fraction and keep each chemical separate | Safety data sheet; certificate of analysis; sanitation log |
-| `cp_combustion_emissions` | `filling_preservation` | Each named direct combustion emission | Stack test or calculation worksheet | fuel_name; fuel_use; heating_value; emission_name; factor; factor_source; control_technology; measured_concentration; flue_flow | Validated stack measurement preferred; otherwise declared jurisdiction- or supplier-approved factor | kg | Each test and monthly calculation | Full reporting period | All included combustion units | Calculate each emission separately by fuel and unit; retain factor version and measurement basis | Stack-test report; fuel analysis; factor publication; calculation review |
-| `cp_cold_storage` | `finished_cold_storage` | Electricity and stored-product service | Cold-store meter and occupancy log | meter_reading; room_id; temperature_log; product_mass; occupied_volume; entry_time; release_time | Submeter plus warehouse management record | kWh and kg-hour or m3-hour | Continuous and every lot movement | Full reporting period | All included cold rooms | Assign direct room loads, then allocate shared load by documented occupied volume-time or pallet-time | Meter calibration; temperature logger; warehouse record |
+| `cp_material_mass` | all production processes | Each named roe or intermediate product | Scale and lot record | date; lot_id; species; material_state; gross_mass; tare_mass; net_mass; destination_process | Calibrated scale reconciled to lot movement. Sum net mass by species, route, and process; normalize only after yield reconciliation | kg | Every lot and transfer | Full reporting period | All included lines | per 1 kg reference flow | Calibration certificate; supplier lot record; transfer record |
+| `cp_ingredient_mass` | `egg_separation_washing`; `formulation_grading` | Each named salt or additive | Batch formulation record | batch_id; ingredient_name; supplier_lot; gross_mass; tare_mass; net_mass; active_fraction; legal_authorization | Calibrated scale and formulation sign-off. Sum active or as-used mass separately for each named ingredient | kg | Every batch | Full reporting period | All formulations | per 1 kg reference flow | Scale calibration; recipe approval; certificate of analysis |
+| `cp_output_mass` | all production processes | Each named conforming product output | Release and transfer record | lot_id; product_name; species; package_route; gross_mass; tare_mass; net_mass; release_status | Calibrated scale. Sum released net mass by route; rejected mass remains outside the denominator | kg | Every lot | Full reporting period | All included products | per 1 kg reference flow | Calibration certificate; release record; net-content check |
+| `cp_utility_meter` | all production processes | Electricity or purchased steam | Meter or invoice | meter_id; carrier; start_reading; end_reading; unit; timestamp; process_assignment; downtime | Submeter preferred; otherwise invoice reconciled to a documented driver. Difference readings, subtract documented non-PCR loads, allocate with disclosed driver | kWh or MJ | Continuous or each invoice period | Full reporting period | All included equipment and shared services | per 1 kg reference flow | Meter calibration; invoice; allocation worksheet |
+| `cp_water_meter` | `egg_separation_washing`; `filling_preservation`; `sanitation_effluent` | Potable process water | Water meter | meter_id; start_reading; end_reading; unit; temperature; process_assignment | Submeter or calibrated batch vessel. Convert volume to mass with declared density; avoid double counting between process and sanitation | kg or m3 | Each batch or daily | Full reporting period | All included water points | per 1 kg reference flow | Meter calibration; water-quality record; conversion record |
+| `cp_packaging_mass` | `filling_preservation` | Each named packaging component | Issue, count, and tare record | component_id; material; supplier_lot; count_issued; count_rejected; mean_tare_mass; measured_total_mass | Count plus representative tare weighing, or direct warehouse mass. Calculate component mass separately and reconcile issued, packed, and rejected counts | kg | Each packaging lot | Full reporting period | All primary, closure, label, and secondary components | per 1 kg reference flow | Tare sample record; specification; warehouse issue record |
+| `cp_fuel_meter` | `filling_preservation` | Each named on-site fuel | Meter, tank, or invoice | fuel_name; quantity; unit; lower_heating_value; start_stock; receipts; end_stock; equipment | Meter or stock balance reconciled to invoices. Calculate use separately by fuel; preserve heating-value source | kg, m3, or MJ | Each batch and monthly reconciliation | Full reporting period | All pasteurization boilers | per 1 kg reference flow | Meter or tank calibration; invoice; stock reconciliation |
+| `cp_refrigerant_balance` | `roe_receipt_cold_holding`; `finished_cold_storage` | Each named refrigerant input and emission | Refrigerant maintenance log | refrigerant_name; equipment_id; opening_charge; additions; recoveries; closing_charge; service_date; process_assignment | Equipment-level inventory balance. Loss equals opening plus additions minus recovery and closing; allocate only with equipment-specific service basis | kg | Each service event and annual reconciliation | Full reporting period plus opening and closing inventories | All included refrigeration equipment | per 1 kg reference flow | Technician log; cylinder weights; equipment register |
+| `cp_waste_mass` | all production processes | Each named solid, organic, packaging, sludge, or rejected-product waste | Waste scale and consignment record | waste_name; source_process; gross_mass; tare_mass; net_mass; moisture_or_solids; destination; treatment | Calibrated scale or verified container count and tare. Sum each waste identity separately; do not net against co-products or recycling receipts | kg | Each dispatch or batch | Full reporting period | All included waste destinations | per 1 kg reference flow | Scale calibration; consignment note; treatment receipt |
+| `cp_wastewater_balance` | `egg_separation_washing`; `formulation_grading`; `filling_preservation`; `sanitation_effluent` | Each named wastewater or brine stream | Effluent meter and mass balance | stream_name; meter_reading; batch_water_input; retained_water; sampled_solids; salinity; destination | Effluent meter preferred; otherwise water-input mass balance. Calculate each stream separately; reconcile to water input and disclose unmeasured evaporation or carry-over | kg or m3 | Continuous, daily, or every batch | Full reporting period | All included discharge points | per 1 kg reference flow | Meter calibration; laboratory result; discharge record |
+| `cp_cleaning_chemical` | `sanitation_effluent` | Each named cleaner or disinfectant | Chemical issue and dilution record | chemical_name; concentrate_mass; active_fraction; dilution_water; application_area; batch_id | Warehouse issue plus concentration record. Multiply concentrate mass by certified active fraction and keep each chemical separate | kg active ingredient | Each sanitation event | Full reporting period | All included sanitation zones | per 1 kg reference flow | Safety data sheet; certificate of analysis; sanitation log |
+| `cp_combustion_emissions` | `filling_preservation` | Each named direct combustion emission | Stack test or calculation worksheet | fuel_name; fuel_use; heating_value; emission_name; factor; factor_source; control_technology; measured_concentration; flue_flow | Validated stack measurement preferred; otherwise declared jurisdiction- or supplier-approved factor. Calculate each emission separately by fuel and unit; retain factor version and measurement basis | kg | Each test and monthly calculation | Full reporting period | All included combustion units | per 1 kg reference flow | Stack-test report; fuel analysis; factor publication; calculation review |
+| `cp_cold_storage` | `finished_cold_storage` | Electricity and stored-product service | Cold-store meter and occupancy log | meter_reading; room_id; temperature_log; product_mass; occupied_volume; entry_time; release_time | Submeter plus warehouse management record. Assign direct room loads, then allocate shared load by documented occupied volume-time or pallet-time | kWh and kg-hour or m3-hour | Continuous and every lot movement | Full reporting period | All included cold rooms | per 1 kg reference flow | Meter calibration; temperature logger; warehouse record |
 
 ### Calculation Rules
 
@@ -1438,6 +1558,7 @@ Record Waste high-density polyethylene chemical container at this process bounda
 | `calc_wastewater` | wastewater streams | discharge mass = metered discharge, or water inputs minus documented retained water and evaporation; do not merge brine with sanitation wastewater | water meter; product mass change; discharge meter | kg of each named wastewater stream | `eu-pef-2021-2279` |
 | `calc_combustion_emission` | each direct combustion emission | emission = fuel use × declared fuel- and technology-specific factor, unless a validated stack result is used | fuel use; heating value if required; factor or stack result | kg of one named elementary emission | `eu-pef-2021-2279` |
 | `calc_mass_balance` | each production lot | input mass = conforming output + each co-product or waste output + wastewater-borne or evaporated mass + documented inventory change and residual | all mass records | closure percentage and unresolved mass | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

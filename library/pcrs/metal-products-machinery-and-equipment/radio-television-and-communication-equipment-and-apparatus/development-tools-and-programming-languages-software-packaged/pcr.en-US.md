@@ -37,7 +37,7 @@ The product must be a packaged release with a declared version and entitlement. 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured mass in kg of one finished packaged copy |
+| Reference amount | M |
 | Reference product flow | Development tools and programming languages software, packaged `0771060f-3f5c-45f4-a914-cec63115361d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -46,6 +46,8 @@ The product must be a packaged release with a declared version and entitlement. 
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
+Quantity basis — Measured mass in kg of one finished packaged copy
+
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
@@ -53,6 +55,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `reference_package_mass` | packaged reference product | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh the complete supplied package configuration represented by one copy. Record the number of copies weighed, tare treatment, scale resolution and mean mass per conforming copy; do not treat licence count alone as mass. |
 | `electricity_energy_conversion` | development, release and operational electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Collect metered or telemetry electricity in kWh and convert to the TianGong reference unit using exactly 1 kWh = 3.6 MJ. Preserve the original kWh record and identify meter coverage, reserved/provisioned resources and conversion. |
 | `functional_unit_consistency` | all included software components and stages | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Normalize development and release records to the same released-copy population. When an operational result is reported, use one consistent declared workload and assessment period for every included component and disclose every conversion to the packaged-copy reference. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -100,7 +103,7 @@ Electricity consumed by developer workstations and allocated development infrast
 - Amount rule: Metered or telemetry electricity attributable to design and development, converted from kWh to MJ and normalized to the conforming released-copy population
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one supplied copy of the declared release
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_development_electricity`
@@ -115,7 +118,7 @@ Record the allocated physical workstation hardware used for release-specific dev
 - Amount rule: Allocated workstation mass equals device mass multiplied by the release-specific reserved-time share and reserved-resource share; identify each device and do not replace this exchange with an emissions scalar
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one supplied copy of the declared release
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Inclusion condition: Include when workstation embodied hardware is material under the documented screening; otherwise document the measured or supplier-supported screen and disclosed cutoff
@@ -149,7 +152,7 @@ Electricity consumed by reserved or provisioned build, test, scanning, release a
 - Amount rule: Metered or telemetry electricity attributable to build, test, release acceptance and package preparation, converted from kWh to MJ and normalized to conforming packaged copies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming packaged copy
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_electricity`
@@ -164,7 +167,7 @@ Record the allocated physical server hardware supporting build, test, scanning a
 - Amount rule: Allocated server mass equals device mass multiplied by the release-specific reserved-time share and reserved-resource share; identify each server or homogeneous server group and prevent overlap with operation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming packaged copy
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Inclusion condition: Include when build and test server embodied hardware is material under the documented screening; otherwise disclose the screening evidence, cutoff and omitted burden
@@ -180,7 +183,7 @@ Unrecorded optical media is recorded only when the declared packaged product is 
 - Amount rule: Net purchased optical-media mass issued to the batch, including attributable recording rejects, divided by conforming packaged copies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per one conforming packaged copy for the optical-carrier route
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_optical_media`
@@ -195,7 +198,7 @@ The paper box is recorded only when it is an actual component of the supplied pa
 - Amount rule: Net purchased paper-box mass issued to the batch, including attributable packing rejects, divided by conforming packaged copies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming packaged copy when a paper box is present
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_paper_box`
@@ -213,12 +216,14 @@ The paper box is recorded only when it is an actual component of the supplied pa
 
 This is the finished packaged software release after release acceptance and completion of the declared physical package configuration.
 
+Output measurement — Measured finished-package mass of one conforming supplied copy; report both the number of copies and the measured mass used for normalization.
+
 - Selected flow: Development tools and programming languages software, packaged `0771060f-3f5c-45f4-a914-cec63115361d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measured finished-package mass of one conforming supplied copy; report both the number of copies and the measured mass used for normalization
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one conforming supplied copy of the declared release
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product_mass`
@@ -235,7 +240,7 @@ Record the actual mass of optical media rejected during recording, verification 
 - Amount rule: Actual weighed rejected optical-media mass transferred out of the release batch, divided by conforming packaged copies; report zero only when complete batch records demonstrate no rejected media
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per one conforming packaged copy for the optical-carrier route
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Inclusion condition: Applicable whenever the optical-media route is used; record the actual quantity, waste carrier, destination and treatment route
@@ -251,7 +256,7 @@ Record the actual rejected paper or paperboard boxes from package preparation as
 - Amount rule: Actual weighed rejected paper-box mass transferred out of the packaging batch, divided by conforming packaged copies; report zero only when complete batch records demonstrate no rejected boxes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per one conforming packaged copy when a paper or paperboard box is present
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Inclusion condition: Applicable whenever a paper or paperboard box is used; record the actual quantity, material grade, waste carrier, destination and treatment route
@@ -275,7 +280,7 @@ Operational electricity is included only for a declared workload, platform, loca
 - Amount rule: Metered electricity for the declared operational workload and supporting infrastructure, converted from kWh to MJ and linked to one supplied copy without double counting release activities
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared workload over the declared assessment period, linked to one supplied copy
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_operation_electricity`
@@ -290,7 +295,7 @@ When the operation extension is included, record the allocated physical server h
 - Amount rule: Allocated server mass equals device mass multiplied by the assessment-period reserved-time share and workload-specific reserved-resource share; identify each server or homogeneous server group and prevent overlap with build and release
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared workload over the declared assessment period, linked to one supplied copy
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Inclusion condition: Include only with the supported-operation extension and when operation-server embodied hardware is material; otherwise disclose the screening evidence, cutoff and omitted burden
@@ -324,17 +329,18 @@ When the operation extension is included, record the allocated physical server h
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development` | `development_electricity` | meter, device telemetry and release activity records | meter_id; device_or_resource_id; timestamp_start; timestamp_end; kWh; reserved_resource_share; repository; release_id; geography | Export calibrated meter or provider telemetry and join to release-specific development activity; document any modelled gap | kWh | Per metering interval and release activity | Complete declared release development cycle | All included development sites and provisioned infrastructure | Remove overlap with release and operation meters; allocate shared intervals causally; sum kWh and divide by conforming released copies | Meter calibration or provider methodology; telemetry export; release/activity join; allocation worksheet |
-| `cp_developer_workstation_hardware` | `software_development` | `developer_workstation_hardware` | device inventory, procurement and allocation records | device_id; manufacturer; model; configuration; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | Link each workstation to asset records, screen its allocated embodied burden, and calculate release-attributable mass only when material | kg | Per device and declared release cycle | Complete declared release development cycle | Every owned, leased or dedicated workstation materially supporting development | Apply documented time and resource shares to device mass; divide by conforming copies; retain screening evidence for exclusions | Asset register; invoice or specification; scale or manufacturer mass; supplier/device LCA; allocation worksheet; cutoff record |
-| `cp_release_electricity` | `product_release` | `release_electricity` | build/test pipeline telemetry, meter and batch records | job_id; stage; timestamp_start; timestamp_end; kWh; reserved_resource_share; release_id; package_batch_id; conforming_copy_count; geography | Export pipeline or facility energy data for compilation, test, scan, release acceptance and package preparation | kWh | Per job, test run or packaging batch | Complete build, test and release cycle for the declared version | All included build, test and package-preparation infrastructure | Deduplicate overlapping meters; sum attributable kWh and divide by conforming copies | Pipeline logs; meter/provider evidence; batch reconciliation; allocation worksheet |
-| `cp_build_server_hardware` | `product_release` | `build_server_hardware` | server inventory, procurement, job and allocation records | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | Link physical servers or homogeneous server groups to build and test jobs, screen allocated embodied burden, and calculate release-attributable mass only when material | kg | Per server group and declared release cycle | Complete build, test and release cycle | All owned, leased or dedicated server hardware materially supporting build, test, scan or release | Apply documented time and resource shares to device mass; prevent overlap with operation; divide by conforming copies; retain screening evidence for exclusions | Asset/provider inventory; specification; supplier/device LCA; job logs; allocation worksheet; cutoff record |
-| `cp_optical_media` | `product_release` | `optical_media_input` | purchase, issue and reject records | supplier; media_format; composition; capacity; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | Reconcile purchased and issued media with recording batch and reject records | kg | Per receipt and recording batch | All batches supplying the declared release | All controlled optical-media recording sites and suppliers | Include attributable recording rejects; divide issued mass by conforming copies; mark not applicable for non-optical routes | Invoice; specification; scale record; batch and reject log |
-| `cp_paper_box` | `product_release` | `paper_box_input` | purchase, bill-of-materials and packing batch records | supplier; paper_grade; recycled_content; printing; dimensions; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | Reconcile paper-box purchases and bill of materials with packing batches | kg | Per receipt and packing batch | All batches supplying the declared package configuration | All controlled packing sites and suppliers | Include attributable packing rejects; divide issued mass by conforming copies; mark not applicable when no paper box is used | Invoice; supplier specification; bill of materials; scale record; batch and reject log |
+| `cp_development_electricity` | `software_development` | `development_electricity` | meter, device telemetry and release activity records | meter_id; device_or_resource_id; timestamp_start; timestamp_end; kWh; reserved_resource_share; repository; release_id; geography | Export calibrated meter or provider telemetry and join to release-specific development activity; document any modelled gap. Remove overlap with release and operation meters; allocate shared intervals causally; sum kWh and divide by conforming released copies | kWh | Per metering interval and release activity | Complete declared release development cycle | All included development sites and provisioned infrastructure | per reference flow | Meter calibration or provider methodology; telemetry export; release/activity join; allocation worksheet |
+| `cp_developer_workstation_hardware` | `software_development` | `developer_workstation_hardware` | device inventory, procurement and allocation records | device_id; manufacturer; model; configuration; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | Link each workstation to asset records, screen its allocated embodied burden, and calculate release-attributable mass only when material. Apply documented time and resource shares to device mass; divide by conforming copies; retain screening evidence for exclusions | kg | Per device and declared release cycle | Complete declared release development cycle | Every owned, leased or dedicated workstation materially supporting development | per reference flow | Asset register; invoice or specification; scale or manufacturer mass; supplier/device LCA; allocation worksheet; cutoff record |
+| `cp_release_electricity` | `product_release` | `release_electricity` | build/test pipeline telemetry, meter and batch records | job_id; stage; timestamp_start; timestamp_end; kWh; reserved_resource_share; release_id; package_batch_id; conforming_copy_count; geography | Export pipeline or facility energy data for compilation, test, scan, release acceptance and package preparation. Deduplicate overlapping meters; sum attributable kWh and divide by conforming copies | kWh | Per job, test run or packaging batch | Complete build, test and release cycle for the declared version | All included build, test and package-preparation infrastructure | per reference flow | Pipeline logs; meter/provider evidence; batch reconciliation; allocation worksheet |
+| `cp_build_server_hardware` | `product_release` | `build_server_hardware` | server inventory, procurement, job and allocation records | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | Link physical servers or homogeneous server groups to build and test jobs, screen allocated embodied burden, and calculate release-attributable mass only when material. Apply documented time and resource shares to device mass; prevent overlap with operation; divide by conforming copies; retain screening evidence for exclusions | kg | Per server group and declared release cycle | Complete build, test and release cycle | All owned, leased or dedicated server hardware materially supporting build, test, scan or release | per reference flow | Asset/provider inventory; specification; supplier/device LCA; job logs; allocation worksheet; cutoff record |
+| `cp_optical_media` | `product_release` | `optical_media_input` | purchase, issue and reject records | supplier; media_format; composition; capacity; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | Reconcile purchased and issued media with recording batch and reject records. Include attributable recording rejects; divide issued mass by conforming copies; mark not applicable for non-optical routes | kg | Per receipt and recording batch | All batches supplying the declared release | All controlled optical-media recording sites and suppliers | per reference flow | Invoice; specification; scale record; batch and reject log |
+| `cp_paper_box` | `product_release` | `paper_box_input` | purchase, bill-of-materials and packing batch records | supplier; paper_grade; recycled_content; printing; dimensions; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | Reconcile paper-box purchases and bill of materials with packing batches. Include attributable packing rejects; divide issued mass by conforming copies; mark not applicable when no paper box is used | kg | Per receipt and packing batch | All batches supplying the declared package configuration | All controlled packing sites and suppliers | per reference flow | Invoice; supplier specification; bill of materials; scale record; batch and reject log |
 | `cp_reference_product_mass` | `product_release` | `packaged_software_output` | release acceptance, count and weighing records | product_name; version; entitlement; carrier; package_components; batch_id; conforming_copy_count; weighed_copy_count; gross_mass_kg; tare_treatment; scale_id; resolution | Weigh representative complete conforming packages after final acceptance using a calibrated scale | kg | Per package configuration and release batch | Every package configuration represented by the dataset | All controlled final-release and packing sites | Calculate mean finished mass per conforming copy; retain count and mass; do not subtract included carrier or packaging | Release acceptance record; package bill of materials; calibrated scale evidence; sampling record |
-| `cp_rejected_optical_media_waste` | `product_release` | `rejected_optical_media_waste` | recording-batch reject, weighing and waste-transfer records | batch_id; media_format; composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | Weigh rejected optical media separately and reconcile it to issued media, conforming carriers, stock change and transfer records | kg | Per recording batch and waste transfer | All optical-media batches supplying the declared release | All controlled recording, sorting and waste-transfer locations | Sum actual outgoing rejected-media mass by treatment route and divide by conforming copies; report zero only from complete batch records | Batch reject log; scale record; stock ledger; waste transfer note; treatment contract or receipt |
-| `cp_rejected_paper_box_waste` | `product_release` | `rejected_paper_box_waste` | packaging-batch reject, weighing and waste-transfer records | batch_id; paper_grade; paperboard_composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | Weigh rejected paper or paperboard boxes separately and reconcile them to issued boxes, conforming packages, stock change and transfer records | kg | Per packaging batch and waste transfer | All paper-box packaging batches supplying the declared release | All controlled packing, sorting and waste-transfer locations | Sum actual outgoing rejected-box mass by treatment route and divide by conforming copies; report zero only from complete batch records | Batch reject log; scale record; stock ledger; waste transfer note; treatment contract or receipt |
-| `cp_operation_electricity` | `supported_operation` | `operation_electricity` | device, cloud or data-centre telemetry and workload log | software_version; component; workload; functional_unit_count; timestamp_start; timestamp_end; kWh; reserved_resource_share; platform; location; PUE_if_used | Measure real operation or a controlled benchmark; include materially supporting provisioned infrastructure and document models | kWh | Per workload run or metering interval | Full declared operational assessment period; annual data are the lowest acceptable temporal granularity when finer data are unavailable | Every included execution location and supporting infrastructure component | Sum electricity for consistent workload units; apply causal resource share and PUE only once; link result to the supplied copy | Telemetry export; benchmark script; workload log; provider methodology; allocation worksheet |
-| `cp_operation_server_hardware` | `supported_operation` | `operation_server_hardware` | server inventory, workload and allocation records | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; assessment_time_reserved; total_available_time; resources_reserved; total_resources; workload; supplier_LCA_reference; screening_result; cutoff_decision | Link physical servers or homogeneous server groups to the declared workload, screen allocated embodied burden, and calculate workload-attributable mass only when material | kg | Per server group and assessment period | Full declared operational assessment period | All owned, leased or dedicated server hardware materially supporting the declared workload | Apply documented time and workload-resource shares to device mass; prevent overlap with build and release; retain screening evidence for exclusions | Asset/provider inventory; specification; supplier/device LCA; workload logs; allocation worksheet; cutoff record |
+| `cp_rejected_optical_media_waste` | `product_release` | `rejected_optical_media_waste` | recording-batch reject, weighing and waste-transfer records | batch_id; media_format; composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | Weigh rejected optical media separately and reconcile it to issued media, conforming carriers, stock change and transfer records. Sum actual outgoing rejected-media mass by treatment route and divide by conforming copies; report zero only from complete batch records | kg | Per recording batch and waste transfer | All optical-media batches supplying the declared release | All controlled recording, sorting and waste-transfer locations | per reference flow | Batch reject log; scale record; stock ledger; waste transfer note; treatment contract or receipt |
+| `cp_rejected_paper_box_waste` | `product_release` | `rejected_paper_box_waste` | packaging-batch reject, weighing and waste-transfer records | batch_id; paper_grade; paperboard_composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | Weigh rejected paper or paperboard boxes separately and reconcile them to issued boxes, conforming packages, stock change and transfer records. Sum actual outgoing rejected-box mass by treatment route and divide by conforming copies; report zero only from complete batch records | kg | Per packaging batch and waste transfer | All paper-box packaging batches supplying the declared release | All controlled packing, sorting and waste-transfer locations | per reference flow | Batch reject log; scale record; stock ledger; waste transfer note; treatment contract or receipt |
+| `cp_operation_electricity` | `supported_operation` | `operation_electricity` | device, cloud or data-centre telemetry and workload log | software_version; component; workload; functional_unit_count; timestamp_start; timestamp_end; kWh; reserved_resource_share; platform; location; PUE_if_used | Measure real operation or a controlled benchmark; include materially supporting provisioned infrastructure and document models. Sum electricity for consistent workload units; apply causal resource share and PUE only once; link result to the supplied copy | kWh | Per workload run or metering interval | Full declared operational assessment period; annual data are the lowest acceptable temporal granularity when finer data are unavailable | Every included execution location and supporting infrastructure component | per reference flow | Telemetry export; benchmark script; workload log; provider methodology; allocation worksheet |
+| `cp_operation_server_hardware` | `supported_operation` | `operation_server_hardware` | server inventory, workload and allocation records | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; assessment_time_reserved; total_available_time; resources_reserved; total_resources; workload; supplier_LCA_reference; screening_result; cutoff_decision | Link physical servers or homogeneous server groups to the declared workload, screen allocated embodied burden, and calculate workload-attributable mass only when material. Apply documented time and workload-resource shares to device mass; prevent overlap with build and release; retain screening evidence for exclusions | kg | Per server group and assessment period | Full declared operational assessment period | All owned, leased or dedicated server hardware materially supporting the declared workload | per reference flow | Asset/provider inventory; specification; supplier/device LCA; workload logs; allocation worksheet; cutoff record |
+| `cp_accepted_unit_mass` | `product_release` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -344,9 +350,10 @@ When the operation extension is included, record the allocated physical server h
 | `calc_per_copy_normalization` | development, release, optical-media and paper-box amounts | Per-copy amount = attributable release or batch amount ÷ conforming supplied-copy count | attributable amount; conforming-copy count | amount per supplied copy |  |
 | `calc_shared_resource_share` | shared electricity | Attributable electricity = interval electricity × documented reserved-resource share; keep provisioned idle resources in the share when reserved for the release or workload | interval kWh; reserved resources; total resources; activity interval | attributable kWh | `green-software-foundation-sci-1-1-0` |
 | `calc_hardware_allocated_mass` | developer workstation, build-server and operation-server hardware rows | Allocated hardware mass = device mass × (time reserved ÷ expected life) × (resources reserved ÷ total resources) | device mass; time reserved; expected life; resources reserved; total resources; release-copy or workload denominator | allocated hardware mass per supplied copy or declared workload | `green-software-foundation-sci-1-1-0` |
-| `calc_hardware_embodied_share` | optional hardware embodied burden | M = TE × (TiR ÷ EL) × (RR ÷ ToR) | total embodied emissions TE; time reserved TiR; expected life EL; resources reserved RR; total resources ToR | allocated hardware embodied emissions for the declared release or workload | `green-software-foundation-sci-1-1-0` |
+| `calc_hardware_embodied_share` | optional hardware embodied burden | M_hardware = TE × (TiR ÷ EL) × (RR ÷ ToR) | total embodied emissions TE; time reserved TiR; expected life EL; resources reserved RR; total resources ToR | allocated hardware embodied emissions for the declared release or workload | `green-software-foundation-sci-1-1-0` |
 | `calc_release_material_balance` | optical-media and paper-box routes | Issued input mass = mass incorporated in conforming packages + rejected waste mass transferred out + closing stock attributable to the batch − opening stock attributable to the batch | issued material mass; conforming output and component mass; rejected waste mass; opening and closing stock | route-specific release-batch mass-balance residual |  |
 | `calc_operational_emissions_metric` | optional operational carbon-intensity disclosure | O = E × I, using electricity and a geographically and temporally appropriate location-based electricity carbon-intensity factor; keep the factor identity and units explicit | operational kWh E; location-based carbon intensity I; declared workload count | operational gCO2e per declared workload unit and assessment period | `green-software-foundation-sci-1-1-0` |
+| `calc_accepted_unit` | Declared functional unit | M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

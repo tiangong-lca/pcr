@@ -33,11 +33,13 @@ The PCR excludes uncombined textile yarn, bare metal wire sold as wire, woven fa
 | How much | 1 kg net dry mass of saleable metallized yarn at the factory gate. |
 | How well | Conforms to the producer's declared substrate, metal species, metal mass fraction, yarn construction, linear density, coating state, and acceptance specification. |
 | How long or cycle | One completed production batch; no service duration is assigned to the intermediate product. |
-| reference_flow_link | The functional unit is realized by the reference product flow below after rejection and rework are accounted for. |
+| reference_flow_link | `metallized_yarn_output_coating` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net dry metallized yarn |
+| Reference amount | 1 |
 | Reference product flow | Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,10 @@ The PCR excludes uncombined textile yarn, bare metal wire sold as wire, woven fa
 | Required qualifiers | textile substrate and fibre composition; metal species and form; metal-incorporation route; yarn construction; linear density and test condition; metal mass fraction; protective coating or finish; moisture condition; production geography; production period; saleable state; exclusion of cone, spool, carrier, and transport-packaging mass |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the reference product flow below after rejection and rework are accounted for.
+
+Quantity basis — 1 kg net dry metallized yarn
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +103,15 @@ The foreground boundary begins when declared textile yarn, metallic feedstock or
 
 Undyed polyester filament yarn crosses the foreground boundary as the textile substrate for the representative direct-coating route. Its issued dry mass is obtained from batch issue and return records.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_coating`.
+
 - Selected flow: Polyester filament yarn, undyed
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground dry mass issued to the coating batch, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_coating`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_coating_batch`
 - Sources: `repon-mikucioniene-2021`
@@ -112,13 +120,15 @@ Undyed polyester filament yarn crosses the foreground boundary as the textile su
 
 Aluminium crosses the foreground boundary as the representative metal deposited onto the polyester yarn. Record actual net batch consumption and retain metal grade and supplier evidence.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_coating`.
+
 - Selected flow: Aluminium, primary, unwrought
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground aluminium issued minus recovered clean return, measured for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_coating`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_coating_batch`
 - Sources: `repon-mikucioniene-2021`
@@ -127,13 +137,15 @@ Aluminium crosses the foreground boundary as the representative metal deposited 
 
 Electricity crosses the foreground boundary to operate deposition or plating equipment, vacuum equipment when used, inspection, and winding for this route.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_coating`.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Route-specific submeter reading or documented physical allocation of the shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_coating`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_coating_energy`
 - Sources: `jrc-textiles-bref-2023`
@@ -150,12 +162,16 @@ Electricity crosses the foreground boundary to operate deposition or plating equ
 
 Accepted coated yarn is the route-specific reference product after in-line inspection, rework accounting, and winding. Its net dry mass excludes the cone, spool, carrier, and transport packaging.
 
+Measurement basis — exactly 1 kg accepted net dry yarn by reference-flow definition.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Metallized yarn `fae82400-7c2c-4779-a516-2c6dcdbee472`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg accepted net dry yarn by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -166,13 +182,15 @@ Accepted coated yarn is the route-specific reference product after in-line inspe
 
 Rejected coated yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_coating`.
+
 - Selected flow: Off-spec aluminium-coated polyester yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground rejected mass not returned as documented rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_coating`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_coating_batch`
 - Sources:
@@ -189,13 +207,15 @@ Rejected coated yarn leaves the process as one separately weighed waste stream u
 
 Undyed polyester filament yarn crosses the foreground boundary as the base yarn around which the representative stainless steel monofilament is mechanically combined.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_filament_combination`.
+
 - Selected flow: Polyester filament yarn, undyed
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground dry mass issued to the combination batch, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_filament_combination`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_combination_batch`
 - Sources: `repon-mikucioniene-2021`
@@ -204,13 +224,15 @@ Undyed polyester filament yarn crosses the foreground boundary as the base yarn 
 
 One declared stainless steel monofilament crosses the foreground boundary as the metallic component twisted or wrapped with the polyester base yarn.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_filament_combination`.
+
 - Selected flow: Stainless steel monofilament
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground dry mass issued to the combination batch, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_filament_combination`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_combination_batch`
 - Sources: `repon-mikucioniene-2021`
@@ -219,13 +241,15 @@ One declared stainless steel monofilament crosses the foreground boundary as the
 
 Electricity crosses the foreground boundary to operate twisting or wrapping, in-line inspection, and winding equipment for this route.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_filament_combination`.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Route-specific submeter reading or documented physical allocation of the shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_filament_combination`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_combination_energy`
 - Sources: `jrc-textiles-bref-2023`
@@ -247,7 +271,7 @@ Accepted combined yarn is the route-specific reference product after in-line ins
 - Amount rule: exactly 1 kg accepted net dry yarn by reference-flow definition
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -258,13 +282,15 @@ Accepted combined yarn is the route-specific reference product after in-line ins
 
 Rejected combined yarn leaves the process as one separately weighed waste stream unless it is demonstrably returned to the same batch as rework.
 
+Source basis — per 1 kg accepted metallized yarn from `metal_filament_combination`.
+
 - Selected flow: Off-spec stainless-steel-filament polyester yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground rejected mass not returned as documented rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted metallized yarn from `metal_filament_combination`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_combination_batch`
 - Sources:
@@ -286,10 +312,10 @@ Rejected combined yarn leaves the process as one separately weighed waste stream
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_metal_coating_batch` | `metal_coating` | substrate input, aluminium input, accepted output, reject output, and rework | batch material record | batch_id; substrate_item; substrate_mass; aluminium_item; aluminium_issued_mass; aluminium_return_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. | kg | every batch | Representative continuous 12-month period or all batches in a shorter declared campaign | Every site included in the dataset | Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass. | Calibration certificate; signed batch record; material issue and return tickets; reject disposition; moisture-conditioning record. |
-| `cp_metal_coating_energy` | `metal_coating` | coating, inspection, and winding electricity | meter record | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | Read a route submeter; if shared, retain meter total and the physical allocation calculation. | kWh | every batch or meter interval | Same period and site coverage as material records | Every coating line included in the dataset | Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass. | Meter identification; calibration or utility reconciliation; operating log; allocation workbook. |
-| `cp_metal_combination_batch` | `metal_filament_combination` | base-yarn input, monofilament input, accepted output, reject output, and rework | batch material record | batch_id; base_yarn_item; base_yarn_mass; metal_monofilament_item; metal_monofilament_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. | kg | every batch | Representative continuous 12-month period or all batches in a shorter declared campaign | Every site included in the dataset | Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass. | Calibration certificate; signed batch record; issue and return tickets; reject disposition; moisture-conditioning record. |
-| `cp_metal_combination_energy` | `metal_filament_combination` | twisting, inspection, and winding electricity | meter record | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | Read a route submeter; if shared, retain meter total and the physical allocation calculation. | kWh | every batch or meter interval | Same period and site coverage as material records | Every combination line included in the dataset | Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass. | Meter identification; calibration or utility reconciliation; operating log; allocation workbook. |
+| `cp_metal_coating_batch` | `metal_coating` | substrate input, aluminium input, accepted output, reject output, and rework | batch material record | batch_id; substrate_item; substrate_mass; aluminium_item; aluminium_issued_mass; aluminium_return_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass. | kg | every batch | Representative continuous 12-month period or all batches in a shorter declared campaign | Every site included in the dataset | per 1 kg reference flow | Calibration certificate; signed batch record; material issue and return tickets; reject disposition; moisture-conditioning record. |
+| `cp_metal_coating_energy` | `metal_coating` | coating, inspection, and winding electricity | meter record | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | Read a route submeter; if shared, retain meter total and the physical allocation calculation. Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass. | kWh | every batch or meter interval | Same period and site coverage as material records | Every coating line included in the dataset | per 1 kg reference flow | Meter identification; calibration or utility reconciliation; operating log; allocation workbook. |
+| `cp_metal_combination_batch` | `metal_filament_combination` | base-yarn input, monofilament input, accepted output, reject output, and rework | batch material record | batch_id; base_yarn_item; base_yarn_mass; metal_monofilament_item; metal_monofilament_mass; accepted_net_dry_mass; reject_mass; rework_mass; moisture_condition | Calibrated scale records reconciled to issue, return, production, quality, and waste tickets. Sum non-overlapping batch records, keep rework internal, then normalize by accepted net dry mass. | kg | every batch | Representative continuous 12-month period or all batches in a shorter declared campaign | Every site included in the dataset | per 1 kg reference flow | Calibration certificate; signed batch record; issue and return tickets; reject disposition; moisture-conditioning record. |
+| `cp_metal_combination_energy` | `metal_filament_combination` | twisting, inspection, and winding electricity | meter record | meter_id; start_time; end_time; start_reading; end_reading; route_runtime; shared_meter_driver; batch_id | Read a route submeter; if shared, retain meter total and the physical allocation calculation. Subtract verified non-production loads when separately metered, allocate shared use by the declared physical driver, and normalize by accepted net dry mass. | kWh | every batch or meter interval | Same period and site coverage as material records | Every combination line included in the dataset | per 1 kg reference flow | Meter identification; calibration or utility reconciliation; operating log; allocation workbook. |
 
 ### Calculation Rules
 
@@ -299,6 +325,8 @@ Rejected combined yarn leaves the process as one separately weighed waste stream
 | `calc_metal_consumption` | Direct-coating metal input | net metal input = issued metal - verified clean metal return; do not subtract metal contained in waste that leaves the foreground boundary | issued metal mass; clean return mass | kg net metal input | `ec-pef-2021-2279` |
 | `calc_batch_mass_balance` | Each route and reporting period | mass-balance difference = total material inputs - accepted yarn output - measured material waste outputs - verified clean returns; investigate and disclose the residual rather than forcing it to zero | substrate and metal inputs; accepted output; waste outputs; clean returns | kg and percent of total material input | `ec-pef-2021-2279` |
 | `calc_metal_mass_fraction` | Reference product qualifier | metal mass fraction = measured metal mass in accepted yarn / accepted net dry yarn mass, using batch mass reconciliation or a documented product-composition test | accepted-product metal mass; accepted net dry yarn mass | kg metal/kg yarn | `repon-mikucioniene-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `metallized_yarn_output_coating` for direct metal deposition or plating and `metallized_yarn_output_combination` when metal filament is twisted or wrapped with the base yarn. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

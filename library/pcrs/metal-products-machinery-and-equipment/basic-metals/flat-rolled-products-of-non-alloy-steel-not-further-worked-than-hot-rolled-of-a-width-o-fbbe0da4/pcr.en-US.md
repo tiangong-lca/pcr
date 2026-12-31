@@ -37,11 +37,11 @@ Cold-rolled products, stainless steel, alloy steel, products narrower than 600 m
 | How much | 1 metric tonne (1,000 kg) net product mass, excluding packaging |
 | How well | Conforms to the declared steel grade and dimensional specification; delivery form, surface state, production route, recycled-input categories, and pickling/coating boundary are declared |
 | How long or cycle | One identified production campaign or a production-weighted period normally covering 12 consecutive months |
-| reference_flow_link | `ref_hot_rolled_non_alloy_steel` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product at the steelworks gate |
+| Reference amount | 1000 |
 | Reference product flow | Steel hot rolled coil `2126a80d-1cd0-46e4-8f30-341bd20a1d64` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,10 @@ Cold-rolled products, stainless steel, alloy steel, products narrower than 600 m
 The selected UUID is the default representative identity for production-mix hot-rolled coil because its verified Tiangong row is CPC 41211, uses Mass as its quantitative reference, and does not restrict the steelmaking route to one named technology. A plate or sheet data package shall use a verified plate-specific CPC 41211 product flow when available and shall not reuse the coil UUID merely to fill a required field. The narrower BF-route flow `4f1a1835-7b3b-11dd-ad8b-0800200c9a66` and the metadata-conflicted flow `ce3ac926-5d6f-4558-9edc-67179d93dde4` are candidates only, not defaults.
 
 When constructing a foreground data package, every item in `Required qualifiers` must appear in dataset metadata, the process description, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — `ref_hot_rolled_non_alloy_steel`
+
+Quantity basis — 1,000 kg net product at the steelworks gate
 
 ## 4. Measurement and Unit Rules
 
@@ -108,13 +112,15 @@ Normative boundary rules:
 
 Record ore-based metallics, hot metal, DRI/HBI, purchased scrap, ferro-materials, carbon sources, and fluxes used for the declared route. Keep external pre-consumer and post-consumer scrap separate from home scrap.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Route-specific metallic charge and reductant flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured receipts and stock-adjusted consumption attributable to slab production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_and_slab_supply`
 
@@ -122,13 +128,15 @@ Record ore-based metallics, hot metal, DRI/HBI, purchased scrap, ferro-materials
 
 Record purchased electricity, fuels, oxygen, steam, and other utilities, with internally generated process gases reported separately to prevent double counting.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Route-specific energy-carrier and utility flows; Tiangong UUIDs unresolved
 - Flow property / unit: Energy, mass, or volume / MJ, kWh, kg, or m3
 - Amount rule: metered use or reconciled site energy balance attributable to slab production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuels`
 
@@ -144,13 +152,15 @@ Record purchased electricity, fuels, oxygen, steam, and other utilities, with in
 
 Record qualifying non-alloy steel slab transferred to the hot-rolling line and retain grade, casting route, and batch or campaign linkage.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Non-alloy steel slab; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured cast slab transferred to hot rolling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_and_slab_supply`
 
@@ -158,13 +168,15 @@ Record qualifying non-alloy steel slab transferred to the hot-rolling line and r
 
 Record each exported co-product or recovered material separately with destination, quality, market demand, and allocation treatment; internally reused material remains an internal transfer.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Co-product-specific product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass or energy / kg or MJ
 - Amount rule: measured net export by co-product after internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproducts_and_recovery`
 
@@ -174,13 +186,15 @@ Record each exported co-product or recovered material separately with destinatio
 
 Record slags, dusts, sludges, spent refractories, and other residues by treatment destination after subtracting verified internal reuse or external recovery.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Residue-specific waste flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: weighed or reconciled net residue sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_and_waste`
 
@@ -190,13 +204,15 @@ Record slags, dusts, sludges, spent refractories, and other residues by treatmen
 
 Record measured or permitted direct releases to air and water at the point they cross the site boundary; do not substitute regulatory limits for measured inventory values.
 
+Source basis — per kg cast slab supplied to hot rolling.
+
 - Selected flow: Substance- and compartment-specific elementary flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from documented concentration and flow measurements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast slab supplied to hot rolling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 
@@ -210,13 +226,15 @@ Record measured or permitted direct releases to air and water at the point they 
 
 Record the slab mass entering the rolling line with grade, casting route, supplier or internal batch, route, and upstream dataset link.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Non-alloy steel slab; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured slab charged to the reheating or direct-charging line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_route_and_slab_supply`
 
@@ -224,13 +242,15 @@ Record the slab mass entering the rolling line with grade, casting route, suppli
 
 Record purchased fuels and internally generated process gases consumed by reheating, including measured quantity and net calorific value, with internal gas transfers reconciled once.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Fuel- and gas-specific product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Energy, mass, or volume / MJ, kg, or m3
 - Amount rule: metered or reconciled reheating-furnace consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuels`
 
@@ -238,13 +258,15 @@ Record purchased fuels and internally generated process gases consumed by reheat
 
 Record electricity for descaling pumps, stands, drives, cooling, coilers, cutting, extraction, water treatment, and attributable ancillary equipment.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Geography-specific electricity product flow; Tiangong UUID unresolved
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or documented allocation from a reconciled site meter hierarchy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuels`
 
@@ -252,13 +274,15 @@ Record electricity for descaling pumps, stands, drives, cooling, coilers, cuttin
 
 Record make-up and withdrawn water separately from recirculated water for descaling, roll cooling, strip or plate cooling, and scale transport.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Source-specific water product or elementary flow; Tiangong UUID unresolved
 - Flow property / unit: Volume / m3
 - Amount rule: metered withdrawal and make-up water; report recirculation separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
 
@@ -266,13 +290,15 @@ Record make-up and withdrawn water separately from recirculated water for descal
 
 Record lubricants, hydraulic fluids, roll consumption, water-treatment chemicals, and other material consumables that cross the system boundary.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Consumable-specific product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: stock-adjusted issued quantity attributable to the rolling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_and_packaging`
 
@@ -288,13 +314,15 @@ Record lubricants, hydraulic fluids, roll consumption, water-treatment chemicals
 
 Record the on-spec hot-rolled coil or plate intermediate leaving rolling and cooling before optional pickling or dispatch finishing.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Hot-rolled non-alloy steel intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured on-spec intermediate output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_and_output`
 
@@ -302,13 +330,15 @@ Record the on-spec hot-rolled coil or plate intermediate leaving rolling and coo
 
 Record crop scrap, cobbles, and mill scale as separate recovered material outputs when they have a verified internal or external recovery route; internal returns do not count as external recycled input.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Recovery-route-specific steel scrap or mill-scale product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured net quantity transferred to recovery after internal reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproducts_and_recovery`
 
@@ -318,13 +348,15 @@ Record crop scrap, cobbles, and mill scale as separate recovered material output
 
 Record non-recovered scale, sludge, spent lubricants, refractory or roll-shop wastes, and wastewater sent to on-site or off-site treatment by destination.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Treatment-route-specific waste and wastewater flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured net transfer to treatment after recovery and recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_and_waste`
 
@@ -334,13 +366,15 @@ Record non-recovered scale, sludge, spent lubricants, refractory or roll-shop wa
 
 Record direct air releases from reheating and mechanical operations and final water releases after treatment using substance- and compartment-specific flows.
 
+Source basis — per kg hot-rolled intermediate output.
+
 - Selected flow: Substance- and compartment-specific elementary flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from documented concentration and flow measurements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg hot-rolled intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 
@@ -354,13 +388,15 @@ Record direct air releases from reheating and mechanical operations and final wa
 
 Record the hot-rolled product entering the pickling line and link it to its rolling batch and surface state.
 
+Source basis — per kg pickled hot-rolled product.
+
 - Selected flow: Hot-rolled non-alloy steel intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg pickled hot-rolled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_and_output`
 
@@ -368,13 +404,15 @@ Record the hot-rolled product entering the pickling line and link it to its roll
 
 Record acid by type and concentration, inhibitors, rinse water, neutralisation chemicals, temporary oil, electricity, steam, and fuel used by the pickling line.
 
+Source basis — per kg pickled hot-rolled product.
+
 - Selected flow: Material-, water-, and energy-specific product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass, volume, or energy / kg, m3, kWh, or MJ
 - Amount rule: metered use and stock-adjusted consumption attributable to pickled output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg pickled hot-rolled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_operation`
 
@@ -390,13 +428,15 @@ Record acid by type and concentration, inhibitors, rinse water, neutralisation c
 
 Record the on-spec pickled or pickled-and-oiled uncoated hot-rolled product leaving the line.
 
+Source basis — per kg pickled hot-rolled product.
+
 - Selected flow: Pickled hot-rolled non-alloy steel; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured on-spec product leaving pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg pickled hot-rolled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_and_output`
 
@@ -406,13 +446,15 @@ Record the on-spec pickled or pickled-and-oiled uncoated hot-rolled product leav
 
 Record regenerated or exported spent acid, neutralisation sludge, scale, rinse-water purge, and other wastes separately by recovery or treatment route.
 
+Source basis — per kg pickled hot-rolled product.
+
 - Selected flow: Treatment-route-specific pickling waste flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: measured net waste and wastewater leaving the pickling system after internal recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg pickled hot-rolled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_operation`
 
@@ -422,13 +464,15 @@ Record regenerated or exported spent acid, neutralisation sludge, scale, rinse-w
 
 Record acid mist and other direct releases to air and final treated releases to water where they cross the site boundary.
 
+Source basis — per kg pickled hot-rolled product.
+
 - Selected flow: Substance- and compartment-specific elementary flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from documented concentration and flow measurements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg pickled hot-rolled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 
@@ -442,12 +486,14 @@ Record acid mist and other direct releases to air and final treated releases to 
 
 Record as-rolled or pickled product entering final inspection and dispatch preparation with batch linkage preserved.
 
+Source basis — per 1,000 kg net dispatched product.
+
 - Selected flow: Hot-rolled non-alloy steel intermediate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering dispatch finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dispatched product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_identity_and_output`
@@ -456,12 +502,14 @@ Record as-rolled or pickled product entering final inspection and dispatch prepa
 
 Record straps, wrappers, edge protectors, pallets, and other packaging that accompanies the product, separately from net product mass.
 
+Source basis — per 1,000 kg net dispatched product.
+
 - Selected flow: Packaging-material-specific product flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured or stock-adjusted packaging issued to qualifying shipments
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dispatched product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_materials_and_packaging`
@@ -478,12 +526,14 @@ Record straps, wrappers, edge protectors, pallets, and other packaging that acco
 
 Record the final net mass released at the steelworks gate and retain all required product and route qualifiers. Coil uses the selected representative UUID; sheet or plate requires a verified state-matching flow.
 
+Output measurement — exactly 1,000 kg net qualifying product per reference flow.
+
 - Selected flow: Steel hot rolled coil `2126a80d-1cd0-46e4-8f30-341bd20a1d64`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg net qualifying product per reference flow
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -491,12 +541,14 @@ Record the final net mass released at the steelworks gate and retain all require
 
 Record trimming and crop scrap by internal return or external recovery destination without counting internal return as external recycled input.
 
+Source basis — per 1,000 kg net dispatched product.
+
 - Selected flow: Recovery-route-specific steel scrap flow; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured net scrap transferred from finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dispatched product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproducts_and_recovery`
@@ -507,12 +559,14 @@ Record trimming and crop scrap by internal return or external recovery destinati
 
 Record non-recovered edge material, rejected packaging, and other dispatch waste by treatment destination.
 
+Source basis — per 1,000 kg net dispatched product.
+
 - Selected flow: Treatment-route-specific waste flows; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured net waste sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dispatched product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_and_waste`
@@ -535,15 +589,15 @@ Record non-recovered edge material, rejected packaging, and other dispatch waste
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_product_identity_and_output` | `p_hot_rolling`; `p_pickling`; `p_finishing_dispatch` | product identity and output | production, laboratory, inspection, and dispatch records | grade/specification; heat/batch; width; thickness; coil/plate; surface state; edge condition; pickling; oiling; coating status; gross mass; packaging mass; net product mass | Reconcile certified scales, production execution records, inspection certificates, and dispatch records. | kg; mm | per batch and shipment; monthly reconciliation | normally 12 consecutive months | each included rolling, pickling, and finishing line | Sum conforming net output by declared product state; keep off-grade, rework, and scrap separate. | scale calibration, inspection certificate, batch genealogy, and dispatch reconciliation |
-| `cp_route_and_slab_supply` | `p_slab_supply`; `p_hot_rolling` | route, recycled input, and slab supply | purchasing, melt-shop, casting, supplier, and transfer records | steelmaking route; casting route; slab grade; slab mass; supplier; external pre-consumer scrap; external post-consumer scrap; home scrap; DRI/HBI; hot metal; upstream dataset id | Reconcile receipts, stock changes, melt-shop charge sheets, casting records, internal transfers, and supplier declarations. | kg; % by mass | per heat or batch; monthly reconciliation | normally 12 consecutive months | all sites and suppliers feeding included output | Attribute slab and charge records by traceable heat/batch or documented production-weighted route mix. | weighbridge and inventory reconciliation, charge sheets, supplier evidence, and route-share calculation |
-| `cp_energy_and_fuels` | `p_slab_supply`; `p_hot_rolling`; `p_pickling` | purchased and internally transferred energy | meters, invoices, fuel analyses, and gas-balance records | electricity; fuel quantity; steam; oxygen; process-gas generation and use; net calorific value; meter hierarchy; allocation driver | Read calibrated meters and invoices and reconcile internal gas and steam transfers to the site energy balance. | kWh; MJ; kg; m3 | continuous or per batch; monthly close | normally 12 consecutive months | each included process and shared utility | Sum measured use; assign direct meters first and allocate residual shared use with the declared physical driver. | calibration records, invoices, fuel certificates, and energy-balance closure |
-| `cp_water_balance` | `p_hot_rolling`; `p_pickling` | withdrawal, make-up, recirculation, and discharge | flow meters, water treatment logs, and discharge records | source; withdrawal; make-up; recirculation; evaporation; blowdown; discharge; destination | Reconcile calibrated source, process-loop, and final-discharge meters. | m3 | continuous or daily; monthly close | normally 12 consecutive months | each included water circuit and final discharge point | Report gross withdrawal, make-up, recirculation, and final discharge separately; allocate shared loops by measured make-up or another documented physical driver. | meter calibration, water-balance closure, and treatment/discharge logs |
-| `cp_materials_and_packaging` | `p_hot_rolling`; `p_finishing_dispatch` | rolling consumables and dispatch packaging | purchasing, stores, issue, and stock records | material identity; opening stock; receipts; closing stock; issued quantity; return; product assignment | Use stock-adjusted consumption and shipment-specific packaging records where available. | kg | per issue or shipment; monthly close | normally 12 consecutive months | each included process and dispatch operation | Opening stock plus receipts minus closing stock and documented returns, assigned first by direct issue. | inventory reconciliation, issue ticket, and packaging specification |
-| `cp_pickling_operation` | `p_pickling` | pickling materials, recovery, energy, water, and wastes | bath analysis, meters, production logs, acid regeneration, waste, and treatment records | acid type/concentration; inhibitor; rinse water; energy; oil; input mass; output mass; spent acid; regenerated acid; sludge; wastewater; emission monitoring | Reconcile bath additions and withdrawals, meters, line production, acid recovery, and waste manifests. | kg; m3; kWh; MJ | per batch or continuous line; monthly close | normally 12 consecutive months | every included pickling and acid-recovery line | Normalize only to pickled output and preserve regenerated acid as an internal loop or verified external recovery. | bath laboratory results, meter calibration, mass balance, and waste manifests |
-| `cp_mass_outputs_and_waste` | `p_slab_supply`; `p_hot_rolling`; `p_finishing_dispatch` | product, scrap, scale, sludge, and waste destinations | scales, production logs, transfer tickets, and waste manifests | input mass; product mass; crop scrap; cobbles; mill scale; sludge; off-grade; rework; waste mass; recovery/treatment destination | Reconcile process and site mass balances with calibrated scales and verified transfer records. | kg | per batch where available; monthly close | normally 12 consecutive months | each included process and treatment boundary | Keep internal return, external recovery, treatment, disposal, and stock change separate; investigate unexplained imbalance. | scale calibration, transfer ticket, waste manifest, and signed balance review |
-| `cp_coproducts_and_recovery` | `p_slab_supply`; `p_hot_rolling`; `p_finishing_dispatch` | co-products and recovered materials | scales, sales/transfer records, specifications, and destination evidence | material; mass; quality; internal use; external use; destination; market demand; substituted function; allocation method | Verify net export after internal reuse and retain evidence of the receiving function or treatment. | kg; MJ | per transfer; monthly close | normally 12 consecutive months | site boundary and each receiving route | Net internal transfers before reporting export; keep each material and destination separate. | weighbridge record, specification, contract or transfer evidence, and allocation review |
-| `cp_direct_emissions` | `p_slab_supply`; `p_hot_rolling`; `p_pickling` | direct releases to air and water | continuous monitors, periodic tests, wastewater analyses, and flow meters | substance; compartment; concentration; flow; operating time; test method; detection limit; treatment status | Use applicable continuous or periodic monitoring and calculate mass release from documented concentration and flow data. | kg; mg/Nm3; mg/L; Nm3; m3 | continuous or permit-defined periodic frequency | same production period as activity data | every included emission point and final discharge point | Integrate or multiply matched concentration and flow over the operating period; retain non-detect treatment and uncertainty. | calibration, accredited test report, laboratory result, and calculation trace |
+| `cp_product_identity_and_output` | `p_hot_rolling`; `p_pickling`; `p_finishing_dispatch` | product identity and output | production, laboratory, inspection, and dispatch records | grade/specification; heat/batch; width; thickness; coil/plate; surface state; edge condition; pickling; oiling; coating status; gross mass; packaging mass; net product mass | Reconcile certified scales, production execution records, inspection certificates, and dispatch records. Sum conforming net output by declared product state; keep off-grade, rework, and scrap separate. | kg; mm | per batch and shipment; monthly reconciliation | normally 12 consecutive months | each included rolling, pickling, and finishing line | per 1000 kg reference flow | scale calibration, inspection certificate, batch genealogy, and dispatch reconciliation |
+| `cp_route_and_slab_supply` | `p_slab_supply`; `p_hot_rolling` | route, recycled input, and slab supply | purchasing, melt-shop, casting, supplier, and transfer records | steelmaking route; casting route; slab grade; slab mass; supplier; external pre-consumer scrap; external post-consumer scrap; home scrap; DRI/HBI; hot metal; upstream dataset id | Reconcile receipts, stock changes, melt-shop charge sheets, casting records, internal transfers, and supplier declarations. Attribute slab and charge records by traceable heat/batch or documented production-weighted route mix. | kg; % by mass | per heat or batch; monthly reconciliation | normally 12 consecutive months | all sites and suppliers feeding included output | per 1000 kg reference flow | weighbridge and inventory reconciliation, charge sheets, supplier evidence, and route-share calculation |
+| `cp_energy_and_fuels` | `p_slab_supply`; `p_hot_rolling`; `p_pickling` | purchased and internally transferred energy | meters, invoices, fuel analyses, and gas-balance records | electricity; fuel quantity; steam; oxygen; process-gas generation and use; net calorific value; meter hierarchy; allocation driver | Read calibrated meters and invoices and reconcile internal gas and steam transfers to the site energy balance. Sum measured use; assign direct meters first and allocate residual shared use with the declared physical driver. | kWh; MJ; kg; m3 | continuous or per batch; monthly close | normally 12 consecutive months | each included process and shared utility | per 1000 kg reference flow | calibration records, invoices, fuel certificates, and energy-balance closure |
+| `cp_water_balance` | `p_hot_rolling`; `p_pickling` | withdrawal, make-up, recirculation, and discharge | flow meters, water treatment logs, and discharge records | source; withdrawal; make-up; recirculation; evaporation; blowdown; discharge; destination | Reconcile calibrated source, process-loop, and final-discharge meters. Report gross withdrawal, make-up, recirculation, and final discharge separately; allocate shared loops by measured make-up or another documented physical driver. | m3 | continuous or daily; monthly close | normally 12 consecutive months | each included water circuit and final discharge point | per 1000 kg reference flow | meter calibration, water-balance closure, and treatment/discharge logs |
+| `cp_materials_and_packaging` | `p_hot_rolling`; `p_finishing_dispatch` | rolling consumables and dispatch packaging | purchasing, stores, issue, and stock records | material identity; opening stock; receipts; closing stock; issued quantity; return; product assignment | Use stock-adjusted consumption and shipment-specific packaging records where available. Opening stock plus receipts minus closing stock and documented returns, assigned first by direct issue. | kg | per issue or shipment; monthly close | normally 12 consecutive months | each included process and dispatch operation | per 1000 kg reference flow | inventory reconciliation, issue ticket, and packaging specification |
+| `cp_pickling_operation` | `p_pickling` | pickling materials, recovery, energy, water, and wastes | bath analysis, meters, production logs, acid regeneration, waste, and treatment records | acid type/concentration; inhibitor; rinse water; energy; oil; input mass; output mass; spent acid; regenerated acid; sludge; wastewater; emission monitoring | Reconcile bath additions and withdrawals, meters, line production, acid recovery, and waste manifests. Normalize only to pickled output and preserve regenerated acid as an internal loop or verified external recovery. | kg; m3; kWh; MJ | per batch or continuous line; monthly close | normally 12 consecutive months | every included pickling and acid-recovery line | per 1000 kg reference flow | bath laboratory results, meter calibration, mass balance, and waste manifests |
+| `cp_mass_outputs_and_waste` | `p_slab_supply`; `p_hot_rolling`; `p_finishing_dispatch` | product, scrap, scale, sludge, and waste destinations | scales, production logs, transfer tickets, and waste manifests | input mass; product mass; crop scrap; cobbles; mill scale; sludge; off-grade; rework; waste mass; recovery/treatment destination | Reconcile process and site mass balances with calibrated scales and verified transfer records. Keep internal return, external recovery, treatment, disposal, and stock change separate; investigate unexplained imbalance. | kg | per batch where available; monthly close | normally 12 consecutive months | each included process and treatment boundary | per 1000 kg reference flow | scale calibration, transfer ticket, waste manifest, and signed balance review |
+| `cp_coproducts_and_recovery` | `p_slab_supply`; `p_hot_rolling`; `p_finishing_dispatch` | co-products and recovered materials | scales, sales/transfer records, specifications, and destination evidence | material; mass; quality; internal use; external use; destination; market demand; substituted function; allocation method | Verify net export after internal reuse and retain evidence of the receiving function or treatment. Net internal transfers before reporting export; keep each material and destination separate. | kg; MJ | per transfer; monthly close | normally 12 consecutive months | site boundary and each receiving route | per 1000 kg reference flow | weighbridge record, specification, contract or transfer evidence, and allocation review |
+| `cp_direct_emissions` | `p_slab_supply`; `p_hot_rolling`; `p_pickling` | direct releases to air and water | continuous monitors, periodic tests, wastewater analyses, and flow meters | substance; compartment; concentration; flow; operating time; test method; detection limit; treatment status | Use applicable continuous or periodic monitoring and calculate mass release from documented concentration and flow data. Integrate or multiply matched concentration and flow over the operating period; retain non-detect treatment and uncertainty. | kg; mg/Nm3; mg/L; Nm3; m3 | continuous or permit-defined periodic frequency | same production period as activity data | every included emission point and final discharge point | per 1000 kg reference flow | calibration, accredited test report, laboratory result, and calculation trace |
 
 ### Calculation Rules
 
@@ -555,6 +609,7 @@ Record non-recovered edge material, rejected packaging, and other dispatch waste
 | `calc_recycled_input` | steel route disclosure | external recycled-input share = (external pre-consumer scrap + external post-consumer scrap) / total metallic charge × 100; report home scrap separately and state any alternative governing method | external pre-consumer scrap; external post-consumer scrap; total metallic charge; home scrap | % by mass and category disclosure | `worldsteel-lci-methodology-2017` |
 | `calc_energy_conversion` | fuels and process gases | energy = measured mass or standard volume × documented net calorific value; reconcile internal generation and consumption once | fuel or gas quantity; net calorific value; internal transfer balance | MJ attributable energy | `worldsteel-lci-methodology-2017` |
 | `calc_direct_release` | monitored emissions | mass release = matched concentration × normalized dry or wet gas flow, or concentration × water discharge volume, with unit conversion and operating time documented | concentration; flow or discharge volume; operating time; measurement basis | kg substance released | `eu-jrc-fmp-bref-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

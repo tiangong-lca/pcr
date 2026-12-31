@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link provider datasets for hot-rolled strip, each acid or chemical, water, alternating-current electricity, natural gas, atmosphere gas and other purchased product input"
   disclosure: "Declare site, geography, period, steel grade, product form, actual route, excluded operations, internal-loop accounting, treatment boundary and any same-category input"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Flat-rolled products of non-alloy steel, not further worked than cold-rolled, width less than 600 mm"
     uuid: ""
@@ -152,13 +152,13 @@ process_inventory:
           name: "Hot-rolled non-alloy steel strip"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the hot-rolled non-alloy steel strip entering the foreground line before scale removal. Preserve its actual as-received width class because the finished product may be rolled as narrow strip or slit from wider strip."
+          description: "Record the hot-rolled non-alloy steel strip entering the foreground line before scale removal. Preserve its actual as-received width class because the finished product may be rolled as narrow strip or slit from wider strip. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured net input mass from calibrated receiving or line scales, excluding packaging; retain the as-received width, thickness and hot-rolled product state"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -171,13 +171,13 @@ process_inventory:
           name: "Hydrochloric acid solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record hydrochloric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state."
+          description: "Record hydrochloric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured delivered or tank-balance mass of solution and separately recorded mass fraction; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -190,13 +190,13 @@ process_inventory:
           name: "Sulfuric acid solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record sulfuric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state."
+          description: "Record sulfuric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured delivered or tank-balance mass of solution and separately recorded mass fraction; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,13 +211,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record supplied water crossing the process boundary for rinsing pickled strip."
+          description: "Record supplied water crossing the process boundary for rinsing pickled strip. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "convert metered make-up volume allocated to the pickling line to kg using the measured or supplier-declared density at recorded reference conditions; retain volume, density and conditions"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,13 +232,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record alternating-current electricity delivered to pickling, strip handling, pumps and associated line equipment."
+          description: "Record alternating-current electricity delivered to pickling, strip handling, pumps and associated line equipment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -257,13 +257,13 @@ process_inventory:
           name: "Pickled hot-rolled non-alloy steel strip"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the cleaned strip passed from pickling to cold rolling as a foreground internal intermediate."
+          description: "Record the cleaned strip passed from pickling to cold rolling as a foreground internal intermediate. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage net mass after pickling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -277,13 +277,13 @@ process_inventory:
           name: "Spent hydrochloric pickling liquor"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separately the spent hydrochloric liquor transferred to regeneration, treatment or off-site management."
+          description: "Record separately the spent hydrochloric liquor transferred to regeneration, treatment or off-site management. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured transfer mass with route and acid concentration recorded; not applicable when the hydrochloric route is absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -296,13 +296,13 @@ process_inventory:
           name: "Spent sulfuric pickling liquor"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separately the spent sulfuric liquor transferred to regeneration, treatment or off-site management."
+          description: "Record separately the spent sulfuric liquor transferred to regeneration, treatment or off-site management. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured transfer mass with route and acid concentration recorded; not applicable when the sulfuric route is absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -315,13 +315,13 @@ process_inventory:
           name: "Iron-bearing pickling wastewater-treatment sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record iron-bearing sludge removed from treatment of pickling baths or acidic wastewater."
+          description: "Record iron-bearing sludge removed from treatment of pickling baths or acidic wastewater. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured wet mass with dry-solids fraction and destination recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -334,13 +334,13 @@ process_inventory:
           name: "Acidic wastewater from pickling rinse"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record the specific acidic rinse-water stream discharged to on-site or off-site treatment."
+          description: "Record the specific acidic rinse-water stream discharged to on-site or off-site treatment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered or water-balance volume with pH, treatment state and destination recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -356,13 +356,13 @@ process_inventory:
           flow_ref:
             uuid: "fe0acd60-3ddc-11dd-aab0-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record measured hydrogen chloride released after abatement to the applicable air compartment."
+          description: "Record measured hydrogen chloride released after abatement to the applicable air compartment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "stack measurement or validated emission calculation for hydrogen chloride only; not applicable when demonstrably absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -379,13 +379,13 @@ process_inventory:
           name: "Pickled hot-rolled non-alloy steel strip"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the pickled non-alloy steel strip entering the cold mill as the mass-balance counterpart of the prior intermediate."
+          description: "Record the pickled non-alloy steel strip entering the cold mill as the mass-balance counterpart of the prior intermediate. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage net mass entering the cold mill"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -398,13 +398,13 @@ process_inventory:
           name: "Water-miscible cold-rolling lubricant concentrate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the water-miscible mineral-oil lubricant concentrate added to the cold-rolling emulsion circuit."
+          description: "Record the water-miscible mineral-oil lubricant concentrate added to the cold-rolling emulsion circuit. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured make-up concentrate mass from issue or tank-balance records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -419,13 +419,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record supplied water added to the cold-rolling emulsion circuit."
+          description: "Record supplied water added to the cold-rolling emulsion circuit. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "convert metered or batch-record make-up volume to kg using the measured or supplier-declared density at recorded reference conditions; retain volume, density and conditions"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -440,13 +440,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record alternating-current electricity delivered to mill drives, pumps, strip handling and cold-rolling auxiliaries."
+          description: "Record alternating-current electricity delivered to mill drives, pumps, strip handling and cold-rolling auxiliaries. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -465,13 +465,13 @@ process_inventory:
           name: "Cold-rolled non-alloy steel strip intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record cold-rolled non-alloy steel strip leaving the reduction mill before any declared post-rolling treatment."
+          description: "Record cold-rolled non-alloy steel strip leaving the reduction mill before any declared post-rolling treatment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage net mass after cold rolling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -485,13 +485,13 @@ process_inventory:
           name: "Spent water-oil cold-rolling emulsion"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent water-oil emulsion removed from the rolling circuit for treatment or off-site management."
+          description: "Record spent water-oil emulsion removed from the rolling circuit for treatment or off-site management. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured removed mass with water fraction, treatment state and destination recorded"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -505,13 +505,13 @@ process_inventory:
           name: "Mineral-oil aerosol"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record mineral-oil aerosol released after extraction and abatement to the applicable air compartment."
+          description: "Record mineral-oil aerosol released after extraction and abatement to the applicable air compartment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "stack measurement or validated emission calculation for mineral-oil aerosol only"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -528,13 +528,13 @@ process_inventory:
           name: "Cold-rolled non-alloy steel strip intermediate for annealing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record cold-rolled strip entering annealing when the declared product specification requires post-rolling heat treatment."
+          description: "Record cold-rolled strip entering annealing when the declared product specification requires post-rolling heat treatment. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage mass; not applicable for products delivered without annealing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -549,13 +549,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3; unit group Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66"
-          description: "Record gaseous natural gas delivered to the annealing furnace when that fuel route is used."
+          description: "Record gaseous natural gas delivered to the annealing furnace when that fuel route is used. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered gas volume with temperature and absolute pressure reference conditions retained; not applicable for non-gas-fired annealing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -570,13 +570,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ; unit group Units of energy 93a60a57-a3c8-11da-a746-0800200c9a66"
-          description: "Record alternating-current electricity delivered to annealing furnaces, atmosphere systems, fans and strip handling."
+          description: "Record alternating-current electricity delivered to annealing furnaces, atmosphere systems, fans and strip handling. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -591,13 +591,13 @@ process_inventory:
           flow_ref:
             uuid: "96ba4c16-fd7c-424e-b318-d87484d3d7c0"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3; unit group Units of volume 93a60a57-a3c8-12da-a746-0800200c9a66"
-          description: "Record industrial nitrogen supplied to the annealing atmosphere only when used."
+          description: "Record industrial nitrogen supplied to the annealing atmosphere only when used. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered or supplier-record volume with reference conditions and purity recorded; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -610,13 +610,13 @@ process_inventory:
           name: "Industrial hydrogen gas"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record industrial hydrogen supplied to the annealing atmosphere only when used."
+          description: "Record industrial hydrogen supplied to the annealing atmosphere only when used. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "metered or supplier-record volume with reference conditions and purity recorded; not applicable when absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -635,13 +635,13 @@ process_inventory:
           name: "Annealed cold-rolled non-alloy steel strip intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record annealed non-alloy steel strip transferred to finishing when annealing is included."
+          description: "Record annealed non-alloy steel strip transferred to finishing when annealing is included. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage net mass after annealing; not applicable when annealing is absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -659,13 +659,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record direct fossil carbon dioxide from combustion of natural gas in the annealing furnace."
+          description: "Record direct fossil carbon dioxide from combustion of natural gas in the annealing furnace. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "continuous or periodic stack measurement, or fuel-carbon balance using the measured furnace fuel; not applicable when no fossil fuel is combusted"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -678,13 +678,13 @@ process_inventory:
           name: "Nitrogen monoxide"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen monoxide released after furnace abatement as its own chemical species."
+          description: "Record nitrogen monoxide released after furnace abatement as its own chemical species. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "stack measurement or validated species-resolved emission calculation; not applicable when demonstrably absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -697,13 +697,13 @@ process_inventory:
           name: "Nitrogen dioxide"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record nitrogen dioxide released after furnace abatement separately from nitrogen monoxide."
+          description: "Record nitrogen dioxide released after furnace abatement separately from nitrogen monoxide. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "stack measurement or validated species-resolved emission calculation; not applicable when demonstrably absent"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -720,13 +720,13 @@ process_inventory:
           name: "Cold-rolled non-alloy steel strip intermediate for finishing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the cold-rolled or annealed strip entering final inspection, tempering when applicable, slitting, trimming and oiling."
+          description: "Record the cold-rolled or annealed strip entering final inspection, tempering when applicable, slitting, trimming and oiling. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured or reconciled interstage mass entering finishing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -739,13 +739,13 @@ process_inventory:
           name: "Anticorrosive steel-strip protective oil"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record one specified anticorrosive oil or pre-lubricant applied to the finished strip when required by the product specification."
+          description: "Record one specified anticorrosive oil or pre-lubricant applied to the finished strip when required by the product specification. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured oil consumption assigned to conforming product; not applicable for unoiled product"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -764,13 +764,13 @@ process_inventory:
           name: "Flat-rolled products of non-alloy steel, not further worked than cold-rolled, width less than 600 mm"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only conforming non-alloy steel flat-rolled product whose finished width is below 600 mm and whose declared state satisfies this PCR."
+          description: "Record only conforming non-alloy steel flat-rolled product whose finished width is below 600 mm and whose declared state satisfies this PCR. Output measurement — measured net conforming product mass at the factory gate, excluding packaging. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
-            expression: "measured net conforming product mass at the factory gate, excluding packaging"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -784,13 +784,13 @@ process_inventory:
           name: "Ferrous edge-trim scrap from cold-rolled non-alloy steel"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record segregated ferrous edge-trim scrap leaving finishing for recycling or other management."
+          description: "Record segregated ferrous edge-trim scrap leaving finishing for recycling or other management. Source basis — per 1,000 kg net reference product at the factory gate."
           amount:
             expression: "measured scrap mass with destination and any internal return recorded; not applicable when no trimming scrap leaves the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net reference product at the factory gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -830,120 +830,120 @@ dataset_production:
       flow_role: "steel inputs, intermediates, product and scrap"
       record_type: "scale and production record"
       raw_fields: "timestamp, batch or coil id, flow role, gross mass, tare, net mass, grade, width, disposition"
-      collection_method: "Reconcile calibrated scale records by coil or batch and reporting period."
+      collection_method: "Reconcile calibrated scale records by coil or batch and reporting period. Sum net mass by row, then normalize after allocation."
       unit: "kg"
       frequency: "each coil or batch"
       temporal_coverage: "same representative production period"
       site_scope: "all included lines at one declared site"
-      aggregation_rule: "Sum net mass by row, then normalize after allocation."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration certificate, batch trace and signed mass-balance reconciliation"
     - protocol_id: cp_pickling_chemicals
       process_id: "chemical_pickling"
       flow_role: "hydrochloric or sulfuric acid input"
       record_type: "delivery, tank and batch record"
       raw_fields: "chemical identity, concentration, delivered mass, opening stock, closing stock, return, route"
-      collection_method: "Reconcile purchases and tank inventory; keep each acid separate."
+      collection_method: "Reconcile purchases and tank inventory; keep each acid separate. opening plus receipts minus closing minus documented transfers"
       unit: "kg solution"
       frequency: "each delivery and monthly stocktake"
       temporal_coverage: "same representative production period"
       site_scope: "included pickling line and storage"
-      aggregation_rule: "opening plus receipts minus closing minus documented transfers"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification, weigh ticket and tank calibration"
     - protocol_id: cp_process_water
       process_id: "chemical_pickling_and_cold_rolling"
       flow_role: "rinse or make-up water"
       record_type: "meter and batch record"
       raw_fields: "meter id, opening reading, closing reading, batch addition, purpose, water density, density temperature and reference conditions"
-      collection_method: "Read submeter or reconcile documented batch additions; separate recirculation from make-up; convert net volume to mass using measured or supplier-declared density."
+      collection_method: "Read submeter or reconcile documented batch additions; separate recirculation from make-up; convert net volume to mass using measured or supplier-declared density. Sum the converted make-up mass by row while retaining raw volume and density records."
       unit: "m3 and kg"
       frequency: "shift or batch"
       temporal_coverage: "same representative production period"
       site_scope: "included process water users"
-      aggregation_rule: "Sum the converted make-up mass by row while retaining raw volume and density records."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, density evidence and water-balance closure"
     - protocol_id: cp_electricity_meters
       process_id: "chemical_pickling_cold_rolling_and_annealing"
       flow_role: "alternating-current electricity"
       record_type: "meter and operating log"
       raw_fields: "meter id, opening kWh, closing kWh, process runtime, load, downtime"
-      collection_method: "Use submeter readings; where shared, apply allocation_rule_2."
+      collection_method: "Use submeter readings; where shared, apply allocation_rule_2. Sum kWh, allocate if needed, multiply by 3.6 and normalize."
       unit: "kWh and MJ"
       frequency: "shift or meter interval"
       temporal_coverage: "same representative production period"
       site_scope: "included line equipment and auxiliaries"
-      aggregation_rule: "Sum kWh, allocate if needed, multiply by 3.6 and normalize."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, interval export and allocation worksheet"
     - protocol_id: cp_pickling_residuals
       process_id: "chemical_pickling"
       flow_role: "spent liquor, sludge and acidic wastewater"
       record_type: "transfer, tank, scale and treatment record"
       raw_fields: "stream id, mass or volume, concentration, dry solids, pH, treatment state, destination"
-      collection_method: "Measure each chemically distinct stream at transfer or treatment boundary."
+      collection_method: "Measure each chemically distinct stream at transfer or treatment boundary. Sum each row separately; never combine acid routes."
       unit: "kg or m3"
       frequency: "each transfer and monthly reconciliation"
       temporal_coverage: "same representative production period"
       site_scope: "included pickling and attributable treatment"
-      aggregation_rule: "Sum each row separately; never combine acid routes."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "manifest, laboratory result and treatment log"
     - protocol_id: cp_rolling_fluids
       process_id: "cold_rolling"
       flow_role: "lubricant make-up and spent emulsion"
       record_type: "issue, tank and treatment record"
       raw_fields: "product id, mass, water fraction, opening stock, closing stock, removal, destination"
-      collection_method: "Reconcile lubricant stock and measured removed emulsion separately."
+      collection_method: "Reconcile lubricant stock and measured removed emulsion separately. Sum make-up and removed quantities by row."
       unit: "kg"
       frequency: "batch and monthly stocktake"
       temporal_coverage: "same representative production period"
       site_scope: "cold mill emulsion circuit"
-      aggregation_rule: "Sum make-up and removed quantities by row."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "product specification, stock ledger and waste manifest"
     - protocol_id: cp_annealing_fuels
       process_id: "annealing"
       flow_role: "gaseous natural gas"
       record_type: "custody meter record"
       raw_fields: "meter id, volume, temperature, pressure, moisture basis, fuel period"
-      collection_method: "Read dedicated or allocated fuel meter and preserve reference conditions."
+      collection_method: "Read dedicated or allocated fuel meter and preserve reference conditions. Sum condition-consistent volume and normalize."
       unit: "m3"
       frequency: "meter interval"
       temporal_coverage: "same representative production period"
       site_scope: "included gas-fired furnace"
-      aggregation_rule: "Sum condition-consistent volume and normalize."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration and fuel invoice reconciliation"
     - protocol_id: cp_annealing_atmosphere
       process_id: "annealing"
       flow_role: "nitrogen or hydrogen atmosphere gas"
       record_type: "flowmeter and supplier record"
       raw_fields: "gas identity, purity, volume, temperature, pressure, batch or interval"
-      collection_method: "Measure each gas separately and preserve supply state and standard conditions."
+      collection_method: "Measure each gas separately and preserve supply state and standard conditions. Sum each gas separately and normalize."
       unit: "m3"
       frequency: "batch or meter interval"
       temporal_coverage: "same representative production period"
       site_scope: "included atmosphere system"
-      aggregation_rule: "Sum each gas separately and normalize."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "flowmeter calibration and supplier certificate"
     - protocol_id: cp_stack_emissions
       process_id: "chemical_pickling_cold_rolling_and_annealing"
       flow_role: "one specified air pollutant"
       record_type: "stack test, continuous monitor or calculation record"
       raw_fields: "species, concentration, flow, time, moisture, oxygen correction, abatement state, method"
-      collection_method: "Determine each chemical species separately using a documented measurement or validated calculation."
+      collection_method: "Determine each chemical species separately using a documented measurement or validated calculation. Integrate mass over represented operation and normalize."
       unit: "kg"
       frequency: "campaign or continuous interval"
       temporal_coverage: "representative operating conditions within the production period"
       site_scope: "included exhaust points after abatement"
-      aggregation_rule: "Integrate mass over represented operation and normalize."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "test report, monitor QA record or calculation with inputs"
     - protocol_id: cp_finishing_oil
       process_id: "finishing"
       flow_role: "protective oil input"
       record_type: "issue and applicator record"
       raw_fields: "oil product, mass issued, opening stock, closing stock, coil ids, oiling setting"
-      collection_method: "Reconcile oil stock to oiled conforming coils; do not assign to unoiled product."
+      collection_method: "Reconcile oil stock to oiled conforming coils; do not assign to unoiled product. Sum oil assigned to represented coils and normalize."
       unit: "kg"
       frequency: "coil or batch"
       temporal_coverage: "same representative production period"
       site_scope: "included finishing line"
-      aggregation_rule: "Sum oil assigned to represented coils and normalize."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "product specification, stock record and coil trace"
   calculation_rules:
     - id: calculation_rule_1
@@ -1074,18 +1074,18 @@ data_sources:
     used_for: "Cold-rolling process sequence, chemical pickling, cold reduction, annealing, tempering, finishing, slitting, oil and water circuits, wastes and direct-emission collection scope"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:98af9cdfe4de6f8732d7ca1638624287dae261390f9b7404423fca30f585f77d"
+  source_sha256: "sha256:1d15175e72d808b61b45aec1d2bfdce5c0a2a9c2fcd8a75dda518d6b53000347"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5633"
+    - unit_id: "normative_5629"
       family: "system_boundary"
       span:
         start:
-          offset: 5633
+          offset: 5629
           line: 60
           column: 1
         end:
-          offset: 8621
+          offset: 8617
           line: 82
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins with receipt of hot-rolled non-alloy steel strip and ends with net conforming cold-rolled product after final width control at the factory gate. It includes chemical pickling, cold reduction, conditional annealing and atmosphere generation at the line, conditional tempering, finishing, slitting, direct utilities, direct emissions, on-site treatment attributable to these operations, and outgoing process wastes. Production of hot-rolled feed, purchased chemicals, electricity, gas and water is represented by linked upstream datasets. Customer transport, use, downstream fabrication and end-of-life are outside this gate-to-gate boundary.\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `system_boundary_rule_1` | Foreground start and end | Start at hot-rolled strip receipt and end at net conforming product after finishing and width verification; keep packaging outside the reference product mass. | `ec-jrc-fmp-bref-2022` |\n| `system_boundary_rule_2` | Conditional routes | Include annealing, atmosphere gases, tempering, slitting, protective oil and their exchanges only when actual production records show that operation for the represented product. | `ec-jrc-fmp-bref-2022` |\n| `system_boundary_rule_3` | Treatment and recycling loops | Record make-up inputs and net outputs crossing each foreground process boundary; do not count internally recirculated acid, emulsion, cooling water or internally returned scrap as a new external exchange. | `ec-jrc-fmp-bref-2022` |\n| `system_boundary_rule_4` | Excluded life-cycle stages | Exclude customer transport, use, downstream fabrication and end-of-life; require linked datasets for all purchased inputs crossing the foreground start boundary. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Hot-rolled non-alloy steel strip received at the cold-rolling site, with mass, grade, width, thickness, surface condition, supplier and upstream dataset declared |\n| starting_condition_role | Upstream product input to the foreground cold-rolling system |\n| product_classification_scope | Semantic product boundary for non-alloy steel flat-rolled product in a cold-rolled state with finished width below 600 mm; CPC 3.0 41222 is mapping context only |\n| recursive_input_rule | If externally supplied cold-rolled product in the same category enters the foreground system, record it as an upstream product input with its own provider dataset and do not regenerate its inherited production burden inside this foreground model |\n| upstream_dataset_requirement | Link provider datasets for hot-rolled strip, each acid or chemical, water, alternating-current electricity, natural gas, atmosphere gas and other purchased product input |\n| disclosure | Declare site, geography, period, steel grade, product form, actual route, excluded operations, internal-loop accounting, treatment boundary and any same-category input |\n\n"
@@ -1105,11 +1105,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5633
+              offset: 5629
               line: 60
               column: 1
             end:
-              offset: 5654
+              offset: 5650
               line: 60
               column: 22
           text: "## 5. System Boundary"
@@ -1125,16 +1125,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_35135"
+    - unit_id: "normative_36525"
       family: "allocation"
       span:
         start:
-          offset: 35135
-          line: 634
+          offset: 36525
+          line: 696
           column: 1
         end:
-          offset: 36507
-          line: 644
+          offset: 37897
+          line: 706
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_rule_1` | Process subdivision | Avoid allocation by using process-specific meters, batch records and mass balances for pickling, rolling, annealing and finishing. |  |\n| `allocation_rule_2` | Shared utilities | Allocate a shared meter to represented production using logged operating time and measured or rated load; disclose formula, denominator, other users and sensitivity. |  |\n| `allocation_rule_3` | Internal loops | Assign no new external input or output to acid, emulsion, cooling water or scrap recirculated within the declared foreground boundary; record only make-up and net exported quantities. | `ec-jrc-fmp-bref-2022` |\n| `allocation_rule_4` | Conforming product and exported ferrous scrap | First subdivide direct scrap-generating operations. If inseparable burdens remain, allocate those burdens by measured dry mass between conforming output and exported ferrous scrap, without avoided-burden credit, and disclose the treatment in the downstream model. |  |\n| `allocation_rule_5` | Off-specification steel | Return internally reprocessed steel to the mass balance without a second production burden; treat steel leaving the boundary as its specific waste or co-product flow and disclose destination. | `ec-jrc-fmp-bref-2022` |\n\n"
       headings:
@@ -1153,12 +1153,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 35135
-              line: 634
+              offset: 36525
+              line: 696
               column: 1
             end:
-              offset: 35175
-              line: 634
+              offset: 36565
+              line: 696
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1173,16 +1173,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45178"
+    - unit_id: "normative_47003"
       family: "validation"
       span:
         start:
-          offset: 45178
-          line: 683
+          offset: 47003
+          line: 747
           column: 1
         end:
-          offset: 46982
-          line: 696
+          offset: 48807
+          line: 760
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_rule_1` | Reference product | Fail if net reference output is not 1,000 kg after normalization, if packaging is included, or if finished width is not strictly below 600 mm. | `unsd-cpc-3-0-structure-2025` |\n| `validation_rule_2` | Product boundary | Fail if alloy or stainless steel, hot-rolled-only, coated or clad product, width 600 mm or more, or a fabricated downstream article is represented as the reference product. | `unsd-cpc-3-0-structure-2025` |\n| `validation_rule_3` | Route applicability | Fail if a conditional operation or exchange is populated without route evidence, or marked not applicable despite records showing it occurred. | `ec-jrc-fmp-bref-2022` |\n| `validation_rule_4` | Inventory atomicity | Fail if any row combines multiple fuels, utilities, acids, gases, wastes or emission species, or if a UUID-empty row is absent from the manifest unresolved register. |  |\n| `validation_rule_5` | Energy and gas units | Fail if kWh-to-MJ conversion differs from 3.6, or if gas volumes with different reference conditions are aggregated without documented conversion. |  |\n| `validation_rule_6` | Steel mass balance | Fail if the steel mass-balance result is missing; flag any unexplained difference and require correction or disclosure before release. |  |\n| `validation_rule_7` | Allocation | Fail if shared utilities or inseparable exported scrap burdens lack the required allocation formula, denominator, records and sensitivity disclosure. |  |\n| `validation_rule_8` | Evidence and traceability | Fail if the reporting period, site scope, raw records, meter or scale quality evidence, source ids or provider datasets needed to reproduce a material result are missing. |  |\n\n"
       headings:
@@ -1201,12 +1201,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45178
-              line: 683
+              offset: 47003
+              line: 747
               column: 1
             end:
-              offset: 45200
-              line: 683
+              offset: 47025
+              line: 747
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1225,356 +1225,356 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1_snapshot"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 5656
+          offset: 5652
           line: 62
           column: 1
         end:
-          offset: 6327
+          offset: 6323
           line: 62
           column: 672
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6400
+          offset: 6396
           line: 66
           column: 1
         end:
-          offset: 6641
+          offset: 6637
           line: 66
           column: 242
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6642
+          offset: 6638
           line: 67
           column: 1
         end:
-          offset: 6896
+          offset: 6892
           line: 67
           column: 255
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6897
+          offset: 6893
           line: 68
           column: 1
         end:
-          offset: 7189
+          offset: 7185
           line: 68
           column: 293
     - pointer: "/system_boundary/rules/4"
       rule_id: "system_boundary_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 7190
+          offset: 7186
           line: 69
           column: 1
         end:
-          offset: 7414
+          offset: 7410
           line: 69
           column: 225
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 35248
-          line: 638
+          offset: 36638
+          line: 700
           column: 1
         end:
-          offset: 35429
-          line: 638
+          offset: 36819
+          line: 700
           column: 182
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 35430
-          line: 639
+          offset: 36820
+          line: 701
           column: 1
         end:
-          offset: 35643
-          line: 639
+          offset: 37033
+          line: 701
           column: 214
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 35644
-          line: 640
+          offset: 37034
+          line: 702
           column: 1
         end:
-          offset: 35895
-          line: 640
+          offset: 37285
+          line: 702
           column: 252
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 35896
-          line: 641
+          offset: 37286
+          line: 703
           column: 1
         end:
-          offset: 36236
-          line: 641
+          offset: 37626
+          line: 703
           column: 341
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 36237
-          line: 642
+          offset: 37627
+          line: 704
           column: 1
         end:
-          offset: 36505
-          line: 642
+          offset: 37895
+          line: 704
           column: 269
     - pointer: "/validation_rules/0"
       rule_id: "validation_rule_1"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 45273
-          line: 687
+          offset: 47098
+          line: 751
           column: 1
         end:
-          offset: 45493
-          line: 687
+          offset: 47318
+          line: 751
           column: 221
     - pointer: "/validation_rules/1"
       rule_id: "validation_rule_2"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 45494
-          line: 688
+          offset: 47319
+          line: 752
           column: 1
         end:
-          offset: 45743
-          line: 688
+          offset: 47568
+          line: 752
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "validation_rule_3"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 45744
-          line: 689
+          offset: 47569
+          line: 753
           column: 1
         end:
-          offset: 45959
-          line: 689
+          offset: 47784
+          line: 753
           column: 216
     - pointer: "/validation_rules/3"
       rule_id: "validation_rule_4"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 45960
-          line: 690
+          offset: 47785
+          line: 754
           column: 1
         end:
-          offset: 46176
-          line: 690
+          offset: 48001
+          line: 754
           column: 217
     - pointer: "/validation_rules/4"
       rule_id: "validation_rule_5"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 46177
-          line: 691
+          offset: 48002
+          line: 755
           column: 1
         end:
-          offset: 46375
-          line: 691
+          offset: 48200
+          line: 755
           column: 199
     - pointer: "/validation_rules/5"
       rule_id: "validation_rule_6"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 46376
-          line: 692
+          offset: 48201
+          line: 756
           column: 1
         end:
-          offset: 46560
-          line: 692
+          offset: 48385
+          line: 756
           column: 185
     - pointer: "/validation_rules/6"
       rule_id: "validation_rule_7"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 46561
-          line: 693
+          offset: 48386
+          line: 757
           column: 1
         end:
-          offset: 46752
-          line: 693
+          offset: 48577
+          line: 757
           column: 192
     - pointer: "/validation_rules/7"
       rule_id: "validation_rule_8"
       identity_kind: "explicit"
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 46753
-          line: 694
+          offset: 48578
+          line: 758
           column: 1
         end:
-          offset: 46980
-          line: 694
+          offset: 48805
+          line: 758
           column: 228
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 5633
+          offset: 5629
           line: 60
           column: 1
         end:
-          offset: 5654
+          offset: 5650
           line: 60
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 5656
+          offset: 5652
           line: 62
           column: 1
         end:
-          offset: 6327
+          offset: 6323
           line: 62
           column: 672
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6400
+          offset: 6396
           line: 66
           column: 1
         end:
-          offset: 6641
+          offset: 6637
           line: 66
           column: 242
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6642
+          offset: 6638
           line: 67
           column: 1
         end:
-          offset: 6896
+          offset: 6892
           line: 67
           column: 255
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 6897
+          offset: 6893
           line: 68
           column: 1
         end:
-          offset: 7189
+          offset: 7185
           line: 68
           column: 293
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 7190
+          offset: 7186
           line: 69
           column: 1
         end:
-          offset: 7414
+          offset: 7410
           line: 69
           column: 225
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 7442
+          offset: 7438
           line: 73
           column: 1
         end:
-          offset: 8619
+          offset: 8615
           line: 80
           column: 185
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_35135"
+      unit_id: "normative_36525"
       source_span:
         start:
-          offset: 35135
-          line: 634
+          offset: 36525
+          line: 696
           column: 1
         end:
-          offset: 35175
-          line: 634
+          offset: 36565
+          line: 696
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45178"
+      unit_id: "normative_47003"
       source_span:
         start:
-          offset: 45178
-          line: 683
+          offset: 47003
+          line: 747
           column: 1
         end:
-          offset: 45200
-          line: 683
+          offset: 47025
+          line: 747
           column: 23
     - code: "SNAPSHOT_RULE_ID_DISAMBIGUATED"
       message: "Snapshot-local candidate \"system_boundary_rule_1\" was disambiguated to \"system_boundary_rule_1_snapshot\"; authored explicit ID \"system_boundary_rule_1\" and all other authored explicit IDs remain unchanged."
-      unit_id: "normative_5633"
+      unit_id: "normative_5629"
       source_span:
         start:
-          offset: 5656
+          offset: 5652
           line: 62
           column: 1
         end:
-          offset: 6327
+          offset: 6323
           line: 62
           column: 672
 projection_metadata:
@@ -1584,5 +1584,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:98af9cdfe4de6f8732d7ca1638624287dae261390f9b7404423fca30f585f77d"
-  generated_content_sha256: "sha256:cdcd3c29479d35c891f492712c1730558813deb2c1064807ee86a94ba814b818"
+    sha256: "sha256:1d15175e72d808b61b45aec1d2bfdce5c0a2a9c2fcd8a75dda518d6b53000347"
+  generated_content_sha256: "sha256:5794604d54493e26b1647aee98946e9851144be621e1bb54fadcce2f5cd69929"

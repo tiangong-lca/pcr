@@ -37,11 +37,13 @@ The PCR produces foreground data packages for a declared product, facility, tech
 | How much | 1 kg net product mass, excluding packaging |
 | How well | Dispatch-ready at the producing facility; frozen state, cut form, peel status, and uncooked, boiled, or steamed route declared; excludes mashed, fried, chipped, fat-precooked, and formulated potato products |
 | How long or cycle | One production lot through the end of the declared factory frozen-storage period |
-| reference_flow_link | rf_frozen_potatoes_at_plant |
+| reference_flow_link | `dispatch_ready_product_output` |
+
+Select one physical output for the declared route using the conditions on the linked card. The reference quantity applies to that output alone.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net frozen potato product |
+| Reference amount | 1 |
 | Reference product flow | Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +51,10 @@ The PCR produces foreground data packages for a declared product, facility, tech
 | Required qualifiers | uncooked, boiled, or steamed route; whole or cut form; peel status; freezing technology; package format and net mass; factory-gate point; frozen-storage duration and temperature record; geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses.
+
+Quantity basis — 1 kg net frozen potato product
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +114,7 @@ Record the mass of fresh potatoes entering the preparation process, including lo
 - Amount rule: measured received mass allocated to the production lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_balance`
@@ -131,7 +137,7 @@ Record water crossing the process boundary for washing, peeling, cutting, flumin
 - Amount rule: measured or reconciled preparation-water consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
@@ -154,7 +160,7 @@ Record electricity for conveyors, sorting, washing, peeling, cutting, pumping, a
 - Amount rule: metered or reconciled preparation electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_energy`
@@ -189,7 +195,7 @@ Calculate prepared potato output from measured transfer mass or a reconciled pre
 - Amount rule: measured transfer mass or calculated received mass minus measured rejects and accountable losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_mass_balance`
@@ -214,7 +220,7 @@ Record potato residues and rejected material by destination and distinguish sale
 - Amount rule: measured residue mass by destination or mass-balance remainder with reconciliation evidence
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_mass_balance`
@@ -237,7 +243,7 @@ Record wastewater leaving the foreground facility or entering on-site treatment,
 - Amount rule: measured discharge or reconciled water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
@@ -270,7 +276,7 @@ Record the prepared potato transferred from preparation when the product is boil
 - Amount rule: equal to the measured or reconciled transfer from preparation for the cooked route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product for the cooked route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooking_mass_balance`
@@ -293,7 +299,7 @@ Record water used for boiling, steam generation when supplied as water, cooling,
 - Amount rule: measured or reconciled cooking and cooling water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product for the cooked route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_utilities`
@@ -316,7 +322,7 @@ Record purchased steam, hot water, or on-site fuel attributable to boiling or st
 - Amount rule: metered or reconciled thermal-energy consumption converted with documented factors
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product for the cooked route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_utilities`
@@ -351,7 +357,7 @@ Record the drained or dewatered cooked potato mass transferred to freezing and d
 - Amount rule: measured transfer mass after declared draining or dewatering
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product for the cooked route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_mass_balance`
@@ -376,7 +382,7 @@ Record wastewater from boiling, cooling, draining, and attributable cleaning, wi
 - Amount rule: measured discharge or reconciled water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product for the cooked route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooking_utilities`
@@ -409,7 +415,7 @@ Record uncooked prepared potato or cooked conditioned potato entering the freeze
 - Amount rule: measured transfer mass from the applicable upstream foreground process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_mass_balance`
@@ -432,7 +438,7 @@ Record electricity for the freezer, refrigeration auxiliaries, conveyors, packag
 - Amount rule: metered or reconciled freezing and packing electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_energy`
@@ -455,7 +461,7 @@ Record each primary, secondary, and tertiary packaging material by material and 
 - Amount rule: bill-of-material mass plus measured or reconciled line loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -483,14 +489,14 @@ No direct elementary input is prescribed for this process.
 
 ###### Frozen potato reference product (`frozen_potatoes_output`)
 
-This is the quantitative reference output. Record net product mass after freezing and before adding packaging mass.
+This is the freezer output before storage. Record net product mass after freezing and before adding packaging mass.
 
 - Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: fixed reference output of 1 kg net frozen potato product
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -507,7 +513,7 @@ Record packaging scrap and rejected packed product separately by material and tr
 - Amount rule: measured scrap or packaging mass-balance difference
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -532,7 +538,7 @@ Calculate refrigerant emitted to air from equipment-specific make-up, recovery, 
 - Amount rule: calculated refrigerant loss allocated to freezing and packing equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_refrigerant`
@@ -561,7 +567,7 @@ Record the reference product transferred into frozen storage and reconcile stora
 - Amount rule: measured transfer mass normalized to the dispatch-ready output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_product_records`
@@ -579,12 +585,14 @@ Record the reference product transferred into frozen storage and reconcile stora
 
 Record electricity for refrigeration, fans, lighting, defrosting, and attributable storage auxiliaries over the declared storage duration.
 
+Source basis — per 1 kg net frozen potato reference product over the declared storage duration.
+
 - Selected flow: Electricity, supplied to site (Tiangong UUID unresolved)
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or reconciled storage electricity allocated using occupied mass-time or another disclosed causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product over the declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_energy`
@@ -614,12 +622,16 @@ No direct elementary input is prescribed for this process.
 
 Record the net mass of conforming frozen potato product at the declared factory gate after the represented storage period.
 
+Measurement basis — fixed reference output of 1 kg net dispatch-ready frozen potato product.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Potatoes, frozen / 冷冻土豆 `cca3d996-be28-4f23-915d-6432bd1bdac3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net dispatch-ready frozen potato product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -636,7 +648,7 @@ Record damaged, thawed, out-of-specification, or otherwise lost product by treat
 - Amount rule: measured inventory write-off or reconciled storage mass-balance difference
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_product_records`
@@ -656,12 +668,14 @@ Record damaged, thawed, out-of-specification, or otherwise lost product by treat
 
 Calculate refrigerant emitted to air from storage-system make-up, recovery, and inventory-change records and identify the refrigerant species.
 
+Source basis — per 1 kg net frozen potato reference product over the declared storage duration.
+
 - Selected flow: Refrigerant species emission to air (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: calculated refrigerant loss allocated by equipment service and occupied mass-time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net frozen potato reference product over the declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant`
@@ -686,22 +700,24 @@ Calculate refrigerant emitted to air from storage-system make-up, recovery, and 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_mass_balance` | `receiving_preparation` | raw potatoes, prepared transfer, and residues | weighbridge, receiving, batch, transfer, reject, and waste records | lot_id; received_mass; prepared_transfer_mass; reject_or_residue_mass; destination; inventory_change; timestamp | calibrated scales and reconciled production records | kg | each lot or batch | all represented production days | all included receiving and preparation lines | sum attributable masses by route and divide by conforming reference-product output; reconcile inventory change | calibration records; lot traceability; signed mass-balance reconciliation |
-| `cp_preparation_water` | `receiving_preparation` | preparation water and wastewater | meter, invoice, tank, and discharge records | opening_reading; closing_reading; water_source; discharge_quantity; production_period; shared_use_driver | calibrated meter preferred; reconcile invoice or tank records when dedicated metering is absent | kg or m3 with documented conversion | continuous or each production shift | same period as represented production | all included preparation equipment and sanitation attributable to the product | subtract non-production and non-attributable use, then normalize to conforming output | meter calibration; invoices; water-balance check; allocation record |
-| `cp_preparation_energy` | `receiving_preparation` | preparation electricity | meter and equipment-runtime records | meter_open; meter_close; runtime; rated_load_if_needed; production_period; shared_use_driver | dedicated meter preferred; otherwise reconciled facility meter with documented causal allocation | kWh | continuous or each shift | same period as represented production | all included preparation equipment | sum measured use or calculate reconciled allocated use and normalize to conforming output | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_cooking_mass_balance` | `cooking_conditioning` | prepared input and cooked transfer | batch and scale records | batch_id; route; prepared_input_mass; cooked_output_mass; drain_or_dewater_condition; timestamp | calibrated batch or line scales | kg | each cooked batch | all represented cooked-route production | all included boiling, steaming, cooling, and dewatering lines | sum by boiled or steamed route and normalize to its conforming output | calibration; batch traceability; mass-balance check |
-| `cp_cooking_utilities` | `cooking_conditioning` | cooking water, wastewater, steam, fuel, and electricity | meter, supplier, boiler, batch, and discharge records | carrier; quantity; unit; meter_readings; batch_id; wastewater_quantity; conversion_factor | dedicated metering where available; otherwise documented engineering reconciliation | kg, kWh, MJ, or supplier unit | each batch, shift, or meter period | same period as represented cooked-route production | all included cooking, cooling, and attributable utility equipment | aggregate by route, avoid steam/fuel double counting, convert with documented factors, and normalize to cooked-route output | meter calibration; supplier records; conversion worksheet; water and energy reconciliation |
-| `cp_freezing_mass_balance` | `freezing_packaging` | freezer input and frozen output | transfer, freezer, and packing records | route; input_mass; frozen_net_output_mass; rejected_mass; inventory_change; timestamp | calibrated line scales and packing records | kg | each lot or shift | all represented freezing production | all included freezing and packing lines | reconcile input, output, loss, and inventory change by route and normalize to net reference product | calibration; lot traceability; mass-balance check |
-| `cp_freezing_energy` | `freezing_packaging` | freezing and packing electricity | submeter, facility meter, runtime, and production records | meter_open; meter_close; freezer_runtime; defrost_energy; packed_output_mass; shared_use_driver | dedicated submeter preferred; otherwise documented engineering or causal allocation | kWh | continuous or each shift | same period as represented freezing production | all included freezing, refrigeration-auxiliary, and packing equipment | separate freezing from storage where possible and normalize attributable use to net packed output | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_packaging_records` | `freezing_packaging` | packaging inputs and waste | bill of materials, purchase, issue, return, and scrap records | package_format; material; unit_mass; units_used; scrap_mass; returned_mass; packed_output_mass | item-count times verified unit mass, reconciled to material issues and scrap | kg | each package-format lot or campaign | same period as represented production | all included packaging formats and packing lines | calculate net material input and scrap by material per kg net packed output | supplier specification; sample weighing; inventory reconciliation |
-| `cp_freezing_refrigerant` | `freezing_packaging` | freezing-system refrigerant loss | service, purchase, recovery, charge, and equipment records | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | equipment-specific mass balance using verified service records | kg | each service event and at least annually | covers the represented production period | all freezing-system equipment serving the represented production | calculate net loss and allocate using equipment service, runtime, or cooling-load driver | service certificates; cylinder weights; equipment log; calculation worksheet |
-| `cp_storage_product_records` | `frozen_storage` | stored product input, output, duration, and losses | warehouse management, dispatch, write-off, and temperature records | lot_id; mass_in; mass_out; entry_time; dispatch_time; write_off_mass; loss_reason; temperature_series | warehouse records reconciled to periodic physical inventory | kg and d | each movement with daily monitoring | complete declared factory-storage period | all frozen-storage rooms and lots serving the represented product | calculate occupied mass-time and reconcile dispatch plus loss to receipts and inventory change | inventory reconciliation; lot traceability; temperature-monitoring completeness |
-| `cp_storage_energy` | `frozen_storage` | frozen-storage electricity | submeter, facility meter, occupancy, and operating records | meter_open; meter_close; occupied_mass_time; defrost_energy; shared_use_driver; period | dedicated submeter preferred; otherwise documented causal allocation based on storage service | kWh | continuous or monthly meter period | complete declared factory-storage period | all included cold rooms and attributable storage auxiliaries | allocate attributable use to occupied mass-time and normalize to the declared reference-product duration | meter calibration; invoice reconciliation; occupancy record; allocation worksheet |
-| `cp_storage_refrigerant` | `frozen_storage` | storage-system refrigerant loss | service, purchase, recovery, charge, and equipment records | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | equipment-specific mass balance using verified service records | kg | each service event and at least annually | covers the declared factory-storage period | all storage-system equipment serving the represented product | calculate net loss and allocate by equipment service and occupied mass-time | service certificates; cylinder weights; equipment log; calculation worksheet |
+| `cp_receiving_mass_balance` | `receiving_preparation` | raw potatoes, prepared transfer, and residues | weighbridge, receiving, batch, transfer, reject, and waste records | lot_id; received_mass; prepared_transfer_mass; reject_or_residue_mass; destination; inventory_change; timestamp | calibrated scales and reconciled production records. sum attributable masses by route and divide by conforming reference-product output; reconcile inventory change | kg | each lot or batch | all represented production days | all included receiving and preparation lines | per 1 kg reference flow | calibration records; lot traceability; signed mass-balance reconciliation |
+| `cp_preparation_water` | `receiving_preparation` | preparation water and wastewater | meter, invoice, tank, and discharge records | opening_reading; closing_reading; water_source; discharge_quantity; production_period; shared_use_driver | calibrated meter preferred; reconcile invoice or tank records when dedicated metering is absent. subtract non-production and non-attributable use, then normalize to conforming output | kg or m3 with documented conversion | continuous or each production shift | same period as represented production | all included preparation equipment and sanitation attributable to the product | per 1 kg reference flow | meter calibration; invoices; water-balance check; allocation record |
+| `cp_preparation_energy` | `receiving_preparation` | preparation electricity | meter and equipment-runtime records | meter_open; meter_close; runtime; rated_load_if_needed; production_period; shared_use_driver | dedicated meter preferred; otherwise reconciled facility meter with documented causal allocation. sum measured use or calculate reconciled allocated use and normalize to conforming output | kWh | continuous or each shift | same period as represented production | all included preparation equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_cooking_mass_balance` | `cooking_conditioning` | prepared input and cooked transfer | batch and scale records | batch_id; route; prepared_input_mass; cooked_output_mass; drain_or_dewater_condition; timestamp | calibrated batch or line scales. sum by boiled or steamed route and normalize to its conforming output | kg | each cooked batch | all represented cooked-route production | all included boiling, steaming, cooling, and dewatering lines | per 1 kg reference flow | calibration; batch traceability; mass-balance check |
+| `cp_cooking_utilities` | `cooking_conditioning` | cooking water, wastewater, steam, fuel, and electricity | meter, supplier, boiler, batch, and discharge records | carrier; quantity; unit; meter_readings; batch_id; wastewater_quantity; conversion_factor | dedicated metering where available; otherwise documented engineering reconciliation. aggregate by route, avoid steam/fuel double counting, convert with documented factors, and normalize to cooked-route output | kg, kWh, MJ, or supplier unit | each batch, shift, or meter period | same period as represented cooked-route production | all included cooking, cooling, and attributable utility equipment | per 1 kg reference flow | meter calibration; supplier records; conversion worksheet; water and energy reconciliation |
+| `cp_freezing_mass_balance` | `freezing_packaging` | freezer input and frozen output | transfer, freezer, and packing records | route; input_mass; frozen_net_output_mass; rejected_mass; inventory_change; timestamp | calibrated line scales and packing records. reconcile input, output, loss, and inventory change by route and normalize to net reference product | kg | each lot or shift | all represented freezing production | all included freezing and packing lines | per 1 kg reference flow | calibration; lot traceability; mass-balance check |
+| `cp_freezing_energy` | `freezing_packaging` | freezing and packing electricity | submeter, facility meter, runtime, and production records | meter_open; meter_close; freezer_runtime; defrost_energy; packed_output_mass; shared_use_driver | dedicated submeter preferred; otherwise documented engineering or causal allocation. separate freezing from storage where possible and normalize attributable use to net packed output | kWh | continuous or each shift | same period as represented freezing production | all included freezing, refrigeration-auxiliary, and packing equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_packaging_records` | `freezing_packaging` | packaging inputs and waste | bill of materials, purchase, issue, return, and scrap records | package_format; material; unit_mass; units_used; scrap_mass; returned_mass; packed_output_mass | item-count times verified unit mass, reconciled to material issues and scrap. calculate net material input and scrap by material per kg net packed output | kg | each package-format lot or campaign | same period as represented production | all included packaging formats and packing lines | per 1 kg reference flow | supplier specification; sample weighing; inventory reconciliation |
+| `cp_freezing_refrigerant` | `freezing_packaging` | freezing-system refrigerant loss | service, purchase, recovery, charge, and equipment records | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | equipment-specific mass balance using verified service records. calculate net loss and allocate using equipment service, runtime, or cooling-load driver | kg | each service event and at least annually | covers the represented production period | all freezing-system equipment serving the represented production | per 1 kg reference flow | service certificates; cylinder weights; equipment log; calculation worksheet |
+| `cp_storage_product_records` | `frozen_storage` | stored product input, output, duration, and losses | warehouse management, dispatch, write-off, and temperature records | lot_id; mass_in; mass_out; entry_time; dispatch_time; write_off_mass; loss_reason; temperature_series | warehouse records reconciled to periodic physical inventory. calculate occupied mass-time and reconcile dispatch plus loss to receipts and inventory change | kg and d | each movement with daily monitoring | complete declared factory-storage period | all frozen-storage rooms and lots serving the represented product | per 1 kg reference flow | inventory reconciliation; lot traceability; temperature-monitoring completeness |
+| `cp_storage_energy` | `frozen_storage` | frozen-storage electricity | submeter, facility meter, occupancy, and operating records | meter_open; meter_close; occupied_mass_time; defrost_energy; shared_use_driver; period | dedicated submeter preferred; otherwise documented causal allocation based on storage service. allocate attributable use to occupied mass-time and normalize to the declared reference-product duration | kWh | continuous or monthly meter period | complete declared factory-storage period | all included cold rooms and attributable storage auxiliaries | per 1 kg reference flow | meter calibration; invoice reconciliation; occupancy record; allocation worksheet |
+| `cp_storage_refrigerant` | `frozen_storage` | storage-system refrigerant loss | service, purchase, recovery, charge, and equipment records | refrigerant_species; opening_charge; additions; recovery; closing_charge; equipment_id; service_date | equipment-specific mass balance using verified service records. calculate net loss and allocate by equipment service and occupied mass-time | kg | each service event and at least annually | covers the declared factory-storage period | all storage-system equipment serving the represented product | per 1 kg reference flow | service certificates; cylinder weights; equipment log; calculation worksheet |
 
 ### Calculation Rules
 
@@ -713,6 +729,7 @@ Calculate refrigerant emitted to air from storage-system make-up, recovery, and 
 | `calculation_rule_4` | storage energy | Storage amount = attributable storage electricity / occupied net-product mass-time, multiplied by the declared reference-product storage duration. | electricity; occupied mass-time; declared duration | kWh per kg reference product for declared duration | `codex-cxc-8-1976` |
 | `calculation_rule_5` | refrigerant emissions | Refrigerant loss = opening charge + additions - recovered quantity - closing charge, adjusted for documented transfers; allocate only the equipment share serving the represented product. | charge inventory; additions; recovery; transfers; allocation driver | kg emitted refrigerant species per reference flow |  |
 | `calculation_rule_6` | packaging | Packaging input by material = verified unit mass x units used + attributable line loss - reusable packaging returned within the same accounting treatment; normalize by net product mass. | unit mass; item count; loss; returns; net product mass | kg packaging material per reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use `dispatch_ready_product_output` after the represented storage period. Reconcile `frozen_potatoes_output` before storage to dispatched net product and documented losses. Count the released product once. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

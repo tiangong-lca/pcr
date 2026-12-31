@@ -35,11 +35,11 @@ Ordinary domestic or office furniture without the special-purpose function, whee
 | How much | One finished item |
 | How well | Meets the manufacturer's declared intended use, adjustment functions, load/performance class, dimensional specification and quality-release criteria |
 | How long or cycle | One manufacturing batch; service life and use-stage performance are outside this cradle-to-gate reference and must be declared separately if used downstream |
-| reference_flow_link | The measured net product mass of the one finished item links the count-based declared unit to the mass-based TianGong reference product flow |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one quality-released finished item, excluding transport packaging |
+| Reference amount | M |
 | Reference product flow | Medical, surgical, dental or veterinary furniture, barbers' chairs and similar chairs, having rotating as well as both reclining and elevating movements `e39dcb5d-76b1-4daa-b234-4016b382ad57` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Ordinary domestic or office furniture without the special-purpose function, whee
 | Required qualifiers | product subtype and intended use; model/configuration; manual, hydraulic, pneumatic or electric adjustment route; included electrical/electronic and dental-equipment components; upholstery and surface-finish specification; load/performance class; net product mass; packaging configuration and mass; manufacturing site and geography; reporting period; new or declared remanufactured market state |
 
 When constructing a foreground data package, every `Required qualifiers` item must be declared in dataset metadata, process notes, the reference-flow comment, product description or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The measured net product mass of the one finished item links the count-based declared unit to the mass-based TianGong reference product flow
+
+Quantity basis — Measured net mass in kg of one quality-released finished item, excluding transport packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -57,6 +61,7 @@ When constructing a foreground data package, every `Required qualifiers` item mu
 | `electricity_energy_basis` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | Preserve meter readings and convert billed electrical energy to MJ with the declared exact unit identity; disclose grid geography, voltage level and loss boundary. |
 | `gas_volume_basis` | gaseous natural gas | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record metered gas volume and the billing or reference temperature and pressure; do not mix uncorrected and standard volumes. |
 | `one_item_normalization` | all inventory rows | row-specific | row-specific | Allocate or calculate each exchange for the same reporting period, then normalize to one conforming finished item and disclose its net mass. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -105,7 +110,7 @@ Record purchased hot-rolled non-alloy strip steel that is cut, formed or welded 
 - Amount rule: measured issued mass minus documented unused return for one conforming item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -120,7 +125,7 @@ Record stainless-steel sheet only when it is present in the declared product bil
 - Amount rule: measured issued mass minus documented unused return for one conforming item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -135,7 +140,7 @@ Record purchased aluminium extrusion profile only when used in the frame or supp
 - Amount rule: measured issued mass minus documented unused return for one conforming item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -150,7 +155,7 @@ Record flexible polyurethane cushioning foam only for upholstered configurations
 - Amount rule: measured foam mass incorporated in one conforming item, including attributable cutting loss before waste segregation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released upholstered item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -165,7 +170,7 @@ Record supplied PVC-coated polyester upholstery fabric only when used; the TianG
 - Amount rule: measured supplied fabric mass incorporated in one conforming item plus attributable cutting loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released upholstered item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -180,7 +185,7 @@ Record a complete purchased electric linear actuator only for electrically adjus
 - Amount rule: measured or supplier-documented mass of actuators installed in one conforming item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released electrically adjusted item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -195,7 +200,7 @@ Record a complete purchased hydraulic cylinder only for hydraulically adjusted c
 - Amount rule: measured or supplier-documented mass of cylinders installed in one conforming item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released hydraulically adjusted item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_components`
@@ -210,7 +215,7 @@ Record purchased steel screws incorporated during fabrication or subassembly.
 - Amount rule: count installed screws and convert to batch-specific measured or supplier-documented mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_components`
@@ -225,7 +230,7 @@ Record purchased electricity used by onsite cutting, forming, machining, welding
 - Amount rule: submetered electricity or reporting-period meter allocation to conforming fabrication output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -250,7 +255,7 @@ Record segregated ferrous steel scrap generated by fabrication and transferred t
 - Amount rule: weighed scrap generated net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_scrap`
@@ -265,7 +270,7 @@ Record segregated aluminium scrap only when aluminium fabrication occurs and tra
 - Amount rule: weighed scrap generated net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one quality-released item containing fabricated aluminium
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_scrap`
@@ -288,7 +293,7 @@ Record one formulated thermoset powder-coating product only when onsite powder c
 - Amount rule: issued coating mass minus recovered coating returned to the same process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one conforming set of coated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_materials`
@@ -303,7 +308,7 @@ Record sodium hydroxide only when used in an onsite alkaline cleaning or surface
 - Amount rule: active sodium-hydroxide mass added, calculated from solution mass and measured concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_materials`
@@ -318,7 +323,7 @@ Record process water supplied to onsite cleaning and rinse stages.
 - Amount rule: metered water mass or volume converted with documented density and allocated to treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_utilities`
@@ -333,7 +338,7 @@ Record gaseous natural gas only when combusted onsite for coating-oven heat.
 - Amount rule: metered and reference-condition-corrected gas volume allocated to conforming coated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_utilities`
@@ -348,7 +353,7 @@ Record purchased electricity used by cleaning, pumping, ventilation, coating app
 - Amount rule: submetered electricity or reporting-period meter allocation to conforming treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_utilities`
@@ -373,7 +378,7 @@ Record aqueous wastewater leaving onsite metal cleaning and rinsing before treat
 - Amount rule: measured discharge mass or volume converted with documented density and allocated to treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_wastes`
@@ -388,7 +393,7 @@ Record spent powder coating and booth/filter residue that leaves the process as 
 - Amount rule: weighed waste transferred to the declared treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming set of coated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_wastes`
@@ -400,12 +405,14 @@ Record spent powder coating and booth/filter residue that leaves the process as 
 
 Record only direct fossil carbon dioxide emitted by onsite natural-gas combustion; exclude upstream and purchased-electricity emissions from this elementary-flow row.
 
+Source basis — per one conforming set of treated parts for one finished item.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated site fuel-carbon balance allocated to conforming coated parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming set of treated parts for one finished item
+- Normalization basis: per reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_direct_emissions`
@@ -426,7 +433,7 @@ Record corrugated-board boxes used to dispatch one finished item.
 - Amount rule: measured mass of boxes consumed for one dispatched item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one packaged finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -441,7 +448,7 @@ Record low-density polyethylene film used to wrap or protect one finished item.
 - Amount rule: measured mass of PE-LD film consumed for one dispatched item
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one packaged finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_components`
@@ -456,7 +463,7 @@ Record a wooden pallet only when it is dispatched with the product; declare pall
 - Amount rule: measured pallet mass multiplied by the documented share assigned to one dispatched item
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per one packaged finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_components`
@@ -471,7 +478,7 @@ Record purchased electricity used by final assembly tools, adjustment/function t
 - Amount rule: submetered electricity or reporting-period meter allocation to quality-released items
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -489,12 +496,14 @@ Record purchased electricity used by final assembly tools, adjustment/function t
 
 Record the complete product only after it passes declared factory quality and adjustment-function tests.
 
+Output measurement — measured net mass of one quality-released finished item, excluding transport packaging.
+
 - Selected flow: Medical, surgical, dental or veterinary furniture, barbers' chairs and similar chairs, having rotating as well as both reclining and elevating movements `e39dcb5d-76b1-4daa-b234-4016b382ad57`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of one quality-released finished item, excluding transport packaging
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one quality-released finished item
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product_release`
@@ -520,15 +529,16 @@ Record the complete product only after it passes declared factory quality and ad
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_components` | `material_fabrication` | each named purchased material or component | approved bill of materials, issue/return record, supplier specification, check weight | model; lot; item code; count; issued mass; returned mass; installed mass; supplier mass | reconcile production orders to stock issue/return and verify count-to-mass conversions by weighing | kg and count | each production order; monthly reconciliation | representative reporting year or declared campaign | all manufacturing sites in dataset | sum net issued mass for conforming items and normalize by quality-released count | approved BOM revision, calibrated-scale record, supplier certificate, stock reconciliation |
-| `cp_process_electricity` | `material_fabrication`; `assembly_testing_packaging` | purchased electricity | submeter, utility meter and production log | meter start/end; multiplier; process; operating time; conforming count | read dedicated submeters or allocate facility meter with documented physical driver | MJ | monthly and at campaign boundaries | same period as production output | reporting-site boundary | subtract documented non-production loads, allocate by process and normalize by conforming item | meter calibration/status, invoice reconciliation, allocation worksheet |
-| `cp_fabrication_scrap` | `material_fabrication` | each named metal scrap | scale ticket, scrap-bin log, transfer note | material identity; gross; tare; net mass; internal reuse; destination | weigh segregated scrap and reconcile to material mass balance | kg | each transfer; monthly reconciliation | same period as material consumption | reporting-site fabrication area | sum net external transfer by material and normalize by conforming item | calibrated scale, transfer documentation, mass-balance check |
-| `cp_surface_materials` | `surface_treatment` | each named coating or bath chemical | purchase, issue, concentration and recovery record | product identity; solution mass; active concentration; issued mass; recovered mass; batch | reconcile chemical/coating issue and recovery; calculate active mass where applicable | kg | each bath make-up or coating batch | same period as treated output | onsite surface-treatment boundary | sum net consumed mass and allocate to conforming treated parts | SDS/product specification, concentration test, stock reconciliation |
-| `cp_surface_utilities` | `surface_treatment` | process water, natural gas and electricity | water/gas/electricity meter and treatment log | meter start/end; correction factor; reference conditions; treated batch; conforming output | use dedicated meters or documented causal allocation | kg, m3 and MJ | per batch where metered; monthly minimum | same period as surface-treated output | onsite surface-treatment boundary | correct units/reference conditions, allocate to conforming treated parts and normalize per item | meter calibration/status, invoices, batch records |
-| `cp_surface_wastes` | `surface_treatment` | each named wastewater or coating waste | discharge meter, tank/scale ticket, manifest | waste identity; quantity; density; treatment; destination; date | meter or weigh each segregated waste and reconcile with inputs | kg | each discharge/transfer; monthly reconciliation | same period as surface-treatment inputs | onsite generation to first waste receiver | sum actual outgoing mass by waste identity and normalize per item | discharge record, density measurement, waste manifest, mass-balance check |
-| `cp_surface_direct_emissions` | `surface_treatment` | direct fossil carbon dioxide | stack measurement or site fuel-carbon balance | stack flow; concentration; time; gas volume; fuel carbon content; oxidation basis; allocation driver | measure stack mass or calculate from metered fuel and documented carbon balance | kg | per test campaign or reporting period | same period as curing fuel | direct onsite emission boundary | calculate direct fossil CO2 only and allocate to conforming treated parts | instrument calibration, laboratory fuel data, calculation worksheet |
-| `cp_packaging_components` | `assembly_testing_packaging` | each named packaging component | packaging BOM, issue record, check weight, reuse log | component identity; count; unit mass; consumed mass; reuse cycles; product count | weigh packaging or multiply issued counts by verified unit mass | kg and count | each packaging configuration; monthly reconciliation | same period as dispatched output | reporting-site packaging boundary | calculate mass assigned to one dispatched item by component and documented reuse | approved packaging BOM, scale record, pallet reuse log |
+| `cp_bom_components` | `material_fabrication` | each named purchased material or component | approved bill of materials, issue/return record, supplier specification, check weight | model; lot; item code; count; issued mass; returned mass; installed mass; supplier mass | reconcile production orders to stock issue/return and verify count-to-mass conversions by weighing. sum net issued mass for conforming items and normalize by quality-released count | kg and count | each production order; monthly reconciliation | representative reporting year or declared campaign | all manufacturing sites in dataset | per reference flow | approved BOM revision, calibrated-scale record, supplier certificate, stock reconciliation |
+| `cp_process_electricity` | `material_fabrication`; `assembly_testing_packaging` | purchased electricity | submeter, utility meter and production log | meter start/end; multiplier; process; operating time; conforming count | read dedicated submeters or allocate facility meter with documented physical driver. subtract documented non-production loads, allocate by process and normalize by conforming item | MJ | monthly and at campaign boundaries | same period as production output | reporting-site boundary | per reference flow | meter calibration/status, invoice reconciliation, allocation worksheet |
+| `cp_fabrication_scrap` | `material_fabrication` | each named metal scrap | scale ticket, scrap-bin log, transfer note | material identity; gross; tare; net mass; internal reuse; destination | weigh segregated scrap and reconcile to material mass balance. sum net external transfer by material and normalize by conforming item | kg | each transfer; monthly reconciliation | same period as material consumption | reporting-site fabrication area | per reference flow | calibrated scale, transfer documentation, mass-balance check |
+| `cp_surface_materials` | `surface_treatment` | each named coating or bath chemical | purchase, issue, concentration and recovery record | product identity; solution mass; active concentration; issued mass; recovered mass; batch | reconcile chemical/coating issue and recovery; calculate active mass where applicable. sum net consumed mass and allocate to conforming treated parts | kg | each bath make-up or coating batch | same period as treated output | onsite surface-treatment boundary | per reference flow | SDS/product specification, concentration test, stock reconciliation |
+| `cp_surface_utilities` | `surface_treatment` | process water, natural gas and electricity | water/gas/electricity meter and treatment log | meter start/end; correction factor; reference conditions; treated batch; conforming output | use dedicated meters or documented causal allocation. correct units/reference conditions, allocate to conforming treated parts and normalize per item | kg, m3 and MJ | per batch where metered; monthly minimum | same period as surface-treated output | onsite surface-treatment boundary | per reference flow | meter calibration/status, invoices, batch records |
+| `cp_surface_wastes` | `surface_treatment` | each named wastewater or coating waste | discharge meter, tank/scale ticket, manifest | waste identity; quantity; density; treatment; destination; date | meter or weigh each segregated waste and reconcile with inputs. sum actual outgoing mass by waste identity and normalize per item | kg | each discharge/transfer; monthly reconciliation | same period as surface-treatment inputs | onsite generation to first waste receiver | per reference flow | discharge record, density measurement, waste manifest, mass-balance check |
+| `cp_surface_direct_emissions` | `surface_treatment` | direct fossil carbon dioxide | stack measurement or site fuel-carbon balance | stack flow; concentration; time; gas volume; fuel carbon content; oxidation basis; allocation driver | measure stack mass or calculate from metered fuel and documented carbon balance. calculate direct fossil CO2 only and allocate to conforming treated parts | kg | per test campaign or reporting period | same period as curing fuel | direct onsite emission boundary | per reference flow | instrument calibration, laboratory fuel data, calculation worksheet |
+| `cp_packaging_components` | `assembly_testing_packaging` | each named packaging component | packaging BOM, issue record, check weight, reuse log | component identity; count; unit mass; consumed mass; reuse cycles; product count | weigh packaging or multiply issued counts by verified unit mass. calculate mass assigned to one dispatched item by component and documented reuse | kg and count | each packaging configuration; monthly reconciliation | same period as dispatched output | reporting-site packaging boundary | per reference flow | approved packaging BOM, scale record, pallet reuse log |
 | `cp_reference_product_release` | `assembly_testing_packaging` | reference product | final quality-release, function-test and scale record | serial/model; configuration; net mass; test result; disposition; date | weigh each model sample or every item as required and count only conforming released output | kg and count | each item or statistically justified batch | full reporting period | all sites and models in dataset | sum released net mass and count; report mass per item and variability | calibrated scale, signed test record, nonconformance log |
+| `cp_accepted_unit_mass` | `assembly_testing_packaging` | accepted net reference mass | acceptance and weighing records | configuration; accepted net mass; lot; accepted count; weighing basis | Use traceable weighing records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | weighing evidence matched to acceptance and configuration |
 
 ### Calculation Rules
 
@@ -540,6 +550,7 @@ Record the complete product only after it passes declared factory quality and ad
 | `calc_process_allocation` | shared utility meters | process exchange per item = corrected reporting-period process quantity × causal allocation share ÷ conforming item count | corrected meter quantity; allocation driver; conforming count | row unit per item |  |
 | `calc_surface_fossil_co2` | direct curing emission | use measured stack mass, or calculate fossil CO2 from metered gas and documented fuel-carbon balance; exclude upstream supply and electricity emissions | stack data or corrected gas volume; fuel carbon content; oxidation basis; allocation driver | kg fossil CO2 per item |  |
 | `calc_mass_balance` | fabrication and surface treatment | reconcile named material inputs with product incorporation, internal return, named waste and documented stock change; investigate unexplained differences | input, return, product, waste and stock-change masses | mass-balance closure and exception record |  |
+| `calc_accepted_unit` | Declared functional unit | M is measured for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

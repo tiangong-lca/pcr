@@ -35,11 +35,11 @@ Finished edible or technical fats and oils, finished animal or vegetable waxes, 
 | How much | 1 kg net product; packaging excluded |
 | How well | Declare source material, generating unit operation, route, physical state, moisture or dry-matter basis, residual solvent where relevant, product specification, contaminant controls, destination, and legal product or waste status |
 | How long or cycle | One identified production lot or campaign at release within the declared study period |
-| reference_flow_link | output of `packaging_storage_release`, reconciled through the foreground mass balance |
+| reference_flow_link | `reference_cpc21932_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Degras; residues resulting from the treatment of fatty substances or animal or vegetable waxes `98984fb7-e8b6-4d33-b6c7-130f38acbf15` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Finished edible or technical fats and oils, finished animal or vegetable waxes, 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
 
 Identity audit note: the public Tiangong reference flow passes the supplied state-100 Product, exact baseName, CPC 21932, Mass, Units of mass, and kg gates. Its remote `generalComment` instead begins with “22 Dairy products...”. That inconsistent field is rejected as semantic evidence and must not introduce any dairy meaning into this PCR; the defect is preserved as a manifest review limitation.
+
+Product and gate — output of `packaging_storage_release`, reconciled through the foreground mass balance
 
 ## 4. Measurement and Unit Rules
 
@@ -116,7 +118,7 @@ This card records only Vegetable oil neutralisation soapstock entering Residue R
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -131,7 +133,7 @@ This card records only Spent bleaching earth containing vegetable oil entering R
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -146,7 +148,7 @@ This card records only Vegetable oil dewaxing filter cake entering Residue Recei
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -161,7 +163,7 @@ This card records only Animal fat melting separator solids entering Residue Rece
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -176,7 +178,7 @@ This card records only Sheepskin dry-degreasing recovered grease entering Residu
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -191,7 +193,7 @@ This card records only Animal wax refining filter cake entering Residue Receipt,
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -206,7 +208,7 @@ This card records only Vegetable wax refining filter cake entering Residue Recei
 - Amount rule: foreground measured accepted mass for this exact declared source-residue identity; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_materials`
@@ -221,7 +223,7 @@ This card records only Process water entering Residue Receipt, Identity Control,
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -236,7 +238,7 @@ This card records only Electricity, grid entering Residue Receipt, Identity Cont
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_utilities`
@@ -261,7 +263,7 @@ This card records only Rejected vegetable oil neutralisation soapstock leaving R
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -276,7 +278,7 @@ This card records only Rejected spent bleaching earth containing vegetable oil l
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -291,7 +293,7 @@ This card records only Rejected vegetable oil dewaxing filter cake leaving Resid
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -306,7 +308,7 @@ This card records only Rejected animal fat melting separator solids leaving Resi
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -321,7 +323,7 @@ This card records only Rejected sheepskin dry-degreasing recovered grease leavin
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -336,7 +338,7 @@ This card records only Rejected animal wax refining filter cake leaving Residue 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -351,7 +353,7 @@ This card records only Rejected vegetable wax refining filter cake leaving Resid
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -366,7 +368,7 @@ This card records only Screened coarse solids from residue conditioning leaving 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -381,7 +383,7 @@ This card records only Settled mineral solids from residue conditioning leaving 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -396,7 +398,7 @@ This card records only Centrifuge solids from residue conditioning leaving Resid
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -411,7 +413,7 @@ This card records only Residue-conditioning aqueous phase leaving Residue Receip
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_wastes`
@@ -435,7 +437,7 @@ This card records only Process water entering Aqueous Splitting, Neutralisation,
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_utilities`
@@ -450,7 +452,7 @@ This card records only Sulfuric acid entering Aqueous Splitting, Neutralisation,
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -465,7 +467,7 @@ This card records only Hydrochloric acid entering Aqueous Splitting, Neutralisat
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -480,7 +482,7 @@ This card records only Sodium hydroxide entering Aqueous Splitting, Neutralisati
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -495,7 +497,7 @@ This card records only Calcium hydroxide entering Aqueous Splitting, Neutralisat
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -510,7 +512,7 @@ This card records only Magnesium oxide entering Aqueous Splitting, Neutralisatio
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -525,7 +527,7 @@ This card records only Sodium carbonate entering Aqueous Splitting, Neutralisati
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_materials`
@@ -540,7 +542,7 @@ This card records only Electricity, grid entering Aqueous Splitting, Neutralisat
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_utilities`
@@ -555,7 +557,7 @@ This card records only Purchased steam entering Aqueous Splitting, Neutralisatio
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_utilities`
@@ -570,7 +572,7 @@ This card records only Purchased hot water entering Aqueous Splitting, Neutralis
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_utilities`
@@ -593,7 +595,7 @@ This card records only Recovered fatty acid phase leaving Aqueous Splitting, Neu
 - Amount rule: weighed net mass of this exact product or co-product; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_products`
@@ -608,7 +610,7 @@ This card records only Recovered neutral fat phase leaving Aqueous Splitting, Ne
 - Amount rule: weighed net mass of this exact product or co-product; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_products`
@@ -625,7 +627,7 @@ This card records only Acidic soapstock-splitting wastewater leaving Aqueous Spl
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_wastes`
@@ -640,7 +642,7 @@ This card records only Alkaline residue-washing wastewater leaving Aqueous Split
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_wastes`
@@ -655,7 +657,7 @@ This card records only Neutralisation precipitate from residue treatment leaving
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_aqueous_wastes`
@@ -679,7 +681,7 @@ This card records only n-Hexane entering n-Hexane Extraction and Solvent Recover
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_materials`
@@ -694,7 +696,7 @@ This card records only Mineral oil scrubber liquid entering n-Hexane Extraction 
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_materials`
@@ -709,7 +711,7 @@ This card records only Granular activated carbon entering n-Hexane Extraction an
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_materials`
@@ -724,7 +726,7 @@ This card records only Process water entering n-Hexane Extraction and Solvent Re
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_utilities`
@@ -739,7 +741,7 @@ This card records only Electricity, grid entering n-Hexane Extraction and Solven
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_utilities`
@@ -754,7 +756,7 @@ This card records only Purchased steam entering n-Hexane Extraction and Solvent 
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_utilities`
@@ -769,7 +771,7 @@ This card records only Purchased hot water entering n-Hexane Extraction and Solv
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_utilities`
@@ -792,7 +794,7 @@ This card records only Recovered n-hexane leaving n-Hexane Extraction and Solven
 - Amount rule: weighed net mass of this exact product or co-product; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_products`
@@ -807,7 +809,7 @@ This card records only Solvent-extracted fatty phase leaving n-Hexane Extraction
 - Amount rule: weighed net mass of this exact product or co-product; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_products`
@@ -824,7 +826,7 @@ This card records only Aqueous phase from n-hexane distillation leaving n-Hexane
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_wastes`
@@ -839,7 +841,7 @@ This card records only n-Hexane distillation bottoms leaving n-Hexane Extraction
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_wastes`
@@ -854,7 +856,7 @@ This card records only Spent granular activated carbon from n-hexane vapor contr
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solvent_wastes`
@@ -871,7 +873,7 @@ This card records only n-Hexane, to air leaving n-Hexane Extraction and Solvent 
 - Amount rule: calculate this exact n-hexane release from the measured solvent balance or direct monitoring; no PCR default loss rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_emission_balance`
@@ -886,7 +888,7 @@ This card records only n-Hexane, to water leaving n-Hexane Extraction and Solven
 - Amount rule: calculate this exact n-hexane release from the measured solvent balance or direct monitoring; no PCR default loss rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_emission_balance`
@@ -908,7 +910,7 @@ This card records only Activated bleaching earth entering Adsorption, Filtration
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -923,7 +925,7 @@ This card records only Powdered activated carbon entering Adsorption, Filtration
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -938,7 +940,7 @@ This card records only Diatomaceous earth filter aid entering Adsorption, Filtra
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -953,7 +955,7 @@ This card records only Cellulose filter aid entering Adsorption, Filtration, Con
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -968,7 +970,7 @@ This card records only Polypropylene filter cloth entering Adsorption, Filtratio
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -983,7 +985,7 @@ This card records only Process water entering Adsorption, Filtration, Concentrat
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
@@ -998,7 +1000,7 @@ This card records only Electricity, grid entering Adsorption, Filtration, Concen
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
@@ -1013,7 +1015,7 @@ This card records only Purchased steam entering Adsorption, Filtration, Concentr
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
@@ -1028,7 +1030,7 @@ This card records only Purchased hot water entering Adsorption, Filtration, Conc
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utilities`
@@ -1043,7 +1045,7 @@ This card records only Ammonia refrigerant (R717) entering Adsorption, Filtratio
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -1058,7 +1060,7 @@ This card records only Carbon dioxide refrigerant (R744) entering Adsorption, Fi
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -1073,7 +1075,7 @@ This card records only Propane refrigerant (R290) entering Adsorption, Filtratio
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -1098,7 +1100,7 @@ This card records only Spent activated bleaching earth from residue polishing le
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1113,7 +1115,7 @@ This card records only Spent powdered activated carbon from residue polishing le
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1128,7 +1130,7 @@ This card records only Spent diatomaceous earth from residue filtration leaving 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1143,7 +1145,7 @@ This card records only Spent cellulose filter aid from residue filtration leavin
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1158,7 +1160,7 @@ This card records only Spent polypropylene filter cloth from residue filtration 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1173,7 +1175,7 @@ This card records only Evaporator condensate from residue concentration leaving 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1188,7 +1190,7 @@ This card records only Vacuum-pump seal-water effluent leaving Adsorption, Filtr
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_wastes`
@@ -1205,7 +1207,7 @@ This card records only Ammonia (R717), to air leaving Adsorption, Filtration, Co
 - Amount rule: calculate release of this exact refrigerant from a verified charge, purchase, recovery, and stock mass balance; no PCR default loss rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_refrigerant_balance`
@@ -1220,7 +1222,7 @@ This card records only Carbon dioxide (R744), to air leaving Adsorption, Filtrat
 - Amount rule: calculate release of this exact refrigerant from a verified charge, purchase, recovery, and stock mass balance; no PCR default loss rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_refrigerant_balance`
@@ -1235,7 +1237,7 @@ This card records only Propane (R290), to air leaving Adsorption, Filtration, Co
 - Amount rule: calculate release of this exact refrigerant from a verified charge, purchase, recovery, and stock mass balance; no PCR default loss rate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_refrigerant_balance`
@@ -1250,7 +1252,7 @@ This card records only Particulate matter, ≤2.5 µm, to air leaving Adsorption
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_air_emissions`
@@ -1265,7 +1267,7 @@ This card records only Particulate matter, 2.5–10 µm, to air leaving Adsorpti
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_air_emissions`
@@ -1287,7 +1289,7 @@ This card records only Natural gas entering On-site Fuel Combustion for Process 
 - Amount rule: metered or invoiced lower-heating-value energy for this exact fuel; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utilities`
@@ -1302,7 +1304,7 @@ This card records only Diesel fuel entering On-site Fuel Combustion for Process 
 - Amount rule: metered or invoiced lower-heating-value energy for this exact fuel; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utilities`
@@ -1317,7 +1319,7 @@ This card records only Liquefied petroleum gas entering On-site Fuel Combustion 
 - Amount rule: metered or invoiced lower-heating-value energy for this exact fuel; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_utilities`
@@ -1344,7 +1346,7 @@ This card records only Carbon dioxide, fossil, to air leaving On-site Fuel Combu
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1359,7 +1361,7 @@ This card records only Carbon monoxide, to air leaving On-site Fuel Combustion f
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1374,7 +1376,7 @@ This card records only Nitrogen dioxide, to air leaving On-site Fuel Combustion 
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1389,7 +1391,7 @@ This card records only Sulfur dioxide, to air leaving On-site Fuel Combustion fo
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1404,7 +1406,7 @@ This card records only Particulate matter, ≤2.5 µm, to air leaving On-site Fu
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1419,7 +1421,7 @@ This card records only Particulate matter, 2.5–10 µm, to air leaving On-site 
 - Amount rule: calculate from measured use of the named fuel and a documented facility-specific or cited factor, or measure directly; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_thermal_air_emissions`
@@ -1441,7 +1443,7 @@ This card records only Electricity, grid entering Packaging, Storage, and Produc
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_utilities`
@@ -1456,7 +1458,7 @@ This card records only High-density polyethylene drum entering Packaging, Storag
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1471,7 +1473,7 @@ This card records only Carbon steel drum entering Packaging, Storage, and Produc
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1486,7 +1488,7 @@ This card records only High-density polyethylene intermediate bulk-container bot
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1501,7 +1503,7 @@ This card records only Carbon steel intermediate bulk-container cage entering Pa
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1516,7 +1518,7 @@ This card records only Polypropylene flexible intermediate bulk container enteri
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1531,7 +1533,7 @@ This card records only Low-density polyethylene liner entering Packaging, Storag
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1546,7 +1548,7 @@ This card records only Kraft paper sack entering Packaging, Storage, and Product
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1561,7 +1563,7 @@ This card records only Wood pallet entering Packaging, Storage, and Product Rele
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1576,7 +1578,7 @@ This card records only Low-density polyethylene stretch film entering Packaging,
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1591,7 +1593,7 @@ This card records only Paper pressure-sensitive label entering Packaging, Storag
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_materials`
@@ -1609,12 +1611,14 @@ This card records only Paper pressure-sensitive label entering Packaging, Storag
 
 This card records only the net conforming CPC 21932 reference product leaving Packaging, Storage, and Product Release at the declared factory gate. Obtain the release mass from the fixed reference definition reconciled to release-scale records; no packaging mass or co-product mass may be included.
 
+Output measurement — exactly 1 kg net conforming CPC 21932 product at release; packaging is excluded.
+
 - Selected flow: Degras; residues resulting from the treatment of fatty substances or animal or vegetable waxes `98984fb7-e8b6-4d33-b6c7-130f38acbf15`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg net conforming CPC 21932 product at release; packaging is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol: `cp_release_reference_product`
@@ -1631,7 +1635,7 @@ This card records only Off-specification CPC 21932 degras residue leaving Packag
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1646,7 +1650,7 @@ This card records only High-density polyethylene drum scrap leaving Packaging, S
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1661,7 +1665,7 @@ This card records only Carbon steel drum scrap leaving Packaging, Storage, and P
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1676,7 +1680,7 @@ This card records only High-density polyethylene intermediate bulk-container bot
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1691,7 +1695,7 @@ This card records only Carbon steel intermediate bulk-container cage scrap leavi
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1706,7 +1710,7 @@ This card records only Polypropylene flexible intermediate bulk-container scrap 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1721,7 +1725,7 @@ This card records only Low-density polyethylene liner scrap leaving Packaging, S
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1736,7 +1740,7 @@ This card records only Kraft paper sack scrap leaving Packaging, Storage, and Pr
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1751,7 +1755,7 @@ This card records only Broken wood pallet leaving Packaging, Storage, and Produc
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1766,7 +1770,7 @@ This card records only Low-density polyethylene stretch-film scrap leaving Packa
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1781,7 +1785,7 @@ This card records only Paper label backing scrap leaving Packaging, Storage, and
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_wastes`
@@ -1805,7 +1809,7 @@ This card records only Process water entering Equipment Cleaning and Sanitation 
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -1820,7 +1824,7 @@ This card records only Sodium hydroxide entering Equipment Cleaning and Sanitati
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_materials`
@@ -1835,7 +1839,7 @@ This card records only Nitric acid entering Equipment Cleaning and Sanitation wh
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_materials`
@@ -1850,7 +1854,7 @@ This card records only Phosphoric acid entering Equipment Cleaning and Sanitatio
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_materials`
@@ -1865,7 +1869,7 @@ This card records only Peracetic acid entering Equipment Cleaning and Sanitation
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_materials`
@@ -1880,7 +1884,7 @@ This card records only Hydrogen peroxide entering Equipment Cleaning and Sanitat
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_materials`
@@ -1895,7 +1899,7 @@ This card records only Electricity, grid entering Equipment Cleaning and Sanitat
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -1910,7 +1914,7 @@ This card records only Purchased steam entering Equipment Cleaning and Sanitatio
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -1925,7 +1929,7 @@ This card records only Purchased hot water entering Equipment Cleaning and Sanit
 - Amount rule: metered or invoiced delivered energy for this exact purchased carrier; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_utilities`
@@ -1950,7 +1954,7 @@ This card records only Alkaline equipment-cleaning wastewater leaving Equipment 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastes`
@@ -1965,7 +1969,7 @@ This card records only Nitric-acid equipment-cleaning wastewater leaving Equipme
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastes`
@@ -1980,7 +1984,7 @@ This card records only Phosphoric-acid equipment-cleaning wastewater leaving Equ
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastes`
@@ -1995,7 +1999,7 @@ This card records only Peracetic-acid equipment-disinfection wastewater leaving 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastes`
@@ -2010,7 +2014,7 @@ This card records only Final equipment-rinse wastewater leaving Equipment Cleani
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_wastes`
@@ -2034,7 +2038,7 @@ This card records only Electricity, grid entering On-site Wastewater Treatment w
 - Amount rule: metered electricity delivered to this stage, with shared meters allocated by documented operating records; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_utilities`
@@ -2049,7 +2053,7 @@ This card records only Process water entering On-site Wastewater Treatment when 
 - Amount rule: metered volume of this exact water input; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_utilities`
@@ -2064,7 +2068,7 @@ This card records only Ferric chloride entering On-site Wastewater Treatment whe
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2079,7 +2083,7 @@ This card records only Aluminium sulfate entering On-site Wastewater Treatment w
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2094,7 +2098,7 @@ This card records only Calcium hydroxide entering On-site Wastewater Treatment w
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2109,7 +2113,7 @@ This card records only Sodium hydroxide entering On-site Wastewater Treatment wh
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2124,7 +2128,7 @@ This card records only Sulfuric acid entering On-site Wastewater Treatment when 
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2139,7 +2143,7 @@ This card records only Sodium carbonate entering On-site Wastewater Treatment wh
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2154,7 +2158,7 @@ This card records only Anionic polyacrylamide entering On-site Wastewater Treatm
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2169,7 +2173,7 @@ This card records only Granular activated carbon entering On-site Wastewater Tre
 - Amount rule: foreground measured or invoiced net mass for this exact flow; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_materials`
@@ -2194,7 +2198,7 @@ This card records only Wastewater-treatment screen rejects leaving On-site Waste
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2209,7 +2213,7 @@ This card records only Dissolved-air-flotation skimmings leaving On-site Wastewa
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2224,7 +2228,7 @@ This card records only Wastewater biological sludge leaving On-site Wastewater T
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2239,7 +2243,7 @@ This card records only Wastewater chemical-precipitation sludge leaving On-site 
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2254,7 +2258,7 @@ This card records only Spent granular activated carbon from wastewater treatment
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2269,7 +2273,7 @@ This card records only Treated process wastewater leaving On-site Wastewater Tre
 - Amount rule: weighed or mass-balanced net mass of this exact waste stream; no PCR default
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_wastes`
@@ -2286,7 +2290,7 @@ This card records only Chemical oxygen demand, to water leaving On-site Wastewat
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2301,7 +2305,7 @@ This card records only Biochemical oxygen demand, to water leaving On-site Waste
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2316,7 +2320,7 @@ This card records only Total organic carbon, to water leaving On-site Wastewater
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2331,7 +2335,7 @@ This card records only Total nitrogen, to water leaving On-site Wastewater Treat
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2346,7 +2350,7 @@ This card records only Total phosphorus, to water leaving On-site Wastewater Tre
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2361,7 +2365,7 @@ This card records only Suspended solids, to water leaving On-site Wastewater Tre
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2376,7 +2380,7 @@ This card records only Chloride, to water leaving On-site Wastewater Treatment w
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2391,7 +2395,7 @@ This card records only Sulfate, to water leaving On-site Wastewater Treatment wh
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2406,7 +2410,7 @@ This card records only n-Hexane, to water leaving On-site Wastewater Treatment w
 - Amount rule: calculate this parameter load from matched treated-effluent flow and laboratory concentration; no PCR default concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_effluent_analysis`
@@ -2421,7 +2425,7 @@ This card records only Ammonia, to air leaving On-site Wastewater Treatment when
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emissions`
@@ -2436,7 +2440,7 @@ This card records only Hydrogen sulfide, to air leaving On-site Wastewater Treat
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emissions`
@@ -2451,7 +2455,7 @@ This card records only Methane, biogenic, to air leaving On-site Wastewater Trea
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emissions`
@@ -2466,7 +2470,7 @@ This card records only Carbon dioxide, biogenic, to air leaving On-site Wastewat
 - Amount rule: calculate the load from measured flow and concentration or record a direct calibrated mass measurement; no PCR default factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming CPC 21932 reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_air_emissions`
@@ -2486,41 +2490,43 @@ This card records only Carbon dioxide, biogenic, to air leaving On-site Wastewat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_materials` | `residue_receipt_mechanical_conditioning` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_receipt_utilities` | `residue_receipt_mechanical_conditioning` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_receipt_wastes` | `residue_receipt_mechanical_conditioning` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_aqueous_utilities` | `aqueous_splitting_washing` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_aqueous_materials` | `aqueous_splitting_washing` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_aqueous_products` | `aqueous_splitting_washing` | each linked atomic product or co-product output | batch release and scale record | flow identity; process; date; quantity; unit; lot or meter id | weigh each named output separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration and batch reconciliation |
-| `cp_aqueous_wastes` | `aqueous_splitting_washing` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_solvent_materials` | `solvent_extraction_recovery` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_solvent_utilities` | `solvent_extraction_recovery` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_solvent_products` | `solvent_extraction_recovery` | each linked atomic product or co-product output | batch release and scale record | flow identity; process; date; quantity; unit; lot or meter id | weigh each named output separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration and batch reconciliation |
-| `cp_solvent_wastes` | `solvent_extraction_recovery` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_solvent_emission_balance` | `solvent_extraction_recovery` | n-hexane release to each receiving medium | solvent inventory and monitoring record | purchases; opening stock; recovery; closing stock; product retention; waste; measured release | close the n-hexane balance and keep air and water releases separate | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | tank calibration, purchase, recovery, waste, and monitoring records |
-| `cp_finishing_materials` | `adsorption_filtration_concentration_cooling` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_finishing_utilities` | `adsorption_filtration_concentration_cooling` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_finishing_wastes` | `adsorption_filtration_concentration_cooling` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_finishing_refrigerant_balance` | `adsorption_filtration_concentration_cooling` | each named refrigerant release | refrigerant service and inventory record | refrigerant identity; opening stock; purchases; charge; recovery; closing stock | close a separate mass balance for each refrigerant | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | service log, cylinder weights, and stock reconciliation |
-| `cp_finishing_air_emissions` | `adsorption_filtration_concentration_cooling` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | sampling report, instrument calibration, and factor provenance |
-| `cp_thermal_utilities` | `onsite_fuel_combustion` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_thermal_air_emissions` | `onsite_fuel_combustion` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | sampling report, instrument calibration, and factor provenance |
-| `cp_release_utilities` | `packaging_storage_release` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_release_materials` | `packaging_storage_release` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_receipt_materials` | `residue_receipt_mechanical_conditioning` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_receipt_utilities` | `residue_receipt_mechanical_conditioning` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_receipt_wastes` | `residue_receipt_mechanical_conditioning` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_aqueous_utilities` | `aqueous_splitting_washing` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_aqueous_materials` | `aqueous_splitting_washing` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_aqueous_products` | `aqueous_splitting_washing` | each linked atomic product or co-product output | batch release and scale record | flow identity; process; date; quantity; unit; lot or meter id | weigh each named output separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration and batch reconciliation |
+| `cp_aqueous_wastes` | `aqueous_splitting_washing` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_solvent_materials` | `solvent_extraction_recovery` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_solvent_utilities` | `solvent_extraction_recovery` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_solvent_products` | `solvent_extraction_recovery` | each linked atomic product or co-product output | batch release and scale record | flow identity; process; date; quantity; unit; lot or meter id | weigh each named output separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration and batch reconciliation |
+| `cp_solvent_wastes` | `solvent_extraction_recovery` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_solvent_emission_balance` | `solvent_extraction_recovery` | n-hexane release to each receiving medium | solvent inventory and monitoring record | purchases; opening stock; recovery; closing stock; product retention; waste; measured release | close the n-hexane balance and keep air and water releases separate. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | tank calibration, purchase, recovery, waste, and monitoring records |
+| `cp_finishing_materials` | `adsorption_filtration_concentration_cooling` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_finishing_utilities` | `adsorption_filtration_concentration_cooling` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_finishing_wastes` | `adsorption_filtration_concentration_cooling` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_finishing_refrigerant_balance` | `adsorption_filtration_concentration_cooling` | each named refrigerant release | refrigerant service and inventory record | refrigerant identity; opening stock; purchases; charge; recovery; closing stock | close a separate mass balance for each refrigerant. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | service log, cylinder weights, and stock reconciliation |
+| `cp_finishing_air_emissions` | `adsorption_filtration_concentration_cooling` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | sampling report, instrument calibration, and factor provenance |
+| `cp_thermal_utilities` | `onsite_fuel_combustion` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_thermal_air_emissions` | `onsite_fuel_combustion` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | sampling report, instrument calibration, and factor provenance |
+| `cp_release_utilities` | `packaging_storage_release` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_release_materials` | `packaging_storage_release` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
 | `cp_release_reference_product` | `packaging_storage_release` | net conforming reference product output | batch release record | batch id; exact source identity; route; net product mass; packaging mass; release status | reconcile the fixed 1 kg reference to calibrated release-scale records | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, product specification, and release authorization |
-| `cp_release_wastes` | `packaging_storage_release` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_sanitation_utilities` | `cleaning_sanitation` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_sanitation_materials` | `cleaning_sanitation` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_sanitation_wastes` | `cleaning_sanitation` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_wwt_utilities` | `onsite_wastewater_treatment` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | meter calibration, invoice, and allocation worksheet |
-| `cp_wwt_materials` | `onsite_wastewater_treatment` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, invoice, lot, and stock reconciliation |
-| `cp_wwt_wastes` | `onsite_wastewater_treatment` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | scale calibration, manifest, and destination record |
-| `cp_wwt_effluent_analysis` | `onsite_wastewater_treatment` | each linked treated-effluent parameter | matched effluent-flow and laboratory record | parameter; sample id; concentration; unit; treated flow; sampling period | multiply matched flow by concentration for each parameter | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | flow-meter calibration, chain of custody, and accredited laboratory report |
-| `cp_wwt_air_emissions` | `onsite_wastewater_treatment` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor | row-declared unit | per event or meter interval | full declared study period | declared foreground site | sum each named row separately and normalize to 1 kg reference product; never merge identities | sampling report, instrument calibration, and factor provenance |
+| `cp_release_wastes` | `packaging_storage_release` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_sanitation_utilities` | `cleaning_sanitation` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_sanitation_materials` | `cleaning_sanitation` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_sanitation_wastes` | `cleaning_sanitation` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_wwt_utilities` | `onsite_wastewater_treatment` | each linked atomic utility input | meter or carrier invoice record | carrier identity; meter id; start; end; quantity; unit; operating hours | read carrier-specific meter or document a shared-meter allocation. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | meter calibration, invoice, and allocation worksheet |
+| `cp_wwt_materials` | `onsite_wastewater_treatment` | each linked atomic material input | receiving, stock, or invoice record | flow identity; process; date; quantity; unit; lot or meter id | weigh or reconcile each named material separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, invoice, lot, and stock reconciliation |
+| `cp_wwt_wastes` | `onsite_wastewater_treatment` | each linked atomic waste output | container weight or transfer manifest | flow identity; process; date; quantity; unit; lot or meter id | weigh or mass-balance each named waste stream separately. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | scale calibration, manifest, and destination record |
+| `cp_wwt_effluent_analysis` | `onsite_wastewater_treatment` | each linked treated-effluent parameter | matched effluent-flow and laboratory record | parameter; sample id; concentration; unit; treated flow; sampling period | multiply matched flow by concentration for each parameter. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | flow-meter calibration, chain of custody, and accredited laboratory report |
+| `cp_wwt_air_emissions` | `onsite_wastewater_treatment` | each linked atomic air emission | stack, vent, or activity calculation record | substance; source; concentration; gas flow; duration; activity; factor source | measure directly or calculate each substance with a documented factor. sum each named row separately and normalize to 1 kg reference product; never merge identities | row-declared unit | per event or meter interval | full declared study period | declared foreground site | per 1 kg reference flow | sampling report, instrument calibration, and factor provenance |
 
 ### Calculation Rules
 

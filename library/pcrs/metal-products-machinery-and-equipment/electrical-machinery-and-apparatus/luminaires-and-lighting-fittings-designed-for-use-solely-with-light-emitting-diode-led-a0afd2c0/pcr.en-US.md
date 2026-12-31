@@ -35,11 +35,11 @@ The primary foreground result is a manufacturer-gate production dataset normaliz
 | How much | 1 kg of complete finished luminaire product, excluding packaging |
 | How well | The declared configuration passes applicable luminaire safety and functional checks and has documented outgoing luminous flux, total on-mode power, assigned lifetime, LED replaceability, driver or control-gear configuration, and reference control settings |
 | How long or cycle | One representative production period; retain the product data needed to convert the result to 1,000 lm of outgoing artificial luminous flux for 35,000 operating hours |
-| reference_flow_link | `led_luminaire_finished_mass` |
+| reference_flow_link | `finished_led_luminaire` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The primary foreground result is a manufacturer-gate production dataset normaliz
 | Required qualifiers | complete luminaire configuration; product count per reference kg; net product mass excluding packaging; indoor, outdoor, building or road application; integrated or replaceable LED light source status; LED module identity; driver or control-gear identity and integration status; outgoing luminous flux in lm; total on-mode power in W at reference control settings; assigned lifetime in h and supporting method; correlated colour temperature; control and dimming functions; supply voltage; IP and IK ratings where applicable; manufacturing geography; manufacturer gate; production period |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. A bare LED, LED module, driver, housing, optical part, or unspecified lighting product is not an acceptable reference product for this PCR.
+
+Product and gate — `led_luminaire_finished_mass`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,13 +105,15 @@ When constructing a foreground data package, every required qualifier must be de
 
 Record each material and component family separately, including structure and housing materials, heat sinks, optical glass or polymers, reflectors and diffusers, LED modules or light sources, printed circuit assemblies, driver or control gear, wiring, connectors, seals, fasteners, sensors, controls, coatings, labels, and supplied mounting accessories.
 
+Source basis — per accepted component and subassembly output and ultimately per 1 kg finished luminaire.
+
 - Selected flow: Supplier-specific material, component or subassembly flow matching the recorded item
 - Flow property / unit: Mass / kg
 - Amount rule: Received mass consumed in accepted production, corrected for returns and inventory change; component count must be converted with measured unit mass where mass invoices are unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted component and subassembly output and ultimately per 1 kg finished luminaire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -118,13 +122,15 @@ Record each material and component family separately, including structure and ho
 
 Record metered electricity, fuel and purchased thermal energy for casting, forming, machining, moulding, coating, printed-circuit assembly, soldering, curing and other on-site component operations. Supplier operations represented by complete upstream datasets are not counted again.
 
+Source basis — per accepted component and subassembly output.
+
 - Selected flow: Site- and carrier-specific electricity, fuel or thermal-energy flow
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered process energy or an engineering allocation of reconciled facility energy to the declared production line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted component and subassembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -137,13 +143,15 @@ Record metered electricity, fuel and purchased thermal energy for casting, formi
 
 Record the accepted component and subassembly mass transferred to luminaire assembly, separated by the same families used in the bill of materials.
 
+Source basis — process output.
+
 - Selected flow: Accepted luminaire component and subassembly set
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or reconciled accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_output`
 - Sources: `pep-ecopassport-psr-0014-2023`
@@ -154,13 +162,15 @@ Record the accepted component and subassembly mass transferred to luminaire asse
 
 Record metal, polymer, glass, electronic, coating, solvent, sludge and mixed scrap separately by treatment route, including rejected purchased parts not returned to suppliers.
 
+Source basis — per accepted component and subassembly output.
+
 - Selected flow: Material- and treatment-specific manufacturing waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste dispatched from the process, reconciled with storage change and supplier returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted component and subassembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -171,13 +181,15 @@ Record metal, polymer, glass, electronic, coating, solvent, sludge and mixed scr
 
 Record measured or permit-reported direct emissions to air and water from on-site fabrication, finishing, coating, soldering, cleaning or wastewater treatment. Do not duplicate releases already included in purchased energy or supplier datasets.
 
+Source basis — per accepted component and subassembly output.
+
 - Selected flow: Substance- and compartment-specific elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: Stack, discharge, solvent-balance or permit record attributable to the declared process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted component and subassembly output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_releases`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -192,13 +204,15 @@ Record measured or permit-reported direct emissions to air and water from on-sit
 
 Record the accepted component set entering assembly, including every item necessary to make the declared luminaire function as sold or specified.
 
+Source basis — per assembled luminaire output.
+
 - Selected flow: Accepted luminaire component and subassembly set
 - Flow property / unit: Mass / kg
 - Amount rule: Issued-to-production mass and count reconciled to accepted assembly output and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per assembled luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_material_issue`
 - Sources: `pep-ecopassport-psr-0014-2023`
@@ -207,13 +221,15 @@ Record the accepted component set entering assembly, including every item necess
 
 Record solder, wire, connectors, thermal-interface materials, adhesives, sealants, lubricants, cleaning agents, coatings, labels and other consumables that cross the assembly boundary.
 
+Source basis — per assembled luminaire output.
+
 - Selected flow: Product-specific auxiliary-material flow
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased or issued amount corrected for stock change, returns and separately recorded waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per assembled luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_materials`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -222,13 +238,15 @@ Record solder, wire, connectors, thermal-interface materials, adhesives, sealant
 
 Record electricity, fuel and thermal energy for assembly, wiring, fastening, sealing, curing, cleaning and finishing.
 
+Source basis — per assembled luminaire output.
+
 - Selected flow: Site- and carrier-specific electricity, fuel or thermal-energy flow
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered line energy or documented allocation of reconciled facility energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per assembled luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -241,13 +259,15 @@ Record electricity, fuel and thermal energy for assembly, wiring, fastening, sea
 
 Record the mass and count of complete assembled luminaires transferred to testing, including integrated or specified LED source and control gear.
 
+Source basis — process output.
+
 - Selected flow: Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or reconciled assembled mass and accepted unit count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_output`
 - Sources: `pep-ecopassport-psr-0014-2023`
@@ -258,13 +278,15 @@ Record the mass and count of complete assembled luminaires transferred to testin
 
 Record separated electronic, metal, polymer, glass, cable, solder, adhesive, solvent, wipe and mixed wastes, including rework losses that leave the process.
 
+Source basis — per assembled luminaire output.
+
 - Selected flow: Material- and treatment-specific assembly waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste and rejected-unit mass dispatched from the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per assembled luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -279,13 +301,15 @@ Record separated electronic, metal, polymer, glass, cable, solder, adhesive, sol
 
 Record the mass and count of assembled complete luminaires submitted for functional, safety, electrical and photometric acceptance.
 
+Source basis — per conforming tested luminaire output.
+
 - Selected flow: Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: Tested mass and unit count from test-lot records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conforming tested luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_performance`
 - Sources: `iec-60598-1-2024`; `pep-ecopassport-psr-0014-2023`
@@ -294,13 +318,15 @@ Record the mass and count of assembled complete luminaires submitted for functio
 
 Record electricity consumed during burn-in, safety, electrical, control-function and photometric tests that is not already included in facility allocation.
 
+Source basis — per conforming tested luminaire output.
+
 - Selected flow: Site-specific electricity supply flow
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered test-bench electricity or tested power multiplied by recorded test duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming tested luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_performance`
 - Sources: `iec-60598-1-2024`
@@ -313,13 +339,15 @@ Record electricity consumed during burn-in, safety, electrical, control-function
 
 Record the net product mass, accepted count, outgoing luminous flux, total on-mode power, control settings, assigned lifetime evidence and applicable safety or conformity report identifiers for the exact declared configuration.
 
+Source basis — process output.
+
 - Selected flow: Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted tested net mass excluding packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_performance`
 - Sources: `iec-60598-1-2024`; `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources`
@@ -330,13 +358,15 @@ Record the net product mass, accepted count, outgoing luminous flux, total on-mo
 
 Record rejected luminaires and failed LED modules, drivers, control gear and other replaced parts by mass and treatment route; units successfully reworked remain in the product balance and their added materials and energy are recorded.
 
+Source basis — per conforming tested luminaire output.
+
 - Selected flow: Product- and treatment-specific electronic equipment waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed failed units and parts leaving the test or rework system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conforming tested luminaire output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -351,13 +381,15 @@ Record rejected luminaires and failed LED modules, drivers, control gear and oth
 
 Record the complete conforming luminaire mass and count transferred to final inspection and packaging.
 
+Source basis — per finished luminaire at manufacturer gate.
+
 - Selected flow: Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: Transferred net product mass and count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finished luminaire at manufacturer gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `pep-ecopassport-psr-0014-2023`
@@ -366,13 +398,15 @@ Record the complete conforming luminaire mass and count transferred to final ins
 
 Record boxes, paper and plastic protection, films, foams, pallets, labels and manuals by material and mass; document reusable packaging cycles separately.
 
+Source basis — per finished luminaire at manufacturer gate.
+
 - Selected flow: Material-specific packaging flow
 - Flow property / unit: Mass / kg
 - Amount rule: Packaging issued per packed product, corrected for reuse and packaging scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finished luminaire at manufacturer gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `pep-ecopassport-psr-0014-2023`
@@ -385,12 +419,14 @@ Record boxes, paper and plastic protection, films, foams, pallets, labels and ma
 
 This output is the reference product. Packaging is inventoried with the product system but excluded from the 1 kg product mass.
 
+Output measurement — fixed reference output of 1 kg net complete luminaire, with product count retained.
+
 - Selected flow: Luminaires and lighting fittings, designed for use solely with light-emitting diode (LED) light sources `3253c9d6-cf81-41e6-8997-f59f437c3f2d`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output of 1 kg net complete luminaire, with product count retained
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_records`
@@ -402,13 +438,15 @@ This output is the reference product. Packaging is inventoried with the product 
 
 Record damaged and trimmed cardboard, paper, film, foam, wood and other packaging waste by mass and treatment route.
 
+Source basis — per finished luminaire at manufacturer gate.
+
 - Selected flow: Material- and treatment-specific packaging waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed packaging waste from the declared packing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per finished luminaire at manufacturer gate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_rejects`
 - Sources: `pep-ecopassport-pcr-ed4-2021`
@@ -428,7 +466,7 @@ For a lifecycle projection, record the finished luminaire, actual distribution, 
 - Amount rule: Scenario quantity derived from product mass, shipment and installation records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared complete-luminaire configuration or service reference
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distribution_installation`
@@ -443,7 +481,7 @@ Record electricity for the complete luminaire at declared reference control sett
 - Amount rule: Calculate from recorded power, operating and standby hours, control schedule and component replacement records; do not use generic savings assumptions as foreground facts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared complete-luminaire configuration or service reference
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_maintenance`
@@ -462,7 +500,7 @@ Retain the delivered outgoing luminous flux, operating time, power and control s
 - Amount rule: Recorded or calculated service performance and used-product mass for the declared scenario
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared complete-luminaire configuration or service reference
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_maintenance`
@@ -479,7 +517,7 @@ Record installation packaging, replaced LED sources or modules, drivers, control
 - Amount rule: Weighed or component-mass-derived waste from installation and maintenance records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared complete-luminaire configuration or service reference
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_use_maintenance`
@@ -500,7 +538,7 @@ Record the complete used luminaire and separately accumulated LED sources or mod
 - Amount rule: Scenario mass reconciled to installed product and maintenance replacements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per declared complete-luminaire configuration or service reference
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life`
@@ -514,13 +552,15 @@ Record the complete used luminaire and separately accumulated LED sources or mod
 
 Record only material outputs that meet the declared end-of-waste boundary, separated by material and supported by treatment records. Keep optional substitution benefits outside the product-system inventory and report them separately.
 
+Source basis — per treated used-luminaire mass.
+
 - Selected flow: Material-specific recovered product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or operator-reported recovered mass after treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per treated used-luminaire mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life`
 - Sources: `pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee`
@@ -531,13 +571,15 @@ Record only material outputs that meet the declared end-of-waste boundary, separ
 
 Record residues to recycling, energy recovery, incineration and landfill without using unverified generic rates in place of actual scenario evidence.
 
+Source basis — per treated used-luminaire mass.
+
 - Selected flow: Material- and treatment-specific final residue flow
 - Flow property / unit: Mass / kg
 - Amount rule: Treatment-operator mass balance by route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per treated used-luminaire mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life`
 - Sources: `pep-ecopassport-psr-0014-2023`; `eu-2012-19-weee`
@@ -548,13 +590,15 @@ Record residues to recycling, energy recovery, incineration and landfill without
 
 Record treatment-facility direct emissions to air, water and soil when they are not already represented in the selected treatment datasets.
 
+Source basis — per treated used-luminaire mass.
+
 - Selected flow: Substance- and compartment-specific elementary flow
 - Flow property / unit: Mass / kg
 - Amount rule: Treatment-operator measurement, permit report or verified facility inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per treated used-luminaire mass
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_end_of_life`
 - Sources: `eu-2012-19-weee`
@@ -574,19 +618,19 @@ Record treatment-facility direct emissions to air, water and soil when they are 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_receipts` | `component_and_subassembly_supply` | material, component and subassembly inputs | ERP purchase, goods-receipt, BOM and supplier record | item id; supplier; site; quantity; unit; unit mass; material family; recycled content; returned quantity; opening and closing stock; upstream dataset ref | reconcile BOM issues, receipts, returns and stock change; verify representative unit masses | kg; item | per lot or receipt | representative production period, normally at least 12 consecutive months | every production and subcontracting site in scope | aggregate by item and site, then normalize to accepted component output and 1 kg finished product | approved BOM; invoice or receipt; calibrated scale record; supplier declaration; upstream dataset identity |
-| `cp_process_energy` | `component_and_subassembly_supply`; `luminaire_assembly` | fabrication, assembly and finishing energy | meter, fuel delivery and utility invoice | meter id; carrier; start and end reading; fuel amount; conversion factor; line runtime; facility total; allocation driver | prefer submetering; otherwise reconcile invoices and allocate using documented causal driver | kWh; MJ | monthly and per campaign where available | same period as production output | each included site and line | sum by carrier and site, subtract excluded loads, allocate and normalize to process output | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_component_output` | `component_and_subassembly_supply` | accepted components and subassemblies | production and quality record | item id; accepted mass; accepted count; reject mass; date; destination | calibrated weighing or accepted count multiplied by verified unit mass | kg; item | per lot | representative production period | each included fabrication or supplier site | sum accepted output by family and reconcile to inputs and waste | scale calibration; quality-release record; unit-mass study |
-| `cp_waste_and_rejects` | `component_and_subassembly_supply`; `luminaire_assembly`; `functional_safety_photometric_testing`; `final_packaging` | scrap, rejects and process waste | waste ticket, reject log and storage record | waste type; material; mass; treatment route; haulier; receiver; rejected item count; returned-to-supplier quantity; opening and closing storage | weigh dispatched waste and reconcile reject logs, returns and storage change | kg | per shipment and monthly | same period as production output | all included sites | aggregate by process, material and treatment route; normalize to accepted output | calibrated weighbridge; waste transfer note; receiver certificate; reject disposition record |
-| `cp_direct_releases` | `component_and_subassembly_supply` | direct releases to air, water and soil | stack, discharge, solvent-balance and permit record | substance; compartment; measured concentration; flow; duration; calculated mass; method; detection limit | use facility monitoring or documented mass balance and isolate the declared process contribution | kg | as monitored and at least annually | same period as production output | every emitting site in scope | calculate mass by substance and allocate only with documented causal driver | laboratory report; permit report; monitoring calibration; mass-balance worksheet |
-| `cp_assembly_material_issue` | `luminaire_assembly` | components issued and assembled product | work order, material issue and return record | work order; product configuration; item id; issued quantity; returned quantity; accepted unit count; product mass | reconcile issued and returned items to accepted assembly output | kg; item | per work order | representative production period | each assembly site | aggregate by configuration and site, then normalize to assembled output | controlled BOM; work-order closeout; scale record |
-| `cp_auxiliary_materials` | `luminaire_assembly` | solder, adhesives, sealants, cleaning and other auxiliaries | purchase, issue and stock record | material id; amount; unit; stock change; returned amount; waste amount | reconcile purchases or issues with stock change and waste | kg | monthly or per campaign | representative production period | each assembly site | aggregate by material and normalize to assembled output | invoice; material issue; inventory reconciliation; safety data sheet |
-| `cp_assembly_output` | `luminaire_assembly` | assembled complete luminaire | production completion record | configuration; accepted count; net unit mass; rework count; date | accepted count multiplied by verified unit mass or total calibrated weighing | kg; item | per lot | representative production period | each assembly site | sum accepted mass and count; reconcile to component inputs and waste | scale calibration; final assembly record; BOM reconciliation |
-| `cp_test_performance` | `functional_safety_photometric_testing` | tested product, test electricity and declared performance | test-lot record and accredited or controlled test report | configuration; serial or lot id; tested count; pass/fail; test duration; power; outgoing luminous flux; control setting; supply voltage; CCT; IP/IK where applicable; lifetime evidence; report id | apply the relevant luminaire test method to the complete declared configuration; link results to production lots | kg; item; h; W; kWh; lm; K | per qualification and routine test plan | current product design and production period | each tested configuration and responsible laboratory | aggregate routine test energy and rejects; retain configuration-specific performance without averaging incompatible variants | laboratory accreditation or competence evidence; test method; equipment calibration; signed report; conformity record |
-| `cp_packaging_records` | `final_packaging` | product and packaging at manufacturer gate | packaging BOM, issue, reuse and shipment record | packaging item; material; mass; units per product; reuse cycles; product count; net product mass; shipment date | weigh representative packaging items and reconcile issues to packed output | kg; item; reuse cycle | per packaging design and shipment period | representative production period | each packing site | aggregate by material, divide reusable packaging by documented uses, and normalize to 1 kg net product | packaging specification; scale record; issue record; reuse log |
-| `cp_distribution_installation` | `distribution_installation_use_maintenance` | distribution and installation scenario | shipment and installation record | origin; destination; mode; distance; load factor; product and packaging mass; remote power supply; fixing and connector items; installation waste | use actual logistics and installation records or a separately identified justified scenario | kg; km; tkm | per route or project | declared scenario period | declared market and installation sites | calculate transport work and installed-item inventory per declared configuration | bill of lading; route evidence; installation specification; project record |
-| `cp_use_maintenance` | `distribution_installation_use_maintenance` | use electricity, service and replacements | power test, operating schedule, control log and maintenance record | on-mode power; standby power; control setting; operating hours; outgoing luminous flux; assigned lifetime; component lifetime; replacement date and mass; electricity geography | combine complete-luminaire power at reference settings with recorded or explicitly scenario-defined operating hours; use actual maintenance records where available | W; kWh; h; lm; kg | continuous or per operating and maintenance event | declared service scenario | declared application and geography | calculate energy and replacements per configuration and service reference; keep measured facts separate from scenario assumptions | power and photometric test report; control-system log; maintenance order; component declaration |
-| `cp_end_of_life` | `end_of_life_treatment` | collection, sorting, recovery and final residues | take-back, recycler and treatment record | collected mass; component or material category; transport; treatment route; recovered output; residue; destination; operator and permit | use actual scheme or operator mass balance; identify any separately modelled scenario | kg; km; tkm | per batch or reporting year | declared end-of-life scenario | declared market and treatment system | reconcile input mass to recovered outputs and residues and normalize to treated product | transfer note; treatment certificate; operator mass balance; permit; producer-responsibility evidence |
+| `cp_bom_component_receipts` | `component_and_subassembly_supply` | material, component and subassembly inputs | ERP purchase, goods-receipt, BOM and supplier record | item id; supplier; site; quantity; unit; unit mass; material family; recycled content; returned quantity; opening and closing stock; upstream dataset ref | reconcile BOM issues, receipts, returns and stock change; verify representative unit masses. aggregate by item and site, then normalize to accepted component output and 1 kg finished product | kg; item | per lot or receipt | representative production period, normally at least 12 consecutive months | every production and subcontracting site in scope | per 1 kg reference flow | approved BOM; invoice or receipt; calibrated scale record; supplier declaration; upstream dataset identity |
+| `cp_process_energy` | `component_and_subassembly_supply`; `luminaire_assembly` | fabrication, assembly and finishing energy | meter, fuel delivery and utility invoice | meter id; carrier; start and end reading; fuel amount; conversion factor; line runtime; facility total; allocation driver | prefer submetering; otherwise reconcile invoices and allocate using documented causal driver. sum by carrier and site, subtract excluded loads, allocate and normalize to process output | kWh; MJ | monthly and per campaign where available | same period as production output | each included site and line | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_component_output` | `component_and_subassembly_supply` | accepted components and subassemblies | production and quality record | item id; accepted mass; accepted count; reject mass; date; destination | calibrated weighing or accepted count multiplied by verified unit mass. sum accepted output by family and reconcile to inputs and waste | kg; item | per lot | representative production period | each included fabrication or supplier site | per 1 kg reference flow | scale calibration; quality-release record; unit-mass study |
+| `cp_waste_and_rejects` | `component_and_subassembly_supply`; `luminaire_assembly`; `functional_safety_photometric_testing`; `final_packaging` | scrap, rejects and process waste | waste ticket, reject log and storage record | waste type; material; mass; treatment route; haulier; receiver; rejected item count; returned-to-supplier quantity; opening and closing storage | weigh dispatched waste and reconcile reject logs, returns and storage change. aggregate by process, material and treatment route; normalize to accepted output | kg | per shipment and monthly | same period as production output | all included sites | per 1 kg reference flow | calibrated weighbridge; waste transfer note; receiver certificate; reject disposition record |
+| `cp_direct_releases` | `component_and_subassembly_supply` | direct releases to air, water and soil | stack, discharge, solvent-balance and permit record | substance; compartment; measured concentration; flow; duration; calculated mass; method; detection limit | use facility monitoring or documented mass balance and isolate the declared process contribution. calculate mass by substance and allocate only with documented causal driver | kg | as monitored and at least annually | same period as production output | every emitting site in scope | per 1 kg reference flow | laboratory report; permit report; monitoring calibration; mass-balance worksheet |
+| `cp_assembly_material_issue` | `luminaire_assembly` | components issued and assembled product | work order, material issue and return record | work order; product configuration; item id; issued quantity; returned quantity; accepted unit count; product mass | reconcile issued and returned items to accepted assembly output. aggregate by configuration and site, then normalize to assembled output | kg; item | per work order | representative production period | each assembly site | per 1 kg reference flow | controlled BOM; work-order closeout; scale record |
+| `cp_auxiliary_materials` | `luminaire_assembly` | solder, adhesives, sealants, cleaning and other auxiliaries | purchase, issue and stock record | material id; amount; unit; stock change; returned amount; waste amount | reconcile purchases or issues with stock change and waste. aggregate by material and normalize to assembled output | kg | monthly or per campaign | representative production period | each assembly site | per 1 kg reference flow | invoice; material issue; inventory reconciliation; safety data sheet |
+| `cp_assembly_output` | `luminaire_assembly` | assembled complete luminaire | production completion record | configuration; accepted count; net unit mass; rework count; date | accepted count multiplied by verified unit mass or total calibrated weighing. sum accepted mass and count; reconcile to component inputs and waste | kg; item | per lot | representative production period | each assembly site | per 1 kg reference flow | scale calibration; final assembly record; BOM reconciliation |
+| `cp_test_performance` | `functional_safety_photometric_testing` | tested product, test electricity and declared performance | test-lot record and accredited or controlled test report | configuration; serial or lot id; tested count; pass/fail; test duration; power; outgoing luminous flux; control setting; supply voltage; CCT; IP/IK where applicable; lifetime evidence; report id | apply the relevant luminaire test method to the complete declared configuration; link results to production lots. aggregate routine test energy and rejects; retain configuration-specific performance without averaging incompatible variants | kg; item; h; W; kWh; lm; K | per qualification and routine test plan | current product design and production period | each tested configuration and responsible laboratory | per 1 kg reference flow | laboratory accreditation or competence evidence; test method; equipment calibration; signed report; conformity record |
+| `cp_packaging_records` | `final_packaging` | product and packaging at manufacturer gate | packaging BOM, issue, reuse and shipment record | packaging item; material; mass; units per product; reuse cycles; product count; net product mass; shipment date | weigh representative packaging items and reconcile issues to packed output. aggregate by material, divide reusable packaging by documented uses, and normalize to 1 kg net product | kg; item; reuse cycle | per packaging design and shipment period | representative production period | each packing site | per 1 kg reference flow | packaging specification; scale record; issue record; reuse log |
+| `cp_distribution_installation` | `distribution_installation_use_maintenance` | distribution and installation scenario | shipment and installation record | origin; destination; mode; distance; load factor; product and packaging mass; remote power supply; fixing and connector items; installation waste | use actual logistics and installation records or a separately identified justified scenario. calculate transport work and installed-item inventory per declared configuration | kg; km; tkm | per route or project | declared scenario period | declared market and installation sites | per 1 kg reference flow | bill of lading; route evidence; installation specification; project record |
+| `cp_use_maintenance` | `distribution_installation_use_maintenance` | use electricity, service and replacements | power test, operating schedule, control log and maintenance record | on-mode power; standby power; control setting; operating hours; outgoing luminous flux; assigned lifetime; component lifetime; replacement date and mass; electricity geography | combine complete-luminaire power at reference settings with recorded or explicitly scenario-defined operating hours; use actual maintenance records where available. calculate energy and replacements per configuration and service reference; keep measured facts separate from scenario assumptions | W; kWh; h; lm; kg | continuous or per operating and maintenance event | declared service scenario | declared application and geography | per 1 kg reference flow | power and photometric test report; control-system log; maintenance order; component declaration |
+| `cp_end_of_life` | `end_of_life_treatment` | collection, sorting, recovery and final residues | take-back, recycler and treatment record | collected mass; component or material category; transport; treatment route; recovered output; residue; destination; operator and permit | use actual scheme or operator mass balance; identify any separately modelled scenario. reconcile input mass to recovered outputs and residues and normalize to treated product | kg; km; tkm | per batch or reporting year | declared end-of-life scenario | declared market and treatment system | per 1 kg reference flow | transfer note; treatment certificate; operator mass balance; permit; producer-responsibility evidence |
 
 ### Calculation Rules
 
@@ -599,6 +643,7 @@ Record treatment-facility direct emissions to air, water and soil when they are 
 | `calculate_use_electricity` | downstream use scenario | use electricity = sum over operating modes of complete-luminaire power (kW) x recorded or declared hours in that mode; include required driver, control gear and control components and state reference control settings | `cp_test_performance`; `cp_use_maintenance` | kWh per declared configuration or service reference | `pep-ecopassport-psr-0014-2023`; `eu-2019-2020-light-sources` |
 | `calculate_replacements` | downstream maintenance scenario | calculate replacement quantities from documented component lifetimes, replaceability and scenario duration; round physical replacement counts to whole events and exclude a replacement where the complete product is retired first | `cp_test_performance`; `cp_use_maintenance` | replacement component counts, masses and associated inventories | `pep-ecopassport-psr-0014-2023` |
 | `reconcile_end_of_life` | end-of-life process | collected input mass = recovered product outputs + treatment residues + measured direct mass releases, adjusted only for documented storage change | `cp_end_of_life` | mass-balanced treatment inventory | `pep-ecopassport-pcr-ed4-2021`; `eu-2012-19-weee` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

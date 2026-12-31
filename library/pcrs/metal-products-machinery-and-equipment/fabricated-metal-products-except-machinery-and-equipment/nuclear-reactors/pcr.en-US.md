@@ -33,11 +33,11 @@ The PCR excludes nuclear fuel and fuel elements, separately supplied reactor par
 | How much | One accepted reactor item |
 | How well | Conforming to the declared technology, design rating, nuclear quality class, pressure-boundary extent, product configuration and acceptance-test plan |
 | How long or cycle | The declared design life of the reactor; manufacturing burdens are assigned once at manufacturer-gate handover |
-| reference_flow_link | The reference flow is the accepted complete reactor output `final_nuclear_reactor_output` |
+| reference_flow_link | `final_nuclear_reactor_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Nuclear reactor (UUID unresolved) |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -45,6 +45,8 @@ The PCR excludes nuclear fuel and fuel elements, separately supplied reactor par
 | Required qualifiers | reactor technology; thermal power or design rating; pressure-boundary extent; included reactor internals and control-drive equipment; nuclear quality class and governing manufacturing code; design life; manufacturer and production geography; assembly location; manufacturer-gate definition; delivery condition; gross accepted product mass; fuel-free and unirradiated state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the accepted complete reactor output `final_nuclear_reactor_output`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record accepted steel plate entering shell, head and other pressure-retaining co
 - Amount rule: Net received mass assigned to the reactor manufacturing order, adjusted for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -118,7 +120,7 @@ Record qualified flux-cored welding wire only when this consumable is used on pr
 - Amount rule: Issued mass minus documented returned unused wire for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welding_consumables`
@@ -133,7 +135,7 @@ Record metered electricity consumed by cutting, forming, machining, welding, hea
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -147,7 +149,7 @@ Record gaseous natural gas only when directly combusted in included furnaces or 
 - Amount rule: Metered natural-gas volume assigned to included pressure-boundary operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -161,7 +163,7 @@ Record industrial oxygen only when supplied for oxy-fuel cutting, heating or ano
 - Amount rule: Supplier or cylinder inventory records assigned to included pressure-boundary operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_gases`
@@ -175,7 +177,7 @@ Record process water crossing the boundary for machining, cleaning, flushing or 
 - Amount rule: Metered or supplier-recorded water input assigned to this process, net of documented recirculation within the same boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -197,7 +199,7 @@ Record the accepted pressure-boundary assembly as an internal intermediate trans
 - Amount rule: Measured accepted assembly mass at internal transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediates`
@@ -214,7 +216,7 @@ Record segregated ferrous offcuts, turnings and rejected steel arising from this
 - Amount rule: Weighed scrap leaving the process boundary, net of documented internal remelting or reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -230,7 +232,7 @@ Calculate direct fossil carbon dioxide released by the included natural-gas comb
 - Amount rule: Direct fossil CO2 calculated from the recorded natural-gas quantity and a documented site- or supplier-specific carbon/emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -250,7 +252,7 @@ Record the accepted austenitic stainless-steel plate, forging or bar mass incorp
 - Amount rule: Net received mass assigned to internals fabrication, adjusted for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -265,7 +267,7 @@ Record nickel-based alloy stock only when required by the declared reactor-inter
 - Amount rule: Net received alloy mass assigned to internals fabrication, adjusted for documented stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -280,7 +282,7 @@ Record qualified flux-cored welding wire only when used for the declared interna
 - Amount rule: Issued mass minus documented returned unused wire for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welding_consumables`
@@ -295,7 +297,7 @@ Record metered electricity consumed by internals forming, machining, welding, he
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -309,7 +311,7 @@ Record sodium hydroxide only when it crosses the foreground boundary as a produc
 - Amount rule: Pure sodium-hydroxide mass in delivered solution charged to included cleaning operations
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_chemicals`
@@ -324,7 +326,7 @@ Record process water used for included cleaning, rinsing and flushing of reactor
 - Amount rule: Metered or supplier-recorded water input, net of documented recirculation within the same boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -347,7 +349,7 @@ Record the accepted reactor-internals and core-support assembly as an internal i
 - Amount rule: Measured accepted assembly mass at internal transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediates`
@@ -364,7 +366,7 @@ Record segregated ferrous offcuts, turnings and rejected steel arising from inte
 - Amount rule: Weighed scrap leaving this process, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -378,7 +380,7 @@ Record spent alkaline cleaning solution only when alkaline cleaning occurs and t
 - Amount rule: Weighed or volume-and-density-converted mass of spent alkaline liquor transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_wastes`
@@ -401,7 +403,7 @@ Record the internal pressure-boundary assembly received from `pressure_boundary_
 - Amount rule: Measured internal-transfer mass matching the upstream output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediates`
@@ -416,7 +418,7 @@ Record the internal reactor-internals assembly received from `reactor_internals_
 - Amount rule: Measured internal-transfer mass matching the upstream output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_intermediates`
@@ -431,7 +433,7 @@ Record accepted control-rod drive mechanisms installed in the reference reactor.
 - Amount rule: Accepted installed mechanism count from the as-built product configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_acceptance`
@@ -446,7 +448,7 @@ Record metered electricity used for final assembly, cleanliness control, pressur
 - Amount rule: Process-meter reading or allocated facility-meter consumption for the manufacturing order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -461,7 +463,7 @@ Record process water introduced for pressure, leak, flushing or cleanliness test
 - Amount rule: Metered or supplier-recorded test-water input, net of documented recirculation within the same test loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -476,7 +478,7 @@ Record diesel fuel only when directly consumed by included temporary generators,
 - Amount rule: Fuel issue, tank-level or purchase records assigned to included factory tests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_fuel`
@@ -493,12 +495,14 @@ Record diesel fuel only when directly consumed by included temporary generators,
 
 Record one complete reactor only after the declared product configuration and manufacturing acceptance plan are satisfied. The product flow UUID remains unresolved; do not substitute a fuel rod or complete power plant.
 
+Output measurement — 1 accepted complete unloaded reactor.
+
 - Selected flow: Nuclear reactor (UUID unresolved)
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: 1 accepted complete unloaded reactor
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: One reference reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-2025`; `iaea-ssg-56-2020`
@@ -514,7 +518,7 @@ Record water leaving included pressure, flushing or cleanliness tests as wastewa
 - Amount rule: Weighed or volume-and-density-converted wastewater mass transferred out of the test boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liquid_wastes`
@@ -531,7 +535,7 @@ Calculate direct fossil carbon dioxide released by included test-equipment diese
 - Amount rule: Direct fossil CO2 calculated from recorded diesel mass and a documented site- or supplier-specific carbon/emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per one accepted complete reactor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuel`
@@ -547,21 +551,23 @@ Calculate direct fossil carbon dioxide released by included test-equipment diese
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Steel plate, stainless-steel stock and design-specific alloy inputs | Purchase receipt, bill of materials and material certificate | material identity; grade; product form; heat or lot; received mass; returns; stock change; order id; supplier; site | Reconcile accepted receipts and issued material to the as-built bill of materials | kg | Each receipt and manufacturing order | Complete production period for the reference reactor | Every included fabrication site and supplier-controlled stock point | Sum net mass assigned to the order; preserve grade and form as separate foreground attributes | Material certificates; calibrated scales; receipt/issue reconciliation; supplier approval records |
-| `cp_welding_consumables` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Flux-cored welding wire | Consumable issue and return records | wire identity; batch; qualification; issued mass; returned mass; order id; process | Subtract returned unused wire from issued mass | kg | Each issue/return | Complete fabrication period | Every included welding location | Sum net consumed mass by process and order | Welding-material batch record; qualified procedure; issue/return log |
-| `cp_process_energy` | All processes | Purchased electricity and natural gas | Meter, fuel invoice and equipment operating log | meter id; opening/closing reading; unit; reference conditions for gas; process; order id; allocation driver | Read process meters; where shared, reconcile facility totals and apply the declared causal allocation driver | MJ for electricity; m3 for gas | Continuous meter with monthly reconciliation or each batch | Complete production and test period | Every included site | Sum direct readings; allocate only the residual shared total; document conversion and loss treatment | Calibrated meter record; invoice reconciliation; operating-hour log |
-| `cp_fabrication_gases` | `pressure_boundary_fabrication` | Industrial oxygen | Cylinder, bulk-tank or supplier record | gas identity; purity; supplied quantity; returns; pressure; temperature; process; order id | Reconcile delivered and returned quantity, then normalize to declared reference conditions | m3 | Each delivery and order | Complete fabrication period | Included oxy-fuel operations | Sum normalized volume assigned to included operations | Supplier certificate; cylinder/bulk inventory; conversion record |
-| `cp_process_water` | All processes | Process-water inputs | Water meter, batch sheet or supplier record | source; quality; meter reading or volume; density; temperature; recirculated quantity; process; order id | Measure input and subtract only documented same-boundary recirculation | kg | Each batch or continuous meter with monthly reconciliation | Complete production and test period | Every included water use point | Sum net boundary-crossing water mass by process | Calibrated meter; water-quality record; density conversion; reconciliation |
-| `cp_internal_intermediates` | All processes | Pressure-boundary and reactor-internals assemblies | Internal transfer and acceptance record | intermediate identity; configuration revision; acceptance status; mass; sending process; receiving process; order id | Match sending and receiving records one-to-one | kg | Each transfer | Complete assembly period | All included sending and receiving sites | Use identical quantity on linked output and input; exclude transfer transport unless it crosses the declared foreground boundary | Accepted transfer record; calibrated scale; configuration control; discrepancy log |
-| `cp_solid_wastes` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Post-industrial steel scrap | Waste scale ticket and recycler manifest | waste identity; alloy/contamination class; gross/tare/net mass; internal reuse; destination; order id; process | Weigh outbound scrap and reconcile internal return or reuse | kg | Each shipment or collection container | Complete fabrication period | Every included fabrication site | Sum net scrap leaving the process by identity and destination | Calibrated scale; waste manifest; recycler receipt; mass-balance reconciliation |
-| `cp_cleaning_chemicals` | `reactor_internals_fabrication` | Sodium hydroxide | Batch sheet and chemical receipt | product mass; concentration; solution density; bath charge; replenishment; recovery; order id | Calculate pure sodium-hydroxide mass from delivered solution mass and verified concentration | kg NaOH | Each bath charge | Complete cleaning period | Included alkaline-cleaning operations | Sum pure NaOH charged minus separately documented recovered product | Supplier certificate; concentration analysis; batch sheet; calculation record |
-| `cp_liquid_wastes` | `reactor_internals_fabrication`; `final_assembly_and_testing` | Waste alkaline liquor and test wastewater | Tank meter, transfer note and treatment manifest | waste identity; volume or mass; density; composition; pH; metal content; destination; order id; process | Measure mass directly or convert volume using documented density | kg | Each discharge or transfer | Complete cleaning and test period | Every included liquid-waste outlet | Sum by concrete waste identity, process and destination | Calibrated tank/scale; sample analysis; manifest; water balance |
-| `cp_component_acceptance` | `final_assembly_and_testing` | Control-rod drive mechanisms | As-built configuration and acceptance record | mechanism identity; type; serial number; accepted count; installed location; duplicate-supply check; order id | Count accepted installed mechanisms and reconcile to the as-built configuration | Item(s) | Each installation and final acceptance | Complete assembly period | Final assembly site and supplier-controlled installation points | Sum accepted installed items; exclude rejected, spare and separately supplied units | Configuration record; serial-number list; acceptance certificate; inspection record |
-| `cp_test_fuel` | `final_assembly_and_testing` | Diesel fuel and its direct fossil CO2 | Fuel issue, tank record and equipment test log | fuel identity; mass or volume; density; biogenic fraction; issue/return; equipment; test id; emission factor and provenance | Reconcile net fuel consumed, convert volume to mass if needed, and calculate direct fossil CO2 from the documented factor | kg | Each test campaign | Complete factory-test period | Included test equipment under manufacturer control | Sum net fossil diesel mass and associated calculated direct fossil CO2 | Calibrated tank/scale; purchase/issue record; test log; factor certificate and calculation |
+| `cp_material_receipts` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Steel plate, stainless-steel stock and design-specific alloy inputs | Purchase receipt, bill of materials and material certificate | material identity; grade; product form; heat or lot; received mass; returns; stock change; order id; supplier; site | Reconcile accepted receipts and issued material to the as-built bill of materials. Sum net mass assigned to the order; preserve grade and form as separate foreground attributes | kg | Each receipt and manufacturing order | Complete production period for the reference reactor | Every included fabrication site and supplier-controlled stock point | per reference flow | Material certificates; calibrated scales; receipt/issue reconciliation; supplier approval records |
+| `cp_welding_consumables` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Flux-cored welding wire | Consumable issue and return records | wire identity; batch; qualification; issued mass; returned mass; order id; process | Subtract returned unused wire from issued mass. Sum net consumed mass by process and order | kg | Each issue/return | Complete fabrication period | Every included welding location | per reference flow | Welding-material batch record; qualified procedure; issue/return log |
+| `cp_process_energy` | All processes | Purchased electricity and natural gas | Meter, fuel invoice and equipment operating log | meter id; opening/closing reading; unit; reference conditions for gas; process; order id; allocation driver | Read process meters; where shared, reconcile facility totals and apply the declared causal allocation driver. Sum direct readings; allocate only the residual shared total; document conversion and loss treatment | MJ for electricity; m3 for gas | Continuous meter with monthly reconciliation or each batch | Complete production and test period | Every included site | per reference flow | Calibrated meter record; invoice reconciliation; operating-hour log |
+| `cp_fabrication_gases` | `pressure_boundary_fabrication` | Industrial oxygen | Cylinder, bulk-tank or supplier record | gas identity; purity; supplied quantity; returns; pressure; temperature; process; order id | Reconcile delivered and returned quantity, then normalize to declared reference conditions. Sum normalized volume assigned to included operations | m3 | Each delivery and order | Complete fabrication period | Included oxy-fuel operations | per reference flow | Supplier certificate; cylinder/bulk inventory; conversion record |
+| `cp_process_water` | All processes | Process-water inputs | Water meter, batch sheet or supplier record | source; quality; meter reading or volume; density; temperature; recirculated quantity; process; order id | Measure input and subtract only documented same-boundary recirculation. Sum net boundary-crossing water mass by process | kg | Each batch or continuous meter with monthly reconciliation | Complete production and test period | Every included water use point | per reference flow | Calibrated meter; water-quality record; density conversion; reconciliation |
+| `cp_internal_intermediates` | All processes | Pressure-boundary and reactor-internals assemblies | Internal transfer and acceptance record | intermediate identity; configuration revision; acceptance status; mass; sending process; receiving process; order id | Match sending and receiving records one-to-one. Use identical quantity on linked output and input; exclude transfer transport unless it crosses the declared foreground boundary | kg | Each transfer | Complete assembly period | All included sending and receiving sites | per reference flow | Accepted transfer record; calibrated scale; configuration control; discrepancy log |
+| `cp_solid_wastes` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | Post-industrial steel scrap | Waste scale ticket and recycler manifest | waste identity; alloy/contamination class; gross/tare/net mass; internal reuse; destination; order id; process | Weigh outbound scrap and reconcile internal return or reuse. Sum net scrap leaving the process by identity and destination | kg | Each shipment or collection container | Complete fabrication period | Every included fabrication site | per reference flow | Calibrated scale; waste manifest; recycler receipt; mass-balance reconciliation |
+| `cp_cleaning_chemicals` | `reactor_internals_fabrication` | Sodium hydroxide | Batch sheet and chemical receipt | product mass; concentration; solution density; bath charge; replenishment; recovery; order id | Calculate pure sodium-hydroxide mass from delivered solution mass and verified concentration. Sum pure NaOH charged minus separately documented recovered product | kg NaOH | Each bath charge | Complete cleaning period | Included alkaline-cleaning operations | per reference flow | Supplier certificate; concentration analysis; batch sheet; calculation record |
+| `cp_liquid_wastes` | `reactor_internals_fabrication`; `final_assembly_and_testing` | Waste alkaline liquor and test wastewater | Tank meter, transfer note and treatment manifest | waste identity; volume or mass; density; composition; pH; metal content; destination; order id; process | Measure mass directly or convert volume using documented density. Sum by concrete waste identity, process and destination | kg | Each discharge or transfer | Complete cleaning and test period | Every included liquid-waste outlet | per reference flow | Calibrated tank/scale; sample analysis; manifest; water balance |
+| `cp_component_acceptance` | `final_assembly_and_testing` | Control-rod drive mechanisms | As-built configuration and acceptance record | mechanism identity; type; serial number; accepted count; installed location; duplicate-supply check; order id | Count accepted installed mechanisms and reconcile to the as-built configuration. Sum accepted installed items; exclude rejected, spare and separately supplied units | Item(s) | Each installation and final acceptance | Complete assembly period | Final assembly site and supplier-controlled installation points | per reference flow | Configuration record; serial-number list; acceptance certificate; inspection record |
+| `cp_test_fuel` | `final_assembly_and_testing` | Diesel fuel and its direct fossil CO2 | Fuel issue, tank record and equipment test log | fuel identity; mass or volume; density; biogenic fraction; issue/return; equipment; test id; emission factor and provenance | Reconcile net fuel consumed, convert volume to mass if needed, and calculate direct fossil CO2 from the documented factor. Sum net fossil diesel mass and associated calculated direct fossil CO2 | kg | Each test campaign | Complete factory-test period | Included test equipment under manufacturer control | per reference flow | Calibrated tank/scale; purchase/issue record; test log; factor certificate and calculation |
 | `cp_product_acceptance` | `final_assembly_and_testing` | Complete unloaded nuclear reactor | Manufacturing acceptance and handover dossier | product configuration; reactor technology; design rating; nuclear quality class; pressure-boundary extent; included assemblies; acceptance status; gross mass; serial id; handover date; gate | Count only reactors with a complete accepted dossier and declared fuel-free unirradiated state | Item(s) | Each final acceptance | Entire manufacturing order | Declared manufacturer gate | One accepted dossier equals one reference item | Approved configuration; material traceability; NDT, heat-treatment, pressure/seal/electrical/functional-test, cleanliness and final-dimension records |
 
 ### Calculation Rules

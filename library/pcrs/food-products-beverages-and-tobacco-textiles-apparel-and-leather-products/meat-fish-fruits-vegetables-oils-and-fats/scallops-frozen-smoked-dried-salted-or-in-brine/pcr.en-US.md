@@ -35,11 +35,11 @@ The numerical ranges below are deliberately broad, provisional authoring and QA 
 | How much | 1 kg net edible scallop product content |
 | How well | Qualified and saleable for the declared primary route and product form; packaging, shell, inedible tissue, free brine, and frozen glaze are excluded from the reference mass |
 | How long or cycle | One released production lot at the preservation facility gate; declared shelf-life and storage condition accompany the dataset |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the reference product flow measured under the applicable route-specific mass rule |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg qualified saleable edible product |
+| Reference amount | 1 |
 | Reference product flow | Scallops, frozen, smoked, dried, salted or in brine `bc4bc819-06b0-4452-bc14-5b08c6e3abf0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The numerical ranges below are deliberately broad, provisional authoring and QA 
 | Required qualifiers | scallop species or commercial designation; raw material form; primary preservation route; edible product form; in-shell status and edible yield if applicable; as-sold moisture condition; salt or brine condition; glaze fraction and deglazing method for frozen product; draining method and time for brined product; package levels; storage temperature or condition; production geography and period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the reference product flow measured under the applicable route-specific mass rule
+
+Quantity basis — 1 kg qualified saleable edible product
 
 ## 4. Measurement and Unit Rules
 
@@ -98,13 +102,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the mass and form of the accepted lot entering foreground preparation, including whether it is live, chilled, frozen, in-shell, or shucked.
 
+Source basis — per 1 kg prepared edible scallop output.
+
 - Selected flow: Raw scallops, declared incoming form
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted-lot mass allocated to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared edible scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_mass_balance`
 - Sources: `codex-cxc-52-2003`
@@ -121,13 +127,15 @@ Record the mass and form of the accepted lot entering foreground preparation, in
 
 Record metered or reconciled water and ice used for washing, thawing, temperature control, or other actual preparation operations.
 
+Source basis — per 1 kg prepared edible scallop output.
+
 - Selected flow: Process water and ice
 - Flow property / unit: Mass / kg
 - Amount rule: measured water plus ice mass attributable to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared edible scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_mass_balance`
 - Sources: `codex-cxc-52-2003`
@@ -152,13 +160,15 @@ Record metered or reconciled water and ice used for washing, thawing, temperatur
 
 Calculate prepared edible output from the same-lot mass balance and carry it to the selected preservation route.
 
+Source basis — per preparation batch.
+
 - Selected flow: Prepared edible scallops
 - Flow property / unit: Mass / kg
 - Amount rule: incoming raw mass minus measured shells, inedible tissues, rejects, and other separated mass, reconciled for retained or removed water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_raw_mass_balance`
 - Range: Provisional edible-yield screening estimate
@@ -176,13 +186,15 @@ Calculate prepared edible output from the same-lot mass balance and carry it to 
 
 Record separated material by destination; material sold as a co-product is not recorded as waste.
 
+Source basis — per 1 kg prepared edible scallop output.
+
 - Selected flow: Scallop preparation residues
 - Flow property / unit: Mass / kg
 - Amount rule: measured separated mass by material and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared edible scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_mass_balance`
 - Sources: `codex-cxc-52-2003`
@@ -207,13 +219,15 @@ Record separated material by destination; material sold as a co-product is not r
 
 Carry forward the prepared output without duplicating upstream scallop burdens.
 
+Source basis — per 1 kg preserved scallop output.
+
 - Selected flow: Prepared edible scallops
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch input to the selected preservation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg preserved scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 
@@ -221,13 +235,15 @@ Carry forward the prepared output without duplicating upstream scallop burdens.
 
 Record only ingredients actually used: freezing or glaze water for the frozen route, food-grade salt and water for salted or brined routes, and preparatory salt or water only when used by the smoked or dried route.
 
+Source basis — per 1 kg preserved scallop output.
+
 - Selected flow: Route-specific water, ice, food-grade salt, and brine ingredients
 - Flow property / unit: Mass / kg
 - Amount rule: measured purchased or prepared ingredient mass by component; do not combine salt and water into an undocumented brine total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -244,13 +260,15 @@ Record only ingredients actually used: freezing or glaze water for the frozen ro
 
 Record wood, plant material, or smoke preparation only for the smoked route and identify the smoking technology.
 
+Source basis — per 1 kg smoked scallop output.
+
 - Selected flow: Smoke-generating material or smoke preparation
 - Flow property / unit: Mass / kg
 - Amount rule: measured consumption attributable to the smoked batch; zero or not applicable for non-smoked routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg smoked scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -267,13 +285,15 @@ Record wood, plant material, or smoke preparation only for the smoked route and 
 
 Record metered electricity and fuel or purchased heat separately for freezing, frozen storage, smoking, drying, brine preparation, pumps, and other actual route operations.
 
+Source basis — per 1 kg preserved scallop output.
+
 - Selected flow: Electricity and route-specific thermal energy carriers
 - Flow property / unit: Energy / kWh and MJ by carrier
 - Amount rule: metered or reconciled consumption by carrier and operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg preserved scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_energy`
 - Sources: `eu-pef-2021-2279`
@@ -306,13 +326,15 @@ Record metered electricity and fuel or purchased heat separately for freezing, f
 
 Measure output under the selected route's applicable mass condition and carry it to packaging.
 
+Source basis — per preservation batch.
+
 - Selected flow: Preserved edible scallops, selected route
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass with moisture, salt or salinity, glaze, and draining condition recorded as applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -331,13 +353,15 @@ Measure output under the selected route's applicable mass condition and carry it
 
 Record aqueous and solid waste separately by composition and treatment destination; do not net these flows against product output.
 
+Source basis — per 1 kg preserved scallop output.
+
 - Selected flow: Wastewater, spent brine, and preservation rejects
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated from same-batch water, ingredient, and mass-balance records by waste stream
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved scallop output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preservation_batch`
 - Sources: `codex-cxc-52-2003`
@@ -367,7 +391,7 @@ Record the preserved product entering packaging under the same route-specific me
 - Amount rule: measured mass entering final packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -381,7 +405,7 @@ Record primary, secondary, and tertiary packaging separately by material and mas
 - Amount rule: measured bill of materials, purchase reconciliation, or packaging-line records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -404,7 +428,7 @@ Record electricity for frozen, chilled, controlled-humidity, or other on-site st
 - Amount rule: metered storage electricity allocated by occupied capacity and time, or another disclosed physical driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -435,7 +459,7 @@ Release exactly 1 kg of qualified edible scallop product under the applicable ro
 - Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -450,7 +474,7 @@ Record packaging scrap and rejected packed product separately by material and tr
 - Amount rule: measured scrap and rejected-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -480,10 +504,10 @@ Record packaging scrap and rejected packed product separately by material and tr
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_mass_balance` | `raw_preparation` | incoming scallops, water or ice, prepared output, residues | batch mass balance | lot id; species; incoming form; gross mass; edible mass; shell and reject mass; water and ice; temperature | calibrated scales, meters, production and disposition records | kg; °C | each lot or batch | representative reporting period including normal variation | reporting facility and contracted preparation under operational control | reconcile inputs, outputs, retained water, and losses per batch, then production-weight | scale and meter calibration; lot traceability; reconciliation residual |
-| `cp_preservation_batch` | `route_preservation` | ingredients, preserved output, and waste | route batch record | route; ancillary steps; recipe masses; input and output masses; moisture; salt or salinity; glaze; drain method and time; wastewater; rejects | calibrated scales, formulation records, laboratory or validated plant measurements | kg; mass fraction; salinity | each batch | representative reporting period by route | reporting facility and declared preservation line | calculate each route separately; do not average across primary routes | calibration; recipe issue record; test method; route-specific mass balance |
-| `cp_preservation_energy` | `route_preservation` | electricity, fuels, heat, and direct releases | meter and fuel record | meter readings; fuel quantity; energy carrier; equipment; operating time; batch throughput; direct emission measurement or factor | submeter, invoice reconciliation, fuel log, and emission monitoring or calculation | kWh; MJ; carrier unit; kg emission | each batch or production period | representative reporting period by route and season | preservation equipment and shared utilities at reporting facility | direct meter where available; otherwise allocate by a disclosed physical driver | meter calibration; invoices; runtime log; factor identity |
-| `cp_packaging_release` | `packaging_storage` | product mass, packaging, storage energy, scrap, and release condition | packaging and release record | product mass; package material and mass; scrap; storage temperature or humidity; entry and release time; occupied capacity; electricity; final quality release | bill of materials, line counts and scales, storage meter and inventory records, release certificate | kg; item; kWh; °C; hour or day | each packaging lot and storage period | representative reporting period | packaging line and on-site storage to facility gate | normalize material and allocated storage energy to compliant released product | bill-of-material revision; scale and meter calibration; inventory reconciliation; release evidence |
+| `cp_raw_mass_balance` | `raw_preparation` | incoming scallops, water or ice, prepared output, residues | batch mass balance | lot id; species; incoming form; gross mass; edible mass; shell and reject mass; water and ice; temperature | calibrated scales, meters, production and disposition records. reconcile inputs, outputs, retained water, and losses per batch, then production-weight | kg; °C | each lot or batch | representative reporting period including normal variation | reporting facility and contracted preparation under operational control | per 1 kg reference flow | scale and meter calibration; lot traceability; reconciliation residual |
+| `cp_preservation_batch` | `route_preservation` | ingredients, preserved output, and waste | route batch record | route; ancillary steps; recipe masses; input and output masses; moisture; salt or salinity; glaze; drain method and time; wastewater; rejects | calibrated scales, formulation records, laboratory or validated plant measurements. calculate each route separately; do not average across primary routes | kg; mass fraction; salinity | each batch | representative reporting period by route | reporting facility and declared preservation line | per 1 kg reference flow | calibration; recipe issue record; test method; route-specific mass balance |
+| `cp_preservation_energy` | `route_preservation` | electricity, fuels, heat, and direct releases | meter and fuel record | meter readings; fuel quantity; energy carrier; equipment; operating time; batch throughput; direct emission measurement or factor | submeter, invoice reconciliation, fuel log, and emission monitoring or calculation. direct meter where available; otherwise allocate by a disclosed physical driver | kWh; MJ; carrier unit; kg emission | each batch or production period | representative reporting period by route and season | preservation equipment and shared utilities at reporting facility | per 1 kg reference flow | meter calibration; invoices; runtime log; factor identity |
+| `cp_packaging_release` | `packaging_storage` | product mass, packaging, storage energy, scrap, and release condition | packaging and release record | product mass; package material and mass; scrap; storage temperature or humidity; entry and release time; occupied capacity; electricity; final quality release | bill of materials, line counts and scales, storage meter and inventory records, release certificate. normalize material and allocated storage energy to compliant released product | kg; item; kWh; °C; hour or day | each packaging lot and storage period | representative reporting period | packaging line and on-site storage to facility gate | per 1 kg reference flow | bill-of-material revision; scale and meter calibration; inventory reconciliation; release evidence |
 
 ### Calculation Rules
 
@@ -493,6 +517,7 @@ Record packaging scrap and rejected packed product separately by material and tr
 | `calc_inventory_normalization` | each foreground flow | flow amount attributed to conforming output divided by conforming reference-product mass | batch flow amount; allocation factor if any; released reference-product mass | flow amount per 1 kg reference product | `eu-pef-2021-2279` |
 | `calc_route_mass_balance` | preparation and preservation | reconcile measured inputs with products, co-products, waste, wastewater, evaporation, glaze, and free brine; investigate and disclose residuals | same-batch mass records and composition conditions | reconciled route mass balance | `codex-cxc-52-2003` |
 | `calc_shared_storage` | on-site storage | allocate metered storage energy using occupied capacity multiplied by residence time unless a more direct meter is available | storage electricity; occupied capacity; residence time | kWh per 1 kg reference product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

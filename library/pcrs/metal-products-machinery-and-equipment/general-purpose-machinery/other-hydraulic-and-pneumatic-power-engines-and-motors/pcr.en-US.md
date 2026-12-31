@@ -33,11 +33,11 @@ Excluded are linear-acting cylinders in CPC 43211, hydraulic turbines and water 
 | How much | One accepted unit with declared rated torque, speed and power, or declared angular travel and torque for a limited-rotation actuator |
 | How well | Meets declared pressure, displacement or angular travel, torque, speed, power, efficiency or leakage, cleanliness, and acceptance criteria |
 | How long or cycle | Declared design service life in operating hours or cycles under the declared duty class and maintenance assumptions |
-| reference_flow_link | One accepted market-ready output from `motor_assembly_and_test` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 Item(s) |
+| Reference amount | 1 |
 | Reference product flow | Other hydraulic or pneumatic power motor, non-linear acting |
 | Reference flow property | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | Reference unit group | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -45,6 +45,8 @@ Excluded are linear-acting cylinders in CPC 43211, hydraulic turbines and water 
 | Required qualifiers | working medium; motor or actuator principle; fixed or variable displacement; rated pressure or pressure differential; displacement or angular travel; rated torque; rated speed; rated mechanical output; efficiency and leakage basis; duty class; design life or rated cycles; finished mass and materials; surface treatment; included brake, sensor, or valve functions; test procedure; geography; technology; unpackaged factory-gate state |
 
 The finished reference-product UUID is unresolved. Retain the exact product description and qualifiers; do not substitute a shaft, rotor, wind-turbine component, gas, sensor, or generic part candidate.
+
+Product and gate — One accepted market-ready output from `motor_assembly_and_test`
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record a machined steel housing when the declared BOM uses steel.
 - Amount rule: issued or BOM mass attributable to accepted units, net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -114,7 +116,7 @@ Record a machined aluminium-alloy housing only when the declared BOM uses alumin
 - Amount rule: issued or BOM mass attributable to accepted units, net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -129,7 +131,7 @@ Record the finished drive-shaft mass issued to assembly.
 - Amount rule: issued or BOM mass attributable to accepted units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -144,7 +146,7 @@ Record the configuration-specific rotor or rotating gear set and declare its met
 - Amount rule: issued or BOM mass attributable to accepted units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -159,7 +161,7 @@ Record the installed seal-set mass and declare elastomer family and included par
 - Amount rule: issued or BOM mass attributable to accepted units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -174,7 +176,7 @@ Record the bearing-set mass installed in the declared configuration.
 - Amount rule: issued or BOM mass attributable to accepted units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -184,12 +186,14 @@ Record the bearing-set mass installed in the declared configuration.
 
 Record purchased electricity for assembly equipment, test rigs, and attributable auxiliaries.
 
+Calculation — allocate site-metered electricity and normalize using `calc_normalize_per_accepted_unit`.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: allocate site-metered electricity and normalize using `calc_normalize_per_accepted_unit`
+- Amount rule: Convert the allocated metered electricity for assembly and testing to MJ and divide once by the number of accepted motors represented by the meter records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_meter`
@@ -204,7 +208,7 @@ For hydraulic products, record net test-fluid input after reusable returns and r
 - Amount rule: issued mass minus returned reusable mass, normalized to accepted hydraulic motors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted hydraulic motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydraulic_test_fluid`
@@ -219,7 +223,7 @@ For pneumatic products, record air delivered to leak and function testing at dec
 - Amount rule: metered test-rig volume normalized to accepted pneumatic motors at declared reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 accepted pneumatic motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_compressed_air_meter`
@@ -237,12 +241,14 @@ For pneumatic products, record air delivered to leak and function testing at dec
 
 Record exactly one complete, accepted, market-ready, unpackaged motor.
 
+Output measurement — 1 accepted unit.
+
 - Selected flow: Other hydraulic or pneumatic power motor, non-linear acting
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: 1 accepted unit
+- Amount rule: 1 Item(s)
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: one accepted motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_accepted_units`
@@ -259,7 +265,7 @@ For hydraulic products, record test fluid dispatched for treatment, separate fro
 - Amount rule: measured dispatch mass or reconciled issue-return-retention balance per accepted hydraulic motor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 accepted hydraulic motor
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_spent_hydraulic_fluid`
@@ -280,16 +286,18 @@ No direct elementary exchange is prescribed. Report each measured site spill, ve
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `motor_assembly_and_test` | housing, shaft, rotor, seal, bearing inputs | approved BOM and issue-return records | configuration; component; material; issued count; unit mass; returned count; accepted units | reconcile BOM with stores issues and returns; verify unit mass | kg | each configuration and lot | production representative period | assembly site | sum net mass by atomic row and divide by accepted units | BOM revision; ledger; weighing or supplier record |
-| `cp_energy_meter` | `motor_assembly_and_test` | electricity | calibrated meter log | meter id; start; end; multiplier; coverage; allocation driver; accepted units | calculate consumption, exclude uncovered loads, document allocation | kWh or MJ | continuous or campaign | at least one representative year or disclosed shorter campaign | assembly and test site | convert to MJ and divide allocated energy by accepted units | calibration; meter export; schedule; worksheet |
-| `cp_hydraulic_test_fluid` | `motor_assembly_and_test` | hydraulic test-fluid input | issue, return, and retained-fill records | grade; issue mass; reusable return; retained mass; temperature; density | reconcile net fluid crossing the boundary | kg | hydraulic campaign | hydraulic representative period | hydraulic test rig and store | net issue divided by accepted hydraulic motors | ledger; scale; density certificate; test log |
-| `cp_compressed_air_meter` | `motor_assembly_and_test` | compressed test air | test-rig flowmeter log | volume; pressure; temperature; humidity or base condition; accepted units | integrate delivered volume and normalize to one condition | m3 | pneumatic campaign | pneumatic representative period | pneumatic test rig | normalized volume divided by accepted pneumatic motors | calibration; test log; calculation |
+| `cp_component_bom` | `motor_assembly_and_test` | housing, shaft, rotor, seal, bearing inputs | approved BOM and issue-return records | configuration; component; material; issued count; unit mass; returned count; accepted units | reconcile BOM with stores issues and returns; verify unit mass. sum net mass by atomic row and divide by accepted units | kg | each configuration and lot | production representative period | assembly site | per reference flow | BOM revision; ledger; weighing or supplier record |
+| `cp_energy_meter` | `motor_assembly_and_test` | electricity | calibrated meter log | meter id; start; end; multiplier; coverage; allocation driver; accepted units | calculate consumption, exclude uncovered loads, document allocation. convert to MJ and divide allocated energy by accepted units | kWh or MJ | continuous or campaign | at least one representative year or disclosed shorter campaign | assembly and test site | per reference flow | calibration; meter export; schedule; worksheet |
+| `cp_hydraulic_test_fluid` | `motor_assembly_and_test` | hydraulic test-fluid input | issue, return, and retained-fill records | grade; issue mass; reusable return; retained mass; temperature; density | reconcile net fluid crossing the boundary. net issue divided by accepted hydraulic motors | kg | hydraulic campaign | hydraulic representative period | hydraulic test rig and store | per reference flow | ledger; scale; density certificate; test log |
+| `cp_compressed_air_meter` | `motor_assembly_and_test` | compressed test air | test-rig flowmeter log | volume; pressure; temperature; humidity or base condition; accepted units | integrate delivered volume and normalize to one condition. normalized volume divided by accepted pneumatic motors | m3 | pneumatic campaign | pneumatic representative period | pneumatic test rig | per reference flow | calibration; test log; calculation |
 | `cp_accepted_units` | `motor_assembly_and_test` | reference product | acceptance record | serial or lot; configuration; result; rework; time | count only complete passing units | Item(s) | each unit or lot | same period as inputs | assembly site | accepted count is the denominator | signed acceptance and rework logs |
-| `cp_spent_hydraulic_fluid` | `motor_assembly_and_test` | spent hydraulic fluid | waste consignment and mass balance | waste mass; grade; issue; return; retention; spill; consignment | weigh dispatch or reconcile balance and investigate loss | kg | dispatch and campaign | hydraulic representative period | test rig and waste store | waste mass divided by accepted hydraulic motors | consignment; scale; signed balance |
+| `cp_spent_hydraulic_fluid` | `motor_assembly_and_test` | spent hydraulic fluid | waste consignment and mass balance | waste mass; grade; issue; return; retention; spill; consignment | weigh dispatch or reconcile balance and investigate loss. waste mass divided by accepted hydraulic motors | kg | dispatch and campaign | hydraulic representative period | test rig and waste store | per reference flow | consignment; scale; signed balance |
 
 ### Calculation Rules
 

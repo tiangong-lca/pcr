@@ -37,11 +37,11 @@ Fresh liver delivered without active chilling and any frozen-liver route are exc
 | How much | 1,000 kg net chilled goat liver, excluding all packaging. |
 | How well | Goat species identity; liver tissue only; gallbladder removed; inspection disposition fit for human consumption; visible contamination and condemned tissue removed; potable-water-washed; forced-air chilled; vacuum pack intact; product temperature 0–3 °C at dispatch. |
 | How long or cycle | One completed slaughter and liver-processing production lot at the slaughterhouse dispatch gate; no use duration is assigned. |
-| reference_flow_link | `rf_chilled_goat_liver` |
+| reference_flow_link | `chilled_goat_liver_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product |
+| Reference amount | 1000 |
 | Reference product flow | Edible offal of goat, fresh, chilled or frozen `378f6bb6-a27a-41ef-890a-2243f652a9fc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Fresh liver delivered without active chilling and any frozen-liver route are exc
 | Required qualifiers | species = goat; tissue = liver; product_state = chilled; gallbladder_removed = true; trimming_specification; washing_route = potable_water; chilling_route = forced_air_R717; dispatch_temperature_min_degC = 0; dispatch_temperature_max_degC = 3; package_configuration = PA_PE_vacuum_pouch_in_corrugated_case; inspection_disposition; slaughter_lot; facility; geography; temporal_coverage; allocation_method |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — `rf_chilled_goat_liver`
+
+Quantity basis — 1,000 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -110,12 +114,14 @@ When constructing a foreground data package, every item in `Required qualifiers`
 
 Live goats cross the foreground gate after identity and acceptance checks; farming and inbound transport remain linked upstream systems.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Live goat at slaughter weight
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted live mass for goats assigned to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_goat_and_slaughter`
@@ -125,13 +131,15 @@ Live goats cross the foreground gate after identity and acceptance checks; farmi
 
 Potable water used for slaughter-area operations crosses the process boundary and is metered separately from later washing and sanitation water.
 
+Source basis — per kg bled goat body.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: metered or tank-change water attributable to slaughter and bleeding for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bled goat body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources: `fao-who-cxc-58-2005`
@@ -140,13 +148,15 @@ Potable water used for slaughter-area operations crosses the process boundary an
 
 Electricity for hoists, conveyors, lighting allocated to the process, and slaughter equipment is recorded as one process-specific electricity exchange.
 
+Source basis — per kg bled goat body.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or documented equipment-time calculation for slaughter and bleeding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bled goat body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_utilities`
 - Sources: `fao-small-ruminant-slaughter`
@@ -163,13 +173,15 @@ Electricity for hoists, conveyors, lighting allocated to the process, and slaugh
 
 The bled goat body is the internal product output passed to evisceration and is measured to support lot mass balance.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Bled goat body
 - Flow property / unit: Mass / kg
 - Amount rule: measured bled-body mass transferred to evisceration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_goat_and_slaughter`
 - Sources: `fao-small-ruminant-slaughter`
@@ -178,13 +190,15 @@ The bled goat body is the internal product output passed to evisceration and is 
 
 Blood is recorded as a coproduct only when hygienically collected under a documented food or pharmaceutical destination; this route is mutually exclusive with `blood_for_treatment` for the same mass.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat blood, food-grade
 - Flow property / unit: Mass / kg
 - Amount rule: measured blood mass accepted to the declared food-grade destination; otherwise zero and gate to `blood_for_treatment`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -195,13 +209,15 @@ Blood is recorded as a coproduct only when hygienically collected under a docume
 
 Blood not meeting the declared coproduct destination is recorded as a separate waste flow; it must not be hidden in wastewater and is mutually exclusive with `food_grade_goat_blood` for the same mass.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat blood for treatment
 - Flow property / unit: Mass / kg
 - Amount rule: measured blood mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-sanitation`
@@ -210,13 +226,15 @@ Blood not meeting the declared coproduct destination is recorded as a separate w
 
 Wastewater from slaughter and bleeding is recorded separately from blood and separately from washing or sanitation wastewater.
 
+Source basis — per kg bled goat body.
+
 - Selected flow: Slaughter wastewater for treatment
 - Flow property / unit: Volume / m3
 - Amount rule: metered or water-balance wastewater volume sent to the declared treatment route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg bled goat body
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
 - Sources: `fao-small-ruminant-sanitation`
@@ -233,13 +251,15 @@ Wastewater from slaughter and bleeding is recorded separately from blood and sep
 
 The lot-identified bled body enters evisceration without losing the link between carcass and organs required for inspection.
 
+Source basis — per kg liver with gallbladder separated.
+
 - Selected flow: Bled goat body
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred from `slaughter_bleeding`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg liver with gallbladder separated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evisceration_liver`
 - Sources: `eu-reg-853-2004`; `fao-small-ruminant-slaughter`
@@ -248,13 +268,15 @@ The lot-identified bled body enters evisceration without losing the link between
 
 Potable water used directly during evisceration is recorded independently from liver washing and sanitation water.
 
+Source basis — per kg liver with gallbladder separated.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: metered water attributable to evisceration for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg liver with gallbladder separated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evisceration_liver`
 - Sources: `fao-who-cxc-58-2005`
@@ -263,13 +285,15 @@ Potable water used directly during evisceration is recorded independently from l
 
 Electricity for rails, conveyors, lighting allocation, and evisceration equipment is measured or calculated for this process only.
 
+Source basis — per kg liver with gallbladder separated.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or documented equipment-time calculation for evisceration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg liver with gallbladder separated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evisceration_liver`
 - Sources: `fao-small-ruminant-slaughter`
@@ -286,13 +310,15 @@ Electricity for rails, conveyors, lighting allocation, and evisceration equipmen
 
 The separated goat liver remains identified to its carcass until inspection disposition and then passes to liver trimming.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat liver with gallbladder
 - Flow property / unit: Mass / kg
 - Amount rule: measured liver-with-gallbladder mass released as fit for further food handling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evisceration_liver`
 - Sources: `eu-reg-853-2004`; `fao-small-ruminant-slaughter`
@@ -301,13 +327,15 @@ The separated goat liver remains identified to its carcass until inspection disp
 
 The dressed carcass is recorded as its own coproduct with measured wet mass, destination, and price evidence for allocation sensitivity.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Dressed goat carcass
 - Flow property / unit: Mass / kg
 - Amount rule: measured dressed carcass mass released from the same slaughter lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `lefeon-2020-slaughter-allocation`
@@ -316,13 +344,15 @@ The dressed carcass is recorded as its own coproduct with measured wet mass, des
 
 The removed goat hide is recorded separately when it has a documented coproduct destination and is not grouped with other animal parts.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat hide
 - Flow property / unit: Mass / kg
 - Amount rule: measured hide mass sent to the declared coproduct destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -331,13 +361,15 @@ The removed goat hide is recorded separately when it has a documented coproduct 
 
 Goat head and feet are recorded as a distinct coproduct only when the combined commercial item has one documented destination; otherwise the dataset must split them further.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat head and feet
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -346,13 +378,15 @@ Goat head and feet are recorded as a distinct coproduct only when the combined c
 
 The goat heart is a separate edible-offal coproduct and must never be averaged into the liver reference product.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat heart
 - Flow property / unit: Mass / kg
 - Amount rule: measured fit-for-food heart mass and declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -361,13 +395,15 @@ The goat heart is a separate edible-offal coproduct and must never be averaged i
 
 Goat lungs are recorded separately with inspection disposition and destination because their food status and destination are market-specific.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat lungs
 - Flow property / unit: Mass / kg
 - Amount rule: measured lung mass released to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -376,13 +412,15 @@ Goat lungs are recorded separately with inspection disposition and destination b
 
 Goat kidneys are a separate edible-offal coproduct and are excluded from the liver reference product and liver yield.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat kidneys
 - Flow property / unit: Mass / kg
 - Amount rule: measured fit-for-food kidney mass and declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `eu-reg-853-2004`
@@ -391,13 +429,15 @@ Goat kidneys are a separate edible-offal coproduct and are excluded from the liv
 
 Goat tongue is recorded separately with its fit-for-food disposition and must not be grouped with liver or head mass.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat tongue
 - Flow property / unit: Mass / kg
 - Amount rule: measured fit-for-food tongue mass and declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-slaughter`
@@ -406,13 +446,15 @@ Goat tongue is recorded separately with its fit-for-food disposition and must no
 
 Cleanable goat stomachs are recorded as a distinct coproduct with their actual destination and are not mixed with intestines or paunch contents.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat stomachs
 - Flow property / unit: Mass / kg
 - Amount rule: measured stomach mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `eu-reg-853-2004`; `fao-small-ruminant-slaughter`
@@ -421,13 +463,15 @@ Cleanable goat stomachs are recorded as a distinct coproduct with their actual d
 
 Cleanable goat intestines are recorded separately from stomachs and their contents with the actual destination declared.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat intestines
 - Flow property / unit: Mass / kg
 - Amount rule: measured intestine mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `eu-reg-853-2004`; `fao-small-ruminant-slaughter`
@@ -436,13 +480,15 @@ Cleanable goat intestines are recorded separately from stomachs and their conten
 
 Separated unrendered goat fat is recorded as its own coproduct when recovered, without combining it with hide, carcass, or condemned tissue.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat fat, unrendered
 - Flow property / unit: Mass / kg
 - Amount rule: measured unrendered fat mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `lefeon-2020-slaughter-allocation`
@@ -453,13 +499,15 @@ Separated unrendered goat fat is recorded as its own coproduct when recovered, w
 
 Paunch contents are a specific organic waste and are recorded separately from stomach tissue, wastewater, blood, and condemned organs.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Goat paunch contents
 - Flow property / unit: Mass / kg
 - Amount rule: measured or container-difference mass sent to the documented management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `fao-small-ruminant-sanitation`
@@ -468,13 +516,15 @@ Paunch contents are a specific organic waste and are recorded separately from st
 
 Tissue declared unfit for human consumption is kept separate from edible outputs and recorded to its actual regulated treatment destination.
 
+Source basis — per accepted slaughter lot.
+
 - Selected flow: Condemned goat tissue
 - Flow property / unit: Mass / kg
 - Amount rule: measured condemned tissue mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per accepted slaughter lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_mass_destination`
 - Sources: `eu-reg-853-2004`
@@ -491,13 +541,15 @@ Tissue declared unfit for human consumption is kept separate from edible outputs
 
 Only lot-identified goat liver released by post-mortem inspection enters the trimming process.
 
+Source basis — per kg trimmed goat liver.
+
 - Selected flow: Goat liver with gallbladder
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred from `evisceration_separation`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg trimmed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_liver`
 - Sources: `fao-small-ruminant-slaughter`
@@ -506,13 +558,15 @@ Only lot-identified goat liver released by post-mortem inspection enters the tri
 
 Electricity for trimming-line equipment and attributable lighting is recorded separately from evisceration and chilling electricity.
 
+Source basis — per kg trimmed goat liver.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or documented equipment-time calculation for liver trimming
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg trimmed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_liver`
 - Sources: `fao-small-ruminant-slaughter`
@@ -529,13 +583,15 @@ Electricity for trimming-line equipment and attributable lighting is recorded se
 
 The whole liver output has the gallbladder, visible contamination, lesions, condemned tissue, and non-liver attachments removed while retaining its liver identity.
 
+Source basis — per trimming lot.
+
 - Selected flow: Trimmed whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured fit trimmed-liver mass transferred to washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per trimming lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_liver`
 - Sources: `eu-reg-853-2004`; `fao-small-ruminant-slaughter`
@@ -546,13 +602,15 @@ The whole liver output has the gallbladder, visible contamination, lesions, cond
 
 The removed gallbladder and its contained bile are recorded as one physically defined organ-and-content waste stream and kept out of product and wastewater.
 
+Source basis — per kg trimmed goat liver.
+
 - Selected flow: Goat gallbladder and bile
 - Flow property / unit: Mass / kg
 - Amount rule: measured container-difference mass sent to the documented treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg trimmed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_liver`
 - Sources: `fao-small-ruminant-slaughter`
@@ -561,13 +619,15 @@ The removed gallbladder and its contained bile are recorded as one physically de
 
 Lesions, contaminated portions, or other liver tissue condemned during trimming are weighed separately and sent to the documented treatment route.
 
+Source basis — per kg trimmed goat liver.
+
 - Selected flow: Condemned goat liver tissue
 - Flow property / unit: Mass / kg
 - Amount rule: measured condemned liver-tissue mass by disposition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg trimmed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_liver`
 - Sources: `eu-reg-853-2004`
@@ -584,13 +644,15 @@ Lesions, contaminated portions, or other liver tissue condemned during trimming 
 
 Trimmed whole goat liver enters the dedicated red-offal washing line without mixing with other organs or lots.
 
+Source basis — per kg washed goat liver.
+
 - Selected flow: Trimmed whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred from `liver_trimming`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg washed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liver_washing`
 - Sources: `fao-small-ruminant-slaughter`
@@ -599,13 +661,15 @@ Trimmed whole goat liver enters the dedicated red-offal washing line without mix
 
 Only potable water applied directly to liver is recorded here; sanitation and evisceration water remain separate cards.
 
+Source basis — per kg washed goat liver.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: metered wash-water volume for the liver lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg washed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liver_washing`
 - Sources: `fao-who-cxc-58-2005`; `fao-small-ruminant-slaughter`
@@ -622,13 +686,15 @@ Only potable water applied directly to liver is recorded here; sanitation and ev
 
 Washed whole goat liver is drained, weighed, and transferred without delay to forced-air chilling.
 
+Source basis — per washing lot.
+
 - Selected flow: Washed whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured drained liver mass transferred to chilling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per washing lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_liver_washing`
 - Sources: `fao-who-cxc-58-2005`
@@ -639,13 +705,15 @@ Washed whole goat liver is drained, weighed, and transferred without delay to fo
 
 Wastewater from direct liver washing is separately metered or balanced and sent to the declared treatment route; direct-discharge pollutants are reported only under the mutually exclusive sanitation-effluent gate.
 
+Source basis — per kg washed goat liver.
+
 - Selected flow: Liver-washing wastewater for treatment
 - Flow property / unit: Volume / m3
 - Amount rule: measured wash-water discharge or `wash_water_input - retained_water - documented_loss`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg washed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
 - Sources: `fao-small-ruminant-sanitation`
@@ -662,13 +730,15 @@ Wastewater from direct liver washing is separately metered or balanced and sent 
 
 Washed whole liver enters the forced-air chiller as a distinct lot and is not mixed with fresh or frozen product routes.
 
+Source basis — per kg chilled goat liver.
+
 - Selected flow: Washed whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred from `liver_washing`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg chilled goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `fao-who-cxc-58-2005`; `eu-reg-853-2004`
@@ -677,13 +747,15 @@ Washed whole liver enters the forced-air chiller as a distinct lot and is not mi
 
 Metered electricity for refrigeration compressors, evaporator fans, controls, and attributable auxiliaries is recorded for the selected chilling equipment and lot.
 
+Source basis — per kg chilled goat liver.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered chiller electricity allocated by documented meter interval and lot occupancy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg chilled goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `fao-who-cxc-58-2005`
@@ -692,13 +764,15 @@ Metered electricity for refrigeration compressors, evaporator fans, controls, an
 
 R717 ammonia added to the refrigeration circuit is recorded as a chemically specific input and never as a generic refrigerant card.
 
+Source basis — per kg chilled goat liver.
+
 - Selected flow: Ammonia, anhydrous, R717
 - Flow property / unit: Mass / kg
 - Amount rule: verified R717 additions attributable to the chilling equipment and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg chilled goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `fao-who-cxc-58-2005`
@@ -715,13 +789,15 @@ R717 ammonia added to the refrigeration circuit is recorded as a chemically spec
 
 Whole goat liver leaves the forced-air chiller only after product-temperature records demonstrate 0–3 °C throughout the lot.
 
+Source basis — per chilling lot.
+
 - Selected flow: Chilled whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured chilled liver mass accepted by the time-temperature gate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per chilling lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chilling`
 - Sources: `eu-reg-853-2004`; `fao-who-cxc-58-2005`
@@ -734,13 +810,15 @@ Whole goat liver leaves the forced-air chiller only after product-temperature re
 
 Calculated R717 loss from the selected chilling system is reported as an ammonia-to-air elementary flow and must reconcile with refrigerant service records.
 
+Source basis — per kg chilled goat liver.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: `R717_loss = opening_charge + additions - closing_charge - recovered`, allocated to forced-air chilling by equipment and time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg chilled goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Sources: `fao-who-cxc-58-2005`
@@ -755,13 +833,15 @@ Calculated R717 loss from the selected chilling system is reported as an ammonia
 
 Only chilled whole goat liver that passed the 0–3 °C gate enters the declared vacuum-packaging route.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Chilled whole goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred from `forced_air_chilling`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -770,13 +850,15 @@ Only chilled whole goat liver that passed the 0–3 °C gate enters the declared
 
 The food-contact PA/PE pouch is weighed as a specific primary-packaging component and excluded from net product mass.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Polyamide/polyethylene vacuum pouch
 - Flow property / unit: Mass / kg
 - Amount rule: issued pouch mass minus returned unused pouch mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -785,13 +867,15 @@ The food-contact PA/PE pouch is weighed as a specific primary-packaging componen
 
 Paper labels applied to the packs or cases are recorded separately from the pouch and corrugated case.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Paper label
 - Flow property / unit: Mass / kg
 - Amount rule: issued label mass minus returned unused label mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -800,13 +884,15 @@ Paper labels applied to the packs or cases are recorded separately from the pouc
 
 The corrugated secondary case is weighed independently and is not combined with labels, pouch film, or stretch film.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Corrugated fibreboard case
 - Flow property / unit: Mass / kg
 - Amount rule: issued corrugated-case mass minus returned unused case mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -815,13 +901,15 @@ The corrugated secondary case is weighed independently and is not combined with 
 
 LLDPE stretch film used for pallet stabilization is a separate tertiary-packaging input and is not grouped with the PA/PE pouch.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Linear low-density polyethylene stretch film
 - Flow property / unit: Mass / kg
 - Amount rule: roll-weight difference attributable to the dispatched lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -830,13 +918,15 @@ LLDPE stretch film used for pallet stabilization is a separate tertiary-packagin
 
 Electricity for the vacuum pump, heat sealer, labeler, case handling, and attributable auxiliaries is recorded for this packaging route.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity or documented equipment-time calculation for packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -853,13 +943,15 @@ Electricity for the vacuum pump, heat sealer, labeler, case handling, and attrib
 
 The internal packaged product output preserves separate net-liver and packaging-component masses and passes to refrigerated holding.
 
+Source basis — per packaging lot.
+
 - Selected flow: Vacuum-packed chilled goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured net chilled-liver mass; packaging masses excluded and recorded on their own cards
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packaging lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -870,13 +962,15 @@ The internal packaged product output preserves separate net-liver and packaging-
 
 PA/PE offcuts and rejected pouches are weighed as one material-specific waste stream and not combined with paper or corrugated waste.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Waste polyamide/polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: measured PA/PE offcut and rejected-pouch mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -885,13 +979,15 @@ PA/PE offcuts and rejected pouches are weighed as one material-specific waste st
 
 Rejected or unused paper labels sent to waste are recorded separately from every plastic and board waste stream.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Waste paper labels
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected-label mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -900,13 +996,15 @@ Rejected or unused paper labels sent to waste are recorded separately from every
 
 Damaged corrugated cases and board offcuts are weighed as a material-specific waste stream.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Waste corrugated fibreboard
 - Flow property / unit: Mass / kg
 - Amount rule: measured corrugated-board waste mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -915,13 +1013,15 @@ Damaged corrugated cases and board offcuts are weighed as a material-specific wa
 
 Discarded LLDPE stretch film is recorded separately from PA/PE pouch waste and other packaging waste.
 
+Source basis — per kg vacuum-packed goat liver.
+
 - Selected flow: Waste linear low-density polyethylene film
 - Flow property / unit: Mass / kg
 - Amount rule: measured discarded LLDPE film mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg vacuum-packed goat liver
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `fao-who-cxc-58-2005`
@@ -938,12 +1038,14 @@ Discarded LLDPE stretch film is recorded separately from PA/PE pouch waste and o
 
 Vacuum-packed chilled liver enters the selected cold room with lot identity and net mass retained.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Vacuum-packed chilled goat liver
 - Flow property / unit: Mass / kg
 - Amount rule: measured net liver mass transferred from `vacuum_packaging`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_holding`
@@ -953,12 +1055,14 @@ Vacuum-packed chilled liver enters the selected cold room with lot identity and 
 
 Cold-room compressor, fan, defrost, control, and attributable auxiliary electricity is recorded for the product occupancy period.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered cold-room electricity allocated by documented product occupancy and time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_holding`
@@ -968,12 +1072,14 @@ Cold-room compressor, fan, defrost, control, and attributable auxiliary electric
 
 R717 additions attributable to the cold-holding refrigeration equipment are recorded separately from chilling-system additions.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Ammonia, anhydrous, R717
 - Flow property / unit: Mass / kg
 - Amount rule: verified R717 additions attributable to cold holding by equipment and reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant`
@@ -991,12 +1097,14 @@ R717 additions attributable to the cold-holding refrigeration equipment are reco
 
 This is the only reference-product output: inspected, trimmed, potable-water-washed whole goat liver, forced-air chilled, vacuum packed, and dispatched at 0–3 °C.
 
+Output measurement — fixed reference amount of 1,000 kg net chilled goat liver meeting all required qualifiers. Source basis — 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Edible offal of goat, fresh, chilled or frozen `378f6bb6-a27a-41ef-890a-2243f652a9fc`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg net chilled goat liver meeting all required qualifiers
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_cold_holding`
@@ -1010,12 +1118,14 @@ This is the only reference-product output: inspected, trimmed, potable-water-was
 
 Calculated R717 loss from cold-holding equipment is reported as a separate ammonia-to-air elementary flow.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: `R717_loss = opening_charge + additions - closing_charge - recovered`, allocated to cold holding by equipment and time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
@@ -1031,12 +1141,14 @@ Calculated R717 loss from cold-holding equipment is reported as a separate ammon
 
 Potable sanitation water attributable to the lot is recorded separately from slaughter, evisceration, and liver-washing water.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: metered sanitation water or documented shared-sanitation allocation for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
@@ -1046,12 +1158,14 @@ Potable sanitation water attributable to the lot is recorded separately from sla
 
 The representative sanitation route uses electricity for water heating, pumps, and cleaning equipment and does not assume an unrecorded thermal fuel.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered sanitation electricity or documented equipment-time calculation for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation`
@@ -1061,12 +1175,14 @@ The representative sanitation route uses electricity for water heating, pumps, a
 
 Sodium hydroxide used in the declared cleaning formulation is recorded as a chemically specific input at active-ingredient mass.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: issued solution mass multiplied by verified active concentration, less returned unused solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
@@ -1076,12 +1192,14 @@ Sodium hydroxide used in the declared cleaning formulation is recorded as a chem
 
 Peracetic acid used after cleaning is recorded separately from sodium hydroxide at active-ingredient mass.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Peracetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: issued sanitizer solution mass multiplied by verified peracetic-acid concentration, less returned unused solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation`
@@ -1101,12 +1219,14 @@ Peracetic acid used after cleaning is recorded separately from sodium hydroxide 
 
 Sanitation wastewater is a distinct waste flow to on-site or off-site treatment; when this route is used, the same untreated pollutant mass is not also reported as a direct elementary emission.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Sanitation wastewater for treatment
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge or water balance for the sanitation event attributable to the lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1116,12 +1236,14 @@ Sanitation wastewater is a distinct waste flow to on-site or off-site treatment;
 
 Meat, fat, blood clots, and other animal-tissue solids captured by screens are weighed as a specific organic solid waste rather than included in wastewater volume.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Screened animal-tissue solids
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass removed from screens and traps for the attributable sanitation event
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_effluent`
@@ -1133,12 +1255,14 @@ Meat, fat, blood clots, and other animal-tissue solids captured by screens are w
 
 COD is reported only for measured final effluent discharged directly to the environment; it is not duplicated when wastewater leaves as a treatment-service waste flow.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Chemical oxygen demand to water
 - Flow property / unit: Mass / kg
 - Amount rule: `COD_mass = final_effluent_volume * measured_COD_concentration`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1148,12 +1272,14 @@ COD is reported only for measured final effluent discharged directly to the envi
 
 BOD5 is calculated from final-effluent measurement only under the direct-discharge route and remains separate from COD.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Biochemical oxygen demand, 5-day, to water
 - Flow property / unit: Mass / kg
 - Amount rule: `BOD5_mass = final_effluent_volume * measured_BOD5_concentration`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1163,12 +1289,14 @@ BOD5 is calculated from final-effluent measurement only under the direct-dischar
 
 Total nitrogen is a separate final-effluent elementary flow under the direct-discharge route and is not inferred from COD or BOD5.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Total nitrogen to water
 - Flow property / unit: Mass / kg
 - Amount rule: `TN_mass = final_effluent_volume * measured_TN_concentration`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1178,12 +1306,14 @@ Total nitrogen is a separate final-effluent elementary flow under the direct-dis
 
 Total phosphorus is reported as its own final-effluent elementary flow under the direct-discharge route.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Total phosphorus to water
 - Flow property / unit: Mass / kg
 - Amount rule: `TP_mass = final_effluent_volume * measured_TP_concentration`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1193,12 +1323,14 @@ Total phosphorus is reported as its own final-effluent elementary flow under the
 
 TSS is calculated from the measured final-effluent concentration after screened solids have been separately removed and weighed.
 
+Source basis — per 1,000 kg net chilled goat liver at dispatch.
+
 - Selected flow: Total suspended solids to water
 - Flow property / unit: Mass / kg
 - Amount rule: `TSS_mass = final_effluent_volume * measured_TSS_concentration`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net chilled goat liver at dispatch
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_effluent`
@@ -1221,18 +1353,18 @@ TSS is calculated from the measured final-effluent concentration after screened 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_goat_and_slaughter` | `slaughter_bleeding` | live goat, bled body, lot identity | scale_and_slaughter_log | `lot_id; animal_ids; accepted_live_mass_kg; bled_body_mass_kg; slaughter_time; scale_id` | Calibrated scales and linked slaughter log. | kg; timestamp | Every lot | All covered lots in reporting period | Slaughterhouse | Sum accepted masses by lot; preserve animal-to-lot link. | Scale calibration, acceptance records, slaughter log reconciliation. |
-| `cp_slaughter_utilities` | `slaughter_bleeding` | slaughter water and electricity | meter_and_equipment_log | `lot_id; water_meter_open_m3; water_meter_close_m3; electricity_meter_open_kWh; electricity_meter_close_kWh; equipment_id; runtime_h` | Dedicated meters or documented equipment-time calculation. | m3; kWh; h | Every lot or meter interval | Representative operation including cleaning boundaries | Slaughter area | Difference meters; allocate only shared intervals with disclosed driver. | Meter IDs, calibration, interval completeness, equipment ratings. |
-| `cp_evisceration_liver` | `evisceration_separation` | organ identity, liver and utility records | inspection_scale_and_meter_log | `lot_id; animal_id; carcass_id; inspection_disposition; liver_with_gallbladder_kg; evisceration_water_m3; evisceration_electricity_kWh; transfer_time` | Carcass-organ identity tags, inspection records, calibrated scales and meters. | kg; m3; kWh; timestamp | Every animal and lot | All covered lots | Evisceration and inspection line | Sum only fit goat liver assigned to the selected lot; keep other organ masses separate. | Inspection signature, identity-chain audit, scale and meter checks. |
-| `cp_coproduct_mass_destination` | `slaughter_bleeding; evisceration_separation` | individual coproduct and waste destinations | scale_destination_and_price_log | `lot_id; row_id; wet_mass_kg; disposition; destination; invoice_id; price_currency_per_kg; price_basis; price_date` | Calibrated mass records linked to disposition, destination, and invoice or zero-value evidence. | kg; currency/kg; date | Every lot; price by transaction | All covered lots and a representative price period | Slaughterhouse | Aggregate by exact row_id and destination; never combine organs for allocation. | Scale calibration, dispatch notes, invoices, waste manifests. |
-| `cp_trimming_liver` | `liver_trimming` | liver input, trimmed liver, gallbladder, condemned liver | scale_and_disposition_log | `lot_id; liver_input_kg; trimmed_liver_kg; gallbladder_bile_kg; condemned_liver_kg; electricity_kWh; disposition; operator; time` | Calibrated before/after scales, disposition records, and electricity meter or equipment-time log. | kg; kWh; timestamp | Every lot | All covered lots | Liver trimming line | Maintain `liver_input_kg = trimmed_liver_kg + gallbladder_bile_kg + condemned_liver_kg + documented_mass_difference_kg`. | Scale calibration, inspection disposition, balance reconciliation. |
-| `cp_liver_washing` | `liver_washing` | liver and direct wash-water records | scale_meter_and_temperature_log | `lot_id; trimmed_liver_kg; washed_drained_liver_kg; wash_water_input_m3; wash_water_discharge_m3; water_potability_record; wash_start; wash_end` | Calibrated scales, dedicated water meter, and potability records. | kg; m3; timestamp | Every lot | All covered lots | Dedicated liver-washing line | Sum by lot; keep sanitation water outside the wash-water field. | Potability certificate, meter and scale calibration, lot reconciliation. |
-| `cp_chilling` | `forced_air_chilling` | liver mass, electricity, time-temperature path | scale_meter_and_temperature_log | `lot_id; liver_input_kg; liver_output_kg; chiller_id; electricity_kWh; product_temp_start_degC; product_temp_end_degC; temp_points; start_time; end_time; fan_runtime_h` | Calibrated product probes, continuous logger, scales, and chiller submeter. | kg; kWh; °C; timestamp; h | Every lot; continuous temperature | All covered lots and seasonal operating conditions | Selected forced-air chiller | Accept only lots with continuous decrease and all dispatch-bound product at 0–3 °C; sum electricity by meter interval. | Probe calibration, logger completeness, alarm and corrective-action records. |
-| `cp_packaging` | `vacuum_packaging` | product and individual packaging components | scale_issue_and_waste_log | `lot_id; net_liver_kg; pa_pe_issued_kg; pa_pe_returned_kg; label_issued_kg; label_returned_kg; corrugated_issued_kg; corrugated_returned_kg; lldpe_roll_open_kg; lldpe_roll_close_kg; each_waste_kg; electricity_kWh; seal_test_result` | Calibrated product scales, material issue/return weights, waste weights, electricity meter, and seal test. | kg; kWh | Every packaging lot | All covered lots | Packaging line | Calculate each material use and waste separately; never include packaging in net liver mass. | Scale calibration, bill of materials, issue/return records, seal integrity tests. |
-| `cp_cold_holding` | `cold_holding_dispatch` | product mass, occupancy, electricity, temperature | dispatch_meter_and_logger | `lot_id; net_liver_kg; cold_room_id; entry_time; dispatch_time; mass_time_kg_h; electricity_kWh; product_temp_points_degC; room_temp_points_degC; dispatch_temp_degC` | Dispatch scales, continuous temperature logger, occupancy record, and submeter. | kg; kg*h; kWh; °C; timestamp | Every lot; continuous temperature | Full holding period | Selected cold room | Allocate shared electricity by measured mass-time occupancy unless a better causal submeter exists. | Probe and scale calibration, logger completeness, dispatch record. |
-| `cp_refrigerant` | `forced_air_chilling; cold_holding_dispatch` | R717 charge and loss | refrigerant_service_log | `equipment_id; period_start; period_end; opening_charge_kg; additions_kg; closing_charge_kg; recovered_kg; service_event; leak_location; allocation_driver` | Technician-verified inventory and service-cylinder mass records by equipment. | kg; date | Each service event and reporting period | Period covering all reported lots | Selected R717 systems | Apply `R717_loss = opening_charge + additions - closing_charge - recovered`; allocate by equipment and documented causal time. | Service tickets, cylinder weights, inventory reconciliation, leak repair records. |
-| `cp_sanitation` | `lot_sanitation` | water, electricity, NaOH and peracetic acid | meter_issue_and_concentration_log | `event_id; lot_ids; cleaned_area_m2; equipment_time_h; water_m3; electricity_kWh; naoh_solution_kg; naoh_fraction; paa_solution_kg; paa_fraction; unused_return_kg` | Event meters, chemical issue/return weights, concentration certificates, and sanitation schedule. | m2; h; m3; kWh; kg; mass fraction | Every sanitation event | Events attributable to covered lots | Slaughter, offal, chilling, packaging and cold-room areas | Attribute event inputs by direct lot record or disclosed cleaned-area/equipment-time driver. | Meter checks, chemical certificate, sanitation completion and verification records. |
-| `cp_effluent` | `slaughter_bleeding; liver_washing; lot_sanitation` | wastewater, screened solids, and direct-discharge pollutants | flow_composite_sample_and_waste_log | `stream_id; route; volume_m3; sample_start; sample_end; COD_kg_per_m3; BOD5_kg_per_m3; TN_kg_per_m3; TP_kg_per_m3; TSS_kg_per_m3; screened_solids_kg; treatment_manifest` | Calibrated flow measurement, time- or flow-proportional composite sample, accredited analysis, and waste manifest. | m3; kg/m3; kg; timestamp | Each discharge event or representative composite interval | Full production and sanitation coverage | Final discharge point and each segregated waste stream | Calculate each pollutant mass separately. If route = treatment_service, do not also report untreated direct emissions. | Sampler and flow-meter calibration, laboratory report, chain of custody, manifest reconciliation. |
+| `cp_live_goat_and_slaughter` | `slaughter_bleeding` | live goat, bled body, lot identity | scale_and_slaughter_log | `lot_id; animal_ids; accepted_live_mass_kg; bled_body_mass_kg; slaughter_time; scale_id` | Calibrated scales and linked slaughter log. Sum accepted masses by lot; preserve animal-to-lot link. | kg; timestamp | Every lot | All covered lots in reporting period | Slaughterhouse | per 1000 kg reference flow | Scale calibration, acceptance records, slaughter log reconciliation. |
+| `cp_slaughter_utilities` | `slaughter_bleeding` | slaughter water and electricity | meter_and_equipment_log | `lot_id; water_meter_open_m3; water_meter_close_m3; electricity_meter_open_kWh; electricity_meter_close_kWh; equipment_id; runtime_h` | Dedicated meters or documented equipment-time calculation. Difference meters; allocate only shared intervals with disclosed driver. | m3; kWh; h | Every lot or meter interval | Representative operation including cleaning boundaries | Slaughter area | per 1000 kg reference flow | Meter IDs, calibration, interval completeness, equipment ratings. |
+| `cp_evisceration_liver` | `evisceration_separation` | organ identity, liver and utility records | inspection_scale_and_meter_log | `lot_id; animal_id; carcass_id; inspection_disposition; liver_with_gallbladder_kg; evisceration_water_m3; evisceration_electricity_kWh; transfer_time` | Carcass-organ identity tags, inspection records, calibrated scales and meters. Sum only fit goat liver assigned to the selected lot; keep other organ masses separate. | kg; m3; kWh; timestamp | Every animal and lot | All covered lots | Evisceration and inspection line | per 1000 kg reference flow | Inspection signature, identity-chain audit, scale and meter checks. |
+| `cp_coproduct_mass_destination` | `slaughter_bleeding; evisceration_separation` | individual coproduct and waste destinations | scale_destination_and_price_log | `lot_id; row_id; wet_mass_kg; disposition; destination; invoice_id; price_currency_per_kg; price_basis; price_date` | Calibrated mass records linked to disposition, destination, and invoice or zero-value evidence. Aggregate by exact row_id and destination; never combine organs for allocation. | kg; currency/kg; date | Every lot; price by transaction | All covered lots and a representative price period | Slaughterhouse | per 1000 kg reference flow | Scale calibration, dispatch notes, invoices, waste manifests. |
+| `cp_trimming_liver` | `liver_trimming` | liver input, trimmed liver, gallbladder, condemned liver | scale_and_disposition_log | `lot_id; liver_input_kg; trimmed_liver_kg; gallbladder_bile_kg; condemned_liver_kg; electricity_kWh; disposition; operator; time` | Calibrated before/after scales, disposition records, and electricity meter or equipment-time log. Maintain `liver_input_kg = trimmed_liver_kg + gallbladder_bile_kg + condemned_liver_kg + documented_mass_difference_kg`. | kg; kWh; timestamp | Every lot | All covered lots | Liver trimming line | per 1000 kg reference flow | Scale calibration, inspection disposition, balance reconciliation. |
+| `cp_liver_washing` | `liver_washing` | liver and direct wash-water records | scale_meter_and_temperature_log | `lot_id; trimmed_liver_kg; washed_drained_liver_kg; wash_water_input_m3; wash_water_discharge_m3; water_potability_record; wash_start; wash_end` | Calibrated scales, dedicated water meter, and potability records. Sum by lot; keep sanitation water outside the wash-water field. | kg; m3; timestamp | Every lot | All covered lots | Dedicated liver-washing line | per 1000 kg reference flow | Potability certificate, meter and scale calibration, lot reconciliation. |
+| `cp_chilling` | `forced_air_chilling` | liver mass, electricity, time-temperature path | scale_meter_and_temperature_log | `lot_id; liver_input_kg; liver_output_kg; chiller_id; electricity_kWh; product_temp_start_degC; product_temp_end_degC; temp_points; start_time; end_time; fan_runtime_h` | Calibrated product probes, continuous logger, scales, and chiller submeter. Accept only lots with continuous decrease and all dispatch-bound product at 0–3 °C; sum electricity by meter interval. | kg; kWh; °C; timestamp; h | Every lot; continuous temperature | All covered lots and seasonal operating conditions | Selected forced-air chiller | per 1000 kg reference flow | Probe calibration, logger completeness, alarm and corrective-action records. |
+| `cp_packaging` | `vacuum_packaging` | product and individual packaging components | scale_issue_and_waste_log | `lot_id; net_liver_kg; pa_pe_issued_kg; pa_pe_returned_kg; label_issued_kg; label_returned_kg; corrugated_issued_kg; corrugated_returned_kg; lldpe_roll_open_kg; lldpe_roll_close_kg; each_waste_kg; electricity_kWh; seal_test_result` | Calibrated product scales, material issue/return weights, waste weights, electricity meter, and seal test. Calculate each material use and waste separately; never include packaging in net liver mass. | kg; kWh | Every packaging lot | All covered lots | Packaging line | per 1000 kg reference flow | Scale calibration, bill of materials, issue/return records, seal integrity tests. |
+| `cp_cold_holding` | `cold_holding_dispatch` | product mass, occupancy, electricity, temperature | dispatch_meter_and_logger | `lot_id; net_liver_kg; cold_room_id; entry_time; dispatch_time; mass_time_kg_h; electricity_kWh; product_temp_points_degC; room_temp_points_degC; dispatch_temp_degC` | Dispatch scales, continuous temperature logger, occupancy record, and submeter. Allocate shared electricity by measured mass-time occupancy unless a better causal submeter exists. | kg; kg*h; kWh; °C; timestamp | Every lot; continuous temperature | Full holding period | Selected cold room | per 1000 kg reference flow | Probe and scale calibration, logger completeness, dispatch record. |
+| `cp_refrigerant` | `forced_air_chilling; cold_holding_dispatch` | R717 charge and loss | refrigerant_service_log | `equipment_id; period_start; period_end; opening_charge_kg; additions_kg; closing_charge_kg; recovered_kg; service_event; leak_location; allocation_driver` | Technician-verified inventory and service-cylinder mass records by equipment. Apply `R717_loss = opening_charge + additions - closing_charge - recovered`; allocate by equipment and documented causal time. | kg; date | Each service event and reporting period | Period covering all reported lots | Selected R717 systems | per 1000 kg reference flow | Service tickets, cylinder weights, inventory reconciliation, leak repair records. |
+| `cp_sanitation` | `lot_sanitation` | water, electricity, NaOH and peracetic acid | meter_issue_and_concentration_log | `event_id; lot_ids; cleaned_area_m2; equipment_time_h; water_m3; electricity_kWh; naoh_solution_kg; naoh_fraction; paa_solution_kg; paa_fraction; unused_return_kg` | Event meters, chemical issue/return weights, concentration certificates, and sanitation schedule. Attribute event inputs by direct lot record or disclosed cleaned-area/equipment-time driver. | m2; h; m3; kWh; kg; mass fraction | Every sanitation event | Events attributable to covered lots | Slaughter, offal, chilling, packaging and cold-room areas | per 1000 kg reference flow | Meter checks, chemical certificate, sanitation completion and verification records. |
+| `cp_effluent` | `slaughter_bleeding; liver_washing; lot_sanitation` | wastewater, screened solids, and direct-discharge pollutants | flow_composite_sample_and_waste_log | `stream_id; route; volume_m3; sample_start; sample_end; COD_kg_per_m3; BOD5_kg_per_m3; TN_kg_per_m3; TP_kg_per_m3; TSS_kg_per_m3; screened_solids_kg; treatment_manifest` | Calibrated flow measurement, time- or flow-proportional composite sample, accredited analysis, and waste manifest. Calculate each pollutant mass separately. If route = treatment_service, do not also report untreated direct emissions. | m3; kg/m3; kg; timestamp | Each discharge event or representative composite interval | Full production and sanitation coverage | Final discharge point and each segregated waste stream | per 1000 kg reference flow | Sampler and flow-meter calibration, laboratory report, chain of custody, manifest reconciliation. |
 
 ### Calculation Rules
 
@@ -1246,6 +1378,7 @@ TSS is calculated from the measured final-effluent concentration after screened 
 | `calc_mass_allocation` | Joint slaughter burdens | `AF_liver_mass = M_liver / sum(M_i)` | wet masses of all marketable coproduct outputs in the joint system | liver wet-mass allocation factor | `lefeon-2020-slaughter-allocation` |
 | `calc_economic_allocation` | Joint slaughter burdens | `AF_liver_economic = (M_liver * P_liver) / sum(M_i * P_i)` | coproduct wet masses and contemporaneous prices on one basis | liver economic allocation factor | `lefeon-2020-slaughter-allocation` |
 | `calc_cold_room_share` | Shared cold-room electricity | `lot_electricity = interval_electricity * lot_mass_time / sum(all_mass_time)` | `interval_electricity_kWh; lot_mass_time_kg_h; all_mass_time_kg_h` | cold-holding electricity attributable to the lot |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

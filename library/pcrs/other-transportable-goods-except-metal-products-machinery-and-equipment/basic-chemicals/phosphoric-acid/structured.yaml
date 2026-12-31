@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg contained H3PO4"
   how_well: "Delivered H3PO4 mass fraction, grade/specification, production route, impurity or purity basis, physical state, and geography declared"
   how_long_or_cycle: "One reporting period representative of the declared production campaign or annual production mix"
-  reference_flow_link: "Mass of delivered product = 1 kg H3PO4 / measured H3PO4 mass fraction; all foreground inventory is normalized to this contained-H3PO4 basis"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_route_gate
@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased material, energy carrier, electricity, water supply, transport service, and waste-treatment input to a geographically and technologically representative upstream dataset"
   disclosure: "Declare route, product grade, delivered H3PO4 mass fraction, included purification/concentration steps, treatment and destination of phosphogypsum or other residues, allocation method, geography, and reporting period"
 reference_flow_definition:
-  reference_amount: "1 kg contained H3PO4 in delivered phosphoric acid"
+  reference_amount: "1"
   product_flow_ref:
     name: "Phosphoric acid"
     uuid: "9396269a-cf0d-4b38-ae6d-ab6b91e1dc87"
@@ -136,14 +136,14 @@ process_inventory:
           name: "Phosphate rock, declared grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dry and as-received phosphate rock, P2O5 assay, moisture, carbonate and fluoride-relevant composition, and supplier origin."
+          description: "Record dry and as-received phosphate rock, P2O5 assay, moisture, carbonate and fluoride-relevant composition, and supplier origin. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "measured dry and as-received mass charged to acidulation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_materials
@@ -164,14 +164,14 @@ process_inventory:
           name: "Sulfuric acid, declared concentration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record delivered acid mass, assay, recycled-acid contribution, and supplier dataset separately."
+          description: "Record delivered acid mass, assay, recycled-acid contribution, and supplier dataset separately. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "measured as-delivered mass and acid assay charged"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_materials
@@ -192,14 +192,14 @@ process_inventory:
           name: "Process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record fresh, recycled, and discharged water separately to preserve the plant water balance."
+          description: "Record fresh, recycled, and discharged water separately to preserve the plant water balance. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "metered fresh water plus measured internal recycle by source"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_energy
@@ -219,14 +219,14 @@ process_inventory:
           name: "Electricity, steam, and fuels by carrier"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record metered electricity and each fuel or steam carrier separately; do not combine energy carriers before linking upstream datasets."
+          description: "Record metered electricity and each fuel or steam carrier separately; do not combine energy carriers before linking upstream datasets. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "metered consumption assigned to wet acidulation and separation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_energy
@@ -251,14 +251,14 @@ process_inventory:
           name: "Wet-process weak phosphoric acid, route-specific intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record weak-acid mass and measured H3PO4 or P2O5 assay before concentration; preserve the analytical conversion used."
+          description: "Record weak-acid mass and measured H3PO4 or P2O5 assay before concentration; preserve the analytical conversion used. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "measured weak-acid mass and assay, normalized to contained H3PO4"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_quality
@@ -280,14 +280,14 @@ process_inventory:
           name: "Phosphogypsum, declared disposition"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separated gypsum mass, moisture, composition, storage or sale status, transport, and final destination; classification as co-product or waste follows the actual disposition."
+          description: "Record separated gypsum mass, moisture, composition, storage or sale status, transport, and final destination; classification as co-product or waste follows the actual disposition. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "measured wet and dry mass leaving filtration and any later handling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residues_emissions
@@ -308,14 +308,14 @@ process_inventory:
           name: "Wastewater, phosphoric-acid production"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record discharged water volume or mass and analysed fluoride, phosphate, suspended solids, acidity, and treatment route after internal recycle."
+          description: "Record discharged water volume or mass and analysed fluoride, phosphate, suspended solids, acidity, and treatment route after internal recycle. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "measured net discharge after recycled process and scrubber water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residues_emissions
@@ -336,14 +336,14 @@ process_inventory:
           name: "Fluoride compounds to air, species declared"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured HF, SiF4, or total fluoride at each controlled and uncontrolled emission point using the reported species basis."
+          description: "Record measured HF, SiF4, or total fluoride at each controlled and uncontrolled emission point using the reported species basis. Source basis — per 1 kg contained H3PO4 in weak acid output."
           amount:
             expression: "stack concentration multiplied by dry standardized gas volume and operating time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in weak acid output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_residues_emissions
@@ -369,14 +369,14 @@ process_inventory:
           name: "Wet-process weak phosphoric acid, route-specific intermediate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record transferred weak acid by measured mass and assay; internal transfer must reconcile with weak_acid_output."
+          description: "Record transferred weak acid by measured mass and assay; internal transfer must reconcile with weak_acid_output. Source basis — per 1 kg contained H3PO4 in finished wet-process acid."
           amount:
             expression: "measured transfer mass multiplied by measured H3PO4 mass fraction"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished wet-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_quality
@@ -387,14 +387,14 @@ process_inventory:
           name: "Steam, electricity, fuel, and cooling water by carrier"
           flow_type: "product"
           property_unit: "Energy or mass / kWh, MJ, or kg"
-          description: "Record steam, electricity, cooling water, and fuel separately for evaporators and finishing equipment."
+          description: "Record steam, electricity, cooling water, and fuel separately for evaporators and finishing equipment. Source basis — per 1 kg contained H3PO4 in finished wet-process acid."
           amount:
             expression: "metered utility use assigned to concentration and finishing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished wet-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_energy
@@ -427,7 +427,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg contained H3PO4 in finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -450,14 +450,14 @@ process_inventory:
           name: "Concentration condensate or wastewater, disposition declared"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record condensate reuse and net discharge, including measured phosphate, fluoride, acidity, and treatment destination."
+          description: "Record condensate reuse and net discharge, including measured phosphate, fluoride, acidity, and treatment destination. Source basis — per 1 kg contained H3PO4 in finished wet-process acid."
           amount:
             expression: "measured net condensate or wastewater leaving foreground reuse loops"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished wet-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residues_emissions
@@ -482,14 +482,14 @@ process_inventory:
           name: "Elemental phosphorus, declared grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record phosphorus mass, purity, supplier, and upstream production dataset; do not merge upstream furnace production into this plant step unless it occurs within the reporting boundary."
+          description: "Record phosphorus mass, purity, supplier, and upstream production dataset; do not merge upstream furnace production into this plant step unless it occurs within the reporting boundary. Source basis — per 1 kg contained H3PO4 in finished thermal-process acid."
           amount:
             expression: "measured phosphorus charged"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished thermal-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_materials
@@ -510,14 +510,14 @@ process_inventory:
           name: "Air or oxygen; process water"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record dry air or oxygen supply and net fresh hydration/cooling water separately from recycled acid and water."
+          description: "Record dry air or oxygen supply and net fresh hydration/cooling water separately from recycled acid and water. Source basis — per 1 kg contained H3PO4 in finished thermal-process acid."
           amount:
             expression: "measured or calculated oxidant from monitored flow and measured net water input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished thermal-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_thermal_materials
@@ -537,14 +537,14 @@ process_inventory:
           name: "Electricity, steam, and fuels by carrier"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ"
-          description: "Record electricity, steam, cooling, and auxiliary fuel by carrier."
+          description: "Record electricity, steam, cooling, and auxiliary fuel by carrier. Source basis — per 1 kg contained H3PO4 in finished thermal-process acid."
           amount:
             expression: "metered consumption assigned to oxidation, hydration, cooling, and finishing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished thermal-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_energy
@@ -577,7 +577,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg contained H3PO4 in finished product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -600,14 +600,14 @@ process_inventory:
           name: "Thermal-route wastewater and residues by type"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record net wastewater, off-spec acid, filter solids, and spent control material by treatment destination."
+          description: "Record net wastewater, off-spec acid, filter solids, and spent control material by treatment destination. Source basis — per 1 kg contained H3PO4 in finished thermal-process acid."
           amount:
             expression: "measured mass leaving recycle loops"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished thermal-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_residues_emissions
@@ -627,14 +627,14 @@ process_inventory:
           name: "Particulate and phosphorus-bearing emissions to air, species declared"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured particulate and phosphorus-bearing species by emission point after controls."
+          description: "Record measured particulate and phosphorus-bearing species by emission point after controls. Source basis — per 1 kg contained H3PO4 in finished thermal-process acid."
           amount:
             expression: "measured concentration multiplied by standardized gas volume and operating time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in finished thermal-process acid"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_residues_emissions
@@ -658,14 +658,14 @@ process_inventory:
           name: "Crude phosphoric acid and purification materials by type"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record crude-acid mass and assay plus each extraction solvent, adsorbent, precipitant, ion-exchange material, and utility used to meet the declared grade."
+          description: "Record crude-acid mass and assay plus each extraction solvent, adsorbent, precipitant, ion-exchange material, and utility used to meet the declared grade. Source basis — per 1 kg contained H3PO4 in purified product."
           amount:
             expression: "measured mass charged and inventory change over the reporting period"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in purified product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_purification
@@ -699,7 +699,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg contained H3PO4 in purified product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -721,14 +721,14 @@ process_inventory:
           name: "Purification waste by type and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent solvent, adsorbent, sludge, filter cake, regenerant, and wastewater separately with treatment destination."
+          description: "Record spent solvent, adsorbent, sludge, filter cake, regenerant, and wastewater separately with treatment destination. Source basis — per 1 kg contained H3PO4 in purified product."
           amount:
             expression: "measured waste mass and net wastewater leaving recovery loops"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg contained H3PO4 in purified product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_purification
@@ -761,7 +761,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 loaded at producer gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -781,13 +781,13 @@ process_inventory:
           flow_ref:
             uuid: "9396269a-cf0d-4b38-ae6d-ab6b91e1dc87"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product after quality release and loading. Record actual loaded mass, H3PO4 assay, route, grade, physical state, batch or production-mix identity, and container or bulk-transfer condition."
+          description: "This is the reference product after quality release and loading. Record actual loaded mass, H3PO4 assay, route, grade, physical state, batch or production-mix identity, and container or bulk-transfer condition. Output measurement — loaded product mass = 1 kg H3PO4 divided by measured delivered H3PO4 mass fraction."
           amount:
-            expression: "loaded product mass = 1 kg H3PO4 divided by measured delivered H3PO4 mass fraction"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg contained H3PO4 in producer-gate product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -814,7 +814,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg contained H3PO4 loaded at producer gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -860,72 +860,72 @@ dataset_production:
       flow_role: "phosphate rock, sulfuric acid, recycled acid"
       record_type: "weighbridge, batch record, assay, inventory"
       raw_fields: "material_id; supplier; wet_mass; dry_mass; moisture; P2O5_assay; acid_assay; recycle_mass; timestamp"
-      collection_method: "calibrated scales and laboratory certificates linked to batches"
+      collection_method: "calibrated scales and laboratory certificates linked to batches. sum net purchased and internal transfers separately; normalize to measured contained H3PO4 output"
       unit: "kg; mass %"
       frequency: "each receipt and batch; monthly reconciliation"
       temporal_coverage: "full declared reporting period"
       site_scope: "all wet-process lines in declared site scope"
-      aggregation_rule: "sum net purchased and internal transfers separately; normalize to measured contained H3PO4 output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, laboratory QA/QC, supplier certificate, stock reconciliation"
     - protocol_id: cp_thermal_materials
       process_id: "thermal_oxidation_hydration"
       flow_role: "elemental phosphorus, oxidant, hydration water"
       record_type: "batch meter, mass-flow meter, tank inventory, assay"
       raw_fields: "phosphorus_mass; phosphorus_purity; air_or_oxygen_flow; water_mass; recycle_mass; timestamp"
-      collection_method: "calibrated tank/flow metering and laboratory assay"
+      collection_method: "calibrated tank/flow metering and laboratory assay. sum by carrier and convert only with documented density or composition"
       unit: "kg; Nm3"
       frequency: "continuous or batch; monthly reconciliation"
       temporal_coverage: "full declared reporting period"
       site_scope: "all thermal-process lines in declared site scope"
-      aggregation_rule: "sum by carrier and convert only with documented density or composition"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, assay QA/QC, stock and gas-flow reconciliation"
     - protocol_id: cp_water_energy
       process_id: "all_applicable_processes"
       flow_role: "fresh/recycled water and each energy carrier"
       record_type: "utility meter, invoice, steam/fuel balance"
       raw_fields: "meter_id; opening; closing; carrier; energy_content; allocation_key; recycle_water; period"
-      collection_method: "calibrated submeters preferred; invoices reconciled to plant total"
+      collection_method: "calibrated submeters preferred; invoices reconciled to plant total. direct submeter first; documented allocation only for inseparable shared utilities"
       unit: "kg; m3; kWh; MJ"
       frequency: "continuous/monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "each process line and shared utility system"
-      aggregation_rule: "direct submeter first; documented allocation only for inseparable shared utilities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, invoice, meter coverage and reconciliation"
     - protocol_id: cp_product_quality
       process_id: "all_product_output_processes"
       flow_role: "acid mass, H3PO4/P2O5 assay, grade and batch"
       record_type: "tank scale/flow meter, laboratory certificate, release record"
       raw_fields: "batch_id; product_mass; sample_id; H3PO4_fraction; P2O5_fraction; conversion_method; grade; route; impurity_results; release_time"
-      collection_method: "calibrated mass measurement and validated product assay"
+      collection_method: "calibrated mass measurement and validated product assay. calculate contained H3PO4 by batch and sum; weight route or grade mixes by contained H3PO4"
       unit: "kg; mass %"
       frequency: "each batch or tank; production-period weighted average"
       temporal_coverage: "full declared reporting period"
       site_scope: "all released product in declared dataset"
-      aggregation_rule: "calculate contained H3PO4 by batch and sum; weight route or grade mixes by contained H3PO4"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, certified method, blanks/duplicates, release approval, mass balance"
     - protocol_id: cp_residues_emissions
       process_id: "all_applicable_processes"
       flow_role: "phosphogypsum, wastewater, air emissions, spills and residues"
       record_type: "scale, flow meter, stack/water monitoring, waste manifest"
       raw_fields: "stream_id; mass_or_flow; moisture; concentration; species; gas_volume; operating_time; destination; manifest_id"
-      collection_method: "direct measurement and regulatory or equivalent monitoring"
+      collection_method: "direct measurement and regulatory or equivalent monitoring. concentration times measured carrier flow; sum by species and destination; report below-detection handling"
       unit: "kg; m3; mg/Nm3; mg/L"
       frequency: "continuous/periodic as required; at least reporting-period reconciliation"
       temporal_coverage: "full declared reporting period"
       site_scope: "every discharge and residue destination in site scope"
-      aggregation_rule: "concentration times measured carrier flow; sum by species and destination; report below-detection handling"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, laboratory QA/QC, detection limits, permits and manifests"
     - protocol_id: cp_purification
       process_id: "purification"
       flow_role: "purification materials, recovery, residues"
       record_type: "batch sheets, inventory, assay, waste manifest"
       raw_fields: "crude_acid_mass; crude_assay; material_mass; recovered_mass; product_assay; residue_mass; destination"
-      collection_method: "batch reconciliation with laboratory assays"
+      collection_method: "batch reconciliation with laboratory assays. contained-H3PO4 balance and net material consumption over inventory period"
       unit: "kg; mass %"
       frequency: "each batch; monthly reconciliation"
       temporal_coverage: "full declared reporting period"
       site_scope: "each purification train included"
-      aggregation_rule: "contained-H3PO4 balance and net material consumption over inventory period"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "assay QA/QC, stock reconciliation, waste manifests"
   calculation_rules:
     - id: calc_contained_h3po4
@@ -974,6 +974,15 @@ dataset_production:
       source_ids:
         - us-epa-ap42-phosphoric-acid
         - eu-jrc-lvic-aaf-bref-2007
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive contained H3PO4 in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product"
@@ -1068,19 +1077,19 @@ data_sources:
     used_for: "Functional-unit and intermediate-product framing; multifunctionality hierarchy; subdivision, physical and economic allocation; data quality and representativeness"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:49889ed7a3632599709bc9b82e9b8d93c07f98fa93ce4fd4b814fd24242c47a5"
+  source_sha256: "sha256:304ddea895701660d122fa17e1d6e5ee1a5fcab9caeb59afd1ad9c81d49fc582"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5486"
+    - unit_id: "normative_5553"
       family: "system_boundary"
       span:
         start:
-          offset: 5486
-          line: 59
+          offset: 5553
+          line: 63
           column: 1
         end:
-          offset: 8562
-          line: 79
+          offset: 8629
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased phosphate rock and sulfuric acid for wet process, or purchased elemental phosphorus and oxidant/water for thermal process, plus purchased utilities and treatment materials, received at the producer site |\n| starting_condition_role | Foreground plant-gate starting condition; extraction and production of purchased inputs are upstream datasets |\n| product_classification_scope | Orthophosphoric acid product within CPC 3.0:34232; route-specific intermediate acids remain inputs or internal outputs and do not silently redefine the canonical product |\n| recursive_input_rule | Purchased phosphoric acid entering concentration, purification, blending, or recycle is recorded as a technosphere input with supplier dataset and H3PO4 concentration; do not recursively claim its production inside the current foreground boundary |\n| upstream_dataset_requirement | Link each purchased material, energy carrier, electricity, water supply, transport service, and waste-treatment input to a geographically and technologically representative upstream dataset |\n| disclosure | Declare route, product grade, delivered H3PO4 mass fraction, included purification/concentration steps, treatment and destination of phosphogypsum or other residues, allocation method, geography, and reporting period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_gate` | Foreground production chain | Include all operated unit processes from received route feedstocks through reaction, separation, concentration or hydration, route-specific purification, emission control, residue handling, storage, and loading to the declared producer-gate product. | `us-epa-phosphoric-acid-supply-chain-2023`; `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `boundary_wet_process` | Wet-process route | Include phosphate-rock preparation when on site, sulfuric-acid attack, digestion/crystallisation, filtration or solid-liquid separation, weak-acid handling, concentration, gas scrubbing, phosphogypsum handling, process-water recycle, and wastewater treatment when operated. | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `boundary_thermal_process` | Thermal/furnace route | Include elemental-phosphorus handling, oxidation/combustion, hydration or absorption, cooling, off-gas control, and concentration or purification needed for the declared product. Upstream elemental-phosphorus production remains linked as an upstream dataset unless performed at the reporting site. | `us-epa-phosphoric-acid-supply-chain-2023`; `us-epa-ap42-phosphoric-acid` |\n| `boundary_no_silent_exclusion` | All routes | Justify and disclose every excluded material or emission stream; do not omit fluoride-bearing gas, particulate, process wastewater, phosphogypsum, spent treatment material, or off-spec acid merely because it is recycled, sold, or treated. | `eu-jrc-lvic-aaf-bref-2007`; `eu-environmental-footprint-recommendation-2021` |\n\n"
       headings:
@@ -1099,12 +1108,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5486
-              line: 59
+              offset: 5553
+              line: 63
               column: 1
             end:
-              offset: 5507
-              line: 59
+              offset: 5574
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1119,16 +1128,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36604"
+    - unit_id: "normative_37314"
       family: "allocation"
       span:
         start:
-          offset: 36604
-          line: 710
+          offset: 37314
+          line: 752
           column: 1
         end:
-          offset: 38362
-          line: 719
+          offset: 39072
+          line: 761
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | All multifunctional plant operations | Avoid allocation first by metering and subdividing reaction, separation, concentration, purification, utilities, emission control, and residue handling that are directly attributable to phosphoric acid or another output. | `eu-environmental-footprint-recommendation-2021` |\n| `allocation_phosphogypsum_status` | Phosphogypsum and recovered fluosilicic acid | Treat a stream as a co-product only when it leaves the site as a quality-controlled product with an evidenced market or beneficial use; otherwise model it as waste with the actual treatment, storage, or disposal burden. Disclose moisture and avoided-burden assumptions. | `eu-jrc-lvic-aaf-bref-2007` |\n| `allocation_physical_then_other` | Inseparable co-products | If subdivision or system expansion is not practicable, use a documented, quantifiable physical relationship relevant to the functions. If no defensible physical relationship exists, use another relationship such as site- and period-specific relative economic value and justify why the preceding hierarchy was rejected. | `eu-environmental-footprint-recommendation-2021` |\n| `allocation_recycle_no_double_count` | Internal recycled acid, scrubber liquid, water, and recovered materials | Treat internal recycle as an internal transfer; count only net purchased inputs and net outputs crossing the foreground boundary, while retaining gross recycle measurements for mass-balance QA. Do not award a co-product credit and avoid a treatment burden for the same quantity. | `eu-jrc-lvic-aaf-bref-2007`; `eu-environmental-footprint-recommendation-2021` |\n\n"
       headings:
@@ -1147,12 +1156,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36604
-              line: 710
+              offset: 37314
+              line: 752
               column: 1
             end:
-              offset: 36644
-              line: 710
+              offset: 37354
+              line: 752
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1167,16 +1176,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45980"
+    - unit_id: "normative_47569"
       family: "validation"
       span:
         start:
-          offset: 45980
-          line: 753
+          offset: 47569
+          line: 798
           column: 1
         end:
-          offset: 48397
-          line: 766
+          offset: 49986
+          line: 811
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Fail if the product flow UUID, Mass property UUID, Units of mass UUID, CPC 34232 context, or reference unit kg is missing or inconsistent. |  |\n| `validate_required_qualifiers` | Dataset metadata | Fail if delivered H3PO4 mass fraction, analytical basis, product grade, route, purification status, physical state, producer-gate condition, geography, or reporting period is missing. | `us-epa-phosphoric-acid-supply-chain-2023` |\n| `validate_route_structure` | Process map and inventory | Require either the complete applicable wet-process chain or thermal-process chain, plus applicable purification and required storage/loading; fail a production mix that does not disclose route weights. | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `validate_h3po4_balance` | Product normalization | Recalculate contained H3PO4 from product mass and assay and require agreement with the 1 kg reference basis within the declared measurement uncertainty; fail an undocumented P2O5-to-H3PO4 conversion. |  |\n| `validate_wet_streams` | Wet process | Require phosphate rock, sulfuric acid, process water, weak acid, phosphogypsum disposition, fluoride-bearing air emissions, wastewater, energy, and concentration utilities when applicable; any omission requires a documented zero or exclusion rationale. | `us-epa-ap42-phosphoric-acid`; `eu-jrc-lvic-aaf-bref-2007` |\n| `validate_thermal_streams` | Thermal process | Require elemental phosphorus, oxidant, hydration water, utilities, product assay, particulate/phosphorus-bearing air emissions, and net wastewater/residues; any omission requires a documented zero or exclusion rationale. | `us-epa-ap42-phosphoric-acid`; `us-epa-phosphoric-acid-supply-chain-2023` |\n| `validate_allocation` | Co-products and wastes | Fail if phosphogypsum, recovered fluosilicic acid, or another output is credited as a co-product without market/use evidence and a disclosed allocation hierarchy, or if internal recycle is double counted. | `eu-jrc-lvic-aaf-bref-2007`; `eu-environmental-footprint-recommendation-2021` |\n| `validate_source_and_estimate_status` | Ranges and rules | Require source ids for external ranges and method rules; require provisional labelling and an unresolved evidence note for every `reasoned_estimate`. |  |\n\n"
       headings:
@@ -1195,12 +1204,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45980
-              line: 753
+              offset: 47569
+              line: 798
               column: 1
             end:
-              offset: 46002
-              line: 753
+              offset: 47591
+              line: 798
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1219,259 +1228,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5486"
+      unit_id: "normative_5553"
       source_span:
         start:
-          offset: 6964
-          line: 74
+          offset: 7031
+          line: 78
           column: 1
         end:
-          offset: 7376
-          line: 74
+          offset: 7443
+          line: 78
           column: 413
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_wet_process"
       identity_kind: "explicit"
-      unit_id: "normative_5486"
+      unit_id: "normative_5553"
       source_span:
         start:
-          offset: 7377
-          line: 75
+          offset: 7444
+          line: 79
           column: 1
         end:
-          offset: 7760
-          line: 75
+          offset: 7827
+          line: 79
           column: 384
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_thermal_process"
       identity_kind: "explicit"
-      unit_id: "normative_5486"
+      unit_id: "normative_5553"
       source_span:
         start:
-          offset: 7761
-          line: 76
+          offset: 7828
+          line: 80
           column: 1
         end:
-          offset: 8191
-          line: 76
+          offset: 8258
+          line: 80
           column: 431
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_no_silent_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5486"
+      unit_id: "normative_5553"
       source_span:
         start:
-          offset: 8192
-          line: 77
+          offset: 8259
+          line: 81
           column: 1
         end:
-          offset: 8560
-          line: 77
+          offset: 8627
+          line: 81
           column: 369
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_36604"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 36717
-          line: 714
+          offset: 37427
+          line: 756
           column: 1
         end:
-          offset: 37062
-          line: 714
+          offset: 37772
+          line: 756
           column: 346
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_phosphogypsum_status"
       identity_kind: "explicit"
-      unit_id: "normative_36604"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 37063
-          line: 715
+          offset: 37773
+          line: 757
           column: 1
         end:
-          offset: 37449
-          line: 715
+          offset: 38159
+          line: 757
           column: 387
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_physical_then_other"
       identity_kind: "explicit"
-      unit_id: "normative_36604"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 37450
-          line: 716
+          offset: 38160
+          line: 758
           column: 1
         end:
-          offset: 37884
-          line: 716
+          offset: 38594
+          line: 758
           column: 435
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycle_no_double_count"
       identity_kind: "explicit"
-      unit_id: "normative_36604"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 37885
-          line: 717
+          offset: 38595
+          line: 759
           column: 1
         end:
-          offset: 38360
-          line: 717
+          offset: 39070
+          line: 759
           column: 476
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 46075
-          line: 757
+          offset: 47664
+          line: 802
           column: 1
         end:
-          offset: 46269
-          line: 757
+          offset: 47858
+          line: 802
           column: 195
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 46270
-          line: 758
+          offset: 47859
+          line: 803
           column: 1
         end:
-          offset: 46554
-          line: 758
+          offset: 48143
+          line: 803
           column: 285
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_structure"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 46555
-          line: 759
+          offset: 48144
+          line: 804
           column: 1
         end:
-          offset: 46878
-          line: 759
+          offset: 48467
+          line: 804
           column: 324
     - pointer: "/validation_rules/3"
       rule_id: "validate_h3po4_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 46879
-          line: 760
+          offset: 48468
+          line: 805
           column: 1
         end:
-          offset: 47136
-          line: 760
+          offset: 48725
+          line: 805
           column: 258
     - pointer: "/validation_rules/4"
       rule_id: "validate_wet_streams"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47137
-          line: 761
+          offset: 48726
+          line: 806
           column: 1
         end:
-          offset: 47493
-          line: 761
+          offset: 49082
+          line: 806
           column: 357
     - pointer: "/validation_rules/5"
       rule_id: "validate_thermal_streams"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47494
-          line: 762
+          offset: 49083
+          line: 807
           column: 1
         end:
-          offset: 47841
-          line: 762
+          offset: 49430
+          line: 807
           column: 348
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 47842
-          line: 763
+          offset: 49431
+          line: 808
           column: 1
         end:
-          offset: 48179
-          line: 763
+          offset: 49768
+          line: 808
           column: 338
     - pointer: "/validation_rules/7"
       rule_id: "validate_source_and_estimate_status"
       identity_kind: "explicit"
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 48180
-          line: 764
+          offset: 49769
+          line: 809
           column: 1
         end:
-          offset: 48395
-          line: 764
+          offset: 49984
+          line: 809
           column: 216
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5486"
+      unit_id: "normative_5553"
       source_span:
         start:
-          offset: 5486
-          line: 59
-          column: 1
-        end:
-          offset: 5507
-          line: 59
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5486"
-      source_span:
-        start:
-          offset: 5535
+          offset: 5553
           line: 63
           column: 1
         end:
-          offset: 6891
-          line: 70
+          offset: 5574
+          line: 63
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5553"
+      source_span:
+        start:
+          offset: 5602
+          line: 67
+          column: 1
+        end:
+          offset: 6958
+          line: 74
           column: 234
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36604"
+      unit_id: "normative_37314"
       source_span:
         start:
-          offset: 36604
-          line: 710
+          offset: 37314
+          line: 752
           column: 1
         end:
-          offset: 36644
-          line: 710
+          offset: 37354
+          line: 752
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45980"
+      unit_id: "normative_47569"
       source_span:
         start:
-          offset: 45980
-          line: 753
+          offset: 47569
+          line: 798
           column: 1
         end:
-          offset: 46002
-          line: 753
+          offset: 47591
+          line: 798
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1480,5 +1489,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:49889ed7a3632599709bc9b82e9b8d93c07f98fa93ce4fd4b814fd24242c47a5"
-  generated_content_sha256: "sha256:e0acc03636da914e4405429d03dec0998406e16180d012a7a3c399efa9502338"
+    sha256: "sha256:304ddea895701660d122fa17e1d6e5ee1a5fcab9caeb59afd1ad9c81d49fc582"
+  generated_content_sha256: "sha256:5864cb4c3b23b29ff411936d497ce8bb65939c31e5f267881516219fc0f1347a"

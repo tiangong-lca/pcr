@@ -14,7 +14,7 @@ functional_unit:
   how_much: "0.1 m3 (1 hl)"
   how_well: "Fit for sale; declared beer type, alcoholic strength by volume, and package or bulk-dispatch format"
   how_long_or_cycle: "Declared minimum shelf life of at least one month; continuous 12-month production reporting period"
-  reference_flow_link: "Beer 6da29594-9e39-48eb-82d1-c7a4484d3740"
+  reference_flow_link: "beer_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_brewery_gate
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link representative production and transport datasets for delivered materials and utilities; use supplier-specific datasets when available."
   disclosure: "Declare brewery site, reporting period, starting material condition, package system, outsourced operations, missing flows, estimates, and deviations."
 reference_flow_definition:
-  reference_amount: "0.1 m3"
+  reference_amount: "0.1"
   product_flow_ref:
     name: "Beer"
     uuid: "6da29594-9e39-48eb-82d1-c7a4484d3740"
@@ -129,7 +129,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -157,7 +157,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -176,7 +176,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -231,14 +231,14 @@ process_inventory:
           name: "Cooled hopped wort"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Cooled hopped wort crosses to fermentation; transfer volume and density or extract records determine quantity."
+          description: "Cooled hopped wort crosses to fermentation; transfer volume and density or extract records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Record at the measurement temperature and reconcile evaporation, trub, and line losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wort_batch_records
@@ -250,14 +250,14 @@ process_inventory:
           name: "Wet brewers' spent grain"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Spent grain leaves wort separation for use or treatment; weights, moisture measurements, and dispatch records determine quantity."
+          description: "Spent grain leaves wort separation for use or treatment; weights, moisture measurements, and dispatch records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Record wet mass, moisture, destination, and storage change."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -285,13 +285,13 @@ process_inventory:
           name: "Cooled hopped wort from wort_production"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "This intermediate crosses from wort production; matched batch-transfer records determine quantity."
+          description: "This intermediate crosses from wort production; matched batch-transfer records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Equal the paired cooled_wort output after explicit transfer losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "n_input"
             evidence:
               kind: "collected_record"
@@ -310,7 +310,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -329,7 +329,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -356,14 +356,14 @@ process_inventory:
           name: "Finished beer before filling"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Finished beer crosses to filling or bulk preparation; tank-transfer volume determines quantity after explicit filtration and transfer losses."
+          description: "Finished beer crosses to filling or bulk preparation; tank-transfer volume determines quantity after explicit filtration and transfer losses. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Record at the declared measurement temperature and reconcile tank and filtration losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fermentation_records
@@ -375,14 +375,14 @@ process_inventory:
           name: "Surplus yeast"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Surplus yeast leaves fermentation for reuse, sale, or treatment; tank and dispatch records determine quantity."
+          description: "Surplus yeast leaves fermentation for reuse, sale, or treatment; tank and dispatch records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Record wet mass, dry matter, internal reuse, and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -397,14 +397,14 @@ process_inventory:
           name: "Biogenic carbon dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Biogenic carbon dioxide crosses to air unless recovered; extract conversion and recovery records determine generated and emitted quantities."
+          description: "Biogenic carbon dioxide crosses to air unless recovered; extract conversion and recovery records determine generated and emitted quantities. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Report generated, recovered, internally reused, sold, and vented quantities separately."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_fermentation_records
@@ -428,13 +428,13 @@ process_inventory:
           name: "Finished beer from fermentation_and_finishing"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Finished beer crosses into filling from finishing; matched tank-transfer records determine quantity."
+          description: "Finished beer crosses into filling from finishing; matched tank-transfer records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Equal the paired finished_beer_before_filling output after explicit transfer losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "n_input"
             evidence:
               kind: "collected_record"
@@ -453,7 +453,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -480,7 +480,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -510,13 +510,13 @@ process_inventory:
           flow_ref:
             uuid: "6da29594-9e39-48eb-82d1-c7a4484d3740"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "The dispatch-ready product crosses the brewery gate as the quantitative reference output; conforming volume fixes its quantity."
+          description: "The dispatch-ready product crosses the brewery gate as the quantitative reference output; conforming volume fixes its quantity. Output measurement — Fixed at 0.1 m3 of conforming finished beer at brewery gate."
           amount:
-            expression: "Fixed at 0.1 m3 of conforming finished beer at brewery gate."
+            expression: "0.1 m3"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "0.1 m3 finished beer at brewery gate"
+              text: "per 0.1 m3 reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -536,14 +536,14 @@ process_inventory:
           name: "Brewery wastewater before external treatment"
           flow_type: "waste"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Wastewater crosses from brewery operations to external treatment or discharge; effluent metering or water balance determines quantity."
+          description: "Wastewater crosses from brewery operations to external treatment or discharge; effluent metering or water balance determines quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Reconcile intake, beer, evaporation, co-product moisture, recycling, and other losses; record treatment and pollutant loads separately."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_utility_meters
@@ -566,14 +566,14 @@ process_inventory:
           name: "Packaging waste"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Packaging losses cross from filling to recovery or treatment; material reconciliation and waste records determine quantity."
+          description: "Packaging losses cross from filling to recovery or treatment; material reconciliation and waste records determine quantity. Source basis — per 0.1 m3 finished beer at brewery gate."
           amount:
             expression: "Record by material and treatment route; reconcile purchases, stock, packed product, and waste."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 0.1 m3 finished beer at brewery gate"
-              kind: "process_output"
+              text: "per 0.1 m3 reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_coproduct_records
@@ -618,72 +618,72 @@ dataset_production:
       flow_role: "brewing ingredients"
       record_type: "purchase, recipe, and stock records"
       raw_fields: "material; form; mass; moisture; batch; stock change"
-      collection_method: "Reconcile purchases, transfers, recipe issues, and inventory"
+      collection_method: "Reconcile purchases, transfers, recipe issues, and inventory. annual net use divided by conforming output"
       unit: "kg"
       frequency: "per receipt and batch"
       temporal_coverage: "continuous 12 months"
       site_scope: "brewery and product"
-      aggregation_rule: "annual net use divided by conforming output"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "invoices; recipe system; inventory reconciliation"
     - protocol_id: cp_wort_batch_records
       process_id: "wort_production"
       flow_role: "wort and residues"
       record_type: "brew-house batch record"
       raw_fields: "volume; temperature; extract; evaporation; residue; transfer loss"
-      collection_method: "Capture mash, kettle, separation, cooling, and transfer records"
+      collection_method: "Capture mash, kettle, separation, cooling, and transfer records. sum conforming batches and normalize"
       unit: "m3; kg"
       frequency: "per batch"
       temporal_coverage: "continuous 12 months"
       site_scope: "brew house and product"
-      aggregation_rule: "sum conforming batches and normalize"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "calibrated instruments; batch reconciliation"
     - protocol_id: cp_utility_meters
       process_id: "wort_production_fermentation_and_finishing_filling_and_packaging"
       flow_role: "water and energy"
       record_type: "meter and equipment record"
       raw_fields: "meter value; fuel; steam; heat; runtime; factor; scope"
-      collection_method: "Read calibrated meters or calculate from equipment load and logged runtime"
+      collection_method: "Read calibrated meters or calculate from equipment load and logged runtime. reconcile site total, subdivide, allocate, normalize"
       unit: "native unit; MWh; m3"
       frequency: "daily to monthly"
       temporal_coverage: "continuous 12 months"
       site_scope: "meter area and brewery"
-      aggregation_rule: "reconcile site total, subdivide, allocate, normalize"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "calibration; bills; meter map; calculation sheet"
     - protocol_id: cp_fermentation_records
       process_id: "fermentation_and_finishing"
       flow_role: "wort, yeast, beer, carbon dioxide"
       record_type: "tank and laboratory record"
       raw_fields: "volume; extract; temperature; yeast; transfer; loss; recovered CO2"
-      collection_method: "Reconcile tank receipts, fermentation conversion, transfers, recovery, and finished volume"
+      collection_method: "Reconcile tank receipts, fermentation conversion, transfers, recovery, and finished volume. sum conforming production and normalize"
       unit: "m3; kg"
       frequency: "per tank or batch"
       temporal_coverage: "continuous 12 months"
       site_scope: "fermentation train and product"
-      aggregation_rule: "sum conforming production and normalize"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "tank log; laboratory result; recovery meter"
     - protocol_id: cp_packaging_records
       process_id: "filling_and_packaging"
       flow_role: "beer and packaging"
       record_type: "filler, bill-of-material, and dispatch record"
       raw_fields: "filled volume; rejects; material; package; trip count; loss"
-      collection_method: "Reconcile filler counters, package issues, stock, rejects, and saleable output"
+      collection_method: "Reconcile filler counters, package issues, stock, rejects, and saleable output. sum conforming runs and normalize"
       unit: "m3; kg"
       frequency: "per production run"
       temporal_coverage: "continuous 12 months"
       site_scope: "line and product"
-      aggregation_rule: "sum conforming runs and normalize"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "line counter; material issue; dispatch reconciliation"
     - protocol_id: cp_waste_coproduct_records
       process_id: "wort_production_fermentation_and_finishing_filling_and_packaging"
       flow_role: "co-products and wastes"
       record_type: "weighbridge, transfer, and treatment record"
       raw_fields: "quantity; moisture; destination; treatment; stock change"
-      collection_method: "Reconcile measured dispatch, storage change, sale, reuse, and treatment"
+      collection_method: "Reconcile measured dispatch, storage change, sale, reuse, and treatment. annual net output divided by conforming beer"
       unit: "kg; m3"
       frequency: "per movement and monthly"
       temporal_coverage: "continuous 12 months"
       site_scope: "brewery"
-      aggregation_rule: "annual net output divided by conforming beer"
+      aggregation_rule: "per 0.1 m3 reference flow"
       quality_evidence: "tickets; contracts; stock survey; treatment record"
   calculation_rules:
     - id: calc_normalize_reference
@@ -747,6 +747,15 @@ dataset_production:
       output: "sold amount for downstream model"
       source_ids:
         - brewers-europe-beer-pefcr-2025
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 0.1 / positive conforming final output in m3 for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 0.1 m3 reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_reporting_period
       applies_to: "Foreground records"
@@ -846,19 +855,19 @@ data_sources:
     used_for: "Environmental inventory and beer BAT-associated energy and wastewater levels. These are installation reference ranges, not fixed inventory values or product conformity limits."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:c8c7b410dc7cbaeff1978e313c9e4e5d6110b19248cb5d7ed0be3079eb39ac59"
+  source_sha256: "sha256:6c682abafd7349bea20719b70814fdc1b7d0081f153895c496e4f3f05ca5cf51"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4682"
+    - unit_id: "normative_4724"
       family: "system_boundary"
       span:
         start:
-          offset: 4682
-          line: 58
+          offset: 4724
+          line: 60
           column: 1
         end:
-          offset: 6807
-          line: 78
+          offset: 6849
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_brewery_gate` | Foreground dataset | Include wort production, fermentation, finishing, filling or bulk preparation, cleaning, refrigeration, on-site utilities, wastewater, losses, wastes, and co-products from delivered brewery inputs to dispatch-ready beer. | `ec-jrc-fdm-bref-2019`; `brewers-europe-beer-pefcr-2025` |\n| `boundary_upstream_inputs` | Lifecycle model | Link upstream ingredient, malt, energy, water, chemical, refrigerant, packaging, and inbound-transport datasets; prefer supplier-specific data where available. | `brewers-europe-beer-pefcr-2025` |\n| `boundary_downstream_profile` | Lifecycle model | Add distribution, cooling, product losses, packaging end-of-life, and other downstream stages for the declared market and package system when cradle-to-grave results are required. | `brewers-europe-beer-pefcr-2025` |\n| `boundary_no_cutoff` | Included stages | Do not omit an identified relevant flow by mass, energy, or environmental-significance cutoff. Estimate missing quantities transparently, mark them for replacement, and test materiality. | `brewers-europe-beer-pefcr-2025` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Malt, adjuncts, hops or hop products, yeast, water, energy, cleaning materials, packaging, and other inputs delivered to the brewery |\n| starting_condition_role | Background-to-foreground interface at brewery receipt |\n| product_classification_scope | Alcoholic beer made from malt under CPC 24310 |\n| recursive_input_rule | Finished beer received from another site is an upstream beer dataset; only local finishing, blending, or packaging remains in the reporting-site foreground. |\n| upstream_dataset_requirement | Link representative production and transport datasets for delivered materials and utilities; use supplier-specific datasets when available. |\n| disclosure | Declare brewery site, reporting period, starting material condition, package system, outsourced operations, missing flows, estimates, and deviations. |\n\n"
       headings:
@@ -877,12 +886,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4682
-              line: 58
+              offset: 4724
+              line: 60
               column: 1
             end:
-              offset: 4703
-              line: 58
+              offset: 4745
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -897,16 +906,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25121"
+    - unit_id: "normative_25448"
       family: "allocation"
       span:
         start:
-          offset: 25121
-          line: 482
+          offset: 25448
+          line: 504
           column: 1
         end:
-          offset: 26372
-          line: 491
+          offset: 26699
+          line: 513
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_coproduction` | Shared brewery operations | First subdivide meters, batches, lines, tanks, and cleaning events where feasible. Directly assign beer-specific ingredients and packaging. | `brewers-europe-beer-pefcr-2025` |\n| `allocation_beverages_by_volume` | Multiple beverages | Allocate residual shared brewery inputs and outputs among beverage products by finished volume produced in the same period; disclose denominator and included products. | `brewers-europe-beer-pefcr-2025` |\n| `allocation_feed_coproducts` | Brewers' grains or comparable residues used as feed | Assign brewery burdens to beer and no burden to the feed co-product while reporting quantity and destination. Any avoided-product credit is a separately disclosed scenario. | `brewers-europe-beer-pefcr-2025` |\n| `allocation_non_feed_coproduct_review` | Recovered carbon dioxide, yeast, extracts, or other non-feed co-products | Prefer subdivision or physical causal assignment. Otherwise document function, marketability, quantity, price, basis, and sensitivity; do not automatically apply the feed rule. | `brewers-europe-beer-pefcr-2025` |\n\n"
       headings:
@@ -925,12 +934,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25121
-              line: 482
+              offset: 25448
+              line: 504
               column: 1
             end:
-              offset: 25161
-              line: 482
+              offset: 25488
+              line: 504
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -945,16 +954,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32887"
+    - unit_id: "normative_33923"
       family: "validation"
       span:
         start:
-          offset: 32887
-          line: 527
+          offset: 33923
+          line: 550
           column: 1
         end:
-          offset: 35185
-          line: 542
+          offset: 36221
+          line: 565
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_qualifiers` | Dataset metadata | Confirm CPC 24310 alcoholic malt beer and record beer type, alcoholic strength, package, site, period, and shelf life; reject non-alcoholic beer and industrial ethanol broth. | `brewers-europe-beer-pefcr-2025` |\n| `validate_reference_volume` | Reference flow | Require exactly 0.1 m3 of active Beer flow `6da29594-9e39-48eb-82d1-c7a4484d3740` as the quantitative reference. |  |\n| `validate_process_completeness` | Foreground | Require all three process-map stages with utilities, losses, wastes, and co-products. | `ec-jrc-fdm-bref-2019` |\n| `validate_total_energy` | Brewery total | Compare normalized annual energy with 0.02-0.05 MWh/hl; investigate, reconcile, and explain outside values without replacing measurements. | `eu-bat-fdm-2019` |\n| `validate_water_use` | Brewery total | Compare total intake with the 0.60 m3/hl screening ceiling; higher values require water-balance and boundary review. | `ec-jrc-fdm-bref-2019` |\n| `validate_wastewater` | Brewery total | Compare wastewater with 0.15-0.60 m3/hl; review discharge, evaporation, product, co-product moisture, recycling, and treatment boundary outside this range. | `ec-jrc-fdm-bref-2019`; `eu-bat-fdm-2019` |\n| `validate_mass_volume_balance` | Processes and period | Reconcile ingredients, water, wort, beer, carbon dioxide, co-products, wastes, evaporation, wastewater, filling loss, stock change, and internal transfers; disclose residual uncertainty. | `eu-bat-fdm-2019` |\n| `validate_allocation` | Multi-product site | Verify subdivision first, direct assignment of beer-specific materials, volume allocation of residual shared beverage operations, and disclosed denominators and co-product treatment. | `brewers-europe-beer-pefcr-2025` |\n| `validate_temporal_quality` | Foreground data | Require continuous 12-month coverage and flag company data older than three years unless representativeness is justified. | `brewers-europe-beer-pefcr-2025` |\n| `validate_downstream_scaling` | Lifecycle model | Reconcile sold and consumed volumes and verify the declared 2%, 7%, or evidence-based loss without changing the brewery-gate reference flow. | `brewers-europe-beer-pefcr-2025` |\n\n"
       headings:
@@ -973,12 +982,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32887
-              line: 527
+              offset: 33923
+              line: 550
               column: 1
             end:
-              offset: 32909
-              line: 527
+              offset: 33945
+              line: 550
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -997,285 +1006,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_brewery_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 4776
-          line: 62
+          offset: 4818
+          line: 64
           column: 1
         end:
-          offset: 5106
-          line: 62
+          offset: 5148
+          line: 64
           column: 331
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 5107
-          line: 63
+          offset: 5149
+          line: 65
           column: 1
         end:
-          offset: 5352
-          line: 63
+          offset: 5394
+          line: 65
           column: 246
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_downstream_profile"
       identity_kind: "explicit"
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 5353
-          line: 64
+          offset: 5395
+          line: 66
           column: 1
         end:
-          offset: 5621
-          line: 64
+          offset: 5663
+          line: 66
           column: 269
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_no_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 5622
-          line: 65
+          offset: 5664
+          line: 67
           column: 1
         end:
-          offset: 5888
-          line: 65
+          offset: 5930
+          line: 67
           column: 267
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_coproduction"
       identity_kind: "explicit"
-      unit_id: "normative_25121"
+      unit_id: "normative_25448"
       source_span:
         start:
-          offset: 25234
-          line: 486
+          offset: 25561
+          line: 508
           column: 1
         end:
-          offset: 25478
-          line: 486
+          offset: 25805
+          line: 508
           column: 245
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_beverages_by_volume"
       identity_kind: "explicit"
-      unit_id: "normative_25121"
+      unit_id: "normative_25448"
       source_span:
         start:
-          offset: 25479
-          line: 487
+          offset: 25806
+          line: 509
           column: 1
         end:
-          offset: 25741
-          line: 487
+          offset: 26068
+          line: 509
           column: 263
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_feed_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_25121"
+      unit_id: "normative_25448"
       source_span:
         start:
-          offset: 25742
-          line: 488
+          offset: 26069
+          line: 510
           column: 1
         end:
-          offset: 26038
-          line: 488
+          offset: 26365
+          line: 510
           column: 297
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_non_feed_coproduct_review"
       identity_kind: "explicit"
-      unit_id: "normative_25121"
+      unit_id: "normative_25448"
       source_span:
         start:
-          offset: 26039
-          line: 489
+          offset: 26366
+          line: 511
           column: 1
         end:
-          offset: 26370
-          line: 489
+          offset: 26697
+          line: 511
           column: 332
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 32982
-          line: 531
+          offset: 34018
+          line: 554
           column: 1
         end:
-          offset: 33247
-          line: 531
+          offset: 34283
+          line: 554
           column: 266
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_volume"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33248
-          line: 532
+          offset: 34284
+          line: 555
           column: 1
         end:
-          offset: 33414
-          line: 532
+          offset: 34450
+          line: 555
           column: 167
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33415
-          line: 533
+          offset: 34451
+          line: 556
           column: 1
         end:
-          offset: 33576
-          line: 533
+          offset: 34612
+          line: 556
           column: 162
     - pointer: "/validation_rules/3"
       rule_id: "validate_total_energy"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33577
-          line: 534
+          offset: 34613
+          line: 557
           column: 1
         end:
-          offset: 33781
-          line: 534
+          offset: 34817
+          line: 557
           column: 205
     - pointer: "/validation_rules/4"
       rule_id: "validate_water_use"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33782
-          line: 535
+          offset: 34818
+          line: 558
           column: 1
         end:
-          offset: 33966
-          line: 535
+          offset: 35002
+          line: 558
           column: 185
     - pointer: "/validation_rules/5"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 33967
-          line: 536
+          offset: 35003
+          line: 559
           column: 1
         end:
-          offset: 34210
-          line: 536
+          offset: 35246
+          line: 559
           column: 244
     - pointer: "/validation_rules/6"
       rule_id: "validate_mass_volume_balance"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34211
-          line: 537
+          offset: 35247
+          line: 560
           column: 1
         end:
-          offset: 34477
-          line: 537
+          offset: 35513
+          line: 560
           column: 267
     - pointer: "/validation_rules/7"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34478
-          line: 538
+          offset: 35514
+          line: 561
           column: 1
         end:
-          offset: 34744
-          line: 538
+          offset: 35780
+          line: 561
           column: 267
     - pointer: "/validation_rules/8"
       rule_id: "validate_temporal_quality"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34745
-          line: 539
+          offset: 35781
+          line: 562
           column: 1
         end:
-          offset: 34953
-          line: 539
+          offset: 35989
+          line: 562
           column: 209
     - pointer: "/validation_rules/9"
       rule_id: "validate_downstream_scaling"
       identity_kind: "explicit"
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 34954
-          line: 540
+          offset: 35990
+          line: 563
           column: 1
         end:
-          offset: 35183
-          line: 540
+          offset: 36219
+          line: 563
           column: 230
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 4682
-          line: 58
+          offset: 4724
+          line: 60
           column: 1
         end:
-          offset: 4703
-          line: 58
+          offset: 4745
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4682"
+      unit_id: "normative_4724"
       source_span:
         start:
-          offset: 5916
-          line: 69
+          offset: 5958
+          line: 71
           column: 1
         end:
-          offset: 6805
-          line: 76
+          offset: 6847
+          line: 78
           column: 167
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25121"
+      unit_id: "normative_25448"
       source_span:
         start:
-          offset: 25121
-          line: 482
+          offset: 25448
+          line: 504
           column: 1
         end:
-          offset: 25161
-          line: 482
+          offset: 25488
+          line: 504
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32887"
+      unit_id: "normative_33923"
       source_span:
         start:
-          offset: 32887
-          line: 527
+          offset: 33923
+          line: 550
           column: 1
         end:
-          offset: 32909
-          line: 527
+          offset: 33945
+          line: 550
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1284,5 +1293,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:c8c7b410dc7cbaeff1978e313c9e4e5d6110b19248cb5d7ed0be3079eb39ac59"
-  generated_content_sha256: "sha256:aae57d9d2d87abe68982a6c44de7dd418ef376125054132f1bab00e0d40f7ad2"
+    sha256: "sha256:6c682abafd7349bea20719b70814fdc1b7d0081f153895c496e4f3f05ca5cf51"
+  generated_content_sha256: "sha256:617490a30763be9f72cfe23b782418b75e0efb5bc42e557028f0973279e60028"

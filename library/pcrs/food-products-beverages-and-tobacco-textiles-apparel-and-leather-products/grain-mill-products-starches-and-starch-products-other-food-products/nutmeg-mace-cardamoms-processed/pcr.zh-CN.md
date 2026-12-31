@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 以所声明 25 kg 内衬袋交付的 1 kg 净粉末 |
 | How well | 仅为研磨/粉末种子；水分 <= 8.0% w/w；干基总灰分 <= 3.0%；干基酸不溶性灰分 <= 0.5%；干基水不溶性灰分 <= 1.5%；干基挥发油 >= 5.0 ml/100 g；无活虫；声明粒度合同规格 |
 | How long or cycle | 一个放行生产批次；仅包括至工厂门口发运前的厂内存放 |
-| reference_flow_link | rf_ground_nutmeg_powder |
+| reference_flow_link | `reference_ground_nutmeg_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Nutmeg, mace, cardamoms, processed `55268cb7-f7b1-4d34-9c53-cc3f158b52d8` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | `species=Myristica_fragrans_Houtt`; `product_form=ground_powdered_seed`; `microbial_reduction=saturated_steam_continuous`; `post_treatment_drying=electric_hot_air`; `package=25_kg_kraft_sack_with_ldpe_liner`; `moisture_wet_basis_percent`; `particle_size_spec`; `kernel_origin`; `production_geography`; `reference_period` |
 
 该天工参考流的分类范围较宽。只有完整声明上述所有必需限定词时方可用于本 PCR。缺少 `species` 或 `product_form`，或对肉豆蔻、肉豆蔻衣、豆蔻、整粒、碎粒或粉末进行加权平均的数据集均不合格。
+
+产品及交付条件　rf_ground_nutmeg_powder
 
 ## 4. 计量与单位规则
 
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 实测肉豆蔻仁净投入，并修正期初和期末库存
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
@@ -140,6 +142,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 清洁整粒肉豆蔻仁。
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -151,8 +155,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量进料输送机、风选机、分选机、磁选和除尘所用电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 清洁整粒肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `meter_calibration; equipment_runtime_log; allocation_workpaper`
@@ -178,6 +182,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个接收清理批次。
+
 - Flow name: Cleaned whole nutmeg kernels, Myristica fragrans
 - Selected flow: Cleaned whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -189,8 +195,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 库存修正后放行至蒸汽处理的实测肉豆蔻仁质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个接收清理批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `scale_calibration; inspection_release; batch_reconciliation`
@@ -201,6 +207,8 @@ sync_with: pcr.en-US.md
 ###### 拒收肉豆蔻仁（`rejected_nutmeg_kernel_waste`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 清洁整粒肉豆蔻仁。
 
 - Flow name: Rejected nutmeg kernels
 - Selected flow: Rejected nutmeg kernels
@@ -213,8 +221,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量霉变、虫害或其他不合格肉豆蔻仁，并送往声明的废物去向
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 清洁整粒肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `waste_scale_record; rejection_log; destination_receipt`
@@ -232,6 +240,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 干燥肉豆蔻仁投入。
+
 - Flow name: Plant debris separated from nutmeg kernels
 - Selected flow: Plant debris separated from nutmeg kernels
 - Flow property / unit: Mass / kg
@@ -243,8 +253,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量茎、叶和其他植物碎屑，并送往声明的废物去向
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 干燥肉豆蔻仁投入
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; waste_scale_record; destination_receipt`
@@ -253,6 +263,8 @@ sync_with: pcr.en-US.md
 ###### 分离的石块（`stone_foreign_matter_waste`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 干燥肉豆蔻仁投入。
 
 - Flow name: Stones separated from nutmeg kernels
 - Selected flow: Stones separated from nutmeg kernels
@@ -265,8 +277,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量石块并送往声明的废物去向
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 干燥肉豆蔻仁投入
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; waste_scale_record; destination_receipt`
@@ -275,6 +287,8 @@ sync_with: pcr.en-US.md
 ###### 分离的金属异物（`metal_foreign_matter_waste`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 干燥肉豆蔻仁投入。
 
 - Flow name: Metal foreign matter separated from nutmeg kernels
 - Selected flow: Metal foreign matter separated from nutmeg kernels
@@ -287,8 +301,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量黑色和有色金属碎片并送往声明的废物去向
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 干燥肉豆蔻仁投入
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `foreign_matter_log; magnet_cleaning_log; metal_detector_reject_log; waste_scale_record; destination_receipt`
@@ -297,6 +311,8 @@ sync_with: pcr.en-US.md
 ###### 捕集的进料肉豆蔻粉尘（`receiving_captured_nutmeg_dust_waste`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 清洁整粒肉豆蔻仁。
 
 - Flow name: Captured nutmeg dust from receiving and cleaning
 - Selected flow: Captured nutmeg dust from receiving and cleaning
@@ -309,8 +325,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量风选和过滤器去除并作为废物转移的粉尘
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 清洁整粒肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `filter_change_log; waste_scale_record; destination_receipt`
@@ -321,6 +337,8 @@ sync_with: pcr.en-US.md
 ###### 接收与清理释放的 PM10（`receiving_pm10_air`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 清洁整粒肉豆蔻仁。
 
 - Flow name: Particulate matter, aerodynamic diameter < 10 um, to air
 - Selected flow: Particulate matter, aerodynamic diameter < 10 um, to air
@@ -333,8 +351,8 @@ sync_with: pcr.en-US.md
 - Amount rule: `pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3`，采用有记录的控制后数值
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 清洁整粒肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_receiving_cleaning`
 - Quality evidence: `sampling_report; airflow_calibration; dust_collector_log; detection_limit`
@@ -358,6 +376,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个蒸汽处理批次。
+
 - Flow name: Cleaned whole nutmeg kernels, Myristica fragrans
 - Selected flow: Cleaned whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -369,8 +389,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 装入连续蒸汽系统的实测质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个蒸汽处理批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `scale_calibration; campaign_log; lot_linkage`
@@ -379,6 +399,8 @@ sync_with: pcr.en-US.md
 ###### 外购饱和蒸汽（`purchased_saturated_steam_input`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 蒸汽处理肉豆蔻仁。
 
 - Flow name: Saturated steam, purchased, at facility
 - Selected flow: Saturated steam, purchased, at facility
@@ -391,8 +413,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量送入处理室的蒸汽，并在适用时修正冷凝水回流
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 蒸汽处理肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `steam_meter_calibration; pressure_temperature_log; condensate_return_record`
@@ -410,6 +432,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 蒸汽处理肉豆蔻仁。
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -421,8 +445,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量输送机、真空、控制、风机和辅助设备的电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 蒸汽处理肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `meter_calibration; equipment_runtime_log; allocation_workpaper`
@@ -448,6 +472,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个蒸汽处理批次。
+
 - Flow name: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Selected flow: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -459,8 +485,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 处理后实测质量，并将水分、时间和温度关联至批次记录
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每个蒸汽处理批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `validated_process_record; time_temperature_log; moisture_test; batch_reconciliation`
@@ -471,6 +497,8 @@ sync_with: pcr.en-US.md
 ###### 蒸汽处理冷凝废水（`steam_condensate_wastewater`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 蒸汽处理肉豆蔻仁。
 
 - Flow name: Steam-treatment condensate wastewater
 - Selected flow: Steam-treatment condensate wastewater
@@ -483,8 +511,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量或按质量平衡计算收集后排入下水道或送往厂外处理的冷凝水；不得与卫生清洗废水合并
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 蒸汽处理肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_steam_decontamination`
 - Quality evidence: `drain_meter_record; steam_balance; transfer_receipt`
@@ -510,6 +538,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个干燥批次。
+
 - Flow name: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Selected flow: Steam-treated wet whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -521,8 +551,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 装入干燥器的实测湿肉豆蔻仁质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个干燥批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `scale_calibration; moisture_test; lot_linkage`
@@ -531,6 +561,8 @@ sync_with: pcr.en-US.md
 ###### 电干燥器与风机电力（`electric_dryer_electricity`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 干燥冷却肉豆蔻仁。
 
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
@@ -543,8 +575,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量电加热器、循环风机、排风机、输送机和冷却风机所用电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 干燥冷却肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `meter_calibration; dryer_runtime_log; temperature_log`
@@ -570,6 +602,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个干燥批次。
+
 - Flow name: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Selected flow: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -581,8 +615,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 水分和温度验收后放行的实测质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个干燥批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `scale_calibration; moisture_test; release_record; batch_reconciliation`
@@ -596,6 +630,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 干燥冷却肉豆蔻仁。
+
 - Flow name: Water, vapour, to air
 - Selected flow: Water, vapour, to air
 - Flow property / unit: Mass / kg
@@ -607,8 +643,8 @@ sync_with: pcr.en-US.md
 - Amount rule: `water_vapour_kg = wet_kernel_water_kg - dried_kernel_water_kg - collected_liquid_water_kg`
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 干燥冷却肉豆蔻仁
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_electric_drying_cooling`
 - Quality evidence: `paired_moisture_tests; calibrated_scales; water_balance`
@@ -633,6 +669,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个研磨批次。
+
 - Flow name: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Selected flow: Dried and cooled whole nutmeg kernels, Myristica fragrans
 - Flow property / unit: Mass / kg
@@ -644,8 +682,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 库存修正后装入研磨的实测肉豆蔻仁质量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个研磨批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `scale_calibration; lot_linkage; moisture_test`
@@ -654,6 +692,8 @@ sync_with: pcr.en-US.md
 ###### 研磨、筛分与除尘电力（`grinding_sieving_electricity`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 合格散装粉末。
 
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
@@ -666,8 +706,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量锤磨机、筛机、输送机、磁选、金属探测器和除尘器所用电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 合格散装粉末
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `meter_calibration; equipment_runtime_log; production_log`
@@ -693,6 +733,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个研磨批次。
+
 - Flow name: Ground nutmeg powder, Myristica fragrans, loose
 - Selected flow: Ground nutmeg powder, Myristica fragrans, loose
 - Flow property / unit: Mass / kg
@@ -704,8 +746,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 通过所声明筛网和金属控制放行标准的实测粉末
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个研磨批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `scale_calibration; sieve_test; metal_detector_check; laboratory_release`
@@ -716,6 +758,8 @@ sync_with: pcr.en-US.md
 ###### 不合格肉豆蔻粉（`offspec_ground_nutmeg_waste`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 合格散装粉末。
 
 - Flow name: Off-spec ground nutmeg powder
 - Selected flow: Off-spec ground nutmeg powder
@@ -728,8 +772,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量送往废物处置的不合格粉末；有记录的厂内返工从净废物中排除并保留为内部回路
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 合格散装粉末
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `nonconformance_record; waste_scale_record; destination_receipt; rework_log`
@@ -747,6 +791,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每 1 kg 合格散装粉末。
+
 - Flow name: Captured nutmeg dust from milling and sieving
 - Selected flow: Captured nutmeg dust from milling and sieving
 - Flow property / unit: Mass / kg
@@ -758,8 +804,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量过滤器去除并转移为废物的粉尘；不得与不合格粉末合并
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 合格散装粉末
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `filter_change_log; waste_scale_record; destination_receipt`
@@ -770,6 +816,8 @@ sync_with: pcr.en-US.md
 ###### 研磨与筛分释放的 PM10（`milling_pm10_air`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每 1 kg 合格散装粉末。
 
 - Flow name: Particulate matter, aerodynamic diameter < 10 um, to air
 - Selected flow: Particulate matter, aerodynamic diameter < 10 um, to air
@@ -782,8 +830,8 @@ sync_with: pcr.en-US.md
 - Amount rule: `pm10_kg = measured_concentration_kg_per_m3 * exhaust_volume_m3`，采用有记录的控制后数值
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每 1 kg 合格散装粉末
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_grinding_sieving`
 - Quality evidence: `sampling_report; airflow_calibration; dust_collector_log; detection_limit`
@@ -807,6 +855,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个包装批次。
+
 - Flow name: Ground nutmeg powder, Myristica fragrans, loose
 - Selected flow: Ground nutmeg powder, Myristica fragrans, loose
 - Flow property / unit: Mass / kg
@@ -818,8 +868,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 库存修正后发往包装的实测散装粉末
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个包装批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packing`
 - Quality evidence: `scale_calibration; lot_linkage; inventory_reconciliation`
@@ -840,7 +890,7 @@ sync_with: pcr.en-US.md
 - Amount rule: `kraft_paper_kg = conforming_sack_count * verified_kraft_mass_per_sack_kg + attributable_kraft_scrap_kg`
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_packing`
@@ -870,7 +920,7 @@ sync_with: pcr.en-US.md
 - Amount rule: `ldpe_kg = conforming_liner_count * verified_ldpe_mass_per_liner_kg + attributable_ldpe_scrap_kg`
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_packing`
@@ -900,7 +950,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量灌装机、检重秤、封口机、输送机和金属探测器所用电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packing`
@@ -927,6 +977,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+产出计量　1 kg 净合格包装粉末的固定参考量。
+
 - Flow name: Nutmeg, mace, cardamoms, processed
 - Selected flow: Nutmeg, mace, cardamoms, processed `55268cb7-f7b1-4d34-9c53-cc3f158b52d8`
 - Flow property / unit: Mass / kg
@@ -935,10 +987,10 @@ sync_with: pcr.en-US.md
 - Flow type: `product`
 - Measurement basis: `net_reference_mass`
 - Unit: kg
-- Amount rule: 1 kg 净合格包装粉末的固定参考量
+- Amount rule: 1 kg
 - Value mode: 固定值（`fixed_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 身份参考（`identity_reference`）
 - Collection protocol: `cp_packing`
@@ -962,7 +1014,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量送往声明回收或处置去向的牛皮纸边角料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packing`
@@ -984,7 +1036,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量送往声明回收或处置去向的 LDPE 边角料
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_packing`
@@ -1014,7 +1066,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量或按运行时间分配专用工业真空清理电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 由该卫生间隔支持的包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_dry_sanitation`
@@ -1054,7 +1106,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量常规卫生清理去除并送往声明废物去向的干式产品残留和粉尘
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每 1 kg 由该卫生间隔支持的包装参考粉末
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_dry_sanitation`
@@ -1083,6 +1135,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个有记录清洗事件，随后仅分配给可归因生产。
+
 - Flow name: Water, potable, at facility
 - Selected flow: Water, potable, at facility
 - Flow property / unit: Mass / kg
@@ -1094,8 +1148,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量受控事件使用的最少水量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每个有记录清洗事件，随后仅分配给可归因生产
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `water_meter_record; sanitation_authorization; event_log`
@@ -1113,6 +1167,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个有记录清洗事件，随后仅分配给可归因生产。
+
 - Flow name: Ethanol, food-contact disinfectant, active ingredient
 - Selected flow: Ethanol, food-contact disinfectant, active ingredient
 - Flow property / unit: Mass / kg
@@ -1124,8 +1180,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 领用消毒液质量乘以实测或证书标示的乙醇活性分数
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每个有记录清洗事件，随后仅分配给可归因生产
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `chemical_issue_record; supplier_certificate; formulation_record; event_log`
@@ -1143,6 +1199,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个有记录清洗事件，随后仅分配给可归因生产。
+
 - Flow name: Electricity, low voltage, at facility
 - Selected flow: Electricity, low voltage, at facility
 - Flow property / unit: Energy / kWh
@@ -1154,8 +1212,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量或按运行时间分配通风和清洗后完全干燥所用电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每个有记录清洗事件，随后仅分配给可归因生产
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `meter_or_rated_load_record; drying_verification; restart_authorization`
@@ -1175,6 +1233,8 @@ sync_with: pcr.en-US.md
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
 
+原始记录基准　每个有记录清洗事件，随后仅分配给可归因生产。
+
 - Flow name: Controlled-cleaning wastewater containing ethanol residues
 - Selected flow: Controlled-cleaning wastewater containing ethanol residues
 - Flow property / unit: Mass / kg
@@ -1186,8 +1246,8 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量或按事件水平衡计算转移至下水道或厂外处理的废水
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每个有记录清洗事件，随后仅分配给可归因生产
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `drain_meter_record; event_water_balance; transfer_or_discharge_record`
@@ -1198,6 +1258,8 @@ sync_with: pcr.en-US.md
 ###### 受控清洗期间排放至空气的乙醇（`controlled_cleaning_ethanol_air`）
 
 将该具名流作为本单元过程的独立原子交换记录；保留其声明的路线、来源或去向，不得与其他流合并。
+
+原始记录基准　每个有记录清洗事件，随后仅分配给可归因生产。
 
 - Flow name: Ethanol, to air
 - Selected flow: Ethanol, to air
@@ -1210,8 +1272,8 @@ sync_with: pcr.en-US.md
 - Amount rule: `ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg`
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每个有记录清洗事件，随后仅分配给可归因生产
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 根据采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_controlled_wet_cleaning`
 - Quality evidence: `chemical_issue_record; wastewater_test_or_balance; event_mass_balance`
@@ -1234,13 +1296,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_cleaning` | `receiving_cleaning` | `all_atomic_cards` | `batch_meter_waste_emission_records` | `lot_id; species; kernel_form; input_mass_kg; input_moisture_percent; output_mass_kg; rejected_kernel_mass_kg; plant_debris_mass_kg; stone_mass_kg; metal_mass_kg; captured_dust_mass_kg; electricity_kwh; pm10_concentration_kg_per_m3; exhaust_volume_m3; inventory_change_kg` | `calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement` | `kg; kWh; percent_wet_basis; kg_per_m3; m3` | `each_lot_and_meter_interval` | `all_represented_lots_and_operating_modes` | `reporting_facility_receiving_and_cleaning_equipment` | `inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product` | `scale_calibration; meter_calibration; sampling_report; lot_traceability; mass_balance; destination_receipt` |
-| `cp_steam_decontamination` | `steam_decontamination` | `all_atomic_cards` | `campaign_meter_process_validation_records` | `campaign_id; kernel_input_kg; steam_input_kg; condensate_return_kg; electricity_kwh; treatment_time_s; treatment_temperature_c; pressure_kpa; wet_kernel_output_kg; output_moisture_percent; condensate_wastewater_kg` | `calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance` | `kg; kWh; s; degC; kPa; percent_wet_basis` | `each_campaign_and_meter_interval` | `all_represented_treatment_campaigns` | `reporting_facility_continuous_steam_system` | `campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product` | `validation_study; sensor_calibration; steam_meter_calibration; time_temperature_record; water_balance; lot_traceability` |
-| `cp_electric_drying_cooling` | `electric_drying_cooling` | `all_atomic_cards` | `dryer_batch_meter_laboratory_records` | `dryer_lot_id; wet_kernel_input_kg; input_moisture_percent; electricity_kwh; dryer_time_h; dryer_temperature_c; dried_kernel_output_kg; output_moisture_percent; output_temperature_c; collected_liquid_water_kg` | `calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance` | `kg; kWh; h; degC; percent_wet_basis` | `each_dryer_lot_and_meter_interval` | `all_represented_dryer_lots` | `reporting_facility_electric_dryer_and_ambient_cooler` | `paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product` | `scale_calibration; meter_calibration; moisture_method; temperature_log; release_record; water_balance` |
-| `cp_grinding_sieving` | `grinding_sieving` | `all_atomic_cards` | `mill_batch_meter_quality_waste_emission_records` | `mill_lot_id; kernel_input_kg; electricity_kwh; sieve_spec; powder_output_kg; offspec_waste_kg; captured_dust_kg; pm10_concentration_kg_per_m3; exhaust_volume_m3; rework_kg; inventory_change_kg` | `calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement` | `kg; kWh; kg_per_m3; m3` | `each_mill_lot_and_meter_interval` | `all_represented_milling_lots_and_particle_sizes` | `reporting_facility_mill_sieve_metal_control_and_dust_collector` | `exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder` | `scale_calibration; meter_calibration; sieve_test; metal_detector_check; sampling_report; mass_balance` |
-| `cp_packing` | `packing` | `all_atomic_cards` | `packing_batch_bom_meter_quality_waste_records` | `packing_lot_id; loose_powder_input_kg; conforming_sack_count; rejected_sack_count; net_powder_output_kg; kraft_mass_per_sack_kg; ldpe_mass_per_liner_kg; kraft_scrap_kg; ldpe_scrap_kg; electricity_kwh; moisture_percent; volatile_oil_ml_per_100g_dry; particle_size_result` | `calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test` | `kg; count; kWh; percent_wet_basis; ml_per_100g_dry` | `each_packing_lot_and_meter_interval` | `all_represented_packing_lots` | `reporting_facility_25kg_lined_sack_line` | `component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product` | `scale_calibration; packaging_bom; component_mass_check; meter_calibration; laboratory_release; lot_traceability` |
-| `cp_dry_sanitation` | `dry_sanitation` | `all_atomic_cards` | `sanitation_runtime_waste_records` | `sanitation_event_id; start_time; end_time; supported_lot_ids; vacuum_runtime_h; vacuum_power_kw; electricity_kwh; collected_residue_kg; waste_destination` | `sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing` | `h; kW; kWh; kg` | `each_sanitation_event` | `all_routine_events_supporting_represented_lots` | `post_treatment_dry_hygiene_area` | `allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production` | `sanitation_verification; equipment_record; waste_scale_record; destination_receipt; lot_linkage` |
-| `cp_controlled_wet_cleaning` | `controlled_wet_cleaning` | `all_atomic_cards` | `corrective_event_water_chemical_energy_waste_emission_records` | `event_id; trigger; attributable_lot_ids; water_input_kg; disinfectant_solution_kg; ethanol_fraction; electricity_kwh; wastewater_kg; wastewater_ethanol_kg; collected_residue_ethanol_kg; drying_verification; restart_authorization` | `event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance` | `kg; fraction; kWh` | `each_gated_corrective_event` | `only_documented_events_attributable_to_represented_production` | `controlled_cleaning_area_and_affected_equipment` | `event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting` | `corrective_action_record; meter_calibration; supplier_certificate; drying_verification; environmental_result; restart_authorization; event_mass_balance` |
+| `cp_receiving_cleaning` | `receiving_cleaning` | `all_atomic_cards` | `batch_meter_waste_emission_records` | `lot_id; species; kernel_form; input_mass_kg; input_moisture_percent; output_mass_kg; rejected_kernel_mass_kg; plant_debris_mass_kg; stone_mass_kg; metal_mass_kg; captured_dust_mass_kg; electricity_kwh; pm10_concentration_kg_per_m3; exhaust_volume_m3; inventory_change_kg` | `calibrated_weighing; calibrated_metering; representative_sampling; direct_waste_weighing; substance_specific_emission_measurement`。`inventory_correct_each_atomic_flow_then_normalize_to_cleaned_kernel_output_and_reference_product` | `kg; kWh; percent_wet_basis; kg_per_m3; m3` | `each_lot_and_meter_interval` | `all_represented_lots_and_operating_modes` | `reporting_facility_receiving_and_cleaning_equipment` | 每 1 kg 参考流 | `scale_calibration; meter_calibration; sampling_report; lot_traceability; mass_balance; destination_receipt` |
+| `cp_steam_decontamination` | `steam_decontamination` | `all_atomic_cards` | `campaign_meter_process_validation_records` | `campaign_id; kernel_input_kg; steam_input_kg; condensate_return_kg; electricity_kwh; treatment_time_s; treatment_temperature_c; pressure_kpa; wet_kernel_output_kg; output_moisture_percent; condensate_wastewater_kg` | `calibrated_weighing; steam_metering; electricity_metering; continuous_time_temperature_logging; wastewater_metering_or_balance`。`campaign_reconcile_then_normalize_to_steam_treated_kernel_output_and_reference_product` | `kg; kWh; s; degC; kPa; percent_wet_basis` | `each_campaign_and_meter_interval` | `all_represented_treatment_campaigns` | `reporting_facility_continuous_steam_system` | 每 1 kg 参考流 | `validation_study; sensor_calibration; steam_meter_calibration; time_temperature_record; water_balance; lot_traceability` |
+| `cp_electric_drying_cooling` | `electric_drying_cooling` | `all_atomic_cards` | `dryer_batch_meter_laboratory_records` | `dryer_lot_id; wet_kernel_input_kg; input_moisture_percent; electricity_kwh; dryer_time_h; dryer_temperature_c; dried_kernel_output_kg; output_moisture_percent; output_temperature_c; collected_liquid_water_kg` | `calibrated_weighing; electricity_metering; continuous_temperature_logging; validated_moisture_test; water_mass_balance`。`paired_moisture_mass_balance_then_normalize_to_dried_cooled_kernel_output_and_reference_product` | `kg; kWh; h; degC; percent_wet_basis` | `each_dryer_lot_and_meter_interval` | `all_represented_dryer_lots` | `reporting_facility_electric_dryer_and_ambient_cooler` | 每 1 kg 参考流 | `scale_calibration; meter_calibration; moisture_method; temperature_log; release_record; water_balance` |
+| `cp_grinding_sieving` | `grinding_sieving` | `all_atomic_cards` | `mill_batch_meter_quality_waste_emission_records` | `mill_lot_id; kernel_input_kg; electricity_kwh; sieve_spec; powder_output_kg; offspec_waste_kg; captured_dust_kg; pm10_concentration_kg_per_m3; exhaust_volume_m3; rework_kg; inventory_change_kg` | `calibrated_weighing; electricity_metering; sieve_test; direct_waste_weighing; substance_specific_emission_measurement`。`exclude_internal_rework_from_net_exchange_totals_reconcile_atomic_flows_then_normalize_to_conforming_loose_powder` | `kg; kWh; kg_per_m3; m3` | `each_mill_lot_and_meter_interval` | `all_represented_milling_lots_and_particle_sizes` | `reporting_facility_mill_sieve_metal_control_and_dust_collector` | 每 1 kg 参考流 | `scale_calibration; meter_calibration; sieve_test; metal_detector_check; sampling_report; mass_balance` |
+| `cp_packing` | `packing` | `all_atomic_cards` | `packing_batch_bom_meter_quality_waste_records` | `packing_lot_id; loose_powder_input_kg; conforming_sack_count; rejected_sack_count; net_powder_output_kg; kraft_mass_per_sack_kg; ldpe_mass_per_liner_kg; kraft_scrap_kg; ldpe_scrap_kg; electricity_kwh; moisture_percent; volatile_oil_ml_per_100g_dry; particle_size_result` | `calibrated_weighing; verified_component_mass; packaging_issue_reconciliation; electricity_metering; validated_laboratory_test`。`component_specific_packaging_balance_and_net_product_normalization_to_1kg_reference_product` | `kg; count; kWh; percent_wet_basis; ml_per_100g_dry` | `each_packing_lot_and_meter_interval` | `all_represented_packing_lots` | `reporting_facility_25kg_lined_sack_line` | 每 1 kg 参考流 | `scale_calibration; packaging_bom; component_mass_check; meter_calibration; laboratory_release; lot_traceability` |
+| `cp_dry_sanitation` | `dry_sanitation` | `all_atomic_cards` | `sanitation_runtime_waste_records` | `sanitation_event_id; start_time; end_time; supported_lot_ids; vacuum_runtime_h; vacuum_power_kw; electricity_kwh; collected_residue_kg; waste_destination` | `sanitation_log; meter_or_runtime_power_calculation; direct_residue_weighing`。`allocate_only_to_supported_lots_by_recorded_output_mass_never_to_unrelated_production` | `h; kW; kWh; kg` | `each_sanitation_event` | `all_routine_events_supporting_represented_lots` | `post_treatment_dry_hygiene_area` | 每 1 kg 参考流 | `sanitation_verification; equipment_record; waste_scale_record; destination_receipt; lot_linkage` |
+| `cp_controlled_wet_cleaning` | `controlled_wet_cleaning` | `all_atomic_cards` | `corrective_event_water_chemical_energy_waste_emission_records` | `event_id; trigger; attributable_lot_ids; water_input_kg; disinfectant_solution_kg; ethanol_fraction; electricity_kwh; wastewater_kg; wastewater_ethanol_kg; collected_residue_ethanol_kg; drying_verification; restart_authorization` | `event_authorization; water_metering; chemical_issue_reconciliation; electricity_metering_or_runtime_calculation; wastewater_metering_or_balance; ethanol_mass_balance`。`event_specific_atomic_balance_allocate_only_to_attributable_lots_no_probability_weighting` | `kg; fraction; kWh` | `each_gated_corrective_event` | `only_documented_events_attributable_to_represented_production` | `controlled_cleaning_area_and_affected_equipment` | 每 1 kg 参考流 | `corrective_action_record; meter_calibration; supplier_certificate; drying_verification; environmental_result; restart_authorization; event_mass_balance` |
 
 ### 计算规则
 
@@ -1254,6 +1316,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_components` | 牛皮纸和 LDPE | `component_input_kg = conforming_component_count * verified_component_mass_kg + attributable_component_scrap_kg` | `component_count; verified_component_mass_kg; component_scrap_kg` | `kraft_paper_input_kg_or_ldpe_input_kg` | `mass-balance-identity` |
 | `calc_shared_electricity` | 共享电表 | `allocated_kwh = shared_meter_kwh * equipment_runtime_h * measured_or_rated_load_kw / sum_all_supported_equipment_runtime_load` | `shared_meter_kwh; runtime_h; measured_or_rated_load_kw` | `process_electricity_kwh` |  |
 | `calc_ethanol_to_air` | 受控湿式清洗 | `ethanol_to_air_kg = ethanol_input_kg - ethanol_in_wastewater_kg - ethanol_in_collected_residue_kg` | `ethanol_input_kg; ethanol_in_wastewater_kg; ethanol_in_collected_residue_kg` | `controlled_cleaning_ethanol_air_kg` | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -106,7 +106,7 @@ Purchased electricity crosses the foreground boundary for development workstatio
 - Amount rule: Metered or invoiced electricity attributable to the declared activities and period, allocated to the accepted packaged-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_development_electricity`
@@ -157,7 +157,7 @@ Electricity used by recording, replication, inspection and unit-packaging equipm
 - Amount rule: Metered batch electricity less documented non-production loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_replication_electricity`
@@ -172,7 +172,7 @@ Include this input only for an optical-media product route. It is the unrecorded
 - Amount rule: As-received optical-medium mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_media_mass`
@@ -187,7 +187,7 @@ Include this input only for a magnetic-media product route. It excludes magnetic
 - Amount rule: As-received magnetic-medium mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_media_mass`
@@ -202,7 +202,7 @@ Include this input only when the saleable unit contains a rigid polypropylene me
 - Amount rule: Net mass of accepted and rejected cases issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_case_mass`
@@ -217,7 +217,7 @@ Include this input only when a paper box forms part of the saleable unit.
 - Amount rule: Paper-box mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_box_mass`
@@ -232,7 +232,7 @@ Include this input only when a paper manual, leaflet or printed insert is suppli
 - Amount rule: Paper-insert mass issued to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paper_insert_mass`
@@ -254,12 +254,14 @@ None prescribed. Direct elementary exchanges must be recorded individually if th
 
 The accepted output is the complete recorded medium and all unit packaging supplied as the saleable product at the publisher distribution gate.
 
+Output measurement — exactly 1 kg of accepted finished packaged product.
+
 - Selected flow: Computer game software, packaged `b4e24ad6-6c52-4158-b19f-a30bdf4da53a`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg of accepted finished packaged product
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -276,7 +278,7 @@ Include only for an optical-media route when rejected recorded or unrecorded opt
 - Amount rule: Measured net mass transferred to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_mass`
@@ -291,7 +293,7 @@ Include only for a magnetic-media route when rejected recorded or unrecorded mag
 - Amount rule: Measured net mass transferred to the documented waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_mass`
@@ -306,7 +308,7 @@ Include only when rejected or damaged polypropylene cases leave the foreground p
 - Amount rule: Measured net waste mass transferred to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_mass`
@@ -321,7 +323,7 @@ Include when rejected paper boxes, inserts or other paper unit-packaging compone
 - Amount rule: Measured net waste mass transferred to the documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted packaged product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_mass`
@@ -343,18 +345,20 @@ None prescribed. Add separately measured direct elementary releases only as spec
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development_build` | `development_electricity` | meter, utility invoice and workload-allocation record | meter period; kWh; site; equipment scope; release identifier; CPU time or workstation hours; allocation share | Reconcile meter or invoice totals to the declared period, subtract excluded loads, then apply the documented release-specific allocation driver. | kWh raw; MJ reported | monthly and at release close | full declared development/build period | all included development and build sites | sum attributable kWh by site and period before conversion and reference-flow normalization | meter export or invoice; equipment scope; allocation worksheet; reconciliation sign-off |
+| `cp_development_electricity` | `software_development_build` | `development_electricity` | meter, utility invoice and workload-allocation record | meter period; kWh; site; equipment scope; release identifier; CPU time or workstation hours; allocation share | Reconcile meter or invoice totals to the declared period, subtract excluded loads, then apply the documented release-specific allocation driver. sum attributable kWh by site and period before conversion and reference-flow normalization | kWh raw; MJ reported | monthly and at release close | full declared development/build period | all included development and build sites | per 1 kg reference flow | meter export or invoice; equipment scope; allocation worksheet; reconciliation sign-off |
 | `cp_development_hardware_materiality` | `software_development_build` | dataset-added atomic development-hardware product inputs | device register, materiality screen, upstream LCA link and allocation record | actual device type; manufacturer and model or provider resource identity; function; site or cloud region; Tiangong product-flow UUID when exact; upstream dataset; supplier reference unit; total device inventory amount; commissioning and retirement dates or expected life; time reserved for release; resources reserved; total resources; screening result; cut-off; justification | Screen every device used for development, build, storage, networking and testing. Add one atomic product exchange for each material device and apply the documented time-share and resource-share allocation; retain a quantitative justification and approval for every cut-off. | each device's supplier-dataset reference unit; allocated fraction dimensionless | at release close and whenever the hardware estate or allocation changes | full declared development/build period | every included site, cloud allocation and test environment | preserve device-level records; aggregate only after separate identity, upstream link and allocation have been calculated | device or provider inventory; procurement/configuration record; upstream LCA metadata; expected-life evidence; reservation logs; materiality worksheet; cut-off approval |
-| `cp_replication_electricity` | `media_replication_packaging` | `replication_packaging_electricity` | meter and production-batch record | opening and closing reading; kWh; batch id; operating time; excluded loads; accepted mass | Reconcile interval electricity to production records and deduct documented non-production loads. | kWh raw; MJ reported | each batch or metered campaign | representative production period | each replication and packaging site | sum batch-attributable kWh, then normalize by accepted packaged-product mass | meter record; batch log; downtime and exclusion record |
-| `cp_media_mass` | `media_replication_packaging` | `unrecorded_optical_media; unrecorded_magnetic_media` | issue, return and scale record | route; supplier item; lot; issued count; returned count; average item mass; issued mass; rejected mass | Reconcile stores issues and returns to scale measurements; include exactly one declared media route. | kg | each batch | representative production period | each replication site | issued mass minus documented returns; retain rejects separately | calibrated-scale record; stock reconciliation; route declaration |
-| `cp_case_mass` | `media_replication_packaging` | `rigid_polypropylene_media_case` | issue and scale record | case specification; issued count; returned count; average case mass; rejected count | Measure a representative sample and reconcile item counts to issued mass. | kg | each packaging batch where applicable | representative production period | each packaging site | net issued count × measured average mass; retain rejected-case waste separately | sample record; scale calibration; stock reconciliation |
-| `cp_paper_box_mass` | `media_replication_packaging` | `paper_box` | issue and scale record | box specification; issued count; returned count; average box mass; rejected count | Measure a representative sample and reconcile item counts to issued mass. | kg | each packaging batch where applicable | representative production period | each packaging site | net issued count × measured average mass; retain paper rejects separately | sample record; scale calibration; stock reconciliation |
-| `cp_paper_insert_mass` | `media_replication_packaging` | `packaging_paper_insert` | issue and scale record | insert specification; page count; issued count; returned count; average insert mass | Measure the complete insert supplied per package and reconcile counts. | kg | each packaging batch where applicable | representative production period | each packaging site | net issued count × measured average insert mass; retain paper rejects separately | sample record; scale calibration; stock reconciliation |
-| `cp_reject_mass` | `media_replication_packaging` | `rejected_optical_media; rejected_magnetic_media; polypropylene_case_waste; paper_packaging_waste` | scale, reject and waste-transfer record | material identity; route; batch id; gross mass; tare; net mass; destination; transfer date | Segregate by atomic material, remove tare and reconcile reject logs to waste transfer records. | kg | each batch and transfer | representative production period | each replication and packaging site | sum net mass by row_id and destination; never merge material identities | calibrated-scale record; reject log; waste-transfer document |
+| `cp_replication_electricity` | `media_replication_packaging` | `replication_packaging_electricity` | meter and production-batch record | opening and closing reading; kWh; batch id; operating time; excluded loads; accepted mass | Reconcile interval electricity to production records and deduct documented non-production loads. sum batch-attributable kWh, then normalize by accepted packaged-product mass | kWh raw; MJ reported | each batch or metered campaign | representative production period | each replication and packaging site | per 1 kg reference flow | meter record; batch log; downtime and exclusion record |
+| `cp_media_mass` | `media_replication_packaging` | `unrecorded_optical_media; unrecorded_magnetic_media` | issue, return and scale record | route; supplier item; lot; issued count; returned count; average item mass; issued mass; rejected mass | Reconcile stores issues and returns to scale measurements; include exactly one declared media route. issued mass minus documented returns; retain rejects separately | kg | each batch | representative production period | each replication site | per 1 kg reference flow | calibrated-scale record; stock reconciliation; route declaration |
+| `cp_case_mass` | `media_replication_packaging` | `rigid_polypropylene_media_case` | issue and scale record | case specification; issued count; returned count; average case mass; rejected count | Measure a representative sample and reconcile item counts to issued mass. net issued count × measured average mass; retain rejected-case waste separately | kg | each packaging batch where applicable | representative production period | each packaging site | per 1 kg reference flow | sample record; scale calibration; stock reconciliation |
+| `cp_paper_box_mass` | `media_replication_packaging` | `paper_box` | issue and scale record | box specification; issued count; returned count; average box mass; rejected count | Measure a representative sample and reconcile item counts to issued mass. net issued count × measured average mass; retain paper rejects separately | kg | each packaging batch where applicable | representative production period | each packaging site | per 1 kg reference flow | sample record; scale calibration; stock reconciliation |
+| `cp_paper_insert_mass` | `media_replication_packaging` | `packaging_paper_insert` | issue and scale record | insert specification; page count; issued count; returned count; average insert mass | Measure the complete insert supplied per package and reconcile counts. net issued count × measured average insert mass; retain paper rejects separately | kg | each packaging batch where applicable | representative production period | each packaging site | per 1 kg reference flow | sample record; scale calibration; stock reconciliation |
+| `cp_reject_mass` | `media_replication_packaging` | `rejected_optical_media; rejected_magnetic_media; polypropylene_case_waste; paper_packaging_waste` | scale, reject and waste-transfer record | material identity; route; batch id; gross mass; tare; net mass; destination; transfer date | Segregate by atomic material, remove tare and reconcile reject logs to waste transfer records. sum net mass by row_id and destination; never merge material identities | kg | each batch and transfer | representative production period | each replication and packaging site | per 1 kg reference flow | calibrated-scale record; reject log; waste-transfer document |
 
 ### Calculation Rules
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of accepted finished printed circuits at the manufacturing gate"
   how_well: "Meets the declared drawing, material system, layer stack, conductor and hole specification, surface finish, solder mask, dimensional tolerances, electrical test, acceptance criteria, and quality class"
   how_long_or_cycle: "One declared production lot or reporting period; service life belongs to the downstream assembly or equipment system and is not assumed here"
-  reference_flow_link: "The quantitative reference is exactly 1 kg of accepted finished unpopulated printed circuits; rejects, coupons, break-away rails, tooling areas, and transport packaging are excluded from the reference output and recorded separately"
+  reference_flow_link: "finished_printed_circuits"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -202,7 +202,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -222,7 +222,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits from routes using lamination"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -241,7 +241,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -260,14 +260,14 @@ process_inventory:
           name: "Product-specific prepared printed-circuit panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Record the dry mass, area, panel count, stack-up, and material composition of prepared panels transferred to the next foreground process."
+          description: "Record the dry mass, area, panel count, stack-up, and material composition of prepared panels transferred to the next foreground process. Source basis — prepared panel needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured transfer quantity reconciled with material issue, retained stock, trim, and rejects"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "prepared panel needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_batch_route_yield
@@ -286,7 +286,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -306,7 +306,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -324,14 +324,14 @@ process_inventory:
           name: "Product-specific prepared printed-circuit panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Transfer prepared panels without duplicating their upstream burdens."
+          description: "Transfer prepared panels without duplicating their upstream burdens. Source basis — prepared panels needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured transfer from material_preparation"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "prepared panels needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_batch_route_yield
@@ -343,14 +343,14 @@ process_inventory:
           name: "Select equipment- and formulation-specific Tiangong product flows"
           flow_type: "product"
           property_unit: "Mass / kg; volume / m3; item count for tools"
-          description: "Record drill and routing consumables, abrasives, cleaners, desmear and conditioning chemicals, catalysts, and all bath make-up and replenishment used by the declared interconnect route."
+          description: "Record drill and routing consumables, abrasives, cleaners, desmear and conditioning chemicals, catalysts, and all bath make-up and replenishment used by the declared interconnect route. Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured issue, bath make-up and additions, tool-change records, and purchase-and-stock reconciliation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per prepared-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_chemicals_and_baths
@@ -363,14 +363,14 @@ process_inventory:
           name: "Select source- and geography-specific Tiangong water product flows"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record make-up water by source and use, separately from recirculated and non-contact water."
+          description: "Record make-up water by source and use, separately from recirculated and non-contact water. Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Metered make-up water or reconciled tank and rinse-line balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per prepared-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_balance
@@ -383,14 +383,14 @@ process_inventory:
           name: "Select carrier-, voltage-, and geography-specific Tiangong product flows"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ; utility in metered unit"
-          description: "Record electricity and material utilities for drilling, routing, cleaning, pumping, ventilation, and bath temperature control."
+          description: "Record electricity and material utilities for drilling, routing, cleaning, pumping, ventilation, and bath temperature control. Source basis — per prepared-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Sub-metered consumption or documented equipment-load calculation allocated under section 7"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per prepared-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_and_utilities
@@ -408,14 +408,14 @@ process_inventory:
           name: "Product-specific drilled and conditioned panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Record the transferred panel mass, area, count, hole technology, and accepted quantity."
+          description: "Record the transferred panel mass, area, count, hole technology, and accepted quantity. Source basis — conditioned panels needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured accepted transfer to conductor formation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "conditioned panels needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_route_yield
@@ -428,14 +428,14 @@ process_inventory:
           name: "Select material- and treatment-specific Tiangong waste flows"
           flow_type: "waste"
           property_unit: "Mass / kg; item(s) for tools with supporting mass"
-          description: "Record collected dust, swarf, backing or entry material, worn tools, filters, and rejected panels by composition and route."
+          description: "Record collected dust, swarf, backing or entry material, worn tools, filters, and rejected panels by composition and route. Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured waste-container and tool-change records reconciled to production"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per conditioned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_waste_and_recovery
@@ -447,14 +447,14 @@ process_inventory:
           name: "Select composition- and treatment-specific Tiangong waste flows"
           flow_type: "waste"
           property_unit: "Volume / m3 and mass / kg of identified constituents"
-          description: "Record spent bath solution, drag-out, rinses, filter media, and wastewater transferred to recovery or treatment."
+          description: "Record spent bath solution, drag-out, rinses, filter media, and wastewater transferred to recovery or treatment. Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Metered transfer and bath-disposal records with measured concentration or defensible composition data"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per conditioned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_and_effluent
@@ -468,14 +468,14 @@ process_inventory:
           name: "Select substance- and compartment-specific Tiangong elementary flows"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record releases from mechanical preparation, cleaning, and ventilation by substance and compartment after controls."
+          description: "Record releases from mechanical preparation, cleaning, and ventilation by substance and compartment after controls. Source basis — per conditioned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured or method-calculated controlled release for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per conditioned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_air_emissions
@@ -492,14 +492,14 @@ process_inventory:
           name: "Product-specific drilled and conditioned panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Transfer conditioned panels without duplicating burdens from previous foreground stages."
+          description: "Transfer conditioned panels without duplicating burdens from previous foreground stages. Source basis — conditioned panels needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured transfer from hole_and_surface_preparation"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "conditioned panels needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_batch_route_yield
@@ -511,14 +511,14 @@ process_inventory:
           name: "Select formulation-specific Tiangong product flows"
           flow_type: "product"
           property_unit: "Mass / kg; volume / m3; area / m2 where supplied as film"
-          description: "Record films, photoresists, screen inks, developers, stripping agents, cleaners, and related formulation-specific inputs for the actual route."
+          description: "Record films, photoresists, screen inks, developers, stripping agents, cleaners, and related formulation-specific inputs for the actual route. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured batch issue, bath make-up and replenishment, and purchase-and-stock reconciliation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_chemicals_and_baths
@@ -531,14 +531,14 @@ process_inventory:
           name: "Select substance- and formulation-specific Tiangong product flows"
           flow_type: "product"
           property_unit: "Mass / kg; volume / m3; concentration retained for each formulation"
-          description: "Record catalyst, electroless and electrolytic copper, other conductor or resist metals, etchants, additives, reducers, complexing agents, acids, alkalis, and every bath make-up, addition, bail-out, and replacement."
+          description: "Record catalyst, electroless and electrolytic copper, other conductor or resist metals, etchants, additives, reducers, complexing agents, acids, alkalis, and every bath make-up, addition, bail-out, and replacement. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Purchase-and-stock reconciliation plus bath logs, normalized through measured patterned-panel output"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_process_chemicals_and_baths
@@ -552,14 +552,14 @@ process_inventory:
           name: "Select source- and geography-specific Tiangong water product flows"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record make-up water by process line and source, separately from recirculated water."
+          description: "Record make-up water by process line and source, separately from recirculated water. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Metered make-up water or reconciled line balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_balance
@@ -573,14 +573,14 @@ process_inventory:
           name: "Select carrier-, voltage-, and geography-specific Tiangong product flows"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ; utility in metered unit"
-          description: "Record electricity, heat, cooling, ventilation, pumping, compressed air, and other material utilities by line."
+          description: "Record electricity, heat, cooling, ventilation, pumping, compressed air, and other material utilities by line. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Sub-metered consumption or documented equipment-load calculation allocated under section 7"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_energy_and_utilities
@@ -598,14 +598,14 @@ process_inventory:
           name: "Product-specific patterned printed-circuit panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Record accepted patterned-panel mass, area, count, route, conductor build, and transfer to finishing."
+          description: "Record accepted patterned-panel mass, area, count, route, conductor build, and transfer to finishing. Source basis — patterned panels needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured accepted transfer from the declared conductor-formation route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "patterned panels needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_batch_route_yield
@@ -619,14 +619,14 @@ process_inventory:
           name: "Select material- and treatment-specific Tiangong waste flows"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent films, masks, resists, filters, wipes, containers, and rejected panels by composition and route."
+          description: "Record spent films, masks, resists, filters, wipes, containers, and rejected panels by composition and route. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured segregated waste and rejected-panel mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_and_recovery
@@ -638,14 +638,14 @@ process_inventory:
           name: "Select composition- and treatment-specific Tiangong waste flows"
           flow_type: "waste"
           property_unit: "Volume / m3; mass / kg of identified constituents"
-          description: "Record each segregated spent bath, etchant, rinse stream, drag-out recovery stream, and wastewater transfer with metal and relevant constituent concentrations."
+          description: "Record each segregated spent bath, etchant, rinse stream, drag-out recovery stream, and wastewater transfer with metal and relevant constituent concentrations. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Metered transfer, bath logs, and concentration analyses over the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_and_effluent
@@ -660,14 +660,14 @@ process_inventory:
           name: "Select substance- and compartment-specific Tiangong elementary flows"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record acid mist, volatile organic compounds, particulates, and other measured or calculated releases after controls."
+          description: "Record acid mist, volatile organic compounds, particulates, and other measured or calculated releases after controls. Source basis — per patterned-panel output needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Stack or workplace exhaust measurement, material balance, or documented permit calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per patterned-panel output needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_air_emissions
@@ -684,14 +684,14 @@ process_inventory:
           name: "Product-specific patterned printed-circuit panel intermediate"
           flow_type: "product"
           property_unit: "Mass / kg; area / m2; number of items / item(s)"
-          description: "Transfer patterned panels without duplicating upstream burdens."
+          description: "Transfer patterned panels without duplicating upstream burdens. Source basis — patterned panels needed for 1 kg accepted finished printed circuits."
           amount:
             expression: "Measured transfer from conductor_formation"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "patterned panels needed for 1 kg accepted finished printed circuits"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_batch_route_yield
@@ -709,7 +709,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -729,7 +729,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -749,7 +749,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -768,14 +768,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "b230e7cd-7afd-4398-84bd-71beab1f6626"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66)"
-          description: "Record accepted net product mass after final profiling, electrical test, dimensional and visual inspection, excluding transport packaging."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66  (Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66) / kg"
+          description: "Record accepted net product mass after final profiling, electrical test, dimensional and visual inspection, excluding transport packaging. Output measurement — exactly 1 kg accepted net product output."
           amount:
-            expression: "exactly 1 kg accepted net product output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -793,7 +793,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -813,7 +813,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -834,7 +834,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -858,7 +858,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "residuals generated while producing 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -879,7 +879,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "residuals generated while producing 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -904,7 +904,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -925,7 +925,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -946,7 +946,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted finished printed circuits"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1008,120 +1008,120 @@ dataset_production:
       flow_role: "Material inputs"
       record_type: "BOM, purchase, stores issue, return, and stock record"
       raw_fields: "material id; supplier; lot; composition; issued quantity; returned quantity; opening and closing stock; panel assignment"
-      collection_method: "Purchase-and-stock reconciliation checked against product BOM and actual panel map"
+      collection_method: "Purchase-and-stock reconciliation checked against product BOM and actual panel map. Opening stock + purchases - closing stock - documented returns, assigned to product family and normalized to accepted output"
       unit: "kg; m2; item(s)"
       frequency: "Per issue and monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site"
-      aggregation_rule: "Opening stock + purchases - closing stock - documented returns, assigned to product family and normalized to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; stock ledger; BOM revision; material lot traceability"
     - protocol_id: cp_batch_route_yield
       process_id: "all_production_processes"
       flow_role: "Intermediate transfers, route, and yield"
       record_type: "Batch traveller and production execution record"
       raw_fields: "process step; route; panel id; input and output count; input and output mass or area; rework; reject code; transfer time"
-      collection_method: "Lot-level process tracking with reconciliation between consecutive stages"
+      collection_method: "Lot-level process tracking with reconciliation between consecutive stages. Sum accepted transfers and losses by route; normalize through accepted output"
       unit: "kg; m2; item(s)"
       frequency: "Each batch"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site and outsourced stage"
-      aggregation_rule: "Sum accepted transfers and losses by route; normalize through accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Route traveller; production-system audit trail; reject disposition"
     - protocol_id: cp_process_chemicals_and_baths
       process_id: "hole_and_surface_preparation_conductor_formation_finishing_and_release"
       flow_role: "Process chemicals and baths"
       record_type: "Purchase, stock, bath make-up, replenishment, analysis, bail-out, and disposal record"
       raw_fields: "formulation; constituent concentration; bath volume; additions; sampling; bail-out; drag-out recovery; replacement; destination"
-      collection_method: "Batch and line logs reconciled to purchase and stock records"
+      collection_method: "Batch and line logs reconciled to purchase and stock records. Opening inventory + purchases + internal returns - closing inventory - disposal - documented losses, assigned to line and product family"
       unit: "kg; m3; concentration-specific unit"
       frequency: "Each addition or disposal; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every wet-process line"
-      aggregation_rule: "Opening inventory + purchases + internal returns - closing inventory - disposal - documented losses, assigned to line and product family"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier SDS or specification; bath analysis; calibrated dosing record; inventory reconciliation"
     - protocol_id: cp_energy_and_utilities
       process_id: "material_preparation_hole_and_surface_preparation_conductor_formation"
       flow_role: "Electricity, heat, fuels, and utilities"
       record_type: "Meter, fuel, equipment-runtime, and utility invoice record"
       raw_fields: "carrier; meter id; start and end reading; runtime; load; heating value; allocation driver"
-      collection_method: "Sub-metering preferred; otherwise documented equipment calculation reconciled to facility totals"
+      collection_method: "Sub-metering preferred; otherwise documented equipment calculation reconciled to facility totals. Sum by carrier and line, subtract unrelated use, allocate under section 7, normalize to accepted output"
       unit: "kWh; MJ; carrier-specific unit"
       frequency: "Continuous or per shift; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site"
-      aggregation_rule: "Sum by carrier and line, subtract unrelated use, allocate under section 7, normalize to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration or invoice; runtime log; reconciliation to site total"
     - protocol_id: cp_water_balance
       process_id: "hole_and_surface_preparation_conductor_formation"
       flow_role: "Process, rinse, and cooling water"
       record_type: "Meter, tank, rinse-line, recycle, and discharge record"
       raw_fields: "source; use; make-up volume; recirculated volume; discharge volume; tank change; concentration where relevant"
-      collection_method: "Source and line sub-metering or reconciled water balance"
+      collection_method: "Source and line sub-metering or reconciled water balance. Count make-up water once; report recirculation separately; reconcile supply, product retention, evaporation, transfer, and discharge"
       unit: "m3"
       frequency: "Continuous or daily; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site"
-      aggregation_rule: "Count make-up water once; report recirculation separately; reconcile supply, product retention, evaporation, transfer, and discharge"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; water invoice; line log; water-balance closure"
     - protocol_id: cp_energy_water_finishing
       process_id: "finishing_and_release"
       flow_role: "Finishing water, energy, and utilities"
       record_type: "Meter, bath, equipment-runtime, and test-system record"
       raw_fields: "source or carrier; meter; use; runtime; bath or test line; allocation driver"
-      collection_method: "Sub-metered records or documented line calculation"
+      collection_method: "Sub-metered records or documented line calculation. Sum by line and allocate under section 7 to accepted output"
       unit: "m3; kWh; MJ; utility-specific unit"
       frequency: "Continuous or per shift; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every finishing and testing line"
-      aggregation_rule: "Sum by line and allocate under section 7 to accepted output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter or invoice; runtime log; line reconciliation"
     - protocol_id: cp_product_packaging_and_release
       process_id: "finishing_and_release"
       flow_role: "Product release and packaging"
       record_type: "Packing list, material issue, shipment, and reusable-return record"
       raw_fields: "packaging material; issued mass and count; returned reusable units; shipment lot; accepted product mass"
-      collection_method: "Measured issue and shipment reconciliation"
+      collection_method: "Measured issue and shipment reconciliation. Net packaging issued divided by accepted net product mass"
       unit: "kg; item(s)"
       frequency: "Each shipment; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every dispatch site"
-      aggregation_rule: "Net packaging issued divided by accepted net product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packing specification; scale record; reusable packaging ledger"
     - protocol_id: cp_wastewater_and_effluent
       process_id: "hole_and_surface_preparation_conductor_formation_finishing_and_release_wastewater_and_waste_management"
       flow_role: "Wastewater, bath transfer, treatment, and effluent"
       record_type: "Flow meter, batch disposal, laboratory analysis, treatment log, and discharge record"
       raw_fields: "source line; stream id; volume; pH; constituent concentrations; treatment step; sludge transfer; discharge compartment"
-      collection_method: "Metered flows and representative accredited or qualified laboratory analyses"
+      collection_method: "Metered flows and representative accredited or qualified laboratory analyses. Calculate loads from matched flow and concentration; preserve segregated streams; reconcile treatment input, effluent, sludge, recovery, and stock"
       unit: "m3; kg constituent; concentration-specific unit"
       frequency: "Continuous flow where available; sample frequency sufficient for permit and process variability"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site and receiving treatment system"
-      aggregation_rule: "Calculate loads from matched flow and concentration; preserve segregated streams; reconcile treatment input, effluent, sludge, recovery, and stock"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Sampling plan; chain of custody; laboratory QA; meter calibration; treatment reconciliation"
     - protocol_id: cp_waste_and_recovery
       process_id: "all_processes"
       flow_role: "Solid, liquid, hazardous, and recovered residuals"
       record_type: "Container weighing, waste manifest, recycler receipt, sludge analysis, and internal transfer record"
       raw_fields: "source; material; hazardous classification; gross and tare mass; moisture or solids; destination; recovery output; certificate"
-      collection_method: "Weighed dispatch and verified destination records"
+      collection_method: "Weighed dispatch and verified destination records. Sum net mass by composition and destination; distinguish waste transfer from accepted recovered product"
       unit: "kg; item(s) with supporting mass"
       frequency: "Each transfer; monthly reconciliation"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every included site and contractor"
-      aggregation_rule: "Sum net mass by composition and destination; distinguish waste transfer from accepted recovered product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scale; manifest; analysis; recycler or treatment receipt"
     - protocol_id: cp_air_emissions
       process_id: "all_production_processes"
       flow_role: "Air emissions after controls"
       record_type: "Stack test, continuous monitor, material balance, operating hours, and permit calculation"
       raw_fields: "source; substance; flow; concentration; control efficiency; operating hours; method"
-      collection_method: "Measurement preferred; otherwise documented method using foreground activity data"
+      collection_method: "Measurement preferred; otherwise documented method using foreground activity data. Calculate released mass after controls and allocate by causal operation"
       unit: "kg substance; concentration-specific unit"
       frequency: "Per regulatory and process-representative schedule"
       temporal_coverage: "Same period as accepted output"
       site_scope: "Every material emission source"
-      aggregation_rule: "Calculate released mass after controls and allocate by causal operation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test report; monitor QA; method reference; control operating record"
   calculation_rules:
     - id: calc_reference_output
@@ -1212,6 +1212,15 @@ dataset_production:
         - "Allocated quantity"
         - "accepted net product mass"
       output: "Inventory quantity per 1 kg accepted finished printed circuits"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -1338,19 +1347,19 @@ data_sources:
     used_for: "Goal and scope, life-cycle inventory, allocation, reporting, review, completeness, and data-quality framework"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0e7900efeb1f6a83cc62fa4d09602a4a9b062c98d51ecf4dc766df6f3a04307e"
+  source_sha256: "sha256:7902e0a0483ec24edaff64e8f5d17e5c55a500c31886af70a6c590eb66d0d894"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8246"
+    - unit_id: "normative_8294"
       family: "system_boundary"
       span:
         start:
-          offset: 8246
-          line: 65
+          offset: 8294
+          line: 67
           column: 1
         end:
-          offset: 12734
-          line: 89
+          offset: 12782
+          line: 91
           column: 1
       markdown: "## 5. System Boundary\n\nThe default dataset boundary is cradle-to-gate for saleable unpopulated printed circuits. Upstream material, energy, chemical, water-supply, transport, and treatment burdens are represented by linked datasets; the foreground boundary covers the manufacturing operations and on-site management under the producer's control. A gate-to-gate dataset may be produced only when its starting condition and every omitted upstream stage are explicit.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased or internally produced copper-clad laminate, flexible substrate, ceramic or other declared insulating base, copper foil, prepreg or bonding material, and process chemicals entering the declared printed-circuit manufacturing system |\n| starting_condition_role | Upstream product inputs to the first foreground panel-preparation or lamination operation |\n| product_classification_scope | Finished unpopulated printed circuits conforming to the semantic boundary of CPC 3.0 code 47130; classification is mapping context and does not define the canonical PCR identity |\n| recursive_input_rule | An input already representing a finished in-scope printed circuit shall be recorded as an upstream product flow and shall not be expanded again inside the receiving foreground process. Intermediate panels made within the same foreground system shall be linked between process stages without duplicating upstream burdens. |\n| upstream_dataset_requirement | Use separately documented datasets for substrates, laminates, copper foil and other metals, resins and bonding materials, process chemicals, electricity, heat, fuels, water supply, packaging, inbound transport, and off-site waste or wastewater treatment; disclose proxy use and data quality. |\n| disclosure | Declare product construction, stack-up, material system, manufacturing route, site and geography, reporting period, panel utilization, yield, internal recycling, wastewater and air-emission controls, off-site treatment, allocation, and the exact terminal boundary. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_product_scope` | Product identity | Include rigid, flexible, and rigid-flex printed circuits and their declared single-, double-, or multilayer routes; exclude component mounting and PCBA operations from the printed-circuit foreground boundary. | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `boundary_required_manufacturing` | Foreground production | Include applicable base-material preparation, lamination, drilling or other interconnect formation, cleaning, imaging and masking, catalyst and electroless deposition, conductor build-up, electroplating, etching and stripping, solder mask and legend, final surface finish, profiling, testing, inspection, and packaging. Mark non-applicable route steps explicitly. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `boundary_material_energy_water` | All foreground stages | Include all purchased and internally transferred materials, process chemicals, bath make-up and replenishment, water by source and use, electricity, heat, fuels, compressed air or other material utilities, and actual internal recycle loops without double counting. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `boundary_waste_emissions` | All foreground stages | Include rejects, routing and drilling residues, spent masks and resists, spent baths and etchants, drag-out, rinse wastewater, wastewater-treatment sludge, recovered metals, other hazardous and non-hazardous wastes, and measured or calculated releases to air, water, and soil. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `boundary_cutoff_disclosure` | Completeness | Do not omit a known material, chemical, energy, water, transport, waste, or emission flow merely because it lacks a preferred dataset. Record it as unresolved, use a disclosed proxy, or justify its exclusion under the declared study rule. | `iso-14044-2006` |\n| `boundary_downstream_exclusion` | Default cradle-to-gate dataset | Exclude component manufacture and mounting, PCBA soldering and cleaning, downstream equipment assembly, distribution of the assembled equipment, use, and end-of-life unless a lifecycle model explicitly adds those stages without double counting. | `ifc-electronics-ehs-2007`; `iso-14044-2006` |\n\n"
       headings:
@@ -1369,12 +1378,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8246
-              line: 65
+              offset: 8294
+              line: 67
               column: 1
             end:
-              offset: 8267
-              line: 65
+              offset: 8315
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1389,16 +1398,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_47086"
+    - unit_id: "normative_47534"
       family: "allocation"
       span:
         start:
-          offset: 47086
-          line: 718
+          offset: 47534
+          line: 760
           column: 1
         end:
-          offset: 49237
-          line: 729
+          offset: 49685
+          line: 771
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoidance` | Multi-product facilities and shared lines | First separate processes, lines, meters, batches, and product-family records so direct inputs, outputs, wastes, and emissions remain assigned to the products that caused them. | `iso-14044-2006` |\n| `allocation_shared_operations` | Shared energy, water, ventilation, baths, testing, and utilities | Use measured causal drivers such as sub-metered consumption, equipment operating time, processed panel area, bath loading, number of test cycles, or contaminant load. Mass-only allocation is permitted only when the shared operation is demonstrated to scale with product mass. | `iso-14044-2006`; `us-epa-pwb-surface-finishes` |\n| `allocation_yield_and_rejects` | Production losses and rejected boards | Include the burdens of normal scrap, coupons, rails, test failures, and rework in accepted saleable output. Do not remove the burdens of rejected production from the denominator. | `iso-14044-2006` |\n| `allocation_wastewater_treatment` | Combined wastewater and sludge treatment | Allocate by measured stream volume and pollutant load or other treatment-driving characteristics. Do not allocate chemically dissimilar streams by volume alone when contaminant loading materially differs. | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `allocation_recovered_materials` | Copper and other recovered materials | Prefer subdivision and direct mass accounting. If a recovered material is treated as a co-product or receives a recycling credit, declare the method, point of substitution, quality adjustment, and sensitivity; do not combine allocation and substitution credits for the same recovered amount. | `iso-14044-2006` |\n| `allocation_internal_recycling` | Internal bath, rinse, metal, panel, or material loops | Record internal returns explicitly, but count only make-up inputs and net releases across the foreground boundary. Internal circulation shall not create an avoided-burden credit. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes` |\n\n"
       headings:
@@ -1417,12 +1426,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 47086
-              line: 718
+              offset: 47534
+              line: 760
               column: 1
             end:
-              offset: 47126
-              line: 718
+              offset: 47574
+              line: 760
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1437,16 +1446,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_62885"
+    - unit_id: "normative_64122"
       family: "validation"
       span:
         start:
-          offset: 62885
-          line: 775
+          offset: 64122
+          line: 818
           column: 1
         end:
-          offset: 66322
-          line: 791
+          offset: 67559
+          line: 834
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail unless the product is an unpopulated printed circuit and the required construction, material, layer, route, finish, quality, geography, period, and boundary qualifiers are declared; reject PCBA, component, laminate-only, equipment, and waste-board substitutions. | `ifc-electronics-ehs-2007`; `us-epa-pwb-surface-finishes` |\n| `validate_reference_flow` | Quantitative reference | Require exactly 1 kg accepted net output using Printed circuits `b230e7cd-7afd-4398-84bd-71beab1f6626`, Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66`, and unit kg; packaging and production residues shall be separate. |  |\n| `validate_route_boundary` | Process map and boundary | Require every applicable operation in `boundary_required_manufacturing`, an explicit not-applicable declaration for route steps not used, and separate exclusion of PCBA and downstream equipment stages. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_intermediate_links` | Foreground stage transfers | Require prepared, conditioned, and patterned panel transfers to reconcile between adjacent foreground stages without duplicate upstream burdens. |  |\n| `validate_material_and_yield` | Material balance and output | Require accepted product mass, stage yields, material inputs, rejects, residues, recoveries, and unresolved mass-balance difference on one reporting period and declared normalization basis. | `us-epa-pwb-surface-finishes` |\n| `validate_chemicals_and_metals` | Wet-process inventory | Require formulation, concentration, bath make-up, additions, bail-out or disposal, metal incorporation, recovery, and treatment records for every applicable imaging, plating, etching, and finishing line. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes` |\n| `validate_water_and_wastewater` | Water and effluent | Require source-separated make-up water, internal recirculation disclosure, contact and non-contact separation, wastewater volume, relevant constituent loads, treatment route, effluent, and sludge reconciliation. | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_energy` | Energy and utilities | Require carrier-separated electricity, heat, fuel, and material utility records and a documented allocation driver for shared systems. | `ifc-electronics-ehs-2007` |\n| `validate_waste_recovery_emissions` | Residuals and releases | Require wastes by composition and destination, verified recovered outputs, sludge and spent-bath records, and substance- and compartment-specific air, water, and soil releases where applicable. | `us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |\n| `validate_allocation` | Multi-product and shared operations | Require allocation avoidance where feasible, a causal driver for every shared operation, inclusion of normal reject burdens in accepted output, and no simultaneous allocation and substitution credit for the same recovered amount. | `iso-14044-2006` |\n| `validate_data_quality` | Dataset package | Require protocol coverage, temporal and site coverage, calibration and laboratory evidence, upstream dataset and proxy disclosure, allocation documentation, and a list of unresolved completeness items. | `iso-14044-2006` |\n\n"
       headings:
@@ -1465,12 +1474,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 62885
-              line: 775
+              offset: 64122
+              line: 818
               column: 1
             end:
-              offset: 62907
-              line: 775
+              offset: 64144
+              line: 818
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1489,363 +1498,363 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 8269
-          line: 67
+          offset: 8317
+          line: 69
           column: 1
         end:
-          offset: 8710
-          line: 67
+          offset: 8758
+          line: 69
           column: 442
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_product_scope"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 10407
-          line: 82
+          offset: 10455
+          line: 84
           column: 1
         end:
-          offset: 10725
-          line: 82
+          offset: 10773
+          line: 84
           column: 319
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_required_manufacturing"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 10726
-          line: 83
+          offset: 10774
+          line: 85
           column: 1
         end:
-          offset: 11235
-          line: 83
+          offset: 11283
+          line: 85
           column: 510
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_material_energy_water"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 11236
-          line: 84
+          offset: 11284
+          line: 86
           column: 1
         end:
-          offset: 11645
-          line: 84
+          offset: 11693
+          line: 86
           column: 410
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_waste_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 11646
-          line: 85
+          offset: 11694
+          line: 87
           column: 1
         end:
-          offset: 12061
-          line: 85
+          offset: 12109
+          line: 87
           column: 416
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 12062
-          line: 86
+          offset: 12110
+          line: 88
           column: 1
         end:
-          offset: 12369
-          line: 86
+          offset: 12417
+          line: 88
           column: 308
     - pointer: "/system_boundary/rules/6"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 12370
-          line: 87
+          offset: 12418
+          line: 89
           column: 1
         end:
-          offset: 12732
-          line: 87
+          offset: 12780
+          line: 89
           column: 363
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoidance"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 47199
-          line: 722
+          offset: 47647
+          line: 764
           column: 1
         end:
-          offset: 47466
-          line: 722
+          offset: 47914
+          line: 764
           column: 268
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 47467
-          line: 723
+          offset: 47915
+          line: 765
           column: 1
         end:
-          offset: 47896
-          line: 723
+          offset: 48344
+          line: 765
           column: 430
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_yield_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 47897
-          line: 724
+          offset: 48345
+          line: 766
           column: 1
         end:
-          offset: 48171
-          line: 724
+          offset: 48619
+          line: 766
           column: 275
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_wastewater_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 48172
-          line: 725
+          offset: 48620
+          line: 767
           column: 1
         end:
-          offset: 48519
-          line: 725
+          offset: 48967
+          line: 767
           column: 348
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recovered_materials"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 48520
-          line: 726
+          offset: 48968
+          line: 768
           column: 1
         end:
-          offset: 48908
-          line: 726
+          offset: 49356
+          line: 768
           column: 389
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 48909
-          line: 727
+          offset: 49357
+          line: 769
           column: 1
         end:
-          offset: 49235
-          line: 727
+          offset: 49683
+          line: 769
           column: 327
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 62980
-          line: 779
+          offset: 64217
+          line: 822
           column: 1
         end:
-          offset: 63358
-          line: 779
+          offset: 64595
+          line: 822
           column: 379
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 63359
-          line: 780
+          offset: 64596
+          line: 823
           column: 1
         end:
-          offset: 63687
-          line: 780
+          offset: 64924
+          line: 823
           column: 329
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 63688
-          line: 781
+          offset: 64925
+          line: 824
           column: 1
         end:
-          offset: 64030
-          line: 781
+          offset: 65267
+          line: 824
           column: 343
     - pointer: "/validation_rules/3"
       rule_id: "validate_intermediate_links"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64031
-          line: 782
+          offset: 65268
+          line: 825
           column: 1
         end:
-          offset: 64243
-          line: 782
+          offset: 65480
+          line: 825
           column: 213
     - pointer: "/validation_rules/4"
       rule_id: "validate_material_and_yield"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64244
-          line: 783
+          offset: 65481
+          line: 826
           column: 1
         end:
-          offset: 64531
-          line: 783
+          offset: 65768
+          line: 826
           column: 288
     - pointer: "/validation_rules/5"
       rule_id: "validate_chemicals_and_metals"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64532
-          line: 784
+          offset: 65769
+          line: 827
           column: 1
         end:
-          offset: 64851
-          line: 784
+          offset: 66088
+          line: 827
           column: 320
     - pointer: "/validation_rules/6"
       rule_id: "validate_water_and_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 64852
-          line: 785
+          offset: 66089
+          line: 828
           column: 1
         end:
-          offset: 65182
-          line: 785
+          offset: 66419
+          line: 828
           column: 331
     - pointer: "/validation_rules/7"
       rule_id: "validate_energy"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65183
-          line: 786
+          offset: 66420
+          line: 829
           column: 1
         end:
-          offset: 65393
-          line: 786
+          offset: 66630
+          line: 829
           column: 211
     - pointer: "/validation_rules/8"
       rule_id: "validate_waste_recovery_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65394
-          line: 787
+          offset: 66631
+          line: 830
           column: 1
         end:
-          offset: 65736
-          line: 787
+          offset: 66973
+          line: 830
           column: 343
     - pointer: "/validation_rules/9"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 65737
-          line: 788
+          offset: 66974
+          line: 831
           column: 1
         end:
-          offset: 66051
-          line: 788
+          offset: 67288
+          line: 831
           column: 315
     - pointer: "/validation_rules/10"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 66052
-          line: 789
+          offset: 67289
+          line: 832
           column: 1
         end:
-          offset: 66320
-          line: 789
+          offset: 67557
+          line: 832
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 8246
-          line: 65
+          offset: 8294
+          line: 67
           column: 1
         end:
-          offset: 8267
-          line: 65
+          offset: 8315
+          line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8246"
+      unit_id: "normative_8294"
       source_span:
         start:
-          offset: 8738
-          line: 71
+          offset: 8786
+          line: 73
           column: 1
         end:
-          offset: 10334
-          line: 78
+          offset: 10382
+          line: 80
           column: 282
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_47086"
+      unit_id: "normative_47534"
       source_span:
         start:
-          offset: 47086
-          line: 718
+          offset: 47534
+          line: 760
           column: 1
         end:
-          offset: 47126
-          line: 718
+          offset: 47574
+          line: 760
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_62885"
+      unit_id: "normative_64122"
       source_span:
         start:
-          offset: 62885
-          line: 775
+          offset: 64122
+          line: 818
           column: 1
         end:
-          offset: 62907
-          line: 775
+          offset: 64144
+          line: 818
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1854,5 +1863,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0e7900efeb1f6a83cc62fa4d09602a4a9b062c98d51ecf4dc766df6f3a04307e"
-  generated_content_sha256: "sha256:c1c294859a168c005ec2ddd1749b3a6763533694bf40705b7463962c01445288"
+    sha256: "sha256:7902e0a0483ec24edaff64e8f5d17e5c55a500c31886af70a6c590eb66d0d894"
+  generated_content_sha256: "sha256:bf9e04371d3d92d3c02a26cce776cec0933082cd59e2b779030f0183dc22db22"

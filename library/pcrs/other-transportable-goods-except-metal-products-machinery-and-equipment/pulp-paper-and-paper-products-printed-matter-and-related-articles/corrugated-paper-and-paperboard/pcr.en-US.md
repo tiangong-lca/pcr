@@ -39,7 +39,7 @@ Coating or laminating is included only when it occurs at the reporting site and 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net saleable product |
+| Reference amount | 1000 |
 | Reference product flow | Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Coating or laminating is included only when it occurs at the reporting site and 
 | Required qualifiers | liner grades and supplier routes; fluting grade and supplier route; wall construction; flute profile; product grammage in g/m2; thickness in mm; moisture content and measurement basis; recycled-fibre content claim basis; coating or lamination; product form; site; geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1,000 kg net saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 All liner and fluting grades crossing the site boundary are collected by grade and supplier route. The selected aggregate flow provides one stable inventory role; the foreground package should preserve separate exchanges for materially different upstream grades where possible.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: Base paper or paperboard web `51b5350f-bd87-4d08-9f00-f9ae3c6e1767`
 - Flow property / unit: Mass / kg
 - Amount rule: Sum weighed mass of all liner and fluting reels consumed, adjusted for documented inventory changes; retain grade-level masses and upstream dataset identities.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_base_paper_receipts`
@@ -122,12 +126,14 @@ All liner and fluting grades crossing the site boundary are collected by grade a
 
 Record the prepared starch adhesive or its dry starch and formulation constituents without double counting. The formulation basis and water content must be retained.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: Starch-based adhesive `2a847cb1-f8c0-4fd4-8c7c-2f26f1dcec70`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured adhesive consumption from batch preparation, issue records, or tank balance, reported on the declared wet or dry basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_adhesive_records`
@@ -145,12 +151,14 @@ Record the prepared starch adhesive or its dry starch and formulation constituen
 
 Record water entering adhesive preparation, steam or humidification systems when not included in purchased steam, cleaning, and other corrugator operations. Avoid double counting recirculated water.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or allocated site water supplied to the corrugator boundary, net of documented internal recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -168,12 +176,14 @@ Record water entering adhesive preparation, steam or humidification systems when
 
 Record corrugator drives, fans, pumps, cutting and stacking equipment, and allocated supporting electricity. Use the actual site electricity mix or supplier-specific dataset.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value / kWh
 - Amount rule: Metered corrugator electricity plus a documented allocation of shared site electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -191,12 +201,14 @@ Record corrugator drives, fans, pumps, cutting and stacking equipment, and alloc
 
 Record purchased steam or heat used for paper conditioning and adhesive setting. If heat is generated onsite, replace this exchange with fuel and direct-emission rows under the same site boundary.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: heat, steam `74d07391-d5e4-4beb-bd80-4fe9a7617cf1`
 - Flow property / unit: Gross calorific value / MJ
 - Amount rule: Metered heat or steam enthalpy delivered to the corrugator; document pressure, temperature, condensate return, and conversion assumptions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -222,12 +234,14 @@ Record purchased steam or heat used for paper conditioning and adhesive setting.
 
 The reference product is weighed after corrugating, setting or drying, slitting, cutting or reeling, and normal internal quality rejection, but before box conversion.
 
+Output measurement — Normalize the reporting-period net saleable product mass to exactly 1,000 kg while retaining the measured unnormalized mass and moisture basis. Source basis — 1,000 kg net saleable corrugated board.
+
 - Selected flow: Corrugated cardboard `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - Flow property / unit: Mass / kg
-- Amount rule: Normalize the reporting-period net saleable product mass to exactly 1,000 kg while retaining the measured unnormalized mass and moisture basis.
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_saleable_product`
@@ -248,12 +262,14 @@ The reference product is weighed after corrugating, setting or drying, slitting,
 
 Record corrugator trim, cuttings, and quality rejects leaving the process boundary. Internal rework is not an output; offsite recycling or treatment destinations must be disclosed.
 
+Source basis — per 1,000 kg net saleable corrugated board.
+
 - Selected flow: Packaging waste, cardboard `72270223-04b1-4986-a546-94e5a0821317`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed shavings and rejected board leaving the boundary, classified by destination; do not subtract the amount from paper input without retaining the explicit output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable corrugated board
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_shavings_records`
@@ -281,15 +297,17 @@ Record corrugator trim, cuttings, and quality rejects leaving the process bounda
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_saleable_product` | `corrugator_conversion` | net saleable corrugated board | calibrated scale record and product-quality record | timestamp; product code; wall construction; flute profile; liner and fluting grades; gross mass; transport-packaging mass; reject mass; moisture sample; grammage; thickness | Export scale or production scale linked to product batch; ISO 536 grammage; ISO 287 moisture; ISO 3034 thickness or demonstrably equivalent methods | kg; g/m2; % by mass; mm | Each batch or production order, aggregated monthly | At least 12 consecutive representative months, or the full campaign for seasonal or short-run production | All lines and products represented by the dataset | Sum net saleable mass after subtracting separately reported transport packaging; retain product-level totals before normalization | Scale calibration; sampling plan; test records; reconciliation to sales or dispatch totals |
-| `cp_base_paper_receipts` | `corrugator_conversion` | liner and fluting base papers | receiving, issue, and inventory record | supplier; mill; grade; liner or fluting role; primary or recovered fibre status; flow UUID; upstream dataset; reel mass; issue mass; opening inventory; closing inventory; moisture basis | Calibrated receiving or process scales and inventory ledger | kg | Each delivery and issue, reconciled monthly | Same reporting period as product output | All base-paper inputs to included corrugator lines | Consumption = opening inventory + receipts - closing inventory - documented transfers; preserve grade-level values | Scale calibration; supplier specification; invoice or goods receipt; inventory reconciliation |
-| `cp_adhesive_records` | `corrugator_conversion` | starch adhesive and formulation constituents | batch sheet, purchase issue, and tank balance | batch id; dry starch; water; caustic soda; borax or alternatives; wet-strength agent; prepared adhesive mass; return or loss; solids content | Batch weighing or flowmeter plus stock reconciliation | kg | Each batch, aggregated monthly | Same reporting period as product output | All adhesive preparation serving included lines | Report prepared adhesive and dry constituents on explicitly declared bases; prevent double counting water and formulation components | Calibrated scales or meters; formulation sheet; stock reconciliation |
-| `cp_utility_meters` | `corrugator_conversion` | electricity, heat or steam, and process water | utility meter and allocation record | meter id; start and end readings; unit; pressure; temperature; condensate return; shared-load driver; downtime | Dedicated meters where available; otherwise documented engineering allocation from site meters | kWh; MJ; kg | Continuous or per shift, aggregated monthly | Same reporting period as product output | Corrugator and included supporting operations | Subtract documented non-production loads; allocate shared utilities by measured machine time, throughput, or engineering heat balance before normalization | Meter calibration; invoices; allocation worksheet; completeness reconciliation |
-| `cp_shavings_records` | `corrugator_conversion` | shavings and rejected board | waste dispatch and production-reject record | weight ticket; container id; product grade; internal rework; external destination; recycler or treatment route; moisture basis | Dedicated waste scale, baler scale, or verified collector weight ticket | kg | Each dispatch or production shift, aggregated monthly | Same reporting period as product output | All trim and rejects from included lines | Exclude internal rework from external output; sum gross external shavings and rejects by destination | Scale calibration; recycler receipt; waste manifest; reconciliation to paper mass balance |
+| `cp_base_paper_receipts` | `corrugator_conversion` | liner and fluting base papers | receiving, issue, and inventory record | supplier; mill; grade; liner or fluting role; primary or recovered fibre status; flow UUID; upstream dataset; reel mass; issue mass; opening inventory; closing inventory; moisture basis | Calibrated receiving or process scales and inventory ledger. Consumption = opening inventory + receipts - closing inventory - documented transfers; preserve grade-level values | kg | Each delivery and issue, reconciled monthly | Same reporting period as product output | All base-paper inputs to included corrugator lines | per 1000 kg reference flow | Scale calibration; supplier specification; invoice or goods receipt; inventory reconciliation |
+| `cp_adhesive_records` | `corrugator_conversion` | starch adhesive and formulation constituents | batch sheet, purchase issue, and tank balance | batch id; dry starch; water; caustic soda; borax or alternatives; wet-strength agent; prepared adhesive mass; return or loss; solids content | Batch weighing or flowmeter plus stock reconciliation. Report prepared adhesive and dry constituents on explicitly declared bases; prevent double counting water and formulation components | kg | Each batch, aggregated monthly | Same reporting period as product output | All adhesive preparation serving included lines | per 1000 kg reference flow | Calibrated scales or meters; formulation sheet; stock reconciliation |
+| `cp_utility_meters` | `corrugator_conversion` | electricity, heat or steam, and process water | utility meter and allocation record | meter id; start and end readings; unit; pressure; temperature; condensate return; shared-load driver; downtime | Dedicated meters where available; otherwise documented engineering allocation from site meters. Subtract documented non-production loads; allocate shared utilities by measured machine time, throughput, or engineering heat balance before normalization | kWh; MJ; kg | Continuous or per shift, aggregated monthly | Same reporting period as product output | Corrugator and included supporting operations | per 1000 kg reference flow | Meter calibration; invoices; allocation worksheet; completeness reconciliation |
+| `cp_shavings_records` | `corrugator_conversion` | shavings and rejected board | waste dispatch and production-reject record | weight ticket; container id; product grade; internal rework; external destination; recycler or treatment route; moisture basis | Dedicated waste scale, baler scale, or verified collector weight ticket. Exclude internal rework from external output; sum gross external shavings and rejects by destination | kg | Each dispatch or production shift, aggregated monthly | Same reporting period as product output | All trim and rejects from included lines | per 1000 kg reference flow | Scale calibration; recycler receipt; waste manifest; reconciliation to paper mass balance |
 
 ### Calculation Rules
 

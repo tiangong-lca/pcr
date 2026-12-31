@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜奶油 `e58b11a6-5d86-40a3-bed6-e365a95d0981` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于所表示生产时期的实测验收生乳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_milk_and_composition`
@@ -123,13 +123,15 @@ sync_with: pcr.en-US.md
 
 接收泵、储罐搅拌、分离、标准化和输送所用电力与热能分开记录。
 
+原始记录基准　每 kg 转入热处理的实测分离奶油。
+
 - 选定流：Electricity, supplied to dairy processing
 - 流属性/单位：Energy / kWh
 - 数量规则：实测电力，或由设备功率和运行时间计算的份额
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入热处理的实测分离奶油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`dairy-pefcr-2025`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，并与乳脂和总质量平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_coproduct_and_loss`
@@ -182,7 +184,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测共产品质量及实测干物质或总固形物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_coproduct_and_loss`
@@ -202,13 +204,15 @@ sync_with: pcr.en-US.md
 
 按去向记录分离机污泥、不合格乳品、溢漏以及未回收的启动或换产产品。
 
+原始记录基准　每 kg 实测分离奶油。
+
 - 选定流：Dairy processing residue or product loss
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往回收、饲料、废水处理或处置的实测或质量平衡计算损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测分离奶油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_coproduct_and_loss`
 - 来源：`epa-dairy-effluent-guidelines`; `mass-balance-identity`
@@ -233,13 +237,15 @@ sync_with: pcr.en-US.md
 
 从上一前景过程转入的分离奶油按批次或生产时期核对。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Cream, separated intermediate
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：来自 `separated_cream_intermediate` 的转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_coproduct_and_loss`
 - 来源：`mass-balance-identity`
@@ -256,13 +262,15 @@ sync_with: pcr.en-US.md
 
 在换算为 MJ 前，按能源载体记录用于奶油热处理和可归属热水服务的燃料或购入热力。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Thermal energy, supplied to dairy processing
 - 流属性/单位：Energy / MJ
 - 数量规则：实测燃料或热量乘以有记录的低位热值，并归属到所表示过程
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`dairy-pefcr-2025`; `codex-cxc-57-2004`
@@ -279,13 +287,15 @@ sync_with: pcr.en-US.md
 
 热交换泵送、可选均质、制冷和输送用电按设备或分配期记录。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Electricity, supplied to dairy processing
 - 流属性/单位：Energy / kWh
 - 数量规则：实测电力，或由设备功率乘运行时间计算的用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
 - 来源：`dairy-pefcr-2025`
@@ -310,13 +320,15 @@ sync_with: pcr.en-US.md
 
 仅当批次热处理记录和产品规格满足已声明控制标准时，奶油输出才被接收。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Cream, pasteurized and cooled
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入灌装的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_heat_treatment_and_product_release`
 - 来源：`codex-cxc-57-2004`; `eu-reg-853-2004`
@@ -336,13 +348,15 @@ sync_with: pcr.en-US.md
 
 按去向记录热处理启动、停机、换产或放行失败产生的拒收或未回收奶油。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Dairy processing residue or product loss
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测拒收质量或经核对奶油平衡的差值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_coproduct_and_loss`
 - 来源：`epa-dairy-effluent-guidelines`; `mass-balance-identity`
@@ -361,13 +375,15 @@ sync_with: pcr.en-US.md
 
 根据服务于所表示生产线或储存区域设备的盘存核对，记录实际制冷剂类型和计算泄漏量。
 
+原始记录基准　每 kg 实测巴氏杀菌奶油输出。
+
 - 选定流：Refrigerant, emitted to air
 - 流属性/单位：Mass / kg
 - 数量规则：期初盘存加补充量减期末盘存和有记录的回收量，并分配给所表示奶油生产线
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测巴氏杀菌奶油输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
 - 来源：`dairy-pefcr-2025`
@@ -395,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 `pasteurized_cream_output` 的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_coproduct_and_loss`
@@ -418,7 +434,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于合格灌装产品的物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_finished_product`
@@ -441,7 +457,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测用电，或有记录的生产线和冷库电力分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -467,12 +483,14 @@ sync_with: pcr.en-US.md
 
 这是在净质量、成分、热处理、包装状态和冷藏出厂条件验收后的参考产品。
 
+产出计量　固定参考输出 1 kg 新鲜奶油净重。
+
 - 选定流：新鲜奶油 `e58b11a6-5d86-40a3-bed6-e365a95d0981`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：固定参考输出 1 kg 新鲜奶油净重
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -498,7 +516,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按乳品和包装材料类别实测拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_finished_product`
@@ -529,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于所表示生产线的实测补充水和最终冲洗水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_wastewater`
@@ -552,7 +570,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按生产时期核对采购、投加或批次记录质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_wastewater`
@@ -585,7 +603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于所表示生产线或已分配工厂剩余量的实测废水体积和 COD 负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 设施大门处新鲜奶油净重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_chemicals_and_wastewater`
@@ -617,13 +635,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_milk_and_composition` | `milk_receiving_and_separation` | 生乳和乳品成分 | 称重单、储罐流量计、实验室结果、供应商收货单 | receipt_id; supplier; milk_species; gross_mass; tare_mass; accepted_mass; receipt_temperature; milkfat_mass_fraction; dry_matter_fraction; sample_id; test_method; timestamp | 校准地磅或流量计，加代表性成分取样 | kg; 摄氏度; 质量 % | 每次接收或每罐批次 | 数据集时期所表示的全部接收 | 所表示生产线的全部供应商和接收点 | 验收质量求和；成分质量加权；拒收单独保留 | 校准证书；监管链；实验室 QA；供应商核对 |
-| `cp_product_coproduct_and_loss` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage` | 奶油、脱脂乳和乳品损失 | 校准仪表、储罐液位、批次记录、废物票据 | batch_id; flow_role; opening_mass; inflow_mass; outflow_mass; closing_mass; milkfat_fraction; dry_matter_fraction; destination; timestamp | 批次或时期质量和乳固体核对 | kg; 质量 % | 每批并按月核对 | 完整的所表示生产时期 | 所有相关储罐、分离机、巴氏杀菌机、灌装机和损失去向 | 按角色求和；归一化前计算质量和固形物不平衡 | 仪表校准；签字批次记录；去向票据；核对报告 |
-| `cp_energy_records` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage`; `cleaning_and_wastewater` | 电力和热能 | 分表、公用事业账单、燃料计、设备运行时间 | meter_id; carrier; opening_reading; closing_reading; unit; net_calorific_value; equipment_power; runtime; production_line; storage_duration; period | 优先生产线或设备仪表；否则使用有记录的同一时期分配 | kWh; MJ; 燃料单位 | 连续或逐批，按月核对 | 与所表示输出相同的时期 | 服务于生产线的接收、分离机、巴氏杀菌机、均质机、冷机、灌装机、冷库和 CIP | 读数差；燃料换算为 MJ；先分配直接仪表，仅分配剩余量 | 仪表校准；账单核对；换算因子来源；无重叠计量层级 |
-| `cp_heat_treatment_and_product_release` | `pasteurization_and_cooling` | 热处理、冷却和合格奶油 | 连续记录仪、批次图表、分流日志、产品放行记录 | batch_id; product_fat; inlet_temperature; legal_or_validated_target; holding_temperature; holding_time; flow_diversion_events; phosphatase_or_equivalent_result; outlet_temperature; release_status | HACCP 下经验证的时间-温度记录仪和放行评审 | 摄氏度; 秒或分钟; 通过/失败 | 每批或连续生产运行 | 所表示的全部参考产品 | 每台巴氏杀菌机和产品路线 | 仅接收已放行质量；隔离分流和拒收输出 | 校准；验证研究；签字放行；偏差和纠正措施记录 |
-| `cp_packaging_and_finished_product` | `filling_and_cold_storage` | 包装、成品和灌装拒收 | 物料清单、包装领退记录、检重秤、仓库放行 | sku; package_component; material; issued_mass; returned_mass; reject_mass; filled_units; net_mass; bulk_flag; exit_temperature; release_time | 按 SKU 核对发出包装和合格产品净重 | kg; 个; 摄氏度 | 每批或包装活动 | 完整的所表示生产时期 | 范围内所有灌装线和本地仓库放行 | 净材料使用量和合格产品质量；乳品与包装废物分开 | 供应商规格；检重秤核验；库存核对；放行记录 |
-| `cp_cleaning_water_chemicals_and_wastewater` | `cleaning_and_wastewater` | 水、清洗剂和废水 | 水表、CIP 配方、投加日志、排水仪表和实验室数据 | water_source; meter_reading; reuse_volume; use_category; chemical_name; concentration; dose_mass; rinse_volume; wastewater_volume; COD_concentration; discharge_route; period | 计量平衡加配方和排水取样 | L 或 m3; kg; kg COD/m3 | 可用时每个 CIP 循环；按月核对 | 与所表示输出相同的时期 | 服务于生产线的过程线和共享 CIP 或废水系统 | 先直接分配；按第 7 节分配设施剩余量；COD 负荷按体积 × 浓度计算 | 仪表校准；化学品库存核对；实验室 QA；排放账单或许可记录 |
-| `cp_refrigerant_inventory` | `pasteurization_and_cooling`; `filling_and_cold_storage` | 直接制冷剂排放 | 设备台账、维护日志、采购和回收记录 | equipment_id; refrigerant_type; opening_charge; additions; recovered_mass; closing_charge; service_date; served_zone; period | 按设备进行制冷剂质量盘存核对 | kg 制冷剂 | 每次维护事件和年度结算 | 与所表示输出重叠的时期；披露不匹配 | 服务于过程和储存区域的冷却设备 | 计算泄漏；先分配直接设备，按有记录的冷却服务分配共享剩余量 | 技师记录；采购/回收证据；充注核验；未修正不得出现负泄漏 |
+| `cp_milk_and_composition` | `milk_receiving_and_separation` | 生乳和乳品成分 | 称重单、储罐流量计、实验室结果、供应商收货单 | receipt_id; supplier; milk_species; gross_mass; tare_mass; accepted_mass; receipt_temperature; milkfat_mass_fraction; dry_matter_fraction; sample_id; test_method; timestamp | 校准地磅或流量计，加代表性成分取样。验收质量求和；成分质量加权；拒收单独保留 | kg; 摄氏度; 质量 % | 每次接收或每罐批次 | 数据集时期所表示的全部接收 | 所表示生产线的全部供应商和接收点 | 每 1 kg 参考流 | 校准证书；监管链；实验室 QA；供应商核对 |
+| `cp_product_coproduct_and_loss` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage` | 奶油、脱脂乳和乳品损失 | 校准仪表、储罐液位、批次记录、废物票据 | batch_id; flow_role; opening_mass; inflow_mass; outflow_mass; closing_mass; milkfat_fraction; dry_matter_fraction; destination; timestamp | 批次或时期质量和乳固体核对。按角色求和；归一化前计算质量和固形物不平衡 | kg; 质量 % | 每批并按月核对 | 完整的所表示生产时期 | 所有相关储罐、分离机、巴氏杀菌机、灌装机和损失去向 | 每 1 kg 参考流 | 仪表校准；签字批次记录；去向票据；核对报告 |
+| `cp_energy_records` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage`; `cleaning_and_wastewater` | 电力和热能 | 分表、公用事业账单、燃料计、设备运行时间 | meter_id; carrier; opening_reading; closing_reading; unit; net_calorific_value; equipment_power; runtime; production_line; storage_duration; period | 优先生产线或设备仪表；否则使用有记录的同一时期分配。读数差；燃料换算为 MJ；先分配直接仪表，仅分配剩余量 | kWh; MJ; 燃料单位 | 连续或逐批，按月核对 | 与所表示输出相同的时期 | 服务于生产线的接收、分离机、巴氏杀菌机、均质机、冷机、灌装机、冷库和 CIP | 每 1 kg 参考流 | 仪表校准；账单核对；换算因子来源；无重叠计量层级 |
+| `cp_heat_treatment_and_product_release` | `pasteurization_and_cooling` | 热处理、冷却和合格奶油 | 连续记录仪、批次图表、分流日志、产品放行记录 | batch_id; product_fat; inlet_temperature; legal_or_validated_target; holding_temperature; holding_time; flow_diversion_events; phosphatase_or_equivalent_result; outlet_temperature; release_status | HACCP 下经验证的时间-温度记录仪和放行评审。仅接收已放行质量；隔离分流和拒收输出 | 摄氏度; 秒或分钟; 通过/失败 | 每批或连续生产运行 | 所表示的全部参考产品 | 每台巴氏杀菌机和产品路线 | 每 1 kg 参考流 | 校准；验证研究；签字放行；偏差和纠正措施记录 |
+| `cp_packaging_and_finished_product` | `filling_and_cold_storage` | 包装、成品和灌装拒收 | 物料清单、包装领退记录、检重秤、仓库放行 | sku; package_component; material; issued_mass; returned_mass; reject_mass; filled_units; net_mass; bulk_flag; exit_temperature; release_time | 按 SKU 核对发出包装和合格产品净重。净材料使用量和合格产品质量；乳品与包装废物分开 | kg; 个; 摄氏度 | 每批或包装活动 | 完整的所表示生产时期 | 范围内所有灌装线和本地仓库放行 | 每 1 kg 参考流 | 供应商规格；检重秤核验；库存核对；放行记录 |
+| `cp_cleaning_water_chemicals_and_wastewater` | `cleaning_and_wastewater` | 水、清洗剂和废水 | 水表、CIP 配方、投加日志、排水仪表和实验室数据 | water_source; meter_reading; reuse_volume; use_category; chemical_name; concentration; dose_mass; rinse_volume; wastewater_volume; COD_concentration; discharge_route; period | 计量平衡加配方和排水取样。先直接分配；按第 7 节分配设施剩余量；COD 负荷按体积 × 浓度计算 | L 或 m3; kg; kg COD/m3 | 可用时每个 CIP 循环；按月核对 | 与所表示输出相同的时期 | 服务于生产线的过程线和共享 CIP 或废水系统 | 每 1 kg 参考流 | 仪表校准；化学品库存核对；实验室 QA；排放账单或许可记录 |
+| `cp_refrigerant_inventory` | `pasteurization_and_cooling`; `filling_and_cold_storage` | 直接制冷剂排放 | 设备台账、维护日志、采购和回收记录 | equipment_id; refrigerant_type; opening_charge; additions; recovered_mass; closing_charge; service_date; served_zone; period | 按设备进行制冷剂质量盘存核对。计算泄漏；先分配直接设备，按有记录的冷却服务分配共享剩余量 | kg 制冷剂 | 每次维护事件和年度结算 | 与所表示输出重叠的时期；披露不匹配 | 服务于过程和储存区域的冷却设备 | 每 1 kg 参考流 | 技师记录；采购/回收证据；充注核验；未修正不得出现负泄漏 |
 
 ### 计算规则
 
@@ -634,6 +652,7 @@ sync_with: pcr.en-US.md
 | `calc_dry_matter_allocation` | 联合乳品加工负荷 | 对所有共产品，`AF_i = (Q_i x DM_i) / sum(Q_j x DM_j)`；仅按 `AF_i` 分配联合或剩余负荷 | 共产品质量 `Q`；产品特定干物质分数 `DM`；联合负荷 | 产品分配因子和已分配数量 | `dairy-pefcr-2025` |
 | `calc_wastewater_cod_load` | 送往处理的废水 | `COD 负荷 = 废水体积 x COD 浓度`，体积和浓度单位必须兼容 | 实测废水体积；取样 COD 浓度 | 时期 kg COD 及归一化 kg COD/kg 奶油 | `dairy-pefcr-2025` |
 | `calc_refrigerant_leakage` | 冷却设备 | `泄漏量 = 期初充注量 + 补充量 - 回收量 - 期末充注量`；分配前调查负值或不合理值 | 制冷剂盘存和维护记录 | 按类型的 kg 制冷剂释放量 | `mass-balance-identity` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

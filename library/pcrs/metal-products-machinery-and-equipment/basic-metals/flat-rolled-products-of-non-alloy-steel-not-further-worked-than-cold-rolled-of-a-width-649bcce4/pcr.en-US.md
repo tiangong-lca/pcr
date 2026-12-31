@@ -37,7 +37,7 @@ Products narrower than 600 mm; alloy, stainless, silicon-electrical or high-spee
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled non-alloy steel product, cold-rolled, width >= 600 mm |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -96,12 +96,14 @@ The required result is cradle-to-gate. Purchased materials, energy and steel int
 
 Record only when consumed to ignite an in-scope sinter strand.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered volume at declared conditions
 - Value mode: `foreground_record`
 - Specificity: `technology_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steelmaking_inventory`
@@ -111,12 +113,14 @@ Record only when consumed to ignite an in-scope sinter strand.
 
 Record only when oxygen-blown refining applies.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered volume at declared normal conditions
 - Value mode: `foreground_record`
 - Specificity: `technology_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steelmaking_inventory`
@@ -126,12 +130,14 @@ Record only when oxygen-blown refining applies.
 
 Record reconciled electricity for included production, utilities and abatement.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Steelworks electricity at point of use
 - Flow property / unit: Energy / kWh
 - Amount rule: reconciled meter consumption
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_steelmaking_inventory`
@@ -153,12 +159,14 @@ Record reconciled electricity for included production, utilities and abatement.
 
 Record direct refining emissions only; exclude upstream electricity emissions.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: direct measurement or documented carbon balance
 - Value mode: `calculated_value`
 - Specificity: `technology_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_steelmaking_inventory`
@@ -174,12 +182,14 @@ Record direct refining emissions only; exclude upstream electricity emissions.
 
 Record electricity for descaling, rolling, cooling, coiling, utilities and abatement.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Steelworks electricity at point of use
 - Flow property / unit: Energy / kWh
 - Amount rule: reconciled meter consumption
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_hot_strip_inventory`
@@ -197,12 +207,14 @@ Record electricity for descaling, rolling, cooling, coiling, utilities and abate
 
 Record feed coil released to pickling.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: steel hot rolled coil `4f1a1835-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured released coil mass
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_hot_strip_inventory`
@@ -222,12 +234,14 @@ Record feed coil released to pickling.
 
 Record uncoated feed coil at the cold-rolling boundary.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: steel hot rolled coil `4f1a1835-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: weighed feed-coil mass
 - Value mode: `foreground_record`
 - Specificity: `product_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cold_rolling_inventory`
@@ -237,12 +251,14 @@ Record uncoated feed coil at the cold-rolling boundary.
 
 Record pickling, cold reduction and declared applicable finishing electricity.
 
+Source basis — per 1,000 kg saleable reference product.
+
 - Selected flow: Steelworks electricity at point of use
 - Flow property / unit: Energy / kWh
 - Amount rule: reconciled meter consumption
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_cold_rolling_inventory`
@@ -260,12 +276,14 @@ Record pickling, cold reduction and declared applicable finishing electricity.
 
 This is the product output matching the Reference Flow Definition. Its TianGong product-flow UUID is explicitly unresolved; record only net saleable product meeting the declared boundary.
 
+Output measurement — net saleable mass normalized to exactly 1,000 kg. Source basis — 1,000 kg saleable reference product.
+
 - Selected flow: Flat-rolled non-alloy steel product, cold-rolled, width >= 600 mm
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: net saleable mass normalized to exactly 1,000 kg
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: `calculated_value`
 - Specificity: `product_specific`
-- Normalization basis: 1,000 kg saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_cold_rolling_inventory`
@@ -287,13 +305,15 @@ This is the product output matching the Reference Flow Definition. Its TianGong 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steelmaking_inventory` | `steelmaking_and_casting` | listed rows | meters, stack data, production records | quantity; unit; time; route; gas condition; boundary | reconcile process and meter records | row-specific | monthly | >= 12 representative months | controlled steelmaking and abatement | normalize after stock and transfer reconciliation | calibration; route balance |
-| `cp_hot_strip_inventory` | `hot_strip_production` | listed rows | coil scales and meters | quantity; unit; time; coil; boundary | reconcile campaigns to released coil | row-specific | monthly | >= 12 representative months | controlled hot-strip operations | normalize after transfer reconciliation | calibration; genealogy |
-| `cp_cold_rolling_inventory` | `cold_rolling_and_finishing` | listed rows | feed/product scales and meters | quantity; unit; time; coil; grade; dimensions; finishing flags | trace feed through saleable output | row-specific | monthly | >= 12 representative months | cold rolling and applicable finishing | normalize to net saleable output | genealogy; calibration; inspection |
+| `cp_steelmaking_inventory` | `steelmaking_and_casting` | listed rows | meters, stack data, production records | quantity; unit; time; route; gas condition; boundary | reconcile process and meter records. normalize after stock and transfer reconciliation | row-specific | monthly | >= 12 representative months | controlled steelmaking and abatement | per 1000 kg reference flow | calibration; route balance |
+| `cp_hot_strip_inventory` | `hot_strip_production` | listed rows | coil scales and meters | quantity; unit; time; coil; boundary | reconcile campaigns to released coil. normalize after transfer reconciliation | row-specific | monthly | >= 12 representative months | controlled hot-strip operations | per 1000 kg reference flow | calibration; genealogy |
+| `cp_cold_rolling_inventory` | `cold_rolling_and_finishing` | listed rows | feed/product scales and meters | quantity; unit; time; coil; grade; dimensions; finishing flags | trace feed through saleable output. normalize to net saleable output | row-specific | monthly | >= 12 representative months | cold rolling and applicable finishing | per 1000 kg reference flow | genealogy; calibration; inspection |
 
 ### Calculation Rules
 

@@ -97,12 +97,14 @@ Common meters are assigned once. Internal mix, coated-web transfers and recovere
 
 inclusion_condition: PET web coated on site; exclude purchased coated-web mass.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Polyethylene terephthalate base film
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -112,12 +114,14 @@ inclusion_condition: PET web coated on site; exclude purchased coated-web mass.
 
 inclusion_condition: Barium-ferrite particulate formulation only; record pigment grade and purity.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Barium ferrite magnetic pigment powder
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -127,12 +131,14 @@ inclusion_condition: Barium-ferrite particulate formulation only; record pigment
 
 inclusion_condition: Only when this polymer is present; count dry resin separately from each solvent in a supplied solution.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Polyester polyurethane binder resin
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -142,12 +148,14 @@ inclusion_condition: Only when this polymer is present; count dry resin separate
 
 inclusion_condition: Carbon-black backcoat or conductive additive is actually used.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Carbon black `104238ef-9017-45d1-a77e-556271cd3f60`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -156,12 +164,14 @@ inclusion_condition: Carbon-black backcoat or conductive additive is actually us
 
 inclusion_condition: MEK used for coating or cleaning; include solvent supplied in resin solutions; exclude internal recovery turnover.
 
+Calculation — Collect the attributable period quantity under cp_solvents and divide by accepted output M using normalize.
+
 - Selected flow: Methyl ethyl ketone
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_solvents and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_solvents`
@@ -171,12 +181,14 @@ inclusion_condition: MEK used for coating or cleaning; include solvent supplied 
 
 inclusion_condition: Toluene used for coating or cleaning; include solvent in supplied mixtures; exclude internal recovery turnover.
 
+Calculation — Collect the attributable period quantity under cp_solvents and divide by accepted output M using normalize.
+
 - Selected flow: Toluene
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_solvents and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_solvents`
@@ -186,12 +198,14 @@ inclusion_condition: Toluene used for coating or cleaning; include solvent in su
 
 inclusion_condition: Finishing from purchased unrecorded coated web; specify roll state and omit upstream coating operations from foreground only.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Magnetic media, not recorded, except cards with a magnetic stripe `40bcd8b1-541d-4314-9e57-fc1250fd692e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -201,12 +215,14 @@ inclusion_condition: Finishing from purchased unrecorded coated web; specify rol
 
 inclusion_condition: Tape cartridge assembled at this site; record housing bill of materials and supplier boundary.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: Empty plastic magnetic tape cartridge housing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -216,12 +232,14 @@ inclusion_condition: Tape cartridge assembled at this site; record housing bill 
 
 inclusion_condition: Corrugated box crosses the dispatch boundary; packaging mass is excluded from reference product mass.
 
+Calculation — Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_materials and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_materials`
@@ -234,12 +252,14 @@ inclusion_condition: Corrugated box crosses the dispatch boundary; packaging mas
 
 inclusion_condition: Always; one declared format and delivery state per dataset.
 
+Output measurement — Accepted output M / M = 1; retain measured M and format-specific rejected yield.
+
 - Selected flow: Magnetic media, not recorded, except cards with a magnetic stripe `40bcd8b1-541d-4314-9e57-fc1250fd692e`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Accepted output M / M = 1; retain measured M and format-specific rejected yield.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_output`
@@ -251,12 +271,14 @@ inclusion_condition: Always; one declared format and delivery state per dataset.
 
 inclusion_condition: Coated PET trim or rejected tape leaves the site for treatment; exclude internal rework.
 
+Calculation — Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+
 - Selected flow: Waste magnetic-coated PET tape offcuts
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -266,12 +288,14 @@ inclusion_condition: Coated PET trim or rejected tape leaves the site for treatm
 
 inclusion_condition: Discarded pigment/binder coating sludge; measure wet mass, dry solids and solvent content.
 
+Calculation — Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+
 - Selected flow: Waste magnetic coating sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -287,12 +311,14 @@ inclusion_condition: Discarded pigment/binder coating sludge; measure wet mass, 
 
 inclusion_condition: Always where purchased; include cleanroom, drying, finishing, testing, recovery and refrigeration demand once.
 
+Calculation — Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
@@ -301,12 +327,14 @@ inclusion_condition: Always where purchased; include cleanroom, drying, finishin
 
 inclusion_condition: Gas-fired drying, heating or oxidizer support fuel is used.
 
+Calculation — Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
@@ -315,12 +343,14 @@ inclusion_condition: Gas-fired drying, heating or oxidizer support fuel is used.
 
 inclusion_condition: Water supplied for cleaning, humidification or cooling makeup; count makeup rather than circulation.
 
+Calculation — Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_utilities and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_utilities`
@@ -333,12 +363,14 @@ inclusion_condition: Water supplied for cleaning, humidification or cooling make
 
 inclusion_condition: Onsite fuel combustion or oxidation of fossil solvent; include both carbon sources once; exclude upstream power emissions.
 
+Calculation — Apply carbon_balance to measured fuel and destroyed-solvent fossil carbon, then divide by M.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Apply carbon_balance to measured fuel and destroyed-solvent fossil carbon, then divide by M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_carbon`
@@ -353,12 +385,14 @@ inclusion_condition: Onsite fuel combustion or oxidation of fossil solvent; incl
 
 inclusion_condition: This mixed spent-solvent stream is transferred for external recovery or treatment; record composition; separate sludge.
 
+Calculation — Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+
 - Selected flow: Spent non-halogenated MEK-toluene coating solvent mixture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -368,12 +402,14 @@ inclusion_condition: This mixed spent-solvent stream is transferred for external
 
 inclusion_condition: Aqueous condensate or recovery water leaves for wastewater treatment; record water mass and individual dissolved solvents.
 
+Calculation — Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+
 - Selected flow: Wastewater from magnetic tape solvent recovery
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the attributable period quantity under cp_waste and divide by accepted output M using normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste`
@@ -385,12 +421,14 @@ inclusion_condition: Aqueous condensate or recovery water leaves for wastewater 
 
 inclusion_condition: MEK is released after capture/control, including fugitive and cleaning sources.
 
+Calculation — Use cp_solvents species measurements or solvent_balance, with capture_control only as a non-additive alternative, then divide by M.
+
 - Selected flow: methyl ethyl ketone `fe0acd60-3ddc-11dd-afc7-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Use cp_solvents species measurements or solvent_balance, with capture_control only as a non-additive alternative, then divide by M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_solvents`
@@ -400,12 +438,14 @@ inclusion_condition: MEK is released after capture/control, including fugitive a
 
 inclusion_condition: Toluene is released after capture/control, including fugitive and cleaning sources.
 
+Calculation — Use cp_solvents species measurements or solvent_balance, with capture_control only as a non-additive alternative, then divide by M.
+
 - Selected flow: Toluene
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Use cp_solvents species measurements or solvent_balance, with capture_control only as a non-additive alternative, then divide by M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted medium of the declared format
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_solvents`
@@ -421,16 +461,18 @@ inclusion_condition: Toluene is released after capture/control, including fugiti
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | cp_output | manufacture | Accepted reference medium | Batch acceptance record | format; batch_id; gross_mass; tare_mass; housing_mass; accepted_count; rejected_mass; tape_area; native_capacity; test_method; blank_state | Calibrated weighing and format-specific release test | kg; m2; count | Each batch | All batches in declared reporting year or disclosed representative campaign | Manufacturing and dispatch site | Sum accepted net mass M by format; retain rejected mass and test failures | Scale calibration, product specification, release certificate |
-| cp_materials | manufacture | Each material and component | Stock and batch ledger | row_id; supplier; grade; opening_stock; receipts; closing_stock; returns; dry_fraction; composition; area; component_mass | Weighing, warehouse reconciliation, supplier composition records | kg; m2 | Each receipt and batch; period stocktake | Same period as cp_output | Declared site plus named component suppliers | Consumption = opening + receipts - closing - returns; separate each constituent; normalize by M | Invoices, SDS, bill of materials, supplier scope and balance closure |
-| cp_solvents | solvent_control | MEK and toluene individually | Species solvent ledger and emissions records | species; fresh_input; opening_stock; closing_stock; recovered_internal; exported_solvent; waste_species_mass; residual_in_product; destroyed_mass; exhaust_flow; concentration; capture_fraction; destruction_fraction; uptime | Composition analysis, mass meters, matched stack concentration/flow measurements, leak survey | kg; kg/m3; m3 | Each batch ledger; representative operating and upset emission tests | Same production period; align purchases, stocks and waste shipments | All solvent-handling areas and control outlets onsite | Species balance or measured emissions / M; do not treat internal recovery as an external loss | Analytical calibration, capture tests, control uptime, inventory reconciliation |
-| cp_utilities | utilities | Electricity, gas and makeup water separately | Submeter records | meter_id; opening_reading; closing_reading; unit; gas_temperature; gas_pressure; water_density; operation_hours; allocation_fraction; supplier_boundary | Read calibrated submeters; reconcile to invoices | MJ; kWh; m3; kg | Shift or continuous readings; monthly reconciliation | Same period as cp_output, including startup and downtime loads | All attributable production and support equipment | Net attributable meter differences / M after documented conversion | Meter calibration, bills, allocation evidence |
-| cp_waste | manufacture | Each discharged waste stream | Waste transfer record and analysis | row_id; wet_mass; dry_solids; solvent_species_fraction; destination; treatment; opening_stock; closing_stock; internal_rework | Weigh each stream and analyse representative composition | kg | Each shipment; samples covering recipe changes | Same period; correct temporary waste storage changes | Site outlet and receiving treatment operator | Generated and transferred quantities reconciled; each stream / M; water and solvent fractions remain within its wet mass | Transfer documents, laboratory results, treatment identity |
-| cp_carbon | utilities | Direct fossil carbon dioxide | Fuel and solvent carbon record | fuel_carbon; oxidized_solvent_carbon; fossil_fraction; unoxidized_carbon; stack_co2; carbon_in_co; reporting_period | Fuel composition and solvent destruction analysis, cross-check stack measurement | kg C; kg CO2 | Matched production campaigns and fuel changes | Same period as cp_output | Onsite combustion and solvent oxidation | CO2 from oxidized fossil carbon using molecular mass ratio; divide by M | Composition certificates and closed carbon balance |
+| cp_materials | manufacture | Each material and component | Stock and batch ledger | row_id; supplier; grade; opening_stock; receipts; closing_stock; returns; dry_fraction; composition; area; component_mass | Weighing, warehouse reconciliation, supplier composition records. Consumption = opening + receipts - closing - returns; separate each constituent; normalize by M | kg; m2 | Each receipt and batch; period stocktake | Same period as cp_output | Declared site plus named component suppliers | per 1 kg reference flow | Invoices, SDS, bill of materials, supplier scope and balance closure |
+| cp_solvents | solvent_control | MEK and toluene individually | Species solvent ledger and emissions records | species; fresh_input; opening_stock; closing_stock; recovered_internal; exported_solvent; waste_species_mass; residual_in_product; destroyed_mass; exhaust_flow; concentration; capture_fraction; destruction_fraction; uptime | Composition analysis, mass meters, matched stack concentration/flow measurements, leak survey. Species balance or measured emissions / M; do not treat internal recovery as an external loss | kg; kg/m3; m3 | Each batch ledger; representative operating and upset emission tests | Same production period; align purchases, stocks and waste shipments | All solvent-handling areas and control outlets onsite | per 1 kg reference flow | Analytical calibration, capture tests, control uptime, inventory reconciliation |
+| cp_utilities | utilities | Electricity, gas and makeup water separately | Submeter records | meter_id; opening_reading; closing_reading; unit; gas_temperature; gas_pressure; water_density; operation_hours; allocation_fraction; supplier_boundary | Read calibrated submeters; reconcile to invoices. Net attributable meter differences / M after documented conversion | MJ; kWh; m3; kg | Shift or continuous readings; monthly reconciliation | Same period as cp_output, including startup and downtime loads | All attributable production and support equipment | per 1 kg reference flow | Meter calibration, bills, allocation evidence |
+| cp_waste | manufacture | Each discharged waste stream | Waste transfer record and analysis | row_id; wet_mass; dry_solids; solvent_species_fraction; destination; treatment; opening_stock; closing_stock; internal_rework | Weigh each stream and analyse representative composition. Generated and transferred quantities reconciled; each stream / M; water and solvent fractions remain within its wet mass | kg | Each shipment; samples covering recipe changes | Same period; correct temporary waste storage changes | Site outlet and receiving treatment operator | per 1 kg reference flow | Transfer documents, laboratory results, treatment identity |
+| cp_carbon | utilities | Direct fossil carbon dioxide | Fuel and solvent carbon record | fuel_carbon; oxidized_solvent_carbon; fossil_fraction; unoxidized_carbon; stack_co2; carbon_in_co; reporting_period | Fuel composition and solvent destruction analysis, cross-check stack measurement. CO2 from oxidized fossil carbon using molecular mass ratio; divide by M | kg C; kg CO2 | Matched production campaigns and fuel changes | Same period as cp_output | Onsite combustion and solvent oxidation | per 1 kg reference flow | Composition certificates and closed carbon balance |
 | cp_allocation | utilities | Shared burden assignment | Production scheduling and meter attribution | equipment_id; product_format; run_hours; measured_power; coated_area; drying_load; allocation_driver; allocated_fraction | Join production logs with shared meter totals | h; m2; MJ; fraction | Each campaign; period reconciliation | Same period as cp_output | Shared equipment and control systems | Fractions sum to unity for shared burden; retain unattributed load and investigate | Causal driver justification and sensitivity result |
 
 ### Calculation Rules

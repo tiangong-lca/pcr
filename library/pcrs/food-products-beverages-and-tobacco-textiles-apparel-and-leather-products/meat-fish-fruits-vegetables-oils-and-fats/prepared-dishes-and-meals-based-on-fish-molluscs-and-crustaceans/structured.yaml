@@ -48,7 +48,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Require supplier-specific datasets where available for seafood species and origin, major ingredients, electricity, fuels, refrigerants, packaging components, and external waste treatment; disclose proxies and their geographic, temporal, and technological representativeness."
   disclosure: "Declare the included facility operations, recipe, process route, storage state, package system, wastewater destination, waste destinations, allocation choices, upstream dataset substitutions, and any downstream modules added by the study."
 reference_flow_definition:
-  reference_amount: "1 kg net saleable prepared seafood meal"
+  reference_amount: "1"
   product_flow_ref:
     name: "Prepared dish or meal based on fish, molluscs or crustaceans"
     uuid: ""
@@ -173,7 +173,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -192,7 +192,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,7 +211,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -224,14 +224,14 @@ process_inventory:
           name: "Food-grade ice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "measured ice supplied for seafood temperature control and not already included in a supplier product mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_chemicals
@@ -243,13 +243,13 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "submetered cold-room and frozen-storage electricity allocated to the production lot using measured occupancy time and stored mass"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -262,13 +262,13 @@ process_inventory:
           name: "Ammonia"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "ammonia make-up attributable to storage equipment from the annual refrigerant mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -280,13 +280,13 @@ process_inventory:
           name: "Pentafluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "HFC-125 component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -298,13 +298,13 @@ process_inventory:
           name: "1,1,1-Trifluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "HFC-143a component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -316,13 +316,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "HFC-134a component of refrigerant make-up attributable to storage equipment from charge composition and annual mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -340,14 +340,14 @@ process_inventory:
           name: "Accepted edible seafood ingredient"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per receipt lot."
           amount:
             expression: "weighed seafood released from receipt inspection and storage to preparation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per receipt lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_mass
@@ -360,14 +360,14 @@ process_inventory:
           name: "Rejected edible seafood"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per receipt lot."
           amount:
             expression: "weighed seafood rejected at receipt or discarded during storage, excluding packaging"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per receipt lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -379,13 +379,13 @@ process_inventory:
           name: "Ammonia, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "ammonia loss calculated from the storage-system refrigerant mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -397,13 +397,13 @@ process_inventory:
           name: "Pentafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "leaked HFC-125 calculated from refrigerant composition and the storage-system mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -415,13 +415,13 @@ process_inventory:
           name: "1,1,1-Trifluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "leaked HFC-143a calculated from refrigerant composition and the storage-system mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -433,13 +433,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg accepted seafood ingredient."
           amount:
             expression: "leaked HFC-134a calculated from refrigerant composition and the storage-system mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted seafood ingredient"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -455,14 +455,14 @@ process_inventory:
           name: "Accepted edible seafood ingredient"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "transferred mass from accepted_seafood, separated by fish, mollusc, or crustacean identity in the dataset"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -473,14 +473,14 @@ process_inventory:
           name: "Potato"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received potato mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -491,14 +491,14 @@ process_inventory:
           name: "Rice"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received rice mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -509,14 +509,14 @@ process_inventory:
           name: "Dried wheat pasta"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received dried pasta mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -527,14 +527,14 @@ process_inventory:
           name: "Onion"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received onion mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -545,14 +545,14 @@ process_inventory:
           name: "Carrot"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received carrot mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -563,14 +563,14 @@ process_inventory:
           name: "Green pea"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "as-received green-pea mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -581,14 +581,14 @@ process_inventory:
           name: "Cow milk"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "milk mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -599,14 +599,14 @@ process_inventory:
           name: "Dairy cream"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "cream mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -617,14 +617,14 @@ process_inventory:
           name: "Butter"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "butter mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -635,14 +635,14 @@ process_inventory:
           name: "Wheat flour"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "flour mass added to the declared recipe"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -653,14 +653,14 @@ process_inventory:
           name: "Refined rapeseed oil"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "rapeseed oil mass added to the declared recipe; another named oil shall be a separate atomic exchange"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -671,14 +671,14 @@ process_inventory:
           name: "Sodium chloride"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "sodium chloride mass added to the declared recipe or brine"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -689,14 +689,14 @@ process_inventory:
           name: "Potable water"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "metered or batch-weighed water incorporated into the meal"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_chemicals
@@ -707,14 +707,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "submetered electricity for trimming, cutting, washing, mixing, and conveying"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -731,14 +731,14 @@ process_inventory:
           name: "Formulated uncooked seafood meal mix"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per production lot."
           amount:
             expression: "weighed formulated mix transferred to cooking or preservation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per production lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_mass
@@ -750,14 +750,14 @@ process_inventory:
           name: "Fish bones"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed fish bones removed during preparation and classified as waste at the facility gate"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -768,14 +768,14 @@ process_inventory:
           name: "Fish skin"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed fish skin removed during preparation and classified as waste at the facility gate"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -786,14 +786,14 @@ process_inventory:
           name: "Fish viscera"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed viscera removed on site and classified as waste at the facility gate"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -804,14 +804,14 @@ process_inventory:
           name: "Mollusc shells"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed shells removed from molluscs on site and classified as waste at the facility gate"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -822,14 +822,14 @@ process_inventory:
           name: "Crustacean shells"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed shells removed from crustaceans on site and classified as waste at the facility gate"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -840,14 +840,14 @@ process_inventory:
           name: "Vegetable trimmings"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "weighed inedible vegetable peelings and trimmings classified as waste"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -858,14 +858,14 @@ process_inventory:
           name: "Seafood preparation wastewater"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg formulated uncooked meal mix."
           amount:
             expression: "metered or balanced wastewater from thawing, washing, trimming, and equipment rinsing before treatment"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg formulated uncooked meal mix"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_effluent_monitoring
@@ -884,14 +884,14 @@ process_inventory:
           name: "Formulated uncooked seafood meal mix"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per cooking or preservation batch."
           amount:
             expression: "weighed transfer from formulated_meal_mix"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per cooking or preservation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -902,14 +902,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "submetered electricity for ovens, kettles, fryers, retorts, pumps, controls, and ventilation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -921,14 +921,14 @@ process_inventory:
           name: "Steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "metered purchased steam supplied to cooking or retort equipment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_meter
@@ -939,13 +939,13 @@ process_inventory:
           name: "Natural gas"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "metered natural gas combusted on site for cooking or steam generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -957,13 +957,13 @@ process_inventory:
           name: "Light fuel oil"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured fuel oil combusted on site for cooking or steam generation"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "collected_record"
@@ -982,14 +982,14 @@ process_inventory:
           name: "Cooked or preserved seafood meal base"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per treatment batch."
           amount:
             expression: "weighed acceptable meal base released to portioning after validated treatment and yield reconciliation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per treatment batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_output_mass
@@ -1002,14 +1002,14 @@ process_inventory:
           name: "Out-of-spec cooked seafood meal"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "weighed cooked material rejected after treatment or lost during transfer"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_mass
@@ -1021,13 +1021,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "calculate from each on-site fuel quantity and documented carbon content or measure directly"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1039,13 +1039,13 @@ process_inventory:
           name: "Methane, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or fuel-specific calculation for on-site combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1057,13 +1057,13 @@ process_inventory:
           name: "Nitrous oxide, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or fuel-specific calculation for on-site combustion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1075,13 +1075,13 @@ process_inventory:
           name: "Nitrogen oxides, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or fuel- and boiler-specific calculation expressed consistently as the selected flow"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1093,13 +1093,13 @@ process_inventory:
           name: "Sulfur dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or calculation from fuel sulfur content and control efficiency"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1111,13 +1111,13 @@ process_inventory:
           name: "Carbon monoxide, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or fuel- and boiler-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1129,13 +1129,13 @@ process_inventory:
           name: "Particulate matter, less than 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg cooked or preserved meal base."
           amount:
             expression: "measured emission or fuel- and control-specific calculation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg cooked or preserved meal base"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1151,14 +1151,14 @@ process_inventory:
           name: "Cooked or preserved seafood meal base"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per packaging lot."
           amount:
             expression: "weighed transfer from cooked_meal_base"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packaging lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass
@@ -1175,7 +1175,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1195,7 +1195,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1215,7 +1215,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1233,7 +1233,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1252,7 +1252,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1270,7 +1270,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1289,7 +1289,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1308,7 +1308,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1327,7 +1327,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1340,13 +1340,13 @@ process_inventory:
           name: "Ammonia"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "ammonia make-up attributable to cooling, freezing, and finished-product storage from the annual refrigerant mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1358,13 +1358,13 @@ process_inventory:
           name: "Pentafluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "HFC-125 component of refrigerant make-up attributable to finished-product refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1376,13 +1376,13 @@ process_inventory:
           name: "1,1,1-Trifluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "HFC-143a component of refrigerant make-up attributable to finished-product refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1394,13 +1394,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "HFC-134a component of refrigerant make-up attributable to finished-product refrigeration"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1417,14 +1417,14 @@ process_inventory:
           role: "Saleable packaged prepared seafood meal"
           name: "Prepared dish or meal based on fish, molluscs or crustaceans"
           flow_type: "product"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Output measurement — 1 kg net saleable meal excluding packaging, verified from accepted pack count and net fill mass."
           amount:
-            expression: "1 kg net saleable meal excluding packaging, verified from accepted pack count and net fill mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -1443,7 +1443,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1461,7 +1461,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1474,13 +1474,13 @@ process_inventory:
           name: "Ammonia, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "ammonia loss calculated from cooling, freezing, and finished-product storage refrigerant mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1492,13 +1492,13 @@ process_inventory:
           name: "Pentafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "leaked HFC-125 calculated from refrigerant composition and the finished-product refrigeration mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1510,13 +1510,13 @@ process_inventory:
           name: "1,1,1-Trifluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "leaked HFC-143a calculated from refrigerant composition and the finished-product refrigeration mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1528,13 +1528,13 @@ process_inventory:
           name: "1,1,1,2-Tetrafluoroethane, to air"
           flow_type: "elementary"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below."
+          description: "This card records the named atomic exchange when it crosses the declared foreground process boundary; its quantity is obtained by the rule below. Source basis — per 1 kg net saleable meal."
           amount:
             expression: "leaked HFC-134a calculated from refrigerant composition and the finished-product refrigeration mass balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -1556,7 +1556,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1576,7 +1576,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1594,7 +1594,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1612,7 +1612,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1631,7 +1631,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1657,7 +1657,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1677,7 +1677,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1696,7 +1696,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1716,7 +1716,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1736,7 +1736,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1755,7 +1755,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1774,7 +1774,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1793,7 +1793,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1813,7 +1813,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net saleable meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1850,120 +1850,120 @@ dataset_production:
       flow_role: "seafood and recipe material inputs"
       record_type: "receiving records, batch sheets, scales, recipe system"
       raw_fields: "material identity; supplier; species; origin; input state; lot; gross mass; tare; accepted mass; recipe issue"
-      collection_method: "calibrated scale and controlled batch record"
+      collection_method: "calibrated scale and controlled batch record. sum accepted mass by atomic material and lot; normalize to accepted process output and reference flow"
       unit: "kg"
       frequency: "every receipt and batch"
       temporal_coverage: "representative continuous 12-month period, or full shorter campaign"
       site_scope: "all facilities producing the declared product"
-      aggregation_rule: "sum accepted mass by atomic material and lot; normalize to accepted process output and reference flow"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, supplier lot traceability, recipe version, acceptance record"
     - protocol_id: cp_output_mass
       process_id: "all_production_processes"
       flow_role: "intermediate and final product output"
       record_type: "batch yield and pack records"
       raw_fields: "batch id; output identity; good mass; rework mass; retained inventory; pack count; net fill"
-      collection_method: "calibrated scale and verified pack-count reconciliation"
+      collection_method: "calibrated scale and verified pack-count reconciliation. sum accepted outputs and reconcile transfers between processes"
       unit: "kg"
       frequency: "every batch"
       temporal_coverage: "same period as input records"
       site_scope: "all included lines and sites"
-      aggregation_rule: "sum accepted outputs and reconcile transfers between processes"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, release record, mass-balance sign-off"
     - protocol_id: cp_energy_meter
       process_id: "all_production_processes"
       flow_role: "electricity, steam, and purchased heat"
       record_type: "submeters, utility meters, invoices, equipment logs"
       raw_fields: "carrier; meter id; opening and closing reading; batch time; load; production mass"
-      collection_method: "prefer direct submetering; otherwise allocate by documented physical driver"
+      collection_method: "prefer direct submetering; otherwise allocate by documented physical driver. subtract baseline where justified, allocate by causal driver, normalize to process output"
       unit: "kWh or MJ"
       frequency: "continuous or each batch; invoice reconciliation monthly"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "every included line and support system"
-      aggregation_rule: "subtract baseline where justified, allocate by causal driver, normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration or verification, invoice reconciliation, allocation worksheet"
     - protocol_id: cp_fuel_records
       process_id: "cooking_preservation"
       flow_role: "each on-site fuel"
       record_type: "fuel meter, tank dip, delivery invoice, boiler log"
       raw_fields: "fuel identity; quantity; density; lower heating value; sulfur and carbon content; boiler id; operating time"
-      collection_method: "meter or stock balance reconciled to deliveries"
+      collection_method: "meter or stock balance reconciled to deliveries. sum each fuel separately and normalize to treated meal output"
       unit: "m3 or kg"
       frequency: "each batch or daily; monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all included boilers and direct-fired equipment"
-      aggregation_rule: "sum each fuel separately and normalize to treated meal output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter check, invoice, stock reconciliation, fuel specification"
     - protocol_id: cp_water_chemicals
       process_id: "receipt_cold_storage_seafood_preparation_formulation_sanitation_wastewater"
       flow_role: "ice, water, cleaner, and disinfectant"
       record_type: "water meters, batch dosing records, purchase and stock records"
       raw_fields: "material identity; solution concentration; active content; opening and closing meter or stock; batch id"
-      collection_method: "dedicated meter or mass/stock balance; calculate active chemical from solution mass and assay"
+      collection_method: "dedicated meter or mass/stock balance; calculate active chemical from solution mass and assay. sum by atomic material and role; normalize to process output"
       unit: "kg or m3"
       frequency: "each batch or shift; monthly reconciliation"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all included preparation and sanitation areas"
-      aggregation_rule: "sum by atomic material and role; normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, chemical certificate, dosing-system check, stock reconciliation"
     - protocol_id: cp_packaging_bom
       process_id: "packaging_cooling"
       flow_role: "packaging components and MAP gases"
       record_type: "approved bill of materials, issue records, scrap records, gas meter"
       raw_fields: "component material and layer; item mass; units issued; units returned; trim; rejected packs; gas identity and use"
-      collection_method: "component weighing plus inventory issue and return; gas meter or cylinder balance"
+      collection_method: "component weighing plus inventory issue and return; gas meter or cylinder balance. calculate consumed mass per component, subtract returned stock, include scrap, normalize to net meal mass"
       unit: "kg"
       frequency: "each packaging lot"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all included package formats and lines"
-      aggregation_rule: "calculate consumed mass per component, subtract returned stock, include scrap, normalize to net meal mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "packaging specification, scale check, stock reconciliation, approved artwork and gas recipe"
     - protocol_id: cp_refrigerant_balance
       process_id: "receipt_cold_storage_packaging_cooling"
       flow_role: "refrigerant make-up and direct emissions"
       record_type: "equipment register, service log, purchase, recovery, and stock records"
       raw_fields: "equipment id; refrigerant trade name; component composition; charge; additions; recovery; disposal; opening and closing stock"
-      collection_method: "annual mass balance for each equipment system and each chemical component"
+      collection_method: "annual mass balance for each equipment system and each chemical component. loss = opening stock + purchases + additions - recovered - transferred - closing stock; apportion by equipment service and physical storage driver"
       unit: "kg"
       frequency: "every service event with annual reconciliation"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all included cold stores, chillers, and freezers"
-      aggregation_rule: "loss = opening stock + purchases + additions - recovered - transferred - closing stock; apportion by equipment service and physical storage driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "technician record, cylinder weights, refrigerant specification, balance closure"
     - protocol_id: cp_waste_mass
       process_id: "all_production_processes"
       flow_role: "each solid or liquid waste"
       record_type: "waste scales, bins, transfer notes, destruction and recovery records"
       raw_fields: "waste identity; process source; legal status; wet mass; dry solids where relevant; destination; date"
-      collection_method: "dedicated weighing or verified container count and average mass"
+      collection_method: "dedicated weighing or verified container count and average mass. sum separately by atomic waste and destination; normalize to process output"
       unit: "kg"
       frequency: "every batch or waste collection"
       temporal_coverage: "representative continuous 12-month period"
       site_scope: "all included lines and waste areas"
-      aggregation_rule: "sum separately by atomic waste and destination; normalize to process output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, transfer note, destination contract, classification record"
     - protocol_id: cp_effluent_monitoring
       process_id: "seafood_preparation_formulation_sanitation_wastewater"
       flow_role: "wastewater, sludge, and direct water emissions"
       record_type: "flow meter, composite samples, laboratory reports, sludge records"
       raw_fields: "wastewater source; volume or mass; sampling period; BOD; COD; total nitrogen; total phosphorus; TSS; oil and grease; sludge wet mass and dry solids"
-      collection_method: "flow-proportional composite sampling where practicable and accredited laboratory analysis"
+      collection_method: "flow-proportional composite sampling where practicable and accredited laboratory analysis. pair concentration with flow for the same period; calculate pollutant mass; normalize to reference flow"
       unit: "m3, kg, or mg/L"
       frequency: "continuous flow; pollutant sampling at permit or representative operating frequency"
       temporal_coverage: "same representative period as production"
       site_scope: "all included drains and treatment units; separate external-transfer and direct-discharge routes"
-      aggregation_rule: "pair concentration with flow for the same period; calculate pollutant mass; normalize to reference flow"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, chain of custody, laboratory accreditation, sampling plan, permit report"
     - protocol_id: cp_stack_emissions
       process_id: "cooking_preservation"
       flow_role: "direct combustion emissions"
       record_type: "continuous or periodic stack measurements, fuel records, equipment-specific factors"
       raw_fields: "pollutant; concentration; exhaust flow; operating time; fuel quantity; factor source; control efficiency"
-      collection_method: "direct measurement preferred; otherwise calculate from atomic fuel records and documented factors"
+      collection_method: "direct measurement preferred; otherwise calculate from atomic fuel records and documented factors. calculate each pollutant separately and normalize to treated meal output"
       unit: "kg"
       frequency: "continuous or permit test; calculate for each reporting period"
       temporal_coverage: "same period as fuel inventory"
       site_scope: "every included combustion unit"
-      aggregation_rule: "calculate each pollutant separately and normalize to treated meal output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration and test report or factor reference, fuel specification, calculation sheet"
   calculation_rules:
     - id: calc_reference_normalization
@@ -2031,6 +2031,15 @@ dataset_production:
       output: "product-attributed utility quantity"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and ingredients"
@@ -2147,19 +2156,19 @@ data_sources:
     used_for: "Functional-unit and reference-flow structure; system boundary; company-specific input, output, waste and direct-emission data; data quality; proxy disclosure; and multi-functionality hierarchy"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:60d01631c64778e61559dafa94a8c98490e22d2e6ac0853f9d1cf696c0801731"
+  source_sha256: "sha256:529b9d72a5a52ac6020d6684808fa0d7fc0d507065724a9206cb2d5f669669d5"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7695"
+    - unit_id: "normative_7715"
       family: "system_boundary"
       span:
         start:
-          offset: 7695
-          line: 65
+          offset: 7715
+          line: 67
           column: 1
         end:
-          offset: 10710
-          line: 85
+          offset: 10730
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_gate` | foreground manufacturing | Include all on-site activities from receipt of ingredients and packaging through the saleable packaged meal at the factory gate, including cold storage, formulation, thermal treatment, packaging, cooling or freezing, sanitation, waste handling, and on-site wastewater treatment when present. | `codex-cxc-52-2003`; `schmidt-rivera-azapagic-2019-ready-meals`; `us-epa-seafood-effluent-guidelines` |\n| `boundary_upstream_links` | purchased inputs | Link upstream datasets for every purchased seafood ingredient, other ingredient, utility, fuel, refrigerant, packaging component, cleaning chemical, and externally treated waste; do not replace these links with generic unrecorded cut-offs. | `eu-pef-2021-2279` |\n| `boundary_direct_emissions` | on-site emissions | Record all known direct emissions to air and water as separate elementary exchanges, using measurements or calculations from foreground activity records and documented emission factors. | `eu-pef-2021-2279`; `fao-fisheries-technical-paper-355` |\n| `boundary_downstream_modules` | distribution, retail, use, and end-of-life | Exclude downstream stages from the core factory-gate dataset; a study that adds them shall report them as separate modules and disclose transport, temperature control, reheating, food loss, and packaging end-of-life scenarios. | `schmidt-rivera-azapagic-2019-ready-meals` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased seafood and other ingredients are received at the meal-manufacturing facility in their documented raw, chilled, frozen, cooked, preserved, or otherwise pre-processed state, together with packaging and auxiliary materials. |\n| starting_condition_role | Factory-gate foreground starting point for preparation of a composite seafood dish or meal. |\n| product_classification_scope | Prepared dishes and meals characterized by fish, molluscs, crustaceans, or a declared combination; classification does not substitute for recipe and product-state qualifiers. |\n| recursive_input_rule | If a purchased input is itself a prepared seafood dish or meal in this category, record it once as an atomic purchased product input and link its supplier dataset; do not recursively reproduce its manufacturing inventory inside the receiving process. |\n| upstream_dataset_requirement | Require supplier-specific datasets where available for seafood species and origin, major ingredients, electricity, fuels, refrigerants, packaging components, and external waste treatment; disclose proxies and their geographic, temporal, and technological representativeness. |\n| disclosure | Declare the included facility operations, recipe, process route, storage state, package system, wastewater destination, waste destinations, allocation choices, upstream dataset substitutions, and any downstream modules added by the study. |\n\n"
       headings:
@@ -2178,12 +2187,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7695
-              line: 65
+              offset: 7715
+              line: 67
               column: 1
             end:
-              offset: 7716
-              line: 65
+              offset: 7736
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -2198,16 +2207,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_82389"
+    - unit_id: "normative_84728"
       family: "allocation"
       span:
         start:
-          offset: 82389
-          line: 1433
+          offset: 84728
+          line: 1553
           column: 1
         end:
-          offset: 84026
-          line: 1442
+          offset: 86365
+          line: 1562
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | shared manufacturing and support processes | Avoid allocation by submetering or subdividing storage, preparation, cooking, packaging, sanitation, and wastewater operations wherever practicable. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | residual shared utilities | When subdivision is not practicable, allocate a shared utility by a documented causal physical driver such as metered equipment time and load, occupied storage volume-time, treated wastewater volume and load, or packaging-machine throughput; use mass only when it represents the physical relationship. | `eu-pef-2021-2279`; `schmidt-rivera-azapagic-2019-ready-meals` |\n| `allocation_seafood_outputs` | seafood residues and recovered materials | Classify each outgoing material as co-product or waste from its actual legal and economic status. For a co-product, prefer subdivision or system expansion, then a documented physical relationship; use economic allocation only when no defensible physical relationship exists. Do not credit a waste destination as avoided production inside the factory-gate result unless an explicit system-expansion scenario is reported separately. | `eu-pef-2021-2279` |\n| `allocation_recipe_batches` | multi-product batches | Allocate shared batch inputs to saleable meal variants using measured recipe mass, actual yields, equipment occupancy, and rework transfers; disclose the rule and prohibit allocation to rejected product as if it were saleable output. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2226,12 +2235,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 82389
-              line: 1433
+              offset: 84728
+              line: 1553
               column: 1
             end:
-              offset: 82429
-              line: 1433
+              offset: 84768
+              line: 1553
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2246,16 +2255,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_95215"
+    - unit_id: "normative_98343"
       family: "validation"
       span:
         start:
-          offset: 95215
-          line: 1482
+          offset: 98343
+          line: 1603
           column: 1
         end:
-          offset: 97866
-          line: 1497
+          offset: 100994
+          line: 1618
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_scope` | product identity | Confirm that the product is a composite prepared dish or meal characterized by fish, molluscs, crustaceans, or a declared combination and is not an excluded single seafood product. | `codex-cxc-52-2003` |\n| `validate_reference_mass` | reference flow | Confirm that the reference amount is exactly 1 kg net saleable meal excluding packaging and that pack-count and fill-mass records reconcile to it. | `eu-pef-2021-2279` |\n| `validate_qualifiers` | reference flow metadata | Fail completeness if recipe, seafood species and origin, seafood input state, seafood fraction, preservation route, intended use, storage state, package system, net mass, production geography, or reporting period is missing. | `codex-cxc-52-2003` |\n| `validate_process_coverage` | foreground boundary | Confirm that every applicable process in the map has records and that omitted or not-applicable steps are justified for the declared route. | `codex-cxc-52-2003` |\n| `validate_atomic_inventory` | all exchanges | Reject combined ingredient, utility, packaging, refrigerant, waste, or emission rows; each selected flow shall represent one atomic exchange. | `eu-pef-2021-2279` |\n| `validate_recipe_and_yield` | material balance | Confirm recipe issue, ingredient inputs, intermediate transfers, saleable output, rework, seafood residues, food loss, wastewater, and inventory change reconcile within a site-defined documented tolerance. | `codex-cxc-52-2003` |\n| `validate_refrigerants` | refrigeration | Confirm the equipment register covers every included cold store, chiller, and freezer and that make-up and leakage are resolved to individual chemical components. | `eu-pef-2021-2279` |\n| `validate_emissions` | direct emissions | Confirm every known direct air and water emission is measured or calculated separately and that concentration, flow, fuel, and operating-period records are temporally aligned. | `eu-pef-2021-2279`; `fao-fisheries-technical-paper-355` |\n| `validate_allocation` | shared processes and co-products | Confirm subdivision was attempted first, the chosen allocation driver is causal and documented, seafood outputs are classified as co-product or waste, and sensitivity is disclosed when an economic fallback materially affects results. | `eu-pef-2021-2279` |\n| `validate_data_quality` | published foreground dataset | Confirm temporal, technological, and geographical representativeness, measurement quality, proxy disclosure, and completeness of known inputs and outputs are documented. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -2274,12 +2283,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 95215
-              line: 1482
+              offset: 98343
+              line: 1603
               column: 1
             end:
-              offset: 95237
-              line: 1482
+              offset: 98365
+              line: 1603
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2298,285 +2307,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 7789
-          line: 69
+          offset: 7809
+          line: 71
           column: 1
         end:
-          offset: 8244
-          line: 69
+          offset: 8264
+          line: 71
           column: 456
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 8245
-          line: 70
+          offset: 8265
+          line: 72
           column: 1
         end:
-          offset: 8556
-          line: 70
+          offset: 8576
+          line: 72
           column: 312
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 8557
-          line: 71
+          offset: 8577
+          line: 73
           column: 1
         end:
-          offset: 8854
-          line: 71
+          offset: 8874
+          line: 73
           column: 298
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_modules"
       identity_kind: "explicit"
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 8855
-          line: 72
+          offset: 8875
+          line: 74
           column: 1
         end:
-          offset: 9207
-          line: 72
+          offset: 9227
+          line: 74
           column: 353
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_82389"
+      unit_id: "normative_84728"
       source_span:
         start:
-          offset: 82502
-          line: 1437
+          offset: 84841
+          line: 1557
           column: 1
         end:
-          offset: 82751
-          line: 1437
+          offset: 85090
+          line: 1557
           column: 250
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_82389"
+      unit_id: "normative_84728"
       source_span:
         start:
-          offset: 82752
-          line: 1438
+          offset: 85091
+          line: 1558
           column: 1
         end:
-          offset: 83181
-          line: 1438
+          offset: 85520
+          line: 1558
           column: 430
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_seafood_outputs"
       identity_kind: "explicit"
-      unit_id: "normative_82389"
+      unit_id: "normative_84728"
       source_span:
         start:
-          offset: 83182
-          line: 1439
+          offset: 85521
+          line: 1559
           column: 1
         end:
-          offset: 83711
-          line: 1439
+          offset: 86050
+          line: 1559
           column: 530
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recipe_batches"
       identity_kind: "explicit"
-      unit_id: "normative_82389"
+      unit_id: "normative_84728"
       source_span:
         start:
-          offset: 83712
-          line: 1440
+          offset: 86051
+          line: 1560
           column: 1
         end:
-          offset: 84024
-          line: 1440
+          offset: 86363
+          line: 1560
           column: 313
     - pointer: "/validation_rules/0"
       rule_id: "validate_scope"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 95310
-          line: 1486
+          offset: 98438
+          line: 1607
           column: 1
         end:
-          offset: 95554
-          line: 1486
+          offset: 98682
+          line: 1607
           column: 245
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 95555
-          line: 1487
+          offset: 98683
+          line: 1608
           column: 1
         end:
-          offset: 95771
-          line: 1487
+          offset: 98899
+          line: 1608
           column: 217
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 95772
-          line: 1488
+          offset: 98900
+          line: 1609
           column: 1
         end:
-          offset: 96072
-          line: 1488
+          offset: 99200
+          line: 1609
           column: 301
     - pointer: "/validation_rules/3"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 96073
-          line: 1489
+          offset: 99201
+          line: 1610
           column: 1
         end:
-          offset: 96290
-          line: 1489
+          offset: 99418
+          line: 1610
           column: 218
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 96291
-          line: 1490
+          offset: 99419
+          line: 1611
           column: 1
         end:
-          offset: 96503
-          line: 1490
+          offset: 99631
+          line: 1611
           column: 213
     - pointer: "/validation_rules/5"
       rule_id: "validate_recipe_and_yield"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 96504
-          line: 1491
+          offset: 99632
+          line: 1612
           column: 1
         end:
-          offset: 96784
-          line: 1491
+          offset: 99912
+          line: 1612
           column: 281
     - pointer: "/validation_rules/6"
       rule_id: "validate_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 96785
-          line: 1492
+          offset: 99913
+          line: 1613
           column: 1
         end:
-          offset: 97014
-          line: 1492
+          offset: 100142
+          line: 1613
           column: 230
     - pointer: "/validation_rules/7"
       rule_id: "validate_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 97015
-          line: 1493
+          offset: 100143
+          line: 1614
           column: 1
         end:
-          offset: 97294
-          line: 1493
+          offset: 100422
+          line: 1614
           column: 280
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 97295
-          line: 1494
+          offset: 100423
+          line: 1615
           column: 1
         end:
-          offset: 97612
-          line: 1494
+          offset: 100740
+          line: 1615
           column: 318
     - pointer: "/validation_rules/9"
       rule_id: "validate_data_quality"
       identity_kind: "explicit"
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 97613
-          line: 1495
+          offset: 100741
+          line: 1616
           column: 1
         end:
-          offset: 97864
-          line: 1495
+          offset: 100992
+          line: 1616
           column: 252
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 7695
-          line: 65
+          offset: 7715
+          line: 67
           column: 1
         end:
-          offset: 7716
-          line: 65
+          offset: 7736
+          line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7695"
+      unit_id: "normative_7715"
       source_span:
         start:
-          offset: 9235
-          line: 76
+          offset: 9255
+          line: 78
           column: 1
         end:
-          offset: 10708
-          line: 83
+          offset: 10728
+          line: 85
           column: 256
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_82389"
+      unit_id: "normative_84728"
       source_span:
         start:
-          offset: 82389
-          line: 1433
+          offset: 84728
+          line: 1553
           column: 1
         end:
-          offset: 82429
-          line: 1433
+          offset: 84768
+          line: 1553
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_95215"
+      unit_id: "normative_98343"
       source_span:
         start:
-          offset: 95215
-          line: 1482
+          offset: 98343
+          line: 1603
           column: 1
         end:
-          offset: 95237
-          line: 1482
+          offset: 98365
+          line: 1603
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2585,5 +2594,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:60d01631c64778e61559dafa94a8c98490e22d2e6ac0853f9d1cf696c0801731"
-  generated_content_sha256: "sha256:ea7ede3262f8801c0182926dcad837099e54e9dbeacc41bfb7e7ff8b4080aab3"
+    sha256: "sha256:529b9d72a5a52ac6020d6684808fa0d7fc0d507065724a9206cb2d5f669669d5"
+  generated_content_sha256: "sha256:10057ea39fc701e73a7b2ba2a082571b70ee97c7ea54fcaf3da2a630bf6719b0"

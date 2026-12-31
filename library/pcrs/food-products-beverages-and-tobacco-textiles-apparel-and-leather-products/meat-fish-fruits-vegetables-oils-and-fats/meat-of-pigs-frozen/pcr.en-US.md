@@ -39,7 +39,7 @@ The PCR does not cover fresh or chilled pig meat sold without freezing, edible o
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Meat of pigs, frozen `e7b009bd-ea26-4617-9ccf-f14d12e2c0b6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Unfrozen edible pig meat crosses the foreground gate from the declared upstream slaughter and dressing system. Its state and upstream dataset determine whether upstream burdens are complete.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — unfrozen pig carcass or cut input; do not use the frozen reference-product UUID
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass received and accepted for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_received_meat`
@@ -120,12 +122,14 @@ Unfrozen edible pig meat crosses the foreground gate from the declared upstream 
 
 Record metered or otherwise reconciled water used for product-contact preparation, equipment cleaning, and sanitation attributable to this process.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — water supply product flow
 - Flow property / unit: Volume / m3
 - Amount rule: measured attributable water withdrawal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -150,12 +154,14 @@ Record metered or otherwise reconciled water used for product-contact preparatio
 
 Record the net mass of prepared pig meat transferred to the freezing operation, with the cut and bone status aligned to the reference product.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — prepared unfrozen pig meat intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured net transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -172,12 +178,14 @@ Record the net mass of prepared pig meat transferred to the freezing operation, 
 
 Record separately marketed edible or rendering-bound trimming outputs by destination and product role. Do not combine them with waste.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — trimming co-product by declared destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured net co-product mass by type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -196,12 +204,14 @@ Record separately marketed edible or rendering-bound trimming outputs by destina
 
 Record non-marketed tissue, contaminated material, and floor or screening solids sent to a declared treatment route.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — animal-tissue preparation waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance-reconciled waste mass by treatment route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_outputs`
@@ -218,12 +228,14 @@ Record non-marketed tissue, contaminated material, and floor or screening solids
 
 Record wastewater leaving the foreground process before any on-site or off-site treatment, avoiding double counting with water retained in product or collected solids.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — wastewater to declared treatment
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge or calculated water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
@@ -248,12 +260,14 @@ Record wastewater leaving the foreground process before any on-site or off-site 
 
 Record the net prepared-meat mass entering packaging and freezing. It shall reconcile with the transfer output from `meat_receipt_preparation`.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — prepared unfrozen pig meat intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured net transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -270,12 +284,14 @@ Record the net prepared-meat mass entering packaging and freezing. It shall reco
 
 Record dedicated electricity meters where available; otherwise allocate a reconciled facility meter to freezing using documented equipment runtime and power data.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — market electricity supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: measured or calculated electricity attributable to packaging and freezing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_energy_temperature`
@@ -292,12 +308,14 @@ Record dedicated electricity meters where available; otherwise allocate a reconc
 
 Record each refrigerant addition separately by chemical or blend designation and retain service records for the refrigeration system used by the lot.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — refrigerant product by declared chemical or blend
 - Flow property / unit: Mass / kg
 - Amount rule: measured refrigerant added during the reporting period and attributed to freezing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -314,12 +332,14 @@ Record each refrigerant addition separately by chemical or blend designation and
 
 Record primary, secondary, and tertiary packaging by material and net mass, separating reusable packaging from consumed packaging.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — packaging material by declared material
 - Flow property / unit: Mass / kg
 - Amount rule: purchased or issued packaging less documented returns and unused stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -344,12 +364,14 @@ Record primary, secondary, and tertiary packaging by material and net mass, sepa
 
 This is the only inventory row that uses the verified Tiangong reference-product flow UUID. Record net frozen pork mass at the freezing-operation exit on the declared mass basis.
 
+Output measurement — fixed reference amount of 1,000 kg net frozen pork. Source basis — 1,000 kg net frozen pork reference output.
+
 - Selected flow: Meat of pigs, frozen `e7b009bd-ea26-4617-9ccf-f14d12e2c0b6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg net frozen pork
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -359,12 +381,14 @@ This is the only inventory row that uses the verified Tiangong reference-product
 
 Record packaging material that does not become product packaging, separated by material and treatment route.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — packaging waste by declared material
 - Flow property / unit: Mass / kg
 - Amount rule: measured discarded packaging plus stock reconciliation losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -383,12 +407,14 @@ Record packaging material that does not become product packaging, separated by m
 
 Calculate releases separately for each refrigerant from the documented charge and service balance; do not report all make-up as an emission when recovery or inventory change is documented.
 
+Calculation — refrigerant mass-balance release calculated under `calc_refrigerant_release`. Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — elementary emission to air for declared refrigerant
 - Flow property / unit: Mass / kg
-- Amount rule: refrigerant mass-balance release calculated under `calc_refrigerant_release`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1000 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -411,12 +437,14 @@ Calculate releases separately for each refrigerant from the documented charge an
 
 Record the net mass transferred from freezing into frozen storage, including documented transfer losses but excluding packaging mass from the net product basis.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — internal frozen pork intermediate; do not duplicate the reference-product UUID as a purchased input
 - Flow property / unit: Mass / kg
 - Amount rule: measured net frozen pork transferred into storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch`
@@ -433,12 +461,14 @@ Record the net mass transferred from freezing into frozen storage, including doc
 
 Record electricity attributable to the declared storage duration and dispatch handling. Use dedicated metering or a documented load, volume, and time allocation from reconciled facility meters.
 
+Source basis — per 1,000 kg net frozen pork reference output and declared storage duration.
+
 - Selected flow: Unresolved — market electricity supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: measured or calculated storage and dispatch electricity for the declared lot and duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output and declared storage duration
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch`
@@ -463,12 +493,14 @@ Record electricity attributable to the declared storage duration and dispatch ha
 
 Record the dispatched net mass and confirm it represents the same lot, product qualifiers, and temperature specification as the reference flow.
 
+Source basis — 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — dispatch transfer of the reference frozen pork product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net dispatch mass normalized to 1,000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_dispatch`
@@ -479,12 +511,14 @@ Record the dispatched net mass and confirm it represents the same lot, product q
 
 Record damaged, thawed, rejected, or otherwise undispatched meat by fate and keep it distinct from marketed co-products.
 
+Source basis — per 1,000 kg net frozen pork reference output.
+
 - Selected flow: Unresolved — frozen meat loss to declared treatment
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass or inventory reconciliation difference after investigating unexplained loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen pork reference output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_dispatch`
@@ -510,17 +544,19 @@ Record damaged, thawed, rejected, or otherwise undispatched meat by fate and kee
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_received_meat` | `meat_receipt_preparation` | incoming unfrozen pig meat | weighbridge, platform-scale, receiving, and supplier records | lot_id; supplier; upstream_dataset_id; gross_mass; tare_mass; net_mass; temperature; carcass_or_cut_form; bone_status; acceptance_status | Calibrated scale reading reconciled to receiving documents | kg and °C | Each received lot | Complete representative production period, normally at least 12 consecutive months or all campaigns if seasonal | All facilities and suppliers represented by the dataset | Sum accepted net mass by compatible product qualifier; normalize with `calc_reference_normalization` | Scale calibration, tare method, receiving document, lot traceability, and upstream dataset match |
-| `cp_water_wastewater` | `meat_receipt_preparation` | preparation water and wastewater | meters, invoices, submeter estimates, and discharge records | meter_start; meter_end; water_source; attributable_share; discharge_volume; retained_water; cleaning_event; treatment_route | Dedicated meter preferred; otherwise reconcile facility water balance and documented allocation driver | m3 | Meter interval and each material cleaning campaign | Same period as production output | All preparation and sanitation operations in scope | Sum attributable withdrawal and discharge; separate sources and treatment routes; normalize with `calc_reference_normalization` | Meter calibration, invoices, allocation basis, water-balance reconciliation, and treatment records |
-| `cp_preparation_outputs` | `meat_receipt_preparation` | prepared meat, co-products, and solid waste | transfer scales, yield sheets, sales records, and waste manifests | lot_id; prepared_meat_mass; coproduct_type; coproduct_mass; coproduct_destination; waste_type; waste_mass; treatment_route | Calibrated mass records at each outgoing route | kg | Each lot or shift | Same period as received meat | All preparation lines in scope | Sum by output role and destination; reconcile with received mass under `calc_meat_mass_balance` | Scale calibration, signed transfer or sales record, waste manifest, and investigated reconciliation variance |
-| `cp_freezing_energy_temperature` | `freezing_packaging` | freezing electricity and time-temperature profile | electricity meters, equipment logs, and temperature records | meter_start; meter_end; equipment_id; rated_power; runtime; lot_id; product_start_temperature; product_end_temperature; setpoint; freezing_start; freezing_end | Dedicated meter plus product-temperature logger preferred; calculated equipment load only when meter separation is unavailable | kWh, °C, and h | Meter interval and each lot | Same period as frozen output | All freezing equipment and auxiliary loads in scope | Sum dedicated electricity; otherwise allocate reconciled electricity by documented equipment runtime and load; normalize with `calc_reference_normalization` | Meter calibration, logger calibration, equipment record, facility-bill reconciliation, and allocation calculation |
-| `cp_refrigerant_balance` | `freezing_packaging` | refrigerant make-up and release | refrigerant inventory and service records | refrigerant_id; system_id; opening_charge; additions; closing_charge; recovered_mass; returned_mass; service_date; operation_share | Refrigerant inventory and service-record mass balance by chemical or blend | kg | Each service event and reporting-period opening and close | Same period as freezing and storage output | All refrigeration circuits serving in-scope operations | Calculate release separately by refrigerant with `calc_refrigerant_release`; allocate shared systems using documented operation share | Service invoices, cylinder weights, technician records, charge inventory, and reconciliation review |
-| `cp_packaging_materials` | `freezing_packaging` | product packaging and packaging scrap | purchase, stock, issue, reuse, and waste records | material_id; opening_stock; receipts; closing_stock; returned_reuse; packaged_product_assignment; scrap_mass; treatment_route | Stock reconciliation supported by purchase, issue, and waste records | kg | Each stock period and material change | Same period as frozen output | All primary, secondary, and tertiary packaging in scope | Calculate consumed packaging by material; separate reusable returns and scrap; normalize with `calc_reference_normalization` | Supplier invoices, stock counts, material specification, reuse log, and waste manifest |
-| `cp_storage_dispatch` | `frozen_storage_dispatch` | stored and dispatched pork, storage electricity, temperature, duration, and losses | warehouse, dispatch, meter, and temperature records | lot_id; storage_entry_mass; dispatch_mass; entry_time; dispatch_time; storage_zone; setpoint; temperature_log; meter_start; meter_end; load_share; rejected_mass; loss_fate | Calibrated dispatch scales, continuous or representative temperature logger, and dedicated meter or reconciled load allocation | kg, kWh, °C, h, and d | Each lot; electricity meter interval; temperature at validated frequency | Same period as frozen output, including the full declared storage duration | All frozen rooms and dispatch handling in scope | Calculate storage duration per lot; allocate storage electricity by documented mass-time, pallet-space-time, or validated load share; reconcile output and losses; normalize with `calc_reference_normalization` | Scale, meter, and logger calibration; warehouse ledger; dispatch record; allocation calculation; loss investigation |
+| `cp_received_meat` | `meat_receipt_preparation` | incoming unfrozen pig meat | weighbridge, platform-scale, receiving, and supplier records | lot_id; supplier; upstream_dataset_id; gross_mass; tare_mass; net_mass; temperature; carcass_or_cut_form; bone_status; acceptance_status | Calibrated scale reading reconciled to receiving documents. Sum accepted net mass by compatible product qualifier; normalize with `calc_reference_normalization` | kg and °C | Each received lot | Complete representative production period, normally at least 12 consecutive months or all campaigns if seasonal | All facilities and suppliers represented by the dataset | per 1000 kg reference flow | Scale calibration, tare method, receiving document, lot traceability, and upstream dataset match |
+| `cp_water_wastewater` | `meat_receipt_preparation` | preparation water and wastewater | meters, invoices, submeter estimates, and discharge records | meter_start; meter_end; water_source; attributable_share; discharge_volume; retained_water; cleaning_event; treatment_route | Dedicated meter preferred; otherwise reconcile facility water balance and documented allocation driver. Sum attributable withdrawal and discharge; separate sources and treatment routes; normalize with `calc_reference_normalization` | m3 | Meter interval and each material cleaning campaign | Same period as production output | All preparation and sanitation operations in scope | per 1000 kg reference flow | Meter calibration, invoices, allocation basis, water-balance reconciliation, and treatment records |
+| `cp_preparation_outputs` | `meat_receipt_preparation` | prepared meat, co-products, and solid waste | transfer scales, yield sheets, sales records, and waste manifests | lot_id; prepared_meat_mass; coproduct_type; coproduct_mass; coproduct_destination; waste_type; waste_mass; treatment_route | Calibrated mass records at each outgoing route. Sum by output role and destination; reconcile with received mass under `calc_meat_mass_balance` | kg | Each lot or shift | Same period as received meat | All preparation lines in scope | per 1000 kg reference flow | Scale calibration, signed transfer or sales record, waste manifest, and investigated reconciliation variance |
+| `cp_freezing_energy_temperature` | `freezing_packaging` | freezing electricity and time-temperature profile | electricity meters, equipment logs, and temperature records | meter_start; meter_end; equipment_id; rated_power; runtime; lot_id; product_start_temperature; product_end_temperature; setpoint; freezing_start; freezing_end | Dedicated meter plus product-temperature logger preferred; calculated equipment load only when meter separation is unavailable. Sum dedicated electricity; otherwise allocate reconciled electricity by documented equipment runtime and load; normalize with `calc_reference_normalization` | kWh, °C, and h | Meter interval and each lot | Same period as frozen output | All freezing equipment and auxiliary loads in scope | per 1000 kg reference flow | Meter calibration, logger calibration, equipment record, facility-bill reconciliation, and allocation calculation |
+| `cp_refrigerant_balance` | `freezing_packaging` | refrigerant make-up and release | refrigerant inventory and service records | refrigerant_id; system_id; opening_charge; additions; closing_charge; recovered_mass; returned_mass; service_date; operation_share | Refrigerant inventory and service-record mass balance by chemical or blend. Calculate release separately by refrigerant with `calc_refrigerant_release`; allocate shared systems using documented operation share | kg | Each service event and reporting-period opening and close | Same period as freezing and storage output | All refrigeration circuits serving in-scope operations | per 1000 kg reference flow | Service invoices, cylinder weights, technician records, charge inventory, and reconciliation review |
+| `cp_packaging_materials` | `freezing_packaging` | product packaging and packaging scrap | purchase, stock, issue, reuse, and waste records | material_id; opening_stock; receipts; closing_stock; returned_reuse; packaged_product_assignment; scrap_mass; treatment_route | Stock reconciliation supported by purchase, issue, and waste records. Calculate consumed packaging by material; separate reusable returns and scrap; normalize with `calc_reference_normalization` | kg | Each stock period and material change | Same period as frozen output | All primary, secondary, and tertiary packaging in scope | per 1000 kg reference flow | Supplier invoices, stock counts, material specification, reuse log, and waste manifest |
+| `cp_storage_dispatch` | `frozen_storage_dispatch` | stored and dispatched pork, storage electricity, temperature, duration, and losses | warehouse, dispatch, meter, and temperature records | lot_id; storage_entry_mass; dispatch_mass; entry_time; dispatch_time; storage_zone; setpoint; temperature_log; meter_start; meter_end; load_share; rejected_mass; loss_fate | Calibrated dispatch scales, continuous or representative temperature logger, and dedicated meter or reconciled load allocation. Calculate storage duration per lot; allocate storage electricity by documented mass-time, pallet-space-time, or validated load share; reconcile output and losses; normalize with `calc_reference_normalization` | kg, kWh, °C, h, and d | Each lot; electricity meter interval; temperature at validated frequency | Same period as frozen output, including the full declared storage duration | All frozen rooms and dispatch handling in scope | per 1000 kg reference flow | Scale, meter, and logger calibration; warehouse ledger; dispatch record; allocation calculation; loss investigation |
 
 ### Calculation Rules
 

@@ -39,7 +39,7 @@ Cooking coconut milk and coconut cream, coconut water, fermented coconut product
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net product |
+| Reference amount | 1 |
 | Reference product flow | Coconut milk `683e1059-d269-4198-a67d-f306a86bcf8d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Cooking coconut milk and coconut cream, coconut water, fermented coconut product
 | Required qualifiers | received coconut material form; coconut origin and supplier scope; coconut-solids or fat specification; added-water and ingredient formulation; preservation treatment; shelf-stable or chilled state; package type and package mass; production geography; data period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record whole mature coconuts, separated kernel, or another declared coconut mate
 - Amount rule: measured accepted mass by receipt state, less separately recorded rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coconut_receipts`
@@ -127,7 +129,7 @@ Record potable water used to wash coconut material and to assist extraction, sep
 - Amount rule: metered or batch-measured water supplied to preparation and extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -150,7 +152,7 @@ Record metered or allocated electricity for cutting, grating, comminution, press
 - Amount rule: metered electricity or calculated share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -181,7 +183,7 @@ Record the measured mass and, where controlled, solids or fat content of filtere
 - Amount rule: measured transfer mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_yields`
@@ -198,7 +200,7 @@ Record each residue separately by physical state and destination; identify any s
 - Amount rule: measured residue mass by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -221,7 +223,7 @@ Record wastewater discharged to on-site or off-site treatment without subtractin
 - Amount rule: metered discharge or water-balance calculation by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -252,7 +254,7 @@ Record the filtered foreground extract or purchased coconut base by mass and dec
 - Amount rule: batch mass charged to formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batches`
@@ -267,7 +269,7 @@ Record water incorporated into the product separately from other water uses.
 - Amount rule: metered or batch-weighed formulation water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batches`
@@ -290,7 +292,7 @@ Record sweeteners, stabilizers, emulsifiers, flavours, micronutrients, and other
 - Amount rule: batch issue or weighment record for each ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batches`
@@ -305,7 +307,7 @@ Record electricity for mixing, pumping, homogenization, and intermediate holding
 - Amount rule: metered electricity or calculated share from equipment power and runtime
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -336,7 +338,7 @@ Record batch mass and the specification results used to release bulk product to 
 - Amount rule: measured bulk transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_yields`
@@ -353,7 +355,7 @@ Record spills, hold-up, sampling losses, and rejected bulk product by destinatio
 - Amount rule: measured or mass-balance-derived loss by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_yields`
@@ -384,7 +386,7 @@ Record the measured bulk product mass entering the declared heat, aseptic, or va
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_yields`
@@ -399,7 +401,7 @@ Record steam crossing the process boundary. The verified Tiangong flow below is 
 - Amount rule: steam-meter reading or condensate-corrected mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -414,7 +416,7 @@ Record hot water crossing the process boundary as a supplied product. Declare in
 - Amount rule: metered supply mass, excluding returned closed-loop water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -429,7 +431,7 @@ Record pipeline natural gas combusted on site for thermal treatment or hot-water
 - Amount rule: metered fuel mass, or metered volume converted with measured density and declared net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -444,7 +446,7 @@ Record diesel oil combusted on site for the actual boiler, heater, or backup hea
 - Amount rule: measured tank issue reconciled to opening and closing stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -459,7 +461,7 @@ Record LPG combusted on site only where it is the actual preservation or hot-wat
 - Amount rule: measured cylinder or bulk-tank issue reconciled to stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -474,7 +476,7 @@ Record electricity for pumps, thermal-treatment equipment, fillers, conveyors, c
 - Amount rule: submetered electricity or engineering allocation from equipment power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -489,7 +491,7 @@ Record container, closure, seal, label, carton, film, tray, and other packaging 
 - Amount rule: purchased or issued packaging mass less documented unused return, normalized by released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -515,12 +517,14 @@ Record container, closure, seal, label, carton, film, tray, and other packaging 
 
 This is the reference product after declared preservation, filling, integrity checks, and cooling or ambient conditioning required for release.
 
+Output measurement — fixed reference output of 1 kg net released product.
+
 - Selected flow: Coconut milk `683e1059-d269-4198-a67d-f306a86bcf8d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net released product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net coconut milk at the manufacturing-site gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -536,7 +540,7 @@ Record off-spec product, start-up and shutdown losses, damaged containers, and r
 - Amount rule: measured reject mass or count converted with verified item mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -561,7 +565,7 @@ Include only when refrigeration or chilled storage is site-controlled and leakag
 - Amount rule: calculated leakage from refrigerant purchase, service, recovery, and equipment inventory records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -582,7 +586,7 @@ Record potable or otherwise suitable water used for clean-in-place cycles, equip
 - Amount rule: metered or cycle-calculated attributable water use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -605,7 +609,7 @@ Record each detergent, alkali, acid, sanitizer, and other treatment chemical by 
 - Amount rule: purchase, issue, or dosing record normalized to released product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -620,7 +624,7 @@ Record electricity for pumps, heaters not captured as thermal energy, aeration, 
 - Amount rule: metered use or allocated equipment electricity from runtime records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -653,7 +657,7 @@ Record wastewater by destination and measured characteristics where required for
 - Amount rule: metered discharge or site water-balance calculation, avoiding double counting of process wastewater rows
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -676,7 +680,7 @@ Record dry or wet mass with moisture basis and destination when on-site wastewat
 - Amount rule: measured removal mass with declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -701,7 +705,7 @@ When treated effluent is discharged directly to the environment, report water an
 - Amount rule: measured discharge volume or mass and laboratory concentration converted to pollutant load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net coconut milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -718,20 +722,22 @@ When treated effluent is discharged directly to the environment, report water an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coconut_receipts` | `material_preparation_extraction` | coconut material and rejects | receiving and weighment records | date; supplier; origin; receipt state; accepted mass; reject mass; moisture or solids result when available | calibrated scale and receiving inspection | kg; mass fraction | every lot | representative continuous 12-month period or justified campaign | all supplying lots to the modelled line | sum accepted and rejected mass separately; normalize to released product | scale calibration; supplier specification; inspection record; sampling method |
-| `cp_water_records` | `material_preparation_extraction`; `formulation_homogenization` | washing, extraction, and formulation water | meter and batch records | meter start/end; batch volume or mass; use purpose; density assumption; potable-water evidence | dedicated meter or verified batch vessel | kg or m3 | each batch or daily | same period as product output | all relevant water points | separate product-incorporated, process, cleaning, cooling, and utility water before normalization | meter calibration; potable-water test; reconciliation to site water balance |
-| `cp_formulation_batches` | `formulation_homogenization` | coconut base, water, and ingredients | recipe, issue, and weighment records | batch id; ingredient id; supplier lot; charged mass; returned mass; solids or fat specification | calibrated scales and controlled recipe system | kg; mass fraction | every batch | same period as product output | all declared formulations | net charged mass by ingredient divided by released product | scale calibration; approved recipe; lot traceability; laboratory specification |
-| `cp_process_yields` | all production processes | intermediate transfers, product output, and loss | batch mass-balance records | input mass; transfer mass; released net product; hold-up; sampling; spill; reject; rework; inventory change | calibrated tanks or scales plus batch reconciliation | kg | every batch | same period as product output | all foreground production steps | reconcile inputs, outputs, inventory changes, losses, and residues without double counting | calibration; batch release record; documented reconciliation tolerance |
-| `cp_energy_records` | all production processes | electricity and thermal energy | utility meters, fuel invoices, and equipment runtime | carrier; meter start/end; purchased amount; equipment power; runtime; production quantity; recovered energy | submeters preferred; otherwise documented engineering calculation | kWh; MJ; carrier unit | batch, shift, or monthly | representative 12-month period or justified campaign | all foreground equipment and shared utilities | assign direct meters first; allocate shared use by causal runtime, throughput, or measured demand | meter calibration; invoice reconciliation; equipment specification; allocation rationale |
-| `cp_packaging_records` | `preservation_filling_packaging` | packaging inputs and rejects | bill of materials, issue, count, and reject records | component id; material; unit mass; issued count; returned count; rejected count; released units | verified item mass and inventory reconciliation | kg; item | each batch or production order | same period as product output | all primary and secondary packaging components | net issued mass by component divided by released product | supplier specification; item-mass check; inventory reconciliation |
-| `cp_residue_records` | `material_preparation_extraction` | coconut residues and destinations | weighbridge, bin, sales, and disposal records | residue type; wet mass; moisture basis; destination; revenue or internal use when relevant | calibrated scale and destination documentation | kg | each shipment or batch | same period as product output | all foreground residues | aggregate separately by residue state and destination | scale calibration; transfer note; moisture sampling; destination evidence |
-| `cp_cleaning_records` | `sanitation_wastewater` | cleaning water and chemicals | clean-in-place and sanitation logs | cycle id; equipment; water volume; chemical product; concentration; dose; start/end time; shared-line basis | automated cycle log or operator record with meter and dosing verification | kg; L; mass fraction | every cleaning cycle | same period as product output | all attributable production and shared sanitation cycles | assign dedicated cycles directly; allocate shared cycles using documented equipment surface, runtime, or throughput basis | meter and dosing calibration; sanitation release record; approved procedure |
-| `cp_wastewater_records` | `sanitation_wastewater` | wastewater, sludge, and direct effluent | discharge meters, laboratory reports, and treatment logs | flow; destination; sampling time; pollutant concentration; sludge mass; moisture; treatment chemical and energy references | calibrated flow meter, representative sampling, and laboratory analysis | kg; m3; mg/L; kg pollutant | continuous or each discharge; laboratory frequency per permit or control plan | same period as product output | all attributable discharge points and on-site treatment | calculate pollutant load as flow multiplied by concentration; avoid overlap between process rows and total discharge | meter calibration; chain of custody; laboratory method; permit report; mass-balance reconciliation |
-| `cp_refrigerant_records` | `preservation_filling_packaging` | refrigerant leakage | purchase, charge, recovery, service, and equipment inventory records | refrigerant identity; opening charge; added mass; recovered mass; closing charge; equipment scope | annual mass balance with service records | kg | each service event and annual reconciliation | representative 12-month period | all site-controlled equipment serving the product | attributable leakage divided by released product using documented equipment service share | service certificates; cylinder records; equipment inventory; reconciliation |
+| `cp_coconut_receipts` | `material_preparation_extraction` | coconut material and rejects | receiving and weighment records | date; supplier; origin; receipt state; accepted mass; reject mass; moisture or solids result when available | calibrated scale and receiving inspection. sum accepted and rejected mass separately; normalize to released product | kg; mass fraction | every lot | representative continuous 12-month period or justified campaign | all supplying lots to the modelled line | per 1 kg reference flow | scale calibration; supplier specification; inspection record; sampling method |
+| `cp_water_records` | `material_preparation_extraction`; `formulation_homogenization` | washing, extraction, and formulation water | meter and batch records | meter start/end; batch volume or mass; use purpose; density assumption; potable-water evidence | dedicated meter or verified batch vessel. separate product-incorporated, process, cleaning, cooling, and utility water before normalization | kg or m3 | each batch or daily | same period as product output | all relevant water points | per 1 kg reference flow | meter calibration; potable-water test; reconciliation to site water balance |
+| `cp_formulation_batches` | `formulation_homogenization` | coconut base, water, and ingredients | recipe, issue, and weighment records | batch id; ingredient id; supplier lot; charged mass; returned mass; solids or fat specification | calibrated scales and controlled recipe system. net charged mass by ingredient divided by released product | kg; mass fraction | every batch | same period as product output | all declared formulations | per 1 kg reference flow | scale calibration; approved recipe; lot traceability; laboratory specification |
+| `cp_process_yields` | all production processes | intermediate transfers, product output, and loss | batch mass-balance records | input mass; transfer mass; released net product; hold-up; sampling; spill; reject; rework; inventory change | calibrated tanks or scales plus batch reconciliation. reconcile inputs, outputs, inventory changes, losses, and residues without double counting | kg | every batch | same period as product output | all foreground production steps | per 1 kg reference flow | calibration; batch release record; documented reconciliation tolerance |
+| `cp_energy_records` | all production processes | electricity and thermal energy | utility meters, fuel invoices, and equipment runtime | carrier; meter start/end; purchased amount; equipment power; runtime; production quantity; recovered energy | submeters preferred; otherwise documented engineering calculation. assign direct meters first; allocate shared use by causal runtime, throughput, or measured demand | kWh; MJ; carrier unit | batch, shift, or monthly | representative 12-month period or justified campaign | all foreground equipment and shared utilities | per 1 kg reference flow | meter calibration; invoice reconciliation; equipment specification; allocation rationale |
+| `cp_packaging_records` | `preservation_filling_packaging` | packaging inputs and rejects | bill of materials, issue, count, and reject records | component id; material; unit mass; issued count; returned count; rejected count; released units | verified item mass and inventory reconciliation. net issued mass by component divided by released product | kg; item | each batch or production order | same period as product output | all primary and secondary packaging components | per 1 kg reference flow | supplier specification; item-mass check; inventory reconciliation |
+| `cp_residue_records` | `material_preparation_extraction` | coconut residues and destinations | weighbridge, bin, sales, and disposal records | residue type; wet mass; moisture basis; destination; revenue or internal use when relevant | calibrated scale and destination documentation. aggregate separately by residue state and destination | kg | each shipment or batch | same period as product output | all foreground residues | per 1 kg reference flow | scale calibration; transfer note; moisture sampling; destination evidence |
+| `cp_cleaning_records` | `sanitation_wastewater` | cleaning water and chemicals | clean-in-place and sanitation logs | cycle id; equipment; water volume; chemical product; concentration; dose; start/end time; shared-line basis | automated cycle log or operator record with meter and dosing verification. assign dedicated cycles directly; allocate shared cycles using documented equipment surface, runtime, or throughput basis | kg; L; mass fraction | every cleaning cycle | same period as product output | all attributable production and shared sanitation cycles | per 1 kg reference flow | meter and dosing calibration; sanitation release record; approved procedure |
+| `cp_wastewater_records` | `sanitation_wastewater` | wastewater, sludge, and direct effluent | discharge meters, laboratory reports, and treatment logs | flow; destination; sampling time; pollutant concentration; sludge mass; moisture; treatment chemical and energy references | calibrated flow meter, representative sampling, and laboratory analysis. calculate pollutant load as flow multiplied by concentration; avoid overlap between process rows and total discharge | kg; m3; mg/L; kg pollutant | continuous or each discharge; laboratory frequency per permit or control plan | same period as product output | all attributable discharge points and on-site treatment | per 1 kg reference flow | meter calibration; chain of custody; laboratory method; permit report; mass-balance reconciliation |
+| `cp_refrigerant_records` | `preservation_filling_packaging` | refrigerant leakage | purchase, charge, recovery, service, and equipment inventory records | refrigerant identity; opening charge; added mass; recovered mass; closing charge; equipment scope | annual mass balance with service records. attributable leakage divided by released product using documented equipment service share | kg | each service event and annual reconciliation | representative 12-month period | all site-controlled equipment serving the product | per 1 kg reference flow | service certificates; cylinder records; equipment inventory; reconciliation |
 
 ### Calculation Rules
 

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "declared species or species group, live/fresh/chilled state, wet or drained mass basis, harvest area, handling condition, packaging state, and gate"
   how_long_or_cycle: "one harvest trip, landing lot, handling lot, sales lot, or reporting period normalized to marketable jellyfish output"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "marketable_live_fresh_or_chilled_jellyfish"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "fishing or collection trip records, supplier harvest records, landing documents, permit or traceability evidence, packaging, ice, fuel, electricity, water, and delivery datasets where outside foreground control"
   disclosure: "disclose species or species group, harvest or collection area, gear or collection method, vessel or collector, landing site, live/fresh/chilled state, wet or drained mass basis, sorting and rejection, washing or live-holding water, temperature or ice use, holding duration, packaging state, intended use where known, declared gate, and unresolved Tiangong UUID substitutions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Jellyfish, live, fresh or chilled"
     uuid: "f60402c9-806e-430e-bc77-851e2ff4dc59"
@@ -162,14 +162,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Fuel, mass, energy, volume, item, or service quantity / L, kg, MJ, kWh, m3, item, or service unit"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured or allocated vessel fuel, gear use, collection inputs, onboard ice or water, and landing support by trip or lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_collection_and_landing_records
@@ -193,14 +193,14 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass, volume, or count / kg, m3, or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured rejected jellyfish, bycatch, non-target material, drainage or wastewater, residue mass, fate, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_residue_bycatch_and_discharge_records
@@ -225,14 +225,14 @@ process_inventory:
           flow_ref:
             uuid: "f60402c9-806e-430e-bc77-851e2ff4dc59"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — accepted landed jellyfish entering live, fresh, or chilled handling."
           amount:
             expression: "calculated accepted landed jellyfish after sorting, rejection, drainage, and lot identification"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "accepted landed jellyfish entering live, fresh, or chilled handling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_harvest_collection_and_landing_records
@@ -261,13 +261,13 @@ process_inventory:
           flow_ref:
             uuid: "f60402c9-806e-430e-bc77-851e2ff4dc59"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured accepted jellyfish entering sorting, washing, drainage, live holding, chilling, or packing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -291,13 +291,13 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass, volume, energy, or item count / kg, m3, kWh, or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured washing or live-holding water, ice, electricity, oxygen, packaging, chilling, container, and dispatch preparation quantities"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -321,13 +321,13 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass or volume / kg or m3"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured rejected jellyfish, drainage, wastewater, spent ice, packaging waste, residue mass, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -353,13 +353,13 @@ process_inventory:
           flow_ref:
             uuid: "f60402c9-806e-430e-bc77-851e2ff4dc59"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Output measurement — fixed reference output after declared sorting, drainage, chilling, packaging tare exclusion, and product-state normalization."
           amount:
-            expression: "fixed reference output after declared sorting, drainage, chilling, packaging tare exclusion, and product-state normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -388,13 +388,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Fuel, energy, mass, volume, or transport service / L, MJ, kWh, kg, m3, or tonne-km"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg delivered reference product or tonne-km."
           amount:
             expression: "include only when the declared reference flow is delivered beyond landing, dispatch, or packhouse gate; record distance, mode, load factor, live or chilled condition, and return logistics where relevant"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg delivered reference product or tonne-km"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -428,7 +428,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "delivered reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -471,60 +471,60 @@ dataset_production:
       flow_role: "harvest or collection, accepted landing, fuel, gear, landing inputs"
       record_type: "vessel log, collector log, landing note, catch ticket, fuel invoice, gear log, permit"
       raw_fields: "species, harvest area, gear, vessel or collector, trip, date, fuel, collection input, gross catch, rejected mass, accepted landed mass, landing site, intended use"
-      collection_method: "trip records, landing records, weigh tickets, and permit or traceability documents"
+      collection_method: "trip records, landing records, weigh tickets, and permit or traceability documents. reconcile catch plus purchases minus rejects and losses to accepted landed jellyfish; normalize to marketable output"
       unit: "kg, L, MJ, item, date, area"
       frequency: "each trip or landing lot"
       temporal_coverage: "full reporting period or declared season"
       site_scope: "vessel, collector, harvest area, landing site, or supplier"
-      aggregation_rule: "reconcile catch plus purchases minus rejects and losses to accepted landed jellyfish; normalize to marketable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "landing tickets, scale records, trip logs, permits, invoices, and operator sign-off"
     - protocol_id: cp_packout_product_state_and_mass_records
       process_id: "sorting_holding_chilling_and_packout"
       flow_role: "sorting, drainage, product state, marketable output"
       record_type: "sorting sheet, wash log, drainage record, temperature log, live-holding log, packout record, sales note"
       raw_fields: "accepted mass, product state, wet or drained basis, washing, drainage time, temperature, holding duration, rejected mass, marketable mass, package count, destination"
-      collection_method: "calibrated scales, handling logs, temperature records, packout records, and sales reconciliation"
+      collection_method: "calibrated scales, handling logs, temperature records, packout records, and sales reconciliation. reconcile accepted landed mass minus rejects, drainage, and handling losses to marketable output; normalize all flows to 1 kg reference product"
       unit: "kg, item, deg C, h, date"
       frequency: "each handling or packing lot"
       temporal_coverage: "full handling and dispatch period"
       site_scope: "landing site, holding unit, packhouse, dispatch gate"
-      aggregation_rule: "reconcile accepted landed mass minus rejects, drainage, and handling losses to marketable output; normalize all flows to 1 kg reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, temperature logs, packout sheets, sales records, and supervisor review"
     - protocol_id: cp_packaging_ice_chilling_and_dispatch_records
       process_id: "sorting_holding_chilling_and_packout"
       flow_role: "water, ice, electricity, packaging, live holding, chilling"
       record_type: "packaging invoice, ice log, water meter, electricity meter, temperature log, oxygen log, dispatch sheet"
       raw_fields: "packaging material, item count, tare, ice mass, water, electricity, oxygen, temperature, holding time, lot, destination"
-      collection_method: "invoices, meters, temperature records, and dispatch records"
+      collection_method: "invoices, meters, temperature records, and dispatch records. allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone"
       unit: "kg, item, m3, kWh, deg C, h"
       frequency: "each packing lot and monthly reconciliation"
       temporal_coverage: "handling and dispatch period"
       site_scope: "packhouse, live-holding unit, cold room, dispatch gate"
-      aggregation_rule: "allocate to product lots by measured lot, package count, product mass, holding time, or temperature-control zone"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices, meter readings, temperature logs, dispatch sheets, and operator review"
     - protocol_id: cp_reject_residue_bycatch_and_discharge_records
       process_id: "harvest_collection_and_landing_sorting_holding_chilling_and_packout"
       flow_role: "bycatch, rejected jellyfish, drainage, wastewater, residues, packaging waste"
       record_type: "reject log, bycatch record, wastewater record, disposal note, waste ticket"
       raw_fields: "date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment"
-      collection_method: "landing records, handling records, waste tickets, and discharge records"
+      collection_method: "landing records, handling records, waste tickets, and discharge records. sum by material and fate; reconcile to catch, accepted mass, marketable output, and disposal route"
       unit: "kg, m3, item, date"
       frequency: "each event and monthly reconciliation"
       temporal_coverage: "full reporting period or season"
       site_scope: "vessel, landing site, packhouse, discharge route, or waste route"
-      aggregation_rule: "sum by material and fate; reconcile to catch, accepted mass, marketable output, and disposal route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "reject logs, waste transfer notes, discharge records, and supervisor review"
     - protocol_id: cp_delivery_records
       process_id: "delivery_to_declared_gate"
       flow_role: "delivered product, transport energy, live or chilled delivery condition"
       record_type: "delivery note, transport invoice, fuel record, route plan, temperature or live-holding log"
       raw_fields: "origin, destination, distance, mode, load mass, fuel, electricity, ice, water, oxygen, temperature, live-holding duration, return logistics"
-      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation"
+      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant"
       unit: "kg, km, tonne-km, L, kWh, h, deg C"
       frequency: "each delivery route"
       temporal_coverage: "delivery period in declared scope"
       site_scope: "delivery route, vehicle, vessel, or carrier"
-      aggregation_rule: "calculate tonne-km and allocate fuel or service by load mass, distance, temperature zone, and return logistics where relevant"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "carrier invoice, route record, temperature log, and dispatch sign-off"
   calculation_rules:
     - id: normalize_to_reference_product
@@ -572,6 +572,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and harvest lot"
@@ -641,18 +658,18 @@ data_sources:
     used_for: "normalization, allocation, landing balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5724632a63296d0563b0b4a919639fc243642a679d67cab7d3c6ef8e5940f6af"
+  source_sha256: "sha256:e0dec45da1936e82b324b96874e3acba64ff0c1a8cb377932d30c2b69a63e375"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6923"
+    - unit_id: "normative_6925"
       family: "system_boundary"
       span:
         start:
-          offset: 6923
+          offset: 6925
           line: 65
           column: 1
         end:
-          offset: 9269
+          offset: 9271
           line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary covers foreground-controlled jellyfish harvest or collection to the declared landing, handling, dispatch, packhouse, or delivery gate:\n\n1. Fishing, harvesting, or collection, including vessel or collector activity, gear operation, catch handling, bycatch or non-target material handling, and onboard draining or sorting where performed.\n2. Landing, grading, washing where performed, live holding or chilled holding, drainage, rejection, residue handling, temperature control, icing, packaging, and declared gate release.\n3. Delivery to the declared gate when the reference flow is delivered product beyond landing, dispatch, or packhouse gate.\n\nCapital goods and long-lived vessels, gear, holding tanks, cold rooms, and infrastructure are included only when the declared data package scope requires them. Purchased ice, packaging, electricity, fuel, water, live-holding oxygen, and transport services require upstream datasets unless the same operator controls and reports their production in the foreground package.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | declared_jellyfish_harvest_or_collection_lot |\n| starting_condition_role | wild_aquatic_invertebrate_lot_identity_and_product_state |\n| product_classification_scope | current CPC 3.0 product category `04530`, `Jellyfish, live, fresh or chilled` |\n| recursive_input_rule | jellyfish harvested or collected as an input to live, fresh, or chilled market product are recorded as declared harvest or collection lots with area, gear, vessel or collector, species, product-state, and mass-basis disclosure, not recursively as finished reference product output |\n| upstream_dataset_requirement | fishing or collection trip records, supplier harvest records, landing documents, permit or traceability evidence, packaging, ice, fuel, electricity, water, and delivery datasets where outside foreground control |\n| disclosure | disclose species or species group, harvest or collection area, gear or collection method, vessel or collector, landing site, live/fresh/chilled state, wet or drained mass basis, sorting and rejection, washing or live-holding water, temperature or ice use, holding duration, packaging state, intended use where known, declared gate, and unresolved Tiangong UUID substitutions |\n\n"
@@ -672,11 +689,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6923
+              offset: 6925
               line: 65
               column: 1
             end:
-              offset: 6944
+              offset: 6946
               line: 65
               column: 22
           text: "## 5. System Boundary"
@@ -692,16 +709,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22424"
+    - unit_id: "normative_22738"
       family: "allocation"
       span:
         start:
-          offset: 22424
-          line: 330
+          offset: 22738
+          line: 346
           column: 1
         end:
-          offset: 24195
-          line: 339
+          offset: 24509
+          line: 355
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable live, fresh, or chilled jellyfish output | Treat the declared reference product as the single reference product unless rejected biomass, bycatch, or residues are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `bycatch_and_reject_handling` | bycatch, non-target material, rejected jellyfish, and residues | Do not allocate away bycatch, rejects, drainage, or residue by excluding them from the foreground package. Record fate and allocate only when a recovered co-product is documented. | bycatch mass, reject mass, drainage or wastewater, destination, disposal or recovery route | `brotz-pauly-jellyfish-fisheries-2017` |\n| `shared_trip_and_landing_allocation` | multi-species trips or shared landing services | Allocate shared vessel fuel, gear service, landing energy, water, ice, and packaging by direct measurement, trip log, catch mass, holding time, package count, or another declared physical driver before economic allocation. | trip records, landed mass by species, service logs, package counts, holding time, and allocation driver | `mass-balance-identity` |\n| `delivery_allocation` | mixed-product delivery | Allocate delivery fuel, ice, live-holding, refrigeration, and reusable packaging loads by product mass, package count, trip, temperature-control zone, or tonne-km as applicable. | dispatch records, package counts, load mass, distance, temperature condition, and return logistics | `codex-cxc-52-2003` |\n\n"
       headings:
@@ -720,12 +737,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22424
-              line: 330
+              offset: 22738
+              line: 346
               column: 1
             end:
-              offset: 22464
-              line: 330
+              offset: 22778
+              line: 346
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -740,16 +757,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31887"
+    - unit_id: "normative_33197"
       family: "validation"
       span:
         start:
-          offset: 31887
-          line: 370
+          offset: 33197
+          line: 388
           column: 1
         end:
-          offset: 33052
-          line: 380
+          offset: 34362
+          line: 398
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `f60402c9-806e-430e-bc77-851e2ff4dc59` unless a more specific Tiangong jellyfish product flow is documented. | error | Reference flow must use the jellyfish live, fresh, or chilled product identity or document a reviewed replacement. |\n| `val_product_state` | Product state is live, fresh, or chilled and excludes frozen, dried, salted, brined, alum-cured, prepared, preserved, or ornamental jellyfish. | error | Product state is outside the jellyfish live, fresh, or chilled PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as wet, drained, whole, bell, oral arm, ice-excluded, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -768,12 +785,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31887
-              line: 370
+              offset: 33197
+              line: 388
               column: 1
             end:
-              offset: 31909
-              line: 370
+              offset: 33219
+              line: 388
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -792,220 +809,220 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 7103
+          offset: 7105
           line: 69
           column: 1
         end:
-          offset: 7303
+          offset: 7305
           line: 69
           column: 201
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 7304
+          offset: 7306
           line: 70
           column: 1
         end:
-          offset: 7487
+          offset: 7489
           line: 70
           column: 184
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 7488
+          offset: 7490
           line: 71
           column: 1
         end:
-          offset: 7610
+          offset: 7612
           line: 71
           column: 123
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 7612
+          offset: 7614
           line: 73
           column: 1
         end:
-          offset: 7983
+          offset: 7985
           line: 73
           column: 372
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22424"
+      unit_id: "normative_22738"
       source_span:
         start:
-          offset: 22561
-          line: 334
+          offset: 22875
+          line: 350
           column: 1
         end:
-          offset: 22977
-          line: 334
+          offset: 23291
+          line: 350
           column: 417
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22424"
+      unit_id: "normative_22738"
       source_span:
         start:
-          offset: 22978
-          line: 335
+          offset: 23292
+          line: 351
           column: 1
         end:
-          offset: 23392
-          line: 335
+          offset: 23706
+          line: 351
           column: 415
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22424"
+      unit_id: "normative_22738"
       source_span:
         start:
-          offset: 23393
-          line: 336
+          offset: 23707
+          line: 352
           column: 1
         end:
-          offset: 23839
-          line: 336
+          offset: 24153
+          line: 352
           column: 447
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22424"
+      unit_id: "normative_22738"
       source_span:
         start:
-          offset: 23840
-          line: 337
+          offset: 24154
+          line: 353
           column: 1
         end:
-          offset: 24193
-          line: 337
+          offset: 24507
+          line: 353
           column: 354
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 31985
-          line: 374
+          offset: 33295
+          line: 392
           column: 1
         end:
-          offset: 32285
-          line: 374
+          offset: 33595
+          line: 392
           column: 301
     - pointer: "/validation_rules/1"
       rule_id: "val_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 32286
-          line: 375
+          offset: 33596
+          line: 393
           column: 1
         end:
-          offset: 32538
-          line: 375
+          offset: 33848
+          line: 393
           column: 253
     - pointer: "/validation_rules/2"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 32539
-          line: 376
+          offset: 33849
+          line: 394
           column: 1
         end:
-          offset: 32725
-          line: 376
+          offset: 34035
+          line: 394
           column: 187
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 32726
-          line: 377
+          offset: 34036
+          line: 395
           column: 1
         end:
-          offset: 32873
-          line: 377
+          offset: 34183
+          line: 395
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 32874
-          line: 378
+          offset: 34184
+          line: 396
           column: 1
         end:
-          offset: 33050
-          line: 378
+          offset: 34360
+          line: 396
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 6923
+          offset: 6925
           line: 65
           column: 1
         end:
-          offset: 6944
+          offset: 6946
           line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6923"
+      unit_id: "normative_6925"
       source_span:
         start:
-          offset: 8011
+          offset: 8013
           line: 77
           column: 1
         end:
-          offset: 9267
+          offset: 9269
           line: 84
           column: 392
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22424"
+      unit_id: "normative_22738"
       source_span:
         start:
-          offset: 22424
-          line: 330
+          offset: 22738
+          line: 346
           column: 1
         end:
-          offset: 22464
-          line: 330
+          offset: 22778
+          line: 346
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31887"
+      unit_id: "normative_33197"
       source_span:
         start:
-          offset: 31887
-          line: 370
+          offset: 33197
+          line: 388
           column: 1
         end:
-          offset: 31909
-          line: 370
+          offset: 33219
+          line: 388
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1014,5 +1031,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5724632a63296d0563b0b4a919639fc243642a679d67cab7d3c6ef8e5940f6af"
-  generated_content_sha256: "sha256:26830ad5522dd19787a9a22de3a06b9b56567f1e4a650cbca690ddebe8b2b359"
+    sha256: "sha256:e0dec45da1936e82b324b96874e3acba64ff0c1a8cb377932d30c2b69a63e375"
+  generated_content_sha256: "sha256:0699d949bd2055477fb6b552a2bcc63b7b005e2ee2a6858c912b6d77cc6be46c"

@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg"
   how_well: "declared species or commercial grade, natural animal origin, harvest area, collection method, wet or dry mass basis, cleaning/drying state, packaging state, and gate"
   how_long_or_cycle: "one harvest trip, collection lot, landing lot, handling lot, sales lot, or reporting period normalized to marketable sponge output"
-  reference_flow_link: "Reference amount and product flow below"
+  reference_flow_link: "marketable_natural_sponge"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -41,7 +41,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "fishing or collection trip records, supplier harvest records, landing documents, permit or traceability evidence, fuel, electricity, water, chemicals, packaging, and delivery datasets where outside foreground control"
   disclosure: "disclose species or commercial grade, harvest or collection area, collection method, diver or vessel, permit or access right, habitat or protected-area status where relevant, wet/dry/cleaned/dried basis, washing, trimming, drying or preservation route, rejects and residues, packaging state, declared gate, and unresolved Tiangong UUID substitutions"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Natural sponges of aquatic animal origin"
     uuid: "972e9d63-d123-4b6e-ad97-5b72d0735453"
@@ -152,14 +152,14 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Fuel, energy, mass, volume, item, time, or service quantity / L, kWh, MJ, kg, m3, item, h, or service unit"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured or allocated vessel fuel, air compression, diving service, gear use, collection inputs, and landing support by trip or lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_harvest_collection_and_landing_records
@@ -183,14 +183,14 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass, volume, or count / kg, m3, or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization."
           amount:
             expression: "measured rejected or damaged sponge, non-target material, residue mass, fate, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per harvest trip or landing lot and per 1,000 kg marketable reference product after normalization"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reject_residue_and_discharge_records
@@ -215,14 +215,14 @@ process_inventory:
           flow_ref:
             uuid: "972e9d63-d123-4b6e-ad97-5b72d0735453"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — accepted landed sponge entering primary preparation."
           amount:
             expression: "calculated accepted landed sponge after sorting, rejection, drainage, and lot identification"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "accepted landed sponge entering primary preparation"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_harvest_collection_and_landing_records
@@ -251,13 +251,13 @@ process_inventory:
           flow_ref:
             uuid: "972e9d63-d123-4b6e-ad97-5b72d0735453"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured accepted sponge entering washing, rinsing, trimming, drying, simple preservation, grading, or packing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -281,13 +281,13 @@ process_inventory:
           flow_ref:
             uuid: "ec205030-248c-496f-9cf2-06d9d26dc6ff"
           property_unit: "Mass, volume, energy, concentration, or item count / kg, L, m3, kWh, MJ, %, or item"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured washing water, cleaning or preservation chemicals, drying energy, electricity, packaging, storage, and dispatch preparation quantities"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -311,13 +311,13 @@ process_inventory:
           flow_ref:
             uuid: "725c8f6e-7975-4155-a250-1f95ef70c508"
           property_unit: "Mass or volume / kg, L, or m3"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg marketable reference product."
           amount:
             expression: "measured trimming residues, wash water, spent bath, wastewater, packaging waste, disposal route, recovery route, and receiving environment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg marketable reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -343,13 +343,13 @@ process_inventory:
           flow_ref:
             uuid: "972e9d63-d123-4b6e-ad97-5b72d0735453"
           property_unit: "Mass / kg"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Output measurement — fixed reference output after declared cleaning, trimming, drying, packaging tare exclusion, and product-state normalization."
           amount:
-            expression: "fixed reference output after declared cleaning, trimming, drying, packaging tare exclusion, and product-state normalization"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -378,13 +378,13 @@ process_inventory:
           flow_ref:
             uuid: "9d258d75-6792-4f1c-9856-81602ed8f816"
           property_unit: "Fuel, energy, mass, or transport service / L, MJ, kWh, kg, or tonne-km"
-          description: "This row records the selected exchange within the declared process and system boundary."
+          description: "This row records the selected exchange within the declared process and system boundary. Source basis — per 1,000 kg delivered reference product or tonne-km."
           amount:
             expression: "include only when the declared reference flow is delivered beyond landing, drying yard, dispatch, or packhouse gate; record distance, mode, load factor, moisture-protection condition, and return logistics where relevant"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg delivered reference product or tonne-km"
+              text: "per 1 kg reference flow"
               kind: "transport_service"
             evidence:
               kind: "collected_record"
@@ -418,7 +418,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "delivered reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -457,60 +457,60 @@ dataset_production:
       flow_role: "harvest or collection, accepted landing, fuel, diver, gear, landing inputs"
       record_type: "vessel log, diver log, collector log, landing note, catch ticket, fuel invoice, gear log, permit"
       raw_fields: "species or grade, harvest area, method, diver, vessel or collector, trip, date, fuel, air compression, gear, gross sponge, rejected mass, accepted landed mass, landing site, permit"
-      collection_method: "trip records, landing records, weigh tickets, diver logs, and permit or traceability documents"
+      collection_method: "trip records, landing records, weigh tickets, diver logs, and permit or traceability documents. reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output"
       unit: "kg, L, kWh, MJ, item, h, date, area"
       frequency: "each trip or landing lot"
       temporal_coverage: "full reporting period or declared season"
       site_scope: "diver, vessel, collector, harvest area, landing site, or supplier"
-      aggregation_rule: "reconcile collected mass plus purchases minus rejects and losses to accepted landed sponge; normalize to marketable output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "landing tickets, scale records, trip logs, diver logs, permits, invoices, and operator sign-off"
     - protocol_id: cp_preparation_product_state_and_mass_records
       process_id: "primary_preparation_drying_and_packout"
       flow_role: "cleaning, drying, trimming, product state, marketable output"
       record_type: "wash log, drying log, trimming record, grade sheet, packout record, sales note"
       raw_fields: "accepted mass, wet/dry/cleaned basis, washing, drying time, drying temperature where relevant, rejected mass, grade, marketable mass, package count, destination"
-      collection_method: "calibrated scales, handling logs, drying records, packout records, and sales reconciliation"
+      collection_method: "calibrated scales, handling logs, drying records, packout records, and sales reconciliation. reconcile accepted landed mass minus rejects, trimming, moisture loss, and handling losses to marketable output; normalize all flows to 1 kg reference product"
       unit: "kg, %, item, h, date"
       frequency: "each preparation or packing lot"
       temporal_coverage: "full handling and dispatch period"
       site_scope: "landing site, drying yard, packhouse, dispatch gate"
-      aggregation_rule: "reconcile accepted landed mass minus rejects, trimming, moisture loss, and handling losses to marketable output; normalize all flows to 1 kg reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, drying logs, packout sheets, sales records, and supervisor review"
     - protocol_id: cp_preparation_packaging_and_storage_records
       process_id: "primary_preparation_drying_and_packout"
       flow_role: "water, chemicals, electricity, drying fuel, packaging, storage"
       record_type: "water meter, chemical invoice, electricity meter, drying fuel record, packaging invoice, storage log, dispatch sheet"
       raw_fields: "water, chemical type, concentration, electricity, fuel, drying time, packaging material, item count, tare, lot, destination"
-      collection_method: "invoices, meters, drying logs, and dispatch records"
+      collection_method: "invoices, meters, drying logs, and dispatch records. allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count"
       unit: "kg, L, m3, kWh, MJ, %, item, h"
       frequency: "each preparation lot and monthly reconciliation"
       temporal_coverage: "handling, storage, and dispatch period"
       site_scope: "preparation site, drying yard, storage room, dispatch gate"
-      aggregation_rule: "allocate to product lots by measured lot, product mass, dry-mass output, drying time, or package count"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoices, meter readings, drying logs, dispatch sheets, and operator review"
     - protocol_id: cp_reject_residue_and_discharge_records
       process_id: "harvest_collection_and_landing_primary_preparation_drying_and_packout"
       flow_role: "damaged sponge, rejected sponge, trimming residue, wash water, wastewater, packaging waste"
       record_type: "reject log, residue record, wastewater record, disposal note, waste ticket"
       raw_fields: "date, species or material, count, mass, volume, cause, fate, disposal route, recovery route, receiving environment"
-      collection_method: "landing records, handling records, waste tickets, and discharge records"
+      collection_method: "landing records, handling records, waste tickets, and discharge records. sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route"
       unit: "kg, L, m3, item, date"
       frequency: "each event and monthly reconciliation"
       temporal_coverage: "full reporting period or season"
       site_scope: "vessel, landing site, preparation site, discharge route, or waste route"
-      aggregation_rule: "sum by material and fate; reconcile to collected mass, accepted mass, marketable output, and disposal route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "reject logs, waste transfer notes, discharge records, and supervisor review"
     - protocol_id: cp_delivery_records
       process_id: "delivery_to_declared_gate"
       flow_role: "delivered product, transport energy, moisture-protection condition"
       record_type: "delivery note, transport invoice, fuel record, route plan, storage or moisture log"
       raw_fields: "origin, destination, distance, mode, load mass, fuel, electricity, packaging support, moisture protection, return logistics"
-      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation"
+      collection_method: "carrier documents, vehicle logs, meter records, and dispatch reconciliation. calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant"
       unit: "kg, km, tonne-km, L, kWh, h"
       frequency: "each delivery route"
       temporal_coverage: "delivery period in declared scope"
       site_scope: "delivery route, vehicle, vessel, or carrier"
-      aggregation_rule: "calculate tonne-km and allocate fuel or service by load mass, distance, storage condition, and return logistics where relevant"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "carrier invoice, route record, storage log, and dispatch sign-off"
   calculation_rules:
     - id: normalize_to_reference_product
@@ -558,6 +558,23 @@ dataset_production:
       output: "tonne-km and delivered product inventory"
       source_ids:
         - mass-balance-identity
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_tonne_to_kg
+      applies_to: "Results per 1,000 kg of the same final product"
+      rule: "Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg."
+      inputs:
+        - "exchange per 1"
+        - "000 kg of final product"
+      output: "exchange per 1 kg of final product"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and harvest lot"
@@ -623,18 +640,18 @@ data_sources:
     used_for: "normalization, allocation, landing balance, yield, and delivery calculations"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fa64526d377116462e3d1c5c3b7a38ff7b83ddb385e602c06fc17840bb8c0877"
+  source_sha256: "sha256:b7e2736645c442295578c7f3589ee96643a5b3e9c98f95666d6b352da8298918"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6710"
+    - unit_id: "normative_6695"
       family: "system_boundary"
       span:
         start:
-          offset: 6710
+          offset: 6695
           line: 63
           column: 1
         end:
-          offset: 9053
+          offset: 9038
           line: 84
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary covers foreground-controlled sponge harvest or collection to the declared landing, drying, dispatch, packhouse, or delivery gate:\n\n1. Sponge harvesting or collection, including diver, vessel, hand, hook, trawl, or legal collection method, gear operation, access or permit compliance, and onboard handling.\n2. Landing, grading, washing, rinsing, draining, trimming, simple drying or preservation where the product remains a primary natural sponge, residue handling, packaging, storage, and declared gate release.\n3. Delivery to the declared gate when the reference flow is delivered product beyond landing, drying yard, dispatch, or packhouse gate.\n\nCapital goods and long-lived vessels, diving equipment, air compressors, gear, tanks, drying structures, and infrastructure are included only when the declared data package scope requires them. Purchased fuel, electricity, compressed air, water, cleaning chemicals, packaging, and transport services require upstream datasets unless the same operator controls and reports their production in the foreground package.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | declared_natural_sponge_harvest_or_collection_lot |\n| starting_condition_role | aquatic_animal_sponge_lot_identity_and_product_state |\n| product_classification_scope | current CPC 3.0 product category `04920`, `Natural sponges of aquatic animal origin` |\n| recursive_input_rule | natural sponge collected as an input to primary sponge product is recorded as a declared harvest or collection lot with area, method, species or grade, wet/dry basis, and gate disclosure, not recursively as finished reference product output |\n| upstream_dataset_requirement | fishing or collection trip records, supplier harvest records, landing documents, permit or traceability evidence, fuel, electricity, water, chemicals, packaging, and delivery datasets where outside foreground control |\n| disclosure | disclose species or commercial grade, harvest or collection area, collection method, diver or vessel, permit or access right, habitat or protected-area status where relevant, wet/dry/cleaned/dried basis, washing, trimming, drying or preservation route, rejects and residues, packaging state, declared gate, and unresolved Tiangong UUID substitutions |\n\n"
@@ -654,11 +671,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6710
+              offset: 6695
               line: 63
               column: 1
             end:
-              offset: 6731
+              offset: 6716
               line: 63
               column: 22
           text: "## 5. System Boundary"
@@ -674,16 +691,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_22361"
+    - unit_id: "normative_22658"
       family: "allocation"
       span:
         start:
-          offset: 22361
-          line: 328
+          offset: 22658
+          line: 344
           column: 1
         end:
-          offset: 23888
-          line: 336
+          offset: 24185
+          line: 352
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| allocation_id | Applies to | Rule | Required data | Source |\n| --- | --- | --- | --- | --- |\n| `single_reference_product_default` | marketable natural sponge output | Treat the declared reference product as the single reference product unless trimming residues, damaged sponge, or non-target material are intentionally recovered as co-products. | marketable mass, rejected mass, recovered co-product mass, destination, and revenue or physical relation where co-products are claimed | `mass-balance-identity` |\n| `habitat_and_reject_handling` | damaged sponge, non-target material, residues, and protected habitat disclosure | Do not allocate away rejected sponge, damaged material, or habitat disturbance by excluding them from the foreground package. Record fate and disclose bed or protected-area status where relevant. | damaged mass, reject mass, non-target material, harvest area, disposal or recovery route, permit, and habitat disclosure | `fao-sponge-production` |\n| `shared_trip_and_preparation_allocation` | multi-product trips or shared preparation services | Allocate shared vessel fuel, diving support, electricity, water, drying, storage, and packaging by direct measurement, trip log, accepted mass, dry-mass output, holding or drying time, package count, or another declared physical driver before economic allocation. | trip records, landed mass, accepted mass, dry mass, service logs, package counts, drying time, and allocation driver | `mass-balance-identity` |\n\n"
       headings:
@@ -702,12 +719,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 22361
-              line: 328
+              offset: 22658
+              line: 344
               column: 1
             end:
-              offset: 22401
-              line: 328
+              offset: 22698
+              line: 344
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -722,16 +739,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31664"
+    - unit_id: "normative_32957"
       family: "validation"
       span:
         start:
-          offset: 31664
-          line: 367
+          offset: 32957
+          line: 385
           column: 1
         end:
-          offset: 32817
-          line: 377
+          offset: 34110
+          line: 395
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule | Severity | Failure message |\n| --- | --- | --- | --- |\n| `val_reference_flow_uuid` | Reference product flow UUID equals `972e9d63-d123-4b6e-ad97-5b72d0735453` unless a more specific Tiangong natural sponge product flow is documented. | error | Reference flow must use the natural sponges of aquatic animal origin product identity or document a reviewed replacement. |\n| `val_natural_origin` | Product is natural aquatic animal sponge and not synthetic, plastic, shaped manufactured, chemically finished, or composite sponge article. | error | Product identity is outside the natural aquatic animal sponge PCR scope. |\n| `val_mass_basis` | Product mass basis is declared as wet, drained, cleaned, dried, or another stated basis. | error | Product mass basis is missing or ambiguous. |\n| `val_required_qualifiers` | Required qualifiers are present in metadata or process notes. | warning | Reference flow qualifiers are incomplete. |\n| `val_structured_sync` | `structured.yaml` is regenerated from the bilingual Markdown after edits. | error | Structured projection is out of sync with authored PCR Markdown. |\n\n"
       headings:
@@ -750,12 +767,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31664
-              line: 367
+              offset: 32957
+              line: 385
               column: 1
             end:
-              offset: 31686
-              line: 367
+              offset: 32979
+              line: 385
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -774,207 +791,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 6885
+          offset: 6870
           line: 67
           column: 1
         end:
-          offset: 7059
+          offset: 7044
           line: 67
           column: 175
     - pointer: "/system_boundary/rules/1"
       rule_id: "system_boundary_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 7060
+          offset: 7045
           line: 68
           column: 1
         end:
-          offset: 7265
+          offset: 7250
           line: 68
           column: 206
     - pointer: "/system_boundary/rules/2"
       rule_id: "system_boundary_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 7266
+          offset: 7251
           line: 69
           column: 1
         end:
-          offset: 7401
+          offset: 7386
           line: 69
           column: 136
     - pointer: "/system_boundary/rules/3"
       rule_id: "system_boundary_rule_4"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 7403
+          offset: 7388
           line: 71
           column: 1
         end:
-          offset: 7818
+          offset: 7803
           line: 71
           column: 416
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22361"
+      unit_id: "normative_22658"
       source_span:
         start:
-          offset: 22498
-          line: 332
+          offset: 22795
+          line: 348
           column: 1
         end:
-          offset: 22914
-          line: 332
+          offset: 23211
+          line: 348
           column: 417
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rule_2"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22361"
+      unit_id: "normative_22658"
       source_span:
         start:
-          offset: 22915
-          line: 333
+          offset: 23212
+          line: 349
           column: 1
         end:
-          offset: 23377
-          line: 333
+          offset: 23674
+          line: 349
           column: 463
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_rule_3"
       identity_kind: "snapshot_local"
-      unit_id: "normative_22361"
+      unit_id: "normative_22658"
       source_span:
         start:
-          offset: 23378
-          line: 334
+          offset: 23675
+          line: 350
           column: 1
         end:
-          offset: 23886
-          line: 334
+          offset: 24183
+          line: 350
           column: 509
     - pointer: "/validation_rules/0"
       rule_id: "val_reference_flow_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 31762
-          line: 371
+          offset: 33055
+          line: 389
           column: 1
         end:
-          offset: 32074
-          line: 371
+          offset: 33367
+          line: 389
           column: 313
     - pointer: "/validation_rules/1"
       rule_id: "val_natural_origin"
       identity_kind: "explicit"
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 32075
-          line: 372
+          offset: 33368
+          line: 390
           column: 1
         end:
-          offset: 32324
-          line: 372
+          offset: 33617
+          line: 390
           column: 250
     - pointer: "/validation_rules/2"
       rule_id: "val_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 32325
-          line: 373
+          offset: 33618
+          line: 391
           column: 1
         end:
-          offset: 32490
-          line: 373
+          offset: 33783
+          line: 391
           column: 166
     - pointer: "/validation_rules/3"
       rule_id: "val_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 32491
-          line: 374
+          offset: 33784
+          line: 392
           column: 1
         end:
-          offset: 32638
-          line: 374
+          offset: 33931
+          line: 392
           column: 148
     - pointer: "/validation_rules/4"
       rule_id: "val_structured_sync"
       identity_kind: "explicit"
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 32639
-          line: 375
+          offset: 33932
+          line: 393
           column: 1
         end:
-          offset: 32815
-          line: 375
+          offset: 34108
+          line: 393
           column: 177
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 6710
+          offset: 6695
           line: 63
           column: 1
         end:
-          offset: 6731
+          offset: 6716
           line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6710"
+      unit_id: "normative_6695"
       source_span:
         start:
-          offset: 7846
+          offset: 7831
           line: 75
           column: 1
         end:
-          offset: 9051
+          offset: 9036
           line: 82
           column: 367
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_22361"
+      unit_id: "normative_22658"
       source_span:
         start:
-          offset: 22361
-          line: 328
+          offset: 22658
+          line: 344
           column: 1
         end:
-          offset: 22401
-          line: 328
+          offset: 22698
+          line: 344
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31664"
+      unit_id: "normative_32957"
       source_span:
         start:
-          offset: 31664
-          line: 367
+          offset: 32957
+          line: 385
           column: 1
         end:
-          offset: 31686
-          line: 367
+          offset: 32979
+          line: 385
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -983,5 +1000,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fa64526d377116462e3d1c5c3b7a38ff7b83ddb385e602c06fc17840bb8c0877"
-  generated_content_sha256: "sha256:84e5e502a4db5508130142fee6034cedd2d022db1ed811df5e724e5cab9a5242"
+    sha256: "sha256:b7e2736645c442295578c7f3589ee96643a5b3e9c98f95666d6b352da8298918"
+  generated_content_sha256: "sha256:ac33439b4d54ec0fb98ebc8e8a8044f18271fcc303c69ad0d5871522a440c7b2"

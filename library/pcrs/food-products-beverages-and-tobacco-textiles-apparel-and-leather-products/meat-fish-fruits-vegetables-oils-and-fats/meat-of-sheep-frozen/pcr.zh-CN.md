@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格冷冻绵羊肉，不含包装 |
+| 参考数量 | 1 |
 | 参考产品流 | 冻藏的绵羊肉 `7a898ac1-b845-4943-bae3-94e7c24ae06d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 绵羊物种身份；胴体或分割形态；带骨或去骨状态；放行时冷冻状态；加工场址和地域；参考期；冻藏时长和条件；包装形式且包装不计入净质量；共产品状态和分配方法 |
 
 构建前景数据包时，每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。限定信息缺失时，参考流定义不完整。
+
+计量口径　1 kg 净合格冷冻绵羊肉，不含包装
 
 ## 4. 计量与单位规则
 
@@ -104,13 +106,15 @@ sync_with: pcr.en-US.md
 
 活羊在设施接收处跨越前景边界；养殖和入厂运输保留在关联上游数据集中。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：Live sheep
 - 流属性/单位：Mass / kg live weight
 - 数量规则：所代表接收批次中验收活羊的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -119,13 +123,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至接收与待宰的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -134,13 +140,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至接收与待宰的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -149,13 +157,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至接收与待宰的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -164,13 +174,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至接收与待宰的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -179,13 +191,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至接收与待宰的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -194,13 +208,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至接收与待宰的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -209,13 +225,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至接收与待宰的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -232,13 +250,15 @@ sync_with: pcr.en-US.md
 
 验收活羊经称重后作为一个内部产品流转入屠宰。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：Accepted live sheep
 - 流属性/单位：Mass / kg live weight
 - 数量规则：从待宰转入屠宰的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -249,13 +269,15 @@ sync_with: pcr.en-US.md
 
 到厂时确认死亡的绵羊与粪便和废水分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：Dead-on-arrival sheep
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的到厂死亡绵羊实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -264,13 +286,15 @@ sync_with: pcr.en-US.md
 
 从绵羊待宰区清除的粪便作为具体固体废物计量。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：Sheep manure from lairage
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的待宰区粪便实测或称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -279,13 +303,15 @@ sync_with: pcr.en-US.md
 
 待宰区冲洗废水与高有机负荷屠宰废水分别记录。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：Lairage wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：送往场内处理或场外去向的待宰区废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -296,13 +322,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据接收与待宰各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -311,13 +339,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -326,13 +356,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -341,13 +373,15 @@ sync_with: pcr.en-US.md
 
 接收与待宰燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 kg 转入屠宰的验收活羊。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入屠宰的验收活羊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_lairage_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -362,13 +396,15 @@ sync_with: pcr.en-US.md
 
 从待宰转入的验收活羊作为一个内部产品流进入屠宰过程。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Accepted live sheep
 - 流属性/单位：Mass / kg live weight
 - 数量规则：进入屠宰的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -377,13 +413,15 @@ sync_with: pcr.en-US.md
 
 屠宰使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至屠宰的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -392,13 +430,15 @@ sync_with: pcr.en-US.md
 
 屠宰使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至屠宰的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -407,13 +447,15 @@ sync_with: pcr.en-US.md
 
 屠宰使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至屠宰的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -422,13 +464,15 @@ sync_with: pcr.en-US.md
 
 屠宰设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至屠宰的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -437,13 +481,15 @@ sync_with: pcr.en-US.md
 
 屠宰直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至屠宰的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -452,13 +498,15 @@ sync_with: pcr.en-US.md
 
 屠宰设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至屠宰的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -467,13 +515,15 @@ sync_with: pcr.en-US.md
 
 屠宰使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至屠宰的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -490,13 +540,15 @@ sync_with: pcr.en-US.md
 
 转入胴体整理的绵羊净胴体与所有共产品和废物分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Dressed sheep carcass
 - 流属性/单位：Mass / kg
 - 数量规则：屠宰过程放行的净胴体实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -505,13 +557,15 @@ sync_with: pcr.en-US.md
 
 具有有记录产品状态和有益用途的绵羊血作为独立共产品计量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Sheep blood
 - 流属性/单位：Mass / kg
 - 数量规则：转入产品去向的回收绵羊血实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -520,13 +574,15 @@ sync_with: pcr.en-US.md
 
 具有有记录产品状态的生绵羊皮与废弃皮废物分别称量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Raw sheepskin
 - 流属性/单位：Mass / kg
 - 数量规则：转入产品去向的生绵羊皮实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -535,13 +591,15 @@ sync_with: pcr.en-US.md
 
 作为共产品放行的绵羊可食器官与参考肉和不可食器官分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Sheep edible organs
 - 流属性/单位：Mass / kg
 - 数量规则：转入产品去向的放行绵羊可食器官实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -552,13 +610,15 @@ sync_with: pcr.en-US.md
 
 无产品状态的绵羊血作为废物记录，不与回收血液合并。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Discarded sheep blood
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的废弃绵羊血实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -567,13 +627,15 @@ sync_with: pcr.en-US.md
 
 无产品状态的拒收绵羊皮与可销售生皮分别计量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Rejected sheepskin
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的拒收绵羊皮实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -582,13 +644,15 @@ sync_with: pcr.en-US.md
 
 绵羊不可食器官作为具体废物流称量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Inedible sheep organs
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的不可食器官实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -597,13 +661,15 @@ sync_with: pcr.en-US.md
 
 清除的绵羊胃内容物与肠内容物和废水分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Sheep stomach contents
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的胃内容物实测或容器称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -612,13 +678,15 @@ sync_with: pcr.en-US.md
 
 清除的绵羊肠内容物与胃内容物分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Sheep intestinal contents
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的肠内容物实测或容器称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -627,13 +695,15 @@ sync_with: pcr.en-US.md
 
 判废绵羊胴体与正常胴体输出和器官废物分别称量。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：Condemned sheep carcass
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的判废胴体实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -642,13 +712,15 @@ sync_with: pcr.en-US.md
 
 含血液和组织的屠宰废水与普通废水分别记录。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：High-organic-load slaughter wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：转入处理或场外去向的高有机负荷废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -659,13 +731,15 @@ sync_with: pcr.en-US.md
 
 屠宰所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据屠宰各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -674,13 +748,15 @@ sync_with: pcr.en-US.md
 
 屠宰燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -689,13 +765,15 @@ sync_with: pcr.en-US.md
 
 屠宰燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -704,13 +782,15 @@ sync_with: pcr.en-US.md
 
 屠宰燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 kg 转入整理的绵羊净胴体。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入整理的绵羊净胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -725,13 +805,15 @@ sync_with: pcr.en-US.md
 
 实测净胴体作为一个内部产品流进入整理与分割。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Dressed sheep carcass
 - 流属性/单位：Mass / kg
 - 数量规则：进入整理与分割的净胴体实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -740,13 +822,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至胴体整理与分割的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -755,13 +839,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至胴体整理与分割的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -770,13 +856,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至胴体整理与分割的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -785,13 +873,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至胴体整理与分割的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -800,13 +890,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至胴体整理与分割的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -815,13 +907,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至胴体整理与分割的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -830,13 +924,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至胴体整理与分割的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -853,13 +949,15 @@ sync_with: pcr.en-US.md
 
 冻结前的合格绵羊肉按所声明胴体或分割形态计量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Unfrozen sheep meat cuts
 - 流属性/单位：Mass / kg
 - 数量规则：转入预冷与冻结的净合格绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -868,13 +966,15 @@ sync_with: pcr.en-US.md
 
 具有有记录产品状态的分离绵羊脂肪作为独立共产品计量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Recovered sheep fat
 - 流属性/单位：Mass / kg
 - 数量规则：转入产品去向的回收绵羊脂肪实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -883,13 +983,15 @@ sync_with: pcr.en-US.md
 
 具有有记录产品状态的绵羊骨与废弃骨废物分别计量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Recovered sheep bones
 - 流属性/单位：Mass / kg
 - 数量规则：转入产品去向的回收绵羊骨实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -900,13 +1002,15 @@ sync_with: pcr.en-US.md
 
 无产品状态的绵羊脂肪作为废物记录，不与回收脂肪合并。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Discarded sheep fat
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的废弃绵羊脂肪实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -915,13 +1019,15 @@ sync_with: pcr.en-US.md
 
 无产品状态的绵羊骨与回收骨分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Discarded sheep bones
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的废弃绵羊骨实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -930,13 +1036,15 @@ sync_with: pcr.en-US.md
 
 冻结前拒收的未冷冻绵羊肉作为具体产品损失称量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Off-spec unfrozen sheep meat
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的不合格未冷冻绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -945,13 +1053,15 @@ sync_with: pcr.en-US.md
 
 整理和分割产生的非产品组织残渣与脂肪和骨分别计量。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Sheep meat trimming residue
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的修整残渣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -960,13 +1070,15 @@ sync_with: pcr.en-US.md
 
 整理和分割废水与高有机负荷屠宰废水分别记录。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：Carcass cutting wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：转入处理或场外去向的整理分割废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -977,13 +1089,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据胴体整理与分割各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -992,13 +1106,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1007,13 +1123,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1022,13 +1140,15 @@ sync_with: pcr.en-US.md
 
 胴体整理与分割燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 kg 转入冻结的合格未冷冻绵羊肉。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入冻结的合格未冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_dressing_cutting_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1043,13 +1163,15 @@ sync_with: pcr.en-US.md
 
 合格绵羊肉以所声明胴体或分割形态进入预冷与冻结。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：Unfrozen sheep meat cuts
 - 流属性/单位：Mass / kg
 - 数量规则：进入预冷与冻结的合格绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1058,13 +1180,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至预冷与冻结的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1073,13 +1197,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至预冷与冻结的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1088,13 +1214,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至预冷与冻结的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1103,13 +1231,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至预冷与冻结的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1118,13 +1248,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至预冷与冻结的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1133,13 +1265,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至预冷与冻结的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1148,13 +1282,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至预冷与冻结的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1163,13 +1299,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结的氨制冷剂补充与 R-134a 分别平衡。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算并分配至预冷与冻结的 R-717 净补充量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1178,13 +1316,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结的 R-134a 制冷剂补充与 R-717 分别平衡。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（R-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算并分配至预冷与冻结的 R-134a 净补充量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1201,13 +1341,15 @@ sync_with: pcr.en-US.md
 
 转入包装的冷冻绵羊肉在所声明冻结操作后计量。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：Frozen sheep meat intermediate
 - 流属性/单位：Mass / kg
 - 数量规则：转入包装的净合格冷冻绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`un-cpc-3-0`; `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1218,13 +1360,15 @@ sync_with: pcr.en-US.md
 
 冻结阶段除霜废水与清洗和屠宰废水分别记录。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：Freezing-system defrost wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：转入处理或场外去向的除霜废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1233,13 +1377,15 @@ sync_with: pcr.en-US.md
 
 包装前拒收的冷冻绵羊肉作为具体产品损失称量。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：Off-spec frozen sheep meat
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录去向的不合格冷冻绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1250,13 +1396,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结制冷系统未回收的 R-717 损失作为氨向空气排放报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据制冷剂质量平衡计算并分配至预冷与冻结的未回收 R-717 损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1265,13 +1413,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结制冷系统未回收的 R-134a 损失作为单独空气交换报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据制冷剂质量平衡计算并分配至预冷与冻结的未回收 R-134a 损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1280,13 +1430,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据预冷与冻结各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1295,13 +1447,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1310,13 +1464,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1325,13 +1481,15 @@ sync_with: pcr.en-US.md
 
 预冷与冻结燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 kg 转入包装的合格冷冻绵羊肉。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转入包装的合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1351,7 +1509,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装的冷冻绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1361,13 +1519,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至包装与冻藏的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1376,13 +1536,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至包装与冻藏的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1391,13 +1553,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至包装与冻藏的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1406,13 +1570,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至包装与冻藏的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1421,13 +1587,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至包装与冻藏的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1436,13 +1604,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至包装与冻藏的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1451,13 +1621,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至包装与冻藏的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1466,13 +1638,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏的氨制冷剂补充与 R-134a 分别平衡。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算并分配至包装与冻藏的 R-717 净补充量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1481,13 +1655,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏的 R-134a 制冷剂补充与 R-717 分别平衡。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（R-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：根据库存和维修记录计算并分配至包装与冻藏的 R-134a 净补充量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1501,7 +1677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至放行产品的 low-density polyethylene packaging film 实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1516,7 +1692,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至放行产品的 polyamide/polyethylene multilayer vacuum bag 实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1531,7 +1707,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至放行产品的 corrugated paperboard carton 实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1546,7 +1722,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至放行产品的 high-density polyethylene reusable crate 实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1561,7 +1737,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至放行产品的 wooden pallet 实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1579,12 +1755,14 @@ sync_with: pcr.en-US.md
 
 本卡是定量参考：设施门口放行的净合格冷冻绵羊肉，不含包装质量。
 
+产出计量　恰好 1 kg 放行的净合格冷冻绵羊肉；不含包装质量。
+
 - 选定流：冻藏的绵羊肉 `7a898ac1-b845-4943-bae3-94e7c24ae06d`
 - 流属性/单位：Mass / kg
-- 数量规则：恰好 1 kg 放行的净合格冷冻绵羊肉；不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个所声明参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1601,7 +1779,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的不合格已包装冷冻绵羊肉实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1616,7 +1794,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的废弃 low-density polyethylene packaging film 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1631,7 +1809,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的废弃 polyamide/polyethylene multilayer vacuum bag 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1646,7 +1824,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的废弃 corrugated paperboard carton 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1661,7 +1839,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的废弃 high-density polyethylene reusable crate 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1676,7 +1854,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录去向的废弃 wooden pallet 实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1691,7 +1869,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入处理或场外去向的包装区冲洗废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1706,7 +1884,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入处理或场外去向的冷库除霜废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage_release_records`
@@ -1718,13 +1896,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏制冷系统未回收的 R-717 损失作为氨向空气排放报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据制冷剂质量平衡计算并分配至包装与冻藏的未回收 R-717 损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1733,13 +1913,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏制冷系统未回收的 R-134a 损失作为单独空气交换报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据制冷剂质量平衡计算并分配至包装与冻藏的未回收 R-134a 损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1748,13 +1930,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据包装与冻藏各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1763,13 +1947,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1778,13 +1964,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1793,13 +1981,15 @@ sync_with: pcr.en-US.md
 
 包装与冻藏燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage_release_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1814,13 +2004,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至清洗与消毒的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1829,13 +2021,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至清洗与消毒的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1844,13 +2038,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至清洗与消毒的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1859,13 +2055,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至清洗与消毒的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1874,13 +2072,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至清洗与消毒的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1889,13 +2089,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至清洗与消毒的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1904,13 +2106,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至清洗与消毒的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -1924,7 +2128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用的 sodium hydroxide cleaning solution 实测质量减去有记录的未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1939,7 +2143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用的 nitric acid cleaning solution 实测质量减去有记录的未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1954,7 +2158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用的 sodium hypochlorite disinfectant 实测质量减去有记录的未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1969,7 +2173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用的 peracetic acid disinfectant 实测质量减去有记录的未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -1994,7 +2198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入处理或场外去向的卫生清洗废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2009,7 +2213,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往有记录废物去向的清洗残渣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_disinfection_records`
@@ -2021,13 +2225,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据清洗与消毒各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2036,13 +2242,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2051,13 +2259,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2066,13 +2276,15 @@ sync_with: pcr.en-US.md
 
 清洗与消毒燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 1 kg 放行的净合格冷冻绵羊肉。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行的净合格冷冻绵羊肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_disinfection_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2087,13 +2299,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理使用的电网电力与所有热能载体分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或按分表分配至场内废水处理的电网电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2102,13 +2316,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理使用的外购蒸汽与热水和燃料分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至场内废水处理的外购蒸汽实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2117,13 +2333,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理使用的外购热水与蒸汽分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：外购热水
 - 流属性/单位：Mass / kg
 - 数量规则：使用时分配至场内废水处理的外购热水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2132,13 +2350,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理设备使用的天然气与柴油和 LPG 分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用已记录热值约定，计量分配至场内废水处理的天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2147,13 +2367,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理直接运行设备使用的柴油单独记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：柴油燃料
 - 流属性/单位：Mass / kg
 - 数量规则：使用时计量或库存核对并分配至场内废水处理的柴油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2162,13 +2384,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理设备使用的 LPG 与天然气和柴油分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：使用时库存核对并分配至场内废水处理的 LPG 质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2177,13 +2401,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理使用的新鲜工艺水与内部回用水分别计量。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：分配至场内废水处理的新鲜工艺水实测取水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2192,13 +2418,15 @@ sync_with: pcr.en-US.md
 
 场内处理使用的三氯化铁溶液与聚合物絮凝剂分别记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：Ferric chloride solution
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：场内处理领用的三氯化铁溶液实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2207,13 +2435,15 @@ sync_with: pcr.en-US.md
 
 场内处理使用的聚丙烯酰胺絮凝剂作为一个特定化学品投入记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：聚丙烯酰胺絮凝剂
 - 流属性/单位：Mass / kg formulated product
 - 数量规则：场内处理领用的聚丙烯酰胺絮凝剂实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2224,13 +2454,15 @@ sync_with: pcr.en-US.md
 
 进入场内处理的普通废水与高有机负荷废水分别计量。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：Ordinary slaughterhouse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：进入场内处理的普通废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2239,13 +2471,15 @@ sync_with: pcr.en-US.md
 
 进入场内处理的高有机负荷废水与普通废水分别计量。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：High-organic-load slaughterhouse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：进入场内处理的高有机负荷废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2262,13 +2496,15 @@ sync_with: pcr.en-US.md
 
 场内处理设施流出的处理后废水在排放或场外转移前记录。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：Treated slaughterhouse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：场内处理设施流出的处理后废水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2277,13 +2513,15 @@ sync_with: pcr.en-US.md
 
 从场内废水处理中清除的污泥作为独立废物流称量。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：Slaughterhouse wastewater-treatment sludge
 - 流属性/单位：Mass / kg wet sludge
 - 数量规则：送往有记录去向的湿污泥实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2292,13 +2530,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理清除的筛渣与污泥分别称量。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：Slaughterhouse wastewater screenings
 - 流属性/单位：Mass / kg
 - 数量规则：送往有记录废物去向的筛渣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2309,13 +2549,15 @@ sync_with: pcr.en-US.md
 
 场内处理排放的 Chemical oxygen demand to water 作为独立水体交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放体积乘以匹配的 COD 浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2324,13 +2566,15 @@ sync_with: pcr.en-US.md
 
 场内处理排放的 Total nitrogen to water 作为独立水体交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：总氮，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放体积乘以匹配的总氮浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2339,13 +2583,15 @@ sync_with: pcr.en-US.md
 
 场内处理排放的 Total phosphorus to water 作为独立水体交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：总磷，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放体积乘以匹配的总磷浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2354,13 +2600,15 @@ sync_with: pcr.en-US.md
 
 场内处理排放的 Total suspended solids to water 作为独立水体交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：总悬浮固体，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放体积乘以匹配的总悬浮固体浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2369,13 +2617,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理所用燃料产生的化石二氧化碳作为单独空气交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据场内废水处理各燃料实测量及其有记录的碳含量或排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2384,13 +2634,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理燃料燃烧产生的氮氧化物与二氧化硫分别报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg NO2-equivalent
 - 数量规则：根据阶段燃料用量、设备记录和有记录 NOx 因子测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2399,13 +2651,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理燃料燃烧产生的二氧化硫与氮氧化物分别报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量、硫含量和设备记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2414,13 +2668,15 @@ sync_with: pcr.en-US.md
 
 场内废水处理燃料燃烧产生的细颗粒物作为粒径特定空气交换报告。
 
+原始记录基准　每 m3 场内处理废水。
+
 - 选定流：颗粒物（<2.5微米），排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：根据阶段燃料用量和设备特定记录测量或计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 场内处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_records`
 - 来源：`ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef`
@@ -2441,13 +2697,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_lairage_records` | `live_sheep_receiving_and_lairage` | 活羊；阶段公用工程；验收羊；到厂死亡羊；粪便；待宰区废水；直接空气排放 | 地磅或牲畜秤、接收日志、仪表、账单、库存记录及废物转移记录 | 时间戳；批次；供应商和来源；活重；验收状态；按精确载体记录的仪表或库存数量；水；输出质量或体积；去向；排放测量或因子 | 记录每次接收和每项精确交换，然后将验收活重与屠宰转移量核对 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每次接收和每个仪表期间 | 至少一个有代表性的连续 12 个月，或已披露较短季节期间的全部生产周期 | 每个纳入接收与待宰区 | 仅在同一场址和期间内聚合相同交换；拒收批次和去向分别保留 | 秤和仪表校准；供应商记录；账单；库存核对；签署废物转移记录 |
-| `cp_slaughter_records` | `slaughter_bleeding_skinning_evisceration` | 验收羊；阶段公用工程；胴体；血；绵羊皮；器官；消化道内容物；判废胴体；高负荷废水；直接空气排放 | 屠宰批次记录、校准秤、仪表、收集容器记录、实验室结果和废物转移记录 | 批次；投入活重；胴体质量；精确共产品或废物身份；质量；废水体积；去向；仪表或库存数量；排放基准 | 记录每个屠宰批次，并分别称量或计量每项具名输出和公用工程 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每个批次或生产班次 | 与参考产品输出相同期间 | 每条纳入屠宰线 | 按批次和报告期核对活重、胴体、共产品、废物和量化损失 | 秤和仪表校准；签署批次记录；检验或放行记录；去向证据；质量平衡工作表 |
-| `cp_dressing_cutting_records` | `carcass_dressing_and_cutting` | 胴体；阶段公用工程；肉分割品；脂肪；骨；修整料；不合格肉；废水；直接空气排放 | 分割批次记录、校准秤、仪表、产品放行和废物记录 | 批次；胴体投入；净肉输出；精确共产品或废物身份；质量；废水体积；去向；仪表或库存数量；排放基准 | 记录每个整理或分割批次，并保留带骨或去骨产品身份 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每个批次或班次 | 与参考产品输出相同期间 | 每条纳入整理和分割线 | 核对投入胴体质量与肉、共产品、废物及库存变化，不合并流身份 | 秤和仪表校准；分割规格；放行记录；废物记录；核对工作表 |
-| `cp_freezing_records` | `prechilling_and_freezing` | 未冷冻肉；阶段公用工程；R-717；R-134a；冷冻中间产品；除霜废水；不合格肉；直接排放 | 批次或连续线记录、能源表、制冷剂维修与库存记录、温度日志和秤 | 批次；投入和输出质量；开始和结束时间；所声明冷冻状态证据；电力及每种热能载体；制冷剂库存、采购、补充、回收和期末库存；废水；拒收 | 记录每个冻结批次或生产周期，并核对产品、能源、制冷剂和废水记录 | kg、kWh、MJ、m3 及有记录温度单位 | 每个批次或生产周期；制冷剂按每次维修事件 | 与参考产品输出相同期间 | 每个纳入预冷与冻结系统 | 每种能源载体和制冷剂分别记录；按物质计算制冷剂净损失；仅聚合相同合格产品形态 | 秤、仪表和温度传感器校准；维修证书；库存核对；批次放行 |
-| `cp_packaging_storage_release_records` | `packaging_frozen_storage_and_release` | 冷冻肉；每种精确包装产品；阶段公用工程；R-717；R-134a；参考产品；产品损失；每种包装废物；废水；直接排放 | 包装秤、包装领用记录、仓库移动、制冷剂记录、仪表和放行记录 | 批次；冷冻投入；包装净输出；精确包装身份和质量；退回和重复使用；废物质量；储存时长和条件；制冷剂字段；仪表数量；放行状态 | 记录每个批次至放行仓库数量，并从净产品质量中排除包装 | kg、kWh、MJ、m3 及有记录储存条件单位 | 每个批次及连续储存仪表 | 与参考产品输出相同期间 | 每条纳入包装线和场内冷库 | 净产品不含包装；每项产品、包装材料、废物和制冷剂身份分别保留 | 秤和仪表校准；包装规格；仓库核对；放行记录；制冷剂维修证据 |
-| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | 阶段公用工程；氢氧化钠；硝酸；次氯酸钠；过氧乙酸；卫生清洗废水；固体残渣；直接空气排放 | 卫生清洗计划、化学品领用记录、水和能源仪表、废水记录及残渣转移记录 | 服务过程；时间；精确化学品；配制产品质量和浓度；未用退回；水；能源载体；废水体积；残渣质量；去向；排放基准 | 记录每次卫生清洗事件，共享服务仅按有记录因果驱动分配 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每次卫生清洗事件和仪表期间 | 与参考产品输出相同期间 | 服务于纳入过程的全部卫生清洗 | 每种化学品和能源载体分别记录；不得重复计算内部回用水 | 化学品证书及领用核对；仪表校准；卫生验证；废水和废物记录 |
-| `cp_onsite_wastewater_records` | `onsite_wastewater_treatment` | 普通废水；高负荷废水；每种精确处理化学品；阶段公用工程；处理后废水；污泥；筛渣；空气和水体排放 | 进出水流量计、混合样、实验室报告、化学品领用、能源表、污泥秤及转移记录 | 日期和时间；进水类别和体积；化学品身份和数量；能源载体；出水体积；COD；总氮；总磷；悬浮固体；污泥和筛渣质量；去向；空气排放基准 | 将流量加权样品与排放体积匹配，并保持普通和高负荷进水分开 | kg、kWh、MJ、m3 及浓度单位 | 连续体积计量，并披露采样频率 | 与参考产品输出相同期间 | 每条纳入场内处理线和排放点 | 根据匹配体积和浓度分别计算每项水体污染物；分别核对污泥和筛渣 | 流量计和实验室 QA；采样计划；化学品领用；污泥秤；排放和转移记录 |
+| `cp_receiving_lairage_records` | `live_sheep_receiving_and_lairage` | 活羊；阶段公用工程；验收羊；到厂死亡羊；粪便；待宰区废水；直接空气排放 | 地磅或牲畜秤、接收日志、仪表、账单、库存记录及废物转移记录 | 时间戳；批次；供应商和来源；活重；验收状态；按精确载体记录的仪表或库存数量；水；输出质量或体积；去向；排放测量或因子 | 记录每次接收和每项精确交换，然后将验收活重与屠宰转移量核对。仅在同一场址和期间内聚合相同交换；拒收批次和去向分别保留 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每次接收和每个仪表期间 | 至少一个有代表性的连续 12 个月，或已披露较短季节期间的全部生产周期 | 每个纳入接收与待宰区 | 每 1 kg 参考流 | 秤和仪表校准；供应商记录；账单；库存核对；签署废物转移记录 |
+| `cp_slaughter_records` | `slaughter_bleeding_skinning_evisceration` | 验收羊；阶段公用工程；胴体；血；绵羊皮；器官；消化道内容物；判废胴体；高负荷废水；直接空气排放 | 屠宰批次记录、校准秤、仪表、收集容器记录、实验室结果和废物转移记录 | 批次；投入活重；胴体质量；精确共产品或废物身份；质量；废水体积；去向；仪表或库存数量；排放基准 | 记录每个屠宰批次，并分别称量或计量每项具名输出和公用工程。按批次和报告期核对活重、胴体、共产品、废物和量化损失 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每个批次或生产班次 | 与参考产品输出相同期间 | 每条纳入屠宰线 | 每 1 kg 参考流 | 秤和仪表校准；签署批次记录；检验或放行记录；去向证据；质量平衡工作表 |
+| `cp_dressing_cutting_records` | `carcass_dressing_and_cutting` | 胴体；阶段公用工程；肉分割品；脂肪；骨；修整料；不合格肉；废水；直接空气排放 | 分割批次记录、校准秤、仪表、产品放行和废物记录 | 批次；胴体投入；净肉输出；精确共产品或废物身份；质量；废水体积；去向；仪表或库存数量；排放基准 | 记录每个整理或分割批次，并保留带骨或去骨产品身份。核对投入胴体质量与肉、共产品、废物及库存变化，不合并流身份 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每个批次或班次 | 与参考产品输出相同期间 | 每条纳入整理和分割线 | 每 1 kg 参考流 | 秤和仪表校准；分割规格；放行记录；废物记录；核对工作表 |
+| `cp_freezing_records` | `prechilling_and_freezing` | 未冷冻肉；阶段公用工程；R-717；R-134a；冷冻中间产品；除霜废水；不合格肉；直接排放 | 批次或连续线记录、能源表、制冷剂维修与库存记录、温度日志和秤 | 批次；投入和输出质量；开始和结束时间；所声明冷冻状态证据；电力及每种热能载体；制冷剂库存、采购、补充、回收和期末库存；废水；拒收 | 记录每个冻结批次或生产周期，并核对产品、能源、制冷剂和废水记录。每种能源载体和制冷剂分别记录；按物质计算制冷剂净损失；仅聚合相同合格产品形态 | kg、kWh、MJ、m3 及有记录温度单位 | 每个批次或生产周期；制冷剂按每次维修事件 | 与参考产品输出相同期间 | 每个纳入预冷与冻结系统 | 每 1 kg 参考流 | 秤、仪表和温度传感器校准；维修证书；库存核对；批次放行 |
+| `cp_packaging_storage_release_records` | `packaging_frozen_storage_and_release` | 冷冻肉；每种精确包装产品；阶段公用工程；R-717；R-134a；参考产品；产品损失；每种包装废物；废水；直接排放 | 包装秤、包装领用记录、仓库移动、制冷剂记录、仪表和放行记录 | 批次；冷冻投入；包装净输出；精确包装身份和质量；退回和重复使用；废物质量；储存时长和条件；制冷剂字段；仪表数量；放行状态 | 记录每个批次至放行仓库数量，并从净产品质量中排除包装。净产品不含包装；每项产品、包装材料、废物和制冷剂身份分别保留 | kg、kWh、MJ、m3 及有记录储存条件单位 | 每个批次及连续储存仪表 | 与参考产品输出相同期间 | 每条纳入包装线和场内冷库 | 每 1 kg 参考流 | 秤和仪表校准；包装规格；仓库核对；放行记录；制冷剂维修证据 |
+| `cp_cleaning_disinfection_records` | `cleaning_and_disinfection` | 阶段公用工程；氢氧化钠；硝酸；次氯酸钠；过氧乙酸；卫生清洗废水；固体残渣；直接空气排放 | 卫生清洗计划、化学品领用记录、水和能源仪表、废水记录及残渣转移记录 | 服务过程；时间；精确化学品；配制产品质量和浓度；未用退回；水；能源载体；废水体积；残渣质量；去向；排放基准 | 记录每次卫生清洗事件，共享服务仅按有记录因果驱动分配。每种化学品和能源载体分别记录；不得重复计算内部回用水 | 按卡片规定采用 kg、kWh、MJ 或 m3 | 每次卫生清洗事件和仪表期间 | 与参考产品输出相同期间 | 服务于纳入过程的全部卫生清洗 | 每 1 kg 参考流 | 化学品证书及领用核对；仪表校准；卫生验证；废水和废物记录 |
+| `cp_onsite_wastewater_records` | `onsite_wastewater_treatment` | 普通废水；高负荷废水；每种精确处理化学品；阶段公用工程；处理后废水；污泥；筛渣；空气和水体排放 | 进出水流量计、混合样、实验室报告、化学品领用、能源表、污泥秤及转移记录 | 日期和时间；进水类别和体积；化学品身份和数量；能源载体；出水体积；COD；总氮；总磷；悬浮固体；污泥和筛渣质量；去向；空气排放基准 | 将流量加权样品与排放体积匹配，并保持普通和高负荷进水分开。根据匹配体积和浓度分别计算每项水体污染物；分别核对污泥和筛渣 | kg、kWh、MJ、m3 及浓度单位 | 连续体积计量，并披露采样频率 | 与参考产品输出相同期间 | 每条纳入场内处理线和排放点 | 每 1 kg 参考流 | 流量计和实验室 QA；采样计划；化学品领用；污泥秤；排放和转移记录 |
 
 ### 计算规则
 
@@ -2461,6 +2717,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | R-717 和 R-134a 系统 | 未回收损失 = 期初库存 + 采购 + 补充转入 - 回收量 - 期末库存 - 有记录转出；按物质分别计算 | 制冷剂库存和维修记录 | 按物质记录的 kg 补充和 kg 未回收排放 | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_wastewater_load` | 场内处理排放 | 污染物负荷 = 匹配的处理后废水体积 × 实测浓度；分别计算 COD、总氮、总磷和悬浮固体 | 排放体积；匹配浓度；采样期间 | 每项具名水体排放的 kg | `ec-jrc-sa-bref-2024`; `eu-recommendation-2021-2279-pef` |
 | `calc_coproduct_allocation` | 剩余共享负荷 | 输出 i 的分配负荷 = 剩余共享负荷 × 输出 i 的已披露分配因子；所分配输出的因子之和应为一 | 剩余负荷；产品数量；物理关系或经济价值；参考期 | 分配后的剩余负荷和敏感性结果 | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

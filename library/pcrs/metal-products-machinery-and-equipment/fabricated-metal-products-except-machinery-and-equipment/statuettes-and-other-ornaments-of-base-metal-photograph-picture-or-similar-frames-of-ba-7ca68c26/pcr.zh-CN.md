@@ -31,7 +31,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 未包装成品净质量 |
 | How well | 符合已声明规格和质量等级的可销售产品 |
 | How long or cycle | 报告期产品组合；使用寿命不在本边界内 |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -86,13 +86,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：碳钢板
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：铝板材 `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：黄铜板带 `fff74890-cdbb-4184-84cc-b2d90582b28f`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -131,13 +137,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：净热值 / MJ
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -150,13 +158,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：成形贱金属板材构件
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -169,13 +179,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：工业后钢废料 `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -184,13 +196,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：铝废料 `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -199,13 +213,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：黄铜废料
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -220,13 +236,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：锌合金锭
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -235,13 +253,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：净热值 / MJ
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -250,13 +270,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：体积 / m3
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -269,13 +291,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：铸造贱金属构件
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -288,13 +312,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：锌废料 `b1629e09-83ea-4027-aab4-3a02406fac02`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -307,13 +333,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -328,13 +356,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：成形贱金属构件
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -343,13 +373,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：净热值 / MJ
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -358,13 +390,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -373,13 +407,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -388,13 +424,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：粉末涂层 `0c581697-0eed-4b86-a070-b94966eb7344`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -407,13 +445,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：表面处理后贱金属构件
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -426,13 +466,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：粉末涂装废弃物 `9aa53a82-5462-400e-9096-efab7718201f`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -441,13 +483,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：废碱液 `ce738ef0-a711-4650-a38b-34479efd7559`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -462,13 +506,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：表面处理后贱金属构件
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -477,13 +523,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：银镜 `649a8d8c-ee6e-466e-8252-3a4bb54e6fa9`
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -492,13 +540,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输入交换。
 
+原始记录基准　1 kg 过程输出。
+
 - 选定流：电力 `67b723a9-6f63-4802-adca-b52ce7967d47`
 - 流属性/单位：净热值 / MJ
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：先按每千克工序产出计量，再按第 8 节用实际工序产量及成品净质量折算到每千克成品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -511,13 +561,15 @@ sync_with: pcr.en-US.md
 
 从场址记录计量的原子输出交换。
 
+产出计量　计量后归一化至 1 kg 过程输出。原始记录基准　1 kg 过程输出。
+
 - 选定流：CPC 42996 贱金属装饰品、框架或镜子
 - 流属性/单位：质量 / kg
-- 数量规则：计量后归一化至 1 kg 过程输出。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：cp_exchange_records
 - 来源：
@@ -532,7 +584,7 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_exchange_records | all | 每个原子交换 | 仪表、秤、发票、批次或废物联单 | 数值、单位、日期、过程、产品、路线、记录号 | 直接读数与采购、库存变化、产量及发运核对 | 流单位 | 每批或每月 | 有代表性的连续 12 个月 | 所有纳入产线 | 各流求和/合格过程输出质量 | 校准、原始记录、核对和差异审查 |
+| cp_exchange_records | all | 每个原子交换 | 仪表、秤、发票、批次或废物联单 | 数值、单位、日期、过程、产品、路线、记录号 | 直接读数与采购、库存变化、产量及发运核对。各流求和/合格过程输出质量 | 流单位 | 每批或每月 | 有代表性的连续 12 个月 | 所有纳入产线 | 每 1 kg 参考流 | 校准、原始记录、核对和差异审查 |
 
 ### 计算规则
 
@@ -540,6 +592,7 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- | --- | --- |
 | calc_normalize | 每个流 | 报告期交换量/合格过程输出质量 | 交换量；输出质量 | 每 kg 输出的数量 |  |
 | calc_balance | 每个过程 | 金属输入=产品金属+废料+实测损失，并校正库存变化 | 质量记录 | 差额 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂大门处 1 kg 净豆奶，不含一级、二级和三级包装质量 |
 | How well | 满足已声明产品规格及适用的组成、质量和微生物要求；前景数据包记录实际组成和符合性证据，但不作认证声称 |
 | How long or cycle | 在工厂大门放行时结束的一个生产批次或明确汇总的生产期间；不指定使用阶段寿命 |
-| reference_flow_link | 1 kg 净合格成品豆奶输出等于 1 kg 参考产品流 |
+| reference_flow_link | `finished_soy_milk_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净成品豆奶 |
+| 参考数量 | 1 |
 | 参考产品流 | 豆浆 `b0bd96e4-7b19-4d9c-8d80-ea47b97bbde3` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | Codex 产品亚型；按已声明分析基准的蛋白质含量；大豆投入形态及物种或来源描述；配方和可选配料；加糖或调味状态；热处理路线；包装形式和标称灌装规格；产品净质量；储存条件；生产地域；生产期间或批次；可销售共产品的分配处理 |
 
 构建前景数据包时，`必需限定信息` 中的内容必须在数据集元数据、过程说明、参考流备注、产品描述或等效数据包字段中声明。缺少必需限定信息的数据包，其参考流定义不完整。
+
+产品及交付条件　1 kg 净合格成品豆奶输出等于 1 kg 参考产品流
+
+计量口径　1 kg 净成品豆奶
 
 ## 4. 计量与单位规则
 
@@ -111,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由接收记录计量的已接受转入数量，仅按有记录的库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -130,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量，或由已核验准备记录计算的批次平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_mass_balance`
@@ -146,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量容器或发运质量并扣除皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_records`
@@ -162,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放，或根据监测排气活动和有记录因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -182,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 `prepared_soy_material` 的计量批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
@@ -196,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量批次或专用水表消耗；若报告质量，须记录密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -211,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量消耗，或根据采集的运行数据和有记录的换算因子进行工程计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -229,7 +233,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量，并与投入水、大豆材料、分离固形物和损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
@@ -243,7 +247,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发运或转移质量，并附水分或干物质结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_records`
@@ -260,7 +264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量容器或发运质量并扣除皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_records`
@@ -277,7 +281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各报告物质按排放体积乘以实测浓度，并保留采样与平均基准
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -298,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量批次领用和转入数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_batch_records`
@@ -312,7 +316,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量批次加入量；需要换算时保留密度和温度基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_batch_records`
@@ -327,7 +331,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由配方和库存记录计量的批次领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_batch_records`
@@ -346,7 +350,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量批次转移量，并与配方投入、样品、返工和损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_batch_records`
@@ -362,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量拒收或发运质量，排除可证明已返回同一产品批次的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_records`
@@ -384,7 +388,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 `formulated_soy_beverage` 的计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -398,7 +402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量消耗，或根据采集的运行时间、负荷、流量和有记录换算因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -416,7 +420,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移质量，并与处理进料、滞留产品、样品、返工和损失核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_records`
@@ -432,7 +436,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按事件和去向计量或由质量平衡推导
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_mass_balance`
@@ -449,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放，或根据采集的燃料、制冷剂和运行记录及有记录因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -469,7 +473,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 `treated_soy_milk` 的计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release_records`
@@ -483,7 +487,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用量减去已核验退库量，并与包装单位和包装废料核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -498,7 +502,7 @@ sync_with: pcr.en-US.md
 - 数量规则：专用电表读数，或依据设备负荷与运行时间的有记录分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -511,12 +515,14 @@ sync_with: pcr.en-US.md
 
 本行为定量参考输出。仅计入已放行的合格净饮料质量，排除包装、仍在系统内的返工、留样、拒收品和未发运损失。
 
+产出计量　采集的工厂大门放行质量归一化后固定为 1 kg 参考数量。
+
 - 选定流：豆浆 `b0bd96e4-7b19-4d9c-8d80-ea47b97bbde3`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：采集的工厂大门放行质量归一化后固定为 1 kg 参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂大门处 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`unsd-cpc-3-2025`; `codex-cxs-322r-2015`
@@ -532,7 +538,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量收集或发运质量，并与包装领用量和包装单位核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_records`
@@ -546,7 +552,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量不合格单位及其净含量，加上单独计量的散装损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release_records`
@@ -568,7 +574,7 @@ sync_with: pcr.en-US.md
 - 数量规则：专用水表、CIP 批次体积，或依据已核对场址水平衡进行的有记录分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -583,7 +589,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量领用量或采购与库存平衡，排除退回的未使用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_records`
@@ -598,7 +604,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量支持过程消耗，或依据运行记录进行有记录分配，并排除已在其他过程分配的能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -616,7 +622,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量回收数量，并链接到接收批次或回用罐
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_records`
@@ -633,7 +639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测排放体积，并与水投入、产品带入水、回用、蒸发和其他输出核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -648,7 +654,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发运或容器质量，扣除皮重并保留水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_waste_records`
@@ -664,7 +670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各物质按监测排放体积乘以代表性实测浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净合格豆奶
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -683,22 +689,24 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `soy_receiving_preparation` | 收到的大豆和其他材料 | 地磅、接收、发票、规格和库存记录 | 供应商；批次；材料形态；接受和拒收质量；适用时的水分或固形物基准；期初期末库存；规格 | 按材料和批次核对接收、领用、退回和库存变化 | kg | 每次接收和库存期间 | 与参考输出相同的生产期间，包括期初期末库存 | 为已声明前景场址供料的全部设施和仓库 | 接受投入 = 接收 + 期初库存 − 期末库存 − 有记录退回；按参考输出归一化 | 校准秤记录；供应商规格；批次追溯；库存核对 |
-| `cp_batch_mass_balance` | `soy_receiving_preparation`; `aqueous_extraction_separation`; `homogenisation_heat_treatment` | 中间转移和损失 | 批次表、罐液位、在线仪表、秤和损失事件记录 | 批次 id；投入和输出质量；罐底存量；样品；泄漏；拒收；返工；水分或固形物；时间戳 | 跨转移点核对各关联批次并保留无法解释差额 | kg | 每批次或生产运行 | 数据集所代表的全部批次 | 已声明场址和纳入生产线 | 仅在批次核对后汇总；期间合计除以净合格输出 | 仪表或秤校准；签署批次记录；核对报告 |
-| `cp_water_records` | `aqueous_extraction_separation`; `formulation_standardisation` | 配料、提取、冷却和过程水 | 专用水表、批次加水、罐记录和场址水平衡 | 来源；仪表；用途；体积；温度；换算时的密度；回用来源和去向 | 优先按用途计量；否则从已核对场址平衡有记录分配 | m3 或 kg | 连续、批次或账单间隔 | 完整生产期间，包括开机和停机 | 全部纳入生产和公用工程区域 | 分开进入产品、过程、回用、蒸发和排放水；避免回用流重复计算 | 仪表校准；批次表；公用事业账单；水平衡核对 |
-| `cp_recipe_batch_records` | `formulation_standardisation` | 配方投入和已配制输出 | 批准配方、物料领用、批次表、实验室结果和放行记录 | 产品编码；批次；配料批号和数量；水；助剂；返工；蛋白质或固形物；输出；拒收 | 核对批准配方、实际领用数量和实测批次输出 | kg | 每批次 | 所有代表的产品批次 | 全部纳入配方和生产线 | 保留配方特定合计后才按产品亚型汇总 | 批准配方；批次谱系；实验室证书；批次放行 |
-| `cp_treatment_records` | `homogenisation_heat_treatment` | 处理进料、输出和运行条件 | 流量计、批次记录、时间—温度记录仪、压力记录和放行测试 | 批次；进料和输出质量；均质设置；温度；保持时间；冷却；返工；拒收 | 把连续或批次处理记录链接到产品批次和转移数量 | kg 和过程特定单位 | 每次运行；适用时连续记录关键参数 | 所有代表的处理运行 | 每条处理线和已声明路线 | 仅汇总进料、输出和放行状态匹配的运行 | 已校准仪器；记录仪完整性；放行授权 |
-| `cp_energy_records` | `aqueous_extraction_separation`; `homogenisation_heat_treatment`; `filling_packaging_storage`; `sanitation_utilities_wastewater` | 电力、燃料、蒸汽、热、制冷和共享公用工程 | 仪表、发票、燃料领用、锅炉、制冷和设备运行记录 | 载能体；仪表；数量；期间；设备或区域；运行时间；换算因子；热值基准；分配驱动项 | 优先使用专用仪表；否则按已核验运行数据计算，或以有记录驱动项分配共享总量 | kWh、MJ、kg 或 m3 | 连续、班次、批次或账单间隔 | 完整生产期间，包括非生产支持负荷 | 全部纳入过程和公用工程区域 | 将载能体总量与发票和库存核对；防止跨过程重复计算 | 仪表校准；发票；库存平衡；计算表；分配复核 |
-| `cp_packaging_release_records` | `filling_packaging_storage` | 包装投入、包装输出和灌装损失 | 包装领用与退回、物料清单、生产线计数、检重秤、废料和放行记录 | 部件；材料；包装层级；单位质量；领用和退回数量；合格包装；拒收；标称和实测净灌装 | 核对包装领用、退库、合格包装和废料；从有效灌装记录确定净饮料质量 | kg 和单位数 | 每次包装运行 | 全部代表的包装运行及截至放行的储存 | 全部纳入灌装线和包装层级 | 仅汇总净合格饮料质量；包装质量单列 | 包装规格；秤或检重秤校准；生产线核对；放行记录 |
-| `cp_coproduct_records` | `aqueous_extraction_separation` | 豆渣和回收大豆固形物 | 秤、水分测试、转移、销售、接收方和发运记录 | 输出 id；湿质量；皮重；水分或干物质；去向；接收方接受；使用经济分配时的价格 | 称量每次转移或发运并链接分析和去向证据 | kg | 每次转移或发运 | 完整生产期间 | 全部分离线和共产品去向 | 按一致状态和去向汇总；仅以实测水分换算基准 | 校准秤；实验室结果；发运与接收方记录 |
-| `cp_sanitation_records` | `sanitation_utilities_wastewater` | 清洗水、化学品、回收和卫生循环 | CIP 配方与循环日志、化学品领用、电导率、浊度、pH、温度、流量和回收记录 | 回路；循环；水；化学品；浓度；时间；温度；电导率；浊度；pH；回收数量 | 采集自动日志或签署的人工记录，并把每次循环链接到设备和生产期间 | m3、kg 和过程特定单位 | 每次清洗循环 | 可归属于所代表生产的全部卫生循环 | 全部纳入回路和开放式清洗区域 | 以有记录因果驱动项分配共享循环并保留循环总量 | 仪器校准；配方批准；循环完成记录；回收日志 |
-| `cp_wastewater_records` | `aqueous_extraction_separation`; `sanitation_utilities_wastewater` | 废水和水体排放 | 流量计、采样、实验室、转移、处理和排放记录 | 流；体积；采样时间；pH；温度；COD、BOD、TSS、氮、磷、油脂或其他实测物质；处理；去向 | 在相关转移与排放点监测流量，并将代表性浓度与匹配体积配对 | m3 和 kg 物质 | 可得时连续监测流量，并按已声明频率采样 | 完整生产期间，包括清洗和非例行排放 | 全部纳入排水、处理单元和排放点 | 用匹配体积和浓度计算物质质量；场外转移与直接排放分开 | 仪表校准；样品监管链；实验室方法与结果；许可或转移记录 |
-| `cp_residue_waste_records` | all process ids | 拒收品、残余物、包装废料、污泥和其他废物 | 容器称重、废物日志、联单、转移、回收和处置记录 | 材料；来源过程；毛重和皮重；水分；危险状态；去向；回收或处置操作 | 在收集或发运时称重，并将内部转移与最终去向核对 | kg | 每个容器或每次发运 | 完整生产期间 | 全部纳入过程和废物处理区域 | 仅汇总等效材料状态和去向；避免内部转移重复计算 | 校准秤；废物联单；承包商回执；回收证据 |
-| `cp_direct_emissions` | `soy_receiving_preparation`; `homogenisation_heat_treatment`; `sanitation_utilities_wastewater` | 对空气和水的直接排放 | 连续监测、烟囱测试、泄漏日志、燃料记录、制冷剂维护记录、废水结果和因子计算 | 来源；物质；实测浓度或因子；流量或活动；期间；事件类型；计算 | 优先使用实测排放；否则按采集的活动和有记录因子计算 | kg | 监测间隔、事件或计算期间 | 包括例行和相关非例行运行的完整生产期间 | 全部纳入直接排放源 | 汇总来源特定排放并按参考输出归一化；不计入通用上游排放 | 校准；测试报告；维护或泄漏记录；因子来源和计算复核 |
+| `cp_material_receipts` | `soy_receiving_preparation` | 收到的大豆和其他材料 | 地磅、接收、发票、规格和库存记录 | 供应商；批次；材料形态；接受和拒收质量；适用时的水分或固形物基准；期初期末库存；规格 | 按材料和批次核对接收、领用、退回和库存变化。接受投入 = 接收 + 期初库存 − 期末库存 − 有记录退回；按参考输出归一化 | kg | 每次接收和库存期间 | 与参考输出相同的生产期间，包括期初期末库存 | 为已声明前景场址供料的全部设施和仓库 | 每 1 kg 参考流 | 校准秤记录；供应商规格；批次追溯；库存核对 |
+| `cp_batch_mass_balance` | `soy_receiving_preparation`; `aqueous_extraction_separation`; `homogenisation_heat_treatment` | 中间转移和损失 | 批次表、罐液位、在线仪表、秤和损失事件记录 | 批次 id；投入和输出质量；罐底存量；样品；泄漏；拒收；返工；水分或固形物；时间戳 | 跨转移点核对各关联批次并保留无法解释差额。仅在批次核对后汇总；期间合计除以净合格输出 | kg | 每批次或生产运行 | 数据集所代表的全部批次 | 已声明场址和纳入生产线 | 每 1 kg 参考流 | 仪表或秤校准；签署批次记录；核对报告 |
+| `cp_water_records` | `aqueous_extraction_separation`; `formulation_standardisation` | 配料、提取、冷却和过程水 | 专用水表、批次加水、罐记录和场址水平衡 | 来源；仪表；用途；体积；温度；换算时的密度；回用来源和去向 | 优先按用途计量；否则从已核对场址平衡有记录分配。分开进入产品、过程、回用、蒸发和排放水；避免回用流重复计算 | m3 或 kg | 连续、批次或账单间隔 | 完整生产期间，包括开机和停机 | 全部纳入生产和公用工程区域 | 每 1 kg 参考流 | 仪表校准；批次表；公用事业账单；水平衡核对 |
+| `cp_recipe_batch_records` | `formulation_standardisation` | 配方投入和已配制输出 | 批准配方、物料领用、批次表、实验室结果和放行记录 | 产品编码；批次；配料批号和数量；水；助剂；返工；蛋白质或固形物；输出；拒收 | 核对批准配方、实际领用数量和实测批次输出。保留配方特定合计后才按产品亚型汇总 | kg | 每批次 | 所有代表的产品批次 | 全部纳入配方和生产线 | 每 1 kg 参考流 | 批准配方；批次谱系；实验室证书；批次放行 |
+| `cp_treatment_records` | `homogenisation_heat_treatment` | 处理进料、输出和运行条件 | 流量计、批次记录、时间—温度记录仪、压力记录和放行测试 | 批次；进料和输出质量；均质设置；温度；保持时间；冷却；返工；拒收 | 把连续或批次处理记录链接到产品批次和转移数量。仅汇总进料、输出和放行状态匹配的运行 | kg 和过程特定单位 | 每次运行；适用时连续记录关键参数 | 所有代表的处理运行 | 每条处理线和已声明路线 | 每 1 kg 参考流 | 已校准仪器；记录仪完整性；放行授权 |
+| `cp_energy_records` | `aqueous_extraction_separation`; `homogenisation_heat_treatment`; `filling_packaging_storage`; `sanitation_utilities_wastewater` | 电力、燃料、蒸汽、热、制冷和共享公用工程 | 仪表、发票、燃料领用、锅炉、制冷和设备运行记录 | 载能体；仪表；数量；期间；设备或区域；运行时间；换算因子；热值基准；分配驱动项 | 优先使用专用仪表；否则按已核验运行数据计算，或以有记录驱动项分配共享总量。将载能体总量与发票和库存核对；防止跨过程重复计算 | kWh、MJ、kg 或 m3 | 连续、班次、批次或账单间隔 | 完整生产期间，包括非生产支持负荷 | 全部纳入过程和公用工程区域 | 每 1 kg 参考流 | 仪表校准；发票；库存平衡；计算表；分配复核 |
+| `cp_packaging_release_records` | `filling_packaging_storage` | 包装投入、包装输出和灌装损失 | 包装领用与退回、物料清单、生产线计数、检重秤、废料和放行记录 | 部件；材料；包装层级；单位质量；领用和退回数量；合格包装；拒收；标称和实测净灌装 | 核对包装领用、退库、合格包装和废料；从有效灌装记录确定净饮料质量。仅汇总净合格饮料质量；包装质量单列 | kg 和单位数 | 每次包装运行 | 全部代表的包装运行及截至放行的储存 | 全部纳入灌装线和包装层级 | 每 1 kg 参考流 | 包装规格；秤或检重秤校准；生产线核对；放行记录 |
+| `cp_coproduct_records` | `aqueous_extraction_separation` | 豆渣和回收大豆固形物 | 秤、水分测试、转移、销售、接收方和发运记录 | 输出 id；湿质量；皮重；水分或干物质；去向；接收方接受；使用经济分配时的价格 | 称量每次转移或发运并链接分析和去向证据。按一致状态和去向汇总；仅以实测水分换算基准 | kg | 每次转移或发运 | 完整生产期间 | 全部分离线和共产品去向 | 每 1 kg 参考流 | 校准秤；实验室结果；发运与接收方记录 |
+| `cp_sanitation_records` | `sanitation_utilities_wastewater` | 清洗水、化学品、回收和卫生循环 | CIP 配方与循环日志、化学品领用、电导率、浊度、pH、温度、流量和回收记录 | 回路；循环；水；化学品；浓度；时间；温度；电导率；浊度；pH；回收数量 | 采集自动日志或签署的人工记录，并把每次循环链接到设备和生产期间。以有记录因果驱动项分配共享循环并保留循环总量 | m3、kg 和过程特定单位 | 每次清洗循环 | 可归属于所代表生产的全部卫生循环 | 全部纳入回路和开放式清洗区域 | 每 1 kg 参考流 | 仪器校准；配方批准；循环完成记录；回收日志 |
+| `cp_wastewater_records` | `aqueous_extraction_separation`; `sanitation_utilities_wastewater` | 废水和水体排放 | 流量计、采样、实验室、转移、处理和排放记录 | 流；体积；采样时间；pH；温度；COD、BOD、TSS、氮、磷、油脂或其他实测物质；处理；去向 | 在相关转移与排放点监测流量，并将代表性浓度与匹配体积配对。用匹配体积和浓度计算物质质量；场外转移与直接排放分开 | m3 和 kg 物质 | 可得时连续监测流量，并按已声明频率采样 | 完整生产期间，包括清洗和非例行排放 | 全部纳入排水、处理单元和排放点 | 每 1 kg 参考流 | 仪表校准；样品监管链；实验室方法与结果；许可或转移记录 |
+| `cp_residue_waste_records` | all process ids | 拒收品、残余物、包装废料、污泥和其他废物 | 容器称重、废物日志、联单、转移、回收和处置记录 | 材料；来源过程；毛重和皮重；水分；危险状态；去向；回收或处置操作 | 在收集或发运时称重，并将内部转移与最终去向核对。仅汇总等效材料状态和去向；避免内部转移重复计算 | kg | 每个容器或每次发运 | 完整生产期间 | 全部纳入过程和废物处理区域 | 每 1 kg 参考流 | 校准秤；废物联单；承包商回执；回收证据 |
+| `cp_direct_emissions` | `soy_receiving_preparation`; `homogenisation_heat_treatment`; `sanitation_utilities_wastewater` | 对空气和水的直接排放 | 连续监测、烟囱测试、泄漏日志、燃料记录、制冷剂维护记录、废水结果和因子计算 | 来源；物质；实测浓度或因子；流量或活动；期间；事件类型；计算 | 优先使用实测排放；否则按采集的活动和有记录因子计算。汇总来源特定排放并按参考输出归一化；不计入通用上游排放 | kg | 监测间隔、事件或计算期间 | 包括例行和相关非例行运行的完整生产期间 | 全部纳入直接排放源 | 每 1 kg 参考流 | 校准；测试报告；维护或泄漏记录；因子来源和计算复核 |
 
 ### 计算规则
 

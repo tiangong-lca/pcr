@@ -37,7 +37,7 @@ The width threshold describes the finished product, not the rolling-line configu
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Flat-rolled products of non-alloy steel, not further worked than cold-rolled, width less than 600 mm |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,12 +100,14 @@ The foreground boundary begins with receipt of hot-rolled non-alloy steel strip 
 
 Record the hot-rolled non-alloy steel strip entering the foreground line before scale removal. Preserve its actual as-received width class because the finished product may be rolled as narrow strip or slit from wider strip.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Hot-rolled non-alloy steel strip
 - Flow property / unit: Mass / kg
 - Amount rule: measured net input mass from calibrated receiving or line scales, excluding packaging; retain the as-received width, thickness and hot-rolled product state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -115,12 +117,14 @@ Record the hot-rolled non-alloy steel strip entering the foreground line before 
 
 Record hydrochloric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivered or tank-balance mass of solution and separately recorded mass fraction; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_chemicals`
@@ -130,12 +134,14 @@ Record hydrochloric acid only when the foreground pickling route uses it; preser
 
 Record sulfuric acid only when the foreground pickling route uses it; preserve delivered concentration and solution state.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Sulfuric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivered or tank-balance mass of solution and separately recorded mass fraction; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_chemicals`
@@ -145,12 +151,14 @@ Record sulfuric acid only when the foreground pickling route uses it; preserve d
 
 Record supplied water crossing the process boundary for rinsing pickled strip.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: convert metered make-up volume allocated to the pickling line to kg using the measured or supplier-declared density at recorded reference conditions; retain volume, density and conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -160,12 +168,14 @@ Record supplied water crossing the process boundary for rinsing pickled strip.
 
 Record alternating-current electricity delivered to pickling, strip handling, pumps and associated line equipment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -183,12 +193,14 @@ Record alternating-current electricity delivered to pickling, strip handling, pu
 
 Record the cleaned strip passed from pickling to cold rolling as a foreground internal intermediate.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Pickled hot-rolled non-alloy steel strip
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage net mass after pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -200,12 +212,14 @@ Record the cleaned strip passed from pickling to cold rolling as a foreground in
 
 Record separately the spent hydrochloric liquor transferred to regeneration, treatment or off-site management.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Spent hydrochloric pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass with route and acid concentration recorded; not applicable when the hydrochloric route is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_residuals`
@@ -215,12 +229,14 @@ Record separately the spent hydrochloric liquor transferred to regeneration, tre
 
 Record separately the spent sulfuric liquor transferred to regeneration, treatment or off-site management.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Spent sulfuric pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass with route and acid concentration recorded; not applicable when the sulfuric route is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_residuals`
@@ -230,12 +246,14 @@ Record separately the spent sulfuric liquor transferred to regeneration, treatme
 
 Record iron-bearing sludge removed from treatment of pickling baths or acidic wastewater.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Iron-bearing pickling wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass with dry-solids fraction and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_residuals`
@@ -245,12 +263,14 @@ Record iron-bearing sludge removed from treatment of pickling baths or acidic wa
 
 Record the specific acidic rinse-water stream discharged to on-site or off-site treatment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Acidic wastewater from pickling rinse
 - Flow property / unit: Volume / m3
 - Amount rule: metered or water-balance volume with pH, treatment state and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pickling_residuals`
@@ -262,12 +282,14 @@ Record the specific acidic rinse-water stream discharged to on-site or off-site 
 
 Record measured hydrogen chloride released after abatement to the applicable air compartment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: hydrogen chloride `fe0acd60-3ddc-11dd-aab0-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: stack measurement or validated emission calculation for hydrogen chloride only; not applicable when demonstrably absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -284,12 +306,14 @@ Record measured hydrogen chloride released after abatement to the applicable air
 
 Record the pickled non-alloy steel strip entering the cold mill as the mass-balance counterpart of the prior intermediate.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Pickled hot-rolled non-alloy steel strip
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage net mass entering the cold mill
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -299,12 +323,14 @@ Record the pickled non-alloy steel strip entering the cold mill as the mass-bala
 
 Record the water-miscible mineral-oil lubricant concentrate added to the cold-rolling emulsion circuit.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Water-miscible cold-rolling lubricant concentrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up concentrate mass from issue or tank-balance records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_fluids`
@@ -314,12 +340,14 @@ Record the water-miscible mineral-oil lubricant concentrate added to the cold-ro
 
 Record supplied water added to the cold-rolling emulsion circuit.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: convert metered or batch-record make-up volume to kg using the measured or supplier-declared density at recorded reference conditions; retain volume, density and conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -329,12 +357,14 @@ Record supplied water added to the cold-rolling emulsion circuit.
 
 Record alternating-current electricity delivered to mill drives, pumps, strip handling and cold-rolling auxiliaries.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -352,12 +382,14 @@ Record alternating-current electricity delivered to mill drives, pumps, strip ha
 
 Record cold-rolled non-alloy steel strip leaving the reduction mill before any declared post-rolling treatment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Cold-rolled non-alloy steel strip intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage net mass after cold rolling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -369,12 +401,14 @@ Record cold-rolled non-alloy steel strip leaving the reduction mill before any d
 
 Record spent water-oil emulsion removed from the rolling circuit for treatment or off-site management.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Spent water-oil cold-rolling emulsion
 - Flow property / unit: Mass / kg
 - Amount rule: measured removed mass with water fraction, treatment state and destination recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rolling_fluids`
@@ -386,12 +420,14 @@ Record spent water-oil emulsion removed from the rolling circuit for treatment o
 
 Record mineral-oil aerosol released after extraction and abatement to the applicable air compartment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Mineral-oil aerosol
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or validated emission calculation for mineral-oil aerosol only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -408,12 +444,14 @@ Record mineral-oil aerosol released after extraction and abatement to the applic
 
 Record cold-rolled strip entering annealing when the declared product specification requires post-rolling heat treatment.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Cold-rolled non-alloy steel strip intermediate for annealing
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage mass; not applicable for products delivered without annealing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -423,12 +461,14 @@ Record cold-rolled strip entering annealing when the declared product specificat
 
 Record gaseous natural gas delivered to the annealing furnace when that fuel route is used.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered gas volume with temperature and absolute pressure reference conditions retained; not applicable for non-gas-fired annealing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_fuels`
@@ -438,12 +478,14 @@ Record gaseous natural gas delivered to the annealing furnace when that fuel rou
 
 Record alternating-current electricity delivered to annealing furnaces, atmosphere systems, fans and strip handling.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered electricity converted from kWh to MJ by multiplying by 3.6; allocate shared meters by logged operating time and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meters`
@@ -453,12 +495,14 @@ Record alternating-current electricity delivered to annealing furnaces, atmosphe
 
 Record industrial nitrogen supplied to the annealing atmosphere only when used.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Nitrogen gas `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: metered or supplier-record volume with reference conditions and purity recorded; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_atmosphere`
@@ -468,12 +512,14 @@ Record industrial nitrogen supplied to the annealing atmosphere only when used.
 
 Record industrial hydrogen supplied to the annealing atmosphere only when used.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Industrial hydrogen gas
 - Flow property / unit: Volume / m3
 - Amount rule: metered or supplier-record volume with reference conditions and purity recorded; not applicable when absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_atmosphere`
@@ -491,12 +537,14 @@ Record industrial hydrogen supplied to the annealing atmosphere only when used.
 
 Record annealed non-alloy steel strip transferred to finishing when annealing is included.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Annealed cold-rolled non-alloy steel strip intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage net mass after annealing; not applicable when annealing is absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -510,12 +558,14 @@ Record annealed non-alloy steel strip transferred to finishing when annealing is
 
 Record direct fossil carbon dioxide from combustion of natural gas in the annealing furnace.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: continuous or periodic stack measurement, or fuel-carbon balance using the measured furnace fuel; not applicable when no fossil fuel is combusted
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -525,12 +575,14 @@ Record direct fossil carbon dioxide from combustion of natural gas in the anneal
 
 Record nitrogen monoxide released after furnace abatement as its own chemical species.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Nitrogen monoxide
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or validated species-resolved emission calculation; not applicable when demonstrably absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -540,12 +592,14 @@ Record nitrogen monoxide released after furnace abatement as its own chemical sp
 
 Record nitrogen dioxide released after furnace abatement separately from nitrogen monoxide.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Nitrogen dioxide
 - Flow property / unit: Mass / kg
 - Amount rule: stack measurement or validated species-resolved emission calculation; not applicable when demonstrably absent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -562,12 +616,14 @@ Record nitrogen dioxide released after furnace abatement separately from nitroge
 
 Record the cold-rolled or annealed strip entering final inspection, tempering when applicable, slitting, trimming and oiling.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Cold-rolled non-alloy steel strip intermediate for finishing
 - Flow property / unit: Mass / kg
 - Amount rule: measured or reconciled interstage mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -577,12 +633,14 @@ Record the cold-rolled or annealed strip entering final inspection, tempering wh
 
 Record one specified anticorrosive oil or pre-lubricant applied to the finished strip when required by the product specification.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Anticorrosive steel-strip protective oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured oil consumption assigned to conforming product; not applicable for unoiled product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_oil`
@@ -600,12 +658,14 @@ Record one specified anticorrosive oil or pre-lubricant applied to the finished 
 
 Record only conforming non-alloy steel flat-rolled product whose finished width is below 600 mm and whose declared state satisfies this PCR.
 
+Output measurement — measured net conforming product mass at the factory gate, excluding packaging. Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Flat-rolled products of non-alloy steel, not further worked than cold-rolled, width less than 600 mm
 - Flow property / unit: Mass / kg
-- Amount rule: measured net conforming product mass at the factory gate, excluding packaging
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -617,12 +677,14 @@ Record only conforming non-alloy steel flat-rolled product whose finished width 
 
 Record segregated ferrous edge-trim scrap leaving finishing for recycling or other management.
 
+Source basis — per 1,000 kg net reference product at the factory gate.
+
 - Selected flow: Ferrous edge-trim scrap from cold-rolled non-alloy steel
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass with destination and any internal return recorded; not applicable when no trimming scrap leaves the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product at the factory gate
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_mass_balance`
@@ -643,20 +705,22 @@ Record segregated ferrous edge-trim scrap leaving finishing for recycling or oth
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steel_mass_balance` | all foreground processes | steel inputs, intermediates, product and scrap | scale and production record | timestamp, batch or coil id, flow role, gross mass, tare, net mass, grade, width, disposition | Reconcile calibrated scale records by coil or batch and reporting period. | kg | each coil or batch | same representative production period | all included lines at one declared site | Sum net mass by row, then normalize after allocation. | calibration certificate, batch trace and signed mass-balance reconciliation |
-| `cp_pickling_chemicals` | chemical_pickling | hydrochloric or sulfuric acid input | delivery, tank and batch record | chemical identity, concentration, delivered mass, opening stock, closing stock, return, route | Reconcile purchases and tank inventory; keep each acid separate. | kg solution | each delivery and monthly stocktake | same representative production period | included pickling line and storage | opening plus receipts minus closing minus documented transfers | supplier specification, weigh ticket and tank calibration |
-| `cp_process_water` | chemical_pickling and cold_rolling | rinse or make-up water | meter and batch record | meter id, opening reading, closing reading, batch addition, purpose, water density, density temperature and reference conditions | Read submeter or reconcile documented batch additions; separate recirculation from make-up; convert net volume to mass using measured or supplier-declared density. | m3 and kg | shift or batch | same representative production period | included process water users | Sum the converted make-up mass by row while retaining raw volume and density records. | meter calibration, density evidence and water-balance closure |
-| `cp_electricity_meters` | chemical_pickling, cold_rolling and annealing | alternating-current electricity | meter and operating log | meter id, opening kWh, closing kWh, process runtime, load, downtime | Use submeter readings; where shared, apply `allocation_rule_2`. | kWh and MJ | shift or meter interval | same representative production period | included line equipment and auxiliaries | Sum kWh, allocate if needed, multiply by 3.6 and normalize. | meter calibration, interval export and allocation worksheet |
-| `cp_pickling_residuals` | chemical_pickling | spent liquor, sludge and acidic wastewater | transfer, tank, scale and treatment record | stream id, mass or volume, concentration, dry solids, pH, treatment state, destination | Measure each chemically distinct stream at transfer or treatment boundary. | kg or m3 | each transfer and monthly reconciliation | same representative production period | included pickling and attributable treatment | Sum each row separately; never combine acid routes. | manifest, laboratory result and treatment log |
-| `cp_rolling_fluids` | cold_rolling | lubricant make-up and spent emulsion | issue, tank and treatment record | product id, mass, water fraction, opening stock, closing stock, removal, destination | Reconcile lubricant stock and measured removed emulsion separately. | kg | batch and monthly stocktake | same representative production period | cold mill emulsion circuit | Sum make-up and removed quantities by row. | product specification, stock ledger and waste manifest |
-| `cp_annealing_fuels` | annealing | gaseous natural gas | custody meter record | meter id, volume, temperature, pressure, moisture basis, fuel period | Read dedicated or allocated fuel meter and preserve reference conditions. | m3 | meter interval | same representative production period | included gas-fired furnace | Sum condition-consistent volume and normalize. | meter calibration and fuel invoice reconciliation |
-| `cp_annealing_atmosphere` | annealing | nitrogen or hydrogen atmosphere gas | flowmeter and supplier record | gas identity, purity, volume, temperature, pressure, batch or interval | Measure each gas separately and preserve supply state and standard conditions. | m3 | batch or meter interval | same representative production period | included atmosphere system | Sum each gas separately and normalize. | flowmeter calibration and supplier certificate |
-| `cp_stack_emissions` | chemical_pickling, cold_rolling and annealing | one specified air pollutant | stack test, continuous monitor or calculation record | species, concentration, flow, time, moisture, oxygen correction, abatement state, method | Determine each chemical species separately using a documented measurement or validated calculation. | kg | campaign or continuous interval | representative operating conditions within the production period | included exhaust points after abatement | Integrate mass over represented operation and normalize. | test report, monitor QA record or calculation with inputs |
-| `cp_finishing_oil` | finishing | protective oil input | issue and applicator record | oil product, mass issued, opening stock, closing stock, coil ids, oiling setting | Reconcile oil stock to oiled conforming coils; do not assign to unoiled product. | kg | coil or batch | same representative production period | included finishing line | Sum oil assigned to represented coils and normalize. | product specification, stock record and coil trace |
+| `cp_steel_mass_balance` | all foreground processes | steel inputs, intermediates, product and scrap | scale and production record | timestamp, batch or coil id, flow role, gross mass, tare, net mass, grade, width, disposition | Reconcile calibrated scale records by coil or batch and reporting period. Sum net mass by row, then normalize after allocation. | kg | each coil or batch | same representative production period | all included lines at one declared site | per 1000 kg reference flow | calibration certificate, batch trace and signed mass-balance reconciliation |
+| `cp_pickling_chemicals` | chemical_pickling | hydrochloric or sulfuric acid input | delivery, tank and batch record | chemical identity, concentration, delivered mass, opening stock, closing stock, return, route | Reconcile purchases and tank inventory; keep each acid separate. opening plus receipts minus closing minus documented transfers | kg solution | each delivery and monthly stocktake | same representative production period | included pickling line and storage | per 1000 kg reference flow | supplier specification, weigh ticket and tank calibration |
+| `cp_process_water` | chemical_pickling and cold_rolling | rinse or make-up water | meter and batch record | meter id, opening reading, closing reading, batch addition, purpose, water density, density temperature and reference conditions | Read submeter or reconcile documented batch additions; separate recirculation from make-up; convert net volume to mass using measured or supplier-declared density. Sum the converted make-up mass by row while retaining raw volume and density records. | m3 and kg | shift or batch | same representative production period | included process water users | per 1000 kg reference flow | meter calibration, density evidence and water-balance closure |
+| `cp_electricity_meters` | chemical_pickling, cold_rolling and annealing | alternating-current electricity | meter and operating log | meter id, opening kWh, closing kWh, process runtime, load, downtime | Use submeter readings; where shared, apply `allocation_rule_2`. Sum kWh, allocate if needed, multiply by 3.6 and normalize. | kWh and MJ | shift or meter interval | same representative production period | included line equipment and auxiliaries | per 1000 kg reference flow | meter calibration, interval export and allocation worksheet |
+| `cp_pickling_residuals` | chemical_pickling | spent liquor, sludge and acidic wastewater | transfer, tank, scale and treatment record | stream id, mass or volume, concentration, dry solids, pH, treatment state, destination | Measure each chemically distinct stream at transfer or treatment boundary. Sum each row separately; never combine acid routes. | kg or m3 | each transfer and monthly reconciliation | same representative production period | included pickling and attributable treatment | per 1000 kg reference flow | manifest, laboratory result and treatment log |
+| `cp_rolling_fluids` | cold_rolling | lubricant make-up and spent emulsion | issue, tank and treatment record | product id, mass, water fraction, opening stock, closing stock, removal, destination | Reconcile lubricant stock and measured removed emulsion separately. Sum make-up and removed quantities by row. | kg | batch and monthly stocktake | same representative production period | cold mill emulsion circuit | per 1000 kg reference flow | product specification, stock ledger and waste manifest |
+| `cp_annealing_fuels` | annealing | gaseous natural gas | custody meter record | meter id, volume, temperature, pressure, moisture basis, fuel period | Read dedicated or allocated fuel meter and preserve reference conditions. Sum condition-consistent volume and normalize. | m3 | meter interval | same representative production period | included gas-fired furnace | per 1000 kg reference flow | meter calibration and fuel invoice reconciliation |
+| `cp_annealing_atmosphere` | annealing | nitrogen or hydrogen atmosphere gas | flowmeter and supplier record | gas identity, purity, volume, temperature, pressure, batch or interval | Measure each gas separately and preserve supply state and standard conditions. Sum each gas separately and normalize. | m3 | batch or meter interval | same representative production period | included atmosphere system | per 1000 kg reference flow | flowmeter calibration and supplier certificate |
+| `cp_stack_emissions` | chemical_pickling, cold_rolling and annealing | one specified air pollutant | stack test, continuous monitor or calculation record | species, concentration, flow, time, moisture, oxygen correction, abatement state, method | Determine each chemical species separately using a documented measurement or validated calculation. Integrate mass over represented operation and normalize. | kg | campaign or continuous interval | representative operating conditions within the production period | included exhaust points after abatement | per 1000 kg reference flow | test report, monitor QA record or calculation with inputs |
+| `cp_finishing_oil` | finishing | protective oil input | issue and applicator record | oil product, mass issued, opening stock, closing stock, coil ids, oiling setting | Reconcile oil stock to oiled conforming coils; do not assign to unoiled product. Sum oil assigned to represented coils and normalize. | kg | coil or batch | same representative production period | included finishing line | per 1000 kg reference flow | product specification, stock record and coil trace |
 
 ### Calculation Rules
 

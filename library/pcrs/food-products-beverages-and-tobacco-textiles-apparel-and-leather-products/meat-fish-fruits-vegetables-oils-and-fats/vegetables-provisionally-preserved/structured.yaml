@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of declared product mass at factory-gate handover"
   how_well: "vegetable identity, preparation state, selected preservation route, preservative identity and formulation, product-to-medium mass basis, packaging state and further-processing requirement are declared"
   how_long_or_cycle: "one production batch through the declared preservation and storage duration to factory-gate handover"
-  reference_flow_link: "the reference amount is the quantitative reference output of storage_dispatch"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_operations
@@ -44,7 +44,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "representative datasets are required for all purchased vegetables, preservative agents, water, energy, packaging and waste-treatment services"
   disclosure: "declare vegetable identity, incoming condition, route, formulation, reference-mass basis, accompanying medium, storage conditions, factory gate, exclusions and all data gaps or temporary estimates"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Tomato"
     uuid: "4dc258f9-c5fc-47d7-821e-12526fe6b5d7"
@@ -139,7 +139,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product at factory-gate handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -159,14 +159,14 @@ process_inventory:
           name: "Water supply, facility-appropriate product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water entering washing, rinsing or other preparation operations when it crosses the foreground boundary."
+          description: "Record water entering washing, rinsing or other preparation operations when it crosses the foreground boundary. Source basis — per kg prepared vegetable output."
           amount:
             expression: "metered water supplied to the process, less separately metered water routed outside the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared vegetable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_water
@@ -192,14 +192,14 @@ process_inventory:
           name: "Prepared vegetable, product-specific Tiangong flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass of prepared vegetable released to exactly one declared preservation route."
+          description: "Record the mass of prepared vegetable released to exactly one declared preservation route. Source basis — per kg prepared vegetable output."
           amount:
             expression: "calibrated-scale mass transferred to the selected preservation route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared vegetable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_prepared_vegetable
@@ -219,14 +219,14 @@ process_inventory:
           name: "Vegetable preparation waste, destination-specific waste flow to be selected"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record trimmings, spoiled material and rejected vegetable fractions by actual destination; do not treat them as co-products without evidence of a product function and market."
+          description: "Record trimmings, spoiled material and rejected vegetable fractions by actual destination; do not treat them as co-products without evidence of a product function and market. Source basis — per kg prepared vegetable output."
           amount:
             expression: "measured mass by waste destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared vegetable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_rejects
@@ -245,14 +245,14 @@ process_inventory:
           name: "Wastewater, treatment-specific waste flow to be selected"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record wastewater leaving preparation, including its treatment destination and any separately measured entrained solids."
+          description: "Record wastewater leaving preparation, including its treatment destination and any separately measured entrained solids. Source basis — per kg prepared vegetable output."
           amount:
             expression: "metered discharge or validated water balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg prepared vegetable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_preparation_wastewater
@@ -277,14 +277,14 @@ process_inventory:
           name: "Prepared vegetable, product-specific Tiangong flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only prepared vegetable assigned to the solution route."
+          description: "Record only prepared vegetable assigned to the solution route. Source basis — per kg solution-preserved intermediate output."
           amount:
             expression: "measured transfer mass reconciled to the preparation output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg solution-preserved intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_solution_route_inputs
@@ -303,14 +303,14 @@ process_inventory:
           name: "Preservation solution components, component-specific product flows to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water, salt and every preservative or formulation component separately in the underlying data package, with actual recipe and concentration basis."
+          description: "Record water, salt and every preservative or formulation component separately in the underlying data package, with actual recipe and concentration basis. Source basis — per kg solution-preserved intermediate output."
           amount:
             expression: "measured make-up and replenishment mass less separately measured recovered solution reused in the same batch system"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg solution-preserved intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_solution_route_inputs
@@ -336,14 +336,14 @@ process_inventory:
           name: "Provisionally preserved vegetable, product-specific Tiangong flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record treated vegetable and accompanying medium on separately measured mass bases before combination into any declared shipped-product mass."
+          description: "Record treated vegetable and accompanying medium on separately measured mass bases before combination into any declared shipped-product mass. Source basis — per kg solution-preserved intermediate output."
           amount:
             expression: "measured vegetable mass plus only the accompanying medium included by the declared product-mass basis"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per kg solution-preserved intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_solution_product_mass
@@ -363,14 +363,14 @@ process_inventory:
           name: "Spent preservation solution, treatment-specific waste flow to be selected"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record the mass and destination of solution purged from the process; reused solution remaining within the same batch system is not a boundary output."
+          description: "Record the mass and destination of solution purged from the process; reused solution remaining within the same batch system is not a boundary output. Source basis — per kg solution-preserved intermediate output."
           amount:
             expression: "measured purge mass or validated solution mass balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg solution-preserved intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_spent_solution
@@ -395,14 +395,14 @@ process_inventory:
           name: "Prepared vegetable, product-specific Tiangong flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only prepared vegetable assigned to this route."
+          description: "Record only prepared vegetable assigned to this route. Source basis — per kg gas/non-solution-treated intermediate output."
           amount:
             expression: "measured transfer mass reconciled to the preparation output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg gas/non-solution-treated intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gas_route_inputs
@@ -421,14 +421,14 @@ process_inventory:
           name: "Preservative agent, agent-specific product flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each actual treatment agent and carrier separately; no particular chemical is mandatory under this candidate PCR."
+          description: "Record each actual treatment agent and carrier separately; no particular chemical is mandatory under this candidate PCR. Source basis — per kg gas/non-solution-treated intermediate output."
           amount:
             expression: "measured charged mass from batch issue, cylinder change or calibrated dosing records"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg gas/non-solution-treated intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gas_route_inputs
@@ -454,14 +454,14 @@ process_inventory:
           name: "Provisionally preserved vegetable, product-specific Tiangong flow to be selected"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured treated vegetable mass and declared treatment condition."
+          description: "Record the measured treated vegetable mass and declared treatment condition. Source basis — per kg gas/non-solution-treated intermediate output."
           amount:
             expression: "calibrated-scale mass released from the declared treatment"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg gas/non-solution-treated intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_gas_product_mass
@@ -483,14 +483,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flow to be selected"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include only an actual direct release crossing to air, water or soil. Identify the substance and compartment; do not equate charged agent mass with emitted mass."
+          description: "Include only an actual direct release crossing to air, water or soil. Identify the substance and compartment; do not equate charged agent mass with emitted mass. Source basis — per kg gas/non-solution-treated intermediate output."
           amount:
             expression: "direct measurement or calculation from charged, retained, recovered and captured quantities"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg gas/non-solution-treated intermediate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_treatment_agent_release
@@ -519,7 +519,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product at factory-gate handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -545,7 +545,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference product at factory-gate handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -571,7 +571,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference product at factory-gate handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -597,7 +597,7 @@ process_inventory:
             value_mode: "modelled_estimate"
             specificity: "technology_specific"
             basis:
-              text: "per kg reference product at factory-gate handover for the declared equipment and operating scenario"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "reasoned_estimate"
@@ -624,13 +624,13 @@ process_inventory:
           flow_ref:
             uuid: "4dc258f9-c5fc-47d7-821e-12526fe6b5d7"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output. For the representative tomato dataset use the selected Tiangong flow; another vegetable requires a semantically appropriate flow before publication."
+          description: "This is the quantitative reference output. For the representative tomato dataset use the selected Tiangong flow; another vegetable requires a semantically appropriate flow before publication. Output measurement — exactly 1 kg on the declared product-mass basis."
           amount:
-            expression: "exactly 1 kg on the declared product-mass basis"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product at factory-gate handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "source_rule"
@@ -678,168 +678,168 @@ dataset_production:
       flow_role: "accepted incoming vegetable lot"
       record_type: "receiving and scale record"
       raw_fields: "lot id; species; cultivar; supplier; incoming condition; gross mass; tare; accepted mass; timestamp"
-      collection_method: "calibrated scale linked to receiving record"
+      collection_method: "calibrated scale linked to receiving record. sum accepted mass by product and batch; normalize to reference output"
       unit: "kg"
       frequency: "per lot"
       temporal_coverage: "declared representative production period"
       site_scope: "all supplying lots for the foreground site"
-      aggregation_rule: "sum accepted mass by product and batch; normalize to reference output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; lot traceability; rejection record"
     - protocol_id: cp_preparation_water
       process_id: "receipt_preparation"
       flow_role: "preparation water"
       record_type: "water-meter record"
       raw_fields: "meter id; opening; closing; batch id; routed-away water"
-      collection_method: "calibrated meter or verified vessel-volume log"
+      collection_method: "calibrated meter or verified vessel-volume log. subtract separately routed water and normalize to prepared output"
       unit: "kg"
       frequency: "per batch or continuous meter interval"
       temporal_coverage: "declared representative production period"
       site_scope: "all preparation lines in scope"
-      aggregation_rule: "subtract separately routed water and normalize to prepared output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration or vessel verification; batch linkage"
     - protocol_id: cp_prepared_vegetable
       process_id: "receipt_preparation"
       flow_role: "prepared vegetable"
       record_type: "transfer-scale record"
       raw_fields: "batch id; vegetable identity; gross mass; tare; net mass; destination route"
-      collection_method: "calibrated scale at route transfer"
+      collection_method: "calibrated scale at route transfer. sum net transfer mass by selected route"
       unit: "kg"
       frequency: "per batch transfer"
       temporal_coverage: "declared representative production period"
       site_scope: "all preparation lines in scope"
-      aggregation_rule: "sum net transfer mass by selected route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; route reconciliation"
     - protocol_id: cp_preparation_rejects
       process_id: "receipt_preparation"
       flow_role: "removed vegetable matter and rejects"
       record_type: "waste log"
       raw_fields: "batch id; waste type; mass; destination; timestamp"
-      collection_method: "calibrated scale or destination weigh ticket"
+      collection_method: "calibrated scale or destination weigh ticket. sum separately by destination and normalize to prepared output"
       unit: "kg"
       frequency: "per waste movement"
       temporal_coverage: "declared representative production period"
       site_scope: "all preparation lines in scope"
-      aggregation_rule: "sum separately by destination and normalize to prepared output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; transporter or treatment receipt"
     - protocol_id: cp_preparation_wastewater
       process_id: "receipt_preparation"
       flow_role: "preparation wastewater"
       record_type: "discharge and water-balance record"
       raw_fields: "batch id; discharge meter; water input; retained water; entrained solids; destination"
-      collection_method: "discharge meter or validated input-output balance"
+      collection_method: "discharge meter or validated input-output balance. measured discharge, or water input minus measured retained/routed quantities"
       unit: "kg"
       frequency: "per batch or discharge interval"
       temporal_coverage: "declared representative production period"
       site_scope: "all preparation lines in scope"
-      aggregation_rule: "measured discharge, or water input minus measured retained/routed quantities"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; signed mass-balance review"
     - protocol_id: cp_solution_route_inputs
       process_id: "solution_preservation"
       flow_role: "solution-route vegetable and formulation inputs"
       record_type: "recipe and issue record"
       raw_fields: "batch id; vegetable mass; component id; component mass; concentration basis; replenishment; recovered reuse"
-      collection_method: "calibrated dosing, scale and recipe-control records"
+      collection_method: "calibrated dosing, scale and recipe-control records. sum each component separately; subtract only measured same-system reuse"
       unit: "kg"
       frequency: "per solution batch"
       temporal_coverage: "declared representative production period"
       site_scope: "every solution-preservation line in scope"
-      aggregation_rule: "sum each component separately; subtract only measured same-system reuse"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale/doser calibration; approved recipe; batch reconciliation"
     - protocol_id: cp_solution_product_mass
       process_id: "solution_preservation"
       flow_role: "solution-preserved intermediate"
       record_type: "product and medium mass record"
       raw_fields: "batch id; vegetable mass; accompanying-medium mass; product-mass basis; release timestamp"
-      collection_method: "calibrated scale with separate component measurement or validated component mass balance"
+      collection_method: "calibrated scale with separate component measurement or validated component mass balance. combine components only as specified by the declared reference-mass basis"
       unit: "kg"
       frequency: "per batch release"
       temporal_coverage: "declared representative production period"
       site_scope: "every solution-preservation line in scope"
-      aggregation_rule: "combine components only as specified by the declared reference-mass basis"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; batch release; component reconciliation"
     - protocol_id: cp_spent_solution
       process_id: "solution_preservation"
       flow_role: "spent or purged solution"
       record_type: "purge and destination record"
       raw_fields: "batch id; purge mass; recovered mass; treatment destination; solids content if measured"
-      collection_method: "calibrated tank/scale record or validated solution balance"
+      collection_method: "calibrated tank/scale record or validated solution balance. sum purge by destination and normalize to route output"
       unit: "kg"
       frequency: "per purge"
       temporal_coverage: "declared representative production period"
       site_scope: "every solution-preservation line in scope"
-      aggregation_rule: "sum purge by destination and normalize to route output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; balance closure; treatment receipt"
     - protocol_id: cp_gas_route_inputs
       process_id: "gas_non_solution_preservation"
       flow_role: "gas-route vegetable and treatment agents"
       record_type: "treatment batch record"
       raw_fields: "batch id; vegetable mass; agent identity; charged mass; carrier mass; dose setting; cylinder or inventory change"
-      collection_method: "calibrated scale, dosing system or reconciled cylinder/inventory record"
+      collection_method: "calibrated scale, dosing system or reconciled cylinder/inventory record. sum each agent separately and normalize to treated output"
       unit: "kg"
       frequency: "per treatment batch"
       temporal_coverage: "declared representative production period"
       site_scope: "every gas/non-solution line in scope"
-      aggregation_rule: "sum each agent separately and normalize to treated output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale/doser calibration; inventory reconciliation; approved treatment specification"
     - protocol_id: cp_gas_product_mass
       process_id: "gas_non_solution_preservation"
       flow_role: "gas/non-solution-treated intermediate"
       record_type: "release-scale record"
       raw_fields: "batch id; product identity; gross mass; tare; net mass; treatment condition"
-      collection_method: "calibrated scale at treatment release"
+      collection_method: "calibrated scale at treatment release. sum compliant released mass"
       unit: "kg"
       frequency: "per batch release"
       temporal_coverage: "declared representative production period"
       site_scope: "every gas/non-solution line in scope"
-      aggregation_rule: "sum compliant released mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; batch release record"
     - protocol_id: cp_treatment_agent_release
       process_id: "gas_non_solution_preservation"
       flow_role: "uncaptured treatment-agent release"
       record_type: "emission measurement or agent balance"
       raw_fields: "batch id; substance; compartment; charged; retained; recovered; captured; measured release; method"
-      collection_method: "direct monitor where available, otherwise validated agent balance"
+      collection_method: "direct monitor where available, otherwise validated agent balance. report separately by substance and compartment; do not use charged mass as release"
       unit: "kg"
       frequency: "per batch or monitoring interval"
       temporal_coverage: "declared representative production period"
       site_scope: "every emission point in scope"
-      aggregation_rule: "report separately by substance and compartment; do not use charged mass as release"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitor calibration or signed balance and capture-efficiency evidence"
     - protocol_id: cp_selected_route_intermediate
       process_id: "storage_dispatch"
       flow_role: "intermediate from selected route"
       record_type: "storage receiving record"
       raw_fields: "batch id; route id; product identity; vegetable mass; medium mass; total received mass; timestamp"
-      collection_method: "calibrated receiving scale and batch-link record"
+      collection_method: "calibrated receiving scale and batch-link record. accept one route id per lot and sum received mass"
       unit: "kg"
       frequency: "per storage intake"
       temporal_coverage: "declared representative production period"
       site_scope: "all in-scope storage intakes"
-      aggregation_rule: "accept one route id per lot and sum received mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration; route genealogy; duplicate-route check"
     - protocol_id: cp_dispatch_packaging
       process_id: "storage_dispatch"
       flow_role: "packaging supplied to product"
       record_type: "packaging issue record"
       raw_fields: "batch id; material id; packaging mass; units; reuse status; product mass"
-      collection_method: "purchase/issue records checked by sample weighing"
+      collection_method: "purchase/issue records checked by sample weighing. sum by material and reuse status; normalize to dispatched product"
       unit: "kg"
       frequency: "per packaging configuration and batch"
       temporal_coverage: "declared representative production period"
       site_scope: "all packaging used for dispatched product"
-      aggregation_rule: "sum by material and reuse status; normalize to dispatched product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "invoice/issue record; sample-scale calibration"
     - protocol_id: cp_dispatch_energy
       process_id: "storage_dispatch"
       flow_role: "metered storage and dispatch electricity"
       record_type: "energy-meter record"
       raw_fields: "meter id; opening; closing; interval; batch ids; storage duration; allocation driver"
-      collection_method: "calibrated dedicated meter or validated submeter allocation"
+      collection_method: "calibrated dedicated meter or validated submeter allocation. subtract out-of-scope loads; allocate by documented causal driver; normalize to dispatched product"
       unit: "kWh"
       frequency: "continuous or per dispatch interval"
       temporal_coverage: "representative seasons and operating modes in the declared period"
       site_scope: "all storage and dispatch equipment in scope"
-      aggregation_rule: "subtract out-of-scope loads; allocate by documented causal driver; normalize to dispatched product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; load map; allocation reconciliation"
     - protocol_id: cp_final_product_mass
       process_id: "storage_dispatch"
@@ -894,6 +894,15 @@ dataset_production:
         - "documented load-factor rationale"
         - cp_final_product_mass
       output: "provisional kWh/kg reasoned estimate"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
@@ -979,19 +988,19 @@ data_sources:
     used_for: "functional unit, system boundary, inventory completeness, multifunctionality hierarchy and data quality"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0b8b4b24dffc1539f994027e3ee4d20b35d477633968b5acfa475dbb08d7fe5a"
+  source_sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5551"
+    - unit_id: "normative_5595"
       family: "system_boundary"
       span:
         start:
-          offset: 5551
-          line: 58
+          offset: 5595
+          line: 60
           column: 1
         end:
-          offset: 7996
-          line: 78
+          offset: 8040
+          line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_operations` | foreground production | Include receipt, preparation, the one selected provisional-preservation route, storage and dispatch, together with all known material, water, energy, product, waste and direct elementary flows crossing those process boundaries. | `eu-pef-2021-2279` |\n| `boundary_route_exclusivity` | preservation route | Select exactly one route for each modelled lot: `solution_preservation` or `gas_non_solution_preservation`. Do not model both as simultaneously occurring. A genuinely combined treatment is outside this candidate PCR until reviewed route-specific evidence expands the scope. |  |\n| `boundary_upstream_links` | purchased inputs | Link representative upstream datasets for the incoming vegetable, water, preservative agents, energy, packaging and other purchased inputs; do not recreate those upstream processes inside the foreground. | `eu-pef-2021-2279` |\n| `boundary_food_safety_controls` | food-contact operations | Include the activity records needed to describe and verify applicable GHP/HACCP controls, including water suitability, sanitation, formulation, time, temperature, pH or other facility-identified control parameters. | `codex-cxc-1-1969` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | accepted fresh or otherwise declared pre-processed vegetable lot at the preserving facility gate |\n| starting_condition_role | purchased product input with identity, condition, mass basis and upstream dataset declared |\n| product_classification_scope | CPC 3.0 subclass 21330 intermediate vegetables provisionally preserved and unsuitable in that state for immediate consumption |\n| recursive_input_rule | if an input is already a provisionally preserved vegetable in this same category, record it as a purchased starting-condition input and link a separate upstream dataset; do not repeat its earlier preservation operations in this foreground |\n| upstream_dataset_requirement | representative datasets are required for all purchased vegetables, preservative agents, water, energy, packaging and waste-treatment services |\n| disclosure | declare vegetable identity, incoming condition, route, formulation, reference-mass basis, accompanying medium, storage conditions, factory gate, exclusions and all data gaps or temporary estimates |\n\n"
       headings:
@@ -1010,12 +1019,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5551
-              line: 58
+              offset: 5595
+              line: 60
               column: 1
             end:
-              offset: 5572
-              line: 58
+              offset: 5616
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1040,16 +1049,16 @@ normative_context:
               line: 10
               column: 1
           markdown: "# Vegetables provisionally preserved\nfood-products-beverages-and-tobacco-textiles-apparel-and-leather-products\n"
-    - unit_id: "normative_32283"
+    - unit_id: "normative_32643"
       family: "allocation"
       span:
         start:
-          offset: 32283
-          line: 552
+          offset: 32643
+          line: 580
           column: 1
         end:
-          offset: 33590
-          line: 561
+          offset: 33950
+          line: 589
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | route and process-specific burdens | Avoid allocation by separately recording preparation, the selected preservation route, storage and dispatch, and by submetering or subdividing shared operations where feasible. | `eu-pef-2021-2279` |\n| `allocation_physical` | inseparable shared operations | If subdivision is not feasible, allocate by a documented relevant physical relationship that reflects causality, such as metered operating time, treated mass or occupied storage capacity and duration. Report the factor and all quantities used. | `eu-pef-2021-2279` |\n| `allocation_other_relationship` | remaining multifunctionality | Use another relationship, including economic allocation, only after documenting why subdivision/system expansion and a relevant physical relationship are not feasible; disclose prices, period and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_rejects` | vegetable rejects, spent solution and treatment residues | Treat a stream as waste and assign its treatment burden to the foreground unless a demonstrated product function and destination support co-product treatment; do not claim an avoided burden by default. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1068,12 +1077,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32283
-              line: 552
+              offset: 32643
+              line: 580
               column: 1
             end:
-              offset: 32323
-              line: 552
+              offset: 32683
+              line: 580
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1098,16 +1107,16 @@ normative_context:
               line: 10
               column: 1
           markdown: "# Vegetables provisionally preserved\nfood-products-beverages-and-tobacco-textiles-apparel-and-leather-products\n"
-    - unit_id: "normative_45131"
+    - unit_id: "normative_46380"
       family: "validation"
       span:
         start:
-          offset: 45131
-          line: 604
+          offset: 46380
+          line: 633
           column: 1
         end:
-          offset: 47100
-          line: 617
+          offset: 48349
+          line: 646
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow_semantics` | reference product flow | Fail if the dataset product is not tomato while the reference product UUID remains `4dc258f9-c5fc-47d7-821e-12526fe6b5d7`; require a verified semantically appropriate flow before publication. |  |\n| `validate_route_exclusivity` | process selection | Require exactly one of `solution_preservation` and `gas_non_solution_preservation` for each lot; fail on neither, both, or an undeclared combined route. |  |\n| `validate_product_state` | category applicability | Require evidence that the output is provisionally preserved, unsuitable in that state for immediate consumption and intended for further processing; otherwise reject CPC-21330 applicability. | `unsd-cpc-v3-21330` |\n| `validate_reference_mass_basis` | reference and normalized amounts | Require one declared gross, net or drained mass basis, separate vegetable and medium masses, and consistent use of that basis in every normalization. |  |\n| `validate_inventory_coverage` | foreground processes | Require all known material, water, energy, product, waste and direct elementary flows, with every exclusion and data gap disclosed. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | each batch and process | Require non-negative amounts and a documented mass-balance residual within the facility's declared acceptance criterion; investigate and disclose failures. |  |\n| `validate_food_control_evidence` | applicable preservation controls | Require product description, intended use and applicable monitoring/verification records defined by the facility's GHP/HACCP system. | `codex-cxc-1-1969` |\n| `validate_reasoned_estimate` | temporary unmetered energy row | Require declared equipment, operating hours, load-factor rationale, scenario bounds, temporary status and replacement trigger; fail publication if the estimate remains unreviewed. |  |\n\n"
       headings:
@@ -1126,12 +1135,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45131
-              line: 604
+              offset: 46380
+              line: 633
               column: 1
             end:
-              offset: 45153
-              line: 604
+              offset: 46402
+              line: 633
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1160,259 +1169,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_operations"
       identity_kind: "explicit"
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 5645
-          line: 62
+          offset: 5689
+          line: 64
           column: 1
         end:
-          offset: 5956
-          line: 62
+          offset: 6000
+          line: 64
           column: 312
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 5957
-          line: 63
+          offset: 6001
+          line: 65
           column: 1
         end:
-          offset: 6289
-          line: 63
+          offset: 6333
+          line: 65
           column: 333
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 6290
-          line: 64
+          offset: 6334
+          line: 66
           column: 1
         end:
-          offset: 6565
-          line: 64
+          offset: 6609
+          line: 66
           column: 276
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_food_safety_controls"
       identity_kind: "explicit"
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 6566
-          line: 65
+          offset: 6610
+          line: 67
           column: 1
         end:
-          offset: 6865
-          line: 65
+          offset: 6909
+          line: 67
           column: 300
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_32283"
+      unit_id: "normative_32643"
       source_span:
         start:
-          offset: 32396
-          line: 556
+          offset: 32756
+          line: 584
           column: 1
         end:
-          offset: 32655
-          line: 556
+          offset: 33015
+          line: 584
           column: 260
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_32283"
+      unit_id: "normative_32643"
       source_span:
         start:
-          offset: 32656
-          line: 557
+          offset: 33016
+          line: 585
           column: 1
         end:
-          offset: 32980
-          line: 557
+          offset: 33340
+          line: 585
           column: 325
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_32283"
+      unit_id: "normative_32643"
       source_span:
         start:
-          offset: 32981
-          line: 558
+          offset: 33341
+          line: 586
           column: 1
         end:
-          offset: 33279
-          line: 558
+          offset: 33639
+          line: 586
           column: 299
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_32283"
+      unit_id: "normative_32643"
       source_span:
         start:
-          offset: 33280
-          line: 559
+          offset: 33640
+          line: 587
           column: 1
         end:
-          offset: 33588
-          line: 559
+          offset: 33948
+          line: 587
           column: 309
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 45226
-          line: 608
+          offset: 46475
+          line: 637
           column: 1
         end:
-          offset: 45487
-          line: 608
+          offset: 46736
+          line: 637
           column: 262
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 45488
-          line: 609
+          offset: 46737
+          line: 638
           column: 1
         end:
-          offset: 45698
-          line: 609
+          offset: 46947
+          line: 638
           column: 211
     - pointer: "/validation_rules/2"
       rule_id: "validate_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 45699
-          line: 610
+          offset: 46948
+          line: 639
           column: 1
         end:
-          offset: 45967
-          line: 610
+          offset: 47216
+          line: 639
           column: 269
     - pointer: "/validation_rules/3"
       rule_id: "validate_reference_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 45968
-          line: 611
+          offset: 47217
+          line: 640
           column: 1
         end:
-          offset: 46193
-          line: 611
+          offset: 47442
+          line: 640
           column: 226
     - pointer: "/validation_rules/4"
       rule_id: "validate_inventory_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46194
-          line: 612
+          offset: 47443
+          line: 641
           column: 1
         end:
-          offset: 46405
-          line: 612
+          offset: 47654
+          line: 641
           column: 212
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46406
-          line: 613
+          offset: 47655
+          line: 642
           column: 1
         end:
-          offset: 46619
-          line: 613
+          offset: 47868
+          line: 642
           column: 214
     - pointer: "/validation_rules/6"
       rule_id: "validate_food_control_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46620
-          line: 614
+          offset: 47869
+          line: 643
           column: 1
         end:
-          offset: 46847
-          line: 614
+          offset: 48096
+          line: 643
           column: 228
     - pointer: "/validation_rules/7"
       rule_id: "validate_reasoned_estimate"
       identity_kind: "explicit"
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 46848
-          line: 615
+          offset: 48097
+          line: 644
           column: 1
         end:
-          offset: 47098
-          line: 615
+          offset: 48347
+          line: 644
           column: 251
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 5551
-          line: 58
+          offset: 5595
+          line: 60
           column: 1
         end:
-          offset: 5572
-          line: 58
+          offset: 5616
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5551"
+      unit_id: "normative_5595"
       source_span:
         start:
-          offset: 6893
-          line: 69
+          offset: 6937
+          line: 71
           column: 1
         end:
-          offset: 7994
-          line: 76
+          offset: 8038
+          line: 78
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32283"
+      unit_id: "normative_32643"
       source_span:
         start:
-          offset: 32283
-          line: 552
+          offset: 32643
+          line: 580
           column: 1
         end:
-          offset: 32323
-          line: 552
+          offset: 32683
+          line: 580
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45131"
+      unit_id: "normative_46380"
       source_span:
         start:
-          offset: 45131
-          line: 604
+          offset: 46380
+          line: 633
           column: 1
         end:
-          offset: 45153
-          line: 604
+          offset: 46402
+          line: 633
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1421,5 +1430,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0b8b4b24dffc1539f994027e3ee4d20b35d477633968b5acfa475dbb08d7fe5a"
-  generated_content_sha256: "sha256:17607e2e72c3b15fdb9754592e90f4b4ca6e028686b53fee26324e91c2c415e9"
+    sha256: "sha256:8b0090d0685169445449c1bb1cc77723b514089e191068f2f36373f66560f6ba"
+  generated_content_sha256: "sha256:37ee936e8302f6fde5018b9aad26838755c465ad04f994a392ac87f0cee5ecdf"

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净可销售产品 |
 | How well | 符合生产者声明的化学成分、碳含量、物理形态、粒度等级和验收规范 |
 | How long or cycle | 数据集所代表的一个生产批次或报告期；不赋予服务期限抵扣 |
-| reference_flow_link | reference_product_other_ferroalloy |
+| reference_flow_link | `reference_product_other_ferroalloy` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 工厂门口 1 kg 净可销售其他铁合金 |
+| 参考数量 | 1 |
 | 参考产品流 | 其他铁合金（已声明牌号，工厂内） |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 合金牌号与成分；碳含量；还原或重熔路线；炉型或反应容器类型；工厂地理位置；产品形态与粒度等级；具有实质影响时的水分；包装状态；报告期；电力供应；碳质还原剂来源；炉气去向；炉渣、粉尘和不合格产品去向 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+计量口径　工厂门口 1 kg 净可销售其他铁合金
 
 ## 4. 计量与单位规则
 
@@ -97,13 +99,15 @@ sync_with: pcr.en-US.md
 
 仅当石英作为声明牌号的含硅反应物入炉时记录。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：石英（已声明冶金级）
 - 流属性/单位：质量 / kg
 - 数量规则：计量干基或收到基质量并保留水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -112,13 +116,15 @@ sync_with: pcr.en-US.md
 
 当已声明化学组成的含铁氧化物原料跨越工厂边界时记录。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：氧化铁精矿（已声明牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：计量接收质量并保留水分和铁品位
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -127,13 +133,15 @@ sync_with: pcr.en-US.md
 
 经预处理的废钢作为炉料铁源时记录。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：废钢（已声明牌号和预处理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：扣除拒收量后的计量入炉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -142,13 +150,15 @@ sync_with: pcr.en-US.md
 
 将焦炭作为一种独立碳质还原剂记录，不得与木炭、煤或木片合并。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：冶金焦（已声明牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入炉质量并保留水分、灰分和碳基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -157,13 +167,15 @@ sync_with: pcr.en-US.md
 
 石灰石作为声明炉次熔剂入炉时记录。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：石灰石（已声明熔剂级）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入炉质量并保留水分和碳酸盐基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -172,13 +184,15 @@ sync_with: pcr.en-US.md
 
 记录声明炉型所用电极的净消耗量。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：石墨电极（已声明炉用牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：期初库存加接收量减期末库存和可回收残段
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cb_electrodes`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -187,13 +201,15 @@ sync_with: pcr.en-US.md
 
 将矿热炉及其专用控制设施消耗的电力与其他能源载体分开记录。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：交流电（实际场址供应）
 - 流属性/单位：能量 / MJ
 - 数量规则：归属于炉次的计量电力，按有记录的换算规则转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cb_electricity`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -202,13 +218,15 @@ sync_with: pcr.en-US.md
 
 仅记录进入工厂系统的补水；循环水在运行元数据中单独报告，不得反复计为边界投入。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：冷却水补水（已声明水源和处理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：分配给炉次的计量补水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_water`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -225,13 +243,15 @@ sync_with: pcr.en-US.md
 
 记录转入整理工序的实际声明合金牌号，并保留其物理状态。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：熔融或浇铸其他铁合金中间体（已声明牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：与出炉量和保留库存核对的计量转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cb_product`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -242,13 +262,15 @@ sync_with: pcr.en-US.md
 
 仅当实际场址去向符合数据集废物流定义时将炉渣记为废物；内部循环或作为共产品出售应另行披露。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：碳热铁合金炉渣（已声明成分）
 - 流属性/单位：质量 / kg
 - 数量规则：按声明去向离开过程的计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_residues`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -257,13 +279,15 @@ sync_with: pcr.en-US.md
 
 记录由袋式除尘器、洗涤器或其他一次控制设施去除的颗粒物，并声明其处理状态和去向。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：捕集碳热铁合金炉尘
 - 流属性/单位：质量 / kg
 - 数量规则：计量捕集质量，相关时按含水率修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cb_residues`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -274,13 +298,15 @@ sync_with: pcr.en-US.md
 
 记录经燃烧、回收或火炬之后未捕集或排放的化石源一氧化碳。生物源一氧化碳属于不同交换，不得并入本行。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）/ kg；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`）
 - 数量规则：批次化石源一氧化碳烟道与无组织排放的监测或工程计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cb_air_emissions`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -289,13 +315,15 @@ sync_with: pcr.en-US.md
 
 记录冶金焦、化石源电极消耗和其他声明化石碳源产生的直接化石源二氧化碳。生物源二氧化碳属于不同交换，不得并入本行。
 
+原始记录基准　每 kg 熔融或浇铸碳热路线产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）/ kg；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`）
 - 数量规则：批次直接化石源二氧化碳的监测或碳平衡计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸碳热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cb_air_emissions`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -310,13 +338,15 @@ sync_with: pcr.en-US.md
 
 仅对消耗五氧化二钒的声明钒铁路线记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：五氧化二钒（已声明纯度和物理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量并保留化验结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -325,13 +355,15 @@ sync_with: pcr.en-US.md
 
 仅对消耗三氧化钼的声明钼铁路线记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：三氧化钼（已声明纯度和物理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量并保留化验结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -340,13 +372,15 @@ sync_with: pcr.en-US.md
 
 仅对消耗三氧化钨的声明钨铁路线记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：三氧化钨（已声明纯度和物理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量并保留化验结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -355,13 +389,15 @@ sync_with: pcr.en-US.md
 
 仅对消耗五氧化二铌的声明铌铁路线记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：五氧化二铌（已声明纯度和物理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量并保留化验结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -370,13 +406,15 @@ sync_with: pcr.en-US.md
 
 仅对消耗含二氧化钛原料的声明钛铁路线记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：二氧化钛（已声明纯度和物理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量并保留化验结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -385,13 +423,15 @@ sync_with: pcr.en-US.md
 
 声明金属热反应使用铝时，将其作为独立还原剂记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：金属铝（已声明纯度和颗粒形态）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -400,13 +440,15 @@ sync_with: pcr.en-US.md
 
 声明硅热反应使用硅铁时，将其作为独立还原剂记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：硅铁（已声明硅含量和碳含量牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -415,13 +457,15 @@ sync_with: pcr.en-US.md
 
 经预处理的废钢作为金属热炉料铁源时记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：废钢（已声明牌号和预处理状态）
 - 流属性/单位：质量 / kg
 - 数量规则：扣除拒收量后的计量入料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -430,13 +474,15 @@ sync_with: pcr.en-US.md
 
 仅在氧化钙作为声明反应的熔剂加入时记录。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：氧化钙（已声明熔剂级）
 - 流属性/单位：质量 / kg
 - 数量规则：计量入料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_materials`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -445,13 +491,15 @@ sync_with: pcr.en-US.md
 
 记录配料、预热、抽风和专用路线设备的电力，不得与燃料合并。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：交流电（实际场址供应）
 - 流属性/单位：能量 / MJ
 - 数量规则：归属于金属热批次的计量电力，按有记录的换算规则转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mt_electricity`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -468,13 +516,15 @@ sync_with: pcr.en-US.md
 
 记录转入整理工序的实际声明合金牌号，并保留其物理状态。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：熔融或浇铸其他铁合金中间体（已声明牌号）
 - 流属性/单位：质量 / kg
 - 数量规则：与反应批次和保留库存核对的计量回收合金质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mt_product`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -485,13 +535,15 @@ sync_with: pcr.en-US.md
 
 按实际循环、销售、处理或处置去向记录已声明化学组成的反应渣。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：金属热铁合金反应渣（已声明成分）
 - 流属性/单位：质量 / kg
 - 数量规则：按声明去向离开过程的计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_residues`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -500,13 +552,15 @@ sync_with: pcr.en-US.md
 
 记录配料、反应、出炉和冷却环节捕集的颗粒物，并声明其实际处理状态和去向。
 
+原始记录基准　每 kg 熔融或浇铸金属热路线产品。
+
 - 选定流：捕集金属热铁合金反应粉尘
 - 流属性/单位：质量 / kg
 - 数量规则：计量捕集质量，相关时按含水率修正
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 熔融或浇铸金属热路线产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mt_residues`
 - 来源：`us-epa-ap42-ferroalloy-1995`
@@ -528,7 +582,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自声明上游路线的计量转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pc_internal_transfer`
@@ -543,7 +597,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于产品整理的计量电力，按有记录的换算规则转换为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pc_electricity`
@@ -561,12 +615,14 @@ sync_with: pcr.en-US.md
 
 本项是完成验收检验和最终质量确定后的参考产品。
 
+产出计量　按定义为 1 kg 净合格产品；归一化前采集批次总产出。
+
 - 选定流：其他铁合金（已声明牌号，工厂内）
-- 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）/ kg；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`）
-- 数量规则：按定义为 1 kg 净合格产品；归一化前采集批次总产出
+- 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂门口 1 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pc_product_release`
@@ -583,7 +639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按内部循环、外部回收、销售或处置的实际去向计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pc_residues`
@@ -598,7 +654,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于声明产品批次的计量捕集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pc_residues`
@@ -615,7 +671,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于声明批次的监测或工程计算排放质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 净可销售其他铁合金
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_pc_air_emissions`
@@ -636,22 +692,22 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cb_materials` | carbothermic_smelting | 炉料 | 地磅单、配料单、接收化验单 | 物料身份；供应商；批号；湿质量；水分；品位；入炉质量；退料 | 核对接收、库存变化和炉次配料单 | kg | 每次接收和配料 | 完整声明批次或年度期间 | 范围内全部碳热炉 | 按原子物料汇总入炉质量并除以路线产出 | 校准秤、供应商证书、水分与化验记录 |
-| `cp_cb_electrodes` | carbothermic_smelting | 石墨电极 | 库存与维护记录 | 期初库存；接收；期末库存；可回收残段；电极牌号 | 库存平衡计算 | kg | 每报告期 | 与炉产出相同期间 | 范围内全部碳热炉 | 净消耗质量除以路线产出 | 盘点、采购记录、维护日志 |
-| `cp_cb_electricity` | carbothermic_smelting | 炉用电力 | 结算表或分表记录 | 表号；期初和期末读数；损耗；批次归属；供应组合 | 校准电表读数 | kWh | 连续或每批 | 与炉产出相同期间 | 炉及专用控制设施 | 汇总归属读数，转换为 MJ 后除以路线产出 | 电表校准及与场址账单核对 |
-| `cp_cb_water` | carbothermic_smelting | 冷却水补水 | 水分表和处理日志 | 水源；处理状态；补水体积或质量；排污；循环量 | 分表读数和水平衡 | kg | 每日或连续 | 与炉产出相同期间 | 炉冷却系统 | 仅计边界补水并除以路线产出 | 流量计校准和水平衡闭合 |
-| `cp_cb_product` | carbothermic_smelting | 熔融或浇铸路线产品 | 出炉、钢包、浇铸和库存记录 | 合金牌号；出炉质量；转移质量；化验；库存变化 | 核对出炉、转移和库存 | kg | 每炉或每批 | 完整声明批次 | 全部碳热路线产出 | 净转移牌号特定质量 | 秤校准、化验证书、签字生产记录 |
-| `cp_cb_residues` | carbothermic_smelting | 炉渣和捕集粉尘 | 容器、料斗、地磅和去向记录 | 残余物身份；质量；水分；成分；去向；内部回用 | 直接称量并核对去向 | kg | 每次移动 | 与炉产出相同期间 | 全部路线残余物去向 | 按原子残余物和去向汇总 | 称量票、实验室成分、转移联单 |
-| `cp_cb_air_emissions` | carbothermic_smelting | 一氧化碳和二氧化碳 | 连续监测、烟气测试、炉气利用、火炬和碳平衡记录 | 气量；浓度；温度；压力；水分；氧；运行时间；碳源；回收与火炬 | 经验证监测或有文件依据的物料衡算 | kg | 连续或具有批次代表性的测试 | 与炉产出相同期间 | 范围内烟囱和物料无组织源 | 分别计算各污染物并除以路线产出 | 标气、烟气测试报告、不确定性和数据覆盖声明 |
-| `cp_mt_materials` | metallothermic_reduction | 氧化物原料、还原剂、铁源和熔剂 | 批次单、接收化验单和称量记录 | 物料身份；纯度；物理状态；批号；入料质量；退料 | 批次称量与接收和库存核对 | kg | 每个反应批次 | 完整声明批次 | 范围内全部金属热容器 | 分别汇总各原子物料并除以路线产出 | 校准秤、供应商化验、批次授权 |
-| `cp_mt_electricity` | metallothermic_reduction | 辅助电力 | 分表或设备工时记录 | 电表读数；设备负荷；运行时间；批次归属；供应组合 | 直接计量；无分表时采用有文件依据的负荷乘时间计算 | kWh | 每批或每报告期 | 与反应产出相同期间 | 专用准备、抽风和搬运设备 | 汇总归属电力，转换为 MJ 后除以路线产出 | 电表校准或设备规范与运行日志 |
-| `cp_mt_product` | metallothermic_reduction | 熔融或浇铸路线产品 | 批次收得率、出炉、浇铸和化验记录 | 合金牌号；回收质量；残留金属；化验；库存变化 | 核对反应批次和回收合金 | kg | 每批 | 完整声明批次 | 全部金属热路线产出 | 净转移牌号特定质量 | 校准秤、化验证书、签字批次记录 |
-| `cp_mt_residues` | metallothermic_reduction | 反应渣和捕集粉尘 | 容器、地磅和去向记录 | 残余物身份；质量；水分；成分；去向；内部回用 | 直接称量并核对去向 | kg | 每次移动 | 与反应产出相同期间 | 全部路线残余物去向 | 按原子残余物和去向汇总 | 称量票、实验室成分、转移联单 |
-| `cp_pc_internal_transfer` | product_conditioning | 输入合金中间体 | 转移和库存记录 | 来源过程；牌号；物理状态；转移质量；期初和期末库存 | 核对路线产出与整理接收 | kg | 每次转移 | 完整声明批次 | 范围内全部整理线 | 进入整理的净牌号特定质量 | 秤校准和跨过程核对 |
-| `cp_pc_electricity` | product_conditioning | 整理用电 | 分表或设备工时记录 | 电表读数；产线；运行时间；产品牌号；供应组合 | 直接计量；无分表时采用有文件依据的负荷乘时间计算 | kWh | 连续或每班 | 与可销售产出相同期间 | 冷却、破碎、筛分、输送和专用控制设施 | 汇总归属电力，转换为 MJ 后除以合格产品 | 电表校准或设备规范与运行日志 |
+| `cp_cb_materials` | carbothermic_smelting | 炉料 | 地磅单、配料单、接收化验单 | 物料身份；供应商；批号；湿质量；水分；品位；入炉质量；退料 | 核对接收、库存变化和炉次配料单。按原子物料汇总入炉质量并除以路线产出 | kg | 每次接收和配料 | 完整声明批次或年度期间 | 范围内全部碳热炉 | 每 1 kg 参考流 | 校准秤、供应商证书、水分与化验记录 |
+| `cp_cb_electrodes` | carbothermic_smelting | 石墨电极 | 库存与维护记录 | 期初库存；接收；期末库存；可回收残段；电极牌号 | 库存平衡计算。净消耗质量除以路线产出 | kg | 每报告期 | 与炉产出相同期间 | 范围内全部碳热炉 | 每 1 kg 参考流 | 盘点、采购记录、维护日志 |
+| `cp_cb_electricity` | carbothermic_smelting | 炉用电力 | 结算表或分表记录 | 表号；期初和期末读数；损耗；批次归属；供应组合 | 校准电表读数。汇总归属读数，转换为 MJ 后除以路线产出 | kWh | 连续或每批 | 与炉产出相同期间 | 炉及专用控制设施 | 每 1 kg 参考流 | 电表校准及与场址账单核对 |
+| `cp_cb_water` | carbothermic_smelting | 冷却水补水 | 水分表和处理日志 | 水源；处理状态；补水体积或质量；排污；循环量 | 分表读数和水平衡。仅计边界补水并除以路线产出 | kg | 每日或连续 | 与炉产出相同期间 | 炉冷却系统 | 每 1 kg 参考流 | 流量计校准和水平衡闭合 |
+| `cp_cb_product` | carbothermic_smelting | 熔融或浇铸路线产品 | 出炉、钢包、浇铸和库存记录 | 合金牌号；出炉质量；转移质量；化验；库存变化 | 核对出炉、转移和库存。净转移牌号特定质量 | kg | 每炉或每批 | 完整声明批次 | 全部碳热路线产出 | 每 1 kg 参考流 | 秤校准、化验证书、签字生产记录 |
+| `cp_cb_residues` | carbothermic_smelting | 炉渣和捕集粉尘 | 容器、料斗、地磅和去向记录 | 残余物身份；质量；水分；成分；去向；内部回用 | 直接称量并核对去向。按原子残余物和去向汇总 | kg | 每次移动 | 与炉产出相同期间 | 全部路线残余物去向 | 每 1 kg 参考流 | 称量票、实验室成分、转移联单 |
+| `cp_cb_air_emissions` | carbothermic_smelting | 一氧化碳和二氧化碳 | 连续监测、烟气测试、炉气利用、火炬和碳平衡记录 | 气量；浓度；温度；压力；水分；氧；运行时间；碳源；回收与火炬 | 经验证监测或有文件依据的物料衡算。分别计算各污染物并除以路线产出 | kg | 连续或具有批次代表性的测试 | 与炉产出相同期间 | 范围内烟囱和物料无组织源 | 每 1 kg 参考流 | 标气、烟气测试报告、不确定性和数据覆盖声明 |
+| `cp_mt_materials` | metallothermic_reduction | 氧化物原料、还原剂、铁源和熔剂 | 批次单、接收化验单和称量记录 | 物料身份；纯度；物理状态；批号；入料质量；退料 | 批次称量与接收和库存核对。分别汇总各原子物料并除以路线产出 | kg | 每个反应批次 | 完整声明批次 | 范围内全部金属热容器 | 每 1 kg 参考流 | 校准秤、供应商化验、批次授权 |
+| `cp_mt_electricity` | metallothermic_reduction | 辅助电力 | 分表或设备工时记录 | 电表读数；设备负荷；运行时间；批次归属；供应组合 | 直接计量；无分表时采用有文件依据的负荷乘时间计算。汇总归属电力，转换为 MJ 后除以路线产出 | kWh | 每批或每报告期 | 与反应产出相同期间 | 专用准备、抽风和搬运设备 | 每 1 kg 参考流 | 电表校准或设备规范与运行日志 |
+| `cp_mt_product` | metallothermic_reduction | 熔融或浇铸路线产品 | 批次收得率、出炉、浇铸和化验记录 | 合金牌号；回收质量；残留金属；化验；库存变化 | 核对反应批次和回收合金。净转移牌号特定质量 | kg | 每批 | 完整声明批次 | 全部金属热路线产出 | 每 1 kg 参考流 | 校准秤、化验证书、签字批次记录 |
+| `cp_mt_residues` | metallothermic_reduction | 反应渣和捕集粉尘 | 容器、地磅和去向记录 | 残余物身份；质量；水分；成分；去向；内部回用 | 直接称量并核对去向。按原子残余物和去向汇总 | kg | 每次移动 | 与反应产出相同期间 | 全部路线残余物去向 | 每 1 kg 参考流 | 称量票、实验室成分、转移联单 |
+| `cp_pc_internal_transfer` | product_conditioning | 输入合金中间体 | 转移和库存记录 | 来源过程；牌号；物理状态；转移质量；期初和期末库存 | 核对路线产出与整理接收。进入整理的净牌号特定质量 | kg | 每次转移 | 完整声明批次 | 范围内全部整理线 | 每 1 kg 参考流 | 秤校准和跨过程核对 |
+| `cp_pc_electricity` | product_conditioning | 整理用电 | 分表或设备工时记录 | 电表读数；产线；运行时间；产品牌号；供应组合 | 直接计量；无分表时采用有文件依据的负荷乘时间计算。汇总归属电力，转换为 MJ 后除以合格产品 | kWh | 连续或每班 | 与可销售产出相同期间 | 冷却、破碎、筛分、输送和专用控制设施 | 每 1 kg 参考流 | 电表校准或设备规范与运行日志 |
 | `cp_pc_product_release` | product_conditioning | 可销售产品 | 包装、发运、库存和质量放行记录 | 牌号；批号；毛质量；包装皮重；净质量；化验；粒度；水分；放行状态 | 核对合格净质量、发运和库存变化 | kg | 每个放行批次 | 完整声明批次 | 全部产品放行点 | 按声明牌号汇总合格净产品 | 校准秤、实验室证书、放行授权 |
-| `cp_pc_residues` | product_conditioning | 不合格废料和捕集粉尘 | 拒收、容器、地磅和去向记录 | 残余物身份；牌号；质量；水分；去向；内部回用 | 直接称量并核对去向 | kg | 每次移动 | 与可销售产出相同期间 | 全部整理残余物去向 | 按原子残余物和去向汇总 | 称量票、拒收记录、转移联单 |
-| `cp_pc_air_emissions` | product_conditioning | PM10 | 烟气测试、除尘控制和运行记录 | 气量；PM10 浓度；运行时间；控制状态；物料处理量 | 与实际控制运行关联的经验证烟气测试或工程计算 | kg | 具有批次代表性的测试及每次控制状态变化 | 与可销售产出相同期间 | 整理排气口和识别出的无组织源 | 计算排放 PM10 并除以合格产品 | 烟气测试报告、控制维护日志、不确定性声明 |
+| `cp_pc_residues` | product_conditioning | 不合格废料和捕集粉尘 | 拒收、容器、地磅和去向记录 | 残余物身份；牌号；质量；水分；去向；内部回用 | 直接称量并核对去向。按原子残余物和去向汇总 | kg | 每次移动 | 与可销售产出相同期间 | 全部整理残余物去向 | 每 1 kg 参考流 | 称量票、拒收记录、转移联单 |
+| `cp_pc_air_emissions` | product_conditioning | PM10 | 烟气测试、除尘控制和运行记录 | 气量；PM10 浓度；运行时间；控制状态；物料处理量 | 与实际控制运行关联的经验证烟气测试或工程计算。计算排放 PM10 并除以合格产品 | kg | 具有批次代表性的测试及每次控制状态变化 | 与可销售产出相同期间 | 整理排气口和识别出的无组织源 | 每 1 kg 参考流 | 烟气测试报告、控制维护日志、不确定性声明 |
 
 ### 计算规则
 
@@ -661,6 +717,7 @@ sync_with: pcr.en-US.md
 | `calc_stock_balance` | 电极和库存物料 | 消耗量 = 期初库存 + 接收量 - 期末库存 - 外部退回或转移量；核对未解释损失。 | 期初库存；接收；期末库存；退回；转移 | 净消耗质量 |  |
 | `calc_carbon_emissions` | 直接一氧化碳和二氧化碳 | 使用经验证的浓度与流量监测或有文件依据的碳平衡；仅在计量时扣除回收或输出的含碳气体，并避免重复计算后续燃烧。 | 气量；浓度；时间；水分；氧；碳投入；回收炉气；火炬记录 | 分开的一氧化碳与二氧化碳直接排放质量 | `us-epa-ap42-ferroalloy-1995` |
 | `calc_mass_reconciliation` | 各路线和整理过程 | 比较物料总投入与产品、内部转移、残余物、已测排放和库存变化；保留并调查差额，不得强行闭合。 | 物料投入；产品；残余物；已测排放；库存变化 | 有记录的路线质量平衡差额 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门处 1 kg 成品参考产品 |
 | How well | 符合所申报型号配置，并通过制造商放行、功能和安全测试 |
 | How long or cycle | 一个申报生产期；使用寿命与使用阶段负载周期须单独申报，不属于本工厂门功能单位 |
-| reference_flow_link | 归一化输出行 `finished_terminal_output` 提供参考产品 |
+| reference_flow_link | `finished_terminal_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 销售终端、自动取款机和类似机器 `2c387020-8faf-4bc5-bdc3-a3111560c91b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品系列（POS 终端、可联网收银机、ATM 或类似机器）；型号与硬件配置；单机质量；显示器类型；外壳材料；电源类型；是否集成打印机、读卡器、键盘、现金分配器和保险柜；软件/固件版本；测试覆盖；是否包括包装；生产地域；申报期；工厂门边界 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　归一化输出行 `finished_terminal_output` 提供参考产品
 
 ## 4. 计量与单位规则
 
@@ -99,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测净安装质量加有文件证明的装配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -114,7 +116,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测净安装质量加有文件证明的装配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测净安装或随附质量加有文件证明的装配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测净安装质量加有文件证明的制造或装配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -159,7 +161,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测净安装质量加有文件证明的装配损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -174,7 +176,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于申报期的计量电力，换算为 MJ 后按已放行产品质量归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electricity_metering`
@@ -189,7 +191,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至合格产品的实测纸箱质量，扣除有文件证明的未使用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -204,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至合格产品的实测衬垫质量，扣除有文件证明的未使用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_packaging_mass`
@@ -222,12 +224,14 @@ sync_with: pcr.en-US.md
 
 仅记录在工厂门放行的合格成品，使用准确的 Tiangong 公开状态 100 参考产品流。
 
+产出计量　实测放行产品质量，归一化为准确的 1 kg。
+
 - 选定流：销售终端、自动取款机和类似机器 `2c387020-8faf-4bc5-bdc3-a3111560c91b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：实测放行产品质量，归一化为准确的 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output_mass`
@@ -244,7 +248,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量送往储存或处理的分类装配线路板废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_segregated_waste_mass`
@@ -259,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量作为废物离开过程的分类钢制边角料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_segregated_waste_mass`
@@ -274,7 +278,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量作为废物离开过程的分类 ABS 废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_segregated_waste_mass`
@@ -289,7 +293,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开过程的纸板包装废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行终端成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_segregated_waste_mass`
@@ -309,14 +313,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_packaging_mass` | `terminal_final_assembly` | 已安装组件及随产品发运的包装 | BOM、领料、收货及校准秤记录 | 型号；组件标识；发放数量；退回数量；实测单件质量；报废质量；是否包括包装 | 将已放行型号 BOM 与仓库发放/退回记录及型号特定称量核对 | kg | 每个型号/修订版及每个申报期 | 完整申报期 | 申报场址全部装配和包装线 | 汇总归属于放行产品的净发放质量；有文件证明的现场损失仅加计一次 | 经批准 BOM 修订版、领退料核对、秤校准、差异调查 |
-| `cp_electricity_metering` | `terminal_final_assembly` | 装配与测试用电 | 电表及设备运行记录 | 电表起止读数；倍率；生产线/测试工位；运行时间；型号；放行质量；分配驱动因素 | 优先读取专用电表；否则核对共用电表与有文件证明的因果分配驱动因素 | kWh 和 MJ | 至少每月一次，并在型号/测试程序变更时采集 | 完整申报期 | 所有纳入的装配、配置、测试和包装设备 | kWh 换算 MJ，扣除有文件证明的排除负载，分配其余共用电量，再除以放行质量 | 电表标识与校准、账单核对、负载边界图、分配记录 |
+| `cp_component_packaging_mass` | `terminal_final_assembly` | 已安装组件及随产品发运的包装 | BOM、领料、收货及校准秤记录 | 型号；组件标识；发放数量；退回数量；实测单件质量；报废质量；是否包括包装 | 将已放行型号 BOM 与仓库发放/退回记录及型号特定称量核对。汇总归属于放行产品的净发放质量；有文件证明的现场损失仅加计一次 | kg | 每个型号/修订版及每个申报期 | 完整申报期 | 申报场址全部装配和包装线 | 每 1 kg 参考流 | 经批准 BOM 修订版、领退料核对、秤校准、差异调查 |
+| `cp_electricity_metering` | `terminal_final_assembly` | 装配与测试用电 | 电表及设备运行记录 | 电表起止读数；倍率；生产线/测试工位；运行时间；型号；放行质量；分配驱动因素 | 优先读取专用电表；否则核对共用电表与有文件证明的因果分配驱动因素。kWh 换算 MJ，扣除有文件证明的排除负载，分配其余共用电量，再除以放行质量 | kWh 和 MJ | 至少每月一次，并在型号/测试程序变更时采集 | 完整申报期 | 所有纳入的装配、配置、测试和包装设备 | 每 1 kg 参考流 | 电表标识与校准、账单核对、负载边界图、分配记录 |
 | `cp_product_output_mass` | `terminal_final_assembly` | 已放行成品 | 放行记录和校准秤记录 | 型号；序列号/批次；放行数量；未包装质量；包装后质量；包装申报 | 将放行记录与型号特定实测质量及报废记录核对 | kg | 每个型号/修订版及每个申报期 | 完整申报期 | 所有纳入生产线 | 仅按所申报包装状态汇总合格放行质量 | 放行授权、秤校准、包装前后质量核对 |
-| `cp_segregated_waste_mass` | `terminal_final_assembly` | PCB、钢、ABS 和纸板废物 | 废物容器称量单和转移联单 | 废物身份；容器皮重/毛重；污染；日期；来源生产线；去向；供应商退货标记 | 称量每个分类流，并核对场内储存量变化和外运联单 | kg | 每次转移；按月汇总 | 包含期初和期末库存的完整申报期 | 所有纳入生产和废物储存区域 | 净产生废物 = 外运量 + 期末库存 - 期初库存；排除有文件证明的非废物供应商退货 | 秤校准、照片/标签、联单、库存核对、污染说明 |
+| `cp_segregated_waste_mass` | `terminal_final_assembly` | PCB、钢、ABS 和纸板废物 | 废物容器称量单和转移联单 | 废物身份；容器皮重/毛重；污染；日期；来源生产线；去向；供应商退货标记 | 称量每个分类流，并核对场内储存量变化和外运联单。净产生废物 = 外运量 + 期末库存 - 期初库存；排除有文件证明的非废物供应商退货 | kg | 每次转移；按月汇总 | 包含期初和期末库存的完整申报期 | 所有纳入生产和废物储存区域 | 每 1 kg 参考流 | 秤校准、照片/标签、联单、库存核对、污染说明 |
 
 ### 计算规则
 

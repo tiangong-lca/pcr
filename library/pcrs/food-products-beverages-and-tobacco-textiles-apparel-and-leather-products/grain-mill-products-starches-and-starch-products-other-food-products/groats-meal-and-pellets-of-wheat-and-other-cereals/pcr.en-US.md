@@ -37,11 +37,13 @@ No default amount, range, yield, moisture adjustment, energy intensity, loss fra
 | How much | 1 kg net conforming product, excluding every packaging material. |
 | How well | Meets the locked species identity, product-form definition, composition, moisture, particle-size or pellet-size, hygiene, and release specification. |
 | How long or cycle | One released production batch; facility storage duration through release is disclosed. |
-| reference_flow_link | Assign the 1 kg reference amount to exactly one `final_<species>_<form>` output row in `packaging_storage_release`; every other final-product row is not applicable. |
+| reference_flow_link | `final_common_wheat_groats` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Groats, meal and pellets of wheat and other cereals `d38c3022-dc92-41e0-83b7-6bc99fa5b392` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +51,8 @@ No default amount, range, yield, moisture adjustment, energy intensity, loss fra
 | Required qualifiers | botanical cereal species; groats or meal or pellets form; whole or dehulled or degermed state; exact particle-size or pellet-size specification; moisture basis and release moisture; actual cleaning and conditioning route; actual dehulling and milling route; pelleting and cooling route when applicable; exact packaging composition; bulk or packaged release state; net conforming mass; co-product routing; reject routing; dust-control configuration; wastewater routing |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or equivalent data-package fields. The broad Tiangong reference identity never authorises averaging across species or forms.
+
+Product and gate — Assign the 1 kg reference amount to exactly one `final_<species>_<form>` output row in `packaging_storage_release`; every other final-product row is not applicable.
 
 ## 4. Measurement and Unit Rules
 
@@ -125,7 +129,7 @@ Common wheat grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -143,7 +147,7 @@ Durum wheat grain is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -161,7 +165,7 @@ Rye grain is recorded as one atomic input product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -179,7 +183,7 @@ Barley grain is recorded as one atomic input product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -197,7 +201,7 @@ Oat grain is recorded as one atomic input product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -215,7 +219,7 @@ Maize grain is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -233,7 +237,7 @@ Sorghum grain is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -251,7 +255,7 @@ Pearl millet grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -269,7 +273,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -287,7 +291,7 @@ Diesel fuel is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -305,7 +309,7 @@ Liquefied petroleum gas is recorded as one atomic input product exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -323,7 +327,7 @@ Ammonia refrigerant R717 makeup is recorded as one atomic input product exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -341,7 +345,7 @@ Carbon dioxide refrigerant R744 makeup is recorded as one atomic input product e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -359,7 +363,7 @@ Propane refrigerant R290 makeup is recorded as one atomic input product exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_inputs`
@@ -390,7 +394,7 @@ Accepted Common wheat grain is recorded as one atomic output product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -408,7 +412,7 @@ Accepted Durum wheat grain is recorded as one atomic output product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -426,7 +430,7 @@ Accepted Rye grain is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -444,7 +448,7 @@ Accepted Barley grain is recorded as one atomic output product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -462,7 +466,7 @@ Accepted Oat grain is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -480,7 +484,7 @@ Accepted Maize grain is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -498,7 +502,7 @@ Accepted Sorghum grain is recorded as one atomic output product exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -516,7 +520,7 @@ Accepted Pearl millet grain is recorded as one atomic output product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -537,7 +541,7 @@ Common wheat grain receiving reject is recorded as one atomic output waste excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -555,7 +559,7 @@ Durum wheat grain receiving reject is recorded as one atomic output waste exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -573,7 +577,7 @@ Rye grain receiving reject is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -591,7 +595,7 @@ Barley grain receiving reject is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -609,7 +613,7 @@ Oat grain receiving reject is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -627,7 +631,7 @@ Maize grain receiving reject is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -645,7 +649,7 @@ Sorghum grain receiving reject is recorded as one atomic output waste exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -663,7 +667,7 @@ Pearl millet grain receiving reject is recorded as one atomic output waste excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -681,7 +685,7 @@ Low-density polyethylene inbound liner waste is recorded as one atomic output wa
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -699,7 +703,7 @@ Woven polypropylene inbound sack waste is recorded as one atomic output waste ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -717,7 +721,7 @@ Corrugated fibreboard inbound carton waste is recorded as one atomic output wast
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -735,7 +739,7 @@ Wooden inbound pallet waste is recorded as one atomic output waste exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_outputs`
@@ -756,7 +760,7 @@ Ammonia R717 to air is recorded as one atomic output elementary exchange in this
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -774,7 +778,7 @@ Carbon dioxide R744 to air is recorded as one atomic output elementary exchange 
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -792,7 +796,7 @@ Propane R290 to air is recorded as one atomic output elementary exchange in this
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -810,7 +814,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -828,7 +832,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receiving_outputs`
@@ -854,7 +858,7 @@ Accepted Common wheat grain is recorded as one atomic input product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -872,7 +876,7 @@ Accepted Durum wheat grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -890,7 +894,7 @@ Accepted Rye grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -908,7 +912,7 @@ Accepted Barley grain is recorded as one atomic input product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -926,7 +930,7 @@ Accepted Oat grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -944,7 +948,7 @@ Accepted Maize grain is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -962,7 +966,7 @@ Accepted Sorghum grain is recorded as one atomic input product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -980,7 +984,7 @@ Accepted Pearl millet grain is recorded as one atomic input product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -998,7 +1002,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1016,7 +1020,7 @@ Compressed air is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1034,7 +1038,7 @@ Process water for wet grain cleaning is recorded as one atomic input product exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1052,7 +1056,7 @@ Food-grade white mineral oil is recorded as one atomic input product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1070,7 +1074,7 @@ Refined soybean oil is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_inputs`
@@ -1101,7 +1105,7 @@ Cleaned Common wheat grain is recorded as one atomic output product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1119,7 +1123,7 @@ Cleaned Durum wheat grain is recorded as one atomic output product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1137,7 +1141,7 @@ Cleaned Rye grain is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1155,7 +1159,7 @@ Cleaned Barley grain is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1173,7 +1177,7 @@ Cleaned Oat grain is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1191,7 +1195,7 @@ Cleaned Maize grain is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1209,7 +1213,7 @@ Cleaned Sorghum grain is recorded as one atomic output product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1227,7 +1231,7 @@ Cleaned Pearl millet grain is recorded as one atomic output product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1248,7 +1252,7 @@ Common wheat cleaning screenings is recorded as one atomic output waste exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1266,7 +1270,7 @@ Durum wheat cleaning screenings is recorded as one atomic output waste exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1284,7 +1288,7 @@ Rye cleaning screenings is recorded as one atomic output waste exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1302,7 +1306,7 @@ Barley cleaning screenings is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1320,7 +1324,7 @@ Oats cleaning screenings is recorded as one atomic output waste exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1338,7 +1342,7 @@ Maize cleaning screenings is recorded as one atomic output waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1356,7 +1360,7 @@ Sorghum cleaning screenings is recorded as one atomic output waste exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1374,7 +1378,7 @@ Pearl millet cleaning screenings is recorded as one atomic output waste exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1392,7 +1396,7 @@ Stone cleaning reject is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1410,7 +1414,7 @@ Sand cleaning reject is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1428,7 +1432,7 @@ Ferrous metal cleaning reject is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1446,7 +1450,7 @@ Chaff cleaning reject is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1464,7 +1468,7 @@ Weed seed cleaning reject is recorded as one atomic output waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1482,7 +1486,7 @@ Wet grain cleaning wastewater is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1503,7 +1507,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1521,7 +1525,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_outputs`
@@ -1547,7 +1551,7 @@ Cleaned Common wheat grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1565,7 +1569,7 @@ Cleaned Durum wheat grain is recorded as one atomic input product exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1583,7 +1587,7 @@ Cleaned Rye grain is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1601,7 +1605,7 @@ Cleaned Barley grain is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1619,7 +1623,7 @@ Cleaned Oat grain is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1637,7 +1641,7 @@ Cleaned Maize grain is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1655,7 +1659,7 @@ Cleaned Sorghum grain is recorded as one atomic input product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1673,7 +1677,7 @@ Cleaned Pearl millet grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1691,7 +1695,7 @@ Process water for grain tempering is recorded as one atomic input product exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1709,7 +1713,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1727,7 +1731,7 @@ Purchased steam is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1745,7 +1749,7 @@ Purchased hot water is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_inputs`
@@ -1776,7 +1780,7 @@ Tempered Common wheat grain is recorded as one atomic output product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1794,7 +1798,7 @@ Tempered Durum wheat grain is recorded as one atomic output product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1812,7 +1816,7 @@ Tempered Rye grain is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1830,7 +1834,7 @@ Tempered Barley grain is recorded as one atomic output product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1848,7 +1852,7 @@ Tempered Oat grain is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1866,7 +1870,7 @@ Tempered Maize grain is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1884,7 +1888,7 @@ Tempered Sorghum grain is recorded as one atomic output product exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1902,7 +1906,7 @@ Tempered Pearl millet grain is recorded as one atomic output product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1923,7 +1927,7 @@ Grain conditioning condensate is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
@@ -1953,7 +1957,7 @@ Cleaned Common wheat grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -1971,7 +1975,7 @@ Tempered Common wheat grain is recorded as one atomic input product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -1989,7 +1993,7 @@ Cleaned Durum wheat grain is recorded as one atomic input product exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2007,7 +2011,7 @@ Tempered Durum wheat grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2025,7 +2029,7 @@ Cleaned Rye grain is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2043,7 +2047,7 @@ Tempered Rye grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2061,7 +2065,7 @@ Cleaned Barley grain is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2079,7 +2083,7 @@ Tempered Barley grain is recorded as one atomic input product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2097,7 +2101,7 @@ Cleaned Oat grain is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2115,7 +2119,7 @@ Tempered Oat grain is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2133,7 +2137,7 @@ Cleaned Maize grain is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2151,7 +2155,7 @@ Tempered Maize grain is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2169,7 +2173,7 @@ Cleaned Sorghum grain is recorded as one atomic input product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2187,7 +2191,7 @@ Tempered Sorghum grain is recorded as one atomic input product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2205,7 +2209,7 @@ Cleaned Pearl millet grain is recorded as one atomic input product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2223,7 +2227,7 @@ Tempered Pearl millet grain is recorded as one atomic input product exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2241,7 +2245,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2259,7 +2263,7 @@ Compressed air is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2277,7 +2281,7 @@ Cooling water is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
@@ -2308,7 +2312,7 @@ Common wheat groats is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2326,7 +2330,7 @@ Common wheat meal is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2344,7 +2348,7 @@ Common wheat bran is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2362,7 +2366,7 @@ Common wheat germ is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2380,7 +2384,7 @@ Durum wheat groats is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2398,7 +2402,7 @@ Durum wheat meal is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2416,7 +2420,7 @@ Durum wheat bran is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2434,7 +2438,7 @@ Durum wheat germ is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2452,7 +2456,7 @@ Rye groats is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2470,7 +2474,7 @@ Rye meal is recorded as one atomic output product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2488,7 +2492,7 @@ Rye bran is recorded as one atomic output product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2506,7 +2510,7 @@ Rye germ is recorded as one atomic output product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2524,7 +2528,7 @@ Barley groats is recorded as one atomic output product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2542,7 +2546,7 @@ Barley meal is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2560,7 +2564,7 @@ Barley hulls is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2578,7 +2582,7 @@ Barley germ is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2596,7 +2600,7 @@ Oats groats is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2614,7 +2618,7 @@ Oats meal is recorded as one atomic output product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2632,7 +2636,7 @@ Oat hulls is recorded as one atomic output product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2650,7 +2654,7 @@ Oat germ is recorded as one atomic output product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2668,7 +2672,7 @@ Maize groats is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2686,7 +2690,7 @@ Maize meal is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2704,7 +2708,7 @@ Maize bran is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2722,7 +2726,7 @@ Maize germ is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2740,7 +2744,7 @@ Sorghum groats is recorded as one atomic output product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2758,7 +2762,7 @@ Sorghum meal is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2776,7 +2780,7 @@ Sorghum bran is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2794,7 +2798,7 @@ Sorghum germ is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2812,7 +2816,7 @@ Pearl millet groats is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2830,7 +2834,7 @@ Pearl millet meal is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2848,7 +2852,7 @@ Pearl millet bran is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2866,7 +2870,7 @@ Pearl millet germ is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2887,7 +2891,7 @@ Common wheat milling tailings is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2905,7 +2909,7 @@ Durum wheat milling tailings is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2923,7 +2927,7 @@ Rye milling tailings is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2941,7 +2945,7 @@ Barley milling tailings is recorded as one atomic output waste exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2959,7 +2963,7 @@ Oats milling tailings is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2977,7 +2981,7 @@ Maize milling tailings is recorded as one atomic output waste exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -2995,7 +2999,7 @@ Sorghum milling tailings is recorded as one atomic output waste exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -3013,7 +3017,7 @@ Pearl millet milling tailings is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -3031,7 +3035,7 @@ Alloy steel milling wear debris is recorded as one atomic output waste exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -3049,7 +3053,7 @@ Polyester sieve mesh waste is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -3067,7 +3071,7 @@ Milling cooling wastewater is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
@@ -3088,7 +3092,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_outputs`
@@ -3106,7 +3110,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milling_outputs`
@@ -3132,7 +3136,7 @@ Common wheat meal is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3150,7 +3154,7 @@ Durum wheat meal is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3168,7 +3172,7 @@ Rye meal is recorded as one atomic input product exchange in this process; it do
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3186,7 +3190,7 @@ Barley meal is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3204,7 +3208,7 @@ Oats meal is recorded as one atomic input product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3222,7 +3226,7 @@ Maize meal is recorded as one atomic input product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3240,7 +3244,7 @@ Sorghum meal is recorded as one atomic input product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3258,7 +3262,7 @@ Pearl millet meal is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3276,7 +3280,7 @@ Process water for pellet conditioning is recorded as one atomic input product ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3294,7 +3298,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3312,7 +3316,7 @@ Purchased steam is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3330,7 +3334,7 @@ Purchased hot water is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_inputs`
@@ -3361,7 +3365,7 @@ Common wheat pellets is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3379,7 +3383,7 @@ Common wheat pellet fines is recorded as one atomic output product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3397,7 +3401,7 @@ Durum wheat pellets is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3415,7 +3419,7 @@ Durum wheat pellet fines is recorded as one atomic output product exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3433,7 +3437,7 @@ Rye pellets is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3451,7 +3455,7 @@ Rye pellet fines is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3469,7 +3473,7 @@ Barley pellets is recorded as one atomic output product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3487,7 +3491,7 @@ Barley pellet fines is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3505,7 +3509,7 @@ Oats pellets is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3523,7 +3527,7 @@ Oats pellet fines is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3541,7 +3545,7 @@ Maize pellets is recorded as one atomic output product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3559,7 +3563,7 @@ Maize pellet fines is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3577,7 +3581,7 @@ Sorghum pellets is recorded as one atomic output product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3595,7 +3599,7 @@ Sorghum pellet fines is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3613,7 +3617,7 @@ Pearl millet pellets is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3631,7 +3635,7 @@ Pearl millet pellet fines is recorded as one atomic output product exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3652,7 +3656,7 @@ Off-spec common wheat pellets is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3670,7 +3674,7 @@ Off-spec durum wheat pellets is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3688,7 +3692,7 @@ Off-spec rye pellets is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3706,7 +3710,7 @@ Off-spec barley pellets is recorded as one atomic output waste exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3724,7 +3728,7 @@ Off-spec oats pellets is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3742,7 +3746,7 @@ Off-spec maize pellets is recorded as one atomic output waste exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3760,7 +3764,7 @@ Off-spec sorghum pellets is recorded as one atomic output waste exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3778,7 +3782,7 @@ Off-spec pearl millet pellets is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3796,7 +3800,7 @@ Pellet conditioning condensate is recorded as one atomic output waste exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3817,7 +3821,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3835,7 +3839,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pellet_outputs`
@@ -3861,7 +3865,7 @@ Common wheat groats is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3879,7 +3883,7 @@ Common wheat meal is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3897,7 +3901,7 @@ Common wheat pellets is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3915,7 +3919,7 @@ Durum wheat groats is recorded as one atomic input product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3933,7 +3937,7 @@ Durum wheat meal is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3951,7 +3955,7 @@ Durum wheat pellets is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3969,7 +3973,7 @@ Rye groats is recorded as one atomic input product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -3987,7 +3991,7 @@ Rye meal is recorded as one atomic input product exchange in this process; it do
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4005,7 +4009,7 @@ Rye pellets is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4023,7 +4027,7 @@ Barley groats is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4041,7 +4045,7 @@ Barley meal is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4059,7 +4063,7 @@ Barley pellets is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4077,7 +4081,7 @@ Oats groats is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4095,7 +4099,7 @@ Oats meal is recorded as one atomic input product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4113,7 +4117,7 @@ Oats pellets is recorded as one atomic input product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4131,7 +4135,7 @@ Maize groats is recorded as one atomic input product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4149,7 +4153,7 @@ Maize meal is recorded as one atomic input product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4167,7 +4171,7 @@ Maize pellets is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4185,7 +4189,7 @@ Sorghum groats is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4203,7 +4207,7 @@ Sorghum meal is recorded as one atomic input product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4221,7 +4225,7 @@ Sorghum pellets is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4239,7 +4243,7 @@ Pearl millet groats is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4257,7 +4261,7 @@ Pearl millet meal is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4275,7 +4279,7 @@ Pearl millet pellets is recorded as one atomic input product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4293,7 +4297,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4311,7 +4315,7 @@ Low-density polyethylene bag is recorded as one atomic input product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4329,7 +4333,7 @@ Woven polypropylene sack is recorded as one atomic input product exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4347,7 +4351,7 @@ Kraft paper sack is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4365,7 +4369,7 @@ Corrugated fibreboard carton is recorded as one atomic input product exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4383,7 +4387,7 @@ Wooden pallet is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4401,7 +4405,7 @@ Steel strapping is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4419,7 +4423,7 @@ Low-density polyethylene stretch film is recorded as one atomic input product ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4437,7 +4441,7 @@ Ammonia refrigerant R717 makeup is recorded as one atomic input product exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4455,7 +4459,7 @@ Carbon dioxide refrigerant R744 makeup is recorded as one atomic input product e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4473,7 +4477,7 @@ Propane refrigerant R290 makeup is recorded as one atomic input product exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_inputs`
@@ -4499,12 +4503,16 @@ No atomic exchange is declared in this group for the current PCR.
 
 Common wheat groats is recorded as one atomic output product exchange in this process; it does not represent any other grain, material, carrier, waste, pollutant, or emission.
 
+Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Common wheat groats
 - Flow property / unit: Mass / kg
-- Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4522,7 +4530,7 @@ Common wheat meal is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4540,7 +4548,7 @@ Common wheat pellets is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4558,7 +4566,7 @@ Durum wheat groats is recorded as one atomic output product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4576,7 +4584,7 @@ Durum wheat meal is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4594,7 +4602,7 @@ Durum wheat pellets is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4612,7 +4620,7 @@ Rye groats is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4630,7 +4638,7 @@ Rye meal is recorded as one atomic output product exchange in this process; it d
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4648,7 +4656,7 @@ Rye pellets is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4666,7 +4674,7 @@ Barley groats is recorded as one atomic output product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4684,7 +4692,7 @@ Barley meal is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4702,7 +4710,7 @@ Barley pellets is recorded as one atomic output product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4720,7 +4728,7 @@ Oats groats is recorded as one atomic output product exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4738,7 +4746,7 @@ Oats meal is recorded as one atomic output product exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4756,7 +4764,7 @@ Oats pellets is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4774,7 +4782,7 @@ Maize groats is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4792,7 +4800,7 @@ Maize meal is recorded as one atomic output product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4810,7 +4818,7 @@ Maize pellets is recorded as one atomic output product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4828,7 +4836,7 @@ Sorghum groats is recorded as one atomic output product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4846,7 +4854,7 @@ Sorghum meal is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4864,7 +4872,7 @@ Sorghum pellets is recorded as one atomic output product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4882,7 +4890,7 @@ Pearl millet groats is recorded as one atomic output product exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4900,7 +4908,7 @@ Pearl millet meal is recorded as one atomic output product exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4918,7 +4926,7 @@ Pearl millet pellets is recorded as one atomic output product exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4939,7 +4947,7 @@ Off-spec common wheat groats is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4957,7 +4965,7 @@ Off-spec common wheat meal is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4975,7 +4983,7 @@ Off-spec common wheat pellets is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -4993,7 +5001,7 @@ Off-spec durum wheat groats is recorded as one atomic output waste exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5011,7 +5019,7 @@ Off-spec durum wheat meal is recorded as one atomic output waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5029,7 +5037,7 @@ Off-spec durum wheat pellets is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5047,7 +5055,7 @@ Off-spec rye groats is recorded as one atomic output waste exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5065,7 +5073,7 @@ Off-spec rye meal is recorded as one atomic output waste exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5083,7 +5091,7 @@ Off-spec rye pellets is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5101,7 +5109,7 @@ Off-spec barley groats is recorded as one atomic output waste exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5119,7 +5127,7 @@ Off-spec barley meal is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5137,7 +5145,7 @@ Off-spec barley pellets is recorded as one atomic output waste exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5155,7 +5163,7 @@ Off-spec oats groats is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5173,7 +5181,7 @@ Off-spec oats meal is recorded as one atomic output waste exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5191,7 +5199,7 @@ Off-spec oats pellets is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5209,7 +5217,7 @@ Off-spec maize groats is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5227,7 +5235,7 @@ Off-spec maize meal is recorded as one atomic output waste exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5245,7 +5253,7 @@ Off-spec maize pellets is recorded as one atomic output waste exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5263,7 +5271,7 @@ Off-spec sorghum groats is recorded as one atomic output waste exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5281,7 +5289,7 @@ Off-spec sorghum meal is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5299,7 +5307,7 @@ Off-spec sorghum pellets is recorded as one atomic output waste exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5317,7 +5325,7 @@ Off-spec pearl millet groats is recorded as one atomic output waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5335,7 +5343,7 @@ Off-spec pearl millet meal is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5353,7 +5361,7 @@ Off-spec pearl millet pellets is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5371,7 +5379,7 @@ Low-density polyethylene bag scrap is recorded as one atomic output waste exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5389,7 +5397,7 @@ Woven polypropylene sack scrap is recorded as one atomic output waste exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5407,7 +5415,7 @@ Kraft paper sack scrap is recorded as one atomic output waste exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5425,7 +5433,7 @@ Corrugated fibreboard carton scrap is recorded as one atomic output waste exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5443,7 +5451,7 @@ Wooden pallet scrap is recorded as one atomic output waste exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5461,7 +5469,7 @@ Steel strapping scrap is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5479,7 +5487,7 @@ Low-density polyethylene stretch film scrap is recorded as one atomic output was
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_outputs`
@@ -5500,7 +5508,7 @@ Ammonia R717 to air is recorded as one atomic output elementary exchange in this
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_outputs`
@@ -5518,7 +5526,7 @@ Carbon dioxide R744 to air is recorded as one atomic output elementary exchange 
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_outputs`
@@ -5536,7 +5544,7 @@ Propane R290 to air is recorded as one atomic output elementary exchange in this
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_outputs`
@@ -5554,7 +5562,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_outputs`
@@ -5572,7 +5580,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_outputs`
@@ -5598,7 +5606,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_inputs`
@@ -5616,7 +5624,7 @@ Compressed air is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_inputs`
@@ -5634,7 +5642,7 @@ Polyester needle-felt filter fabric is recorded as one atomic input product exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_inputs`
@@ -5652,7 +5660,7 @@ Process water for wet scrubbing is recorded as one atomic input product exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_inputs`
@@ -5687,7 +5695,7 @@ Captured common wheat dust is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5705,7 +5713,7 @@ Captured durum wheat dust is recorded as one atomic output waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5723,7 +5731,7 @@ Captured rye dust is recorded as one atomic output waste exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5741,7 +5749,7 @@ Captured barley dust is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5759,7 +5767,7 @@ Captured oats dust is recorded as one atomic output waste exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5777,7 +5785,7 @@ Captured maize dust is recorded as one atomic output waste exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5795,7 +5803,7 @@ Captured sorghum dust is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5813,7 +5821,7 @@ Captured pearl millet dust is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5831,7 +5839,7 @@ Spent polyester filter fabric is recorded as one atomic output waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5849,7 +5857,7 @@ Grain-dust scrubber wastewater is recorded as one atomic output waste exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_outputs`
@@ -5870,7 +5878,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dust_outputs`
@@ -5888,7 +5896,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dust_outputs`
@@ -5914,7 +5922,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -5932,7 +5940,7 @@ Compressed air is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -5950,7 +5958,7 @@ Process water for hygiene cleaning is recorded as one atomic input product excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -5968,7 +5976,7 @@ Purchased hot water is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -5986,7 +5994,7 @@ Purchased steam is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6004,7 +6012,7 @@ Sodium hydroxide is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6022,7 +6030,7 @@ Nitric acid is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6040,7 +6048,7 @@ Phosphoric acid is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6058,7 +6066,7 @@ Peracetic acid is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6076,7 +6084,7 @@ Sodium hypochlorite is recorded as one atomic input product exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_inputs`
@@ -6111,7 +6119,7 @@ Common wheat dry sweepings is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6129,7 +6137,7 @@ Durum wheat dry sweepings is recorded as one atomic output waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6147,7 +6155,7 @@ Rye dry sweepings is recorded as one atomic output waste exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6165,7 +6173,7 @@ Barley dry sweepings is recorded as one atomic output waste exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6183,7 +6191,7 @@ Oats dry sweepings is recorded as one atomic output waste exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6201,7 +6209,7 @@ Maize dry sweepings is recorded as one atomic output waste exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6219,7 +6227,7 @@ Sorghum dry sweepings is recorded as one atomic output waste exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6237,7 +6245,7 @@ Pearl millet dry sweepings is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6255,7 +6263,7 @@ Hygiene cleaning wastewater is recorded as one atomic output waste exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6273,7 +6281,7 @@ Polypropylene cleaning-wipe waste is recorded as one atomic output waste exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hygiene_outputs`
@@ -6303,7 +6311,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6321,7 +6329,7 @@ Boiler feedwater is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6339,7 +6347,7 @@ Natural gas is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6357,7 +6365,7 @@ Diesel fuel is recorded as one atomic input product exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6375,7 +6383,7 @@ Liquefied petroleum gas is recorded as one atomic input product exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6393,7 +6401,7 @@ Light fuel oil is recorded as one atomic input product exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_inputs`
@@ -6424,7 +6432,7 @@ Onsite steam is recorded as one atomic output product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_outputs`
@@ -6442,7 +6450,7 @@ Onsite hot water is recorded as one atomic output product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_outputs`
@@ -6463,7 +6471,7 @@ Boiler blowdown wastewater is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_outputs`
@@ -6481,7 +6489,7 @@ Light fuel oil tank sludge is recorded as one atomic output waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_outputs`
@@ -6502,7 +6510,7 @@ Carbon dioxide, fossil, to air is recorded as one atomic output elementary excha
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6520,7 +6528,7 @@ Nitrogen oxides to air is recorded as one atomic output elementary exchange in t
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6538,7 +6546,7 @@ Sulfur oxides to air is recorded as one atomic output elementary exchange in thi
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6556,7 +6564,7 @@ Carbon monoxide to air is recorded as one atomic output elementary exchange in t
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6574,7 +6582,7 @@ Particulate matter below 10 µm to air is recorded as one atomic output elementa
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6592,7 +6600,7 @@ Particulate matter below 2.5 µm to air is recorded as one atomic output element
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6610,7 +6618,7 @@ Methane to air is recorded as one atomic output elementary exchange in this proc
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6628,7 +6636,7 @@ Nitrous oxide to air is recorded as one atomic output elementary exchange in thi
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_outputs`
@@ -6654,7 +6662,7 @@ Grid electricity, medium voltage is recorded as one atomic input product exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6672,7 +6680,7 @@ Sodium hydroxide is recorded as one atomic input product exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6690,7 +6698,7 @@ Sulfuric acid is recorded as one atomic input product exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6708,7 +6716,7 @@ Ferric chloride is recorded as one atomic input product exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6726,7 +6734,7 @@ Calcium hydroxide is recorded as one atomic input product exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6744,7 +6752,7 @@ Anionic polyacrylamide is recorded as one atomic input product exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6765,7 +6773,7 @@ Wet grain cleaning wastewater is recorded as one atomic input waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6783,7 +6791,7 @@ Grain conditioning condensate is recorded as one atomic input waste exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6801,7 +6809,7 @@ Milling cooling wastewater is recorded as one atomic input waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6819,7 +6827,7 @@ Pellet conditioning condensate is recorded as one atomic input waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6837,7 +6845,7 @@ Grain-dust scrubber wastewater is recorded as one atomic input waste exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6855,7 +6863,7 @@ Hygiene cleaning wastewater is recorded as one atomic input waste exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6873,7 +6881,7 @@ Boiler blowdown wastewater is recorded as one atomic input waste exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_inputs`
@@ -6904,7 +6912,7 @@ Treated cereal-mill wastewater is recorded as one atomic output waste exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_outputs`
@@ -6922,7 +6930,7 @@ Cereal-mill wastewater-treatment sludge is recorded as one atomic output waste e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_outputs`
@@ -6940,7 +6948,7 @@ Cereal-mill wastewater-treatment grit is recorded as one atomic output waste exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwt_outputs`
@@ -6961,7 +6969,7 @@ Biochemical oxygen demand to water is recorded as one atomic output elementary e
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -6979,7 +6987,7 @@ Chemical oxygen demand to water is recorded as one atomic output elementary exch
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -6997,7 +7005,7 @@ Total suspended solids to water is recorded as one atomic output elementary exch
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7015,7 +7023,7 @@ Total nitrogen to water is recorded as one atomic output elementary exchange in 
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7033,7 +7041,7 @@ Total phosphorus to water is recorded as one atomic output elementary exchange i
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7051,7 +7059,7 @@ Oil content to water is recorded as one atomic output elementary exchange in thi
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7069,7 +7077,7 @@ Methane to air is recorded as one atomic output elementary exchange in this proc
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7087,7 +7095,7 @@ Nitrous oxide to air is recorded as one atomic output elementary exchange in thi
 - Amount rule: Calculate the batch-attributable amount from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming reference product at the manufacturing facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wwt_outputs`
@@ -7114,30 +7122,32 @@ Nitrous oxide to air is recorded as one atomic output elementary exchange in thi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_inputs` | `grain_receiving_storage` | Grain receiving and storage inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all grain receiving and storage input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_receiving_outputs` | `grain_receiving_storage` | Grain receiving and storage outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all grain receiving and storage output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_cleaning_inputs` | `grain_cleaning_grading` | Grain cleaning and grading inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all grain cleaning and grading input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_cleaning_outputs` | `grain_cleaning_grading` | Grain cleaning and grading outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all grain cleaning and grading output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_conditioning_inputs` | `conditioning_tempering` | Conditioning and tempering inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all conditioning and tempering input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_conditioning_outputs` | `conditioning_tempering` | Conditioning and tempering outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all conditioning and tempering output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_milling_inputs` | `dehulling_milling_sieving` | Dehulling, milling and sieving inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all dehulling, milling and sieving input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_milling_outputs` | `dehulling_milling_sieving` | Dehulling, milling and sieving outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all dehulling, milling and sieving output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_pellet_inputs` | `pellet_forming_cooling` | Pellet forming and cooling inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all pellet forming and cooling input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_pellet_outputs` | `pellet_forming_cooling` | Pellet forming and cooling outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all pellet forming and cooling output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_release_inputs` | `packaging_storage_release` | Packaging, finished storage and release inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all packaging, finished storage and release input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_release_outputs` | `packaging_storage_release` | Packaging, finished storage and release outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all packaging, finished storage and release output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_dust_inputs` | `dust_collection_control` | Dust collection and control inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all dust collection and control input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_dust_outputs` | `dust_collection_control` | Dust collection and control outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all dust collection and control output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_hygiene_inputs` | `hygiene_cleaning` | Hygiene and equipment cleaning inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all hygiene and equipment cleaning input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_hygiene_outputs` | `hygiene_cleaning` | Hygiene and equipment cleaning outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all hygiene and equipment cleaning output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_heat_inputs` | `onsite_heat_generation` | Onsite heat generation inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all onsite heat generation input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_heat_outputs` | `onsite_heat_generation` | Onsite heat generation outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all onsite heat generation output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
-| `cp_wwt_inputs` | `onsite_wastewater_treatment` | Onsite wastewater treatment inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all onsite wastewater treatment input points | Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
-| `cp_wwt_outputs` | `onsite_wastewater_treatment` | Onsite wastewater treatment outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all onsite wastewater treatment output points | Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_receiving_inputs` | `grain_receiving_storage` | Grain receiving and storage inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all grain receiving and storage input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_receiving_outputs` | `grain_receiving_storage` | Grain receiving and storage outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all grain receiving and storage output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_cleaning_inputs` | `grain_cleaning_grading` | Grain cleaning and grading inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all grain cleaning and grading input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_cleaning_outputs` | `grain_cleaning_grading` | Grain cleaning and grading outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all grain cleaning and grading output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_conditioning_inputs` | `conditioning_tempering` | Conditioning and tempering inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all conditioning and tempering input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_conditioning_outputs` | `conditioning_tempering` | Conditioning and tempering outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all conditioning and tempering output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_milling_inputs` | `dehulling_milling_sieving` | Dehulling, milling and sieving inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all dehulling, milling and sieving input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_milling_outputs` | `dehulling_milling_sieving` | Dehulling, milling and sieving outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all dehulling, milling and sieving output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_pellet_inputs` | `pellet_forming_cooling` | Pellet forming and cooling inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all pellet forming and cooling input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_pellet_outputs` | `pellet_forming_cooling` | Pellet forming and cooling outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all pellet forming and cooling output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_release_inputs` | `packaging_storage_release` | Packaging, finished storage and release inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all packaging, finished storage and release input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_release_outputs` | `packaging_storage_release` | Packaging, finished storage and release outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all packaging, finished storage and release output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_dust_inputs` | `dust_collection_control` | Dust collection and control inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all dust collection and control input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_dust_outputs` | `dust_collection_control` | Dust collection and control outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all dust collection and control output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_hygiene_inputs` | `hygiene_cleaning` | Hygiene and equipment cleaning inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all hygiene and equipment cleaning input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_hygiene_outputs` | `hygiene_cleaning` | Hygiene and equipment cleaning outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all hygiene and equipment cleaning output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_heat_inputs` | `onsite_heat_generation` | Onsite heat generation inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all onsite heat generation input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_heat_outputs` | `onsite_heat_generation` | Onsite heat generation outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all onsite heat generation output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
+| `cp_wwt_inputs` | `onsite_wastewater_treatment` | Onsite wastewater treatment inputs | batch input records | batch id; row_id; exact flow identity; supplier or meter id; opening reading; closing reading; gross amount; tare; net amount; unit; timestamp; allocation key | Use calibrated scales, utility meters, delivery documents, stock movements, and equipment logs; preserve the native unit of each atomic row. Sum only records attributable to the locked species, product form, and route; normalize after the net conforming output is known. | native unit declared on the atomic flow card | each batch and each meter interval | complete production campaign | all onsite wastewater treatment input points | per 1 kg reference flow | calibration records; supplier specifications; meter identifiers; batch traceability; reconciliation record |
+| `cp_wwt_outputs` | `onsite_wastewater_treatment` | Onsite wastewater treatment outputs | batch output and emission records | batch id; row_id; exact flow identity; destination or compartment; gross amount; tare; net amount; concentration; volume; emission factor source; unit; timestamp | Use calibrated scales, discharge meters, laboratory results, direct emission measurements, and documented calculations from collected activity data. Keep every product, co-product, waste, wastewater stream, and elementary emission separate and normalize to the selected final-product mass. | native unit declared on the atomic flow card | each batch or representative monitored interval | complete production campaign | all onsite wastewater treatment output points | per 1 kg reference flow | calibration records; laboratory chain of custody; calculation sheet; destination evidence; mass-balance reconciliation |
 
 ### Calculation Rules
 
@@ -7154,6 +7164,7 @@ Nitrous oxide to air is recorded as one atomic output elementary exchange in thi
 | `wastewater_load` | wastewater pollutants | pollutant load = measured discharge volume × representative measured concentration with unit conversion | flow volume; laboratory concentration; sampling period | pollutant mass by elementary flow | `eu-fdm-bat-2019-2031`, `eu-pef-2021-2279` |
 | `packaging_mass` | packaging | packaging mass = issued packaging stock - returned unused stock - verified clean reusable stock change | packaging issue and return records | consumed packaging mass by material | `eu-pef-2021-2279` |
 | `final_output_selection` | reference product | exactly one `final_<species>_<form>` row receives the batch net conforming mass; all other final rows are not applicable | product specification; release record; net mass | selected final-product mass | `un-cpc-3-2025`, `eu-pef-2021-2279` |
+| `calc_route_output` | Reference quantity and route selection | Use `final_common_wheat_groats` only for common wheat groats. For every lot select the one final_ row at packaging_storage_release that matches both the cereal species and the released form (groats, meal or pellets). Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

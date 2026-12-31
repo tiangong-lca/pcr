@@ -38,7 +38,7 @@ sync_with: pcr.en-US.md
 | How much | 制造商工厂门口 1 kg 通过工厂验收的设备净质量 |
 | How well | 满足所声明的采购方规范、设计规范或符合性制度、检验状态和工厂验收准则 |
 | How long or cycle | 从摇篮到工厂大门的产品输出；设计使用寿命作为元数据声明，但不改变 1 kg 归一化 |
-| reference_flow_link | 参考产品输出行 `reference_product_output` 的 1 kg |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -50,6 +50,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类和设备名称；项目或型号；承压状态；设计规范和符合性制度；适用时的最高允许压力和温度；热负荷；主要材料牌号；适用时的管材及尺寸；适用时的冷却介质质量；制造场址和地理范围；工厂验收和试验制度；产品净质量；可拆卸包装排除；数据期间 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考产品输出行 `reference_product_output` 的 1 kg
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据接收、领料、退料和库存记录计量的消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -123,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据接收、领料、退料和库存记录计量的消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -138,7 +140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据物料清单、领料和退料记录计量的管材消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -153,7 +155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由保留的 kWh 记录转换而得的计量或分配外购电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -167,7 +169,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明参考条件下计量或按供应商发票记录的氧气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：对使用外购氧气的产品，每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -181,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放质量减去未开封退回量，并与焊接工艺和生产订单核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：药芯焊丝路线下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -196,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于生产订单的计量体积或供应商发票体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：场址天然气燃烧路线下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_gas_records`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入清洗和试验操作的实测补充水量，扣除有文件依据的回用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：用水操作下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -225,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据称量溶液质量和供应商浓度计算的有效氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：碱洗路线下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -239,7 +241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在交付运输包装中的称量质量或供应商文件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：供应木质包装时每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -253,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：施用于交付设备的称量质量或供应商文件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：供应 LDPE 薄膜时每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging_records`
@@ -274,12 +276,14 @@ sync_with: pcr.en-US.md
 
 输出为本 PCR 边界内通过验收的完整设备。即使包装负荷计入前景过程，可拆卸运输包装也不计入产品净质量。
 
+产出计量　1 kg 已验收设备净质量的固定参考输出。
+
 - 选定流：锅炉的辅助设备，蒸汽或其他蒸汽动力机组用冷凝器 `44b3e5f4-4272-4369-8001-a48717bf1dfe`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 已验收设备净质量的固定参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-2025`
@@ -295,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除退回库存或在同一产品中再用的材料后，转移出场址的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_waste_records`
@@ -309,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除有文件依据的回用量和滞留水后，排放或转移的实测水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：用水试验或清洗路线下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -326,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据采集的天然气体积以及有文件依据、适用于场址和期间的排放因子或碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：场址天然气燃烧路线下每 1 kg 已验收参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_combustion_records`
@@ -342,15 +346,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging_records` | `equipment_manufacturing_and_acceptance` | 金属投入、焊丝、清洗化学品、木材和 LDPE 薄膜 | 收货单、材料质量证明、物料清单、库房领退料记录和供应商发票 | production_order; material_code; grade_or_formula; supplied_mass; concentration; issued_mass; returned_mass; packaging_mass; supplier; geography | 将经认证的物料清单和库房交易与已验收生产订单核对 | kg 和质量分数 | 每次领退料；按已验收订单汇总 | 订单完整制造期间 | 边界内所有自有和外包操作 | 消耗质量 = 接收或发放质量减去经核实退料；适用时进行浓度换算；按已验收产品净质量归一化 | 材料证明、发票、经校准衡器记录、库房台账和批准的物料清单 |
-| `cp_energy_and_gas_records` | `equipment_manufacturing_and_acceptance` | 电力、工业氧气和天然气 | 分表、公用工程表计、钢瓶或散装气体发票和生产日志 | timestamp; meter_start; meter_end; unit; production_order; machine_hours; gas_volume; reference_temperature; reference_pressure; grid_or_supplier | 优先直接分表计量；否则用批准的物理驱动因素分配同期表计总量 | kWh、MJ 和 m3 | 每班或每批；每月公用工程核对 | 有代表性的订单期间，至少覆盖一个完整生产周期 | 制造场址及所声明外包操作 | 扣除无关负荷，应用有文件依据的分配，按 3.6 MJ/kWh 转换电力并按已验收产品净质量归一化 | 表计校准、发票、班次日志和分配工作表 |
-| `cp_water_records` | `equipment_manufacturing_and_acceptance` | 工艺用水和水压试验废水 | 水表、试验单、罐容积记录、排放联单和回用日志 | source; input_volume_or_mass; test_volume; reused_volume_or_mass; retained_water; discharged_volume_or_mass; density; additives; destination | 计量或称量每次注水、回用和排放；按试验批次核对水平衡 | kg 和 m3 | 每次清洗或试验批次 | 完整制造和验收试验期间 | 前景边界内所有用水操作 | 需要时用有文件依据的密度换算；投入 = 回用 + 排放 + 滞留水 + 已解释损失；按已验收产品净质量归一化 | 经校准表计、签字试验单、排放记录和衡算检查 |
-| `cp_output_and_waste_records` | `equipment_manufacturing_and_acceptance` | 参考产品和废钢 | 最终称量、验收证书、废料衡器、退库单和废物转移记录 | production_order; accepted_product_mass; packaging_mass; scrap_mass; returned_to_stock_mass; receiver; treatment_route | 称量不含可拆卸包装的已验收设备，并称量每次废料转移 | kg | 每件已验收产品和每次废料转移 | 完整生产订单 | 制造场址及纳入的承包商 | 在同一订单内汇总已验收产品净质量和可归属废料；所有流归一化至 1 kg 产品 | 衡器校准证书、验收记录、废料磅单和接收方文件 |
-| `cp_direct_combustion_records` | `equipment_manufacturing_and_acceptance` | 化石二氧化碳 | 天然气记录、供应商燃料属性、经批准因子或碳平衡工作表 | gas_volume; reference_conditions; net_calorific_value_if_used; carbon_content_or_co2_factor; factor_source; oxidation_assumption; production_order | 仅由采集的天然气用量以及适用于场址和期间且有引用的因子计算场址直接 CO2 | kg CO2 和 m3 天然气 | 每个发生场址天然气燃烧的报告期间 | 与天然气用量相同期间 | 仅前景场址内燃烧 | CO2 = 可归属天然气量 × 有文件依据的适用因子，再按已验收产品净质量归一化 | 天然气表计、供应商规格、因子引用和计算复核 |
+| `cp_material_and_packaging_records` | `equipment_manufacturing_and_acceptance` | 金属投入、焊丝、清洗化学品、木材和 LDPE 薄膜 | 收货单、材料质量证明、物料清单、库房领退料记录和供应商发票 | production_order; material_code; grade_or_formula; supplied_mass; concentration; issued_mass; returned_mass; packaging_mass; supplier; geography | 将经认证的物料清单和库房交易与已验收生产订单核对。消耗质量 = 接收或发放质量减去经核实退料；适用时进行浓度换算；按已验收产品净质量归一化 | kg 和质量分数 | 每次领退料；按已验收订单汇总 | 订单完整制造期间 | 边界内所有自有和外包操作 | 每 1 kg 参考流 | 材料证明、发票、经校准衡器记录、库房台账和批准的物料清单 |
+| `cp_energy_and_gas_records` | `equipment_manufacturing_and_acceptance` | 电力、工业氧气和天然气 | 分表、公用工程表计、钢瓶或散装气体发票和生产日志 | timestamp; meter_start; meter_end; unit; production_order; machine_hours; gas_volume; reference_temperature; reference_pressure; grid_or_supplier | 优先直接分表计量；否则用批准的物理驱动因素分配同期表计总量。扣除无关负荷，应用有文件依据的分配，按 3.6 MJ/kWh 转换电力并按已验收产品净质量归一化 | kWh、MJ 和 m3 | 每班或每批；每月公用工程核对 | 有代表性的订单期间，至少覆盖一个完整生产周期 | 制造场址及所声明外包操作 | 每 1 kg 参考流 | 表计校准、发票、班次日志和分配工作表 |
+| `cp_water_records` | `equipment_manufacturing_and_acceptance` | 工艺用水和水压试验废水 | 水表、试验单、罐容积记录、排放联单和回用日志 | source; input_volume_or_mass; test_volume; reused_volume_or_mass; retained_water; discharged_volume_or_mass; density; additives; destination | 计量或称量每次注水、回用和排放；按试验批次核对水平衡。需要时用有文件依据的密度换算；投入 = 回用 + 排放 + 滞留水 + 已解释损失；按已验收产品净质量归一化 | kg 和 m3 | 每次清洗或试验批次 | 完整制造和验收试验期间 | 前景边界内所有用水操作 | 每 1 kg 参考流 | 经校准表计、签字试验单、排放记录和衡算检查 |
+| `cp_output_and_waste_records` | `equipment_manufacturing_and_acceptance` | 参考产品和废钢 | 最终称量、验收证书、废料衡器、退库单和废物转移记录 | production_order; accepted_product_mass; packaging_mass; scrap_mass; returned_to_stock_mass; receiver; treatment_route | 称量不含可拆卸包装的已验收设备，并称量每次废料转移。在同一订单内汇总已验收产品净质量和可归属废料；所有流归一化至 1 kg 产品 | kg | 每件已验收产品和每次废料转移 | 完整生产订单 | 制造场址及纳入的承包商 | 每 1 kg 参考流 | 衡器校准证书、验收记录、废料磅单和接收方文件 |
+| `cp_direct_combustion_records` | `equipment_manufacturing_and_acceptance` | 化石二氧化碳 | 天然气记录、供应商燃料属性、经批准因子或碳平衡工作表 | gas_volume; reference_conditions; net_calorific_value_if_used; carbon_content_or_co2_factor; factor_source; oxidation_assumption; production_order | 仅由采集的天然气用量以及适用于场址和期间且有引用的因子计算场址直接 CO2。CO2 = 可归属天然气量 × 有文件依据的适用因子，再按已验收产品净质量归一化 | kg CO2 和 m3 天然气 | 每个发生场址天然气燃烧的报告期间 | 与天然气用量相同期间 | 仅前景场址内燃烧 | 每 1 kg 参考流 | 天然气表计、供应商规格、因子引用和计算复核 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ The Tiangong product flow `Chinese Pastry / 中式糕点` is the selected repres
 | How much | 1 kg net product mass, excluding secondary and tertiary transport packaging unless explicitly included in the declared product |
 | How well | Conforming to the declared product specification, formulation, filling or topping, moisture/preservation state, package format, and applicable food-safety requirements |
 | How long or cycle | One completed production and packaging cycle to the manufacturing gate; shelf life is a required qualifier but is not a service-duration multiplier |
-| reference_flow_link | The reference flow is the 1 kg net saleable output of `cooling_finishing_and_packaging` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net saleable pastry good or cake |
+| Reference amount | 1 |
 | Reference product flow | Chinese Pastry / 中式糕点 `06ce1f04-75f8-43b5-bea0-af398fdd46b4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The Tiangong product flow `Chinese Pastry / 中式糕点` is the selected repres
 | Required qualifiers | product subtype; recipe/formulation identifier; ingredient and allergen profile; filling/topping/coating; leavening route; thermal process route; net moisture or preservation state; package format and included packaging layers; production site and geography; storage condition and shelf life; represented production period; allocation choices |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the 1 kg net saleable output of `cooling_finishing_and_packaging`
+
+Quantity basis — 1 kg net saleable pastry good or cake
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record each actual ingredient separately from batch formulation and issue record
 - Amount rule: Measured as-used mass issued to the represented batch or reconciled production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -131,7 +135,7 @@ Record water intentionally added to batter, dough, syrup, fillings, steam contac
 - Amount rule: Metered or batch-formula water added to the product-forming process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -154,7 +158,7 @@ Record electricity for weighing, conveying, sieving, mixing, whipping, milling, 
 - Amount rule: Submetered use or calculated from measured equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -185,7 +189,7 @@ Record measured prepared mass transferred to forming, resting, fermentation, or 
 - Amount rule: Measured transfer mass or mass-balance calculation from batch records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -202,7 +206,7 @@ Record spilled ingredients, trim, expired premixes, filter residues, and prepare
 - Amount rule: Measured waste by destination; exclude documented same-product rework returned within the represented system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_and_rework`
@@ -227,13 +231,15 @@ Record spilled ingredients, trim, expired premixes, filter residues, and prepare
 
 Record the prepared batter or dough entering the conditional conditioning step.
 
+Source basis — per kg conditioned output.
+
 - Selected flow: Product-specific prepared intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
 - Sources: `us-epa-bakery-act-1992`
@@ -247,7 +253,7 @@ Record energy for proof boxes, resting rooms, humidity control, dough cooling, o
 - Amount rule: Metered use or equipment power/fuel consumption multiplied by operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -273,13 +279,15 @@ Record energy for proof boxes, resting rooms, humidity control, dough cooling, o
 
 Record conditioned product transferred to forming or thermal processing, with yeast dosage and action time retained when applicable.
 
+Source basis — per kg conditioned output.
+
 - Selected flow: Product-specific conditioned intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conditioned output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fermentation_parameters`
 - Sources: `us-epa-bakery-act-1992`
@@ -297,7 +305,7 @@ For yeast-leavened products, report biogenic carbon dioxide from fermentation wh
 - Amount rule: Measured or calculated from documented fermentation chemistry and recipe records; otherwise disclose as unresolved
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `us-epa-bakery-act-1992`
@@ -312,13 +320,15 @@ For yeast-leavened products, report biogenic carbon dioxide from fermentation wh
 
 Record the mass entering forming, filling, baking, steaming, frying, or other thermal setting.
 
+Source basis — per kg thermally processed output.
+
 - Selected flow: Product-specific prepared or conditioned intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg thermally processed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_and_rework`
 - Sources: `us-epa-bakery-act-1992`
@@ -332,7 +342,7 @@ Record each electricity, steam, gas, oil, biomass, or other energy carrier used 
 - Amount rule: Metered carrier consumption or calculated consumption from calibrated equipment and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -355,7 +365,7 @@ For fried products, record fresh oil charged and net oil retained or removed; re
 - Amount rule: Fresh oil additions minus measured recoverable oil inventory change, reconciled with oil retained in product and spent oil
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -380,13 +390,15 @@ For fried products, record fresh oil charged and net oil retained or removed; re
 
 Record measured conforming and nonconforming output after thermal setting and before finishing/packaging.
 
+Source basis — per kg thermally processed output.
+
 - Selected flow: Product-specific thermally processed pastry or cake
 - Flow property / unit: Mass / kg
 - Amount rule: Measured output mass at the declared post-process moisture state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg thermally processed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_and_rework`
 - Sources: `china-gb-7099-2015`
@@ -402,7 +414,7 @@ Record scorched, underprocessed, broken, or contaminated product and spent fryin
 - Amount rule: Measured non-reused waste mass by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_and_rework`
@@ -421,12 +433,14 @@ Record scorched, underprocessed, broken, or contaminated product and spent fryin
 
 For yeast-raised baked products within the scope of the cited EPA method, calculate or measure oven VOC emissions from product-specific yeast dosage and action-time records. For other cakes and pastries, do not apply the EPA equation by analogy; use measured or jurisdiction-appropriate evidence or disclose the gap.
 
+Calculation — Site measurement or `calc_yeast_baking_voc` when its applicability conditions are satisfied.
+
 - Selected flow: Volatile organic compounds to air; UUID selected during foreground package construction
 - Flow property / unit: Mass / kg
-- Amount rule: Site measurement or `calc_yeast_baking_voc` when its applicability conditions are satisfied
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992`
@@ -446,7 +460,7 @@ Record the thermally processed base plus product-specific fillings, coatings, gl
 - Amount rule: Measured transfer and addition mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_batch_mass`
@@ -461,7 +475,7 @@ Record primary, secondary, and included tertiary packaging by material, componen
 - Amount rule: Packaging bill of materials reconciled with issued components and packaged saleable units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -484,7 +498,7 @@ Record electricity for cooling fans/tunnels, conveyors, pumps, coating, slicing,
 - Amount rule: Submetered use or calculated from measured power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -510,12 +524,14 @@ Record electricity for cooling fans/tunnels, conveyors, pumps, coating, slicing,
 
 This is the quantitative reference output. Record only conforming net product mass and retain package count and gross mass as supporting records.
 
+Output measurement — 1 kg net saleable finished product.
+
 - Selected flow: Chinese Pastry / 中式糕点 `06ce1f04-75f8-43b5-bea0-af398fdd46b4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -530,7 +546,7 @@ Record non-reused product rejects and packaging scrap separately by material and
 - Amount rule: Measured waste mass by type and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yield_waste_and_rework`
@@ -560,7 +576,7 @@ Record water used for wet cleaning, rinsing, sanitation, clean-in-place systems,
 - Amount rule: Metered use or justified allocation from a site meter to represented production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_cleaning_and_wastewater`
@@ -583,7 +599,7 @@ Record formulated detergents, disinfectants, and other cleaning chemicals as pur
 - Amount rule: Stock issue or purchase reconciliation corrected for inventory change and dilution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_cleaning_and_wastewater`
@@ -616,7 +632,7 @@ Record discharged wastewater by destination and available pollutant load; keep o
 - Amount rule: Metered discharge or water balance corrected for product water, evaporation, and other outlets
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_cleaning_and_wastewater`
@@ -642,12 +658,14 @@ Record discharged wastewater by destination and available pollutant load; keep o
 
 Record electricity for refrigeration, freezing, humidity control, circulation fans, defrosting, and local controls before dispatch.
 
+Source basis — per 1 kg net saleable product for the declared onsite storage duration.
+
 - Selected flow: Site electricity supply; UUID selected during foreground package construction
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered use allocated by product occupancy, mass, time, temperature zone, and shared capacity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg net saleable product for the declared onsite storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_and_refrigerant`
@@ -678,7 +696,7 @@ Record saleable product released at the same net-mass basis, subtracting storage
 - Amount rule: Measured released mass reconciled with storage rejects and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_and_refrigerant`
@@ -694,7 +712,7 @@ Record damaged, temperature-abused, expired, or otherwise rejected product by de
 - Amount rule: Measured rejected mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_and_refrigerant`
@@ -713,12 +731,14 @@ Record damaged, temperature-abused, expired, or otherwise rejected product by de
 
 Record refrigerant leakage attributable to controlled storage from maintenance and recharge records, differentiated by refrigerant substance.
 
+Source basis — per 1 kg net saleable product for the declared onsite storage duration.
+
 - Selected flow: Refrigerant-specific emission to air; UUID selected during foreground package construction
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance or verified recharge loss allocated to represented product storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable product for the declared onsite storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_and_refrigerant`
@@ -740,13 +760,13 @@ Record refrigerant leakage attributable to controlled storage from maintenance a
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_recipe_and_batch_mass` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging` | Ingredients, water, intermediate transfers, finishing components, frying oil | Approved recipe, scale record, issue ticket, batch log | product_id; recipe_version; batch_id; ingredient_id; as_used_mass; water_mass; transfer_mass; rework_mass; timestamp | Calibrated scales, dosing meters, and reconciled batch records | kg | Each batch, aggregated for the represented period | Complete declared representative production period and all included recipe variants | All sites and lines represented by the dataset | Sum inputs and transfers by product/recipe; normalize to measured net saleable output; no substitution of the Chinese Pastry description for actual recipe records | Calibration records; recipe approvals; batch reconciliation; exception log |
-| `cp_yield_waste_and_rework` | all manufacturing processes | Conforming output, rejects, residues, rework, waste destinations | Scale record, production report, waste manifest | batch_id; process_id; input_mass; conforming_output_mass; rework_in; rework_out; waste_mass; waste_type; destination; moisture_state | Calibrated scales and destination-specific waste records | kg | Each batch or shift | Same period as recipe and output data | Each represented line/site | Reconcile process and overall mass balance; internal rework counted once; normalize net waste by reference output | Scale calibration; signed waste records; mass-balance reconciliation |
-| `cp_energy_and_fuel` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging`; `cleaning_and_utility_support` | Electricity, fuels, steam, and delivered heat | Meter, invoice, fuel issue, equipment runtime | meter_id; carrier; opening_reading; closing_reading; fuel_quantity; power; runtime; production_mass; allocation_driver | Submeter preferred; otherwise calibrated runtime model reconciled to site totals | Native carrier unit and kWh or MJ after documented conversion | Continuous, batch, shift, or billing period | Same representative period as production, including relevant seasonal operating conditions | Each represented site and shared utility system | Direct metering first; otherwise allocate by causal driver under section 7 and reconcile to site totals | Meter calibration; invoices; conversion factors; reconciliation residual and explanation |
-| `cp_packaging_bom` | `cooling_finishing_and_packaging` | Packaging materials and scrap | Packaging BOM, issue record, unit count, scrap record | product_id; package_format; component_id; material; unit_mass; units_used; recycled_content; scrap_mass; packaging_level | Component weighing and BOM reconciliation | kg | Each package format or controlled BOM change | All package formats included in the represented mix | Each represented packaging line/site | Component mass × units used plus measured scrap; normalize to net saleable product mass | BOM approval; component specifications; sample weights; issue reconciliation |
-| `cp_water_cleaning_and_wastewater` | `cleaning_and_utility_support` | Cleaning water, agents, wastewater, sludge | Water meter, cleaning log, chemical issue, discharge record | water_in; recipe_water; cleaning_water; agent_mass; dilution; wastewater_volume; pollutant_load; sludge_mass; destination | Metering and inventory balance; sampling where available | kg, m3, and pollutant-specific units | Shift, cleaning event, or meter period | Same representative period as production | Each represented site and treatment system | Separate recipe water; allocate shared cleaning by causal cleaning activity; reconcile water inputs and outputs | Meter calibration; cleaning schedule; chemical inventory; discharge/sampling records |
-| `cp_fermentation_parameters` | `fermentation_and_resting`; `forming_and_thermal_processing` | Yeast dosage, yeast action time, product applicability, oven VOC | Recipe, proofing log, process control record, stack test | product_id; yeast_type; initial_yeast_percent; initial_action_time_h; spike_yeast_percent; spike_action_time_h; leavening_route; oven_id; measured_voc | Recipe and control-system records; stack testing where available | %, h, kg VOC | Each applicable recipe and campaign | All yeast-raised baked products represented | Each applicable oven and product route | Apply EPA equation only when scope conditions are satisfied; otherwise use measured or jurisdiction-specific method | Approved recipe; timestamped controls; applicability review; stack-test report |
-| `cp_storage_and_refrigerant` | `conditioned_storage` | Storage electricity, duration, rejects, refrigerant loss | Zone meter, warehouse inventory, maintenance and recharge log | zone_id; temperature; humidity; product_mass; entry_time; exit_time; electricity; refrigerant_type; charge; recharge; recovered_mass; reject_mass | Zone metering, inventory records, and refrigerant mass balance | kWh, kg, h or day | Continuous or each storage event; maintenance event | Declared onsite storage period within the representative production period | Each controlled zone serving represented product | Allocate electricity by causal occupancy/time/capacity model; calculate refrigerant loss from verified inventory balance | Meter calibration; temperature logs; service records; refrigerant invoices and recovery certificates |
+| `cp_recipe_and_batch_mass` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging` | Ingredients, water, intermediate transfers, finishing components, frying oil | Approved recipe, scale record, issue ticket, batch log | product_id; recipe_version; batch_id; ingredient_id; as_used_mass; water_mass; transfer_mass; rework_mass; timestamp | Calibrated scales, dosing meters, and reconciled batch records. Sum inputs and transfers by product/recipe; normalize to measured net saleable output; no substitution of the Chinese Pastry description for actual recipe records | kg | Each batch, aggregated for the represented period | Complete declared representative production period and all included recipe variants | All sites and lines represented by the dataset | per 1 kg reference flow | Calibration records; recipe approvals; batch reconciliation; exception log |
+| `cp_yield_waste_and_rework` | all manufacturing processes | Conforming output, rejects, residues, rework, waste destinations | Scale record, production report, waste manifest | batch_id; process_id; input_mass; conforming_output_mass; rework_in; rework_out; waste_mass; waste_type; destination; moisture_state | Calibrated scales and destination-specific waste records. Reconcile process and overall mass balance; internal rework counted once; normalize net waste by reference output | kg | Each batch or shift | Same period as recipe and output data | Each represented line/site | per 1 kg reference flow | Scale calibration; signed waste records; mass-balance reconciliation |
+| `cp_energy_and_fuel` | `formulation_and_mixing`; `fermentation_and_resting`; `forming_and_thermal_processing`; `cooling_finishing_and_packaging`; `cleaning_and_utility_support` | Electricity, fuels, steam, and delivered heat | Meter, invoice, fuel issue, equipment runtime | meter_id; carrier; opening_reading; closing_reading; fuel_quantity; power; runtime; production_mass; allocation_driver | Submeter preferred; otherwise calibrated runtime model reconciled to site totals. Direct metering first; otherwise allocate by causal driver under section 7 and reconcile to site totals | Native carrier unit and kWh or MJ after documented conversion | Continuous, batch, shift, or billing period | Same representative period as production, including relevant seasonal operating conditions | Each represented site and shared utility system | per 1 kg reference flow | Meter calibration; invoices; conversion factors; reconciliation residual and explanation |
+| `cp_packaging_bom` | `cooling_finishing_and_packaging` | Packaging materials and scrap | Packaging BOM, issue record, unit count, scrap record | product_id; package_format; component_id; material; unit_mass; units_used; recycled_content; scrap_mass; packaging_level | Component weighing and BOM reconciliation. Component mass × units used plus measured scrap; normalize to net saleable product mass | kg | Each package format or controlled BOM change | All package formats included in the represented mix | Each represented packaging line/site | per 1 kg reference flow | BOM approval; component specifications; sample weights; issue reconciliation |
+| `cp_water_cleaning_and_wastewater` | `cleaning_and_utility_support` | Cleaning water, agents, wastewater, sludge | Water meter, cleaning log, chemical issue, discharge record | water_in; recipe_water; cleaning_water; agent_mass; dilution; wastewater_volume; pollutant_load; sludge_mass; destination | Metering and inventory balance; sampling where available. Separate recipe water; allocate shared cleaning by causal cleaning activity; reconcile water inputs and outputs | kg, m3, and pollutant-specific units | Shift, cleaning event, or meter period | Same representative period as production | Each represented site and treatment system | per 1 kg reference flow | Meter calibration; cleaning schedule; chemical inventory; discharge/sampling records |
+| `cp_fermentation_parameters` | `fermentation_and_resting`; `forming_and_thermal_processing` | Yeast dosage, yeast action time, product applicability, oven VOC | Recipe, proofing log, process control record, stack test | product_id; yeast_type; initial_yeast_percent; initial_action_time_h; spike_yeast_percent; spike_action_time_h; leavening_route; oven_id; measured_voc | Recipe and control-system records; stack testing where available. Apply EPA equation only when scope conditions are satisfied; otherwise use measured or jurisdiction-specific method | %, h, kg VOC | Each applicable recipe and campaign | All yeast-raised baked products represented | Each applicable oven and product route | per 1 kg reference flow | Approved recipe; timestamped controls; applicability review; stack-test report |
+| `cp_storage_and_refrigerant` | `conditioned_storage` | Storage electricity, duration, rejects, refrigerant loss | Zone meter, warehouse inventory, maintenance and recharge log | zone_id; temperature; humidity; product_mass; entry_time; exit_time; electricity; refrigerant_type; charge; recharge; recovered_mass; reject_mass | Zone metering, inventory records, and refrigerant mass balance. Allocate electricity by causal occupancy/time/capacity model; calculate refrigerant loss from verified inventory balance | kWh, kg, h or day | Continuous or each storage event; maintenance event | Declared onsite storage period within the representative production period | Each controlled zone serving represented product | per 1 kg reference flow | Meter calibration; temperature logs; service records; refrigerant invoices and recovery certificates |
 
 ### Calculation Rules
 
@@ -759,6 +779,7 @@ Record refrigerant leakage attributable to controlled storage from maintenance a
 | `calc_water_balance` | Recipe, cleaning, and wastewater | Reconcile incoming water with water retained in product, evaporation, wastewater, and other documented outlets; do not infer cleaning water from recipe water | Water meters; recipe water; product moisture; wastewater; evaporation estimate | Water-use and wastewater intensity with residual | `eu-fdm-bref-2019` |
 | `calc_yeast_baking_voc` | Yeast-raised baked products within EPA scope | VOC EF [lb VOC/short ton baked product] = 0.95 × Yi + 0.195 × ti - 0.51 × S - 0.86 × ts + 1.90; convert to kg/kg and multiply by product output. Yi and S are initial and spike baker's yeast percentages; ti and ts are their action times in hours. | Product applicability; Yi; ti; S; ts; baked-product mass | Product-specific oven VOC to air | `us-epa-ap42-9-9-6`; `us-epa-bakery-act-1992` |
 | `calc_refrigerant_loss` | Controlled storage | Refrigerant loss = opening inventory + purchases/recharge - closing inventory - recovered/transferred mass, allocated to represented product by documented causal storage driver | Refrigerant inventory and service records; allocation driver | kg refrigerant emitted per kg product | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -37,7 +37,7 @@ The category is chemically and technologically heterogeneous. The detailed inven
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg dry saleable product |
+| Reference amount | 1 |
 | Reference product flow | Tungsten Powder `50fa22a2-c21a-49ec-a088-53d2c4656c86` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The category is chemically and technologically heterogeneous. The detailed inven
 | Required qualifiers | exact chemical/product identity; primary or secondary feed status; production route; dry or as-received basis; purity and assay method; particle-size distribution; moisture; oxygen content; facility geography; technology; reporting period; allocation method |
 
 When constructing a foreground data package, all required qualifiers shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A non-tungsten covered product shall use its exact product flow and preserve the 1 kg dry-product mass reference; the tungsten UUID shall not be used as a proxy.
+
+Quantity basis — 1 kg dry saleable product
 
 ## 4. Measurement and Unit Rules
 
@@ -96,13 +98,15 @@ The foreground boundary starts when tungsten concentrate or another explicitly d
 
 Tungsten concentrate received from beneficiation crosses the facility gate as the representative metal-bearing feed.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Tungsten concentrate `9d78c8bc-0a1c-4f89-9c86-efc516cd7e76`
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-received mass corrected to dry mass, with tungsten grade retained separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -111,13 +115,15 @@ Tungsten concentrate received from beneficiation crosses the facility gate as th
 
 Water supplied for digestion, washing and solution preparation is measured as one product input; recirculated internal water is not double-counted.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered net process-water input crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -126,13 +132,15 @@ Water supplied for digestion, washing and solution preparation is measured as on
 
 Sodium hydroxide used in alkaline digestion is recorded as delivered product mass; concentration and solution carrier water are retained.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased or issued mass, with active NaOH concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -141,13 +149,15 @@ Sodium hydroxide used in alkaline digestion is recorded as delivered product mas
 
 Purchased electricity used by digestion, pumping, separation and purification equipment is separately submetered or allocated from a documented meter hierarchy.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electrical energy converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -164,13 +174,15 @@ Purchased electricity used by digestion, pumping, separation and purification eq
 
 Dry tungsten trioxide transferred to the reduction process is an internal product flow. Its UUID remains unresolved and it shall not be replaced with tungstic acid or ammonium paratungstate.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Tungsten trioxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry transfer mass reconciled with tungsten assay and batch balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -181,13 +193,15 @@ Dry tungsten trioxide transferred to the reduction process is an internal produc
 
 The wet solid separated after digestion or leaching is recorded as a distinct waste; moisture and residual tungsten content are retained.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Tungsten-bearing leach residue
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet mass with moisture and tungsten assay retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -196,13 +210,15 @@ The wet solid separated after digestion or leaching is recorded as a distinct wa
 
 Liquid wastewater discharged from washing, purification or abatement is recorded before off-site treatment; volume or density conversion and dissolved tungsten concentration are retained.
 
+Source basis — per kg dry tungsten trioxide transferred to reduction.
+
 - Selected flow: Tungsten-containing process wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: metered volume converted to mass using measured density, or directly measured mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry tungsten trioxide transferred to reduction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydromet_batch`
 - Sources: `jrc-nfm-bref-2017`
@@ -224,7 +240,7 @@ The internal tungsten trioxide from hydrometallurgy enters the reduction furnace
 - Amount rule: measured dry furnace-charge mass reconciled to the transferred intermediate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reduction_batch`
@@ -239,7 +255,7 @@ Elemental hydrogen supplied to reduce tungsten trioxide is recorded at the decla
 - Amount rule: metered hydrogen supplied minus separately measured recovered hydrogen exported from the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_batch`
@@ -254,7 +270,7 @@ Purchased electricity used by reduction furnaces, gas circulation, cooling auxil
 - Amount rule: submetered electrical energy converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_batch`
@@ -269,7 +285,7 @@ Gaseous natural gas is included only when combusted within the reduction or fini
 - Amount rule: metered natural gas at the declared reference condition; not applicable for an all-electric route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_batch`
@@ -284,7 +300,7 @@ Industrial oxygen is included only when purchased oxygen supports on-site natura
 - Amount rule: metered oxygen at the declared reference condition; not applicable when ambient air alone supports combustion or no fuel is burned
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reduction_batch`
@@ -300,14 +316,18 @@ Industrial oxygen is included only when purchased oxygen supports on-site natura
 
 ###### Saleable tungsten powder (`tungsten_powder_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Dry saleable tungsten powder accepted against the declared lot specification is the reference output.
+
+Output measurement — measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization.
 
 - Selected flow: Tungsten Powder `50fa22a2-c21a-49ec-a088-53d2c4656c86`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reduction_batch`
@@ -326,7 +346,7 @@ Direct fossil carbon dioxide is included only for natural gas combusted inside t
 - Amount rule: calculate from metered natural gas and a verified site fuel-carbon balance; not applicable when no fossil fuel is combusted on site
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dry saleable tungsten powder
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reduction_batch`
@@ -346,8 +366,8 @@ Direct fossil carbon dioxide is included only for natural gas combusted inside t
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_hydromet_batch` | `tungsten_hydrometallurgy` | each listed feed, utility, intermediate and waste exchange | batch ledger, weigh ticket, meter, laboratory assay and waste manifest | timestamp; batch_id; flow identity; supplier or destination; gross mass or meter reading; moisture; tungsten grade; concentration; meter start/end; density; unit | reconcile purchase/issue records and calibrated meters to batch production and laboratory assays | kg, m3, MJ, mass fraction | each batch with monthly reconciliation | at least 12 consecutive representative months or all batches for a shorter campaign | all foreground hydrometallurgical units under operational control | sum by atomic flow and normalize to dry tungsten trioxide transfer; document shared-meter allocation | meter calibration; weigh tickets; certificates of analysis; laboratory QA/QC; stock reconciliation; waste manifests |
-| `cp_reduction_batch` | `tungsten_powder_reduction` | each listed feed, energy, gas, product and direct-emission exchange | furnace batch sheet, gas and electricity meter, product lot record and fuel-carbon record | timestamp; batch_id; flow identity; meter start/end; gas temperature and pressure; gross mass; moisture; product acceptance; carbon content; unit | reconcile furnace charges, gas and energy meters, accepted product lots and direct-emission calculation inputs | kg, m3, MJ, mass fraction | each furnace batch with monthly reconciliation | at least 12 consecutive representative months or all batches for a shorter campaign | all reduction and finishing units under operational control | sum by atomic flow and normalize to dry accepted powder; document shared-meter allocation and rejected lots | calibrated meters; batch sheets; product certificates; moisture and oxygen tests; fuel certificates; mass and carbon balance closure |
+| `cp_hydromet_batch` | `tungsten_hydrometallurgy` | each listed feed, utility, intermediate and waste exchange | batch ledger, weigh ticket, meter, laboratory assay and waste manifest | timestamp; batch_id; flow identity; supplier or destination; gross mass or meter reading; moisture; tungsten grade; concentration; meter start/end; density; unit | reconcile purchase/issue records and calibrated meters to batch production and laboratory assays. sum by atomic flow and normalize to dry tungsten trioxide transfer; document shared-meter allocation | kg, m3, MJ, mass fraction | each batch with monthly reconciliation | at least 12 consecutive representative months or all batches for a shorter campaign | all foreground hydrometallurgical units under operational control | per 1 kg reference flow | meter calibration; weigh tickets; certificates of analysis; laboratory QA/QC; stock reconciliation; waste manifests |
+| `cp_reduction_batch` | `tungsten_powder_reduction` | each listed feed, energy, gas, product and direct-emission exchange | furnace batch sheet, gas and electricity meter, product lot record and fuel-carbon record | timestamp; batch_id; flow identity; meter start/end; gas temperature and pressure; gross mass; moisture; product acceptance; carbon content; unit | reconcile furnace charges, gas and energy meters, accepted product lots and direct-emission calculation inputs. sum by atomic flow and normalize to dry accepted powder; document shared-meter allocation and rejected lots | kg, m3, MJ, mass fraction | each furnace batch with monthly reconciliation | at least 12 consecutive representative months or all batches for a shorter campaign | all reduction and finishing units under operational control | per 1 kg reference flow | calibrated meters; batch sheets; product certificates; moisture and oxygen tests; fuel certificates; mass and carbon balance closure |
 
 ### Calculation Rules
 
@@ -358,6 +378,8 @@ Direct fossil carbon dioxide is included only for natural gas combusted inside t
 | `calc_electricity_mj` | electricity records | MJ = metered kWh × 3.6 | metered kWh | MJ electricity |  |
 | `calc_gas_reference_volume` | hydrogen, natural gas and oxygen records | convert measured gas volume to the dataset-declared temperature, absolute pressure and wet/dry basis and retain the conversion inputs | measured volume; temperature; absolute pressure; moisture basis; compressibility method | m3 at declared reference condition |  |
 | `calc_direct_fossil_co2` | on-site natural-gas combustion | derive fossil CO2 from metered fuel and the verified site fuel-carbon balance; reconcile carbon in fuel, exported streams and unoxidized residues | natural-gas quantity; fuel carbon data; exported carbon; residual carbon | kg fossil CO2 | `jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use tungsten_powder_output only for the declared tungsten powder route. Other covered products require their own verified process map and product flow before calculation. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ Use-phase cycles, customer installation, distribution after the factory gate, ma
 | How much | 1 kg net finished sterilizer, excluding detachable shipping packaging |
 | How well | Conforming to the declared intended use, sterilization technology, validated factory test plan and applicable market requirements |
 | How long or cycle | One factory-gate product delivery; design life and rated cycle capability are metadata and are not amortized into this reference flow |
-| reference_flow_link | Reference product output row `finished_sterilizer` |
+| reference_flow_link | `finished_sterilizer` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished sterilizer |
+| Reference amount | 1 |
 | Reference product flow | Medical, surgical or laboratory sterilizer (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Use-phase cycles, customer installation, distribution after the factory gate, ma
 | Required qualifiers | sterilization technology and agent; intended application and validated loads; model and usable chamber volume; pressure-vessel and principal materials; integrated or external utility generation; installed options and shipped accessories; net mass; factory geography and year; packaging inclusion and reuse basis |
 
 When constructing a foreground data package, all `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent field.
+
+Product and gate — Reference product output row `finished_sterilizer`
+
+Quantity basis — 1 kg net finished sterilizer
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +107,7 @@ Record stainless sheet entering manufacturer-controlled forming or assembly. Use
 - Amount rule: purchased mass issued to the product, including measured fabrication scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -118,7 +122,7 @@ Record aluminium sheet entering product-specific fabrication or assembly, retain
 - Amount rule: purchased mass issued to the product, including measured aluminium scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -133,7 +137,7 @@ Include only when ABS parts are moulded in the foreground factory; purchased par
 - Amount rule: purchased ABS issued to in-house moulding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when absent
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -148,7 +152,7 @@ Record the installed printed wire boards for the declared control-system configu
 - Amount rule: BOM mass installed in the declared control configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_mass`
@@ -163,7 +167,7 @@ Record installed low-voltage cable length from the approved cut list, preserving
 - Amount rule: installed cut-list or BOM length; retain conductor and insulation specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cable_length`
@@ -178,7 +182,7 @@ Record purchased electrical energy attributable to included fabrication, assembl
 - Amount rule: metered or causally allocated factory electricity converted from kWh
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_electricity`
@@ -193,7 +197,7 @@ Record process water consumed in included fabrication, cleaning and factory test
 - Amount rule: metered water for included fabrication, cleaning and factory testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_water`
@@ -208,7 +212,7 @@ Include industrial oxygen only when cutting, brazing or another oxygen-consuming
 - Amount rule: purchased or metered oxygen used by an included cutting or brazing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when absent
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -223,7 +227,7 @@ Include carbon dioxide only when it is consumed as shielding gas by welding insi
 - Amount rule: purchased cylinder or bulk mass consumed as welding shielding gas
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when absent
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -238,7 +242,7 @@ Record wooden pallet mass shipped with the product and account explicitly for do
 - Amount rule: pallet dry mass divided by documented reuse turns, adjusted for losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_mass`
@@ -253,7 +257,7 @@ Record the mass of corrugated board boxes shipped with the finished sterilizer u
 - Amount rule: measured or specification-derived box mass shipped with the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -271,12 +275,14 @@ Record the mass of corrugated board boxes shipped with the finished sterilizer u
 
 The reference product is the net mass of a complete sterilizer released at the factory gate, excluding removable transport packaging.
 
+Output measurement — 1 kg net finished sterilizer by reference-flow definition.
+
 - Selected flow: Medical, surgical or laboratory sterilizer (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net finished sterilizer by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg net finished sterilizer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol:
@@ -293,7 +299,7 @@ Record segregated 316-family stainless-steel scrap leaving included foreground f
 - Amount rule: weighed segregated scrap dispatched for recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when fabrication is off-site
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_waste`
@@ -308,7 +314,7 @@ Record segregated aluminium scrap leaving included foreground fabrication and re
 - Amount rule: weighed segregated aluminium scrap dispatched from the factory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when fabrication is off-site
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_waste`
@@ -323,7 +329,7 @@ Record wastewater discharged from included equipment-cleaning operations, reconc
 - Amount rule: metered discharge or water-balance result for included cleaning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished sterilizer; zero with documented non-applicability when no wet cleaning discharge occurs
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -342,18 +348,20 @@ Record wastewater discharged from included equipment-cleaning operations, reconc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass` | `sterilizer_manufacturing` | mass-based BOM inputs and finished product | approved BOM and issue record | model; revision; material; purchased, issued and installed mass; net product mass; units | reconcile BOM, purchasing, issue records and product weighing | kg | each revision and batch | representative year | factory and declared suppliers | atomic mass divided by total net finished mass | approved BOM, invoices, weigh tickets, calibration |
-| `cp_cable_length` | `sterilizer_manufacturing` | low-voltage cable | cable cut list and BOM | specification; conductor; insulation; voltage; installed length; units | reconcile cut list and installed length | m | each revision and batch | representative year | factory | installed length divided by net finished mass | approved cut list and issue record |
-| `cp_factory_electricity` | `sterilizer_manufacturing` | electricity | meter and production record | meter readings; kWh; area; test cycles; units; net mass | dedicated meter or reconciled site meter with causal allocation | kWh | monthly | one complete representative production year | included factory operations | subtract excluded loads, allocate, convert to MJ and normalize | calibration, invoices, allocation reconciliation |
-| `cp_factory_water` | `sterilizer_manufacturing` | process water | meter, batch and test record | volume or mass; source; quality; operation; density; net mass | meter or reconcile invoices and batch records | kg or m3 | monthly and test campaign | one complete representative production year | included factory operations | allocate included water, convert to mass and normalize | calibration, invoices, batch logs, density evidence |
-| `cp_process_gases` | `sterilizer_manufacturing` | oxygen and shielding carbon dioxide | cylinder/bulk and job record | gas; purity; delivery; inventory change; job; reference conditions | reconcile supply and inventory change to jobs | kg or m3 | each delivery and batch | representative year | on-site fabrication | attributable consumption divided by net product mass | certificates, invoices, cylinder logs |
-| `cp_packaging_mass` | `sterilizer_manufacturing` | pallet and corrugated boxes | specification and dispatch record | identity; dry mass; model; units; turns; loss | weigh or verified packaging specification | kg | each design revision and sample | representative year | final packaging | net consumed mass divided by net product mass | drawing, calibration, dispatch and reuse evidence |
-| `cp_factory_waste` | `sterilizer_manufacturing` | metal scrap | segregated dispatch record | alloy; gross/tare mass; destination; batch; net mass | weighbridge or container weights reconciled to transfer documents | kg | each dispatch | one complete representative production year | factory | included atomic waste divided by net product mass | weigh tickets, transfer records, segregation |
-| `cp_cleaning_wastewater` | `sterilizer_manufacturing` | cleaning wastewater | discharge and cleaning record | water input; discharge; retained water; losses; chemistry; route; net mass | meter or calculated water balance | kg or m3 | each campaign, monthly aggregate | one complete representative production year | cleaning operations | reconcile wastewater to water input and normalize | calibration, balance, analysis, treatment receipt |
+| `cp_bom_mass` | `sterilizer_manufacturing` | mass-based BOM inputs and finished product | approved BOM and issue record | model; revision; material; purchased, issued and installed mass; net product mass; units | reconcile BOM, purchasing, issue records and product weighing. atomic mass divided by total net finished mass | kg | each revision and batch | representative year | factory and declared suppliers | per 1 kg reference flow | approved BOM, invoices, weigh tickets, calibration |
+| `cp_cable_length` | `sterilizer_manufacturing` | low-voltage cable | cable cut list and BOM | specification; conductor; insulation; voltage; installed length; units | reconcile cut list and installed length. installed length divided by net finished mass | m | each revision and batch | representative year | factory | per 1 kg reference flow | approved cut list and issue record |
+| `cp_factory_electricity` | `sterilizer_manufacturing` | electricity | meter and production record | meter readings; kWh; area; test cycles; units; net mass | dedicated meter or reconciled site meter with causal allocation. subtract excluded loads, allocate, convert to MJ and normalize | kWh | monthly | one complete representative production year | included factory operations | per 1 kg reference flow | calibration, invoices, allocation reconciliation |
+| `cp_factory_water` | `sterilizer_manufacturing` | process water | meter, batch and test record | volume or mass; source; quality; operation; density; net mass | meter or reconcile invoices and batch records. allocate included water, convert to mass and normalize | kg or m3 | monthly and test campaign | one complete representative production year | included factory operations | per 1 kg reference flow | calibration, invoices, batch logs, density evidence |
+| `cp_process_gases` | `sterilizer_manufacturing` | oxygen and shielding carbon dioxide | cylinder/bulk and job record | gas; purity; delivery; inventory change; job; reference conditions | reconcile supply and inventory change to jobs. attributable consumption divided by net product mass | kg or m3 | each delivery and batch | representative year | on-site fabrication | per 1 kg reference flow | certificates, invoices, cylinder logs |
+| `cp_packaging_mass` | `sterilizer_manufacturing` | pallet and corrugated boxes | specification and dispatch record | identity; dry mass; model; units; turns; loss | weigh or verified packaging specification. net consumed mass divided by net product mass | kg | each design revision and sample | representative year | final packaging | per 1 kg reference flow | drawing, calibration, dispatch and reuse evidence |
+| `cp_factory_waste` | `sterilizer_manufacturing` | metal scrap | segregated dispatch record | alloy; gross/tare mass; destination; batch; net mass | weighbridge or container weights reconciled to transfer documents. included atomic waste divided by net product mass | kg | each dispatch | one complete representative production year | factory | per 1 kg reference flow | weigh tickets, transfer records, segregation |
+| `cp_cleaning_wastewater` | `sterilizer_manufacturing` | cleaning wastewater | discharge and cleaning record | water input; discharge; retained water; losses; chemistry; route; net mass | meter or calculated water balance. reconcile wastewater to water input and normalize | kg or m3 | each campaign, monthly aggregate | one complete representative production year | cleaning operations | per 1 kg reference flow | calibration, balance, analysis, treatment receipt |
 
 ### Calculation Rules
 

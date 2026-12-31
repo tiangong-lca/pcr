@@ -42,7 +42,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Require traceable upstream datasets for mussel production or harvest, received precursor, energy carriers, preservation materials, packaging, water supply, transport to the facility, and waste treatment when those systems cross the study boundary"
   disclosure: "Declare geography, technology, reporting period, species, origin, shell state, preservation route, yield basis, mass and composition basis, packaging, storage conditions, cut-offs, proxies, allocation, and any reasoned estimates"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Mussels, frozen, smoked, dried, salted or in brine"
     uuid: "b40a9b04-158a-4482-8c52-022d30f1a99a"
@@ -141,7 +141,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg final reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -161,14 +161,14 @@ process_inventory:
           name: "Process water and preparation energy carriers, each recorded separately"
           flow_type: "product"
           property_unit: "Mass / kg for water; Energy / kWh or carrier-specific unit for energy"
-          description: "Record water and energy separately by actual flow and unit for washing, conditioning, grading, de-shelling, and cleaning."
+          description: "Record water and energy separately by actual flow and unit for washing, conditioning, grading, de-shelling, and cleaning. Source basis — per 1 kg prepared mussels."
           amount:
             expression: "metered or invoice-derived use allocated to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg prepared mussels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -194,14 +194,14 @@ process_inventory:
           name: "Prepared mussels"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record prepared mussels transferred to the selected preservation route, with shell and edible-portion basis unchanged or explicitly converted."
+          description: "Record prepared mussels transferred to the selected preservation route, with shell and edible-portion basis unchanged or explicitly converted. Source basis — per preparation batch."
           amount:
             expression: "measured transfer mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per preparation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preparation_batch
@@ -213,14 +213,14 @@ process_inventory:
           name: "Preparation wastes, separated by destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record shells, unsuitable mussels, solids, and wastewater as separate waste flows even when reported under this shared role."
+          description: "Record shells, unsuitable mussels, solids, and wastewater as separate waste flows even when reported under this shared role. Source basis — per 1 kg prepared mussels."
           amount:
             expression: "measured or mass-balance-calculated waste by type and treatment destination"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg prepared mussels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_preparation_batch
@@ -245,14 +245,14 @@ process_inventory:
           name: "Prepared mussels"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only the feed to the selected route and retain its preparation batch linkage."
+          description: "Record only the feed to the selected route and retain its preparation batch linkage. Source basis — per preservation batch."
           amount:
             expression: "measured route feed mass"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per preservation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preservation_batch
@@ -263,14 +263,14 @@ process_inventory:
           name: "Route-specific energy carriers and preservation materials, each recorded separately"
           flow_type: "product"
           property_unit: "Native flow property and unit, with energy additionally reportable in kWh"
-          description: "Record each actual input separately: refrigeration or freezing energy for frozen product; smoking fuel or medium and energy for smoked product; heat and airflow energy for dried product; salt for salted product; or salt, water, and prepared brine for brined product."
+          description: "Record each actual input separately: refrigeration or freezing energy for frozen product; smoking fuel or medium and energy for smoked product; heat and airflow energy for dried product; salt for salted product; or salt, water, and prepared brine for brined product. Source basis — per 1 kg preserved mussels."
           amount:
             expression: "metered, purchased, or batch-formulation amount for the one selected route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg preserved mussels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preservation_batch
@@ -296,14 +296,14 @@ process_inventory:
           name: "Route-qualified preserved mussels"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record preserved output mass with the selected route and its applicable moisture, salt/brine, glaze, shell, drainage, and smoking/cooking qualifiers."
+          description: "Record preserved output mass with the selected route and its applicable moisture, salt/brine, glaze, shell, drainage, and smoking/cooking qualifiers. Source basis — per preservation batch."
           amount:
             expression: "measured preserved output at route completion"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per preservation batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_preservation_batch
@@ -323,14 +323,14 @@ process_inventory:
           name: "Route-specific preservation waste, separated by type and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent brine, wastewater, condensate, smoking residues, rejects, and off-specification product separately by actual route and destination."
+          description: "Record spent brine, wastewater, condensate, smoking residues, rejects, and off-specification product separately by actual route and destination. Source basis — per 1 kg preserved mussels."
           amount:
             expression: "measured or mass-balance-calculated route waste"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg preserved mussels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_preservation_batch
@@ -351,14 +351,14 @@ process_inventory:
           name: "Route-specific direct elementary emissions, each recorded separately"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or calculated direct smoke, combustion, particulate, or refrigerant emissions only when they cross the environment boundary at the facility; do not duplicate treatment emissions already represented upstream."
+          description: "Record measured or calculated direct smoke, combustion, particulate, or refrigerant emissions only when they cross the environment boundary at the facility; do not duplicate treatment emissions already represented upstream. Source basis — per 1 kg preserved mussels."
           amount:
             expression: "measured emission or calculation from collected fuel or refrigerant records using a documented factor"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg preserved mussels"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_preservation_batch
@@ -381,14 +381,14 @@ process_inventory:
           name: "Route-qualified preserved mussels"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured preserved product transferred to packing under the same route and mass qualifiers."
+          description: "Record the measured preserved product transferred to packing under the same route and mass qualifiers. Source basis — per packing batch."
           amount:
             expression: "measured packing feed mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per packing batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packing_batch
@@ -405,7 +405,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg final reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -434,13 +434,13 @@ process_inventory:
           flow_ref:
             uuid: "b40a9b04-158a-4482-8c52-022d30f1a99a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference output after release checks and route-specific mass adjustment."
+          description: "This is the quantitative reference output after release checks and route-specific mass adjustment. Output measurement — exactly 1 kg net qualified saleable product on the declared measurement basis."
           amount:
-            expression: "exactly 1 kg net qualified saleable product on the declared measurement basis"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -459,7 +459,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg final reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -485,13 +485,13 @@ process_inventory:
           name: "Packed route-qualified mussel product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record packed product entering active storage and preserve its route and batch linkage."
+          description: "Record packed product entering active storage and preserve its route and batch linkage. Source basis — per storage lot."
           amount:
             expression: "measured mass entering controlled storage"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per storage lot"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -503,13 +503,13 @@ process_inventory:
           name: "Storage energy carriers, each recorded separately"
           flow_type: "product"
           property_unit: "Energy / kWh or carrier-specific unit"
-          description: "Record metered refrigeration, freezing, ventilation, humidity control, or other active storage energy for the actual duration; omit this process when no active storage occurs."
+          description: "Record metered refrigeration, freezing, ventilation, humidity control, or other active storage energy for the actual duration; omit this process when no active storage occurs. Source basis — per 1 kg product and declared storage duration."
           amount:
             expression: "metered or invoice-derived energy allocated by stored mass and time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg product and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -538,13 +538,13 @@ process_inventory:
           flow_ref:
             uuid: "b40a9b04-158a-4482-8c52-022d30f1a99a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record saleable product leaving controlled storage; losses and changes in glaze, moisture, or drained mass must be reconciled before normalization to the reference flow."
+          description: "Record saleable product leaving controlled storage; losses and changes in glaze, moisture, or drained mass must be reconciled before normalization to the reference flow. Source basis — per storage lot."
           amount:
             expression: "measured net saleable mass leaving storage"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per storage lot"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "collected_record"
@@ -559,13 +559,13 @@ process_inventory:
           name: "Refrigerant emission to air, substance-specific"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record refrigerant loss to air only for refrigeration equipment inside the boundary, calculated from charge and service records with a disclosed substance-specific method."
+          description: "Record refrigerant loss to air only for refrigeration equipment inside the boundary, calculated from charge and service records with a disclosed substance-specific method. Source basis — per 1 kg product and declared storage duration."
           amount:
             expression: "calculated loss from equipment charge and service records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg product and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -603,48 +603,48 @@ dataset_production:
       flow_role: "received mass, utilities, prepared output, rejects and effluent"
       record_type: "batch ticket, scale record, meter, invoice, waste manifest"
       raw_fields: "batch_id; species; origin; received_condition; shell_state; input_mass; water; energy_by_carrier; prepared_mass; waste_by_type"
-      collection_method: "calibrated scales and meters, reconciled to batch records"
+      collection_method: "calibrated scales and meters, reconciled to batch records. sum by flow and divide by conforming prepared or final output as specified"
       unit: "kg; kWh; carrier-specific unit"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "representative reporting year or disclosed campaign"
       site_scope: "each processing facility"
-      aggregation_rule: "sum by flow and divide by conforming prepared or final output as specified"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records, invoices, batch traceability, waste receipts"
     - protocol_id: cp_preservation_batch
       process_id: "route_preservation"
       flow_role: "route feed, route inputs, preserved output, wastes and direct emissions"
       record_type: "batch recipe, meter, scale, process log, laboratory result"
       raw_fields: "batch_id; preservation_route; feed_mass; energy_by_carrier; water; salt; brine; smoking_medium; output_mass; moisture; salt_content; glaze_mass; drained_mass; waste; direct_emission_inputs"
-      collection_method: "route-specific metering and scales with laboratory or specification checks"
+      collection_method: "route-specific metering and scales with laboratory or specification checks. aggregate only identical declared routes and mass bases; normalize to preserved and final output"
       unit: "kg; kWh; carrier-specific unit; percent where applicable"
       frequency: "each batch"
       temporal_coverage: "representative reporting year with seasonal coverage"
       site_scope: "each route at each facility"
-      aggregation_rule: "aggregate only identical declared routes and mass bases; normalize to preserved and final output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration, recipe, meter, lab, release, and traceability records"
     - protocol_id: cp_packing_batch
       process_id: "packing_and_release"
       flow_role: "preserved feed, packaging, reference product, packing waste"
       record_type: "packing order, bill of materials, scale, release record"
       raw_fields: "batch_id; route; feed_mass; packaging_by_material; net_product_mass; shell_state; glaze_or_drained_adjustment; rejects; release_status"
-      collection_method: "reconcile issued packaging and measured net product to released units"
+      collection_method: "reconcile issued packaging and measured net product to released units. sum conforming outputs and normalize all inputs and wastes to 1 kg reference product"
       unit: "kg"
       frequency: "each packing batch"
       temporal_coverage: "representative reporting year"
       site_scope: "each packing line and facility"
-      aggregation_rule: "sum conforming outputs and normalize all inputs and wastes to 1 kg reference product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, packaging specifications, release and reconciliation records"
     - protocol_id: cp_storage_records
       process_id: "controlled_storage"
       flow_role: "stored mass, duration, energy, refrigerant loss"
       record_type: "stock ledger, temperature log, meter, invoice, refrigerant service log"
       raw_fields: "lot_id; route; mass_in; mass_out; time_in; time_out; temperature_or_humidity_setpoint; energy_by_carrier; refrigerant_type; charge; additions; recoveries"
-      collection_method: "reconcile stock-time with metered energy and equipment service records"
+      collection_method: "reconcile stock-time with metered energy and equipment service records. allocate measured energy by a disclosed mass-time or causal driver; calculate net refrigerant loss by substance"
       unit: "kg; hour or day; kWh; refrigerant-specific kg"
       frequency: "continuous or each lot with monthly reconciliation"
       temporal_coverage: "actual storage period within representative reporting year"
       site_scope: "each controlled store and refrigeration system"
-      aggregation_rule: "allocate measured energy by a disclosed mass-time or causal driver; calculate net refrigerant loss by substance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter records, continuous logs, inventory reconciliation, service certificates"
   calculation_rules:
     - id: calc_reference_normalization
@@ -687,6 +687,15 @@ dataset_production:
       output: "storage energy per kg product"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "product and route"
@@ -765,18 +774,18 @@ data_sources:
     used_for: "Reference-flow definition, system-boundary completeness, primary data, allocation hierarchy, packaging, data quality, and disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0936c123128aa91af86f7df90a87e2f28feacea8ac3eb36a01eba12cbec02a71"
+  source_sha256: "sha256:a359db45019e0e445110d0ff1fa37effa21bea1c7f0d7b3d845151debac89798"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5829"
+    - unit_id: "normative_5828"
       family: "system_boundary"
       span:
         start:
-          offset: 5829
+          offset: 5828
           line: 61
           column: 1
         end:
-          offset: 7942
+          offset: 7941
           line: 80
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Mussels received at the processing facility with species or mix, origin, live/raw/fresh/chilled/frozen condition, shell state, and received mass declared |\n| starting_condition_role | Upstream product input to foreground preparation and preservation |\n| product_classification_scope | The output is limited to the generic food-grade mussel products covered by CPC 3.0 21263 and one declared preservation route |\n| recursive_input_rule | If a covered preserved mussel product is used as an input, record it as an upstream product flow with a compatible dataset and do not reopen its preservation inventory inside the receiving process |\n| upstream_dataset_requirement | Require traceable upstream datasets for mussel production or harvest, received precursor, energy carriers, preservation materials, packaging, water supply, transport to the facility, and waste treatment when those systems cross the study boundary |\n| disclosure | Declare geography, technology, reporting period, species, origin, shell state, preservation route, yield basis, mass and composition basis, packaging, storage conditions, cut-offs, proxies, allocation, and any reasoned estimates |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_foreground_route` | foreground processing | Include receipt/preparation, the one selected preservation route, packing/release, and actual controlled storage through the declared facility gate. | codex-cxc-52-2003; eu-pef-2021 |\n| `sb_route_exclusivity` | preservation alternatives | Model freezing, smoking, drying, salting, and brining as mutually exclusive alternatives unless an intentionally combined product has been separately reviewed; never average route inventories. | unsd-cpc-30-21263; codex-cxc-52-2003 |\n| `sb_upstream_completeness` | upstream inputs | Connect all material product and service inputs to representative upstream datasets and disclose exclusions or proxies; do not duplicate an upstream preserved-mussel process. | eu-pef-2021 |\n\n"
@@ -796,11 +805,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5829
+              offset: 5828
               line: 61
               column: 1
             end:
-              offset: 5850
+              offset: 5849
               line: 61
               column: 22
           text: "## 5. System Boundary"
@@ -816,16 +825,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_25930"
+    - unit_id: "normative_26464"
       family: "allocation"
       span:
         start:
-          offset: 25930
-          line: 474
+          offset: 26464
+          line: 502
           column: 1
         end:
-          offset: 26915
-          line: 482
+          offset: 27449
+          line: 510
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | all foreground processes | Avoid allocation by subdividing separately metered operations and directly assigning route-specific inputs, outputs, wastes, and emissions wherever feasible. | eu-pef-2021 |\n| `allocation_residuals` | shells, rejects, recovered materials, or other co-products | First distinguish waste from a co-product using the applicable study rules. Assign treatment burdens to waste; for a co-product, use a documented physical causal relationship when defensible, otherwise use economic allocation and disclose prices, period, geography, and sensitivity. | eu-pef-2021 |\n| `allocation_no_cross_route` | shared equipment or utilities | Allocate shared services only among products actually using them during the reporting period; never distribute burdens from an unselected preservation route to the selected route. | eu-pef-2021 |\n\n"
       headings:
@@ -844,12 +853,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 25930
-              line: 474
+              offset: 26464
+              line: 502
               column: 1
             end:
-              offset: 25970
-              line: 474
+              offset: 26504
+              line: 502
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -864,16 +873,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_32997"
+    - unit_id: "normative_34170"
       family: "validation"
       span:
         start:
-          offset: 32997
-          line: 512
+          offset: 34170
+          line: 541
           column: 1
         end:
-          offset: 34741
-          line: 523
+          offset: 35914
+          line: 552
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | Require product UUID `b40a9b04-158a-4482-8c52-022d30f1a99a`, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, unit kg, and exactly 1 kg qualified product. | unsd-cpc-30-21263 |\n| `validation_qualifiers` | product metadata | Fail completeness when preservation route, shell state, edible-portion basis, packaging inclusion, or any applicable moisture, salt/brine, glaze, drainage, smoking, or cooking qualifier is missing. | unsd-cpc-30-21263; codex-cxc-52-2003 |\n| `validation_route_exclusivity` | process inventory | Require exactly one covered preservation route and reject cross-route averaging; flag an intentional combined route for separate methodology review. | unsd-cpc-30-21263; codex-cxc-52-2003 |\n| `validation_mass_basis` | reference product | Require packaging to be excluded; require glaze exclusion for frozen product, drained product mass and disclosed drainage for brined product, and harmonized shell and composition basis before comparisons. | codex-cxc-52-2003 |\n| `validation_inventory` | foreground processes | Require the three core processes, require controlled storage when its condition applies, reconcile measured inputs, outputs, wastes, and stock changes, and disclose residuals and upstream data gaps. | codex-cxc-52-2003; eu-pef-2021 |\n| `validation_estimates` | reasoned estimates | Require each reasoned estimate to remain labelled provisional with its applicability and replacement trigger; it must not silently override foreground data or become a publication-critical allowed range. | eu-pef-2021 |\n\n"
       headings:
@@ -892,12 +901,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 32997
-              line: 512
+              offset: 34170
+              line: 541
               column: 1
             end:
-              offset: 33019
-              line: 512
+              offset: 34192
+              line: 541
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -916,207 +925,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_foreground_route"
       identity_kind: "explicit"
-      unit_id: "normative_5829"
+      unit_id: "normative_5828"
       source_span:
         start:
-          offset: 7178
+          offset: 7177
           line: 76
           column: 1
         end:
-          offset: 7411
+          offset: 7410
           line: 76
           column: 234
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_5829"
+      unit_id: "normative_5828"
       source_span:
         start:
-          offset: 7412
+          offset: 7411
           line: 77
           column: 1
         end:
-          offset: 7700
+          offset: 7699
           line: 77
           column: 289
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_upstream_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_5829"
+      unit_id: "normative_5828"
       source_span:
         start:
-          offset: 7701
+          offset: 7700
           line: 78
           column: 1
         end:
-          offset: 7940
+          offset: 7939
           line: 78
           column: 240
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_25930"
+      unit_id: "normative_26464"
       source_span:
         start:
-          offset: 26043
-          line: 478
+          offset: 26577
+          line: 506
           column: 1
         end:
-          offset: 26266
-          line: 478
+          offset: 26800
+          line: 506
           column: 224
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_residuals"
       identity_kind: "explicit"
-      unit_id: "normative_25930"
+      unit_id: "normative_26464"
       source_span:
         start:
-          offset: 26267
-          line: 479
+          offset: 26801
+          line: 507
           column: 1
         end:
-          offset: 26653
-          line: 479
+          offset: 27187
+          line: 507
           column: 387
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_no_cross_route"
       identity_kind: "explicit"
-      unit_id: "normative_25930"
+      unit_id: "normative_26464"
       source_span:
         start:
-          offset: 26654
-          line: 480
+          offset: 27188
+          line: 508
           column: 1
         end:
-          offset: 26913
-          line: 480
+          offset: 27447
+          line: 508
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 33092
-          line: 516
+          offset: 34265
+          line: 545
           column: 1
         end:
-          offset: 33381
-          line: 516
+          offset: 34554
+          line: 545
           column: 290
     - pointer: "/validation_rules/1"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 33382
-          line: 517
+          offset: 34555
+          line: 546
           column: 1
         end:
-          offset: 33667
-          line: 517
+          offset: 34840
+          line: 546
           column: 286
     - pointer: "/validation_rules/2"
       rule_id: "validation_route_exclusivity"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 33668
-          line: 518
+          offset: 34841
+          line: 547
           column: 1
         end:
-          offset: 33912
-          line: 518
+          offset: 35085
+          line: 547
           column: 245
     - pointer: "/validation_rules/3"
       rule_id: "validation_mass_basis"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 33913
-          line: 519
+          offset: 35086
+          line: 548
           column: 1
         end:
-          offset: 34187
-          line: 519
+          offset: 35360
+          line: 548
           column: 275
     - pointer: "/validation_rules/4"
       rule_id: "validation_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 34188
-          line: 520
+          offset: 35361
+          line: 549
           column: 1
         end:
-          offset: 34471
-          line: 520
+          offset: 35644
+          line: 549
           column: 284
     - pointer: "/validation_rules/5"
       rule_id: "validation_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 34472
-          line: 521
+          offset: 35645
+          line: 550
           column: 1
         end:
-          offset: 34739
-          line: 521
+          offset: 35912
+          line: 550
           column: 268
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5829"
+      unit_id: "normative_5828"
       source_span:
         start:
-          offset: 5829
+          offset: 5828
           line: 61
           column: 1
         end:
-          offset: 5850
+          offset: 5849
           line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5829"
+      unit_id: "normative_5828"
       source_span:
         start:
-          offset: 5878
+          offset: 5877
           line: 65
           column: 1
         end:
-          offset: 7105
+          offset: 7104
           line: 72
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_25930"
+      unit_id: "normative_26464"
       source_span:
         start:
-          offset: 25930
-          line: 474
+          offset: 26464
+          line: 502
           column: 1
         end:
-          offset: 25970
-          line: 474
+          offset: 26504
+          line: 502
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_32997"
+      unit_id: "normative_34170"
       source_span:
         start:
-          offset: 32997
-          line: 512
+          offset: 34170
+          line: 541
           column: 1
         end:
-          offset: 33019
-          line: 512
+          offset: 34192
+          line: 541
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1125,5 +1134,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0936c123128aa91af86f7df90a87e2f28feacea8ac3eb36a01eba12cbec02a71"
-  generated_content_sha256: "sha256:10e5915ab7a5a9dec381938a2803c768f50b40f789a0a11604459b9613b2fa75"
+    sha256: "sha256:a359db45019e0e445110d0ff1fa37effa21bea1c7f0d7b3d845151debac89798"
+  generated_content_sha256: "sha256:9a33c706c1bd367d489b89e8e127df100fddb0260bc34ee35451ca69a9dd8e43"

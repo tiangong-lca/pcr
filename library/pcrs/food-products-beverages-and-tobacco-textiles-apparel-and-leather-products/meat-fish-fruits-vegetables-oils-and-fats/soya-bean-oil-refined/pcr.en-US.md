@@ -33,11 +33,11 @@ The PCR excludes soybean cultivation, seed preparation and oil extraction except
 | How much | 1 kg net mass of refined soya bean oil |
 | How well | Refined, not chemically modified, with grade and applicable quality specification declared; food-grade claims require retained conformance test evidence |
 | How long or cycle | One production batch or representative reporting campaign ending at refinery-gate storage or dispatch |
-| reference_flow_link | The functional unit is realised by exactly the reference amount of the declared refined-oil output |
+| reference_flow_link | `refined_soya_oil_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Soya bean oil, refined `a113893c-4722-4285-b86e-fddcc8b54e46` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes soybean cultivation, seed preparation and oil extraction except
 | Required qualifiers | refining route; edible or technical grade; crude-oil feed identity; site and geography; production period; allocation method; applicable quality specification and test status; bulk or packaged state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realised by exactly the reference amount of the declared refined-oil output
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Crude soya bean oil crosses the refinery gate as the principal feed. Its upstrea
 - Amount rule: measured net crude-oil receipt adjusted for opening and closing storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -125,7 +127,7 @@ Purchased or internally supplied process water used for degumming, washing, clea
 - Amount rule: metered process-water supply less separately metered recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -148,7 +150,7 @@ Record sodium hydroxide when neutralisation is used. Physical refining routes th
 - Amount rule: purchased or issued solution mass with concentration and active mass calculated separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_inputs`
@@ -171,7 +173,7 @@ Bleaching earth or another declared adsorbent is recorded when used to remove co
 - Amount rule: measured adsorbent issue to the bleaching operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -194,7 +196,7 @@ Record each acid, filter aid, antioxidant or other refining aid as a separate co
 - Amount rule: measured issue by substance, concentration and operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -217,7 +219,7 @@ Electricity consumed by pumps, centrifuges, vacuum systems, filtration, storage 
 - Amount rule: metered electricity attributable to refining plus allocated common-utility use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -240,7 +242,7 @@ Record purchased steam or heat directly. For on-site fuel combustion, record the
 - Amount rule: metered useful heat or calculated fuel energy using documented calorific value and allocation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -269,7 +271,7 @@ Water taken directly from the environment is recorded by source compartment and 
 - Amount rule: metered abstraction less water returned before use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -291,12 +293,14 @@ Water taken directly from the environment is recorded by source compartment and 
 
 The reference product is net saleable refined oil at the refinery gate after final filtration and any in-scope storage adjustment.
 
+Output measurement — fixed reference output after normalization from measured net production.
+
 - Selected flow: Soya bean oil, refined `a113893c-4722-4285-b86e-fddcc8b54e46`
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output after normalization from measured net production
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-21612`; `codex-cxs-210-1999`
@@ -319,7 +323,7 @@ Record recovered gums or lecithin as a product only when it meets the site's doc
 - Amount rule: measured saleable recovered mass after storage adjustment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_residues`
@@ -342,7 +346,7 @@ Record a recovered fatty-acid or deodoriser distillate as a product only when a 
 - Amount rule: measured saleable distillate mass after storage adjustment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_residues`
@@ -367,7 +371,7 @@ Spent adsorbent, including retained oil and moisture, is recorded by measured we
 - Amount rule: weighed removal from bleaching filtration, adjusted for temporary storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_residues`
@@ -390,7 +394,7 @@ Route-specific soapstock, sludge or rejected gums are recorded as separate concr
 - Amount rule: measured residue transfer by type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_outputs_and_residues`
@@ -413,7 +417,7 @@ Wastewater crossing to internal or external treatment is recorded by volume or m
 - Amount rule: metered discharge to treatment less documented recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_and_releases`
@@ -438,7 +442,7 @@ Create one elementary-flow exchange per measured or calculated pollutant, includ
 - Amount rule: measured emission or documented calculation from monitored activity data and control efficiency
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_releases`
@@ -461,7 +465,7 @@ When treated water is discharged directly to the environment, create one element
 - Amount rule: measured concentration multiplied by paired discharge volume for the same period, with non-detect treatment documented
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined soya bean oil output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_and_releases`
@@ -487,16 +491,18 @@ When treated water is discharged directly to the environment, create one element
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_refined_output` | `process_refining` | refined product and quality | calibrated scale, tank reconciliation and laboratory records | batch id; product grade; gross and tare mass; tank opening and closing stock; off-spec return; acid value; peroxide value; method; specification | reconcile dispatch, production and tank records; retain representative laboratory certificates | kg and method-specific quality units | each batch with monthly reconciliation | representative consecutive 12 months or declared campaign | all in-scope refinery lines and tanks | net conforming output equals production plus opening stock minus closing stock minus returns and off-spec diversions | calibration, tank gauge checks, batch traceability, laboratory QA and signed reconciliation |
-| `cp_material_inputs` | `process_refining` | crude oil and refining aids | weighbridge, tank, invoice, issue and concentration records | material id; supplier; flow UUID; gross and tare mass; opening and closing stock; returned quantity; concentration; operation; lot | reconcile purchases or issues with inventory change by material | kg delivered and kg active substance | each receipt or issue with monthly reconciliation | same period as product output | all in-scope lines and common storage | net input equals receipts plus opening stock minus closing stock minus returns; active mass equals solution mass times mass fraction | calibrated scales or meters, supplier certificates, stock reconciliation and lot traceability |
-| `cp_water_records` | `process_refining` | purchased and abstracted water | supply and abstraction meters | meter id; source; opening and closing reading; recirculated quantity; calibration; downtime estimate | read source-specific meters and separate recirculation | kg or m3 | daily or shift, aggregated monthly | same period as product output | all in-scope operations and utilities | sum net source withdrawals and supplies; convert volume only with documented density | meter calibration, completeness log and documented gap filling |
-| `cp_energy_records` | `process_refining` | electricity, steam, heat and fuels | utility meters, invoices and fuel stock records | carrier; meter id; opening and closing reading; fuel receipts; stock change; calorific value; steam pressure and dryness; shared-utility driver | reconcile meters and invoices; allocate common utilities only after direct metering | kWh, MJ and carrier unit | shift or daily, aggregated monthly | same period as product output | all in-scope operations, storage and treatment | net purchased energy plus on-site generation inputs minus exports; convert with documented factors | meter calibration, invoice reconciliation, calorific-value evidence and allocation record |
-| `cp_outputs_and_residues` | `process_refining` | co-products, recovered materials and wastes | scale, tank, manifest and destination records | material id; status; specification; gross and tare mass; moisture; oil content; destination; treatment; opening and closing stock | weigh each transfer and reconcile storage | kg wet and dry basis where available | each transfer with monthly reconciliation | same period as product output | all in-scope operations and storage | net output equals transfers plus closing stock minus opening stock; keep product and waste totals separate | scale calibration, product certificate or waste manifest, destination evidence and stock reconciliation |
-| `cp_wastewater_and_releases` | `process_refining` | wastewater and direct releases | discharge meters, laboratory results, stack or fuel records and permits | stream; volume; sampling time; pollutant; concentration; detection limit; compartment; control efficiency; activity data | pair concentration with same-period flow; calculate combustion releases from measured fuel only where direct monitoring is absent | m3, kg, mg/L and pollutant-specific units | continuous or permit-defined sampling, aggregated monthly | same period as product output and representative operating conditions | every in-scope discharge and emission point | pollutant load equals paired concentration times discharge volume; sum measured and calculated points without overlap | accredited laboratory reports, meter calibration, permit records, QA blanks, detection-limit treatment and calculation sheet |
+| `cp_material_inputs` | `process_refining` | crude oil and refining aids | weighbridge, tank, invoice, issue and concentration records | material id; supplier; flow UUID; gross and tare mass; opening and closing stock; returned quantity; concentration; operation; lot | reconcile purchases or issues with inventory change by material. net input equals receipts plus opening stock minus closing stock minus returns; active mass equals solution mass times mass fraction | kg delivered and kg active substance | each receipt or issue with monthly reconciliation | same period as product output | all in-scope lines and common storage | per 1 kg reference flow | calibrated scales or meters, supplier certificates, stock reconciliation and lot traceability |
+| `cp_water_records` | `process_refining` | purchased and abstracted water | supply and abstraction meters | meter id; source; opening and closing reading; recirculated quantity; calibration; downtime estimate | read source-specific meters and separate recirculation. sum net source withdrawals and supplies; convert volume only with documented density | kg or m3 | daily or shift, aggregated monthly | same period as product output | all in-scope operations and utilities | per 1 kg reference flow | meter calibration, completeness log and documented gap filling |
+| `cp_energy_records` | `process_refining` | electricity, steam, heat and fuels | utility meters, invoices and fuel stock records | carrier; meter id; opening and closing reading; fuel receipts; stock change; calorific value; steam pressure and dryness; shared-utility driver | reconcile meters and invoices; allocate common utilities only after direct metering. net purchased energy plus on-site generation inputs minus exports; convert with documented factors | kWh, MJ and carrier unit | shift or daily, aggregated monthly | same period as product output | all in-scope operations, storage and treatment | per 1 kg reference flow | meter calibration, invoice reconciliation, calorific-value evidence and allocation record |
+| `cp_outputs_and_residues` | `process_refining` | co-products, recovered materials and wastes | scale, tank, manifest and destination records | material id; status; specification; gross and tare mass; moisture; oil content; destination; treatment; opening and closing stock | weigh each transfer and reconcile storage. net output equals transfers plus closing stock minus opening stock; keep product and waste totals separate | kg wet and dry basis where available | each transfer with monthly reconciliation | same period as product output | all in-scope operations and storage | per 1 kg reference flow | scale calibration, product certificate or waste manifest, destination evidence and stock reconciliation |
+| `cp_wastewater_and_releases` | `process_refining` | wastewater and direct releases | discharge meters, laboratory results, stack or fuel records and permits | stream; volume; sampling time; pollutant; concentration; detection limit; compartment; control efficiency; activity data | pair concentration with same-period flow; calculate combustion releases from measured fuel only where direct monitoring is absent. pollutant load equals paired concentration times discharge volume; sum measured and calculated points without overlap | m3, kg, mg/L and pollutant-specific units | continuous or permit-defined sampling, aggregated monthly | same period as product output and representative operating conditions | every in-scope discharge and emission point | per 1 kg reference flow | accredited laboratory reports, meter calibration, permit records, QA blanks, detection-limit treatment and calculation sheet |
 
 ### Calculation Rules
 

@@ -33,11 +33,11 @@ Cast-iron fittings, cast-steel fittings, unconverted tubes or pipes, valves, ins
 | How much | 1 kg of conforming finished fitting at the factory gate |
 | How well | Meets the declared fitting geometry, connection type, steel grade, dimensions, tolerances, heat-treatment state, surface condition, and applicable quality specification |
 | How long or cycle | One factory-gate production reporting period; service life and use are not modelled |
-| reference_flow_link | 1 kg of conforming finished fitting output equals 1 kg of the reference product flow |
+| reference_flow_link | `output_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tube or pipe fittings, of steel other than cast-steel `927f577f-735f-45ce-915c-5cac28802501` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Cast-iron fittings, cast-steel fittings, unconverted tubes or pipes, valves, ins
 | Required qualifiers | fitting type and connection type; nominal size and wall thickness or schedule; steel grade and material specification; pipe-forming, forging, or welded-fabrication route; heat-treatment state; surface and coating state; conformance standard; plant geography; reporting period; upstream steel dataset identity; scrap and spent-acid destination |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of conforming finished fitting output equals 1 kg of the reference product flow
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Record this input only when a fitting is formed or fabricated from purchased wel
 - Amount rule: measured mass of welded circular steel pipe entering fitting manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_feedstock`
@@ -115,7 +117,7 @@ Record this concrete flow only for a route that forms the fitting from purchased
 - Amount rule: measured mass of circular seamless steel tube entering fitting manufacture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_feedstock`
@@ -130,7 +132,7 @@ Record this input only for a forged or hot-formed non-alloy steel fitting route 
 - Amount rule: measured mass of non-alloy steel billet entering the forging or hot-forming route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_feedstock`
@@ -145,7 +147,7 @@ Record this concrete flow only for a forged or hot-formed alloy-steel fitting ro
 - Amount rule: measured mass of alloy steel billet entering the forging or hot-forming route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steel_feedstock`
@@ -160,7 +162,7 @@ Record metered electricity consumed by cutting, forming, welding, machining, hea
 - Amount rule: metered purchased medium-voltage electricity consumed by the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -175,7 +177,7 @@ Record this flow only when natural gas is combusted on site for heating, hot for
 - Amount rule: metered gaseous natural gas delivered to the fitting-manufacture process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_metering`
@@ -190,7 +192,7 @@ Record this flow only for oxy-fuel cutting, heating, or another declared operati
 - Amount rule: metered or supplier-recorded industrial oxygen consumed by the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -205,7 +207,7 @@ Record process water entering cooling, cleaning, rinsing, pickling-bath make-up,
 - Amount rule: measured net process-water input crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -220,7 +222,7 @@ Record this flow only when sodium hydroxide solution is used for alkaline degrea
 - Amount rule: measured delivered mass of sodium hydroxide solution consumed by on-site cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_chemicals`
@@ -235,7 +237,7 @@ Record this flow only when purchased 30% hydrochloric acid solution is used for 
 - Amount rule: measured delivered mass of 30% hydrochloric acid solution consumed by pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_chemicals`
@@ -250,7 +252,7 @@ Record this flow only when special-high-grade zinc metal is added to an on-site 
 - Amount rule: measured mass of special-high-grade zinc metal charged to the galvanizing bath and attributable to the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_chemicals`
@@ -268,12 +270,14 @@ Record this flow only when special-high-grade zinc metal is added to an on-site 
 
 Record only finished fittings that pass the declared dimensional, material, heat-treatment, surface, and quality checks. Rejected fittings are not part of this output.
 
+Output measurement — measured mass of conforming unpackaged finished fittings at the factory gate.
+
 - Selected flow: Tube or pipe fittings, of steel other than cast-steel `927f577f-735f-45ce-915c-5cac28802501`
 - Flow property / unit: Mass / kg
-- Amount rule: measured mass of conforming unpackaged finished fittings at the factory gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -290,7 +294,7 @@ Record separately collected steel offcuts, machining chips, forging flash, and r
 - Amount rule: measured mass of post-industrial steel scrap leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -305,7 +309,7 @@ Record this concrete waste only when a hydrochloric-acid pickling bath is remove
 - Amount rule: measured mass of spent hydrochloric-acid pickling liquor dispatched off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished fitting produced over the bath service period
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -322,7 +326,7 @@ Record only direct fossil carbon dioxide emitted by on-site combustion assigned 
 - Amount rule: measured or independently verified site record of direct fossil carbon dioxide assigned to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished fitting
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -338,18 +342,20 @@ Record only direct fossil carbon dioxide emitted by on-site combustion assigned 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steel_feedstock` | `steel_fitting_manufacture` | each declared steel feedstock card | receiving scale, purchase, and production issue records | material identity; heat or lot; steel grade; product form; dimensions; received mass; issued mass; supplier dataset | reconcile calibrated scale tickets and material issues to production lots | kg | per receipt and production lot | complete reporting period | all lines producing the declared fitting | sum only the applicable steel-form row and normalize by conforming output mass | scale calibration; heat certificates; purchase documents; lot reconciliation |
-| `cp_energy_metering` | `steel_fitting_manufacture` | purchased electricity and natural gas | utility meters and invoices | meter id; opening and closing readings; unit; reference conditions for gas; allocation driver; downtime | read dedicated meters or allocate a reconciled plant meter with a documented physical driver | kWh; m3 | continuous or at least monthly | complete reporting period | all included equipment and shared utilities | subtract verified non-production use and normalize to conforming output mass | meter calibration; invoices; reconciliation; allocation worksheet |
-| `cp_process_gases` | `steel_fitting_manufacture` | industrial oxygen | flow meter, cylinder, or tank delivery records | gas identity; purity; pressure; reference temperature; reference pressure; delivered and closing inventory | reconcile meters or deliveries and stock change to consumed gas | m3 | per delivery and reporting period | complete reporting period | oxy-fuel operations for the declared route | consumed volume equals deliveries plus opening stock minus closing stock, converted to declared conditions | supplier certificate; meter calibration; stock reconciliation |
-| `cp_process_water` | `steel_fitting_manufacture` | process water | water meter and make-up records | meter readings; source; treatment; recirculation; make-up volume or mass; discharge linkage | meter net make-up crossing the process boundary | kg | continuous or at least monthly | complete reporting period | cooling, cleaning, rinsing, pickling, and galvanizing systems in scope | exclude internal recirculation and normalize net input to conforming output mass | meter calibration; water balance; invoice or abstraction record |
-| `cp_surface_chemicals` | `steel_fitting_manufacture` | sodium hydroxide, 30% hydrochloric acid, and SHG zinc | purchase, batch-charge, bath-analysis, and stock records | chemical identity; concentration or grade; delivered mass; charged mass; opening and closing stock; bath id; applicable lots | reconcile deliveries, charges, and stock change for each separate chemical | kg | per charge and reporting period | complete bath service periods overlapping the reporting period | all cleaning, pickling, and galvanizing baths used for the declared product | attribute each chemical separately by measured product throughput through the bath | supplier certificate; concentration analysis; calibrated scale; stock reconciliation |
+| `cp_steel_feedstock` | `steel_fitting_manufacture` | each declared steel feedstock card | receiving scale, purchase, and production issue records | material identity; heat or lot; steel grade; product form; dimensions; received mass; issued mass; supplier dataset | reconcile calibrated scale tickets and material issues to production lots. sum only the applicable steel-form row and normalize by conforming output mass | kg | per receipt and production lot | complete reporting period | all lines producing the declared fitting | per 1 kg reference flow | scale calibration; heat certificates; purchase documents; lot reconciliation |
+| `cp_energy_metering` | `steel_fitting_manufacture` | purchased electricity and natural gas | utility meters and invoices | meter id; opening and closing readings; unit; reference conditions for gas; allocation driver; downtime | read dedicated meters or allocate a reconciled plant meter with a documented physical driver. subtract verified non-production use and normalize to conforming output mass | kWh; m3 | continuous or at least monthly | complete reporting period | all included equipment and shared utilities | per 1 kg reference flow | meter calibration; invoices; reconciliation; allocation worksheet |
+| `cp_process_gases` | `steel_fitting_manufacture` | industrial oxygen | flow meter, cylinder, or tank delivery records | gas identity; purity; pressure; reference temperature; reference pressure; delivered and closing inventory | reconcile meters or deliveries and stock change to consumed gas. consumed volume equals deliveries plus opening stock minus closing stock, converted to declared conditions | m3 | per delivery and reporting period | complete reporting period | oxy-fuel operations for the declared route | per 1 kg reference flow | supplier certificate; meter calibration; stock reconciliation |
+| `cp_process_water` | `steel_fitting_manufacture` | process water | water meter and make-up records | meter readings; source; treatment; recirculation; make-up volume or mass; discharge linkage | meter net make-up crossing the process boundary. exclude internal recirculation and normalize net input to conforming output mass | kg | continuous or at least monthly | complete reporting period | cooling, cleaning, rinsing, pickling, and galvanizing systems in scope | per 1 kg reference flow | meter calibration; water balance; invoice or abstraction record |
+| `cp_surface_chemicals` | `steel_fitting_manufacture` | sodium hydroxide, 30% hydrochloric acid, and SHG zinc | purchase, batch-charge, bath-analysis, and stock records | chemical identity; concentration or grade; delivered mass; charged mass; opening and closing stock; bath id; applicable lots | reconcile deliveries, charges, and stock change for each separate chemical. attribute each chemical separately by measured product throughput through the bath | kg | per charge and reporting period | complete bath service periods overlapping the reporting period | all cleaning, pickling, and galvanizing baths used for the declared product | per 1 kg reference flow | supplier certificate; concentration analysis; calibrated scale; stock reconciliation |
 | `cp_product_output` | `steel_fitting_manufacture` | conforming reference product | final scale, inspection, and release records | product id; fitting type; connection; dimensions; grade; heat treatment; coating; mass; inspection result; release date | weigh and release only conforming unpackaged fittings | kg | per lot | complete reporting period | all declared fitting production lines | sum conforming mass by homogeneous declared product and route | scale calibration; inspection report; material certificate; release record |
-| `cp_waste_dispatch` | `steel_fitting_manufacture` | post-industrial steel scrap and spent pickling acid | waste scale tickets, manifests, and bath replacement records | waste identity; alloy or contamination; mass; bath id; acid concentration; dissolved metals; date; destination; treatment | reconcile internal collection with off-site dispatch documents for each waste | kg | per dispatch and bath replacement | complete reporting period and complete bath service period | all included operations | sum each waste separately and attribute shared bath waste by product throughput through that bath | calibrated scale; waste manifest; bath analysis; licensed receiver record |
-| `cp_direct_emissions` | `steel_fitting_manufacture` | direct fossil carbon dioxide | CEMS, stack-test-supported records, or verified facility emissions records | source id; fuel linkage; measured mass or verified reported mass; operating period; allocation driver | use direct measurement where available and reconcile the covered combustion sources to the natural-gas record | kg | continuous or reporting-period record | complete reporting period | on-site fossil combustion assigned to fitting manufacture | subtract excluded sources and normalize the assigned mass to conforming output | instrument QA records; emissions report; fuel-to-emission reconciliation |
+| `cp_waste_dispatch` | `steel_fitting_manufacture` | post-industrial steel scrap and spent pickling acid | waste scale tickets, manifests, and bath replacement records | waste identity; alloy or contamination; mass; bath id; acid concentration; dissolved metals; date; destination; treatment | reconcile internal collection with off-site dispatch documents for each waste. sum each waste separately and attribute shared bath waste by product throughput through that bath | kg | per dispatch and bath replacement | complete reporting period and complete bath service period | all included operations | per 1 kg reference flow | calibrated scale; waste manifest; bath analysis; licensed receiver record |
+| `cp_direct_emissions` | `steel_fitting_manufacture` | direct fossil carbon dioxide | CEMS, stack-test-supported records, or verified facility emissions records | source id; fuel linkage; measured mass or verified reported mass; operating period; allocation driver | use direct measurement where available and reconcile the covered combustion sources to the natural-gas record. subtract excluded sources and normalize the assigned mass to conforming output | kg | continuous or reporting-period record | complete reporting period | on-site fossil combustion assigned to fitting manufacture | per 1 kg reference flow | instrument QA records; emissions report; fuel-to-emission reconciliation |
 
 ### Calculation Rules
 

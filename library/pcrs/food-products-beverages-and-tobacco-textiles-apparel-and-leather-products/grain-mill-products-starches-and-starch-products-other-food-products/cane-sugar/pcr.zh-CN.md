@@ -35,7 +35,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 | How much | 糖厂门口 1 kg 符合规格甘蔗糖的净质量。 |
 | How well | 声明等级或标准、旋光度或蔗糖基准、水分基准、相关颜色或路线限定，以及产品属于原糖、耕地白糖、散装还是包装。 |
 | How long or cycle | 一个完整榨季或至少连续 12 个月且代表正常运行；披露停机和异常生产期。 |
-| reference_flow_link | 过程 `sugar_finishing` 的输出行 `cane_sugar_output`。 |
+| reference_flow_link | `cane_sugar_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 | 必需限定信息 | 甘蔗来源区域及上游数据集；入厂甘蔗状态；声明的糖等级或规格；旋光度或蔗糖基准；水分基准；原糖或耕地白糖路线；亚硫酸法或其他澄清路线；散装或包装配置；场址、技术与榨季；公用工程配置；共产品去向与分配方法。 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `sugar_finishing` 的输出行 `cane_sugar_output`。
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录报告期入厂甘蔗净质量，并归一化到 1 kg 符合规格甘蔗糖。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_feed`
@@ -123,7 +125,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用湿法清理时记录实测用量；只有已记录干法清理路线时才标记不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_water_energy`
@@ -138,7 +140,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录供应至提取工序的实测渗浸水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_water_energy`
@@ -153,7 +155,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录接收、预处理与提取的分表电耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_water_energy`
@@ -168,7 +170,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据实测蒸汽质量和状态计算供应能量；未使用蒸汽时记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_water_energy`
@@ -187,7 +189,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录实测原料甘蔗汁质量，或根据流量与密度记录计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_outputs`
@@ -202,7 +204,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按不同去向记录甘蔗渣质量与水分；内部锅炉进料不得同时计作外售共产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_outputs`
@@ -219,7 +221,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按去向记录实测质量；除非有已记录的有用产品去向，否则分类为废物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_outputs`
@@ -234,7 +236,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录收集土壤质量和处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_outputs`
@@ -249,7 +251,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用湿法清理时，按去向记录实测排放体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_extraction_outputs`
@@ -270,7 +272,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录澄清过程收到的原料甘蔗汁，并与 `raw_cane_juice_output` 核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_inputs`
@@ -285,7 +287,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据批次或加药记录，记录干基熟石灰质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_inputs`
@@ -300,7 +302,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据溶液浓度与实测加药量记录有效物质质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_inputs`
@@ -315,7 +317,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用亚硫酸法时记录供给蔗汁的有效二氧化硫质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_inputs`
@@ -330,7 +332,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据浓度和加药记录计算有效聚合物质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_inputs`
@@ -345,7 +347,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据实测蒸汽质量和热力状态计算蒸汽能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_utilities`
@@ -360,7 +362,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录澄清过程分表电耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_utilities`
@@ -375,7 +377,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用滤饼洗涤时记录实测用水；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_utilities`
@@ -394,7 +396,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录实测澄清蔗汁质量，或根据流量和密度计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_outputs`
@@ -409,7 +411,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录湿质量、水分、干质量和有用去向；同一质量不得同时报告为废物。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_outputs`
@@ -426,7 +428,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录湿质量、水分、干质量和处理去向；同一质量不得同时报告为产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_clarification_outputs`
@@ -447,7 +449,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录转移质量并核对库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporation_records`
@@ -462,7 +464,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据实测蒸汽质量和热力状态计算能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporation_records`
@@ -477,7 +479,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录蒸发过程分表电耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporation_records`
@@ -496,7 +498,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录糖浆质量，或根据实测流量、密度和固形物浓度计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporation_records`
@@ -511,7 +513,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按回用或排放去向记录实测冷凝水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_evaporation_records`
@@ -532,7 +534,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录转移糖浆质量并核对库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -547,7 +549,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据实测蒸汽质量和热力状态计算能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -562,7 +564,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录结晶与离心过程分表电耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -577,7 +579,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录供给离心机的实测洗涤水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -592,7 +594,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录外部供应的晶种糖净质量；排除已计入产品质量的封闭内部循环。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -607,7 +609,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：用于制备晶种时记录纯物质质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -626,7 +628,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录转移至后处理的湿糖晶质量和水分。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -641,7 +643,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录质量、固形物或水分基准及去向；不得与废水合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -658,7 +660,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按去向记录实测废水；排除已单独报告的冷凝水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_crystallization_records`
@@ -679,7 +681,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录湿糖晶接收质量和水分，并核对库存变化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -694,7 +696,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录后处理分表电耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -709,7 +711,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据实测质量和热力状态计算蒸汽能量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -724,7 +726,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录实测外购热；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -739,7 +741,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录消耗纸袋净质量及已记录的生产损耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -754,7 +756,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录消耗编织袋净质量及已记录的生产损耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -769,7 +771,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录消耗内衬净质量及已记录的生产损耗。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -783,12 +785,14 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 
 这是唯一参考产品流，其净质量不包含包装质量。
 
+产出计量　以报告期符合规格甘蔗糖净产量归一化全部交换后，设为恰好 1 kg。
+
 - 选定流：甘蔗糖；Tiangong UUID 未解决。
-- 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）/ kg；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`）
-- 数量规则：以报告期符合规格甘蔗糖净产量归一化全部交换后，设为恰好 1 kg。
+- 流属性/单位：质量（`93a60a56-a3c8-11da-a746-0800200b9a66`）；单位组为质量单位组（`93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份参考（`identity_reference`）
 - 采集协议：`cp_finishing_records`
@@ -805,7 +809,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按循环、回收或处置去向记录净质量；排除已核对的内部循环。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_records`
@@ -820,7 +824,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用纸袋时记录废物质量和处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -835,7 +839,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用聚丙烯编织袋时记录废物质量和处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -850,7 +854,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用内衬时记录废物质量和处理去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_packaging`
@@ -867,7 +871,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用烟道或工作场所排风实测值换算排放负荷；若计算，须披露风量、浓度、治理和运行时间。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_air`
@@ -888,7 +892,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录送入锅炉的收到基质量和水分，并与 `bagasse_output` 核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -903,7 +907,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录实测低位热值能量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -918,7 +922,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录供给质量和热值；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -933,7 +937,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录锅炉消耗质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -948,7 +952,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：使用时记录收到基质量、水分和热值；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -963,7 +967,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录扣除返回冷凝水后供应至锅炉系统的实测补水量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_fuels`
@@ -982,7 +986,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据蒸汽质量流量和热力状态，扣除锅炉房自用后计算净供应能量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_outputs`
@@ -997,7 +1001,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录供应前景过程的净电量，并单独披露外送电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_outputs`
@@ -1014,7 +1018,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按去向记录干湿质量；仅在有证据支持有用去向时分类为产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_outputs`
@@ -1031,7 +1035,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用实测碳含量与氧化平衡，或对实测甘蔗渣燃烧量应用已披露的权威因子。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1046,7 +1050,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按燃料根据实测消耗、碳含量和氧化率计算或直接测量；仅在保留燃料分项记录后求和。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1061,7 +1065,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用直接测量，或将已披露的燃料与设备特定因子应用于实测燃料用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1076,7 +1080,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用直接测量，或将已披露的燃料与设备特定因子应用于实测燃料用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1091,7 +1095,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用烟气实测，或将已披露的燃料和锅炉特定因子应用于实测燃料用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1106,7 +1110,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用物种分离的烟气实测，或以已记录物种分配基准从氮氧化物实测值换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1121,7 +1125,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用物种分离的烟气实测，或以已记录物种分配基准从氮氧化物实测值换算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1136,7 +1140,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用烟气实测，或根据实测燃料硫、滞留率和治理效率计算并披露基准。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1151,7 +1155,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用烟气实测，或将已披露的燃料、锅炉和治理特定因子应用于实测燃料用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stack_emissions`
@@ -1172,7 +1176,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：按来源记录进水体积，并与前景过程的废水转移总量核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1189,7 +1193,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录处理系统分表读数。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1204,7 +1208,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据溶液浓度和实测加药量记录有效物质质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1219,7 +1223,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：根据浓度和加药记录计算有效聚合物质量；否则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1238,7 +1242,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录返回至已识别前景用途的实测处理水体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1255,7 +1259,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：记录湿质量、干固体及处理或有用去向；避免与滤饼重复。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1272,7 +1276,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：分别测量捕集和排放气体，或对实测有机负荷应用已披露的处理特定算法；非厌氧路线则记录不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1287,7 +1291,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：采用实测气体流量与组成，或基于实测废水负荷的已披露碳平衡。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1302,7 +1306,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：将时间匹配的处理后出水体积乘以实验室 COD 浓度并换算为 kg 排放量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1317,7 +1321,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：将时间匹配的出水体积乘以实测硝酸盐浓度并换算为 kg；否则保持未解决，不得由总氮推断。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1332,7 +1336,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：将时间匹配的出水体积乘以实测磷酸盐浓度并换算为 kg；否则保持未解决，不得由总磷推断。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1347,7 +1351,7 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 - 数量规则：将时间匹配的处理后出水体积乘以实测悬浮物浓度并换算为 kg 排放量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 甘蔗糖参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_emissions`
@@ -1365,26 +1369,28 @@ Codex 对原蔗糖的定义仅用作产品身份和质量限定信息，不作�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_extraction_feed` | `cane_reception_extraction` | 入厂甘蔗 | 地磅记录 | 车辆毛重；皮重；甘蔗净重；供应方；田块或区域；接收时间 | 经校准地磅和交付核对 | kg | 每车 | 完整榨季或至少连续 12 个月 | 报告糖厂全部甘蔗接收点 | 汇总验收净质量；另行标记拒收批次 | 校准证书；交付台账；核对记录 |
-| `cp_extraction_water_energy` | `cane_reception_extraction` | 水、电力与蒸汽 | 仪表与运行记录 | 仪表期初/期末；路线；蒸汽状态；停机时间 | 经校准仪表并与运行时数匹配 | 行单位 | 每班或每日 | 与参考输出相同期间 | 接收、预处理、压榨或扩散 | 按原子交换汇总；仅扣除已记录回流 | 仪表台账；路线图；运行日志 |
-| `cp_extraction_outputs` | `cane_reception_extraction` | 蔗汁、甘蔗渣、残余物与废水 | 衡器、流量计、水分与去向记录 | 质量或体积；密度；水分；去向；库存变化 | 经校准衡器或流量计及实验室分析 | 行单位 | 每班或每日 | 与参考输出相同期间 | 提取与清理 | 按交换与去向汇总；核对质量和库存 | 校准；实验室结果；去向票据 |
-| `cp_clarification_inputs` | `juice_clarification` | 蔗汁与澄清化学品 | 批次、加药与转移记录 | 蔗汁流量；化学品采购；浓度；剂量；路线 | 实测转移与经校准加药设备 | 行单位 | 每批或每班 | 与参考输出相同期间 | 澄清与过滤 | 按规定将溶液换算为有效物质质量 | 加药校准；分析证书；路线日志 |
-| `cp_clarification_utilities` | `juice_clarification` | 蒸汽、电力与滤饼洗水 | 仪表记录 | 能量或体积；蒸汽状态；运行时间 | 分表与蒸汽平衡 | 行单位 | 每班或每日 | 与参考输出相同期间 | 澄清与过滤 | 按原子公用工程汇总 | 仪表校准；蒸汽平衡 |
-| `cp_clarification_outputs` | `juice_clarification` | 澄清蔗汁与滤饼 | 流量、质量、水分与去向记录 | 蔗汁流量；密度；滤饼湿质量；干固体；去向 | 经校准流量计或衡器及实验室分析 | kg | 每班或每日 | 与参考输出相同期间 | 澄清与过滤 | 按去向汇总；禁止产品/废物重复 | 实验室结果；出货或废物记录；平衡 |
-| `cp_evaporation_records` | `juice_evaporation` | 蔗汁、糖浆、冷凝水、蒸汽和电力 | 仪表与实验室记录 | 流量；密度；固形物；冷凝水去向；能量 | 经校准仪表和固形物分析 | 行单位 | 每班或每日 | 与参考输出相同期间 | 蒸发工段 | 按原子交换汇总并核对可溶性固形物 | 校准；实验室记录；蒸发平衡 |
-| `cp_crystallization_records` | `sugar_crystallization` | 糖浆、公用工程、晶种材料、糖晶、糖蜜和废水 | 批次、仪表、衡器与实验室记录 | 批次质量；能量；水；晶种；糖晶水分；糖蜜固形物；废水 | 经校准批次系统、仪表、衡器和实验室分析 | 行单位 | 每批或每班 | 与参考输出相同期间 | 真空煮糖与离心工段 | 按原子交换汇总并核对糖固形物 | 批次单；校准；实验室结果 |
-| `cp_finishing_records` | `sugar_finishing` | 湿糖、公用工程、成品糖和不合格糖 | 衡器、仪表、等级与发运记录 | 输入质量与水分；能量；合格质量；不合格质量；等级 | 经校准衡器与仪表；产品实验室检验 | 行单位 | 每批或每班 | 完整榨季或至少连续 12 个月 | 干燥、冷却、分级、筒仓和发运 | 合格糖净质量不含包装；核对不合格品与库存 | 衡器校准；分析证书；发运台账 |
-| `cp_finishing_packaging` | `sugar_finishing` | 包装输入与废物 | 采购、物料清单与废物记录 | 组件身份；单件质量；数量；损耗；废物去向 | 供应商规格并经抽样称重和库存平衡核验 | kg | 每批或每月 | 与参考输出相同期间 | 包装线 | 各材料分别汇总；核对输入、包装存量与废物 | 供应商规格；抽样称重；废物票据 |
-| `cp_finishing_air` | `sugar_finishing` | 糖尘 PM10 | 烟道或排风测试 | 风量；PM10 浓度；运行时间；治理状态 | 采用适用法规方法开展代表性测量 | kg | 测试活动及运行日志 | 代表报告期和设备状态 | 干燥器、冷却器、输送与包装排风 | 由浓度和风量换算排放负荷 | 测试报告；仪器校准；治理日志 |
-| `cp_utility_fuels` | `steam_power_generation` | 燃料与给水 | 燃料仪表、衡器、采购和实验室记录 | 燃料量；水分；热值；硫；给水；运行时间 | 经校准仪表或衡器及燃料分析 | 行单位 | 每班或每次交付 | 与参考输出相同期间 | 现场锅炉与热电联产 | 各燃料分别汇总；核对库存与内部甘蔗渣 | 校准；燃料证书；库存平衡 |
-| `cp_utility_outputs` | `steam_power_generation` | 蒸汽、电力和灰 | 仪表、热力与质量记录 | 蒸汽质量/状态；发电/用电/外送；灰质量/水分/去向 | 经校准仪表、衡器和能量平衡 | 行单位 | 每班或每日 | 与参考输出相同期间 | 锅炉、汽轮机、发电机与治理设备 | 扣除自用后计算净有用输出；外送另列 | 仪表校准；能量平衡；去向证据 |
-| `cp_stack_emissions` | `steam_power_generation` | 各项烟气排放 | 烟气测试、连续监测、燃料分析和运行记录 | 污染物浓度；烟气流量；氧含量；运行状态；燃料；治理效率 | 优先直接测量；否则使用已披露的来源特定因子 | kg | 适用测试或监测频率 | 代表报告期燃料与锅炉状态 | 各烟囱与治理系统 | 各命名污染物分别计算并按运行时间加权 | 有资质报告；校准；因子引用；不确定性 |
-| `cp_wastewater_records` | `wastewater_treatment` | 进水、电力、化学品、回用处理水和污泥 | 流量计、加药、仪表、质量和实验室记录 | 进水/回用流量；能量；浓度与剂量；污泥质量与固体；去向 | 经校准仪表、加药记录、衡器和实验室分析 | 行单位 | 每日或每批 | 与参考输出相同期间 | 现场处理厂 | 汇总原子输入输出；核对水力平衡 | 校准；实验室结果；污泥票据；平衡 |
-| `cp_wastewater_emissions` | `wastewater_treatment` | 空气与水排放 | 匹配的流量、浓度、气体与处理状态记录 | 出水流量和分析物浓度；气体流量/组成；路线和捕集 | 代表性采样与实验室分析；气体实测或有记录碳平衡 | kg | 许可要求频率或代表性活动 | 代表报告期和处理状态 | 最终排口与处理气体点 | 在时间上匹配流量和浓度；各分析物分别计算 | 实验室 QA/QC；监管链；计算表；不确定性 |
+| `cp_extraction_feed` | `cane_reception_extraction` | 入厂甘蔗 | 地磅记录 | 车辆毛重；皮重；甘蔗净重；供应方；田块或区域；接收时间 | 经校准地磅和交付核对。汇总验收净质量；另行标记拒收批次 | kg | 每车 | 完整榨季或至少连续 12 个月 | 报告糖厂全部甘蔗接收点 | 每 1 kg 参考流 | 校准证书；交付台账；核对记录 |
+| `cp_extraction_water_energy` | `cane_reception_extraction` | 水、电力与蒸汽 | 仪表与运行记录 | 仪表期初/期末；路线；蒸汽状态；停机时间 | 经校准仪表并与运行时数匹配。按原子交换汇总；仅扣除已记录回流 | 行单位 | 每班或每日 | 与参考输出相同期间 | 接收、预处理、压榨或扩散 | 每 1 kg 参考流 | 仪表台账；路线图；运行日志 |
+| `cp_extraction_outputs` | `cane_reception_extraction` | 蔗汁、甘蔗渣、残余物与废水 | 衡器、流量计、水分与去向记录 | 质量或体积；密度；水分；去向；库存变化 | 经校准衡器或流量计及实验室分析。按交换与去向汇总；核对质量和库存 | 行单位 | 每班或每日 | 与参考输出相同期间 | 提取与清理 | 每 1 kg 参考流 | 校准；实验室结果；去向票据 |
+| `cp_clarification_inputs` | `juice_clarification` | 蔗汁与澄清化学品 | 批次、加药与转移记录 | 蔗汁流量；化学品采购；浓度；剂量；路线 | 实测转移与经校准加药设备。按规定将溶液换算为有效物质质量 | 行单位 | 每批或每班 | 与参考输出相同期间 | 澄清与过滤 | 每 1 kg 参考流 | 加药校准；分析证书；路线日志 |
+| `cp_clarification_utilities` | `juice_clarification` | 蒸汽、电力与滤饼洗水 | 仪表记录 | 能量或体积；蒸汽状态；运行时间 | 分表与蒸汽平衡。按原子公用工程汇总 | 行单位 | 每班或每日 | 与参考输出相同期间 | 澄清与过滤 | 每 1 kg 参考流 | 仪表校准；蒸汽平衡 |
+| `cp_clarification_outputs` | `juice_clarification` | 澄清蔗汁与滤饼 | 流量、质量、水分与去向记录 | 蔗汁流量；密度；滤饼湿质量；干固体；去向 | 经校准流量计或衡器及实验室分析。按去向汇总；禁止产品/废物重复 | kg | 每班或每日 | 与参考输出相同期间 | 澄清与过滤 | 每 1 kg 参考流 | 实验室结果；出货或废物记录；平衡 |
+| `cp_evaporation_records` | `juice_evaporation` | 蔗汁、糖浆、冷凝水、蒸汽和电力 | 仪表与实验室记录 | 流量；密度；固形物；冷凝水去向；能量 | 经校准仪表和固形物分析。按原子交换汇总并核对可溶性固形物 | 行单位 | 每班或每日 | 与参考输出相同期间 | 蒸发工段 | 每 1 kg 参考流 | 校准；实验室记录；蒸发平衡 |
+| `cp_crystallization_records` | `sugar_crystallization` | 糖浆、公用工程、晶种材料、糖晶、糖蜜和废水 | 批次、仪表、衡器与实验室记录 | 批次质量；能量；水；晶种；糖晶水分；糖蜜固形物；废水 | 经校准批次系统、仪表、衡器和实验室分析。按原子交换汇总并核对糖固形物 | 行单位 | 每批或每班 | 与参考输出相同期间 | 真空煮糖与离心工段 | 每 1 kg 参考流 | 批次单；校准；实验室结果 |
+| `cp_finishing_records` | `sugar_finishing` | 湿糖、公用工程、成品糖和不合格糖 | 衡器、仪表、等级与发运记录 | 输入质量与水分；能量；合格质量；不合格质量；等级 | 经校准衡器与仪表；产品实验室检验。合格糖净质量不含包装；核对不合格品与库存 | 行单位 | 每批或每班 | 完整榨季或至少连续 12 个月 | 干燥、冷却、分级、筒仓和发运 | 每 1 kg 参考流 | 衡器校准；分析证书；发运台账 |
+| `cp_finishing_packaging` | `sugar_finishing` | 包装输入与废物 | 采购、物料清单与废物记录 | 组件身份；单件质量；数量；损耗；废物去向 | 供应商规格并经抽样称重和库存平衡核验。各材料分别汇总；核对输入、包装存量与废物 | kg | 每批或每月 | 与参考输出相同期间 | 包装线 | 每 1 kg 参考流 | 供应商规格；抽样称重；废物票据 |
+| `cp_finishing_air` | `sugar_finishing` | 糖尘 PM10 | 烟道或排风测试 | 风量；PM10 浓度；运行时间；治理状态 | 采用适用法规方法开展代表性测量。由浓度和风量换算排放负荷 | kg | 测试活动及运行日志 | 代表报告期和设备状态 | 干燥器、冷却器、输送与包装排风 | 每 1 kg 参考流 | 测试报告；仪器校准；治理日志 |
+| `cp_utility_fuels` | `steam_power_generation` | 燃料与给水 | 燃料仪表、衡器、采购和实验室记录 | 燃料量；水分；热值；硫；给水；运行时间 | 经校准仪表或衡器及燃料分析。各燃料分别汇总；核对库存与内部甘蔗渣 | 行单位 | 每班或每次交付 | 与参考输出相同期间 | 现场锅炉与热电联产 | 每 1 kg 参考流 | 校准；燃料证书；库存平衡 |
+| `cp_utility_outputs` | `steam_power_generation` | 蒸汽、电力和灰 | 仪表、热力与质量记录 | 蒸汽质量/状态；发电/用电/外送；灰质量/水分/去向 | 经校准仪表、衡器和能量平衡。扣除自用后计算净有用输出；外送另列 | 行单位 | 每班或每日 | 与参考输出相同期间 | 锅炉、汽轮机、发电机与治理设备 | 每 1 kg 参考流 | 仪表校准；能量平衡；去向证据 |
+| `cp_stack_emissions` | `steam_power_generation` | 各项烟气排放 | 烟气测试、连续监测、燃料分析和运行记录 | 污染物浓度；烟气流量；氧含量；运行状态；燃料；治理效率 | 优先直接测量；否则使用已披露的来源特定因子。各命名污染物分别计算并按运行时间加权 | kg | 适用测试或监测频率 | 代表报告期燃料与锅炉状态 | 各烟囱与治理系统 | 每 1 kg 参考流 | 有资质报告；校准；因子引用；不确定性 |
+| `cp_wastewater_records` | `wastewater_treatment` | 进水、电力、化学品、回用处理水和污泥 | 流量计、加药、仪表、质量和实验室记录 | 进水/回用流量；能量；浓度与剂量；污泥质量与固体；去向 | 经校准仪表、加药记录、衡器和实验室分析。汇总原子输入输出；核对水力平衡 | 行单位 | 每日或每批 | 与参考输出相同期间 | 现场处理厂 | 每 1 kg 参考流 | 校准；实验室结果；污泥票据；平衡 |
+| `cp_wastewater_emissions` | `wastewater_treatment` | 空气与水排放 | 匹配的流量、浓度、气体与处理状态记录 | 出水流量和分析物浓度；气体流量/组成；路线和捕集 | 代表性采样与实验室分析；气体实测或有记录碳平衡。在时间上匹配流量和浓度；各分析物分别计算 | kg | 许可要求频率或代表性活动 | 代表报告期和处理状态 | 最终排口与处理气体点 | 每 1 kg 参考流 | 实验室 QA/QC；监管链；计算表；不确定性 |
 
 ### 计算规则
 

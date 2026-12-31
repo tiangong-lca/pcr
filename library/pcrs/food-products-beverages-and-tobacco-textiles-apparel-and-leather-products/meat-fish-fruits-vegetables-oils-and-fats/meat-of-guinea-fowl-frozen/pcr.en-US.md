@@ -33,11 +33,11 @@ Guinea fowl rearing, feed production, hatchery operations and inbound transport 
 | How much | 1 kg net conforming frozen guinea fowl meat, excluding packaging, retained packaging gas, free ice and pallet mass |
 | How well | Declared grade; whole carcass or cut; bone-in or boneless; skin-on or skinless; frozen temperature state; glazing status; packaging format |
 | How long or cycle | One released production lot or a declared reporting-period production mix through frozen factory-gate dispatch |
-| reference_flow_link | `reference_frozen_guinea_fowl_meat` in `frozen_packaging_storage` |
+| reference_flow_link | `reference_frozen_guinea_fowl_meat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Meat of guinea fowl, frozen `4671befd-6e3d-446b-a29e-d8db90e539ef` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Guinea fowl rearing, feed production, hatchery operations and inbound transport 
 | Required qualifiers | guinea fowl species or declared production population; frozen state; product temperature basis; whole carcass, cut or deboned form; bone status; skin status; glazing status; net product mass; packaging format; plant and geography; reporting period; allocation method; co-product status and destination |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comment, product description or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — `reference_frozen_guinea_fowl_meat` in `frozen_packaging_storage`
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Live guinea fowl enters the Live-guinea-fowl reception, inspection, weighing and
 - Amount rule: Use calibrated weighbridge or batch-scale records for this exact bird flow, reconciled to lot receipts and dispositions.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_bird_mass`
@@ -126,7 +128,7 @@ Electricity, facility supply enters the Live-guinea-fowl reception, inspection, 
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -141,7 +143,7 @@ Process water enters the Live-guinea-fowl reception, inspection, weighing and ho
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -168,7 +170,7 @@ Accepted live guinea fowl leaves the Live-guinea-fowl reception, inspection, wei
 - Amount rule: Use calibrated weighbridge or batch-scale records for this exact bird flow, reconciled to lot receipts and dispositions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_bird_mass`
@@ -185,7 +187,7 @@ Dead-on-arrival guinea fowl leaves the Live-guinea-fowl reception, inspection, w
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -200,7 +202,7 @@ Guinea fowl manure from reception leaves the Live-guinea-fowl reception, inspect
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -215,7 +217,7 @@ Live-guinea-fowl reception wastewater leaves the Live-guinea-fowl reception, ins
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -240,7 +242,7 @@ Accepted live guinea fowl enters the Stunning, slaughter, bleeding, scalding, de
 - Amount rule: Use calibrated scales or a documented process mass-balance calculation for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -255,7 +257,7 @@ Electricity, facility supply enters the Stunning, slaughter, bleeding, scalding,
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -270,7 +272,7 @@ Process water enters the Stunning, slaughter, bleeding, scalding, defeathering a
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -285,7 +287,7 @@ Steam enters the Stunning, slaughter, bleeding, scalding, defeathering and evisc
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -300,7 +302,7 @@ Hot water enters the Stunning, slaughter, bleeding, scalding, defeathering and e
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -315,7 +317,7 @@ Carbon dioxide, food grade enters the Stunning, slaughter, bleeding, scalding, d
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -330,7 +332,7 @@ Nitrogen, food grade enters the Stunning, slaughter, bleeding, scalding, defeath
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -357,7 +359,7 @@ Dressed guinea fowl carcasses leaves the Stunning, slaughter, bleeding, scalding
 - Amount rule: Use calibrated scales or a documented process mass-balance calculation for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -372,7 +374,7 @@ Recovered guinea fowl feathers leaves the Stunning, slaughter, bleeding, scaldin
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -387,7 +389,7 @@ Recovered guinea fowl blood leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -402,7 +404,7 @@ Guinea fowl liver leaves the Stunning, slaughter, bleeding, scalding, defeatheri
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -417,7 +419,7 @@ Guinea fowl heart leaves the Stunning, slaughter, bleeding, scalding, defeatheri
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -432,7 +434,7 @@ Guinea fowl gizzard leaves the Stunning, slaughter, bleeding, scalding, defeathe
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -447,7 +449,7 @@ Recovered guinea fowl intestines leaves the Stunning, slaughter, bleeding, scald
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -462,7 +464,7 @@ Recovered guinea fowl fat leaves the Stunning, slaughter, bleeding, scalding, de
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -477,7 +479,7 @@ Recovered guinea fowl heads leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -492,7 +494,7 @@ Recovered guinea fowl feet leaves the Stunning, slaughter, bleeding, scalding, d
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -509,7 +511,7 @@ Discarded guinea fowl feathers leaves the Stunning, slaughter, bleeding, scaldin
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -524,7 +526,7 @@ Discarded guinea fowl blood leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -539,7 +541,7 @@ Discarded guinea fowl liver leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -554,7 +556,7 @@ Discarded guinea fowl heart leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -569,7 +571,7 @@ Discarded guinea fowl gizzard leaves the Stunning, slaughter, bleeding, scalding
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -584,7 +586,7 @@ Discarded guinea fowl intestines leaves the Stunning, slaughter, bleeding, scald
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -599,7 +601,7 @@ Discarded guinea fowl fat leaves the Stunning, slaughter, bleeding, scalding, de
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -614,7 +616,7 @@ Discarded guinea fowl heads leaves the Stunning, slaughter, bleeding, scalding, 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -629,7 +631,7 @@ Discarded guinea fowl feet leaves the Stunning, slaughter, bleeding, scalding, d
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -644,7 +646,7 @@ Guinea fowl lungs waste leaves the Stunning, slaughter, bleeding, scalding, defe
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -659,7 +661,7 @@ Guinea fowl kidneys waste leaves the Stunning, slaughter, bleeding, scalding, de
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -674,7 +676,7 @@ Guinea fowl spleen waste leaves the Stunning, slaughter, bleeding, scalding, def
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -689,7 +691,7 @@ Guinea fowl gizzard contents leaves the Stunning, slaughter, bleeding, scalding,
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -704,7 +706,7 @@ Guinea fowl intestinal contents leaves the Stunning, slaughter, bleeding, scaldi
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -719,7 +721,7 @@ Condemned guinea fowl carcass leaves the Stunning, slaughter, bleeding, scalding
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -734,7 +736,7 @@ Guinea-fowl-slaughter wastewater leaves the Stunning, slaughter, bleeding, scald
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -759,7 +761,7 @@ Dressed guinea fowl carcasses enters the Carcass finishing, cutting, deboning an
 - Amount rule: Use calibrated scales or a documented process mass-balance calculation for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -774,7 +776,7 @@ Electricity, facility supply enters the Carcass finishing, cutting, deboning and
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -789,7 +791,7 @@ Process water enters the Carcass finishing, cutting, deboning and trimming bound
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -804,7 +806,7 @@ Hot water enters the Carcass finishing, cutting, deboning and trimming boundary 
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -831,7 +833,7 @@ Prepared guinea fowl meat leaves the Carcass finishing, cutting, deboning and tr
 - Amount rule: Use calibrated scales or a documented process mass-balance calculation for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -846,7 +848,7 @@ Recovered guinea fowl bones leaves the Carcass finishing, cutting, deboning and 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -861,7 +863,7 @@ Recovered guinea fowl fat trim leaves the Carcass finishing, cutting, deboning a
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -876,7 +878,7 @@ Recovered guinea fowl skin leaves the Carcass finishing, cutting, deboning and t
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -893,7 +895,7 @@ Discarded guinea fowl bones leaves the Carcass finishing, cutting, deboning and 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -908,7 +910,7 @@ Discarded guinea fowl fat trim leaves the Carcass finishing, cutting, deboning a
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -923,7 +925,7 @@ Discarded guinea fowl skin leaves the Carcass finishing, cutting, deboning and t
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -938,7 +940,7 @@ Off-specification guinea fowl meat leaves the Carcass finishing, cutting, deboni
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -953,7 +955,7 @@ Guinea-fowl-meat cutting wastewater leaves the Carcass finishing, cutting, debon
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -968,7 +970,7 @@ Guinea-fowl-meat cutting floor solids leaves the Carcass finishing, cutting, deb
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -993,7 +995,7 @@ Prepared guinea fowl meat enters the Pre-chilling, crust freezing and final free
 - Amount rule: Use calibrated scales or a documented process mass-balance calculation for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1008,7 +1010,7 @@ Electricity, facility supply enters the Pre-chilling, crust freezing and final f
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1023,7 +1025,7 @@ Process water enters the Pre-chilling, crust freezing and final freezing boundar
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1038,7 +1040,7 @@ Water ice enters the Pre-chilling, crust freezing and final freezing boundary as
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1053,7 +1055,7 @@ Ammonia refrigerant R717 enters the Pre-chilling, crust freezing and final freez
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1068,7 +1070,7 @@ Carbon dioxide refrigerant R744 enters the Pre-chilling, crust freezing and fina
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1083,7 +1085,7 @@ Carbon dioxide refrigerant R744 enters the Pre-chilling, crust freezing and fina
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1098,7 +1100,7 @@ Refrigerant R404A enters the Pre-chilling, crust freezing and final freezing bou
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1113,7 +1115,7 @@ Refrigerant R507A enters the Pre-chilling, crust freezing and final freezing bou
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1128,7 +1130,7 @@ Refrigerant R448A enters the Pre-chilling, crust freezing and final freezing bou
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1143,7 +1145,7 @@ Refrigerant R449A enters the Pre-chilling, crust freezing and final freezing bou
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1158,7 +1160,7 @@ Propane refrigerant R290 enters the Pre-chilling, crust freezing and final freez
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1173,7 +1175,7 @@ Chlorodifluoromethane refrigerant R22 enters the Pre-chilling, crust freezing an
 - Amount rule: Calculate from opening stock, purchases, equipment charges, recovery, returns and closing stock for this exact refrigerant.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_balance`
@@ -1188,7 +1190,7 @@ Propylene glycol heat-transfer fluid enters the Pre-chilling, crust freezing and
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1203,7 +1205,7 @@ Ethylene glycol heat-transfer fluid enters the Pre-chilling, crust freezing and 
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1230,7 +1232,7 @@ Frozen guinea fowl meat leaves the Pre-chilling, crust freezing and final freezi
 - Amount rule: Use released-lot net mass after documented quality, frozen-state and product-temperature checks.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_release`
@@ -1247,7 +1249,7 @@ Off-specification frozen guinea fowl meat leaves the Pre-chilling, crust freezin
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1262,7 +1264,7 @@ Freezer defrost wastewater leaves the Pre-chilling, crust freezing and final fre
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1279,7 +1281,7 @@ Ammonia, to air crosses from the Pre-chilling, crust freezing and final freezing
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1294,7 +1296,7 @@ Carbon dioxide, fossil, to air crosses from the Pre-chilling, crust freezing and
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1309,7 +1311,7 @@ Carbon dioxide, fossil, to air crosses from the Pre-chilling, crust freezing and
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1324,7 +1326,7 @@ Pentafluoroethane, to air crosses from the Pre-chilling, crust freezing and fina
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1339,7 +1341,7 @@ Pentafluoroethane, to air crosses from the Pre-chilling, crust freezing and fina
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1354,7 +1356,7 @@ Difluoromethane, to air crosses from the Pre-chilling, crust freezing and final 
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1369,7 +1371,7 @@ Difluoromethane, to air crosses from the Pre-chilling, crust freezing and final 
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1384,7 +1386,7 @@ trans-1,3,3,3-Tetrafluoropropene, to air crosses from the Pre-chilling, crust fr
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1399,7 +1401,7 @@ Propane, to air crosses from the Pre-chilling, crust freezing and final freezing
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1414,7 +1416,7 @@ Chlorodifluoromethane, to air crosses from the Pre-chilling, crust freezing and 
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1435,7 +1437,7 @@ Frozen guinea fowl meat enters the Frozen-product packaging, labelling, palletis
 - Amount rule: Use released-lot net mass after documented quality, frozen-state and product-temperature checks.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release`
@@ -1450,7 +1452,7 @@ Electricity, facility supply enters the Frozen-product packaging, labelling, pal
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1465,7 +1467,7 @@ Corrugated paperboard box enters the Frozen-product packaging, labelling, pallet
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1480,7 +1482,7 @@ High-density polyethylene crate enters the Frozen-product packaging, labelling, 
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1495,7 +1497,7 @@ Low-density polyethylene bag enters the Frozen-product packaging, labelling, pal
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1510,7 +1512,7 @@ Low-density polyethylene packaging film enters the Frozen-product packaging, lab
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1525,7 +1527,7 @@ Polyamide packaging film enters the Frozen-product packaging, labelling, palleti
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1540,7 +1542,7 @@ Expanded polystyrene insulated box enters the Frozen-product packaging, labellin
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1555,7 +1557,7 @@ Polypropylene packaging strap enters the Frozen-product packaging, labelling, pa
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1570,7 +1572,7 @@ Paper label enters the Frozen-product packaging, labelling, palletising, frozen 
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1585,7 +1587,7 @@ Silicone-coated release paper enters the Frozen-product packaging, labelling, pa
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1600,7 +1602,7 @@ Wood pallet enters the Frozen-product packaging, labelling, palletising, frozen 
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1615,7 +1617,7 @@ Aluminium closure clip enters the Frozen-product packaging, labelling, palletisi
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1630,7 +1632,7 @@ Carbon dioxide, food grade enters the Frozen-product packaging, labelling, palle
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1645,7 +1647,7 @@ Nitrogen, food grade enters the Frozen-product packaging, labelling, palletising
 - Amount rule: Use purchase, opening-stock, issue, return and closing-stock records for this exact material.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inventory`
@@ -1667,12 +1669,14 @@ No direct exchanges of this type are expected; record any exception as a separat
 
 Meat of guinea fowl, frozen leaves the Frozen-product packaging, labelling, palletising, frozen storage and factory-gate dispatch boundary as one separately quantified product exchange. This is the only UUID-bearing inventory row and the sole quantitative reference.
 
+Output measurement — Fixed at 1 kg net conforming frozen guinea fowl meat; exclude packaging, retained gas, free ice and pallet mass.
+
 - Selected flow: Meat of guinea fowl, frozen `4671befd-6e3d-446b-a29e-d8db90e539ef`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed at 1 kg net conforming frozen guinea fowl meat; exclude packaging, retained gas, free ice and pallet mass.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_release`
@@ -1689,7 +1693,7 @@ Off-specification packaged frozen guinea fowl meat leaves the Frozen-product pac
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -1704,7 +1708,7 @@ Waste corrugated paperboard box leaves the Frozen-product packaging, labelling, 
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1719,7 +1723,7 @@ Waste high-density polyethylene crate leaves the Frozen-product packaging, label
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1734,7 +1738,7 @@ Waste low-density polyethylene bag leaves the Frozen-product packaging, labellin
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1749,7 +1753,7 @@ Waste low-density polyethylene packaging film leaves the Frozen-product packagin
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1764,7 +1768,7 @@ Waste polyamide packaging film leaves the Frozen-product packaging, labelling, p
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1779,7 +1783,7 @@ Waste expanded polystyrene insulated box leaves the Frozen-product packaging, la
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1794,7 +1798,7 @@ Waste polypropylene packaging strap leaves the Frozen-product packaging, labelli
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1809,7 +1813,7 @@ Waste paper label leaves the Frozen-product packaging, labelling, palletising, f
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1824,7 +1828,7 @@ Waste silicone-coated release paper leaves the Frozen-product packaging, labelli
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1839,7 +1843,7 @@ Waste wood pallet leaves the Frozen-product packaging, labelling, palletising, f
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1854,7 +1858,7 @@ Waste aluminium closure clip leaves the Frozen-product packaging, labelling, pal
 - Amount rule: Calculate issued units multiplied by verified unit mass, adjusted for returns, closing stock and separately recorded scrap for this exact material.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_inventory`
@@ -1871,7 +1875,7 @@ Carbon dioxide, fossil, to air crosses from the Frozen-product packaging, labell
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1886,7 +1890,7 @@ Nitrogen, to air crosses from the Frozen-product packaging, labelling, palletisi
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1907,7 +1911,7 @@ Process water enters the Cleaning, disinfection and wastewater management bounda
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1922,7 +1926,7 @@ Electricity, facility supply enters the Cleaning, disinfection and wastewater ma
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1937,7 +1941,7 @@ Hot water enters the Cleaning, disinfection and wastewater management boundary a
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1952,7 +1956,7 @@ Steam enters the Cleaning, disinfection and wastewater management boundary as on
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1967,7 +1971,7 @@ Sodium hydroxide enters the Cleaning, disinfection and wastewater management bou
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1982,7 +1986,7 @@ Nitric acid enters the Cleaning, disinfection and wastewater management boundary
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1997,7 +2001,7 @@ Sodium hypochlorite enters the Cleaning, disinfection and wastewater management 
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2012,7 +2016,7 @@ Peracetic acid enters the Cleaning, disinfection and wastewater management bound
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2027,7 +2031,7 @@ Hydrogen peroxide enters the Cleaning, disinfection and wastewater management bo
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2042,7 +2046,7 @@ Benzalkonium chloride enters the Cleaning, disinfection and wastewater managemen
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2057,7 +2061,7 @@ Sodium carbonate enters the Cleaning, disinfection and wastewater management bou
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2072,7 +2076,7 @@ Ferric chloride enters the Cleaning, disinfection and wastewater management boun
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2087,7 +2091,7 @@ Calcium hydroxide enters the Cleaning, disinfection and wastewater management bo
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2102,7 +2106,7 @@ Anionic polyacrylamide enters the Cleaning, disinfection and wastewater manageme
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2119,7 +2123,7 @@ Live-guinea-fowl reception wastewater enters the Cleaning, disinfection and wast
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2134,7 +2138,7 @@ Guinea-fowl-slaughter wastewater enters the Cleaning, disinfection and wastewate
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2149,7 +2153,7 @@ Guinea-fowl-meat cutting wastewater enters the Cleaning, disinfection and wastew
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2164,7 +2168,7 @@ Freezer defrost wastewater enters the Cleaning, disinfection and wastewater mana
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2187,7 +2191,7 @@ Treated process water leaves the Cleaning, disinfection and wastewater managemen
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2202,7 +2206,7 @@ Recovered biogas leaves the Cleaning, disinfection and wastewater management bou
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2219,7 +2223,7 @@ Guinea-fowl-meat processing wastewater leaves the Cleaning, disinfection and was
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2234,7 +2238,7 @@ Wastewater-treatment sludge leaves the Cleaning, disinfection and wastewater man
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2249,7 +2253,7 @@ Wastewater-screened solids leaves the Cleaning, disinfection and wastewater mana
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2264,7 +2268,7 @@ Dissolved-air-flotation grease sludge leaves the Cleaning, disinfection and wast
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2281,7 +2285,7 @@ Biochemical oxygen demand BOD5, to water crosses from the Cleaning, disinfection
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2296,7 +2300,7 @@ Chemical oxygen demand, to water crosses from the Cleaning, disinfection and was
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2311,7 +2315,7 @@ Suspended solids, to water crosses from the Cleaning, disinfection and wastewate
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2326,7 +2330,7 @@ Nitrogen total, to water crosses from the Cleaning, disinfection and wastewater 
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2341,7 +2345,7 @@ Phosphorus total, to water crosses from the Cleaning, disinfection and wastewate
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2356,7 +2360,7 @@ Chloride, to water crosses from the Cleaning, disinfection and wastewater manage
 - Amount rule: Calculate the discharged load from matched effluent-volume and laboratory-concentration records for this exact parameter.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -2371,7 +2375,7 @@ Methane, to air crosses from the Cleaning, disinfection and wastewater managemen
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2386,7 +2390,7 @@ Ammonia, to air crosses from the Cleaning, disinfection and wastewater managemen
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2407,7 +2411,7 @@ Process water enters the On-site fuel combustion and utility generation boundary
 - Amount rule: Use a dedicated water meter or a documented process water balance for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -2422,7 +2426,7 @@ Electricity, facility supply enters the On-site fuel combustion and utility gene
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -2437,7 +2441,7 @@ Natural gas enters the On-site fuel combustion and utility generation boundary a
 - Amount rule: Use calibrated fuel meters or purchase, tank, issue and closing-stock records for this exact fuel on a declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -2452,7 +2456,7 @@ Diesel fuel enters the On-site fuel combustion and utility generation boundary a
 - Amount rule: Use calibrated fuel meters or purchase, tank, issue and closing-stock records for this exact fuel on a declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -2467,7 +2471,7 @@ Liquefied petroleum gas enters the On-site fuel combustion and utility generatio
 - Amount rule: Use calibrated fuel meters or purchase, tank, issue and closing-stock records for this exact fuel on a declared energy basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -2482,7 +2486,7 @@ Recovered biogas enters the On-site fuel combustion and utility generation bound
 - Amount rule: Use calibrated fuel meters or purchase, tank, issue and closing-stock records for this exact fuel on a declared energy basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_inventory`
@@ -2497,7 +2501,7 @@ Sodium hydroxide enters the On-site fuel combustion and utility generation bound
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2512,7 +2516,7 @@ Trisodium phosphate enters the On-site fuel combustion and utility generation bo
 - Amount rule: Use purchase, issue, solution-concentration and stock records to calculate the pure-substance-equivalent amount for this exact chemical.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -2539,7 +2543,7 @@ Steam leaves the On-site fuel combustion and utility generation boundary as one 
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -2554,7 +2558,7 @@ Hot water leaves the On-site fuel combustion and utility generation boundary as 
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -2569,7 +2573,7 @@ Electricity leaves the On-site fuel combustion and utility generation boundary a
 - Amount rule: Use a dedicated meter or a documented causal share of the reconciled facility energy balance for this exact utility.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -2586,7 +2590,7 @@ Boiler blowdown wastewater leaves the On-site fuel combustion and utility genera
 - Amount rule: Use matched flow-meter, transfer, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -2601,7 +2605,7 @@ Spent lubricating oil leaves the On-site fuel combustion and utility generation 
 - Amount rule: Use weighed container, dispatch, treatment and destination records for this exact stream.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_byproduct_records`
@@ -2618,7 +2622,7 @@ Carbon dioxide, fossil, to air crosses from the On-site fuel combustion and util
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2633,7 +2637,7 @@ Carbon dioxide, biogenic, to air crosses from the On-site fuel combustion and ut
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2648,7 +2652,7 @@ Nitrogen oxides expressed as nitrogen dioxide, to air crosses from the On-site f
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2663,7 +2667,7 @@ Sulfur oxides expressed as sulfur dioxide, to air crosses from the On-site fuel 
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2678,7 +2682,7 @@ Carbon monoxide, to air crosses from the On-site fuel combustion and utility gen
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2693,7 +2697,7 @@ Particulate matter PM10, to air crosses from the On-site fuel combustion and uti
 - Amount rule: Use direct monitoring or a documented calculation from collected activity, composition, service and loss records for this exact release.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming meat of guinea fowl, frozen at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2713,23 +2717,25 @@ Particulate matter PM10, to air crosses from the On-site fuel combustion and uti
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_bird_mass` | `live_guinea_fowl_reception` | live-bird receipt and disposition | weighbridge and lot records | lot_id; supplier; origin; arrival_time; gross_mass; tare_mass; accepted_mass; rejected_mass; dead_on_arrival_mass | calibrated weighbridge or batch scale reconciled to receiving records | kg | each lot | full reporting period | all represented receipts | sum by lot and reconcile accepted plus rejected dispositions | calibration record; signed receipt; disposition log |
-| `cp_process_mass_balance` | all slaughter and meat processes | carcasses, meat, organs and intermediates | production and scale records | batch_id; input_mass; output_mass; product_state; trim_mass; bone_mass; organ_mass; inventory_change | calibrated scales and line-production records | kg | each batch or shift | full reporting period | all represented lines | reconcile inputs, outputs, inventory changes and documented losses before normalization | calibration; batch sheet; balance exception log |
-| `cp_energy_records` | all processes | electricity, steam and hot water | meter and utility records | meter_id; timestamp; opening_reading; closing_reading; energy_carrier; generated_amount; transferred_amount | dedicated meters or documented causal allocation from reconciled site meters | kWh; MJ | continuous or each billing period | full reporting period | all represented equipment and utilities | aggregate exact carriers separately and reconcile imports, generation and internal transfers | meter calibration; invoice; reconciliation |
-| `cp_fuel_inventory` | `onsite_energy_generation` | individual fuels | fuel meter, invoice and tank records | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | meter or stock reconciliation for each fuel | MJ | each delivery and reporting period | full reporting period | all on-site combustion units | calculate consumption separately by fuel and declared energy basis | invoice; tank calibration; fuel specification |
-| `cp_water_balance` | all processes | process, pre-chilling and utility water | water-meter records | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | dedicated meters and documented water balance | m3 | continuous or daily | full reporting period | all represented water circuits | separate external make-up, internal reuse and discharged water | meter calibration; balance reconciliation |
-| `cp_material_inventory` | applicable processes | named processing materials, ice, gases and coolants | purchase and stock records | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | material-specific stock reconciliation | kg | each issue and reporting period | full reporting period | all represented materials | calculate each exact material separately | invoice; specification; inventory record |
-| `cp_chemical_inventory` | sanitation and utilities | named chemicals | chemical issue and concentration records | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | material balance converted to pure-substance-equivalent mass | kg | each issue and reporting period | full reporting period | all represented chemical stores and dosing points | no aggregation across chemical identities | safety data sheet; concentration test; stock reconciliation |
-| `cp_refrigerant_balance` | `prechilling_freezing` | each refrigerant and fugitive component | equipment and service records | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | reporting-period refrigerant mass balance | kg | each service event and reporting period | full reporting period | every represented refrigeration circuit | calculate each refrigerant input and each emitted component separately | service invoice; cylinder weights; composition specification |
-| `cp_packaging_inventory` | `frozen_packaging_storage` | each packaging material and scrap | bill of materials, issue and scrap records | material_identity; units_issued; unit_mass; returns; scrap_mass; reusable_cycles | item count multiplied by verified unit mass plus stock reconciliation | kg | each production batch and reporting period | full reporting period | every represented packaging line | calculate each material separately and exclude packaging from product net mass | supplier specification; scale check; issue record |
-| `cp_product_release` | freezing and frozen dispatch | conforming reference product | lot-release records | lot_id; net_mass; product_form; bone_status; skin_status; product_temperature; frozen_state; glazing_status; packaging_format; release_decision | calibrated final scale plus quality and temperature review | kg | each lot | full reporting period | all reference-product lots | sum released net product only; exclude nonconforming and non-product mass | calibration; temperature log; release certificate |
-| `cp_waste_byproduct_records` | all processes | individual co-products and wastes | weighed dispatch and treatment records | stream_identity; container_tare; gross_mass; net_mass; product_or_waste_status; destination; date | calibrated scale or documented container mass | kg | each transfer | full reporting period | every declared stream and destination | keep each physical stream and status separate | weigh ticket; consignment note; destination evidence |
-| `cp_wastewater_records` | `sanitation_wastewater_management` | wastewater, treatment outputs and water emissions | flow meter and laboratory records | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | matched flow measurement and representative sampling | m3; kg | continuous flow and risk-based sampling | full reporting period | every discharge and treatment route | calculate load as matched volume times concentration; reconcile sludge and off-site transfers | meter calibration; laboratory report; permit record |
-| `cp_air_emissions` | refrigeration, packaging, wastewater and energy | direct air emissions | monitoring, mass-balance and service records | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | direct monitoring or documented calculation from collected source records | kg | continuous, campaign or service event as applicable | full reporting period | every direct emission source | calculate and report each elementary flow separately | monitoring report; service record; calculation worksheet |
+| `cp_live_bird_mass` | `live_guinea_fowl_reception` | live-bird receipt and disposition | weighbridge and lot records | lot_id; supplier; origin; arrival_time; gross_mass; tare_mass; accepted_mass; rejected_mass; dead_on_arrival_mass | calibrated weighbridge or batch scale reconciled to receiving records. sum by lot and reconcile accepted plus rejected dispositions | kg | each lot | full reporting period | all represented receipts | per 1 kg reference flow | calibration record; signed receipt; disposition log |
+| `cp_process_mass_balance` | all slaughter and meat processes | carcasses, meat, organs and intermediates | production and scale records | batch_id; input_mass; output_mass; product_state; trim_mass; bone_mass; organ_mass; inventory_change | calibrated scales and line-production records. reconcile inputs, outputs, inventory changes and documented losses before normalization | kg | each batch or shift | full reporting period | all represented lines | per 1 kg reference flow | calibration; batch sheet; balance exception log |
+| `cp_energy_records` | all processes | electricity, steam and hot water | meter and utility records | meter_id; timestamp; opening_reading; closing_reading; energy_carrier; generated_amount; transferred_amount | dedicated meters or documented causal allocation from reconciled site meters. aggregate exact carriers separately and reconcile imports, generation and internal transfers | kWh; MJ | continuous or each billing period | full reporting period | all represented equipment and utilities | per 1 kg reference flow | meter calibration; invoice; reconciliation |
+| `cp_fuel_inventory` | `onsite_energy_generation` | individual fuels | fuel meter, invoice and tank records | fuel_identity; quantity; unit; energy_basis; opening_stock; purchases; issues; closing_stock | meter or stock reconciliation for each fuel. calculate consumption separately by fuel and declared energy basis | MJ | each delivery and reporting period | full reporting period | all on-site combustion units | per 1 kg reference flow | invoice; tank calibration; fuel specification |
+| `cp_water_balance` | all processes | process, pre-chilling and utility water | water-meter records | meter_id; source; destination; opening_reading; closing_reading; recirculation; discharge | dedicated meters and documented water balance. separate external make-up, internal reuse and discharged water | m3 | continuous or daily | full reporting period | all represented water circuits | per 1 kg reference flow | meter calibration; balance reconciliation |
+| `cp_material_inventory` | applicable processes | named processing materials, ice, gases and coolants | purchase and stock records | material_identity; concentration; opening_stock; purchases; issues; returns; closing_stock | material-specific stock reconciliation. calculate each exact material separately | kg | each issue and reporting period | full reporting period | all represented materials | per 1 kg reference flow | invoice; specification; inventory record |
+| `cp_chemical_inventory` | sanitation and utilities | named chemicals | chemical issue and concentration records | chemical_identity; formulation; active_fraction; opening_stock; purchases; issues; closing_stock | material balance converted to pure-substance-equivalent mass. no aggregation across chemical identities | kg | each issue and reporting period | full reporting period | all represented chemical stores and dosing points | per 1 kg reference flow | safety data sheet; concentration test; stock reconciliation |
+| `cp_refrigerant_balance` | `prechilling_freezing` | each refrigerant and fugitive component | equipment and service records | equipment_id; refrigerant_identity; blend_composition; opening_stock; purchases; charge; recovery; returns; closing_stock; service_loss | reporting-period refrigerant mass balance. calculate each refrigerant input and each emitted component separately | kg | each service event and reporting period | full reporting period | every represented refrigeration circuit | per 1 kg reference flow | service invoice; cylinder weights; composition specification |
+| `cp_packaging_inventory` | `frozen_packaging_storage` | each packaging material and scrap | bill of materials, issue and scrap records | material_identity; units_issued; unit_mass; returns; scrap_mass; reusable_cycles | item count multiplied by verified unit mass plus stock reconciliation. calculate each material separately and exclude packaging from product net mass | kg | each production batch and reporting period | full reporting period | every represented packaging line | per 1 kg reference flow | supplier specification; scale check; issue record |
+| `cp_product_release` | freezing and frozen dispatch | conforming reference product | lot-release records | lot_id; net_mass; product_form; bone_status; skin_status; product_temperature; frozen_state; glazing_status; packaging_format; release_decision | calibrated final scale plus quality and temperature review. sum released net product only; exclude nonconforming and non-product mass | kg | each lot | full reporting period | all reference-product lots | per 1 kg reference flow | calibration; temperature log; release certificate |
+| `cp_waste_byproduct_records` | all processes | individual co-products and wastes | weighed dispatch and treatment records | stream_identity; container_tare; gross_mass; net_mass; product_or_waste_status; destination; date | calibrated scale or documented container mass. keep each physical stream and status separate | kg | each transfer | full reporting period | every declared stream and destination | per 1 kg reference flow | weigh ticket; consignment note; destination evidence |
+| `cp_wastewater_records` | `sanitation_wastewater_management` | wastewater, treatment outputs and water emissions | flow meter and laboratory records | stream_identity; volume; sample_time; concentration; parameter; treatment_route; sludge_mass; destination | matched flow measurement and representative sampling. calculate load as matched volume times concentration; reconcile sludge and off-site transfers | m3; kg | continuous flow and risk-based sampling | full reporting period | every discharge and treatment route | per 1 kg reference flow | meter calibration; laboratory report; permit record |
+| `cp_air_emissions` | refrigeration, packaging, wastewater and energy | direct air emissions | monitoring, mass-balance and service records | emission_identity; source; activity; concentration; flow_rate; duration; composition; calculated_loss | direct monitoring or documented calculation from collected source records. calculate and report each elementary flow separately | kg | continuous, campaign or service event as applicable | full reporting period | every direct emission source | per 1 kg reference flow | monitoring report; service record; calculation worksheet |
 
 ### Calculation Rules
 

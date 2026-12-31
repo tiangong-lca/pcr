@@ -39,7 +39,7 @@ Dataset producers shall declare instrument type, sensing principle, display tech
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Revolution counters, production counters, taximeters, mileometers, pedometers and the like, speed indicators and tachometers, except hydrographic and meteorological instruments, stroboscopes `560acd9e-9e1a-4b2e-b304-5a17f8a4ba3c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,7 +100,7 @@ Record only when the site forms or machines aluminium parts; purchased finished 
 - Amount rule: measured net aluminium alloy issued less documented returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -115,7 +115,7 @@ Record the bare printed wire board only when installed or populated onsite; do n
 - Amount rule: measured or count-to-mass converted printed wire board input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -130,7 +130,7 @@ Record only for products containing an LCD module; add another display technolog
 - Amount rule: measured or count-to-mass converted module input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -145,7 +145,7 @@ Record electricity attributable to onsite forming, assembly, programming, calibr
 - Amount rule: metered electricity converted to MJ and allocated to the foreground process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_records`
@@ -160,7 +160,7 @@ Record finished corrugated boxes when included at the factory gate; add other pa
 - Amount rule: measured or count-to-mass converted box mass issued to accepted products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -178,12 +178,14 @@ Record finished corrugated boxes when included at the factory gate; add other pa
 
 Record accepted calibrated or functionally tested product; packaging remains outside the 1 kg denominator.
 
+Output measurement — exactly 1 kg accepted finished instrument output.
+
 - Selected flow: Revolution counters, production counters, taximeters, mileometers, pedometers and the like, speed indicators and tachometers, except hydrographic and meteorological instruments, stroboscopes `560acd9e-9e1a-4b2e-b304-5a17f8a4ba3c`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg accepted finished instrument output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `un-cpc-3-0-structure-2025`
@@ -199,7 +201,7 @@ Record rejected or irreparable populated boards generated onsite; declare hazard
 - Amount rule: measured net mass transferred to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -214,7 +216,7 @@ Record only when onsite forming or machining generates aluminium scrap; disclose
 - Amount rule: measured net aluminium scrap leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished instrument output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -235,14 +237,16 @@ No direct elementary flow is prescribed for all products. Add every directly mea
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `instrument_manufacturing` | each atomic material/component/packaging input | ERP issue/return, invoice, BOM, scale, or count-to-mass record | identity; supplier; grade/model; issued/returned mass; count; unit mass; batch; date | Reconcile issue less return by batch; verify piece-to-mass factors | kg | each batch, monthly aggregation | representative 12 months or complete shorter campaign | every included site | Sum net input by exact flow and divide by accepted output mass | calibrated scale; approved BOM; ERP/invoice reconciliation; unit-mass evidence |
-| `cp_electricity_records` | `instrument_manufacturing` | purchased electrical energy | submeter or reconciled facility meter | readings; unit; meter id; voltage; grid mix; allocation driver; output mass; period | Prefer submetering; otherwise allocate contemporaneous meter totals using Section 7 | kWh and MJ | monthly/campaign | same production period | every included site | Convert kWh × 3.6, apply allocation share, divide by accepted output mass | meter calibration/bill; allocation worksheet; grid evidence |
+| `cp_material_component_records` | `instrument_manufacturing` | each atomic material/component/packaging input | ERP issue/return, invoice, BOM, scale, or count-to-mass record | identity; supplier; grade/model; issued/returned mass; count; unit mass; batch; date | Reconcile issue less return by batch; verify piece-to-mass factors. Sum net input by exact flow and divide by accepted output mass | kg | each batch, monthly aggregation | representative 12 months or complete shorter campaign | every included site | per 1 kg reference flow | calibrated scale; approved BOM; ERP/invoice reconciliation; unit-mass evidence |
+| `cp_electricity_records` | `instrument_manufacturing` | purchased electrical energy | submeter or reconciled facility meter | readings; unit; meter id; voltage; grid mix; allocation driver; output mass; period | Prefer submetering; otherwise allocate contemporaneous meter totals using Section 7. Convert kWh × 3.6, apply allocation share, divide by accepted output mass | kWh and MJ | monthly/campaign | same production period | every included site | per 1 kg reference flow | meter calibration/bill; allocation worksheet; grid evidence |
 | `cp_finished_product_records` | `instrument_manufacturing` | accepted product and conformity | scale, release record, calibration certificate, test log | model; lot; accepted/reject mass; procedure; result; tolerance; pass/fail; configuration; date | Weigh unpackaged conforming product and link to release evidence | kg | each batch/lot | complete reporting period | every included site | Sum conforming released mass only | scale calibration; signed release; traceable test/conformity record |
-| `cp_waste_records` | `instrument_manufacturing` | each atomic waste output | scale ticket, transfer note, stock reconciliation | identity; mass; state; hazard class; destination; treatment; date | Weigh separately at transfer and subtract documented returns | kg | each transfer, monthly aggregation | same production period | every included site | Sum net waste by exact flow and divide by accepted output mass | scale calibration; transfer/contractor receipt; hazard classification |
+| `cp_waste_records` | `instrument_manufacturing` | each atomic waste output | scale ticket, transfer note, stock reconciliation | identity; mass; state; hazard class; destination; treatment; date | Weigh separately at transfer and subtract documented returns. Sum net waste by exact flow and divide by accepted output mass | kg | each transfer, monthly aggregation | same production period | every included site | per 1 kg reference flow | scale calibration; transfer/contractor receipt; hazard classification |
 
 ### Calculation Rules
 

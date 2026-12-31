@@ -39,11 +39,11 @@ No cattle yield, composition, price, or allocation factor may be transferred to 
 | How much | 1 kg net product mass, excluding packaging and transport equipment |
 | How well | Buffalo identity is traceable; the material remains unrendered; tissue/source description, intended grade or use, acceptance status, temperature state, and packaging state are declared |
 | How long or cycle | At the declared handoff; any storage duration, shelf-life statement, and chilled or frozen holding time are reported rather than assumed |
-| reference_flow_link | 1 kg of the reference product output at the declared handoff, after measured batch quantities are normalized |
+| reference_flow_link | `dispatch_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ No cattle yield, composition, price, or allocation factor may be transferred to 
 | Required qualifiers | species: buffalo; material_state: unrendered; tissue_or_source_description; intended_grade_or_use; post_mortem_or_acceptance_status where applicable; temperature_state and handoff_temperature; packaging_state; lot_or_batch; geography; declared_handoff_point; storage_duration when applicable |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete for that data package.
+
+Product and gate — 1 kg of the reference product output at the declared handoff, after measured batch quantities are normalized
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +112,7 @@ Record the buffalo input that gives rise to the joint slaughter outputs. The amo
 - Amount rule: measured buffalo input multiplied by the calculated buffalo-fat allocation factor, divided by accepted unrendered-fat output mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_joint_batch`
@@ -125,7 +127,7 @@ Record each metered electricity, steam, fuel, or other energy carrier used for s
 - Amount rule: measured process energy divided by accepted unrendered-fat output after direct attribution and joint-process allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -140,7 +142,7 @@ Use this row only when process-specific metering is unavailable. It is an audita
 - Amount rule: sum of equipment rated power multiplied by recorded runtime and a documented equipment-specific load factor, divided by accepted unrendered-fat output; disclose every load factor and uncertainty
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Reasoned estimate (`reasoned_estimate`)
 - Collection protocol: `cp_utilities`
@@ -155,7 +157,7 @@ Record water crossing the facility boundary for applicable slaughter, cleaning, 
 - Amount rule: measured water use directly attributable to fat recovery plus the documented allocated share of joint-process water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -170,7 +172,7 @@ Record each chemical, consumable, or other product input that crosses the bounda
 - Amount rule: measured purchase, issue, or dosing records attributable to the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_operating_materials`
@@ -193,7 +195,7 @@ This is accepted unrendered buffalo fatty tissue or raw fat material leaving the
 - Amount rule: fixed at 1 kg after normalization from measured net accepted handoff mass
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference product output at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_fat_output`
@@ -203,12 +205,14 @@ This is accepted unrendered buffalo fatty tissue or raw fat material leaving the
 
 Record each separately marketable buffalo output, such as carcass/meat, edible offal, hide/skin, bones, or other declared material, as its own product flow with measured mass and disposition.
 
+Source basis — per measured joint-production batch and reported per 1 kg accepted unrendered buffalo fat.
+
 - Selected flow: Site-selected co-product flow, one row per output
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable or transferred mass for the joint-production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured joint-production batch and reported per 1 kg accepted unrendered buffalo fat
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joint_batch`
@@ -225,7 +229,7 @@ Record actual mass, reason for rejection, regulatory category where applicable, 
 - Amount rule: measured rejected or condemned mass leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -240,7 +244,7 @@ Record waste-water volume or mass and the treatment handoff, with relevant measu
 - Amount rule: measured discharge or treatment-transfer quantity attributable to the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -257,7 +261,7 @@ Record each measured or calculated direct emission from on-site fuel use or proc
 - Amount rule: measured direct emission or value calculated from the recorded foreground fuel/activity and a separately documented applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted unrendered buffalo fat at the declared handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
@@ -273,13 +277,15 @@ Record each measured or calculated direct emission from on-site fuel use or proc
 
 Record the measured unrendered fat entering conditioning and preserve lot identity and state.
 
+Source basis — per 1 kg conditioned product output.
+
 - Selected flow: Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net mass entering conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temperature_conditioning`
 - Sources: `codex-cxc-58-2005`
@@ -288,12 +294,14 @@ Record the measured unrendered fat entering conditioning and preserve lot identi
 
 Record metered or documented allocated energy by carrier for chilling, freezing, and storage over the actual holding time.
 
+Source basis — per 1 kg conditioned product output and actual storage duration.
+
 - Selected flow: Site-selected electricity or energy-carrier product flow, one row per carrier
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured conditioning energy allocated by product mass, equipment time, or another documented causal driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned product output and actual storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temperature_conditioning`
@@ -303,12 +311,14 @@ Record metered or documented allocated energy by carrier for chilling, freezing,
 
 Record actual refrigerant additions allocated to the relevant equipment and period.
 
+Source basis — per 1 kg conditioned product output and actual storage duration.
+
 - Selected flow: Site-selected refrigerant product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured refrigerant make-up attributed to the conditioning equipment and inventory period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned product output and actual storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temperature_conditioning`
@@ -326,13 +336,15 @@ Record actual refrigerant additions allocated to the relevant equipment and peri
 
 Record net mass and actual temperature state after conditioning; cooling or freezing does not authorize rendering.
 
+Source basis — per 1 kg conditioned product output.
+
 - Selected flow: Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted mass leaving conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_temperature_conditioning`
 - Sources: `codex-cxc-58-2005`
@@ -343,13 +355,15 @@ Record net mass and actual temperature state after conditioning; cooling or free
 
 Record mass loss, rejected material, and destination without assuming a buffalo-specific storage-loss factor.
 
+Source basis — per 1 kg conditioned product output.
+
 - Selected flow: Site-selected waste or recovery flow according to actual disposition
 - Flow property / unit: Mass / kg
 - Amount rule: measured input mass minus accepted output and other measured retained or transferred masses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_temperature_conditioning`
 - Sources:
@@ -360,12 +374,14 @@ Record mass loss, rejected material, and destination without assuming a buffalo-
 
 Record the corresponding refrigerant elementary flow when a release is measured or calculated from a verified equipment mass balance.
 
+Source basis — per 1 kg conditioned product output and actual storage duration.
+
 - Selected flow: Corresponding Tiangong refrigerant emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or opening charge plus additions minus closing charge and documented recovery, allocated to the conditioning period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned product output and actual storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_temperature_conditioning`
@@ -381,13 +397,15 @@ Record the corresponding refrigerant elementary flow when a release is measured 
 
 Record the lot and measured product mass entering packaging or bulk loading.
 
+Source basis — per 1 kg net product dispatched.
+
 - Selected flow: Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net product mass entering handoff preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fat_output`
 - Sources:
@@ -396,13 +414,15 @@ Record the lot and measured product mass entering packaging or bulk loading.
 
 Record each packaging material, reusable container, liner, label, pallet, or other packaging item crossing the boundary; record reuse cycles or return rates from actual records.
 
+Source basis — per 1 kg net product dispatched.
+
 - Selected flow: Site-selected packaging product flow, one row per material
 - Flow property / unit: Mass or count / kg or item, converted to kg where needed with documented item mass
 - Amount rule: measured issued packaging minus documented returns, normalized to net dispatched product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_handoff`
 - Sources: `eu-pef-2021-2279`
@@ -411,13 +431,15 @@ Record each packaging material, reusable container, liner, label, pallet, or oth
 
 Record metered electricity or fuel for pumps, conveyors, forklifts, or other handling performed up to loading.
 
+Source basis — per 1 kg net product dispatched.
+
 - Selected flow: Site-selected electricity or fuel product flow, one row per carrier
 - Flow property / unit: Energy or mass / kWh, MJ, or kg as applicable
 - Amount rule: measured or documented allocated handling energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_handoff`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -434,12 +456,14 @@ Record metered electricity or fuel for pumps, conveyors, forklifts, or other han
 
 Record net mass, package or bulk state, temperature, lot, and timestamp at the dispatch handoff.
 
+Output measurement — measured net dispatched mass, normalized to 1 kg reference flow.
+
 - Selected flow: Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net dispatched mass, normalized to 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference product at dispatch handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_fat_output`
@@ -451,13 +475,15 @@ Record net mass, package or bulk state, temperature, lot, and timestamp at the d
 
 Record packaging scrap and product loss separately by material and destination.
 
+Source basis — per 1 kg net product dispatched.
+
 - Selected flow: Site-selected waste flow, one row per material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: measured discarded packaging or product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_handoff`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -474,13 +500,15 @@ Record packaging scrap and product loss separately by material and destination.
 
 Record the shipped net mass and dispatch condition when a delivered handoff is declared.
 
+Source basis — per 1 kg delivered product.
+
 - Selected flow: Buffalo fat, unrendered `788db006-278e-41d6-ac60-d33b1d3edf34`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net shipped mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg delivered product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_transport_handoff`
 - Sources:
@@ -489,12 +517,14 @@ Record the shipped net mass and dispatch condition when a delivered handoff is d
 
 Use an appropriate background transport service when the carrier is outside foreground control. If owned transport is modelled with foreground fuel and direct emissions, omit this service row to prevent double counting.
 
+Source basis — per 1 kg delivered product.
+
 - Selected flow: Site-selected transport-service product flow for the actual mode and temperature condition
 - Flow property / unit: Transport service / t·km
 - Amount rule: actual route distance multiplied by shipped net tonnes, adjusted only for documented allocation, payload, and return assumptions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport_handoff`
@@ -517,7 +547,7 @@ Record net accepted mass, temperature, package condition, delivery time, and los
 - Amount rule: measured net accepted delivery mass, normalized to 1 kg when the delivered handoff defines the reference flow
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference product at delivered handoff
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_transport_handoff`
@@ -529,12 +559,14 @@ Record net accepted mass, temperature, package condition, delivery time, and los
 
 Record measured product loss or rejected mass and its destination; do not assume a generic cold-chain loss percentage.
 
+Source basis — per 1 kg delivered product.
+
 - Selected flow: Site-selected waste or recovery flow according to actual disposition
 - Flow property / unit: Mass / kg
 - Amount rule: measured shipped mass minus accepted delivery mass and documented retained or returned mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg delivered product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_transport_handoff`
@@ -559,14 +591,14 @@ Record measured product loss or rejected mass and its destination; do not assume
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_joint_batch` | `slaughter_fat_recovery` | buffalo input, joint outputs, and allocation evidence | batch production and sales/transfer records | buffalo lot and species evidence; live or received mass; accepted and rejected status; mass of fat, carcass/meat, offal, hide/skin, bone, residues, and every other output; output destination; net revenue or matched price; currency; date | calibrated scales linked to batch records and finance or transfer records | kg and currency/kg | each joint-production batch; prices matched to the inventory period | representative production period, with season and exceptional batches disclosed | every included slaughter/cutting site | sum physical quantities by output and calculate allocation from matched period-specific values; preserve zero-value and waste outputs separately | scale calibration; batch reconciliation; species and lot traceability; invoices or approved transfer-pricing basis; reviewer sign-off |
-| `cp_fat_output` | `slaughter_fat_recovery`; `packaging_handoff` | accepted unrendered-fat mass and state | lot weighing and handoff record | gross mass; tare; net mass; scale id; date/time; lot; tissue/source description; intended grade/use; acceptance status; unrendered declaration; temperature state and value; package/bulk state; handoff point | calibrated net weighing and lot inspection | kg and °C where applicable | each lot and each handoff | full inventory period | every included site and handoff | sum accepted net mass by declared state; keep rejected, retained, and transferred masses separate | calibration certificate; lot record; state and temperature record; acceptance or dispatch documentation |
-| `cp_utilities` | `slaughter_fat_recovery` | electricity, fuels, steam, water, and provisional energy fallback | meter, invoice, equipment, and production records | meter readings; carrier; billing quantity; submeter boundary; equipment id; rated power; runtime; documented load factor if fallback used; allocation driver; conversion factor | direct metering preferred; reconciled invoice allocation second; equipment model only as labelled fallback | kWh, MJ, kg, or m3 by carrier | meter interval or each production shift; at least monthly reconciliation | same period as production output | each included facility and relevant utility boundary | direct meter assignment first; otherwise allocate by documented causal driver; never use metered and fallback energy for the same carrier/period | meter calibration or invoice; equipment nameplate; runtime log; calculation sheet; double-count check |
-| `cp_operating_materials` | `slaughter_fat_recovery` | cleaning, sanitation, and operating materials | purchase, issue, and dosing records | material identity; amount purchased/issued; opening and closing stock; dosing record; process assignment; waste or return | inventory reconciliation and dosing logs | kg, L, or documented item unit | each issue or batch; monthly reconciliation | same period as production output | each included facility | consumption = opening stock + receipts - closing stock - documented transfer; allocate shared use by documented driver | inventory record; supplier record; dosing equipment check |
-| `cp_waste_emissions` | `slaughter_fat_recovery`; `temperature_conditioning`; `packaging_handoff` | wastes, wastewater, direct emissions, and treatment handoff | waste tickets, discharge meters, monitoring records, and emission calculations | waste identity and mass; destination; wastewater volume and available characteristics; emitted substance and compartment; direct activity data; factor and source when calculated | direct measurement or calculation from collected foreground activity and documented factor | kg, m3, or parameter-specific unit | each shipment or monitoring interval | same period as production output | each included site and discharge/emission point | sum by flow and destination/compartment; keep direct emissions separate from background-service emissions | weigh tickets; laboratory/monitoring record; calculation sheet; treatment acceptance record |
-| `cp_temperature_conditioning` | `temperature_conditioning` | product mass, time-temperature state, conditioning energy, refrigerant, and losses | lot, logger, meter, and refrigeration-service records | input/output mass; entry/exit time; temperature readings; set point; storage duration; energy by carrier; refrigerant type; opening/closing charge where available; additions; recovery; rejected/lost mass | calibrated scale and temperature logger; energy meter; refrigeration service mass balance | kg, °C, h, kWh/MJ, and kg refrigerant | each lot; continuous or risk-based temperature record; each refrigerant service event | full conditioning period in the inventory | each included cold room, freezer, or conditioning unit | aggregate mass and energy by actual holding time and causal driver; calculate refrigerant release from verified mass balance | logger and scale calibration; meter records; service reports; lot reconciliation |
-| `cp_packaging_handoff` | `packaging_handoff` | packaging, internal handling, scrap, and loading | material issue, return, equipment, and dispatch records | material identity; item count; item mass; issued/returned/reused count; handling energy; scrap; product loss; dispatch lot, mass, temperature, and time | count and weigh packaging; meter or fuel log for handling; dispatch scale | kg, item, kWh/MJ, °C | each lot or dispatch; monthly reconciliation | full inventory period | each packaging and loading location | convert counts with measured item mass; apply actual reuse/return cycles; normalize to net dispatched mass | supplier specification or sampled item weight; inventory reconciliation; dispatch record |
-| `cp_transport_handoff` | `transport_to_handoff` | delivered mass and transport service | shipment, carrier, route, and receipt records | origin/destination; mode; vehicle class; route distance; net shipped and accepted mass; payload; empty return; refrigeration condition; dispatch/receipt time and temperature; loss or rejection | carrier documents, route record, dispatch and receipt scales/loggers | km, kg, t·km, h, °C | each shipment | all included deliveries in the inventory period | each declared route and handoff | tonne-kilometres = shipped net tonnes × actual distance; model return and refrigeration only from documented route data | bill of lading; carrier record; route evidence; dispatch/receipt reconciliation |
+| `cp_joint_batch` | `slaughter_fat_recovery` | buffalo input, joint outputs, and allocation evidence | batch production and sales/transfer records | buffalo lot and species evidence; live or received mass; accepted and rejected status; mass of fat, carcass/meat, offal, hide/skin, bone, residues, and every other output; output destination; net revenue or matched price; currency; date | calibrated scales linked to batch records and finance or transfer records. sum physical quantities by output and calculate allocation from matched period-specific values; preserve zero-value and waste outputs separately | kg and currency/kg | each joint-production batch; prices matched to the inventory period | representative production period, with season and exceptional batches disclosed | every included slaughter/cutting site | per 1 kg reference flow | scale calibration; batch reconciliation; species and lot traceability; invoices or approved transfer-pricing basis; reviewer sign-off |
+| `cp_fat_output` | `slaughter_fat_recovery`; `packaging_handoff` | accepted unrendered-fat mass and state | lot weighing and handoff record | gross mass; tare; net mass; scale id; date/time; lot; tissue/source description; intended grade/use; acceptance status; unrendered declaration; temperature state and value; package/bulk state; handoff point | calibrated net weighing and lot inspection. sum accepted net mass by declared state; keep rejected, retained, and transferred masses separate | kg and °C where applicable | each lot and each handoff | full inventory period | every included site and handoff | per 1 kg reference flow | calibration certificate; lot record; state and temperature record; acceptance or dispatch documentation |
+| `cp_utilities` | `slaughter_fat_recovery` | electricity, fuels, steam, water, and provisional energy fallback | meter, invoice, equipment, and production records | meter readings; carrier; billing quantity; submeter boundary; equipment id; rated power; runtime; documented load factor if fallback used; allocation driver; conversion factor | direct metering preferred; reconciled invoice allocation second; equipment model only as labelled fallback. direct meter assignment first; otherwise allocate by documented causal driver; never use metered and fallback energy for the same carrier/period | kWh, MJ, kg, or m3 by carrier | meter interval or each production shift; at least monthly reconciliation | same period as production output | each included facility and relevant utility boundary | per 1 kg reference flow | meter calibration or invoice; equipment nameplate; runtime log; calculation sheet; double-count check |
+| `cp_operating_materials` | `slaughter_fat_recovery` | cleaning, sanitation, and operating materials | purchase, issue, and dosing records | material identity; amount purchased/issued; opening and closing stock; dosing record; process assignment; waste or return | inventory reconciliation and dosing logs. consumption = opening stock + receipts - closing stock - documented transfer; allocate shared use by documented driver | kg, L, or documented item unit | each issue or batch; monthly reconciliation | same period as production output | each included facility | per 1 kg reference flow | inventory record; supplier record; dosing equipment check |
+| `cp_waste_emissions` | `slaughter_fat_recovery`; `temperature_conditioning`; `packaging_handoff` | wastes, wastewater, direct emissions, and treatment handoff | waste tickets, discharge meters, monitoring records, and emission calculations | waste identity and mass; destination; wastewater volume and available characteristics; emitted substance and compartment; direct activity data; factor and source when calculated | direct measurement or calculation from collected foreground activity and documented factor. sum by flow and destination/compartment; keep direct emissions separate from background-service emissions | kg, m3, or parameter-specific unit | each shipment or monitoring interval | same period as production output | each included site and discharge/emission point | per 1 kg reference flow | weigh tickets; laboratory/monitoring record; calculation sheet; treatment acceptance record |
+| `cp_temperature_conditioning` | `temperature_conditioning` | product mass, time-temperature state, conditioning energy, refrigerant, and losses | lot, logger, meter, and refrigeration-service records | input/output mass; entry/exit time; temperature readings; set point; storage duration; energy by carrier; refrigerant type; opening/closing charge where available; additions; recovery; rejected/lost mass | calibrated scale and temperature logger; energy meter; refrigeration service mass balance. aggregate mass and energy by actual holding time and causal driver; calculate refrigerant release from verified mass balance | kg, °C, h, kWh/MJ, and kg refrigerant | each lot; continuous or risk-based temperature record; each refrigerant service event | full conditioning period in the inventory | each included cold room, freezer, or conditioning unit | per 1 kg reference flow | logger and scale calibration; meter records; service reports; lot reconciliation |
+| `cp_packaging_handoff` | `packaging_handoff` | packaging, internal handling, scrap, and loading | material issue, return, equipment, and dispatch records | material identity; item count; item mass; issued/returned/reused count; handling energy; scrap; product loss; dispatch lot, mass, temperature, and time | count and weigh packaging; meter or fuel log for handling; dispatch scale. convert counts with measured item mass; apply actual reuse/return cycles; normalize to net dispatched mass | kg, item, kWh/MJ, °C | each lot or dispatch; monthly reconciliation | full inventory period | each packaging and loading location | per 1 kg reference flow | supplier specification or sampled item weight; inventory reconciliation; dispatch record |
+| `cp_transport_handoff` | `transport_to_handoff` | delivered mass and transport service | shipment, carrier, route, and receipt records | origin/destination; mode; vehicle class; route distance; net shipped and accepted mass; payload; empty return; refrigeration condition; dispatch/receipt time and temperature; loss or rejection | carrier documents, route record, dispatch and receipt scales/loggers. tonne-kilometres = shipped net tonnes × actual distance; model return and refrigeration only from documented route data | km, kg, t·km, h, °C | each shipment | all included deliveries in the inventory period | each declared route and handoff | per 1 kg reference flow | bill of lading; carrier record; route evidence; dispatch/receipt reconciliation |
 
 ### Calculation Rules
 
@@ -578,6 +610,7 @@ Record measured product loss or rejected mass and its destination; do not assume
 | `calc_mass_balance` | Joint batch and each conditioning/handoff process | residual = measured inputs - measured products - measured co-products - measured wastes - measured retained/transferred mass; report residual magnitude and explanation | all matched mass records | mass-balance residual and reconciliation status | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |
 | `calc_refrigerant_release` | Refrigeration equipment | release = opening charge + additions - closing charge - documented recovery; allocate only to the relevant equipment, period, and products | charge, addition, recovery, and equipment/product operation records | kg refrigerant emission per 1 kg conditioned output | `eu-fdm-bat-2019-2031` |
 | `calc_transport_service` | Included delivered handoff | t·km = actual route km × shipped net kg / 1,000; keep empty return and refrigeration as separately documented model parameters | route distance; shipped mass; payload/return/cold-chain records | t·km per delivered reference flow | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

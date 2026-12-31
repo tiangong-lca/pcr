@@ -33,11 +33,11 @@ The category does not authorize one regional road-diesel grade, marine-gas-oil g
 | How much | 1 kg net delivered product |
 | How well | Measured delivered mass with product grade and intended use, origin and refinery route, sulphur content, density and reference temperature, biogenic component identity and share, and delivery gate declared |
 | How long or cycle | One representative production campaign or reporting period with reconciled feed, production, stock-change, and delivery records |
-| reference_flow_link | The reference flow is the loaded gas-oil product output from `storage_and_terminal_delivery` |
+| reference_flow_link | `loaded_gas_oil_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The category does not authorize one regional road-diesel grade, marine-gas-oil g
 | Required qualifiers | intended market and product grade; applicable specification and geography; fossil feedstock and crude-origin basis; refinery configuration; atmospheric and vacuum fraction contribution; conversion route; hydrotreating status; sulphur content and test basis; density and reference temperature; biogenic component identity and share on a declared mass-or-volume basis; additive content where material; refinery allocation method; delivery gate and loaded state; reporting period |
 
 The selected TianGong flow is a public generic product identity classified exactly to CPC 3.0 `33360` and described as a refinery production mix. Its database name, “Diesel oil,” is treated here as the CPC gas-oil / diesel-oil synonym, not as permission to substitute a location-specific automotive diesel dataset. Missing required qualifiers make a foreground data package incomplete.
+
+Product and gate — The reference flow is the loaded gas-oil product output from `storage_and_terminal_delivery`
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +101,15 @@ The selected TianGong flow is a public generic product identity classified exact
 
 Record every crude slate component, condensate, secondary feedstock, and imported intermediate crossing the refinery boundary. Preserve supplier or origin, assay or grade, fossil or biogenic nature, delivered mass, density basis, and upstream provider.
 
+Source basis — per kg prepared refinery feed.
+
 - Selected flow: Select origin- and grade-specific crude petroleum or refinery-feed product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass corrected for transfers, water, sediment, and stock change on a consistent basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared refinery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_receipt`
 - Sources:
@@ -114,13 +118,15 @@ Record every crude slate component, condensate, secondary feedstock, and importe
 
 Record electricity, steam, fuels, water, chemicals, and other material inputs used for receiving, heating, desalting, and preparation.
 
+Source basis — per kg prepared refinery feed.
+
 - Selected flow: Select utility- and material-specific product flows
 - Flow property / unit: Native flow property and unit, converted to the declared process basis
 - Amount rule: metered or purchase-reconciled quantity attributable to feedstock preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared refinery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_utilities`
 - Sources:
@@ -137,13 +143,15 @@ Record electricity, steam, fuels, water, chemicals, and other material inputs us
 
 Record the mass passed to primary distillation and identify the preparation steps performed.
 
+Source basis — process output.
+
 - Selected flow: Prepared refinery feed, internal refinery transfer
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass reconciled to feed receipts, recovered hydrocarbons, water removal, and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_receipt`
 - Sources:
@@ -154,13 +162,15 @@ Record the mass passed to primary distillation and identify the preparation step
 
 Record sludge, solids, and other preparation wastes by destination and treatment route.
 
+Source basis — per kg prepared refinery feed.
+
 - Selected flow: Select waste-specific flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured or shipment-reconciled waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared refinery feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_water_records`
 - Sources:
@@ -177,13 +187,15 @@ Record sludge, solids, and other preparation wastes by destination and treatment
 
 Record atmospheric and vacuum unit feed separately so the origin of each gas-oil-range fraction remains traceable.
 
+Source basis — per kg gas-oil-range stream leaving distillation.
+
 - Selected flow: Prepared refinery feed, internal refinery transfer
 - Flow property / unit: Mass / kg
 - Amount rule: measured unit feed by atmospheric or vacuum train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg gas-oil-range stream leaving distillation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_streams`
 - Sources: `eu-refining-bat-2014-738`
@@ -192,13 +204,15 @@ Record atmospheric and vacuum unit feed separately so the origin of each gas-oil
 
 Record furnace fuel, electricity, steam, cooling water, and other utilities assigned to atmospheric and vacuum distillation.
 
+Source basis — per kg gas-oil-range stream leaving distillation.
+
 - Selected flow: Select utility-specific product flows
 - Flow property / unit: Native flow property and unit
 - Amount rule: metered unit consumption or documented unit-level engineering balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg gas-oil-range stream leaving distillation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_utilities`
 - Sources: `eu-refining-bat-2014-738`
@@ -215,13 +229,15 @@ Record furnace fuel, electricity, steam, cooling water, and other utilities assi
 
 Record each atmospheric or vacuum fraction separately with its measured mass, distillation identity, destination, sulphur content, and density basis.
 
+Source basis — process output.
+
 - Selected flow: Gas-oil-range intermediate, internal refinery transfer
 - Flow property / unit: Mass / kg
 - Amount rule: measured stream mass reconciled to unit feed and all distillation outputs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_distillation_streams`
 - Sources: `unsd-cpc-3-33360`, `eu-refining-bat-2014-738`
@@ -230,13 +246,15 @@ Record each atmospheric or vacuum fraction separately with its measured mass, di
 
 Record gases, naphtha, kerosene, residues, and other co-products required to close the unit mass balance and support allocation.
 
+Source basis — process output.
+
 - Selected flow: Select co-product-specific product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product mass by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refinery_yield_balance`
 - Sources:
@@ -247,13 +265,15 @@ Record gases, naphtha, kerosene, residues, and other co-products required to clo
 
 Record sour water and other waste streams routed to treatment or disposal.
 
+Source basis — per kg gas-oil-range stream leaving distillation.
+
 - Selected flow: Select waste-specific flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer or treatment-reconciled quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg gas-oil-range stream leaving distillation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_water_records`
 - Sources: `eu-refining-bat-2014-738`
@@ -264,13 +284,15 @@ Record sour water and other waste streams routed to treatment or disposal.
 
 Record combustion and process emissions released to air after treatment, including the applicable monitored pollutants and reporting basis.
 
+Source basis — per kg gas-oil-range stream leaving distillation.
+
 - Selected flow: Select pollutant-specific elementary flows to air
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or mass-balance-derived release attributable to distillation units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg gas-oil-range stream leaving distillation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-refining-bat-2014-738`
@@ -285,13 +307,15 @@ Record combustion and process emissions released to air after treatment, includi
 
 Record each straight-run, cracked, vacuum, or imported gas-oil stream entering conversion, hydrotreating, sweetening, or other product treatment.
 
+Source basis — per kg treated gas-oil component.
+
 - Selected flow: Gas-oil-range intermediate, internal or purchased product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by treatment unit and stream origin
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg treated gas-oil component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_operation`
 - Sources: `eu-refining-bat-2014-738`
@@ -300,13 +324,15 @@ Record each straight-run, cracked, vacuum, or imported gas-oil stream entering c
 
 Record purchased or refinery-produced hydrogen, catalysts, chemicals, electricity, fuels, steam, and water used by each included unit.
 
+Source basis — per kg treated gas-oil component.
+
 - Selected flow: Select hydrogen, catalyst, chemical, and utility-specific product flows
 - Flow property / unit: Native flow property and unit
 - Amount rule: metered, issued, or inventory-reconciled quantity by treatment unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg treated gas-oil component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_operation`
 - Sources: `eu-refining-bat-2014-738`
@@ -323,13 +349,15 @@ Record purchased or refinery-produced hydrogen, catalysts, chemicals, electricit
 
 Record treated output by unit with mass, sulphur content, density basis, and routing to blending.
 
+Source basis — process output.
+
 - Selected flow: Treated gas-oil component, internal refinery transfer
 - Flow property / unit: Mass / kg
 - Amount rule: measured treated-product mass by contributing stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_operation`
 - Sources: `eu-refining-bat-2014-738`
@@ -338,13 +366,15 @@ Record treated output by unit with mass, sulphur content, density basis, and rou
 
 Record recovered sulphur and other saleable outputs only when their product status and destination are documented; otherwise classify them as waste.
 
+Source basis — process output.
+
 - Selected flow: Select co-product-specific product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product mass leaving the treatment system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_operation`
 - Sources:
@@ -355,13 +385,15 @@ Record recovered sulphur and other saleable outputs only when their product stat
 
 Record each waste with mass, hazardous status where applicable, and treatment destination.
 
+Source basis — per kg treated gas-oil component.
+
 - Selected flow: Select waste-specific flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue, replacement, or shipment mass allocated to the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg treated gas-oil component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_water_records`
 - Sources: `eu-refining-bat-2014-738`
@@ -372,13 +404,15 @@ Record each waste with mass, hazardous status where applicable, and treatment de
 
 Record pollutant-specific releases after gas and water treatment, without double counting streams transferred internally to treatment.
 
+Source basis — per kg treated gas-oil component.
+
 - Selected flow: Select pollutant-specific elementary flows to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: monitored, sampled, or reconciled release attributable to included treatment units
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg treated gas-oil component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `eu-refining-bat-2014-738`
@@ -393,13 +427,15 @@ Record pollutant-specific releases after gas and water treatment, without double
 
 Record every fossil middle-distillate component by origin, process route, mass, density basis, and sulphur content.
 
+Source basis — per kg finished gas oil sent to storage.
+
 - Selected flow: Select component-specific gas-oil product or internal flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch or continuous-blend component mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished gas oil sent to storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_and_quality`
 - Sources:
@@ -408,13 +444,15 @@ Record every fossil middle-distillate component by origin, process route, mass, 
 
 Record biodiesel or other biogenic components and additives separately, including identity, upstream route, mass or volume, density basis, and blend-share basis. Enter zero only when records demonstrate that no such component was used.
 
+Source basis — per kg finished gas oil sent to storage.
+
 - Selected flow: Select component-specific biodiesel, other biogenic component, and additive product flows
 - Flow property / unit: Mass / kg, with any source volume retained and converted using component-specific density
 - Amount rule: measured component addition by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished gas oil sent to storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_and_quality`
 - Sources: `unsd-cpc-3-33360`, `eu-fuel-quality-98-70-consolidated-2023`
@@ -431,13 +469,15 @@ Record biodiesel or other biogenic components and additives separately, includin
 
 Record finished product mass and quality by batch or production period, including intended market, grade, specification, sulphur content, density and temperature, biogenic share, and additive disclosure.
 
+Source basis — process output.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: measured blend output passing the declared quality release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_and_quality`
 - Sources: `unsd-cpc-3-33360`, `eu-fuel-quality-98-70-consolidated-2023`
@@ -448,13 +488,15 @@ Record finished product mass and quality by batch or production period, includin
 
 Record off-specification material as an internal rework stream, saleable downgraded product, or waste according to its actual destination; do not count the same mass twice.
 
+Source basis — per kg finished gas oil sent to storage.
+
 - Selected flow: Select destination-specific product or waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured off-specification quantity by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg finished gas oil sent to storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_blending_and_quality`
 - Sources:
@@ -476,7 +518,7 @@ Record product transferred into the represented tank system and retain batch ide
 - Amount rule: measured transfer mass into storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net loaded gas oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_and_delivery`
@@ -491,7 +533,7 @@ Record electricity, fuels, and other utilities used for tank operation, recircul
 - Amount rule: metered or equipment-record-based quantity attributable to represented storage and loading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net loaded gas oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_utilities`
@@ -509,12 +551,14 @@ Record electricity, fuels, and other utilities used for tank operation, recircul
 
 This is the reference product. Reconcile loaded mass to tank stock change, transfers, returns, off-specification disposition, and measured losses for the same reporting period.
 
+Output measurement — net custody-transfer mass loaded at the declared gate.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
-- Amount rule: net custody-transfer mass loaded at the declared gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_and_delivery`
@@ -531,7 +575,7 @@ Record tank bottoms, contaminated water, and other terminal wastes by destinatio
 - Amount rule: measured removal or shipment quantity allocated to the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net loaded gas oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_water_records`
@@ -548,7 +592,7 @@ Record measured or engineering-reconciled pollutant-specific releases from tanks
 - Amount rule: monitored or documented loss-model result using site-specific throughput, tank, control, and product data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg net loaded gas oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -570,15 +614,15 @@ Record measured or engineering-reconciled pollutant-specific releases from tanks
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_receipt` | `feedstock_receipt_and_preparation` | received and prepared refinery feed | custody-transfer, assay, and stock record | supplier; origin; crude or feed grade; fossil or biogenic status; mass; volume; density; temperature; water and sediment; receipt date; tank; stock change | calibrated custody meter, weighbridge, laboratory assay, and tank reconciliation | kg; m3; kg/m3 | each receipt and daily tank balance | complete reporting period plus opening and closing stock | represented refinery feed system | reconcile receipts, transfers, removals, and stock change; convert volume only at matched density and temperature | calibration; assay report; supplier document; signed stock reconciliation |
-| `cp_distillation_streams` | `primary_distillation` | atmospheric and vacuum feed and product streams | unit operating and laboratory record | unit; stream id; atmospheric or vacuum origin; mass flow; density; temperature; distillation characterization; sulphur; destination; operating hours | calibrated flow meters, laboratory sampling, and data historian | kg; kg/h; kg/m3; mg/kg | continuous with batch or shift quality sample | complete reporting period | every atmospheric and vacuum train contributing to gas oil | time-integrate streams and reconcile all unit inputs, products, internal recycle, water, and losses | meter calibration; sample chain; historian completeness; unit balance sign-off |
-| `cp_treatment_operation` | `conversion_and_hydrotreating` | treatment feed, hydrogen, catalysts, utilities, treated product, and co-products | unit operation, issue, and quality record | unit; technology; feed streams; output streams; mass; hydrogen; catalyst; energy; water; inlet and outlet sulphur; density; co-product destination; operating hours | meters, laboratory results, catalyst inventory, and unit historian | kg; kg/h; kWh; MJ; m3; mg/kg | continuous or per batch with period inventory reconciliation | complete reporting period | every contributing conversion or treatment unit | integrate by unit, reconcile feed and outputs, and preserve stream routing to blending | meter calibration; lab QA; catalyst issue records; signed unit balance |
-| `cp_blending_and_quality` | `blending_and_product_finishing` | fossil components, biogenic components, additives, finished gas oil, and off-specification material | blend recipe, meter, tank, and certificate-of-analysis record | batch; component identity and origin; mass; volume; density and temperature; fossil or biogenic status; blend-share basis; additives; sulphur; grade; intended market; applicable specification; disposition | calibrated component meters, tank reconciliation, and accredited or controlled laboratory analysis | kg; m3; kg/m3; mg/kg; mass or volume percent | each blend batch or continuous-blend campaign | all released and off-specification production in reporting period | all blending systems contributing to reference product | reconcile component inputs to finished, rework, downgraded, waste, and stock outputs; calculate shares on declared basis | meter calibration; recipe authorization; certificate of analysis; batch release |
-| `cp_storage_and_delivery` | `storage_and_terminal_delivery` | storage input, stock change, returns, losses, and loaded reference product | tank gauge and custody-transfer record | tank; batch; opening and closing stock; transfers; returns; loaded mass and volume; density; temperature; loading point; delivery mode; time; grade | calibrated tank gauging and custody-transfer meter | kg; m3; kg/m3 | each transfer and loading; daily stock | complete reporting period plus opening and closing stock | represented refinery or connected terminal | loaded output equals inputs plus net stock withdrawal minus returns, rework, wastes, and losses on a consistent mass basis | meter calibration; tank table; delivery ticket; signed stock balance |
-| `cp_unit_utilities` | all included processes | electricity, fuel, steam, water, and material utilities | meter, invoice, and engineering balance | unit; utility identity; quantity; meter; allocation tag; operating hours; provider; delivery state | dedicated meter preferred; documented engineering balance or invoice reconciliation otherwise | native flow unit | continuous or invoice period | complete reporting period | all included units and shared systems | directly assign dedicated use; allocate only documented shared use under section 7 | meter calibration; invoice; balance owner; allocation worksheet |
-| `cp_direct_emissions` | all included processes | direct releases to air and water | continuous monitor, sample, flare, vent, and loss-model record | source; pollutant; concentration; flow; duration; control status; detection limit; calculation method; release compartment | continuous monitoring, representative sampling, or documented site-specific engineering calculation | kg; mg/Nm3; mg/L and supporting activity units | continuous or permit/sample frequency; event-specific for flares and incidents | complete reporting period including abnormal events | all included units, tanks, loading points, and final discharges | integrate pollutant mass after controls and prevent double counting internal transfers to treatment | monitor calibration; accredited analysis; event log; calculation review |
-| `cp_waste_and_water_records` | all included processes | wastewater, sludge, spent catalyst, tank bottoms, and other waste | transfer, treatment, and shipment record | source unit; material identity; mass or volume; composition; hazardous status; destination; recovery or disposal route; date | meter, scale, manifest, and treatment-plant reconciliation | kg; m3 | each transfer or shipment | complete reporting period | all included units and on-site treatment interfaces | sum by source, material, and destination; reconcile internal transfer against final treatment output | scale calibration; waste manifest; treatment acceptance; mass balance |
-| `cp_refinery_yield_balance` | all included processes | refinery products, co-products, internal transfers, and stock | production accounting record | stream; source unit; destination; mass; density; stock change; saleable or waste status; price or physical allocation variable when used | reconciled refinery production accounting | kg; declared allocation variable | daily or accounting period | complete reporting period | represented refinery and product slate | close refinery-wide mass and yield balance before normalization and allocation | signed production balance; allocation dataset; discrepancy explanation |
+| `cp_feedstock_receipt` | `feedstock_receipt_and_preparation` | received and prepared refinery feed | custody-transfer, assay, and stock record | supplier; origin; crude or feed grade; fossil or biogenic status; mass; volume; density; temperature; water and sediment; receipt date; tank; stock change | calibrated custody meter, weighbridge, laboratory assay, and tank reconciliation. reconcile receipts, transfers, removals, and stock change; convert volume only at matched density and temperature | kg; m3; kg/m3 | each receipt and daily tank balance | complete reporting period plus opening and closing stock | represented refinery feed system | per 1 kg reference flow | calibration; assay report; supplier document; signed stock reconciliation |
+| `cp_distillation_streams` | `primary_distillation` | atmospheric and vacuum feed and product streams | unit operating and laboratory record | unit; stream id; atmospheric or vacuum origin; mass flow; density; temperature; distillation characterization; sulphur; destination; operating hours | calibrated flow meters, laboratory sampling, and data historian. time-integrate streams and reconcile all unit inputs, products, internal recycle, water, and losses | kg; kg/h; kg/m3; mg/kg | continuous with batch or shift quality sample | complete reporting period | every atmospheric and vacuum train contributing to gas oil | per 1 kg reference flow | meter calibration; sample chain; historian completeness; unit balance sign-off |
+| `cp_treatment_operation` | `conversion_and_hydrotreating` | treatment feed, hydrogen, catalysts, utilities, treated product, and co-products | unit operation, issue, and quality record | unit; technology; feed streams; output streams; mass; hydrogen; catalyst; energy; water; inlet and outlet sulphur; density; co-product destination; operating hours | meters, laboratory results, catalyst inventory, and unit historian. integrate by unit, reconcile feed and outputs, and preserve stream routing to blending | kg; kg/h; kWh; MJ; m3; mg/kg | continuous or per batch with period inventory reconciliation | complete reporting period | every contributing conversion or treatment unit | per 1 kg reference flow | meter calibration; lab QA; catalyst issue records; signed unit balance |
+| `cp_blending_and_quality` | `blending_and_product_finishing` | fossil components, biogenic components, additives, finished gas oil, and off-specification material | blend recipe, meter, tank, and certificate-of-analysis record | batch; component identity and origin; mass; volume; density and temperature; fossil or biogenic status; blend-share basis; additives; sulphur; grade; intended market; applicable specification; disposition | calibrated component meters, tank reconciliation, and accredited or controlled laboratory analysis. reconcile component inputs to finished, rework, downgraded, waste, and stock outputs; calculate shares on declared basis | kg; m3; kg/m3; mg/kg; mass or volume percent | each blend batch or continuous-blend campaign | all released and off-specification production in reporting period | all blending systems contributing to reference product | per 1 kg reference flow | meter calibration; recipe authorization; certificate of analysis; batch release |
+| `cp_storage_and_delivery` | `storage_and_terminal_delivery` | storage input, stock change, returns, losses, and loaded reference product | tank gauge and custody-transfer record | tank; batch; opening and closing stock; transfers; returns; loaded mass and volume; density; temperature; loading point; delivery mode; time; grade | calibrated tank gauging and custody-transfer meter. loaded output equals inputs plus net stock withdrawal minus returns, rework, wastes, and losses on a consistent mass basis | kg; m3; kg/m3 | each transfer and loading; daily stock | complete reporting period plus opening and closing stock | represented refinery or connected terminal | per 1 kg reference flow | meter calibration; tank table; delivery ticket; signed stock balance |
+| `cp_unit_utilities` | all included processes | electricity, fuel, steam, water, and material utilities | meter, invoice, and engineering balance | unit; utility identity; quantity; meter; allocation tag; operating hours; provider; delivery state | dedicated meter preferred; documented engineering balance or invoice reconciliation otherwise. directly assign dedicated use; allocate only documented shared use under section 7 | native flow unit | continuous or invoice period | complete reporting period | all included units and shared systems | per 1 kg reference flow | meter calibration; invoice; balance owner; allocation worksheet |
+| `cp_direct_emissions` | all included processes | direct releases to air and water | continuous monitor, sample, flare, vent, and loss-model record | source; pollutant; concentration; flow; duration; control status; detection limit; calculation method; release compartment | continuous monitoring, representative sampling, or documented site-specific engineering calculation. integrate pollutant mass after controls and prevent double counting internal transfers to treatment | kg; mg/Nm3; mg/L and supporting activity units | continuous or permit/sample frequency; event-specific for flares and incidents | complete reporting period including abnormal events | all included units, tanks, loading points, and final discharges | per 1 kg reference flow | monitor calibration; accredited analysis; event log; calculation review |
+| `cp_waste_and_water_records` | all included processes | wastewater, sludge, spent catalyst, tank bottoms, and other waste | transfer, treatment, and shipment record | source unit; material identity; mass or volume; composition; hazardous status; destination; recovery or disposal route; date | meter, scale, manifest, and treatment-plant reconciliation. sum by source, material, and destination; reconcile internal transfer against final treatment output | kg; m3 | each transfer or shipment | complete reporting period | all included units and on-site treatment interfaces | per 1 kg reference flow | scale calibration; waste manifest; treatment acceptance; mass balance |
+| `cp_refinery_yield_balance` | all included processes | refinery products, co-products, internal transfers, and stock | production accounting record | stream; source unit; destination; mass; density; stock change; saleable or waste status; price or physical allocation variable when used | reconciled refinery production accounting. close refinery-wide mass and yield balance before normalization and allocation | kg; declared allocation variable | daily or accounting period | complete reporting period | represented refinery and product slate | per 1 kg reference flow | signed production balance; allocation dataset; discrepancy explanation |
 
 ### Calculation Rules
 
@@ -591,6 +635,7 @@ Record measured or engineering-reconciled pollutant-specific releases from tanks
 | `calculate_sulphur_balance` | distillation, treatment, blending, and final product | reconcile sulphur entering in feed and components with sulphur in products, recovered sulphur, wastes, water, and air releases using measured contents and masses | `cp_distillation_streams`; `cp_treatment_operation`; `cp_blending_and_quality`; `cp_direct_emissions`; `cp_waste_and_water_records` | sulphur balance and unexplained residual | `eu-refining-bat-2014-738` |
 | `apply_allocation` | multifunctional refinery operations | allocated burden = unassigned shared burden multiplied by the documented allocation factor after direct assignment; factors across the declared co-product set shall reconcile to one | `cp_refinery_yield_balance`; `cp_unit_utilities`; `cp_direct_emissions` | allocated inventory and sensitivity results per product | `eu-pef-2021-2279`, `jrc-refinery-allocation-2017` |
 | `calculate_net_loaded_output` | storage and terminal delivery | net loaded mass = custody-transfer loadings minus documented returns, with tank stock change, rework, wastes, and losses reconciled for the same period | `cp_storage_and_delivery` | kg reference product at declared gate |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

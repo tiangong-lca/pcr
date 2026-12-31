@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg |
 | How well | 已冻结并按适用产品规格放行；不含可食内脏与包装质量 |
 | How long or cycle | 一个生产批次直至工厂门质量放行 |
-| reference_flow_link | state 100、version 01.01.000 的精确公开天工 Product 流 |
+| reference_flow_link | `frozen_goat_meat_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 冷冻山羊肉 `cf1026b3-d517-4896-b54b-0ba4e919a40b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 21136；山羊物种；冷冻市场状态；产品净重；生产场址；生产期；冻结技术；冷冻储存时长；包装组成另行报告 |
 
 构建前景数据包时，`必需限定信息` 中的内容必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息时，该数据包的参考流定义不完整。
+
+产品及交付条件　state 100、version 01.01.000 的精确公开天工 Product 流
+
+计量口径　1 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -113,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -131,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -149,7 +153,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -175,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -195,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -213,7 +217,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -241,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -259,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_inputs`
@@ -277,7 +281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_inputs`
@@ -303,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -321,7 +325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -339,7 +343,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -357,7 +361,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -375,7 +379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -393,7 +397,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -411,7 +415,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -431,7 +435,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -449,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -467,7 +471,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -485,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -503,7 +507,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -521,7 +525,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -539,7 +543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -557,7 +561,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_outputs`
@@ -575,7 +579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_outputs`
@@ -595,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air_releases`
@@ -613,7 +617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_air_releases`
@@ -639,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -657,7 +661,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -675,7 +679,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -701,7 +705,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -719,7 +723,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -737,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -757,7 +761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -775,7 +779,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -793,7 +797,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -811,7 +815,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
@@ -839,7 +843,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
@@ -857,7 +861,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
@@ -875,7 +879,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
@@ -893,7 +897,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
@@ -911,7 +915,7 @@ R717 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：按制冷剂物种和回路，用期初库存、领用或购入、期末库存、回收量、转移量、维修与泄漏记录计算补充量或损失量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -929,7 +933,7 @@ R744 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：按制冷剂物种和回路，用期初库存、领用或购入、期末库存、回收量、转移量、维修与泄漏记录计算补充量或损失量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -947,7 +951,7 @@ R290 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：按制冷剂物种和回路，用期初库存、领用或购入、期末库存、回收量、转移量、维修与泄漏记录计算补充量或损失量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -973,7 +977,7 @@ R290 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
@@ -993,7 +997,7 @@ R290 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
@@ -1011,7 +1015,7 @@ R290 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_records`
@@ -1029,7 +1033,7 @@ R290 制冷剂补充作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_records`
@@ -1049,7 +1053,7 @@ R717 向空气释放作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1067,7 +1071,7 @@ R744 向空气释放作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：按制冷剂物种和回路，用期初库存、领用或购入、期末库存、回收量、转移量、维修与泄漏记录计算补充量或损失量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1085,7 +1089,7 @@ R290 向空气释放作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：按制冷剂物种和回路，用期初库存、领用或购入、期末库存、回收量、转移量、维修与泄漏记录计算补充量或损失量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_inventory`
@@ -1111,7 +1115,7 @@ R290 向空气释放作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1129,7 +1133,7 @@ R290 向空气释放作为本过程的单一基本流输出跨越边界；不得
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -1147,7 +1151,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -1165,7 +1169,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -1183,7 +1187,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -1201,7 +1205,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -1219,7 +1223,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_bom`
@@ -1240,12 +1244,14 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 
 参考冷冻山羊肉作为本过程的单一基本流输出跨越边界；不得把其他物质、能源、废物或排放并入本卡。
 
+产出计量　用经校准秤记录工厂门放行的 1 kg 净合格冷冻山羊肉；产品净重不含任何包装组件。
+
 - 选定流：冷冻山羊肉 `cf1026b3-d517-4896-b54b-0ba4e919a40b`
 - 流属性/单位：Mass / kg
-- 数量规则：用经校准秤记录工厂门放行的 1 kg 净合格冷冻山羊肉；产品净重不含任何包装组件。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1265,7 +1271,7 @@ LDPE 薄膜包装作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -1283,7 +1289,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -1301,7 +1307,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_waste`
@@ -1319,7 +1325,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -1337,7 +1343,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -1355,7 +1361,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：用称量、废弃数量与经核实单件质量计算该单一包装废物流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste`
@@ -1383,7 +1389,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1401,7 +1407,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1419,7 +1425,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由供应方计量值和有记录的蒸汽状态计算交付蒸汽能量，并与场内燃料路线相互排斥。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -1437,7 +1443,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由计量的热水质量或体积及实测进出口温度计算交付热量，并与场内燃料路线相互排斥。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -1455,7 +1461,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由校准燃料计量或罐存及采购记录，结合报告期匹配的燃料物性记录计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -1473,7 +1479,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由校准燃料计量或罐存及采购记录，结合报告期匹配的燃料物性记录计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -1491,7 +1497,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由校准燃料计量或罐存及采购记录，结合报告期匹配的燃料物性记录计算能量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_thermal_utility`
@@ -1509,7 +1515,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：按化学品库存、领用和投加记录采集该单一物质的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1527,7 +1533,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：按化学品库存、领用和投加记录采集该单一物质的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_inputs`
@@ -1555,7 +1561,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1573,7 +1579,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
@@ -1593,7 +1599,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1611,7 +1617,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1629,7 +1635,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1647,7 +1653,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1665,7 +1671,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1683,7 +1689,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_releases`
@@ -1709,7 +1715,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该阶段校准分表读数；共用电表仅按有记录的设备活动、运行时间或冷库占用量计算批次份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1727,7 +1733,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1745,7 +1751,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：按化学品库存、领用和投加记录采集该单一物质的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1763,7 +1769,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：按化学品库存、领用和投加记录采集该单一物质的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1781,7 +1787,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：按化学品库存、领用和投加记录采集该单一物质的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1801,7 +1807,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1819,7 +1825,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：由匹配的校准流量计或有记录的水量平衡计算体积，不用类别默认值补足。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_inputs`
@@ -1843,7 +1849,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1863,7 +1869,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用该单一水流或废水流的校准流量计直接记录体积。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1881,7 +1887,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1899,7 +1905,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1917,7 +1923,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1935,7 +1941,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：使用经校准秤、净重记录或物料台账直接记录该单一交换的质量，并保留批次与去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_outputs`
@@ -1955,7 +1961,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -1973,7 +1979,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -1991,7 +1997,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -2009,7 +2015,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -2027,7 +2033,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_discharge`
@@ -2045,7 +2051,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air_releases`
@@ -2063,7 +2069,7 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 - 数量规则：仅由已采集的秤量、库存、计数或物料平衡记录计算该单一交换质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门净合格冷冻山羊肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwtp_air_releases`
@@ -2086,28 +2092,30 @@ LDPE 薄膜废物作为本过程的单一基本流输出跨越边界；不得把
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `live_goat_receiving` | 接收过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; m3; kWh | 逐生产批次及报告期结算 | 完整研究期 | 活山羊接收与验收 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_slaughter_inputs` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_slaughter_outputs` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; m3 | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_slaughter_air_releases` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_cutting_records` | `carcass_cutting` | 分割过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; mass; meter_reading; destination; legal_status | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 胴体整理与分割 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_freezing_records` | `chilling_freezing` | 冷系统过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; mass; meter_id; opening_reading; closing_reading; storage_duration; drain_volume | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 预冷、冻结与冷系统运行 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_refrigerant_inventory` | `chilling_freezing` | 冷系统过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 预冷、冻结与冷系统运行 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_packaging_bom` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_packaging_release` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; input_net_mass; output_net_mass; meter_reading; release_status; temperature | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; kWh | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_packaging_waste` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; count; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_cleaning_inputs` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; cycle_id; substance; concentration; issued_mass; meter_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; m3; kWh | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_thermal_utility` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | MJ | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_cleaning_wastewater` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | m3 | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_combustion_releases` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; m3; kWh | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg; m3 | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_water_discharge` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
-| `cp_wwtp_air_releases` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。 | kg | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_receiving_records` | `live_goat_receiving` | 接收过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; meter_or_scale_id; opening_reading; closing_reading; gross_mass; tare_mass; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; m3; kWh | 逐生产批次及报告期结算 | 完整研究期 | 活山羊接收与验收 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_slaughter_inputs` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; source_process; meter_id; opening_reading; closing_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_slaughter_outputs` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; destination; legal_status; flow_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; m3 | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_slaughter_air_releases` | `slaughter_dressing` | 屠宰过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 屠宰、放血、剥皮与去内脏 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_cutting_records` | `carcass_cutting` | 分割过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; mass; meter_reading; destination; legal_status | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 胴体整理与分割 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_freezing_records` | `chilling_freezing` | 冷系统过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; mass; meter_id; opening_reading; closing_reading; storage_duration; drain_volume | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; kWh; m3 | 逐生产批次及报告期结算 | 完整研究期 | 预冷、冻结与冷系统运行 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_refrigerant_inventory` | `chilling_freezing` | 冷系统过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | date; circuit_id; refrigerant_code; opening_stock; receipts; closing_stock; recovered_mass; transferred_mass; leak_event | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 预冷、冻结与冷系统运行 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_packaging_bom` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | lot_id; component_identity; issued_mass; returned_mass; count; unit_mass; reuse_cycles | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_packaging_release` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; input_net_mass; output_net_mass; meter_reading; release_status; temperature | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; kWh | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_packaging_waste` | `packaging_release` | 包装放行过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; row_id; gross_mass; tare_mass; count; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐生产批次及报告期结算 | 完整研究期 | 包装、冷冻暂存与工厂门放行 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_cleaning_inputs` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; cycle_id; substance; concentration; issued_mass; meter_reading | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; m3; kWh | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_thermal_utility` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; carrier_identity; quantity; temperature; pressure; heating_value; meter_id | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | MJ | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_cleaning_wastewater` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; stream_identity; opening_reading; closing_reading; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | m3 | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_combustion_releases` | `cleaning_disinfection` | 清洗与热力过程对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; equipment_id; fuel_identity; fuel_quantity; substance; concentration_or_factor; factor_source | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐卫生周期及报告期结算 | 完整研究期 | 清洗、消毒与场内热力公用工程 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_wwtp_inputs` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; lot_id; stream_or_substance; meter_reading; issued_mass; concentration; treated_volume | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; m3; kWh | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_wwtp_outputs` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; row_id; volume; wet_mass; dry_matter; quality_result; destination | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg; m3 | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_water_discharge` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; sample_id; effluent_volume; parameter; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
+| `cp_wwtp_air_releases` | `onsite_wastewater_treatment` | 场内废水处理对应的逐项原子交换 | 经校准计量、场址台账、检验或去向记录 | timestamp; operating_state; exhaust_flow; substance; concentration; method; detection_limit | 按 row_id 独立采集或计算，并把时间戳、批次、设备或流量计及去向相互关联。各 row_id 仅汇总一次；共享计量仅按有记录驱动分摊并按参考流归一化。 | kg | 逐日、逐次转移及批次分摊 | 完整研究期 | 场内屠宰废水处理 | 每 1 kg 参考流 | 校准证书、签署台账、实验室或维修记录、去向证据及计算复核 |
 
 ### 计算规则
 

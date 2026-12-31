@@ -43,7 +43,7 @@ The dataset shall report the actual frozen release specification, product form, 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming frozen meat, excluding packaging |
+| Reference amount | 1 |
 | Reference product flow | Meat of rabbits and hares, frozen `0204bc38-8047-4cbb-99cc-2cd7c41c626d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ The dataset shall report the actual frozen release specification, product form, 
 | Required qualifiers | species and declared rabbit or hare share; product form; frozen release state; net mass; packaging configuration or unpackaged bulk dispatch; frozen-storage duration; facility geography; reporting period; slaughter and freezing technology; refrigerant identity; on-site wastewater-treatment status; co-product destinations; allocation basis |
 
 When constructing a foreground data package, every required qualifier shall appear in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. A missing qualifier makes the reference-flow definition incomplete.
+
+Quantity basis — 1 kg net conforming frozen meat, excluding packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -120,7 +122,7 @@ Live rabbit received at the slaughter facility is one species-specific animal in
 - Amount rule: measured accepted live mass after dead-on-arrival and rejection adjustments and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_animal_receipt`
@@ -135,7 +137,7 @@ Live hare received at the slaughter facility is one species-specific animal inpu
 - Amount rule: measured accepted live mass after dead-on-arrival and rejection adjustments and inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_live_animal_receipt`
@@ -150,7 +152,7 @@ Potable mains water supplied across the facility boundary for live-animal receip
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -165,7 +167,7 @@ Electricity, medium voltage, grid mix consumed by live-animal receipt is recorde
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -180,7 +182,7 @@ Purchased steam consumed by live-animal receipt is recorded as one energy exchan
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -195,7 +197,7 @@ Purchased hot water consumed by live-animal receipt is recorded as one energy ex
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -210,7 +212,7 @@ Natural gas consumed by live-animal receipt is recorded as one energy exchange a
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -225,7 +227,7 @@ Diesel fuel consumed by live-animal receipt is recorded as one energy exchange a
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -240,7 +242,7 @@ Liquefied petroleum gas consumed by live-animal receipt is recorded as one energ
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -259,7 +261,7 @@ Water, ground withdrawn directly for live-animal receipt is one elementary input
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -274,7 +276,7 @@ Water, surface withdrawn directly for live-animal receipt is one elementary inpu
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -293,7 +295,7 @@ Accepted live rabbit transferred to slaughter preserves the species identity and
 - Amount rule: measured transfer mass reconciled with received animals, holding inventory, mortality, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_animal_receipt`
@@ -308,7 +310,7 @@ Accepted live hare transferred to slaughter preserves the species identity and r
 - Amount rule: measured transfer mass reconciled with received animals, holding inventory, mortality, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_live_animal_receipt`
@@ -325,7 +327,7 @@ Dead-on-arrival rabbit leaving receipt or holding is recorded as one waste excha
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -340,7 +342,7 @@ Dead-on-arrival hare leaving receipt or holding is recorded as one waste exchang
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -355,7 +357,7 @@ Rabbit manure leaving receipt or holding is recorded as one waste exchange with 
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -370,7 +372,7 @@ Hare manure leaving receipt or holding is recorded as one waste exchange with it
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -385,7 +387,7 @@ Soiled straw bedding leaving receipt or holding is recorded as one waste exchang
 - Amount rule: measured waste mass assigned once to its documented treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -402,7 +404,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving live-animal recei
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -417,7 +419,7 @@ Methane to air from on-site combustion serving live-animal receipt is reported a
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -432,7 +434,7 @@ Dinitrogen monoxide to air from on-site combustion serving live-animal receipt i
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -447,7 +449,7 @@ Nitrogen monoxide to air from on-site combustion serving live-animal receipt is 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -462,7 +464,7 @@ Nitrogen dioxide to air from on-site combustion serving live-animal receipt is r
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -477,7 +479,7 @@ Carbon monoxide to air from on-site combustion serving live-animal receipt is re
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -492,7 +494,7 @@ Sulfur dioxide to air from on-site combustion serving live-animal receipt is rep
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -507,7 +509,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving live-animal
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -522,7 +524,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving live-anim
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -543,7 +545,7 @@ Accepted live rabbit entering slaughter is the same species-specific internal pr
 - Amount rule: measured transfer mass for the represented lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -558,7 +560,7 @@ Accepted live hare entering slaughter is the same species-specific internal prod
 - Amount rule: measured transfer mass for the represented lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -573,7 +575,7 @@ Potable mains water supplied across the facility boundary for slaughter and dres
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -588,7 +590,7 @@ Electricity, medium voltage, grid mix consumed by slaughter and dressing is reco
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -603,7 +605,7 @@ Purchased steam consumed by slaughter and dressing is recorded as one energy exc
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -618,7 +620,7 @@ Purchased hot water consumed by slaughter and dressing is recorded as one energy
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -633,7 +635,7 @@ Natural gas consumed by slaughter and dressing is recorded as one energy exchang
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -648,7 +650,7 @@ Diesel fuel consumed by slaughter and dressing is recorded as one energy exchang
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -663,7 +665,7 @@ Liquefied petroleum gas consumed by slaughter and dressing is recorded as one en
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -682,7 +684,7 @@ Water, ground withdrawn directly for slaughter and dressing is one elementary in
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -697,7 +699,7 @@ Water, surface withdrawn directly for slaughter and dressing is one elementary i
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -716,7 +718,7 @@ Dressed rabbit carcass leaving slaughter and dressing is one internal product tr
 - Amount rule: measured inspected carcass mass reconciled with live-animal input, by-products, contents, rejects, and retained inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -731,7 +733,7 @@ Dressed hare carcass leaving slaughter and dressing is one internal product tran
 - Amount rule: measured inspected carcass mass reconciled with live-animal input, by-products, contents, rejects, and retained inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -746,7 +748,7 @@ Rabbit blood segregated during slaughter is recorded as one positive product out
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -761,7 +763,7 @@ Rabbit skin segregated during slaughter is recorded as one positive product outp
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -776,7 +778,7 @@ Rabbit liver segregated during slaughter is recorded as one positive product out
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -791,7 +793,7 @@ Rabbit heart segregated during slaughter is recorded as one positive product out
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -806,7 +808,7 @@ Rabbit kidney segregated during slaughter is recorded as one positive product ou
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -821,7 +823,7 @@ Rabbit lung segregated during slaughter is recorded as one positive product outp
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -836,7 +838,7 @@ Rabbit abdominal fat segregated during slaughter is recorded as one positive pro
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -851,7 +853,7 @@ Hare blood segregated during slaughter is recorded as one positive product outpu
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -866,7 +868,7 @@ Hare skin segregated during slaughter is recorded as one positive product output
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -881,7 +883,7 @@ Hare liver segregated during slaughter is recorded as one positive product outpu
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -896,7 +898,7 @@ Hare heart segregated during slaughter is recorded as one positive product outpu
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -911,7 +913,7 @@ Hare kidney segregated during slaughter is recorded as one positive product outp
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -926,7 +928,7 @@ Hare lung segregated during slaughter is recorded as one positive product output
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -941,7 +943,7 @@ Hare abdominal fat segregated during slaughter is recorded as one positive produ
 - Amount rule: measured segregated mass with destination, composition where relevant, and market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slaughter_byproduct_balance`
@@ -958,7 +960,7 @@ Rabbit stomach contents leaving slaughter is one waste exchange and is not merge
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -973,7 +975,7 @@ Hare stomach contents leaving slaughter is one waste exchange and is not merged 
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -988,7 +990,7 @@ Rabbit intestinal contents leaving slaughter is one waste exchange and is not me
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1003,7 +1005,7 @@ Hare intestinal contents leaving slaughter is one waste exchange and is not merg
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1018,7 +1020,7 @@ Condemned rabbit carcass leaving slaughter is one waste exchange and is not merg
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1033,7 +1035,7 @@ Condemned hare carcass leaving slaughter is one waste exchange and is not merged
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1050,7 +1052,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving slaughter and dre
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1065,7 +1067,7 @@ Methane to air from on-site combustion serving slaughter and dressing is reporte
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1080,7 +1082,7 @@ Dinitrogen monoxide to air from on-site combustion serving slaughter and dressin
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1095,7 +1097,7 @@ Nitrogen monoxide to air from on-site combustion serving slaughter and dressing 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1110,7 +1112,7 @@ Nitrogen dioxide to air from on-site combustion serving slaughter and dressing i
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1125,7 +1127,7 @@ Carbon monoxide to air from on-site combustion serving slaughter and dressing is
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1140,7 +1142,7 @@ Sulfur dioxide to air from on-site combustion serving slaughter and dressing is 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1155,7 +1157,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving slaughter a
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1170,7 +1172,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving slaughter
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1191,7 +1193,7 @@ Dressed rabbit carcass entering cutting is the same species-specific internal pr
 - Amount rule: measured carcass mass entering trimming, deboning, or cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1206,7 +1208,7 @@ Dressed hare carcass entering cutting is the same species-specific internal prod
 - Amount rule: measured carcass mass entering trimming, deboning, or cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1221,7 +1223,7 @@ Potable mains water supplied across the facility boundary for carcass cutting is
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1236,7 +1238,7 @@ Electricity, medium voltage, grid mix consumed by carcass cutting is recorded as
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -1251,7 +1253,7 @@ Purchased steam consumed by carcass cutting is recorded as one energy exchange a
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1266,7 +1268,7 @@ Purchased hot water consumed by carcass cutting is recorded as one energy exchan
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1281,7 +1283,7 @@ Natural gas consumed by carcass cutting is recorded as one energy exchange and k
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1296,7 +1298,7 @@ Diesel fuel consumed by carcass cutting is recorded as one energy exchange and k
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1311,7 +1313,7 @@ Liquefied petroleum gas consumed by carcass cutting is recorded as one energy ex
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1330,7 +1332,7 @@ Water, ground withdrawn directly for carcass cutting is one elementary input and
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1345,7 +1347,7 @@ Water, surface withdrawn directly for carcass cutting is one elementary input an
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1364,7 +1366,7 @@ Rabbit meat cut segregated during cutting is recorded as one species-specific pr
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1379,7 +1381,7 @@ Rabbit bone segregated during cutting is recorded as one species-specific produc
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1394,7 +1396,7 @@ Rabbit cutting fat segregated during cutting is recorded as one species-specific
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1409,7 +1411,7 @@ Rabbit meat trimming segregated during cutting is recorded as one species-specif
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1424,7 +1426,7 @@ Hare meat cut segregated during cutting is recorded as one species-specific prod
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1439,7 +1441,7 @@ Hare bone segregated during cutting is recorded as one species-specific product 
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1454,7 +1456,7 @@ Hare cutting fat segregated during cutting is recorded as one species-specific p
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1469,7 +1471,7 @@ Hare meat trimming segregated during cutting is recorded as one species-specific
 - Amount rule: measured segregated mass reconciled with carcass input, retained inventory, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cutting_mass_balance`
@@ -1486,7 +1488,7 @@ Rejected rabbit meat diverted during cutting is recorded as one species-specific
 - Amount rule: measured rejected mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1501,7 +1503,7 @@ Rejected hare meat diverted during cutting is recorded as one species-specific w
 - Amount rule: measured rejected mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1518,7 +1520,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving carcass cutting i
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1533,7 +1535,7 @@ Methane to air from on-site combustion serving carcass cutting is reported as on
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1548,7 +1550,7 @@ Dinitrogen monoxide to air from on-site combustion serving carcass cutting is re
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1563,7 +1565,7 @@ Nitrogen monoxide to air from on-site combustion serving carcass cutting is repo
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1578,7 +1580,7 @@ Nitrogen dioxide to air from on-site combustion serving carcass cutting is repor
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1593,7 +1595,7 @@ Carbon monoxide to air from on-site combustion serving carcass cutting is report
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1608,7 +1610,7 @@ Sulfur dioxide to air from on-site combustion serving carcass cutting is reporte
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1623,7 +1625,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving carcass cut
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1638,7 +1640,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving carcass c
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1659,7 +1661,7 @@ Rabbit meat cut entering pre-chilling and freezing is one species-specific inter
 - Amount rule: measured transfer mass entering the cold process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1674,7 +1676,7 @@ Hare meat cut entering pre-chilling and freezing is one species-specific interna
 - Amount rule: measured transfer mass entering the cold process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1689,7 +1691,7 @@ Potable mains water supplied across the facility boundary for pre-chilling and f
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1704,7 +1706,7 @@ Electricity, medium voltage, grid mix consumed by pre-chilling and freezing is r
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -1719,7 +1721,7 @@ Purchased steam consumed by pre-chilling and freezing is recorded as one energy 
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1734,7 +1736,7 @@ Purchased hot water consumed by pre-chilling and freezing is recorded as one ene
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1749,7 +1751,7 @@ Natural gas consumed by pre-chilling and freezing is recorded as one energy exch
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1764,7 +1766,7 @@ Diesel fuel consumed by pre-chilling and freezing is recorded as one energy exch
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1779,7 +1781,7 @@ Liquefied petroleum gas consumed by pre-chilling and freezing is recorded as one
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1794,7 +1796,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1809,7 +1811,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1824,7 +1826,7 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving pre-chi
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1843,7 +1845,7 @@ Water, ground withdrawn directly for pre-chilling and freezing is one elementary
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1858,7 +1860,7 @@ Water, surface withdrawn directly for pre-chilling and freezing is one elementar
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -1877,7 +1879,7 @@ Frozen rabbit meat leaving the freezing operation is one internal product with s
 - Amount rule: measured frozen output mass reconciled with cold-process input, inventory change, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1892,7 +1894,7 @@ Frozen hare meat leaving the freezing operation is one internal product with spe
 - Amount rule: measured frozen output mass reconciled with cold-process input, inventory change, and rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_transfer`
@@ -1909,7 +1911,7 @@ Off-specification frozen rabbit meat diverted from the cold process is one speci
 - Amount rule: measured diverted mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1924,7 +1926,7 @@ Off-specification frozen hare meat diverted from the cold process is one species
 - Amount rule: measured diverted mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1941,7 +1943,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving pre-chilling and 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1956,7 +1958,7 @@ Methane to air from on-site combustion serving pre-chilling and freezing is repo
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1971,7 +1973,7 @@ Dinitrogen monoxide to air from on-site combustion serving pre-chilling and free
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -1986,7 +1988,7 @@ Nitrogen monoxide to air from on-site combustion serving pre-chilling and freezi
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2001,7 +2003,7 @@ Nitrogen dioxide to air from on-site combustion serving pre-chilling and freezin
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2016,7 +2018,7 @@ Carbon monoxide to air from on-site combustion serving pre-chilling and freezing
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2031,7 +2033,7 @@ Sulfur dioxide to air from on-site combustion serving pre-chilling and freezing 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2046,7 +2048,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving pre-chillin
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2061,7 +2063,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving pre-chill
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2076,7 +2078,7 @@ Ammonia to air released from refrigeration equipment serving pre-chilling and fr
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2091,7 +2093,7 @@ Ammonia to air released from refrigeration equipment serving pre-chilling and fr
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2106,7 +2108,7 @@ Pentafluoroethane to air released from refrigeration equipment serving pre-chill
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2121,7 +2123,7 @@ Pentafluoroethane to air released from refrigeration equipment serving pre-chill
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2142,7 +2144,7 @@ Frozen rabbit meat entering final packing or bulk dispatch is the same species-s
 - Amount rule: measured transfer mass entering packaging and frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2157,7 +2159,7 @@ Frozen hare meat entering final packing or bulk dispatch is the same species-spe
 - Amount rule: measured transfer mass entering packaging and frozen storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2172,7 +2174,7 @@ Low-density polyethylene film crossing the facility boundary for the released pa
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2187,7 +2189,7 @@ Polyamide barrier film crossing the facility boundary for the released package i
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2202,7 +2204,7 @@ Polyethylene terephthalate tray crossing the facility boundary for the released 
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2217,7 +2219,7 @@ Polypropylene tray crossing the facility boundary for the released package is re
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2232,7 +2234,7 @@ Expanded polystyrene tray crossing the facility boundary for the released packag
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2247,7 +2249,7 @@ Paperboard carton crossing the facility boundary for the released package is rec
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2262,7 +2264,7 @@ Corrugated board box crossing the facility boundary for the released package is 
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2277,7 +2279,7 @@ Aluminium foil crossing the facility boundary for the released package is record
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2292,7 +2294,7 @@ Wooden pallet crossing the facility boundary for the released package is recorde
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2307,7 +2309,7 @@ Low-density polyethylene stretch film crossing the facility boundary for the rel
 - Amount rule: measured issued component mass less documented returns, reconciled with packed units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -2322,7 +2324,7 @@ Potable mains water supplied across the facility boundary for packaging and froz
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2337,7 +2339,7 @@ Electricity, medium voltage, grid mix consumed by packaging and frozen storage i
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -2352,7 +2354,7 @@ Purchased steam consumed by packaging and frozen storage is recorded as one ener
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2367,7 +2369,7 @@ Purchased hot water consumed by packaging and frozen storage is recorded as one 
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2382,7 +2384,7 @@ Natural gas consumed by packaging and frozen storage is recorded as one energy e
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2397,7 +2399,7 @@ Diesel fuel consumed by packaging and frozen storage is recorded as one energy e
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2412,7 +2414,7 @@ Liquefied petroleum gas consumed by packaging and frozen storage is recorded as 
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2427,7 +2429,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2442,7 +2444,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2457,7 +2459,7 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving packagi
 - Amount rule: measured recharge mass from service and inventory records; total system charge is not treated as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2476,7 +2478,7 @@ Water, ground withdrawn directly for packaging and frozen storage is one element
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2491,7 +2493,7 @@ Water, surface withdrawn directly for packaging and frozen storage is one elemen
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -2505,12 +2507,14 @@ Water, surface withdrawn directly for packaging and frozen storage is one elemen
 
 The reference output is the exact CPC 21134 frozen rabbit-or-hare meat product at factory-gate release; fresh or chilled meat and edible offal are excluded.
 
+Output measurement — exactly 1 kg net conforming frozen meat, excluding packaging mass.
+
 - Selected flow: Meat of rabbits and hares, frozen `0204bc38-8047-4cbb-99cc-2cd7c41c626d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: exactly 1 kg net conforming frozen meat, excluding packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_release`
@@ -2527,7 +2531,7 @@ Rejected packaged frozen rabbit meat rejected at packing or release is recorded 
 - Amount rule: measured rejected product mass excluding separately recorded packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2542,7 +2546,7 @@ Rejected packaged frozen hare meat rejected at packing or release is recorded se
 - Amount rule: measured rejected product mass excluding separately recorded packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2557,7 +2561,7 @@ Waste low-density polyethylene film generated during packing is recorded as one 
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2572,7 +2576,7 @@ Waste polyamide barrier film generated during packing is recorded as one single-
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2587,7 +2591,7 @@ Waste polyethylene terephthalate tray generated during packing is recorded as on
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2602,7 +2606,7 @@ Waste polypropylene tray generated during packing is recorded as one single-mate
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2617,7 +2621,7 @@ Waste expanded polystyrene tray generated during packing is recorded as one sing
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2632,7 +2636,7 @@ Waste paperboard carton generated during packing is recorded as one single-mater
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2647,7 +2651,7 @@ Waste corrugated board box generated during packing is recorded as one single-ma
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2662,7 +2666,7 @@ Waste aluminium foil generated during packing is recorded as one single-material
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2677,7 +2681,7 @@ Waste wooden pallet generated during packing is recorded as one single-material 
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2692,7 +2696,7 @@ Waste low-density polyethylene stretch film generated during packing is recorded
 - Amount rule: measured scrap mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -2709,7 +2713,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving packaging and fro
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2724,7 +2728,7 @@ Methane to air from on-site combustion serving packaging and frozen storage is r
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2739,7 +2743,7 @@ Dinitrogen monoxide to air from on-site combustion serving packaging and frozen 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2754,7 +2758,7 @@ Nitrogen monoxide to air from on-site combustion serving packaging and frozen st
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2769,7 +2773,7 @@ Nitrogen dioxide to air from on-site combustion serving packaging and frozen sto
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2784,7 +2788,7 @@ Carbon monoxide to air from on-site combustion serving packaging and frozen stor
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2799,7 +2803,7 @@ Sulfur dioxide to air from on-site combustion serving packaging and frozen stora
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2814,7 +2818,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving packaging a
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2829,7 +2833,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving packaging
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -2844,7 +2848,7 @@ Ammonia to air released from refrigeration equipment serving packaging and froze
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2859,7 +2863,7 @@ Ammonia to air released from refrigeration equipment serving packaging and froze
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2874,7 +2878,7 @@ Pentafluoroethane to air released from refrigeration equipment serving packaging
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2889,7 +2893,7 @@ Pentafluoroethane to air released from refrigeration equipment serving packaging
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -2910,7 +2914,7 @@ Sodium hydroxide used for cleaning, disinfection, or conditional on-site wastewa
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2925,7 +2929,7 @@ Nitric acid used for cleaning, disinfection, or conditional on-site wastewater t
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2940,7 +2944,7 @@ Peracetic acid used for cleaning, disinfection, or conditional on-site wastewate
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2955,7 +2959,7 @@ Sodium hypochlorite used for cleaning, disinfection, or conditional on-site wast
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2970,7 +2974,7 @@ Hydrogen peroxide used for cleaning, disinfection, or conditional on-site wastew
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -2985,7 +2989,7 @@ Ferric chloride used for cleaning, disinfection, or conditional on-site wastewat
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -3000,7 +3004,7 @@ Calcium hydroxide used for cleaning, disinfection, or conditional on-site wastew
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -3015,7 +3019,7 @@ Polyacrylamide flocculant used for cleaning, disinfection, or conditional on-sit
 - Amount rule: measured issued commercial-product mass, with active concentration and use retained when required for calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_records`
@@ -3030,7 +3034,7 @@ Potable mains water supplied across the facility boundary for cleaning and waste
 - Amount rule: metered mains-water volume directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -3045,7 +3049,7 @@ Electricity, medium voltage, grid mix consumed by cleaning and wastewater manage
 - Amount rule: metered electricity consumption directly assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -3060,7 +3064,7 @@ Purchased steam consumed by cleaning and wastewater management is recorded as on
 - Amount rule: delivered steam energy measured or calculated from measured steam mass and retained supply conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -3075,7 +3079,7 @@ Purchased hot water consumed by cleaning and wastewater management is recorded a
 - Amount rule: delivered hot-water energy measured or calculated from measured flow and retained supply and return temperatures
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -3090,7 +3094,7 @@ Natural gas consumed by cleaning and wastewater management is recorded as one en
 - Amount rule: metered energy or measured gas quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -3105,7 +3109,7 @@ Diesel fuel consumed by cleaning and wastewater management is recorded as one en
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -3120,7 +3124,7 @@ Liquefied petroleum gas consumed by cleaning and wastewater management is record
 - Amount rule: measured fuel quantity converted with a documented supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -3139,7 +3143,7 @@ Water, ground withdrawn directly for cleaning and wastewater management is one e
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -3154,7 +3158,7 @@ Water, surface withdrawn directly for cleaning and wastewater management is one 
 - Amount rule: metered direct withdrawal assigned to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -3175,7 +3179,7 @@ Ordinary-strength slaughterhouse wastewater leaving cleaning or wastewater manag
 - Amount rule: metered wastewater volume transferred once to its documented treatment exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3190,7 +3194,7 @@ High-strength slaughterhouse wastewater leaving cleaning or wastewater managemen
 - Amount rule: metered wastewater volume transferred once to its documented treatment exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3205,7 +3209,7 @@ Wastewater-treatment sludge leaving cleaning or wastewater management is one was
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3220,7 +3224,7 @@ Slaughterhouse screen residue leaving cleaning or wastewater management is one w
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3235,7 +3239,7 @@ Waste rabbit fat from grease separation leaving cleaning or wastewater managemen
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3250,7 +3254,7 @@ Waste hare fat from grease separation leaving cleaning or wastewater management 
 - Amount rule: measured waste mass assigned once to its documented recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -3267,7 +3271,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving cleaning and wast
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3282,7 +3286,7 @@ Methane to air from on-site combustion serving cleaning and wastewater managemen
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3297,7 +3301,7 @@ Dinitrogen monoxide to air from on-site combustion serving cleaning and wastewat
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3312,7 +3316,7 @@ Nitrogen monoxide to air from on-site combustion serving cleaning and wastewater
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3327,7 +3331,7 @@ Nitrogen dioxide to air from on-site combustion serving cleaning and wastewater 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3342,7 +3346,7 @@ Carbon monoxide to air from on-site combustion serving cleaning and wastewater m
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3357,7 +3361,7 @@ Sulfur dioxide to air from on-site combustion serving cleaning and wastewater ma
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3372,7 +3376,7 @@ Particulate matter, <2.5 µm, to air from on-site combustion serving cleaning an
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3387,7 +3391,7 @@ Particulate matter, 2.5-10 µm, to air from on-site combustion serving cleaning 
 - Amount rule: directly measured mass or substance mass calculated from separately collected fuel records and a retained verified factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -3402,7 +3406,7 @@ Chemical oxygen demand to water is reported as one elementary output only for di
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3417,7 +3421,7 @@ Biochemical oxygen demand to water is reported as one elementary output only for
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3432,7 +3436,7 @@ Total suspended solids to water is reported as one elementary output only for di
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3447,7 +3451,7 @@ Total nitrogen to water is reported as one elementary output only for direct tre
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3462,7 +3466,7 @@ Total phosphorus to water is reported as one elementary output only for direct t
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3477,7 +3481,7 @@ Ammonium to water is reported as one elementary output only for direct treated-w
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3492,7 +3496,7 @@ Nitrate to water is reported as one elementary output only for direct treated-wa
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3507,7 +3511,7 @@ Chloride to water is reported as one elementary output only for direct treated-w
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming frozen rabbit or hare meat released at the factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -3528,22 +3532,24 @@ Chloride to water is reported as one elementary output only for direct treated-w
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_animal_receipt` | `live_animal_receipt` | live rabbit, live hare, accepted animals, arrival losses, and holding balance | supplier, receipt, weighbridge, holding, and mortality records | species; supplier; origin; lot; arrival time; animal count; gross mass; tare; accepted mass; rejected mass; mortality; opening and closing holding inventory | weigh each lot with calibrated equipment and reconcile acceptance and holding records by species | kg; animal | each received lot | complete reporting period including opening and closing holding inventory | all receipt and holding areas serving the represented facility | sum by species and lot, then normalize once to net released reference mass | calibration records, signed receipts, rejection records, mortality logs, and inventory reconciliation |
-| `cp_slaughter_byproduct_balance` | `slaughter_dressing` | accepted animals, dressed carcasses, blood, skins, organs, fat, stomach contents, intestinal contents, and condemned carcasses | batch production, inspection, weighing, and destination records | species; lot; accepted live mass; carcass mass; output identity; output mass; quality status; destination; opening and closing inventory; purge or moisture change | weigh segregated outputs by species and close one lot or period mass balance without a fabricated balancing item | kg | each slaughter lot or production shift | complete reporting period | all slaughter, bleeding, skinning, evisceration, inspection, and dressing lines in scope | sum species-specific measured masses and retain every documented destination before normalization | scale calibration, batch sheets, veterinary or quality disposition, destination tickets, and signed mass balance |
-| `cp_cutting_mass_balance` | `carcass_cutting` | carcasses, meat cuts, bones, cutting fat, trimmings, and rejected meat | cutting batch, weighing, yield, rejection, and inventory records | species; lot; carcass input; cut output; bone; fat; trimming; reject; opening and closing inventory; purge | weigh each segregated stream and reconcile measured inputs, outputs, inventory, and documented purge | kg | each cutting lot or shift | complete reporting period | all trimming, deboning, portioning, and cutting operations in scope | sum by species and output identity before normalization | calibrated scale records, cutting sheets, yield reconciliation, and disposition records |
-| `cp_freezing_transfer` | `chilling_freezing` | meat entering cooling, frozen meat output, and off-specification frozen meat | cold-process batch, transfer, temperature, time, mass, and rejection records | species; lot; input mass; output mass; reject mass; cooling start and end; freezing start and end; measured product temperature; opening and closing inventory | link calibrated mass records to retained time and temperature records for each represented cold-process lot | kg; degree Celsius; hour | each freezing lot | complete reporting period including cold-store inventory change | all pre-chilling and freezing equipment in scope | sum mass by species; retain actual time and temperature descriptors without imposing a category default | calibrated scales and sensors, batch logs, alarm logs, and inventory reconciliation |
-| `cp_packaging_release` | `packaging_frozen_storage` | frozen meat transfer, each packaging component, reference output, and packaged rejects | packing order, material issue, tare, release, dispatch, and frozen-store records | species; lot; product form; input mass; package component identity; component mass; package count; tare; net released mass; reject mass; storage time; release status | measure net product after tare deduction, record every component separately, and reconcile packing and frozen-store inventory | kg; package; hour | each packing and release lot | complete reporting period including opening and closing frozen inventory | all final packing, bulk dispatch, frozen storage, and release points in scope | sum component and product masses separately; normalize reference output to exactly 1 kg net meat | material issue records, packaging specifications, scale calibration, release certificates, dispatch records, and stock reconciliation |
-| `cp_water_records` | `all_foreground_processes` | mains water, groundwater withdrawal, and surface-water withdrawal by process | meter, invoice, withdrawal, and submeter records | source identity; meter identity; opening and closing reading; volume; process coverage; reading time; allocation driver; calibration status | read each source meter and submeter, prevent supply-withdrawal duplication, and assign shared volume with a documented causal driver | m3 | at least each reporting interval and whenever process assignment changes | complete reporting period with opening and closing readings | all meters and withdrawals serving the foreground boundary | difference readings by source and process, subtract documented non-production use, then normalize once | meter calibration, invoices, permits, logs, and allocation workbook |
-| `cp_utility_records` | `all_foreground_processes` | grid electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG by process | meter, invoice, delivery, tank, boiler, and operational records | carrier identity; supplier; meter or tank identity; measured quantity; unit; supply conditions; heating value; opening and closing inventory; process coverage; allocation driver | collect each carrier separately, reconcile purchases and inventory, and calculate energy only with retained supplier data or measured conditions | kWh for electricity; MJ for steam, hot water, and fuels | each meter interval, delivery, or production shift as available | complete reporting period with opening and closing inventory | all utility points serving each foreground process | sum each carrier separately by process and use a documented causal allocation for shared meters | calibration, invoices, delivery notes, supplier heating values, meter logs, and allocation workbook |
-| `cp_refrigerant_records` | `cold_chain_processes` | R-717, HFC-134a, and R-404A make-up plus ammonia, HFC-134a, HFC-125, and HFC-143a emissions | refrigerant purchase, service, charge, recovery, leak, and inventory records | equipment; process served; refrigerant product; chemical composition; opening charge; additions; removals; recovered mass; closing charge; leak event; service date; technician | close an equipment-level mass balance, retain actual blend composition, and assign make-up and emitted species separately to the cold process served | kg | each service or leak event and at reporting-period boundaries | complete reporting period with opening and closing charge | all refrigeration equipment serving pre-chilling, freezing, and frozen storage | sum by refrigerant product, emitted chemical species, equipment, and process without double counting recovered material | purchase invoices, service logs, leak tests, recovery tickets, composition specification, and signed balance |
-| `cp_cleaning_chemical_records` | `sanitation_wastewater` | each cleaning, disinfection, and wastewater-treatment chemical | chemical issue, purchase, formulation, concentration, and use records | chemical identity; supplier; commercial-product mass; active concentration; batch; use point; date; opening and closing inventory; returned mass | record each commercial chemical separately and reconcile issued mass with inventory and returns | kg | each issue or preparation batch | complete reporting period with opening and closing stock | all cleaning, disinfection, and conditional on-site treatment points | sum by single chemical identity and use point before process assignment and normalization | safety data sheet, purchase invoice, issue log, concentration record, and stock reconciliation |
-| `cp_waste_records` | `all_foreground_processes` | each species-specific or material-specific waste stream and destination | weighing, rejection, container, transfer, recovery, and treatment records | row identity; species or material; lot; mass; container tare; quality status; destination; carrier; treatment route; transfer date; document number | weigh each stream separately, deduct tare, and assign its documented destination exactly once | kg | each waste transfer or production lot | complete reporting period | all waste generation and dispatch points within the foreground boundary | sum by row identity, species or material, and destination; prevent transfer and treatment duplication | calibrated scale, rejection record, transfer note, treatment receipt, and destination reconciliation |
-| `cp_wastewater_records` | `sanitation_wastewater` | ordinary-strength wastewater, high-strength wastewater, sludge, screen residue, separated fat, and direct water pollutants | flowmeter, sampling, laboratory, sludge, screening, grease-separation, sewer-transfer, and discharge records | stream identity; destination; discharge status; volume; sampling point; sampling time; sampling method; concentration; analyte; unit; sludge mass; residue mass; species identity for separated fat | meter segregated wastewater, use representative measured concentrations, weigh solids, and distinguish sewer transfer from direct environmental discharge | m3; kg; concentration unit retained | continuous or each discharge interval for flow and according to the documented representative sampling plan for concentration | complete reporting period including bypasses and abnormal events | all wastewater collection, treatment, sewer-transfer, and direct-discharge points in scope | calculate each pollutant separately from compatible volume and concentration records; report direct emissions only for direct discharge | meter calibration, sampling plan, chain of custody, accredited or documented laboratory results, discharge permit, and mass reconciliation |
-| `cp_direct_air_emissions` | `all_foreground_processes` | each direct combustion substance emitted to air by process | fuel, equipment, stack-test, continuous-monitoring, operating-hour, and verified-factor records | process served; equipment; fuel identity; fuel quantity; operating time; substance; measured concentration or verified factor; exhaust flow; test period; unit | use direct measurement where representative; otherwise calculate each substance separately from collected fuel or activity data and a retained verified factor | kg | each representative test or monitoring interval and each fuel-reporting interval | complete reporting period including abnormal operation | all on-site combustion equipment serving the foreground processes | sum each chemical species by process and equipment; do not merge NO with NO2 or fine with coarse particulate matter | calibration, test report, monitoring log, fuel record, verified factor source, and calculation workbook |
+| `cp_live_animal_receipt` | `live_animal_receipt` | live rabbit, live hare, accepted animals, arrival losses, and holding balance | supplier, receipt, weighbridge, holding, and mortality records | species; supplier; origin; lot; arrival time; animal count; gross mass; tare; accepted mass; rejected mass; mortality; opening and closing holding inventory | weigh each lot with calibrated equipment and reconcile acceptance and holding records by species. sum by species and lot, then normalize once to net released reference mass | kg; animal | each received lot | complete reporting period including opening and closing holding inventory | all receipt and holding areas serving the represented facility | per 1 kg reference flow | calibration records, signed receipts, rejection records, mortality logs, and inventory reconciliation |
+| `cp_slaughter_byproduct_balance` | `slaughter_dressing` | accepted animals, dressed carcasses, blood, skins, organs, fat, stomach contents, intestinal contents, and condemned carcasses | batch production, inspection, weighing, and destination records | species; lot; accepted live mass; carcass mass; output identity; output mass; quality status; destination; opening and closing inventory; purge or moisture change | weigh segregated outputs by species and close one lot or period mass balance without a fabricated balancing item. sum species-specific measured masses and retain every documented destination before normalization | kg | each slaughter lot or production shift | complete reporting period | all slaughter, bleeding, skinning, evisceration, inspection, and dressing lines in scope | per 1 kg reference flow | scale calibration, batch sheets, veterinary or quality disposition, destination tickets, and signed mass balance |
+| `cp_cutting_mass_balance` | `carcass_cutting` | carcasses, meat cuts, bones, cutting fat, trimmings, and rejected meat | cutting batch, weighing, yield, rejection, and inventory records | species; lot; carcass input; cut output; bone; fat; trimming; reject; opening and closing inventory; purge | weigh each segregated stream and reconcile measured inputs, outputs, inventory, and documented purge. sum by species and output identity before normalization | kg | each cutting lot or shift | complete reporting period | all trimming, deboning, portioning, and cutting operations in scope | per 1 kg reference flow | calibrated scale records, cutting sheets, yield reconciliation, and disposition records |
+| `cp_freezing_transfer` | `chilling_freezing` | meat entering cooling, frozen meat output, and off-specification frozen meat | cold-process batch, transfer, temperature, time, mass, and rejection records | species; lot; input mass; output mass; reject mass; cooling start and end; freezing start and end; measured product temperature; opening and closing inventory | link calibrated mass records to retained time and temperature records for each represented cold-process lot. sum mass by species; retain actual time and temperature descriptors without imposing a category default | kg; degree Celsius; hour | each freezing lot | complete reporting period including cold-store inventory change | all pre-chilling and freezing equipment in scope | per 1 kg reference flow | calibrated scales and sensors, batch logs, alarm logs, and inventory reconciliation |
+| `cp_packaging_release` | `packaging_frozen_storage` | frozen meat transfer, each packaging component, reference output, and packaged rejects | packing order, material issue, tare, release, dispatch, and frozen-store records | species; lot; product form; input mass; package component identity; component mass; package count; tare; net released mass; reject mass; storage time; release status | measure net product after tare deduction, record every component separately, and reconcile packing and frozen-store inventory. sum component and product masses separately; normalize reference output to exactly 1 kg net meat | kg; package; hour | each packing and release lot | complete reporting period including opening and closing frozen inventory | all final packing, bulk dispatch, frozen storage, and release points in scope | per 1 kg reference flow | material issue records, packaging specifications, scale calibration, release certificates, dispatch records, and stock reconciliation |
+| `cp_water_records` | `all_foreground_processes` | mains water, groundwater withdrawal, and surface-water withdrawal by process | meter, invoice, withdrawal, and submeter records | source identity; meter identity; opening and closing reading; volume; process coverage; reading time; allocation driver; calibration status | read each source meter and submeter, prevent supply-withdrawal duplication, and assign shared volume with a documented causal driver. difference readings by source and process, subtract documented non-production use, then normalize once | m3 | at least each reporting interval and whenever process assignment changes | complete reporting period with opening and closing readings | all meters and withdrawals serving the foreground boundary | per 1 kg reference flow | meter calibration, invoices, permits, logs, and allocation workbook |
+| `cp_utility_records` | `all_foreground_processes` | grid electricity, purchased steam, purchased hot water, natural gas, diesel, and LPG by process | meter, invoice, delivery, tank, boiler, and operational records | carrier identity; supplier; meter or tank identity; measured quantity; unit; supply conditions; heating value; opening and closing inventory; process coverage; allocation driver | collect each carrier separately, reconcile purchases and inventory, and calculate energy only with retained supplier data or measured conditions. sum each carrier separately by process and use a documented causal allocation for shared meters | kWh for electricity; MJ for steam, hot water, and fuels | each meter interval, delivery, or production shift as available | complete reporting period with opening and closing inventory | all utility points serving each foreground process | per 1 kg reference flow | calibration, invoices, delivery notes, supplier heating values, meter logs, and allocation workbook |
+| `cp_refrigerant_records` | `cold_chain_processes` | R-717, HFC-134a, and R-404A make-up plus ammonia, HFC-134a, HFC-125, and HFC-143a emissions | refrigerant purchase, service, charge, recovery, leak, and inventory records | equipment; process served; refrigerant product; chemical composition; opening charge; additions; removals; recovered mass; closing charge; leak event; service date; technician | close an equipment-level mass balance, retain actual blend composition, and assign make-up and emitted species separately to the cold process served. sum by refrigerant product, emitted chemical species, equipment, and process without double counting recovered material | kg | each service or leak event and at reporting-period boundaries | complete reporting period with opening and closing charge | all refrigeration equipment serving pre-chilling, freezing, and frozen storage | per 1 kg reference flow | purchase invoices, service logs, leak tests, recovery tickets, composition specification, and signed balance |
+| `cp_cleaning_chemical_records` | `sanitation_wastewater` | each cleaning, disinfection, and wastewater-treatment chemical | chemical issue, purchase, formulation, concentration, and use records | chemical identity; supplier; commercial-product mass; active concentration; batch; use point; date; opening and closing inventory; returned mass | record each commercial chemical separately and reconcile issued mass with inventory and returns. sum by single chemical identity and use point before process assignment and normalization | kg | each issue or preparation batch | complete reporting period with opening and closing stock | all cleaning, disinfection, and conditional on-site treatment points | per 1 kg reference flow | safety data sheet, purchase invoice, issue log, concentration record, and stock reconciliation |
+| `cp_waste_records` | `all_foreground_processes` | each species-specific or material-specific waste stream and destination | weighing, rejection, container, transfer, recovery, and treatment records | row identity; species or material; lot; mass; container tare; quality status; destination; carrier; treatment route; transfer date; document number | weigh each stream separately, deduct tare, and assign its documented destination exactly once. sum by row identity, species or material, and destination; prevent transfer and treatment duplication | kg | each waste transfer or production lot | complete reporting period | all waste generation and dispatch points within the foreground boundary | per 1 kg reference flow | calibrated scale, rejection record, transfer note, treatment receipt, and destination reconciliation |
+| `cp_wastewater_records` | `sanitation_wastewater` | ordinary-strength wastewater, high-strength wastewater, sludge, screen residue, separated fat, and direct water pollutants | flowmeter, sampling, laboratory, sludge, screening, grease-separation, sewer-transfer, and discharge records | stream identity; destination; discharge status; volume; sampling point; sampling time; sampling method; concentration; analyte; unit; sludge mass; residue mass; species identity for separated fat | meter segregated wastewater, use representative measured concentrations, weigh solids, and distinguish sewer transfer from direct environmental discharge. calculate each pollutant separately from compatible volume and concentration records; report direct emissions only for direct discharge | m3; kg; concentration unit retained | continuous or each discharge interval for flow and according to the documented representative sampling plan for concentration | complete reporting period including bypasses and abnormal events | all wastewater collection, treatment, sewer-transfer, and direct-discharge points in scope | per 1 kg reference flow | meter calibration, sampling plan, chain of custody, accredited or documented laboratory results, discharge permit, and mass reconciliation |
+| `cp_direct_air_emissions` | `all_foreground_processes` | each direct combustion substance emitted to air by process | fuel, equipment, stack-test, continuous-monitoring, operating-hour, and verified-factor records | process served; equipment; fuel identity; fuel quantity; operating time; substance; measured concentration or verified factor; exhaust flow; test period; unit | use direct measurement where representative; otherwise calculate each substance separately from collected fuel or activity data and a retained verified factor. sum each chemical species by process and equipment; do not merge NO with NO2 or fine with coarse particulate matter | kg | each representative test or monitoring interval and each fuel-reporting interval | complete reporting period including abnormal operation | all on-site combustion equipment serving the foreground processes | per 1 kg reference flow | calibration, test report, monitoring log, fuel record, verified factor source, and calculation workbook |
 
 ### Calculation Rules
 

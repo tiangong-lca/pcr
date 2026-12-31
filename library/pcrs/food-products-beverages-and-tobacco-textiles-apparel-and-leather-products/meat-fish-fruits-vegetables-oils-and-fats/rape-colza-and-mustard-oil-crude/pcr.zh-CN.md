@@ -37,11 +37,11 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 | How much | 1 kg |
 | How well | 已申报产品身份、种子种类、适用时的低芥酸或 canola 声明、提取路线、粗油调质状态、质量基准和工厂门口状态；排除精炼油 |
 | How long or cycle | 一个生产批次，或归一化为 1 kg 合格粗油输出的有记录报告期生产混合 |
-| reference_flow_link | 由油厂或提取厂门口申报的 1 kg 参考产品流实现功能单位 |
+| reference_flow_link | `reference_crude_oil_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 油菜籽油、芥子油、粗油 `092932e3-7b6d-430d-b6e5-722b8f4e1c6d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 | 必需限定信息 | 种子种类；适用时的低芥酸或 canola 状态；提取路线；适用时所用溶剂；粗油澄清/脱胶状态；按接收状态或干物质计量基准；水分和挥发物基准；工厂及地理范围；报告期；分配方法和共产品 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　由油厂或提取厂门口申报的 1 kg 参考产品流实现功能单位
 
 ## 4. 计量与单位规则
 
@@ -98,13 +100,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 记录跨越油厂边界的每一股油菜籽、芥菜籽或芥末籽流。在质量检查前保留种类、供应商、来源、水分、杂质和质量基准，不得合并不同种子流。
 
+原始记录基准　每 kg 交付提取的预处理种子，随后归一化为 1 kg 参考粗油。
+
 - 选定流：合格油菜籽/芥菜籽使用 油菜籽或秋葵籽 `be87e81e-303f-4607-a1f5-0cb5ef2d8f74`；芥末籽路线须解析匹配的公开芥末籽产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测入厂合格种子质量，仅按有记录的地磅修正调整，并按申报质量基准报告
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 交付提取的预处理种子，随后归一化为 1 kg 参考粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_receipts`
 - 来源：`codex-cxs-210-named-vegetable-oils`; `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -113,13 +117,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 记录输送、清理、干燥、破碎、调质、脱壳、轧胚或压榨准备所用的计量或分配电力，以及每种热能载体。
 
+原始记录基准　每 kg 交付提取的预处理种子。
+
 - 选定流：与发票和仪表一致的场址特定外购电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：仪表计量用量，或从共用仪表向本过程明确记录的分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 交付提取的预处理种子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -134,13 +140,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 记录去除杂质和路线特定壳组分后的预处理种子质量。该流为前景内部转移，须与种子投入、移出物料、水分变化和记录损失核对。
 
+原始记录基准　每 kg 交付提取的预处理种子。
+
 - 选定流：内部预处理油菜籽/芥菜籽/芥末籽中间体
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或根据合格种子、移出物料及实测水分变化计算的物料衡算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 交付提取的预处理种子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_seed_receipts`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -151,13 +159,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 按实际去向记录杂质、被拒种子及路线特定分离物料。出售或作为共产品使用的物料必须归为产品流，而非废物流。
 
+原始记录基准　每 kg 交付提取的预处理种子。
+
 - 选定流：按组成和处置路线选择的场址特定种子清理残余物或被拒种子废物流
 - 流属性/单位：Mass / kg
 - 数量规则：按去向称重或以其他方式实测的出厂数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 交付提取的预处理种子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_outputs`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -168,13 +178,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 在排放跨越环境边界时，记录接收、输送、清理、干燥、破碎、脱壳和轧胚的实测或许可颗粒物排放。场址记录可得时，不得以 AP-42 因子代替工厂测量。
 
+原始记录基准　每 kg 交付提取的预处理种子。
+
 - 选定流：申报环境区室的场址特定颗粒物排放流
 - 流属性/单位：Mass / kg
 - 数量规则：烟囱或无组织排放测量、许可清单或已披露的场址模型，并报告方法和控制装置
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 交付提取的预处理种子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_wastewater`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -189,13 +201,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 以相同批次身份、质量基准和数量记录内部预处理种子转移。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：内部预处理油菜籽/芥菜籽/芥末籽中间体
 - 流属性/单位：Mass / kg
 - 数量规则：等于所关联批次或报告期衡算中的 `prepared_seed_output`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_seed_receipts`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -204,13 +218,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 记录压榨机、提取器、蒸发器、脱溶器、冷凝器、泵、干燥器及溶剂回收设备所用电力，以及每种燃料、蒸汽或热载体。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：与发票和仪表一致的场址特定外购电力及热能载体
 - 流属性/单位：Energy / kWh 或 MJ
 - 数量规则：仪表计量用量，或共用公用工程向提取过程的有记录分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`; `eu-pef-2021-2279`
@@ -219,13 +235,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 仅在溶剂萃取路线纳入本行。选择实际溶剂产品流；采购物料已知时不得以通用有机溶剂 UUID 替代。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：场址特定提取溶剂产品流；工厂记录识别为己烷时通常为己烷
 - 流属性/单位：Mass / kg 或 Volume / L，并与溶剂衡算保持一致
 - 数量规则：采购量加期初库存减期末库存，并修正转移量及从衡算边界外返回的回收溶剂
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -240,13 +258,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 记录压榨和/或脱溶后、最终工厂门口澄清或散装储存调整前的粗油。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：油菜籽油、芥子油、粗油 `092932e3-7b6d-430d-b6e5-722b8f4e1c6d`
 - 流属性/单位：Mass / kg
 - 数量规则：转移至粗油澄清或储存的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_outputs`
 - 来源：`codex-cxs-210-named-vegetable-oils`; `us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -255,13 +275,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 分别记录每种可销售粕、压榨饼、壳或其他共产品的实际身份、组成基准、质量和去向。不得用大豆粕流表示油菜籽/芥菜籽/芥末籽粕。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：根据前景输出身份解析的路线及原料特定粕、压榨饼或壳产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按共产品和去向称量的出厂或内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_outputs`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`; `eu-pef-2021-2279`
@@ -272,13 +294,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 按处理去向记录废过滤材料、未回收污泥、受污染吸附物、规格外物料和其他废物。作为产品回收的物料或循环溶剂不属于废物流。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：按组成和处理路线选择的场址特定废物流
 - 流属性/单位：Mass / kg
 - 数量规则：称重发运、废物联单或库存变化衡算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_outputs`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -289,13 +313,15 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 仅在使用溶剂时纳入本行。通过封闭溶剂衡算计算损失，并与可用的实测或许可空气排放、废水夹带以及产品或共产品残留相核对。
 
+原始记录基准　每 kg 回收的粗油中间体。
+
 - 选定流：申报环境区室的实际空气排放溶剂
 - 流属性/单位：Mass / kg
 - 数量规则：封闭溶剂衡算，优先采用实测排放，并单独记录所有非空气去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 回收的粗油中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`us-epa-ap42-9-11-1-vegetable-oil-processing`
@@ -315,7 +341,7 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 - 数量规则：实测关联转移量加单独计量的合格外购粗油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格粗油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_outputs`
@@ -330,7 +356,7 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 - 数量规则：按公用工程或助剂计量、采购或库存衡算的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格粗油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_utilities`
@@ -346,12 +372,14 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 本行为参考输出。产品必须仍为粗油，且不得包含碱炼、脱色、脱臭或其他下游精炼工序。
 
+产出计量　归一化后恰好 1 kg；保留实测未归一化输出和申报质量基准。
+
 - 选定流：油菜籽油、芥子油、粗油 `092932e3-7b6d-430d-b6e5-722b8f4e1c6d`
 - 流属性/单位：Mass / kg
-- 数量规则：归一化后恰好 1 kg；保留实测未归一化输出和申报质量基准
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_material_outputs`
@@ -368,7 +396,7 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 - 数量规则：称重发运、废水表、联单或有记录的衡算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格粗油输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_wastewater`
@@ -390,11 +418,11 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_receipts` | `seed_receiving_preparation` | 种子投入和预处理种子转移 | 地磅、进厂检验、水分测试和批次记录 | date; batch_id; supplier; origin; seed species/type; low-erucic/canola claim; gross_mass; tare_mass; accepted_mass; moisture; foreign_matter; rejected_mass; mass_basis | 经校准地磅和有记录的取样/测试方法 | kg; % | 每次交付或每批 | 完整报告期，通常为连续 12 个月或完整季节性生产期 | 每个设施和纳入的进料线 | 按种子类型和批次汇总合格质量；水分基准换算单独保留 | 校准记录；实验室方法；与供应商发票及库存移动核对 |
-| `cp_energy_utilities` | all | 电力、燃料、蒸汽、热、水、惰性气体和加工助剂 | 仪表、发票、储罐液位或库存记录 | timestamp; meter_id; opening; closing; purchases; stock_change; carrier; unit; process_assignment; allocation_key | 优先使用校准分表，否则采用有记录的全厂总量分配 | kWh; MJ; kg; L; m3 | 仪表间隔及月度结算 | 与产品输出相同期间 | 每个设施和公用工程系统 | 汇总直接仪表；共用用量仅按有记录的因果键分配 | 仪表校准；发票；库存核对；分配工作表 |
-| `cp_material_outputs` | all | 粗油、预处理种子、粕/饼、壳、残余物及其他输出 | 磅单、生产日志、罐计量、发运或库存记录 | date; batch_id; material_identity; product_or_waste; gross_mass; tare_mass; moisture_or_volatiles; destination; opening_stock; closing_stock | 校准秤或罐计量；体积换算时使用有记录的密度 | kg; L; m3; % | 每批或每次转移及月度结算 | 完整报告期 | 每个纳入过程和储存位置 | 按身份及去向汇总；核对转移与库存变化；报告期关闭后再归一化 | 校准；交付/联单记录；库存核对；产品检测证书 |
-| `cp_solvent_balance` | `oil_extraction_recovery` | 溶剂补充、回收、库存、夹带、废水和空气损失 | 采购、储罐、回收仪表、实验室、排放和废水记录 | solvent_identity; purchases; opening_stock; closing_stock; recovered_internal; offsite_transfer; oil_carryover; meal_carryover; wastewater_load; measured_air_release; density; unit | 使用一致单位进行封闭质量衡算，并与实测排放及排水数据核对 | kg 或 L | 日或批次记录，月度闭合 | 整个溶剂路线报告期 | 包括储罐和回收在内的完整溶剂系统 | 输入减库存、输出、回收转移和非空气去向等于残余损失；解释不平衡 | 罐体校准；发票；实验室测试；排放和排水报告；签署的衡算复核 |
-| `cp_emissions_wastewater` | all | 颗粒物、溶剂、废水和处理残余物 | 烟囱/无组织测试、许可清单、废水表/样品及废物联单 | source; substance; compartment; concentration; flow_rate; duration; volume; treatment; destination; method; detection_limit | 场址测量或已披露的监管计算 | kg; m3 | 按监测计划及每次发运 | 与生产相同期间 | 每个纳入排放点和排口 | 按运行时间积分实测负荷；没有记录不得扣除处理或回收 | 认可测试或方法引用；许可报告；联单；检出限处理 |
+| `cp_seed_receipts` | `seed_receiving_preparation` | 种子投入和预处理种子转移 | 地磅、进厂检验、水分测试和批次记录 | date; batch_id; supplier; origin; seed species/type; low-erucic/canola claim; gross_mass; tare_mass; accepted_mass; moisture; foreign_matter; rejected_mass; mass_basis | 经校准地磅和有记录的取样/测试方法。按种子类型和批次汇总合格质量；水分基准换算单独保留 | kg; % | 每次交付或每批 | 完整报告期，通常为连续 12 个月或完整季节性生产期 | 每个设施和纳入的进料线 | 每 1 kg 参考流 | 校准记录；实验室方法；与供应商发票及库存移动核对 |
+| `cp_energy_utilities` | all | 电力、燃料、蒸汽、热、水、惰性气体和加工助剂 | 仪表、发票、储罐液位或库存记录 | timestamp; meter_id; opening; closing; purchases; stock_change; carrier; unit; process_assignment; allocation_key | 优先使用校准分表，否则采用有记录的全厂总量分配。汇总直接仪表；共用用量仅按有记录的因果键分配 | kWh; MJ; kg; L; m3 | 仪表间隔及月度结算 | 与产品输出相同期间 | 每个设施和公用工程系统 | 每 1 kg 参考流 | 仪表校准；发票；库存核对；分配工作表 |
+| `cp_material_outputs` | all | 粗油、预处理种子、粕/饼、壳、残余物及其他输出 | 磅单、生产日志、罐计量、发运或库存记录 | date; batch_id; material_identity; product_or_waste; gross_mass; tare_mass; moisture_or_volatiles; destination; opening_stock; closing_stock | 校准秤或罐计量；体积换算时使用有记录的密度。按身份及去向汇总；核对转移与库存变化；报告期关闭后再归一化 | kg; L; m3; % | 每批或每次转移及月度结算 | 完整报告期 | 每个纳入过程和储存位置 | 每 1 kg 参考流 | 校准；交付/联单记录；库存核对；产品检测证书 |
+| `cp_solvent_balance` | `oil_extraction_recovery` | 溶剂补充、回收、库存、夹带、废水和空气损失 | 采购、储罐、回收仪表、实验室、排放和废水记录 | solvent_identity; purchases; opening_stock; closing_stock; recovered_internal; offsite_transfer; oil_carryover; meal_carryover; wastewater_load; measured_air_release; density; unit | 使用一致单位进行封闭质量衡算，并与实测排放及排水数据核对。输入减库存、输出、回收转移和非空气去向等于残余损失；解释不平衡 | kg 或 L | 日或批次记录，月度闭合 | 整个溶剂路线报告期 | 包括储罐和回收在内的完整溶剂系统 | 每 1 kg 参考流 | 罐体校准；发票；实验室测试；排放和排水报告；签署的衡算复核 |
+| `cp_emissions_wastewater` | all | 颗粒物、溶剂、废水和处理残余物 | 烟囱/无组织测试、许可清单、废水表/样品及废物联单 | source; substance; compartment; concentration; flow_rate; duration; volume; treatment; destination; method; detection_limit | 场址测量或已披露的监管计算。按运行时间积分实测负荷；没有记录不得扣除处理或回收 | kg; m3 | 按监测计划及每次发运 | 与生产相同期间 | 每个纳入排放点和排口 | 每 1 kg 参考流 | 认可测试或方法引用；许可报告；联单；检出限处理 |
 
 ### 计算规则
 
@@ -405,6 +433,7 @@ Codex CXS 210-1999 界定了相关芥末籽油和油菜籽油的植物来源，�
 | `calc_stock_change` | 储存的种子、溶剂、粗油、共产品和废物 | consumed_or_produced = 实测转移量并按统一截点的期初库存减期末库存调整 | purchases/transfers; opening stock; closing stock; measurement basis | 闭合期间物料量 | eu-pef-2021-2279 |
 | `calc_solvent_loss` | 溶剂路线 | residual solvent loss = solvent inputs + opening stock - closing stock - recovered/offsite solvent - 油、粕、废水和其他去向的量化夹带；与实测空气排放比较并披露不平衡 | 所有 `cp_solvent_balance` 字段 | 每 kg 粗油的溶剂损失和核对差额 | us-epa-ap42-9-11-1-vegetable-oil-processing |
 | `calc_allocation_fraction` | 多输出过程 | allocation_fraction_i = 共产品 i 的所选分配基准 / 全部共产品相同基准之和 | co-product outputs; physical relationship data or representative values/prices | 每个共产品的分配比例；总计 = 1.000 | eu-pef-2021-2279; ilcd-format-1-1-process |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

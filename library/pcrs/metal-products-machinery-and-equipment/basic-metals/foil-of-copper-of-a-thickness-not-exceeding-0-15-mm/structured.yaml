@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net delivered foil product, excluding packaging and any detachable carrier"
   how_well: "Declared route, thickness, areal mass, copper grade or purity, surface state, annealing or temper, coating state, and delivery-roll condition"
   how_long_or_cycle: "One completed production reporting period; no service-life function is assigned"
-  reference_flow_link: "Producer-gate output of slitting_inspection_packaging"
+  reference_flow_link: "reference_copper_foil"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -53,7 +53,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link technology-, geography-, and period-appropriate upstream datasets for all material and energy inputs; identify recycled-content claims and copper-scrap preparation boundaries"
   disclosure: "Declare route, site geography, reporting period, feed states, included upstream stages, electricity and fuel supply, on-site utilities, treatment/coating scope, internal recycling loops, external scrap destinations, and excluded operations"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Copper foil"
     uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
@@ -165,14 +165,14 @@ process_inventory:
           name: "Select one Tiangong product flow for each actual copper-bearing feed state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every copper-bearing feed crossing the process boundary, such as refined copper, prepared copper scrap, anode, copper salt, or purchased electrolyte, without treating unlike feed states as interchangeable."
+          description: "Record every copper-bearing feed crossing the process boundary, such as refined copper, prepared copper scrap, anode, copper salt, or purchased electrolyte, without treating unlike feed states as interchangeable. Source basis — per measured unfinished ED foil output."
           amount:
             expression: "Metered, weighed, or inventory-reconciled dry mass entering ED foil formation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished ED foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ed_materials
@@ -183,14 +183,14 @@ process_inventory:
           name: "Select the geography- and period-matched electricity supply flow"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for rectification, circulation, filtration, foil stripping, ventilation, and directly supporting equipment; allocate only shared-meter consumption under section 7."
+          description: "Record metered electricity for rectification, circulation, filtration, foil stripping, ventilation, and directly supporting equipment; allocate only shared-meter consumption under section 7. Source basis — per measured unfinished ED foil output."
           amount:
             expression: "Metered electricity attributable to ED foil formation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished ED foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ed_energy
@@ -201,14 +201,14 @@ process_inventory:
           name: "Select a substance- and supply-specific Tiangong product flow for each consumed material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Create a separate product-flow row in the data package for each consumed acid, copper salt, additive, process-water supply, filter medium, or other material; this card defines their common collection rule and is not permission to aggregate unlike substances."
+          description: "Create a separate product-flow row in the data package for each consumed acid, copper salt, additive, process-water supply, filter medium, or other material; this card defines their common collection rule and is not permission to aggregate unlike substances. Source basis — per measured unfinished ED foil output."
           amount:
             expression: "Purchased quantity plus opening inventory minus closing inventory, corrected for transfers and returns"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished ED foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_ed_materials
@@ -227,14 +227,14 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass / kg"
-          description: "Record measured ED foil transferred to finishing or final conversion, before counting it as accepted reference product."
+          description: "Record measured ED foil transferred to finishing or final conversion, before counting it as accepted reference product. Source basis — ED formation process output."
           amount:
             expression: "Weighed or mass-balance-reconciled transfer mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "ED formation process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ed_output
@@ -246,14 +246,14 @@ process_inventory:
           name: "Select a waste or product flow matching the documented residue state and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record each copper-bearing residue by measured mass and destination, distinguishing internal electrolyte return, internal remelting, external recycling, and disposal."
+          description: "Record each copper-bearing residue by measured mass and destination, distinguishing internal electrolyte return, internal remelting, external recycling, and disposal. Source basis — per measured unfinished ED foil output."
           amount:
             expression: "Measured mass by residue class and destination; do not net internal or external recovery against energy use"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished ED foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_ed_output
@@ -265,14 +265,14 @@ process_inventory:
           name: "Select one Tiangong elementary flow for each identified released substance and receiving compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Create substance-specific elementary-flow rows for measured or permitted direct air and water releases after on-site treatment; do not represent wastewater sent to an external treatment plant as an elementary flow."
+          description: "Create substance-specific elementary-flow rows for measured or permitted direct air and water releases after on-site treatment; do not represent wastewater sent to an external treatment plant as an elementary flow. Source basis — per measured unfinished ED foil output."
           amount:
             expression: "Validated monitoring result, discharge record, or engineering calculation for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished ED foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_site_releases
@@ -287,14 +287,14 @@ process_inventory:
           name: "Select one Tiangong product flow matching the actual copper feed state and grade"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the actual refined copper, copper alloy, ingot, billet, slab, or strip state entering the foreground route and link all production before that state upstream unless performed on site."
+          description: "Record the actual refined copper, copper alloy, ingot, billet, slab, or strip state entering the foreground route and link all production before that state upstream unless performed on site. Source basis — per measured unfinished rolled foil output."
           amount:
             expression: "Weighed or inventory-reconciled dry mass entering rolling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished rolled foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_rolled_materials
@@ -305,14 +305,14 @@ process_inventory:
           name: "Select a geography-, technology-, and period-matched energy supply flow for each carrier"
           flow_type: "product"
           property_unit: "Energy / kWh, MJ, or carrier-specific physical unit"
-          description: "Create separate data-package rows for electricity and each fuel or purchased-heat carrier used for rolling, intermediate annealing, cleaning, and directly supporting equipment."
+          description: "Create separate data-package rows for electricity and each fuel or purchased-heat carrier used for rolling, intermediate annealing, cleaning, and directly supporting equipment. Source basis — per measured unfinished rolled foil output."
           amount:
             expression: "Metered use or reconciled fuel and purchased-heat records attributable to rolled foil formation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished rolled foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_rolled_energy
@@ -323,14 +323,14 @@ process_inventory:
           name: "Select a substance- and supply-specific Tiangong product flow for each consumed material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Create a separate product-flow row for each consumed lubricant, cleaning agent, process-water supply, roll-treatment material, or other material."
+          description: "Create a separate product-flow row for each consumed lubricant, cleaning agent, process-water supply, roll-treatment material, or other material. Source basis — per measured unfinished rolled foil output."
           amount:
             expression: "Purchased quantity plus opening inventory minus closing inventory, corrected for recovered and returned material"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished rolled foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_rolled_materials
@@ -349,14 +349,14 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass / kg"
-          description: "Record foil transferred from the rolling route to finishing or final conversion, with annealing or temper state at transfer."
+          description: "Record foil transferred from the rolling route to finishing or final conversion, with annealing or temper state at transfer. Source basis — rolled formation process output."
           amount:
             expression: "Weighed or mass-balance-reconciled transfer mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "rolled formation process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_rolled_output
@@ -368,14 +368,14 @@ process_inventory:
           name: "Select a waste or product flow matching each documented waste state and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Create separate rows for copper edge trim and off-spec foil, spent lubricant, treatment sludge, and other wastes; identify measured mass, physical state, and destination."
+          description: "Create separate rows for copper edge trim and off-spec foil, spent lubricant, treatment sludge, and other wastes; identify measured mass, physical state, and destination. Source basis — per measured unfinished rolled foil output."
           amount:
             expression: "Measured mass by waste class and destination; do not net recycling receipts against process consumption"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished rolled foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_rolled_output
@@ -387,14 +387,14 @@ process_inventory:
           name: "Select one Tiangong elementary flow for each identified released substance and receiving compartment"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Create substance-specific rows for direct combustion and process releases to air or water after on-site control, using the correct receiving compartment."
+          description: "Create substance-specific rows for direct combustion and process releases to air or water after on-site control, using the correct receiving compartment. Source basis — per measured unfinished rolled foil output."
           amount:
             expression: "Validated monitoring result, fuel-based calculation, discharge record, or engineering calculation for the reporting period"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per measured unfinished rolled foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_site_releases
@@ -411,14 +411,14 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass / kg"
-          description: "Record the route-specific unfinished foil entering annealing, tempering, roughening, passivation, adhesion treatment, coating, washing, or drying."
+          description: "Record the route-specific unfinished foil entering annealing, tempering, roughening, passivation, adhesion treatment, coating, washing, or drying. Source basis — per measured finished foil output."
           amount:
             expression: "Weighed or mass-balance-reconciled transfer mass, separated by ED and rolled route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per measured finished foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -429,14 +429,14 @@ process_inventory:
           name: "Select a supply-specific Tiangong product flow for each actual energy or material input"
           flow_type: "product"
           property_unit: "Energy or Mass / carrier-appropriate unit"
-          description: "Create separate data-package rows for electricity, fuels or heat, water, every surface-treatment chemical, and every coating constituent. Record zero coating input only for a verified uncoated product."
+          description: "Create separate data-package rows for electricity, fuels or heat, water, every surface-treatment chemical, and every coating constituent. Record zero coating input only for a verified uncoated product. Source basis — per measured finished foil output."
           amount:
             expression: "Metered energy and material issue or inventory-reconciled consumption for each finishing operation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per measured finished foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -455,14 +455,14 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass / kg"
-          description: "Record the foil mass and product specification after finishing, including side-specific surface state, annealing or temper, and coating state."
+          description: "Record the foil mass and product specification after finishing, including side-specific surface state, annealing or temper, and coating state. Source basis — finishing process output."
           amount:
             expression: "Measured transfer mass reconciled with treatment and coating additions and finishing losses"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "finishing process output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_finishing_records
@@ -474,14 +474,14 @@ process_inventory:
           name: "Select a waste flow matching each documented waste state and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Create separate rows for spent baths, wastewater sent to external treatment, sludge, filters, and copper-bearing finishing residues, recording destination and any internal recovery."
+          description: "Create separate rows for spent baths, wastewater sent to external treatment, sludge, filters, and copper-bearing finishing residues, recording destination and any internal recovery. Source basis — per measured finished foil output."
           amount:
             expression: "Measured or inventory-reconciled mass by waste class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per measured finished foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_finishing_records
@@ -500,14 +500,14 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass / kg"
-          description: "Record route- and product-specific foil transferred to slitting and final inspection."
+          description: "Record route- and product-specific foil transferred to slitting and final inspection. Source basis — per accepted foil output."
           amount:
             expression: "Measured transfer mass before slitting and final inspection"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per accepted foil output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_final_conversion
@@ -518,13 +518,13 @@ process_inventory:
           name: "Select a supply-specific Tiangong product flow for each actual energy or packaging input"
           flow_type: "product"
           property_unit: "Energy or Mass / carrier-appropriate unit"
-          description: "Create separate rows for electricity and each packaging material. Packaging is inventoried but excluded from the reference-product mass."
+          description: "Create separate rows for electricity and each packaging material. Packaging is inventoried but excluded from the reference-product mass. Source basis — per 1,000 kg accepted foil output."
           amount:
             expression: "Metered electricity and measured or purchased packaging consumption attributable to accepted product"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted foil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -544,13 +544,13 @@ process_inventory:
           flow_ref:
             uuid: "e41f89ae-d52b-49e7-a9ad-5977e2b1314f"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the reference product after inspection, with packaging and detachable carrier excluded from its mass."
+          description: "This is the reference product after inspection, with packaging and detachable carrier excluded from its mass. Output measurement — Fixed normalization to 1,000 kg of accepted product; scale collected inventory from measured accepted mass."
           amount:
-            expression: "Fixed normalization to 1,000 kg of accepted product; scale collected inventory from measured accepted mass"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "generic"
             basis:
-              text: "1,000 kg reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -562,13 +562,13 @@ process_inventory:
           name: "Select a waste or product flow matching each documented copper scrap state and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record copper-bearing edge trim, rejected rolls or sheets, and destructive samples by measured mass and actual internal return, external recycling, or disposal destination."
+          description: "Record copper-bearing edge trim, rejected rolls or sheets, and destructive samples by measured mass and actual internal return, external recycling, or disposal destination. Source basis — per 1,000 kg accepted foil output."
           amount:
             expression: "Measured mass by scrap class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted foil output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -610,108 +610,108 @@ dataset_production:
       flow_role: "Copper feed, electrolyte, water, and auxiliaries"
       record_type: "purchase, issue, stock, return, and transfer records"
       raw_fields: "material identity; grade; opening stock; purchases; closing stock; returns; transfer mass; moisture basis"
-      collection_method: "reconcile enterprise records to ED production and retain substance-level rows"
+      collection_method: "reconcile enterprise records to ED production and retain substance-level rows. sum net consumption by material and normalize to unfinished ED output"
       unit: "kg or material-specific unit"
       frequency: "batch or monthly, reconciled for the reporting period"
       temporal_coverage: "same representative period as ED output"
       site_scope: "each ED production site"
-      aggregation_rule: "sum net consumption by material and normalize to unfinished ED output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoices, stock reconciliation, batch tickets, and material certificates"
     - protocol_id: cp_ed_energy
       process_id: "ed_foil_formation"
       flow_role: "ED electricity"
       record_type: "meter and production-log records"
       raw_fields: "meter start/end; submeter use; operating hours; production mass; electricity supplier and mix period"
-      collection_method: "use dedicated meters; otherwise apply the disclosed shared-utility rule"
+      collection_method: "use dedicated meters; otherwise apply the disclosed shared-utility rule. sum attributable electricity and normalize to unfinished ED output"
       unit: "kWh"
       frequency: "continuous or shift record, monthly reconciliation"
       temporal_coverage: "same representative period as ED output"
       site_scope: "each ED production site"
-      aggregation_rule: "sum attributable electricity and normalize to unfinished ED output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meter records and reconciliation"
     - protocol_id: cp_ed_output
       process_id: "ed_foil_formation"
       flow_role: "Unfinished foil and copper residues"
       record_type: "scale, batch, transfer, and disposition records"
       raw_fields: "gross mass; tare; net mass; lot; route; accepted transfer; residue class; destination"
-      collection_method: "reconcile input, transfer, inventory change, and residues"
+      collection_method: "reconcile input, transfer, inventory change, and residues. sum dry net mass by output and destination"
       unit: "kg"
       frequency: "each lot, monthly reconciliation"
       temporal_coverage: "same representative period as ED inputs"
       site_scope: "each ED production site"
-      aggregation_rule: "sum dry net mass by output and destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, batch record, and mass-balance sign-off"
     - protocol_id: cp_rolled_materials
       process_id: "rolled_foil_formation"
       flow_role: "Copper feed, lubricants, water, and consumables"
       record_type: "purchase, issue, stock, return, and transfer records"
       raw_fields: "material identity; grade; opening stock; purchases; closing stock; recovered amount; return; transfer mass"
-      collection_method: "reconcile material records to rolling production"
+      collection_method: "reconcile material records to rolling production. sum net consumption by material and normalize to unfinished rolled output"
       unit: "kg or material-specific unit"
       frequency: "batch or monthly, reconciled for the reporting period"
       temporal_coverage: "same representative period as rolled output"
       site_scope: "each rolling site"
-      aggregation_rule: "sum net consumption by material and normalize to unfinished rolled output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoices, stock reconciliation, batch tickets, and material certificates"
     - protocol_id: cp_rolled_energy
       process_id: "rolled_foil_formation"
       flow_role: "Rolling electricity, fuel, and purchased heat"
       record_type: "meter, fuel invoice, tank, and production-log records"
       raw_fields: "energy carrier; meter start/end; purchased amount; stock change; lower heating value when used; operating hours; output mass"
-      collection_method: "meter each carrier; reconcile fuel stock and invoices; separate on-site combustion from purchased energy"
+      collection_method: "meter each carrier; reconcile fuel stock and invoices; separate on-site combustion from purchased energy. sum attributable carrier use and normalize to unfinished rolled output"
       unit: "kWh, MJ, or carrier-specific unit"
       frequency: "continuous or shift record, monthly reconciliation"
       temporal_coverage: "same representative period as rolled output"
       site_scope: "each rolling site"
-      aggregation_rule: "sum attributable carrier use and normalize to unfinished rolled output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration, invoices, tank reconciliation, and calculation sheet"
     - protocol_id: cp_rolled_output
       process_id: "rolled_foil_formation"
       flow_role: "Unfinished foil, copper scrap, and other waste"
       record_type: "scale, batch, transfer, and disposition records"
       raw_fields: "gross mass; tare; net mass; lot; temper; accepted transfer; waste class; destination"
-      collection_method: "reconcile input, output, work-in-progress change, and wastes"
+      collection_method: "reconcile input, output, work-in-progress change, and wastes. sum dry net mass by output and destination"
       unit: "kg"
       frequency: "each lot, monthly reconciliation"
       temporal_coverage: "same representative period as rolled inputs"
       site_scope: "each rolling site"
-      aggregation_rule: "sum dry net mass by output and destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration, batch record, and mass-balance sign-off"
     - protocol_id: cp_finishing_records
       process_id: "surface_thermal_finishing"
       flow_role: "Foil, energy, treatment and coating inputs, finished transfer, and wastes"
       record_type: "meter, batch recipe, issue, stock, scale, and disposition records"
       raw_fields: "route; lot; input/output mass; energy carrier; material identity; coating issue and recovery; bath make-up; waste class; destination"
-      collection_method: "reconcile each finishing line and product family without averaging coated and uncoated products"
+      collection_method: "reconcile each finishing line and product family without averaging coated and uncoated products. aggregate only products with the same declared treatment/coating system; normalize to finished transfer"
       unit: "kg, kWh, MJ, or carrier-specific unit"
       frequency: "each batch or lot, monthly reconciliation"
       temporal_coverage: "same representative period as finished output"
       site_scope: "each finishing site and line"
-      aggregation_rule: "aggregate only products with the same declared treatment/coating system; normalize to finished transfer"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "batch recipes, meter and scale calibration, chemical analysis, and stock reconciliation"
     - protocol_id: cp_final_conversion
       process_id: "slitting_inspection_packaging"
       flow_role: "Input foil, energy, packaging, accepted foil, trim, rejects, and samples"
       record_type: "meter, slitting plan, scale, inspection, packaging, and disposition records"
       raw_fields: "route; lot; input mass; accepted mass; width; length/area; thickness; areal mass; trim; reject; sample; packaging mass; destination"
-      collection_method: "reconcile each product lot through final inspection and packaging"
+      collection_method: "reconcile each product lot through final inspection and packaging. sum accepted mass by declared product and route; separately sum scrap and packaging"
       unit: "kg, m2, µm, kWh, and material-specific unit"
       frequency: "each lot, monthly reconciliation"
       temporal_coverage: "same representative period as product output"
       site_scope: "each final-conversion site"
-      aggregation_rule: "sum accepted mass by declared product and route; separately sum scrap and packaging"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale and gauge calibration, inspection certificate, and disposition record"
     - protocol_id: cp_site_releases
       process_id: "all_applicable_processes"
       flow_role: "Direct air and water releases"
       record_type: "continuous monitoring, periodic sampling, permit report, fuel analysis, and discharge records"
       raw_fields: "substance; compartment; concentration; flow or volume; duration; fuel quantity; emission factor source; treatment stage"
-      collection_method: "calculate substance mass from validated measurements or documented engineering method"
+      collection_method: "calculate substance mass from validated measurements or documented engineering method. sum by substance and receiving compartment, then allocate by causal driver"
       unit: "kg or measurement-specific unit"
       frequency: "as monitored or sampled, reconciled for the reporting period"
       temporal_coverage: "same representative period as production"
       site_scope: "each reporting site and discharge point"
-      aggregation_rule: "sum by substance and receiving compartment, then allocate by causal driver"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "laboratory accreditation, instrument calibration, permit return, and signed calculation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -755,6 +755,15 @@ dataset_production:
       output: "kg/m2 by coating constituent"
       source_ids:
         - ipc-4562b-toc
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_temporal
       applies_to: "all foreground data"
@@ -861,19 +870,19 @@ data_sources:
     used_for: "Rolled-route repeated rolling and annealing, multi-pass thickness control, roughening/plating, anti-oxidation treatment, and separation of foil from bonded composites"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:3dbb36b7a9c149281ce0b67eceaf2ff0284d36bb0f43acaae7dcf9b5b3afb9c9"
+  source_sha256: "sha256:99c4d3369dab6962f31b7318e0ceaec820f63b9a50b2757e82f520b7a3cebf0a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6516"
+    - unit_id: "normative_6556"
       family: "system_boundary"
       span:
         start:
-          offset: 6516
-          line: 64
+          offset: 6556
+          line: 66
           column: 1
         end:
-          offset: 10017
-          line: 86
+          offset: 10057
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\nThe dataset is cradle-to-producer-gate when upstream datasets are linked for purchased refined copper, copper scrap, copper chemicals, energy, water, treatment chemicals, packaging, and other supplied inputs. The foreground boundary begins at factory receipt of the declared copper-bearing feed and ends after slitting, inspection, and packaging of conforming foil. Route-specific formation, thermal treatment, surface treatment or roughening, coating when present, utilities, emission control, wastewater treatment, scrap handling, and on-site recycling are included when performed by the reporting organization.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | The physical and commercial state of each copper-bearing feed at the reporting-site receiving gate, including refined copper, copper scrap, anode or solution input, billet, strip, or other intermediate |\n| starting_condition_role | Foreground manufacturing starts at receipt; all earlier extraction, smelting, refining, scrap preparation, and transport burdens are linked as upstream datasets unless physically performed within the reporting boundary |\n| product_classification_scope | CPC 3.0 `41515`; ED and rolled foil are route-specific members, not interchangeable default technologies |\n| recursive_input_rule | Purchased foil in CPC 3.0 `41515` is recorded as an input with its own upstream dataset and declared purpose; its manufacture is not recreated inside the same process inventory |\n| upstream_dataset_requirement | Link technology-, geography-, and period-appropriate upstream datasets for all material and energy inputs; identify recycled-content claims and copper-scrap preparation boundaries |\n| disclosure | Declare route, site geography, reporting period, feed states, included upstream stages, electricity and fuel supply, on-site utilities, treatment/coating scope, internal recycling loops, external scrap destinations, and excluded operations |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_separation` | route-specific foreground model | Select at least one formation route. Keep `ed_foil_formation` and `rolled_foil_formation` separate unless a sales-weighted average is the declared product and route shares, energy, yield, and material differences remain transparent. | `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `boundary_treatment_inclusion` | surface-treated, roughened, annealed, or coated foil | Include all treatment, roughening, annealing, passivation, coating, washing, drying, and associated utilities and releases performed before the product gate; declare both sides separately when their states differ. | `ipc-4562b-toc`; `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `boundary_excluded_products` | product identity | Do not apply the dataset to composite copper foil, copper-clad laminate, flexible copper-clad laminate, printed circuit board, electrode laminate, or foil already bonded to a structural substrate or active-material layer. | `unsd-cpc-3-0-explanatory-notes`; `ipc-4562b-toc` |\n| `boundary_resource_and_release_coverage` | all included processes | Account for copper-bearing materials, process chemicals, water, electricity, fuels, direct air emissions, wastewater pollutants, wastes, and copper-bearing residues. Use substance-specific flows rather than an unquantified aggregate where records permit. | `eu-jrc-nfm-bref` |\n\n"
       headings:
@@ -892,12 +901,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6516
-              line: 64
+              offset: 6556
+              line: 66
               column: 1
             end:
-              offset: 6537
-              line: 64
+              offset: 6577
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -912,16 +921,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_27627"
+    - unit_id: "normative_28537"
       family: "allocation"
       span:
         start:
-          offset: 27627
-          line: 448
+          offset: 28537
+          line: 490
           column: 1
         end:
-          offset: 29575
-          line: 458
+          offset: 30485
+          line: 500
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | route, product grade, and finishing operation | Avoid allocation by separately metering ED and rolled routes, products with materially different surface or coating systems, and operations with distinct energy or yield. | `ec-pef-method-2021` |\n| `allocation_shared_utilities` | shared utilities and treatment systems | When subdivision is not feasible, allocate shared energy, water, and treatment by a documented causal driver such as metered use, operating time corrected for load, treated volume and pollutant load, or another verified engineering relationship. Mass allocation is allowed only when no more causal relationship is available. | `ec-pef-method-2021` |\n| `allocation_internal_scrap` | copper returned within the reporting boundary | Model internal scrap return as an internal loop: include collection, preparation, remelting or dissolution, treatment, and energy, but do not create an avoided-primary-copper credit or count the returned mass as a second product. | `ec-pef-method-2021` |\n| `allocation_external_recycling` | copper-bearing material leaving for external recycling | Report the physical scrap or residue output and its destination. The base producer-gate inventory shall not apply an avoided-burden credit; any recycled-content or end-of-life allocation method shall be an explicit downstream scenario with all parameters and no double counting. | `ec-pef-method-2021` |\n| `allocation_multiple_saleable_foils` | joint production of saleable foil grades | Prefer product-level records. If genuinely inseparable burdens remain, use physical mass allocation and disclose it; use economic allocation only with a documented reason and a sensitivity result because price differences can reflect application grade rather than manufacturing causality. | `ec-pef-method-2021` |\n\n"
       headings:
@@ -940,12 +949,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 27627
-              line: 448
+              offset: 28537
+              line: 490
               column: 1
             end:
-              offset: 27667
-              line: 448
+              offset: 28577
+              line: 490
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -960,16 +969,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38861"
+    - unit_id: "normative_40572"
       family: "validation"
       span:
         start:
-          offset: 38861
-          line: 494
+          offset: 40572
+          line: 537
           column: 1
         end:
-          offset: 41207
-          line: 507
+          offset: 42918
+          line: 550
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | reference product | Confirm CPC 3.0 `41515`, measured thickness ≤150 µm, unsupported foil state, and exclusion of composite foil, copper-clad laminate, laminate, board, and electrode laminate. | `unsd-cpc-3-0-explanatory-notes` |\n| `validate_route_scope` | process map and dataset metadata | Confirm that ED and rolled routes are identified and separately inventoried, or that a declared mixed-route product reports route shares and preserves route-specific energy, yield, and treatment data. | `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `validate_reference_flow` | reference flow | Confirm exactly 1,000 kg net accepted foil, excluding packaging and detachable carrier, and verify that all required qualifiers are populated. | `ipc-4562b-toc` |\n| `validate_mass_balance` | each route and final conversion | Verify the copper-bearing mass balance, work-in-progress change, accepted output, all scrap and residue destinations, and any unexplained difference before normalization. | `eu-jrc-nfm-bref` |\n| `validate_energy_yield` | each included process | Confirm that electricity and each thermal-energy carrier are foreground records for the same period as output, and that route yield and final slitting yield are reported without netting scrap-recycling credits. | `eu-jrc-nfm-bref`; `ec-pef-method-2021` |\n| `validate_surface_state` | treated, annealed, or coated foil | Confirm side-specific treatment/roughness, annealing or temper, coating chemistry and retained mass; confirm explicit `uncoated` when no coating is present. | `ipc-4562b-toc`; `fukuda-ed-foil-production`; `jx-rolled-copper-foil-technology` |\n| `validate_release_coverage` | site inventory | Confirm substance-specific direct air and water releases, wastes sent to external treatment, and copper-bearing residues are assigned to the correct flow type and destination. | `eu-jrc-nfm-bref` |\n| `validate_no_category_extrapolation` | published claims and downstream use | Reject any claim that extrapolates a single battery-grade, printed-circuit-grade, ED-only, rolled-only, coated, or uncoated dataset to the full copper-foil category without a supported production-weighted aggregation. | `ipc-4562b-toc`; `ec-pef-method-2021` |\n\n"
       headings:
@@ -988,12 +997,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38861
-              line: 494
+              offset: 40572
+              line: 537
               column: 1
             end:
-              offset: 38883
-              line: 494
+              offset: 40594
+              line: 537
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1012,285 +1021,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 6539
-          line: 66
+          offset: 6579
+          line: 68
           column: 1
         end:
-          offset: 7152
-          line: 66
+          offset: 7192
+          line: 68
           column: 614
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_separation"
       identity_kind: "explicit"
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 8585
-          line: 81
+          offset: 8625
+          line: 83
           column: 1
         end:
-          offset: 8951
-          line: 81
+          offset: 8991
+          line: 83
           column: 367
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_treatment_inclusion"
       identity_kind: "explicit"
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 8952
-          line: 82
+          offset: 8992
+          line: 84
           column: 1
         end:
-          offset: 9340
-          line: 82
+          offset: 9380
+          line: 84
           column: 389
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_excluded_products"
       identity_kind: "explicit"
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 9341
-          line: 83
+          offset: 9381
+          line: 85
           column: 1
         end:
-          offset: 9668
-          line: 83
+          offset: 9708
+          line: 85
           column: 328
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_resource_and_release_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 9669
-          line: 84
+          offset: 9709
+          line: 86
           column: 1
         end:
-          offset: 10015
-          line: 84
+          offset: 10055
+          line: 86
           column: 347
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 27740
-          line: 452
+          offset: 28650
+          line: 494
           column: 1
         end:
-          offset: 28018
-          line: 452
+          offset: 28928
+          line: 494
           column: 279
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 28019
-          line: 453
+          offset: 28929
+          line: 495
           column: 1
         end:
-          offset: 28443
-          line: 453
+          offset: 29353
+          line: 495
           column: 425
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 28444
-          line: 454
+          offset: 29354
+          line: 496
           column: 1
         end:
-          offset: 28778
-          line: 454
+          offset: 29688
+          line: 496
           column: 335
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_external_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 28779
-          line: 455
+          offset: 29689
+          line: 497
           column: 1
         end:
-          offset: 29175
-          line: 455
+          offset: 30085
+          line: 497
           column: 397
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_multiple_saleable_foils"
       identity_kind: "explicit"
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 29176
-          line: 456
+          offset: 30086
+          line: 498
           column: 1
         end:
-          offset: 29573
-          line: 456
+          offset: 30483
+          line: 498
           column: 398
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 38956
-          line: 498
+          offset: 40667
+          line: 541
           column: 1
         end:
-          offset: 39209
-          line: 498
+          offset: 40920
+          line: 541
           column: 254
     - pointer: "/validation_rules/1"
       rule_id: "validate_route_scope"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 39210
-          line: 499
+          offset: 40921
+          line: 542
           column: 1
         end:
-          offset: 39540
-          line: 499
+          offset: 41251
+          line: 542
           column: 331
     - pointer: "/validation_rules/2"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 39541
-          line: 500
+          offset: 41252
+          line: 543
           column: 1
         end:
-          offset: 39750
-          line: 500
+          offset: 41461
+          line: 543
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 39751
-          line: 501
+          offset: 41462
+          line: 544
           column: 1
         end:
-          offset: 40005
-          line: 501
+          offset: 41716
+          line: 544
           column: 255
     - pointer: "/validation_rules/4"
       rule_id: "validate_energy_yield"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40006
-          line: 502
+          offset: 41717
+          line: 545
           column: 1
         end:
-          offset: 40312
-          line: 502
+          offset: 42023
+          line: 545
           column: 307
     - pointer: "/validation_rules/5"
       rule_id: "validate_surface_state"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40313
-          line: 503
+          offset: 42024
+          line: 546
           column: 1
         end:
-          offset: 40619
-          line: 503
+          offset: 42330
+          line: 546
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validate_release_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40620
-          line: 504
+          offset: 42331
+          line: 547
           column: 1
         end:
-          offset: 40866
-          line: 504
+          offset: 42577
+          line: 547
           column: 247
     - pointer: "/validation_rules/7"
       rule_id: "validate_no_category_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 40867
-          line: 505
+          offset: 42578
+          line: 548
           column: 1
         end:
-          offset: 41205
-          line: 505
+          offset: 42916
+          line: 548
           column: 339
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 6516
-          line: 64
+          offset: 6556
+          line: 66
           column: 1
         end:
-          offset: 6537
-          line: 64
+          offset: 6577
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6516"
+      unit_id: "normative_6556"
       source_span:
         start:
-          offset: 7180
-          line: 70
+          offset: 7220
+          line: 72
           column: 1
         end:
-          offset: 8512
-          line: 77
+          offset: 8552
+          line: 79
           column: 257
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_27627"
+      unit_id: "normative_28537"
       source_span:
         start:
-          offset: 27627
-          line: 448
+          offset: 28537
+          line: 490
           column: 1
         end:
-          offset: 27667
-          line: 448
+          offset: 28577
+          line: 490
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38861"
+      unit_id: "normative_40572"
       source_span:
         start:
-          offset: 38861
-          line: 494
+          offset: 40572
+          line: 537
           column: 1
         end:
-          offset: 38883
-          line: 494
+          offset: 40594
+          line: 537
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1299,5 +1308,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:3dbb36b7a9c149281ce0b67eceaf2ff0284d36bb0f43acaae7dcf9b5b3afb9c9"
-  generated_content_sha256: "sha256:f6f98d36a87be18b6d8da0353d8b256e9c63e74f345e376240f1bb0460abaec0"
+    sha256: "sha256:99c4d3369dab6962f31b7318e0ceaec820f63b9a50b2757e82f520b7a3cebf0a"
+  generated_content_sha256: "sha256:f5b1d62124e6d6b58a8bb43143a178246b31f2eacc029d835097058f60646e03"

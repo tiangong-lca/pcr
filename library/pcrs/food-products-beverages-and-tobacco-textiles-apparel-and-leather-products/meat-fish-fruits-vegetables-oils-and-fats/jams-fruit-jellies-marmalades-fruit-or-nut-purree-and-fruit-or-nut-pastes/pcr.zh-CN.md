@@ -42,11 +42,11 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 | How much | 1 kg 可销售净产品，不含包装质量 |
 | How well | 满足已声明的路线特定组成、食品安全放行、质量、保藏和市场规格；只有声明 `cxs_jam_jelly_marmalade` 时才适用 CXS 296-2009 要求 |
 | How long or cycle | 工厂门处一个已放行生产批次；声明保质期及其对包装的依赖属于元数据，但门后储存损失和服务不在本工厂门单位内 |
-| reference_flow_link | 参考流是实现所述工厂门功能所需的已放行产品净质量归一化量 |
+| reference_flow_link | `released_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 工厂门处 1 kg 可销售净产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 果酱、果冻、橘子酱、水果或坚果泥以及水果或坚果糊 `7d119b90-a5ca-4bbc-8ab7-b1b3e3f878f9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -54,6 +54,10 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 | 必需限定信息 | 路线族；产品名称及水果或坚果物种；配方和原料质量分数；CXS 适用性及声称的产品定义；可溶性固形物或干物质基准及测试方法；保藏技术；包装或散装市场状态；包装形式和净装量；声明保质期和储存条件；生产地域；生产场址；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流是实现所述工厂门功能所需的已放行产品净质量归一化量
+
+计量口径　工厂门处 1 kg 可销售净产品
 
 ## 4. 计量与单位规则
 
@@ -115,7 +119,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：分配至已放行产品批次的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -146,7 +150,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：转入转化过程的已预处理流实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -171,7 +175,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：离开原料预处理的残余物实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -202,7 +206,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：进入生产批次的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -217,7 +221,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：按原料记录配方实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -241,7 +245,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：按原料记录配方实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -264,7 +268,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：转入最终调理和包装出厂的合格散装产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release_records`
@@ -281,7 +285,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：按处置方式记录实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -312,7 +316,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：进入泥或糊路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -326,7 +330,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：按原料记录配方实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_formula_records`
@@ -348,7 +352,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：转入最终调理和包装出厂的合格散装输出实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release_records`
@@ -364,7 +368,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：按处置方式记录实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_byproduct_records`
@@ -395,7 +399,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：转入最终调理和包装出厂的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release_records`
@@ -409,7 +413,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：发出包装质量减去退回未用材料，并分配至已放行产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -436,12 +440,14 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 
 这是唯一参考产品输出，其数量不含包装质量。
 
+产出计量　以实测已放行净产品质量归一化后为 1 kg。
+
 - 选定流：果酱、果冻、橘子酱、水果或坚果泥以及水果或坚果糊 `7d119b90-a5ca-4bbc-8ab7-b1b3e3f878f9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：以实测已放行净产品质量归一化后为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_release_records`
@@ -458,7 +464,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：实测或库存核对得到的包装废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -489,7 +495,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：供给所纳入前景过程的计量或核对用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -512,7 +518,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：归属于所纳入过程的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -535,7 +541,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：归属于所纳入过程的计量或采购量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -568,7 +574,7 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 - 数量规则：离开前景边界的计量废水，或由体积和密度换算的废水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已放行净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -595,16 +601,18 @@ CXS 296-2009 将水果泥定义为果酱的一种可能原料，但这并不构�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_formula_records` | `ingredient_preparation` | 主要原料、配方原料和已预处理转移 | 批次和库存记录 | lot_id; product_code; ingredient_id; species; origin; received_state; opening_stock; receipts; issued_mass; returns; closing_stock; formulation_version; prepared_transfer_mass | 校准秤、地磅、带经验证密度的罐液位以及库存核对 | kg | 每次接收和每个批次 | 完整声明报告期 | 所有纳入的接收、预处理和配料区域 | 核对期初库存加接收减期末库存和非产品处置；仅按有文件的批次关联分配 | 校准证书、供应商批次记录、配方批准、库存核对和差异调查 |
-| `cp_product_release_records` | `final_conditioning_packout` | 散装转移、路线质量和已放行净产品 | 批次、实验室、装量和放行记录 | route_family; cxs_applicability; product_definition; batch_id; bulk_mass; net_fill; released_units; released_net_mass; soluble_solids_or_dry_matter; method; preservation_state; shelf_life; disposition | 校准转移/灌装计量和经批准实验室或质量记录 | kg 及声明质量单位 | 每批次和放行批 | 完整声明报告期 | 所有纳入的转化和包装线 | 汇总不含包装的已放行净质量；分别保留路线特定质量结果和拒收或返工量 | 秤校准、测试方法、抽样方案、放行批准和批次追溯 |
-| `cp_waste_byproduct_records` | `ingredient_preparation` | 预处理残余物、共产品、返工和转化废物 | 废物、副产品和处置记录 | batch_id; stream_id; material_type; mass; moisture_or_solids_if_used; destination; waste_or_coproduct_status; revenue_if_economic_allocation; rework_return | 校准秤、带经验证皮重的容器计数和转移文件 | kg | 每批次或每次移出 | 完整声明报告期 | 所有纳入过程区域和去向 | 按物流和处置汇总；扣除有文件证明返回同一产品系统的返工 | 秤或皮重证据、转移单、处理收据、销售记录和分类理由 |
-| `cp_packaging_records` | `final_conditioning_packout` | 包装投入和废物 | 包装材料清单及发退料记录 | packaging_item; material; unit_mass; issued_count; returned_count; rejected_count; reusable_trips; loss_rate; net_fill | 经抽样皮重验证的供应商规格和库存核对 | kg 和件数 | 每包装批次和生产批次 | 完整声明报告期 | 所有一次包装、封口、标签、二次包装、运输包装和散装容器材料 | 用经验证单位质量把件数换为质量；扣除未使用退料；分别记录可重复使用周转分配和损失 | 供应商规格、抽样皮重、产线发退料记录和废物核对 |
-| `cp_utility_records` | `site_utilities_cleaning` | 水、电力、燃料、蒸汽、外购热和清洗材料 | 仪表、发票和运行记录 | meter_id; carrier; opening_reading; closing_reading; unit; calibration; batch_or_line; operating_time; heating_value_if_used; cleaning_cycle; internal_reuse | 优先分表；否则采用主表或发票并以有文件的物理驱动因素分配 | 载能体特定单位 | 连续、每班、每批或结算周期 | 完整声明报告期及完整仪表核对 | 所有纳入的生产、公用工程和卫生区域 | 读数作差，扣除有文件的排除负荷，按第 7 节层级分配共享负荷，并保留载能体单位 | 仪表校准、发票、控制系统导出、运行日志和分配工作表 |
-| `cp_wastewater_records` | `site_utilities_cleaning` | 废水量和污染物数据 | 出水仪表、采样和转移记录 | outlet_id; volume; density_if_mass_conversion; flow_period; COD; BOD; suspended_solids; nutrients; pH; treatment_destination; internal_reuse | 校准出水仪表加代表性采样或经验证外部处理记录 | kg 或 m3 及分析物特定单位 | 连续或每次排放及采样事件 | 完整声明报告期 | 所有纳入废水出口 | 仅使用有文件的密度把体积换算为质量；按流量加权污染物浓度；排除经验证场内回用 | 仪表校准、实验室报告、样品监管链、许可证监测和处理收据 |
+| `cp_material_formula_records` | `ingredient_preparation` | 主要原料、配方原料和已预处理转移 | 批次和库存记录 | lot_id; product_code; ingredient_id; species; origin; received_state; opening_stock; receipts; issued_mass; returns; closing_stock; formulation_version; prepared_transfer_mass | 校准秤、地磅、带经验证密度的罐液位以及库存核对。核对期初库存加接收减期末库存和非产品处置；仅按有文件的批次关联分配 | kg | 每次接收和每个批次 | 完整声明报告期 | 所有纳入的接收、预处理和配料区域 | 每 1 kg 参考流 | 校准证书、供应商批次记录、配方批准、库存核对和差异调查 |
+| `cp_product_release_records` | `final_conditioning_packout` | 散装转移、路线质量和已放行净产品 | 批次、实验室、装量和放行记录 | route_family; cxs_applicability; product_definition; batch_id; bulk_mass; net_fill; released_units; released_net_mass; soluble_solids_or_dry_matter; method; preservation_state; shelf_life; disposition | 校准转移/灌装计量和经批准实验室或质量记录。汇总不含包装的已放行净质量；分别保留路线特定质量结果和拒收或返工量 | kg 及声明质量单位 | 每批次和放行批 | 完整声明报告期 | 所有纳入的转化和包装线 | 每 1 kg 参考流 | 秤校准、测试方法、抽样方案、放行批准和批次追溯 |
+| `cp_waste_byproduct_records` | `ingredient_preparation` | 预处理残余物、共产品、返工和转化废物 | 废物、副产品和处置记录 | batch_id; stream_id; material_type; mass; moisture_or_solids_if_used; destination; waste_or_coproduct_status; revenue_if_economic_allocation; rework_return | 校准秤、带经验证皮重的容器计数和转移文件。按物流和处置汇总；扣除有文件证明返回同一产品系统的返工 | kg | 每批次或每次移出 | 完整声明报告期 | 所有纳入过程区域和去向 | 每 1 kg 参考流 | 秤或皮重证据、转移单、处理收据、销售记录和分类理由 |
+| `cp_packaging_records` | `final_conditioning_packout` | 包装投入和废物 | 包装材料清单及发退料记录 | packaging_item; material; unit_mass; issued_count; returned_count; rejected_count; reusable_trips; loss_rate; net_fill | 经抽样皮重验证的供应商规格和库存核对。用经验证单位质量把件数换为质量；扣除未使用退料；分别记录可重复使用周转分配和损失 | kg 和件数 | 每包装批次和生产批次 | 完整声明报告期 | 所有一次包装、封口、标签、二次包装、运输包装和散装容器材料 | 每 1 kg 参考流 | 供应商规格、抽样皮重、产线发退料记录和废物核对 |
+| `cp_utility_records` | `site_utilities_cleaning` | 水、电力、燃料、蒸汽、外购热和清洗材料 | 仪表、发票和运行记录 | meter_id; carrier; opening_reading; closing_reading; unit; calibration; batch_or_line; operating_time; heating_value_if_used; cleaning_cycle; internal_reuse | 优先分表；否则采用主表或发票并以有文件的物理驱动因素分配。读数作差，扣除有文件的排除负荷，按第 7 节层级分配共享负荷，并保留载能体单位 | 载能体特定单位 | 连续、每班、每批或结算周期 | 完整声明报告期及完整仪表核对 | 所有纳入的生产、公用工程和卫生区域 | 每 1 kg 参考流 | 仪表校准、发票、控制系统导出、运行日志和分配工作表 |
+| `cp_wastewater_records` | `site_utilities_cleaning` | 废水量和污染物数据 | 出水仪表、采样和转移记录 | outlet_id; volume; density_if_mass_conversion; flow_period; COD; BOD; suspended_solids; nutrients; pH; treatment_destination; internal_reuse | 校准出水仪表加代表性采样或经验证外部处理记录。仅使用有文件的密度把体积换算为质量；按流量加权污染物浓度；排除经验证场内回用 | kg 或 m3 及分析物特定单位 | 连续或每次排放及采样事件 | 完整声明报告期 | 所有纳入废水出口 | 每 1 kg 参考流 | 仪表校准、实验室报告、样品监管链、许可证监测和处理收据 |
 
 ### 计算规则
 

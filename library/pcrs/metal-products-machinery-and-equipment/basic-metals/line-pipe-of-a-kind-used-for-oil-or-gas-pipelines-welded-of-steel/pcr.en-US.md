@@ -35,11 +35,11 @@ It covers high-frequency or electric-resistance welded pipe (HFW/ERW), helical s
 | How much | 1 kg of conforming welded steel line pipe at the producing mill factory gate |
 | How well | Meets the declared specification, product specification level, steel grade, dimensional tolerances, weld type, inspection and test acceptance criteria |
 | How long or cycle | One production lot at factory-gate acceptance; service life is outside this gate-to-gate product boundary |
-| reference_flow_link | The functional unit is realized by exactly 1 kg net mass of accepted reference product; packaging and external functional coatings are excluded unless separately modelled |
+| reference_flow_link | `reference_line_pipe_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Line pipe of a kind used for oil or gas pipelines, welded, of steel `e505f1de-c307-4319-a6b6-371b34e7b1ed` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ It covers high-frequency or electric-resistance welded pipe (HFW/ERW), helical s
 | Required qualifiers | manufacturing route (HFW/ERW, HSAW, or LSAW); steel grade and alloy status; governing line-pipe specification and edition; product specification level; outside diameter; wall thickness; pipe length; weld orientation; heat-treatment condition; end finish; inspection and hydrostatic-test status; coating state; production site and country; production period; net product mass basis |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, reference-flow comments, product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The functional unit is realized by exactly 1 kg net mass of accepted reference product; packaging and external functional coatings are excluded unless separately modelled
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record purchased flat-rolled hot-rolled coil issued to HFW/ERW or HSAW forming. 
 - Amount rule: Net coil mass issued to conforming production, adjusted for coil returns and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_issues`
@@ -118,7 +120,7 @@ Record each purchased cut-to-length hot-rolled steel plate issued to LSAW formin
 - Amount rule: Net plate mass issued to conforming LSAW production, adjusted for returns and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_issues`
@@ -133,7 +135,7 @@ Record alternating current metered to decoiling, slitting, edge preparation, pre
 - Amount rule: Metered or defensibly allocated electricity used by forming equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -156,7 +158,7 @@ Record the weighed or mass-balanced internal transfer of the formed, unwelded sh
 - Amount rule: Mass transferred from forming to welding after edge preparation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_internal_transfers`
@@ -173,7 +175,7 @@ Record edge trim, slitting loss, cropping, and rejected formed steel leaving the
 - Amount rule: Weighed forming scrap leaving the process, net of same-period returns to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_and_waste`
@@ -196,7 +198,7 @@ Record the same internal intermediate transferred from forming; match its report
 - Amount rule: Mass received by welding from forming
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_internal_transfers`
@@ -211,7 +213,7 @@ Record alternating current used by HFW/ERW or submerged-arc welding equipment an
 - Amount rule: Metered or defensibly allocated welding-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -226,7 +228,7 @@ Record gaseous natural gas only when it crosses the site boundary and is burned 
 - Amount rule: Metered natural gas attributable to applicable post-weld heat treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_fuel`
@@ -241,7 +243,7 @@ Record the declared solid or otherwise specified welding wire consumed only for 
 - Amount rule: Issued welding-wire mass less measured returns over the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts_issues`
@@ -256,7 +258,7 @@ Record granular submerged-arc welding flux consumed only for HSAW or LSAW. Gross
 - Amount rule: Fresh flux issued plus opening inventory minus recovered reusable flux, closing inventory, and returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts_issues`
@@ -279,7 +281,7 @@ Record welded pipe transferred to sizing and finishing before final inspection a
 - Amount rule: Mass transferred from welding to finishing after weld treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_internal_transfers`
@@ -296,7 +298,7 @@ Record weld flash, cut-out repairs, and rejected welded steel leaving the weldin
 - Amount rule: Weighed welding scrap leaving the process, net of same-period returns to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_and_waste`
@@ -311,7 +313,7 @@ Record only spent granular flux that can no longer be returned to the SAW operat
 - Amount rule: Weighed spent flux sent to the declared treatment or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_and_waste`
@@ -328,7 +330,7 @@ Record direct fossil carbon dioxide released from on-site natural-gas combustion
 - Amount rule: Site-reported direct fossil CO2 attributable to the recorded natural-gas combustion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -349,7 +351,7 @@ Record the internal intermediate received from welding and match its mass and id
 - Amount rule: Mass received by finishing from welding
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_internal_transfers`
@@ -364,7 +366,7 @@ Record alternating current used by sizing, cooling auxiliaries, cutting, bevelin
 - Amount rule: Metered or defensibly allocated finishing and testing electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -379,7 +381,7 @@ Record process water entering the site or inventory boundary to replace losses f
 - Amount rule: Metered hydrostatic-test make-up water crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrotest_water`
@@ -397,12 +399,14 @@ Record process water entering the site or inventory boundary to replace losses f
 
 Record only pipe accepted after required sizing, finishing, inspection, marking, and hydrostatic testing. This row carries the reference-product identity.
 
+Output measurement — Net dry mass of accepted factory-gate pipe; reference output equals 1 kg after normalization.
+
 - Selected flow: Line pipe of a kind used for oil or gas pipelines, welded, of steel `e505f1de-c307-4319-a6b6-371b34e7b1ed`
 - Flow property / unit: Mass / kg
-- Amount rule: Net dry mass of accepted factory-gate pipe; reference output equals 1 kg after normalization
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_acceptance`
@@ -419,7 +423,7 @@ Record end crops, beveling swarf collected as steel, destructive-test pieces, an
 - Amount rule: Weighed finishing scrap leaving the process, net of same-period returns to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_and_waste`
@@ -434,7 +438,7 @@ Record hydrostatic-test water discharged from the foreground boundary to on-site
 - Amount rule: Metered or mass-converted hydrostatic-test wastewater sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded steel line pipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrotest_water`
@@ -453,17 +457,19 @@ Record hydrostatic-test water discharged from the foreground boundary to on-site
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts_issues` | forming; welding | coil, plate, welding wire, and welding flux | purchase, weighbridge, warehouse issue, return, and inventory records | material_id; specification; grade; supplier; origin; opening_stock; receipts; issues; returns; recovered_flux; closing_stock; mass | Reconcile traceable material lots to route and production lot | kg | Each receipt and issue; monthly reconciliation | At least 12 consecutive representative months or the full shorter production campaign | All foreground mill operations producing the declared product | Sum net consumption by material and route, then divide by accepted reference-product mass | Calibrated scales; supplier certificates; warehouse ledger; lot traceability; reconciliation sign-off |
-| `cp_process_energy` | forming; welding; finishing_testing | alternating current | interval meter, submeter, utility invoice, and equipment allocation records | meter_id; voltage_level; start_reading; end_reading; kWh; production_line; route; operating_hours; allocation_driver | Read dedicated meters; allocate shared electricity with documented causal driver | kWh | Meter interval and monthly close | Same period as product output | All relevant meters at the foreground site | Convert net kWh to MJ and normalize by accepted product mass | Meter calibration; invoice reconciliation; allocation worksheet; grid or supplier identity |
-| `cp_process_fuel` | welding | natural gas for heat treatment | gas meter, invoice, and heat-treatment campaign log | meter_id; volume; temperature; pressure; moisture_basis; route; furnace_id; campaign; allocation_driver | Meter fuel at furnace or allocate a reconciled site meter using heat-treatment records | m3 | Each campaign and monthly close | Same period as applicable heat-treated production | On-site heat-treatment equipment | Normalize reference-condition volume by accepted applicable product mass | Meter calibration; invoice reconciliation; reference-condition calculation; campaign log |
-| `cp_internal_transfers` | forming; welding; finishing_testing | formed shell and unfinished welded pipe | transfer weight, line counter, dimensional record, and mass-balance worksheet | transfer_id; route; count; length; outside_diameter; wall_thickness; measured_mass; calculated_mass; rejects | Weigh transfer where practical; otherwise calculate from verified dimensions and density and reconcile to feedstock, scrap, and output | kg | Each lot or shift | Same period as product output | Transfers inside the foreground pipe mill | Match output and input of each internal intermediate; normalize by accepted product mass | Transfer record; dimensional inspection; scale calibration; signed mass-balance reconciliation |
-| `cp_scrap_and_waste` | forming; welding; finishing_testing | steel scrap and spent flux | scrap-bin weights, waste manifest, recovered-flux ledger, and treatment record | waste_id; process_origin; material; gross_mass; tare; net_mass; destination; internal_return; treatment; hazardous_status | Weigh each dispatched waste lot and reconcile internal returns separately | kg | Each dispatch; monthly close | Same period as product output | All foreground waste collection points | Sum net waste by atomic stream and process, then normalize by accepted product mass | Calibrated scale; waste manifest; consignee receipt; recovered-material ledger |
-| `cp_hydrotest_water` | finishing_testing | process-water make-up and hydrotest wastewater | inlet and discharge meters, tank balance, recirculation log, and treatment record | inlet_volume; discharge_volume; opening_storage; closing_storage; recirculated_volume; density; water_quality; destination | Meter boundary make-up and discharge; use storage balance only when meters are unavailable | kg or m3 | Each test campaign and monthly close | Same period as product output | Hydrostatic-test system and declared treatment boundary | Convert boundary volumes to mass with documented density; exclude internal recirculation from repeated input | Meter calibration; tank calibration; water analysis; discharge or treatment record |
-| `cp_direct_emissions` | welding | direct fossil carbon dioxide | continuous monitor, verified emissions report, or site combustion inventory | source_id; fuel_id; monitored_CO2; reporting_method; period; allocation_driver | Use site-reported direct emissions and allocate only among products sharing the combustion source | kg | Continuous or reporting-period total | Same period as fuel and product output | On-site heat-treatment combustion sources | Sum direct fossil CO2 and normalize by applicable accepted-product mass | Monitor QA/QC or verified emissions inventory; fuel reconciliation; allocation worksheet |
+| `cp_material_receipts_issues` | forming; welding | coil, plate, welding wire, and welding flux | purchase, weighbridge, warehouse issue, return, and inventory records | material_id; specification; grade; supplier; origin; opening_stock; receipts; issues; returns; recovered_flux; closing_stock; mass | Reconcile traceable material lots to route and production lot. Sum net consumption by material and route, then divide by accepted reference-product mass | kg | Each receipt and issue; monthly reconciliation | At least 12 consecutive representative months or the full shorter production campaign | All foreground mill operations producing the declared product | per 1 kg reference flow | Calibrated scales; supplier certificates; warehouse ledger; lot traceability; reconciliation sign-off |
+| `cp_process_energy` | forming; welding; finishing_testing | alternating current | interval meter, submeter, utility invoice, and equipment allocation records | meter_id; voltage_level; start_reading; end_reading; kWh; production_line; route; operating_hours; allocation_driver | Read dedicated meters; allocate shared electricity with documented causal driver. Convert net kWh to MJ and normalize by accepted product mass | kWh | Meter interval and monthly close | Same period as product output | All relevant meters at the foreground site | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet; grid or supplier identity |
+| `cp_process_fuel` | welding | natural gas for heat treatment | gas meter, invoice, and heat-treatment campaign log | meter_id; volume; temperature; pressure; moisture_basis; route; furnace_id; campaign; allocation_driver | Meter fuel at furnace or allocate a reconciled site meter using heat-treatment records. Normalize reference-condition volume by accepted applicable product mass | m3 | Each campaign and monthly close | Same period as applicable heat-treated production | On-site heat-treatment equipment | per 1 kg reference flow | Meter calibration; invoice reconciliation; reference-condition calculation; campaign log |
+| `cp_internal_transfers` | forming; welding; finishing_testing | formed shell and unfinished welded pipe | transfer weight, line counter, dimensional record, and mass-balance worksheet | transfer_id; route; count; length; outside_diameter; wall_thickness; measured_mass; calculated_mass; rejects | Weigh transfer where practical; otherwise calculate from verified dimensions and density and reconcile to feedstock, scrap, and output. Match output and input of each internal intermediate; normalize by accepted product mass | kg | Each lot or shift | Same period as product output | Transfers inside the foreground pipe mill | per 1 kg reference flow | Transfer record; dimensional inspection; scale calibration; signed mass-balance reconciliation |
+| `cp_scrap_and_waste` | forming; welding; finishing_testing | steel scrap and spent flux | scrap-bin weights, waste manifest, recovered-flux ledger, and treatment record | waste_id; process_origin; material; gross_mass; tare; net_mass; destination; internal_return; treatment; hazardous_status | Weigh each dispatched waste lot and reconcile internal returns separately. Sum net waste by atomic stream and process, then normalize by accepted product mass | kg | Each dispatch; monthly close | Same period as product output | All foreground waste collection points | per 1 kg reference flow | Calibrated scale; waste manifest; consignee receipt; recovered-material ledger |
+| `cp_hydrotest_water` | finishing_testing | process-water make-up and hydrotest wastewater | inlet and discharge meters, tank balance, recirculation log, and treatment record | inlet_volume; discharge_volume; opening_storage; closing_storage; recirculated_volume; density; water_quality; destination | Meter boundary make-up and discharge; use storage balance only when meters are unavailable. Convert boundary volumes to mass with documented density; exclude internal recirculation from repeated input | kg or m3 | Each test campaign and monthly close | Same period as product output | Hydrostatic-test system and declared treatment boundary | per 1 kg reference flow | Meter calibration; tank calibration; water analysis; discharge or treatment record |
+| `cp_direct_emissions` | welding | direct fossil carbon dioxide | continuous monitor, verified emissions report, or site combustion inventory | source_id; fuel_id; monitored_CO2; reporting_method; period; allocation_driver | Use site-reported direct emissions and allocate only among products sharing the combustion source. Sum direct fossil CO2 and normalize by applicable accepted-product mass | kg | Continuous or reporting-period total | Same period as fuel and product output | On-site heat-treatment combustion sources | per 1 kg reference flow | Monitor QA/QC or verified emissions inventory; fuel reconciliation; allocation worksheet |
 | `cp_product_acceptance` | finishing_testing | accepted welded line pipe | production, inspection, hydrotest, marking, and dispatch records | lot_id; route; specification; edition; product_specification_level; grade; dimensions; heat_treatment; end_finish; coating_state; accepted_mass; rejected_mass; test_status | Weigh accepted lots and reconcile to inspection and hydrostatic-test acceptance | kg | Each lot | Same period as all inputs and outputs | All declared product lines at the foreground site | Sum only accepted net dry product mass and set normalized output to 1 kg | Scale calibration; material certificate; inspection and test record; lot traceability |
 
 ### Calculation Rules

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 钢铁厂大门处 1,000 kg 净可售合金钢 |
 | How well | 符合已声明牌号或成分规范、交付形态、尺寸和精整状态 |
 | How long or cycle | 一个生产批次或生产期直至具备发运条件；不表示使用寿命 |
-| reference_flow_link | 铸造、切头尾、火焰清理或其他已声明初步精整之后，且在下游轧制或成形之前的净可售质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 已声明钢锭或初级形状半成品形态的合金钢（UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 合金类别及牌号或成分限值；钢锭、板坯、方坯、矩形坯或其他形态；尺寸；炼钢路线及铁源份额；铸造路线；再生金属投入份额及核算方法；精整状态；场址和地理范围；生产期；钢铁厂大门边界 |
 
 每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。
+
+产品及交付条件　铸造、切头尾、火焰清理或其他已声明初步精整之后，且在下游轧制或成形之前的净可售质量
 
 ## 4. 计量与单位规则
 
@@ -101,12 +103,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明块矿、粉矿或造块入料状态的铁矿石
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量收到的原状矿石；仅在场内加工矿石时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -116,12 +120,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明还原级别的铁矿球团
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量球团接收量或装料量；仅在场内加工球团时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -131,12 +137,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：冶金焦炭
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量装料量；仅在使用焦炭时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -146,12 +154,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅当天然气跨越本过程边界时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -161,12 +171,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量外购和归属的场内电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -176,12 +188,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅在喷吹氧气时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -199,12 +213,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明化学成分和温度的铁水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量；仅适用于铁水路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -214,12 +230,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明直接还原铁或热压铁块状态的直接还原铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移量；仅适用于场内直接还原
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -231,12 +249,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明铁源路线产生的炼铁渣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按内部再利用、外部回收或处理去向计量净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_iron_unit_records`
@@ -248,12 +268,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：二氧化碳（化石源）`08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：碳平衡或经核验的烟道及过程煤气计量，且不得重复核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_iron_unit_records`
@@ -269,12 +291,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明化学成分和温度的铁水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量装料量；仅适用于铁水路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -284,12 +308,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明直接还原铁或热压铁块状态的直接还原铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量装料量；仅在使用直接还原铁或热压铁块时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -299,12 +325,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明合金兼容类别的经制备废钢
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按类别及内部或外部来源计量装料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -314,12 +342,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：冶金用生石灰
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量初炼钢装料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -329,12 +359,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量外购和归属的场内电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -344,12 +376,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量输送至已声明炉体的氧气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -359,12 +393,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅适用于本过程边界内燃烧器或加热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -382,12 +418,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明炉次成分和温度的合金钢液
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量出钢钢液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -399,12 +437,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明炉体路线产生的初炼钢渣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按回收或处理去向计量净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -414,12 +454,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：收集的初炼钢除尘灰
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按处理去向计量收集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -431,12 +473,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：二氧化碳（化石源）`08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：碳平衡或经核验的烟道计量；适用时纳入电极碳且不得重复核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_primary_steelmaking_records`
@@ -451,12 +495,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明炉次成分和温度的合金钢液
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量投入量并与初炼钢输出核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -466,12 +512,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明牌号的铬铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量炉次添加量；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -481,12 +529,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明牌号的镍铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量炉次添加量；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -496,12 +546,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明牌号的锰铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量炉次添加量；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -511,12 +563,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明牌号的硅铁
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量炉次添加量；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -526,12 +580,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明纯度和形态的铝脱氧剂
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量炉次添加量；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -541,12 +597,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明纯度的工业氩气
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量或按批次发放的体积；仅在使用时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -556,12 +614,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：冶金用生石灰
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量二次冶金装料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -571,12 +631,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量外购和归属的场内电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -586,12 +648,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅在使用氧气时适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -601,12 +665,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅适用于钢包或精炼燃烧器
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -624,12 +690,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明最终成分和铸造温度的精炼合金钢液
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量转移至所选铸造路线的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -641,12 +709,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明合金牌号的二次冶金渣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按回收或处理去向计量净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -656,12 +726,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：收集的二次冶金除尘灰
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按处理去向计量收集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -673,12 +745,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：二氧化碳（化石源）`08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：碳平衡或经核验的烟道计量且不得重复核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_secondary_metallurgy_records`
@@ -694,12 +768,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：具有已声明最终成分和铸造温度的精炼合金钢液
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量投入量并与二次冶金输出核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -709,12 +785,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明配方的连铸结晶器保护渣
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：计量领用量；仅适用于连铸
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -724,12 +802,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明来源和水质的铸造冷却补充水
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：扣除内部循环后的计量补水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -739,12 +819,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：交流电 `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：计量外购和归属的场内电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -754,12 +836,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：计量体积；仅适用于铸造或所纳入精整的燃烧器
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -777,12 +861,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+产出计量　根据参考流定义为 1,000 kg。原始记录基准　1,000 kg 净可售参考产品。
+
 - 选定流：已声明钢锭或初级形状半成品形态的合金钢
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据参考流定义为 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：unsd-cpc-3.0-2025
@@ -793,12 +879,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明牌号类别的合金钢铸造切头尾及废品废钢
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按内部回炉或外部去向计量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -808,12 +896,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：铸造或已声明初步精整产生的氧化铁皮
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按回收或处理去向计量收集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -823,12 +913,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：已声明处理或排放边界处的铸造冷却废水
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：扣除循环后按去向计量净体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casting_records`
@@ -840,12 +932,14 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越已声明过程边界时予以记录。
 
+原始记录基准　每 1,000 kg 净可售参考产品。
+
 - 选定流：二氧化碳（化石源）`08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：碳平衡或经核验的烟道计量且不得重复核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净可售参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_casting_records`
@@ -863,14 +957,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_iron_unit_records` | iron_unit_production | 材料、公用工程、中间体、残余物和直接排放记录 | 秤；库存；仪表；化验；烟道及过程煤气记录 | 生产期；路线；身份；质量；化验；气体条件；能量；碳；去向 | 将记录与铁源产出及关联炉次核对。 | kg; m3; MJ | 每炉次、班次或生产期；每月核对 | 12 个代表性月份或完整较短生产期 | 所有归属的场内铁源作业 | 按路线求和，扣除库存变化并通过关联炉次归一化。 | 校准；化验；签署平衡；停机日志 |
-| `cp_primary_steelmaking_records` | primary_steelmaking | 炉料、公用工程、钢液、残余物和直接排放记录 | 炉次单；称量斗；仪表；分析；烟气记录 | 炉次；路线；身份和来源；质量；气体；能量；出钢量；成分；碳；去向 | 按炉次核对炉料、钢液、残余物和碳。 | kg; m3; MJ | 每炉次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有炉体和归属辅助设施 | 按路线汇总合格炉次并归一化至参考流。 | 设备校准；完整炉次单；实验室和烟气核对 |
-| `cp_secondary_metallurgy_records` | secondary_metallurgy | 钢液、合金、气体、能量、残余物和直接排放记录 | 炉次单；领料；秤；仪表；成分分析 | 炉次；转移质量；合金身份和化验；添加量；气体；能量；成分；温度；去向 | 将每项添加料和公用工程关联炉次并核对至铸造。 | kg; m3; MJ | 每炉次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有用于已声明牌号的精炼装置 | 汇总炉次特定记录并归一化至参考流。 | 证书；校准；成分；炉次谱系 |
-| `cp_casting_records` | primary_casting | 钢液、耗材、水、能量、产品、残余物和直接排放记录 | 铸造日志；秤；仪表；质量和发运记录 | 炉次；路线；投入；形态；尺寸；耗材；水；能量；产品；残余物；去向 | 核对从炉次至铸造、精整和放行的谱系。 | kg; m3; MJ | 每炉次或浇次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有铸造和所纳入精整作业 | 汇总待发产品及归属交换并归一化至 1,000 kg。 | 校准；铸造日志；放行；废物和废水记录 |
+| `cp_iron_unit_records` | iron_unit_production | 材料、公用工程、中间体、残余物和直接排放记录 | 秤；库存；仪表；化验；烟道及过程煤气记录 | 生产期；路线；身份；质量；化验；气体条件；能量；碳；去向 | 将记录与铁源产出及关联炉次核对。按路线求和，扣除库存变化并通过关联炉次归一化。 | kg; m3; MJ | 每炉次、班次或生产期；每月核对 | 12 个代表性月份或完整较短生产期 | 所有归属的场内铁源作业 | 每 1000 kg 参考流 | 校准；化验；签署平衡；停机日志 |
+| `cp_primary_steelmaking_records` | primary_steelmaking | 炉料、公用工程、钢液、残余物和直接排放记录 | 炉次单；称量斗；仪表；分析；烟气记录 | 炉次；路线；身份和来源；质量；气体；能量；出钢量；成分；碳；去向 | 按炉次核对炉料、钢液、残余物和碳。按路线汇总合格炉次并归一化至参考流。 | kg; m3; MJ | 每炉次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有炉体和归属辅助设施 | 每 1000 kg 参考流 | 设备校准；完整炉次单；实验室和烟气核对 |
+| `cp_secondary_metallurgy_records` | secondary_metallurgy | 钢液、合金、气体、能量、残余物和直接排放记录 | 炉次单；领料；秤；仪表；成分分析 | 炉次；转移质量；合金身份和化验；添加量；气体；能量；成分；温度；去向 | 将每项添加料和公用工程关联炉次并核对至铸造。汇总炉次特定记录并归一化至参考流。 | kg; m3; MJ | 每炉次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有用于已声明牌号的精炼装置 | 每 1000 kg 参考流 | 证书；校准；成分；炉次谱系 |
+| `cp_casting_records` | primary_casting | 钢液、耗材、水、能量、产品、残余物和直接排放记录 | 铸造日志；秤；仪表；质量和发运记录 | 炉次；路线；投入；形态；尺寸；耗材；水；能量；产品；残余物；去向 | 核对从炉次至铸造、精整和放行的谱系。汇总待发产品及归属交换并归一化至 1,000 kg。 | kg; m3; MJ | 每炉次或浇次；每月核对 | 12 个代表性月份或完整较短生产期 | 所有铸造和所纳入精整作业 | 每 1000 kg 参考流 | 校准；铸造日志；放行；废物和废水记录 |
 
 ### 计算规则
 

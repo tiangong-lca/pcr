@@ -33,16 +33,18 @@ Sugar-beet cultivation and inbound transport, production of purchased materials 
 | How much | 1 kg net conforming beet sugar, excluding packaging mass |
 | How well | Declared grade, sucrose-content basis, moisture, physical form and packaging status |
 | How long or cycle | One released lot or declared campaign-average production mix |
-| reference_flow_link | `reference_beet_sugar` in `sugar_finishing` |
+| reference_flow_link | `reference_beet_sugar` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Beet sugar `f6141c1d-e50a-4f80-9125-cc7eb82eb51a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | beet feedstock origin; route; grade; sucrose and moisture basis; physical form; bulk or packaged state; site/geography; campaign; allocation; co-product states and destinations |
+
+Product and gate — `reference_beet_sugar` in `sugar_finishing`
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Sugar beet crosses the sugar beet reception, fluming, washing, and tare removal 
 - Amount rule: Net accepted beet mass after the declared weighbridge and tare procedure.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -129,7 +131,7 @@ Process water crosses the sugar beet reception, fluming, washing, and tare remov
 - Amount rule: Metered external make-up water allocated to reception and cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -144,7 +146,7 @@ Electricity, facility supply crosses the sugar beet reception, fluming, washing,
 - Amount rule: Submetered consumption or a documented causal share of the reconciled facility meter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -174,7 +176,7 @@ Cleaned sugar beet crosses the sugar beet reception, fluming, washing, and tare 
 - Amount rule: Measured transfer mass or accepted beet minus separately quantified tare and losses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -192,7 +194,7 @@ Soil from sugar beet cleaning crosses the sugar beet reception, fluming, washing
 - Amount rule: Weighed dispatched soil mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -207,7 +209,7 @@ Stones from sugar beet cleaning crosses the sugar beet reception, fluming, washi
 - Amount rule: Weighed dispatched stone mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -222,7 +224,7 @@ Weeds from sugar beet cleaning cross the sugar beet reception, fluming, washing,
 - Amount rule: Weighed dispatched weed mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -237,7 +239,7 @@ Beet tops from sugar beet cleaning cross the sugar beet reception, fluming, wash
 - Amount rule: Weighed dispatched beet-top mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -252,7 +254,7 @@ Sugar-beet cleaning wastewater crosses the sugar beet reception, fluming, washin
 - Amount rule: Metered net transfer volume to treatment or off-site hand-off.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -279,7 +281,7 @@ Cleaned sugar beet crosses the beet slicing and countercurrent diffusion boundar
 - Amount rule: Measured internal transfer from reception and cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -294,7 +296,7 @@ Process water crosses the beet slicing and countercurrent diffusion boundary as 
 - Amount rule: Metered external water added to the diffuser.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -309,7 +311,7 @@ Recovered process condensate crosses the beet slicing and countercurrent diffusi
 - Amount rule: Metered internal condensate supplied to diffusion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -324,7 +326,7 @@ Beet-pulp press water crosses the beet slicing and countercurrent diffusion boun
 - Amount rule: Metered internal pulp-press water returned to diffusion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -339,7 +341,7 @@ Steam crosses the beet slicing and countercurrent diffusion boundary as one sepa
 - Amount rule: Metered steam enthalpy supplied to the diffuser.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -354,7 +356,7 @@ Electricity, facility supply crosses the beet slicing and countercurrent diffusi
 - Amount rule: Submetered electricity for slicers, conveyors, pumps and diffuser drives.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -384,7 +386,7 @@ Raw sugar-beet diffusion juice crosses the beet slicing and countercurrent diffu
 - Amount rule: Measured or balanced juice mass with sucrose and dry-matter analyses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -399,7 +401,7 @@ Wet beet pulp crosses the beet slicing and countercurrent diffusion boundary as 
 - Amount rule: Measured wet pulp mass and dry matter at the diffuser outlet.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -431,7 +433,7 @@ Raw sugar-beet diffusion juice crosses the juice liming, carbonatation, clarific
 - Amount rule: Measured internal transfer from diffusion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -446,7 +448,7 @@ Calcium oxide crosses the juice liming, carbonatation, clarification, and filtra
 - Amount rule: Stock-adjusted mass of calcium oxide used for liming.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -461,7 +463,7 @@ Carbon dioxide crosses the juice liming, carbonatation, clarification, and filtr
 - Amount rule: Metered purchased or on-site-generated carbon dioxide entering carbonatation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -476,7 +478,7 @@ Sulfur dioxide crosses the juice liming, carbonatation, clarification, and filtr
 - Amount rule: Metered sulfur dioxide entering sulfitation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -491,7 +493,7 @@ Diatomaceous earth filter aid crosses the juice liming, carbonatation, clarifica
 - Amount rule: Stock-adjusted mass dosed to filtration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -506,7 +508,7 @@ Process water crosses the juice liming, carbonatation, clarification, and filtra
 - Amount rule: Metered external water used for slaking, filter washing or other purification duties.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -521,7 +523,7 @@ Steam crosses the juice liming, carbonatation, clarification, and filtration bou
 - Amount rule: Metered steam enthalpy supplied to juice heating and purification.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -536,7 +538,7 @@ Electricity, facility supply crosses the juice liming, carbonatation, clarificat
 - Amount rule: Submetered electricity for pumps, filters and clarification equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -566,7 +568,7 @@ Purified sugar-beet thin juice crosses the juice liming, carbonatation, clarific
 - Amount rule: Measured thin-juice mass with sucrose, dry matter and impurity indicators.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -581,7 +583,7 @@ Carbonatation lime crosses the juice liming, carbonatation, clarification, and f
 - Amount rule: Weighed output sent to a documented beneficial use with specification and economic status.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -599,7 +601,7 @@ Waste carbonatation lime crosses the juice liming, carbonatation, clarification,
 - Amount rule: Weighed lime mud or filter-cake waste sent to its actual treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -614,7 +616,7 @@ Spent diatomaceous earth filter aid crosses the juice liming, carbonatation, cla
 - Amount rule: Weighed spent filter aid by actual treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -629,7 +631,7 @@ Sugar-juice purification wastewater crosses the juice liming, carbonatation, cla
 - Amount rule: Metered net wastewater transferred to treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -647,7 +649,7 @@ Ammonia, to air crosses the juice liming, carbonatation, clarification, and filt
 - Amount rule: Measured vented mass or concentration-flow-duration calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -662,7 +664,7 @@ Sulfur dioxide, to air crosses the juice liming, carbonatation, clarification, a
 - Amount rule: Measured release or sulfur balance for sulfitation vents.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -684,7 +686,7 @@ Purified sugar-beet thin juice crosses the juice evaporation, vacuum crystallisa
 - Amount rule: Measured internal thin-juice transfer.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -699,7 +701,7 @@ Steam crosses the juice evaporation, vacuum crystallisation, and centrifugation 
 - Amount rule: Metered steam enthalpy to multiple-effect evaporators and vacuum pans.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -714,7 +716,7 @@ Electricity, facility supply crosses the juice evaporation, vacuum crystallisati
 - Amount rule: Submetered electricity for evaporators, vacuum equipment, centrifuges and pumps.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -729,7 +731,7 @@ Cooling water crosses the juice evaporation, vacuum crystallisation, and centrif
 - Amount rule: Metered external cooling-water input.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -759,7 +761,7 @@ Beet-sugar crystals crosses the juice evaporation, vacuum crystallisation, and c
 - Amount rule: Measured crystal mass after centrifugation and before finishing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_release`
@@ -774,7 +776,7 @@ Beet molasses crosses the juice evaporation, vacuum crystallisation, and centrif
 - Amount rule: Measured molasses mass with dry matter, sugar content and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -789,7 +791,7 @@ Recovered process condensate crosses the juice evaporation, vacuum crystallisati
 - Amount rule: Metered condensate sent to a named internal use or external destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -807,7 +809,7 @@ Evaporation and crystallisation wastewater crosses the juice evaporation, vacuum
 - Amount rule: Metered net blowdown, cleaning and process wastewater sent to treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -825,7 +827,7 @@ Water, to air crosses the juice evaporation, vacuum crystallisation, and centrif
 - Amount rule: Water balance residual assigned to measured or calculated evaporation after internal condensate recovery.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -847,7 +849,7 @@ Beet-sugar crystals crosses the sugar drying, cooling, storage, quality release,
 - Amount rule: Measured internal transfer from crystallisation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_release`
@@ -862,7 +864,7 @@ Electricity, facility supply crosses the sugar drying, cooling, storage, quality
 - Amount rule: Submetered electricity for drying, cooling, conveying, silos and packaging.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -877,7 +879,7 @@ Steam crosses the sugar drying, cooling, storage, quality release, and packaging
 - Amount rule: Metered steam supplied to indirect sugar drying or facility finishing duties.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -892,7 +894,7 @@ Hot water crosses the sugar drying, cooling, storage, quality release, and packa
 - Amount rule: Metered heat content of externally supplied hot water used in finishing or cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -907,7 +909,7 @@ Ammonia refrigerant crosses the sugar drying, cooling, storage, quality release,
 - Amount rule: Stock reconciliation of ammonia charged to finishing refrigeration equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_records`
@@ -922,7 +924,7 @@ Kraft paper sugar sack crosses the sugar drying, cooling, storage, quality relea
 - Amount rule: BOM and stock-reconciled mass used for packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -937,7 +939,7 @@ Woven polypropylene sugar sack crosses the sugar drying, cooling, storage, quali
 - Amount rule: BOM and stock-reconciled mass used for packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -952,7 +954,7 @@ Low-density polyethylene bag liner crosses the sugar drying, cooling, storage, q
 - Amount rule: BOM and stock-reconciled mass used for packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -967,7 +969,7 @@ Corrugated paperboard carton crosses the sugar drying, cooling, storage, quality
 - Amount rule: BOM and stock-reconciled mass used for packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -982,7 +984,7 @@ Wood pallet crosses the sugar drying, cooling, storage, quality release, and pac
 - Amount rule: Issued pallet mass assigned to the declared packaged product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1007,12 +1009,14 @@ No direct exchanges of this flow type are expected; record any exception as a se
 
 Beet sugar crosses the sugar drying, cooling, storage, quality release, and packaging boundary as one separately quantified product flow. The released reference product is the only inventory row carrying the confirmed beet-sugar UUID.
 
+Output measurement — Fixed at 1 kg net conforming beet sugar; packaging mass is excluded.
+
 - Selected flow: Beet sugar `f6141c1d-e50a-4f80-9125-cc7eb82eb51a`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Fixed at 1 kg net conforming beet sugar; packaging mass is excluded.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_quality_release`
@@ -1030,7 +1034,7 @@ Off-specification beet sugar crosses the sugar drying, cooling, storage, quality
 - Amount rule: Weighed mass leaving internal rework for downgrade, recovery or waste treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1045,7 +1049,7 @@ Waste kraft paper sugar sack crosses the sugar drying, cooling, storage, quality
 - Amount rule: Weighed paper-sack scrap by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1060,7 +1064,7 @@ Waste woven polypropylene sugar sack crosses the sugar drying, cooling, storage,
 - Amount rule: Weighed woven-polypropylene sack scrap by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1075,7 +1079,7 @@ Waste low-density polyethylene liner crosses the sugar drying, cooling, storage,
 - Amount rule: Weighed liner scrap by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1090,7 +1094,7 @@ Waste corrugated paperboard carton crosses the sugar drying, cooling, storage, q
 - Amount rule: Weighed carton scrap by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1105,7 +1109,7 @@ Waste wood pallet crosses the sugar drying, cooling, storage, quality release, a
 - Amount rule: Weighed unusable pallet mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1123,7 +1127,7 @@ Particulate matter, PM10, to air crosses the sugar drying, cooling, storage, qua
 - Amount rule: Post-abatement monitored mass or concentration-flow-duration calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1138,7 +1142,7 @@ Ammonia, to air crosses the sugar drying, cooling, storage, quality release, and
 - Amount rule: Refrigerant stock loss adjusted for recovered and transferred ammonia.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1160,7 +1164,7 @@ Wet beet pulp crosses the beet-pulp pressing, drying, and co-product preparation
 - Amount rule: Measured internal pulp transfer from diffusion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -1175,7 +1179,7 @@ Electricity, facility supply crosses the beet-pulp pressing, drying, and co-prod
 - Amount rule: Submetered electricity for pressing, drying auxiliaries and conveying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1190,7 +1194,7 @@ Steam crosses the beet-pulp pressing, drying, and co-product preparation boundar
 - Amount rule: Metered steam for indirect pulp drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1205,7 +1209,7 @@ Natural gas crosses the beet-pulp pressing, drying, and co-product preparation b
 - Amount rule: Metered natural-gas energy for direct pulp drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1220,7 +1224,7 @@ Diesel fuel crosses the beet-pulp pressing, drying, and co-product preparation b
 - Amount rule: Stock-reconciled diesel energy for direct pulp drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1235,7 +1239,7 @@ Liquefied petroleum gas crosses the beet-pulp pressing, drying, and co-product p
 - Amount rule: Metered or stock-reconciled LPG energy for direct pulp drying.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1250,7 +1254,7 @@ Beet molasses crosses the beet-pulp pressing, drying, and co-product preparation
 - Amount rule: Measured molasses applied to beet pulp.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -1280,7 +1284,7 @@ Pressed beet pulp crosses the beet-pulp pressing, drying, and co-product prepara
 - Amount rule: Weighed pressed-pulp output with dry matter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -1295,7 +1299,7 @@ Dried beet pulp crosses the beet-pulp pressing, drying, and co-product preparati
 - Amount rule: Weighed dried-pulp output with dry matter.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -1310,7 +1314,7 @@ Molassed beet pulp crosses the beet-pulp pressing, drying, and co-product prepar
 - Amount rule: Weighed molassed-pulp output with dry matter and molasses addition.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_dispatch`
@@ -1328,7 +1332,7 @@ Off-specification beet pulp crosses the beet-pulp pressing, drying, and co-produ
 - Amount rule: Weighed pulp rejected from useful output and sent to actual treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1346,7 +1350,7 @@ Particulate matter, PM10, to air crosses the beet-pulp pressing, drying, and co-
 - Amount rule: Post-abatement monitored mass or concentration-flow-duration calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1361,7 +1365,7 @@ Nitrogen oxides, to air crosses the beet-pulp pressing, drying, and co-product p
 - Amount rule: Post-abatement monitored mass or fuel-and-factor calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1376,7 +1380,7 @@ Carbon monoxide, to air crosses the beet-pulp pressing, drying, and co-product p
 - Amount rule: Post-abatement monitored mass or fuel-and-factor calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1391,7 +1395,7 @@ Sulfur oxides, to air crosses the beet-pulp pressing, drying, and co-product pre
 - Amount rule: Post-abatement monitored mass or fuel-sulfur calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1406,7 +1410,7 @@ Non-methane volatile organic compounds, to air crosses the beet-pulp pressing, d
 - Amount rule: Post-abatement monitored total non-methane volatile-organic mass.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1428,7 +1432,7 @@ Process water crosses the on-site steam, electricity, and hot-water generation b
 - Amount rule: Metered external boiler make-up water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1443,7 +1447,7 @@ Electricity, facility supply crosses the on-site steam, electricity, and hot-wat
 - Amount rule: Submetered imported electricity used by boilers and generators.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1458,7 +1462,7 @@ Natural gas crosses the on-site steam, electricity, and hot-water generation bou
 - Amount rule: Metered natural-gas energy using the period lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1473,7 +1477,7 @@ Diesel fuel crosses the on-site steam, electricity, and hot-water generation bou
 - Amount rule: Delivery and stock-reconciled diesel energy.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1488,7 +1492,7 @@ Liquefied petroleum gas crosses the on-site steam, electricity, and hot-water ge
 - Amount rule: Metered or stock-reconciled LPG energy.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1503,7 +1507,7 @@ Hard coal crosses the on-site steam, electricity, and hot-water generation bound
 - Amount rule: Delivery and stock-reconciled coal energy with lower heating value.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1518,7 +1522,7 @@ Biogas crosses the on-site steam, electricity, and hot-water generation boundary
 - Amount rule: Metered recovered-biogas energy with methane content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1533,7 +1537,7 @@ Sodium hydroxide crosses the on-site steam, electricity, and hot-water generatio
 - Amount rule: Stock-adjusted mass dosed to boiler-water treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1548,7 +1552,7 @@ Trisodium phosphate crosses the on-site steam, electricity, and hot-water genera
 - Amount rule: Stock-adjusted mass dosed to boiler-water treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1578,7 +1582,7 @@ Steam crosses the on-site steam, electricity, and hot-water generation boundary 
 - Amount rule: Metered useful steam enthalpy sent to production.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1593,7 +1597,7 @@ Electricity crosses the on-site steam, electricity, and hot-water generation bou
 - Amount rule: Metered generated electricity sent to production or export.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1608,7 +1612,7 @@ Hot water crosses the on-site steam, electricity, and hot-water generation bound
 - Amount rule: Metered useful hot-water heat sent to production.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1626,7 +1630,7 @@ Boiler bottom ash crosses the on-site steam, electricity, and hot-water generati
 - Amount rule: Weighed bottom ash by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1641,7 +1645,7 @@ Boiler fly ash crosses the on-site steam, electricity, and hot-water generation 
 - Amount rule: Weighed collected fly ash by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1656,7 +1660,7 @@ Boiler blowdown wastewater crosses the on-site steam, electricity, and hot-water
 - Amount rule: Metered blowdown sent to treatment or discharge.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1674,7 +1678,7 @@ Carbon dioxide, fossil, to air crosses the on-site steam, electricity, and hot-w
 - Amount rule: Fuel input multiplied by a cited carbon and oxidation factor or direct measurement.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1689,7 +1693,7 @@ Carbon dioxide, biogenic, to air crosses the on-site steam, electricity, and hot
 - Amount rule: Biogas input multiplied by a cited biogenic-carbon and oxidation factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1704,7 +1708,7 @@ Nitrogen oxides, to air crosses the on-site steam, electricity, and hot-water ge
 - Amount rule: Post-abatement monitored mass or fuel-and-factor calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1719,7 +1723,7 @@ Sulfur dioxide, to air crosses the on-site steam, electricity, and hot-water gen
 - Amount rule: Post-abatement monitored mass or fuel-sulfur calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1734,7 +1738,7 @@ Carbon monoxide, to air crosses the on-site steam, electricity, and hot-water ge
 - Amount rule: Post-abatement monitored mass or fuel-and-factor calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1749,7 +1753,7 @@ Particulate matter, PM10, to air crosses the on-site steam, electricity, and hot
 - Amount rule: Post-abatement monitored mass or fuel-and-factor calculation.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1771,7 +1775,7 @@ Electricity, facility supply crosses the wastewater collection, treatment, disch
 - Amount rule: Submetered electricity for pumps, aeration and treatment equipment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1786,7 +1790,7 @@ Calcium hydroxide crosses the wastewater collection, treatment, discharge, and r
 - Amount rule: Stock-adjusted mass dosed for pH or precipitation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1801,7 +1805,7 @@ Ferric chloride crosses the wastewater collection, treatment, discharge, and res
 - Amount rule: Stock-adjusted mass dosed for coagulation or phosphorus removal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1816,7 +1820,7 @@ Anionic polyacrylamide crosses the wastewater collection, treatment, discharge, 
 - Amount rule: Stock-adjusted mass dosed for flocculation or sludge dewatering.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_inventory`
@@ -1834,7 +1838,7 @@ Beet-sugar manufacturing wastewater crosses the wastewater collection, treatment
 - Amount rule: Metered net influent by source stream without double counting internal transfers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1859,7 +1863,7 @@ Treated process water crosses the wastewater collection, treatment, discharge, a
 - Amount rule: Metered treated water recycled to a named process or sent to another installation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -1874,7 +1878,7 @@ Biogas crosses the wastewater collection, treatment, discharge, and residual man
 - Amount rule: Metered useful biogas with methane content and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_balance`
@@ -1892,7 +1896,7 @@ Wastewater-treatment sludge crosses the wastewater collection, treatment, discha
 - Amount rule: Weighed wet and dry sludge mass by actual destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_residue_records`
@@ -1910,7 +1914,7 @@ Biochemical oxygen demand, BOD5, to water crosses the wastewater collection, tre
 - Amount rule: Matched treated-effluent volume multiplied by representative BOD5 concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1925,7 +1929,7 @@ Chemical oxygen demand, to water crosses the wastewater collection, treatment, d
 - Amount rule: Matched treated-effluent volume multiplied by representative COD concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1940,7 +1944,7 @@ Suspended solids, to water crosses the wastewater collection, treatment, dischar
 - Amount rule: Matched treated-effluent volume multiplied by representative suspended-solids concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1955,7 +1959,7 @@ Nitrogen, total, to water crosses the wastewater collection, treatment, discharg
 - Amount rule: Matched treated-effluent volume multiplied by representative total-nitrogen concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1970,7 +1974,7 @@ Phosphorus, total, to water crosses the wastewater collection, treatment, discha
 - Amount rule: Matched treated-effluent volume multiplied by representative total-phosphorus concentration.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quantity_quality`
@@ -1985,7 +1989,7 @@ Methane, to air crosses the wastewater collection, treatment, discharge, and res
 - Amount rule: Anaerobic-treatment gas balance minus captured, flared and oxidised methane.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming beet sugar
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -2003,21 +2007,23 @@ Methane, to air crosses the wastewater collection, treatment, discharge, and res
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | all | feedstocks and intermediates | scales, tanks, inventories and laboratory records | flow; mass; inventory; moisture; sucrose; time | calibrated measurement and stock reconciliation | kg | each transfer | full campaign | site | sum each atomic flow and normalise | calibration, ledger and analyses |
-| `cp_water_balance` | all | water and condensate | flowmeters, tanks and moisture records | source; destination; volume; density; reuse flag | meter external and internal streams separately | m3; kg | continuous/shift | full campaign | site | close net site balance | calibration and water-loop diagram |
-| `cp_energy_balance` | all | electricity, steam, hot water and fuels | meters, deliveries and stock | carrier; quantity; LHV; source; destination | carrier-specific meter and stock reconciliation | kWh; MJ | continuous/daily | full campaign | site | preserve carrier identity | meters, invoices and fuel analyses |
-| `cp_chemical_inventory` | purification, energy and treatment | each chemical | purchase, stock and dosing records | chemical; grade; purity; stock; dose | opening plus receipts minus closing and transfers | kg | batch/daily | full campaign | consuming unit | sum each chemical separately | supplier specification and dosing log |
-| `cp_refrigerant_records` | `sugar_finishing` | refrigerant charge and loss | service and stock records | refrigerant; charge; recovery; addition; transfer | refrigerant mass balance | kg | each service; annual | reporting period | refrigeration system | additions minus recovery and inventory change | service log |
-| `cp_product_quality_release` | crystallisation and finishing | crystals and reference sugar | scale and laboratory release | lot; mass; sucrose; moisture; grade; status | calibrated mass and declared analytical method | kg; fraction | each lot | full campaign | product system | net released mass | calibration and release certificate |
-| `cp_coproduct_dispatch` | pulp, lime, molasses and biogas | useful outputs | scales, quality, destination and invoice | product; state; mass; dry matter; destination; value | reconcile dispatch and inventory | kg; MJ | each dispatch | same inventory period | site | separate each product state | specification and acceptance |
-| `cp_packaging_records` | `sugar_finishing` | each package component | BOM, issue and stock | component; material; mass; count; scrap | component mass and stock reconciliation | kg | each lot | same product period | packaging line | each material separately | supplier specification and stock |
-| `cp_waste_and_residue_records` | all | each waste | transfer note, scale and contractor | waste; origin; mass; destination; treatment | weigh dispatch and reconcile storage | kg | each dispatch | full campaign | site | each waste and destination separately | transfer note and acceptance |
-| `cp_wastewater_quantity_quality` | cleaning, purification, energy and treatment | wastewater and water pollutants | flow and laboratory sampling | stream; volume; analyte; concentration; period | match flow and representative sample | m3; kg | continuous/permit | full campaign | each stream | pollutant-specific load | calibration and laboratory report |
-| `cp_air_emissions` | purification, finishing, drying, energy and treatment | each air pollutant | stack, monitor, fuel and operating log | source; pollutant; concentration; flow; time; fuel; factor | direct measurement or transparent calculation | kg | continuous/permit | representative campaign | each source | pollutant-specific mass | monitor/stack report and factor citation |
+| `cp_material_mass_balance` | all | feedstocks and intermediates | scales, tanks, inventories and laboratory records | flow; mass; inventory; moisture; sucrose; time | calibrated measurement and stock reconciliation. sum each atomic flow and normalise | kg | each transfer | full campaign | site | per 1 kg reference flow | calibration, ledger and analyses |
+| `cp_water_balance` | all | water and condensate | flowmeters, tanks and moisture records | source; destination; volume; density; reuse flag | meter external and internal streams separately. close net site balance | m3; kg | continuous/shift | full campaign | site | per 1 kg reference flow | calibration and water-loop diagram |
+| `cp_energy_balance` | all | electricity, steam, hot water and fuels | meters, deliveries and stock | carrier; quantity; LHV; source; destination | carrier-specific meter and stock reconciliation. preserve carrier identity | kWh; MJ | continuous/daily | full campaign | site | per 1 kg reference flow | meters, invoices and fuel analyses |
+| `cp_chemical_inventory` | purification, energy and treatment | each chemical | purchase, stock and dosing records | chemical; grade; purity; stock; dose | opening plus receipts minus closing and transfers. sum each chemical separately | kg | batch/daily | full campaign | consuming unit | per 1 kg reference flow | supplier specification and dosing log |
+| `cp_refrigerant_records` | `sugar_finishing` | refrigerant charge and loss | service and stock records | refrigerant; charge; recovery; addition; transfer | refrigerant mass balance. additions minus recovery and inventory change | kg | each service; annual | reporting period | refrigeration system | per 1 kg reference flow | service log |
+| `cp_product_quality_release` | crystallisation and finishing | crystals and reference sugar | scale and laboratory release | lot; mass; sucrose; moisture; grade; status | calibrated mass and declared analytical method. net released mass | kg; fraction | each lot | full campaign | product system | per 1 kg reference flow | calibration and release certificate |
+| `cp_coproduct_dispatch` | pulp, lime, molasses and biogas | useful outputs | scales, quality, destination and invoice | product; state; mass; dry matter; destination; value | reconcile dispatch and inventory. separate each product state | kg; MJ | each dispatch | same inventory period | site | per 1 kg reference flow | specification and acceptance |
+| `cp_packaging_records` | `sugar_finishing` | each package component | BOM, issue and stock | component; material; mass; count; scrap | component mass and stock reconciliation. each material separately | kg | each lot | same product period | packaging line | per 1 kg reference flow | supplier specification and stock |
+| `cp_waste_and_residue_records` | all | each waste | transfer note, scale and contractor | waste; origin; mass; destination; treatment | weigh dispatch and reconcile storage. each waste and destination separately | kg | each dispatch | full campaign | site | per 1 kg reference flow | transfer note and acceptance |
+| `cp_wastewater_quantity_quality` | cleaning, purification, energy and treatment | wastewater and water pollutants | flow and laboratory sampling | stream; volume; analyte; concentration; period | match flow and representative sample. pollutant-specific load | m3; kg | continuous/permit | full campaign | each stream | per 1 kg reference flow | calibration and laboratory report |
+| `cp_air_emissions` | purification, finishing, drying, energy and treatment | each air pollutant | stack, monitor, fuel and operating log | source; pollutant; concentration; flow; time; fuel; factor | direct measurement or transparent calculation. pollutant-specific mass | kg | continuous/permit | representative campaign | each source | per 1 kg reference flow | monitor/stack report and factor citation |
 
 ### Calculation Rules
 

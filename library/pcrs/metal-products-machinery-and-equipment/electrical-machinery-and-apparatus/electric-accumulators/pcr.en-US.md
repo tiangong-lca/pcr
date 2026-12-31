@@ -33,11 +33,11 @@ The foreground boundary starts at materials, electrodes or plates, electrolytes,
 | How much | 1 kg of released finished product |
 | How well | Meets declared chemistry, voltage, capacity, energy, safety configuration, and release-test specification |
 | How long or cycle | One production lot; lifetime performance remains a separate qualifier |
-| reference_flow_link | Net released-product mass normalized to 1 kg |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | 3C Lithium Battery `000abc1e-59e3-4336-bfd6-66575a4b0bda` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground boundary starts at materials, electrodes or plates, electrolytes,
 | Required qualifiers | chemistry; product level; application; model; voltage; capacity; rated energy where applicable; state of charge; included components and packaging; route; facility; geography; period |
 
 The state100 flow is Product/Mass and classified exactly to CPC 46420. It is not an identity for lead-acid, nickel-based, or other accumulator routes; those products remain UUID-unresolved until an exact state100 flow is verified.
+
+Product and gate — Net released-product mass normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +101,15 @@ The state100 flow is Product/Mass and classified exactly to CPC 46420. It is not
 
 Lithium-ion NMC cathode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium nickel manganese cobalt oxide cathode active material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -114,13 +118,15 @@ Lithium-ion NMC cathode route only.
 
 Lithium-ion LFP cathode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium iron phosphate cathode active material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -129,13 +135,15 @@ Lithium-ion LFP cathode route only.
 
 Lithium-ion LMO cathode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium manganese oxide cathode active material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -144,13 +152,15 @@ Lithium-ion LMO cathode route only.
 
 Lithium-ion graphite-anode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Graphite anode active material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -159,13 +169,15 @@ Lithium-ion graphite-anode route only.
 
 Lead-acid plate route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead oxide for battery paste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -174,13 +186,15 @@ Lead-acid plate route only.
 
 Lead-acid plate route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead alloy grid
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -189,13 +203,15 @@ Lead-acid plate route only.
 
 Nickel-cadmium and nickel-metal-hydride positive-electrode routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel hydroxide positive-electrode material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -204,13 +220,15 @@ Nickel-cadmium and nickel-metal-hydride positive-electrode routes only.
 
 Nickel-cadmium negative-electrode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cadmium hydroxide negative-electrode material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -219,13 +237,15 @@ Nickel-cadmium negative-electrode route only.
 
 Nickel-metal-hydride negative-electrode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Hydrogen-storage metal alloy negative-electrode material
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -234,13 +254,15 @@ Nickel-metal-hydride negative-electrode route only.
 
 Lithium-ion solvent-based electrode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polyvinylidene fluoride binder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -249,13 +271,15 @@ Lithium-ion solvent-based electrode route only.
 
 Lithium-ion water-based graphite-anode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Styrene-butadiene rubber binder
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -264,13 +288,15 @@ Lithium-ion water-based graphite-anode route only.
 
 Only routes whose approved formulation contains carbon black.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Carbon black conductive additive
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -279,13 +305,15 @@ Only routes whose approved formulation contains carbon black.
 
 Lithium-ion PVDF electrode-slurry route only; record virgin and externally recovered NMP separately from internal recirculation.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: N-Methyl-2-pyrrolidone (NMP) `5c41bfdd-a740-4672-aa66-88df7ea25f81`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -294,13 +322,15 @@ Lithium-ion PVDF electrode-slurry route only; record virgin and externally recov
 
 Only water-based slurry, washing, or paste routes; do not merge with cooling water.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`
@@ -309,13 +339,15 @@ Only water-based slurry, washing, or paste routes; do not merge with cooling wat
 
 Lithium-ion cathode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Aluminium foil current collector
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -324,13 +356,15 @@ Lithium-ion cathode route only.
 
 Lithium-ion graphite-anode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Copper foil current collector
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -339,13 +373,15 @@ Lithium-ion graphite-anode route only.
 
 Applicable nickel-based electrode routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel-plated steel electrode substrate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-nickel-battery-1996`
@@ -354,13 +390,15 @@ Applicable nickel-based electrode routes only.
 
 Site-metered electricity attributable to electrode or plate preparation; applicable to every on-site route using electrical equipment.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electricity, alternating current, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record metered electricity for mixing, coating, drying, curing, calendaring, slitting, ventilation, and dry-room service attributable to this process; do not merge it with thermal carriers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_utilities`
 - Sources: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -373,13 +411,15 @@ Site-metered electricity attributable to electrode or plate preparation; applica
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lithium-ion cathode electrode
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -388,13 +428,15 @@ Lithium-ion route only.
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lithium-ion anode electrode
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -403,13 +445,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lead-acid positive plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -418,13 +462,15 @@ Lead-acid route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lead-acid negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -433,13 +479,15 @@ Lead-acid route only.
 
 Nickel-cadmium or nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared nickel hydroxide positive plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -448,13 +496,15 @@ Nickel-cadmium or nickel-metal-hydride route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared cadmium negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -463,13 +513,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared metal-hydride negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_materials`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`; `argonne-lib-flows-2012`
@@ -480,13 +532,15 @@ Nickel-metal-hydride route only.
 
 Lithium-ion NMP recovery route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: NMP distillation residue
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -495,13 +549,15 @@ Lithium-ion NMP recovery route only.
 
 Lithium-ion cathode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium-ion cathode coating scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -510,13 +566,15 @@ Lithium-ion cathode route only.
 
 Lithium-ion anode route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium-ion anode coating scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -525,13 +583,15 @@ Lithium-ion anode route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead-bearing paste scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -540,13 +600,15 @@ Lead-acid route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cadmium-bearing plate scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -555,13 +617,15 @@ Nickel-cadmium route only.
 
 Nickel-based routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel-bearing plate scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -572,13 +636,15 @@ Nickel-based routes only.
 
 Lithium-ion NMP route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: N-Methyl-2-pyrrolidone to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -587,13 +653,15 @@ Lithium-ion NMP route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -602,13 +670,15 @@ Lead-acid route only.
 
 Nickel-based routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -617,13 +687,15 @@ Nickel-based routes only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cadmium to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electrode_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -638,13 +710,15 @@ Nickel-cadmium route only.
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lithium-ion cathode electrode
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -653,13 +727,15 @@ Lithium-ion route only.
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lithium-ion anode electrode
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -668,13 +744,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lead-acid positive plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -683,13 +761,15 @@ Lead-acid route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared lead-acid negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -698,13 +778,15 @@ Lead-acid route only.
 
 Nickel-based routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared nickel hydroxide positive plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -713,13 +795,15 @@ Nickel-based routes only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared cadmium negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -728,13 +812,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Prepared metal-hydride negative plate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -743,13 +829,15 @@ Nickel-metal-hydride route only.
 
 Only product designs specifying PE separator.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polyethylene battery separator
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -758,13 +846,15 @@ Only product designs specifying PE separator.
 
 Only product designs specifying PP separator.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polypropylene battery separator
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -773,13 +863,15 @@ Only product designs specifying PP separator.
 
 Absorbent-glass-mat lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Glass-fibre mat battery separator
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -788,13 +880,15 @@ Absorbent-glass-mat lead-acid route only.
 
 Lithium-ion carbonate-electrolyte route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Ethylene carbonate electrolyte solvent
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -803,13 +897,15 @@ Lithium-ion carbonate-electrolyte route only.
 
 Lithium-ion carbonate-electrolyte route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Dimethyl carbonate electrolyte solvent
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -818,13 +914,15 @@ Lithium-ion carbonate-electrolyte route only.
 
 Lithium-ion LiPF6 electrolyte route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium hexafluorophosphate electrolyte salt
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -833,13 +931,15 @@ Lithium-ion LiPF6 electrolyte route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Sulfuric acid electrolyte
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -848,13 +948,15 @@ Lead-acid route only.
 
 Nickel-cadmium and nickel-metal-hydride routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Potassium hydroxide electrolyte
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -863,13 +965,15 @@ Nickel-cadmium and nickel-metal-hydride routes only.
 
 Only steel-can product configurations.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Steel cell can
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -878,13 +982,15 @@ Only steel-can product configurations.
 
 Pouch-cell configuration only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Aluminium-plastic pouch laminate
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -893,13 +999,15 @@ Pouch-cell configuration only.
 
 Only polypropylene-case configurations.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polypropylene battery case
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -908,13 +1016,15 @@ Only polypropylene-case configurations.
 
 Only designs specifying a copper terminal.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Copper battery terminal
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -923,13 +1033,15 @@ Only designs specifying a copper terminal.
 
 Lead-acid designs specifying a lead terminal.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead battery terminal
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -938,13 +1050,15 @@ Lead-acid designs specifying a lead terminal.
 
 Site-metered electricity attributable to cell assembly, filling, sealing, vacuum, and dry-room equipment.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electricity, alternating current, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record metered electricity for stacking or winding, filling, sealing, vacuum, dry-room, and directly attributable ventilation; do not merge with thermal carriers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_utilities`
 - Sources: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -957,13 +1071,15 @@ Site-metered electricity attributable to cell assembly, filling, sealing, vacuum
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed lithium-ion rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -972,13 +1088,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed lead-acid rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -987,13 +1105,15 @@ Lead-acid route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed nickel-cadmium rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -1002,13 +1122,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed nickel-metal-hydride rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_materials`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-ap42-lead-acid-1995`; `us-epa-nickel-battery-1996`
@@ -1019,13 +1141,15 @@ Nickel-metal-hydride route only.
 
 Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Ethylene carbonate electrolyte waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1034,13 +1158,15 @@ Lithium-ion carbonate-electrolyte route only; determine this constituent from di
 
 Lithium-ion carbonate-electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Dimethyl carbonate electrolyte waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1049,13 +1175,15 @@ Lithium-ion carbonate-electrolyte route only; determine this constituent from di
 
 Lithium-ion LiPF6 electrolyte route only; determine this constituent from direct segregation or a documented waste-composition balance.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lithium hexafluorophosphate electrolyte-salt waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1064,13 +1192,15 @@ Lithium-ion LiPF6 electrolyte route only; determine this constituent from direct
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Spent sulfuric acid electrolyte
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1079,13 +1209,15 @@ Lead-acid route only.
 
 Nickel-based alkaline-electrolyte routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Spent potassium hydroxide electrolyte
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1094,13 +1226,15 @@ Nickel-based alkaline-electrolyte routes only.
 
 Only PE-separator configurations.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polyethylene separator scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1109,13 +1243,15 @@ Only PE-separator configurations.
 
 Only PP-separator configurations.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polypropylene separator scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `ec-battery-pefcr-2018`; `us-epa-battery-effluent-guidelines`
@@ -1126,13 +1262,15 @@ Only PP-separator configurations.
 
 Lithium-ion routes using ethylene carbonate only; keep separate from every other electrolyte solvent.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Ethylene carbonate to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1141,13 +1279,15 @@ Lithium-ion routes using ethylene carbonate only; keep separate from every other
 
 Lithium-ion routes using dimethyl carbonate only; keep separate from every other electrolyte solvent.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Dimethyl carbonate to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1156,13 +1296,15 @@ Lithium-ion routes using dimethyl carbonate only; keep separate from every other
 
 Lead-acid assembly and filling route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Sulfuric acid mist to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cell_waste_releases`
 - Sources: `us-epa-ap42-lead-acid-1995`; `ec-battery-pefcr-2018`
@@ -1177,13 +1319,15 @@ Lead-acid assembly and filling route only.
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed lithium-ion rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1192,13 +1336,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed lead-acid rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1207,13 +1353,15 @@ Lead-acid route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed nickel-cadmium rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1222,13 +1370,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Unformed nickel-metal-hydride rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1237,13 +1387,15 @@ Nickel-metal-hydride route only.
 
 Imported site-metered electricity attributable to formation, ageing, cycling, and release testing.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electricity, alternating current, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record imported metered electricity for formation, ageing, cycling, and release testing before subtracting separately metered electricity returned and reused.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`; `porzio-scown-2021`
@@ -1252,13 +1404,15 @@ Imported site-metered electricity attributable to formation, ageing, cycling, an
 
 Make-up deionised water crossing the formation-cooling boundary; applicable only where this water quality is actually used.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record make-up deionised cooling water only when it crosses the process boundary; do not record closed-loop recirculation as repeated input.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1271,13 +1425,15 @@ Make-up deionised water crossing the formation-cooling boundary; applicable only
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested lithium-ion rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1286,13 +1442,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested lead-acid rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1301,13 +1459,15 @@ Lead-acid route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested nickel-cadmium rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1316,13 +1476,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested nickel-metal-hydride rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-battery-pefcr-2018`
@@ -1331,13 +1493,15 @@ Nickel-metal-hydride route only.
 
 Separately metered electricity that leaves formation testing and crosses the declared foreground boundary.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electricity exported from formation testing
 - Flow property / unit: Energy / kWh
 - Amount rule: Record only electricity separately metered as crossing the foreground boundary; do not also subtract it from imported electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `ec-pef-method-2021`
@@ -1348,13 +1512,15 @@ Separately metered electricity that leaves formation testing and crosses the dec
 
 Lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Rejected lithium-ion rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1363,13 +1529,15 @@ Lithium-ion route only.
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Rejected lead-acid rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1378,13 +1546,15 @@ Lead-acid route only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Rejected nickel-cadmium rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1393,13 +1563,15 @@ Nickel-cadmium route only.
 
 Nickel-metal-hydride route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Rejected nickel-metal-hydride rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1408,13 +1580,15 @@ Nickel-metal-hydride route only.
 
 Only when a physically collected formation wastewater stream leaves this process; substance releases to water remain separate elementary flows.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Formation-process wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`; `us-epa-battery-effluent-guidelines`
@@ -1425,13 +1599,15 @@ Only when a physically collected formation wastewater stream leaves this process
 
 Lead-acid formation route when vented hydrogen crosses the boundary.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Hydrogen to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`
@@ -1440,13 +1616,15 @@ Lead-acid formation route when vented hydrogen crosses the boundary.
 
 Lead-acid formation route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Sulfuric acid mist to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formation_testing`
 - Sources: `us-epa-ap42-lead-acid-1995`
@@ -1461,13 +1639,15 @@ Lead-acid formation route only.
 
 Lithium-ion module or pack route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested lithium-ion rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1476,13 +1656,15 @@ Lithium-ion module or pack route only.
 
 Lead-acid battery assembly route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested lead-acid rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1491,13 +1673,15 @@ Lead-acid battery assembly route only.
 
 Nickel-cadmium battery assembly route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested nickel-cadmium rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1506,13 +1690,15 @@ Nickel-cadmium battery assembly route only.
 
 Nickel-metal-hydride battery assembly route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Tested nickel-metal-hydride rechargeable cell
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1521,13 +1707,15 @@ Nickel-metal-hydride battery assembly route only.
 
 Only designs specifying an aluminium enclosure.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Aluminium battery-pack enclosure
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1536,13 +1724,15 @@ Only designs specifying an aluminium enclosure.
 
 Only designs specifying a steel enclosure.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Steel battery-pack enclosure
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1551,13 +1741,15 @@ Only designs specifying a steel enclosure.
 
 Only designs specifying a copper busbar.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Copper busbar
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1566,13 +1758,15 @@ Only designs specifying a copper busbar.
 
 Only designs containing this cable.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Insulated copper cable
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1581,13 +1775,15 @@ Only designs containing this cable.
 
 Only products containing a battery-management circuit.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Printed circuit board for battery management system
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1596,13 +1792,15 @@ Only products containing a battery-management circuit.
 
 Only products containing this connector.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electrical connector for battery pack
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1611,13 +1809,15 @@ Only products containing this connector.
 
 Only liquid-cooled designs using ethylene glycol.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Ethylene glycol coolant
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1626,13 +1826,15 @@ Only liquid-cooled designs using ethylene glycol.
 
 Only liquid-cooled designs using deionised water; record separately from ethylene glycol.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Deionised water `5b3acbab-2518-4406-8736-d21f222d757a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1641,13 +1843,15 @@ Only liquid-cooled designs using deionised water; record separately from ethylen
 
 Only packaging included at the declared factory gate.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Corrugated cardboard carton
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1656,13 +1860,15 @@ Only packaging included at the declared factory gate.
 
 Only pallets included at the declared factory gate.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Wood pallet
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1671,13 +1877,15 @@ Only pallets included at the declared factory gate.
 
 Only film included at the declared factory gate.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`; `argonne-lib-flows-2012`
@@ -1686,13 +1894,15 @@ Only film included at the declared factory gate.
 
 Site-metered electricity attributable to module or pack joining, fastening, welding, controls installation, and final testing.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Electricity, alternating current, at plant
 - Flow property / unit: Energy / kWh
 - Amount rule: Record metered electricity for joining, fastening, welding, electronics installation, leak testing, and final assembly; do not merge with heat or fuel.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1703,15 +1913,19 @@ Site-metered electricity attributable to module or pack joining, fastening, weld
 
 ###### 3C Lithium Battery (`reference_product_output`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 The verified CPC 46420 Product/Mass reference output, applicable only to the declared 3C lithium-battery route.
+
+Output measurement — Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified. Source basis — 1 kg of conforming finished reference product.
 
 - Selected flow: 3C Lithium Battery `000abc1e-59e3-4336-bfd6-66575a4b0bda`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Set exactly 1 kg for the CPC 46420 representative lithium-battery route after release-test acceptance; another chemistry must remain unresolved until an exact Product/Mass CPC 46420 state100 flow is verified.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg of conforming finished reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `unsd-cpc-3-0`
@@ -1722,13 +1936,15 @@ The verified CPC 46420 Product/Mass reference output, applicable only to the dec
 
 Aluminium-enclosure route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Aluminium enclosure scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1737,13 +1953,15 @@ Aluminium-enclosure route only.
 
 Steel-enclosure route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Steel enclosure scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1752,13 +1970,15 @@ Steel-enclosure route only.
 
 Copper-busbar route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Copper busbar scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1767,13 +1987,15 @@ Copper-busbar route only.
 
 Only products with battery-management electronics.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Battery-management electronic waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1782,13 +2004,15 @@ Only products with battery-management electronics.
 
 Only when cardboard becomes waste inside the declared gate.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Corrugated cardboard packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1797,13 +2021,15 @@ Only when cardboard becomes waste inside the declared gate.
 
 Only when film becomes waste inside the declared gate.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Polyethylene packaging-film waste
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pack_assembly`
 - Sources: `ec-battery-pefcr-2018`
@@ -1818,13 +2044,15 @@ Only when film becomes waste inside the declared gate.
 
 Metered steam serving the declared battery-manufacturing route; keep separate from hot water and fuels.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Steam supplied to battery manufacturing
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered purchased or generated steam; do not relabel it as generic heat.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-battery-pefcr-2018`
@@ -1833,13 +2061,15 @@ Metered steam serving the declared battery-manufacturing route; keep separate fr
 
 Metered hot-water energy serving the declared battery-manufacturing route; keep separate from steam.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Hot water supplied to battery manufacturing
 - Flow property / unit: Energy / MJ
 - Amount rule: Record metered hot water separately from steam.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-battery-pefcr-2018`
@@ -1848,13 +2078,15 @@ Metered hot-water energy serving the declared battery-manufacturing route; keep 
 
 Metered natural gas combusted in equipment serving the declared product; keep separate from other fuels.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Natural gas combusted on site
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-pef-method-2021`
@@ -1863,13 +2095,15 @@ Metered natural gas combusted in equipment serving the declared product; keep se
 
 Metered diesel combusted in equipment serving the declared product; keep separate from other fuels.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Diesel fuel combusted on site
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-pef-method-2021`
@@ -1878,13 +2112,15 @@ Metered diesel combusted in equipment serving the declared product; keep separat
 
 Metered LPG combusted in equipment serving the declared product; keep separate from other fuels.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Liquefied petroleum gas combusted on site
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the metered lower-heating-value energy of this single fuel used for the declared product; do not merge different fuels.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-pef-method-2021`
@@ -1893,13 +2129,15 @@ Metered LPG combusted in equipment serving the declared product; keep separate f
 
 Named R-134a make-up charged to cooling equipment serving the declared product; other refrigerants require separate rows.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Refrigerant R-134a
 - Flow property / unit: Mass / kg
 - Amount rule: Record purchased make-up R-134a charged to equipment serving the declared product; any other refrigerant must be a separate named row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
 - Sources: `ec-pef-method-2021`
@@ -1912,13 +2150,15 @@ Named R-134a make-up charged to cooling equipment serving the declared product; 
 
 Lead-acid route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead-bearing battery-manufacturing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`
@@ -1927,13 +2167,15 @@ Lead-acid route only. Record the physically collected wastewater mass or volume;
 
 Nickel-based routes only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel-bearing battery-manufacturing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`
@@ -1942,13 +2184,15 @@ Nickel-based routes only. Record the physically collected wastewater mass or vol
 
 Nickel-cadmium route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cadmium-bearing battery-manufacturing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`
@@ -1957,13 +2201,15 @@ Nickel-cadmium route only. Record the physically collected wastewater mass or vo
 
 Cobalt-containing lithium-ion route only. Record the physically collected wastewater mass or volume; do not use it in place of substance releases to water.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cobalt-bearing battery-manufacturing wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Record the route-specific foreground quantity from reconciled receipts, issues, meters, laboratory results, or waste records; use zero only with a documented not-applicable determination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`
@@ -1974,13 +2220,15 @@ Cobalt-containing lithium-ion route only. Record the physically collected wastew
 
 Lead-acid route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Lead to water
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -1989,13 +2237,15 @@ Lead-acid route only.
 
 Nickel-based routes only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nickel to water
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2004,13 +2254,15 @@ Nickel-based routes only.
 
 Nickel-cadmium route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cadmium to water
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2019,13 +2271,15 @@ Nickel-cadmium route only.
 
 Cobalt-containing lithium-ion route only.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Cobalt to water
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2034,13 +2288,15 @@ Cobalt-containing lithium-ion route only.
 
 Only on-site fossil-fuel combustion attributable to the declared product.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2049,13 +2305,15 @@ Only on-site fossil-fuel combustion attributable to the declared product.
 
 Only measured or calculated on-site combustion releases.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nitric oxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2064,13 +2322,15 @@ Only measured or calculated on-site combustion releases.
 
 Only measured or calculated on-site combustion releases reported as nitrogen dioxide mass.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2079,13 +2339,15 @@ Only measured or calculated on-site combustion releases reported as nitrogen dio
 
 Only measured or calculated on-site combustion releases.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2094,13 +2356,15 @@ Only measured or calculated on-site combustion releases.
 
 Only measured or mass-balance leakage of R-134a.
 
+Source basis — per kg of the conforming output of this process.
+
 - Selected flow: Refrigerant R-134a to air
 - Flow property / unit: Mass / kg
 - Amount rule: Record the mass of this single named substance released to the stated compartment from monitoring or a documented substance balance.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg of the conforming output of this process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_releases`
 - Sources: `us-epa-battery-effluent-guidelines`; `ec-pef-method-2021`
@@ -2120,16 +2384,16 @@ Only measured or mass-balance leakage of R-134a.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_electrode_materials` | electrode_plate_preparation | Route-specific materials and prepared electrodes | source records | receipts, issues, returns, stock, batch output | Reconcile named exchange records to process output and stock change | kg | each lot; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_electrode_utilities` | electrode_plate_preparation | Electricity | source records | meter id, readings, allocation driver, output mass | Reconcile named exchange records to process output and stock change | kWh | continuous; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_electrode_waste_releases` | electrode_plate_preparation | Scrap and single-substance air releases | source records | waste identity, mass, substance, compartment, concentration, volume | Reconcile named exchange records to process output and stock change | kg | each shipment or monitoring event | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_cell_materials` | cell_assembly_sealing | Cell components, electrolyte constituents, and sealed cells | source records | BOM revision, item, lot, issue, return, output mass | Reconcile named exchange records to process output and stock change | kg | each lot; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_cell_utilities` | cell_assembly_sealing | Electricity | source records | meter id, readings, allocation driver, output mass | Reconcile named exchange records to process output and stock change | kWh | continuous; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_cell_waste_releases` | cell_assembly_sealing | Material-specific waste and single-substance air releases | source records | waste identity, mass, substance, compartment, concentration, volume | Reconcile named exchange records to process output and stock change | kg | each shipment or monitoring event | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_formation_testing` | formation_ageing_testing | Cells, electricity, water, rejects, wastewater, and releases | source records | cycler log, meter readings, batch, pass/fail, mass, discharge result | Reconcile named exchange records to process output and stock change | kg, kWh | each cycle and batch | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_pack_assembly` | module_pack_assembly | Cells, pack parts, packaging, electricity, product, and material-specific waste | source records | as-built BOM, issue, return, meter, release mass, waste ticket | Reconcile named exchange records to process output and stock change | kg, kWh | each lot; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_site_utilities` | site_utilities_treatment | Steam, hot water, fuels, and refrigerant make-up | source records | carrier identity, meter or invoice, heating value, allocation driver | Reconcile named exchange records to process output and stock change | kg, MJ | continuous or each invoice | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
-| `cp_site_releases` | site_utilities_treatment | Route-specific wastewater and single-substance releases | source records | stream identity, volume, substance, concentration, compartment, treatment | Reconcile named exchange records to process output and stock change | kg, m3 | each monitoring event; monthly reconciliation | same representative period | all serving lines and systems | aggregate only identical flow, route, compartment, and unit | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_electrode_materials` | electrode_plate_preparation | Route-specific materials and prepared electrodes | source records | receipts, issues, returns, stock, batch output | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg | each lot; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_electrode_utilities` | electrode_plate_preparation | Electricity | source records | meter id, readings, allocation driver, output mass | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kWh | continuous; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_electrode_waste_releases` | electrode_plate_preparation | Scrap and single-substance air releases | source records | waste identity, mass, substance, compartment, concentration, volume | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg | each shipment or monitoring event | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_cell_materials` | cell_assembly_sealing | Cell components, electrolyte constituents, and sealed cells | source records | BOM revision, item, lot, issue, return, output mass | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg | each lot; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_cell_utilities` | cell_assembly_sealing | Electricity | source records | meter id, readings, allocation driver, output mass | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kWh | continuous; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_cell_waste_releases` | cell_assembly_sealing | Material-specific waste and single-substance air releases | source records | waste identity, mass, substance, compartment, concentration, volume | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg | each shipment or monitoring event | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_formation_testing` | formation_ageing_testing | Cells, electricity, water, rejects, wastewater, and releases | source records | cycler log, meter readings, batch, pass/fail, mass, discharge result | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg, kWh | each cycle and batch | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_pack_assembly` | module_pack_assembly | Cells, pack parts, packaging, electricity, product, and material-specific waste | source records | as-built BOM, issue, return, meter, release mass, waste ticket | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg, kWh | each lot; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_site_utilities` | site_utilities_treatment | Steam, hot water, fuels, and refrigerant make-up | source records | carrier identity, meter or invoice, heating value, allocation driver | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg, MJ | continuous or each invoice | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
+| `cp_site_releases` | site_utilities_treatment | Route-specific wastewater and single-substance releases | source records | stream identity, volume, substance, concentration, compartment, treatment | Reconcile named exchange records to process output and stock change. aggregate only identical flow, route, compartment, and unit | kg, m3 | each monitoring event; monthly reconciliation | same representative period | all serving lines and systems | per 1 kg reference flow | calibration, invoice, BOM, laboratory, or manifest evidence |
 
 ### Calculation Rules
 
@@ -2140,6 +2404,8 @@ Only measured or mass-balance leakage of R-134a.
 | `calc_substance_release` | Each air or water substance | Concentration × measured flow or documented input-output substance balance, with conversions retained. | substance concentration; flow; density when needed | kg by substance and compartment | `us-epa-battery-effluent-guidelines` |
 | `calc_energy_register` | Electricity | Imported electricity minus separately metered internal return; exported electricity stays a separate output. | import; internal return; export | net input and separate export | `ec-pef-method-2021` |
 | `calc_mass_balance` | Each process and package | Reconcile inputs and opening stock to products, each waste, each release, and closing stock; investigate residuals. | atomic rows and stock | residual and explanation |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Use reference_product_output only for the matching released lithium battery. If sold as a tested cell, reconcile the corresponding tested cell mass at release without adding pack assembly. Require a verified product identity before binding any other chemistry or form. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

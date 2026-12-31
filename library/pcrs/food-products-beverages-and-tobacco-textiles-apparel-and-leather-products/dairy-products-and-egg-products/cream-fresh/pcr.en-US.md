@@ -39,7 +39,7 @@ This PCR defines a dairy-processing foreground boundary. Dairy farming, raw-milk
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cream, fresh `e58b11a6-5d86-40a3-bed6-e365a95d0981` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -105,7 +105,7 @@ Raw milk crosses the facility gate and supplies the milkfat and non-fat solids s
 - Amount rule: measured accepted raw-milk mass attributable to the represented production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_and_composition`
@@ -123,13 +123,15 @@ Raw milk crosses the facility gate and supplies the milkfat and non-fat solids s
 
 Electricity used by receiving pumps, storage agitation, separation, standardization, and transfers is recorded separately from thermal energy.
 
+Source basis — per measured kg of separated cream transferred to heat treatment.
+
 - Selected flow: Electricity, supplied to dairy processing
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or calculated share from equipment power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of separated cream transferred to heat treatment
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `dairy-pefcr-2025`
@@ -159,7 +161,7 @@ The intermediate cream output is measured or calculated from calibrated tank and
 - Amount rule: measured transferred mass, reconciled with milkfat and total-mass balances
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_coproduct_and_loss`
@@ -182,7 +184,7 @@ Skimmed milk leaving separation is a co-product, not a negative raw-milk input o
 - Amount rule: measured co-product mass with measured dry matter or total solids
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_coproduct_and_loss`
@@ -202,13 +204,15 @@ Skimmed milk leaving separation is a co-product, not a negative raw-milk input o
 
 Separator sludge, off-spec dairy material, spills, and unrecovered start-up or change-over product are recorded by destination.
 
+Source basis — per measured kg of separated cream.
+
 - Selected flow: Dairy processing residue or product loss
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or mass-balance-calculated loss sent to recovery, feed, wastewater treatment, or disposal
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of separated cream
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_coproduct_and_loss`
 - Sources: `epa-dairy-effluent-guidelines`; `mass-balance-identity`
@@ -233,13 +237,15 @@ Separator sludge, off-spec dairy material, spills, and unrecovered start-up or c
 
 The separated cream transferred from the prior foreground process is reconciled by batch or production period.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Cream, separated intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: transferred mass from `separated_cream_intermediate`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_coproduct_and_loss`
 - Sources: `mass-balance-identity`
@@ -256,13 +262,15 @@ The separated cream transferred from the prior foreground process is reconciled 
 
 Fuel or purchased heat used for cream heat treatment and attributable hot-water service is recorded by carrier before conversion to MJ.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Thermal energy, supplied to dairy processing
 - Flow property / unit: Energy / MJ
 - Amount rule: metered fuel or heat multiplied by documented net calorific value and allocated to the represented process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `dairy-pefcr-2025`; `codex-cxc-57-2004`
@@ -279,13 +287,15 @@ Fuel or purchased heat used for cream heat treatment and attributable hot-water 
 
 Electricity for heat-exchange pumping, optional homogenization, chilling, and transfers is recorded by equipment or allocation period.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Electricity, supplied to dairy processing
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or calculated equipment-power-by-runtime use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `dairy-pefcr-2025`
@@ -310,13 +320,15 @@ Electricity for heat-exchange pumping, optional homogenization, chilling, and tr
 
 Cream output is accepted only when the batch heat-treatment record and product specification meet the declared control criteria.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Cream, pasteurized and cooled
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted mass transferred to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_and_product_release`
 - Sources: `codex-cxc-57-2004`; `eu-reg-853-2004`
@@ -336,13 +348,15 @@ Cream output is accepted only when the batch heat-treatment record and product s
 
 Rejected or unrecovered cream from thermal-process start-up, shut-down, change-over, or failed release is recorded by destination.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Dairy processing residue or product loss
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured rejected mass or difference in the reconciled cream balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_coproduct_and_loss`
 - Sources: `epa-dairy-effluent-guidelines`; `mass-balance-identity`
@@ -361,13 +375,15 @@ Rejected or unrecovered cream from thermal-process start-up, shut-down, change-o
 
 Record actual refrigerant type and calculated leakage from inventory reconciliation for equipment serving the represented line or storage zone.
 
+Source basis — per measured kg of pasteurized cream output.
+
 - Selected flow: Refrigerant, emitted to air
 - Flow property / unit: Mass / kg
 - Amount rule: opening inventory plus additions minus closing inventory and documented recovery, allocated to the represented cream line
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of pasteurized cream output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_inventory`
 - Sources: `dairy-pefcr-2025`
@@ -395,7 +411,7 @@ Accepted pasteurized cream enters the filling system and is reconciled with net 
 - Amount rule: measured transferred mass from `pasteurized_cream_output`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_coproduct_and_loss`
@@ -418,7 +434,7 @@ Packaging is recorded by material, component, recycled content where known, and 
 - Amount rule: bill-of-material mass attributable to accepted filled product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_finished_product`
@@ -441,7 +457,7 @@ Electricity for filling, packaging, cold-room operation, and local warehouse sto
 - Amount rule: metered use or documented allocation of line and cold-store electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -467,12 +483,14 @@ Electricity for filling, packaging, cold-room operation, and local warehouse sto
 
 This is the reference product after acceptance of net mass, composition, heat treatment, packaging state, and refrigerated exit condition.
 
+Output measurement — fixed reference output of 1 kg net fresh cream.
+
 - Selected flow: Cream, fresh `e58b11a6-5d86-40a3-bed6-e365a95d0981`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: fixed reference output of 1 kg net fresh cream
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -498,7 +516,7 @@ Record dairy product loss and rejected packaging as separate waste materials and
 - Amount rule: measured reject mass by dairy and packaging material category
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_finished_product`
@@ -529,7 +547,7 @@ Record potable, reclaimed, and recirculated water separately by source and inten
 - Amount rule: measured make-up water and final-rinse water attributable to the represented process line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_wastewater`
@@ -552,7 +570,7 @@ Cleaning agents are recorded by chemical identity, concentration, delivered mass
 - Amount rule: purchase, dosing, or batch-record mass reconciled for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_wastewater`
@@ -585,7 +603,7 @@ Wastewater includes cleaning rinses and product-bearing discharges; record volum
 - Amount rule: measured wastewater volume and COD load attributable to the represented line or allocated facility remainder
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net fresh cream at facility gate after allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_chemicals_and_wastewater`
@@ -617,13 +635,13 @@ Wastewater includes cleaning rinses and product-bearing discharges; record volum
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_milk_and_composition` | `milk_receiving_and_separation` | Raw milk and dairy composition | Scale tickets, tank meters, laboratory results, supplier receipts | receipt_id; supplier; milk_species; gross_mass; tare_mass; accepted_mass; receipt_temperature; milkfat_mass_fraction; dry_matter_fraction; sample_id; test_method; timestamp | Calibrated weighbridge or flow meter plus representative compositional sampling | kg; degrees C; % by mass | Each receipt or tank lot | All receipts represented by the dataset period | All suppliers and receiving points feeding the represented line | Sum accepted mass; mass-weight composition; retain rejected receipts separately | Calibration certificates; chain of custody; laboratory QA; supplier reconciliation |
-| `cp_product_coproduct_and_loss` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage` | Cream, skimmed milk, and dairy losses | Calibrated meters, tank levels, batch records, waste tickets | batch_id; flow_role; opening_mass; inflow_mass; outflow_mass; closing_mass; milkfat_fraction; dry_matter_fraction; destination; timestamp | Batch or period mass and milk-solids reconciliation | kg; % by mass | Each batch and monthly reconciliation | Complete represented production period | All relevant tanks, separators, pasteurizers, fillers, and loss destinations | Sum flows by role; calculate mass and solids imbalance before normalization | Meter calibration; signed batch record; destination ticket; reconciliation report |
-| `cp_energy_records` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage`; `cleaning_and_wastewater` | Electricity and thermal energy | Submeters, utility invoices, fuel meters, equipment runtime | meter_id; carrier; opening_reading; closing_reading; unit; net_calorific_value; equipment_power; runtime; production_line; storage_duration; period | Prefer line or equipment meters; otherwise documented same-period allocation | kWh; MJ; fuel unit | Continuous or per batch, reconciled monthly | Same period as represented output | Receiving, separator, pasteurizer, homogenizer, chiller, filler, cold store, and CIP serving the line | Difference readings; convert fuel to MJ; assign direct meters first; allocate only remainder | Meter calibration; invoice match; conversion factor source; no overlapping meter hierarchy |
-| `cp_heat_treatment_and_product_release` | `pasteurization_and_cooling` | Heat treatment, cooling, and accepted cream | Continuous recorder, batch chart, diversion log, product release record | batch_id; product_fat; inlet_temperature; legal_or_validated_target; holding_temperature; holding_time; flow_diversion_events; phosphatase_or_equivalent_result; outlet_temperature; release_status | Validated time-temperature recorder and release review under HACCP | degrees C; seconds or minutes; pass/fail | Every batch or continuous production run | All reference product represented | Each pasteurizer and product route | Accept only released mass; segregate diversion and rejected output | Calibration; validation study; signed release; deviation and corrective-action record |
-| `cp_packaging_and_finished_product` | `filling_and_cold_storage` | Packaging, finished product, and filling rejects | Bill of materials, packaging issue/return record, checkweigher, warehouse release | sku; package_component; material; issued_mass; returned_mass; reject_mass; filled_units; net_mass; bulk_flag; exit_temperature; release_time | Reconcile issued packaging and accepted net product by SKU | kg; count; degrees C | Each batch or packaging campaign | Complete represented production period | All filling lines and local warehouse releases in scope | Net material use and accepted product mass; separate dairy and packaging waste | Supplier specification; checkweigher verification; stock reconciliation; release record |
-| `cp_cleaning_water_chemicals_and_wastewater` | `cleaning_and_wastewater` | Water, cleaning agents, and wastewater | Water meters, CIP recipes, dosing logs, effluent meter and laboratory data | water_source; meter_reading; reuse_volume; use_category; chemical_name; concentration; dose_mass; rinse_volume; wastewater_volume; COD_concentration; discharge_route; period | Metered balance plus recipe and effluent sampling | L or m3; kg; kg COD/m3 | Each CIP cycle where available; monthly reconciliation | Same period as represented output | Process line and shared CIP or wastewater systems serving it | Direct assignment first; allocate facility remainder per Section 7; calculate COD load as volume x concentration | Meter calibration; chemical stock reconciliation; laboratory QA; discharge invoice or permit record |
-| `cp_refrigerant_inventory` | `pasteurization_and_cooling`; `filling_and_cold_storage` | Direct refrigerant emissions | Equipment register, service logs, purchase and recovery records | equipment_id; refrigerant_type; opening_charge; additions; recovered_mass; closing_charge; service_date; served_zone; period | Refrigerant mass inventory reconciliation by equipment | kg refrigerant | Each service event and annual closure | Period overlapping represented output; disclose mismatch | Cooling equipment serving process and storage zones | Calculate leakage; assign direct equipment first; allocate shared remainder by documented cooling service | Technician record; purchase/recovery evidence; charge verification; no negative leakage without correction |
+| `cp_milk_and_composition` | `milk_receiving_and_separation` | Raw milk and dairy composition | Scale tickets, tank meters, laboratory results, supplier receipts | receipt_id; supplier; milk_species; gross_mass; tare_mass; accepted_mass; receipt_temperature; milkfat_mass_fraction; dry_matter_fraction; sample_id; test_method; timestamp | Calibrated weighbridge or flow meter plus representative compositional sampling. Sum accepted mass; mass-weight composition; retain rejected receipts separately | kg; degrees C; % by mass | Each receipt or tank lot | All receipts represented by the dataset period | All suppliers and receiving points feeding the represented line | per 1 kg reference flow | Calibration certificates; chain of custody; laboratory QA; supplier reconciliation |
+| `cp_product_coproduct_and_loss` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage` | Cream, skimmed milk, and dairy losses | Calibrated meters, tank levels, batch records, waste tickets | batch_id; flow_role; opening_mass; inflow_mass; outflow_mass; closing_mass; milkfat_fraction; dry_matter_fraction; destination; timestamp | Batch or period mass and milk-solids reconciliation. Sum flows by role; calculate mass and solids imbalance before normalization | kg; % by mass | Each batch and monthly reconciliation | Complete represented production period | All relevant tanks, separators, pasteurizers, fillers, and loss destinations | per 1 kg reference flow | Meter calibration; signed batch record; destination ticket; reconciliation report |
+| `cp_energy_records` | `milk_receiving_and_separation`; `pasteurization_and_cooling`; `filling_and_cold_storage`; `cleaning_and_wastewater` | Electricity and thermal energy | Submeters, utility invoices, fuel meters, equipment runtime | meter_id; carrier; opening_reading; closing_reading; unit; net_calorific_value; equipment_power; runtime; production_line; storage_duration; period | Prefer line or equipment meters; otherwise documented same-period allocation. Difference readings; convert fuel to MJ; assign direct meters first; allocate only remainder | kWh; MJ; fuel unit | Continuous or per batch, reconciled monthly | Same period as represented output | Receiving, separator, pasteurizer, homogenizer, chiller, filler, cold store, and CIP serving the line | per 1 kg reference flow | Meter calibration; invoice match; conversion factor source; no overlapping meter hierarchy |
+| `cp_heat_treatment_and_product_release` | `pasteurization_and_cooling` | Heat treatment, cooling, and accepted cream | Continuous recorder, batch chart, diversion log, product release record | batch_id; product_fat; inlet_temperature; legal_or_validated_target; holding_temperature; holding_time; flow_diversion_events; phosphatase_or_equivalent_result; outlet_temperature; release_status | Validated time-temperature recorder and release review under HACCP. Accept only released mass; segregate diversion and rejected output | degrees C; seconds or minutes; pass/fail | Every batch or continuous production run | All reference product represented | Each pasteurizer and product route | per 1 kg reference flow | Calibration; validation study; signed release; deviation and corrective-action record |
+| `cp_packaging_and_finished_product` | `filling_and_cold_storage` | Packaging, finished product, and filling rejects | Bill of materials, packaging issue/return record, checkweigher, warehouse release | sku; package_component; material; issued_mass; returned_mass; reject_mass; filled_units; net_mass; bulk_flag; exit_temperature; release_time | Reconcile issued packaging and accepted net product by SKU. Net material use and accepted product mass; separate dairy and packaging waste | kg; count; degrees C | Each batch or packaging campaign | Complete represented production period | All filling lines and local warehouse releases in scope | per 1 kg reference flow | Supplier specification; checkweigher verification; stock reconciliation; release record |
+| `cp_cleaning_water_chemicals_and_wastewater` | `cleaning_and_wastewater` | Water, cleaning agents, and wastewater | Water meters, CIP recipes, dosing logs, effluent meter and laboratory data | water_source; meter_reading; reuse_volume; use_category; chemical_name; concentration; dose_mass; rinse_volume; wastewater_volume; COD_concentration; discharge_route; period | Metered balance plus recipe and effluent sampling. Direct assignment first; allocate facility remainder per Section 7; calculate COD load as volume x concentration | L or m3; kg; kg COD/m3 | Each CIP cycle where available; monthly reconciliation | Same period as represented output | Process line and shared CIP or wastewater systems serving it | per 1 kg reference flow | Meter calibration; chemical stock reconciliation; laboratory QA; discharge invoice or permit record |
+| `cp_refrigerant_inventory` | `pasteurization_and_cooling`; `filling_and_cold_storage` | Direct refrigerant emissions | Equipment register, service logs, purchase and recovery records | equipment_id; refrigerant_type; opening_charge; additions; recovered_mass; closing_charge; service_date; served_zone; period | Refrigerant mass inventory reconciliation by equipment. Calculate leakage; assign direct equipment first; allocate shared remainder by documented cooling service | kg refrigerant | Each service event and annual closure | Period overlapping represented output; disclose mismatch | Cooling equipment serving process and storage zones | per 1 kg reference flow | Technician record; purchase/recovery evidence; charge verification; no negative leakage without correction |
 
 ### Calculation Rules
 
@@ -634,6 +652,7 @@ Wastewater includes cleaning rinses and product-bearing discharges; record volum
 | `calc_dry_matter_allocation` | Joint dairy processing burdens | `AF_i = (Q_i x DM_i) / sum(Q_j x DM_j)` for all co-products; allocate only the joint or residual burden by `AF_i` | Co-product mass `Q`; product-specific dry-matter fraction `DM`; joint burden | Product allocation factors and allocated quantities | `dairy-pefcr-2025` |
 | `calc_wastewater_cod_load` | Wastewater to treatment | `COD load = wastewater volume x COD concentration`, with compatible volume and concentration units | Metered wastewater volume; sampled COD concentration | kg COD for the period and normalized kg COD/kg cream | `dairy-pefcr-2025` |
 | `calc_refrigerant_leakage` | Cooling equipment | `leakage = opening charge + additions - recovered mass - closing charge`; investigate negative or implausible values before allocation | Refrigerant inventory and service records | kg refrigerant released by type | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

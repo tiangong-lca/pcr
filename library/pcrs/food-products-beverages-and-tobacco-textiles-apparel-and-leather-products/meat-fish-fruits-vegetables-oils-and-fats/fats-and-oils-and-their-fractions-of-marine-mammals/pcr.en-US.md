@@ -39,11 +39,11 @@ No reviewed source used here establishes one cross-species composition or one un
 | How much | 1 kg net product mass |
 | How well | Meets the producer's declared product specification and destination-market requirements; species, source, product state, intended use, and regulatory chain are complete |
 | How long or cycle | At factory-gate transfer for the declared batch; no service duration is assigned |
-| reference_flow_link | The reference product output in `product_finishing_storage` is normalized to 1 kg net product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fats and oils and their fractions, of marine mammals `e203a8c3-0e12-46f4-bef7-fb2bb53cc8a3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ No reviewed source used here establishes one cross-species composition or one un
 | Required qualifiers | declared marine-mammal common and scientific species name; source population or stock and geography; source-material route; acquisition and processing jurisdiction; authorization and chain-of-custody references; product state; physical fraction identity where applicable; intended use; destination market; factory-gate geography; batch and production dates; net mass basis |
 
 When constructing a foreground data package, every required qualifier shall be recorded in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent auditable field. A generic “marine oil” or “animal oil” label is insufficient. The reference flow UUID identifies the Tiangong product flow only; it does not certify species, composition, legality, ethics, quality, or market eligibility.
+
+Product and gate — The reference product output in `product_finishing_storage` is normalized to 1 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -108,12 +110,14 @@ When constructing a foreground data package, every required qualifier shall be r
 
 Record each received lot separately. The record shall distinguish lipid-bearing material from recovered oil or fraction and shall link the physical lot to its complete regulatory chain and upstream dataset.
 
+Source basis — per production batch leading to the reference product.
+
 - Selected flow: Species-declared marine-mammal source material or CPC 21526 oil/fraction; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured gross and net received mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per production batch leading to the reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_chain_and_receipt`
@@ -122,12 +126,14 @@ Record each received lot separately. The record shall distinguish lipid-bearing 
 
 Record the actual origin, mode, distance, payload, temperature control, and trip allocation for transport from the upstream dataset gate to the first foreground gate.
 
+Source basis — per production batch leading to the reference product.
+
 - Selected flow: Mode-specific transport service; no Tiangong UUID selected
 - Flow property / unit: Transport service / tkm or actual carrier activity unit
 - Amount rule: calculated from verified shipment mass and route distance or direct carrier record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per production batch leading to the reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_source_chain_and_receipt`
@@ -142,13 +148,15 @@ Record the actual origin, mode, distance, payload, temperature control, and trip
 
 Record the measured mass released to the declared next operation after species, documentation, and physical acceptance checks.
 
+Source basis — per receipt lot.
+
 - Selected flow: Accepted species-declared source material or oil intermediate; no Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receipt lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_chain_and_receipt`
 
@@ -158,13 +166,15 @@ Record the measured mass released to the declared next operation after species, 
 
 Record rejected, quarantined, returned, destroyed, or diverted material separately with reason and final destination. Do not treat legally ineligible material as an accepted input.
 
+Source basis — per receipt lot.
+
 - Selected flow: Destination-specific rejected material or waste; no Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by disposition route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receipt lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -178,13 +188,15 @@ Record rejected, quarantined, returned, destroyed, or diverted material separate
 
 Record the accepted lot mass and its as-received basis at entry to the actual recovery operation.
 
+Source basis — per recovery batch.
+
 - Selected flow: Accepted species-declared lipid-bearing material; no Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per recovery batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -192,13 +204,15 @@ Record the accepted lot mass and its as-received basis at entry to the actual re
 
 Record separately metered process water and steam that cross the process boundary; preserve their measured state and unit.
 
+Source basis — per recovery batch.
+
 - Selected flow: Site-specific water and steam supply flows; no Tiangong UUID selected
 - Flow property / unit: Volume, mass, or energy / measured meter unit
 - Amount rule: metered use allocated to the recovery batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per recovery batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_steam`
 
@@ -206,13 +220,15 @@ Record separately metered process water and steam that cross the process boundar
 
 Record electricity, each fuel, and purchased heat separately. Do not infer recovery energy from another species, lot, or fish-oil process.
 
+Source basis — per recovery batch.
+
 - Selected flow: Site- and carrier-specific energy supply flows; no Tiangong UUID selected
 - Flow property / unit: Energy or mass / metered carrier unit
 - Amount rule: metered or invoice-reconciled use allocated to the recovery batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per recovery batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuels`
 
@@ -224,13 +240,15 @@ Record electricity, each fuel, and purchased heat separately. Do not infer recov
 
 Record the separated oil mass and declared state. This is an internal intermediate unless it proceeds directly to product finishing as the declared crude or rendered product.
 
+Source basis — per recovery batch.
+
 - Selected flow: Species-declared recovered marine-mammal oil intermediate; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered oil mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per recovery batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -240,13 +258,15 @@ Record the separated oil mass and declared state. This is an internal intermedia
 
 Record each residue or co-product separately by actual legal status and destination; a saleable output is not labelled as waste solely to avoid allocation.
 
+Source basis — per recovery batch.
+
 - Selected flow: Destination-specific residue, co-product, or waste; no Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by output and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per recovery batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -254,13 +274,15 @@ Record each residue or co-product separately by actual legal status and destinat
 
 Record discharged or transferred wastewater volume and measured characteristics needed by the selected treatment dataset.
 
+Source basis — per recovery batch or reconciled reporting period.
+
 - Selected flow: Destination-specific wastewater flow; no Tiangong UUID selected
 - Flow property / unit: Volume / m3, with measured pollutant loads retained separately
 - Amount rule: metered or mass-balance-derived discharge by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per recovery batch or reconciled reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -270,13 +292,15 @@ Record discharged or transferred wastewater volume and measured characteristics 
 
 Record only measured or permit-method-calculated emissions that cross the environment boundary; link captured streams to treatment rather than reporting them as direct emissions.
 
+Source basis — per reconciled production output.
+
 - Selected flow: Pollutant-specific elementary flows selected during dataset construction; no UUID inferred
 - Flow property / unit: Mass / kg pollutant
 - Amount rule: measured or approved-method-calculated load by reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reconciled production output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_monitoring`
 
@@ -290,13 +314,15 @@ Record only measured or permit-method-calculated emissions that cross the enviro
 
 Record the species, source lots, state, and measured mass of each oil feed entering the declared refining sequence.
 
+Source basis — per refining batch.
+
 - Selected flow: Species-declared recovered or purchased marine-mammal oil; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by refining batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per refining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -304,13 +330,15 @@ Record the species, source lots, state, and measured mass of each oil feed enter
 
 Record water, electricity, fuels, heat, filtration media, adsorbents, alkali, acids, and other aids separately when actually used; retain concentration and recovered or discarded fate.
 
+Source basis — per refining batch.
+
 - Selected flow: Actual site-specific utility and processing-aid flows; no UUID inferred
 - Flow property / unit: Mass, volume, or energy / measured unit
 - Amount rule: metered, weighed, or invoice-reconciled amount by refining batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per refining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_aids`
 
@@ -322,13 +350,15 @@ Record water, electricity, fuels, heat, filtration media, adsorbents, alkali, ac
 
 Record measured refined oil mass and the actual operations performed. Do not claim a uniform composition or quality level from the process label alone.
 
+Source basis — per refining batch.
+
 - Selected flow: Species-declared refined marine-mammal oil intermediate; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured refined oil mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per refining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -338,13 +368,15 @@ Record measured refined oil mass and the actual operations performed. Do not cla
 
 Record soapstock, gums, spent media, distillates, sludge, or other actual outputs separately by measured mass and destination, without assuming that any named residue always occurs.
 
+Source basis — per refining batch.
+
 - Selected flow: Actual destination-specific refining residue or waste; no UUID inferred
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per refining batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -352,13 +384,15 @@ Record soapstock, gums, spent media, distillates, sludge, or other actual output
 
 Record actual discharge or transfer volume and measured characteristics; keep water reused internally out of the discharge total.
 
+Source basis — per refining batch or reporting period.
+
 - Selected flow: Destination-specific wastewater flow; no Tiangong UUID selected
 - Flow property / unit: Volume / m3, with pollutant loads retained separately
 - Amount rule: metered discharge by batch or reconciled reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per refining batch or reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -368,13 +402,15 @@ Record actual discharge or transfer volume and measured characteristics; keep wa
 
 Record pollutant-specific direct releases from the actual refining system using measured or approved calculation records.
 
+Source basis — per reconciled refining output.
+
 - Selected flow: Pollutant-specific elementary flows selected during dataset construction; no UUID inferred
 - Flow property / unit: Mass / kg pollutant
 - Amount rule: measured or approved-method-calculated load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reconciled refining output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_monitoring`
 
@@ -388,13 +424,15 @@ Record pollutant-specific direct releases from the actual refining system using 
 
 Record the measured mass, species, lot composition, and state of oil entering the actual physical fractionation operation.
 
+Source basis — per fractionation batch.
+
 - Selected flow: Species-declared marine-mammal oil feed; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by fractionation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fractionation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -402,13 +440,15 @@ Record the measured mass, species, lot composition, and state of oil entering th
 
 Record electricity, heat, cooling, refrigerant make-up, and filtration or separation aids separately for the actual technology.
 
+Source basis — per fractionation batch.
+
 - Selected flow: Actual site-specific energy and auxiliary flows; no UUID inferred
 - Flow property / unit: Mass or energy / measured unit
 - Amount rule: metered or weighed amount by fractionation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per fractionation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_aids`
 
@@ -420,13 +460,15 @@ Record electricity, heat, cooling, refrigerant make-up, and filtration or separa
 
 Record the measured mass and declared cut or specification of the fraction that proceeds to product finishing.
 
+Source basis — per fractionation batch.
+
 - Selected flow: Declared target fraction of species-declared marine-mammal oil; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured target-fraction mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fractionation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -434,13 +476,15 @@ Record the measured mass and declared cut or specification of the fraction that 
 
 Record every other marketable fraction separately by measured mass, specification, and destination.
 
+Source basis — per fractionation batch.
+
 - Selected flow: Declared co-fraction of species-declared marine-mammal oil; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass for each co-fraction by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fractionation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -450,13 +494,15 @@ Record every other marketable fraction separately by measured mass, specificatio
 
 Record only actual off-specification material, unrecovered holdup removed from the system, and spent media, each with measured mass and destination.
 
+Source basis — per fractionation batch.
+
 - Selected flow: Actual destination-specific fractionation waste; no UUID inferred
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per fractionation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -466,13 +512,15 @@ Record only actual off-specification material, unrecovered holdup removed from t
 
 Record actual refrigerant losses and other direct releases using equipment service records or approved monitoring methods.
 
+Source basis — per reconciled fractionation output.
+
 - Selected flow: Substance-specific elementary flows selected during dataset construction; no UUID inferred
 - Flow property / unit: Mass / kg substance
 - Amount rule: measured or service-record-calculated loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per reconciled fractionation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emissions_monitoring`
 
@@ -486,13 +534,15 @@ Record actual refrigerant losses and other direct releases using equipment servi
 
 Record the measured mass and product state transferred from the last applicable production operation.
 
+Source basis — per finished-product batch.
+
 - Selected flow: Declared species-specific crude, rendered, refined, or fractionated marine-mammal oil; no additional Tiangong UUID selected
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass by product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finished-product batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -505,7 +555,7 @@ Record primary, secondary, and transport packaging separately when supplied with
 - Amount rule: weighed or bill-of-material amount allocated to shipped product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per shipped reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -514,12 +564,14 @@ Record primary, secondary, and transport packaging separately when supplied with
 
 Record electricity, heat, cooling, and other energy used for finishing, maintaining the declared storage condition, and transfer.
 
+Source basis — per shipped reference product.
+
 - Selected flow: Site- and carrier-specific energy supply flows; no UUID inferred
 - Flow property / unit: Energy or mass / metered carrier unit
 - Amount rule: metered use allocated by measured operating driver and storage time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per shipped reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_storage`
@@ -532,12 +584,14 @@ Record electricity, heat, cooling, and other energy used for finishing, maintain
 
 Record the net transferred mass of the fully qualified product. The dataset shall carry all reference-flow qualifiers and shall not imply certification or legal approval from the Tiangong UUID.
 
+Output measurement — fixed normalization to 1 kg net reference product from measured batch output.
+
 - Selected flow: Fats and oils and their fractions, of marine mammals `e203a8c3-0e12-46f4-bef7-fb2bb53cc8a3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed normalization to 1 kg net reference product from measured batch output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product at factory-gate transfer
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -548,13 +602,15 @@ Record the net transferred mass of the fully qualified product. The dataset shal
 
 Record off-specification oil, clean-out material, spills recovered as waste, and packaging waste separately with actual treatment or recovery destination.
 
+Source basis — per finished-product batch.
+
 - Selected flow: Destination-specific product or packaging waste; no UUID inferred
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per finished-product batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 
@@ -575,14 +631,14 @@ Record off-specification oil, clean-out material, spills recovered as waste, and
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_chain_and_receipt` | `source_receipt_qualification` | source identity, legal and ethical applicability, custody, received and accepted mass, and transport | permits and authorizations; species record; stock/population and geography; acquisition route; custody documents; inspection and weigh records; shipment route | lot_id; common_name; scientific_name; stock_population; origin_geography; acquisition_route; jurisdictions; permit_or_authorization_ids; validity_dates; custody_parties_and_dates; intended_use; destination_market; gross_mass; tare_mass; accepted_mass; rejection_mass; origin; mode; distance; payload | verify documents against lot identity and validity; retain copies or durable references; use calibrated receiving scale and carrier records | kg; km; tkm | every lot and shipment | all lots represented by the dataset | every supplying route and receiving site | no aggregation across species or incompatible authorization routes; mass-weight only compatible lots | authorization validity check; custody reconciliation; scale calibration; shipment evidence; exception log |
-| `cp_batch_mass_balance` | all production processes | feed, intermediate, product, co-product, residue, retained stock, and loss mass | scale tickets; tank gauges; calibrated meters; batch sheets; inventory movements | batch_id; lot_ids; opening_stock; each_input_mass; each_output_mass; closing_stock; moisture_or_basis; measurement_time; instrument_id | measure each transfer on a consistent declared basis and reconcile the batch | kg | every batch; stock reconciliation at least per reporting period | all production batches represented | every foreground site and applicable unit process | normalize only after batch reconciliation; aggregate mass-weighted by qualified product output | calibration records; signed batch sheet; reconciliation residual and investigation |
-| `cp_water_and_steam` | `primary_oil_recovery` | water and steam | meters; condensate records; utility logs | meter_id; opening_reading; closing_reading; water_source; steam_mass_or_energy; batch_or_period; allocation_driver | direct metering preferred; otherwise reconcile a submetered period using documented operating drivers | m3; kg; MJ | each batch or shortest representative metered period | representative operating periods including cleaning | each site and relevant operation | allocate only to operations using the utility and normalize to reconciled output | meter calibration; reading logs; allocation calculation |
-| `cp_energy_and_fuels` | all production processes | electricity, fuel, purchased heat, and cooling | submeters; fuel issue records; invoices; equipment logs | carrier; quantity; unit; meter_or_invoice_id; batch_or_period; operating_driver; allocation_factor | meter by carrier and operation where practicable; reconcile invoices to site totals | kWh; MJ; kg; m3 | each batch or monthly with operational reconciliation | representative operating and seasonal periods | each site and technology | keep carriers separate; allocate shared energy using measured operating drivers | meter calibration; invoice reconciliation; calculation record |
-| `cp_utilities_and_aids` | `oil_refining`; `physical_fractionation` | water, energy, cooling, processing aids, filtration media, and refrigerant make-up | issue records; recipes; weigh records; meters; maintenance logs | material_or_carrier; concentration; quantity; unit; batch_id; recovered_quantity; disposal_route | weigh, meter, or reconcile issued quantity to batch and retained stock | kg; m3; kWh; MJ | every batch or issue | all applicable batches | each site and technology | report each aid and carrier separately; subtract documented returned unused stock only | calibrated instrument; issue and return records; batch sign-off |
-| `cp_waste_and_discharge` | all production processes | rejected material, residues, co-products, solid waste, and wastewater | weigh records; manifests; invoices; tank or flow meters; laboratory results | stream_id; legal_status; mass_or_volume; destination; treatment; sale_or_transfer_value_if_applicable; flow; pH; temperature; relevant_pollutant_concentrations | measure each material stream and discharge; characterize wastewater for the selected treatment or emission model | kg; m3; kg pollutant | every batch or shipment; wastewater by monitoring plan | all represented production and discharge periods | each site and discharge or transfer point | keep streams and destinations separate; calculate loads from matched flow and concentration records | scale or meter calibration; transfer manifest; laboratory QA; destination evidence |
-| `cp_emissions_monitoring` | all production processes | direct air and water emissions and refrigerant loss | stack or discharge monitoring; permit calculations; leak and service records | substance; source; concentration; flow; duration; direct_mass; method; detection_limit; service_addition; recovered_refrigerant; period | use applicable approved monitoring or mass-balance method and distinguish captured from directly released streams | kg substance; concentration and flow units | at permit or method frequency and after material process changes | all operating periods represented | source-specific before justified aggregation | calculate load from matched measurements; normalize to reconciled product output | method reference; calibration; laboratory QA; maintenance and exception records |
-| `cp_packaging_and_storage` | `product_finishing_storage` | packaging, storage duration, product transfer, and allocated storage energy | bill of materials; packaging issue records; warehouse logs; energy meters; dispatch weights | packaging_material; quantity; unit; batch_id; storage_condition; entry_time; dispatch_time; storage_energy; allocation_driver; net_product_mass | reconcile issued packaging and storage records to dispatched batches; meter or allocate storage energy by documented driver | kg; item; day; kWh; MJ | every dispatch batch; energy monthly or shorter | all stored and shipped product represented | each warehouse and delivered form | exclude packaging from reference mass; allocate storage energy by occupied capacity and duration or a better measured driver | bill-of-material check; stock reconciliation; meter and dispatch records |
+| `cp_source_chain_and_receipt` | `source_receipt_qualification` | source identity, legal and ethical applicability, custody, received and accepted mass, and transport | permits and authorizations; species record; stock/population and geography; acquisition route; custody documents; inspection and weigh records; shipment route | lot_id; common_name; scientific_name; stock_population; origin_geography; acquisition_route; jurisdictions; permit_or_authorization_ids; validity_dates; custody_parties_and_dates; intended_use; destination_market; gross_mass; tare_mass; accepted_mass; rejection_mass; origin; mode; distance; payload | verify documents against lot identity and validity; retain copies or durable references; use calibrated receiving scale and carrier records. no aggregation across species or incompatible authorization routes; mass-weight only compatible lots | kg; km; tkm | every lot and shipment | all lots represented by the dataset | every supplying route and receiving site | per 1 kg reference flow | authorization validity check; custody reconciliation; scale calibration; shipment evidence; exception log |
+| `cp_batch_mass_balance` | all production processes | feed, intermediate, product, co-product, residue, retained stock, and loss mass | scale tickets; tank gauges; calibrated meters; batch sheets; inventory movements | batch_id; lot_ids; opening_stock; each_input_mass; each_output_mass; closing_stock; moisture_or_basis; measurement_time; instrument_id | measure each transfer on a consistent declared basis and reconcile the batch. normalize only after batch reconciliation; aggregate mass-weighted by qualified product output | kg | every batch; stock reconciliation at least per reporting period | all production batches represented | every foreground site and applicable unit process | per 1 kg reference flow | calibration records; signed batch sheet; reconciliation residual and investigation |
+| `cp_water_and_steam` | `primary_oil_recovery` | water and steam | meters; condensate records; utility logs | meter_id; opening_reading; closing_reading; water_source; steam_mass_or_energy; batch_or_period; allocation_driver | direct metering preferred; otherwise reconcile a submetered period using documented operating drivers. allocate only to operations using the utility and normalize to reconciled output | m3; kg; MJ | each batch or shortest representative metered period | representative operating periods including cleaning | each site and relevant operation | per 1 kg reference flow | meter calibration; reading logs; allocation calculation |
+| `cp_energy_and_fuels` | all production processes | electricity, fuel, purchased heat, and cooling | submeters; fuel issue records; invoices; equipment logs | carrier; quantity; unit; meter_or_invoice_id; batch_or_period; operating_driver; allocation_factor | meter by carrier and operation where practicable; reconcile invoices to site totals. keep carriers separate; allocate shared energy using measured operating drivers | kWh; MJ; kg; m3 | each batch or monthly with operational reconciliation | representative operating and seasonal periods | each site and technology | per 1 kg reference flow | meter calibration; invoice reconciliation; calculation record |
+| `cp_utilities_and_aids` | `oil_refining`; `physical_fractionation` | water, energy, cooling, processing aids, filtration media, and refrigerant make-up | issue records; recipes; weigh records; meters; maintenance logs | material_or_carrier; concentration; quantity; unit; batch_id; recovered_quantity; disposal_route | weigh, meter, or reconcile issued quantity to batch and retained stock. report each aid and carrier separately; subtract documented returned unused stock only | kg; m3; kWh; MJ | every batch or issue | all applicable batches | each site and technology | per 1 kg reference flow | calibrated instrument; issue and return records; batch sign-off |
+| `cp_waste_and_discharge` | all production processes | rejected material, residues, co-products, solid waste, and wastewater | weigh records; manifests; invoices; tank or flow meters; laboratory results | stream_id; legal_status; mass_or_volume; destination; treatment; sale_or_transfer_value_if_applicable; flow; pH; temperature; relevant_pollutant_concentrations | measure each material stream and discharge; characterize wastewater for the selected treatment or emission model. keep streams and destinations separate; calculate loads from matched flow and concentration records | kg; m3; kg pollutant | every batch or shipment; wastewater by monitoring plan | all represented production and discharge periods | each site and discharge or transfer point | per 1 kg reference flow | scale or meter calibration; transfer manifest; laboratory QA; destination evidence |
+| `cp_emissions_monitoring` | all production processes | direct air and water emissions and refrigerant loss | stack or discharge monitoring; permit calculations; leak and service records | substance; source; concentration; flow; duration; direct_mass; method; detection_limit; service_addition; recovered_refrigerant; period | use applicable approved monitoring or mass-balance method and distinguish captured from directly released streams. calculate load from matched measurements; normalize to reconciled product output | kg substance; concentration and flow units | at permit or method frequency and after material process changes | all operating periods represented | source-specific before justified aggregation | per 1 kg reference flow | method reference; calibration; laboratory QA; maintenance and exception records |
+| `cp_packaging_and_storage` | `product_finishing_storage` | packaging, storage duration, product transfer, and allocated storage energy | bill of materials; packaging issue records; warehouse logs; energy meters; dispatch weights | packaging_material; quantity; unit; batch_id; storage_condition; entry_time; dispatch_time; storage_energy; allocation_driver; net_product_mass | reconcile issued packaging and storage records to dispatched batches; meter or allocate storage energy by documented driver. exclude packaging from reference mass; allocate storage energy by occupied capacity and duration or a better measured driver | kg; item; day; kWh; MJ | every dispatch batch; energy monthly or shorter | all stored and shipped product represented | each warehouse and delivered form | per 1 kg reference flow | bill-of-material check; stock reconciliation; meter and dispatch records |
 
 ### Calculation Rules
 
@@ -595,6 +651,7 @@ Record off-specification oil, clean-out material, spills recovered as waste, and
 | `calc_utility_intensity` | each applicable process | utility intensity = utility quantity allocated to the process / measured qualified process output; keep water, electricity, each fuel, heat, and cooling separate | utility_quantity; allocation_driver; qualified_output_mass | utility unit per kg process output |  |
 | `calc_pollutant_load` | measured wastewater or waste-gas stream | pollutant load = matched stream volume or gas flow x measured concentration, with unit conversion and sampling representativeness documented | flow_or_volume; concentration; operating_time; conversion_factor | kg pollutant per reporting period |  |
 | `calc_reference_normalization` | finished product dataset | normalized inventory amount = reconciled foreground amount / net kg of qualified reference product transferred at the factory gate | foreground_amount; qualified_reference_product_mass | inventory amount per 1 kg reference product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

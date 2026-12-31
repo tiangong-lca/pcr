@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电动机 `a17dfc74-85fa-4cdc-bd1f-61c543d349f2` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收和消耗质量，并与库存变化及退料核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给轴加工的实测钢棒质量，并扣除退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格外壳实测消耗质量，包括报告期内后来报废的部件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
@@ -149,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于部件加工的电表或分表实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_energy`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外运含铁废料实测质量加库存变化，且不先扣除避免负担收益
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_scrap`
@@ -189,7 +189,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外运铝废料实测质量加库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_scrap`
@@ -212,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给生产路线的钕铁硼磁体实测装入量和报废量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：钕铁硼路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_materials`
@@ -227,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给生产路线的铁氧体磁体实测装入量和报废量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：铁氧体路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_materials`
@@ -242,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测电磁线领用质量减退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_materials`
@@ -257,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：PET 绝缘薄膜实测消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：使用 PET 薄膜路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_materials`
@@ -272,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：环氧树脂实测领用量减回收再用量和退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：环氧浸渍路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_materials`
@@ -287,7 +287,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于电磁组件装配的电表或分表实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_energy`
@@ -302,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在声明参考条件下计量并归属于固化的天然气体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：直燃天然气固化路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_energy`
@@ -327,7 +327,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外运铜废料实测质量加库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electromagnetic_scrap_emissions`
@@ -344,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测烟气排放；或用计量天然气乘以有记录的场址特定碳因子计算直接燃烧排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：直燃天然气固化路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_electromagnetic_scrap_emissions`
@@ -365,7 +365,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给装配的合格和报废轴承实测质量减退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_components_packaging`
@@ -380,7 +380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：碳刷实测装入和报废质量减退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：有刷路线每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_components_packaging`
@@ -395,7 +395,7 @@ sync_with: pcr.en-US.md
 - 数量规则：用于已发运合格产品的瓦楞纸箱实测消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_components_packaging`
@@ -410,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于总装、测试、表面处理和包装的电表或分表实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_energy`
@@ -428,12 +428,14 @@ sync_with: pcr.en-US.md
 
 本行为定量参考产出。返工品和报废品只有通过声明的放行检验后才能进入参考产品质量。
 
+产出计量　在工厂门放行的合格已包装成品归一化质量。
+
 - 选定流：电动机 `a17dfc74-85fa-4cdc-bd1f-61c543d349f2`
 - 流属性/单位：Mass / kg
-- 数量规则：在工厂门放行的合格已包装成品归一化质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：恰好 1 kg 已包装成品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_output`
@@ -454,18 +456,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_fabrication` | 电工钢、轴用钢棒及铝外壳投入 | 采购、接收、领用、退料、库存及物料清单记录 | 产品代码；材料牌号；产品状态；接收质量；领用质量；退料质量；期初库存；期末库存；批次；日期 | 经校准秤量记录与企业物料记录核对 | kg | 每次接收和领用；按月汇总 | 至少连续 12 个有代表性月份或完整生产活动 | 报告场址全部部件作业及相关外包步骤 | 消耗质量 = 期初库存 + 接收 - 期末库存 - 核实退料；除以合格已包装产出质量 | 秤校准；发票或交货记录；库存核对；物料清单；批次追溯 |
-| `cp_component_energy` | `component_fabrication` | 电力 | 公用表和分表记录 | 仪表编号；期初读数；期末读数；倍率；过程归属；停机；报告日期 | 校准仪表或有记录的设施分配 | kWh，换算为 MJ | 连续或每班读数；按月汇总 | 与产出相同期间 | 部件加工设备及分摊厂务服务 | 汇总核实的仪表增量，去除有记录的非生产负荷，按因果分配剩余共享负荷，换算为 MJ 后除以已包装产出 kg | 仪表校准；公用事业发票核对；分配工作表 |
-| `cp_component_scrap` | `component_fabrication` | 含铁及铝废料 | 称重单、废料箱和库存记录 | 材料身份；污染状态；质量；去向；期初库存；期末库存；日期 | 校准秤及去向文件 | kg | 每次发运或清箱；按月汇总 | 与产出相同期间 | 全部部件加工废料点 | 外运质量 + 期末库存 - 期初库存；按金属和处理路线分开，再除以已包装产出 kg | 称重单；秤校准；回收商收据；质量平衡核对 |
-| `cp_electromagnetic_materials` | `electromagnetic_assembly` | 磁体、电磁线、PET 薄膜和环氧树脂 | 领用、退料、配方、批次及物料清单记录 | 产品代码；化学组成或牌号；领用质量；退料质量；回收可再用料；报废量；批次；路线 | 校准称量与生产领用核对 | kg | 每批或每次领用；按月汇总 | 与产出相同期间 | 绕组、绝缘、转子/定子装配及浸渍区域 | 净消耗质量 = 领用 - 核实退料 - 回收可再用料；保留路线特定合计；除以已包装产出 kg | 秤校准；批次流转卡；配方记录；库存核对 |
-| `cp_electromagnetic_energy` | `electromagnetic_assembly` | 电力与天然气 | 电表及燃气表记录 | 仪表编号；读数；电表倍率；燃气体积；燃气参考温度和压力；过程归属；报告日期 | 校准仪表或有记录的设施分配 | kWh 和 m3 | 连续或每班读数；按月汇总 | 与产出相同期间 | 电磁组件装配和固化设备及分摊厂务服务 | 按载能体和路线汇总核实增量；电力换算为 MJ；燃气按声明参考条件保留 m3；各自除以已包装产出 kg | 仪表校准；发票核对；路线及炉窑日志；分配工作表 |
-| `cp_electromagnetic_scrap_emissions` | `electromagnetic_assembly` | 铜废料及固化直接二氧化碳 | 废料称重、烟气测量及燃料碳计算记录 | 铜废料质量；去向；烟气 CO2 质量；计量燃气；碳因子；氧化因子；计算版本；报告日期 | 校准秤；可用时直接烟气测量；否则依据计量燃料的有记录计算 | kg | 每次废料发运及每个排放报告间隔；按月汇总 | 与产出相同期间 | 仅绕组及场内固化作业 | 按库存平衡计算铜废料；采用实测直接 CO2，或计量燃料乘以有记录的场址因子；排除上游排放；除以已包装产出 kg | 称重单；分析仪校准；燃气表记录；因子出处；计算审计轨迹 |
-| `cp_final_components_packaging` | `final_assembly_testing_packing` | 轴承、碳刷和瓦楞纸箱 | 部件领用、退料、物料清单及包装记录 | 产品代码；部件类型；碳刷路线；领用质量；退料质量；报废量；包装单元数；包装质量 | 校准称量及可追溯物料领用 | kg | 每批或每次领用；按月汇总 | 与产出相同期间 | 总装及包装区域 | 原子部件净消耗质量 = 领用 - 核实退料；除以已包装产出 kg，并保留技术适用性 | 物料清单；路线流转卡；秤校准；包装规格 |
-| `cp_final_energy` | `final_assembly_testing_packing` | 总装和测试用电 | 公用表、测试台及设备运行记录 | 仪表读数；测试台用电；运行时间；产品系列；不合格测试；报告日期 | 校准分表或有记录的因果分配 | kWh，换算为 MJ | 可用时逐次测试并与月度仪表核对 | 与产出相同期间 | 总装、表面处理、测试、包装设备及分摊厂务服务 | 汇总直接读数及按因果分配的共享负荷；包括不合格测试；换算为 MJ 后除以已包装产出 kg | 仪表校准；测试日志；发票核对；分配工作表 |
+| `cp_component_materials` | `component_fabrication` | 电工钢、轴用钢棒及铝外壳投入 | 采购、接收、领用、退料、库存及物料清单记录 | 产品代码；材料牌号；产品状态；接收质量；领用质量；退料质量；期初库存；期末库存；批次；日期 | 经校准秤量记录与企业物料记录核对。消耗质量 = 期初库存 + 接收 - 期末库存 - 核实退料；除以合格已包装产出质量 | kg | 每次接收和领用；按月汇总 | 至少连续 12 个有代表性月份或完整生产活动 | 报告场址全部部件作业及相关外包步骤 | 每 1 kg 参考流 | 秤校准；发票或交货记录；库存核对；物料清单；批次追溯 |
+| `cp_component_energy` | `component_fabrication` | 电力 | 公用表和分表记录 | 仪表编号；期初读数；期末读数；倍率；过程归属；停机；报告日期 | 校准仪表或有记录的设施分配。汇总核实的仪表增量，去除有记录的非生产负荷，按因果分配剩余共享负荷，换算为 MJ 后除以已包装产出 kg | kWh，换算为 MJ | 连续或每班读数；按月汇总 | 与产出相同期间 | 部件加工设备及分摊厂务服务 | 每 1 kg 参考流 | 仪表校准；公用事业发票核对；分配工作表 |
+| `cp_component_scrap` | `component_fabrication` | 含铁及铝废料 | 称重单、废料箱和库存记录 | 材料身份；污染状态；质量；去向；期初库存；期末库存；日期 | 校准秤及去向文件。外运质量 + 期末库存 - 期初库存；按金属和处理路线分开，再除以已包装产出 kg | kg | 每次发运或清箱；按月汇总 | 与产出相同期间 | 全部部件加工废料点 | 每 1 kg 参考流 | 称重单；秤校准；回收商收据；质量平衡核对 |
+| `cp_electromagnetic_materials` | `electromagnetic_assembly` | 磁体、电磁线、PET 薄膜和环氧树脂 | 领用、退料、配方、批次及物料清单记录 | 产品代码；化学组成或牌号；领用质量；退料质量；回收可再用料；报废量；批次；路线 | 校准称量与生产领用核对。净消耗质量 = 领用 - 核实退料 - 回收可再用料；保留路线特定合计；除以已包装产出 kg | kg | 每批或每次领用；按月汇总 | 与产出相同期间 | 绕组、绝缘、转子/定子装配及浸渍区域 | 每 1 kg 参考流 | 秤校准；批次流转卡；配方记录；库存核对 |
+| `cp_electromagnetic_energy` | `electromagnetic_assembly` | 电力与天然气 | 电表及燃气表记录 | 仪表编号；读数；电表倍率；燃气体积；燃气参考温度和压力；过程归属；报告日期 | 校准仪表或有记录的设施分配。按载能体和路线汇总核实增量；电力换算为 MJ；燃气按声明参考条件保留 m3；各自除以已包装产出 kg | kWh 和 m3 | 连续或每班读数；按月汇总 | 与产出相同期间 | 电磁组件装配和固化设备及分摊厂务服务 | 每 1 kg 参考流 | 仪表校准；发票核对；路线及炉窑日志；分配工作表 |
+| `cp_electromagnetic_scrap_emissions` | `electromagnetic_assembly` | 铜废料及固化直接二氧化碳 | 废料称重、烟气测量及燃料碳计算记录 | 铜废料质量；去向；烟气 CO2 质量；计量燃气；碳因子；氧化因子；计算版本；报告日期 | 校准秤；可用时直接烟气测量；否则依据计量燃料的有记录计算。按库存平衡计算铜废料；采用实测直接 CO2，或计量燃料乘以有记录的场址因子；排除上游排放；除以已包装产出 kg | kg | 每次废料发运及每个排放报告间隔；按月汇总 | 与产出相同期间 | 仅绕组及场内固化作业 | 每 1 kg 参考流 | 称重单；分析仪校准；燃气表记录；因子出处；计算审计轨迹 |
+| `cp_final_components_packaging` | `final_assembly_testing_packing` | 轴承、碳刷和瓦楞纸箱 | 部件领用、退料、物料清单及包装记录 | 产品代码；部件类型；碳刷路线；领用质量；退料质量；报废量；包装单元数；包装质量 | 校准称量及可追溯物料领用。原子部件净消耗质量 = 领用 - 核实退料；除以已包装产出 kg，并保留技术适用性 | kg | 每批或每次领用；按月汇总 | 与产出相同期间 | 总装及包装区域 | 每 1 kg 参考流 | 物料清单；路线流转卡；秤校准；包装规格 |
+| `cp_final_energy` | `final_assembly_testing_packing` | 总装和测试用电 | 公用表、测试台及设备运行记录 | 仪表读数；测试台用电；运行时间；产品系列；不合格测试；报告日期 | 校准分表或有记录的因果分配。汇总直接读数及按因果分配的共享负荷；包括不合格测试；换算为 MJ 后除以已包装产出 kg | kWh，换算为 MJ | 可用时逐次测试并与月度仪表核对 | 与产出相同期间 | 总装、表面处理、测试、包装设备及分摊厂务服务 | 每 1 kg 参考流 | 仪表校准；测试日志；发票核对；分配工作表 |
 | `cp_finished_output` | `final_assembly_testing_packing` | 已包装成品参考产品 | 最终检验、放行、包装及发运记录 | 产品标识；分支；额定值；技术；产品净质量；包装质量；合格数量；不合格数量；放行日期 | 与放行检验关联的校准称量 | kg | 每个放行批次；按月汇总 | 与所有投入相同期间 | 报告工厂放行的全部合格产品 | 已包装产出质量 = 合格产品净质量 + 所含发运包装质量；将数据包归一化为恰好 1 kg | 秤校准；签署检验记录；铭牌记录；包装规格；发运记录 |
 
 ### 计算规则

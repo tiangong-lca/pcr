@@ -39,11 +39,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净去壳稻米 |
 | How well | 满足声明的产品规格及适用法律/合同质量限值；声明水分和杂质基准；未经有意碾白或抛光 |
 | How long or cycle | 声明碾米厂/工厂门口的一个生产批次；该质量产品无使用期功能 |
-| reference_flow_link | `dehusking_and_separation` 的 1 kg 净合格输出；若声明后续门口，则为最后纳入的调质/包装过程输出 |
+| reference_flow_link | `husked_rice_output` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 去壳的稻谷 `f762700e-8463-40fa-a164-0ecd28c744d6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +53,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 脱壳状态；声明门口；水分含量及测量基准；已知时的稻种/品种或粒型；地理产地；生产技术；调质/干燥状态；散装或包装状态；产品等级及适用规格；生产期间 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`dehusking_and_separation` 的 1 kg 净合格输出；若声明后续门口，则为最后纳入的调质/包装过程输出
 
 ## 4. 计量与单位规则
 
@@ -110,7 +114,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经记录库存变化调整后的实测净接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paddy_receipts`
@@ -132,7 +136,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于接收与清理的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_cleaning`
@@ -162,7 +166,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入 `dehusking_and_separation` 的计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_paddy_receipts`
@@ -182,13 +186,15 @@ sync_with: pcr.en-US.md
 
 测量由筛分、去石、磁选或人工分选清除的拒收物，并记录处理或处置去向。
 
+原始记录基准　每 kg 接收稻谷。
+
 - 选定流：Grain-cleaning rejects
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测拒收物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收稻谷
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_outputs_cleaning`
 - 数量范围：暂定清理拒收物筛查范围
@@ -217,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或核对后的内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dehusking_mass_outputs`
@@ -239,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于脱壳与分离的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_dehusking`
@@ -264,12 +270,16 @@ sync_with: pcr.en-US.md
 
 记录分离后的净合格去壳稻米。该产品仅去除稻壳；有意去除糠层或胚芽不在范围内。
 
+计量依据　归一化后恰好 1 kg 净合格参考产品。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：去壳的稻谷 `f762700e-8463-40fa-a164-0ecd28c744d6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰好 1 kg 净合格参考产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-198-1995-rice`
@@ -292,7 +302,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向实测稻壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_outputs_dehusking`
@@ -316,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料类别和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_outputs_dehusking`
@@ -340,7 +350,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或根据采集运行记录和声明因子计算排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净去壳稻米参考输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -363,13 +373,15 @@ sync_with: pcr.en-US.md
 
 记录内部转移或单独购入的去壳稻米。外购同类别输入必须保留其上游数据集，不得视为内部生产。
 
+原始记录基准　每 1 kg 放行调质去壳稻米。
+
 - 选定流：Husked rice
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测输入质量和来源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行调质去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_mass_and_moisture`
 
@@ -377,13 +389,15 @@ sync_with: pcr.en-US.md
 
 调质或储存在声明输出门口之前发生时纳入。
 
+原始记录基准　每 1 kg 放行调质去壳稻米。
+
 - 选定流：Electricity, supplied to the facility
 - 流属性/单位：Energy / kWh
 - 数量规则：归属于所纳入批次和储存期间的实测电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行调质去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_conditioning`
 - 数量范围：暂定调质电力筛查范围
@@ -399,13 +413,15 @@ sync_with: pcr.en-US.md
 
 采用热力干燥时纳入。保留采购能源载体身份并关联其供应数据集；燃料现场燃烧时，应在具体数据集中采用有记录的因子或测量增加燃料特定直接排放。
 
+原始记录基准　每 1 kg 放行调质去壳稻米。
+
 - 选定流：Thermal energy carrier or fuel, technology-specific
 - 流属性/单位：Energy / MJ
 - 数量规则：实测采购能源或燃料，并按声明低位/高位热值基准转换为能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行调质去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_conditioning`
 - 数量范围：暂定热能筛查范围
@@ -429,13 +445,15 @@ sync_with: pcr.en-US.md
 
 记录调质/储存后放行产品的质量、水分、放行日期和经核对的储存损失。
 
+原始记录基准　每 1 kg 放行调质去壳稻米。
+
 - 选定流：Husked rice
 - 流属性/单位：Mass / kg
 - 数量规则：实测净放行质量；该门口被声明时用作参考输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行调质去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_mass_and_moisture`
 - 来源：`codex-cxs-198-1995-rice`
@@ -446,13 +464,15 @@ sync_with: pcr.en-US.md
 
 记录调质/储存期间损失或清除的实测质量及其去向。
 
+原始记录基准　每 1 kg 放行调质去壳稻米。
+
 - 选定流：Off-specification husked rice or storage loss
 - 流属性/单位：Mass / kg
 - 数量规则：根据实测输入、输出、库存变化、取样移除和水分变化计算，并与实物记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行调质去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_mass_and_moisture`
 - 来源：`mass-balance-identity`
@@ -477,13 +497,15 @@ sync_with: pcr.en-US.md
 
 记录进入包装线的实测产品质量，并与包装输出、撒落、取样和库存变化核对。
 
+原始记录基准　每 1 kg 净包装去壳稻米。
+
 - 选定流：Husked rice
 - 流属性/单位：Mass / kg
 - 数量规则：实测净产品输入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净包装去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 数量范围：暂定包装线稻米输入筛查范围
@@ -499,13 +521,15 @@ sync_with: pcr.en-US.md
 
 分别记录各材料和部件，包括声明门口范围内的袋、内衬、标签、封口、纸箱和托盘。
 
+原始记录基准　每 1 kg 净包装去壳稻米。
+
 - 选定流：Packaging material, material-specific
 - 流属性/单位：Mass / kg
 - 数量规则：采购或领用质量减去有记录的未用退回量，并按包装产品归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净包装去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 数量范围：暂定包装质量筛查范围
@@ -534,7 +558,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归一化后恰好 1 kg 净去壳稻米；不含包装
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-198-1995-rice`
@@ -554,13 +578,15 @@ sync_with: pcr.en-US.md
 
 按材料和去向分别记录包装边角料、损坏容器和撒落稻米。
 
+原始记录基准　每 1 kg 净包装去壳稻米。
+
 - 选定流：Packaging scrap and spilled product, material-specific
 - 流属性/单位：Mass / kg
 - 数量规则：按去向实测废料和撒落质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净包装去壳稻米
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 数量范围：暂定包装废料筛查范围
@@ -590,16 +616,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_paddy_receipts` | `paddy_receipt_and_cleaning` | 稻谷输入和清洁稻谷转移 | 地磅、秤、批次、水分、杂质和库存记录 | timestamp; supplier/origin; lot_id; gross_mass; tare_mass; net_mass; moisture_percent; impurity_percent; opening_stock; closing_stock | 校准地磅/秤及有代表性的水分和杂质取样 | kg; % m/m | 每次接收和每次内部转移 | 完整报告期，并覆盖季节性生产批次 | 每个纳入设施和外包清理操作 | 按批次和期间汇总净质量；核对转移和库存变化；归一化至净参考输出 | 校准证书；取样计划；磅单；库存核对 |
-| `cp_process_energy_cleaning` | `paddy_receipt_and_cleaning` | 清理电力 | 公用设施计量、分表和设备日志 | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配 | kWh | 每批/每生产期或至少每月 | 完整报告期 | 每条纳入接收与清理线 | 扣除非生产使用；仅分配有记录的共享能源；归一化至参考输出 | 仪表校准；发票；仪表照片/导出；分配工作表 |
-| `cp_residue_outputs_cleaning` | `paddy_receipt_and_cleaning` | 清理拒收物 | 称重单、经验证质量的容器数量、转移单和处理记录 | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | 称量各清理拒收物流，或使用经验证的容器质量并定期复核 | kg; % m/m | 每次转移或每批 | 完整报告期 | 所有纳入清理残余物收集点 | 按材料和去向汇总；与清理质量平衡核对 | 秤校准；转移收据；处理记录；适用时的照片或取样记录 |
-| `cp_process_energy_dehusking` | `dehusking_and_separation` | 脱壳电力 | 公用设施计量、分表和设备日志 | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配 | kWh | 每批/每生产期或至少每月 | 完整报告期 | 每条纳入脱壳与分离线 | 扣除非生产使用；仅分配有记录的共享能源；归一化至参考输出 | 仪表校准；发票；仪表照片/导出；分配工作表 |
-| `cp_residue_outputs_dehusking` | `dehusking_and_separation` | 稻壳、细料和不合格产品 | 称重单、经验证质量的容器数量、转移单、销售/处理记录 | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | 称量各脱壳残余物流，或使用经验证的容器质量并定期复核 | kg; % m/m | 每次转移或每批 | 完整报告期 | 所有纳入脱壳残余物收集点 | 按材料和去向汇总；与脱壳质量平衡核对 | 秤校准；转移收据；买方/处理记录；适用时的照片或取样记录 |
-| `cp_dehusking_mass_outputs` | `dehusking_and_separation` | 清洁稻谷输入和去壳稻米输出 | 进/出口秤、生产日志、实验室质量结果和库存记录 | batch_id; input_mass; output_mass; moisture_in; moisture_out; bran_removal_or_milling_state; start_time; end_time; opening_stock; closing_stock | 校准质量测量和批次关联质量取样 | kg; % m/m | 每生产批或连续运行班次 | 完整报告期 | 每条纳入脱壳线 | 核对输入/输出和库存；将净合格输出归一化为 1 kg | 校准；批次日志；水分结果；产品规格/检验记录 |
-| `cp_air_emissions` | `dehusking_and_separation` | 排入空气的颗粒物 | 烟道测试、除尘器记录、运行时间、材料处理量和因子文件 | emission_point; pollutant_identity; measured_concentration_or_factor; gas_flow_or_throughput; operating_time; control_efficiency; method | 优先采用合规直接测量；否则采用与采集活动数据绑定且有记录的计算 | kg pollutant; method-native units | 每次测试及运行期间 | 报告期内有代表性的运行条件 | 每个实质排放点 | 按排放点计算排放质量并归一化至参考输出；捕集粉尘保留在废物输出 | 测试报告；仪器校准；因子出处；控制装置维护日志 |
-| `cp_conditioning_mass_and_moisture` | `conditioning_and_storage` | 调质产品和储存损失 | 批次质量、水分测试、筒仓/料仓库存、温度/通风和放行记录 | lot_id; input_mass; output_mass; moisture_in; moisture_out; opening_stock; closing_stock; storage_days; rejected_mass | 校准质量测量、有代表性水分取样和库存核对 | kg; % m/m; day | 每次批次转移；至少每月盘点库存 | 全部纳入储存/调质期间 | 每个纳入干燥机、料仓、仓库或承包方 | 核对产品、水分变化、移除量和库存；归一化至放行产品 | 校准；实验室/水分仪核查；库存盘点；放行证明 |
-| `cp_process_energy_conditioning` | `conditioning_and_storage` | 调质电力和采购热能 | 公用设施计量、分表、燃料发票、罐/库存和设备日志 | meter_id; opening_reading; closing_reading; fuel_quantity; unit; heating_value_basis; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配 | kWh; MJ; fuel-native unit | 每批/每生产期或至少每月 | 全部纳入储存/调质期间 | 每个纳入干燥机、料仓、仓库或承包方 | 扣除非生产使用；仅分配有记录的共享能源；归一化至调质产品 | 仪表校准；发票；仪表照片/导出；分配工作表 |
-| `cp_packaging_records` | `packaging` | 稻米输入/输出、包装材料和废料 | 包装物料清单、领用/退回记录、包装件数、净含量检查、废料和撒落日志 | package_type; material; unit_mass; units_used; unused_return; product_input; net_product_output; scrap_mass; spill_mass | 经验证 BOM 加秤/计数记录及定期净含量检查 | kg; item | 每次包装运行 | 完整报告期 | 每条纳入包装线 | 计算实际包装消耗并核对稻米输入/输出；从参考质量中排除包装 | 供应商规格；秤校准；领退记录；净含量检验 |
+| `cp_paddy_receipts` | `paddy_receipt_and_cleaning` | 稻谷输入和清洁稻谷转移 | 地磅、秤、批次、水分、杂质和库存记录 | timestamp; supplier/origin; lot_id; gross_mass; tare_mass; net_mass; moisture_percent; impurity_percent; opening_stock; closing_stock | 校准地磅/秤及有代表性的水分和杂质取样。按批次和期间汇总净质量；核对转移和库存变化；归一化至净参考输出 | kg; % m/m | 每次接收和每次内部转移 | 完整报告期，并覆盖季节性生产批次 | 每个纳入设施和外包清理操作 | 每 1 kg 参考流 | 校准证书；取样计划；磅单；库存核对 |
+| `cp_process_energy_cleaning` | `paddy_receipt_and_cleaning` | 清理电力 | 公用设施计量、分表和设备日志 | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配。扣除非生产使用；仅分配有记录的共享能源；归一化至参考输出 | kWh | 每批/每生产期或至少每月 | 完整报告期 | 每条纳入接收与清理线 | 每 1 kg 参考流 | 仪表校准；发票；仪表照片/导出；分配工作表 |
+| `cp_residue_outputs_cleaning` | `paddy_receipt_and_cleaning` | 清理拒收物 | 称重单、经验证质量的容器数量、转移单和处理记录 | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | 称量各清理拒收物流，或使用经验证的容器质量并定期复核。按材料和去向汇总；与清理质量平衡核对 | kg; % m/m | 每次转移或每批 | 完整报告期 | 所有纳入清理残余物收集点 | 每 1 kg 参考流 | 秤校准；转移收据；处理记录；适用时的照片或取样记录 |
+| `cp_process_energy_dehusking` | `dehusking_and_separation` | 脱壳电力 | 公用设施计量、分表和设备日志 | meter_id; opening_reading; closing_reading; unit; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配。扣除非生产使用；仅分配有记录的共享能源；归一化至参考输出 | kWh | 每批/每生产期或至少每月 | 完整报告期 | 每条纳入脱壳与分离线 | 每 1 kg 参考流 | 仪表校准；发票；仪表照片/导出；分配工作表 |
+| `cp_residue_outputs_dehusking` | `dehusking_and_separation` | 稻壳、细料和不合格产品 | 称重单、经验证质量的容器数量、转移单、销售/处理记录 | date; lot_id; material_class; gross_mass; tare_mass; net_mass; moisture_percent_if_material; destination; disposition | 称量各脱壳残余物流，或使用经验证的容器质量并定期复核。按材料和去向汇总；与脱壳质量平衡核对 | kg; % m/m | 每次转移或每批 | 完整报告期 | 所有纳入脱壳残余物收集点 | 每 1 kg 参考流 | 秤校准；转移收据；买方/处理记录；适用时的照片或取样记录 |
+| `cp_dehusking_mass_outputs` | `dehusking_and_separation` | 清洁稻谷输入和去壳稻米输出 | 进/出口秤、生产日志、实验室质量结果和库存记录 | batch_id; input_mass; output_mass; moisture_in; moisture_out; bran_removal_or_milling_state; start_time; end_time; opening_stock; closing_stock | 校准质量测量和批次关联质量取样。核对输入/输出和库存；将净合格输出归一化为 1 kg | kg; % m/m | 每生产批或连续运行班次 | 完整报告期 | 每条纳入脱壳线 | 每 1 kg 参考流 | 校准；批次日志；水分结果；产品规格/检验记录 |
+| `cp_air_emissions` | `dehusking_and_separation` | 排入空气的颗粒物 | 烟道测试、除尘器记录、运行时间、材料处理量和因子文件 | emission_point; pollutant_identity; measured_concentration_or_factor; gas_flow_or_throughput; operating_time; control_efficiency; method | 优先采用合规直接测量；否则采用与采集活动数据绑定且有记录的计算。按排放点计算排放质量并归一化至参考输出；捕集粉尘保留在废物输出 | kg pollutant; method-native units | 每次测试及运行期间 | 报告期内有代表性的运行条件 | 每个实质排放点 | 每 1 kg 参考流 | 测试报告；仪器校准；因子出处；控制装置维护日志 |
+| `cp_conditioning_mass_and_moisture` | `conditioning_and_storage` | 调质产品和储存损失 | 批次质量、水分测试、筒仓/料仓库存、温度/通风和放行记录 | lot_id; input_mass; output_mass; moisture_in; moisture_out; opening_stock; closing_stock; storage_days; rejected_mass | 校准质量测量、有代表性水分取样和库存核对。核对产品、水分变化、移除量和库存；归一化至放行产品 | kg; % m/m; day | 每次批次转移；至少每月盘点库存 | 全部纳入储存/调质期间 | 每个纳入干燥机、料仓、仓库或承包方 | 每 1 kg 参考流 | 校准；实验室/水分仪核查；库存盘点；放行证明 |
+| `cp_process_energy_conditioning` | `conditioning_and_storage` | 调质电力和采购热能 | 公用设施计量、分表、燃料发票、罐/库存和设备日志 | meter_id; opening_reading; closing_reading; fuel_quantity; unit; heating_value_basis; allocation_driver; operating_hours | 优先过程分表；否则核对设施总量并记录分配。扣除非生产使用；仅分配有记录的共享能源；归一化至调质产品 | kWh; MJ; fuel-native unit | 每批/每生产期或至少每月 | 全部纳入储存/调质期间 | 每个纳入干燥机、料仓、仓库或承包方 | 每 1 kg 参考流 | 仪表校准；发票；仪表照片/导出；分配工作表 |
+| `cp_packaging_records` | `packaging` | 稻米输入/输出、包装材料和废料 | 包装物料清单、领用/退回记录、包装件数、净含量检查、废料和撒落日志 | package_type; material; unit_mass; units_used; unused_return; product_input; net_product_output; scrap_mass; spill_mass | 经验证 BOM 加秤/计数记录及定期净含量检查。计算实际包装消耗并核对稻米输入/输出；从参考质量中排除包装 | kg; item | 每次包装运行 | 完整报告期 | 每条纳入包装线 | 每 1 kg 参考流 | 供应商规格；秤校准；领退记录；净含量检验 |
 
 ### 计算规则
 
@@ -611,6 +637,8 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 清理、脱壳、调质和包装 | 核对实测质量输入与产品、共产品、废物、水分变化和库存变化；调查并披露无法解释的差异，不得强制闭合 | measured inputs; outputs; moisture; stocks | mass-balance statement and unexplained difference | `mass-balance-identity` |
 | `calc_energy_normalization` | 采购电力和热能 | 每参考流能耗 = 可归属计量能耗 / 净合格输出质量；保留原始能源载体和换算基准 | meter/invoice values; allocation driver; output mass | kWh or MJ per kg reference flow | `mass-balance-identity` |
 | `calc_allocation_share` | 无法避免的共享负荷 | 分配负荷 = 共享负荷 × 已记录分配份额；同一物理和水分基准上全部共产品份额之和必须为 1 | shared burden; co-product quantities; selected physical relation | burden assigned to husked rice and each co-product | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 脱壳后取 `husked_rice_output`，调质或储存后取 `conditioned_husked_rice_output`，包装后取 `packaged_husked_rice_output`。以最后纳入的工序产出为准。仅对声明路线选定的放行产出应用一次参考数量。内部转移采用实际数量，未采用的备选路线不计入。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

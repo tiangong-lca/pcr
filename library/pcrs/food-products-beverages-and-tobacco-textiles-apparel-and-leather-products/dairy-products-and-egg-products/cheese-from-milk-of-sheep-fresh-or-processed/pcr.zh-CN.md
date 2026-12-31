@@ -37,11 +37,11 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 | How much | 按所声明净质量、沥干质量或含包装质量基准计 1 kg 参考产品 |
 | How well | 符合生产者声明的产品规格和适用市场要求；动物种属来源及产品状态声明完整 |
 | How long or cycle | 从生产到设施大门放行的一个完整生产批次；适用时记录成熟或持有时长 |
-| reference_flow_link | `final_conditioning_packaging` 的质量归一化输出，并关联所声明产品状态以及证明仅含绵羊乳制成分的批次记录 |
+| reference_flow_link | `released_sheep_cheese` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 新鲜或加工的羊奶奶酪 `d2800438-b79a-4065-98ab-b7b0fe10ce97` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 | 必需限定信息 | 仅绵羊乳；产品状态（新鲜/未成熟、成熟、乳清奶酪/凝乳、磨碎/粉状或加工）；相关时的生乳或热处理状态；适用时的成熟或持有时长；沥干或含盐水基准；配料和配方声明；包装基准；设施大门地理范围和期间 |
 
 构建前景数据包时，`必需限定信息` 中的每项信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失限定信息会使参考流不完整。
+
+产品及交付条件　`final_conditioning_packaging` 的质量归一化输出，并关联所声明产品状态以及证明仅含绵羊乳制成分的批次记录
 
 ## 4. 计量与单位规则
 
@@ -111,7 +113,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：每批次实测验收绵羊乳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_records`
@@ -130,7 +132,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测转移质量或批次质量对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_output_records`
@@ -146,7 +148,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测或对账的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -166,7 +168,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_records`
@@ -180,7 +182,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：各配料的批次领料或投加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_formula_records`
@@ -199,7 +201,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_output_records`
@@ -213,7 +215,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测或批次对账的乳清质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_output_records`
@@ -229,7 +231,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测或对账的损失质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -249,7 +251,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测接收或转移乳清质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_records`
@@ -263,7 +265,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：各配料的批次领料或投加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_formula_records`
@@ -281,7 +283,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测批次输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_output_records`
@@ -297,7 +299,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测或对账的残余质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_loss_waste_records`
@@ -317,7 +319,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测批次转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_records`
@@ -331,7 +333,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按批次或槽循环实测补充、添加和转移数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_brine_records`
@@ -350,7 +352,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按所声明质量基准实测批次输出
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_output_records`
@@ -366,7 +368,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测排放或对账损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_loss_waste_records`
@@ -386,7 +388,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测每个投入批次的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_lot_records`
@@ -400,7 +402,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：各材料的批次领料、投加或配方对账
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_formula_records`
@@ -419,7 +421,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测可销售批次输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_output_records`
@@ -435,7 +437,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：按去向实测或对账的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -455,7 +457,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：使用直接计量或有文件说明的场址分配，把实测电量归因于所纳入过程
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -470,7 +472,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：供应商仪表或发票数量，与场内燃料使用分开
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -485,7 +487,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测热量，或根据实测质量、温差和有文件依据的比热计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -500,7 +502,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测或发票载体数量，并保留声明的高位/低位热值惯例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -515,7 +517,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：罐体领用、交付或库存对账数量；换算时记录热值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -530,7 +532,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：领用或采购数量，并与设备运行记录对账
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -545,7 +547,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测数量或批次投加记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -560,7 +562,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测数量或从完整设施水平衡进行有文件说明的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -575,7 +577,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：领用溶液质量乘以实测或供应商声明的有效比例，同时保留总质量和有效质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -590,7 +592,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：领用溶液质量乘以实测或供应商声明的有效比例，同时保留总质量和有效质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -605,7 +607,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：投加配方质量，并保留供应商有效浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -620,7 +622,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：投加配方质量，并保留有效氯比例
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -639,7 +641,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：实测排放或按去向经验证的水平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -656,7 +658,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性 COD 浓度，并保留采样覆盖信息
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -671,7 +673,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性 BOD5 浓度，并保留采样覆盖信息
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -686,7 +688,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性总氮浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -701,7 +703,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性总磷浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -716,7 +718,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性 TSS 浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -731,7 +733,7 @@ Codex 产品标准仅用于识别适用产品状态、配料和声明要求；�
 - 数量规则：匹配排水体积乘以代表性油脂浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -746,7 +748,7 @@ R717 系统应实例化，并根据物质特定维护和库存记录计算损失
 - 数量规则：期初充注量加补加量减回收量和期末充注量，并与泄漏事件对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -760,7 +762,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：期初充注量加补加量减回收量和期末充注量，并与泄漏事件对账
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -780,7 +782,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：实测进入最终放行操作的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_output_records`
@@ -794,7 +796,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：领用质量或件数乘以经核实的薄膜质量，并扣除退回
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -808,7 +810,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：部件件数乘以经核实的部件质量，并扣除退回
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -822,7 +824,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：部件件数乘以经核实的纸板部件质量，并扣除退回
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -836,7 +838,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：领用质量或部件件数乘以经核实的部件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -850,7 +852,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：合格容器件数乘以经核实的容器质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -864,7 +866,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：托盘质量除以核实的重复使用次数，再分配至发运产品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -877,12 +879,14 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 
 本输出是在所声明新鲜/成熟/加工、盐水、配料和包装状态下的绵羊乳制奶酪。
 
+产出计量　按所声明参考质量基准恰为 1 kg。
+
 - 选定流：新鲜或加工的羊奶奶酪 `d2800438-b79a-4065-98ab-b7b0fe10ce97`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按所声明参考质量基准恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -897,7 +901,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：按去向实测或领用对账的废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -911,7 +915,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：按聚合物和去向实测或件数转质量对账的废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -925,7 +929,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：按去向实测或领用对账的废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -939,7 +943,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：按组成和去向实测或领用对账的废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -953,7 +957,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：实测破损容器质量，或报废件数乘以经核实的容器质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -967,7 +971,7 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 - 数量规则：按去向实测或通过批次质量平衡对账的产品损失
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_loss_waste_records`
@@ -984,19 +988,21 @@ R404A 系统应实例化；不得把该混合制冷剂质量与氨或其他制�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_lot_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture` | 乳、乳清和奶酪中间产品的投入与转移 | 接收单、批次表、储槽或秤记录、供应商声明 | lot_id; supplier; animal_species; material_state; raw_or_heat_treated_status; gross_mass; tare_mass; net_mass; volume; density_basis; timestamp; destination_batch | 使用经校准的称量或计量并关联批次；保留绵羊来源证据 | kg；适用密度换算的 L 或 m3 | 每次接收和转移 | 声明期间内全部合格批次 | 每个纳入设施和供应商批次 | 按材料和批次汇总验收净质量；拒收和非绵羊乳批次分开 | 秤或仪表校准；供应商种属声明；批次追溯；库存对账 |
-| `cp_ingredient_formula_records` | `primary_cheesemaking`; `whey_cheese_recovery`; `processed_cheese_manufacture` | 菌种、凝乳剂、盐、酸化剂、加水和其他配料 | 批准配方、领料单、投加日志 | batch_id; ingredient_id; supplier_lot; dairy_species_origin; issued_mass; returned_mass; dosed_mass; concentration; formulation_revision | 把领用、退回和投加量与批准批次配方对账 | kg；适用密度换算的 L | 每批次 | 全部合格批次 | 各设施的每种产品和配方 | 按批次和配料计算净用量，不以默认配方代替 | 配方批准；批次追溯；投加装置校准；领退对账 |
-| `cp_batch_output_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture`; `final_conditioning_packaging` | 中间产品、共产品和可销售输出 | 批次收率表、秤记录、储槽仪表、仓库放行 | batch_id; product_state; entry_mass; output_mass; whey_mass_or_volume; brine_state; ripening_start_end; pack_basis; disposition; timestamp | 直接称量或计量，并关联各过程步骤和去向 | kg；适用密度换算的 L 或 m3 | 每批次或批次移动 | 全部合格批次 | 各纳入过程线 | 按批次和去向汇总实测输出；只有在合格参考质量确定后才归一化 | 校准；批次谱系；仓库对账；保留产品状态声明 |
-| `cp_brine_records` | `salting_ripening_brining` | 盐、补充水、再用盐水、奶酪带出盐水和废盐水 | 槽日志、投加日志、实验室记录、排放单 | tank_id; cycle_id; initial_mass_or_volume; salt_addition; water_addition; transferred_in_out; concentration; cheese_lot; spent_brine_mass_or_volume; destination | 计量或称量添加和移出量；当浓度用于过程计算时取样 | kg；m3；记录单位的浓度 | 每个槽循环和奶酪批次 | 全部适用循环 | 各盐水系统 | 按循环进行槽质量平衡；仅用有文件说明的奶酪批次驱动量分配 | 仪表/秤校准；样品结果；槽对账；去向记录 |
-| `cp_utility_records` | `facility_utilities_cleaning` | 电力、燃料、热能、水和清洗材料 | 仪表、发票、库存领用、生产日志 | meter_id; opening_closing_reading; carrier; unit; fuel_quality_or_calorific_value; water_use; chemical_id; concentration; operating_time; process_or_line | 可获得时读取分表；对账发票和库存；记录共享服务分配驱动量 | kWh；MJ；kg；m3 | 可计量时按批次，否则每日或每月 | 包含季节与产品组合变化的代表性声明期间 | 各设施和仪表边界 | 扣除经核实的非生产用途；用有文件的因果驱动量分配共享总量；与设施总量对账 | 仪表校准；发票；库存对账；分配工作表；完整性检查 |
-| `cp_wastewater_records` | `facility_utilities_cleaning` | 废水和单独管理的水流 | 排放仪表、水平衡、样品和处理记录 | stream_id; destination; volume; sampling_time; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; treatment | 尽可能计量排放，否则采用经验证的水平衡；采样与处理和许可情境相关的参数 | m3 和参数特定单位 | 连续或每次排放；代表性采样 | 声明期间 | 各排放点和处理去向 | 按水流和去向汇总；只有流量和浓度数据匹配时才报告负荷 | 仪表校准；实验室方法；采样计划；水平衡对账 |
-| `cp_refrigerant_records` | `facility_utilities_cleaning` | 制冷剂损失 | 设备维护和制冷剂库存日志 | equipment_id; refrigerant; opening_charge; additions; recovery; closing_charge; service_date; leak_event | 在声明期间按物质进行质量对账 | kg | 每次维护和期末 | 声明期间 | 服务于纳入操作的全部制冷设备 | 补加量加期初充注量减回收量和期末充注量，并检查无法解释的不平衡 | 维护证书；钢瓶记录；设备清单；对账签核 |
-| `cp_packaging_records` | `final_conditioning_packaging` | 初级、次级和三级包装 | 物料清单、领料记录、部件规格、称量样本 | packaging_component; material; supplier; component_mass; count_issued; count_returned; scrap_count; recycled_content_claim; pack_format | 对账领用与退回件数；使用供应商规格或代表性称量换算 | 件；kg | 每种包装形式和批次 | 全部合格生产 | 各产品和包装形式 | 净件数乘以经核实部件质量；材料和包装层级分开 | 当前规格；样本称量记录；领退对账 |
-| `cp_loss_waste_records` | 所有纳入过程 | 拒收材料、洒漏、凝乳细粒、残余乳清、废盐水、不合格奶酪、包装废物及其他损失 | 废物秤、生产损失日志、转移单、处理或销售记录 | batch_id; material; mass_or_volume; solids_or_concentration_if_relevant; cause; destination; recovery_status; ticket_id | 转移时称量或计量，否则完成有文件说明的物料平衡 | kg；m3 | 每个事件或批次 | 声明期间 | 各过程和去向 | 按材料、原因和去向汇总；不得用有价值共产品抵减废物 | 秤/仪表证据；去向单据；质量平衡对账；主管复核 |
+| `cp_material_lot_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture` | 乳、乳清和奶酪中间产品的投入与转移 | 接收单、批次表、储槽或秤记录、供应商声明 | lot_id; supplier; animal_species; material_state; raw_or_heat_treated_status; gross_mass; tare_mass; net_mass; volume; density_basis; timestamp; destination_batch | 使用经校准的称量或计量并关联批次；保留绵羊来源证据。按材料和批次汇总验收净质量；拒收和非绵羊乳批次分开 | kg；适用密度换算的 L 或 m3 | 每次接收和转移 | 声明期间内全部合格批次 | 每个纳入设施和供应商批次 | 每 1 kg 参考流 | 秤或仪表校准；供应商种属声明；批次追溯；库存对账 |
+| `cp_ingredient_formula_records` | `primary_cheesemaking`; `whey_cheese_recovery`; `processed_cheese_manufacture` | 菌种、凝乳剂、盐、酸化剂、加水和其他配料 | 批准配方、领料单、投加日志 | batch_id; ingredient_id; supplier_lot; dairy_species_origin; issued_mass; returned_mass; dosed_mass; concentration; formulation_revision | 把领用、退回和投加量与批准批次配方对账。按批次和配料计算净用量，不以默认配方代替 | kg；适用密度换算的 L | 每批次 | 全部合格批次 | 各设施的每种产品和配方 | 每 1 kg 参考流 | 配方批准；批次追溯；投加装置校准；领退对账 |
+| `cp_batch_output_records` | `milk_reception_conditioning`; `primary_cheesemaking`; `whey_cheese_recovery`; `salting_ripening_brining`; `processed_cheese_manufacture`; `final_conditioning_packaging` | 中间产品、共产品和可销售输出 | 批次收率表、秤记录、储槽仪表、仓库放行 | batch_id; product_state; entry_mass; output_mass; whey_mass_or_volume; brine_state; ripening_start_end; pack_basis; disposition; timestamp | 直接称量或计量，并关联各过程步骤和去向。按批次和去向汇总实测输出；只有在合格参考质量确定后才归一化 | kg；适用密度换算的 L 或 m3 | 每批次或批次移动 | 全部合格批次 | 各纳入过程线 | 每 1 kg 参考流 | 校准；批次谱系；仓库对账；保留产品状态声明 |
+| `cp_brine_records` | `salting_ripening_brining` | 盐、补充水、再用盐水、奶酪带出盐水和废盐水 | 槽日志、投加日志、实验室记录、排放单 | tank_id; cycle_id; initial_mass_or_volume; salt_addition; water_addition; transferred_in_out; concentration; cheese_lot; spent_brine_mass_or_volume; destination | 计量或称量添加和移出量；当浓度用于过程计算时取样。按循环进行槽质量平衡；仅用有文件说明的奶酪批次驱动量分配 | kg；m3；记录单位的浓度 | 每个槽循环和奶酪批次 | 全部适用循环 | 各盐水系统 | 每 1 kg 参考流 | 仪表/秤校准；样品结果；槽对账；去向记录 |
+| `cp_utility_records` | `facility_utilities_cleaning` | 电力、燃料、热能、水和清洗材料 | 仪表、发票、库存领用、生产日志 | meter_id; opening_closing_reading; carrier; unit; fuel_quality_or_calorific_value; water_use; chemical_id; concentration; operating_time; process_or_line | 可获得时读取分表；对账发票和库存；记录共享服务分配驱动量。扣除经核实的非生产用途；用有文件的因果驱动量分配共享总量；与设施总量对账 | kWh；MJ；kg；m3 | 可计量时按批次，否则每日或每月 | 包含季节与产品组合变化的代表性声明期间 | 各设施和仪表边界 | 每 1 kg 参考流 | 仪表校准；发票；库存对账；分配工作表；完整性检查 |
+| `cp_wastewater_records` | `facility_utilities_cleaning` | 废水和单独管理的水流 | 排放仪表、水平衡、样品和处理记录 | stream_id; destination; volume; sampling_time; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; treatment | 尽可能计量排放，否则采用经验证的水平衡；采样与处理和许可情境相关的参数。按水流和去向汇总；只有流量和浓度数据匹配时才报告负荷 | m3 和参数特定单位 | 连续或每次排放；代表性采样 | 声明期间 | 各排放点和处理去向 | 每 1 kg 参考流 | 仪表校准；实验室方法；采样计划；水平衡对账 |
+| `cp_refrigerant_records` | `facility_utilities_cleaning` | 制冷剂损失 | 设备维护和制冷剂库存日志 | equipment_id; refrigerant; opening_charge; additions; recovery; closing_charge; service_date; leak_event | 在声明期间按物质进行质量对账。补加量加期初充注量减回收量和期末充注量，并检查无法解释的不平衡 | kg | 每次维护和期末 | 声明期间 | 服务于纳入操作的全部制冷设备 | 每 1 kg 参考流 | 维护证书；钢瓶记录；设备清单；对账签核 |
+| `cp_packaging_records` | `final_conditioning_packaging` | 初级、次级和三级包装 | 物料清单、领料记录、部件规格、称量样本 | packaging_component; material; supplier; component_mass; count_issued; count_returned; scrap_count; recycled_content_claim; pack_format | 对账领用与退回件数；使用供应商规格或代表性称量换算。净件数乘以经核实部件质量；材料和包装层级分开 | 件；kg | 每种包装形式和批次 | 全部合格生产 | 各产品和包装形式 | 每 1 kg 参考流 | 当前规格；样本称量记录；领退对账 |
+| `cp_loss_waste_records` | 所有纳入过程 | 拒收材料、洒漏、凝乳细粒、残余乳清、废盐水、不合格奶酪、包装废物及其他损失 | 废物秤、生产损失日志、转移单、处理或销售记录 | batch_id; material; mass_or_volume; solids_or_concentration_if_relevant; cause; destination; recovery_status; ticket_id | 转移时称量或计量，否则完成有文件说明的物料平衡。按材料、原因和去向汇总；不得用有价值共产品抵减废物 | kg；m3 | 每个事件或批次 | 声明期间 | 各过程和去向 | 每 1 kg 参考流 | 秤/仪表证据；去向单据；质量平衡对账；主管复核 |
 
 ### 计算规则
 

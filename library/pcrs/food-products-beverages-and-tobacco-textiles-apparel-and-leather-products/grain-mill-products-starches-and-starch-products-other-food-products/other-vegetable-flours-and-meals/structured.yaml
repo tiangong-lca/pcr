@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of packed saleable product at the manufacturing gate, excluding packaging mass."
   how_well: "Botanical identity or blend composition, route, moisture, particle-size specification, grade, and packaging configuration are declared; cassava flour for direct human consumption meets the applicable safety specification and has moisture no greater than 13% m/m unless a stricter destination rule applies."
   how_long_or_cycle: "One production lot released at the manufacturing gate; no storage duration or use cycle is included."
-  reference_flow_link: "The reference product exchange packaged_vegetable_flour equals 1 kg net saleable product."
+  reference_flow_link: "packaged_vegetable_flour"
 system_boundary:
   rules:
     - rule_id: boundary_gate_to_gate
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Supplier-specific or representative datasets are required for source vegetable material, electricity, fuels, steam, hot water, refrigerants, cleaning chemicals, packaging, and treatment services."
   disclosure: "Declare included unit operations, omitted conditional operations, botanical identity, route, yields, moisture basis, energy sources, co-product and waste status, allocation, wastewater destination, direct emissions, packaging, geography, period, and data gaps."
 reference_flow_definition:
-  reference_amount: "1 kg net other vegetable flour or meal"
+  reference_amount: "1"
   product_flow_ref:
     name: "Vegetable Powder"
     uuid: "ec00d815-ccbe-4e9d-845a-efc929f58f56"
@@ -155,7 +155,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -182,7 +182,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -210,7 +210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -237,7 +237,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -256,14 +256,14 @@ process_inventory:
           name: "Prepared vegetable source lot with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Prepared material leaving washing, peeling, cutting, grating, pressing, soaking, or detoxification is weighed and its moisture is measured before drying."
+          description: "Prepared material leaving washing, peeling, cutting, grating, pressing, soaking, or detoxification is weighed and its moisture is measured before drying. Source basis — per kg prepared material transferred to drying."
           amount:
             expression: "transferred batch mass at measured moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg prepared material transferred to drying"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_receipt_preparation
@@ -282,7 +282,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -301,7 +301,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -320,7 +320,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -339,7 +339,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -366,14 +366,14 @@ process_inventory:
           name: "Prepared vegetable source lot with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The prepared material transferred from preparation is the single botanical intermediate entering drying."
+          description: "The prepared material transferred from preparation is the single botanical intermediate entering drying. Source basis — per kg dried material output."
           amount:
             expression: "transferred batch mass and moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dried material output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_conditioning
@@ -391,7 +391,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -419,7 +419,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -446,7 +446,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -465,7 +465,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -484,7 +484,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -503,7 +503,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -522,7 +522,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -541,7 +541,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -560,7 +560,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -579,14 +579,14 @@ process_inventory:
           name: "Dried vegetable source lot with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Dried chips, granules, cake, or powder transferred to milling are weighed after equilibration and sampled for moisture."
+          description: "Dried chips, granules, cake, or powder transferred to milling are weighed after equilibration and sampled for moisture. Source basis — per kg dried material transferred to milling."
           amount:
             expression: "transferred mass at measured moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dried material transferred to milling"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_conditioning
@@ -606,7 +606,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -621,13 +621,13 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct fossil carbon dioxide from on-site combustion is calculated from each fossil fuel separately and summed only after fuel-specific calculation."
+          description: "Direct fossil carbon dioxide from on-site combustion is calculated from each fossil fuel separately and summed only after fuel-specific calculation. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "fuel-specific activity data multiplied by an approved fossil CO2 factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -641,13 +641,13 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct biogenic carbon dioxide from wood-pellet combustion is recorded separately from fossil carbon dioxide."
+          description: "Direct biogenic carbon dioxide from wood-pellet combustion is recorded separately from fossil carbon dioxide. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "biomass fuel carbon balance using declared moisture and carbon content"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -660,13 +660,13 @@ process_inventory:
           name: "Methane, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Methane from on-site fuel combustion is calculated as its own elementary exchange."
+          description: "Methane from on-site fuel combustion is calculated as its own elementary exchange. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "fuel- and equipment-specific activity data multiplied by an approved emission factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -679,13 +679,13 @@ process_inventory:
           name: "Nitrous oxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrous oxide from on-site fuel combustion is calculated separately from methane and carbon dioxide."
+          description: "Nitrous oxide from on-site fuel combustion is calculated separately from methane and carbon dioxide. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "fuel- and equipment-specific activity data multiplied by an approved emission factor"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -698,13 +698,13 @@ process_inventory:
           name: "Nitrogen oxides, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from combustion are recorded as a distinct air emission."
+          description: "Nitrogen oxides from combustion are recorded as a distinct air emission. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "measured stack load or fuel- and equipment-specific factor calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -717,13 +717,13 @@ process_inventory:
           name: "Sulfur dioxide, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Sulfur dioxide from sulfur-bearing fuel is recorded separately and is zero only when fuel sulfur and control data support zero."
+          description: "Sulfur dioxide from sulfur-bearing fuel is recorded separately and is zero only when fuel sulfur and control data support zero. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "measured stack load or sulfur balance corrected for retained ash and controls"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -736,13 +736,13 @@ process_inventory:
           name: "Particulate matter, <= 2.5 micrometres, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Combustion particulate matter with aerodynamic diameter at or below 2.5 micrometres is recorded separately from flour dust."
+          description: "Combustion particulate matter with aerodynamic diameter at or below 2.5 micrometres is recorded separately from flour dust. Source basis — per 1 kg packed vegetable flour or meal."
           amount:
             expression: "measured stack load or fuel- and control-specific factor calculation"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -759,14 +759,14 @@ process_inventory:
           name: "Dried vegetable source lot with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The dried botanical intermediate entering the mill is weighed and moisture-matched to the drying output."
+          description: "The dried botanical intermediate entering the mill is weighed and moisture-matched to the drying output. Source basis — per kg conforming loose flour output."
           amount:
             expression: "transferred batch mass at measured moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming loose flour output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_milling_sieving
@@ -784,7 +784,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -812,14 +812,14 @@ process_inventory:
           name: "Vegetable flour, loose, with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Loose flour meeting the declared moisture and particle-size specification is weighed before packaging."
+          description: "Loose flour meeting the declared moisture and particle-size specification is weighed before packaging. Source basis — per kg conforming loose flour output."
           amount:
             expression: "accepted loose-product batch mass at measured moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg conforming loose flour output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_milling_sieving
@@ -838,7 +838,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -857,7 +857,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -878,7 +878,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -901,7 +901,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -920,7 +920,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -947,7 +947,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -966,7 +966,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -985,7 +985,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1012,7 +1012,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1032,14 +1032,14 @@ process_inventory:
           name: "Vegetable flour, loose, with declared botanical identity"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conforming loose flour entering the packer is weighed and reconciled with packed product, retained samples, rework, dust, and off-specification product."
+          description: "Conforming loose flour entering the packer is weighed and reconciled with packed product, retained samples, rework, dust, and off-specification product. Source basis — per kg packed product output."
           amount:
             expression: "transferred loose-product mass at measured moisture"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg packed product output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_release
@@ -1057,7 +1057,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1077,7 +1077,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1105,7 +1105,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg net packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1135,13 +1135,13 @@ process_inventory:
           flow_ref:
             uuid: "ec00d815-ccbe-4e9d-845a-efc929f58f56"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The released output is the sole reference product. It must match CPC 23170, the declared botanical and route qualifiers, measured release moisture, particle-size specification, grade, and package configuration."
+          description: "The released output is the sole reference product. It must match CPC 23170, the declared botanical and route qualifiers, measured release moisture, particle-size specification, grade, and package configuration. Output measurement — fixed at 1 kg net saleable product after release testing."
           amount:
-            expression: "fixed at 1 kg net saleable product after release testing"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg net packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1159,7 +1159,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1178,7 +1178,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net packed vegetable flour or meal"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1216,60 +1216,60 @@ dataset_production:
       flow_role: "received material, water, electricity, material-contact chemical, prepared output, rejects, peel, trimming, wastewater"
       record_type: "weighbridge and batch records; meters; chemical issue; laboratory moisture; waste manifest"
       raw_fields: "lot_id; botanical_species; plant_part; state; supplier; origin; wet_mass_kg; moisture_percent; water_kg; electricity_kWh; chemical_name; solution_mass_kg; concentration; output_mass_kg; reject_mass_kg; peel_mass_kg; trimming_mass_kg; wastewater_kg; destination"
-      collection_method: "Calibrated scales and meters linked to production lot; laboratory moisture sampling; chemical concentration from certificate or preparation record."
+      collection_method: "Calibrated scales and meters linked to production lot; laboratory moisture sampling; chemical concentration from certificate or preparation record. Sum eligible records, subtract documented unrelated uses, then normalize to net released product; retain lot-level moisture balance."
       unit: "kg; % m/m; kWh"
       frequency: "Each lot, shift, or cleaning event; meters at least monthly with production reconciliation."
       temporal_coverage: "At least 12 representative months or the full campaign when seasonal."
       site_scope: "Every facility in the declared product system."
-      aggregation_rule: "Sum eligible records, subtract documented unrelated uses, then normalize to net released product; retain lot-level moisture balance."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, meter reconciliation, batch sheets, laboratory results, invoices, chemical certificates, and treatment receipts."
     - protocol_id: cp_drying_conditioning
       process_id: "drying_conditioning"
       flow_role: "feed, dried output, electricity, steam, each fuel, each refrigerant, wastewater, and direct emissions"
       record_type: "batch mass and moisture; utility meters; fuel and refrigerant inventory; stack or factor records"
       raw_fields: "lot_id; feed_mass_kg; feed_moisture_percent; dried_mass_kg; dried_moisture_percent; electricity_kWh; steam_kg; fuel_name; fuel_mass_or_energy; heating_value_basis; refrigerant_name; opening_charge_kg; additions_kg; recovery_kg; closing_charge_kg; wastewater_kg; emission_factor_id; measured_emission_kg"
-      collection_method: "Calibrated scales, moisture tests, submeters, invoices and stock reconciliation; stack measurement or approved factor calculation."
+      collection_method: "Calibrated scales, moisture tests, submeters, invoices and stock reconciliation; stack measurement or approved factor calculation. Allocate shared utilities by metered use or documented operating-time/load rule; calculate fuel and refrigerant emissions separately before aggregation."
       unit: "kg; % m/m; kWh; MJ"
       frequency: "Each batch and utility period; refrigerant at service events and annual reconciliation."
       temporal_coverage: "At least 12 representative months or the full campaign."
       site_scope: "Each dryer, boiler, generator, heat pump, and refrigeration system."
-      aggregation_rule: "Allocate shared utilities by metered use or documented operating-time/load rule; calculate fuel and refrigerant emissions separately before aggregation."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, moisture closure, invoices, fuel analysis, maintenance logs, refrigerant service records, factor provenance, and stack reports."
     - protocol_id: cp_milling_sieving
       process_id: "milling_sieving"
       flow_role: "dried feed, electricity, loose flour, off-spec flour, coarse residue, and dust"
       record_type: "batch transfer; submeter; acceptance tests; waste and dust-control records"
       raw_fields: "lot_id; feed_mass_kg; feed_moisture_percent; electricity_kWh; loose_flour_kg; flour_moisture_percent; particle_size_result; off_spec_kg; coarse_residue_kg; rework_kg; captured_dust_kg; emitted_dust_kg"
-      collection_method: "Calibrated scales and submeter; laboratory release tests; dust mass balance or measured exhaust."
+      collection_method: "Calibrated scales and submeter; laboratory release tests; dust mass balance or measured exhaust. Reconcile input with product, rework, residues, dust, and moisture change; normalize accepted output to reference product."
       unit: "kg; % m/m; kWh"
       frequency: "Each lot or shift; dust measurement at permit frequency."
       temporal_coverage: "At least 12 representative months or full campaign."
       site_scope: "Each mill, sifter, blender, and aspiration system."
-      aggregation_rule: "Reconcile input with product, rework, residues, dust, and moisture change; normalize accepted output to reference product."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, sieve checks, laboratory results, rework log, filter-change record, and emission test."
     - protocol_id: cp_facility_sanitation
       process_id: "facility_sanitation"
       flow_role: "water, hot water, electricity, sodium hydroxide, sodium hypochlorite, and sanitation wastewater"
       record_type: "sanitation event log; meters; chemical preparation and discharge records"
       raw_fields: "event_id; area_or_equipment; method; start_time; water_kg; hot_water_kg; temperature_C; electricity_kWh; chemical_name; solution_mass_kg; active_concentration; wastewater_kg; treatment_destination; verification_result"
-      collection_method: "Meter or event-volume measurement; chemical dilution calculation; written sanitation schedule and verification."
+      collection_method: "Meter or event-volume measurement; chemical dilution calculation; written sanitation schedule and verification. Assign event totals to the cleaned line's production since the previous equivalent event; disclose multi-product allocation."
       unit: "kg; °C; kWh"
       frequency: "Every sanitation event."
       temporal_coverage: "At least 12 representative months or full campaign."
       site_scope: "All food-contact and production-support areas included in the foreground."
-      aggregation_rule: "Assign event totals to the cleaned line's production since the previous equivalent event; disclose multi-product allocation."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Written procedure, operator log, concentration test, temperature record, verification swab or audit, and discharge record."
     - protocol_id: cp_packaging_release
       process_id: "packaging_release"
       flow_role: "loose feed, electricity, paper sack, polyethylene liner, packed product, and packaging scrap"
       record_type: "batch transfer; line submeter; bill of materials; stock and scrap records; release laboratory record"
       raw_fields: "lot_id; loose_feed_kg; electricity_kWh; paper_sack_kg; ldpe_liner_kg; packed_net_kg; retained_sample_kg; paper_scrap_kg; ldpe_scrap_kg; moisture_percent; particle_size_result; grade; package_configuration"
-      collection_method: "Calibrated check-weigher and scales; submeter; procurement and stock reconciliation; release sampling."
+      collection_method: "Calibrated check-weigher and scales; submeter; procurement and stock reconciliation; release sampling. Reconcile loose feed with released product, retained samples, rework, waste, and dust; normalize packaging to net product."
       unit: "kg; % m/m; kWh"
       frequency: "Each lot or packaging run; inventory reconciliation at least monthly."
       temporal_coverage: "At least 12 representative months or full campaign."
       site_scope: "Every packing line in the declared system."
-      aggregation_rule: "Reconcile loose feed with released product, retained samples, rework, waste, and dust; normalize packaging to net product."
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, bill of materials, invoices, stock reconciliation, scrap tickets, and signed release results."
   calculation_rules:
     - id: calc_reference_normalization
@@ -1346,6 +1346,15 @@ dataset_production:
       output: "allocated exchanges"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and source material"
@@ -1465,19 +1474,19 @@ data_sources:
     used_for: "Refrigerant-specific charge, service, recovery, and leakage accounting."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:13acf1365067d375a0052248f6ef954d7748489814a7af6b8a7386febd65b479"
+  source_sha256: "sha256:797a3e8126aa03fc0dd749d75084c3fffa14b617ee58a0e783e7661d3b9a462e"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6542"
+    - unit_id: "normative_6609"
       family: "system_boundary"
       span:
         start:
-          offset: 6542
-          line: 63
+          offset: 6609
+          line: 67
           column: 1
         end:
-          offset: 9049
-          line: 83
+          offset: 9116
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Vegetable source material at the receiving scale: botanical identity, plant part, supplier, origin, wet mass, moisture, and fresh, dried, paste, or other state declared. |\n| starting_condition_role | Gate-to-gate foreground starting point; upstream cultivation and pre-gate processing remain linked background systems. |\n| product_classification_scope | Finished reference product must resolve to CPC 3.0 subclass 23170; source agricultural products keep their own upstream identities and CPC 01961/01962 products are not reference products. |\n| recursive_input_rule | Purchased flour or meal already within CPC 23170 is an upstream product input with its own dataset and is not unfolded again inside the same foreground process; its mass and share in the final blend are disclosed. |\n| upstream_dataset_requirement | Supplier-specific or representative datasets are required for source vegetable material, electricity, fuels, steam, hot water, refrigerants, cleaning chemicals, packaging, and treatment services. |\n| disclosure | Declare included unit operations, omitted conditional operations, botanical identity, route, yields, moisture basis, energy sources, co-product and waste status, allocation, wastewater destination, direct emissions, packaging, geography, period, and data gaps. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_gate_to_gate` | Foreground boundary | Include receipt through packed-product release, including preparation, conditioning, drying, milling, sieving, sanitation, internal rework, packaging, wastes, wastewater, and direct emissions. | `fao-save-and-grow-cassava-2013`; `olaniran-et-al-2017` |\n| `boundary_complete_exchanges` | Every included process | Collect all known material, energy, product, co-product, waste, and elementary exchanges; a shared meter may be allocated only by a documented calculation rule. | `eu-pef-2021-2279` |\n| `boundary_upstream_links` | Inputs before the receiving gate | Keep cultivation, pre-gate processing, and transport outside the foreground process but link them through disclosed upstream datasets; do not assign zero burdens. | `eu-pef-2021-2279` |\n| `boundary_product_route` | Product identity | Exclude starch extraction, oil extraction residues, cereal milling, mustard flour, mixes and doughs, and live or floral products assigned to CPC 01961 or 01962. | `un-cpc-3-23170` |\n\n"
       headings:
@@ -1496,12 +1505,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6542
-              line: 63
+              offset: 6609
+              line: 67
               column: 1
             end:
-              offset: 6563
-              line: 63
+              offset: 6630
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1516,16 +1525,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48547"
+    - unit_id: "normative_48615"
       family: "allocation"
       span:
         start:
-          offset: 48547
-          line: 969
+          offset: 48615
+          line: 1001
           column: 1
         end:
-          offset: 49777
-          line: 978
+          offset: 49845
+          line: 1010
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared foreground operations | Avoid allocation by submetering, batch segregation, or process subdivision whenever technically possible. | `eu-pef-2021-2279` |\n| `allocation_rework` | Internal coarse fraction or conforming flour returned to the same lot | Treat internal rework as an internal loop without a co-product credit; retain the energy and material losses in the reference-product system. | `eu-pef-2021-2279` |\n| `allocation_co_product` | Saleable peel, fibre, coarse meal, or other co-product | If subdivision is not possible, apply a documented physical relationship that reflects causality; dry-matter allocation is preferred for materially similar food/feed solids. If no defensible physical relationship exists, apply economic allocation and disclose prices, period, geography, and sensitivity. | `eu-pef-2021-2279` |\n| `allocation_waste` | Waste sent to treatment | Assign collection and treatment burdens to the reference-product system up to the declared boundary; do not create an avoided-product credit without a separately justified recovery model. | `eu-pef-2021-2279` |\n\n"
       headings:
@@ -1544,12 +1553,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48547
-              line: 969
+              offset: 48615
+              line: 1001
               column: 1
             end:
-              offset: 48587
-              line: 969
+              offset: 48655
+              line: 1001
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1564,16 +1573,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_59608"
+    - unit_id: "normative_60335"
       family: "validation"
       span:
         start:
-          offset: 59608
-          line: 1013
+          offset: 60335
+          line: 1046
           column: 1
         end:
-          offset: 62232
-          line: 1028
+          offset: 62959
+          line: 1061
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow | Require UUID `ec00d815-ccbe-4e9d-845a-efc929f58f56`, Product flow, CPC 3.0 code 23170 and title, Mass UUID `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass UUID `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg. | `un-cpc-3-23170` |\n| `validate_scope_exclusions` | Product identity | Reject cereal flour, oilseed or oleaginous-fruit flour or meal, mustard flour, isolated starch, mixes or doughs, CPC 01961 planting material, CPC 01962 flowers, and any compounded product whose function is not vegetable flour or meal. | `un-cpc-3-23170` |\n| `validate_qualifiers` | Product and dataset metadata | Fail completeness when botanical identity, route, starting condition, moisture, particle size, grade, packaging, geography, or period is missing. | `fao-who-cxs-176-1989`; `eu-pef-2021-2279` |\n| `validate_cassava_moisture` | Cassava flour for direct human consumption | Require measured release moisture <= 13% m/m unless a stricter destination requirement applies; for other botanical products require their applicable declared specification rather than silently applying the cassava limit. | `fao-who-cxs-176-1989` |\n| `validate_atomic_inventory` | Process inventory | Electricity, steam, hot water, each fuel, each refrigerant, each cleaner, each packaging component, each waste stream, wastewater, and each pollutant must remain separate atomic exchanges. | `eu-pef-2021-2279` |\n| `validate_mass_balance` | Every process | Require documented wet- and dry-matter closure; investigate unexplained differences and prohibit balancing with an invented emission. | `eu-pef-2021-2279` |\n| `validate_route_zeroes` | Conditional exchanges | A zero or not-applicable entry requires evidence that the named exchange is absent; an unmetered or unknown value is a data gap, not zero. | `eu-pef-2021-2279` |\n| `validate_sanitation` | Cleaning and disinfection | Require written method, frequency, chemical identity and concentration, water temperature when relevant, responsibility, and monitoring or verification evidence. | `fao-who-cxc-1-1969` |\n| `validate_allocation` | Co-products and shared utilities | Require subdivision evidence or a disclosed physical/economic allocation basis, factors summing to one, consistent application, and sensitivity where economic allocation is used. | `eu-pef-2021-2279` |\n| `validate_provisional_ranges` | Reasoned estimates | Flag every provisional range for review and prohibit presenting it as an observed, allowed, or source-backed range. |  |\n\n"
       headings:
@@ -1592,12 +1601,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 59608
-              line: 1013
+              offset: 60335
+              line: 1046
               column: 1
             end:
-              offset: 59630
-              line: 1013
+              offset: 60357
+              line: 1046
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1616,285 +1625,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6609"
       source_span:
         start:
-          offset: 8021
-          line: 78
+          offset: 8088
+          line: 82
           column: 1
         end:
-          offset: 8323
-          line: 78
+          offset: 8390
+          line: 82
           column: 303
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_complete_exchanges"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6609"
       source_span:
         start:
-          offset: 8324
-          line: 79
+          offset: 8391
+          line: 83
           column: 1
         end:
-          offset: 8566
-          line: 79
+          offset: 8633
+          line: 83
           column: 243
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6609"
       source_span:
         start:
-          offset: 8567
-          line: 80
+          offset: 8634
+          line: 84
           column: 1
         end:
-          offset: 8817
-          line: 80
+          offset: 8884
+          line: 84
           column: 251
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_product_route"
       identity_kind: "explicit"
-      unit_id: "normative_6542"
+      unit_id: "normative_6609"
       source_span:
         start:
-          offset: 8818
-          line: 81
+          offset: 8885
+          line: 85
           column: 1
         end:
-          offset: 9047
-          line: 81
+          offset: 9114
+          line: 85
           column: 230
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_48547"
+      unit_id: "normative_48615"
       source_span:
         start:
-          offset: 48660
-          line: 973
+          offset: 48728
+          line: 1005
           column: 1
         end:
-          offset: 48842
-          line: 973
+          offset: 48910
+          line: 1005
           column: 183
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_48547"
+      unit_id: "normative_48615"
       source_span:
         start:
-          offset: 48843
-          line: 974
+          offset: 48911
+          line: 1006
           column: 1
         end:
-          offset: 49103
-          line: 974
+          offset: 49171
+          line: 1006
           column: 261
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_co_product"
       identity_kind: "explicit"
-      unit_id: "normative_48547"
+      unit_id: "normative_48615"
       source_span:
         start:
-          offset: 49104
-          line: 975
+          offset: 49172
+          line: 1007
           column: 1
         end:
-          offset: 49515
-          line: 975
+          offset: 49583
+          line: 1007
           column: 412
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste"
       identity_kind: "explicit"
-      unit_id: "normative_48547"
+      unit_id: "normative_48615"
       source_span:
         start:
-          offset: 49516
-          line: 976
+          offset: 49584
+          line: 1008
           column: 1
         end:
-          offset: 49775
-          line: 976
+          offset: 49843
+          line: 1008
           column: 260
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 59703
-          line: 1017
+          offset: 60430
+          line: 1050
           column: 1
         end:
-          offset: 59988
-          line: 1017
+          offset: 60715
+          line: 1050
           column: 286
     - pointer: "/validation_rules/1"
       rule_id: "validate_scope_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 59989
-          line: 1018
+          offset: 60716
+          line: 1051
           column: 1
         end:
-          offset: 60295
-          line: 1018
+          offset: 61022
+          line: 1051
           column: 307
     - pointer: "/validation_rules/2"
       rule_id: "validate_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 60296
-          line: 1019
+          offset: 61023
+          line: 1052
           column: 1
         end:
-          offset: 60545
-          line: 1019
+          offset: 61272
+          line: 1052
           column: 250
     - pointer: "/validation_rules/3"
       rule_id: "validate_cassava_moisture"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 60546
-          line: 1020
+          offset: 61273
+          line: 1053
           column: 1
         end:
-          offset: 60871
-          line: 1020
+          offset: 61598
+          line: 1053
           column: 326
     - pointer: "/validation_rules/4"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 60872
-          line: 1021
+          offset: 61599
+          line: 1054
           column: 1
         end:
-          offset: 61135
-          line: 1021
+          offset: 61862
+          line: 1054
           column: 264
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 61136
-          line: 1022
+          offset: 61863
+          line: 1055
           column: 1
         end:
-          offset: 61336
-          line: 1022
+          offset: 62063
+          line: 1055
           column: 201
     - pointer: "/validation_rules/6"
       rule_id: "validate_route_zeroes"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 61337
-          line: 1023
+          offset: 62064
+          line: 1056
           column: 1
         end:
-          offset: 61550
-          line: 1023
+          offset: 62277
+          line: 1056
           column: 214
     - pointer: "/validation_rules/7"
       rule_id: "validate_sanitation"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 61551
-          line: 1024
+          offset: 62278
+          line: 1057
           column: 1
         end:
-          offset: 61791
-          line: 1024
+          offset: 62518
+          line: 1057
           column: 241
     - pointer: "/validation_rules/8"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 61792
-          line: 1025
+          offset: 62519
+          line: 1058
           column: 1
         end:
-          offset: 62054
-          line: 1025
+          offset: 62781
+          line: 1058
           column: 263
     - pointer: "/validation_rules/9"
       rule_id: "validate_provisional_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 62055
-          line: 1026
+          offset: 62782
+          line: 1059
           column: 1
         end:
-          offset: 62230
-          line: 1026
+          offset: 62957
+          line: 1059
           column: 176
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6542"
+      unit_id: "normative_6609"
       source_span:
         start:
-          offset: 6542
-          line: 63
-          column: 1
-        end:
-          offset: 6563
-          line: 63
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6542"
-      source_span:
-        start:
-          offset: 6591
+          offset: 6609
           line: 67
           column: 1
         end:
-          offset: 7948
-          line: 74
+          offset: 6630
+          line: 67
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_6609"
+      source_span:
+        start:
+          offset: 6658
+          line: 71
+          column: 1
+        end:
+          offset: 8015
+          line: 78
           column: 278
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48547"
+      unit_id: "normative_48615"
       source_span:
         start:
-          offset: 48547
-          line: 969
+          offset: 48615
+          line: 1001
           column: 1
         end:
-          offset: 48587
-          line: 969
+          offset: 48655
+          line: 1001
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_59608"
+      unit_id: "normative_60335"
       source_span:
         start:
-          offset: 59608
-          line: 1013
+          offset: 60335
+          line: 1046
           column: 1
         end:
-          offset: 59630
-          line: 1013
+          offset: 60357
+          line: 1046
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1903,5 +1912,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:13acf1365067d375a0052248f6ef954d7748489814a7af6b8a7386febd65b479"
-  generated_content_sha256: "sha256:bb1354364046e7ac7f7e0c8ab5bbcf298c6d853e9e342bd707a8fdcdbefb1ec2"
+    sha256: "sha256:797a3e8126aa03fc0dd749d75084c3fffa14b617ee58a0e783e7661d3b9a462e"
+  generated_content_sha256: "sha256:43d965613a61af4cc4f8adeb3997f816307d85841e5cbf43c93d62297bd417b6"

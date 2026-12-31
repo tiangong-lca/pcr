@@ -37,7 +37,7 @@ Turbo-jets, turbo-propellers, steam turbines, hydraulic turbines, generators, co
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Gas turbine other than turbo-jets and turbo-propellers |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,7 +98,7 @@ Record purchased nickel-base superalloy entering cast or machined hot-gas-path c
 - Amount rule: measured received mass minus returned unopened material, allocated to conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -113,7 +113,7 @@ Record turbine-grade alloy steel used for shafts, discs, fasteners, casings, or 
 - Amount rule: measured received mass consumed in the declared product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -128,7 +128,7 @@ Record carbon steel for base, enclosure, casing, piping, and other declared part
 - Amount rule: measured received mass consumed in the declared product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -143,7 +143,7 @@ Record aluminium alloy only when it is present in the declared design; alloy fam
 - Amount rule: measured received mass consumed when aluminium-alloy parts are present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -158,7 +158,7 @@ Record yttria-stabilized zirconia powder when a ceramic thermal-barrier top coat
 - Amount rule: issued coating material minus documented recoverable return when a ceramic top coat is applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -173,7 +173,7 @@ Record MCrAlY alloy powder when a metallic bond coat or overlay is applied withi
 - Amount rule: issued bond-coat powder minus documented recoverable return when the coating route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_receipts`
@@ -188,7 +188,7 @@ Record electricity metered for directly controlled casting, heat treatment, mach
 - Amount rule: metered electricity attributed to the production batch under the documented allocation rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_utilities`
@@ -203,7 +203,7 @@ Record gaseous natural gas combusted in directly controlled furnaces or heat-tre
 - Amount rule: metered standard or actual volume allocated to the production batch with reference conditions disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_utilities`
@@ -218,7 +218,7 @@ Record supplied industrial oxygen when oxy-fuel cutting, welding, or another dec
 - Amount rule: supplier-metered volume attributed to the product batch when oxygen-consuming operations apply
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_utilities`
@@ -233,7 +233,7 @@ Record water crossing the foreground boundary for cleaning, aqueous machining, s
 - Amount rule: metered net process-water input allocated to the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_utilities`
@@ -248,7 +248,7 @@ Record sodium hydroxide product mass when an alkaline cleaning or surface-treatm
 - Amount rule: pure-product-equivalent mass replenished to applicable baths and allocated to the product batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_utilities`
@@ -266,12 +266,14 @@ Record sodium hydroxide product mass when an alkaline cleaning or surface-treatm
 
 Record only conforming complete gas-turbine mass in the declared supply scope; rejected units remain work in process or waste and are not reference product.
 
+Output measurement — verified net dry mass of conforming complete product leaving the factory gate.
+
 - Selected flow: Gas turbine other than turbo-jets and turbo-propellers
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: verified net dry mass of conforming complete product leaving the factory gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release`
@@ -288,7 +290,7 @@ Record steel offcuts, turnings, and rejected steel parts leaving the foreground 
 - Amount rule: measured steel scrap dispatched from the product batch, excluding internally remelted return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -303,7 +305,7 @@ Record nickel-alloy gates, risers, turnings, and rejected parts leaving the fore
 - Amount rule: measured nickel-alloy scrap dispatched from the product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -318,7 +320,7 @@ Record broken ceramic mold and core material leaving the foreground when investm
 - Amount rule: measured dry mass dispatched from applicable investment-casting operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -333,7 +335,7 @@ Record spent oil-based cutting fluid leaving machining after subtracting recover
 - Amount rule: measured dispatched mass attributable to machining for the product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_dispatch`
@@ -350,7 +352,7 @@ Record direct fossil carbon dioxide released from natural-gas combustion inside 
 - Amount rule: measured stack mass or site-approved fuel-carbon calculation allocated to the product batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming complete gas turbine
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -371,7 +373,7 @@ Record electricity consumed by test auxiliaries, instrumentation, controls, pump
 - Amount rule: test-meter electricity assigned to the tested serial numbers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_test`
@@ -386,7 +388,7 @@ Record gaseous natural gas burned during factory testing when the tested configu
 - Amount rule: test-metered volume assigned to tested serial numbers with reference conditions disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_test`
@@ -401,7 +403,7 @@ Record diesel mass only when the contractual or production test uses liquid dies
 - Amount rule: weighed or supplier-metered diesel consumed by applicable test runs and assigned to tested serial numbers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_test`
@@ -428,7 +430,7 @@ Record direct fossil carbon dioxide released by all declared fossil test fuels; 
 - Amount rule: measured exhaust mass or site-approved fuel-carbon calculation assigned to tested serial numbers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -443,7 +445,7 @@ Record direct fossil carbon monoxide in test exhaust on the facility's declared 
 - Amount rule: measured exhaust concentration and dry or wet flow integrated over applicable test duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -458,7 +460,7 @@ Record direct unburned fossil methane in test exhaust when gas fuel is used and 
 - Amount rule: measured exhaust concentration and flow integrated over gas-fuel test duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -473,7 +475,7 @@ Record aggregate combustion nitrogen oxides using the facility's explicitly decl
 - Amount rule: measured NOx concentration and exhaust flow integrated over applicable test duration, with reporting basis declared
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: tested serial-number share per 1 kg conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -490,17 +492,19 @@ Record aggregate combustion nitrogen oxides using the facility's explicitly decl
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_receipts` | `integrated_manufacture` | material inputs | ERP receipt, issue, return, and bill-of-material record | material identity; grade; form; supplier; received mass; issued mass; returned mass; batch; serial numbers | reconcile supplier weighing with controlled stores and product BOM | kg | each receipt and production issue | full representative production year or declared batch | all controlled sites supplying the reference product | net consumed mass by material and product batch divided by conforming product mass | calibrated scale records; supplier certificates; BOM revision; reconciliation sign-off |
-| `cp_factory_utilities` | `integrated_manufacture` | electricity, fuel, oxygen, water, and process chemical | meter, invoice, tank, and bath-replenishment record | meter start/end; submeter; volume reference conditions; delivered mass or volume; concentration; operating hours; production driver | read calibrated submeters; reconcile to invoices; calculate pure sodium-hydroxide mass from solution concentration | MJ; m3; kg | each batch where available and at least monthly | full representative production year | all controlled manufacturing buildings | direct assignment, then documented causal allocation, divided by conforming product mass | calibration certificates; invoices; meter map; concentration analysis; allocation worksheet |
+| `cp_bom_receipts` | `integrated_manufacture` | material inputs | ERP receipt, issue, return, and bill-of-material record | material identity; grade; form; supplier; received mass; issued mass; returned mass; batch; serial numbers | reconcile supplier weighing with controlled stores and product BOM. net consumed mass by material and product batch divided by conforming product mass | kg | each receipt and production issue | full representative production year or declared batch | all controlled sites supplying the reference product | per 1 kg reference flow | calibrated scale records; supplier certificates; BOM revision; reconciliation sign-off |
+| `cp_factory_utilities` | `integrated_manufacture` | electricity, fuel, oxygen, water, and process chemical | meter, invoice, tank, and bath-replenishment record | meter start/end; submeter; volume reference conditions; delivered mass or volume; concentration; operating hours; production driver | read calibrated submeters; reconcile to invoices; calculate pure sodium-hydroxide mass from solution concentration. direct assignment, then documented causal allocation, divided by conforming product mass | MJ; m3; kg | each batch where available and at least monthly | full representative production year | all controlled manufacturing buildings | per 1 kg reference flow | calibration certificates; invoices; meter map; concentration analysis; allocation worksheet |
 | `cp_product_release` | `integrated_manufacture` | reference product | serial-number release and weighing record | serial number; configuration; included auxiliaries; dry net mass; acceptance status; release date | calibrated final weighing or verified component mass roll-up | kg | each released unit | full declared batch or production year | final assembly and release site | sum conforming net dry mass in identical supply scope | scale calibration; signed release certificate; configuration baseline |
-| `cp_waste_dispatch` | `integrated_manufacture` | segregated waste outputs | waste scale ticket and manifest | waste identity; source operation; gross/tare/net mass; contamination; destination; date; batch attribution | weigh each segregated dispatch and reconcile accumulation periods to work orders | kg | each dispatch | full representative production year | all controlled manufacturing buildings | direct batch attribution or causal allocation divided by conforming product mass | scale ticket; waste manifest; segregation audit; mass reconciliation |
-| `cp_direct_emissions` | `integrated_manufacture` | manufacturing combustion emissions | continuous or periodic stack record and fuel record | pollutant; concentration; exhaust flow; moisture; oxygen correction; duration; fuel carbon; oxidation basis | integrate validated stack measurements or apply a site-approved fuel-carbon method | kg | each measured event and monthly fuel reconciliation | full representative production year | all directly controlled combustion units serving the product | allocate measured or calculated mass by documented causal driver to conforming product mass | instrument calibration; laboratory QA; fuel analysis; method approval |
-| `cp_acceptance_test` | `acceptance_test` | test energy inputs | serial-number test log and calibrated meter record | serial number; configuration; fuel identity; fuel amount; electricity; duration; corrected output; heat rate; exhaust flow; uncertainty | follow the declared contractual test procedure and calibrated instrumentation plan | m3; kg; MJ; h; declared performance units | every applicable test run | all tests represented by the dataset | factory test stand | direct serial-number assignment divided by tested conforming product mass | approved procedure; meter calibration; uncertainty analysis; signed test report |
-| `cp_test_emissions` | `acceptance_test` | test exhaust elementary flows | emissions test record | pollutant species; reporting basis; concentration; dry/wet flow; moisture; oxygen correction; duration; fuel identity; serial number | integrate calibrated concentration and exhaust-flow measurements; retain all conversions | kg | every emissions measurement used | all applicable test runs represented by the dataset | factory test stand | direct serial-number assignment divided by tested conforming product mass | instrument calibration; laboratory QA; calculation workbook; signed test report |
+| `cp_waste_dispatch` | `integrated_manufacture` | segregated waste outputs | waste scale ticket and manifest | waste identity; source operation; gross/tare/net mass; contamination; destination; date; batch attribution | weigh each segregated dispatch and reconcile accumulation periods to work orders. direct batch attribution or causal allocation divided by conforming product mass | kg | each dispatch | full representative production year | all controlled manufacturing buildings | per 1 kg reference flow | scale ticket; waste manifest; segregation audit; mass reconciliation |
+| `cp_direct_emissions` | `integrated_manufacture` | manufacturing combustion emissions | continuous or periodic stack record and fuel record | pollutant; concentration; exhaust flow; moisture; oxygen correction; duration; fuel carbon; oxidation basis | integrate validated stack measurements or apply a site-approved fuel-carbon method. allocate measured or calculated mass by documented causal driver to conforming product mass | kg | each measured event and monthly fuel reconciliation | full representative production year | all directly controlled combustion units serving the product | per 1 kg reference flow | instrument calibration; laboratory QA; fuel analysis; method approval |
+| `cp_acceptance_test` | `acceptance_test` | test energy inputs | serial-number test log and calibrated meter record | serial number; configuration; fuel identity; fuel amount; electricity; duration; corrected output; heat rate; exhaust flow; uncertainty | follow the declared contractual test procedure and calibrated instrumentation plan. direct serial-number assignment divided by tested conforming product mass | m3; kg; MJ; h; declared performance units | every applicable test run | all tests represented by the dataset | factory test stand | per 1 kg reference flow | approved procedure; meter calibration; uncertainty analysis; signed test report |
+| `cp_test_emissions` | `acceptance_test` | test exhaust elementary flows | emissions test record | pollutant species; reporting basis; concentration; dry/wet flow; moisture; oxygen correction; duration; fuel identity; serial number | integrate calibrated concentration and exhaust-flow measurements; retain all conversions. direct serial-number assignment divided by tested conforming product mass | kg | every emissions measurement used | all applicable test runs represented by the dataset | factory test stand | per 1 kg reference flow | instrument calibration; laboratory QA; calculation workbook; signed test report |
 
 ### Calculation Rules
 

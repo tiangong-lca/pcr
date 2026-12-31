@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 制造工厂门口 1 kg 合格镜架及装配件净质量 |
 | How well | 符合声明的采购方规格及适用镜架要求；处方眼镜架应声明是否按 ISO 12870:2024 或其他具名规范评定符合性 |
 | How long or cycle | 工厂门口交付；使用寿命不属于本参考流，下游建模使用阶段时应另行声明 |
-| reference_flow_link | 参考产品输出 `finished_spectacle_frame` 按实测净质量归一化后实现功能单位 |
+| reference_flow_link | `finished_spectacle_frame` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 眼镜、护目镜或类似品框架 `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 镜架用途；镜架结构；主要材料及牌号；塑料板材或金属路线；表面处理和涂层体系；镜片固定设计；标称尺寸；未装镜片市场状态；已包装或未包装质量口径；生产场址和地域；生产期；适用符合性规范 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考产品输出 `finished_spectacle_frame` 按实测净质量归一化后实现功能单位
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采购和库存核对记录实测消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -116,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采购和库存核对记录实测消耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -131,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量按安装件数和批次称量的单件质量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_inputs`
@@ -146,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购质量按安装件数和批次称量的单件质量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_inputs`
@@ -161,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用质量减去退回库存的未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finish_inputs`
@@ -176,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入生产边界的水，不含生活用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -191,7 +193,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产线实测电力加按因果关系分配的共享生产电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utilities`
@@ -206,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加入清洗槽的实测纯品当量质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finish_inputs`
@@ -221,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测纯品当量的槽液配制和补加质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finish_inputs`
@@ -236,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测涂料领用量减未用退料量，并保留配方和固含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finish_inputs`
@@ -251,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测纸箱质量按所装镜架件数或实测包装批次质量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging`
@@ -273,12 +275,14 @@ sync_with: pcr.en-US.md
 
 记录检验和包装后的合格未装镜片镜架及装配件，不含最终镜片和单独销售的眼镜盒。
 
+产出计量　把实测合格产品净质量归一化为 1 kg。
+
 - 选定流：眼镜、护目镜或类似品框架 `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：把实测合格产品净质量归一化为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_output_and_rejects`
@@ -295,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至再利用、回收、处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -310,7 +314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至内部再利用、回收、处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -325,7 +329,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从抛光操作转移至处理或处置的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -340,7 +344,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或用同期废物密度把实测体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_outputs`
@@ -355,7 +359,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量，或用同期废物密度把实测体积换算为质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_outputs`
@@ -370,7 +374,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至再利用、回收、处理或处置的最终不合格品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_and_rejects`
@@ -387,7 +391,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或有记录的溶剂质量平衡减去捕集并转移的溶剂
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -402,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测浓度乘以相应生产期的归一化干烟气体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格镜架输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -419,18 +423,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `frame_production` | 主要镜架材料 | 采购、库存和退货记录 | material_id; grade; supplier; receipts_mass; opening_stock; closing_stock; returns_mass; route | 用可追溯库存记录与经校准秤读数核对 | kg | 每批并每月核对 | 与产品输出相同期间 | 声明场址全部范围内生产线 | 收货量加期初库存减期末库存、退货和转出 | 采购文件；库存台账；秤校准；材料规格 |
-| `cp_component_inputs` | `frame_production` | 铰链和螺钉 | 物料清单、领用和批次称量记录 | component_id; material; installed_count; issued_count; returned_count; sample_count; sample_mass | 统计安装件数并用代表性批次质量换算 | count and kg | 每型号或批次 | 与产品输出相同期间 | 全部范围内型号 | 安装件数乘有记录的平均单件质量，并与领用量核对 | 物料清单；计数记录；秤校准；抽样记录 |
-| `cp_finish_inputs` | `frame_production` | 抛光、清洗、电镀和涂层投入 | 领用、退料、槽液配制和配方记录 | product_id; formulation; concentration; issued_mass; returned_mass; make_up_mass; bath_id; route | 称量领用和退回产品并核对槽液添加 | kg | 每次领用和加槽 | 与产品输出相同期间 | 每条范围内表面处理线 | 按化学品汇总净领用量或纯品当量添加量 | 库存台账；批次单；供应商规格；秤校准 |
-| `cp_utilities` | `frame_production` | 工艺用水和电力 | 仪表和运行记录 | meter_id; opening_reading; closing_reading; native_unit; allocation_driver; domestic_exclusion | 读取经校准生产线仪表，或用有记录的因果驱动因素分配共享仪表 | kg water and native energy unit | 至少每月及批次边界 | 覆盖输出的代表性连续期间 | 全部范围内生产和控制设施 | 仪表差值减有记录的排除量，再按合格输出归一化 | 仪表校准；读数；分配工作表；生产日志 |
-| `cp_packaging` | `frame_production` | 瓦楞纸箱 | 包装领用和装箱批次记录 | box_id; issued_count; returned_count; sample_count; sample_mass; packed_frame_count | 核对领用纸箱并对代表性纸箱作批次称量 | count and kg | 每个包装批次 | 与产品输出相同期间 | 包装操作 | 净使用件数乘有记录的平均纸箱质量并分配给所装镜架 | 领用记录；称量记录；秤校准；包装日志 |
-| `cp_output_and_rejects` | `frame_production` | 合格输出和最终不合格品 | 生产、检验和处置记录 | model_id; gross_mass; excluded_lens_mass; excluded_case_mass; conforming_count; conforming_net_mass; reject_count; reject_mass; disposition | 检验后分别称量合格输出和分类的不合格品 | kg and count | 每个生产批次 | 与投入相同期间 | 全部范围内型号和生产线 | 分别汇总合格净质量和不合格品；投入按合格质量归一化 | 检验记录；秤校准；处置记录；适用测试报告 |
-| `cp_waste_outputs` | `frame_production` | 分类边角料、废料、抛光介质和液体废物 | 容器、槽罐、联单和转移记录 | waste_id; composition; source_operation; gross_mass; tare_mass; volume; density; destination; transfer_date | 称量容器，或测量槽罐体积并采用同期密度 | kg; volume and density when converted | 每次转移且至少每月核对 | 与产品输出相同期间 | 全部范围内废物收集点 | 按废物身份和去向汇总净转移质量 | 秤或槽罐校准；密度记录；废物联单；接收记录 |
-| `cp_air_emissions` | `frame_production` | NMVOC 和 PM0.2-PM2.5 | 烟道或室内排风测量和溶剂平衡 | pollutant; concentration; dry_gas_volume; sampling_period; capture_mass; transferred_solvent_mass; production_mass | 对匹配的环境区室和粒径段采用场址测量；NMVOC 也可采用完整溶剂质量平衡 | kg and supporting concentration/volume units | 每次规定测试和生产期 | 声明期间内代表性运行条件 | 每个范围内排放点 | 污染物浓度乘干气体积，或经核实溶剂平衡，再按合格输出归一化 | 实验室报告；仪器校准；流量测量；溶剂核对；控制装置记录 |
+| `cp_material_inputs` | `frame_production` | 主要镜架材料 | 采购、库存和退货记录 | material_id; grade; supplier; receipts_mass; opening_stock; closing_stock; returns_mass; route | 用可追溯库存记录与经校准秤读数核对。收货量加期初库存减期末库存、退货和转出 | kg | 每批并每月核对 | 与产品输出相同期间 | 声明场址全部范围内生产线 | 每 1 kg 参考流 | 采购文件；库存台账；秤校准；材料规格 |
+| `cp_component_inputs` | `frame_production` | 铰链和螺钉 | 物料清单、领用和批次称量记录 | component_id; material; installed_count; issued_count; returned_count; sample_count; sample_mass | 统计安装件数并用代表性批次质量换算。安装件数乘有记录的平均单件质量，并与领用量核对 | count and kg | 每型号或批次 | 与产品输出相同期间 | 全部范围内型号 | 每 1 kg 参考流 | 物料清单；计数记录；秤校准；抽样记录 |
+| `cp_finish_inputs` | `frame_production` | 抛光、清洗、电镀和涂层投入 | 领用、退料、槽液配制和配方记录 | product_id; formulation; concentration; issued_mass; returned_mass; make_up_mass; bath_id; route | 称量领用和退回产品并核对槽液添加。按化学品汇总净领用量或纯品当量添加量 | kg | 每次领用和加槽 | 与产品输出相同期间 | 每条范围内表面处理线 | 每 1 kg 参考流 | 库存台账；批次单；供应商规格；秤校准 |
+| `cp_utilities` | `frame_production` | 工艺用水和电力 | 仪表和运行记录 | meter_id; opening_reading; closing_reading; native_unit; allocation_driver; domestic_exclusion | 读取经校准生产线仪表，或用有记录的因果驱动因素分配共享仪表。仪表差值减有记录的排除量，再按合格输出归一化 | kg water and native energy unit | 至少每月及批次边界 | 覆盖输出的代表性连续期间 | 全部范围内生产和控制设施 | 每 1 kg 参考流 | 仪表校准；读数；分配工作表；生产日志 |
+| `cp_packaging` | `frame_production` | 瓦楞纸箱 | 包装领用和装箱批次记录 | box_id; issued_count; returned_count; sample_count; sample_mass; packed_frame_count | 核对领用纸箱并对代表性纸箱作批次称量。净使用件数乘有记录的平均纸箱质量并分配给所装镜架 | count and kg | 每个包装批次 | 与产品输出相同期间 | 包装操作 | 每 1 kg 参考流 | 领用记录；称量记录；秤校准；包装日志 |
+| `cp_output_and_rejects` | `frame_production` | 合格输出和最终不合格品 | 生产、检验和处置记录 | model_id; gross_mass; excluded_lens_mass; excluded_case_mass; conforming_count; conforming_net_mass; reject_count; reject_mass; disposition | 检验后分别称量合格输出和分类的不合格品。分别汇总合格净质量和不合格品；投入按合格质量归一化 | kg and count | 每个生产批次 | 与投入相同期间 | 全部范围内型号和生产线 | 每 1 kg 参考流 | 检验记录；秤校准；处置记录；适用测试报告 |
+| `cp_waste_outputs` | `frame_production` | 分类边角料、废料、抛光介质和液体废物 | 容器、槽罐、联单和转移记录 | waste_id; composition; source_operation; gross_mass; tare_mass; volume; density; destination; transfer_date | 称量容器，或测量槽罐体积并采用同期密度。按废物身份和去向汇总净转移质量 | kg; volume and density when converted | 每次转移且至少每月核对 | 与产品输出相同期间 | 全部范围内废物收集点 | 每 1 kg 参考流 | 秤或槽罐校准；密度记录；废物联单；接收记录 |
+| `cp_air_emissions` | `frame_production` | NMVOC 和 PM0.2-PM2.5 | 烟道或室内排风测量和溶剂平衡 | pollutant; concentration; dry_gas_volume; sampling_period; capture_mass; transferred_solvent_mass; production_mass | 对匹配的环境区室和粒径段采用场址测量；NMVOC 也可采用完整溶剂质量平衡。污染物浓度乘干气体积，或经核实溶剂平衡，再按合格输出归一化 | kg and supporting concentration/volume units | 每次规定测试和生产期 | 声明期间内代表性运行条件 | 每个范围内排放点 | 每 1 kg 参考流 | 实验室报告；仪器校准；流量测量；溶剂核对；控制装置记录 |
 
 ### 计算规则
 

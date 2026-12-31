@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of conforming clocks at the declared factory-gate state"
   how_well: "Meets the producer's declared timekeeping accuracy, display readability, functional-test acceptance criteria, and power-interface specification"
   how_long_or_cycle: "Declared design service life under the stated duty pattern; service life is a required qualifier and is not embedded in the 1 kg manufacturing reference amount"
-  reference_flow_link: "The mass of conforming complete clocks released by final_clock_assembly and normalized to 1 kg"
+  reference_flow_link: "clock_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link geographically and technologically representative upstream datasets for every purchased component, battery, and electricity input; disclose any proxy and its effect on completeness"
   disclosure: "Declare the starting condition, component make-or-buy boundary, clock mechanism, display, supplied battery state, included operations, excluded operations, reference-product mass convention, geography, technology, and data period"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Clocks"
     uuid: "24759480-c6f3-43e9-90be-61582a11d717"
@@ -126,7 +126,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -144,7 +144,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -162,7 +162,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -180,7 +180,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -200,7 +200,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -220,13 +220,13 @@ process_inventory:
           flow_ref:
             uuid: "24759480-c6f3-43e9-90be-61582a11d717"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Conforming complete clocks leave assembly after calibration and functional testing. Their net mass establishes the reference output and excludes sales packaging."
+          description: "Conforming complete clocks leave assembly after calibration and functional testing. Their net mass establishes the reference output and excludes sales packaging. Output measurement — exactly 1 kg after normalization from measured conforming batch output."
           amount:
-            expression: "exactly 1 kg after normalization from measured conforming batch output"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg conforming complete-clock reference flow before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -245,7 +245,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg conforming complete-clock output before sales packaging"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -274,24 +274,24 @@ dataset_production:
       flow_role: "purchased component input"
       record_type: "receiving and issue records plus verified mass measurement"
       raw_fields: "supplier; SKU; component description; movement mechanism; case material and finish; dial type; battery chemistry and format; accepted count; rejected count; tare mass; net mass; batch_id"
-      collection_method: "Reconcile receiving and line-issue records; verify representative unit or lot mass with a calibrated balance; retain component identity by row_id"
+      collection_method: "Reconcile receiving and line-issue records; verify representative unit or lot mass with a calibrated balance; retain component identity by row_id. Sum accepted net mass issued to the batch by atomic component row and divide by conforming clock output mass"
       unit: "kg"
       frequency: "Each received lot and assembly batch"
       temporal_coverage: "Same reporting period as clock output, normally at least 12 consecutive months"
       site_scope: "All component lots used by the reporting facility for the declared clock product"
-      aggregation_rule: "Sum accepted net mass issued to the batch by atomic component row and divide by conforming clock output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Purchase/issue reconciliation, supplier specification, balance calibration record, and sampled weighing record"
     - protocol_id: cp_assembly_electricity
       process_id: "final_clock_assembly"
       flow_role: "assembly electricity input"
       record_type: "submeter or documented meter allocation"
       raw_fields: "meter_id; opening_kWh; closing_kWh; timestamps; production-line operating hours; shared-load allocation basis; batch_id"
-      collection_method: "Read dedicated submeters where available; otherwise allocate a documented parent-meter difference using measured operating hours or equipment load-hours"
+      collection_method: "Read dedicated submeters where available; otherwise allocate a documented parent-meter difference using measured operating hours or equipment load-hours. Subtract verified non-production loads, convert kWh to MJ, sum the reporting period, and divide by conforming clock output mass"
       unit: "kWh and MJ"
       frequency: "At least monthly and for each production campaign when campaign data exist"
       temporal_coverage: "Same reporting period as clock output, normally at least 12 consecutive months"
       site_scope: "Assembly, calibration, testing, and directly attributable support equipment at the reporting facility"
-      aggregation_rule: "Subtract verified non-production loads, convert kWh to MJ, sum the reporting period, and divide by conforming clock output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter identification, calibration or utility reconciliation, reading log, and allocation worksheet"
     - protocol_id: cp_clock_output
       process_id: "final_clock_assembly"
@@ -310,12 +310,12 @@ dataset_production:
       flow_role: "defective complete-clock waste output"
       record_type: "rejection, rework, weighing, and dispatch records"
       raw_fields: "rejected_count; defect_code; gross_mass; tare_mass; net_mass; rework_status; destination; dispatch_reference; batch_id"
-      collection_method: "Weigh complete rejected clocks before dismantling or dispatch and reconcile units reworked into conforming output"
+      collection_method: "Weigh complete rejected clocks before dismantling or dispatch and reconcile units reworked into conforming output. Sum net mass dispatched as waste; exclude successfully reworked clocks and normalize by conforming clock output mass"
       unit: "kg"
       frequency: "Each batch and each waste dispatch"
       temporal_coverage: "Same reporting period as clock output, normally at least 12 consecutive months"
       site_scope: "All complete-clock rejects generated by the declared process"
-      aggregation_rule: "Sum net mass dispatched as waste; exclude successfully reworked clocks and normalize by conforming clock output mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Rejection log, rework reconciliation, calibrated weighing record, and waste transfer evidence"
   calculation_rules:
     - id: calc_mass_normalization
@@ -421,19 +421,19 @@ data_sources:
     used_for: "Verified professional Chinese category term “钟” and distinction from “表”, “钟表机心”, and other parts"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:f404cdec6c31c6cc8095fa1172ba2de26635ff27771263b70af96e314bdf885f"
+  source_sha256: "sha256:92b3b78da871d1d9c6ce6b92c62a19a47a03d1c6dd26e5fc3d19bc439ad334c7"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5794"
+    - unit_id: "normative_5826"
       family: "system_boundary"
       span:
         start:
-          offset: 5794
-          line: 60
+          offset: 5826
+          line: 62
           column: 1
         end:
-          offset: 8708
-          line: 82
+          offset: 8740
+          line: 84
           column: 1
       markdown: "## 5. System Boundary\n\nThe default boundary begins when purchased clock components and supplied batteries enter the reporting facility and ends when conforming, tested clocks are released at the factory gate before sales packaging. It includes component receipt and internal handling, assembly, calibration, functional testing, electricity used by those operations, and management of defective complete clocks. Upstream production of purchased components and electricity is represented by linked upstream datasets rather than repeated as foreground exchanges.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased clock movement, complete clock case, analog clock dial, and any battery supplied with the clock at the reporting facility receiving point |\n| starting_condition_role | Auditable gate-to-gate starting condition for the declared clock-assembly route |\n| product_classification_scope | Complete clocks within CPC 3.0 subclass 48420; watches, time-recording apparatus, separately sold movements, and separately sold parts are outside the canonical product boundary |\n| recursive_input_rule | A purchased complete clock used as an input must be represented by a separately identified upstream clock dataset and must not be silently decomposed or counted again inside the current assembly process |\n| upstream_dataset_requirement | Link geographically and technologically representative upstream datasets for every purchased component, battery, and electricity input; disclose any proxy and its effect on completeness |\n| disclosure | Declare the starting condition, component make-or-buy boundary, clock mechanism, display, supplied battery state, included operations, excluded operations, reference-product mass convention, geography, technology, and data period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_clock_identity` | product scope | Apply this PCR only when the reference product is a complete clock whose principal identity is ordinary time-of-day indication within CPC 3.0 subclass 48420. | `un-cpc-3-0-structure-2025` |\n| `boundary_factory_gate` | foreground operations | Include receipt, internal handling, assembly, calibration, functional testing, electricity used by those operations, and defective complete-clock handling through release at the factory gate before sales packaging. |  |\n| `boundary_upstream_links` | purchased inputs | Represent production of purchased movements, cases, dials, supplied batteries, and electricity with linked upstream datasets and do not duplicate their upstream exchanges in the foreground inventory. |  |\n| `boundary_default_exclusions` | excluded life-cycle stages | Exclude sales packaging, distribution, consumer use, maintenance, replacement batteries, and end-of-life unless a study explicitly extends the boundary and reports those stages separately. |  |\n\n"
       headings:
@@ -452,12 +452,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5794
-              line: 60
+              offset: 5826
+              line: 62
               column: 1
             end:
-              offset: 5815
-              line: 60
+              offset: 5847
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -472,16 +472,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15987"
+    - unit_id: "normative_15756"
       family: "allocation"
       span:
         start:
-          offset: 15987
-          line: 215
+          offset: 15756
+          line: 219
           column: 1
         end:
-          offset: 16989
-          line: 223
+          offset: 16758
+          line: 227
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | shared assembly, calibration, and testing operations | Avoid allocation by separately metering or otherwise subdividing product-line electricity, component issues, conforming output, and defective-clock waste wherever practicable. |  |\n| `allocation_physical_mass` | inseparable shared operations producing more than one clock model | When subdivision is not practicable, allocate shared burdens among clock models by measured conforming product mass; disclose the affected operations, models, allocation denominator, and sensitivity to an item-count alternative. |  |\n| `allocation_no_defect_credit` | defective complete clocks | Assign burdens incurred before rejection to the production batch and report the defective-clock waste output without an avoided-product credit; model any recycling or treatment in the linked downstream waste dataset. |  |\n\n"
       headings:
@@ -500,12 +500,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15987
-              line: 215
+              offset: 15756
+              line: 219
               column: 1
             end:
-              offset: 16027
-              line: 215
+              offset: 15796
+              line: 219
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -520,16 +520,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_23991"
+    - unit_id: "normative_23977"
       family: "validation"
       span:
         start:
-          offset: 23991
-          line: 253
+          offset: 23977
+          line: 259
           column: 1
         end:
-          offset: 25559
-          line: 264
+          offset: 25545
+          line: 270
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_clock_identity` | product identity | Confirm that the reference product is a complete non-wearable clock in CPC 3.0 subclass 48420 and not a watch, time-recording apparatus, separately sold movement, separately sold part, or multifunction product with another principal identity. | `un-cpc-3-0-structure-2025` |\n| `validate_reference_flow` | reference flow | Require a positive conforming complete-clock mass and a normalized `clock_output` of exactly 1 kg using the declared net-mass convention. |  |\n| `validate_required_qualifiers` | dataset metadata | Reject an incomplete reference-flow definition when any required qualifier in section 3 is missing or when the supplied battery state is inconsistent with `included_button_cell_battery`. |  |\n| `validate_atomic_inventory` | process inventory | Require every material, battery, electricity, waste, and any added direct-emission exchange to use its own row, property, unit, amount rule, protocol, and identity status. |  |\n| `validate_period_reconciliation` | foreground records | Confirm that component, electricity, conforming output, reject, rework, and in-process inventory records cover the same declared period and facility scope. |  |\n| `validate_mass_balance` | assembly mass balance | Report the mass-balance difference from `calc_clock_mass_balance`; investigate and disclose component scrap, stock change, moisture, and measurement uncertainty rather than hiding an unexplained difference. |  |\n\n"
       headings:
@@ -548,12 +548,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 23991
-              line: 253
+              offset: 23977
+              line: 259
               column: 1
             end:
-              offset: 24013
-              line: 253
+              offset: 23999
+              line: 259
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -572,233 +572,233 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 5817
-          line: 62
+          offset: 5849
+          line: 64
           column: 1
         end:
-          offset: 6353
-          line: 62
+          offset: 6385
+          line: 64
           column: 537
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_clock_identity"
       identity_kind: "explicit"
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 7688
-          line: 77
+          offset: 7720
+          line: 79
           column: 1
         end:
-          offset: 7923
-          line: 77
+          offset: 7955
+          line: 79
           column: 236
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 7924
-          line: 78
+          offset: 7956
+          line: 80
           column: 1
         end:
-          offset: 8195
-          line: 78
+          offset: 8227
+          line: 80
           column: 272
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 8196
-          line: 79
+          offset: 8228
+          line: 81
           column: 1
         end:
-          offset: 8449
-          line: 79
+          offset: 8481
+          line: 81
           column: 254
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_default_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 8450
-          line: 80
+          offset: 8482
+          line: 82
           column: 1
         end:
-          offset: 8706
-          line: 80
+          offset: 8738
+          line: 82
           column: 257
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_15987"
+      unit_id: "normative_15756"
       source_span:
         start:
-          offset: 16100
-          line: 219
+          offset: 15869
+          line: 223
           column: 1
         end:
-          offset: 16370
-          line: 219
+          offset: 16139
+          line: 223
           column: 271
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_mass"
       identity_kind: "explicit"
-      unit_id: "normative_15987"
+      unit_id: "normative_15756"
       source_span:
         start:
-          offset: 16371
-          line: 220
+          offset: 16140
+          line: 224
           column: 1
         end:
-          offset: 16703
-          line: 220
+          offset: 16472
+          line: 224
           column: 333
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_no_defect_credit"
       identity_kind: "explicit"
-      unit_id: "normative_15987"
+      unit_id: "normative_15756"
       source_span:
         start:
-          offset: 16704
-          line: 221
+          offset: 16473
+          line: 225
           column: 1
         end:
-          offset: 16987
-          line: 221
+          offset: 16756
+          line: 225
           column: 284
     - pointer: "/validation_rules/0"
       rule_id: "validate_clock_identity"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 24086
-          line: 257
+          offset: 24072
+          line: 263
           column: 1
         end:
-          offset: 24409
-          line: 257
+          offset: 24395
+          line: 263
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 24410
-          line: 258
+          offset: 24396
+          line: 264
           column: 1
         end:
-          offset: 24599
-          line: 258
+          offset: 24585
+          line: 264
           column: 190
     - pointer: "/validation_rules/2"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 24600
-          line: 259
+          offset: 24586
+          line: 265
           column: 1
         end:
-          offset: 24845
-          line: 259
+          offset: 24831
+          line: 265
           column: 246
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 24846
-          line: 260
+          offset: 24832
+          line: 266
           column: 1
         end:
-          offset: 25074
-          line: 260
+          offset: 25060
+          line: 266
           column: 229
     - pointer: "/validation_rules/4"
       rule_id: "validate_period_reconciliation"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 25075
-          line: 261
+          offset: 25061
+          line: 267
           column: 1
         end:
-          offset: 25293
-          line: 261
+          offset: 25279
+          line: 267
           column: 219
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 25294
-          line: 262
+          offset: 25280
+          line: 268
           column: 1
         end:
-          offset: 25557
-          line: 262
+          offset: 25543
+          line: 268
           column: 264
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 5794
-          line: 60
+          offset: 5826
+          line: 62
           column: 1
         end:
-          offset: 5815
-          line: 60
+          offset: 5847
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5794"
+      unit_id: "normative_5826"
       source_span:
         start:
-          offset: 6381
-          line: 66
+          offset: 6413
+          line: 68
           column: 1
         end:
-          offset: 7615
-          line: 73
+          offset: 7647
+          line: 75
           column: 247
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15987"
+      unit_id: "normative_15756"
       source_span:
         start:
-          offset: 15987
-          line: 215
+          offset: 15756
+          line: 219
           column: 1
         end:
-          offset: 16027
-          line: 215
+          offset: 15796
+          line: 219
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_23991"
+      unit_id: "normative_23977"
       source_span:
         start:
-          offset: 23991
-          line: 253
+          offset: 23977
+          line: 259
           column: 1
         end:
-          offset: 24013
-          line: 253
+          offset: 23999
+          line: 259
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -807,5 +807,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:f404cdec6c31c6cc8095fa1172ba2de26635ff27771263b70af96e314bdf885f"
-  generated_content_sha256: "sha256:81772a23ff7e5758f501e80e3a119653ed5fbffafdaec5e97cdc5594df5d548d"
+    sha256: "sha256:92b3b78da871d1d9c6ce6b92c62a19a47a03d1c6dd26e5fc3d19bc439ad334c7"
+  generated_content_sha256: "sha256:1e91e480191483d4b89d53adc49206b430e222816db27767b28b945e5e86bfe8"

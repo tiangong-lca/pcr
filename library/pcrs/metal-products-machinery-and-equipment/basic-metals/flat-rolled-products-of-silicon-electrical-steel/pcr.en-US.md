@@ -33,7 +33,7 @@ The product boundary ends at dispatch of the flat-rolled electrical-steel produc
 | How much | 1 kg net product mass, including integral surface coating and excluding reusable transport equipment |
 | How well | Conforming to the declared grade or specification and its magnetic, geometric, tolerance, technological, and coating requirements |
 | How long or cycle | One completed production and dispatch batch; no use-life function is asserted by this cradle-to-gate declared unit |
-| reference_flow_link | The reference output of `electrical_steel_finishing` shall equal the saleable mass used to normalize every included process |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -45,6 +45,8 @@ The product boundary ends at dispatch of the flat-rolled electrical-steel produc
 | Required qualifiers | orientation class (GOES or NOES); semi-processed or fully processed supply condition; grade and governing specification; nominal thickness and width; coil, strip, or sheet form; coating type and coating mass or uncoated declaration; magnetic test basis and guaranteed loss/induction class where applicable; steelmaking route; casting and rolling route; final annealing and decarburization route; domain-refined status for GOES; production site and geography; reporting period; factory-gate definition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference output of `electrical_steel_finishing` shall equal the saleable mass used to normalize every included process
 
 ## 4. Measurement and Unit Rules
 
@@ -96,13 +98,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record all purchased ore-based iron units, DRI/HBI, pig iron, scrap, ferroalloys, silicon-bearing additions, lime, and refining materials that cross the selected starting gate. Keep internal scrap returned within the same system identifiable and separate from externally purchased scrap.
 
+Source basis — per kg cast electrical-steel slab, strip, or hot band output.
+
 - Selected flow: Declared metallic charge, ferroalloys, and refining materials
 - Flow property / unit: Mass / kg
 - Amount rule: measured receipts or batch-charge records allocated to conforming cast electrical-steel output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg cast electrical-steel slab, strip, or hot band output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -111,13 +115,15 @@ Record all purchased ore-based iron units, DRI/HBI, pig iron, scrap, ferroalloys
 
 Record metered electricity, fuels, oxygen, nitrogen, argon, steam, and other externally supplied utilities used by included steelmaking, secondary metallurgy, casting, and ancillary services.
 
+Source basis — per kg cast electrical-steel slab, strip, or hot band output.
+
 - Selected flow: Declared electricity, fuel, gas, steam, and utility products
 - Flow property / unit: Energy or mass or volume / source unit retained and converted by documented factors
 - Amount rule: metered use plus documented shared-utility allocation to conforming cast output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast electrical-steel slab, strip, or hot band output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -134,13 +140,15 @@ Record metered electricity, fuels, oxygen, nitrogen, argon, steam, and other ext
 
 Record measured conforming output transferred to rolling and keep its heat or cast identifier linked to composition and route records.
 
+Source basis — per process output batch.
+
 - Selected flow: Composition-controlled electrical-steel slab, thin strip, or hot band
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `doe-grid-supply-chain-2022`; `mehdi-et-al-2024`
@@ -151,13 +159,15 @@ Record measured conforming output transferred to rolling and keep its heat or ca
 
 Record each recovered co-product and waste separately by measured mass, destination, and internal-return status; do not combine saleable slag, returned metal, hazardous dust, and disposed sludge into one unqualified amount.
 
+Source basis — per kg cast electrical-steel output.
+
 - Selected flow: Declared slag, dust, sludge, or nonconforming metal flow by destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured output by residue type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -168,13 +178,15 @@ Record each recovered co-product and waste separately by measured mass, destinat
 
 Record measured or permit-calculated emissions to air, water, and soil at the most specific available process level, including the monitored greenhouse-gas, acidifying, particulate, metal, and wastewater parameters relevant to the site.
 
+Source basis — per kg cast electrical-steel output.
+
 - Selected flow: Declared elementary emission by substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or calculation-protocol result assigned to included production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cast electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steelmaking_casting_records`
 - Sources: `worldsteel-lci-methodology`
@@ -189,13 +201,15 @@ Record measured or permit-calculated emissions to air, water, and soil at the mo
 
 Record the measured mass and identity of the composition-controlled substrate entering reheating, rolling, descaling, and surface preparation.
 
+Source basis — per kg prepared hot-band output.
+
 - Selected flow: Electrical-steel slab, direct-cast strip, or declared hot-band substrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured charged mass net of material not entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg prepared hot-band output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`
@@ -204,13 +218,15 @@ Record the measured mass and identity of the composition-controlled substrate en
 
 Record metered reheating fuels, electricity, cooling and descaling water, and any pickling or surface-preparation chemicals used within the declared process boundary.
 
+Source basis — per kg prepared hot-band output.
+
 - Selected flow: Declared fuel, electricity, water, and surface-treatment products
 - Flow property / unit: Energy or mass or volume / source unit retained and converted by documented factors
 - Amount rule: metered or invoice-backed consumption assigned to prepared hot-band output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared hot-band output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `worldsteel-lci-methodology`
@@ -227,13 +243,15 @@ Record metered reheating fuels, electricity, cooling and descaling water, and an
 
 Record conforming hot-band mass transferred to cold processing or sold at the declared intermediate supply condition.
 
+Source basis — per process output batch.
+
 - Selected flow: Prepared electrical-steel hot band
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming transfer or sale mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`
@@ -244,13 +262,15 @@ Record conforming hot-band mass transferred to cold processing or sold at the de
 
 Record scale, trim, spent treatment residues, and rejected hot band separately, including internal recycling and external treatment destinations.
 
+Source basis — per kg prepared hot-band output.
+
 - Selected flow: Declared hot-rolling residue by type and destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared hot-band output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hot_rolling_records`
 - Sources: `ec-fmp-bref-2022`
@@ -267,13 +287,15 @@ Record scale, trim, spent treatment residues, and rejected hot band separately, 
 
 Record the identified hot-band mass entering each cold-reduction and annealing route, retaining the heat, coil, orientation class, and grade-family link.
 
+Source basis — per kg cold-processed electrical-steel output.
+
 - Selected flow: Prepared electrical-steel hot band
 - Flow property / unit: Mass / kg
 - Amount rule: measured input coil mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg cold-processed electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `mehdi-et-al-2024`
@@ -282,13 +304,15 @@ Record the identified hot-band mass entering each cold-reduction and annealing r
 
 Record metered electricity, annealing and decarburization fuels or gases, cooling water, rolling lubricants, cleaning agents, pickling agents, and annealing separators actually used by the declared route.
 
+Source basis — per kg cold-processed electrical-steel output.
+
 - Selected flow: Declared electricity, fuel, process gas, water, lubricant, cleaning, and annealing products
 - Flow property / unit: Energy or mass or volume / source unit retained and converted by documented factors
 - Amount rule: metered, batch-issued, or invoice-backed use assigned to conforming output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg cold-processed electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`; `mehdi-et-al-2024`; `doe-grid-supply-chain-2022`
@@ -305,13 +329,15 @@ Record metered electricity, annealing and decarburization fuels or gases, coolin
 
 Record conforming output after the declared cold-reduction, decarburization, primary/intermediate/final annealing, and texture-development sequence, with omitted steps explicitly marked not applicable.
 
+Source basis — per process output batch.
+
 - Selected flow: Cold-rolled or annealed electrical steel in the declared supply condition
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per process output batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `iec-60404-8-4-2022`; `iec-60404-8-7-2020`; `mehdi-et-al-2024`
@@ -322,13 +348,15 @@ Record conforming output after the declared cold-reduction, decarburization, pri
 
 Record metal trim and rejects separately from spent pickle liquor, lubricant, sludge, and other treatment residues, including recovery or disposal destination.
 
+Source basis — per kg cold-processed electrical-steel output.
+
 - Selected flow: Declared cold-processing residue by type and destination
 - Flow property / unit: Mass or volume / source unit
 - Amount rule: measured residue quantity by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cold-processed electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`
@@ -339,13 +367,15 @@ Record metal trim and rejects separately from spent pickle liquor, lubricant, sl
 
 Record monitored or protocol-calculated furnace, acid-treatment, coating-preparation, wastewater, and other direct emissions by substance and environmental compartment.
 
+Source basis — per kg cold-processed electrical-steel output.
+
 - Selected flow: Declared elementary emission by substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: monitored or calculation-protocol result assigned to included production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg cold-processed electrical-steel output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-fmp-bref-2022`; `worldsteel-lci-methodology`
@@ -365,7 +395,7 @@ Record the identified substrate entering grade-specific final annealing, insulat
 - Amount rule: measured input coil, strip, or sheet mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -380,7 +410,7 @@ Record the actual insulation-coating components, annealing or curing energy, dom
 - Amount rule: metered or batch-issued amount assigned to saleable product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -398,12 +428,14 @@ Record the actual insulation-coating components, annealing or curing energy, dom
 
 Record net saleable mass at the declared factory gate after required magnetic, geometric, coating, and surface-quality acceptance checks.
 
+Output measurement — fixed reference amount of 1 kg after normalization from measured saleable output.
+
 - Selected flow: Flat-rolled products of silicon-electrical steel `8863bbb7-7bc4-4ff1-ab21-4a01addf2ad4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg after normalization from measured saleable output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `worldsteel-lci-methodology`; `iec-60404-8-4-2022`; `iec-60404-8-7-2020`
@@ -419,7 +451,7 @@ Record metal trim and rejected product separately from coating waste, treatment 
 - Amount rule: measured residue mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -436,7 +468,7 @@ Record monitored or protocol-calculated furnace, coating-line, wastewater, and o
 - Amount rule: monitored or calculation-protocol result assigned to saleable output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_dispatch_records`
@@ -457,10 +489,10 @@ Record monitored or protocol-calculated furnace, coating-line, wastewater, and o
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_steelmaking_casting_records` | `steelmaking_and_casting` | all input, output, residue, and direct-emission rows | weighbridge, batch/heat, meter, laboratory, emissions-monitoring, and disposition records | heat_id; route; charge and alloy quantities; utility meter values; cast output; composition; residue type/mass/destination; emission substance/value/method | reconcile production, purchasing, meter, laboratory, and environmental records to heat/cast campaigns | source units, normalized to kg reference product | each heat/batch or continuous meter; monthly reconciliation | representative reporting year; shorter period of at least six months requires justification | all included steelmaking, casting, ancillary, recovery, and treatment units | sum by route and grade family, reconcile mass, then divide by conforming saleable mass linked downstream | calibrated instruments; invoices; laboratory certificates; meter coverage; environmental calculation protocol; reconciliation sign-off |
-| `cp_hot_rolling_records` | `hot_rolling_and_surface_preparation` | substrate, operating inputs, prepared hot band, and residues | coil/slab tracking, furnace and utility meters, chemical issue, water, weighbridge, and waste records | heat_id; slab_id; input_mass; fuel; electricity; water; chemical; hot_band_mass; scale; trim; reject; residue_destination | link slab/hot-band identifiers through reheating, rolling, descaling, pickling, and transfer | source units, normalized to kg prepared hot band and reference product | each coil/campaign; monthly reconciliation | representative reporting year; shorter period requires justification | all included hot-rolling and surface-preparation lines | sum matched inputs/outputs by route and divide by conforming output mass | calibrated scales/meters; coil genealogy; material balance; waste transfer records |
-| `cp_cold_processing_records` | `cold_rolling_and_annealing` | substrate, operating inputs, cold-processed output, residues, and emissions | coil genealogy, rolling/annealing logs, utility meters, process-gas and chemical issues, quality tests, and environmental records | coil_id; orientation_class; grade; input/output_mass; pass_sequence; anneal/decarburize route; electricity; fuel; gas; water; lubricant; chemical; residue; emission | link every cold-reduction and heat-treatment campaign to conforming product and monitored releases | source units, normalized to kg cold-processed output and reference product | each coil/campaign; continuous meters with monthly reconciliation | representative reporting year; route-specific campaigns shall cover normal operation | all included cold mills, annealing/decarburization, cleaning, and treatment units | aggregate separately by GOES/NOES, supply condition, and materially distinct route before any weighted mix | coil traceability; calibrated meters; laboratory/magnetic test records; treatment records; mass balance |
-| `cp_finishing_dispatch_records` | `electrical_steel_finishing` | finishing substrate, coating/domain-refining/packaging inputs, reference product, residues, and emissions | coil/sheet tracking, coating and furnace records, domain-refining logs, quality certificates, scales, meters, packaging and waste records | coil_id; grade/specification; thickness; width; orientation_class; supply_condition; coating_type/mass; domain_refined; magnetic_test_basis/result; input_mass; saleable_mass; utility/consumable; reject/residue/destination | reconcile final operations and acceptance tests to invoiced saleable mass at the declared gate | source units, normalized to kg saleable reference product | each coil/lot; monthly reconciliation | representative reporting year and all declared product families | all included final annealing, coating, domain refinement, inspection, slitting, packaging, and dispatch operations | sum accepted saleable mass and linked burdens by qualified product family; production-mass-weight only compatible families | calibrated scales/meters; coating and magnetic test certificates; batch genealogy; invoice and dispatch reconciliation |
+| `cp_steelmaking_casting_records` | `steelmaking_and_casting` | all input, output, residue, and direct-emission rows | weighbridge, batch/heat, meter, laboratory, emissions-monitoring, and disposition records | heat_id; route; charge and alloy quantities; utility meter values; cast output; composition; residue type/mass/destination; emission substance/value/method | reconcile production, purchasing, meter, laboratory, and environmental records to heat/cast campaigns. sum by route and grade family, reconcile mass, then divide by conforming saleable mass linked downstream | source units, normalized to kg reference product | each heat/batch or continuous meter; monthly reconciliation | representative reporting year; shorter period of at least six months requires justification | all included steelmaking, casting, ancillary, recovery, and treatment units | per 1 kg reference flow | calibrated instruments; invoices; laboratory certificates; meter coverage; environmental calculation protocol; reconciliation sign-off |
+| `cp_hot_rolling_records` | `hot_rolling_and_surface_preparation` | substrate, operating inputs, prepared hot band, and residues | coil/slab tracking, furnace and utility meters, chemical issue, water, weighbridge, and waste records | heat_id; slab_id; input_mass; fuel; electricity; water; chemical; hot_band_mass; scale; trim; reject; residue_destination | link slab/hot-band identifiers through reheating, rolling, descaling, pickling, and transfer. sum matched inputs/outputs by route and divide by conforming output mass | source units, normalized to kg prepared hot band and reference product | each coil/campaign; monthly reconciliation | representative reporting year; shorter period requires justification | all included hot-rolling and surface-preparation lines | per 1 kg reference flow | calibrated scales/meters; coil genealogy; material balance; waste transfer records |
+| `cp_cold_processing_records` | `cold_rolling_and_annealing` | substrate, operating inputs, cold-processed output, residues, and emissions | coil genealogy, rolling/annealing logs, utility meters, process-gas and chemical issues, quality tests, and environmental records | coil_id; orientation_class; grade; input/output_mass; pass_sequence; anneal/decarburize route; electricity; fuel; gas; water; lubricant; chemical; residue; emission | link every cold-reduction and heat-treatment campaign to conforming product and monitored releases. aggregate separately by GOES/NOES, supply condition, and materially distinct route before any weighted mix | source units, normalized to kg cold-processed output and reference product | each coil/campaign; continuous meters with monthly reconciliation | representative reporting year; route-specific campaigns shall cover normal operation | all included cold mills, annealing/decarburization, cleaning, and treatment units | per 1 kg reference flow | coil traceability; calibrated meters; laboratory/magnetic test records; treatment records; mass balance |
+| `cp_finishing_dispatch_records` | `electrical_steel_finishing` | finishing substrate, coating/domain-refining/packaging inputs, reference product, residues, and emissions | coil/sheet tracking, coating and furnace records, domain-refining logs, quality certificates, scales, meters, packaging and waste records | coil_id; grade/specification; thickness; width; orientation_class; supply_condition; coating_type/mass; domain_refined; magnetic_test_basis/result; input_mass; saleable_mass; utility/consumable; reject/residue/destination | reconcile final operations and acceptance tests to invoiced saleable mass at the declared gate. sum accepted saleable mass and linked burdens by qualified product family; production-mass-weight only compatible families | source units, normalized to kg saleable reference product | each coil/lot; monthly reconciliation | representative reporting year and all declared product families | all included final annealing, coating, domain refinement, inspection, slitting, packaging, and dispatch operations | per 1 kg reference flow | calibrated scales/meters; coating and magnetic test certificates; batch genealogy; invoice and dispatch reconciliation |
 
 ### Calculation Rules
 
@@ -470,6 +502,7 @@ Record monitored or protocol-calculated furnace, coating-line, wastewater, and o
 | `calc_production_weighted_mix` | multi-route, multi-site, or multi-grade-family dataset | mixed amount = sum(amount_i × saleable_mass_i) / sum(saleable_mass_i); retain each component and weight | route/site/product-family results and net saleable masses | production-mass-weighted result with disclosed coverage | `worldsteel-lci-methodology` |
 | `calc_process_mass_balance` | each foreground process and linked chain | reconcile identified mass inputs = product + co-product + waste + emission outputs + documented stock change; investigate rather than force-close material gaps | measured material inputs/outputs, emissions, and opening/closing stocks | process mass-balance statement and unresolved difference | `worldsteel-lci-methodology` |
 | `calc_coating_mass` | coated product | integral coating mass shall be measured or calculated from verified coated area and coating mass per area, and the result shall use the same convention as reference product mass | coated area; coating mass per area or direct mass measurement; saleable product mass | coating mass and coating mass fraction | `iec-60404-8-4-2022`; `iec-60404-8-7-2020` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

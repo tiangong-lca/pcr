@@ -31,16 +31,18 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格甜菜糖净质量，不含包装 |
 | How well | 声明等级、蔗糖含量基准、水分、物理形态和包装状态 |
 | How long or cycle | 一个放行批次或声明的榨季平均生产混合 |
-| reference_flow_link | `sugar_finishing` 中的 `reference_beet_sugar` |
+| reference_flow_link | `reference_beet_sugar` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 甜菜糖 `f6141c1d-e50a-4f80-9125-cc7eb82eb51a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
 | 必需限定信息 | 甜菜原料来源；路线；等级；蔗糖与水分基准；物理形态；散装或包装；场址/地域；榨季；分配；共产品状态与去向 |
+
+产品及交付条件　`sugar_finishing` 中的 `reference_beet_sugar`
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ Sugar beet 作为一个单独定量的产品流跨越甜菜接收、水力输送
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -127,7 +129,7 @@ Process water 作为一个单独定量的产品流跨越甜菜接收、水力输
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -142,7 +144,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越甜菜接
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -172,7 +174,7 @@ Cleaned sugar beet 作为一个单独定量的产品流跨越甜菜接收、水�
 - 数量规则：由采集记录按物料、水量或能源平衡单独计算本流数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -190,7 +192,7 @@ Soil from sugar beet cleaning 作为一个单独定量的废物流跨越甜菜�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -205,7 +207,7 @@ Stones from sugar beet cleaning 作为一个单独定量的废物流跨越甜菜
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -220,7 +222,7 @@ Weeds from sugar beet cleaning 作为一个单独定量的废物流跨越甜菜�
 - 数量规则：称量离开过程的杂草质量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -235,7 +237,7 @@ Beet tops from sugar beet cleaning 作为一个单独定量的废物流跨越甜
 - 数量规则：称量离开过程的甜菜顶叶质量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -250,7 +252,7 @@ Sugar-beet cleaning wastewater 作为一个单独定量的废物流跨越甜菜�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -277,7 +279,7 @@ Cleaned sugar beet 作为一个单独定量的产品流跨越甜菜切丝与逆�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -292,7 +294,7 @@ Process water 作为一个单独定量的产品流跨越甜菜切丝与逆流渗
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -307,7 +309,7 @@ Recovered process condensate 作为一个单独定量的产品流跨越甜菜切
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -322,7 +324,7 @@ Beet-pulp press water 作为一个单独定量的产品流跨越甜菜切丝与�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -337,7 +339,7 @@ Steam 作为一个单独定量的产品流跨越甜菜切丝与逆流渗出边�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -352,7 +354,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越甜菜切
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -382,7 +384,7 @@ Raw sugar-beet diffusion juice 作为一个单独定量的产品流跨越甜菜�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -397,7 +399,7 @@ Wet beet pulp 作为一个单独定量的产品流跨越甜菜切丝与逆流渗
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -429,7 +431,7 @@ Raw sugar-beet diffusion juice 作为一个单独定量的产品流跨越糖汁�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -444,7 +446,7 @@ Calcium oxide 作为一个单独定量的产品流跨越糖汁加灰、碳酸化
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -459,7 +461,7 @@ Carbon dioxide 作为一个单独定量的产品流跨越糖汁加灰、碳酸�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -474,7 +476,7 @@ Sulfur dioxide 作为一个单独定量的产品流跨越糖汁加灰、碳酸�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -489,7 +491,7 @@ Diatomaceous earth filter aid 作为一个单独定量的产品流跨越糖汁�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -504,7 +506,7 @@ Process water 作为一个单独定量的产品流跨越糖汁加灰、碳酸化
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -519,7 +521,7 @@ Steam 作为一个单独定量的产品流跨越糖汁加灰、碳酸化、澄�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -534,7 +536,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越糖汁加
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -564,7 +566,7 @@ Purified sugar-beet thin juice 作为一个单独定量的产品流跨越糖汁�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -579,7 +581,7 @@ Carbonatation lime 作为一个单独定量的产品流跨越糖汁加灰、碳�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -597,7 +599,7 @@ Waste carbonatation lime 作为一个单独定量的废物流跨越糖汁加灰�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -612,7 +614,7 @@ Spent diatomaceous earth filter aid 作为一个单独定量的废物流跨越�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -627,7 +629,7 @@ Sugar-juice purification wastewater 作为一个单独定量的废物流跨越�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -645,7 +647,7 @@ Ammonia, to air 作为一个单独定量的基本流跨越糖汁加灰、碳酸�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -660,7 +662,7 @@ Sulfur dioxide, to air 作为一个单独定量的基本流跨越糖汁加灰、
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -682,7 +684,7 @@ Purified sugar-beet thin juice 作为一个单独定量的产品流跨越糖汁�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -697,7 +699,7 @@ Steam 作为一个单独定量的产品流跨越糖汁蒸发、真空结晶与�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -712,7 +714,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越糖汁蒸
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -727,7 +729,7 @@ Cooling water 作为一个单独定量的产品流跨越糖汁蒸发、真空结
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -757,7 +759,7 @@ Beet-sugar crystals 作为一个单独定量的产品流跨越糖汁蒸发、真
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_release`
@@ -772,7 +774,7 @@ Beet molasses 作为一个单独定量的产品流跨越糖汁蒸发、真空结
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -787,7 +789,7 @@ Recovered process condensate 作为一个单独定量的产品流跨越糖汁蒸
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -805,7 +807,7 @@ Evaporation and crystallisation wastewater 作为一个单独定量的废物流�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -823,7 +825,7 @@ Water, to air 作为一个单独定量的基本流跨越糖汁蒸发、真空结
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
@@ -845,7 +847,7 @@ Beet-sugar crystals 作为一个单独定量的产品流跨越糖干燥、冷却
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_release`
@@ -860,7 +862,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越糖干燥
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -875,7 +877,7 @@ Steam 作为一个单独定量的产品流跨越糖干燥、冷却、储存、�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -890,7 +892,7 @@ Hot water 作为一个单独定量的产品流跨越糖干燥、冷却、储存�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -905,7 +907,7 @@ Ammonia refrigerant 作为一个单独定量的产品流跨越糖干燥、冷却
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -920,7 +922,7 @@ Kraft paper sugar sack 作为一个单独定量的产品流跨越糖干燥、冷
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -935,7 +937,7 @@ Woven polypropylene sugar sack 作为一个单独定量的产品流跨越糖干�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -950,7 +952,7 @@ Low-density polyethylene bag liner 作为一个单独定量的产品流跨越糖
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -965,7 +967,7 @@ Corrugated paperboard carton 作为一个单独定量的产品流跨越糖干燥
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -980,7 +982,7 @@ Wood pallet 作为一个单独定量的产品流跨越糖干燥、冷却、储�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1005,12 +1007,14 @@ Wood pallet 作为一个单独定量的产品流跨越糖干燥、冷却、储�
 
 Beet sugar 作为一个单独定量的产品流跨越糖干燥、冷却、储存、质量放行与包装边界。其身份、数量以及来源或去向必须与任何替代材料、能源载体、包装、废物或污染物保持分开；不适用时应记录具体理由。
 
+产出计量　固定为 1 kg 合格甜菜糖净质量；不含包装质量。
+
 - 选定流：甜菜糖 `f6141c1d-e50a-4f80-9125-cc7eb82eb51a`
-- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg 93a60a57-a4c8-11da-a746-0800200c9a66
-- 数量规则：固定为 1 kg 合格甜菜糖净质量；不含包装质量。
+- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66  93a60a57-a4c8-11da-a746-0800200c9a66 / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份参考（`identity_reference`）
 - 采集协议：`cp_product_quality_release`
@@ -1028,7 +1032,7 @@ Off-specification beet sugar 作为一个单独定量的废物流跨越糖干燥
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1043,7 +1047,7 @@ Waste kraft paper sugar sack 作为一个单独定量的废物流跨越糖干燥
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1058,7 +1062,7 @@ Waste woven polypropylene sugar sack 作为一个单独定量的废物流跨越�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1073,7 +1077,7 @@ Waste low-density polyethylene liner 作为一个单独定量的废物流跨越�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1088,7 +1092,7 @@ Waste corrugated paperboard carton 作为一个单独定量的废物流跨越糖
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1103,7 +1107,7 @@ Waste wood pallet 作为一个单独定量的废物流跨越糖干燥、冷却�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1121,7 +1125,7 @@ Particulate matter, PM10, to air 作为一个单独定量的基本流跨越糖�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1136,7 +1140,7 @@ Ammonia, to air 作为一个单独定量的基本流跨越糖干燥、冷却、�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1158,7 +1162,7 @@ Wet beet pulp 作为一个单独定量的产品流跨越甜菜粕压榨、干燥
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -1173,7 +1177,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越甜菜粕
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1188,7 +1192,7 @@ Steam 作为一个单独定量的产品流跨越甜菜粕压榨、干燥与共�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1203,7 +1207,7 @@ Natural gas 作为一个单独定量的产品流跨越甜菜粕压榨、干燥�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1218,7 +1222,7 @@ Diesel fuel 作为一个单独定量的产品流跨越甜菜粕压榨、干燥�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1233,7 +1237,7 @@ Liquefied petroleum gas 作为一个单独定量的产品流跨越甜菜粕压�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1248,7 +1252,7 @@ Beet molasses 作为一个单独定量的产品流跨越甜菜粕压榨、干燥
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -1278,7 +1282,7 @@ Pressed beet pulp 作为一个单独定量的产品流跨越甜菜粕压榨、�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -1293,7 +1297,7 @@ Dried beet pulp 作为一个单独定量的产品流跨越甜菜粕压榨、干�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -1308,7 +1312,7 @@ Molassed beet pulp 作为一个单独定量的产品流跨越甜菜粕压榨、�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch`
@@ -1326,7 +1330,7 @@ Off-specification beet pulp 作为一个单独定量的废物流跨越甜菜粕�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1344,7 +1348,7 @@ Particulate matter, PM10, to air 作为一个单独定量的基本流跨越甜�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1359,7 +1363,7 @@ Nitrogen oxides, to air 作为一个单独定量的基本流跨越甜菜粕压�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1374,7 +1378,7 @@ Carbon monoxide, to air 作为一个单独定量的基本流跨越甜菜粕压�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1389,7 +1393,7 @@ Sulfur oxides, to air 作为一个单独定量的基本流跨越甜菜粕压榨�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1404,7 +1408,7 @@ Non-methane volatile organic compounds, to air 作为一个单独定量的基本
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1426,7 +1430,7 @@ Process water 作为一个单独定量的产品流跨越场内蒸汽、电力与
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -1441,7 +1445,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越场内蒸
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1456,7 +1460,7 @@ Natural gas 作为一个单独定量的产品流跨越场内蒸汽、电力与�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1471,7 +1475,7 @@ Diesel fuel 作为一个单独定量的产品流跨越场内蒸汽、电力与�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1486,7 +1490,7 @@ Liquefied petroleum gas 作为一个单独定量的产品流跨越场内蒸汽�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1501,7 +1505,7 @@ Hard coal 作为一个单独定量的产品流跨越场内蒸汽、电力与热�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1516,7 +1520,7 @@ Biogas 作为一个单独定量的产品流跨越场内蒸汽、电力与热水�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1531,7 +1535,7 @@ Sodium hydroxide 作为一个单独定量的产品流跨越场内蒸汽、电力
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1546,7 +1550,7 @@ Trisodium phosphate 作为一个单独定量的产品流跨越场内蒸汽、电
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1576,7 +1580,7 @@ Steam 作为一个单独定量的产品流跨越场内蒸汽、电力与热水�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1591,7 +1595,7 @@ Electricity 作为一个单独定量的产品流跨越场内蒸汽、电力与�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1606,7 +1610,7 @@ Hot water 作为一个单独定量的产品流跨越场内蒸汽、电力与热�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1624,7 +1628,7 @@ Boiler bottom ash 作为一个单独定量的废物流跨越场内蒸汽、电�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1639,7 +1643,7 @@ Boiler fly ash 作为一个单独定量的废物流跨越场内蒸汽、电力�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1654,7 +1658,7 @@ Boiler blowdown wastewater 作为一个单独定量的废物流跨越场内蒸�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1672,7 +1676,7 @@ Carbon dioxide, fossil, to air 作为一个单独定量的基本流跨越场内�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1687,7 +1691,7 @@ Carbon dioxide, biogenic, to air 作为一个单独定量的基本流跨越场�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1702,7 +1706,7 @@ Nitrogen oxides, to air 作为一个单独定量的基本流跨越场内蒸汽�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1717,7 +1721,7 @@ Sulfur dioxide, to air 作为一个单独定量的基本流跨越场内蒸汽、
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1732,7 +1736,7 @@ Carbon monoxide, to air 作为一个单独定量的基本流跨越场内蒸汽�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1747,7 +1751,7 @@ Particulate matter, PM10, to air 作为一个单独定量的基本流跨越场�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -1769,7 +1773,7 @@ Electricity, facility supply 作为一个单独定量的产品流跨越废水收
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1784,7 +1788,7 @@ Calcium hydroxide 作为一个单独定量的产品流跨越废水收集、处�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1799,7 +1803,7 @@ Ferric chloride 作为一个单独定量的产品流跨越废水收集、处理�
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1814,7 +1818,7 @@ Anionic polyacrylamide 作为一个单独定量的产品流跨越废水收集、
 - 数量规则：按采集协议计量、称量或库存核对本具体投入跨越过程边界的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chemical_inventory`
@@ -1832,7 +1836,7 @@ Beet-sugar manufacturing wastewater 作为一个单独定量的废物流跨越�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1857,7 +1861,7 @@ Treated process water 作为一个单独定量的产品流跨越废水收集、�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_balance`
@@ -1872,7 +1876,7 @@ Biogas 作为一个单独定量的产品流跨越废水收集、处理、排放�
 - 数量规则：按采集协议称量或计量本产品流离开过程或转移至下一过程的数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_balance`
@@ -1890,7 +1894,7 @@ Wastewater-treatment sludge 作为一个单独定量的废物流跨越废水收�
 - 数量规则：按采集协议称量或计量本废物流离开过程的数量，并记录实际去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_residue_records`
@@ -1908,7 +1912,7 @@ Biochemical oxygen demand, BOD5, to water 作为一个单独定量的基本流�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1923,7 +1927,7 @@ Chemical oxygen demand, to water 作为一个单独定量的基本流跨越废�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1938,7 +1942,7 @@ Suspended solids, to water 作为一个单独定量的基本流跨越废水收�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1953,7 +1957,7 @@ Nitrogen, total, to water 作为一个单独定量的基本流跨越废水收集
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1968,7 +1972,7 @@ Phosphorus, total, to water 作为一个单独定量的基本流跨越废水收�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_quantity_quality`
@@ -1983,7 +1987,7 @@ Methane, to air 作为一个单独定量的基本流跨越废水收集、处理�
 - 数量规则：使用匹配报告期的监测数据或透明计算规则，单独计算该排放质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格甜菜糖净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -2001,21 +2005,23 @@ Methane, to air 作为一个单独定量的基本流跨越废水收集、处理�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | all | 原料与中间产品 | 秤、罐、库存和实验室记录 | 流；质量；库存；水分；蔗糖；时间 | 校准计量与库存核对 | kg | 每次转移 | 完整榨季 | 场址 | 各原子流求和并归一化 | 校准、台账和分析 |
-| `cp_water_balance` | all | 水与冷凝水 | 流量计、储罐和水分记录 | 来源；去向；体积；密度；回用标识 | 分开计量外部与内部流 | m3; kg | 连续/班次 | 完整榨季 | 场址 | 闭合场址净平衡 | 校准和水循环图 |
-| `cp_energy_balance` | all | 电力、蒸汽、热水和燃料 | 仪表、交付与库存 | 载体；数量；低位热值；来源；去向 | 载体特定计量与库存核对 | kWh; MJ | 连续/每日 | 完整榨季 | 场址 | 保留载体身份 | 仪表、发票和燃料分析 |
-| `cp_chemical_inventory` | 净化、能源和处理 | 每种化学品 | 采购、库存和投加记录 | 化学品；等级；纯度；库存；投加量 | 期初加接收减期末和转移 | kg | 批次/每日 | 完整榨季 | 消耗单元 | 每种化学品单独求和 | 供应商规格和投加日志 |
-| `cp_refrigerant_records` | `sugar_finishing` | 制冷剂充注与损失 | 维护和库存记录 | 制冷剂；充注；回收；补充；转移 | 制冷剂质量平衡 | kg | 每次维护；年度 | 报告期 | 制冷系统 | 补充减回收和库存变化 | 维护日志 |
-| `cp_product_quality_release` | 结晶与成品 | 晶体与参考糖 | 秤和实验室放行 | 批次；质量；蔗糖；水分；等级；状态 | 校准质量与声明分析方法 | kg; fraction | 每批 | 完整榨季 | 产品系统 | 净放行质量 | 校准和放行证书 |
-| `cp_coproduct_dispatch` | 甜菜粕、石灰、糖蜜和沼气 | 有用产出 | 秤、质量、去向与发票 | 产品；状态；质量；干物质；去向；价值 | 核对发运与库存 | kg; MJ | 每次发运 | 同一清单期 | 场址 | 各产品状态分开 | 规格和接收 |
-| `cp_packaging_records` | `sugar_finishing` | 每个包装组件 | BOM、领用和库存 | 组件；材料；质量；数量；废料 | 组件质量和库存核对 | kg | 每批 | 同一产品期 | 包装线 | 各材料分开 | 供应商规格和库存 |
-| `cp_waste_and_residue_records` | all | 每种废物 | 转移联单、秤和承包商 | 废物；来源；质量；去向；处理 | 称量发运并核对储存 | kg | 每次发运 | 完整榨季 | 场址 | 各废物与去向分开 | 联单和接收 |
-| `cp_wastewater_quantity_quality` | 清洗、净化、能源和处理 | 废水与水污染物 | 流量与实验室取样 | 流；体积；分析物；浓度；期间 | 匹配流量和代表性样品 | m3; kg | 连续/许可 | 完整榨季 | 各水流 | 污染物特定负荷 | 校准和实验室报告 |
-| `cp_air_emissions` | 净化、成品、干燥、能源和处理 | 每种空气污染物 | 烟道、监测、燃料与运行日志 | 来源；污染物；浓度；流量；时间；燃料；因子 | 直接测量或透明计算 | kg | 连续/许可 | 代表性榨季 | 各排放源 | 污染物特定质量 | 监测/烟道报告和因子引用 |
+| `cp_material_mass_balance` | all | 原料与中间产品 | 秤、罐、库存和实验室记录 | 流；质量；库存；水分；蔗糖；时间 | 校准计量与库存核对。各原子流求和并归一化 | kg | 每次转移 | 完整榨季 | 场址 | 每 1 kg 参考流 | 校准、台账和分析 |
+| `cp_water_balance` | all | 水与冷凝水 | 流量计、储罐和水分记录 | 来源；去向；体积；密度；回用标识 | 分开计量外部与内部流。闭合场址净平衡 | m3; kg | 连续/班次 | 完整榨季 | 场址 | 每 1 kg 参考流 | 校准和水循环图 |
+| `cp_energy_balance` | all | 电力、蒸汽、热水和燃料 | 仪表、交付与库存 | 载体；数量；低位热值；来源；去向 | 载体特定计量与库存核对。保留载体身份 | kWh; MJ | 连续/每日 | 完整榨季 | 场址 | 每 1 kg 参考流 | 仪表、发票和燃料分析 |
+| `cp_chemical_inventory` | 净化、能源和处理 | 每种化学品 | 采购、库存和投加记录 | 化学品；等级；纯度；库存；投加量 | 期初加接收减期末和转移。每种化学品单独求和 | kg | 批次/每日 | 完整榨季 | 消耗单元 | 每 1 kg 参考流 | 供应商规格和投加日志 |
+| `cp_refrigerant_records` | `sugar_finishing` | 制冷剂充注与损失 | 维护和库存记录 | 制冷剂；充注；回收；补充；转移 | 制冷剂质量平衡。补充减回收和库存变化 | kg | 每次维护；年度 | 报告期 | 制冷系统 | 每 1 kg 参考流 | 维护日志 |
+| `cp_product_quality_release` | 结晶与成品 | 晶体与参考糖 | 秤和实验室放行 | 批次；质量；蔗糖；水分；等级；状态 | 校准质量与声明分析方法。净放行质量 | kg; fraction | 每批 | 完整榨季 | 产品系统 | 每 1 kg 参考流 | 校准和放行证书 |
+| `cp_coproduct_dispatch` | 甜菜粕、石灰、糖蜜和沼气 | 有用产出 | 秤、质量、去向与发票 | 产品；状态；质量；干物质；去向；价值 | 核对发运与库存。各产品状态分开 | kg; MJ | 每次发运 | 同一清单期 | 场址 | 每 1 kg 参考流 | 规格和接收 |
+| `cp_packaging_records` | `sugar_finishing` | 每个包装组件 | BOM、领用和库存 | 组件；材料；质量；数量；废料 | 组件质量和库存核对。各材料分开 | kg | 每批 | 同一产品期 | 包装线 | 每 1 kg 参考流 | 供应商规格和库存 |
+| `cp_waste_and_residue_records` | all | 每种废物 | 转移联单、秤和承包商 | 废物；来源；质量；去向；处理 | 称量发运并核对储存。各废物与去向分开 | kg | 每次发运 | 完整榨季 | 场址 | 每 1 kg 参考流 | 联单和接收 |
+| `cp_wastewater_quantity_quality` | 清洗、净化、能源和处理 | 废水与水污染物 | 流量与实验室取样 | 流；体积；分析物；浓度；期间 | 匹配流量和代表性样品。污染物特定负荷 | m3; kg | 连续/许可 | 完整榨季 | 各水流 | 每 1 kg 参考流 | 校准和实验室报告 |
+| `cp_air_emissions` | 净化、成品、干燥、能源和处理 | 每种空气污染物 | 烟道、监测、燃料与运行日志 | 来源；污染物；浓度；流量；时间；燃料；因子 | 直接测量或透明计算。污染物特定质量 | kg | 连续/许可 | 代表性榨季 | 各排放源 | 每 1 kg 参考流 | 监测/烟道报告和因子引用 |
 
 ### 计算规则
 

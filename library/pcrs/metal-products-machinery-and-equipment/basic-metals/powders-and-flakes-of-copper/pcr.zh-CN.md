@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg净干合格产品 |
+| Reference amount | 1 |
 | Reference product flow | 铜粉及片状粉末 |
 | Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 铜含量和杂质规格；粉末或片状形貌；生产路线；粒度分布及测试方法；规定时的松装密度；水分和氧含量基准；表面处理或润滑剂残留；净干质量测定；再生料含量声明及监管链；生产地域和时期；销售包装纳入情况 |
 
 构建前景数据包时，必须在数据集元数据、过程备注、参考流注释、产品说明或等效字段中申报`Required qualifiers`所列项目。缺失任何必需限定信息，均使该数据包的参考流定义不完整。
+
+计量口径　1 kg净干合格产品
 
 ## 4. 测量与单位规则
 
@@ -99,13 +101,15 @@ sync_with: pcr.en-US.md
 
 记录用于雾化熔化的特定铜进料；不得以宽泛的铜合金或废铜身份替代。
 
+原始记录基准　每kg合格雾化中间产品。
+
 - Selected flow: 原生阴极铜 `a3e71c01-d625-4f53-8c5e-caa08808cdaf`
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量投入熔化系统的干阴极铜
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格雾化中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -114,13 +118,15 @@ sync_with: pcr.en-US.md
 
 仅在水雾化时纳入；记录跨越过程边界的补充水，不记录内部循环水。
 
+原始记录基准　每kg合格雾化中间产品。
+
 - Selected flow: 工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: 质量 / kg
 - Amount rule: 经计量或质量平衡确定的补充工艺水
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格雾化中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -129,13 +135,15 @@ sync_with: pcr.en-US.md
 
 仅在氮气作为雾化气或保护气时纳入。
 
+原始记录基准　每kg合格雾化中间产品。
+
 - Selected flow: 氮气 `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: 体积 / m3
 - Amount rule: 申报参考条件下计量的氮气体积
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格雾化中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -144,13 +152,15 @@ sync_with: pcr.en-US.md
 
 仅记录申报计量边界内雾化系统及其专用辅助设备消耗的电力。
 
+原始记录基准　每kg合格雾化中间产品。
+
 - Selected flow: 交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: 净热值 / MJ
 - Amount rule: 单独计量或以可辩护的分表方法分配给熔化、泵送、气体压缩和辅助设备的电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格雾化中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -163,13 +173,15 @@ sync_with: pcr.en-US.md
 
 将其作为转入精整的内部物流，不得作为额外参考产品输出。
 
+原始记录基准　每个雾化批次。
+
 - Selected flow: 雾化铜粉；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 计算转入精整的合格干中间产品质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每个雾化批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_atomization_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -184,13 +196,15 @@ sync_with: pcr.en-US.md
 
 记录实际铜氧化物组成和品位，因为CuO与Cu2O的铜、氧含量不同。
 
+原始记录基准　每kg合格还原中间产品。
+
 - Selected flow: 氧化铜 `4cc720c4-ff95-41cf-85ed-d73cb80c1b3a`
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量投入的干氧化铜，并记录CuO/Cu2O组成及铜品位
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每kg合格还原中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -199,13 +213,15 @@ sync_with: pcr.en-US.md
 
 仅在分子氢作为还原气跨越前景边界时纳入。
 
+原始记录基准　每kg合格还原中间产品。
+
 - Selected flow: 氢气；UUID未解决
 - Flow property / unit: 体积 / m3
 - Amount rule: 申报参考条件下计量的氢气体积
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格还原中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -214,13 +230,15 @@ sync_with: pcr.en-US.md
 
 仅在申报还原气氛中消耗气态天然气，或在现场燃烧天然气提供工艺热时纳入。
 
+原始记录基准　每kg合格还原中间产品。
+
 - Selected flow: 气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: 体积 / m3
 - Amount rule: 申报参考条件下计量的气态天然气
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格还原中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -229,13 +247,15 @@ sync_with: pcr.en-US.md
 
 仅记录还原路线及其专用物料输送和控制设施用电。
 
+原始记录基准　每kg合格还原中间产品。
+
 - Selected flow: 交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: 净热值 / MJ
 - Amount rule: 单独计量或以可辩护的分表方法分配给炉体、输送、破碎和辅助设备的电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格还原中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -248,13 +268,15 @@ sync_with: pcr.en-US.md
 
 将其作为转入精整的内部物流；不合格或回用物料应在前景平衡中单独记录。
 
+原始记录基准　每个还原批次。
+
 - Selected flow: 氧化物还原铜粉；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 计算转入精整的合格干中间产品质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每个还原批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_reduction_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -265,13 +287,15 @@ sync_with: pcr.en-US.md
 
 仅纳入现场天然气氧化或燃烧产生的排放；排除购入电力或天然气数据集所含上游排放。
 
+计算依据　实测直接排放，或按`calc_direct_fossil_co2`以场址燃料碳平衡计算。原始记录基准　每kg合格还原中间产品。
+
 - Selected flow: 二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: 质量 / kg
-- Amount rule: 实测直接排放，或按`calc_direct_fossil_co2`以场址燃料碳平衡计算
+- Amount rule: 按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格还原中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_reduction_records`
 - Sources:
@@ -286,13 +310,15 @@ sync_with: pcr.en-US.md
 
 根据申报电解制粉生产期的期初、期末质量记录确定阳极铜消耗量。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 阳极铜 `8885183a-5ee5-492e-a31b-9f5f1ac9d636`
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量制粉生产期内的阳极消耗量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -301,13 +327,15 @@ sync_with: pcr.en-US.md
 
 将进入边界的硫酸同时记录为交付溶液质量和实测浓度，并保留两项数值。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 硫酸 `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: 质量 / kg
 - Amount rule: 经浓度校正、跨越过程边界的硫酸补充量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -316,13 +344,15 @@ sync_with: pcr.en-US.md
 
 记录跨越边界的补充水；不得重复计算循环电解液或洗涤水。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: 质量 / kg
 - Amount rule: 电解液配制及铜粉洗涤的计量补充水
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -331,13 +361,15 @@ sync_with: pcr.en-US.md
 
 记录申报生产期内整流器及专用辅助设备用电，不得合并无关场址负荷。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: 净热值 / MJ
 - Amount rule: 分配至该生产期的整流器及辅助设备计量电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -350,13 +382,15 @@ sync_with: pcr.en-US.md
 
 将洗涤、干燥后的铜粉作为转入精整的内部物流，不得作为第二项最终产品。
 
+原始记录基准　每个电解生产期。
+
 - Selected flow: 电解铜粉；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 计算转入精整的合格干中间产品质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每个电解生产期
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -367,13 +401,15 @@ sync_with: pcr.en-US.md
 
 仅记录跨越边界送往再生或处理的电解液，并保留其铜和酸组成。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 含铜废硫酸电解液；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量转移至再生或处理的质量，并记录铜和酸浓度
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -382,13 +418,15 @@ sync_with: pcr.en-US.md
 
 将水相排放与废电解液及捕集固体分别记录。
 
+原始记录基准　每kg合格电解中间产品。
+
 - Selected flow: 含铜漂洗废水；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 计量排放质量，并记录铜浓度和去向
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格电解中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_electrolysis_records`
 - Sources: `neikov-nonferrous-powder-2014`
@@ -403,13 +441,15 @@ sync_with: pcr.en-US.md
 
 片状粉末生产仅记录一次上游铜粉投入，不得递归重现其制造系统。
 
+原始记录基准　每kg合格片状中间产品。
+
 - Selected flow: 铜粉前驱体；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量投入研磨的净干铜粉
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 每kg合格片状中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -418,13 +458,15 @@ sync_with: pcr.en-US.md
 
 仅在硬脂酸实际作为研磨助剂或表面活性剂投入时纳入。
 
+原始记录基准　每kg合格片状中间产品。
+
 - Selected flow: 硬脂酸；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 称量投入研磨的新鲜硬脂酸
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格片状中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -433,13 +475,15 @@ sync_with: pcr.en-US.md
 
 仅在正庚烷作为液态研磨介质或溶剂投入时纳入。
 
+原始记录基准　每kg合格片状中间产品。
+
 - Selected flow: 正庚烷 `f3026a5f-e4ce-4bb3-b015-92d56ebb0091`
 - Flow property / unit: 质量 / kg
 - Amount rule: 新鲜正庚烷投入减去有记录的退回供应商量，而非循环总装料量
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格片状中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -448,13 +492,15 @@ sync_with: pcr.en-US.md
 
 仅在以氮气作为气流研磨或惰化气体时纳入。
 
+原始记录基准　每kg合格片状中间产品。
+
 - Selected flow: 氮气 `96ba4c16-fd7c-424e-b318-d87484d3d7c0`
 - Flow property / unit: 体积 / m3
 - Amount rule: 申报参考条件下计量的氮气体积
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每kg合格片状中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -463,13 +509,15 @@ sync_with: pcr.en-US.md
 
 记录申报边界内研磨、干燥、气体压缩、回收及专用辅助设备用电。
 
+原始记录基准　每kg合格片状中间产品。
+
 - Selected flow: 交流电 `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: 净热值 / MJ
 - Amount rule: 单独计量或以可辩护的分表方法分配给研磨、真空干燥、气体压缩和辅助设备的电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每kg合格片状中间产品
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -482,13 +530,15 @@ sync_with: pcr.en-US.md
 
 将合格干片状粉末作为转入精整的内部物流，并与前驱体投入及路线损失对账。
 
+原始记录基准　每个片化研磨批次。
+
 - Selected flow: 研磨铜片状粉末；UUID未解决
 - Flow property / unit: 质量 / kg
 - Amount rule: 计算转入精整的合格干片状粉末质量
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 技术特定（`technology_specific`）
-- Normalization basis: 每个片化研磨批次
-- Basis kind: 过程产出（`process_output`）
+- Normalization basis: 每 1 kg 参考流
+- Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_flake_milling_records`
 - Sources: `uspto-us4884754-copper-flakes`
@@ -508,7 +558,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 单独计量或以可辩护的分表方法分配给筛分、分级、混合、除尘和包装的电力
 - Value mode: 前景记录（`foreground_record`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每1 kg净干合格参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 采集记录（`collected_record`）
 - Collection protocol: `cp_finishing_records`
@@ -522,12 +572,14 @@ sync_with: pcr.en-US.md
 
 此为唯一的定量参考输出；选择粉末或片状形貌，并披露所选路线和销售规格。
 
+产出计量　按扣除皮重并校正水分后的合格包装质量计算1 kg净干合格产品。
+
 - Selected flow: 铜粉及片状粉末
 - Flow property / unit: 质量 / kg
-- Amount rule: 按扣除皮重并校正水分后的合格包装质量计算1 kg净干合格产品
+- Amount rule: 1 kg
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 产品特定（`product_specific`）
-- Normalization basis: 一个参考流
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_finishing_records`
@@ -544,7 +596,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 实测工艺排气中的铜排放，或以经验证的浓度和干烟气体积计算
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每1 kg净干合格参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_finishing_records`
@@ -554,12 +606,14 @@ sync_with: pcr.en-US.md
 
 仅在片化路线中正庚烷跨越室外空气边界时纳入；不得采用室内空气子类别的候选UUID。
 
+计算依据　实测工艺排气正庚烷，或按`calc_heptane_balance`计算损失量。
+
 - Selected flow: 排放至室外空气的庚烷（未特指子类别）；UUID未解决
 - Flow property / unit: 质量 / kg
-- Amount rule: 实测工艺排气正庚烷，或按`calc_heptane_balance`计算损失量
+- Amount rule: 按上列计算依据确定本行交换量，换算为每 1 kg 合格产出的数量，只折算一次。
 - Value mode: 计算值（`calculated_value`）
 - Specificity: 场址特定（`site_specific`）
-- Normalization basis: 每1 kg净干合格参考产品
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: 参考流（`reference_flow`）
 - Evidence kind: 由采集数据计算（`calculated_from_collection`）
 - Collection protocol: `cp_finishing_records`
@@ -576,15 +630,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
-### 数据采集规程
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_atomization_records` | `atomization` | 铜进料、雾化介质、电力、合格中间产品 | 批次及仪表记录 | batch_id; cathode_mass; cathode_assay; water_makeup; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_powder_mass | 经校准的秤、水表、气体流量计和电表及实验室放行记录 | kg; m3; kWh | 每批，按月对账仪表 | 至少12个代表性月份，或较短生产期的全期 | 申报场址边界内全部雾化设备及专用控制设施 | 汇总投入和能源，除以合格干中间产品，并核对铜质量 | 校准记录、发票、批次单、品位证书和仪表对账 |
-| `cp_reduction_records` | `oxide_reduction` | 氧化物进料、还原气、电力、直接CO2、合格中间产品 | 批次、气体、仪表及排放记录 | batch_id; oxide_mass; CuO_Cu2O_fraction; copper_assay; hydrogen_volume; natural_gas_volume; gas_reference_conditions; electricity_kWh; direct_CO2_mass; accepted_dry_powder_mass | 经校准的秤和仪表、实验室分析、烟囱记录或燃料碳平衡 | kg; m3; kWh | 每批，按月对账公用工程和碳 | 至少12个代表性月份，或较短生产期的全期 | 还原炉、破碎、转移及专用控制设施 | 按批汇总；仅由前景化石气计算直接CO2；除以合格干中间产品 | 校准、燃料发票、组成证书、批次单、分析及碳平衡证据 |
-| `cp_electrolysis_records` | `electrolysis` | 阳极、酸、水、电力、铜粉、电解液废物、漂洗废水 | 生产期、实验室、仪表及废物转移记录 | campaign_id; anode_opening_mass; anode_closing_mass; acid_makeup_mass; acid_concentration; water_makeup; electricity_kWh; dry_powder_mass; spent_electrolyte_mass; spent_electrolyte_copper; rinse_wastewater_mass; wastewater_copper | 称量、化学品库存、仪表、实验室分析及废物联单 | kg; kg/kg; kWh | 每个生产期，按月平衡 | 至少12个代表性月份，或较短生产期的全期 | 电解槽、循环、刮粉、洗涤、干燥及专用处理设施 | 计算阳极消耗和纯酸补充；核对铜和液体平衡；除以合格干中间产品 | 秤和仪表校准、实验室QA/QC、化学品发票、废物联单及生产期日志 |
-| `cp_flake_milling_records` | `flake_milling` | 粉末前驱体、硬脂酸、正庚烷、氮气、电力、片状中间产品 | 批次、溶剂库存、气体及仪表记录 | batch_id; precursor_dry_mass; precursor_assay; stearic_acid_mass; fresh_heptane_mass; recovered_heptane_mass; heptane_inventory_change; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_flake_mass | 经校准的秤、罐或容器库存、气体流量计、电表及放行检测 | kg; m3; kWh | 每批，按月对账溶剂 | 至少12个代表性月份，或较短生产期的全期 | 研磨、干燥、气流研磨、转移及专用回收设施 | 应用溶剂平衡；汇总能源和气体；除以合格干片状粉末输出 | 校准、采购和回收记录、批次单及放行检测证据 |
-| `cp_finishing_records` | `finishing` | 电力、合格产品、铜空气排放、正庚烷空气排放 | 批号、包装、仪表、烟囱及溶剂平衡记录 | lot_id; gross_packed_mass; package_tare; sample_moisture; accepted_net_dry_mass; electricity_kWh; stack_copper_concentration; dry_gas_volume; measured_heptane_mass; upstream_intermediate_mass | 经校准的包装秤和仪表、放行检测、烟囱采样及经验证的溶剂平衡 | kg; kg/kg; kWh; m3 | 每批号，按月对账控制系统 | 至少12个代表性月份，或较短生产期的全期 | 分级、混合、除尘、包装及适用工艺排气口 | 计算净干合格产品和直接释放；将全部选定路线记录归一至1 kg产品 | 秤和仪表校准、分析证书、不合格批记录、烟囱QA/QC及对账 |
+| `cp_atomization_records` | `atomization` | 铜进料、雾化介质、电力、合格中间产品 | 批次及仪表记录 | batch_id; cathode_mass; cathode_assay; water_makeup; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_powder_mass | 经校准的秤、水表、气体流量计和电表及实验室放行记录。汇总投入和能源，除以合格干中间产品，并核对铜质量 | kg; m3; kWh | 每批，按月对账仪表 | 至少12个代表性月份，或较短生产期的全期 | 申报场址边界内全部雾化设备及专用控制设施 | 每 1 kg 参考流 | 校准记录、发票、批次单、品位证书和仪表对账 |
+| `cp_reduction_records` | `oxide_reduction` | 氧化物进料、还原气、电力、直接CO2、合格中间产品 | 批次、气体、仪表及排放记录 | batch_id; oxide_mass; CuO_Cu2O_fraction; copper_assay; hydrogen_volume; natural_gas_volume; gas_reference_conditions; electricity_kWh; direct_CO2_mass; accepted_dry_powder_mass | 经校准的秤和仪表、实验室分析、烟囱记录或燃料碳平衡。按批汇总；仅由前景化石气计算直接CO2；除以合格干中间产品 | kg; m3; kWh | 每批，按月对账公用工程和碳 | 至少12个代表性月份，或较短生产期的全期 | 还原炉、破碎、转移及专用控制设施 | 每 1 kg 参考流 | 校准、燃料发票、组成证书、批次单、分析及碳平衡证据 |
+| `cp_electrolysis_records` | `electrolysis` | 阳极、酸、水、电力、铜粉、电解液废物、漂洗废水 | 生产期、实验室、仪表及废物转移记录 | campaign_id; anode_opening_mass; anode_closing_mass; acid_makeup_mass; acid_concentration; water_makeup; electricity_kWh; dry_powder_mass; spent_electrolyte_mass; spent_electrolyte_copper; rinse_wastewater_mass; wastewater_copper | 称量、化学品库存、仪表、实验室分析及废物联单。计算阳极消耗和纯酸补充；核对铜和液体平衡；除以合格干中间产品 | kg; kg/kg; kWh | 每个生产期，按月平衡 | 至少12个代表性月份，或较短生产期的全期 | 电解槽、循环、刮粉、洗涤、干燥及专用处理设施 | 每 1 kg 参考流 | 秤和仪表校准、实验室QA/QC、化学品发票、废物联单及生产期日志 |
+| `cp_flake_milling_records` | `flake_milling` | 粉末前驱体、硬脂酸、正庚烷、氮气、电力、片状中间产品 | 批次、溶剂库存、气体及仪表记录 | batch_id; precursor_dry_mass; precursor_assay; stearic_acid_mass; fresh_heptane_mass; recovered_heptane_mass; heptane_inventory_change; nitrogen_volume; gas_reference_conditions; electricity_kWh; accepted_dry_flake_mass | 经校准的秤、罐或容器库存、气体流量计、电表及放行检测。应用溶剂平衡；汇总能源和气体；除以合格干片状粉末输出 | kg; m3; kWh | 每批，按月对账溶剂 | 至少12个代表性月份，或较短生产期的全期 | 研磨、干燥、气流研磨、转移及专用回收设施 | 每 1 kg 参考流 | 校准、采购和回收记录、批次单及放行检测证据 |
+| `cp_finishing_records` | `finishing` | 电力、合格产品、铜空气排放、正庚烷空气排放 | 批号、包装、仪表、烟囱及溶剂平衡记录 | lot_id; gross_packed_mass; package_tare; sample_moisture; accepted_net_dry_mass; electricity_kWh; stack_copper_concentration; dry_gas_volume; measured_heptane_mass; upstream_intermediate_mass | 经校准的包装秤和仪表、放行检测、烟囱采样及经验证的溶剂平衡。计算净干合格产品和直接释放；将全部选定路线记录归一至1 kg产品 | kg; kg/kg; kWh; m3 | 每批号，按月对账控制系统 | 至少12个代表性月份，或较短生产期的全期 | 分级、混合、除尘、包装及适用工艺排气口 | 每 1 kg 参考流 | 秤和仪表校准、分析证书、不合格批记录、烟囱QA/QC及对账 |
 
 ### 计算规则
 
@@ -598,6 +652,7 @@ sync_with: pcr.en-US.md
 | `calc_direct_fossil_co2` | 直接化石CO2 | 有代表性时采用实测烟囱CO2；否则仅依据前景化石天然气用量以及有记录的燃料碳含量和氧化情况计算，并排除上游排放 | natural_gas_volume; 燃料组成或碳含量；氧化证据 | kg直接化石CO2 |  |
 | `calc_heptane_balance` | 正庚烷路线 | 新鲜正庚烷 + 期初库存 = 回收正庚烷 + 退回正庚烷 + 废正庚烷 + 直接空气释放 + 期末库存 + 有记录残差 | 新鲜、回收、退回、废弃、释放及库存记录 | kg净消耗、kg直接释放及平衡残差 | `uspto-us4884754-copper-flakes` |
 | `calc_route_normalization` | 所有过程行 | 将每条选定路线交换按合格干中间产品归一化，将中间产品链接至精整，再按净干合格参考产品归一化合并系统且不重复计算内部转移 | 过程总量；中间产品转移；合格产品 | 每1 kg参考产品的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

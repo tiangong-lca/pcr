@@ -37,11 +37,11 @@ Polymer synthesis, primary chemical-fibre manufacture, tow conversion to staple 
 | How much | 1,000 kg net mass of prepared synthetic staple fibre, excluding packaging |
 | How well | Meets the declared buyer or production specification for polymer identity, blend fractions, fibre length and linear density, crimp, finish or lubricant content, preparation state, contamination and moisture; ready for the declared next spinning operation |
 | How long or cycle | One production lot at the preparation-facility gate; no service-life duration applies |
-| reference_flow_link | The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioned state |
+| reference_flow_link | `reference_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net prepared fibre |
+| Reference amount | 1000 |
 | Reference product flow | Synthetic Fiber Cloth `95a493a4-1e51-4eb5-9b7c-e06bf912e993` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Polymer synthesis, primary chemical-fibre manufacture, tow conversion to staple 
 | Required qualifiers | CPC 26210 scope confirmation; material state as synthetic staple fibre processed for spinning and explicitly not cloth; polymer family; each blend component and mass fraction; virgin or recovered feedstock status; fibre length distribution; linear density; crimp; finish, lubricant and antistatic content; carded, combed, drawn or other preparation state; wet or thermal treatment status; moisture basis; loose, web, sliver or bale delivery form; production geography; technology route; reporting period |
 
 The verified Tiangong product flow is a state-code-100 Product flow and is CPC-exact for 26210, but its name, “Synthetic Fiber Cloth”, is semantically misleading. This PCR uses the UUID only as the required Tiangong database identity. Every foreground data package must override the misleading implication through the required qualifiers and a product description that states “synthetic staple fibre processed for spinning, not woven fabric”. The flow name must never be used to include weaving or any fabric manufacture. Classification scope is supported by `un-cpc-v3-2025`; the process-state distinction is supported by `ec-jrc-txt-bref-2023` and `ifc-textile-ehs-2007`.
+
+Product and gate — The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioned state
+
+Quantity basis — 1,000 kg net prepared fibre
 
 ## 4. Measurement and Unit Rules
 
@@ -105,6 +109,8 @@ The verified Tiangong product flow is a state-code-100 Product flow and is CPC-e
 
 Record polyester (PET) staple fibre as its own input at the declared moisture state. For a blend, keep its mass separate from every other component.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyester staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for polyester-containing product lots; omit otherwise
@@ -112,7 +118,7 @@ Record polyester (PET) staple fibre as its own input at the declared moisture st
 - Amount rule: Weighed receipts adjusted for opening and closing stock and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -131,6 +137,8 @@ Record polyester (PET) staple fibre as its own input at the declared moisture st
 
 Record polyamide staple fibre as a separate input and do not combine it with polyester or another polymer.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyamide staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for polyamide-containing product lots; omit otherwise
@@ -138,7 +146,7 @@ Record polyamide staple fibre as a separate input and do not combine it with pol
 - Amount rule: Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -157,6 +165,8 @@ Record polyamide staple fibre as a separate input and do not combine it with pol
 
 Record polypropylene staple fibre as a separate input and do not combine it with another polyolefin or polymer.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for polypropylene-containing product lots; omit otherwise
@@ -164,7 +174,7 @@ Record polypropylene staple fibre as a separate input and do not combine it with
 - Amount rule: Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -183,6 +193,8 @@ Record polypropylene staple fibre as a separate input and do not combine it with
 
 Record acrylic staple fibre as a separate input from modacrylic and every other polymer.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Acrylic staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for acrylic-containing product lots; omit otherwise
@@ -190,7 +202,7 @@ Record acrylic staple fibre as a separate input from modacrylic and every other 
 - Amount rule: Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -209,6 +221,8 @@ Record acrylic staple fibre as a separate input from modacrylic and every other 
 
 Record modacrylic staple fibre as a separate input from acrylic and every other polymer.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Modacrylic staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for modacrylic-containing product lots; omit otherwise
@@ -216,7 +230,7 @@ Record modacrylic staple fibre as a separate input from acrylic and every other 
 - Amount rule: Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -235,6 +249,8 @@ Record modacrylic staple fibre as a separate input from acrylic and every other 
 
 Record polyurethane elastane staple fibre as a separate blend input because its preparation-agent load and route can differ materially.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyurethane elastane staple fibre, unspun, before in-scope preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for elastane-containing product lots; omit otherwise
@@ -242,7 +258,7 @@ Record polyurethane elastane staple fibre as a separate blend input because its 
 - Amount rule: Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt`
@@ -261,6 +277,8 @@ Record polyurethane elastane staple fibre as a separate blend input because its 
 
 Record metered electricity for bale opening, conveying, feeding, blending, carding or the declared alternative preparation, ventilation and integrated dust extraction.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Site electricity supply
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Required for electrically driven preparation equipment; omit only with evidence that no electricity crosses this process boundary
@@ -268,7 +286,7 @@ Record metered electricity for bale opening, conveying, feeding, blending, cardi
 - Amount rule: Submetered electricity or a documented equipment-level calculation from power and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -287,6 +305,8 @@ Record metered electricity for bale opening, conveying, feeding, blending, cardi
 
 Record polydimethylsiloxane spin finish as its own chemical input.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polydimethylsiloxane spin finish
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when this substance is dosed; omit otherwise
@@ -294,7 +314,7 @@ Record polydimethylsiloxane spin finish as its own chemical input.
 - Amount rule: Metered addition, batch dosing record or stock-change calculation; preserve active or dry fraction separately when known
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -313,6 +333,8 @@ Record polydimethylsiloxane spin finish as its own chemical input.
 
 Record mineral-oil spinning lubricant separately from silicone and glycol products.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Mineral-oil spinning lubricant
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when this lubricant is dosed; omit otherwise
@@ -320,7 +342,7 @@ Record mineral-oil spinning lubricant separately from silicone and glycol produc
 - Amount rule: Metered addition, batch dosing record or stock-change calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -339,6 +361,8 @@ Record mineral-oil spinning lubricant separately from silicone and glycol produc
 
 Record polyethylene-glycol antistatic agent as its own input and do not combine it with lubricants.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene-glycol antistatic agent
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when this antistatic agent is dosed; omit otherwise
@@ -346,7 +370,7 @@ Record polyethylene-glycol antistatic agent as its own input and do not combine 
 - Amount rule: Metered addition, batch dosing record or stock-change calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -373,6 +397,8 @@ Record polyethylene-glycol antistatic agent as its own input and do not combine 
 
 Record the mass of carded web or sliver separately from merely opened/blended fibre and from combed/drawn fibre.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Carded synthetic staple fibre, unspun
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when carding is the qualifying preparation; instantiate one row per declared polymer or blend lot
@@ -380,7 +406,7 @@ Record the mass of carded web or sliver separately from merely opened/blended fi
 - Amount rule: Weighed transfer or line mass balance for the actual route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -399,6 +425,8 @@ Record the mass of carded web or sliver separately from merely opened/blended fi
 
 Record opened/blended fibre separately when another documented preparation, rather than carding or combing, qualifies the output for spinning.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Opened and blended synthetic staple fibre, unspun
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for an otherwise-processed route without carding; instantiate one row per declared polymer or blend lot
@@ -406,7 +434,7 @@ Record opened/blended fibre separately when another documented preparation, rath
 - Amount rule: Weighed transfer or line mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -427,6 +455,8 @@ Record opened/blended fibre separately when another documented preparation, rath
 
 Record fibre dust captured by extraction and filtration as one waste flow. Do not combine it with off-spec fibre or filter media.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Captured synthetic fibre dust
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include when captured dust leaves the line as waste; omit verified same-line recirculation
@@ -434,7 +464,7 @@ Record fibre dust captured by extraction and filtration as one waste flow. Do no
 - Amount rule: Weighed waste containers plus documented stock change; subtract only verified same-line returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -453,6 +483,8 @@ Record fibre dust captured by extraction and filtration as one waste flow. Do no
 
 Record off-spec fibre removed from the preparation line separately from captured dust.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Off-spec synthetic staple fibre, unspun
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include when off-spec fibre is exported as waste; omit verified same-line recirculation
@@ -460,7 +492,7 @@ Record off-spec fibre removed from the preparation line separately from captured
 - Amount rule: Weighed waste containers adjusted for stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -481,6 +513,8 @@ Record off-spec fibre removed from the preparation line separately from captured
 
 Record residual fibre particulate released after enclosure, local exhaust, extraction and filtration. Do not report captured filter material again as an elementary flow.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Synthetic fibre particulate matter to air
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include for measured or calculated residual release from primary preparation; omit only with documented zero release
@@ -488,7 +522,7 @@ Record residual fibre particulate released after enclosure, local exhaust, extra
 - Amount rule: Stack or workplace-exhaust measurement integrated over production, or documented concentration-times-flow calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -513,6 +547,8 @@ Record residual fibre particulate released after enclosure, local exhaust, extra
 
 Record the intermediate fibre transferred from primary preparation only for routes that actually use this conditional process.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Carded synthetic staple fibre, unspun
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for lots entering combing, drawing or drafting; instantiate one row per declared polymer or blend lot
@@ -520,7 +556,7 @@ Record the intermediate fibre transferred from primary preparation only for rout
 - Amount rule: Weighed transfer or reconciled internal movement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -539,6 +575,8 @@ Record the intermediate fibre transferred from primary preparation only for rout
 
 Record electricity for the disclosed combination of combing, drawing, drafting, conveying, ventilation and local extraction.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Site electricity supply
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when the conditional alignment process operates; omit otherwise
@@ -546,7 +584,7 @@ Record electricity for the disclosed combination of combing, drawing, drafting, 
 - Amount rule: Submetered electricity or documented equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -573,6 +611,8 @@ Record electricity for the disclosed combination of combing, drawing, drafting, 
 
 Record the output mass, state and transfer destination without including subsequent spinning, twisting or winding.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Combed and drawn synthetic staple fibre, unspun
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for the actual aligned product lot; instantiate one row per declared polymer or blend
@@ -580,7 +620,7 @@ Record the output mass, state and transfer destination without including subsequ
 - Amount rule: Weighed output or line mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -601,6 +641,8 @@ Record the output mass, state and transfer destination without including subsequ
 
 Record noils removed by combing as a separate waste flow, with destination and polymer identity retained.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Synthetic staple-fibre noils
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when combing produces noils that leave the line; omit otherwise
@@ -608,7 +650,7 @@ Record noils removed by combing as a separate waste flow, with destination and p
 - Amount rule: Weighed removal reconciled with input and aligned output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -627,6 +669,8 @@ Record noils removed by combing as a separate waste flow, with destination and p
 
 Record fibre rejected during drawing or drafting separately from combing noils.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Off-spec synthetic staple fibre from drawing or drafting
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when drawing or drafting rejects leave the line; omit otherwise
@@ -634,7 +678,7 @@ Record fibre rejected during drawing or drafting separately from combing noils.
 - Amount rule: Weighed removal reconciled with input and aligned output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -655,6 +699,8 @@ Record fibre rejected during drawing or drafting separately from combing noils.
 
 Record residual particulate from combing, drawing, drafting and associated extraction separately when this process is included.
 
+Source basis — per 1,000 kg net reference product for the affected route.
+
 - Selected flow: Synthetic fibre particulate matter to air from combing and drawing
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when the conditional alignment process releases particulate; omit otherwise
@@ -662,7 +708,7 @@ Record residual particulate from combing, drawing, drafting and associated extra
 - Amount rule: Measurement or documented concentration-times-flow calculation for the conditional equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the affected route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -687,6 +733,8 @@ Record residual particulate from combing, drawing, drafting and associated extra
 
 Record the actual prepared-fibre intermediate only when wet cleaning, drying, heat-setting or another in-scope conditioning operation occurs before the spinning-ready product gate.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Carded synthetic staple fibre entering wet or thermal conditioning
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when carded fibre enters conditioning without combing/drawing; instantiate one row per declared polymer or blend
@@ -694,7 +742,7 @@ Record the actual prepared-fibre intermediate only when wet cleaning, drying, he
 - Amount rule: Weighed transfer or reconciled internal movement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -713,6 +761,8 @@ Record the actual prepared-fibre intermediate only when wet cleaning, drying, he
 
 Record combed/drawn fibre as a separate conditioning input from carded fibre.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Combed and drawn synthetic staple fibre entering wet or thermal conditioning
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when aligned fibre enters conditioning; instantiate one row per declared polymer or blend
@@ -720,7 +770,7 @@ Record combed/drawn fibre as a separate conditioning input from carded fibre.
 - Amount rule: Weighed transfer or reconciled internal movement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -739,6 +789,8 @@ Record combed/drawn fibre as a separate conditioning input from carded fibre.
 
 Record metered municipal freshwater separately from reused process water.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Municipal freshwater
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when municipal water is consumed by the wet route; omit otherwise
@@ -746,7 +798,7 @@ Record metered municipal freshwater separately from reused process water.
 - Amount rule: Metered intake and reuse allocated to the treated route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -765,6 +817,8 @@ Record metered municipal freshwater separately from reused process water.
 
 Record water recovered inside or outside the line as a separate product input and disclose its source and treatment.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Reused process water
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when reused water enters the wet process; omit otherwise
@@ -772,7 +826,7 @@ Record water recovered inside or outside the line as a separate product input an
 - Amount rule: Metered reused-water input allocated to the treated route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -791,6 +845,8 @@ Record water recovered inside or outside the line as a separate product input an
 
 Record sodium carbonate separately when it is used in the declared wet-preparation recipe.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Sodium carbonate
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when sodium carbonate is dosed; omit otherwise
@@ -798,7 +854,7 @@ Record sodium carbonate separately when it is used in the declared wet-preparati
 - Amount rule: Batch dosing, metered addition or stock-change record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -817,6 +873,8 @@ Record sodium carbonate separately when it is used in the declared wet-preparati
 
 Record sodium hydroxide separately when it is used; do not combine it with sodium carbonate or peroxide.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Sodium hydroxide, purity 95-98% `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - UUID status: confirmed Tiangong Product flow; state code 100; supplied product has 95-98% purity
 - Applicability: Include only for sodium hydroxide supplied at 95-98% purity; represent another concentration as a separate atomic flow
@@ -824,7 +882,7 @@ Record sodium hydroxide separately when it is used; do not combine it with sodiu
 - Amount rule: Batch dosing, metered addition or stock-change record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -843,6 +901,8 @@ Record sodium hydroxide separately when it is used; do not combine it with sodiu
 
 Record hydrogen peroxide separately when it is used; retain supplied concentration.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Hydrogen peroxide solution, 50% in water `d834d970-3c7c-428d-baf6-d2516bebd0c7`
 - UUID status: confirmed Tiangong Product flow; state code 100; textile wet-processing product supplied at 50% in water
 - Applicability: Include only for hydrogen peroxide supplied at 50% in water; represent another concentration as a separate atomic flow
@@ -850,7 +910,7 @@ Record hydrogen peroxide separately when it is used; retain supplied concentrati
 - Amount rule: Batch dosing, metered addition or stock-change record with supplied concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_records`
@@ -869,6 +929,8 @@ Record hydrogen peroxide separately when it is used; retain supplied concentrati
 
 Record conditioning electricity as a separate energy-carrier input.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Electricity, site supply
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when electricity is consumed by the conditional process; omit otherwise
@@ -876,7 +938,7 @@ Record conditioning electricity as a separate energy-carrier input.
 - Amount rule: Metered electricity or documented equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -895,6 +957,8 @@ Record conditioning electricity as a separate energy-carrier input.
 
 Record purchased steam separately from fuel and hot water.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Heat from steam, industrial boiler `cbc1f372-5c64-4ad5-a938-89b9396758c9`
 - UUID status: confirmed Tiangong Product flow; state code 100; industrial-boiler steam heat
 - Applicability: Include only when steam heat crosses the facility or process boundary; omit when on-site fuel rows fully represent the supplied heat
@@ -902,7 +966,7 @@ Record purchased steam separately from fuel and hot water.
 - Amount rule: Metered steam energy or steam mass converted with documented pressure, temperature and enthalpy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -921,6 +985,8 @@ Record purchased steam separately from fuel and hot water.
 
 Record purchased hot water separately from steam and freshwater volume.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Purchased hot water
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when hot water crosses the process boundary; omit otherwise
@@ -928,7 +994,7 @@ Record purchased hot water separately from steam and freshwater volume.
 - Amount rule: Metered volume and temperatures converted to delivered heat with disclosed heat-capacity assumptions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -947,6 +1013,8 @@ Record purchased hot water separately from steam and freshwater volume.
 
 Record natural gas separately from LPG, diesel and purchased heat.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Natural gas
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when natural gas is combusted for the conditional process; omit otherwise
@@ -954,7 +1022,7 @@ Record natural gas separately from LPG, diesel and purchased heat.
 - Amount rule: Metered gas volume converted with supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -973,6 +1041,8 @@ Record natural gas separately from LPG, diesel and purchased heat.
 
 Record diesel separately from natural gas and LPG.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Diesel fuel
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when diesel is combusted for the conditional process; omit otherwise
@@ -980,7 +1050,7 @@ Record diesel separately from natural gas and LPG.
 - Amount rule: Fuel issue mass or volume converted with supplier density and heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -999,6 +1069,8 @@ Record diesel separately from natural gas and LPG.
 
 Record LPG separately from natural gas and diesel.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Liquefied petroleum gas
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when LPG is combusted for the conditional process; omit otherwise
@@ -1006,7 +1078,7 @@ Record LPG separately from natural gas and diesel.
 - Amount rule: Fuel issue mass converted with supplier heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -1025,6 +1097,8 @@ Record LPG separately from natural gas and diesel.
 
 Record compressed air separately from electricity; upstream compressor electricity must not be duplicated if included in the electricity row.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - UUID status: confirmed Tiangong Product flow; state code 100; volume reference property
 - Applicability: Include only when compressed air crosses the selected process boundary; declare pressure and reference conditions
@@ -1032,7 +1106,7 @@ Record compressed air separately from electricity; upstream compressor electrici
 - Amount rule: Metered normalized volume or documented compressor allocation with pressure disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1051,6 +1125,8 @@ Record compressed air separately from electricity; upstream compressor electrici
 
 Record R-134a make-up as a specific substance input; another refrigerant requires its own additional atomic row.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Refrigerant, R134a `86e15f5d-a7dd-40be-8dc4-ac9fa826a309`
 - UUID status: confirmed Tiangong Product flow; state code 100; processing-plant refrigerant make-up
 - Applicability: Include only when R-134a is added to in-scope cooling equipment; represent another refrigerant as a separate atomic flow
@@ -1058,7 +1134,7 @@ Record R-134a make-up as a specific substance input; another refrigerant require
 - Amount rule: Cylinder issue mass minus returned mass, attributed to the in-scope equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -1085,6 +1161,8 @@ Record R-134a make-up as a specific substance input; another refrigerant require
 
 Record treated fibre mass and the wet or thermal process state. This intermediate remains unspun and is transferred to packing.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Conditioned synthetic staple fibre prepared for spinning
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for the conditioned lot; instantiate one row per declared polymer or blend
@@ -1092,7 +1170,7 @@ Record treated fibre mass and the wet or thermal process state. This intermediat
 - Amount rule: Weighed output corrected only with measured moisture data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_mass_balance`
@@ -1113,6 +1191,8 @@ Record treated fibre mass and the wet or thermal process state. This intermediat
 
 Record wastewater volume, destination and measured characteristics. Keep direct releases after treatment in the elementary-flow inventory rather than double-counting them here.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Wastewater from synthetic staple-fibre wet preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when this aqueous waste stream leaves the wet-preparation process; omit otherwise
@@ -1120,7 +1200,7 @@ Record wastewater volume, destination and measured characteristics. Keep direct 
 - Amount rule: Metered discharge reconciled with water intake, reuse, evaporation and product carry-over
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -1139,6 +1219,8 @@ Record wastewater volume, destination and measured characteristics. Keep direct 
 
 Record wastewater-treatment sludge separately from filter media and other solid waste.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Wastewater-treatment sludge from synthetic staple-fibre wet preparation
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when attributable sludge leaves the foreground boundary; omit otherwise
@@ -1146,7 +1228,7 @@ Record wastewater-treatment sludge separately from filter media and other solid 
 - Amount rule: Weighed removal with moisture basis and allocation method disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1165,6 +1247,8 @@ Record wastewater-treatment sludge separately from filter media and other solid 
 
 Record removed fabric-filter media separately from captured fibre dust and wastewater sludge.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Spent fabric-filter media from fibre-dust control
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when filter media is replaced within the reporting period; omit otherwise
@@ -1172,7 +1256,7 @@ Record removed fabric-filter media separately from captured fibre dust and waste
 - Amount rule: Weighed removed media minus reusable hardware, with disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1193,6 +1277,8 @@ Record removed fabric-filter media separately from captured fibre dust and waste
 
 Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion as its own elementary flow.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: carbon dioxide (fossil), emissions to air, unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - UUID status: confirmed Tiangong Elementary flow; state code 100; compartment is emissions to air, unspecified
 - Applicability: Include only for in-scope fossil-fuel combustion; keep biogenic carbon dioxide separate
@@ -1200,7 +1286,7 @@ Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion
 - Amount rule: Direct measurement or activity data multiplied by a disclosed applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1219,6 +1305,8 @@ Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion
 
 Record nitrogen oxides from in-scope combustion separately from carbon monoxide and particulate matter.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Nitrogen oxides, as NO2, to air
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1226,7 +1314,7 @@ Record nitrogen oxides from in-scope combustion separately from carbon monoxide 
 - Amount rule: Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1245,6 +1333,8 @@ Record nitrogen oxides from in-scope combustion separately from carbon monoxide 
 
 Record carbon monoxide from in-scope combustion as its own elementary flow.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: carbon monoxide (fossil), emissions to air, unspecified `08a91e70-3ddc-11dd-924e-0050c2490048`
 - UUID status: confirmed Tiangong Elementary flow; state code 100; fossil carbon monoxide in the emissions-to-air-unspecified compartment
 - Applicability: Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1252,7 +1342,7 @@ Record carbon monoxide from in-scope combustion as its own elementary flow.
 - Amount rule: Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1271,6 +1361,8 @@ Record carbon monoxide from in-scope combustion as its own elementary flow.
 
 Record combustion particulate separately from fibre dust emitted by mechanical operations.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Particulate matter from combustion to air
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1278,7 +1370,7 @@ Record combustion particulate separately from fibre dust emitted by mechanical o
 - Amount rule: Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1297,6 +1389,8 @@ Record combustion particulate separately from fibre dust emitted by mechanical o
 
 Record R-134a leakage as its own elementary flow and reconcile it with refrigerant make-up and equipment stock change.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: HFC-134a, emissions to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - UUID status: confirmed Tiangong Elementary flow; state code 100; compartment is emissions to air, unspecified
 - Applicability: Include only when R-134a leakage is attributable to in-scope cooling equipment; omit otherwise
@@ -1304,7 +1398,7 @@ Record R-134a leakage as its own elementary flow and reconcile it with refrigera
 - Amount rule: Refrigerant make-up minus documented recovery and equipment stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -1323,6 +1417,8 @@ Record R-134a leakage as its own elementary flow and reconcile it with refrigera
 
 Record synthetic fibre particles discharged after on-site treatment separately from dissolved preparation agents.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Synthetic fibre particles to water
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when a direct discharge crosses the environment boundary and this pollutant is measured; omit otherwise
@@ -1330,7 +1426,7 @@ Record synthetic fibre particles discharged after on-site treatment separately f
 - Amount rule: Measured concentration multiplied by matched discharge volume over the same period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -1349,6 +1445,8 @@ Record synthetic fibre particles discharged after on-site treatment separately f
 
 Record discharged mineral oil separately when the wet route uses a mineral-oil lubricant and monitoring identifies it.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: white mineral oil (petroleum), emissions to fresh water `3c5e539b-bfd4-44dd-b000-3f990d2f3f3c`
 - UUID status: confirmed Tiangong Elementary flow; state code 100; compartment is emissions to fresh water
 - Applicability: Include only for a direct fresh-water discharge with measured white mineral oil; represent another oil or receiving compartment separately
@@ -1356,7 +1454,7 @@ Record discharged mineral oil separately when the wet route uses a mineral-oil l
 - Amount rule: Matched mineral-oil concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -1375,6 +1473,8 @@ Record discharged mineral oil separately when the wet route uses a mineral-oil l
 
 Record discharged polydimethylsiloxane separately when monitoring identifies it.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Polydimethylsiloxane to water
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for a direct discharge with measured polydimethylsiloxane; omit otherwise
@@ -1382,7 +1482,7 @@ Record discharged polydimethylsiloxane separately when monitoring identifies it.
 - Amount rule: Matched concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -1401,6 +1501,8 @@ Record discharged polydimethylsiloxane separately when monitoring identifies it.
 
 Record discharged polyethylene glycol separately when monitoring identifies it.
 
+Source basis — per 1,000 kg net reference product for the treated route.
+
 - Selected flow: Polyethylene glycol to water
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for a direct discharge with measured polyethylene glycol; omit otherwise
@@ -1408,7 +1510,7 @@ Record discharged polyethylene glycol separately when monitoring identifies it.
 - Amount rule: Matched concentration multiplied by discharge volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product for the treated route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -1433,6 +1535,8 @@ Record discharged polyethylene glycol separately when monitoring identifies it.
 
 Record carded fibre entering packing separately from aligned and conditioned fibre.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Carded synthetic staple fibre entering packing
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for a carded route without later alignment or conditioning; instantiate one row per declared polymer or blend
@@ -1440,7 +1544,7 @@ Record carded fibre entering packing separately from aligned and conditioned fib
 - Amount rule: Weighed internal transfer reconciled to the final net product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_output`
@@ -1459,6 +1563,8 @@ Record carded fibre entering packing separately from aligned and conditioned fib
 
 Record combed/drawn fibre entering packing separately from carded and conditioned fibre.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Combed and drawn synthetic staple fibre entering packing
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for an aligned route without later conditioning; instantiate one row per declared polymer or blend
@@ -1466,7 +1572,7 @@ Record combed/drawn fibre entering packing separately from carded and conditione
 - Amount rule: Weighed internal transfer reconciled to final net product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_output`
@@ -1485,6 +1591,8 @@ Record combed/drawn fibre entering packing separately from carded and conditione
 
 Record wet- or thermally-conditioned fibre entering packing separately from untreated prepared fibre.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Conditioned synthetic staple fibre entering packing
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only for an included conditioning route; instantiate one row per declared polymer or blend
@@ -1492,7 +1600,7 @@ Record wet- or thermally-conditioned fibre entering packing separately from untr
 - Amount rule: Weighed internal transfer reconciled to final net product mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reference_output`
@@ -1511,6 +1619,8 @@ Record wet- or thermally-conditioned fibre entering packing separately from untr
 
 Record polyethylene bale film as its own packaging input.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene bale film
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when polyethylene film leaves with the product; omit otherwise
@@ -1518,7 +1628,7 @@ Record polyethylene bale film as its own packaging input.
 - Amount rule: Purchase issue, bill of materials, weighed packaging or stock-change record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1537,6 +1647,8 @@ Record polyethylene bale film as its own packaging input.
 
 Record polypropylene strapping separately from film, board and pallets.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene bale strapping
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when polypropylene strapping leaves with the product; omit otherwise
@@ -1544,7 +1656,7 @@ Record polypropylene strapping separately from film, board and pallets.
 - Amount rule: Unit mass multiplied by used straps or weighed packaging issue
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1563,6 +1675,8 @@ Record polypropylene strapping separately from film, board and pallets.
 
 Record corrugated board separately from polymer packaging and pallets.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated cardboard, type C, E or F, fibre content at least 80% `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - UUID status: confirmed Tiangong Product flow; state code 100; CPC 32151
 - Applicability: Include only for the stated corrugated-board grade leaving with the product; represent another grade as a separate atomic flow
@@ -1570,7 +1684,7 @@ Record corrugated board separately from polymer packaging and pallets.
 - Amount rule: Unit mass multiplied by packages used or weighed packaging issue
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1589,6 +1703,8 @@ Record corrugated board separately from polymer packaging and pallets.
 
 Record wooden pallets separately and disclose reuse cycles when a pallet pool is used.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Pallets, box pallets and other load boards, of wood, pallet collars of wood `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - UUID status: confirmed Tiangong Product flow; state code 100; CPC 31702
 - Applicability: Include only when a pallet is attributable to the shipped product; omit otherwise
@@ -1596,7 +1712,7 @@ Record wooden pallets separately and disclose reuse cycles when a pallet pool is
 - Amount rule: Pallet unit mass times attributable units divided by documented reuse cycles where applicable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1615,6 +1731,8 @@ Record wooden pallets separately and disclose reuse cycles when a pallet pool is
 
 Record electricity for baling, compression, wrapping, conveying and dispatch equipment within the facility gate.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Site electricity supply
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include when baling, wrapping, conveying or dispatch uses electricity; omit only for documented zero-electricity transfer
@@ -1622,7 +1740,7 @@ Record electricity for baling, compression, wrapping, conveying and dispatch equ
 - Amount rule: Submetered electricity or documented equipment-level calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1649,14 +1767,16 @@ Record electricity for baling, compression, wrapping, conveying and dispatch equ
 
 This is the reference output. It represents synthetic staple fibre processed for spinning and explicitly does not represent cloth, yarn or fabric despite the selected Tiangong flow name.
 
+Output measurement — fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state. Source basis — exactly 1,000 kg net prepared synthetic staple fibre.
+
 - Selected flow: Synthetic Fiber Cloth `95a493a4-1e51-4eb5-9b7c-e06bf912e993`
 - UUID status: confirmed Tiangong Product flow; CPC 26210 semantic identity only; misleading name does not denote cloth
 - Applicability: Required reference output for every conforming data package
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1,000 kg net prepared synthetic staple fibre
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -1677,6 +1797,8 @@ This is the reference output. It represents synthetic staple fibre processed for
 
 Record waste polyethylene film separately from other packaging waste.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste polyethylene `7e78f0a8-c042-47ca-a742-3bac92be1477`
 - UUID status: confirmed Tiangong Waste flow; state code 100; plastic waste CPC 39270
 - Applicability: Include only when polyethylene bale film becomes waste inside the foreground boundary; retain the film origin in the exchange documentation
@@ -1684,7 +1806,7 @@ Record waste polyethylene film separately from other packaging waste.
 - Amount rule: Weighed waste or packaging input minus packaging shipped and documented stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1703,6 +1825,8 @@ Record waste polyethylene film separately from other packaging waste.
 
 Record waste polypropylene strapping separately from film, board and wood.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene wastes `88215d1b-e6b6-4ec7-af7f-83375e80637b`
 - UUID status: confirmed Tiangong Waste flow; state code 100; plastic waste CPC 39270
 - Applicability: Include only when polypropylene strapping becomes waste inside the foreground boundary; retain the strapping origin in the exchange documentation
@@ -1710,7 +1834,7 @@ Record waste polypropylene strapping separately from film, board and wood.
 - Amount rule: Weighed waste or input minus shipped strapping and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1729,6 +1853,8 @@ Record waste polypropylene strapping separately from film, board and wood.
 
 Record waste corrugated board separately from polymer packaging and wood.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Packaging waste, cardboard `72270223-04b1-4986-a546-94e5a0821317`
 - UUID status: confirmed Tiangong Waste flow; state code 100; cardboard packaging waste
 - Applicability: Include only when corrugated board becomes waste inside the foreground boundary; omit otherwise
@@ -1736,7 +1862,7 @@ Record waste corrugated board separately from polymer packaging and wood.
 - Amount rule: Weighed waste or input minus shipped board and stock change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -1755,6 +1881,8 @@ Record waste corrugated board separately from polymer packaging and wood.
 
 Record discarded wooden pallets separately from reused pallets and other packaging waste.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste wooden pallet
 - UUID status: unresolved - requires foreground mapping
 - Applicability: Include only when a pallet is discarded inside the foreground boundary; omit otherwise
@@ -1762,7 +1890,7 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 - Amount rule: Weighed discarded pallet mass attributed to the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1791,19 +1919,21 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipt` | `fibre_preparation_line` | Received fibre identity and mass | Supplier specification, goods receipt, weigh ticket and stock ledger | lot_id, supplier, polymer_family, blend_components, mass_fractions, virgin_or_recovered_status, prior_preparation, finish_content, gross_mass, tare_mass, net_mass, moisture_basis, receipt_time | Match supplier specification to each received lot and reconcile net weighed mass with inventory movement | kg and kg/kg | Each lot; reconcile at reporting-period close | Same representative period as output, including opening and closing stock | All facilities and lines represented by the dataset | Sum homogeneous lots only after preserving polymer, blend, origin and preparation-route strata | Calibrated scale record, supplier certificate, lot traceability and stock reconciliation |
-| `cp_energy_records` | `fibre_preparation_line` | Electricity and thermal-energy use | Meter, fuel issue, steam invoice or equipment operating record | meter_id, carrier, opening_reading, closing_reading, fuel_mass_or_volume, heating_value_source, equipment_power, operating_time, process_id, lot_or_period, allocation_driver | Prefer process submetering; otherwise calculate from equipment power and operating time and document shared-utility allocation | kWh or MJ by carrier | Continuous or each batch; aggregate monthly or by campaign | Representative normal-operation period matched to production | Every included process and line | Subtract non-production use where metered, allocate shared use by causal driver, then normalize to net output | Meter calibration, invoices, runtime logs, conversion factors and allocation worksheet |
-| `cp_auxiliary_records` | `fibre_preparation_line` | Preparation and conditioning auxiliary use | Batch dosing sheet, flow meter, purchase issue and stock ledger | product_name, supplier, function, composition_or_sds, active_fraction, opening_stock, receipts, closing_stock, dose, lot_id, process_id | Record commercial product mass by chemical and reconcile dosing with stock change | kg commercial product and kg active substance when known | Each batch or dosing event; reconcile monthly | Same period and product route as output | Every line applying auxiliaries | Keep products separate; normalize commercial and active mass independently | Dosing calibration, signed batch sheet, SDS or supplier composition and stock reconciliation |
-| `cp_process_mass_balance` | `fibre_preparation_line` | Fibre intermediate, return loop, product and removed material | Weigh tickets, hopper or bale scales, production counter and stock ledger | process_id, lot_id, input_mass, output_mass, internal_return_mass, exported_reject_mass, captured_dust_mass, opening_wip, closing_wip, moisture_basis | Build process and line balances on a consistent conditioned-mass basis | kg | Each lot where feasible; otherwise each shift or campaign | Matched input-output period including work-in-progress change | Every included route and line | Sum within homogeneous route strata; retain gross internal returns and use net values for external inventory | Scale calibration, signed balance, reason for imbalance and disposition records |
-| `cp_air_emissions` | `fibre_preparation_line` | Particulate and relevant air releases | Stack test, continuous monitor, ventilation survey or substance-specific emission calculation | emission_point, substance, concentration, gas_flow, operating_time, abatement_status, capture_efficiency, production_mass, method, detection_limit | Match concentration and flow measurements in time; otherwise apply a documented applicable factor to collected activity data | kg substance, mg/Nm3 and Nm3 as recorded | According to permit and risk; repeat after material process or control change | Representative operating condition and matched production | Every relevant emission point for included processes | Calculate mass load per substance and sum only comparable points; keep captured material out of air releases | Laboratory report, instrument calibration, sampling plan, operating log and legal-limit comparison |
-| `cp_water_wastewater_records` | `wet_thermal_conditioning` | Water intake, reuse, wastewater and direct water releases | Water meters, batch records, discharge meters and laboratory analysis | water_source, intake_volume, reused_volume, evaporated_or_carryover_estimate, discharge_volume, sample_time, parameter, concentration, treatment_route, production_mass | Establish process water balance and match discharge concentration with corresponding flow period | m3, kg and mg/L as applicable | Each batch or continuous meter; sample according to permit and risk | Same treated-route period as output | All included wet processes, treatment units and discharge points | Keep fresh, reused and discharged streams separate; calculate pollutant load from matched concentration and volume | Meter calibration, chain of custody, accredited laboratory result, balance reconciliation and permit record |
-| `cp_waste_records` | `wet_thermal_conditioning` | Sludge and other exported residues | Container weight, waste manifest and treatment receipt | waste_type, process_id, gross_mass, tare_mass, moisture_or_dry_solids, destination, treatment, date | Weigh each shipment or container and link it to the generating process | kg wet and kg dry where available | Each removal | Same period as treated output | All included wet or thermal processes | Sum by waste type, moisture basis and destination before normalization | Scale evidence, manifest, treatment receipt and moisture analysis |
-| `cp_packaging_records` | `packing_dispatch` | Packaging input and packing residues | Bill of materials, purchase issue, pack specification and waste weight | package_type, material, unit_mass, units_used, shipped_units, damaged_units, waste_mass, stock_change, transfer_form | Calculate shipped and discarded packaging separately by material | kg | Each packaging batch or dispatch campaign | Same period as reference output | All packing formats in the dataset | Preserve material and format strata; normalize to net fibre output | Pack specification, unit-weight check, stock record and waste receipt |
-| `cp_reference_output` | `packing_dispatch` | Net prepared-fibre output and qualifiers | Calibrated scale, lot release and product specification | lot_id, gross_shipped_mass, packaging_tare, net_fibre_mass, moisture_basis, polymer_family, blend_fractions, fibre_length, linear_density, crimp, finish_content, preparation_state, output_form, geography, route, release_time | Determine net fibre as gross shipped mass minus measured packaging tare and verify required qualifiers at release | kg and declared property units | Each released lot | Same period as all normalized inputs and outputs | Every represented product and route | Keep route and product strata separate; sum only after representativeness review | Scale calibration, release certificate, product specification and lot traceability |
+| `cp_material_receipt` | `fibre_preparation_line` | Received fibre identity and mass | Supplier specification, goods receipt, weigh ticket and stock ledger | lot_id, supplier, polymer_family, blend_components, mass_fractions, virgin_or_recovered_status, prior_preparation, finish_content, gross_mass, tare_mass, net_mass, moisture_basis, receipt_time | Match supplier specification to each received lot and reconcile net weighed mass with inventory movement. Sum homogeneous lots only after preserving polymer, blend, origin and preparation-route strata | kg and kg/kg | Each lot; reconcile at reporting-period close | Same representative period as output, including opening and closing stock | All facilities and lines represented by the dataset | per 1000 kg reference flow | Calibrated scale record, supplier certificate, lot traceability and stock reconciliation |
+| `cp_energy_records` | `fibre_preparation_line` | Electricity and thermal-energy use | Meter, fuel issue, steam invoice or equipment operating record | meter_id, carrier, opening_reading, closing_reading, fuel_mass_or_volume, heating_value_source, equipment_power, operating_time, process_id, lot_or_period, allocation_driver | Prefer process submetering; otherwise calculate from equipment power and operating time and document shared-utility allocation. Subtract non-production use where metered, allocate shared use by causal driver, then normalize to net output | kWh or MJ by carrier | Continuous or each batch; aggregate monthly or by campaign | Representative normal-operation period matched to production | Every included process and line | per 1000 kg reference flow | Meter calibration, invoices, runtime logs, conversion factors and allocation worksheet |
+| `cp_auxiliary_records` | `fibre_preparation_line` | Preparation and conditioning auxiliary use | Batch dosing sheet, flow meter, purchase issue and stock ledger | product_name, supplier, function, composition_or_sds, active_fraction, opening_stock, receipts, closing_stock, dose, lot_id, process_id | Record commercial product mass by chemical and reconcile dosing with stock change. Keep products separate; normalize commercial and active mass independently | kg commercial product and kg active substance when known | Each batch or dosing event; reconcile monthly | Same period and product route as output | Every line applying auxiliaries | per 1000 kg reference flow | Dosing calibration, signed batch sheet, SDS or supplier composition and stock reconciliation |
+| `cp_process_mass_balance` | `fibre_preparation_line` | Fibre intermediate, return loop, product and removed material | Weigh tickets, hopper or bale scales, production counter and stock ledger | process_id, lot_id, input_mass, output_mass, internal_return_mass, exported_reject_mass, captured_dust_mass, opening_wip, closing_wip, moisture_basis | Build process and line balances on a consistent conditioned-mass basis. Sum within homogeneous route strata; retain gross internal returns and use net values for external inventory | kg | Each lot where feasible; otherwise each shift or campaign | Matched input-output period including work-in-progress change | Every included route and line | per 1000 kg reference flow | Scale calibration, signed balance, reason for imbalance and disposition records |
+| `cp_air_emissions` | `fibre_preparation_line` | Particulate and relevant air releases | Stack test, continuous monitor, ventilation survey or substance-specific emission calculation | emission_point, substance, concentration, gas_flow, operating_time, abatement_status, capture_efficiency, production_mass, method, detection_limit | Match concentration and flow measurements in time; otherwise apply a documented applicable factor to collected activity data. Calculate mass load per substance and sum only comparable points; keep captured material out of air releases | kg substance, mg/Nm3 and Nm3 as recorded | According to permit and risk; repeat after material process or control change | Representative operating condition and matched production | Every relevant emission point for included processes | per 1000 kg reference flow | Laboratory report, instrument calibration, sampling plan, operating log and legal-limit comparison |
+| `cp_water_wastewater_records` | `wet_thermal_conditioning` | Water intake, reuse, wastewater and direct water releases | Water meters, batch records, discharge meters and laboratory analysis | water_source, intake_volume, reused_volume, evaporated_or_carryover_estimate, discharge_volume, sample_time, parameter, concentration, treatment_route, production_mass | Establish process water balance and match discharge concentration with corresponding flow period. Keep fresh, reused and discharged streams separate; calculate pollutant load from matched concentration and volume | m3, kg and mg/L as applicable | Each batch or continuous meter; sample according to permit and risk | Same treated-route period as output | All included wet processes, treatment units and discharge points | per 1000 kg reference flow | Meter calibration, chain of custody, accredited laboratory result, balance reconciliation and permit record |
+| `cp_waste_records` | `wet_thermal_conditioning` | Sludge and other exported residues | Container weight, waste manifest and treatment receipt | waste_type, process_id, gross_mass, tare_mass, moisture_or_dry_solids, destination, treatment, date | Weigh each shipment or container and link it to the generating process. Sum by waste type, moisture basis and destination before normalization | kg wet and kg dry where available | Each removal | Same period as treated output | All included wet or thermal processes | per 1000 kg reference flow | Scale evidence, manifest, treatment receipt and moisture analysis |
+| `cp_packaging_records` | `packing_dispatch` | Packaging input and packing residues | Bill of materials, purchase issue, pack specification and waste weight | package_type, material, unit_mass, units_used, shipped_units, damaged_units, waste_mass, stock_change, transfer_form | Calculate shipped and discarded packaging separately by material. Preserve material and format strata; normalize to net fibre output | kg | Each packaging batch or dispatch campaign | Same period as reference output | All packing formats in the dataset | per 1000 kg reference flow | Pack specification, unit-weight check, stock record and waste receipt |
+| `cp_reference_output` | `packing_dispatch` | Net prepared-fibre output and qualifiers | Calibrated scale, lot release and product specification | lot_id, gross_shipped_mass, packaging_tare, net_fibre_mass, moisture_basis, polymer_family, blend_fractions, fibre_length, linear_density, crimp, finish_content, preparation_state, output_form, geography, route, release_time | Determine net fibre as gross shipped mass minus measured packaging tare and verify required qualifiers at release. Keep route and product strata separate; sum only after representativeness review | kg and declared property units | Each released lot | Same period as all normalized inputs and outputs | Every represented product and route | per 1000 kg reference flow | Scale calibration, release certificate, product specification and lot traceability |
 
 ### Calculation Rules
 

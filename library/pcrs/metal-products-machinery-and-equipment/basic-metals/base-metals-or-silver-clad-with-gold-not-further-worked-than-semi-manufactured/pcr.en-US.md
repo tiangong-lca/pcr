@@ -35,11 +35,11 @@ The representative route is continuous roll bonding of copper strip and gold str
 | How much | 1 kg net mass of conforming product at the factory gate |
 | How well | Conforms to the declared substrate specification, gold purity or alloy, gold-layer location and thickness, dimensions, bond-integrity criterion, surface finish, and acceptance test |
 | How long or cycle | One production batch delivered at the factory gate; no service life is assigned because the product is an intermediate material |
-| reference_flow_link | `cddd034b-762c-49e3-af56-109b23cfc982` |
+| reference_flow_link | `out_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net conforming product |
+| Reference amount | 1 |
 | Reference product flow | Base metals or silver, clad with gold, not further worked than semi-manufactured `cddd034b-762c-49e3-af56-109b23cfc982` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The representative route is continuous roll bonding of copper strip and gold str
 | Required qualifiers | substrate metal and alloy; gold purity or alloy; gold mass and mass fraction; clad faces and layer thickness; product form and dimensions; bonding route; heat-treatment state; surface finish; bond-integrity and dimensional acceptance criteria; recycled content by metal; production site and geography; reporting period; factory-gate delivery form |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — `cddd034b-762c-49e3-af56-109b23cfc982`
+
+Quantity basis — 1 kg net conforming product
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +107,7 @@ Uncoated copper strip is the representative substrate entering surface preparati
 - Amount rule: measured dry mass accepted into the batch, net of packaging and unrecoverable supplier tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_metal_balance`
@@ -118,7 +122,7 @@ Wrought gold strip entering the bond stack is recorded separately from the subst
 - Amount rule: measured dry mass issued to the batch, corrected for returned unused strip
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_metal_balance`
@@ -133,7 +137,7 @@ Electricity consumed by cleaning equipment, rolling mills, pumps, ventilation, i
 - Amount rule: metered electricity attributable to the batch, converted from kWh with the documented exact unit conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -148,7 +152,7 @@ Record natural gas only when a directly fired preheating, annealing, or stress-r
 - Amount rule: metered gaseous natural-gas volume attributable to included thermal treatment, with reference conditions retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -163,7 +167,7 @@ Record oxygen only when the declared direct-heating technology supplies industri
 - Amount rule: metered oxygen volume attributable to the included oxygen-assisted heating operation, with purity and reference conditions retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -178,7 +182,7 @@ Record water only when aqueous cleaning or rinsing is used before bonding or aft
 - Amount rule: make-up and once-through process-water mass crossing the foreground boundary, excluding internally recirculated volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -193,7 +197,7 @@ Record sodium hydroxide only when an alkaline surface-cleaning bath is used. Rep
 - Amount rule: purchased or prepared sodium-hydroxide mass charged to the included cleaning operation, expressed as pure NaOH equivalent
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_records`
@@ -208,7 +212,7 @@ Record fresh rolling lubricant only when it is consumed or lost from the foregro
 - Amount rule: fresh lubricant make-up plus batch-attributable lubricant loss, net of recovered oil returned to the same circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_records`
@@ -226,12 +230,14 @@ Record fresh rolling lubricant only when it is consumed or lost from the foregro
 
 Accepted product is the quantitative reference. Rejected material and packaging are excluded from its net mass.
 
+Output measurement — measured net mass of product passing the declared dimensional, bond-integrity, composition, and surface-finish acceptance criteria.
+
 - Selected flow: Base metals or silver, clad with gold, not further worked than semi-manufactured `cddd034b-762c-49e3-af56-109b23cfc982`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of product passing the declared dimensional, bond-integrity, composition, and surface-finish acceptance criteria
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_metal_balance`
@@ -248,7 +254,7 @@ Record edge trim, offcuts, and rejected clad pieces as this waste only when they
 - Amount rule: measured dry mass of segregated gold-clad trim, offcuts, and rejected pieces leaving the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_metal_balance`
@@ -263,7 +269,7 @@ Spent rolling lubricant removed from the circuit and transferred for recovery, t
 - Amount rule: measured mass of used lubricating oil leaving the foreground boundary, net of free water when separately measured
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_records`
@@ -278,7 +284,7 @@ Record aqueous cleaning and rinse wastewater when it leaves the cladding process
 - Amount rule: measured wastewater mass leaving the foreground process, with separately added water and removed bath inventory reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -295,7 +301,7 @@ Record only carbon dioxide directly released by foreground combustion of fossil 
 - Amount rule: site-measured or site-calculated direct fossil carbon-dioxide mass attributable to included combustion, using documented fuel carbon and oxidation data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming gold-clad product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -312,15 +318,17 @@ Record only carbon dioxide directly released by foreground combustion of fossil 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_metal_balance` | `gold_cladding_and_finishing` | copper substrate, gold strip, accepted product, and gold-clad scrap | weighbridge, calibrated scale, material issue, return, and acceptance records | batch_id; material_id; alloy_or_purity; gross_mass; tare_mass; returned_mass; accepted_mass; scrap_mass; gold_layer_spec; calibration_id | Reconcile supplier receipt, batch issue/return, product acceptance, and segregated scrap records on one dry mass basis. | kg | each batch | all batches in the reporting period | all included lines at the declared site | Sum net input and output masses by batch, then divide reporting-period totals by net accepted product mass. | scale calibration; material certificates; batch traveller; acceptance and scrap tickets |
-| `cp_energy_meters` | `gold_cladding_and_finishing` | alternating current, natural gas, and industrial oxygen | utility meter, submeter, invoice, and production log | meter_id; opening_reading; closing_reading; unit; reference_conditions; batch_or_period; downtime; shared_load_basis | Prefer dedicated meters; otherwise reconcile site totals and allocate only the directly attributable share using documented operating data. | MJ for electricity; m3 for gases | meter interval and each production campaign | representative reporting period of at least 12 months or the full shorter campaign | all included foreground equipment | Subtract non-production and excluded loads, reconcile to invoices, and normalize attributable totals by accepted product mass. | meter calibration; invoice reconciliation; operating-hour and production logs |
-| `cp_cleaning_records` | `gold_cladding_and_finishing` | process water, sodium hydroxide, and cleaning wastewater | tank batch sheet, chemical issue, water meter, concentration test, and effluent record | bath_id; water_makeup; NaOH_solution_mass; NaOH_concentration; rinse_water; wastewater_mass; pH; dissolved_metals; destination | Record every bath make-up, replenishment, dump, and rinse; calculate pure NaOH equivalent from solution mass and measured concentration. | kg | each bath event and meter interval | all cleaning events in the reporting period | all included cleaning and rinse stations | Reconcile water and bath inventories, aggregate by period, and normalize by accepted product mass. | meter calibration; concentration analysis; pH and dissolved-metal results; waste transfer or discharge record |
-| `cp_lubricant_records` | `gold_cladding_and_finishing` | fresh rolling oil and used lubricating oil | stores issue, tank inventory, recovery return, and waste transfer record | lubricant_id; formulation; opening_stock; additions; recovered_return; closing_stock; used_oil_mass; free_water; destination | Perform a lubricant stock balance and separately weigh used oil leaving the site. | kg | each addition/removal and monthly stock close | all lubricant events in the reporting period | included rolling and finishing mills | Fresh consumption equals opening stock plus additions minus closing stock and separately recovered return; normalize fresh and used outputs independently. | tank calibration; purchase issue; recovery and waste transfer records |
-| `cp_direct_emissions` | `gold_cladding_and_finishing` | direct fossil carbon dioxide | fuel meter, fuel composition certificate, stack measurement, or approved site mass-balance record | fuel_volume_or_mass; reference_conditions; carbon_content; fossil_fraction; oxidation_fraction; measured_CO2; method_id | Prefer representative stack measurement; otherwise calculate from collected fuel and supplier-specific carbon data with the equation and factors retained. | kg CO2 | each test campaign or reporting-period calculation | representative operating modes over the reporting period | all included direct combustion units | Aggregate only direct fossil CO2 from included equipment and normalize by accepted product mass. | laboratory or analyser QA; fuel certificate; meter calibration; calculation review |
+| `cp_batch_metal_balance` | `gold_cladding_and_finishing` | copper substrate, gold strip, accepted product, and gold-clad scrap | weighbridge, calibrated scale, material issue, return, and acceptance records | batch_id; material_id; alloy_or_purity; gross_mass; tare_mass; returned_mass; accepted_mass; scrap_mass; gold_layer_spec; calibration_id | Reconcile supplier receipt, batch issue/return, product acceptance, and segregated scrap records on one dry mass basis. Sum net input and output masses by batch, then divide reporting-period totals by net accepted product mass. | kg | each batch | all batches in the reporting period | all included lines at the declared site | per 1 kg reference flow | scale calibration; material certificates; batch traveller; acceptance and scrap tickets |
+| `cp_energy_meters` | `gold_cladding_and_finishing` | alternating current, natural gas, and industrial oxygen | utility meter, submeter, invoice, and production log | meter_id; opening_reading; closing_reading; unit; reference_conditions; batch_or_period; downtime; shared_load_basis | Prefer dedicated meters; otherwise reconcile site totals and allocate only the directly attributable share using documented operating data. Subtract non-production and excluded loads, reconcile to invoices, and normalize attributable totals by accepted product mass. | MJ for electricity; m3 for gases | meter interval and each production campaign | representative reporting period of at least 12 months or the full shorter campaign | all included foreground equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; operating-hour and production logs |
+| `cp_cleaning_records` | `gold_cladding_and_finishing` | process water, sodium hydroxide, and cleaning wastewater | tank batch sheet, chemical issue, water meter, concentration test, and effluent record | bath_id; water_makeup; NaOH_solution_mass; NaOH_concentration; rinse_water; wastewater_mass; pH; dissolved_metals; destination | Record every bath make-up, replenishment, dump, and rinse; calculate pure NaOH equivalent from solution mass and measured concentration. Reconcile water and bath inventories, aggregate by period, and normalize by accepted product mass. | kg | each bath event and meter interval | all cleaning events in the reporting period | all included cleaning and rinse stations | per 1 kg reference flow | meter calibration; concentration analysis; pH and dissolved-metal results; waste transfer or discharge record |
+| `cp_lubricant_records` | `gold_cladding_and_finishing` | fresh rolling oil and used lubricating oil | stores issue, tank inventory, recovery return, and waste transfer record | lubricant_id; formulation; opening_stock; additions; recovered_return; closing_stock; used_oil_mass; free_water; destination | Perform a lubricant stock balance and separately weigh used oil leaving the site. Fresh consumption equals opening stock plus additions minus closing stock and separately recovered return; normalize fresh and used outputs independently. | kg | each addition/removal and monthly stock close | all lubricant events in the reporting period | included rolling and finishing mills | per 1 kg reference flow | tank calibration; purchase issue; recovery and waste transfer records |
+| `cp_direct_emissions` | `gold_cladding_and_finishing` | direct fossil carbon dioxide | fuel meter, fuel composition certificate, stack measurement, or approved site mass-balance record | fuel_volume_or_mass; reference_conditions; carbon_content; fossil_fraction; oxidation_fraction; measured_CO2; method_id | Prefer representative stack measurement; otherwise calculate from collected fuel and supplier-specific carbon data with the equation and factors retained. Aggregate only direct fossil CO2 from included equipment and normalize by accepted product mass. | kg CO2 | each test campaign or reporting-period calculation | representative operating modes over the reporting period | all included direct combustion units | per 1 kg reference flow | laboratory or analyser QA; fuel certificate; meter calibration; calculation review |
 
 ### Calculation Rules
 

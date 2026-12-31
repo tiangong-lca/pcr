@@ -35,11 +35,11 @@ The PCR excludes metallized yarn sold as yarn (CPC 27993), ordinary woven fabric
 | How much | 1 kg net mass of saleable finished fabric |
 | How well | Meets the declared weave, fibre and metal composition, mass per area, width, finish, and quality grade |
 | How long or cycle | One production batch through release at the factory gate; no use-phase service life is asserted |
-| reference_flow_link | Net saleable mass after final inspection and before transport beyond the plant gate |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of metal thread or metallized yarn n.e.c. `fc1c034a-6087-48d4-93ec-a57b94919068` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR excludes metallized yarn sold as yarn (CPC 27993), ordinary woven fabric
 | Required qualifiers | metal-thread or metallized-yarn type and mass fraction; other fibre composition; weave construction; finished width; mass per unit area; finish or treatment; colour; quality grade; production geography; reporting period; packaging state |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comments, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — Net saleable mass after final inspection and before transport beyond the plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +99,15 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Record metal thread when it is physically fed to the preparation or weaving route.
 
+Source basis — per measured unfinished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Metal thread
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted dry mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured unfinished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `un-cpc-3-0-27994-2025`
@@ -112,13 +116,15 @@ Record metal thread when it is physically fed to the preparation or weaving rout
 
 Record metallized yarn separately from solid metal thread and other yarn.
 
+Source basis — per measured unfinished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Metallized yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted dry mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured unfinished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `un-cpc-3-0-27994-2025`
@@ -127,13 +133,15 @@ Record metallized yarn separately from solid metal thread and other yarn.
 
 Record this exchange only when modified starch size is applied on site; other sizing substances require their own atomic rows.
 
+Source basis — per measured sized warp output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Modified starch sizing agent
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass minus documented return, when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured sized warp output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -142,13 +150,15 @@ Record this exchange only when modified starch size is applied on site; other si
 
 Record metered electricity used by preparation, sizing, weaving, and local extraction assigned to the batch.
 
+Source basis — per measured unfinished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or submetered consumption; otherwise documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured unfinished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `ec-pef-method-2021`
@@ -157,13 +167,15 @@ Record metered electricity used by preparation, sizing, weaving, and local extra
 
 Record compressed air when used by the selected loom or preparation equipment; do not merge it with electricity.
 
+Source basis — per measured unfinished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Compressed air
 - Flow property / unit: Volume / m3
 - Amount rule: metered delivered volume at declared pressure, or documented engineering allocation from compressor records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured unfinished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `ec-pef-method-2021`
@@ -180,13 +192,15 @@ Record compressed air when used by the selected loom or preparation equipment; d
 
 Record the inspected mass transferred from weaving to finishing or final inspection.
 
+Source basis — per weaving batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Woven fabric of metal thread or metallized yarn, unfinished
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass transferred out of weaving
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per weaving batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -197,13 +211,15 @@ Record the inspected mass transferred from weaving to finishing or final inspect
 
 Record yarn ends, loom waste, and weaving rejects with the same declared material composition; segregated materially different wastes require separate rows.
 
+Source basis — per weaving batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Loom waste containing metal thread or metallized yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per weaving batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `ec-pef-method-2021`
@@ -214,13 +230,15 @@ Record yarn ends, loom waste, and weaving rejects with the same declared materia
 
 Record a particulate release only when the size fraction and receiving air compartment are identified by measurement or a documented calculation.
 
+Source basis — per weaving batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated site release assigned to the batch; omit when no identified elementary exchange exists
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per weaving batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -235,13 +253,15 @@ Record a particulate release only when the size fraction and receiving air compa
 
 Record the unfinished fabric entering an on-site wet route.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Woven fabric of metal thread or metallized yarn, unfinished
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass accepted by the finishing batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -250,13 +270,15 @@ Record the unfinished fabric entering an on-site wet route.
 
 Record process water entering washing, desizing, scouring, bleaching, dyeing, printing, or finishing.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: metered or batch-recorded water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -265,13 +287,15 @@ Record process water entering washing, desizing, scouring, bleaching, dyeing, pr
 
 Record sodium hydroxide only when used in the declared finishing recipe; record other chemicals in separate atomic rows.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured active-substance mass charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -280,13 +304,15 @@ Record sodium hydroxide only when used in the declared finishing recipe; record 
 
 Record hydrogen peroxide only when used in the declared finishing recipe.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured active-substance mass charged to the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -295,13 +321,15 @@ Record hydrogen peroxide only when used in the declared finishing recipe.
 
 Record metered electricity assigned to the wet-finishing batch.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or submetered consumption; otherwise documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `ec-pef-method-2021`
@@ -310,13 +338,15 @@ Record metered electricity assigned to the wet-finishing batch.
 
 Record natural gas only when directly consumed for the declared finishing route; purchased steam or other fuels require separate rows.
 
+Source basis — per measured finished fabric output and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: metered fuel energy on a declared calorific-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured finished fabric output and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -333,13 +363,15 @@ Record natural gas only when directly consumed for the declared finishing route;
 
 Record finished fabric transferred to final inspection.
 
+Source basis — per finishing batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Woven fabric of metal thread or metallized yarn, finished
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass released from finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -350,13 +382,15 @@ Record finished fabric transferred to final inspection.
 
 Record wastewater transferred to on-site treatment, external treatment, or direct discharge as the applicable waste flow; identified waterborne elementary releases are separate exchanges.
 
+Source basis — per finishing batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Textile finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: metered or batch-balanced wastewater volume by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per finishing batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_batch_records`
 - Sources: `jrc-textiles-bref-2023`
@@ -373,13 +407,15 @@ Record wastewater transferred to on-site treatment, external treatment, or direc
 
 Record finished or unfinished-as-sold fabric entering final inspection.
 
+Source basis — per final inspection batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Woven fabric of metal thread or metallized yarn, finished
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final inspection batch and normalized to 1 kg saleable final fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
 - Sources: `ec-pef-method-2021`
@@ -393,7 +429,7 @@ Record electricity for inspection, roll making, and packaging assigned to releas
 - Amount rule: metered consumption or documented allocation from the site meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
@@ -408,7 +444,7 @@ Record the paperboard core separately from wrap, pallet, and other packaging com
 - Amount rule: measured or purchase-record mass assigned to released rolls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
@@ -423,7 +459,7 @@ Record polyethylene protective film separately from every other packaging compon
 - Amount rule: measured or purchase-record mass assigned to released rolls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
@@ -441,12 +477,14 @@ Record polyethylene protective film separately from every other packaging compon
 
 Record the net saleable product without packaging; this is the reference exchange.
 
+Output measurement — measured net saleable mass normalized to 1 kg reference product.
+
 - Selected flow: Woven fabrics of metal thread or metallized yarn n.e.c. `fc1c034a-6087-48d4-93ec-a57b94919068`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net saleable mass normalized to 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
@@ -458,12 +496,14 @@ Record the net saleable product without packaging; this is the reference exchang
 
 Record offcuts and final rejects that share the declared fabric composition; other compositions require separate rows.
 
+Source basis — per final inspection batch and normalized to 1 kg saleable final fabric.
+
 - Selected flow: Offcuts of metal-thread or metallized-yarn woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by waste destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final inspection batch and normalized to 1 kg saleable final fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_packaging_records`
@@ -485,9 +525,9 @@ Record offcuts and final rejects that share the declared fabric composition; oth
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_weaving_batch_records` | `yarn_preparation_weaving` | all yarn, sizing, electricity, compressed-air, product, waste, and measured release rows | batch record; meter; issue-return log; scale ticket; waste ticket; test report | batch_id; product_code; yarn identities; composition; opening and closing meter readings; issued and returned material; output mass; waste mass and destination; release method | reconcile timestamped production, meter, stock, scale, and waste records to the batch | native recorded unit and kg-normalized result | each batch; meters at least monthly | representative continuous 12 months or all batches in the declared shorter period | all equipment and utilities serving the declared foreground route | subtract documented returns; allocate shared meters only by disclosed causal driver; normalize by net saleable mass | meter calibration; scale calibration; purchase and stock reconciliation; signed batch release; waste transfer record |
-| `cp_finishing_batch_records` | `wet_finishing` | unfinished fabric, water, each chemical, electricity, fuel, finished fabric, wastewater, and measured release rows | recipe; batch record; meter; laboratory report; wastewater log | batch_id; fabric mass; chemical identity and concentration; charged mass; water; energy; fuel; output mass; wastewater volume; destination; measured pollutant result | reconcile recipe, meter, laboratory, and transfer records to each route and batch | native recorded unit and kg-normalized result | each batch; continuous or daily utilities | representative continuous 12 months or all batches in the declared shorter period | all on-site wet operations and treatment serving the declared product | convert solution charges to active substance; retain water and wastewater separately; normalize by released product mass | calibrated meters; recipe authorization; laboratory method; treatment and discharge records |
-| `cp_release_packaging_records` | `inspection_packaging` | inspected fabric, electricity, each packaging component, reference product, and reject rows | inspection record; roll ticket; scale record; packaging issue record; meter | roll_id; batch_id; net fabric mass; width; length; mass per area; quality grade; packaging component and mass; reject mass and destination | reconcile roll release, calibrated weighing, packaging issue, and rejection records | kg; m; m2; g/m2; kWh | each released roll and batch | all releases in the reporting period | final inspection, roll making, and packaging at the reporting site | sum released net mass separately from packaging; normalize all assigned exchanges to 1 kg net released fabric | calibration records; signed quality release; packaging stock reconciliation; reject disposition |
+| `cp_weaving_batch_records` | `yarn_preparation_weaving` | all yarn, sizing, electricity, compressed-air, product, waste, and measured release rows | batch record; meter; issue-return log; scale ticket; waste ticket; test report | batch_id; product_code; yarn identities; composition; opening and closing meter readings; issued and returned material; output mass; waste mass and destination; release method | reconcile timestamped production, meter, stock, scale, and waste records to the batch. subtract documented returns; allocate shared meters only by disclosed causal driver; normalize by net saleable mass | native recorded unit and kg-normalized result | each batch; meters at least monthly | representative continuous 12 months or all batches in the declared shorter period | all equipment and utilities serving the declared foreground route | per 1 kg reference flow | meter calibration; scale calibration; purchase and stock reconciliation; signed batch release; waste transfer record |
+| `cp_finishing_batch_records` | `wet_finishing` | unfinished fabric, water, each chemical, electricity, fuel, finished fabric, wastewater, and measured release rows | recipe; batch record; meter; laboratory report; wastewater log | batch_id; fabric mass; chemical identity and concentration; charged mass; water; energy; fuel; output mass; wastewater volume; destination; measured pollutant result | reconcile recipe, meter, laboratory, and transfer records to each route and batch. convert solution charges to active substance; retain water and wastewater separately; normalize by released product mass | native recorded unit and kg-normalized result | each batch; continuous or daily utilities | representative continuous 12 months or all batches in the declared shorter period | all on-site wet operations and treatment serving the declared product | per 1 kg reference flow | calibrated meters; recipe authorization; laboratory method; treatment and discharge records |
+| `cp_release_packaging_records` | `inspection_packaging` | inspected fabric, electricity, each packaging component, reference product, and reject rows | inspection record; roll ticket; scale record; packaging issue record; meter | roll_id; batch_id; net fabric mass; width; length; mass per area; quality grade; packaging component and mass; reject mass and destination | reconcile roll release, calibrated weighing, packaging issue, and rejection records. sum released net mass separately from packaging; normalize all assigned exchanges to 1 kg net released fabric | kg; m; m2; g/m2; kWh | each released roll and batch | all releases in the reporting period | final inspection, roll making, and packaging at the reporting site | per 1 kg reference flow | calibration records; signed quality release; packaging stock reconciliation; reject disposition |
 
 ### Calculation Rules
 
@@ -497,6 +537,7 @@ Record offcuts and final rejects that share the declared fabric composition; oth
 | `calc_area_to_mass` | area-based fabric records | Fabric mass equals measured length multiplied by finished width and measured mass per unit area; reconcile with scale mass and retain the discrepancy. | length; width; mass per unit area; scale mass | kg fabric and reconciliation difference | `ec-pef-method-2021` |
 | `calc_active_chemical` | chemical solution inputs | Active-substance mass equals charged solution mass multiplied by the documented active concentration. | solution mass; active concentration | kg active substance | `jrc-textiles-bref-2023` |
 | `calc_batch_normalization` | all foreground exchanges | Divide each batch-assigned exchange by net saleable fabric mass from that batch; exclude nonconforming output from the denominator and record it as waste. | assigned exchange; net saleable mass | exchange per 1 kg reference product | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 制造商大门处 1 kg 合格成品接收机净质量；包括作为产品组成交付的线束与安装附件，不包括单独报告的运输包装。 |
 | How well | 已完成声明的无线电、组合功能和外部供电测试，并按独立主机或集成单元形态放行；支持频段、车辆外部电源要求、组合功能和交付配置均已声明。 |
 | How long or cycle | 一个声明的制造报告期；使用寿命和车内运行不属于此前景制造参考流，若纳入须另行声明使用情景。 |
-| reference_flow_link | `packaging_and_delivery` 的合格成品输出，归一化为 1 kg 交付接收机净质量。 |
+| reference_flow_link | `finished_vehicle_radio_receiver` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态：独立主机或集成单元；支持的无线电频段；车辆外部电源规格；集成的显示、放大、导航、媒体与连接功能；随附线束与安装附件；适用时的运行、空闲或待机及自动关机模式和实测功率；单元净质量；单独报告的包装质量；交付状态；生产地域；报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`packaging_and_delivery` 的合格成品输出，归一化为 1 kg 交付接收机净质量。
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与库存移动及合格生产核对的前景收货质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_incoming_component_records`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按附件料号和交付配置记录的前景收货与领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_incoming_component_records`
@@ -144,7 +146,7 @@ sync_with: pcr.en-US.md
 - 数量规则：移交生产的合格收货质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_incoming_component_records`
@@ -161,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处置方式称量的不合格物料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_incoming_component_records`
@@ -179,13 +181,15 @@ sync_with: pcr.en-US.md
 
 报告组织控制电子装配时，记录领用的电路板、元件、焊料、助焊剂、清洗剂、涂层、粘合剂及其他过程耗材。
 
+原始记录基准　每 kg 电子组件输出。
+
 - 选定流：电子装配投入与耗材
 - 流属性/单位：Mass / kg
 - 数量规则：各物料和耗材领用质量减去有记录的退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 电子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_records`
 - 来源：`iec-62474-2018`
@@ -194,13 +198,15 @@ sync_with: pcr.en-US.md
 
 记录贴装、焊接、清洗、涂覆、检验、局部通风和可直接归属辅助设备的电量。
 
+原始记录基准　每 kg 电子组件输出。
+
 - 选定流：电子装配用电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量或有记录的设施总表分配电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 电子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_records`
 - 来源：
@@ -217,13 +223,15 @@ sync_with: pcr.en-US.md
 
 记录移交单元集成的合格电子组件。
 
+原始记录基准　每 kg 电子组件输出。
+
 - 选定流：已装配车载接收机电子件
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 电子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_records`
 - 来源：
@@ -234,13 +242,15 @@ sync_with: pcr.en-US.md
 
 按实际下游去向分别记录电路板、元件、含焊料、清洗、涂覆及混合废料。
 
+原始记录基准　每 kg 电子组件输出。
+
 - 选定流：按声明废物类别区分的电子装配废料
 - 流属性/单位：Mass / kg
 - 数量规则：按废物代码和处理目的地称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 电子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_records`
 - 来源：
@@ -251,13 +261,15 @@ sync_with: pcr.en-US.md
 
 仅在焊接、清洗或涂覆释放物跨越环境边界时记录定量的空气或水直接排放；不得以工作场所浓度替代排放质量。
 
+原始记录基准　每 kg 电子组件输出。
+
 - 选定流：受控电子装配的实测直接排放
 - 流属性/单位：Mass / kg
 - 数量规则：污染物特定的实测或按许可方法计算的排放质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 电子组件输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronic_assembly_records`
 - 来源：
@@ -272,13 +284,15 @@ sync_with: pcr.en-US.md
 
 记录物理集成或随产品交付的接收机电子件、外壳、控制件、显示器、放大器、导航/连接模块、存储或媒体硬件、线束与附件。
 
+原始记录基准　每 kg 集成单元输出。
+
 - 选定流：车载接收机集成部件与功能模块
 - 流属性/单位：Mass / kg
 - 数量规则：按 BOM 位置记录的领用质量减去有记录退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 集成单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_unit_integration_records`
 - 来源：`iec-62474-2018`
@@ -287,13 +301,15 @@ sync_with: pcr.en-US.md
 
 记录机械与电气集成及可直接归属辅助设备使用的电量。
 
+原始记录基准　每 kg 集成单元输出。
+
 - 选定流：接收机集成用电
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量或有记录的设施总表分配电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 集成单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_unit_integration_records`
 - 来源：
@@ -302,13 +318,15 @@ sync_with: pcr.en-US.md
 
 记录机械与电气集成中消耗的粘合剂、紧固件、标签、清洁材料和其他材料投入。
 
+原始记录基准　每 kg 集成单元输出。
+
 - 选定流：按声明材料区分的接收机集成耗材
 - 流属性/单位：Mass / kg
 - 数量规则：各耗材领用质量减去有记录退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 集成单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_unit_integration_records`
 - 来源：`iec-62474-2018`
@@ -325,13 +343,15 @@ sync_with: pcr.en-US.md
 
 记录移交编程与最终功能/电气测试的装配单元。
 
+原始记录基准　每 kg 集成单元输出。
+
 - 选定流：集成式车辆外部供电无线电接收单元
 - 流属性/单位：Mass / kg
 - 数量规则：实测集成单元输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 集成单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_unit_integration_records`
 - 来源：
@@ -342,13 +362,15 @@ sync_with: pcr.en-US.md
 
 按材料或废物代码及去向记录受损模块、外壳件、线束、紧固件、粘合剂废物和混合废料。
 
+原始记录基准　每 kg 集成单元输出。
+
 - 选定流：按声明废物类别区分的接收机集成废料
 - 流属性/单位：Mass / kg
 - 数量规则：按材料或废物代码及目的地称量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 集成单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_unit_integration_records`
 - 来源：
@@ -365,13 +387,15 @@ sync_with: pcr.en-US.md
 
 记录进入固件加载、配置、无线电/功能检查和电气测试的集成单元。
 
+原始记录基准　每 kg 合格受测单元输出。
+
 - 选定流：集成式车辆外部供电无线电接收单元
 - 流属性/单位：Mass / kg
 - 数量规则：进入配置与测试的实测单元质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格受测单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_configuration_test_records`
 - 来源：
@@ -380,13 +404,15 @@ sync_with: pcr.en-US.md
 
 记录编程、无线电信号、显示、放大、导航/连接、适用的老化及最终电气测试和可归属测试设备的用电。
 
+原始记录基准　每 kg 合格受测单元输出。
+
 - 选定流：接收机配置与测试用电
 - 流属性/单位：Energy / kWh
 - 数量规则：与测试日志核对的实测或按测试周期计算电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格受测单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_configuration_test_records`
 - 来源：`iec-62087-6-2015`; `iso-16750-2-2023`
@@ -403,13 +429,15 @@ sync_with: pcr.en-US.md
 
 记录通过声明的无线电接收、组合功能和外部电源检查并放行至包装的单元。
 
+原始记录基准　每 kg 合格受测单元输出。
+
 - 选定流：合格受测车辆外部供电无线电接收机
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格受测单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_configuration_test_records`
 - 来源：`iec-62087-6-2015`; `iso-16750-2-2023`
@@ -418,13 +446,15 @@ sync_with: pcr.en-US.md
 
 记录移交受控返工的失败单元，不得将其作为共产品或无负荷投入。
 
+原始记录基准　每 kg 合格受测单元输出。
+
 - 选定流：转入返工的车载接收机单元
 - 流属性/单位：Mass / kg
 - 数量规则：移交返工的实测失败单元质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格受测单元输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_configuration_test_records`
 - 来源：
@@ -448,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按返工路线称量的投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_waste_records`
@@ -463,7 +493,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与返工及复测日志核对的分表或按周期计算电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_waste_records`
@@ -478,7 +508,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各替换部件与耗材领用质量减去有记录退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_waste_records`
@@ -501,7 +531,7 @@ sync_with: pcr.en-US.md
 - 数量规则：返回测试的实测修复单元质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_waste_records`
@@ -518,7 +548,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物代码和处理目的地称量的发运废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rework_waste_records`
@@ -541,7 +571,7 @@ sync_with: pcr.en-US.md
 - 数量规则：不含单独报告包装的实测交付净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_delivery_records`
@@ -556,7 +586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用包装质量减有记录退料并按合格包装输出归一化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_delivery_records`
@@ -574,12 +604,14 @@ sync_with: pcr.en-US.md
 
 这是制造商大门处的接收机合格净输出，纳入声明为产品组成的交付线束与安装附件，不含单独报告的运输包装。
 
+产出计量　恰好 1 kg 接收机合格成品净输出。
+
 - 选定流：无需外接电源即可运行的无线电广播接收器，属于机动车辆中使用的那种接收器 `0d100766-4820-4747-aea0-1185a8c4383a`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 接收机合格成品净输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -596,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格接收机成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_delivery_records`
@@ -619,12 +651,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_incoming_component_records` | `incoming_component_control` | 采购和放行部件、线束、附件与来料拒收 | ERP 收货、供应商声明、库存移动、检验和处置记录 | 供应商料号；描述；部件/功能类别；供应商；收货、合格、拒收、退货、领用与退库质量；IEC 62474 声明引用；是否随产品交付 | 按零件和报告期核对收货、库存、检验和生产领用。 | kg | 每次收货并按报告期核对 | 声明的代表性制造期 | 每个纳入制造场址和供应商流 | 按零件汇总合格与拒收质量，核对期初期末库存并按接收机合格净输出归一化。 | 供应商材料声明、校准秤、ERP 审计轨迹、检验处置记录 |
-| `cp_electronic_assembly_records` | `electronic_assembly` | 装配投入、用电、输出、废料与直接排放 | 领退料、分表、设备日志、产量/质量、废物票据、排放测量或许可计算 | 批次；产线；板/零件；投入与退料质量；电量；合格输出；废料质量/代码；污染物与排放质量；运行时间 | 按装配路线核对领料、仪表、设备日志、合格输出、废物和定量直接排放。 | kg; kWh; 污染物特定 kg | 每批或班次并按报告期汇总 | 声明的代表性制造期 | 组织控制的每条电子装配线 | 按技术路线和场址汇总，减有记录退料，并按电子组件和参考输出归一化。 | 仪表与校准记录、批次流转卡、废物联单、排放方法记录 |
-| `cp_unit_integration_records` | `unit_integration` | 功能模块、外壳、组合功能部件、线束、附件、能源、输出与废料 | 变体 BOM、领退料、仪表、生产流转、产量与废物记录 | 变体；独立/集成形态；支持频段；显示/放大/导航/媒体/连接标志；零件及质量；附件标志；电量；耗材；合格输出；废料 | 将变体 BOM 和实际领料与实测能源、集成合格输出和废料核对。 | kg; kWh | 每批并按报告期汇总 | 声明的代表性制造期 | 每条集成线及纳入场址 | 按变体和路线汇总并按集成输出归一化，多变体数据集再按生产质量加权。 | 受控 BOM 版本、领退料、校准秤、仪表、生产放行记录 |
-| `cp_configuration_test_records` | `configuration_and_test` | 编程、功能放行、外部电源模式、测试电量、合格与返工 | 固件/配置、测试台日志、功率测量、仪表、通过/失败与返工记录 | 单元/变体；固件/配置；频段；输入电压；电流或功率；模式；信号；音频负载/输出；显示/放大/导航/连接状态；模式时间；测试电量；合格与失败质量；返工路线 | 采集自动或受控测试台记录并与合格、失败单元核对。 | W; V; A; h; kWh; kg | 每台受测单元或有统计依据的批次，并按报告期核对 | 声明的代表性制造期 | 每个配置与终检工位 | 由实测值计算模式功率和测试电量，按变体和生产质量汇总，制造测试电量按合格输出归一化。 | 校准功率分析仪或可追溯直流测量、测试程序版本、通过/失败日志、仪表核对 |
-| `cp_rework_waste_records` | `rework_waste_handling` | 返工投入、替换材料、能源、恢复单元与已准备废物 | 返工单、领料、仪表、复测、废物称量和联单 | 失败代码；单元质量；返工路线；替换件及质量；耗材；电量；恢复单元质量；废物代码/质量/目的地/处理 | 跟踪每条返工路线和废物类别至关闭，核对返回复测单元及联单发运废物。 | kg; kWh | 每个返工批次和废物发运 | 声明的代表性制造期 | 全部纳入返工区和废物准备点 | 按路线汇总投入输出，将负荷保留给合格输出并按参考输出归一化。 | 返工关闭、校准秤、仪表、复测日志、签署废物联单 |
-| `cp_packaging_delivery_records` | `packaging_and_delivery` | 接收机净体、随附附件、包装、包装输出与包装废物 | 放行 BOM、包装规范、秤、包装领退料、发运和废物记录 | 单元/变体；接收机质量；线束/附件及质量；计入参考标志；包装材料与质量；交付状态；合格包装数量；包装废物 | 核对放行、包装、发运和废物记录，区分净参考质量与包装。 | kg | 每份包装规范并按报告期核对 | 声明的代表性制造期 | 每个纳入包装与发运场址 | 分别汇总接收机及随附附件净质量与包装，包装和包装废物按 1 kg 合格净输出归一化。 | 校准秤、受控包装规范、BOM 放行、发运核对、废物记录 |
+| `cp_incoming_component_records` | `incoming_component_control` | 采购和放行部件、线束、附件与来料拒收 | ERP 收货、供应商声明、库存移动、检验和处置记录 | 供应商料号；描述；部件/功能类别；供应商；收货、合格、拒收、退货、领用与退库质量；IEC 62474 声明引用；是否随产品交付 | 按零件和报告期核对收货、库存、检验和生产领用。按零件汇总合格与拒收质量，核对期初期末库存并按接收机合格净输出归一化。 | kg | 每次收货并按报告期核对 | 声明的代表性制造期 | 每个纳入制造场址和供应商流 | 每 1 kg 参考流 | 供应商材料声明、校准秤、ERP 审计轨迹、检验处置记录 |
+| `cp_electronic_assembly_records` | `electronic_assembly` | 装配投入、用电、输出、废料与直接排放 | 领退料、分表、设备日志、产量/质量、废物票据、排放测量或许可计算 | 批次；产线；板/零件；投入与退料质量；电量；合格输出；废料质量/代码；污染物与排放质量；运行时间 | 按装配路线核对领料、仪表、设备日志、合格输出、废物和定量直接排放。按技术路线和场址汇总，减有记录退料，并按电子组件和参考输出归一化。 | kg; kWh; 污染物特定 kg | 每批或班次并按报告期汇总 | 声明的代表性制造期 | 组织控制的每条电子装配线 | 每 1 kg 参考流 | 仪表与校准记录、批次流转卡、废物联单、排放方法记录 |
+| `cp_unit_integration_records` | `unit_integration` | 功能模块、外壳、组合功能部件、线束、附件、能源、输出与废料 | 变体 BOM、领退料、仪表、生产流转、产量与废物记录 | 变体；独立/集成形态；支持频段；显示/放大/导航/媒体/连接标志；零件及质量；附件标志；电量；耗材；合格输出；废料 | 将变体 BOM 和实际领料与实测能源、集成合格输出和废料核对。按变体和路线汇总并按集成输出归一化，多变体数据集再按生产质量加权。 | kg; kWh | 每批并按报告期汇总 | 声明的代表性制造期 | 每条集成线及纳入场址 | 每 1 kg 参考流 | 受控 BOM 版本、领退料、校准秤、仪表、生产放行记录 |
+| `cp_configuration_test_records` | `configuration_and_test` | 编程、功能放行、外部电源模式、测试电量、合格与返工 | 固件/配置、测试台日志、功率测量、仪表、通过/失败与返工记录 | 单元/变体；固件/配置；频段；输入电压；电流或功率；模式；信号；音频负载/输出；显示/放大/导航/连接状态；模式时间；测试电量；合格与失败质量；返工路线 | 采集自动或受控测试台记录并与合格、失败单元核对。由实测值计算模式功率和测试电量，按变体和生产质量汇总，制造测试电量按合格输出归一化。 | W; V; A; h; kWh; kg | 每台受测单元或有统计依据的批次，并按报告期核对 | 声明的代表性制造期 | 每个配置与终检工位 | 每 1 kg 参考流 | 校准功率分析仪或可追溯直流测量、测试程序版本、通过/失败日志、仪表核对 |
+| `cp_rework_waste_records` | `rework_waste_handling` | 返工投入、替换材料、能源、恢复单元与已准备废物 | 返工单、领料、仪表、复测、废物称量和联单 | 失败代码；单元质量；返工路线；替换件及质量；耗材；电量；恢复单元质量；废物代码/质量/目的地/处理 | 跟踪每条返工路线和废物类别至关闭，核对返回复测单元及联单发运废物。按路线汇总投入输出，将负荷保留给合格输出并按参考输出归一化。 | kg; kWh | 每个返工批次和废物发运 | 声明的代表性制造期 | 全部纳入返工区和废物准备点 | 每 1 kg 参考流 | 返工关闭、校准秤、仪表、复测日志、签署废物联单 |
+| `cp_packaging_delivery_records` | `packaging_and_delivery` | 接收机净体、随附附件、包装、包装输出与包装废物 | 放行 BOM、包装规范、秤、包装领退料、发运和废物记录 | 单元/变体；接收机质量；线束/附件及质量；计入参考标志；包装材料与质量；交付状态；合格包装数量；包装废物 | 核对放行、包装、发运和废物记录，区分净参考质量与包装。分别汇总接收机及随附附件净质量与包装，包装和包装废物按 1 kg 合格净输出归一化。 | kg | 每份包装规范并按报告期核对 | 声明的代表性制造期 | 每个纳入包装与发运场址 | 每 1 kg 参考流 | 校准秤、受控包装规范、BOM 放行、发运核对、废物记录 |
 
 ### 计算规则
 
@@ -635,6 +667,7 @@ sync_with: pcr.en-US.md
 | `calc_variant_weighting` | 多变体数据集 | 加权数量 = 各变体归一化数量与其合格输出质量乘积之和 / 合格输出总质量。 | 变体数量；变体合格质量；变体限定信息 | 生产质量加权清单及披露的变体组合 | `iso-14044-2006` |
 | `calc_mode_power` | 运行、空闲/待机及自动关机模式 | 优先直接测量功率；否则功率 = 时间对齐的直流电压 × 电流。按模式与变体报告测量窗口、信号和功能状态、负载条件及平均规则。 | 电压；电流或直接功率；时间；频段/信号；音频/显示/放大/导航/连接状态 | 声明模式和变体的 W | `iec-62087-6-2015`; `iso-16750-2-2023` |
 | `calc_mass_reconciliation` | 各材料过程和报告期 | 差额 = 期初库存 + 收货 - 期末库存 - 合格输出 - 有记录退回 - 废物输出。调查并披露未解决差额，不得通过更改实测流强制归零。 | 库存、收货、产品、退回和废物质量 | kg 差额和核对状态 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

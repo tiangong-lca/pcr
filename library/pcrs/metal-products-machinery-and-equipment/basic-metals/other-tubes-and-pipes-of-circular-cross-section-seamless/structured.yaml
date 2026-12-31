@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of conforming product"
   how_well: "Meets the declared steel grade, outside diameter, wall thickness, length, dimensional tolerance, heat-treatment state, surface condition, and applicable customer specification"
   how_long_or_cycle: "One production batch or campaign ending at the factory gate; no use-stage service life is represented"
-  reference_flow_link: "The net weighed conforming output after all included hot forming and declared conditional finishing, excluding packaging mass"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_hot_forming
@@ -40,7 +40,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link datasets for steel semi-finished input, each applicable fuel, electricity supply, process water, and each rolling oil at their actual supply geography and technology"
   disclosure: "Declare included hot-forming, heat-treatment, and cold-finishing processes; furnace fuel; steel grade; input temperature; product state; recovery destinations; excluded coating, packaging, and transport; and any process operated outside the reporting site"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Other tubes and pipes, of circular cross-section, seamless; UUID unresolved"
     uuid: ""
@@ -126,14 +126,14 @@ process_inventory:
           name: "Steel billet or bloom; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Received grade-specific billet, bloom, or round bar crosses the foreground boundary before reheating and piercing."
+          description: "Received grade-specific billet, bloom, or round bar crosses the foreground boundary before reheating and piercing. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "measured received net mass allocated to the production batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_material_mass
@@ -147,14 +147,14 @@ process_inventory:
           flow_ref:
             uuid: "8bfc48b1-c262-4156-a817-b2c8a1b21598"
           property_unit: "Net calorific value / MJ"
-          description: "Electricity powers the piercing, rolling, sizing, pumps, fans, handling, and cooling equipment assigned to hot forming."
+          description: "Electricity powers the piercing, rolling, sizing, pumps, fans, handling, and cooling equipment assigned to hot forming. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "submetered electricity converted from kWh to MJ"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hot_electricity
@@ -168,14 +168,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Natural gas is recorded only when it crosses the boundary as fuel for input heating or in-line reheating."
+          description: "Natural gas is recorded only when it crosses the boundary as fuel for input heating or in-line reheating. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "metered consumed volume at declared reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_fuels
@@ -189,14 +189,14 @@ process_inventory:
           flow_ref:
             uuid: "9490cf0e-a790-44a1-9c2f-3793bbdb452d"
           property_unit: "Mass / kg"
-          description: "Heavy fuel oil is recorded only for an oil-fired input-heating or reheating furnace; it is not combined with natural gas."
+          description: "Heavy fuel oil is recorded only for an oil-fired input-heating or reheating furnace; it is not combined with natural gas. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "tank-balance or invoice mass consumed by the assigned furnace"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_fuels
@@ -210,14 +210,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Supplied process water used for scale removal, equipment cooling, or direct-contact cooling is recorded as one concrete water product crossing the mill boundary; internal recirculation is not counted again."
+          description: "Supplied process water used for scale removal, equipment cooling, or direct-contact cooling is recorded as one concrete water product crossing the mill boundary; internal recirculation is not counted again. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "metered make-up water entering the assigned hot-forming water circuits"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_water
@@ -231,14 +231,14 @@ process_inventory:
           flow_ref:
             uuid: "b6d54639-2da8-49b3-89d2-e14324bb14c8"
           property_unit: "Mass / kg"
-          description: "Hot rolling oil consumed by the rolling or mandrel-lubrication system is recorded net of recovered oil returned to the same system."
+          description: "Hot rolling oil consumed by the rolling or mandrel-lubrication system is recorded net of recovered oil returned to the same system. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "issued mass minus unused returned mass during the batch"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hot_oil
@@ -256,14 +256,14 @@ process_inventory:
           name: "Other tubes and pipes, of circular cross-section, seamless; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The weighed hot-finished circular seamless steel tube is the process output, sold directly or transferred to declared heat treatment or cold finishing."
+          description: "The weighed hot-finished circular seamless steel tube is the process output, sold directly or transferred to declared heat treatment or cold finishing. Source basis — per hot-forming production batch. Measurement basis — measured conforming net output mass. Use this quantity only for final release on the matching route. Select the applicable output under calc_route_output in Section 8."
           amount:
-            expression: "measured conforming net output mass"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per hot-forming production batch"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_material_mass
@@ -278,14 +278,14 @@ process_inventory:
           flow_ref:
             uuid: "aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca"
           property_unit: "Mass / kg"
-          description: "Oxide scale physically removed from the heated and rolled steel and recovered from dry collection or the water circuit is recorded by mass."
+          description: "Oxide scale physically removed from the heated and rolled steel and recovered from dry collection or the water circuit is recorded by mass. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "measured dry or as-received mass with moisture and oil content declared"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_wastes
@@ -299,14 +299,14 @@ process_inventory:
           flow_ref:
             uuid: "c143745d-be4f-4d8f-b403-2dcbfe685349"
           property_unit: "Mass / kg"
-          description: "Crop ends, cuttings, pierced rejects, and rejected hot-formed tube sections leaving the foreground as steel scrap are recorded separately from mill scale."
+          description: "Crop ends, cuttings, pierced rejects, and rejected hot-formed tube sections leaving the foreground as steel scrap are recorded separately from mill scale. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "weighed scrap mass assigned to the batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hot_wastes
@@ -321,14 +321,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide released by the hot-forming furnaces is recorded as a direct foreground emission; upstream electricity emissions are excluded from this row."
+          description: "Fossil carbon dioxide released by the hot-forming furnaces is recorded as a direct foreground emission; upstream electricity emissions are excluded from this row. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "site-measured mass or calculated mass from collected fuel carbon content and oxidation records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hot_emissions
@@ -342,14 +342,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides from input-heating and reheating furnace stacks are recorded at the monitored site compartment; the generic PCR uses unspecified air."
+          description: "Nitrogen oxides from input-heating and reheating furnace stacks are recorded at the monitored site compartment; the generic PCR uses unspecified air. Source basis — per 1,000 kg hot-finished conforming tube output."
           amount:
             expression: "monitored or permit-method mass assigned to the batch from measured concentration and dry-gas flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg hot-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hot_emissions
@@ -365,14 +365,14 @@ process_inventory:
           name: "Circular-section seamless steel tube before heat treatment; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Hot-finished seamless tube crosses into a separately metered normalising, tempering, or other declared heat-treatment process."
+          description: "Hot-finished seamless tube crosses into a separately metered normalising, tempering, or other declared heat-treatment process. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "measured input transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_mass
@@ -386,14 +386,14 @@ process_inventory:
           flow_ref:
             uuid: "8bfc48b1-c262-4156-a817-b2c8a1b21598"
           property_unit: "Net calorific value / MJ"
-          description: "Electricity assigned to the heat-treatment furnace auxiliaries, fans, pumps, handling, and controls is recorded separately from hot forming."
+          description: "Electricity assigned to the heat-treatment furnace auxiliaries, fans, pumps, handling, and controls is recorded separately from hot forming. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "submetered electricity converted from kWh to MJ"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_heat_electricity
@@ -407,14 +407,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Natural gas is recorded only when used by the separate heat-treatment furnace."
+          description: "Natural gas is recorded only when used by the separate heat-treatment furnace. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "metered consumed volume at declared reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_fuels
@@ -428,14 +428,14 @@ process_inventory:
           flow_ref:
             uuid: "9490cf0e-a790-44a1-9c2f-3793bbdb452d"
           property_unit: "Mass / kg"
-          description: "Heavy fuel oil is recorded only when used by the separate heat-treatment furnace and is not combined with natural gas."
+          description: "Heavy fuel oil is recorded only when used by the separate heat-treatment furnace and is not combined with natural gas. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "tank-balance or invoice mass consumed by the assigned furnace"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_fuels
@@ -453,14 +453,14 @@ process_inventory:
           name: "Other tubes and pipes, of circular cross-section, seamless; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The conforming tube leaving the separate thermal cycle is weighed before transfer or sale."
+          description: "The conforming tube leaving the separate thermal cycle is weighed before transfer or sale. Source basis — per heat-treatment batch."
           amount:
             expression: "measured conforming net output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per heat-treatment batch"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_heat_mass
@@ -477,14 +477,14 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Fossil carbon dioxide released by the separate heat-treatment furnace is assigned only to that process."
+          description: "Fossil carbon dioxide released by the separate heat-treatment furnace is assigned only to that process. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "site-measured mass or calculated mass from collected fuel carbon content and oxidation records"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_heat_emissions
@@ -498,14 +498,14 @@ process_inventory:
           flow_ref:
             uuid: "f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625"
           property_unit: "Mass / kg"
-          description: "Nitrogen oxides released by the separate heat-treatment furnace are assigned from the applicable stack record."
+          description: "Nitrogen oxides released by the separate heat-treatment furnace are assigned from the applicable stack record. Source basis — per 1,000 kg heat-treated conforming tube output."
           amount:
             expression: "monitored or permit-method mass calculated from measured concentration and dry-gas flow"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg heat-treated conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_heat_emissions
@@ -521,14 +521,14 @@ process_inventory:
           name: "Circular-section seamless steel tube before cold finishing; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Hot-finished or heat-treated seamless tube crosses into cold drawing or cold pilgering as a measured interprocess input."
+          description: "Hot-finished or heat-treated seamless tube crosses into cold drawing or cold pilgering as a measured interprocess input. Source basis — per 1,000 kg cold-finished conforming tube output."
           amount:
             expression: "measured input transfer mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg cold-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_mass
@@ -542,14 +542,14 @@ process_inventory:
           flow_ref:
             uuid: "8bfc48b1-c262-4156-a817-b2c8a1b21598"
           property_unit: "Net calorific value / MJ"
-          description: "Electricity assigned to cold drawing or pilgering, handling, and auxiliary equipment is separately submetered."
+          description: "Electricity assigned to cold drawing or pilgering, handling, and auxiliary equipment is separately submetered. Source basis — per 1,000 kg cold-finished conforming tube output."
           amount:
             expression: "submetered electricity converted from kWh to MJ"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cold-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cold_electricity
@@ -563,14 +563,14 @@ process_inventory:
           flow_ref:
             uuid: "a9417245-6f45-4df3-8f04-227ed8a1be58"
           property_unit: "Mass / kg"
-          description: "Cold rolling oil entering the cold reduction system is recorded net of unused oil returned to storage."
+          description: "Cold rolling oil entering the cold reduction system is recorded net of unused oil returned to storage. Source basis — per 1,000 kg cold-finished conforming tube output."
           amount:
             expression: "issued mass minus unused returned mass during the batch"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg cold-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_cold_oil
@@ -588,14 +588,14 @@ process_inventory:
           name: "Other tubes and pipes, of circular cross-section, seamless; UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The conforming cold-finished circular seamless steel tube is weighed after the declared reduction and inspection."
+          description: "The conforming cold-finished circular seamless steel tube is weighed after the declared reduction and inspection. Source basis — per cold-finishing batch."
           amount:
             expression: "measured conforming net output mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per cold-finishing batch"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_mass
@@ -610,14 +610,14 @@ process_inventory:
           flow_ref:
             uuid: "c143745d-be4f-4d8f-b403-2dcbfe685349"
           property_unit: "Mass / kg"
-          description: "Cold-finishing crop ends, cuttings, and rejected sections leaving the process are recorded as post-industrial steel scrap."
+          description: "Cold-finishing crop ends, cuttings, and rejected sections leaving the process are recorded as post-industrial steel scrap. Source basis — per 1,000 kg cold-finished conforming tube output."
           amount:
             expression: "weighed scrap mass assigned to the cold-finishing batch"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cold-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_wastes
@@ -631,14 +631,14 @@ process_inventory:
           flow_ref:
             uuid: "55d93375-7f04-4166-b2a2-88ce929051a5"
           property_unit: "Mass / kg"
-          description: "Cold rolling oil removed from service and transferred for treatment or recovery is recorded by waste transfer mass."
+          description: "Cold rolling oil removed from service and transferred for treatment or recovery is recorded by waste transfer mass. Source basis — per 1,000 kg cold-finished conforming tube output."
           amount:
             expression: "measured mass removed from the cold-finishing oil circuit"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cold-finished conforming tube output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_wastes
@@ -667,180 +667,180 @@ dataset_production:
       flow_role: "billet input and hot tube output"
       record_type: "scale and production record"
       raw_fields: "batch_id; grade; input_form; input_mass_kg; output_mass_kg; reject_mass_kg"
-      collection_method: "calibrated receiving and product scales reconciled to batch records"
+      collection_method: "calibrated receiving and product scales reconciled to batch records. sum assigned masses and normalize by conforming output"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "all batches in reporting period"
       site_scope: "hot tube line"
-      aggregation_rule: "sum assigned masses and normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; batch reconciliation; reject log"
     - protocol_id: cp_hot_electricity
       process_id: "hot_tube_forming"
       flow_role: "alternating-current electricity"
       record_type: "submeter"
       raw_fields: "meter_start_kWh; meter_end_kWh; downtime_kWh; batch_output_kg"
-      collection_method: "read dedicated meter or documented engineering submeter"
+      collection_method: "read dedicated meter or documented engineering submeter. net kWh multiplied by 3.6 and divided by conforming output"
       unit: "kWh"
       frequency: "shift and batch"
       temporal_coverage: "full reporting period"
       site_scope: "hot-forming equipment"
-      aggregation_rule: "net kWh multiplied by 3.6 and divided by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; assignment log"
     - protocol_id: cp_hot_fuels
       process_id: "hot_tube_forming"
       flow_role: "natural gas or heavy fuel oil"
       record_type: "meter, tank, or invoice"
       raw_fields: "fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; assigned_output_kg"
-      collection_method: "dedicated gas meter or tank mass balance"
+      collection_method: "dedicated gas meter or tank mass balance. aggregate each fuel separately and normalize by conforming output"
       unit: "m3 or kg"
       frequency: "shift and delivery"
       temporal_coverage: "full reporting period"
       site_scope: "hot-forming furnaces"
-      aggregation_rule: "aggregate each fuel separately and normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; tank reconciliation; invoice"
     - protocol_id: cp_hot_water
       process_id: "hot_tube_forming"
       flow_role: "supplied process water"
       record_type: "make-up water meter"
       raw_fields: "meter_start; meter_end; unit; temperature; density_if_converted; assigned_output_kg"
-      collection_method: "meter external make-up only and exclude recirculated internal water"
+      collection_method: "meter external make-up only and exclude recirculated internal water. convert to kg when needed and normalize by conforming output"
       unit: "m3 or kg"
       frequency: "shift"
       temporal_coverage: "full reporting period"
       site_scope: "assigned hot-forming water circuits"
-      aggregation_rule: "convert to kg when needed and normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; circuit diagram; conversion record"
     - protocol_id: cp_hot_oil
       process_id: "hot_tube_forming"
       flow_role: "hot rolling oil"
       record_type: "stores and return record"
       raw_fields: "issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg"
-      collection_method: "reconcile issued and returned inventory"
+      collection_method: "reconcile issued and returned inventory. issued minus unused returned; do not recount internal recovery"
       unit: "kg"
       frequency: "batch"
       temporal_coverage: "full reporting period"
       site_scope: "hot-forming lubrication system"
-      aggregation_rule: "issued minus unused returned; do not recount internal recovery"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stores ledger; return ticket"
     - protocol_id: cp_hot_wastes
       process_id: "hot_tube_forming"
       flow_role: "mill scale and steel scrap"
       record_type: "scale and waste transfer record"
       raw_fields: "waste_identity; gross_mass_kg; tare_mass_kg; moisture; oil_content; destination; batch_id"
-      collection_method: "weigh each segregated waste stream"
+      collection_method: "weigh each segregated waste stream. net each waste separately and normalize by output"
       unit: "kg"
       frequency: "container or batch"
       temporal_coverage: "full reporting period"
       site_scope: "hot-forming line"
-      aggregation_rule: "net each waste separately and normalize by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scale; transfer note; composition sample"
     - protocol_id: cp_hot_emissions
       process_id: "hot_tube_forming"
       flow_role: "direct furnace emissions"
       record_type: "stack monitoring and fuel record"
       raw_fields: "stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; fuel_mass_or_volume; oxidation_basis"
-      collection_method: "site monitoring or documented mass-balance calculation"
+      collection_method: "site monitoring or documented mass-balance calculation. calculate pollutant mass, assign by operating record, and normalize by output"
       unit: "kg"
       frequency: "monitoring interval and batch"
       temporal_coverage: "representative operating period covering reporting period"
       site_scope: "hot-forming furnaces only"
-      aggregation_rule: "calculate pollutant mass, assign by operating record, and normalize by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor calibration; laboratory report; calculation sheet"
     - protocol_id: cp_heat_mass
       process_id: "separate_heat_treatment"
       flow_role: "tube input and output"
       record_type: "scale and batch record"
       raw_fields: "batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg"
-      collection_method: "calibrated process scales"
+      collection_method: "calibrated process scales. reconcile input, output, and rejects; normalize by conforming output"
       unit: "kg"
       frequency: "each heat-treatment batch"
       temporal_coverage: "all included batches"
       site_scope: "separate heat-treatment line"
-      aggregation_rule: "reconcile input, output, and rejects; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; batch record"
     - protocol_id: cp_heat_electricity
       process_id: "separate_heat_treatment"
       flow_role: "alternating-current electricity"
       record_type: "submeter"
       raw_fields: "meter_start_kWh; meter_end_kWh; batch_output_kg"
-      collection_method: "dedicated meter"
+      collection_method: "dedicated meter. net kWh multiplied by 3.6 and normalized by output"
       unit: "kWh"
       frequency: "batch"
       temporal_coverage: "all included batches"
       site_scope: "heat-treatment line"
-      aggregation_rule: "net kWh multiplied by 3.6 and normalized by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; batch assignment"
     - protocol_id: cp_heat_fuels
       process_id: "separate_heat_treatment"
       flow_role: "natural gas or heavy fuel oil"
       record_type: "meter, tank, or invoice"
       raw_fields: "fuel_identity; meter_or_mass_start; meter_or_mass_end; reference_conditions; batch_output_kg"
-      collection_method: "dedicated gas meter or tank mass balance"
+      collection_method: "dedicated gas meter or tank mass balance. aggregate each fuel separately and normalize by output"
       unit: "m3 or kg"
       frequency: "batch"
       temporal_coverage: "all included batches"
       site_scope: "heat-treatment furnace"
-      aggregation_rule: "aggregate each fuel separately and normalize by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice; tank reconciliation"
     - protocol_id: cp_heat_emissions
       process_id: "separate_heat_treatment"
       flow_role: "direct furnace emissions"
       record_type: "stack monitoring and fuel record"
       raw_fields: "stack_id; pollutant; concentration; dry_gas_flow; operating_hours; fuel_carbon; oxidation_basis"
-      collection_method: "site monitoring or documented mass-balance calculation"
+      collection_method: "site monitoring or documented mass-balance calculation. calculate pollutant mass and normalize by heat-treated output"
       unit: "kg"
       frequency: "monitoring interval and batch"
       temporal_coverage: "representative operating period"
       site_scope: "heat-treatment furnace only"
-      aggregation_rule: "calculate pollutant mass and normalize by heat-treated output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitor calibration; laboratory report; calculation sheet"
     - protocol_id: cp_cold_mass
       process_id: "cold_tube_finishing"
       flow_role: "tube input and output"
       record_type: "scale and production record"
       raw_fields: "batch_id; grade; input_mass_kg; output_mass_kg; reject_mass_kg"
-      collection_method: "calibrated process scales"
+      collection_method: "calibrated process scales. reconcile input, output, and rejects; normalize by conforming output"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "all included batches"
       site_scope: "cold-finishing line"
-      aggregation_rule: "reconcile input, output, and rejects; normalize by conforming output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; production log"
     - protocol_id: cp_cold_electricity
       process_id: "cold_tube_finishing"
       flow_role: "alternating-current electricity"
       record_type: "submeter"
       raw_fields: "meter_start_kWh; meter_end_kWh; batch_output_kg"
-      collection_method: "dedicated or documented engineering submeter"
+      collection_method: "dedicated or documented engineering submeter. net kWh multiplied by 3.6 and normalized by output"
       unit: "kWh"
       frequency: "shift and batch"
       temporal_coverage: "all included batches"
       site_scope: "cold-finishing line"
-      aggregation_rule: "net kWh multiplied by 3.6 and normalized by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; assignment log"
     - protocol_id: cp_cold_oil
       process_id: "cold_tube_finishing"
       flow_role: "cold rolling oil"
       record_type: "stores and return record"
       raw_fields: "issued_mass_kg; returned_unused_mass_kg; recovered_internal_mass_kg; batch_output_kg"
-      collection_method: "reconcile issued and returned inventory"
+      collection_method: "reconcile issued and returned inventory. issued minus unused returned; do not recount internal recovery"
       unit: "kg"
       frequency: "batch"
       temporal_coverage: "all included batches"
       site_scope: "cold-finishing oil system"
-      aggregation_rule: "issued minus unused returned; do not recount internal recovery"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "stores ledger; return ticket"
     - protocol_id: cp_cold_wastes
       process_id: "cold_tube_finishing"
       flow_role: "steel scrap and used lubricating oil"
       record_type: "scale and waste transfer record"
       raw_fields: "waste_identity; gross_mass_kg; tare_mass_kg; contamination; destination; batch_id"
-      collection_method: "weigh each segregated waste stream"
+      collection_method: "weigh each segregated waste stream. net each waste separately and normalize by output"
       unit: "kg"
       frequency: "container or batch"
       temporal_coverage: "all included batches"
       site_scope: "cold-finishing line"
-      aggregation_rule: "net each waste separately and normalize by output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scale; waste transfer note"
   calculation_rules:
     - id: calc_electricity_mj
@@ -877,6 +877,25 @@ dataset_production:
         - "waste records"
         - "inventory change"
       output: "documented mass-balance closure"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use reference_product for hot-finished tubes sold directly. If further processed, use ht_finished_tube after separate heat treatment or cf_finished_tube after cold finishing according to the last operation. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -948,19 +967,19 @@ data_sources:
     used_for: "Tube-mill process decomposition; billet or bloom inputs; natural-gas or oil firing; conditional separate heat treatment and cold finishing; water, oil, waste, and direct furnace-emission collection candidates"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:943d4ca638b8a22b78ca105eeb1f88d96ba06bfd3f5ec974e8ea22e0cf9087c5"
+  source_sha256: "sha256:5d2e5d3d6664b28bc61f761f7ce1b92774356d3964ecc93ca3682eb9a6b8f817"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5554"
+    - unit_id: "normative_5757"
       family: "system_boundary"
       span:
         start:
-          offset: 5554
-          line: 58
+          offset: 5757
+          line: 62
           column: 1
         end:
-          offset: 7872
-          line: 77
+          offset: 8075
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased steel billet, bloom, or round bar delivered at the seamless-tube mill gate, with steel grade, input form, mass, temperature state, and supplier dataset declared |\n| starting_condition_role | Upstream semi-finished steel product entering foreground tube manufacture |\n| product_classification_scope | Circular-section seamless steel tubes and pipes other than the excluded oil-and-gas line-pipe and drilling categories |\n| recursive_input_rule | A tube input transferred between included foreground processes is an internal intermediate and is not linked to an additional same-category upstream dataset; purchased same-category tube entering only finishing is disclosed and linked to its upstream production dataset once |\n| upstream_dataset_requirement | Link datasets for steel semi-finished input, each applicable fuel, electricity supply, process water, and each rolling oil at their actual supply geography and technology |\n| disclosure | Declare included hot-forming, heat-treatment, and cold-finishing processes; furnace fuel; steel grade; input temperature; product state; recovery destinations; excluded coating, packaging, and transport; and any process operated outside the reporting site |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_hot_forming` | all datasets | Include input heating, piercing, elongation or stretching, final rolling or sizing, cooling, direct utilities, generated mill scale and scrap, and direct furnace emissions from the received steel semi-finished input through hot-finished tube output. | `ec-jrc-fmp-bref-2022` |\n| `boundary_conditional_finishing` | heat-treated or cold-finished products | Include separate heat treatment and cold reduction only when performed for the declared reference product; identify interprocess tube transfers so they are not double counted as purchased inputs. | `ec-jrc-fmp-bref-2022` |\n| `boundary_upstream_and_downstream` | linked supply and excluded stages | Represent upstream input production with linked datasets. Exclude coating, galvanising, packaging, outbound transport, use, and end-of-life unless a later study layer adds them transparently. | `unsd-cpc-3-0-structure-2025` |\n\n"
       headings:
@@ -979,12 +998,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5554
-              line: 58
+              offset: 5757
+              line: 62
               column: 1
             end:
-              offset: 5575
-              line: 58
+              offset: 5778
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -999,16 +1018,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26982"
+    - unit_id: "normative_28405"
       family: "allocation"
       span:
         start:
-          offset: 26982
-          line: 501
+          offset: 28405
+          line: 557
           column: 1
         end:
-          offset: 27955
-          line: 509
+          offset: 29378
+          line: 565
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | separately metered process lines | Prefer subdivision using the three process ids and direct meter, scale, stack, and waste records; do not allocate a separately measured process burden. |  |\n| `allocation_mass_shared` | unavoidable shared utilities and wastes | Allocate only an unavoidable shared total by net conforming product mass over the same measurement period, unless a documented causal engineering parameter better represents consumption. Disclose the parameter, denominator, and affected rows. |  |\n| `allocation_recovered_material` | mill scale, steel scrap, and used oil | Record the full generated waste mass and destination. Do not subtract a recycling credit or avoided product from the foreground inventory; any downstream substitution belongs to the selected system model and must be disclosed separately. |  |\n\n"
       headings:
@@ -1027,12 +1046,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26982
-              line: 501
+              offset: 28405
+              line: 557
               column: 1
             end:
-              offset: 27022
-              line: 501
+              offset: 28445
+              line: 557
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1047,16 +1066,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37117"
+    - unit_id: "normative_40045"
       family: "validation"
       span:
         start:
-          offset: 37117
-          line: 550
+          offset: 40045
+          line: 608
           column: 1
         end:
-          offset: 38671
-          line: 561
+          offset: 41599
+          line: 619
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_flow` | reference product | The reference output must equal 1,000 kg net conforming uncoated and unpackaged circular-section seamless steel tube, and all required qualifiers must be present. | `unsd-cpc-3-0-structure-2025` |\n| `validate_process_applicability` | process map | Hot forming must be included. Heat treatment and cold finishing must agree with the declared delivery state, and excluded processes must carry no foreground amounts. | `ec-jrc-fmp-bref-2022` |\n| `validate_atomic_energy` | furnace and electricity inputs | Natural gas, heavy fuel oil, and alternating-current electricity must remain separate rows; only fuels actually used by the declared process may have amounts. | `ec-jrc-fmp-bref-2022` |\n| `validate_mass_balance` | each process | Input and output mass records must reconcile after accounting for conforming output, steel scrap, mill scale where applicable, and inventory change; unexplained imbalance requires review. |  |\n| `validate_direct_emissions` | fossil carbon dioxide and nitrogen oxides | Direct furnace emissions must reconcile to site fuel and stack records and must exclude upstream electricity or fuel-supply emissions. | `ec-jrc-fmp-bref-2022` |\n| `validate_uuid_gaps` | unresolved product flows | Do not replace the unresolved reference product, steel billet, or interprocess tube UUIDs with an excluded sibling, grade-specific proxy, or non-ferrous flow. | `unsd-cpc-3-0-structure-2025` |\n\n"
       headings:
@@ -1075,12 +1094,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37117
-              line: 550
+              offset: 40045
+              line: 608
               column: 1
             end:
-              offset: 37139
-              line: 550
+              offset: 40067
+              line: 608
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1099,207 +1118,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_hot_forming"
       identity_kind: "explicit"
-      unit_id: "normative_5554"
+      unit_id: "normative_5757"
       source_span:
         start:
-          offset: 6950
-          line: 73
+          offset: 7153
+          line: 77
           column: 1
         end:
-          offset: 7268
-          line: 73
+          offset: 7471
+          line: 77
           column: 319
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_conditional_finishing"
       identity_kind: "explicit"
-      unit_id: "normative_5554"
+      unit_id: "normative_5757"
       source_span:
         start:
-          offset: 7269
-          line: 74
+          offset: 7472
+          line: 78
           column: 1
         end:
-          offset: 7569
-          line: 74
+          offset: 7772
+          line: 78
           column: 301
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_and_downstream"
       identity_kind: "explicit"
-      unit_id: "normative_5554"
+      unit_id: "normative_5757"
       source_span:
         start:
-          offset: 7570
-          line: 75
+          offset: 7773
+          line: 79
           column: 1
         end:
-          offset: 7870
-          line: 75
+          offset: 8073
+          line: 79
           column: 301
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_26982"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 27095
-          line: 505
+          offset: 28518
+          line: 561
           column: 1
         end:
-          offset: 27315
-          line: 505
+          offset: 28738
+          line: 561
           column: 221
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass_shared"
       identity_kind: "explicit"
-      unit_id: "normative_26982"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 27316
-          line: 506
+          offset: 28739
+          line: 562
           column: 1
         end:
-          offset: 27634
-          line: 506
+          offset: 29057
+          line: 562
           column: 319
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_26982"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 27635
-          line: 507
+          offset: 29058
+          line: 563
           column: 1
         end:
-          offset: 27953
-          line: 507
+          offset: 29376
+          line: 563
           column: 319
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 37212
-          line: 554
+          offset: 40140
+          line: 612
           column: 1
         end:
-          offset: 37458
-          line: 554
+          offset: 40386
+          line: 612
           column: 247
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_applicability"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 37459
-          line: 555
+          offset: 40387
+          line: 613
           column: 1
         end:
-          offset: 37702
-          line: 555
+          offset: 40630
+          line: 613
           column: 244
     - pointer: "/validation_rules/2"
       rule_id: "validate_atomic_energy"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 37703
-          line: 556
+          offset: 40631
+          line: 614
           column: 1
         end:
-          offset: 37950
-          line: 556
+          offset: 40878
+          line: 614
           column: 248
     - pointer: "/validation_rules/3"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 37951
-          line: 557
+          offset: 40879
+          line: 615
           column: 1
         end:
-          offset: 38186
-          line: 557
+          offset: 41114
+          line: 615
           column: 236
     - pointer: "/validation_rules/4"
       rule_id: "validate_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 38187
-          line: 558
+          offset: 41115
+          line: 616
           column: 1
         end:
-          offset: 38424
-          line: 558
+          offset: 41352
+          line: 616
           column: 238
     - pointer: "/validation_rules/5"
       rule_id: "validate_uuid_gaps"
       identity_kind: "explicit"
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 38425
-          line: 559
+          offset: 41353
+          line: 617
           column: 1
         end:
-          offset: 38669
-          line: 559
+          offset: 41597
+          line: 617
           column: 245
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5554"
+      unit_id: "normative_5757"
       source_span:
         start:
-          offset: 5554
-          line: 58
-          column: 1
-        end:
-          offset: 5575
-          line: 58
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5554"
-      source_span:
-        start:
-          offset: 5603
+          offset: 5757
           line: 62
           column: 1
         end:
-          offset: 6877
-          line: 69
+          offset: 5778
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5757"
+      source_span:
+        start:
+          offset: 5806
+          line: 66
+          column: 1
+        end:
+          offset: 7080
+          line: 73
           column: 273
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26982"
+      unit_id: "normative_28405"
       source_span:
         start:
-          offset: 26982
-          line: 501
+          offset: 28405
+          line: 557
           column: 1
         end:
-          offset: 27022
-          line: 501
+          offset: 28445
+          line: 557
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37117"
+      unit_id: "normative_40045"
       source_span:
         start:
-          offset: 37117
-          line: 550
+          offset: 40045
+          line: 608
           column: 1
         end:
-          offset: 37139
-          line: 550
+          offset: 40067
+          line: 608
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1308,5 +1327,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:943d4ca638b8a22b78ca105eeb1f88d96ba06bfd3f5ec974e8ea22e0cf9087c5"
-  generated_content_sha256: "sha256:d876ec1af89cc11c71460a75bab4f2ab77ea92d6f2009403cebdc6ccafafd4cb"
+    sha256: "sha256:5d2e5d3d6664b28bc61f761f7ce1b92774356d3964ecc93ca3682eb9a6b8f817"
+  generated_content_sha256: "sha256:02977070f3a22d1ce0e71dea64def0cff761f44400b08b021aeb9df2221e2b84"

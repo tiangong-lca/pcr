@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格隔膜产品净干质量，不含出厂配送包装 |
 | How well | 符合生产者声明的材料结构、厚度、孔隙率、机械性能、热性能、洁净度和相容性规格；不合格产品不得计入参考数量 |
 | How long or cycle | 一个生产报告期，并披露批次和生产活动覆盖范围 |
-| reference_flow_link | 将合格输出 `separator_product` 归一化为 1 kg |
+| reference_flow_link | `separator_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电池隔膜 `e99018c0-aaf6-4f02-81cd-3dadeda4fabb` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件类别；原电池或可充电电池用途；电化学体系；隔膜聚合物和层结构；涂层材料及涂层状态；隔膜干法或湿法工艺；厚度；孔隙率或透气度规格；宽度和交付形式；合格产品水分基准；再生含量声明；生产地域；技术；报告期；分配方法；包装排除或纳入情况 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　将合格输出 `separator_product` 归一化为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入路线的聚乙烯净量，包括开机料和损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入路线的聚丙烯净量，包括开机料和损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入前景边界的新鲜和补充液体石蜡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入涂布操作的干氧化铝
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -177,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量新鲜和补充工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -192,7 +194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输送到路线专用加热器的天然气，或从共同计量表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -208,14 +210,18 @@ sync_with: pcr.en-US.md
 
 ###### 合格电池隔膜（`separator_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 仅记录通过放行检验的隔膜质量。开机膜、边料和不合格卷不得计入本输出。
+
+产出计量　将合格隔膜净干质量归一化为恰好 1 kg。
 
 - 选定流：电池隔膜 `e99018c0-aaf6-4f02-81cd-3dadeda4fabb`
 - 流属性/单位：Mass / kg
-- 数量规则：将合格隔膜净干质量归一化为恰好 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_separator_records`
@@ -232,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开前景过程的 PE 隔膜边料和不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -247,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开前景过程的 PP 隔膜边料和不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -264,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或经设施核实并分配给隔膜路线的直接烟气排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格隔膜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_separator_records`
@@ -285,7 +291,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入正极浆料或干法电极混合的干活性材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -300,7 +306,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入负极浆料或干法电极混合的干石墨粉体
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -315,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入电极混合的干炭黑
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -330,7 +336,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入混合的干 PVDF 粘结剂
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -345,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量跨越前景边界的外购和补充 NMP
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -360,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发往涂布的铝箔，包括边料和开机损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -375,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量发往涂布的铜箔，包括边料和开机损耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -390,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -405,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量新鲜和补充工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -420,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输送到路线专用热设备的天然气，或从共同计量表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -443,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将合格电极净干质量归一化为恰好 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格石墨阳极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_electrode_records`
@@ -458,7 +464,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将合格正极净干质量归一化为恰好 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格正极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_electrode_records`
@@ -475,7 +481,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开前景过程的涂布 NMC 正极边料和不合格品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -490,7 +496,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量离开前景过程的涂布石墨负极边料和不合格品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -507,7 +513,7 @@ sync_with: pcr.en-US.md
 - 数量规则：电极路线实测残余 NMP 空气排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -522,7 +528,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或经设施核实并分配给电极路线的直接烟气排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格电极
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrode_records`
@@ -543,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入板栅或小零件铸造的合金
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -558,7 +564,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入铅膏混合的干氧化铅
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -573,7 +579,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量跨越前景边界的酸溶液总质量，并记录酸浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -588,7 +594,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入负极铅膏混合的干硫酸钡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格负极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -603,7 +609,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量投入负极铅膏混合的干炭黑
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格负极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -618,7 +624,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量新鲜和补充工艺用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -633,7 +639,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在所声明计量边界读取的路线用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -648,7 +654,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量输送到路线设备的天然气，或从共同计量表按有记录的方法分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -671,7 +677,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将合格板栅净质量归一化为恰好 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格板栅
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lead_part_records`
@@ -686,7 +692,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将合格极板净干质量归一化为恰好 1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lead_part_records`
@@ -703,7 +709,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转移到厂外或独立建模处理过程的铅锑板栅废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -718,7 +724,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量转移到厂外或独立建模处理过程的涂膏或化成极板废料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -735,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给所选零件路线的实测运行期排入未指定空气环境的铅总量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -750,7 +756,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测零件级酸操作经控制后排放的硫酸雾
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -765,7 +771,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或经设施核实并分配给铅零件路线的直接烟气排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格铅酸电池板栅或极板
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lead_part_records`
@@ -782,13 +788,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_separator_records` | `separator_manufacturing` | 隔膜全部投入、合格输出、边角废物和直接排放 | 批次领料记录；公用工程计量表；地磅或废物联单；放行检验；烟气或设施排放记录 | 材料身份；供应商；批次；期初期末库存；领用和退回质量；电力；天然气体积及参比状态；水；合格干输出；边料；直接 CO2；路线和涂层状态 | 将采购和库存移动与批次记录核对；读取专用计量表或按有记录的方法分配共同计量表；称量合格和不合格膜材；采用经核实的直接排放记录 | kg；MJ；m3 | 每批次采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明隔膜路线的全部厂内操作 | 从领料总量中扣除有记录的退回量和库存变化；按合格干隔膜质量归一化；干法和湿法路线分别核算 | 校准计量表和秤记录；材料证书；批次表；放行试验；废物转移记录；排放监测或经核实的清单记录 |
-| `cp_electrode_records` | `lithium_ion_electrode_manufacturing` | 电极全部投入、合格输出、边角废物、NMP 排放和直接 CO2 | 配方和批次记录；箔材领用记录；计量表；溶剂回收日志；不合格记录；放行检验；空气排放记录 | 极性；化学体系；干组分；溶剂；箔材类型和质量；电力；天然气；水；回收 NMP；废溶剂；合格干电极；边料；排入空气的 NMP；直接 CO2 | 将称量配方和箔材记录与库存变化核对；计量公用工程；核对溶剂投入、回收、废物、残留、库存变化和实测排放；称量合格与不合格电极 | kg；MJ；m3 | 每批次和卷材采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明电极路线的全部厂内操作，包括分配的干燥房和回收服务 | 正极与负极、化学体系、溶剂路线和集流体分别核算；按合格干电极质量归一化 | 校准秤和计量表；配方证书；涂布干燥日志；溶剂回收平衡；放行试验；废物联单；排放记录 |
-| `cp_lead_part_records` | `lead_acid_grid_plate_manufacturing` | 铅零件全部投入、合格输出、废料、铅排放、酸雾和直接 CO2 | 熔炼和铸造日志；铅膏配方；酸和水记录；计量表；固化或化成日志；废料记录；放行检验；排放记录 | 合金组成和质量；氧化铅；酸质量和浓度；硫酸钡；炭黑；水；电力；天然气参比状态；合格板栅或极板质量；极板极性和状态；含铅废料；排入空气的铅；酸雾；直接 CO2 | 核对物料领用和库存变化；读取计量表；称量合格产品和厂外废料；采用控制后的路线特定实测排放 | kg；MJ；m3 | 每批次采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明板栅或极板路线及其控制设施的全部厂内操作 | 铸造与冲压板栅、正负极铅膏以及已化成与未化成极板分别核算；按合格干板栅或极板质量归一化 | 校准秤和计量表；合金和化学品证书；批次和固化记录；放行试验；废物联单；烟气测试或经核实的排放记录 |
+| `cp_separator_records` | `separator_manufacturing` | 隔膜全部投入、合格输出、边角废物和直接排放 | 批次领料记录；公用工程计量表；地磅或废物联单；放行检验；烟气或设施排放记录 | 材料身份；供应商；批次；期初期末库存；领用和退回质量；电力；天然气体积及参比状态；水；合格干输出；边料；直接 CO2；路线和涂层状态 | 将采购和库存移动与批次记录核对；读取专用计量表或按有记录的方法分配共同计量表；称量合格和不合格膜材；采用经核实的直接排放记录。从领料总量中扣除有记录的退回量和库存变化；按合格干隔膜质量归一化；干法和湿法路线分别核算 | kg；MJ；m3 | 每批次采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明隔膜路线的全部厂内操作 | 每 1 kg 参考流 | 校准计量表和秤记录；材料证书；批次表；放行试验；废物转移记录；排放监测或经核实的清单记录 |
+| `cp_electrode_records` | `lithium_ion_electrode_manufacturing` | 电极全部投入、合格输出、边角废物、NMP 排放和直接 CO2 | 配方和批次记录；箔材领用记录；计量表；溶剂回收日志；不合格记录；放行检验；空气排放记录 | 极性；化学体系；干组分；溶剂；箔材类型和质量；电力；天然气；水；回收 NMP；废溶剂；合格干电极；边料；排入空气的 NMP；直接 CO2 | 将称量配方和箔材记录与库存变化核对；计量公用工程；核对溶剂投入、回收、废物、残留、库存变化和实测排放；称量合格与不合格电极。正极与负极、化学体系、溶剂路线和集流体分别核算；按合格干电极质量归一化 | kg；MJ；m3 | 每批次和卷材采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明电极路线的全部厂内操作，包括分配的干燥房和回收服务 | 每 1 kg 参考流 | 校准秤和计量表；配方证书；涂布干燥日志；溶剂回收平衡；放行试验；废物联单；排放记录 |
+| `cp_lead_part_records` | `lead_acid_grid_plate_manufacturing` | 铅零件全部投入、合格输出、废料、铅排放、酸雾和直接 CO2 | 熔炼和铸造日志；铅膏配方；酸和水记录；计量表；固化或化成日志；废料记录；放行检验；排放记录 | 合金组成和质量；氧化铅；酸质量和浓度；硫酸钡；炭黑；水；电力；天然气参比状态；合格板栅或极板质量；极板极性和状态；含铅废料；排入空气的铅；酸雾；直接 CO2 | 核对物料领用和库存变化；读取计量表；称量合格产品和厂外废料；采用控制后的路线特定实测排放。铸造与冲压板栅、正负极铅膏以及已化成与未化成极板分别核算；按合格干板栅或极板质量归一化 | kg；MJ；m3 | 每批次采集并按月汇总 | 有代表性的连续生产期，通常至少 12 个月；较短活动则覆盖全期 | 服务所声明板栅或极板路线及其控制设施的全部厂内操作 | 每 1 kg 参考流 | 校准秤和计量表；合金和化学品证书；批次和固化记录；放行试验；废物联单；烟气测试或经核实的排放记录 |
 
 ### 计算规则
 
@@ -799,6 +807,7 @@ sync_with: pcr.en-US.md
 | `calc_common_meter_allocation` | 共用公用工程计量表 | 分配公用工程 = 共同计量量 × 有记录的因果份额；计量边界内因果份额合计必须为一 | 共同计量表读数；各路线驱动量合计 | 路线特定电力、天然气或水 |  |
 | `calc_output_and_scrap_balance` | 合格产品和固体废料 | 核对固体投入、合格输出、厂外废料、捕集残渣、在制物料和库存变化；调查不明差异，不得将其归入通用废物流 | 物料领用；合格输出；废料；残渣；库存变化 | 已披露的质量平衡闭合情况 |  |
 | `calc_solvent_balance` | NMP 和湿法隔膜工艺油 | 核对新鲜投入、内部回收循环、厂外废物、产品残留、空气排放和库存变化；内部循环不得重复计作边界流 | 溶剂或工艺油投入；回收；废物；残留；空气排放；库存变化 | 已披露的溶剂平衡 | `hawley-li-ion-electrode-manufacturing-2019`; `mun-won-polyolefin-separator-manufacturing-2021` |
+| `calc_route_output` | 参考数量与路线选择 | 指定隔膜取 separator_product。其他适用部件按实际产品核对 electrode_graphite_anode_product、electrode_cathode_product、lead_grid_product 或 lead_plate_product，分别确认声明单位和身份，不得套用隔膜 UUID 和干基口径。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

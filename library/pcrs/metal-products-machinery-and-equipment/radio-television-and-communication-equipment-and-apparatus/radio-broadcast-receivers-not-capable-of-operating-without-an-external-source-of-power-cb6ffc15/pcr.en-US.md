@@ -35,7 +35,7 @@ Excluded are portable or battery-powered receivers capable of operating without 
 | How much | 1 kg net mass of accepted finished receiver output at the manufacturer's gate, including wiring harnesses and installation accessories supplied as part of the unit and excluding separately reported distribution packaging. |
 | How well | Functionally tested and released in the declared standalone-head-unit or integrated-unit form, with declared supported radio bands, external vehicle power requirements, combined functions, and delivery configuration. |
 | How long or cycle | One declared manufacturing reporting period; service life and in-vehicle operation are not part of the foreground manufacturing reference flow and require a separately declared use scenario. |
-| reference_flow_link | The accepted finished output of `packaging_and_delivery`, normalized to 1 kg net delivered receiver mass. |
+| reference_flow_link | `finished_vehicle_radio_receiver` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ Excluded are portable or battery-powered receivers capable of operating without 
 | Required qualifiers | product form: standalone head unit or integrated unit; supported radio bands; external vehicle power specification; incorporated display, amplification, navigation, media, and connectivity functions; included wiring harnesses and installation accessories; operating, idle or standby, and automatic power-down modes and measured power where applicable; net unit mass; separately reported packaging mass; delivery state; production geography; reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The accepted finished output of `packaging_and_delivery`, normalized to 1 kg net delivered receiver mass.
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record all received printed circuit boards and assemblies, tuners, semiconductor
 - Amount rule: foreground received mass reconciled to inventory movements and accepted production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_component_records`
@@ -121,7 +123,7 @@ Record harnesses, adapters, brackets, fasteners, trim pieces, and other installa
 - Amount rule: foreground received and issued mass by accessory part number and delivered configuration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_component_records`
@@ -144,7 +146,7 @@ Record accepted components, materials, harnesses, and accessories released from 
 - Amount rule: accepted received mass transferred to production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_incoming_component_records`
@@ -161,7 +163,7 @@ Record rejected or damaged incoming material crossing the foreground boundary to
 - Amount rule: measured nonconforming mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_component_records`
@@ -179,13 +181,15 @@ Record rejected or damaged incoming material crossing the foreground boundary to
 
 Record issued boards, components, solder, flux, cleaning agents, coatings, adhesives, and other process consumables when electronic assembly is controlled by the reporting organization.
 
+Source basis — per kg assembled electronics output.
+
 - Selected flow: Electronic assembly inputs and consumables
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass less documented return to stock for each material and consumable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled electronics output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_records`
 - Sources: `iec-62474-2018`
@@ -194,13 +198,15 @@ Record issued boards, components, solder, flux, cleaning agents, coatings, adhes
 
 Record electricity for placement, soldering, cleaning, coating, inspection, local ventilation, and directly attributable support equipment.
 
+Source basis — per kg assembled electronics output.
+
 - Selected flow: Electricity supplied to electronic assembly
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered use or documented allocation from facility meter records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled electronics output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_records`
 - Sources:
@@ -217,13 +223,15 @@ Record electricity for placement, soldering, cleaning, coating, inspection, loca
 
 Record accepted assembled electronics transferred to unit integration.
 
+Source basis — per kg assembled electronics output.
+
 - Selected flow: Assembled vehicle receiver electronics
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled electronics output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_records`
 - Sources:
@@ -234,13 +242,15 @@ Record accepted assembled electronics transferred to unit integration.
 
 Record board, component, solder-bearing, cleaning, coating, and mixed scrap separately by actual downstream disposition.
 
+Source basis — per kg assembled electronics output.
+
 - Selected flow: Electronic assembly scrap by declared waste fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by waste code and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled electronics output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_records`
 - Sources:
@@ -251,13 +261,15 @@ Record board, component, solder-bearing, cleaning, coating, and mixed scrap sepa
 
 Record quantified direct releases to air or water from soldering, cleaning, or coating only when they cross the environmental boundary; do not substitute workplace concentration measurements for emitted mass.
 
+Source basis — per kg assembled electronics output.
+
 - Selected flow: Measured direct emissions from controlled electronic assembly
 - Flow property / unit: Mass / kg
 - Amount rule: pollutant-specific measured or permit-calculated emitted mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled electronics output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronic_assembly_records`
 - Sources:
@@ -272,13 +284,15 @@ Record quantified direct releases to air or water from soldering, cleaning, or c
 
 Record the receiver electronics, enclosure, controls, display, amplifier, navigation/connectivity modules, storage or media hardware, harnesses, and accessories physically integrated into or delivered with the unit.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Vehicle receiver integration parts and functional modules
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass by bill-of-material position less documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_integration_records`
 - Sources: `iec-62474-2018`
@@ -287,13 +301,15 @@ Record the receiver electronics, enclosure, controls, display, amplifier, naviga
 
 Record electricity used for mechanical and electrical integration and directly attributable support equipment.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Electricity supplied to receiver integration
 - Flow property / unit: Energy / kWh
 - Amount rule: sub-metered use or documented allocation from facility meter records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_integration_records`
 - Sources:
@@ -302,13 +318,15 @@ Record electricity used for mechanical and electrical integration and directly a
 
 Record adhesives, fasteners, labels, cleaning materials, and other material inputs consumed during mechanical and electrical integration.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Receiver integration consumables by declared material
 - Flow property / unit: Mass / kg
 - Amount rule: issued mass less documented return to stock for each consumable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_integration_records`
 - Sources: `iec-62474-2018`
@@ -325,13 +343,15 @@ Record adhesives, fasteners, labels, cleaning materials, and other material inpu
 
 Record the assembled unit transferred to programming and final functional/electrical testing.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Integrated externally vehicle-powered radio receiver unit
 - Flow property / unit: Mass / kg
 - Amount rule: measured integrated unit output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_integration_records`
 - Sources:
@@ -342,13 +362,15 @@ Record the assembled unit transferred to programming and final functional/electr
 
 Record damaged modules, enclosure parts, harnesses, fasteners, adhesive waste, and mixed scrap by measured mass and disposition.
 
+Source basis — per kg integrated unit output.
+
 - Selected flow: Receiver integration scrap by declared waste fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by material or waste code and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg integrated unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_unit_integration_records`
 - Sources:
@@ -365,13 +387,15 @@ Record damaged modules, enclosure parts, harnesses, fasteners, adhesive waste, a
 
 Record integrated units entering firmware loading, configuration, radio/function checks, and electrical testing.
 
+Source basis — per kg accepted tested unit output.
+
 - Selected flow: Integrated externally vehicle-powered radio receiver unit
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass of units entering configuration and test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted tested unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_test_records`
 - Sources:
@@ -380,13 +404,15 @@ Record integrated units entering firmware loading, configuration, radio/function
 
 Record electricity supplied to programming, radio-signal, display, amplifier, navigation/connectivity, burn-in where used, and final electrical tests, including attributable test equipment.
 
+Source basis — per kg accepted tested unit output.
+
 - Selected flow: Electricity supplied to receiver configuration and test
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or test-cycle-calculated electricity reconciled to test logs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted tested unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_configuration_test_records`
 - Sources: `iec-62087-6-2015`; `iso-16750-2-2023`
@@ -403,13 +429,15 @@ Record electricity supplied to programming, radio-signal, display, amplifier, na
 
 Record units that pass declared radio reception, combined-function, and external-power checks and are released to packaging.
 
+Source basis — per kg accepted tested unit output.
+
 - Selected flow: Accepted tested externally vehicle-powered radio receiver
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted tested unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_test_records`
 - Sources: `iec-62087-6-2015`; `iso-16750-2-2023`
@@ -418,13 +446,15 @@ Record units that pass declared radio reception, combined-function, and external
 
 Record failed units transferred to controlled rework without treating them as co-products or burden-free inputs.
 
+Source basis — per kg accepted tested unit output.
+
 - Selected flow: Vehicle receiver units routed to rework
 - Flow property / unit: Mass / kg
 - Amount rule: measured failed-unit mass transferred to rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted tested unit output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_configuration_test_records`
 - Sources:
@@ -448,7 +478,7 @@ Record failed units and recovered parts entering diagnosis, repair, cleaning, re
 - Amount rule: measured input mass by rework route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rework_waste_records`
@@ -463,7 +493,7 @@ Record electricity consumed by diagnosis, repair, cleaning, reprogramming, and r
 - Amount rule: sub-metered or cycle-calculated electricity reconciled to rework and repeat-test logs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rework_waste_records`
@@ -478,7 +508,7 @@ Record replacement parts, solder, cleaning agents, and other materials consumed 
 - Amount rule: issued mass less documented return to stock for each replacement part and consumable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rework_waste_records`
@@ -501,7 +531,7 @@ Record repaired units returned to the configuration-and-test process; retain all
 - Amount rule: measured repaired-unit mass returned to test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rework_waste_records`
@@ -518,7 +548,7 @@ Record unrecoverable electronic, metal, plastic, glass, cable, solder-bearing, p
 - Amount rule: measured dispatched waste mass by waste code and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rework_waste_records`
@@ -541,7 +571,7 @@ Record the accepted receiver and the exact harness and installation-accessory se
 - Amount rule: measured net delivered receiver mass, excluding separately reported packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_delivery_records`
@@ -556,7 +586,7 @@ Record cartons, trays, bags, protective films, labels, manuals, pallets, and oth
 - Amount rule: issued packaging mass less documented returns, normalized to packed accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_delivery_records`
@@ -574,12 +604,14 @@ Record cartons, trays, bags, protective films, labels, manuals, pallets, and oth
 
 This is the accepted net receiver output at the manufacturer's gate. It includes delivered harnesses and installation accessories declared as part of the unit and excludes separately reported distribution packaging.
 
+Output measurement — exactly 1 kg net accepted finished receiver output.
+
 - Selected flow: Radio broadcast receivers not capable of operating without an external source of power, of a kind used in motor vehicles `0d100766-4820-4747-aea0-1185a8c4383a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net accepted finished receiver output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -596,7 +628,7 @@ Record offcuts, damaged packaging, labels, and rejected manuals by material and 
 - Amount rule: measured packaging waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished receiver output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_delivery_records`
@@ -619,12 +651,12 @@ Record offcuts, damaged packaging, labels, and rejected manuals by material and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_incoming_component_records` | `incoming_component_control` | purchased and released components, harnesses, accessories, and incoming rejects | ERP receipts, supplier declarations, inventory movements, inspection and disposition records | supplier part id; description; component/function class; supplier; received mass; accepted mass; rejected mass; return-to-supplier mass; issue and return mass; IEC 62474 declaration reference; included-in-delivery flag | Reconcile receiving, inventory, inspection, and production-issue records by part and reporting period. | kg | each receipt and reporting-period reconciliation | declared representative manufacturing period | every included manufacturing site and supplier stream | Sum accepted and rejected masses by part; reconcile opening and closing stock; normalize to accepted net receiver output. | supplier material declarations, calibrated scales, ERP audit trail, inspection disposition records |
-| `cp_electronic_assembly_records` | `electronic_assembly` | assembly inputs, electricity, output, scrap, and direct emissions | material issue/return records, sub-meters, machine logs, output counts/masses, waste tickets, emission measurements or permit calculations | batch; line; board/part id; input mass; return mass; electricity; accepted output mass; scrap mass and code; pollutant and emitted mass; operating hours | Reconcile issued materials, meters, machine logs, accepted output, wastes, and quantified direct releases for each assembly route. | kg; kWh; pollutant-specific kg | per batch or shift, aggregated for the reporting period | declared representative manufacturing period | each electronic-assembly line under organizational control | Sum by technology route and site, subtract documented stock returns, and normalize to assembled electronics output and reference output. | meter records, calibration records, batch travelers, waste manifests, emission method records |
-| `cp_unit_integration_records` | `unit_integration` | functional modules, enclosure, combined-function parts, harnesses, accessories, energy, output, and scrap | variant bill of materials, issue/return records, meters, production travelers, output and waste records | variant id; standalone/integrated form; supported bands; display/amplifier/navigation/media/connectivity flags; part id; part mass; accessory flag; electricity; consumable mass; accepted output; scrap | Reconcile variant BOM and actual issues with metered energy, accepted integrated output, and scrap. | kg; kWh | per batch, aggregated for the reporting period | declared representative manufacturing period | each integration line and included site | Aggregate by variant and production route; normalize to integrated output, then production-mass weight for multi-variant datasets. | controlled BOM revision, issue/return records, calibrated scales, meter records, production release records |
-| `cp_configuration_test_records` | `configuration_and_test` | programming, function release, external-power modes, test energy, acceptance, and rework | firmware/configuration records, test-station logs, power measurements, meters, pass/fail and rework records | unit/variant id; firmware/configuration; supported bands; input voltage; current or power; mode; signal condition; audio load/output; display state; amplifier state; navigation/connectivity state; mode duration; test energy; accepted mass; failed mass; rework route | Capture automated or controlled test-station records and reconcile to accepted and failed units. | W; V; A; h; kWh; kg | each tested unit or statistically justified lot with reporting-period reconciliation | declared representative manufacturing period | each configuration and final-test station | Calculate mode power and test energy from recorded measurements; aggregate by variant and production mass; normalize manufacturing test energy to accepted output. | calibrated power analyzer or traceable DC measurement, test procedure revision, pass/fail logs, meter reconciliation |
-| `cp_rework_waste_records` | `rework_waste_handling` | rework inputs, replacement materials, energy, recovered units, and prepared wastes | rework tickets, material issues, meters, repeat-test logs, waste weights and manifests | failure code; unit mass; rework route; replacement part and mass; consumable mass; electricity; recovered unit mass; waste code; waste mass; destination and treatment | Track each rework route and waste fraction through closure; reconcile returned units to repeat testing and dispatched waste to manifests. | kg; kWh | each rework lot and waste shipment | declared representative manufacturing period | all included rework areas and waste preparation points | Sum inputs and outputs by route, retain burdens with accepted output, and normalize to reference output. | rework closure records, calibrated scales, meter records, repeat-test logs, signed waste manifests |
-| `cp_packaging_delivery_records` | `packaging_and_delivery` | net receiver, included accessories, packaging, packed output, and packaging waste | released BOM, packing specification, scales, packaging issue/return records, shipment and waste records | unit/variant id; receiver mass; harness/accessory id and mass; included-in-reference flag; packaging material and mass; delivery state; accepted packed quantity; packaging waste | Reconcile release, packing, shipment, and waste records and distinguish net reference mass from packaging. | kg | each packing specification and reporting-period reconciliation | declared representative manufacturing period | each included packing and dispatch site | Sum net receiver and included accessory mass separately from packaging; normalize packaging and packaging waste to 1 kg net accepted output. | calibrated scales, controlled packing specification, BOM release, shipment reconciliation, waste records |
+| `cp_incoming_component_records` | `incoming_component_control` | purchased and released components, harnesses, accessories, and incoming rejects | ERP receipts, supplier declarations, inventory movements, inspection and disposition records | supplier part id; description; component/function class; supplier; received mass; accepted mass; rejected mass; return-to-supplier mass; issue and return mass; IEC 62474 declaration reference; included-in-delivery flag | Reconcile receiving, inventory, inspection, and production-issue records by part and reporting period. Sum accepted and rejected masses by part; reconcile opening and closing stock; normalize to accepted net receiver output. | kg | each receipt and reporting-period reconciliation | declared representative manufacturing period | every included manufacturing site and supplier stream | per 1 kg reference flow | supplier material declarations, calibrated scales, ERP audit trail, inspection disposition records |
+| `cp_electronic_assembly_records` | `electronic_assembly` | assembly inputs, electricity, output, scrap, and direct emissions | material issue/return records, sub-meters, machine logs, output counts/masses, waste tickets, emission measurements or permit calculations | batch; line; board/part id; input mass; return mass; electricity; accepted output mass; scrap mass and code; pollutant and emitted mass; operating hours | Reconcile issued materials, meters, machine logs, accepted output, wastes, and quantified direct releases for each assembly route. Sum by technology route and site, subtract documented stock returns, and normalize to assembled electronics output and reference output. | kg; kWh; pollutant-specific kg | per batch or shift, aggregated for the reporting period | declared representative manufacturing period | each electronic-assembly line under organizational control | per 1 kg reference flow | meter records, calibration records, batch travelers, waste manifests, emission method records |
+| `cp_unit_integration_records` | `unit_integration` | functional modules, enclosure, combined-function parts, harnesses, accessories, energy, output, and scrap | variant bill of materials, issue/return records, meters, production travelers, output and waste records | variant id; standalone/integrated form; supported bands; display/amplifier/navigation/media/connectivity flags; part id; part mass; accessory flag; electricity; consumable mass; accepted output; scrap | Reconcile variant BOM and actual issues with metered energy, accepted integrated output, and scrap. Aggregate by variant and production route; normalize to integrated output, then production-mass weight for multi-variant datasets. | kg; kWh | per batch, aggregated for the reporting period | declared representative manufacturing period | each integration line and included site | per 1 kg reference flow | controlled BOM revision, issue/return records, calibrated scales, meter records, production release records |
+| `cp_configuration_test_records` | `configuration_and_test` | programming, function release, external-power modes, test energy, acceptance, and rework | firmware/configuration records, test-station logs, power measurements, meters, pass/fail and rework records | unit/variant id; firmware/configuration; supported bands; input voltage; current or power; mode; signal condition; audio load/output; display state; amplifier state; navigation/connectivity state; mode duration; test energy; accepted mass; failed mass; rework route | Capture automated or controlled test-station records and reconcile to accepted and failed units. Calculate mode power and test energy from recorded measurements; aggregate by variant and production mass; normalize manufacturing test energy to accepted output. | W; V; A; h; kWh; kg | each tested unit or statistically justified lot with reporting-period reconciliation | declared representative manufacturing period | each configuration and final-test station | per 1 kg reference flow | calibrated power analyzer or traceable DC measurement, test procedure revision, pass/fail logs, meter reconciliation |
+| `cp_rework_waste_records` | `rework_waste_handling` | rework inputs, replacement materials, energy, recovered units, and prepared wastes | rework tickets, material issues, meters, repeat-test logs, waste weights and manifests | failure code; unit mass; rework route; replacement part and mass; consumable mass; electricity; recovered unit mass; waste code; waste mass; destination and treatment | Track each rework route and waste fraction through closure; reconcile returned units to repeat testing and dispatched waste to manifests. Sum inputs and outputs by route, retain burdens with accepted output, and normalize to reference output. | kg; kWh | each rework lot and waste shipment | declared representative manufacturing period | all included rework areas and waste preparation points | per 1 kg reference flow | rework closure records, calibrated scales, meter records, repeat-test logs, signed waste manifests |
+| `cp_packaging_delivery_records` | `packaging_and_delivery` | net receiver, included accessories, packaging, packed output, and packaging waste | released BOM, packing specification, scales, packaging issue/return records, shipment and waste records | unit/variant id; receiver mass; harness/accessory id and mass; included-in-reference flag; packaging material and mass; delivery state; accepted packed quantity; packaging waste | Reconcile release, packing, shipment, and waste records and distinguish net reference mass from packaging. Sum net receiver and included accessory mass separately from packaging; normalize packaging and packaging waste to 1 kg net accepted output. | kg | each packing specification and reporting-period reconciliation | declared representative manufacturing period | each included packing and dispatch site | per 1 kg reference flow | calibrated scales, controlled packing specification, BOM release, shipment reconciliation, waste records |
 
 ### Calculation Rules
 
@@ -635,6 +667,7 @@ Record offcuts, damaged packaging, labels, and rejected manuals by material and 
 | `calc_variant_weighting` | multi-variant dataset | Weighted amount = sum of variant-specific normalized amount multiplied by variant accepted output mass, divided by total accepted output mass. | variant amounts; variant accepted masses; variant qualifiers | production-mass-weighted inventory and disclosed variant mix | `iso-14044-2006` |
 | `calc_mode_power` | operating, idle/standby, and automatic power-down modes | Prefer direct power measurement; otherwise power = time-aligned DC voltage × current. Report the measurement window, signal and functional state, load condition, and averaging rule for each mode. | voltage; current or direct power; time; radio band/signal; audio/display/amplifier/navigation/connectivity state | W by declared mode and variant | `iec-62087-6-2015`; `iso-16750-2-2023` |
 | `calc_mass_reconciliation` | each material process and reporting period | Imbalance = opening stock + receipts - closing stock - accepted outputs - documented returns - waste outputs. Investigate and disclose unresolved imbalance; do not force it to zero by changing measured flows. | stock, receipt, product, return, and waste masses | kg imbalance and reconciliation status | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

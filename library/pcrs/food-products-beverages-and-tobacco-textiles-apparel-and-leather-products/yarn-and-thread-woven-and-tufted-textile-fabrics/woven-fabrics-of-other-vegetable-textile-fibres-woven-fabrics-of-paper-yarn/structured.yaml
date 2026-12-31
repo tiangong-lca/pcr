@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of conforming woven fabric at the declared mill-gate state"
   how_well: "Meets the declared composition, weave construction, areal density, width, moisture basis, treatment state and quality specification"
   how_long_or_cycle: "One representative production period or campaign with all included operations on the same temporal basis"
-  reference_flow_link: "The final conforming output of the last included foreground process"
+  reference_flow_link: "reference_woven_fabric_output"
 system_boundary:
   rules:
     - rule_id: boundary_start_received_yarn
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use temporally and geographically representative upstream datasets for each purchased yarn, utility, chemical and packaging input, preserving the declared material identity"
   disclosure: "Declare yarn origin, integrated versus purchased operations, sizing, loom technology, wet operations, waste treatment, packaging, geography, period and any excluded operation"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Woven fabrics of other vegetable textile fibres, woven fabrics of paper yarn"
     uuid: "60d1ccca-cd64-48de-83c4-4ceec6af40a6"
@@ -136,14 +136,14 @@ process_inventory:
           name: "Other vegetable textile fibre yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this input only for the other-vegetable-fibre route and identify the single fibre species and yarn specification."
+          description: "Record this input only for the other-vegetable-fibre route and identify the single fibre species and yarn specification. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured net yarn issued to the production order"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_material_records
@@ -155,14 +155,14 @@ process_inventory:
           name: "Paper yarn"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this input only for the paper-yarn route and retain the supplier yarn grade and paper composition."
+          description: "Record this input only for the paper-yarn route and retain the supplier yarn grade and paper composition. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured net paper yarn issued to the production order"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_material_records
@@ -176,14 +176,14 @@ process_inventory:
           flow_ref:
             uuid: "09797370-6632-42aa-9d77-e9d41ff82c75"
           property_unit: "Mass / kg"
-          description: "Record modified starch when it is applied as the single sizing-chemical exchange; other sizing chemicals require their own atomic rows."
+          description: "Record modified starch when it is applied as the single sizing-chemical exchange; other sizing chemicals require their own atomic rows. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured modified starch charged to the sizing bath, net of documented recovered material returned to the same batch"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sizing_records
@@ -197,14 +197,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record supplied process water when sizing is performed at the foreground facility."
+          description: "Record supplied process water when sizing is performed at the foreground facility. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured process water supplied to sizing, excluding separately metered reused water that does not cross the foreground boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sizing_records
@@ -216,14 +216,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered medium-voltage electricity consumed by warping, sizing, looms, local humidification and directly attributable auxiliaries."
+          description: "Record metered medium-voltage electricity consumed by warping, sizing, looms, local humidification and directly attributable auxiliaries. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "metered electricity for the included equipment and production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_energy_records
@@ -237,14 +237,14 @@ process_inventory:
           flow_ref:
             uuid: "46e2b1e4-5a4e-4579-b6a2-65b03f9ce825"
           property_unit: "Volume / m3"
-          description: "Record delivered compressed air only when an air-jet loom or another included operation consumes it."
+          description: "Record delivered compressed air only when an air-jet loom or another included operation consumes it. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "metered compressed-air volume allocated to the applicable looms at the disclosed pressure basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_energy_records
@@ -264,14 +264,14 @@ process_inventory:
           flow_ref:
             uuid: "60d1ccca-cd64-48de-83c4-4ceec6af40a6"
           property_unit: "Mass / kg"
-          description: "Record inspected woven fabric before any included wet treatment or final packaging."
+          description: "Record inspected woven fabric before any included wet treatment or final packaging. Source basis — per production order or reporting-period output."
           amount:
             expression: "measured net mass of conforming and transferred woven fabric"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per production order or reporting-period output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_material_records
@@ -286,14 +286,14 @@ process_inventory:
           flow_ref:
             uuid: "33617934-f2c0-4016-bb14-264de8396a2c"
           property_unit: "Mass / kg"
-          description: "Record untreated wastewater transferred from warp sizing to on-site or off-site wastewater treatment."
+          description: "Record untreated wastewater transferred from warp sizing to on-site or off-site wastewater treatment. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured wastewater mass or measured volume converted using a documented density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sizing_records
@@ -305,14 +305,14 @@ process_inventory:
           name: "Yarn waste from weaving"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record loom waste, broken ends and unusable yarn removed from this process as one yarn-waste exchange."
+          description: "Record loom waste, broken ends and unusable yarn removed from this process as one yarn-waste exchange. Source basis — per kg woven fabric output from warp preparation and weaving."
           amount:
             expression: "measured yarn waste leaving the foreground process, separated from fabric offcuts"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg woven fabric output from warp preparation and weaving"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_weaving_material_records
@@ -332,14 +332,14 @@ process_inventory:
           flow_ref:
             uuid: "60d1ccca-cd64-48de-83c4-4ceec6af40a6"
           property_unit: "Mass / kg"
-          description: "Record the internal woven-fabric transfer on the same moisture basis as the upstream process output."
+          description: "Record the internal woven-fabric transfer on the same moisture basis as the upstream process output. Source basis — per kg treated woven fabric output."
           amount:
             expression: "measured mass transferred into the declared wet-treatment operation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_material_records
@@ -353,14 +353,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record supplied process water crossing the foreground boundary for the included wet operations."
+          description: "Record supplied process water crossing the foreground boundary for the included wet operations. Source basis — per kg treated woven fabric output."
           amount:
             expression: "measured supplied water, with recycled internal water reported separately in the water balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_material_records
@@ -374,14 +374,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Record industrial-grade sodium hydroxide only when it is charged to an included scouring, pH-control or comparable operation."
+          description: "Record industrial-grade sodium hydroxide only when it is charged to an included scouring, pH-control or comparable operation. Source basis — per kg treated woven fabric output."
           amount:
             expression: "measured as-received sodium hydroxide charged, with concentration disclosed"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_material_records
@@ -393,14 +393,14 @@ process_inventory:
           name: "Hydrogen peroxide solution"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the single hydrogen-peroxide solution exchange only when peroxide bleaching is included; disclose the as-received concentration."
+          description: "Record the single hydrogen-peroxide solution exchange only when peroxide bleaching is included; disclose the as-received concentration. Source basis — per kg treated woven fabric output."
           amount:
             expression: "measured as-received solution charged to the bleaching operation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_material_records
@@ -414,14 +414,14 @@ process_inventory:
           flow_ref:
             uuid: "293f9fd9-5182-4d35-8aa5-ce73d4f322b7"
           property_unit: "Mass / kg"
-          description: "Record imported industrial steam when it crosses the foreground boundary for heating, washing, drying or curing."
+          description: "Record imported industrial steam when it crosses the foreground boundary for heating, washing, drying or curing. Source basis — per kg treated woven fabric output."
           amount:
             expression: "metered delivered steam mass for the included wet-treatment operations"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_energy_records
@@ -433,14 +433,14 @@ process_inventory:
           name: "Electricity, medium voltage"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered medium-voltage electricity consumed by included wet-treatment and directly attributable auxiliary equipment."
+          description: "Record metered medium-voltage electricity consumed by included wet-treatment and directly attributable auxiliary equipment. Source basis — per kg treated woven fabric output."
           amount:
             expression: "metered electricity for the included wet-treatment equipment and production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_energy_records
@@ -460,14 +460,14 @@ process_inventory:
           flow_ref:
             uuid: "60d1ccca-cd64-48de-83c4-4ceec6af40a6"
           property_unit: "Mass / kg"
-          description: "Record the declared treated woven fabric after the included wet operations and before final inspection and packaging."
+          description: "Record the declared treated woven fabric after the included wet operations and before final inspection and packaging. Source basis — per production order or reporting-period output."
           amount:
             expression: "measured net mass of conforming treated woven fabric"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per production order or reporting-period output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_material_records
@@ -482,14 +482,14 @@ process_inventory:
           flow_ref:
             uuid: "48438fa9-4988-405c-ba44-646f134e2ecc"
           property_unit: "Mass / kg"
-          description: "Record wastewater from the included wet-treatment operations when it is transferred to water or wastewater treatment."
+          description: "Record wastewater from the included wet-treatment operations when it is transferred to water or wastewater treatment. Source basis — per kg treated woven fabric output."
           amount:
             expression: "measured wastewater mass or measured volume converted using a documented density"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg treated woven fabric output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_effluent_records
@@ -515,7 +515,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -534,7 +534,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -552,7 +552,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -570,7 +570,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -591,13 +591,13 @@ process_inventory:
           flow_ref:
             uuid: "60d1ccca-cd64-48de-83c4-4ceec6af40a6"
           property_unit: "Mass / kg"
-          description: "Record conforming mill-gate product on the declared moisture, treatment and packaging basis."
+          description: "Record conforming mill-gate product on the declared moisture, treatment and packaging basis. Output measurement — measured net conforming product mass used as the reference denominator."
           amount:
-            expression: "measured net conforming product mass used as the reference denominator"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -617,7 +617,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg reference woven fabric output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -656,96 +656,96 @@ dataset_production:
       flow_role: "other_vegetable_yarn_input; paper_yarn_input; woven_fabric_weaving_output; yarn_waste_output"
       record_type: "Weighing and production-order records"
       raw_fields: "flow identity; lot; opening mass; closing mass; issued mass; returned mass; output mass; waste mass; moisture basis"
-      collection_method: "Calibrated scales reconciled to production orders and inventory movements"
+      collection_method: "Calibrated scales reconciled to production orders and inventory movements. Sum same-basis records by row_id, then divide by conforming woven-fabric mass"
       unit: "kg"
       frequency: "Each lot or production order"
       temporal_coverage: "Full representative production period"
       site_scope: "All included warping and weaving lines"
-      aggregation_rule: "Sum same-basis records by row_id, then divide by conforming woven-fabric mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration records; lot traceability; stock reconciliation; signed production report"
     - protocol_id: cp_sizing_records
       process_id: "warp_prep_weaving"
       flow_role: "modified_starch_input; process_water_sizing_input; warp_sizing_wastewater_output"
       record_type: "Batch sheet and meter records"
       raw_fields: "batch id; chemical identity; concentration; chemical mass; supplied water; recovered water; wastewater volume or mass; density"
-      collection_method: "Reconcile batch recipes, dosing records and water or effluent meters"
+      collection_method: "Reconcile batch recipes, dosing records and water or effluent meters. Sum boundary-crossing inputs and outputs by row_id; prevent double counting of internal recovery"
       unit: "kg"
       frequency: "Each sizing batch"
       temporal_coverage: "Full representative production period"
       site_scope: "All included sizing lines"
-      aggregation_rule: "Sum boundary-crossing inputs and outputs by row_id; prevent double counting of internal recovery"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Dosing calibration; meter records; batch reconciliation; recovery log"
     - protocol_id: cp_weaving_energy_records
       process_id: "warp_prep_weaving"
       flow_role: "electricity_weaving_input; compressed_air_input"
       record_type: "Submeter and equipment-hour records"
       raw_fields: "meter id; opening reading; closing reading; loom group; operating hours; air pressure basis; production output"
-      collection_method: "Direct submeters preferred; documented engineering allocation only for shared meters"
+      collection_method: "Direct submeters preferred; documented engineering allocation only for shared meters. Sum meter deltas and allocate shared service only by documented causal driver"
       unit: "kWh; m3"
       frequency: "Each shift or meter interval"
       temporal_coverage: "Full representative production period"
       site_scope: "All included warping, sizing and weaving equipment"
-      aggregation_rule: "Sum meter deltas and allocate shared service only by documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; utility reconciliation; loom log; allocation worksheet"
     - protocol_id: cp_wet_material_records
       process_id: "wet_treatment"
       flow_role: "woven_fabric_wet_input; process_water_wet_input; sodium_hydroxide_wet_input; hydrogen_peroxide_wet_input; woven_fabric_wet_output"
       record_type: "Batch, dosing, meter and weighing records"
       raw_fields: "batch id; fabric mass; moisture basis; chemical identity; concentration; charged mass; water meter readings; output mass"
-      collection_method: "Reconcile process recipe, automated dosing, meters and fabric weights for each batch"
+      collection_method: "Reconcile process recipe, automated dosing, meters and fabric weights for each batch. Sum each atomic exchange by row_id and normalize to conforming treated-fabric mass"
       unit: "kg"
       frequency: "Each wet-treatment batch"
       temporal_coverage: "Full representative production period"
       site_scope: "All included wet-treatment lines"
-      aggregation_rule: "Sum each atomic exchange by row_id and normalize to conforming treated-fabric mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Batch sheet; dosing calibration; water balance; fabric weight record"
     - protocol_id: cp_wet_energy_records
       process_id: "wet_treatment"
       flow_role: "steam_wet_input; electricity_wet_input"
       record_type: "Utility meter records"
       raw_fields: "meter id; opening reading; closing reading; batch id; process time; treated output"
-      collection_method: "Direct utility meters preferred; shared use allocated by documented causal driver"
+      collection_method: "Direct utility meters preferred; shared use allocated by documented causal driver. Sum meter deltas and normalize to treated-fabric mass"
       unit: "kg; kWh"
       frequency: "Each batch or meter interval"
       temporal_coverage: "Full representative production period"
       site_scope: "All included wet-treatment equipment"
-      aggregation_rule: "Sum meter deltas and normalize to treated-fabric mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; boiler or supplier statement; batch log"
     - protocol_id: cp_wet_effluent_records
       process_id: "wet_treatment"
       flow_role: "textile_wastewater_output"
       record_type: "Effluent meter and treatment-transfer records"
       raw_fields: "discharge point; volume or mass; density; pH; temperature; treatment destination; sampling time"
-      collection_method: "Meter the relevant stream at the process or treatment boundary and retain treatment-transfer evidence"
+      collection_method: "Meter the relevant stream at the process or treatment boundary and retain treatment-transfer evidence. Sum the single wastewater stream after preventing overlap with internal reuse"
       unit: "kg"
       frequency: "Each discharge interval or batch"
       temporal_coverage: "Full representative production period"
       site_scope: "Every included wet-treatment discharge point"
-      aggregation_rule: "Sum the single wastewater stream after preventing overlap with internal reuse"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; water balance; laboratory and transfer records"
     - protocol_id: cp_packaging_records
       process_id: "inspection_packaging"
       flow_role: "paperboard_core_input; polyethylene_film_input; electricity_pack_input; fabric_offcuts_output"
       record_type: "Packaging issue, meter and waste records"
       raw_fields: "packaging identity; issued mass; returned mass; product order; electricity readings; offcut mass"
-      collection_method: "Reconcile packaging stock, equipment meters and waste weights to released product"
+      collection_method: "Reconcile packaging stock, equipment meters and waste weights to released product. Sum net packaging issue, metered energy and measured offcuts; normalize to reference product mass"
       unit: "kg; kWh"
       frequency: "Each production order or shift"
       temporal_coverage: "Full representative production period"
       site_scope: "All included inspection and packing stations"
-      aggregation_rule: "Sum net packaging issue, metered energy and measured offcuts; normalize to reference product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Stock reconciliation; scale and meter calibration; waste ticket"
     - protocol_id: cp_final_product_records
       process_id: "inspection_packaging"
       flow_role: "woven_fabric_pack_input; reference_woven_fabric_output"
       record_type: "Quality-release and weighing records"
       raw_fields: "roll id; route; composition; width; areal density; moisture basis; treatment state; gross mass; packaging mass; net mass; conformity status"
-      collection_method: "Weigh released rolls and retain quality inspection and packaging deductions"
+      collection_method: "Weigh released rolls and retain quality inspection and packaging deductions. Sum net conforming mass only; exclude rejected output and excluded packaging"
       unit: "kg"
       frequency: "Each released roll or lot"
       temporal_coverage: "Full representative production period"
       site_scope: "All conforming product leaving the declared mill gate"
-      aggregation_rule: "Sum net conforming mass only; exclude rejected output and excluded packaging"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration record; release certificate; roll traceability; rejection log"
   calculation_rules:
     - id: calc_reference_normalization
@@ -793,6 +793,15 @@ dataset_production:
       output: "mass reconciliation and unexplained difference"
       source_ids:
         - eu-2022-2508-textiles-bat
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "Reference product and yarn input"
@@ -891,19 +900,19 @@ data_sources:
     used_for: "Reference flow property interpretation and Mass/kg reference-unit relationship"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:4efa21d7db40c1ec8b42660bc8f37ece59005f80b550f01f46900bdeab4ea82c"
+  source_sha256: "sha256:7d83db620462657cbaebbf4b9e0aecd6f66cd0b933fec0184476aa5861dae59a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5370"
+    - unit_id: "normative_5419"
       family: "system_boundary"
       span:
         start:
-          offset: 5370
-          line: 60
+          offset: 5419
+          line: 62
           column: 1
         end:
-          offset: 8036
-          line: 81
+          offset: 8085
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased or transferred other-vegetable-fibre yarn or paper yarn received at the weaving mill |\n| starting_condition_role | Upstream product input; fibre preparation and yarn manufacture are represented by supplier-specific or secondary upstream datasets |\n| product_classification_scope | CPC 3.0 code 26590 only, with route qualifiers separating other vegetable textile-fibre fabric from paper-yarn fabric |\n| recursive_input_rule | A same-category woven-fabric input is recorded as an upstream product flow and linked to a separate dataset; its production is not recursively reproduced inside this foreground system |\n| upstream_dataset_requirement | Use temporally and geographically representative upstream datasets for each purchased yarn, utility, chemical and packaging input, preserving the declared material identity |\n| disclosure | Declare yarn origin, integrated versus purchased operations, sizing, loom technology, wet operations, waste treatment, packaging, geography, period and any excluded operation |\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `boundary_start_received_yarn` | Foreground starting boundary | Start at receipt of the declared other-vegetable-fibre yarn or paper yarn; include upstream fibre and yarn burdens through linked datasets, not as unreported cut-offs. | `un-cpc-3-0-26590`; `jrc-textiles-bref-2023` |\n| `boundary_weaving_core` | Warp preparation and weaving | Include warp preparation, sizing when used, loom operation, on-site compressed air and humidification where applicable, material losses, internal transfers and waste generated by fabric production. | `eu-2022-2508-textiles-bat` |\n| `boundary_conditional_wet` | In-house wet treatment | Include desizing, washing, scouring, bleaching or comparable wet treatment only when performed before the declared product leaves the mill; record water, energy, each chemical and each wastewater stream as separate exchanges. | `eu-2022-2508-textiles-bat`; `jrc-textiles-bref-2023` |\n| `boundary_end_mill_gate` | Foreground ending boundary | End after inspection and the declared packaging operation with conforming woven fabric ready to leave the mill; exclude distribution, use and end of life. | `un-cpc-3-0-26590` |\n| `boundary_actual_emissions` | Direct releases and wastes | Add one atomic inventory row for every relevant direct emission and waste identified by the site input-output inventory, permit, monitoring plan or treatment record; do not substitute a grouped pollutant or waste label. | `eu-2022-2508-textiles-bat` |\n\n"
       headings:
@@ -922,12 +931,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5370
-              line: 60
+              offset: 5419
+              line: 62
               column: 1
             end:
-              offset: 5391
-              line: 60
+              offset: 5440
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -942,16 +951,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26544"
+    - unit_id: "normative_27242"
       family: "allocation"
       span:
         start:
-          offset: 26544
-          line: 490
+          offset: 27242
+          line: 528
           column: 1
         end:
-          offset: 27790
-          line: 499
+          offset: 28488
+          line: 537
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Shared foreground operations | Avoid allocation by separate metering, subdivision, production-order records or another demonstrated causal separation wherever practicable. | `iso-14044-2006` |\n| `allocation_physical` | Unavoidable sharing among woven-fabric products | When subdivision is not practicable, use a documented physical relationship that reflects how material and energy demands change, such as machine time, loom picks or treated mass, and apply it consistently. | `iso-14044-2006` |\n| `allocation_economic_fallback` | Shared burdens without a defensible physical relationship | Use economic allocation only as a documented fallback; retain price period, currency, product quantities and a sensitivity result. | `iso-14044-2006` |\n| `allocation_recycling_and_waste` | Recovered sizing material, yarn waste, offcuts and wastewater treatment | Report recovered internal material as an internal loop without subtracting more than the measured input; model exported waste or recovered material as an output and disclose any credit or burden convention. | `iso-14044-2006`; `eu-2022-2508-textiles-bat` |\n\n"
       headings:
@@ -970,12 +979,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26544
-              line: 490
+              offset: 27242
+              line: 528
               column: 1
             end:
-              offset: 26584
-              line: 490
+              offset: 27282
+              line: 528
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -990,16 +999,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36636"
+    - unit_id: "normative_38073"
       family: "validation"
       span:
         start:
-          offset: 36636
-          line: 534
+          offset: 38073
+          line: 573
           column: 1
         end:
-          offset: 38898
-          line: 547
+          offset: 40335
+          line: 586
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | Sources |\n| --- | --- | --- | --- |\n| `validate_identity_scope` | Product identity | Fail validation if CPC 26590, yarn route, fibre or paper-yarn identity, weave construction, mass fractions, treatment state or excluded-category check is missing. | `un-cpc-3-0-26590` |\n| `validate_reference_mass` | Reference flow | Require exactly 1 kg of the verified CPC 26590 Product flow with Mass as the reference property and kg as the reference unit; packaging and moisture basis shall be explicit. | `jrc-ilcd-flow-format-1-1` |\n| `validate_process_route` | Process map | Require `warp_prep_weaving` and `inspection_packaging`; require `wet_treatment` only when the declared product state includes an in-house wet operation, and reject undeclared route extensions. | `jrc-textiles-bref-2023`; `eu-2022-2508-textiles-bat` |\n| `validate_atomic_inventory` | Process inventory | Require one physical or chemical exchange per row_id, exact row order and bilingual UUID alignment; reject grouped utilities, chemicals, packaging, wastes or emissions. | `eu-2022-2508-textiles-bat` |\n| `validate_records_and_period` | Foreground amounts | Require each non-not-applicable row to link to a collection protocol and retain measurement, temporal coverage, site scope and quality evidence for the same production period. | `eu-2022-2508-textiles-bat` |\n| `validate_mass_and_water_balance` | Material and water reconciliation | Require documented mass reconciliation for each included process and a water balance when sizing or wet treatment is included; investigate unexplained differences rather than forcing a balance. | `eu-2022-2508-textiles-bat` |\n| `validate_allocation` | Shared operations | Require evidence that subdivision or direct measurement was attempted, the chosen driver has a causal or otherwise documented basis, and any economic fallback includes sensitivity information. | `iso-14044-2006` |\n| `validate_direct_releases` | Wastes and emissions | Require the site input-output inventory, permit and monitoring records to be checked for relevant wastes and direct releases; each included item shall be represented by its own exchange and treatment or receiving compartment. | `eu-2022-2508-textiles-bat` |\n\n"
       headings:
@@ -1018,12 +1027,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36636
-              line: 534
+              offset: 38073
+              line: 573
               column: 1
             end:
-              offset: 36658
-              line: 534
+              offset: 38095
+              line: 573
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1042,272 +1051,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_start_received_yarn"
       identity_kind: "explicit"
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
-          offset: 6574
-          line: 75
+          offset: 6623
+          line: 77
           column: 1
         end:
-          offset: 6856
-          line: 75
+          offset: 6905
+          line: 77
           column: 283
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_weaving_core"
       identity_kind: "explicit"
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
-          offset: 6857
-          line: 76
+          offset: 6906
+          line: 78
           column: 1
         end:
-          offset: 7145
-          line: 76
+          offset: 7194
+          line: 78
           column: 289
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_conditional_wet"
       identity_kind: "explicit"
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
-          offset: 7146
-          line: 77
+          offset: 7195
+          line: 79
           column: 1
         end:
-          offset: 7485
-          line: 77
+          offset: 7534
+          line: 79
           column: 340
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_end_mill_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
-          offset: 7486
-          line: 78
+          offset: 7535
+          line: 80
           column: 1
         end:
-          offset: 7721
-          line: 78
+          offset: 7770
+          line: 80
           column: 236
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_actual_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
-          offset: 7722
-          line: 79
+          offset: 7771
+          line: 81
           column: 1
         end:
-          offset: 8034
-          line: 79
+          offset: 8083
+          line: 81
           column: 313
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_26544"
+      unit_id: "normative_27242"
       source_span:
         start:
-          offset: 26654
-          line: 494
+          offset: 27352
+          line: 532
           column: 1
         end:
-          offset: 26869
-          line: 494
+          offset: 27567
+          line: 532
           column: 216
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_26544"
+      unit_id: "normative_27242"
       source_span:
         start:
-          offset: 26870
-          line: 495
+          offset: 27568
+          line: 533
           column: 1
         end:
-          offset: 27173
-          line: 495
+          offset: 27871
+          line: 533
           column: 304
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_26544"
+      unit_id: "normative_27242"
       source_span:
         start:
-          offset: 27174
-          line: 496
+          offset: 27872
+          line: 534
           column: 1
         end:
-          offset: 27420
-          line: 496
+          offset: 28118
+          line: 534
           column: 247
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recycling_and_waste"
       identity_kind: "explicit"
-      unit_id: "normative_26544"
+      unit_id: "normative_27242"
       source_span:
         start:
-          offset: 27421
-          line: 497
+          offset: 28119
+          line: 535
           column: 1
         end:
-          offset: 27788
-          line: 497
+          offset: 28486
+          line: 535
           column: 368
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity_scope"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 36728
-          line: 538
+          offset: 38165
+          line: 577
           column: 1
         end:
-          offset: 36962
-          line: 538
+          offset: 38399
+          line: 577
           column: 235
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 36963
-          line: 539
+          offset: 38400
+          line: 578
           column: 1
         end:
-          offset: 37214
-          line: 539
+          offset: 38651
+          line: 578
           column: 252
     - pointer: "/validation_rules/2"
       rule_id: "validate_process_route"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 37215
-          line: 540
+          offset: 38652
+          line: 579
           column: 1
         end:
-          offset: 37508
-          line: 540
+          offset: 38945
+          line: 579
           column: 294
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 37509
-          line: 541
+          offset: 38946
+          line: 580
           column: 1
         end:
-          offset: 37761
-          line: 541
+          offset: 39198
+          line: 580
           column: 253
     - pointer: "/validation_rules/4"
       rule_id: "validate_records_and_period"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 37762
-          line: 542
+          offset: 39199
+          line: 581
           column: 1
         end:
-          offset: 38024
-          line: 542
+          offset: 39461
+          line: 581
           column: 263
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_and_water_balance"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 38025
-          line: 543
+          offset: 39462
+          line: 582
           column: 1
         end:
-          offset: 38324
-          line: 543
+          offset: 39761
+          line: 582
           column: 300
     - pointer: "/validation_rules/6"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 38325
-          line: 544
+          offset: 39762
+          line: 583
           column: 1
         end:
-          offset: 38584
-          line: 544
+          offset: 40021
+          line: 583
           column: 260
     - pointer: "/validation_rules/7"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 38585
-          line: 545
+          offset: 40022
+          line: 584
           column: 1
         end:
-          offset: 38896
-          line: 545
+          offset: 40333
+          line: 584
           column: 312
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5370"
-      source_span:
-        start:
-          offset: 5370
-          line: 60
-          column: 1
-        end:
-          offset: 5391
-          line: 60
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5370"
+      unit_id: "normative_5419"
       source_span:
         start:
           offset: 5419
-          line: 64
+          line: 62
           column: 1
         end:
-          offset: 6504
-          line: 71
+          offset: 5440
+          line: 62
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_5419"
+      source_span:
+        start:
+          offset: 5468
+          line: 66
+          column: 1
+        end:
+          offset: 6553
+          line: 73
           column: 192
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26544"
+      unit_id: "normative_27242"
       source_span:
         start:
-          offset: 26544
-          line: 490
+          offset: 27242
+          line: 528
           column: 1
         end:
-          offset: 26584
-          line: 490
+          offset: 27282
+          line: 528
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36636"
+      unit_id: "normative_38073"
       source_span:
         start:
-          offset: 36636
-          line: 534
+          offset: 38073
+          line: 573
           column: 1
         end:
-          offset: 36658
-          line: 534
+          offset: 38095
+          line: 573
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1316,5 +1325,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:4efa21d7db40c1ec8b42660bc8f37ece59005f80b550f01f46900bdeab4ea82c"
-  generated_content_sha256: "sha256:4564ec5dbe5c1b8405ae3b5bdf1ef401cfe3fcf53686ebabd641ed621041ad3b"
+    sha256: "sha256:7d83db620462657cbaebbf4b9e0aecd6f66cd0b933fec0184476aa5861dae59a"
+  generated_content_sha256: "sha256:67902d32c69ece1465dfce2aa23906b05376c972f8ed633729d0ea695b56db77"

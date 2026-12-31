@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net accepted card, excluding detachable packaging, separately supplied cables, spares, and accessories"
   how_well: "Meets the declared electrical, functional, thermal, host-interface, connector, firmware, and factory acceptance specification for the named card configuration"
   how_long_or_cycle: "One defined production lot or reporting year at the factory gate; no use-life claim is included in this cradle-to-gate reference flow"
-  reference_flow_link: "The quantitative reference is the exact Tiangong CPC 3.0 45281 product flow stated below"
+  reference_flow_link: "reference_card_output"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -59,7 +59,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Prefer supplier- and technology-specific datasets for semiconductor packages, PCB, memory, thermal assemblies and connectors; disclose any fallback separately by layer"
   disclosure: "Declare organizational control, cut-offs, geography, technology, reporting period, yields, allocation, excluded packaging and unresolved flow identities"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "— Sound, video, network and similar cards for automatic data processing machines"
     uuid: "cc906112-5ebd-437c-b701-88faeeac2f81"
@@ -204,7 +204,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -225,7 +225,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -245,7 +245,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -265,7 +265,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -285,7 +285,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -305,7 +305,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -326,7 +326,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted net card mass"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -343,14 +343,14 @@ process_inventory:
           name: "Internal intermediate kitted component set"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the verified component layers to printed-board and final assembly without treating the kit as an external co-product."
+          description: "Transfer the verified component layers to printed-board and final assembly without treating the kit as an external co-product. Source basis — Accepted net card mass."
           amount:
             expression: "Sum of issued component-layer masses after receiving rejects"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Accepted net card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_product_specific_bom
@@ -370,14 +370,14 @@ process_inventory:
           name: "Site- and technology-specific material, chemical, water and utility flows selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass, volume, or energy / kg, m3, kWh, or MJ"
-          description: "When this conditional foreground process applies, record laminates, copper, films, masks, finishes, plating and etching chemicals, cleaning agents, water and each energy carrier separately for the controlled line."
+          description: "When this conditional foreground process applies, record laminates, copper, films, masks, finishes, plating and etching chemicals, cleaning agents, water and each energy carrier separately for the controlled line. Source basis — Accepted bare PCB mass issued to card assembly."
           amount:
             expression: "Metered, purchased-and-issued, or stock-balanced amounts allocated to the declared board family"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted bare PCB mass issued to card assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_materials_water
@@ -391,14 +391,14 @@ process_inventory:
           name: "Site-specific waste and wastewater flows selected by composition and destination"
           flow_type: "waste"
           property_unit: "Mass or volume / kg or m3"
-          description: "Keep solid board scrap, spent process materials, treatment residues and wastewater distinct by treatment route."
+          description: "Keep solid board scrap, spent process materials, treatment residues and wastewater distinct by treatment route. Source basis — Accepted bare PCB mass issued to card assembly."
           amount:
             expression: "Weighed, metered, or treatment-record amount reconciled to the controlled fabrication line"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted bare PCB mass issued to card assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -411,14 +411,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows selected during dataset construction"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured direct releases to air and water after site treatment by named substance and receiving compartment; never infer them from purchased chemical mass alone."
+          description: "Record measured direct releases to air and water after site treatment by named substance and receiving compartment; never infer them from purchased chemical mass alone. Source basis — Accepted bare PCB mass issued to card assembly."
           amount:
             expression: "Site monitoring or compliant engineering calculation for the reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted bare PCB mass issued to card assembly"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_emissions
@@ -432,14 +432,14 @@ process_inventory:
           name: "Internal accepted bare PCB for the declared card configuration"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer only inspected bare boards meeting the declared design and finish specification to assembly."
+          description: "Transfer only inspected bare boards meeting the declared design and finish specification to assembly. Source basis — Process output."
           amount:
             expression: "Measured accepted dry mass after fabrication yield losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -459,14 +459,14 @@ process_inventory:
           name: "Site- and technology-specific semiconductor material, chemical, water and utility flows selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass, volume, or energy / compatible recorded unit"
-          description: "When this conditional foreground process applies, record wafers or dies, substrates, leadframes, encapsulants, bonding materials, process gases and chemicals, ultrapure water, and each utility separately for the controlled technology route."
+          description: "When this conditional foreground process applies, record wafers or dies, substrates, leadframes, encapsulants, bonding materials, process gases and chemicals, ultrapure water, and each utility separately for the controlled technology route. Source basis — Accepted package mass or count issued to card assembly, reconciled to mass."
           amount:
             expression: "Metered or production-accounted amounts allocated to the declared die/package family using documented tool and yield records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted package mass or count issued to card assembly, reconciled to mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_materials_water
@@ -480,14 +480,14 @@ process_inventory:
           name: "Site-specific waste flows selected by composition and destination"
           flow_type: "waste"
           property_unit: "Mass or volume / compatible recorded unit"
-          description: "Record rejected wafers, dies and packages, spent chemicals, abatement residues and wastewater separately by treatment route."
+          description: "Record rejected wafers, dies and packages, spent chemicals, abatement residues and wastewater separately by treatment route. Source basis — Accepted package mass or count issued to card assembly, reconciled to mass."
           amount:
             expression: "Production and treatment records reconciled to controlled fabrication yields"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted package mass or count issued to card assembly, reconciled to mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -500,14 +500,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows selected during dataset construction"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured releases after abatement by substance and compartment, including any process-gas destruction basis; do not derive releases solely from purchases."
+          description: "Record measured releases after abatement by substance and compartment, including any process-gas destruction basis; do not derive releases solely from purchases. Source basis — Accepted package mass or count issued to card assembly, reconciled to mass."
           amount:
             expression: "Site monitoring or documented engineering calculation for the reporting period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted package mass or count issued to card assembly, reconciled to mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_emissions
@@ -521,14 +521,14 @@ process_inventory:
           name: "Internal accepted semiconductor packages for the declared card configuration"
           flow_type: "product"
           property_unit: "Mass / kg; retain count"
-          description: "Transfer tested packages by model and package technology to card assembly."
+          description: "Transfer tested packages by model and package technology to card assembly. Source basis — Process output."
           amount:
             expression: "Accepted package mass after fabrication and test yield losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -548,14 +548,14 @@ process_inventory:
           name: "Kitted component layers or controlled-fabrication intermediate outputs"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Issue the separately recorded primary chip/package, PCB, memory and support-component layers to the exact board configuration."
+          description: "Issue the separately recorded primary chip/package, PCB, memory and support-component layers to the exact board configuration. Source basis — Accepted assembled PCBA mass."
           amount:
             expression: "Lot-specific issued mass including attributable placement and assembly losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Accepted assembled PCBA mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_specific_bom
@@ -568,14 +568,14 @@ process_inventory:
           name: "Site-specific assembly material and utility flows selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass or energy / kg, kWh, or MJ"
-          description: "Record solder alloy or paste, flux, adhesives, cleaners, conformal coating and electricity separately for printing, placement, reflow, selective or wave soldering, cleaning, coating and inspection."
+          description: "Record solder alloy or paste, flux, adhesives, cleaners, conformal coating and electricity separately for printing, placement, reflow, selective or wave soldering, cleaning, coating and inspection. Source basis — Accepted assembled PCBA mass."
           amount:
             expression: "Issued material and metered energy allocated to the declared assembly route and accepted output"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted assembled PCBA mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_materials_water
@@ -589,14 +589,14 @@ process_inventory:
           name: "Site-specific assembly waste flows selected by material and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected boards and components, solder dross, spent wipes, masks, cleaners and coating wastes separately from rework that remains inside the system."
+          description: "Record rejected boards and components, solder dross, spent wipes, masks, cleaners and coating wastes separately from rework that remains inside the system. Source basis — Accepted assembled PCBA mass."
           amount:
             expression: "Weighed or documented waste generated for the reporting period after accounting for successful internal rework"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted assembled PCBA mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -610,14 +610,14 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows selected during dataset construction"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record measured or permitted releases from soldering, cleaning and coating by substance and compartment where they occur."
+          description: "Record measured or permitted releases from soldering, cleaning and coating by substance and compartment where they occur. Source basis — Accepted assembled PCBA mass."
           amount:
             expression: "Site monitoring or documented engineering calculation, net of captured waste sent to treatment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted assembled PCBA mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_emissions
@@ -631,14 +631,14 @@ process_inventory:
           name: "Internal accepted assembled PCBA"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer inspected PCB assemblies to final mechanical integration."
+          description: "Transfer inspected PCB assemblies to final mechanical integration. Source basis — Process output."
           amount:
             expression: "Measured accepted mass after assembly rejects and unrecoverable losses"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -658,14 +658,14 @@ process_inventory:
           name: "Internal accepted PCBA and supplier-specific final assembly components"
           flow_type: "product"
           property_unit: "Mass / kg; retain component count"
-          description: "Combine the accepted PCBA with separately measured cooling, thermal-interface, bracket, housing, external-interface and included-module layers."
+          description: "Combine the accepted PCBA with separately measured cooling, thermal-interface, bracket, housing, external-interface and included-module layers. Source basis — Mechanically complete card mass."
           amount:
             expression: "Lot-specific issued mass for the declared final configuration"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Mechanically complete card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_specific_bom
@@ -678,14 +678,14 @@ process_inventory:
           name: "Site-specific utility and consumable flows selected during dataset construction"
           flow_type: "product"
           property_unit: "Mass or energy / kg, kWh, or MJ"
-          description: "Record electricity, fasteners, adhesives, thermal-interface material and other consumables not already included in purchased subassemblies."
+          description: "Record electricity, fasteners, adhesives, thermal-interface material and other consumables not already included in purchased subassemblies. Source basis — Mechanically complete card mass."
           amount:
             expression: "Metered or issued amount allocated to accepted mechanically complete cards"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Mechanically complete card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_materials_water
@@ -698,14 +698,14 @@ process_inventory:
           name: "Site-specific waste flows selected by material and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination."
+          description: "Record rejected cooling parts, brackets, connectors, modules, fasteners, liners and other assembly residues by destination. Source basis — Mechanically complete card mass."
           amount:
             expression: "Weighed or documented waste after recoverable parts and rework are accounted for"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Mechanically complete card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -721,14 +721,14 @@ process_inventory:
           name: "Internal mechanically complete card"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the assembled configuration to firmware loading and acceptance testing."
+          description: "Transfer the assembled configuration to firmware loading and acceptance testing. Source basis — Process output."
           amount:
             expression: "Measured mass of completed configurations issued to test"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_specific_bom
@@ -748,14 +748,14 @@ process_inventory:
           name: "Internal mechanically complete cards and site-specific electricity flow"
           flow_type: "product"
           property_unit: "Mass and energy / kg and kWh"
-          description: "Record cards entering test, firmware or configuration image, electricity for test equipment and any consumed test media. Test time alone is not energy."
+          description: "Record cards entering test, firmware or configuration image, electricity for test equipment and any consumed test media. Test time alone is not energy. Source basis — Accepted finished card mass."
           amount:
             expression: "Tested card mass and metered test energy allocated by measured test duration and equipment load where direct metering is unavailable"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Accepted finished card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_test_acceptance
@@ -769,14 +769,14 @@ process_inventory:
           name: "Site-specific rejected-card or component waste flow selected by material and destination"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory."
+          description: "Record only units and components that leave internal rework as waste; reworked cards remain internal and their extra energy and materials stay in the process inventory. Source basis — Accepted finished card mass."
           amount:
             expression: "Weighed unrecoverable rejects after rework disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Accepted finished card mass"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_yield_waste_rework
@@ -792,14 +792,14 @@ process_inventory:
           name: "Exact finished-card configuration prior to detachable packaging"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Release only cards that meet the declared electrical, functional, thermal, host-interface, connector, firmware and acceptance specification."
+          description: "Release only cards that meet the declared electrical, functional, thermal, host-interface, connector, firmware and acceptance specification. Source basis — Process output."
           amount:
             expression: "Measured accepted net mass after test and final disposition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Process output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_reference_identity_mass
@@ -825,7 +825,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Net accepted card mass at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -845,7 +845,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Net accepted card mass at factory gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -863,14 +863,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "cc906112-5ebd-437c-b701-88faeeac2f81"
-          property_unit: "93a60a56-a3c8-11da-a746-0800200b9a66 Mass / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "The output is the exact CPC 3.0 45281 Tiangong product flow and carries all required card-specific qualifiers."
+          property_unit: "93a60a56-a3c8-11da-a746-0800200b9a66 Mass / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "The output is the exact CPC 3.0 45281 Tiangong product flow and carries all required card-specific qualifiers. Output measurement — Fixed normalization output of 1 kg net accepted card; detachable packaging and separately supplied accessories are excluded from output mass."
           amount:
-            expression: "Fixed normalization output of 1 kg net accepted card; detachable packaging and separately supplied accessories are excluded from output mass"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "Reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -926,24 +926,24 @@ dataset_production:
       flow_role: "Accepted reference product"
       record_type: "Scale and acceptance records"
       raw_fields: "configuration_id, serial_or_lot, gross_card_mass, detachable_items_mass, net_card_mass, acceptance_status"
-      collection_method: "Calibrated weighing linked to final acceptance"
+      collection_method: "Calibrated weighing linked to final acceptance. Sum accepted net mass only; report sampling expansion"
       unit: "kg"
       frequency: "Each lot or statistically justified sample"
       temporal_coverage: "Same reporting period"
       site_scope: "Each manufacturing site"
-      aggregation_rule: "Sum accepted net mass only; report sampling expansion"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration record, sample plan, acceptance log"
     - protocol_id: cp_product_specific_bom
       process_id: "component_receipt_and_kitting_all_assembly_processes"
       flow_role: "Required component layers"
       record_type: "Engineering BOM and mass roll-up"
       raw_fields: "part_number, revision, layer, quantity, measured_or_declared_mass, unit, source, effective_date"
-      collection_method: "Freeze the exact BOM revision and reconcile to measured card mass"
+      collection_method: "Freeze the exact BOM revision and reconcile to measured card mass. Aggregate only within the six required layers plus disclosed support groups"
       unit: "kg plus count"
       frequency: "Each configuration or engineering change"
       temporal_coverage: "Effective production period"
       site_scope: "Each product and site"
-      aggregation_rule: "Aggregate only within the six required layers plus disclosed support groups"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved BOM, change record, mass reconciliation"
     - protocol_id: cp_supplier_layer_data
       process_id: "component_receipt_and_kitting"
@@ -974,60 +974,60 @@ dataset_production:
       flow_role: "Consumables and water"
       record_type: "Purchase, issue, return, recovery and stock records"
       raw_fields: "material_id, composition, opening_stock, purchases, issues, returns, recovery, closing_stock, process"
-      collection_method: "Stock-balance each named material and assign to process"
+      collection_method: "Stock-balance each named material and assign to process. Opening plus purchases minus closing, returns and transfers"
       unit: "kg, m3, or native unit"
       frequency: "Batch or monthly"
       temporal_coverage: "Full reporting period"
       site_scope: "Each controlled site/process"
-      aggregation_rule: "Opening plus purchases minus closing, returns and transfers"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Inventory ledger, issue tickets, composition record"
     - protocol_id: cp_water_emissions
       process_id: "controlled_fabrication_and_assembly"
       flow_role: "Water and direct releases"
       record_type: "Metering, monitoring and permit records"
       raw_fields: "source_or_substance, quantity, unit, compartment, treatment, sampling_method, detection_limit, period"
-      collection_method: "Measure intake/discharge and direct releases; use documented compliant calculation where monitoring is unavailable"
+      collection_method: "Measure intake/discharge and direct releases; use documented compliant calculation where monitoring is unavailable. Sum by substance, compartment and treatment; handle non-detects explicitly"
       unit: "m3, kg"
       frequency: "Permit or operational frequency"
       temporal_coverage: "Full reporting period"
       site_scope: "Each emission point"
-      aggregation_rule: "Sum by substance, compartment and treatment; handle non-detects explicitly"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Laboratory report, permit return, calculation sheet"
     - protocol_id: cp_yield_waste_rework
       process_id: "all_manufacturing_processes"
       flow_role: "Yield, rejects, rework and waste"
       record_type: "Manufacturing execution and waste records"
       raw_fields: "input_count_mass, accepted_count_mass, reject_reason, rework_route, waste_mass, destination, recovery"
-      collection_method: "Reconcile input, accepted output, internal rework and exiting waste"
+      collection_method: "Reconcile input, accepted output, internal rework and exiting waste. Do not double count rework; sum exiting waste by type and destination"
       unit: "Count and kg"
       frequency: "Each lot, monthly reconciliation"
       temporal_coverage: "Full reporting period"
       site_scope: "Each process/site"
-      aggregation_rule: "Do not double count rework; sum exiting waste by type and destination"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Yield report, weigh ticket, waste manifest, reconciliation"
     - protocol_id: cp_test_acceptance
       process_id: "firmware_test_and_acceptance"
       flow_role: "Function and quality"
       record_type: "Test system and disposition records"
       raw_fields: "firmware_version, test_profile, interface, performance_metric, threshold, result, duration, power_or_energy, disposition"
-      collection_method: "Link automated or controlled manual tests to configuration and accepted mass"
+      collection_method: "Link automated or controlled manual tests to configuration and accepted mass. Report pass, rework and scrap populations separately"
       unit: "Declared technical unit, seconds, kWh"
       frequency: "Each unit or justified sampling plan"
       temporal_coverage: "Same production period"
       site_scope: "Each test route"
-      aggregation_rule: "Report pass, rework and scrap populations separately"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test procedure, calibration, test log, disposition"
     - protocol_id: cp_packaging
       process_id: "receipt_and_dispatch"
       flow_role: "Packaging"
       record_type: "Packaging specification and stock balance"
       raw_fields: "material, item_mass, item_count, recycled_content, reusable_cycles, issued, wasted, destination"
-      collection_method: "Weigh representative items and reconcile purchased/issued quantities"
+      collection_method: "Weigh representative items and reconcile purchased/issued quantities. Sum by material and reusable-use basis; never add to net card mass"
       unit: "kg"
       frequency: "Packaging change or monthly"
       temporal_coverage: "Full reporting period"
       site_scope: "Each dispatch site"
-      aggregation_rule: "Sum by material and reusable-use basis; never add to net card mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Packaging specification, scale record, stock ledger"
     - protocol_id: cp_allocation_drivers
       process_id: "shared_operations"
@@ -1115,6 +1115,15 @@ dataset_production:
       output: "Allocated foreground amount"
       source_ids:
         - eu-pef-2021-2279
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_configuration_specificity
       applies_to: "Reference product and BOM"
@@ -1257,19 +1266,19 @@ data_sources:
     used_for: "Layer reconciliation, yield, stock balance, waste and validation calculations; no category-specific numeric factor"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:1ab0b86e6220979c5869d20fe9556ba4d7d534432d36fbc6a9854302df01d919"
+  source_sha256: "sha256:a2c45a5061c92e91f9c52dccd4bd8d97996314f1943321350aa56a3624a01026"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7764"
+    - unit_id: "normative_7803"
       family: "system_boundary"
       span:
         start:
-          offset: 7764
-          line: 64
+          offset: 7803
+          line: 66
           column: 1
         end:
-          offset: 10744
-          line: 86
+          offset: 10783
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased raw materials, components, subassemblies, utilities, fuels, water, and transport services received at the reporting manufacturing boundary |\n| starting_condition_role | Supplier-specific upstream datasets are linked at receipt; controlled in-house fabrication is modelled as foreground processes |\n| product_classification_scope | Finished CPC 3.0 `45281` expansion cards only, with a declared card type and configuration |\n| recursive_input_rule | Purchased chip packages, PCB, memory, cooling, interface and support components require upstream datasets but are not recursively reclassified as the finished card |\n| upstream_dataset_requirement | Prefer supplier- and technology-specific datasets for semiconductor packages, PCB, memory, thermal assemblies and connectors; disclose any fallback separately by layer |\n| disclosure | Declare organizational control, cut-offs, geography, technology, reporting period, yields, allocation, excluded packaging and unresolved flow identities |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | All datasets | Include receipt, kitting, assembly, thermal/mechanical/interface integration, firmware loading, test, rework, acceptance, internal handling, and dispatch activities required to produce the accepted card at the factory gate. | `itu-t-l1410-2024`; `eu-pef-2021-2279` |\n| `boundary_component_hierarchy` | Bill of materials and upstream links | Keep primary chip/package, PCB, onboard memory, cooling, interface and support-component layers distinct. Report layer mass and data source; no generic electronic-part total may replace them. | `itu-t-l1410-2024`; `ipc-1752a-2018`; `iec-62474-2018` |\n| `boundary_controlled_fabrication` | Bare-PCB and semiconductor/package fabrication | Include these as foreground only where the reporting organization has operational control and site records. Otherwise use supplier-specific upstream product datasets and do not invent wafer-fab or PCB-fab inventories. | `itu-t-l1410-2024`; `eu-pef-2021-2279` |\n| `boundary_transport_packaging` | Inbound transport and dispatch packaging | Include inbound transport and packaging production or use as separate flows. Exclude detachable packaging from the `1 kg` reference product mass while retaining its inventory burden. | `eu-pef-2021-2279` |\n| `boundary_use_eol` | Use, maintenance, reuse, recycling and disposal | Exclude from this cradle-to-gate package. A downstream lifecycle model may add them only with card-type-specific power, workload, lifetime, replacement and end-of-life scenarios. | `itu-t-l1410-2024` |\n| `boundary_no_proxy` | Classification and representative product | Do not substitute a bare IC, bare PCB, complete computer/server, hub/router/gateway, external peripheral, or a single GPU/network/video/sound card for this category. | `un-cpc-3-2025` |\n\n"
       headings:
@@ -1288,12 +1297,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7764
-              line: 64
+              offset: 7803
+              line: 66
               column: 1
             end:
-              offset: 7785
-              line: 64
+              offset: 7824
+              line: 66
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1308,16 +1317,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_39843"
+    - unit_id: "normative_40762"
       family: "allocation"
       span:
         start:
-          offset: 39843
-          line: 701
+          offset: 40762
+          line: 747
           column: 1
         end:
-          offset: 41369
-          line: 711
+          offset: 42288
+          line: 757
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | All foreground processes | First subdivide lines, tools, meters, batches and records to avoid allocation between card configurations and unrelated products. | `eu-pef-2021-2279` |\n| `allocation_physical_driver` | Shared assembly, test and facility activity | When subdivision is not practicable, use a measured causal driver such as machine time multiplied by measured load, placement count, oven occupancy, test duration and load, treated volume, or floor-area-time for residual facility services. | `eu-pef-2021-2279` |\n| `allocation_yield_and_rework` | Rejects, yield loss and rework | Attribute material, energy and treatment associated with normal rejects and rework to accepted output of the same configuration and period. Do not credit internal rework as a co-product. | `mass-balance-identity` |\n| `allocation_recovered_material` | Sold scrap or recovered materials | Keep collection and treatment burdens in the generating process. Apply any substitution or recycling credit only in a downstream method that explicitly requires it, and disclose the method separately. | `eu-pef-2021-2279` |\n| `allocation_no_category_average` | Product families | Do not allocate or average across different primary functions, host interfaces, semiconductor technologies, cooling architectures, or acceptance profiles merely because they share CPC `45281`. | `un-cpc-3-2025`; `itu-t-l1410-2024` |\n\n"
       headings:
@@ -1336,12 +1345,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 39843
-              line: 701
+              offset: 40762
+              line: 747
               column: 1
             end:
-              offset: 39883
-              line: 701
+              offset: 40802
+              line: 747
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1356,16 +1365,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_51793"
+    - unit_id: "normative_53426"
       family: "validation"
       span:
         start:
-          offset: 51793
-          line: 755
+          offset: 53426
+          line: 802
           column: 1
         end:
-          offset: 54716
-          line: 771
+          offset: 56349
+          line: 818
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | Dataset identity | Confirm CPC 3.0 `45281`, exact reference product UUID, Mass property UUID, Units of mass UUID and `kg`; reject narrow or broader proxy products. | `un-cpc-3-2025`; `tiangong-flow-verification-2026` |\n| `validation_qualifiers` | Reference flow | Fail completeness when any required qualifier is absent or when card type, primary function, host interface, configuration, site or reporting period is ambiguous. | `itu-t-l1410-2024` |\n| `validation_layer_separation` | Bill of materials | Confirm separate chip/package, PCB, memory, cooling, interface and support-component records and a reconciliation to measured net card mass. | `itu-t-l1410-2024`; `ipc-1752a-2018`; `mass-balance-identity` |\n| `validation_no_leaf_extrapolation` | Representativeness | Reject a claim that one GPU, network, video, sound or accelerator card represents all CPC `45281`; validate any family mix against the homogeneity and weighting rules. | `un-cpc-3-2025`; `itu-t-l1410-2024` |\n| `validation_boundary_control` | Conditional fabrication | Verify operational control evidence for foreground bare-PCB or semiconductor/package fabrication; otherwise require supplier upstream links and exclude invented foreground inventories. | `eu-pef-2021-2279` |\n| `validation_process_completeness` | Process map | Confirm all required processes and every applicable conditional process are present, with explicit zero or exclusion evidence for non-applicable rows. | `eu-pef-2021-2279`; `ipc-jstd001j-a610j-2024` |\n| `validation_yield_rework_waste` | Manufacturing inventory | Reconcile accepted output, rejects, internal rework and exiting waste; prevent double counting of reworked cards and recovered components. | `mass-balance-identity` |\n| `validation_energy_material_emissions` | Site inventory | Confirm energy is not inferred from power alone, materials are stock-balanced, and direct releases are compartment-specific and not inferred solely from purchases. | `eu-pef-2021-2279` |\n| `validation_allocation` | Shared activity | Confirm subdivision was attempted, the chosen driver is physically causal, totals reconcile, and no averaging crosses different primary functions or host interfaces. | `eu-pef-2021-2279` |\n| `validation_packaging_reference_mass` | Dispatch output | Confirm detachable packaging burdens are included as inventory while packaging, separate cables, spares and accessories are excluded from the `1 kg` reference product mass. | `eu-pef-2021-2279`; `mass-balance-identity` |\n| `validation_source_and_uuid_status` | Publication review | Verify source access dates and exact flow identities. Treat unresolved non-reference UUIDs and absent quantitative evidence as disclosed incompleteness, not permission to substitute a generic flow or estimate. | `tiangong-flow-verification-2026` |\n\n"
       headings:
@@ -1384,12 +1393,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 51793
-              line: 755
+              offset: 53426
+              line: 802
               column: 1
             end:
-              offset: 51815
-              line: 755
+              offset: 53448
+              line: 802
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1408,337 +1417,337 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 8947
-          line: 79
+          offset: 8986
+          line: 81
           column: 1
         end:
-          offset: 9256
-          line: 79
+          offset: 9295
+          line: 81
           column: 310
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_component_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 9257
-          line: 80
+          offset: 9296
+          line: 82
           column: 1
         end:
-          offset: 9581
-          line: 80
+          offset: 9620
+          line: 82
           column: 325
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_controlled_fabrication"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 9582
-          line: 81
+          offset: 9621
+          line: 83
           column: 1
         end:
-          offset: 9929
-          line: 81
+          offset: 9968
+          line: 83
           column: 348
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_transport_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 9930
-          line: 82
+          offset: 9969
+          line: 84
           column: 1
         end:
-          offset: 10213
-          line: 82
+          offset: 10252
+          line: 84
           column: 284
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_use_eol"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 10214
-          line: 83
+          offset: 10253
+          line: 85
           column: 1
         end:
-          offset: 10488
-          line: 83
+          offset: 10527
+          line: 85
           column: 275
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_no_proxy"
       identity_kind: "explicit"
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 10489
-          line: 84
+          offset: 10528
+          line: 86
           column: 1
         end:
-          offset: 10742
-          line: 84
+          offset: 10781
+          line: 86
           column: 254
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 39956
-          line: 705
+          offset: 40875
+          line: 751
           column: 1
         end:
-          offset: 40158
-          line: 705
+          offset: 41077
+          line: 751
           column: 203
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 40159
-          line: 706
+          offset: 41078
+          line: 752
           column: 1
         end:
-          offset: 40500
-          line: 706
+          offset: 41419
+          line: 752
           column: 342
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_yield_and_rework"
       identity_kind: "explicit"
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 40501
-          line: 707
+          offset: 41420
+          line: 753
           column: 1
         end:
-          offset: 40782
-          line: 707
+          offset: 41701
+          line: 753
           column: 282
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_recovered_material"
       identity_kind: "explicit"
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 40783
-          line: 708
+          offset: 41702
+          line: 754
           column: 1
         end:
-          offset: 41078
-          line: 708
+          offset: 41997
+          line: 754
           column: 296
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_category_average"
       identity_kind: "explicit"
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 41079
-          line: 709
+          offset: 41998
+          line: 755
           column: 1
         end:
-          offset: 41367
-          line: 709
+          offset: 42286
+          line: 755
           column: 289
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 51888
-          line: 759
+          offset: 53521
+          line: 806
           column: 1
         end:
-          offset: 52132
-          line: 759
+          offset: 53765
+          line: 806
           column: 245
     - pointer: "/validation_rules/1"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 52133
-          line: 760
+          offset: 53766
+          line: 807
           column: 1
         end:
-          offset: 52363
-          line: 760
+          offset: 53996
+          line: 807
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "validation_layer_separation"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 52364
-          line: 761
+          offset: 53997
+          line: 808
           column: 1
         end:
-          offset: 52624
-          line: 761
+          offset: 54257
+          line: 808
           column: 261
     - pointer: "/validation_rules/3"
       rule_id: "validation_no_leaf_extrapolation"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 52625
-          line: 762
+          offset: 54258
+          line: 809
           column: 1
         end:
-          offset: 52892
-          line: 762
+          offset: 54525
+          line: 809
           column: 268
     - pointer: "/validation_rules/4"
       rule_id: "validation_boundary_control"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 52893
-          line: 763
+          offset: 54526
+          line: 810
           column: 1
         end:
-          offset: 53160
-          line: 763
+          offset: 54793
+          line: 810
           column: 268
     - pointer: "/validation_rules/5"
       rule_id: "validation_process_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 53161
-          line: 764
+          offset: 54794
+          line: 811
           column: 1
         end:
-          offset: 53413
-          line: 764
+          offset: 55046
+          line: 811
           column: 253
     - pointer: "/validation_rules/6"
       rule_id: "validation_yield_rework_waste"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 53414
-          line: 765
+          offset: 55047
+          line: 812
           column: 1
         end:
-          offset: 53642
-          line: 765
+          offset: 55275
+          line: 812
           column: 229
     - pointer: "/validation_rules/7"
       rule_id: "validation_energy_material_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 53643
-          line: 766
+          offset: 55276
+          line: 813
           column: 1
         end:
-          offset: 53889
-          line: 766
+          offset: 55522
+          line: 813
           column: 247
     - pointer: "/validation_rules/8"
       rule_id: "validation_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 53890
-          line: 767
+          offset: 55523
+          line: 814
           column: 1
         end:
-          offset: 54124
-          line: 767
+          offset: 55757
+          line: 814
           column: 235
     - pointer: "/validation_rules/9"
       rule_id: "validation_packaging_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 54125
-          line: 768
+          offset: 55758
+          line: 815
           column: 1
         end:
-          offset: 54405
-          line: 768
+          offset: 56038
+          line: 815
           column: 281
     - pointer: "/validation_rules/10"
       rule_id: "validation_source_and_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 54406
-          line: 769
+          offset: 56039
+          line: 816
           column: 1
         end:
-          offset: 54714
-          line: 769
+          offset: 56347
+          line: 816
           column: 309
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 7764
-          line: 64
+          offset: 7803
+          line: 66
           column: 1
         end:
-          offset: 7785
-          line: 64
+          offset: 7824
+          line: 66
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7764"
+      unit_id: "normative_7803"
       source_span:
         start:
-          offset: 7813
-          line: 68
+          offset: 7852
+          line: 70
           column: 1
         end:
-          offset: 8874
-          line: 75
+          offset: 8913
+          line: 77
           column: 170
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_39843"
+      unit_id: "normative_40762"
       source_span:
         start:
-          offset: 39843
-          line: 701
+          offset: 40762
+          line: 747
           column: 1
         end:
-          offset: 39883
-          line: 701
+          offset: 40802
+          line: 747
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_51793"
+      unit_id: "normative_53426"
       source_span:
         start:
-          offset: 51793
-          line: 755
+          offset: 53426
+          line: 802
           column: 1
         end:
-          offset: 51815
-          line: 755
+          offset: 53448
+          line: 802
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1747,5 +1756,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:1ab0b86e6220979c5869d20fe9556ba4d7d534432d36fbc6a9854302df01d919"
-  generated_content_sha256: "sha256:5abfc7bb6e2417556f6b8e5e6380f8be3f8e088f99797399725481a1f420d75e"
+    sha256: "sha256:a2c45a5061c92e91f9c52dccd4bd8d97996314f1943321350aa56a3624a01026"
+  generated_content_sha256: "sha256:e4648e359081e174fc5b33051b9cc5d66f20272fea0d7e18218db71d59c7d5cb"

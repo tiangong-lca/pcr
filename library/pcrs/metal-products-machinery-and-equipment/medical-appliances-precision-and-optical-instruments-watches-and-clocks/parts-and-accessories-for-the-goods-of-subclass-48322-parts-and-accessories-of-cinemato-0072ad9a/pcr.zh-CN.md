@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 成品净质量，不含包装 |
 | How well | 满足所声明图纸或规格、兼容性、功能测试、表面质量及放行要求 |
 | How long or cycle | 工厂大门参考流不适用；如声明质保寿命，应作为限定信息报告，不得用于改变参考数量 |
-| reference_flow_link | 过程 `product_manufacturing` 的参考产品输出行 `reference_product` |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 48322 子类货物的零件和附件，电影放映机的零件和附件，照相手电筒装置的零件和附件，图像放映机（电影放映机除外）和照相（电影放映机除外）放大机和缩小机的零件和附件，照相实验室仪器和设备的零件和附件（未另列明），底片镜和投影屏幕的零件和附件 `44db14dc-0192-46b9-afaf-d9c90db9f97b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件或附件类型；制造商及型号或图号；兼容的主设备；功能；主要材料及物料清单版本；制造路线标志；净质量；包装状态及包装质量；工厂地理位置；技术与报告期；质量和功能测试标准；适用时的表面处理与涂层配方；适用时的再生材料含量声明 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失必需限定信息时，参考流不完整。
+
+产品及交付条件　过程 `product_manufacturing` 的参考产品输出行 `reference_product`
 
 ## 4. 计量与单位规则
 
@@ -105,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用的板材实测质量，扣除有记录的退库未用板材
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -120,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用的板材实测质量，扣除有记录的退库未用板材
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -135,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：投入的干燥粒料实测质量，扣除有记录的未用退库材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -150,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用的光学玻璃毛坯实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次裁切织物的实测质量，扣除有记录的退库未裁织物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -180,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：涂料领用质量减去实测退回涂料和另行回收的涂料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -195,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用分表计量；无专用电表时采用有记录的设备电表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meter`
@@ -210,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或水箱平衡得到的工艺水输入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meter`
@@ -225,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：BOM 数量乘以经核验的单件质量，并与供应商收货记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_bom`
@@ -240,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次领用并消耗的树脂实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -255,7 +257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸箱件数乘以配置特定的抽样纸箱质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_bom`
@@ -270,7 +272,7 @@ sync_with: pcr.en-US.md
 - 数量规则：薄膜领用实测质量，或根据保留的规格由长度和定量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_bom`
@@ -292,12 +294,14 @@ sync_with: pcr.en-US.md
 
 仅记录经测试、已放行且可供销售的产品质量；不含包装和不合格品。
 
+产出计量　1 kg 质量合格的放行产品净质量。
+
 - 选定流：48322 子类货物的零件和附件，电影放映机的零件和附件，照相手电筒装置的零件和附件，图像放映机（电影放映机除外）和照相（电影放映机除外）放大机和缩小机的零件和附件，照相实验室仪器和设备的零件和附件（未另列明），底片镜和投影屏幕的零件和附件 `44db14dc-0192-46b9-afaf-d9c90db9f97b`
 - 流属性/单位：Mass / kg
-- 数量规则：1 kg 质量合格的放行产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 采集协议：
@@ -314,7 +318,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在采用回收抵扣前，实测离开生产的铝废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -329,7 +333,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在采用回收抵扣前，实测离开生产的钢废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -344,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：内部再用或外部处理前，实测离开生产的 ABS 废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -359,7 +363,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量和固含量，按明确声明的湿基或干基报告，不得混用基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -374,7 +378,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放质量，或按照水质量规则由体积换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater`
@@ -389,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经测试不合格且未返工为合格输出的产品净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
@@ -406,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采用烟道及无组织排放实测值；如无实测值，则采用涂层与溶剂质量平衡，并扣除回收量、产品留存量、进入收集废物的量及治理销毁量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_nmvoc_mass_balance`
@@ -423,17 +427,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_bom` | `product_manufacturing` | 材料、组件、化学品和包装输入 | 批准的 BOM、领退料记录、供应商收货记录、抽样单件质量 | 产品配置；材料标识；牌号或配方；批次；领用量；退回量；单件质量；包装状态 | 将批准的 BOM 与仓库领料、退料和供应商收货记录核对；对计件物品进行代表性称量 | kg | 每生产批次，按月汇总 | 代表性连续 12 个月，或较短完整生产活动 | 每个报告工厂及外包前景工序 | 按原子材料汇总净领用质量并除以合格输出质量 | 批准的 BOM 版本、经校准称量记录、批次追踪、供应商规格、核对差异 |
-| `cp_energy_meter` | `product_manufacturing` | 外购电力 | 电表和设备日志 | 电表起止读数；kWh；生产订单；机器时间；分配驱动因素；所含损耗 | 优先采用专用分表；否则仅针对直接辅助设备按有记录驱动因素分配工厂电表 | 源记录 kWh，报告 MJ | 每月及路线变化时 | 与输出相同期间 | 每个报告工厂 | kWh 换算 MJ 后除以合格输出质量 | 电表编号、校准或公用事业账单、分配工作表 |
-| `cp_water_meter` | `product_manufacturing` | 工艺用水输入 | 水表、水箱平衡或批次记录 | 水体积或质量；密度依据；工序；批次；退回或循环水 | 计量工艺补水，并区分循环水和新供水 | kg | 每月；批式处理按批次 | 与输出相同期间 | 每个报告工厂 | 汇总新供工艺水并除以合格输出质量 | 电表编号、平衡闭合、换算时的密度记录 |
-| `cp_output_mass` | `product_manufacturing` | 合格及不合格产品 | 放行、测试、计数和称量记录 | 配置；放行件数；不合格件数；单件质量；返工状态；包装质量 | 将质量放行和测试记录与产品净称量核对 | kg | 每生产批次 | 与输入相同期间 | 每个报告工厂 | 分别汇总合格净质量和未返工不合格质量 | 放行授权、功能测试记录、经校准称量、不合格品处置 |
-| `cp_waste_mass` | `product_manufacturing` | 分流固体废物 | 容器称量票和废物转移记录 | 废物标识；材料；毛重/皮重；水分或固体基准；去向；内部再用 | 每种分流废物流在外部处理或抵扣前分别称量 | kg | 每容器或批次 | 与输出相同期间 | 每个报告工厂 | 汇总每种原子废物流，扣除经核验皮重，并除以合格输出质量 | 称量票、废物代码、照片或成分证据、转移文件 |
-| `cp_wastewater` | `product_manufacturing` | 表面处理废水 | 排放计量和取样记录 | 质量或体积；密度；处理状态；去向；pH；相关金属和有机物 | 分别计量各工艺废水路线并保留代表性成分分析 | kg | 连续或每个排放批次 | 与输出相同期间 | 每个报告工厂 | 汇总跨越边界的废水并除以合格输出质量 | 计量记录、取样方案、实验室结果、处理流程图 |
-| `cp_nmvoc_mass_balance` | `product_manufacturing` | 直接排入空气的 NMVOC | 涂层/溶剂领用、回收、废物、产品留存、收集和治理记录 | 配方 VOC 比例；使用质量；退回质量；进入废物质量；留存质量；收集效率；去除效率；实测排放 | 优先采用经验证的烟道和无组织排放实测值；否则闭合配方特定质量平衡 | kg NMVOC | 每次涂装活动，按月汇总 | 与输出相同期间 | 报告工厂的每条涂装线 | 直接排放 = VOC 输入减去回收、产品留存、作为废物收集及治理销毁量，再除以合格输出质量 | SDS 或配方证明、领退料记录、治理测试、质量平衡闭合 |
+| `cp_material_bom` | `product_manufacturing` | 材料、组件、化学品和包装输入 | 批准的 BOM、领退料记录、供应商收货记录、抽样单件质量 | 产品配置；材料标识；牌号或配方；批次；领用量；退回量；单件质量；包装状态 | 将批准的 BOM 与仓库领料、退料和供应商收货记录核对；对计件物品进行代表性称量。按原子材料汇总净领用质量并除以合格输出质量 | kg | 每生产批次，按月汇总 | 代表性连续 12 个月，或较短完整生产活动 | 每个报告工厂及外包前景工序 | 每 1 kg 参考流 | 批准的 BOM 版本、经校准称量记录、批次追踪、供应商规格、核对差异 |
+| `cp_energy_meter` | `product_manufacturing` | 外购电力 | 电表和设备日志 | 电表起止读数；kWh；生产订单；机器时间；分配驱动因素；所含损耗 | 优先采用专用分表；否则仅针对直接辅助设备按有记录驱动因素分配工厂电表。kWh 换算 MJ 后除以合格输出质量 | 源记录 kWh，报告 MJ | 每月及路线变化时 | 与输出相同期间 | 每个报告工厂 | 每 1 kg 参考流 | 电表编号、校准或公用事业账单、分配工作表 |
+| `cp_water_meter` | `product_manufacturing` | 工艺用水输入 | 水表、水箱平衡或批次记录 | 水体积或质量；密度依据；工序；批次；退回或循环水 | 计量工艺补水，并区分循环水和新供水。汇总新供工艺水并除以合格输出质量 | kg | 每月；批式处理按批次 | 与输出相同期间 | 每个报告工厂 | 每 1 kg 参考流 | 电表编号、平衡闭合、换算时的密度记录 |
+| `cp_output_mass` | `product_manufacturing` | 合格及不合格产品 | 放行、测试、计数和称量记录 | 配置；放行件数；不合格件数；单件质量；返工状态；包装质量 | 将质量放行和测试记录与产品净称量核对。分别汇总合格净质量和未返工不合格质量 | kg | 每生产批次 | 与输入相同期间 | 每个报告工厂 | 每 1 kg 参考流 | 放行授权、功能测试记录、经校准称量、不合格品处置 |
+| `cp_waste_mass` | `product_manufacturing` | 分流固体废物 | 容器称量票和废物转移记录 | 废物标识；材料；毛重/皮重；水分或固体基准；去向；内部再用 | 每种分流废物流在外部处理或抵扣前分别称量。汇总每种原子废物流，扣除经核验皮重，并除以合格输出质量 | kg | 每容器或批次 | 与输出相同期间 | 每个报告工厂 | 每 1 kg 参考流 | 称量票、废物代码、照片或成分证据、转移文件 |
+| `cp_wastewater` | `product_manufacturing` | 表面处理废水 | 排放计量和取样记录 | 质量或体积；密度；处理状态；去向；pH；相关金属和有机物 | 分别计量各工艺废水路线并保留代表性成分分析。汇总跨越边界的废水并除以合格输出质量 | kg | 连续或每个排放批次 | 与输出相同期间 | 每个报告工厂 | 每 1 kg 参考流 | 计量记录、取样方案、实验室结果、处理流程图 |
+| `cp_nmvoc_mass_balance` | `product_manufacturing` | 直接排入空气的 NMVOC | 涂层/溶剂领用、回收、废物、产品留存、收集和治理记录 | 配方 VOC 比例；使用质量；退回质量；进入废物质量；留存质量；收集效率；去除效率；实测排放 | 优先采用经验证的烟道和无组织排放实测值；否则闭合配方特定质量平衡。直接排放 = VOC 输入减去回收、产品留存、作为废物收集及治理销毁量，再除以合格输出质量 | kg NMVOC | 每次涂装活动，按月汇总 | 与输出相同期间 | 报告工厂的每条涂装线 | 每 1 kg 参考流 | SDS 或配方证明、领退料记录、治理测试、质量平衡闭合 |
 
 ### 计算规则
 

@@ -39,7 +39,7 @@ The default foreground boundary begins with cereal grain or cereal intermediate 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Other cereal grain products (including corn flakes) `53e35f86-383d-45f6-87ef-13a25f1f10e6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The default foreground boundary begins with cereal grain or cereal intermediate 
 | Required qualifiers | grain species and origin; product form; conventional, extruded, puffed, roasted, or other route; ingredient and coating formulation; fortification status; as-received moisture or dry-matter content; packaged or bulk state; packaging inclusion; manufacturing geography; reference period; allocation method; upstream boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ Record every cereal material entering the site by species, origin, processing st
 - Amount rule: measured net received mass reconciled to issue-to-production records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
@@ -123,13 +125,15 @@ Record every cereal material entering the site by species, origin, processing st
 
 Record metered or allocated electricity for receiving, conveying, aspiration, cleaning, hulling, cutting, milling, pearling, and related preparation operations.
 
+Calculation — measured process electricity or allocated facility-meter electricity under `calc_shared_energy`. Source basis — per kg prepared cereal material.
+
 - Selected flow: Site- and geography-specific electricity supply
 - Flow property / unit: Energy / kWh
-- Amount rule: measured process electricity or allocated facility-meter electricity under `calc_shared_energy`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cereal material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -155,13 +159,15 @@ Record metered or allocated electricity for receiving, conveying, aspiration, cl
 
 Record cleaned, hulled, cut, milled, pearled, or otherwise prepared cereal transferred to the next process. This is an internal intermediate unless it leaves the foreground boundary.
 
+Source basis — per kg prepared cereal material.
+
 - Selected flow: Route-specific prepared cereal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared cereal material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`
@@ -178,13 +184,15 @@ Record cleaned, hulled, cut, milled, pearled, or otherwise prepared cereal trans
 
 Record saleable or internally used bran, germ, hulls, fines, or other separated fractions as product outputs only when they have a documented next use or economic value; otherwise record them as waste.
 
+Source basis — per kg prepared cereal material.
+
 - Selected flow: Fraction-specific cereal co-product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured separated fraction mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared cereal material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`
@@ -203,13 +211,15 @@ Record saleable or internally used bran, germ, hulls, fines, or other separated 
 
 Record foreign material, non-saleable cereal rejects, and collected dust leaving preparation for treatment or disposal, split by destination where treatment differs.
 
+Source basis — per kg prepared cereal material.
+
 - Selected flow: Site-specific cereal preparation waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste-container or disposal-ticket mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cereal material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -228,13 +238,15 @@ Record foreign material, non-saleable cereal rejects, and collected dust leaving
 
 Record pollutant-specific particulate emissions that bypass collection or remain after abatement. Do not use captured dust mass as an air emission.
 
+Source basis — per kg prepared cereal material.
+
 - Selected flow: Pollutant- and compartment-specific particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission load or calculated load from flow and concentration under an approved monitoring method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared cereal material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`; `eu-commission-2019-2031-fdm-bat`
@@ -257,13 +269,15 @@ Record pollutant-specific particulate emissions that bypass collection or remain
 
 Record the prepared cereal intermediate transferred into the declared transformation route.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Route-specific prepared cereal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass and moisture, equal to the linked upstream internal output after inventory adjustment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`
@@ -280,13 +294,15 @@ Record the prepared cereal intermediate transferred into the declared transforma
 
 Record sugar, malt, salt, oils, binders, flavours, micronutrient carriers, and other recipe ingredients individually when material or environmentally relevant.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Ingredient-specific product flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued recipe mass corrected for returns, rework, and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_packaging`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`
@@ -303,13 +319,15 @@ Record sugar, malt, salt, oils, binders, flavours, micronutrient carriers, and o
 
 Record external water used for formulation, cooking, steam contact, equipment cleaning attributable to the batch, and other transformation uses. Record recovered water separately and avoid double counting recirculation.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Site-specific process water supply
 - Flow property / unit: Mass / kg
 - Amount rule: metered or batch-record external water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -326,13 +344,15 @@ Record external water used for formulation, cooking, steam contact, equipment cl
 
 Record electricity for mixers, cookers, extruders, dryers, blowers, rollers, puffing equipment, ovens, conveyors, and cooling equipment used by the declared route.
 
+Calculation — measured process electricity or allocated facility-meter electricity under `calc_shared_energy`. Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Site- and geography-specific electricity supply
 - Flow property / unit: Energy / kWh
-- Amount rule: measured process electricity or allocated facility-meter electricity under `calc_shared_energy`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -349,13 +369,15 @@ Record electricity for mixers, cookers, extruders, dryers, blowers, rollers, puf
 
 Record each thermal energy carrier separately, including onsite fuel and purchased steam or heat. Combustion emissions are direct elementary outputs when fuel is burned inside the foreground boundary.
 
+Calculation — measured fuel consumption, steam mass and enthalpy, or purchased heat apportioned under `calc_shared_energy`. Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Carrier- and geography-specific fuel, heat, or steam supply
 - Flow property / unit: Energy / MJ
-- Amount rule: measured fuel consumption, steam mass and enthalpy, or purchased heat apportioned under `calc_shared_energy`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -380,13 +402,15 @@ Record each thermal energy carrier separately, including onsite fuel and purchas
 
 Record cooked, extruded, dried, tempered, flaked, puffed, roasted, toasted, or otherwise transformed cereal transferred to finishing.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Route-specific transformed cereal intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted transfer mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`
@@ -406,13 +430,15 @@ Record cooked, extruded, dried, tempered, flaked, puffed, roasted, toasted, or o
 
 Record off-spec product, spills, start-up/shutdown residues, filter solids, and other transformation waste by disposition. Rework returned within the same reporting period is an internal loop, not a waste output.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Site-specific cereal transformation waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste and residue mass net of documented rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -431,13 +457,15 @@ Record off-spec product, spills, start-up/shutdown residues, filter solids, and 
 
 Record net water transferred from material and external water inputs to direct atmospheric release during drying, cooling, toasting, roasting, or puffing when required for material balance or impact modelling.
 
+Calculation — calculated under `calc_water_balance` from measured moisture, water input, wastewater, and inventory change. Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Water to air, compartment selected for the site
 - Flow property / unit: Mass / kg
-- Amount rule: calculated under `calc_water_balance` from measured moisture, water input, wastewater, and inventory change
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_and_moisture`
 - Sources: `mass-conservation-identity`
@@ -454,13 +482,15 @@ Record net water transferred from material and external water inputs to direct a
 
 Record pollutant-specific volatile organic compound emissions from cooking, extrusion, drying, cooling, toasting, roasting, puffing, or coating vents when relevant. Split individual substances when the selected LCIA method requires them.
 
+Source basis — per kg transformed cereal intermediate.
+
 - Selected flow: Pollutant- and compartment-specific volatile organic compound to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission load or calculated load from vent flow and concentration under an approved method
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg transformed cereal intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Sources: `us-epa-ap42-9-9-2-cereal-breakfast-food`; `eu-commission-2019-2031-fdm-bat`
@@ -488,7 +518,7 @@ Record the transformed cereal intermediate transferred to finishing, aligned wit
 - Amount rule: measured transfer mass and moisture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_moisture`
@@ -511,7 +541,7 @@ Record post-transformation coatings, flavours, oils, sugars, vitamins, minerals,
 - Amount rule: issued recipe mass corrected for returns and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_packaging`
@@ -534,7 +564,7 @@ Record primary, secondary, and tertiary packaging by material and mass when pack
 - Amount rule: bill-of-material or issued packaging mass net of returned unused packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_and_packaging`
@@ -552,12 +582,14 @@ Record primary, secondary, and tertiary packaging by material and mass when pack
 
 Record electricity for cooling, coating, inspection, conveying, filling, sealing, coding, and packing.
 
+Calculation — measured process electricity or allocated facility-meter electricity under `calc_shared_energy`.
+
 - Selected flow: Site- and geography-specific electricity supply
 - Flow property / unit: Energy / kWh
-- Amount rule: measured process electricity or allocated facility-meter electricity under `calc_shared_energy`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_fuel`
@@ -583,12 +615,14 @@ Record electricity for cooling, coating, inspection, conveying, filling, sealing
 
 This is the accepted net reference product at factory-gate release. Record gross packaged mass separately when packaging is included.
 
+Output measurement — exactly 1 kg accepted net finished product after quality rejection and excluding packaging mass.
+
 - Selected flow: Other cereal grain products (including corn flakes) `53e35f86-383d-45f6-87ef-13a25f1f10e6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg accepted net finished product after quality rejection and excluding packaging mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-conservation-identity`
@@ -613,7 +647,7 @@ Record rejected product not returned as rework, packaging trim, damaged packagin
 - Amount rule: measured reject and waste mass net of documented rework and returned packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
@@ -639,13 +673,15 @@ Record rejected product not returned as rework, packaging trim, damaged packagin
 
 Record electricity, chemicals, water, and fuels used by onsite treatment or abatement as separate material- and energy-specific foreground rows in the implemented dataset.
 
+Source basis — per kg or m3 treated residual stream, then normalized to the reference flow.
+
 - Selected flow: Treatment-input-specific product flow
 - Flow property / unit: Property and unit appropriate to each selected treatment input
 - Amount rule: measured treatment input allocated to cereal production by treated load or another documented causal driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg or m3 treated residual stream, then normalized to the reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
 - Sources: `eu-commission-2019-2031-fdm-bat`
@@ -669,7 +705,7 @@ Record wastewater flow and relevant pollutant loads entering onsite treatment. S
 - Amount rule: measured wastewater volume and calculated pollutant load from representative concentration records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -692,7 +728,7 @@ Record cereal residues, collected dust, sludge, and other solid wastes transferr
 - Amount rule: measured mass by residue type and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
@@ -723,7 +759,7 @@ Record treated effluent discharged from the site or wastewater transferred to of
 - Amount rule: measured discharge volume and calculated pollutant load, or documented offsite-transfer quantity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -746,7 +782,7 @@ Record sludge, spent filters, captured dust, and other treatment residues by fin
 - Amount rule: measured treatment residue mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_and_treatment`
@@ -778,12 +814,12 @@ Record sludge, spent filters, captured dust, and other treatment residues by fin
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_and_moisture` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release` | material inputs, intermediates, products, co-products, and rejects | weighbridge, batch-scale, production, inventory, and laboratory records | material_id; supplier; origin; batch_id; timestamp; gross_mass; tare_mass; net_mass; moisture_fraction; dry_matter_method; destination; rework_flag | calibrated scale plus representative moisture test or controlled product specification | kg; mass fraction | each receipt, batch, transfer, and release | at least one representative continuous 12-month period or the complete campaign for seasonal production | each included facility and line | reconcile opening inventory + receipts - closing inventory to issued and output masses; aggregate accepted product-weighted values | scale calibration; sampling plan; laboratory method; inventory reconciliation; missing-record log |
-| `cp_recipe_and_packaging` | `cereal_transformation`; `finishing_and_release` | formulation, coating, fortification, and packaging inputs | approved recipe, bill of materials, issue/return, and packaging records | ingredient_id; packaging_material_id; batch_id; issued_mass; returned_mass; rework_mass; product_output_mass; specification_revision | reconcile controlled recipe or bill of materials to actual issue and return records | kg | each batch or production order | same period as reference product records | each product formulation and packaging configuration | net issue divided by accepted net product mass; keep each material separate | approved specification; lot traceability; issue/return reconciliation |
-| `cp_energy_and_fuel` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | electricity, fuel, purchased heat, and steam | meters, fuel delivery records, invoices, boiler or steam logs | meter_id; carrier; start_reading; end_reading; fuel_quantity; unit; steam_mass; pressure; temperature; operating_time; process_driver; product_output | calibrated submeter preferred; otherwise facility meter reconciled and allocated by documented causal driver | kWh; MJ; kg steam | meter interval and each fuel delivery; aggregate monthly | same representative 12-month period or complete campaign | process or line where metered, otherwise whole facility with allocation | subtract non-production uses and exports; convert units transparently; normalize carrier-specific totals to process output and reference flow | meter calibration; invoice reconciliation; conversion factors; allocation record |
-| `cp_water_and_wastewater` | `cereal_transformation`; `onsite_environmental_management` | external water, reused water, wastewater, and pollutant loads | water meters, batch records, effluent flow meters, and representative sampling | source; meter_reading; use_area; reused_volume; discharge_volume; sample_time; flow; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; TSS | calibrated flow measurement and representative laboratory analysis; distinguish external and recirculated water | m3; kg; concentration unit | flow continuously or per batch where practicable; quality at permit or representative monitoring frequency | same period as production data and representative of operating states | each materially different water and wastewater stream | volume-weight concentration to loads; reconcile supply, incorporation, evaporation, reuse, discharge, and inventory change | meter calibration; laboratory accreditation or method; sampling plan; flow-quality time alignment |
-| `cp_direct_emissions` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | particulate matter, VOC, combustion pollutants, and other direct emissions | stack or vent test, continuous monitor, operating hours, and approved calculation records | source_id; pollutant; compartment; flow_rate; concentration; test_duration; operating_state; abatement_state; operating_hours; calculation_method | applicable standardized measurement or documented engineering calculation; measure at representative/high expected normal emission state where required | kg; mg/Nm3; Nm3/h | permit or method frequency and after significant process change | representative of the production period and relevant operating states | each material emission point | calculate pollutant load from matched flow and concentration, subtract no captured material unless supported, and normalize to process output | test report; method; instrument calibration; detection limit; abatement status |
-| `cp_residuals_and_treatment` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | waste, co-products, offsite treatment, and onsite treatment inputs/outputs | container weights, disposal tickets, invoices, treatment logs, and destination records | residue_id; classification; mass; moisture; destination; treatment; economic_value; rework_quantity; treatment_input; treatment_output | measured mass or volume with documented destination and status | kg; m3 | each transfer or treatment batch | same period as production data | each facility and treatment route | net internal transfers and rework; aggregate by material and treatment destination; normalize to reference flow | weigh tickets; contractor records; chain of custody; treatment log; status decision |
+| `cp_material_mass_and_moisture` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release` | material inputs, intermediates, products, co-products, and rejects | weighbridge, batch-scale, production, inventory, and laboratory records | material_id; supplier; origin; batch_id; timestamp; gross_mass; tare_mass; net_mass; moisture_fraction; dry_matter_method; destination; rework_flag | calibrated scale plus representative moisture test or controlled product specification. reconcile opening inventory + receipts - closing inventory to issued and output masses; aggregate accepted product-weighted values | kg; mass fraction | each receipt, batch, transfer, and release | at least one representative continuous 12-month period or the complete campaign for seasonal production | each included facility and line | per 1 kg reference flow | scale calibration; sampling plan; laboratory method; inventory reconciliation; missing-record log |
+| `cp_recipe_and_packaging` | `cereal_transformation`; `finishing_and_release` | formulation, coating, fortification, and packaging inputs | approved recipe, bill of materials, issue/return, and packaging records | ingredient_id; packaging_material_id; batch_id; issued_mass; returned_mass; rework_mass; product_output_mass; specification_revision | reconcile controlled recipe or bill of materials to actual issue and return records. net issue divided by accepted net product mass; keep each material separate | kg | each batch or production order | same period as reference product records | each product formulation and packaging configuration | per 1 kg reference flow | approved specification; lot traceability; issue/return reconciliation |
+| `cp_energy_and_fuel` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | electricity, fuel, purchased heat, and steam | meters, fuel delivery records, invoices, boiler or steam logs | meter_id; carrier; start_reading; end_reading; fuel_quantity; unit; steam_mass; pressure; temperature; operating_time; process_driver; product_output | calibrated submeter preferred; otherwise facility meter reconciled and allocated by documented causal driver. subtract non-production uses and exports; convert units transparently; normalize carrier-specific totals to process output and reference flow | kWh; MJ; kg steam | meter interval and each fuel delivery; aggregate monthly | same representative 12-month period or complete campaign | process or line where metered, otherwise whole facility with allocation | per 1 kg reference flow | meter calibration; invoice reconciliation; conversion factors; allocation record |
+| `cp_water_and_wastewater` | `cereal_transformation`; `onsite_environmental_management` | external water, reused water, wastewater, and pollutant loads | water meters, batch records, effluent flow meters, and representative sampling | source; meter_reading; use_area; reused_volume; discharge_volume; sample_time; flow; pH; temperature; COD_or_TOC; nitrogen; phosphorus; chloride; conductivity; TSS | calibrated flow measurement and representative laboratory analysis; distinguish external and recirculated water. volume-weight concentration to loads; reconcile supply, incorporation, evaporation, reuse, discharge, and inventory change | m3; kg; concentration unit | flow continuously or per batch where practicable; quality at permit or representative monitoring frequency | same period as production data and representative of operating states | each materially different water and wastewater stream | per 1 kg reference flow | meter calibration; laboratory accreditation or method; sampling plan; flow-quality time alignment |
+| `cp_direct_emissions` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | particulate matter, VOC, combustion pollutants, and other direct emissions | stack or vent test, continuous monitor, operating hours, and approved calculation records | source_id; pollutant; compartment; flow_rate; concentration; test_duration; operating_state; abatement_state; operating_hours; calculation_method | applicable standardized measurement or documented engineering calculation; measure at representative/high expected normal emission state where required. calculate pollutant load from matched flow and concentration, subtract no captured material unless supported, and normalize to process output | kg; mg/Nm3; Nm3/h | permit or method frequency and after significant process change | representative of the production period and relevant operating states | each material emission point | per 1 kg reference flow | test report; method; instrument calibration; detection limit; abatement status |
+| `cp_residuals_and_treatment` | `receiving_and_preparation`; `cereal_transformation`; `finishing_and_release`; `onsite_environmental_management` | waste, co-products, offsite treatment, and onsite treatment inputs/outputs | container weights, disposal tickets, invoices, treatment logs, and destination records | residue_id; classification; mass; moisture; destination; treatment; economic_value; rework_quantity; treatment_input; treatment_output | measured mass or volume with documented destination and status. net internal transfers and rework; aggregate by material and treatment destination; normalize to reference flow | kg; m3 | each transfer or treatment batch | same period as production data | each facility and treatment route | per 1 kg reference flow | weigh tickets; contractor records; chain of custody; treatment log; status decision |
 
 ### Calculation Rules
 
@@ -795,6 +831,7 @@ Record sludge, spent filters, captured dust, and other treatment residues by fin
 | `calc_water_balance` | water-using and drying processes | external water + water in materials = water in outputs + wastewater + water to air + closing water inventory - opening water inventory; reused water is an internal loop | external and reused water; material moisture; wastewater; inventory | kg or m3 water by destination | `mass-conservation-identity`; `eu-commission-2019-2031-fdm-bat` |
 | `calc_shared_energy` | shared utilities | allocate carrier-specific metered consumption first by submeter; if unavailable, use documented causal drivers and preserve unallocated residuals for QA | facility and process meters; operating time; rated load; process output | carrier-specific energy by process and reference flow | `eu-commission-2019-2031-fdm-bat`; `eu-commission-2021-2279-environmental-footprint` |
 | `calc_emission_load` | direct air or water emissions | load = matched flow × concentration × operating time or discharged volume, with unit conversion and detection-limit treatment documented | flow or volume; concentration; time; method metadata | pollutant-specific kg per reference flow | `eu-commission-2019-2031-fdm-bat` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

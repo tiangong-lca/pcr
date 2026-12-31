@@ -37,11 +37,11 @@ This PCR does not cover cement clinker as the reference product, ready-mixed or 
 | How much | 1,000 kg net dry cement, excluding packaging tare |
 | How well | Conforming to the declared cement standard or specification and supported by lot or reporting-period quality records for the declared strength class and other required performance properties |
 | How long or cycle | One production lot or one representative reporting period; no service life is assigned at the cement factory gate |
-| reference_flow_link | `finished_hydraulic_cement` output from `storage_quality_and_dispatch` |
+| reference_flow_link | `finished_hydraulic_cement` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net dry finished cement |
+| Reference amount | 1000 |
 | Reference product flow | Various Cement Products `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ This PCR does not cover cement clinker as the reference product, ready-mixed or 
 | Required qualifiers | cement family and standard designation; strength class and declared test ages; clinker or hydraulic-intermediate type and source; clinker-to-cement ratio; mass fractions of main constituents; calcium sulfate or gypsum content; supplementary cementitious materials; minor additions and grinding aids; integrated or separate-grinding route; plant and geography; reporting period; bulk or packaged delivery; packaging inclusion; dry-mass convention |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `finished_hydraulic_cement` output from `storage_quality_and_dispatch`
+
+Quantity basis — 1,000 kg net dry finished cement
 
 ## 4. Measurement and Unit Rules
 
@@ -104,12 +108,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the measured dry masses of limestone and corrective materials for Portland clinker, or the route-specific alumina- and calcium-bearing feeds for aluminous cement. Do not impose a Portland raw-meal recipe on a non-Portland route.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Route-specific mineral feed
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mineral feed entering intermediate production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_mass_balance`
@@ -119,12 +125,14 @@ Record the measured dry masses of limestone and corrective materials for Portlan
 
 Record every conventional kiln and calciner fuel and any fuel used to dry or prepare clinker raw materials or kiln fuels.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared conventional kiln fuels
 - Flow property / unit: Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ
 - Amount rule: measured fuel quantity multiplied by source- and period-specific lower heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_thermal_energy`
@@ -134,12 +142,14 @@ Record every conventional kiln and calciner fuel and any fuel used to dry or pre
 
 Record alternative, waste-derived, mixed, and biomass fuels separately, including their origin, regulatory status, lower heating value, moisture, fossil carbon, and biogenic carbon fractions.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared alternative, mixed, or biomass fuel
 - Flow property / unit: Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ
 - Amount rule: measured fuel quantity and verified fuel properties by fuel category
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_and_thermal_energy`
@@ -149,12 +159,14 @@ Record alternative, waste-derived, mixed, and biomass fuels separately, includin
 
 Record metered electricity for quarry operations under operational control, raw-material and fuel preparation, kiln systems, cooling, conveying, and pollution control.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Electricity, declared plant supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered purchased plus on-site-generated electricity consumed, with exports reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -172,12 +184,14 @@ Record metered electricity for quarry operations under operational control, raw-
 
 Record the dry mass of the route-specific intermediate supplied to cement finishing. This is an internal output in an integrated system and is not the PCR reference product.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Route-specific cement clinker or hydraulic intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: reconciled intermediate production and stock-transfer mass consumed by the declared cement product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_mass_balance`
@@ -189,12 +203,14 @@ Record the dry mass of the route-specific intermediate supplied to cement finish
 
 Record dust that leaves the kiln system for treatment, disposal, or external use; do not count dust returned to the kiln or raw mill as an external waste.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Cement kiln or bypass dust, declared destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry dust leaving the process boundary by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_rework_and_waste`
@@ -206,12 +222,14 @@ Record dust that leaves the kiln system for treatment, disposal, or external use
 
 Record direct fossil carbon dioxide from calcination and fuel combustion separately from declared biogenic carbon dioxide.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated direct fossil CO2 using documented plant data and method inputs
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -221,12 +239,14 @@ Record direct fossil carbon dioxide from calcination and fuel combustion separat
 
 Record monitored or permit-accounted nitrogen oxides from the declared intermediate-production system.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Nitrogen oxides `f79d0f8f-2b0e-49cb-bed0-b1ea0fbd8625`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or documented calculation from monitored concentration and gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -236,12 +256,14 @@ Record monitored or permit-accounted nitrogen oxides from the declared intermedi
 
 Record monitored or permit-accounted sulfur dioxide from the declared intermediate-production system.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: sulfur dioxide `fe0acd60-3ddc-11dd-ac48-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or documented calculation from monitored concentration and gas flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -251,12 +273,14 @@ Record monitored or permit-accounted sulfur dioxide from the declared intermedia
 
 Record particulate releases using the monitored particle fraction. The selected flow below is used only when the monitoring result is explicitly the greater-than-PM10 fraction; other fractions require their matching flow identity.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: particles (> PM10) `fe0acd60-3ddc-11dd-a70a-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release for the explicitly matched particle-size fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -272,12 +296,14 @@ Record particulate releases using the monitored particle fraction. The selected 
 
 Record each purchased or internally transferred clinker or hydraulic-intermediate type separately, including supplier, route, geography, and dry mass.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared clinker or hydraulic intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass received plus reconciled stock movement and internal transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_intermediate_mass_balance`
@@ -287,12 +313,14 @@ Record each purchased or internally transferred clinker or hydraulic-intermediat
 
 Record slag, fly ash, natural or calcined pozzolana, limestone, aluminous constituents, and every other declared main constituent separately on a reconciled dry-mass basis.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared main mineral constituent
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass consumed by constituent and supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -302,12 +330,14 @@ Record slag, fly ash, natural or calcined pozzolana, limestone, aluminous consti
 
 Record natural, synthetic, or recycled calcium sulfate materials separately with source and dry mass.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared calcium sulfate or gypsum
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -317,12 +347,14 @@ Record natural, synthetic, or recycled calcium sulfate materials separately with
 
 Record every addition or aid that remains in or is consumed for the product, using supplier identity and formulation records.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared minor addition or grinding aid
 - Flow property / unit: Mass / kg
 - Amount rule: measured or batch-formula mass consumed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -332,12 +364,14 @@ Record every addition or aid that remains in or is consumed for the product, usi
 
 Record actual mode, route, distance, payload basis, and transported mass for clinker, constituents, fuels, and packaging.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared freight transport service
 - Flow property / unit: Transport service / tonne-kilometre
 - Amount rule: transported dry mass in tonnes multiplied by route distance in kilometres, by mode and supplier route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_inbound_transport`
@@ -347,12 +381,14 @@ Record actual mode, route, distance, payload basis, and transported mass for cli
 
 Include thermal fuel used to dry or thermally prepare mineral constituents before grinding when that operation occurs in the declared system.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared non-kiln drying fuel
 - Flow property / unit: Mass or volume plus lower-heating-value energy / kg, Nm3, and MJ
 - Amount rule: measured fuel quantity multiplied by source- and period-specific lower heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_thermal_energy`
@@ -370,12 +406,14 @@ Include thermal fuel used to dry or thermally prepare mineral constituents befor
 
 Record the reconciled dry mass of prepared constituents transferred to grinding or blending, by constituent.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Prepared route-specific cement constituent
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass after preparation and stock reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -395,12 +433,14 @@ Record the reconciled dry mass of prepared constituents transferred to grinding 
 
 Transfer the product-specific clinker or hydraulic intermediate, gypsum or calcium sulfate, main constituents, and additions from preparation without collapsing their identities.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Prepared route-specific cement constituents
 - Flow property / unit: Mass / kg
 - Amount rule: reconciled dry constituent mass charged to the grinding or blending system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -410,12 +450,14 @@ Transfer the product-specific clinker or hydraulic intermediate, gypsum or calci
 
 Record metered electricity for mills, separators, blending, conveying, internal recirculation, and dust collection.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Electricity, declared plant supply
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity consumed by cement finishing equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_electricity`
@@ -425,12 +467,14 @@ Record metered electricity for mills, separators, blending, conveying, internal 
 
 Record water crossing the foreground boundary and distinguish consumptive use, recirculation, and discharge when applicable.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Water, declared source and use
 - Flow property / unit: Volume or Mass / m3 or kg
 - Amount rule: metered withdrawal minus documented internal recirculation, with discharge reported separately
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_balance`
@@ -448,12 +492,14 @@ Record water crossing the foreground boundary and distinguish consumptive use, r
 
 Record conforming dry cement transferred to the declared product silo by family, standard designation, strength class, and production lot.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Various Cement Products `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net dry mass transferred to storage after deducting externally discarded off-spec material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -465,12 +511,14 @@ Record conforming dry cement transferred to the declared product silo by family,
 
 Record material sent to external recycling, treatment, or disposal. Internal mill returns and dust recirculation remain internal loops.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Off-spec cement or collected cement dust, declared destination
 - Flow property / unit: Mass / kg
 - Amount rule: measured dry mass leaving the process boundary by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dust_rework_and_waste`
@@ -482,12 +530,14 @@ Record material sent to external recycling, treatment, or disposal. Internal mil
 
 Record direct particulate releases from mills, separators, silos, conveyors, and dust-control systems with the monitored size fraction.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: particles (> PM10) `fe0acd60-3ddc-11dd-a70a-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured release for the explicitly matched particle-size fraction
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -503,12 +553,14 @@ Record direct particulate releases from mills, separators, silos, conveyors, and
 
 Transfer only the declared conforming cement from grinding or blending and maintain lot, silo, and product identity.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Various Cement Products `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net dry mass received into the declared product silo
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cement_composition_and_output`
@@ -518,12 +570,14 @@ Transfer only the declared conforming cement from grinding or blending and maint
 
 Include bags, liners, pallets, stretch film, and other packaging only for the declared packaged delivery form.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared cement packaging material
 - Flow property / unit: Mass / kg
 - Amount rule: packaging issue records minus documented reusable packaging returns, by material
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -533,12 +587,14 @@ Include bags, liners, pallets, stretch film, and other packaging only for the de
 
 Record metered electricity and any mobile-equipment fuel used for silos, quality sampling, packing, and loading.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared electricity and equipment fuel
 - Flow property / unit: Energy / kWh and MJ
 - Amount rule: measured energy assigned to storage, packing, and loading by meter or documented physical driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -556,12 +612,14 @@ Record metered electricity and any mobile-equipment fuel used for silos, quality
 
 This is the reference output. It shall retain the declared cement family, standard designation, strength class, clinker or hydraulic-intermediate ratio, main constituent fractions, production route, site, period, and delivery form.
 
+Output measurement — exactly 1,000 kg net dry conforming finished cement, excluding packaging tare. Source basis — 1,000 kg net dry finished cement.
+
 - Selected flow: Various Cement Products `eb61e60c-c9e9-4f78-b1c4-30f47476ec0c`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: exactly 1,000 kg net dry conforming finished cement, excluding packaging tare
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-explanatory-notes-2024`
@@ -572,12 +630,14 @@ This is the reference output. It shall retain the declared cement family, standa
 
 Record damaged packaging and loading losses sent outside the facility by material and destination.
 
+Source basis — per 1,000 kg net dry finished cement.
+
 - Selected flow: Declared packaging or loading waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass leaving the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry finished cement
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_dispatch`
@@ -598,19 +658,21 @@ Record damaged packaging and loading losses sent outside the facility by materia
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cement_composition_and_output` | `constituent_receipt_and_preparation`; `cement_grinding_and_blending`; `storage_quality_and_dispatch` | constituent inputs, formulation, net cement output, product qualifiers | batch tickets, weighbridge records, dosing system, laboratory and silo records | product code; standard; strength class and ages; constituent identity and supplier; wet and dry mass; moisture; batch or silo; output mass; lot; route; delivery form | Reconcile batch formulation, calibrated scales, silo transfers, and laboratory release records to the declared product. | kg dry mass and mass fraction | Per batch or lot, aggregated monthly | One representative continuous reporting period, normally 12 months unless seasonality and campaign production are otherwise justified | Every facility contributing to the declared product | Sum dry constituent and net output masses by product; calculate production-weighted values only from disclosed product outputs. | Scale calibration; laboratory certificate; formulation approval; stock reconciliation; signed production report |
-| `cp_intermediate_mass_balance` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | produced, purchased, sold, transferred, stocked, and consumed clinker or hydraulic intermediate | weighbridge, production meter, stock survey, transfer and purchase records | intermediate type; supplier; produced; purchased; sold; internal in and out; opening and closing stock; consumed dry mass | Reconcile the complete site mass balance by intermediate type and product use. | kg dry mass | Monthly with annual reconciliation | Same reporting period as cement output | All producing and receiving facilities in scope | Opening stock plus production plus purchases plus transfers in equals consumption plus sales plus transfers out plus closing stock, subject to documented reconciliation variance. | Stock survey; calibrated scales; invoices; transfer records; management-approved reconciliation |
-| `cp_fuel_and_thermal_energy` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | kiln, calciner, drying, and other thermal fuels | meter, weighbridge, invoices, fuel laboratory and supplier certificates | fuel identity; use location; mass or volume; moisture; lower heating value; fossil carbon; biogenic carbon; alternative-fuel status | Measure each fuel stream and pair it with source- and period-specific fuel properties. | kg, Nm3, MJ lower heating value | Per delivery and meter period, aggregated monthly | Same reporting period as production | Each kiln, dryer, and thermal unit | Sum energy by fuel and use location; retain fossil, alternative, mixed, and biomass categories separately. | Meter calibration; weighbridge record; fuel analysis; supplier certificate; fuel ledger |
-| `cp_process_electricity` | all processes | electricity by process and supply type | submeter, utility invoice, on-site generation and export meter | purchased electricity; on-site generation; process consumption; export; meter boundary; voltage; supplier and geography | Use process submeters where available; otherwise allocate residual shared electricity with a documented physical driver. | kWh | Continuous or invoice period, aggregated monthly | Same reporting period as production | Each facility and process in scope | Purchased plus on-site electricity consumed minus separately reported exports; do not net exports against unrelated process consumption. | Meter calibration; utility invoice; generation and export records; allocation workbook |
-| `cp_direct_air_emissions` | `integrated_clinker_production`; `cement_grinding_and_blending` | direct fossil and biogenic CO2, NOx, SO2, particulate fractions, and other regulated releases | continuous monitoring, stack test, permit report, mass balance or approved calculation | pollutant; flow identity; concentration; gas flow; operating hours; measured mass; calculation inputs; fossil and biogenic split; particle fraction | Prefer measured releases; where calculated, retain formula, factors, measurement inputs, and approval basis. | kg and supporting monitoring units | Continuous monitoring or each required test period | Same reporting period as production and covering normal and relevant abnormal operation | Every emitting point in the declared system | Sum by matched elementary flow and emitting process; do not map an unspecified dust result to a size-specific flow. | Calibration and QA report; stack-test report; permit submission; calculation workbook |
-| `cp_dust_rework_and_waste` | `integrated_clinker_production`; `cement_grinding_and_blending` | returned dust, internal rework, off-spec cement, external recycling, treatment and disposal | dust collector, weighbridge, stock, waste transfer and rework records | material; dry mass; origin; internal return; external destination; treatment; stock change | Reconcile dust and off-spec material by origin and destination, separating internal loops from boundary-crossing waste. | kg dry mass | Monthly | Same reporting period as production | All dust-control and rework points | Internal returns are not external outputs; sum only measured external destinations as waste outputs. | Waste manifest; weighbridge record; collector log; rework authorization; stock reconciliation |
-| `cp_inbound_transport` | `constituent_receipt_and_preparation` | inbound clinker, constituents, fuels, and packaging | supplier dispatch, weighbridge, carrier and route records | material; supplier origin; destination; mode; distance; payload; mass; backhaul assumption | Match each delivered mass to its actual route and mode; document route estimates when carrier records are incomplete. | tonne, km, tonne-kilometre | Per shipment, aggregated monthly | Same reporting period as production | All included suppliers and receiving facilities | Sum mass multiplied by route distance by material, supplier, mode, and route. | Bill of lading; weighbridge ticket; carrier record; route evidence |
-| `cp_water_balance` | `cement_grinding_and_blending` | withdrawals, consumed water, recirculation and discharge | water meter, utility bill, tank and discharge records | source; withdrawal; recirculation; evaporation or product retention; discharge; destination | Reconcile water by source and destination without treating internal recirculation as a new withdrawal. | m3 or kg | Continuous or monthly | Same reporting period as production | Each facility in scope | Sum withdrawals by source and report recirculation and discharge separately. | Meter calibration; utility bill; discharge report; balance reconciliation |
-| `cp_packaging_and_dispatch` | `storage_quality_and_dispatch` | packaging inputs, reusable returns, packing waste, product loading, bulk or packaged form | packaging issue, packing-line count, warehouse, weighbridge and dispatch records | package material and mass; units issued; reusable returns; damage; loading loss; net cement mass; delivery form | Reconcile packaging issues and waste to packed product; record no packaging input for bulk delivery. | kg packaging and kg net cement | Per batch or dispatch, aggregated monthly | Same reporting period as production | Every packing and loading line in scope | Sum packaging by material per packaged output; keep bulk and packaged products separate unless production-weighted mix is declared. | Supplier specification; packing count; warehouse issue; weighbridge and dispatch record |
+| `cp_cement_composition_and_output` | `constituent_receipt_and_preparation`; `cement_grinding_and_blending`; `storage_quality_and_dispatch` | constituent inputs, formulation, net cement output, product qualifiers | batch tickets, weighbridge records, dosing system, laboratory and silo records | product code; standard; strength class and ages; constituent identity and supplier; wet and dry mass; moisture; batch or silo; output mass; lot; route; delivery form | Reconcile batch formulation, calibrated scales, silo transfers, and laboratory release records to the declared product. Sum dry constituent and net output masses by product; calculate production-weighted values only from disclosed product outputs. | kg dry mass and mass fraction | Per batch or lot, aggregated monthly | One representative continuous reporting period, normally 12 months unless seasonality and campaign production are otherwise justified | Every facility contributing to the declared product | per 1000 kg reference flow | Scale calibration; laboratory certificate; formulation approval; stock reconciliation; signed production report |
+| `cp_intermediate_mass_balance` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | produced, purchased, sold, transferred, stocked, and consumed clinker or hydraulic intermediate | weighbridge, production meter, stock survey, transfer and purchase records | intermediate type; supplier; produced; purchased; sold; internal in and out; opening and closing stock; consumed dry mass | Reconcile the complete site mass balance by intermediate type and product use. Opening stock plus production plus purchases plus transfers in equals consumption plus sales plus transfers out plus closing stock, subject to documented reconciliation variance. | kg dry mass | Monthly with annual reconciliation | Same reporting period as cement output | All producing and receiving facilities in scope | per 1000 kg reference flow | Stock survey; calibrated scales; invoices; transfer records; management-approved reconciliation |
+| `cp_fuel_and_thermal_energy` | `integrated_clinker_production`; `constituent_receipt_and_preparation` | kiln, calciner, drying, and other thermal fuels | meter, weighbridge, invoices, fuel laboratory and supplier certificates | fuel identity; use location; mass or volume; moisture; lower heating value; fossil carbon; biogenic carbon; alternative-fuel status | Measure each fuel stream and pair it with source- and period-specific fuel properties. Sum energy by fuel and use location; retain fossil, alternative, mixed, and biomass categories separately. | kg, Nm3, MJ lower heating value | Per delivery and meter period, aggregated monthly | Same reporting period as production | Each kiln, dryer, and thermal unit | per 1000 kg reference flow | Meter calibration; weighbridge record; fuel analysis; supplier certificate; fuel ledger |
+| `cp_process_electricity` | all processes | electricity by process and supply type | submeter, utility invoice, on-site generation and export meter | purchased electricity; on-site generation; process consumption; export; meter boundary; voltage; supplier and geography | Use process submeters where available; otherwise allocate residual shared electricity with a documented physical driver. Purchased plus on-site electricity consumed minus separately reported exports; do not net exports against unrelated process consumption. | kWh | Continuous or invoice period, aggregated monthly | Same reporting period as production | Each facility and process in scope | per 1000 kg reference flow | Meter calibration; utility invoice; generation and export records; allocation workbook |
+| `cp_direct_air_emissions` | `integrated_clinker_production`; `cement_grinding_and_blending` | direct fossil and biogenic CO2, NOx, SO2, particulate fractions, and other regulated releases | continuous monitoring, stack test, permit report, mass balance or approved calculation | pollutant; flow identity; concentration; gas flow; operating hours; measured mass; calculation inputs; fossil and biogenic split; particle fraction | Prefer measured releases; where calculated, retain formula, factors, measurement inputs, and approval basis. Sum by matched elementary flow and emitting process; do not map an unspecified dust result to a size-specific flow. | kg and supporting monitoring units | Continuous monitoring or each required test period | Same reporting period as production and covering normal and relevant abnormal operation | Every emitting point in the declared system | per 1000 kg reference flow | Calibration and QA report; stack-test report; permit submission; calculation workbook |
+| `cp_dust_rework_and_waste` | `integrated_clinker_production`; `cement_grinding_and_blending` | returned dust, internal rework, off-spec cement, external recycling, treatment and disposal | dust collector, weighbridge, stock, waste transfer and rework records | material; dry mass; origin; internal return; external destination; treatment; stock change | Reconcile dust and off-spec material by origin and destination, separating internal loops from boundary-crossing waste. Internal returns are not external outputs; sum only measured external destinations as waste outputs. | kg dry mass | Monthly | Same reporting period as production | All dust-control and rework points | per 1000 kg reference flow | Waste manifest; weighbridge record; collector log; rework authorization; stock reconciliation |
+| `cp_inbound_transport` | `constituent_receipt_and_preparation` | inbound clinker, constituents, fuels, and packaging | supplier dispatch, weighbridge, carrier and route records | material; supplier origin; destination; mode; distance; payload; mass; backhaul assumption | Match each delivered mass to its actual route and mode; document route estimates when carrier records are incomplete. Sum mass multiplied by route distance by material, supplier, mode, and route. | tonne, km, tonne-kilometre | Per shipment, aggregated monthly | Same reporting period as production | All included suppliers and receiving facilities | per 1000 kg reference flow | Bill of lading; weighbridge ticket; carrier record; route evidence |
+| `cp_water_balance` | `cement_grinding_and_blending` | withdrawals, consumed water, recirculation and discharge | water meter, utility bill, tank and discharge records | source; withdrawal; recirculation; evaporation or product retention; discharge; destination | Reconcile water by source and destination without treating internal recirculation as a new withdrawal. Sum withdrawals by source and report recirculation and discharge separately. | m3 or kg | Continuous or monthly | Same reporting period as production | Each facility in scope | per 1000 kg reference flow | Meter calibration; utility bill; discharge report; balance reconciliation |
+| `cp_packaging_and_dispatch` | `storage_quality_and_dispatch` | packaging inputs, reusable returns, packing waste, product loading, bulk or packaged form | packaging issue, packing-line count, warehouse, weighbridge and dispatch records | package material and mass; units issued; reusable returns; damage; loading loss; net cement mass; delivery form | Reconcile packaging issues and waste to packed product; record no packaging input for bulk delivery. Sum packaging by material per packaged output; keep bulk and packaged products separate unless production-weighted mix is declared. | kg packaging and kg net cement | Per batch or dispatch, aggregated monthly | Same reporting period as production | Every packing and loading line in scope | per 1000 kg reference flow | Supplier specification; packing count; warehouse issue; weighbridge and dispatch record |
 
 ### Calculation Rules
 

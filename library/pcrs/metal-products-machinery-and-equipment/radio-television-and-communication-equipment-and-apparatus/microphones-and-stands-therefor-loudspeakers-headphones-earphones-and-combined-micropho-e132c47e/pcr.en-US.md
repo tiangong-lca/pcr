@@ -38,7 +38,7 @@ The Chinese title is an authored translation checked against the official Chines
 | How much | 1 kg net released product, equivalent to 1 / m_unit units where m_unit is measured kg per unit |
 | How well | Declare bandwidth, rated impedance, sensitivity, distortion and test signal/level/distance/room; meet the documented model-specific acceptance specification |
 | How long or cycle | One completed production campaign to factory gate; downstream service life and use profile must be declared separately, with no default years |
-| reference_flow_link | reference_product |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -108,12 +108,14 @@ All amounts use the same production campaign and are normalized to released prod
 
 Weigh the supplied complete driver; include its magnet, coil, diaphragm and frame once.
 
+Calculation — Weigh the supplied complete driver; include its magnet, coil, diaphragm and frame once. Divide by M_good under calc_normalize.
+
 - Selected flow: Electrodynamic loudspeaker driver
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh the supplied complete driver; include its magnet, coil, diaphragm and frame once. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -123,12 +125,14 @@ Weigh the supplied complete driver; include its magnet, coil, diaphragm and fram
 
 Weigh the finished enclosure including integral finish and terminal cup; obtain its supplier composition and processing boundary.
 
+Calculation — Weigh the finished enclosure including integral finish and terminal cup; obtain its supplier composition and processing boundary. Divide by M_good under calc_normalize.
+
 - Selected flow: Finished MDF loudspeaker enclosure with terminal cup
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh the finished enclosure including integral finish and terminal cup; obtain its supplier composition and processing boundary. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -138,12 +142,14 @@ Weigh the finished enclosure including integral finish and terminal cup; obtain 
 
 Record actual cut cable mass including insulation; length conversion requires measured mass per length.
 
+Calculation — Record actual cut cable mass including insulation; length conversion requires measured mass per length. Divide by M_good under calc_normalize.
+
 - Selected flow: Insulated copper speaker cable
 - Flow property / unit: Mass / kg
-- Amount rule: Record actual cut cable mass including insulation; length conversion requires measured mass per length. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -153,12 +159,14 @@ Record actual cut cable mass including insulation; length conversion requires me
 
 Count issued screws minus returns and multiply by verified screw mass; declare grade and coating.
 
+Calculation — Count issued screws minus returns and multiply by verified screw mass; declare grade and coating. Divide by M_good under calc_normalize.
+
 - Selected flow: Steel screw `895204f6-6425-4814-afc5-cb97e530e892`
 - Flow property / unit: Mass / kg
-- Amount rule: Count issued screws minus returns and multiply by verified screw mass; declare grade and coating. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -168,12 +176,14 @@ Count issued screws minus returns and multiply by verified screw mass; declare g
 
 Weigh the installed uncoated acoustic mat and separately reconcile cutting losses; record fibre and binder composition.
 
+Calculation — Weigh the installed uncoated acoustic mat and separately reconcile cutting losses; record fibre and binder composition. Divide by M_good under calc_normalize.
+
 - Selected flow: Polyester fibre acoustic wadding
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh the installed uncoated acoustic mat and separately reconcile cutting losses; record fibre and binder composition. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -183,12 +193,14 @@ Weigh the installed uncoated acoustic mat and separately reconcile cutting losse
 
 Record flux-free tin-silver-copper solder consumed for terminal joints; require supplier alloy composition, without presuming SAC305.
 
+Calculation — Record flux-free tin-silver-copper solder consumed for terminal joints; require supplier alloy composition, without presuming SAC305. Divide by M_good under calc_normalize.
+
 - Selected flow: Flux-free tin-silver-copper solder
 - Flow property / unit: Mass / kg
-- Amount rule: Record flux-free tin-silver-copper solder consumed for terminal joints; require supplier alloy composition, without presuming SAC305. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -198,12 +210,14 @@ Record flux-free tin-silver-copper solder consumed for terminal joints; require 
 
 Weigh separately supplied solid rosin flux consumed; solvent-containing formulations require separate constituent and emission accounting.
 
+Calculation — Weigh separately supplied solid rosin flux consumed; solvent-containing formulations require separate constituent and emission accounting. Divide by M_good under calc_normalize.
+
 - Selected flow: Solid rosin soldering flux
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh separately supplied solid rosin flux consumed; solvent-containing formulations require separate constituent and emission accounting. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_assembly`
@@ -213,12 +227,14 @@ Weigh separately supplied solid rosin flux consumed; solvent-containing formulat
 
 Meter assembly tools, soldering and fume extraction plus the causally assigned share of facility electricity; exclude test_pack meters.
 
+Calculation — Meter assembly tools, soldering and fume extraction plus the causally assigned share of facility electricity; exclude test_pack meters. Divide by M_good under calc_normalize.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Meter assembly tools, soldering and fume extraction plus the causally assigned share of facility electricity; exclude test_pack meters. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy_assembly`
@@ -232,12 +248,14 @@ Meter assembly tools, soldering and fume extraction plus the causally assigned s
 
 Record net mass transferred to test_pack; preserve lot identity and reconcile work in progress.
 
+Calculation — Record net mass transferred to test_pack; preserve lot identity and reconcile work in progress. Divide by M_good under calc_normalize.
+
 - Selected flow: Assembled passive loudspeaker before final test
 - Flow property / unit: Mass / kg
-- Amount rule: Record net mass transferred to test_pack; preserve lot identity and reconcile work in progress. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_transfer`
@@ -249,12 +267,14 @@ Record net mass transferred to test_pack; preserve lot identity and reconcile wo
 
 Weigh separately collected solder dross sent to recovery; inclusion_condition: dross crosses the boundary; document absence otherwise.
 
+Calculation — Weigh separately collected solder dross sent to recovery; inclusion_condition: dross crosses the boundary; document absence otherwise. Divide by M_good under calc_normalize.
+
 - Selected flow: Waste lead-free solder dross
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh separately collected solder dross sent to recovery; inclusion_condition: dross crosses the boundary; document absence otherwise. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_assembly`
@@ -264,12 +284,14 @@ Weigh separately collected solder dross sent to recovery; inclusion_condition: d
 
 Weigh separately collected rosin residue; inclusion_condition: residue leaves the process; flux remaining on the product belongs in product mass.
 
+Calculation — Weigh separately collected rosin residue; inclusion_condition: residue leaves the process; flux remaining on the product belongs in product mass. Divide by M_good under calc_normalize.
+
 - Selected flow: Waste rosin soldering flux
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh separately collected rosin residue; inclusion_condition: residue leaves the process; flux remaining on the product belongs in product mass. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_assembly`
@@ -285,12 +307,14 @@ Weigh separately collected rosin residue; inclusion_condition: residue leaves th
 
 Use exactly the matched assembled_output transfer mass; this is an internal link, not a second purchased input.
 
+Calculation — Use exactly the matched assembled_output transfer mass; this is an internal link, not a second purchased input. Divide by M_good under calc_normalize.
+
 - Selected flow: Assembled passive loudspeaker before final test
 - Flow property / unit: Mass / kg
-- Amount rule: Use exactly the matched assembled_output transfer mass; this is an internal link, not a second purchased input. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_transfer`
@@ -300,12 +324,14 @@ Use exactly the matched assembled_output transfer mass; this is an internal link
 
 Meter test amplifier wall input, analyser, burn-in and packing equipment over the actual test schedule; include retests.
 
+Calculation — Meter test amplifier wall input, analyser, burn-in and packing equipment over the actual test schedule; include retests. Divide by M_good under calc_normalize.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
-- Amount rule: Meter test amplifier wall input, analyser, burn-in and packing equipment over the actual test schedule; include retests. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_energy_test_pack`
@@ -315,12 +341,14 @@ Meter test amplifier wall input, analyser, burn-in and packing equipment over th
 
 Weigh cartons issued minus unused returns; distinguish delivered cartons from discarded damaged cartons.
 
+Calculation — Weigh cartons issued minus unused returns; distinguish delivered cartons from discarded damaged cartons. Divide by M_good under calc_normalize.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh cartons issued minus unused returns; distinguish delivered cartons from discarded damaged cartons. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_test_pack`
@@ -330,12 +358,14 @@ Weigh cartons issued minus unused returns; distinguish delivered cartons from di
 
 Weigh film issued minus returns; record film grade, thickness and recycled content from supplier evidence.
 
+Calculation — Weigh film issued minus returns; record film grade, thickness and recycled content from supplier evidence. Divide by M_good under calc_normalize.
+
 - Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh film issued minus returns; record film grade, thickness and recycled content from supplier evidence. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_bom_test_pack`
@@ -349,12 +379,14 @@ Weigh film issued minus returns; record film grade, thickness and recycled conte
 
 Normalize released net product mass M_good to 1 kg; exclude all packaging mass and include successful rework only once.
 
+Output measurement — Normalize released net product mass M_good to 1 kg; exclude all packaging mass and include successful rework only once.
+
 - Selected flow: Passive loudspeaker in MDF enclosure
 - Flow property / unit: Mass / kg
-- Amount rule: Normalize released net product mass M_good to 1 kg; exclude all packaging mass and include successful rework only once.
+- Amount rule: 1 kg
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_release`
@@ -366,12 +398,14 @@ Normalize released net product mass M_good to 1 kg; exclude all packaging mass a
 
 Weigh irreparable complete units transferred to an identified treatment operator; repairable work in progress is not waste.
 
+Calculation — Weigh irreparable complete units transferred to an identified treatment operator; repairable work in progress is not waste. Divide by M_good under calc_normalize.
+
 - Selected flow: Discarded passive loudspeaker
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh irreparable complete units transferred to an identified treatment operator; repairable work in progress is not waste. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_test_pack`
@@ -381,12 +415,14 @@ Weigh irreparable complete units transferred to an identified treatment operator
 
 Weigh the separately collected cardboard packaging waste; exclude product packaging dispatched with good units.
 
+Calculation — Weigh the separately collected cardboard packaging waste; exclude product packaging dispatched with good units. Divide by M_good under calc_normalize.
+
 - Selected flow: Packaging waste, cardboard `72270223-04b1-4986-a546-94e5a0821317`
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh the separately collected cardboard packaging waste; exclude product packaging dispatched with good units. Divide by M_good under calc_normalize.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: `calculated_value`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net released loudspeaker
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `calculated_from_collection`
 - Collection protocol: `cp_waste_test_pack`
@@ -405,18 +441,20 @@ Weigh the separately collected cardboard packaging waste; exclude product packag
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_bom_assembly | assembly | components and packaging | supplier records and weighing | model; batch; supplier part; material composition; unit count; sample unit masses; issued/returned mass; opening/closing stock; moisture; assembly boundary | Reconcile store issues and returns with calibrated weighing and BOM revision | kg; units; m | each batch and each supplier/design change | one declared representative production period including normal starts and rework | actual assembly site and named suppliers | Net consumption by component divided by M_good; retain losses separately | calibration; scale resolution; sample coverage; supplier declarations; signed stock reconciliation |
-| cp_bom_test_pack | test_pack | components and packaging | supplier records and weighing | model; batch; supplier part; material composition; unit count; sample unit masses; issued/returned mass; opening/closing stock; moisture; assembly boundary | Reconcile store issues and returns with calibrated weighing and BOM revision | kg; units; m | each batch and each supplier/design change | one declared representative production period including normal starts and rework | actual assembly site and named suppliers | Net consumption by component divided by M_good; retain losses separately | calibration; scale resolution; sample coverage; supplier declarations; signed stock reconciliation |
-| cp_energy_assembly | assembly | electricity | submeter and equipment log | meter id; boundary; start/end kWh; time; idle state; active/standby power; test duration; rework time; model throughput; allocation driver | Submeter both processes; validate any power-time fallback against metering | kWh; W; h | each campaign; timestamped test logs | same period as released product | assembly, extraction and test stations; documented shared facility load | Convert kWh to MJ; reconcile process totals and allocated shared load to site meters; divide by M_good | meter calibration; timestamp checks; allocation driver validation |
-| cp_energy_test_pack | test_pack | electricity | submeter and equipment log | meter id; boundary; start/end kWh; time; idle state; active/standby power; test duration; rework time; model throughput; allocation driver | Submeter both processes; validate any power-time fallback against metering | kWh; W; h | each campaign; timestamped test logs | same period as released product | assembly, extraction and test stations; documented shared facility load | Convert kWh to MJ; reconcile process totals and allocated shared load to site meters; divide by M_good | meter calibration; timestamp checks; allocation driver validation |
-| cp_transfer | assembly | internal loudspeaker transfer | batch transfer and WIP register | batch id; unit count; sampled mass; transfer time; opening/closing WIP; rework route | Match output and input transfer slips and physically reconcile WIP | kg; units | each transfer | same inventory period | paired sending/receiving stations | Link equal transferred masses; account for period-boundary WIP; eliminate internal links from consolidated totals | signed transfer records; WIP checks |
+| cp_bom_assembly | assembly | components and packaging | supplier records and weighing | model; batch; supplier part; material composition; unit count; sample unit masses; issued/returned mass; opening/closing stock; moisture; assembly boundary | Reconcile store issues and returns with calibrated weighing and BOM revision. Net consumption by component divided by M_good; retain losses separately | kg; units; m | each batch and each supplier/design change | one declared representative production period including normal starts and rework | actual assembly site and named suppliers | per 1 kg reference flow | calibration; scale resolution; sample coverage; supplier declarations; signed stock reconciliation |
+| cp_bom_test_pack | test_pack | components and packaging | supplier records and weighing | model; batch; supplier part; material composition; unit count; sample unit masses; issued/returned mass; opening/closing stock; moisture; assembly boundary | Reconcile store issues and returns with calibrated weighing and BOM revision. Net consumption by component divided by M_good; retain losses separately | kg; units; m | each batch and each supplier/design change | one declared representative production period including normal starts and rework | actual assembly site and named suppliers | per 1 kg reference flow | calibration; scale resolution; sample coverage; supplier declarations; signed stock reconciliation |
+| cp_energy_assembly | assembly | electricity | submeter and equipment log | meter id; boundary; start/end kWh; time; idle state; active/standby power; test duration; rework time; model throughput; allocation driver | Submeter both processes; validate any power-time fallback against metering. Convert kWh to MJ; reconcile process totals and allocated shared load to site meters; divide by M_good | kWh; W; h | each campaign; timestamped test logs | same period as released product | assembly, extraction and test stations; documented shared facility load | per 1 kg reference flow | meter calibration; timestamp checks; allocation driver validation |
+| cp_energy_test_pack | test_pack | electricity | submeter and equipment log | meter id; boundary; start/end kWh; time; idle state; active/standby power; test duration; rework time; model throughput; allocation driver | Submeter both processes; validate any power-time fallback against metering. Convert kWh to MJ; reconcile process totals and allocated shared load to site meters; divide by M_good | kWh; W; h | each campaign; timestamped test logs | same period as released product | assembly, extraction and test stations; documented shared facility load | per 1 kg reference flow | meter calibration; timestamp checks; allocation driver validation |
+| cp_transfer | assembly | internal loudspeaker transfer | batch transfer and WIP register | batch id; unit count; sampled mass; transfer time; opening/closing WIP; rework route | Match output and input transfer slips and physically reconcile WIP. Link equal transferred masses; account for period-boundary WIP; eliminate internal links from consolidated totals | kg; units | each transfer | same inventory period | paired sending/receiving stations | per 1 kg reference flow | signed transfer records; WIP checks |
 | cp_release | test_pack | reference product and performance | acceptance tests and release register | serial/model; signal; impedance; bandwidth; sensitivity; distortion; test level; distance; environment; calibration; pass/fail; retest; released count; net unit mass; included accessories | Use documented model acceptance procedure and calibrated tests; weigh saleable product without packaging | kg; units; declared test units | each released lot; test frequency specified by actual acceptance plan | same production campaign | final test and packing line | M_good equals released count times verified net unit mass by model; include a repaired unit only once | test logs; calibration; acceptance plan; release authorisation |
-| cp_waste_assembly | assembly | each separate waste stream | waste weighing and transfer record | stream composition; container tare; gross/net mass; date; lot; destination; waste/product status; recovery or disposal; retained residues; capture evidence | Weigh each segregated stream; reconcile receiver tickets; screen direct emissions and identify each substance | kg | each removal and campaign balance | same period as material use | production site to named receiving operator | Deduct tare and normalize each waste separately by M_good; disclose stock changes and any measured direct emissions | transfer tickets; composition/SDS; calibrated weighing; treatment route evidence |
-| cp_waste_test_pack | test_pack | each separate waste stream | waste weighing and transfer record | stream composition; container tare; gross/net mass; date; lot; destination; waste/product status; recovery or disposal; retained residues; capture evidence | Weigh each segregated stream; reconcile receiver tickets; screen direct emissions and identify each substance | kg | each removal and campaign balance | same period as material use | production site to named receiving operator | Deduct tare and normalize each waste separately by M_good; disclose stock changes and any measured direct emissions | transfer tickets; composition/SDS; calibrated weighing; treatment route evidence |
+| cp_waste_assembly | assembly | each separate waste stream | waste weighing and transfer record | stream composition; container tare; gross/net mass; date; lot; destination; waste/product status; recovery or disposal; retained residues; capture evidence | Weigh each segregated stream; reconcile receiver tickets; screen direct emissions and identify each substance. Deduct tare and normalize each waste separately by M_good; disclose stock changes and any measured direct emissions | kg | each removal and campaign balance | same period as material use | production site to named receiving operator | per 1 kg reference flow | transfer tickets; composition/SDS; calibrated weighing; treatment route evidence |
+| cp_waste_test_pack | test_pack | each separate waste stream | waste weighing and transfer record | stream composition; container tare; gross/net mass; date; lot; destination; waste/product status; recovery or disposal; retained residues; capture evidence | Weigh each segregated stream; reconcile receiver tickets; screen direct emissions and identify each substance. Deduct tare and normalize each waste separately by M_good; disclose stock changes and any measured direct emissions | kg | each removal and campaign balance | same period as material use | production site to named receiving operator | per 1 kg reference flow | transfer tickets; composition/SDS; calibrated weighing; treatment route evidence |
 
 
 ### Calculation Rules

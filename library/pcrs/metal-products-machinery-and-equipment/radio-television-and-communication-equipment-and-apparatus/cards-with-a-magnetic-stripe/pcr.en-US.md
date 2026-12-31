@@ -35,11 +35,11 @@ The representative route converts purchased rigid PVC sheet and magnetic-stripe 
 | How much | 1 kg of conforming finished cards |
 | How well | Meets the declared customer specification or applicable card standard for dimensions, substrate, magnetic-stripe characteristics, and any encoded or personalized state |
 | How long or cycle | One production lot through factory-gate acceptance; post-gate service life is outside the reference function |
-| reference_flow_link | The finished magnetic-stripe-card output row `finished_magnetic_stripe_cards` |
+| reference_flow_link | `finished_magnetic_stripe_cards` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cards with a magnetic stripe `adb750d0-17eb-447e-8b33-2b60040d4022` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The representative route converts purchased rigid PVC sheet and magnetic-stripe 
 | Required qualifiers | substrate material and grade; finished-card dimensions and mean mass; magnetic-stripe coercivity or declared stripe specification; blank, encoded, embossed, or personalized state; printing and curing technology; recycled content; production geography; reference period; unpackaged factory-gate boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The finished magnetic-stripe-card output row `finished_magnetic_stripe_cards`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Record the mass of purchased rigid PVC sheet consumed in conforming cards, measu
 - Amount rule: measured net mass issued to card manufacturing, reconciled to inventory change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -117,7 +119,7 @@ Record the mass of the supplied magnetic-recording stripe foil or laminate actua
 - Amount rule: measured net foil mass issued to stripe application, reconciled to unused returned roll and separately measured waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -132,7 +134,7 @@ Record the mass of printing ink consumed for the reported product. The evidenced
 - Amount rule: measured ink issued minus recoverable returned ink over the accounting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -147,7 +149,7 @@ Record the thermo-print-compatible gloss-oil formulation applied by screen print
 - Amount rule: measured mass issued to screen printing minus unused returned formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -162,7 +164,7 @@ Record the protective gloss-oil formulation applied by offset printing in the re
 - Amount rule: measured mass issued to offset printing minus unused returned formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -177,7 +179,7 @@ Record isopropanol used in lithographic fountain solution or printing-equipment 
 - Amount rule: measured net isopropanol issued, including the isopropanol fraction of prepared fountain solution, reconciled to returned stock, recovered solvent, spent solution and direct release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -192,7 +194,7 @@ Record process water used in fountain solution or water-based printing-equipment
 - Amount rule: measured or batch-recipe mass of process water entering fountain solution and printing cleanup, excluding returned or internally recirculated water until it leaves the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -207,7 +209,7 @@ Record natural gas only when it is combusted onsite to supply drying, curing or 
 - Amount rule: metered or invoice-reconciled volume attributable to the reporting process at declared temperature and pressure reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_fuel_and_emissions`
@@ -222,7 +224,7 @@ Record metered purchased electricity consumed by printing, curing, stripe applic
 - Amount rule: metered electricity attributable to the reporting process, converted to MJ when necessary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -240,12 +242,14 @@ Record metered purchased electricity consumed by printing, curing, stripe applic
 
 Record only cards that passed the declared acceptance criteria at the factory gate. The output mass establishes the normalization denominator and excludes shipment packaging.
 
+Output measurement — measured mass of quality-accepted finished cards in the reporting lot or period.
+
 - Selected flow: Cards with a magnetic stripe `adb750d0-17eb-447e-8b33-2b60040d4022`
 - Flow property / unit: Mass / kg
-- Amount rule: measured mass of quality-accepted finished cards in the reporting lot or period
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_scrap`
@@ -262,7 +266,7 @@ Record solid PVC offcuts and rejected PVC cards that leave the process for treat
 - Amount rule: measured mass transferred out of the process as PVC card scrap, excluding internally reused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_scrap`
@@ -277,7 +281,7 @@ Record unused ink, ink-bearing press residue and separately collected ink cleanu
 - Amount rule: measured mass of separately collected waste ink transferred out of the process, net of reusable ink returned to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -292,7 +296,7 @@ Record spent isopropanol-containing fountain or cleanup solution transferred for
 - Amount rule: measured mass transferred out of the process, with isopropanol fraction determined from formulation, analysis or a documented solvent balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -307,7 +311,7 @@ Record water-based washwater from card-printing equipment that leaves the proces
 - Amount rule: measured mass of printing-equipment cleaning wastewater transferred out of the process, including separately documented ink and isopropanol fractions and excluding internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -324,7 +328,7 @@ Record the isopropanol mass released directly to air from fountain solution, pri
 - Amount rule: direct measurement or an isopropanol mass balance using input, recovered solvent, spent-solution content, wastewater content, retained mass and documented control destruction; never use total VOC as an isopropanol proxy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_printing_materials_and_releases`
@@ -339,7 +343,7 @@ Record direct fossil carbon dioxide only when natural gas is combusted onsite fo
 - Amount rule: measured stack release or fuel-based carbon balance using attributable natural-gas quantity, supplier carbon content and documented oxidation; reconcile any captured carbon separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming finished magnetic-stripe cards
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_fuel_and_emissions`
@@ -356,15 +360,17 @@ Record direct fossil carbon dioxide only when natural gas is combusted onsite fo
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `card_manufacturing` | PVC sheet and magnetic-stripe foil inputs | weigh tickets, issue/return records, invoices, and inventory records | material identity; supplier; lot; gross issued mass; returned mass; opening and closing inventory; date; product order | reconcile issued, returned, and inventory-change records by concrete material | kg | each issue/return, aggregated monthly or by production lot | representative continuous production period, normally at least 12 months or the complete shorter campaign | all lines and storage locations serving the declared product | sum net consumed mass by material; normalize each material separately to conforming output mass | calibrated scale records; inventory reconciliation; supplier specification; exception log |
-| `cp_printing_materials_and_releases` | `card_manufacturing` | printing ink, gloss oil, isopropanol, process water, waste ink, spent isopropanol solution, cleaning wastewater and isopropanol to air | issue/return and batch records; supplier formulation or SDS; cleanup log; waste-transfer weights; wastewater meter or batch volume with density; air test or solvent-balance worksheet | material and formulation identity; gross issue and return; isopropanol fraction; water input; cleanup event; waste-stream mass and composition; recovered solvent; control capture and destruction; release point; date; product order | reconcile each named input and output separately; derive isopropanol release only after subtracting measured recovery, waste-bound mass, retained mass and documented destruction | kg | each batch and cleanup event, aggregated monthly or by production lot | same period as product, substrate and energy records | every screen, offset, coating, drying and cleanup operation serving the declared product | sum each atomic exchange without double counting mixed-waste constituents; normalize to conforming output mass | supplier formulation or SDS; calibrated issue and waste weights; cleanup log; waste manifest; wastewater record; control-device and solvent-balance evidence |
-| `cp_electricity` | `card_manufacturing` | purchased electricity | utility meter, submeter, and machine-run records | meter identifier; opening and closing reading; unit; timestamp; machine run time; product order; allocation driver | use dedicated submeters where available; otherwise apply the declared shared-electricity allocation rule | kWh or MJ | continuous or shift readings, aggregated monthly or by lot | same period as product and material records | all equipment and auxiliaries inside the declared foreground boundary | subtract excluded loads, allocate documented shared loads, convert kWh to MJ, and normalize to conforming output mass | meter calibration or utility invoice reconciliation; allocation worksheet; downtime log |
-| `cp_thermal_fuel_and_emissions` | `card_manufacturing` | gaseous natural gas and direct fossil carbon dioxide | fuel meter, invoice, supplier composition, combustion log, stack measurement or carbon-balance worksheet | meter readings; reference temperature and pressure; product run time; allocation driver; carbon content; oxidation basis; captured carbon; measurement method | use dedicated fuel metering where available; otherwise allocate by documented burner operating time and load; calculate carbon dioxide only from attributable onsite fuel or use representative stack measurement | m3 natural gas and kg carbon dioxide | continuous or shift records, aggregated monthly or by lot | same period as product and material records | onsite drying, curing and lamination burners inside the declared boundary | normalize fuel and direct carbon dioxide separately; exclude upstream supply and electricity-generation emissions | meter calibration or invoice reconciliation; supplier gas specification; burner log; stack report or carbon-balance worksheet |
-| `cp_product_and_scrap` | `card_manufacturing` | conforming card output and PVC scrap | production count, sample mass, finished-goods receipt, rejection, and waste-transfer records | accepted count; sampled card mass; accepted output mass; scrap mass; return-to-process mass; treatment route; date; product order | weigh finished output and scrap; where output is counted, apply the lot-specific count-to-mass rule | kg and item | each lot or shift, aggregated over the reporting period | same period as material and electricity records | every line making the declared product | sum accepted output and externally transferred scrap separately; exclude internal recirculation from waste | scale calibration; acceptance report; sampling record; waste transfer document; mass-balance investigation |
+| `cp_material_inputs` | `card_manufacturing` | PVC sheet and magnetic-stripe foil inputs | weigh tickets, issue/return records, invoices, and inventory records | material identity; supplier; lot; gross issued mass; returned mass; opening and closing inventory; date; product order | reconcile issued, returned, and inventory-change records by concrete material. sum net consumed mass by material; normalize each material separately to conforming output mass | kg | each issue/return, aggregated monthly or by production lot | representative continuous production period, normally at least 12 months or the complete shorter campaign | all lines and storage locations serving the declared product | per 1 kg reference flow | calibrated scale records; inventory reconciliation; supplier specification; exception log |
+| `cp_printing_materials_and_releases` | `card_manufacturing` | printing ink, gloss oil, isopropanol, process water, waste ink, spent isopropanol solution, cleaning wastewater and isopropanol to air | issue/return and batch records; supplier formulation or SDS; cleanup log; waste-transfer weights; wastewater meter or batch volume with density; air test or solvent-balance worksheet | material and formulation identity; gross issue and return; isopropanol fraction; water input; cleanup event; waste-stream mass and composition; recovered solvent; control capture and destruction; release point; date; product order | reconcile each named input and output separately; derive isopropanol release only after subtracting measured recovery, waste-bound mass, retained mass and documented destruction. sum each atomic exchange without double counting mixed-waste constituents; normalize to conforming output mass | kg | each batch and cleanup event, aggregated monthly or by production lot | same period as product, substrate and energy records | every screen, offset, coating, drying and cleanup operation serving the declared product | per 1 kg reference flow | supplier formulation or SDS; calibrated issue and waste weights; cleanup log; waste manifest; wastewater record; control-device and solvent-balance evidence |
+| `cp_electricity` | `card_manufacturing` | purchased electricity | utility meter, submeter, and machine-run records | meter identifier; opening and closing reading; unit; timestamp; machine run time; product order; allocation driver | use dedicated submeters where available; otherwise apply the declared shared-electricity allocation rule. subtract excluded loads, allocate documented shared loads, convert kWh to MJ, and normalize to conforming output mass | kWh or MJ | continuous or shift readings, aggregated monthly or by lot | same period as product and material records | all equipment and auxiliaries inside the declared foreground boundary | per 1 kg reference flow | meter calibration or utility invoice reconciliation; allocation worksheet; downtime log |
+| `cp_thermal_fuel_and_emissions` | `card_manufacturing` | gaseous natural gas and direct fossil carbon dioxide | fuel meter, invoice, supplier composition, combustion log, stack measurement or carbon-balance worksheet | meter readings; reference temperature and pressure; product run time; allocation driver; carbon content; oxidation basis; captured carbon; measurement method | use dedicated fuel metering where available; otherwise allocate by documented burner operating time and load; calculate carbon dioxide only from attributable onsite fuel or use representative stack measurement. normalize fuel and direct carbon dioxide separately; exclude upstream supply and electricity-generation emissions | m3 natural gas and kg carbon dioxide | continuous or shift records, aggregated monthly or by lot | same period as product and material records | onsite drying, curing and lamination burners inside the declared boundary | per 1 kg reference flow | meter calibration or invoice reconciliation; supplier gas specification; burner log; stack report or carbon-balance worksheet |
+| `cp_product_and_scrap` | `card_manufacturing` | conforming card output and PVC scrap | production count, sample mass, finished-goods receipt, rejection, and waste-transfer records | accepted count; sampled card mass; accepted output mass; scrap mass; return-to-process mass; treatment route; date; product order | weigh finished output and scrap; where output is counted, apply the lot-specific count-to-mass rule. sum accepted output and externally transferred scrap separately; exclude internal recirculation from waste | kg and item | each lot or shift, aggregated over the reporting period | same period as material and electricity records | every line making the declared product | per 1 kg reference flow | scale calibration; acceptance report; sampling record; waste transfer document; mass-balance investigation |
 
 ### Calculation Rules
 

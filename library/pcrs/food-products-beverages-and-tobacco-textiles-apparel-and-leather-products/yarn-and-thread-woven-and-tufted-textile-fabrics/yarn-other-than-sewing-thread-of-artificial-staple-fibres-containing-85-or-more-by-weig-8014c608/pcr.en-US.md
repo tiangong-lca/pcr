@@ -33,11 +33,11 @@ The scope excludes synthetic staple-fibre yarn, yarn containing less than 85% ar
 | How much | 1 kg net yarn |
 | How well | Not sewing thread; at least 85% artificial staple fibres by mass; not put up for retail sale; composition, yarn count, twist, spinning system, moisture basis, and dye state declared |
 | How long or cycle | One declared production lot; no service duration |
-| reference_flow_link | The 1 kg net reference product flow defined below |
+| reference_flow_link | `artificial_staple_fibre_yarn_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net yarn |
+| Reference amount | 1 |
 | Reference product flow | Yarn (other than sewing thread) of artificial staple fibres, containing 85% or more by weight of such fibres, not put up for retail sale `b2fccf4f-e4c4-4723-9e9b-ef0956abd0fc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The scope excludes synthetic staple-fibre yarn, yarn containing less than 85% ar
 | Required qualifiers | constituent fibre names and mass shares; artificial-fibre mass share; yarn count or linear density; twist direction and level; spinning system; moisture basis; dye state; industrial package type; production geography; production period |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, reference-flow comments, product description, or an equivalent data-package field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The 1 kg net reference product flow defined below
+
+Quantity basis — 1 kg net yarn
 
 ## 4. Measurement and Unit Rules
 
@@ -98,7 +102,7 @@ Purchased viscose staple fibre crosses the mill gate as the representative route
 - Amount rule: Measure lot-level net fibre mass issued to the included spinning process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fibre_input_mass`
@@ -112,7 +116,7 @@ Delivered electricity powers opening, cleaning, carding, drawing, applicable com
 - Amount rule: Record delivered electricity from a dedicated meter or a documented equipment-level allocation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -126,7 +130,7 @@ The purchased mineral-oil-based spinning lubricant is recorded as one product in
 - Amount rule: Measure purchased product mass issued to the included production lots, net of documented closing stock.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricant_mass`
@@ -141,7 +145,7 @@ The paperboard cone that leaves the mill with industrial yarn is recorded separa
 - Amount rule: Measure the mass of paperboard cones shipped with the reference production lots.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -155,7 +159,7 @@ Low-density polyethylene stretch film used to secure industrial yarn packages is
 - Amount rule: Measure film mass issued to the reference production lots, net of unused returned film.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass`
@@ -172,12 +176,14 @@ Low-density polyethylene stretch film used to secure industrial yarn packages is
 
 The wound industrial yarn is the measured reference output of the included process.
 
+Output measurement — Measure net conforming yarn mass excluding removable packaging, then normalize the dataset to 1 kg.
+
 - Selected flow: Yarn (other than sewing thread) of artificial staple fibres, containing 85% or more by weight of such fibres, not put up for retail sale `b2fccf4f-e4c4-4723-9e9b-ef0956abd0fc`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure net conforming yarn mass excluding removable packaging, then normalize the dataset to 1 kg.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_output_mass`
@@ -194,7 +200,7 @@ Loose viscose fibre fly removed by collection and housekeeping during staple-yar
 - Amount rule: Weigh collected fibre fly assigned to the reference production lots.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -208,7 +214,7 @@ Off-specification viscose yarn, broken ends, and winding rejects that leave the 
 - Amount rule: Weigh yarn-form waste assigned to the reference production lots.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net yarn output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass`
@@ -226,16 +232,18 @@ Off-specification viscose yarn, broken ends, and winding rejects that leave the 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fibre_input_mass` | `secondary_staple_spinning` | `viscose_staple_fibre_input` | weighbridge, warehouse issue, and stock record | supplier; fibre generic name; lot id; gross mass; tare mass; moisture basis; opening stock; closing stock | calibrated scale plus stock reconciliation | kg | each lot; monthly reconciliation | same period as yarn output | all included fibre stores and lines | issued mass = opening stock + receipts - closing stock - documented transfers | calibration record; supplier specification; stock reconciliation |
-| `cp_electricity_meter` | `secondary_staple_spinning` | `cn_grid_medium_voltage_electricity` | electricity meter and equipment operating log | meter id; opening reading; closing reading; voltage level; grid geography; production hours; equipment load where allocated | dedicated meter preferred; otherwise documented equipment calculation | kWh | continuous or shift reading | same period as yarn output | all included process and directly attributable auxiliary equipment | subtract opening from closing reading; remove documented excluded loads; allocate shared load under `shared_equipment_allocation` | meter calibration; bills; operating logs; allocation worksheet |
-| `cp_lubricant_mass` | `secondary_staple_spinning` | `mineral_oil_spinning_lubricant` | purchase, issue, return, and stock record | product trade name; supplier; safety-data-sheet id; opening stock; issued mass; returned mass; closing stock; lot linkage | calibrated scale and inventory reconciliation | kg | each issue; monthly reconciliation | same period as yarn output | included lines only | consumed mass = opening stock + receipts - returns - closing stock - documented transfers | scale calibration; purchase invoice; safety data sheet; stock reconciliation |
-| `cp_packaging_mass` | `secondary_staple_spinning` | `paperboard_yarn_cone`; `ldpe_stretch_film` | bill of materials, package count, and component weighing | package configuration; component identity; component count; representative component mass; total yarn mass shipped | count components and verify mass on a calibrated scale | kg | each package configuration; monthly aggregation | same period as yarn output | packages leaving the included mill gate | component mass = count multiplied by verified unit mass, reconciled with issues and returns | bill of materials; scale calibration; issue record; shipment record |
+| `cp_fibre_input_mass` | `secondary_staple_spinning` | `viscose_staple_fibre_input` | weighbridge, warehouse issue, and stock record | supplier; fibre generic name; lot id; gross mass; tare mass; moisture basis; opening stock; closing stock | calibrated scale plus stock reconciliation. issued mass = opening stock + receipts - closing stock - documented transfers | kg | each lot; monthly reconciliation | same period as yarn output | all included fibre stores and lines | per 1 kg reference flow | calibration record; supplier specification; stock reconciliation |
+| `cp_electricity_meter` | `secondary_staple_spinning` | `cn_grid_medium_voltage_electricity` | electricity meter and equipment operating log | meter id; opening reading; closing reading; voltage level; grid geography; production hours; equipment load where allocated | dedicated meter preferred; otherwise documented equipment calculation. subtract opening from closing reading; remove documented excluded loads; allocate shared load under `shared_equipment_allocation` | kWh | continuous or shift reading | same period as yarn output | all included process and directly attributable auxiliary equipment | per 1 kg reference flow | meter calibration; bills; operating logs; allocation worksheet |
+| `cp_lubricant_mass` | `secondary_staple_spinning` | `mineral_oil_spinning_lubricant` | purchase, issue, return, and stock record | product trade name; supplier; safety-data-sheet id; opening stock; issued mass; returned mass; closing stock; lot linkage | calibrated scale and inventory reconciliation. consumed mass = opening stock + receipts - returns - closing stock - documented transfers | kg | each issue; monthly reconciliation | same period as yarn output | included lines only | per 1 kg reference flow | scale calibration; purchase invoice; safety data sheet; stock reconciliation |
+| `cp_packaging_mass` | `secondary_staple_spinning` | `paperboard_yarn_cone`; `ldpe_stretch_film` | bill of materials, package count, and component weighing | package configuration; component identity; component count; representative component mass; total yarn mass shipped | count components and verify mass on a calibrated scale. component mass = count multiplied by verified unit mass, reconciled with issues and returns | kg | each package configuration; monthly aggregation | same period as yarn output | packages leaving the included mill gate | per 1 kg reference flow | bill of materials; scale calibration; issue record; shipment record |
 | `cp_yarn_output_mass` | `secondary_staple_spinning` | `artificial_staple_fibre_yarn_output` | final scale and quality-release record | product id; lot id; gross package mass; cone mass; wrap mass; net yarn mass; moisture basis; composition; yarn count; twist; release status | calibrated final weighing and quality release | kg | each finished lot | same period as all input and waste records | all conforming output from included lines | sum released net yarn mass; exclude removable packaging and nonconforming output | scale calibration; release certificate; composition evidence; batch record |
-| `cp_waste_mass` | `secondary_staple_spinning` | `viscose_fibre_fly_waste`; `viscose_yarn_waste` | segregated waste-container and dispatch record | waste row id; container id; gross mass; tare mass; lot or line; destination; stock change | segregated collection and calibrated weighing | kg | each container or dispatch; monthly reconciliation | same period as yarn output | all included lines and directly attributable collection points | net waste mass = gross - tare, adjusted for opening and closing waste stock | scale calibration; photographs or container labels; dispatch receipt; destination record |
+| `cp_waste_mass` | `secondary_staple_spinning` | `viscose_fibre_fly_waste`; `viscose_yarn_waste` | segregated waste-container and dispatch record | waste row id; container id; gross mass; tare mass; lot or line; destination; stock change | segregated collection and calibrated weighing. net waste mass = gross - tare, adjusted for opening and closing waste stock | kg | each container or dispatch; monthly reconciliation | same period as yarn output | all included lines and directly attributable collection points | per 1 kg reference flow | scale calibration; photographs or container labels; dispatch receipt; destination record |
 
 ### Calculation Rules
 

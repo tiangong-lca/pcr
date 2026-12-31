@@ -39,7 +39,7 @@ Grapefruit concentrate as a product sold in its concentrated state, grapefruit n
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Grapefruit juice `796385da-cb79-4275-8087-13bc9656ff65` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record sound grapefruit entering the controlled preparation line after separatel
 - Amount rule: accepted fresh-grapefruit mass assigned to the represented production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_mass_records`
@@ -126,7 +126,7 @@ Record process water used for washing, fruit handling, oil recovery, extraction 
 - Amount rule: metered or tank-balance water supplied to the fresh-fruit route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_utility_records`
@@ -148,7 +148,7 @@ Record metered electricity for conveying, sorting, washing, oil recovery, extrac
 - Amount rule: route-specific meter total or documented allocation of site electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_utility_records`
@@ -173,13 +173,15 @@ Record metered electricity for conveying, sorting, washing, oil recovery, extrac
 
 Record the measured juice mass after mechanical extraction and screening or finishing, before downstream blending or preservation.
 
+Source basis — per kg accepted fresh grapefruit and per 1 kg reference grapefruit juice.
+
 - Selected flow: Grapefruit juice, intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured intermediate juice mass at the extraction-process hand-off
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fresh grapefruit and per 1 kg reference grapefruit juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_mass_records`
 
@@ -187,13 +189,15 @@ Record the measured juice mass after mechanical extraction and screening or fini
 
 Record recovered citrus oil as a co-product only when it leaves the process with a documented use or market; otherwise record its actual waste treatment.
 
+Source basis — per kg accepted fresh grapefruit.
+
 - Selected flow: Grapefruit essential oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured recovered oil mass leaving the extraction process as a co-product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fresh grapefruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_mass_records`
 
@@ -201,13 +205,15 @@ Record recovered citrus oil as a co-product only when it leaves the process with
 
 Record separated citrus solids as product output only when a documented downstream use makes them a co-product; identify the material state and destination.
 
+Source basis — per kg accepted fresh grapefruit.
+
 - Selected flow: Grapefruit peel, pulp, and seeds for further use
 - Flow property / unit: Mass / kg
 - Amount rule: measured usable residue mass dispatched for further use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fresh grapefruit
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_mass_records`
 
@@ -217,13 +223,15 @@ Record separated citrus solids as product output only when a documented downstre
 
 Record rejected fruit, peel, pulp, seeds, and other organic solids that leave without a co-product function, separated by treatment route where materially different.
 
+Source basis — per kg accepted fresh grapefruit and per 1 kg reference grapefruit juice.
+
 - Selected flow: Citrus processing organic waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by destination and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted fresh grapefruit and per 1 kg reference grapefruit juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fresh_route_mass_records`
 - Range: Provisional citrus-solid mass-balance screen
@@ -244,7 +252,7 @@ Record wastewater leaving fruit preparation, oil recovery, extraction, and finis
 - Amount rule: measured or water-balance wastewater mass assigned to the fresh-fruit route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_water_effluent_records`
@@ -274,7 +282,7 @@ Record each purchased grapefruit-derived input separately by concentration state
 - Amount rule: measured input mass by concentration state and supplier lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_batch_records`
@@ -296,7 +304,7 @@ Record potable water added to reconstitute concentrate or adjust the declared bl
 - Amount rule: batch-meter or formulation-record water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_batch_records`
@@ -318,7 +326,7 @@ Record every added sweetener, restored grapefruit component, clarification mater
 - Amount rule: formulation or issue-record mass for each substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_batch_records`
@@ -332,7 +340,7 @@ Record metered or allocated electricity for concentrate handling, pumping, mixin
 - Amount rule: route-specific meter total or documented allocation of site electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_utility_records`
@@ -357,13 +365,15 @@ Record metered or allocated electricity for concentrate handling, pumping, mixin
 
 Record the measured formulation output transferred to preservation, together with soluble solids, temperature, and route shares.
 
+Source basis — per 1 kg reference grapefruit juice.
+
 - Selected flow: Grapefruit juice, blended intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch output mass at the blending-process hand-off
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reconstitution_batch_records`
 
@@ -378,7 +388,7 @@ Record off-specification product, tank heel, filter residue, and unrecovered for
 - Amount rule: measured or mass-balance loss assigned to the blending batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_reconstitution_batch_records`
@@ -408,7 +418,7 @@ Record the mass, route shares, soluble solids, and temperature of juice entering
 - Amount rule: measured transfer mass from extraction and/or blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_gate_batch_records`
@@ -422,7 +432,7 @@ Record purchased heat, fuel, or steam used for pasteurisation, sterilisation, ev
 - Amount rule: metered carrier use or documented equipment energy balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stabilisation_utility_records`
@@ -444,7 +454,7 @@ Record electricity for pumping, heat exchange, cooling, refrigeration, aseptic s
 - Amount rule: process meter total or documented allocation of site electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stabilisation_utility_records`
@@ -466,7 +476,7 @@ Record each primary package, closure, liner, and aseptic component when filling 
 - Amount rule: packaging issue records minus returned unused material, by material and component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_gate_batch_records`
@@ -491,12 +501,14 @@ Record each primary package, closure, liner, and aseptic component when filling 
 
 This is the net finished grapefruit juice released at the processing-site gate after the declared preservation and factory-gate preparation operations.
 
+Output measurement — fixed reference output of 1 kg net grapefruit juice, excluding packaging.
+
 - Selected flow: Grapefruit juice `796385da-cb79-4275-8087-13bc9656ff65`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net grapefruit juice, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -511,7 +523,7 @@ Record preservation rejects, start-up and changeover product, tank heel, damaged
 - Amount rule: measured waste mass or reconciled batch mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_gate_batch_records`
@@ -535,7 +547,7 @@ When refrigeration equipment serves the represented product, record each refrige
 - Amount rule: annual or campaign refrigerant loss allocated using documented equipment service and production records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_environmental_records`
@@ -555,7 +567,7 @@ Record water used for cleaning tanks, pipes, extractors, fillers, floors, and ot
 - Amount rule: metered CIP and sanitation water assigned to the represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_water_effluent_records`
@@ -577,7 +589,7 @@ Record each detergent, acid, alkali, disinfectant, and other cleaning chemical s
 - Amount rule: issue, dosing, or tank-balance mass by chemical
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_water_effluent_records`
@@ -599,7 +611,7 @@ Record electricity for CIP, compressed air, water pumping, wastewater handling, 
 - Amount rule: service meter total or documented allocation to represented production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_service_utility_records`
@@ -631,7 +643,7 @@ Record wastewater volume or mass and relevant pollutant measurements at the hand
 - Amount rule: effluent meter total or documented site water balance assigned to represented production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_water_effluent_records`
@@ -653,7 +665,7 @@ When treatment is controlled by the reporting site, record sludge and separated 
 - Amount rule: measured residue mass with moisture basis and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference grapefruit juice
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_environmental_records`
@@ -676,15 +688,15 @@ When treatment is controlled by the reporting site, record sludge and separated 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fresh_route_mass_records` | `fresh_fruit_extraction` | Fruit, juice intermediate, citrus oil, usable residue, and waste masses | weighbridge, batch ticket, tank level, dispatch record | lot_id; timestamp; accepted_fruit_mass_kg; rejected_fruit_mass_kg; juice_intermediate_mass_kg; oil_mass_kg; usable_residue_mass_kg; waste_mass_kg; moisture_basis; destination | Reconcile calibrated scales, tank measurements, and dispatch records by production lot. | kg | each lot or shift | complete represented production period | all controlled fresh-fruit lines | Sum by lot and route; normalize to net reference-product mass; retain separate co-product and waste destinations. | scale calibration; batch reconciliation; signed dispatch or waste record |
-| `cp_fresh_route_utility_records` | `fresh_fruit_extraction` | Water and electricity | meter, invoice, equipment log | meter_id; opening_reading; closing_reading; timestamp; route_runtime; production_mass_kg; allocation_driver | Use route sub-meters; when absent, reconcile site totals and allocate only residual use with a documented causal driver. | kg water; kWh | meter interval and each production campaign | complete represented production period | all controlled fresh-fruit lines | Subtract verified non-production use, assign to route, and normalize to reference-product mass. | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_reconstitution_batch_records` | `reconstitution_blending` | Grapefruit-derived inputs, water, ingredients, intermediate output, and loss | formulation, batch sheet, tank meter, laboratory result | batch_id; input_id; supplier; origin; concentration_state; input_mass_kg; water_mass_kg; ingredient_mass_kg; output_mass_kg; brix_20c; temperature; loss_mass_kg | Reconcile issued materials, calibrated tank or scale readings, and laboratory soluble-solids results for each batch. | kg; degrees Brix | each batch | complete represented production period | all controlled blending lines | Sum by product recipe and route share; calculate mass balance and normalize to net reference-product mass. | approved formula; instrument calibration; batch release record |
-| `cp_reconstitution_utility_records` | `reconstitution_blending` | Electricity and other route utilities | meter and equipment runtime log | meter_id; opening_reading; closing_reading; runtime; rated_load; batch_id; output_mass_kg | Prefer sub-metering; otherwise use validated runtime and load data for residual allocation. | kWh | meter interval and each batch campaign | complete represented production period | all controlled blending lines | Assign route utility use to batches and normalize to reference-product mass. | meter calibration; runtime log; calculation worksheet |
-| `cp_factory_gate_batch_records` | `stabilisation_factory_gate` | Juice input, finished output, packaging, and product or packaging loss | batch ticket, filler counter, package bill, scale, warehouse release | batch_id; input_mass_kg; finished_net_mass_kg; package_component; package_mass_kg; rejected_product_mass_kg; packaging_scrap_mass_kg; preservation_method; storage_state | Reconcile process transfers, filler or scale records, packaging issues, rejects, and warehouse releases. | kg | each lot or shift | complete represented production period | all controlled preservation and filling lines | Sum released net product and separately normalize packaging and losses to 1 kg reference product. | scale and filler calibration; packaging stock reconciliation; release record |
-| `cp_stabilisation_utility_records` | `stabilisation_factory_gate` | Thermal energy, electricity, cooling, and refrigeration | meter, fuel or steam invoice, equipment log | carrier_id; quantity; unit; energy_content; meter_reading; runtime; preservation_method; product_mass_kg | Use process meters or reconcile carrier invoices and equipment records with documented conversion factors. | kWh; MJ; carrier-specific unit | meter interval and each campaign | complete represented production period | all controlled preservation, cooling, filling, and storage equipment | Keep carriers separate, assign to represented operations, and normalize to reference-product mass. | meter calibration; invoice; energy-conversion record |
-| `cp_site_water_effluent_records` | `site_services_effluent` | Cleaning water, cleaning chemicals, and wastewater | water meter, dosing log, effluent meter, laboratory sample | meter_id; water_source; water_mass_kg; chemical_id; chemical_mass_kg; effluent_mass_kg; COD; BOD; TSS; pH; discharge_destination; sampling_time | Reconcile inlet, reuse, product water, evaporation, and effluent meters; retain chemical dosing and representative effluent analyses. | kg; mg/L where analysed | each cleaning cycle or meter interval; effluent sampling per permit or site plan | complete represented production period | all controlled process and effluent systems | Allocate only residual shared services with a documented driver and normalize to reference-product mass. | meter calibration; dosing record; accredited or documented laboratory report; water balance |
-| `cp_site_service_utility_records` | `site_services_effluent` | Electricity and other utilities for shared site services | sub-meter, invoice, equipment log | meter_id; quantity; unit; runtime; service_area; production_mass_kg; allocation_driver | Sub-meter where possible; otherwise reconcile site totals and causally allocate residual service use. | kWh; MJ; carrier-specific unit | meter interval | complete represented production period | all relevant controlled site services | Remove separately metered product-process use, allocate the residual, and normalize to reference-product mass. | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_site_environmental_records` | `site_services_effluent` | Refrigerant losses, treatment residues, and direct releases | refrigerant service log, residue ticket, permit monitoring, emission calculation | substance_id; opening_inventory; purchases; closing_inventory; recovered_mass; emitted_mass; residue_mass; moisture_basis; destination; monitoring_result; factor_source | Use substance-specific inventory balance, calibrated measurement, or an approved factor applied to collected activity data. | kg; release-specific unit | each service event and reporting period | complete represented production period | all controlled refrigeration and treatment systems | Calculate each substance or residue separately and normalize to reference-product mass. | service certificate; inventory reconciliation; laboratory or permit record; factor citation |
+| `cp_fresh_route_mass_records` | `fresh_fruit_extraction` | Fruit, juice intermediate, citrus oil, usable residue, and waste masses | weighbridge, batch ticket, tank level, dispatch record | lot_id; timestamp; accepted_fruit_mass_kg; rejected_fruit_mass_kg; juice_intermediate_mass_kg; oil_mass_kg; usable_residue_mass_kg; waste_mass_kg; moisture_basis; destination | Reconcile calibrated scales, tank measurements, and dispatch records by production lot. Sum by lot and route; normalize to net reference-product mass; retain separate co-product and waste destinations. | kg | each lot or shift | complete represented production period | all controlled fresh-fruit lines | per 1 kg reference flow | scale calibration; batch reconciliation; signed dispatch or waste record |
+| `cp_fresh_route_utility_records` | `fresh_fruit_extraction` | Water and electricity | meter, invoice, equipment log | meter_id; opening_reading; closing_reading; timestamp; route_runtime; production_mass_kg; allocation_driver | Use route sub-meters; when absent, reconcile site totals and allocate only residual use with a documented causal driver. Subtract verified non-production use, assign to route, and normalize to reference-product mass. | kg water; kWh | meter interval and each production campaign | complete represented production period | all controlled fresh-fruit lines | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_reconstitution_batch_records` | `reconstitution_blending` | Grapefruit-derived inputs, water, ingredients, intermediate output, and loss | formulation, batch sheet, tank meter, laboratory result | batch_id; input_id; supplier; origin; concentration_state; input_mass_kg; water_mass_kg; ingredient_mass_kg; output_mass_kg; brix_20c; temperature; loss_mass_kg | Reconcile issued materials, calibrated tank or scale readings, and laboratory soluble-solids results for each batch. Sum by product recipe and route share; calculate mass balance and normalize to net reference-product mass. | kg; degrees Brix | each batch | complete represented production period | all controlled blending lines | per 1 kg reference flow | approved formula; instrument calibration; batch release record |
+| `cp_reconstitution_utility_records` | `reconstitution_blending` | Electricity and other route utilities | meter and equipment runtime log | meter_id; opening_reading; closing_reading; runtime; rated_load; batch_id; output_mass_kg | Prefer sub-metering; otherwise use validated runtime and load data for residual allocation. Assign route utility use to batches and normalize to reference-product mass. | kWh | meter interval and each batch campaign | complete represented production period | all controlled blending lines | per 1 kg reference flow | meter calibration; runtime log; calculation worksheet |
+| `cp_factory_gate_batch_records` | `stabilisation_factory_gate` | Juice input, finished output, packaging, and product or packaging loss | batch ticket, filler counter, package bill, scale, warehouse release | batch_id; input_mass_kg; finished_net_mass_kg; package_component; package_mass_kg; rejected_product_mass_kg; packaging_scrap_mass_kg; preservation_method; storage_state | Reconcile process transfers, filler or scale records, packaging issues, rejects, and warehouse releases. Sum released net product and separately normalize packaging and losses to 1 kg reference product. | kg | each lot or shift | complete represented production period | all controlled preservation and filling lines | per 1 kg reference flow | scale and filler calibration; packaging stock reconciliation; release record |
+| `cp_stabilisation_utility_records` | `stabilisation_factory_gate` | Thermal energy, electricity, cooling, and refrigeration | meter, fuel or steam invoice, equipment log | carrier_id; quantity; unit; energy_content; meter_reading; runtime; preservation_method; product_mass_kg | Use process meters or reconcile carrier invoices and equipment records with documented conversion factors. Keep carriers separate, assign to represented operations, and normalize to reference-product mass. | kWh; MJ; carrier-specific unit | meter interval and each campaign | complete represented production period | all controlled preservation, cooling, filling, and storage equipment | per 1 kg reference flow | meter calibration; invoice; energy-conversion record |
+| `cp_site_water_effluent_records` | `site_services_effluent` | Cleaning water, cleaning chemicals, and wastewater | water meter, dosing log, effluent meter, laboratory sample | meter_id; water_source; water_mass_kg; chemical_id; chemical_mass_kg; effluent_mass_kg; COD; BOD; TSS; pH; discharge_destination; sampling_time | Reconcile inlet, reuse, product water, evaporation, and effluent meters; retain chemical dosing and representative effluent analyses. Allocate only residual shared services with a documented driver and normalize to reference-product mass. | kg; mg/L where analysed | each cleaning cycle or meter interval; effluent sampling per permit or site plan | complete represented production period | all controlled process and effluent systems | per 1 kg reference flow | meter calibration; dosing record; accredited or documented laboratory report; water balance |
+| `cp_site_service_utility_records` | `site_services_effluent` | Electricity and other utilities for shared site services | sub-meter, invoice, equipment log | meter_id; quantity; unit; runtime; service_area; production_mass_kg; allocation_driver | Sub-meter where possible; otherwise reconcile site totals and causally allocate residual service use. Remove separately metered product-process use, allocate the residual, and normalize to reference-product mass. | kWh; MJ; carrier-specific unit | meter interval | complete represented production period | all relevant controlled site services | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_site_environmental_records` | `site_services_effluent` | Refrigerant losses, treatment residues, and direct releases | refrigerant service log, residue ticket, permit monitoring, emission calculation | substance_id; opening_inventory; purchases; closing_inventory; recovered_mass; emitted_mass; residue_mass; moisture_basis; destination; monitoring_result; factor_source | Use substance-specific inventory balance, calibrated measurement, or an approved factor applied to collected activity data. Calculate each substance or residue separately and normalize to reference-product mass. | kg; release-specific unit | each service event and reporting period | complete represented production period | all controlled refrigeration and treatment systems | per 1 kg reference flow | service certificate; inventory reconciliation; laboratory or permit record; factor citation |
 
 ### Calculation Rules
 
@@ -695,6 +707,7 @@ When treatment is controlled by the reporting site, record sludge and separated 
 | `calc_route_mass_balance` | each route and production lot | mass-balance discrepancy = total measured mass inputs - total measured product, co-product, waste, and measured release outputs; investigate rather than force the discrepancy to zero | all measured mass inputs and outputs; moisture and concentration states | disclosed discrepancy and reconciliation status |  |
 | `calc_reconstitution_brix_check` | reconstituted grapefruit juice | compare the corrected refractometric soluble-solids result at 20 degrees C with the 10.0 degrees Brix Codex minimum and any stricter declared market rule | corrected soluble-solids result; measurement temperature and correction; applicable market threshold | pass/fail plus measured value and cited threshold | `codex-cxs-247-2005`; `us-21-cfr-146-132` |
 | `calc_allocation_factor` | residual multifunctional burdens | allocation factor for output i = documented driver for output i / sum of the same driver across all co-products; apply only after the hierarchy in Section 7 | output quantities or values for one consistent driver; subdivision assessment | disclosed allocation factor by output | `ec-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

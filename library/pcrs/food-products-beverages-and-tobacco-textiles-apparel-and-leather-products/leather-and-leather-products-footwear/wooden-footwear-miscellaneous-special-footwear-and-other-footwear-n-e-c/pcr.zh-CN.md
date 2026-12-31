@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门 1 kg 合格成鞋，不含包装 |
 | How well | 符合声明的型号、预期用途、尺码范围、材料结构、路线、适用性能规范和质量等级 |
 | How long or cycle | 声明预期使用寿命或使用周期基准；没有产品特定证据时不设默认寿命 |
-| reference_flow_link | 提供声明功能所需的 CPC 29520 合格成鞋净质量；工厂门声明单位为 1 kg |
+| reference_flow_link | `reference_finished_footwear` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 木制鞋类，特殊鞋类及其他未另列明的鞋类 `e377f482-0635-4972-8954-9279707bfd7e` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 29520 纳入理由；鞋类型号和预期功能；结构路线；全木、木质混合或非木质特殊鞋类路线；使用木材时的树种和含水状态；鞋面/鞋带材料；外底、中底和内底材料；紧固和粘接路线；尺码范围及尺码组合；净产品质量；质量物料清单；适用耐久或安全规范；包装构成；工厂门地域；生产期间；纳入场址和分包商 |
 
 构建前景数据包时，`必需限定信息` 中的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　提供声明功能所需的 CPC 29520 合格成鞋净质量；工厂门声明单位为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -109,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测批次接收并发出的湿基质量，同时记录含水状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
@@ -124,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
@@ -134,13 +136,15 @@ sync_with: pcr.en-US.md
 
 单独记录切割、仿形、雕刻、铣削、钻孔、砂磨和除尘设备用电。
 
+原始记录基准　每 kg 合格成型木质部件。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电量，或设备功率乘经核验运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -149,13 +153,15 @@ sync_with: pcr.en-US.md
 
 仅在外部供应热力用于木质部件调湿或干燥时记录。
 
+原始记录基准　每 kg 合格调湿木质部件。
+
 - 选定流：外购热力
 - 流属性/单位：Energy / MJ
 - 数量规则：可归属于木材调湿的计量或发票热力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格调湿木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -164,13 +170,15 @@ sync_with: pcr.en-US.md
 
 实际使用时作为一个单独配方产品输入记录。
 
+原始记录基准　每 kg 合格涂饰木质部件。
+
 - 选定流：水性木器清漆
 - 流属性/单位：Mass / kg
 - 数量规则：配方产品发出质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格涂饰木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`; `eu-ecolabel-footwear-2016`
@@ -179,13 +187,15 @@ sync_with: pcr.en-US.md
 
 仅在实际使用时单独记录，并保留供应商 VOC 组成。
 
+原始记录基准　每 kg 合格涂饰木质部件。
+
 - 选定流：溶剂型木器清漆
 - 流属性/单位：Mass / kg
 - 数量规则：配方产品发出质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格涂饰木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`; `eu-ecolabel-footwear-2016`
@@ -203,13 +213,15 @@ sync_with: pcr.en-US.md
 
 在加工及适用调湿或涂饰完成后称量合格实木部件。
 
+原始记录基准　每木质部件批次。
+
 - 选定流：成型实木鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每木质部件批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -218,13 +230,15 @@ sync_with: pcr.en-US.md
 
 与实木部件分开记录合格层压木部件。
 
+原始记录基准　每木质部件批次。
+
 - 选定流：成型层压木鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每木质部件批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -235,13 +249,15 @@ sync_with: pcr.en-US.md
 
 保留库存的可用木片不是废物；仅记录离开过程并送往声明路线的边角料。
 
+原始记录基准　每 kg 合格成型实木部件。
+
 - 选定流：鞋类部件实木边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往已记录回收或处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型实木部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -250,13 +266,15 @@ sync_with: pcr.en-US.md
 
 含胶层压木边角料与实木分开计量。
 
+原始记录基准　每 kg 合格成型层压木部件。
+
 - 选定流：鞋类部件层压木边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往已记录回收或处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型层压木部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -265,13 +283,15 @@ sync_with: pcr.en-US.md
 
 作为废物离开的收集锯屑和砂磨残渣与空气木尘分开称量。
 
+原始记录基准　每 kg 合格成型木质部件。
+
 - 选定流：鞋类部件机械加工木屑
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明路线的收集锯屑和砂磨残渣实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -280,13 +300,15 @@ sync_with: pcr.en-US.md
 
 不可用水性清漆及捕集残渣作为独立废物流。
 
+原始记录基准　每 kg 合格涂饰木质部件。
+
 - 选定流：废水性木器清漆
 - 流属性/单位：Mass / kg
 - 数量规则：转往已记录处理路线的实测残渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格涂饰木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -295,13 +317,15 @@ sync_with: pcr.en-US.md
 
 不可用溶剂型清漆及捕集残渣不得与水性清漆废物合并。
 
+原始记录基准　每 kg 合格涂饰木质部件。
+
 - 选定流：废溶剂型木器清漆
 - 流属性/单位：Mass / kg
 - 数量规则：转往已记录处理路线的实测残渣质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格涂饰木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -312,13 +336,15 @@ sync_with: pcr.en-US.md
 
 未作为固体废物捕集的木尘采用测量或经批准的场址物料平衡量化。
 
+原始记录基准　每 kg 合格成型木质部件。
+
 - 选定流：排入空气的木尘
 - 流属性/单位：Mass / kg
 - 数量规则：实测未捕集木尘，或由收集木尘和捕集记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型木质部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wood_component_records`
 - 来源：`eu-sts-bref-2020`
@@ -338,7 +364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出皮革质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
@@ -353,7 +379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出纺织材料质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
@@ -368,7 +394,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出片材质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
@@ -378,13 +404,15 @@ sync_with: pcr.en-US.md
 
 聚酯缝纫线与纺织鞋面材料分开记录。
 
+原始记录基准　每 kg 合格缝制部件。
+
 - 选定流：鞋类用聚酯缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：实测发出线质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格缝制部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -393,13 +421,15 @@ sync_with: pcr.en-US.md
 
 模切、缝制和相关设备用电单独计量。
 
+原始记录基准　每 kg 合格柔性部件。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表电量，或设备功率乘经核验运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格柔性部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -416,13 +446,15 @@ sync_with: pcr.en-US.md
 
 裁切和适用缝制后称量合格皮革部件并保持批次身份。
 
+原始记录基准　每柔性部件批次。
+
 - 选定流：制备完成的皮革鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格皮革部件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每柔性部件批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`fao-forest-handicrafts-clogs`; `af-pefcr-v3-1-2025`
@@ -431,13 +463,15 @@ sync_with: pcr.en-US.md
 
 合格纺织鞋面与皮革或塑料部件分别称量。
 
+原始记录基准　每柔性部件批次。
+
 - 选定流：制备完成的机织纺织鞋面
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格纺织鞋面质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每柔性部件批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -446,13 +480,15 @@ sync_with: pcr.en-US.md
 
 合格塑料鞋带与其他鞋面部件分别称量。
 
+原始记录基准　每柔性部件批次。
+
 - 选定流：制备完成的塑料鞋带
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格塑料鞋带质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每柔性部件批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -463,13 +499,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格皮革部件。
+
 - 选定流：鞋类皮革裁切边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测皮革边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格皮革部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -478,13 +516,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格纺织部件。
+
 - 选定流：鞋类机织纺织材料裁切边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测纺织边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格纺织部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -493,13 +533,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格塑料部件。
+
 - 选定流：塑料鞋带片材边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测塑料边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格塑料部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -508,13 +550,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格缝制部件。
+
 - 选定流：聚酯缝纫线边角料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明路线的实测线头和不可用缝线质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格缝制部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flexible_component_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -536,7 +580,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出配混料质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
@@ -551,7 +595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出配混料质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
@@ -566,7 +610,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测加入的配方体系质量减去已记录退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
@@ -576,13 +620,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型底部件。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：成型过程分表电量，或设备功率乘经核验运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型底部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -591,13 +637,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型底部件。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：可归属于底部件成型和固化的计量或发票蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格成型底部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -606,13 +654,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型底部件。
+
 - 选定流：工艺冷却水
 - 流属性/单位：Mass / kg
 - 数量规则：进入前景过程的实测补充水，不含内部循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型底部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -629,13 +679,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每底部件成型批次。
+
 - 选定流：成型天然橡胶鞋外底
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格外底质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每底部件成型批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -644,13 +696,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每底部件成型批次。
+
 - 选定流：成型乙烯-醋酸乙烯酯鞋中底
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格中底质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每底部件成型批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -659,13 +713,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每底部件成型批次。
+
 - 选定流：成型聚氨酯鞋底
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的实测合格鞋底质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每底部件成型批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`; `rusu-et-al-footwear-lca-2024`
@@ -676,13 +732,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型天然橡胶外底。
+
 - 选定流：鞋类天然橡胶成型废料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型天然橡胶外底
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -691,13 +749,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型 EVA 中底。
+
 - 选定流：鞋类乙烯-醋酸乙烯酯成型废料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型 EVA 中底
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -706,13 +766,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型聚氨酯鞋底。
+
 - 选定流：聚氨酯鞋底成型废料
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收或处理路线的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型聚氨酯鞋底
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -721,13 +783,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格成型底部件。
+
 - 选定流：鞋类底部件成型废水
 - 流属性/单位：Mass / kg
 - 数量规则：排往声明处理路线的实测废水，不含内部循环水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成型底部件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bottom_forming_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -744,13 +808,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：成型实木鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：从木质部件制造接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -759,13 +825,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：成型层压木鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：从木质部件制造接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -774,13 +842,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：制备完成的皮革鞋类部件
 - 流属性/单位：Mass / kg
 - 数量规则：从柔性部件制备接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`fao-forest-handicrafts-clogs`; `af-pefcr-v3-1-2025`
@@ -789,13 +859,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：制备完成的机织纺织鞋面
 - 流属性/单位：Mass / kg
 - 数量规则：从柔性部件制备接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -804,13 +876,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：制备完成的塑料鞋带
 - 流属性/单位：Mass / kg
 - 数量规则：从柔性部件制备接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`fao-forest-handicrafts-clogs`
@@ -819,13 +893,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：成型天然橡胶鞋外底
 - 流属性/单位：Mass / kg
 - 数量规则：从底部件成型接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -834,13 +910,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：成型乙烯-醋酸乙烯酯鞋中底
 - 流属性/单位：Mass / kg
 - 数量规则：从底部件成型接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -849,13 +927,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每总装批次。
+
 - 选定流：成型聚氨酯鞋底
 - 流属性/单位：Mass / kg
 - 数量规则：从底部件成型接收的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`af-pefcr-v3-1-2025`; `rusu-et-al-footwear-lca-2024`
@@ -869,7 +949,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出钢钉质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
@@ -879,13 +959,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：鞋类用水性聚氨酯胶黏剂
 - 流属性/单位：Mass / kg
 - 数量规则：配方产品发出质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -894,13 +976,15 @@ sync_with: pcr.en-US.md
 
 与水性胶黏剂分开记录，并保存供应商 VOC 组成。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：鞋类用溶剂型聚氨酯胶黏剂
 - 流属性/单位：Mass / kg
 - 数量规则：配方产品发出质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -909,13 +993,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：丙酮
 - 流属性/单位：Mass / kg
 - 数量规则：实测发出丙酮质量减去退回未用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -924,13 +1010,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：乙酸乙酯
 - 流属性/单位：Mass / kg
 - 数量规则：实测发出乙酸乙酯质量减去退回未用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -939,13 +1027,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：总装、整理和检验分表电量，或设备功率乘经核验运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -954,13 +1044,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：外购热力
 - 流属性/单位：Energy / MJ
 - 数量规则：可归属于胶黏剂活化、固化或其他声明装配热工序的计量或发票热力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`rusu-et-al-footwear-lca-2024`
@@ -977,15 +1069,17 @@ sync_with: pcr.en-US.md
 
 检验合格并转入包装的成鞋按净质量称量。
 
+原始记录基准　每总装批次。
+
 - 选定流：未包装合格成鞋
 - 流属性/单位：Mass / kg
 - 数量规则：转入包装的实测合格净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每总装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_final_assembly_records`
+- 采集协议：`cp_reference_output_records`
 - 来源：`af-pefcr-v3-1-2025`
 
 ##### 废物流
@@ -994,13 +1088,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：废鞋类用水性聚氨酯胶黏剂
 - 流属性/单位：Mass / kg
 - 数量规则：转往声明处理路线的实测残余胶黏剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -1009,13 +1105,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：废鞋类用溶剂型聚氨酯胶黏剂
 - 流属性/单位：Mass / kg
 - 数量规则：转往声明处理路线的实测残余胶黏剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -1024,13 +1122,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：废丙酮
 - 流属性/单位：Mass / kg
 - 数量规则：转往声明处理或回收路线的实测丙酮废液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -1039,13 +1139,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：废乙酸乙酯
 - 流属性/单位：Mass / kg
 - 数量规则：转往声明处理或回收路线的实测乙酸乙酯废液质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_records`
 - 来源：`eu-ecolabel-footwear-2016`
@@ -1054,15 +1156,17 @@ sync_with: pcr.en-US.md
 
 仅记录离开返工循环并送往声明处置路线的缺陷成鞋。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：缺陷成鞋废物
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明处理路线的实测不可返工成鞋质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_final_assembly_records`
+- 采集协议：`cp_reference_output_records`
 - 来源：`af-pefcr-v3-1-2025`
 
 ##### 基本流
@@ -1071,13 +1175,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：排入空气的丙酮
 - 流属性/单位：Mass / kg
 - 数量规则：由丙酮输入、退回、产品保留、捕集、回收和废物的物料平衡计算，并与测量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_voc_records`
 - 来源：`eu-ecolabel-footwear-2016`; `eu-sts-bref-2020`
@@ -1086,13 +1192,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每 kg 合格未包装成鞋。
+
 - 选定流：排入空气的乙酸乙酯
 - 流属性/单位：Mass / kg
 - 数量规则：由乙酸乙酯输入、退回、产品保留、捕集、回收和废物的物料平衡计算，并与测量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装成鞋
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_voc_records`
 - 来源：`eu-ecolabel-footwear-2016`; `eu-sts-bref-2020`
@@ -1108,13 +1216,15 @@ sync_with: pcr.en-US.md
 
 该流仅在声明路线实际发生时作为一个原子交换记录，并按所列数量规则计量。
 
+原始记录基准　每包装批次。
+
 - 选定流：未包装合格成鞋
 - 流属性/单位：Mass / kg
 - 数量规则：从最终装配接收的实测合格净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 - 来源：`af-pefcr-v3-1-2025`
@@ -1128,7 +1238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出鞋盒质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1143,7 +1253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出薄页纸质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1158,7 +1268,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出 LDPE 薄膜质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1173,7 +1283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发出纸标签质量减去未使用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1188,7 +1298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装设备分表电量，或设备功率乘经核验运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1206,12 +1316,14 @@ sync_with: pcr.en-US.md
 
 这是唯一带 UUID 的清单输出；尽管包装部件在同一前景数据包中建模，其质量仍不计入参考输出。
 
+产出计量　恰好 1 kg 验收成鞋净质量，不含包装。
+
 - 选定流：木制鞋类，特殊鞋类及其他未另列明的鞋类 `e377f482-0635-4972-8954-9279707bfd7e`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 验收成鞋净质量，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份基准（`identity_reference`）
 - 来源：`un-cpc-v3-2025`
@@ -1227,7 +1339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明回收或处理路线的实测瓦楞纸板质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1242,7 +1354,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明回收或处理路线的实测薄页纸质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1257,7 +1369,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明回收或处理路线的实测 LDPE 薄膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1272,7 +1384,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往声明回收或处理路线的实测纸标签质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成鞋净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1296,12 +1408,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_wood_component_records` | `wood_component_manufacturing` | 木材、清漆、电力、热力、合格部件、材料特定废物和木尘 | 接收/领退料记录、秤、含水率测量、分表、废物转移记录和排放记录 | batch_id; species; construction; moisture_state; issued_mass; returned_mass; accepted_output_mass; electricity; heat; varnish_id; varnish_mass; waste_id; waste_mass; dust_mass | 按批次和相同含水基准进行质量及能源核对 | kg; kWh; MJ | 每批次和仪表期间 | 代表性生产期间 | 所有纳入木质部件场址和受控分包商 | 各材料、清漆、电力、热力、废物和排放分别汇总；按合格部件和参考输出归一化 | 校准记录；供应商规格；含水记录；仪表覆盖；废物凭证；排放方法 |
-| `cp_flexible_component_records` | `flexible_component_preparation` | 皮革、纺织品、塑料片材、聚酯线、电力、合格部件和各边角料 | 物料清单、领退料记录、模切和缝制批次单、秤、分表和废物转移记录 | batch_id; material_id; issued_mass; returned_mass; accepted_component_mass; electricity; offcut_id; offcut_mass; destination | 对每种材料进行批次输入、输出和废物核对 | kg; kWh | 每批次 | 代表性生产期间 | 所有纳入柔性部件场址和受控分包商 | 不同材料不得合并；按合格部件和参考输出归一化 | 供应商规格；校准；仪表覆盖；批次单；废物凭证 |
-| `cp_bottom_forming_records` | `nonwood_bottom_forming` | 橡胶、EVA、聚氨酯体系、电力、蒸汽、冷却水、合格部件、各废料和废水 | 配方与加料单、秤、仪表、水量平衡和废物/废水转移记录 | batch_id; formulation_id; charge_mass; returned_mass; accepted_output_mass; scrap_mass; electricity; steam; make_up_water; wastewater_mass; destination | 按批次核对加料和输出，采用校准的各项仪表 | kg; kWh; MJ | 每批次和仪表期间 | 代表性生产期间 | 所有纳入成型场址 | 每种配混料和载能项分别记录；按合格部件和参考输出归一化 | 配方证书；校准；仪表覆盖；废水和废物凭证 |
-| `cp_final_assembly_records` | `final_assembly_finishing` | 中间部件、鞋钉、各胶黏剂、各清洗剂、电力、热力、合格输出、各残余物和废鞋 | 物料清单、领退料台账、秤、仪表、化学品清单、检验和返工日志 | batch_id; model; component_id; component_mass; fastener_mass; chemical_id; issued_mass; returned_mass; residue_mass; electricity; heat; accepted_output_mass; reject_mass | 基于受控记录的批次材料和能源核对 | kg; kWh; MJ | 每批次 | 代表性生产期间 | 所有纳入装配和整理场址 | 各原子交换分别求和；共享电力热力按有文件依据的因果驱动分配；按合格未包装输出归一化 | BOM；SDS 和 VOC 含量；校准；仪表覆盖；检验和废物记录 |
-| `cp_voc_records` | `wood_component_manufacturing`; `final_assembly_finishing` | 清漆、清洗剂和胶黏剂的具体 VOC 排放 | 供应商配方、化学品台账、捕集/回收记录和排气测量 | chemical_id; chemical_mass; voc_species; voc_fraction; returned_mass; recovered_mass; waste_mass; retained_mass; captured_mass; emitted_mass; measurement_method | 按物种物料平衡并与测量核对；每种排放的具名 VOC 建一个原子基本流行，不得使用通用 VOC 或 NMVOC 行 | kg | 每化学品批次和报告期间 | 与化学品消耗相同期间 | 所有排放场址和受控分包商 | 每种具名 VOC 单独计算并防止化学特定排放重叠 | SDS；适用时与 EN 14602 一致的计算文件；仪器记录；捕集和废物凭证 |
-| `cp_packaging_records` | `packaging` | 未包装成鞋、瓦楞纸鞋盒、薄页纸、LDPE 薄膜、纸标签、电力和每种包装废物 | 包装 BOM、领退料记录、秤、分表、包装批次单和废物转移记录 | batch_id; footwear_net_mass; packaging_id; issued_mass; returned_mass; packed_count; electricity; waste_id; waste_mass; destination | 按包装部件进行批次核对，并与成鞋净质量分开 | kg; kWh | 每包装批次 | 代表性生产期间 | 所有纳入包装场址 | 每种包装材料和废物分别汇总；按 1 kg 成鞋净输出归一化 | 包装规格；校准；仪表覆盖；批次和废物记录 |
+| `cp_wood_component_records` | `wood_component_manufacturing` | 木材、清漆、电力、热力、合格部件、材料特定废物和木尘 | 接收/领退料记录、秤、含水率测量、分表、废物转移记录和排放记录 | batch_id; species; construction; moisture_state; issued_mass; returned_mass; accepted_output_mass; electricity; heat; varnish_id; varnish_mass; waste_id; waste_mass; dust_mass | 按批次和相同含水基准进行质量及能源核对。各材料、清漆、电力、热力、废物和排放分别汇总；按合格部件和参考输出归一化 | kg; kWh; MJ | 每批次和仪表期间 | 代表性生产期间 | 所有纳入木质部件场址和受控分包商 | 每 1 kg 参考流 | 校准记录；供应商规格；含水记录；仪表覆盖；废物凭证；排放方法 |
+| `cp_flexible_component_records` | `flexible_component_preparation` | 皮革、纺织品、塑料片材、聚酯线、电力、合格部件和各边角料 | 物料清单、领退料记录、模切和缝制批次单、秤、分表和废物转移记录 | batch_id; material_id; issued_mass; returned_mass; accepted_component_mass; electricity; offcut_id; offcut_mass; destination | 对每种材料进行批次输入、输出和废物核对。不同材料不得合并；按合格部件和参考输出归一化 | kg; kWh | 每批次 | 代表性生产期间 | 所有纳入柔性部件场址和受控分包商 | 每 1 kg 参考流 | 供应商规格；校准；仪表覆盖；批次单；废物凭证 |
+| `cp_bottom_forming_records` | `nonwood_bottom_forming` | 橡胶、EVA、聚氨酯体系、电力、蒸汽、冷却水、合格部件、各废料和废水 | 配方与加料单、秤、仪表、水量平衡和废物/废水转移记录 | batch_id; formulation_id; charge_mass; returned_mass; accepted_output_mass; scrap_mass; electricity; steam; make_up_water; wastewater_mass; destination | 按批次核对加料和输出，采用校准的各项仪表。每种配混料和载能项分别记录；按合格部件和参考输出归一化 | kg; kWh; MJ | 每批次和仪表期间 | 代表性生产期间 | 所有纳入成型场址 | 每 1 kg 参考流 | 配方证书；校准；仪表覆盖；废水和废物凭证 |
+| `cp_final_assembly_records` | `final_assembly_finishing` | 中间部件、鞋钉、各胶黏剂、各清洗剂、电力、热力、合格输出、各残余物和废鞋 | 物料清单、领退料台账、秤、仪表、化学品清单、检验和返工日志 | batch_id; model; component_id; component_mass; fastener_mass; chemical_id; issued_mass; returned_mass; residue_mass; electricity; heat; accepted_output_mass; reject_mass | 基于受控记录的批次材料和能源核对。各原子交换分别求和；共享电力热力按有文件依据的因果驱动分配；按合格未包装输出归一化 | kg; kWh; MJ | 每批次 | 代表性生产期间 | 所有纳入装配和整理场址 | 每 1 kg 参考流 | BOM；SDS 和 VOC 含量；校准；仪表覆盖；检验和废物记录 |
+| `cp_voc_records` | `wood_component_manufacturing`; `final_assembly_finishing` | 清漆、清洗剂和胶黏剂的具体 VOC 排放 | 供应商配方、化学品台账、捕集/回收记录和排气测量 | chemical_id; chemical_mass; voc_species; voc_fraction; returned_mass; recovered_mass; waste_mass; retained_mass; captured_mass; emitted_mass; measurement_method | 按物种物料平衡并与测量核对；每种排放的具名 VOC 建一个原子基本流行，不得使用通用 VOC 或 NMVOC 行。每种具名 VOC 单独计算并防止化学特定排放重叠 | kg | 每化学品批次和报告期间 | 与化学品消耗相同期间 | 所有排放场址和受控分包商 | 每 1 kg 参考流 | SDS；适用时与 EN 14602 一致的计算文件；仪器记录；捕集和废物凭证 |
+| `cp_reference_output_records` | `final_assembly_finishing`; `packaging` | 合格和不合格鞋类产出 | 校准秤、生产计数、检验和返工记录 | batch_id; model; size; count; sampled_net_mass; total_net_mass; accepted_mass; rejected_mass; rework_mass; packaging_mass | 将合格鞋类净质量与包装分开称量，核对双数和质量。汇总合格产品净质量，归一至 1 kg，包装不计入产品质量 | kg、双、件 | 每批 | 完整报告期 | 所有总装和包装场址 | 每 1 kg 参考流 | 秤校准、检验放行、件数与质量抽样记录、返工台账 |
+| `cp_packaging_records` | `packaging` | 未包装成鞋、瓦楞纸鞋盒、薄页纸、LDPE 薄膜、纸标签、电力和每种包装废物 | 包装 BOM、领退料记录、秤、分表、包装批次单和废物转移记录 | batch_id; footwear_net_mass; packaging_id; issued_mass; returned_mass; packed_count; electricity; waste_id; waste_mass; destination | 按包装部件进行批次核对，并与成鞋净质量分开。每种包装材料和废物分别汇总；按 1 kg 成鞋净输出归一化 | kg; kWh | 每包装批次 | 代表性生产期间 | 所有纳入包装场址 | 每 1 kg 参考流 | 包装规格；校准；仪表覆盖；批次和废物记录 |
 
 ### 计算规则
 
@@ -1314,6 +1427,7 @@ sync_with: pcr.en-US.md
 | `calc_energy_attribution` | 共享电力或热力仪表 | 归属能源 = 同期计量能源 × 批次因果驱动量 / 同期总驱动量 | 仪表总量；机器时间、分表份额或处理质量 | 分配到过程和批次的 kWh 或 MJ | `eu-pef-2021` |
 | `calc_voc_mass_balance` | 每种含 VOC 配方产品 | 具名 VOC 排放 = 化学品输入 × 供应商质量分数 − 未用退回、产品保留、捕集、回收和废物中的具名 VOC；与直接测量核对 | 化学品领退；配方；保留、捕集、回收、废物和实测排放质量 | 每种具名 VOC 单独原子行的排空气 kg | `eu-ecolabel-footwear-2016`; `eu-sts-bref-2020` |
 | `calc_mass_balance` | 每过程和报告期间 | 输入质量 + 期初在制品 = 验收产品 + 退料 + 期末库存 + 各废物输出 + 各实测质量排放；发布前调查各材料差异 | 原子材料输入输出；库存；排放 | 核对差异和处理记录 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 净机器质量 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 砑光机或其他滚压机器，但金属或玻璃用的除外（UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 加工材料类别；机器配置和商品名；工厂地点和报告期；净机器质量；工作宽度；辊数、辊材、辊径和表面状态；线压力；速度范围；辊温控制能力；装机功率；电动机额定值和能效等级；控制架构和电压；机架供应路线；所含附件；包装质量和材料；出厂验收试验边界 |
 
 构建前景数据包时，应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明全部必需限定信息。1,000 kg 是归一化身份；还应披露实际机器质量和所代表的机器台数。
+
+计量口径　净机器质量 1,000 kg
 
 ## 4. 计量与单位规则
 
@@ -96,12 +98,14 @@ sync_with: pcr.en-US.md
 
 记录进入制造商控制的机架制造过程的合金钢板。仅适用于厂内制造路线，并保留牌号、厚度、表面状态、再生含量声明、供应商和产地信息。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：钢板 `421db3a5-394d-410b-8ebf-af23a37fc878`
 - 流属性/单位：Mass / kg
 - 数量规则：发放至验收合格机架工单的实测钢板净领料量，减去有记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -111,12 +115,14 @@ sync_with: pcr.en-US.md
 
 在机架制造过程纳入范围时，记录切割、成形、机加工、焊接、表面处理、抽排及直接辅助设备消耗的外购电力。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：验收合格机架工单对应的分表电量或经分配的总表差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_electricity`
@@ -136,12 +142,14 @@ sync_with: pcr.en-US.md
 
 记录以废物形式离开报告设施的低合金钢边角料和切屑。前景记录应保留合金牌号、污染状态、质量和处理去向。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：低合金钢废料 `afedcccd-b9f3-4941-8ba4-d3135b8abb67`
 - 流属性/单位：Mass / kg
 - 数量规则：归属于验收合格机架工单的实测出厂质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_fabrication_scrap`
@@ -159,12 +167,14 @@ sync_with: pcr.en-US.md
 
 仅在机架外部制造路线下记录外购涂装主结构。供应商边界应包括制造和涂装；其质量不得与 `steel_plate` 中同一机架质量合并计算。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：涂装机架及结构件与部件 `b9bcd4e3-4971-448a-9077-1bc397c7c591`
 - 流属性/单位：Mass / kg
 - 数量规则：安装到参考机器中的验收合格供应商交付实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -174,12 +184,14 @@ sync_with: pcr.en-US.md
 
 将完整安装的辊总成作为一个外购或内部转移部件记录。应声明辊数、辊壳和辊芯材料、表面处理、尺寸、质量、供应商以及是否包含轴承；Tiangong UUID 尚未解决。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：压延辊总成（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：根据机器物料清单记录验收合格的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 记录已安装的主工业交流驱动电动机。声明额定输出、电压、能效等级、质量、供应商以及本行是否包含辅助电动机。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：电动机 `014f80a3-c257-425b-9b75-3e5a18573695`
 - 流属性/单位：Mass / kg
 - 数量规则：根据机器物料清单记录验收合格的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -204,12 +218,14 @@ sync_with: pcr.en-US.md
 
 按供应状态记录已安装的电子控制单元。声明控制架构、额定电压、质量、供应商，以及该单元与另行清查的驱动器或电动机之间的边界。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：电子控制单元 `ff5a65c8-7726-48b4-b794-6bacd21ab77e`
 - 流属性/单位：Mass / kg
 - 数量规则：根据机器物料清单记录验收合格的实测安装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -219,12 +235,14 @@ sync_with: pcr.en-US.md
 
 记录出厂验收前加入交付机器的成品润滑油。声明润滑油牌号、黏度、供应商、体积转质量所用密度，以及试验用油是否留在产品内。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：润滑油 `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - 流属性/单位：Mass / kg
 - 数量规则：留在验收合格机器中的实测润滑油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -234,12 +252,14 @@ sync_with: pcr.en-US.md
 
 记录装配工具、搬运、控制系统调试、空载和带载验收试验及直接辅助设备消耗的外购电力。排除客户使用阶段电力。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：验收合格机器工单和试验对应的分表电量或经分配的总表差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_factory_electricity`
@@ -267,12 +287,14 @@ sync_with: pcr.en-US.md
 
 仅记录纳入交付托架、垫木或包装箱的针叶材锯材。应声明含水率、处理方式、木材树种组、质量及可重复使用包装状态；Tiangong UUID 尚未解决。
 
+原始记录基准　每 1,000 kg 验收合格净机器质量。
+
 - 选定流：包装用针叶材锯材（UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：施加到验收合格机器上的实测干基当量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格净机器质量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_bom`
@@ -290,12 +312,14 @@ sync_with: pcr.en-US.md
 
 记录完整机器通过出厂试验后、加入包装质量之前的验收合格净质量。机器产品流 UUID 尚未解决；不得以玻璃产品或金属/玻璃轧制机器替代。
 
+产出计量　验收合格净机器质量 1,000 kg 的固定参考输出。
+
 - 选定流：砑光机或其他滚压机器，但金属或玻璃用的除外（UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：验收合格净机器质量 1,000 kg 的固定参考输出
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 采集协议：`cp_product_mass_acceptance`
@@ -316,14 +340,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `frame_fabrication`; `machine_assembly_test` | 已安装材料和部件输入 | ERP 收货记录、批准的物料清单、领退料记录、供应商质量声明和验收记录 | work_order; part_id; supplier; material_or_component; grade_or_model; gross_mass; returned_mass; installed_mass; geography; acceptance_status | 将验收合格 BOM 数量与称量值或供应商声明质量核对，并减去有记录的退料 | kg | 每台验收合格机器或同质生产批次 | 完整报告期，通常至少连续 12 个月；较短且已披露的生产活动应覆盖全部产品 | 制造所声明机器的全部制造商控制场址 | 按行汇总验收合格安装质量，除以验收合格净机器质量，再乘以 1,000 kg | 已批准 BOM 版本、收货记录、秤校准或供应商声明及工单核对 |
-| `cp_factory_electricity` | `frame_fabrication`; `machine_assembly_test` | 外购电力 | 结算电表、分表、试验日志和生产工单记录 | meter_id; opening_reading; closing_reading; test_kWh; operating_hours; work_order; accepted_mass; grid_geography; voltage; supplier_product; losses_boundary | 优先采用专用分表；否则扣除排除负荷，并按有记录的设备功率小时分配剩余总表差额 | kWh | 每工单或试验，按月汇总 | 与验收合格生产相同期间；披露停产和异常试验 | 服务于纳入过程的全部报告设施电表 | 按 `calc_allocate_shared_electricity` 将 kWh 转为 MJ，并归一化到 1,000 kg 验收合格净机器质量 | 电表校准或电费单、分配工作表、试验记录及电表边界图 |
-| `cp_fabrication_scrap` | `frame_fabrication` | 低合金钢废料输出 | 废物磅单、废料箱日志、领料记录和处理凭证 | alloy_grade; work_order; gross_bin_mass; tare_mass; contamination; destination; treatment; accepted_frame_mass | 称量分拣的低合金钢废料，并与钢材领料和验收合格机架质量核对 | kg | 每次发运并归属工单；按月汇总 | 与厂内机架制造相同期间 | 报告设施制造区和废物出厂边界 | 汇总可归属的废料净质量并归一化到 1,000 kg 验收合格净机器质量 | 经校准磅单、分拣检查、质量平衡核对和处理凭证 |
-| `cp_packaging_bom` | `delivery_packaging` | 针叶材包装输入 | 包装 BOM、采购记录、含水率测量和装箱清单 | work_order; wood_type; treatment; wet_mass; moisture_content; dry_basis_mass; reusable_status; accepted_machine_mass | 称量锯材，或按构件尺寸和密度核算，并转换到所声明质量基准 | kg | 每台包装机器 | 完整报告期 | 最终包装区 | 汇总验收合格机器所用包装锯材并归一化到 1,000 kg 验收合格净机器质量 | 装箱清单、称量或尺寸记录、含水率记录和采购规范 |
+| `cp_component_bom` | `frame_fabrication`; `machine_assembly_test` | 已安装材料和部件输入 | ERP 收货记录、批准的物料清单、领退料记录、供应商质量声明和验收记录 | work_order; part_id; supplier; material_or_component; grade_or_model; gross_mass; returned_mass; installed_mass; geography; acceptance_status | 将验收合格 BOM 数量与称量值或供应商声明质量核对，并减去有记录的退料。按行汇总验收合格安装质量，除以验收合格净机器质量，再乘以 1,000 kg | kg | 每台验收合格机器或同质生产批次 | 完整报告期，通常至少连续 12 个月；较短且已披露的生产活动应覆盖全部产品 | 制造所声明机器的全部制造商控制场址 | 每 1000 kg 参考流 | 已批准 BOM 版本、收货记录、秤校准或供应商声明及工单核对 |
+| `cp_factory_electricity` | `frame_fabrication`; `machine_assembly_test` | 外购电力 | 结算电表、分表、试验日志和生产工单记录 | meter_id; opening_reading; closing_reading; test_kWh; operating_hours; work_order; accepted_mass; grid_geography; voltage; supplier_product; losses_boundary | 优先采用专用分表；否则扣除排除负荷，并按有记录的设备功率小时分配剩余总表差额。按 `calc_allocate_shared_electricity` 将 kWh 转为 MJ，并归一化到 1,000 kg 验收合格净机器质量 | kWh | 每工单或试验，按月汇总 | 与验收合格生产相同期间；披露停产和异常试验 | 服务于纳入过程的全部报告设施电表 | 每 1000 kg 参考流 | 电表校准或电费单、分配工作表、试验记录及电表边界图 |
+| `cp_fabrication_scrap` | `frame_fabrication` | 低合金钢废料输出 | 废物磅单、废料箱日志、领料记录和处理凭证 | alloy_grade; work_order; gross_bin_mass; tare_mass; contamination; destination; treatment; accepted_frame_mass | 称量分拣的低合金钢废料，并与钢材领料和验收合格机架质量核对。汇总可归属的废料净质量并归一化到 1,000 kg 验收合格净机器质量 | kg | 每次发运并归属工单；按月汇总 | 与厂内机架制造相同期间 | 报告设施制造区和废物出厂边界 | 每 1000 kg 参考流 | 经校准磅单、分拣检查、质量平衡核对和处理凭证 |
+| `cp_packaging_bom` | `delivery_packaging` | 针叶材包装输入 | 包装 BOM、采购记录、含水率测量和装箱清单 | work_order; wood_type; treatment; wet_mass; moisture_content; dry_basis_mass; reusable_status; accepted_machine_mass | 称量锯材，或按构件尺寸和密度核算，并转换到所声明质量基准。汇总验收合格机器所用包装锯材并归一化到 1,000 kg 验收合格净机器质量 | kg | 每台包装机器 | 完整报告期 | 最终包装区 | 每 1000 kg 参考流 | 装箱清单、称量或尺寸记录、含水率记录和采购规范 |
 | `cp_product_mass_acceptance` | `delivery_packaging` | 参考机器输出 | 最终验收证书、经校准的秤或经核对的工程质量声明及序列号登记 | serial_number; configuration; net_machine_mass; packaging_mass; acceptance_date; accepted_status | 将验收合格机器净质量与包装及不合格或返工产品分别确定 | kg | 每台验收合格机器 | 完整报告期 | 工厂大门产品输出边界 | 汇总验收合格净机器质量；全部报告流归一化到恰好 1,000 kg | 验收证书、序列号登记、称量证据和包装扣除记录 |
 
 ### 计算规则

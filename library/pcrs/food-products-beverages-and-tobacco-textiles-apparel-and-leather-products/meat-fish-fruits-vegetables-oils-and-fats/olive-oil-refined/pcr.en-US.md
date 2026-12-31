@@ -38,11 +38,11 @@ The category excludes virgin and extra-virgin olive oils, olive-pomace oils, ref
 | How much | 1 kg net refined olive oil |
 | How well | Meets the declared refined-olive-oil identity and quality specification, including the declared free-acidity result and absence of pomace-oil or other-vegetable-oil substitution |
 | How long or cycle | One refinery production campaign represented by the reporting period |
-| reference_flow_link | Net conforming refined olive oil leaving finished-product storage at the plant gate |
+| reference_flow_link | `refined_olive_oil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Olive oil, refined `4637b050-f60f-4ebb-af43-5128ebf416bf` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,8 @@ The category excludes virgin and extra-virgin olive oils, olive-pomace oils, ref
 | Required qualifiers | feed-oil identity and grade; chemical or physical refining route; facility geography; reporting period; product quality specification and test result; bulk or packaged state; allocation method; treatment location for wastes and wastewater |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — Net conforming refined olive oil leaving finished-product storage at the plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ Record the oil that enters refinery custody and is eligible to become refined ol
 - Amount rule: stock-adjusted measured feed mass accepted during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming refined olive oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_ledger`
@@ -133,13 +135,15 @@ Record the oil that enters refinery custody and is eligible to become refined ol
 
 Record the stock-adjusted mass released from reception and storage to the refining train. Internal transfer is retained for subdivision but cancelled in the aggregated gate-to-gate result.
 
+Source basis — per kg accepted feed oil transferred.
+
 - Selected flow: Accepted olive oil feed for refining
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass after rejected or nonconforming receipts are removed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted feed oil transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_ledger`
 - Sources: `codex-cxs-33-1981-2024`
@@ -166,13 +170,15 @@ Record the stock-adjusted mass released from reception and storage to the refini
 
 Record the internal feed entering the declared refining train. The route declaration determines whether chemical neutralization and washing or physical deacidification is represented.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Accepted olive oil feed for refining
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured internal transfer from feed reception
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_ledger`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -181,13 +187,15 @@ Record the internal feed entering the declared refining train. The route declara
 
 Record water used for chemical neutralization and washing, steam or vacuum-system support where separately metered as water, and attributable cleaning. Do not assign shared water without a documented allocation basis.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Process water
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered net water consumption attributable to the refining train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -204,13 +212,15 @@ Record water used for chemical neutralization and washing, steam or vacuum-syste
 
 Record metered electricity for pumps, vacuum systems, filtration, agitation, and other refining equipment.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Electricity, refinery supply mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or invoice-reconciled electricity attributable to the refining train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -227,13 +237,15 @@ Record metered electricity for pumps, vacuum systems, filtration, agitation, and
 
 Record energy used for heating, soap splitting when in scope, drying, vacuum support, and deodorization. Preserve the carrier and measured basis before conversion.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Refinery process heat or steam
 - Flow property / unit: Energy or carrier-specific property / MJ, kg steam, or native fuel unit
 - Amount rule: metered or invoice-reconciled thermal-energy use attributable to the refining train
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -250,13 +262,15 @@ Record energy used for heating, soap splitting when in scope, drying, vacuum sup
 
 Record alkali, acid, degumming agent, or other route-specific chemicals only when used. Report solution and active-substance mass separately.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Refining chemical, declared substance and concentration
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased and stock-adjusted chemical mass attributable to the campaign, with active-mass calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_ledger`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -273,13 +287,15 @@ Record alkali, acid, degumming agent, or other route-specific chemicals only whe
 
 Record the stock-adjusted mass of bleaching earth and filtration aids consumed in bleaching and polishing.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Bleaching earth or declared filtration aid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: purchased mass plus opening stock minus closing stock, reconciled to campaign issues
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_ledger`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -304,13 +320,15 @@ Record the stock-adjusted mass of bleaching earth and filtration aids consumed i
 
 Record conforming oil leaving the refining train after route-specific deacidification, bleaching, filtration, and deodorization.
 
+Source basis — per kg refining-feed oil.
+
 - Selected flow: Refined olive oil intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured stock-adjusted transfer mass that passes the declared quality release tests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refining-feed oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_ledger`
 - Sources: `codex-cxs-33-1981-2024`
@@ -329,13 +347,15 @@ Record conforming oil leaving the refining train after route-specific deacidific
 
 Record each recovered material separately with its actual disposition and economic status. Do not combine a sold co-product with a disposed waste.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Route-specific refinery by-product, separately identified
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or stock-adjusted mass by named stream and disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_byproduct_records`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -352,13 +372,15 @@ Record each recovered material separately with its actual disposition and econom
 
 Record spent media including retained oil, moisture, and treatment destination. Retained oil recovery is reported separately when performed.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Spent bleaching earth or filtration residue
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: weighed waste or container count converted using verified net mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_byproduct_records`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -375,13 +397,15 @@ Record spent media including retained oil, moisture, and treatment destination. 
 
 Record wastewater from chemical neutralization, washing, condensate management, and attributable cleaning before on-site or off-site treatment.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Vegetable-oil refinery wastewater
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered discharge or water-balance estimate with separately declared uncertainty
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -400,13 +424,15 @@ Record wastewater from chemical neutralization, washing, condensate management, 
 
 Measure or calculate reportable VOC, odor-control, combustion, and process emissions attributable to the refining train; report each pollutant as a separate elementary flow.
 
+Source basis — per kg refined-oil intermediate.
+
 - Selected flow: Declared air pollutant, substance-specific
 - Flow property / unit: Mass / kg
 - Amount rule: monitored value or source-specific calculation from measured activity data and an accepted factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined-oil intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -434,7 +460,7 @@ Record the internal transfer of released refined oil to finished storage.
 - Amount rule: measured transfer into finished-product tanks
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming refined olive oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_ledger`
@@ -449,7 +475,7 @@ Record electricity for final filtration, pumping, inerting support, temperature 
 - Amount rule: metered or allocated electricity for finished-product storage and polishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming refined olive oil dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meters`
@@ -475,12 +501,14 @@ Record electricity for final filtration, pumping, inerting support, temperature 
 
 This is the quantitative reference output. Record only net product released against the declared specification; quarantine or rework is not conforming output.
 
+Output measurement — normalize measured net dispatched conforming product to exactly 1 kg.
+
 - Selected flow: Olive oil, refined `4637b050-f60f-4ebb-af43-5128ebf416bf`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: normalize measured net dispatched conforming product to exactly 1 kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_ledger`
@@ -509,13 +537,15 @@ This is the quantitative reference output. Record only net product released agai
 
 Record the measured wastewater flow transferred from refining and cleaning operations to the on-site treatment system.
 
+Source basis — per kg wastewater treated.
+
 - Selected flow: Vegetable-oil refinery wastewater
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: metered transfer to on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -534,13 +564,15 @@ Record the measured wastewater flow transferred from refining and cleaning opera
 
 Record dewatered sludge, separated oil, and other treatment residuals separately by destination and measured wet or dry basis.
 
+Source basis — per kg wastewater treated.
+
 - Selected flow: Wastewater-treatment residual, separately identified
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured residual mass with moisture or dry-solids basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -559,13 +591,15 @@ Record dewatered sludge, separated oil, and other treatment residuals separately
 
 Record water discharge and each monitored pollutant separately after treatment; do not represent an off-site sewer transfer as an elementary emission.
 
+Source basis — per kg wastewater treated.
+
 - Selected flow: Water and substance-specific emissions to water
 - Flow property / unit: Mass or volume / kg, m3, or pollutant-specific mass
 - Amount rule: measured discharge volume and laboratory concentration converted to pollutant load
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_monitoring`
 - Sources: `ifc-vegetable-oil-ehs-2015`
@@ -585,12 +619,12 @@ Record water discharge and each monitored pollutant separately after treatment; 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass_ledger` | `feed_reception`; `refining_train`; `finished_storage` | feed, intermediates, reference product, rejects, stock changes | weighbridge tickets, calibrated tank gauges, batch transfer records, dispatch records | timestamp; lot; material identity; gross, tare, net mass; opening stock; closing stock; destination; quality release | reconcile custody-transfer and tank records by campaign and reporting period | kg | each receipt, transfer, and dispatch | complete representative reporting period including opening and closing stock | all refinery tanks and transfer points in scope | receipts + opening stock - closing stock - separately recorded outbound non-product streams; normalize by conforming dispatched mass | calibration certificates, reconciliation sign-off, exception log |
-| `cp_utility_meters` | `refining_train`; `finished_storage` | water, electricity, steam, fuel, purchased heat | meter readings, invoices, boiler logs, steam conditions, allocation driver | meter id; timestamp; opening and closing reading; unit; pressure; temperature; heating value; shared-use driver | direct submetering preferred; reconcile to site totals | native meter unit, kWh, MJ, kg steam, or m3 | continuous or batch readings with monthly reconciliation | same period as product mass ledger | all in-scope utility meters and justified shared systems | usage difference minus documented exports, allocated by causal driver where direct metering is unavailable | meter calibration, invoice reconciliation, missing-data log |
-| `cp_chemical_ledger` | `refining_train` | acids, alkalis, bleaching earth, filtration aids, treatment chemicals | purchase, stock, issue, return, and concentration records | substance; supplier; lot; solution mass; concentration; opening stock; closing stock; process issue | stock balance reconciled to batch issues | kg solution and kg active substance | each issue with monthly reconciliation | same period as product mass ledger | all in-scope chemical stores and dosing points | purchases + opening stock - closing stock - documented returns; active mass = solution mass × mass fraction | supplier certificate, scale calibration, concentration test where used |
-| `cp_waste_and_byproduct_records` | `refining_train` | soapstock, acid oil, gums, distillate, spent earth, filtration residue | weigh tickets, tank or container records, sales and disposal manifests | stream identity; mass; moisture or dry-solids basis; oil content when measured; destination; economic status | measure each named stream and reconcile to mass balance | kg | each transfer | same period as product mass ledger | all refining residual collection points | sum by stream and disposition; never combine sold co-products with disposed waste | manifest, invoice, laboratory result, destination receipt |
-| `cp_wastewater_monitoring` | `refining_train`; `wastewater_treatment` | wastewater, treated discharge, pollutants, sludge | flow meter, sampling log, laboratory result, sewer or discharge record | volume; sample time; concentration; method; detection limit; treatment status; sludge mass; moisture | representative composite or legally required sampling plus continuous or batch flow measurement | m3, kg, and mg/L as measured | per permit and operating cycle | same period as product mass ledger | all in-scope wastewater outlets and on-site treatment | pollutant load = measured volume × concentration with unit conversion; disclose non-detect treatment | calibration, chain of custody, accredited or documented laboratory method |
-| `cp_air_emissions` | `refining_train` | direct process and combustion emissions | stack test, continuous monitor, fuel record, activity record, accepted factor | pollutant; concentration or factor; gas flow or activity; time; method; uncertainty | direct monitoring preferred; otherwise calculate from measured activity and cited factor | substance-specific mass | per permit and representative operation | same period as product mass ledger | all in-scope process vents and combustion sources | calculate each substance separately; aggregate only after preserving substance rows | calibration, test report, factor source, uncertainty record |
+| `cp_mass_ledger` | `feed_reception`; `refining_train`; `finished_storage` | feed, intermediates, reference product, rejects, stock changes | weighbridge tickets, calibrated tank gauges, batch transfer records, dispatch records | timestamp; lot; material identity; gross, tare, net mass; opening stock; closing stock; destination; quality release | reconcile custody-transfer and tank records by campaign and reporting period. receipts + opening stock - closing stock - separately recorded outbound non-product streams; normalize by conforming dispatched mass | kg | each receipt, transfer, and dispatch | complete representative reporting period including opening and closing stock | all refinery tanks and transfer points in scope | per 1 kg reference flow | calibration certificates, reconciliation sign-off, exception log |
+| `cp_utility_meters` | `refining_train`; `finished_storage` | water, electricity, steam, fuel, purchased heat | meter readings, invoices, boiler logs, steam conditions, allocation driver | meter id; timestamp; opening and closing reading; unit; pressure; temperature; heating value; shared-use driver | direct submetering preferred; reconcile to site totals. usage difference minus documented exports, allocated by causal driver where direct metering is unavailable | native meter unit, kWh, MJ, kg steam, or m3 | continuous or batch readings with monthly reconciliation | same period as product mass ledger | all in-scope utility meters and justified shared systems | per 1 kg reference flow | meter calibration, invoice reconciliation, missing-data log |
+| `cp_chemical_ledger` | `refining_train` | acids, alkalis, bleaching earth, filtration aids, treatment chemicals | purchase, stock, issue, return, and concentration records | substance; supplier; lot; solution mass; concentration; opening stock; closing stock; process issue | stock balance reconciled to batch issues. purchases + opening stock - closing stock - documented returns; active mass = solution mass × mass fraction | kg solution and kg active substance | each issue with monthly reconciliation | same period as product mass ledger | all in-scope chemical stores and dosing points | per 1 kg reference flow | supplier certificate, scale calibration, concentration test where used |
+| `cp_waste_and_byproduct_records` | `refining_train` | soapstock, acid oil, gums, distillate, spent earth, filtration residue | weigh tickets, tank or container records, sales and disposal manifests | stream identity; mass; moisture or dry-solids basis; oil content when measured; destination; economic status | measure each named stream and reconcile to mass balance. sum by stream and disposition; never combine sold co-products with disposed waste | kg | each transfer | same period as product mass ledger | all refining residual collection points | per 1 kg reference flow | manifest, invoice, laboratory result, destination receipt |
+| `cp_wastewater_monitoring` | `refining_train`; `wastewater_treatment` | wastewater, treated discharge, pollutants, sludge | flow meter, sampling log, laboratory result, sewer or discharge record | volume; sample time; concentration; method; detection limit; treatment status; sludge mass; moisture | representative composite or legally required sampling plus continuous or batch flow measurement. pollutant load = measured volume × concentration with unit conversion; disclose non-detect treatment | m3, kg, and mg/L as measured | per permit and operating cycle | same period as product mass ledger | all in-scope wastewater outlets and on-site treatment | per 1 kg reference flow | calibration, chain of custody, accredited or documented laboratory method |
+| `cp_air_emissions` | `refining_train` | direct process and combustion emissions | stack test, continuous monitor, fuel record, activity record, accepted factor | pollutant; concentration or factor; gas flow or activity; time; method; uncertainty | direct monitoring preferred; otherwise calculate from measured activity and cited factor. calculate each substance separately; aggregate only after preserving substance rows | substance-specific mass | per permit and representative operation | same period as product mass ledger | all in-scope process vents and combustion sources | per 1 kg reference flow | calibration, test report, factor source, uncertainty record |
 | `cp_quality_release` | `finished_storage` | refined-olive-oil identity and release | lot certificate, laboratory result, release or quarantine decision | lot; sampling date; method; free acidity; required physicochemical fields; disposition | sample and test according to declared product specification and jurisdiction | specification-specific | each released lot or representative batch defined by the quality plan | all lots contributing to reference output | all finished-product tanks and release points | include only released conforming mass in reference product; report quarantined and reworked mass separately | signed certificate, method identifier, laboratory competence evidence |
 
 ### Calculation Rules
@@ -603,6 +637,7 @@ Record water discharge and each monitored pollutant separately after treatment; 
 | `calc_active_chemical` | chemical inputs | active-substance mass = solution mass × measured or supplier-declared mass fraction | solution mass; concentration | kg active substance | `ifc-vegetable-oil-ehs-2015` |
 | `calc_energy_conversion` | electricity and thermal energy | convert electricity using 1 kWh = 3.6 MJ only when a common energy unit is required; preserve native carrier quantities and declared steam or fuel basis | native energy record; conversion factor; steam or fuel basis | converted energy with traceable native value | `mass-balance-identity` |
 | `calc_pollutant_load` | wastewater and air emissions | pollutant load = measured flow or activity × measured concentration or accepted factor, with explicit unit conversion and non-detect rule | flow or activity; concentration or factor; sampling coverage | substance-specific mass emission | `ifc-vegetable-oil-ehs-2015` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

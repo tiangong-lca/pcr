@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 声明工厂门 1 kg 湿产品 |
 | How well | 符合声明的甜/酸乳清身份、来源过程规格、固形物和组成基准、pH 或酸度、微生物或商业规格及处理状态 |
 | How long or cycle | 一个生产批次或报告期产出，归一化至 1 kg 发运产品 |
-| reference_flow_link | `storage_and_dispatch` 的参考产品输出 `whey_reference_product` |
+| reference_flow_link | `whey_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 乳清 `7ee9083e-5a51-476e-b96f-1501752e169a` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 甜或酸乳清；来源乳品和动物种类；原始、澄清、巴氏杀菌、冷却或浓缩状态；总固形物或干物质；可获得时的蛋白质、脂肪、乳糖、灰分或矿物质基准；pH 或可滴定酸度；温度；散装或包装形式；制造地理；工厂门；上游共享乳品操作的分配处理 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少必需限定信息的数据包，其参考流定义不完整。
+
+产品及交付条件　`storage_and_dispatch` 的参考产品输出 `whey_reference_product`
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收或转入乳清回收线的湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_whey_batch_mass_and_composition`
@@ -127,7 +129,7 @@ sync_with: pcr.en-US.md
 - 数量规则：乳清接收与回收的计量电力或有文件依据的设备分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_utilities`
@@ -154,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量或经对账的批次质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_whey_batch_mass_and_composition`
@@ -175,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废乳清质量或分配到有记录去向的质量平衡差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -202,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从回收或接收罐实测的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_whey_batch_mass_and_composition`
@@ -221,7 +223,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纳入调理操作的计量电力或有文件依据的设备分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_utilities`
@@ -240,7 +242,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量蒸汽质量；在前景记录中保留压力、温度、凝结水回流和焓值计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_utilities`
@@ -259,7 +261,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量热水质量，并保留供回水温度用于热量计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_utilities`
@@ -278,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量气量，以有文件依据的低位热值换算并分配至调理过程
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -297,7 +299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至调理过程的实测柴油领用量或储罐库存差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -316,7 +318,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至调理过程的实测 LPG 领用量或储罐库存差额
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -335,7 +337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至纳入调理和清洗操作的计量水量或经验证罐容记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -354,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入清洗或消毒周期核对的氢氧化钠领用、加药控制器或采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -373,7 +375,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入清洗或消毒周期核对的硝酸领用、加药控制器或采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -392,7 +394,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入清洗或消毒周期核对的磷酸领用、加药控制器或采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -411,7 +413,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入清洗或消毒周期核对的过氧乙酸领用、加药控制器或采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -430,7 +432,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入清洗或消毒周期核对的次氯酸钠领用、加药控制器或采购质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_and_materials`
@@ -457,7 +459,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测经调理乳清转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_whey_batch_mass_and_composition`
@@ -476,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独转移回收输出的实测湿质量和组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_allocation`
@@ -495,7 +497,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独转移回收输出的实测湿质量和组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_allocation`
@@ -514,7 +516,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独转移回收输出的实测湿质量和组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_allocation`
@@ -533,7 +535,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独转移回收输出的实测湿质量和组成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_and_allocation`
@@ -554,7 +556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物流质量，或以有文件依据的密度将体积换算为质量，并分配至其去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -573,7 +575,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物流质量，或以有文件依据的密度将体积换算为质量，并分配至其去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -592,7 +594,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物流质量，或以有文件依据的密度将体积换算为质量，并分配至其去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -611,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物流质量，或以有文件依据的密度将体积换算为质量，并分配至其去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -630,7 +632,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物流质量，或以有文件依据的密度将体积换算为质量，并分配至其去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -651,7 +653,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据实际燃料用量、经审核的物质特定因子和有文件依据的单位换算计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -670,7 +672,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据实际燃料用量、经审核的物质特定因子和有文件依据的单位换算计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -689,7 +691,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据实际燃料用量、经审核的物质特定因子和有文件依据的单位换算计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -708,7 +710,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或依据实际燃料用量、经审核的物质特定因子和有文件依据的单位换算计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -733,7 +735,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终储存的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_whey_batch_mass_and_composition`
@@ -752,7 +754,7 @@ sync_with: pcr.en-US.md
 - 数量规则：储存与发运的计量电力或有文件依据的设备分摊
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_utilities`
@@ -771,7 +773,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅一次分配至纳入制冷系统的实测制冷剂采购量或库存平衡量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -790,7 +792,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -809,7 +811,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -828,7 +830,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -847,7 +849,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -866,7 +868,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -885,7 +887,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过实测或供应商有文件依据的单件质量换算的物料清单或领用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -907,12 +909,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品；记录发运湿质量以及声明液态乳清的全部必需限定信息。
 
+产出计量　声明工厂门 1 kg 合格湿产品。
+
 - 选定流：乳清 `7ee9083e-5a51-476e-b96f-1501752e169a`
 - 流属性/单位：Mass / kg
-- 数量规则：声明工厂门 1 kg 合格湿产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -933,7 +937,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测损失或经对账的储存与发运质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -952,7 +956,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -971,7 +975,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -990,7 +994,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -1009,7 +1013,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -1028,7 +1032,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -1047,7 +1051,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到有记录去向的实测废料或不合格物品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -1068,7 +1072,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅一次分配至纳入制冷系统的实测泄漏量或制冷剂库存平衡损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1093,7 +1097,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量处理用电，或按乳清生产线水力负荷或污染负荷进行的有文件依据分摊
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -1114,7 +1118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废水质量，或使用有文件依据的密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1139,7 +1143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至已记录用途的实测回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1158,7 +1162,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至已记录用途的实测回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1177,7 +1181,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至已记录用途的实测回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1198,7 +1202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，或使用有文件依据的密度将体积换算为质量；重要时保留干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1217,7 +1221,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，或使用有文件依据的密度将体积换算为质量；重要时保留干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1236,7 +1240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，或使用有文件依据的密度将体积换算为质量；重要时保留干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1255,7 +1259,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，或使用有文件依据的密度将体积换算为质量；重要时保留干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1276,7 +1280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用有文件依据的密度将最终出水体积换算为质量，并归一化至参考产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1295,7 +1299,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终出水体积乘以有代表性的 COD 浓度，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1314,7 +1318,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终出水体积乘以有代表性的 TN 浓度，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1333,7 +1337,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终出水体积乘以有代表性的 TP 浓度，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1352,7 +1356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：最终出水体积乘以有代表性的 TSS 浓度，并记录单位换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 在工厂门发运的合格液态乳清
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_effluent_and_emissions`
@@ -1375,16 +1379,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_whey_batch_mass_and_composition` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | 乳清原料、中间品、产品、共产品和损失 | 批次、罐体、实验室和发运记录 | 批次/批号；来源过程；种类；甜/酸状态；时间戳；湿质量；总固形物；可获得时的蛋白质/脂肪/乳糖/灰分；pH 或酸度；温度；处理状态；去向 | 经校准罐体、称重传感器、流量计、地磅和代表性实验室取样 | kg 和声明组成单位 | 每批次、转移或发运批 | 代表性连续 12 个月或完整声明生产期 | 全部纳入乳清线、罐体和发运点 | 对账期初库存 + 输入 = 输出 + 期末库存 + 损失，并将合格发运质量归一化至 1 kg | 校准、样品监管链、实验室方法、批次对账和签署放行记录 |
-| `cp_energy_and_utilities` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | 电力、燃料、蒸汽、热、制冷和其他公用工程 | 计量表、发票和运行小时记录 | 表计编号；起止读数；燃料量；蒸汽压力/温度或焓；设备小时/负荷；分配驱动；产量 | 优先专用计量；否则使用与设施总量对账的工程分摊 | kWh、MJ、kg 燃料、kg 蒸汽或来源单位 | 连续或每账期 | 与产品产出相同期间 | 全部纳入乳清设备和共享公用工程系统 | 扣除无关负荷，分配有记录的共享负荷，用记录因子换算并除以合格产品 kg | 表计校准、发票、运行日志、换算因子和分摊对账 |
-| `cp_cleaning_water_and_materials` | liquid_whey_conditioning; storage_and_dispatch | 工艺水、CIP 水、清洗和消毒产品 | 水表、CIP 配方、加药及采购/领用记录 | CIP 周期编号；水量；冲洗终点；化学品及活性浓度；剂量；温度；生产线/罐；回收或排放量 | 优先分表和加药控制器；否则用经验证的罐容和配方记录 | kg 或 m3 水；kg 产品；活性浓度 | 每清洗周期或每日 | 与产品产出相同期间 | 全部纳入生产线、罐体和装载系统 | 将周期分配到设备和产品路线，对账采购量并归一化至合格产品 kg | 表计校准、加药校准、CIP 日志、导电率/pH/浊度终点和采购对账 |
-| `cp_packaging_and_dispatch` | storage_and_dispatch | 包装和发运乳清 | 材料清单、包装领用、计数、装载和发运记录 | 包装物品/材料；单件质量；数量；皮重；毛/净产品质量；散装/包装状态；去向；批号 | 经校准秤、数量对账和发运文件 | kg | 每发运批 | 与产品产出相同期间 | 全部纳入发运方式 | 数量换算为质量；除非损失/更换可归属，否则排除可重复使用资产；归一化至发运产品 kg | 秤校准、供应商规格、领用对账和发运记录 |
-| `cp_waste_effluent_and_emissions` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch; onsite_effluent_management | 产品损失、残渣、废水、污泥、直接排放和处理输出 | 废物转移、流量计、取样、实验室、事故和处理记录 | 流编号；来源过程；湿/干质量；废水体积；取样时间；浓度；去向；处理路线；回收输出；事故损失 | 经校准秤/表计和按文件化分析方法进行的代表性取样 | kg、m3、mg/L 或污染物特定单位 | 每次转移和代表性取样事件 | 与产品产出相同期间，覆盖运行和清洗时段 | 全部纳入生产线和场内处理 | 由流量和浓度计算污染物质量，将乳清损失与批次平衡对账，并归一化至合格产品 kg | 校准、取样计划、实验室认可或 QA、联单、处理日志和质量对账 |
-| `cp_coproduct_and_allocation` | liquid_whey_conditioning; onsite_effluent_management; shared upstream dairy operations | 共产品身份与分配 | 生产、组成、销售、转移和分配记录 | 输出编号；数量；组成/功能；去向；采用时的价格和币种；价格期间/地理；物理关系；细分证据；分配因子；因子和 | 收集过程特定记录并记录分配层级决策 | kg、组成单位、货币/kg 或物理驱动 | 每分配期间及重大路线变更 | 与共享清单和输出相同期间 | 与乳清数据集链接的全部多功能操作 | 先分配直接流，为剩余共享负荷计算经审查因子，并要求因子和在舍入容差内为一 | 签署方法决策、来源记录、价格或物理驱动证据、敏感性结果和因子和校验 |
+| `cp_whey_batch_mass_and_composition` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | 乳清原料、中间品、产品、共产品和损失 | 批次、罐体、实验室和发运记录 | 批次/批号；来源过程；种类；甜/酸状态；时间戳；湿质量；总固形物；可获得时的蛋白质/脂肪/乳糖/灰分；pH 或酸度；温度；处理状态；去向 | 经校准罐体、称重传感器、流量计、地磅和代表性实验室取样。对账期初库存 + 输入 = 输出 + 期末库存 + 损失，并将合格发运质量归一化至 1 kg | kg 和声明组成单位 | 每批次、转移或发运批 | 代表性连续 12 个月或完整声明生产期 | 全部纳入乳清线、罐体和发运点 | 每 1 kg 参考流 | 校准、样品监管链、实验室方法、批次对账和签署放行记录 |
+| `cp_energy_and_utilities` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch | 电力、燃料、蒸汽、热、制冷和其他公用工程 | 计量表、发票和运行小时记录 | 表计编号；起止读数；燃料量；蒸汽压力/温度或焓；设备小时/负荷；分配驱动；产量 | 优先专用计量；否则使用与设施总量对账的工程分摊。扣除无关负荷，分配有记录的共享负荷，用记录因子换算并除以合格产品 kg | kWh、MJ、kg 燃料、kg 蒸汽或来源单位 | 连续或每账期 | 与产品产出相同期间 | 全部纳入乳清设备和共享公用工程系统 | 每 1 kg 参考流 | 表计校准、发票、运行日志、换算因子和分摊对账 |
+| `cp_cleaning_water_and_materials` | liquid_whey_conditioning; storage_and_dispatch | 工艺水、CIP 水、清洗和消毒产品 | 水表、CIP 配方、加药及采购/领用记录 | CIP 周期编号；水量；冲洗终点；化学品及活性浓度；剂量；温度；生产线/罐；回收或排放量 | 优先分表和加药控制器；否则用经验证的罐容和配方记录。将周期分配到设备和产品路线，对账采购量并归一化至合格产品 kg | kg 或 m3 水；kg 产品；活性浓度 | 每清洗周期或每日 | 与产品产出相同期间 | 全部纳入生产线、罐体和装载系统 | 每 1 kg 参考流 | 表计校准、加药校准、CIP 日志、导电率/pH/浊度终点和采购对账 |
+| `cp_packaging_and_dispatch` | storage_and_dispatch | 包装和发运乳清 | 材料清单、包装领用、计数、装载和发运记录 | 包装物品/材料；单件质量；数量；皮重；毛/净产品质量；散装/包装状态；去向；批号 | 经校准秤、数量对账和发运文件。数量换算为质量；除非损失/更换可归属，否则排除可重复使用资产；归一化至发运产品 kg | kg | 每发运批 | 与产品产出相同期间 | 全部纳入发运方式 | 每 1 kg 参考流 | 秤校准、供应商规格、领用对账和发运记录 |
+| `cp_waste_effluent_and_emissions` | whey_receipt_and_recovery; liquid_whey_conditioning; storage_and_dispatch; onsite_effluent_management | 产品损失、残渣、废水、污泥、直接排放和处理输出 | 废物转移、流量计、取样、实验室、事故和处理记录 | 流编号；来源过程；湿/干质量；废水体积；取样时间；浓度；去向；处理路线；回收输出；事故损失 | 经校准秤/表计和按文件化分析方法进行的代表性取样。由流量和浓度计算污染物质量，将乳清损失与批次平衡对账，并归一化至合格产品 kg | kg、m3、mg/L 或污染物特定单位 | 每次转移和代表性取样事件 | 与产品产出相同期间，覆盖运行和清洗时段 | 全部纳入生产线和场内处理 | 每 1 kg 参考流 | 校准、取样计划、实验室认可或 QA、联单、处理日志和质量对账 |
+| `cp_coproduct_and_allocation` | liquid_whey_conditioning; onsite_effluent_management; shared upstream dairy operations | 共产品身份与分配 | 生产、组成、销售、转移和分配记录 | 输出编号；数量；组成/功能；去向；采用时的价格和币种；价格期间/地理；物理关系；细分证据；分配因子；因子和 | 收集过程特定记录并记录分配层级决策。先分配直接流，为剩余共享负荷计算经审查因子，并要求因子和在舍入容差内为一 | kg、组成单位、货币/kg 或物理驱动 | 每分配期间及重大路线变更 | 与共享清单和输出相同期间 | 与乳清数据集链接的全部多功能操作 | 每 1 kg 参考流 | 签署方法决策、来源记录、价格或物理驱动证据、敏感性结果和因子和校验 |
 
 ### 计算规则
 

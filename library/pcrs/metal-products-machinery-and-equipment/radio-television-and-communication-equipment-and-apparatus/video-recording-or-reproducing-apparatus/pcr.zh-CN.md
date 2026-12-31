@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂大门处 1 kg 成品设备净质量。 |
 | How well | 经过物料清单核对且功能完整并已放行的设备，已声明功能、连接方式、通道、分辨率、存储、功耗模式、电源、外壳和随附附件。 |
 | How long or cycle | 声明报告期内的一个放行生产配置或按产量加权的产品族；使用寿命和工作循环不嵌入工厂大门参考数量。 |
-| reference_flow_link | 天工 Product flow `72f5238b-6dc7-456f-bdd7-87c02608d719` |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 录像或复制设备 `72f5238b-6dc7-456f-bdd7-87c02608d719` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 仅记录、仅重放或记录/重放组合功能；网络和/或本地介质运行；通道数；支持的输入和输出分辨率；已安装和最大支持的存储及存储技术；适用的运行、空闲、待机、网络待机和关机模式定义及功率；内部或外部电源配置；PCB 组件、存储、电源、外壳、附件、线缆、电池和包装的质量拆分；随附附件；销售地域；生产期间；产品族加权方法 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　天工 Product flow `72f5238b-6dc7-456f-bdd7-87c02608d719`
 
 ## 4. 计量与单位规则
 
@@ -109,7 +111,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入生产的前景 BOM 质量，包括来料拒收和返工所需毛输入，按 1 kg 放行产品归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_reconciliation`
@@ -124,7 +126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按存储技术和已安装配置记录前景 BOM 质量，并按 1 kg 放行产品归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_configuration`
@@ -139,7 +141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按组件族记录前景 BOM 质量，包括毛输入和拒收，并按 1 kg 放行产品归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_reconciliation`
@@ -153,13 +155,15 @@ sync_with: pcr.en-US.md
 
 将配置特定且质量已核对的组件组合转入装配。
 
+原始记录基准　每 kg 验收组件组合。
+
 - 选定流：Verified component set（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：移除来料拒收后转入装配的验收组件质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收组件组合
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_reconciliation`
 - 来源：
@@ -170,13 +174,15 @@ sync_with: pcr.en-US.md
 
 按材料或组件类型及实际处理路径记录被拒组件和包装。
 
+原始记录基准　每 kg 验收组件组合。
+
 - 选定流：Incoming rejected electronic and mechanical components（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：退回、回收或处置前实测的毛拒收质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收组件组合
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_mass_reconciliation`
 - 来源：
@@ -191,13 +197,15 @@ sync_with: pcr.en-US.md
 
 记录进入物理装配和存储安装的组件组合。
 
+原始记录基准　每 kg 已装配设备输出。
+
 - 选定流：Verified component set（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：进入装配的实测验收质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -206,13 +214,15 @@ sync_with: pcr.en-US.md
 
 记录装配、存储安装、紧固、焊接、清洁以及分配的共享产线服务所用计量电力。
 
+原始记录基准　每 kg 已装配设备输出。
+
 - 选定流：Electricity supply for equipment assembly（语义候选；天工 UUID 未解析）
 - 流属性/单位：Energy / kWh
 - 数量规则：过程实测电力加上有记录的共享产线电力分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meters`
 - 来源：
@@ -225,13 +235,15 @@ sync_with: pcr.en-US.md
 
 将带已安装存储的物理装配设备转入固件配置。
 
+原始记录基准　每 kg 已装配设备输出。
+
 - 选定流：Assembled video apparatus（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：实测合格输出，并单独跟踪返工回流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -242,13 +254,15 @@ sync_with: pcr.en-US.md
 
 按实测处理路径记录 PCB、金属、塑料、线缆、紧固件、存储、焊料和混合废料。
 
+原始记录基准　每 kg 已装配设备输出。
+
 - 选定流：Assembly scrap by material and treatment route（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：离开装配的实测毛废料，不包括内部返工设备。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已装配设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -263,13 +277,15 @@ sync_with: pcr.en-US.md
 
 记录进入固件加载、初始化、通道/分辨率配置和存储设置的设备。
 
+原始记录基准　每 kg 已配置设备输出。
+
 - 选定流：Assembled video apparatus（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：前景转移记录，包括因配置失败产生的重复处理。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已配置设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_firmware_yield`
 - 来源：
@@ -282,13 +298,15 @@ sync_with: pcr.en-US.md
 
 将成功配置并记录了固件、功能、网络/本地介质、通道、分辨率和存储身份的设备转入测试。
 
+原始记录基准　每 kg 已配置设备输出。
+
 - 选定流：Configured video apparatus（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：单独记录故障和返工设备后的合格配置输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已配置设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_firmware_yield`
 - 来源：
@@ -303,13 +321,15 @@ sync_with: pcr.en-US.md
 
 记录进入功能、记录、播放、网络、接口、存储和功率测试的已配置设备。
 
+原始记录基准　每 kg 已测试设备输出。
+
 - 选定流：Configured video apparatus（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：前景转移记录，包括重复测试和返工循环。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已测试设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_power_and_yield`
 - 来源：
@@ -318,13 +338,15 @@ sync_with: pcr.en-US.md
 
 记录测试台、实施时的老化测试、附加测试存储以及分配的共享测试基础设施所用电力。
 
+原始记录基准　每 kg 已测试设备输出。
+
 - 选定流：Electricity supply for functional testing（语义候选；天工 UUID 未解析）
 - 流属性/单位：Energy / kWh
 - 数量规则：包括重复测试在内的实测测试电力，并按合格测试输出归一化。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已测试设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_meters`
 - 来源：
@@ -337,13 +359,15 @@ sync_with: pcr.en-US.md
 
 将满足声明功能与电气放行要求的设备转入包装。
 
+原始记录基准　每 kg 已测试设备输出。
+
 - 选定流：Tested video apparatus（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：单独记录故障和返工后的合格测试输出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已测试设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_power_and_yield`
 - 来源：
@@ -354,13 +378,15 @@ sync_with: pcr.en-US.md
 
 记录故障设备、替换组件和不可修复测试拒收，不得与内部返工净额抵销。
 
+原始记录基准　每 kg 已测试设备输出。
+
 - 选定流：Failed video apparatus and replaced components（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：送往返工、组件回收、再生或处置的毛质量，并标明每条路径。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已测试设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_power_and_yield`
 - 来源：
@@ -380,7 +406,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入放行环节的设备实测净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -395,7 +421,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每 1 kg 放行产品净质量所需的包装毛输入，包括过程损失。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -409,12 +435,14 @@ sync_with: pcr.en-US.md
 
 输出为本 PCR 选定的准确 CPC 3.0:47323 产品流，并满足声明的放行要求。
 
+产出计量　恰好 1 kg 放行设备净质量，不包括包装，只包括声明的随附组件和附件。
+
 - 选定流：录像或复制设备 `72f5238b-6dc7-456f-bdd7-87c02608d719`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 放行设备净质量，不包括包装，只包括声明的随附组件和附件。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 放行参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -435,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所有声明模式的实测功率乘以情景小时数后求和并除以 1000；不得使用铭牌功率或未声明的默认工作循环。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 参考产品的声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mode_power_profile`
@@ -456,7 +484,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明使用寿命结束后，每 kg 参考产品进入各处理路径的废弃质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 参考产品的声明使用寿命
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol_records`
@@ -470,13 +498,15 @@ sync_with: pcr.en-US.md
 
 按实际去向和质量记录可再使用设备或零件，以及回收的金属、塑料、玻璃、PCB、存储和电池组分。
 
+原始记录基准　每 kg 进入处理的废弃设备。
+
 - 选定流：Reused products and recovered material fractions（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：按组分和去向记录实测输出质量；除非所选 LCA 方法和情景另行声明，不得赋予避免产品信用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 kg 进入处理的废弃设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol_records`
 - 来源：`eu-weee-2012-19`; `iec-tr-62635-2012`
@@ -487,13 +517,15 @@ sync_with: pcr.en-US.md
 
 按材料、处理方式和最终去向记录危险及非危险处理残余物。
 
+原始记录基准　每 kg 进入处理的废弃设备。
+
 - 选定流：End-of-life treatment residues（语义候选；天工 UUID 未解析）
 - 流属性/单位：Mass / kg
 - 数量规则：按处理路径和最终去向记录实测残余物质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 kg 进入处理的废弃设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_eol_records`
 - 来源：`eu-weee-2012-19`; `iec-tr-62635-2012`
@@ -512,16 +544,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_mass_reconciliation` | `component_supply` | 外购组件和参考产品净质量 | ERP/BOM、供应商声明、校准秤记录 | configuration id; component id; supplier; component family; material; quantity; unit mass; gross mass; net released mass; reject mass; inclusion in reference mass | 导出 BOM 和收货记录，用校准称量验证代表性单件质量，并与放行产品质量核对。 | kg | 每个配置和 BOM 修订；按月汇总 | 具有代表性的报告期，通常至少连续 12 个月或完整的较短生产期 | 每个代表工厂，并尽可能覆盖供应商特定输入 | 按配置产量加权；保留组件族小计和毛质量到净质量核对。 | BOM 修订、供应商声明、秤校准、核对签字 |
-| `cp_storage_configuration` | `component_supply` | 存储设备 | BOM、序列号/配置日志、供应商规格 | configuration id; technology; device count; installed capacity; maximum supported capacity; removable/fixed status; unit mass; supplier; firmware dependence | 将已安装存储硬件与 BOM 和抽样成品核对；仅支持但未安装的容量只作元数据记录。 | kg 和声明容量单位 | 每个配置和存储选项 | 与参考生产相同期间 | 每个代表配置和工厂 | 按已安装配置的产量加权；不得把支持容量当作已安装质量。 | BOM、序列号/配置报告、供应商规格、抽样检查 |
-| `cp_assembly_records` | `equipment_assembly` | 装配输入、输出、废料和返工 | MES 批次记录、称重单、废料日志 | batch; configuration; component input mass; good output mass; rework mass; scrap type; scrap mass; destination; timestamp | 收集批次毛流量，净额抵销前保留内部返工循环。 | kg | 每批次或班次 | 与参考生产相同期间 | 每条代表装配线 | 按配置汇总毛流量并按合格装配输出归一化。 | MES 审计轨迹、秤校准、废物转移记录 |
-| `cp_energy_meters` | `equipment_assembly`; `functional_test` | 过程电力与共享公用工程 | 分表日志和设备运行时间记录 | meter id; process; start/end reading; voltage; power; runtime; batch; good output; rework cycles; allocation driver | 优先使用专用电表；否则结合实测设备功率和记录的运行时间，并记录共享资源分配。 | kWh | 每批/班次或连续记录 | 包含正常生产波动的代表性运行期 | 每条代表产线和测试区域 | 单独计量时扣除有记录的空闲/非生产用能；记录返工后按合格输出归一化。 | 电表校准、时间戳、运行日志、分配工作表 |
-| `cp_firmware_yield` | `firmware_configuration` | 已配置输出、重试和故障 | 工位日志和固件部署记录 | configuration id; firmware version; function class; network/local-medium state; channel count; resolution; storage setup; pass; retry; failure; timestamp | 导出工位级部署结果，并核对通过、重试、故障和转移质量。 | kg 和 count | 每台或每批 | 与参考生产相同期间 | 每个代表配置工位 | 按配置和固件版本汇总；保留重试率和故障率。 | 已签署软件发布、工位日志、良率核对 |
-| `cp_test_power_and_yield` | `functional_test` | 已测试输出、故障和放行功率检查 | 测试工位日志、故障报告、功率计记录 | configuration; test profile; channel load; resolution; storage state; network state; pass/fail; rework route; mode power; voltage; frequency; uncertainty | 导出附设备配置和测试条件的功能测试结果与功率检查，并将故障与返工或废物核对。 | kg、count、W | 每台或有统计依据的批次抽样 | 与参考生产相同期间 | 每条代表测试线和配置 | 按配置汇总良率；保留功率观测但不得替代专用使用模式协议。 | 测试规程、仪器校准、工位日志、故障处置 |
-| `cp_packaging_release` | `packaging_release` | 放行参考产品与包装 | 包装 BOM、最终检验、称量记录、发运记录 | configuration; product mass; accessory mass; external PSU mass; battery mass; cable mass; packaging material; packaging mass; released count; reject/repack mass | 称量代表性完整放行产品和包装组件；核对包装数量、发运和产品净质量。 | kg 和 count | 每个配置和包装修订；按月汇总 | 与参考生产相同期间 | 每个代表包装场址 | 按配置产量加权；包装保持在产品净质量之外。 | 秤校准、包装规格、放行与发运核对 |
-| `cp_mode_power_profile` | `use_operation` | 适用的运行与低功耗模式 | 受控功率测量 | configuration; supply voltage; frequency; power factor; connected ports; enabled protocols; channel load; resolution; storage state; mode; transition condition; stable power; uncertainty | 使用适用 IEC 和法规模式定义，在声明默认配置下测量交流输入功率；对实质不同的配置和模式重复测量。 | W | 每个代表配置以及固件/电源管理修订 | 当前销售配置和固件 | 使用可溯源仪器的实验室或生产场所 | 报告模式级观测；产品族平均需要产量权重，并应保留最小/最大观测而不虚构类别默认值。 | 测试方法、仪表校准、原始时间序列、配置照片/日志 |
+| `cp_bom_mass_reconciliation` | `component_supply` | 外购组件和参考产品净质量 | ERP/BOM、供应商声明、校准秤记录 | configuration id; component id; supplier; component family; material; quantity; unit mass; gross mass; net released mass; reject mass; inclusion in reference mass | 导出 BOM 和收货记录，用校准称量验证代表性单件质量，并与放行产品质量核对。按配置产量加权；保留组件族小计和毛质量到净质量核对。 | kg | 每个配置和 BOM 修订；按月汇总 | 具有代表性的报告期，通常至少连续 12 个月或完整的较短生产期 | 每个代表工厂，并尽可能覆盖供应商特定输入 | 每 1 kg 参考流 | BOM 修订、供应商声明、秤校准、核对签字 |
+| `cp_storage_configuration` | `component_supply` | 存储设备 | BOM、序列号/配置日志、供应商规格 | configuration id; technology; device count; installed capacity; maximum supported capacity; removable/fixed status; unit mass; supplier; firmware dependence | 将已安装存储硬件与 BOM 和抽样成品核对；仅支持但未安装的容量只作元数据记录。按已安装配置的产量加权；不得把支持容量当作已安装质量。 | kg 和声明容量单位 | 每个配置和存储选项 | 与参考生产相同期间 | 每个代表配置和工厂 | 每 1 kg 参考流 | BOM、序列号/配置报告、供应商规格、抽样检查 |
+| `cp_assembly_records` | `equipment_assembly` | 装配输入、输出、废料和返工 | MES 批次记录、称重单、废料日志 | batch; configuration; component input mass; good output mass; rework mass; scrap type; scrap mass; destination; timestamp | 收集批次毛流量，净额抵销前保留内部返工循环。按配置汇总毛流量并按合格装配输出归一化。 | kg | 每批次或班次 | 与参考生产相同期间 | 每条代表装配线 | 每 1 kg 参考流 | MES 审计轨迹、秤校准、废物转移记录 |
+| `cp_energy_meters` | `equipment_assembly`; `functional_test` | 过程电力与共享公用工程 | 分表日志和设备运行时间记录 | meter id; process; start/end reading; voltage; power; runtime; batch; good output; rework cycles; allocation driver | 优先使用专用电表；否则结合实测设备功率和记录的运行时间，并记录共享资源分配。单独计量时扣除有记录的空闲/非生产用能；记录返工后按合格输出归一化。 | kWh | 每批/班次或连续记录 | 包含正常生产波动的代表性运行期 | 每条代表产线和测试区域 | 每 1 kg 参考流 | 电表校准、时间戳、运行日志、分配工作表 |
+| `cp_firmware_yield` | `firmware_configuration` | 已配置输出、重试和故障 | 工位日志和固件部署记录 | configuration id; firmware version; function class; network/local-medium state; channel count; resolution; storage setup; pass; retry; failure; timestamp | 导出工位级部署结果，并核对通过、重试、故障和转移质量。按配置和固件版本汇总；保留重试率和故障率。 | kg 和 count | 每台或每批 | 与参考生产相同期间 | 每个代表配置工位 | 每 1 kg 参考流 | 已签署软件发布、工位日志、良率核对 |
+| `cp_test_power_and_yield` | `functional_test` | 已测试输出、故障和放行功率检查 | 测试工位日志、故障报告、功率计记录 | configuration; test profile; channel load; resolution; storage state; network state; pass/fail; rework route; mode power; voltage; frequency; uncertainty | 导出附设备配置和测试条件的功能测试结果与功率检查，并将故障与返工或废物核对。按配置汇总良率；保留功率观测但不得替代专用使用模式协议。 | kg、count、W | 每台或有统计依据的批次抽样 | 与参考生产相同期间 | 每条代表测试线和配置 | 每 1 kg 参考流 | 测试规程、仪器校准、工位日志、故障处置 |
+| `cp_packaging_release` | `packaging_release` | 放行参考产品与包装 | 包装 BOM、最终检验、称量记录、发运记录 | configuration; product mass; accessory mass; external PSU mass; battery mass; cable mass; packaging material; packaging mass; released count; reject/repack mass | 称量代表性完整放行产品和包装组件；核对包装数量、发运和产品净质量。按配置产量加权；包装保持在产品净质量之外。 | kg 和 count | 每个配置和包装修订；按月汇总 | 与参考生产相同期间 | 每个代表包装场址 | 每 1 kg 参考流 | 秤校准、包装规格、放行与发运核对 |
+| `cp_mode_power_profile` | `use_operation` | 适用的运行与低功耗模式 | 受控功率测量 | configuration; supply voltage; frequency; power factor; connected ports; enabled protocols; channel load; resolution; storage state; mode; transition condition; stable power; uncertainty | 使用适用 IEC 和法规模式定义，在声明默认配置下测量交流输入功率；对实质不同的配置和模式重复测量。报告模式级观测；产品族平均需要产量权重，并应保留最小/最大观测而不虚构类别默认值。 | W | 每个代表配置以及固件/电源管理修订 | 当前销售配置和固件 | 使用可溯源仪器的实验室或生产场所 | 每 1 kg 参考流 | 测试方法、仪表校准、原始时间序列、配置照片/日志 |
 | `cp_use_duty_cycle` | `use_operation` | 使用寿命与模式小时数 | 情景记录、现场遥测、客户研究或明确假设 | geography; application; annual hours by mode; channel occupancy; resolution; storage write/read duty; network state; service life; source; uncertainty | 采用代表性实测或有文件依据的情景数据；没有一手证据时标记假设并提供敏感性。 | h/year 和 years | 每个使用情景 | 声明的情景期间 | 声明的市场和应用 | 模式小时数之和须等于声明年度；仅在情景校验后乘以声明使用寿命。 | 遥测/研究引用或已签署情景假设及敏感性 |
-| `cp_eol_records` | `end_of_life` | 收集、再使用、回收组分和残余物 | 运营商地磅、处理报告、情景数据集 | geography; collection rate; reuse share; dismantling input; removed battery/PCB/storage; recovered fraction; residue; destination; loss; credit method | 使用运营商或官方情景记录，并维持收集和处理全过程质量平衡。 | kg | 每个运营商/报告期或声明情景 | 代表处置地域的期间 | 声明情景中的所有处理路径 | 按路径占比加权；分别报告未收集质量、再使用、再生、回收和处置。 | 运营许可/报告、地磅记录、质量平衡核对 |
+| `cp_eol_records` | `end_of_life` | 收集、再使用、回收组分和残余物 | 运营商地磅、处理报告、情景数据集 | geography; collection rate; reuse share; dismantling input; removed battery/PCB/storage; recovered fraction; residue; destination; loss; credit method | 使用运营商或官方情景记录，并维持收集和处理全过程质量平衡。按路径占比加权；分别报告未收集质量、再使用、再生、回收和处置。 | kg | 每个运营商/报告期或声明情景 | 代表处置地域的期间 | 声明情景中的所有处理路径 | 每 1 kg 参考流 | 运营许可/报告、地磅记录、质量平衡核对 |
 
 ### 计算规则
 
@@ -532,6 +564,7 @@ sync_with: pcr.en-US.md
 | `calc_mass_balance` | 制造与寿命终结 | 核对期初输入、合格输出、内部返工、拒收、回收组分、残余物、实测排放及库存变化；调查无法解释的失衡，不得强行闭合。 | 质量输入；输出；库存变化 | 质量平衡残差和完整性结果 | `iso-14044-2006`; `iec-tr-62635-2012` |
 | `calc_use_energy` | 使用阶段情景 | 对所有声明模式 m，E = sum(P_m × t_m) / 1000；先分别计算各模式再求和，使用寿命乘算保留为情景步骤。 | 模式功率 P_m（W）；模式时间 t_m（h） | 电力（kWh） | `iec-62087-4-2015`; `energy-star-av-v3-2014`; `eu-2023-826`; `iec-62301-2026`; `iec-63474-2026` |
 | `calc_yield_and_rework` | 装配、配置和测试 | 记录毛通过量和返工循环；良率等于验收输出除以进入适用判定点的总台数或质量。不得抹除失败尝试的能耗和组件损失。 | 输入；验收输出；返工；拒收 | 良率、毛资源使用和拒收流 | `iso-14044-2006` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

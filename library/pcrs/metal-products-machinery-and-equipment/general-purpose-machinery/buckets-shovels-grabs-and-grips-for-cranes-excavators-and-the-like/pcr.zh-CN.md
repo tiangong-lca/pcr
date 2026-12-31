@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 属具成品净质量 1,000 kg |
 | How well | 符合声明的图样、材料牌号、额定容量、接口尺寸、焊缝验收准则和涂装规范 |
 | How long or cycle | 工厂门声明单位；不按使用寿命归一化，下游使用寿命建模时须另行披露 |
-| reference_flow_link | 参考流为最终检验放行的合格属具成品净质量 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 起重机、挖掘机及类似机械用戽斗、铲斗、抓斗和夹斗；UUID 未解决 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 属具类别；主机制造商或接口标准；额定容积或夹持能力；成品净质量；主要钢板与耐磨件牌号；切削刃和斗齿配置；焊接、铸造或混合结构；涂装状态和涂层体系；制造场址和期间 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流为最终检验放行的合格属具成品净质量
 
 ## 4. 计量与单位规则
 
@@ -96,7 +98,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产订单领用的实测收货质量，扣除有记录且原样退库的未使用钢板
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入生产订单的斗齿实测收货质量；仅当物料清单证明未使用外购铸造斗齿时才可为零
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -121,12 +123,14 @@ sync_with: pcr.en-US.md
 
 仅记录声明生产订单采用氧气辅助切割时的氧气。
 
+原始记录基准　每 1,000 kg 采用氧气辅助切割的参考产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - 数量规则：供应商交付或分表计量的氧气体积，并保留参考条件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 采用氧气辅助切割的参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -136,12 +140,14 @@ sync_with: pcr.en-US.md
 
 仅当采用 FCAW 时记录药芯焊丝；其他焊接材料须作为单独原子流加入。
 
+原始记录基准　每 1,000 kg 采用 FCAW 焊接的参考产品。
+
 - 选定流：药芯焊丝 `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领用质量减去密封完好并退库的未用焊丝
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 采用 FCAW 焊接的参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -151,12 +157,14 @@ sync_with: pcr.en-US.md
 
 仅当焊接级二氧化碳作为保护气供应时记录。
 
+原始记录基准　每 1,000 kg 采用二氧化碳保护焊的参考产品。
+
 - 选定流：二氧化碳 `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配到生产订单的供应商质量或气瓶质量差；记录所有体积到质量换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 采用二氧化碳保护焊的参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -166,12 +174,14 @@ sync_with: pcr.en-US.md
 
 仅当工厂门放行前施涂时记录配制好的防护涂料；配方、固体分和 VOC 含量为必需限定信息。
 
+原始记录基准　每 1,000 kg 已涂装参考产品。
+
 - 选定流：工业维护涂料 `46c99c8a-0ae9-4be8-972f-a2b9ab3baaf5`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领用的混合涂料质量减去有记录且退回再用的未用涂料；处置的混合涂料须另加废物流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 已涂装参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -186,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量值或按产量份额从场址总表分配的用电量，并按 `energy_conversion` 换算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -204,12 +214,14 @@ sync_with: pcr.en-US.md
 
 最终检验放行的合格成品净质量为参考产品；准确的 TianGong 产品 UUID 未解决。
 
+产出计量　固定参考数量 1,000 kg 合格属具成品净质量。
+
 - 选定流：起重机、挖掘机及类似机械用戽斗、铲斗、抓斗和夹斗；UUID 未解决
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考数量 1,000 kg 合格属具成品净质量
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：来源规则（`source_rule`）
 - 来源：`un-cpc-3-0-structure-2025`; `eu-commission-pef-method-2021`
@@ -225,7 +237,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产订单产生并离场的实测质量，扣除有记录且原样退库的洁净边角料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_integrated_manufacturing_records`
@@ -243,11 +255,13 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_integrated_manufacturing_records` | integrated_attachment_manufacture | 全部列明投入和产出行 | 生产订单、物料清单、称量单、领退料记录、气体交付记录、电表、涂装批次日志、废料单和检验放行记录 | production_order_id; product_family; finished_mass_kg; plate_grade_mass_kg; cast_part_mass_kg; oxygen_m3; flux_cored_wire_kg; carbon_dioxide_kg_or_m3; coating_kg; electricity_kWh; scrap_kg; operating_hours; site; date | 将物料和公用工程记录与已放行生产订单核对，并保留换算系数和路线标志 | kg; m3; kWh; h | 按批次或生产订单采集，按月汇总 | 至少连续 12 个有代表性的月份；生产期较短时覆盖完整生产期 | 声明制造场址运营控制范围内的全部工序，包括已识别的外协工序 | 对合格放行产品的各项原子交换求和，以合格成品总净质量归一化，并核对不合格品和退库量 | 校准计量记录；供应商发票；称量单；签署的生产订单；物料清单版本；涂装批次单；废料转移单；检验放行记录 |
+| `cp_integrated_manufacturing_records` | integrated_attachment_manufacture | 全部列明投入和产出行 | 生产订单、物料清单、称量单、领退料记录、气体交付记录、电表、涂装批次日志、废料单和检验放行记录 | production_order_id; product_family; finished_mass_kg; plate_grade_mass_kg; cast_part_mass_kg; oxygen_m3; flux_cored_wire_kg; carbon_dioxide_kg_or_m3; coating_kg; electricity_kWh; scrap_kg; operating_hours; site; date | 将物料和公用工程记录与已放行生产订单核对，并保留换算系数和路线标志。对合格放行产品的各项原子交换求和，以合格成品总净质量归一化，并核对不合格品和退库量 | kg; m3; kWh; h | 按批次或生产订单采集，按月汇总 | 至少连续 12 个有代表性的月份；生产期较短时覆盖完整生产期 | 声明制造场址运营控制范围内的全部工序，包括已识别的外协工序 | 每 1000 kg 参考流 | 校准计量记录；供应商发票；称量单；签署的生产订单；物料清单版本；涂装批次单；废料转移单；检验放行记录 |
 
 ### 计算规则
 

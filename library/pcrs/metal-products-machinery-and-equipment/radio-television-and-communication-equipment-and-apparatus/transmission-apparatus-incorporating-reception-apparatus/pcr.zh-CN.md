@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 设备净质量；除非交付边界另有明确声明，否则不含运输包装 |
 | How well | 满足声明的发射/接收功能、制式、频段、容量或端口配置、软件功能集、测试状态和交付边界 |
 | How long or cycle | 一个生产批次和一次工厂门放行；任何运行寿命及功率状态占空比均为单独声明的下游情景 |
-| reference_flow_link | 功能单位关联至唯一经核验的 Tiangong 产品流，并按其 Mass 参考属性归一化 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 包含接收装置的传输设备 `facdf572-bd31-4e3e-a4d2-eb16f9595202` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 BOM、收货和领料记录的合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一配置层级每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_mass`
@@ -127,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自 BOM、收货和领料记录的合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：同一配置层级每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_mass`
@@ -158,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发往装配的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_mass`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理或退货路线记录的称量或来料拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -204,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发往装配工单的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_and_mass`
@@ -218,7 +218,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或分表用电除以合格输出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_manufacturing_energy`
@@ -249,7 +249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入测试的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_yield`
@@ -265,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运废物，按期初和期末库存调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -295,7 +295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量测试能耗除以合格测试输出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_and_power_profile`
@@ -326,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：来自序列化放行记录的合格测试质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_and_power_profile`
@@ -351,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装领料记录或经核实的包装 BOM
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release`
@@ -378,10 +378,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：包含接收装置的传输设备 `facdf572-bd31-4e3e-a4d2-eb16f9595202`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 合格成品设备净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -396,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废物和不合格品质量减去有记录的返工回流
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -423,10 +423,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：声明地域和时期的电力供应；数据集实施时选择 Tiangong UUID
 - 流属性/单位：Energy / kWh
-- 数量规则：在声明运行寿命内，对实测状态功率乘以状态持续时间求和
+- 数量规则：在声明运行寿命内，对实测状态功率乘以状态持续时间求和。按声明运行情景所代表的设备净质量折算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：声明运行情景内每 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_and_power_profile`
@@ -459,19 +459,19 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_and_mass` | `component_supply` | BOM 投入、合格套件和产品净质量 | BOM 版本、采购/领料记录与经校准称量 | model/configuration_id; serial_or_batch; component_family; part_number; board_area_if_available; rf_module_type; quantity; measured_mass_kg; supplier; acceptance_status; included_accessory_flag | 按生产工单核对工程 BOM、收货、库房领料和称量记录 | kg 和 item | 每个生产工单和 BOM 版本 | 与参考输出同期 | 每个制造场址和配置层级 | 汇总合格投入质量；除以合格参考产品净质量；报告 BOM 质量覆盖率 | BOM 审批、校准记录、收货核对和未解释质量审查 |
-| `cp_manufacturing_energy` | `assembly_configuration` | 装配/配置用电 | 分表、设备电表或经分配的设施电表 | meter_id; timestamp; opening_kWh; closing_kWh; process_area; configuration_id; accepted_output_kg; allocation_driver | 优先分表计量；否则核对设施电表与有记录的物理分配驱动量 | kWh | 连续或每个生产工单 | 代表性生产期，通常至少覆盖一个完整批次 | 每个场址和产线 | 净 kWh 除以同层级合格输出 kg | 电表校准、停机日志、分配核对和能量覆盖率 |
-| `cp_test_and_power_profile` | `test_calibration` | 测试能耗、放行结果和功率状态 | 测试系统日志和经校准功率测量 | equipment_family; standard; band; bandwidth; ports_or_carriers; throughput_or_rf_output; enabled_modules; software_version; input_voltage; ambient_conditions; state_id; load_level; power_W; duration_h; test_energy_kWh; pass_fail | 应用适用的同产品族方法；保留原始读数和配置；RAN 特定字段仅用于符合条件的 RAN 设备 | W、kWh、bit/s 或声明的射频/容量单位 | 每个放行配置和软件版本；稳定配置至少测一次功率画像，并在相关变更后重测 | 完整测试周期和声明的占空比证据 | 每个测试边界和配置 | 测试 kWh/合格 kg；使用能耗 = sum(power_W × duration_h)/1000，再按参考质量归一化 | 仪器校准、不可变测试日志、状态覆盖、负载发生器/计数器记录和放行审批 |
-| `cp_packaging_and_release` | `packaging_release` | 包装投入和合格输出 | 包装 BOM、库房领料、发运和最终称量 | configuration_id; packaging_material; quantity; mass_kg; reusable_flag; accessory_mass_kg; net_equipment_mass_kg; gross_shipment_mass_kg; release_status | 核对包装 BOM 与发运质量；分别保留净体、附件和包装质量 | kg 和 item | 每个包装规范和生产工单 | 与参考输出同期 | 每个包装场址 | 分别汇总一次性包装质量和合格设备净质量；包装按设备净质量归一化 | 批准的包装规范、秤具校准和发运核对 |
-| `cp_production_yield` | `assembly_configuration` | 装配/测试成品率与返工 | 制造执行和质量记录 | configuration_id; started_units; accepted_units; reworked_units; scrapped_units; masses_kg; rework_route; disposition | 核对序列化工单和质量处置记录 | kg 和 item | 每个生产工单 | 与清单相同批次 | 每条产线和场址 | 报告投产总量、合格输出、返工回路和废料，不相互抵减 | 序列追溯和质量平衡核对 |
-| `cp_waste_records` | 所有生产过程 | 不合格品、废料和包装废物 | 称量票、废物联单、供应商退货和库存记录 | waste_type; material_family; mass_kg; treatment_route; supplier_return; opening_stock; closing_stock; date | 核对产生、库存、退回和外运废物 | kg | 每次外运并按月核对 | 与生产清单同期 | 每个场址 | 产生废物 = 外运 + 期末库存 - 期初库存 + 供应商退货，并按路线分开 | 秤具校准、废物联单和核对差异 |
+| `cp_bom_and_mass` | `component_supply` | BOM 投入、合格套件和产品净质量 | BOM 版本、采购/领料记录与经校准称量 | model/configuration_id; serial_or_batch; component_family; part_number; board_area_if_available; rf_module_type; quantity; measured_mass_kg; supplier; acceptance_status; included_accessory_flag | 按生产工单核对工程 BOM、收货、库房领料和称量记录。汇总合格投入质量；除以合格参考产品净质量；报告 BOM 质量覆盖率。 | kg 和 item | 每个生产工单和 BOM 版本 | 与参考输出同期 | 每个制造场址和配置层级 | 每 1 kg 参考流 | BOM 审批、校准记录、收货核对和未解释质量审查 |
+| `cp_manufacturing_energy` | `assembly_configuration` | 装配/配置用电 | 分表、设备电表或经分配的设施电表 | meter_id; timestamp; opening_kWh; closing_kWh; process_area; configuration_id; accepted_output_kg; allocation_driver | 优先分表计量；否则核对设施电表与有记录的物理分配驱动量。汇总时，净 kWh 除以同层级合格输出 kg。 | kWh | 连续或每个生产工单 | 代表性生产期，通常至少覆盖一个完整批次 | 每个场址和产线 | 每 1 kg 参考流 | 电表校准、停机日志、分配核对和能量覆盖率 |
+| `cp_test_and_power_profile` | `test_calibration` | 测试能耗、放行结果和功率状态 | 测试系统日志和经校准功率测量 | equipment_family; standard; band; bandwidth; ports_or_carriers; throughput_or_rf_output; enabled_modules; software_version; input_voltage; ambient_conditions; state_id; load_level; power_W; duration_h; test_energy_kWh; pass_fail | 应用适用的同产品族方法；保留原始读数和配置；RAN 特定字段仅用于符合条件的 RAN 设备。汇总时，测试 kWh/合格 kg；使用能耗 = sum(power_W × duration_h)/1000，再按参考质量归一化。 | W、kWh、bit/s 或声明的射频/容量单位 | 每个放行配置和软件版本；稳定配置至少测一次功率画像，并在相关变更后重测 | 完整测试周期和声明的占空比证据 | 每个测试边界和配置 | 每 1 kg 参考流 | 仪器校准、不可变测试日志、状态覆盖、负载发生器/计数器记录和放行审批 |
+| `cp_packaging_and_release` | `packaging_release` | 包装投入和合格输出 | 包装 BOM、库房领料、发运和最终称量 | configuration_id; packaging_material; quantity; mass_kg; reusable_flag; accessory_mass_kg; net_equipment_mass_kg; gross_shipment_mass_kg; release_status | 核对包装 BOM 与发运质量；分别保留净体、附件和包装质量。汇总时，分别汇总一次性包装质量和合格设备净质量；包装按设备净质量归一化。 | kg 和 item | 每个包装规范和生产工单 | 与参考输出同期 | 每个包装场址 | 每 1 kg 参考流 | 批准的包装规范、秤具校准和发运核对 |
+| `cp_production_yield` | `assembly_configuration` | 装配/测试成品率与返工 | 制造执行和质量记录 | configuration_id; started_units; accepted_units; reworked_units; scrapped_units; masses_kg; rework_route; disposition | 核对序列化工单和质量处置记录。汇总时，报告投产总量、合格输出、返工回路和废料，不相互抵减。 | kg 和 item | 每个生产工单 | 与清单相同批次 | 每条产线和场址 | 每 1 kg 参考流 | 序列追溯和质量平衡核对 |
+| `cp_waste_records` | `all_production_processes` | 不合格品、废料和包装废物 | 称量票、废物联单、供应商退货和库存记录 | waste_type; material_family; mass_kg; treatment_route; supplier_return; opening_stock; closing_stock; date | 核对产生、库存、退回和外运废物。汇总时，产生废物 = 外运 + 期末库存 - 期初库存 + 供应商退货，并按路线分开。 | kg | 每次外运并按月核对 | 与生产清单同期 | 每个场址 | 每 1 kg 参考流 | 秤具校准、废物联单和核对差异 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_mass_normalization` | 所有质量行 | 归一化数量 = 配置层级清单行质量 / 合格参考产品净质量 | 清单行总 kg；合格设备净 kg | kg/kg 参考产品 | etsi-es-203199-2025 |
-| `calc_energy_normalization` | 装配与测试用电 | 归一化用电 = 可归属净表计 kWh / 合格参考产品净质量 | 起止 kWh；排除项；分配驱动量；合格 kg | kWh/kg 参考产品 | etsi-es-203199-2025 |
+| `calc_energy_normalization` | 装配与测试用电 | 归一化用电 = 可归属净表计 kWh / 合格参考产品净质量。采用同一配置层级的合格设备净质量。测试用电与使用阶段情景用电分开。对声明的使用情景，将情景电量除以该情景所代表的设备净质量，仅折算一次。 | 起止 kWh；排除项；分配驱动量；合格 kg | kWh/kg 参考产品 | etsi-es-203199-2025 |
 | `calc_power_profile_energy` | 可选使用模块 | 情景用电 = 各状态(power_W × duration_h)之和 / 1000；同时报告吞吐、端口、射频输出或覆盖/负载语境 | 状态功率；持续时间；配置；服务/负载数量；运行寿命 | 每 kg 参考产品每个声明情景的 kWh | itu-l1310-2024; etsi-en-303472-2018 |
 | `calc_configuration_mix` | 多型号生产混合 | 仅在声明的等价层级内汇总；按合格净质量加权并报告每个成员及份额。限定信息不等价时发布独立数据集。 | 层级输出和限定信息 | 已披露的生产混合 | itu-l1310-2024; etsi-es-203199-2025 |
 | `calc_mass_balance` | 每个生产批次 | 将合格输出 + 废物 + 期末在制品与合格材料投入 + 期初在制品比较；调查并披露未解释差额，不得强制闭合。 | BOM 投入、输出、废物、在制品 | 质量平衡差额和完整性标志 | etsi-es-203199-2025 |

@@ -31,7 +31,7 @@ sync_with: pcr.en-US.md
 | How much | 制造声明单位：1 kg合格扫描设备净质量；以实测整机套装质量m换算为一台完整扫描仪 |
 | How well | 声明光学分辨率、色深、原稿尺寸、单/双面吞吐量及验收标准；不得以kg等同扫描性能 |
 | How long or cycle | 一次制造及验收周期。服务比较须另行声明寿命页数及年限；不设默认寿命 |
-| reference_flow_link | scanner_output = 1 kg；每台制造负荷等于每kg负荷乘以m。本模块为部分制造清单，不构成完整服务比较。 |
+| reference_flow_link | `scanner_output` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -41,6 +41,8 @@ sync_with: pcr.en-US.md
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
 | 必需限定信息 | 型号；平板式或馈纸式；CIS或CCD；照明方式；光学分辨率；色深；原稿尺寸；双面模式；额定吞吐量及测试设置；套装净质量；随附适配器及电缆；制造场址及期间；交付状态；上游边界 |
+
+产品及交付条件　scanner_output = 1 kg；每台制造负荷等于每kg负荷乘以m。本模块为部分制造清单，不构成完整服务比较。
 
 ## 4. 计量与单位规则
 
@@ -90,7 +92,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -118,7 +120,7 @@ inclusion_condition：采用CIS设计。记录完整采购模块，包含其内�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -132,7 +134,7 @@ inclusion_condition：装有步进驱动。记录采购电动机质量及额定�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -146,7 +148,7 @@ inclusion_condition：平板式设计。记录成品光学台板，不使用未�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -160,7 +162,7 @@ inclusion_condition：产品随附适配器。USB供电且不附带适配器的�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -174,7 +176,7 @@ inclusion_condition：随附USB电缆。记录带接头电缆，不得替换为�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -188,7 +190,7 @@ inclusion_condition：使用瓦楞运输纸箱。记录实际空箱质量。
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_components`
@@ -202,7 +204,7 @@ inclusion_condition：使用瓦楞运输纸箱。记录实际空箱质量。
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_energy`
@@ -215,12 +217,14 @@ inclusion_condition：使用瓦楞运输纸箱。记录实际空箱质量。
 
 记录合格扫描仪质量，包含已声明的随附运行附件，不含任何运输包装。
 
+产出计量　生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录。
+
 - 选定流：扫描仪（打印机、扫描仪、复印机和/或传真机组合除外） `9111cdf0-20a6-465c-a7cb-4b8a0fbc4968`
-- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
+- 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66`; 单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_output`
@@ -234,7 +238,7 @@ inclusion_condition：使用瓦楞运输纸箱。记录实际空箱质量。
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_output`
@@ -250,7 +254,7 @@ inclusion_condition：工厂报废不可修复的完整扫描仪。记录废物�
 - 数量规则：生产期实测总量除以合格扫描仪净质量；保留适用条件及原始记录
 - 数值来源模式：`calculated_value`
 - 适用范围：`site_specific`
-- 归一化基准：每1 kg合格扫描设备净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：`reference_flow`
 - 证据类型：`calculated_from_collection`
 - 采集协议：`cp_output`
@@ -264,13 +268,15 @@ inclusion_condition：工厂报废不可修复的完整扫描仪。记录废物�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_components` | scanner_assembly | 采购零部件及纸箱 | 物料清单及库存台账 | 零件编号；组成；数量；质量；收货；期初/末库存；退料；型号 | 称量代表性零件并将领用量与库存核对 | kg | 每批 | 声明的完整生产期 | 装配场址及具名供应商 | 净消耗/合格扫描仪kg；必要时以数量×实测零件质量换算 | 秤校准；供应商零件图；库存核对 |
-| `cp_energy` | scanner_assembly | 电力 | 电表及运行记录 | 起止读数；单位；产线；返工；运行时间；分配驱动因素 | 分表计量装配/测试/包装并核对厂级总量 | kWh | 每班 | 与合格产出同期间 | 装配场址 | 分配后kWh × 3.6/合格扫描仪kg | 电表校准；账单；分配表 |
-| `cp_output` | scanner_assembly | 合格扫描仪、出厂纸箱及报废扫描仪；分别记录 | 验收及发运台账 | 合格台数；套装质量；纸箱质量；报废质量；库存变化；去向；测试设置 | 分别称量；核对验收、返工及发运记录 | kg | 每批 | 同一完整生产期 | 装配场址及废物接收方 | 各项输出质量/合格扫描仪净kg | 测试报告；秤核查；废物转移记录 |
+| `cp_components` | scanner_assembly | 采购零部件及纸箱 | 物料清单及库存台账 | 零件编号；组成；数量；质量；收货；期初/末库存；退料；型号 | 称量代表性零件并将领用量与库存核对。净消耗/合格扫描仪kg；必要时以数量×实测零件质量换算 | kg | 每批 | 声明的完整生产期 | 装配场址及具名供应商 | 每 1 kg 参考流 | 秤校准；供应商零件图；库存核对 |
+| `cp_energy` | scanner_assembly | 电力 | 电表及运行记录 | 起止读数；单位；产线；返工；运行时间；分配驱动因素 | 分表计量装配/测试/包装并核对厂级总量。分配后kWh × 3.6/合格扫描仪kg | kWh | 每班 | 与合格产出同期间 | 装配场址 | 每 1 kg 参考流 | 电表校准；账单；分配表 |
+| `cp_output` | scanner_assembly | 合格扫描仪、出厂纸箱及报废扫描仪；分别记录 | 验收及发运台账 | 合格台数；套装质量；纸箱质量；报废质量；库存变化；去向；测试设置 | 分别称量；核对验收、返工及发运记录。各项输出质量/合格扫描仪净kg | kg | 每批 | 同一完整生产期 | 装配场址及废物接收方 | 每 1 kg 参考流 | 测试报告；秤核查；废物转移记录 |
 
 ### 计算规则
 

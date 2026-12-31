@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品 |
 | How well | 声明水牛物种、分割部位、带骨状态、脂肪修整、鲜或冷藏状态、放行温度和包装纳入情况，并符合生产者放行规格 |
 | How long or cycle | 设施门口放行的一个生产批次；无使用阶段服务期限 |
-| reference_flow_link | `accepted_reference_product_output`，位于 `final_inspection_and_sale_packaging` |
+| reference_flow_link | `accepted_reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格鲜或冷藏水牛肉 |
+| 参考数量 | 1 |
 | 参考产品流 | 水牛肉，新鲜或冷藏 `e96ba1cf-ce0b-4a35-ac5b-8cabebb56116` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 水牛物种；胴体或分割品；带骨或去骨；脂肪修整规格；鲜或冷藏状态；放行温度；净质量基础；包装纳入情况；设施与国家；生产期间；批次；分配方法；共产品与废物去向 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`accepted_reference_product_output`，位于 `final_inspection_and_sale_packaging`
+
+计量口径　1 kg 净合格鲜或冷藏水牛肉
 
 ## 4. 计量与单位规则
 
@@ -104,13 +108,15 @@ sync_with: pcr.en-US.md
 
 当始终记录跨越屠宰场大门的活体动物；养殖和运输保持为上游过程。，将 Live buffalo 作为一个独立交换记录。数量规则为：由校准地磅或动物接收记录取得的接收活体净质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Live buffalo
 - 流属性/单位: Mass / kg
 - 数量规则: 由校准地磅或动物接收记录取得的接收活体净质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_live_animal_receipts`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -119,13 +125,15 @@ sync_with: pcr.en-US.md
 
 当仅记录跨越本过程边界的水。，将 Process water 作为一个独立交换记录。数量规则为：计量并归入待宰、屠宰、剥皮、胴体冲洗和设备漂洗的用水。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Process water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量并归入待宰、屠宰、剥皮、胴体冲洗和设备漂洗的用水
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -134,13 +142,15 @@ sync_with: pcr.en-US.md
 
 当记录保定、击晕、吊挂、输送、泵送和通风所用电力。，将 Electricity 作为一个独立交换记录。数量规则为：屠宰区域分表计量电量，或依据有记录的电表进行计算分配。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 屠宰区域分表计量电量，或依据有记录的电表进行计算分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -149,13 +159,15 @@ sync_with: pcr.en-US.md
 
 当外购蒸汽跨边界供给工艺热时条件性记录。，将 Purchased steam 作为一个独立交换记录。数量规则为：按供应商计量蒸汽量并用有记录的压力、凝结水状态和焓值换算。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Purchased steam
 - 流属性/单位: Energy / MJ
 - 数量规则: 按供应商计量蒸汽量并用有记录的压力、凝结水状态和焓值换算
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -164,13 +176,15 @@ sync_with: pcr.en-US.md
 
 当热水为外购且跨越过程边界时条件性记录。，将 Hot water 作为一个独立交换记录。数量规则为：计量外购热水质量并保留供回水温度。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Hot water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量外购热水质量并保留供回水温度
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -179,13 +193,15 @@ sync_with: pcr.en-US.md
 
 当现场燃烧天然气为范围内过程供热时条件性记录。，将 Natural gas 作为一个独立交换记录。数量规则为：计量并归入屠宰区域锅炉或加热器的天然气能量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Natural gas
 - 流属性/单位: Energy / MJ
 - 数量规则: 计量并归入屠宰区域锅炉或加热器的天然气能量
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_fuel_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -194,13 +210,15 @@ sync_with: pcr.en-US.md
 
 当柴油发电机实际向屠宰过程供电时条件性记录。，将 Diesel fuel 作为一个独立交换记录。数量规则为：按油罐领用与退回平衡及服务于范围内屠宰负荷的运行小时分配。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Diesel fuel
 - 流属性/单位: Mass / kg
 - 数量规则: 按油罐领用与退回平衡及服务于范围内屠宰负荷的运行小时分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_fuel_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -209,13 +227,15 @@ sync_with: pcr.en-US.md
 
 当使用液化石油气的设备搬运胴体或屠宰物料时条件性记录。，将 Liquefied petroleum gas 作为一个独立交换记录。数量规则为：按钢瓶或储罐领用平衡分配至范围内搬运设备。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Liquefied petroleum gas
 - 流属性/单位: Mass / kg
 - 数量规则: 按钢瓶或储罐领用平衡分配至范围内搬运设备
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_fuel_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -232,13 +252,15 @@ sync_with: pcr.en-US.md
 
 当将合格水牛胴体作为单一中间产品转移记录。，将 Dressed buffalo carcass 作为一个独立交换记录。数量规则为：计量转入取内脏与分割环节的合格胴体质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Dressed buffalo carcass
 - 流属性/单位: Mass / kg
 - 数量规则: 计量转入取内脏与分割环节的合格胴体质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -247,13 +269,15 @@ sync_with: pcr.en-US.md
 
 当仅在水牛血作为单独管理的共产品收集时记录；否则按实际废物去向分类。，将 Buffalo blood 作为一个独立交换记录。数量规则为：分别收集并计量、用于已声明食用或技术用途的质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Buffalo blood
 - 流属性/单位: Mass / kg
 - 数量规则: 分别收集并计量、用于已声明食用或技术用途的质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -262,13 +286,15 @@ sync_with: pcr.en-US.md
 
 当将胴体处理后转出的水牛皮作为一个单独管理的共产品记录。，将 Buffalo hide 作为一个独立交换记录。数量规则为：计量转出供进一步加工的水牛皮质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Buffalo hide
 - 流属性/单位: Mass / kg
 - 数量规则: 计量转出供进一步加工的水牛皮质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -279,13 +305,15 @@ sync_with: pcr.en-US.md
 
 当将胃肠内容物与组织残余物和废水分开记录。，将 Buffalo gut contents waste 作为一个独立交换记录。数量规则为：计量容器质量或按质量差计算并送往有记录处理去向的质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Buffalo gut contents waste
 - 流属性/单位: Mass / kg
 - 数量规则: 计量容器质量或按质量差计算并送往有记录处理去向的质量
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_slaughter_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -294,13 +322,15 @@ sync_with: pcr.en-US.md
 
 当将非食用组织与血、皮、胃肠内容物和分割废物分开记录。，将 Non-edible buffalo slaughter tissue waste 作为一个独立交换记录。数量规则为：计量单独收集并送往有记录去向的组织质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Non-edible buffalo slaughter tissue waste
 - 流属性/单位: Mass / kg
 - 数量规则: 计量单独收集并送往有记录去向的组织质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -309,13 +339,15 @@ sync_with: pcr.en-US.md
 
 当将该废水转移与分割废水和冷却除霜废水分开记录。，将 Slaughterhouse wastewater 作为一个独立交换记录。数量规则为：计量从屠宰与胴体处理转入废水处理的废水质量。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Slaughterhouse wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量从屠宰与胴体处理转入废水处理的废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_slaughter_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -326,13 +358,15 @@ sync_with: pcr.en-US.md
 
 当仅记录现场天然气、柴油或液化石油气燃烧直接排放的化石二氧化碳。，将 Carbon dioxide, fossil 作为一个独立交换记录。数量规则为：按燃料特定碳平衡或监测质量归入范围内燃烧。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Carbon dioxide, fossil
 - 流属性/单位: Mass / kg
 - 数量规则: 按燃料特定碳平衡或监测质量归入范围内燃烧
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_combustion_emissions`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -341,13 +375,15 @@ sync_with: pcr.en-US.md
 
 当将直接排入空气的氮氧化物作为与二氧化碳不同的单一排放记录。，将 Nitrogen oxides 作为一个独立交换记录。数量规则为：烟气监测，或按燃料和设备特定计算归入范围内燃烧。
 
+原始记录基准　每 1 kg 转出的合格水牛胴体。
+
 - 选定流: Nitrogen oxides
 - 流属性/单位: Mass / kg
 - 数量规则: 烟气监测，或按燃料和设备特定计算归入范围内燃烧
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格水牛胴体
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_combustion_emissions`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -362,13 +398,15 @@ sync_with: pcr.en-US.md
 
 当将进入取内脏和分割的胴体作为一个中间投入记录。，将 Dressed buffalo carcass 作为一个独立交换记录。数量规则为：计量从胴体处理环节接收的胴体转移质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Dressed buffalo carcass
 - 流属性/单位: Mass / kg
 - 数量规则: 计量从胴体处理环节接收的胴体转移质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_input_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -377,13 +415,15 @@ sync_with: pcr.en-US.md
 
 当将本分割过程供水与屠宰用水和集中清洁用水分开记录。，将 Process water 作为一个独立交换记录。数量规则为：计量并归入胴体冲洗、分割、剔骨和设备漂洗的用水。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Process water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量并归入胴体冲洗、分割、剔骨和设备漂洗的用水
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -392,13 +432,15 @@ sync_with: pcr.en-US.md
 
 当记录锯切、刀具、输送、抽风和房间服务所用电力。，将 Electricity 作为一个独立交换记录。数量规则为：分表计量电量，或依据有记录的分割间设备负荷计算分配。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 分表计量电量，或依据有记录的分割间设备负荷计算分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_cutting_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -407,13 +449,15 @@ sync_with: pcr.en-US.md
 
 当外购热水跨越分割过程边界时条件性记录。，将 Hot water 作为一个独立交换记录。数量规则为：计量分割过程中使用的热水质量并保留温度。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Hot water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量分割过程中使用的热水质量并保留温度
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -422,13 +466,15 @@ sync_with: pcr.en-US.md
 
 当本过程使用氢氧化钠清洗剂时条件性记录。，将 Sodium hydroxide solution 作为一个独立交换记录。数量规则为：按化学品领用量扣除退回库存并按溶液浓度校正。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Sodium hydroxide solution
 - 流属性/单位: Mass / kg
 - 数量规则: 按化学品领用量扣除退回库存并按溶液浓度校正
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_cutting_chemical_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -437,13 +483,15 @@ sync_with: pcr.en-US.md
 
 当过氧乙酸为有记录的消毒剂时条件性记录。，将 Peracetic acid solution 作为一个独立交换记录。数量规则为：按化学品领用量扣除退回库存并按有效成分浓度校正。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Peracetic acid solution
 - 流属性/单位: Mass / kg
 - 数量规则: 按化学品领用量扣除退回库存并按有效成分浓度校正
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_cutting_chemical_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -460,13 +508,15 @@ sync_with: pcr.en-US.md
 
 当将冷却前所声明带骨或去骨肉分割品作为一个中间输出记录。，将 Fresh buffalo meat before chilling 作为一个独立交换记录。数量规则为：计量转入冷却环节的合格肉质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Fresh buffalo meat before chilling
 - 流属性/单位: Mass / kg
 - 数量规则: 计量转入冷却环节的合格肉质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -475,13 +525,15 @@ sync_with: pcr.en-US.md
 
 当将食用水牛肝作为独立共产品记录，且不得计入 CPC 21112 参考肉产品。，将 Buffalo liver, edible 作为一个独立交换记录。数量规则为：计量单独验收供食用的水牛肝质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Buffalo liver, edible
 - 流属性/单位: Mass / kg
 - 数量规则: 计量单独验收供食用的水牛肝质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -490,13 +542,15 @@ sync_with: pcr.en-US.md
 
 当将食用水牛心作为独立共产品记录，并从参考肉质量中排除。，将 Buffalo heart, edible 作为一个独立交换记录。数量规则为：计量单独验收供食用的水牛心质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Buffalo heart, edible
 - 流属性/单位: Mass / kg
 - 数量规则: 计量单独验收供食用的水牛心质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -505,13 +559,15 @@ sync_with: pcr.en-US.md
 
 当分离脂肪具有有记录的后续用途时作为一个共产品记录。，将 Buffalo fat 作为一个独立交换记录。数量规则为：计量单独收集并转供食用或技术加工的脂肪质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Buffalo fat
 - 流属性/单位: Mass / kg
 - 数量规则: 计量单独收集并转供食用或技术加工的脂肪质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -520,13 +576,15 @@ sync_with: pcr.en-US.md
 
 当有记录的后续利用去向时，将骨作为一个单独管理的共产品记录。，将 Buffalo bones 作为一个独立交换记录。数量规则为：计量单独收集并转供进一步加工的骨质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Buffalo bones
 - 流属性/单位: Mass / kg
 - 数量规则: 计量单独收集并转供进一步加工的骨质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_output_mass_balance`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -537,13 +595,15 @@ sync_with: pcr.en-US.md
 
 当将该分割残余物与食用脏器、脂肪、骨和不合格肉分开记录。，将 Non-edible buffalo cutting tissue waste 作为一个独立交换记录。数量规则为：计量送往有记录处理去向的组织残余物质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Non-edible buffalo cutting tissue waste
 - 流属性/单位: Mass / kg
 - 数量规则: 计量送往有记录处理去向的组织残余物质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -552,13 +612,15 @@ sync_with: pcr.en-US.md
 
 当将分割废水与屠宰废水和冷却除霜废水分开记录。，将 Meat cutting wastewater 作为一个独立交换记录。数量规则为：计量从分割与剔骨转入处理环节的废水质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Meat cutting wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量从分割与剔骨转入处理环节的废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -567,13 +629,15 @@ sync_with: pcr.en-US.md
 
 当将不合格肉与常规修整物和非食用组织分开记录。，将 Rejected buffalo meat waste 作为一个独立交换记录。数量规则为：按处置代码计量的不合格肉质量。
 
+原始记录基准　每 1 kg 冷却前合格水牛肉。
+
 - 选定流: Rejected buffalo meat waste
 - 流属性/单位: Mass / kg
 - 数量规则: 按处置代码计量的不合格肉质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 冷却前合格水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_cutting_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -590,13 +654,15 @@ sync_with: pcr.en-US.md
 
 当将进入冷却的肉转移作为一个产品投入记录。，将 Fresh buffalo meat before chilling 作为一个独立交换记录。数量规则为：计量进入冷却系统的合格转移质量。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Fresh buffalo meat before chilling
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入冷却系统的合格转移质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_chilling_product_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -605,13 +671,15 @@ sync_with: pcr.en-US.md
 
 当将制冷用电与屠宰、分割、废水和包装用电分开记录。，将 Electricity 作为一个独立交换记录。数量规则为：分表计量电量，或依据压缩机、风机、泵和冷库负荷计算分配。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 分表计量电量，或依据压缩机、风机、泵和冷库负荷计算分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_chilling_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -620,13 +688,15 @@ sync_with: pcr.en-US.md
 
 当仅当范围内制冷系统使用 R717 氨并发生补充时条件性记录。，将 Ammonia 作为一个独立交换记录。数量规则为：计量并归入制冷系统和报告期的检修补充量。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Ammonia
 - 流属性/单位: Mass / kg
 - 数量规则: 计量并归入制冷系统和报告期的检修补充量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_refrigerant_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -635,13 +705,15 @@ sync_with: pcr.en-US.md
 
 当仅记录供给冷却与冷藏设备的水。，将 Process water 作为一个独立交换记录。数量规则为：计量并归入范围内冷却、适用时表面处理和除霜的用水。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Process water
 - 流属性/单位: Mass / kg
 - 数量规则: 计量并归入范围内冷却、适用时表面处理和除霜的用水
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_chilling_utility_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -658,13 +730,15 @@ sync_with: pcr.en-US.md
 
 当仅记录处于所声明鲜或冷藏状态的合格水牛肉；排除冻肉。，将 Chilled buffalo meat 作为一个独立交换记录。数量规则为：计量从冷却环节放行至最终检验或包装的合格肉净质量。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Chilled buffalo meat
 - 流属性/单位: Mass / kg
 - 数量规则: 计量从冷却环节放行至最终检验或包装的合格肉净质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_chilling_product_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -675,13 +749,15 @@ sync_with: pcr.en-US.md
 
 当将除霜废水与屠宰废水和分割废水分开记录。，将 Chiller defrost wastewater 作为一个独立交换记录。数量规则为：计量转入处理环节的除霜废水质量。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Chiller defrost wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量转入处理环节的除霜废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_chilling_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -690,13 +766,15 @@ sync_with: pcr.en-US.md
 
 当将冷藏腐败品与分割不合格品和包装不合格品分开记录。，将 Spoiled buffalo meat waste 作为一个独立交换记录。数量规则为：按处置记录计量的腐败或温度偏离肉质量。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Spoiled buffalo meat waste
 - 流属性/单位: Mass / kg
 - 数量规则: 按处置记录计量的腐败或温度偏离肉质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_chilling_waste_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -707,13 +785,15 @@ sync_with: pcr.en-US.md
 
 当仅在监测或经核实平衡证明发生损失时记录直接氨排放；不得仅由投入存在推断排放。，将 Ammonia 作为一个独立交换记录。数量规则为：泄漏监测，或经核实的制冷剂库存平衡归入报告期。
 
+原始记录基准　每 1 kg 转出的合格冷藏水牛肉。
+
 - 选定流: Ammonia
 - 流属性/单位: Mass / kg
 - 数量规则: 泄漏监测，或经核实的制冷剂库存平衡归入报告期
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 转出的合格冷藏水牛肉
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_refrigerant_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -728,13 +808,15 @@ sync_with: pcr.en-US.md
 
 当将废水处理用电与生产阶段用电分开记录。，将 Electricity 作为一个独立交换记录。数量规则为：分表计量电量，或依据泵送、曝气、搅拌和脱水负荷计算分配。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Electricity
 - 流属性/单位: Energy / kWh
 - 数量规则: 分表计量电量，或依据泵送、曝气、搅拌和脱水负荷计算分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_wastewater_treatment_input_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -743,13 +825,15 @@ sync_with: pcr.en-US.md
 
 当实际投加氯化铁用于混凝或除磷时条件性记录。，将 Ferric chloride solution 作为一个独立交换记录。数量规则为：按化学品领用量扣除退回库存并按有效成分浓度校正。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Ferric chloride solution
 - 流属性/单位: Mass / kg
 - 数量规则: 按化学品领用量扣除退回库存并按有效成分浓度校正
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_wastewater_treatment_input_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -758,13 +842,15 @@ sync_with: pcr.en-US.md
 
 当实际投加氢氧化钠控制 pH 时条件性记录。，将 Sodium hydroxide solution 作为一个独立交换记录。数量规则为：按化学品领用量扣除退回库存并按溶液浓度校正。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Sodium hydroxide solution
 - 流属性/单位: Mass / kg
 - 数量规则: 按化学品领用量扣除退回库存并按溶液浓度校正
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 技术特定（`technology_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_wastewater_treatment_input_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -775,13 +861,15 @@ sync_with: pcr.en-US.md
 
 当单独记录来自屠宰与胴体处理的废物转移。，将 Slaughterhouse wastewater 作为一个独立交换记录。数量规则为：计量进入现场处理的屠宰废水质量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Slaughterhouse wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入现场处理的屠宰废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_wastewater_influent_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -790,13 +878,15 @@ sync_with: pcr.en-US.md
 
 当单独记录来自分割与剔骨的废物转移。，将 Meat cutting wastewater 作为一个独立交换记录。数量规则为：计量进入现场处理的分割废水质量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Meat cutting wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入现场处理的分割废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_wastewater_influent_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -805,13 +895,15 @@ sync_with: pcr.en-US.md
 
 当将除霜废物转移与屠宰废水和分割废水分开记录。，将 Chiller defrost wastewater 作为一个独立交换记录。数量规则为：计量进入现场处理的冷却设备除霜废水质量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Chiller defrost wastewater
 - 流属性/单位: Mass / kg
 - 数量规则: 计量进入现场处理的冷却设备除霜废水质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_wastewater_influent_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -828,13 +920,15 @@ sync_with: pcr.en-US.md
 
 当将污泥与筛渣和液体出水分开记录。，将 Slaughterhouse wastewater-treatment sludge 作为一个独立交换记录。数量规则为：计量脱水污泥质量并保留干物质含量和去向。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Slaughterhouse wastewater-treatment sludge
 - 流属性/单位: Mass / kg
 - 数量规则: 计量脱水污泥质量并保留干物质含量和去向
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_wastewater_treatment_output_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -843,13 +937,15 @@ sync_with: pcr.en-US.md
 
 当将筛渣作为与污泥不同的一种固体废物记录。，将 Slaughterhouse wastewater screenings 作为一个独立交换记录。数量规则为：计量送往有记录处理去向的筛渣质量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Slaughterhouse wastewater screenings
 - 流属性/单位: Mass / kg
 - 数量规则: 计量送往有记录处理去向的筛渣质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_wastewater_treatment_output_records`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -860,13 +956,15 @@ sync_with: pcr.en-US.md
 
 当处理出水直接排放时，将排入水体的 COD 作为一个监测排放记录。，将 Chemical oxygen demand 作为一个独立交换记录。数量规则为：同一期间出水浓度乘以合规排放水量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Chemical oxygen demand
 - 流属性/单位: Mass / kg
 - 数量规则: 同一期间出水浓度乘以合规排放水量
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_effluent_monitoring`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -875,13 +973,15 @@ sync_with: pcr.en-US.md
 
 当将排入水体的总氮与 COD 和磷分开记录。，将 Nitrogen, total 作为一个独立交换记录。数量规则为：同一期间出水总氮浓度乘以合规排放水量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Nitrogen, total
 - 流属性/单位: Mass / kg
 - 数量规则: 同一期间出水总氮浓度乘以合规排放水量
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_effluent_monitoring`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -890,13 +990,15 @@ sync_with: pcr.en-US.md
 
 当将排入水体的总磷与 COD 和氮分开记录。，将 Phosphorus, total 作为一个独立交换记录。数量规则为：同一期间出水总磷浓度乘以合规排放水量。
 
+原始记录基准　每 1 kg 经处理屠宰场废水。
+
 - 选定流: Phosphorus, total
 - 流属性/单位: Mass / kg
 - 数量规则: 同一期间出水总磷浓度乘以合规排放水量
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 经处理屠宰场废水
-- 基准类型: 过程输出（`process_output`）
+- 归一化基准: 每 1 kg 参考流
+- 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_effluent_monitoring`
 - 来源: `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279`
@@ -916,7 +1018,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 计量进入最终检验的合格转移质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_final_product_records`
@@ -931,7 +1033,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 分表计量电量，或依据检验、封装、贴标和装箱设备计算分配
 - 数值来源模式: 计算值（`calculated_value`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 由采集计算（`calculated_from_collection`）
 - 采集协议: `cp_packaging_input_records`
@@ -946,7 +1048,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 发放至合格销售包装的薄膜净质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_input_records`
@@ -961,7 +1063,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 发放至合格销售包装的纸箱净质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_input_records`
@@ -976,7 +1078,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 发放至合格销售包装的纸标签净质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 产品特定（`product_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_input_records`
@@ -994,12 +1096,14 @@ sync_with: pcr.en-US.md
 
 当仅记录在设施门口放行的 CPC 21112 产品；排除冻肉、食用杂碎、包装质量和不合格产品。，将 Meat of buffalo, fresh or chilled 作为一个独立交换记录。数量规则为：固定参考数量：1 kg 净合格鲜或冷藏水牛肉。
 
+产出计量　固定参考数量：1 kg 净合格鲜或冷藏水牛肉。
+
 - 选定流: Meat of buffalo, fresh or chilled `e96ba1cf-ce0b-4a35-ac5b-8cabebb56116`
 - 流属性/单位: Mass / kg
-- 数量规则: 固定参考数量：1 kg 净合格鲜或冷藏水牛肉
+- 数量规则: 1 kg
 - 数值来源模式: 固定值（`fixed_value`）
 - 适用范围: 不适用（`not_applicable`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 身份引用（`identity_reference`）
 - 采集协议:
@@ -1016,7 +1120,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 按有记录的回收或处置去向计量薄膜边角废物质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_waste_records`
@@ -1031,7 +1135,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 按有记录的回收或处置去向计量纸箱废物质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_waste_records`
@@ -1046,7 +1150,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 按有记录的回收或处置去向计量标签废物质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_waste_records`
@@ -1061,7 +1165,7 @@ sync_with: pcr.en-US.md
 - 数量规则: 按最终检验处置代码计量的不合格肉质量
 - 数值来源模式: 前景记录（`foreground_record`）
 - 适用范围: 场址特定（`site_specific`）
-- 归一化基准: 每 1 kg 净合格参考产品
+- 归一化基准: 每 1 kg 参考流
 - 基准类型: 参考流（`reference_flow`）
 - 证据类型: 采集记录（`collected_record`）
 - 采集协议: `cp_packaging_waste_records`
@@ -1085,28 +1189,28 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_animal_receipts` | `animal_receiving_slaughter_and_dressing` | 活水牛 | weighbridge ticket and animal receipt | batch id; species; animal count; origin; supplier; arrival time; gross, tare, and net mass; calibration id | Reconcile calibrated scale tickets to animal-receipt and acceptance records | kg | each received lot | complete reporting period | receiving area | Sum accepted net live mass by lot; retain rejected or dead-on-arrival animals separately | scale calibration; signed receipt; animal identity and health acceptance | undefined |
-| `cp_slaughter_utility_records` | `animal_receiving_slaughter_and_dressing` | 水、电力、蒸汽与热水 | meters, supplier invoices, and operating logs | meter id; opening and closing readings; timestamps; pressure; temperatures; condensate state; production hours | Use dedicated meters where available; otherwise calculate from documented shared-meter drivers | kg; kWh; MJ | daily or batch | representative full production period | slaughter and dressing area | Subtract non-production use and normalize to accepted carcass transfer mass | meter calibration; invoices; boundary diagram; allocation calculation | undefined |
-| `cp_slaughter_fuel_records` | `animal_receiving_slaughter_and_dressing` | 天然气、柴油与液化石油气 | fuel meters, tank balance, cylinder issues, and equipment logs | fuel identity; opening stock; receipts; issues; returns; closing stock; heating value; equipment hours | Reconcile fuel inventory and assign only consumption serving in-scope equipment | kg; MJ | daily or delivery cycle | complete reporting period | on-site slaughter heat and handling equipment | Calculate net consumption and normalize to accepted carcass transfer mass | fuel invoice; tank reconciliation; equipment log; heating-value record | undefined |
-| `cp_slaughter_output_mass_balance` | `animal_receiving_slaughter_and_dressing` | 胴体、血与皮 | calibrated scales and transfer records | batch id; output identity; gross; tare; net mass; acceptance status; destination; timestamp | Weigh each separately managed output and reconcile with received live mass | kg | each batch | complete reporting period | slaughter and dressing line | Sum accepted output by identity; retain stock and moisture changes separately | scale calibration; transfer ticket; destination record; mass-balance review | undefined |
-| `cp_slaughter_waste_records` | `animal_receiving_slaughter_and_dressing` | 胃肠内容物、组织废物与屠宰废水 | waste scales, containers, flow meters, and consignment records | waste identity; gross; tare; net mass; meter reading; moisture; destination; treatment code | Measure each waste stream separately and reconcile internal wastewater transfer | kg | each batch or removal | complete reporting period | slaughter and dressing line | Sum by row identity and destination; do not combine solid waste with wastewater | scale or meter calibration; consignment record; treatment acceptance | undefined |
-| `cp_combustion_emissions` | `animal_receiving_slaughter_and_dressing` | 化石二氧化碳与氮氧化物 | fuel balance, stack monitoring, and equipment factors | fuel consumed; carbon content; heating value; monitored concentration; gas flow; operating hours | Use matched-period monitoring or fuel- and equipment-specific calculations | kg | reporting period | same period as fuel records | on-site combustion equipment | Attribute direct emissions using documented equipment service and normalize to process output | monitoring QA; fuel certificate; calculation workbook; equipment log | undefined |
-| `cp_cutting_input_records` | `evisceration_cutting_and_deboning` | 水牛胴体 | transfer scale record | batch id; gross; tare; net mass; temperature; acceptance status; transfer time | Reconcile received carcass transfer to the upstream accepted output | kg | each batch | complete reporting period | cutting and deboning line | Sum accepted incoming carcass mass by batch | scale calibration; matched transfer record; temperature record | undefined |
-| `cp_cutting_utility_records` | `evisceration_cutting_and_deboning` | 水、电力与热水 | meters and operating logs | meter id; readings; timestamps; temperatures; equipment hours; production batch | Use dedicated meters or documented equipment-load allocation | kg; kWh | daily or batch | representative full production period | cutting and deboning rooms | Subtract idle and unrelated use; normalize to accepted meat before chilling | meter calibration; load study; boundary diagram; production log | undefined |
-| `cp_cutting_chemical_records` | `evisceration_cutting_and_deboning` | 氢氧化钠与过氧乙酸 | chemical issue, return, and concentration records | chemical identity; formulation; active concentration; opening stock; issues; returns; closing stock; batch | Reconcile each chemical separately and calculate solution or active mass consistently | kg | daily or sanitation cycle | complete reporting period | cutting equipment sanitation attributable to the process | Calculate net issued mass by chemical and normalize to accepted meat before chilling | supplier specification; stock ledger; dosing record; concentration check | undefined |
-| `cp_cutting_output_mass_balance` | `evisceration_cutting_and_deboning` | 肉、肝、心、脂肪与骨 | calibrated scales and transfer records | batch id; output identity; net mass; edible status; destination; timestamp | Weigh each accepted output separately and reconcile with incoming carcass mass | kg | each batch | complete reporting period | cutting and deboning line | Sum by output identity; retain stock, moisture, and rework separately | scale calibration; disposition record; mass-balance review | undefined |
-| `cp_cutting_waste_records` | `evisceration_cutting_and_deboning` | 组织废物、分割废水与不合格肉 | waste scales, flow meters, and disposition records | row identity; mass or meter reading; rejection reason; contamination; destination; timestamp | Measure each waste separately and link it to its treatment or disposition | kg | each batch or removal | complete reporting period | cutting and deboning line | Sum by row identity and destination; reconcile with process mass balance | scale or meter calibration; waste consignment; rejection log | undefined |
-| `cp_chilling_product_records` | `chilling_and_cold_storage` | 鲜肉投入与冷藏肉输出 | transfer scales, temperature logs, and release records | batch id; cut; bone state; net mass; entry and release temperatures; timestamps; acceptance | Match incoming and released mass to continuous temperature records | kg | each batch | complete reporting period | chilling and cold rooms | Account for stock change, drip loss, rejected mass, and transfer timing | scale calibration; temperature calibration; release authorization; stock record | undefined |
-| `cp_chilling_utility_records` | `chilling_and_cold_storage` | 电力与水 | submeters, equipment logs, and water meters | meter id; readings; timestamps; compressor and fan hours; room temperatures; water use | Use dedicated refrigeration meters or documented load allocation | kWh; kg | daily | representative seasonal production period | chilling and cold-storage system | Allocate by measured equipment load and refrigerated mass-time; normalize to released chilled meat | meter calibration; load study; temperature log; allocation workbook | undefined |
-| `cp_refrigerant_records` | `chilling_and_cold_storage` | R717 氨投入与空气排放 | refrigerant inventory and maintenance records | refrigerant identity; opening charge; additions; recoveries; closing charge; service event; leak test | Reconcile system-specific inventory; calculate release only from verified loss or monitoring | kg | each service event and annual balance | complete reporting period | in-scope refrigeration system | Assign verified recharge and loss to released chilled meat; disclose balance residual | maintenance certificate; cylinder weights; leak test; inventory reconciliation | undefined |
-| `cp_chilling_waste_records` | `chilling_and_cold_storage` | 除霜废水与腐败肉 | water meter, waste scale, and disposition records | row identity; mass; timestamp; rejection cause; destination; batch | Measure each waste separately and link it to treatment | kg | each defrost event or batch | complete reporting period | chilling and cold-storage area | Sum by row identity; normalize to released chilled meat | meter or scale calibration; disposition record; temperature-deviation report | undefined |
-| `cp_wastewater_influent_records` | `wastewater_treatment` | 过程特定废水投入 | source flow meters and transfer logs | source process; meter id; volume or mass; temperature; sampling time; solids or fat indicator | Measure each source stream separately before mixing | kg | daily | complete reporting period | on-site wastewater-treatment inlet | Sum by source process; retain unmetered inflow and stormwater separately | meter calibration; source map; sampling record | undefined |
-| `cp_wastewater_treatment_input_records` | `wastewater_treatment` | 电力与处理化学品 | submeters, stock ledgers, and dosing logs | meter readings; chemical identity; concentration; issues; returns; closing stock; dosing time | Measure electricity and reconcile each chemical separately | kWh; kg | daily | complete reporting period | on-site wastewater-treatment plant | Normalize inputs to treated wastewater mass; disclose bypasses | meter calibration; supplier specification; dosing record; stock reconciliation | undefined |
-| `cp_wastewater_treatment_output_records` | `wastewater_treatment` | 污泥与筛渣 | scales and waste consignment records | waste identity; gross; tare; net mass; dry matter; destination; removal time | Weigh sludge and screenings separately and retain destination evidence | kg | each removal | complete reporting period | on-site wastewater-treatment plant | Sum by waste identity and destination; normalize to treated wastewater mass | scale calibration; laboratory dry matter; consignment record | undefined |
-| `cp_effluent_monitoring` | `wastewater_treatment` | 排入水体的 COD、总氮与总磷 | compliant sampling and discharge-flow records | parameter; method; sample time; concentration; discharge volume; discharge point; QA result | Multiply matched-period compliant concentration by discharge volume for each parameter | kg | permit or monitoring frequency | complete reporting period | declared direct discharge point | Calculate each pollutant separately; treat non-detects and missing samples transparently | laboratory accreditation; chain of custody; flow-meter calibration; permit report | undefined |
-| `cp_final_product_records` | `final_inspection_and_sale_packaging` | 冷藏肉投入与合格参考输出 | transfer scales, inspection, release, and product specifications | batch id; species; cut; bone state; fat trim; net mass; temperature; acceptance; packaging inclusion | Weigh net product and verify CPC 21112 state before release | kg | each batch | complete reporting period | final inspection and dispatch gate | Exclude packaging, offal, frozen meat, and rejects; normalize accepted output to exactly 1 kg | scale calibration; product specification; release authorization; batch traceability | undefined |
-| `cp_packaging_input_records` | `final_inspection_and_sale_packaging` | 电力与各包装部件 | submeter, packaging issue, return, and specification records | meter readings; packaging identity; grade; opening stock; issues; returns; closing stock; batch | Reconcile electricity and each packaging material separately | kWh; kg | daily or batch | complete reporting period | final inspection and packing area | Calculate net input by row identity and normalize to 1 kg net accepted product | meter calibration; packaging specification; stock ledger; batch packing record | undefined |
-| `cp_packaging_waste_records` | `final_inspection_and_sale_packaging` | 包装废物与不合格肉 | waste scales and disposition records | row identity; gross; tare; net mass; rejection reason; contamination; destination; batch | Weigh each scrap or reject separately and retain treatment destination | kg | each batch or removal | complete reporting period | final inspection and packing area | Sum by row identity and destination; normalize to 1 kg net accepted product | scale calibration; rejection log; waste consignment | undefined |
+| `cp_live_animal_receipts` | `animal_receiving_slaughter_and_dressing` | 活水牛 | weighbridge ticket and animal receipt | batch id; species; animal count; origin; supplier; arrival time; gross, tare, and net mass; calibration id | Reconcile calibrated scale tickets to animal-receipt and acceptance records。Sum accepted net live mass by lot; retain rejected or dead-on-arrival animals separately | kg | each received lot | complete reporting period | receiving area | 每 1 kg 参考流 | scale calibration; signed receipt; animal identity and health acceptance |
+| `cp_slaughter_utility_records` | `animal_receiving_slaughter_and_dressing` | 水、电力、蒸汽与热水 | meters, supplier invoices, and operating logs | meter id; opening and closing readings; timestamps; pressure; temperatures; condensate state; production hours | Use dedicated meters where available; otherwise calculate from documented shared-meter drivers。Subtract non-production use and normalize to accepted carcass transfer mass | kg; kWh; MJ | daily or batch | representative full production period | slaughter and dressing area | 每 1 kg 参考流 | meter calibration; invoices; boundary diagram; allocation calculation |
+| `cp_slaughter_fuel_records` | `animal_receiving_slaughter_and_dressing` | 天然气、柴油与液化石油气 | fuel meters, tank balance, cylinder issues, and equipment logs | fuel identity; opening stock; receipts; issues; returns; closing stock; heating value; equipment hours | Reconcile fuel inventory and assign only consumption serving in-scope equipment。Calculate net consumption and normalize to accepted carcass transfer mass | kg; MJ | daily or delivery cycle | complete reporting period | on-site slaughter heat and handling equipment | 每 1 kg 参考流 | fuel invoice; tank reconciliation; equipment log; heating-value record |
+| `cp_slaughter_output_mass_balance` | `animal_receiving_slaughter_and_dressing` | 胴体、血与皮 | calibrated scales and transfer records | batch id; output identity; gross; tare; net mass; acceptance status; destination; timestamp | Weigh each separately managed output and reconcile with received live mass。Sum accepted output by identity; retain stock and moisture changes separately | kg | each batch | complete reporting period | slaughter and dressing line | 每 1 kg 参考流 | scale calibration; transfer ticket; destination record; mass-balance review |
+| `cp_slaughter_waste_records` | `animal_receiving_slaughter_and_dressing` | 胃肠内容物、组织废物与屠宰废水 | waste scales, containers, flow meters, and consignment records | waste identity; gross; tare; net mass; meter reading; moisture; destination; treatment code | Measure each waste stream separately and reconcile internal wastewater transfer。Sum by row identity and destination; do not combine solid waste with wastewater | kg | each batch or removal | complete reporting period | slaughter and dressing line | 每 1 kg 参考流 | scale or meter calibration; consignment record; treatment acceptance |
+| `cp_combustion_emissions` | `animal_receiving_slaughter_and_dressing` | 化石二氧化碳与氮氧化物 | fuel balance, stack monitoring, and equipment factors | fuel consumed; carbon content; heating value; monitored concentration; gas flow; operating hours | Use matched-period monitoring or fuel- and equipment-specific calculations。Attribute direct emissions using documented equipment service and normalize to process output | kg | reporting period | same period as fuel records | on-site combustion equipment | 每 1 kg 参考流 | monitoring QA; fuel certificate; calculation workbook; equipment log |
+| `cp_cutting_input_records` | `evisceration_cutting_and_deboning` | 水牛胴体 | transfer scale record | batch id; gross; tare; net mass; temperature; acceptance status; transfer time | Reconcile received carcass transfer to the upstream accepted output。Sum accepted incoming carcass mass by batch | kg | each batch | complete reporting period | cutting and deboning line | 每 1 kg 参考流 | scale calibration; matched transfer record; temperature record |
+| `cp_cutting_utility_records` | `evisceration_cutting_and_deboning` | 水、电力与热水 | meters and operating logs | meter id; readings; timestamps; temperatures; equipment hours; production batch | Use dedicated meters or documented equipment-load allocation。Subtract idle and unrelated use; normalize to accepted meat before chilling | kg; kWh | daily or batch | representative full production period | cutting and deboning rooms | 每 1 kg 参考流 | meter calibration; load study; boundary diagram; production log |
+| `cp_cutting_chemical_records` | `evisceration_cutting_and_deboning` | 氢氧化钠与过氧乙酸 | chemical issue, return, and concentration records | chemical identity; formulation; active concentration; opening stock; issues; returns; closing stock; batch | Reconcile each chemical separately and calculate solution or active mass consistently。Calculate net issued mass by chemical and normalize to accepted meat before chilling | kg | daily or sanitation cycle | complete reporting period | cutting equipment sanitation attributable to the process | 每 1 kg 参考流 | supplier specification; stock ledger; dosing record; concentration check |
+| `cp_cutting_output_mass_balance` | `evisceration_cutting_and_deboning` | 肉、肝、心、脂肪与骨 | calibrated scales and transfer records | batch id; output identity; net mass; edible status; destination; timestamp | Weigh each accepted output separately and reconcile with incoming carcass mass。Sum by output identity; retain stock, moisture, and rework separately | kg | each batch | complete reporting period | cutting and deboning line | 每 1 kg 参考流 | scale calibration; disposition record; mass-balance review |
+| `cp_cutting_waste_records` | `evisceration_cutting_and_deboning` | 组织废物、分割废水与不合格肉 | waste scales, flow meters, and disposition records | row identity; mass or meter reading; rejection reason; contamination; destination; timestamp | Measure each waste separately and link it to its treatment or disposition。Sum by row identity and destination; reconcile with process mass balance | kg | each batch or removal | complete reporting period | cutting and deboning line | 每 1 kg 参考流 | scale or meter calibration; waste consignment; rejection log |
+| `cp_chilling_product_records` | `chilling_and_cold_storage` | 鲜肉投入与冷藏肉输出 | transfer scales, temperature logs, and release records | batch id; cut; bone state; net mass; entry and release temperatures; timestamps; acceptance | Match incoming and released mass to continuous temperature records。Account for stock change, drip loss, rejected mass, and transfer timing | kg | each batch | complete reporting period | chilling and cold rooms | 每 1 kg 参考流 | scale calibration; temperature calibration; release authorization; stock record |
+| `cp_chilling_utility_records` | `chilling_and_cold_storage` | 电力与水 | submeters, equipment logs, and water meters | meter id; readings; timestamps; compressor and fan hours; room temperatures; water use | Use dedicated refrigeration meters or documented load allocation。Allocate by measured equipment load and refrigerated mass-time; normalize to released chilled meat | kWh; kg | daily | representative seasonal production period | chilling and cold-storage system | 每 1 kg 参考流 | meter calibration; load study; temperature log; allocation workbook |
+| `cp_refrigerant_records` | `chilling_and_cold_storage` | R717 氨投入与空气排放 | refrigerant inventory and maintenance records | refrigerant identity; opening charge; additions; recoveries; closing charge; service event; leak test | Reconcile system-specific inventory; calculate release only from verified loss or monitoring。Assign verified recharge and loss to released chilled meat; disclose balance residual | kg | each service event and annual balance | complete reporting period | in-scope refrigeration system | 每 1 kg 参考流 | maintenance certificate; cylinder weights; leak test; inventory reconciliation |
+| `cp_chilling_waste_records` | `chilling_and_cold_storage` | 除霜废水与腐败肉 | water meter, waste scale, and disposition records | row identity; mass; timestamp; rejection cause; destination; batch | Measure each waste separately and link it to treatment。Sum by row identity; normalize to released chilled meat | kg | each defrost event or batch | complete reporting period | chilling and cold-storage area | 每 1 kg 参考流 | meter or scale calibration; disposition record; temperature-deviation report |
+| `cp_wastewater_influent_records` | `wastewater_treatment` | 过程特定废水投入 | source flow meters and transfer logs | source process; meter id; volume or mass; temperature; sampling time; solids or fat indicator | Measure each source stream separately before mixing。Sum by source process; retain unmetered inflow and stormwater separately | kg | daily | complete reporting period | on-site wastewater-treatment inlet | 每 1 kg 参考流 | meter calibration; source map; sampling record |
+| `cp_wastewater_treatment_input_records` | `wastewater_treatment` | 电力与处理化学品 | submeters, stock ledgers, and dosing logs | meter readings; chemical identity; concentration; issues; returns; closing stock; dosing time | Measure electricity and reconcile each chemical separately。Normalize inputs to treated wastewater mass; disclose bypasses | kWh; kg | daily | complete reporting period | on-site wastewater-treatment plant | 每 1 kg 参考流 | meter calibration; supplier specification; dosing record; stock reconciliation |
+| `cp_wastewater_treatment_output_records` | `wastewater_treatment` | 污泥与筛渣 | scales and waste consignment records | waste identity; gross; tare; net mass; dry matter; destination; removal time | Weigh sludge and screenings separately and retain destination evidence。Sum by waste identity and destination; normalize to treated wastewater mass | kg | each removal | complete reporting period | on-site wastewater-treatment plant | 每 1 kg 参考流 | scale calibration; laboratory dry matter; consignment record |
+| `cp_effluent_monitoring` | `wastewater_treatment` | 排入水体的 COD、总氮与总磷 | compliant sampling and discharge-flow records | parameter; method; sample time; concentration; discharge volume; discharge point; QA result | Multiply matched-period compliant concentration by discharge volume for each parameter。Calculate each pollutant separately; treat non-detects and missing samples transparently | kg | permit or monitoring frequency | complete reporting period | declared direct discharge point | 每 1 kg 参考流 | laboratory accreditation; chain of custody; flow-meter calibration; permit report |
+| `cp_final_product_records` | `final_inspection_and_sale_packaging` | 冷藏肉投入与合格参考输出 | transfer scales, inspection, release, and product specifications | batch id; species; cut; bone state; fat trim; net mass; temperature; acceptance; packaging inclusion | Weigh net product and verify CPC 21112 state before release。Exclude packaging, offal, frozen meat, and rejects; normalize accepted output to exactly 1 kg | kg | each batch | complete reporting period | final inspection and dispatch gate | 每 1 kg 参考流 | scale calibration; product specification; release authorization; batch traceability |
+| `cp_packaging_input_records` | `final_inspection_and_sale_packaging` | 电力与各包装部件 | submeter, packaging issue, return, and specification records | meter readings; packaging identity; grade; opening stock; issues; returns; closing stock; batch | Reconcile electricity and each packaging material separately。Calculate net input by row identity and normalize to 1 kg net accepted product | kWh; kg | daily or batch | complete reporting period | final inspection and packing area | 每 1 kg 参考流 | meter calibration; packaging specification; stock ledger; batch packing record |
+| `cp_packaging_waste_records` | `final_inspection_and_sale_packaging` | 包装废物与不合格肉 | waste scales and disposition records | row identity; gross; tare; net mass; rejection reason; contamination; destination; batch | Weigh each scrap or reject separately and retain treatment destination。Sum by row identity and destination; normalize to 1 kg net accepted product | kg | each batch or removal | complete reporting period | final inspection and packing area | 每 1 kg 参考流 | scale calibration; rejection log; waste consignment |
 
 ### 计算规则
 
@@ -1119,6 +1223,7 @@ sync_with: pcr.en-US.md
 | `calc_shared_utility` | shared_utility_meters | 分配公用工程 = 共享表净用量 × 有记录的因果驱动份额 | 仪表读数；设备负荷或运行时间；产量或质量时间 | 逐行分配的公用工程量 | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
 | `calc_effluent_emission` | direct_water_emissions | 排放质量 = 同期间合规浓度 × 直接排放体积，并进行单位换算 | 实验室浓度；排放流量；时间覆盖；单位换算 | 排入水体的一种污染物质量 kg | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
 | `calc_refrigerant_loss` | ammonia_refrigerant | 经核实损失 = 期初充注 + 补充 - 回收 - 期末充注 - 有记录转移；更优时采用监测 | 系统库存；检修补充；回收；充注记录；泄漏监测 | 排入空气的氨 kg；无经核实损失时为零 | `ec-jrc-sa-bref-jrc135916`, `eu-recommendation-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

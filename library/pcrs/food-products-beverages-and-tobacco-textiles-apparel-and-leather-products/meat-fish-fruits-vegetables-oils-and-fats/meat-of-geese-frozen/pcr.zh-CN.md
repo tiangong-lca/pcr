@@ -43,7 +43,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格冷冻鹅肉，不含包装 |
+| 参考数量 | 1 |
 | 参考产品流 | 冷冻鹅肉 `db06aea8-9943-4aac-b938-0c63d670a883` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 | 必需限定信息 | 整胴体或分割形态；带骨与带皮状态；冷冻放行规格；净质量；包装配置或无包装散装发运；冻藏时长；设施地域；报告期；屠宰和去羽技术；冻结技术；制冷剂身份；场内废水处理状态；肥肝与内脏分离；副产品去向；分配基础 |
 
 构建前景数据包时，每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失限定信息会使参考流定义不完整。
+
+计量口径　1 kg 净合格冷冻鹅肉，不含包装
 
 ## 4. 计量与单位规则
 
@@ -121,7 +123,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：扣除到场死亡和拒收调整并完成库存核对后的实测验收活体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_goose_receipt`
@@ -136,7 +138,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -151,7 +153,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -166,7 +168,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -181,7 +183,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -196,7 +198,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -211,7 +213,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -226,7 +228,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -245,7 +247,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -260,7 +262,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -279,7 +281,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与接收禽只、暂养库存、死亡和拒收核对后的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_live_goose_receipt`
@@ -296,7 +298,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -311,7 +313,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录去向的实测粪便质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -326,7 +328,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -341,7 +343,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录去向的实测拒收活体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -358,7 +360,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -373,7 +375,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -388,7 +390,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -403,7 +405,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -418,7 +420,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -433,7 +435,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -448,7 +450,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -463,7 +465,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -478,7 +480,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -499,7 +501,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：所代表批次或期间的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -514,7 +516,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -529,7 +531,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -544,7 +546,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -559,7 +561,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -574,7 +576,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -589,7 +591,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -604,7 +606,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -623,7 +625,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -638,7 +640,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -657,7 +659,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -672,7 +674,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -687,7 +689,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -702,7 +704,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -717,7 +719,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -732,7 +734,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -747,7 +749,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -762,7 +764,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -777,7 +779,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -792,7 +794,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -807,7 +809,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -822,7 +824,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_byproduct_balance`
@@ -839,7 +841,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -854,7 +856,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -869,7 +871,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -884,7 +886,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -899,7 +901,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -914,7 +916,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -929,7 +931,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -944,7 +946,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -959,7 +961,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -974,7 +976,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -991,7 +993,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1006,7 +1008,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1021,7 +1023,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1036,7 +1038,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1051,7 +1053,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1066,7 +1068,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1081,7 +1083,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1096,7 +1098,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1111,7 +1113,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1132,7 +1134,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：进入修整、去骨或分割的实测胴体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1147,7 +1149,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1162,7 +1164,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -1177,7 +1179,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1192,7 +1194,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1207,7 +1209,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1222,7 +1224,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1237,7 +1239,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1256,7 +1258,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1271,7 +1273,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1290,7 +1292,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：转入冷加工过程的实测整胴体质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1305,7 +1307,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1320,7 +1322,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1335,7 +1337,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1350,7 +1352,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测分流质量并归属给有记录的产品去向
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
@@ -1367,7 +1369,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1384,7 +1386,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1399,7 +1401,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1414,7 +1416,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1429,7 +1431,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1444,7 +1446,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1459,7 +1461,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1474,7 +1476,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1489,7 +1491,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1504,7 +1506,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1525,7 +1527,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：进入冷加工过程的实测整胴体转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_transfer`
@@ -1540,7 +1542,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：进入冷加工过程的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_transfer`
@@ -1555,7 +1557,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1570,7 +1572,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -1585,7 +1587,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1600,7 +1602,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1615,7 +1617,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1630,7 +1632,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1645,7 +1647,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1660,7 +1662,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -1675,7 +1677,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -1690,7 +1692,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -1709,7 +1711,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1724,7 +1726,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -1743,7 +1745,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：转入最终包装或散装发运的实测冷冻肉质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_transfer`
@@ -1760,7 +1762,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：仅一次归属给有记录回收或处理去向的实测转出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1777,7 +1779,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1792,7 +1794,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1807,7 +1809,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1822,7 +1824,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1837,7 +1839,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1852,7 +1854,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1867,7 +1869,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1882,7 +1884,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1897,7 +1899,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -1912,7 +1914,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1927,7 +1929,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1942,7 +1944,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1957,7 +1959,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -1978,7 +1980,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：进入包装和冻藏的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1993,7 +1995,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2008,7 +2010,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2023,7 +2025,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2038,7 +2040,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2053,7 +2055,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2068,7 +2070,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2083,7 +2085,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2098,7 +2100,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2113,7 +2115,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2128,7 +2130,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：与包装件数、剩余库存和分别记录废料核对后的实测领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -2143,7 +2145,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2158,7 +2160,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -2173,7 +2175,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2188,7 +2190,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2203,7 +2205,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2218,7 +2220,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2233,7 +2235,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2248,7 +2250,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2263,7 +2265,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2278,7 +2280,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：由维修和库存记录实测的补充质量；系统总充注量不得作为补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -2297,7 +2299,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2312,7 +2314,7 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2326,12 +2328,14 @@ CPC 21123 下的鲜或冷藏鹅肉、肥肝、CPC 21160 下的鹅肝及其他禽
 
 Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于工厂门口放行的 CPC 21143 参考产品。
 
+产出计量　恰好 1 kg 净合格冷冻鹅肉，不含包装质量。
+
 - 选定流：冷冻鹅肉 `db06aea8-9943-4aac-b938-0c63d670a883`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：恰好 1 kg 净合格冷冻鹅肉，不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_release`
@@ -2348,7 +2352,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测拒收净肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2363,7 +2367,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2378,7 +2382,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2393,7 +2397,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2408,7 +2412,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2423,7 +2427,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2438,7 +2442,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2453,7 +2457,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2468,7 +2472,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2483,7 +2487,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2498,7 +2502,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -2515,7 +2519,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2530,7 +2534,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2545,7 +2549,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2560,7 +2564,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2575,7 +2579,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2590,7 +2594,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2605,7 +2609,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2620,7 +2624,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2635,7 +2639,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -2650,7 +2654,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2665,7 +2669,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2680,7 +2684,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2695,7 +2699,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -2716,7 +2720,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2731,7 +2735,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2746,7 +2750,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2761,7 +2765,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2776,7 +2780,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2791,7 +2795,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2806,7 +2810,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2821,7 +2825,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测商品领用质量，并在计算需要时保留有效浓度和用途
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_records`
@@ -2836,7 +2840,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接归属本过程的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2851,7 +2855,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接归属本过程的实测用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -2866,7 +2870,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2881,7 +2885,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2896,7 +2900,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2911,7 +2915,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2926,7 +2930,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：使用有记录的供应商热值换算实测燃料量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2945,7 +2949,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2960,7 +2964,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：归属本过程的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -2981,7 +2985,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录污水管网或处理去向的实测流量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -2996,7 +3000,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录污水管网或处理去向的实测流量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -3011,7 +3015,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -3026,7 +3030,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -3041,7 +3045,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：仅一次归属给有记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -3058,7 +3062,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3073,7 +3077,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3088,7 +3092,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3103,7 +3107,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3118,7 +3122,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3133,7 +3137,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3148,7 +3152,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3163,7 +3167,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3178,7 +3182,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：直接实测质量，或由分别采集的燃料记录和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -3193,7 +3197,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3208,7 +3212,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3223,7 +3227,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3238,7 +3242,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3253,7 +3257,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3268,7 +3272,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3283,7 +3287,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3298,7 +3302,7 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格放行冷冻鹅肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -3319,22 +3323,24 @@ Meat of geese, frozen 是在可归属包装或散装发运操作及冻藏后于�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_live_goose_receipt` | `live_goose_receipt` | 活鹅、验收禽只、到场损失、拒收禽只和暂养平衡 | 供应商、接收、地磅、暂养和死亡记录 | 供应商；来源；批次；到达时间；禽只数量；毛重；皮重；验收质量；拒收质量；死亡量；期初期末暂养库存 | 使用经校准设备称量每批并核对验收和暂养记录 | kg; bird | 每个接收批次 | 覆盖完整报告期及期初期末暂养库存 | 所代表设施全部接收和暂养区域 | 按批次求和，再仅一次归一化至净放行参考质量 | 校准记录、签收单、拒收记录、死亡日志和库存核对 |
-| `cp_slaughter_byproduct_balance` | `slaughter_defeathering_evisceration` | 验收鹅、整理后胴体、血、羽毛、鹅绒、头、掌、器官、脂、胃内容物、肠内容物和判废输出 | 批次生产、检验、称量和去向记录 | 批次；验收活体质量；禽只数量；胴体质量；输出身份；输出质量；质量状态；去向；期初期末库存；滴水或水分变化 | 称量分流输出，并在不虚构平衡项的情况下闭合一个批次或期间质量平衡 | kg; bird | 每个屠宰批次或生产班次 | 完整报告期 | 范围内全部屠宰、放血、浸烫、去羽、去内脏、检验和初步整理线 | 按输出身份汇总实测质量，归一化前保留每个有记录去向 | 衡器校准、批次单、兽医或质量处置、去向凭证和签认质量平衡 |
-| `cp_cutting_mass_balance` | `carcass_dressing_cutting` | 整理后胴体、整理后整胴体、肉块、骨、分割脂、修整肉和拒收肉 | 整理或分割批次、称量、得率、拒收和库存记录 | 批次；胴体投入；整理后整胴体输出；肉块输出；骨；脂；修整肉；拒收；期初期末库存；滴水 | 称量每个分流，并核对实测投入、输出、库存和有记录滴水 | kg | 每个整理或分割批次或班次 | 完整报告期 | 范围内全部最终整理、修整、去骨、分份和分割操作 | 归一化前按输出身份汇总 | 经校准衡器记录、分割单、得率核对和处置记录 |
-| `cp_freezing_transfer` | `prechilling_freezing` | 进入冷却的整胴体或肉块、冷冻鹅肉输出和不合格冷冻肉 | 冷加工批次、转移、温度、时间、质量和拒收记录 | 批次；产品形态；投入质量；输出质量；拒收质量；冷却起止；冻结起止；实测产品温度；期初期末库存 | 对每个所代表冷加工批次，将经校准质量记录与保留的时间温度记录关联 | kg; degree Celsius; hour | 每个冻结批次 | 覆盖完整报告期及冷库库存变化 | 范围内全部预冷和冻结设备 | 按产品形态汇总质量；保留实际时间温度描述，不设置类别默认值 | 经校准衡器和传感器、批次日志、报警日志和库存核对 |
-| `cp_packaging_release` | `packaging_frozen_storage` | 冷冻鹅肉转移、各包装组件、参考输出和包装后拒收 | 包装工单、材料领用、皮重、放行、发运和冻藏记录 | 批次；产品形态；带骨和带皮状态；投入质量；包装组件身份；组件质量；包装件数；皮重；净放行质量；拒收质量；储存时间；放行状态 | 扣除皮重后计量净产品，分别记录每种组件，并核对包装和冷库库存 | kg; package; hour | 每个包装和放行批次 | 覆盖完整报告期及期初期末冷冻库存 | 范围内全部最终包装、散装发运、冻藏和放行点 | 分别汇总组件和产品质量；将参考输出归一化为恰好 1 kg 净鹅肉 | 材料领用记录、包装规格、衡器校准、放行证明、发运记录和库存核对 |
-| `cp_water_records` | `all_foreground_processes` | 各过程管网水、地下水直接取用和地表水直接取用 | 水表、账单、取水和分表记录 | 水源身份；仪表身份；期初期末读数；体积；过程覆盖；读数时间；分配驱动量；校准状态 | 读取每个水源总表和分表，防止供水与取水重复，并以有记录因果驱动量归属共享体积 | m3 | 至少每个报告间隔及过程归属变化时 | 覆盖期初期末读数的完整报告期 | 服务于前景边界的全部仪表和取水点 | 按水源和过程计算读数差，扣除有记录非生产用水后仅一次归一化 | 仪表校准、账单、许可、日志和分配工作底稿 |
-| `cp_utility_records` | `all_foreground_processes` | 各过程电网电力、外购蒸汽、外购热水、天然气、柴油和液化石油气 | 仪表、账单、交付、储罐、锅炉和运行记录 | 载体身份；供应商；仪表或储罐身份；实测数量；单位；供应条件；热值；期初期末库存；过程覆盖；分配驱动量 | 分别采集各载体，核对采购和库存，仅使用保留的供应商数据或实测条件计算能量 | kWh for electricity; MJ for steam, hot water, and fuels | 按可得的每个计量间隔、交付或生产班次 | 覆盖期初期末库存的完整报告期 | 服务于各前景过程的全部公用工程点 | 按过程分别汇总各载体，共用仪表采用有记录因果分配 | 校准、账单、交付单、供应商热值、仪表日志和分配工作底稿 |
-| `cp_refrigerant_records` | `cold_chain_processes` | R-717、HFC-134a 和 R-404A 补充，以及氨、HFC-134a、HFC-125 和 HFC-143a 排放 | 制冷剂采购、维护、充注、回收、泄漏和库存记录 | 设备；服务过程；制冷剂产品；化学组成；期初充注；补充；移除；回收质量；期末充注；泄漏事件；维护日期；技术人员 | 闭合设备级质量平衡，保留实际混合物组成，并将补充产品和排放物种分别归属给所服务冷过程 | kg | 每次维护或泄漏事件及报告期边界 | 覆盖期初期末充注的完整报告期 | 服务于预冷、冻结和冻藏的全部制冷设备 | 按制冷剂产品、排放化学物种、设备和过程汇总，不重复计算回收材料 | 采购账单、维护日志、泄漏测试、回收凭证、组成规格和签认平衡 |
-| `cp_cleaning_chemical_records` | `sanitation_wastewater` | 每种清洗、消毒和废水处理化学品 | 化学品领用、采购、配制、浓度和使用记录 | 化学品身份；供应商；商品质量；有效浓度；批次；使用点；日期；期初期末库存；退回质量 | 分别记录每种商品化学品，并将领用质量与库存和退回量核对 | kg | 每次领用或配制批次 | 覆盖期初期末库存的完整报告期 | 全部清洗、消毒和条件性场内处理点 | 在过程归属和归一化前按单一化学品身份及使用点汇总 | 安全数据表、采购账单、领用日志、浓度记录和库存核对 |
-| `cp_waste_records` | `all_foreground_processes` | 每种动物特定或材料特定废物流及去向 | 称量、拒收、容器、转移、回收和处理记录 | 行身份；动物输出或材料；批次；质量；容器皮重；质量状态；去向；承运方；处理路线；转移日期；文件编号 | 分别称量每个流，扣除皮重，并仅一次归属其有记录去向 | kg | 每次废物转移或生产批次 | 完整报告期 | 前景边界内全部废物产生和发运点 | 按行身份、动物输出或材料和去向汇总；防止转移与处理重复 | 经校准衡器、拒收记录、转移单、处理凭证和去向核对 |
-| `cp_wastewater_records` | `sanitation_wastewater` | 普通负荷废水、高负荷废水、污泥、筛渣、分离鹅脂和直接水体污染物 | 流量计、采样、实验室、污泥、筛分、油脂分离、污水转移和排放记录 | 流身份；去向；排放状态；体积；采样点；采样时间；采样方法；浓度；分析物；单位；污泥质量；残渣质量；分离脂质量 | 计量分流废水，采用具有代表性的实测浓度，称量固体，并区分污水管网转移与直接环境排放 | m3; kg; concentration unit retained | 流量连续或按每个排放间隔，浓度按有记录的代表性采样计划 | 覆盖旁路和异常事件的完整报告期 | 范围内全部废水收集、处理、污水管网转移和直接排放点 | 用单位一致的体积和浓度记录分别计算各污染物；仅对直接排放报告直接排放量 | 仪表校准、采样计划、样品交接、认可或有记录实验室结果、排放许可和质量核对 |
-| `cp_direct_air_emissions` | `all_foreground_processes` | 各过程每种现场燃烧排入空气的物质 | 燃料、设备、烟道测试、连续监测、运行小时和经核实因子记录 | 服务过程；设备；燃料身份；燃料数量；运行时间；物质；实测浓度或经核实因子；烟气流量；测试期间；单位 | 代表性足够时采用直接测量；否则根据采集的燃料或活动数据和保留的经核实因子分别计算每种物质 | kg | 每个代表性测试或监测间隔及每个燃料报告间隔 | 覆盖异常运行的完整报告期 | 服务于前景过程的全部场内燃烧设备 | 按过程和设备分别汇总各化学物种；不得合并 NO 与 NO2，亦不得合并细颗粒物与粗颗粒物 | 校准、测试报告、监测日志、燃料记录、经核实因子来源和计算工作底稿 |
+| `cp_live_goose_receipt` | `live_goose_receipt` | 活鹅、验收禽只、到场损失、拒收禽只和暂养平衡 | 供应商、接收、地磅、暂养和死亡记录 | 供应商；来源；批次；到达时间；禽只数量；毛重；皮重；验收质量；拒收质量；死亡量；期初期末暂养库存 | 使用经校准设备称量每批并核对验收和暂养记录。按批次求和，再仅一次归一化至净放行参考质量 | kg; bird | 每个接收批次 | 覆盖完整报告期及期初期末暂养库存 | 所代表设施全部接收和暂养区域 | 每 1 kg 参考流 | 校准记录、签收单、拒收记录、死亡日志和库存核对 |
+| `cp_slaughter_byproduct_balance` | `slaughter_defeathering_evisceration` | 验收鹅、整理后胴体、血、羽毛、鹅绒、头、掌、器官、脂、胃内容物、肠内容物和判废输出 | 批次生产、检验、称量和去向记录 | 批次；验收活体质量；禽只数量；胴体质量；输出身份；输出质量；质量状态；去向；期初期末库存；滴水或水分变化 | 称量分流输出，并在不虚构平衡项的情况下闭合一个批次或期间质量平衡。按输出身份汇总实测质量，归一化前保留每个有记录去向 | kg; bird | 每个屠宰批次或生产班次 | 完整报告期 | 范围内全部屠宰、放血、浸烫、去羽、去内脏、检验和初步整理线 | 每 1 kg 参考流 | 衡器校准、批次单、兽医或质量处置、去向凭证和签认质量平衡 |
+| `cp_cutting_mass_balance` | `carcass_dressing_cutting` | 整理后胴体、整理后整胴体、肉块、骨、分割脂、修整肉和拒收肉 | 整理或分割批次、称量、得率、拒收和库存记录 | 批次；胴体投入；整理后整胴体输出；肉块输出；骨；脂；修整肉；拒收；期初期末库存；滴水 | 称量每个分流，并核对实测投入、输出、库存和有记录滴水。归一化前按输出身份汇总 | kg | 每个整理或分割批次或班次 | 完整报告期 | 范围内全部最终整理、修整、去骨、分份和分割操作 | 每 1 kg 参考流 | 经校准衡器记录、分割单、得率核对和处置记录 |
+| `cp_freezing_transfer` | `prechilling_freezing` | 进入冷却的整胴体或肉块、冷冻鹅肉输出和不合格冷冻肉 | 冷加工批次、转移、温度、时间、质量和拒收记录 | 批次；产品形态；投入质量；输出质量；拒收质量；冷却起止；冻结起止；实测产品温度；期初期末库存 | 对每个所代表冷加工批次，将经校准质量记录与保留的时间温度记录关联。按产品形态汇总质量；保留实际时间温度描述，不设置类别默认值 | kg; degree Celsius; hour | 每个冻结批次 | 覆盖完整报告期及冷库库存变化 | 范围内全部预冷和冻结设备 | 每 1 kg 参考流 | 经校准衡器和传感器、批次日志、报警日志和库存核对 |
+| `cp_packaging_release` | `packaging_frozen_storage` | 冷冻鹅肉转移、各包装组件、参考输出和包装后拒收 | 包装工单、材料领用、皮重、放行、发运和冻藏记录 | 批次；产品形态；带骨和带皮状态；投入质量；包装组件身份；组件质量；包装件数；皮重；净放行质量；拒收质量；储存时间；放行状态 | 扣除皮重后计量净产品，分别记录每种组件，并核对包装和冷库库存。分别汇总组件和产品质量；将参考输出归一化为恰好 1 kg 净鹅肉 | kg; package; hour | 每个包装和放行批次 | 覆盖完整报告期及期初期末冷冻库存 | 范围内全部最终包装、散装发运、冻藏和放行点 | 每 1 kg 参考流 | 材料领用记录、包装规格、衡器校准、放行证明、发运记录和库存核对 |
+| `cp_water_records` | `all_foreground_processes` | 各过程管网水、地下水直接取用和地表水直接取用 | 水表、账单、取水和分表记录 | 水源身份；仪表身份；期初期末读数；体积；过程覆盖；读数时间；分配驱动量；校准状态 | 读取每个水源总表和分表，防止供水与取水重复，并以有记录因果驱动量归属共享体积。按水源和过程计算读数差，扣除有记录非生产用水后仅一次归一化 | m3 | 至少每个报告间隔及过程归属变化时 | 覆盖期初期末读数的完整报告期 | 服务于前景边界的全部仪表和取水点 | 每 1 kg 参考流 | 仪表校准、账单、许可、日志和分配工作底稿 |
+| `cp_utility_records` | `all_foreground_processes` | 各过程电网电力、外购蒸汽、外购热水、天然气、柴油和液化石油气 | 仪表、账单、交付、储罐、锅炉和运行记录 | 载体身份；供应商；仪表或储罐身份；实测数量；单位；供应条件；热值；期初期末库存；过程覆盖；分配驱动量 | 分别采集各载体，核对采购和库存，仅使用保留的供应商数据或实测条件计算能量。按过程分别汇总各载体，共用仪表采用有记录因果分配 | kWh for electricity; MJ for steam, hot water, and fuels | 按可得的每个计量间隔、交付或生产班次 | 覆盖期初期末库存的完整报告期 | 服务于各前景过程的全部公用工程点 | 每 1 kg 参考流 | 校准、账单、交付单、供应商热值、仪表日志和分配工作底稿 |
+| `cp_refrigerant_records` | `cold_chain_processes` | R-717、HFC-134a 和 R-404A 补充，以及氨、HFC-134a、HFC-125 和 HFC-143a 排放 | 制冷剂采购、维护、充注、回收、泄漏和库存记录 | 设备；服务过程；制冷剂产品；化学组成；期初充注；补充；移除；回收质量；期末充注；泄漏事件；维护日期；技术人员 | 闭合设备级质量平衡，保留实际混合物组成，并将补充产品和排放物种分别归属给所服务冷过程。按制冷剂产品、排放化学物种、设备和过程汇总，不重复计算回收材料 | kg | 每次维护或泄漏事件及报告期边界 | 覆盖期初期末充注的完整报告期 | 服务于预冷、冻结和冻藏的全部制冷设备 | 每 1 kg 参考流 | 采购账单、维护日志、泄漏测试、回收凭证、组成规格和签认平衡 |
+| `cp_cleaning_chemical_records` | `sanitation_wastewater` | 每种清洗、消毒和废水处理化学品 | 化学品领用、采购、配制、浓度和使用记录 | 化学品身份；供应商；商品质量；有效浓度；批次；使用点；日期；期初期末库存；退回质量 | 分别记录每种商品化学品，并将领用质量与库存和退回量核对。在过程归属和归一化前按单一化学品身份及使用点汇总 | kg | 每次领用或配制批次 | 覆盖期初期末库存的完整报告期 | 全部清洗、消毒和条件性场内处理点 | 每 1 kg 参考流 | 安全数据表、采购账单、领用日志、浓度记录和库存核对 |
+| `cp_waste_records` | `all_foreground_processes` | 每种动物特定或材料特定废物流及去向 | 称量、拒收、容器、转移、回收和处理记录 | 行身份；动物输出或材料；批次；质量；容器皮重；质量状态；去向；承运方；处理路线；转移日期；文件编号 | 分别称量每个流，扣除皮重，并仅一次归属其有记录去向。按行身份、动物输出或材料和去向汇总；防止转移与处理重复 | kg | 每次废物转移或生产批次 | 完整报告期 | 前景边界内全部废物产生和发运点 | 每 1 kg 参考流 | 经校准衡器、拒收记录、转移单、处理凭证和去向核对 |
+| `cp_wastewater_records` | `sanitation_wastewater` | 普通负荷废水、高负荷废水、污泥、筛渣、分离鹅脂和直接水体污染物 | 流量计、采样、实验室、污泥、筛分、油脂分离、污水转移和排放记录 | 流身份；去向；排放状态；体积；采样点；采样时间；采样方法；浓度；分析物；单位；污泥质量；残渣质量；分离脂质量 | 计量分流废水，采用具有代表性的实测浓度，称量固体，并区分污水管网转移与直接环境排放。用单位一致的体积和浓度记录分别计算各污染物；仅对直接排放报告直接排放量 | m3; kg; concentration unit retained | 流量连续或按每个排放间隔，浓度按有记录的代表性采样计划 | 覆盖旁路和异常事件的完整报告期 | 范围内全部废水收集、处理、污水管网转移和直接排放点 | 每 1 kg 参考流 | 仪表校准、采样计划、样品交接、认可或有记录实验室结果、排放许可和质量核对 |
+| `cp_direct_air_emissions` | `all_foreground_processes` | 各过程每种现场燃烧排入空气的物质 | 燃料、设备、烟道测试、连续监测、运行小时和经核实因子记录 | 服务过程；设备；燃料身份；燃料数量；运行时间；物质；实测浓度或经核实因子；烟气流量；测试期间；单位 | 代表性足够时采用直接测量；否则根据采集的燃料或活动数据和保留的经核实因子分别计算每种物质。按过程和设备分别汇总各化学物种；不得合并 NO 与 NO2，亦不得合并细颗粒物与粗颗粒物 | kg | 每个代表性测试或监测间隔及每个燃料报告间隔 | 覆盖异常运行的完整报告期 | 服务于前景过程的全部场内燃烧设备 | 每 1 kg 参考流 | 校准、测试报告、监测日志、燃料记录、经核实因子来源和计算工作底稿 |
 
 ### 计算规则
 

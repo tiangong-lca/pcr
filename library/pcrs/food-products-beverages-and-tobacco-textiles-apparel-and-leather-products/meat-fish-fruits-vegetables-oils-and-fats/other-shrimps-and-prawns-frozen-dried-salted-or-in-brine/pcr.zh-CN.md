@@ -41,7 +41,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 合格可销售产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 加工南美白虾 `e7d7c254-044d-4a15-9d72-2e2a871bb67b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 | 必需限定信息 | 物种及可得时的学名; 南美白虾适用性或替代的经评审流身份; 带壳/去头/去壳形态; 未熟状态; 保藏路线; 包装介质; 不含包装; 冷冻时的去冰衣净重和储存温度; 干制时的含水率; 盐渍时的盐度; 盐水浸渍时的沥干方法和沥干质量; 如报告则包括可食比例 |
 
 参考质量是产品质量，而不是仅可食部分质量。带壳销售时，壳及其他作为销售形态组成部分的材料计入参考质量；可食比例另行披露。二次和三次包装始终不计入 1 kg 参考流。带冰衣冷冻产品按不含冰衣的净重归一化。盐水浸渍产品采用声明沥干程序所得的沥干产品质量归一化；包装盐水另行编制清单。干制和盐渍产品在声明的销售含水率和盐度条件下称量。跨路线比较应匹配这些限定信息，或明确披露换算至共同干物质或可食产品基准的方法。
+
+计量口径　1 kg 合格可销售产品
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：分配至参考产品批次的实测接收批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
@@ -130,7 +132,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：归属于该批次的计量或发票核对用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_preservation_records`
@@ -152,13 +154,15 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 按实际带壳/去头/去壳形态记录转入声明保藏路线的未熟虾实测质量。
 
+原始记录基准　每个接收与整理批次。
+
 - 选定流：已整理未熟虾或对虾
 - 流属性/单位：Mass / kg
 - 数量规则：整理后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个接收与整理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
 - 数量范围：暂定整理产率筛选范围
@@ -181,7 +185,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：按去向实测或通过质量平衡计算残余物质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_mass_balance`
@@ -203,7 +207,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：计量排放或水量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_preservation_records`
@@ -228,13 +232,15 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 记录从 `receiving_preparation` 接收的已整理未熟虾，不重复计算上游 CPC 21256 产品。
 
+原始记录基准　每个保藏批次。
+
 - 选定流：已整理未熟虾或对虾
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个保藏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
 
@@ -242,12 +248,14 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 仅冷冻路线纳入，并记录制冷、冷冻、冰衣系统以及截至厂门可归属的厂内冻藏电力。
 
+原始记录基准　每 1 kg 冷冻可销售产品和声明的储存时间。
+
 - 选定流：供应至设施的电力
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量电力或有记录的设备负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 冷冻可销售产品和声明的储存时间
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_preservation_records`
@@ -270,7 +278,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：计量能源载体用量，并在不隐藏载体身份的情况下换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 声明含水率下的干制可销售产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_preservation_records`
@@ -292,7 +300,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：批次投加盐称量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 盐渍可销售产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_preservation_records`
@@ -314,7 +322,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：批次投加盐水实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 沥干盐水浸渍可销售产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_preservation_records`
@@ -335,13 +343,15 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 记录最终包装前按路线特定计量条件得到的保藏产品。
 
+原始记录基准　每个保藏批次。
+
 - 选定流：保藏虾或对虾
 - 流属性/单位：Mass / kg
 - 数量规则：根据路线采用实测去冰衣质量、销售含水率质量、销售盐度质量或沥干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个保藏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_condition`
 - 来源：`codex-cxs-92-1981`
@@ -357,7 +367,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：计量排放或物料平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_preservation_records`
@@ -380,13 +390,15 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 记录从 `route_preservation` 转入的路线条件化产品。
 
+原始记录基准　每个包装批次。
+
 - 选定流：保藏虾或对虾
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_mass_balance`
 
@@ -399,7 +411,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 - 数量规则：包装领用称量，或与包装单元核对的物料清单计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -416,12 +428,14 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 只记录厂门前产品状态所需的储存电力，并按实际停留时间和储存负荷归一化；冷冻储存应维持声明的冷冻条件。
 
+原始记录基准　每 1 kg 可销售产品和声明的厂内停留时间。
+
 - 选定流：供应至储存系统的电力
 - 流属性/单位：Energy / kWh
 - 数量规则：按储存占用量和时间分配的分表计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 可销售产品和声明的厂内停留时间
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时间（`storage_duration`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_records`
@@ -443,12 +457,14 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 这是参考产出。依据适用计量规则，它仅包括产品，不含包装、冰衣和盐水包装介质。
 
+产出计量　在声明的路线特定质量条件下恰好 1 kg 合格可销售产品。
+
 - 选定流：加工南美白虾 `e7d7c254-044d-4a15-9d72-2e2a871bb67b`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：在声明的路线特定质量条件下恰好 1 kg 合格可销售产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -467,11 +483,11 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_balance` | `receiving_preparation`; `route_preservation`; `packaging_storage` | 原料、中间产品、产品、次品和残余物质量 | 校准秤记录和批次台账 | batch_id; species; origin; presentation; route; received_mass; transfer_mass; product_mass; residue_mass; destination | 在接收点和转移点直接称量 | kg | 每批 | 至少三个代表性批次；优选十二个月 | 每个设施和生产线 | 按批次求和，核对投入和产出，再除以路线条件化参考产出 | 秤校准；签字批次台账；核对说明 |
-| `cp_utility_preservation_records` | `receiving_preparation`; `route_preservation` | 水、电力、热/燃料、盐/盐水、废水和废盐水 | 仪表、发票、配方单和排放日志 | batch_id; meter_start; meter_end; carrier; quantity; salt_mass; brine_mass; concentration; discharge_mass; reuse_mass | 尽可能分表计量；否则根据设施总量形成有记录的分配 | 原始载体单位、kg、kWh、MJ | 每批或按月并与产量核对 | 覆盖路线波动的代表性运行期 | 每个设施和保藏生产线 | 扣除有记录的回用量，只分配共享总量，并归一化至路线条件化参考产出 | 仪表校准；发票；配方单；分配记录 |
-| `cp_product_condition` | `route_preservation` | 参考质量条件和产品质量 | 产品规格及实验室或生产记录 | species; raw_state; presentation; route; gross_mass; packaging_mass; glaze_mass; deglazed_mass; draining_method; drained_mass; moisture_content; salt_content; storage_temperature | 路线适用称量和有记录的检测方法 | kg、%、°C | 每批或经验证的抽样方案 | 与清单记录相同批次 | 每个产品规格和生产线 | 选择适用的路线特定净质量并保留全部限定信息 | 批准的规格；检测报告；抽样记录 |
-| `cp_packaging_records` | `packaging_storage` | 按材料区分的包装 | 物料清单和包装领用记录 | packaging_type; material; unit_mass; units_used; returned_units; product_mass | 称量代表性单元并核对领用量 | kg | 每个包装配置及变更 | 当前配置 | 每条包装线 | 净包装质量除以可销售产品质量 | 供应商规格；秤校准；核对记录 |
-| `cp_storage_records` | `packaging_storage` | 路线所需储存电力 | 电表和占用日志 | meter_start; meter_end; storage_temperature; product_mass; occupancy; residence_time | 分表计量或有记录的负荷/占用计算 | kWh、kg、h | 每月及重大运行变更时 | 代表性季节期间 | 每个储存系统 | 按有记录的占用量和时间分配，再按产品质量归一化 | 电表记录；温度日志；占用记录 |
+| `cp_batch_mass_balance` | `receiving_preparation`; `route_preservation`; `packaging_storage` | 原料、中间产品、产品、次品和残余物质量 | 校准秤记录和批次台账 | batch_id; species; origin; presentation; route; received_mass; transfer_mass; product_mass; residue_mass; destination | 在接收点和转移点直接称量。按批次求和，核对投入和产出，再除以路线条件化参考产出 | kg | 每批 | 至少三个代表性批次；优选十二个月 | 每个设施和生产线 | 每 1 kg 参考流 | 秤校准；签字批次台账；核对说明 |
+| `cp_utility_preservation_records` | `receiving_preparation`; `route_preservation` | 水、电力、热/燃料、盐/盐水、废水和废盐水 | 仪表、发票、配方单和排放日志 | batch_id; meter_start; meter_end; carrier; quantity; salt_mass; brine_mass; concentration; discharge_mass; reuse_mass | 尽可能分表计量；否则根据设施总量形成有记录的分配。扣除有记录的回用量，只分配共享总量，并归一化至路线条件化参考产出 | 原始载体单位、kg、kWh、MJ | 每批或按月并与产量核对 | 覆盖路线波动的代表性运行期 | 每个设施和保藏生产线 | 每 1 kg 参考流 | 仪表校准；发票；配方单；分配记录 |
+| `cp_product_condition` | `route_preservation` | 参考质量条件和产品质量 | 产品规格及实验室或生产记录 | species; raw_state; presentation; route; gross_mass; packaging_mass; glaze_mass; deglazed_mass; draining_method; drained_mass; moisture_content; salt_content; storage_temperature | 路线适用称量和有记录的检测方法。选择适用的路线特定净质量并保留全部限定信息 | kg、%、°C | 每批或经验证的抽样方案 | 与清单记录相同批次 | 每个产品规格和生产线 | 每 1 kg 参考流 | 批准的规格；检测报告；抽样记录 |
+| `cp_packaging_records` | `packaging_storage` | 按材料区分的包装 | 物料清单和包装领用记录 | packaging_type; material; unit_mass; units_used; returned_units; product_mass | 称量代表性单元并核对领用量。净包装质量除以可销售产品质量 | kg | 每个包装配置及变更 | 当前配置 | 每条包装线 | 每 1 kg 参考流 | 供应商规格；秤校准；核对记录 |
+| `cp_storage_records` | `packaging_storage` | 路线所需储存电力 | 电表和占用日志 | meter_start; meter_end; storage_temperature; product_mass; occupancy; residence_time | 分表计量或有记录的负荷/占用计算。按有记录的占用量和时间分配，再按产品质量归一化 | kWh、kg、h | 每月及重大运行变更时 | 代表性季节期间 | 每个储存系统 | 每 1 kg 参考流 | 电表记录；温度日志；占用记录 |
 
 ### 计算规则
 
@@ -481,6 +497,7 @@ Tiangong 产品流 `Processed South American White Shrimp`（`e7d7c254-044d-4a15
 | `calc_route_yield` | 每个声明路线 | 路线产率 = 路线条件化可销售产品质量 / 接收未熟虾质量；结果保留产品形态、含水率、盐度、冰衣和沥干限定信息。 | product_mass; received_mass; qualifiers | kg/kg 及限定信息集合 |  |
 | `calc_wastewater` | 水和盐水平衡 | 废水或废盐水 = 投入水/盐水 − 产品保留水 − 实测蒸发量 − 有记录回用量 − 另行回收流；存在估算项时报告不确定性。 | supplied_water; supplied_brine; retained_water; evaporation; reuse; recovered_streams | kg 排放 |  |
 | `calc_storage_energy` | 设施储存 | 每 kg 储存电力 = 分配的储存电力 / 可销售产品质量，并保留温度、占用基准和停留时间。 | storage_electricity; product_mass; storage_temperature; occupancy; residence_time | kWh/kg |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

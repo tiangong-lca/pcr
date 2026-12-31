@@ -63,7 +63,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "A geographically, temporally, technologically, product-class-, presentation-, moisture-, and route-matched dataset is required for each received pepper material, energy carrier, water supply, chemical, and packaging material"
   disclosure: "Disclose gate vector, supplier starting state, excluded operations, allocation, cut-offs, route shares, mass and moisture balance, energy carriers, wastewater destination, direct emissions, packaging, refrigerants, and data gaps"
 reference_flow_definition:
-  reference_amount: "1 kg net product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Pepper (Piper spp.), processed"
     uuid: "99d5d3c5-870f-458f-b492-a610d37c8034"
@@ -253,7 +253,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -273,7 +273,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -294,7 +294,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -314,7 +314,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -333,7 +333,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -351,14 +351,14 @@ process_inventory:
           name: "Accepted *Piper* pepper lot with declared starting state"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per receiving lot."
           amount:
             expression: "Accepted input mass after separately weighing all rejected pepper and foreign matter"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per receiving lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_receiving_lot_records
@@ -377,7 +377,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -404,7 +404,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -424,7 +424,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -444,7 +444,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -462,7 +462,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -480,14 +480,14 @@ process_inventory:
           name: "*Piper* pepper berries on spikes or clusters"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg separated berries."
           amount:
             expression: "Weighed accepted pepper spikes entering threshing; include only when the declared starting state contains spikes or clusters"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg separated berries"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_threshing_records
@@ -499,14 +499,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg separated berries."
           amount:
             expression: "Metered or rated-power × runtime electricity for the thresher and associated conveyor"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg separated berries"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -523,14 +523,14 @@ process_inventory:
           name: "Separated *Piper* pepper berries"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per threshing batch."
           amount:
             expression: "Weighed berries leaving threshing, before wet treatment or drying"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per threshing batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_threshing_records
@@ -542,14 +542,14 @@ process_inventory:
           name: "Pepper spikes and stalks removed by threshing"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg separated berries."
           amount:
             expression: "Weighed separated spikes and stalks by destination; do not combine with rejected berries"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg separated berries"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -562,14 +562,14 @@ process_inventory:
           name: "Pepper particulate matter released to air during threshing"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg separated berries."
           amount:
             expression: "Measured captured-plus-emitted dust balance or technology-specific emission estimate; report captured dust as waste and uncaptured dust here"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg separated berries"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dust_emission_records
@@ -584,14 +584,14 @@ process_inventory:
           name: "Declared *Piper* pepper berries entering washing, blanching, or dehydrated-green treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Weighed route-segregated pepper input; identify black, white, or dehydrated_green and the exact treatment"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_pretreatment_records
@@ -604,14 +604,14 @@ process_inventory:
           name: "Process water for pepper washing or blanching"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered make-up water supplied to the declared wet-treatment batch; subtract only separately metered reuse and do not combine with cleaning water"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -631,14 +631,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered or equipment-runtime electricity for pumps, conveyors, agitators, and controls"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -649,14 +649,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered purchased steam only when the batch uses steam heating; do not combine with hot water or onsite fuel"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -667,14 +667,14 @@ process_inventory:
           name: "Purchased hot water"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered imported hot-water energy only when used; retain water volume separately and do not combine with steam"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -685,14 +685,14 @@ process_inventory:
           name: "Natural gas combusted onsite for wet-treatment heating"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered natural gas only when the selected route heats water onsite with natural gas; keep separate from LPG and diesel"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -704,14 +704,14 @@ process_inventory:
           name: "Liquefied petroleum gas combusted onsite for wet-treatment heating"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Weighed or invoice-reconciled LPG only when used; keep separate from natural gas and diesel"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -723,14 +723,14 @@ process_inventory:
           name: "Diesel combusted onsite for wet-treatment heating"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered diesel only when used; keep separate from natural gas and LPG"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -742,14 +742,14 @@ process_inventory:
           name: "Sulfur dioxide food additive"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg dehydrated green pepper."
           amount:
             expression: "Measured addition only for dehydrated_green; black and white pepper shall record zero; verify the applicable legal and buyer limit"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg dehydrated green pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_input_records
@@ -767,14 +767,14 @@ process_inventory:
           name: "Washed, blanched, or treated *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per wet-treatment batch."
           amount:
             expression: "Weighed output with treatment route, temperature-time record, and moisture after draining"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per wet-treatment batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_wet_pretreatment_records
@@ -786,14 +786,14 @@ process_inventory:
           name: "Pepper washing or blanching wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Metered wastewater discharged from wet pretreatment, net of separately measured water retained in product or evaporated; record destination and treatment"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -805,14 +805,14 @@ process_inventory:
           name: "Sediment, soil, and pepper debris removed from wet-treatment water"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Weighed dewatered solids removed from screens, filters, or tanks; do not combine with wastewater volume"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -824,14 +824,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Calculate separately from each recorded fossil fuel quantity, lower heating value, and selected CO2 factor; zero for purchased steam or hot water to avoid double counting"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -843,14 +843,14 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Calculate from each recorded onsite fuel and technology-appropriate CH4 factor; zero for purchased heat"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -862,14 +862,14 @@ process_inventory:
           name: "Nitrous oxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg pretreated pepper."
           amount:
             expression: "Calculate from each recorded onsite fuel and technology-appropriate N2O factor; zero for purchased heat"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg pretreated pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -885,14 +885,14 @@ process_inventory:
           name: "Fully mature *Piper* berries for white-pepper water retting"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg retted berries."
           amount:
             expression: "Weighed segregated berries entering the declared water-retting batch; record cultivar, maturity, incoming moisture, tank, and start time"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg retted berries"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_retting_records
@@ -905,14 +905,14 @@ process_inventory:
           name: "Process water for white-pepper retting"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg berries entering retting."
           amount:
             expression: "Metered initial and replacement water for each retting tank; running-water and static-tank routes remain separate"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg berries entering retting"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -933,14 +933,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg berries entering retting."
           amount:
             expression: "Metered or equipment-runtime electricity for water circulation, aeration, pumps, and tank handling"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg berries entering retting"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -957,14 +957,14 @@ process_inventory:
           name: "Retted *Piper* berries with softened pericarp"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per retting batch."
           amount:
             expression: "Weighed drained output after declared retting duration; record moisture and retained water before depericarping"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per retting batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_retting_records
@@ -977,14 +977,14 @@ process_inventory:
           name: "White-pepper retting wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg berries entering retting."
           amount:
             expression: "Metered spent retting water by tank and discharge event; record treatment, reuse, destination, pH, COD, dissolved oxygen, and turbidity when applicable"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg berries entering retting"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1011,14 +1011,14 @@ process_inventory:
           name: "Retted, steamed, or ripe *Piper* berries entering declared pericarp removal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Weighed input segregated by water_retting_plus_removal, mechanical_peeling, steam_assisted_peeling, or another exact sequence"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_depericarping_records
@@ -1031,14 +1031,14 @@ process_inventory:
           name: "Process water for white-pepper kernel washing"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Metered water used after or during pericarp removal; do not combine with retting or equipment-cleaning water"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1049,14 +1049,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Metered or rated-power × runtime electricity for mechanical peelers, pumps, and separators; zero for fully manual routes without powered equipment"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1067,14 +1067,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Metered steam only for the declared steam-assisted route; do not combine with onsite fuel or steam sanitization"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1091,14 +1091,14 @@ process_inventory:
           name: "White *Piper* pepper kernels after pericarp removal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per depericarping batch."
           amount:
             expression: "Weighed washed and drained kernels; record retained-pericarp fraction and moisture before drying"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per depericarping batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_depericarping_records
@@ -1111,14 +1111,14 @@ process_inventory:
           name: "Pepper pericarp removed during white-pepper production"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Weighed wet or dry pericarp by destination; record moisture and do not combine with kernel rejects"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1129,14 +1129,14 @@ process_inventory:
           name: "White-pepper depericarping wash wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Metered wash effluent after peeling; keep separate from retting wastewater and equipment-cleaning wastewater"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -1148,14 +1148,14 @@ process_inventory:
           name: "Pepper particulate matter released to air during mechanical peeling"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg white pepper kernel."
           amount:
             expression: "Calculate uncaptured dust from measured collected dust and an equipment or stack balance; zero for routes without dust generation"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg white pepper kernel"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dust_emission_records
@@ -1170,14 +1170,14 @@ process_inventory:
           name: "Whole or milled *Piper* pepper entering dry cleaning and grading"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Weighed input with product class, presentation, moisture, and process position declared"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_grading_records
@@ -1190,14 +1190,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Metered or rated-power × runtime electricity for aspirators, destoners, magnets, graders, and conveyors"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1214,14 +1214,14 @@ process_inventory:
           name: "Cleaned and graded *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per cleaning and grading batch."
           amount:
             expression: "Weighed conforming output by declared grade and presentation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per cleaning and grading batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cleaning_grading_records
@@ -1235,14 +1235,14 @@ process_inventory:
           name: "Light pepper berries and pinheads removed during grading"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Weighed separated light berries and pinheads by destination; do not combine with stones, vegetative matter, or off-spec powder"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1255,14 +1255,14 @@ process_inventory:
           name: "Pepper stems, leaves, and chaff removed during dry cleaning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Weighed vegetative matter removed by aspirator or manual sorting; keep separate from mineral matter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1273,14 +1273,14 @@ process_inventory:
           name: "Stones, sand, and soil removed during destoning"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Weighed mineral matter removed by destoner or manual sorting; keep separate from vegetative matter"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1292,14 +1292,14 @@ process_inventory:
           name: "Pepper particulate matter released to air during aspiration and grading"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cleaned pepper."
           amount:
             expression: "Calculate uncaptured dust separately from captured pepper dust waste"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg cleaned pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dust_emission_records
@@ -1315,14 +1315,14 @@ process_inventory:
           name: "Wet *Piper* pepper for open-sun drying"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sun-dried pepper."
           amount:
             expression: "Weighed route-segregated input with product class and moisture before spreading"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg sun-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1341,14 +1341,14 @@ process_inventory:
           name: "Open-sun-dried *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per sun-drying batch."
           amount:
             expression: "Weighed output after the declared drying endpoint; record final moisture, duration, turning, cover events, and contamination controls"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per sun-drying batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1364,14 +1364,14 @@ process_inventory:
           name: "Water emitted to air from pepper drying"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Calculation — Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed. Source basis — Per kg sun-dried pepper."
           amount:
-            expression: "Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg sun-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_batch_records
@@ -1386,14 +1386,14 @@ process_inventory:
           name: "Wet *Piper* pepper for enclosed solar drying"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg solar-dried pepper."
           amount:
             expression: "Weighed route-segregated input with product class and moisture before loading"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg solar-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1404,14 +1404,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg solar-dried pepper."
           amount:
             expression: "Metered or rated-power × runtime electricity for fans, controls, and conveyors; passive solar dryers record zero"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg solar-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1436,14 +1436,14 @@ process_inventory:
           name: "Enclosed-solar-dried *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per solar-drying batch."
           amount:
             expression: "Weighed output with final moisture, drying duration, temperature, airflow, and protection state recorded"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per solar-drying batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1459,14 +1459,14 @@ process_inventory:
           name: "Water emitted to air from pepper drying"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Calculation — Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed. Source basis — Per kg solar-dried pepper."
           amount:
-            expression: "Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg solar-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_batch_records
@@ -1481,14 +1481,14 @@ process_inventory:
           name: "Wet *Piper* pepper for mechanical hot-air drying"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Weighed route-segregated input with product class, presentation, and moisture before loading"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1500,14 +1500,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Metered electricity for fans, heaters, pumps, controls, and conveyors; electrically heated and fuel-heated routes remain separate"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1526,14 +1526,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Metered steam supplied to the dryer heat exchanger only when selected; do not combine with onsite fuels"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1544,14 +1544,14 @@ process_inventory:
           name: "Natural gas combusted onsite for hot-air drying"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Metered natural gas only for a declared gas-fired dryer; keep separate from LPG, diesel, biomass, and purchased steam"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1563,14 +1563,14 @@ process_inventory:
           name: "Liquefied petroleum gas combusted onsite for hot-air drying"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Weighed or invoice-reconciled LPG only for a declared LPG-fired dryer; keep separate from other carriers"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1582,14 +1582,14 @@ process_inventory:
           name: "Diesel combusted onsite for hot-air drying"
           flow_type: "product"
           property_unit: "Volume / L"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Metered diesel only for a declared diesel-fired dryer; keep separate from other carriers"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1601,14 +1601,14 @@ process_inventory:
           name: "Dry pepper stalk, pericarp, or other identified pepper biomass combusted onsite"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Weighed dry biomass by exact residue type and measured moisture; do not combine with purchased biomass of another identity"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1626,14 +1626,14 @@ process_inventory:
           name: "Mechanical-hot-air-dried *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per drying batch."
           amount:
             expression: "Weighed output with final moisture, temperature-time profile, airflow, and fuel or heat route recorded"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per drying batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_drying_batch_records
@@ -1649,14 +1649,14 @@ process_inventory:
           name: "Water emitted to air from pepper drying"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Calculation — Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed. Source basis — Per kg hot-air-dried pepper."
           amount:
-            expression: "Calculate from wet and dry pepper mass and moisture measurements using calc_moisture_removed"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_drying_batch_records
@@ -1667,14 +1667,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Calculate separately from natural gas, LPG, and diesel activity and selected CO2 factors; zero for electricity, purchased steam, and biomass to prevent double counting"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -1686,14 +1686,14 @@ process_inventory:
           name: "Carbon dioxide, biogenic, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Calculate only from recorded pepper biomass fuel and a documented carbon or factor basis; report separately from fossil CO2"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -1705,14 +1705,14 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Calculate separately for each combusted fuel using technology-appropriate CH4 factors"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -1724,14 +1724,14 @@ process_inventory:
           name: "Nitrous oxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Calculate separately for each combusted fuel using technology-appropriate N2O factors"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -1743,14 +1743,14 @@ process_inventory:
           name: "Nitrogen oxides to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Record stack measurement or calculate for each fuel using an identified technology-specific regulatory factor; do not infer from the IPCC greenhouse-gas factors"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emission_records
@@ -1761,14 +1761,14 @@ process_inventory:
           name: "Sulfur dioxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Record stack measurement or calculate separately from sulfur content of the actual fuel; do not assign a generic value to gas, LPG, diesel, or biomass"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emission_records
@@ -1779,14 +1779,14 @@ process_inventory:
           name: "Particulate matter to air from dryer combustion"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg hot-air-dried pepper."
           amount:
             expression: "Record stack measurement or calculate separately by fuel, combustion technology, and control device; do not combine with pepper product dust"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg hot-air-dried pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_combustion_emission_records
@@ -1801,14 +1801,14 @@ process_inventory:
           name: "Cleaned whole *Piper* pepper for crushing, grinding, or powdering"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg milled pepper."
           amount:
             expression: "Weighed input segregated by product class, target presentation, moisture, and mill campaign"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per kg milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_milling_records
@@ -1821,14 +1821,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg milled pepper."
           amount:
             expression: "Metered or rated-power × runtime electricity for crusher, mill, sieve, aspiration, and conveyors"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1847,14 +1847,14 @@ process_inventory:
           name: "Liquid nitrogen"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg cryogenically milled pepper."
           amount:
             expression: "Metered liquid nitrogen only for a declared cryogenic-grinding route; ambient milling records zero"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg cryogenically milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_chemical_input_records
@@ -1871,14 +1871,14 @@ process_inventory:
           name: "Broken, cracked, coarsely ground, ground, or powdered *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per milling campaign."
           amount:
             expression: "Weighed conforming output by declared presentation and particle-size criterion; record rework separately"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per milling campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_milling_records
@@ -1892,14 +1892,14 @@ process_inventory:
           name: "Off-specification milled pepper sent to waste treatment"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg milled pepper."
           amount:
             expression: "Weighed material not reworked or sold as a product; record cause and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1910,14 +1910,14 @@ process_inventory:
           name: "Captured pepper dust collected as waste"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg milled pepper."
           amount:
             expression: "Weighed dust from filters or collectors that is not returned to product; keep separate from uncaptured air emission"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_waste_records
@@ -1929,14 +1929,14 @@ process_inventory:
           name: "Pepper particulate matter released to air during milling"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg milled pepper."
           amount:
             expression: "Calculate uncaptured dust from stack measurement or captured-plus-emitted dust balance; do not combine with combustion particulate matter"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg milled pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_dust_emission_records
@@ -1952,14 +1952,14 @@ process_inventory:
           name: "*Piper* pepper entering the declared sanitization technology"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Weighed input segregated by product class, presentation, moisture, and exact sanitization route"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sanitization_records
@@ -1971,14 +1971,14 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Metered electricity for steam generator auxiliaries, dry-heat equipment, irradiation equipment operated onsite, pumps, and controls; technology remains declared"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -1989,14 +1989,14 @@ process_inventory:
           name: "Purchased steam"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg steam-sanitized pepper."
           amount:
             expression: "Metered steam only for the declared steam-sanitization route; do not combine with onsite fuel or wet-pretreatment steam"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg steam-sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -2015,14 +2015,14 @@ process_inventory:
           name: "Process water for steam sanitization"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg steam-sanitized pepper."
           amount:
             expression: "Metered make-up water that crosses the product-sanitization boundary; keep separate from cleaning water"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg steam-sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -2033,14 +2033,14 @@ process_inventory:
           name: "Natural gas combusted onsite for product sanitization"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Metered natural gas only for the declared gas-fired dry-heat or steam route; keep separate from LPG and purchased steam"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -2052,14 +2052,14 @@ process_inventory:
           name: "Liquefied petroleum gas combusted onsite for product sanitization"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Weighed or invoice-reconciled LPG only for the declared LPG-fired route; keep separate from natural gas and purchased steam"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_carrier_records
@@ -2077,14 +2077,14 @@ process_inventory:
           name: "Sanitized *Piper* pepper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per sanitization batch."
           amount:
             expression: "Weighed treated output with product class, presentation, treatment technology, dose or time-temperature specification, moisture, and test result"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per sanitization batch"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_sanitization_records
@@ -2097,14 +2097,14 @@ process_inventory:
           name: "Product-sanitization condensate wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg steam-sanitized pepper."
           amount:
             expression: "Metered condensate discharged rather than recovered; keep separate from product wash and equipment-cleaning wastewater"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "Per kg steam-sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_and_wastewater_records
@@ -2116,14 +2116,14 @@ process_inventory:
           name: "Carbon dioxide, fossil, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Calculate separately from onsite natural gas and LPG; zero for purchased steam and electricity to prevent double counting"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -2135,14 +2135,14 @@ process_inventory:
           name: "Methane to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Calculate separately from each onsite fuel using technology-appropriate CH4 factors"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -2154,14 +2154,14 @@ process_inventory:
           name: "Nitrous oxide to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Calculate separately from each onsite fuel using technology-appropriate N2O factors"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "method_formula"
               collection_protocol_id: cp_combustion_emission_records
@@ -2173,14 +2173,14 @@ process_inventory:
           name: "Water emitted to air during product sanitization"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per kg sanitized pepper."
           amount:
             expression: "Calculate from pepper moisture change and unrecovered steam balance; do not duplicate condensate wastewater"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "Per kg sanitized pepper"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_sanitization_records
@@ -2201,7 +2201,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2227,7 +2227,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2245,7 +2245,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2263,7 +2263,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2281,7 +2281,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2307,7 +2307,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2325,7 +2325,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2343,7 +2343,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per production campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2367,7 +2367,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2385,7 +2385,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2403,7 +2403,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2421,7 +2421,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2439,7 +2439,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2457,7 +2457,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2475,7 +2475,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2493,7 +2493,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2511,7 +2511,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2529,7 +2529,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2547,14 +2547,14 @@ process_inventory:
           name: "Packaged processed *Piper* pepper before storage and final release"
           flow_type: "product"
           property_unit: "Mass / kg net pepper"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per packaging campaign."
           amount:
             expression: "Net pepper mass packed and accepted after filling losses, excluding packaging mass"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per packaging campaign"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_records
@@ -2572,7 +2572,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2590,7 +2590,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2608,7 +2608,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2626,7 +2626,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2644,7 +2644,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2662,7 +2662,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2680,7 +2680,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per packaging campaign and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2704,7 +2704,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg released reference product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2716,13 +2716,13 @@ process_inventory:
           name: "Electricity, facility supply mix"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Source basis — Per storage period and normalized to released product."
           amount:
             expression: "Metered storage, ventilation, lighting, and cooling electricity allocated by occupied mass-time or another disclosed causal driver"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per storage period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2740,7 +2740,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2758,7 +2758,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2776,7 +2776,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2794,7 +2794,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2814,13 +2814,13 @@ process_inventory:
           flow_ref:
             uuid: "99d5d3c5-870f-458f-b492-a610d37c8034"
           property_unit: "Mass / kg"
-          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow."
+          description: "Record this named flow as a separate atomic exchange for the unit process; preserve its declared route, source or disposition and do not aggregate it with another flow. Output measurement — Exactly 1 kg net released pepper at factory gate, excluding packaging mass and carrying every required product and route qualifier."
           amount:
-            expression: "Exactly 1 kg net released pepper at factory gate, excluding packaging mass and carrying every required product and route qualifier"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Reference amount of 1 kg"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -2843,7 +2843,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2861,7 +2861,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2879,7 +2879,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2897,7 +2897,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per reporting period and normalized to released product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -2942,228 +2942,228 @@ dataset_production:
       flow_role: "Received pepper, sampling, rejection, and accepted lots"
       record_type: "lot_record"
       raw_fields: "Scale tickets, supplier lot, route gate, moisture, foreign matter, and inspection"
-      collection_method: "Calibrated weighing and controlled lot records"
+      collection_method: "Calibrated weighing and controlled lot records. Reconcile accepted plus rejected mass to received mass"
       unit: "kg; mass fraction"
       frequency: "Every lot"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every receiving point in scope"
-      aggregation_rule: "Reconcile accepted plus rejected mass to received mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale verification, lot genealogy, and inspection record"
     - protocol_id: cp_energy_carrier_records
       process_id: "hot_air_drying"
       flow_role: "Electricity, steam, hot water, natural gas, LPG, diesel, and biomass"
       record_type: "meter_and_invoice_record"
       raw_fields: "Meter, invoice, tank or cylinder balance, runtime, heating value, and allocation driver"
-      collection_method: "Meter reading and source-document reconciliation"
+      collection_method: "Meter reading and source-document reconciliation. Reconcile process records to facility totals using the declared driver"
       unit: "kWh; MJ; kg; m3"
       frequency: "Every campaign or monthly"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every energy-consuming process in scope"
-      aggregation_rule: "Reconcile process records to facility totals using the declared driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter verification, invoices, and reconciliation worksheet"
     - protocol_id: cp_waste_records
       process_id: "dry_cleaning_and_grading"
       flow_role: "Every solid waste material"
       record_type: "waste_transfer_record"
       raw_fields: "Material identity, container tare and gross mass, destination, receipt, and route"
-      collection_method: "Calibrated weighing and transfer-document review"
+      collection_method: "Calibrated weighing and transfer-document review. Aggregate by material, process, route, and campaign"
       unit: "kg"
       frequency: "Every removal"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every waste-generating process in scope"
-      aggregation_rule: "Aggregate by material, process, route, and campaign"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale verification, transfer receipt, and route record"
     - protocol_id: cp_threshing_records
       process_id: "threshing"
       flow_role: "Spike separation"
       record_type: "batch_record"
       raw_fields: "Input, separated berries, stalks, runtime, and electricity"
-      collection_method: "Batch weighing and meter reading"
+      collection_method: "Batch weighing and meter reading. Close wet-mass balance by batch, then aggregate released mass"
       unit: "kg; h; kWh"
       frequency: "Every batch"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every threshing line in scope"
-      aggregation_rule: "Close wet-mass balance by batch, then aggregate released mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter verification plus batch sheet"
     - protocol_id: cp_dust_emission_records
       process_id: "milling_and_sieving"
       flow_role: "Pepper dust releases"
       record_type: "emission_measurement_record"
       raw_fields: "Capture efficiency, collected dust, stack or room measurement, and operating time"
-      collection_method: "Representative measurement or transparent mass-balance calculation"
+      collection_method: "Representative measurement or transparent mass-balance calculation. Apply measurements only to documented matching operating hours"
       unit: "kg; mg/m3; h"
       frequency: "Each campaign or representative monitored test"
       temporal_coverage: "Representative operating conditions and reporting period"
       site_scope: "Every dust release point in scope"
-      aggregation_rule: "Apply measurements only to documented matching operating hours"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Test report, sampling method, and operating log"
     - protocol_id: cp_wet_pretreatment_records
       process_id: "wet_pretreatment"
       flow_role: "Washing, blanching, and preservative treatment"
       record_type: "batch_record"
       raw_fields: "Pepper mass, water, temperature-time profile, chemical identity and dose, and drains"
-      collection_method: "Batch weighing, metering, and controlled dosing records"
+      collection_method: "Batch weighing, metering, and controlled dosing records. Reconcile water and chemical issues by batch"
       unit: "kg; m3; degC; min"
       frequency: "Every batch"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every wet-pretreatment vessel or line in scope"
-      aggregation_rule: "Reconcile water and chemical issues by batch"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, batch sheet, and chemical issue log"
     - protocol_id: cp_water_and_wastewater_records
       process_id: "white_pepper_retting"
       flow_role: "Water supply and each wastewater stream"
       record_type: "meter_and_sample_record"
       raw_fields: "Inlet meter, effluent meter or tank balance, sample time, concentration, and destination"
-      collection_method: "Metered volume paired with time-matched sampling"
+      collection_method: "Metered volume paired with time-matched sampling. Match sample and volume periods before calculating load"
       unit: "m3; kg/m3"
       frequency: "Every campaign"
       temporal_coverage: "Complete reporting period with matched sampling intervals"
       site_scope: "Every water inlet and discharge point in scope"
-      aggregation_rule: "Match sample and volume periods before calculating load"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter verification, sampling plan, laboratory result, and destination record"
     - protocol_id: cp_chemical_input_records
       process_id: "product_sanitization"
       flow_role: "Every cleaning, pretreatment, and sanitizing chemical"
       record_type: "chemical_issue_record"
       raw_fields: "Product mass, active concentration, safety data sheet, dilution, and issue log"
-      collection_method: "Controlled issue records and dose calculation"
+      collection_method: "Controlled issue records and dose calculation. Calculate active mass separately by chemical and process"
       unit: "kg product; kg active substance"
       frequency: "Every dose"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every chemical-using process in scope"
-      aggregation_rule: "Calculate active mass separately by chemical and process"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Product specification, safety data sheet, and issue log"
     - protocol_id: cp_combustion_emission_records
       process_id: "hot_air_drying"
       flow_role: "On-site fuel combustion"
       record_type: "fuel_and_emission_record"
       raw_fields: "Fuel identity and amount, lower heating value, equipment, factor or test result, and calculation"
-      collection_method: "Metered fuel with source-specific factor or measurement"
+      collection_method: "Metered fuel with source-specific factor or measurement. Calculate separately by fuel, equipment, and pollutant"
       unit: "kg; m3; MJ; kg pollutant"
       frequency: "Every reporting period"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every stationary combustion unit in scope"
-      aggregation_rule: "Calculate separately by fuel, equipment, and pollutant"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Fuel record, factor source or test report, and calculation worksheet"
     - protocol_id: cp_retting_records
       process_id: "white_pepper_retting"
       flow_role: "White-pepper water retting"
       record_type: "batch_record"
       raw_fields: "Berry mass, water fills and changes, vessel volume, duration, temperature, wastewater volume, and sample results"
-      collection_method: "Batch weighing, vessel records, metering, and sampling"
+      collection_method: "Batch weighing, vessel records, metering, and sampling. Keep retting batches separate from non-retting routes"
       unit: "kg; m3; h; degC"
       frequency: "Every retting batch"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every retting vessel and discharge route in scope"
-      aggregation_rule: "Keep retting batches separate from non-retting routes"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Batch sheet, meter verification, and laboratory result"
     - protocol_id: cp_depericarping_records
       process_id: "depericarping"
       flow_role: "Pericarp removal and kernel washing"
       record_type: "batch_record"
       raw_fields: "Input, kernel, pericarp, wash water, electricity, and route technology"
-      collection_method: "Batch weighing and utility metering"
+      collection_method: "Batch weighing and utility metering. Close wet- and dry-matter balances by batch"
       unit: "kg; m3; kWh"
       frequency: "Every batch"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every depericarping line in scope"
-      aggregation_rule: "Close wet- and dry-matter balances by batch"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter verification plus batch sheet"
     - protocol_id: cp_cleaning_grading_records
       process_id: "dry_cleaning_and_grading"
       flow_role: "Dry cleaning, aspiration, grading, and sorting"
       record_type: "lot_record"
       raw_fields: "Input, accepted pepper, each reject, dust, electricity, and equipment setting"
-      collection_method: "Lot weighing, meter reading, and equipment log"
+      collection_method: "Lot weighing, meter reading, and equipment log. Close mass balance by lot or campaign"
       unit: "kg; kWh"
       frequency: "Every lot or campaign"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every cleaning and grading line in scope"
-      aggregation_rule: "Close mass balance by lot or campaign"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter verification plus equipment log"
     - protocol_id: cp_drying_batch_records
       process_id: "hot_air_drying"
       flow_role: "Sun, enclosed-solar, and hot-air drying"
       record_type: "batch_record"
       raw_fields: "Input/output mass and moisture, time, temperature, weather or dryer settings, and each carrier"
-      collection_method: "Paired batch weighing, moisture testing, and operating log"
+      collection_method: "Paired batch weighing, moisture testing, and operating log. Calculate removed water and dry-matter loss separately by route"
       unit: "kg; mass fraction; h; degC; kWh; MJ"
       frequency: "Every batch"
       temporal_coverage: "Complete reporting period and declared season"
       site_scope: "Every drying route and dryer in scope"
-      aggregation_rule: "Calculate removed water and dry-matter loss separately by route"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale, moisture-method, and instrument verification plus batch log"
     - protocol_id: cp_milling_records
       process_id: "milling_and_sieving"
       flow_role: "Crushing, grinding, and sieving"
       record_type: "campaign_record"
       raw_fields: "Feed, accepted fractions, oversize return, dust, rejects, electricity, and settings"
-      collection_method: "Campaign weighing, metering, and equipment log"
+      collection_method: "Campaign weighing, metering, and equipment log. Close mass balance separately by presentation"
       unit: "kg; kWh"
       frequency: "Every campaign and presentation"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every milling and sieving line in scope"
-      aggregation_rule: "Close mass balance separately by presentation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale and meter verification plus equipment log"
     - protocol_id: cp_sanitization_records
       process_id: "product_sanitization"
       flow_role: "Steam, dry heat, irradiation, or other identified treatment"
       record_type: "treatment_batch_record"
       raw_fields: "Technology, input/output mass, time-dose-temperature, utilities, rejects, and certificate"
-      collection_method: "Batch weighing and treatment-controller records"
+      collection_method: "Batch weighing and treatment-controller records. Keep technology routes separate and reconcile treated mass"
       unit: "kg; min; degC; treatment-specific dose; kWh; MJ"
       frequency: "Every batch"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every sanitization technology and line in scope"
-      aggregation_rule: "Keep technology routes separate and reconcile treated mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Treatment certificate, controller record, and scale verification"
     - protocol_id: cp_cleaning_records
       process_id: "equipment_cleaning"
       flow_role: "Dry and wet equipment or room cleaning"
       record_type: "cleaning_event_record"
       raw_fields: "Event, area or equipment, water, chemical, waste, wastewater, and campaign assignment"
-      collection_method: "Controlled cleaning log, metering, and issue records"
+      collection_method: "Controlled cleaning log, metering, and issue records. Normalize through documented campaign linkage"
       unit: "event; m3; kg"
       frequency: "Every event"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every cleaned area and equipment item in scope"
-      aggregation_rule: "Normalize through documented campaign linkage"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Cleaning log, meter verification, and chemical issue record"
     - protocol_id: cp_packaging_records
       process_id: "packaging"
       flow_role: "Filling and every packaging layer"
       record_type: "packaging_issue_record"
       raw_fields: "Net pepper, material identity, issued and returned mass, scrap, counts, and tare"
-      collection_method: "Calibrated weighing and material issue-return records"
+      collection_method: "Calibrated weighing and material issue-return records. Reconcile input to packed product plus scrap and returns"
       unit: "kg; item"
       frequency: "Every format and campaign"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every packaging line and format in scope"
-      aggregation_rule: "Reconcile input to packed product plus scrap and returns"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale verification, packaging specification, and issue-return record"
     - protocol_id: cp_storage_records
       process_id: "finished_goods_storage"
       flow_role: "Finished-goods storage and release"
       record_type: "lot_release_record"
       raw_fields: "Lot receipt, release mass, duration, conditions, losses, and release test"
-      collection_method: "Warehouse lot records and calibrated weighing"
+      collection_method: "Warehouse lot records and calibrated weighing. Reconcile stored, rejected, lost, and released mass"
       unit: "kg; day; degC"
       frequency: "Every lot"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every finished-goods storage location in scope"
-      aggregation_rule: "Reconcile stored, rejected, lost, and released mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Warehouse record, release test, and scale verification"
     - protocol_id: cp_refrigerant_records
       process_id: "finished_goods_storage"
       flow_role: "Each storage refrigerant chemical"
       record_type: "equipment_charge_record"
       raw_fields: "Equipment register, chemical label, opening and closing charge, additions, recovery, and service"
-      collection_method: "Equipment-level refrigerant mass balance"
+      collection_method: "Equipment-level refrigerant mass balance. Close balance separately by equipment and chemical"
       unit: "kg"
       frequency: "At least annually and every service"
       temporal_coverage: "Complete reporting period"
       site_scope: "Every refrigerated storage unit in scope"
-      aggregation_rule: "Close balance separately by equipment and chemical"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Equipment register, service record, and refrigerant invoice"
   calculation_rules:
     - id: calc_normalize_reference
@@ -3232,6 +3232,15 @@ dataset_production:
       output: "Disclosed intentional product mix only"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "All foreground batches"
@@ -3408,19 +3417,19 @@ data_sources:
     used_for: "Fuel-separated CO2, CH4, and N2O calculation structure and factor traceability"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5e919555e6e83226a6ecaafd42996621f88f1b0faf03f835c416a1a3e133129a"
+  source_sha256: "sha256:f2bc991397b302a24ee66a9c9edb0e30e22a24954362137815aeded8d66c2e52"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_8739"
+    - unit_id: "normative_8759"
       family: "system_boundary"
       span:
         start:
-          offset: 8739
-          line: 87
+          offset: 8759
+          line: 89
           column: 1
         end:
-          offset: 12608
-          line: 113
+          offset: 12628
+          line: 115
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground starts at receipt of the declared pepper material state and ends when packaged processed pepper is released at the factory gate. Receiving, separation, wet-route steps, drying, dry cleaning and grading, size reduction, sanitization, equipment cleaning, packaging, finished-goods storage, on-site utilities, direct emissions, wastes, and wastewater are included when they occur. Cultivation, supplier processing, purchased energy, purchased materials, treatment of exported waste, and inbound transport require upstream datasets but are not silently absorbed into foreground measurements.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Physical state, product class, species or cultivar, moisture, cleanliness, supplier processing, packaging, location, and time of the pepper material received at the reporting facility |\n| starting_condition_role | Foreground gate input whose upstream cultivation, preprocessing, and inbound transport are represented by linked supplier or secondary datasets |\n| product_classification_scope | Processed *Piper* pepper associated with CPC 3.0 code 23921; classification is mapping context and does not replace product and route qualifiers |\n| recursive_input_rule | If already processed pepper in this same category is received for cleaning, milling, sanitization, repacking, or storage, record it once as `same_category_processed_pepper_input`, link its upstream dataset, and model only the additional foreground operations; do not recursively reconstruct or double count its earlier processing |\n| upstream_dataset_requirement | A geographically, temporally, technologically, product-class-, presentation-, moisture-, and route-matched dataset is required for each received pepper material, energy carrier, water supply, chemical, and packaging material |\n| disclosure | Disclose gate vector, supplier starting state, excluded operations, allocation, cut-offs, route shares, mass and moisture balance, energy carriers, wastewater destination, direct emissions, packaging, refrigerants, and data gaps |\n\n### Normative system-boundary rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_route_gate` | All foreground records | Apply the product and route selection gate before aggregation; mutually exclusive product classes, presentations, wet treatments, depericarping routes, and drying routes shall not be averaged implicitly. | `codex-cxs-326-2017`; `ipc-pepper-standard-2015`; `fao-gi-control-plan-2009` |\n| `sb_required_operations` | Unit-process coverage | Include every listed required process and every conditional process whose gate condition is met; document a zero or not-applicable result rather than deleting an occurring route. | `ipc-pepper-standard-2015`; `fao-spice-quality-assurance` |\n| `sb_recursive_input` | Same-category processed pepper input | Link the upstream processed-pepper dataset and model only added foreground conversion; prevent recursion and double counting. | `eu-pef-method-2021` |\n| `sb_upstream_linkage` | Purchased inputs and exported treatments | Link upstream datasets for received pepper, utilities, chemicals, packaging, inbound transport, and treatment of wastes or wastewater outside the site. | `eu-pef-method-2021` |\n| `sb_factory_gate` | Reference product | End the foreground after final release and storage at the reporting facility; exclude outbound distribution, retail, use, and end-of-life unless a broader study adds them transparently. | `eu-pef-method-2021` |\n| `sb_atomic_flows` | All inventory exchanges | Use one row per identified carrier, material, chemical, packaging material, waste stream, wastewater stream, refrigerant, and elementary emission; grouped placeholders do not conform. | `fao-spice-quality-assurance`; `ipcc-stationary-combustion-2006` |\n\n"
       headings:
@@ -3439,12 +3448,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 8739
-              line: 87
+              offset: 8759
+              line: 89
               column: 1
             end:
-              offset: 8760
-              line: 87
+              offset: 8780
+              line: 89
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -3459,16 +3468,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_139356"
+    - unit_id: "normative_142293"
       family: "allocation"
       span:
         start:
-          offset: 139356
-          line: 2397
+          offset: 142293
+          line: 2571
           column: 1
         end:
-          offset: 141183
-          line: 2409
+          offset: 144120
+          line: 2583
           column: 1
       markdown: "## 7. Allocation Rules\n\n| rule_id | Priority | Rule | Required disclosure | source_ids |\n| --- | --- | --- | --- | --- |\n| `alloc_avoid_by_subdivision` | 1 | Avoid allocation by separating product class, presentation, wet route, depericarping route, drying route, sanitization route, and packaging-format records. | Subprocess split, meters or causal records, and lot links | `eu-pef-method-2021` |\n| `alloc_route_specific_records` | 2 | Do not allocate or average across mutually exclusive route-gate values; calculate an intentional mix only from independently modelled routes and disclosed production weights. | Gate values, route outputs, weights, period, and calculation | `codex-cxs-326-2017`; `ipc-pepper-standard-2015` |\n| `alloc_residue_classification` | 3 | Treat removed stalks, pericarp, dust, off-grade pepper, and rejected product as waste unless sale, specification, and a receiving market demonstrate a co-product. | Classification basis, destination, revenue or specification, and mass | `eu-pef-method-2021` |\n| `alloc_physical_relationship` | 4 | When subdivision is impossible and a causal physical relationship exists, allocate shared inputs by the measured driver, such as pepper dry matter, equipment runtime, occupied mass-time, or treated volume. | Driver, measurements, formula, and sensitivity | `eu-pef-method-2021` |\n| `alloc_economic_fallback` | 5 | Use economic allocation only when no defensible physical relationship exists; use a representative price period and test price sensitivity. | Prices, currency, period, source, shares, and sensitivity | `eu-pef-method-2021` |\n\nNo avoided-burden credit is allowed inside the foreground inventory without an explicitly declared consequential study. Exported waste treatment and any substitution claim shall remain separate linked modelling choices.\n\n"
       headings:
@@ -3487,12 +3496,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 139356
-              line: 2397
+              offset: 142293
+              line: 2571
               column: 1
             end:
-              offset: 139378
-              line: 2397
+              offset: 142315
+              line: 2571
               column: 23
           text: "## 7. Allocation Rules"
           depth: 2
@@ -3507,16 +3516,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_155200"
+    - unit_id: "normative_159151"
       family: "validation"
       span:
         start:
-          offset: 155200
-          line: 2463
+          offset: 159151
+          line: 2638
           column: 1
         end:
-          offset: 159083
-          line: 2484
+          offset: 163034
+          line: 2659
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `val_identity_gate` | Product identity and route selection | Error: Every required gate has one declared value and the dataset scope matches CPC 3.0 23921 processed *Piper* pepper. | `un-cpc-v3`; `codex-cxs-326-2017` |\n| `val_reference_flow` | Reference product object | Error: `processed_pepper_reference_output` is exactly 1 kg net product with UUID `99d5d3c5-870f-458f-b492-a610d37c8034`, Product flow, and Mass; packaging is excluded. | `un-cpc-v3` |\n| `val_no_implicit_averaging` | Mutually exclusive routes and forms | Error: Product classes, presentations, wet treatments, depericarping, drying, sanitization, and packaging formats are separate or combined only with disclosed route datasets and weights. | `codex-cxs-326-2017`; `ipc-pepper-standard-2015` |\n| `val_process_gate` | Required and conditional processes | Error: All required processes and every triggered conditional process are present; map tokens are only `required` or `conditional`. | `ipc-pepper-standard-2015`; `fao-spice-quality-assurance` |\n| `val_atomic_flows` | Atomic inventory | Error: Every actual carrier, material, chemical, packaging material, waste, wastewater, refrigerant, and elementary emission has its own flow card; no grouped placeholder is used. | `fao-spice-quality-assurance`; `ipcc-stationary-combustion-2006` |\n| `val_only_reference_uuid` | UUID ownership | Error: The reference product flow is the only flow card with a UUID; all other flow UUIDs remain blank for author mapping. | `un-cpc-v3` |\n| `val_mass_moisture_balance` | Wet- and dry-matter closure | Error: Process input, product, waste, and moisture records support reviewed wet-mass and dry-matter balances, with deviations explained. | `fao-spice-quality-assurance`; `codex-cxs-326-2017` |\n| `val_final_moisture` | Released-product moisture | Error: Final moisture is measured by a declared method and meets the declared applicable grade or buyer specification. | `codex-cxs-326-2017`; `ipc-pepper-standard-2015` |\n| `val_energy_separation` | Energy carrier identity | Error: Electricity, steam, hot water, natural gas, LPG, diesel, biomass, and any other actual carrier are separate and route-specific. | `eu-pef-method-2021` |\n| `val_wastewater` | Wet-route wastewater | Error: Every wet-process and cleaning wastewater stream has separate volume, destination, and matched pollutant results when tested. | `azman-retting-water-2020`; `fao-spice-quality-assurance` |\n| `val_combustion_emissions` | Fuel emissions | Error: Each used on-site fuel has separate CO2, CH4, and N2O measurement or transparent fuel-specific calculation. | `ipcc-stationary-combustion-2006` |\n| `val_packaging` | Package layers and scrap | Error: Every actual primary, secondary, and tertiary packaging material and its scrap is recorded separately and mass-reconciled. | `fao-spice-quality-assurance` |\n| `val_refrigerants` | Refrigerant identity and loss | Error: Each actual refrigerant chemical has separate addition and air-emission cards with an equipment-level charge balance; ambient storage records zero and not applicable. | `eu-pef-method-2021` |\n| `val_allocation` | Allocation hierarchy | Error: Subdivision is attempted first; any remaining physical or economic allocation has complete driver, formula, source, and sensitivity disclosure. | `eu-pef-method-2021` |\n| `val_temporal_completeness` | Period reconciliation | Error: Input, output, utility, waste, wastewater, emission, packaging, and storage records cover the same representative production period. | `eu-pef-method-2021` |\n| `val_source_closure` | Evidence traceability | Error: Every external method or number resolves to a listed Data Sources entry; each reasoned estimate is labelled with rationale, range, sensitivity, and provisional status. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -3535,12 +3544,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 155200
-              line: 2463
+              offset: 159151
+              line: 2638
               column: 1
             end:
-              offset: 155222
-              line: 2463
+              offset: 159173
+              line: 2638
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -3559,428 +3568,428 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 8762
-          line: 89
+          offset: 8782
+          line: 91
           column: 1
         end:
-          offset: 9364
-          line: 89
+          offset: 9384
+          line: 91
           column: 603
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_route_gate"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 10968
-          line: 106
+          offset: 10988
+          line: 108
           column: 1
         end:
-          offset: 11297
-          line: 106
+          offset: 11317
+          line: 108
           column: 330
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_required_operations"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 11298
-          line: 107
+          offset: 11318
+          line: 109
           column: 1
         end:
-          offset: 11591
-          line: 107
+          offset: 11611
+          line: 109
           column: 294
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 11592
-          line: 108
+          offset: 11612
+          line: 110
           column: 1
         end:
-          offset: 11806
-          line: 108
+          offset: 11826
+          line: 110
           column: 215
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_upstream_linkage"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 11807
-          line: 109
+          offset: 11827
+          line: 111
           column: 1
         end:
-          offset: 12052
-          line: 109
+          offset: 12072
+          line: 111
           column: 246
     - pointer: "/system_boundary/rules/5"
       rule_id: "sb_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 12053
-          line: 110
+          offset: 12073
+          line: 112
           column: 1
         end:
-          offset: 12305
-          line: 110
+          offset: 12325
+          line: 112
           column: 253
     - pointer: "/system_boundary/rules/6"
       rule_id: "sb_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 12306
-          line: 111
+          offset: 12326
+          line: 113
           column: 1
         end:
-          offset: 12606
-          line: 111
+          offset: 12626
+          line: 113
           column: 301
     - pointer: "/allocation_rules/0"
       rule_id: "alloc_avoid_by_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 139477
-          line: 2401
+          offset: 142414
+          line: 2575
           column: 1
         end:
-          offset: 139754
-          line: 2401
+          offset: 142691
+          line: 2575
           column: 278
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_route_specific_records"
       identity_kind: "explicit"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 139755
-          line: 2402
+          offset: 142692
+          line: 2576
           column: 1
         end:
-          offset: 140084
-          line: 2402
+          offset: 143021
+          line: 2576
           column: 330
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_residue_classification"
       identity_kind: "explicit"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 140085
-          line: 2403
+          offset: 143022
+          line: 2577
           column: 1
         end:
-          offset: 140383
-          line: 2403
+          offset: 143320
+          line: 2577
           column: 299
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 140384
-          line: 2404
+          offset: 143321
+          line: 2578
           column: 1
         end:
-          offset: 140701
-          line: 2404
+          offset: 143638
+          line: 2578
           column: 318
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_economic_fallback"
       identity_kind: "explicit"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 140702
-          line: 2405
+          offset: 143639
+          line: 2579
           column: 1
         end:
-          offset: 140960
-          line: 2405
+          offset: 143897
+          line: 2579
           column: 259
     - pointer: "/allocation_rules/5"
       rule_id: "allocation_rule_6"
       identity_kind: "snapshot_local"
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 140962
-          line: 2407
+          offset: 143899
+          line: 2581
           column: 1
         end:
-          offset: 141181
-          line: 2407
+          offset: 144118
+          line: 2581
           column: 220
     - pointer: "/validation_rules/0"
       rule_id: "val_identity_gate"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 155295
-          line: 2467
+          offset: 159246
+          line: 2642
           column: 1
         end:
-          offset: 155515
-          line: 2467
+          offset: 159466
+          line: 2642
           column: 221
     - pointer: "/validation_rules/1"
       rule_id: "val_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 155516
-          line: 2468
+          offset: 159467
+          line: 2643
           column: 1
         end:
-          offset: 155751
-          line: 2468
+          offset: 159702
+          line: 2643
           column: 236
     - pointer: "/validation_rules/2"
       rule_id: "val_no_implicit_averaging"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 155752
-          line: 2469
+          offset: 159703
+          line: 2644
           column: 1
         end:
-          offset: 156061
-          line: 2469
+          offset: 160012
+          line: 2644
           column: 310
     - pointer: "/validation_rules/3"
       rule_id: "val_process_gate"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 156062
-          line: 2470
+          offset: 160013
+          line: 2645
           column: 1
         end:
-          offset: 156315
-          line: 2470
+          offset: 160266
+          line: 2645
           column: 254
     - pointer: "/validation_rules/4"
       rule_id: "val_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 156316
-          line: 2471
+          offset: 160267
+          line: 2646
           column: 1
         end:
-          offset: 156606
-          line: 2471
+          offset: 160557
+          line: 2646
           column: 291
     - pointer: "/validation_rules/5"
       rule_id: "val_only_reference_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 156607
-          line: 2472
+          offset: 160558
+          line: 2647
           column: 1
         end:
-          offset: 156792
-          line: 2472
+          offset: 160743
+          line: 2647
           column: 186
     - pointer: "/validation_rules/6"
       rule_id: "val_mass_moisture_balance"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 156793
-          line: 2473
+          offset: 160744
+          line: 2648
           column: 1
         end:
-          offset: 157047
-          line: 2473
+          offset: 160998
+          line: 2648
           column: 255
     - pointer: "/validation_rules/7"
       rule_id: "val_final_moisture"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 157048
-          line: 2474
+          offset: 160999
+          line: 2649
           column: 1
         end:
-          offset: 157272
-          line: 2474
+          offset: 161223
+          line: 2649
           column: 225
     - pointer: "/validation_rules/8"
       rule_id: "val_energy_separation"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 157273
-          line: 2475
+          offset: 161224
+          line: 2650
           column: 1
         end:
-          offset: 157486
-          line: 2475
+          offset: 161437
+          line: 2650
           column: 214
     - pointer: "/validation_rules/9"
       rule_id: "val_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 157487
-          line: 2476
+          offset: 161438
+          line: 2651
           column: 1
         end:
-          offset: 157725
-          line: 2476
+          offset: 161676
+          line: 2651
           column: 239
     - pointer: "/validation_rules/10"
       rule_id: "val_combustion_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 157726
-          line: 2477
+          offset: 161677
+          line: 2652
           column: 1
         end:
-          offset: 157926
-          line: 2477
+          offset: 161877
+          line: 2652
           column: 201
     - pointer: "/validation_rules/11"
       rule_id: "val_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 157927
-          line: 2478
+          offset: 161878
+          line: 2653
           column: 1
         end:
-          offset: 158137
-          line: 2478
+          offset: 162088
+          line: 2653
           column: 211
     - pointer: "/validation_rules/12"
       rule_id: "val_refrigerants"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 158138
-          line: 2479
+          offset: 162089
+          line: 2654
           column: 1
         end:
-          offset: 158391
-          line: 2479
+          offset: 162342
+          line: 2654
           column: 254
     - pointer: "/validation_rules/13"
       rule_id: "val_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 158392
-          line: 2480
+          offset: 162343
+          line: 2655
           column: 1
         end:
-          offset: 158611
-          line: 2480
+          offset: 162562
+          line: 2655
           column: 220
     - pointer: "/validation_rules/14"
       rule_id: "val_temporal_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 158612
-          line: 2481
+          offset: 162563
+          line: 2656
           column: 1
         end:
-          offset: 158832
-          line: 2481
+          offset: 162783
+          line: 2656
           column: 221
     - pointer: "/validation_rules/15"
       rule_id: "val_source_closure"
       identity_kind: "explicit"
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 158833
-          line: 2482
+          offset: 162784
+          line: 2657
           column: 1
         end:
-          offset: 159081
-          line: 2482
+          offset: 163032
+          line: 2657
           column: 249
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 8739
-          line: 87
+          offset: 8759
+          line: 89
           column: 1
         end:
-          offset: 8760
-          line: 87
+          offset: 8780
+          line: 89
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_8739"
+      unit_id: "normative_8759"
       source_span:
         start:
-          offset: 9392
-          line: 93
+          offset: 9412
+          line: 95
           column: 1
         end:
-          offset: 10858
-          line: 100
+          offset: 10878
+          line: 102
           column: 246
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_139356"
+      unit_id: "normative_142293"
       source_span:
         start:
-          offset: 139356
-          line: 2397
+          offset: 142293
+          line: 2571
           column: 1
         end:
-          offset: 139378
-          line: 2397
+          offset: 142315
+          line: 2571
           column: 23
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_155200"
+      unit_id: "normative_159151"
       source_span:
         start:
-          offset: 155200
-          line: 2463
+          offset: 159151
+          line: 2638
           column: 1
         end:
-          offset: 155222
-          line: 2463
+          offset: 159173
+          line: 2638
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -3989,5 +3998,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5e919555e6e83226a6ecaafd42996621f88f1b0faf03f835c416a1a3e133129a"
-  generated_content_sha256: "sha256:8ada519844fbdd7fb5dde8f2c30c96398438e4bfac1376f1b4b44830ddd60e1d"
+    sha256: "sha256:f2bc991397b302a24ee66a9c9edb0e30e22a24954362137815aeded8d66c2e52"
+  generated_content_sha256: "sha256:f50963118850b46a4d02b9a7d6f94b7d4cd0adc924149f7acd1d3c257d868e84"

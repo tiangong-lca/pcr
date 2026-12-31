@@ -37,11 +37,11 @@ The Tiangong reference identity is verified by exact English and Chinese `baseNa
 | How much | 1,000 kg net cured stemmed/stripped tobacco leaves, excluding packaging. |
 | How well | Declared tobacco class/type, cultivar when known, origin, crop year, curing method and location, grade, incoming and final moisture basis, stem-content specification, strip-size specification when used, package configuration, and conformance basis. |
 | How long or cycle | One released stemming/redrying production lot at the facility gate; no use duration or aging period is assigned. |
-| reference_flow_link | `rf_cured_stemmed_stripped_tobacco_leaves` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net product |
+| Reference amount | 1000 |
 | Reference product flow | Cured stemmed/stripped tobacco leaves `57a438c1-b4d5-427a-8240-3aacf6c56025` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The Tiangong reference identity is verified by exact English and Chinese `baseNa
 | Required qualifiers | tobacco class and type; cultivar or trade designation when known; country and region of origin; crop year; curing method and curing location; incoming leaf grade and moisture basis; final moisture specification and measured result; final stem-content specification and measured result; strip-size specification when used; package configuration; net product mass; production lot; facility geography; temporal coverage; upstream curing dataset reference |
 
 When constructing a foreground data package, every item in `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, product description, or an equivalent data-package field. Missing required qualifiers make the reference flow incomplete.
+
+Product and gate — `rf_cured_stemmed_stripped_tobacco_leaves`
+
+Quantity basis — 1,000 kg net product
 
 ## 4. Measurement and Unit Rules
 
@@ -106,12 +110,14 @@ This candidate PCR contains no quantity-range blocks. Each amount is produced fr
 
 The received lot is cured leaf tobacco whose main stems or midribs have not yet been removed.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cured unstemmed tobacco leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh every accepted receipt lot and record moisture, grade, origin, crop year, curing route, and upstream dataset.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_leaf_receipts`
@@ -121,13 +127,15 @@ The received lot is cured leaf tobacco whose main stems or midribs have not yet 
 
 Record only water sprayed or otherwise supplied to condition the tobacco before threshing.
 
+Source basis — per kg conditioned cured leaf output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: Meter or weigh water supplied to each represented lot; do not create a default wastewater output when the water is absorbed by the tobacco.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned cured leaf output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `usepa-2006-tobacco-processing`
@@ -136,13 +144,15 @@ Record only water sprayed or otherwise supplied to condition the tobacco before 
 
 Record purchased steam only when it crosses the process boundary for conditioning.
 
+Source basis — per kg conditioned cured leaf output.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ
 - Amount rule: Use the steam meter or calculate energy from measured condensate or steam mass and documented thermodynamic state.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conditioned cured leaf output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `usepa-2006-tobacco-processing`
@@ -151,13 +161,15 @@ Record purchased steam only when it crosses the process boundary for conditionin
 
 Record electricity for unloading, opening, conveying, conditioning, inspection, and associated dust control.
 
+Source basis — per kg conditioned cured leaf output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: Use submetered electricity or reconcile facility electricity to equipment operating time with a documented allocation driver.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned cured leaf output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `wise-reaves-1997`
@@ -174,13 +186,15 @@ Record electricity for unloading, opening, conveying, conditioning, inspection, 
 
 Conditioned leaf is the measured output transferred to mechanical threshing or stemming.
 
+Source basis — per kg conditioned cured leaf output.
+
 - Selected flow: Conditioned cured tobacco leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh or mass-balance the transfer and record moisture immediately before threshing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned cured leaf output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `wise-reaves-1997`
@@ -191,13 +205,15 @@ Conditioned leaf is the measured output transferred to mechanical threshing or s
 
 Record off-grade, damaged, mold-affected, wet, or otherwise rejected leaf separately from saleable material.
 
+Source basis — per kg received cured unstemmed leaf.
+
 - Selected flow: Waste rejected cured tobacco leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh each rejected lot or container and record its reason and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg received cured unstemmed leaf
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_leaf_receipts`
 - Sources: `usda-7cfr-leaf-tobacco`
@@ -206,13 +222,15 @@ Record off-grade, damaged, mold-affected, wet, or otherwise rejected leaf separa
 
 Record stones removed from tobacco without combining them with other foreign matter.
 
+Source basis — per kg received cured unstemmed leaf.
+
 - Selected flow: Waste stones from tobacco receiving
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh collected stones by lot or reporting period and retain destination records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg received cured unstemmed leaf
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_leaf_receipts`
 - Sources: `wise-reaves-1997`; `usda-7cfr-leaf-tobacco`
@@ -221,13 +239,15 @@ Record stones removed from tobacco without combining them with other foreign mat
 
 Record this exchange only when wet cleaning generates a discharge; conditioning mist absorbed by tobacco is not wastewater.
 
+Source basis — per kg conditioned cured leaf output.
+
 - Selected flow: Wastewater from tobacco-conditioning equipment cleaning
 - Flow property / unit: Mass / kg
 - Amount rule: Meter the discharge or calculate it from measured cleaning-water input and separately measured retained or evaporated water.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conditioned cured leaf output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_records`
 - Sources: `usepa-2006-tobacco-processing`
@@ -244,13 +264,15 @@ Record this exchange only when wet cleaning generates a discharge; conditioning 
 
 Record the measured conditioned-leaf transfer into the threshing line.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Conditioned cured tobacco leaves
 - Flow property / unit: Mass / kg
 - Amount rule: Use the transfer scale and correct for opening and closing line stock.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `wise-reaves-1997`
@@ -259,13 +281,15 @@ Record the measured conditioned-leaf transfer into the threshing line.
 
 Record electricity for threshers, conveyors, air separators, screens, fans, and dust collection.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a line submeter or reconciled equipment load and operating hours for the represented lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `wise-reaves-1997`
@@ -282,13 +306,15 @@ Record electricity for threshers, conveyors, air separators, screens, fans, and 
 
 Separated lamina is the main product transferred to redrying.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Cured tobacco leaf strips
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the lamina stream and measure moisture at the redryer feed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -297,13 +323,15 @@ Separated lamina is the main product transferred to redrying.
 
 Record removed main stems or midribs as a co-product only when they leave for beneficial use; otherwise reclassify the same physical stream as waste with its destination.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Separated cured tobacco stems
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the separated stem stream and record moisture, purchaser or treatment destination, and revenue when economic allocation is assessed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -312,13 +340,15 @@ Record removed main stems or midribs as a co-product only when they leave for be
 
 Record screened undersize lamina as a co-product only when it meets a declared saleable specification.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Cured tobacco strip scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh saleable strip scrap separately from dust and waste and record moisture, specification, and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `usda-7cfr-leaf-tobacco`; `wise-reaves-1997`
@@ -329,13 +359,15 @@ Record screened undersize lamina as a co-product only when it meets a declared s
 
 Record dust removed by baghouses or other dust collectors separately from saleable strip scrap.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Waste collected tobacco dust
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh removed dust or reconcile collector-container mass and record its destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_separation_records`
 - Sources: `usepa-2006-tobacco-processing`
@@ -346,13 +378,15 @@ Record dust removed by baghouses or other dust collectors separately from saleab
 
 Record uncaptured fine particulate emissions when monitoring or an applicable factor supports the exchange.
 
+Source basis — per kg separated tobacco lamina output.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured concentration and exhaust flow or an explicitly cited equipment- and control-specific factor applied to collected activity data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg separated tobacco lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
 - Sources: `usepa-2006-tobacco-processing`
@@ -367,13 +401,15 @@ Record uncaptured fine particulate emissions when monitoring or an applicable fa
 
 Record the lamina mass and moisture entering the redryer.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Cured tobacco leaf strips
 - Flow property / unit: Mass / kg
 - Amount rule: Use the redryer feed scale and representative moisture sampling.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `wise-reaves-1997`
@@ -382,13 +418,15 @@ Record the lamina mass and moisture entering the redryer.
 
 Record electricity for the redryer, fans, conveyors, controls, cooling, and moisture equilibration.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a line submeter or reconciled equipment load and operating hours.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `wise-reaves-1997`
@@ -397,13 +435,15 @@ Record electricity for the redryer, fans, conveyors, controls, cooling, and mois
 
 Activate this card only when purchased steam supplies redrying heat.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ
 - Amount rule: Calculate heat from metered steam mass and documented inlet and condensate state.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `wise-reaves-1997`
@@ -412,13 +452,15 @@ Activate this card only when purchased steam supplies redrying heat.
 
 Activate this card only when natural gas is combusted onsite for redrying heat.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Meter gas volume or mass and calculate energy with the supplier heating value and declared basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `zhu-2025-curing-emissions`
@@ -427,13 +469,15 @@ Activate this card only when natural gas is combusted onsite for redrying heat.
 
 Activate this card only when biomass pellets are combusted onsite for redrying heat.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Biomass fuel pellets
 - Flow property / unit: Energy / MJ
 - Amount rule: Weigh fuel and calculate energy using lot-specific moisture and lower heating value.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `zhu-2025-curing-emissions`
@@ -442,13 +486,15 @@ Activate this card only when biomass pellets are combusted onsite for redrying h
 
 Activate this card only when coal is combusted onsite for redrying heat.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Coal
 - Flow property / unit: Energy / MJ
 - Amount rule: Weigh fuel and calculate energy using the lot-specific lower heating value and moisture or ash basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `fao-rwedp-32`; `zhu-2025-curing-emissions`
@@ -465,13 +511,15 @@ Activate this card only when coal is combusted onsite for redrying heat.
 
 Record redried lamina after cooling or equilibration and before packing.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Redried cured tobacco leaf strips
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh output and record final moisture, residual stem content, strip-size result, and release status.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `wise-reaves-1997`; `usda-7cfr-leaf-tobacco`
@@ -484,13 +532,15 @@ Record redried lamina after cooling or equilibration and before packing.
 
 Calculate evaporated water from moisture-corrected material balances; do not report it as wastewater.
 
+Source basis — per kg redried conforming lamina output.
+
 - Selected flow: Water, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from measured inlet and outlet wet mass and moisture, corrected for stock and other water additions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg redried conforming lamina output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_redrying_records`
 - Sources: `fao-rwedp-32`
@@ -499,12 +549,14 @@ Calculate evaporated water from moisture-corrected material balances; do not rep
 
 Record fossil carbon dioxide separately for each combusted fossil fuel inventory.
 
+Source basis — per MJ onsite fossil fuel input.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use stack measurement or a fuel-specific factor applied to collected fuel quantity and heating-value basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite fossil fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -514,12 +566,14 @@ Record fossil carbon dioxide separately for each combusted fossil fuel inventory
 
 Record biogenic carbon dioxide separately when biomass fuel is combusted onsite.
 
+Source basis — per MJ onsite biomass fuel input.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use stack measurement or a biomass-fuel-specific factor applied to collected fuel quantity.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite biomass fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -529,12 +583,14 @@ Record biogenic carbon dioxide separately when biomass fuel is combusted onsite.
 
 Record sulfur dioxide only for fuels and operating periods for which it is emitted.
 
+Source basis — per MJ onsite fuel input.
+
 - Selected flow: Sulfur dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use stack measurement or a fuel-sulfur-specific factor applied to collected fuel records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -544,12 +600,14 @@ Record sulfur dioxide only for fuels and operating periods for which it is emitt
 
 Record nitrogen monoxide as its own elementary exchange.
 
+Source basis — per MJ onsite fuel input.
+
 - Selected flow: Nitrogen monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured concentration and exhaust flow or a fuel- and technology-specific factor applied to collected activity data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -559,12 +617,14 @@ Record nitrogen monoxide as its own elementary exchange.
 
 Record nitrogen dioxide separately from nitrogen monoxide.
 
+Source basis — per MJ onsite fuel input.
+
 - Selected flow: Nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured concentration and exhaust flow or a fuel- and technology-specific factor applied to collected activity data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -574,12 +634,14 @@ Record nitrogen dioxide separately from nitrogen monoxide.
 
 Record fine particulate emissions separately from collected baghouse dust.
 
+Source basis — per MJ onsite fuel input.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured concentration and exhaust flow or a fuel- and control-specific factor applied to collected activity data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per MJ onsite fuel input
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -595,12 +657,14 @@ Record fine particulate emissions separately from collected baghouse dust.
 
 Record the released redried lamina entering the packing line.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Redried cured tobacco leaf strips
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh the packing-line input and correct for opening and closing line stock.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -610,12 +674,14 @@ Record the released redried lamina entering the packing line.
 
 Record electricity for conveying, pressing, weighing, sealing, labelling, and attributable storage handling.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: Use a packaging-line submeter or reconciled equipment load and operating hours.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -625,12 +691,14 @@ Record electricity for conveying, pressing, weighing, sealing, labelling, and at
 
 Record corrugated boxes only when they are part of the declared package.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated fibreboard packaging box
 - Flow property / unit: Mass / kg
 - Amount rule: Multiply used box count by verified item mass and reconcile packaging stock.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_records`
@@ -640,12 +708,14 @@ Record corrugated boxes only when they are part of the declared package.
 
 Record the polyethylene liner separately when used.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene packaging liner
 - Flow property / unit: Mass / kg
 - Amount rule: Multiply used liner count by verified item mass and reconcile packaging stock.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_records`
@@ -655,12 +725,14 @@ Record the polyethylene liner separately when used.
 
 Record steel strap separately when used to secure the package.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Steel packaging strap
 - Flow property / unit: Mass / kg
-- Amount rule: Weigh used strap or calculate from measured length and supplier mass per unit length.
+- Amount rule: Weigh used strap or calculate from measured length and supplier linear mass density.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_records`
@@ -678,12 +750,14 @@ Record steel strap separately when used to secure the package.
 
 This is the only UUID-bearing inventory row and must use the verified Tiangong reference identity.
 
+Output measurement — Fixed normalization output of 1,000 kg net conforming product; measure gross packed mass and packaging mass separately. Source basis — 1,000 kg net cured stemmed/stripped tobacco leaves.
+
 - Selected flow: Cured stemmed/stripped tobacco leaves `57a438c1-b4d5-427a-8240-3aacf6c56025`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed normalization output of 1,000 kg net conforming product; measure gross packed mass and packaging mass separately.
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net cured stemmed/stripped tobacco leaves
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc3-25010`; `usda-7cfr-leaf-tobacco`
@@ -694,12 +768,14 @@ This is the only UUID-bearing inventory row and must use the verified Tiangong r
 
 Record rejected boxes and fibreboard offcuts separately.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste corrugated fibreboard packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh fibreboard waste and record recovery or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -709,12 +785,14 @@ Record rejected boxes and fibreboard offcuts separately.
 
 Record rejected liners and polyethylene offcuts separately.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh polyethylene waste and record recovery or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -724,12 +802,14 @@ Record rejected liners and polyethylene offcuts separately.
 
 Record rejected or trimmed steel strap separately.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste steel packaging strap
 - Flow property / unit: Mass / kg
 - Amount rule: Weigh steel strap waste and record recovery or treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -753,12 +833,12 @@ Record rejected or trimmed steel strap separately.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_leaf_receipts` | `leaf_receiving_conditioning` | Received leaf, rejects, and stones | Weighbridge, lot, supplier, grade, and inspection records | lot_id; supplier; origin; crop_year; tobacco_type; cultivar; curing_method; curing_location; upstream_dataset; gross_mass; tare_mass; moisture; grade; reject_mass; reject_reason; stone_mass | Calibrated scale plus documented representative sampling and visual inspection | kg; mass % | Every receipt lot | Full represented production period | Every supplying lot accepted by the represented facility | Sum net mass and rejected mass; mass-weight moisture; retain lot identity and stock change | Calibration certificate; weigh ticket; supplier document; grade certificate; sampling plan; inspection record |
-| `cp_conditioning_records` | `leaf_receiving_conditioning` | Conditioned leaf, water, steam, electricity, and cleaning wastewater | Line scales, water/steam/electricity meters, equipment logs, and cleaning records | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; water_input; steam_mass; steam_state; electricity; cleaning_water; wastewater; opening_stock; closing_stock | Calibrated transfer scales and utility meters; documented balance only where direct measurement is unavailable | kg; kWh; MJ; mass % | Each lot, shift, and utility meter period | Full represented production period | All receiving and conditioning equipment serving the product | Stock-correct material transfer; reconcile utilities to represented operating hours; keep absorbed mist separate from cleaning discharge | Calibration record; meter record; batch log; steam calculation; cleaning log; water-balance worksheet |
-| `cp_separation_records` | `threshing_separation` | Lamina, stems, strip scrap, dust, and electricity | Transfer scales, line logs, collector records, sales and waste records | lot_id; input_mass; input_moisture; lamina_mass; lamina_moisture; stem_mass; stem_moisture; strip_scrap_mass; dust_mass; destination; revenue; electricity; opening_stock; closing_stock | Calibrated scales, line submeter, collector-container weighing, and dispatch reconciliation | kg; kWh; mass %; currency | Each lot or shift | Full represented production period | Every threshing, separation, screening, and dust-control line | Reconcile stock-correct inputs and all physical outputs before allocation; sum outputs by destination | Calibration record; line log; laboratory result; collector record; sale ticket; waste manifest; stock reconciliation |
-| `cp_redrying_records` | `redrying_cooling` | Lamina, utilities, fuel, final moisture, and evaporated water | Feed/output scales, moisture tests, meters, fuel invoices, fuel analyses, and redryer logs | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; electricity; steam_mass; steam_state; fuel_type; fuel_quantity; heating_value; heating_value_basis; operating_hours; opening_stock; closing_stock | Calibrated scales and meters; representative moisture sampling; fuel stock reconciliation | kg; kWh; MJ; mass % | Each lot and utility/fuel reporting period | Full represented production period | Every redryer and cooling/equilibration unit | Calculate energy from each fuel separately; calculate evaporated water from moisture-corrected balance; never average fuel routes | Calibration record; moisture method; meter record; invoice; fuel analysis; operating log; stock and mass-balance worksheet |
-| `cp_air_emissions` | `threshing_separation`; `redrying_cooling` | Substance-specific direct air emissions | Stack or workplace monitoring, exhaust-flow, fuel, permit, and factor records | emission_point; substance_id; concentration; exhaust_flow; temperature; pressure; duration; fuel_type; fuel_quantity; factor; factor_source; control_device | Direct measurement preferred; otherwise an applicable fuel-, equipment-, and control-specific factor applied to collected activity data | kg; mg/m3; m3/s; MJ | Each monitoring event and reporting period | Full represented operating period | Every included direct emission point | Calculate mass by substance and point; do not combine NO with NO2 or emitted particulate with collected dust | Calibration and laboratory report; monitoring plan; permit return; factor source; calculation worksheet; control-device log |
-| `cp_packing_records` | `packing_storage_release` | Net product, packaging components, packaging waste, and electricity | Packing batch, scale, bill-of-material, purchase, stock, and waste records | batch_id; product_input; net_product_output; gross_packed_mass; box_count; box_mass; liner_count; liner_mass; strap_length; strap_mass; packaging_waste_mass; electricity; opening_stock; closing_stock | Calibrated product scale plus item mass verification and stock reconciliation | kg; item count; m; kWh | Each packing batch | Full represented production period | Every line and package used for the reference product | Reconcile net product separately from packaging; convert item counts or length with verified item factors | Scale calibration; package specification; supplier record; invoice; batch log; waste ticket; stock reconciliation |
+| `cp_leaf_receipts` | `leaf_receiving_conditioning` | Received leaf, rejects, and stones | Weighbridge, lot, supplier, grade, and inspection records | lot_id; supplier; origin; crop_year; tobacco_type; cultivar; curing_method; curing_location; upstream_dataset; gross_mass; tare_mass; moisture; grade; reject_mass; reject_reason; stone_mass | Calibrated scale plus documented representative sampling and visual inspection. Sum net mass and rejected mass; mass-weight moisture; retain lot identity and stock change | kg; mass % | Every receipt lot | Full represented production period | Every supplying lot accepted by the represented facility | per 1000 kg reference flow | Calibration certificate; weigh ticket; supplier document; grade certificate; sampling plan; inspection record |
+| `cp_conditioning_records` | `leaf_receiving_conditioning` | Conditioned leaf, water, steam, electricity, and cleaning wastewater | Line scales, water/steam/electricity meters, equipment logs, and cleaning records | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; water_input; steam_mass; steam_state; electricity; cleaning_water; wastewater; opening_stock; closing_stock | Calibrated transfer scales and utility meters; documented balance only where direct measurement is unavailable. Stock-correct material transfer; reconcile utilities to represented operating hours; keep absorbed mist separate from cleaning discharge | kg; kWh; MJ; mass % | Each lot, shift, and utility meter period | Full represented production period | All receiving and conditioning equipment serving the product | per 1000 kg reference flow | Calibration record; meter record; batch log; steam calculation; cleaning log; water-balance worksheet |
+| `cp_separation_records` | `threshing_separation` | Lamina, stems, strip scrap, dust, and electricity | Transfer scales, line logs, collector records, sales and waste records | lot_id; input_mass; input_moisture; lamina_mass; lamina_moisture; stem_mass; stem_moisture; strip_scrap_mass; dust_mass; destination; revenue; electricity; opening_stock; closing_stock | Calibrated scales, line submeter, collector-container weighing, and dispatch reconciliation. Reconcile stock-correct inputs and all physical outputs before allocation; sum outputs by destination | kg; kWh; mass %; currency | Each lot or shift | Full represented production period | Every threshing, separation, screening, and dust-control line | per 1000 kg reference flow | Calibration record; line log; laboratory result; collector record; sale ticket; waste manifest; stock reconciliation |
+| `cp_redrying_records` | `redrying_cooling` | Lamina, utilities, fuel, final moisture, and evaporated water | Feed/output scales, moisture tests, meters, fuel invoices, fuel analyses, and redryer logs | lot_id; inlet_mass; inlet_moisture; outlet_mass; outlet_moisture; electricity; steam_mass; steam_state; fuel_type; fuel_quantity; heating_value; heating_value_basis; operating_hours; opening_stock; closing_stock | Calibrated scales and meters; representative moisture sampling; fuel stock reconciliation. Calculate energy from each fuel separately; calculate evaporated water from moisture-corrected balance; never average fuel routes | kg; kWh; MJ; mass % | Each lot and utility/fuel reporting period | Full represented production period | Every redryer and cooling/equilibration unit | per 1000 kg reference flow | Calibration record; moisture method; meter record; invoice; fuel analysis; operating log; stock and mass-balance worksheet |
+| `cp_air_emissions` | `threshing_separation`; `redrying_cooling` | Substance-specific direct air emissions | Stack or workplace monitoring, exhaust-flow, fuel, permit, and factor records | emission_point; substance_id; concentration; exhaust_flow; temperature; pressure; duration; fuel_type; fuel_quantity; factor; factor_source; control_device | Direct measurement preferred; otherwise an applicable fuel-, equipment-, and control-specific factor applied to collected activity data. Calculate mass by substance and point; do not combine NO with NO2 or emitted particulate with collected dust | kg; mg/m3; m3/s; MJ | Each monitoring event and reporting period | Full represented operating period | Every included direct emission point | per 1000 kg reference flow | Calibration and laboratory report; monitoring plan; permit return; factor source; calculation worksheet; control-device log |
+| `cp_packing_records` | `packing_storage_release` | Net product, packaging components, packaging waste, and electricity | Packing batch, scale, bill-of-material, purchase, stock, and waste records | batch_id; product_input; net_product_output; gross_packed_mass; box_count; box_mass; liner_count; liner_mass; strap_length; strap_mass; packaging_waste_mass; electricity; opening_stock; closing_stock | Calibrated product scale plus item mass verification and stock reconciliation. Reconcile net product separately from packaging; convert item counts or length with verified item factors | kg; item count; m; kWh | Each packing batch | Full represented production period | Every line and package used for the reference product | per 1000 kg reference flow | Scale calibration; package specification; supplier record; invoice; batch log; waste ticket; stock reconciliation |
 
 ### Calculation Rules
 
@@ -770,6 +850,7 @@ Record rejected or trimmed steel strap separately.
 | `calc_fuel_energy` | Each onsite fuel | fuel energy = measured fuel quantity × declared heating value on a consistent basis | fuel quantity; heating value; moisture or ash basis; lower/higher heating-value basis | MJ by fuel | `zhu-2025-curing-emissions` |
 | `calc_direct_emission` | Each emitted substance | emitted mass = measured concentration × standardized exhaust flow × operating duration, or collected activity × an applicable documented factor | concentration; exhaust flow; temperature; pressure; time; or activity and factor | kg of one substance | `zhu-2025-curing-emissions` |
 | `calc_allocation_fraction` | Residual allocation | allocation fraction for output i = selected driver for output i / sum of the driver across all co-products in the same period | dry mass or net revenue by output; shared burden | allocated burden and allocation fraction by output | `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

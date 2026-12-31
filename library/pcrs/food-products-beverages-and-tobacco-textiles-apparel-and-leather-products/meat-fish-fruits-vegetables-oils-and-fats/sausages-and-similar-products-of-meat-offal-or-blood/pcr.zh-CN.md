@@ -33,11 +33,13 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格可食产品，不含每种包装材料。 |
 | How well | 符合锁定产品规格、配方版本、过程控制放行准则及最终温度或货架稳定条件。 |
 | How long or cycle | 一个放行生产批次；披露截至厂门放行的储存时长。 |
-| reference_flow_link | 参考数量仅赋予 `packaging_cold_storage_release` 中一个具体最终产品输出行；其他最终产品行均不适用。 |
+| reference_flow_link | `final_product_pork_fresh_chilled` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 香肠及类似肉制品、内脏或血制品 `d4e41d5c-a905-4fb7-ad9d-8f442be1f833` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 精确产品形态；每项动物源配方组分的动物物种及骨骼肌肉或已命名器官或血液身份；精确质量配方及版本；顺序化处理路线；肠衣物种或肠衣聚合物或精确香肠形状成形方法；适用时的处理时间、温度、湿度、气流及烟熏施用；放行状态及储存温度；精确包装组成；净合格质量；共产品、不合格品、废物、废水和排放去向 |
 
 构建前景数据包时，每项必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。宽泛的 Tiangong 参考流只提供类别身份，不允许多形态、多物种、多配方或多状态平均。`un-cpc-3-2025`、`eu-pef-2021-2279`、`codex-cxs-192-1995`
+
+产品及交付条件　参考数量仅赋予 `packaging_cold_storage_release` 中一个具体最终产品输出行；其他最终产品行均不适用。
 
 ## 4. 计量与单位规则
 
@@ -127,7 +131,7 @@ Pork skeletal meat 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -145,7 +149,7 @@ Beef skeletal meat 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -163,7 +167,7 @@ Chicken skeletal meat 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -181,7 +185,7 @@ Turkey skeletal meat 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -199,7 +203,7 @@ Sheep skeletal meat 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -217,7 +221,7 @@ Goat skeletal meat 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -235,7 +239,7 @@ Pig liver 在本过程中作为一项原子输入交换记录；其不得代替�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -253,7 +257,7 @@ Cattle liver 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -271,7 +275,7 @@ Chicken liver 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -289,7 +293,7 @@ Pig heart 在本过程中作为一项原子输入交换记录；其不得代替�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -307,7 +311,7 @@ Cattle heart 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -325,7 +329,7 @@ Pig kidney 在本过程中作为一项原子输入交换记录；其不得代替
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -343,7 +347,7 @@ Cattle kidney 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -361,7 +365,7 @@ Pig blood 在本过程中作为一项原子输入交换记录；其不得代替�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -379,7 +383,7 @@ Cattle blood 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -397,7 +401,7 @@ Pork backfat 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -415,7 +419,7 @@ Cattle adipose fat 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_material_mass`
@@ -433,7 +437,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -451,7 +455,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -469,7 +473,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -487,7 +491,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -515,7 +519,7 @@ Pork skeletal meat receiving reject 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -533,7 +537,7 @@ Beef skeletal meat receiving reject 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -551,7 +555,7 @@ Chicken skeletal meat receiving reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -569,7 +573,7 @@ Turkey skeletal meat receiving reject 在本过程中作为一项原子输出交
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -587,7 +591,7 @@ Pig liver receiving reject 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -605,7 +609,7 @@ Cattle liver receiving reject 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -623,7 +627,7 @@ Pig blood receiving reject 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -641,7 +645,7 @@ Cattle blood receiving reject 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -659,7 +663,7 @@ Pork backfat receiving reject 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -677,7 +681,7 @@ Cattle adipose fat receiving reject 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -695,7 +699,7 @@ Low-density polyethylene inbound liner waste 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -713,7 +717,7 @@ Corrugated fibreboard inbound carton waste 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -731,7 +735,7 @@ Wooden inbound pallet waste 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -751,7 +755,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -769,7 +773,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -787,7 +791,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -813,7 +817,7 @@ Potable formulation water 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -831,7 +835,7 @@ Potable ice 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -849,7 +853,7 @@ Sodium chloride 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -867,7 +871,7 @@ Sucrose 在本过程中作为一项原子输入交换记录；其不得代替任
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -885,7 +889,7 @@ Dextrose 在本过程中作为一项原子输入交换记录；其不得代替�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -903,7 +907,7 @@ Potato starch 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -921,7 +925,7 @@ Soy protein isolate 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -939,7 +943,7 @@ Skim milk powder 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -957,7 +961,7 @@ Porcine gelatin 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -975,7 +979,7 @@ Black pepper powder 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -993,7 +997,7 @@ Paprika powder 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1011,7 +1015,7 @@ Garlic powder 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1029,7 +1033,7 @@ Nutmeg powder 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1047,7 +1051,7 @@ Coriander seed powder 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1065,7 +1069,7 @@ Sodium nitrite 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1083,7 +1087,7 @@ Potassium nitrate 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1101,7 +1105,7 @@ Sodium ascorbate 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1119,7 +1123,7 @@ Sodium erythorbate 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1137,7 +1141,7 @@ Sodium tripolyphosphate 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1155,7 +1159,7 @@ Sodium lactate 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -1173,7 +1177,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -1191,7 +1195,7 @@ Compressed air 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_utility_volume`
@@ -1217,7 +1221,7 @@ Pork fresh sausage batter 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1235,7 +1239,7 @@ Beef cooked sausage batter 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1253,7 +1257,7 @@ Pork fermented sausage batter 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1271,7 +1275,7 @@ Pig blood pudding batter 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1289,7 +1293,7 @@ Cattle blood pudding batter 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1307,7 +1311,7 @@ Pork liver sausage batter 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1325,7 +1329,7 @@ Beef heart sausage batter 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1343,7 +1347,7 @@ Pork kidney sausage batter 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1361,7 +1365,7 @@ Chicken galantine sausage mixture 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1379,7 +1383,7 @@ Beef meat paste sausage mixture 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1397,7 +1401,7 @@ Pork pâté sausage mixture 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1415,7 +1419,7 @@ Pork rillettes sausage mixture 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1435,7 +1439,7 @@ Pork skeletal meat comminution loss 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1453,7 +1457,7 @@ Beef skeletal meat comminution loss 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1471,7 +1475,7 @@ Chicken skeletal meat comminution loss 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1489,7 +1493,7 @@ Turkey skeletal meat comminution loss 在本过程中作为一项原子输出交
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1507,7 +1511,7 @@ Sheep skeletal meat comminution loss 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1525,7 +1529,7 @@ Goat skeletal meat comminution loss 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1543,7 +1547,7 @@ Pig liver comminution loss 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1561,7 +1565,7 @@ Cattle liver comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1579,7 +1583,7 @@ Chicken liver comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1597,7 +1601,7 @@ Pig heart comminution loss 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1615,7 +1619,7 @@ Cattle heart comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1633,7 +1637,7 @@ Pig kidney comminution loss 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1651,7 +1655,7 @@ Cattle kidney comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1669,7 +1673,7 @@ Pig blood comminution loss 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1687,7 +1691,7 @@ Cattle blood comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1705,7 +1709,7 @@ Pork backfat comminution loss 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1723,7 +1727,7 @@ Cattle adipose fat comminution loss 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1741,7 +1745,7 @@ Sodium chloride spill 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1759,7 +1763,7 @@ Potato starch spill 在本过程中作为一项原子输出交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1777,7 +1781,7 @@ Black pepper powder spill 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1795,7 +1799,7 @@ Paprika powder spill 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1813,7 +1817,7 @@ Garlic powder spill 在本过程中作为一项原子输出交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -1831,7 +1835,7 @@ Mixer washout wastewater 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -1851,7 +1855,7 @@ Potato starch dust to air 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -1869,7 +1873,7 @@ Black pepper dust to air 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -1887,7 +1891,7 @@ Paprika dust to air 在本过程中作为一项原子输出交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -1913,7 +1917,7 @@ Pork fresh sausage batter 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1931,7 +1935,7 @@ Beef cooked sausage batter 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1949,7 +1953,7 @@ Pork fermented sausage batter 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1967,7 +1971,7 @@ Pig blood pudding batter 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -1985,7 +1989,7 @@ Cattle blood pudding batter 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2003,7 +2007,7 @@ Pork liver sausage batter 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2021,7 +2025,7 @@ Beef heart sausage batter 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2039,7 +2043,7 @@ Pork kidney sausage batter 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2057,7 +2061,7 @@ Chicken galantine sausage mixture 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2075,7 +2079,7 @@ Beef meat paste sausage mixture 在本过程中作为一项原子输入交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2093,7 +2097,7 @@ Pork pâté sausage mixture 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2111,7 +2115,7 @@ Pork rillettes sausage mixture 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2129,7 +2133,7 @@ Natural hog casing 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2147,7 +2151,7 @@ Natural sheep casing 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2165,7 +2169,7 @@ Natural cattle casing 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2183,7 +2187,7 @@ Collagen casing 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2201,7 +2205,7 @@ Cellulose casing 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2219,7 +2223,7 @@ Polyamide synthetic casing 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_casing_mass`
@@ -2237,7 +2241,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -2255,7 +2259,7 @@ Potable process water 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_mass`
@@ -2281,7 +2285,7 @@ Raw pork fresh sausage links 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2299,7 +2303,7 @@ Raw beef cooked-sausage links 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2317,7 +2321,7 @@ Raw pork fermented-sausage links 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2335,7 +2339,7 @@ Filled pig blood pudding 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2353,7 +2357,7 @@ Filled cattle blood pudding 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2371,7 +2375,7 @@ Filled pork liver sausage 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2389,7 +2393,7 @@ Filled beef heart sausage 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2407,7 +2411,7 @@ Filled pork kidney sausage 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2425,7 +2429,7 @@ Chicken galantine in casing 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2443,7 +2447,7 @@ Beef meat paste in casing 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2461,7 +2465,7 @@ Pork pâté in casing 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2479,7 +2483,7 @@ Pork rillettes in casing 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2499,7 +2503,7 @@ Natural hog casing trim waste 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2517,7 +2521,7 @@ Natural sheep casing trim waste 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2535,7 +2539,7 @@ Natural cattle casing trim waste 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2553,7 +2557,7 @@ Collagen casing trim waste 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2571,7 +2575,7 @@ Cellulose casing trim waste 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2589,7 +2593,7 @@ Polyamide synthetic casing trim waste 在本过程中作为一项原子输出交
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2607,7 +2611,7 @@ Raw pork fresh sausage links forming reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2625,7 +2629,7 @@ Raw beef cooked-sausage links forming reject 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2643,7 +2647,7 @@ Raw pork fermented-sausage links forming reject 在本过程中作为一项原�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2661,7 +2665,7 @@ Filled pig blood pudding forming reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2679,7 +2683,7 @@ Filled cattle blood pudding forming reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2697,7 +2701,7 @@ Filled pork liver sausage forming reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2715,7 +2719,7 @@ Filled beef heart sausage forming reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2733,7 +2737,7 @@ Filled pork kidney sausage forming reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2751,7 +2755,7 @@ Chicken galantine in casing forming reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2769,7 +2773,7 @@ Beef meat paste in casing forming reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2787,7 +2791,7 @@ Pork pâté in casing forming reject 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2805,7 +2809,7 @@ Pork rillettes in casing forming reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -2823,7 +2827,7 @@ Filling-machine washout wastewater 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -2851,7 +2855,7 @@ Raw pork fermented-sausage links 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2869,7 +2873,7 @@ Raw beef cooked-sausage links 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2887,7 +2891,7 @@ Filled pork liver sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2905,7 +2909,7 @@ Filled beef heart sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2923,7 +2927,7 @@ Filled pork kidney sausage 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -2941,7 +2945,7 @@ Potable curing water 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -2959,7 +2963,7 @@ Sodium chloride 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -2977,7 +2981,7 @@ Sodium nitrite 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -2995,7 +2999,7 @@ Potassium nitrate 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -3013,7 +3017,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -3031,7 +3035,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3049,7 +3053,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3067,7 +3071,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3093,7 +3097,7 @@ Cured pork fermented-sausage links 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3111,7 +3115,7 @@ Cured beef cooked-sausage links 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3129,7 +3133,7 @@ Cured pork liver sausage 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3147,7 +3151,7 @@ Cured beef heart sausage 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3165,7 +3169,7 @@ Cured pork kidney sausage 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3185,7 +3189,7 @@ Cured pork fermented-sausage links curing reject 在本过程中作为一项原�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3203,7 +3207,7 @@ Cured beef cooked-sausage links curing reject 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3221,7 +3225,7 @@ Cured pork liver sausage curing reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3239,7 +3243,7 @@ Cured beef heart sausage curing reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3257,7 +3261,7 @@ Cured pork kidney sausage curing reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3275,7 +3279,7 @@ Spent sodium-chloride curing brine 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -3295,7 +3299,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3313,7 +3317,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3331,7 +3335,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3357,7 +3361,7 @@ Cured pork fermented-sausage links 在本过程中作为一项原子输入交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3375,7 +3379,7 @@ Raw pork fermented-sausage links 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3393,7 +3397,7 @@ Lactiplantibacillus plantarum starter culture 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -3411,7 +3415,7 @@ Pediococcus pentosaceus starter culture 在本过程中作为一项原子输入�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -3429,7 +3433,7 @@ Dextrose 在本过程中作为一项原子输入交换记录；其不得代替�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -3447,7 +3451,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -3465,7 +3469,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3483,7 +3487,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3501,7 +3505,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3527,7 +3531,7 @@ Fermented pork sausage links 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3547,7 +3551,7 @@ Fermentation-rejected pork sausage 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3567,7 +3571,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3585,7 +3589,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3603,7 +3607,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3629,7 +3633,7 @@ Fermented pork sausage links 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3647,7 +3651,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -3665,7 +3669,7 @@ Purchased steam 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -3683,7 +3687,7 @@ Purchased hot water 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -3701,7 +3705,7 @@ Onsite-generated steam 在本过程中作为一项原子输入交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -3719,7 +3723,7 @@ Onsite-generated hot water 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -3737,7 +3741,7 @@ Natural gas 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -3755,7 +3759,7 @@ Diesel fuel 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -3773,7 +3777,7 @@ Liquefied petroleum gas 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -3791,7 +3795,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3809,7 +3813,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3827,7 +3831,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3853,7 +3857,7 @@ Fermented dried pork sausage 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -3873,7 +3877,7 @@ Drying-rejected pork sausage 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -3893,7 +3897,7 @@ Water vapour to air 在本过程中作为一项原子输出交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -3911,7 +3915,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3929,7 +3933,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3947,7 +3951,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -3965,7 +3969,7 @@ Fossil carbon dioxide to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -3983,7 +3987,7 @@ Nitrogen oxides (NOx) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4001,7 +4005,7 @@ Sulfur oxides (SOx) to air 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4019,7 +4023,7 @@ Particulate matter, ≤2.5 µm, to air 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4037,7 +4041,7 @@ Carbon monoxide to air 在本过程中作为一项原子输出交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4063,7 +4067,7 @@ Cured pork fermented-sausage links 在本过程中作为一项原子输入交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4081,7 +4085,7 @@ Fermented pork sausage links 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4099,7 +4103,7 @@ Raw beef cooked-sausage links 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4117,7 +4121,7 @@ Beech wood chips 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -4135,7 +4139,7 @@ Oak wood sawdust 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -4153,7 +4157,7 @@ Beech wood smoke condensate 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recipe_component_mass`
@@ -4171,7 +4175,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -4189,7 +4193,7 @@ Purchased steam 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -4207,7 +4211,7 @@ Onsite-generated steam 在本过程中作为一项原子输入交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -4233,7 +4237,7 @@ Smoked pork sausage links 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4251,7 +4255,7 @@ Smoked beef sausage links 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4271,7 +4275,7 @@ Beech wood ash 在本过程中作为一项原子输出交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -4289,7 +4293,7 @@ Oak wood ash 在本过程中作为一项原子输出交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -4307,7 +4311,7 @@ Spent smoke filter 在本过程中作为一项原子输出交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -4327,7 +4331,7 @@ Particulate matter, ≤2.5 µm, to air 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4345,7 +4349,7 @@ Non-methane volatile organic carbon to air 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4363,7 +4367,7 @@ Carbon monoxide to air 在本过程中作为一项原子输出交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4381,7 +4385,7 @@ Nitrogen oxides (NOx) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -4407,7 +4411,7 @@ Raw pork fresh sausage links 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4425,7 +4429,7 @@ Raw beef cooked-sausage links 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4443,7 +4447,7 @@ Filled pig blood pudding 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4461,7 +4465,7 @@ Filled cattle blood pudding 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4479,7 +4483,7 @@ Filled pork liver sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4497,7 +4501,7 @@ Filled beef heart sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4515,7 +4519,7 @@ Filled pork kidney sausage 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4533,7 +4537,7 @@ Chicken galantine in casing 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4551,7 +4555,7 @@ Beef meat paste in casing 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4569,7 +4573,7 @@ Pork pâté in casing 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4587,7 +4591,7 @@ Pork rillettes in casing 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4605,7 +4609,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -4623,7 +4627,7 @@ Purchased steam 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -4641,7 +4645,7 @@ Purchased hot water 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -4659,7 +4663,7 @@ Onsite-generated steam 在本过程中作为一项原子输入交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -4677,7 +4681,7 @@ Onsite-generated hot water 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -4695,7 +4699,7 @@ Natural gas 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -4713,7 +4717,7 @@ Diesel fuel 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -4731,7 +4735,7 @@ Liquefied petroleum gas 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -4749,7 +4753,7 @@ Potable cooking water 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_mass`
@@ -4767,7 +4771,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -4785,7 +4789,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -4803,7 +4807,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -4829,7 +4833,7 @@ Cooked pork sausage links 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4847,7 +4851,7 @@ Cooked beef sausage links 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4865,7 +4869,7 @@ Cooked pig blood pudding 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4883,7 +4887,7 @@ Cooked cattle blood pudding 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4901,7 +4905,7 @@ Cooked pork liver sausage 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4919,7 +4923,7 @@ Cooked beef heart sausage 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4937,7 +4941,7 @@ Cooked pork kidney sausage 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4955,7 +4959,7 @@ Cooked chicken galantine in casing 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4973,7 +4977,7 @@ Cooked beef meat paste in casing 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -4991,7 +4995,7 @@ Cooked pork pâté in casing 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5009,7 +5013,7 @@ Cooked pork rillettes in casing 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5029,7 +5033,7 @@ Cooked pork sausage links thermal reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5047,7 +5051,7 @@ Cooked beef sausage links thermal reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5065,7 +5069,7 @@ Cooked pig blood pudding thermal reject 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5083,7 +5087,7 @@ Cooked cattle blood pudding thermal reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5101,7 +5105,7 @@ Cooked pork liver sausage thermal reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5119,7 +5123,7 @@ Cooked beef heart sausage thermal reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5137,7 +5141,7 @@ Cooked pork kidney sausage thermal reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5155,7 +5159,7 @@ Cooked chicken galantine in casing thermal reject 在本过程中作为一项原
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5173,7 +5177,7 @@ Cooked beef meat paste in casing thermal reject 在本过程中作为一项原�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5191,7 +5195,7 @@ Cooked pork pâté in casing thermal reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5209,7 +5213,7 @@ Cooked pork rillettes in casing thermal reject 在本过程中作为一项原子
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -5227,7 +5231,7 @@ Meat-cooking condensate wastewater 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -5247,7 +5251,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5265,7 +5269,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5283,7 +5287,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5301,7 +5305,7 @@ Fossil carbon dioxide to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -5319,7 +5323,7 @@ Nitrogen oxides (NOx) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -5337,7 +5341,7 @@ Sulfur oxides (SOx) to air 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -5355,7 +5359,7 @@ Particulate matter, ≤2.5 µm, to air 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -5373,7 +5377,7 @@ Carbon monoxide to air 在本过程中作为一项原子输出交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -5399,7 +5403,7 @@ Raw pork fresh sausage links 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5417,7 +5421,7 @@ Cooked pork sausage links 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5435,7 +5439,7 @@ Cooked beef sausage links 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5453,7 +5457,7 @@ Fermented dried pork sausage 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5471,7 +5475,7 @@ Smoked pork sausage links 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5489,7 +5493,7 @@ Smoked beef sausage links 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5507,7 +5511,7 @@ Cooked pig blood pudding 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5525,7 +5529,7 @@ Cooked cattle blood pudding 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5543,7 +5547,7 @@ Cooked pork liver sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5561,7 +5565,7 @@ Cooked beef heart sausage 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5579,7 +5583,7 @@ Cooked pork kidney sausage 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5597,7 +5601,7 @@ Cooked chicken galantine in casing 在本过程中作为一项原子输入交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5615,7 +5619,7 @@ Cooked beef meat paste in casing 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5633,7 +5637,7 @@ Cooked pork pâté in casing 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5651,7 +5655,7 @@ Cooked pork rillettes in casing 在本过程中作为一项原子输入交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_intermediate_product_mass`
@@ -5669,7 +5673,7 @@ Low-density polyethylene film 在本过程中作为一项原子输入交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5687,7 +5691,7 @@ Polyamide film 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5705,7 +5709,7 @@ Polypropylene tray 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5723,7 +5727,7 @@ Polyethylene terephthalate tray 在本过程中作为一项原子输入交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5741,7 +5745,7 @@ Corrugated fibreboard carton 在本过程中作为一项原子输入交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5759,7 +5763,7 @@ Tinplate steel can 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5777,7 +5781,7 @@ Aluminium foil pouch 在本过程中作为一项原子输入交换记录；其�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5795,7 +5799,7 @@ Paper label 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5813,7 +5817,7 @@ Wooden pallet 在本过程中作为一项原子输入交换记录；其不得代
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_material_mass`
@@ -5831,7 +5835,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -5849,7 +5853,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -5867,7 +5871,7 @@ Ammonia (R717) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5885,7 +5889,7 @@ Carbon dioxide (R744) refrigerant makeup 在本过程中作为一项原子输入
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5903,7 +5907,7 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -5922,14 +5926,18 @@ Propane (R290) refrigerant makeup 在本过程中作为一项原子输入交换�
 
 ###### 放行冷藏猪肉鲜香肠（`final_product_pork_fresh_chilled`）
 
-Pork fresh sausage, chilled 在本过程中作为一项原子输出交换记录；其不得代替任何其他物料、载体、废物或排放。
+冷藏鲜猪肉香肠作为单独产出记录，不得代替其他物料、载体、废物或排放。
+
+计量依据　记录该交换针对锁定批次跨越本过程边界的前景实测数量。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
 
 - 选定流：Pork fresh sausage, chilled
 - 流属性/单位：Mass / kg
-- 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -5947,7 +5955,7 @@ Pork fresh sausage, frozen 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -5965,7 +5973,7 @@ Pork cooked sausage, chilled 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -5983,7 +5991,7 @@ Pork cooked sausage, frozen 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6001,7 +6009,7 @@ Beef cooked sausage, chilled 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6019,7 +6027,7 @@ Beef cooked sausage, frozen 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6037,7 +6045,7 @@ Pork fermented dried sausage, shelf-stable 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6055,7 +6063,7 @@ Pork smoked sausage, chilled 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6073,7 +6081,7 @@ Beef smoked sausage, chilled 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6091,7 +6099,7 @@ Pig blood pudding, chilled 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6109,7 +6117,7 @@ Pig blood pudding, frozen 在本过程中作为一项原子输出交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6127,7 +6135,7 @@ Cattle blood pudding, chilled 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6145,7 +6153,7 @@ Pork liver sausage, chilled 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6163,7 +6171,7 @@ Pork liver sausage, frozen 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6181,7 +6189,7 @@ Beef heart sausage, chilled 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6199,7 +6207,7 @@ Pork kidney sausage, chilled 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6217,7 +6225,7 @@ Chicken galantine in casing, chilled 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6235,7 +6243,7 @@ Beef meat paste in casing, chilled 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6253,7 +6261,7 @@ Pork pâté in casing, chilled 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6271,7 +6279,7 @@ Pork rillettes in casing, chilled 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_mass`
@@ -6291,7 +6299,7 @@ Pork fresh sausage, chilled release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6309,7 +6317,7 @@ Pork fresh sausage, frozen release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6327,7 +6335,7 @@ Pork cooked sausage, chilled release reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6345,7 +6353,7 @@ Pork cooked sausage, frozen release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6363,7 +6371,7 @@ Beef cooked sausage, chilled release reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6381,7 +6389,7 @@ Beef cooked sausage, frozen release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6399,7 +6407,7 @@ Pork fermented dried sausage, shelf-stable release reject 在本过程中作为�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6417,7 +6425,7 @@ Pork smoked sausage, chilled release reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6435,7 +6443,7 @@ Beef smoked sausage, chilled release reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6453,7 +6461,7 @@ Pig blood pudding, chilled release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6471,7 +6479,7 @@ Pig blood pudding, frozen release reject 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6489,7 +6497,7 @@ Cattle blood pudding, chilled release reject 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6507,7 +6515,7 @@ Pork liver sausage, chilled release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6525,7 +6533,7 @@ Pork liver sausage, frozen release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6543,7 +6551,7 @@ Beef heart sausage, chilled release reject 在本过程中作为一项原子输�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6561,7 +6569,7 @@ Pork kidney sausage, chilled release reject 在本过程中作为一项原子输
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6579,7 +6587,7 @@ Chicken galantine in casing, chilled release reject 在本过程中作为一项�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6597,7 +6605,7 @@ Beef meat paste in casing, chilled release reject 在本过程中作为一项原
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6615,7 +6623,7 @@ Pork pâté in casing, chilled release reject 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6633,7 +6641,7 @@ Pork rillettes in casing, chilled release reject 在本过程中作为一项原�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6651,7 +6659,7 @@ Low-density polyethylene film packaging scrap 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6669,7 +6677,7 @@ Polyamide film packaging scrap 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6687,7 +6695,7 @@ Polypropylene tray packaging scrap 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6705,7 +6713,7 @@ Polyethylene terephthalate tray packaging scrap 在本过程中作为一项原�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6723,7 +6731,7 @@ Corrugated fibreboard carton packaging scrap 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6741,7 +6749,7 @@ Tinplate steel can packaging scrap 在本过程中作为一项原子输出交换
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6759,7 +6767,7 @@ Aluminium foil pouch packaging scrap 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6777,7 +6785,7 @@ Paper label packaging scrap 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6795,7 +6803,7 @@ Wooden pallet packaging scrap 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -6815,7 +6823,7 @@ Ammonia (R717) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -6833,7 +6841,7 @@ Carbon dioxide (R744) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -6851,7 +6859,7 @@ Propane (R290) to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_reconciliation`
@@ -6877,7 +6885,7 @@ Potable cleaning water 在本过程中作为一项原子输入交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_water_mass`
@@ -6895,7 +6903,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -6913,7 +6921,7 @@ Purchased steam 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -6931,7 +6939,7 @@ Purchased hot water 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_purchased_heat`
@@ -6949,7 +6957,7 @@ Onsite-generated steam 在本过程中作为一项原子输入交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -6967,7 +6975,7 @@ Onsite-generated hot water 在本过程中作为一项原子输入交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
@@ -6985,7 +6993,7 @@ Natural gas 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7003,7 +7011,7 @@ Diesel fuel 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7021,7 +7029,7 @@ Liquefied petroleum gas 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7039,7 +7047,7 @@ Sodium hydroxide 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_mass`
@@ -7057,7 +7065,7 @@ Nitric acid 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_mass`
@@ -7075,7 +7083,7 @@ Phosphoric acid 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_mass`
@@ -7093,7 +7101,7 @@ Peracetic acid 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_mass`
@@ -7111,7 +7119,7 @@ Sodium hypochlorite 在本过程中作为一项原子输入交换记录；其不
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_chemical_mass`
@@ -7139,7 +7147,7 @@ High-strength sausage-processing cleaning wastewater 在本过程中作为一项
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7157,7 +7165,7 @@ Low-strength final-rinse wastewater 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7175,7 +7183,7 @@ Pork sausage meat floor residue 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7193,7 +7201,7 @@ Beef sausage meat floor residue 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7211,7 +7219,7 @@ Pig blood product floor residue 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7229,7 +7237,7 @@ Pork liver product floor residue 在本过程中作为一项原子输出交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7247,7 +7255,7 @@ Chicken galantine floor residue 在本过程中作为一项原子输出交换记
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7265,7 +7273,7 @@ Spent sodium hydroxide cleaning solution 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7283,7 +7291,7 @@ Spent nitric acid cleaning solution 在本过程中作为一项原子输出交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7301,7 +7309,7 @@ Spent phosphoric acid cleaning solution 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7319,7 +7327,7 @@ Spent peracetic acid sanitising solution 在本过程中作为一项原子输出
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7337,7 +7345,7 @@ Spent sodium hypochlorite sanitising solution 在本过程中作为一项原子�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7365,7 +7373,7 @@ Natural gas 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7383,7 +7391,7 @@ Diesel fuel 在本过程中作为一项原子输入交换记录；其不得代�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7401,7 +7409,7 @@ Liquefied petroleum gas 在本过程中作为一项原子输入交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_inventory`
@@ -7419,7 +7427,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -7437,7 +7445,7 @@ Boiler feedwater 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water_mass`
@@ -7458,13 +7466,15 @@ Boiler feedwater 在本过程中作为一项原子输入交换记录；其不得
 
 Onsite-generated steam 在本过程中作为一项原子输出交换记录；其不得代替任何其他物料、载体、废物或排放。
 
+原始记录基准　每个可归属于锁定产品批次的场内供热实测批次。
+
 - 选定流：Onsite-generated steam
 - 流属性/单位：Energy / MJ
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个可归属于锁定产品批次的场内供热实测批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
 - 来源：`eu-pef-2021-2279`、`jrc-sa-bref-2024`
@@ -7476,13 +7486,15 @@ Onsite-generated steam 在本过程中作为一项原子输出交换记录；其
 
 Onsite-generated hot water 在本过程中作为一项原子输出交换记录；其不得代替任何其他物料、载体、废物或排放。
 
+原始记录基准　每个可归属于锁定产品批次的场内供热实测批次。
+
 - 选定流：Onsite-generated hot water
 - 流属性/单位：Energy / MJ
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每个可归属于锁定产品批次的场内供热实测批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_heat_output`
 - 来源：`eu-pef-2021-2279`、`jrc-sa-bref-2024`
@@ -7501,7 +7513,7 @@ Boiler blowdown wastewater 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7519,7 +7531,7 @@ Spent ion-exchange resin 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7539,7 +7551,7 @@ Fossil carbon dioxide to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -7557,7 +7569,7 @@ Nitrogen oxides (NOx) to air 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -7575,7 +7587,7 @@ Sulfur oxides (SOx) to air 在本过程中作为一项原子输出交换记录�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -7593,7 +7605,7 @@ Particulate matter, ≤2.5 µm, to air 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -7611,7 +7623,7 @@ Carbon monoxide to air 在本过程中作为一项原子输出交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_measurement`
@@ -7637,7 +7649,7 @@ Grid electricity, medium voltage 在本过程中作为一项原子输入交换�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stage_electricity`
@@ -7655,7 +7667,7 @@ Ferric chloride 在本过程中作为一项原子输入交换记录；其不得�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_chemical_mass`
@@ -7673,7 +7685,7 @@ Aluminium sulfate 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_chemical_mass`
@@ -7691,7 +7703,7 @@ Polyacrylamide flocculant 在本过程中作为一项原子输入交换记录；
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_chemical_mass`
@@ -7709,7 +7721,7 @@ Sodium hydroxide 在本过程中作为一项原子输入交换记录；其不得
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_chemical_mass`
@@ -7727,7 +7739,7 @@ Calcium hydroxide 在本过程中作为一项原子输入交换记录；其不�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwtp_chemical_mass`
@@ -7747,7 +7759,7 @@ High-strength sausage-processing cleaning wastewater 在本过程中作为一项
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7765,7 +7777,7 @@ Low-strength final-rinse wastewater 在本过程中作为一项原子输入交�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7791,7 +7803,7 @@ Treated sausage-processing wastewater 在本过程中作为一项原子输出交
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_volume`
@@ -7809,7 +7821,7 @@ Dissolved-air-flotation sludge 在本过程中作为一项原子输出交换记�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sludge_mass`
@@ -7827,7 +7839,7 @@ Biological wastewater-treatment sludge 在本过程中作为一项原子输出�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sludge_mass`
@@ -7845,7 +7857,7 @@ Wastewater bar-screen solids 在本过程中作为一项原子输出交换记录
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7863,7 +7875,7 @@ Separated pork-fat scum 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7881,7 +7893,7 @@ Separated beef-fat scum 在本过程中作为一项原子输出交换记录；�
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7899,7 +7911,7 @@ Spent activated carbon 在本过程中作为一项原子输出交换记录；其
 - 数量规则：记录该交换针对锁定批次跨越本过程边界的前景实测数量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_waste_mass`
@@ -7919,7 +7931,7 @@ Chemical oxygen demand to water 在本过程中作为一项原子输出交换记
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -7937,7 +7949,7 @@ Biochemical oxygen demand, 5-day, to water 在本过程中作为一项原子输�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -7955,7 +7967,7 @@ Total suspended solids to water 在本过程中作为一项原子输出交换记
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -7973,7 +7985,7 @@ Ammonium nitrogen to water 在本过程中作为一项原子输出交换记录�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -7991,7 +8003,7 @@ Nitrate nitrogen to water 在本过程中作为一项原子输出交换记录；
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8009,7 +8021,7 @@ Phosphate phosphorus to water 在本过程中作为一项原子输出交换记�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8027,7 +8039,7 @@ Chloride to water 在本过程中作为一项原子输出交换记录；其不�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8045,7 +8057,7 @@ Pork fat to water 在本过程中作为一项原子输出交换记录；其不�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8063,7 +8075,7 @@ Beef fat to water 在本过程中作为一项原子输出交换记录；其不�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8081,7 +8093,7 @@ Methane to air 在本过程中作为一项原子输出交换记录；其不得�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8099,7 +8111,7 @@ Nitrous oxide to air 在本过程中作为一项原子输出交换记录；其�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8117,7 +8129,7 @@ Biogenic carbon dioxide to air 在本过程中作为一项原子输出交换记�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8135,7 +8147,7 @@ Ammonia to air 在本过程中作为一项原子输出交换记录；其不得�
 - 数量规则：仅依据所链接协议定义的前景记录计算可归属于该批次的数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 厂门处净合格可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_pollutant_load`
@@ -8164,27 +8176,27 @@ Ammonia to air 在本过程中作为一项原子输出交换记录；其不得�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_animal_material_mass` | formulation_material_receiving | 动物源配方投入 | 交付批次质量记录 | 供应商批次 id；物种；解剖物料；接收状态；毛重；皮重；接收质量；拒收质量 | 使用经校准接收秤并与供应商交付文件核对。 | kg | 每个交付批次 | 完整生产批次 | 所有动物源物料接收点 | 按精确物料身份汇总接收净质量，且仅归属于锁定批次。 | 秤校准、供应商规格、批次追溯和验收记录 |
-| `cp_stage_electricity` | multiple | 阶段电力 | 分表区间记录 | 仪表 id；期初读数；期末读数；时间戳；过程状态；批次 id | 读取专用分表；一个仪表覆盖多个批次时，保留因果归属计算。 | kWh | 每批或每个计量区间 | 完整生产批次 | 全部纳入的前景阶段 | 计算读数差，并只归属明确服务锁定批次的区间。 | 仪表校准、区间日志和覆盖声明 |
-| `cp_refrigerant_reconciliation` | multiple | 制冷剂补充与排放 | 制冷剂库存记录 | 制冷剂身份；期初库存；购入；补加；回收；转移；期末库存；设备 id；批次归属 | 使用库存和维修记录分别核对每种制冷剂。 | kg | 每次维修事件和报告批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 分别计算 R717、R744 和 R290 的未回收排放；不得在不同制冷剂间净额处理。 | 维修发票、钢瓶称量和库存核对 |
-| `cp_material_waste_mass` | multiple | 具体固体或产品废物 | 废物称量记录 | row_id；精确物料身份；毛重；皮重；去向；批次 id | 在储存或外运前分别称量每个已命名废物流。 | kg | 每个容器或批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 按 row_id 和锁定批次汇总净质量；不得跨物料合并。 | 秤校准、废物联单和去向记录 |
-| `cp_recipe_component_mass` | comminution_batching_mixing | 配方组分 | 批次配方记录 | 组分身份；供应商等级；批次 id；毛重；皮重；实际投料质量；生产批次 id | 对每种具体组分使用经校准投料秤或质量流量记录。 | kg | 每次投料 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 按精确组分汇总实际投料质量，并与已批准锁定配方核对。 | 秤校准、配方版本和供应商规格 |
-| `cp_process_utility_volume` | comminution_batching_mixing | 压缩空气 | 公用工程计量记录 | 仪表 id；期初读数；期末读数；压力基准；温度基准；批次 id | 读取专用公用工程仪表并保留标准状态换算输入。 | m3 | 每批或区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 在一个已声明状态基准上计算读数差并归属于锁定批次。 | 仪表校准和状态换算记录 |
-| `cp_intermediate_product_mass` | multiple | 具体中间产品 | 批次称量记录 | 精确中间产品名称；批次 id；毛重；皮重；净质量；处理状态 | 在已命名过程转移点称量每个具体中间产品。 | kg | 每次转移 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 仅汇总一个锁定产品路线，并核对连续阶段间转移。 | 秤校准、批次流转单和路线记录 |
-| `cp_process_water_mass` | multiple | 工艺水 | 水表或称量投料记录 | 水源；仪表 id 或秤 id；期初；期末；投料质量；批次 id | 将已命名工艺水与清洗水分开计量或称量。 | kg | 每批或区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 按记录的密度基准计算净水质量并归属于锁定批次。 | 仪表或秤校准和水源记录 |
-| `cp_wastewater_volume` | multiple | 具体废水流 | 流量计记录 | 流身份；仪表 id；期初；期末；时间戳；批次 id | 在与另一流混合前计量每个已命名废水流。 | m3 | 连续累计并进行批次核对 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 计算读数差并将实测体积归属于锁定生产批次。 | 流量计校准、排水图和批次核对 |
-| `cp_direct_emission_measurement` | multiple | 具体直接空气排放 | 烟道或作业区排放测量 | 污染物身份；采样点；采样时间；浓度；流量；检出限；运行状态；批次 id | 对一个已命名污染物采用经验证直接监测或采样。 | kg | 每个有效采样批次 | 生产批次中的代表性运行 | 锁定批次的全部适用前景计量、称量或采样点 | 在可归属运行时间内积分实测浓度和流量；不得用无引用因子替代。 | 实验室报告、方法 id、检出限和运行日志 |
-| `cp_casing_mass` | portion_forming | 具体肠衣 | 肠衣领退记录 | 肠衣身份；物种或聚合物；批次 id；领用质量；退回质量；边角料质量；生产批次 id | 分别称量每种精确肠衣材料的领用、退回和修边。 | kg | 每个肠衣批次和生产批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 领用质量减经核实退回量；边角料保留为独立废物行。 | 秤校准、肠衣规格和领退日志 |
-| `cp_purchased_heat` | multiple | 外购蒸汽或外购热水 | 公用工程计量和发票记录 | 载体身份；仪表 id；质量或能量；入口状态；出口状态；时间戳；批次 id | 将外购蒸汽和外购热水作为不同载体计量。 | MJ | 每批或公用工程区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 使用实测能量，或仅依据记录的状态数据计算焓；不得合并两个载体。 | 仪表校准、发票和状态记录 |
-| `cp_internal_heat_output` | multiple | 场内蒸汽或场内热水 | 供热输出计量记录 | 载体身份；输出仪表 id；质量；温度；压力；焓基准；时间戳；批次 id | 在发生器出口和使用点分别计量场内蒸汽与场内热水。 | MJ | 每批或公用工程区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 按载体核对发生器输出与过程使用；防止与外购热重复计数。 | 仪表校准、状态记录和热平衡核对 |
-| `cp_fuel_inventory` | multiple | 具体燃料 | 储罐、质量流量或发票记录 | 燃料身份；期初库存；接收；期末库存；仪表读数；密度；批次 id | 分别核对天然气、柴油和 LPG；需要能量换算时保留供应商低位热值。 | kg | 每批或报告区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 期初加接收减期末和经核实转移，仅归属于服务锁定批次的运行区间。 | 仪表或储罐校准、发票和供应商燃料规格 |
-| `cp_packaging_material_mass` | packaging_cold_storage_release | 具体包装材料 | 包装领退记录 | 材料身份；供应商等级；批次 id；领用质量；退回质量；废料质量；生产批次 id | 分别称量每种包装材料；不得从包装总数量推断一种材料。 | kg | 每个包装批次和生产批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 领用质量减经核实退回量；将废料与匹配的材料特定废物行核对。 | 秤校准、供应商规格和领退日志 |
-| `cp_final_product_mass` | packaging_cold_storage_release | 一个具体最终产品 | 放行称量与质量记录 | 精确产品名称；动物与组织身份；配方 id；路线顺序；市场状态；毛重；皮重；包装质量；合格净质量；批次 id | 最终处理后称量合格可销售食品质量，不把包装质量计入。 | kg | 每个放行批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 仅汇总一个锁定产品行的合格净产品；排除包装和全部不合格品。 | 秤校准、放行证书、产品规格和路线记录 |
-| `cp_cleaning_water_mass` | hygiene_cleaning_sanitation | 清洗水 | 专用仪表记录 | 仪表 id；期初；期末；清洗事件 id；设备或区域；批次归属 | 将饮用级清洗水与配方水和蒸煮水分开计量。 | kg | 每次清洗事件 | 完整可归属清洗批次 | 锁定批次的全部适用前景计量、称量或采样点 | 计算读数差，只归属服务锁定生产批次的清洗事件。 | 仪表校准、卫生计划和事件日志 |
-| `cp_cleaning_chemical_mass` | hygiene_cleaning_sanitation | 具体清洗化学品 | 化学品领用记录 | 化学品身份；供应浓度；批次 id；领用质量；退回质量；事件 id；生产批次归属 | 分别称量氢氧化钠、硝酸、磷酸、过氧乙酸和次氯酸钠。 | kg | 每次清洗事件 | 完整可归属清洗批次 | 锁定批次的全部适用前景计量、称量或采样点 | 精确化学品的领用质量减经核实退回量；保留供应浓度。 | 秤校准、安全数据表和化学品领用日志 |
-| `cp_wwtp_chemical_mass` | onsite_wastewater_treatment | 具体废水处理化学品 | 化学品投加记录 | 化学品身份；供应浓度；期初库存；接收；期末库存；投加仪表；处理批次 id | 分别核对每种已命名处理化学品。 | kg | 每个处理批次 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 期初加接收减期末和经核实转移，并与投加记录核对。 | 秤或投加泵校准、发票和库存记录 |
-| `cp_sludge_mass` | onsite_wastewater_treatment | 具体污泥 | 脱水污泥称量记录 | 污泥身份；毛重；皮重；干物质；去向；处理批次 id | 分别称量每种已命名污泥并保留实测干物质含量。 | kg | 每个容器或外运批次 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 按污泥身份汇总湿基净质量；披露干物质但除非需要不进行换算。 | 秤校准、干物质测试和外运联单 |
-| `cp_wastewater_pollutant_load` | onsite_wastewater_treatment | 具体水体或空气污染物 | 流量与实验室记录 | 污染物身份；采样点；浓度；检出限；废水流量；适用时空气流量；时间区间；处理批次 id | 对每个已命名污染物采用经验证采样，并与相应实测流量配对。 | kg | 每个代表性采样区间 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 以浓度乘匹配流量计算负荷并在可归属批次内积分；每种污染物保持分开。 | 实验室认可、分析方法、检出限和流量计校准 |
+| `cp_animal_material_mass` | formulation_material_receiving | 动物源配方投入 | 交付批次质量记录 | 供应商批次 id；物种；解剖物料；接收状态；毛重；皮重；接收质量；拒收质量 | 使用经校准接收秤并与供应商交付文件核对。按精确物料身份汇总接收净质量，且仅归属于锁定批次。 | kg | 每个交付批次 | 完整生产批次 | 所有动物源物料接收点 | 每 1 kg 参考流 | 秤校准、供应商规格、批次追溯和验收记录 |
+| `cp_stage_electricity` | multiple | 阶段电力 | 分表区间记录 | 仪表 id；期初读数；期末读数；时间戳；过程状态；批次 id | 读取专用分表；一个仪表覆盖多个批次时，保留因果归属计算。计算读数差，并只归属明确服务锁定批次的区间。 | kWh | 每批或每个计量区间 | 完整生产批次 | 全部纳入的前景阶段 | 每 1 kg 参考流 | 仪表校准、区间日志和覆盖声明 |
+| `cp_refrigerant_reconciliation` | multiple | 制冷剂补充与排放 | 制冷剂库存记录 | 制冷剂身份；期初库存；购入；补加；回收；转移；期末库存；设备 id；批次归属 | 使用库存和维修记录分别核对每种制冷剂。分别计算 R717、R744 和 R290 的未回收排放；不得在不同制冷剂间净额处理。 | kg | 每次维修事件和报告批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 维修发票、钢瓶称量和库存核对 |
+| `cp_material_waste_mass` | multiple | 具体固体或产品废物 | 废物称量记录 | row_id；精确物料身份；毛重；皮重；去向；批次 id | 在储存或外运前分别称量每个已命名废物流。按 row_id 和锁定批次汇总净质量；不得跨物料合并。 | kg | 每个容器或批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、废物联单和去向记录 |
+| `cp_recipe_component_mass` | comminution_batching_mixing | 配方组分 | 批次配方记录 | 组分身份；供应商等级；批次 id；毛重；皮重；实际投料质量；生产批次 id | 对每种具体组分使用经校准投料秤或质量流量记录。按精确组分汇总实际投料质量，并与已批准锁定配方核对。 | kg | 每次投料 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、配方版本和供应商规格 |
+| `cp_process_utility_volume` | comminution_batching_mixing | 压缩空气 | 公用工程计量记录 | 仪表 id；期初读数；期末读数；压力基准；温度基准；批次 id | 读取专用公用工程仪表并保留标准状态换算输入。在一个已声明状态基准上计算读数差并归属于锁定批次。 | m3 | 每批或区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表校准和状态换算记录 |
+| `cp_intermediate_product_mass` | multiple | 具体中间产品 | 批次称量记录 | 精确中间产品名称；批次 id；毛重；皮重；净质量；处理状态 | 在已命名过程转移点称量每个具体中间产品。仅汇总一个锁定产品路线，并核对连续阶段间转移。 | kg | 每次转移 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、批次流转单和路线记录 |
+| `cp_process_water_mass` | multiple | 工艺水 | 水表或称量投料记录 | 水源；仪表 id 或秤 id；期初；期末；投料质量；批次 id | 将已命名工艺水与清洗水分开计量或称量。按记录的密度基准计算净水质量并归属于锁定批次。 | kg | 每批或区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表或秤校准和水源记录 |
+| `cp_wastewater_volume` | multiple | 具体废水流 | 流量计记录 | 流身份；仪表 id；期初；期末；时间戳；批次 id | 在与另一流混合前计量每个已命名废水流。计算读数差并将实测体积归属于锁定生产批次。 | m3 | 连续累计并进行批次核对 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 流量计校准、排水图和批次核对 |
+| `cp_direct_emission_measurement` | multiple | 具体直接空气排放 | 烟道或作业区排放测量 | 污染物身份；采样点；采样时间；浓度；流量；检出限；运行状态；批次 id | 对一个已命名污染物采用经验证直接监测或采样。在可归属运行时间内积分实测浓度和流量；不得用无引用因子替代。 | kg | 每个有效采样批次 | 生产批次中的代表性运行 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 实验室报告、方法 id、检出限和运行日志 |
+| `cp_casing_mass` | portion_forming | 具体肠衣 | 肠衣领退记录 | 肠衣身份；物种或聚合物；批次 id；领用质量；退回质量；边角料质量；生产批次 id | 分别称量每种精确肠衣材料的领用、退回和修边。领用质量减经核实退回量；边角料保留为独立废物行。 | kg | 每个肠衣批次和生产批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、肠衣规格和领退日志 |
+| `cp_purchased_heat` | multiple | 外购蒸汽或外购热水 | 公用工程计量和发票记录 | 载体身份；仪表 id；质量或能量；入口状态；出口状态；时间戳；批次 id | 将外购蒸汽和外购热水作为不同载体计量。使用实测能量，或仅依据记录的状态数据计算焓；不得合并两个载体。 | MJ | 每批或公用工程区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表校准、发票和状态记录 |
+| `cp_internal_heat_output` | multiple | 场内蒸汽或场内热水 | 供热输出计量记录 | 载体身份；输出仪表 id；质量；温度；压力；焓基准；时间戳；批次 id | 在发生器出口和使用点分别计量场内蒸汽与场内热水。按载体核对发生器输出与过程使用；防止与外购热重复计数。 | MJ | 每批或公用工程区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表校准、状态记录和热平衡核对 |
+| `cp_fuel_inventory` | multiple | 具体燃料 | 储罐、质量流量或发票记录 | 燃料身份；期初库存；接收；期末库存；仪表读数；密度；批次 id | 分别核对天然气、柴油和 LPG；需要能量换算时保留供应商低位热值。期初加接收减期末和经核实转移，仅归属于服务锁定批次的运行区间。 | kg | 每批或报告区间 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表或储罐校准、发票和供应商燃料规格 |
+| `cp_packaging_material_mass` | packaging_cold_storage_release | 具体包装材料 | 包装领退记录 | 材料身份；供应商等级；批次 id；领用质量；退回质量；废料质量；生产批次 id | 分别称量每种包装材料；不得从包装总数量推断一种材料。领用质量减经核实退回量；将废料与匹配的材料特定废物行核对。 | kg | 每个包装批次和生产批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、供应商规格和领退日志 |
+| `cp_final_product_mass` | packaging_cold_storage_release | 一个具体最终产品 | 放行称量与质量记录 | 精确产品名称；动物与组织身份；配方 id；路线顺序；市场状态；毛重；皮重；包装质量；合格净质量；批次 id | 最终处理后称量合格可销售食品质量，不把包装质量计入。仅汇总一个锁定产品行的合格净产品；排除包装和全部不合格品。 | kg | 每个放行批次 | 完整生产批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、放行证书、产品规格和路线记录 |
+| `cp_cleaning_water_mass` | hygiene_cleaning_sanitation | 清洗水 | 专用仪表记录 | 仪表 id；期初；期末；清洗事件 id；设备或区域；批次归属 | 将饮用级清洗水与配方水和蒸煮水分开计量。计算读数差，只归属服务锁定生产批次的清洗事件。 | kg | 每次清洗事件 | 完整可归属清洗批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 仪表校准、卫生计划和事件日志 |
+| `cp_cleaning_chemical_mass` | hygiene_cleaning_sanitation | 具体清洗化学品 | 化学品领用记录 | 化学品身份；供应浓度；批次 id；领用质量；退回质量；事件 id；生产批次归属 | 分别称量氢氧化钠、硝酸、磷酸、过氧乙酸和次氯酸钠。精确化学品的领用质量减经核实退回量；保留供应浓度。 | kg | 每次清洗事件 | 完整可归属清洗批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、安全数据表和化学品领用日志 |
+| `cp_wwtp_chemical_mass` | onsite_wastewater_treatment | 具体废水处理化学品 | 化学品投加记录 | 化学品身份；供应浓度；期初库存；接收；期末库存；投加仪表；处理批次 id | 分别核对每种已命名处理化学品。期初加接收减期末和经核实转移，并与投加记录核对。 | kg | 每个处理批次 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤或投加泵校准、发票和库存记录 |
+| `cp_sludge_mass` | onsite_wastewater_treatment | 具体污泥 | 脱水污泥称量记录 | 污泥身份；毛重；皮重；干物质；去向；处理批次 id | 分别称量每种已命名污泥并保留实测干物质含量。按污泥身份汇总湿基净质量；披露干物质但除非需要不进行换算。 | kg | 每个容器或外运批次 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 秤校准、干物质测试和外运联单 |
+| `cp_wastewater_pollutant_load` | onsite_wastewater_treatment | 具体水体或空气污染物 | 流量与实验室记录 | 污染物身份；采样点；浓度；检出限；废水流量；适用时空气流量；时间区间；处理批次 id | 对每个已命名污染物采用经验证采样，并与相应实测流量配对。以浓度乘匹配流量计算负荷并在可归属批次内积分；每种污染物保持分开。 | kg | 每个代表性采样区间 | 完整可归属处理批次 | 锁定批次的全部适用前景计量、称量或采样点 | 每 1 kg 参考流 | 实验室认可、分析方法、检出限和流量计校准 |
 
 ### 计算规则
 
@@ -8200,6 +8212,8 @@ Ammonia to air 在本过程中作为一项原子输出交换记录；其不得�
 | `fuel_reconciliation` | 每种燃料 | fuel_use = opening_stock + receipts - closing_stock - verified_transfers | 一种燃料的库存和计量记录 | 可归属于生产批次的燃料质量 | `eu-pef-2021-2279`、`jrc-sa-bref-2024` |
 | `heat_reconciliation` | 蒸汽与热水 | heat_difference = measured_generator_output + purchased_heat - measured_process_heat_use - measured_distribution_loss | 载体特定的发生、购入、使用和损失记录 | 载体特定供热核对差 | `eu-pef-2021-2279`、`jrc-sa-bref-2024` |
 | `yield` | 最终产品 | conforming_yield = net_conforming_product_mass / total_locked_recipe_input_mass | 净合格输出；锁定配方投入质量 | 路线特定合格收率 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅冷藏鲜猪肉香肠取 `final_product_pork_fresh_chilled`。按物种、组织、加工和储存状态，在 packaging_cold_storage_release 中选取唯一匹配的 final_product_ 产出行。其他产品不得套用该猪肉产品流。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

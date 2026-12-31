@@ -35,11 +35,11 @@ The production route begins with purchased constituent materials, parts, and sam
 | How much | 1 kg net mass of accepted finished resistor product |
 | How well | Conforming to the declared fixed or variable type, technology, resistance value or adjustment range, tolerance, rated dissipation, temperature coefficient or stability class, termination, housing or package, and applicable electrical inspection criteria |
 | How long or cycle | One production lot or reporting-period production campaign represented at the plant gate; service life is not part of the reference quantity |
-| reference_flow_link | The functional unit is realized by the Tiangong product flow and mass reference below; the foreground package normalizes accepted output to 1 kg |
+| reference_flow_link | `accepted_finished_electrical_resistors` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Electrical resistors (except heating resistors) `9bee079d-ab55-44db-b1a4-72d61a856d61` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The production route begins with purchased constituent materials, parts, and sam
 | Required qualifiers | fixed or variable resistor family; resistive-element technology; surface-mount, leaded, chassis-mounted, preset, single-turn, or multi-turn form; resistance value or adjustment range; tolerance; rated dissipation; temperature coefficient or stability class; termination and housing or package; production geography and period; production mix; plant gate; net product mass; conformity basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the Tiangong product flow and mass reference below; the foreground package normalizes accepted output to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -99,13 +101,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record all purchased substrates or cores, resistive materials, wire, foil or strip, termination and contact materials, housings, adjustment parts, coatings, encapsulants, process chemicals, and other parts that enter production. Preserve product-family and supplier-lot identity.
 
+Source basis — per kg accepted prepared material and parts issued to included production.
+
 - Selected flow: Select supplier- and material-specific product flows for each constituent material or part
 - Flow property / unit: Mass / kg
 - Amount rule: measured received or issued mass, corrected for documented returns and stock changes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted prepared material and parts issued to included production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_material_records`
 - Sources: `vishay-fixed-resistor-basics-2008`
@@ -128,13 +132,15 @@ Record all purchased substrates or cores, resistive materials, wire, foil or str
 
 Record weighed materials and parts released from receiving, preparation, mixing, cutting, or kitting to the next included process. Keep route-specific material groups separately identifiable.
 
+Source basis — process reference.
+
 - Selected flow: Select material- or part-specific intermediate product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass plus documented prepared stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_prepared_material_output`
 - Sources:
@@ -145,13 +151,15 @@ Record weighed materials and parts released from receiving, preparation, mixing,
 
 Record rejected, spilled, trimmed, expired, or otherwise discarded material leaving the process, separated by material and treatment destination.
 
+Source basis — per kg accepted prepared material and parts issued to production.
+
 - Selected flow: Select material- and treatment-specific waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatch mass or reconciled container mass by waste stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted prepared material and parts issued to production
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_waste_records`
 - Sources:
@@ -176,13 +184,15 @@ Record rejected, spilled, trimmed, expired, or otherwise discarded material leav
 
 Record the prepared ceramic or other base, resistive film or paste constituents, composition compound, resistance wire, foil, or metal strip used by the declared route.
 
+Source basis — per kg accepted formed resistive elements.
+
 - Selected flow: Select technology-specific prepared material product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass by material and production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted formed resistive elements
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_element_material_records`
 - Sources: `vishay-fixed-resistor-basics-2008`
@@ -199,13 +209,15 @@ Record the prepared ceramic or other base, resistive film or paste constituents,
 
 Record metered electricity for route-applicable deposition, printing, pressing, curing, winding, etching, cutting, or laser and mechanical trimming operations.
 
+Source basis — per kg accepted formed resistive elements.
+
 - Selected flow: Select geography- and voltage-specific electricity supply flow
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption, or documented allocation from a calibrated shared meter using machine operating time and rated or measured load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed resistive elements
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_element_utility_records`
 - Sources: `vishay-fixed-resistor-basics-2008`
@@ -228,13 +240,15 @@ Record metered electricity for route-applicable deposition, printing, pressing, 
 
 Record the measured mass of accepted formed elements transferred to termination and assembly after route-applicable trimming or intermediate inspection.
 
+Source basis — process reference.
+
 - Selected flow: Select the technology-specific formed resistor-element intermediate product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_element_output_records`
 - Sources:
@@ -254,13 +268,15 @@ Record the measured mass of accepted formed elements transferred to termination 
 
 Record trimmings, spent paste or solution, rejected elements, sludge, and other residues by material composition and treatment destination. Internal return to the same process is tracked as rework, not external waste.
 
+Source basis — per kg accepted formed resistive elements.
+
 - Selected flow: Select material- and treatment-specific waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste shipment or container mass reconciled to lot-level scrap records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted formed resistive elements
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_element_waste_records`
 - Sources:
@@ -279,13 +295,15 @@ Record trimmings, spent paste or solution, rejected elements, sludge, and other 
 
 Record measured or permit-calculated direct releases to air or water from route-applicable coating, printing, etching, cleaning, drying, curing, cutting, and trimming operations; do not substitute purchased chemical mass for an emitted amount.
 
+Source basis — per kg accepted formed resistive elements.
+
 - Selected flow: Select substance- and compartment-specific elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculation from monitored concentration and treated exhaust or effluent volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted formed resistive elements
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_element_release_records`
 - Sources: `eu-pef-2021-2279`
@@ -308,13 +326,15 @@ Record measured or permit-calculated direct releases to air or water from route-
 
 Record accepted formed elements entering termination and assembly, preserving technology and lot identity.
 
+Source basis — per kg assembled resistors before final finishing and testing.
+
 - Selected flow: Select the matching technology-specific formed resistor-element intermediate product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg assembled resistors before final finishing and testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_input_records`
 - Sources:
@@ -331,13 +351,15 @@ Record accepted formed elements entering termination and assembly, preserving te
 
 Record terminals, lead wires, end caps, metallization or plating chemicals, conductive joining materials, and body or housing parts. For variable resistors, additionally record contacts, wipers, tracks, adjustment mechanisms, shafts, and multi-turn parts when present.
 
+Source basis — per kg assembled resistors before final finishing and testing.
+
 - Selected flow: Select part- and material-specific product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass or count converted with documented product-specific part mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled resistors before final finishing and testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_part_records`
 - Sources: `iec-60393-1-2008`; `vishay-fixed-resistor-basics-2008`
@@ -346,13 +368,15 @@ Record terminals, lead wires, end caps, metallization or plating chemicals, cond
 
 Record metered electricity for welding, brazing, soldering, pressing, fastening, plating, curing, and mechanical adjustment performed in this process.
 
+Source basis — per kg assembled resistors before final finishing and testing.
+
 - Selected flow: Select geography- and voltage-specific electricity supply flow
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption, or documented allocation from a calibrated shared meter using machine operating time and rated or measured load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled resistors before final finishing and testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utility_records`
 - Sources:
@@ -375,13 +399,15 @@ Record metered electricity for welding, brazing, soldering, pressing, fastening,
 
 Record the measured mass of assembled fixed or variable resistors transferred to final finishing and testing.
 
+Source basis — process reference.
+
 - Selected flow: Select the matching assembled-resistor intermediate product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: process reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_output_records`
 - Sources:
@@ -401,13 +427,15 @@ Record the measured mass of assembled fixed or variable resistors transferred to
 
 Record rejected elements, termination and lead scrap, contact and housing rejects, joining residues, and plating waste by material and treatment destination.
 
+Source basis — per kg assembled resistors before final finishing and testing.
+
 - Selected flow: Select material- and treatment-specific waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass reconciled to production rejects and external dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg assembled resistors before final finishing and testing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste_records`
 - Sources:
@@ -432,13 +460,15 @@ Record rejected elements, termination and lead scrap, contact and housing reject
 
 Record assembled fixed or variable resistors entering route-applicable coating, encapsulation, curing, plating, marking, electrical testing, and pack-out.
 
+Source basis — per kg accepted finished electrical resistors.
+
 - Selected flow: Select the matching assembled-resistor intermediate product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished electrical resistors
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_input_records`
 - Sources:
@@ -455,13 +485,15 @@ Record assembled fixed or variable resistors entering route-applicable coating, 
 
 Record route-applicable coatings, encapsulants, lacquers, marking media, cleaning chemicals, carriers, reels, trays, bags, cartons, and other packaging separately from net product mass.
 
+Source basis — per kg accepted finished electrical resistors.
+
 - Selected flow: Select material-specific product flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue or purchase mass corrected for documented stock change and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished electrical resistors
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_records`
 - Sources: `vishay-fixed-resistor-basics-2008`
@@ -478,13 +510,15 @@ Record route-applicable coatings, encapsulants, lacquers, marking media, cleanin
 
 Record metered electricity for coating or encapsulation, curing, marking, electrical screening, inspection, handling, and packaging equipment.
 
+Source basis — per kg accepted finished electrical resistors.
+
 - Selected flow: Select geography- and voltage-specific electricity supply flow
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption, or documented allocation from a calibrated shared meter using machine operating time and rated or measured load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished electrical resistors
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_utility_records`
 - Sources:
@@ -507,12 +541,14 @@ Record metered electricity for coating or encapsulation, curing, marking, electr
 
 Record accepted output after electrical testing, inspection, marking, and release. Normalize the complete foreground inventory to 1 kg net mass of this output.
 
+Output measurement — measured net mass of accepted finished product; normalize the reported dataset to 1 kg.
+
 - Selected flow: Electrical resistors (except heating resistors) `9bee079d-ab55-44db-b1a4-72d61a856d61`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of accepted finished product; normalize the reported dataset to 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished electrical resistors
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_and_qc_records`
@@ -533,13 +569,15 @@ Record accepted output after electrical testing, inspection, marking, and releas
 
 Record off-specification units not internally reworked, coating and encapsulation residues, spent cleaning materials, marking waste, and packaging scrap by material and treatment destination.
 
+Source basis — per kg accepted finished electrical resistors.
+
 - Selected flow: Select material- and treatment-specific waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected or dispatched waste mass after subtracting documented internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished electrical resistors
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_waste_records`
 - Sources:
@@ -558,13 +596,15 @@ Record off-specification units not internally reworked, coating and encapsulatio
 
 Record measured or permit-calculated air and water releases from coating, encapsulation, curing, cleaning, marking, and other included finishing operations.
 
+Source basis — per kg accepted finished electrical resistors.
+
 - Selected flow: Select substance- and compartment-specific elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: measured release or calculation from monitored concentration and treated exhaust or effluent volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished electrical resistors
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_release_records`
 - Sources: `eu-pef-2021-2279`
@@ -593,25 +633,25 @@ Record measured or permit-calculated air and water releases from coating, encaps
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_receiving_material_records | material_receiving_and_preparation | Purchased constituent materials and parts | purchase, receiving, issue, and inventory records | material or part id; supplier; lot; mass or count; concentration when applicable; receipt and issue dates; opening and closing stock; returns | calibrated weighing or count converted with documented part mass, reconciled to inventory | kg | per receipt and issue | representative reporting period, normally at least twelve consecutive months unless a shorter campaign is justified | declared manufacturing site | sum by material and lot; add opening stock and subtract closing stock and returns; normalize to prepared output | scale calibration; supplier specification; inventory reconciliation |
-| cp_prepared_material_output | material_receiving_and_preparation | Prepared materials and parts issued to production | preparation and issue record | material id; lot; issued mass; prepared stock change; destination process | calibrated weighing and inventory issue record | kg | per lot or issue | same period as represented production | declared manufacturing site | sum accepted issues and stock change by route | scale calibration; signed issue record |
-| cp_receiving_waste_records | material_receiving_and_preparation | Rejected incoming material and preparation waste | waste log and dispatch record | waste id; composition; mass; date; destination; internal rework status | calibrated scale or reconciled container mass | kg | per waste movement | same period as represented production | declared manufacturing site | sum external waste by stream; exclude documented internal rework | waste manifest; scale calibration |
-| cp_element_material_records | resistive_element_formation | Prepared resistive-element materials | batch issue record | material id; lot; issue mass; returned mass; route; batch id | calibrated weighing and batch reconciliation | kg | per batch | same period as represented production | element-formation area at declared site | net issued mass by material and route | scale calibration; batch record |
-| cp_element_utility_records | resistive_element_formation | Formation-process electricity | submeter or equipment energy record | meter id; start and end reading; machine id; operating time; measured or rated load; batch id | calibrated submeter preferred; otherwise documented causal allocation | kWh | continuous, shift, or batch | same period as represented production | element-formation area at declared site | subtract readings and allocate only documented shared consumption | meter calibration; allocation worksheet |
-| cp_element_output_records | resistive_element_formation | Accepted formed resistive elements | transfer and inspection record | lot; technology; gross mass; accepted mass; rejected mass; date | calibrated weighing at transfer | kg | per lot | same period as represented production | element-formation area at declared site | sum accepted transfer mass by technology | scale calibration; inspection release |
-| cp_element_waste_records | resistive_element_formation | Element-formation scrap and residues | scrap log, waste manifest, and inventory reconciliation | waste id; composition; mass; date; destination; rework quantity | calibrated weighing or container reconciliation | kg | per batch and dispatch | same period as represented production | element-formation area at declared site | sum external waste by stream after removing documented rework | waste manifest; mass-balance reconciliation |
-| cp_element_release_records | resistive_element_formation | Direct releases from element formation | monitoring and permit record | substance; compartment; concentration; exhaust or effluent volume; time; treatment status | direct monitoring or concentration-volume calculation | kg | per monitoring event with reporting-period coverage | same period as represented production | controlled emission points at declared site | calculate and sum releases by substance and compartment | laboratory report; instrument calibration; calculation sheet |
-| cp_assembly_input_records | termination_and_mechanical_assembly | Formed resistive elements | transfer record | lot; technology; transferred mass; date | calibrated weighing | kg | per lot | same period as represented production | assembly area at declared site | sum transferred mass by represented product family | scale calibration; transfer record |
-| cp_assembly_part_records | termination_and_mechanical_assembly | Termination, contact, and mechanical parts | issue and bill-of-material records | part or material id; lot; mass or count; product-specific part mass; returned quantity; product family | calibrated weighing or count-to-mass conversion with documented sample | kg | per lot or batch | same period as represented production | assembly area at declared site | net issue by part and product family | scale calibration; bill of materials; sampling record |
-| cp_assembly_utility_records | termination_and_mechanical_assembly | Assembly electricity | submeter or equipment energy record | meter id; readings; machine id; operating time; load; batch id | calibrated submeter preferred; otherwise documented causal allocation | kWh | continuous, shift, or batch | same period as represented production | assembly area at declared site | subtract readings and allocate only documented shared consumption | meter calibration; allocation worksheet |
-| cp_assembly_output_records | termination_and_mechanical_assembly | Assembled resistors before final finishing and testing | transfer and inspection record | lot; product family; gross mass; accepted mass; rejected mass; date | calibrated weighing at transfer | kg | per lot | same period as represented production | assembly area at declared site | sum accepted transfer mass by product family | scale calibration; inspection release |
-| cp_assembly_waste_records | termination_and_mechanical_assembly | Assembly scrap and rejected parts | scrap log and waste manifest | waste id; composition; mass; date; destination; rework quantity | calibrated weighing or container reconciliation | kg | per batch and dispatch | same period as represented production | assembly area at declared site | sum external waste by stream after removing documented rework | waste manifest; mass-balance reconciliation |
-| cp_finishing_input_records | finishing_testing_and_packout | Assembled resistors for finishing | transfer record | lot; product family; transferred mass; date | calibrated weighing | kg | per lot | same period as represented production | finishing area at declared site | sum transferred mass by product family | scale calibration; transfer record |
-| cp_finishing_material_records | finishing_testing_and_packout | Finishing, marking, and packaging materials | issue, purchase, and stock record | material id; lot; issue mass; purchase mass; opening and closing stock; returns; packaging type | calibrated weighing and inventory reconciliation | kg | per issue with period reconciliation | same period as represented production | finishing and pack-out areas at declared site | net consumption by material; packaging reported separately from product mass | scale calibration; inventory reconciliation |
-| cp_finishing_utility_records | finishing_testing_and_packout | Finishing and test electricity | submeter or equipment energy record | meter id; readings; machine id; operating time; load; batch id | calibrated submeter preferred; otherwise documented causal allocation | kWh | continuous, shift, or batch | same period as represented production | finishing, test, and pack-out areas at declared site | subtract readings and allocate only documented shared consumption | meter calibration; allocation worksheet |
+| cp_receiving_material_records | material_receiving_and_preparation | Purchased constituent materials and parts | purchase, receiving, issue, and inventory records | material or part id; supplier; lot; mass or count; concentration when applicable; receipt and issue dates; opening and closing stock; returns | calibrated weighing or count converted with documented part mass, reconciled to inventory. sum by material and lot; add opening stock and subtract closing stock and returns; normalize to prepared output | kg | per receipt and issue | representative reporting period, normally at least twelve consecutive months unless a shorter campaign is justified | declared manufacturing site | per 1 kg reference flow | scale calibration; supplier specification; inventory reconciliation |
+| cp_prepared_material_output | material_receiving_and_preparation | Prepared materials and parts issued to production | preparation and issue record | material id; lot; issued mass; prepared stock change; destination process | calibrated weighing and inventory issue record. sum accepted issues and stock change by route | kg | per lot or issue | same period as represented production | declared manufacturing site | per 1 kg reference flow | scale calibration; signed issue record |
+| cp_receiving_waste_records | material_receiving_and_preparation | Rejected incoming material and preparation waste | waste log and dispatch record | waste id; composition; mass; date; destination; internal rework status | calibrated scale or reconciled container mass. sum external waste by stream; exclude documented internal rework | kg | per waste movement | same period as represented production | declared manufacturing site | per 1 kg reference flow | waste manifest; scale calibration |
+| cp_element_material_records | resistive_element_formation | Prepared resistive-element materials | batch issue record | material id; lot; issue mass; returned mass; route; batch id | calibrated weighing and batch reconciliation. net issued mass by material and route | kg | per batch | same period as represented production | element-formation area at declared site | per 1 kg reference flow | scale calibration; batch record |
+| cp_element_utility_records | resistive_element_formation | Formation-process electricity | submeter or equipment energy record | meter id; start and end reading; machine id; operating time; measured or rated load; batch id | calibrated submeter preferred; otherwise documented causal allocation. subtract readings and allocate only documented shared consumption | kWh | continuous, shift, or batch | same period as represented production | element-formation area at declared site | per 1 kg reference flow | meter calibration; allocation worksheet |
+| cp_element_output_records | resistive_element_formation | Accepted formed resistive elements | transfer and inspection record | lot; technology; gross mass; accepted mass; rejected mass; date | calibrated weighing at transfer. sum accepted transfer mass by technology | kg | per lot | same period as represented production | element-formation area at declared site | per 1 kg reference flow | scale calibration; inspection release |
+| cp_element_waste_records | resistive_element_formation | Element-formation scrap and residues | scrap log, waste manifest, and inventory reconciliation | waste id; composition; mass; date; destination; rework quantity | calibrated weighing or container reconciliation. sum external waste by stream after removing documented rework | kg | per batch and dispatch | same period as represented production | element-formation area at declared site | per 1 kg reference flow | waste manifest; mass-balance reconciliation |
+| cp_element_release_records | resistive_element_formation | Direct releases from element formation | monitoring and permit record | substance; compartment; concentration; exhaust or effluent volume; time; treatment status | direct monitoring or concentration-volume calculation. calculate and sum releases by substance and compartment | kg | per monitoring event with reporting-period coverage | same period as represented production | controlled emission points at declared site | per 1 kg reference flow | laboratory report; instrument calibration; calculation sheet |
+| cp_assembly_input_records | termination_and_mechanical_assembly | Formed resistive elements | transfer record | lot; technology; transferred mass; date | calibrated weighing. sum transferred mass by represented product family | kg | per lot | same period as represented production | assembly area at declared site | per 1 kg reference flow | scale calibration; transfer record |
+| cp_assembly_part_records | termination_and_mechanical_assembly | Termination, contact, and mechanical parts | issue and bill-of-material records | part or material id; lot; mass or count; product-specific part mass; returned quantity; product family | calibrated weighing or count-to-mass conversion with documented sample. net issue by part and product family | kg | per lot or batch | same period as represented production | assembly area at declared site | per 1 kg reference flow | scale calibration; bill of materials; sampling record |
+| cp_assembly_utility_records | termination_and_mechanical_assembly | Assembly electricity | submeter or equipment energy record | meter id; readings; machine id; operating time; load; batch id | calibrated submeter preferred; otherwise documented causal allocation. subtract readings and allocate only documented shared consumption | kWh | continuous, shift, or batch | same period as represented production | assembly area at declared site | per 1 kg reference flow | meter calibration; allocation worksheet |
+| cp_assembly_output_records | termination_and_mechanical_assembly | Assembled resistors before final finishing and testing | transfer and inspection record | lot; product family; gross mass; accepted mass; rejected mass; date | calibrated weighing at transfer. sum accepted transfer mass by product family | kg | per lot | same period as represented production | assembly area at declared site | per 1 kg reference flow | scale calibration; inspection release |
+| cp_assembly_waste_records | termination_and_mechanical_assembly | Assembly scrap and rejected parts | scrap log and waste manifest | waste id; composition; mass; date; destination; rework quantity | calibrated weighing or container reconciliation. sum external waste by stream after removing documented rework | kg | per batch and dispatch | same period as represented production | assembly area at declared site | per 1 kg reference flow | waste manifest; mass-balance reconciliation |
+| cp_finishing_input_records | finishing_testing_and_packout | Assembled resistors for finishing | transfer record | lot; product family; transferred mass; date | calibrated weighing. sum transferred mass by product family | kg | per lot | same period as represented production | finishing area at declared site | per 1 kg reference flow | scale calibration; transfer record |
+| cp_finishing_material_records | finishing_testing_and_packout | Finishing, marking, and packaging materials | issue, purchase, and stock record | material id; lot; issue mass; purchase mass; opening and closing stock; returns; packaging type | calibrated weighing and inventory reconciliation. net consumption by material; packaging reported separately from product mass | kg | per issue with period reconciliation | same period as represented production | finishing and pack-out areas at declared site | per 1 kg reference flow | scale calibration; inventory reconciliation |
+| cp_finishing_utility_records | finishing_testing_and_packout | Finishing and test electricity | submeter or equipment energy record | meter id; readings; machine id; operating time; load; batch id | calibrated submeter preferred; otherwise documented causal allocation. subtract readings and allocate only documented shared consumption | kWh | continuous, shift, or batch | same period as represented production | finishing, test, and pack-out areas at declared site | per 1 kg reference flow | meter calibration; allocation worksheet |
 | cp_final_product_and_qc_records | finishing_testing_and_packout | Accepted finished electrical resistors | production, weighing, and quality release record | product code; lot; fixed or variable family; technology; form; resistance or range; tolerance; rated dissipation; stability descriptor; net accepted mass; packaging mass; test status; date | calibrated net-mass weighing linked to electrical test and release records | kg | per released lot | same period as represented production | declared manufacturing site and plant gate | sum accepted net product mass; normalize all included flows to 1 kg | scale and test-equipment calibration; lot release; product specification |
-| cp_finishing_waste_records | finishing_testing_and_packout | Off-specification product and finishing waste | reject, rework, and waste dispatch record | product or waste id; composition; mass; rework quantity; date; destination | calibrated weighing and reject reconciliation | kg | per lot and dispatch | same period as represented production | finishing and pack-out areas at declared site | sum external waste after subtracting documented internal rework | reject log; waste manifest; mass balance |
-| cp_finishing_release_records | finishing_testing_and_packout | Direct releases from finishing | monitoring and permit record | substance; compartment; concentration; exhaust or effluent volume; time; treatment status | direct monitoring or concentration-volume calculation | kg | per monitoring event with reporting-period coverage | same period as represented production | controlled emission points at declared site | calculate and sum releases by substance and compartment | laboratory report; instrument calibration; calculation sheet |
+| cp_finishing_waste_records | finishing_testing_and_packout | Off-specification product and finishing waste | reject, rework, and waste dispatch record | product or waste id; composition; mass; rework quantity; date; destination | calibrated weighing and reject reconciliation. sum external waste after subtracting documented internal rework | kg | per lot and dispatch | same period as represented production | finishing and pack-out areas at declared site | per 1 kg reference flow | reject log; waste manifest; mass balance |
+| cp_finishing_release_records | finishing_testing_and_packout | Direct releases from finishing | monitoring and permit record | substance; compartment; concentration; exhaust or effluent volume; time; treatment status | direct monitoring or concentration-volume calculation. calculate and sum releases by substance and compartment | kg | per monitoring event with reporting-period coverage | same period as represented production | controlled emission points at declared site | per 1 kg reference flow | laboratory report; instrument calibration; calculation sheet |
 
 ### Calculation Rules
 
@@ -622,6 +662,7 @@ Record measured or permit-calculated air and water releases from coating, encaps
 | `calculate_direct_release` | concentration-and-volume emission records | released mass = monitored concentration × treated exhaust or effluent volume, with explicit compatible-unit conversion and treatment status | concentration; flow or volume; monitoring period; unit conversion | kg substance released to the declared compartment | `eu-pef-2021-2279` |
 | `reconcile_process_mass` | each process and reporting period | mass discrepancy = external material inputs + opening work-in-progress − accepted transfers − external wastes − closing work-in-progress; internal rework is reported but cancels from the external balance | material, output, waste, stock, and rework protocols | documented mass-balance discrepancy and investigation status | `eu-pef-2021-2279` |
 | `allocate_shared_energy` | shared electricity or fuel meter | process energy = shared-meter consumption × documented causal driver for the process / sum of the same driver for all users | meter readings; operating time; measured or rated load, or another justified physical driver | kWh or MJ assigned to the included process | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

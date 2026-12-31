@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 冷冻鱼糜净质量，不含包装 |
 | How well | 符合所申报的鱼种或鱼种组合、配方、添加剂体系、水分、凝胶强度或商业等级、污染物与食品安全控制、包装配置及冷冻产品规范 |
 | How long or cycle | 工厂门处的一个生产批次；出厂前所表示的冻藏时长另行申报 |
-| reference_flow_link | Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320` |
+| reference_flow_link | `surimi_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼糜 `e6684e76-c555-40b8-9a7f-ecb12f574320` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 鱼种或鱼种组合；原料鱼状态；产品形态；冷冻或其他保藏状态；配方和辅料；水分基准；凝胶强度或商业等级；净质量和包装配置；设施地理位置；生产期；冻藏时长；分配方法 |
 
 构建前景数据包时，`必需限定信息` 中的每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中明确申报。缺少限定信息的数据包视为参考流不完整。
+
+产品及交付条件　Surimi `e6684e76-c555-40b8-9a7f-ecb12f574320`
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -98,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入生产批次的实测合格湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -121,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所表示生产及辅助操作的实测供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -144,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各配料实测领用量减去有记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -159,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：组件数量乘以核实的组件质量，并与包装领用量核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -182,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至所表示生产期的计量用量或经核对的设备用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -204,7 +208,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与维修及库存记录核对的制冷剂实测补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：报告期内每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -225,12 +229,14 @@ sync_with: pcr.en-US.md
 
 参考输出为经过所申报工厂门冻藏期后、可出厂的合格已包装冷冻鱼糜。
 
+产出计量　归一化后恰好为 1 kg 净质量；归一化前保留实测批次总输出。
+
 - 选定流：鱼糜 `e6684e76-c555-40b8-9a7f-ecb12f574320`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰好为 1 kg 净质量；归一化前保留实测批次总输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 净质量参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -245,7 +251,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按各处理或回收路线实测或以质量平衡计算的湿质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_residue_records`
@@ -268,7 +274,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放量，或与用水投入和产品保留水分核对的水量平衡估算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_records`
@@ -291,7 +297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测出厂质量或经核实的计数转质量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_waste_records`
@@ -315,7 +321,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期制冷剂质量平衡，并分配至所表示生产
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：报告期内每 1 kg 冷冻鱼糜净输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -340,19 +346,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_records` | `surimi_manufacturing` | 合格鱼类和配方配料 | 接收、称量、领料、退料、配方和批次记录 | date; lot_id; supplier; species; origin; state; ingredient_id; gross_mass; tare_mass; returned_mass; unit | 经校准秤具和库存核对 | kg | 每批来料和生产批次 | 所表示完整生产期 | 所有表示的接收和配料点 | 按材料和批次汇总合格量或净领用量，再按净输出归一化 | 校准记录；供应商和批次可追溯性；配方授权；核对记录 |
-| `cp_water_records` | `surimi_manufacturing` | 工艺和清洗用水 | 仪表、批次和清洗消毒记录 | meter_id; start_reading; end_reading; batch_id; use_area; unit | 分表读数或经核对的设施水量平衡 | kg 或 m3 | 可计量时按批次，否则至少每月 | 所表示完整生产期 | 所有表示的工艺和清洗消毒用途 | 必要时采用申报密度换算体积，扣除排除用途，并按净输出归一化 | 仪表校准；覆盖图；平衡核对 |
-| `cp_packaging_records` | `surimi_manufacturing` | 包装投入 | 包装线计数、领用、退库和组件质量记录 | component_id; material; count_used; count_returned; sampled_component_mass; unit | 经核实的计数转质量计算并与仓储核对 | kg | 每种包装配置和批次 | 所表示完整生产期 | 所有表示的包装线 | 净组件数量乘以核实组件质量并按材料汇总 | 抽样记录；秤具校准；领退料核对 |
-| `cp_energy_records` | `surimi_manufacturing` | 电力和其他能源 | 公用工程仪表、账单、分表、设备运行和生产记录 | meter_id; opening; closing; unit; period; equipment; runtime; output_mass | 优先直接分表计量，否则采用有文件依据的工程或生产分配 | kWh 或 MJ | 连续或每月，并与生产对齐 | 包括申报冻藏在内的所表示完整生产期 | 所有表示的加工、制冷、储存、清洗消毒和处理操作 | 扣除排除负荷，按第 7 节分配共享负荷，明确换算单位，并按净输出归一化 | 仪表校准；账单；负荷清单；核对记录 |
+| `cp_material_input_records` | `surimi_manufacturing` | 合格鱼类和配方配料 | 接收、称量、领料、退料、配方和批次记录 | date; lot_id; supplier; species; origin; state; ingredient_id; gross_mass; tare_mass; returned_mass; unit | 经校准秤具和库存核对。按材料和批次汇总合格量或净领用量，再按净输出归一化 | kg | 每批来料和生产批次 | 所表示完整生产期 | 所有表示的接收和配料点 | 每 1 kg 参考流 | 校准记录；供应商和批次可追溯性；配方授权；核对记录 |
+| `cp_water_records` | `surimi_manufacturing` | 工艺和清洗用水 | 仪表、批次和清洗消毒记录 | meter_id; start_reading; end_reading; batch_id; use_area; unit | 分表读数或经核对的设施水量平衡。必要时采用申报密度换算体积，扣除排除用途，并按净输出归一化 | kg 或 m3 | 可计量时按批次，否则至少每月 | 所表示完整生产期 | 所有表示的工艺和清洗消毒用途 | 每 1 kg 参考流 | 仪表校准；覆盖图；平衡核对 |
+| `cp_packaging_records` | `surimi_manufacturing` | 包装投入 | 包装线计数、领用、退库和组件质量记录 | component_id; material; count_used; count_returned; sampled_component_mass; unit | 经核实的计数转质量计算并与仓储核对。净组件数量乘以核实组件质量并按材料汇总 | kg | 每种包装配置和批次 | 所表示完整生产期 | 所有表示的包装线 | 每 1 kg 参考流 | 抽样记录；秤具校准；领退料核对 |
+| `cp_energy_records` | `surimi_manufacturing` | 电力和其他能源 | 公用工程仪表、账单、分表、设备运行和生产记录 | meter_id; opening; closing; unit; period; equipment; runtime; output_mass | 优先直接分表计量，否则采用有文件依据的工程或生产分配。扣除排除负荷，按第 7 节分配共享负荷，明确换算单位，并按净输出归一化 | kWh 或 MJ | 连续或每月，并与生产对齐 | 包括申报冻藏在内的所表示完整生产期 | 所有表示的加工、制冷、储存、清洗消毒和处理操作 | 每 1 kg 参考流 | 仪表校准；账单；负荷清单；核对记录 |
 | `cp_product_output_records` | `surimi_manufacturing` | 合格鱼糜输出 | 批次、复称、等级、水分、放行、储存和出厂记录 | batch_id; product_id; species; formulation; gross_mass; packaging_mass; net_mass; moisture; grade; freeze_time; storage_duration; release_status | 经校准复称和质量放行系统 | kg | 每批 | 所表示完整生产期 | 所有表示的输出和冷藏位置 | 按产品汇总已放行净质量，排除包装和不合格品，并保留归一化前总量 | 秤具校准；质量放行；批次可追溯性；冷链日志 |
-| `cp_residue_records` | `surimi_manufacturing` | 鱼类残渣和回收固形物 | 容器称重、出厂单、回收记录和质量平衡 | batch_id; residue_type; wet_mass; moisture_or_solids; destination; revenue_status; unit | 优先直接称量；无法直接测量时采用经核对质量平衡 | kg | 每批或每次出厂 | 所表示完整生产期 | 所有前处理、水洗、精制和废水固形物点 | 按残渣类型和去向汇总，再按净输出归一化 | 秤具校准；出厂单；接收方记录；质量平衡闭合 |
-| `cp_wastewater_records` | `surimi_manufacturing` | 工艺废水 | 排放仪表、储罐、实验室和处理记录 | period; discharge_mass_or_volume; solids; organic_load; destination; treatment_stage; unit | 直接排放计量或带抽样的有文件依据水量平衡 | kg 或 m3 | 连续、按批或代表性抽样 | 所表示完整生产期 | 所有表示的排放点 | 按处理去向汇总，必要时换算体积，并按净输出归一化 | 仪表校准；抽样计划；实验室结果；水量平衡闭合 |
-| `cp_packaging_waste_records` | `surimi_manufacturing` | 包装及其他固体废物 | 废物称重、计数、出厂单和处理记录 | period; material; count; component_mass; waste_mass; destination; unit | 直接称量或经核实的计数转质量计算 | kg | 每批或每次出厂 | 所表示完整生产期 | 所有表示的包装和储存区域 | 按材料和去向汇总，再按净输出归一化 | 秤具校准；出厂单；计数转质量抽样 |
-| `cp_refrigerant_records` | `surimi_manufacturing` | 制冷剂补充量和排放 | 库存、采购、充注、回收、处置和维修记录 | refrigerant_id; opening_stock; purchases; additions; recoveries; disposals; closing_stock; equipment_id; period; unit | 分物质制冷剂质量平衡 | kg | 每次维修事件和报告期末 | 所表示完整生产期 | 所有表示的冻结和冷藏系统 | 按物质计算损失，按第 7 节分配共享系统，并按净输出归一化 | 维修单；发票；库存核对；设备台账 |
+| `cp_residue_records` | `surimi_manufacturing` | 鱼类残渣和回收固形物 | 容器称重、出厂单、回收记录和质量平衡 | batch_id; residue_type; wet_mass; moisture_or_solids; destination; revenue_status; unit | 优先直接称量；无法直接测量时采用经核对质量平衡。按残渣类型和去向汇总，再按净输出归一化 | kg | 每批或每次出厂 | 所表示完整生产期 | 所有前处理、水洗、精制和废水固形物点 | 每 1 kg 参考流 | 秤具校准；出厂单；接收方记录；质量平衡闭合 |
+| `cp_wastewater_records` | `surimi_manufacturing` | 工艺废水 | 排放仪表、储罐、实验室和处理记录 | period; discharge_mass_or_volume; solids; organic_load; destination; treatment_stage; unit | 直接排放计量或带抽样的有文件依据水量平衡。按处理去向汇总，必要时换算体积，并按净输出归一化 | kg 或 m3 | 连续、按批或代表性抽样 | 所表示完整生产期 | 所有表示的排放点 | 每 1 kg 参考流 | 仪表校准；抽样计划；实验室结果；水量平衡闭合 |
+| `cp_packaging_waste_records` | `surimi_manufacturing` | 包装及其他固体废物 | 废物称重、计数、出厂单和处理记录 | period; material; count; component_mass; waste_mass; destination; unit | 直接称量或经核实的计数转质量计算。按材料和去向汇总，再按净输出归一化 | kg | 每批或每次出厂 | 所表示完整生产期 | 所有表示的包装和储存区域 | 每 1 kg 参考流 | 秤具校准；出厂单；计数转质量抽样 |
+| `cp_refrigerant_records` | `surimi_manufacturing` | 制冷剂补充量和排放 | 库存、采购、充注、回收、处置和维修记录 | refrigerant_id; opening_stock; purchases; additions; recoveries; disposals; closing_stock; equipment_id; period; unit | 分物质制冷剂质量平衡。按物质计算损失，按第 7 节分配共享系统，并按净输出归一化 | kg | 每次维修事件和报告期末 | 所表示完整生产期 | 所有表示的冻结和冷藏系统 | 每 1 kg 参考流 | 维修单；发票；库存核对；设备台账 |
 
 ### 计算规则
 

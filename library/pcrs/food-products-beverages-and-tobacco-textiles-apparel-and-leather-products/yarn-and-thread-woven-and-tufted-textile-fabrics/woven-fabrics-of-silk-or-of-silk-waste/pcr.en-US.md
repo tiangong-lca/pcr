@@ -33,11 +33,13 @@ It excludes cocoon production, reeling and yarn manufacture unless they are phys
 | How much | 1 kg |
 | How well | Saleable output meeting the declared yarn composition, weave, areal mass, width, finish, quality grade, and moisture condition |
 | How long or cycle | One production batch or reporting-period output at the plant gate; no use-stage duration is represented |
-| reference_flow_link | `woven_silk_fabric_output` or `finished_woven_silk_fabric_output`, according to the declared final foreground process |
+| reference_flow_link | `woven_silk_fabric_output` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,8 @@ It excludes cocoon production, reeling and yarn manufacture unless they are phys
 | Required qualifiers | natural silk filament yarn share; silk-waste yarn share; weave and construction; areal mass; usable width; greige or finish state; dyeing, printing, weighting, and finishing status; quality grade; moisture condition; geography; technology; reporting period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — `woven_silk_fabric_output` or `finished_woven_silk_fabric_output`, according to the declared final foreground process
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +103,7 @@ Record natural silk yarn received for the batch as a distinct product input. Do 
 - Amount rule: measured conditioned mass issued to the foreground batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_materials`
@@ -114,7 +118,7 @@ Record yarn spun from silk waste separately when used in the batch. Do not combi
 - Amount rule: measured conditioned mass issued to the foreground batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_materials`
@@ -129,7 +133,7 @@ Record electricity consumed by warping, sizing equipment when present, looms, in
 - Amount rule: submetered electricity or an allocation from a reconciled site meter using recorded machine-hours and rated or measured demand
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_energy`
@@ -144,7 +148,7 @@ Record polyvinyl alcohol only when it is actually applied to warp yarn at the re
 - Amount rule: weighed issue or supplier-delivery mass minus reconciled closing stock for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_chemicals`
@@ -159,7 +163,7 @@ Record process water only when sizing liquor is prepared or sizing equipment is 
 - Amount rule: metered or batch-tank water mass attributable to sizing and associated cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_water`
@@ -174,7 +178,7 @@ Record fresh lubricating oil added to looms and directly associated equipment. K
 - Amount rule: measured additions adjusted for opening and closing stock over the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_chemicals`
@@ -192,12 +196,16 @@ Record fresh lubricating oil added to looms and directly associated equipment. K
 
 Record the measured saleable fabric output when `warp_weave` is the last foreground process. When integrated wet processing follows, treat this flow as an internal transfer and use `finished_woven_silk_fabric_output` as the reference-flow link.
 
+Measurement basis — measured conditioned mass accepted as saleable output after inspection.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - Flow property / unit: Mass / kg
-- Amount rule: measured conditioned mass accepted as saleable output after inspection
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_outputs`
@@ -214,7 +222,7 @@ Record loom waste, damaged yarn, and rejected silk fabric that leave the foregro
 - Amount rule: measured mass transferred to the recorded recovery, treatment, or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable woven silk fabric from `warp_weave`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_weave_outputs`
@@ -232,12 +240,14 @@ Record loom waste, damaged yarn, and rejected silk fabric that leave the foregro
 
 Record purchased woven silk fabric as an input; for an integrated site, identify the same amount as an internal transfer from `warp_weave` and do not count it again as a purchased upstream burden.
 
+Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
+
 - Selected flow: Woven fabrics of silk or of silk waste `f7cf0661-025b-47cc-b5e2-d44b43e07e6b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned fabric mass charged to wet processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable finished woven silk fabric from `wet_processing`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_materials`
@@ -247,12 +257,14 @@ Record purchased woven silk fabric as an input; for an integrated site, identify
 
 Record process water entering silk pretreatment, dyeing, printing, finishing, washing, rinsing, and equipment cleaning when those operations occur on site.
 
+Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
+
 - Selected flow: Process water `68ac99df-f4b9-43b9-8da3-661c7d51f356`
 - Flow property / unit: Mass / kg
 - Amount rule: metered water mass, segregated to the wet-processing process where measurements permit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable finished woven silk fabric from `wet_processing`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_water_wastewater`
@@ -262,12 +274,14 @@ Record process water entering silk pretreatment, dyeing, printing, finishing, wa
 
 Record electricity used by wet-processing equipment, pumps, controls, mechanical dewatering, drying, and directly associated treatment equipment.
 
+Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity or an allocation from a reconciled site meter using recorded equipment activity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable finished woven silk fabric from `wet_processing`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_energy`
@@ -277,12 +291,14 @@ Record electricity used by wet-processing equipment, pumps, controls, mechanical
 
 Record purchased or separately metered steam delivered to silk wet processing. Do not combine steam with electricity, direct fuel, or purchased heat.
 
+Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass / kg
 - Amount rule: metered steam mass or a supplier invoice reconciled to the wet-processing reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable finished woven silk fabric from `wet_processing`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_energy`
@@ -305,7 +321,7 @@ Record the measured saleable output after the declared wet-processing route and 
 - Amount rule: measured conditioned mass accepted as saleable finished output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_outputs`
@@ -317,12 +333,14 @@ Record the measured saleable output after the declared wet-processing route and 
 
 Record wastewater leaving the wet-processing boundary to on-site treatment, off-site treatment, or direct discharge. Destination and treatment status are mandatory qualifiers.
 
+Source basis — per 1 kg saleable finished woven silk fabric from `wet_processing`.
+
 - Selected flow: Wastewater, textile wet processing, to water `a60031a7-ea29-49ef-b578-90de910fcf8e`
 - Flow property / unit: Mass / kg
 - Amount rule: metered wastewater mass at the transfer or discharge point
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable finished woven silk fabric from `wet_processing`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_water_wastewater`
@@ -341,19 +359,21 @@ Record wastewater leaving the wet-processing boundary to on-site treatment, off-
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_warp_weave_materials` | `warp_weave` | silk yarn inputs | Scale, issue, and stock records | batch_id; yarn_type; supplier; yarn_lot; opening_stock; issued_mass; return_mass; closing_stock; moisture_condition | Reconciled calibrated-scale and inventory records | kg | Each batch, reconciled monthly | Same period as output | All in-scope yarn stores and looms | Sum net issued mass by yarn type and batch, then normalize to saleable output | Scale calibration; lot trace; stock reconciliation |
-| `cp_warp_weave_energy` | `warp_weave` | electricity input | Meter and equipment-activity records | meter_id; start_reading; end_reading; machine_id; operating_hours; measured_or_rated_demand; batch_id | Process submeter; otherwise reconciled site meter with documented causal allocation | kWh | Each batch or meter interval | Same period as output | Warping, sizing, looms, inspection, and associated handling | Sum metered kWh or allocated reconciled kWh and convert to MJ | Meter calibration; site-meter reconciliation; allocation worksheet |
-| `cp_warp_weave_chemicals` | `warp_weave` | PVA sizing agent and lubricating oil inputs | Weighing, issue, purchase, and stock records | product_name; supplier; product_id; CAS_when_available; lot; issued_mass; returned_mass; opening_stock; closing_stock; process_step | Reconciled issue and stock records; every chemical product remains a separate row | kg | Each issue, reconciled monthly | Same period as output | Sizing and weaving equipment | Sum net consumed mass for each identified product; never aggregate unlike chemicals | Invoice or batch sheet; product specification; stock reconciliation |
-| `cp_warp_weave_water` | `warp_weave` | sizing-liquor process water | Meter or batch-tank records | meter_id; volume; density; temperature; batch_id; use_step | Metered volume converted with stream-specific density, or direct mass measurement | kg | Each batch or meter interval | Same period as output | Sizing preparation and equipment cleaning | Sum water mass attributable to the process | Meter calibration; tank-volume check; density record |
-| `cp_warp_weave_outputs` | `warp_weave` | saleable fabric and silk waste outputs | Scale, inspection, and transfer records | batch_id; output_mass; rejected_mass; waste_mass; moisture_condition; grade; destination | Calibrated scale linked to inspection and destination records | kg | Each batch | Same period as inputs | All in-scope looms and inspection points | Sum saleable output and each separately transferred waste stream | Scale calibration; inspection record; waste transfer note |
-| `cp_wet_materials` | `wet_processing` | woven silk fabric input | Charge and batch records | batch_id; source_process_or_supplier; fabric_mass; moisture_condition; finish_state_in; internal_transfer_flag | Calibrated scale and batch charge record | kg | Each batch | Same period as wet output | All in-scope wet-processing lines | Sum charged fabric mass, separating purchased and internal transfers | Scale calibration; batch trace; supplier or internal-transfer record |
-| `cp_wet_energy` | `wet_processing` | electricity and steam inputs | Utility meters and supplier records | utility_type; meter_id; start_reading; end_reading; steam_mass; electricity_kWh; batch_id; allocation_parameter | Process meters; otherwise reconciled supplier/site meters with documented causal allocation | kg steam; kWh electricity | Each batch or meter interval | Same period as wet output | Pretreatment, dyeing, printing, finishing, drying, and associated treatment | Sum each utility separately and normalize to saleable output | Meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_wet_water_wastewater` | `wet_processing` | process-water input and wastewater output | Water and effluent meters, discharge logs, and laboratory records | inlet_volume; inlet_density; effluent_volume; effluent_density; pH; temperature; destination; treatment_status; sampling_time; batch_id | Key-location meters and relevant wastewater monitoring | kg | Each batch or meter interval; wastewater parameters at permit or BAT-relevant frequency | Same period as wet output | All in-scope wet lines and discharge or transfer points | Convert each stream to mass with documented density; report inflow and each outflow separately | Meter calibration; sampling record; laboratory QA/QC; water balance |
-| `cp_wet_outputs` | `wet_processing` | finished fabric output | Scale and final-inspection records | batch_id; finished_mass; moisture_condition; finish_state; dye_or_print_status; quality_grade; rejected_mass | Calibrated scale linked to final inspection | kg | Each batch | Same period as wet inputs | Final wet-process and inspection points | Sum saleable finished mass by declared product specification | Scale calibration; final-inspection record; batch release |
+| `cp_warp_weave_materials` | `warp_weave` | silk yarn inputs | Scale, issue, and stock records | batch_id; yarn_type; supplier; yarn_lot; opening_stock; issued_mass; return_mass; closing_stock; moisture_condition | Reconciled calibrated-scale and inventory records. Sum net issued mass by yarn type and batch, then normalize to saleable output | kg | Each batch, reconciled monthly | Same period as output | All in-scope yarn stores and looms | per 1 kg reference flow | Scale calibration; lot trace; stock reconciliation |
+| `cp_warp_weave_energy` | `warp_weave` | electricity input | Meter and equipment-activity records | meter_id; start_reading; end_reading; machine_id; operating_hours; measured_or_rated_demand; batch_id | Process submeter; otherwise reconciled site meter with documented causal allocation. Sum metered kWh or allocated reconciled kWh and convert to MJ | kWh | Each batch or meter interval | Same period as output | Warping, sizing, looms, inspection, and associated handling | per 1 kg reference flow | Meter calibration; site-meter reconciliation; allocation worksheet |
+| `cp_warp_weave_chemicals` | `warp_weave` | PVA sizing agent and lubricating oil inputs | Weighing, issue, purchase, and stock records | product_name; supplier; product_id; CAS_when_available; lot; issued_mass; returned_mass; opening_stock; closing_stock; process_step | Reconciled issue and stock records; every chemical product remains a separate row. Sum net consumed mass for each identified product; never aggregate unlike chemicals | kg | Each issue, reconciled monthly | Same period as output | Sizing and weaving equipment | per 1 kg reference flow | Invoice or batch sheet; product specification; stock reconciliation |
+| `cp_warp_weave_water` | `warp_weave` | sizing-liquor process water | Meter or batch-tank records | meter_id; volume; density; temperature; batch_id; use_step | Metered volume converted with stream-specific density, or direct mass measurement. Sum water mass attributable to the process | kg | Each batch or meter interval | Same period as output | Sizing preparation and equipment cleaning | per 1 kg reference flow | Meter calibration; tank-volume check; density record |
+| `cp_warp_weave_outputs` | `warp_weave` | saleable fabric and silk waste outputs | Scale, inspection, and transfer records | batch_id; output_mass; rejected_mass; waste_mass; moisture_condition; grade; destination | Calibrated scale linked to inspection and destination records. Sum saleable output and each separately transferred waste stream | kg | Each batch | Same period as inputs | All in-scope looms and inspection points | per 1 kg reference flow | Scale calibration; inspection record; waste transfer note |
+| `cp_wet_materials` | `wet_processing` | woven silk fabric input | Charge and batch records | batch_id; source_process_or_supplier; fabric_mass; moisture_condition; finish_state_in; internal_transfer_flag | Calibrated scale and batch charge record. Sum charged fabric mass, separating purchased and internal transfers | kg | Each batch | Same period as wet output | All in-scope wet-processing lines | per 1 kg reference flow | Scale calibration; batch trace; supplier or internal-transfer record |
+| `cp_wet_energy` | `wet_processing` | electricity and steam inputs | Utility meters and supplier records | utility_type; meter_id; start_reading; end_reading; steam_mass; electricity_kWh; batch_id; allocation_parameter | Process meters; otherwise reconciled supplier/site meters with documented causal allocation. Sum each utility separately and normalize to saleable output | kg steam; kWh electricity | Each batch or meter interval | Same period as wet output | Pretreatment, dyeing, printing, finishing, drying, and associated treatment | per 1 kg reference flow | Meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_wet_water_wastewater` | `wet_processing` | process-water input and wastewater output | Water and effluent meters, discharge logs, and laboratory records | inlet_volume; inlet_density; effluent_volume; effluent_density; pH; temperature; destination; treatment_status; sampling_time; batch_id | Key-location meters and relevant wastewater monitoring. Convert each stream to mass with documented density; report inflow and each outflow separately | kg | Each batch or meter interval; wastewater parameters at permit or BAT-relevant frequency | Same period as wet output | All in-scope wet lines and discharge or transfer points | per 1 kg reference flow | Meter calibration; sampling record; laboratory QA/QC; water balance |
+| `cp_wet_outputs` | `wet_processing` | finished fabric output | Scale and final-inspection records | batch_id; finished_mass; moisture_condition; finish_state; dye_or_print_status; quality_grade; rejected_mass | Calibrated scale linked to final inspection. Sum saleable finished mass by declared product specification | kg | Each batch | Same period as wet inputs | Final wet-process and inspection points | per 1 kg reference flow | Scale calibration; final-inspection record; batch release |
 
 ### Calculation Rules
 
@@ -363,6 +383,7 @@ Record wastewater leaving the wet-processing boundary to on-site treatment, off-
 | `calc_electricity_mj` | electricity rows | electricity_MJ = metered_electricity_kWh x 3.6 | reconciled metered kWh | MJ electricity |  |
 | `calc_process_mass_balance` | each foreground process | imbalance = mass inputs - saleable product - separately identified waste and other outputs - closing inventory change; retain the signed result and explanation. | conditioned input masses; output masses; inventory change | process mass-balance record | `eu-textiles-bat-2022` |
 | `calc_route_yield` | warp_weave and wet_processing | route_yield = saleable conditioned output mass / conditioned material input mass; calculate separately for each process and declared moisture basis. | conditioned material input; conditioned saleable output | process yield |  |
+| `calc_route_output` | Reference quantity and route selection | Use `woven_silk_fabric_output` for fabric released after weaving and `finished_woven_silk_fabric_output` for fabric released after the included wet processing. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

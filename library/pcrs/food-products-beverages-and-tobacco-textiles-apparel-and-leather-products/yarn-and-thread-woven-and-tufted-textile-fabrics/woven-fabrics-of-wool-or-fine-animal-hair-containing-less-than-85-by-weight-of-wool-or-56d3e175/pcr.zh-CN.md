@@ -33,11 +33,11 @@ status: candidate
 | How much | 1 kg 织物净质量 |
 | How well | 合格产出，羊毛/动物细毛质量占比低于 85%，并声明混纺组成、组织、幅宽、单位面积质量、颜色和整理状态 |
 | How long or cycle | 工厂门的一个报告生产批次；不设定使用寿命 |
-| reference_flow_link | `integrated_woven_fabric_manufacturing` 的 1 kg 合格参考产品产出 |
+| reference_flow_link | `reference_fabric_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 含羊毛或动物细毛重量少于85%的羊毛或动物细毛机织织物 `89be6289-db50-45f3-9a41-389357845e7f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ status: candidate
 | 必需限定信息 | 纤维质量组成；羊毛和动物细毛质量占比；其他纤维组分；织物组织；幅宽；单位面积质量；坯布/染色/整理状态；颜色或色号；整理和处理路线；生产地域；生产期间；发运和包装状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`integrated_woven_fabric_manufacturing` 的 1 kg 合格参考产品产出
 
 ## 4. 计量与单位规则
 
@@ -97,7 +99,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景记录接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_inputs`
@@ -112,7 +114,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景记录接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yarn_inputs`
@@ -127,7 +129,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景记录工艺水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -142,7 +144,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景计量或分配电力用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -157,7 +159,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景记录外购蒸汽质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam`
@@ -172,7 +174,7 @@ status: candidate
 - 数量规则：随报告批次供应的纸板卷芯前景记录质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_packaging`
@@ -187,7 +189,7 @@ status: candidate
 - 数量规则：随报告批次供应的低密度聚乙烯包装膜前景记录质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dispatch_packaging`
@@ -205,12 +207,14 @@ status: candidate
 
 合格工厂门机织织物是所有按批次归一化交换的定量参考。
 
+产出计量　在已声明调湿或含湿状态下的前景记录合格织物净质量。
+
 - 选定流：含羊毛或动物细毛重量少于85%的羊毛或动物细毛机织织物 `89be6289-db50-45f3-9a41-389357845e7f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：在已声明调湿或含湿状态下的前景记录合格织物净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product`
@@ -227,7 +231,7 @@ status: candidate
 - 数量规则：作为这一具体边角料废物流离开前景过程的前景记录质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_textile_offcuts`
@@ -242,7 +246,7 @@ status: candidate
 - 数量规则：归属于报告生产批次的前景记录废水质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_processing_wastewater`
@@ -260,18 +264,20 @@ status: candidate
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_inputs` | `integrated_woven_fabric_manufacturing` | 羊毛混纺和动物细毛混纺纱线输入 | 收货记录、领料记录和纤维组成证明 | 纱线身份；供应商；批次；纤维质量组成；接收质量；领用质量；退回质量 | 将采购/收货和生产领料记录与报告织物批次核对 | kg | 每次收货和批次领料 | 完整报告期和报告批次 | 报告工厂 | 按精确纱线身份汇总归属于批次的净纱线质量 | 经校准秤记录；供应商证明；批次追溯 |
-| `cp_process_water` | `integrated_woven_fabric_manufacturing` | 工艺水输入 | 流量计、批次记录或储罐平衡 | 仪表起止值；批次体积或质量；由体积换算质量时的密度；回用量；批次链接 | 读取过程级仪表或有文件支持的批次平衡，并避免对内部回用水重复计算边界输入 | kg | 每批次或仪表区间 | 完整报告期和报告批次 | 报告工厂 | 汇总归属于批次的净边界输入 | 仪表校准；水平衡；批次日志 |
-| `cp_electricity` | `integrated_woven_fabric_manufacturing` | 中压电力输入 | 电表和机器运行记录 | 仪表起止值；机器生产线；运行时间；批次；分配驱动因素 | 优先使用分表用量，并记录任何共用电力分配 | kWh | 每个仪表区间或生产批次 | 完整报告期和报告批次 | 报告工厂 | 汇总归属于批次的电力，不计上游发电损失 | 仪表校准；能源审计；运行日志 |
-| `cp_steam` | `integrated_woven_fabric_manufacturing` | 外购蒸汽输入 | 蒸汽表和批次记录 | 蒸汽表起止值；供应方；压力或状态；凝结水回流；批次链接 | 使用边界蒸汽表读数，并仅向批次归属净外购量 | kg | 每个仪表区间或批次 | 完整报告期和报告批次 | 报告工厂 | 汇总归属于批次的外购蒸汽 | 仪表校准；供应方发票；批次日志 |
-| `cp_dispatch_packaging` | `integrated_woven_fabric_manufacturing` | 纸板卷芯和 LDPE 薄膜输入 | 包装领用和发运记录 | 组件身份；材料；组件质量；领用数量；退回数量；批次链接 | 将包装库领用与发运织物卷核对 | kg | 每个发运批次 | 完整报告期和报告批次 | 报告工厂 | 分别汇总每种包装组件；包装不计入产品质量 | 秤记录；包装规格；发运记录 |
+| `cp_yarn_inputs` | `integrated_woven_fabric_manufacturing` | 羊毛混纺和动物细毛混纺纱线输入 | 收货记录、领料记录和纤维组成证明 | 纱线身份；供应商；批次；纤维质量组成；接收质量；领用质量；退回质量 | 将采购/收货和生产领料记录与报告织物批次核对。按精确纱线身份汇总归属于批次的净纱线质量 | kg | 每次收货和批次领料 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 经校准秤记录；供应商证明；批次追溯 |
+| `cp_process_water` | `integrated_woven_fabric_manufacturing` | 工艺水输入 | 流量计、批次记录或储罐平衡 | 仪表起止值；批次体积或质量；由体积换算质量时的密度；回用量；批次链接 | 读取过程级仪表或有文件支持的批次平衡，并避免对内部回用水重复计算边界输入。汇总归属于批次的净边界输入 | kg | 每批次或仪表区间 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 仪表校准；水平衡；批次日志 |
+| `cp_electricity` | `integrated_woven_fabric_manufacturing` | 中压电力输入 | 电表和机器运行记录 | 仪表起止值；机器生产线；运行时间；批次；分配驱动因素 | 优先使用分表用量，并记录任何共用电力分配。汇总归属于批次的电力，不计上游发电损失 | kWh | 每个仪表区间或生产批次 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 仪表校准；能源审计；运行日志 |
+| `cp_steam` | `integrated_woven_fabric_manufacturing` | 外购蒸汽输入 | 蒸汽表和批次记录 | 蒸汽表起止值；供应方；压力或状态；凝结水回流；批次链接 | 使用边界蒸汽表读数，并仅向批次归属净外购量。汇总归属于批次的外购蒸汽 | kg | 每个仪表区间或批次 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 仪表校准；供应方发票；批次日志 |
+| `cp_dispatch_packaging` | `integrated_woven_fabric_manufacturing` | 纸板卷芯和 LDPE 薄膜输入 | 包装领用和发运记录 | 组件身份；材料；组件质量；领用数量；退回数量；批次链接 | 将包装库领用与发运织物卷核对。分别汇总每种包装组件；包装不计入产品质量 | kg | 每个发运批次 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 秤记录；包装规格；发运记录 |
 | `cp_reference_product` | `integrated_woven_fabric_manufacturing` | 参考机织织物产出 | 生产和质量放行记录 | 产品身份；批次；毛质量；皮重；净质量；纤维组成；幅宽；单位面积质量；整理；含湿或调湿状态；合格和不合格质量 | 使用经校准的净质量测量记录质量放行产出 | kg | 每个生产批次 | 完整报告期和报告批次 | 报告工厂 | 仅汇总合格织物净质量 | 经校准秤；质量放行；组成检测或供应链追溯 |
-| `cp_textile_offcuts` | `integrated_woven_fabric_manufacturing` | 机织织物边角料产出 | 废物称重和转移记录 | 废物身份；来源生产线；批次；质量；库存变化；去向 | 称量具体边角料流，并核对转移量和库存变化 | kg | 每次转移和报告期末 | 完整报告期和报告批次 | 报告工厂 | 汇总作为已声明边角料流离开的净质量 | 经校准秤；废物转移单；库存核对 |
-| `cp_wet_processing_wastewater` | `integrated_woven_fabric_manufacturing` | 湿加工废水产出 | 排水流量计和处理/排放记录 | 流量或质量；换算使用的密度；批次或生产线；去向；回用量；批次链接 | 计量废水边界流，并排除同一前景过程内部回用的水 | kg | 每个排放区间或批次 | 完整报告期和报告批次 | 报告工厂 | 汇总离开过程边界的净废水 | 仪表校准；水平衡；处理或排放记录 |
+| `cp_textile_offcuts` | `integrated_woven_fabric_manufacturing` | 机织织物边角料产出 | 废物称重和转移记录 | 废物身份；来源生产线；批次；质量；库存变化；去向 | 称量具体边角料流，并核对转移量和库存变化。汇总作为已声明边角料流离开的净质量 | kg | 每次转移和报告期末 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 经校准秤；废物转移单；库存核对 |
+| `cp_wet_processing_wastewater` | `integrated_woven_fabric_manufacturing` | 湿加工废水产出 | 排水流量计和处理/排放记录 | 流量或质量；换算使用的密度；批次或生产线；去向；回用量；批次链接 | 计量废水边界流，并排除同一前景过程内部回用的水。汇总离开过程边界的净废水 | kg | 每个排放区间或批次 | 完整报告期和报告批次 | 报告工厂 | 每 1 kg 参考流 | 仪表校准；水平衡；处理或排放记录 |
 
 ### 计算规则
 

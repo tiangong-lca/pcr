@@ -37,11 +37,11 @@ Electron-microscope and diffraction-apparatus architectures differ materially. R
 | How much | One complete apparatus |
 | How well | Meets the manufacturer's declared resolution, measurement range, detector configuration, safety features, and documented factory acceptance criteria |
 | How long or cycle | One new apparatus at factory gate; service life and use-stage duty cycle are disclosed only if downstream stages are added |
-| reference_flow_link | The reference amount is the measured net mass of the one declared apparatus, excluding dispatch packaging and separately supplied spares |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one complete declared apparatus |
+| Reference amount | M |
 | Reference product flow | Microscopes (except optical microscopes) and diffraction apparatus `dd0f6b31-a7ef-48f9-b3aa-b4bfe44ec36d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Electron-microscope and diffraction-apparatus architectures differ materially. R
 | Required qualifiers | instrument family; model and configuration; net product mass; electron or X-ray source type; accelerating voltage or generator power as applicable; detector type and count; vacuum and cooling configuration; declared performance and factory acceptance criteria; manufacturing site and production period; dispatch packaging configuration |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the measured net mass of the one declared apparatus, excluding dispatch packaging and separately supplied spares
+
+Quantity basis — Measured net mass in kg of one complete declared apparatus
 
 ## 4. Measurement and Unit Rules
 
@@ -58,6 +62,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `mu_component_mass` | Component, subassembly, and packaging inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record installed or dispatched mass by stable part number and configuration; do not substitute purchase value or item count without a documented mass conversion. |
 | `mu_electricity_energy` | `integration_electricity` and `acceptance_test_electricity` | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings in kWh and convert to MJ with 1 kWh = 3.6 MJ; identify the meter, allocation window, and excluded non-production loads. |
 | `mu_water_mass` | `precision_cleaning_water` and `precision_cleaning_wastewater` | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records; when volume is metered, record temperature or the declared density factor used to convert volume to mass. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -103,7 +108,7 @@ Record the installed electron-optical column only for an electron-microscope con
 - Amount rule: measured installed mass when the electron-microscope route applies; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -118,7 +123,7 @@ Record the installed X-ray tube and generator source assembly only for a diffrac
 - Amount rule: measured installed mass when the diffraction-apparatus route applies; otherwise document not applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -133,7 +138,7 @@ Record the installed vacuum pump when the declared configuration uses it. Disclo
 - Amount rule: measured installed mass when a vacuum pump is within the declared make-versus-buy boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -148,7 +153,7 @@ Record installed detector modules by actual configuration, aggregating only mult
 - Amount rule: total measured mass of installed detector modules with this identity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -163,7 +168,7 @@ Record the configured computer workstation dispatched as part of the apparatus. 
 - Amount rule: measured dispatched mass of the configured control workstation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -178,7 +183,7 @@ Record the installed safety and stability enclosure as one fabricated steel prod
 - Amount rule: measured installed mass of the fabricated steel enclosure
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -193,7 +198,7 @@ Record electrical energy consumed by component integration and final mechanical/
 - Amount rule: work-order electricity meter reading converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_electricity`
@@ -226,7 +231,7 @@ Record process water supplied to aqueous precision cleaning when that operation 
 - Amount rule: measured process-water mass supplied to in-scope precision cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning`
@@ -251,7 +256,7 @@ Record non-hazardous wastewater discharged from in-scope aqueous cleaning. If te
 - Amount rule: measured discharged mass from the in-scope precision-cleaning operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_precision_cleaning`
@@ -274,7 +279,7 @@ Record electrical energy used to evacuate, energize, stabilize, calibrate, and p
 - Amount rule: acceptance-test meter reading converted from kWh to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_factory_electricity`
@@ -289,7 +294,7 @@ Record the EURO-format wooden pallet only when it is dispatched with the product
 - Amount rule: measured pallet mass divided by documented reuse count; otherwise full pallet mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one dispatched apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_packaging`
@@ -304,7 +309,7 @@ Record polyethylene foam remaining with the dispatched apparatus as one packagin
 - Amount rule: measured dispatched mass of polyethylene protective foam
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one dispatched apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_packaging`
@@ -322,12 +327,14 @@ Record polyethylene foam remaining with the dispatched apparatus as one packagin
 
 Record only apparatus that pass the declared factory acceptance test. The quantity is the verified net product mass of one complete configured apparatus.
 
+Output measurement — verified net mass of one accepted apparatus, excluding dispatch packaging and separately supplied spares.
+
 - Selected flow: Microscopes (except optical microscopes) and diffraction apparatus `dd0f6b31-a7ef-48f9-b3aa-b4bfe44ec36d`
 - Flow property / unit: Mass / kg
-- Amount rule: verified net mass of one accepted apparatus, excluding dispatch packaging and separately supplied spares
+- Amount rule: M kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one complete accepted apparatus
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_mass_acceptance`
@@ -352,11 +359,12 @@ Record only apparatus that pass the declared factory acceptance test. The quanti
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_integration` | Installed component and subassembly mass | As-built BOM and supplier mass record | serial/model; configuration; part_number; flow_role; quantity; unit_mass_kg; installed_mass_kg; supplier; upstream_dataset_id | Reconcile the released as-built BOM to supplier specifications or verified weighing | kg | Each accepted apparatus or homogeneous configuration batch | Same production period as the dataset | All manufacturing sites in scope | Sum quantity × verified unit mass by `row_id`; exclude parts included within another purchased subassembly | Released BOM revision, configuration record, supplier specification or calibrated scale record, reconciliation sign-off |
-| `cp_factory_electricity` | `component_integration`; `final_acceptance_packaging` | Integration and acceptance-test electricity | Submeter or work-order energy log | meter_id; opening_kWh; closing_kWh; timestamps; process_state; apparatus_serial; shared_load_driver; excluded_loads | Read dedicated meters or allocate a validated submeter total using a causal driver | kWh | Each work order or test campaign | Representative consecutive production period, normally at least 12 months for annual datasets | Each manufacturing site | Net kWh by process and accepted apparatus, then convert to MJ; keep the two electricity rows separate | Meter calibration, interval data, work-order timestamps, allocation worksheet, completeness reconciliation |
-| `cp_precision_cleaning` | `precision_cleaning` | Process water and wastewater | Water meter, batch record, and discharge record | operation_id; apparatus_serial; water_mass_kg_or_volume; temperature; density_factor; wastewater_mass_kg_or_volume; retained_water_kg; evaporation_kg; waste_classification | Meter input and discharge separately or document a closed mass-balance calculation | kg | Each cleaning batch | Same production period as the dataset | Each site performing aqueous precision cleaning | Allocate batch totals by recorded batch membership; convert volume to mass with documented density | Meter calibration, batch traveler, discharge classification, mass-balance reconciliation |
-| `cp_dispatch_packaging` | `final_acceptance_packaging` | Dispatched pallet and protective foam | Packaging BOM and packing record | apparatus_serial; packaging_part_number; material; quantity; unit_mass_kg; dispatched_mass_kg; reuse_count | Weigh or use verified supplier unit masses and reconcile to the packing list | kg | Each dispatched configuration or homogeneous packaging design | Current packaging design during the dataset period | Each dispatch site | Sum dispatched mass by material-specific row; divide pallet mass only by documented reuse count | Released packaging drawing/BOM, supplier mass specification, packing record, reuse-pool log |
+| `cp_component_bom` | `component_integration` | Installed component and subassembly mass | As-built BOM and supplier mass record | serial/model; configuration; part_number; flow_role; quantity; unit_mass_kg; installed_mass_kg; supplier; upstream_dataset_id | Reconcile the released as-built BOM to supplier specifications or verified weighing. Sum quantity × verified unit mass by `row_id`; exclude parts included within another purchased subassembly | kg | Each accepted apparatus or homogeneous configuration batch | Same production period as the dataset | All manufacturing sites in scope | per reference flow | Released BOM revision, configuration record, supplier specification or calibrated scale record, reconciliation sign-off |
+| `cp_factory_electricity` | `component_integration`; `final_acceptance_packaging` | Integration and acceptance-test electricity | Submeter or work-order energy log | meter_id; opening_kWh; closing_kWh; timestamps; process_state; apparatus_serial; shared_load_driver; excluded_loads | Read dedicated meters or allocate a validated submeter total using a causal driver. Net kWh by process and accepted apparatus, then convert to MJ; keep the two electricity rows separate | kWh | Each work order or test campaign | Representative consecutive production period, normally at least 12 months for annual datasets | Each manufacturing site | per reference flow | Meter calibration, interval data, work-order timestamps, allocation worksheet, completeness reconciliation |
+| `cp_precision_cleaning` | `precision_cleaning` | Process water and wastewater | Water meter, batch record, and discharge record | operation_id; apparatus_serial; water_mass_kg_or_volume; temperature; density_factor; wastewater_mass_kg_or_volume; retained_water_kg; evaporation_kg; waste_classification | Meter input and discharge separately or document a closed mass-balance calculation. Allocate batch totals by recorded batch membership; convert volume to mass with documented density | kg | Each cleaning batch | Same production period as the dataset | Each site performing aqueous precision cleaning | per reference flow | Meter calibration, batch traveler, discharge classification, mass-balance reconciliation |
+| `cp_dispatch_packaging` | `final_acceptance_packaging` | Dispatched pallet and protective foam | Packaging BOM and packing record | apparatus_serial; packaging_part_number; material; quantity; unit_mass_kg; dispatched_mass_kg; reuse_count | Weigh or use verified supplier unit masses and reconcile to the packing list. Sum dispatched mass by material-specific row; divide pallet mass only by documented reuse count | kg | Each dispatched configuration or homogeneous packaging design | Current packaging design during the dataset period | Each dispatch site | per reference flow | Released packaging drawing/BOM, supplier mass specification, packing record, reuse-pool log |
 | `cp_product_mass_acceptance` | `final_acceptance_packaging` | Reference product output and acceptance status | Final weighing/BOM record and factory acceptance report | apparatus_serial; model; configuration; gross_mass_kg; packaging_mass_kg; spare_mass_kg; net_product_mass_kg; acceptance_test_id; acceptance_result | Verify net apparatus mass and link it to a passed acceptance-test record | kg | Every accepted apparatus or verified homogeneous model configuration | Same production period as the dataset | Each manufacturing site | Net mass = gross mass - dispatch packaging - separately supplied spares; include only accepted units | Calibrated scale or reconciled as-built BOM, signed acceptance report, serial-number traceability |
+| `cp_accepted_unit_mass` | `final_acceptance_packaging` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or the verified as-built bill of materials. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -367,6 +375,7 @@ Record only apparatus that pass the declared factory acceptance test. The quanti
 | `calc_cleaning_balance` | `precision_cleaning_water`; `precision_cleaning_wastewater` | water_input_kg = wastewater_output_kg + retained_water_kg + evaporation_kg + measured_other_outputs; investigate and disclose residual | `cp_precision_cleaning` records | Reconciled kg per accepted apparatus |  |
 | `calc_packaging_mass` | `wooden_pallet`; `polyethylene_foam` | packaging_mass_kg = quantity × unit_mass_kg; divide reusable pallet mass only by documented completed uses | `cp_dispatch_packaging` records | kg per dispatched apparatus |  |
 | `calc_reference_product_mass` | `reference_product_output` | net_product_mass_kg = gross_mass_kg - dispatch_packaging_mass_kg - separately_supplied_spares_mass_kg | `cp_product_mass_acceptance` records | kg of accepted apparatus |  |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

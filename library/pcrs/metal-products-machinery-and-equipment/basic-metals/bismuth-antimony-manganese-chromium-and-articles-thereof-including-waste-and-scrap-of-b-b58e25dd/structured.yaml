@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable product"
   how_well: "Meets the declared chemical composition, purity or grade, form, dimensions where applicable, and acceptance specification at the plant gate"
   how_long_or_cycle: "One production lot or reporting-period production normalized to the reference mass; no use-duration function is credited"
-  reference_flow_link: "The reference product is the net conforming output after internal returns, rejects and off-spec material have been removed from saleable output"
+  reference_flow_link: "output_bismuth_metal"
 system_boundary:
   rules:
     - rule_id: sb_gate_boundary
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased metal-bearing feed, reagent, fuel, electricity supply, oxygen and process-water supply shall link to a geographically and technologically appropriate upstream dataset or carry an explicit unresolved-data disclosure"
   disclosure: "Declare the selected metal and product form, feed origin, primary/secondary shares, route stages, integrated upstream or downstream operations, pollution-control boundary, internal recycling, external treatment, transport boundary and omitted processes"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Bismuth metal, unwrought"
     uuid: ""
@@ -152,7 +152,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -172,7 +172,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -192,7 +192,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -212,7 +212,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -232,7 +232,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -252,7 +252,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -272,7 +272,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -290,13 +290,13 @@ process_inventory:
           name: "Bismuth metal, unwrought"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only saleable unwrought bismuth meeting the declared composition and grade. Internal returns, off-spec metal and co-produced metals are separate mass-balance outputs."
+          description: "Record only saleable unwrought bismuth meeting the declared composition and grade. Internal returns, off-spec metal and co-produced metals are separate mass-balance outputs. Output measurement — measured net conforming bismuth mass dispatched or transferred as finished product."
           amount:
-            expression: "measured net conforming bismuth mass dispatched or transferred as finished product"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -315,7 +315,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -333,7 +333,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -351,7 +351,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -372,7 +372,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net conforming unwrought bismuth metal at plant gate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -407,84 +407,84 @@ dataset_production:
       flow_role: "Bismuth-bearing feed, process chemicals and net product"
       record_type: "calibrated scales, tank receipts, stock records and laboratory certificates"
       raw_fields: "opening stock; receipts; transfers; closing stock; solution concentration; moisture; bismuth content; net product mass; grade"
-      collection_method: "reconcile transaction records and calibrated measurements to one production period"
+      collection_method: "reconcile transaction records and calibrated measurements to one production period. opening stock + receipts - closing stock - documented transfers, normalized by net conforming output"
       unit: "kg"
       frequency: "each receipt or batch, aggregated monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "all included process areas and storage"
-      aggregation_rule: "opening stock + receipts - closing stock - documented transfers, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration certificates, invoices, stock reconciliation and laboratory certificates"
     - protocol_id: cp_gas_volume_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Natural gas and industrial oxygen"
       record_type: "custody-transfer or submeter records"
       raw_fields: "meter start/end; temperature; absolute pressure; dry/wet basis; gas identity; allocation key"
-      collection_method: "read meters and convert to declared reference conditions"
+      collection_method: "read meters and convert to declared reference conditions. sum corrected volume assigned to included operations, normalized by net conforming output"
       unit: "m3"
       frequency: "continuous or each batch, aggregated monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "all included furnaces, refining vessels and abatement units"
-      aggregation_rule: "sum corrected volume assigned to included operations, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, gas specification and reference-condition calculation"
     - protocol_id: cp_electricity_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Electricity"
       record_type: "revenue meter and process submeter records"
       raw_fields: "meter start/end; voltage level; purchased supply; on-site generation; export; losses; allocation key"
-      collection_method: "reconcile facility and process meters"
+      collection_method: "reconcile facility and process meters. purchased + included on-site generation - exports - excluded uses, normalized by net conforming output"
       unit: "MJ"
       frequency: "continuous, aggregated monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "all included preparation, recovery, refining, casting and control operations"
-      aggregation_rule: "purchased + included on-site generation - exports - excluded uses, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, utility invoices and reconciliation"
     - protocol_id: cp_water_mass_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Fresh process-water input"
       record_type: "water meter and tank records"
       raw_fields: "meter start/end; source; density basis; recirculated water; discharge"
-      collection_method: "meter fresh makeup separately from internal circulation and convert volume to mass using documented density"
+      collection_method: "meter fresh makeup separately from internal circulation and convert volume to mass using documented density. fresh input only, normalized by net conforming output"
       unit: "kg"
       frequency: "continuous or daily, aggregated monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "all included process and control operations"
-      aggregation_rule: "fresh input only, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, density record and water balance"
     - protocol_id: cp_residue_mass_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Slag and captured dust"
       record_type: "calibrated scale tickets and laboratory records"
       raw_fields: "gross/tare mass; moisture; bismuth content; other metals; destination; internal return"
-      collection_method: "weigh each shipment or batch and reconcile internal returns"
+      collection_method: "weigh each shipment or batch and reconcile internal returns. mass leaving the boundary only, normalized by net conforming output"
       unit: "kg"
       frequency: "each batch or shipment"
       temporal_coverage: "full declared reporting period"
       site_scope: "all included recovery, refining, casting and abatement operations"
-      aggregation_rule: "mass leaving the boundary only, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "scale calibration, waste manifests and analyses"
     - protocol_id: cp_wastewater_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Bismuth-refining wastewater"
       record_type: "discharge meter, tank and analytical records"
       raw_fields: "volume or mass; density; treatment stage; suspended solids; dissolved metals; destination"
-      collection_method: "meter the final boundary transfer and retain representative analyses"
+      collection_method: "meter the final boundary transfer and retain representative analyses. mass leaving the boundary, normalized by net conforming output"
       unit: "kg"
       frequency: "continuous or each discharge, aggregated monthly"
       temporal_coverage: "full declared reporting period"
       site_scope: "final included wastewater-treatment boundary"
-      aggregation_rule: "mass leaving the boundary, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration, sampling plan, laboratory results and transfer records"
     - protocol_id: cp_direct_emission_records
       process_id: "bismuth_recovery_refining"
       flow_role: "Direct fossil carbon dioxide"
       record_type: "stack measurement or foreground fuel-and-carbon records"
       raw_fields: "measured CO2; fuel volume; fuel carbon content; oxidation basis; excluded upstream emissions"
-      collection_method: "prefer direct measurement; otherwise calculate with a documented carbon balance and reconcile fuel use"
+      collection_method: "prefer direct measurement; otherwise calculate with a documented carbon balance and reconcile fuel use. sum direct fossil CO2 only, normalized by net conforming output"
       unit: "kg"
       frequency: "campaign or continuous measurement, aggregated to reporting period"
       temporal_coverage: "representative operation over the declared reporting period"
       site_scope: "all included direct combustion and oxidation sources"
-      aggregation_rule: "sum direct fossil CO2 only, normalized by net conforming output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "monitoring report, laboratory carbon analysis, calculation and uncertainty record"
   calculation_rules:
     - id: calc_reference_normalization
@@ -616,19 +616,19 @@ data_sources:
     used_for: "Functional-unit normalization, allocation hierarchy, data collection, quality and reporting rules"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a5a4e9af58ed8da6e35c72c929b2f16fde790a3de321e1c33f7aa98b301b6db1"
+  source_sha256: "sha256:cf270a5d07a172d7d2b90e72cd5dd874891bfe7b7a5542d124de14c55a337ac2"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6659"
+    - unit_id: "normative_6699"
       family: "system_boundary"
       span:
         start:
-          offset: 6659
-          line: 63
+          offset: 6699
+          line: 65
           column: 1
         end:
-          offset: 9778
-          line: 84
+          offset: 9818
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Bismuth-rich lead-refining crust or another explicitly named primary or secondary metal-bearing feed received at the foreground facility gate |\n| starting_condition_role | Purchased or transferred feed entering the first foreground preparation, recovery or refining operation |\n| product_classification_scope | Bismuth, antimony, manganese or chromium metal and articles thereof, plus bismuth or manganese waste and scrap; related ferroalloys and antimony/chromium scrap are outside this identity |\n| recursive_input_rule | A covered metal or eligible bismuth/manganese scrap crossing the foreground gate is recorded once as a concrete product input with an upstream dataset; material recirculated within the same foreground system is an internal transfer and is not counted again as purchased input or co-product |\n| upstream_dataset_requirement | Every purchased metal-bearing feed, reagent, fuel, electricity supply, oxygen and process-water supply shall link to a geographically and technologically appropriate upstream dataset or carry an explicit unresolved-data disclosure |\n| disclosure | Declare the selected metal and product form, feed origin, primary/secondary shares, route stages, integrated upstream or downstream operations, pollution-control boundary, internal recycling, external treatment, transport boundary and omitted processes |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_gate_boundary` | foreground metal production | Include directly controlled feed preparation, recovery or extraction, refining, casting, route-integrated forming, internal recycling, pollution control and dispatch preparation from received feed to net conforming product; disclose every integrated or omitted stage. | `eu-jrc-nfm-bref-2017` |\n| `sb_upstream_inputs` | purchased inputs | Keep mining, mine-site beneficiation and production of purchased materials outside the foreground gate, but represent each purchased input with a suitable upstream dataset. | `eu-jrc-nfm-bref-2017` |\n| `sb_direct_emissions` | foreground releases | Record measured direct releases from handling, thermal or electrolytic recovery, refining, casting, product handling and abatement; do not substitute upstream electricity emissions for direct stack or fugitive releases. | `us-epa-ap42-ferroalloy` |\n| `sb_alternative_routes` | non-representative covered products | A route for antimony, manganese, chromium, a fabricated article, or eligible scrap is conforming only when the data package adds its concrete feed, reagent, energy, residue and direct-emission exchanges; the representative bismuth cards are not default values for another route. | `un-cpc-3-0-2025`, `us-epa-ap42-ferroalloy` |\n| `sb_recursive_inputs` | same-category inputs and internal returns | Record same-category materials crossing the facility gate once with their upstream dataset; keep internal returns as internal transfers and avoid a recursive product-category loop or double counting. | `eu-commission-pef-2021` |\n\n"
       headings:
@@ -647,12 +647,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6659
-              line: 63
+              offset: 6699
+              line: 65
               column: 1
             end:
-              offset: 6680
-              line: 63
+              offset: 6720
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -667,16 +667,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21101"
+    - unit_id: "normative_20717"
       family: "allocation"
       span:
         start:
-          offset: 21101
-          line: 293
+          offset: 20717
+          line: 297
           column: 1
         end:
-          offset: 22459
-          line: 302
+          offset: 22075
+          line: 306
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | separately metered recovery, refining, forming and treatment operations | Subdivide the foreground system and assign directly measured inputs, outputs and emissions to the process that causes them before applying any allocation. | `eu-commission-pef-2021` |\n| `allocation_physical_relation` | unavoidable multi-output operations | If subdivision or system expansion is not feasible, use a demonstrated causal physical relationship, such as a process-specific recoverable-metal balance; document the relationship, data and sensitivity. Do not default automatically to gross mass or market value. | `eu-commission-pef-2021` |\n| `allocation_other_relation` | multi-output operations without a defensible physical relationship | If another relationship is required, disclose and justify it, preserve total assigned burdens, and report a sensitivity result for the principal alternative. | `eu-commission-pef-2021` |\n| `allocation_internal_returns` | internal scrap, dust, slag or metal returned within the foreground boundary | Treat an internal return as an internal transfer: do not create an avoided-product credit, new purchased input or co-product output for the same circulation. | `eu-commission-pef-2021` |\n\n"
       headings:
@@ -695,12 +695,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21101
-              line: 293
+              offset: 20717
+              line: 297
               column: 1
             end:
-              offset: 21141
-              line: 293
+              offset: 20757
+              line: 297
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -715,16 +715,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_30462"
+    - unit_id: "normative_30395"
       family: "validation"
       span:
         start:
-          offset: 30462
-          line: 336
+          offset: 30395
+          line: 342
           column: 1
         end:
-          offset: 32746
-          line: 349
+          offset: 32679
+          line: 355
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | reference flow | Reject a package that omits the selected metal, product form, composition, grade, route, primary/secondary share, geography, reporting period, gate or net-mass basis. | `un-cpc-3-0-2025` |\n| `validation_reference_mass` | normalization | Confirm that every reported exchange is normalized to 1 kg of net conforming reference product and that internal returns and off-spec product are excluded from the denominator. | |\n| `validation_atomic_inventory` | inventory rows | Reject collection labels, combined utilities, unspecified fuels, unspecified chemicals, grouped wastes or grouped emissions; each exchange shall be one concrete product, waste or elementary flow with its own applicability condition. | |\n| `validation_uuid_semantics` | Tiangong identities | A UUID is acceptable only when its public state, English and Chinese names, flow type, classification, property, unit group, product state and process role match the selected exchange; unresolved exact identities remain blank and disclosed. | |\n| `validation_route_completeness` | alternative products and routes | Reject use of the representative bismuth inventory for antimony, manganese, chromium, articles or scrap unless the package replaces it with concrete route-specific feed, reagent, energy, residue, wastewater and direct-emission exchanges. | `us-epa-ap42-ferroalloy`, `eu-jrc-nfm-bref-2017` |\n| `validation_boundary_allocation` | boundary and multi-output operations | Confirm that included and excluded operations, upstream links, internal recycling, external treatment and the allocation hierarchy are documented and that assigned burdens are conserved. | `eu-commission-pef-2021` |\n| `validation_ranges` | quantitative QA | No external typical range is prescribed by this authored PCR; validate values against reconciled foreground records and do not invent a range from one study, one scenario or incompatible product states. | |\n| `validation_bilingual` | bilingual data package guidance | Confirm that Chinese UUID-bearing names use the directly read Tiangong Chinese baseName and that row ids, UUIDs, controlled values and rule ids match the English rendering. | |\n\n"
       headings:
@@ -743,12 +743,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 30462
-              line: 336
+              offset: 30395
+              line: 342
               column: 1
             end:
-              offset: 30484
-              line: 336
+              offset: 30417
+              line: 342
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -767,272 +767,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_gate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 8196
-          line: 78
+          offset: 8236
+          line: 80
           column: 1
         end:
-          offset: 8543
-          line: 78
+          offset: 8583
+          line: 80
           column: 348
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 8544
-          line: 79
+          offset: 8584
+          line: 81
           column: 1
         end:
-          offset: 8787
-          line: 79
+          offset: 8827
+          line: 81
           column: 244
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_direct_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 8788
-          line: 80
+          offset: 8828
+          line: 82
           column: 1
         end:
-          offset: 9084
-          line: 80
+          offset: 9124
+          line: 82
           column: 297
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_alternative_routes"
       identity_kind: "explicit"
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 9085
-          line: 81
+          offset: 9125
+          line: 83
           column: 1
         end:
-          offset: 9477
-          line: 81
+          offset: 9517
+          line: 83
           column: 393
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_recursive_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 9478
-          line: 82
+          offset: 9518
+          line: 84
           column: 1
         end:
-          offset: 9776
-          line: 82
+          offset: 9816
+          line: 84
           column: 299
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_21101"
+      unit_id: "normative_20717"
       source_span:
         start:
-          offset: 21214
-          line: 297
+          offset: 20830
+          line: 301
           column: 1
         end:
-          offset: 21504
-          line: 297
+          offset: 21120
+          line: 301
           column: 291
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_21101"
+      unit_id: "normative_20717"
       source_span:
         start:
-          offset: 21505
-          line: 298
+          offset: 21121
+          line: 302
           column: 1
         end:
-          offset: 21870
-          line: 298
+          offset: 21486
+          line: 302
           column: 366
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_21101"
+      unit_id: "normative_20717"
       source_span:
         start:
-          offset: 21871
-          line: 299
+          offset: 21487
+          line: 303
           column: 1
         end:
-          offset: 22158
-          line: 299
+          offset: 21774
+          line: 303
           column: 288
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_21101"
+      unit_id: "normative_20717"
       source_span:
         start:
-          offset: 22159
-          line: 300
+          offset: 21775
+          line: 304
           column: 1
         end:
-          offset: 22457
-          line: 300
+          offset: 22073
+          line: 304
           column: 299
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 30557
-          line: 340
+          offset: 30490
+          line: 346
           column: 1
         end:
-          offset: 30788
-          line: 340
+          offset: 30721
+          line: 346
           column: 232
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 30789
-          line: 341
+          offset: 30722
+          line: 347
           column: 1
         end:
-          offset: 31017
-          line: 341
+          offset: 30950
+          line: 347
           column: 229
     - pointer: "/validation_rules/2"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 31018
-          line: 342
+          offset: 30951
+          line: 348
           column: 1
         end:
-          offset: 31305
-          line: 342
+          offset: 31238
+          line: 348
           column: 288
     - pointer: "/validation_rules/3"
       rule_id: "validation_uuid_semantics"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 31306
-          line: 343
+          offset: 31239
+          line: 349
           column: 1
         end:
-          offset: 31604
-          line: 343
+          offset: 31537
+          line: 349
           column: 299
     - pointer: "/validation_rules/4"
       rule_id: "validation_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 31605
-          line: 344
+          offset: 31538
+          line: 350
           column: 1
         end:
-          offset: 31965
-          line: 344
+          offset: 31898
+          line: 350
           column: 361
     - pointer: "/validation_rules/5"
       rule_id: "validation_boundary_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 31966
-          line: 345
+          offset: 31899
+          line: 351
           column: 1
         end:
-          offset: 32257
-          line: 345
+          offset: 32190
+          line: 351
           column: 292
     - pointer: "/validation_rules/6"
       rule_id: "validation_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 32258
-          line: 346
+          offset: 32191
+          line: 352
           column: 1
         end:
-          offset: 32506
-          line: 346
+          offset: 32439
+          line: 352
           column: 249
     - pointer: "/validation_rules/7"
       rule_id: "validation_bilingual"
       identity_kind: "explicit"
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 32507
-          line: 347
+          offset: 32440
+          line: 353
           column: 1
         end:
-          offset: 32744
-          line: 347
+          offset: 32677
+          line: 353
           column: 238
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 6659
-          line: 63
+          offset: 6699
+          line: 65
           column: 1
         end:
-          offset: 6680
-          line: 63
+          offset: 6720
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6659"
+      unit_id: "normative_6699"
       source_span:
         start:
-          offset: 6708
-          line: 67
+          offset: 6748
+          line: 69
           column: 1
         end:
-          offset: 8123
-          line: 74
+          offset: 8163
+          line: 76
           column: 270
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21101"
+      unit_id: "normative_20717"
       source_span:
         start:
-          offset: 21101
-          line: 293
+          offset: 20717
+          line: 297
           column: 1
         end:
-          offset: 21141
-          line: 293
+          offset: 20757
+          line: 297
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_30462"
+      unit_id: "normative_30395"
       source_span:
         start:
-          offset: 30462
-          line: 336
+          offset: 30395
+          line: 342
           column: 1
         end:
-          offset: 30484
-          line: 336
+          offset: 30417
+          line: 342
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1041,5 +1041,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a5a4e9af58ed8da6e35c72c929b2f16fde790a3de321e1c33f7aa98b301b6db1"
-  generated_content_sha256: "sha256:1b3a6db75c946ebcd354e4b90e1ab953bbc845a63ad5d4c20c1fbc7724b72a25"
+    sha256: "sha256:cf270a5d07a172d7d2b90e72cd5dd874891bfe7b7a5542d124de14c55a337ac2"
+  generated_content_sha256: "sha256:f7759e6c755b2209a8b8498be79f1803fb430b47e76ac5383eb03621a244d727"

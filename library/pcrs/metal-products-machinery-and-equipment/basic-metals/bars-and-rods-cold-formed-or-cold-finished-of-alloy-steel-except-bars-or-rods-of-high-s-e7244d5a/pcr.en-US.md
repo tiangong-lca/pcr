@@ -33,11 +33,11 @@ High-speed-steel bars and rods, silico-manganese-steel bars and rods, wire, holl
 | How much | 1,000 kg net mass of reference product |
 | How well | Meets the declared alloy grade, cross-section, dimensional tolerances, mechanical-property condition, and surface-finish specification |
 | How long or cycle | One production accounting period ending at the producing-site dispatch gate; no use duration is represented |
-| reference_flow_link | Net mass of conforming output is fixed to 1,000 kg after excluding packaging, dunnage, offcuts, scale, swarf, and other non-product material |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Cold-formed or cold-finished alloy-steel bars and rods |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ High-speed-steel bars and rods, silico-manganese-steel bars and rods, wire, holl
 | Required qualifiers | alloy grade and composition specification; high-speed-steel exclusion; silico-manganese-steel exclusion; cold-processing route; input product form; output cross-section and dimensions; dimensional tolerance; delivery form; heat-treatment condition; surface condition and roughness where specified; rust-preventive oil presence; producing site and geography; accounting period; electricity supplier, geography, voltage, technology, and delivery boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of conforming output is fixed to 1,000 kg after excluding packaging, dunnage, offcuts, scale, swarf, and other non-product material
 
 ## 4. Measurement and Unit Rules
 
@@ -98,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record received hot-rolled alloy-steel bar or rod mass and reconcile grade, dimensions, and state to the upstream dataset.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Bars and rods of alloy steel, not further worked than forged, hot-rolled, hot-drawn or extruded (except bars or rods of high-speed steel or silico-manganese steel) `c11c7e9a-d020-4b89-a50c-4a82c0f76943`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured received mass attributable to the accounting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
@@ -113,12 +117,14 @@ Record received hot-rolled alloy-steel bar or rod mass and reconcile grade, dime
 
 Record alternating-current electricity delivered to actual handling, descaling, pickling, rinsing, and pumps.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: process-submetered electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_preparation_records`
@@ -128,13 +134,15 @@ Record alternating-current electricity delivered to actual handling, descaling, 
 
 Include hydrochloric-acid solution only for a route that consumes it; record supplied solution mass and concentration.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net solution make-up consumed by hydrochloric-acid pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -143,13 +151,15 @@ Include hydrochloric-acid solution only for a route that consumes it; record sup
 
 Include sulfuric-acid solution only for a route that consumes it; record supplied solution mass and concentration.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Sulfuric acid solution
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net solution make-up consumed by sulfuric-acid pickling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -158,13 +168,15 @@ Include sulfuric-acid solution only for a route that consumes it; record supplie
 
 Include process water only when used; measure fresh make-up crossing the site boundary, not internal recirculation.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured fresh process-water make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -181,13 +193,15 @@ Include process water only when used; measure fresh make-up crossing the site bo
 
 Record the mass leaving surface preparation, with surface state and route declared.
 
+Source basis — per surface-preparation campaign.
+
 - Selected flow: Surface-prepared alloy-steel bar or rod
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured output mass after preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per surface-preparation campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -198,13 +212,15 @@ Record the mass leaving surface preparation, with surface state and route declar
 
 Include alloy-steel scale only when mechanical descaling or scale separation produces this waste.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Alloy-steel scale waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured collected scale sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -213,13 +229,15 @@ Include alloy-steel scale only when mechanical descaling or scale separation pro
 
 Include iron-bearing spent hydrochloric liquor only when it leaves the foreground as waste.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Iron-bearing spent hydrochloric pickling liquor
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net spent liquor transferred to treatment or regeneration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -228,13 +246,15 @@ Include iron-bearing spent hydrochloric liquor only when it leaves the foregroun
 
 Include iron-bearing spent sulfuric liquor only when it leaves the foreground as waste.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Iron-bearing spent sulfuric pickling liquor
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net spent liquor transferred to treatment or regeneration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -243,13 +263,15 @@ Include iron-bearing spent sulfuric liquor only when it leaves the foreground as
 
 Include acidic rinse wastewater only when transferred to on-site or external treatment.
 
+Source basis — per 1,000 kg prepared alloy-steel bar or rod output.
+
 - Selected flow: Acidic pickling-rinse wastewater
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured wastewater transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -265,13 +287,15 @@ Include acidic rinse wastewater only when transferred to on-site or external tre
 
 Carry the measured surface-preparation output into the declared cold-processing route.
 
+Source basis — per cold-processing campaign.
+
 - Selected flow: Surface-prepared alloy-steel bar or rod
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured intermediate input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cold-processing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -280,13 +304,15 @@ Carry the measured surface-preparation output into the declared cold-processing 
 
 Record electricity for the declared cold-drawing, grinding, or peeling equipment and direct auxiliaries.
 
+Source basis — per 1,000 kg cold-finished alloy-steel bar or rod output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: process-submetered electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-finished alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -295,13 +321,15 @@ Record electricity for the declared cold-drawing, grinding, or peeling equipment
 
 Include one identified drawing lubricant only when the route uses cold drawing.
 
+Source basis — per 1,000 kg cold-drawn alloy-steel bar or rod output.
+
 - Selected flow: Steel drawing lubricant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net lubricant make-up consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-drawn alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -310,13 +338,15 @@ Include one identified drawing lubricant only when the route uses cold drawing.
 
 Include identified grinding fluid only when wet grinding is performed; exclude recirculated fluid from net make-up.
 
+Source basis — per 1,000 kg ground alloy-steel bar or rod output.
+
 - Selected flow: Steel grinding fluid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net grinding-fluid make-up consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg ground alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -325,13 +355,15 @@ Include identified grinding fluid only when wet grinding is performed; exclude r
 
 Include the specific abrasive product consumed by the grinding route, separately from grinding fluid.
 
+Source basis — per 1,000 kg ground alloy-steel bar or rod output.
+
 - Selected flow: Abrasives `685e7b7f-1555-4112-aa0b-3786e5508534`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured abrasive replacement mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg ground alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -348,13 +380,15 @@ Include the specific abrasive product consumed by the grinding route, separately
 
 Record cold-processed output before optional annealing and final conditioning, with route and state declared.
 
+Source basis — per cold-processing campaign.
+
 - Selected flow: Cold-finished alloy-steel bar or rod before final conditioning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured cold-processed output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cold-processing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -365,13 +399,15 @@ Record cold-processed output before optional annealing and final conditioning, w
 
 Include spent drawing lubricant containing alloy-steel fines only when it leaves the drawing circuit.
 
+Source basis — per 1,000 kg cold-drawn alloy-steel bar or rod output.
+
 - Selected flow: Spent steel drawing lubricant
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured spent lubricant transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg cold-drawn alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -380,13 +416,15 @@ Include spent drawing lubricant containing alloy-steel fines only when it leaves
 
 Include spent grinding fluid containing alloy-steel fines only when it leaves the grinding circuit.
 
+Source basis — per 1,000 kg ground alloy-steel bar or rod output.
+
 - Selected flow: Spent steel grinding fluid
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured spent fluid transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg ground alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -395,13 +433,15 @@ Include spent grinding fluid containing alloy-steel fines only when it leaves th
 
 Include alloy-steel swarf removed by grinding or peeling as a separate waste exchange.
 
+Source basis — per 1,000 kg ground or peeled alloy-steel bar or rod output.
+
 - Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured swarf mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg ground or peeled alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -410,13 +450,15 @@ Include alloy-steel swarf removed by grinding or peeling as a separate waste exc
 
 Include end crops generated during cold processing when they leave with waste status.
 
+Source basis — per 1,000 kg cold-finished alloy-steel bar or rod output.
+
 - Selected flow: Alloy-steel end-crop waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured end-crop mass sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cold-finished alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -425,13 +467,15 @@ Include end crops generated during cold processing when they leave with waste st
 
 Include used abrasive containing alloy-steel particles only when removed for treatment.
 
+Source basis — per 1,000 kg ground alloy-steel bar or rod output.
+
 - Selected flow: Waste abrasive `69bac8b0-e9df-4945-9c94-f65c63531203`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured used abrasive mass transferred to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg ground alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_processing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -447,13 +491,15 @@ Include used abrasive containing alloy-steel particles only when removed for tre
 
 Include this intermediate only when the specification requires post-cold-processing heat treatment.
 
+Source basis — per annealing campaign.
+
 - Selected flow: Cold-finished alloy-steel bar or rod for annealing
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured furnace charge mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per annealing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -462,13 +508,15 @@ Include this intermediate only when the specification requires post-cold-process
 
 Include gaseous natural gas only when consumed; declare supply geography, furnace function and technology, and reference volume conditions.
 
+Source basis — per 1,000 kg annealed cold-finished alloy-steel bar or rod output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66`; Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66`; m3
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg annealed cold-finished alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -477,13 +525,15 @@ Include gaseous natural gas only when consumed; declare supply geography, furnac
 
 Record electricity delivered to furnace controls, fans, handling, and electrically heated zones.
 
+Source basis — per 1,000 kg annealed cold-finished alloy-steel bar or rod output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: process-submetered electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg annealed cold-finished alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_annealing_records`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -500,13 +550,15 @@ Record electricity delivered to furnace controls, fans, handling, and electrical
 
 Record output mass with heat-treatment condition and conformity status declared.
 
+Source basis — per annealing campaign.
+
 - Selected flow: Annealed cold-finished alloy-steel bar or rod
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured annealed output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per annealing campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_annealing_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -519,13 +571,15 @@ Record output mass with heat-treatment condition and conformity status declared.
 
 Include direct fossil carbon dioxide from on-site natural-gas combustion; exclude upstream gas-supply emissions here.
 
+Source basis — per 1,000 kg annealed cold-finished alloy-steel bar or rod output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: direct stack measurement or carbon-balance calculation from collected gas quantity, carbon content, and oxidation data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg annealed cold-finished alloy-steel bar or rod output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_annealing_records`
 - Sources: `worldsteel-lci-methodology-2017`
@@ -540,13 +594,15 @@ Include direct fossil carbon dioxide from on-site natural-gas combustion; exclud
 
 Record the intermediate entering final conditioning, with annealed or unannealed state declared.
 
+Source basis — per final-conditioning campaign.
+
 - Selected flow: Cold-finished alloy-steel bar or rod before final conditioning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured intermediate input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final-conditioning campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
 - Sources: `ec-jrc-fmp-bref-2022`
@@ -555,12 +611,14 @@ Record the intermediate entering final conditioning, with annealed or unannealed
 
 Record electricity delivered to straightening, cutting, inspection, and dispatch preparation.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66`; Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66`; MJ
 - Amount rule: process-submetered electricity converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -570,12 +628,14 @@ Record electricity delivered to straightening, cutting, inspection, and dispatch
 
 Include identified rust-preventive oil only when intentionally applied to saleable product.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Rust-preventive oil for steel
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured net oil make-up applied to conforming product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -593,12 +653,14 @@ Include identified rust-preventive oil only when intentionally applied to saleab
 
 This is the declared reference product; its exact Tiangong product-flow UUID remains unresolved.
 
+Output measurement — exactly 1,000 kg net conforming product by reference-flow normalization.
+
 - Selected flow: Cold-formed or cold-finished alloy-steel bars and rods
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
-- Amount rule: exactly 1,000 kg net conforming product by reference-flow normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per declared reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -608,12 +670,14 @@ This is the declared reference product; its exact Tiangong product-flow UUID rem
 
 Include sorted scrap as product output only when specifications, ownership transfer, market acceptance, and non-waste status are documented.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Recovered alloy-steel scrap
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured mass released with product or co-product status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -625,12 +689,14 @@ Include sorted scrap as product output only when specifications, ownership trans
 
 Include final offcuts only when they leave as waste; do not duplicate mass reported as recovered scrap.
 
+Source basis — per 1,000 kg net conforming reference-product output.
+
 - Selected flow: Alloy-steel offcut waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`; kg
 - Amount rule: measured offcut mass sent to the declared waste treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net conforming reference-product output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_conditioning_records`
@@ -654,10 +720,10 @@ Include final offcuts only when they leave as waste; do not duplicate mass repor
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_surface_preparation_records` | `surface_preparation` | feedstock, energy, chemicals, water, prepared output, and wastes | scales, invoices, batch sheets, make-up logs, meters, and transfer records | date; batch; grade; input/output mass; kWh; acid type; solution mass/concentration; water; waste mass/destination | collect by batch or meter interval and reconcile to orders | kg; kWh; m3 as metered | batch or meter interval, monthly aggregation | representative continuous 12 months | process equipment and direct auxiliaries | sum attributable records, convert electricity to MJ, subtract internal recirculation, normalize | calibration; certificates; tests; batch reconciliation; transfer documents |
-| `cp_cold_processing_records` | `cold_processing` | intermediate, electricity, auxiliaries, output, and wastes | scales, orders, route logs, meters, issue logs, and waste records | date; batch; route; dimensions; masses; kWh; lubricant/fluid/abrasive mass; waste destination | collect separately for drawing, grinding, or peeling | kg; kWh | batch or meter interval, monthly aggregation | representative continuous 12 months | cold-processing line and direct auxiliaries | reconcile by route, convert electricity to MJ, normalize to output | calibration; route logs; issue records; transfers; inspection |
-| `cp_annealing_records` | `annealing` | charge, gas, electricity, output, and fossil CO2 | scales, furnace logs, meters, fuel analysis, and stack or carbon records | date; batch; furnace; masses; temperature cycle; gas and conditions; gas carbon; kWh; fossil CO2 | collect each campaign; retain non-operation evidence when absent | kg; m3; kWh; kg CO2 | batch or meter interval, monthly aggregation | representative continuous 12 months | furnace and direct controls, fans, and handling | convert electricity, normalize gas, calculate CO2 from collected carbon data or monitoring, normalize | calibration; furnace logs; fuel certificates; worksheet or stack report |
-| `cp_final_conditioning_records` | `final_conditioning` | intermediate, electricity, oil, product, waste, and scrap | scales, orders, meters, issue records, inspection, and transfers | date; batch; input mass; kWh; oil; conforming output; waste; scrap; status; destination | collect by batch and reconcile every steel disposition | kg; kWh | batch or meter interval, monthly aggregation | representative continuous 12 months | final operations and dispatch preparation | convert electricity, separate statuses without double counting, normalize to 1,000 kg | calibration; release; issue records; status evidence; mass-balance sign-off |
+| `cp_surface_preparation_records` | `surface_preparation` | feedstock, energy, chemicals, water, prepared output, and wastes | scales, invoices, batch sheets, make-up logs, meters, and transfer records | date; batch; grade; input/output mass; kWh; acid type; solution mass/concentration; water; waste mass/destination | collect by batch or meter interval and reconcile to orders. sum attributable records, convert electricity to MJ, subtract internal recirculation, normalize | kg; kWh; m3 as metered | batch or meter interval, monthly aggregation | representative continuous 12 months | process equipment and direct auxiliaries | per 1000 kg reference flow | calibration; certificates; tests; batch reconciliation; transfer documents |
+| `cp_cold_processing_records` | `cold_processing` | intermediate, electricity, auxiliaries, output, and wastes | scales, orders, route logs, meters, issue logs, and waste records | date; batch; route; dimensions; masses; kWh; lubricant/fluid/abrasive mass; waste destination | collect separately for drawing, grinding, or peeling. reconcile by route, convert electricity to MJ, normalize to output | kg; kWh | batch or meter interval, monthly aggregation | representative continuous 12 months | cold-processing line and direct auxiliaries | per 1000 kg reference flow | calibration; route logs; issue records; transfers; inspection |
+| `cp_annealing_records` | `annealing` | charge, gas, electricity, output, and fossil CO2 | scales, furnace logs, meters, fuel analysis, and stack or carbon records | date; batch; furnace; masses; temperature cycle; gas and conditions; gas carbon; kWh; fossil CO2 | collect each campaign; retain non-operation evidence when absent. convert electricity, normalize gas, calculate CO2 from collected carbon data or monitoring, normalize | kg; m3; kWh; kg CO2 | batch or meter interval, monthly aggregation | representative continuous 12 months | furnace and direct controls, fans, and handling | per 1000 kg reference flow | calibration; furnace logs; fuel certificates; worksheet or stack report |
+| `cp_final_conditioning_records` | `final_conditioning` | intermediate, electricity, oil, product, waste, and scrap | scales, orders, meters, issue records, inspection, and transfers | date; batch; input mass; kWh; oil; conforming output; waste; scrap; status; destination | collect by batch and reconcile every steel disposition. convert electricity, separate statuses without double counting, normalize to 1,000 kg | kg; kWh | batch or meter interval, monthly aggregation | representative continuous 12 months | final operations and dispatch preparation | per 1000 kg reference flow | calibration; release; issue records; status evidence; mass-balance sign-off |
 
 ### Calculation Rules
 
@@ -668,6 +734,7 @@ Include final offcuts only when they leave as waste; do not duplicate mass repor
 | `calc_material_balance` | each process and total foreground | input steel = product + co-product + waste + internal transfers + measured stock change; investigate residual | input/output/stock masses | mass-balance residual | `worldsteel-lci-methodology-2017` |
 | `calc_fossil_co2` | gas-fired annealing | use direct stack measurement or calculate from collected gas, reference-condition conversion, carbon content, and oxidation fraction | gas; conditions; carbon; oxidation or stack result | kg fossil CO2 | `worldsteel-lci-methodology-2017` |
 | `calc_multi_product_allocation` | inseparable campaigns | allocated exchange = shared exchange × reference-product conforming mass / total conforming mass of all campaign products | shared exchange; conforming masses | allocated exchange | `worldsteel-lci-methodology-2017` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

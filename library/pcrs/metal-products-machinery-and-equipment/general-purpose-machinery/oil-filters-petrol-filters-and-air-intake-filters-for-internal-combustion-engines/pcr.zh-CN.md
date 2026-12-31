@@ -31,11 +31,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 经质量放行的滤清器净重，不含第三级运输包装。 |
 | How well | 符合所声明的产品规范以及适用于所选滤清器类型的性能试验规程。 |
 | How long or cycle | 一个制造批次或报告期生产汇总量，归一化为 1 kg 合格产出。 |
-| reference_flow_link | 过程 `filter_manufacture` 的参考产品输出行 `reference_product`。 |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | 机油滤清器、汽油过滤器及内燃机进气过滤器 `0e3e8dc9-4b71-41a8-9e9f-0a6b2938317c` |
 | Reference flow property | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 滤清器类型；过滤介质及等级；额定流量或公称尺寸；适用的性能试验规程；产品图纸或型号；制造场址及地理范围；报告期；产品净重约定；包装纳入范围；质量放行状态 |
 
 构建前景数据包时，所有必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明；缺失任何限定信息均使参考流定义不完整。
+
+产品及交付条件　过程 `filter_manufacture` 的参考产品输出行 `reference_product`。
 
 ## 4. 计量与单位规则
 
@@ -96,7 +98,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集净领用质量减有凭证的退库质量，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集批次领用质量减有凭证的可复用退料，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集批次领用质量减有凭证的可复用退料，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集领用质量减有凭证的可复用退料，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -156,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集领用质量减有凭证的可复用退料，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集投入生产的合格部件质量，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -186,7 +188,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总分配后的计量 kWh 并换算为 MJ，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集纸箱领用量减可复用退回量，并将其质量归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_inputs`
@@ -219,12 +221,14 @@ sync_with: pcr.en-US.md
 
 本流为工厂门完成质量放行的成品滤清器，是所有归一化交换的定量参考。
 
+产出计量　固定为 1 kg 合格成品净重。
+
 - 选定流：机油滤清器、汽油过滤器及内燃机进气过滤器 `0e3e8dc9-4b71-41a8-9e9f-0a6b2938317c`
 - 流属性/单位：质量 / kg
-- 数量规则：固定为 1 kg 合格成品净重。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：标识引用（`identity_reference`）
 - 采集协议：
@@ -241,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集分类外运质量并计入有凭证的库存变化，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -256,7 +260,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集分类外运质量并计入有凭证的库存变化，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -271,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集分类外运质量并计入有凭证的库存变化，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -286,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采集分类外运质量并计入有凭证的库存变化，归一化至 1 kg 合格产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_outputs`
@@ -303,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据实测废气或场址化合物质量平衡计算直接释放量，归一化至 1 kg 合格产品。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 合格成品滤清器
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -321,15 +325,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_material_inputs | filter_manufacture | 每一种原子材料、组件及销售包装投入 | 库存领用、采购、批次或称量记录 | 物品标识；等级或规格；期初库存；入库；期末库存；退库；领用质量；批次；产品系列 | 核对仓储和批次记录；件数或面积仅可按有凭证的实测质量因子换算。 | kg | 每批次并每月核对 | 至少一个有代表性的连续 12 个月或完整生产活动期 | 声明的制造场址和产品线 | 汇总归属于声明产品的净消耗质量，再除以合格产出质量。 | 经校准称量记录、ERP 导出、发票、物料清单和库存核对。 |
-| cp_electricity | filter_manufacture | 外购电力 | 结算电表、分表或设备能源日志 | 电表标识；期初期末读数；kWh；电压；电网供应商；设备运行时间；分配驱动因素 | 优先采用产品线分表；否则按有凭证的因果驱动因素分配场址电表用量。 | kWh | 电表间隔或每月 | 与产品产出相同期间 | 声明场址及纳入设备 | 汇总归属 kWh，乘 3.6 后除以合格产出质量。 | 电表校准、账单、分表日志和分配工作表。 |
+| cp_material_inputs | filter_manufacture | 每一种原子材料、组件及销售包装投入 | 库存领用、采购、批次或称量记录 | 物品标识；等级或规格；期初库存；入库；期末库存；退库；领用质量；批次；产品系列 | 核对仓储和批次记录；件数或面积仅可按有凭证的实测质量因子换算。汇总归属于声明产品的净消耗质量，再除以合格产出质量。 | kg | 每批次并每月核对 | 至少一个有代表性的连续 12 个月或完整生产活动期 | 声明的制造场址和产品线 | 每 1 kg 参考流 | 经校准称量记录、ERP 导出、发票、物料清单和库存核对。 |
+| cp_electricity | filter_manufacture | 外购电力 | 结算电表、分表或设备能源日志 | 电表标识；期初期末读数；kWh；电压；电网供应商；设备运行时间；分配驱动因素 | 优先采用产品线分表；否则按有凭证的因果驱动因素分配场址电表用量。汇总归属 kWh，乘 3.6 后除以合格产出质量。 | kWh | 电表间隔或每月 | 与产品产出相同期间 | 声明场址及纳入设备 | 每 1 kg 参考流 | 电表校准、账单、分表日志和分配工作表。 |
 | cp_product_output | filter_manufacture | 合格产品及不合格产出 | 生产和质量放行记录 | 滤清器类型；型号；批次；总产出；不合格质量；返工；放行净质量；包装约定 | 将生产总量与质量放行及称量记录核对。 | kg | 每批次 | 与投入相同期间 | 声明场址和产品线 | 按声明包装约定仅汇总质量放行的产品净重。 | 质量放行、经校准称量记录和生产台账。 |
-| cp_waste_outputs | filter_manufacture | 每一种分类废物输出 | 废物称重单、容器日志及库存记录 | 废物标识；污染或固化状态；处理去向；期初库存；产生估算；外运质量；期末库存 | 称量每种分类流并核对临时贮存库存变化。 | kg | 每次外运并每月核对库存 | 与投入相同期间 | 声明场址及纳入作业 | 外运质量 + 期末库存 - 期初库存，再除以合格产出质量。 | 称重单、承包商凭证、容器日志和库存核对。 |
-| cp_direct_air_emissions | filter_manufacture | 非甲烷挥发性有机化合物直接排放 | 烟道或工作场所排风试验及化合物质量平衡记录 | 化合物投入；VOC 比例；留存质量；捕集质量；销毁质量；废气流量；浓度；试验持续时间 | 优先采用有代表性的实测废气质量；否则采用有凭证的场址特定化合物质量平衡。 | kg | 代表性试验并与报告期核对 | 与化合物使用及产品产出相同期间 | 声明场址内服务于纳入作业的排放点 | 汇总未捕集的直接释放量并除以合格产出质量；不纳入上游排放。 | 实验室报告、采样方法、流量校准、安全数据和质量平衡工作表。 |
+| cp_waste_outputs | filter_manufacture | 每一种分类废物输出 | 废物称重单、容器日志及库存记录 | 废物标识；污染或固化状态；处理去向；期初库存；产生估算；外运质量；期末库存 | 称量每种分类流并核对临时贮存库存变化。外运质量 + 期末库存 - 期初库存，再除以合格产出质量。 | kg | 每次外运并每月核对库存 | 与投入相同期间 | 声明场址及纳入作业 | 每 1 kg 参考流 | 称重单、承包商凭证、容器日志和库存核对。 |
+| cp_direct_air_emissions | filter_manufacture | 非甲烷挥发性有机化合物直接排放 | 烟道或工作场所排风试验及化合物质量平衡记录 | 化合物投入；VOC 比例；留存质量；捕集质量；销毁质量；废气流量；浓度；试验持续时间 | 优先采用有代表性的实测废气质量；否则采用有凭证的场址特定化合物质量平衡。汇总未捕集的直接释放量并除以合格产出质量；不纳入上游排放。 | kg | 代表性试验并与报告期核对 | 与化合物使用及产品产出相同期间 | 声明场址内服务于纳入作业的排放点 | 每 1 kg 参考流 | 实验室报告、采样方法、流量校准、安全数据和质量平衡工作表。 |
 
 ### 计算规则
 

@@ -35,11 +35,11 @@ The scope excludes non-coaxial insulated wire, balanced pair cable, optical-fibr
 | How much | 1 m of continuous conforming cable |
 | How well | Meets the declared product specification for construction, characteristic impedance, attenuation at stated frequency, shielding design or coverage, and applicable electrical, mechanical, environmental, and fire-performance tests |
 | How long or cycle | Manufacturing-gate output only; service life is outside this PCR and shall not be implied by the reference flow |
-| reference_flow_link | One metre of the reference product flow below |
+| reference_flow_link | `finished_coaxial_cable_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 m |
+| Reference amount | 1 |
 | Reference product flow | Cable `d698551c-0dbf-44d4-8045-c5797a1af141` |
 | Reference flow property | Length `838aaa23-0117-11db-92e3-0800200c9a66` |
 | Reference unit group | Units of length `838aaa22-0117-11db-92e3-0800200c9a66` |
@@ -47,6 +47,8 @@ The scope excludes non-coaxial insulated wire, balanced pair cable, optical-fibr
 | Required qualifiers | product and construction identifier; intended coaxial application; inner-conductor material, coating, and geometry; dielectric material and foamed or solid state; outer-conductor and shield materials and construction; jacket material; cable mass per metre; characteristic impedance; attenuation value and test frequency; shielding coverage or transfer-impedance declaration as applicable; rated voltage and remote-power function if applicable; radiating-cable status if applicable; manufacturing geography; production technology; data period; factory-gate state and dispatch-packaging exclusion |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, the product description, process notes, the reference-flow comment, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete for that data package.
+
+Product and gate — One metre of the reference product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Copper wire crossing the manufacturing boundary is measured for the centre condu
 - Amount rule: measured net copper-wire input assigned to conforming and rejected production during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_mass`
@@ -117,7 +119,7 @@ Aluminium foil is recorded as the metallic foil layer. Thickness, alloy, coating
 - Amount rule: measured or reconciled aluminium-foil input assigned to the reporting-period cable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_mass`
@@ -132,7 +134,7 @@ Polyethylene resin is recorded for the dielectric layer. Density grade, virgin o
 - Amount rule: measured polyethylene-resin input assigned to conforming and rejected production during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_mass`
@@ -147,7 +149,7 @@ PET film is recorded separately from the aluminium foil in a laminated shield. F
 - Amount rule: measured or bill-of-material-reconciled PET-film input assigned to the reporting-period cable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_mass`
@@ -162,7 +164,7 @@ PVC resin or compound is recorded for the extruded outer jacket. Formulation, pl
 - Amount rule: measured PVC resin or compound input assigned to conforming and rejected production during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_mass`
@@ -177,7 +179,7 @@ Electricity covers the directly metered or allocated energy for conductor prepar
 - Amount rule: metered line electricity, or documented facility electricity allocated to this product construction, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -195,12 +197,14 @@ Electricity covers the directly metered or allocated energy for conductor prepar
 
 Only cable passing the declared in-line and final acceptance tests is counted as reference product output. The directly read Tiangong Chinese name for this UUID is 电缆.
 
+Output measurement — measured conforming cable length normalized to exactly 1 m of reference output.
+
 - Selected flow: Cable `d698551c-0dbf-44d4-8045-c5797a1af141`
-- Flow property / unit: Length `838aaa23-0117-11db-92e3-0800200c9a66` / m `838aaa22-0117-11db-92e3-0800200c9a66`
-- Amount rule: measured conforming cable length normalized to exactly 1 m of reference output
+- Flow property / unit: Length `838aaa23-0117-11db-92e3-0800200c9a66`  `838aaa22-0117-11db-92e3-0800200c9a66` / m
+- Amount rule: 1 m
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_cable_output`
@@ -217,7 +221,7 @@ Record clean copper wire offcuts and conductor or braid scrap leaving the foregr
 - Amount rule: weighed segregated copper scrap leaving the process, without netting recycling revenue or avoided burden
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste_mass`
@@ -232,7 +236,7 @@ Record clean aluminium foil trim leaving the foreground process separately from 
 - Amount rule: weighed segregated aluminium scrap leaving the process, without netting recycling revenue or avoided burden
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste_mass`
@@ -247,7 +251,7 @@ Record the physically mixed PE/PET/PVC start-up purge, trim, and extrusion scrap
 - Amount rule: weighed mixed thermoplastic extrusion scrap leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste_mass`
@@ -262,7 +266,7 @@ Record rejected composite cable, test cuts, and start-up length that retain the 
 - Amount rule: weighed composite cable rejects leaving the process, with associated rejected length retained as supporting data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manufacturing_waste_mass`
@@ -285,7 +289,7 @@ Include this row only when gaseous natural gas is combusted within the foregroun
 - Amount rule: metered or invoice-reconciled natural gas assigned to cable manufacture at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_onsite_natural_gas`
@@ -307,12 +311,14 @@ Include this row only when gaseous natural gas is combusted within the foregroun
 
 Include only direct fossil carbon dioxide released by the on-site combustion represented above. Do not include upstream electricity or fuel-supply emissions in this foreground elementary flow.
 
+Source basis — per 1 m conforming finished cable.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: calculated from collected natural-gas quantity, supplier composition or carbon content, oxidation evidence, and a documented calculation rule; use direct measurement when available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m conforming finished cable
+- Normalization basis: per 1 m reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_onsite_natural_gas`
@@ -329,15 +335,17 @@ Include only direct fossil carbon dioxide released by the on-site combustion rep
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 m, use the attributable total divided by the corresponding qualifying output in m. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_mass` | `integrated_coaxial_cable_manufacture` | constituent material input | scale, goods-receipt, batch, and bill-of-material records | material identity; supplier; grade; lot; gross and tare mass; returned material; product construction; line; timestamp | Reconcile calibrated scale or goods-receipt mass to material issue and return records by construction | kg | Each receipt and production issue; aggregate monthly | At least 12 consecutive representative months or the full campaign for campaign production | All foreground lines and sites in the dataset | Sum net material crossing the boundary by construction and divide by conforming output length; retain rejects in the denominator reconciliation, not the reference output | Scale calibration; supplier certificate; lot traceability; inventory reconciliation; bill-of-material revision |
-| `cp_electricity_records` | `integrated_coaxial_cable_manufacture` | purchased electricity | interval meter and production-line records | meter id; start and end readings; interval energy; line state; product construction; conforming length; rejected length; downtime; allocation driver | Prefer line submetering; otherwise reconcile facility electricity and documented causal allocation to production | kWh and MJ | Interval or shift; aggregate monthly | Same period as material and output records | All included production and directly supporting equipment | Subtract documented out-of-boundary loads, allocate only unavoidable shared loads, convert kWh to MJ, and divide by conforming length | Meter calibration; utility invoices; allocation worksheet; completeness reconciliation |
+| `cp_material_input_mass` | `integrated_coaxial_cable_manufacture` | constituent material input | scale, goods-receipt, batch, and bill-of-material records | material identity; supplier; grade; lot; gross and tare mass; returned material; product construction; line; timestamp | Reconcile calibrated scale or goods-receipt mass to material issue and return records by construction. Sum net material crossing the boundary by construction and divide by conforming output length; retain rejects in the denominator reconciliation, not the reference output | kg | Each receipt and production issue; aggregate monthly | At least 12 consecutive representative months or the full campaign for campaign production | All foreground lines and sites in the dataset | per 1 m reference flow | Scale calibration; supplier certificate; lot traceability; inventory reconciliation; bill-of-material revision |
+| `cp_electricity_records` | `integrated_coaxial_cable_manufacture` | purchased electricity | interval meter and production-line records | meter id; start and end readings; interval energy; line state; product construction; conforming length; rejected length; downtime; allocation driver | Prefer line submetering; otherwise reconcile facility electricity and documented causal allocation to production. Subtract documented out-of-boundary loads, allocate only unavoidable shared loads, convert kWh to MJ, and divide by conforming length | kWh and MJ | Interval or shift; aggregate monthly | Same period as material and output records | All included production and directly supporting equipment | per 1 m reference flow | Meter calibration; utility invoices; allocation worksheet; completeness reconciliation |
 | `cp_finished_cable_output` | `integrated_coaxial_cable_manufacture` | conforming reference product | length counter, test, mass, and release records | construction id; reel or batch id; length; sample mass and length; acceptance result; impedance; attenuation and frequency; shield test result; timestamp | Use calibrated line counter and final-release record; determine mass per metre from representative conditioned samples | m and kg/m | Each reel or production batch | Same period as all inputs and wastes | Every included line and construction | Sum only accepted released length; separately sum rejected and test-cut length; calculate weighted mass per metre by construction | Counter calibration; test certificates; release record; sample scale calibration |
-| `cp_manufacturing_waste_mass` | `integrated_coaxial_cable_manufacture` | segregated and composite manufacturing wastes | waste-container scale, transfer, and destination records | waste identity; segregation state; gross and tare mass; construction; line; date; destination; internal return; external transfer | Weigh each container or verified transfer and reconcile against material inputs and product mass | kg | Each container or transfer; aggregate monthly | Same period as material and output records | All included foreground lines and waste storage points | Exclude documented internal return from boundary output; sum each atomic external waste stream and divide by conforming cable length | Scale calibration; transfer note; recycler receipt; material-balance reconciliation |
-| `cp_onsite_natural_gas` | `onsite_fuel_combustion` | natural gas and direct fossil carbon dioxide | meter, invoice, composition, and stack records | gas volume; reference temperature and pressure; composition or carbon content; heating-value convention; oxidation evidence; equipment; operating period; allocation driver | Read dedicated meter where available; otherwise reconcile invoice volume and allocate with documented operating records; calculate direct fossil CO2 from collected carbon evidence | m3 and kg CO2 | Meter interval or invoice period; aggregate monthly | Same period as cable production | All combustion equipment included in the foreground boundary | Normalize assigned gas and calculated or measured fossil CO2 to conforming cable length; do not mix upstream supply emissions into the direct-emission row | Meter calibration; invoice; supplier gas-quality certificate; calculation worksheet; stack test where available |
+| `cp_manufacturing_waste_mass` | `integrated_coaxial_cable_manufacture` | segregated and composite manufacturing wastes | waste-container scale, transfer, and destination records | waste identity; segregation state; gross and tare mass; construction; line; date; destination; internal return; external transfer | Weigh each container or verified transfer and reconcile against material inputs and product mass. Exclude documented internal return from boundary output; sum each atomic external waste stream and divide by conforming cable length | kg | Each container or transfer; aggregate monthly | Same period as material and output records | All included foreground lines and waste storage points | per 1 m reference flow | Scale calibration; transfer note; recycler receipt; material-balance reconciliation |
+| `cp_onsite_natural_gas` | `onsite_fuel_combustion` | natural gas and direct fossil carbon dioxide | meter, invoice, composition, and stack records | gas volume; reference temperature and pressure; composition or carbon content; heating-value convention; oxidation evidence; equipment; operating period; allocation driver | Read dedicated meter where available; otherwise reconcile invoice volume and allocate with documented operating records; calculate direct fossil CO2 from collected carbon evidence. Normalize assigned gas and calculated or measured fossil CO2 to conforming cable length; do not mix upstream supply emissions into the direct-emission row | m3 and kg CO2 | Meter interval or invoice period; aggregate monthly | Same period as cable production | All combustion equipment included in the foreground boundary | per 1 m reference flow | Meter calibration; invoice; supplier gas-quality certificate; calculation worksheet; stack test where available |
 
 ### Calculation Rules
 

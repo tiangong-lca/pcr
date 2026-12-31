@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 适销零件或附件成品净质量，不含包装质量 |
 | How well | 符合已声明的图样版本、材料规范、尺寸公差、表面状态、洁净度要求和验收试验 |
 | How long or cycle | 工厂门交付的一个生产批次；使用寿命另行报告，不属于质量型参考数量 |
-| reference_flow_link | 参考产品输出 `finished_optical_instrument_part`，按 1 kg 成品净质量归一化 |
+| reference_flow_link | `finished_optical_instrument_part` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 光学仪器成品零件或附件（Tiangong UUID 未解决） |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 零件编号和图样版本；母体仪器类型和型号；零件或附件功能；主要材料及牌号；制造路线；表面处理和洁净状态；产品净质量；包装纳入情况；场址和地域；生产期间；验收准则和试验结果 |
 
 构建前景数据包时，每项必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　参考产品输出 `finished_optical_instrument_part`，按 1 kg 成品净质量归一化
+
+计量口径　1 kg 成品净质量
 
 ## 4. 计量与单位规则
 
@@ -99,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给生产批次的板材实测质量减去有记录且退回受控库存的未用板材
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging`
@@ -114,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测过程用电量加上有文件依据的共享电力分配量，并换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
@@ -129,7 +133,7 @@ sync_with: pcr.en-US.md
 - 数量规则：期初库存加采购和补加量，减期末库存和未用转出量，并扣除场内闭环再用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_process_chemicals`
@@ -144,7 +148,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过计量或槽体平衡确定的、跨越前景边界的补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未进行水基清洗时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water`
@@ -159,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加入清洗槽的氢氧化钠产品实测质量，减去退回库存的未开封材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未进行氢氧化钠清洗时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_chemicals`
@@ -177,13 +181,15 @@ sync_with: pcr.en-US.md
 
 该内部中间流是从制造过程转入最终装配和检验的实测部件。其前景流身份必须保留图样、材料、表面和洁净状态。
 
+原始记录基准　按生产批次记录，并归一化至每 1 kg 合格成品净质量。
+
 - 选定流：已机加工、已清洗的光学仪器部件（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：从制造过程放行至完工过程的实测质量，包括随后在最终检验中被拒收的件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按生产批次记录，并归一化至每 1 kg 合格成品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_transfer`
 - 来源：`us-epa-2003-mpm-development`
@@ -199,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：运往场外或转入单独建模回收过程的机加工废料中实测铝含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastes_and_rejects`
@@ -214,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往处理或回收的废切削油实测质量，减去回收并返回同一过程的油量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未排出油基切削液时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastes_and_rejects`
@@ -229,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往场内处理或场外接收方的废碱性槽液实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未排放碱性槽液时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastes_and_rejects`
@@ -247,13 +253,15 @@ sync_with: pcr.en-US.md
 
 本流与 `precision_fabrication` 放行的场址特定内部中间流相同；两个过程之间的数量和身份必须完全核对一致。
 
+原始记录基准　按生产批次记录，并归一化至每 1 kg 合格成品净质量。
+
 - 选定流：已机加工、已清洗的光学仪器部件（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
 - 数量规则：从制造过程接收的实测质量，包括随后被拒收的件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按生产批次记录，并归一化至每 1 kg 合格成品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_transfer`
 - 来源：`us-epa-2003-mpm-development`
@@ -267,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测过程用电量加上有文件依据的共享电力分配量，并换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy`
@@ -282,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给合格产品货运的纸箱实测质量，减去退回库存的未用纸箱
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未提供瓦楞纸箱时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging`
@@ -297,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给合格产品货运的 PE-LD 薄膜实测质量，减去退回库存的未用薄膜
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品净质量；未提供 PE-LD 薄膜时不适用
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_packaging`
@@ -315,12 +323,14 @@ sync_with: pcr.en-US.md
 
 本流是完成适用装配、检验和包装后的合格适销参考产品。由于未找到与目标类别精确匹配的公开 state-100 流，UUID 仍未解决。
 
+产出计量　参考流固定为 1 kg 合格成品净质量。
+
 - 选定流：光学仪器成品零件或附件（Tiangong UUID 未解决）
 - 流属性/单位：Mass / kg
-- 数量规则：参考流固定为 1 kg 合格成品净质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finished_output`
@@ -337,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据不合格品处置记录计算的、离开受控返工环节的被拒收零件实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_rejects`
@@ -359,12 +369,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging` | precision_fabrication; finalization | 铝材和独立包装投入 | 采购、收货、物料清单及领退料记录 | 材料身份；牌号；供应商；收到质量；领用质量；退回质量；包装组件；批次 | 将经校准秤量记录和库存交易核对到生产批次 | kg | 每次收货和每个生产批次 | 至少一个有代表性的连续 12 个月；批次生产则覆盖完整生产活动 | 已声明场址的全部前景生产和包装操作 | 按流汇总净领用量并除以合格产品净质量 | 秤具校准、供应商规范、交易追踪和批次核对 |
-| `cp_energy` | precision_fabrication; finalization | 外购电力 | 分表、机台控制器和场址电表记录 | 电表编号；期初和期末读数；单位；时间戳；机时；分配因子；换算系数 | 优先采用过程分表；否则将机台记录与场址总表核对并记录分配方法 | kWh and MJ | 每批或每班，按月汇总 | 与产品输出相同期间 | 全部可直接归属设备及已披露共享服务 | 将 kWh 换算为 MJ，并以可归属电量除以合格产品净质量 | 电表校准或电费单核对及分配工作表 |
-| `cp_process_chemicals` | precision_fabrication | 切削液和氢氧化钠 | 采购、配槽、补加、回收和库存记录 | 产品身份；配方；浓度；期初库存；添加量；回收量；期末库存 | 在生产期间对每种化学品作质量平衡 | kg | 每次添加和月末盘点 | 与产品输出相同期间 | 为已声明产品服务的机加工和碱性清洗系统 | 边界净投入除以合格产品净质量 | 供应商规范、经校准秤或交付记录及签字槽液日志 |
-| `cp_water` | precision_fabrication | 工艺用水 | 分表或槽体平衡记录 | 水表编号；读数；补充量；循环量；排放量；密度；时间戳 | 计量补充水，或在不重复计算循环水的前提下建立可核对槽体平衡 | kg | 每批或每日，按月汇总 | 与产品输出相同期间 | 已声明产品的水基清洗和漂洗操作 | 补充水净量除以合格产品净质量 | 仪表校准、槽容核查和水平衡核对 |
-| `cp_internal_transfer` | precision_fabrication; finalization | 已机加工、已清洗部件转移 | 流转卡、工单和秤量记录 | 零件编号；图样版本；材料；表面状态；洁净状态；件数；转移质量；时间戳 | 以同一转移编号记录制造放行和完工过程接收 | kg | 每个转移批次 | 与产品输出相同期间 | 前景场址内的过程间转移 | 归一化前准确核对输出和输入转移质量 | 签字流转卡和经校准秤量记录 |
-| `cp_wastes_and_rejects` | precision_fabrication; finalization | 机加工废料、废液和被拒收零件 | 废物容器、运输、处理和不合格品处置记录 | 废物身份；来源操作；毛重和皮重；适用时的铝含量；污染物；回收；去向；拒收原因 | 秤量每个外运废物或受控内部处理转移，并将拒收品与检验记录核对 | kg | 每个容器或运输批次及每次不合格品处置 | 与产品输出相同期间 | 已声明产品的全部前景废物和拒收点 | 按原子流汇总废物净质量并除以合格产品净质量 | 秤具校准、废物转移联单、处理收据和不合格记录 |
+| `cp_material_and_packaging` | precision_fabrication; finalization | 铝材和独立包装投入 | 采购、收货、物料清单及领退料记录 | 材料身份；牌号；供应商；收到质量；领用质量；退回质量；包装组件；批次 | 将经校准秤量记录和库存交易核对到生产批次。按流汇总净领用量并除以合格产品净质量 | kg | 每次收货和每个生产批次 | 至少一个有代表性的连续 12 个月；批次生产则覆盖完整生产活动 | 已声明场址的全部前景生产和包装操作 | 每 1 kg 参考流 | 秤具校准、供应商规范、交易追踪和批次核对 |
+| `cp_energy` | precision_fabrication; finalization | 外购电力 | 分表、机台控制器和场址电表记录 | 电表编号；期初和期末读数；单位；时间戳；机时；分配因子；换算系数 | 优先采用过程分表；否则将机台记录与场址总表核对并记录分配方法。将 kWh 换算为 MJ，并以可归属电量除以合格产品净质量 | kWh and MJ | 每批或每班，按月汇总 | 与产品输出相同期间 | 全部可直接归属设备及已披露共享服务 | 每 1 kg 参考流 | 电表校准或电费单核对及分配工作表 |
+| `cp_process_chemicals` | precision_fabrication | 切削液和氢氧化钠 | 采购、配槽、补加、回收和库存记录 | 产品身份；配方；浓度；期初库存；添加量；回收量；期末库存 | 在生产期间对每种化学品作质量平衡。边界净投入除以合格产品净质量 | kg | 每次添加和月末盘点 | 与产品输出相同期间 | 为已声明产品服务的机加工和碱性清洗系统 | 每 1 kg 参考流 | 供应商规范、经校准秤或交付记录及签字槽液日志 |
+| `cp_water` | precision_fabrication | 工艺用水 | 分表或槽体平衡记录 | 水表编号；读数；补充量；循环量；排放量；密度；时间戳 | 计量补充水，或在不重复计算循环水的前提下建立可核对槽体平衡。补充水净量除以合格产品净质量 | kg | 每批或每日，按月汇总 | 与产品输出相同期间 | 已声明产品的水基清洗和漂洗操作 | 每 1 kg 参考流 | 仪表校准、槽容核查和水平衡核对 |
+| `cp_internal_transfer` | precision_fabrication; finalization | 已机加工、已清洗部件转移 | 流转卡、工单和秤量记录 | 零件编号；图样版本；材料；表面状态；洁净状态；件数；转移质量；时间戳 | 以同一转移编号记录制造放行和完工过程接收。归一化前准确核对输出和输入转移质量 | kg | 每个转移批次 | 与产品输出相同期间 | 前景场址内的过程间转移 | 每 1 kg 参考流 | 签字流转卡和经校准秤量记录 |
+| `cp_wastes_and_rejects` | precision_fabrication; finalization | 机加工废料、废液和被拒收零件 | 废物容器、运输、处理和不合格品处置记录 | 废物身份；来源操作；毛重和皮重；适用时的铝含量；污染物；回收；去向；拒收原因 | 秤量每个外运废物或受控内部处理转移，并将拒收品与检验记录核对。按原子流汇总废物净质量并除以合格产品净质量 | kg | 每个容器或运输批次及每次不合格品处置 | 与产品输出相同期间 | 已声明产品的全部前景废物和拒收点 | 每 1 kg 参考流 | 秤具校准、废物转移联单、处理收据和不合格记录 |
 | `cp_finished_output` | finalization | 合格参考产品 | 最终检验、包装和发运记录 | 零件编号；母体仪器；图样版本；合格件数；净质量；包装质量；试验结果；发运编号 | 产品与包装分别秤量，并将验收记录关联到发运 | kg | 每批和每次发运 | 与清单投入相同期间 | 已声明产品的全部最终检验和包装工位 | 汇总合格产品净质量并作为归一化分母 | 经校准秤、签字检验报告和发运核对 |
 
 ### 计算规则
@@ -375,6 +385,7 @@ sync_with: pcr.en-US.md
 | `calc_electricity` | fabrication_electricity; final_assembly_electricity | 可归属电力（MJ）= 实测 kWh × 3.6；仅有共享电表时，归一化前乘以已披露的因果分配比例。 | 电表读数；机时或其他已批准物理驱动因子；合格产品净质量 | 每 kg 参考产品的 MJ 电力 | `eu-2021-2279-pef` |
 | `calc_scrap_balance` | metal_machining_scrap | 核对：铝领用量 = 合格产品中的铝 + 内部在制品中的铝 + 废料铝含量 + 被拒收零件中的铝 + 已量化残差。调查并披露所有材料残差。 | 材料领用；合格产品；内部转移；废料铝含量；被拒收零件 | 已核对的铝质量平衡 | `us-epa-2003-mpm-development` |
 | `calc_reference_normalization` | all_inventory_rows | 归一化交换 = 期间内可归属交换量 / 同期合格零件成品净质量。 | 可归属交换量；合格产品净质量 | 每 1 kg 成品净质量的交换量 | |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量（`reference_amount`） | 1 kg |
+| 参考数量（`reference_amount`） | 1 |
 | 参考产品流（`reference_product_flow`） | Meat of rabbits and hares, fresh or chilled `6fb95713-8813-4a4e-a0cd-1a3139e8347a` |
 | 参考流属性（`reference_flow_property`） | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组（`reference_unit_group`） | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,13 +99,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Live rabbit at slaughterhouse gate 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Live rabbit at slaughterhouse gate
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -114,13 +116,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Live hare at slaughterhouse gate 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Live hare at slaughterhouse gate
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -129,13 +133,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Process water supplied to animal reception 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Process water supplied to animal reception
 - 流属性/单位：Volume / m3
 - 数量规则：采用该过程经校准水表记录的工艺水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -144,13 +150,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to animal reception equipment 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Electricity supplied to animal reception equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -167,13 +175,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Accepted live rabbit for slaughter 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Accepted live rabbit for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -182,13 +192,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Accepted live hare for slaughter 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Accepted live hare for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -199,13 +211,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit carcass dead on arrival 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Rabbit carcass dead on arrival
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -214,13 +228,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare carcass dead on arrival 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Hare carcass dead on arrival
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -229,13 +245,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit manure from reception pens 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Rabbit manure from reception pens
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -244,13 +262,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare manure from reception pens 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Hare manure from reception pens
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -259,13 +279,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Lairage wastewater from animal reception 在动物接收与暂养边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 验收合格活体动物产出。
+
 - 选定流：Lairage wastewater from animal reception
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量值或水量平衡计算转入废水过程的该股废水体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格活体动物产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_animal_receiving`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -283,13 +305,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Accepted live rabbit for slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Accepted live rabbit for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -298,13 +322,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Accepted live hare for slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Accepted live hare for slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -313,13 +339,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Process water supplied to slaughter and dressing 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Process water supplied to slaughter and dressing
 - 流属性/单位：Volume / m3
 - 数量规则：采用该过程经校准水表记录的工艺水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -328,13 +356,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to slaughter and dressing equipment 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Electricity supplied to slaughter and dressing equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -343,13 +373,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Purchased steam supplied to slaughter and dressing 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Purchased steam supplied to slaughter and dressing
 - 流属性/单位：Energy / MJ
 - 数量规则：采用供应本过程的外购蒸汽计量能量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -358,13 +390,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Purchased hot water supplied to slaughter and dressing 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Purchased hot water supplied to slaughter and dressing
 - 流属性/单位：Energy / MJ
 - 数量规则：采用供应本过程的外购热水计量能量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -373,13 +407,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Natural gas combusted for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Natural gas combusted for slaughterhouse thermal demand
 - 流属性/单位：Energy / MJ
 - 数量规则：采用服务本过程设备的天然气计量低位热值能量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -388,13 +424,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Diesel combusted for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Diesel combusted for slaughterhouse thermal demand
 - 流属性/单位：Energy / MJ
 - 数量规则：将服务本过程设备的该燃料领用记录换算为低位热值能量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -403,13 +441,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Liquefied petroleum gas combusted for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Liquefied petroleum gas combusted for slaughterhouse thermal demand
 - 流属性/单位：Energy / MJ
 - 数量规则：将服务本过程设备的该燃料领用记录换算为低位热值能量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -418,13 +458,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Sodium hydroxide cleaning solution supplied to slaughter equipment 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Sodium hydroxide cleaning solution supplied to slaughter equipment
 - 流属性/单位：Mass / kg
 - 数量规则：采集该单一化学品的实测产品质量和适用时的有效成分浓度；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -433,13 +475,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Peracetic acid disinfectant solution supplied to slaughter equipment 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Peracetic acid disinfectant solution supplied to slaughter equipment
 - 流属性/单位：Mass / kg
 - 数量规则：采集该单一化学品的实测产品质量和适用时的有效成分浓度；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -456,13 +500,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit dressed carcass after evisceration 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit dressed carcass after evisceration
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -471,13 +517,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit liver for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit liver for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -486,13 +534,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit heart for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit heart for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -501,13 +551,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit kidney for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit kidney for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -516,13 +568,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare dressed carcass after evisceration 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare dressed carcass after evisceration
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -531,13 +585,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare liver for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare liver for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -546,13 +602,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare heart for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare heart for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -561,13 +619,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare kidney for human consumption 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare kidney for human consumption
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -578,13 +638,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit blood from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit blood from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测记录和对应过程平衡计算该单一废物流数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -593,13 +655,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit skin from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit skin from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -608,13 +672,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit inedible viscera from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit inedible viscera from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -623,13 +689,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit digestive-tract content from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Rabbit digestive-tract content from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测记录和对应过程平衡计算该单一废物流数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -638,13 +706,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare blood from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare blood from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测记录和对应过程平衡计算该单一废物流数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -653,13 +723,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare skin from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare skin from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -668,13 +740,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare inedible viscera from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare inedible viscera from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -683,13 +757,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare digestive-tract content from slaughter 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Hare digestive-tract content from slaughter
 - 流属性/单位：Mass / kg
 - 数量规则：采用实测记录和对应过程平衡计算该单一废物流数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -698,13 +774,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Slaughter and carcass-washing wastewater 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Slaughter and carcass-washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量值或水量平衡计算转入废水过程的该股废水体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -715,13 +793,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Carbon dioxide, fossil, to air from natural gas combustion for slaughterhouse thermal demand
 - 流属性/单位：Mass / kg
 - 数量规则：对应燃料能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`eu-pef-2021`
@@ -730,13 +810,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Carbon dioxide, fossil, to air from diesel combustion for slaughterhouse thermal demand
 - 流属性/单位：Mass / kg
 - 数量规则：对应燃料能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`eu-pef-2021`
@@ -745,13 +827,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand 在屠宰、放血、剥皮与去内脏边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 修整胴体产出。
+
 - 选定流：Carbon dioxide, fossil, to air from liquefied petroleum gas combustion for slaughterhouse thermal demand
 - 流属性/单位：Mass / kg
 - 数量规则：对应燃料能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 修整胴体产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_dressing`
 - 来源：`eu-pef-2021`
@@ -767,13 +851,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Rabbit dressed carcass after evisceration 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit dressed carcass after evisceration
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -782,13 +868,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Hare dressed carcass after evisceration 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare dressed carcass after evisceration
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -797,13 +885,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Process water supplied to carcass finishing and cutting 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Process water supplied to carcass finishing and cutting
 - 流属性/单位：Volume / m3
 - 数量规则：采用该过程经校准水表记录的工艺水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -812,13 +902,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to carcass cutting equipment 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Electricity supplied to carcass cutting equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -835,13 +927,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit meat prepared for chilling 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit meat prepared for chilling
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -850,13 +944,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit edible fat trimming 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit edible fat trimming
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -865,13 +961,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit edible meat trimming 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit edible meat trimming
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -880,13 +978,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare meat prepared for chilling 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare meat prepared for chilling
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -895,13 +995,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare edible fat trimming 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare edible fat trimming
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -910,13 +1012,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare edible meat trimming 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare edible meat trimming
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产出的批次实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -927,13 +1031,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit bone from carcass cutting 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit bone from carcass cutting
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -942,13 +1048,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit inedible trimming from carcass cutting 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Rabbit inedible trimming from carcass cutting
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -957,13 +1065,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare bone from carcass cutting 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare bone from carcass cutting
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -972,13 +1082,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare inedible trimming from carcass cutting 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Hare inedible trimming from carcass cutting
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -987,13 +1099,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Carcass-cutting and food-contact-rinse wastewater 在胴体整理与标准分割边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 冷却前准备肉产出。
+
 - 选定流：Carcass-cutting and food-contact-rinse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：采用计量值或水量平衡计算转入废水过程的该股废水体积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 冷却前准备肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_portioning`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1011,13 +1125,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Rabbit meat prepared for chilling 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Rabbit meat prepared for chilling
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1026,13 +1142,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Hare meat prepared for chilling 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Hare meat prepared for chilling
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1041,13 +1159,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to meat chilling and cold-storage equipment 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Electricity supplied to meat chilling and cold-storage equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1056,13 +1176,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Ammonia (R-717) refrigerant make-up 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Ammonia (R-717) refrigerant make-up
 - 流属性/单位：Mass / kg
 - 数量规则：采集向冷却系统补充的该种制冷剂实测质量；未使用时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1071,13 +1193,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane (R-134a) refrigerant make-up
 - 流属性/单位：Mass / kg
 - 数量规则：采集向冷却系统补充的该种制冷剂实测质量；未使用时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1094,13 +1218,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Rabbit meat, fresh or chilled, before packaging 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Rabbit meat, fresh or chilled, before packaging
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1109,13 +1235,15 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Hare meat, fresh or chilled, before packaging 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Hare meat, fresh or chilled, before packaging
 - 流属性/单位：Mass / kg
 - 数量规则：依据批次实测投入、产出、废物和库存变化计算并核对该单一产出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1126,13 +1254,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit meat rejected after chilling temperature deviation 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Rabbit meat rejected after chilling temperature deviation
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1141,13 +1271,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare meat rejected after chilling temperature deviation 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Hare meat rejected after chilling temperature deviation
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1158,13 +1290,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Ammonia (R-717), to air from meat refrigeration 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：Ammonia (R-717), to air from meat refrigeration
 - 流属性/单位：Mass / kg
 - 数量规则：按期初充注量、补充量、期末充注量、回收量和有记录转移量进行该制冷剂充注平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1173,13 +1307,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration 在冷却与冷藏暂存边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 合格冷藏肉产出。
+
 - 选定流：1,1,1,2-Tetrafluoroethane (R-134a), to air from meat refrigeration
 - 流属性/单位：Mass / kg
 - 数量规则：按期初充注量、补充量、期末充注量、回收量和有记录转移量进行该制冷剂充注平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏肉产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling_storage`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1195,13 +1331,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Process water supplied to plant cleaning and sanitation 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Process water supplied to plant cleaning and sanitation
 - 流属性/单位：Volume / m3
 - 数量规则：采用该过程经校准水表记录的工艺水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1210,13 +1348,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to slaughterhouse wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Electricity supplied to slaughterhouse wastewater treatment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1225,13 +1365,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Sodium hydroxide solution supplied to wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Sodium hydroxide solution supplied to wastewater treatment
 - 流属性/单位：Mass / kg
 - 数量规则：采用进入处理过程的该股废水计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1240,13 +1382,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Ferric chloride solution supplied to wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Ferric chloride solution supplied to wastewater treatment
 - 流属性/单位：Mass / kg
 - 数量规则：采集该单一化学品的实测产品质量和适用时的有效成分浓度；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1255,13 +1399,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Anionic polyacrylamide flocculant supplied to wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Anionic polyacrylamide flocculant supplied to wastewater treatment
 - 流属性/单位：Mass / kg
 - 数量规则：采集该单一化学品的实测产品质量和适用时的有效成分浓度；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1272,13 +1418,15 @@ sync_with: pcr.en-US.md
 
 该废物流投入仅记录 Lairage wastewater from animal reception 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Lairage wastewater from animal reception
 - 流属性/单位：Volume / m3
 - 数量规则：采用进入处理过程的该股废水计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1287,13 +1435,15 @@ sync_with: pcr.en-US.md
 
 该废物流投入仅记录 Slaughter and carcass-washing wastewater 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Slaughter and carcass-washing wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：采用进入处理过程的该股废水计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1302,13 +1452,15 @@ sync_with: pcr.en-US.md
 
 该废物流投入仅记录 Carcass-cutting and food-contact-rinse wastewater 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Carcass-cutting and food-contact-rinse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：采用进入处理过程的该股废水计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1325,13 +1477,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Screenings from slaughterhouse wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Screenings from slaughterhouse wastewater treatment
 - 流属性/单位：Mass / kg
 - 数量规则：采用计量值或水量平衡计算转入废水过程的该股废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1340,13 +1494,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Dissolved-air-flotation sludge from slaughterhouse wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Dissolved-air-flotation sludge from slaughterhouse wastewater treatment
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1357,13 +1513,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Water, to surface water from slaughterhouse wastewater treatment 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Water, to surface water from slaughterhouse wastewater treatment
 - 流属性/单位：Volume / m3
 - 数量规则：计量排入地表水的处理后出水体积；转移至场外处理时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1372,13 +1530,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Biochemical oxygen demand (BOD5), to surface water 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Biochemical oxygen demand (BOD5), to surface water
 - 流属性/单位：Mass / kg
 - 数量规则：处理后出水实测体积乘以同一期间对应实验室浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1387,13 +1547,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Chemical oxygen demand (COD), to surface water 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Chemical oxygen demand (COD), to surface water
 - 流属性/单位：Mass / kg
 - 数量规则：处理后出水实测体积乘以同一期间对应实验室浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1402,13 +1564,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Total suspended solids, to surface water 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Total suspended solids, to surface water
 - 流属性/单位：Mass / kg
 - 数量规则：处理后出水实测体积乘以同一期间对应实验室浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1417,13 +1581,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Nitrogen, total, to surface water 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Nitrogen, total, to surface water
 - 流属性/单位：Mass / kg
 - 数量规则：处理后出水实测体积乘以同一期间对应实验室浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1432,13 +1598,15 @@ sync_with: pcr.en-US.md
 
 该基本流产出仅记录 Phosphorus, total, to surface water 在清洗、消毒与废水处理边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 m3 处理后出水。
+
 - 选定流：Phosphorus, total, to surface water
 - 流属性/单位：Mass / kg
 - 数量规则：处理后出水实测体积乘以同一期间对应实验室浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 m3 处理后出水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_wastewater`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1454,13 +1622,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Rabbit meat, fresh or chilled, before packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Rabbit meat, fresh or chilled, before packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1469,13 +1639,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Hare meat, fresh or chilled, before packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Hare meat, fresh or chilled, before packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用该单一产品投入的批次实测、计量或经核对台账记录；未适用的物种或路线保留不适用证据
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1484,13 +1656,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Polypropylene tray for chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Polypropylene tray for chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用声明包装形式下该单一包装件的实测或采购平衡质量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1499,13 +1673,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Polyethylene lidding film for chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Polyethylene lidding film for chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用声明包装形式下该单一包装件的实测或采购平衡质量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1514,13 +1690,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Cellulose absorbent pad for chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Cellulose absorbent pad for chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用声明包装形式下该单一包装件的实测或采购平衡质量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1529,13 +1707,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Paper label for chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Paper label for chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用声明包装形式下该单一包装件的实测或采购平衡质量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1544,13 +1724,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Corrugated paperboard carton for chilled meat transport 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Corrugated paperboard carton for chilled meat transport
 - 流属性/单位：Mass / kg
 - 数量规则：采用声明包装形式下该单一包装件的实测或采购平衡质量；不存在时记录为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1559,13 +1741,15 @@ sync_with: pcr.en-US.md
 
 该产品流投入仅记录 Electricity supplied to meat packaging and final-inspection equipment 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Electricity supplied to meat packaging and final-inspection equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：采用分表电量，或依据设备运行记录形成有文件支持的该阶段电力分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1582,12 +1766,14 @@ sync_with: pcr.en-US.md
 
 该产品流产出仅记录 Meat of rabbits and hares, fresh or chilled 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+产出计量　采用工厂门口放行的净合格参考产品实测质量。
+
 - 选定流：兔肉和野兔肉，新鲜或冷藏 `6fb95713-8813-4a4e-a0cd-1a3139e8347a`
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- 数量规则：采用工厂门口放行的净合格参考产品实测质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净合格鲜或冷藏参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -1599,13 +1785,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Rabbit meat rejected during final inspection 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Rabbit meat rejected during final inspection
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1614,13 +1802,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Hare meat rejected during final inspection 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Hare meat rejected during final inspection
 - 流属性/单位：Mass / kg
 - 数量规则：采用称量、容器净重或去向台账记录该单一废物流数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1629,13 +1819,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Waste polypropylene tray from chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Waste polypropylene tray from chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用产品放行前丢弃的该单一包装材料的实测或采购平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1644,13 +1836,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Waste polyethylene film from chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Waste polyethylene film from chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用产品放行前丢弃的该单一包装材料的实测或采购平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1659,13 +1853,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Waste cellulose absorbent pad from chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Waste cellulose absorbent pad from chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用产品放行前丢弃的该单一包装材料的实测或采购平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1674,13 +1870,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Waste paper label from chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Waste paper label from chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用产品放行前丢弃的该单一包装材料的实测或采购平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1689,13 +1887,15 @@ sync_with: pcr.en-US.md
 
 该废物流产出仅记录 Waste corrugated paperboard carton from chilled meat packaging 在包装、最终检验与放行边界上的单一交换。数量按所列前景规则获得，不与其他交换合并。
 
+原始记录基准　每 1 kg 净参考产品。
+
 - 选定流：Waste corrugated paperboard carton from chilled meat packaging
 - 流属性/单位：Mass / kg
 - 数量规则：采用产品放行前丢弃的该单一包装材料的实测或采购平衡质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
 - 来源：`ec-jrc-sa-bref-2024`、`eu-pef-2021`
@@ -1717,12 +1917,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_animal_receiving` | `animal_receiving` | 活体动物、用水、电力、验收、死亡、粪便与接收废水记录 | 批次接收、称量、检验、仪表、栏舍清洗与废物记录 | 物种；批次；供应方；到达时间；活重；验收质量；到厂死亡质量；用水；电力；粪便；废水 | 经校准活畜秤、仪表、检验日志和去向记录 | kg；m3；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
-| `cp_slaughter_dressing` | `slaughter_dressing` | 分物种胴体、食用器官、不可食产出、用水、公用工程、燃料、化学品、废水与排放记录 | 屠宰批次、称量、仪表、燃料、化学品领用、清洗消毒与去向记录 | 物种；活体投入；胴体；肝；心；肾；血液；皮张；内脏；消化道内容物；用水；电力；蒸汽；热水；各燃料；各化学品；废水 | 经校准秤和仪表，与屠宰批次及签署去向记录核对 | kg；m3；kWh；MJ | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
-| `cp_cutting_portioning` | `cutting_portioning` | 胴体投入、准备肉、食用修整料、骨、不可食修整料、用水、电力与废水记录 | 分割批次、称量、分割方案、仪表、不合格品与去向记录 | 物种；胴体投入；市场形态；准备肉；可食脂肪；可食肉修整料；骨；不可食修整料；用水；电力；废水 | 经校准秤和仪表，与分割方案及批次记录核对 | kg；m3；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
-| `cp_chilling_storage` | `chilling_storage` | 准备肉、冷藏产出、温控不合格品、电力、制冷剂与冷库记录 | 批次、称量、温度记录仪、电表、制冷剂维护与不合格品记录 | 物种；投入质量；产出质量；产品温度；时间；电力；制冷剂标识；期初充注量；补充量；回收量；期末充注量；不合格质量 | 经校准秤、连续温度记录、电表和制冷剂维护日志 | kg；kWh；degree C；h | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
-| `cp_cleaning_wastewater` | `cleaning_wastewater` | 废水流入、清洗消毒用水、处理电力、化学品、残余物、出水与污染物记录 | 流量计、化学品领用、实验室、污泥、栅渣、排放与转移记录 | 来源废水；流入量；用水；电力；各化学品；栅渣；污泥；出水体积；BOD5；COD；TSS；总氮；总磷；排放路线 | 经校准流量计、认可实验室结果、化学品记录和签署废物去向 | m3；kg；kWh；mg/L | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
-| `cp_packaging_release` | `packaging_release` | 分物种冷藏肉、净产品、各包装件、各包装废物、电力、不合格品与放行记录 | 批次、称量、BOM、采购、领用、仪表、检验、不合格品与发运记录 | 物种；形态；鲜或冷藏状态；投入质量；净放行质量；各包装质量；各包装废物；电力；不合格品；发运 | 经校准秤和仪表，与产品 BOM、检验及发运记录核对 | kg；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_animal_receiving` | `animal_receiving` | 活体动物、用水、电力、验收、死亡、粪便与接收废水记录 | 批次接收、称量、检验、仪表、栏舍清洗与废物记录 | 物种；批次；供应方；到达时间；活重；验收质量；到厂死亡质量；用水；电力；粪便；废水 | 经校准活畜秤、仪表、检验日志和去向记录。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | kg；m3；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_slaughter_dressing` | `slaughter_dressing` | 分物种胴体、食用器官、不可食产出、用水、公用工程、燃料、化学品、废水与排放记录 | 屠宰批次、称量、仪表、燃料、化学品领用、清洗消毒与去向记录 | 物种；活体投入；胴体；肝；心；肾；血液；皮张；内脏；消化道内容物；用水；电力；蒸汽；热水；各燃料；各化学品；废水 | 经校准秤和仪表，与屠宰批次及签署去向记录核对。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | kg；m3；kWh；MJ | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_cutting_portioning` | `cutting_portioning` | 胴体投入、准备肉、食用修整料、骨、不可食修整料、用水、电力与废水记录 | 分割批次、称量、分割方案、仪表、不合格品与去向记录 | 物种；胴体投入；市场形态；准备肉；可食脂肪；可食肉修整料；骨；不可食修整料；用水；电力；废水 | 经校准秤和仪表，与分割方案及批次记录核对。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | kg；m3；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_chilling_storage` | `chilling_storage` | 准备肉、冷藏产出、温控不合格品、电力、制冷剂与冷库记录 | 批次、称量、温度记录仪、电表、制冷剂维护与不合格品记录 | 物种；投入质量；产出质量；产品温度；时间；电力；制冷剂标识；期初充注量；补充量；回收量；期末充注量；不合格质量 | 经校准秤、连续温度记录、电表和制冷剂维护日志。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | kg；kWh；degree C；h | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_cleaning_wastewater` | `cleaning_wastewater` | 废水流入、清洗消毒用水、处理电力、化学品、残余物、出水与污染物记录 | 流量计、化学品领用、实验室、污泥、栅渣、排放与转移记录 | 来源废水；流入量；用水；电力；各化学品；栅渣；污泥；出水体积；BOD5；COD；TSS；总氮；总磷；排放路线 | 经校准流量计、认可实验室结果、化学品记录和签署废物去向。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | m3；kg；kWh；mg/L | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
+| `cp_packaging_release` | `packaging_release` | 分物种冷藏肉、净产品、各包装件、各包装废物、电力、不合格品与放行记录 | 批次、称量、BOM、采购、领用、仪表、检验、不合格品与发运记录 | 物种；形态；鲜或冷藏状态；投入质量；净放行质量；各包装质量；各包装废物；电力；不合格品；发运 | 经校准秤和仪表，与产品 BOM、检验及发运记录核对。按物种和批次分别汇总每个原子流，核对平衡后归一化至过程定量参考 | kg；kWh | 每生产批次采集并按月核对 | 至少一个有代表性的连续 12 个月期间或完整生产活动 | 本过程所有纳入设备和作业区域 | 每 1 kg 参考流 | 校准资料、批准规范、签署日志、适用时的实验室报告及质量平衡审查 |
 
 ### 计算规则
 
@@ -1735,6 +1935,7 @@ sync_with: pcr.en-US.md
 | `calc_refrigerant_loss` | 冷却与冷藏暂存 | 对每种制冷剂，期初充注量加补充量减回收量、期末充注量和有记录转移量，得到排放至空气的损失量。 | 制冷剂标识；期初充注量；补充量；回收量；期末充注量；转移量 | 单一制冷剂空气损失量 | `ec-jrc-sa-bref-2024`、`eu-pef-2021` |
 | `calc_effluent_load` | 废水排放 | 处理后出水体积乘以同一期间单一污染物的实验室浓度，并明确换算单位。 | 出水体积；污染物浓度；采样期间；换算因子 | 单一污染物排放质量 | `ec-jrc-sa-bref-2024` |
 | `calc_reference_mass` | 包装与放行 | 净放行质量等于包装或散装产品毛质量减包装质量；核对分物种投入、不合格品、样品和库存变化。 | 毛质量；各包装质量；分物种冷藏肉投入；不合格品；样品；库存变化 | 参考产品净 kg | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

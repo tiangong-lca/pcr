@@ -37,11 +37,11 @@ Production of polymers, fibres, yarn, strip, twine, cordage, rope, cable or purc
 | How much | 1,000 kg net mass of conforming finished product, excluding removable packaging |
 | How well | Meets the declared material, construction, mesh or article geometry, dimensions, dry or wet strength, finish, accessory and acceptance-test specification |
 | How long or cycle | One production lot at the manufacturing-facility gate; service life is not part of this gate-to-gate unit |
-| reference_flow_link | The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioning state |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net finished product |
+| Reference amount | 1000 |
 | Reference product flow | Knotted netting of twine, cordage or rope, made up nets of textile materials, articles of yarn, strip, twine, cordage, rope or cables n.e.c. `e3759580-0bc6-4410-a0fe-f8b239ba715d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Production of polymers, fibres, yarn, strip, twine, cordage, rope, cable or purc
 | Required qualifiers | article form and intended application; CPC 27320 scope confirmation; polymer or fibre family and mass fractions; virgin or recovered content basis; monofilament, multifilament, twisted, braided or other yarn construction; linear density or diameter; knotted or knotless construction; knot type; mesh geometry and opening or non-net article dimensions; dry or wet test condition; breaking-force requirement; colour; coating, dyeing and other finish; accessories and their materials; net product mass basis; moisture or conditioning state; production geography; technology route; reporting period |
 
 The Tiangong reference identity was discovered by hybrid search and then confirmed by direct state-code-100 reads as a public Product flow classified to CPC 27320 with Mass as its quantitative reference. The reference unit is kg in the verified Units of mass group. Category scope and required technical qualifiers are supported by `un-cpc-v3-2025`, `fao-fisheries-assessment-2013`, `iso-1107-2017`, `iso-858-1973`, `iso-1805-2006`, `iso-1806-2002` and `iso-16663-1-2009`.
+
+Product and gate — The functional unit is realized by exactly 1,000 kg net reference product at the declared conditioning state
+
+Quantity basis — 1,000 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -101,12 +105,14 @@ The Tiangong reference identity was discovered by hybrid search and then confirm
 
 Polyamide netting yarn is recorded only for lots that consume this exact polymer and received yarn form.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyamide netting yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -116,12 +122,14 @@ Polyamide netting yarn is recorded only for lots that consume this exact polymer
 
 Polyester netting yarn is recorded separately from every other polymer.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyester netting yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -131,12 +139,14 @@ Polyester netting yarn is recorded separately from every other polymer.
 
 Polypropylene netting yarn is recorded only when it physically crosses the facility boundary.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene netting yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -146,12 +156,14 @@ Polypropylene netting yarn is recorded only when it physically crosses the facil
 
 Polyethylene netting yarn is recorded separately from polyethylene rope and purchased netting.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene netting yarn
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -161,12 +173,14 @@ Polyethylene netting yarn is recorded separately from polyethylene rope and purc
 
 Cotton netting twine represents only cotton; another natural fibre requires its own card in the produced dataset.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Cotton netting twine
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -176,12 +190,14 @@ Cotton netting twine represents only cotton; another natural fibre requires its 
 
 Purchased unfinished polyamide netting is recorded for made-up-net conversion routes and not combined with yarn.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Preformed polyamide netting
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -191,12 +207,14 @@ Purchased unfinished polyamide netting is recorded for made-up-net conversion ro
 
 Purchased unfinished polyethylene netting is recorded as a distinct received intermediate.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Preformed polyethylene netting
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed receipts adjusted for stock change and normalized to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -206,12 +224,14 @@ Purchased unfinished polyethylene netting is recorded as a distinct received int
 
 Polyethylene rope is recorded when used as an edge, headline, footrope, mounting member or article component.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene rope
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed issue to the production lot minus documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -221,12 +241,14 @@ Polyethylene rope is recorded when used as an edge, headline, footrope, mounting
 
 Polypropylene rope is recorded separately from polyethylene rope and polypropylene yarn.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene rope
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed issue to the production lot minus documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -236,12 +258,14 @@ Polypropylene rope is recorded separately from polyethylene rope and polypropyle
 
 Polyamide sewing or joining thread is recorded when used to assemble panels or attach components.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyamide sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or stock-controlled issue to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -251,12 +275,14 @@ Polyamide sewing or joining thread is recorded when used to assemble panels or a
 
 Electricity for netting machines, cutters, sewing, splicing, heat-setting, ventilation, drying and packing is metered as one facility supply only when the voltage and supply mix are the same.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Electricity, low voltage, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered use or documented equipment power multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -266,12 +292,14 @@ Electricity for netting machines, cutters, sewing, splicing, heat-setting, venti
 
 Freshwater supplied to washing, dyeing, coating preparation or other wet finishing is recorded when that route occurs.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Freshwater, supplied process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered intake allocated to the declared product lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
@@ -281,12 +309,14 @@ Freshwater supplied to washing, dyeing, coating preparation or other wet finishi
 
 Purchased saturated steam is recorded only when delivered across the facility boundary for heat-setting, washing, dyeing, drying or coating.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Steam, saturated, purchased
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier meter or reconciled boiler-house delivery record at declared pressure and condensate-return condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_steam_records`
@@ -296,12 +326,14 @@ Purchased saturated steam is recorded only when delivered across the facility bo
 
 Corrugated board boxes supplied with the product are recorded by actual issued mass and excluded from reference product mass.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Corrugated board box
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or specification-based box mass multiplied by boxes used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -319,12 +351,14 @@ Corrugated board boxes supplied with the product are recorded by actual issued m
 
 The output is weighed after final conditioning and inspection; removable packaging is excluded.
 
+Output measurement — Conforming net output normalized to exactly 1,000 kg. Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Knotted netting of twine, cordage or rope, made up nets of textile materials, articles of yarn, strip, twine, cordage, rope or cables n.e.c. `e3759580-0bc6-4410-a0fe-f8b239ba715d`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Conforming net output normalized to exactly 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -336,12 +370,14 @@ The output is weighed after final conditioning and inspection; removable packagi
 
 Clean or contaminated polyamide offcuts are weighed separately and their destination is declared.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyamide netting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste containers adjusted for stock and verified same-line reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -351,12 +387,14 @@ Clean or contaminated polyamide offcuts are weighed separately and their destina
 
 Polyester offcuts are not combined with polyamide or polyolefin offcuts.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyester netting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste containers adjusted for stock and verified same-line reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -366,12 +404,14 @@ Polyester offcuts are not combined with polyamide or polyolefin offcuts.
 
 Polypropylene offcuts are recorded as one polymer-specific waste exchange.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polypropylene netting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste containers adjusted for stock and verified same-line reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -381,12 +421,14 @@ Polypropylene offcuts are recorded as one polymer-specific waste exchange.
 
 Polyethylene offcuts are recorded separately from polypropylene and mixed waste.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Polyethylene netting offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed waste containers adjusted for stock and verified same-line reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -396,12 +438,14 @@ Polyethylene offcuts are recorded separately from polypropylene and mixed waste.
 
 Wastewater transferred to on-site or external treatment is recorded separately from freshwater intake and direct water emissions.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Wastewater from textile-net finishing
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or reconciled wet-process water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -411,12 +455,14 @@ Wastewater transferred to on-site or external treatment is recorded separately f
 
 Corrugated boxes discarded within the foreground boundary are weighed as a distinct waste flow.
 
+Source basis — per 1,000 kg net reference product.
+
 - Selected flow: Waste corrugated board box
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed discarded boxes net of documented return or reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -435,16 +481,18 @@ Corrugated boxes discarded within the foreground boundary are weighed as a disti
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `net_article_manufacture` | Textile and assembly material inputs | Purchase, goods-receipt, issue and stock records | supplier; material identity; grade; construction; lot; opening stock; receipts; issues; returns; closing stock; mass; moisture basis | Reconcile lot issues and stock change to production records | kg | Each lot with monthly reconciliation | Same representative period as output | Reporting facility and declared outsourced operations | Sum by exact material identity and product lot; no cross-polymer grouping | Supplier specification, weighbridge or calibrated scale record, stock reconciliation |
-| `cp_energy_records` | `net_article_manufacture` | Electricity input | Meter and equipment runtime records | meter id; voltage; supply contract; start/end reading; machine power; runtime; lot | Prefer submeter; otherwise documented power-time calculation | kWh | Per batch, shift or meter interval | At least one representative production period | In-scope equipment and shared services | Allocate shared use by a documented causal driver | Meter calibration, invoice reconciliation, runtime log |
-| `cp_water_steam_records` | `net_article_manufacture` | Freshwater and purchased steam | Meter and supplier records | water meter; steam meter; pressure; temperature; condensate return; batch; start/end reading | Meter each carrier separately and reconcile water balance | m3 or kg | Per batch or meter interval | Same period as wet/thermal production | In-scope wet and thermal operations | Normalize only after carrier-specific reconciliation | Calibration, supplier invoice, water balance |
-| `cp_packaging_records` | `net_article_manufacture` | Packaging input | Packing bill and material specification | component id; material; unit mass; units used; returns; recycled content | Weigh representative component or use verified specification | kg | Each packaging specification and lot | Current packaging design during reporting period | Product dispatched from reporting facility | Sum each atomic packaging component separately | Supplier specification and packing record |
+| `cp_material_receipts` | `net_article_manufacture` | Textile and assembly material inputs | Purchase, goods-receipt, issue and stock records | supplier; material identity; grade; construction; lot; opening stock; receipts; issues; returns; closing stock; mass; moisture basis | Reconcile lot issues and stock change to production records. Sum by exact material identity and product lot; no cross-polymer grouping | kg | Each lot with monthly reconciliation | Same representative period as output | Reporting facility and declared outsourced operations | per 1000 kg reference flow | Supplier specification, weighbridge or calibrated scale record, stock reconciliation |
+| `cp_energy_records` | `net_article_manufacture` | Electricity input | Meter and equipment runtime records | meter id; voltage; supply contract; start/end reading; machine power; runtime; lot | Prefer submeter; otherwise documented power-time calculation. Allocate shared use by a documented causal driver | kWh | Per batch, shift or meter interval | At least one representative production period | In-scope equipment and shared services | per 1000 kg reference flow | Meter calibration, invoice reconciliation, runtime log |
+| `cp_water_steam_records` | `net_article_manufacture` | Freshwater and purchased steam | Meter and supplier records | water meter; steam meter; pressure; temperature; condensate return; batch; start/end reading | Meter each carrier separately and reconcile water balance. Normalize only after carrier-specific reconciliation | m3 or kg | Per batch or meter interval | Same period as wet/thermal production | In-scope wet and thermal operations | per 1000 kg reference flow | Calibration, supplier invoice, water balance |
+| `cp_packaging_records` | `net_article_manufacture` | Packaging input | Packing bill and material specification | component id; material; unit mass; units used; returns; recycled content | Weigh representative component or use verified specification. Sum each atomic packaging component separately | kg | Each packaging specification and lot | Current packaging design during reporting period | Product dispatched from reporting facility | per 1000 kg reference flow | Supplier specification and packing record |
 | `cp_product_output` | `net_article_manufacture` | Reference product output | Batch, scale and quality-release records | product id; lot; gross mass; packaging tare; net mass; conditioning state; rejected mass; test result | Calibrated weighing after declared conditioning and quality release | kg | Every lot | Complete reporting period | All conforming output in scope | Sum net conforming output only | Scale calibration, test report, release record |
-| `cp_waste_records` | `net_article_manufacture` | Polymer-specific offcuts, wastewater and packaging waste | Waste container, meter, transfer and destination records | waste identity; polymer; contamination; mass or volume; same-line return; destination; receiver; date | Weigh each waste stream or meter wastewater; verify transfers | kg or m3 | Each container, transfer or discharge interval | Complete reporting period | All in-scope waste leaving or recirculating within facility | Keep waste identities and destinations separate; subtract only verified same-line return | Scale or meter calibration, transfer note, receiver evidence |
+| `cp_waste_records` | `net_article_manufacture` | Polymer-specific offcuts, wastewater and packaging waste | Waste container, meter, transfer and destination records | waste identity; polymer; contamination; mass or volume; same-line return; destination; receiver; date | Weigh each waste stream or meter wastewater; verify transfers. Keep waste identities and destinations separate; subtract only verified same-line return | kg or m3 | Each container, transfer or discharge interval | Complete reporting period | All in-scope waste leaving or recirculating within facility | per 1000 kg reference flow | Scale or meter calibration, transfer note, receiver evidence |
 
 ### Calculation Rules
 

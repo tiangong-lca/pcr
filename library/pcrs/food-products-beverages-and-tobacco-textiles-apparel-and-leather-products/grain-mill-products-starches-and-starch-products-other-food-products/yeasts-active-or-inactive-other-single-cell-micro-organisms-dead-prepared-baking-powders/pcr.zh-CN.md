@@ -40,11 +40,11 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 | How much | 1 kg 合格声明产品的净质量 |
 | How well | 满足产品身份、活性或死亡/非活性状态、物理形态、水分或干物质、等级、适用时的配方及包装状态的声明规格 |
 | How long or cycle | 一个生产批次或报告期的工厂门产出；不暗含使用阶段持续时间 |
-| reference_flow_link | `packaging_and_dispatch` 的参考产品输出，归一化至 1 kg 声明产品净质量 |
+| reference_flow_link | `factory_gate_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 工厂门 1 kg 声明产品净质量 |
+| Reference amount | 1 |
 | Reference product flow | dried yeast, feed-grade `3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -52,6 +52,10 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 | Required qualifiers | 产品族；适用时的微生物和菌株；活性、非活性或死亡状态；产品形态；水分或干物质基准；等级和预期用途；适用时的配方或配料类别；生产路线；地理；技术和报告期；包装状态；精确 Tiangong flow 匹配决定 |
 
 构建前景数据包时，所有必需限定信息均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。只有声明产品确实匹配干酵母、饲料级身份时才可保留 `dried yeast` UUID。对于其他产品或形态，应在存在时使用更准确的真实 flow；不存在时应显式保留身份缺口，不得用代表 UUID 掩盖。
+
+产品及交付条件　`packaging_and_dispatch` 的参考产品输出，归一化至 1 kg 声明产品净质量
+
+计量口径　工厂门 1 kg 声明产品净质量
 
 ## 4. 计量与单位规则
 
@@ -111,7 +115,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：投入批次或报告期的实测接收状态质量，并校正有记录的退回和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_preparation`
@@ -126,7 +130,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：可归属于本过程的计量或批次记录水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_preparation`
@@ -141,7 +145,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：适用准备作业的计量能源或有依据的分配能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_preparation`
@@ -159,13 +163,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录转移到培养、回收或配方过程的已准备物料，不将该中间物视为参考产品。
 
+原始记录基准　每单位转移到下一适用过程的过程输出。
+
 - 选定流：路线特定的已准备进料或配料中间物
 - 流属性/单位：Mass / kg
 - 数量规则：按批次或报告期计量的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位转移到下一适用过程的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_preparation`
 - 来源：
@@ -181,7 +187,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：按废物类型和去向称重、计量或转移单据记录的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_raw_material_preparation`
@@ -199,13 +205,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录培养中实际使用的已准备碳源、接种物、营养物、维生素、pH 调节剂和其他产品投入。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：产品特定的培养进料、接种物、营养物和添加剂
 - 流属性/单位：Mass / kg
 - 数量规则：批次或报告期物料领用记录，并与退回和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -214,13 +222,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录培养过程和清洗用水；在有计量时区分留在产品中的水与废水。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：计量或批次记录的培养及清洗水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -229,13 +239,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按实际载体记录曝气、搅拌、泵和控制系统用电，以及灭菌或温控用热能。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：按载体区分的采购电力和热能载体
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：培养过程计量用量或有依据的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -252,13 +264,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录转移到回收过程的培养液或湿生物质质量及固形物或干物质含量。
 
+原始记录基准　每个培养批次。
+
 - 选定流：产品特定的培养液或湿生物质
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及实测固形物或干物质分数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个培养批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -269,13 +283,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按处理去向记录排放或处理的培养液、清洗液和其他培养废水。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：培养废水或废弃培养液
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：计量排放量或处理转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -286,13 +302,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按照声明的碳核算方法记录培养直接释放的生物源或化石二氧化碳；不得因缺少默认数据而推定为零。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：Carbon dioxide to air，并声明 fossil 或 biogenic 身份
 - 流属性/单位：Mass / kg
 - 数量规则：场址测量或基于采集前景记录的批准碳平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -301,13 +319,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 适用时记录设施特定 VOC 释放。EPA AP-42 指出设施和批次间差异较大，因此未经明确适用性审查，其因子不得替代场址记录。
 
+原始记录基准　每 kg 培养液或培养产出。
+
 - 选定流：与产品和司法辖区相符的 VOC to air 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：按报告期测量或经设施批准计算的释放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 培养液或培养产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_microbial_biomass_production`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -322,13 +342,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录进入过程的微生物中间物，并实测质量和固形物或干物质含量。
 
+原始记录基准　每 kg 成品微生物产品。
+
 - 选定流：产品特定的培养液或湿生物质
 - 流属性/单位：Mass / kg
 - 数量规则：与培养输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品微生物产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -337,13 +359,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 仅在实际使用时记录水、乳化剂、切割油、载体、抗结剂和其他助剂，并披露产品特定功能。
 
+原始记录基准　每 kg 成品微生物产品。
+
 - 选定流：产品特定的回收和整理助剂
 - 流属性/单位：Mass / kg
 - 数量规则：批次领用或计量记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 成品微生物产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -352,13 +376,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按载体记录离心、过滤、灭活、挤出、干燥、研磨、冷却及其他适用整理作业的电力和热能。
 
+原始记录基准　每 kg 成品微生物产品。
+
 - 选定流：按载体区分的采购电力和热能载体
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：适用作业的计量用量或有依据的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 成品微生物产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -375,13 +401,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录处于声明销售形态的合格活性或非活性酵母或其他已死亡单细胞微生物产品，并附水分或干物质及生命状态证据。
 
+原始记录基准　每个回收和整理批次。
+
 - 选定流：产品特定的成品微生物产品
 - 流属性/单位：Mass / kg
 - 数量规则：转移到包装的实测合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个回收和整理批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：
@@ -392,13 +420,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按处理或回收路线分别记录分离液、不合格生物质、过滤残余物、不合格物料和清洗废水。
 
+原始记录基准　每 kg 成品微生物产品。
+
 - 选定流：路线特定的回收废物或废水
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：按废物类型称重、计量或转移单据记录的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品微生物产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -409,13 +439,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 使用设施特定测量或批准计算，记录适用回收和干燥设备的直接粉尘、颗粒物、VOC、燃烧或其他排放。
 
+原始记录基准　每 kg 成品微生物产品。
+
 - 选定流：按污染物区分的 to air 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：按污染物和报告期测量或经设施批准计算的释放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 成品微生物产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_biomass_recovery_finishing`
 - 来源：`us-epa-ap42-yeast-1995`
@@ -430,13 +462,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按供应商、等级和批号记录实际使用的碳酸氢钠或碳酸氢钾配料。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：声明配方使用的 sodium or potassium bicarbonate
 - 流属性/单位：Mass / kg
 - 数量规则：与库存领用记录核对的批次称量投料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：`canada-cfcs-baking-powder`
@@ -445,13 +479,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按化学身份、供应商、等级和批号记录声明配方中的每一种酸反应物。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：声明的 acid-reacting material
 - 流属性/单位：Mass / kg
 - 数量规则：与库存领用记录核对的批次称量投料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：`canada-cfcs-baking-powder`
@@ -460,13 +496,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按材料身份、供应商、等级和批号记录声明配方中的淀粉或其他中性材料。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：声明的 starch or neutral carrier
 - 流属性/单位：Mass / kg
 - 数量规则：与库存领用记录核对的批次称量投料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：`canada-cfcs-baking-powder`
@@ -475,13 +513,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录输送、筛分、计量、混合、除尘、质量控制和散装转移使用的电力及其他能源。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：按载体区分的采购电力和其他能源载体
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：计量用量或有依据的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：
@@ -498,13 +538,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录包装前的合格散装混合物，并附配方标识和产品质量放行证据。
 
+原始记录基准　每个配方批次。
+
 - 选定流：与声明配方匹配的 Prepared baking powder
 - 流属性/单位：Mass / kg
 - 数量规则：放行到包装的实测合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个配方批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：`canada-cfcs-baking-powder`
@@ -515,13 +557,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 按回用、返工、处理或处置去向分别记录不合格混合物、回收粉尘、洒落和清洗残余物。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：按去向区分的配制发酵粉生产废物
 - 流属性/单位：Mass / kg
 - 数量规则：按批次称量的废物、返工或转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：
@@ -532,13 +576,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 适用时记录治理后的直接颗粒物或配料特定空气排放；除尘记录本身不构成排放为零的证据。
 
+原始记录基准　每 kg 合格配制发酵粉。
+
 - 选定流：按污染物区分的 to air 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：按报告期测量或经设施批准计算的释放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格配制发酵粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_baking_powder_formulation`
 - 来源：
@@ -553,13 +599,15 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 记录进入包装或散装发运的合格微生物产品或配制发酵粉。
 
+原始记录基准　每 kg 发运声明产品净质量。
+
 - 选定流：声明的散装合格产品
 - 流属性/单位：Mass / kg
 - 数量规则：与适用上游过程输出核对的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 发运声明产品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_dispatch`
 - 来源：
@@ -573,7 +621,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：采购或领用包装与包装产出、废品、退回和库存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 发运声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -588,7 +636,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：计量用量或有依据的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发运声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -606,12 +654,14 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 这是参考输出。所选 Tiangong UUID 只代表干酵母、饲料级。任何不匹配的产品或形态都必须替换，并在数据包中保留产品流身份决定。
 
+产出计量　工厂门 1 kg 合格声明产品净质量；不含包装质量。
+
 - 选定流：干酵母 `3ea5b163-5e50-4f40-bf13-8a6c3f10d1b6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：工厂门 1 kg 合格声明产品净质量；不含包装质量
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -628,7 +678,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 - 数量规则：称重或有单据的废物和回收数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发运声明产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_dispatch`
@@ -652,11 +702,11 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_preparation` | `raw_material_preparation` | 主要物料、水、能源、中间物输出、残余物、废水 | 采购和领用记录；秤；仪表；批次及清洗日志；废物转移 | material_id; supplier; lot; opening_stock; receipts; issues; returns; closing_stock; measured_mass; water_volume; energy_by_carrier; intermediate_mass; waste_mass; wastewater_volume; timestamp | 将物料和公用工程记录核对至每个批次或稳定报告期，并保留路线特定身份 | kg; m3; kWh; MJ | 每批次并进行报告期核对 | 覆盖常规生产和实质性活动变化的声明代表期 | 数据集纳入的每个设施 | 汇总已核验投入和输出，应用库存变化校正，再按工厂门合格产品净产出归一化 | 经校准的秤和仪表记录；签署批次表；发票；库存核对；废物联单 |
-| `cp_microbial_biomass_production` | `microbial_biomass_production` | 培养投入、湿生物质、废水、直接 CO2 和 VOC | 发酵罐批次记录；计量系统；公用工程仪表；实验室固形物测试；排放记录 | strain; batch_id; feed_mass; inoculum_mass; nutrient_mass; water; electricity; thermal_energy; aeration; broth_mass; solids_fraction; wastewater; measured_emissions; operating_time | 按发酵罐或活动采集，并核对转移到回收过程的物料；区分实测排放与计算排放 | kg; m3; kWh; MJ; h | 每个培养批次或活动 | 包含实质性产品和季节变化的声明代表期 | 纳入的每条培养线和设施 | 只汇总可比产品和运行状态；先按实测培养液或培养产出，再按参考产品归一化 | 批次放行记录；校准仪表；实验室结果；排放监测方法和计算文件 |
-| `cp_biomass_recovery_finishing` | `biomass_recovery_and_finishing` | 回收投入、成品微生物产品、废物、废水和直接空气排放 | 转移秤；水分或固形物测试；计量和公用工程记录；干燥器及过滤器日志；废物和排放记录 | batch_id; incoming_mass; incoming_solids; aids; water; electricity; thermal_energy; product_mass; moisture; biological_state_test; waste_mass; wastewater; pollutant_mass | 从进入的中间物到合格产品及全部损失，对每个回收和整理批次进行核对 | kg; m3; kWh; MJ | 每批次并进行报告期核对 | 覆盖全部纳入产品形态和技术的声明代表期 | 纳入的每条回收、灭活、干燥或整理线 | 按声明水分基准归一化至合格产品；除非证明代表性，否则路线和形态保持分开 | 校准秤和仪表；实验室水分和状态测试；设备日志；废物联单；排放记录 |
-| `cp_baking_powder_formulation` | `baking_powder_formulation` | 配方配料、能源、合格混合物、不合格物料、回收粉尘和排放 | 供应商和批号记录；校准计量秤；批次表；公用工程仪表；放行测试；粉尘和废物记录 | formulation_id; ingredient_identity; supplier; lot; dose_mass; opening_stock; closing_stock; energy; product_mass; release_result; rework_mass; waste_mass; collected_dust; emitted_dust | 逐批采集每项配料投料和输出，并核对完整配方质量平衡 | kg; kWh; MJ | 每个配方批次 | 覆盖全部纳入配方的声明代表期 | 纳入的每条混合线和设施 | 除非按产量加权且证明性能等效，否则配方保持分开 | 批准配方；供应商证书；校准秤记录；签署批次和放行记录；废物及除尘记录 |
-| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | 散装产品、包装、能源、参考输出、废品和发运损失 | 转移和发运秤；包装领用记录；部件质量；公用工程仪表；包装日志；废物记录 | product_id; batch_id; bulk_mass; package_component; component_mass; component_count; energy; dispatched_net_mass; packaging_mass; reject_mass; recovered_product; timestamp | 核对散装投入、发运产品净质量、包装领用、废品、回收产品和库存变化 | kg; item; kWh; MJ | 每个包装或散装发运批次 | 与上游前景生产相同的期间 | 纳入的每条包装线、散装装载线和设施 | 汇总发运的合格产品净质量并将全部清单归一化至 1 kg 净产品；参考数量不含包装质量 | 校准发运秤；包装规格；领用记录；装运记录；废物记录 |
+| `cp_raw_material_preparation` | `raw_material_preparation` | 主要物料、水、能源、中间物输出、残余物、废水 | 采购和领用记录；秤；仪表；批次及清洗日志；废物转移 | material_id; supplier; lot; opening_stock; receipts; issues; returns; closing_stock; measured_mass; water_volume; energy_by_carrier; intermediate_mass; waste_mass; wastewater_volume; timestamp | 将物料和公用工程记录核对至每个批次或稳定报告期，并保留路线特定身份。汇总已核验投入和输出，应用库存变化校正，再按工厂门合格产品净产出归一化 | kg; m3; kWh; MJ | 每批次并进行报告期核对 | 覆盖常规生产和实质性活动变化的声明代表期 | 数据集纳入的每个设施 | 每 1 kg 参考流 | 经校准的秤和仪表记录；签署批次表；发票；库存核对；废物联单 |
+| `cp_microbial_biomass_production` | `microbial_biomass_production` | 培养投入、湿生物质、废水、直接 CO2 和 VOC | 发酵罐批次记录；计量系统；公用工程仪表；实验室固形物测试；排放记录 | strain; batch_id; feed_mass; inoculum_mass; nutrient_mass; water; electricity; thermal_energy; aeration; broth_mass; solids_fraction; wastewater; measured_emissions; operating_time | 按发酵罐或活动采集，并核对转移到回收过程的物料；区分实测排放与计算排放。只汇总可比产品和运行状态；先按实测培养液或培养产出，再按参考产品归一化 | kg; m3; kWh; MJ; h | 每个培养批次或活动 | 包含实质性产品和季节变化的声明代表期 | 纳入的每条培养线和设施 | 每 1 kg 参考流 | 批次放行记录；校准仪表；实验室结果；排放监测方法和计算文件 |
+| `cp_biomass_recovery_finishing` | `biomass_recovery_and_finishing` | 回收投入、成品微生物产品、废物、废水和直接空气排放 | 转移秤；水分或固形物测试；计量和公用工程记录；干燥器及过滤器日志；废物和排放记录 | batch_id; incoming_mass; incoming_solids; aids; water; electricity; thermal_energy; product_mass; moisture; biological_state_test; waste_mass; wastewater; pollutant_mass | 从进入的中间物到合格产品及全部损失，对每个回收和整理批次进行核对。按声明水分基准归一化至合格产品；除非证明代表性，否则路线和形态保持分开 | kg; m3; kWh; MJ | 每批次并进行报告期核对 | 覆盖全部纳入产品形态和技术的声明代表期 | 纳入的每条回收、灭活、干燥或整理线 | 每 1 kg 参考流 | 校准秤和仪表；实验室水分和状态测试；设备日志；废物联单；排放记录 |
+| `cp_baking_powder_formulation` | `baking_powder_formulation` | 配方配料、能源、合格混合物、不合格物料、回收粉尘和排放 | 供应商和批号记录；校准计量秤；批次表；公用工程仪表；放行测试；粉尘和废物记录 | formulation_id; ingredient_identity; supplier; lot; dose_mass; opening_stock; closing_stock; energy; product_mass; release_result; rework_mass; waste_mass; collected_dust; emitted_dust | 逐批采集每项配料投料和输出，并核对完整配方质量平衡。除非按产量加权且证明性能等效，否则配方保持分开 | kg; kWh; MJ | 每个配方批次 | 覆盖全部纳入配方的声明代表期 | 纳入的每条混合线和设施 | 每 1 kg 参考流 | 批准配方；供应商证书；校准秤记录；签署批次和放行记录；废物及除尘记录 |
+| `cp_packaging_and_dispatch` | `packaging_and_dispatch` | 散装产品、包装、能源、参考输出、废品和发运损失 | 转移和发运秤；包装领用记录；部件质量；公用工程仪表；包装日志；废物记录 | product_id; batch_id; bulk_mass; package_component; component_mass; component_count; energy; dispatched_net_mass; packaging_mass; reject_mass; recovered_product; timestamp | 核对散装投入、发运产品净质量、包装领用、废品、回收产品和库存变化。汇总发运的合格产品净质量并将全部清单归一化至 1 kg 净产品；参考数量不含包装质量 | kg; item; kWh; MJ | 每个包装或散装发运批次 | 与上游前景生产相同的期间 | 纳入的每条包装线、散装装载线和设施 | 每 1 kg 参考流 | 校准发运秤；包装规格；领用记录；装运记录；废物记录 |
 
 ### 计算规则
 
@@ -668,6 +718,7 @@ Tiangong flow `dried yeast` 是本 PCR 的代表产品和物理形态，而不�
 | `calc_shared_utility_allocation` | 共享公用工程仪表 | 优先采用直接分表；否则采用设备功率乘运行时间等实测因果驱动因子，并记录未分配基荷。 | meter total; submeter values; equipment power; operating time; throughput | 产品和过程特定的公用工程数量 | `iso-14044-2006` |
 | `calc_direct_emissions` | 直接空气和水排放 | 使用经验证的设施测量，或根据采集的浓度、流量、运行时间、碳平衡或质量平衡进行有记录的计算。不得把 AP-42 因子作为产品默认值。 | measured concentration; standardized gas or water flow; operating time; collected material and carbon records | 按污染物区分的直接排放 | `us-epa-ap42-yeast-1995`; `iso-14044-2006` |
 | `calc_packaging_normalization` | 包装 | 每参考流包装 = 核对后的投放市场包装部件质量除以发运的合格产品净质量。 | packaging component counts and masses; net dispatched product mass; rejects and returns | 每 1 kg 产品净质量的包装部件 kg 数 | `eu-commission-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

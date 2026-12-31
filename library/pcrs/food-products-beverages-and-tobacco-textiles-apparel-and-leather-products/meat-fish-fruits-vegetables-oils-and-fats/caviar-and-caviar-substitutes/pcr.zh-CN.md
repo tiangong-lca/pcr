@@ -35,11 +35,11 @@ status: candidate
 | How much | 1 kg 产品净重，不含全部包装 |
 | How well | 符合已声明的鱼类物种、鱼卵状态、配方、保藏路线、食品安全规范和市场规范 |
 | How long or cycle | 一个在工厂门口放行的生产批次；保质期和贮藏条件作为产品属性声明，不另作服务持续时间 |
-| reference_flow_link | 从冷藏库放行的合格包装产品净重 |
+| reference_flow_link | `reference_product_caviar_or_substitute` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 产品净重 |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼子酱或鱼子酱代用品 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ status: candidate
 | 必需限定信息 | 产品类型：鲟鱼鱼子酱或鱼子酱代用品；鱼类俗名和学名；养殖或野生来源；适用时声明排卵卵或未排卵卵；接收鱼卵状态；配料与添加剂配方；盐规范；保藏路线；巴氏杀菌状态；初级容器材料与规格；净重；生产批次；贮藏温度制度；上游和前景采用的分配方法 |
 
 构建前景数据包时，所有必需限定信息都应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。若代用品使用圆鳍鱼以外的物种，应以独立的物种特定原子交换替换圆鳍鱼候选卡；不得把圆鳍鱼流改名为笼统的鱼卵流。
+
+产品及交付条件　从冷藏库放行的合格包装产品净重
+
+计量口径　1 kg 产品净重
 
 ## 4. 计量与单位规则
 
@@ -107,7 +111,7 @@ status: candidate
 - 数量规则：鲟鱼鱼子酱路线验收入库的供应商交付质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -122,7 +126,7 @@ status: candidate
 - 数量规则：代表性代用品路线验收入库的供应商交付质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -137,7 +141,7 @@ status: candidate
 - 数量规则：接收间制冷、泵送、搬运和暂存设备的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
@@ -152,7 +156,7 @@ status: candidate
 - 数量规则：使用 R-134a 时，按维护记录分配给接收及原料暂存设备的补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_balance`
@@ -166,7 +170,7 @@ status: candidate
 - 数量规则：使用 R-404A 时，按维护记录分配给接收及原料暂存设备的补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_balance`
@@ -183,13 +187,15 @@ status: candidate
 
 在本过程边界记录控温鲟鱼卵巢，并按以下数量规则计量：转入分离工序的验收鲟鱼卵巢质量。
 
+原始记录基准　每 kg 接收工序输出。
+
 - 选定流：控温鲟鱼卵巢
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入分离工序的验收鲟鱼卵巢质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 接收工序输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -197,13 +203,15 @@ status: candidate
 
 在本过程边界记录控温圆鳍鱼鱼卵，并按以下数量规则计量：转入分离工序的验收圆鳍鱼鱼卵质量。
 
+原始记录基准　每 kg 接收工序输出。
+
 - 选定流：控温圆鳍鱼鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入分离工序的验收圆鳍鱼鱼卵质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 接收工序输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -218,7 +226,7 @@ status: candidate
 - 数量规则：送往已声明处理方式的不合格鲟鱼卵巢称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -232,7 +240,7 @@ status: candidate
 - 数量规则：送往已声明处理方式的不合格圆鳍鱼鱼卵称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -248,7 +256,7 @@ status: candidate
 - 数量规则：分配给接收和原料暂存设备的制冷剂库存损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -262,7 +270,7 @@ status: candidate
 - 数量规则：分配给接收和原料暂存设备的制冷剂库存损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -277,13 +285,15 @@ status: candidate
 
 在本过程边界记录控温鲟鱼卵巢，并按以下数量规则计量：进入切分和筛分的转移质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：控温鲟鱼卵巢
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入切分和筛分的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 - 来源：`codex-cxc-52-2003`
@@ -292,13 +302,15 @@ status: candidate
 
 在本过程边界记录控温圆鳍鱼鱼卵，并按以下数量规则计量：进入清洗和沥水的转移质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：控温圆鳍鱼鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入清洗和沥水的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 - 来源：`codex-gsfa-09-3-3`
@@ -307,13 +319,15 @@ status: candidate
 
 在本过程边界记录饮用级工艺水，并按以下数量规则计量：分配给本过程的卵巢准备、鱼卵清洗和设备冲洗计量冷水。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：饮用级工艺水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配给本过程的卵巢准备、鱼卵清洗和设备冲洗计量冷水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meter`
 - 来源：`codex-cxc-52-2003`
@@ -322,13 +336,15 @@ status: candidate
 
 在本过程边界记录食品级氯化钠，并按以下数量规则计量：采用该路线时加入冷清洗水的盐称量质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：食品级氯化钠
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：采用该路线时加入冷清洗水的盐称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-cxc-52-2003`
@@ -337,13 +353,15 @@ status: candidate
 
 在本过程边界记录设施供电电力，并按以下数量规则计量：筛分机、泵、冷藏操作间和沥水设备的计量电力。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：筛分机、泵、冷藏操作间和沥水设备的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
 
@@ -359,13 +377,15 @@ status: candidate
 
 在本过程边界记录清洁沥干鲟鱼卵，并按以下数量规则计量：放行至盐渍和分级工序的称量鱼卵。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：清洁沥干鲟鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：放行至盐渍和分级工序的称量鱼卵
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -373,13 +393,15 @@ status: candidate
 
 在本过程边界记录清洁沥干圆鳍鱼鱼卵，并按以下数量规则计量：放行至配方混合和分级工序的称量鱼卵。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：清洁沥干圆鳍鱼鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：放行至配方混合和分级工序的称量鱼卵
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -389,13 +411,15 @@ status: candidate
 
 在本过程边界记录鲟鱼卵巢膜，并按以下数量规则计量：切分和筛分时去除的结缔组织称量质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：鲟鱼卵巢膜
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：切分和筛分时去除的结缔组织称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：`codex-cxc-52-2003`
@@ -404,13 +428,15 @@ status: candidate
 
 在本过程边界记录鲟鱼卵巢脂肪组织，并按以下数量规则计量：从鲟鱼卵中去除的脂肪组织称量质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：鲟鱼卵巢脂肪组织
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：从鲟鱼卵中去除的脂肪组织称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：`codex-cxc-52-2003`
@@ -419,13 +445,15 @@ status: candidate
 
 在本过程边界记录鱼血凝块，并按以下数量规则计量：清洗和检查时去除的血凝块称量质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：鱼血凝块
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：清洗和检查时去除的血凝块称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 - 来源：`codex-cxc-52-2003`
@@ -434,13 +462,15 @@ status: candidate
 
 在本过程边界记录破损鱼卵，并按以下数量规则计量：分离和沥水时去除的破损或质量不合格鱼卵称量质量。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：破损鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分离和沥水时去除的破损或质量不合格鱼卵称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -448,13 +478,15 @@ status: candidate
 
 在本过程边界记录鱼卵加工废水，并按以下数量规则计量：离开分离与清洗工序的计量或质量平衡计算废水。
 
+原始记录基准　每 kg 清洁沥干鱼卵。
+
 - 选定流：鱼卵加工废水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：离开分离与清洗工序的计量或质量平衡计算废水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 清洁沥干鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_balance`
 
@@ -470,13 +502,15 @@ status: candidate
 
 在本过程边界记录清洁沥干鲟鱼卵，并按以下数量规则计量：进入盐渍和分级的转移质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：清洁沥干鲟鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入盐渍和分级的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 
@@ -484,13 +518,15 @@ status: candidate
 
 在本过程边界记录清洁沥干圆鳍鱼鱼卵，并按以下数量规则计量：进入代用品配方混合和分级的转移质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：清洁沥干圆鳍鱼鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入代用品配方混合和分级的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 
@@ -498,13 +534,15 @@ status: candidate
 
 在本过程边界记录食品级氯化钠，并按以下数量规则计量：用校准秤加入特定配方批次的质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：食品级氯化钠
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：用校准秤加入特定配方批次的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-cxs-291-2010`; `codex-cxc-52-2003`
@@ -513,13 +551,15 @@ status: candidate
 
 在本过程边界记录苯甲酸钠，并按以下数量规则计量：仅在声明的代用品配方和适用法律允许时记录校准秤称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：苯甲酸钠
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：仅在声明的代用品配方和适用法律允许时记录校准秤称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-gsfa-09-3-3`
@@ -528,13 +568,15 @@ status: candidate
 
 在本过程边界记录山梨酸钾，并按以下数量规则计量：仅在声明的代用品配方和适用法律允许时记录校准秤称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：山梨酸钾
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：仅在声明的代用品配方和适用法律允许时记录校准秤称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-gsfa-09-3-3`
@@ -543,13 +585,15 @@ status: candidate
 
 在本过程边界记录诱惑红 AC，并按以下数量规则计量：仅对依法允许且已声明的代用品配方记录校准秤称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：诱惑红 AC
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：仅对依法允许且已声明的代用品配方记录校准秤称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-gsfa-09-3-3`
@@ -558,13 +602,15 @@ status: candidate
 
 在本过程边界记录亮蓝 FCF，并按以下数量规则计量：仅对依法允许且已声明的代用品配方记录校准秤称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：亮蓝 FCF
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：仅对依法允许且已声明的代用品配方记录校准秤称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_mass`
 - 来源：`codex-gsfa-09-3-3`
@@ -573,13 +619,15 @@ status: candidate
 
 在本过程边界记录设施供电电力，并按以下数量规则计量：冷藏操作间、秤、混合机和分级设备的计量电力。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：冷藏操作间、秤、混合机和分级设备的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
 
@@ -595,13 +643,15 @@ status: candidate
 
 在本过程边界记录灌装前盐渍鲟鱼鱼子酱，并按以下数量规则计量：转入灌装工序的合格配方输出称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：灌装前盐渍鲟鱼鱼子酱
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入灌装工序的合格配方输出称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -609,13 +659,15 @@ status: candidate
 
 在本过程边界记录灌装前配方圆鳍鱼鱼子酱代用品，并按以下数量规则计量：转入灌装工序的合格配方输出称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：灌装前配方圆鳍鱼鱼子酱代用品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入灌装工序的合格配方输出称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -625,13 +677,15 @@ status: candidate
 
 在本过程边界记录不合格配方鱼卵，并按以下数量规则计量：溅洒物、混合机滞留物和质量不合格配方鱼卵的称量质量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：不合格配方鱼卵
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：溅洒物、混合机滞留物和质量不合格配方鱼卵的称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -639,13 +693,15 @@ status: candidate
 
 在本过程边界记录废氯化钠盐水，并按以下数量规则计量：从配方鱼卵中沥出的液体称量或质量平衡计算量。
 
+原始记录基准　每 kg 配方鱼卵。
+
 - 选定流：废氯化钠盐水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：从配方鱼卵中沥出的液体称量或质量平衡计算量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配方鱼卵
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_balance`
 
@@ -661,13 +717,15 @@ status: candidate
 
 在本过程边界记录灌装前盐渍鲟鱼鱼子酱，并按以下数量规则计量：进入灌装线的转移质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：灌装前盐渍鲟鱼鱼子酱
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入灌装线的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 
@@ -675,13 +733,15 @@ status: candidate
 
 在本过程边界记录灌装前配方圆鳍鱼鱼子酱代用品，并按以下数量规则计量：进入灌装线的转移质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：灌装前配方圆鳍鱼鱼子酱代用品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入灌装线的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
 
@@ -689,13 +749,15 @@ status: candidate
 
 在本过程边界记录食品级涂漆钢罐，并按以下数量规则计量：钢罐路线的领用件数乘以实测组件皮重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：食品级涂漆钢罐
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：钢罐路线的领用件数乘以实测组件皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 - 来源：`codex-cxs-291-2010`
@@ -704,13 +766,15 @@ status: candidate
 
 在本过程边界记录食品级玻璃罐，并按以下数量规则计量：玻璃罐路线的领用件数乘以实测组件皮重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：食品级玻璃罐
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：玻璃罐路线的领用件数乘以实测组件皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 - 来源：`codex-cxs-291-2010`
@@ -719,13 +783,15 @@ status: candidate
 
 在本过程边界记录食品级聚丙烯罐，并按以下数量规则计量：塑料容器路线的领用件数乘以实测组件皮重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：食品级聚丙烯罐
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：塑料容器路线的领用件数乘以实测组件皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 - 来源：`eu-caviar-aquitaine-2024`
@@ -734,13 +800,15 @@ status: candidate
 
 在本过程边界记录食品级涂层钢制盖，并按以下数量规则计量：领用件数乘以实测盖皮重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：食品级涂层钢制盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领用件数乘以实测盖皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 
@@ -748,13 +816,15 @@ status: candidate
 
 在本过程边界记录食品级聚丙烯封盖，并按以下数量规则计量：适用罐型的领用件数乘以实测封盖皮重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：食品级聚丙烯封盖
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：适用罐型的领用件数乘以实测封盖皮重
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 
@@ -762,13 +832,15 @@ status: candidate
 
 在本过程边界记录印刷纸标签，并按以下数量规则计量：贴标件数乘以实测标签质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：印刷纸标签
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：贴标件数乘以实测标签质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 
@@ -776,13 +848,15 @@ status: candidate
 
 在本过程边界记录瓦楞纸板运输箱，并按以下数量规则计量：领用纸箱件数乘以实测纸箱皮重并分配到包装单元。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：瓦楞纸板运输箱
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：领用纸箱件数乘以实测纸箱皮重并分配到包装单元
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 
@@ -790,13 +864,15 @@ status: candidate
 
 在本过程边界记录聚乙烯缠绕膜，并按以下数量规则计量：卷材库存损失或直接发给包装批次的质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：聚乙烯缠绕膜
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：卷材库存损失或直接发给包装批次的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
 
@@ -804,13 +880,15 @@ status: candidate
 
 在本过程边界记录饮用级工艺水，并按以下数量规则计量：用于清洗允许重复使用或预清洗包装组件的计量水量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：饮用级工艺水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：用于清洗允许重复使用或预清洗包装组件的计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meter`
 - 来源：`codex-cxc-52-2003`
@@ -819,13 +897,15 @@ status: candidate
 
 在本过程边界记录设施供电电力，并按以下数量规则计量：灌装、真空密封、喷码、称量和包装搬运的计量电力。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：设施供电电力
 - 流属性/单位：Energy / kWh
 - 数量规则：灌装、真空密封、喷码、称量和包装搬运的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
 
@@ -833,13 +913,15 @@ status: candidate
 
 在本过程边界记录外购蒸汽，并按以下数量规则计量：仅由巴氏杀菌路线使用的计量外购蒸汽。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：仅由巴氏杀菌路线使用的计量外购蒸汽
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
 - 来源：`codex-cxc-52-2003`
@@ -848,13 +930,15 @@ status: candidate
 
 在本过程边界记录天然气，并按以下数量规则计量：采用场内巴氏杀菌锅炉时的计量天然气能量。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：采用场内巴氏杀菌锅炉时的计量天然气能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_meter`
 
@@ -862,13 +946,15 @@ status: candidate
 
 在本过程边界记录液化石油气，并按以下数量规则计量：采用场内巴氏杀菌锅炉时称量或按发票记录的液化石油气质量。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：采用场内巴氏杀菌锅炉时称量或按发票记录的液化石油气质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_meter`
 
@@ -884,13 +970,15 @@ status: candidate
 
 在本过程边界记录包装鲟鱼鱼子酱，并按以下数量规则计量：密封后转入成熟或冷藏的产品净重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：包装鲟鱼鱼子酱
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：密封后转入成熟或冷藏的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -898,13 +986,15 @@ status: candidate
 
 在本过程边界记录包装圆鳍鱼鱼子酱代用品，并按以下数量规则计量：密封后转入成熟或冷藏的产品净重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：包装圆鳍鱼鱼子酱代用品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：密封后转入成熟或冷藏的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
 
@@ -914,13 +1004,15 @@ status: candidate
 
 在本过程边界记录废玻璃包装，并按以下数量规则计量：破损或不合格玻璃罐称量质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废玻璃包装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：破损或不合格玻璃罐称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -928,13 +1020,15 @@ status: candidate
 
 在本过程边界记录废钢制包装，并按以下数量规则计量：不合格钢罐和钢制盖称量质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废钢制包装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：不合格钢罐和钢制盖称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -942,13 +1036,15 @@ status: candidate
 
 在本过程边界记录废聚丙烯包装，并按以下数量规则计量：不合格聚丙烯罐和封盖称量质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废聚丙烯包装
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：不合格聚丙烯罐和封盖称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -956,13 +1052,15 @@ status: candidate
 
 在本过程边界记录废纸标签，并按以下数量规则计量：不合格标签的称量或件数-皮重计算质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废纸标签
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：不合格标签的称量或件数-皮重计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_mass`
 
@@ -970,13 +1068,15 @@ status: candidate
 
 在本过程边界记录废瓦楞纸板，并按以下数量规则计量：不合格或破损纸箱称量质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废瓦楞纸板
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：不合格或破损纸箱称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -984,13 +1084,15 @@ status: candidate
 
 在本过程边界记录废聚乙烯薄膜，并按以下数量规则计量：不合格薄膜和卷材端部称量质量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：废聚乙烯薄膜
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：不合格薄膜和卷材端部称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -998,13 +1100,15 @@ status: candidate
 
 在本过程边界记录不合格包装鱼卵产品，并按以下数量规则计量：灌装、密封、巴氏杀菌或包装检查时判废的产品净重。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：不合格包装鱼卵产品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：灌装、密封、巴氏杀菌或包装检查时判废的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
 
@@ -1012,13 +1116,15 @@ status: candidate
 
 在本过程边界记录包装清洗废水，并按以下数量规则计量：包装清洗和巴氏杀菌冷却排放的计量或质量平衡计算水量。
 
+原始记录基准　每 kg 包装产品。
+
 - 选定流：包装清洗废水
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：包装清洗和巴氏杀菌冷却排放的计量或质量平衡计算水量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_balance`
 
@@ -1028,13 +1134,15 @@ status: candidate
 
 在本过程边界记录二氧化碳（化石源），排放至空气，并按以下数量规则计量：烟气实测量，或按天然气/LPG 采集用量进行燃料特定计算。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：二氧化碳（化石源），排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按天然气/LPG 采集用量进行燃料特定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1042,13 +1150,15 @@ status: candidate
 
 在本过程边界记录甲烷，排放至空气，并按以下数量规则计量：烟气实测量，或按燃料和技术特定因子计算。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：甲烷，排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按燃料和技术特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1056,13 +1166,15 @@ status: candidate
 
 在本过程边界记录氧化亚氮，排放至空气，并按以下数量规则计量：烟气实测量，或按燃料和技术特定因子计算。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：氧化亚氮，排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按燃料和技术特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1070,13 +1182,15 @@ status: candidate
 
 在本过程边界记录氮氧化物，排放至空气，并按以下数量规则计量：烟气实测量，或按燃料和技术特定因子计算。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：氮氧化物，排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按燃料和技术特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1084,13 +1198,15 @@ status: candidate
 
 在本过程边界记录一氧化碳，排放至空气，并按以下数量规则计量：烟气实测量，或按燃料和技术特定因子计算。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：一氧化碳，排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按燃料和技术特定因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1098,13 +1214,15 @@ status: candidate
 
 在本过程边界记录颗粒物，排放至空气，并按以下数量规则计量：烟气实测量，或按燃料和技术特定因子计算，并披露粒径定义。
 
+原始记录基准　每 kg 巴氏杀菌包装产品。
+
 - 选定流：颗粒物，排放至空气
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：烟气实测量，或按燃料和技术特定因子计算，并披露粒径定义
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 巴氏杀菌包装产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_combustion_emissions`
 
@@ -1123,7 +1241,7 @@ status: candidate
 - 数量规则：进入成熟和冷藏的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -1137,7 +1255,7 @@ status: candidate
 - 数量规则：进入成熟和冷藏的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -1151,7 +1269,7 @@ status: candidate
 - 数量规则：按占用容积-时间、托盘-时间或分表实测分配的冷库计量电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cold_storage`
@@ -1166,7 +1284,7 @@ status: candidate
 - 数量规则：使用 R-134a 时按维护记录分配给成品设备的补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1180,7 +1298,7 @@ status: candidate
 - 数量规则：使用 R-404A 时按维护记录分配给成品设备的补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1197,12 +1315,14 @@ status: candidate
 
 在本过程边界记录鱼子酱或鱼子酱代用品，并按以下数量规则计量：从冷库放行的合格路线特定产品净重；通过已声明的产品类型和鱼类物种确定该交换是鲟鱼鱼子酱还是鱼子酱代用品。
 
+产出计量　从冷库放行的合格路线特定产品净重；每个数据集仅记录一条已声明的产品路线。
+
 - 选定流：鱼子酱或鱼子酱代用品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：从冷库放行的合格路线特定产品净重；每个数据集仅记录一条已声明的产品路线
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_mass`
@@ -1218,7 +1338,7 @@ status: candidate
 - 数量规则：成熟、贮藏或放行检查时判废的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -1232,7 +1352,7 @@ status: candidate
 - 数量规则：成熟、贮藏或放行检查时判废的产品净重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -1248,7 +1368,7 @@ status: candidate
 - 数量规则：分配给成品冷藏的制冷剂库存损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1262,7 +1382,7 @@ status: candidate
 - 数量规则：分配给成品冷藏的制冷剂库存损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -1282,7 +1402,7 @@ status: candidate
 - 数量规则：用于清洁和卫生、且未分配给其他过程的计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meter`
@@ -1297,7 +1417,7 @@ status: candidate
 - 数量规则：清洗泵、泡沫设备和废水处理的计量电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_meter`
@@ -1311,7 +1431,7 @@ status: candidate
 - 数量规则：碱性清洗领用的有效成分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemical`
@@ -1325,7 +1445,7 @@ status: candidate
 - 数量规则：采用次氯酸盐消毒时领用的有效成分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemical`
@@ -1339,7 +1459,7 @@ status: candidate
 - 数量规则：采用过氧乙酸消毒时领用的有效成分质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemical`
@@ -1363,7 +1483,7 @@ status: candidate
 - 数量规则：送往已声明处理方式的计量或质量平衡计算卫生清洗废水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_balance`
@@ -1377,7 +1497,7 @@ status: candidate
 - 数量规则：场内预处理产生时记录移除污泥湿重和固含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -1391,7 +1511,7 @@ status: candidate
 - 数量规则：归属于清洗化学品的空高密度聚乙烯容器称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_mass`
@@ -1414,19 +1534,19 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | all production processes | 每种具名鱼卵或中间产品 | 秤重与批次记录 | date; lot_id; species; material_state; gross_mass; tare_mass; net_mass; destination_process | 校准秤并与批次流转核对 | kg | 每个批次和转移 | 完整报告期 | 所有纳入生产线 | 按物种、路线和过程汇总净重；产率核对后再归一化 | 校准证书；供应商批次记录；转移记录 |
-| `cp_ingredient_mass` | `egg_separation_washing`; `formulation_grading` | 每种具名盐或添加剂 | 批次配方记录 | batch_id; ingredient_name; supplier_lot; gross_mass; tare_mass; net_mass; active_fraction; legal_authorization | 校准秤和配方签核 | kg | 每批 | 完整报告期 | 所有配方 | 分别汇总每种具名配料的有效成分或实际使用质量 | 秤校准；配方批准；分析证书 |
-| `cp_output_mass` | all production processes | 每种具名合格产品输出 | 放行与转移记录 | lot_id; product_name; species; package_route; gross_mass; tare_mass; net_mass; release_status | 校准秤 | kg | 每批 | 完整报告期 | 所有纳入产品 | 按路线汇总放行净重；不合格质量不进入分母 | 校准证书；放行记录；净含量检查 |
-| `cp_utility_meter` | all production processes | 电力或外购蒸汽 | 仪表或发票 | meter_id; carrier; start_reading; end_reading; unit; timestamp; process_assignment; downtime | 优先分表；否则按有记录驱动因子与发票核对 | kWh 或 MJ | 连续或每个账期 | 完整报告期 | 所有设备和共享服务 | 读数差额扣除已记录的非 PCR 负荷，并按披露驱动因子分配 | 仪表校准；发票；分配工作表 |
-| `cp_water_meter` | `egg_separation_washing`; `filling_preservation`; `sanitation_effluent` | 饮用级工艺水 | 水表 | meter_id; start_reading; end_reading; unit; temperature; process_assignment | 分表或校准批次容器 | kg 或 m3 | 每批或每日 | 完整报告期 | 所有纳入用水点 | 按声明密度把体积换算为质量；避免工艺和卫生清洗重复计算 | 仪表校准；水质记录；换算记录 |
-| `cp_packaging_mass` | `filling_preservation` | 每种具名包装组件 | 领用、计数和皮重记录 | component_id; material; supplier_lot; count_issued; count_rejected; mean_tare_mass; measured_total_mass | 计数加代表性皮重称量，或仓库直接质量 | kg | 每个包装批次 | 完整报告期 | 所有初级容器、封盖、标签和二次包装 | 分别计算组件质量并核对领用、包装和不合格件数 | 皮重抽样记录；规范；仓库领用记录 |
-| `cp_fuel_meter` | `filling_preservation` | 每种具名场内燃料 | 仪表、储罐或发票 | fuel_name; quantity; unit; lower_heating_value; start_stock; receipts; end_stock; equipment | 仪表或库存平衡并与发票核对 | kg、m3 或 MJ | 每批并每月核对 | 完整报告期 | 所有巴氏杀菌锅炉 | 按燃料分别计算用量并保留热值来源 | 仪表或储罐校准；发票；库存核对 |
-| `cp_refrigerant_balance` | `roe_receipt_cold_holding`; `finished_cold_storage` | 每种具名制冷剂投入和排放 | 制冷剂维护记录 | refrigerant_name; equipment_id; opening_charge; additions; recoveries; closing_charge; service_date; process_assignment | 设备级库存平衡 | kg | 每次维护及年度核对 | 完整报告期并含期初期末库存 | 所有纳入制冷设备 | 损失=期初充注+补充-回收-期末充注；仅按设备特定维护依据分配 | 技师记录；钢瓶称重；设备台账 |
-| `cp_waste_mass` | all production processes | 每种具名固体、有机、包装、污泥或不合格产品废物 | 废物秤重和转移记录 | waste_name; source_process; gross_mass; tare_mass; net_mass; moisture_or_solids; destination; treatment | 校准秤，或核实的容器计数与皮重 | kg | 每次外运或每批 | 完整报告期 | 所有废物去向 | 分别汇总每种废物身份；不得与共产品或回收收入抵销 | 秤校准；转移联单；处理回执 |
-| `cp_wastewater_balance` | `egg_separation_washing`; `formulation_grading`; `filling_preservation`; `sanitation_effluent` | 每种具名废水或盐水流 | 排水计量和质量平衡 | stream_name; meter_reading; batch_water_input; retained_water; sampled_solids; salinity; destination | 优先排水表；否则用水输入质量平衡 | kg 或 m3 | 连续、每日或每批 | 完整报告期 | 所有纳入排放点 | 分别计算每股水流；与水输入核对并披露未测蒸发或夹带 | 仪表校准；实验室结果；排放记录 |
-| `cp_cleaning_chemical` | `sanitation_effluent` | 每种具名清洗剂或消毒剂 | 化学品领用与稀释记录 | chemical_name; concentrate_mass; active_fraction; dilution_water; application_area; batch_id | 仓库领用加浓度记录 | kg 有效成分 | 每次卫生清洗 | 完整报告期 | 所有纳入卫生区域 | 浓缩液质量乘以认证有效成分比例，并保持各化学品分开 | 安全数据表；分析证书；卫生清洗记录 |
-| `cp_combustion_emissions` | `filling_preservation` | 每种具名直接燃烧排放 | 烟气测试或计算工作表 | fuel_name; fuel_use; heating_value; emission_name; factor; factor_source; control_technology; measured_concentration; flue_flow | 优先有效烟气实测；否则使用已声明的辖区或供应商批准因子 | kg | 每次测试及每月计算 | 完整报告期 | 所有纳入燃烧装置 | 按燃料和装置分别计算每种排放；保留因子版本和测量基准 | 烟气测试报告；燃料分析；因子出版物；计算复核 |
-| `cp_cold_storage` | `finished_cold_storage` | 电力与贮藏服务 | 冷库仪表和占用记录 | meter_reading; room_id; temperature_log; product_mass; occupied_volume; entry_time; release_time | 分表加仓库管理记录 | kWh 和 kg-hour 或 m3-hour | 连续并记录每次批次移动 | 完整报告期 | 所有纳入冷库 | 先归属直接房间负荷，再按有记录的占用容积-时间或托盘-时间分配共享负荷 | 仪表校准；温度记录仪；仓库记录 |
+| `cp_material_mass` | all production processes | 每种具名鱼卵或中间产品 | 秤重与批次记录 | date; lot_id; species; material_state; gross_mass; tare_mass; net_mass; destination_process | 校准秤并与批次流转核对。按物种、路线和过程汇总净重；产率核对后再归一化 | kg | 每个批次和转移 | 完整报告期 | 所有纳入生产线 | 每 1 kg 参考流 | 校准证书；供应商批次记录；转移记录 |
+| `cp_ingredient_mass` | `egg_separation_washing`; `formulation_grading` | 每种具名盐或添加剂 | 批次配方记录 | batch_id; ingredient_name; supplier_lot; gross_mass; tare_mass; net_mass; active_fraction; legal_authorization | 校准秤和配方签核。分别汇总每种具名配料的有效成分或实际使用质量 | kg | 每批 | 完整报告期 | 所有配方 | 每 1 kg 参考流 | 秤校准；配方批准；分析证书 |
+| `cp_output_mass` | all production processes | 每种具名合格产品输出 | 放行与转移记录 | lot_id; product_name; species; package_route; gross_mass; tare_mass; net_mass; release_status | 校准秤。按路线汇总放行净重；不合格质量不进入分母 | kg | 每批 | 完整报告期 | 所有纳入产品 | 每 1 kg 参考流 | 校准证书；放行记录；净含量检查 |
+| `cp_utility_meter` | all production processes | 电力或外购蒸汽 | 仪表或发票 | meter_id; carrier; start_reading; end_reading; unit; timestamp; process_assignment; downtime | 优先分表；否则按有记录驱动因子与发票核对。读数差额扣除已记录的非 PCR 负荷，并按披露驱动因子分配 | kWh 或 MJ | 连续或每个账期 | 完整报告期 | 所有设备和共享服务 | 每 1 kg 参考流 | 仪表校准；发票；分配工作表 |
+| `cp_water_meter` | `egg_separation_washing`; `filling_preservation`; `sanitation_effluent` | 饮用级工艺水 | 水表 | meter_id; start_reading; end_reading; unit; temperature; process_assignment | 分表或校准批次容器。按声明密度把体积换算为质量；避免工艺和卫生清洗重复计算 | kg 或 m3 | 每批或每日 | 完整报告期 | 所有纳入用水点 | 每 1 kg 参考流 | 仪表校准；水质记录；换算记录 |
+| `cp_packaging_mass` | `filling_preservation` | 每种具名包装组件 | 领用、计数和皮重记录 | component_id; material; supplier_lot; count_issued; count_rejected; mean_tare_mass; measured_total_mass | 计数加代表性皮重称量，或仓库直接质量。分别计算组件质量并核对领用、包装和不合格件数 | kg | 每个包装批次 | 完整报告期 | 所有初级容器、封盖、标签和二次包装 | 每 1 kg 参考流 | 皮重抽样记录；规范；仓库领用记录 |
+| `cp_fuel_meter` | `filling_preservation` | 每种具名场内燃料 | 仪表、储罐或发票 | fuel_name; quantity; unit; lower_heating_value; start_stock; receipts; end_stock; equipment | 仪表或库存平衡并与发票核对。按燃料分别计算用量并保留热值来源 | kg、m3 或 MJ | 每批并每月核对 | 完整报告期 | 所有巴氏杀菌锅炉 | 每 1 kg 参考流 | 仪表或储罐校准；发票；库存核对 |
+| `cp_refrigerant_balance` | `roe_receipt_cold_holding`; `finished_cold_storage` | 每种具名制冷剂投入和排放 | 制冷剂维护记录 | refrigerant_name; equipment_id; opening_charge; additions; recoveries; closing_charge; service_date; process_assignment | 设备级库存平衡。损失=期初充注+补充-回收-期末充注；仅按设备特定维护依据分配 | kg | 每次维护及年度核对 | 完整报告期并含期初期末库存 | 所有纳入制冷设备 | 每 1 kg 参考流 | 技师记录；钢瓶称重；设备台账 |
+| `cp_waste_mass` | all production processes | 每种具名固体、有机、包装、污泥或不合格产品废物 | 废物秤重和转移记录 | waste_name; source_process; gross_mass; tare_mass; net_mass; moisture_or_solids; destination; treatment | 校准秤，或核实的容器计数与皮重。分别汇总每种废物身份；不得与共产品或回收收入抵销 | kg | 每次外运或每批 | 完整报告期 | 所有废物去向 | 每 1 kg 参考流 | 秤校准；转移联单；处理回执 |
+| `cp_wastewater_balance` | `egg_separation_washing`; `formulation_grading`; `filling_preservation`; `sanitation_effluent` | 每种具名废水或盐水流 | 排水计量和质量平衡 | stream_name; meter_reading; batch_water_input; retained_water; sampled_solids; salinity; destination | 优先排水表；否则用水输入质量平衡。分别计算每股水流；与水输入核对并披露未测蒸发或夹带 | kg 或 m3 | 连续、每日或每批 | 完整报告期 | 所有纳入排放点 | 每 1 kg 参考流 | 仪表校准；实验室结果；排放记录 |
+| `cp_cleaning_chemical` | `sanitation_effluent` | 每种具名清洗剂或消毒剂 | 化学品领用与稀释记录 | chemical_name; concentrate_mass; active_fraction; dilution_water; application_area; batch_id | 仓库领用加浓度记录。浓缩液质量乘以认证有效成分比例，并保持各化学品分开 | kg 有效成分 | 每次卫生清洗 | 完整报告期 | 所有纳入卫生区域 | 每 1 kg 参考流 | 安全数据表；分析证书；卫生清洗记录 |
+| `cp_combustion_emissions` | `filling_preservation` | 每种具名直接燃烧排放 | 烟气测试或计算工作表 | fuel_name; fuel_use; heating_value; emission_name; factor; factor_source; control_technology; measured_concentration; flue_flow | 优先有效烟气实测；否则使用已声明的辖区或供应商批准因子。按燃料和装置分别计算每种排放；保留因子版本和测量基准 | kg | 每次测试及每月计算 | 完整报告期 | 所有纳入燃烧装置 | 每 1 kg 参考流 | 烟气测试报告；燃料分析；因子出版物；计算复核 |
+| `cp_cold_storage` | `finished_cold_storage` | 电力与贮藏服务 | 冷库仪表和占用记录 | meter_reading; room_id; temperature_log; product_mass; occupied_volume; entry_time; release_time | 分表加仓库管理记录。先归属直接房间负荷，再按有记录的占用容积-时间或托盘-时间分配共享负荷 | kWh 和 kg-hour 或 m3-hour | 连续并记录每次批次移动 | 完整报告期 | 所有纳入冷库 | 每 1 kg 参考流 | 仪表校准；温度记录仪；仓库记录 |
 
 ### 计算规则
 
@@ -1438,6 +1558,7 @@ status: candidate
 | `calc_wastewater` | wastewater streams | 排放质量=计量排水量，或水投入减去已记录的滞留水和蒸发；不得把盐水与卫生清洗废水合并 | 水表；产品质量变化；排水表 | kg 每种具名废水流 | `eu-pef-2021-2279` |
 | `calc_combustion_emission` | each direct combustion emission | 排放=燃料用量×已声明的燃料和技术特定因子，除非采用有效烟气测试结果 | 燃料用量；需要时的热值；因子或烟气结果 | kg 单一种具名基本流排放 | `eu-pef-2021-2279` |
 | `calc_mass_balance` | each production lot | 输入质量=合格输出+每种共产品或废物输出+进入废水或蒸发的质量+已记录库存变化与残余 | 全部质量记录 | 闭合率和未解释质量 | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

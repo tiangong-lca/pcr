@@ -37,11 +37,11 @@ No sheep-fat-specific default yield, energy intensity, water use, packaging rati
 | How much | 1 kg net mass of the represented unrendered sheep fat as delivered, excluding reusable transport equipment and separately declared packaging tare |
 | How well | Sheep-only identity and actual tissue state are preserved; slaughter/cutting route, anatomical tissue origin, disposition, unrendered state, temperature state, packaging, and handover are declared; rendered fat and other species are excluded |
 | How long or cycle | One dispatch lot at the handover point; storage duration and cold-chain history up to handover are declared; no use duration is implied |
-| reference_flow_link | rf_sheep_fat_unrendered |
+| reference_flow_link | `reference_unrendered_sheep_fat` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ No sheep-fat-specific default yield, energy intensity, water use, packaging rati
 | Required qualifiers | sheep-only species identity; actual anatomical tissue origin or source cut; slaughterhouse recovery or cutting route; edible suitability or other disposition; unrendered/no-refining confirmation; declared physical temperature state (uncooled versus chilled versus frozen); product temperature specification and measured handover temperature where controlled; inherent tissue/moisture convention; packaging form and tare treatment; facility and geography; production period and lot; dispatch handover point; ownership of transport before and after handover |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — rf_sheep_fat_unrendered
 
 ## 4. Measurement and Unit Rules
 
@@ -105,13 +107,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the actual route-specific input that carries upstream sheep production, transport, and any earlier slaughter/cutting burdens. Do not substitute another ruminant or an aggregated mixed-species input.
 
+Source basis — Per measured joint slaughter/cutting operation that produces the represented gross sheep fat output.
+
 - Selected flow: Sheep, sheep carcass, or sheep cut appropriate to the declared route; Tiangong UUID unresolved pending route-specific identity review
 - Flow property / unit: Mass / kg
 - Amount rule: Measured received mass for the same lot or joint-production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint slaughter/cutting operation that produces the represented gross sheep fat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joint_mass_and_identity`
 - Sources: `codex-cxc-58-2005`
@@ -120,13 +124,15 @@ Record the actual route-specific input that carries upstream sheep production, t
 
 Record metered or allocated water used in slaughter/cutting recovery only when that operation is in the represented foreground.
 
+Source basis — Per measured joint-production period and normalized through the allocation rule.
+
 - Selected flow: Process or potable water, site-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Volume / m3 or Mass / kg with documented conversion
 - Amount rule: Metered use, or allocation from a submetered facility total using a documented causal driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint-production period and normalized through the allocation rule
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -135,13 +141,15 @@ Record metered or allocated water used in slaughter/cutting recovery only when t
 
 Record metered electricity and fuels for in-scope joint recovery operations; do not apply a sheep, cattle, or generic slaughter default.
 
+Source basis — Per measured joint-production period and normalized through the allocation rule.
+
 - Selected flow: Site-specific electricity and fuel products; Tiangong UUIDs unresolved
 - Flow property / unit: Energy / kWh or MJ, by carrier
 - Amount rule: Metered use, or allocation from a submetered facility total using a documented causal driver
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint-production period and normalized through the allocation rule
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -158,13 +166,15 @@ Record metered electricity and fuels for in-scope joint recovery operations; do 
 
 Record the mass of sheep-only fatty tissue at the first separately measured recovery point, before final trimming and conditioning.
 
+Source basis — Per measured joint-production period.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured gross recovered mass for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per measured joint-production period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joint_mass_and_identity`
 - Sources: `unsd-cpc-3-0-21514`; `codex-cxc-58-2005`
@@ -173,13 +183,15 @@ Record the mass of sheep-only fatty tissue at the first separately measured reco
 
 Record all non-fat joint outputs that remain products or co-products, segregated by identity and disposition, so the joint allocation denominator is complete.
 
+Source basis — Per measured joint-production period.
+
 - Selected flow: Site-specific sheep meat, offal, hide, or other joint product candidates; Tiangong UUIDs unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured output mass by product identity for the same allocation period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint-production period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joint_mass_and_identity`
 - Sources: `eu-2021-2279-pef`
@@ -190,13 +202,15 @@ Record all non-fat joint outputs that remain products or co-products, segregated
 
 Record tissue judged unsafe, unsuitable, or otherwise discarded as waste only when it crosses the waste boundary. If it is sold or transferred for a productive use, record it instead as a co-product with its actual disposition.
 
+Source basis — Per measured joint-production period.
+
 - Selected flow: Sheep tissue waste, disposition-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or container-count-derived rejected mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint-production period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joint_waste_and_disposition`
 - Sources: `codex-cxc-58-2005`
@@ -205,13 +219,15 @@ Record tissue judged unsafe, unsuitable, or otherwise discarded as waste only wh
 
 Record wastewater generated by in-scope joint recovery, with allocation and measured characteristics at the most specific practicable level.
 
+Source basis — Per measured joint-production period and normalized through the allocation rule.
+
 - Selected flow: Wastewater, site-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge or documented water balance for the represented period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per measured joint-production period and normalized through the allocation rule
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `eu-2019-2031-fdm-bat`
@@ -228,13 +244,15 @@ Record wastewater generated by in-scope joint recovery, with allocation and meas
 
 Record the actual gross sheep fatty tissue entering final trimming. The QA range below is a provisional author reasoned estimate, not a default yield and not a value to use when measured data are absent.
 
+Source basis — Per 1 kg net unrendered sheep fat output from trimming.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured gross sheep fatty tissue input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net unrendered sheep fat output from trimming
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_mass_balance`
 - Sources: `unsd-cpc-3-0-21514`
@@ -251,13 +269,15 @@ Record the actual gross sheep fatty tissue entering final trimming. The QA range
 
 Record only water that actually crosses the trimming-process boundary; dry trimming has zero water input and shall be declared as such.
 
+Source basis — Per kg net unrendered sheep fat output from trimming.
+
 - Selected flow: Process or potable water, site-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Volume / m3 or Mass / kg with documented conversion
 - Amount rule: Metered or batch-recorded water used for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net unrendered sheep fat output from trimming
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_water_records`
 - Sources: `codex-cxc-58-2005`; `eu-2019-2031-fdm-bat`
@@ -274,13 +294,15 @@ Record only water that actually crosses the trimming-process boundary; dry trimm
 
 Record the actual tissue output before cold conditioning and packaging, preserving anatomical origin and edible/other disposition.
 
+Source basis — Per represented trimming lot.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net output after trimming and any declared drainage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per represented trimming lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_mass_balance`
 - Sources: `unsd-cpc-3-0-21514`; `codex-cxc-58-2005`
@@ -291,13 +313,15 @@ Record the actual tissue output before cold conditioning and packaging, preservi
 
 Record each residual by mass and actual disposition. Productive transfers are co-products, not waste; drain losses shall not be hidden in yield.
 
+Source basis — Per kg net unrendered sheep fat output from trimming.
+
 - Selected flow: Tissue residual or wastewater, disposition-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg or Volume / m3, separately by flow
 - Amount rule: Measured residual mass and wastewater volume for the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net unrendered sheep fat output from trimming
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_trimming_mass_balance`
 - Sources: `codex-cxc-58-2005`; `eu-2019-2031-fdm-bat`
@@ -314,13 +338,15 @@ Record each residual by mass and actual disposition. Productive transfers are co
 
 Record the measured tissue mass and temperature state at the cold-stage entrance.
 
+Source basis — Per represented cold-conditioning lot.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured lot mass entering conditioning/storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per represented cold-conditioning lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_chain_records`
 - Sources: `codex-cxc-58-2005`
@@ -329,12 +355,14 @@ Record the measured tissue mass and temperature state at the cold-stage entrance
 
 Record actual energy for chilling, freezing, controlled-temperature storage, defrost, and in-scope cold-room auxiliaries. Do not borrow energy intensity from another animal species or facility.
 
+Source basis — Per kg conditioned unrendered sheep fat output and declared storage duration.
+
 - Selected flow: Site-specific electricity and fuel products; Tiangong UUIDs unresolved
 - Flow property / unit: Energy / kWh or MJ, by carrier
 - Amount rule: Submetered use or calculated share from metered equipment energy, operating time, load, and documented allocation driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg conditioned unrendered sheep fat output and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_energy_records`
@@ -344,13 +372,15 @@ Record actual energy for chilling, freezing, controlled-temperature storage, def
 
 Record refrigerant make-up attributable to in-scope equipment when a defensible facility allocation is available; otherwise disclose the data gap.
 
+Source basis — Per kg conditioned unrendered sheep fat output over the represented period.
+
 - Selected flow: Refrigerant by actual chemical identity; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Maintenance-record make-up mass allocated by equipment, operating period, and documented causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg conditioned unrendered sheep fat output over the represented period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 
@@ -366,13 +396,15 @@ Record refrigerant make-up attributable to in-scope equipment when a defensible 
 
 Record net mass, declared chilled/frozen state, handover specification, actual measured temperature where controlled, and storage time.
 
+Source basis — Per represented cold-conditioning lot.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net lot mass after conditioning and storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per represented cold-conditioning lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_chain_records`
 - Sources: `codex-cxc-58-2005`
@@ -383,13 +415,15 @@ Record net mass, declared chilled/frozen state, handover specification, actual m
 
 Record purge, rejected tissue, damaged product, and other measured losses by actual disposition.
 
+Source basis — Per kg conditioned unrendered sheep fat output.
+
 - Selected flow: Sheep-fat loss, disposition-specific candidate; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Difference supported by weighed loss records; do not use an assumed shrink factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg conditioned unrendered sheep fat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cold_chain_records`
 
@@ -399,13 +433,15 @@ Record purge, rejected tissue, damaged product, and other measured losses by act
 
 When maintenance and charge records support a mass balance, record calculated release by actual refrigerant identity; otherwise report the check as inconclusive rather than assuming zero.
 
+Calculation — Refrigerant mass balance under `calc_refrigerant_loss`. Source basis — Per kg conditioned unrendered sheep fat output over the represented period.
+
 - Selected flow: Refrigerant emission to air by actual chemical identity; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: Refrigerant mass balance under `calc_refrigerant_loss`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per kg conditioned unrendered sheep fat output over the represented period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
 
@@ -419,13 +455,15 @@ When maintenance and charge records support a mass balance, record calculated re
 
 Record the net mass and state entering packaging or bulk dispatch preparation.
 
+Source basis — Per dispatch lot.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured lot mass before packaging/loading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per dispatch lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_records`
 
@@ -438,7 +476,7 @@ Record actual primary, secondary, and non-reusable transport packaging consumed 
 - Amount rule: Purchase/issue records reconciled to the represented dispatch lots, net of reusable equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per kg net reference product at handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -453,7 +491,7 @@ Record metered or equipment-record-based energy for in-scope packaging, internal
 - Amount rule: Metered use or calculated from equipment records and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net reference product at handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_records`
@@ -471,12 +509,14 @@ Record metered or equipment-record-based energy for in-scope packaging, internal
 
 This is the reference product after all in-scope operations and before downstream transport owned by the next operator.
 
+Output measurement — 1 kg net product mass at the declared handover.
+
 - Selected flow: Sheep fat, unrendered `508545ee-d8e4-4705-a676-7ae2062635ae`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net product mass at the declared handover
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-21514`
@@ -492,7 +532,7 @@ Record rejected product, damaged packaging, and other dispatch-stage waste separ
 - Amount rule: Weighed or verified count-based mass for the represented dispatch lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg net reference product at handover
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_waste_and_disposition`
@@ -515,18 +555,18 @@ Record rejected product, damaged packaging, and other dispatch-stage waste separ
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_joint_mass_and_identity` | `joint_recovery` | Route input, gross sheep fat, and all joint products | Scale tickets, production/lot records, species and disposition records | lot_id; species; route; input_identity; input_mass_kg; gross_fat_mass_kg; co_product_id; co_product_mass_kg; anatomical_origin; disposition; scale_id; timestamp | Calibrated weighing linked to lot and species-segregation records | kg | Each lot or production batch | All represented lots; allocation period disclosed | Every represented slaughter/cutting site | Sum by product and disposition over one consistent allocation period; retain lot-level linkage | Calibration/verification records; post-mortem disposition; species traceability; reconciliation report |
-| `cp_trimming_mass_balance` | `fat_trimming` | Gross fat input, net output, trims, downgrade, and drainage | Batch sheets and scale records | lot_id; gross_input_kg; net_output_kg; trim_kg; downgraded_product_kg; waste_kg; drain_loss_kg; pre_post_state; scale_id | Calibrated weighing before and after trimming and any washing/drainage | kg | Each batch | All represented batches | Every trimming site | Reconcile input to net output plus all residual destinations before normalization | Scale verification; signed batch balance; disposition records |
-| `cp_water_records` | `joint_recovery` | Joint-recovery process water and wastewater | Meter readings, invoices, batch logs, and wastewater records | meter_id; start_reading; end_reading; unit; batch_or_period; operation; wastewater_volume; measurement_point; allocation_driver | Prefer process submeter; otherwise documented water balance or causal allocation | m3 or kg | Each batch or at least each operating day, matched to production | Full represented period including cleaning | Every represented joint-recovery facility; process level where practicable | Subtract verified out-of-scope use and normalize by process output or allocation factor | Meter calibration; invoice reconciliation; water-balance closure; documented measurement point |
-| `cp_trimming_water_records` | `fat_trimming` | Trimming wash water, when used | Meter readings, batch logs, and wastewater records | meter_id; start_reading; end_reading; unit; lot_id; operation; wastewater_volume; measurement_point | Prefer batch or process submeter; otherwise documented water balance | m3 or kg | Each trimming batch using water | All represented wet-trimming batches | Every represented trimming site | Subtract verified out-of-scope use and normalize by net trimmed output | Meter calibration; batch record; water-balance closure; documented measurement point |
-| `cp_energy_records` | `joint_recovery` | Electricity and fuel for joint recovery | Meter readings, invoices, equipment logs | carrier; meter_id; start_reading; end_reading; unit; operating_time; equipment; process; allocation_driver | Process submeter or documented equipment calculation reconciled to facility totals | kWh or MJ | Each batch/day for variable loads; monthly reconciliation | Full represented joint-recovery period | Every represented joint-recovery facility; process/equipment level where practicable | Sum by carrier and process; normalize using direct measurement or documented causal driver | Meter calibration; invoice reconciliation; equipment specification and operating log |
-| `cp_cold_chain_records` | `cold_conditioning` | Product mass, temperature state, storage, and loss | Temperature logger, warehouse, batch, and scale records | lot_id; entry_mass_kg; exit_mass_kg; entry_temperature; exit_temperature; temperature_unit; specification; start_time; end_time; excursion; loss_mass_kg; disposition | Calibrated temperature monitoring and calibrated weighing linked to inventory movements | kg; temperature unit; h or day | Each lot; continuous or facility-defined monitoring where appropriate | Entire conditioning and storage interval | Every in-scope cold room/freezer and represented lot | Time-weighted storage duration; sum lot mass and losses; no generic shrink factor | Logger calibration; alarm/excursion log; inventory reconciliation; written specification |
-| `cp_cold_energy_records` | `cold_conditioning` | Cold-stage electricity and fuels | Meter readings, invoices, equipment and operating-time logs | carrier; meter_id; start_reading; end_reading; unit; equipment_id; operating_time; load_record; storage_zone; allocation_driver | Cold-stage submeter or documented equipment calculation reconciled to the relevant meter | kWh or MJ | Each batch/day for variable loads; monthly reconciliation | Entire represented conditioning and storage interval | Every in-scope cold room/freezer | Sum by carrier and equipment; normalize by conditioned output mass and disclose storage duration | Meter calibration; invoice reconciliation; equipment specification; operating/load log |
-| `cp_refrigerant_records` | `cold_conditioning` | Refrigerant make-up and release | Charge, purchase, recovery, and maintenance records | equipment_id; refrigerant_identity; opening_charge_kg; added_kg; recovered_kg; closing_charge_kg; service_date; operating_period; allocation_driver | Equipment-level refrigerant mass balance | kg | Each service event with annual or represented-period reconciliation | Full represented operating period | In-scope refrigeration equipment | Calculate loss by refrigerant identity and allocate only with a documented causal driver | Certified service record; purchase/recovery record; mass-balance reconciliation |
-| `cp_packaging_records` | `packaging_dispatch` | Packaging consumed and tare | Purchase/issue records, bill of materials, item mass checks | packaging_id; material; item_count; measured_item_mass_kg; purchased_mass_kg; returned_mass_kg; reusable_flag; lot_id | Reconcile issued packaging to lots; verify count-to-mass factors by weighing | kg and item | Each packaging lot; period reconciliation | Full represented period | Every represented packing line/site | Net non-reusable packaging consumed divided by net reference-product mass | Supplier specification; weigh check; inventory reconciliation; reusable-equipment register |
-| `cp_dispatch_records` | `packaging_dispatch` | Reference product, on-site handling, and handover | Dispatch scale ticket, loading record, equipment log, delivery terms | lot_id; gross_mass_kg; tare_mass_kg; net_mass_kg; product_state; handover_temperature; packaging; loading_energy; handover_location; handover_time; transport_owner | Calibrated gross/tare weighing and signed transfer record | kg; temperature unit; kWh or MJ | Each dispatch lot | All represented dispatches | Every represented dispatch site | Sum net product and in-scope handling resources; normalize to 1 kg net product | Scale verification; transfer document; temperature record; equipment log |
-| `cp_joint_waste_and_disposition` | `joint_recovery` | Joint-recovery waste and productive residual destinations | Weigh tickets, container records, manifests, transfer and revenue records | lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period | Direct weighing preferred; verified count conversion otherwise | kg; currency/kg when relevant | Each removal or transfer | Full represented joint-recovery period | Every represented joint-recovery site and residual stream | Sum separately by identity, status, and destination; do not net against product mass | Scale/check records; transfer manifest; invoice; legal/operational disposition record |
-| `cp_dispatch_waste_and_disposition` | `packaging_dispatch` | Dispatch waste and productive residual destinations | Weigh tickets, container records, manifests, transfer and revenue records | lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period | Direct weighing preferred; verified count conversion otherwise | kg; currency/kg when relevant | Each removal or transfer | Full represented dispatch period | Every represented dispatch site and residual stream | Sum separately by identity, status, and destination; do not net against product mass | Scale/check records; transfer manifest; invoice; legal/operational disposition record |
+| `cp_joint_mass_and_identity` | `joint_recovery` | Route input, gross sheep fat, and all joint products | Scale tickets, production/lot records, species and disposition records | lot_id; species; route; input_identity; input_mass_kg; gross_fat_mass_kg; co_product_id; co_product_mass_kg; anatomical_origin; disposition; scale_id; timestamp | Calibrated weighing linked to lot and species-segregation records. Sum by product and disposition over one consistent allocation period; retain lot-level linkage | kg | Each lot or production batch | All represented lots; allocation period disclosed | Every represented slaughter/cutting site | per 1 kg reference flow | Calibration/verification records; post-mortem disposition; species traceability; reconciliation report |
+| `cp_trimming_mass_balance` | `fat_trimming` | Gross fat input, net output, trims, downgrade, and drainage | Batch sheets and scale records | lot_id; gross_input_kg; net_output_kg; trim_kg; downgraded_product_kg; waste_kg; drain_loss_kg; pre_post_state; scale_id | Calibrated weighing before and after trimming and any washing/drainage. Reconcile input to net output plus all residual destinations before normalization | kg | Each batch | All represented batches | Every trimming site | per 1 kg reference flow | Scale verification; signed batch balance; disposition records |
+| `cp_water_records` | `joint_recovery` | Joint-recovery process water and wastewater | Meter readings, invoices, batch logs, and wastewater records | meter_id; start_reading; end_reading; unit; batch_or_period; operation; wastewater_volume; measurement_point; allocation_driver | Prefer process submeter; otherwise documented water balance or causal allocation. Subtract verified out-of-scope use and normalize by process output or allocation factor | m3 or kg | Each batch or at least each operating day, matched to production | Full represented period including cleaning | Every represented joint-recovery facility; process level where practicable | per 1 kg reference flow | Meter calibration; invoice reconciliation; water-balance closure; documented measurement point |
+| `cp_trimming_water_records` | `fat_trimming` | Trimming wash water, when used | Meter readings, batch logs, and wastewater records | meter_id; start_reading; end_reading; unit; lot_id; operation; wastewater_volume; measurement_point | Prefer batch or process submeter; otherwise documented water balance. Subtract verified out-of-scope use and normalize by net trimmed output | m3 or kg | Each trimming batch using water | All represented wet-trimming batches | Every represented trimming site | per 1 kg reference flow | Meter calibration; batch record; water-balance closure; documented measurement point |
+| `cp_energy_records` | `joint_recovery` | Electricity and fuel for joint recovery | Meter readings, invoices, equipment logs | carrier; meter_id; start_reading; end_reading; unit; operating_time; equipment; process; allocation_driver | Process submeter or documented equipment calculation reconciled to facility totals. Sum by carrier and process; normalize using direct measurement or documented causal driver | kWh or MJ | Each batch/day for variable loads; monthly reconciliation | Full represented joint-recovery period | Every represented joint-recovery facility; process/equipment level where practicable | per 1 kg reference flow | Meter calibration; invoice reconciliation; equipment specification and operating log |
+| `cp_cold_chain_records` | `cold_conditioning` | Product mass, temperature state, storage, and loss | Temperature logger, warehouse, batch, and scale records | lot_id; entry_mass_kg; exit_mass_kg; entry_temperature; exit_temperature; temperature_unit; specification; start_time; end_time; excursion; loss_mass_kg; disposition | Calibrated temperature monitoring and calibrated weighing linked to inventory movements. Time-weighted storage duration; sum lot mass and losses; no generic shrink factor | kg; temperature unit; h or day | Each lot; continuous or facility-defined monitoring where appropriate | Entire conditioning and storage interval | Every in-scope cold room/freezer and represented lot | per 1 kg reference flow | Logger calibration; alarm/excursion log; inventory reconciliation; written specification |
+| `cp_cold_energy_records` | `cold_conditioning` | Cold-stage electricity and fuels | Meter readings, invoices, equipment and operating-time logs | carrier; meter_id; start_reading; end_reading; unit; equipment_id; operating_time; load_record; storage_zone; allocation_driver | Cold-stage submeter or documented equipment calculation reconciled to the relevant meter. Sum by carrier and equipment; normalize by conditioned output mass and disclose storage duration | kWh or MJ | Each batch/day for variable loads; monthly reconciliation | Entire represented conditioning and storage interval | Every in-scope cold room/freezer | per 1 kg reference flow | Meter calibration; invoice reconciliation; equipment specification; operating/load log |
+| `cp_refrigerant_records` | `cold_conditioning` | Refrigerant make-up and release | Charge, purchase, recovery, and maintenance records | equipment_id; refrigerant_identity; opening_charge_kg; added_kg; recovered_kg; closing_charge_kg; service_date; operating_period; allocation_driver | Equipment-level refrigerant mass balance. Calculate loss by refrigerant identity and allocate only with a documented causal driver | kg | Each service event with annual or represented-period reconciliation | Full represented operating period | In-scope refrigeration equipment | per 1 kg reference flow | Certified service record; purchase/recovery record; mass-balance reconciliation |
+| `cp_packaging_records` | `packaging_dispatch` | Packaging consumed and tare | Purchase/issue records, bill of materials, item mass checks | packaging_id; material; item_count; measured_item_mass_kg; purchased_mass_kg; returned_mass_kg; reusable_flag; lot_id | Reconcile issued packaging to lots; verify count-to-mass factors by weighing. Net non-reusable packaging consumed divided by net reference-product mass | kg and item | Each packaging lot; period reconciliation | Full represented period | Every represented packing line/site | per 1 kg reference flow | Supplier specification; weigh check; inventory reconciliation; reusable-equipment register |
+| `cp_dispatch_records` | `packaging_dispatch` | Reference product, on-site handling, and handover | Dispatch scale ticket, loading record, equipment log, delivery terms | lot_id; gross_mass_kg; tare_mass_kg; net_mass_kg; product_state; handover_temperature; packaging; loading_energy; handover_location; handover_time; transport_owner | Calibrated gross/tare weighing and signed transfer record. Sum net product and in-scope handling resources; normalize to 1 kg net product | kg; temperature unit; kWh or MJ | Each dispatch lot | All represented dispatches | Every represented dispatch site | per 1 kg reference flow | Scale verification; transfer document; temperature record; equipment log |
+| `cp_joint_waste_and_disposition` | `joint_recovery` | Joint-recovery waste and productive residual destinations | Weigh tickets, container records, manifests, transfer and revenue records | lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period | Direct weighing preferred; verified count conversion otherwise. Sum separately by identity, status, and destination; do not net against product mass | kg; currency/kg when relevant | Each removal or transfer | Full represented joint-recovery period | Every represented joint-recovery site and residual stream | per 1 kg reference flow | Scale/check records; transfer manifest; invoice; legal/operational disposition record |
+| `cp_dispatch_waste_and_disposition` | `packaging_dispatch` | Dispatch waste and productive residual destinations | Weigh tickets, container records, manifests, transfer and revenue records | lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period | Direct weighing preferred; verified count conversion otherwise. Sum separately by identity, status, and destination; do not net against product mass | kg; currency/kg when relevant | Each removal or transfer | Full represented dispatch period | Every represented dispatch site and residual stream | per 1 kg reference flow | Scale/check records; transfer manifest; invoice; legal/operational disposition record |
 
 ### Calculation Rules
 
@@ -538,6 +578,7 @@ Record rejected product, damaged packaging, and other dispatch-stage waste separ
 | `calc_cold_energy` | `cold_conditioning` | cold-stage energy = directly metered energy, or equipment power × measured operating time adjusted by documented load data and reconciled to the relevant meter; divide by conditioned output mass and disclose storage duration | Meter/equipment readings; operating time; conditioned output mass; storage duration | Energy by carrier per kg conditioned product, with duration | eu-2019-2031-fdm-bat |
 | `calc_refrigerant_loss` | `cold_conditioning` | release by refrigerant = opening charge + additions - recovered amount - closing charge, adjusted only for documented transfers; negative or incomplete balances are inconclusive | Refrigerant charge, addition, recovery, and closing records | kg refrigerant release by identity and represented period | eu-2019-2031-fdm-bat |
 | `calc_packaging_mass` | `packaging_dispatch` | non-reusable packaging mass = issued mass - returned unused mass; for count records, multiply verified item count by verified item mass; exclude reusable equipment and report it separately | Packaging issue/return, count, item mass, reusable flag | kg packaging per kg net reference product | eu-2021-2279-pef |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

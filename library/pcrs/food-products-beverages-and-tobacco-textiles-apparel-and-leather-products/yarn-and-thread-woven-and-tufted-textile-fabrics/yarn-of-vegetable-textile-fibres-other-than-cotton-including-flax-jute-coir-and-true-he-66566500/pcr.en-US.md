@@ -37,11 +37,11 @@ One foreground data package represents one declared material and route. Blends c
 | How much | 1 kg net yarn, excluding transport packaging and reusable carriers. |
 | How well | Conforming to the declared fibre or paper identity, yarn construction, linear density, twist direction and level, moisture basis, treatment state, and quality specification. |
 | How long or cycle | One completed production lot; no use-duration function is assigned. |
-| reference_flow_link | The functional unit is realized by the single reference product flow defined below. |
+| reference_flow_link | `finished_yarn_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn of vegetable textile fibres other than cotton (including flax, jute, coir and true hemp), paper yarn `bf8e0cc2-c99b-43a9-b306-d31a7fb8c11f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ One foreground data package represents one declared material and route. Blends c
 | Required qualifiers | route; botanical fibre species or paper grade; single/plied/cabled construction; linear density in tex; twist direction; twist level; moisture basis and measured moisture content; treatment state; package form; plant geography; production period |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or an equivalent field. Missing qualifiers make the reference flow incomplete for that data package.
+
+Product and gate — The functional unit is realized by the single reference product flow defined below.
 
 ## 4. Measurement and Unit Rules
 
@@ -97,12 +99,14 @@ When constructing a foreground data package, every required qualifier shall be d
 
 Record this input only for a flax-yarn lot that receives prepared flax sliver suitable for spinning.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Prepared flax sliver (for spinning) `728fa78a-f638-4d63-86c6-f752fe31b5a2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed net prepared flax sliver charged to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -112,12 +116,14 @@ Record this input only for a flax-yarn lot that receives prepared flax sliver su
 
 Record this input only for a jute-yarn lot. The unresolved name denotes one processed jute fibre product suitable for spinning, not tow or a mixed waste stream.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Processed jute fibre for spinning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed net processed jute fibre charged to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -127,12 +133,14 @@ Record this input only for a jute-yarn lot. The unresolved name denotes one proc
 
 Record this input only for a true-hemp-yarn lot and retain the declared preparation state received by the mill.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Processed true hemp fibre for spinning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed net processed true hemp fibre charged to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -142,12 +150,14 @@ Record this input only for a true-hemp-yarn lot and retain the declared preparat
 
 Record this input only for a coir-yarn lot and retain the declared preparation state received by the mill.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Processed coir fibre for spinning
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed net processed coir fibre charged to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -157,12 +167,14 @@ Record this input only for a coir-yarn lot and retain the declared preparation s
 
 Record the paper feed as one paper-strip product for a paper-yarn lot. If slitting is performed on site, the measured feed is the paper before slitting and the product description shall still identify the paper grade used to make the strip.
 
+Source basis — per 1 kg net finished paper yarn from the same production lot.
+
 - Selected flow: Paper strip for paper-yarn twisting
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed net paper charged to slitting, folding, or twisting for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished paper yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -172,12 +184,14 @@ Record the paper feed as one paper-strip product for a paper-yarn lot. If slitti
 
 Record electricity supplied as 1-35 kV alternating current from the declared consumption mix. Do not merge this row with heat, steam, or fuel.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: alternating current; 1-35 kV; consumption mix; electricity mix `3d76981f-964a-4865-b588-0e067a2a1163`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: Metered electricity attributable to preparation, spinning or twisting, plying, winding, conditioning, and local auxiliary equipment for the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -187,12 +201,14 @@ Record electricity supplied as 1-35 kV alternating current from the declared con
 
 Record water only when it crosses the process boundary for paper-strip moistening, wet spinning, conditioning, or cleaning attributable to the production lot.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Metered or tank-weighed process water attributable to the production lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water`
@@ -202,12 +218,14 @@ Record water only when it crosses the process boundary for paper-strip moistenin
 
 Record mineral lubricating oil only when it is applied to fibre or yarn during preparation, spinning, plying, or winding. Other formulated auxiliaries shall be represented by separate, chemically or commercially specific atomic cards in the foreground package.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Mineral lubricating oil
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Net mass issued to and consumed by the production lot after documented returns.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lubricating_oil`
@@ -225,12 +243,14 @@ Record mineral lubricating oil only when it is applied to fibre or yarn during p
 
 Record only yarn that meets the declared lot specification and reference-flow qualifiers.
 
+Output measurement — Weighed net conforming yarn output at the declared moisture basis, excluding transport packaging and reusable carriers.
+
 - Selected flow: Yarn of vegetable textile fibres other than cotton (including flax, jute, coir and true hemp), paper yarn `bf8e0cc2-c99b-43a9-b306-d31a7fb8c11f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Weighed net conforming yarn output at the declared moisture basis, excluding transport packaging and reusable carriers.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net finished yarn
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_yarn`
@@ -242,12 +262,14 @@ Record only yarn that meets the declared lot specification and reference-flow qu
 
 Record this waste only for a flax-yarn lot and only when the discarded material leaves the process as flax fibre.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Discarded flax fibre from yarn manufacture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed discarded flax fibre sent to the declared waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -257,12 +279,14 @@ Record this waste only for a flax-yarn lot and only when the discarded material 
 
 Record this waste only for a jute-yarn lot and only when the discarded material leaves the process as jute fibre.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Discarded jute fibre from yarn manufacture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed discarded jute fibre sent to the declared waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -272,12 +296,14 @@ Record this waste only for a jute-yarn lot and only when the discarded material 
 
 Record this waste only for a true-hemp-yarn lot and only when the discarded material leaves the process as true hemp fibre.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Discarded true hemp fibre from yarn manufacture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed discarded true hemp fibre sent to the declared waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -287,12 +313,14 @@ Record this waste only for a true-hemp-yarn lot and only when the discarded mate
 
 Record this waste only for a coir-yarn lot and only when the discarded material leaves the process as coir fibre.
 
+Source basis — per 1 kg net finished yarn from the same production lot.
+
 - Selected flow: Discarded coir fibre from yarn manufacture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed discarded coir fibre sent to the declared waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -302,12 +330,14 @@ Record this waste only for a coir-yarn lot and only when the discarded material 
 
 Record this waste only for a paper-yarn lot and only when discarded paper strip leaves the process for waste management.
 
+Source basis — per 1 kg net finished paper yarn from the same production lot.
+
 - Selected flow: Discarded paper strip from paper-yarn manufacture
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Weighed discarded paper strip sent to the declared waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net finished paper yarn from the same production lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_wastes`
@@ -328,16 +358,18 @@ No direct elementary-flow amount is prescribed. Measure and add each emitted sub
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `yarn_manufacturing` | `flax_sliver_input`, `jute_fibre_input`, `hemp_fibre_input`, `coir_fibre_input`, `paper_strip_input` | weighbridge, scale, batch issue, and return records | lot_id; material_identity; supplier; preparation_or_paper_grade; gross_mass; tare_mass; returned_mass; moisture_basis; timestamp | Reconcile receiving and lot-issue records to calibrated scale records and deduct documented returns. | kg | each lot | continuous over the reporting period | all reporting-site yarn lines | Sum net input by atomic material and lot; never merge different material identities. | calibration record; supplier specification; receiving record; batch issue and return record |
-| `cp_electricity` | `yarn_manufacturing` | `medium_voltage_electricity_input` | electricity meter and production log | meter_id; voltage_level; supply_mix; opening_reading; closing_reading; unit; allocation_key; lot_id; timestamp | Use dedicated meters where available; otherwise allocate a reconciled submeter total using documented machine runtime and rated-load evidence. | original meter unit and MJ | each lot or shift | representative reporting period including all operating modes | all in-scope preparation, spinning or twisting, plying, winding, conditioning, and auxiliary equipment | Convert with a documented unit equation and divide by net conforming yarn mass. | meter calibration; utility invoice reconciliation; machine runtime log |
-| `cp_process_water` | `yarn_manufacturing` | `process_water_input` | water meter, tank mass, or batch addition record | meter_or_vessel_id; purpose; route; opening_reading; closing_reading; volume_or_mass; temperature_or_density; lot_id; timestamp | Measure only process water attributable to the lot and retain evidence for any volume-to-mass conversion. | kg | each lot or shift | representative reporting period | paper moistening, wet spinning, conditioning, and attributable cleaning only | Sum attributable water mass and divide by net conforming yarn mass. | meter calibration; batch sheet; conversion record |
-| `cp_lubricating_oil` | `yarn_manufacturing` | `mineral_lubricating_oil_input` | chemical issue and return record | product_name; composition_or_specification; container_id; issued_mass; returned_mass; lot_id; use_point; timestamp | Weigh issued and returned containers and assign only net consumption to the lot. | kg | each issue and lot | full reporting period | all in-scope use points | Sum net consumed mass by the exact product identity and divide by net conforming yarn mass. | scale calibration; safety data sheet; issue and return record |
+| `cp_material_inputs` | `yarn_manufacturing` | `flax_sliver_input`, `jute_fibre_input`, `hemp_fibre_input`, `coir_fibre_input`, `paper_strip_input` | weighbridge, scale, batch issue, and return records | lot_id; material_identity; supplier; preparation_or_paper_grade; gross_mass; tare_mass; returned_mass; moisture_basis; timestamp | Reconcile receiving and lot-issue records to calibrated scale records and deduct documented returns. Sum net input by atomic material and lot; never merge different material identities. | kg | each lot | continuous over the reporting period | all reporting-site yarn lines | per 1 kg reference flow | calibration record; supplier specification; receiving record; batch issue and return record |
+| `cp_electricity` | `yarn_manufacturing` | `medium_voltage_electricity_input` | electricity meter and production log | meter_id; voltage_level; supply_mix; opening_reading; closing_reading; unit; allocation_key; lot_id; timestamp | Use dedicated meters where available; otherwise allocate a reconciled submeter total using documented machine runtime and rated-load evidence. Convert with a documented unit equation and divide by net conforming yarn mass. | original meter unit and MJ | each lot or shift | representative reporting period including all operating modes | all in-scope preparation, spinning or twisting, plying, winding, conditioning, and auxiliary equipment | per 1 kg reference flow | meter calibration; utility invoice reconciliation; machine runtime log |
+| `cp_process_water` | `yarn_manufacturing` | `process_water_input` | water meter, tank mass, or batch addition record | meter_or_vessel_id; purpose; route; opening_reading; closing_reading; volume_or_mass; temperature_or_density; lot_id; timestamp | Measure only process water attributable to the lot and retain evidence for any volume-to-mass conversion. Sum attributable water mass and divide by net conforming yarn mass. | kg | each lot or shift | representative reporting period | paper moistening, wet spinning, conditioning, and attributable cleaning only | per 1 kg reference flow | meter calibration; batch sheet; conversion record |
+| `cp_lubricating_oil` | `yarn_manufacturing` | `mineral_lubricating_oil_input` | chemical issue and return record | product_name; composition_or_specification; container_id; issued_mass; returned_mass; lot_id; use_point; timestamp | Weigh issued and returned containers and assign only net consumption to the lot. Sum net consumed mass by the exact product identity and divide by net conforming yarn mass. | kg | each issue and lot | full reporting period | all in-scope use points | per 1 kg reference flow | scale calibration; safety data sheet; issue and return record |
 | `cp_finished_yarn` | `yarn_manufacturing` | `finished_yarn_output` | finished-goods scale and quality release record | lot_id; gross_mass; tare_mass; net_mass; moisture_content; moisture_basis; material_identity; construction; tex; twist_direction; twist_level; treatment_state; package_form; release_status | Weigh conforming yarn separately from carriers and rejected yarn; retain the quality-release record and test conditions. | kg | each lot | full reporting period | all reporting-site yarn lines | Sum conforming net yarn at the declared moisture basis; rejected yarn is not reference product. | scale calibration; moisture test; ISO 2060 or equivalent record; ISO 2061 or equivalent record; lot release certificate |
-| `cp_solid_wastes` | `yarn_manufacturing` | `flax_fibre_waste`, `jute_fibre_waste`, `hemp_fibre_waste`, `coir_fibre_waste`, `paper_strip_waste` | waste scale, container, and dispatch record | lot_id; exact_material_identity; container_id; gross_mass; tare_mass; destination; recovery_or_disposal_route; timestamp | Segregate and weigh each atomic waste stream; use a documented sampling and reconciliation method if continuous collection prevents lot-level weighing. | kg | each lot or waste dispatch | full reporting period | all in-scope waste collection points | Sum each exact waste material separately and divide by net conforming yarn mass. | scale calibration; waste transfer note; destination evidence; reconciliation record |
+| `cp_solid_wastes` | `yarn_manufacturing` | `flax_fibre_waste`, `jute_fibre_waste`, `hemp_fibre_waste`, `coir_fibre_waste`, `paper_strip_waste` | waste scale, container, and dispatch record | lot_id; exact_material_identity; container_id; gross_mass; tare_mass; destination; recovery_or_disposal_route; timestamp | Segregate and weigh each atomic waste stream; use a documented sampling and reconciliation method if continuous collection prevents lot-level weighing. Sum each exact waste material separately and divide by net conforming yarn mass. | kg | each lot or waste dispatch | full reporting period | all in-scope waste collection points | per 1 kg reference flow | scale calibration; waste transfer note; destination evidence; reconciliation record |
 
 ### Calculation Rules
 

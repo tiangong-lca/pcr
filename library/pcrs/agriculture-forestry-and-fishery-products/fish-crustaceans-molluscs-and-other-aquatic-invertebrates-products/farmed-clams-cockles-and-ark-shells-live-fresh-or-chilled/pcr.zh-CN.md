@@ -34,7 +34,9 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 带壳沥水活体重量 |
 | How well | 可上市规格等级；按声明的活、鲜或冷藏状态；死亡率和拒收比例在声明限值内 |
 | How long or cycle | 从投苗到发货的一个养成生产周期，包含上岸点处理 |
-| reference_flow_link | 过程 `landing_site_handling`，输出，产品流，行 `reference_product_output` |
+| reference_flow_link | `reference_product_output` |
+
+按链接行说明的路线条件选取唯一实际产出。参考数量仅适用于所选产出。
 
 | 字段 | 值 |
 | --- | --- |
@@ -46,6 +48,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 物种；养殖系统（滩涂、池塘或悬浮）；产品状态（活、鲜或冷藏）；带壳沥水活体重量；生产区域与场址；养成周期时段 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　经 `landing_site_handling` 后放行取 `reference_product_output`，上岸后直接交付取 `harvested_clams` 中的可售部分。两者均按沥水带壳活重计量。
 
 ## 4. 计量与单位规则
 
@@ -98,13 +102,15 @@ sync_with: pcr.en-US.md
 
 来自育苗场、中间培育场或天然采苗的蛤苗在投苗时跨越前景边界，开始养成周期。数量取自投苗记录和供应商送货单。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：Clam seed (spat), live, at farm gate
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期的投苗质量，同时记录苗种数量与规格等级
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_seed_stocking_records`
 
@@ -121,13 +127,15 @@ sync_with: pcr.en-US.md
 
 当采用池塘施肥以维持浮游植物时，记录尿素等氮肥。数量取自购买发票和田间施用记录。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：Nitrogen fertilizer (urea or equivalent)
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期的肥料施用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fertilizer_records`
 
@@ -144,13 +152,15 @@ sync_with: pcr.en-US.md
 
 当采用池塘施肥时，记录磷肥。数量取自购买发票和田间施用记录。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：过磷酸钙 `8c9749b5-e19f-4480-a575-3058aff804b3`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期的肥料施用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fertilizer_records`
 
@@ -167,13 +177,15 @@ sync_with: pcr.en-US.md
 
 当投苗前对池塘或养殖底质进行消毒或调质时，记录石灰。数量取自塘底准备记录和购买发票。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：干透的熟石灰 `88c10493-a480-431e-9ea2-372d3a99318d`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期的石灰施用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pond_preparation_records`
 
@@ -190,13 +202,15 @@ sync_with: pcr.en-US.md
 
 养成期间电力驱动增氧机和换水泵。数量取自电表读数或电费单并分摊至养成过程。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：每生产周期分摊至养成的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 
@@ -213,13 +227,15 @@ sync_with: pcr.en-US.md
 
 柴油驱动养成期间用于巡查、维护和现场作业的养殖船只与机械。数量取自燃油购买记录和设备台账。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：柴油 `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期养成作业消耗的柴油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records`
 
@@ -236,13 +252,15 @@ sync_with: pcr.en-US.md
 
 网衣、网袋、绳索等塑料养殖网具在其服役期内消耗。数量取自库存记录和更换记录，按周期年化。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：低密度聚乙烯粒料（PE-LD） `4f19f116-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期塑料网具的年化消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_consumption_records`
 
@@ -259,13 +277,15 @@ sync_with: pcr.en-US.md
 
 当滩涂或池塘养殖使用竹制结构时，记录竹桩与支撑材。数量取自库存记录，按周期年化。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：竹材、藤条 `b5a65214-5930-42b6-994f-02fbcf42798b`
 - 流属性/单位：Volume / m3
 - 数量规则：每生产周期竹材的年化消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_consumption_records`
 
@@ -290,13 +310,15 @@ sync_with: pcr.en-US.md
 
 养成结束时养殖系统中达到可上市规格的活蛤转入采收。数量等于与采收记录核对的采收产量。
 
+原始记录基准　每生产周期输出。
+
 - 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期与采收产量记录核对的可上市活体重量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产周期输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_yield_records`
 
@@ -315,13 +337,15 @@ sync_with: pcr.en-US.md
 
 报废的网衣、绳索等塑料网具在更换时作为废物离开过程。数量取自废物转移联单或称重处置记录。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：塑料垃圾 `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期处置的塑料网具质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 
@@ -338,13 +362,15 @@ sync_with: pcr.en-US.md
 
 养成期间死亡的蛤蜊及其壳体残余被收集或留于养殖底质。数量根据定期死亡率巡查估算。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：Dead stock and shell residues from bivalve culture
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期估算的死亡个体质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_records`
 
@@ -363,13 +389,15 @@ sync_with: pcr.en-US.md
 
 养殖系统与近岸水体之间的净氮交换综合肥料输入、进流水氮、收获生物量带出和底质滞留；负值表示蛤蜊对氮的净移除。数量按规则 `cr_nutrient_balance` 计算。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：总氮（不含N₂） `e1716164-e906-48e4-ad77-8f2ec4a9a4c5`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期由营养平衡计算得出的净氮交换量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_nutrient_balance_records`
 
@@ -386,13 +414,15 @@ sync_with: pcr.en-US.md
 
 养殖系统与近岸水体之间的净磷交换与氮遵循同一平衡；负值表示净移除。数量按规则 `cr_nutrient_balance` 计算。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：总磷 `f9df3107-6b59-4067-b920-3c61cf3630c7`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期由营养平衡计算得出的净磷交换量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_nutrient_balance_records`
 
@@ -409,13 +439,15 @@ sync_with: pcr.en-US.md
 
 生物沉积物和维护作业改变与周边水体的悬浮物交换。无法直接测量时，数量经建模获得。
 
+原始记录基准　每 kg 转入采收的可上市活蛤。
+
 - 选定流：悬浮物（未指定） `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期建模的净悬浮物量
 - 数值来源模式：建模估算（`modelled_estimate`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入采收的可上市活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：推理估算（`reasoned_estimate`）
 
 - 数量范围：悬浮物筛选估算
@@ -437,13 +469,15 @@ sync_with: pcr.en-US.md
 
 柴油驱动采收船只、耙具和泵送系统。数量取自燃油购买记录和分摊至采收的设备台账。
 
+原始记录基准　每 kg 采收上岸活蛤。
+
 - 选定流：柴油 `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期采收消耗的柴油
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 采收上岸活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_records_harvest`
 
@@ -460,13 +494,15 @@ sync_with: pcr.en-US.md
 
 使用水力采收时，电力驱动采收泵和绞车。数量取自分摊至采收的电表读数。
 
+原始记录基准　每 kg 采收上岸活蛤。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：每生产周期分摊至采收的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 采收上岸活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records_harvest`
 
@@ -489,15 +525,17 @@ sync_with: pcr.en-US.md
 
 ###### 采收上岸的活蛤（`harvested_clams`）
 
-采收的活蛤上岸并转交上岸点处理。数量取自上岸称重记录。
+上岸活蛤在转入处理或直接放行前称量。直接放行时，核对上岸重量和可售发货重量。
+
+原始记录基准　每生产周期输出。
 
 - 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期经校准称重的上岸活体重量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每生产周期输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_yield_records_harvest`
 
@@ -516,13 +554,15 @@ sync_with: pcr.en-US.md
 
 采收分拣出的不足规格蛤蜊和附带渔获放回养殖水体。数量根据上岸分拣记录估算。
 
+原始记录基准　每 kg 采收上岸活蛤。
+
 - 选定流：Undersized clams and incidental by-catch returned alive
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期估算的放回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 采收上岸活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_harvest_yield_records_harvest`
 
@@ -541,13 +581,15 @@ sync_with: pcr.en-US.md
 
 耙吸、耙采或水力采收扰动底质并释放悬浮物。无法直接测量时，数量经建模获得。
 
+原始记录基准　每 kg 采收上岸活蛤。
+
 - 选定流：悬浮物（未指定） `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - 流属性/单位：Mass / kg
 - 数量规则：每生产周期建模的悬浮物释放量
 - 数值来源模式：建模估算（`modelled_estimate`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 采收上岸活蛤
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：推理估算（`reasoned_estimate`）
 
 - 数量范围：采收底质扰动筛选估算
@@ -569,13 +611,15 @@ sync_with: pcr.en-US.md
 
 清洗与净化所用的清洁水在上岸设施跨越边界；可以海水替代自来水，按水体积记录并声明水源。数量取自水表或泵送记录。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：自来水 `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - 流属性/单位：Volume / m3
 - 数量规则：每处理季节的计量水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 
@@ -592,13 +636,15 @@ sync_with: pcr.en-US.md
 
 电力驱动上岸设施的净化泵、增氧、制冰和冷库。数量取自分摊至处理环节的电表读数。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：每季节分摊至处理环节的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 
@@ -615,13 +661,15 @@ sync_with: pcr.en-US.md
 
 产品冷藏发货时记录用冰。数量取自购买发票或制冰机记录。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：冰雪 `1ff2c05e-4b5d-4971-9883-65f2a6b0007f`
 - 流属性/单位：Mass / kg
 - 数量规则：每处理季节的用冰量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ice_records`
 
@@ -646,12 +694,16 @@ sync_with: pcr.en-US.md
 
 参考产品以活、鲜或冷藏状态离开上岸点大门进入首次销售。数量取自发货称重记录，在归一化数据包中等于 1 kg 参考流量。
 
+计量依据　每处理季节的发货活体重量；归一化为 1 kg 参考流。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：养殖的蛤蜊、蚶和蚶壳，活的、新鲜的或冷藏的 `4a6625c6-2c26-4618-aaab-4ea8949e5635`
 - 流属性/单位：Mass / kg
-- 数量规则：每处理季节的发货活体重量；归一化为 1 kg 参考流
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 发货产品的参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_dispatch_records`
@@ -671,13 +723,15 @@ sync_with: pcr.en-US.md
 
 分级过程中拒收的死亡或破损蛤蜊作为有机废物离开过程。数量取自分级线记录。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：Rejected dead or broken clams from grading
 - 流属性/单位：Mass / kg
 - 数量规则：每处理季节的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_records`
 
@@ -696,13 +750,15 @@ sync_with: pcr.en-US.md
 
 净化与清洗废水携带以化学需氧量计量的有机物。数量根据废水量和声明的废水水质建模，或直接测量。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：化学需氧量 `e57fc631-2c77-457a-aa30-be79e357792b`
 - 流属性/单位：Mass / kg
 - 数量规则：每处理季节建模或测量的 COD 负荷
 - 数值来源模式：建模估算（`modelled_estimate`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：推理估算（`reasoned_estimate`）
 
 - 数量范围：废水 COD 筛选估算
@@ -718,13 +774,15 @@ sync_with: pcr.en-US.md
 
 清洗废水携带泥沙和壳屑等悬浮物。数量根据废水量和声明的废水水质建模，或直接测量。
 
+原始记录基准　每 kg 发货的活、鲜或冷藏蛤蜊。
+
 - 选定流：悬浮物（未指定） `618d3d9a-9f85-417d-b0c4-e87942a9e345`
 - 流属性/单位：Mass / kg
 - 数量规则：每处理季节建模或测量的悬浮物负荷
 - 数值来源模式：建模估算（`modelled_estimate`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发货的活、鲜或冷藏蛤蜊
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：推理估算（`reasoned_estimate`）
 
 - 数量范围：废水悬浮物筛选估算
@@ -750,23 +808,23 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_stocking_records` | `grow_out_culture` | 蛤苗输入 | 投苗记录 | 苗种批次号；投苗质量；苗种数量；规格等级；投苗日期 | 养殖场投苗记录结合供应商送货单 | kg | 每次投苗 | 完整养成周期 | 每个池塘或养殖区块 | 按周期汇总投苗质量 | 供应商发票；签字的投苗记录 |
-| `cp_fertilizer_records` | `grow_out_culture` | 肥料输入 | 购买与施用记录 | 产品名称；养分含量；施用质量；施用日期 | 购买发票和田间施用记录 | kg | 每次施用 | 完整养成周期 | 每个池塘 | 按周期分肥料品种汇总 | 发票；肥料标签或说明书 |
-| `cp_pond_preparation_records` | `grow_out_culture` | 石灰输入 | 塘底准备记录 | 石灰产品；施用质量；日期；池塘面积 | 塘底准备记录结合购买发票 | kg | 每次塘底准备 | 每生产周期一次准备 | 每个池塘 | 按周期汇总 | 准备记录；购买发票 |
-| `cp_electricity_records` | `grow_out_culture` | 电力输入 | 计量用电记录 | 电表读数；时段；分摊设备 | 电表读数或电费单，共用时按设备工时分摊 | kWh | 每月 | 至少一个完整生产周期 | 全场分摊至各过程 | 按时段汇总并分摊至各过程 | 电费单；电表读数记录 |
-| `cp_fuel_records` | `grow_out_culture` | 柴油输入 | 燃油记录 | 燃油类型；质量或体积；日期；设备 | 燃油购买记录和设备台账 | kg | 每次购买或每月 | 完整生产周期 | 场内船机分摊至各过程 | 按周期汇总并分摊至各过程 | 燃油发票；设备工时记录 |
-| `cp_material_consumption_records` | `grow_out_culture` | 网具材料输入 | 消耗记录 | 材料类型；质量或体积；服役年限；更换比例 | 库存记录和更换记录，按服役年限年化 | kg 或 m3 | 每次更换 | 完整生产周期 | 每个养殖区块 | 年化消耗按周期汇总 | 购买发票；盘点记录 |
-| `cp_harvest_yield_records` | `grow_out_culture` | 采收产出 | 采收记录 | 采收日期；区块；上岸活体重量 | 经校准衡器的上岸称重 | kg | 每次采收 | 本周期的采收季 | 每个采收区块 | 按周期汇总 | 称重记录；销售单据 |
-| `cp_mortality_records` | `grow_out_culture` | 死亡个体输出 | 死亡率记录 | 事件日期；估算质量；原因；处置途径 | 养殖巡查中的定期死亡率估算 | kg | 每月或每事件 | 完整生产周期 | 每个养殖区块 | 按周期汇总 | 巡查记录；处置记录 |
-| `cp_waste_records` | `grow_out_culture` | 废网具输出 | 废物转移记录 | 废物类型；质量；处置途径 | 废物转移联单或称重处置记录 | kg | 每次处置 | 完整生产周期 | 全场 | 按周期汇总 | 废物承包商收据 |
-| `cp_nutrient_balance_records` | `grow_out_culture` | 营养平衡输入 | 水质与生物量检测记录 | 肥料养分输入；进流水养分浓度；收获生物量养分含量 | 水样和生物量样品实验室分析，结合肥料说明书 | kg | 投苗、中期和采收时采水样；采收时测生物量 | 完整生产周期 | 每个池塘或换水区域 | 周期营养平衡按 kg 产出归一化 | 实验室报告；采样记录 |
-| `cp_water_records` | `landing_site_handling` | 工艺用水输入 | 水表记录 | 水源类型；体积；时段 | 水表读数或泵送记录 | m3 | 每月 | 本周期的处理季节 | 上岸设施 | 按季节汇总 | 水表读数；水费单 |
-| `cp_ice_records` | `landing_site_handling` | 冰输入 | 用冰记录 | 冰质量；日期；来源 | 购买发票或制冰机记录 | kg | 每个发货日 | 本周期的处理季节 | 上岸设施 | 按季节汇总 | 发票；制冰机记录 |
-| `cp_product_dispatch_records` | `landing_site_handling` | 参考产品输出 | 发货记录 | 发货日期；产品状态；质量；等级 | 发货时经校准衡器称重 | kg | 每次发货 | 本周期的处理季节 | 上岸设施 | 按季节汇总 | 发货单；销售记录 |
-| `cp_reject_records` | `landing_site_handling` | 分级拒收输出 | 分级记录 | 拒收质量；原因；处置途径 | 分级线记录 | kg | 每个分级批次 | 本周期的处理季节 | 上岸设施 | 按季节汇总 | 分级记录；处置记录 |
-| `cp_electricity_records_harvest` | `harvesting` | 电力输入 | 计量用电记录 | 电表读数；时段；分摊设备 | 电表读数或电费单，分摊至采收设备 | kWh | 每月 | 本周期的采收季 | 全场分摊至采收 | 按采收季汇总并分摊至本过程 | 电费单；电表读数记录 |
-| `cp_fuel_records_harvest` | `harvesting` | 柴油输入 | 燃油记录 | 燃油类型；质量或体积；日期；设备 | 燃油购买记录和设备台账，分摊至采收 | kg | 每次购买或每月 | 本周期的采收季 | 场内船机分摊至采收 | 按采收季汇总并分摊至本过程 | 燃油发票；设备工时记录 |
-| `cp_harvest_yield_records_harvest` | `harvesting` | 采收产出与放回不足规格 | 采收与分拣记录 | 采收日期；区块；上岸活体重量；放回不足规格与附带渔获估算 | 经校准衡器的上岸称重结合分拣估算 | kg | 每次采收 | 本周期的采收季 | 每个采收区块 | 按周期汇总 | 称重记录；分拣记录 |
+| `cp_seed_stocking_records` | `grow_out_culture` | 蛤苗输入 | 投苗记录 | 苗种批次号；投苗质量；苗种数量；规格等级；投苗日期 | 养殖场投苗记录结合供应商送货单。按周期汇总投苗质量 | kg | 每次投苗 | 完整养成周期 | 每个池塘或养殖区块 | 每 1 kg 参考流 | 供应商发票；签字的投苗记录 |
+| `cp_fertilizer_records` | `grow_out_culture` | 肥料输入 | 购买与施用记录 | 产品名称；养分含量；施用质量；施用日期 | 购买发票和田间施用记录。按周期分肥料品种汇总 | kg | 每次施用 | 完整养成周期 | 每个池塘 | 每 1 kg 参考流 | 发票；肥料标签或说明书 |
+| `cp_pond_preparation_records` | `grow_out_culture` | 石灰输入 | 塘底准备记录 | 石灰产品；施用质量；日期；池塘面积 | 塘底准备记录结合购买发票。按周期汇总 | kg | 每次塘底准备 | 每生产周期一次准备 | 每个池塘 | 每 1 kg 参考流 | 准备记录；购买发票 |
+| `cp_electricity_records` | `grow_out_culture` | 电力输入 | 计量用电记录 | 电表读数；时段；分摊设备 | 电表读数或电费单，共用时按设备工时分摊。按时段汇总并分摊至各过程 | kWh | 每月 | 至少一个完整生产周期 | 全场分摊至各过程 | 每 1 kg 参考流 | 电费单；电表读数记录 |
+| `cp_fuel_records` | `grow_out_culture` | 柴油输入 | 燃油记录 | 燃油类型；质量或体积；日期；设备 | 燃油购买记录和设备台账。按周期汇总并分摊至各过程 | kg | 每次购买或每月 | 完整生产周期 | 场内船机分摊至各过程 | 每 1 kg 参考流 | 燃油发票；设备工时记录 |
+| `cp_material_consumption_records` | `grow_out_culture` | 网具材料输入 | 消耗记录 | 材料类型；质量或体积；服役年限；更换比例 | 库存记录和更换记录，按服役年限年化。年化消耗按周期汇总 | kg 或 m3 | 每次更换 | 完整生产周期 | 每个养殖区块 | 每 1 kg 参考流 | 购买发票；盘点记录 |
+| `cp_harvest_yield_records` | `grow_out_culture` | 采收产出 | 采收记录 | 采收日期；区块；上岸活体重量 | 经校准衡器的上岸称重。按周期汇总 | kg | 每次采收 | 本周期的采收季 | 每个采收区块 | 每 1 kg 参考流 | 称重记录；销售单据 |
+| `cp_mortality_records` | `grow_out_culture` | 死亡个体输出 | 死亡率记录 | 事件日期；估算质量；原因；处置途径 | 养殖巡查中的定期死亡率估算。按周期汇总 | kg | 每月或每事件 | 完整生产周期 | 每个养殖区块 | 每 1 kg 参考流 | 巡查记录；处置记录 |
+| `cp_waste_records` | `grow_out_culture` | 废网具输出 | 废物转移记录 | 废物类型；质量；处置途径 | 废物转移联单或称重处置记录。按周期汇总 | kg | 每次处置 | 完整生产周期 | 全场 | 每 1 kg 参考流 | 废物承包商收据 |
+| `cp_nutrient_balance_records` | `grow_out_culture` | 营养平衡输入 | 水质与生物量检测记录 | 肥料养分输入；进流水养分浓度；收获生物量养分含量 | 水样和生物量样品实验室分析，结合肥料说明书。周期营养平衡按 kg 产出归一化 | kg | 投苗、中期和采收时采水样；采收时测生物量 | 完整生产周期 | 每个池塘或换水区域 | 每 1 kg 参考流 | 实验室报告；采样记录 |
+| `cp_water_records` | `landing_site_handling` | 工艺用水输入 | 水表记录 | 水源类型；体积；时段 | 水表读数或泵送记录。按季节汇总 | m3 | 每月 | 本周期的处理季节 | 上岸设施 | 每 1 kg 参考流 | 水表读数；水费单 |
+| `cp_ice_records` | `landing_site_handling` | 冰输入 | 用冰记录 | 冰质量；日期；来源 | 购买发票或制冰机记录。按季节汇总 | kg | 每个发货日 | 本周期的处理季节 | 上岸设施 | 每 1 kg 参考流 | 发票；制冰机记录 |
+| `cp_product_dispatch_records` | `landing_site_handling` | 参考产品输出 | 发货记录 | 发货日期；产品状态；质量；等级 | 发货时经校准衡器称重。按季节汇总 | kg | 每次发货 | 本周期的处理季节 | 上岸设施 | 每 1 kg 参考流 | 发货单；销售记录 |
+| `cp_reject_records` | `landing_site_handling` | 分级拒收输出 | 分级记录 | 拒收质量；原因；处置途径 | 分级线记录。按季节汇总 | kg | 每个分级批次 | 本周期的处理季节 | 上岸设施 | 每 1 kg 参考流 | 分级记录；处置记录 |
+| `cp_electricity_records_harvest` | `harvesting` | 电力输入 | 计量用电记录 | 电表读数；时段；分摊设备 | 电表读数或电费单，分摊至采收设备。按采收季汇总并分摊至本过程 | kWh | 每月 | 本周期的采收季 | 全场分摊至采收 | 每 1 kg 参考流 | 电费单；电表读数记录 |
+| `cp_fuel_records_harvest` | `harvesting` | 柴油输入 | 燃油记录 | 燃油类型；质量或体积；日期；设备 | 燃油购买记录和设备台账，分摊至采收。按采收季汇总并分摊至本过程 | kg | 每次购买或每月 | 本周期的采收季 | 场内船机分摊至采收 | 每 1 kg 参考流 | 燃油发票；设备工时记录 |
+| `cp_harvest_yield_records_harvest` | `harvesting` | 采收产出与放回不足规格 | 采收与分拣记录 | 采收日期；区块；上岸活体重量；放回不足规格与附带渔获估算 | 经校准衡器的上岸称重结合分拣估算。按周期汇总 | kg | 每次采收 | 本周期的采收季 | 每个采收区块 | 每 1 kg 参考流 | 称重记录；分拣记录 |
 
 ### 计算规则
 
@@ -776,6 +834,8 @@ sync_with: pcr.en-US.md
 | `cr_electricity_unit_conversion` | 电力行 | 电力 MJ = 电力 kWh x 3.6 | 以 kWh 计量的电量 | 数据集需要能量基准时的电量 |  |
 | `cr_nutrient_balance` | `nutrient_n_exchange`；`nutrient_p_exchange` | 净养分交换 = 肥料养分输入 + 进流水养分 - 收获生物量养分 - 声明的底质滞留；结果为负表示从水体净移除，并须连同计算输入一并披露 | 肥料记录；进流水养分检测；收获生物量养分检测 | 每 kg 参考产品的净氮或净磷交换量 |  |
 | `cr_harvest_mass_closure` | `harvesting`；`landing_site_handling` | 采收质量 = 发货质量 + 分级拒收质量 + 处理环节死亡质量；偏差超过 10% 须在数据包中说明 | 采收产量记录；发货记录；拒收记录 | 核对一致的采收至发货质量闭合 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 纳入 landing_site_handling 时取 reference_product_output 的发货质量。冷藏或经净化的批次必须纳入该工序。上岸后直接交付时，核对剔除量与损耗，取 harvested_clams 中可售部分的沥水带壳活重。每批放行量只计一次。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

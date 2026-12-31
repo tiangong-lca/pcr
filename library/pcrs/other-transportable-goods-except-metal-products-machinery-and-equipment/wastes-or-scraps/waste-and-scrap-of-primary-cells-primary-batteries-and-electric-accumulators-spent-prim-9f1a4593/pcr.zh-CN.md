@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 声明参考门处的 1 kg 废电池 |
 | How well | 批次以化学体系、构型、废物身份、荷电与安全状态、预处理状态、纳入的质量组成、收集来源和去向路线进行表征；所有输出馏分均保留文件化去向和状态 |
 | How long or cycle | 从声明的第一个受控收集点或接收门起，至数据包所主张的最后一个前景作业止 |
-| reference_flow_link | 定量参考是按接收状态计量的废电池质量；各阶段输出应单独报告，除非重新定义数据包，否则不得用阶段输出替代参考流 |
+| reference_flow_link | `delivered_waste_batteries` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 声明门处按接收状态计量的 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 电池 `921de03b-28b1-4c75-8642-204afbc79d2d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 废物身份依据及适用司法管辖区；电池族与化学体系或实测化学体系组合；原电池或可充电状态；电芯、模组、电池包或废料构型；内嵌电池拆除状态；荷电状态或经核验的安全状态；损坏、有缺陷、召回、临界或正常寿命终止状况；总质量与电池净质量基准；纳入的壳体、电解液、液体和非电池附件；收集来源、地理范围和期间；预处理状态；拟采用的回收或转移路线 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。所选 Tiangong 数据行为通用 CPC 39380 `Product flow`；该流类型本身不会改变已声明的废物身份。仅当实际前景批次与相应化学体系和状态一致时，才可选择废锂离子、锌锰或 LMO 电池的化学体系特定数据行。
+
+产品及交付条件　定量参考是按接收状态计量的废电池质量；各阶段输出应单独报告，除非重新定义数据包，否则不得用阶段输出替代参考流
+
+计量口径　声明门处按接收状态计量的 1 kg
 
 ## 4. 计量与单位规则
 
@@ -111,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装入受控路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 送达接收门的废电池
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_collection_route`
@@ -120,12 +124,14 @@ sync_with: pcr.en-US.md
 
 根据实测批次质量和路线距离记录每个具有实质差异的车辆或运输方式区段；有实际路线记录时不得以通用路线替代。
 
+原始记录基准　每 1 kg 送达接收门的废电池。
+
 - 选定流：运输服务候选流，应按声明的方式和地理范围选择
 - 流属性/单位：Transport service / tkm
 - 数量规则：每一区段的送达电池质量（吨）乘以实测路线距离（公里）
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 送达接收门的废电池
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_collection_route`
@@ -140,14 +146,18 @@ sync_with: pcr.en-US.md
 
 ###### 送达的废电池批次（`delivered_waste_batteries`）
 
+
+1 kg 参考量适用于第 8 节 `calc_route_output` 选定的参考点。以收集点为参考点时，保留每千克收集量对应的实际交付量。收运在边界外时不计本转移。
 送达批次在接收时仍是废电池流；送达本身并不确立二次原料身份。
+
+产出计量　接收门卸载时的实测质量。
 
 - 选定流：电池 `921de03b-28b1-4c75-8642-204afbc79d2d`
 - 流属性/单位：Mass / kg
-- 数量规则：接收门卸载时的实测质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 送达接收门的废电池
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_collection_route`
@@ -164,14 +174,14 @@ sync_with: pcr.en-US.md
 
 ###### 按接收状态计量的废电池批次（`received_waste_batteries`）
 
-定量参考流携带全部必需限定信息和可追溯称量记录进入过程。
+保留分选前的批次称量记录和全部必需限定信息。仅当接收点为声明参考点时才以该质量为分母。
 
 - 选定流：电池 `921de03b-28b1-4c75-8642-204afbc79d2d`
 - 流属性/单位：Mass / kg
 - 数量规则：接收时实测总质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg 按接收状态计量的参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_batch`
@@ -193,7 +203,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已分流子批次实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 按接收状态计量的参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_batch`
@@ -209,7 +219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向实测的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 按接收状态计量的参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_batch`
@@ -226,13 +236,15 @@ sync_with: pcr.en-US.md
 
 投入是在化学体系和安全状态上已分流、进入声明准备序列的实测子批次。
 
+原始记录基准　每 kg 进入准备过程的已接收废电池。
+
 - 选定流：电池 `921de03b-28b1-4c75-8642-204afbc79d2d`
 - 流属性/单位：Mass / kg
 - 数量规则：进入准备过程的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 进入准备过程的已接收废电池
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_batch`
 
@@ -240,13 +252,15 @@ sync_with: pcr.en-US.md
 
 记录用于安全状态调节、通风、拆解和物料搬运的实测电力与燃料；构建数据集时选择与地理和技术匹配的流。
 
+原始记录基准　每 kg 已准备电池输出。
+
 - 选定流：为前景场址选择的能源载体；不规定通用 UUID
 - 流属性/单位：Energy or mass / metered unit
 - 数量规则：在可行情况下先进行细分，再把实测用量分配给已准备批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已准备电池输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_batch`
 
@@ -262,13 +276,15 @@ sync_with: pcr.en-US.md
 
 记录声明准备步骤之后的完整电芯、模组或电池馏分，并保留化学体系、状态和废物身份。
 
+原始记录基准　每 kg 进入准备过程的废电池。
+
 - 选定流：当输出仍属于 CPC 39380 时使用 电池 `921de03b-28b1-4c75-8642-204afbc79d2d`；否则经评审选择状态匹配的候选流
 - 流属性/单位：Mass / kg
 - 数量规则：实测已准备输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 进入准备过程的废电池
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_batch`
 
@@ -278,13 +294,15 @@ sync_with: pcr.en-US.md
 
 分别测量各项移除物，并保留其组成、危险分类、去向及废物或产品身份。
 
+原始记录基准　每 kg 进入准备过程的废电池。
+
 - 选定流：材料特定废物流；不规定通用 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：按分离馏分和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 进入准备过程的废电池
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_preparation_batch`
 
@@ -300,13 +318,15 @@ sync_with: pcr.en-US.md
 
 记录进入尺寸减小过程的电池衍生进料的确切化学体系、构型、荷电或安全状态及准备历史。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：仅当已准备进料仍保留该身份时使用 电池 `921de03b-28b1-4c75-8642-204afbc79d2d`；否则使用经评审的状态匹配流
 - 流属性/单位：Mass / kg
 - 数量规则：实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -314,13 +334,15 @@ sync_with: pcr.en-US.md
 
 记录声明设备实际消耗的电力、惰性气体、冷却、粉尘控制介质及其他辅助材料。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：构建数据集时选择场址和技术匹配的投入流
 - 流属性/单位：Energy, mass, or volume / metered unit
 - 数量规则：在可行情况下先进行细分，再把实测或采购量分配给处理批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -336,13 +358,15 @@ sync_with: pcr.en-US.md
 
 仅在组成、含水率、电池来源、接收规格及非废物或可交易二次原料身份均有文件记录时使用该产品输出。黑粉没有统一组成或默认 UUID。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：经评审、与化学体系和状态匹配的产品流；不规定默认 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测输出质量，并链接含水率和组成结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -350,13 +374,15 @@ sync_with: pcr.en-US.md
 
 仅在规格、去向及门处身份有文件记录时，将钢、铜、铝、塑料或其他馏分记录为产品。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：在组成和身份评审后选择材料特定产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按材料和批次实测输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -366,13 +392,15 @@ sync_with: pcr.en-US.md
 
 当馏分需要进一步处理或缺乏文件化产品或废物终止状态时使用该废物输出，并记录接收设施和下一步作业。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：有可用候选时选择与化学体系和状态匹配的废物流；不规定默认 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：按批次和去向实测输出废物中间物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -380,13 +408,15 @@ sync_with: pcr.en-US.md
 
 按危险属性和去向分别记录粉尘、过滤介质、细料、受污染液体及其他残渣。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：构建数据集时选择残渣特定废物流
 - 流属性/单位：Mass or volume / measured unit
 - 数量规则：按残渣和去向实测质量或体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mechanical_balance`
 
@@ -396,13 +426,15 @@ sync_with: pcr.en-US.md
 
 仅记录经过控制后跨越环境边界的释放；捕集物仍作为废物或产品输出。
 
+原始记录基准　每 kg 已准备电池进料。
+
 - 选定流：与监测物质和环境介质匹配的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：监测释放量，或根据实测浓度和排气体积计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已准备电池进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_mechanical_emissions`
 
@@ -416,13 +448,15 @@ sync_with: pcr.en-US.md
 
 记录黑粉、电极材料、电芯、合金、炉渣、溶液或其他电池衍生进料，并保留化学体系、含水率、身份和上游准备历史。
 
+原始记录基准　每 kg 电池衍生回收进料。
+
 - 选定流：经评审选择与化学体系和状态匹配的进料流；不规定通用 UUID
 - 流属性/单位：Mass / kg
 - 数量规则：在相关时同时按接收状态和声明干基测量进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 电池衍生回收进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery_balance`
 
@@ -430,13 +464,15 @@ sync_with: pcr.en-US.md
 
 记录实际使用的电力、燃料、水、酸、碱、还原剂、萃取剂、沉淀剂及其他路线特定投入；没有证据时不得在化学体系之间移用清单。
 
+原始记录基准　每 kg 电池衍生回收进料。
+
 - 选定流：构建数据集时选择与场址、地理和技术匹配的投入流
 - 流属性/单位：Mass, energy, or volume / measured unit
 - 数量规则：在可行情况下先进行细分，再把实测、称量或采购量归属于处理批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 电池衍生回收进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery_balance`
 
@@ -452,13 +488,15 @@ sync_with: pcr.en-US.md
 
 分别记录每种金属、盐、合金、前驱体、活性材料或其他最终输出，并保留组成、纯度或规格、质量、去向及文件化身份。
 
+原始记录基准　每 kg 电池衍生回收进料。
+
 - 选定流：仅在组成和规格评审后选择产品特定流
 - 流属性/单位：Mass / kg
 - 数量规则：按产品批次实测可销售或已接收的输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 电池衍生回收进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery_balance`
 
@@ -468,13 +506,15 @@ sync_with: pcr.en-US.md
 
 分别记录炉渣、浸出残渣、中和固体、废溶液、废水和污染控制废物，并保留组成、危险身份和去向。
 
+原始记录基准　每 kg 电池衍生回收进料。
+
 - 选定流：构建数据集时选择残渣特定废物流
 - 流属性/单位：Mass or volume / measured unit
 - 数量规则：按残渣和去向实测输出质量或体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 电池衍生回收进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recovery_balance`
 
@@ -484,13 +524,15 @@ sync_with: pcr.en-US.md
 
 按物质和环境介质记录控制后的空气、水和土壤实测释放；捕集物不得作为基本流。
 
+原始记录基准　每 kg 电池衍生回收进料。
+
 - 选定流：与监测物质和环境介质匹配的基本流
 - 流属性/单位：Mass / kg
 - 数量规则：监测释放量，或根据实测浓度和载体流量体积计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 电池衍生回收进料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集计算（`calculated_from_collection`）
 - 采集协议：`cp_recovery_emissions`
 
@@ -507,17 +549,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+各阶段归属总量除以相应申报门处的废电池收到基质量（kg），下游各组分按实际产率记录。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_collection_route` | `collection_and_transport` | 收集和送达电池质量；路线服务 | 地磅或校准秤记录；路线日志；装载清单 | load_id; origin; destination; battery chemistry; safety status; loaded_mass_kg; delivered_mass_kg; vehicle_or_mode; distance_km; packaging; incident_or_loss | 将每份装载清单链接至称量和路线证据；逐区段计算 | kg; km; tkm | 每个载荷和路线区段 | 完整声明收集期间 | 范围内全部受控收集点和车辆 | 按批次汇总质量、按方式汇总 tkm；单独报告损失和拒收载荷 | 秤校准；路线记录；监管链清单；事件日志 |
-| `cp_receipt_batch` | `receipt_characterization` | 接收、接纳、分流和拒收馏分 | 接收日志；秤记录；检查和分选记录 | lot_id; receipt_time; supplier; origin; gross_mass_kg; net_battery_mass_kg; chemistry; configuration; state_of_charge_or_safe_state; damage; leakage; temperature_event; accepted_mass_kg; reject_mass_kg; destination | 接收时称量，混合前检查，并按子批次保留化学体系和安全分流决定 | kg; mass fraction; descriptive state | 每个接收批次 | 完整声明报告期间 | 范围内每个接收和储存区域 | 将接收质量与接收子批次、拒收物和实测库存变化进行核对 | 校准证书；照片或检查记录；化学体系证据；废物清单；库存台账 |
-| `cp_preparation_batch` | `preparation_for_recycling` | 已准备电池馏分；移除物；准备用能 | 批次流转单；秤记录；仪表和采购记录；安全日志 | batch_id; input_mass_kg; chemistry; initial_safe_state; discharge_or_conditioning_method; dismantling_steps; output_mass_kg; removal_type; removal_mass_kg; electricity; fuel; incident; storage_change | 记录每项准备作业，并称量投入、已准备输出和分离移除物 | kg; kWh; fuel unit; descriptive state | 每个批次；仪表按批次或有依据的生产活动层级读取 | 完整声明准备生产活动 | 范围内全部准备设备和受控储存 | 使用披露的物理驱动量，在细分后分配生产活动公用工程；保留直接批次计量 | 秤和仪表校准；批次流转单；安全许可；移除物去向记录 |
-| `cp_mechanical_balance` | `mechanical_preprocessing` | 机械进料、运行投入、产品馏分和废物馏分 | 批次生产记录；秤；仪表；实验室分析；发运记录 | batch_id; chemistry; feed_mass_kg; feed_moisture; safe_state; electricity; auxiliary_input; output_fraction_id; output_mass_kg; moisture; composition; status; destination; storage_change | 称量全部进料和输出，并把代表性组成和含水率样品链接至同一批次 | kg; kWh; auxiliary unit; mass fraction | 每个批次；连续仪表总量至少按生产活动核对 | 完整声明机械处理生产活动 | 范围内全部切碎、破碎、分离、粉尘控制和储存单元 | 分别报告每项输出馏分；核对投入、添加物、输出、捕集残渣、直接释放和库存变化 | 秤和仪表校准；取样方案；实验室 QA；发运或接收文件 |
-| `cp_mechanical_emissions` | `mechanical_preprocessing` | 直接颗粒物和挥发性释放 | 烟道或作业排风监测；流量计记录；分析报告 | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | 根据成对浓度和载体流量记录计算排放质量，或采用经验证的直接质量监测 | kg substance; concentration; volume | 每次合规测试及可获得的连续期间 | 能代表声明生产活动和运行状态 | 范围内每个直接环境释放点 | 按运行时间积分；单独报告未检出处理和捕集质量 | 认可分析；仪器校准；取样条件；控制装置日志 |
-| `cp_recovery_balance` | `material_recovery` | 回收进料、试剂、能源、回收产品、残渣和库存 | 批次记录；秤；储罐测量；仪表；采购和发运记录；实验室分析 | batch_id; route; chemistry; feed_mass_wet; feed_mass_dry; moisture; reagent; reagent_amount; energy; water; output_id; output_mass; composition; purity; waste_or_product_status; destination; storage_change | 将全部投入和输出记录链接至声明回收批次，并保留用于回收计算的元素或化合物分析 | kg; kg dry matter; kWh; m3; mass fraction | 每个批次；连续仪表至少按生产活动核对 | 完整声明回收生产活动 | 范围内全部受控回收、纯化、精炼和储存单元 | 分别核对湿基和干基；不得把添加试剂计作电池衍生回收材料 | 校准；实验室 QA；材料接收；发运记录；库存核对 |
-| `cp_recovery_emissions` | `material_recovery` | 直接空气、水和土壤释放 | 烟道、废水及其他环境监测记录 | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | 根据经验证的浓度和载体流量记录计算释放质量，或采用直接质量监测 | kg substance; concentration; volume | 每次合规测试及可获得的连续期间 | 能代表声明路线和运行状态 | 范围内每个直接环境释放点 | 按运行时间积分，并将捕集物与环境释放分开 | 认可分析；仪器校准；取样条件；处理系统日志 |
+| `cp_collection_route` | `collection_and_transport` | 收集和送达电池质量；路线服务 | 地磅或校准秤记录；路线日志；装载清单 | load_id; origin; destination; battery chemistry; safety status; loaded_mass_kg; delivered_mass_kg; vehicle_or_mode; distance_km; packaging; incident_or_loss | 将每份装载清单链接至称量和路线证据；逐区段计算。按批次汇总质量、按方式汇总 tkm；单独报告损失和拒收载荷 | kg; km; tkm | 每个载荷和路线区段 | 完整声明收集期间 | 范围内全部受控收集点和车辆 | 每 1 kg 参考流 | 秤校准；路线记录；监管链清单；事件日志 |
+| `cp_receipt_batch` | `receipt_characterization` | 接收、接纳、分流和拒收馏分 | 接收日志；秤记录；检查和分选记录 | lot_id; receipt_time; supplier; origin; gross_mass_kg; net_battery_mass_kg; chemistry; configuration; state_of_charge_or_safe_state; damage; leakage; temperature_event; accepted_mass_kg; reject_mass_kg; destination | 接收时称量，混合前检查，并按子批次保留化学体系和安全分流决定。将接收质量与接收子批次、拒收物和实测库存变化进行核对 | kg; mass fraction; descriptive state | 每个接收批次 | 完整声明报告期间 | 范围内每个接收和储存区域 | 每 1 kg 参考流 | 校准证书；照片或检查记录；化学体系证据；废物清单；库存台账 |
+| `cp_preparation_batch` | `preparation_for_recycling` | 已准备电池馏分；移除物；准备用能 | 批次流转单；秤记录；仪表和采购记录；安全日志 | batch_id; input_mass_kg; chemistry; initial_safe_state; discharge_or_conditioning_method; dismantling_steps; output_mass_kg; removal_type; removal_mass_kg; electricity; fuel; incident; storage_change | 记录每项准备作业，并称量投入、已准备输出和分离移除物。使用披露的物理驱动量，在细分后分配生产活动公用工程；保留直接批次计量 | kg; kWh; fuel unit; descriptive state | 每个批次；仪表按批次或有依据的生产活动层级读取 | 完整声明准备生产活动 | 范围内全部准备设备和受控储存 | 每 1 kg 参考流 | 秤和仪表校准；批次流转单；安全许可；移除物去向记录 |
+| `cp_mechanical_balance` | `mechanical_preprocessing` | 机械进料、运行投入、产品馏分和废物馏分 | 批次生产记录；秤；仪表；实验室分析；发运记录 | batch_id; chemistry; feed_mass_kg; feed_moisture; safe_state; electricity; auxiliary_input; output_fraction_id; output_mass_kg; moisture; composition; status; destination; storage_change | 称量全部进料和输出，并把代表性组成和含水率样品链接至同一批次。分别报告每项输出馏分；核对投入、添加物、输出、捕集残渣、直接释放和库存变化 | kg; kWh; auxiliary unit; mass fraction | 每个批次；连续仪表总量至少按生产活动核对 | 完整声明机械处理生产活动 | 范围内全部切碎、破碎、分离、粉尘控制和储存单元 | 每 1 kg 参考流 | 秤和仪表校准；取样方案；实验室 QA；发运或接收文件 |
+| `cp_mechanical_emissions` | `mechanical_preprocessing` | 直接颗粒物和挥发性释放 | 烟道或作业排风监测；流量计记录；分析报告 | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | 根据成对浓度和载体流量记录计算排放质量，或采用经验证的直接质量监测。按运行时间积分；单独报告未检出处理和捕集质量 | kg substance; concentration; volume | 每次合规测试及可获得的连续期间 | 能代表声明生产活动和运行状态 | 范围内每个直接环境释放点 | 每 1 kg 参考流 | 认可分析；仪器校准；取样条件；控制装置日志 |
+| `cp_recovery_balance` | `material_recovery` | 回收进料、试剂、能源、回收产品、残渣和库存 | 批次记录；秤；储罐测量；仪表；采购和发运记录；实验室分析 | batch_id; route; chemistry; feed_mass_wet; feed_mass_dry; moisture; reagent; reagent_amount; energy; water; output_id; output_mass; composition; purity; waste_or_product_status; destination; storage_change | 将全部投入和输出记录链接至声明回收批次，并保留用于回收计算的元素或化合物分析。分别核对湿基和干基；不得把添加试剂计作电池衍生回收材料 | kg; kg dry matter; kWh; m3; mass fraction | 每个批次；连续仪表至少按生产活动核对 | 完整声明回收生产活动 | 范围内全部受控回收、纯化、精炼和储存单元 | 每 1 kg 参考流 | 校准；实验室 QA；材料接收；发运记录；库存核对 |
+| `cp_recovery_emissions` | `material_recovery` | 直接空气、水和土壤释放 | 烟道、废水及其他环境监测记录 | source_id; substance; compartment; concentration; carrier_flow; duration; control_device; captured_mass; detection_limit | 根据经验证的浓度和载体流量记录计算释放质量，或采用直接质量监测。按运行时间积分，并将捕集物与环境释放分开 | kg substance; concentration; volume | 每次合规测试及可获得的连续期间 | 能代表声明路线和运行状态 | 范围内每个直接环境释放点 | 每 1 kg 参考流 | 认可分析；仪器校准；取样条件；处理系统日志 |
 
 ### 计算规则
 
@@ -529,6 +573,8 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 每个前景过程和生产活动 | 核对实测投入加期初库存与实测输出加期末库存和已记录直接释放；报告带符号的未解决差额，不得强制归零 | input masses; output masses; captured wastes; direct releases; opening and closing inventory | 质量平衡表和未解决差额 | `eu-waste-battery-recycling-2025-606` |
 | `calc_battery_derived_output` | 回收声明 | 仅量化能够证明来自电池投入的元素或化合物质量；按照适用方法单独识别添加试剂、大气氧、水和非电池杂质 | dry input composition; output mass and composition; reagent additions; impurity and moisture records | 按元素或化合物的电池衍生回收质量 | `eu-waste-battery-recycling-2025-606` |
 | `calc_route_intensity` | 过程能源、水、试剂、排放和残渣数据行 | 归一化量 = 实测或计算的生产活动总量除以该过程声明的质量基准；保留原始测量和基准换算 | campaign amount; process input or output mass; time and storage reconciliation | 每声明过程基准的数量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。归属总量除以 calc_route_output 选定的同批次或同期接收状态质量（kg），分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；calc_route_output 选定的接收状态质量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 以声明参考点按接收状态实测的质量为唯一分母。参考点为首次受控收集点时取 collected_waste_batteries，为接收点时取分选前的 received_waste_batteries。收运纳入边界时，用 delivered_waste_batteries 核对接收量，并按同一质量口径记录自装载以来的差异。各环节称量结果不得相加，也不得用回收组分代替分母。 | 声明参考点；适用的装载量、交付量和接收量；质量组成；记录的损耗 | 唯一的接收状态质量分母（kg） |  |
 
 ### 数据质量要求
 

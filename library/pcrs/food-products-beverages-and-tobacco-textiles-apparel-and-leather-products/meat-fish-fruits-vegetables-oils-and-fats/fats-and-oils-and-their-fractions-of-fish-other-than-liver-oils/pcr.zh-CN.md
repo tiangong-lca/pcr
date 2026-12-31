@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 生产设施门口 1 kg 净产品 |
 | How well | 满足所声明的粗制、精炼或物理分提等级及 CXS 329-2017 适用条款；记录鱼种、解剖来源、加工状态和符合性依据 |
 | How long or cycle | 设施门口的一个生产批次；本中间或最终食品产品不指定使用期限 |
-| reference_flow_link | 功能单位由 1 kg 参考产品流实现，不含包装质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 鱼油 `dacba994-e061-44ed-940e-61f7820422c6` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 鱼类学名或有文件支持的最具体分类单元；解剖部位或物料流；无鱼肝来源投入的明确确认；适用时的野生或养殖来源；具名或非具名鱼油；粗制、精炼、纯化或物理分提状态；提取与精炼路线；食品用途状态；散装或包装状态；分配方法；地理范围；参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由 1 kg 参考产品流实现，不含包装质量
 
 ## 4. 计量与单位规则
 
@@ -108,7 +110,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次实测接收合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipt_identity`
@@ -126,12 +128,14 @@ sync_with: pcr.en-US.md
 
 记录转入下一实际过程的实测质量，保持鱼种、部位和状态不变，或明确更新状态。
 
+原始记录基准　每接收批次并归一化至 1 kg 参考产品。
+
 - 选定流：已接收非鱼肝鱼类物料或鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每接收批次并归一化至 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipt_identity`
@@ -143,12 +147,14 @@ sync_with: pcr.en-US.md
 
 记录拒收质量和去向。被拒收的含鱼肝物料不得与合格投入抵销，也不得表示为参考产品。
 
+原始记录基准　每接收批次并归一化至 1 kg 参考产品。
+
 - 选定流：送往所声明处理或回收的拒收鱼类物料或油
 - 流属性/单位：Mass / kg
 - 数量规则：按原因和去向实测拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每接收批次并归一化至 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipt_identity`
@@ -166,13 +172,15 @@ sync_with: pcr.en-US.md
 
 记录实测进料质量以及从接收环节继承的鱼种和解剖来源。
 
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
 - 选定流：已接收非鱼肝鱼类物料
 - 流属性/单位：Mass / kg
 - 数量规则：实测过程进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 粗油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：`codex-cxs-329-2017`
@@ -181,13 +189,15 @@ sync_with: pcr.en-US.md
 
 记录跨越过程边界的水、冰或其他供应介质。不得根据通用鱼油过程推断消耗。
 
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定水或所声明加工介质
 - 流属性/单位：质量或体积 / 记录单位
 - 数量规则：按批次、仪表或对账发票实测消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 粗油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_and_media`
 - 来源：
@@ -196,13 +206,15 @@ sync_with: pcr.en-US.md
 
 记录调质、蒸煮、压榨、离心或分离实际使用的电力、燃料、蒸汽和外供热。
 
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定电力和热能载体
 - 流属性/单位：能量或燃料属性 / 记录单位
 - 数量规则：针对回收批次计量、分表计量或分配的设施消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 粗油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_and_media`
 - 来源：
@@ -215,13 +227,15 @@ sync_with: pcr.en-US.md
 
 记录归属于回收过程的实际直接空气和水排放；当前景系统运行燃烧源时还包括燃烧排放。
 
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定空气或水体基本流排放
 - 流属性/单位：Mass / kg
 - 数量规则：按物质实测或依据许可证方法计算的排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 粗油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_and_discharges`
 - 来源：`eu-pef-2021`
@@ -234,13 +248,15 @@ sync_with: pcr.en-US.md
 
 记录实测粗油产出。隐含回收收率应使用同一批次进料和产出质量计算；不适用默认收率。
 
+原始记录基准　每回收批次。
+
 - 选定流：非鱼肝粗鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：实测可销售或可转移粗油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每回收批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：`codex-cxs-329-2017`
@@ -249,13 +265,15 @@ sync_with: pcr.en-US.md
 
 按实测质量和去向分别记录各蛋白质丰富相、水相或其他可销售产出。
 
+原始记录基准　每回收批次并归一化至 1 kg 参考产品。
+
 - 选定流：按实际市场身份声明的共产品
 - 流属性/单位：Mass / kg
 - 数量规则：按共产品和批次实测产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每回收批次并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：
@@ -266,13 +284,15 @@ sync_with: pcr.en-US.md
 
 按实测数量和处理去向记录分离固体、污泥、拒收油相和废水。
 
+原始记录基准　每 kg 粗油产出并归一化至 1 kg 参考产品。
+
 - 选定流：送往处理的所声明残余物、污泥、拒收油或废水
 - 流属性/单位：质量或体积 / 记录单位
 - 数量规则：按物流实测或质量平衡核算的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 粗油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：
@@ -289,13 +309,15 @@ sync_with: pcr.en-US.md
 
 为实际实施的每个精炼或纯化阶段记录进料油质量和状态。
 
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
 - 选定流：粗制或部分精炼非鱼肝鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：按精炼批次实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 精炼油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：`codex-cxs-329-2017`
@@ -304,13 +326,15 @@ sync_with: pcr.en-US.md
 
 按物质名称和功能记录实际使用的碱、酸、吸附剂、助滤剂、水、使用时的溶剂、抗氧化剂、惰性气体及其他加工投入。
 
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
 - 选定流：具名的场址特定精炼助剂或加工介质
 - 流属性/单位：质量或体积 / 记录单位
 - 数量规则：实测领用量、批次配方量或对账采购量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refining_inputs`
 - 来源：`codex-cxs-329-2017`
@@ -319,13 +343,15 @@ sync_with: pcr.en-US.md
 
 记录实际加工序列使用的电力、燃料、蒸汽、加热、冷却、真空和压缩气体能耗。
 
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定电力和热能载体
 - 流属性/单位：能量或燃料属性 / 记录单位
 - 数量规则：针对精炼批次计量、分表计量或分配的设施消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_and_media`
 - 来源：
@@ -338,13 +364,15 @@ sync_with: pcr.en-US.md
 
 记录精炼、适用时的溶剂处理和现场燃烧产生的场址特定空气和水体排放。
 
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定空气或水体基本流排放
 - 流属性/单位：Mass / kg
 - 数量规则：按物质实测或依据许可证方法计算的排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 精炼油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_emissions_and_discharges`
 - 来源：`eu-pef-2021`
@@ -357,13 +385,15 @@ sync_with: pcr.en-US.md
 
 记录实测产出质量和所声明质量状态。根据所声明鱼油类型确定 CXS 329-2017 适用性，不得赋予通用组成。
 
+原始记录基准　每精炼批次。
+
 - 选定流：精炼或纯化非鱼肝鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测接收油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每精炼批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass_and_quality`
 - 来源：`codex-cxs-329-2017`
@@ -374,13 +404,15 @@ sync_with: pcr.en-US.md
 
 仅在实际产生时记录皂脚、胶质、废吸附剂或助滤剂、馏出物、溶剂损失、拒收油和废水，并披露去向及任何共产品状态。
 
+原始记录基准　每 kg 精炼油产出并归一化至 1 kg 参考产品。
+
 - 选定流：送往所声明去向的具名移除相或废材料
 - 流属性/单位：质量或体积 / 记录单位
 - 数量规则：按物流实测或质量平衡核算的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 精炼油产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：`codex-cxs-329-2017`
@@ -397,13 +429,15 @@ sync_with: pcr.en-US.md
 
 记录实测进料油、相关时的所声明组成检验和物理分提前的加工状态。
 
+原始记录基准　每 kg 所声明馏分产出并归一化至 1 kg 参考产品。
+
 - 选定流：合格非鱼肝鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：按分提批次实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 所声明馏分产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：`codex-cxs-329-2017`
@@ -412,13 +446,15 @@ sync_with: pcr.en-US.md
 
 记录冬化或其他所声明物理分离路线实际使用的电力、加热、冷却、真空、水和加工介质。
 
+原始记录基准　每 kg 所声明馏分产出并归一化至 1 kg 参考产品。
+
 - 选定流：场址特定公用工程或具名加工介质
 - 流属性/单位：相关属性 / 记录单位
 - 数量规则：计量、批次记录或对账消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 所声明馏分产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities_and_media`
 - 来源：
@@ -435,13 +471,15 @@ sync_with: pcr.en-US.md
 
 记录实测馏分质量和身份。不得将标准组成范围用作过程收率。
 
+原始记录基准　每分提批次。
+
 - 选定流：所声明非鱼肝鱼油物理馏分
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测接收馏分质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每分提批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass_and_quality`
 - 来源：`codex-cxs-329-2017`
@@ -450,13 +488,15 @@ sync_with: pcr.en-US.md
 
 以实测质量、规格、去向和经济状态分别记录每种其他可销售馏分。
 
+原始记录基准　每分提批次并归一化至 1 kg 参考产品。
+
 - 选定流：所声明共产品油品馏分
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测共产品馏分质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每分提批次并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：
@@ -467,13 +507,15 @@ sync_with: pcr.en-US.md
 
 按实测数量和处理去向记录不可销售残余物、废介质和废水。
 
+原始记录基准　每 kg 所声明馏分产出并归一化至 1 kg 参考产品。
+
 - 选定流：送往所声明去向的具名残余物或废介质
 - 流属性/单位：质量或体积 / 记录单位
 - 数量规则：按物流实测或质量平衡核算的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 所声明馏分产出并归一化至 1 kg 参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_mass_balance`
 - 来源：
@@ -490,12 +532,14 @@ sync_with: pcr.en-US.md
 
 记录适用质量放行后转入最终储存的已接收油质量。
 
+原始记录基准　每出厂批次并归一化至 1 kg 参考产品。
+
 - 选定流：所声明粗制、精炼、纯化或物理分提非鱼肝鱼油
 - 流属性/单位：Mass / kg
 - 数量规则：按批次实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每出厂批次并归一化至 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass_and_quality`
@@ -510,7 +554,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测、批次记录或物料清单数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging_dispatch`
@@ -528,12 +572,14 @@ sync_with: pcr.en-US.md
 
 使用已核验的 Tiangong 参考身份和必需限定信息报告已放行产品。
 
+产出计量　1 kg 净放行产品的固定参考数量。
+
 - 选定流：鱼油 `dacba994-e061-44ed-940e-61f7820422c6`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 净放行产品的固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：设施门口 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -549,7 +595,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物流实测或库存核算的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_packaging_dispatch`
@@ -574,13 +620,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipt_identity` | `material_receipt_and_segregation` | 接收和拒收物料身份 | 接收日志、供应商声明、追溯记录、地磅记录 | lot_id; supplier; fish_scientific_name_or_taxon; common_name; wild_or_farmed; anatomical_part_or_stream; liver_exclusion_evidence; incoming_state; gross_mass; tare_mass; accepted_mass; rejected_mass; rejection_reason; destination | 对照实物批次核验文件身份，记录质量并保留明确的鱼肝排除证据 | kg 加文本限定信息 | 每批 | 参考期内所有批次 | 服务于本数据集的所有供应来源和接收点 | 按批次汇总接收和拒收质量；保留限定信息前不得合并批次 | 签署/受控接收记录、供应商规格、追溯证明、秤校准、隔离记录 |
-| `cp_process_mass_balance` | `oil_recovery_and_separation` | 过程进料、产品、共产品、废物和库存变化 | 批次表、罐计量、秤记录、流量计、处置记录 | process_id; lot_id; stream_id; stream_role; opening_stock; input_mass; output_mass; closing_stock; moisture_or_carrier_basis; destination | 在一个所声明质量基准上核对每股物料流的校准测量 | kg | 每批或连续生产周期 | 覆盖正常运行变化的代表性时期 | 所有纳入的生产线和班次 | 归一化到产品产出前按过程和批次/周期计算质量平衡 | 仪器校准、批次签署、罐容换算表、核对记录 |
-| `cp_utilities_and_media` | `oil_recovery_and_separation` | 电力、燃料、蒸汽、热、冷却、水和加工介质 | 分表、公用工程表、批次领用、发票对账 | process_id; lot_or_period; utility_or_medium; opening_reading; closing_reading; quantity; unit; shared_load_basis; operating_hours; production_mass | 优先采用过程分表；否则用有文件支持的工程驱动因素分配共享用量并与发票总量核对 | 记录的物理单位 | 每批/周期，或至少按月并匹配产量 | 与生产数据相同的时期 | 所有纳入设备和共享服务 | 扣除实测非生产用量、分配共享用量、透明换算单位并归一化到实际产品质量 | 仪表校准、发票、锅炉日志、工程分配依据、完整性核对 |
-| `cp_refining_inputs` | `refining_and_purification` | 精炼助剂和添加剂 | 配方、物料领用、采购和库存记录 | lot_id; substance_name; function; concentration; issued_quantity; returned_quantity; stock_change; unit; supplier; recovery_or_destination | 按具名物质记录每个精炼序列的净消耗量 | kg、L 或记录单位 | 每精炼批次 | 参考期内所有精炼批次 | 所有纳入的精炼线 | 净领用等于领用减退回再加可归属库存变化；归一化到已接收精炼油 | 批准配方、批次记录、库存核对、供应商身份 |
-| `cp_emissions_and_discharges` | `oil_recovery_and_separation` | 直接空气和水体排放 | 连续监测、定期检测、排放流量计、实验室分析、燃料计算 | process_id; source_id; substance; concentration; flow; duration; quantity; method; detection_limit; discharge_destination | 使用场址许可证或公认测量/计算方法，并保留未检出值处理 | kg、kg/m3、m3 或方法单位 | 按许可证要求且足以代表参考期 | 同一生产时期，并识别偶发事件 | 所有可归属烟囱、排气口和排放点 | 必要时由浓度和流量计算物质负荷，映射至生产并归一化到参考产品 | 实验室资质、方法引用、校准、许可证报告、不确定性和检出限记录 |
-| `cp_product_mass_and_quality` | `storage_packaging_and_dispatch` | 已接收油/馏分质量和 CXS 符合性证据 | 罐/秤记录、分析证书、放行记录 | lot_id; product_mass; species_or_taxon; anatomical_source; liver_exclusion_confirmation; named_or_unnamed_oil; processing_state; applicable_cxs_section; test_result; test_unit; analytical_method; acceptance_status | 测量放行质量并保留所声明 CXS 329-2017 产品类型所需的检验结果 | kg 和方法特定单位 | 每个放行批次 | 参考期内所有批次 | 范围内每个产品等级和生产线 | 仅汇总已放行合格质量；将不合格质量保留为单独产出 | 校准质量记录、监管链、认可或受控实验室报告、质量放行签字 |
-| `cp_storage_packaging_dispatch` | `storage_packaging_and_dispatch` | 储存投入、包装、出厂和损失 | 罐日志、物料清单、物料领用、发运单、清洗记录 | lot_id; opening_stock; received_mass; dispatched_mass; closing_stock; loss_mass; electricity; inert_gas; additive; packaging_material; packaging_mass; cleaning_material; waste_destination | 核对储存库存，并为所声明市场状态记录实际包装和防护投入 | kg、kWh、m3 或记录单位 | 每批并按月核对 | 与产品产出相同的时期 | 范围内所有储罐、灌装线和包装规格 | 核对期初加接收量与出厂加期末库存及损失；将投入归一化到净产品质量 | 储罐校准、BOM 版本、发运记录、库存核对、废物转移记录 |
+| `cp_material_receipt_identity` | `material_receipt_and_segregation` | 接收和拒收物料身份 | 接收日志、供应商声明、追溯记录、地磅记录 | lot_id; supplier; fish_scientific_name_or_taxon; common_name; wild_or_farmed; anatomical_part_or_stream; liver_exclusion_evidence; incoming_state; gross_mass; tare_mass; accepted_mass; rejected_mass; rejection_reason; destination | 对照实物批次核验文件身份，记录质量并保留明确的鱼肝排除证据。按批次汇总接收和拒收质量；保留限定信息前不得合并批次 | kg 加文本限定信息 | 每批 | 参考期内所有批次 | 服务于本数据集的所有供应来源和接收点 | 每 1 kg 参考流 | 签署/受控接收记录、供应商规格、追溯证明、秤校准、隔离记录 |
+| `cp_process_mass_balance` | `oil_recovery_and_separation` | 过程进料、产品、共产品、废物和库存变化 | 批次表、罐计量、秤记录、流量计、处置记录 | process_id; lot_id; stream_id; stream_role; opening_stock; input_mass; output_mass; closing_stock; moisture_or_carrier_basis; destination | 在一个所声明质量基准上核对每股物料流的校准测量。归一化到产品产出前按过程和批次/周期计算质量平衡 | kg | 每批或连续生产周期 | 覆盖正常运行变化的代表性时期 | 所有纳入的生产线和班次 | 每 1 kg 参考流 | 仪器校准、批次签署、罐容换算表、核对记录 |
+| `cp_utilities_and_media` | `oil_recovery_and_separation` | 电力、燃料、蒸汽、热、冷却、水和加工介质 | 分表、公用工程表、批次领用、发票对账 | process_id; lot_or_period; utility_or_medium; opening_reading; closing_reading; quantity; unit; shared_load_basis; operating_hours; production_mass | 优先采用过程分表；否则用有文件支持的工程驱动因素分配共享用量并与发票总量核对。扣除实测非生产用量、分配共享用量、透明换算单位并归一化到实际产品质量 | 记录的物理单位 | 每批/周期，或至少按月并匹配产量 | 与生产数据相同的时期 | 所有纳入设备和共享服务 | 每 1 kg 参考流 | 仪表校准、发票、锅炉日志、工程分配依据、完整性核对 |
+| `cp_refining_inputs` | `refining_and_purification` | 精炼助剂和添加剂 | 配方、物料领用、采购和库存记录 | lot_id; substance_name; function; concentration; issued_quantity; returned_quantity; stock_change; unit; supplier; recovery_or_destination | 按具名物质记录每个精炼序列的净消耗量。净领用等于领用减退回再加可归属库存变化；归一化到已接收精炼油 | kg、L 或记录单位 | 每精炼批次 | 参考期内所有精炼批次 | 所有纳入的精炼线 | 每 1 kg 参考流 | 批准配方、批次记录、库存核对、供应商身份 |
+| `cp_emissions_and_discharges` | `oil_recovery_and_separation` | 直接空气和水体排放 | 连续监测、定期检测、排放流量计、实验室分析、燃料计算 | process_id; source_id; substance; concentration; flow; duration; quantity; method; detection_limit; discharge_destination | 使用场址许可证或公认测量/计算方法，并保留未检出值处理。必要时由浓度和流量计算物质负荷，映射至生产并归一化到参考产品 | kg、kg/m3、m3 或方法单位 | 按许可证要求且足以代表参考期 | 同一生产时期，并识别偶发事件 | 所有可归属烟囱、排气口和排放点 | 每 1 kg 参考流 | 实验室资质、方法引用、校准、许可证报告、不确定性和检出限记录 |
+| `cp_product_mass_and_quality` | `storage_packaging_and_dispatch` | 已接收油/馏分质量和 CXS 符合性证据 | 罐/秤记录、分析证书、放行记录 | lot_id; product_mass; species_or_taxon; anatomical_source; liver_exclusion_confirmation; named_or_unnamed_oil; processing_state; applicable_cxs_section; test_result; test_unit; analytical_method; acceptance_status | 测量放行质量并保留所声明 CXS 329-2017 产品类型所需的检验结果。仅汇总已放行合格质量；将不合格质量保留为单独产出 | kg 和方法特定单位 | 每个放行批次 | 参考期内所有批次 | 范围内每个产品等级和生产线 | 每 1 kg 参考流 | 校准质量记录、监管链、认可或受控实验室报告、质量放行签字 |
+| `cp_storage_packaging_dispatch` | `storage_packaging_and_dispatch` | 储存投入、包装、出厂和损失 | 罐日志、物料清单、物料领用、发运单、清洗记录 | lot_id; opening_stock; received_mass; dispatched_mass; closing_stock; loss_mass; electricity; inert_gas; additive; packaging_material; packaging_mass; cleaning_material; waste_destination | 核对储存库存，并为所声明市场状态记录实际包装和防护投入。核对期初加接收量与出厂加期末库存及损失；将投入归一化到净产品质量 | kg、kWh、m3 或记录单位 | 每批并按月核对 | 与产品产出相同的时期 | 范围内所有储罐、灌装线和包装规格 | 每 1 kg 参考流 | 储罐校准、BOM 版本、发运记录、库存核对、废物转移记录 |
 
 当精炼、分提或其他过程存在重要直接排放时，为该过程使用相同字段和方法要求实例化 `cp_emissions_and_discharges`。当回收以外的过程需要过程特定质量平衡时，使用适用的 `process_id` 实例化 `cp_process_mass_balance`；不得合并时期或产品等级不匹配的数据。
 
@@ -595,6 +641,7 @@ sync_with: pcr.en-US.md
 | `calc_emission_load` | 实测排放 | 物质负荷 = 实测浓度 × 实测排放体积，并进行单位换算及记录未检出值处理；有直接质量测量时优先使用 | 浓度；体积或流量和时长；检出限处理 | 每时期及每 kg 参考产品的 kg 物质 | eu-pef-2021 |
 | `calc_allocation_factor` | 无法避免的分配 | factor_i = 所选物理因果量_i / 总量，或在有文件支持的后备方案中采用经济价值_i / 总价值；对所有联合归属的前景流一致应用同一基准 | 共产品数量或价值；分配基准；参考期 | 各产出的分配因子 | eu-pef-2021 |
 | `calc_liver_exclusion_balance` | 接收和产品追溯 | 接收的含鱼肝投入应为零；任何检出或声明的鱼肝物料均记录为拒收/不合格，并使受影响产品批次不适用于本 PCR | 接收身份记录；隔离记录；拒收质量；产品谱系 | 通过/失败及被拒含鱼肝物料 kg 数 | unsd-cpc-3-0-2025; codex-cxs-329-2017 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

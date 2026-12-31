@@ -102,7 +102,7 @@ Record the delivered component set used to build the declared mechanical or elec
 - Amount rule: Supplier or receiving mass consumed, including components incorporated in accepted watches and attributable rejects, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted packaged watch
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -117,7 +117,7 @@ Record the case, back, bezel, cover or crystal, crown, seals, and other case com
 - Amount rule: Receiving or bill-of-material mass consumed for the declared case configuration, including attributable rejects, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -132,7 +132,7 @@ Include only when the accepted watch is supplied with a metal band. Record one f
 - Amount rule: Mass of metal bands consumed, including attributable rejects, normalized to accepted watches fitted with this band type
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch fitted with a metal band
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -147,7 +147,7 @@ Include only when the accepted watch is supplied with a leather strap. Keep leat
 - Amount rule: Mass of leather straps consumed, including attributable rejects, normalized to accepted watches fitted with this strap type
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch fitted with a leather strap
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -162,7 +162,7 @@ Include only when the accepted watch is supplied with an elastomer or resin stra
 - Amount rule: Mass of elastomer straps consumed, including attributable rejects, normalized to accepted watches fitted with this strap type
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch fitted with an elastomer strap
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -177,7 +177,7 @@ Include only for a battery-powered watch when a button cell crosses the assembly
 - Amount rule: Count of button cells issued to assembly, less verified returns to stock, normalized to accepted battery-powered watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one accepted packaged battery-powered watch receiving a separate cell
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -192,7 +192,7 @@ Include when isopropanol is consumed for component or case cleaning. Purity, wat
 - Amount rule: Opening inventory plus receipts minus closing inventory, verified returns, and recovered reusable solvent, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted packaged watch when isopropanol cleaning is used
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_records`
@@ -207,7 +207,7 @@ Record electricity consumed by assembly benches, automated equipment, cleaning, 
 - Amount rule: Metered electricity for included operations plus a documented allocation of shared directly supporting loads, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted packaged watch
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_metering`
@@ -222,7 +222,7 @@ Include net make-up water when cleaning or water-resistance testing causes water
 - Amount rule: Metered or tank-balanced net process-water input for included cleaning and wet-testing operations, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted packaged watch when wet cleaning or testing is used
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_metering`
@@ -237,7 +237,7 @@ Record the paper or paperboard presentation box supplied with the retail unit. D
 - Amount rule: Net receiving mass of paper boxes issued to accepted retail units plus attributable rejects, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch supplied with a paper box
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -252,7 +252,7 @@ Record the printed paper instruction, warranty, or compliance insert included in
 - Amount rule: Net mass of printed paper inserts issued to accepted retail units plus attributable rejects, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one accepted packaged watch containing a printed insert
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom`
@@ -270,12 +270,14 @@ Record the printed paper instruction, warranty, or compliance insert included in
 
 This is the declared reference product after functional testing, quality release, and retail-unit packaging. The Tiangong product-flow UUID remains unresolved; the item-count property and reference unit are confirmed.
 
+Output measurement — Count of accepted, released, retail-unit packaged watches.
+
 - Selected flow: Watches (Tiangong UUID unresolved)
 - Flow property / unit: Number of items / Item(s)
-- Amount rule: Count of accepted, released, retail-unit packaged watches
+- Amount rule: 1 Item(s)
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one accepted packaged watch
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_rejects`
@@ -292,7 +294,7 @@ Record rejected assembled watches that leave the foreground system for treatment
 - Amount rule: Measured mass of rejected assembled watches leaving for treatment, excluding units returned to successful internal rework
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted packaged watch
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_rejects`
@@ -307,7 +309,7 @@ Include when spent isopropanol solution leaves the site for treatment or recover
 - Amount rule: Measured mass dispatched off-site as spent isopropanol solution, normalized to accepted watches
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one accepted packaged watch when isopropanol cleaning is used
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_records`
@@ -328,16 +330,18 @@ Direct emissions to air, water, or soil are not represented by umbrella rows. A 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+Divide the attributable total by the number of accepted units of the same declared configuration. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `watch_final_assembly` | movement, case, band or strap, and button-cell inputs | approved bill of materials; receiving and issue records; supplier specifications; reject records | component identity; material; supplier; lot; opening and closing stock; receipts; returns; issued mass or count; reject mass or count; product variant | Reconcile approved BOM to lot-level warehouse issues and physical or supplier-declared mass; separate mutually exclusive strap and power routes | kg and Item(s) | Each production lot with monthly reconciliation | Representative continuous 12-month period or complete shorter campaign disclosed | All lines and subcontracted steps controlled by the reporting assembly site | Net issued quantity plus attributable rejected quantity divided by accepted watches of the matching variant | Approved BOM revision, calibrated balance records, warehouse reconciliation, supplier specifications, and variance investigation |
-| `cp_solvent_records` | `watch_final_assembly` | isopropanol input and spent-solution output | purchase, inventory, recovery, and waste consignment records | opening stock; receipts; closing stock; returned or recovered solvent; spent-solution mass; purity; water content; destination | Monthly solvent mass balance reconciled to cleaning operation records and waste dispatches | kg | Monthly and each waste dispatch | Same period as accepted-watch output | All included cleaning stations and on-site solvent recovery | Net consumed input and off-site waste mass divided by accepted watches; unexplained balance disclosed | Calibrated stock measurement, purchase invoices, recovery logs, waste manifests, and mass-balance closure |
-| `cp_electricity_metering` | `watch_final_assembly` | assembly, testing, cleaning, packaging, and supporting electricity | revenue meter, submeter, and equipment runtime records | meter start and end; multiplier; equipment runtime; rated or measured load; production downtime; accepted watch count; grid contract | Prefer submeters; reconcile included submeters and allocated supporting loads to the facility meter | kWh and MJ | Continuous or shift readings with monthly reconciliation | Representative continuous 12-month period or complete shorter campaign disclosed | Included production lines and directly supporting facility loads | Net included kWh converted to MJ and divided by accepted watches; residual shared load allocated by disclosed physical driver | Meter calibration, utility invoices, reconciliation, driver records, and documented conversion |
-| `cp_water_metering` | `watch_final_assembly` | cleaning and wet-test process water | water meter, tank balance, batch log, and discharge record | make-up water; drain volume or mass; recirculation inventory change; batch count; accepted watch count; reference conditions | Meter net make-up where possible; otherwise perform a documented tank balance without repeatedly counting recirculation | kg or m3 with conversion | Each batch or monthly meter reconciliation | Same period as accepted-watch output | Included cleaning and water-resistance test systems | Net boundary-crossing water mass divided by accepted watches | Meter calibration, tank dimensions, density assumption, leak checks, and reconciliation |
-| `cp_packaging_bom` | `watch_final_assembly` | paper box and printed paper insert | packaging BOM; receiving and issue records; supplier mass specifications | packaging item identity; material; mass per item; issued count; returned count; rejected count; accepted watch count | Reconcile packaging BOM and issues to accepted retail units; record each additional non-paper component separately | kg and Item(s) | Each packaging specification and monthly reconciliation | Same period as accepted-watch output | All retail-unit packaging applied at the reporting site | Net packaging mass issued plus attributable rejects divided by accepted watches using that configuration | Approved packaging specification, calibrated sample weighing, issue records, and reconciliation |
-| `cp_output_and_rejects` | `watch_final_assembly` | accepted finished watches and rejected assembled watches | quality-release, production, rework, and waste records | product model; movement route; material configuration; packaged accepted count; rejected count and mass; rework entry and release; waste destination | Reconcile final quality release to packaging and dispatch records; track rework until accepted output or waste exit | Item(s) and kg | Each lot with monthly reconciliation | Same period as all input protocols | All included final assembly and quality-release lines | Accepted count is the denominator; only rejects leaving the system are waste outputs | Signed release records, test logs, rework genealogy, calibrated reject weighing, and dispatch manifests |
+| `cp_component_bom` | `watch_final_assembly` | movement, case, band or strap, and button-cell inputs | approved bill of materials; receiving and issue records; supplier specifications; reject records | component identity; material; supplier; lot; opening and closing stock; receipts; returns; issued mass or count; reject mass or count; product variant | Reconcile approved BOM to lot-level warehouse issues and physical or supplier-declared mass; separate mutually exclusive strap and power routes. Net issued quantity plus attributable rejected quantity divided by accepted watches of the matching variant | kg and Item(s) | Each production lot with monthly reconciliation | Representative continuous 12-month period or complete shorter campaign disclosed | All lines and subcontracted steps controlled by the reporting assembly site | per reference flow | Approved BOM revision, calibrated balance records, warehouse reconciliation, supplier specifications, and variance investigation |
+| `cp_solvent_records` | `watch_final_assembly` | isopropanol input and spent-solution output | purchase, inventory, recovery, and waste consignment records | opening stock; receipts; closing stock; returned or recovered solvent; spent-solution mass; purity; water content; destination | Monthly solvent mass balance reconciled to cleaning operation records and waste dispatches. Net consumed input and off-site waste mass divided by accepted watches; unexplained balance disclosed | kg | Monthly and each waste dispatch | Same period as accepted-watch output | All included cleaning stations and on-site solvent recovery | per reference flow | Calibrated stock measurement, purchase invoices, recovery logs, waste manifests, and mass-balance closure |
+| `cp_electricity_metering` | `watch_final_assembly` | assembly, testing, cleaning, packaging, and supporting electricity | revenue meter, submeter, and equipment runtime records | meter start and end; multiplier; equipment runtime; rated or measured load; production downtime; accepted watch count; grid contract | Prefer submeters; reconcile included submeters and allocated supporting loads to the facility meter. Net included kWh converted to MJ and divided by accepted watches; residual shared load allocated by disclosed physical driver | kWh and MJ | Continuous or shift readings with monthly reconciliation | Representative continuous 12-month period or complete shorter campaign disclosed | Included production lines and directly supporting facility loads | per reference flow | Meter calibration, utility invoices, reconciliation, driver records, and documented conversion |
+| `cp_water_metering` | `watch_final_assembly` | cleaning and wet-test process water | water meter, tank balance, batch log, and discharge record | make-up water; drain volume or mass; recirculation inventory change; batch count; accepted watch count; reference conditions | Meter net make-up where possible; otherwise perform a documented tank balance without repeatedly counting recirculation. Net boundary-crossing water mass divided by accepted watches | kg or m3 with conversion | Each batch or monthly meter reconciliation | Same period as accepted-watch output | Included cleaning and water-resistance test systems | per reference flow | Meter calibration, tank dimensions, density assumption, leak checks, and reconciliation |
+| `cp_packaging_bom` | `watch_final_assembly` | paper box and printed paper insert | packaging BOM; receiving and issue records; supplier mass specifications | packaging item identity; material; mass per item; issued count; returned count; rejected count; accepted watch count | Reconcile packaging BOM and issues to accepted retail units; record each additional non-paper component separately. Net packaging mass issued plus attributable rejects divided by accepted watches using that configuration | kg and Item(s) | Each packaging specification and monthly reconciliation | Same period as accepted-watch output | All retail-unit packaging applied at the reporting site | per reference flow | Approved packaging specification, calibrated sample weighing, issue records, and reconciliation |
+| `cp_output_and_rejects` | `watch_final_assembly` | accepted finished watches and rejected assembled watches | quality-release, production, rework, and waste records | product model; movement route; material configuration; packaged accepted count; rejected count and mass; rework entry and release; waste destination | Reconcile final quality release to packaging and dispatch records; track rework until accepted output or waste exit. Accepted count is the denominator; only rejects leaving the system are waste outputs | Item(s) and kg | Each lot with monthly reconciliation | Same period as all input protocols | All included final assembly and quality-release lines | per reference flow | Signed release records, test logs, rework genealogy, calibrated reject weighing, and dispatch manifests |
 
 ### Calculation Rules
 

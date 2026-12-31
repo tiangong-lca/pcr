@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 按接收状态净质量计 1 kg 糖蜜 |
 | How well | 符合生产者声明的等级和规格，并声明生产路线、预期用途/等级、干物质或可溶性固形物、水分、总糖或蔗糖基准以及任何适用的质量或污染物要求 |
 | How long or cycle | 在生产厂门交付的一个合格生产批次；不指定使用寿命 |
-| reference_flow_link | reference_molasses |
+| reference_flow_link | `reference_molasses` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 糖蜜 `dcc60867-03df-4ea1-be73-6d88987911bd` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -102,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量净接收质量，并与库存变化和生产记录核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：分配后每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feedstock_receipts`
@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购、领用或仪表记录，并扣除库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_water_inputs`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与纳入操作相连的计量或计算净公用工程用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -154,13 +154,15 @@ sync_with: pcr.en-US.md
 
 记录作为内部中间流转入结晶过程的澄清汁、浓汁、标准糖液或精炼糖液。
 
+原始记录基准　每单位转入 `crystallization_separation` 的过程输出。
+
 - 选定流：路线特定已准备糖液；内部中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，或根据体积、实测密度和温度计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每单位转入 `crystallization_separation` 的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_process_outputs`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -169,13 +171,15 @@ sync_with: pcr.en-US.md
 
 甘蔗渣、甜菜粕、滤泥、回收土石及其他输出具有已记录的有益用途或市场价值时记为产品流，否则记为废物。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：路线特定共产品流；发布前选择 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按共产品和去向计量净输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -186,13 +190,15 @@ sync_with: pcr.en-US.md
 
 按处理去向记录无价值的土、杂物、澄清泥、废净化介质、废水及其他残余物，不得在产品输出中直接净额扣除。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：路线特定废物和废水流；发布前选择 Tiangong 废物流
 - 流属性/单位：按计量采用 Mass / kg 或 Volume / m3
 - 数量规则：按废物类型和去向计量产生量或转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastes_and_emissions`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -203,13 +209,15 @@ sync_with: pcr.en-US.md
 
 记录前景边界内燃料燃烧、石灰制备或石灰窑、碳酸饱充、物料装卸及废水处理的实测或因子计算直接排放。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：污染物特定基本流；发布前选择 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或根据采集的活动数据和有引用的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_emissions`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -224,13 +232,15 @@ sync_with: pcr.en-US.md
 
 记录进入蒸发或真空煮糖结晶的内部糖液，不增加第二份上游负荷。
 
+原始记录基准　每个过程输出生产期。
+
 - 选定流：路线特定已准备糖液；内部中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：等于从 `liquor_preparation` 核对后的转移量，仅按有记录的库存变化调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每个过程输出生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_process_outputs`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -244,7 +254,7 @@ sync_with: pcr.en-US.md
 - 数量规则：内部回收后的计量、领用或计算净用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配后每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -266,13 +276,15 @@ sync_with: pcr.en-US.md
 
 记录所声明最后结晶或精炼回收步骤后剩余并转入糖蜜调理的母液。
 
+原始记录基准　每单位转入 `molasses_finishing_storage` 的过程输出。
+
 - 选定流：糖蜜 `dcc60867-03df-4ea1-be73-6d88987911bd`，作为内部中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量，并与罐存变化核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位转入 `molasses_finishing_storage` 的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -281,13 +293,15 @@ sync_with: pcr.en-US.md
 
 分别记录结晶糖和共享过程中其他所有有价值输出，因为分配需要其数量和价值。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：等级特定糖及回收产品流；发布前选择 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：按等级计量净输出质量，不含内部循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; ghg-protocol-product-standard-2011
@@ -298,13 +312,15 @@ sync_with: pcr.en-US.md
 
 按去向记录未循环的洗涤水、清洗废水、废助剂、泄漏物及其他无价值残余物。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：路线特定废物和废水流；发布前选择 Tiangong 废物流
 - 流属性/单位：按计量采用 Mass / kg 或 Volume / m3
 - 数量规则：扣除有记录内部回流后的计量产生量或转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastes_and_emissions`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997; eu-jrc-fdm-bref-2019
@@ -315,13 +331,15 @@ sync_with: pcr.en-US.md
 
 记录蒸发器、锅炉或其他直接运行能源设备、冷却系统和废水处理产生且未分配给其他纳入过程的直接排放。
 
+原始记录基准　分配前每个报告生产期。
+
 - 选定流：污染物特定基本流；发布前选择 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测排放，或根据采集的活动数据和有引用的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：分配前每个报告生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_emissions`
 - 来源：us-epa-ap42-cane-sugar-1997; us-epa-ap42-beet-sugar-1997
@@ -336,13 +354,15 @@ sync_with: pcr.en-US.md
 
 记录从离心分离内部转入的糖蜜，并与调理罐库存核对。
 
+原始记录基准　每个调理生产期。
+
 - 选定流：糖蜜 `dcc60867-03df-4ea1-be73-6d88987911bd`，作为内部中间流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：等于 `crystallization_separation` 核对后的输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个调理生产期
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_quality_dispatch`
 - 来源：eu-jrc-fdm-bref-2019
@@ -356,7 +376,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于糖蜜调理和发运的计量或领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_quality_dispatch`
@@ -378,12 +398,14 @@ sync_with: pcr.en-US.md
 
 这是储存和发运状态准备后质量放行的合格参考产品。
 
+产出计量　按接收状态计量的 1 kg 糖蜜固定参考量。
+
 - 选定流：糖蜜 `dcc60867-03df-4ea1-be73-6d88987911bd`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按接收状态计量的 1 kg 糖蜜固定参考量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考糖蜜
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -398,7 +420,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和去向计量数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_quality_dispatch`
@@ -415,7 +437,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测释放，或根据采集的活动数据和有引用的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格糖蜜发运量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_emissions`
@@ -437,12 +459,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_receipts` | `liquor_preparation` | 接收原料 | 地磅、接收、库存和质量记录 | 日期；供应商/来源；路线；毛重、皮重和净重；水分或固形物；批次；期初和期末库存 | 校准地磅或核对后的质量流量计，并进行实验室质量采样 | kg 和所声明质量单位 | 每次接收及每个库存期间 | 完整报告生产期，通常至少 12 个代表月或一个完整季节性生产期 | 数据集内所有设施 | 按路线和批次汇总接收量加期初库存减期末库存 | 校准、磅单、库存核对、采样方法及缺失记录日志 |
-| `cp_material_and_water_inputs` | `liquor_preparation` | 水和工艺投入 | 采购、领用、储罐和仪表记录 | 材料身份；数量；浓度；补充新水；循环水；库存变化；过程去向 | 校准仪表、发票、库存领用或储罐核对 | kg、m3 和浓度单位 | 每笔交易或连续仪表累计 | 与产品输出相同期间 | 所有纳入操作 | 按材料计算外部净输入；内部循环单独报告 | 仪表校准、发票/领用记录、浓度证书及核对 |
-| `cp_energy_and_utilities` | `liquor_preparation`; `crystallization_separation` | 电力、燃料、蒸汽、热、冷却和压缩空气 | 仪表、燃料、锅炉、热电联产和公用工程平衡记录 | 载体；数量；单位；仪表边界；自产；输入；外供；冷凝水回流；分配仪表 | 校准仪表，或根据采集的燃料和公用工程记录形成工程平衡 | 适用时为 kWh、MJ、kg 蒸汽、kg 或 m3 燃料 | 连续或每个账单/生产期间 | 与产品输出相同期间 | 所有纳入公用工程系统和用能操作 | 总产出与输入减外供和有记录回流；仅分配剩余共享用量 | 仪表图、校准、发票、燃料属性、锅炉/热电联产平衡及缺口处理 |
-| `cp_process_outputs` | `liquor_preparation`; `crystallization_separation` | 内部转移、糖蜜、糖和共产品 | 质量仪表、储罐、地磅、生产和库存记录 | 产品身份；等级；质量或体积；密度；温度；期初/期末库存；去向；内部回流 | 校准质量计量，或使用密度的体积换算并进行库存核对 | kg；m3；kg/m3；°C | 每批次、转移或发运 | 完整报告生产期 | 所有纳入生产线和储罐 | 按产品和等级计算净输出；可销售输出不含内部循环 | 校准、批次/发运记录、密度方法、储罐核对及收率复核 |
-| `cp_wastes_and_emissions` | `liquor_preparation`; `crystallization_separation`; `molasses_finishing_storage` | 废物、废水和直接释放 | 废物转移、废水仪表、烟气测试、连续监测、实验室和活动记录 | 流身份；数量；浓度；去向；处理；活动量；因子；采样时间 | 优先直接测量；否则根据采集的活动量和有引用的因子计算 | kg、m3 及污染物特定单位 | 每次转移或监测期间 | 与产品输出相同期间并代表运行条件 | 每个纳入直接排放源和处理系统 | 实测负荷或活动量乘以有引用因子；处理转移和直接释放分开 | 交接记录、实验室方法、监测校准、因子引用及完整性检查 |
-| `cp_storage_quality_dispatch` | `molasses_finishing_storage` | 糖蜜质量、库存、损失、调理投入和发运 | 储罐、实验室、发运、包装和损失记录 | 批次；路线；等级；质量/体积；密度和温度；干物质/可溶性固形物；水分；糖基准；包装；不合格数量；去向 | 代表性采样和经验证实验室方法，加校准发运计量 | kg 和所声明分析单位 | 每批次或发运；按报告期盘点 | 与生产清单相同期间 | 所有糖蜜罐、调理线和发运点 | 合格净发运量加库存变化；不合格品和损失单独报告 | 采样计划、分析方法、证书、校准、放行授权及库存核对 |
+| `cp_feedstock_receipts` | `liquor_preparation` | 接收原料 | 地磅、接收、库存和质量记录 | 日期；供应商/来源；路线；毛重、皮重和净重；水分或固形物；批次；期初和期末库存 | 校准地磅或核对后的质量流量计，并进行实验室质量采样。按路线和批次汇总接收量加期初库存减期末库存 | kg 和所声明质量单位 | 每次接收及每个库存期间 | 完整报告生产期，通常至少 12 个代表月或一个完整季节性生产期 | 数据集内所有设施 | 每 1 kg 参考流 | 校准、磅单、库存核对、采样方法及缺失记录日志 |
+| `cp_material_and_water_inputs` | `liquor_preparation` | 水和工艺投入 | 采购、领用、储罐和仪表记录 | 材料身份；数量；浓度；补充新水；循环水；库存变化；过程去向 | 校准仪表、发票、库存领用或储罐核对。按材料计算外部净输入；内部循环单独报告 | kg、m3 和浓度单位 | 每笔交易或连续仪表累计 | 与产品输出相同期间 | 所有纳入操作 | 每 1 kg 参考流 | 仪表校准、发票/领用记录、浓度证书及核对 |
+| `cp_energy_and_utilities` | `liquor_preparation`; `crystallization_separation` | 电力、燃料、蒸汽、热、冷却和压缩空气 | 仪表、燃料、锅炉、热电联产和公用工程平衡记录 | 载体；数量；单位；仪表边界；自产；输入；外供；冷凝水回流；分配仪表 | 校准仪表，或根据采集的燃料和公用工程记录形成工程平衡。总产出与输入减外供和有记录回流；仅分配剩余共享用量 | 适用时为 kWh、MJ、kg 蒸汽、kg 或 m3 燃料 | 连续或每个账单/生产期间 | 与产品输出相同期间 | 所有纳入公用工程系统和用能操作 | 每 1 kg 参考流 | 仪表图、校准、发票、燃料属性、锅炉/热电联产平衡及缺口处理 |
+| `cp_process_outputs` | `liquor_preparation`; `crystallization_separation` | 内部转移、糖蜜、糖和共产品 | 质量仪表、储罐、地磅、生产和库存记录 | 产品身份；等级；质量或体积；密度；温度；期初/期末库存；去向；内部回流 | 校准质量计量，或使用密度的体积换算并进行库存核对。按产品和等级计算净输出；可销售输出不含内部循环 | kg；m3；kg/m3；°C | 每批次、转移或发运 | 完整报告生产期 | 所有纳入生产线和储罐 | 每 1 kg 参考流 | 校准、批次/发运记录、密度方法、储罐核对及收率复核 |
+| `cp_wastes_and_emissions` | `liquor_preparation`; `crystallization_separation`; `molasses_finishing_storage` | 废物、废水和直接释放 | 废物转移、废水仪表、烟气测试、连续监测、实验室和活动记录 | 流身份；数量；浓度；去向；处理；活动量；因子；采样时间 | 优先直接测量；否则根据采集的活动量和有引用的因子计算。实测负荷或活动量乘以有引用因子；处理转移和直接释放分开 | kg、m3 及污染物特定单位 | 每次转移或监测期间 | 与产品输出相同期间并代表运行条件 | 每个纳入直接排放源和处理系统 | 每 1 kg 参考流 | 交接记录、实验室方法、监测校准、因子引用及完整性检查 |
+| `cp_storage_quality_dispatch` | `molasses_finishing_storage` | 糖蜜质量、库存、损失、调理投入和发运 | 储罐、实验室、发运、包装和损失记录 | 批次；路线；等级；质量/体积；密度和温度；干物质/可溶性固形物；水分；糖基准；包装；不合格数量；去向 | 代表性采样和经验证实验室方法，加校准发运计量。合格净发运量加库存变化；不合格品和损失单独报告 | kg 和所声明分析单位 | 每批次或发运；按报告期盘点 | 与生产清单相同期间 | 所有糖蜜罐、调理线和发运点 | 每 1 kg 参考流 | 采样计划、分析方法、证书、校准、放行授权及库存核对 |
 | `cp_coproduct_values` | `crystallization_separation` | 经济分配输入 | 销售和转移定价记录 | 产品/等级；净数量；共享过程出口价格；币种；日期；折扣；下游成本调整 | 经审计销售台账或有记录的公平交易转移定价方法 | 货币/kg 和 kg | 每次销售或月均 | 与清单相同生产期或报告期 | 每个共享过程的所有有价值输出 | 按产品计算数量加权平均净出口价值；记录缺失或异常交易 | 台账摘录、价格基准、币种换算、平均方法及敏感性记录 |
 
 ### 计算规则
@@ -454,6 +476,7 @@ sync_with: pcr.en-US.md
 | `calc_dry_matter` | 糖蜜质量披露 | 干物质质量分数 = 实测干物质质量 / 按接收状态样品质量；除非方法证明等价，°Brix 单独保留 | 样品质量；分析结果；方法；基准 | 所声明干物质分数及基准 | eu-jrc-fdm-bref-2019 |
 | `calc_mass_balance` | 各纳入过程及全设施 | 在一致湿基和固形物基准上核对输入质量、产品输出、废物、直接质量释放、内部循环和库存变化；校验前定义并披露设施复核阈值 | 采集质量；质量/固形物结果；库存变化；循环记录 | 过程及设施平衡闭合与残差解释 |  |
 | `calc_allocated_inventory` | 共享多输出过程 | 糖蜜已分配负荷 = 糖蜜细分负荷 + 分配因子 × 剩余共享负荷；因子遵循所记录物理或经济规则，全部因子之和为 1 | 细分负荷；共享负荷；共产品数量及因果属性或出口价值 | 按流分配的糖蜜清单 | ghg-protocol-product-standard-2011 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

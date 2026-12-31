@@ -39,7 +39,7 @@ Every foreground data package shall declare product family, model or representat
 | How much | 1 kg of finished display device at factory gate, excluding packaging mass |
 | How well | Meets the declared model specification for product family, size, native resolution, luminance or light output, panel or projection technology, interfaces, power states, and included stand or mounting hardware |
 | How long or cycle | The declared expected service life in years and operating hours, with projector light-source life and replacement assumptions stated separately |
-| reference_flow_link | Product mass measured after final assembly and acceptance testing and before packaging; package, manuals, detached cables, and separately supplied accessories are separate inventory inputs unless physically integrated in the device |
+| reference_flow_link | `finished_adp_display` |
 
 | Field | Value |
 | --- | --- |
@@ -51,6 +51,8 @@ Every foreground data package shall declare product family, model or representat
 | Required qualifiers | product family: monitor or projector; principal ADP use evidence; model or weighted model set; device mass; diagonal panel size or projected-image size; native resolution; monitor luminance or projector light output; panel technology or imaging and light-source technology; electronics and power-supply configuration; enclosure and stand or mounting materials; test voltage and frequency; on, sleep, off, and networked-mode power where present; expected service life in years and operating hours; projector light-source life and replacement count; packaging materials and masses; production geography and reference year; included life-cycle stages |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete. The same record shall not substitute a television receiver, a non-ADP display, or a component-only flow for the verified CPC 47315 product flow.
+
+Product and gate — Product mass measured after final assembly and acceptance testing and before packaging; package, manuals, detached cables, and separately supplied accessories are separate inventory inputs unless physically integrated in the device
 
 ## 4. Measurement and Unit Rules
 
@@ -112,13 +114,15 @@ Distribution, use, maintenance, and end-of-life are conditional downstream stage
 
 For a monitor, record the complete direct-view panel subsystem, including panel, backlight or emissive display, driver electronics, glass, polarizers and films where supplied as a module. This row is not used for projectors.
 
+Source basis — per 1 kg accepted monitor output.
+
 - Selected flow: Select the technology- and supplier-specific Tiangong display-panel or module product flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or supplier-declared panel-subsystem mass consumed in accepted monitor output, adjusted for stock change and rejected assemblies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted monitor output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `epa-desktop-display-lca-2001`
@@ -127,13 +131,15 @@ For a monitor, record the complete direct-view panel subsystem, including panel,
 
 For a projector, record the optical engine, imaging device, projection optics, light source and driver, and associated cooling parts. Preserve lamp, LED, laser, or hybrid identity and replaceable-light-source status. This row is not used for monitors.
 
+Source basis — per 1 kg accepted projector output.
+
 - Selected flow: Select the technology- and supplier-specific Tiangong optical-engine, imaging-device, optics, and light-source product flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or supplier-declared subsystem mass consumed in accepted projector output, adjusted for stock change and rejected assemblies
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted projector output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `iec-61947-1-2002`; `iec-62471-5-2015`; `cheung-projector-lca-2018`
@@ -142,13 +148,15 @@ For a projector, record the optical engine, imaging device, projection optics, l
 
 Record main, control, interface, timing, sensor, wireless, and light-source driver boards and integrated electronic components by assembly and supplier.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select board-, component-, and supplier-specific Tiangong product flows
 - Flow property / unit: Mass / kg
 - Amount rule: Purchase and stock reconciliation or measured bill-of-material quantity allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `epa-desktop-display-lca-2001`; `cheung-projector-lca-2018`
@@ -157,13 +165,15 @@ Record main, control, interface, timing, sensor, wireless, and light-source driv
 
 Record internal or external power supply, transformers, cables, harnesses, connectors, and any detached cable included with the sold product. Detached accessories remain separate from finished-device reference mass.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select component- and supplier-specific Tiangong product flows
 - Flow property / unit: Mass / kg; Number of items / Item(s) where procurement is item-based
 - Amount rule: Measured bill of materials and purchase or stock reconciliation allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `epd-ies-pcr-2024-06`
@@ -172,13 +182,15 @@ Record internal or external power supply, transformers, cables, harnesses, conne
 
 Record plastics, steel, aluminium, glass, fasteners, stand or mounting hardware, heat sinks, fans, filters, and other structural or thermal-management parts by material and recycled-content claim.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select material- and component-specific Tiangong product flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured component mass and bill of materials allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_component_receipts`
 - Sources: `epa-desktop-display-lca-2001`; `eu-electronic-displays-2019-2021`
@@ -187,13 +199,15 @@ Record plastics, steel, aluminium, glass, fasteners, stand or mounting hardware,
 
 Record adhesives, solder, cleaning agents, protective films, compressed air, water, electricity, fuels, and other materials or utilities consumed during final integration.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select substance-, carrier-, voltage-, and geography-specific Tiangong product flows
 - Flow property / unit: Mass / kg; Volume / m3; Energy / kWh or MJ
 - Amount rule: Metered or purchase-and-stock-reconciled use allocated by the documented production line rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_utilities`
 - Sources: `epd-ies-pcr-2024-06`
@@ -210,13 +224,15 @@ Record adhesives, solder, cleaning agents, protective films, compressed air, wat
 
 Record assembled monitor or projector mass before acceptance testing, preserving technology family and model.
 
+Source basis — per accepted devices needed for 1 kg final output.
+
 - Selected flow: Internal intermediate assembled-device flow; select a specific Tiangong flow when available
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of assembled devices transferred to testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per accepted devices needed for 1 kg final output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_scrap_mass_balance`
 
@@ -226,13 +242,15 @@ Record assembled monitor or projector mass before acceptance testing, preserving
 
 Record damaged panels or optics, rejected boards, structural offcuts, consumable residues, and other assembly wastes separately by material and treatment route.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select material- and treatment-specific Tiangong waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured waste plus reconciled component rejects minus documented returns to supplier
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_scrap_mass_balance`
 - Sources: `epd-ies-pcr-2024-06`
@@ -243,13 +261,15 @@ Record damaged panels or optics, rejected boards, structural offcuts, consumable
 
 Record substance- and compartment-specific releases from soldering, cleaning, coating, adhesive curing, fuel combustion, and other on-site assembly operations when they cross the environment boundary.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select substance- and compartment-specific Tiangong elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculation from collected activity data and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manufacturing_emissions`
 
@@ -263,13 +283,15 @@ Record substance- and compartment-specific releases from soldering, cleaning, co
 
 Record the internal transfer of assembled devices without duplicating assembly burdens.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Internal intermediate assembled-device flow
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass transferred to testing, reconciled to accepted output and test rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_scrap_mass_balance`
 
@@ -277,13 +299,15 @@ Record the internal transfer of assembled devices without duplicating assembly b
 
 Record metered electricity used for firmware loading, warm-up, calibration, burn-in when applied, functional tests, and on, sleep, off, and networked-mode power measurements.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select voltage-, supplier-, and geography-specific Tiangong electricity flow
 - Flow property / unit: Energy / kWh
 - Amount rule: Test-station metered electricity divided by accepted device mass, with failed and retested units retained in the numerator
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_performance_test`
 - Sources: `energy-star-displays-v8-2021`; `eu-electronic-displays-2019-2021`; `iec-61947-1-2002`
@@ -300,13 +324,15 @@ Record metered electricity used for firmware loading, warm-up, calibration, burn
 
 Record conforming devices that pass declared visual, interface, safety, calibration, and power tests.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Monitors and projectors, principally used in an automatic data processing system `0f14f2f1-768f-44cd-b5d7-b81ecbe1a9b8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured accepted-device mass transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_power_performance_test`
 
@@ -316,13 +342,15 @@ Record conforming devices that pass declared visual, interface, safety, calibrat
 
 Record rejected units, replaced boards, panels, optics, light sources, cables, and other parts by disposition: rework, supplier return, reuse, recycling, or waste treatment.
 
+Source basis — per 1 kg accepted device output.
+
 - Selected flow: Select material- and treatment-specific Tiangong waste or product flows
 - Flow property / unit: Mass / kg; Number of items / Item(s)
 - Amount rule: Test-system reject and rework records reconciled to physical scrap and returned parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_power_performance_test`
 
@@ -343,7 +371,7 @@ Record accepted device mass transferred from test without adding packaging to th
 - Amount rule: Measured accepted-device mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -357,7 +385,7 @@ Record corrugated board, moulded fibre, plastics, foams, films, bags, pallets, l
 - Amount rule: Measured packaging bill of materials divided by packaged accepted-device mass; reusable items divided by verified reuse count
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted device output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -372,7 +400,7 @@ Record electricity and fuels used for packaging equipment, internal handling, an
 - Amount rule: Metered or allocated packaging-line energy divided by dispatched accepted-device mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -389,12 +417,14 @@ Record electricity and fuels used for packaging equipment, internal handling, an
 
 Record exactly 1 kg of accepted monitor or projector, excluding packaging mass, with all required qualifiers attached.
 
+Output measurement — Fixed reference output of 1 kg.
+
 - Selected flow: Monitors and projectors, principally used in an automatic data processing system `0f14f2f1-768f-44cd-b5d7-b81ecbe1a9b8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed reference output of 1 kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg finished device at factory gate, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -409,7 +439,7 @@ Record packaging offcuts, damaged packs, labels, films, foams, pallets, and othe
 - Amount rule: Measured packaging waste divided by dispatched accepted-device mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted device output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -431,7 +461,7 @@ Calculate electricity separately for on, sleep, off, networked standby, and othe
 - Amount rule: Sum of measured power for each state multiplied by its declared lifetime hours, divided by 1,000 W per kW
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: lifetime service delivered by 1 kg of device
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_lifetime_profile`
@@ -446,7 +476,7 @@ Record replaced boards, power supplies, fans, filters, cables, projector lamps o
 - Amount rule: Observed maintenance records or declared scenario count multiplied by measured replacement-part quantity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: lifetime service delivered by 1 kg of device
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_lifetime_profile`
@@ -469,7 +499,7 @@ Record the declared service delivered by the monitor or projector over its state
 - Amount rule: Declared operating hours by technology family and performance configuration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: lifetime service delivered by 1 kg of device
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_lifetime_profile`
@@ -485,7 +515,7 @@ Record replaced parts and failed light sources by material and treatment route.
 - Amount rule: Maintenance and replacement records reconciled to installed replacement parts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: lifetime service delivered by 1 kg of device
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_use_lifetime_profile`
@@ -509,7 +539,7 @@ Record collection of the device, replaced parts, and packaging as separate waste
 - Amount rule: Device and packaging masses multiplied by documented collection and treatment shares, with reuse and refurbishment kept distinct from recycling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: 1 kg device at end of declared life plus its separately inventoried packaging and replacement parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
@@ -525,13 +555,15 @@ Record collection of the device, replaced parts, and packaging as separate waste
 
 Record verified reused devices, reusable components, and recovered material outputs without embedding an avoided-burden credit in the foreground quantity.
 
+Source basis — per 1 kg device entering end-of-life.
+
 - Selected flow: Select reuse- and material-specific Tiangong product flows
 - Flow property / unit: Mass / kg; Number of items / Item(s)
 - Amount rule: Measured treatment output or scenario-specific recovery yield applied to collected waste input
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg device entering end-of-life
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
 - Sources: `ec-pef-2021`; `epd-ies-pcr-2024-06`
@@ -542,13 +574,15 @@ Record verified reused devices, reusable components, and recovered material outp
 
 Record residues sent to further recycling, recovery, incineration, hazardous treatment, or landfill by material and route.
 
+Source basis — per 1 kg device entering end-of-life.
+
 - Selected flow: Select material- and treatment-specific Tiangong waste flows
 - Flow property / unit: Mass / kg
 - Amount rule: Treatment mass balance from measured outputs or a documented scenario
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg device entering end-of-life
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
 - Sources: `ec-pef-2021`; `epd-ies-pcr-2024-06`
@@ -559,13 +593,15 @@ Record residues sent to further recycling, recovery, incineration, hazardous tre
 
 Record substance- and compartment-specific direct emissions from end-of-life treatment when included in the selected treatment dataset boundary.
 
+Source basis — per 1 kg device entering end-of-life.
+
 - Selected flow: Select substance- and compartment-specific Tiangong elementary flows
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculation from collected treatment activity and documented factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Scenario-specific (`scenario_specific`)
-- Normalization basis: per 1 kg device entering end-of-life
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_end_of_life_scenario`
 
@@ -584,14 +620,14 @@ Record substance- and compartment-specific direct emissions from end-of-life tre
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_receipts` | `final_assembly` | Display or projection subsystem, electronics, power, enclosure, stand or mounting, thermal parts, cables, and accessories | Bill of materials, supplier specification, receipt, stock, and reject record | model_id; family; component_id; supplier; material; technology; quantity; unit_mass; opening_stock; purchases; closing_stock; rejects; returned_quantity; recycled_content | Approved BOM joined to measured component mass and inventory reconciliation | kg; Item(s) | Per model revision and production period | Same representative production period as the dataset | Every included manufacturing site and model | Calculate consumed quantity from opening stock plus receipts minus closing stock and documented returns; divide by accepted device mass | Approved BOM, calibrated scale record, supplier declaration, inventory reconciliation, and model-revision control |
-| `cp_manufacturing_utilities` | `final_assembly` | Assembly consumables and utilities | Meter, invoice, batch issue, and stock record | carrier_or_material; meter_id; opening_reading; closing_reading; purchase; opening_stock; closing_stock; batch; line_time; accepted_mass | Sub-metering preferred; otherwise documented line allocation | kg; m3; kWh; MJ | Per batch or monthly | At least one representative continuous production period, with seasonality disclosed | Every included manufacturing site | Net measured or reconciled consumption allocated by a causal line driver and divided by accepted device mass | Meter calibration, invoices, stock records, allocation worksheet, and completeness reconciliation |
-| `cp_output_scrap_mass_balance` | `final_assembly` | Assembled output, rejects, supplier returns, scrap, and inventory change | Scale, production, quality, rework, return, and waste-transfer record | input_mass; assembled_mass; accepted_mass; reject_mass; rework_mass; returned_mass; waste_mass; stock_change; treatment_route | Batch or period mass balance by technology family and model | kg | Per batch, reconciled monthly | Same production period as component and utility records | Every included site and line | Reconcile input components to assembled and accepted outputs, returns, wastes, and stock changes without double counting rework | Calibrated scales, production counts, quality logs, supplier-return records, waste tickets, and signed reconciliation |
-| `cp_manufacturing_emissions` | `final_assembly` | Direct emissions | Stack, wastewater, solvent, fuel, and abatement record | substance; compartment; measured_concentration; flow_rate; duration; fuel_quantity; factor; capture_efficiency | Direct measurement preferred; otherwise calculation from collected activity data and cited factor | kg; m3; MJ | Per measurement campaign and reporting period | Representative production period | Every included emitting site | Calculate substance-specific release and allocate using the same causal driver as the associated operation | Laboratory report, monitor calibration, fuel record, factor reference, and abatement operation log |
-| `cp_power_performance_test` | `functional_test` | Device acceptance, performance, power states, test electricity, rework, and rejects | Test-station result and meter record | model_id; family; serial_or_batch; screen_or_image_size; native_resolution; luminance_or_light_output; panel_or_imaging_technology; light_source; voltage; frequency; signal; picture_mode; brightness; ABC_state; network_state; stabilization; on_W; sleep_W; off_W; networked_W; test_duration; station_kWh; pass_fail; rework | Apply the declared monitor or projector test method using calibrated instruments and retain raw measurements | inch or m; pixels; cd/m2 or lumen; V; Hz; W; h; kWh | Per representative model and test batch | Same model revision and production period as the dataset | Every included test site | Preserve unrounded readings; calculate test energy from meter difference and accepted mass; aggregate power results only within the same family and configuration | Test method and revision, calibration certificates, configuration record, raw meter file, pass/fail log, and representative-model justification |
-| `cp_packaging_records` | `packaging_dispatch` | Packaging materials, detached accessories, packaging energy, and waste | Packaging BOM, scale, purchase, reuse, meter, and waste record | material; component; recycled_content; unit_mass; quantity; reuse_count; detached_accessory; energy; dispatched_device_mass; waste_mass; treatment_route | Weigh representative packaging and reconcile purchases, dispatch, reuse, and waste | kg; Item(s); kWh; MJ | Per packaging configuration and monthly reconciliation | Same production period as dispatch output | Every included packaging site | Divide one-way packaging by dispatched device mass; divide reusable assets by verified reuse count; keep detached accessories separate | Approved packaging specification, calibrated scale, supplier statement, reuse log, meter or invoice, and waste ticket |
-| `cp_use_lifetime_profile` | `use_maintenance` | Power-state hours, service life, maintenance, and projector light-source replacement | Metered or verified test, fleet log, warranty, repair, and scenario record | family; model; geography; service_years; annual_hours_by_state; power_W_by_state; utilization; network_state; lifetime_hours; failure; part_id; replacement_count; light_source_rated_life; realized_life; repair_transport | Use representative field records when available; otherwise a declared scenario based on measured product power and documented lifetime assumptions | year; h; W; kWh; kg; Item(s) | Per model and scenario review | Declared service life | Declared market and use setting | Sum state power times hours; add maintenance and replacements; keep scenario alternatives separate | Power-test record, fleet or user log, warranty and repair data, product documentation, and scenario approval |
-| `cp_end_of_life_scenario` | `end_of_life` | Collection, reuse, refurbishment, recycling, recovery, disposal, and emissions | Treatment operator, official statistics, mass balance, and scenario record | geography; device_family; collected_mass; reused_mass; refurbished_mass; recovered_material; residue; treatment_route; direct_emission; reference_year | Prefer operator-specific measured data; otherwise use a documented geography- and technology-specific scenario | kg; Item(s) | Per scenario update | Reference year stated for scenario | Declared end-of-life geography | Apply mutually exclusive route shares to device, packaging, and replacement-part masses and close treatment mass balance | Operator records, official statistics, permits, treatment certificates, scenario source, and mass-balance check |
+| `cp_bom_component_receipts` | `final_assembly` | Display or projection subsystem, electronics, power, enclosure, stand or mounting, thermal parts, cables, and accessories | Bill of materials, supplier specification, receipt, stock, and reject record | model_id; family; component_id; supplier; material; technology; quantity; unit_mass; opening_stock; purchases; closing_stock; rejects; returned_quantity; recycled_content | Approved BOM joined to measured component mass and inventory reconciliation. Calculate consumed quantity from opening stock plus receipts minus closing stock and documented returns; divide by accepted device mass | kg; Item(s) | Per model revision and production period | Same representative production period as the dataset | Every included manufacturing site and model | per 1 kg reference flow | Approved BOM, calibrated scale record, supplier declaration, inventory reconciliation, and model-revision control |
+| `cp_manufacturing_utilities` | `final_assembly` | Assembly consumables and utilities | Meter, invoice, batch issue, and stock record | carrier_or_material; meter_id; opening_reading; closing_reading; purchase; opening_stock; closing_stock; batch; line_time; accepted_mass | Sub-metering preferred; otherwise documented line allocation. Net measured or reconciled consumption allocated by a causal line driver and divided by accepted device mass | kg; m3; kWh; MJ | Per batch or monthly | At least one representative continuous production period, with seasonality disclosed | Every included manufacturing site | per 1 kg reference flow | Meter calibration, invoices, stock records, allocation worksheet, and completeness reconciliation |
+| `cp_output_scrap_mass_balance` | `final_assembly` | Assembled output, rejects, supplier returns, scrap, and inventory change | Scale, production, quality, rework, return, and waste-transfer record | input_mass; assembled_mass; accepted_mass; reject_mass; rework_mass; returned_mass; waste_mass; stock_change; treatment_route | Batch or period mass balance by technology family and model. Reconcile input components to assembled and accepted outputs, returns, wastes, and stock changes without double counting rework | kg | Per batch, reconciled monthly | Same production period as component and utility records | Every included site and line | per 1 kg reference flow | Calibrated scales, production counts, quality logs, supplier-return records, waste tickets, and signed reconciliation |
+| `cp_manufacturing_emissions` | `final_assembly` | Direct emissions | Stack, wastewater, solvent, fuel, and abatement record | substance; compartment; measured_concentration; flow_rate; duration; fuel_quantity; factor; capture_efficiency | Direct measurement preferred; otherwise calculation from collected activity data and cited factor. Calculate substance-specific release and allocate using the same causal driver as the associated operation | kg; m3; MJ | Per measurement campaign and reporting period | Representative production period | Every included emitting site | per 1 kg reference flow | Laboratory report, monitor calibration, fuel record, factor reference, and abatement operation log |
+| `cp_power_performance_test` | `functional_test` | Device acceptance, performance, power states, test electricity, rework, and rejects | Test-station result and meter record | model_id; family; serial_or_batch; screen_or_image_size; native_resolution; luminance_or_light_output; panel_or_imaging_technology; light_source; voltage; frequency; signal; picture_mode; brightness; ABC_state; network_state; stabilization; on_W; sleep_W; off_W; networked_W; test_duration; station_kWh; pass_fail; rework | Apply the declared monitor or projector test method using calibrated instruments and retain raw measurements. Preserve unrounded readings; calculate test energy from meter difference and accepted mass; aggregate power results only within the same family and configuration | inch or m; pixels; cd/m2 or lumen; V; Hz; W; h; kWh | Per representative model and test batch | Same model revision and production period as the dataset | Every included test site | per 1 kg reference flow | Test method and revision, calibration certificates, configuration record, raw meter file, pass/fail log, and representative-model justification |
+| `cp_packaging_records` | `packaging_dispatch` | Packaging materials, detached accessories, packaging energy, and waste | Packaging BOM, scale, purchase, reuse, meter, and waste record | material; component; recycled_content; unit_mass; quantity; reuse_count; detached_accessory; energy; dispatched_device_mass; waste_mass; treatment_route | Weigh representative packaging and reconcile purchases, dispatch, reuse, and waste. Divide one-way packaging by dispatched device mass; divide reusable assets by verified reuse count; keep detached accessories separate | kg; Item(s); kWh; MJ | Per packaging configuration and monthly reconciliation | Same production period as dispatch output | Every included packaging site | per 1 kg reference flow | Approved packaging specification, calibrated scale, supplier statement, reuse log, meter or invoice, and waste ticket |
+| `cp_use_lifetime_profile` | `use_maintenance` | Power-state hours, service life, maintenance, and projector light-source replacement | Metered or verified test, fleet log, warranty, repair, and scenario record | family; model; geography; service_years; annual_hours_by_state; power_W_by_state; utilization; network_state; lifetime_hours; failure; part_id; replacement_count; light_source_rated_life; realized_life; repair_transport | Use representative field records when available; otherwise a declared scenario based on measured product power and documented lifetime assumptions. Sum state power times hours; add maintenance and replacements; keep scenario alternatives separate | year; h; W; kWh; kg; Item(s) | Per model and scenario review | Declared service life | Declared market and use setting | per 1 kg reference flow | Power-test record, fleet or user log, warranty and repair data, product documentation, and scenario approval |
+| `cp_end_of_life_scenario` | `end_of_life` | Collection, reuse, refurbishment, recycling, recovery, disposal, and emissions | Treatment operator, official statistics, mass balance, and scenario record | geography; device_family; collected_mass; reused_mass; refurbished_mass; recovered_material; residue; treatment_route; direct_emission; reference_year | Prefer operator-specific measured data; otherwise use a documented geography- and technology-specific scenario. Apply mutually exclusive route shares to device, packaging, and replacement-part masses and close treatment mass balance | kg; Item(s) | Per scenario update | Reference year stated for scenario | Declared end-of-life geography | per 1 kg reference flow | Operator records, official statistics, permits, treatment certificates, scenario source, and mass-balance check |
 
 ### Calculation Rules
 
@@ -605,6 +641,7 @@ Record substance- and compartment-specific direct emissions from end-of-life tre
 | `calc_packaging_normalization` | Packaging | packaging kg per reference kg = packaging material mass / accepted device mass; reusable packaging mass is additionally divided by verified reuse count | packaging BOM and weights; device mass; reuse count | material-specific packaging kg per reference kg | epd-ies-pcr-2024-06 |
 | `calc_projector_replacements` | Projector use | replacement quantity = declared scenario count or observed maintenance count; retain rated and realized light-source life and do not derive replacements from rated life alone when observed records exist | service hours; rated and realized light-source life; maintenance records | replacement parts per reference kg and service life | cheung-projector-lca-2018; iec-62471-5-2015 |
 | `calc_family_average` | Product-family datasets | weighted amount = sum of model-specific amount multiplied by verified production share; aggregate only after monitor and projector strata remain separately reviewable | model results; production quantities; technology family | disclosed weighted family result | epd-ies-pcr-2024-06 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

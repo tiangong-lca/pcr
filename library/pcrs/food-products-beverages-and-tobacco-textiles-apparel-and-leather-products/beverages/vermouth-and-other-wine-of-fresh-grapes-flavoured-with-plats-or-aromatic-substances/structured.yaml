@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net beverage, excluding primary, secondary, and tertiary packaging mass"
   how_well: "Meets the declared product subtype and target-market specification for wine fraction, alcoholic strength, flavouring, sweetness, colour, and package condition"
   how_long_or_cycle: "One completed production and packaging batch delivered at the factory gate; no service life is assigned"
-  reference_flow_link: "The reference flow is the net mass of conforming finished beverage released from the batch"
+  reference_flow_link: "packaged_product"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -46,7 +46,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use product-specific upstream datasets for base wine and major formulation and packaging inputs; disclose geography, technology, recycled content, and allocation where material"
   disclosure: "Declare whether base-wine production, on-site extraction, maturation, filtration, wastewater treatment, packaging manufacture, and distribution are inside or linked outside the foreground boundary"
 reference_flow_definition:
-  reference_amount: "1,000 kg net finished beverage"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Vermouth and other wine of fresh grapes flavoured with plats or aromatic substances"
     uuid: "ec365540-43a3-42e4-975d-d2386455767a"
@@ -152,14 +152,14 @@ process_inventory:
           name: "Dried *Artemisia absinthium* herb"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Dried *Artemisia absinthium* or the specifically declared *Artemisia* species is recorded separately when used to produce the characteristic vermouth flavour on site."
+          description: "Dried *Artemisia absinthium* or the specifically declared *Artemisia* species is recorded separately when used to produce the characteristic vermouth flavour on site. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record weighed mass issued to the extraction or infusion batch."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_ingredients
@@ -172,14 +172,14 @@ process_inventory:
           name: "Dried coriander seed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Coriander seed is recorded as its own ingredient when present in the declared botanical recipe."
+          description: "Coriander seed is recorded as its own ingredient when present in the declared botanical recipe. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record weighed mass issued to the extraction or infusion batch; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_ingredients
@@ -191,14 +191,14 @@ process_inventory:
           name: "Dried clove flower buds"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Clove flower buds are recorded as their own ingredient when present in the declared botanical recipe."
+          description: "Clove flower buds are recorded as their own ingredient when present in the declared botanical recipe. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record weighed mass issued to the extraction or infusion batch; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_ingredients
@@ -210,14 +210,14 @@ process_inventory:
           name: "Dried chamomile flowers"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Chamomile flowers are recorded as their own ingredient when present in the declared botanical recipe."
+          description: "Chamomile flowers are recorded as their own ingredient when present in the declared botanical recipe. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record weighed mass issued to the extraction or infusion batch; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_ingredients
@@ -229,14 +229,14 @@ process_inventory:
           name: "Ethyl alcohol of agricultural origin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Agricultural ethyl alcohol used as extraction solvent is recorded separately from alcohol later added for product fortification."
+          description: "Agricultural ethyl alcohol used as extraction solvent is recorded separately from alcohol later added for product fortification. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record mass transferred to the extraction batch from tank or issue records."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_liquids
@@ -248,14 +248,14 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water entering the aromatic extraction or infusion is recorded separately from formulation, cleaning, and bottle-rinsing water."
+          description: "Water entering the aromatic extraction or infusion is recorded separately from formulation, cleaning, and bottle-rinsing water. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record metered or batch-dosed extraction water."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_liquids
@@ -267,14 +267,14 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for milling, agitation, pumping, temperature control, and transfer is recorded for the on-site aromatic-preparation process."
+          description: "Electricity for milling, agitation, pumping, temperature control, and transfer is recorded for the on-site aromatic-preparation process. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Record sub-metered consumption or calculate from documented operating time and rated load."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_electricity
@@ -292,14 +292,14 @@ process_inventory:
           name: "Natural flavouring preparation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The produced extract or infusion is recorded as a single intermediate product transferred to formulation, while its individual ingredients remain visible above."
+          description: "The produced extract or infusion is recorded as a single intermediate product transferred to formulation, while its individual ingredients remain visible above. Source basis — per extraction batch."
           amount:
             expression: "Record net transferred mass after extraction and separation of botanical solids."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per extraction batch"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_aromatic_output
@@ -313,14 +313,14 @@ process_inventory:
           name: "Spent botanical extraction solids"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Separated plant material leaving extraction is recorded as one specific wet spent-botanical waste stream, with destination declared."
+          description: "Separated plant material leaving extraction is recorded as one specific wet spent-botanical waste stream, with destination declared. Source basis — per kg aromatic preparation transferred to formulation."
           amount:
             expression: "Weigh each outgoing container or determine mass from a documented container-count and average-weight method."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg aromatic preparation transferred to formulation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_wastes
@@ -337,14 +337,14 @@ process_inventory:
           name: "Base grape wine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Base wine is the principal upstream product input and remains separately visible from must, alcohol, water, sweetener, and flavouring inputs."
+          description: "Base wine is the principal upstream product input and remains separately visible from must, alcohol, water, sweetener, and flavouring inputs. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record calibrated tank mass transferred into each formulation batch."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -358,14 +358,14 @@ process_inventory:
           name: "Natural flavouring preparation"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A purchased natural flavouring preparation is recorded as a single product input only when the flavouring is not produced in the on-site aromatic-preparation process."
+          description: "A purchased natural flavouring preparation is recorded as a single product input only when the flavouring is not produced in the on-site aromatic-preparation process. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record net mass dosed from supplier and batch records; mark not applicable for the on-site extraction route."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -378,14 +378,14 @@ process_inventory:
           name: "Ethyl alcohol of agricultural origin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Alcohol added to adjust or fortify the beverage is recorded separately from alcohol used only as an extraction or additive carrier."
+          description: "Alcohol added to adjust or fortify the beverage is recorded separately from alcohol used only as an extraction or additive carrier. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record mass dosed to the formulation batch; mark not applicable when no alcohol is added."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -399,14 +399,14 @@ process_inventory:
           name: "Refined sucrose"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Sucrose is recorded separately when used for sweetening; any other sweetener used by the concrete recipe shall be represented by its own additional atomic row."
+          description: "Sucrose is recorded separately when used for sweetening; any other sweetener used by the concrete recipe shall be represented by its own additional atomic row. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record weighed mass dosed to the formulation batch; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -418,14 +418,14 @@ process_inventory:
           name: "Grape must"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Grape must is recorded separately from base wine and sucrose when used for sweetening or composition adjustment."
+          description: "Grape must is recorded separately from base wine and sucrose when used for sweetening or composition adjustment. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record calibrated tank or weighed mass dosed to the batch; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -437,14 +437,14 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water added to prepare flavouring essence, dissolve sweetener, or adjust final composition is recorded separately from cleaning and rinsing water."
+          description: "Water added to prepare flavouring essence, dissolve sweetener, or adjust final composition is recorded separately from cleaning and rinsing water. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record metered or batch-dosed water entering the product."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -456,14 +456,14 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity for pumping, mixing, cooling, maturation control, clarification, filtration, and transfers is recorded for this process."
+          description: "Electricity for pumping, mixing, cooling, maturation control, clarification, filtration, and transfers is recorded for this process. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record sub-metered consumption or allocate a shared meter by documented operating time and rated load."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_electricity
@@ -475,14 +475,14 @@ process_inventory:
           name: "Diatomaceous earth filter aid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Diatomaceous earth is recorded as a separate processing-aid input only when used in the declared filtration route."
+          description: "Diatomaceous earth is recorded as a separate processing-aid input only when used in the declared filtration route. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record issued mass from filtration batch records; mark not applicable when absent."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_formulation_ingredients
@@ -499,14 +499,14 @@ process_inventory:
           name: "Bulk aromatised grape wine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conforming bulk beverage is transferred to filling or released for declared bulk delivery after recipe and quality checks."
+          description: "After recipe and quality checks, record bulk release or transfer to filling. For bulk release match the lot to the finished beverage in Section 3 using the release records. Source basis — per formulation batch."
           amount:
             expression: "Record calibrated release-tank mass meeting the declared product specification."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per formulation batch"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_bulk_product_release
@@ -519,14 +519,14 @@ process_inventory:
           name: "Wine filtration residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Wet filter cake or retained clarification solids are recorded separately from wastewater and off-spec beverage."
+          description: "Wet filter cake or retained clarification solids are recorded separately from wastewater and off-spec beverage. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Weigh outgoing containers or calculate from documented container counts and representative wet weights."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_wastes
@@ -537,14 +537,14 @@ process_inventory:
           name: "Off-spec aromatised wine"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected beverage sent to treatment, recovery, or disposal is recorded separately; internally reworked beverage remains a same-category product input rather than waste."
+          description: "Rejected beverage sent to treatment, recovery, or disposal is recorded separately; internally reworked beverage remains a same-category product input rather than waste. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record rejected mass by destination from deviation and dispatch records."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_wastes
@@ -555,14 +555,14 @@ process_inventory:
           name: "Winery process wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Wastewater from formulation, transfer, tank cleaning, and filtration is recorded as a distinct wastewater flow before or after on-site treatment as declared."
+          description: "Wastewater from formulation, transfer, tank cleaning, and filtration is recorded as a distinct wastewater flow before or after on-site treatment as declared. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Record discharged volume by process meter or a documented water-balance calculation."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -575,14 +575,14 @@ process_inventory:
           name: "Ethanol, to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Direct ethanol loss to air from open transfer, blending, maturation, or filtration is reported when measured or when a site mass balance identifies a non-negligible volatile loss."
+          description: "Direct ethanol loss to air from open transfer, blending, maturation, or filtration is reported when measured or when a site mass balance identifies a non-negligible volatile loss. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Use direct monitoring where available; otherwise calculate only a documented residual ethanol mass balance and disclose uncertainty."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_direct_air_emissions
@@ -593,14 +593,14 @@ process_inventory:
           name: "Chemical oxygen demand, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "COD is reported as a separate elementary load for the declared wastewater discharge point."
+          description: "COD is reported as a separate elementary load for the declared wastewater discharge point. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Discharged wastewater volume multiplied by flow-weighted COD concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -612,14 +612,14 @@ process_inventory:
           name: "Biochemical oxygen demand, 5-day, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "BOD5 is reported separately from COD for the declared wastewater discharge point."
+          description: "BOD5 is reported separately from COD for the declared wastewater discharge point. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Discharged wastewater volume multiplied by flow-weighted BOD5 concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -631,14 +631,14 @@ process_inventory:
           name: "Total nitrogen, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total nitrogen is reported as its own elementary load for the declared wastewater discharge point."
+          description: "Total nitrogen is reported as its own elementary load for the declared wastewater discharge point. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Discharged wastewater volume multiplied by flow-weighted total-nitrogen concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -649,14 +649,14 @@ process_inventory:
           name: "Total phosphorus, to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Total phosphorus is reported as its own elementary load for the declared wastewater discharge point."
+          description: "Total phosphorus is reported as its own elementary load for the declared wastewater discharge point. Source basis — per 1,000 kg conforming bulk beverage."
           amount:
             expression: "Discharged wastewater volume multiplied by flow-weighted total-phosphorus concentration."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming bulk beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_wastewater_monitoring
@@ -671,14 +671,14 @@ process_inventory:
           name: "Bulk aromatised grape wine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Conforming bulk beverage entering the filling line is recorded before packaging components are added."
+          description: "Conforming bulk beverage entering the filling line is recorded before packaging components are added. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record calibrated filler-feed mass reconciled to packaged product and line losses."
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_line_balance
@@ -690,14 +690,14 @@ process_inventory:
           name: "Electricity, medium voltage, at plant"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Electricity used by rinsing, filling, closing, labelling, conveying, case packing, and pallet wrapping is recorded separately."
+          description: "Electricity used by rinsing, filling, closing, labelling, conveying, case packing, and pallet wrapping is recorded separately. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record line sub-meter data or calculate from documented operating time and rated load."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_process_electricity
@@ -709,14 +709,14 @@ process_inventory:
           name: "Potable process water"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Water used to rinse empty containers or clean the filling line is recorded separately from water incorporated into the beverage."
+          description: "Water used to rinse empty containers or clean the filling line is recorded separately from water incorporated into the beverage. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record the filling-line water meter or a documented rinse-cycle calculation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_water
@@ -728,14 +728,14 @@ process_inventory:
           name: "Glass beverage bottle"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Glass containers are recorded separately when used for the declared package format."
+          description: "Glass containers are recorded separately when used for the declared package format. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued bottle count multiplied by verified unit mass, less unused returns."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -747,14 +747,14 @@ process_inventory:
           name: "Polyethylene terephthalate beverage bottle"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "PET containers are recorded separately only when used for the declared package format."
+          description: "PET containers are recorded separately only when used for the declared package format. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued bottle count multiplied by verified unit mass, less unused returns; mark not applicable for other formats."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -766,14 +766,14 @@ process_inventory:
           name: "Polyethylene bag-in-box liner"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The flexible product-contact liner is recorded separately from its corrugated outer box."
+          description: "The flexible product-contact liner is recorded separately from its corrugated outer box. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued liner count multiplied by verified unit mass, less unused returns; mark not applicable for other formats."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -785,14 +785,14 @@ process_inventory:
           name: "Corrugated board box"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "The corrugated case or bag-in-box outer is recorded as its own packaging component."
+          description: "The corrugated case or bag-in-box outer is recorded as its own packaging component. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued count multiplied by verified unit mass, less unused returns."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -804,14 +804,14 @@ process_inventory:
           name: "Aluminium beverage closure"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "An aluminium screw cap is recorded separately when used."
+          description: "An aluminium screw cap is recorded separately when used. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued closure count multiplied by verified unit mass, less unused returns; mark not applicable for other closure routes."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -822,14 +822,14 @@ process_inventory:
           name: "Natural cork stopper"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "A natural cork stopper is recorded separately when used."
+          description: "A natural cork stopper is recorded separately when used. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued stopper count multiplied by verified unit mass, less unused returns; mark not applicable for other closure routes."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -840,14 +840,14 @@ process_inventory:
           name: "Coated paper beverage label"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Paper labels are recorded separately from the container, closure, and corrugated case."
+          description: "Paper labels are recorded separately from the container, closure, and corrugated case. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record issued label count multiplied by verified unit mass, less unused returns."
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -858,14 +858,14 @@ process_inventory:
           name: "Polyethylene stretch film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Stretch or shrink film used for pallet stabilization is recorded as its own tertiary packaging component."
+          description: "Stretch or shrink film used for pallet stabilization is recorded as its own tertiary packaging component. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record roll mass issued minus remaining roll mass, normalized to the packaged batch."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -876,14 +876,14 @@ process_inventory:
           name: "Wooden EUR pallet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Wooden pallets are recorded separately with the declared reuse count or one-way status."
+          description: "Wooden pallets are recorded separately with the declared reuse count or one-way status. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record pallets assigned to the batch and allocate reusable pallet mass over the documented expected trips."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_components
@@ -902,13 +902,13 @@ process_inventory:
           flow_ref:
             uuid: "ec365540-43a3-42e4-975d-d2386455767a"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "The output is the conforming net beverage mass; packaging components remain separate inventory inputs."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. The output is the conforming net beverage mass; packaging components remain separate inventory inputs. Output measurement — Set to 1,000 kg net released beverage after reconciling filler output, line losses, and rejects."
           amount:
-            expression: "Set to 1,000 kg net released beverage after reconciling filler output, line losses, and rejects."
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -920,14 +920,14 @@ process_inventory:
           name: "Waste packaging glass"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Broken or rejected glass bottles are recorded separately from other packaging wastes."
+          description: "Broken or rejected glass bottles are recorded separately from other packaging wastes. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing glass waste or reconcile issued, filled, returned, and rejected bottle counts with unit mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -939,14 +939,14 @@ process_inventory:
           name: "Waste polyethylene terephthalate packaging"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected PET bottles are recorded separately from polyethylene liner or film waste."
+          description: "Rejected PET bottles are recorded separately from polyethylene liner or film waste. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing PET waste or reconcile rejected container counts with unit mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -958,14 +958,14 @@ process_inventory:
           name: "Waste aluminium closures"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected aluminium closures are recorded separately."
+          description: "Rejected aluminium closures are recorded separately. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Reconcile rejected closure counts with verified unit mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -976,14 +976,14 @@ process_inventory:
           name: "Waste natural cork"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected cork closures are recorded separately."
+          description: "Rejected cork closures are recorded separately. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Reconcile rejected stopper counts with verified unit mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -994,14 +994,14 @@ process_inventory:
           name: "Waste coated paper labels"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected paper labels are recorded separately from corrugated board, glass, metals, and plastics."
+          description: "Rejected paper labels are recorded separately from corrugated board, glass, metals, and plastics. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing label waste or reconcile issued and used label masses."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -1013,14 +1013,14 @@ process_inventory:
           name: "Waste corrugated board"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected corrugated cases and bag-in-box outers are recorded separately from paper labels and other packaging wastes."
+          description: "Rejected corrugated cases and bag-in-box outers are recorded separately from paper labels and other packaging wastes. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing corrugated-board waste or reconcile issued and used box masses."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -1032,14 +1032,14 @@ process_inventory:
           name: "Waste polyethylene bag-in-box liner"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Rejected polyethylene bag-in-box liners are recorded separately from pallet film and PET waste."
+          description: "Rejected polyethylene bag-in-box liners are recorded separately from pallet film and PET waste. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing liner waste or reconcile rejected liner counts with verified unit mass."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -1051,14 +1051,14 @@ process_inventory:
           name: "Waste polyethylene stretch film"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Discarded pallet stretch film is recorded separately from bag-in-box liners and PET waste."
+          description: "Discarded pallet stretch film is recorded separately from bag-in-box liners and PET waste. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Weigh outgoing film waste or reconcile film issued and used for the packaged batch."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_wastes
@@ -1070,14 +1070,14 @@ process_inventory:
           name: "Beverage packaging-line wastewater"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Container-rinsing and filling-line cleaning wastewater is recorded separately from formulation-process wastewater."
+          description: "Container-rinsing and filling-line cleaning wastewater is recorded separately from formulation-process wastewater. Source basis — per 1,000 kg net packaged beverage."
           amount:
             expression: "Record discharged volume by line meter or a documented water balance."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net packaged beverage"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_packaging_water
@@ -1114,156 +1114,156 @@ dataset_production:
       flow_role: "each individual botanical ingredient"
       record_type: "scale and batch issue record"
       raw_fields: "ingredient identity; supplier lot; gross and tare mass; returned mass; batch id"
-      collection_method: "calibrated scale linked to recipe issue record"
+      collection_method: "calibrated scale linked to recipe issue record. sum net issued mass by ingredient and divide by transferred aromatic preparation"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "representative 12 months or all campaigns in the reporting period"
       site_scope: "all on-site extraction lines"
-      aggregation_rule: "sum net issued mass by ingredient and divide by transferred aromatic preparation"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; batch genealogy; supplier specification"
     - protocol_id: cp_aromatic_liquids
       process_id: "aromatic_preparation"
       flow_role: "extraction ethanol or extraction water"
       record_type: "tank, flowmeter, or batch dosing record"
       raw_fields: "liquid identity; opening and closing tank level; meter reading; density or temperature if needed; batch id"
-      collection_method: "calibrated tank or flowmeter reconciliation"
+      collection_method: "calibrated tank or flowmeter reconciliation. sum each liquid separately and normalize to aromatic preparation output"
       unit: "kg or m3"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all extraction tanks"
-      aggregation_rule: "sum each liquid separately and normalize to aromatic preparation output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; tank chart; recipe record"
     - protocol_id: cp_aromatic_output
       process_id: "aromatic_preparation"
       flow_role: "aromatic preparation output"
       record_type: "transfer record"
       raw_fields: "source batch; destination tank; gross and tare mass; transfer loss"
-      collection_method: "calibrated transfer tank or scale"
+      collection_method: "calibrated transfer tank or scale. sum net transferred mass"
       unit: "kg"
       frequency: "each transfer"
       temporal_coverage: "representative 12 months"
       site_scope: "all extraction lines"
-      aggregation_rule: "sum net transferred mass"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "transfer reconciliation; batch release record"
     - protocol_id: cp_formulation_ingredients
       process_id: "formulation_and_stabilisation"
       flow_role: "each base-wine, flavouring, alcohol, sweetener, water, must, or process-aid row"
       record_type: "tank, scale, invoice, and recipe record"
       raw_fields: "material identity; supplier lot; opening and closing quantity; gross and tare; density; batch id"
-      collection_method: "calibrated tank, meter, or scale reconciled to recipe"
+      collection_method: "calibrated tank, meter, or scale reconciled to recipe. calculate net quantity separately for every material row and normalize to conforming bulk output"
       unit: "kg or m3"
       frequency: "each batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all formulation tanks"
-      aggregation_rule: "calculate net quantity separately for every material row and normalize to conforming bulk output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; supplier specification; batch reconciliation"
     - protocol_id: cp_process_electricity
       process_id: "each_applicable_process"
       flow_role: "electricity"
       record_type: "meter and operating record"
       raw_fields: "opening and closing meter reading; process id; operating hours; rated load if allocated"
-      collection_method: "direct sub-meter preferred; documented engineering allocation otherwise"
+      collection_method: "direct sub-meter preferred; documented engineering allocation otherwise. sum by process; shared use follows the declared causal allocation rule"
       unit: "kWh"
       frequency: "each batch or monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "all foreground equipment"
-      aggregation_rule: "sum by process; shared use follows the declared causal allocation rule"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; equipment log; allocation worksheet"
     - protocol_id: cp_process_wastes
       process_id: "applicable_process"
       flow_role: "each solid or liquid waste row"
       record_type: "waste dispatch and internal container record"
       raw_fields: "waste identity; gross and tare mass; container count; destination; treatment route; batch or period"
-      collection_method: "weighbridge, calibrated scale, or verified container method"
+      collection_method: "weighbridge, calibrated scale, or verified container method. sum separately by waste identity and destination"
       unit: "kg"
       frequency: "each dispatch"
       temporal_coverage: "representative 12 months"
       site_scope: "all foreground operations"
-      aggregation_rule: "sum separately by waste identity and destination"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "tickets; invoices; container-weight study"
     - protocol_id: cp_bulk_product_release
       process_id: "formulation_and_stabilisation"
       flow_role: "conforming bulk beverage and off-spec beverage"
       record_type: "tank release and quality record"
       raw_fields: "tank mass; product code; batch id; release status; ABV; grapevine fraction; sugar; colour"
-      collection_method: "calibrated tank measurement plus laboratory release test"
+      collection_method: "calibrated tank measurement plus laboratory release test. sum only conforming released mass for denominator; keep off-spec mass separate"
       unit: "kg; % vol; g/L as applicable"
       frequency: "each batch"
       temporal_coverage: "all batches in reporting period"
       site_scope: "all formulation tanks"
-      aggregation_rule: "sum only conforming released mass for denominator; keep off-spec mass separate"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "tank calibration; laboratory certificate; release authorization"
     - protocol_id: cp_wastewater_monitoring
       process_id: "formulation_and_stabilisation"
       flow_role: "wastewater volume, COD, BOD5, total nitrogen, and total phosphorus"
       record_type: "discharge meter and laboratory record"
       raw_fields: "volume; sampling time; COD; BOD5; total nitrogen; total phosphorus; treatment stage; discharge compartment"
-      collection_method: "continuous or batch volume measurement with representative flow-weighted sampling"
+      collection_method: "continuous or batch volume measurement with representative flow-weighted sampling. calculate every indicator separately at the declared discharge point"
       unit: "m3 and mg/L"
       frequency: "each discharge campaign or permit frequency"
       temporal_coverage: "representative 12 months including peak production"
       site_scope: "all foreground discharge points"
-      aggregation_rule: "calculate every indicator separately at the declared discharge point"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; accredited laboratory reports; sampling plan"
     - protocol_id: cp_direct_air_emissions
       process_id: "formulation_and_stabilisation"
       flow_role: "ethanol to air"
       record_type: "monitoring or mass-balance record"
       raw_fields: "ethanol input; ethanol in product; ethanol in liquid waste; recovered ethanol; measured vent concentration and flow if available"
-      collection_method: "direct monitoring preferred; otherwise closed documented batch mass balance"
+      collection_method: "direct monitoring preferred; otherwise closed documented batch mass balance. report the measured or residual loss separately and disclose uncertainty"
       unit: "kg"
       frequency: "each monitored campaign or batch balance"
       temporal_coverage: "representative operating conditions over 12 months"
       site_scope: "all applicable equipment"
-      aggregation_rule: "report the measured or residual loss separately and disclose uncertainty"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "instrument calibration; balance closure; engineering review"
     - protocol_id: cp_packaging_line_balance
       process_id: "filling_and_packaging"
       flow_role: "bulk beverage input, packaged beverage, and liquid line loss"
       record_type: "filler and tank record"
       raw_fields: "feed mass; filled units; net fill mass; rejects; recovered product; product code"
-      collection_method: "calibrated tank and checkweigher reconciliation"
+      collection_method: "calibrated tank and checkweigher reconciliation. reconcile input to net released beverage, recoveries, and losses"
       unit: "kg"
       frequency: "each packaging batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all filling lines"
-      aggregation_rule: "reconcile input to net released beverage, recoveries, and losses"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "tank calibration; checkweigher verification; line reconciliation"
     - protocol_id: cp_packaging_water
       process_id: "filling_and_packaging"
       flow_role: "bottle-rinsing water or packaging-line wastewater"
       record_type: "water and discharge meter record"
       raw_fields: "supply meter; discharge meter; cleaning cycle; line id; batch id"
-      collection_method: "line sub-meter or documented cycle-volume calculation"
+      collection_method: "line sub-meter or documented cycle-volume calculation. keep supply water and wastewater separate; normalize to net packaged beverage"
       unit: "m3"
       frequency: "each batch or monthly"
       temporal_coverage: "representative 12 months"
       site_scope: "all filling lines"
-      aggregation_rule: "keep supply water and wastewater separate; normalize to net packaged beverage"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; cleaning log; water balance"
     - protocol_id: cp_packaging_components
       process_id: "filling_and_packaging"
       flow_role: "each individual packaging component"
       record_type: "bill of materials, issue, and unit-mass record"
       raw_fields: "component identity; count issued; count returned; unit mass; recycled content; supplier lot"
-      collection_method: "verified count multiplied by measured unit mass, or direct issued mass"
+      collection_method: "verified count multiplied by measured unit mass, or direct issued mass. calculate each component separately; reusable pallet mass is divided by documented trips"
       unit: "kg"
       frequency: "each packaging batch"
       temporal_coverage: "representative 12 months"
       site_scope: "all packaging formats"
-      aggregation_rule: "calculate each component separately; reusable pallet mass is divided by documented trips"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specification; unit-mass sample; inventory reconciliation"
     - protocol_id: cp_packaging_wastes
       process_id: "filling_and_packaging"
       flow_role: "each individual packaging waste"
       record_type: "rejection and waste dispatch record"
       raw_fields: "component material; rejected count or mass; destination; treatment route"
-      collection_method: "direct weighing or rejected count multiplied by verified unit mass"
+      collection_method: "direct weighing or rejected count multiplied by verified unit mass. sum separately for glass bottles, PET bottles, aluminium closures, cork closures, paper labels, corrugated board, polyethylene liners, and polyethylene film"
       unit: "kg"
       frequency: "each batch and dispatch"
       temporal_coverage: "representative 12 months"
       site_scope: "all packaging lines"
-      aggregation_rule: "sum separately for glass bottles, PET bottles, aluminium closures, cork closures, paper labels, corrugated board, polyethylene liners, and polyethylene film"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "rejection log; waste ticket; unit-mass verification"
   calculation_rules:
     - id: normalize_exchange
@@ -1311,6 +1311,25 @@ dataset_production:
         - emissions
         - "opening and closing inventories"
       output: "closure ratio and residual mass"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "For packaged delivery use packaged_product. For bulk delivery use the released net mass from bulk_aromatised_wine and omit filling_and_packaging and its losses. Verify the finished beverage against the Section 3 product identity and UUID before reporting. A tank measurement alone does not establish identity. Count the saleable beverage once, excluding packaging."
+      inputs:
+        - "delivery form"
+        - "lot release records"
+        - "net beverage mass"
+        - "finished product identity"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -1408,19 +1427,19 @@ data_sources:
     used_for: "Original full-text process evidence for winery electricity, cleaning water, wastewater, bottling, packaging inputs, packaging formats, and solid waste outputs"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:30e5978c888374440033ec1ce1f5e005b99963bdfc4494aa7b2a45f22914ff9f"
+  source_sha256: "sha256:f3a9b62c152c835c531d67c47e511bb319e13cb71f47626b03c7f77b68eeb5eb"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6861"
+    - unit_id: "normative_6923"
       family: "system_boundary"
       span:
         start:
-          offset: 6861
-          line: 63
+          offset: 6923
+          line: 67
           column: 1
         end:
-          offset: 9280
-          line: 83
+          offset: 9342
+          line: 87
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | foreground production | Include all directly controlled operations from receipt of base wine and aromatic inputs through release of finished bulk or packaged aromatised wine. | `abreu-et-al-2021-fortified-wines`; `monteiro-2022-wine-lca` |\n| `boundary_upstream_inputs` | purchased products and services | Link base wine, grape must, alcohol, sweeteners, botanicals, flavouring preparations, process aids, water, electricity, and each packaging component to separate upstream datasets. | `eu-reg-251-2014-consolidated-2021`; `oiv-aromatised-wines-oeno-395-2011` |\n| `boundary_waste_emissions` | wastes and direct releases | Include each solid waste, wastewater stream, wastewater pollutant load, and direct air emission generated by foreground operations; identify treatment and receiving compartment. | `monteiro-2022-wine-lca` |\n| `boundary_atomic_inventory` | all inventory rows | Keep electricity, each thermal carrier or fuel actually used, each refrigerant leaked, water by role, every ingredient and chemical, every packaging component, each waste, each wastewater indicator, and each air emission as separate exchanges. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Base wine and purchased aromatic or packaging inputs received at the reporting facility gate; any on-site aromatic extraction route is declared |\n| starting_condition_role | The base wine is an upstream product input; the foreground category transformation begins with aromatisation and formulation |\n| product_classification_scope | Finished vermouth and other plant- or aromatic-substance-flavoured wine of fresh grapes |\n| recursive_input_rule | A returned or reworked product that already belongs to this category remains a separately quantified same-category product input; its prior production burdens are not silently absorbed or cut off |\n| upstream_dataset_requirement | Use product-specific upstream datasets for base wine and major formulation and packaging inputs; disclose geography, technology, recycled content, and allocation where material |\n| disclosure | Declare whether base-wine production, on-site extraction, maturation, filtration, wastewater treatment, packaging manufacture, and distribution are inside or linked outside the foreground boundary |\n\n"
       headings:
@@ -1439,12 +1458,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6861
-              line: 63
+              offset: 6923
+              line: 67
               column: 1
             end:
-              offset: 6882
-              line: 63
+              offset: 6944
+              line: 67
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1459,16 +1478,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_45299"
+    - unit_id: "normative_47613"
       family: "allocation"
       span:
         start:
-          offset: 45299
-          line: 866
+          offset: 47613
+          line: 968
           column: 1
         end:
-          offset: 46545
-          line: 876
+          offset: 48859
+          line: 978
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | product-specific batches and lines | First subdivide meters, tanks, batches, extraction campaigns, and packaging lines so that product-specific inputs and outputs are directly assigned. |  |\n| `allocation_mass` | inseparable shared operations | If subdivision is not practicable and products have comparable functions, allocate shared utilities and wastes by net conforming beverage mass; document the numerator, denominator, and reference period. |  |\n| `allocation_causal` | shared operations with measurable drivers | Use a more specific causal driver, such as line operating time, tank occupancy, cleaning cycles, or packaging counts, when it better explains resource use than mass. |  |\n| `allocation_rework` | same-category rework | Keep returned or reworked aromatised wine as a quantified product input and avoid double counting its prior production burdens. |  |\n| `allocation_recovery` | wastes sent for recovery | Report waste quantity and destination separately and disclose any substitution or recycling credit outside the foreground inventory; do not hide it in a reduced waste amount. |  |\n\n"
       headings:
@@ -1487,12 +1506,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 45299
-              line: 866
+              offset: 47613
+              line: 968
               column: 1
             end:
-              offset: 45339
-              line: 866
+              offset: 47653
+              line: 968
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1507,16 +1526,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56828"
+    - unit_id: "normative_60612"
       family: "validation"
       span:
         start:
-          offset: 56828
-          line: 917
+          offset: 60612
+          line: 1021
           column: 1
         end:
-          offset: 59235
-          line: 931
+          offset: 63019
+          line: 1035
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | The output UUID, Mass flow property, kg unit, net beverage basis, product subtype, and required qualifiers are present and internally consistent. |  |\n| `validate_category_scope` | product category | The product is made from fresh-grape wine products and is flavoured with plants or aromatic substances; excluded wine-based drinks, cocktails, non-grape beverages, and spirits are rejected. | `eu-reg-251-2014-consolidated-2021`; `oiv-aromatised-wines-oeno-395-2011` |\n| `validate_vermouth_claim` | product sold as vermouth | When vermouth is claimed under the cited EU definition, appropriate *Artemisia* substances and the applicable composition and alcoholic-strength conditions are evidenced. | `eu-reg-251-2014-consolidated-2021` |\n| `validate_atomic_flows` | inventory | Every electricity, thermal carrier, fuel, refrigerant, water role, ingredient, chemical, packaging component, waste, wastewater indicator, and air emission used by the site is a separate row; collection labels and selector placeholders are rejected. |  |\n| `validate_process_coverage` | process map | Aromatic preparation is included when performed on site; formulation and stabilisation are included; filling and packaging are included unless the reference product is explicitly bulk delivered. | `abreu-et-al-2021-fortified-wines`; `monteiro-2022-wine-lca` |\n| `validate_mass_balance` | each process and total foreground | Product, wastes, emissions, and inventory change are reconciled to measured inputs; unexplained residuals are investigated and disclosed. |  |\n| `validate_wastewater` | wastewater | Wastewater volume and each measured COD, BOD5, total-nitrogen, and total-phosphorus load are reported at a declared treatment or discharge point without aggregation. | `monteiro-2022-wine-lca` |\n| `validate_packaging` | packaged product | The declared package format matches individual component rows and component masses; glass, PET, bag-in-box liner, corrugated board, closures, labels, film, and pallets are not aggregated. | `monteiro-2022-wine-lca` |\n| `validate_no_case_ranges` | all quantitative ranges | A single plant, batch, scenario, or literature observation is not represented as a range, and no range repeats a case value as equal lower and upper bounds. |  |\n\n"
       headings:
@@ -1535,12 +1554,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56828
-              line: 917
+              offset: 60612
+              line: 1021
               column: 1
             end:
-              offset: 56850
-              line: 917
+              offset: 60634
+              line: 1021
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1559,285 +1578,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 6955
-          line: 67
+          offset: 7017
+          line: 71
           column: 1
         end:
-          offset: 7222
-          line: 67
+          offset: 7284
+          line: 71
           column: 268
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 7223
-          line: 68
+          offset: 7285
+          line: 72
           column: 1
         end:
-          offset: 7545
-          line: 68
+          offset: 7607
+          line: 72
           column: 323
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_waste_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 7546
-          line: 69
+          offset: 7608
+          line: 73
           column: 1
         end:
-          offset: 7812
-          line: 69
+          offset: 7874
+          line: 73
           column: 267
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 7813
-          line: 70
+          offset: 7875
+          line: 74
           column: 1
         end:
-          offset: 8114
-          line: 70
+          offset: 8176
+          line: 74
           column: 302
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 45412
-          line: 870
+          offset: 47726
+          line: 972
           column: 1
         end:
-          offset: 45629
-          line: 870
+          offset: 47943
+          line: 972
           column: 218
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_mass"
       identity_kind: "explicit"
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 45630
-          line: 871
+          offset: 47944
+          line: 973
           column: 1
         end:
-          offset: 45891
-          line: 871
+          offset: 48205
+          line: 973
           column: 262
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_causal"
       identity_kind: "explicit"
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 45892
-          line: 872
+          offset: 48206
+          line: 974
           column: 1
         end:
-          offset: 46130
-          line: 872
+          offset: 48444
+          line: 974
           column: 239
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_rework"
       identity_kind: "explicit"
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 46131
-          line: 873
+          offset: 48445
+          line: 975
           column: 1
         end:
-          offset: 46310
-          line: 873
+          offset: 48624
+          line: 975
           column: 180
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 46311
-          line: 874
+          offset: 48625
+          line: 976
           column: 1
         end:
-          offset: 46543
-          line: 874
+          offset: 48857
+          line: 976
           column: 233
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 56923
-          line: 921
+          offset: 60707
+          line: 1025
           column: 1
         end:
-          offset: 57127
-          line: 921
+          offset: 60911
+          line: 1025
           column: 205
     - pointer: "/validation_rules/1"
       rule_id: "validate_category_scope"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 57128
-          line: 922
+          offset: 60912
+          line: 1026
           column: 1
         end:
-          offset: 57444
-          line: 922
+          offset: 61228
+          line: 1026
           column: 317
     - pointer: "/validation_rules/2"
       rule_id: "validate_vermouth_claim"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 57445
-          line: 923
+          offset: 61229
+          line: 1027
           column: 1
         end:
-          offset: 57712
-          line: 923
+          offset: 61496
+          line: 1027
           column: 268
     - pointer: "/validation_rules/3"
       rule_id: "validate_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 57713
-          line: 924
+          offset: 61497
+          line: 1028
           column: 1
         end:
-          offset: 58007
-          line: 924
+          offset: 61791
+          line: 1028
           column: 295
     - pointer: "/validation_rules/4"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 58008
-          line: 925
+          offset: 61792
+          line: 1029
           column: 1
         end:
-          offset: 58313
-          line: 925
+          offset: 62097
+          line: 1029
           column: 306
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 58314
-          line: 926
+          offset: 62098
+          line: 1030
           column: 1
         end:
-          offset: 58520
-          line: 926
+          offset: 62304
+          line: 1030
           column: 207
     - pointer: "/validation_rules/6"
       rule_id: "validate_wastewater"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 58521
-          line: 927
+          offset: 62305
+          line: 1031
           column: 1
         end:
-          offset: 58754
-          line: 927
+          offset: 62538
+          line: 1031
           column: 234
     - pointer: "/validation_rules/7"
       rule_id: "validate_packaging"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 58755
-          line: 928
+          offset: 62539
+          line: 1032
           column: 1
         end:
-          offset: 59015
-          line: 928
+          offset: 62799
+          line: 1032
           column: 261
     - pointer: "/validation_rules/8"
       rule_id: "validate_no_case_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 59016
-          line: 929
+          offset: 62800
+          line: 1033
           column: 1
         end:
-          offset: 59233
-          line: 929
+          offset: 63017
+          line: 1033
           column: 218
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 6861
-          line: 63
+          offset: 6923
+          line: 67
           column: 1
         end:
-          offset: 6882
-          line: 63
+          offset: 6944
+          line: 67
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6861"
+      unit_id: "normative_6923"
       source_span:
         start:
-          offset: 8142
-          line: 74
+          offset: 8204
+          line: 78
           column: 1
         end:
-          offset: 9278
-          line: 81
+          offset: 9340
+          line: 85
           column: 214
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_45299"
+      unit_id: "normative_47613"
       source_span:
         start:
-          offset: 45299
-          line: 866
+          offset: 47613
+          line: 968
           column: 1
         end:
-          offset: 45339
-          line: 866
+          offset: 47653
+          line: 968
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56828"
+      unit_id: "normative_60612"
       source_span:
         start:
-          offset: 56828
-          line: 917
+          offset: 60612
+          line: 1021
           column: 1
         end:
-          offset: 56850
-          line: 917
+          offset: 60634
+          line: 1021
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1846,5 +1865,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:30e5978c888374440033ec1ce1f5e005b99963bdfc4494aa7b2a45f22914ff9f"
-  generated_content_sha256: "sha256:e810aee228805a039c62dbd4df9a8a2f0e7277210e70ec3566d00e19e93fff01"
+    sha256: "sha256:f3a9b62c152c835c531d67c47e511bb319e13cb71f47626b03c7f77b68eeb5eb"
+  generated_content_sha256: "sha256:f30ed0e2d466b24fdc6623b34ff52f52ed32eb1b3be779724f230d3e7a7c71c8"

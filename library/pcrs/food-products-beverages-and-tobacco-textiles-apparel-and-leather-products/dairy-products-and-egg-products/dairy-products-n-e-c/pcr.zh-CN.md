@@ -37,11 +37,11 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 | How much | 制造设施大门处 1 kg 产品净质量 |
 | How well | 符合声明的产品规格和市场状态；数据包说明该确切产品为何未在其他类别得到更具体覆盖 |
 | How long or cycle | 一个声明的生产批次或生产期；不规定服务持续时间 |
-| reference_flow_link | 设施大门处放行的合格终产品质量；下表 `Buttermilk` 流仅用于合格的 CPC 22290 酪乳，其他被覆盖产品必须使用产品特定流或进入 `manual_review` |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 酪乳 `a0a5374c-955b-4db5-9520-001165f8ddc0` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 | 必需限定信息 | 确切产品名称和 CPC 22290 纳入理由；乳动物来源；液态或膏状状态；组成和主要乳成分；加糖或不加糖状态；保藏和热处理状态；适用时的酪乳生产路线；散装或包装形式；发运时产品温度；设施地理范围；生产批次和参考期 |
 
 构建前景数据包时，`必需限定信息` 中的每项信息均须在数据集元数据、过程说明、参考流备注、产品描述或等效数据包字段中声明。缺少限定信息将使参考流定义不完整。上述已核验 UUID 按不含数据集版本的形式保存，不得以分类标签、未经核验的近似匹配或虚构 UUID 替换。
+
+产品及交付条件　设施大门处放行的合格终产品质量；下表 `Buttermilk` 流仅用于合格的 CPC 22290 酪乳，其他被覆盖产品必须使用产品特定流或进入 `manual_review`
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -106,7 +110,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -121,7 +125,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -136,7 +140,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -151,7 +155,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -166,7 +170,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -181,7 +185,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -196,7 +200,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -211,7 +215,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -226,7 +230,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -241,7 +245,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -256,7 +260,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -271,7 +275,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -286,7 +290,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -301,7 +305,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -316,7 +320,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用交付、储罐、容器、袋装或配方记录的实测接收质量；产品路线未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -339,7 +343,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -354,7 +358,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -369,7 +373,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -384,7 +388,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -399,7 +403,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -414,7 +418,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -429,7 +433,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -444,7 +448,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -459,7 +463,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -474,7 +478,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -489,7 +493,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -504,7 +508,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -519,7 +523,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -534,7 +538,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -549,7 +553,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用接收检查后验收并转移的实测质量，与对应接收量和拒收量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_feedstock_receipt`
@@ -566,7 +570,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -581,7 +585,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -596,7 +600,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -611,7 +615,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -626,7 +630,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -641,7 +645,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -656,7 +660,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -671,7 +675,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -686,7 +690,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -701,7 +705,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -716,7 +720,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -731,7 +735,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -746,7 +750,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -761,7 +765,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -776,7 +780,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和去向记录的拒收、溢洒、取样或退回实测质量，并与接收记录核对
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_feedstock_receipt`
@@ -799,7 +803,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -814,7 +818,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -829,7 +833,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -844,7 +848,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -859,7 +863,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -874,7 +878,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -889,7 +893,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -904,7 +908,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -919,7 +923,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -934,7 +938,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -949,7 +953,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -964,7 +968,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -979,7 +983,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -994,7 +998,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1009,7 +1013,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从原料接收转入所表示制造批次的实测质量；配方未使用时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1024,7 +1028,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用进入产品或直接用于制造操作的批次实测用水量，不含卫生清洁用水
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1039,7 +1043,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用分表电量，或依据采集的设备功率、运行时间和有记录因果分配驱动因子计算
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1054,7 +1058,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用同一批次或生产期的蒸汽计量能量，并记录压力、焓、凝结水回收和余热回收；未使用该载体时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1069,7 +1073,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用供应制造过程的热水计量能量，并记录进水与回水温度及内部余热回收；未使用该载体时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1084,7 +1088,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用天然气计量数量及有记录热值换算，并仅分配至所表示制造操作；未使用该载体时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1099,7 +1103,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用燃料领用或计量记录及有记录柴油热值换算，并仅分配至所表示制造操作；未使用该载体时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1114,7 +1118,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用燃料领用或计量记录及有记录液化石油气热值换算，并仅分配至所表示制造操作；未使用该载体时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1129,7 +1133,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用服务所表示生产设备的制冷剂维护记录中的实测补充质量；未使用该制冷剂时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_utility_records`
@@ -1144,7 +1148,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用服务所表示生产设备的制冷剂维护记录中的实测补充质量；未使用该制冷剂时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_utility_records`
@@ -1167,7 +1171,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用转至后处理的合格散装产品实测质量，并将产品身份、组成和物理状态链接至批次
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1182,7 +1186,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用作为可销售或内部使用共产品转移的实测质量，并保留组成、状态和去向；不存在时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1197,7 +1201,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用作为可销售或内部使用共产品转移的实测质量，并保留组成、状态和去向；不存在时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1212,7 +1216,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用作为可销售或内部使用共产品转移的实测质量，并保留组成、状态和去向；不存在时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1227,7 +1231,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用作为可销售或内部使用共产品转移的实测质量，并保留组成、状态和去向；不存在时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1242,7 +1246,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用作为可销售或内部使用共产品转移的实测质量，并保留组成、状态和去向；不存在时记录不适用证据
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_batch_material_balance`
@@ -1259,7 +1263,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或质量平衡计算数量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_material_balance`
@@ -1274,7 +1278,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或质量平衡计算数量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_material_balance`
@@ -1289,7 +1293,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或质量平衡计算数量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_material_balance`
@@ -1304,7 +1308,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或质量平衡计算数量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_material_balance`
@@ -1321,7 +1325,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：天然气能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1336,7 +1340,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：柴油能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1351,7 +1355,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：液化石油气能量记录乘以有记录的场址、供应商或法规化石碳因子
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1366,7 +1370,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：仅对该种制冷剂按期初充注量、补充量、回收量、期末充注量和有记录转移量进行充注平衡
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1381,7 +1385,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：仅对该种制冷剂按期初充注量、补充量、回收量、期末充注量和有记录转移量进行充注平衡
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_batch_utility_records`
@@ -1402,7 +1406,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从制造转入的实测质量，并与放行产品、产品废物、留存产品和生产线持有量核对
 - 数值来源模式：前景记录 （`foreground_record`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：采集记录 （`collected_record`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1417,7 +1421,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用分表电量，或依据采集的灌装、包装、冷藏暂存和发运设备记录计算
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1432,7 +1436,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1447,7 +1451,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1462,7 +1466,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1477,7 +1481,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1492,7 +1496,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1507,7 +1511,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1522,7 +1526,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1537,7 +1541,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1552,7 +1556,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1567,7 +1571,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1582,7 +1586,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1597,7 +1601,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将该包装组件的包装 BOM 与领用、退回和未使用数量核对；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1615,12 +1619,14 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 
 该产品流产出仅记录 Buttermilk 在后处理和设施大门发运边界上的单一交换。数量由所列前景规则取得；未使用或未产生该交换时须保留不适用证据。
 
+产出计量　1 kg 合格终产品净质量。
+
 - 选定流：酪乳 `a0a5374c-955b-4db5-9520-001165f8ddc0`
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg
-- 数量规则：1 kg 合格终产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值 （`fixed_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：设施大门处 1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：来源规则 （`source_rule`）
 - 来源：`unsd-cpc-3-22290`；`codex-cxs-206-1999`；`eu-pef-2021-2279`
@@ -1637,7 +1643,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或生产线平衡计算质量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1652,7 +1658,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用按批次和有记录处理去向的实测或生产线平衡计算质量；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1667,7 +1673,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1682,7 +1688,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1697,7 +1703,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1712,7 +1718,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1727,7 +1733,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1742,7 +1748,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1757,7 +1763,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1772,7 +1778,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1787,7 +1793,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1802,7 +1808,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1817,7 +1823,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1832,7 +1838,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该包装组件的实测或包装平衡计算废弃质量及有记录处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：产品特定 （`product_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_dispatch`
@@ -1855,7 +1861,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用归属于所表示生产的计量用水，或经验证 CIP 循环体积与循环次数计算
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1870,7 +1876,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用分表电量，或依据采集的 CIP 泵、处理设备、运行时间和分配记录计算
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1885,7 +1891,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用分配至归属清洗消毒循环的蒸汽计量能量；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1900,7 +1906,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用分配至归属清洗消毒循环的热水计量能量；未使用时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1915,7 +1921,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用实测领用或投加溶液质量，并保留有效浓度和回用记录；未使用该化学品时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1930,7 +1936,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用实测领用或投加溶液质量，并保留有效浓度和回用记录；未使用该化学品时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1945,7 +1951,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用实测领用或投加溶液质量，并保留有效浓度和回用记录；未使用该化学品时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1960,7 +1966,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用实测领用或投加溶液质量，并保留有效浓度和回用记录；未使用该化学品时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1975,7 +1981,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用实测领用或投加溶液质量，并保留有效浓度和回用记录；未使用该化学品时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1992,7 +1998,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用从制造过程进入卫生清洁和废水路线的实测转移量或经验证水量平衡数量
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2015,7 +2021,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该股废水的计量排放量或经验证循环水量平衡及有记录场内或场外处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2030,7 +2036,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该股废水的计量排放量或经验证循环水量平衡及有记录场内或场外处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2045,7 +2051,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该股废水的计量排放量或经验证循环水量平衡及有记录场内或场外处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2060,7 +2066,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该股废水的计量排放量或经验证循环水量平衡及有记录场内或场外处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2075,7 +2081,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用该股废水的计量排放量或经验证循环水量平衡及有记录场内或场外处理去向；不存在时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2090,7 +2096,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用处理记录中的实测脱水质量及有记录去向；未设置该处理步骤时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2105,7 +2111,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用处理记录中的实测脱水质量及有记录去向；未设置该处理步骤时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2120,7 +2126,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用处理记录中的实测脱水质量及有记录去向；未设置该处理步骤时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：技术特定 （`technology_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2137,7 +2143,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：采用处理后出水计量排放量及有记录密度换算为质量；场外处理或进入其他接收环境时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2152,7 +2158,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将匹配的处理后出水体积乘以该污染物实验室浓度并明确换算为质量；未在场内排放时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2167,7 +2173,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将匹配的处理后出水体积乘以该污染物实验室浓度并明确换算为质量；未在场内排放时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2182,7 +2188,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将匹配的处理后出水体积乘以该污染物实验室浓度并明确换算为质量；未在场内排放时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2197,7 +2203,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将匹配的处理后出水体积乘以该污染物实验室浓度并明确换算为质量；未在场内排放时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2212,7 +2218,7 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 - 数量规则：将匹配的处理后出水体积乘以该污染物实验室浓度并明确换算为质量；未在场内排放时记录不适用证据
 - 数值来源模式：计算值 （`calculated_value`）
 - 适用范围：场址特定 （`site_specific`）
-- 归一化基准：每 1 kg 设施大门处合格终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 （`reference_flow`）
 - 证据类型：由采集记录计算 （`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -2229,16 +2235,18 @@ Tiangong `Buttermilk` 流仅在具体酪乳能够证明归入 CPC 22290 时作�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_batch_identity` | `feedstock_receipt_and_routing` | 产品分类和批次身份 | 产品规格和批次记录 | 确切产品名称；供应商；动物来源；物理状态；组成基准；CPC 理由；路线；批次编号；接收和发运时间戳 | 将批准规格、标签、证书和生产记录链接到每个被表示批次 | 描述记录 | 每批次和每次规格变化 | 与所表示生产相同的批次谱系和参考期间 | 每个生产设施和产品 | 不得跨 CPC 分类或生产路线不同的产品平均 | 批准规格、分类理由、批次谱系和评审签字 |
-| `cp_feedstock_receipt` | `feedstock_receipt_and_routing` | 每种接收、验收和拒收乳品原料或配料 | 交付、储罐、容器、袋装、秤、取样、溢洒、退回和转移记录 | 原子物料身份；供应商；适用时动物来源；接收质量；验收质量；拒收质量；取样质量；溢洒；退回；转移；批次编号；去向 | 在同一接收边界分别计量或核对每种具名原料 | kg | 每次交付和接收批次 | 完整代表生产期间 | 服务该产品的每个接收点和储存容器 | 仅汇总同一物料身份和相容批次；保持每种原子物料分开并在核对后归一化 | 校准、交付票据、证书、接收检验、转移记录、拒收记录、去向和签署核对 |
-| `cp_batch_material_balance` | `liquid_or_paste_product_manufacture` | 每种验收原料、工艺水、散装产品、具名共产品和具名废物 | 经校准仪表、秤、储罐、配方、转移、废物和持有量记录 | 期初库存；每种验收物料；加水；散装产品；稀奶油；脱脂乳；乳渗透液；乳清渗透液；乳脂肪；不合格产品；清扫排放；过滤残渣；过程废水；期末库存；校准编号 | 在共同批次或生产期边界采集每项具名交换，并在持有量校正后核对质量 | kg | 每批次或生产期 | 完整代表生产期间，包括正常开机和停机 | 每个生产设施和制造路线 | 仅跨相容批次汇总匹配的原子流身份；将核对总量归一化至设施大门合格产品质量 | 校准记录、签署批次表、转移记录、废物去向、核对结果和重要不平衡说明 |
-| `cp_batch_utility_records` | `liquid_or_paste_product_manufacture` | 制造电力、外购蒸汽、外购热水、天然气、柴油、液化石油气和每种制冷剂 | 仪表、燃料、发票、制冷剂维护和设备运行记录 | 载体身份；仪表起止；数量；热值；压力；温度；焓；运行时间；余热回收；分配驱动因子；制冷剂身份；期初充注量；补充量；回收量；期末充注量；转移量；排放因子身份 | 优先采用分表；否则由采集活动记录按有记录换算和分配分别计算每种载体 | kWh；MJ；kg | 每批次或生产期，并按月核对 | 与代表生产相同期间 | 每个设施和相关公用工程或制冷系统 | 分别核对和分配每种载体与制冷剂；避免重复计算回收热；归一化至合格产品 | 仪表校准、发票、燃料和维护日志、设备记录、换算或因子来源和分配工作表 |
-| `cp_finishing_and_dispatch` | `finishing_and_dispatch` | 散装投入、后处理电力、参考产品、每种包装组件、每种包装废物和产品废物 | 灌装、散装装载、包装 BOM、领用、退回、秤、仪表、废物和发运记录 | 散装投入；电力；净放行产品；每种包装组件身份；包装件数；组件质量；领用；退回；未使用；不合格产品；灌装清扫排放；每种包装废物；去向；批次编号 | 对同一批次核对生产线投入、电力、净产品、留存产品、每种包装件和每种废物 | kg；kWh；带批次换算的件数 | 每批次或生产期 | 完整代表生产期间 | 每个设施和包装或散装发运线 | 用实测组件质量换算件数，保持每种材料特定总量分开，并归一化至合格产品净质量 | 秤和仪表校准、批准包装 BOM、领用与退回记录、废物票据、发运记录和生产线核对 |
-| `cp_sanitation_records` | `sanitation_and_wastewater_routing` | 工艺水、电力、蒸汽、热水、每种清洗化学品、每股废水、每种残余物和每项出水排放 | CIP 控制器、水和能源仪表、投加、实验室、排放、污泥和处理记录 | 循环编号；设备回路；用水；电力；蒸汽；热水；化学品身份；浓度；投加；回用；废水身份；排放；pH；温度；栅渣；气浮污泥；生化污泥；出水体积；BOD5；COD；TSS；总氮；总磷；去向 | 采集循环和处理批次记录，并将每项原子投入或输出匹配至所表示设备和期间 | kg；kWh；MJ；换算前保留的 m3；mg/L | 每次卫生循环、排放事件、采样事件或处理批次 | 与代表生产相同期间，包括换产和停机清洗 | 每个设施、CIP 回路、排放点和处理路线 | 保持每种化学品、废水、残余物和污染物分开；明确换算单位；汇总归属循环并归一化至合格产品 | 仪表和传感器校准、控制器导出、投加记录、实验室结果、排放日志、处理票据和分配工作表 |
+| `cp_feedstock_receipt` | `feedstock_receipt_and_routing` | 每种接收、验收和拒收乳品原料或配料 | 交付、储罐、容器、袋装、秤、取样、溢洒、退回和转移记录 | 原子物料身份；供应商；适用时动物来源；接收质量；验收质量；拒收质量；取样质量；溢洒；退回；转移；批次编号；去向 | 在同一接收边界分别计量或核对每种具名原料。仅汇总同一物料身份和相容批次；保持每种原子物料分开并在核对后归一化 | kg | 每次交付和接收批次 | 完整代表生产期间 | 服务该产品的每个接收点和储存容器 | 每 1 kg 参考流 | 校准、交付票据、证书、接收检验、转移记录、拒收记录、去向和签署核对 |
+| `cp_batch_material_balance` | `liquid_or_paste_product_manufacture` | 每种验收原料、工艺水、散装产品、具名共产品和具名废物 | 经校准仪表、秤、储罐、配方、转移、废物和持有量记录 | 期初库存；每种验收物料；加水；散装产品；稀奶油；脱脂乳；乳渗透液；乳清渗透液；乳脂肪；不合格产品；清扫排放；过滤残渣；过程废水；期末库存；校准编号 | 在共同批次或生产期边界采集每项具名交换，并在持有量校正后核对质量。仅跨相容批次汇总匹配的原子流身份；将核对总量归一化至设施大门合格产品质量 | kg | 每批次或生产期 | 完整代表生产期间，包括正常开机和停机 | 每个生产设施和制造路线 | 每 1 kg 参考流 | 校准记录、签署批次表、转移记录、废物去向、核对结果和重要不平衡说明 |
+| `cp_batch_utility_records` | `liquid_or_paste_product_manufacture` | 制造电力、外购蒸汽、外购热水、天然气、柴油、液化石油气和每种制冷剂 | 仪表、燃料、发票、制冷剂维护和设备运行记录 | 载体身份；仪表起止；数量；热值；压力；温度；焓；运行时间；余热回收；分配驱动因子；制冷剂身份；期初充注量；补充量；回收量；期末充注量；转移量；排放因子身份 | 优先采用分表；否则由采集活动记录按有记录换算和分配分别计算每种载体。分别核对和分配每种载体与制冷剂；避免重复计算回收热；归一化至合格产品 | kWh；MJ；kg | 每批次或生产期，并按月核对 | 与代表生产相同期间 | 每个设施和相关公用工程或制冷系统 | 每 1 kg 参考流 | 仪表校准、发票、燃料和维护日志、设备记录、换算或因子来源和分配工作表 |
+| `cp_finishing_and_dispatch` | `finishing_and_dispatch` | 散装投入、后处理电力、参考产品、每种包装组件、每种包装废物和产品废物 | 灌装、散装装载、包装 BOM、领用、退回、秤、仪表、废物和发运记录 | 散装投入；电力；净放行产品；每种包装组件身份；包装件数；组件质量；领用；退回；未使用；不合格产品；灌装清扫排放；每种包装废物；去向；批次编号 | 对同一批次核对生产线投入、电力、净产品、留存产品、每种包装件和每种废物。用实测组件质量换算件数，保持每种材料特定总量分开，并归一化至合格产品净质量 | kg；kWh；带批次换算的件数 | 每批次或生产期 | 完整代表生产期间 | 每个设施和包装或散装发运线 | 每 1 kg 参考流 | 秤和仪表校准、批准包装 BOM、领用与退回记录、废物票据、发运记录和生产线核对 |
+| `cp_sanitation_records` | `sanitation_and_wastewater_routing` | 工艺水、电力、蒸汽、热水、每种清洗化学品、每股废水、每种残余物和每项出水排放 | CIP 控制器、水和能源仪表、投加、实验室、排放、污泥和处理记录 | 循环编号；设备回路；用水；电力；蒸汽；热水；化学品身份；浓度；投加；回用；废水身份；排放；pH；温度；栅渣；气浮污泥；生化污泥；出水体积；BOD5；COD；TSS；总氮；总磷；去向 | 采集循环和处理批次记录，并将每项原子投入或输出匹配至所表示设备和期间。保持每种化学品、废水、残余物和污染物分开；明确换算单位；汇总归属循环并归一化至合格产品 | kg；kWh；MJ；换算前保留的 m3；mg/L | 每次卫生循环、排放事件、采样事件或处理批次 | 与代表生产相同期间，包括换产和停机清洗 | 每个设施、CIP 回路、排放点和处理路线 | 每 1 kg 参考流 | 仪表和传感器校准、控制器导出、投加记录、实验室结果、排放日志、处理票据和分配工作表 |
 
 ### 计算规则
 

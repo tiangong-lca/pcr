@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | 数量 | 1,000 kg 饲喂基配合饲料 |
 | 质量要求 | 饲料符合其声明配方和营养规格、声明水分含量，以及适用的饲料安全与标签法规 |
 | 时间或周期 | 以 12 个月生产周期平均的连续饲料厂运行 |
-| reference_flow_link | 过程 packaging_dispatch，输出，产品流，行 reference_product_output |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 什锦饲料 `cb2b142b-0ed1-4d6f-9283-cfef94451a75` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 饲料形态（粉料、碎粒料、颗粒料、破碎料、膨化料）；目标动物类别；配方标识；饲喂基水分含量；出厂形态（散装或袋装及袋规格）；生产国家和场址；12 个月生产周期 |
 
 构建前景数据包时，"必需限定信息"所列项目必须在数据集元数据、过程说明、参考流注释、产品描述或等效字段中声明。缺少任一必需限定信息，该数据包的参考流定义即为不完整。
+
+产品及交付条件　过程 packaging_dispatch，输出，产品流，行 reference_product_output
 
 ## 4. 计量与单位规则
 
@@ -103,12 +105,14 @@ sync_with: pcr.en-US.md
 
 谷物是多数配方的能量基础，在接收地磅处越过边界。本行记录代表性谷物类别流；具体数据集替换为声明配方的实际谷物。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：玉米 `f6cb6f61-5681-4f57-a44a-785ff0336a9b`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方的地磅或接收秤质量（接收状态）
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -127,12 +131,14 @@ sync_with: pcr.en-US.md
 
 蛋白粕提供配方的蛋白组分，按接收批次记录。代表性类别流在具体数据集中替换为配方的实际蛋白粕。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：豆粕 `69147c54-6d24-41d0-a1bd-fd0f6ae5e7e5`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方的地磅或接收秤质量（接收状态）
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -151,12 +157,14 @@ sync_with: pcr.en-US.md
 
 谷物加工的纤维性副产物是常见配方组分。代表性类别流替换为配方的实际纤维原料。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：麦麸 `671bf2d3-9ac9-4cc3-b48a-8676cd42b2cc`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方的地磅或接收秤质量（接收状态）
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -174,12 +182,14 @@ sync_with: pcr.en-US.md
 
 油脂用于提高能量密度并作为制粒助剂。代表性流为粗制植物油；具体数据集替换为实际油脂来源。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：粗豆油 `6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方计量或称重添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -197,12 +207,14 @@ sync_with: pcr.en-US.md
 
 矿物质原料提供钙及其他常量矿物元素。代表性流替换为配方的实际矿物来源。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：石灰石粉 `a3317ee0-aae8-4d22-b720-fe24bc73d3c4`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方称重添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -220,12 +232,14 @@ sync_with: pcr.en-US.md
 
 食盐作为矿物载体和适口性组分加入配方。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：矿物盐, 动物饲料补充剂 `158e4fa8-8175-4436-8cb4-c2e2fc45c33d`
 - 流属性/单位：Mass / kg
 - 数量规则：按配方称重添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_ingredient_receipts`
@@ -243,12 +257,14 @@ sync_with: pcr.en-US.md
 
 预混料将维生素、微量元素及其他微量组分带入配方，按批次计量添加。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：饲料用维生素矿物质预混料 `d5514f47-d1d0-470f-a04e-89e521c62841`
 - 流属性/单位：Mass / kg
 - 数量规则：依据配料记录的每批称重添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_micro_ingredient_dosing`
@@ -267,12 +283,14 @@ sync_with: pcr.en-US.md
 
 合成氨基酸用于平衡蛋白组分，按批次计量添加。代表性流替换为配方的实际氨基酸。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：赖氨酸（98%纯度含量70%） `c919f32a-3feb-4129-88d0-244862f8efca`
 - 流属性/单位：Mass / kg
 - 数量规则：依据配料记录的每批称重添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_micro_ingredient_dosing`
@@ -290,12 +308,14 @@ sync_with: pcr.en-US.md
 
 电力驱动卸料机、输送机、提升机和筒仓辅助设备；在厂级计量，再按分表或运行记录分摊至各工序。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：分摊至接收与输送负荷的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
@@ -313,12 +333,14 @@ sync_with: pcr.en-US.md
 
 柴油驱动厂界内转运原料和包装的装载机与叉车。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：柴油 `9fc9d30c-0229-459c-a7f5-8f55d6533225`
 - 流属性/单位：Mass / kg
 - 数量规则：分摊至厂内物流的领油或油罐记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_logs`
@@ -346,12 +368,14 @@ sync_with: pcr.en-US.md
 
 接收原料的袋、内衬和缠绕膜作为包装废弃物离开边界，进入声明的下游处理。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：塑料垃圾 `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - 流属性/单位：Mass / kg
 - 数量规则：生产周期内称重或计数的包装废弃物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -369,12 +393,14 @@ sync_with: pcr.en-US.md
 
 接收环节去除的筛下物、杂质和不可回用剔除料作为有机废弃物离开边界。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：食物残渣 `55feef47-26fa-48d1-bcf5-1eb581143bd7`
 - 流属性/单位：Mass / kg
 - 数量规则：生产周期内称重的废弃物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -394,12 +420,14 @@ sync_with: pcr.en-US.md
 
 当除尘系统未将粉尘回收至工艺时，粉尘在卸料坑、输送机和筒仓排气口逸散至大气。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - 流属性/单位：Mass / kg
 - 数量规则：来自除尘记录的测量值或声明估计值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_records`
@@ -423,12 +451,14 @@ sync_with: pcr.en-US.md
 
 粉碎是饲料厂主要电力负荷之一，按分表计量或运行记录分摊。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：每吨粉碎物料的计量或分摊粉碎电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
@@ -459,12 +489,14 @@ sync_with: pcr.en-US.md
 
 逸出粉碎与风网系统的粉尘排入大气。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - 流属性/单位：Mass / kg
 - 数量规则：来自除尘记录的测量值或声明估计值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_records`
@@ -488,12 +520,14 @@ sync_with: pcr.en-US.md
 
 配料秤、加料绞龙和混合机的耗电按计量或运行记录分摊。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：计量或分摊的配料与混合电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
@@ -523,12 +557,14 @@ sync_with: pcr.en-US.md
 
 微量组分加料口与混合机排气口的粉尘逸散至大气。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - 流属性/单位：Mass / kg
 - 数量规则：来自除尘记录的测量值或声明估计值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_records`
@@ -552,13 +588,15 @@ sync_with: pcr.en-US.md
 
 锅炉燃料产生调质蒸汽；燃烧负担归属关联的上游天然气数据集，不计入前景。
 
+原始记录基准　每 1,000 kg 调质饲料。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：每吨调质饲料的计量锅炉燃料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 调质饲料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fuel_logs`
 
@@ -575,13 +613,15 @@ sync_with: pcr.en-US.md
 
 制粒机或膨化机驱动是制粒线最大的单一电力负荷。
 
+原始记录基准　每 1,000 kg 制粒或膨化饲料。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：每吨制粒饲料的计量或分摊压机能耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 制粒或膨化饲料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
 
@@ -599,13 +639,15 @@ sync_with: pcr.en-US.md
 
 补给水供蒸汽锅炉使用；设有冷凝水回收时须声明。
 
+原始记录基准　每 1,000 kg 调质饲料。
+
 - 选定流：自来水 `3a8411b6-e476-4f98-9d77-0d492661a07f`
 - 流属性/单位：Mass / kg
 - 数量规则：计量的锅炉补给水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 调质饲料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_meters`
 
@@ -640,13 +682,15 @@ sync_with: pcr.en-US.md
 
 冷却风机、破碎机和筛分设备的耗电；细粉作为内部循环返回生产线。
 
+原始记录基准　每 1,000 kg 冷却饲料。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：计量或分摊的冷却与筛分电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 冷却饲料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
 
@@ -675,13 +719,15 @@ sync_with: pcr.en-US.md
 
 逸出冷却器旋风分离器和筛分排气口的细粉排入大气。
 
+原始记录基准　每 1,000 kg 冷却饲料。
+
 - 选定流：Particulate matter `0418b561-ecf8-33c8-9c81-225789f15bd3`
 - 流属性/单位：Mass / kg
 - 数量规则：来自除尘记录的测量值或声明估计值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 冷却饲料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_dust_records`
 
@@ -704,13 +750,15 @@ sync_with: pcr.en-US.md
 
 袋装饲料用聚丙烯编织袋包装，按袋计数并记录每袋标称灌装质量；散装出厂记为零袋。
 
+原始记录基准　每 1,000 kg 袋装饲料产出。
+
 - 选定流：聚丙烯编织袋 `9bfaad07-355e-467a-9bab-f95094e7c869`
 - 流属性/单位：Number of items / items
 - 数量规则：袋计数及声明的每袋标称灌装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 袋装饲料产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
 
@@ -727,12 +775,14 @@ sync_with: pcr.en-US.md
 
 包装线、码垛机和散装装车的耗电按计量或分摊记录。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Net calorific value / kWh
 - 数量规则：计量或分摊的包装与装车电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_meters`
@@ -758,12 +808,14 @@ sync_with: pcr.en-US.md
 
 合格配合饲料在此离开前景边界；本行即本 PCR 的参考流。
 
+产出计量　参考数量 1,000 kg 饲喂基，来自出厂地磅或包装记录。
+
 - 选定流：什锦饲料 `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - 流属性/单位：Mass / kg
-- 数量规则：参考数量 1,000 kg 饲喂基，来自出厂地磅或包装记录
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：本 PCR 参考流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
@@ -783,12 +835,14 @@ sync_with: pcr.en-US.md
 
 包装线剔除的破损袋与包装材料作为包装废弃物离开边界。
 
+原始记录基准　每 1,000 kg 配合饲料产出。
+
 - 选定流：塑料垃圾 `3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3`
 - 流属性/单位：Mass / kg
 - 数量规则：生产周期内称重或计数的剔除物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 配合饲料产出
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -821,15 +875,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_receipts` | ingredient_reception_storage | 饲料原料投入 | 地磅与收货记录 | 原料类别、供应商、接收质量、接收水分、关联配方 | 经校准地磅与收货系统 | kg | 按批次 | 12 个月 | 饲料厂场址 | 按配方分原料类别求和，归一化至每 1,000 kg 产出 | 地磅校准证书、供应商送货单 |
-| `cp_micro_ingredient_dosing` | batching_mixing | 微量组分与添加剂投入 | 批次配料记录 | 每批预混料、氨基酸、食盐、矿物质剂量及批次数 | 配料控制系统或人工配料台账 | kg | 按批次 | 12 个月 | 饲料厂场址 | 按配方求和，归一化至每 1,000 kg 产出 | 批次报告、配料秤校准 |
-| `cp_electricity_meters` | all processes | 电力投入 | 公用电网计量与分表记录 | 各表各期 kWh、负荷分摊规则 | 电力公司账单加分表或运行工时分摊 | kWh | 按月 | 12 个月 | 饲料厂场址 | 全厂总量按过程图负荷分摊 | 电表证书、电费账单 |
-| `cp_fuel_logs` | conditioning_pelleting, ingredient_reception_storage | 锅炉燃料与厂内柴油 | 燃料计量与领用记录 | 各期天然气体积、各车辆或负荷柴油领用量 | 燃气公司计量表、领油台账 | m3；kg | 按月 | 12 个月 | 饲料厂场址 | 按负荷归一化至过程输出基准 | 计量表证书、燃料发票 |
-| `cp_water_meters` | conditioning_pelleting | 锅炉补给水 | 水表记录 | 各期补给水量 | 场址或线水表 | kg | 按月 | 12 个月 | 饲料厂场址 | 每 1,000 kg 调质饲料 | 水表记录、水费账单 |
-| `cp_packaging_records` | packaging_dispatch | 包装投入 | 包装库存与领用记录 | 袋型、用袋量、标称灌装质量 | 库房领用记录与包装线计数 | items | 按月 | 12 个月 | 饲料厂场址 | 每 1,000 kg 袋装产出的件数 | 供应商规格、库存核对 |
+| `cp_ingredient_receipts` | ingredient_reception_storage | 饲料原料投入 | 地磅与收货记录 | 原料类别、供应商、接收质量、接收水分、关联配方 | 经校准地磅与收货系统。按配方分原料类别求和，归一化至每 1,000 kg 产出 | kg | 按批次 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 地磅校准证书、供应商送货单 |
+| `cp_micro_ingredient_dosing` | batching_mixing | 微量组分与添加剂投入 | 批次配料记录 | 每批预混料、氨基酸、食盐、矿物质剂量及批次数 | 配料控制系统或人工配料台账。按配方求和，归一化至每 1,000 kg 产出 | kg | 按批次 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 批次报告、配料秤校准 |
+| `cp_electricity_meters` | all processes | 电力投入 | 公用电网计量与分表记录 | 各表各期 kWh、负荷分摊规则 | 电力公司账单加分表或运行工时分摊。全厂总量按过程图负荷分摊 | kWh | 按月 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 电表证书、电费账单 |
+| `cp_fuel_logs` | conditioning_pelleting, ingredient_reception_storage | 锅炉燃料与厂内柴油 | 燃料计量与领用记录 | 各期天然气体积、各车辆或负荷柴油领用量 | 燃气公司计量表、领油台账。按负荷归一化至过程输出基准 | m3；kg | 按月 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 计量表证书、燃料发票 |
+| `cp_water_meters` | conditioning_pelleting | 锅炉补给水 | 水表记录 | 各期补给水量 | 场址或线水表。每 1,000 kg 调质饲料 | kg | 按月 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 水表记录、水费账单 |
+| `cp_packaging_records` | packaging_dispatch | 包装投入 | 包装库存与领用记录 | 袋型、用袋量、标称灌装质量 | 库房领用记录与包装线计数。每 1,000 kg 袋装产出的件数 | items | 按月 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 供应商规格、库存核对 |
 | `cp_production_output` | packaging_dispatch | 参考产品产出 | 出厂与包装记录 | 配方、出厂质量、形态、袋数或散装量 | 出厂地磅与包装记录 | kg | 按批或按日 | 12 个月 | 饲料厂场址 | 按配方分周期求和 | 经校准秤记录、销售发货单 |
-| `cp_waste_records` | ingredient_reception_storage, packaging_dispatch | 废弃物流出 | 废弃物转移记录 | 废弃物流、质量、去向承包商 | 转移联单或场址称重 | kg | 按清运批次 | 12 个月 | 饲料厂场址 | 分废弃物流归一化至每 1,000 kg 产出 | 承包商回执、转移联单 |
-| `cp_dust_records` | size_reduction, batching_mixing, conditioning_pelleting, cooling_screening, ingredient_reception_storage | 粉尘大气排放 | 排口或无组织粉尘记录 | 测量浓度或声明估计值、除尘设备类型 | 定期测量或声明的工程估算 | kg | 按年 | 12 个月 | 饲料厂场址 | 分排放点归一化至过程输出基准 | 测量报告或声明估算说明 |
+| `cp_waste_records` | ingredient_reception_storage, packaging_dispatch | 废弃物流出 | 废弃物转移记录 | 废弃物流、质量、去向承包商 | 转移联单或场址称重。分废弃物流归一化至每 1,000 kg 产出 | kg | 按清运批次 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 承包商回执、转移联单 |
+| `cp_dust_records` | size_reduction, batching_mixing, conditioning_pelleting, cooling_screening, ingredient_reception_storage | 粉尘大气排放 | 排口或无组织粉尘记录 | 测量浓度或声明估计值、除尘设备类型 | 定期测量或声明的工程估算。分排放点归一化至过程输出基准 | kg | 按年 | 12 个月 | 饲料厂场址 | 每 1000 kg 参考流 | 测量报告或声明估算说明 |
 | `cp_moisture_tests` | ingredient_reception_storage, packaging_dispatch | 水分限定信息 | 实验室水分检测 | 各原料批次与产品批次水分百分数 | 烘箱法或快速水分仪（厂内方法） | % | 按批次 | 12 个月 | 饲料厂场址 | 按配方的批次平均值 | 实验室记录 |
 
 ### 计算规则
@@ -842,6 +896,7 @@ sync_with: pcr.en-US.md
 | `calc_specific_electricity` | 电力投入 | 过程电力强度 = 该过程分摊 kWh ÷ 周期过程产出 | cp_electricity_meters | 每 1,000 kg 过程产出的 kWh | `lpelc-feed-processing-energy` |
 | `calc_specific_gas` | 天然气投入 | 锅炉燃气强度 = 计量燃气体积 ÷ 周期调质饲料质量 | cp_fuel_logs | 每 1,000 kg 调质饲料的 m3 |  |
 | `calc_dry_matter` | 参考产品与饲料原料 | 干物质 = 饲喂基质量 ×（1 − 水分分数）；与饲喂基数量并列报告，不得替代 | cp_moisture_tests | kg 干物质 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

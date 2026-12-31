@@ -35,11 +35,11 @@ The PCR excludes fabrics containing 85% or more man-made staple fibres; fabrics 
 | How much | 1 kg net fabric mass, excluding packaging |
 | How well | Conforms to the declared fibre composition, man-made staple fibre type, weave construction, mass per unit area, width, colour and finish state, quality grade, and moisture basis |
 | How long or cycle | One manufacturing lot delivered at the manufacturing gate; no use duration is represented because the fabric is an intermediate product |
-| reference_flow_link | The reference flow is the conforming market-ready fabric output of `finishing_inspection_and_packaging`, normalized to 1 kg net fabric |
+| reference_flow_link | `reference_fabric_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of man-made staple fibres, containing less than 85% of such fibres, mixed mainly or solely with cotton `139eadcb-ee5a-4a0c-8194-64a890e77433` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR excludes fabrics containing 85% or more man-made staple fibres; fabrics 
 | Required qualifiers | man-made staple fibre type(s) and mass share; cotton mass share; any other fibre and mass share; confirmation that man-made staple fibres are below 85% by mass and cotton is the sole or predominant blend partner; weave construction; mass per unit area in g/m2; usable width; greige/bleached/dyed/printed/finished state; colour and functional finish; quality grade; moisture or conditioning basis; production geography; technology and batch period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference-flow comments, product descriptions, or equivalent data-package fields. Missing required qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference flow is the conforming market-ready fabric output of `finishing_inspection_and_packaging`, normalized to 1 kg net fabric
 
 ## 4. Measurement and Unit Rules
 
@@ -110,7 +112,7 @@ Record each yarn type separately by supplier, fibre composition, yarn count, lot
 - Amount rule: measured accepted mass of each yarn lot entering the foreground system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net woven fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_receipt_preparation`
@@ -119,13 +121,15 @@ Record each yarn type separately by supplier, fibre composition, yarn count, lot
 
 Record metered electricity or a documented allocation from a facility meter for winding, yarn clearing, humidification attributable to preparation, and related handling equipment.
 
+Source basis — per kg prepared yarn output.
+
 - Selected flow: Alternating-current electricity, low-voltage consumption mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity or calculated allocation from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_yarn_receipt_preparation`
 
@@ -141,13 +145,15 @@ Record metered electricity or a documented allocation from a facility meter for 
 
 Record the mass transferred to warp preparation and weaving, retaining the yarn-level fibre shares and moisture basis.
 
+Source basis — per kg prepared yarn output.
+
 - Selected flow: Prepared man-made-staple-fibre/cotton blended yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured prepared-yarn mass transferred to the next process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_receipt_preparation`
 
@@ -157,13 +163,15 @@ Record the mass transferred to warp preparation and weaving, retaining the yarn-
 
 Separate cardboard, plastic, cones, contaminated yarn, and recyclable yarn waste by destination; do not net recycled materials against incoming yarn.
 
+Source basis — per kg prepared yarn output.
+
 - Selected flow: Paper and cardboard packaging waste `a318022d-c960-4eb5-a81c-04a9c4dda7e4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass by waste type and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared yarn output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_receipt_preparation`
 
@@ -179,13 +187,15 @@ Separate cardboard, plastic, cones, contaminated yarn, and recyclable yarn waste
 
 Record the prepared warp yarn entering warping, beaming, and optional sizing; weft yarn bypassing this process remains an input to weaving.
 
+Source basis — per kg prepared warp output.
+
 - Selected flow: Prepared warp yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured warp-yarn mass entering the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared warp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_sizing`
 
@@ -193,13 +203,15 @@ Record the prepared warp yarn entering warping, beaming, and optional sizing; we
 
 Record each size polymer, lubricant, preservative, and auxiliary at formulated-product mass; identify hazardous constituents when relevant to downstream desizing and waste-water treatment.
 
+Source basis — per kg prepared warp output.
+
 - Selected flow: Starch sizing agent
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued mass minus documented return, by recipe and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared warp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_sizing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -208,13 +220,15 @@ Record each size polymer, lubricant, preservative, and auxiliary at formulated-p
 
 This card records only fresh sizing water. Record electricity, steam, and each fuel as separate atomic exchanges when applicable; a dry or purchased-warp route shall report zero only with supporting route evidence.
 
+Source basis — per kg prepared warp output.
+
 - Selected flow: Fresh process water for textile sizing
 - Flow property / unit: Volume / m3
 - Amount rule: direct meter or batch-recipe fresh-water volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg prepared warp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_sizing`
 
@@ -230,13 +244,15 @@ This card records only fresh sizing water. Record electricity, steam, and each f
 
 Record the mass of yarn plus retained size delivered to weaving and retain a separate calculated size add-on.
 
+Source basis — per kg prepared warp output.
+
 - Selected flow: Prepared sized man-made-staple-fibre/cotton warp beam
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured output mass; calculate retained size by recipe or before/after mass difference
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared warp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_warp_sizing`
 
@@ -246,13 +262,15 @@ Record the mass of yarn plus retained size delivered to weaving and retain a sep
 
 Record discarded size liquor and sizing wash water sent to treatment. Record yarn waste, packaging, and any other solid residue as separate atomic exchanges in the produced dataset.
 
+Source basis — per kg prepared warp output.
+
 - Selected flow: Sizing waste water sent to treatment
 - Flow property / unit: Volume / m3
 - Amount rule: measured waste-water volume by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared warp output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_warp_sizing`
 
@@ -268,13 +286,15 @@ Record discarded size liquor and sizing wash water sent to treatment. Record yar
 
 Record warp and weft yarn separately and retain each yarn's fibre composition so the final blend can be calculated without relying only on a commercial label.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Prepared man-made-staple-fibre/cotton blended warp yarn
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured yarn issued to the loom less documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
 
@@ -282,13 +302,15 @@ Record warp and weft yarn separately and retain each yarn's fibre composition so
 
 This card records only compressed air delivered to weaving. Record loom electricity as a separate atomic exchange; use a documented allocation when the air meter is shared.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Compressed air `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered compressed-air volume at documented pressure and standard conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
 
@@ -304,13 +326,15 @@ This card records only compressed air delivered to weaving. Record loom electric
 
 Record the weighed greige fabric mass and measured length, width, and mass per unit area before any wet or final finishing.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Greige woven man-made staple fibre/cotton fabric
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted greige-fabric mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
 
@@ -320,13 +344,15 @@ Record the weighed greige fabric mass and measured length, width, and mass per u
 
 Measure yarn ends, loom waste, cut selvedges, and rejected fabric separately and record whether each stream is internally reused, externally recycled, or treated as waste.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Cut selvedge from man-made-staple-fibre/cotton woven fabric
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: weighed mass by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
 
@@ -336,13 +362,15 @@ Measure yarn ends, loom waste, cut selvedges, and rejected fabric separately and
 
 Record substance-specific dust emitted directly to air after any abatement; collected dust sent to treatment remains a waste flow rather than an elementary emission.
 
+Source basis — per kg greige fabric output.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: measured outlet mass flow integrated over operating time or a documented, technology-representative emission-factor calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg greige fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_weaving`
 - Sources: `eu-jrc-textiles-bref-2023`; `eu-bat-textiles-2022`
@@ -357,13 +385,15 @@ Record substance-specific dust emitted directly to air after any abatement; coll
 
 Record the incoming textile mass and state before each distinct desizing, scouring, bleaching, mercerising, washing, dyeing, printing, or wet-finishing operation.
 
+Source basis — per kg textile processed in the operation.
+
 - Selected flow: Greige man-made-staple-fibre/cotton woven fabric
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured conditioned fabric mass entering each distinct wet operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg textile processed in the operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 
@@ -371,13 +401,15 @@ Record the incoming textile mass and state before each distinct desizing, scouri
 
 Record fresh, reused, and recycled water separately by unit operation. Do not count reused internal water again as a new environmental withdrawal.
 
+Source basis — per kg textile processed in each distinct wet operation.
+
 - Selected flow: Fresh process water for textile wet processing
 - Flow property / unit: Volume / m3
 - Amount rule: metered or batch-recipe water supplied to each distinct operation, with internal reuse separately identified
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg textile processed in each distinct wet operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -395,13 +427,15 @@ Record fresh, reused, and recycled water separately by unit operation. Do not co
 
 Record sodium hydroxide supplied to scouring, mercerising, pH control, or another declared wet operation; retain solution concentration in the foreground record.
 
+Source basis — per kg textile processed in the applicable operation.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured active-product or as-supplied mass issued to the applicable recipe, with concentration disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg textile processed in the applicable operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -410,13 +444,15 @@ Record sodium hydroxide supplied to scouring, mercerising, pH control, or anothe
 
 Record 50% hydrogen peroxide solution only when supplied to the declared bleaching or oxidation recipe.
 
+Source basis — per kg textile processed in the applicable operation.
+
 - Selected flow: Hydrogen peroxide solution, 50% in water `afda772f-b130-4c32-9a89-c4e79ba4e0e8`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured as-supplied mass issued to the applicable recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg textile processed in the applicable operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -425,13 +461,15 @@ Record 50% hydrogen peroxide solution only when supplied to the declared bleachi
 
 Record one declared reactive-dye formulation when used for the cotton or artificial-cellulosic fraction; each distinct formulation requires its own atomic dataset row.
 
+Source basis — per kg textile dyed with the formulation.
+
 - Selected flow: Reactive dye formulation for cellulosic textile coloration
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured formulation mass issued to the applicable colour recipe minus documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg textile dyed with the formulation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -440,13 +478,15 @@ Record one declared reactive-dye formulation when used for the cotton or artific
 
 This card records only delivered steam mass. Record electricity, each direct fuel, and recovered heat as separate atomic exchanges by unit operation; avoid double counting on-site steam generation and delivered steam.
 
+Source basis — per kg textile processed in the applicable operation.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered consumption or documented calculation from fuel, steam, equipment, and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg textile processed in the applicable operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -463,13 +503,15 @@ This card records only delivered steam mass. Record electricity, each direct fue
 
 Record output mass, finish state, colour, retained chemical add-on where relevant, and moisture basis after each reported wet-processing stage.
 
+Source basis — per kg wet-processed fabric output.
+
 - Selected flow: Wet-processed man-made staple fibre/cotton woven fabric
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured conditioned output mass transferred to the next stage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg wet-processed fabric output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_processing`
 
@@ -479,13 +521,15 @@ Record output mass, finish state, colour, retained chemical add-on where relevan
 
 Record discharge volume by stream and destination together with recipe linkage, pH, temperature, and relevant pollutant concentrations; calculate pollutant loads before any allocation.
 
+Source basis — per kg textile processed in the applicable wet operation.
+
 - Selected flow: Textile wet-process waste water sent to treatment
 - Flow property / unit: Volume / m3
 - Amount rule: metered discharge volume; reconcile with water input, water retained in product, evaporation, reuse, and other measured losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg textile processed in the applicable wet operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -494,13 +538,15 @@ Record discharge volume by stream and destination together with recipe linkage, 
 
 Record separately all process residues, collected solids, unused paste, spent baths routed as waste, and off-specification chemicals, including treatment destination.
 
+Source basis — per kg textile processed in the applicable operation.
+
 - Selected flow: Textile wet-process chemical sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or calculated quantity by waste type and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg textile processed in the applicable operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_processing`
 
@@ -510,13 +556,15 @@ Record separately all process residues, collected solids, unused paste, spent ba
 
 Record only emissions that cross directly to air, water, or soil from the foreground process. Use substance-specific flows and keep pollutants sent to treatment in the corresponding waste-water or waste stream.
 
+Source basis — per kg textile processed in the relevant operation.
+
 - Selected flow: Formaldehyde to air, unspecified `08a91e70-3ddc-11dd-941b-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass load or calculation from concentration × standardized gas/water flow × operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg textile processed in the relevant operation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_processing`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -536,7 +584,7 @@ Record the incoming fabric state and mass before dry finishing, heat-setting, in
 - Amount rule: measured conditioned mass entering final finishing and inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inspection`
@@ -550,7 +598,7 @@ Record purchased thermal energy for drying, heat-setting, curing, or other therm
 - Amount rule: metered delivered thermal energy attributable to thermally treated textile
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inspection`
@@ -574,7 +622,7 @@ Record polyethylene film issued for wrapping conforming fabric separately from p
 - Amount rule: measured film mass issued to conforming fabric, net of documented return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inspection`
@@ -588,7 +636,7 @@ Record the paperboard winding core or tube as a separate packaging input and exc
 - Amount rule: measured core mass issued to conforming fabric
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inspection`
@@ -605,12 +653,14 @@ Record the paperboard winding core or tube as a separate packaging input and exc
 
 This output realizes the functional unit. It shall carry every required qualifier and shall exclude packaging mass.
 
+Output measurement — fixed reference amount of 1 kg after normalization from measured conforming output mass.
+
 - Selected flow: Woven fabrics of man-made staple fibres, containing less than 85% of such fibres, mixed mainly or solely with cotton `139eadcb-ee5a-4a0c-8194-64a890e77433`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg after normalization from measured conforming output mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_finishing_inspection`
@@ -626,7 +676,7 @@ Record fabric offcuts, samples, downgraded product not sold as the reference pro
 - Amount rule: weighed mass by category and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg conforming net fabric output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_inspection`
@@ -637,13 +687,15 @@ Record fabric offcuts, samples, downgraded product not sold as the reference pro
 
 For heat-setting, coating, drying, singeing, or other relevant thermal treatment, record substance-specific direct emissions after abatement and report the corresponding air-to-textile or operating basis.
 
+Source basis — per kg textile thermally finished.
+
 - Selected flow: Formaldehyde to air, unspecified `08a91e70-3ddc-11dd-941b-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured concentration × standardized exhaust-gas volume, integrated over representative operation; use a documented emission factor only when measurement is unavailable and applicability is demonstrated
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg textile thermally finished
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_inspection`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -658,13 +710,15 @@ For heat-setting, coating, drying, singeing, or other relevant thermal treatment
 
 Record sodium hydroxide used for pH control as a separate treatment-chemical exchange, with solution concentration disclosed.
 
+Source basis — per m3 waste water treated and per kg reference fabric.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured active-product or as-supplied mass dosed to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 waste water treated and per kg reference fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 
@@ -674,13 +728,15 @@ Record sodium hydroxide used for pH control as a separate treatment-chemical exc
 
 Transfer the same volume and pollutant loads reported as wet-processing waste output; preserve stream identity and avoid creating a second generation event.
 
+Source basis — per m3 treated and per kg reference fabric.
+
 - Selected flow: Textile wet-process waste water sent to on-site treatment
 - Flow property / unit: Volume / m3
 - Amount rule: measured inlet volume and calculated substance-specific loads
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 treated and per kg reference fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -695,13 +751,15 @@ Transfer the same volume and pollutant loads reported as wet-processing waste ou
 
 Record recovered water or material only when it meets a declared specification and is transferred for reuse; otherwise retain it as a waste or elementary discharge.
 
+Source basis — per m3 waste water treated.
+
 - Selected flow: Recovered textile-process water
 - Flow property / unit: Volume / m3
 - Amount rule: measured quantity meeting the declared reuse specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 waste water treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 
@@ -711,13 +769,15 @@ Record recovered water or material only when it meets a declared specification a
 
 Record wet and dry mass, dry-solids content, hazardous classification, and treatment destination without crediting recycling unless the allocation rule is applied and disclosed.
 
+Source basis — per m3 waste water treated and per kg reference fabric.
+
 - Selected flow: Textile waste-water-treatment sludge
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured wet mass and dry-solids fraction; report dry mass as a calculated companion value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 waste water treated and per kg reference fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
 
@@ -727,13 +787,15 @@ Record wet and dry mass, dry-solids content, hazardous classification, and treat
 
 Record chemical oxygen demand as an elementary emission only for a direct discharge from the foreground treatment system; off-site transfer remains a waste flow.
 
+Source basis — per m3 waste water treated and per kg reference fabric.
+
 - Selected flow: Chemical Oxygen Demand to water, unspecified `e57fc631-2c77-457a-aa30-be79e357792b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: matched effluent COD concentration and discharge volume for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 waste water treated and per kg reference fabric
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-jrc-textiles-bref-2023`
@@ -754,12 +816,12 @@ Record chemical oxygen demand as an elementary emission only for a direct discha
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_receipt_preparation` | `yarn_receipt_and_preparation` | incoming yarn, preparation electricity, prepared yarn, and preparation waste | receiving, supplier, meter, and production records | supplier; lot; yarn identifier; fibre type and share; yarn count; gross/net mass; moisture basis; accepted/rejected mass; meter reading; operating time; waste type and destination | calibrated scale, supplier certificate verified by incoming inspection, electricity meter or documented equipment allocation, and waste weigh ticket | kg, %, kWh | each lot and meter interval; aggregate monthly | representative 12-month period or the complete shorter campaign with justification | all receiving and preparation operations serving the reference product | sum by yarn type and lot; allocate shared electricity by metered use or operating time; normalize to accepted prepared-yarn and final reference mass | calibration records, supplier certificates, laboratory composition checks, meter records, and waste receipts |
-| `cp_warp_sizing` | `warp_preparation_and_sizing` | warp yarn, sizing recipe, water, utilities, prepared warp, and sizing waste | batch recipe, issue/return, meter, and production records | warp lot; input/output mass; size product and quantity; recipe volume; water; electricity; steam/fuel; retained add-on; waste-water volume; solid waste and destination | calibrated scale, dosing record, recipe controller, utility meter, and waste measurement | kg, m3, kWh | each batch or beam; aggregate monthly | representative 12-month period or complete campaign | every included warping, beaming, and sizing line | subtract documented material returns; calculate retained size and normalize all inputs/outputs to prepared warp and reference fabric | scale/meter calibration, batch sheet, chemical inventory, and mass-balance review |
-| `cp_weaving` | `weaving` | warp/weft yarn, energy, greige fabric, textile waste, and direct dust | loom, meter, production, quality, waste, and emission records | loom id; technology; yarn issued/returned; operating time; electricity; compressed air; greige length/width/basis mass/net mass; reject mass; waste destination; dust concentration/flow or factor | loom counter, calibrated scale, electricity/air meter, QC test, waste weigh ticket, and representative emission measurement | kg, m, m2, g/m2, kWh, kg pollutant | each lot and meter interval; emissions at representative operation | representative 12-month period or complete campaign | every loom and shared preparation system serving the reference product | reconcile yarn input with greige output and waste; allocate shared utilities by metered use or loom operating time | meter/scale calibration, loom logs, QC report, waste receipt, and emission-method record |
-| `cp_wet_processing` | `wet_pretreatment_and_coloration` | fabric, water, chemicals, utilities, output, waste water, residues, and direct emissions | batch/continuous recipe, flowmeter, dosing, meter, laboratory, waste, and emissions records | operation/recipe; textile input/output mass; repeat count and reason; fresh/reused water; chemical identity/quantity/density; electricity; steam/fuel; waste-water flow/pH/temperature/conductivity; pollutant concentration; waste; air concentration/flow | automated recipe controller, calibrated flow/energy meter, issue/return record, laboratory analysis, and compliant emission monitoring | kg, m3, kWh, concentration and kg pollutant | each operation and meter interval; environmental monitoring at required risk-based frequency; aggregate monthly and annually | representative 12-month period or complete campaign | every included wet-processing line and relevant discharge/emission point | retain distinct operations and repeats; calculate mass loads from concentration and flow; do not count internal water reuse as new withdrawal | calibration, chain of custody, laboratory QA/QC, recipe record, and discharge/emission report |
-| `cp_finishing_inspection` | `finishing_inspection_and_packaging` | finishing utilities, packaging, conforming fabric, rejects, and air emissions | meter, production, packing, QC, waste, and emission records | finish route; equipment; input/output mass; length; width; basis mass; moisture; temperature; operating time; energy; package material/mass; quality grade; reject cause/mass; emission concentration/flow | calibrated scale and meter, line controller, laboratory/QC test, packing issue record, waste receipt, and representative emission measurement | kg, m, g/m2, kWh, kg pollutant | each lot and meter interval; aggregate monthly | representative 12-month period or complete campaign | every included finishing, inspection, and packing line | separate net fabric from packaging; normalize only conforming output; allocate shared utilities by meter or operating time | calibration, QC specification and result, batch release, packing record, and emission-method record |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | untreated waste water, treatment inputs, recovered outputs, sludge, and final effluent | flowmeter, dosing, meter, laboratory, sludge, recovery, and discharge records | inlet/outlet flow; pH; temperature; conductivity; relevant pollutant concentrations; chemical dose; electricity; sludge wet/dry mass; recovery quantity/specification; discharge destination | calibrated flow/energy meter, dosing log, accredited or controlled laboratory analysis, sludge weigh ticket, and discharge monitoring | m3, kg, kWh, concentration | continuous or batch flow; pollutant monitoring at risk-based frequency; aggregate monthly and annually | representative 12-month period or complete campaign | complete on-site treatment system receiving foreground waste water | calculate inlet/outlet pollutant loads; reconcile water flow; allocate shared treatment by causal volume and pollutant load | calibration, blanks/duplicates, chain of custody, laboratory QA/QC, disposal receipt, and permit report |
+| `cp_yarn_receipt_preparation` | `yarn_receipt_and_preparation` | incoming yarn, preparation electricity, prepared yarn, and preparation waste | receiving, supplier, meter, and production records | supplier; lot; yarn identifier; fibre type and share; yarn count; gross/net mass; moisture basis; accepted/rejected mass; meter reading; operating time; waste type and destination | calibrated scale, supplier certificate verified by incoming inspection, electricity meter or documented equipment allocation, and waste weigh ticket. sum by yarn type and lot; allocate shared electricity by metered use or operating time; normalize to accepted prepared-yarn and final reference mass | kg, %, kWh | each lot and meter interval; aggregate monthly | representative 12-month period or the complete shorter campaign with justification | all receiving and preparation operations serving the reference product | per 1 kg reference flow | calibration records, supplier certificates, laboratory composition checks, meter records, and waste receipts |
+| `cp_warp_sizing` | `warp_preparation_and_sizing` | warp yarn, sizing recipe, water, utilities, prepared warp, and sizing waste | batch recipe, issue/return, meter, and production records | warp lot; input/output mass; size product and quantity; recipe volume; water; electricity; steam/fuel; retained add-on; waste-water volume; solid waste and destination | calibrated scale, dosing record, recipe controller, utility meter, and waste measurement. subtract documented material returns; calculate retained size and normalize all inputs/outputs to prepared warp and reference fabric | kg, m3, kWh | each batch or beam; aggregate monthly | representative 12-month period or complete campaign | every included warping, beaming, and sizing line | per 1 kg reference flow | scale/meter calibration, batch sheet, chemical inventory, and mass-balance review |
+| `cp_weaving` | `weaving` | warp/weft yarn, energy, greige fabric, textile waste, and direct dust | loom, meter, production, quality, waste, and emission records | loom id; technology; yarn issued/returned; operating time; electricity; compressed air; greige length/width/basis mass/net mass; reject mass; waste destination; dust concentration/flow or factor | loom counter, calibrated scale, electricity/air meter, QC test, waste weigh ticket, and representative emission measurement. reconcile yarn input with greige output and waste; allocate shared utilities by metered use or loom operating time | kg, m, m2, g/m2, kWh, kg pollutant | each lot and meter interval; emissions at representative operation | representative 12-month period or complete campaign | every loom and shared preparation system serving the reference product | per 1 kg reference flow | meter/scale calibration, loom logs, QC report, waste receipt, and emission-method record |
+| `cp_wet_processing` | `wet_pretreatment_and_coloration` | fabric, water, chemicals, utilities, output, waste water, residues, and direct emissions | batch/continuous recipe, flowmeter, dosing, meter, laboratory, waste, and emissions records | operation/recipe; textile input/output mass; repeat count and reason; fresh/reused water; chemical identity/quantity/density; electricity; steam/fuel; waste-water flow/pH/temperature/conductivity; pollutant concentration; waste; air concentration/flow | automated recipe controller, calibrated flow/energy meter, issue/return record, laboratory analysis, and compliant emission monitoring. retain distinct operations and repeats; calculate mass loads from concentration and flow; do not count internal water reuse as new withdrawal | kg, m3, kWh, concentration and kg pollutant | each operation and meter interval; environmental monitoring at required risk-based frequency; aggregate monthly and annually | representative 12-month period or complete campaign | every included wet-processing line and relevant discharge/emission point | per 1 kg reference flow | calibration, chain of custody, laboratory QA/QC, recipe record, and discharge/emission report |
+| `cp_finishing_inspection` | `finishing_inspection_and_packaging` | finishing utilities, packaging, conforming fabric, rejects, and air emissions | meter, production, packing, QC, waste, and emission records | finish route; equipment; input/output mass; length; width; basis mass; moisture; temperature; operating time; energy; package material/mass; quality grade; reject cause/mass; emission concentration/flow | calibrated scale and meter, line controller, laboratory/QC test, packing issue record, waste receipt, and representative emission measurement. separate net fabric from packaging; normalize only conforming output; allocate shared utilities by meter or operating time | kg, m, g/m2, kWh, kg pollutant | each lot and meter interval; aggregate monthly | representative 12-month period or complete campaign | every included finishing, inspection, and packing line | per 1 kg reference flow | calibration, QC specification and result, batch release, packing record, and emission-method record |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | untreated waste water, treatment inputs, recovered outputs, sludge, and final effluent | flowmeter, dosing, meter, laboratory, sludge, recovery, and discharge records | inlet/outlet flow; pH; temperature; conductivity; relevant pollutant concentrations; chemical dose; electricity; sludge wet/dry mass; recovery quantity/specification; discharge destination | calibrated flow/energy meter, dosing log, accredited or controlled laboratory analysis, sludge weigh ticket, and discharge monitoring. calculate inlet/outlet pollutant loads; reconcile water flow; allocate shared treatment by causal volume and pollutant load | m3, kg, kWh, concentration | continuous or batch flow; pollutant monitoring at risk-based frequency; aggregate monthly and annually | representative 12-month period or complete campaign | complete on-site treatment system receiving foreground waste water | per 1 kg reference flow | calibration, blanks/duplicates, chain of custody, laboratory QA/QC, disposal receipt, and permit report |
 
 ### Calculation Rules
 
@@ -773,6 +835,7 @@ Record chemical oxygen demand as an elementary emission only for a direct discha
 | `calc_water_balance` | wet processing and waste-water treatment | `fresh_withdrawal + transferred_water = effluent + evaporation + retained_water + recovered_export + inventory_change`; internal reuse is tracked but not counted as new withdrawal | flowmeter and recipe volumes; product moisture; effluent and recovery volumes | water-balance residual and fresh-water intensity | `eu-jrc-textiles-bref-2023` |
 | `calc_pollutant_load` | waste-water and air emissions | `load_kg = concentration × standardized_flow_or_volume × operating_time × unit_conversion`; use matched sampling and flow periods and report values below detection limits consistently | concentration; flow/volume; duration; detection limit; standard conditions | substance-specific kg emission per kg reference fabric | `eu-jrc-textiles-bref-2023` |
 | `calc_treatment_removal` | on-site waste-water treatment | `removal = inlet_load - outlet_load - recovered_load - retained_inventory_change`; do not report negative or greater-than-input removal without investigation | inlet/outlet pollutant loads; recovered outputs; inventory changes | removed load, final discharge, and reconciliation residual | `eu-jrc-textiles-bref-2023` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

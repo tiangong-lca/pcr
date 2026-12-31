@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg of the as-sold orange juice product"
   how_well: "Meets the declared product specification and applicable orange-juice authenticity, composition, hygiene, and labelling requirements; route and soluble-solids basis are disclosed"
   how_long_or_cycle: "One production batch or accounting period at the manufacturer-gate handoff; no use-stage service duration is implied"
-  reference_flow_link: "The reference product output row orange_juice_reference_output is exactly 1 kg per reference flow"
+  reference_flow_link: "orange_juice_reference_output"
 system_boundary:
   rules:
     - rule_id: boundary_foreground_route
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every orange, purchased juice or concentrate, ingredient, packaging material, energy carrier, water supply, treatment service, and other technosphere input crossing the boundary requires a geographically, technologically, and temporally appropriate upstream dataset or an explicit data gap."
   disclosure: "Declare starting product state, supplier-gate boundary, included unit operations, outsourced operations, storage and preservation state, packaging boundary, cut-offs, allocation choices, and any downstream stages added beyond the manufacturer gate."
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Orange juice"
     uuid: "858ebbd0-452b-443d-9964-94ee3f2c1c57"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,7 +184,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -203,14 +203,14 @@ process_inventory:
           name: "Internal intermediate product; no external Tiangong flow is prescribed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the fruit mass released to extraction after removal of debris and rejected fruit."
+          description: "Record the fruit mass released to extraction after removal of debris and rejected fruit. Source basis — per kg accepted prepared oranges."
           amount:
             expression: "Calculated as received oranges minus measured debris and rejected fruit, reconciled with direct transfer mass where available"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted prepared oranges"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_mass_balance
@@ -222,14 +222,14 @@ process_inventory:
           name: "Dataset-specific Tiangong waste flow matching material and treatment destination; UUID shall be selected and read back when the foreground package is built"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record each measured destination separately when rejected fruit, leaves, soil, or other debris leaves the preparation process."
+          description: "Record each measured destination separately when rejected fruit, leaves, soil, or other debris leaves the preparation process. Source basis — per kg accepted prepared oranges."
           amount:
             expression: "Measured mass by material class and destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted prepared oranges"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -240,14 +240,14 @@ process_inventory:
           name: "Dataset-specific Tiangong wastewater flow matching discharge or treatment destination; UUID shall be selected and read back when the foreground package is built"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater leaving washing after subtracting separately measured recirculation and evaporation; retain pollutant measurements where available."
+          description: "Record wastewater leaving washing after subtracting separately measured recirculation and evaporation; retain pollutant measurements where available. Source basis — per kg accepted prepared oranges."
           amount:
             expression: "Metered discharge attributable to fruit preparation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg accepted prepared oranges"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_wastewater
@@ -265,14 +265,14 @@ process_inventory:
           name: "Internal intermediate product; no external Tiangong flow is prescribed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Transfer the reconciled intermediate mass from prepared_oranges_output without adding an upstream burden a second time."
+          description: "Transfer the reconciled intermediate mass from prepared_oranges_output without adding an upstream burden a second time. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "Equal to the linked prepared-orange output from the preceding foreground process"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_material_mass_balance
@@ -283,14 +283,14 @@ process_inventory:
           name: "Potable or process-water supply matching the facility source"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record extraction make-up water separately when used by the declared extraction and finishing route."
+          description: "Record extraction make-up water separately when used by the declared extraction and finishing route. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "metered or batch-recorded water addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -303,14 +303,14 @@ process_inventory:
           name: "Pectinase enzyme preparation product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record pectinase enzyme preparation separately when used by the declared extraction and finishing route."
+          description: "Record pectinase enzyme preparation separately when used by the declared extraction and finishing route. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured batch dose at delivered concentration"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -323,14 +323,14 @@ process_inventory:
           name: "Ascorbic acid product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record ascorbic acid processing aid separately when used by the declared extraction and finishing route."
+          description: "Record ascorbic acid processing aid separately when used by the declared extraction and finishing route. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured batch dose"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -343,14 +343,14 @@ process_inventory:
           name: "Declared mineral or cellulose filter-aid product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record filtration aid separately when used by the declared extraction and finishing route."
+          description: "Record filtration aid separately when used by the declared extraction and finishing route. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured issue to extraction or finishing equipment"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -369,14 +369,14 @@ process_inventory:
           name: "Internal intermediate orange juice; use the representative Tiangong reference flow only if the intermediate is also the declared reference product"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record juice after extraction and finishing before concentration, reconstitution, or final stabilization. Measure mass and °Brix at the defined transfer point."
+          description: "Record juice after extraction and finishing before concentration, reconstitution, or final stabilization. Measure mass and °Brix at the defined transfer point. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "Measured transfer mass with paired soluble-solids measurement"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -389,14 +389,14 @@ process_inventory:
           name: "Orange peel co-product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste."
+          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured exported mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -408,14 +408,14 @@ process_inventory:
           name: "Orange pulp or juice-cell co-product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste."
+          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured exported mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -427,14 +427,14 @@ process_inventory:
           name: "Orange-seed co-product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste."
+          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured exported mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -446,14 +446,14 @@ process_inventory:
           name: "Orange essential-oil product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste."
+          description: "Record this exported co-product with separate mass, specification, market status, and destination; material without an economic product function is waste. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured exported mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -466,14 +466,14 @@ process_inventory:
           name: "Orange-peel food-residue waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record waste orange peel separately by treatment destination before recovery credit or netting."
+          description: "Record waste orange peel separately by treatment destination before recovery credit or netting. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured peel not released as a co-product"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -485,14 +485,14 @@ process_inventory:
           name: "Orange-pulp or juice-cell residue waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record waste orange pulp and cells separately by treatment destination before recovery credit or netting."
+          description: "Record waste orange pulp and cells separately by treatment destination before recovery credit or netting. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured pulp and cells not released as co-products"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -504,14 +504,14 @@ process_inventory:
           name: "Orange-seed residue waste flow"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record waste orange seeds separately by treatment destination before recovery credit or netting."
+          description: "Record waste orange seeds separately by treatment destination before recovery credit or netting. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "measured seeds not released as a co-product"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -523,14 +523,14 @@ process_inventory:
           name: "Wastewater flow matching the receiving treatment route"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record extraction wastewater separately by treatment destination before recovery credit or netting."
+          description: "Record extraction wastewater separately by treatment destination before recovery credit or netting. Source basis — per kg intermediate orange juice output."
           amount:
             expression: "metered discharge or reconciled extraction water balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg intermediate orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -548,14 +548,14 @@ process_inventory:
           name: "Internal intermediate product; no external Tiangong flow is prescribed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the linked juice mass and measured °Brix entering evaporation or another physical concentration operation."
+          description: "Record the linked juice mass and measured °Brix entering evaporation or another physical concentration operation. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "Measured feed mass with paired °Brix"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -566,14 +566,14 @@ process_inventory:
           name: "Purchased electricity supply matching facility voltage and geography"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record concentration electricity separately for the included concentration route."
+          description: "Record concentration electricity separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "metered evaporator, pump, vacuum, and cooling-system electricity"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -585,14 +585,14 @@ process_inventory:
           name: "Purchased steam supply matching declared steam conditions"
           flow_type: "product"
           property_unit: "Energy or Mass / MJ or kg steam"
-          description: "Record concentration steam separately for the included concentration route."
+          description: "Record concentration steam separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "steam meter reading corrected for conditions and condensate return"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -604,13 +604,13 @@ process_inventory:
           name: "Natural gas supply matching facility geography and pressure"
           flow_type: "product"
           property_unit: "Energy or Volume / MJ lower heating value or Nm3"
-          description: "Record concentration natural gas separately for the included concentration route."
+          description: "Record concentration natural gas separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "fuel meter reading with lower heating value and standard-condition conversion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -623,14 +623,14 @@ process_inventory:
           name: "Process-water supply matching the facility source"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record concentration cooling-water make-up separately for the included concentration route."
+          description: "Record concentration cooling-water make-up separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "make-up meter reading after separating recirculation and blowdown"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -642,14 +642,14 @@ process_inventory:
           name: "Ammonia (R717) refrigerant product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record concentration r717 make-up separately for the included concentration route."
+          description: "Record concentration r717 make-up separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "service-log make-up mass; circulating charge is not consumption"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -661,14 +661,14 @@ process_inventory:
           name: "R404A refrigerant product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record concentration r404a make-up separately for the included concentration route."
+          description: "Record concentration r404a make-up separately for the included concentration route. Source basis — per kg orange juice concentrate."
           amount:
             expression: "service-log make-up mass; circulating charge is not consumption"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_utility_records
@@ -686,14 +686,14 @@ process_inventory:
           name: "Use a current specific Tiangong orange juice concentrate flow when publicly available and semantically matched; otherwise use the representative Orange juice flow with an explicit concentrated-product qualifier"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record concentrate mass, °Brix, recovered aroma or volatile components added back, and storage condition."
+          description: "Record concentrate mass, °Brix, recovered aroma or volatile components added back, and storage condition. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "Measured concentrate output mass with paired °Brix"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -706,14 +706,14 @@ process_inventory:
           name: "Orange-aroma product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification."
+          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "measured recovered mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -725,14 +725,14 @@ process_inventory:
           name: "Orange volatile-component product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification."
+          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "measured recovered mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -744,14 +744,14 @@ process_inventory:
           name: "Orange essential-oil product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification."
+          description: "Record this recovered component separately by disposition before internal reuse, sale, or waste classification. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "measured recovered mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_coproduct_allocation
@@ -764,14 +764,14 @@ process_inventory:
           name: "Process-condensate flow"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record evaporator condensate separately by reuse, discharge, or treatment destination."
+          description: "Record evaporator condensate separately by reuse, discharge, or treatment destination. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "metered condensate or concentration water balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -783,14 +783,14 @@ process_inventory:
           name: "Wastewater flow matching the receiving treatment route"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater from cleaning concentration equipment separately from process condensate."
+          description: "Record wastewater from cleaning concentration equipment separately from process condensate. Source basis — per kg orange juice concentrate output."
           amount:
             expression: "metered discharge or documented cleaning-water balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per kg orange juice concentrate output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_water_wastewater
@@ -809,7 +809,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -828,7 +828,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg orange juice concentrate"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -845,14 +845,14 @@ process_inventory:
           name: "Current specific Tiangong concentrate flow when matched; otherwise the representative Orange juice flow with an explicit concentrate qualifier and upstream dataset"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record concentrate mass, supplier or linked foreground dataset, measured °Brix, and whether it is purchased or internally transferred."
+          description: "Record concentrate mass, supplier or linked foreground dataset, measured °Brix, and whether it is purchased or internally transferred. Source basis — per kg blended orange juice output."
           amount:
             expression: "Measured concentrate mass charged to the batch"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -864,14 +864,14 @@ process_inventory:
           name: "Dataset-specific Tiangong potable-water product flow matching the supply; UUID shall be selected and read back when the foreground package is built"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record water added to restore concentrate to the declared product specification. The water supply shall meet the applicable potable-water requirement."
+          description: "Record water added to restore concentrate to the declared product specification. The water supply shall meet the applicable potable-water requirement. Source basis — per kg blended orange juice output."
           amount:
             expression: "Metered batch addition, reconciled with final mass and soluble-solids balance"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -883,14 +883,14 @@ process_inventory:
           name: "Orange-aroma product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record restored orange aroma separately when it is permitted, declared, and physically added; do not use it as a balancing flow."
+          description: "Record restored orange aroma separately when it is permitted, declared, and physically added; do not use it as a balancing flow. Source basis — per kg blended orange juice output."
           amount:
             expression: "measured batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -902,14 +902,14 @@ process_inventory:
           name: "Orange volatile-component product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record restored orange volatile components separately when it is permitted, declared, and physically added; do not use it as a balancing flow."
+          description: "Record restored orange volatile components separately when it is permitted, declared, and physically added; do not use it as a balancing flow. Source basis — per kg blended orange juice output."
           amount:
             expression: "measured batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -921,14 +921,14 @@ process_inventory:
           name: "Orange pulp or juice-cell product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record restored orange pulp and cells separately when it is permitted, declared, and physically added; do not use it as a balancing flow."
+          description: "Record restored orange pulp and cells separately when it is permitted, declared, and physically added; do not use it as a balancing flow. Source basis — per kg blended orange juice output."
           amount:
             expression: "measured batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -940,14 +940,14 @@ process_inventory:
           name: "Ascorbic acid product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record ascorbic acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow."
+          description: "Record ascorbic acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow. Source basis — per kg blended orange juice output."
           amount:
             expression: "measured batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -959,14 +959,14 @@ process_inventory:
           name: "Citric acid product flow"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record citric acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow."
+          description: "Record citric acid addition separately when it is permitted, declared, and physically added; do not use it as a balancing flow. Source basis — per kg blended orange juice output."
           amount:
             expression: "measured batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -984,14 +984,14 @@ process_inventory:
           name: "Internal intermediate product; use the representative Tiangong flow only if this is the reference-product handoff"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record final blended mass and measured °Brix before stabilization or handoff."
+          description: "Record final blended mass and measured °Brix before stabilization or handoff. Source basis — per kg blended orange juice output."
           amount:
             expression: "Measured output mass with paired °Brix and mass-balance reconciliation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_product_quality_mass
@@ -1004,14 +1004,14 @@ process_inventory:
           name: "Dataset-specific Tiangong waste flow matching product state and treatment destination; UUID shall be selected and read back when the foreground package is built"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record reworked internal material as an internal transfer; record only net discarded product by destination as waste."
+          description: "Record reworked internal material as an internal transfer; record only net discarded product by destination as waste. Source basis — per kg blended orange juice output."
           amount:
             expression: "Measured net discarded mass after rework"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg blended orange juice output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_material_mass_balance
@@ -1034,7 +1034,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1052,7 +1052,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1071,7 +1071,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1084,13 +1084,13 @@ process_inventory:
           name: "Natural gas supply matching facility geography and pressure"
           flow_type: "product"
           property_unit: "Energy or Volume / MJ lower heating value or Nm3"
-          description: "Record final-conditioning natural gas separately for pasteurization or other declared preservation, cooling, storage, and filling."
+          description: "Record final-conditioning natural gas separately for pasteurization or other declared preservation, cooling, storage, and filling. Source basis — per 1 kg reference orange juice."
           amount:
             expression: "fuel meter reading with lower heating value and standard-condition conversion"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "fuel_inventory"
             evidence:
               kind: "calculated_from_collection"
@@ -1109,7 +1109,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1128,7 +1128,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1147,7 +1147,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1166,7 +1166,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1184,7 +1184,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1202,7 +1202,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1220,7 +1220,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1238,7 +1238,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1256,7 +1256,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1274,7 +1274,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1292,7 +1292,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1310,7 +1310,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1328,7 +1328,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1348,13 +1348,13 @@ process_inventory:
           flow_ref:
             uuid: "858ebbd0-452b-443d-9964-94ee3f2c1c57"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "This is the quantitative reference. Record conforming net output at the declared bulk or packaged handoff and preserve all required qualifiers."
+          description: "This is the quantitative reference. Record conforming net output at the declared bulk or packaged handoff and preserve all required qualifiers. Output measurement — Exactly 1 kg after normalization from measured conforming net output."
           amount:
-            expression: "Exactly 1 kg after normalization from measured conforming net output"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -1372,7 +1372,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1391,7 +1391,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1410,7 +1410,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1429,7 +1429,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1448,7 +1448,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1467,7 +1467,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1486,7 +1486,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1505,7 +1505,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1524,7 +1524,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1543,7 +1543,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1562,7 +1562,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1581,7 +1581,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1601,7 +1601,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1620,7 +1620,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg reference orange juice"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1657,84 +1657,84 @@ dataset_production:
       flow_role: "Fruit, ingredients, aids, intermediate transfers, rejects, residues, and losses"
       record_type: "Scale tickets, batch sheets, inventory issues, and destination records"
       raw_fields: "timestamp; batch_id; material_id; gross_mass; tare_mass; net_mass; route; destination; instrument_id"
-      collection_method: "Calibrated scales and reconciled batch or inventory records"
+      collection_method: "Calibrated scales and reconciled batch or inventory records. Sum net mass by material and destination; reconcile opening inventory plus receipts against closing inventory plus outputs and losses; normalize after allocation"
       unit: "kg"
       frequency: "Each batch or receipt"
       temporal_coverage: "At least 12 representative months, or the full shorter seasonal campaign with season disclosed"
       site_scope: "Every included facility and outsourced controlled operation"
-      aggregation_rule: "Sum net mass by material and destination; reconcile opening inventory plus receipts against closing inventory plus outputs and losses; normalize after allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, batch sign-off, inventory reconciliation, and destination evidence"
     - protocol_id: cp_product_quality_mass
       process_id: "juice_extraction_finishing_juice_concentration_storage_juice_reconstitution_blending_stabilization_filling_handoff"
       flow_role: "Juice mass, °Brix, route state, pulp, treatment, and handoff quality"
       record_type: "Flowmeter or scale records, laboratory results, product specification, and batch release"
       raw_fields: "timestamp; batch_id; input_mass; output_mass; brix; sample_temperature; method; pulp_content; treatment; product_state; release_status"
-      collection_method: "Paired mass and representative product sampling using the applicable analytical method"
+      collection_method: "Paired mass and representative product sampling using the applicable analytical method. Mass-weight batch results; do not average concentrate and single-strength states without separate strata"
       unit: "kg and °Brix"
       frequency: "Each batch, tank, or custody-transfer lot"
       temporal_coverage: "Same period as the inventory"
       site_scope: "Every included product line and product state"
-      aggregation_rule: "Mass-weight batch results; do not average concentrate and single-strength states without separate strata"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Instrument calibration, laboratory method, sample chain, product specification, and release record"
     - protocol_id: cp_utility_records
       process_id: "juice_concentration_storage_stabilization_filling_handoff"
       flow_role: "Electricity, fuels, steam, heat, cooling, and refrigerant balance"
       record_type: "Dedicated meters, invoices, equipment logs, and refrigerant service records"
       raw_fields: "timestamp; meter_id; opening; closing; unit; fuel_or_refrigerant_id; purchase; recovery; closing_inventory; operating_hours"
-      collection_method: "Prefer dedicated meters; otherwise allocate shared utilities using a documented engineering driver"
+      collection_method: "Prefer dedicated meters; otherwise allocate shared utilities using a documented engineering driver. Subtract non-production use and internal transfers; allocate shared use using the declared driver; convert once and normalize after allocation"
       unit: "Native meter or invoice unit"
       frequency: "Continuous or monthly, with batch links where available"
       temporal_coverage: "At least 12 representative months or the full seasonal campaign"
       site_scope: "Every included facility and relevant utility system"
-      aggregation_rule: "Subtract non-production use and internal transfers; allocate shared use using the declared driver; convert once and normalize after allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoices, runtime logs, service records, and allocation calculation"
     - protocol_id: cp_water_wastewater
       process_id: "orange_receiving_preparation_juice_extraction_finishing_juice_concentration_storage_stabilization_filling_handoff"
       flow_role: "Water supply, internal recirculation, net wastewater, and pollutant load"
       record_type: "Supply and discharge meters, cleaning logs, treatment records, and laboratory analyses"
       raw_fields: "timestamp; source; supplied_volume; recirculated_volume; discharged_volume; destination; pollutant; concentration; sample_method"
-      collection_method: "Meter each major water circuit and discharge point; sample pollutants at representative operating conditions"
+      collection_method: "Meter each major water circuit and discharge point; sample pollutants at representative operating conditions. Report gross supply, internal recirculation, and net discharge separately; calculate pollutant mass as volume times measured concentration"
       unit: "m3 and pollutant-specific units"
       frequency: "Continuous or per batch; analyses at permit or risk-based frequency"
       temporal_coverage: "At least 12 representative months or the full seasonal campaign"
       site_scope: "Every included facility, discharge point, and outsourced treatment route"
-      aggregation_rule: "Report gross supply, internal recirculation, and net discharge separately; calculate pollutant mass as volume times measured concentration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, sampling plan, laboratory reports, permit records, and treatment receipts"
     - protocol_id: cp_coproduct_allocation
       process_id: "juice_extraction_finishing_juice_concentration_storage"
       flow_role: "Saleable co-product quantity, function, price, and destination"
       record_type: "Scale tickets, sales records, specifications, and contracts"
       raw_fields: "timestamp; batch_id; coproduct_id; mass; specification; destination; price; currency; price_basis; revenue"
-      collection_method: "Measure exported quantity and use transaction or contract prices from the same period"
+      collection_method: "Measure exported quantity and use transaction or contract prices from the same period. Apply subdivision first; otherwise calculate allocation shares from the selected physical driver or same-period economic values"
       unit: "kg and currency per declared unit"
       frequency: "Each shipment; prices summarized monthly or seasonally"
       temporal_coverage: "Same representative period as the inventory"
       site_scope: "All facilities producing co-products"
-      aggregation_rule: "Apply subdivision first; otherwise calculate allocation shares from the selected physical driver or same-period economic values"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale calibration, invoices, contracts, specification, allocation workbook, and sensitivity record"
     - protocol_id: cp_packaging_records
       process_id: "stabilization_filling_handoff"
       flow_role: "Primary, secondary, and tertiary packaging"
       record_type: "Bills of materials, issue and return records, item counts, and package mass tests"
       raw_fields: "packaging_id; material; items_issued; items_returned; item_mass; filled_units; scrap_mass"
-      collection_method: "Reconcile issued and returned items and verify item mass with representative weighing"
+      collection_method: "Reconcile issued and returned items and verify item mass with representative weighing. Net items used times measured item mass plus measured scrap, divided by conforming product mass"
       unit: "item and kg"
       frequency: "Each production batch or packaging run"
       temporal_coverage: "Same representative period as the inventory"
       site_scope: "Each included packaging configuration and line"
-      aggregation_rule: "Net items used times measured item mass plus measured scrap, divided by conforming product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Approved bill of materials, scale calibration, package mass sample, and reconciliation"
     - protocol_id: cp_waste_records
       process_id: "stabilization_filling_handoff"
       flow_role: "Rejected juice, packaging waste by material, and filling or cleaning wastewater"
       record_type: "Reject logs, packaging reconciliation, waste dispatch records, and wastewater meters"
       raw_fields: "timestamp; batch_id; waste_id; material; mass; volume; origin; destination; treatment; rework_or_recovery"
-      collection_method: "Measure each waste material and discharge separately before rework, recovery, treatment, or allocation"
+      collection_method: "Measure each waste material and discharge separately before rework, recovery, treatment, or allocation. Sum by flow identity and destination; reconcile packaging waste to issue/return records and wastewater to the water balance"
       unit: "kg and m3"
       frequency: "Each batch, waste dispatch, or discharge interval"
       temporal_coverage: "Same representative period as the inventory"
       site_scope: "Every included filling line, package configuration, and discharge point"
-      aggregation_rule: "Sum by flow identity and destination; reconcile packaging waste to issue/return records and wastewater to the water balance"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrated scales and meters, reject log, waste receipt, discharge record, and reconciliation"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1795,6 +1795,15 @@ dataset_production:
       output: "Allocated inventory by co-product"
       source_ids:
         - eu-pef-method-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "Reference product and all external flows"
@@ -1902,19 +1911,19 @@ data_sources:
     used_for: "Separate energy carriers, cooling water, refrigerants, packaging materials, wastes, wastewater, and direct releases in food and beverage processing inventories"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a58239c051999937c2314539ceba52cff42caffa786c47b061d0603694104f98"
+  source_sha256: "sha256:b99d1bb1a086f718ec150940185883d76af0ce2dd41d452fbbcf1f3e3812d348"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7658"
+    - unit_id: "normative_7707"
       family: "system_boundary"
       span:
         start:
-          offset: 7658
-          line: 62
+          offset: 7707
+          line: 64
           column: 1
         end:
-          offset: 11060
-          line: 83
+          offset: 11109
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Fresh oranges at plant receipt; purchased single-strength orange juice at plant receipt; purchased orange juice concentrate at plant receipt; or an explicitly declared combination |\n| starting_condition_role | The first product input for which the reporting organization operates or controls foreground transformation |\n| product_classification_scope | Orange juice only, consistent with CPC 3.0 code 21431; other fruit juices, juice mixtures, nectars, drinks, and independently sold citrus by-products are outside the reference-product scope |\n| recursive_input_rule | Purchased orange juice or orange juice concentrate entering a foreground process is recorded once as a product input with an upstream supplier-gate dataset. Do not recursively recreate supplier operations unless they are actually controlled foreground operations. |\n| upstream_dataset_requirement | Every orange, purchased juice or concentrate, ingredient, packaging material, energy carrier, water supply, treatment service, and other technosphere input crossing the boundary requires a geographically, technologically, and temporally appropriate upstream dataset or an explicit data gap. |\n| disclosure | Declare starting product state, supplier-gate boundary, included unit operations, outsourced operations, storage and preservation state, packaging boundary, cut-offs, allocation choices, and any downstream stages added beyond the manufacturer gate. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_foreground_route` | Foreground orange juice production | Include every on-site or controlled operation from the declared starting condition through the declared manufacturer-gate handoff, including cleaning and grading, extraction and finishing, concentration or reconstitution when used, stabilization, storage, filling or bulk loading, cleaning-in-place, and on-site waste or wastewater handling attributable to the route. | `fao-fruit-juice-processing-2001`; `fao-who-cxs-247-2005` |\n| `boundary_upstream_inputs` | Product, material, energy, water, packaging, and treatment inputs | Link all inputs crossing the foreground boundary to upstream datasets. Orchard cultivation is upstream when fresh oranges enter the plant; concentrate production is upstream when purchased concentrate is the declared starting condition. | `eu-pef-method-2021` |\n| `boundary_recursive_orange_input` | Purchased orange juice or concentrate | Record the purchased orange product once at supplier gate and require its upstream dataset. Include only the transformations actually performed by the reporting facility after receipt. | `unsd-cpc-3-2025` |\n| `boundary_downstream_exclusions` | Distribution, use, and end-of-life | Exclude distribution after the declared handoff, retail and consumer refrigeration, consumer preparation, and packaging end-of-life from the foreground dataset unless the study explicitly adds and labels those stages. | `eu-pef-method-2021` |\n| `boundary_environmental_releases` | Foreground operations | Include measured direct releases, refrigerant losses, wastewater leaving the site, and solid residues or wastes at the point they cross the foreground or environment boundary; identify their treatment destinations. | `world-bank-fruit-vegetable-processing-1998` |\n\n"
       headings:
@@ -1933,12 +1942,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7658
-              line: 62
+              offset: 7707
+              line: 64
               column: 1
             end:
-              offset: 7679
-              line: 62
+              offset: 7728
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1953,16 +1962,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_68292"
+    - unit_id: "normative_69729"
       family: "allocation"
       span:
         start:
-          offset: 68292
-          line: 1291
+          offset: 69729
+          line: 1375
           column: 1
         end:
-          offset: 70054
-          line: 1300
+          offset: 71491
+          line: 1384
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid` | Multi-output orange juice operations | First avoid allocation by separately metering or subdividing operations that serve only orange juice, peel oil, pulp, dried peel, feed material, pectin feedstock, recovered aroma, or another co-product. Internal recycling or return of pulp, aroma, water, condensate, or rework to the same product route is not a co-product. | `eu-pef-method-2021`; `fao-fruit-juice-processing-2001` |\n| `allocation_physical` | Remaining indivisible multi-output processes | Where subdivision is not possible, use a documented causal physical relationship only when it represents how process inputs or operating intensity change with the co-product functions. Mass alone shall not be used merely because it is available. | `eu-pef-method-2021` |\n| `allocation_economic` | Co-products without a defensible physical relationship | If no defensible causal physical relationship exists, allocate the remaining shared burden by the relative economic value of co-products using prices and quantities from the same representative period. Disclose zero-price, negative-price, seasonal, or subsidized outputs and test sensitivity when allocation is material. | `eu-pef-method-2021` |\n| `allocation_waste_recovery` | Residues, wastes, recycling, energy recovery, and avoided-product claims | Material leaving as waste carries the treatment burden assigned by the selected waste modelling convention. Do not grant an avoided-product credit inside this foreground dataset unless a declared consequential or system-expansion scenario is separately reported with its substitution assumptions. | `eu-pef-method-2021` |\n\n"
       headings:
@@ -1981,12 +1990,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 68292
-              line: 1291
+              offset: 69729
+              line: 1375
               column: 1
             end:
-              offset: 68332
-              line: 1291
+              offset: 69769
+              line: 1375
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -2001,16 +2010,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_80991"
+    - unit_id: "normative_83142"
       family: "validation"
       span:
         start:
-          offset: 80991
-          line: 1336
+          offset: 83142
+          line: 1421
           column: 1
         end:
-          offset: 83986
-          line: 1350
+          offset: 86137
+          line: 1435
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_identity` | Reference product | Fail if the actual product is not orange juice, if it is nectar, a drink, a mixed-fruit juice, fermented, or an isolated by-product, or if required product-state qualifiers are missing. | `unsd-cpc-3-2025`; `fao-who-cxs-247-2005` |\n| `validate_reference_mass` | Quantitative reference | Require exactly 1 kg net as-sold orange juice output after normalization, Mass property, kg unit, and the declared generic or more specific read-back Tiangong product flow. |  |\n| `validate_route_completeness` | Process coverage | Require every controlled operation between the declared starting condition and handoff. Fresh-fruit routes require receiving and extraction; concentration and reconstitution routes require their applicable processes; all routes require final conditioning or an explicit untreated bulk handoff. | `fao-fruit-juice-processing-2001` |\n| `validate_concentration` | Concentrated and from-concentrate products | Require measured input and output mass and °Brix, water additions or removals, applicable Codex or market specification, and a soluble-solids reconciliation. Do not compare concentration states as if 1 kg provided an equal quantity of orange soluble solids. | `fao-who-cxs-247-2005` |\n| `validate_mass_balance` | Each process and the route | Require a documented mass-balance reconciliation covering product, co-products, internal transfers, wastes, wastewater where mass is available, and identified residuals; reject an unexplained balancing flow. | `fao-fruit-juice-processing-2001` |\n| `validate_allocation` | Multi-output operations | Require evidence that subdivision was attempted first and that any physical or economic allocation follows the declared hierarchy with same-period data and disclosed sensitivity when material. | `eu-pef-method-2021` |\n| `validate_environmental_releases` | Water, waste, and direct emissions | Require net water and wastewater records, treatment destinations, solid-residue destinations, and any direct refrigerant or other measured releases; do not transform purchased inputs into direct emissions. | `world-bank-fruit-vegetable-processing-1998` |\n| `validate_upstream_datasets` | Inputs crossing the boundary | Require an appropriate upstream dataset or an explicit unresolved data gap for oranges, purchased juice or concentrate, ingredients, packaging, water, energy, and treatment services; reject recursive duplication of supplier orange-juice operations. | `eu-pef-method-2021` |\n| `validate_atomic_inventory` | Utility, packaging, waste, and refrigerant identity | Fail if electricity, steam, natural gas, cooling-water make-up, each refrigerant, each packaging material, packaging waste, rejected juice, or filling wastewater covered by this PCR is represented by a combined placeholder instead of a separately identifiable flow row. | `eu-pef-method-2021`; `eu-jrc-fdm-bref-2019` |\n\n"
       headings:
@@ -2029,12 +2038,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 80991
-              line: 1336
+              offset: 83142
+              line: 1421
               column: 1
             end:
-              offset: 81013
-              line: 1336
+              offset: 83164
+              line: 1421
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -2053,285 +2062,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_foreground_route"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
-          offset: 9271
-          line: 77
+          offset: 9320
+          line: 79
           column: 1
         end:
-          offset: 9769
-          line: 77
+          offset: 9818
+          line: 79
           column: 499
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
-          offset: 9770
-          line: 78
+          offset: 9819
+          line: 80
           column: 1
         end:
-          offset: 10130
-          line: 78
+          offset: 10179
+          line: 80
           column: 361
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_recursive_orange_input"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
-          offset: 10131
-          line: 79
+          offset: 10180
+          line: 81
           column: 1
         end:
-          offset: 10415
-          line: 79
+          offset: 10464
+          line: 81
           column: 285
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
-          offset: 10416
-          line: 80
+          offset: 10465
+          line: 82
           column: 1
         end:
-          offset: 10732
-          line: 80
+          offset: 10781
+          line: 82
           column: 317
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_environmental_releases"
       identity_kind: "explicit"
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
-          offset: 10733
-          line: 81
+          offset: 10782
+          line: 83
           column: 1
         end:
-          offset: 11058
-          line: 81
+          offset: 11107
+          line: 83
           column: 326
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid"
       identity_kind: "explicit"
-      unit_id: "normative_68292"
+      unit_id: "normative_69729"
       source_span:
         start:
-          offset: 68405
-          line: 1295
+          offset: 69842
+          line: 1379
           column: 1
         end:
-          offset: 68850
-          line: 1295
+          offset: 70287
+          line: 1379
           column: 446
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical"
       identity_kind: "explicit"
-      unit_id: "normative_68292"
+      unit_id: "normative_69729"
       source_span:
         start:
-          offset: 68851
-          line: 1296
+          offset: 70288
+          line: 1380
           column: 1
         end:
-          offset: 69194
-          line: 1296
+          offset: 70631
+          line: 1380
           column: 344
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_economic"
       identity_kind: "explicit"
-      unit_id: "normative_68292"
+      unit_id: "normative_69729"
       source_span:
         start:
-          offset: 69195
-          line: 1297
+          offset: 70632
+          line: 1381
           column: 1
         end:
-          offset: 69623
-          line: 1297
+          offset: 71060
+          line: 1381
           column: 429
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_recovery"
       identity_kind: "explicit"
-      unit_id: "normative_68292"
+      unit_id: "normative_69729"
       source_span:
         start:
-          offset: 69624
-          line: 1298
+          offset: 71061
+          line: 1382
           column: 1
         end:
-          offset: 70052
-          line: 1298
+          offset: 71489
+          line: 1382
           column: 429
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 81086
-          line: 1340
+          offset: 83237
+          line: 1425
           column: 1
         end:
-          offset: 81361
-          line: 1340
+          offset: 83512
+          line: 1425
           column: 276
     - pointer: "/validation_rules/1"
       rule_id: "validate_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 81362
-          line: 1341
+          offset: 83513
+          line: 1426
           column: 1
         end:
-          offset: 81594
-          line: 1341
+          offset: 83745
+          line: 1426
           column: 233
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 81595
-          line: 1342
+          offset: 83746
+          line: 1427
           column: 1
         end:
-          offset: 81979
-          line: 1342
+          offset: 84130
+          line: 1427
           column: 385
     - pointer: "/validation_rules/3"
       rule_id: "validate_concentration"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 81980
-          line: 1343
+          offset: 84131
+          line: 1428
           column: 1
         end:
-          offset: 82338
-          line: 1343
+          offset: 84489
+          line: 1428
           column: 359
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 82339
-          line: 1344
+          offset: 84490
+          line: 1429
           column: 1
         end:
-          offset: 82641
-          line: 1344
+          offset: 84792
+          line: 1429
           column: 303
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 82642
-          line: 1345
+          offset: 84793
+          line: 1430
           column: 1
         end:
-          offset: 82911
-          line: 1345
+          offset: 85062
+          line: 1430
           column: 270
     - pointer: "/validation_rules/6"
       rule_id: "validate_environmental_releases"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 82912
-          line: 1346
+          offset: 85063
+          line: 1431
           column: 1
         end:
-          offset: 83241
-          line: 1346
+          offset: 85392
+          line: 1431
           column: 330
     - pointer: "/validation_rules/7"
       rule_id: "validate_upstream_datasets"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 83242
-          line: 1347
+          offset: 85393
+          line: 1432
           column: 1
         end:
-          offset: 83579
-          line: 1347
+          offset: 85730
+          line: 1432
           column: 338
     - pointer: "/validation_rules/8"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 83580
-          line: 1348
+          offset: 85731
+          line: 1433
           column: 1
         end:
-          offset: 83984
-          line: 1348
+          offset: 86135
+          line: 1433
           column: 405
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7658"
-      source_span:
-        start:
-          offset: 7658
-          line: 62
-          column: 1
-        end:
-          offset: 7679
-          line: 62
-          column: 22
-    - code: "NON_RULE_TABLE"
-      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7658"
+      unit_id: "normative_7707"
       source_span:
         start:
           offset: 7707
-          line: 66
+          line: 64
           column: 1
         end:
-          offset: 9198
-          line: 73
+          offset: 7728
+          line: 64
+          column: 22
+    - code: "NON_RULE_TABLE"
+      message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
+      unit_id: "normative_7707"
+      source_span:
+        start:
+          offset: 7756
+          line: 68
+          column: 1
+        end:
+          offset: 9247
+          line: 75
           column: 266
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_68292"
+      unit_id: "normative_69729"
       source_span:
         start:
-          offset: 68292
-          line: 1291
+          offset: 69729
+          line: 1375
           column: 1
         end:
-          offset: 68332
-          line: 1291
+          offset: 69769
+          line: 1375
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_80991"
+      unit_id: "normative_83142"
       source_span:
         start:
-          offset: 80991
-          line: 1336
+          offset: 83142
+          line: 1421
           column: 1
         end:
-          offset: 81013
-          line: 1336
+          offset: 83164
+          line: 1421
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -2340,5 +2349,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a58239c051999937c2314539ceba52cff42caffa786c47b061d0603694104f98"
-  generated_content_sha256: "sha256:60185e05c6eabd9de84dbb6c34611fdebf763dc6f6e5fb1eee9c4eaa523b4248"
+    sha256: "sha256:b99d1bb1a086f718ec150940185883d76af0ce2dd41d452fbbcf1f3e3812d348"
+  generated_content_sha256: "sha256:182e99d043b01edfe29a37b6d8f2e13bd01bbd69704c7121f4072af40ece1295"

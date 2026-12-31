@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品质量；运输包装除外，但与上市器件不可分离的包装计入 |
 | How well | 按已声明的电气、光学、光伏或频率控制测试与分档准则放行；不合格品不计入参考输出 |
 | How long or cycle | 一个有代表性的报告期或完整生产批次，声明日期、场址和异常时段 |
-| reference_flow_link | 通用 Tiangong 产品流只能与全部必需限定信息一起使用，不授权无限定信息的类别平均数据集 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 二极管、晶体管及类似半导体器件，光敏半导体器件，发光二极管，模制压电晶体 `2db29aee-6424-47c2-9951-6d33d99c611d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | device_family; semiconductor_or_piezoelectric_material_system; delivery_state; processed_wafer_bare_die_cell_package_module_or_mount_definition; wafer_or_substrate_type_and_size_when_applicable; active_area_or_cell_area_when_applicable; die_count_or_device_count_per_reference_mass; package_mount_or_module_construction; electrical_optical_photovoltaic_or_frequency_grade; production_route; site_geography; reporting_period; conforming_output_mass; production_mix_rule |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+通用天工产品流必须附带全部必需限定信息，不能用于无限定信息的类别平均数据集。
 
 ## 4. 计量与单位规则
 
@@ -105,8 +107,8 @@ sync_with: pcr.en-US.md
 - 数量规则：将前景采购和领用记录与设备或批次跟踪核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`us-epa-semiconductor-neshap`; `us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -120,10 +122,116 @@ sync_with: pcr.en-US.md
 - 数量规则：核对报告期采购、使用点输送、钢瓶或储罐平衡及配方记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_process_material_and_gas_records`
+- 来源：`us-epa-subpart-i`; `us-epa-semiconductor-neshap`
+
+###### 电力和制造公用工程（`fabrication_energy_and_utilities`）
+
+使用设备或公用系统计量数据及明确因果分配驱动因子记录电力、工艺冷却、冷冻水、洁净干燥空气、氮气、真空和排风需求。
+
+- 选定流：场址特定电力和公用工程服务；场址供应声明前 UUID 未解析
+- 流属性/单位：能量 / kWh 或 MJ；保留公用工程原始量
+- 数量规则：计量消耗，或根据监测设备与厂务记录计算的份额
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_energy_utility_records`
+- 来源：`semi-s23-1021`
+
+###### 超纯水和工艺水（`fabrication_water_input`）
+
+按供水质量记录进水；净化由前景控制时另行核算净化损失。
+
+- 选定流：场址特定供水；水质声明前 UUID 未解析
+- 流属性/单位：体积 / m3，可得时同时记录质量 / kg
+- 数量规则：使用与输出相同路线和期间的晶圆厂、工艺区或设备计量量分配
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_energy_utility_records`
+- 来源：`semi-s23-1021`; `us-doe-led-lca-2012`
+
+##### 废物流
+
+不规定常规废物投入。进入本过程的返还或再生范围内材料按产品投入记录，并披露再生含量和上游处理。
+
+##### 基本流
+
+除所选上游产品流表示的资源外，不规定基本流投入。
+
+#### 输出
+
+##### 产品流
+
+###### 已制造器件晶圆、裸片或光伏电池片（`fabricated_device_output`）
+
+按离开制造阶段的真实状态记录合格输出，并保留晶圆或基板面积、裸片或电池片件数、材料体系、技术、良率和测试等级。
+
+- 选定流：路线和状态特定的已制造器件输出；具体产品声明前 UUID 未解析
+- 流属性/单位：质量 / kg；保留面积和件数
+- 数量规则：实测合格输出质量和经核对的批次处置
+- 数值来源模式：前景记录（`foreground_record`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：采集记录（`collected_record`）
+- 采集协议：`cp_yield_mass_and_disposition`
+- 来源：`iec-60747-1-2010`; `jrc-pv-footprint-2025`
+
+##### 废物流
+
+###### 制造废料和废工艺材料（`fabrication_solid_and_liquid_waste`）
+
+按组成和去向分别记录报废晶圆、边料与切割损失、废浆料、光刻胶、溶剂、酸碱、过滤器和其他废物。
+
+- 选定流：废物特定流；组成和处理声明前 UUID 未解析
+- 流属性/单位：质量 / kg
+- 数量规则：称重容器、转移联单和库存变化与批次处置核对
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_waste_and_wastewater_records`
+- 来源：`us-epa-electronics-effluent-guidelines`
+
+###### 制造废水（`fabrication_wastewater`）
+
+处理前按实质差异的水流分别记录废水、处理路线、实测排放和转移残渣；不得将全部废水仅表示为水。
+
+- 选定流：路线特定废水或处理流；组成和去向声明前 UUID 未解析
+- 流属性/单位：体积 / m3 和污染物质量 / kg
+- 数量规则：报告期流量计、采样、处理日志和排放记录
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_waste_and_wastewater_records`
+- 来源：`us-epa-electronics-effluent-guidelines`
+
+##### 基本流
+
+###### 工艺直接大气排放（`fabrication_direct_air_emissions`）
+
+按物质记录减排后的相关含氟温室气体、N2O、酸性气体、挥发性有机物和其他实测或许可排放。气体投入消耗本身不是排放因子。
+
+- 选定流：物质特定基本流；排放物质声明前 UUID 未解析
+- 流属性/单位：质量 / kg
+- 数量规则：烟囱测量，或采用已采集气体使用量、利用率、副产物生成、减排效率和停机时间的适用监管计算方法
+- 数值来源模式：计算值（`calculated_value`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
+- 证据类型：基于采集计算（`calculated_from_collection`）
+- 采集协议：`cp_direct_emission_records`
 - 来源：`us-epa-subpart-i`; `us-epa-semiconductor-neshap`
 
 ### 过程：分离、封装、LED 阵列或光伏组装（`device_or_module_assembly`）
@@ -141,8 +249,8 @@ sync_with: pcr.en-US.md
 - 数量规则：前景收料和领用记录，包括退回或拒收投入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -156,8 +264,8 @@ sync_with: pcr.en-US.md
 - 数量规则：产品特定 BOM 乘以放行产量，并与收料、领用、退料和废料核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格组装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`us-doe-led-lca-2012`; `jrc-pv-footprint-2025`
@@ -171,8 +279,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测过程消耗，或根据受监测设备记录进行有文件支持的因果分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_utility_records`
 - 来源：`semi-s23-1021`
@@ -198,8 +306,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测输出质量和生产处置记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：最终放行前的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_mass_and_disposition`
 - 来源：`iec-60747-1-2010`; `us-doe-led-lca-2012`; `iec-62941-2019`
@@ -215,8 +323,8 @@ sync_with: pcr.en-US.md
 - 数量规则：批次处置、返工、废料和废物联单记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_yield_mass_and_disposition`
 - 来源：`jrc-pv-footprint-2025`; `us-doe-led-lca-2012`
@@ -232,8 +340,8 @@ sync_with: pcr.en-US.md
 - 数量规则：依据前景记录进行监测、物料平衡或许可计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格组装输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`us-epa-semiconductor-neshap`; `us-epa-electronics-effluent-guidelines`
@@ -253,8 +361,8 @@ sync_with: pcr.en-US.md
 - 数量规则：收料、领用记录和实测批次质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格安装晶体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`epson-crystal-device-process`; `iec-60122-1-2017`
@@ -268,8 +376,8 @@ sync_with: pcr.en-US.md
 - 数量规则：产品特定 BOM 与采购、领用和损失核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格安装晶体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`epson-crystal-device-process`; `iec-60122-1-2017`
@@ -283,8 +391,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测设备消耗或有文件支持的因果分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格安装晶体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_utility_records`
 - 来源：`semi-s23-1021`; `epson-crystal-device-process`
@@ -310,8 +418,8 @@ sync_with: pcr.en-US.md
 - 数量规则：实测合格输出质量和件数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：最终放行前的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_mass_and_disposition`
 - 来源：`iec-60122-1-2017`
@@ -327,8 +435,8 @@ sync_with: pcr.en-US.md
 - 数量规则：批次处置、质量平衡和废物联单记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格安装晶体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_wastewater_records`
 - 来源：`epson-crystal-device-process`
@@ -344,8 +452,8 @@ sync_with: pcr.en-US.md
 - 数量规则：控制后的监测或前景物料平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格安装晶体输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`us-epa-electronics-effluent-guidelines`
@@ -365,7 +473,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入最终测试的实测质量和件数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_yield_mass_and_disposition`
@@ -380,7 +488,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测测试单元消耗和耗材记录，按受测件时或其他因果驱动分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 已放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_and_grade_records`
@@ -404,10 +512,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：二极管、晶体管及类似半导体器件，光敏半导体器件，发光二极管，模制压电晶体 `2db29aee-6424-47c2-9951-6d33d99c611d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：归一化后恰为 1 kg 净合格已放行产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -423,7 +531,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测试档位和处置记录与放行前投入、已放行输出核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 已放行参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_test_and_grade_records`
@@ -451,19 +559,19 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_identity_and_mass` | `final_test_binning_release` | 参考产品身份和质量 | 产品主数据、批次放行和称量记录 | family; material_system; delivery_state; construction; grade; lot_id; item_count; net_mass; area; site; dates | 将受控主数据导出与经校准称量及放行记录关联 | kg; item; m2 as applicable | 每个放行批次 | 有代表性的报告期或完整生产活动 | 每个纳入的放行场址 | 按合格产品汇总净合格质量，并保留器件族和路线份额 | 校准记录、产品规范、测试放行和可追溯批次核对 |
-| `cp_material_and_bom_records` | `wafer_or_device_fabrication`; `device_or_module_assembly`; `piezoelectric_crystal_manufacture_and_mounting` | 材料投入 | BOM、采购、仓库领用和退料记录 | material_id; composition; supplier; upstream_state; quantity; unit; lot; issue; return; inventory_change; recycled_content | 将产品特定 BOM 与收料、领用、退料和库存变化核对 | kg; item; m2 | 每批次并按月核对 | 与输出相同期间 | 每个纳入过程和外包供应阶段 | 材料使用量等于期初库存加收料减期末库存和有文件支持的退料 | 已批准 BOM 版本、供应商证书和库存核对 |
-| `cp_process_material_and_gas_records` | `wafer_or_device_fabrication` | 工艺化学品和气体 | 储罐、钢瓶、使用点和配方记录 | substance; purity; mass_or_volume; conditions; tool; recipe; lot; return; residual; abatement_link | 将采购和库存变化与使用点或配方消耗核对 | kg; m3 with temperature and pressure | 连续，或每容器和每配方 | 与输出相同期间 | 每个晶圆厂和工艺类型 | 按直接测量或有文件支持的配方驱动分配物质特定用量 | 仪表校准、容器平衡、配方审计和不确定性说明 |
-| `cp_energy_utility_records` | 所有适用 process id | 电力、水和公用工程 | 仪表、设备状态和设施公用工程日志 | meter_id; utility; quantity; unit; timestamp; tool_state; process; allocation_driver; calibration | 优先分表计量；否则按因果工程驱动分配受监测的设施总量 | kWh; MJ; m3; kg; utility-native unit | 连续或批次解析 | 与输出相同期间，包括空闲和维护 | 每个纳入场址和共用公用系统 | 汇总实测用量，仅将有文件支持的共用部分分配给合格输出 | 仪表校准、覆盖报告、设施账单核对和分配敏感性 |
-| `cp_yield_mass_and_disposition` | 所有适用 process id | 产品良率、返工和废物 | 制造执行、测试档位、称量和废物记录 | input_lot; output_lot; input_mass; output_mass; item_count; area; pass; rework; downgrade; scrap; destination | 核对批次谱系和全部处置 | kg; item; m2 | 每批次 | 与输出相同期间 | 每个纳入过程 | 保留阶段良率并将正常损失归于合格输出；不得隐藏返工回路 | 闭合批次平衡、处置批准和称量校准 |
-| `cp_direct_emission_records` | 所有适用 process id | 直接大气和水体排放 | 烟囱测试、连续监测、气体使用、减排和许可记录 | substance; input_use; by_product; utilization; abatement_efficiency; downtime; measured_release; method; uncertainty | 优先直接监测，或采用基于已采集活动数据的适用监管方法 | kg per substance | 连续、测试活动或监管报告间隔 | 与输出相同期间 | 每个排放晶圆厂、排口和处理系统 | 汇总物质特定的控制后排放并按合格输出归一化 | 方法报告、校准、减排设施运行时间和许可或监管核对 |
-| `cp_waste_and_wastewater_records` | 所有适用 process id | 废物和废水 | 流量计、样品、废物联单和处理日志 | stream; volume; pollutant_concentration; waste_mass; composition; hazard_class; treatment; destination; recovery | 分流测量并核对转移残渣和排放 | m3; kg | 连续、批次或装运 | 与输出相同期间 | 每个纳入场址和处理路线 | 按组成和去向汇总后再归一化 | 实验室 QA、联单、流量计校准和处理接收记录 |
-| `cp_test_and_grade_records` | `final_test_binning_release` | 功能测试、分档和放行 | 测试系统和质量记录 | device_id_or_lot; test_method; grade; performance_value; unit; pass; fail; downgrade; test_time; burn_in; energy | 从受控测试系统导出可追溯结果，并关联产品处置 | Native performance unit; item; kg; kWh | 每个受测批次或器件 | 与输出相同期间 | 每个纳入的放行场址 | 仅在相同器件族、状态、构造和等级内汇总；重要时保留分布 | 测试校准、适用产品标准、放行授权和异常日志 |
+| `cp_material_and_bom_records` | `wafer_or_device_fabrication`; `device_or_module_assembly`; `piezoelectric_crystal_manufacture_and_mounting` | 材料投入 | BOM、采购、仓库领用和退料记录 | material_id; composition; supplier; upstream_state; quantity; unit; lot; issue; return; inventory_change; recycled_content | 将产品特定 BOM 与收料、领用、退料和库存变化核对。材料使用量等于期初库存加收料减期末库存和有文件支持的退料 | kg; item; m2 | 每批次并按月核对 | 与输出相同期间 | 每个纳入过程和外包供应阶段 | 每 1 kg 参考流 | 已批准 BOM 版本、供应商证书和库存核对 |
+| `cp_process_material_and_gas_records` | `wafer_or_device_fabrication` | 工艺化学品和气体 | 储罐、钢瓶、使用点和配方记录 | substance; purity; mass_or_volume; conditions; tool; recipe; lot; return; residual; abatement_link | 将采购和库存变化与使用点或配方消耗核对。按直接测量或有文件支持的配方驱动分配物质特定用量 | kg; m3 with temperature and pressure | 连续，或每容器和每配方 | 与输出相同期间 | 每个晶圆厂和工艺类型 | 每 1 kg 参考流 | 仪表校准、容器平衡、配方审计和不确定性说明 |
+| `cp_energy_utility_records` | 所有适用 process id | 电力、水和公用工程 | 仪表、设备状态和设施公用工程日志 | meter_id; utility; quantity; unit; timestamp; tool_state; process; allocation_driver; calibration | 优先分表计量；否则按因果工程驱动分配受监测的设施总量。汇总实测用量，仅将有文件支持的共用部分分配给合格输出 | kWh; MJ; m3; kg; utility-native unit | 连续或批次解析 | 与输出相同期间，包括空闲和维护 | 每个纳入场址和共用公用系统 | 每 1 kg 参考流 | 仪表校准、覆盖报告、设施账单核对和分配敏感性 |
+| `cp_yield_mass_and_disposition` | 所有适用 process id | 产品良率、返工和废物 | 制造执行、测试档位、称量和废物记录 | input_lot; output_lot; input_mass; output_mass; item_count; area; pass; rework; downgrade; scrap; destination | 核对批次谱系和全部处置。保留阶段良率并将正常损失归于合格输出；不得隐藏返工回路 | kg; item; m2 | 每批次 | 与输出相同期间 | 每个纳入过程 | 每 1 kg 参考流 | 闭合批次平衡、处置批准和称量校准 |
+| `cp_direct_emission_records` | 所有适用 process id | 直接大气和水体排放 | 烟囱测试、连续监测、气体使用、减排和许可记录 | substance; input_use; by_product; utilization; abatement_efficiency; downtime; measured_release; method; uncertainty | 优先直接监测，或采用基于已采集活动数据的适用监管方法。汇总物质特定的控制后排放并按合格输出归一化 | kg per substance | 连续、测试活动或监管报告间隔 | 与输出相同期间 | 每个排放晶圆厂、排口和处理系统 | 每 1 kg 参考流 | 方法报告、校准、减排设施运行时间和许可或监管核对 |
+| `cp_waste_and_wastewater_records` | 所有适用 process id | 废物和废水 | 流量计、样品、废物联单和处理日志 | stream; volume; pollutant_concentration; waste_mass; composition; hazard_class; treatment; destination; recovery | 分流测量并核对转移残渣和排放。按组成和去向汇总后再归一化 | m3; kg | 连续、批次或装运 | 与输出相同期间 | 每个纳入场址和处理路线 | 每 1 kg 参考流 | 实验室 QA、联单、流量计校准和处理接收记录 |
+| `cp_test_and_grade_records` | `final_test_binning_release` | 功能测试、分档和放行 | 测试系统和质量记录 | device_id_or_lot; test_method; grade; performance_value; unit; pass; fail; downgrade; test_time; burn_in; energy | 从受控测试系统导出可追溯结果，并关联产品处置。仅在相同器件族、状态、构造和等级内汇总；重要时保留分布 | Native performance unit; item; kg; kWh | 每个受测批次或器件 | 与输出相同期间 | 每个纳入的放行场址 | 每 1 kg 参考流 | 测试校准、适用产品标准、放行授权和异常日志 |
 
 ### 计算规则
 
 | rule_id | 适用对象 | 公式或规则 | 输入 | 输出 | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_mass_normalization` | 每项清单数量 | 归一化数量 = 期间数量除以期间净合格参考产品质量（kg）。 | 期间数量；来自 `cp_product_identity_and_mass` 的净合格质量 | 每 1 kg 参考产品的数量 | `iso-14044-2006` |
+| `calc_mass_normalization` | 每项清单数量 | 归一化数量 = 期间数量除以期间净合格参考产品质量（kg）。按每 kg 中间产出记录的强度先乘相应中间品实际产量（kg），再除以最终合格净产量（kg）。核对同期损耗及库存变动，已按最终参考流归一的结果不再相除。 | 期间数量；来自 `cp_product_identity_and_mass` 的净合格质量 | 每 1 kg 参考产品的数量 | `iso-14044-2006` |
 | `calc_count_area_conversion` | 基于件数或面积的记录 | 使用匹配批次的质量除以件数或处理面积；保留原始件数或面积，禁止跨器件族换算因子。 | 批次质量、件数、处理面积、路线和状态 | 产品特定的件数—质量或面积—质量因子 | `us-epa-subpart-i`; `us-doe-led-lca-2012`; `jrc-pv-footprint-2025` |
 | `calc_stage_yield` | 每个制造阶段 | 阶段良率 = 合格输出量除以统一质量、件数或面积基准的总投入量；分别报告返工和降级。 | 投入、合格输出、返工、降级和废料记录 | 阶段良率和经核对的处置 | `jrc-pv-footprint-2025`; `iec-62941-2019` |
 | `calc_shared_utility` | 共用能源和公用工程 | 分配量 = 实测共用量乘以有文件支持的因果驱动份额；报告未分配和排除部分。 | 实测总量、驱动值、仪表覆盖 | 分配的公用工程数量和分配敏感性 | `semi-s23-1021`; `us-epa-subpart-i` |
@@ -527,109 +635,3 @@ sync_with: pcr.en-US.md
 | `us-doe-led-lca-2012` | official_guidance | U.S. Department of Energy, Life-Cycle Assessment of Energy and Environmental Impacts of LED Lighting Products, Part 2: LED Manufacturing and Performance, https://www.energy.gov/documents/2012ledlca-pt2pdf-0（2012；访问于 2026-08-09） | LED 基板、外延、裸片制造、封装、测试和分档分解；异质性和数据缺口处理 |
 | `jrc-pv-footprint-2025` | official_guidance | European Commission Joint Research Centre, Harmonised rules for the calculation of the carbon footprint of photovoltaic modules in the context of the EU Ecodesign Directive, JRC141275, DOI 10.2760/4062978, https://publications.jrc.ec.europa.eu/repository/handle/JRC141275（2025；访问于 2026-08-09） | 光伏技术和交付状态区分、企业特定 BOM、能源、良率和数据质量要求 |
 | `epson-crystal-device-process` | extension_guidance | Seiko Epson Corporation, Crystal devices: roles, manufacturing process and applications, https://www.epsondevice.com/crystal/ja/techinfo/column/general/crystal-device.html（访问于 2026-08-09） | 合成石英和晶体器件制造路线分解 |
-
-###### 电力和制造公用工程（`fabrication_energy_and_utilities`）
-
-使用设备或公用系统计量数据及明确因果分配驱动因子记录电力、工艺冷却、冷冻水、洁净干燥空气、氮气、真空和排风需求。
-
-- 选定流：场址特定电力和公用工程服务；场址供应声明前 UUID 未解析
-- 流属性/单位：能量 / kWh 或 MJ；保留公用工程原始量
-- 数量规则：计量消耗，或根据监测设备与厂务记录计算的份额
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_energy_utility_records`
-- 来源：`semi-s23-1021`
-
-###### 超纯水和工艺水（`fabrication_water_input`）
-
-按供水质量记录进水；净化由前景控制时另行核算净化损失。
-
-- 选定流：场址特定供水；水质声明前 UUID 未解析
-- 流属性/单位：体积 / m3，可得时同时记录质量 / kg
-- 数量规则：使用与输出相同路线和期间的晶圆厂、工艺区或设备计量量分配
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_energy_utility_records`
-- 来源：`semi-s23-1021`; `us-doe-led-lca-2012`
-
-##### 废物流
-
-不规定常规废物投入。进入本过程的返还或再生范围内材料按产品投入记录，并披露再生含量和上游处理。
-
-##### 基本流
-
-除所选上游产品流表示的资源外，不规定基本流投入。
-
-#### 输出
-
-##### 产品流
-
-###### 已制造器件晶圆、裸片或光伏电池片（`fabricated_device_output`）
-
-按离开制造阶段的真实状态记录合格输出，并保留晶圆或基板面积、裸片或电池片件数、材料体系、技术、良率和测试等级。
-
-- 选定流：路线和状态特定的已制造器件输出；具体产品声明前 UUID 未解析
-- 流属性/单位：质量 / kg；保留面积和件数
-- 数量规则：实测合格输出质量和经核对的批次处置
-- 数值来源模式：前景记录（`foreground_record`）
-- 适用范围：产品特定（`product_specific`）
-- 归一化基准：任何下游封装或模块组装前的过程输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：采集记录（`collected_record`）
-- 采集协议：`cp_yield_mass_and_disposition`
-- 来源：`iec-60747-1-2010`; `jrc-pv-footprint-2025`
-
-##### 废物流
-
-###### 制造废料和废工艺材料（`fabrication_solid_and_liquid_waste`）
-
-按组成和去向分别记录报废晶圆、边料与切割损失、废浆料、光刻胶、溶剂、酸碱、过滤器和其他废物。
-
-- 选定流：废物特定流；组成和处理声明前 UUID 未解析
-- 流属性/单位：质量 / kg
-- 数量规则：称重容器、转移联单和库存变化与批次处置核对
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_waste_and_wastewater_records`
-- 来源：`us-epa-electronics-effluent-guidelines`
-
-###### 制造废水（`fabrication_wastewater`）
-
-处理前按实质差异的水流分别记录废水、处理路线、实测排放和转移残渣；不得将全部废水仅表示为水。
-
-- 选定流：路线特定废水或处理流；组成和去向声明前 UUID 未解析
-- 流属性/单位：体积 / m3 和污染物质量 / kg
-- 数量规则：报告期流量计、采样、处理日志和排放记录
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_waste_and_wastewater_records`
-- 来源：`us-epa-electronics-effluent-guidelines`
-
-##### 基本流
-
-###### 工艺直接大气排放（`fabrication_direct_air_emissions`）
-
-按物质记录减排后的相关含氟温室气体、N2O、酸性气体、挥发性有机物和其他实测或许可排放。气体投入消耗本身不是排放因子。
-
-- 选定流：物质特定基本流；排放物质声明前 UUID 未解析
-- 流属性/单位：质量 / kg
-- 数量规则：烟囱测量，或采用已采集气体使用量、利用率、副产物生成、减排效率和停机时间的适用监管计算方法
-- 数值来源模式：计算值（`calculated_value`）
-- 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 本过程合格输出
-- 基准类型：过程输出（`process_output`）
-- 证据类型：基于采集计算（`calculated_from_collection`）
-- 采集协议：`cp_direct_emission_records`
-- 来源：`us-epa-subpart-i`; `us-epa-semiconductor-neshap`

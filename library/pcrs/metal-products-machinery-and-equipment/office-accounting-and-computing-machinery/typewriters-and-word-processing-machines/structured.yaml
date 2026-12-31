@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net finished machine as production declared unit; record kg per complete machine"
   how_well: "Meets the model-specific acceptance test for keyboard response and print or text-processing function"
   how_long_or_cycle: "One production batch; lifetime service is outside this partial inventory and must be defined for a life-cycle comparison"
-  reference_flow_link: "reference_product: 1 kg; multiply by measured machine mass for a per-machine inventory"
+  reference_flow_link: "reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_scope
@@ -98,7 +98,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -116,7 +116,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -134,7 +134,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -154,7 +154,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -172,7 +172,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -192,7 +192,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -210,7 +210,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -230,7 +230,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -250,7 +250,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -269,14 +269,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "23a1e086-b873-4bcc-89a9-e300fab7eef6"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record accepted finished-machine net mass; disclose installed accessories and exclude transport packaging."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "Record accepted finished-machine net mass; disclose installed accessories and exclude transport packaging. Output measurement — Collect batch quantity and normalize by accepted net machine mass; reference output equals 1 kg after normalization."
           amount:
-            expression: "Collect batch quantity and normalize by accepted net machine mass; reference output equals 1 kg after normalization."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,7 +297,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -317,7 +317,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -337,7 +337,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg net accepted machine"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -367,36 +367,36 @@ dataset_production:
       flow_role: "Component, packaging and reference mass"
       record_type: "BOM and batch acceptance"
       raw_fields: "model, component code, issued/returned kg, stock change, accepted count, net kg per machine, included subcomponents"
-      collection_method: "Weigh representative model components and reconcile issued material with stores and accepted production"
+      collection_method: "Weigh representative model components and reconcile issued material with stores and accepted production. Net issued kg divided by accepted net output kg; output kg is count times measured kg per machine"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Declared representative production period"
       site_scope: "Declared assembly site"
-      aggregation_rule: "Net issued kg divided by accepted net output kg; output kg is count times measured kg per machine"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibrations, BOM revision and test acceptance records"
     - protocol_id: cp_energy
       process_id: "machine_assembly"
       flow_role: "Assembly electricity"
       record_type: "Submeter and facility invoice"
       raw_fields: "meter id, start/end kWh, line hours, facility total, allocation share, output kg"
-      collection_method: "Meter the line; reconcile overhead shares to the facility total"
+      collection_method: "Meter the line; reconcile overhead shares to the facility total. Net kWh times 3.6 divided by accepted output kg"
       unit: "MJ"
       frequency: "Each batch or reconciled reporting period"
       temporal_coverage: "Same period as production"
       site_scope: "Same site"
-      aggregation_rule: "Net kWh times 3.6 divided by accepted output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration, invoices and allocation rationale"
     - protocol_id: cp_waste
       process_id: "machine_assembly"
       flow_role: "Segregated rejects"
       record_type: "Weigh tickets and transfer notes"
       raw_fields: "stream id, material, hazardous status, kg, date, destination, stock change, output kg"
-      collection_method: "Weigh each waste stream separately; reconcile dispatch and storage changes"
+      collection_method: "Weigh each waste stream separately; reconcile dispatch and storage changes. Generated waste kg divided by accepted output kg"
       unit: "kg"
       frequency: "Each dispatch and batch reconciliation"
       temporal_coverage: "Same production period"
       site_scope: "Same site"
-      aggregation_rule: "Generated waste kg divided by accepted output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale records, transfer notes and destination evidence"
   calculation_rules:
     - id: normalize_batch
@@ -463,19 +463,19 @@ data_sources:
     used_for: "Partial versus complete inventory disclosure; allocation hierarchy only. This PCR does not claim full standard conformance. independence_key: ghg-protocol-product-standard-2011"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5d36403e68f7b0df8d59650ce348350723db9472a84b1aa9e425a5cc757af939"
+  source_sha256: "sha256:dee748c17901a2492b278b694abfd1d0b9116f7ff86ef9f277eb6632caa48081"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_3791"
+    - unit_id: "normative_3831"
       family: "system_boundary"
       span:
         start:
-          offset: 3791
-          line: 56
+          offset: 3831
+          line: 58
           column: 1
         end:
-          offset: 5468
-          line: 75
+          offset: 5508
+          line: 77
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Finished components at receiving dock, supplier operations outside measured foreground |\n| starting_condition_role | Foreground assembly starting boundary, not burden-free material |\n| product_classification_scope | Finished machines; parts are upstream inputs, not reference products |\n| recursive_input_rule | If a complete same-category machine enters, record its inherited burden once and only measure subsequent operations; never recurse into its own output dataset |\n| upstream_dataset_requirement | Link each purchased component to supplier-specific or documented representative production data with transport boundary disclosed |\n| disclosure | Separate assembly-only results from upstream-linked results; report omitted downstream stages |\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_scope | assembly | Include receiving, assembly, adjustment, testing, rework, packaging and site waste dispatch. Collect additional actual exchanges individually, including test paper, replacement ribbons, lubricants and packaging inserts where used. |  |\n| boundary_upstream | supply_chain | Purchased assemblies retain their full upstream burden. Avoid counting an installed motor, board or cable both inside a purchased assembly and as a separate input. |  |\n| boundary_partial | downstream | This is a production inventory module, not a complete product footprint. A complete life-cycle study must add distribution, use, maintenance and end-of-life and define the service functional unit. | ghg-protocol-product-standard-2011 |\n\n"
       headings:
@@ -494,12 +494,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 3791
-              line: 56
+              offset: 3831
+              line: 58
               column: 1
             end:
-              offset: 3812
-              line: 56
+              offset: 3852
+              line: 58
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -514,16 +514,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_15676"
+    - unit_id: "normative_15665"
       family: "allocation"
       span:
         start:
-          offset: 15676
-          line: 277
+          offset: 15665
+          line: 281
           column: 1
         end:
-          offset: 16555
-          line: 285
+          offset: 16544
+          line: 289
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_hierarchy | shared_processes | Avoid allocation through subdivision where feasible. Otherwise use a demonstrated physical relationship; justify an economic or other relationship when physical causality cannot be established. Disclose the method consistently. | ghg-protocol-product-standard-2011 |\n| allocation_site | assembly_overhead | Use measured line energy or validated operating-time shares for shared electricity. Include rework in the accepted output denominator; do not allocate burdens to unaccepted rejects as saleable machines. |  |\n| allocation_scrap | waste | Record waste mass and treatment separately. Do not deduct an assumed recycling credit from measured assembly exchanges; disclose any downstream recycling model separately. |  |\n\n"
       headings:
@@ -542,12 +542,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 15676
-              line: 277
+              offset: 15665
+              line: 281
               column: 1
             end:
-              offset: 15716
-              line: 277
+              offset: 15705
+              line: 281
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -562,16 +562,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_19529"
+    - unit_id: "normative_19735"
       family: "validation"
       span:
         start:
-          offset: 19529
-          line: 310
+          offset: 19735
+          line: 316
           column: 1
         end:
-          offset: 20278
-          line: 319
+          offset: 20484
+          line: 325
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference_flow | Require all reference qualifiers, positive accepted mass and measured count-to-mass conversion. |  |\n| validate_coverage | inventory | Check BOM closure and every inclusion condition; no blanket zero for absent UUIDs, no combined utilities, and no duplicate assembly/subcomponent burdens. |  |\n| validate_units | amounts | Check kg and MJ normalization, protocol links, reporting periods and waste direction; reference_product must equal 1 kg. |  |\n| validate_boundary | dataset_claims | Reject a full-life-cycle comparison based only on this partial module; disclose upstream gaps and downstream scenarios. |  |\n\n"
       headings:
@@ -590,12 +590,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 19529
-              line: 310
+              offset: 19735
+              line: 316
               column: 1
             end:
-              offset: 19551
-              line: 310
+              offset: 19757
+              line: 316
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -614,181 +614,181 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_scope"
       identity_kind: "explicit"
-      unit_id: "normative_3791"
+      unit_id: "normative_3831"
       source_span:
         start:
-          offset: 4725
-          line: 71
+          offset: 4765
+          line: 73
           column: 1
         end:
-          offset: 4990
-          line: 71
+          offset: 5030
+          line: 73
           column: 266
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_3791"
+      unit_id: "normative_3831"
       source_span:
         start:
-          offset: 4991
-          line: 72
+          offset: 5031
+          line: 74
           column: 1
         end:
-          offset: 5196
-          line: 72
+          offset: 5236
+          line: 74
           column: 206
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_partial"
       identity_kind: "explicit"
-      unit_id: "normative_3791"
+      unit_id: "normative_3831"
       source_span:
         start:
-          offset: 5197
-          line: 73
+          offset: 5237
+          line: 75
           column: 1
         end:
-          offset: 5466
-          line: 73
+          offset: 5506
+          line: 75
           column: 270
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_15676"
+      unit_id: "normative_15665"
       source_span:
         start:
-          offset: 15789
-          line: 281
+          offset: 15778
+          line: 285
           column: 1
         end:
-          offset: 16099
-          line: 281
+          offset: 16088
+          line: 285
           column: 311
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_site"
       identity_kind: "explicit"
-      unit_id: "normative_15676"
+      unit_id: "normative_15665"
       source_span:
         start:
-          offset: 16100
-          line: 282
+          offset: 16089
+          line: 286
           column: 1
         end:
-          offset: 16347
-          line: 282
+          offset: 16336
+          line: 286
           column: 248
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_15676"
+      unit_id: "normative_15665"
       source_span:
         start:
-          offset: 16348
-          line: 283
+          offset: 16337
+          line: 287
           column: 1
         end:
-          offset: 16553
-          line: 283
+          offset: 16542
+          line: 287
           column: 206
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_19529"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19624
-          line: 314
+          offset: 19830
+          line: 320
           column: 1
         end:
-          offset: 19764
-          line: 314
+          offset: 19970
+          line: 320
           column: 141
     - pointer: "/validation_rules/1"
       rule_id: "validate_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_19529"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19765
-          line: 315
+          offset: 19971
+          line: 321
           column: 1
         end:
-          offset: 19957
-          line: 315
+          offset: 20163
+          line: 321
           column: 193
     - pointer: "/validation_rules/2"
       rule_id: "validate_units"
       identity_kind: "explicit"
-      unit_id: "normative_19529"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19958
-          line: 316
+          offset: 20164
+          line: 322
           column: 1
         end:
-          offset: 20112
-          line: 316
+          offset: 20318
+          line: 322
           column: 155
     - pointer: "/validation_rules/3"
       rule_id: "validate_boundary"
       identity_kind: "explicit"
-      unit_id: "normative_19529"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 20113
-          line: 317
+          offset: 20319
+          line: 323
           column: 1
         end:
-          offset: 20276
-          line: 317
+          offset: 20482
+          line: 323
           column: 164
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_3791"
+      unit_id: "normative_3831"
       source_span:
         start:
-          offset: 3791
-          line: 56
+          offset: 3831
+          line: 58
           column: 1
         end:
-          offset: 3812
-          line: 56
+          offset: 3852
+          line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_3791"
+      unit_id: "normative_3831"
       source_span:
         start:
-          offset: 3840
-          line: 60
+          offset: 3880
+          line: 62
           column: 1
         end:
-          offset: 4652
-          line: 67
+          offset: 4692
+          line: 69
           column: 111
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_15676"
+      unit_id: "normative_15665"
       source_span:
         start:
-          offset: 15676
-          line: 277
+          offset: 15665
+          line: 281
           column: 1
         end:
-          offset: 15716
-          line: 277
+          offset: 15705
+          line: 281
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_19529"
+      unit_id: "normative_19735"
       source_span:
         start:
-          offset: 19529
-          line: 310
+          offset: 19735
+          line: 316
           column: 1
         end:
-          offset: 19551
-          line: 310
+          offset: 19757
+          line: 316
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -797,5 +797,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5d36403e68f7b0df8d59650ce348350723db9472a84b1aa9e425a5cc757af939"
-  generated_content_sha256: "sha256:51aa3bfd4df02a906f3a483002564bd1e9ce47704cb5d560cc15358ffbee1588"
+    sha256: "sha256:dee748c17901a2492b278b694abfd1d0b9116f7ff86ef9f277eb6632caa48081"
+  generated_content_sha256: "sha256:b4a3729b56936aaf9b6f91ffb1c246d314d4881385a163004ba2210a3d784990"

@@ -38,11 +38,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 服装净质量，不含包装 |
 | How well | 符合申报的产品规格和质量验收准则，并说明成分、结构、尺码、颜色、整理方式和含湿状态 |
 | How long or cycle | 一个申报的生产期间或批次；预期寿命、使用次数和护理情景是下游使用阶段的独立限定信息 |
-| reference_flow_link | 以质量归一化的制造参考流；只有在采用实测单件质量并明确记录寿命和使用情景时，才可换算为单件或“一天穿着”的功能单位 |
+| reference_flow_link | `finished_tshirt_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 成品服装净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 针织或钩编的T恤衫、背心和其他类内衣 `4de987ca-f5f5-4001-a465-07f12ef9775f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -50,6 +50,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 服装类型；纤维成分及质量百分比；针织或钩编结构；尺码或按产量加权的尺码组合；单件服装质量或其分布；颜色和染色/印花路线；整理处理；成品含湿状态；制造场址及地理区域；所含生产步骤；报告期；包装排除；投影到基于使用的功能单位时的预期使用次数和护理情景 |
 
 构建前景数据包时，`必需限定信息` 中的每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺少必需限定信息会使参考流不完整。
+
+产品及交付条件　以质量归一化的制造参考流；只有在采用实测单件质量并明确记录寿命和使用情景时，才可换算为单件或“一天穿着”的功能单位
+
+计量口径　1 kg 成品服装净质量
 
 ## 4. 计量与单位规则
 
@@ -111,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测仓库收货量，并按期初库存、期末库存和退货进行调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance`
@@ -134,7 +138,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按部件类型实测收货和库存发料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance`
@@ -152,12 +156,14 @@ sync_with: pcr.en-US.md
 
 当上游数据集尚未包含运输时，应记录主要材料的实际供应商起点、交付距离、运输方式、车辆类别、装载情况及空返处理。
 
+原始记录基准　每 1 kg 验收成品服装净质量。
+
 - 选定流：Route-specific freight transport service；UUID 尚待按路线和车辆确定
 - 流属性/单位：Transport service / tkm
 - 数量规则：交付质量乘以单程距离，或按已记录路线分配的往返距离
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_transport_records`
@@ -183,13 +189,15 @@ sync_with: pcr.en-US.md
 
 记录检验、调湿和库存核对后验收并发往裁剪或组装的材料。
 
+原始记录基准　每 kg 发往下一前景过程的材料。
+
 - 选定流：Internal prepared-material product flow；无需外部 UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按材料类型实测发料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 发往下一前景过程的材料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -209,13 +217,15 @@ sync_with: pcr.en-US.md
 
 将拒收、损坏或退回的材料与生产裁剪废料分开记录，并识别其处置方式。
 
+原始记录基准　每 kg 接收材料。
+
 - 选定流：Material-specific reject or waste flow；UUID 尚待按材料和处理路线确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测拒收或退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 接收材料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -241,13 +251,15 @@ sync_with: pcr.en-US.md
 
 记录发往每个铺布、排料或裁剪工单的面料。
 
+原始记录基准　每 kg 验收裁片。
+
 - 选定流：Internal prepared knitted-fabric flow
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测裁剪发料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -264,13 +276,15 @@ sync_with: pcr.en-US.md
 
 记录铺布、裁剪、抽风及直接关联设备使用的分表计量电力，或采用可辩护的分配值。
 
+原始记录基准　每 kg 验收裁片。
+
 - 选定流：Site-specific supplied electricity；UUID 尚待按电压、地理区域和供电合同确定
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量用量，或有记录的设备计量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -295,13 +309,15 @@ sync_with: pcr.en-US.md
 
 记录放行至组装的衣片和部件质量。
 
+原始记录基准　每 kg 验收裁片。
+
 - 选定流：Internal cut-component product flow
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测或按质量平衡计算的验收裁片质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
 - 来源：`mass-balance-identity`
@@ -321,13 +337,15 @@ sync_with: pcr.en-US.md
 
 按材料成分和实际去向记录裁剪间边角料、缺陷裁片和可用余料。
 
+原始记录基准　每 kg 验收裁片。
+
 - 选定流：Composition- and route-specific textile waste；UUID 尚待按成分和处理路线确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测废物质量，并以面料输入减去验收裁片和库存变化进行交叉核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收裁片
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_records`
 - 来源：`mass-balance-identity`; `epd-international-pcr-2024-03-apparel`
@@ -352,13 +370,15 @@ sync_with: pcr.en-US.md
 
 记录生产工单所消耗裁片及每种独立识别的组装部件质量。
 
+原始记录基准　每 kg 验收组装服装。
+
 - 选定流：Internal cut components and product-specific purchased components
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测发料减去有记录的退库
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收组装服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -375,13 +395,15 @@ sync_with: pcr.en-US.md
 
 记录缝纫、连接、熨烫、局部抽风及直接关联组装设备所用电力。
 
+原始记录基准　每 kg 验收组装服装。
+
 - 选定流：Site-specific supplied electricity；UUID 尚待按电压、地理区域和供电合同确定
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量用量，或有记录的设备计量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收组装服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -406,13 +428,15 @@ sync_with: pcr.en-US.md
 
 记录通过验收、进入整理或最终质量控制的服装。
 
+原始记录基准　每 kg 验收组装服装。
+
 - 选定流：Internal assembled-garment product flow
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测验收服装质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收组装服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -432,13 +456,15 @@ sync_with: pcr.en-US.md
 
 按材料和处置方式记录线头、修剪部件、不合格服装及其他组装废物。
 
+原始记录基准　每 kg 验收组装服装。
+
 - 选定流：Material- and route-specific assembly waste；UUID 尚待按成分和处理路线确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测废物和不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收组装服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -463,13 +489,15 @@ sync_with: pcr.en-US.md
 
 记录转入成衣洗涤、染色、印花、涂层、固化、干燥或类似整理操作的组装服装。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Internal assembled-garment product flow
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -486,13 +514,15 @@ sync_with: pcr.en-US.md
 
 将补充水与循环水和废水排放分别记录。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Site- and geography-specific water supply flow；UUID 尚待按水源和处理状态确定
 - 流属性/单位：Volume / m3
 - 数量规则：分配到申报整理批次的计量补充水
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -509,13 +539,15 @@ sync_with: pcr.en-US.md
 
 记录湿法加工设备、泵送、脱水、干燥、固化及直接关联控制装置的电力。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Site-specific supplied electricity；UUID 尚待按电压、地理区域和供电合同确定
 - 流属性/单位：Energy / kWh
 - 数量规则：申报整理工单的分表计量或批次分配电力
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -532,13 +564,15 @@ sync_with: pcr.en-US.md
 
 分别记录各燃料、外购热或蒸汽载体，不得与电力或回收能源净额合并。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Carrier-, technology-, and geography-specific thermal-energy flow；UUID 尚待按载体和供应确定
 - 流属性/单位：Energy / MJ
 - 数量规则：分配到申报整理工单的计量、发票或设备日志热能
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -555,13 +589,15 @@ sync_with: pcr.en-US.md
 
 按产品、浓度和成分分别记录染料、颜料、助剂、洗涤剂、涂层材料和整理剂。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Recipe- and chemical-specific product flow；UUID 尚待按配方和供应商确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：批次配方数量，并与库存或发票记录核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -586,13 +622,15 @@ sync_with: pcr.en-US.md
 
 记录完成申报整理和调湿操作后的验收服装。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Internal wet-finished garment product flow
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测调湿后输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -612,13 +650,15 @@ sync_with: pcr.en-US.md
 
 将废水体积与固体和液体残余物分别记录，并识别其现场或场外处理路线。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Route-specific wastewater flow；UUID 尚待按成分和处理路线确定
 - 流属性/单位：Volume / m3
 - 数量规则：分配到申报整理批次的计量废水排放
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -635,13 +675,15 @@ sync_with: pcr.en-US.md
 
 按材料和实际处理路线分别记录污泥、废浴液、不合格服装、化学品容器及其他残余物。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Material- and route-specific finishing waste flow；UUID 尚待按成分和处理路线确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测废物和不合格品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wet_finishing_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -660,13 +702,15 @@ sync_with: pcr.en-US.md
 
 将实测或按许可计算的向空气、水体和土壤的排放记录为具有正确环境介质的独立基本流。
 
+原始记录基准　每 kg 验收湿法整理服装。
+
 - 选定流：Pollutant- and compartment-specific Tiangong elementary flows；UUID 尚待按场址排放特征确定
 - 流属性/单位：使用各选定基本流的参考流属性和单位
 - 数量规则：报告期内的监测结果或有记录的法规计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 验收湿法整理服装
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_emissions_records`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -694,7 +738,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_production_output`
@@ -717,7 +761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装发料减去退回的未使用包装
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -743,12 +787,14 @@ sync_with: pcr.en-US.md
 
 这是定量参考输出。其质量不含包装，包装应单独记录。
 
+产出计量　根据实测验收净输出归一化后准确等于 1 kg。
+
 - 选定流：针织或钩编的T恤衫、背心和其他类内衣 `4de987ca-f5f5-4001-a465-07f12ef9775f`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg（Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`）
-- 数量规则：根据实测验收净输出归一化后准确等于 1 kg
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -773,7 +819,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测不合格品和包装废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收成品服装净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -799,13 +845,15 @@ sync_with: pcr.en-US.md
 
 记录泵送、曝气、脱水、控制及直接关联处理设备所用电力。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：Site-specific supplied electricity；UUID 尚待按电压、地理区域和供电合同确定
 - 流属性/单位：Energy / kWh
 - 数量规则：分配到废水处理的计量用量或有记录的设备分配量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -822,13 +870,15 @@ sync_with: pcr.en-US.md
 
 当现场处理使用燃料、外购热或蒸汽时，分别记录各能源载体。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：Carrier-, site-, and technology-specific thermal-energy flow；UUID 尚待按载体和供应确定
 - 流属性/单位：Energy / MJ
 - 数量规则：分配到废水处理的计量、发票或设备日志热能
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -845,13 +895,15 @@ sync_with: pcr.en-US.md
 
 按配方分别记录混凝剂、絮凝剂、中和剂、营养剂、消毒剂及其他处理化学品。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：Formulation-, site-, and technology-specific treatment-chemical flow；UUID 尚待按处理配置确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：分配到废水处理的发票、批次投加或库存平衡数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -870,13 +922,15 @@ sync_with: pcr.en-US.md
 
 记录进入现场处理的实测废水体积，并保留污染物负荷测量值。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：Site-specific wastewater flow；UUID 尚待按废水成分确定
 - 流属性/单位：Volume / m3
 - 数量规则：计量进水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -902,13 +956,15 @@ sync_with: pcr.en-US.md
 
 按实测质量记录污泥和其他处理残余物；在可获得时同时记录干物质基准和实际去向。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：Route-specific sludge or treatment-residue waste flow；UUID 尚待按成分和去向确定
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测湿质量并保留干物质含量，或实测干质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -927,13 +983,15 @@ sync_with: pcr.en-US.md
 
 将排放水及实测污染物负荷记录为进入正确水体环境介质的独立基本流。
 
+原始记录基准　先按每 m3 处理废水，再按每 1 kg 验收成品服装净质量。
+
 - 选定流：Water- and pollutant-specific Tiangong elementary flows；UUID 尚待按排放特征和环境介质确定
 - 流属性/单位：使用各选定基本流的参考流属性和单位
 - 数量规则：同一监测期内的出水体积乘以浓度，并按采样覆盖率调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：先按每 m3 处理废水，再按每 1 kg 验收成品服装净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_treatment`
 - 来源：`epd-international-pcr-2024-03-apparel`
@@ -962,16 +1020,16 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | `material_receipt_preparation`; `garment_assembly` | 面料、缝纫线、辅料和配件收货及发料 | 仓库收货单、领料单、退料、盘点、规格 | material id; supplier; composition; wet-processing state; opening stock; receipts; issues; returns; closing stock; mass | 校准秤具与库存核对 | kg | 每次收货和生产工单；每月库存结账 | 与核心生产相同的代表性报告期 | 全部前景场址及受控外包操作 | 期初 + 收货 - 退货 - 期末，并通过可追溯工单分配给申报产品 | 秤具校准；库存核对；供应商规格；未解释差异日志 |
-| `cp_transport_records` | `material_receipt_preparation` | 入厂货运 | 提单、路线记录、承运人记录 | material mass; origin; destination; distance; mode; vehicle; load factor; empty return; dataset inclusion flag | 供应商/承运人记录和有文件的路线计算 | kg; km; tkm | 每次交付 | 与材料收货一致的报告期 | 全部主要材料路线 | 质量乘以距离求和，不得重复计算已嵌入上游的数据 | 发票；路线证据；装载假设 |
-| `cp_cutting_records` | `cutting` | 面料输入、裁片、边角料和不合格品 | 铺布、排料、裁剪工单、发料、输出和废物记录 | product id; fabric id; issue mass; returned mass; cut-component mass; off-cut mass; reject mass; marker/lay id | 校准秤具和裁剪工单核对 | kg | 每个裁剪工单 | 代表性生产期 | 范围内每个裁剪场址 | 将发出面料与验收裁片、退回材料、废物和库存变化核对 | 秤具校准；质量平衡闭合；签字工单完工记录 |
-| `cp_energy_records` | `cutting`; `garment_assembly`; `garment_wet_finishing`; `quality_packaging`; `onsite_wastewater_treatment` | 电力、燃料、蒸汽和热 | 计量表、发票、设备日志、生产工时 | meter id; start/end reading; energy carrier; quantity; unit; equipment or line; runtime; product order | 优先分表计量；否则使用有记录的因果分配 | kWh; MJ; carrier reference unit | 连续或每班；每月核对 | 所有核心过程采用同一期间 | 每个场址和相关产线 | 汇总计量用量，仅对剩余共享用量采用已披露驱动因子进行分配 | 仪表校准；发票核对；分配工作表 |
-| `cp_wet_finishing_records` | `garment_wet_finishing` | 水、配方化学品、公用工程、废水和残余物 | 批记录、配方、计量表、库存记录、排放日志 | batch id; garment input/output mass; water; chemical name/concentration/mass; energy; wastewater volume; residues | 批次记录、校准计量表和库存核对 | kg; m3; kWh; MJ | 每批；每月核对 | 与成品输出相同期间 | 每个湿法整理场址和技术 | 汇总申报批次并按验收调湿输出归一化 | 仪表校准；配方批准；化学品 SDS/规格；质量和水量平衡 |
-| `cp_production_output` | `garment_assembly`; `garment_wet_finishing`; `quality_packaging` | 验收、不合格、返工和转移服装 | 生产工单、验收日志、秤具记录、质量记录 | product id; size; count; net mass; moisture condition; accepted; rejected; reworked; transfer destination | 校准秤具和质量体系记录 | count; kg | 每批或工单 | 代表性生产期 | 全部前景生产场址 | 按产品和尺码分层、以产量加权汇总 | 秤具校准；验收准则；返工追踪 |
-| `cp_packaging_records` | `quality_packaging` | 消费包装和分销包装 | 物料清单、发料/退料日志、供应商规格 | packaging id; material; mass; recycled content; issue; return; packaged product count/mass | 称量包装与库存核对 | kg | 每个包装工单；每月核对 | 与包装输出相同期间 | 全部包装场址 | 按材料净发料量除以验收服装净质量 | 秤具校准；供应商规格；库存核对 |
-| `cp_waste_records` | all foreground processes | 不合格品、废料、残余物和场外处理 | 废物日志、地磅票、转移联单、发票 | waste id; process; composition; mass; moisture or dry matter; destination; treatment; date; end-of-waste evidence | 实测质量和有记录的转移 | kg | 每次转移；每月核对 | 与过程输入输出相同期间 | 全部前景场址 | 按成分和路线汇总；与过程质量平衡核对 | 地磅票；持证承运人/处理记录；库存闭合 |
-| `cp_emissions_records` | `garment_wet_finishing`; `onsite_wastewater_treatment` | 向空气、水体和土壤的直接排放 | 监测、实验室、许可和计算记录 | pollutant; compartment; concentration; flow rate or volume; time coverage; method; detection limit | 认可或有记录的监测及许可计算 | selected elementary-flow unit | 许可规定频次及事件特定采样 | 代表性报告期，并披露缺口 | 范围内每个点源 | 在匹配期间积分浓度和流量；未经披露不得替代低于检出限的结果 | 实验室报告；方法；校准；采样覆盖 |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | 进水、处理输入、出水、污泥和污染物负荷 | 进/出水计量表、实验室结果、化学品和能源记录、污泥联单 | volume; pollutant concentrations; treatment chemical; energy; sludge mass; dry matter; discharge compartment | 校准计量表、实验室测试和处理日志 | m3; kg; kWh; MJ | 连续体积计量；许可规定采样频次 | 与湿法加工生产相同期间 | 全部现场处理单元 | 在匹配期间进行水量和污染物平衡，再按服装输出归一化 | 仪表校准；实验室 QA；许可合规；污泥处置 |
+| `cp_material_balance` | `material_receipt_preparation`; `garment_assembly` | 面料、缝纫线、辅料和配件收货及发料 | 仓库收货单、领料单、退料、盘点、规格 | material id; supplier; composition; wet-processing state; opening stock; receipts; issues; returns; closing stock; mass | 校准秤具与库存核对。期初 + 收货 - 退货 - 期末，并通过可追溯工单分配给申报产品 | kg | 每次收货和生产工单；每月库存结账 | 与核心生产相同的代表性报告期 | 全部前景场址及受控外包操作 | 每 1 kg 参考流 | 秤具校准；库存核对；供应商规格；未解释差异日志 |
+| `cp_transport_records` | `material_receipt_preparation` | 入厂货运 | 提单、路线记录、承运人记录 | material mass; origin; destination; distance; mode; vehicle; load factor; empty return; dataset inclusion flag | 供应商/承运人记录和有文件的路线计算。质量乘以距离求和，不得重复计算已嵌入上游的数据 | kg; km; tkm | 每次交付 | 与材料收货一致的报告期 | 全部主要材料路线 | 每 1 kg 参考流 | 发票；路线证据；装载假设 |
+| `cp_cutting_records` | `cutting` | 面料输入、裁片、边角料和不合格品 | 铺布、排料、裁剪工单、发料、输出和废物记录 | product id; fabric id; issue mass; returned mass; cut-component mass; off-cut mass; reject mass; marker/lay id | 校准秤具和裁剪工单核对。将发出面料与验收裁片、退回材料、废物和库存变化核对 | kg | 每个裁剪工单 | 代表性生产期 | 范围内每个裁剪场址 | 每 1 kg 参考流 | 秤具校准；质量平衡闭合；签字工单完工记录 |
+| `cp_energy_records` | `cutting`; `garment_assembly`; `garment_wet_finishing`; `quality_packaging`; `onsite_wastewater_treatment` | 电力、燃料、蒸汽和热 | 计量表、发票、设备日志、生产工时 | meter id; start/end reading; energy carrier; quantity; unit; equipment or line; runtime; product order | 优先分表计量；否则使用有记录的因果分配。汇总计量用量，仅对剩余共享用量采用已披露驱动因子进行分配 | kWh; MJ; carrier reference unit | 连续或每班；每月核对 | 所有核心过程采用同一期间 | 每个场址和相关产线 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表 |
+| `cp_wet_finishing_records` | `garment_wet_finishing` | 水、配方化学品、公用工程、废水和残余物 | 批记录、配方、计量表、库存记录、排放日志 | batch id; garment input/output mass; water; chemical name/concentration/mass; energy; wastewater volume; residues | 批次记录、校准计量表和库存核对。汇总申报批次并按验收调湿输出归一化 | kg; m3; kWh; MJ | 每批；每月核对 | 与成品输出相同期间 | 每个湿法整理场址和技术 | 每 1 kg 参考流 | 仪表校准；配方批准；化学品 SDS/规格；质量和水量平衡 |
+| `cp_production_output` | `garment_assembly`; `garment_wet_finishing`; `quality_packaging` | 验收、不合格、返工和转移服装 | 生产工单、验收日志、秤具记录、质量记录 | product id; size; count; net mass; moisture condition; accepted; rejected; reworked; transfer destination | 校准秤具和质量体系记录。按产品和尺码分层、以产量加权汇总 | count; kg | 每批或工单 | 代表性生产期 | 全部前景生产场址 | 每 1 kg 参考流 | 秤具校准；验收准则；返工追踪 |
+| `cp_packaging_records` | `quality_packaging` | 消费包装和分销包装 | 物料清单、发料/退料日志、供应商规格 | packaging id; material; mass; recycled content; issue; return; packaged product count/mass | 称量包装与库存核对。按材料净发料量除以验收服装净质量 | kg | 每个包装工单；每月核对 | 与包装输出相同期间 | 全部包装场址 | 每 1 kg 参考流 | 秤具校准；供应商规格；库存核对 |
+| `cp_waste_records` | all foreground processes | 不合格品、废料、残余物和场外处理 | 废物日志、地磅票、转移联单、发票 | waste id; process; composition; mass; moisture or dry matter; destination; treatment; date; end-of-waste evidence | 实测质量和有记录的转移。按成分和路线汇总；与过程质量平衡核对 | kg | 每次转移；每月核对 | 与过程输入输出相同期间 | 全部前景场址 | 每 1 kg 参考流 | 地磅票；持证承运人/处理记录；库存闭合 |
+| `cp_emissions_records` | `garment_wet_finishing`; `onsite_wastewater_treatment` | 向空气、水体和土壤的直接排放 | 监测、实验室、许可和计算记录 | pollutant; compartment; concentration; flow rate or volume; time coverage; method; detection limit | 认可或有记录的监测及许可计算。在匹配期间积分浓度和流量；未经披露不得替代低于检出限的结果 | selected elementary-flow unit | 许可规定频次及事件特定采样 | 代表性报告期，并披露缺口 | 范围内每个点源 | 每 1 kg 参考流 | 实验室报告；方法；校准；采样覆盖 |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | 进水、处理输入、出水、污泥和污染物负荷 | 进/出水计量表、实验室结果、化学品和能源记录、污泥联单 | volume; pollutant concentrations; treatment chemical; energy; sludge mass; dry matter; discharge compartment | 校准计量表、实验室测试和处理日志。在匹配期间进行水量和污染物平衡，再按服装输出归一化 | m3; kg; kWh; MJ | 连续体积计量；许可规定采样频次 | 与湿法加工生产相同期间 | 全部现场处理单元 | 每 1 kg 参考流 | 仪表校准；实验室 QA；许可合规；污泥处置 |
 
 ### 计算规则
 
@@ -983,6 +1041,7 @@ sync_with: pcr.en-US.md
 | `calc_item_mass` | 仅有件数的服装记录 | 服装净质量 = 验收件数 x 相同产品和尺码分层的实测平均净质量 | 件数；样本称量；分层产量权重 | 验收服装净质量 kg | `iso-14048-2002` |
 | `calc_shared_utility` | 共享计量表 | 仅在直接计量之后分配剩余共享公用工程；使用有记录的因果驱动因子，并使分配总量与计量表核对 | 计量总量；直接计量总量；各产品因果驱动因子 | 按产品分配的公用工程 | `epd-international-pcr-2024-03-apparel`; `iso-14044-2006` |
 | `calc_pollutant_load` | 直接排放和处理后出水 | 污染物负荷 = 匹配期间浓度 x 匹配期间气体或液体体积，并披露单位换算和采样覆盖率 | 浓度；体积或流量；时间；检出限处理 | 按环境介质划分的污染物质量 | `iso-14048-2002` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

@@ -41,7 +41,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 冷冻牛肉 `16e6d353-2acd-4dc3-99b3-fce9d27fbbd7` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总归属于生产批次的已验收活牛体重记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重冷冻牛肉参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_material_balance`
@@ -124,13 +124,15 @@ sync_with: pcr.en-US.md
 
 记录接收、屠宰、胴体处理、冷却、泵送、压缩空气、照明和卫生清洁的实测或可辩护分表电量。
 
+原始记录基准　每 1 kg 已处理冷却肉输出。
+
 - 选定流：Electricity, supplied at plant（UUID unresolved）
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至该过程和生产批次的计量电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -147,13 +149,15 @@ sync_with: pcr.en-US.md
 
 记录进入的工艺水和清洁用水，保留实测体积以及任何质量换算。
 
+原始记录基准　每 1 kg 已处理冷却肉输出。
+
 - 选定流：Process water（UUID unresolved）
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：生产批次期间进入过程的计量水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：`fao-leap-large-ruminants-2016`; `codex-cxc-58-2005`
@@ -170,13 +174,15 @@ sync_with: pcr.en-US.md
 
 分别记录各燃料或外购热能载体。前景内发生燃烧时，直接燃烧排放必须按物质特定基本流编制清单。
 
+原始记录基准　每 1 kg 已处理冷却肉输出。
+
 - 选定流：Fuel or thermal energy, carrier-specific（UUID unresolved）
 - 流属性/单位：Energy or mass / MJ, kWh, or kg
 - 数量规则：分配至屠宰和初次冷却的计量或发票载体数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_utilities`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -201,12 +207,14 @@ sync_with: pcr.en-US.md
 
 根据胴体处理和初次冷却后经校准的批次秤量计算验收冷却肉输出。
 
+原始记录基准　每生产批次以及每 1 kg 下游净重冷冻牛肉。
+
 - 选定流：Dressed and chilled cattle meat（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：转移至下一个纳入过程的实测冷却胴体和可食肉质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每生产批次以及每 1 kg 下游净重冷冻牛肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter_material_balance`
@@ -224,13 +232,15 @@ sync_with: pcr.en-US.md
 
 按质量和收入类别分别记录每种产生收入的皮、可食共产品、脂肪、炼制原料或其他产品。流 UUID 在精确查找前保持未解析。
 
+原始记录基准　每生产批次以及每 1 kg 已处理冷却肉输出。
+
 - 选定流：Slaughter co-product, product-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：按生产批次实测每种可销售共产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每生产批次以及每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_material_balance`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -249,13 +259,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录判废物料、胃肠内容物、筛除物及其他无收入残余物，不得把可销售共产品重新归为废物。
 
+原始记录基准　每 1 kg 已处理冷却肉输出。
+
 - 选定流：Slaughter residual or condemned material, route-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：发往各处理路线的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastes`
 - 来源：`fao-leap-large-ruminants-2016`; `codex-cxc-58-2005`
@@ -272,13 +284,15 @@ sync_with: pcr.en-US.md
 
 记录废水体积或质量、处理去向，以及所选处理数据集需要的实测或采样负荷指标。
 
+原始记录基准　每 1 kg 已处理冷却肉输出。
+
 - 选定流：Wastewater from meat processing（UUID unresolved）
 - 流属性/单位：Mass or volume / kg or m3
 - 数量规则：计量废水排放量加有文件记录的未计量流
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 已处理冷却肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter_wastes`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -303,13 +317,15 @@ sync_with: pcr.en-US.md
 
 按形态和批次记录内部转移或外购冷藏牛肉。外购肉需要可追溯的上游数据集覆盖省略的生产阶段。
 
+原始记录基准　每 1 kg 送往冷冻的预处理冷藏肉。
+
 - 选定流：Chilled cattle meat（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：为声明预处理路线验收的实测冷藏肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 送往冷冻的预处理冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_material_balance`
 - 来源：`codex-cxc-58-2005`; `fao-leap-large-ruminants-2016`
@@ -326,13 +342,15 @@ sync_with: pcr.en-US.md
 
 按材料和质量记录内包装及外包装；可重复使用运输物品不计入净产品质量，在范围内时单独建模。
 
+原始记录基准　每 1 kg 送往冷冻的预处理冷藏肉。
+
 - 选定流：Food-contact and secondary packaging material, material-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：按材料计算领用包装减去有文件记录的退回和未用库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 送往冷冻的预处理冷藏肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_material_balance`
 - 来源：`codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -349,13 +367,15 @@ sync_with: pcr.en-US.md
 
 记录归属于本过程的分割、去骨、绞制、包装、房间冷却、压缩空气和卫生清洁用电。
 
+原始记录基准　每 1 kg 预处理冷藏肉输出。
+
 - 选定流：Electricity, supplied at plant（UUID unresolved）
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至本过程的计量或可辩护分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 预处理冷藏肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_utilities`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -385,7 +405,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至冷冻的实测验收净肉质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净重冷冻牛肉参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_material_balance`
@@ -403,13 +423,15 @@ sync_with: pcr.en-US.md
 
 骨、脂肪、修割肉或其他可销售输出进入其他市场时分别记录。
 
+原始记录基准　每 1 kg 预处理冷藏肉输出。
+
 - 选定流：Preparation co-product, product-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：实测每项产生收入的输出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 预处理冷藏肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_material_balance`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -428,13 +450,15 @@ sync_with: pcr.en-US.md
 
 按处理路线分别记录无收入肉类判废物和包装边角料。
 
+原始记录基准　每 1 kg 预处理冷藏肉输出。
+
 - 选定流：Meat-processing or packaging waste, route-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：发往各处理路线的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 预处理冷藏肉输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_material_balance`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -459,13 +483,15 @@ sync_with: pcr.en-US.md
 
 按批次记录进入冷冻设备的净肉质量和温度。
 
+原始记录基准　每 1 kg 放行冷冻牛肉。
+
 - 选定流：Prepared chilled cattle meat（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：进入速冻操作的实测投入质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_batch_energy`
 - 来源：`codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -482,13 +508,15 @@ sync_with: pcr.en-US.md
 
 记录批次或连续生产期间冷冻机、风机、泵、输送设备、除霜和可归属辅助设备的电量。
 
+原始记录基准　每 1 kg 放行冷冻牛肉。
+
 - 选定流：Electricity, supplied at plant（UUID unresolved）
 - 流属性/单位：Energy / kWh
 - 数量规则：分配至同一运行期放行冷冻产品的计量电量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_batch_energy`
 - 来源：`codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991`
@@ -505,13 +533,15 @@ sync_with: pcr.en-US.md
 
 记录向服务于速冻的设备中添加的每种制冷剂，并仅分配可归属部分。
 
+原始记录基准　每 1 kg 放行冷冻牛肉。
+
 - 选定流：Refrigerant, substance-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：根据有文件记录的系统质量平衡分配制冷剂添加量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -536,13 +566,15 @@ sync_with: pcr.en-US.md
 
 仅放行热中心温度和食品安全检查满足声明要求的批次。
 
+原始记录基准　纳入储存损失前恰好 1 kg 放行冷冻牛肉。
+
 - 选定流：Frozen cattle meat, internal transfer（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：热状态稳定后放行的实测冷冻净产品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：纳入储存损失前恰好 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_freezing_batch_energy`
 - 来源：`codex-cxc-8-1976-2008`
@@ -561,13 +593,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录判废产品、汁液损失、破损包装和其他损失。
 
+原始记录基准　每 1 kg 放行冷冻牛肉。
+
 - 选定流：Freezing reject or product loss, route-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：离开冷冻操作的实测判废或损失质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_freezing_batch_energy`
 - 来源：`codex-cxc-8-1976-2008`
@@ -586,13 +620,15 @@ sync_with: pcr.en-US.md
 
 将每种泄漏制冷剂作为物质特定基本流编制清单；不得使用汇总制冷剂排放代理。具体制冷剂确定并精确匹配之前 UUID 保持未解析。
 
+原始记录基准　每 1 kg 放行冷冻牛肉。
+
 - 选定流：Refrigerant emitted to air, substance-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：分配至速冻的计算未回收制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行冷冻牛肉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
 - 来源：`fao-leap-large-ruminants-2016`
@@ -620,7 +656,7 @@ sync_with: pcr.en-US.md
 - 数量规则：验收入库的实测冷冻净肉质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 声明门口净重冷冻牛肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_lot_energy_temperature`
@@ -638,12 +674,14 @@ sync_with: pcr.en-US.md
 
 记录实际批次储存期间冷库压缩机、风机、泵、除霜、照明、控制和可归属辅助设备的电量。
 
+原始记录基准　每 kg·月冷冻肉储存量，再归一化到参考批次实际时长。
+
 - 选定流：Electricity, supplied at plant（UUID unresolved）
 - 流属性/单位：Energy / kWh
 - 数量规则：按照时间和容量一致的方法，将计量冷库电量分配给储存批次质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg·月冷冻肉储存量，再归一化到参考批次实际时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_lot_energy_temperature`
@@ -661,12 +699,14 @@ sync_with: pcr.en-US.md
 
 记录向服务于冷冻储存的设备中添加的每种制冷剂，并仅分配可归属部分。
 
+原始记录基准　每 kg·月冷冻肉储存量，再归一化到实际时长。
+
 - 选定流：Refrigerant, substance-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：根据冷库系统质量平衡分配制冷剂添加量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg·月冷冻肉储存量，再归一化到实际时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -692,12 +732,14 @@ sync_with: pcr.en-US.md
 
 该行在所有纳入储存损失之后实现功能单位。Tiangong 产品 UUID 仅保存在参考流定义中，不作为清单 UUID 重复使用。
 
+产出计量　声明工厂门口恰好 1 kg 净重冷冻牛肉。
+
 - 选定流：Meat of cattle, frozen, reference product
 - 流属性/单位：Mass / kg
-- 数量规则：声明工厂门口恰好 1 kg 净重冷冻牛肉
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -723,7 +765,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明储存期内实测库存损失和判废质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 声明门口净重冷冻牛肉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_storage_lot_energy_temperature`
@@ -743,12 +785,14 @@ sync_with: pcr.en-US.md
 
 采用与制冷剂补充相同的系统质量平衡，将每种泄漏制冷剂作为物质特定基本流编制清单。
 
+原始记录基准　每 kg·月冷冻肉储存量，再归一化到实际时长。
+
 - 选定流：Refrigerant emitted to air, substance-specific（UUID unresolved）
 - 流属性/单位：Mass / kg
 - 数量规则：归属于储存批次的计算未回收制冷剂损失
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg·月冷冻肉储存量，再归一化到实际时长
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存时长（`storage_duration`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_balance`
@@ -778,14 +822,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_slaughter_material_balance` | `slaughter_and_dressing` | 活牛、已处理肉和可销售共产品 | 批次秤量与发运记录 | lot_id; animal_count; live_weight; hot_carcass_weight; chilled_weight; co_product_type; co_product_mass; timestamp | 经校准秤量并与生产和发运记录核对 | kg | 每批 | 代表期内所有生产日 | 每个纳入屠宰场 | 按批次和输出类别汇总；核对期初和期末在制品 | 秤校准、批次追溯、核对签字和异常日志 |
-| `cp_slaughter_utilities` | `slaughter_and_dressing` | 电力、燃料、热能和水 | 仪表、发票和运行小时记录 | meter_id; opening_reading; closing_reading; fuel_quantity; water_volume; operating_hours; production_mass; allocation_basis | 直接仪表或有文件记录的分表/分配方法 | kWh; MJ; kg; m3 | 班次、日或发票期间 | 可用时采用有代表性的连续 12 个月 | 每个纳入设施和公用工程系统 | 扣除非生产用途；一致分配共享用量；按冷却肉输出归一化 | 仪表校准、发票、分配工作表和缺失数据标记 |
-| `cp_slaughter_wastes` | `slaughter_and_dressing` | 废水、判废物料和无收入残余物 | 流量计、地磅、转移联单和实验室记录 | stream_id; mass_or_volume; destination; treatment_route; COD; nitrogen; sampling_time | 计量或秤量；处理数据需要组成时采用代表性混合采样 | kg; m3; mg/L | 每次发运和计划采样 | 与产品和公用工程相同期间 | 每个纳入排放和废物路线 | 按流和路线汇总；保留采样负荷和不确定性 | 仪表或秤检查、实验室报告、废物联单和质量平衡核对 |
-| `cp_cutting_material_balance` | `cutting_and_packaging` | 冷藏肉、预处理肉、包装、共产品和判废物 | 批次秤量和库存领用记录 | batch_id; input_mass; output_mass; presentation; bone_state; packaging_material; packaging_mass; co_product_mass; reject_mass | 经校准秤量和库存领退记录 | kg | 每批 | 代表期内所有批次 | 每条纳入分割或包装线 | 按批次核对质量；仅聚合相同产品形态 | 校准、批次流转单、包装清单和得率核对 |
-| `cp_cutting_utilities` | `cutting_and_packaging` | 分割间和包装用电 | 仪表和运行记录 | meter_id; reading; operating_hours; line_output; allocation_basis | 分表或来自设施总表的有文件工程分配 | kWh | 班次或日 | 与预处理肉输出相同期间 | 每条纳入生产线和共享公用工程 | 一致分配共享电力并按预处理输出归一化 | 仪表证据、设备计划和分配复核 |
-| `cp_freezing_batch_energy` | `quick_freezing` | 肉投入、冷冻输出、电力、判废物和放行温度 | 批次或连续运行记录 | lot_id; input_mass; output_mass; electricity; start_time; end_time; inlet_temperature; thermal_centre_temperature; reject_mass | 经校准秤量、电表和产品温度传感器 | kg; kWh; °C; h | 每批或连续运行 | 代表期内所有冷冻运行 | 每台冷冻机和生产线 | 匹配能量和质量的时间窗口；按放行冷冻输出归一化 | 仪表校准、温度传感器校准、放行记录和停机日志 |
-| `cp_refrigerant_balance` | `quick_freezing` | 冷冻机和冷库制冷剂补充及排放 | 制冷剂库存和维修记录 | refrigerant_species; opening_inventory; additions; recovery; transfers; closing_inventory; equipment_id; service_date | 依据钢瓶秤量、采购记录和维修日志进行质量平衡 | kg | 每次维修并进行年度核对 | 包含季节运行的代表性 12 个月 | 服务于纳入过程的每个制冷系统 | 按物质计算未回收损失，并采用有文件设备服务或负荷基准分配 | 钢瓶重量、发票、技师日志、检漏和核对 |
-| `cp_storage_lot_energy_temperature` | `frozen_storage` | 储存质量、时长、电量、温度、损失和放行质量 | 仓储管理、区间仪表、温度记录器和损失记录 | lot_id; entry_mass; exit_mass; entry_time; exit_time; interval_kWh; air_temperature; product_temperature; loss_reason; loss_mass | 批次时间戳关联区间电量和经校准连续温度记录器 | kg; day; kWh; °C | 连续温度和仪表区间；每次批次移动 | 完整声明储存期和有代表性的设施年度期间 | 每个纳入冷库和批次 | 计算批次天数；按容量和时间一致分配电量；核对损失 | 记录器和仪表校准、报警历史、库存核对和纠正措施记录 |
+| `cp_slaughter_material_balance` | `slaughter_and_dressing` | 活牛、已处理肉和可销售共产品 | 批次秤量与发运记录 | lot_id; animal_count; live_weight; hot_carcass_weight; chilled_weight; co_product_type; co_product_mass; timestamp | 经校准秤量并与生产和发运记录核对。按批次和输出类别汇总；核对期初和期末在制品 | kg | 每批 | 代表期内所有生产日 | 每个纳入屠宰场 | 每 1 kg 参考流 | 秤校准、批次追溯、核对签字和异常日志 |
+| `cp_slaughter_utilities` | `slaughter_and_dressing` | 电力、燃料、热能和水 | 仪表、发票和运行小时记录 | meter_id; opening_reading; closing_reading; fuel_quantity; water_volume; operating_hours; production_mass; allocation_basis | 直接仪表或有文件记录的分表/分配方法。扣除非生产用途；一致分配共享用量；按冷却肉输出归一化 | kWh; MJ; kg; m3 | 班次、日或发票期间 | 可用时采用有代表性的连续 12 个月 | 每个纳入设施和公用工程系统 | 每 1 kg 参考流 | 仪表校准、发票、分配工作表和缺失数据标记 |
+| `cp_slaughter_wastes` | `slaughter_and_dressing` | 废水、判废物料和无收入残余物 | 流量计、地磅、转移联单和实验室记录 | stream_id; mass_or_volume; destination; treatment_route; COD; nitrogen; sampling_time | 计量或秤量；处理数据需要组成时采用代表性混合采样。按流和路线汇总；保留采样负荷和不确定性 | kg; m3; mg/L | 每次发运和计划采样 | 与产品和公用工程相同期间 | 每个纳入排放和废物路线 | 每 1 kg 参考流 | 仪表或秤检查、实验室报告、废物联单和质量平衡核对 |
+| `cp_cutting_material_balance` | `cutting_and_packaging` | 冷藏肉、预处理肉、包装、共产品和判废物 | 批次秤量和库存领用记录 | batch_id; input_mass; output_mass; presentation; bone_state; packaging_material; packaging_mass; co_product_mass; reject_mass | 经校准秤量和库存领退记录。按批次核对质量；仅聚合相同产品形态 | kg | 每批 | 代表期内所有批次 | 每条纳入分割或包装线 | 每 1 kg 参考流 | 校准、批次流转单、包装清单和得率核对 |
+| `cp_cutting_utilities` | `cutting_and_packaging` | 分割间和包装用电 | 仪表和运行记录 | meter_id; reading; operating_hours; line_output; allocation_basis | 分表或来自设施总表的有文件工程分配。一致分配共享电力并按预处理输出归一化 | kWh | 班次或日 | 与预处理肉输出相同期间 | 每条纳入生产线和共享公用工程 | 每 1 kg 参考流 | 仪表证据、设备计划和分配复核 |
+| `cp_freezing_batch_energy` | `quick_freezing` | 肉投入、冷冻输出、电力、判废物和放行温度 | 批次或连续运行记录 | lot_id; input_mass; output_mass; electricity; start_time; end_time; inlet_temperature; thermal_centre_temperature; reject_mass | 经校准秤量、电表和产品温度传感器。匹配能量和质量的时间窗口；按放行冷冻输出归一化 | kg; kWh; °C; h | 每批或连续运行 | 代表期内所有冷冻运行 | 每台冷冻机和生产线 | 每 1 kg 参考流 | 仪表校准、温度传感器校准、放行记录和停机日志 |
+| `cp_refrigerant_balance` | `quick_freezing` | 冷冻机和冷库制冷剂补充及排放 | 制冷剂库存和维修记录 | refrigerant_species; opening_inventory; additions; recovery; transfers; closing_inventory; equipment_id; service_date | 依据钢瓶秤量、采购记录和维修日志进行质量平衡。按物质计算未回收损失，并采用有文件设备服务或负荷基准分配 | kg | 每次维修并进行年度核对 | 包含季节运行的代表性 12 个月 | 服务于纳入过程的每个制冷系统 | 每 1 kg 参考流 | 钢瓶重量、发票、技师日志、检漏和核对 |
+| `cp_storage_lot_energy_temperature` | `frozen_storage` | 储存质量、时长、电量、温度、损失和放行质量 | 仓储管理、区间仪表、温度记录器和损失记录 | lot_id; entry_mass; exit_mass; entry_time; exit_time; interval_kWh; air_temperature; product_temperature; loss_reason; loss_mass | 批次时间戳关联区间电量和经校准连续温度记录器。计算批次天数；按容量和时间一致分配电量；核对损失 | kg; day; kWh; °C | 连续温度和仪表区间；每次批次移动 | 完整声明储存期和有代表性的设施年度期间 | 每个纳入冷库和批次 | 每 1 kg 参考流 | 记录器和仪表校准、报警历史、库存核对和纠正措施记录 |
 | `cp_coproduct_revenue` | `slaughter_and_dressing` | 肉和共产品的分配份额 | 销售和生产记录 | product_id; mass; net_price; currency; market; transaction_date; excluded_fees | 经审计或可追溯发票与生产数量匹配 | kg and currency/kg | 每笔交易，按月汇总 | 与清单一致的代表性 12 个月 | 每个纳入设施和输出市场 | 按产品计算收入和代表性收入份额；检验重大价格变化 | 发票抽样、币种方法、账目核对和敏感性工作表 |
 
 ### 计算规则
@@ -799,6 +843,7 @@ sync_with: pcr.en-US.md
 | `calc_storage_energy` | 冷冻储存 | 分配储存电量 = 区间电量 × 有文件批次分配份额；批次结果为入库至出库各区间分配电量之和 | 区间电量；批次质量；占用容量；入库和出库时间 | 每储存批次 kWh 和 kWh/(kg·month) | `codex-cxc-8-1976-2008`; `fao-meat-cold-store-1991` |
 | `calc_revenue_share` | 共享屠宰和预处理负荷 | 对所有产生收入的共产品 j，收入份额_i = 数量_i × 代表性净价格_i / sum(数量_j × 代表性净价格_j) | 产品数量；净价格；币种和期间 | 各产品分配份额 | `fao-leap-large-ruminants-2016` |
 | `calc_mass_balance` | 每个过程和整个前景 | 质量平衡差 = 实测总投入 - 实测产品总输出 - 实测废物总输出 - 有文件库存变化；调查物料缺口，不得强制闭合 | 投入；输出；废物；库存变化 | 绝对和相对质量平衡差 | `fao-leap-large-ruminants-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

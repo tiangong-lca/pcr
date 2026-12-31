@@ -33,16 +33,18 @@ sync_with: pcr.en-US.md
 | How much | 1 kg符合要求且不含包装的产品净质量 |
 | How well | 符合所声明钢号、尺寸、封闭路线、缝结构、表面状态及适用检验准则 |
 | How long or cycle | 工厂门口放行的一个生产批次；使用寿命不在边界内 |
-| reference_flow_link | `reference_product_flow` |
+| reference_flow_link | `out_reference_product` |
 
 | 字段 | 值 |
 |---|---|
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 其他管材，如开缝、铆接或类似的封闭式管材 `29ae082c-4fd0-45b8-8138-a85adf168ea4` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
 | 必需限定信息 | 钢号；来料形态；横截面；外形尺寸；壁厚；长度；封闭路线；缝或接头结构；涂层或表面状态；热处理状态；工厂与地理范围；废钢与废水去向；气体参考条件；工厂门口交付状态 |
+
+产品及交付条件　`reference_product_flow`
 
 ## 4. 计量与单位规则
 
@@ -101,7 +103,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：始终纳入；仅用钢号、状态、地理和技术均准确匹配的流替换代表性公共流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场地特定（`site_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：始终纳入材料准备与成形用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场地特定（`site_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_doe_roll_forming_2003`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅湿式切割、锯切或边缘准备消耗切削液时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`
@@ -149,7 +151,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅直接使用天然气切割或边缘准备时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：
@@ -165,7 +167,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅采用氧助切割时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：
@@ -185,7 +187,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：始终作为非负产出纳入；仅有核对证据时可报告零。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场地特定（`site_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅废切削液离开前景过程时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：
@@ -219,7 +221,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：材料准备或切割燃烧化石燃料时纳入。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 来源：
@@ -241,7 +243,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅铆接路线纳入；其他机械封闭应新增准确原子材料流，不得重命名本行。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_nist_riveted_pipe_2009`
@@ -257,7 +259,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅实施机械封闭时纳入；开缝放行时排除。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_nist_riveted_pipe_2009`
@@ -277,7 +279,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅机械封闭产生分类钢废料时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：
@@ -299,7 +301,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅表面处理、漂洗或淬水使用水时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -315,7 +317,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅使用氢氧化钠碱洗时纳入；其他化学品不得计入本行。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_jrc_fmp_bref_2022`
@@ -331,7 +333,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅实施天然气直接热处理时纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`
@@ -347,7 +349,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：始终纳入放行过程用电，并记录实际发生的可选操作。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场地特定（`site_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -361,13 +363,15 @@ sync_with: pcr.en-US.md
 
 该原子交换跨越相应过程边界，并按所述数量规则计量。
 
+产出计量　测量通过所声明尺寸、路线、表面和检验准则的产品净质量。
+
 - 选定流：其他管材，如开缝、铆接或类似的封闭式管材 `29ae082c-4fd0-45b8-8138-a85adf168ea4`
 - 流属性/单位：质量 / kg
-- 数量规则：测量通过所声明尺寸、路线、表面和检验准则的产品净质量。
+- 数量规则：1 kg
 - 纳入条件：始终作为定量参考产出纳入。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场地特定（`site_specific`）
-- 归一化基准：恰为1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_unsd_cpc_3_0_2025`
@@ -385,7 +389,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅排放分类碱洗槽液时纳入，不得与漂洗废水合并。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_jrc_fmp_bref_2022`
@@ -401,7 +405,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：仅产生单独清洗废水时纳入，排除已报告的浓缩废碱性槽液。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 来源：`src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -419,7 +423,7 @@ sync_with: pcr.en-US.md
 - 纳入条件：表面或热处理燃烧化石燃料时纳入。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每1 kg工厂门口合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 来源：
@@ -435,13 +439,15 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `cp_material_preparation` | `material_preparation_and_forming` | 材料准备与成形的全部投入产出行 | 仪表、衡器、领料、库存和废物记录 | 数量、单位、时间、批次、设备、库存变化、气体条件、去向 | 按批次与合格产出核对过程专用计量和质量记录 | kg; m3; MJ | 每批或每项交易并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的制造场址 | 分别汇总适用原子行并按合格净产出归一化 | 校准、发票、批次、库存与废物联单 |
-| `cp_mechanical_closure` | `mechanical_seam_closure` | 铆钉、封闭用电和封闭废钢 | 领料、接头图、仪表和废钢记录 | 铆钉数量与质量、退料、设备能耗、废钢质量、批次和路线 | 将路线专用领料及计量与接头结构和产出核对 | kg; MJ | 每个适用批次并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的机械封闭产线 | 仅纳入机械封闭路线，汇总原子行并归一化 | 接头图、领退料、仪表与废钢称重 |
-| `cp_surface_release` | `surface_conditioning_and_release` | 处理投入、废物、排放及参考产出 | 仪表、槽液、燃料、实验室、衡器、接收和废物记录 | 水、化学品浓度、能耗、燃料条件、废物量、产出质量、接收状态 | 核对操作记录，未测量时由燃料计算排放，并将放行质量关联接收记录 | kg; m3; MJ | 每批、计量期或处置并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的处理与放行操作 | 保持原子行和可选路线标志，按接收净产出归一化 | 校准、浓度、燃料规格、接收与处置记录 |
+| `cp_material_preparation` | `material_preparation_and_forming` | 材料准备与成形的全部投入产出行 | 仪表、衡器、领料、库存和废物记录 | 数量、单位、时间、批次、设备、库存变化、气体条件、去向 | 按批次与合格产出核对过程专用计量和质量记录。分别汇总适用原子行并按合格净产出归一化 | kg; m3; MJ | 每批或每项交易并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的制造场址 | 每 1 kg 参考流 | 校准、发票、批次、库存与废物联单 |
+| `cp_mechanical_closure` | `mechanical_seam_closure` | 铆钉、封闭用电和封闭废钢 | 领料、接头图、仪表和废钢记录 | 铆钉数量与质量、退料、设备能耗、废钢质量、批次和路线 | 将路线专用领料及计量与接头结构和产出核对。仅纳入机械封闭路线，汇总原子行并归一化 | kg; MJ | 每个适用批次并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的机械封闭产线 | 每 1 kg 参考流 | 接头图、领退料、仪表与废钢称重 |
+| `cp_surface_release` | `surface_conditioning_and_release` | 处理投入、废物、排放及参考产出 | 仪表、槽液、燃料、实验室、衡器、接收和废物记录 | 水、化学品浓度、能耗、燃料条件、废物量、产出质量、接收状态 | 核对操作记录，未测量时由燃料计算排放，并将放行质量关联接收记录。保持原子行和可选路线标志，按接收净产出归一化 | kg; m3; MJ | 每批、计量期或处置并汇总至报告期 | 与参考产出相同的代表性报告期 | 声明的处理与放行操作 | 每 1 kg 参考流 | 校准、浓度、燃料规格、接收与处置记录 |
 
 ### 计算规则
 

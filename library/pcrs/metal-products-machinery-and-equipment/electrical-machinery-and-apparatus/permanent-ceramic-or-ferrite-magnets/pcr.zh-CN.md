@@ -33,16 +33,16 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净质量合格成品磁体 |
 | How well | 符合已声明的铁氧体成分或牌号、磁性能规范、尺寸与公差、充磁状态或极型以及表面状态 |
 | How long or cycle | 制造工厂门处一个有代表性的生产批次或生产周期 |
-| reference_flow_link | `finishing_magnetization_packaging` 的净合格输出，不含可重复使用运输包装和不合格产品 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 永久陶瓷或铁氧体磁铁 `59fbfc86-a725-413c-b3df-d6f7683036d5` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
-| 必需限定信息 | 制造路线（烧结或粘结及成型方法）；铁氧体化学组成和商业牌号；各向同性或各向异性取向；充磁状态、方向和极型；产品几何形状、尺寸和公差；表面涂层或处理；粘结磁体的粘结剂类型和配方份额；自产或外购铁氧体粉末起始条件；制造场址、地理范围和参考期 |
+| 必需限定信息 | 制造路线（烧结或粘结及成型方法）; 铁氧体化学组成和商业牌号; 各向同性或各向异性取向; 充磁状态; 充磁方向; 磁极排列; 产品几何形状; 尺寸; 公差; 表面涂层或处理; 粘结磁体的粘结剂类型和配方份额; 自产或外购铁氧体粉末起始条件; 制造场址; 地理范围; 参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
@@ -99,26 +99,26 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对每种接收前体由前景选择产品流；不规定通用投入 UUID
 - 流属性/单位：Mass / kg
-- 数量规则：投入过程的实测材料净发放量减去有记录的退库量
+- 数量规则：投入过程的实测材料净发放量减去有记录的退库量。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_materials`
 - 来源：`cui-et-al-2022-part-i`
 
 ###### 粉末制备能源载体（`powder_energy`）
 
-记录混合、制粒、煅烧、破碎、研磨、分级、干燥、物料输送和排放控制所使用的计量电力和各类燃料。
+记录混合、制粒、煅烧、破碎、研磨、分级、干燥、物料输送和排放控制所使用的计量电力和各类燃料。共享用能按第 8 节 `calc_shared_energy` 分配。
 
 - 选定流：前景选择的电力和燃料产品流
 - 流属性/单位：Energy / kWh 或 MJ，保留计量单位和换算因子
-- 数量规则：实测过程能源，或按 `calc_shared_energy` 分配的设施能源
+- 数量规则：优先采用工序实测能耗，无法分表计量时，扣除范围外负荷后按有记录的因果驱动份额分配设施能耗。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_utilities`
 - 来源：`ec-ceramic-bref-2007`
@@ -129,11 +129,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：前景选择的水产品流
 - 流属性/单位：Volume / m3 或 Mass / kg，并记录换算基准
-- 数量规则：计量进水量，以及单独计量或计算的循环水量
+- 数量规则：计量进水量，以及单独计量或计算的循环水量。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_utilities`
 - 来源：`ec-ceramic-bref-2007`
@@ -152,11 +152,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：前景定义的硬铁氧体粉末中间品；不是成品参考产品流
 - 流属性/单位：Mass / kg
-- 数量规则：按已声明水分基准实测放行粉末质量
+- 数量规则：按已声明水分基准实测放行粉末质量。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_outputs`
 - 来源：`cui-et-al-2022-part-i`
@@ -169,11 +169,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各残余物或废水流由前景选择废物流
 - 流属性/单位：Mass / kg；保留浓度和密度基准时废水可用 m3
-- 数量规则：按去向记录的实测转移量、处理量或库存变化量
+- 数量规则：按去向记录的实测转移量、处理量或库存变化量。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_powder_outputs`
 - 来源：`ec-ceramic-bref-2007`
@@ -186,11 +186,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各报告物质和环境介质由前景选择基本流
 - 流属性/单位：Mass / kg
-- 数量规则：归属于本过程的烟道或排口测量、经验证工程计算或法规报告
+- 数量规则：归属于本过程的烟道或排口测量、经验证工程计算或法规报告。保留工序强度（每 kg 经质量确认铁氧体粉末输出），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 经质量确认铁氧体粉末输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_powder_outputs`
 - 来源：`ec-ceramic-bref-2007`
@@ -207,26 +207,26 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各粉末和成型投入由前景选择产品流
 - 流属性/单位：Mass / kg
-- 数量规则：进入烧结路线的实测净投入
+- 数量规则：进入烧结路线的实测净投入。保留工序强度（每 kg 放行至精加工的烧结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至精加工的烧结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sintered_inputs`
 - 来源：`cui-et-al-2022-part-i`
 
 ###### 烧结路线电力和燃料（`sintered_energy`）
 
-记录压制、脱水或干燥、烧结、受控冷却、输送及排放控制所需电力和各类燃料。
+记录压制、脱水或干燥、烧结、受控冷却、输送及排放控制所需电力和各类燃料。共享用能按第 8 节 `calc_shared_energy` 分配。
 
 - 选定流：前景选择的电力和燃料产品流
 - 流属性/单位：Energy / kWh 或 MJ，保留计量单位和换算因子
-- 数量规则：实测过程能源，或按 `calc_shared_energy` 分配的设施能源
+- 数量规则：优先采用工序实测能耗，无法分表计量时，扣除范围外负荷后按有记录的因果驱动份额分配设施能耗。保留工序强度（每 kg 放行至精加工的烧结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的烧结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sintered_inputs`
 - 来源：`cui-et-al-2022-part-i`; `ec-ceramic-bref-2007`
@@ -245,11 +245,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：前景定义的烧结硬铁氧体磁体中间品；不是成品参考产品流
 - 流属性/单位：Mass / kg
-- 数量规则：转移至精加工的实测合格坯件质量
+- 数量规则：转移至精加工的实测合格坯件质量。保留工序强度（每 kg 放行至精加工的烧结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至精加工的烧结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sintered_outputs`
 - 来源：`cui-et-al-2022-part-i`
@@ -262,11 +262,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各材料和处理路线由前景选择废物流
 - 流属性/单位：Mass / kg；保留浓度和密度基准时废水可用 m3
-- 数量规则：按去向记录的实测不合格、收集和转移量
+- 数量规则：按去向记录的实测不合格、收集和转移量。保留工序强度（每 kg 放行至精加工的烧结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的烧结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sintered_outputs`
 - 来源：`ec-ceramic-bref-2007`
@@ -279,11 +279,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各报告物质和环境介质由前景选择基本流
 - 流属性/单位：Mass / kg
-- 数量规则：归属于烧结路线的测量、经验证工程计算或法规记录
+- 数量规则：归属于烧结路线的测量、经验证工程计算或法规记录。保留工序强度（每 kg 放行至精加工的烧结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的烧结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sintered_outputs`
 - 来源：`ec-ceramic-bref-2007`
@@ -300,26 +300,26 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各铁氧体粉末、粘结剂和添加剂由前景选择产品流
 - 流属性/单位：Mass / kg
-- 数量规则：混配和成型净发料实测量减去有记录的退料量
+- 数量规则：混配和成型净发料实测量减去有记录的退料量。保留工序强度（每 kg 放行至精加工的粘结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至精加工的粘结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bonded_inputs`
 - 来源：`cui-et-al-2022-part-ii`
 
 ###### 粘结路线电力和热能（`bonded_energy`）
 
-记录混配、造粒、模具加热、注射、挤出、压延或压缩、固化或冷却以及污染控制所需电力和热能。
+记录混配、造粒、模具加热、注射、挤出、压延或压缩、固化或冷却以及污染控制所需电力和热能。共享用能按第 8 节 `calc_shared_energy` 分配。
 
 - 选定流：前景选择的电力和能源载体产品流
 - 流属性/单位：Energy / kWh 或 MJ，保留计量单位和换算因子
-- 数量规则：实测过程能源，或按 `calc_shared_energy` 分配的设施能源
+- 数量规则：优先采用工序实测能耗，无法分表计量时，扣除范围外负荷后按有记录的因果驱动份额分配设施能耗。保留工序强度（每 kg 放行至精加工的粘结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的粘结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bonded_inputs`
 - 来源：`cui-et-al-2022-part-ii`
@@ -338,11 +338,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：前景定义的粘结硬铁氧体磁体中间品；不是成品参考产品流
 - 流属性/单位：Mass / kg
-- 数量规则：转移至精加工的实测合格坯件质量
+- 数量规则：转移至精加工的实测合格坯件质量。保留工序强度（每 kg 放行至精加工的粘结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 放行至精加工的粘结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bonded_outputs`
 - 来源：`cui-et-al-2022-part-ii`
@@ -355,11 +355,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各材料和处理路线由前景选择废物流
 - 流属性/单位：Mass / kg
-- 数量规则：扣除有记录内部回用量后的实测收集和转移记录
+- 数量规则：扣除有记录内部回用量后的实测收集和转移记录。保留工序强度（每 kg 放行至精加工的粘结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的粘结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bonded_outputs`
 - 来源：`cui-et-al-2022-part-ii`
@@ -372,11 +372,11 @@ sync_with: pcr.en-US.md
 
 - 选定流：针对各报告物质和环境介质由前景选择基本流
 - 流属性/单位：Mass / kg
-- 数量规则：归属于粘结路线的测量、经验证工程计算或法规记录
+- 数量规则：归属于粘结路线的测量、经验证工程计算或法规记录。保留工序强度（每 kg 放行至精加工的粘结磁体坯件），按第 8 节折算至成品参考流。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 放行至精加工的粘结磁体坯件
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bonded_outputs`
 - 来源：`cui-et-al-2022-part-ii`; `ec-ceramic-bref-2007`
@@ -396,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：精加工接收的实测内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_inputs`
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和批次记录的实测净消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_inputs`
@@ -419,14 +419,14 @@ sync_with: pcr.en-US.md
 
 ###### 精加工和充磁电力（`finishing_energy`）
 
-记录切割、研磨、清洗、涂覆或固化、充磁、检验、输送和包装使用的电力。
+记录切割、研磨、清洗、涂覆或固化、充磁、检验、输送和包装使用的电力。共享用能按第 8 节 `calc_shared_energy` 分配。
 
 - 选定流：前景选择的电力产品流
 - 流属性/单位：Energy / kWh
-- 数量规则：实测过程电力，或按 `calc_shared_energy` 分配的设施电力
+- 数量规则：优先采用工序实测用电量，无法分表计量时，扣除范围外负荷后按有记录的因果驱动份额分配设施用电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_inputs`
@@ -446,10 +446,10 @@ sync_with: pcr.en-US.md
 
 - 选定流：永久陶瓷或铁氧体磁铁 `59fbfc86-a725-413c-b3df-d6f7683036d5`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格产品净实测质量；归一化为 1 kg 参考流
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_release`
@@ -466,7 +466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除有记录内部回用量后的实测收集、转移和处理记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_outputs`
@@ -483,7 +483,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于精加工的测量、经验证工程计算或法规记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格磁体成品输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_outputs`
@@ -504,22 +504,22 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_powder_materials` | `ferrite_powder_preparation` | 前体材料和添加剂 | 采购、仓库发料、退料和配方记录 | material id; supplier lot; chemistry; moisture basis; gross issue; return; unit | 将校准秤记录和库存交易与各粉末批次核对 | kg | 每批；每月核对 | 完整报告期 | 范围内所有场内粉末生产线 | 按材料计算净发料质量并除以放行粉末质量 | 校准记录；供应商规范；库存核对 |
-| `cp_powder_utilities` | `ferrite_powder_preparation` | 电力、燃料和水 | 仪表、燃料发票和运行日志 | meter id; start/end reading; fuel quantity; water withdrawal; recirculation; operating hours | 优先直接分表计量；否则应用 `calc_shared_energy` | kWh; MJ; m3 | 连续或每批；每月核对 | 完整报告期 | 纳入的粉末制备和控制设施 | 按公用工程求和，扣除经核实外送量，并归一化至放行粉末 | 仪表校准；发票核对；分配记录 |
-| `cp_powder_outputs` | `ferrite_powder_preparation` | 粉末输出、残余物、废水和排放 | 称重单、转移记录、废物联单、烟道/排口测试 | powder mass; dry basis; residue mass; destination; wastewater volume; substance; concentration; flow rate | 称量输出，并采用经验证监测或法规计算确定排放 | kg; m3 | 每次转移；按许可要求的监测频率 | 完整报告期 | 纳入的粉末生产线和控制装置 | 按输出、去向、物质和环境介质分别聚合 | 秤校准；交接链；实验室与许可报告 |
-| `cp_sintered_inputs` | `sintered_forming_and_firing` | 粉末、助剂、水、电力和燃料 | 批记录、仓库发料、仪表和窑炉日志 | powder lot; additive; water; meter readings; fuel; press route; orientation; kiln cycle | 将批配方和公用工程记录与放行坯件批次核对 | kg; kWh; MJ; m3 | 每批或每个窑炉周期 | 完整报告期 | 全部纳入的烧结生产线 | 按已声明产品牌号和路线聚合后再归一化 | 配方批准；仪表校准；窑炉追溯记录 |
-| `cp_sintered_outputs` | `sintered_forming_and_firing` | 坯件、不合格品、废物、废水和排放 | 转移称重、不合格记录、废物联单、监测记录 | blank mass; reject stage; recycle mass; waste destination; wastewater; emitted substance | 称量转移和损失；根据保留的原始测量值计算受监测排放 | kg; m3 | 每批或每次转移；按许可要求的监测频率 | 完整报告期 | 全部纳入的烧结生产线和控制设施 | 按产品、回用、处理路线、物质和环境介质分别聚合 | 秤校准；质量核对；实验室与许可报告 |
-| `cp_bonded_inputs` | `bonded_compounding_and_forming` | 铁氧体粉末、粘结剂、添加剂和能源 | 配方、发料、退料、仪表和设备日志 | powder lot; binder type; additive; issued/returned mass; machine energy; cycle or run time | 将批准配方和实测消耗与各产品生产批次核对 | kg; kWh; MJ | 每个混配或成型批次 | 完整报告期 | 全部纳入的粘结磁体生产线 | 按配方和成型路线聚合后再归一化 | 配方批准；供应商规范；仪表和秤校准 |
-| `cp_bonded_outputs` | `bonded_compounding_and_forming` | 坯件、清机料、边料、不合格品和排放 | 转移称重、废料记录、回用记录、监测记录 | accepted blank mass; purge; trim; reject; recycle; destination; substance; concentration | 称量全部物料输出，并根据保留测量值计算排放 | kg | 每批或每次转移；按许可要求的监测频率 | 完整报告期 | 全部纳入的粘结磁体生产线和控制设施 | 按输出、回用、废物路线、物质和环境介质分别聚合 | 秤校准；废料核对；实验室或许可报告 |
-| `cp_finishing_inputs` | `finishing_magnetization_packaging` | 坯件、耗材、水、电力和包装 | 转移、发料、退料、仪表和工单记录 | blank mass; consumable; coating; water; electricity; packaging; work order | 将生产线投入和公用工程仪表与质量放行批次核对 | kg; kWh; m3 | 每批；每月核对 | 完整报告期 | 全部纳入的精加工、充磁和包装生产线 | 按材料和路线计算净消耗并除以合格输出 | 校准；工单核对；批准物料清单 |
-| `cp_finishing_outputs` | `finishing_magnetization_packaging` | 不合格品、残余物、废水和直接排放 | 不合格记录、废物联单、排水和空气监测记录 | reject mass; offcut; sludge; wastewater; destination; substance; concentration; flow rate | 称量转移，并根据经验证测量值计算排放 | kg; m3 | 每次转移；按许可要求的监测频率 | 完整报告期 | 纳入的精加工生产线和控制设施 | 按路线、去向、物质和环境介质聚合 | 秤校准；交接链；实验室与许可报告 |
+| `cp_powder_materials` | `ferrite_powder_preparation` | 前体材料和添加剂 | 采购、仓库发料、退料和配方记录 | material id; supplier lot; chemistry; moisture basis; gross issue; return; unit | 将校准秤记录和库存交易与各粉末批次核对。汇总时，按材料计算净发料质量并除以放行粉末质量。 | kg | 每批；每月核对 | 完整报告期 | 范围内所有场内粉末生产线 | 每 1 kg 参考流 | 校准记录；供应商规范；库存核对 |
+| `cp_powder_utilities` | `ferrite_powder_preparation` | 电力、燃料和水 | 仪表、燃料发票和运行日志 | meter id; start/end reading; fuel quantity; water withdrawal; recirculation; operating hours | 优先直接分表计量；否则应用 `calc_shared_energy`。汇总时，按公用工程求和，扣除经核实外送量，并归一化至放行粉末。 | kWh; MJ; m3 | 连续或每批；每月核对 | 完整报告期 | 纳入的粉末制备和控制设施 | 每 1 kg 参考流 | 仪表校准；发票核对；分配记录 |
+| `cp_powder_outputs` | `ferrite_powder_preparation` | 粉末输出、残余物、废水和排放 | 称重单、转移记录、废物联单、烟道/排口测试 | powder mass; dry basis; residue mass; destination; wastewater volume; substance; concentration; flow rate | 称量输出，并采用经验证监测或法规计算确定排放。汇总时，按输出、去向、物质和环境介质分别聚合。 | kg; m3 | 每次转移；按许可要求的监测频率 | 完整报告期 | 纳入的粉末生产线和控制装置 | 每 1 kg 参考流 | 秤校准；交接链；实验室与许可报告 |
+| `cp_sintered_inputs` | `sintered_forming_and_firing` | 粉末、助剂、水、电力和燃料 | 批记录、仓库发料、仪表和窑炉日志 | powder lot; additive; water; meter readings; fuel; press route; orientation; kiln cycle | 将批配方和公用工程记录与放行坯件批次核对。汇总时，按已声明产品牌号和路线聚合后再归一化。 | kg; kWh; MJ; m3 | 每批或每个窑炉周期 | 完整报告期 | 全部纳入的烧结生产线 | 每 1 kg 参考流 | 配方批准；仪表校准；窑炉追溯记录 |
+| `cp_sintered_outputs` | `sintered_forming_and_firing` | 坯件、不合格品、废物、废水和排放 | 转移称重、不合格记录、废物联单、监测记录 | blank mass; reject stage; recycle mass; waste destination; wastewater; emitted substance | 称量转移和损失；根据保留的原始测量值计算受监测排放。汇总时，按产品、回用、处理路线、物质和环境介质分别聚合。 | kg; m3 | 每批或每次转移；按许可要求的监测频率 | 完整报告期 | 全部纳入的烧结生产线和控制设施 | 每 1 kg 参考流 | 秤校准；质量核对；实验室与许可报告 |
+| `cp_bonded_inputs` | `bonded_compounding_and_forming` | 铁氧体粉末、粘结剂、添加剂和能源 | 配方、发料、退料、仪表和设备日志 | powder lot; binder type; additive; issued/returned mass; machine energy; cycle or run time | 将批准配方和实测消耗与各产品生产批次核对。汇总时，按配方和成型路线聚合后再归一化。 | kg; kWh; MJ | 每个混配或成型批次 | 完整报告期 | 全部纳入的粘结磁体生产线 | 每 1 kg 参考流 | 配方批准；供应商规范；仪表和秤校准 |
+| `cp_bonded_outputs` | `bonded_compounding_and_forming` | 坯件、清机料、边料、不合格品和排放 | 转移称重、废料记录、回用记录、监测记录 | accepted blank mass; purge; trim; reject; recycle; destination; substance; concentration | 称量全部物料输出，并根据保留测量值计算排放。汇总时，按输出、回用、废物路线、物质和环境介质分别聚合。 | kg | 每批或每次转移；按许可要求的监测频率 | 完整报告期 | 全部纳入的粘结磁体生产线和控制设施 | 每 1 kg 参考流 | 秤校准；废料核对；实验室或许可报告 |
+| `cp_finishing_inputs` | `finishing_magnetization_packaging` | 坯件、耗材、水、电力和包装 | 转移、发料、退料、仪表和工单记录 | blank mass; consumable; coating; water; electricity; packaging; work order | 将生产线投入和公用工程仪表与质量放行批次核对。汇总时，按材料和路线计算净消耗并除以合格输出。 | kg; kWh; m3 | 每批；每月核对 | 完整报告期 | 全部纳入的精加工、充磁和包装生产线 | 每 1 kg 参考流 | 校准；工单核对；批准物料清单 |
+| `cp_finishing_outputs` | `finishing_magnetization_packaging` | 不合格品、残余物、废水和直接排放 | 不合格记录、废物联单、排水和空气监测记录 | reject mass; offcut; sludge; wastewater; destination; substance; concentration; flow rate | 称量转移，并根据经验证测量值计算排放。汇总时，按路线、去向、物质和环境介质聚合。 | kg; m3 | 每次转移；按许可要求的监测频率 | 完整报告期 | 纳入的精加工生产线和控制设施 | 每 1 kg 参考流 | 秤校准；交接链；实验室与许可报告 |
 | `cp_quality_release` | `finishing_magnetization_packaging` | 合格参考产品和规范证据 | 校准秤、批放行、尺寸检验和磁性能测试记录 | lot id; route; net mass; count; grade; dimensions; tolerance; magnetic test; magnetization pattern; coating; acceptance status | 称量合格输出，并关联已放行的检验和磁性能测试记录 | kg | 每个放行批次 | 完整报告期 | 数据集表示的全部产品生产线 | 仅求和合格净质量；保留分路线总量 | 秤校准；检验系统校准；签署的放行记录；测试报告 |
 
 ### 计算规则
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_reference_output` | 参考产品 | 求和质量放行后的合格批次净质量；排除包装和全部不合格或返工质量。以该质量归一化清单。 | accepted lot masses; rejection and rework status | kg accepted finished magnet and normalization denominator | `iec-60404-8-1-2023` |
+| `calc_reference_output` | 参考产品 | 求和质量放行后的合格批次净质量；排除包装和全部不合格或返工质量。以该质量归一化清单。按每 kg 放行粉末或合格坯件记录的强度，先乘以归属于该批的相应粉末或坯件质量，再除以该批合格磁体成品净质量。烧结和粘结路线分别计算。已按成品净质量折算的强度不再重复相除。 | accepted lot masses; rejection and rework status | kg accepted finished magnet and normalization denominator | `iec-60404-8-1-2023` |
 | `calc_material_consumption` | 材料投入 | 净消耗质量 = 期初库存 + 接收量 - 期末库存 - 有记录的退料或转出量；具备条件时与批次发料记录核对。 | inventory and lot issue records | kg net material consumed by input | `iso-14044-2006` |
 | `calc_shared_energy` | 共享公用工程 | 优先直接分表计量。无法直接计量时，共享公用工程量 = 剔除范围外负荷后的计量总量 × 已记录因果驱动份额。 | meter total; out-of-scope loads; equipment time, throughput, or other causal driver | kWh or MJ attributable to the product | `eu-pef-2021-2279` |
 | `calc_direct_emission` | 烟道和排口测量 | 排放质量 = 经验证浓度 × 校正后流量 × 运行时间，并保留单位、水分、温度、压力和检出限处理。 | concentration; flow; operating time; correction data | kg substance by compartment | `ec-ceramic-bref-2007` |
@@ -530,14 +530,14 @@ sync_with: pcr.en-US.md
 
 | requirement_id | Applies to | Requirement | Evidence |
 | --- | --- | --- | --- |
-| `dq_identity` | 参考产品 | 将每个所表示批次关联到路线、化学组成或牌号、取向、充磁状态或极型、几何形状、公差、涂层，以及相关时的粘结配方。 | signed lot release and product specification |
-| `dq_technology` | 过程覆盖 | 证明所选过程和成型方法代表实际烧结或粘结技术；报告生产份额，不得替换为不具代表性的路线。 | process map, work orders, route-separated production totals |
-| `dq_time` | 全部前景数据 | 使用连续且有代表性的报告期，通常至少 12 个月；若采用较短生产周期，应说明理由并记录季节性、停机和异常运行。 | meter coverage, production calendar, exception log |
-| `dq_geography` | 场址和上游数据 | 记录制造场址和地理范围，并选择与所表示供应情景匹配的上游电力、燃料、水、材料和处理数据集。 | site metadata, supplier origin, dataset-selection record |
-| `dq_completeness` | 投入、产出和控制设施 | 核对采购、仪表、生产、不合格、废物、废水和排放记录；记录缺失记录和排除项，不得使用无依据的零值。 | completeness matrix and mass/energy reconciliation |
-| `dq_measurement` | 前景记录 | 使用经校准仪表和秤以及经验证实验室或法规方法；保留原始读数、单位、换算、检出限和不确定性。 | calibration certificates, laboratory reports, calculation workbook |
-| `dq_allocation` | 共享或多输出过程 | 保留所选分配规则要求的过程拆分证据、驱动数据、分配因子和敏感性结果。 | meter map, driver calculation, allocation and sensitivity record |
-| `dq_external_data` | 上游和处理数据集 | 记录数据集名称、版本、地理范围、参考年、技术、提供方以及任何替代或代理理由。 | dataset register and representativeness review |
+| `dq_identity` | 参考产品 | 将每个所表示批次关联到路线、化学组成或牌号、取向、充磁状态或极型、几何形状、公差、涂层，以及相关时的粘结配方。 | 已签署的批次放行记录和产品规格书 |
+| `dq_technology` | 过程覆盖 | 证明所选过程和成型方法代表实际烧结或粘结技术；报告生产份额，不得替换为不具代表性的路线。 | 工艺流程图、工单和分路线生产总量 |
+| `dq_time` | 全部前景数据 | 使用连续且有代表性的报告期，通常至少 12 个月；若采用较短生产周期，应说明理由并记录季节性、停机和异常运行。 | 计量覆盖范围、生产日历及异常记录 |
+| `dq_geography` | 场址和上游数据 | 记录制造场址和地理范围，并选择与所表示供应情景匹配的上游电力、燃料、水、材料和处理数据集。 | 场址元数据、供应来源及数据集选取记录 |
+| `dq_completeness` | 投入、产出和控制设施 | 核对采购、仪表、生产、不合格、废物、废水和排放记录；记录缺失记录和排除项，不得使用无依据的零值。 | 完整性矩阵及质量与能量平衡核对记录 |
+| `dq_measurement` | 前景记录 | 使用经校准仪表和秤以及经验证实验室或法规方法；保留原始读数、单位、换算、检出限和不确定性。 | 校准证书、实验室报告及计算工作簿 |
+| `dq_allocation` | 共享或多输出过程 | 保留所选分配规则要求的过程拆分证据、驱动数据、分配因子和敏感性结果。 | 计量点分布图、分配依据的计算过程、分配及敏感性分析记录 |
+| `dq_external_data` | 上游和处理数据集 | 记录数据集名称、版本、地理范围、参考年、技术、提供方以及任何替代或代理理由。 | 数据集登记表及代表性复核记录 |
 
 ## 9. 校验规则
 

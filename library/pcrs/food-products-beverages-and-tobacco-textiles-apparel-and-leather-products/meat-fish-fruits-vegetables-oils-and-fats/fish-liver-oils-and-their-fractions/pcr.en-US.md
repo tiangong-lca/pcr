@@ -37,11 +37,11 @@ CXS 329-2017 is used for the fish-oil definition, fish-liver source identity, pe
 | How much | 1 kg net mass of released product |
 | How well | Product state, source species, liver-only origin, applied route and intended food market are declared; the lot has applicable CXS 329-2017 product-integrity evidence |
 | How long or cycle | One production lot at release; no use-duration function is claimed |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the reference product flow |
+| reference_flow_link | `released_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fish-liver oils and their fractions `895379c3-482c-42db-8aee-5d4805685442` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ CXS 329-2017 is used for the fish-oil definition, fish-liver source identity, pe
 | Required qualifiers | fish species and scientific name; liver-only origin; wild/farmed source where applicable; named or unnamed oil; crude/refined/fraction/concentrate physical state; extraction route; physical refining and purification steps; physical fractionation, winterization and concentration steps actually applied; solvent use and recovery actually applied; CPC classification decision; intended market and further-processing requirement; production geography; reference period; bulk packaging; product-integrity test basis |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the reference product flow
 
 ## 4. Measurement and Unit Rules
 
@@ -112,7 +114,7 @@ Record only segregated fish livers with supplier and species evidence. The recei
 - Amount rule: Measured net received fish-liver mass accepted into the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -127,7 +129,7 @@ Record metered water entering liver preparation, extraction, separation and asso
 - Amount rule: Metered or reconciled process water attributable to the extraction lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -142,7 +144,7 @@ Record electricity, imported heat or steam and each fuel separately for heating,
 - Amount rule: Process-metered amount, or documented allocation from a facility meter to the extraction lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -165,7 +167,7 @@ Record the measured crude oil separated from the declared liver lot. Its species
 - Amount rule: Measured net crude-oil mass transferred from extraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -180,7 +182,7 @@ Record separated solids or other outputs as product flows only when they meet th
 - Amount rule: Measured mass by output type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -197,7 +199,7 @@ Record each waste stream, wet mass or dry mass basis, legal classification, trea
 - Amount rule: Weighed or reconciled waste mass by stream and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -212,7 +214,7 @@ Record wastewater volume, destination and measured relevant characteristics. Seg
 - Amount rule: Metered or reconciled discharge attributable to extraction, before or after treatment as explicitly declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -229,7 +231,7 @@ Record direct releases to air, water or soil identified for the process, includi
 - Amount rule: Measured release or value calculated from collected activity data using a declared factor and calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_extraction_lot_records`
@@ -250,7 +252,7 @@ Record the crude intermediate entering each actual refining or purification line
 - Amount rule: Measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -265,7 +267,7 @@ Record each alkali, acid, adsorbent, filter aid, water input and other material 
 - Amount rule: Weighed, metered or invoice-reconciled amount consumed in the refining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -280,7 +282,7 @@ Record electricity, imported heat or steam and fuels separately for every applie
 - Amount rule: Process-metered amount, or documented allocation from a facility meter to the refining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -303,7 +305,7 @@ Record the measured oil transferred from refining, together with the actual sequ
 - Amount rule: Measured net conforming intermediate mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -320,7 +322,7 @@ Record removed water phases, spent adsorbents or filters, sludge, rejected oil a
 - Amount rule: Weighed, metered or reconciled amount by waste stream and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -335,7 +337,7 @@ Record separated water phases and cleaning wastewater with destination and measu
 - Amount rule: Metered or reconciled discharge attributable to refining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_lot_records`
@@ -352,7 +354,7 @@ Record direct air, water or soil releases from the applied route, including on-s
 - Amount rule: Measured release or value calculated from collected activity data using a declared factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refining_lot_records`
@@ -373,7 +375,7 @@ Record the measured fish-liver-oil intermediate and preserve liver species and l
 - Amount rule: Measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -388,7 +390,7 @@ Record each material actually used in physical fractionation, winterization, con
 - Amount rule: Weighed, metered or inventory-reconciled consumption for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -403,7 +405,7 @@ Record electricity, heat, cooling and process water separately in their native u
 - Amount rule: Process-metered amount, or documented allocation from facility records to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -426,7 +428,7 @@ Record the measured target output, declared physical fraction or concentrate ide
 - Amount rule: Measured net target output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -441,7 +443,7 @@ Record each other fraction as a co-product only with measured mass, declared ide
 - Amount rule: Measured mass by fraction and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -458,7 +460,7 @@ Record non-product fractions, spent aids, unrecovered solvent, cleaning waste an
 - Amount rule: Weighed, metered or reconciled quantity by waste stream and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -475,7 +477,7 @@ Record measured or calculated solvent, refrigerant, combustion and other direct 
 - Amount rule: Measured release or calculated value from collected material or energy records using a declared factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fractionation_lot_records`
@@ -496,7 +498,7 @@ Record the measured intermediate entering the release lot and its link to extrac
 - Amount rule: Measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_lot_records`
@@ -511,7 +513,7 @@ Record antioxidants, sequestrants, antifoaming agents, emulsifiers, flavourings 
 - Amount rule: Weighed addition from batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_lot_records`
@@ -526,7 +528,7 @@ Record each bulk container, liner or closure and electricity, heat or inert-gas 
 - Amount rule: Batch-issued packaging and metered or documented allocated energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_lot_records`
@@ -544,12 +546,14 @@ Record each bulk container, liner or closure and electricity, heat or inert-gas 
 
 This is the quantitative reference. Only net mass that passes the declared release specification and has complete liver-origin and route evidence is counted.
 
+Output measurement — exactly 1 kg net conforming released product after normalization.
+
 - Selected flow: Fish-liver oils and their fractions `895379c3-482c-42db-8aee-5d4805685442`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg net conforming released product after normalization
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -565,7 +569,7 @@ Record off-spec product, retained or destructive test samples, spills and packin
 - Amount rule: Weighed, counted or reconciled amount by waste stream and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_lot_records`
@@ -582,7 +586,7 @@ Record direct refrigerant, inert-gas-system or on-site combustion releases when 
 - Amount rule: Measured release or calculated value from collected activity data using a declared factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_release_lot_records`
@@ -601,14 +605,16 @@ Record direct refrigerant, inert-gas-system or on-site combustion releases when 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_extraction_lot_records` | `liver_oil_extraction` | Liver identity, material/energy/water inputs, crude oil, co-products, wastes, wastewater and direct releases | Production lot and meter records | supplier; fish species; scientific name; liver-only declaration; preservation state; received mass; input/output masses; water meters; electricity/heat/fuel records; wastewater volume and characteristics; waste destination; emission activity data | Calibrated scales and meters, batch sheets, supplier records, invoices, laboratory or discharge records | Native recorded units plus kg-reference normalization | Each lot; utilities at the shortest available interval that can be assigned to production | At least one representative production period with start/end dates and seasonal coverage disclosed | All foreground lines and shared utilities serving extraction | Sum accepted records by lot; subtract documented returns; allocate shared meters by disclosed causal driver; normalize using `calc_reference_normalization` | Calibration records; meter coverage; batch closure; supplier traceability; reconciliation statement |
-| `cp_refining_lot_records` | `refining_and_purification` | Refining feed, materials, water, energy, output, residues, wastewater and direct releases | Refining batch and utility records | input lot; applied step; transferred mass; chemical/process-aid issue; water; electricity; heat; fuel; product mass; residue and wastewater; release activity data | Batch sheets, calibrated scales/meters, warehouse issues, invoices and environmental monitoring | Native recorded units plus kg-reference normalization | Each refining lot and each applicable utility/accounting interval | Same period as the represented product, with mismatches disclosed | All included refining and purification equipment and shared services | Aggregate by actual step and lot; prevent double counting of recovered materials; normalize using `calc_reference_normalization` | Step log; calibration; material balance; utility allocation record; waste manifests |
-| `cp_fractionation_lot_records` | `fractionation_and_concentration` | Feed, physical-fractionation materials, solvents, energy/water, target and other fractions, wastes and direct releases | Stepwise batch and recovery records | feed lot; physical operation; material addition; solvent make-up/recovery; energy; water; target output; other fractions; waste; emission activity data; CPC classification decision | Batch sheets, mass-flow or tank records, meters, solvent inventory and environmental monitoring | Native recorded units plus kg-reference normalization | Each applicable physical-transformation lot | Same period and technology as the represented fraction or concentrate | Every included physical fractionation, winterization or concentration step that retains CPC 21524 identity | Close each step balance before aggregation; record recovered loops gross and net; normalize using `calc_reference_normalization` | Step lineage; instrument calibration; solvent reconciliation; CPC classification confirmation |
-| `cp_release_lot_records` | `release_and_bulk_packing` | Final intermediate, additions, packaging, release energy, reference product, rejects and direct releases | Release batch, packaging issue and certificate records | input lot; additions; packaging items/mass; energy; released net mass; rejected mass; samples; waste; test method/result/pass-fail; product state; intended market | Batch and warehouse records, calibrated scales, utility records and controlled laboratory certificate | Native recorded units; final reference mass in kg | Each released lot | Same release lots as the represented dataset period | Release, bulk storage and packing operations at the foreground site | Count only conforming released mass; reconcile all output dispositions; normalize using `calc_reference_normalization` | Certificate of analysis; release authorization; scale calibration; packaging issue reconciliation |
+| `cp_extraction_lot_records` | `liver_oil_extraction` | Liver identity, material/energy/water inputs, crude oil, co-products, wastes, wastewater and direct releases | Production lot and meter records | supplier; fish species; scientific name; liver-only declaration; preservation state; received mass; input/output masses; water meters; electricity/heat/fuel records; wastewater volume and characteristics; waste destination; emission activity data | Calibrated scales and meters, batch sheets, supplier records, invoices, laboratory or discharge records. Sum accepted records by lot; subtract documented returns; allocate shared meters by disclosed causal driver; normalize using `calc_reference_normalization` | Native recorded units plus kg-reference normalization | Each lot; utilities at the shortest available interval that can be assigned to production | At least one representative production period with start/end dates and seasonal coverage disclosed | All foreground lines and shared utilities serving extraction | per 1 kg reference flow | Calibration records; meter coverage; batch closure; supplier traceability; reconciliation statement |
+| `cp_refining_lot_records` | `refining_and_purification` | Refining feed, materials, water, energy, output, residues, wastewater and direct releases | Refining batch and utility records | input lot; applied step; transferred mass; chemical/process-aid issue; water; electricity; heat; fuel; product mass; residue and wastewater; release activity data | Batch sheets, calibrated scales/meters, warehouse issues, invoices and environmental monitoring. Aggregate by actual step and lot; prevent double counting of recovered materials; normalize using `calc_reference_normalization` | Native recorded units plus kg-reference normalization | Each refining lot and each applicable utility/accounting interval | Same period as the represented product, with mismatches disclosed | All included refining and purification equipment and shared services | per 1 kg reference flow | Step log; calibration; material balance; utility allocation record; waste manifests |
+| `cp_fractionation_lot_records` | `fractionation_and_concentration` | Feed, physical-fractionation materials, solvents, energy/water, target and other fractions, wastes and direct releases | Stepwise batch and recovery records | feed lot; physical operation; material addition; solvent make-up/recovery; energy; water; target output; other fractions; waste; emission activity data; CPC classification decision | Batch sheets, mass-flow or tank records, meters, solvent inventory and environmental monitoring. Close each step balance before aggregation; record recovered loops gross and net; normalize using `calc_reference_normalization` | Native recorded units plus kg-reference normalization | Each applicable physical-transformation lot | Same period and technology as the represented fraction or concentrate | Every included physical fractionation, winterization or concentration step that retains CPC 21524 identity | per 1 kg reference flow | Step lineage; instrument calibration; solvent reconciliation; CPC classification confirmation |
+| `cp_release_lot_records` | `release_and_bulk_packing` | Final intermediate, additions, packaging, release energy, reference product, rejects and direct releases | Release batch, packaging issue and certificate records | input lot; additions; packaging items/mass; energy; released net mass; rejected mass; samples; waste; test method/result/pass-fail; product state; intended market | Batch and warehouse records, calibrated scales, utility records and controlled laboratory certificate. Count only conforming released mass; reconcile all output dispositions; normalize using `calc_reference_normalization` | Native recorded units; final reference mass in kg | Each released lot | Same release lots as the represented dataset period | Release, bulk storage and packing operations at the foreground site | per 1 kg reference flow | Certificate of analysis; release authorization; scale calibration; packaging issue reconciliation |
 
 ### Calculation Rules
 

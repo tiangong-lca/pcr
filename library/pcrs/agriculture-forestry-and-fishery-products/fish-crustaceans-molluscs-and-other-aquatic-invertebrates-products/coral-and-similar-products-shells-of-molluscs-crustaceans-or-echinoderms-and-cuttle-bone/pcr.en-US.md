@@ -37,7 +37,7 @@ The user shall choose a route-specific process set rather than assume that every
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,7 +106,7 @@ This row records the incoming coral-like material, shell, or cuttle-bone before 
 - Amount rule: Measure incoming gross and net material mass by batch or reporting period and record moisture or solids basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Incoming mass and accepted mass normalized to 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_receipt`
@@ -132,7 +132,7 @@ Accepted material is the quantity transferred to simple preparation or directly 
 - Amount rule: Calculate accepted mass from measured incoming mass less measured receipt rejects on the same moisture basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Accepted mass per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_source_receipt`
@@ -148,7 +148,7 @@ Record non-target biological material, sediment, foreign matter, contaminated ma
 - Amount rule: Measure rejected mass by batch and record reuse, recovery, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Rejected mass per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_wastewater`
@@ -167,12 +167,14 @@ No default elementary output is prescribed for receipt. Add measured direct rele
 
 Use the qualified source-material record for material moved by a collection or delivery activity controlled by the reporting operator.
 
+Source basis — Transported mass associated with 1 kg final reference product.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured loaded and delivered mass, with moisture basis and losses stated.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Transported mass associated with 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_collection_transport`
@@ -181,12 +183,14 @@ Use the qualified source-material record for material moved by a collection or d
 
 Use this row only when diesel is the actual foreground-controlled carrier; select another Tiangong flow for another carrier.
 
+Source basis — Fuel used for the transport service associated with 1 kg final reference product.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: Record fuel from bunkering, tank, invoice, or equipment logs and link it to the collection or delivery route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Fuel used for the transport service associated with 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_collection_transport`
@@ -206,7 +210,7 @@ Instantiate this row only for measured or permit-reported resource extraction, h
 - Amount rule: Use direct monitoring, permit records, or an approved calculation from collected activity data.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Direct interaction or release per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_releases`
@@ -224,7 +228,7 @@ This output carries the measured delivered mass into receipt or preparation with
 - Amount rule: Calculate delivered mass from loaded mass less measured transport losses on the same moisture basis.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Delivered mass per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_collection_transport`
@@ -240,7 +244,7 @@ Record lost, spilled, damaged, or rejected material only when it occurs and assi
 - Amount rule: Measure or reconcile the difference between loaded and delivered mass, excluding measured moisture change.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Loss mass per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_collection_transport`
@@ -259,13 +263,15 @@ Direct releases are recorded in `collection_direct_releases`; do not duplicate e
 
 This input is accepted material entering the applicable cleaning, desalting, organic-residue removal, drying, or sorting steps.
 
+Source basis — Preparation input per 1 kg prepared material output and per 1 kg final reference product.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
 - Amount rule: Use measured accepted input mass and moisture or solids content.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Preparation input per 1 kg prepared material output and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material`
 
@@ -273,13 +279,15 @@ This input is accepted material entering the applicable cleaning, desalting, org
 
 Record freshwater, seawater, reused water, or other water separately when used for cleaning or desalting.
 
+Source basis — Water supplied per tonne of shell feed entering the applicable cleaning step and per 1 kg final reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg; retain measured m3 when volume is the primary record
 - Amount rule: Use meter, tank, invoice, or batch records and distinguish fresh, seawater, and reused water.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Water supplied per tonne of shell feed entering the applicable cleaning step and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
 - Sources: `shell-waste-management-2023`
@@ -297,13 +305,15 @@ Record freshwater, seawater, reused water, or other water separately when used f
 
 Record the actual electricity, thermal energy, or fuel used for cleaning equipment, heating, sterilization, drying, ventilation, and sorting.
 
+Source basis — Preparation energy per 1 kg prepared material output.
+
 - Selected flow: Select the site- and carrier-specific Tiangong electricity, heat, or fuel flow.
 - Flow property / unit: Energy, mass, or volume / kWh, MJ, kg, or L as recorded
 - Amount rule: Use submeter, equipment meter, fuel, invoice, or allocated utility records; retain carrier and geography.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Preparation energy per 1 kg prepared material output.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_energy_and_agents`
 - Sources: `shell-waste-management-2023`
@@ -312,13 +322,15 @@ Record the actual electricity, thermal energy, or fuel used for cleaning equipme
 
 Record detergents, enzymes, disinfectants, solvents, acids, alkalis, or other agents only when actually used; treatment that creates a chemically distinct output is outside this PCR.
 
+Source basis — Agent use per 1 kg prepared material output.
+
 - Selected flow: Select each actual Tiangong product flow for the agent used.
 - Flow property / unit: Mass or volume / kg or L as recorded
 - Amount rule: Use purchase, dosing, or batch formulation records and retain concentration and recovery information.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Agent use per 1 kg prepared material output.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_energy_and_agents`
 - Sources: `shell-waste-management-2023`
@@ -339,13 +351,15 @@ No default elementary input is prescribed.
 
 This output is the simply prepared material after applicable cleaning, desalting, drying, and sorting, before optional size reduction.
 
+Source basis — Prepared output mass per 1 kg final reference product.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
 - Amount rule: Measure output mass and moisture or solids basis by batch; calculate normalized dry mass where needed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Prepared output mass per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_material`
 
@@ -355,13 +369,15 @@ This output is the simply prepared material after applicable cleaning, desalting
 
 Record removed organic matter, sediment, salts, broken non-product fractions, and sorting rejects separately when their treatment differs.
 
+Source basis — Residue mass per 1 kg prepared material output and per 1 kg final reference product.
+
 - Selected flow: Select the route-specific Tiangong waste flow for each residue and treatment destination.
 - Flow property / unit: Mass / kg
 - Amount rule: Measure residue mass on a stated moisture basis and record recovery, treatment, or disposal destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Residue mass per 1 kg prepared material output and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_wastewater`
 
@@ -369,13 +385,15 @@ Record removed organic matter, sediment, salts, broken non-product fractions, an
 
 Record wastewater or spent brine at the point it leaves the foreground process for onsite treatment, offsite treatment, reuse, or discharge.
 
+Source basis — Wastewater per 1 kg prepared material output and per 1 kg final reference product.
+
 - Selected flow: Select the Tiangong waste flow matching wastewater composition and actual treatment or discharge destination.
 - Flow property / unit: Mass or volume / kg or m3
 - Amount rule: Use discharge meters, tank records, or a documented water balance and retain salinity, suspended solids, organic load, and treatment destination when measured or required.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Wastewater per 1 kg prepared material output and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_wastewater`
 
@@ -385,13 +403,15 @@ Record wastewater or spent brine at the point it leaves the foreground process f
 
 Instantiate separate rows for measured dust, volatile releases, combustion emissions, or direct water emissions that are not already represented by a waste-treatment or energy-provider process.
 
+Source basis — Direct release per 1 kg prepared material output and per 1 kg final reference product.
+
 - Selected flow: Select each applicable Tiangong elementary flow and receiving compartment.
 - Flow property / unit: Use the selected Tiangong flow property and unit.
 - Amount rule: Use direct monitoring or an approved calculation from collected activity data and a cited factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Direct release per 1 kg prepared material output and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_releases`
 
@@ -405,13 +425,15 @@ Instantiate separate rows for measured dust, volatile releases, combustion emiss
 
 Use this input when cleaned material is crushed, milled, screened, sieved, or graded into the declared product form.
 
+Source basis — Prepared input per 1 kg on-spec graded output.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
 - Amount rule: Measure prepared input mass and moisture basis for each grading campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Prepared input per 1 kg on-spec graded output.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_and_grading`
 
@@ -419,13 +441,15 @@ Use this input when cleaned material is crushed, milled, screened, sieved, or gr
 
 Record actual electricity or fuel used by crushers, mills, screens, dust control, and material handling.
 
+Source basis — Energy per 1 kg on-spec graded output.
+
 - Selected flow: Select the site- and carrier-specific Tiangong energy flow.
 - Flow property / unit: Energy, mass, or volume / kWh, MJ, kg, or L as recorded
 - Amount rule: Use equipment or utility meters, production logs, or a documented allocation of shared energy.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Energy per 1 kg on-spec graded output.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_and_grading`
 - Sources: `bivalve-shell-valorization-2022`
@@ -446,13 +470,15 @@ No default elementary input is prescribed.
 
 This output carries the final mechanical grade while retaining the product-category identity and mass reference property.
 
+Source basis — On-spec output carried to the final reference flow.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
 - Amount rule: Measure on-spec output by declared grade and moisture basis.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: On-spec output carried to the final reference flow.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_and_grading`
 
@@ -462,13 +488,15 @@ This output carries the final mechanical grade while retaining the product-categ
 
 Record off-spec fines, oversize fractions, foreign matter, and dust collected by control equipment according to their reuse or treatment destination.
 
+Source basis — Off-spec fraction per 1 kg on-spec graded output and per 1 kg final reference product.
+
 - Selected flow: Use the same-category product flow if internally recycled or sold as a declared grade; otherwise select the route-specific Tiangong waste flow.
 - Flow property / unit: Mass / kg
 - Amount rule: Measure each fraction and identify internal recycle, co-product sale, recovery, or waste destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Off-spec fraction per 1 kg on-spec graded output and per 1 kg final reference product.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_and_grading`
 
@@ -478,13 +506,15 @@ Record off-spec fines, oversize fractions, foreign matter, and dust collected by
 
 Record an elementary-flow output only when a measured or approved calculated release crosses the environmental boundary; collected dust remains a waste or recoverable product flow.
 
+Source basis — Uncaptured particulate per 1 kg on-spec graded output.
+
 - Selected flow: Select the Tiangong particulate elementary flow matching size fraction and receiving compartment.
 - Flow property / unit: Mass / kg
 - Amount rule: Use stack, workplace-to-environment, or control-efficiency records with a cited calculation method.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Uncaptured particulate per 1 kg on-spec graded output.
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_releases`
 
@@ -503,7 +533,7 @@ This input is the declared whole, fragment, grit, powder, or waste-grade materia
 - Amount rule: Use final-batch or lot mass on the declared moisture basis before packaging tare is added.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Product mass carried to 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_gate_release`
@@ -517,7 +547,7 @@ Record bags, liners, drums, cartons, pallets, films, labels, and reusable contai
 - Amount rule: Use purchasing, bill-of-materials, or packaging-line records and state reusable-container cycles when applied.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Packaging supplied or consumed per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_gate_release`
@@ -526,12 +556,14 @@ Record bags, liners, drums, cartons, pallets, films, labels, and reusable contai
 
 Record actual gate-handling, ventilation, humidity control, storage, and packaging energy when these operations occur.
 
+Source basis — Energy per 1 kg final reference product.
+
 - Selected flow: Select the site- and carrier-specific Tiangong energy flow.
 - Flow property / unit: Energy, mass, or volume / kWh, MJ, kg, or L as recorded
 - Amount rule: Use meters, equipment logs, or a documented shared-utility allocation over the declared storage duration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Energy per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_and_gate_release`
@@ -552,12 +584,14 @@ No default elementary input is prescribed.
 
 This is the reference output after final quality, moisture, grade, provenance, packaging, and mass checks.
 
+Output measurement — Set the quantitative reference to 1 kg and retain measured batch or reporting-period output as the normalization denominator.
+
 - Selected flow: Coral and similar products, shells of molluscs, crustaceans or echinoderms and cuttle-bone `9d3c928f-f381-4d92-8452-944adaf37906`
 - Flow property / unit: Mass / kg
-- Amount rule: Set the quantitative reference to 1 kg and retain measured batch or reporting-period output as the normalization denominator.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg of declared gate product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -572,7 +606,7 @@ Record damaged packaging, labels, film, pallet losses, sweepings, and rejected f
 - Amount rule: Use waste tickets, counts, or material-balance records for the reporting period.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Waste mass per 1 kg final reference product.
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_wastewater`
@@ -597,15 +631,15 @@ Add only measured or approved calculated direct releases not already represented
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_receipt` | `source_qualification_and_receipt` | Source, accepted material, and receipt rejects | Batch receipt and provenance record | supplier or collection ID; taxon or material family; source route and geography; prior product or waste status; permit or CITES references where applicable; gross and net mass; moisture or solids; reject mass and fate | Weighbridge, calibrated scale, supplier document, collection log, inspection, and permit check | kg; mass fraction | Each batch or lot | All batches represented by the dataset period | Every included source and receiving site | Sum masses only after harmonizing moisture basis; retain source-level records | Scale calibration; supplier document; inspection record; applicable permit or CITES evidence |
-| `cp_collection_transport` | `controlled_collection_and_delivery` | Material movement, fuel, and losses | Trip, vessel, or equipment activity log | route; mode; origin and destination; loaded and delivered mass; distance; fuel or energy; load factor; empty return; loss mass | Trip log, GPS or route record, fuel record, invoice, and receiving check | kg; km; tkm; kWh; MJ; L | Each controlled trip or campaign | All controlled collection and delivery represented by the dataset | Every controlled route and vehicle or vessel class | Calculate mass-distance per trip; sum fuel and losses; normalize to accepted material and final product | Route evidence; fuel invoices; meter records; load tickets |
-| `cp_preparation_material` | `cleaning_drying_and_sorting` | Material input and prepared output | Batch production and moisture record | input mass; output mass; moisture or solids; material family; cleaning route; drying route; grade; timestamps | Calibrated scales, moisture test, batch sheet, and production log | kg; mass fraction | Each preparation batch | Representative operating period including normal route variation | Each preparation line and material family | Calculate dry mass before combining batches; report weighted moisture and total output | Scale and moisture-method records; batch reconciliation |
-| `cp_preparation_water` | `cleaning_drying_and_sorting` | Freshwater, seawater, reused water, and wastewater | Meter or batch water record | source; meter start and end; tank refill; reuse volume; discharge volume; salinity; suspended solids or organic load when required | Calibrated meter, tank record, invoice, or documented water balance | kg or m3 | Each batch or meter-reading interval | Same period as preparation production | Each water source and preparation line | Keep sources separate; sum by source and normalize to prepared and final product | Meter calibration; invoices; laboratory or discharge records |
-| `cp_preparation_energy_and_agents` | `cleaning_drying_and_sorting` | Energy carriers and cleaning agents | Meter, invoice, fuel, and dosing record | carrier or agent; Tiangong flow; quantity; unit; concentration; equipment; batch or period; recovery | Submeter, utility bill, fuel log, purchase record, and dosing system | kWh; MJ; kg; L | Each batch or billing interval | Same period as preparation production | Each process line and utility or agent | Direct meter first; otherwise allocate shared use using a documented causal driver | Meter calibration; invoices; dosing logs; allocation record |
-| `cp_waste_and_wastewater` | `source_qualification_and_receipt`; `cleaning_drying_and_sorting`; `packaging_storage_and_gate_release` | Solid rejects, residues, wastewater, and packaging waste | Waste ticket, discharge, or internal recovery record | waste identity; mass or volume; moisture; source process; internal recycle; transporter; treatment or discharge destination | Scale, container count, manifest, discharge meter, laboratory record, or reconciled balance | kg or m3 | Each shipment, discharge, or reporting interval | Same period as associated production | Every foreground waste and wastewater destination | Keep destinations and treatment routes separate; normalize after summing verified records | Waste manifest; treatment receipt; discharge permit or test; balance reconciliation |
-| `cp_size_reduction_and_grading` | `size_reduction_and_grading` | Material, energy, grades, off-spec fractions, and captured dust | Campaign production and equipment record | input and output mass; moisture; target size; sieve results; equipment time; energy; recycle; off-spec and dust mass | Scales, sieve analysis, equipment meter, and production log | kg; mm or µm; kWh; MJ | Each campaign | All campaigns represented by the dataset | Each line, material family, and grade | Reconcile grade fractions and recycle; allocate shared energy by causal equipment record | Scale, sieve, and meter calibration; campaign balance |
-| `cp_packaging_and_gate_release` | `packaging_storage_and_gate_release` | Final product, packaging, storage, and gate output | Lot, bill-of-materials, utility, and dispatch record | product mass and moisture; package material and mass; reusable cycles; storage duration; storage energy; dispatch ID | Final scale, packaging BOM, inventory, meter, and dispatch document | kg; item; day; kWh; MJ | Each lot and utility interval | Same period as final production | Each package format and storage condition | Normalize packaging and allocated storage energy to dispatched reference product | Final scale check; BOM; meter and dispatch records |
-| `cp_direct_releases` | `controlled_collection_and_delivery`; `cleaning_drying_and_sorting`; `size_reduction_and_grading` | Direct resource use and elementary releases | Monitoring, permit, or calculation record | flow UUID; compartment; measured concentration or quantity; gas or water volume; sampling period; factor and source; control efficiency | Direct monitoring or approved calculation from collected activity data | Selected Tiangong reference unit | Each monitoring event or required reporting interval | Same period as the generating process | Every controlled emission point or collection area | Integrate measured values over the period; avoid duplication with provider or treatment datasets | Calibration; laboratory chain of custody; permit report; cited factor and formula |
+| `cp_source_receipt` | `source_qualification_and_receipt` | Source, accepted material, and receipt rejects | Batch receipt and provenance record | supplier or collection ID; taxon or material family; source route and geography; prior product or waste status; permit or CITES references where applicable; gross and net mass; moisture or solids; reject mass and fate | Weighbridge, calibrated scale, supplier document, collection log, inspection, and permit check. Sum masses only after harmonizing moisture basis; retain source-level records | kg; mass fraction | Each batch or lot | All batches represented by the dataset period | Every included source and receiving site | per 1 kg reference flow | Scale calibration; supplier document; inspection record; applicable permit or CITES evidence |
+| `cp_collection_transport` | `controlled_collection_and_delivery` | Material movement, fuel, and losses | Trip, vessel, or equipment activity log | route; mode; origin and destination; loaded and delivered mass; distance; fuel or energy; load factor; empty return; loss mass | Trip log, GPS or route record, fuel record, invoice, and receiving check. Calculate mass-distance per trip; sum fuel and losses; normalize to accepted material and final product | kg; km; tkm; kWh; MJ; L | Each controlled trip or campaign | All controlled collection and delivery represented by the dataset | Every controlled route and vehicle or vessel class | per 1 kg reference flow | Route evidence; fuel invoices; meter records; load tickets |
+| `cp_preparation_material` | `cleaning_drying_and_sorting` | Material input and prepared output | Batch production and moisture record | input mass; output mass; moisture or solids; material family; cleaning route; drying route; grade; timestamps | Calibrated scales, moisture test, batch sheet, and production log. Calculate dry mass before combining batches; report weighted moisture and total output | kg; mass fraction | Each preparation batch | Representative operating period including normal route variation | Each preparation line and material family | per 1 kg reference flow | Scale and moisture-method records; batch reconciliation |
+| `cp_preparation_water` | `cleaning_drying_and_sorting` | Freshwater, seawater, reused water, and wastewater | Meter or batch water record | source; meter start and end; tank refill; reuse volume; discharge volume; salinity; suspended solids or organic load when required | Calibrated meter, tank record, invoice, or documented water balance. Keep sources separate; sum by source and normalize to prepared and final product | kg or m3 | Each batch or meter-reading interval | Same period as preparation production | Each water source and preparation line | per 1 kg reference flow | Meter calibration; invoices; laboratory or discharge records |
+| `cp_preparation_energy_and_agents` | `cleaning_drying_and_sorting` | Energy carriers and cleaning agents | Meter, invoice, fuel, and dosing record | carrier or agent; Tiangong flow; quantity; unit; concentration; equipment; batch or period; recovery | Submeter, utility bill, fuel log, purchase record, and dosing system. Direct meter first; otherwise allocate shared use using a documented causal driver | kWh; MJ; kg; L | Each batch or billing interval | Same period as preparation production | Each process line and utility or agent | per 1 kg reference flow | Meter calibration; invoices; dosing logs; allocation record |
+| `cp_waste_and_wastewater` | `source_qualification_and_receipt`; `cleaning_drying_and_sorting`; `packaging_storage_and_gate_release` | Solid rejects, residues, wastewater, and packaging waste | Waste ticket, discharge, or internal recovery record | waste identity; mass or volume; moisture; source process; internal recycle; transporter; treatment or discharge destination | Scale, container count, manifest, discharge meter, laboratory record, or reconciled balance. Keep destinations and treatment routes separate; normalize after summing verified records | kg or m3 | Each shipment, discharge, or reporting interval | Same period as associated production | Every foreground waste and wastewater destination | per 1 kg reference flow | Waste manifest; treatment receipt; discharge permit or test; balance reconciliation |
+| `cp_size_reduction_and_grading` | `size_reduction_and_grading` | Material, energy, grades, off-spec fractions, and captured dust | Campaign production and equipment record | input and output mass; moisture; target size; sieve results; equipment time; energy; recycle; off-spec and dust mass | Scales, sieve analysis, equipment meter, and production log. Reconcile grade fractions and recycle; allocate shared energy by causal equipment record | kg; mm or µm; kWh; MJ | Each campaign | All campaigns represented by the dataset | Each line, material family, and grade | per 1 kg reference flow | Scale, sieve, and meter calibration; campaign balance |
+| `cp_packaging_and_gate_release` | `packaging_storage_and_gate_release` | Final product, packaging, storage, and gate output | Lot, bill-of-materials, utility, and dispatch record | product mass and moisture; package material and mass; reusable cycles; storage duration; storage energy; dispatch ID | Final scale, packaging BOM, inventory, meter, and dispatch document. Normalize packaging and allocated storage energy to dispatched reference product | kg; item; day; kWh; MJ | Each lot and utility interval | Same period as final production | Each package format and storage condition | per 1 kg reference flow | Final scale check; BOM; meter and dispatch records |
+| `cp_direct_releases` | `controlled_collection_and_delivery`; `cleaning_drying_and_sorting`; `size_reduction_and_grading` | Direct resource use and elementary releases | Monitoring, permit, or calculation record | flow UUID; compartment; measured concentration or quantity; gas or water volume; sampling period; factor and source; control efficiency | Direct monitoring or approved calculation from collected activity data. Integrate measured values over the period; avoid duplication with provider or treatment datasets | Selected Tiangong reference unit | Each monitoring event or required reporting interval | Same period as the generating process | Every controlled emission point or collection area | per 1 kg reference flow | Calibration; laboratory chain of custody; permit report; cited factor and formula |
 
 ### Calculation Rules
 
@@ -617,6 +651,7 @@ Add only measured or approved calculated direct releases not already represented
 | `calc_transport_service` | Controlled collection and delivery | transport service = transported tonnes × route kilometres; model empty returns separately when included | trip mass; route distance; empty-return treatment | tkm |  |
 | `calc_material_balance` | Receipt, preparation, and grading | Reconcile dry material input plus measured added solids with dry product, co-product, waste, captured dust, and measured solids in wastewater; report the unclosed difference and the acceptance threshold used. | dry inputs; dry outputs; residues; wastewater solids; captured dust | mass-balance result and closure difference |  |
 | `calc_shared_utility` | Shared meters or utilities | Allocate shared utility only with the declared causal driver; retain total utility, driver totals, and allocated share. | total utility; process driver; total driver | allocated process utility | `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净咖啡产品，不含包装质量 |
 | How well | 符合声明的产品形态、焙炒规格、咖啡因声明、水分基准、适用时的粒度规格及放行质量规格 |
 | How long or cycle | 一个制造报告期，归一化为 1 kg 合格净产品产出 |
-| reference_flow_link | `unresolved_reference_product_flow` |
+| reference_flow_link | `output_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 制造工厂门口 1 kg 净咖啡产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 脱咖啡因或焙炒咖啡 |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；脱咖啡因状态；适用时的脱咖啡因路线；适用时的焙炒规格；物种、拼配与产地声明；水分基准；适用时的研磨粒度规格；咖啡因试验方法或声明依据；包装配置；场址、地理、技术和报告期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`unresolved_reference_product_flow`
+
+计量口径　制造工厂门口 1 kg 净咖啡产品
 
 ## 4. 计量与单位规则
 
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录归属于申报产品的绿咖啡净接收质量；库存变化只能按有据可查的规则调整。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_green_coffee_records`
@@ -123,7 +127,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_green_coffee_records`
@@ -146,7 +150,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由合格来料质量、各项分离废物、粉尘损失及库存变化计算。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_green_coffee_records`
@@ -163,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_green_coffee_records`
@@ -178,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_green_coffee_records`
@@ -193,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_green_coffee_records`
@@ -210,7 +214,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据对应采集协议的实测记录及第 8 节相应计算规则计算，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_air_emission_records`
@@ -231,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -246,7 +250,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量补充水与萃取水；仅在实际增湿、蒸制、水萃取、清洗或再干燥操作使用时计入。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -261,7 +265,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量增湿、汽提或再干燥使用的外购或内部转移蒸汽；不得与已分配给本过程的制汽燃料重复计算。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -276,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按所选路线分表计量萃取、回收设备、泵和再干燥用电。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -291,7 +295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量脱咖啡因和再干燥使用的外购热；仅在热跨越场址边界时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -306,7 +310,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的热值基准计量场内为脱咖啡因供热或制汽燃烧的天然气。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -321,7 +325,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的热值基准计量场内为脱咖啡因供热或制汽燃烧的液化石油气。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_material_energy_records`
@@ -336,7 +340,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除回收二氧化碳后计算净补充量；仅适用于声明的二氧化碳路线。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_route_agent_records`
@@ -351,7 +355,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除回收库存后计算乙酸乙酯净补充量；仅适用于声明的乙酸乙酯路线。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_route_agent_records`
@@ -366,7 +370,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除回收库存后计算二氯甲烷净补充量；仅适用于声明的二氯甲烷路线。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_route_agent_records`
@@ -381,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录吸附咖啡因使用的活性炭净投料；仅在声明的水法路线实际使用时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_route_agent_records`
@@ -396,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除回收量后计算咖啡油净补充量；仅适用于声明的咖啡油路线。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_route_agent_records`
@@ -419,7 +423,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据路线质量平衡和实测水分计算合格再干燥产品质量。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_output_records`
@@ -434,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录作为独立管理产品离场的回收咖啡因质量；否则计入相应废物或废水行。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -451,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -466,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -481,7 +485,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -496,7 +500,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -511,7 +515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_decaf_output_records`
@@ -528,7 +532,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算二氧化碳路线中未归入回收库存、产品或废物的二氧化碳库存损失。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_emission_records`
@@ -543,7 +547,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由经校验的溶剂平衡和排放测量计算乙酸乙酯路线向空气的损失。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_emission_records`
@@ -558,7 +562,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由经校验的溶剂平衡和排放测量计算二氯甲烷路线向空气的损失。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_decaf_emission_records`
@@ -579,7 +583,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录投入焙炒机的已准备普通绿咖啡；脱咖啡因焙炒批次不适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_records`
@@ -594,7 +598,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录投入焙炒机的脱咖啡因绿咖啡；普通焙炒批次不适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_records`
@@ -609,7 +613,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_energy_records`
@@ -624,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量喷淋淬冷水；仅在声明的焙炒机采用水淬冷时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_energy_records`
@@ -639,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_energy_records`
@@ -654,7 +658,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的热值基准计量焙炒机或专用热氧化器燃烧的天然气。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_energy_records`
@@ -669,7 +673,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明的热值基准计量焙炒机或专用热氧化器燃烧的液化石油气。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_energy_records`
@@ -692,7 +696,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由实测产出、不合格品、银皮、粉尘、水分损失和库存变化计算合格冷却豆质量。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_output_records`
@@ -709,7 +713,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_output_records`
@@ -724,7 +728,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_roasting_output_records`
@@ -741,7 +745,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或按碳平衡计算咖啡焙炒释放的二氧化碳，并与燃料燃烧排放分开。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -756,7 +760,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由每种实测直接燃料投入和有据可查的含碳量或排放因子计算；无场内化石燃料燃烧时不适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -771,7 +775,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据对应采集协议的实测记录及第 8 节相应计算规则计算，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -786,7 +790,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录实测二氧化氮烟气排放；若方法报告 NOx，须保留方法与换算基准，不得把合计值直接改称二氧化氮。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -801,7 +805,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据对应采集协议的实测记录及第 8 节相应计算规则计算，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -816,7 +820,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据对应采集协议的实测记录及第 8 节相应计算规则计算，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：技术特定 (`technology_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_roasting_air_emission_records`
@@ -837,7 +841,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_grinding_records`
@@ -852,7 +856,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_grinding_records`
@@ -875,7 +879,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由实测投料、不合格品、收集粉尘、排放粉尘和库存变化计算合格研磨咖啡产出。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_grinding_records`
@@ -892,7 +896,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_grinding_records`
@@ -907,7 +911,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_grinding_records`
@@ -924,7 +928,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据对应采集协议的实测记录及第 8 节相应计算规则计算，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_air_emission_records`
@@ -945,7 +949,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packing_records`
@@ -960,7 +964,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packing_records`
@@ -975,7 +979,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packing_records`
@@ -990,7 +994,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packing_records`
@@ -1005,7 +1009,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由物料清单记录计算合格包装中的净组件质量，边角料另行记录；仅在实际使用时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1020,7 +1024,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由物料清单记录计算合格包装中的净组件质量，边角料另行记录；仅在实际使用时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1035,7 +1039,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由物料清单记录计算合格包装中的净纸箱质量，边角料另行记录；仅在实际使用时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1050,7 +1054,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算装入合格包装的排气阀净质量；仅在物料清单包含该组件时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1065,7 +1069,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算一次性托盘净质量或可回用托盘的分摊损耗；仅在声明的包装配置使用托盘时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1080,7 +1084,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计算合格发运使用的缠绕膜净质量；仅在包装配置包含该组件时适用。
 - 数值来源模式：计算值 (`calculated_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：由采集记录计算 (`calculated_from_collection`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1098,12 +1102,14 @@ sync_with: pcr.en-US.md
 
 记录本卡所示单一原子交换；数量按下述规则取得，并仅在声明的产品、路线和技术条件适用时计入。
 
+产出计量　恰为 1 kg 合格净产品；不包含包装质量。
+
 - 选定流：脱咖啡因或焙炒咖啡
 - 流属性/单位：质量 / kg
-- 数量规则：恰为 1 kg 合格净产品；不包含包装质量。
+- 数量规则：1 kg
 - 数值来源模式：固定值 (`fixed_value`)
 - 适用范围：产品特定 (`product_specific`)
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：方法公式 (`method_formula`)
 - 采集协议：`cp_packing_records`
@@ -1120,7 +1126,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1135,7 +1141,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1150,7 +1156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_packaging_bom_records`
@@ -1173,7 +1179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量设备和地面清洗用水，不含脱咖啡因过程水和焙炒淬冷水。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1188,7 +1194,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1203,7 +1209,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录清洗使用的氢氧化钠净量；仅在场址清洗配方有记录时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1218,7 +1224,7 @@ sync_with: pcr.en-US.md
 - 数量规则：记录清洗使用的硝酸净量；仅在场址清洗配方有记录时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1235,7 +1241,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量进入场内处理系统的脱咖啡因废水；仅在场内处理时适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1258,7 +1264,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转入场内或场外处理的设备清洗废水，不含脱咖啡因废水及另行列示的直接排放。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1273,7 +1279,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按对应采集协议取得该原子交换的场址记录，并归一化为每 1 kg 净参考产品。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1290,7 +1296,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量直接排入受纳水体的最终出水；全部废水均转场外时不适用。
 - 数值来源模式：前景记录 (`foreground_record`)
 - 适用范围：场址特定 (`site_specific`)
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流 (`reference_flow`)
 - 证据类型：采集记录 (`collected_record`)
 - 采集协议：`cp_cleaning_effluent_records`
@@ -1308,24 +1314,26 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_green_coffee_records` | `green_coffee_preparation` | 咖啡、电力、准备后产出、异物、不合格品和收集粉尘 | 地磅、批次、分表和废物记录 | 批次；供应商；产地；绿咖啡质量与水分；电力；产出；废物；期初期末库存 | 用校准秤和表计合计与生产批次核对 | kg；kWh | 每批并按月核对 | 有代表性的连续报告期，通常至少 12 个月 | 服务于声明产品的全部准备设备 | 汇总记录、扣除库存变化并按合格净产出归一化 | 校准、发票、批次单、库存记录和废物联单 |
-| `cp_decaf_material_energy_records` | `decaffeination` | 咖啡、水、蒸汽、电力、外购热和各燃料 | 批次、表计、发票和库存记录 | 路线；批次；咖啡质量与水分；水；蒸汽；电力；热；每种燃料；热值基准；运行时间 | 读取路线分表，或按有据可查的因果关系分摊共用表计 | kg；m3；MJ；kWh | 每批并按月核对 | 与参考产出相同报告期 | 全部前景脱咖啡因与再干燥设备 | 按声明路线汇总、扣除库存变化并按净产出归一化 | 校准、发票、批次单和表计图 |
-| `cp_decaf_route_agent_records` | `decaffeination` | 二氧化碳、乙酸乙酯、二氯甲烷、活性炭和咖啡油 | 采购、投料、回收和库存记录 | 介质身份；路线；采购；投料；回收；期初期末库存；废物 | 对所选路线逐种介质闭合库存平衡 | kg | 每批并按月闭合 | 与脱咖啡因产出相同报告期 | 仅所选路线 | 净补充量等于采购加期初库存减期末库存和有记录的输出 | 供应商规格、罐瓶记录、回收日志和盘点 |
-| `cp_decaf_output_records` | `decaffeination` | 脱咖啡因咖啡、咖啡因、废介质、废水和污泥 | 秤、实验室、流量计和废物记录 | 产出质量；水分；咖啡因结果；回收咖啡因；各废介质；废水；污泥；干物质；去向 | 按路线批次核对产出和残余物 | kg；m3；实验室单位 | 每批或每次发运 | 与脱咖啡因投入相同报告期 | 所选路线及其场内处理 | 各原子产出分别汇总并按合格净产品归一化 | 试验报告、校准秤、流量计和转移单 |
-| `cp_decaf_emission_records` | `decaffeination` | 路线特定二氧化碳、乙酸乙酯和二氯甲烷排放 | 溶剂或气体平衡与排放试验 | 路线；补充；回收；产品残留；废物；库存变化；排气浓度；流量；时间 | 闭合逐种介质平衡并与烟气或作业排气测试核对 | kg；浓度；体积 | 每次生产活动及法规要求频率 | 报告期有代表性的运行状态 | 所选路线全部释放点 | 将浓度与流量换算为质量并与库存损失核对 | 采样计划、实验室资质、仪器校准和平衡闭合 |
-| `cp_roasting_records` | `roasting_cooling` | 绿咖啡投料和焙炒产出 | 批次和秤记录 | 批次；普通或脱咖啡因状态；绿咖啡与焙炒咖啡质量和水分；焙炒规格；库存 | 按焙炒批次核对校准秤 | kg | 每批并按月核对 | 与包装产出相同报告期 | 全部相关焙炒机与冷却器 | 汇总合格批次并按包装净产出归一化 | 批次单、秤校准和水分试验报告 |
-| `cp_roasting_energy_records` | `roasting_cooling` | 电力、淬冷水、外购热、天然气和液化石油气 | 表计、发票和设备记录 | 表读数；燃料；热值；淬冷水；运行时间；热氧化器使用 | 优先用专用表计，否则按有据可查的因果运行参数分摊 | kWh；MJ；m3 | 每批或每日并按月核对 | 与焙炒产出相同报告期 | 焙炒机、冷却器、旋风器和专用控制设备 | 各原子公用工程分别汇总并按合格产出归一化 | 表计校准、发票和设备日志 |
-| `cp_roasting_output_records` | `roasting_cooling` | 焙炒豆、银皮和不合格品 | 秤和废物记录 | 产出质量；水分；银皮；不合格品；去向；库存变化 | 按生产活动核对产品和残余物质量 | kg | 每次生产活动并按月核对 | 与焙炒投入相同报告期 | 全部焙炒产出处理 | 汇总各原子产出并闭合咖啡质量平衡 | 秤校准、废物联单和库存记录 |
-| `cp_roasting_air_emission_records` | `roasting_cooling` | 生物源和化石源二氧化碳、一氧化碳、二氧化氮、氨及颗粒物 | 烟气试验、连续监测、燃料记录和质量平衡 | 排放源；污染物；方法；浓度；流量；时间；燃料；因子；治理状态 | 逐污染物监测，咖啡过程碳与燃料碳分开 | kg；浓度；体积；MJ | 有代表性运行状态及要求频率 | 报告期技术和控制 | 每个焙炒、冷却和热氧化器烟道 | 换算排放质量并按对应产量归一化 | 采样计划、有资质结果、校准和运行日志 |
-| `cp_air_emission_records` | `green_coffee_preparation`; `grinding` | 颗粒物 | 粉尘收集平衡与排放测量 | 收集粉尘；浓度；气流；运行时间；产量 | 按设备核对收集和排放粉尘 | kg；浓度；体积 | 有代表性生产活动 | 与生产相同报告期 | 准备和研磨释放点 | 计算排放质量并按对应产出归一化 | 粉尘联单、采样报告和仪器校准 |
-| `cp_grinding_records` | `grinding` | 焙炒投入、电力、研磨产出、粉尘、不合格品和粒度 | 批次、秤、分表和实验室记录 | 投入；产出；电力；粉尘；不合格品；库存变化；粒度结果 | 核对研磨批次和校准测量记录 | kg；kWh；实验室单位 | 每批并按月核对 | 与包装研磨咖啡相同报告期 | 全部相关研磨机 | 各原子流汇总并按合格包装产出归一化 | 秤和表计校准、批次单和试验报告 |
-| `cp_packing_records` | `packing` | 产品投入、电力和参考产出 | 灌装、秤、分表和成品记录 | 产品形态；投入质量；包装净质量；不合格品；电力；库存 | 将法定计量或校准灌装记录与成品库存核对 | kg；kWh | 每个包装批次并按月核对 | 与全部前景模块相同报告期 | 包装声明产品的全部生产线 | 全部流归一化为恰好 1 kg 净合格咖啡 | 校准、批次放行和库存记录 |
-| `cp_packaging_bom_records` | `packing` | 各包装组件和边角料 | 物料清单、采购、领用、边角料和库存记录 | 组件身份；聚合物或材料；单位质量；数量；领用；边角料；退回；库存变化 | 由经审计的组件记录计算净组件质量 | kg；个 | 每个包装规格并按月核对 | 报告期使用的规格 | 范围内初级、次级和三级包装 | 各组件分别汇总并按净咖啡产出归一化 | 批准物料清单、供应商规格、秤核查和废物联单 |
-| `cp_cleaning_effluent_records` | `cleaning_effluent_management` | 清洗水、电力、各化学品、废水、污泥和直接水排放 | 表计、配方、实验室和废物记录 | 水；电力；化学品身份与质量；进水；外运废水；最终出水；污染物结果；污泥；干物质 | 核对水与物料平衡，场外废物与直接排放分开 | kg；m3；kWh；实验室单位 | 每次清洗及要求的排放监测频率 | 与生产相同报告期 | 归属于声明产品的清洗和场内处理 | 汇总原子流，按因果关系分摊共用处理并按净产出归一化 | 表计校准、清洗配方、有资质分析、许可记录和转移单 |
+| `cp_green_coffee_records` | `green_coffee_preparation` | 咖啡、电力、准备后产出、异物、不合格品和收集粉尘 | 地磅、批次、分表和废物记录 | 批次；供应商；产地；绿咖啡质量与水分；电力；产出；废物；期初期末库存 | 用校准秤和表计合计与生产批次核对。汇总记录、扣除库存变化并按合格净产出归一化 | kg；kWh | 每批并按月核对 | 有代表性的连续报告期，通常至少 12 个月 | 服务于声明产品的全部准备设备 | 每 1 kg 参考流 | 校准、发票、批次单、库存记录和废物联单 |
+| `cp_decaf_material_energy_records` | `decaffeination` | 咖啡、水、蒸汽、电力、外购热和各燃料 | 批次、表计、发票和库存记录 | 路线；批次；咖啡质量与水分；水；蒸汽；电力；热；每种燃料；热值基准；运行时间 | 读取路线分表，或按有据可查的因果关系分摊共用表计。按声明路线汇总、扣除库存变化并按净产出归一化 | kg；m3；MJ；kWh | 每批并按月核对 | 与参考产出相同报告期 | 全部前景脱咖啡因与再干燥设备 | 每 1 kg 参考流 | 校准、发票、批次单和表计图 |
+| `cp_decaf_route_agent_records` | `decaffeination` | 二氧化碳、乙酸乙酯、二氯甲烷、活性炭和咖啡油 | 采购、投料、回收和库存记录 | 介质身份；路线；采购；投料；回收；期初期末库存；废物 | 对所选路线逐种介质闭合库存平衡。净补充量等于采购加期初库存减期末库存和有记录的输出 | kg | 每批并按月闭合 | 与脱咖啡因产出相同报告期 | 仅所选路线 | 每 1 kg 参考流 | 供应商规格、罐瓶记录、回收日志和盘点 |
+| `cp_decaf_output_records` | `decaffeination` | 脱咖啡因咖啡、咖啡因、废介质、废水和污泥 | 秤、实验室、流量计和废物记录 | 产出质量；水分；咖啡因结果；回收咖啡因；各废介质；废水；污泥；干物质；去向 | 按路线批次核对产出和残余物。各原子产出分别汇总并按合格净产品归一化 | kg；m3；实验室单位 | 每批或每次发运 | 与脱咖啡因投入相同报告期 | 所选路线及其场内处理 | 每 1 kg 参考流 | 试验报告、校准秤、流量计和转移单 |
+| `cp_decaf_emission_records` | `decaffeination` | 路线特定二氧化碳、乙酸乙酯和二氯甲烷排放 | 溶剂或气体平衡与排放试验 | 路线；补充；回收；产品残留；废物；库存变化；排气浓度；流量；时间 | 闭合逐种介质平衡并与烟气或作业排气测试核对。将浓度与流量换算为质量并与库存损失核对 | kg；浓度；体积 | 每次生产活动及法规要求频率 | 报告期有代表性的运行状态 | 所选路线全部释放点 | 每 1 kg 参考流 | 采样计划、实验室资质、仪器校准和平衡闭合 |
+| `cp_roasting_records` | `roasting_cooling` | 绿咖啡投料和焙炒产出 | 批次和秤记录 | 批次；普通或脱咖啡因状态；绿咖啡与焙炒咖啡质量和水分；焙炒规格；库存 | 按焙炒批次核对校准秤。汇总合格批次并按包装净产出归一化 | kg | 每批并按月核对 | 与包装产出相同报告期 | 全部相关焙炒机与冷却器 | 每 1 kg 参考流 | 批次单、秤校准和水分试验报告 |
+| `cp_roasting_energy_records` | `roasting_cooling` | 电力、淬冷水、外购热、天然气和液化石油气 | 表计、发票和设备记录 | 表读数；燃料；热值；淬冷水；运行时间；热氧化器使用 | 优先用专用表计，否则按有据可查的因果运行参数分摊。各原子公用工程分别汇总并按合格产出归一化 | kWh；MJ；m3 | 每批或每日并按月核对 | 与焙炒产出相同报告期 | 焙炒机、冷却器、旋风器和专用控制设备 | 每 1 kg 参考流 | 表计校准、发票和设备日志 |
+| `cp_roasting_output_records` | `roasting_cooling` | 焙炒豆、银皮和不合格品 | 秤和废物记录 | 产出质量；水分；银皮；不合格品；去向；库存变化 | 按生产活动核对产品和残余物质量。汇总各原子产出并闭合咖啡质量平衡 | kg | 每次生产活动并按月核对 | 与焙炒投入相同报告期 | 全部焙炒产出处理 | 每 1 kg 参考流 | 秤校准、废物联单和库存记录 |
+| `cp_roasting_air_emission_records` | `roasting_cooling` | 生物源和化石源二氧化碳、一氧化碳、二氧化氮、氨及颗粒物 | 烟气试验、连续监测、燃料记录和质量平衡 | 排放源；污染物；方法；浓度；流量；时间；燃料；因子；治理状态 | 逐污染物监测，咖啡过程碳与燃料碳分开。换算排放质量并按对应产量归一化 | kg；浓度；体积；MJ | 有代表性运行状态及要求频率 | 报告期技术和控制 | 每个焙炒、冷却和热氧化器烟道 | 每 1 kg 参考流 | 采样计划、有资质结果、校准和运行日志 |
+| `cp_air_emission_records` | `green_coffee_preparation`; `grinding` | 颗粒物 | 粉尘收集平衡与排放测量 | 收集粉尘；浓度；气流；运行时间；产量 | 按设备核对收集和排放粉尘。计算排放质量并按对应产出归一化 | kg；浓度；体积 | 有代表性生产活动 | 与生产相同报告期 | 准备和研磨释放点 | 每 1 kg 参考流 | 粉尘联单、采样报告和仪器校准 |
+| `cp_grinding_records` | `grinding` | 焙炒投入、电力、研磨产出、粉尘、不合格品和粒度 | 批次、秤、分表和实验室记录 | 投入；产出；电力；粉尘；不合格品；库存变化；粒度结果 | 核对研磨批次和校准测量记录。各原子流汇总并按合格包装产出归一化 | kg；kWh；实验室单位 | 每批并按月核对 | 与包装研磨咖啡相同报告期 | 全部相关研磨机 | 每 1 kg 参考流 | 秤和表计校准、批次单和试验报告 |
+| `cp_packing_records` | `packing` | 产品投入、电力和参考产出 | 灌装、秤、分表和成品记录 | 产品形态；投入质量；包装净质量；不合格品；电力；库存 | 将法定计量或校准灌装记录与成品库存核对。全部流归一化为恰好 1 kg 净合格咖啡 | kg；kWh | 每个包装批次并按月核对 | 与全部前景模块相同报告期 | 包装声明产品的全部生产线 | 每 1 kg 参考流 | 校准、批次放行和库存记录 |
+| `cp_packaging_bom_records` | `packing` | 各包装组件和边角料 | 物料清单、采购、领用、边角料和库存记录 | 组件身份；聚合物或材料；单位质量；数量；领用；边角料；退回；库存变化 | 由经审计的组件记录计算净组件质量。各组件分别汇总并按净咖啡产出归一化 | kg；个 | 每个包装规格并按月核对 | 报告期使用的规格 | 范围内初级、次级和三级包装 | 每 1 kg 参考流 | 批准物料清单、供应商规格、秤核查和废物联单 |
+| `cp_cleaning_effluent_records` | `cleaning_effluent_management` | 清洗水、电力、各化学品、废水、污泥和直接水排放 | 表计、配方、实验室和废物记录 | 水；电力；化学品身份与质量；进水；外运废水；最终出水；污染物结果；污泥；干物质 | 核对水与物料平衡，场外废物与直接排放分开。汇总原子流，按因果关系分摊共用处理并按净产出归一化 | kg；m3；kWh；实验室单位 | 每次清洗及要求的排放监测频率 | 与生产相同报告期 | 归属于声明产品的清洗和场内处理 | 每 1 kg 参考流 | 表计校准、清洗配方、有资质分析、许可记录和转移单 |
 
 ### 计算规则
 

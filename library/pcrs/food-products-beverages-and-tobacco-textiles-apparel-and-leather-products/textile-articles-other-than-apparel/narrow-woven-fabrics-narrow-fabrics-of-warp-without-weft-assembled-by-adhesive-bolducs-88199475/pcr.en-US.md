@@ -37,7 +37,7 @@ It excludes embroidery; knitted or crocheted narrow fabrics and trimmings; broad
 | How much | 1 kg of conforming saleable product on the declared dry or conditioned mass basis at the manufacturing gate. |
 | How well | Meets the declared fibre composition, construction route, width or dimensions, mass per unit length or area, colour, finish, tensile or appearance requirements and acceptance grade. |
 | How long or cycle | One completed production lot or reporting-period production mix delivered at the plant gate; no use-stage lifetime is assigned. |
-| reference_flow_link | The reference flow is the mass of conforming saleable CPC 27911 product required to provide the functional unit. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
@@ -49,6 +49,8 @@ It excludes embroidery; knitted or crocheted narrow fabrics and trimmings; broad
 | Required qualifiers | product subtype; fibre type and mass fraction for every constituent; narrow weaving, braiding, adhesive assembly or other declared construction; greige or finished state; nominal width or item dimensions; mass per unit length or area; colour and coloration route; applied finish; adhesive identity and solids content when used; dry or conditioned mass basis and reference moisture; roll, piece or unit presentation; manufacturing geography; reporting period; included and outsourced operations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the mass of conforming saleable CPC 27911 product required to provide the functional unit.
 
 ## 4. Measurement and Unit Rules
 
@@ -102,13 +104,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Cotton yarn crosses the foreground boundary when it is physically issued to the declared product route. Record only the mass attributable to the represented lot.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Cotton yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass adjusted for returned yarn and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -116,13 +120,15 @@ Cotton yarn crosses the foreground boundary when it is physically issued to the 
 
 Polyester filament yarn crosses the boundary when the declared product bill of materials specifies it. Record it separately from every other fibre input.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Polyester filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass adjusted for returned yarn and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -130,13 +136,15 @@ Polyester filament yarn crosses the boundary when the declared product bill of m
 
 Polyamide filament yarn is recorded when it is consumed in the represented product. Its mass shall not be merged with polyester or elastane.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Polyamide filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass adjusted for returned yarn and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -144,13 +152,15 @@ Polyamide filament yarn is recorded when it is consumed in the represented produ
 
 Viscose filament yarn is recorded as one separate material exchange when used in the represented construction.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Viscose filament yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass adjusted for returned yarn and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -158,13 +168,15 @@ Viscose filament yarn is recorded as one separate material exchange when used in
 
 Elastane yarn is recorded when elasticity is provided by this constituent. Record its issued mass independently of structural yarns.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Elastane yarn
 - Flow property / unit: Mass / kg
 - Amount rule: measured issue mass adjusted for returned yarn and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -172,13 +184,15 @@ Elastane yarn is recorded when elasticity is provided by this constituent. Recor
 
 Water-based acrylic adhesive crosses the boundary only for a route that assembles warp ends by adhesive or applies that exact adhesive formulation. Record supplied product mass and retained solids separately in the raw record.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Water-based acrylic adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: measured adhesive issue mass minus returned unused adhesive
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -186,13 +200,15 @@ Water-based acrylic adhesive crosses the boundary only for a route that assemble
 
 Purchased electricity operates looms, braiders, adhesive-assembly equipment, drives, compressed-air systems and attributable room conditioning.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Electricity, supplied
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or physically allocated electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -209,13 +225,15 @@ Purchased electricity operates looms, braiders, adhesive-assembly equipment, dri
 
 The unfinished narrow textile is the measured output transferred to finishing or final conversion. Its subtype and construction shall match the represented route.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Unfinished narrow woven polyester tape
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass of unfinished narrow textile
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 
@@ -225,13 +243,15 @@ The unfinished narrow textile is the measured output transferred to finishing or
 
 Off-spec polyester tape, broken ends and edge trim that leave the process as waste are weighed by destination. Rework returned to forming remains an internal transfer.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Waste polyester textile tape
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass sent to the declared recovery or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -242,13 +262,15 @@ Off-spec polyester tape, broken ends and edge trim that leave the process as was
 
 Particulate matter released from the forming area is recorded only when a direct air emission crosses the site boundary after any capture system.
 
+Source basis — per 1 kg unfinished narrow textile output.
+
 - Selected flow: Particulate matter, unspecified, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured outlet mass or a documented site emission calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unfinished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_material_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -263,13 +285,15 @@ Particulate matter released from the forming area is recorded only when a direct
 
 The measured unfinished narrow textile enters only when on-site wet or thermal finishing is part of the represented route.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Unfinished narrow woven polyester tape
 - Flow property / unit: Mass / kg
 - Amount rule: measured lot input mass on the common textile mass basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 
@@ -277,13 +301,15 @@ The measured unfinished narrow textile enters only when on-site wet or thermal f
 
 Water supplied to washing, bleaching, dyeing, rinsing, chemical finishing and equipment cleaning is metered separately from internal reuse.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: measured supplied water for included finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -292,13 +318,15 @@ Water supplied to washing, bleaching, dyeing, rinsing, chemical finishing and eq
 
 Sodium hydroxide is recorded as one chemical exchange when consumed in the declared cleaning, scouring or pH-control recipe.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplied product mass attributable to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -307,13 +335,15 @@ Sodium hydroxide is recorded as one chemical exchange when consumed in the decla
 
 Hydrogen peroxide is recorded independently when the represented route uses it for bleaching or another declared treatment.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Hydrogen peroxide
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplied product mass attributable to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -322,13 +352,15 @@ Hydrogen peroxide is recorded independently when the represented route uses it f
 
 Sodium chloride is one separately recorded process chemical when it is added to the declared dyeing recipe.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplied salt mass attributable to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -337,13 +369,15 @@ Sodium chloride is one separately recorded process chemical when it is added to 
 
 Reactive Blue 19 is recorded only when this exact dye is consumed for the represented colour recipe; it is not a placeholder for other colorants.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Reactive Blue 19
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplied dye product mass attributable to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -352,13 +386,15 @@ Reactive Blue 19 is recorded only when this exact dye is consumed for the repres
 
 Acetic acid is separately recorded when used for pH adjustment, neutralisation or the declared finishing recipe.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Acetic acid
 - Flow property / unit: Mass / kg
 - Amount rule: measured supplied acid mass attributable to the represented lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -367,13 +403,15 @@ Acetic acid is separately recorded when used for pH adjustment, neutralisation o
 
 Purchased electricity operates finishing machines, pumps, dosing, ventilation, drying drives and controls.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Electricity, supplied
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or physically allocated electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -382,13 +420,15 @@ Purchased electricity operates finishing machines, pumps, dosing, ventilation, d
 
 Natural gas is recorded separately when combusted on site for direct or indirect heating of the included finishing route.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered gas consumption with documented net-calorific-value conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -397,13 +437,15 @@ Natural gas is recorded separately when combusted on site for direct or indirect
 
 Purchased steam crossing the site boundary is recorded independently of on-site natural gas and electricity.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Steam, purchased
 - Flow property / unit: Energy / MJ
 - Amount rule: metered steam energy or metered mass converted with recorded pressure, temperature and enthalpy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -420,13 +462,15 @@ Purchased steam crossing the site boundary is recorded independently of on-site 
 
 The finished narrow textile is weighed after the declared wet and thermal operations and before final conversion and inspection.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Finished dyed narrow woven polyester tape
 - Flow property / unit: Mass / kg
 - Amount rule: measured conforming transfer mass from finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 
@@ -436,13 +480,15 @@ The finished narrow textile is weighed after the declared wet and thermal operat
 
 Wastewater leaving the finishing process is recorded by measured volume and destination before treatment, reuse or off-site transfer.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Textile finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured wastewater volume leaving included finishing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -453,13 +499,15 @@ Wastewater leaving the finishing process is recorded by measured volume and dest
 
 Fossil carbon dioxide is recorded when natural gas is combusted in an included on-site finishing heat source and the emission crosses the site boundary.
 
+Source basis — per 1 kg finished narrow textile output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or documented site calculation from metered natural gas
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished narrow textile output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_material_energy_water`
 - Sources: `eu-textiles-bat-2022`
@@ -479,7 +527,7 @@ An unfinished narrow woven polyester tape enters final conversion only when the 
 - Amount rule: measured transfer mass into final conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_inspection`
@@ -493,7 +541,7 @@ A finished dyed narrow woven polyester tape enters final conversion only when th
 - Amount rule: measured transfer mass into final conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_inspection`
@@ -507,7 +555,7 @@ Purchased electricity operates cutting, winding, assembly, inspection, testing a
 - Amount rule: metered or physically allocated electricity consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_inspection`
@@ -525,12 +573,14 @@ Purchased electricity operates cutting, winding, assembly, inspection, testing a
 
 The accepted dry or conditioned saleable output is the quantitative reference and shall carry all required product qualifiers.
 
+Output measurement — measured accepted output mass normalized to the 1 kg reference flow.
+
 - Selected flow: Narrow woven fabrics, narrow fabrics of warp without weft assembled by adhesive (bolducs), labels, badges and similar articles of textile materials, not embroidered, braids in the piece, ornamental trimmings in the piece, without embroidery, other than knitted or crocheted, tassels, pompons and similar articles `706a70f1-432b-41bc-b000-ddf409e94f3f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured accepted output mass normalized to the 1 kg reference flow
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_inspection`
@@ -546,7 +596,7 @@ Polyester tape off-cuts and rejected finished pieces leaving final conversion as
 - Amount rule: measured rejected and off-cut mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming saleable product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_inspection`
@@ -564,13 +614,15 @@ Polyester tape off-cuts and rejected finished pieces leaving final conversion as
 
 Wastewater from the included finishing route enters the on-site treatment system as one measured transfer.
 
+Source basis — per 1 m3 wastewater treated.
+
 - Selected flow: Textile finishing wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured wastewater volume entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-textiles-bat-2022`
@@ -579,13 +631,15 @@ Wastewater from the included finishing route enters the on-site treatment system
 
 Purchased electricity operates pumps, aeration, dosing and sludge-handling equipment attributable to the treated textile wastewater.
 
+Source basis — per 1 m3 wastewater treated.
+
 - Selected flow: Electricity, supplied
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or physically allocated treatment electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-textiles-bat-2022`
@@ -604,13 +658,15 @@ Purchased electricity operates pumps, aeration, dosing and sludge-handling equip
 
 Sludge leaving on-site treatment is weighed on a declared wet or dry-solids basis and assigned to its actual destination.
 
+Source basis — per 1 m3 wastewater treated.
+
 - Selected flow: Textile wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: measured sludge mass with moisture or dry-solids content recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-textiles-bat-2022`
@@ -621,13 +677,15 @@ Sludge leaving on-site treatment is weighed on a declared wet or dry-solids basi
 
 Treated water crossing the site boundary is measured at the discharge point and kept separate from water internally reused.
 
+Source basis — per 1 m3 wastewater treated.
+
 - Selected flow: Water, treated, to surface water
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume at the site boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `eu-textiles-bat-2022`
@@ -646,10 +704,10 @@ Treated water crossing the site boundary is measured at the discharge point and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_forming_material_energy` | `forming_assembly` | yarns, adhesive, electricity, unfinished output, waste and dust | issue records, BOM, stock ledger, meters, production log, waste tickets and emission records | product code; lot; constituent identity; supplier; opening stock; issues; returns; closing stock; meter readings; output mass; waste mass and destination; dust measurement or calculation | collect by lot and reconcile material and energy records to the forming line | kg, kWh | each lot with monthly reconciliation | representative continuous 12-month period or documented campaign | all equipment and shared services attributable to forming | sum accepted records, subtract returns and stock increase, allocate shared meters with a documented physical driver, then divide by unfinished output | calibrated scales and meters; BOM approval; stock reconciliation; waste tickets; emission method and control-device status |
-| `cp_finishing_material_energy_water` | `wet_thermal_finishing` | incoming textile, each listed chemical, water, energy, finished output, wastewater and direct emissions | lot sheet, chemical issue, water and energy meters, production log, discharge meter and emission record | incoming and outgoing textile mass; supplied chemical identity and concentration; chemical issue mass; supplied and reused water; electricity; natural gas; steam; wastewater volume; direct-emission result | collect by recipe and lot, with process-level annual reconciliation | kg, m3, kWh, MJ | each lot with monthly and annual reconciliation | representative continuous 12-month period or documented campaign | all included wet and thermal finishing equipment | sum measured inputs and outputs by recipe, preserve each chemical and energy carrier, and divide by finished output | calibrated meters; recipe approval; supplier specification; laboratory record; discharge record; process-change log |
-| `cp_conversion_inspection` | `conversion_inspection` | textile input, electricity, accepted product and off-cuts | transfer ticket, meter, inspection log, scale and waste ticket | incoming state and mass; electricity; accepted product subtype and mass; reject mass; off-cut mass; rework; destination | collect each production lot through final acceptance | kg, kWh | each lot | representative continuous 12-month period or documented campaign | all final conversion and inspection operations | reconcile incoming textile with accepted output, rework, stock change and waste, then normalize to accepted output | scale calibration; acceptance specification; inspection record; waste ticket; rework log |
-| `cp_wastewater_treatment` | `wastewater_treatment` | wastewater input, electricity, treated discharge and sludge | inlet and outlet meters, electricity meter, laboratory report and sludge ticket | inlet volume; outlet volume; reuse volume; electricity; discharge point; sludge mass; moisture or dry solids; destination; monitored parameters | monitor at treatment inlet, final outlet and sludge transfer point | m3, kWh, kg | continuous or per batch with monthly and annual reconciliation | same period as represented finishing production | complete on-site wastewater treatment system attributable to included operations | reconcile inlet, reuse, discharge and retained water; allocate shared treatment by measured pollutant load or volume with justification | meter calibration; sampling plan; laboratory accreditation; permit report; sludge transfer documentation |
+| `cp_forming_material_energy` | `forming_assembly` | yarns, adhesive, electricity, unfinished output, waste and dust | issue records, BOM, stock ledger, meters, production log, waste tickets and emission records | product code; lot; constituent identity; supplier; opening stock; issues; returns; closing stock; meter readings; output mass; waste mass and destination; dust measurement or calculation | collect by lot and reconcile material and energy records to the forming line. sum accepted records, subtract returns and stock increase, allocate shared meters with a documented physical driver, then divide by unfinished output | kg, kWh | each lot with monthly reconciliation | representative continuous 12-month period or documented campaign | all equipment and shared services attributable to forming | per 1 kg reference flow | calibrated scales and meters; BOM approval; stock reconciliation; waste tickets; emission method and control-device status |
+| `cp_finishing_material_energy_water` | `wet_thermal_finishing` | incoming textile, each listed chemical, water, energy, finished output, wastewater and direct emissions | lot sheet, chemical issue, water and energy meters, production log, discharge meter and emission record | incoming and outgoing textile mass; supplied chemical identity and concentration; chemical issue mass; supplied and reused water; electricity; natural gas; steam; wastewater volume; direct-emission result | collect by recipe and lot, with process-level annual reconciliation. sum measured inputs and outputs by recipe, preserve each chemical and energy carrier, and divide by finished output | kg, m3, kWh, MJ | each lot with monthly and annual reconciliation | representative continuous 12-month period or documented campaign | all included wet and thermal finishing equipment | per 1 kg reference flow | calibrated meters; recipe approval; supplier specification; laboratory record; discharge record; process-change log |
+| `cp_conversion_inspection` | `conversion_inspection` | textile input, electricity, accepted product and off-cuts | transfer ticket, meter, inspection log, scale and waste ticket | incoming state and mass; electricity; accepted product subtype and mass; reject mass; off-cut mass; rework; destination | collect each production lot through final acceptance. reconcile incoming textile with accepted output, rework, stock change and waste, then normalize to accepted output | kg, kWh | each lot | representative continuous 12-month period or documented campaign | all final conversion and inspection operations | per 1 kg reference flow | scale calibration; acceptance specification; inspection record; waste ticket; rework log |
+| `cp_wastewater_treatment` | `wastewater_treatment` | wastewater input, electricity, treated discharge and sludge | inlet and outlet meters, electricity meter, laboratory report and sludge ticket | inlet volume; outlet volume; reuse volume; electricity; discharge point; sludge mass; moisture or dry solids; destination; monitored parameters | monitor at treatment inlet, final outlet and sludge transfer point. reconcile inlet, reuse, discharge and retained water; allocate shared treatment by measured pollutant load or volume with justification | m3, kWh, kg | continuous or per batch with monthly and annual reconciliation | same period as represented finishing production | complete on-site wastewater treatment system attributable to included operations | per 1 kg reference flow | meter calibration; sampling plan; laboratory accreditation; permit report; sludge transfer documentation |
 
 ### Calculation Rules
 
@@ -659,6 +717,7 @@ Treated water crossing the site boundary is measured at the discharge point and 
 | `calc_rule_2` | textile material balance | yarns + adhesive solids + incoming intermediate + opening stock = accepted product + waste + emissions + closing stock + documented moisture change, within declared measurement uncertainty | material issues and returns; stock; product; waste; adhesive solids; moisture | reconciled textile and adhesive mass balance | eu-textiles-bat-2022 |
 | `calc_rule_3` | length, area or item conversion | mass = measured length × measured usable width × measured mass per unit area, or item count × measured mean item mass, using values for the represented lot | length; width; area density; count; sampled item mass | kg on reference mass basis | eu-pef-2021 |
 | `calc_rule_4` | shared utility allocation | attributable utility = metered shared utility × documented causal driver for the product route / sum of the same driver for all served routes | shared meter; machine time, throughput, bath volume or measured demand | allocated utility amount | eu-pef-2021 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

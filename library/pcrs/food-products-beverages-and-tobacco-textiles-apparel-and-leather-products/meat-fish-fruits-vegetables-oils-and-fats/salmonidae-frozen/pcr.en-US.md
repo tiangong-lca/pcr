@@ -41,7 +41,7 @@ Food-safety and quality controls are recorded because they define the valid prod
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net target-product mass |
+| Reference amount | 1 |
 | Reference product flow | Salmonidae, frozen `a9f77412-4b2a-4d64-b893-7356d0173ed0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -51,6 +51,8 @@ Food-safety and quality controls are recorded because they define the valid prod
 When constructing a foreground data package, all `Required qualifiers` must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete.
 
 The reference amount is net target-product mass. Packaging, removable glaze, free water, pallets, and transport containers are not part of the 1 kg reference amount. Bones, skin, head, and viscera are included only when retained in the declared sale presentation.
+
+Quantity basis — 1 kg net target-product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -111,7 +113,7 @@ Record the measured mass and state of each received salmonid lot together with i
 - Amount rule: measured accepted plus rejected lot mass at receipt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen target product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
@@ -132,13 +134,15 @@ Record the measured mass and state of each received salmonid lot together with i
 
 Record the mass transferred to preparation or directly to freezing.
 
+Source basis — per kg accepted output.
+
 - Selected flow: Accepted Salmonidae; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 
@@ -148,13 +152,15 @@ Record the mass transferred to preparation or directly to freezing.
 
 Record rejected biomass, damaged packaging, and foreign material separately by fate.
 
+Source basis — per kg accepted output.
+
 - Selected flow: Reception rejects; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass by material and fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 
@@ -168,13 +174,15 @@ Record rejected biomass, damaged packaging, and foreign material separately by f
 
 Record metered or mass-balanced water and ice used for washing, bleeding, chilling, or equipment contact, separated by use.
 
+Source basis — per 1 kg prepared salmonid output.
+
 - Selected flow: Process water and ice; UUIDs pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured water and ice supplied, with recovered or recirculated quantities reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared salmonid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_ice`
 - Range: Provisional combined water-and-ice QA guardrail
@@ -190,13 +198,15 @@ Record metered or mass-balanced water and ice used for washing, bleeding, chilli
 
 Record electricity for pumps, conveyors, cutting, washing, and other preparation equipment.
 
+Source basis — per 1 kg prepared salmonid output.
+
 - Selected flow: Electricity; UUID pending exact market and voltage review
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered consumption or allocated facility-meter consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared salmonid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 
@@ -208,13 +218,15 @@ Record electricity for pumps, conveyors, cutting, washing, and other preparation
 
 Record the mass and presentation transferred to freezing.
 
+Source basis — per kg prepared output.
+
 - Selected flow: Prepared Salmonidae; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured prepared product transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_mass_identity`
 
@@ -222,13 +234,15 @@ Record the mass and presentation transferred to freezing.
 
 Record saleable heads, viscera, trimmings, roe, or other separated material by actual destination; do not presume co-product status for discarded material.
 
+Source basis — per 1 kg prepared salmonid output.
+
 - Selected flow: Salmonid co-product by presentation; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable output mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg prepared salmonid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 
@@ -238,13 +252,15 @@ Record saleable heads, viscera, trimmings, roe, or other separated material by a
 
 Record non-saleable fish material and other solids by treatment route.
 
+Source basis — per 1 kg prepared salmonid output.
+
 - Selected flow: Fish-processing residual waste; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass by material and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared salmonid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 
@@ -252,13 +268,15 @@ Record non-saleable fish material and other solids by treatment route.
 
 Record wastewater volume or mass and, where available, measured pollutant load sent to treatment.
 
+Source basis — per 1 kg prepared salmonid output.
+
 - Selected flow: Fish-processing wastewater; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: metered discharge or water balance, reported separately from direct elementary emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared salmonid output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
 - Range: Provisional wastewater QA guardrail
@@ -280,13 +298,15 @@ Record wastewater volume or mass and, where available, measured pollutant load s
 
 Record electricity attributable to freezer compressors, fans, conveyors, pumps, and defrost during the freezing operation.
 
+Source basis — per 1 kg frozen product before glaze and packaging.
+
 - Selected flow: Electricity; UUID pending exact market and voltage review
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered freezing electricity or documented allocation from shared refrigeration meters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen product before glaze and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Range: Provisional freezing-electricity QA guardrail
@@ -302,13 +322,15 @@ Record electricity attributable to freezer compressors, fans, conveyors, pumps, 
 
 Record refrigerant supplied to the refrigeration system and attribute only the reconciled freezing share.
 
+Source basis — per 1 kg frozen product before glaze and packaging.
+
 - Selected flow: Refrigerant by chemical identity; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: calculated freezing share of reconciled refrigerant addition and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen product before glaze and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 - Range: Provisional refrigerant-replacement QA guardrail
@@ -328,13 +350,15 @@ Record refrigerant supplied to the refrigeration system and attribute only the r
 
 Record the net frozen product mass after verified completion of freezing and before glaze and packaging.
 
+Source basis — per kg frozen output.
+
 - Selected flow: Frozen Salmonidae before glaze; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: measured frozen transfer mass excluding removable glaze and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg frozen output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_freezing_cold_chain`
 - Sources: `codex-cxc-52-2003`
@@ -345,13 +369,15 @@ Record the net frozen product mass after verified completion of freezing and bef
 
 Record confirmed or mass-balance-estimated refrigerant loss by chemical identity; do not record the full equipment charge as an emission.
 
+Source basis — per 1 kg frozen product before glaze and packaging.
+
 - Selected flow: Refrigerant emission to air by chemical identity; UUID pending exact semantic review
 - Flow property / unit: Mass / kg
 - Amount rule: reconciled refrigerant loss attributed to freezing
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg frozen product before glaze and packaging
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
 
@@ -370,7 +396,7 @@ Record water applied as glaze separately from product net mass and from cleaning
 - Amount rule: measured applied glaze water less recovered water, with glaze fraction checked by net-mass records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged frozen target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glaze_packaging`
@@ -393,7 +419,7 @@ Record primary, secondary, and allocated tertiary packaging separately by materi
 - Amount rule: bill-of-material mass net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged frozen target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_glaze_packaging`
@@ -420,7 +446,7 @@ Record packaged product gross mass and calculated net target-product mass, with 
 - Amount rule: calculated net product mass from verified weighing records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net packaged frozen target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_glaze_packaging`
@@ -437,7 +463,7 @@ Record packaging waste by material and destination.
 - Amount rule: measured or stock-balanced packaging waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net packaged frozen target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residuals_wastewater`
@@ -452,12 +478,14 @@ Record packaging waste by material and destination.
 
 Record electricity for refrigeration, fans, defrost, lighting, and attributable warehouse services over the declared storage duration.
 
+Source basis — per kg-day of occupied frozen storage, then converted to the reference flow using actual duration.
+
 - Selected flow: Electricity; UUID pending exact market and voltage review
 - Flow property / unit: Energy / kWh
 - Amount rule: metered storage electricity allocated by documented storage service driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg-day of occupied frozen storage, then converted to the reference flow using actual duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy`
@@ -478,12 +506,14 @@ Record electricity for refrigeration, fans, defrost, lighting, and attributable 
 
 This is the reference flow delivered at the declared frozen-store dispatch gate.
 
+Output measurement — fixed reference amount of 1 kg net target-product mass.
+
 - Selected flow: Salmonidae, frozen `a9f77412-4b2a-4d64-b893-7356d0173ed0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net target-product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net frozen target product at dispatch
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-v3-2025`
@@ -499,7 +529,7 @@ Record reconciled refrigerant loss attributed to the product's actual frozen-sto
 - Amount rule: facility refrigerant loss allocated by documented refrigeration service driver and actual storage duration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net frozen target product dispatched
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant`
@@ -520,13 +550,13 @@ Record reconciled refrigerant loss attributed to the product's actual frozen-sto
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_mass_identity` | `p01_reception`; `p02_preparation` | Lot identity and fish mass | Receiving, scale, and production record | lot_id, supplier, species_or_taxon, origin_route, presentation, received_state, gross_mass, tare, accepted_mass, rejected_mass, transfer_mass, timestamp | Calibrated scales joined to traceable lot records | kg | Every lot and transfer | Representative production period, normally at least 12 months or justified campaign | All included lines and facilities | Sum by lot and process; preserve species, origin, presentation, and state; normalize only after reconciliation | Scale calibration, lot traceability, invoices, weigh tickets, and reconciliation record |
-| `cp_water_ice` | `p02_preparation`; `p04_glazing_packaging` | Water, ice, and glaze | Meter, batch, or purchase record | meter_start, meter_end, ice_mass, recovered_water, glaze_applied, use_type, lot_id, timestamp | Submetering preferred; otherwise documented water balance | kg | Each batch or shift | Same period as production | All included water and ice points | Net supplied mass by use divided by corresponding process output | Meter calibration, purchase record, batch sheet, and water-balance closure |
-| `cp_energy` | `p02_preparation`; `p03_freezing`; `p05_frozen_storage_dispatch` | Electricity and fuel | Meter and equipment operating record | meter_start, meter_end, carrier, fuel_quantity, conversion_factor, equipment, runtime, load, production_mass, storage_kg_day | Process submetering preferred; otherwise reconcile facility meters and allocate by documented causal driver | kWh, MJ, or physical fuel unit | Continuous, batch, shift, or monthly with production reconciliation | Same representative period as production and seasonal storage | All included lines, freezers, and cold stores | Sum by carrier and process; subtract documented excluded uses; normalize by process output or kg-day | Meter calibration, invoices, equipment logs, and allocation worksheet |
-| `cp_freezing_cold_chain` | `p03_freezing`; `p05_frozen_storage_dispatch` | Freezing completion and cold chain | Time-temperature and dispatch record | lot_id, sensor_id, sensor_location, start_time, end_time, core_temperature, store_temperature, excursion, corrective_action, dispatch_condition | Calibrated sensors and recorded checks at defined critical locations | °C, h, d | Each lot plus continuous or defined periodic storage monitoring | Entire freezing and storage interval | Every included freezer, cold room, and dispatch lot | Preserve raw time series or checks; summarize completion, duration, and excursions by lot | Calibration certificates, alarm logs, corrective-action records, and dispatch checks |
-| `cp_glaze_packaging` | `p04_glazing_packaging` | Glaze, packaging, gross and net mass | Batch, bill-of-material, and weight-control record | lot_id, gross_mass, tare, package_mass, glaze_mass_or_fraction, net_product_mass, packaging_material, packaging_mass, rejected_packaging | Calibrated scales, documented deglazing or validated net-content procedure, and packaging bill of materials | kg | Each lot and packaging specification | Same period as production | All included products and packaging lines | Calculate net product mass and aggregate packaging by material; reconcile to output count and mass | Scale calibration, net-content checks, packaging specifications, and stock reconciliation |
-| `cp_refrigerant` | `p03_freezing`; `p05_frozen_storage_dispatch` | Refrigerant additions and losses | Service and charge inventory record | refrigerant_identity, opening_charge, additions, recovery, closing_charge, confirmed_release, equipment, service_date, runtime_or_load_driver | Reconciled refrigerant mass balance by system and chemical | kg | Every service event and at least annual reconciliation | Same representative period as production | All refrigeration systems serving included processes | Calculate loss by chemical; allocate shared system loss by documented causal refrigeration-service driver | Technician service records, purchase and recovery records, charge inventory, and leak-test records |
-| `cp_residuals_wastewater` | `p01_reception`; `p02_preparation`; `p04_glazing_packaging` | Co-products, solid waste, and wastewater | Scale, container, manifest, meter, and laboratory record | material, mass, destination, sale_status, wastewater_volume_or_mass, pollutant_parameter, concentration, sampling_time, treatment_route | Weighing or stock balance for solids; metering and representative sampling for wastewater | kg and parameter-specific units | Each lot, container, shipment, or sampling plan | Same period as production | All included discharge and residual points | Aggregate by material, status, and destination; calculate pollutant load from flow and concentration without double counting treated effluent | Weigh tickets, sales records, waste manifests, meter calibration, laboratory reports, and treatment invoices |
+| `cp_lot_mass_identity` | `p01_reception`; `p02_preparation` | Lot identity and fish mass | Receiving, scale, and production record | lot_id, supplier, species_or_taxon, origin_route, presentation, received_state, gross_mass, tare, accepted_mass, rejected_mass, transfer_mass, timestamp | Calibrated scales joined to traceable lot records. Sum by lot and process; preserve species, origin, presentation, and state; normalize only after reconciliation | kg | Every lot and transfer | Representative production period, normally at least 12 months or justified campaign | All included lines and facilities | per 1 kg reference flow | Scale calibration, lot traceability, invoices, weigh tickets, and reconciliation record |
+| `cp_water_ice` | `p02_preparation`; `p04_glazing_packaging` | Water, ice, and glaze | Meter, batch, or purchase record | meter_start, meter_end, ice_mass, recovered_water, glaze_applied, use_type, lot_id, timestamp | Submetering preferred; otherwise documented water balance. Net supplied mass by use divided by corresponding process output | kg | Each batch or shift | Same period as production | All included water and ice points | per 1 kg reference flow | Meter calibration, purchase record, batch sheet, and water-balance closure |
+| `cp_energy` | `p02_preparation`; `p03_freezing`; `p05_frozen_storage_dispatch` | Electricity and fuel | Meter and equipment operating record | meter_start, meter_end, carrier, fuel_quantity, conversion_factor, equipment, runtime, load, production_mass, storage_kg_day | Process submetering preferred; otherwise reconcile facility meters and allocate by documented causal driver. Sum by carrier and process; subtract documented excluded uses; normalize by process output or kg-day | kWh, MJ, or physical fuel unit | Continuous, batch, shift, or monthly with production reconciliation | Same representative period as production and seasonal storage | All included lines, freezers, and cold stores | per 1 kg reference flow | Meter calibration, invoices, equipment logs, and allocation worksheet |
+| `cp_freezing_cold_chain` | `p03_freezing`; `p05_frozen_storage_dispatch` | Freezing completion and cold chain | Time-temperature and dispatch record | lot_id, sensor_id, sensor_location, start_time, end_time, core_temperature, store_temperature, excursion, corrective_action, dispatch_condition | Calibrated sensors and recorded checks at defined critical locations. Preserve raw time series or checks; summarize completion, duration, and excursions by lot | °C, h, d | Each lot plus continuous or defined periodic storage monitoring | Entire freezing and storage interval | Every included freezer, cold room, and dispatch lot | per 1 kg reference flow | Calibration certificates, alarm logs, corrective-action records, and dispatch checks |
+| `cp_glaze_packaging` | `p04_glazing_packaging` | Glaze, packaging, gross and net mass | Batch, bill-of-material, and weight-control record | lot_id, gross_mass, tare, package_mass, glaze_mass_or_fraction, net_product_mass, packaging_material, packaging_mass, rejected_packaging | Calibrated scales, documented deglazing or validated net-content procedure, and packaging bill of materials. Calculate net product mass and aggregate packaging by material; reconcile to output count and mass | kg | Each lot and packaging specification | Same period as production | All included products and packaging lines | per 1 kg reference flow | Scale calibration, net-content checks, packaging specifications, and stock reconciliation |
+| `cp_refrigerant` | `p03_freezing`; `p05_frozen_storage_dispatch` | Refrigerant additions and losses | Service and charge inventory record | refrigerant_identity, opening_charge, additions, recovery, closing_charge, confirmed_release, equipment, service_date, runtime_or_load_driver | Reconciled refrigerant mass balance by system and chemical. Calculate loss by chemical; allocate shared system loss by documented causal refrigeration-service driver | kg | Every service event and at least annual reconciliation | Same representative period as production | All refrigeration systems serving included processes | per 1 kg reference flow | Technician service records, purchase and recovery records, charge inventory, and leak-test records |
+| `cp_residuals_wastewater` | `p01_reception`; `p02_preparation`; `p04_glazing_packaging` | Co-products, solid waste, and wastewater | Scale, container, manifest, meter, and laboratory record | material, mass, destination, sale_status, wastewater_volume_or_mass, pollutant_parameter, concentration, sampling_time, treatment_route | Weighing or stock balance for solids; metering and representative sampling for wastewater. Aggregate by material, status, and destination; calculate pollutant load from flow and concentration without double counting treated effluent | kg and parameter-specific units | Each lot, container, shipment, or sampling plan | Same period as production | All included discharge and residual points | per 1 kg reference flow | Weigh tickets, sales records, waste manifests, meter calibration, laboratory reports, and treatment invoices |
 
 ### Calculation Rules
 
@@ -538,6 +568,7 @@ Record reconciled refrigerant loss attributed to the product's actual frozen-sto
 | `calc_04_storage_service` | Frozen storage | storage service = occupied product mass multiplied by actual storage duration; allocate storage electricity and shared refrigerant loss by the documented service driver | kg in storage, entry and exit time, storage electricity, shared system loss | kg-day, kWh/kg-day, and kg refrigerant per kg-day |  |
 | `calc_05_refrigerant_loss` | Refrigeration systems | refrigerant loss = opening charge + additions - recovery - closing charge, reconciled by chemical and excluding transfers documented to another system | opening_charge, additions, recovery, closing_charge | kg loss by refrigerant chemical |  |
 | `calc_06_allocation` | Multi-output operations | apply subdivision first; otherwise apply the selected documented causal physical relationship; use economic fallback only with price-period and sensitivity disclosure | process inputs and emissions, co-product quantities, physical driver or representative prices | allocated inventory by output | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

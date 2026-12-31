@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 声明工厂门状态下 1 kg 合格钟 |
 | How well | 符合生产商声明的走时精度、显示可读性、功能测试验收准则及供电接口规格 |
 | How long or cycle | 在声明运行方式下的设计使用寿命；使用寿命是必需限定信息，不包含在 1 kg 制造参考量中 |
-| reference_flow_link | `final_clock_assembly` 放行的合格完整钟质量，归一化为 1 kg |
+| reference_flow_link | `clock_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 钟 `24759480-c6f3-43e9-90be-61582a11d717` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 钟类型和预期安装方式；机芯和时间基准；指针式或数字式显示；声明精度及测试方法；供电接口；随产品提供电池的化学体系、规格、数量及提供状态；不含销售包装的完整钟净质量；工厂门状态；制造地理范围和技术；数据期；声明设计使用寿命及运行方式 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　`final_clock_assembly` 放行的合格完整钟质量，归一化为 1 kg
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向组装批次发料的已计量合格机芯质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_receipts`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向组装批次发料的已计量合格钟壳质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_receipts`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向组装批次发料的已计量合格钟面质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_receipts`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：安装在合格批次中或随合格批次提供的新纽扣电池实测质量；仅当数据集声明不提供电池时方可不存在
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_receipts`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：可归属于组装批次的计量电力，由 kWh 换算为 MJ 并按合格输出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_electricity`
@@ -180,12 +182,14 @@ sync_with: pcr.en-US.md
 
 合格完整钟在校准和功能测试后离开组装过程。其净质量形成参考输出，不含销售包装。
 
+产出计量　根据实测合格批次输出归一化后恰为 1 kg。
+
 - 选定流：钟 `24759480-c6f3-43e9-90be-61582a11d717`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据实测合格批次输出归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：销售包装前 1 kg 合格完整钟参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_clock_output`
@@ -202,7 +206,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开本过程接受处理的不合格完整钟实测质量，不包括在同一批次中完全返工成为合格输出的产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 销售包装前合格完整钟输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_defective_clock_waste`
@@ -222,14 +226,16 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_receipts` | `final_clock_assembly` | 外购组件投入 | 收货和发料记录以及经核验的质量测量 | supplier; SKU; component description; movement mechanism; case material and finish; dial type; battery chemistry and format; accepted count; rejected count; tare mass; net mass; batch_id | 核对收货和产线发料记录；使用校准天平验证代表性单件或批量质量；按 row_id 保留组件身份 | kg | 每个收货批次和组装批次 | 与钟输出相同的报告期，通常至少连续 12 个月 | 报告设施用于声明钟产品的所有组件批次 | 按原子组件行汇总向批次发料的合格净质量，再除以合格钟输出质量 | 采购/发料核对、供应商规格、天平校准记录及抽样称量记录 |
-| `cp_assembly_electricity` | `final_clock_assembly` | 组装电力投入 | 分表或有文件记录的电表分摊 | meter_id; opening_kWh; closing_kWh; timestamps; production-line operating hours; shared-load allocation basis; batch_id | 有条件时读取专用分表；否则依据实测运行小时或设备负荷小时分摊有文件记录的总表差值 | kWh and MJ | 至少每月一次；有生产活动数据时按每次生产活动 | 与钟输出相同的报告期，通常至少连续 12 个月 | 报告设施的组装、校准、测试及可直接归属的辅助设备 | 扣除经核实的非生产负荷，将 kWh 换算为 MJ，汇总报告期并除以合格钟输出质量 | 电表标识、校准或公用事业账单核对、读数日志及分摊工作表 |
+| `cp_component_receipts` | `final_clock_assembly` | 外购组件投入 | 收货和发料记录以及经核验的质量测量 | supplier; SKU; component description; movement mechanism; case material and finish; dial type; battery chemistry and format; accepted count; rejected count; tare mass; net mass; batch_id | 核对收货和产线发料记录；使用校准天平验证代表性单件或批量质量；按 row_id 保留组件身份。按原子组件行汇总向批次发料的合格净质量，再除以合格钟输出质量 | kg | 每个收货批次和组装批次 | 与钟输出相同的报告期，通常至少连续 12 个月 | 报告设施用于声明钟产品的所有组件批次 | 每 1 kg 参考流 | 采购/发料核对、供应商规格、天平校准记录及抽样称量记录 |
+| `cp_assembly_electricity` | `final_clock_assembly` | 组装电力投入 | 分表或有文件记录的电表分摊 | meter_id; opening_kWh; closing_kWh; timestamps; production-line operating hours; shared-load allocation basis; batch_id | 有条件时读取专用分表；否则依据实测运行小时或设备负荷小时分摊有文件记录的总表差值。扣除经核实的非生产负荷，将 kWh 换算为 MJ，汇总报告期并除以合格钟输出质量 | kWh and MJ | 至少每月一次；有生产活动数据时按每次生产活动 | 与钟输出相同的报告期，通常至少连续 12 个月 | 报告设施的组装、校准、测试及可直接归属的辅助设备 | 每 1 kg 参考流 | 电表标识、校准或公用事业账单核对、读数日志及分摊工作表 |
 | `cp_clock_output` | `final_clock_assembly` | 合格钟产品输出 | 生产放行和质量记录 | model; mechanism; display; accuracy specification; power interface; supplied battery state; accepted_count; net_unit_mass; total_conforming_mass; release_date; batch_id | 将质量放行数量与测试后、销售包装前经校准测得的净质量进行核对 | kg | 每个放行批次 | 与所有投入和废物记录相同的期间，通常至少连续 12 个月 | 声明产线和产品系统的全部合格钟输出 | 汇总合格钟净质量，将其用作分母，并将所有交换缩放到恰好 1 kg | 质量放行记录、测试验收记录、天平校准及批次核对 |
-| `cp_defective_clock_waste` | `final_clock_assembly` | 缺陷完整钟废物输出 | 不合格、返工、称量和转移记录 | rejected_count; defect_code; gross_mass; tare_mass; net_mass; rework_status; destination; dispatch_reference; batch_id | 在拆解或转移前称量不合格完整钟，并核对返工后成为合格输出的数量 | kg | 每个批次及每次废物转移 | 与钟输出相同的报告期，通常至少连续 12 个月 | 声明过程产生的所有完整钟不合格品 | 汇总作为废物转移的净质量，排除成功返工的钟，再除以合格钟输出质量 | 不合格记录、返工核对、校准称量记录及废物转移凭证 |
+| `cp_defective_clock_waste` | `final_clock_assembly` | 缺陷完整钟废物输出 | 不合格、返工、称量和转移记录 | rejected_count; defect_code; gross_mass; tare_mass; net_mass; rework_status; destination; dispatch_reference; batch_id | 在拆解或转移前称量不合格完整钟，并核对返工后成为合格输出的数量。汇总作为废物转移的净质量，排除成功返工的钟，再除以合格钟输出质量 | kg | 每个批次及每次废物转移 | 与钟输出相同的报告期，通常至少连续 12 个月 | 声明过程产生的所有完整钟不合格品 | 每 1 kg 参考流 | 不合格记录、返工核对、校准称量记录及废物转移凭证 |
 
 ### 计算规则
 

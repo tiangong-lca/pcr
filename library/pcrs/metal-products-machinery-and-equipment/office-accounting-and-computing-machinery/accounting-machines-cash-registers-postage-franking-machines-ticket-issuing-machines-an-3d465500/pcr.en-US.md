@@ -33,11 +33,11 @@ Point-of-sale terminals, automated teller machines, and similar machines classif
 | How much | One complete conforming machine |
 | How well | Meets the manufacturer's declared calculation, input/output, safety, and functional-test specifications for the named configuration |
 | How long or cycle | One finished unit delivered at the factory gate; operating lifetime and transactions during use are not part of this cradle-to-gate functional unit |
-| reference_flow_link | The reference flow is the measured net mass in kg of the one complete machine that realizes the functional unit |
+| reference_flow_link | `reference_machine` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one complete conforming machine |
+| Reference amount | M |
 | Reference product flow | Accounting machines, cash registers, postage-franking machines, ticket-issuing machines and similar machines, incorporating a calculating device (except point-of-sale terminals, ATMs and similar machines) `07f6c98e-d1a3-41f2-984b-8b5e59191916` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Point-of-sale terminals, automated teller machines, and similar machines classif
 | Required qualifiers | Product subtype; model and configuration; calculation and transaction function; included display or indicator; included printing, franking, or ticketing mechanism; cash-drawer inclusion; battery inclusion and chemistry; included accessories; net machine mass; packaging excluded from net mass; manufacturing site and geography; production period; technology and test route |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the measured net mass in kg of the one complete machine that realizes the functional unit
+
+Quantity basis — Measured net mass in kg of one complete conforming machine
 
 ## 4. Measurement and Unit Rules
 
@@ -54,6 +58,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `unit_rule_2` | component and packaging inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Convert supplier counts to installed or packed mass using product-specific measured unit masses and retain the count, sample size, and conversion record. |
 | `unit_rule_3` | assembly electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve metered electrical energy and convert kWh to MJ using 1 kWh = 3.6 MJ; identify voltage level, grid geography, and whether losses are included. |
 | `unit_rule_4` | mass balance | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Reconcile component and packaging receipts, inventory change, finished output, rework returns, and each source-separated waste stream over the same reporting period before normalization. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -98,7 +103,7 @@ Record the measured installed mass of the populated control and calculation boar
 - Amount rule: Product-specific installed mass from BOM receipts and assembly issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -113,7 +118,7 @@ Record the measured installed mass of moulded plastic housing parts, separated f
 - Amount rule: Product-specific installed mass from BOM receipts and assembly issue records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -128,7 +133,7 @@ Record the installed mass of the sheet-steel chassis or internal support frame w
 - Amount rule: Product-specific installed mass; include only when a sheet-steel chassis or internal support frame is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -143,7 +148,7 @@ Record the installed mass of the LCD module only when the declared model include
 - Amount rule: Product-specific installed mass; include only when an LCD module is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -158,7 +163,7 @@ Record the installed mass of the complete keypad or key-switch input assembly wh
 - Amount rule: Product-specific installed mass; include only when a keypad or key-switch assembly is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -173,7 +178,7 @@ Record the installed mechanism mass when receipt printing, postage marking, or t
 - Amount rule: Product-specific installed mass; include only when an integrated thermal printer mechanism is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -188,7 +193,7 @@ Record the installed mass of the internal or dedicated external power-supply uni
 - Amount rule: Product-specific installed or shipped mass from the BOM
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -203,7 +208,7 @@ Record the installed and included cable-assembly mass, including a shipped mains
 - Amount rule: Product-specific installed and shipped mass from the BOM
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -218,7 +223,7 @@ Record the installed mass of finished steel screws used to secure the machine; f
 - Amount rule: Product-specific installed mass from BOM count multiplied by verified mean screw mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -233,7 +238,7 @@ Record the mass of a cash-drawer assembly only when it is integral to or shipped
 - Amount rule: Product-specific installed or included mass; include only when a cash drawer is part of the declared machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -248,7 +253,7 @@ Record the installed battery-pack mass only when a rechargeable lithium-ion pack
 - Amount rule: Product-specific installed mass; include only when a rechargeable lithium-ion battery pack is present
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -263,7 +268,7 @@ Record the mass of the corrugated board box used for the declared saleable unit,
 - Amount rule: Measured box mass attributable to one reference machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -278,7 +283,7 @@ Record the mass of expanded polyethylene protective inserts when present; the Ti
 - Amount rule: Measured insert mass attributable to one reference machine; include only when this foam chemistry and form are used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -293,7 +298,7 @@ Record the mass of the low-density polyethylene protective bag when present; the
 - Amount rule: Measured bag mass attributable to one reference machine; include only when an LDPE bag is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -308,7 +313,7 @@ Record the mass of printed paper instructions shipped with the machine; electron
 - Amount rule: Measured printed insert mass attributable to one reference machine; include only when physical instructions are shipped
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -323,7 +328,7 @@ Record metered purchased electricity for assembly, programming, functional testi
 - Amount rule: Metered electricity allocated to the process and normalized to conforming output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
@@ -341,12 +346,14 @@ Record metered purchased electricity for assembly, programming, functional testi
 
 Record the measured net mass of conforming finished machines leaving the process, excluding shipping packaging mass.
 
+Output measurement — Measured net mass of one complete conforming machine.
+
 - Selected flow: Accounting machines, cash registers, postage-franking machines, ticket-issuing machines and similar machines, incorporating a calculating device (except point-of-sale terminals, ATMs and similar machines) `07f6c98e-d1a3-41f2-984b-8b5e59191916`
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net mass of one complete conforming machine
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_mass`
@@ -363,7 +370,7 @@ Record the measured mass of populated boards discarded from assembly or test and
 - Amount rule: Measured source-separated waste mass net of rework and supplier returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass`
@@ -378,7 +385,7 @@ Record source-separated moulded housing parts discarded after damage, fitting, o
 - Amount rule: Measured source-separated housing-part waste mass net of rework and supplier returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass`
@@ -393,7 +400,7 @@ Record source-separated steel chassis and support-frame scrap generated during f
 - Amount rule: Measured source-separated steel waste mass net of rework and supplier returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass`
@@ -408,7 +415,7 @@ Record source-separated corrugated cardboard waste from damaged or trimmed produ
 - Amount rule: Measured source-separated cardboard waste mass attributable to the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete conforming reference machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass`
@@ -432,11 +439,12 @@ No direct elementary flow is prescribed generically for final assembly. Any meas
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `machine_assembly_test_pack` | installed product components and subassemblies | approved BOM, purchase receipt, issue record, count-to-mass sample | model_id; component_id; description; supplier; quantity_per_unit; unit_mass; installed_mass; return_mass; inclusion_condition | Reconcile approved product-specific BOM with material issues, returns, engineering changes, and measured unit masses | kg | Each model or engineering revision; reconcile at least once per reporting period | Full production period represented by the dataset | All assembly lines and shifts producing the declared model | Sum installed mass for conforming output; subtract usable returns; normalize by conforming machine count | BOM revision approval, scale calibration, sampling record, issue/return reconciliation |
-| `cp_packaging_bom` | `machine_assembly_test_pack` | packaging articles and printed insert | packaging specification, packing issue record, unit-mass sample | model_id; packaging_item; material; quantity_per_unit; unit_mass; packed_units; damaged_mass | Weigh each concrete packaging article and reconcile issued quantities with packed output | kg | Each packaging revision; reconcile at least once per reporting period | Full production period represented by the dataset | All packing lines for the declared model | Attribute article mass to one packed unit; report bulk transport packaging separately | Approved packaging specification, scale calibration, sample log, issue reconciliation |
-| `cp_electricity` | `machine_assembly_test_pack` | assembly, test, rework, and packaging electricity | calibrated meter and production log | meter_id; opening_reading; closing_reading; unit; line; shift; model; conforming_units; rework_units; downtime_exclusion | Read dedicated meters; where shared, retain the allocation driver and reconciliation | kWh and MJ | At least monthly and for each material production change | Same production period as output and wastes | All included assembly, test, inspection, rework, and packing operations | Net metered use minus documented out-of-boundary loads; allocate under section 7; divide by conforming output; convert kWh to MJ | Meter calibration, bills, reading log, allocation worksheet, production log |
+| `cp_component_bom` | `machine_assembly_test_pack` | installed product components and subassemblies | approved BOM, purchase receipt, issue record, count-to-mass sample | model_id; component_id; description; supplier; quantity_per_unit; unit_mass; installed_mass; return_mass; inclusion_condition | Reconcile approved product-specific BOM with material issues, returns, engineering changes, and measured unit masses. Sum installed mass for conforming output; subtract usable returns; normalize by conforming machine count | kg | Each model or engineering revision; reconcile at least once per reporting period | Full production period represented by the dataset | All assembly lines and shifts producing the declared model | per reference flow | BOM revision approval, scale calibration, sampling record, issue/return reconciliation |
+| `cp_packaging_bom` | `machine_assembly_test_pack` | packaging articles and printed insert | packaging specification, packing issue record, unit-mass sample | model_id; packaging_item; material; quantity_per_unit; unit_mass; packed_units; damaged_mass | Weigh each concrete packaging article and reconcile issued quantities with packed output. Attribute article mass to one packed unit; report bulk transport packaging separately | kg | Each packaging revision; reconcile at least once per reporting period | Full production period represented by the dataset | All packing lines for the declared model | per reference flow | Approved packaging specification, scale calibration, sample log, issue reconciliation |
+| `cp_electricity` | `machine_assembly_test_pack` | assembly, test, rework, and packaging electricity | calibrated meter and production log | meter_id; opening_reading; closing_reading; unit; line; shift; model; conforming_units; rework_units; downtime_exclusion | Read dedicated meters; where shared, retain the allocation driver and reconciliation. Net metered use minus documented out-of-boundary loads; allocate under section 7; divide by conforming output; convert kWh to MJ | kWh and MJ | At least monthly and for each material production change | Same production period as output and wastes | All included assembly, test, inspection, rework, and packing operations | per reference flow | Meter calibration, bills, reading log, allocation worksheet, production log |
 | `cp_output_mass` | `machine_assembly_test_pack` | conforming reference-machine output | calibrated scale and released-production record | model_id; serial_or_batch; net_mass; included_accessories; packaging_mass; released_count | Weigh a representative sample or every unit and reconcile with quality release records | kg | Each model/configuration and reporting period | Full production period represented by the dataset | All included production lines and shifts | Calculate configuration-specific mean net mass and multiply by released count; keep packaging separate | Scale calibration, sampling plan, release record, serial/batch traceability |
-| `cp_waste_mass` | `machine_assembly_test_pack` | source-separated production wastes | calibrated waste scale, transfer note, rework and supplier-return log | waste_type; source_operation; gross_mass; tare_mass; net_mass; destination; treatment_route; return_or_rework_status | Weigh each source-separated waste stream and reconcile transfers, rework, and supplier returns | kg | Each transfer; aggregate monthly and over the reporting period | Same production period as inputs and output | All included assembly, test, rework, and packing areas | Sum net discarded mass by concrete waste identity and destination; exclude usable rework and supplier returns | Scale calibration, transfer note, destination evidence, rework/return reconciliation |
+| `cp_waste_mass` | `machine_assembly_test_pack` | source-separated production wastes | calibrated waste scale, transfer note, rework and supplier-return log | waste_type; source_operation; gross_mass; tare_mass; net_mass; destination; treatment_route; return_or_rework_status | Weigh each source-separated waste stream and reconcile transfers, rework, and supplier returns. Sum net discarded mass by concrete waste identity and destination; exclude usable rework and supplier returns | kg | Each transfer; aggregate monthly and over the reporting period | Same production period as inputs and output | All included assembly, test, rework, and packing areas | per reference flow | Scale calibration, transfer note, destination evidence, rework/return reconciliation |
+| `cp_accepted_unit_mass` | `machine_assembly_test_pack` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or other verified mass records including the supplied built-in modules and accessories. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -446,6 +454,7 @@ No direct elementary flow is prescribed generically for final assembly. Any meas
 | `calc_rule_2` | electricity | electricity_MJ_per_machine = (net_kWh × 3.6 × allocation_fraction) / conforming_machine_count | meter readings; excluded loads; allocation driver; conforming output | MJ per reference machine | `eu-environmental-footprint-2021` |
 | `calc_rule_3` | waste | waste_kg_per_machine = source_separated_discarded_mass / conforming_machine_count | net waste mass; rework and return exclusions; conforming output | kg waste per reference machine | `eu-environmental-footprint-2021` |
 | `calc_rule_4` | mass balance | mass_balance_difference = total material inputs - finished net product - shipped packaging - source-separated wastes - verified inventory change and returns | all mass-bearing records over one period | documented mass-balance difference and investigation | `eu-environmental-footprint-2021` |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 参考产品 |
 | How well | 符合已声明产品形态及适用的成分、酿酒、食品安全和市场规范；葡萄酒不是起泡或加气产品 |
 | How long or cycle | 完成一个生产批次或生产期，直至酒厂发运 |
-| reference_flow_link | 扣除已记录过程损失后的可销售净产出，位于任何下游分销之前 |
+| reference_flow_link | `packaged_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 鲜葡萄酿制的葡萄酒，起泡的葡萄酒除外，发酵前或中的葡萄汁 `267f0e7f-b77b-4baf-8e0a-a4e4f180e3ec` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量单位组 `93a60a57-a3c8-11da-a746-0800200b9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | product_form=grape_must or non_sparkling_wine; bulk_or_packaged; grape variety or blend; vintage or production campaign; actual alcohol content for wine; residual sugar class where relevant; still-wine confirmation; preservation or stabilisation route; packaging configuration and fill quantity where packaged; geography; technology route |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　扣除已记录过程损失后的可销售净产出，位于任何下游分销之前
 
 ## 4. 计量与单位规则
 
@@ -102,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经校准入厂秤获得的净接收葡萄质量，并扣除已记录的拒收批次调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass_balance`
@@ -117,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该过程的实测或可辩护分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -132,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：该过程的实测或按批次估算供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由称量的制剂添加量计算活性二氧化硫质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_additive_records`
@@ -159,14 +161,14 @@ sync_with: pcr.en-US.md
 
 ###### 转移或销售的葡萄汁（`grape_must_output`）
 
-制备过程产出的葡萄汁通过称量，或由校准体积和密度换算；它可作为酿酒中间品，也可作为葡萄汁路线的可销售参考产品。
+葡萄汁采用称量，或由校准体积和对应密度换算。直接销售时本行为可售葡萄汁。继续处理、发酵或包装时记录实际转移量。
 
 - 选定流：葡萄汁
 - 流属性/单位：质量 / kg
 - 数量规则：扣除滞留固体和已记录损失后的实测转移或发运质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -183,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程的实测湿质量或由容器重量推导的湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -198,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程的实测湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -213,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于该过程的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -236,7 +238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发酵罐进料实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -251,7 +253,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次记录中的酵母称量添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_records`
@@ -266,7 +268,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次记录中的营养剂称量添加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_records`
@@ -281,7 +283,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发酵过程的实测或可辩护分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -296,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发酵清洗的实测或按批次估算供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -311,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给酒厂生产的经核实 R134a 充注质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -326,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给酒厂生产的经核实 R404A 充注质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_refrigerant_records`
@@ -345,7 +347,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除滞留固体和已记录洒漏后的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -362,7 +364,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开发酵或压榨过程的实测湿质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -377,7 +379,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开发酵过程的实测湿酒泥质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -392,7 +394,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于发酵过程的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测尾气质量，或按已转化可发酵糖进行化学计量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -424,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给生产的制冷剂库存损失计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -439,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给生产的制冷剂库存损失计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -460,7 +462,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测过程进料质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -475,7 +477,7 @@ sync_with: pcr.en-US.md
 - 数量规则：后处理过程的实测或可辩护分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -490,7 +492,7 @@ sync_with: pcr.en-US.md
 - 数量规则：后处理和酒窖清洗的实测或按批次估算供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -505,7 +507,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给后处理的实测外购蒸汽能量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -520,7 +522,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按已记录低位或高位热值基准计量燃料消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -535,7 +537,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由称量的制剂添加量计算活性二氧化硫质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_additive_records`
@@ -550,7 +552,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加入批次的干膨润土称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_records`
@@ -565,7 +567,7 @@ sync_with: pcr.en-US.md
 - 数量规则：加入过滤过程的干助滤剂称量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_records`
@@ -584,7 +586,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除滞留残余物和已记录酒窖损失后的实测转移或发运质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -601,7 +603,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开后处理过程的实测湿酒泥质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -616,7 +618,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开澄清过程的实测湿废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -631,7 +633,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过滤过程的实测湿废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -646,7 +648,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于后处理的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -663,7 +665,7 @@ sync_with: pcr.en-US.md
 - 数量规则：天然气活动量乘以适用且已记录的二氧化碳排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -678,7 +680,7 @@ sync_with: pcr.en-US.md
 - 数量规则：天然气活动量乘以适用且已记录的甲烷排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -693,7 +695,7 @@ sync_with: pcr.en-US.md
 - 数量规则：天然气活动量乘以适用且已记录的一氧化二氮排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -708,7 +710,7 @@ sync_with: pcr.en-US.md
 - 数量规则：天然气活动量乘以适用且已记录的氮氧化物排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -729,7 +731,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装线进料的实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -744,7 +746,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装线进料的实测质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_mass_balance`
@@ -759,7 +761,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程的实测或可辩护分表电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -774,7 +776,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装过程的实测或按批次估算供水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -789,7 +791,7 @@ sync_with: pcr.en-US.md
 - 数量规则：气体实测用量或供应商钢瓶质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_additive_records`
@@ -804,7 +806,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用瓶数乘以核实单瓶质量，再扣除退回未使用瓶数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -819,7 +821,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用封口数乘以核实单件质量，再扣除退回未使用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -834,7 +836,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用封口数乘以核实单件质量，再扣除退回未使用数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -849,7 +851,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用标签数乘以核实单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -864,7 +866,7 @@ sync_with: pcr.en-US.md
 - 数量规则：使用纸箱数乘以核实单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -879,7 +881,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用卷质量减核实余量，并分配到包装产品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -894,7 +896,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单次使用托盘质量，或分配到产出的经核实可复用托盘寿命质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -906,14 +908,18 @@ sync_with: pcr.en-US.md
 
 ###### 可供市场使用的包装参考产品（`packaged_reference_product`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 可销售净包装葡萄酒或葡萄汁是参考产出；产品质量不含包装质量。
+
+产出计量　1,000 kg 可销售产品净质量，不含包装质量。
 
 - 选定流：鲜葡萄酿制的葡萄酒，起泡的葡萄酒除外，发酵前或中的葡萄汁 `267f0e7f-b77b-4baf-8e0a-a4e4f180e3ec`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1,000 kg 可销售产品净质量，不含包装质量
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份参考（`identity_reference`）
 
@@ -928,7 +934,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于包装过程的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -943,7 +949,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测质量，或拒收瓶数乘以核实单瓶质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -966,7 +972,7 @@ sync_with: pcr.en-US.md
 - 数量规则：废水处理实测电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -983,7 +989,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配到已声明产品系统的实测进水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1004,7 +1010,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向测量的处理出水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
@@ -1019,7 +1025,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，并保留干物质含量和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -1036,7 +1042,7 @@ sync_with: pcr.en-US.md
 - 数量规则：匹配排放体积乘以实测 COD 浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
@@ -1051,7 +1057,7 @@ BOD5 负荷与 COD 分开报告。
 - 数量规则：匹配排放体积乘以实测 BOD5 浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
@@ -1066,7 +1072,7 @@ BOD5 负荷与 COD 分开报告。
 - 数量规则：匹配排放体积乘以实测总悬浮固体浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
@@ -1081,7 +1087,7 @@ BOD5 负荷与 COD 分开报告。
 - 数量规则：匹配排放体积乘以实测总氮浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
@@ -1096,7 +1102,7 @@ BOD5 负荷与 COD 分开报告。
 - 数量规则：匹配排放体积乘以实测总磷浓度
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_monitoring`
@@ -1113,20 +1119,22 @@ BOD5 负荷与 COD 分开报告。
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | all | 产品和中间品质量 | 秤、罐、密度和批次记录 | batch_id; timestamp; gross_mass; tare_mass; volume; temperature; density; product_form; transfer_loss | 校准秤，或用匹配密度换算校准体积 | kg | 每批、每次转移和每次发运 | 完整的已声明生产期 | 所有前景酒厂作业 | 按路线汇总接收或转移质量；归一化前协调投入、产出、库存和已记录损失 | 校准证书；罐容表；批次协调；签署的发运记录 |
-| `cp_energy_records` | all | 电力、蒸汽和每种燃料 | 仪表、发票和设备分配记录 | meter_id; timestamp; energy_quantity; unit; fuel_identity; heating_value_basis; process_assignment | 优先直接分表，否则使用基于工厂总表的书面工程分配 | kWh; MJ | 连续或发票周期 | 至少一个有代表性的完整生产期 | 前景酒厂和现场处理 | 分别汇总每种能源载体，并用已记录运行驱动因子分配共享仪表 | 仪表校准；发票；分配工作表；完整性检查 |
-| `cp_water_records` | all | 工艺水 | 水表和批次记录 | meter_id; timestamp; volume; source; process_assignment; reuse_flag | 直接计量或经验证的批次估算 | m3 | 连续或每次清洗事件 | 包括生产旺季的完整生产期 | 前景酒厂 | 按过程和水源汇总；回用水与新鲜取水分开 | 仪表校准；清洗日志；水平衡 |
-| `cp_additive_records` | all | 每种添加剂、加工助剂、酵母、营养剂或惰性气体 | 称量、制剂、领用和批次记录 | material_identity; formulation; active_fraction; batch_id; issued_mass; returned_mass; gas_quantity | 称量领退平衡或校准加料记录 | kg | 每次添加 | 完整的已声明生产期 | 前景酒厂 | 必要时计算活性物质，并按原子物料和产品路线汇总 | 供应商规范；秤校准；批次表；库存协调 |
-| `cp_refrigerant_records` | alcoholic_fermentation | 每种制冷剂及其损失 | 制冷资产登记和维护记录 | equipment_id; refrigerant_identity; opening_charge; added_mass; recovered_mass; closing_charge; service_date; process_assignment | 每种制冷剂的年度或生产期库存平衡 | kg | 每次维护及年度/生产期结束 | 与已声明生产重叠的期间 | 服务前景过程的制冷系统 | 分别计算每种制冷剂损失，并按维护或冷量驱动因子分配 | 技师记录；购买凭证；设备登记；库存协调 |
-| `cp_packaging_records` | packaging_dispatch | 每个包装组件 | 物料清单、领用、计数、单件质量和废品记录 | component_identity; supplier; specification; unit_mass; issued_count; returned_count; reject_count; reuse_cycles | 数量乘以核实单件质量，或直接质量领用平衡 | kg | 每次包装运行 | 完整的已声明生产期 | 前景控制的包装作业 | 分别汇总每个组件；披露可复用托盘寿命分配 | 供应商规范；抽样单件质量检查；产线协调 |
-| `cp_waste_records` | all | 每项固体或半固体废物和副产品 | 容器秤、收集和去向记录 | waste_identity; wet_mass; dry_matter; batch_id; destination; market_status; haulier | 校准秤，或容器数乘以核实净质量 | kg | 每次清运 | 完整的已声明生产期 | 所有前景过程 | 分别按废物身份和去向汇总；不得用已售共产品冲减投入 | 称重单；转移联单；相关干物质试验；去向证据 |
-| `cp_wastewater_records` | all | 每股酒厂废水 | 流量计、罐、下水道和回用记录 | source_process; timestamp; volume; destination; sanitary_inclusion; product_loss | 计量流量或经验证罐容平衡 | m3 | 连续或每个排放批次 | 包括生产旺季的完整生产期 | 前景控制的酒厂废水 | 按来源过程和去向汇总；协调处理进水和出水 | 仪表校准；排水发票；罐记录；水平衡 |
-| `cp_wastewater_monitoring` | wastewater_treatment | 每个废水污染物指标 | 匹配流量和实验室样品记录 | sample_id; start_time; end_time; discharge_volume; cod; bod5; tss; total_nitrogen; total_phosphorus; method; detection_limit | 有代表性的混合采样及经认可或有记录的实验室分析 | kg; mg/L; m3 | 按许可证要求且足以代表生产旺季 | 完整的已声明生产期 | 前景控制的直接排放 | 浓度与同一排放区间配对；分别计算每个污染物负荷 | 样品链；方法；实验室 QA/QC；流量计校准 |
-| `cp_direct_emission_records` | all | 发酵和燃烧排放 | 糖平衡、尾气、燃料和因子记录 | batch_id; sugar_before; sugar_after; offgas_mass; fuel_quantity; factor_id; factor_value; factor_unit | 有条件时直接测量，否则以活动数据乘已记录因子或化学计量关系 | kg | 每批或每个燃料周期 | 完整的已声明生产期 | 直接前景排放源 | 分别计算每种排放物，并归一化到参考质量 | 分析记录；燃料发票；因子来源；计算工作表 |
+| `cp_material_mass_balance` | all | 产品和中间品质量 | 秤、罐、密度和批次记录 | batch_id; timestamp; gross_mass; tare_mass; volume; temperature; density; product_form; transfer_loss | 校准秤，或用匹配密度换算校准体积。按路线汇总接收或转移质量；归一化前协调投入、产出、库存和已记录损失 | kg | 每批、每次转移和每次发运 | 完整的已声明生产期 | 所有前景酒厂作业 | 每 1000 kg 参考流 | 校准证书；罐容表；批次协调；签署的发运记录 |
+| `cp_energy_records` | all | 电力、蒸汽和每种燃料 | 仪表、发票和设备分配记录 | meter_id; timestamp; energy_quantity; unit; fuel_identity; heating_value_basis; process_assignment | 优先直接分表，否则使用基于工厂总表的书面工程分配。分别汇总每种能源载体，并用已记录运行驱动因子分配共享仪表 | kWh; MJ | 连续或发票周期 | 至少一个有代表性的完整生产期 | 前景酒厂和现场处理 | 每 1000 kg 参考流 | 仪表校准；发票；分配工作表；完整性检查 |
+| `cp_water_records` | all | 工艺水 | 水表和批次记录 | meter_id; timestamp; volume; source; process_assignment; reuse_flag | 直接计量或经验证的批次估算。按过程和水源汇总；回用水与新鲜取水分开 | m3 | 连续或每次清洗事件 | 包括生产旺季的完整生产期 | 前景酒厂 | 每 1000 kg 参考流 | 仪表校准；清洗日志；水平衡 |
+| `cp_additive_records` | all | 每种添加剂、加工助剂、酵母、营养剂或惰性气体 | 称量、制剂、领用和批次记录 | material_identity; formulation; active_fraction; batch_id; issued_mass; returned_mass; gas_quantity | 称量领退平衡或校准加料记录。必要时计算活性物质，并按原子物料和产品路线汇总 | kg | 每次添加 | 完整的已声明生产期 | 前景酒厂 | 每 1000 kg 参考流 | 供应商规范；秤校准；批次表；库存协调 |
+| `cp_refrigerant_records` | alcoholic_fermentation | 每种制冷剂及其损失 | 制冷资产登记和维护记录 | equipment_id; refrigerant_identity; opening_charge; added_mass; recovered_mass; closing_charge; service_date; process_assignment | 每种制冷剂的年度或生产期库存平衡。分别计算每种制冷剂损失，并按维护或冷量驱动因子分配 | kg | 每次维护及年度/生产期结束 | 与已声明生产重叠的期间 | 服务前景过程的制冷系统 | 每 1000 kg 参考流 | 技师记录；购买凭证；设备登记；库存协调 |
+| `cp_packaging_records` | packaging_dispatch | 每个包装组件 | 物料清单、领用、计数、单件质量和废品记录 | component_identity; supplier; specification; unit_mass; issued_count; returned_count; reject_count; reuse_cycles | 数量乘以核实单件质量，或直接质量领用平衡。分别汇总每个组件；披露可复用托盘寿命分配 | kg | 每次包装运行 | 完整的已声明生产期 | 前景控制的包装作业 | 每 1000 kg 参考流 | 供应商规范；抽样单件质量检查；产线协调 |
+| `cp_waste_records` | all | 每项固体或半固体废物和副产品 | 容器秤、收集和去向记录 | waste_identity; wet_mass; dry_matter; batch_id; destination; market_status; haulier | 校准秤，或容器数乘以核实净质量。分别按废物身份和去向汇总；不得用已售共产品冲减投入 | kg | 每次清运 | 完整的已声明生产期 | 所有前景过程 | 每 1000 kg 参考流 | 称重单；转移联单；相关干物质试验；去向证据 |
+| `cp_wastewater_records` | all | 每股酒厂废水 | 流量计、罐、下水道和回用记录 | source_process; timestamp; volume; destination; sanitary_inclusion; product_loss | 计量流量或经验证罐容平衡。按来源过程和去向汇总；协调处理进水和出水 | m3 | 连续或每个排放批次 | 包括生产旺季的完整生产期 | 前景控制的酒厂废水 | 每 1000 kg 参考流 | 仪表校准；排水发票；罐记录；水平衡 |
+| `cp_wastewater_monitoring` | wastewater_treatment | 每个废水污染物指标 | 匹配流量和实验室样品记录 | sample_id; start_time; end_time; discharge_volume; cod; bod5; tss; total_nitrogen; total_phosphorus; method; detection_limit | 有代表性的混合采样及经认可或有记录的实验室分析。浓度与同一排放区间配对；分别计算每个污染物负荷 | kg; mg/L; m3 | 按许可证要求且足以代表生产旺季 | 完整的已声明生产期 | 前景控制的直接排放 | 每 1000 kg 参考流 | 样品链；方法；实验室 QA/QC；流量计校准 |
+| `cp_direct_emission_records` | all | 发酵和燃烧排放 | 糖平衡、尾气、燃料和因子记录 | batch_id; sugar_before; sugar_after; offgas_mass; fuel_quantity; factor_id; factor_value; factor_unit | 有条件时直接测量，否则以活动数据乘已记录因子或化学计量关系。分别计算每种排放物，并归一化到参考质量 | kg | 每批或每个燃料周期 | 完整的已声明生产期 | 直接前景排放源 | 每 1000 kg 参考流 | 分析记录；燃料发票；因子来源；计算工作表 |
 
 ### 计算规则
 
@@ -1139,6 +1147,7 @@ BOD5 负荷与 COD 分开报告。
 | `calc_refrigerant_loss` | 每个制冷回路 | loss = opening_charge + additions - recovered_mass - closing_charge；分别报告每种制冷剂 | 资产级制冷剂库存 | 排放到空气的制冷剂 | `oiv-ghg-2025` |
 | `calc_combustion_emissions` | 每种直接燃烧排放 | emission_mass = fuel_activity × documented substance-specific emission_factor | 燃料数量；热值基准；因子身份 | 分开的 CO2、CH4、N2O 和 NOx 排放 | `oiv-ghg-2025` |
 | `calc_wastewater_load` | 每个直接水体排放指标 | load_kg = matched_discharge_volume_m3 × concentration_mg_per_L / 1,000 | 排放体积；匹配浓度 | 分开的 COD、BOD5、TSS、总氮或总磷负荷 | `oiv-viti-641-2020` |
+| `calc_route_output` | 参考数量与路线选择 | 包装葡萄汁或包装葡萄酒取 packaged_reference_product 的净质量，扣除包装。散装葡萄汁用 grape_must_output 核对发运净量，扣除实际处理损耗。散装葡萄酒经后处理放行时取 finished_bulk_wine，发酵后直接放行时用 young_wine 核对可售发运净量。仅计放行成品，实际灌装时才计灌装损耗。 | 产品形态；散装或包装交付；放行质量；实测过程损耗 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

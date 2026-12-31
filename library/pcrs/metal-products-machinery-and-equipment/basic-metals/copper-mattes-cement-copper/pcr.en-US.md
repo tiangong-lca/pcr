@@ -37,11 +37,11 @@ The PCR does not cover copper ore, copper concentrate as the reference product, 
 | How much | 1,000 kg dry mass of the declared product |
 | How well | Product identified as copper matte or cement copper, with route, copper grade, moisture, physical state, impurity profile, and release specification declared |
 | How long or cycle | One production batch or reporting-period share completed to the producer gate; no service lifetime applies |
-| reference_flow_link | reference_product_copper_matte |
+| reference_flow_link | `reference_product_copper_matte` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg dry product |
+| Reference amount | 1000 |
 | Reference product flow | Copper matte |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The PCR does not cover copper ore, copper concentrate as the reference product, 
 | Required qualifiers | selected product branch; production technology; producer geography; reporting period; product physical state; dry-mass determination; moisture; copper grade; sulfur and iron content for matte; residual iron and insoluble impurities for cement copper; co-product recovery; recycled internal streams; pollution-control boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The Tiangong UUID for the reference copper-matte product remains unresolved; do not substitute the ore-classified exact-name candidate or a downstream copper product.
+
+Quantity basis — 1,000 kg dry product
 
 ## 4. Measurement and Unit Rules
 
@@ -100,12 +102,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Copper concentrate crosses the smelter foreground boundary as the principal copper- and sulfur-bearing feed. Record dry mass, moisture, copper, sulfur, iron, gangue, and relevant trace-element assays by batch or reconciled campaign.
 
+Source basis — per 1,000 kg dry copper matte output.
+
 - Selected flow: Copper concentrate
 - Flow property / unit: Mass / kg
 - Amount rule: calculate dry concentrate consumed from reconciled receipt, stock-change, return, and moisture records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_material_inputs`
@@ -115,12 +119,14 @@ Copper concentrate crosses the smelter foreground boundary as the principal copp
 
 Quartz stone is recorded only when it is the separately supplied siliceous flux. If another specific flux crosses the boundary, add that material as its own atomic product-flow row rather than relabelling this row.
 
+Source basis — per 1,000 kg dry copper matte output.
+
 - Selected flow: Quartz stone `e3cb4771-a491-487e-a16b-8482d3ebf6ff`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate dry quartz stone charged from weighbridge, bin, and stock-change records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_material_inputs`
@@ -130,12 +136,14 @@ Quartz stone is recorded only when it is the separately supplied siliceous flux.
 
 Natural gas is recorded when it crosses the foreground boundary for furnace, dryer, roaster, holding, or auxiliary combustion. Exclude upstream supply emissions from direct emissions and link them through the natural-gas supply dataset.
 
+Source basis — m3 per 1,000 kg dry copper matte output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: meter purchased natural gas and convert it to the declared reference temperature and pressure
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: m3 per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_energy_and_gases`
@@ -145,12 +153,14 @@ Natural gas is recorded when it crosses the foreground boundary for furnace, dry
 
 Purchased industrial oxygen is recorded when used for oxygen enrichment or oxygen-blown smelting. When oxygen is produced on site, include its production inputs inside the foreground boundary and keep this purchased-flow row not applicable.
 
+Source basis — m3 per 1,000 kg dry copper matte output.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: meter supplied oxygen at declared reference conditions and record oxygen purity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: m3 per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_energy_and_gases`
@@ -160,12 +170,14 @@ Purchased industrial oxygen is recorded when used for oxygen enrichment or oxyge
 
 Record active electricity imported for electric smelting and all in-boundary drives, fans, pumps, gas cleaning, and product handling. Separately meter exported or on-site generated electricity.
 
+Source basis — kWh per 1,000 kg dry copper matte output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: reconcile imported active electricity, on-site generation, exports, and stock-independent submeter totals for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kWh per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_energy_and_gases`
@@ -181,14 +193,18 @@ Record active electricity imported for electric smelting and all in-boundary dri
 
 ###### Reference copper matte product (`reference_product_copper_matte`)
 
+
+Apply the declared quantity only at the gate selected by `calc_route_output` in Section 8.
 Copper matte is the reference output for the matte branch. Record tapped and released product mass on a dry basis and retain moisture, copper, sulfur, iron, physical state, and impurity assay data.
+
+Output measurement — calculate dry copper matte released from measured product mass and representative moisture determination. Source basis — 1,000 kg dry copper matte output.
 
 - Selected flow: Copper matte
 - Flow property / unit: Mass / kg
-- Amount rule: calculate dry copper matte released from measured product mass and representative moisture determination
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -198,12 +214,14 @@ Copper matte is the reference output for the matte branch. Record tapped and rel
 
 Sulfuric acid is recorded as a separate co-product only when sulfur dioxide is converted to acid inside the declared foreground boundary and the acid leaves the process as a usable product. Record concentration and commercial disposition.
 
+Source basis — kg sulfuric acid at declared concentration per 1,000 kg dry copper matte output.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate acid product mass at measured concentration from product dispatch and inventory-change records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg sulfuric acid at declared concentration per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -215,12 +233,14 @@ Sulfuric acid is recorded as a separate co-product only when sulfur dioxide is c
 
 Record the copper-bearing slag leaving smelting or slag cleaning as a waste flow until it demonstrably meets the site's declared co-product criteria. Internal slag recycle is an internal transfer and is not counted again as an external input or output.
 
+Source basis — kg dry copper slag per 1,000 kg dry copper matte output.
+
 - Selected flow: Copper slag `3b318911-2500-490f-8f56-fea047c8fbea`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate dry external slag from dispatch, weighing, moisture, and stock-change records after subtracting internal recycle
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: kg dry copper slag per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -232,12 +252,14 @@ Record the copper-bearing slag leaving smelting or slag cleaning as a waste flow
 
 Record sulfur dioxide released after the declared gas collection and abatement system. Do not record sulfur routed into recovered sulfuric acid as an emission.
 
+Source basis — kg sulfur dioxide per 1,000 kg dry copper matte output.
+
 - Selected flow: sulfur dioxide to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: calculate post-control release from validated continuous monitoring, stack tests, or a reconciled sulfur balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg sulfur dioxide per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -247,12 +269,14 @@ Record sulfur dioxide released after the declared gas collection and abatement s
 
 Record total particulate matter released after control to the declared air compartment. Add measured size fractions or metal species as separate elementary flows when available; do not treat a PM2.5 UUID as total particulate matter.
 
+Source basis — kg total particulate matter per 1,000 kg dry copper matte output.
+
 - Selected flow: Particulate matter, total, to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: calculate post-control total particulate release from validated stack tests or continuous measurements and operating hours
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg total particulate matter per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -262,12 +286,14 @@ Record total particulate matter released after control to the declared air compa
 
 Record only direct fossil carbon dioxide from in-boundary fuel combustion and carbon-bearing reductants. Upstream electricity and fuel-supply emissions remain in linked supply datasets.
 
+Source basis — kg fossil carbon dioxide per 1,000 kg dry copper matte output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate direct fossil carbon dioxide from metered fuel, declared carbon content, oxidation, and any measured stack reconciliation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg fossil carbon dioxide per 1,000 kg dry copper matte output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_matte_outputs_and_emissions`
@@ -283,12 +309,14 @@ Record only direct fossil carbon dioxide from in-boundary fuel combustion and ca
 
 Record the aqueous pregnant solution that crosses into cementation. Retain solution volume or mass, density, copper concentration, total iron, acidity, sulfate, suspended solids, temperature, source process, and recycle status.
 
+Source basis — kg pregnant leach solution per 1,000 kg dry cement copper output.
+
 - Selected flow: Copper sulfate pregnant leach solution
 - Flow property / unit: Mass / kg
 - Amount rule: calculate solution mass from reconciled flow measurement and density for the cementation reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg pregnant leach solution per 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_inputs_and_energy`
@@ -298,12 +326,14 @@ Record the aqueous pregnant solution that crosses into cementation. Retain solut
 
 Record steel scrap added as the iron cementing material. Retain grade, coating, contamination, total iron, unreacted return, and whether any burden from a prior product system is assigned.
 
+Source basis — kg steel scrap consumed per 1,000 kg dry cement copper output.
+
 - Selected flow: Scrap Steel `6cb5e364-ba39-4009-8b40-a76fdc88bc42`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate net steel scrap consumed from charged, recovered unreacted, and stock-change masses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: kg steel scrap consumed per 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_inputs_and_energy`
@@ -313,12 +343,14 @@ Record steel scrap added as the iron cementing material. Retain grade, coating, 
 
 Record active electricity imported for solution transfer, agitation, precipitation equipment, separation, ventilation, and product handling inside the cementation boundary.
 
+Source basis — kWh per 1,000 kg dry cement copper output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: reconcile imported active electricity, on-site generation, exports, and applicable submeters for the reporting period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kWh per 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_inputs_and_energy`
@@ -336,12 +368,14 @@ Record active electricity imported for solution transfer, agitation, precipitati
 
 Record the separated cement copper product on a dry basis. Retain as-received mass, moisture, copper grade, residual iron, insoluble material, physical state, and release specification.
 
+Source basis — 1,000 kg dry cement copper output.
+
 - Selected flow: Cement copper
 - Flow property / unit: Mass / kg
 - Amount rule: calculate dry cement copper released from measured product mass and representative moisture determination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_outputs_and_releases`
@@ -353,12 +387,14 @@ Record the separated cement copper product on a dry basis. Retain as-received ma
 
 Record the liquid stream leaving cementation after copper precipitation when it crosses to recycle, treatment, discharge, or another process. Record the external transfer only once and disclose its destination.
 
+Source basis — kg spent solution per 1,000 kg dry cement copper output.
+
 - Selected flow: Iron-sulfate-bearing spent copper leach solution
 - Flow property / unit: Mass / kg
 - Amount rule: calculate external spent-solution mass from measured volume, density, recycle, purge, and stock-change records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg spent solution per 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_outputs_and_releases`
@@ -370,12 +406,14 @@ Record the liquid stream leaving cementation after copper precipitation when it 
 
 Record hydrogen released by reaction of excess acidity with iron when the release occurs and crosses the foreground boundary. Do not infer a non-zero quantity without measured or reconciled reaction data.
 
+Source basis — kg hydrogen per 1,000 kg dry cement copper output.
+
 - Selected flow: hydrogen `08a91e70-3ddc-11dd-949c-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate or measure direct hydrogen release from reconciled iron consumption, solution acidity, copper precipitation, and vent data
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: kg hydrogen per 1,000 kg dry cement copper output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cement_outputs_and_releases`
@@ -392,15 +430,17 @@ Record hydrogen released by reaction of excess acidity with iron when the releas
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_matte_material_inputs` | `p_matte_smelting` | copper concentrate and quartz stone inputs | weighbridge, batch, assay, moisture, and inventory records | received mass; returned mass; opening and closing stock; moisture; copper; sulfur; iron; gangue; trace elements; quartz composition | reconcile calibrated weighing and representative laboratory samples to each batch or campaign | kg and mass fraction | each receipt and batch; monthly reconciliation | at least one representative operating year or the full campaign if shorter | all foreground smelting units supplying the declared product | net dry input equals receipts plus opening stock minus returns and closing stock, normalized to dry matte output | scale calibration; sample plan; laboratory method; chain of custody; reconciliation residual |
-| `cp_matte_energy_and_gases` | `p_matte_smelting` | natural gas, industrial oxygen, and electricity | fiscal meter, submeter, invoice, and operating log | gas volume; temperature; pressure; oxygen volume and purity; electricity import; generation; export; downtime; production allocation driver | time-align calibrated meters and invoices with the smelting reporting period | m3 and kWh | continuous or each delivery; monthly reconciliation | same period as product output, covering seasonal and campaign variability | all in-boundary furnaces, gas cleaning, and auxiliaries | net imported quantity minus exports, apportioned only by documented physical drivers, normalized to dry matte output | meter calibration; invoice reconciliation; missing-data log; reference-condition conversion |
-| `cp_matte_outputs_and_emissions` | `p_matte_smelting` | copper matte, sulfuric acid, copper slag, sulfur dioxide, particulate matter, and fossil carbon dioxide | product dispatch, stock, assay, stack-monitoring, stack-test, fuel, and residue records | product and slag mass; moisture; copper; sulfur; iron; acid mass and concentration; stack flow; pollutant concentration; operating hours; fuel carbon; internal recycle | reconcile product and residue balances with validated emissions monitoring after controls | kg, mass fraction, concentration, and gas volume | each batch or dispatch; continuous monitoring where installed; stack tests per permit | same representative year or full campaign as inputs | all product tapping, gas treatment, residue handling, and release points inside the boundary | calculate dry outputs and post-control releases, subtract internal recycle, and normalize to dry matte output | weighing and laboratory QA; CEMS QA; stack-test report; sulfur and carbon balance closure; inventory reconciliation |
-| `cp_cement_inputs_and_energy` | `p_cement_copper_production` | pregnant solution, steel scrap, and electricity | flowmeter, tank, assay, weighbridge, stock, meter, and invoice records | solution volume and density; copper; iron; acidity; sulfate; suspended solids; temperature; scrap charge and return; scrap iron content and coating; electricity import, generation, and export | time-align calibrated solution, mass, assay, and electricity records with cementation batches | kg, m3, mass concentration, mass fraction, and kWh | each batch or continuous flow; monthly reconciliation | at least one representative operating year or full campaign if shorter | all cementation, separation, ventilation, and product-handling units inside the boundary | calculate net solution, scrap, and electricity inputs and normalize to dry cement copper output | meter and scale calibration; sampling plan; laboratory QA; invoice reconciliation; reaction-balance residual |
-| `cp_cement_outputs_and_releases` | `p_cement_copper_production` | cement copper, spent solution, and hydrogen | product mass, moisture, assay, solution-flow, tank, vent, and reaction-balance records | product mass; moisture; copper; iron; insolubles; spent-solution volume and density; copper; ferrous and ferric iron; acidity; sulfate; recycle and purge; hydrogen measurement or calculation inputs | reconcile dry product, solution, copper, iron, and vent balances for each batch or reporting period | kg, m3, mass concentration, and mass fraction | each batch or continuous flow; monthly reconciliation | same period as cementation inputs | all separation, recycle, purge, product-conditioning, and vent points inside the boundary | calculate external outputs after subtracting internal recycle and normalize to dry cement copper output | scale and flowmeter calibration; representative moisture sample; laboratory QA; copper and iron balance closure; vent method documentation |
+| `cp_matte_material_inputs` | `p_matte_smelting` | copper concentrate and quartz stone inputs | weighbridge, batch, assay, moisture, and inventory records | received mass; returned mass; opening and closing stock; moisture; copper; sulfur; iron; gangue; trace elements; quartz composition | reconcile calibrated weighing and representative laboratory samples to each batch or campaign. net dry input equals receipts plus opening stock minus returns and closing stock, normalized to dry matte output | kg and mass fraction | each receipt and batch; monthly reconciliation | at least one representative operating year or the full campaign if shorter | all foreground smelting units supplying the declared product | per 1000 kg reference flow | scale calibration; sample plan; laboratory method; chain of custody; reconciliation residual |
+| `cp_matte_energy_and_gases` | `p_matte_smelting` | natural gas, industrial oxygen, and electricity | fiscal meter, submeter, invoice, and operating log | gas volume; temperature; pressure; oxygen volume and purity; electricity import; generation; export; downtime; production allocation driver | time-align calibrated meters and invoices with the smelting reporting period. net imported quantity minus exports, apportioned only by documented physical drivers, normalized to dry matte output | m3 and kWh | continuous or each delivery; monthly reconciliation | same period as product output, covering seasonal and campaign variability | all in-boundary furnaces, gas cleaning, and auxiliaries | per 1000 kg reference flow | meter calibration; invoice reconciliation; missing-data log; reference-condition conversion |
+| `cp_matte_outputs_and_emissions` | `p_matte_smelting` | copper matte, sulfuric acid, copper slag, sulfur dioxide, particulate matter, and fossil carbon dioxide | product dispatch, stock, assay, stack-monitoring, stack-test, fuel, and residue records | product and slag mass; moisture; copper; sulfur; iron; acid mass and concentration; stack flow; pollutant concentration; operating hours; fuel carbon; internal recycle | reconcile product and residue balances with validated emissions monitoring after controls. calculate dry outputs and post-control releases, subtract internal recycle, and normalize to dry matte output | kg, mass fraction, concentration, and gas volume | each batch or dispatch; continuous monitoring where installed; stack tests per permit | same representative year or full campaign as inputs | all product tapping, gas treatment, residue handling, and release points inside the boundary | per 1000 kg reference flow | weighing and laboratory QA; CEMS QA; stack-test report; sulfur and carbon balance closure; inventory reconciliation |
+| `cp_cement_inputs_and_energy` | `p_cement_copper_production` | pregnant solution, steel scrap, and electricity | flowmeter, tank, assay, weighbridge, stock, meter, and invoice records | solution volume and density; copper; iron; acidity; sulfate; suspended solids; temperature; scrap charge and return; scrap iron content and coating; electricity import, generation, and export | time-align calibrated solution, mass, assay, and electricity records with cementation batches. calculate net solution, scrap, and electricity inputs and normalize to dry cement copper output | kg, m3, mass concentration, mass fraction, and kWh | each batch or continuous flow; monthly reconciliation | at least one representative operating year or full campaign if shorter | all cementation, separation, ventilation, and product-handling units inside the boundary | per 1000 kg reference flow | meter and scale calibration; sampling plan; laboratory QA; invoice reconciliation; reaction-balance residual |
+| `cp_cement_outputs_and_releases` | `p_cement_copper_production` | cement copper, spent solution, and hydrogen | product mass, moisture, assay, solution-flow, tank, vent, and reaction-balance records | product mass; moisture; copper; iron; insolubles; spent-solution volume and density; copper; ferrous and ferric iron; acidity; sulfate; recycle and purge; hydrogen measurement or calculation inputs | reconcile dry product, solution, copper, iron, and vent balances for each batch or reporting period. calculate external outputs after subtracting internal recycle and normalize to dry cement copper output | kg, m3, mass concentration, and mass fraction | each batch or continuous flow; monthly reconciliation | same period as cementation inputs | all separation, recycle, purge, product-conditioning, and vent points inside the boundary | per 1000 kg reference flow | scale and flowmeter calibration; representative moisture sample; laboratory QA; copper and iron balance closure; vent method documentation |
 
 ### Calculation Rules
 
@@ -412,6 +452,7 @@ Record hydrogen released by reaction of excess acidity with iron when the releas
 | `calc_matte_sulfur_balance` | Matte branch | Reconcile sulfur in concentrate and other inputs with sulfur in matte, slag, recovered acid, direct sulfur emissions, and other measured sulfur outputs; investigate and disclose the residual. | dry masses; sulfur assays; acid concentration; monitored emissions | sulfur-balance closure and normalized sulfur-bearing outputs | `us-epa-ap42-primary-copper-smelting-1995` |
 | `calc_cementation_balance` | Cement copper branch | Reconcile copper and iron across pregnant solution, steel scrap, cement copper, unreacted steel, spent solution, residues, and releases using the reaction Fe + CuSO4 → Cu + FeSO4 as a stoichiometric QA relationship, not as a substitute for foreground measurements. | solution flows and assays; scrap and product masses and assays; spent-solution composition | copper-balance closure; iron-balance closure; QA residual | `us-bureau-mines-copper-materials-survey-1965` |
 | `calc_stack_release` | Direct stack emissions | pollutant mass = validated post-control pollutant concentration × compatible dry or wet gas volume, with moisture, oxygen-reference, temperature, and pressure corrections documented as applicable | concentration; stack gas flow; operating time; correction parameters | kg pollutant released | `us-epa-ap42-primary-copper-smelting-1995` |
+| `calc_route_output` | Reference quantity and route selection | Select reference_product_copper_matte for copper matte or cement_copper_product for cement copper on the declared mass basis. Keep their composition corrections separate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

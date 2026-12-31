@@ -33,11 +33,11 @@ The PCR excludes seamless tube, circular welded tube, open-seam or riveted tube,
 | How much | 1 kg of accepted product |
 | How well | conforms to the declared grade or specification, section geometry, dimensions and tolerances, seam-weld method and acceptance criteria, surface and heat-treatment state |
 | How long or cycle | one production batch at the manufacturer's gate; no service life is represented |
-| reference_flow_link | `5b36ddd4-adb1-41da-9456-33e69e0f141c` |
+| reference_flow_link | `reference_welded_non_circular_steel_tube` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tubes and pipes, of non-circular cross-section, welded, of steel `5b36ddd4-adb1-41da-9456-33e69e0f141c` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes seamless tube, circular welded tube, open-seam or riveted tube,
 | Required qualifiers | steel grade and alloy family; section shape and dimensions; wall thickness; product specification; direct-forming or continuous-forming route; weld technology; weld acceptance basis; heat-treatment state; coating and residual-oil state; accepted-product mass basis; manufacturing geography; data period; manufacturer's gate |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `5b36ddd4-adb1-41da-9456-33e69e0f141c`
 
 ## 4. Measurement and Unit Rules
 
@@ -102,7 +104,7 @@ Purchased hot-rolled non-alloy steel coil is the declared representative steel f
 - Amount rule: measured received mass consumed, adjusted for verified stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coil_receiving`
@@ -117,7 +119,7 @@ Record the electricity delivered to coil handling and slitting equipment. Keep v
 - Amount rule: submetered consumption or documented allocation from a calibrated shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slitting_electricity`
@@ -140,7 +142,7 @@ Record the batch-specific internal steel strip leaving slitting. This internal t
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slit_strip_transfer`
@@ -157,7 +159,7 @@ Record edge trim and rejected strip that leaves this process as manufacturing sc
 - Amount rule: measured scrap mass by destination, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_edge_trim_scrap`
@@ -180,7 +182,7 @@ Record the internal steel strip entering the forming line with the same batch id
 - Amount rule: measured transferred mass reconciled to `slit_steel_strip_output`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_strip_transfer`
@@ -195,7 +197,7 @@ Record electricity delivered to roll-forming, induction or resistance welding, w
 - Amount rule: submetered consumption or documented allocation from a calibrated shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_forming_welding_electricity`
@@ -210,7 +212,7 @@ Record only new process water crossing the site boundary into the welding coolin
 - Amount rule: measured make-up water supplied to the cooling loop
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welding_cooling_water`
@@ -233,7 +235,7 @@ Record the internal as-welded tube after longitudinal seam closure and any in-li
 - Amount rule: measured transferred mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_welded_tube_transfer`
@@ -250,7 +252,7 @@ Record externally removed weld flash and related ferrous trim as manufacturing s
 - Amount rule: measured collected weld-flash scrap mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weld_flash_scrap`
@@ -265,7 +267,7 @@ Record the measured aqueous waste stream discharged from forming and welding equ
 - Amount rule: measured discharged mass after subtracting documented recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metalworking_wastewater`
@@ -288,7 +290,7 @@ Record the internal as-welded tube entering the final manufacturing stage with t
 - Amount rule: measured transferred mass reconciled to `welded_non_circular_tube_intermediate_output`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_tube_transfer`
@@ -303,7 +305,7 @@ Record electricity delivered to sizing, straightening, cut-to-length, inspection
 - Amount rule: submetered consumption or documented allocation from a calibrated shared meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_electricity`
@@ -318,7 +320,7 @@ Record this input only when post-production heat treatment is part of the declar
 - Amount rule: metered natural-gas volume at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted heat-treated welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_natural_gas`
@@ -336,12 +338,14 @@ Record this input only when post-production heat treatment is part of the declar
 
 Record only tube accepted against the declared grade, geometry, dimensions, weld acceptance basis, surface state, and heat-treatment state. This row realizes the PCR reference flow.
 
+Output measurement — measured accepted product mass.
+
 - Selected flow: Tubes and pipes, of non-circular cross-section, welded, of steel `5b36ddd4-adb1-41da-9456-33e69e0f141c`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted product mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_accepted_product_mass`
@@ -358,7 +362,7 @@ Record cut-off ends and rejected tube that leave the foreground system as manufa
 - Amount rule: measured scrap mass by destination, net of documented internal return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cutoff_reject_scrap`
@@ -375,7 +379,7 @@ Record direct fossil carbon dioxide released to air only when the natural-gas he
 - Amount rule: stack measurement or calculation from collected fuel volume, verified gas composition or carbon content, oxidation basis, and declared reference conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted heat-treated welded non-circular steel tube
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_fossil_co2`
@@ -392,26 +396,28 @@ Record direct fossil carbon dioxide released to air only when the natural-gas he
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coil_receiving` | coil_preparation_and_slitting | hot-rolled steel coil feedstock | receiving and stock record | coil id; supplier; grade; width; thickness; gross mass; tare; receipt date; opening and closing stock | calibrated weighbridge or coil scale plus inventory reconciliation | kg | per coil and reporting period | representative continuous production period covering declared seasonal and operating variability | all coil inputs to the declared line and site | consumed mass = receipts + opening stock - closing stock - documented returns; normalize to accepted product | calibration, supplier certificate, weigh ticket, and stock reconciliation |
-| `cp_slitting_electricity` | coil_preparation_and_slitting | slitting electricity | electricity meter record | meter id; start and end reading; kWh; voltage; supplier or source; allocation driver; timestamps | dedicated submeter or calibrated shared meter | kWh and MJ | continuous reading aggregated monthly | same period as product output | coil handling and slitting equipment at the declared site | subtract idle or unrelated loads where documented; convert kWh to MJ and normalize to accepted product | meter calibration, interval export, and allocation worksheet |
-| `cp_slit_strip_transfer` | coil_preparation_and_slitting | slit strip transfer | internal batch transfer record | batch id; grade; width; thickness; mass; timestamp; destination line | calibrated scale or mass-balance transfer ticket | kg | per batch | same period as product output | transfer from slitting to forming | sum verified transfers and reconcile with coil input, scrap, and stock change | scale calibration and matched transfer tickets |
-| `cp_edge_trim_scrap` | coil_preparation_and_slitting | edge-trim scrap | scrap weigh ticket | container id; scrap description; mass; destination; internal return flag; date | calibrated scale and destination record | kg | per container or shipment | same period as product output | slitting operation | sum only net boundary-crossing scrap by destination and normalize to accepted product | scale calibration, weigh tickets, and buyer or treatment record |
-| `cp_forming_strip_transfer` | cold_forming_and_welding | slit strip input | internal batch receipt | batch id; grade; width; thickness; mass; timestamp; source process | matched internal transfer ticket | kg | per batch | same period as product output | forming line receipt point | reconcile one-to-one or by controlled batch aggregation with `cp_slit_strip_transfer` | matched source and receipt tickets |
-| `cp_forming_welding_electricity` | cold_forming_and_welding | forming and welding electricity | electricity meter record | meter id; readings; kWh; voltage; weld technology; operating hours; allocation driver; timestamps | dedicated submeter or calibrated shared meter | kWh and MJ | continuous reading aggregated monthly | same period as product output | forming, welding, weld-flash removal, and associated controls | allocate only documented shared loads; convert kWh to MJ and normalize to accepted product | meter calibration, interval export, and line log |
-| `cp_welding_cooling_water` | cold_forming_and_welding | welding cooling make-up water | water meter record | meter id; readings; water source; make-up volume or mass; purge; recirculation status; timestamps | dedicated meter or reconciled tank record | kg, with original m3 retained when metered by volume | per reading aggregated monthly | same period as product output | welding cooling loop | count new boundary-crossing make-up water only; document density conversion and normalize to accepted product | meter calibration, water invoice, and loop balance |
-| `cp_welded_tube_transfer` | cold_forming_and_welding | as-welded tube transfer | internal batch transfer record | batch id; section; grade; wall thickness; weld technology; mass; timestamp | calibrated scale or reconciled mass-balance ticket | kg | per batch | same period as product output | transfer from welding to final sizing and finishing | sum transfers and reconcile with strip input, weld-flash scrap, wastewater solids where material, and stock change | scale calibration and matched transfer tickets |
-| `cp_weld_flash_scrap` | cold_forming_and_welding | weld-flash scrap | scrap weigh ticket | container id; mass; grade; destination; date | calibrated scale and destination record | kg | per container or shipment | same period as product output | weld-flash removal point | sum net boundary-crossing scrap by destination and normalize to accepted product | scale calibration, weigh tickets, and destination record |
-| `cp_metalworking_wastewater` | cold_forming_and_welding | metalworking wastewater | discharge and treatment record | stream id; mass or volume; density basis; source equipment; treatment state; oil and suspended-solids characterization; destination; date | dedicated meter or calibrated tank level with representative sampling | kg, with original m3 retained when metered by volume | per discharge aggregated monthly | same period as product output | forming and welding wastewater only | subtract documented recirculation; keep incompatible streams separate; normalize discharged mass to accepted product | meter calibration, sampling report, discharge log, and treatment receipt |
-| `cp_finishing_tube_transfer` | sizing_finishing_and_inspection | as-welded tube input | internal batch receipt | batch id; section; grade; wall thickness; heat-treatment requirement; mass; timestamp | matched internal transfer ticket | kg | per batch | same period as product output | final manufacturing stage receipt point | reconcile with `cp_welded_tube_transfer` and documented stock change | matched source and receipt tickets |
-| `cp_finishing_electricity` | sizing_finishing_and_inspection | sizing, cutting, and inspection electricity | electricity meter record | meter id; readings; kWh; voltage; equipment scope; operating hours; allocation driver; timestamps | dedicated submeter or calibrated shared meter | kWh and MJ | continuous reading aggregated monthly | same period as product output | sizing, straightening, cutting, inspection, and handling equipment | allocate only documented shared loads; convert kWh to MJ and normalize to accepted product | meter calibration, interval export, and equipment log |
-| `cp_heat_treatment_natural_gas` | sizing_finishing_and_inspection | direct-fired heat-treatment natural gas | fuel meter and furnace campaign record | meter id; volume; temperature; pressure; dry or wet basis; gas composition or calorific record; furnace id; product batch; timestamps | calibrated gas meter linked to heat-treatment campaigns | m3 | per campaign and reporting period | same period as heat-treated product output | direct-fired post-production heat treatment included in sale state | allocate campaign fuel by measured furnace load or another documented causal driver and normalize to accepted heat-treated product | meter calibration, gas invoice, gas-quality record, and furnace log |
+| `cp_coil_receiving` | coil_preparation_and_slitting | hot-rolled steel coil feedstock | receiving and stock record | coil id; supplier; grade; width; thickness; gross mass; tare; receipt date; opening and closing stock | calibrated weighbridge or coil scale plus inventory reconciliation. consumed mass = receipts + opening stock - closing stock - documented returns; normalize to accepted product | kg | per coil and reporting period | representative continuous production period covering declared seasonal and operating variability | all coil inputs to the declared line and site | per 1 kg reference flow | calibration, supplier certificate, weigh ticket, and stock reconciliation |
+| `cp_slitting_electricity` | coil_preparation_and_slitting | slitting electricity | electricity meter record | meter id; start and end reading; kWh; voltage; supplier or source; allocation driver; timestamps | dedicated submeter or calibrated shared meter. subtract idle or unrelated loads where documented; convert kWh to MJ and normalize to accepted product | kWh and MJ | continuous reading aggregated monthly | same period as product output | coil handling and slitting equipment at the declared site | per 1 kg reference flow | meter calibration, interval export, and allocation worksheet |
+| `cp_slit_strip_transfer` | coil_preparation_and_slitting | slit strip transfer | internal batch transfer record | batch id; grade; width; thickness; mass; timestamp; destination line | calibrated scale or mass-balance transfer ticket. sum verified transfers and reconcile with coil input, scrap, and stock change | kg | per batch | same period as product output | transfer from slitting to forming | per 1 kg reference flow | scale calibration and matched transfer tickets |
+| `cp_edge_trim_scrap` | coil_preparation_and_slitting | edge-trim scrap | scrap weigh ticket | container id; scrap description; mass; destination; internal return flag; date | calibrated scale and destination record. sum only net boundary-crossing scrap by destination and normalize to accepted product | kg | per container or shipment | same period as product output | slitting operation | per 1 kg reference flow | scale calibration, weigh tickets, and buyer or treatment record |
+| `cp_forming_strip_transfer` | cold_forming_and_welding | slit strip input | internal batch receipt | batch id; grade; width; thickness; mass; timestamp; source process | matched internal transfer ticket. reconcile one-to-one or by controlled batch aggregation with `cp_slit_strip_transfer` | kg | per batch | same period as product output | forming line receipt point | per 1 kg reference flow | matched source and receipt tickets |
+| `cp_forming_welding_electricity` | cold_forming_and_welding | forming and welding electricity | electricity meter record | meter id; readings; kWh; voltage; weld technology; operating hours; allocation driver; timestamps | dedicated submeter or calibrated shared meter. allocate only documented shared loads; convert kWh to MJ and normalize to accepted product | kWh and MJ | continuous reading aggregated monthly | same period as product output | forming, welding, weld-flash removal, and associated controls | per 1 kg reference flow | meter calibration, interval export, and line log |
+| `cp_welding_cooling_water` | cold_forming_and_welding | welding cooling make-up water | water meter record | meter id; readings; water source; make-up volume or mass; purge; recirculation status; timestamps | dedicated meter or reconciled tank record. count new boundary-crossing make-up water only; document density conversion and normalize to accepted product | kg, with original m3 retained when metered by volume | per reading aggregated monthly | same period as product output | welding cooling loop | per 1 kg reference flow | meter calibration, water invoice, and loop balance |
+| `cp_welded_tube_transfer` | cold_forming_and_welding | as-welded tube transfer | internal batch transfer record | batch id; section; grade; wall thickness; weld technology; mass; timestamp | calibrated scale or reconciled mass-balance ticket. sum transfers and reconcile with strip input, weld-flash scrap, wastewater solids where material, and stock change | kg | per batch | same period as product output | transfer from welding to final sizing and finishing | per 1 kg reference flow | scale calibration and matched transfer tickets |
+| `cp_weld_flash_scrap` | cold_forming_and_welding | weld-flash scrap | scrap weigh ticket | container id; mass; grade; destination; date | calibrated scale and destination record. sum net boundary-crossing scrap by destination and normalize to accepted product | kg | per container or shipment | same period as product output | weld-flash removal point | per 1 kg reference flow | scale calibration, weigh tickets, and destination record |
+| `cp_metalworking_wastewater` | cold_forming_and_welding | metalworking wastewater | discharge and treatment record | stream id; mass or volume; density basis; source equipment; treatment state; oil and suspended-solids characterization; destination; date | dedicated meter or calibrated tank level with representative sampling. subtract documented recirculation; keep incompatible streams separate; normalize discharged mass to accepted product | kg, with original m3 retained when metered by volume | per discharge aggregated monthly | same period as product output | forming and welding wastewater only | per 1 kg reference flow | meter calibration, sampling report, discharge log, and treatment receipt |
+| `cp_finishing_tube_transfer` | sizing_finishing_and_inspection | as-welded tube input | internal batch receipt | batch id; section; grade; wall thickness; heat-treatment requirement; mass; timestamp | matched internal transfer ticket. reconcile with `cp_welded_tube_transfer` and documented stock change | kg | per batch | same period as product output | final manufacturing stage receipt point | per 1 kg reference flow | matched source and receipt tickets |
+| `cp_finishing_electricity` | sizing_finishing_and_inspection | sizing, cutting, and inspection electricity | electricity meter record | meter id; readings; kWh; voltage; equipment scope; operating hours; allocation driver; timestamps | dedicated submeter or calibrated shared meter. allocate only documented shared loads; convert kWh to MJ and normalize to accepted product | kWh and MJ | continuous reading aggregated monthly | same period as product output | sizing, straightening, cutting, inspection, and handling equipment | per 1 kg reference flow | meter calibration, interval export, and equipment log |
+| `cp_heat_treatment_natural_gas` | sizing_finishing_and_inspection | direct-fired heat-treatment natural gas | fuel meter and furnace campaign record | meter id; volume; temperature; pressure; dry or wet basis; gas composition or calorific record; furnace id; product batch; timestamps | calibrated gas meter linked to heat-treatment campaigns. allocate campaign fuel by measured furnace load or another documented causal driver and normalize to accepted heat-treated product | m3 | per campaign and reporting period | same period as heat-treated product output | direct-fired post-production heat treatment included in sale state | per 1 kg reference flow | meter calibration, gas invoice, gas-quality record, and furnace log |
 | `cp_accepted_product_mass` | sizing_finishing_and_inspection | accepted reference product | production and quality-release record | batch id; product flow id; grade; section; dimensions; weld method; heat-treatment state; coating state; accepted mass; rejection mass; release date | calibrated final scale linked to quality release | kg | per accepted batch | same period as all inventory records | all accepted reference product at the declared site gate | sum only quality-released mass in the declared sale state and use it as normalization denominator | scale calibration, inspection record, and certificate of conformity |
-| `cp_cutoff_reject_scrap` | sizing_finishing_and_inspection | cut-off and rejected-tube scrap | scrap weigh ticket and rejection record | container or batch id; reason; mass; destination; internal return flag; date | calibrated scale linked to rejection record | kg | per container, batch, or shipment | same period as product output | final sizing, cutting, and inspection | sum only net boundary-crossing scrap by destination and normalize to accepted product | scale calibration, rejection log, weigh ticket, and destination record |
-| `cp_direct_fossil_co2` | sizing_finishing_and_inspection | fossil carbon dioxide from direct-fired heat treatment | stack record or fuel-carbon calculation record | linked gas volume; reference conditions; gas composition or carbon content; oxidation basis; stack concentration and flow when measured; campaign id | calibrated stack measurement or documented carbon-balance calculation from `cp_heat_treatment_natural_gas` | kg CO2 | per monitored campaign or calculation period | same period as direct-fired heat-treated output | direct furnace stack only | calculate or aggregate direct fossil CO2, exclude upstream fuel and electricity emissions, and normalize to accepted heat-treated product | analyzer calibration or fuel-quality certificate, formula worksheet, and campaign link |
+| `cp_cutoff_reject_scrap` | sizing_finishing_and_inspection | cut-off and rejected-tube scrap | scrap weigh ticket and rejection record | container or batch id; reason; mass; destination; internal return flag; date | calibrated scale linked to rejection record. sum only net boundary-crossing scrap by destination and normalize to accepted product | kg | per container, batch, or shipment | same period as product output | final sizing, cutting, and inspection | per 1 kg reference flow | scale calibration, rejection log, weigh ticket, and destination record |
+| `cp_direct_fossil_co2` | sizing_finishing_and_inspection | fossil carbon dioxide from direct-fired heat treatment | stack record or fuel-carbon calculation record | linked gas volume; reference conditions; gas composition or carbon content; oxidation basis; stack concentration and flow when measured; campaign id | calibrated stack measurement or documented carbon-balance calculation from `cp_heat_treatment_natural_gas`. calculate or aggregate direct fossil CO2, exclude upstream fuel and electricity emissions, and normalize to accepted heat-treated product | kg CO2 | per monitored campaign or calculation period | same period as direct-fired heat-treated output | direct furnace stack only | per 1 kg reference flow | analyzer calibration or fuel-quality certificate, formula worksheet, and campaign link |
 
 ### Calculation Rules
 

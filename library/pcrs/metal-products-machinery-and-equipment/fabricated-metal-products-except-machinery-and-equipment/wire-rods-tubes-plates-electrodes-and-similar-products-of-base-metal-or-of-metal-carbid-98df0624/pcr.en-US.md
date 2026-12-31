@@ -33,11 +33,11 @@ The PCR excludes uncoated solid welding wire, separately marketed granular weldi
 | How much | 1 kg net mass of finished consumable, excluding separable packaging |
 | How well | Meets the declared product specification for composition, coating or fill ratio, dimensions, moisture condition, winding or piece format, and intended process/application |
 | How long or cycle | One as-delivered quantity at the manufacturing gate; no service-life or use-cycle normalization |
-| reference_flow_link | The single reference product output `reference_product_output`, normalized to 1 kg net saleable product |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net finished product |
+| Reference amount | 1 |
 | Reference product flow | Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ The PCR excludes uncoated solid welding wire, separately marketed granular weldi
 | Required qualifiers | exact covered product form; welding, brazing, soldering, deposition or spraying application; applicable product standard and classification; sheath/core/coating composition; declared hazardous constituents; coating or fill ratio; diameter and dimensional tolerance; moisture condition; seam type and heat treatment where applicable; spool, coil, drum, bundle or box format; net mass; manufacturing site and geography; production period; supplier-gate state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package. The selected TianGong flow is the exact representative flux-cored-wire identity, not a claim that every covered coated electrode, rod, tube or plate has the same product identity; a different covered form requires its own exact product flow before publication.
+
+Product and gate — The single reference product output `reference_product_output`, normalized to 1 kg net saleable product
+
+Quantity basis — 1 kg net finished product
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +107,7 @@ Record purchased low-carbon hot-rolled or cold-rolled strip when it is formed in
 - Amount rule: weigh strip issued to the applicable cored-wire batch, net of documented return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -118,7 +122,7 @@ Record purchased or internally redrawn low-carbon steel wire used as the core of
 - Amount rule: weigh core wire issued to the covered-electrode or coated-rod batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -133,7 +137,7 @@ Record rutile (titanium dioxide mineral) powder only when it is an ingredient in
 - Amount rule: weigh dry rutile charged to the formulation batch, adjusted for measured carryover returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -148,7 +152,7 @@ Record ferromanganese powder only when it is a deoxidizer or alloying ingredient
 - Amount rule: weigh ferromanganese charged to the formulation batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -163,7 +167,7 @@ Record the sodium silicate solution added as binder only for wet-mixed coatings 
 - Amount rule: weigh solution charged to the wet-mix or agglomeration batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -178,7 +182,7 @@ Record purchased WC/Co agglomerates only for the declared thermal-spray cored-wi
 - Amount rule: weigh WC/Co agglomerates charged to the thermal-spray cored-product batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -193,7 +197,7 @@ Record Ni-Cr-Mo alloy strip only when it forms the sheath of the declared therma
 - Amount rule: weigh alloy strip issued to the thermal-spray cored-wire batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -208,7 +212,7 @@ Record water crossing the site boundary for wet mixing, binder dilution, wire cl
 - Amount rule: use calibrated submeter or reconciled batch make-up and rinse-water records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -223,7 +227,7 @@ Record purchased electricity used for wire drawing and cutting, powder sieving, 
 - Amount rule: meter preparation equipment or allocate a reconciled line meter using documented operating records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -248,7 +252,7 @@ Record the chemically identified off-spec rutile-based formulation that leaves t
 - Amount rule: weigh quarantined formulation dispatched as waste and state its management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -265,7 +269,7 @@ Record particulate matter released across the site boundary from weighing, sievi
 - Amount rule: use stack or exhaust measurements and control-device operating records; do not include captured dust dispatched as waste
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -286,7 +290,7 @@ Record purchased electricity used by extrusion, forming rolls, powder filling, s
 - Amount rule: use line or equipment meters reconciled to production and downtime records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -301,7 +305,7 @@ Record gaseous natural gas only when burned within the foreground for drying, ba
 - Amount rule: use supplier or submeter volume at declared reference conditions, reconciled to the applicable line and period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -326,7 +330,7 @@ Record separately collected low-carbon steel edge trim, wire ends and rejected u
 - Amount rule: weigh dispatched low-carbon steel scrap by production route and batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -341,7 +345,7 @@ Record acid pickling wastewater only when pickling and rinsing are within the fo
 - Amount rule: use effluent meter, tank dispatch mass or a reconciled water balance for the pickling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -358,7 +362,7 @@ Record only direct foreground fossil carbon dioxide released to air from on-site
 - Amount rule: use site emissions measurements or an audited fuel-carbon record allocated to the forming process; disclose method and oxidation treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emissions`
@@ -379,7 +383,7 @@ Record purchased electricity for final sizing, surface finishing, winding or cut
 - Amount rule: use equipment or line meter records reconciled to released production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metered_energy`
@@ -394,7 +398,7 @@ Record corrugated fibreboard boxes only when they cross the system boundary with
 - Amount rule: derive box mass from verified packaging specifications and packed-unit counts, checked against purchase records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg quality-released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -412,12 +416,14 @@ Record corrugated fibreboard boxes only when they cross the system boundary with
 
 Record the net mass of quality-released flux-cored wire. Other covered product forms must use an exact, audited TianGong product flow rather than silently reusing this representative identity.
 
+Output measurement — measured net released product mass, normalized to exactly 1 kg reference product.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net released product mass, normalized to exactly 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg quality-released representative product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -438,14 +444,16 @@ Record the net mass of quality-released flux-cored wire. Other covered product f
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_balance` | `feedstock_preparation`, `finishing_packaging` | material issues, packaging and released product | batch issue, recipe, purchase and quality-release records | product code; batch id; flow identity; supplier; lot; gross issue; return to stock; concentration; package specification; released net mass; rejected mass | calibrated scales and controlled recipe/ERP records reconciled to physical inventory | kg | each batch, summarized monthly | representative continuous 12-month period or documented campaign | all foreground lines and storage transfers at the declared site | sum net issues and released masses by product and route; normalize each to released product mass | scale calibration, lot traceability, inventory reconciliation and release certificate |
-| `cp_metered_energy` | `feedstock_preparation`, `product_forming`, `finishing_packaging` | electricity and natural gas | submeter, supplier invoice and equipment operating log | meter id; opening and closing reading; unit; reference conditions for gas; line; product; operating and downtime hours; allocation driver | calibrated meters with invoice reconciliation | kWh and m3 | continuous or each billing period, reconciled monthly | same representative period as production | all in-boundary preparation, forming, treatment, finishing and control equipment | subtract excluded loads; allocate only residual shared use by documented causal driver; normalize to released mass | meter calibration, invoice reconciliation and operating log |
-| `cp_water_balance` | `feedstock_preparation`, `product_forming` | process water and pickling wastewater | water meter, bath make-up, discharge meter and tank dispatch record | meter id; water source; bath id; acid identity; make-up; rinse use; reuse; discharge; density; dissolved-metal analysis; destination | calibrated meters or weighed tanks reconciled through a site water balance | kg and retained m3 | each batch or continuous, reconciled monthly | same representative period as production | all wet mixing, cleaning, pickling, rinsing and treatment within the site boundary | count external make-up once; separate reuse; reconcile input, evaporation, product moisture, wastewater and stock change | meter calibration, laboratory analysis and treatment/dispatch record |
-| `cp_waste_and_emissions` | `feedstock_preparation`, `product_forming` | solid waste and direct air emissions | waste weigh ticket, stack test, continuous monitor, control-device and emissions record | flow identity; composition; mass; size fraction; compartment; measurement point; control efficiency; destination; reporting period | calibrated waste scales and legally or technically accepted emission measurements or audited site emissions records | kg | each dispatch and each required monitoring period | same representative period as production | all declared foreground emission points and waste dispatches | exclude internal returns; aggregate by atomic flow, route and destination; normalize to released mass | weigh ticket, chain of custody, sampling plan, laboratory report and monitor QA/QC |
+| `cp_batch_mass_balance` | `feedstock_preparation`, `finishing_packaging` | material issues, packaging and released product | batch issue, recipe, purchase and quality-release records | product code; batch id; flow identity; supplier; lot; gross issue; return to stock; concentration; package specification; released net mass; rejected mass | calibrated scales and controlled recipe/ERP records reconciled to physical inventory. sum net issues and released masses by product and route; normalize each to released product mass | kg | each batch, summarized monthly | representative continuous 12-month period or documented campaign | all foreground lines and storage transfers at the declared site | per 1 kg reference flow | scale calibration, lot traceability, inventory reconciliation and release certificate |
+| `cp_metered_energy` | `feedstock_preparation`, `product_forming`, `finishing_packaging` | electricity and natural gas | submeter, supplier invoice and equipment operating log | meter id; opening and closing reading; unit; reference conditions for gas; line; product; operating and downtime hours; allocation driver | calibrated meters with invoice reconciliation. subtract excluded loads; allocate only residual shared use by documented causal driver; normalize to released mass | kWh and m3 | continuous or each billing period, reconciled monthly | same representative period as production | all in-boundary preparation, forming, treatment, finishing and control equipment | per 1 kg reference flow | meter calibration, invoice reconciliation and operating log |
+| `cp_water_balance` | `feedstock_preparation`, `product_forming` | process water and pickling wastewater | water meter, bath make-up, discharge meter and tank dispatch record | meter id; water source; bath id; acid identity; make-up; rinse use; reuse; discharge; density; dissolved-metal analysis; destination | calibrated meters or weighed tanks reconciled through a site water balance. count external make-up once; separate reuse; reconcile input, evaporation, product moisture, wastewater and stock change | kg and retained m3 | each batch or continuous, reconciled monthly | same representative period as production | all wet mixing, cleaning, pickling, rinsing and treatment within the site boundary | per 1 kg reference flow | meter calibration, laboratory analysis and treatment/dispatch record |
+| `cp_waste_and_emissions` | `feedstock_preparation`, `product_forming` | solid waste and direct air emissions | waste weigh ticket, stack test, continuous monitor, control-device and emissions record | flow identity; composition; mass; size fraction; compartment; measurement point; control efficiency; destination; reporting period | calibrated waste scales and legally or technically accepted emission measurements or audited site emissions records. exclude internal returns; aggregate by atomic flow, route and destination; normalize to released mass | kg | each dispatch and each required monitoring period | same representative period as production | all declared foreground emission points and waste dispatches | per 1 kg reference flow | weigh ticket, chain of custody, sampling plan, laboratory report and monitor QA/QC |
 
 ### Calculation Rules
 

@@ -33,11 +33,11 @@ The category is intentionally heterogeneous. A complete apparatus may be fixed, 
 | How much | 1,000 kg of finished apparatus. |
 | How well | The equipment configuration declares the radiation source or generator, detector, high-voltage power supply, integral shielding, frame or gantry, cooling system, controls, workload scenario, and delivery boundary, and has passed the manufacturer's applicable calibration and safety acceptance. |
 | How long or cycle | One completed production batch normalized to the reference amount. If use, maintenance, or end-of-life is included, the declared service life and workload scenario also apply. |
-| reference_flow_link | Production mix at plant for CPC 48110 apparatus, UUID `f2980f85-95d2-48e8-9b72-8c0f38650d2f`, version 01.01.000, verified with state_code 100. |
+| reference_flow_link | `reference_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Apparatus based on the use of X-rays or of alpha, beta or gamma radiations; production mix, at plant `f2980f85-95d2-48e8-9b72-8c0f38650d2f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The category is intentionally heterogeneous. A complete apparatus may be fixed, 
 | Required qualifiers | `radiation_basis`; `application`; `equipment_configuration`; `fixed_or_mobile`; `generator_or_sealed_source`; `detector_technology`; `high_voltage_power_supply`; `shielding_scope`; `frame_or_gantry_scope`; `cooling_system`; `workload_scenario`; `delivery_boundary`; `geography`; `reference_year` |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Production mix at plant for CPC 48110 apparatus, UUID `f2980f85-95d2-48e8-9b72-8c0f38650d2f`, version 01.01.000, verified with state_code 100.
 
 ## 4. Measurement and Unit Rules
 
@@ -104,12 +106,14 @@ The following boundary rules are normative:
 
 Record the product-specific X-ray tube and generator or the integral sealed-source holder and exposure mechanism delivered into assembly. Distinguish generator equipment from radioactive-source consumables and record radionuclide and dated activity when an integral source is delivered.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Manufacturer-specific radiation generator or integral source assembly; select verified upstream component datasets during dataset construction.
 - Flow property / unit: Mass / kg; radionuclide and activity / Bq as a separate descriptor when applicable
 - Amount rule: Net quantity received and consumed from the bill of materials, adjusted for inventory change and documented rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -119,12 +123,14 @@ Record the product-specific X-ray tube and generator or the integral sealed-sour
 
 Record detector heads, arrays, scintillators or sensors, signal electronics, image or inspection processing hardware, and the equipment-dedicated workstation included in delivery.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Manufacturer-specific detector and signal-chain components; select verified upstream component datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net quantity received and consumed from the product-specific bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -134,12 +140,14 @@ Record detector heads, arrays, scintillators or sensors, signal electronics, ima
 
 Record the high-voltage generator, transformers, power electronics, distribution units, and equipment-dedicated power-conditioning hardware.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Manufacturer-specific high-voltage and power-electronic components; select verified upstream component datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net quantity received and consumed from the product-specific bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -149,12 +157,14 @@ Record the high-voltage generator, transformers, power electronics, distribution
 
 Record lead or other shielding, collimators, cabinets, protective curtains, interlocked enclosures, and housings physically delivered with the apparatus. Exclude room and bunker shielding.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Product-specific shielding materials and enclosure components; select verified upstream material and component datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net material and component quantities from bill-of-material and fabrication records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -164,12 +174,14 @@ Record lead or other shielding, collimators, cabinets, protective curtains, inte
 
 Record the delivered mechanical frame, gantry or cabinet, patient or object handling system, actuators, bearings, and structural supports.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Product-specific frame, gantry, cabinet, and motion components; select verified upstream datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net quantity received and consumed from bill-of-material and fabrication records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -179,12 +191,14 @@ Record the delivered mechanical frame, gantry or cabinet, patient or object hand
 
 Record chillers, pumps, heat exchangers, fans, coolant circuits, and initial coolant charge physically delivered as part of the apparatus; exclude building HVAC.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Product-specific cooling equipment, parts, and initial coolant; select verified upstream datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net quantity received and consumed from bill-of-material and initial-fill records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -194,12 +208,14 @@ Record chillers, pumps, heat exchangers, fans, coolant circuits, and initial coo
 
 Record control panels, safety interlocks, embedded computers, equipment-dedicated workstation, cabling, and communications hardware included in the delivered configuration.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Product-specific controls, interlocks, cabling, and equipment IT; select verified upstream datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Net quantity received and consumed from the product-specific bill of materials
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_bom`
@@ -217,12 +233,14 @@ Record control panels, safety interlocks, embedded computers, equipment-dedicate
 
 Transfer all accepted inputs to assembly using the same batch-specific mass ledger.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Qualified major components and materials for apparatus assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Sum of accepted component and material masses transferred to assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_component_bom`
@@ -242,12 +260,14 @@ Transfer all accepted inputs to assembly using the same batch-specific mass ledg
 
 Record the accepted component and material mass entering assembly and retain the declared subsystem split.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Qualified major components and materials for apparatus assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Transferred quantity from `component_supply`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
@@ -257,13 +277,15 @@ Record the accepted component and material mass entering assembly and retain the
 
 Record metered electricity and measured welding, brazing, joining, cleaning, coating, gases, and other consumables used by the allocated production batch.
 
+Source basis — per 1,000 kg integrated apparatus output.
+
 - Selected flow: Site-specific assembly electricity and consumables; select verified upstream datasets during dataset construction.
 - Flow property / unit: Energy / kWh and Mass / kg, reported as separate inventory exchanges
 - Amount rule: Metered or allocated site records after subtracting documented non-production loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg integrated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -280,13 +302,15 @@ Record metered electricity and measured welding, brazing, joining, cleaning, coa
 
 Record the integrated apparatus mass transferred to calibration and acceptance.
 
+Source basis — per 1,000 kg integrated apparatus output.
+
 - Selected flow: Integrated apparatus awaiting calibration and safety acceptance
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted input mass plus incorporated consumables minus separately recorded wastes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg integrated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -297,13 +321,15 @@ Record the integrated apparatus mass transferred to calibration and acceptance.
 
 Record metal, electronic, shielding, cable, coolant, and mixed-material rejects by measured treatment route.
 
+Source basis — per 1,000 kg integrated apparatus output.
+
 - Selected flow: Site-specific assembly waste by material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled waste leaving the assembly process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg integrated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -320,13 +346,15 @@ Record metal, electronic, shielding, cable, coolant, and mixed-material rejects 
 
 Record the integrated apparatus entering functional, image or inspection performance, interlock, and radiation-safety acceptance.
 
+Source basis — per 1,000 kg accepted apparatus output.
+
 - Selected flow: Integrated apparatus awaiting calibration and safety acceptance
 - Flow property / unit: Mass / kg
 - Amount rule: Batch transfer record from `apparatus_assembly`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_records`
 - Sources: `epa-security-scanning`; `iaea-nuclear-medicine`
@@ -335,13 +363,15 @@ Record the integrated apparatus entering functional, image or inspection perform
 
 Record metered test electricity, cooling, calibration objects, films, test pieces, and any temporary source or radiopharmaceutical used for acceptance, each as a separate input and not as part of the reference product.
 
+Source basis — per 1,000 kg accepted apparatus output.
+
 - Selected flow: Site- and configuration-specific acceptance utilities and consumables; select verified upstream datasets during dataset construction.
 - Flow property / unit: Energy / kWh, Volume / m3, Mass / kg, and Activity / Bq as applicable and separately reported
 - Amount rule: Metered utilities and issued-minus-returned consumables for accepted and rejected units in the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_records`
 - Sources: `iaea-industrial-radiography`; `epa-security-scanning`; `iaea-nuclear-medicine`
@@ -358,13 +388,15 @@ Record metered test electricity, cooling, calibration objects, films, test piece
 
 Record only apparatus that passed the applicable configuration-specific calibration and safety acceptance.
 
+Source basis — per 1,000 kg accepted apparatus output.
+
 - Selected flow: Accepted apparatus ready for packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass of accepted apparatus released by the quality system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_records`
 - Sources:
@@ -375,13 +407,15 @@ Record only apparatus that passed the applicable configuration-specific calibrat
 
 Record rejected parts, consumed test objects, films, coolant, and other wastes by treatment route. Radioactive materials remain separately identified and under the applicable licensed route.
 
+Source basis — per 1,000 kg accepted apparatus output.
+
 - Selected flow: Acceptance waste by material and treatment route
 - Flow property / unit: Mass / kg and Activity / Bq as applicable and separately reported
 - Amount rule: Measured waste and reject records for the production batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_acceptance_records`
 - Sources:
@@ -398,12 +432,14 @@ Record rejected parts, consumed test objects, films, coolant, and other wastes b
 
 Record accepted apparatus entering packaging without substituting package gross mass for product mass.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Accepted apparatus ready for packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Batch transfer record from `calibration_acceptance`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch`
@@ -413,12 +449,14 @@ Record accepted apparatus entering packaging without substituting package gross 
 
 Record crates, pallets, cushioning, films, desiccants, shock or tilt indicators, and reusable transport fixtures separately by material.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Product-specific packaging materials; select verified upstream datasets during dataset construction.
 - Flow property / unit: Mass / kg
 - Amount rule: Issued-minus-returned packaging materials for the dispatched batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch`
@@ -436,12 +474,14 @@ Record crates, pallets, cushioning, films, desiccants, shock or tilt indicators,
 
 This is the exact Tiangong reference product flow. Report net apparatus mass; packaging remains a separate inventory input and shipped-mass descriptor.
 
+Output measurement — fixed reference amount of 1,000 kg finished apparatus. Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Apparatus based on the use of X-rays or of alpha, beta or gamma radiations; production mix, at plant `f2980f85-95d2-48e8-9b72-8c0f38650d2f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg finished apparatus
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -453,12 +493,14 @@ This is the exact Tiangong reference product flow. Report net apparatus mass; pa
 
 Record packaging offcuts, damaged packaging, and dispatch rejects by measured material and treatment route.
 
+Source basis — per 1,000 kg finished apparatus.
+
 - Selected flow: Packaging and dispatch waste by material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or inventory-reconciled waste from the dispatched batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg finished apparatus
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_dispatch`
@@ -483,10 +525,10 @@ The following allocation rules are normative:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_supply` | radiation subsystem, detector, high-voltage supply, shielding, frame or gantry, cooling, controls, accepted components | bill of material, purchase, fabrication, inventory, and source certificate records | part id; material; subsystem; quantity; net mass; supplier; reject; radionuclide; activity; activity date | Reconcile product-specific engineering BOM to purchasing, fabrication, inventory movement, and supplier certificates; flag unweighed or estimated masses. | kg; Bq for the separate activity descriptor | each product configuration and production batch | complete batch; reference period disclosed | all manufacturing sites supplying the declared configuration | Sum accepted net quantities by subsystem; subtract returns; keep rejects and activity descriptors separate. | approved BOM; mass or scale record; supplier declaration; source certificate; reconciliation sign-off |
-| `cp_assembly_records` | `apparatus_assembly` | components, utilities, consumables, integrated apparatus, scrap | batch traveller, meter, issue-return, production, and waste records | batch id; input mass; output mass; electricity; consumable; reject mass; waste route; operating time | Use dedicated meters and batch issue-return records where available; otherwise allocate shared records using the declared rule and driver. | kg; kWh; other recorded units converted and disclosed | each batch; utilities at least monthly where batch meters are absent | representative production period covering the batch | declared assembly site | Normalize reconciled batch totals to 1,000 kg integrated output; preserve separate flow rows. | meter record; batch traveller; material ledger; calibrated scale; waste ticket; allocation worksheet |
-| `cp_acceptance_records` | `calibration_acceptance` | apparatus, test utilities, test consumables, accepted output, rejects | acceptance protocol, meter, issue-return, calibration, radiation-safety, and reject records | serial or batch id; test type; pass or fail; operating mode; duration; electricity; cooling; consumable; radionuclide; activity; waste | Link configuration-specific acceptance and calibration records to metered utilities and issued test consumables, including failed tests and retests. | kg; kWh; m3; Bq as applicable | every accepted unit or production batch | complete test and retest sequence | declared acceptance site | Sum accepted and rejected test burdens for the batch and normalize to accepted apparatus mass. | signed acceptance record; calibration certificate; safety test; meter log; issue-return record; waste manifest |
-| `cp_packaging_dispatch` | `packaging_dispatch` | accepted apparatus, packaging, reference product, dispatch waste | packing list, scale, packaging issue-return, and dispatch records | product net mass; packaging material; packaging mass; gross shipped mass; reusable fixture; waste mass; dispatch date | Reconcile the final net product mass to packing and dispatch records and retain packaging as separate material inputs. | kg | each shipment and batch | complete dispatch batch | declared dispatch site | Sum product net mass separately from packaging and normalize to 1,000 kg reference product. | calibrated scale record; packing list; material issue-return; shipment record; waste ticket |
+| `cp_component_bom` | `component_supply` | radiation subsystem, detector, high-voltage supply, shielding, frame or gantry, cooling, controls, accepted components | bill of material, purchase, fabrication, inventory, and source certificate records | part id; material; subsystem; quantity; net mass; supplier; reject; radionuclide; activity; activity date | Reconcile product-specific engineering BOM to purchasing, fabrication, inventory movement, and supplier certificates; flag unweighed or estimated masses. Sum accepted net quantities by subsystem; subtract returns; keep rejects and activity descriptors separate. | kg; Bq for the separate activity descriptor | each product configuration and production batch | complete batch; reference period disclosed | all manufacturing sites supplying the declared configuration | per 1000 kg reference flow | approved BOM; mass or scale record; supplier declaration; source certificate; reconciliation sign-off |
+| `cp_assembly_records` | `apparatus_assembly` | components, utilities, consumables, integrated apparatus, scrap | batch traveller, meter, issue-return, production, and waste records | batch id; input mass; output mass; electricity; consumable; reject mass; waste route; operating time | Use dedicated meters and batch issue-return records where available; otherwise allocate shared records using the declared rule and driver. Normalize reconciled batch totals to 1,000 kg integrated output; preserve separate flow rows. | kg; kWh; other recorded units converted and disclosed | each batch; utilities at least monthly where batch meters are absent | representative production period covering the batch | declared assembly site | per 1000 kg reference flow | meter record; batch traveller; material ledger; calibrated scale; waste ticket; allocation worksheet |
+| `cp_acceptance_records` | `calibration_acceptance` | apparatus, test utilities, test consumables, accepted output, rejects | acceptance protocol, meter, issue-return, calibration, radiation-safety, and reject records | serial or batch id; test type; pass or fail; operating mode; duration; electricity; cooling; consumable; radionuclide; activity; waste | Link configuration-specific acceptance and calibration records to metered utilities and issued test consumables, including failed tests and retests. Sum accepted and rejected test burdens for the batch and normalize to accepted apparatus mass. | kg; kWh; m3; Bq as applicable | every accepted unit or production batch | complete test and retest sequence | declared acceptance site | per 1000 kg reference flow | signed acceptance record; calibration certificate; safety test; meter log; issue-return record; waste manifest |
+| `cp_packaging_dispatch` | `packaging_dispatch` | accepted apparatus, packaging, reference product, dispatch waste | packing list, scale, packaging issue-return, and dispatch records | product net mass; packaging material; packaging mass; gross shipped mass; reusable fixture; waste mass; dispatch date | Reconcile the final net product mass to packing and dispatch records and retain packaging as separate material inputs. Sum product net mass separately from packaging and normalize to 1,000 kg reference product. | kg | each shipment and batch | complete dispatch batch | declared dispatch site | per 1000 kg reference flow | calibrated scale record; packing list; material issue-return; shipment record; waste ticket |
 | `cp_delivery_installation` | `outbound_delivery_installation` | transport and installation | bill of lading, route, installer, and commissioning records | shipped mass; origin; destination; mode; distance; load factor; installation materials; energy; commissioning tests | Collect actual shipment legs and installation records when delivery is in scope; keep building works and room shielding outside unless supplied as equipment. | kg; km; tkm; kWh | each shipment and installation | complete delivery and commissioning period | declared route and customer site | Calculate each transport leg separately; sum installation inputs without merging them into apparatus mass. | carrier record; route evidence; installer log; commissioning acceptance |
 | `cp_workload_use` | `use_maintenance` | workload, mode electricity, cooling, consumables, replacements, maintenance | device meter, power logger, service log, procurement, and workload records | radiation basis; application; examination or exposure count; mode; power; duration; standby; shutdown; cooling; consumable; part or source replacement; service life | Measure representative operating modes or use manufacturer-validated logs and link them to the declared workload; do not transfer another model's workload. | kWh; h; count; kg; m3; Bq as applicable | continuous logs or representative campaign; maintenance per event | declared service life or reporting period | declared use site and configuration | Calculate mode-specific totals for the declared workload and service life; report replacements and consumables separately. | meter or validated log; workload extract; service record; purchase record; source certificate |
 | `cp_eol_records` | `decommissioning_eol` | dismantling, radioactive-source route, and material treatment | decommissioning plan, waste manifest, recycler, and source-return records | apparatus mass; component; radionuclide; activity; treatment route; recovery; disposal; transport | Reconcile the retired apparatus mass to dismantling outputs and licensed source return or disposal records under the applicable jurisdiction. | kg; Bq; tkm as applicable | each decommissioning event | complete decommissioning and treatment chain | declared use site and treatment routes | Sum mass by treatment route; keep radioactive-source management separate and report unresolved mass. | decommissioning certificate; licensed manifest; recycler receipt; mass balance; transport record |
@@ -501,6 +543,7 @@ The following allocation rules are normative:
 | `calc_workload_energy` | use and maintenance | Scenario electricity = sum over operating modes of measured or validated mode power × mode duration for the declared workload; add separately measured cooling and standby loads only once. | power by mode; duration by mode; workload; cooling and standby records | kWh per declared workload and service life | `malta-healthcare-eee`; `thiel-radiology-lca` |
 | `calc_replacement_inventory` | maintenance and source replacement | Lifetime replacement amount = recorded amount per replacement × declared replacement count; retain each part, coolant, and radioactive source as a separate exchange. | replacement event records; amounts; service life; replacement count | replacement inventory per declared service life |  |
 | `calc_eol_balance` | decommissioning and end-of-life | Input retired apparatus mass = recovered material + reuse outputs + treatment waste + disposal + explicitly unresolved mass, within declared uncertainty. | decommissioning mass; route-specific outputs | end-of-life mass balance | `eu-weee` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

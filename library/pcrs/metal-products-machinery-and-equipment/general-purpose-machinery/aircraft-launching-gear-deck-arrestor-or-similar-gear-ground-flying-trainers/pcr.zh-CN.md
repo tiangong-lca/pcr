@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 套已验收交付设备的实测净质量 |
+| 参考数量 | M |
 | 参考产品流 | 航空器发射装置，甲板着陆拦阻装置或类似装置，地面飞行练习器 `26408ad7-8d1b-4d01-946e-e40d87aa0f2f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品族；型号与配置；发射/回收/训练功能；性能或鉴定等级；主要动力技术；净质量；包装后质量；所含控制系统和辅助设备；验收试验依据；制造地理位置；报告期；工厂门口交付状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+计量口径　1 套已验收交付设备的实测净质量
 
 ## 4. 计量与单位规则
 
@@ -57,6 +59,7 @@ sync_with: pcr.en-US.md
 | `electricity_energy` | 外购电力 | Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` | MJ | 保留电表原始读数，并按精确恒等式 1 kWh = 3.6 MJ 换算；披露电压等级、地理位置、损耗和计量边界。 |
 | `gas_volume` | 气态天然气和工业氧气 | Volume `93a60a56-a3c8-22da-a746-0800200b9a66` | m3 | 按供应商或仪表的参考状态报告体积，并披露温度、压力及参考状态换算。 |
 | `allocation_consistency` | 共用设施记录 | 对应清单行的流属性 | 对应行参考单位 | 每项共用仪表拆分采用同一报告期和一个有文件记录、与消耗过程具有物理关系的驱动因素，不得重复计入空转或返工负荷。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -105,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：材料领退记录的净领用质量，不含未开封退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
@@ -120,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仪表读数或按合格制造工单拆分的共用仪表用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -130,12 +133,14 @@ sync_with: pcr.en-US.md
 
 仅在边界内切割、加热或焊接消耗氧气时纳入，记录供应商或校准流量计体积。
 
+原始记录基准　每 1 套采用氧燃料作业的参考产品。
+
 - 选定流：工业氧气 `bd4b0f96-2090-4806-a648-335ab20ff401`
 - 流属性/单位：Volume `93a60a56-a3c8-22da-a746-0800200b9a66` / Units of volume `93a60a57-a3c8-12da-a746-0800200c9a66` / m3
 - 数量规则：按声明参考状态调整气瓶或储罐库存变化后的交付体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用氧燃料作业的参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -150,7 +155,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考状态计量的用量或经库存调整的交付体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用天然气加热的参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -168,13 +173,15 @@ sync_with: pcr.en-US.md
 
 记录从制造转入表面处理或装配的核对质量；该流是前景内部中间产品。
 
+原始记录基准　每份合格制造输出。
+
 - 选定流：飞机发射、回收或训练设备用制造金属组件（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：转入下一前景过程的合格组件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每份合格制造输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：
@@ -190,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开制造过程的称重分选废料，扣除经证实的内部重熔或再利用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emission_records`
@@ -202,12 +209,14 @@ sync_with: pcr.en-US.md
 
 仅纳入制造边界内直接燃烧，上游供应链排放保留在天然气数据集中。
 
+计算依据　用 `calc_direct_fossil_co2` 根据天然气实测用量、供应商特定碳含量和有文件记录的氧化率计算。原始记录基准　每 1 套采用天然气加热的参考产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：用 `calc_direct_fossil_co2` 根据天然气实测用量、供应商特定碳含量和有文件记录的氧化率计算
+- 数量规则：按上列计算依据核算申报验收单元的用量或排放，共用量仅分配一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套采用天然气加热的参考产品
+- 归一化基准：每个参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -223,12 +232,14 @@ sync_with: pcr.en-US.md
 
 记录用于水基配槽和漂洗的工艺用水；闭路循环水不得重复作为新投入。
 
+原始记录基准　每 1 套参考产品及披露的处理面积。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：计量补充水和漂洗水质量，或用实测密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套参考产品及披露的处理面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -238,12 +249,14 @@ sync_with: pcr.en-US.md
 
 仅在氢氧化钠用于所声明边界内的清洗、蚀刻、槽液维护或废水处理时纳入，并记录产品质量和浓度。
 
+原始记录基准　每 1 套参考产品及披露的处理面积。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：经库存调整的氢氧化钠产品质量，并披露溶液浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套参考产品及披露的处理面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -253,12 +266,14 @@ sync_with: pcr.en-US.md
 
 本行只表示所声明的一种底漆、油漆或保护涂料；其他配方必须另建原子行。
 
+原始记录基准　每 1 套参考产品及披露的涂覆面积。
+
 - 选定流：溶剂型保护性表面涂料（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：领用质量减未开封退回质量，并披露配方、固含量和转移路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套参考产品及披露的涂覆面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -268,12 +283,14 @@ sync_with: pcr.en-US.md
 
 记录电化学反应、泵、通风、抽排、干燥及其他边界内处理设备的电力。
 
+原始记录基准　每 1 套参考产品及披露的处理面积。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：处理线仪表读数，或按运行时间和额定负载物理拆分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套参考产品及披露的处理面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
@@ -291,13 +308,15 @@ sync_with: pcr.en-US.md
 
 记录转入装配的合格处理组件质量；该流是前景内部中间产品。
 
+原始记录基准　每份合格表面处理输出。
+
 - 选定流：飞机发射、回收或训练设备用表面处理金属组件（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：转入装配的合格组件实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每份合格表面处理输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_surface_treatment_records`
 - 来源：
@@ -308,12 +327,14 @@ sync_with: pcr.en-US.md
 
 记录一种离开前景的已表征废槽液；不同化学组成必须分别建行。
 
+原始记录基准　每 1 套参考产品及披露的处理面积。
+
 - 选定流：废碱性表面处理液（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：送处理或处置的废碱液称重质量，或用体积和密度计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套参考产品及披露的处理面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emission_records`
@@ -323,12 +344,14 @@ sync_with: pcr.en-US.md
 
 记录内部循环后进入现场或场外废水处理的已表征水相出水，不得与废槽液合并。
 
+原始记录基准　每 1 套参考产品及披露的处理面积。
+
 - 选定流：含溶解金属的表面处理废水（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：实测排放质量，或将计量体积按实测密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套参考产品及披露的处理面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emission_records`
@@ -340,12 +363,14 @@ sync_with: pcr.en-US.md
 
 纳入扣除回收溶剂和治理后，所声明溶剂型涂料直接向空气的排放。
 
+计算依据　实测排放，或用 `calc_surface_material_balance` 进行涂料溶剂质量平衡计算。原始记录基准　每 1 套参考产品及披露的涂覆面积。
+
 - 选定流：非甲烷挥发性有机化合物 `08a91e70-3ddc-11dd-a302-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：实测排放，或用 `calc_surface_material_balance` 进行涂料溶剂质量平衡计算
+- 数量规则：按上列计算依据核算申报验收单元的用量或排放，共用量仅分配一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套参考产品及披露的涂覆面积
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_surface_treatment_records`
@@ -361,13 +386,15 @@ sync_with: pcr.en-US.md
 
 记录进入装配的关联前景制造或处理组件质量，不得重复加入上游负荷。
 
+原始记录基准　每 1 套已装配设备配置。
+
 - 选定流：飞机发射、回收或训练设备用制造金属组件（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：与 `mf_fabricated_metal_component` 或 `st_treated_component` 核对的转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套已装配设备配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：
@@ -376,13 +403,15 @@ sync_with: pcr.en-US.md
 
 仅在配置中安装独立外购电气控制柜时纳入，按物料清单记录实际型号和数量。
 
+原始记录基准　每 1 套已装配设备配置。
+
 - 选定流：电气控制柜（UUID 未解决）
 - 流属性/单位：件数 / item
 - 数量规则：安装的合格数量减放行前拆除数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套已装配设备配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`us-navy-ford-alre-test-2017`
@@ -391,13 +420,15 @@ sync_with: pcr.en-US.md
 
 仅在液压发射、回收、固定或控制配置中纳入，并声明额定压力和功率。
 
+原始记录基准　每 1 套已装配设备配置。
+
 - 选定流：液压动力单元（UUID 未解决）
 - 流属性/单位：件数 / item
 - 数量规则：安装的合格数量减放行前拆除数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套已装配设备配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：
@@ -406,13 +437,15 @@ sync_with: pcr.en-US.md
 
 仅在地面飞行训练器配置中安装独立外购显示单元时纳入，并声明显示技术和配置。
 
+原始记录基准　每 1 套已装配地面飞行训练器。
+
 - 选定流：电子可视显示单元（UUID 未解决）
 - 流属性/单位：件数 / item
 - 数量规则：安装的合格数量减放行前拆除数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套已装配地面飞行训练器
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：`faa-part-60-fstd`
@@ -421,13 +454,15 @@ sync_with: pcr.en-US.md
 
 仅在液压油保留在交付配置内时纳入；声明牌号并区分初装油和试验补油。
 
+原始记录基准　每 1 套已装配液压设备配置。
+
 - 选定流：抗磨液压油（UUID 未解决）
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：期初库存加收货减期末库存和回收油，并与产品留存加注量核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套已装配液压设备配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_and_bom_records`
 - 来源：
@@ -436,13 +471,15 @@ sync_with: pcr.en-US.md
 
 记录装配工具、起吊、电子集成、软件装载和装配区辅助设备的电力。
 
+原始记录基准　每 1 套已装配设备配置。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of energy `93a60a57-a3c8-11da-a746-0800200c9a66` / MJ
 - 数量规则：装配区仪表读数或按工单进行的物理拆分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套已装配设备配置
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
 - 来源：
@@ -459,13 +496,15 @@ sync_with: pcr.en-US.md
 
 记录一套转入验收试验的已配置装配件；该流是前景内部中间产品。
 
+原始记录基准　每份装配输出。
+
 - 选定流：已装配飞机发射、回收或地面训练设备（UUID 未解决）
 - 流属性/单位：件数 / item
 - 数量规则：转入试验的合格装配件数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每份装配输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_and_output_records`
 - 来源：
@@ -489,7 +528,7 @@ sync_with: pcr.en-US.md
 - 数量规则：专用仪表读数，或对有文件记录的试验序列进行功率-时间积分
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_and_output_records`
@@ -499,12 +538,14 @@ sync_with: pcr.en-US.md
 
 仅在柴油动力单元、负载系统或辅助发电机处于验收试验边界内运行时纳入。
 
+原始记录基准　每 1 套采用柴油试验动力的合格参考产品。
+
 - 选定流：柴油 `9d258d75-6792-4f1c-9856-81602ed8f816`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 - 数量规则：验收试验工单的期初库存加收货减期末库存和经核实退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 套采用柴油试验动力的合格参考产品
+- 归一化基准：每个参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -519,7 +560,7 @@ sync_with: pcr.en-US.md
 - 数量规则：验收试验工单的实测补加量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套合格液压设备配置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_and_output_records`
@@ -537,13 +578,15 @@ sync_with: pcr.en-US.md
 
 只记录达到所声明放行准则的配置；不合格或返工设备仍应纳入报告期核对。
 
+原始记录基准　每份验收试验输出。
+
 - 选定流：通过验收试验的飞机发射、回收或地面训练设备（UUID 未解决）
 - 流属性/单位：件数 / item
 - 数量规则：根据签署的验收记录统计放行配置数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每份验收试验输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_and_output_records`
 - 来源：`us-navy-ford-alre-test-2017`; `faa-part-60-fstd`
@@ -559,7 +602,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至指定废物路线的实测排油质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套合格液压设备配置
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emission_records`
@@ -571,12 +614,14 @@ sync_with: pcr.en-US.md
 
 仅纳入前景内试验燃料的直接燃烧；柴油上游排放保留在柴油数据集中。
 
+计算依据　用 `calc_direct_fossil_co2` 根据柴油实测质量、供应商特定碳含量和有文件记录的氧化率计算。原始记录基准　每 1 套采用柴油试验动力的合格参考产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：用 `calc_direct_fossil_co2` 根据柴油实测质量、供应商特定碳含量和有文件记录的氧化率计算
+- 数量规则：按上列计算依据核算申报验收单元的用量或排放，共用量仅分配一次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 套采用柴油试验动力的合格参考产品
+- 归一化基准：每个参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel_records`
@@ -597,7 +642,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购和包装记录核实的物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套包装后参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release_records`
@@ -612,7 +657,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领用和包装记录核实的物料清单质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 套包装后参考产品
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release_records`
@@ -630,12 +675,14 @@ sync_with: pcr.en-US.md
 
 记录通过验收和交付准备的一套完整配置的实测净质量。件数仍是必须声明的功能单位和元数据信息。
 
+产出计量　恰好 1 套已验收并放行参考产品的实测净质量；分别报告件数、净质量和包装后质量。
+
 - 选定流：航空器发射装置，甲板着陆拦阻装置或类似装置，地面飞行练习器 `26408ad7-8d1b-4d01-946e-e40d87aa0f2f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：恰好 1 套已验收并放行参考产品的实测净质量；分别报告件数、净质量和包装后质量
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 套参考产品的实测净质量
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release_records`
@@ -662,12 +709,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_bom_records` | `metal_fabrication`; `subsystem_assembly` | 材料和组件投入；中间产品；留存油品 | ERP 领退料、采购、物料清单、地磅和转移记录 | work_order; material_or_component_id; grade_or_model; opening_stock; receipts; issued_quantity; returned_quantity; closing_stock; transferred_quantity; unit; net_mass | 将库存变动与竣工物料清单和合格转移记录核对 | kg 或 item | 每个工单；每月核对 | 至少 12 个有代表性月份，较短生产活动覆盖完整活动期 | 所有报告制造商场址 | 汇总参考产品工单的净领料和合格转移；共用记录仅按声明的物理驱动因素分配 | 签署的材料核对；校准记录；竣工物料清单；差异调查 |
-| `cp_energy_and_fuel_records` | `metal_fabrication`; `subsystem_assembly`; `acceptance_testing` | 电力、天然气、氧气、柴油及直接燃烧计算输入 | 仪表、气瓶/储罐、发票和设备运行日志 | meter_id; opening_reading; closing_reading; delivery; opening_stock; closing_stock; reference_conditions; work_order; run_time; rated_load; fuel_carbon_content; oxidation_fraction | 优先专用计量，否则采用库存平衡或有文件记录的功率-时间拆分 | MJ、m3 或 kg | 每批次或每次试验；每月核对 | 与输出相同报告期 | 边界内所有生产和试验区域 | 以表计终值减初值或核对库存；仅按工单和物理驱动因素归属 | 仪表校准；发票核对；参考状态记录；运行日志；供应商燃料检验 |
-| `cp_surface_treatment_records` | `surface_treatment` | 水、化学品、涂料、电力、处理输出及 NMVOC 计算输入 | 槽液日志、仪表、涂料领退、面积、生产和治理记录 | bath_id; chemistry; concentration; make_up; drag_out; rinse_water; electricity; coating_issue; coating_return; solvent_fraction; captured_solvent; abatement_efficiency; treated_area; accepted_mass | 将每条处理线和配方与合格组件核对 | kg、MJ 或 m2 | 每次槽液添加和生产批次；每月核对 | 与输出相同报告期 | 边界内每条处理线 | 汇总净补充量和能源；循环液不重复作新投入；关联处理面积和合格质量 | 槽液分析；仪表校准；配方安全数据；涂料核对；治理监测；验收记录 |
-| `cp_acceptance_and_output_records` | `subsystem_assembly`; `acceptance_testing` | 已装配和试验中间产品；试验电力和油品 | 配置、试验、放行、仪表和油品领用记录 | serial_or_delivery_id; configuration; test_basis; test_start; test_end; objective_result; subjective_result; functional_result; electricity; oil_issue; oil_retained; rework; release_status | 将签署的试验和放行记录关联专用仪表或设备功率-时间日志 | item、h、MJ 或 kg | 每个验收序列 | 完整报告期 | 每个报告试验设施 | 纳入放行产品所需的所有试验次数和返工；只有独立识别并披露时才排除开发试验 | 签署试验报告；校准仪器；配置基线；不符合项关闭 |
-| `cp_waste_and_emission_records` | `metal_fabrication`; `surface_treatment`; `acceptance_testing` | 钢废料、废槽液、废水、废油和直接排放 | 称重单、转移联单、排放仪表、实验室分析和质量平衡记录 | waste_id; chemistry; hazardous_status; gross_mass; tare; discharge_volume; density; destination; recovered_mass; emission_measurement; work_order | 每次装运称重或每次排放计量；汇总前表征化学组成 | kg | 每次装运或排放；每月核对 | 与输出相同报告期 | 边界内所有产生点 | 按单一已表征废物/排放身份和去向汇总；仅扣除经证实的内部再利用 | 校准秤或仪表；实验室报告；废物联单；质量平衡闭合 |
-| `cp_packaging_and_release_records` | `delivery_preparation` | 包装投入和工厂门口参考产品 | 装箱单、包装物料单、秤和放行记录 | serial_or_delivery_id; package_component; material_grade; component_mass; reusable_status; net_mass; packaged_mass; item_count; release_signature | 将实际包装材料和最终质量与每次放行交付核对 | kg 或 item | 每次交付 | 完整报告期 | 范围内所有发运场址 | 汇总随产品交付的新包装；可重复使用工装另报；只计签署放行 | 装箱单；校准秤；发运照片或检查；签署放行 |
+| `cp_material_and_bom_records` | `metal_fabrication`; `subsystem_assembly` | 材料和组件投入；中间产品；留存油品 | ERP 领退料、采购、物料清单、地磅和转移记录 | work_order; material_or_component_id; grade_or_model; opening_stock; receipts; issued_quantity; returned_quantity; closing_stock; transferred_quantity; unit; net_mass | 将库存变动与竣工物料清单和合格转移记录核对。汇总参考产品工单的净领料和合格转移；共用记录仅按声明的物理驱动因素分配 | kg 或 item | 每个工单；每月核对 | 至少 12 个有代表性月份，较短生产活动覆盖完整活动期 | 所有报告制造商场址 | 每个参考流 | 签署的材料核对；校准记录；竣工物料清单；差异调查 |
+| `cp_energy_and_fuel_records` | `metal_fabrication`; `subsystem_assembly`; `acceptance_testing` | 电力、天然气、氧气、柴油及直接燃烧计算输入 | 仪表、气瓶/储罐、发票和设备运行日志 | meter_id; opening_reading; closing_reading; delivery; opening_stock; closing_stock; reference_conditions; work_order; run_time; rated_load; fuel_carbon_content; oxidation_fraction | 优先专用计量，否则采用库存平衡或有文件记录的功率-时间拆分。以表计终值减初值或核对库存；仅按工单和物理驱动因素归属 | MJ、m3 或 kg | 每批次或每次试验；每月核对 | 与输出相同报告期 | 边界内所有生产和试验区域 | 每个参考流 | 仪表校准；发票核对；参考状态记录；运行日志；供应商燃料检验 |
+| `cp_surface_treatment_records` | `surface_treatment` | 水、化学品、涂料、电力、处理输出及 NMVOC 计算输入 | 槽液日志、仪表、涂料领退、面积、生产和治理记录 | bath_id; chemistry; concentration; make_up; drag_out; rinse_water; electricity; coating_issue; coating_return; solvent_fraction; captured_solvent; abatement_efficiency; treated_area; accepted_mass | 将每条处理线和配方与合格组件核对。汇总净补充量和能源；循环液不重复作新投入；关联处理面积和合格质量 | kg、MJ 或 m2 | 每次槽液添加和生产批次；每月核对 | 与输出相同报告期 | 边界内每条处理线 | 每个参考流 | 槽液分析；仪表校准；配方安全数据；涂料核对；治理监测；验收记录 |
+| `cp_acceptance_and_output_records` | `subsystem_assembly`; `acceptance_testing` | 已装配和试验中间产品；试验电力和油品 | 配置、试验、放行、仪表和油品领用记录 | serial_or_delivery_id; configuration; test_basis; test_start; test_end; objective_result; subjective_result; functional_result; electricity; oil_issue; oil_retained; rework; release_status | 将签署的试验和放行记录关联专用仪表或设备功率-时间日志。纳入放行产品所需的所有试验次数和返工；只有独立识别并披露时才排除开发试验 | item、h、MJ 或 kg | 每个验收序列 | 完整报告期 | 每个报告试验设施 | 每个参考流 | 签署试验报告；校准仪器；配置基线；不符合项关闭 |
+| `cp_waste_and_emission_records` | `metal_fabrication`; `surface_treatment`; `acceptance_testing` | 钢废料、废槽液、废水、废油和直接排放 | 称重单、转移联单、排放仪表、实验室分析和质量平衡记录 | waste_id; chemistry; hazardous_status; gross_mass; tare; discharge_volume; density; destination; recovered_mass; emission_measurement; work_order | 每次装运称重或每次排放计量；汇总前表征化学组成。按单一已表征废物/排放身份和去向汇总；仅扣除经证实的内部再利用 | kg | 每次装运或排放；每月核对 | 与输出相同报告期 | 边界内所有产生点 | 每个参考流 | 校准秤或仪表；实验室报告；废物联单；质量平衡闭合 |
+| `cp_packaging_and_release_records` | `delivery_preparation` | 包装投入和工厂门口参考产品 | 装箱单、包装物料单、秤和放行记录 | serial_or_delivery_id; package_component; material_grade; component_mass; reusable_status; net_mass; packaged_mass; item_count; release_signature | 将实际包装材料和最终质量与每次放行交付核对。汇总随产品交付的新包装；可重复使用工装另报；只计签署放行 | kg 或 item | 每次交付 | 完整报告期 | 范围内所有发运场址 | 每个参考流 | 装箱单；校准秤；发运照片或检查；签署放行 |
+| `cp_accepted_unit_mass` | `delivery_preparation` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
 
 ### 计算规则
 
@@ -678,6 +726,8 @@ sync_with: pcr.en-US.md
 | `calc_inventory_balance` | 材料、化学品、油品、燃料和包装 | 净消耗 = 期初库存 + 收货 - 期末库存 - 有文件记录的未开封退回 - 经核实内部再利用；另报产品留存质量和已表征废物 | 库存变动和转移记录 | 核对后的净投入、留存量和废物 |  |
 | `calc_direct_fossil_co2` | `mf_fossil_co2`; `at_fossil_co2` | 化石 CO2 质量 = 实测燃料量 x 供应商特定化石碳含量 x 有文件记录的氧化率 x 44/12；缺少燃料组成或氧化依据时不得计算 | 燃料量；化石碳含量；氧化率 | kg 二氧化碳（化石源） |  |
 | `calc_surface_material_balance` | `st_nmvoc`; 处理损失 | 涂料溶剂排放 = 净涂料领用中的溶剂 - 涂层留存溶剂 - 回收溶剂 - 有文件记录的销毁量；将槽液和漂洗投入与留存、废槽液、废水、回收及实测排放核对 | 配方、领退、回收、治理、槽液、漂洗、废物和排放记录 | kg NMVOC 排放和处理质量平衡残差 | `ec-stm-bref-2006`; `ec-sts-bref-2020` |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的同一配置的合格数量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 M kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

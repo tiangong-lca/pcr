@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 一台通过验收的反应堆 |
 | How well | 符合声明的技术、设计额定值、核安全质量等级、压力边界范围、产品配置和验收试验计划 |
 | How long or cycle | 声明的反应堆设计寿命；制造负荷在制造商大门交付时一次性计入 |
-| reference_flow_link | 参考流为通过验收的完整反应堆输出 `final_nuclear_reactor_output` |
+| reference_flow_link | `final_nuclear_reactor_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 Item(s) |
+| 参考数量 | 1 |
 | 参考产品流 | 核反应堆（UUID 未解决） |
 | 参考流属性 | Number of items `01846770-4cfe-4a25-8ad9-919d8d378345` |
 | 参考单位组 | Units of items `5beb6eed-33a9-47b8-9ede-1dfe8f679159` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 反应堆技术；热功率或设计额定值；压力边界范围；纳入的堆内构件和控制驱动设备；核安全质量等级及适用制造规范；设计寿命；制造商及生产地理范围；装配地点；制造商大门定义；交付状态；验收产品总质量；无燃料且未受辐照状态 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　参考流为通过验收的完整反应堆输出 `final_nuclear_reactor_output`
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给反应堆制造订单的净接收质量，并按有记录的库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -118,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：制造订单的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_welding_consumables`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -147,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给纳入压力边界工序的天然气计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -161,7 +163,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给纳入压力边界工序的供应商记录或气瓶库存记录数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_fabrication_gases`
@@ -175,7 +177,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给本过程的计量或供应记录用水，扣除同一边界内有记录的循环水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -197,7 +199,7 @@ sync_with: pcr.en-US.md
 - 数量规则：内部转移时测得的验收组件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_intermediates`
@@ -214,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开过程边界的称重废钢，扣除有记录的内部重熔或再利用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -230,7 +232,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据记录的天然气数量和有文件依据的场址或供应商特定碳含量/排放因子计算直接化石源 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_process_energy`
@@ -250,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给堆内构件制造的净接收质量，并按有记录的库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -265,7 +267,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给堆内构件制造的合金净接收质量，并按有记录的库存变化调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -280,7 +282,7 @@ sync_with: pcr.en-US.md
 - 数量规则：制造订单的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_welding_consumables`
@@ -295,7 +297,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -309,7 +311,7 @@ sync_with: pcr.en-US.md
 - 数量规则：交付溶液中加入纳入清洁工序的纯氢氧化钠质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cleaning_chemicals`
@@ -324,7 +326,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或供应记录的用水投入，扣除同一边界内有记录的循环水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -347,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：内部转移时测得的验收组件质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_intermediates`
@@ -364,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开本过程的称重废钢，扣除有记录的内部再利用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_solid_wastes`
@@ -378,7 +380,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往处理的废碱液称重质量，或依据体积和密度换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_wastes`
@@ -401,7 +403,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与上游输出相匹配的内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_intermediates`
@@ -416,7 +418,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与上游输出相匹配的内部转移实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_intermediates`
@@ -431,7 +433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据竣工产品配置计数已安装并通过验收的机构
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_acceptance`
@@ -446,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：过程仪表读数，或按制造订单分配的全厂仪表用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -461,7 +463,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或供应记录的试验用水，扣除同一试验回路内有记录的循环水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_water`
@@ -476,7 +478,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配给纳入工厂试验的燃料领用、储罐液位或采购记录数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_test_fuel`
@@ -493,12 +495,14 @@ sync_with: pcr.en-US.md
 
 仅当声明的产品配置和制造验收计划均已满足后，记录一台完整反应堆。产品流 UUID 尚未解决；不得以燃料棒或完整核电站替代。
 
+产出计量　1 台通过验收的完整未装料核反应堆。
+
 - 选定流：核反应堆（UUID 未解决）
 - 流属性/单位：Number of items / Item(s)
-- 数量规则：1 台通过验收的完整未装料核反应堆
+- 数量规则：1 Item(s)
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一台参考反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`un-cpc-3-0-2025`; `iaea-ssg-56-2020`
@@ -514,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转出试验边界的废水称重质量，或依据体积和密度换算的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_liquid_wastes`
@@ -531,7 +535,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据记录的柴油质量和有文件依据的场址或供应商特定碳含量/排放因子计算直接化石源 CO2
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每一台通过验收的完整反应堆
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_test_fuel`
@@ -547,21 +551,23 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+将归属总量除以相同申报配置的合格单元数。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 钢板、不锈钢原料和设计特定合金投入 | 采购收货记录、物料清单和材料证明书 | 材料身份；牌号；产品形态；炉批号；接收质量；退回量；库存变化；订单 id；供应商；场址 | 将合格收货和材料领用与竣工物料清单核对 | kg | 每批收货和每个制造订单 | 参考反应堆的完整生产期 | 所有纳入制造场址及供应商控制的库存点 | 汇总分配给订单的净质量；保留牌号和形态属性 | 材料证明书；校准秤；收发存核对；供应商批准记录 |
-| `cp_welding_consumables` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 药芯焊丝 | 焊材领用和退回记录 | 焊丝身份；批次；资质；领用质量；退回质量；订单 id；过程 | 领用质量减去退回的未用焊丝质量 | kg | 每次领用/退回 | 完整制造期 | 所有纳入焊接地点 | 按过程和订单汇总净消耗质量 | 焊材批次记录；合格工艺；领退料日志 |
-| `cp_process_energy` | 所有过程 | 外购电力和天然气 | 仪表、燃料发票和设备运行日志 | 仪表 id；期初/期末读数；单位；气体参照条件；过程；订单 id；分配驱动因素 | 读取过程仪表；共享时核对全厂总量，并采用声明的因果分配驱动因素 | 电力用 MJ；天然气用 m3 | 连续计量并按月核对，或每批次 | 完整生产和试验期 | 所有纳入场址 | 汇总直接读数；仅分配剩余共享总量；记录换算及损耗处理 | 校准仪表记录；发票核对；运行小时日志 |
-| `cp_fabrication_gases` | `pressure_boundary_fabrication` | 工业氧气 | 气瓶、储罐或供应商记录 | 气体身份；纯度；供应数量；退回量；压力；温度；过程；订单 id | 核对交付量和退回量，并归一化到声明的参照条件 | m3 | 每次交付和每个订单 | 完整制造期 | 纳入的氧燃料工序 | 汇总分配给纳入工序的标准化体积 | 供应商证书；气瓶/储罐库存；换算记录 |
-| `cp_process_water` | 所有过程 | 工艺用水投入 | 水表、批次表或供应商记录 | 水源；水质；仪表读数或体积；密度；温度；循环量；过程；订单 id | 测量投入，并仅扣除同一边界内有记录的循环量 | kg | 每批次，或连续计量并按月核对 | 完整生产和试验期 | 所有纳入用水点 | 按过程汇总跨越边界的净水质量 | 校准仪表；水质记录；密度换算；核对记录 |
-| `cp_internal_intermediates` | 所有过程 | 压力边界和堆内构件组件 | 内部转移及验收记录 | 中间产品身份；配置修订；验收状态；质量；发送过程；接收过程；订单 id | 逐项匹配发送和接收记录 | kg | 每次转移 | 完整装配期 | 所有纳入的发送和接收场址 | 链接的输出和输入采用相同数量；跨越声明前景边界时才纳入转移运输 | 验收转移记录；校准秤；配置控制；差异记录 |
-| `cp_solid_wastes` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 工业后钢废料 | 废物称重单和回收商联单 | 废物身份；合金/污染类别；毛重/皮重/净重；内部再利用；去向；订单 id；过程 | 称量外运废料并核对内部退回或再利用 | kg | 每次装运或每个收集容器 | 完整制造期 | 所有纳入制造场址 | 按身份和去向汇总离开过程的净废料 | 校准秤；废物联单；回收商收据；质量平衡核对 |
-| `cp_cleaning_chemicals` | `reactor_internals_fabrication` | 氢氧化钠 | 批次表和化学品收货记录 | 产品质量；浓度；溶液密度；槽液投加；补加；回收；订单 id | 依据交付溶液质量和经核实浓度计算纯氢氧化钠质量 | kg NaOH | 每次槽液投加 | 完整清洗期 | 纳入的碱洗工序 | 汇总纯 NaOH 投加量并扣除另有记录的回收产品 | 供应商证书；浓度分析；批次表；计算记录 |
-| `cp_liquid_wastes` | `reactor_internals_fabrication`; `final_assembly_and_testing` | 废碱液和试验废水 | 储罐仪表、转移单和处理联单 | 废物身份；体积或质量；密度；组成；pH；金属含量；去向；订单 id；过程 | 直接测量质量，或以有记录的密度换算体积 | kg | 每次排放或转移 | 完整清洁和试验期 | 所有纳入液态废物出口 | 按具体废物身份、过程和去向汇总 | 校准储罐/秤；样品分析；联单；水量平衡 |
-| `cp_component_acceptance` | `final_assembly_and_testing` | 控制棒驱动机构 | 竣工配置和验收记录 | 机构身份；类型；序列号；验收件数；安装位置；重复供应检查；订单 id | 计数通过验收并已安装的机构，并与竣工配置核对 | Item(s) | 每次安装和最终验收 | 完整装配期 | 最终装配场址及供应商控制的安装点 | 汇总通过验收的已安装件；排除报废件、备件和单独供应件 | 配置记录；序列号清单；验收证书；检验记录 |
-| `cp_test_fuel` | `final_assembly_and_testing` | 柴油及其直接化石源 CO2 | 燃料领用、储罐记录和设备试验日志 | 燃料身份；质量或体积；密度；生物源比例；领用/退回；设备；试验 id；排放因子及出处 | 核对净燃料消耗，必要时将体积换算为质量，并用有记录的因子计算直接化石源 CO2 | kg | 每个试验活动 | 完整工厂试验期 | 制造商控制下的纳入试验设备 | 汇总净化石柴油质量和相应计算的直接化石源 CO2 | 校准储罐/秤；采购/领用记录；试验日志；因子证明及计算记录 |
+| `cp_material_receipts` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 钢板、不锈钢原料和设计特定合金投入 | 采购收货记录、物料清单和材料证明书 | 材料身份；牌号；产品形态；炉批号；接收质量；退回量；库存变化；订单 id；供应商；场址 | 将合格收货和材料领用与竣工物料清单核对。汇总分配给订单的净质量；保留牌号和形态属性 | kg | 每批收货和每个制造订单 | 参考反应堆的完整生产期 | 所有纳入制造场址及供应商控制的库存点 | 每个参考流 | 材料证明书；校准秤；收发存核对；供应商批准记录 |
+| `cp_welding_consumables` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 药芯焊丝 | 焊材领用和退回记录 | 焊丝身份；批次；资质；领用质量；退回质量；订单 id；过程 | 领用质量减去退回的未用焊丝质量。按过程和订单汇总净消耗质量 | kg | 每次领用/退回 | 完整制造期 | 所有纳入焊接地点 | 每个参考流 | 焊材批次记录；合格工艺；领退料日志 |
+| `cp_process_energy` | 所有过程 | 外购电力和天然气 | 仪表、燃料发票和设备运行日志 | 仪表 id；期初/期末读数；单位；气体参照条件；过程；订单 id；分配驱动因素 | 读取过程仪表；共享时核对全厂总量，并采用声明的因果分配驱动因素。汇总直接读数；仅分配剩余共享总量；记录换算及损耗处理 | 电力用 MJ；天然气用 m3 | 连续计量并按月核对，或每批次 | 完整生产和试验期 | 所有纳入场址 | 每个参考流 | 校准仪表记录；发票核对；运行小时日志 |
+| `cp_fabrication_gases` | `pressure_boundary_fabrication` | 工业氧气 | 气瓶、储罐或供应商记录 | 气体身份；纯度；供应数量；退回量；压力；温度；过程；订单 id | 核对交付量和退回量，并归一化到声明的参照条件。汇总分配给纳入工序的标准化体积 | m3 | 每次交付和每个订单 | 完整制造期 | 纳入的氧燃料工序 | 每个参考流 | 供应商证书；气瓶/储罐库存；换算记录 |
+| `cp_process_water` | 所有过程 | 工艺用水投入 | 水表、批次表或供应商记录 | 水源；水质；仪表读数或体积；密度；温度；循环量；过程；订单 id | 测量投入，并仅扣除同一边界内有记录的循环量。按过程汇总跨越边界的净水质量 | kg | 每批次，或连续计量并按月核对 | 完整生产和试验期 | 所有纳入用水点 | 每个参考流 | 校准仪表；水质记录；密度换算；核对记录 |
+| `cp_internal_intermediates` | 所有过程 | 压力边界和堆内构件组件 | 内部转移及验收记录 | 中间产品身份；配置修订；验收状态；质量；发送过程；接收过程；订单 id | 逐项匹配发送和接收记录。链接的输出和输入采用相同数量；跨越声明前景边界时才纳入转移运输 | kg | 每次转移 | 完整装配期 | 所有纳入的发送和接收场址 | 每个参考流 | 验收转移记录；校准秤；配置控制；差异记录 |
+| `cp_solid_wastes` | `pressure_boundary_fabrication`; `reactor_internals_fabrication` | 工业后钢废料 | 废物称重单和回收商联单 | 废物身份；合金/污染类别；毛重/皮重/净重；内部再利用；去向；订单 id；过程 | 称量外运废料并核对内部退回或再利用。按身份和去向汇总离开过程的净废料 | kg | 每次装运或每个收集容器 | 完整制造期 | 所有纳入制造场址 | 每个参考流 | 校准秤；废物联单；回收商收据；质量平衡核对 |
+| `cp_cleaning_chemicals` | `reactor_internals_fabrication` | 氢氧化钠 | 批次表和化学品收货记录 | 产品质量；浓度；溶液密度；槽液投加；补加；回收；订单 id | 依据交付溶液质量和经核实浓度计算纯氢氧化钠质量。汇总纯 NaOH 投加量并扣除另有记录的回收产品 | kg NaOH | 每次槽液投加 | 完整清洗期 | 纳入的碱洗工序 | 每个参考流 | 供应商证书；浓度分析；批次表；计算记录 |
+| `cp_liquid_wastes` | `reactor_internals_fabrication`; `final_assembly_and_testing` | 废碱液和试验废水 | 储罐仪表、转移单和处理联单 | 废物身份；体积或质量；密度；组成；pH；金属含量；去向；订单 id；过程 | 直接测量质量，或以有记录的密度换算体积。按具体废物身份、过程和去向汇总 | kg | 每次排放或转移 | 完整清洁和试验期 | 所有纳入液态废物出口 | 每个参考流 | 校准储罐/秤；样品分析；联单；水量平衡 |
+| `cp_component_acceptance` | `final_assembly_and_testing` | 控制棒驱动机构 | 竣工配置和验收记录 | 机构身份；类型；序列号；验收件数；安装位置；重复供应检查；订单 id | 计数通过验收并已安装的机构，并与竣工配置核对。汇总通过验收的已安装件；排除报废件、备件和单独供应件 | Item(s) | 每次安装和最终验收 | 完整装配期 | 最终装配场址及供应商控制的安装点 | 每个参考流 | 配置记录；序列号清单；验收证书；检验记录 |
+| `cp_test_fuel` | `final_assembly_and_testing` | 柴油及其直接化石源 CO2 | 燃料领用、储罐记录和设备试验日志 | 燃料身份；质量或体积；密度；生物源比例；领用/退回；设备；试验 id；排放因子及出处 | 核对净燃料消耗，必要时将体积换算为质量，并用有记录的因子计算直接化石源 CO2。汇总净化石柴油质量和相应计算的直接化石源 CO2 | kg | 每个试验活动 | 完整工厂试验期 | 制造商控制下的纳入试验设备 | 每个参考流 | 校准储罐/秤；采购/领用记录；试验日志；因子证明及计算记录 |
 | `cp_product_acceptance` | `final_assembly_and_testing` | 完整未装料核反应堆 | 制造验收和交付档案 | 产品配置；反应堆技术；设计额定值；核安全质量等级；压力边界范围；纳入组件；验收状态；总质量；序列 id；交付日期；大门 | 仅计数档案完整且声明无燃料、未受辐照状态的验收反应堆 | Item(s) | 每次最终验收 | 整个制造订单 | 声明的制造商大门 | 一份通过验收的完整档案等于一个参考产品 | 批准配置；材料追溯；无损检测、热处理、压力/密封/电气/功能试验、清洁度和最终尺寸记录 |
 
 ### 计算规则

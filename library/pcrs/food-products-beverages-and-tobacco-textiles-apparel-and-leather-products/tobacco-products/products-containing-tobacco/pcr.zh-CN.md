@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 合格含烟草产品净质量，不含单独列入清单的包装质量 |
 | How well | 符合已声明的配方、烟草含量、产品结构、单件质量、水分、物理性能、化学和目标市场规格 |
 | How long or cycle | 一个在工厂门完成生产和放行的批次；声明货架期，但不指定消费者使用寿命 |
-| reference_flow_link | 扣除有记录的不合格品和返工后的合格含烟草产品净放行质量 |
+| reference_flow_link | `finished_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 成品净质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 含烟草的产品 `653e40de-b5ea-4e0c-8542-98a32e6bae12` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | tobacco_present=true；烟草形态和来源；再造烟草含量；不燃烧吸入路线；产品结构和组件清单；按质量列出的完整配方；保润剂和香味规格；单件净质量和每包装数量；受控时的水分和水活度规格；各包装组件质量；放行规格；生产场址、地域、批次和参考期；可重复使用装置是否排除或单独建模 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　扣除有记录的不合格品和返工后的合格含烟草产品净放行质量
+
+计量口径　1,000 kg 成品净质量
 
 ## 4. 计量与单位规则
 
@@ -101,13 +105,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：成品烟草用混合烟草
 - 流属性/单位：Mass / kg
 - 数量规则：按经校准的接收和领料记录取得净接收质量，并注明烟草形态和水分。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tobacco_materials`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -116,13 +122,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：工艺水
 - 流属性/单位：Volume / m3
 - 数量规则：计量或批次投加到调湿、提取、浆料或配方的水；排除清洗水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
 - 来源：`us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006`
@@ -131,13 +139,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：甘油
 - 流属性/单位：Mass / kg
 - 数量规则：称量配方批次领用的甘油；仅当已声明配方中不存在时标记不适用。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_ingredients`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -146,13 +156,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：丙二醇
 - 流属性/单位：Mass / kg
 - 数量规则：存在时称量配方批次领用的丙二醇。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_ingredients`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -161,13 +173,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：瓜尔胶
 - 流属性/单位：Mass / kg
 - 数量规则：存在时称量再造烟草或烟草芯配方领用的瓜尔胶。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_ingredients`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -176,13 +190,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：纤维素纤维
 - 流属性/单位：Mass / kg
 - 数量规则：存在时称量薄片或烟草芯配方添加的纤维素纤维。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_ingredients`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -191,13 +207,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：对实际实施的输送、研磨、混合、提取、蒸发、成片、干燥和切割记录计量或有依据的分表电量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -206,13 +224,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：工厂端蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：计量进入调湿、蒸发或干燥的外购蒸汽；排除由另行列入清单的场内天然气产生的蒸汽。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_steam_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -221,13 +241,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：计量直接控制的干燥机或锅炉消耗的天然气，并声明低位或高位热值基础。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_natural_gas_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -240,13 +262,15 @@ sync_with: pcr.en-US.md
 
 该产品流作为所述中间产品或参考产品离开过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：不燃烧产品组装用制备烟草物料
 - 流属性/单位：Mass / kg
 - 数量规则：实际实施的调湿、配方、成片、干燥和切割之后的净转移质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tobacco_materials`
 - 来源：`us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006`
@@ -257,13 +281,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：烟草薄片边角废物
 - 流属性/单位：Mass / kg
 - 数量规则：测量送往回收、处理或处置的烟草薄片边角废物净质量，并声明去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -272,13 +298,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：烟草加工废水
 - 流属性/单位：Volume / m3
 - 数量规则：测量处理前来自成片、烟草浸出液损失、设备清洗、空气污染控制排污及其他纳入烟草制备操作的废水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -289,13 +317,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：粒径小于 10 微米的颗粒物，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：由实测浓度和风量计算烟囱或无组织 PM10 质量，或采用纳入烟草处理设备的场址排放计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -304,13 +334,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：化石二氧化碳，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：由计量天然气和有记录的场址或辖区燃烧因子计算；未场内燃烧天然气时标记不适用。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -319,13 +351,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 kg 制备烟草物料。
+
 - 选定流：氮氧化物，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：采用烟囱监测，或由计量天然气和适用设备特定因子计算；无场内燃烧时标记不适用。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 制备烟草物料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -340,13 +374,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：不燃烧产品组装用制备烟草物料
 - 流属性/单位：Mass / kg
 - 数量规则：按场内制备领用或外购制备烟草接收记录测量领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -355,13 +391,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或有依据地分表记录皱褶、成形、切割、包裹、涂胶、滤材插入、输送和检验用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 - 来源：`us-fda-iqos-tpl-2019`; `us-epa-tobacco-processing-2006`
@@ -370,13 +408,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：醋酸纤维素中空管
 - 流属性/单位：Mass / kg
 - 数量规则：已声明结构含中空醋酸纤维管时记录组件净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -385,13 +425,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：聚乳酸滤芯
 - 流属性/单位：Mass / kg
 - 数量规则：存在聚乳酸冷却组件时记录组件净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -400,13 +442,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：醋酸纤维素口含端滤材
 - 流属性/单位：Mass / kg
 - 数量规则：存在醋酸纤维素口含端时记录组件净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -415,13 +459,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：烟草芯包裹纸
 - 流属性/单位：Mass / kg
 - 数量规则：记录直接包裹烟草部分的纸张净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -430,13 +476,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：烟草消费品外层结构纸
 - 流属性/单位：Mass / kg
 - 数量规则：记录维持组装消费品结构的外层纸张净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -445,13 +493,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：接装纸
 - 流属性/单位：Mass / kg
 - 数量规则：存在时记录连接口含端或下游组件与烟草部分的接装纸净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -460,13 +510,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：乙烯-醋酸乙烯酯胶黏剂
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退回量后，记录结构纸和接装纸黏结的胶黏剂净领用质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_materials`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -479,13 +531,15 @@ sync_with: pcr.en-US.md
 
 该产品流作为所述中间产品或参考产品离开过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：未包装含烟草的产品
 - 流属性/单位：Mass / kg
 - 数量规则：通过零售包装前的过程内物理和配方检查的合格净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -496,13 +550,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：不合格含烟草的产品
 - 流属性/单位：Mass / kg
 - 数量规则：测量不合格产品质量，并按内部返工、烟草回收、处理和处置去向分别记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -511,13 +567,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：产品组装纸边角废物
 - 流属性/单位：Mass / kg
 - 数量规则：测量离开组装的纸边角和不合格包裹材料质量，扣除有记录的内部回用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -526,13 +584,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：塑料滤材边角废物
 - 流属性/单位：Mass / kg
 - 数量规则：测量醋酸纤维素和聚乳酸边角或不合格滤材质量，并保留去向和聚合物身份。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -541,13 +601,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 kg 未包装合格产品。
+
 - 选定流：乙烯-醋酸乙烯酯胶黏剂污染固体废物
 - 流属性/单位：Mass / kg
 - 数量规则：测量送往已声明处理路线的废弃胶黏剂残余、擦拭物或受污染包装。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 未包装合格产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-fda-iqos-tpl-2019`
@@ -562,12 +624,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：未包装含烟草的产品
 - 流属性/单位：Mass / kg
 - 数量规则：从组装转移到包装的合格产品净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_release`
@@ -577,12 +641,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或有依据地分表记录批次检验、包装、喷码、装箱、托盘搬运和受控储存用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
@@ -592,12 +658,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：折叠纸板盒
 - 流属性/单位：Mass / kg
 - 数量规则：根据领用、退回和组件称重记录取得围绕销售单元投放的纸板净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -607,12 +675,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：聚丙烯包装膜
 - 流属性/单位：Mass / kg
 - 数量规则：已声明零售包装使用薄膜外包时记录投放市场的聚丙烯膜净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -622,12 +692,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：瓦楞纸箱
 - 流属性/单位：Mass / kg
 - 数量规则：记录归属于放行产品的运输箱瓦楞纸板净质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_components`
@@ -637,12 +709,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：木托盘
 - 流属性/单位：Mass / kg
 - 数量规则：按有记录的周转次数或一次性使用将实测托盘质量分配给批次，并声明重复使用次数。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_components`
@@ -652,12 +726,14 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：R-410A 制冷剂
 - 流属性/单位：Mass / kg
 - 数量规则：按实测运行时间分配包装或受控储存暖通系统的年度 R-410A 补充量；未使用 R-410A 时标记不适用。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -671,12 +747,14 @@ sync_with: pcr.en-US.md
 
 该产品流作为所述中间产品或参考产品离开过程边界。其数量按照下述规则从前景记录取得。
 
+产出计量　恰好 1,000 kg 合格成品净质量；包装质量排除在外并单独记录。原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：含烟草的产品 `653e40de-b5ea-4e0c-8542-98a32e6bae12`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1,000 kg 合格成品净质量；包装质量排除在外并单独记录。
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 来源：`eu-pef-2021`; `un-cpc-3-2025`
@@ -687,12 +765,14 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：废纸板
 - 流属性/单位：Mass / kg
 - 数量规则：测量离开包装过程的不合格零售盒和瓦楞纸板质量，扣除内部回用量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -702,12 +782,14 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：废聚丙烯薄膜
 - 流属性/单位：Mass / kg
 - 数量规则：测量离开包装过程的聚丙烯膜边角和不合格外包膜质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -717,12 +799,14 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：托盘废木材
 - 流属性/单位：Mass / kg
 - 数量规则：测量退出使用的托盘木材质量，并按已声明重复使用分配归属于批次的份额。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -734,12 +818,14 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 1,000 kg 产品净放行量。
+
 - 选定流：R-410A 制冷剂，排放到空气
 - 流属性/单位：Mass / kg
 - 数量规则：等于有记录的 R-410A 补充量并按库存变化和回收量调整；未使用 R-410A 时标记不适用。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 产品净放行量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_refrigerant_records`
@@ -755,13 +841,15 @@ sync_with: pcr.en-US.md
 
 该废水作为待处理废物投入进入处理过程。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：烟草加工废水
 - 流属性/单位：Volume / m3
 - 数量规则：计量从纳入前景过程进入场内处理系统的废水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -772,13 +860,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：计量筛分、泵送、曝气、混合、澄清和污泥脱水用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electricity_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -787,13 +877,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：三氯化铁
 - 流属性/单位：Mass / kg
 - 数量规则：由配方浓度和投加溶液质量计算三氯化铁活性质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_chemicals`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -802,13 +894,15 @@ sync_with: pcr.en-US.md
 
 该材料或能源投入因在所述操作中被消耗而进入过程边界。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：次氯酸钠
 - 流属性/单位：Mass / kg
 - 数量规则：采用氯化消毒时，由溶液浓度和投加体积计算次氯酸钠活性质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_treatment_chemicals`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -821,13 +915,15 @@ sync_with: pcr.en-US.md
 
 该废物流离开过程边界进入回收、处理或处置，并与其他废物分别记录。其数量按照下述规则从前景记录取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：脱水烟草废水处理污泥
 - 流属性/单位：Mass / kg
 - 数量规则：测量离开带式压滤机的湿污泥质量，并保留干固体含量和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -838,13 +934,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：化学需氧量，排放到水体
 - 流属性/单位：Mass / kg
 - 数量规则：相匹配的处理出水体积乘以实测 COD 浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_discharge_monitoring`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -853,13 +951,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：总氮，排放到水体
 - 流属性/单位：Mass / kg
 - 数量规则：相匹配的处理出水体积乘以实测总氮浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_discharge_monitoring`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -868,13 +968,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：总磷，排放到水体
 - 流属性/单位：Mass / kg
 - 数量规则：相匹配的处理出水体积乘以实测总磷浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_discharge_monitoring`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -883,13 +985,15 @@ sync_with: pcr.en-US.md
 
 该基本流穿过过程边界进入所述环境介质，并与其他排放分别记录。其数量按照下述前景记录或计算规则取得。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：悬浮固体，排放到水体
 - 流属性/单位：Mass / kg
 - 数量规则：相匹配的处理出水体积乘以实测总悬浮固体浓度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_discharge_monitoring`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -908,21 +1012,21 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tobacco_materials` | `tobacco_preparation` | 烟草投入与制备输出 | 接收、领用、转移和水分记录 | 物料 id；供应商；烟草形态；毛重和皮重；水分；批次；转移质量 | 经校准衡器和批次核算 | kg | 每批来料和生产批次 | 完整参考期 | 所有纳入产线 | 一致地汇总净干基或接收基质量；核对期初期末库存 | 校准、供应商规格、批次追溯和签字批记录 |
-| `cp_formulation_ingredients` | `tobacco_preparation` | 每一种配方成分 | 配方和领用记录 | 成分 id；浓度；领用质量；退回质量；批次 | 经校准配料和配方系统导出 | kg | 每批次 | 完整参考期 | 范围内全部配方 | 按成分分别汇总净领用量并归一化到输出 | 衡器校准、批准配方和物料证书 |
-| `cp_water_records` | `tobacco_preparation` | 产品水和工艺水 | 仪表和批次投加记录 | 仪表 id；起止读数；批次投加；用途；过程 | 独立水表或校准投加系统 | m3 或 kg | 每批次或每日 | 具有代表性的完整生产期 | 每个纳入过程 | 扣除核实的非工艺用水并按用途汇总 | 仪表校准和水平衡 |
-| `cp_electricity_records` | 全部过程 | 电力 | 仪表和设备记录 | 仪表 id；读数；间隔；运行时间；额定负荷；过程 | 分表；否则采用有记录的工程分配 | kWh | 连续或每班 | 至少一个代表年或完整生产期 | 全部纳入产线和处理 | 汇总计量用电；按有记录因果驱动分配共用电 | 仪表校准、覆盖率和分配核对 |
-| `cp_steam_records` | `tobacco_preparation` | 外购蒸汽 | 供应商仪表和冷凝水记录 | 蒸汽质量或能量；压力；温度；冷凝水回流 | 经校准交接或过程仪表 | kg 蒸汽或 MJ | 连续或每批次 | 完整参考期 | 纳入热设备 | 换算为已声明能量基础，回流收益仅扣除一次 | 仪表校准和热力换算记录 |
-| `cp_natural_gas_records` | `tobacco_preparation` | 天然气 | 燃料仪表和账单 | 仪表读数；体积；温度；压力；热值 | 经校准仪表并与账单核对 | m3 和 MJ | 每月并分配到批次 | 完整参考期 | 纳入锅炉和干燥机 | 使用已声明热值换算并按计量或运行时长分配 | 账单核对和仪表校准 |
-| `cp_component_materials` | `forming_assembly` | 烟草、管件、滤材、纸和胶黏剂组件 | 物料表、领用、退回和组件称重记录 | 组件 id；供应商；件数；平均质量；领用；退回；批次 | ERP 领料加组件质量核验 | kg | 每批次 | 完整参考期 | 全部组装线 | 按原子组件计算净领用量；与产品和废物质量核对 | 批准物料表、证书和称重检查 |
-| `cp_product_release` | `forming_assembly`; `packaging_release` | 合格中间品和成品输出 | 批次、件数、质量和放行记录 | 产品 id；件数；样品质量；批次净质量；不合格量；放行状态 | 经校准衡器和质量放行系统 | kg | 每批次 | 完整参考期 | 范围内全部产品 | 仅汇总放行净质量；排除包装质量 | 放行证书、抽样方案和质量平衡 |
-| `cp_packaging_components` | `packaging_release` | 每一包装组件 | 包装领用、退回和规格记录 | 组件 id；材料；件数；单件质量；领用；退回；周转次数 | ERP 领用记录和组件称重 | kg | 每批次 | 完整参考期 | 全部包装形式 | 投放市场的净组件质量；按记录周转次数分配可重复使用托盘 | 供应商规格、样品质量和退回记录 |
-| `cp_waste_records` | 全部过程 | 每一废物流 | 容器、衡器和去向记录 | 废物 id；毛重/皮重；适用时干固体；去向；处理 | 经校准衡器或经核实承包商票据 | kg | 每容器或每批运出 | 完整参考期 | 全部纳入操作 | 按原子废物和去向分别汇总；不得与产品投入相抵 | 称重票、联单和质量平衡检查 |
-| `cp_wastewater_records` | `tobacco_preparation`; `onsite_wastewater_treatment` | 烟草工艺废水 | 流量计和路线记录 | 进出水体积；来源过程；日期；处理路线 | 经校准流量计或验证水平衡 | m3 | 连续或每日 | 具有代表性的完整生产期 | 范围内全部工艺排水 | 按来源和处理路线汇总，不含生活污水 | 流量计校准、排水图和水平衡 |
-| `cp_direct_emissions` | `tobacco_preparation` | PM10 和燃烧排放 | 烟囱、风量、燃料和运行记录 | 浓度；风量；时长；燃料用量；设备；因子版本 | 合规烟囱测试或有记录计算 | kg | 许可频率并分配到批次 | 代表性运行工况 | 全部纳入排放点 | 分别计算每种污染物并按因果操作分配 | 测试报告、实验室 QA 和因子来源 |
-| `cp_refrigerant_records` | `packaging_release` | R-410A 补充和泄漏 | 维修和制冷剂库存记录 | 期初库存；采购；充注；回收；期末库存；设备 | 由认证维修记录实施质量平衡 | kg | 每次维修及年度 | 完整参考年 | 可归属暖通设备 | 泄漏=期初+采购-期末-回收-转出；按运行时间分配 | 技术人员记录和库存核对 |
-| `cp_treatment_chemicals` | `onsite_wastewater_treatment` | 三氯化铁和次氯酸钠 | 投加和浓度记录 | 化学品 id；溶液质量或体积；浓度；批次 | 经校准计量泵和供应商分析 | kg 活性物质 | 每日 | 完整处理期 | 场内处理 | 分别计算每种化学品活性质量 | 投加校准和分析证书 |
-| `cp_discharge_monitoring` | `onsite_wastewater_treatment` | 每一种水污染物 | 流量和实验室记录 | 排放体积；采样时间；COD；总氮；总磷；TSS；方法 | 流量比例采样和认可分析 | m3；mg/L；kg | 许可频率 | 具有代表性的完整生产期 | 最终受控排放 | 浓度与对应体积配对；分别报告各污染物 | 样品流转记录、方法检出限和实验室认可 |
+| `cp_tobacco_materials` | `tobacco_preparation` | 烟草投入与制备输出 | 接收、领用、转移和水分记录 | 物料 id；供应商；烟草形态；毛重和皮重；水分；批次；转移质量 | 经校准衡器和批次核算。一致地汇总净干基或接收基质量；核对期初期末库存 | kg | 每批来料和生产批次 | 完整参考期 | 所有纳入产线 | 每 1000 kg 参考流 | 校准、供应商规格、批次追溯和签字批记录 |
+| `cp_formulation_ingredients` | `tobacco_preparation` | 每一种配方成分 | 配方和领用记录 | 成分 id；浓度；领用质量；退回质量；批次 | 经校准配料和配方系统导出。按成分分别汇总净领用量并归一化到输出 | kg | 每批次 | 完整参考期 | 范围内全部配方 | 每 1000 kg 参考流 | 衡器校准、批准配方和物料证书 |
+| `cp_water_records` | `tobacco_preparation` | 产品水和工艺水 | 仪表和批次投加记录 | 仪表 id；起止读数；批次投加；用途；过程 | 独立水表或校准投加系统。扣除核实的非工艺用水并按用途汇总 | m3 或 kg | 每批次或每日 | 具有代表性的完整生产期 | 每个纳入过程 | 每 1000 kg 参考流 | 仪表校准和水平衡 |
+| `cp_electricity_records` | 全部过程 | 电力 | 仪表和设备记录 | 仪表 id；读数；间隔；运行时间；额定负荷；过程 | 分表；否则采用有记录的工程分配。汇总计量用电；按有记录因果驱动分配共用电 | kWh | 连续或每班 | 至少一个代表年或完整生产期 | 全部纳入产线和处理 | 每 1000 kg 参考流 | 仪表校准、覆盖率和分配核对 |
+| `cp_steam_records` | `tobacco_preparation` | 外购蒸汽 | 供应商仪表和冷凝水记录 | 蒸汽质量或能量；压力；温度；冷凝水回流 | 经校准交接或过程仪表。换算为已声明能量基础，回流收益仅扣除一次 | kg 蒸汽或 MJ | 连续或每批次 | 完整参考期 | 纳入热设备 | 每 1000 kg 参考流 | 仪表校准和热力换算记录 |
+| `cp_natural_gas_records` | `tobacco_preparation` | 天然气 | 燃料仪表和账单 | 仪表读数；体积；温度；压力；热值 | 经校准仪表并与账单核对。使用已声明热值换算并按计量或运行时长分配 | m3 和 MJ | 每月并分配到批次 | 完整参考期 | 纳入锅炉和干燥机 | 每 1000 kg 参考流 | 账单核对和仪表校准 |
+| `cp_component_materials` | `forming_assembly` | 烟草、管件、滤材、纸和胶黏剂组件 | 物料表、领用、退回和组件称重记录 | 组件 id；供应商；件数；平均质量；领用；退回；批次 | ERP 领料加组件质量核验。按原子组件计算净领用量；与产品和废物质量核对 | kg | 每批次 | 完整参考期 | 全部组装线 | 每 1000 kg 参考流 | 批准物料表、证书和称重检查 |
+| `cp_product_release` | `forming_assembly`; `packaging_release` | 合格中间品和成品输出 | 批次、件数、质量和放行记录 | 产品 id；件数；样品质量；批次净质量；不合格量；放行状态 | 经校准衡器和质量放行系统。仅汇总放行净质量；排除包装质量 | kg | 每批次 | 完整参考期 | 范围内全部产品 | 每 1000 kg 参考流 | 放行证书、抽样方案和质量平衡 |
+| `cp_packaging_components` | `packaging_release` | 每一包装组件 | 包装领用、退回和规格记录 | 组件 id；材料；件数；单件质量；领用；退回；周转次数 | ERP 领用记录和组件称重。投放市场的净组件质量；按记录周转次数分配可重复使用托盘 | kg | 每批次 | 完整参考期 | 全部包装形式 | 每 1000 kg 参考流 | 供应商规格、样品质量和退回记录 |
+| `cp_waste_records` | 全部过程 | 每一废物流 | 容器、衡器和去向记录 | 废物 id；毛重/皮重；适用时干固体；去向；处理 | 经校准衡器或经核实承包商票据。按原子废物和去向分别汇总；不得与产品投入相抵 | kg | 每容器或每批运出 | 完整参考期 | 全部纳入操作 | 每 1000 kg 参考流 | 称重票、联单和质量平衡检查 |
+| `cp_wastewater_records` | `tobacco_preparation`; `onsite_wastewater_treatment` | 烟草工艺废水 | 流量计和路线记录 | 进出水体积；来源过程；日期；处理路线 | 经校准流量计或验证水平衡。按来源和处理路线汇总，不含生活污水 | m3 | 连续或每日 | 具有代表性的完整生产期 | 范围内全部工艺排水 | 每 1000 kg 参考流 | 流量计校准、排水图和水平衡 |
+| `cp_direct_emissions` | `tobacco_preparation` | PM10 和燃烧排放 | 烟囱、风量、燃料和运行记录 | 浓度；风量；时长；燃料用量；设备；因子版本 | 合规烟囱测试或有记录计算。分别计算每种污染物并按因果操作分配 | kg | 许可频率并分配到批次 | 代表性运行工况 | 全部纳入排放点 | 每 1000 kg 参考流 | 测试报告、实验室 QA 和因子来源 |
+| `cp_refrigerant_records` | `packaging_release` | R-410A 补充和泄漏 | 维修和制冷剂库存记录 | 期初库存；采购；充注；回收；期末库存；设备 | 由认证维修记录实施质量平衡。泄漏=期初+采购-期末-回收-转出；按运行时间分配 | kg | 每次维修及年度 | 完整参考年 | 可归属暖通设备 | 每 1000 kg 参考流 | 技术人员记录和库存核对 |
+| `cp_treatment_chemicals` | `onsite_wastewater_treatment` | 三氯化铁和次氯酸钠 | 投加和浓度记录 | 化学品 id；溶液质量或体积；浓度；批次 | 经校准计量泵和供应商分析。分别计算每种化学品活性质量 | kg 活性物质 | 每日 | 完整处理期 | 场内处理 | 每 1000 kg 参考流 | 投加校准和分析证书 |
+| `cp_discharge_monitoring` | `onsite_wastewater_treatment` | 每一种水污染物 | 流量和实验室记录 | 排放体积；采样时间；COD；总氮；总磷；TSS；方法 | 流量比例采样和认可分析。浓度与对应体积配对；分别报告各污染物 | m3；mg/L；kg | 许可频率 | 具有代表性的完整生产期 | 最终受控排放 | 每 1000 kg 参考流 | 样品流转记录、方法检出限和实验室认可 |
 
 ### 计算规则
 
@@ -933,6 +1037,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 烟草制备与组装 | 期初库存+接收-期末库存=合格转移+返工+各废物+实测损失；调查超过场址批准阈值的未核对损失 | 库存、接收、转移、产品、返工和废物记录 | 核对后的物料平衡 | `us-epa-tobacco-processing-2006` |
 | `calc_wastewater_load` | 每种排放到水体的污染物 | 负荷 kg = 对应排放体积 m3 × 浓度 mg/L × 0.001 | 流量和污染物浓度 | 排放到水体的污染物 kg | `us-epa-tobacco-processing-2006` |
 | `calc_refrigerant_loss` | R-410A | 排放质量=期初库存+采购-期末库存-回收量-转出量 | 年度制冷剂库存和维修记录 | 排放到空气的 R-410A kg |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

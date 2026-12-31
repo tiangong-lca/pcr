@@ -41,7 +41,7 @@ This is an intermediate-product, cradle-to-factory-gate rule. The foreground sta
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ Record every incoming lot of bovine, buffalo, sheep, or goat fatty material, gre
 - Amount rule: Calibrated net receipt mass, corrected only for documented stock transfers or rejected material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_raw_material_lots`
@@ -130,7 +130,7 @@ Record the species-segregated material transferred to the rendering equipment af
 - Amount rule: Measured transfer mass or calculated receipt mass minus separately measured rejects and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_balance`
@@ -146,7 +146,7 @@ Record material rejected during inspection, trimming, or preparation and its act
 - Amount rule: Measured rejected mass by reason and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
@@ -163,13 +163,15 @@ Record material rejected during inspection, trimming, or preparation and its act
 
 Record the prepared feed transferred from receipt by species, lot, and grade.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Prepared fatty material
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or reconciled transfer mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_balance`
 
@@ -177,13 +179,15 @@ Record the prepared feed transferred from receipt by species, lot, and grade.
 
 Record purchased steam, fuel, or separately metered recovered heat used by the rendering operation. Recovered energy must retain its source and allocation treatment.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Steam, fuel, or recovered heat, route-specific
 - Flow property / unit: Energy or fuel mass/volume / metered unit
 - Amount rule: Metered use, invoice allocation supported by operating hours, or documented energy balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -191,13 +195,15 @@ Record purchased steam, fuel, or separately metered recovered heat used by the r
 
 Record electricity for size reduction, cooking, presses, decanters, centrifuges, pumps, filtration, and attributable controls.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Electricity, market or supplier-specific as documented
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered consumption or documented facility-meter allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 
@@ -205,13 +211,15 @@ Record electricity for size reduction, cooking, presses, decanters, centrifuges,
 
 Record water that enters the process or attributable cleaning system, segregated by source and use. A dry-rendering route may legitimately report no process water but must still record cleaning water.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Water supply by source and treatment
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or reconciled water supplied to rendering and attributable cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_cleaning`
 
@@ -227,13 +235,15 @@ Record water that enters the process or attributable cleaning system, segregated
 
 Record rendered fat leaving primary phase separation, before any declared downstream conditioning.
 
+Source basis — per rendering batch or reporting period.
+
 - Selected flow: Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured net mass, reconciled with tank inventory change and sampling losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per rendering batch or reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
 
@@ -241,13 +251,15 @@ Record rendered fat leaving primary phase separation, before any declared downst
 
 Record greaves, proteinaceous solids, bones, or other marketable outputs separately by legal category, grade, mass, destination, and value. Do not combine marketable products with wastes.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Route-specific rendering co-product
 - Flow property / unit: Mass / kg
 - Amount rule: Measured output mass by co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
 
@@ -257,13 +269,15 @@ Record greaves, proteinaceous solids, bones, or other marketable outputs separat
 
 Record the aqueous phase and cleaning wastewater at the point it enters on-site treatment or leaves the facility, including its treatment destination and relevant pollutant load data.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Wastewater, route- and treatment-specific
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or water-balance-derived volume; pollutant loads use measured concentration and flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions_and_waste`
 
@@ -271,13 +285,15 @@ Record the aqueous phase and cleaning wastewater at the point it enters on-site 
 
 Record solids, sludge, screenings, and off-specification material by legal status and actual treatment route.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Rendering residue or treatment waste, route-specific
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass or documented container/hauler record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions_and_waste`
 
@@ -287,13 +303,15 @@ Record solids, sludge, screenings, and off-specification material by legal statu
 
 Record measured or calculated direct releases from rendering, odour-control equipment, boilers, and other included combustion. Do not duplicate emissions already represented by a purchased-energy dataset.
 
+Source basis — per 1 kg crude tallow output.
+
 - Selected flow: Individual elementary flows to air selected for each reported substance
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or calculation from collected activity data using a disclosed source-backed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_and_waste`
 
@@ -307,13 +325,15 @@ Record measured or calculated direct releases from rendering, odour-control equi
 
 Record crude tallow entering each included purification, refining, or modification route without mixing species or grades in the inventory record.
 
+Source basis — per 1 kg conditioned tallow output.
+
 - Selected flow: Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured transfer mass and tank inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
 
@@ -321,13 +341,15 @@ Record crude tallow entering each included purification, refining, or modificati
 
 Record water, electricity, heat, acids, alkalis, bleaching media, filter aids, antioxidants, catalysts, hydrogen, and other inputs individually when used; the row is instantiated once per actual input.
 
+Source basis — per 1 kg conditioned tallow output.
+
 - Selected flow: Actual utility or process-aid product
 - Flow property / unit: Applicable mass, volume, or energy property / recorded unit
 - Amount rule: Meter, batch sheet, invoice, dosing log, or stock-change record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
 
@@ -343,13 +365,15 @@ Record water, electricity, heat, acids, alkalis, bleaching media, filter aids, a
 
 Record the tallow leaving the last included conditioning step and state every applied refinement or modification.
 
+Source basis — per conditioning batch or reporting period.
+
 - Selected flow: Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured net mass reconciled with inventory and conditioning losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning batch or reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_balance`
 - Sources: `codex-cxs-211-1999`
@@ -360,13 +384,15 @@ Record the tallow leaving the last included conditioning step and state every ap
 
 Record soapstock, spent media, sludge, wastewater, off-specification fractions, and other residues individually by mass or volume and treatment route.
 
+Source basis — per 1 kg conditioned tallow output.
+
 - Selected flow: Actual conditioning waste or wastewater
 - Flow property / unit: Mass or Volume / kg or m3
 - Amount rule: Measured or reconciled quantity by waste type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions_and_waste`
 
@@ -376,13 +402,15 @@ Record soapstock, spent media, sludge, wastewater, off-specification fractions, 
 
 Record direct air or water releases from included conditioning and treatment steps as individual elementary flows.
 
+Source basis — per 1 kg conditioned tallow output.
+
 - Selected flow: Individual elementary flow selected for the emitted substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or calculation from collected activity data with a disclosed source-backed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conditioned tallow output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_and_waste`
 
@@ -401,7 +429,7 @@ Record crude or conditioned tallow entering product storage, matching the declar
 - Amount rule: Measured transfer mass and tank inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_and_quality`
@@ -415,7 +443,7 @@ Record tank heating, pumping, loading electricity, inert gas, and packaging sepa
 - Amount rule: Meter, invoice, packaging issue, or documented reuse record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_and_quality`
@@ -432,12 +460,14 @@ Record tank heating, pumping, loading electricity, inert gas, and packaging sepa
 
 This is the reference product in the declared dispatch condition. Product identity and quality qualifiers must match the lot and the intended use.
 
+Output measurement — 1 kg calibrated net dispatch mass, excluding packaging.
+
 - Selected flow: Tallow `74260d26-09ba-4d24-93bd-c7687c2f2511`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg calibrated net dispatch mass, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unsd-cpc-3-0-2025`
@@ -453,7 +483,7 @@ Record actual tank bottoms, spills recovered as waste, rejected product, and pac
 - Amount rule: Measured quantity, inventory reconciliation, or documented waste-transfer record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dispatch_and_quality`
@@ -469,7 +499,7 @@ Record actual direct releases from storage, heating, loading, spills, and on-sit
 - Amount rule: Direct measurement or calculation from collected activity data with a disclosed source-backed factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tallow at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions_and_waste`
@@ -491,13 +521,13 @@ Record actual direct releases from storage, heating, loading, spills, and on-sit
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_raw_material_lots` | `raw_material_receipt` | Raw fatty material identity and receipt | Lot receipt, supplier declaration, weighbridge record, and eligibility record | date/time; supplier and source facility; lot id; species; species share if a physical blend; tissue/material subtype; legal category; grade; intended use; slaughter/fitness evidence when applicable; preservation state; gross, tare, and net mass; rejected mass; inbound route | Calibrated weighing linked to lot inspection and supplier documentation | kg and declared condition | Each receipt lot | All lots in the representative production period | Each source facility and rendering site | Sum accepted net mass by species, subtype, grade, and route; never aggregate unidentified species | Calibration record; lot traceability; supplier declaration; food-safety or legal eligibility evidence where applicable |
-| `cp_energy_records` | `thermal_rendering` | Electricity, fuel, steam, and recovered heat | Meter, invoice, fuel stock, steam record, and operating log | meter id; opening/closing reading; fuel quantity; electricity; steam mass/pressure/temperature; recovered heat source; process operating hours; allocation driver; conversion factor and source | Submetering preferred; otherwise reconciled facility meter or invoice with documented allocation | kWh, MJ, kg, m3 | Each batch, shift, or meter interval | Representative production period including shutdown/start-up treatment | Each included process and site | Convert with documented factors, subtract separately metered non-process use, and normalize to process output | Meter calibration; invoice reconciliation; fuel/steam specification; allocation worksheet |
-| `cp_water_and_cleaning` | `thermal_rendering` | Process and cleaning water | Water meter, cleaning log, and chemical dosing record | source; meter readings; process use; cleaning use; recirculation; discharge route; cleaning agent and dose | Metered by use where practical; otherwise water balance with documented allocation | m3, kg | Each batch, cleaning event, or meter interval | Representative production period | Each rendering, conditioning, and cleaning system | Sum by source and use; keep recirculated water separate from fresh withdrawal | Meter calibration; cleaning log; water balance closure |
-| `cp_mass_balance` | `thermal_rendering` | Materials, products, co-products, rejects, residues, and stock | Batch sheet, tank gauge, weighbridge, laboratory sample, and inventory record | opening/closing stock; receipts/transfers; species; grade; crude and conditioned tallow; co-product masses; wastewater/aqueous phase; residues; sampling and spill losses | Direct weighing or calibrated tank measurement with reconciled stock change | kg and m3 where applicable | Each batch or continuous-production reconciliation period | Representative production period | Each process, species, grade, and site | Inputs plus opening stock equal outputs plus closing stock and recorded losses within a declared site-specific tolerance | Scale/tank calibration; signed batch records; reconciliation report and investigation of deviations |
-| `cp_conditioning_records` | `tallow_conditioning` | Conditioning inputs and route | Batch recipe, dosing log, meter, and stock record | conditioning step; temperature/time where relevant; water; heat; electricity; acid/alkali; bleaching/filter media; catalyst or hydrogen; additives; input/output mass; residues | Batch records and calibrated dosing or utility measurement | kg, m3, kWh, MJ | Each conditioning batch or meter interval | All included conditioning campaigns | Each declared technology and site | Aggregate only identical species, grade, route, and product specification | Batch authorization; meter/dosing calibration; material specification; route traceability |
-| `cp_direct_emissions_and_waste` | `thermal_rendering` | Direct air/water emissions and waste destinations | Stack/vent measurement, wastewater sample and flow, emission calculation, waste transfer, and treatment record | substance; compartment; point; flow; concentration; sampling time; activity data; factor and source; waste type; legal status; mass/volume; destination; on-site treatment | Direct measurement where required; otherwise calculation from collected activity using a disclosed source-backed factor | kg, m3, concentration unit | At permit/monitoring frequency and for each waste transfer | Representative production period, including abnormal events disclosed separately | Every included emission point and treatment route | Calculate loads from matched flow and concentration periods; sum by substance and compartment; normalize after treatment boundary is fixed | Laboratory accreditation/QA; sampling plan; monitor calibration; factor source; waste manifest; permit record |
-| `cp_dispatch_and_quality` | `storage_dispatch` | Product mass, condition, quality, and packaging | Tank record, dispatch weigh ticket, certificate of analysis, packaging issue, and product release | lot id; species/subtype; grade/use; route; refining status; temperature/state; gross/tare/net mass; packaging; moisture/volatile matter; insoluble impurities; applicable quality tests; specification; release decision | Calibrated net weighing linked to lot release and laboratory record | kg and test-specific units | Each dispatch lot | All dispatched lots in the representative production period | Each product, storage system, and site | Sum only conforming net mass on the declared condition basis; keep off-specification product separate | Scale calibration; certificate of analysis; specification and release approval; traceability to input lots |
+| `cp_raw_material_lots` | `raw_material_receipt` | Raw fatty material identity and receipt | Lot receipt, supplier declaration, weighbridge record, and eligibility record | date/time; supplier and source facility; lot id; species; species share if a physical blend; tissue/material subtype; legal category; grade; intended use; slaughter/fitness evidence when applicable; preservation state; gross, tare, and net mass; rejected mass; inbound route | Calibrated weighing linked to lot inspection and supplier documentation. Sum accepted net mass by species, subtype, grade, and route; never aggregate unidentified species | kg and declared condition | Each receipt lot | All lots in the representative production period | Each source facility and rendering site | per 1 kg reference flow | Calibration record; lot traceability; supplier declaration; food-safety or legal eligibility evidence where applicable |
+| `cp_energy_records` | `thermal_rendering` | Electricity, fuel, steam, and recovered heat | Meter, invoice, fuel stock, steam record, and operating log | meter id; opening/closing reading; fuel quantity; electricity; steam mass/pressure/temperature; recovered heat source; process operating hours; allocation driver; conversion factor and source | Submetering preferred; otherwise reconciled facility meter or invoice with documented allocation. Convert with documented factors, subtract separately metered non-process use, and normalize to process output | kWh, MJ, kg, m3 | Each batch, shift, or meter interval | Representative production period including shutdown/start-up treatment | Each included process and site | per 1 kg reference flow | Meter calibration; invoice reconciliation; fuel/steam specification; allocation worksheet |
+| `cp_water_and_cleaning` | `thermal_rendering` | Process and cleaning water | Water meter, cleaning log, and chemical dosing record | source; meter readings; process use; cleaning use; recirculation; discharge route; cleaning agent and dose | Metered by use where practical; otherwise water balance with documented allocation. Sum by source and use; keep recirculated water separate from fresh withdrawal | m3, kg | Each batch, cleaning event, or meter interval | Representative production period | Each rendering, conditioning, and cleaning system | per 1 kg reference flow | Meter calibration; cleaning log; water balance closure |
+| `cp_mass_balance` | `thermal_rendering` | Materials, products, co-products, rejects, residues, and stock | Batch sheet, tank gauge, weighbridge, laboratory sample, and inventory record | opening/closing stock; receipts/transfers; species; grade; crude and conditioned tallow; co-product masses; wastewater/aqueous phase; residues; sampling and spill losses | Direct weighing or calibrated tank measurement with reconciled stock change. Inputs plus opening stock equal outputs plus closing stock and recorded losses within a declared site-specific tolerance | kg and m3 where applicable | Each batch or continuous-production reconciliation period | Representative production period | Each process, species, grade, and site | per 1 kg reference flow | Scale/tank calibration; signed batch records; reconciliation report and investigation of deviations |
+| `cp_conditioning_records` | `tallow_conditioning` | Conditioning inputs and route | Batch recipe, dosing log, meter, and stock record | conditioning step; temperature/time where relevant; water; heat; electricity; acid/alkali; bleaching/filter media; catalyst or hydrogen; additives; input/output mass; residues | Batch records and calibrated dosing or utility measurement. Aggregate only identical species, grade, route, and product specification | kg, m3, kWh, MJ | Each conditioning batch or meter interval | All included conditioning campaigns | Each declared technology and site | per 1 kg reference flow | Batch authorization; meter/dosing calibration; material specification; route traceability |
+| `cp_direct_emissions_and_waste` | `thermal_rendering` | Direct air/water emissions and waste destinations | Stack/vent measurement, wastewater sample and flow, emission calculation, waste transfer, and treatment record | substance; compartment; point; flow; concentration; sampling time; activity data; factor and source; waste type; legal status; mass/volume; destination; on-site treatment | Direct measurement where required; otherwise calculation from collected activity using a disclosed source-backed factor. Calculate loads from matched flow and concentration periods; sum by substance and compartment; normalize after treatment boundary is fixed | kg, m3, concentration unit | At permit/monitoring frequency and for each waste transfer | Representative production period, including abnormal events disclosed separately | Every included emission point and treatment route | per 1 kg reference flow | Laboratory accreditation/QA; sampling plan; monitor calibration; factor source; waste manifest; permit record |
+| `cp_dispatch_and_quality` | `storage_dispatch` | Product mass, condition, quality, and packaging | Tank record, dispatch weigh ticket, certificate of analysis, packaging issue, and product release | lot id; species/subtype; grade/use; route; refining status; temperature/state; gross/tare/net mass; packaging; moisture/volatile matter; insoluble impurities; applicable quality tests; specification; release decision | Calibrated net weighing linked to lot release and laboratory record. Sum only conforming net mass on the declared condition basis; keep off-specification product separate | kg and test-specific units | Each dispatch lot | All dispatched lots in the representative production period | Each product, storage system, and site | per 1 kg reference flow | Scale calibration; certificate of analysis; specification and release approval; traceability to input lots |
 | `cp_allocation_records` | `thermal_rendering` | Allocation and co-product evidence | Output mass, sales record, market evidence, and allocation worksheet | output identity; species; grade; legal status; mass; price; currency; market and date; destination; directly attributable inputs; allocation method; justification; factor | Reconcile production and sales records at the same process gate and period | kg, currency/kg, dimensionless factor | Each reporting period and material method change | Same period as inventory data | Each multifunctional process and site | Apply subdivision first; calculate any economic shares from matched output masses and contemporaneous values; retain species-specific factors | Sales/invoice evidence; mass reconciliation; approved method rationale; sensitivity result where required |
 
 ### Calculation Rules
@@ -510,6 +540,7 @@ Record actual direct releases from storage, heating, loading, spills, and on-sit
 | `calc_emission_load` | Direct measured emission | Emission load = matched concentration x matched flow, with unit and moisture/standard-condition conversions documented; calculated emissions instead use collected activity x disclosed source-backed factor | concentration and flow, or activity and factor | kg substance by compartment |  |
 | `calc_economic_allocation` | Remaining non-subdividable multifunctional burden | Economic share for output i = (mass_i x contemporaneous gate price_i) / sum(mass_j x gate price_j); apply only after higher-priority options are rejected and keep species groups separate | output masses; matched prices; directly attributable burdens | allocation shares and allocated inventory | `eu-pef-2021` |
 | `calc_traceable_species_blend` | Marketed physical blend | Blend inventory per kg = sum(actual mass share_s x species-specific inventory_s); shares must sum to one after rounding reconciliation | actual species masses and species-specific inventories | declared lot-weighted blend inventory |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

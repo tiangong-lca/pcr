@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 合格成品净质量，不含可移除包装 |
 | How well | 满足已声明的材料、结构、网目或制品几何形状、尺寸、干态或湿态强力、后整理、附件和验收试验规格 |
 | How long or cycle | 制造设施门口的一个生产批次；本门到门单位不包含使用寿命 |
-| reference_flow_link | 功能单位由声明调湿状态下恰好 1,000 kg 净参考产品实现 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 净成品 |
+| 参考数量 | 1000 |
 | 参考产品流 | 捻线、绳或索制成的打结鱼网，纺织材料的鱼网制品，未另列明的纱、纱条、捻线、绳、索和缆的制品 `e3759580-0bc6-4410-a0fe-f8b239ba715d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 制品形态和预期用途；CPC 27320 范围确认；聚合物或纤维家族及质量分数；原生或再生成分口径；单丝、复丝、加捻、编织或其他纱线结构；线密度或直径；打结或无结结构；结型；网目几何与开口或非网制品尺寸；干态或湿态试验条件；断裂强力要求；颜色；涂层、染色及其他后整理；附件及其材料；产品净质量口径；含湿或调湿状态；生产地域；技术路线；报告期 |
 
 天工参考身份先由 hybrid search 发现，再经 state-code-100 直接读取确认：它是公开的 Product flow，分类为 CPC 27320，定量参考属性为 Mass。参考单位采用已核验 Units of mass 组中的 kg。类别范围和技术限定信息由 `un-cpc-v3-2025`、`fao-fisheries-assessment-2013`、`iso-1107-2017`、`iso-858-1973`、`iso-1805-2006`、`iso-1806-2002` 和 `iso-16663-1-2009` 支持。
+
+产品及交付条件　功能单位由声明调湿状态下恰好 1,000 kg 净参考产品实现
+
+计量口径　1,000 kg 净成品
 
 ## 4. 计量与单位规则
 
@@ -101,12 +105,14 @@ sync_with: pcr.en-US.md
 
 仅对消耗该确切聚合物和收到纱线形态的批次记录聚酰胺网线。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyamide netting yarn
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -116,12 +122,14 @@ sync_with: pcr.en-US.md
 
 聚酯网线与所有其他聚合物分别记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyester netting yarn
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -131,12 +139,14 @@ sync_with: pcr.en-US.md
 
 只有聚丙烯网线实际跨越设施边界时才记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polypropylene netting yarn
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -146,12 +156,14 @@ sync_with: pcr.en-US.md
 
 聚乙烯网线与聚乙烯绳和外购网片分别记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyethylene netting yarn
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -161,12 +173,14 @@ sync_with: pcr.en-US.md
 
 棉网捻线仅表示棉；其他天然纤维须在生成的数据集中建立自己的卡片。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Cotton netting twine
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -176,12 +190,14 @@ sync_with: pcr.en-US.md
 
 制成网转化路线的外购未整理聚酰胺网片单独记录，不与纱线合并。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Preformed polyamide netting
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -191,12 +207,14 @@ sync_with: pcr.en-US.md
 
 外购未整理聚乙烯网片作为独立的收到中间产品记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Preformed polyethylene netting
 - 流属性/单位：Mass / kg
 - 数量规则：收到量称重、按库存变化调整并归一到参考产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -206,12 +224,14 @@ sync_with: pcr.en-US.md
 
 聚乙烯绳用作网边、上纲、下纲、装配件或制品组件时记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyethylene rope
 - 流属性/单位：Mass / kg
 - 数量规则：生产批次领用称量减去有记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -221,12 +241,14 @@ sync_with: pcr.en-US.md
 
 聚丙烯绳与聚乙烯绳及聚丙烯纱分别记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polypropylene rope
 - 流属性/单位：Mass / kg
 - 数量规则：生产批次领用称量减去有记录的退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -236,12 +258,14 @@ sync_with: pcr.en-US.md
 
 拼接网片或连接组件时使用的聚酰胺缝合线或连接线单独记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyamide sewing thread
 - 流属性/单位：Mass / kg
 - 数量规则：生产批次称量领用或库存控制领用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -251,12 +275,14 @@ sync_with: pcr.en-US.md
 
 成网机、裁切、缝合、插接、热定形、通风、干燥和包装用电，仅在电压和供应组合一致时作为一个设施供电交换计量。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Electricity, low voltage, facility supply
 - 流属性/单位：Energy / kWh
 - 数量规则：分表计量，或用有记录的设备功率乘运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -266,12 +292,14 @@ sync_with: pcr.en-US.md
 
 发生洗涤、染色、涂层配制或其他湿法后整理时，记录其外供淡水。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Freshwater, supplied process water
 - 流属性/单位：Volume / m3
 - 数量规则：计量进水并分配到声明产品批次
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
@@ -281,12 +309,14 @@ sync_with: pcr.en-US.md
 
 只有饱和蒸汽为热定形、洗涤、染色、干燥或涂层跨越设施边界交付时才记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Steam, saturated, purchased
 - 流属性/单位：Mass / kg
 - 数量规则：供应商计量或锅炉房交付记录，并声明压力和凝结水回流条件
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_steam_records`
@@ -296,12 +326,14 @@ sync_with: pcr.en-US.md
 
 随产品供应的瓦楞纸箱按实际领用质量记录，并排除在参考产品质量之外。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Corrugated board box
 - 流属性/单位：Mass / kg
 - 数量规则：纸箱实测或规格质量乘使用数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -319,12 +351,14 @@ sync_with: pcr.en-US.md
 
 最终调湿和检验后称量产出；排除可移除包装。
 
+产出计量　合格净产出归一为恰好 1,000 kg。原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：捻线、绳或索制成的打结鱼网，纺织材料的鱼网制品，未另列明的纱、纱条、捻线、绳、索和缆的制品 `e3759580-0bc6-4410-a0fe-f8b239ba715d`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：合格净产出归一为恰好 1,000 kg
+- 数量规则：1000 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -336,12 +370,14 @@ sync_with: pcr.en-US.md
 
 清洁或受污染的聚酰胺边角料分别称量并声明去向。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyamide netting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：废物容器称量，按库存及经核实的同线回用调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -351,12 +387,14 @@ sync_with: pcr.en-US.md
 
 聚酯边角料不得与聚酰胺或聚烯烃边角料合并。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyester netting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：废物容器称量，按库存及经核实的同线回用调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -366,12 +404,14 @@ sync_with: pcr.en-US.md
 
 聚丙烯边角料作为单一聚合物特定废物交换记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polypropylene netting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：废物容器称量，按库存及经核实的同线回用调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -381,12 +421,14 @@ sync_with: pcr.en-US.md
 
 聚乙烯边角料与聚丙烯及混合废物分别记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Polyethylene netting offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：废物容器称量，按库存及经核实的同线回用调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -396,12 +438,14 @@ sync_with: pcr.en-US.md
 
 转移至现场或外部处理的废水与淡水投入及直接水体排放分别记录。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Wastewater from textile-net finishing
 - 流属性/单位：Volume / m3
 - 数量规则：排放计量或经核对的湿法过程水衡算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -411,12 +455,14 @@ sync_with: pcr.en-US.md
 
 前景边界内废弃的瓦楞纸箱按独立废物流称量。
 
+原始记录基准　每 1,000 kg 净参考产品。
+
 - 选定流：Waste corrugated board box
 - 流属性/单位：Mass / kg
 - 数量规则：废弃纸箱称量，扣除有记录的退回或再使用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净参考产品
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -435,16 +481,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `net_article_manufacture` | 纺织和装配材料投入 | 采购、收货、领用和库存记录 | supplier; material identity; grade; construction; lot; opening stock; receipts; issues; returns; closing stock; mass; moisture basis | 按生产记录核对批次领用和库存变化 | kg | 每批并按月核对 | 与产出相同的代表期 | 报告设施及声明的外包工序 | 按确切材料身份和产品批次汇总；不得跨聚合物分组 | 供应商规格、地磅或校准秤记录、库存核对 |
-| `cp_energy_records` | `net_article_manufacture` | 电力投入 | 电表和设备运行记录 | meter id; voltage; supply contract; start/end reading; machine power; runtime; lot | 优先分表；否则采用有记录的功率—时间计算 | kWh | 每批、每班或每个计量区间 | 至少一个代表性生产期 | 范围内设备和共用服务 | 采用有记录的因果驱动因子分配共用量 | 电表校准、发票核对、运行日志 |
-| `cp_water_steam_records` | `net_article_manufacture` | 淡水和外购蒸汽 | 计量和供应商记录 | water meter; steam meter; pressure; temperature; condensate return; batch; start/end reading | 各载体分别计量并核对水衡算 | m3 or kg | 每批或每个计量区间 | 与湿法/热法生产相同期间 | 范围内湿法和热法工序 | 各载体核对后再归一化 | 校准、供应商发票、水衡算 |
-| `cp_packaging_records` | `net_article_manufacture` | 包装投入 | 包装清单和材料规格 | component id; material; unit mass; units used; returns; recycled content | 称量代表性组件或使用经核验的规格 | kg | 每种包装规格和批次 | 报告期内现行包装设计 | 报告设施发出的产品 | 每个原子包装组件分别求和 | 供应商规格和包装记录 |
+| `cp_material_receipts` | `net_article_manufacture` | 纺织和装配材料投入 | 采购、收货、领用和库存记录 | supplier; material identity; grade; construction; lot; opening stock; receipts; issues; returns; closing stock; mass; moisture basis | 按生产记录核对批次领用和库存变化。按确切材料身份和产品批次汇总；不得跨聚合物分组 | kg | 每批并按月核对 | 与产出相同的代表期 | 报告设施及声明的外包工序 | 每 1000 kg 参考流 | 供应商规格、地磅或校准秤记录、库存核对 |
+| `cp_energy_records` | `net_article_manufacture` | 电力投入 | 电表和设备运行记录 | meter id; voltage; supply contract; start/end reading; machine power; runtime; lot | 优先分表；否则采用有记录的功率—时间计算。采用有记录的因果驱动因子分配共用量 | kWh | 每批、每班或每个计量区间 | 至少一个代表性生产期 | 范围内设备和共用服务 | 每 1000 kg 参考流 | 电表校准、发票核对、运行日志 |
+| `cp_water_steam_records` | `net_article_manufacture` | 淡水和外购蒸汽 | 计量和供应商记录 | water meter; steam meter; pressure; temperature; condensate return; batch; start/end reading | 各载体分别计量并核对水衡算。各载体核对后再归一化 | m3 or kg | 每批或每个计量区间 | 与湿法/热法生产相同期间 | 范围内湿法和热法工序 | 每 1000 kg 参考流 | 校准、供应商发票、水衡算 |
+| `cp_packaging_records` | `net_article_manufacture` | 包装投入 | 包装清单和材料规格 | component id; material; unit mass; units used; returns; recycled content | 称量代表性组件或使用经核验的规格。每个原子包装组件分别求和 | kg | 每种包装规格和批次 | 报告期内现行包装设计 | 报告设施发出的产品 | 每 1000 kg 参考流 | 供应商规格和包装记录 |
 | `cp_product_output` | `net_article_manufacture` | 参考产品产出 | 批次、称量和质量放行记录 | product id; lot; gross mass; packaging tare; net mass; conditioning state; rejected mass; test result | 声明调湿和质量放行后校准称量 | kg | 每批 | 完整报告期 | 范围内全部合格产出 | 仅汇总合格净产出 | 秤校准、试验报告、放行记录 |
-| `cp_waste_records` | `net_article_manufacture` | 聚合物特定边角料、废水和包装废物 | 废物容器、计量、转移和去向记录 | waste identity; polymer; contamination; mass or volume; same-line return; destination; receiver; date | 每种废物流称量或计量废水；核对转移 | kg or m3 | 每个容器、转移或排放区间 | 完整报告期 | 范围内离开设施或内部回流的所有废物 | 保持废物身份和去向分开；仅扣除经核实的同线回流 | 秤或流量计校准、转移单、接收方证据 |
+| `cp_waste_records` | `net_article_manufacture` | 聚合物特定边角料、废水和包装废物 | 废物容器、计量、转移和去向记录 | waste identity; polymer; contamination; mass or volume; same-line return; destination; receiver; date | 每种废物流称量或计量废水；核对转移。保持废物身份和去向分开；仅扣除经核实的同线回流 | kg or m3 | 每个容器、转移或排放区间 | 完整报告期 | 范围内离开设施或内部回流的所有废物 | 每 1000 kg 参考流 | 秤或流量计校准、转移单、接收方证据 |
 
 ### 计算规则
 

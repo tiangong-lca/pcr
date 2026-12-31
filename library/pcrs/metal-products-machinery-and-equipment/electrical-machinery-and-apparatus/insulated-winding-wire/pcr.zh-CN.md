@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格净绕组线，不含线轴、线盘、托盘及其他包装 |
 | How well | 符合所声明产品规范、导体材料与几何形状、绝缘体系与等级、热级、尺寸公差、电气试验和验收准则 |
 | How long or cycle | 一个已声明生产批次或其他有记录的代表性期间，并按合格产出归一化 |
-| reference_flow_link | 功能单位由已核验的天工 Product flow Magnet wire / 电磁线表示 |
+| reference_flow_link | `accepted_insulated_winding_wire` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | Magnet wire / 电磁线 `2bf8a4db-b29e-404a-ae6c-402adbb77af4` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 导体材料；导体形状和公称尺寸；适用时的平均直径类别；绝缘体系和材料；绝缘等级或漆膜厚度等级；热级；适用产品规范和试验方法；生产路线；生产地理范围；生产期间；合格净质量与成品率基准；适用时的涂覆和润滑技术；包装排除 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　功能单位由已核验的天工 Product flow Magnet wire / 电磁线表示
 
 ## 4. 计量与单位规则
 
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至生产批次的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conductor_and_yield`
@@ -126,7 +128,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用量减有记录的退回或回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conductor_and_yield`
@@ -141,7 +143,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接计量，或由计量的生产线总量按规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -156,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或与发票核对的消耗量，按能源分配规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -171,7 +173,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至导体制备的实测补充水量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_cooling`
@@ -189,13 +191,15 @@ sync_with: pcr.en-US.md
 
 记录转入绝缘施加的合格导体，并保留材料、形状、尺寸和表面状态。
 
+原始记录基准　每单位转入绝缘施加的过程产出。
+
 - 选定流：制备后绕组线导体中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或由合格长度和实测线密度核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位转入绝缘施加的过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conductor_and_yield`
 - 来源：
@@ -211,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废料质量，并与转移量和库存变化核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -226,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运废物质量加有记录的库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -241,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至生产批次的实测排放水量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_cooling`
@@ -258,7 +262,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测质量排放，或由实测燃料和经批准因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -274,13 +278,15 @@ sync_with: pcr.en-US.md
 
 沿用 `conductor_preparation` 的导体身份和质量，不得替换为通用电缆导体。
 
+原始记录基准　每单位过程产出。
+
 - 选定流：制备后绕组线导体中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：导体制备环节的关联转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_conductor_and_yield`
 - 来源：
@@ -294,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用量减有记录的退回量和回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_insulation_and_solvent`
@@ -309,7 +315,7 @@ sync_with: pcr.en-US.md
 - 数量规则：依据采购、期初期末库存、回收溶剂、产品留存、废物和实测排放建立场址溶剂平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_insulation_and_solvent`
@@ -324,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接计量，或由计量的生产线总量按规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -339,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或与发票核对的消耗量，按能源分配规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -354,7 +360,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至绝缘施加的实测补充水量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_cooling`
@@ -372,13 +378,15 @@ sync_with: pcr.en-US.md
 
 记录转入后处理的线材，并声明绝缘体系、施加次数或包覆厚度、几何形状和试验状态。
 
+原始记录基准　每单位过程产出。
+
 - 选定流：绝缘绕组线中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量，或由合格长度和线密度核算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_mass_and_quality`
 - 来源：
@@ -394,7 +402,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运质量加有记录的库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -418,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废品质量减有记录的内部返工量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -433,7 +441,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至生产批次的实测排放量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_cooling`
@@ -450,7 +458,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与产品留存、回收溶剂、废物、捕集负荷和直接排放核对的溶剂质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -465,7 +473,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或由监测浓度和标准化气量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -486,7 +494,7 @@ sync_with: pcr.en-US.md
 - 数量规则：处理入口实测或由质量平衡得到的 VOC 负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -501,7 +509,7 @@ sync_with: pcr.en-US.md
 - 数量规则：处理系统实测消耗量，不扣除未经核验的余热信用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -524,7 +532,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送达用热过程的实测有用热
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
@@ -541,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测更换或处置质量，按催化剂服务期间处理的产量分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -558,7 +566,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测质量排放，或由标准化浓度和废气流量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -591,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测质量排放，或由标准化浓度和废气流量计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_air_emissions`
@@ -607,13 +615,15 @@ sync_with: pcr.en-US.md
 
 沿用绝缘过程的绝缘和几何身份及关联转移质量。
 
+原始记录基准　每单位过程产出。
+
 - 选定流：绝缘绕组线中间产品
 - 流属性/单位：Mass / kg
 - 数量规则：绝缘施加环节的关联转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每单位过程产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_mass_and_quality`
 - 来源：
@@ -627,7 +637,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测领用减退回，或由经验证的表面积和施加率计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_packaging`
@@ -660,7 +670,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分配至合格产品的实测包装领用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_packaging`
@@ -675,7 +685,7 @@ sync_with: pcr.en-US.md
 - 数量规则：直接计量，或由计量的生产线总量按规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_fuel`
@@ -693,12 +703,14 @@ sync_with: pcr.en-US.md
 
 本行为定量参考输出，必须携带全部必需限定信息及已核验的产品流、Mass 流属性和单位组身份。
 
+产出计量　恰好 1 kg 合格净产品，不含包装。
+
 - 选定流：Magnet wire / 电磁线 `2bf8a4db-b29e-404a-ae6c-402adbb77af4`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 合格净产品，不含包装
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：
@@ -714,7 +726,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废品质量减同一生产批次有记录的重新投入量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -729,7 +741,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运质量加有记录的库存变化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净绝缘绕组线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wastes_and_recycling`
@@ -754,14 +766,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_product_mass_and_quality` | insulation_application_and_curing; finishing_testing_and_packing | 转移中间产品和合格参考产品 | 生产、试验和处置记录 | 产品代码；导体材料；形状；公称尺寸；平均直径类别；绝缘体系；等级；热级；规范；生产长度；线密度；毛重；包装质量；合格质量；废品质量；试验结果；时间戳 | 校准秤及经验证的长度—质量换算，并关联质量记录 | kg; m; kg/m | 每线盘或生产批次 | 所声明代表性批次及完整平均期间 | 所声明生产线和工厂 | 汇总扣除包装后的合格净质量，保留批次级限定和处置关联 | 秤校准；线密度核查；试验证书；批次核对 |
-| `cp_conductor_and_yield` | conductor_preparation | 接收导体、耗材、制备后导体和成品率 | 接收、库存、领用、转移和废料记录 | 材料 id；供应商批次；材料；形态；尺寸；期初库存；接收；领用；退回；期末库存；转移质量；废料质量；时间戳 | 校准称量并按材料和批次进行库存核对 | kg | 每次接收、领用、转移和批次结算 | 与参考产品数据相同期间 | 所声明工厂和生产线 | 期初库存加接收减期末库存、退回及有记录转移，并按合格产出归一化 | 秤校准；供应商证书；库存台账；质量平衡闭合 |
-| `cp_insulation_and_solvent` | insulation_application_and_curing | 绝缘成分、溶剂和涂覆平衡 | 配方、采购、库存、领用、回收、清洗和废物记录 | 材料 id；配方；固体分；溶剂分；期初库存；采购；领用；退回；回收溶剂；期末库存；废物；留存涂层；时间戳 | 配料单、校准称量、供应商成分和溶剂质量平衡 | kg; % by mass | 每配方批次和生产批次结算 | 与参考产品及排放数据相同期间 | 所声明生产线、配料区和溶剂系统 | 在平均期间核对各成分和溶剂并按合格产出归一化 | 供应商规范；配料单；秤校准；溶剂平衡闭合 |
-| `cp_energy_and_fuel` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | 电力、燃料、热能和回收热 | 仪表、发票、运行时间和余热记录 | 仪表 id；载体；期初读数；期末读数；能源；运行时间；产品族；处理状态；回收热；时间戳 | 校准分表，或与工厂总表核对并采用有记录的因果分配 | kWh; MJ | 连续或每班，并按月和批次汇总 | 与生产相同代表性期间 | 所声明仪表、生产线、炉体和处理装置 | 优先直接计量，否则采用声明的因果驱动量并按合格产出归一化 | 校准；发票核对；仪表覆盖图；分配工作表 |
-| `cp_water_and_cooling` | conductor_preparation; insulation_application_and_curing | 取水、补充水、循环水和排水 | 水表、储罐、排放和运行记录 | 来源；仪表 id；补充量；循环量；排放量；蒸发估算；库存变化；去向；时间戳 | 校准仪表和场址水量平衡 | m3 | 连续或每班，并按批次汇总 | 与生产相同代表性期间 | 所声明生产线、冷却回路和排放口 | 报告补充和排放量，循环量分列，并按合格产出归一化 | 校准；水量平衡闭合；排放记录 |
-| `cp_direct_air_emissions` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment | VOC 及其他直接大气排放 | 溶剂平衡、烟道试验、连续监测、标准化气量和燃料记录 | 物质；浓度；碳基准；气量；温度；压力；湿基；氧基准；运行状态；处理状态；时长；捕集负荷；溶剂平衡输入；时间戳 | 与生产运行对齐的批准监测方法或核对质量平衡 | kg; g/kg; mg C/Nm3; Nm3 | 法规要求频率及每代表性批次 | 与生产及溶剂记录相同平均期间 | 每个声明排放源、捕集点、旁路和烟囱 | 由浓度乘标准化气量或闭合溶剂平衡计算，避免捕集量与残余量重复 | 方法报告；仪器校准；实验室 QA；溶剂平衡闭合；运行日志 |
-| `cp_wastes_and_recycling` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | 废料、废品、涂覆废物、废溶剂、催化剂、废水和包装废物 | 称量、联单、库存、返工和去向记录 | 废物 id；材料；危险属性；毛重和皮重；内部返工；回收量；期初库存；期末库存；承运人；去向；处理；日期 | 校准称量、废物联单、返工日志和库存核对 | kg; m3 | 每次转移和批次结算 | 与生产相同代表性期间 | 所声明工厂及各储存或外运点 | 产生总量减同一批次有记录的重新投入，保留去向且不计避免生产信用 | 秤校准；联单；回收方收据；返工记录；库存平衡闭合 |
-| `cp_finishing_and_packaging` | finishing_testing_and_packing | 润滑剂、表面积、包装和最终处置 | 配方、领用、几何、长度、件数、重复使用和包装记录 | 润滑剂 id；领用；退回；线形；尺寸；生产长度；计算表面积；包装材料；包装质量或件数；重复使用状态；合格产出；时间戳 | 校准称量、尺寸测量、生产计数器和包装物料清单 | kg; mg/m2; m2; item | 每批次或包装批 | 与合格产出相同代表性期间 | 所声明后处理和包装线 | 按几何形状计算表面积，核对润滑剂和包装领用，并按合格净产出归一化 | 秤校准；尺寸量具；计数器核验；包装规范 |
+| `cp_product_mass_and_quality` | insulation_application_and_curing; finishing_testing_and_packing | 转移中间产品和合格参考产品 | 生产、试验和处置记录 | 产品代码；导体材料；形状；公称尺寸；平均直径类别；绝缘体系；等级；热级；规范；生产长度；线密度；毛重；包装质量；合格质量；废品质量；试验结果；时间戳 | 校准秤及经验证的长度—质量换算，并关联质量记录。汇总扣除包装后的合格净质量，保留批次级限定和处置关联 | kg; m; kg/m | 每线盘或生产批次 | 所声明代表性批次及完整平均期间 | 所声明生产线和工厂 | 每 1 kg 参考流 | 秤校准；线密度核查；试验证书；批次核对 |
+| `cp_conductor_and_yield` | conductor_preparation | 接收导体、耗材、制备后导体和成品率 | 接收、库存、领用、转移和废料记录 | 材料 id；供应商批次；材料；形态；尺寸；期初库存；接收；领用；退回；期末库存；转移质量；废料质量；时间戳 | 校准称量并按材料和批次进行库存核对。期初库存加接收减期末库存、退回及有记录转移，并按合格产出归一化 | kg | 每次接收、领用、转移和批次结算 | 与参考产品数据相同期间 | 所声明工厂和生产线 | 每 1 kg 参考流 | 秤校准；供应商证书；库存台账；质量平衡闭合 |
+| `cp_insulation_and_solvent` | insulation_application_and_curing | 绝缘成分、溶剂和涂覆平衡 | 配方、采购、库存、领用、回收、清洗和废物记录 | 材料 id；配方；固体分；溶剂分；期初库存；采购；领用；退回；回收溶剂；期末库存；废物；留存涂层；时间戳 | 配料单、校准称量、供应商成分和溶剂质量平衡。在平均期间核对各成分和溶剂并按合格产出归一化 | kg; % by mass | 每配方批次和生产批次结算 | 与参考产品及排放数据相同期间 | 所声明生产线、配料区和溶剂系统 | 每 1 kg 参考流 | 供应商规范；配料单；秤校准；溶剂平衡闭合 |
+| `cp_energy_and_fuel` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | 电力、燃料、热能和回收热 | 仪表、发票、运行时间和余热记录 | 仪表 id；载体；期初读数；期末读数；能源；运行时间；产品族；处理状态；回收热；时间戳 | 校准分表，或与工厂总表核对并采用有记录的因果分配。优先直接计量，否则采用声明的因果驱动量并按合格产出归一化 | kWh; MJ | 连续或每班，并按月和批次汇总 | 与生产相同代表性期间 | 所声明仪表、生产线、炉体和处理装置 | 每 1 kg 参考流 | 校准；发票核对；仪表覆盖图；分配工作表 |
+| `cp_water_and_cooling` | conductor_preparation; insulation_application_and_curing | 取水、补充水、循环水和排水 | 水表、储罐、排放和运行记录 | 来源；仪表 id；补充量；循环量；排放量；蒸发估算；库存变化；去向；时间戳 | 校准仪表和场址水量平衡。报告补充和排放量，循环量分列，并按合格产出归一化 | m3 | 连续或每班，并按批次汇总 | 与生产相同代表性期间 | 所声明生产线、冷却回路和排放口 | 每 1 kg 参考流 | 校准；水量平衡闭合；排放记录 |
+| `cp_direct_air_emissions` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment | VOC 及其他直接大气排放 | 溶剂平衡、烟道试验、连续监测、标准化气量和燃料记录 | 物质；浓度；碳基准；气量；温度；压力；湿基；氧基准；运行状态；处理状态；时长；捕集负荷；溶剂平衡输入；时间戳 | 与生产运行对齐的批准监测方法或核对质量平衡。由浓度乘标准化气量或闭合溶剂平衡计算，避免捕集量与残余量重复 | kg; g/kg; mg C/Nm3; Nm3 | 法规要求频率及每代表性批次 | 与生产及溶剂记录相同平均期间 | 每个声明排放源、捕集点、旁路和烟囱 | 每 1 kg 参考流 | 方法报告；仪器校准；实验室 QA；溶剂平衡闭合；运行日志 |
+| `cp_wastes_and_recycling` | conductor_preparation; insulation_application_and_curing; voc_capture_and_treatment; finishing_testing_and_packing | 废料、废品、涂覆废物、废溶剂、催化剂、废水和包装废物 | 称量、联单、库存、返工和去向记录 | 废物 id；材料；危险属性；毛重和皮重；内部返工；回收量；期初库存；期末库存；承运人；去向；处理；日期 | 校准称量、废物联单、返工日志和库存核对。产生总量减同一批次有记录的重新投入，保留去向且不计避免生产信用 | kg; m3 | 每次转移和批次结算 | 与生产相同代表性期间 | 所声明工厂及各储存或外运点 | 每 1 kg 参考流 | 秤校准；联单；回收方收据；返工记录；库存平衡闭合 |
+| `cp_finishing_and_packaging` | finishing_testing_and_packing | 润滑剂、表面积、包装和最终处置 | 配方、领用、几何、长度、件数、重复使用和包装记录 | 润滑剂 id；领用；退回；线形；尺寸；生产长度；计算表面积；包装材料；包装质量或件数；重复使用状态；合格产出；时间戳 | 校准称量、尺寸测量、生产计数器和包装物料清单。按几何形状计算表面积，核对润滑剂和包装领用，并按合格净产出归一化 | kg; mg/m2; m2; item | 每批次或包装批 | 与合格产出相同代表性期间 | 所声明后处理和包装线 | 每 1 kg 参考流 | 秤校准；尺寸量具；计数器核验；包装规范 |
 
 ### 计算规则
 
@@ -773,6 +785,7 @@ sync_with: pcr.en-US.md
 | `surface_area_lubricant_conversion` | 后处理润滑剂 | 每参考质量润滑剂 = 施加率 × 每生产长度的实测几何表面积 × 合格长度 / 合格净产品质量 | cp_finishing_and_packaging 的几何、长度、施加率和合格质量 | kg 润滑剂/kg 合格产品 | `jrc-sts-bref-2020` |
 | `stack_mass_emission` | 监测废气排放 | 质量排放 = 声明基准下的浓度 × 对齐运行期间的标准化干或湿气量；显式应用单位及碳—物质换算 | cp_direct_air_emissions 的浓度、标准化气量、时长、基准和物质身份 | kg 排放/kg 合格产品 | `eu-bat-conclusions-sts-2020` |
 | `shared_energy_allocation` | 共享能源仪表 | 分配能源 = 期间实测能源 × 声明的因果驱动量份额；仅在 allocation_rule_3 下允许质量份额 | cp_energy_and_fuel 仪表和驱动量记录 | 各过程、各载体的 kWh 或 MJ/kg 合格产品 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

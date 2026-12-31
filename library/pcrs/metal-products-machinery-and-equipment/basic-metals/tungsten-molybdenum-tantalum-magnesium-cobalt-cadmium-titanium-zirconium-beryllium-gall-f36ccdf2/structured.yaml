@@ -44,7 +44,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link geographically and technologically representative datasets for each received feed, electricity supply, fuel, gas, chemical and water input"
   disclosure: "Disclose product identity, route, feed origin and grade, primary/secondary share, process ownership, cut-offs, recycled-content accounting, allocation, abatement, wastewater and residue destinations"
 reference_flow_definition:
-  reference_amount: "1 kg dry saleable product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Tungsten Powder"
     uuid: "50fa22a2-c21a-49ec-a088-53d2c4656c86"
@@ -128,14 +128,14 @@ process_inventory:
           flow_ref:
             uuid: "9d78c8bc-0a1c-4f89-9c86-efc516cd7e76"
           property_unit: "Mass / kg"
-          description: "Tungsten concentrate received from beneficiation crosses the facility gate as the representative metal-bearing feed."
+          description: "Tungsten concentrate received from beneficiation crosses the facility gate as the representative metal-bearing feed. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "measured as-received mass corrected to dry mass, with tungsten grade retained separately"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -149,14 +149,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Water supplied for digestion, washing and solution preparation is measured as one product input; recirculated internal water is not double-counted."
+          description: "Water supplied for digestion, washing and solution preparation is measured as one product input; recirculated internal water is not double-counted. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "metered net process-water input crossing the foreground boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -170,14 +170,14 @@ process_inventory:
           flow_ref:
             uuid: "e0abcced-0611-4c24-9290-5a2c5a0c4169"
           property_unit: "Mass / kg"
-          description: "Sodium hydroxide used in alkaline digestion is recorded as delivered product mass; concentration and solution carrier water are retained."
+          description: "Sodium hydroxide used in alkaline digestion is recorded as delivered product mass; concentration and solution carrier water are retained. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "purchased or issued mass, with active NaOH concentration recorded"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -191,14 +191,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Purchased electricity used by digestion, pumping, separation and purification equipment is separately submetered or allocated from a documented meter hierarchy."
+          description: "Purchased electricity used by digestion, pumping, separation and purification equipment is separately submetered or allocated from a documented meter hierarchy. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "submetered electrical energy converted to MJ"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -216,14 +216,14 @@ process_inventory:
           name: "Tungsten trioxide"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Dry tungsten trioxide transferred to the reduction process is an internal product flow. Its UUID remains unresolved and it shall not be replaced with tungstic acid or ammonium paratungstate."
+          description: "Dry tungsten trioxide transferred to the reduction process is an internal product flow. Its UUID remains unresolved and it shall not be replaced with tungstic acid or ammonium paratungstate. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "measured dry transfer mass reconciled with tungsten assay and batch balance"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_hydromet_batch
@@ -236,14 +236,14 @@ process_inventory:
           name: "Tungsten-bearing leach residue"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "The wet solid separated after digestion or leaching is recorded as a distinct waste; moisture and residual tungsten content are retained."
+          description: "The wet solid separated after digestion or leaching is recorded as a distinct waste; moisture and residual tungsten content are retained. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "measured wet mass with moisture and tungsten assay retained"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -255,14 +255,14 @@ process_inventory:
           name: "Tungsten-containing process wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Liquid wastewater discharged from washing, purification or abatement is recorded before off-site treatment; volume or density conversion and dissolved tungsten concentration are retained."
+          description: "Liquid wastewater discharged from washing, purification or abatement is recorded before off-site treatment; volume or density conversion and dissolved tungsten concentration are retained. Source basis — per kg dry tungsten trioxide transferred to reduction."
           amount:
             expression: "metered volume converted to mass using measured density, or directly measured mass"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry tungsten trioxide transferred to reduction"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_hydromet_batch
@@ -286,7 +286,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -305,7 +305,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -326,7 +326,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -347,7 +347,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -368,7 +368,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,13 +389,13 @@ process_inventory:
           flow_ref:
             uuid: "50fa22a2-c21a-49ec-a088-53d2c4656c86"
           property_unit: "Mass / kg"
-          description: "Dry saleable tungsten powder accepted against the declared lot specification is the reference output."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Dry saleable tungsten powder accepted against the declared lot specification is the reference output. Output measurement — measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization."
           amount:
-            expression: "measured accepted lot mass corrected to dry mass; fixed to 1 kg after normalization"
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1 kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -419,7 +419,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per kg dry saleable tungsten powder"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -449,24 +449,24 @@ dataset_production:
       flow_role: "each listed feed, utility, intermediate and waste exchange"
       record_type: "batch ledger, weigh ticket, meter, laboratory assay and waste manifest"
       raw_fields: "timestamp; batch_id; flow identity; supplier or destination; gross mass or meter reading; moisture; tungsten grade; concentration; meter start/end; density; unit"
-      collection_method: "reconcile purchase/issue records and calibrated meters to batch production and laboratory assays"
+      collection_method: "reconcile purchase/issue records and calibrated meters to batch production and laboratory assays. sum by atomic flow and normalize to dry tungsten trioxide transfer; document shared-meter allocation"
       unit: "kg, m3, MJ, mass fraction"
       frequency: "each batch with monthly reconciliation"
       temporal_coverage: "at least 12 consecutive representative months or all batches for a shorter campaign"
       site_scope: "all foreground hydrometallurgical units under operational control"
-      aggregation_rule: "sum by atomic flow and normalize to dry tungsten trioxide transfer; document shared-meter allocation"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "meter calibration; weigh tickets; certificates of analysis; laboratory QA/QC; stock reconciliation; waste manifests"
     - protocol_id: cp_reduction_batch
       process_id: "tungsten_powder_reduction"
       flow_role: "each listed feed, energy, gas, product and direct-emission exchange"
       record_type: "furnace batch sheet, gas and electricity meter, product lot record and fuel-carbon record"
       raw_fields: "timestamp; batch_id; flow identity; meter start/end; gas temperature and pressure; gross mass; moisture; product acceptance; carbon content; unit"
-      collection_method: "reconcile furnace charges, gas and energy meters, accepted product lots and direct-emission calculation inputs"
+      collection_method: "reconcile furnace charges, gas and energy meters, accepted product lots and direct-emission calculation inputs. sum by atomic flow and normalize to dry accepted powder; document shared-meter allocation and rejected lots"
       unit: "kg, m3, MJ, mass fraction"
       frequency: "each furnace batch with monthly reconciliation"
       temporal_coverage: "at least 12 consecutive representative months or all batches for a shorter campaign"
       site_scope: "all reduction and finishing units under operational control"
-      aggregation_rule: "sum by atomic flow and normalize to dry accepted powder; document shared-meter allocation and rejected lots"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibrated meters; batch sheets; product certificates; moisture and oxygen tests; fuel certificates; mass and carbon balance closure"
   calculation_rules:
     - id: calc_dry_mass
@@ -514,6 +514,25 @@ dataset_production:
       output: "kg fossil CO2"
       source_ids:
         - jrc-nfm-bref-2017
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Use tungsten_powder_output only for the declared tungsten powder route. Other covered products require their own verified process map and product flow before calculation. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity
       applies_to: "reference product and all product inputs"
@@ -577,19 +596,19 @@ data_sources:
     used_for: "Non-ferrous-metal process boundary, common and sector-specific process decomposition, resource inputs, direct air/water emissions, wastes, monitoring and data-quality controls"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:d87d81bb4f3d913c2140de245da38129e70d3d10c6c9ce36d37764374bf7133a"
+  source_sha256: "sha256:b4ad901f82c60f7f7be91b7af1757065c5817d39119e453aaadc5b11a721e567"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5447"
+    - unit_id: "normative_5467"
       family: "system_boundary"
       span:
         start:
-          offset: 5447
-          line: 58
+          offset: 5467
+          line: 60
           column: 1
         end:
-          offset: 8136
-          line: 79
+          offset: 8156
+          line: 81
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary starts when tungsten concentrate or another explicitly declared metallurgical feed is received at the conversion facility. For the representative route it includes alkaline digestion or leaching, solid-liquid separation, purification and precipitation/calcination to tungsten trioxide, hydrogen reduction, powder finishing, on-site air-emission control and wastewater or residue generation up to dry saleable tungsten powder at the facility gate. Upstream production and delivery of concentrate, electricity, fuels, gases, chemicals and water shall be represented by linked datasets. Treatment after a waste crosses the foreground boundary is linked as downstream treatment and is not silently absorbed.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received metallurgical feed at facility gate, with exact material identity, primary/secondary status, origin, total mass, moisture, target-metal grade and impurity profile declared |\n| starting_condition_role | Upstream product input to the foreground conversion route |\n| product_classification_scope | CPC 41601 context restricted to the exact covered product and market state declared by the dataset |\n| recursive_input_rule | A same-category product used as feed is recorded as a separate product input with its own upstream dataset; do not recursively include its production in the current foreground process or net it against output |\n| upstream_dataset_requirement | Link geographically and technologically representative datasets for each received feed, electricity supply, fuel, gas, chemical and water input |\n| disclosure | Disclose product identity, route, feed origin and grade, primary/secondary share, process ownership, cut-offs, recycled-content accounting, allocation, abatement, wastewater and residue destinations |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_specificity` | every foreground dataset | Include only unit operations actually used for the declared product and route, and disclose excluded route stages; do not import tungsten-route exchanges into another covered metal. | `jrc-nfm-bref-2017` |\n| `boundary_upstream_inputs` | purchased feeds and utilities | Represent production and delivery of each purchased feed, electricity, fuel, industrial gas, chemical and water input with an upstream dataset. | `jrc-nfm-bref-2017` |\n| `boundary_direct_releases` | foreground emissions and wastes | Record direct air releases, waterborne releases and each waste leaving the controlled process as separate atomic exchanges before downstream treatment. | `jrc-nfm-bref-2017` |\n\n"
       headings:
@@ -608,12 +627,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5447
-              line: 58
+              offset: 5467
+              line: 60
               column: 1
             end:
-              offset: 5468
-              line: 58
+              offset: 5488
+              line: 60
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -628,16 +647,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_20529"
+    - unit_id: "normative_20874"
       family: "allocation"
       span:
         start:
-          offset: 20529
-          line: 335
+          offset: 20874
+          line: 355
           column: 1
         end:
-          offset: 21540
-          line: 343
+          offset: 21885
+          line: 363
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision_first` | multi-output foreground operations | Avoid allocation by subdividing independently metered unit operations and by preserving internal intermediate transfers. | `jrc-nfm-bref-2017` |\n| `allocation_recovery_loop` | recycled process material returned within the same reporting system | Treat an internal recovery loop as an internal transfer; count only make-up input and net waste or product crossing the foreground boundary. |  |\n| `allocation_joint_products` | jointly produced saleable metals or cobalt intermediates | If subdivision is not possible, apply a documented physical relation based on measured recoverable metal mass when it reflects causality; otherwise use economic allocation with the price period, currency and sensitivity disclosed. Do not credit a waste unless it leaves as a documented product with a market function. | `jrc-nfm-bref-2017` |\n\n"
       headings:
@@ -656,12 +675,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 20529
-              line: 335
+              offset: 20874
+              line: 355
               column: 1
             end:
-              offset: 20569
-              line: 335
+              offset: 20914
+              line: 355
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -676,16 +695,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_26515"
+    - unit_id: "normative_27917"
       family: "validation"
       span:
         start:
-          offset: 26515
-          line: 372
+          offset: 27917
+          line: 394
           column: 1
         end:
-          offset: 27938
-          line: 382
+          offset: 29340
+          line: 404
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_product` | reference flow | Confirm that the reference output is dry saleable Tungsten Powder with the stated UUID, Mass property and kg unit, or that a non-tungsten covered dataset has explicitly replaced it with an exact product identity and has not retained the tungsten UUID. | `un-cpc-3-0-2025` |\n| `validate_atomic_inventory` | all inventory rows | Confirm that every row is one physical, chemical, waste, energy or elementary exchange and that route-inapplicable rows are explicitly marked not applicable rather than merged or silently omitted. |  |\n| `validate_balance` | each reporting period | Reconcile total material, tungsten and—when fossil fuel is burned—carbon balances across inputs, products, internal transfers, wastes and direct emissions; disclose closure and unresolved loss. | `jrc-nfm-bref-2017` |\n| `validate_gas_basis` | hydrogen, natural gas and oxygen | Confirm one declared gas reference condition and verify every volume conversion from retained temperature, pressure and moisture-basis data. |  |\n| `validate_no_proxy_uuid` | UUID-empty inventory rows | Reject a dataset that assigns tungstic acid, ammonium paratungstate, tungsten tailings, mixed gas or another non-exact candidate UUID to the unresolved tungsten trioxide, leach residue, wastewater or hydrogen rows. |  |\n\n"
       headings:
@@ -704,12 +723,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 26515
-              line: 372
+              offset: 27917
+              line: 394
               column: 1
             end:
-              offset: 26537
-              line: 372
+              offset: 27939
+              line: 394
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -728,207 +747,207 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 5470
-          line: 60
+          offset: 5490
+          line: 62
           column: 1
         end:
-          offset: 6197
-          line: 60
+          offset: 6217
+          line: 62
           column: 728
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 7397
-          line: 75
+          offset: 7417
+          line: 77
           column: 1
         end:
-          offset: 7662
-          line: 75
+          offset: 7682
+          line: 77
           column: 266
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 7663
-          line: 76
+          offset: 7683
+          line: 78
           column: 1
         end:
-          offset: 7893
-          line: 76
+          offset: 7913
+          line: 78
           column: 231
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 7894
-          line: 77
+          offset: 7914
+          line: 79
           column: 1
         end:
-          offset: 8134
-          line: 77
+          offset: 8154
+          line: 79
           column: 241
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_20529"
+      unit_id: "normative_20874"
       source_span:
         start:
-          offset: 20642
-          line: 339
+          offset: 20987
+          line: 359
           column: 1
         end:
-          offset: 20858
-          line: 339
+          offset: 21203
+          line: 359
           column: 217
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_recovery_loop"
       identity_kind: "explicit"
-      unit_id: "normative_20529"
+      unit_id: "normative_20874"
       source_span:
         start:
-          offset: 20859
-          line: 340
+          offset: 21204
+          line: 360
           column: 1
         end:
-          offset: 21105
-          line: 340
+          offset: 21450
+          line: 360
           column: 247
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_joint_products"
       identity_kind: "explicit"
-      unit_id: "normative_20529"
+      unit_id: "normative_20874"
       source_span:
         start:
-          offset: 21106
-          line: 341
+          offset: 21451
+          line: 361
           column: 1
         end:
-          offset: 21538
-          line: 341
+          offset: 21883
+          line: 361
           column: 433
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_product"
       identity_kind: "explicit"
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 26610
-          line: 376
+          offset: 28012
+          line: 398
           column: 1
         end:
-          offset: 26933
-          line: 376
+          offset: 28335
+          line: 398
           column: 324
     - pointer: "/validation_rules/1"
       rule_id: "validate_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 26934
-          line: 377
+          offset: 28336
+          line: 399
           column: 1
         end:
-          offset: 27188
-          line: 377
+          offset: 28590
+          line: 399
           column: 255
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 27189
-          line: 378
+          offset: 28591
+          line: 400
           column: 1
         end:
-          offset: 27453
-          line: 378
+          offset: 28855
+          line: 400
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "validate_gas_basis"
       identity_kind: "explicit"
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 27454
-          line: 379
+          offset: 28856
+          line: 401
           column: 1
         end:
-          offset: 27659
-          line: 379
+          offset: 29061
+          line: 401
           column: 206
     - pointer: "/validation_rules/4"
       rule_id: "validate_no_proxy_uuid"
       identity_kind: "explicit"
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 27660
-          line: 380
+          offset: 29062
+          line: 402
           column: 1
         end:
-          offset: 27936
-          line: 380
+          offset: 29338
+          line: 402
           column: 277
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 5447
-          line: 58
+          offset: 5467
+          line: 60
           column: 1
         end:
-          offset: 5468
-          line: 58
+          offset: 5488
+          line: 60
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5447"
+      unit_id: "normative_5467"
       source_span:
         start:
-          offset: 6225
-          line: 64
+          offset: 6245
+          line: 66
           column: 1
         end:
-          offset: 7324
-          line: 71
+          offset: 7344
+          line: 73
           column: 216
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_20529"
+      unit_id: "normative_20874"
       source_span:
         start:
-          offset: 20529
-          line: 335
+          offset: 20874
+          line: 355
           column: 1
         end:
-          offset: 20569
-          line: 335
+          offset: 20914
+          line: 355
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_26515"
+      unit_id: "normative_27917"
       source_span:
         start:
-          offset: 26515
-          line: 372
+          offset: 27917
+          line: 394
           column: 1
         end:
-          offset: 26537
-          line: 372
+          offset: 27939
+          line: 394
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -937,5 +956,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:d87d81bb4f3d913c2140de245da38129e70d3d10c6c9ce36d37764374bf7133a"
-  generated_content_sha256: "sha256:4e6cc6bf8294e0936c32459871af7e162f2049005c5d9204595d61c12b72d6fe"
+    sha256: "sha256:b4ad901f82c60f7f7be91b7af1757065c5817d39119e453aaadc5b11a721e567"
+  generated_content_sha256: "sha256:cf8541aae3c1242584b66a629879e923ae382740a194748cd91dca67cbeadebd"

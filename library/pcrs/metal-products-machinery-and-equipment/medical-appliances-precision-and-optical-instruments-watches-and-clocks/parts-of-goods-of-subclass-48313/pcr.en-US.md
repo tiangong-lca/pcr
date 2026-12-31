@@ -35,11 +35,11 @@ Complete frames or mountings, complete spectacles or goggles, ophthalmic lenses,
 | How much | 1 kg net mass of conforming finished parts at the factory gate |
 | How well | Meets the declared drawing, dimensions and tolerances, material and grade, surface finish, coating specification when applicable, and inspection acceptance criteria |
 | How long or cycle | One completed manufacturing lot; service life is not asserted and shall be declared only in a downstream assembled-product study |
-| reference_flow_link | The output row `finished_frame_part` is the quantitative reference and equals 1 kg |
+| reference_flow_link | `finished_frame_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Parts of frames and mountings for spectacles or goggles |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Complete frames or mountings, complete spectacles or goggles, ophthalmic lenses,
 | Required qualifiers | part type and frame function; material family, composition and grade; finished or semi-finished state; drawing or specification identifier; dimensions and tolerances; surface finish and coating; joining route; net mass and mass-determination method; manufacturing geography and technology; lot and time period; packaging inclusion status |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — The output row `finished_frame_part` is the quantitative reference and equals 1 kg
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +107,7 @@ Record this exchange only for a route that cuts or machines cellulose acetate sh
 - Amount rule: Net issued mass minus verified returns of unchanged sheet stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_stock`
@@ -117,7 +121,7 @@ Record this exchange only when the declared part is formed or machined from stai
 - Amount rule: Net issued mass minus verified returns of unchanged wire stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_stock`
@@ -131,7 +135,7 @@ Record electricity delivered across the manufacturing meter boundary for forming
 - Amount rule: Metered electricity attributable to the production lot, converted according to `electricity_energy`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
@@ -145,7 +149,7 @@ Record process water only when it crosses the manufacturing boundary for cleanin
 - Amount rule: Measured make-up water attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
@@ -159,7 +163,7 @@ Record sodium hydroxide only when it is introduced to an alkaline cleaning or su
 - Amount rule: Dry sodium-hydroxide mass in bath make-up and replenishment attributable to the lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bath_chemicals`
@@ -173,7 +177,7 @@ Record acrylic varnish only for parts coated with that specific product family. 
 - Amount rule: Net varnish issued to the coating operation after verified returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_material`
@@ -195,7 +199,7 @@ Record the net mass of conforming parts transferred from manufacturing to final 
 - Amount rule: Measured net mass transferred to final inspection and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_transfer`
@@ -211,7 +215,7 @@ Record clean or contaminated cellulose acetate offcuts separately when the cellu
 - Amount rule: Measured offcut mass leaving the foreground manufacturing process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_measurements`
@@ -225,7 +229,7 @@ Record grade-segregated stainless-steel scrap when the stainless-steel route is 
 - Amount rule: Measured stainless-steel scrap leaving the foreground process after deducting verified internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_measurements`
@@ -239,7 +243,7 @@ Record this aqueous waste only when cleaning, rinsing, polishing, or metal finis
 - Amount rule: Measured wastewater mass transferred to on-site or off-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater`
@@ -255,7 +259,7 @@ Record direct NMVOC released from acrylic-varnish application and curing only wh
 - Amount rule: Direct NMVOC mass released to air, calculated from collected site measurements or coating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -269,7 +273,7 @@ Record direct PM2.5 released from cutting, machining, or polishing only when tho
 - Amount rule: Direct PM2.5 mass released to air after abatement, calculated from collected measurements
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -289,7 +293,7 @@ Record the net mass received from `frame_part_manufacturing`. This internal tran
 - Amount rule: Measured net mass entering final inspection and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_production_transfer`
@@ -303,7 +307,7 @@ Record corrugated board boxes that leave the factory with the reference product.
 - Amount rule: Measured or count-converted mass of corrugated board boxes shipped with the lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -320,12 +324,14 @@ Record corrugated board boxes that leave the factory with the reference product.
 
 This is the reference product leaving the factory gate after final acceptance. The product flow UUID remains unresolved because the audited public candidates represent complete frames or complete spectacles rather than component parts.
 
+Output measurement — Exactly 1 kg net mass of accepted finished parts for the normalized dataset.
+
 - Selected flow: Parts of frames and mountings for spectacles or goggles
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net mass of accepted finished parts for the normalized dataset
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted finished frame or mounting part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_product`
@@ -341,7 +347,7 @@ Record parts rejected at final inspection that leave the foreground process for 
 - Amount rule: Measured net mass of finally rejected parts leaving the foreground process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted `finished_frame_part`
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rejects`
@@ -360,22 +366,24 @@ Record parts rejected at final inspection that leave the foreground process for 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_stock` | `frame_part_manufacturing` | `cellulose_acetate_sheet`; `stainless_steel_wire` | purchase, issue, return, and stock records | material identity; composition or grade; supplier; lot; opening stock; receipts; issues; unchanged returns; closing stock; mass | Reconcile lot-specific issues and returns to stock movement and production orders | kg | Each issue and lot close | Complete reporting lot and reconciliation period | All production lines making the declared part | Net consumed mass = issues minus unchanged returns, reconciled to stock; normalize by accepted product mass | invoices; material certificates; calibrated scale records; signed stock reconciliation |
-| `cp_electricity` | `frame_part_manufacturing` | `electricity` | electricity meter and production-hour records | meter id; opening and closing reading; kWh; time; production order; shared loads; allocation driver | Read dedicated meters or allocate a reconciled shared meter with the declared causal driver | kWh and MJ | At least each shift and lot close | Complete lot plus shared-meter reconciliation period | Included manufacturing operations and attributable support equipment | Subtract documented non-production loads, allocate shared use, convert kWh to MJ, normalize by accepted mass | meter calibration; bills; reading logs; allocation worksheet |
-| `cp_water` | `frame_part_manufacturing` | `process_water` | water meter, tank, or batch-make-up records | meter or vessel id; volume or mass; density basis; operation; lot; recirculation; make-up quantity | Measure only make-up water crossing the boundary; reconcile to bath and rinse records | kg or m3 | Each batch or daily, plus lot close | Complete reporting lot | Included cleaning, rinsing, cooling, polishing, and bath make-up | Convert volume to mass when needed, allocate shared use, normalize by accepted mass | meter or vessel calibration; batch sheets; density record; reconciliation |
-| `cp_bath_chemicals` | `frame_part_manufacturing` | `sodium_hydroxide` | bath make-up, analysis, replenishment, issue, and return records | product identity; solution mass; concentration; bath id; make-up; replenishment; return; lot | Reconcile issued solution to bath records and calculate dry chemical mass | kg solution and mass fraction | Every make-up and replenishment | Complete bath campaigns overlapping the reporting lot | Baths used for the declared part | Dry NaOH mass = net solution mass multiplied by measured or supplier concentration; allocate by bath throughput when shared | supplier certificate; concentration test; calibrated scale; bath log |
-| `cp_coating_material` | `frame_part_manufacturing` | `acrylic_varnish` | coating issue, return, formulation, and application records | product identity; batch; issued mass; returned mass; non-volatile fraction; application route; coated part lot | Weigh issued and returned varnish and reconcile to coating operation | kg | Each coating batch | Complete coating batches for the reporting lot | Coating lines used for the declared part | Net varnish input = issued minus verified unchanged return; normalize by accepted mass | supplier specification; scale calibration; batch sheet; issue-return reconciliation |
-| `cp_production_transfer` | `frame_part_manufacturing`; `inspection_packaging` | `unpacked_frame_part_output`; `unpacked_frame_part_input` | production-order transfer records | part id; lot; accepted status at transfer; count; sampled average mass or direct mass; sending and receiving timestamps | Weigh the transfer directly or use count-to-mass conversion under `count_to_mass`; reconcile both processes | kg | Each transfer | Complete reporting lot | Manufacturing and inspection/packaging boundary | Sum transferred net mass and reconcile sending and receiving records | calibrated scale; sample record; signed transfer record; discrepancy investigation |
-| `cp_waste_measurements` | `frame_part_manufacturing` | `cellulose_acetate_offcuts`; `stainless_steel_scrap` | segregated waste container and transfer records | waste identity; material or grade; contamination; container tare and gross mass; internal reuse; destination; lot | Weigh each segregated stream before it leaves the foreground process | kg | Each container transfer | Complete reporting lot | All included manufacturing operations | Sum net waste mass by atomic stream after deducting verified internal reuse; normalize by accepted mass | scale calibration; photos or labels; transfer notes; recycler receipt |
-| `cp_wastewater` | `frame_part_manufacturing` | `finishing_wastewater` | tank, discharge, and transfer records | source operation; volume or mass; density; suspended solids; dissolved metals when applicable; treatment route; destination; date; lot | Measure wastewater crossing to on-site treatment, sewer, or off-site transfer without double counting recirculation | kg and concentration units | Each discharge or transfer | Complete reporting lot and overlapping bath campaign | Included wet operations | Convert to mass, allocate shared tanks by documented throughput, normalize by accepted mass | meter or tank calibration; laboratory results; manifest or discharge record; mass-balance reconciliation |
-| `cp_air_emissions` | `frame_part_manufacturing` | `nmvoc_to_air`; `pm25_to_air` | stack or workplace exhaust tests and operation records, or documented material balance | pollutant; concentration; gas flow; duration; coating input and solvent fraction; capture and abatement efficiency; operating hours; lot | Prefer representative measured concentration and gas flow; use a documented coating or particulate mass balance only when measurement is unavailable | kg pollutant | Each representative test and every lot calculation | Tests representative of the reporting technology and full lot operating hours | All release points attributable to the declared part | Calculate pollutant mass by `calc_air_emissions`, reconcile controls and bypasses, normalize by accepted mass | laboratory report; instrument calibration; operating log; control-equipment records; calculation worksheet |
-| `cp_packaging` | `inspection_packaging` | `corrugated_board_boxes` | packaging issue and shipment records | box specification; supplier; count; sampled or direct mass; reused count; lot | Weigh boxes or apply `count_to_mass` for the same box specification | kg | Each packaging lot | Complete reporting lot | Final packaging operation | Sum boxes shipped with the product, adjust documented reuse allocation, normalize by accepted mass | purchase record; box specification; calibrated scale; sample worksheet |
+| `cp_material_stock` | `frame_part_manufacturing` | `cellulose_acetate_sheet`; `stainless_steel_wire` | purchase, issue, return, and stock records | material identity; composition or grade; supplier; lot; opening stock; receipts; issues; unchanged returns; closing stock; mass | Reconcile lot-specific issues and returns to stock movement and production orders. Net consumed mass = issues minus unchanged returns, reconciled to stock; normalize by accepted product mass | kg | Each issue and lot close | Complete reporting lot and reconciliation period | All production lines making the declared part | per 1 kg reference flow | invoices; material certificates; calibrated scale records; signed stock reconciliation |
+| `cp_electricity` | `frame_part_manufacturing` | `electricity` | electricity meter and production-hour records | meter id; opening and closing reading; kWh; time; production order; shared loads; allocation driver | Read dedicated meters or allocate a reconciled shared meter with the declared causal driver. Subtract documented non-production loads, allocate shared use, convert kWh to MJ, normalize by accepted mass | kWh and MJ | At least each shift and lot close | Complete lot plus shared-meter reconciliation period | Included manufacturing operations and attributable support equipment | per 1 kg reference flow | meter calibration; bills; reading logs; allocation worksheet |
+| `cp_water` | `frame_part_manufacturing` | `process_water` | water meter, tank, or batch-make-up records | meter or vessel id; volume or mass; density basis; operation; lot; recirculation; make-up quantity | Measure only make-up water crossing the boundary; reconcile to bath and rinse records. Convert volume to mass when needed, allocate shared use, normalize by accepted mass | kg or m3 | Each batch or daily, plus lot close | Complete reporting lot | Included cleaning, rinsing, cooling, polishing, and bath make-up | per 1 kg reference flow | meter or vessel calibration; batch sheets; density record; reconciliation |
+| `cp_bath_chemicals` | `frame_part_manufacturing` | `sodium_hydroxide` | bath make-up, analysis, replenishment, issue, and return records | product identity; solution mass; concentration; bath id; make-up; replenishment; return; lot | Reconcile issued solution to bath records and calculate dry chemical mass. Dry NaOH mass = net solution mass multiplied by measured or supplier concentration; allocate by bath throughput when shared | kg solution and mass fraction | Every make-up and replenishment | Complete bath campaigns overlapping the reporting lot | Baths used for the declared part | per 1 kg reference flow | supplier certificate; concentration test; calibrated scale; bath log |
+| `cp_coating_material` | `frame_part_manufacturing` | `acrylic_varnish` | coating issue, return, formulation, and application records | product identity; batch; issued mass; returned mass; non-volatile fraction; application route; coated part lot | Weigh issued and returned varnish and reconcile to coating operation. Net varnish input = issued minus verified unchanged return; normalize by accepted mass | kg | Each coating batch | Complete coating batches for the reporting lot | Coating lines used for the declared part | per 1 kg reference flow | supplier specification; scale calibration; batch sheet; issue-return reconciliation |
+| `cp_production_transfer` | `frame_part_manufacturing`; `inspection_packaging` | `unpacked_frame_part_output`; `unpacked_frame_part_input` | production-order transfer records | part id; lot; accepted status at transfer; count; sampled average mass or direct mass; sending and receiving timestamps | Weigh the transfer directly or use count-to-mass conversion under `count_to_mass`; reconcile both processes. Sum transferred net mass and reconcile sending and receiving records | kg | Each transfer | Complete reporting lot | Manufacturing and inspection/packaging boundary | per 1 kg reference flow | calibrated scale; sample record; signed transfer record; discrepancy investigation |
+| `cp_waste_measurements` | `frame_part_manufacturing` | `cellulose_acetate_offcuts`; `stainless_steel_scrap` | segregated waste container and transfer records | waste identity; material or grade; contamination; container tare and gross mass; internal reuse; destination; lot | Weigh each segregated stream before it leaves the foreground process. Sum net waste mass by atomic stream after deducting verified internal reuse; normalize by accepted mass | kg | Each container transfer | Complete reporting lot | All included manufacturing operations | per 1 kg reference flow | scale calibration; photos or labels; transfer notes; recycler receipt |
+| `cp_wastewater` | `frame_part_manufacturing` | `finishing_wastewater` | tank, discharge, and transfer records | source operation; volume or mass; density; suspended solids; dissolved metals when applicable; treatment route; destination; date; lot | Measure wastewater crossing to on-site treatment, sewer, or off-site transfer without double counting recirculation. Convert to mass, allocate shared tanks by documented throughput, normalize by accepted mass | kg and concentration units | Each discharge or transfer | Complete reporting lot and overlapping bath campaign | Included wet operations | per 1 kg reference flow | meter or tank calibration; laboratory results; manifest or discharge record; mass-balance reconciliation |
+| `cp_air_emissions` | `frame_part_manufacturing` | `nmvoc_to_air`; `pm25_to_air` | stack or workplace exhaust tests and operation records, or documented material balance | pollutant; concentration; gas flow; duration; coating input and solvent fraction; capture and abatement efficiency; operating hours; lot | Prefer representative measured concentration and gas flow; use a documented coating or particulate mass balance only when measurement is unavailable. Calculate pollutant mass by `calc_air_emissions`, reconcile controls and bypasses, normalize by accepted mass | kg pollutant | Each representative test and every lot calculation | Tests representative of the reporting technology and full lot operating hours | All release points attributable to the declared part | per 1 kg reference flow | laboratory report; instrument calibration; operating log; control-equipment records; calculation worksheet |
+| `cp_packaging` | `inspection_packaging` | `corrugated_board_boxes` | packaging issue and shipment records | box specification; supplier; count; sampled or direct mass; reused count; lot | Weigh boxes or apply `count_to_mass` for the same box specification. Sum boxes shipped with the product, adjust documented reuse allocation, normalize by accepted mass | kg | Each packaging lot | Complete reporting lot | Final packaging operation | per 1 kg reference flow | purchase record; box specification; calibrated scale; sample worksheet |
 | `cp_finished_product` | `inspection_packaging` | `finished_frame_part` | final inspection and shipping release records | part id; lot; accepted count; net mass; specification; packaging tare; release status | Weigh accepted parts before packaging or use validated count-to-mass conversion | kg | Each released lot | Complete reporting lot | Final acceptance boundary | Sum accepted net product mass; set normalized reference output to exactly 1 kg | calibrated scale; acceptance record; sample worksheet; shipping release |
-| `cp_rejects` | `inspection_packaging` | `rejected_frame_part` | inspection disposition and waste transfer records | part id; lot; reject reason; count; net mass; rework status; destination | Weigh finally rejected parts and reconcile reworked quantities to production records | kg | Each disposition and lot close | Complete reporting lot | Final inspection and any linked rework area | Sum final reject mass only; exclude successful rework; normalize by accepted mass | inspection record; scale calibration; rework reconciliation; transfer note |
+| `cp_rejects` | `inspection_packaging` | `rejected_frame_part` | inspection disposition and waste transfer records | part id; lot; reject reason; count; net mass; rework status; destination | Weigh finally rejected parts and reconcile reworked quantities to production records. Sum final reject mass only; exclude successful rework; normalize by accepted mass | kg | Each disposition and lot close | Complete reporting lot | Final inspection and any linked rework area | per 1 kg reference flow | inspection record; scale calibration; rework reconciliation; transfer note |
 
 ### Calculation Rules
 

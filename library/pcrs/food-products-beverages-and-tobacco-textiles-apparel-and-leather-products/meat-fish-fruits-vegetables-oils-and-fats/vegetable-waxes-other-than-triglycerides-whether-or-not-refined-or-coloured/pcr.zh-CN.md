@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品质量，不含所有包装 |
 | How well | 满足已声明客户或法规规范中的身份、精制状态、着色状态、纯度、水分、物理形态与放行状态 |
 | How long or cycle | 报告场址门口完成的一个报告批次或生产活动；不指定服务寿命 |
-| reference_flow_link | 天工 Product 流 `1933406f-ca56-4672-9678-ae3925128a03` |
+| reference_flow_link | `reference_vegetable_wax` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 植物蜡（甘油三酯除外），无论是否精制或着色 `1933406f-ca56-4672-9678-ae3925128a03` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 植物来源；学名或供应商身份；提取或外购粗蜡起始条件；确切路线；精制状态；着色状态；物理形态；等级/规范；净质量与水分基准；生产场址；报告期间；参考质量不含包装 |
 
 构建前景数据包时，每项必需限定信息均须在元数据、过程说明、参考流备注、产品说明或等效字段中声明。限定信息缺失会使参考流不完整，并禁止与来源或加工方式不同的植物蜡聚合。
+
+产品及交付条件　天工 Product 流 `1933406f-ca56-4672-9678-ae3925128a03`
 
 ## 4. 计量与单位规则
 
@@ -103,12 +105,14 @@ sync_with: pcr.en-US.md
 
 Carnauba palm leaves作为单独记录的原子交换进入本单元过程。仅用于巴西棕榈叶提取数据集，并记录含水或干燥状态。
 
+原始记录基准　per declared production batch and normalized to 1 kg net conforming reference product。
+
 - 选定流：Carnauba palm leaves
 - 流属性/单位：Mass / kg
 - 数量规则：weighed mass of carnauba palm leaves accepted at the receiving scale
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -123,7 +127,7 @@ Dried candelilla stalks作为单独记录的原子交换进入本单元过程。
 - 数量规则：weighed mass of dried candelilla stalks accepted at the receiving scale
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -138,7 +142,7 @@ Crude rice bran oil作为单独记录的原子交换进入本单元过程。仅�
 - 数量规则：weighed mass of crude rice bran oil accepted for the declared winterization route
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -153,7 +157,7 @@ Crude carnauba wax作为单独记录的原子交换进入本单元过程。仅�
 - 数量规则：weighed mass of purchased crude carnauba wax accepted for refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -168,7 +172,7 @@ Crude candelilla wax作为单独记录的原子交换进入本单元过程。仅
 - 数量规则：weighed mass of purchased crude candelilla wax accepted for refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -183,7 +187,7 @@ Crude rice bran wax作为单独记录的原子交换进入本单元过程。仅�
 - 数量规则：weighed mass of purchased crude rice bran wax accepted for refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -198,7 +202,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将接�
 - 数量规则：metered or allocated electricity used by receiving, inspection and internal handling
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -213,7 +217,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：fuel issue or meter record for diesel-powered receiving equipment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -228,7 +232,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG-powered receiving equipment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -255,7 +259,7 @@ Accepted carnauba palm leaves作为单独记录的原子交换离开本单元过
 - 数量规则：weighed accepted carnauba palm leaves transferred to mechanical recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -270,7 +274,7 @@ Accepted dried candelilla stalks作为单独记录的原子交换离开本单元
 - 数量规则：weighed accepted dried candelilla stalks transferred to hot-water extraction
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -285,7 +289,7 @@ Accepted crude rice bran oil作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed accepted crude rice bran oil transferred to wax recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -300,7 +304,7 @@ Accepted crude carnauba wax作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed accepted crude carnauba wax transferred to refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -315,7 +319,7 @@ Accepted crude candelilla wax作为单独记录的原子交换离开本单元过
 - 数量规则：weighed accepted crude candelilla wax transferred to refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -330,7 +334,7 @@ Accepted crude rice bran wax作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed accepted crude rice bran wax transferred to refining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -347,7 +351,7 @@ Rejected carnauba palm leaves作为单独记录的原子交换离开本单元过
 - 数量规则：weighed rejected carnauba palm leaves sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -362,7 +366,7 @@ Rejected dried candelilla stalks作为单独记录的原子交换离开本单元
 - 数量规则：weighed rejected dried candelilla stalks sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -377,7 +381,7 @@ Rejected crude rice bran oil作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed rejected crude rice bran oil sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_receiving`
@@ -402,7 +406,7 @@ Accepted carnauba palm leaves作为单独记录的原子交换进入本单元过
 - 数量规则：weighed accepted leaf mass charged to drying and beating
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -417,7 +421,7 @@ Process water作为单独记录的原子交换进入本单元过程。不含在�
 - 数量规则：metered water charged to carnauba wax melting or washing
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -432,7 +436,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将本�
 - 数量规则：metered or allocated electricity for drying fans, beating, scraping, pumping and straining
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -447,7 +451,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to carnauba melting
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -462,7 +466,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。不�
 - 数量规则：metered thermal energy delivered as purchased hot water to carnauba melting
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -477,7 +481,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for direct or boiler heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -492,7 +496,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for diesel heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -507,7 +511,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -534,7 +538,7 @@ Crude carnauba wax作为单独记录的原子交换离开本单元过程。将�
 - 数量规则：weighed crude carnauba wax recovered after melting, straining and cooling
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -549,7 +553,7 @@ Carnauba wax powder作为单独记录的原子交换离开本单元过程。仅�
 - 数量规则：weighed wax powder recovered after leaf beating or scraping and routed to declared solvent extraction
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -566,7 +570,7 @@ Spent carnauba palm leaves作为单独记录的原子交换离开本单元过程
 - 数量规则：weighed dry leaf residue leaving powder recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -581,7 +585,7 @@ Carnauba wax recovery wastewater作为单独记录的原子交换离开本单元
 - 数量规则：metered wastewater from melting, straining or washing discharged to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -598,7 +602,7 @@ Carbon dioxide, fossil, to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -613,7 +617,7 @@ Nitrogen monoxide to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -628,7 +632,7 @@ Nitrogen dioxide to air作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -643,7 +647,7 @@ Sulfur dioxide to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -658,7 +662,7 @@ Particulate matter, PM2.5, to air作为单独记录的原子交换离开本单�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_mechanical_recovery`
@@ -679,7 +683,7 @@ Accepted dried candelilla stalks作为单独记录的原子交换进入本单元
 - 数量规则：weighed dried stalk mass charged to the extraction vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -694,7 +698,7 @@ Process water作为单独记录的原子交换进入本单元过程。将提取�
 - 数量规则：metered water charged to acidified boiling and subsequent treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -709,7 +713,7 @@ Sulfuric acid作为单独记录的原子交换进入本单元过程。记录供�
 - 数量规则：weighed sulfuric acid charged to water acidification and declared further treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -724,7 +728,7 @@ Cellulose filter paper作为单独记录的原子交换进入本单元过程。�
 - 数量规则：weighed filter paper installed in the candelilla filter press
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -739,7 +743,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将本�
 - 数量规则：metered or allocated electricity for agitation, pumping, skimming and filter pressing
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -754,7 +758,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to the extraction vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -769,7 +773,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。不�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -784,7 +788,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for extraction heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -799,7 +803,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for diesel heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -814,7 +818,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -841,7 +845,7 @@ Crude candelilla wax slab作为单独记录的原子交换离开本单元过程�
 - 数量规则：weighed solidified wax skimmed from the extraction vessel and released from filter pressing
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -858,7 +862,7 @@ Spent candelilla stalks作为单独记录的原子交换离开本单元过程。
 - 数量规则：weighed extracted stalk residue leaving the vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -873,7 +877,7 @@ Spent cellulose filter paper作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed used filter paper removed from the filter press
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -888,7 +892,7 @@ Sulfuric-acid candelilla extraction wastewater作为单独记录的原子交换�
 - 数量规则：metered acidified extraction water sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -905,7 +909,7 @@ Carbon dioxide, fossil, to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -920,7 +924,7 @@ Nitrogen monoxide to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -935,7 +939,7 @@ Nitrogen dioxide to air作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -950,7 +954,7 @@ Sulfur dioxide to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -965,7 +969,7 @@ Particulate matter, PM2.5, to air作为单独记录的原子交换离开本单�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_candelilla_hot_water_extraction`
@@ -986,7 +990,7 @@ Accepted crude rice bran oil作为单独记录的原子交换进入本单元过�
 - 数量规则：weighed crude rice bran oil charged to the selected wax-recovery technology
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1001,7 +1005,7 @@ Process water作为单独记录的原子交换进入本单元过程。仅湿法�
 - 数量规则：metered water charged to the selected wet-recovery operation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1016,7 +1020,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。明确�
 - 数量规则：metered or allocated electricity for cooling, agitation, separation, pumping and recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1031,7 +1035,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to oil heating or solvent recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1046,7 +1050,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1061,7 +1065,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for process heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1076,7 +1080,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for diesel heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1091,7 +1095,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1106,7 +1110,7 @@ n-Hexane作为单独记录的原子交换进入本单元过程。仅正己烷技
 - 数量规则：weighed make-up n-hexane charged to the declared solvent route
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1121,7 +1125,7 @@ Carbon dioxide for supercritical extraction作为单独记录的原子交换进�
 - 数量规则：weighed make-up carbon dioxide charged to the declared supercritical route
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1136,7 +1140,7 @@ Ammonia refrigerant R717作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed refrigerant make-up assigned to the recovery refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1151,7 +1155,7 @@ Carbon dioxide refrigerant R744作为单独记录的原子交换进入本单元�
 - 数量规则：weighed refrigerant make-up assigned to the recovery refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1166,7 +1170,7 @@ Refrigerant R404A作为单独记录的原子交换进入本单元过程。仅记
 - 数量规则：weighed refrigerant make-up assigned to the recovery refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1193,7 +1197,7 @@ Crude rice bran wax作为单独记录的原子交换离开本单元过程。独�
 - 数量规则：weighed wax fraction recovered by the declared technology
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1208,7 +1212,7 @@ Dewaxed rice bran oil作为单独记录的原子交换离开本单元过程。�
 - 数量规则：weighed dewaxed oil co-product leaving wax recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1223,7 +1227,7 @@ Recovered n-hexane作为单独记录的原子交换离开本单元过程。不�
 - 数量规则：measured n-hexane recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1240,7 +1244,7 @@ Rice-bran-wax filter residue作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed filter residue sent to its documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1255,7 +1259,7 @@ Rice-bran-wax recovery wastewater作为单独记录的原子交换离开本单�
 - 数量规则：metered process wastewater sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1272,7 +1276,7 @@ n-Hexane to air作为单独记录的原子交换离开本单元过程。将该�
 - 数量规则：calculated from measured solvent inventory balance and independently measured recovered solvent
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1287,7 +1291,7 @@ Ammonia refrigerant R717 to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1302,7 +1306,7 @@ Carbon dioxide refrigerant R744 to air作为单独记录的原子交换离开本
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1317,7 +1321,7 @@ Refrigerant R404A to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1332,7 +1336,7 @@ Carbon dioxide, fossil, to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1347,7 +1351,7 @@ Nitrogen monoxide to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1362,7 +1366,7 @@ Nitrogen dioxide to air作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1377,7 +1381,7 @@ Sulfur dioxide to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1392,7 +1396,7 @@ Particulate matter, PM2.5, to air作为单独记录的原子交换离开本单�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_bran_wax_recovery`
@@ -1413,7 +1417,7 @@ Carnauba wax powder作为单独记录的原子交换进入本单元过程。连�
 - 数量规则：weighed wax powder charged to the extraction vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1428,7 +1432,7 @@ n-Heptane作为单独记录的原子交换进入本单元过程。仅在该确�
 - 数量规则：weighed make-up n-Heptane charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1443,7 +1447,7 @@ n-Hexane作为单独记录的原子交换进入本单元过程。仅在该确切
 - 数量规则：weighed make-up n-Hexane charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1458,7 +1462,7 @@ Aliphatic naphtha作为单独记录的原子交换进入本单元过程。仅在
 - 数量规则：weighed make-up Aliphatic naphtha charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1473,7 +1477,7 @@ Gum turpentine作为单独记录的原子交换进入本单元过程。仅在该
 - 数量规则：weighed make-up Gum turpentine charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1488,7 +1492,7 @@ Benzene作为单独记录的原子交换进入本单元过程。仅在该确切�
 - 数量规则：weighed make-up Benzene charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1503,7 +1507,7 @@ Diethyl ether作为单独记录的原子交换进入本单元过程。仅在该�
 - 数量规则：weighed make-up Diethyl ether charged to the declared extraction batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1518,7 +1522,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。与机�
 - 数量规则：metered or allocated electricity for extraction, pumping, separation and solvent recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1533,7 +1537,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to extraction or solvent recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1548,7 +1552,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1563,7 +1567,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for extraction or solvent-recovery heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1578,7 +1582,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for diesel heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1593,7 +1597,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG heat assigned to this stage
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1620,7 +1624,7 @@ Solvent-extracted crude carnauba wax作为单独记录的原子交换离开本�
 - 数量规则：weighed crude wax after solvent separation and recovery
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1635,7 +1639,7 @@ Recovered n-heptane作为单独记录的原子交换离开本单元过程。不�
 - 数量规则：measured Recovered n-heptane recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1650,7 +1654,7 @@ Recovered n-hexane作为单独记录的原子交换离开本单元过程。不�
 - 数量规则：measured Recovered n-hexane recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1665,7 +1669,7 @@ Recovered aliphatic naphtha作为单独记录的原子交换离开本单元过�
 - 数量规则：measured Recovered aliphatic naphtha recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1680,7 +1684,7 @@ Recovered gum turpentine作为单独记录的原子交换离开本单元过程�
 - 数量规则：measured Recovered gum turpentine recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1695,7 +1699,7 @@ Recovered benzene作为单独记录的原子交换离开本单元过程。不得
 - 数量规则：measured Recovered benzene recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1710,7 +1714,7 @@ Recovered diethyl ether作为单独记录的原子交换离开本单元过程。
 - 数量规则：measured Recovered diethyl ether recovered for reuse or transfer
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1727,7 +1731,7 @@ Carnauba solvent-extraction residue作为单独记录的原子交换离开本单
 - 数量规则：weighed insoluble residue sent to its documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1744,7 +1748,7 @@ n-Heptane to air作为单独记录的原子交换离开本单元过程。将该�
 - 数量规则：calculated from the measured n-Heptane inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1759,7 +1763,7 @@ n-Hexane to air作为单独记录的原子交换离开本单元过程。将该�
 - 数量规则：calculated from the measured n-Hexane inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1774,7 +1778,7 @@ Aliphatic naphtha to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from the measured Aliphatic naphtha inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1789,7 +1793,7 @@ Gum turpentine to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from the measured Gum turpentine inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1804,7 +1808,7 @@ Benzene to air作为单独记录的原子交换离开本单元过程。将该确
 - 数量规则：calculated from the measured Benzene inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1819,7 +1823,7 @@ Diethyl ether to air作为单独记录的原子交换离开本单元过程。将
 - 数量规则：calculated from the measured Diethyl ether inventory balance and independently measured recovery
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carnauba_solvent_extraction`
@@ -1840,7 +1844,7 @@ Crude carnauba wax作为单独记录的原子交换进入本单元过程。仅�
 - 数量规则：weighed mass charged to the clarification vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1855,7 +1859,7 @@ Solvent-extracted crude carnauba wax作为单独记录的原子交换进入本�
 - 数量规则：weighed mass charged to the clarification vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1870,7 +1874,7 @@ Crude candelilla wax slab作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed mass charged to the clarification vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1885,7 +1889,7 @@ Crude rice bran wax作为单独记录的原子交换进入本单元过程。仅�
 - 数量规则：weighed mass charged to the clarification vessel
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1900,7 +1904,7 @@ Process water作为单独记录的原子交换进入本单元过程。与清洗�
 - 数量规则：metered water charged to the wax clarification operation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1915,7 +1919,7 @@ Fuller's earth作为单独记录的原子交换进入本单元过程。与硅藻
 - 数量规则：weighed Fuller's earth charged to the declared clarification batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1930,7 +1934,7 @@ Diatomaceous earth作为单独记录的原子交换进入本单元过程。独�
 - 数量规则：weighed diatomaceous earth charged as filtration aid
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1945,7 +1949,7 @@ Cotton filter cloth作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：weighed replacement cotton filter cloth assigned to the batch or campaign
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1960,7 +1964,7 @@ Cellulose filter paper作为单独记录的原子交换进入本单元过程。�
 - 数量规则：weighed replacement cellulose filter paper assigned to the batch or campaign
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1975,7 +1979,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将本�
 - 数量规则：metered or allocated electricity for melting, agitation, pumping and filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -1990,7 +1994,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to wax melting
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2005,7 +2009,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2020,7 +2024,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for clarification heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2035,7 +2039,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for clarification heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2050,7 +2054,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for clarification heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2077,7 +2081,7 @@ Clarified carnauba wax作为单独记录的原子交换离开本单元过程。�
 - 数量规则：weighed clarified wax released from filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2092,7 +2096,7 @@ Clarified candelilla wax作为单独记录的原子交换离开本单元过程�
 - 数量规则：weighed clarified wax released from filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2107,7 +2111,7 @@ Clarified rice bran wax作为单独记录的原子交换离开本单元过程。
 - 数量规则：weighed clarified wax released from filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2124,7 +2128,7 @@ Spent Fuller's earth作为单独记录的原子交换离开本单元过程。尽
 - 数量规则：weighed spent Fuller's earth removed from filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2139,7 +2143,7 @@ Spent diatomaceous earth作为单独记录的原子交换离开本单元过程�
 - 数量规则：weighed spent diatomaceous earth removed from filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2154,7 +2158,7 @@ Spent cotton filter cloth作为单独记录的原子交换离开本单元过程�
 - 数量规则：weighed used cotton filter cloth sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2169,7 +2173,7 @@ Spent cellulose filter paper作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed used cellulose filter paper sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2184,7 +2188,7 @@ Vegetable-wax clarification wastewater作为单独记录的原子交换离开本
 - 数量规则：metered clarification wastewater sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_melting_clarification_filtration`
@@ -2209,7 +2213,7 @@ Clarified carnauba wax作为单独记录的原子交换进入本单元过程。�
 - 数量规则：weighed clarified wax charged to the declared treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2224,7 +2228,7 @@ Clarified candelilla wax作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed clarified wax charged to the declared treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2239,7 +2243,7 @@ Clarified rice bran wax作为单独记录的原子交换进入本单元过程。
 - 数量规则：weighed clarified wax charged to the declared treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2254,7 +2258,7 @@ Hydrogen peroxide作为单独记录的原子交换进入本单元过程。记录
 - 数量规则：weighed supplied hydrogen peroxide charged to the batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2269,7 +2273,7 @@ Sulfuric acid作为单独记录的原子交换进入本单元过程。记录供�
 - 数量规则：weighed supplied sulfuric acid charged to candelilla refinement
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2284,7 +2288,7 @@ Activated bleaching clay作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed activated bleaching clay charged to the declared batch
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2299,7 +2303,7 @@ Process water作为单独记录的原子交换进入本单元过程。与清洗�
 - 数量规则：metered process water charged to bleaching or acid refinement
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2314,7 +2318,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将本�
 - 数量规则：metered or allocated electricity for agitation, pumping and filtration
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2329,7 +2333,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to refinement
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2344,7 +2348,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2359,7 +2363,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for refining heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2374,7 +2378,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for refining heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2389,7 +2393,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for refining heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2416,7 +2420,7 @@ Refined carnauba wax作为单独记录的原子交换离开本单元过程。保
 - 数量规则：weighed refined wax released against the locked product specification
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2431,7 +2435,7 @@ Refined candelilla wax作为单独记录的原子交换离开本单元过程。�
 - 数量规则：weighed refined wax released against the locked product specification
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2446,7 +2450,7 @@ Refined rice bran wax作为单独记录的原子交换离开本单元过程。�
 - 数量规则：weighed refined wax released against the locked product specification
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2463,7 +2467,7 @@ Spent activated bleaching clay作为单独记录的原子交换离开本单元�
 - 数量规则：weighed spent activated bleaching clay sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2478,7 +2482,7 @@ Acidic vegetable-wax refining wastewater作为单独记录的原子交换离开�
 - 数量规则：metered acidic wastewater sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2495,7 +2499,7 @@ Carbon dioxide, fossil, to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2510,7 +2514,7 @@ Nitrogen monoxide to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2525,7 +2529,7 @@ Nitrogen dioxide to air作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2540,7 +2544,7 @@ Sulfur dioxide to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2555,7 +2559,7 @@ Particulate matter, PM2.5, to air作为单独记录的原子交换离开本单�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bleaching_acid_refinement`
@@ -2576,7 +2580,7 @@ Bulk carnauba wax作为单独记录的原子交换进入本单元过程。在批
 - 数量规则：weighed bulk wax charged to the declared forming line
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2591,7 +2595,7 @@ Bulk candelilla wax作为单独记录的原子交换进入本单元过程。在�
 - 数量规则：weighed bulk wax charged to the declared forming line
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2606,7 +2610,7 @@ Bulk rice bran wax作为单独记录的原子交换进入本单元过程。在�
 - 数量规则：weighed bulk wax charged to the declared forming line
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2621,7 +2625,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将本�
 - 数量规则：metered or allocated electricity for remelting, pumps, flaker or slab equipment and cooling
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2636,7 +2640,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to remelting
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2651,7 +2655,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2666,7 +2670,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for remelting heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2681,7 +2685,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for remelting heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2696,7 +2700,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for remelting heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2711,7 +2715,7 @@ Cooling water作为单独记录的原子交换进入本单元过程。与清洗�
 - 数量规则：metered make-up cooling water assigned to wax forming
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2726,7 +2730,7 @@ Ammonia refrigerant R717作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed refrigerant make-up assigned to the forming refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2741,7 +2745,7 @@ Carbon dioxide refrigerant R744作为单独记录的原子交换进入本单元�
 - 数量规则：weighed refrigerant make-up assigned to the forming refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2756,7 +2760,7 @@ Refrigerant R404A作为单独记录的原子交换进入本单元过程。仅记
 - 数量规则：weighed refrigerant make-up assigned to the forming refrigeration system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2783,7 +2787,7 @@ Carnauba wax flakes作为单独记录的原子交换离开本单元过程。仅�
 - 数量规则：weighed conforming formed wax transferred to packaging
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2798,7 +2802,7 @@ Candelilla wax slabs作为单独记录的原子交换离开本单元过程。仅
 - 数量规则：weighed conforming formed wax transferred to packaging
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2813,7 +2817,7 @@ Rice bran wax flakes作为单独记录的原子交换离开本单元过程。仅
 - 数量规则：weighed conforming formed wax transferred to packaging
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2830,7 +2834,7 @@ Carnauba wax forming scrap作为单独记录的原子交换离开本单元过程
 - 数量规则：weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2845,7 +2849,7 @@ Candelilla wax forming scrap作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2860,7 +2864,7 @@ Rice bran wax forming scrap作为单独记录的原子交换离开本单元过�
 - 数量规则：weighed off-spec or trim wax sent to the documented recovery or treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2875,7 +2879,7 @@ Wax-forming cooling-water blowdown作为单独记录的原子交换离开本单�
 - 数量规则：metered cooling-water blowdown sent to treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_forming_cooling`
@@ -2892,7 +2896,7 @@ Ammonia refrigerant R717 to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2907,7 +2911,7 @@ Carbon dioxide refrigerant R744 to air作为单独记录的原子交换离开本
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2922,7 +2926,7 @@ Refrigerant R404A to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from refrigerant inventory, make-up and service records for the named refrigerant
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2937,7 +2941,7 @@ Carbon dioxide, fossil, to air作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2952,7 +2956,7 @@ Nitrogen monoxide to air作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2967,7 +2971,7 @@ Nitrogen dioxide to air作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2982,7 +2986,7 @@ Sulfur dioxide to air作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -2997,7 +3001,7 @@ Particulate matter, PM2.5, to air作为单独记录的原子交换离开本单�
 - 数量规则：calculated from measured stage fuel use and site-specific monitored or permitted emission factors
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_cooling`
@@ -3018,7 +3022,7 @@ Carnauba wax for packaging作为单独记录的原子交换进入本单元过程
 - 数量规则：weighed net wax transferred to the packaging lot
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3033,7 +3037,7 @@ Candelilla wax for packaging作为单独记录的原子交换进入本单元过�
 - 数量规则：weighed net wax transferred to the packaging lot
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3048,7 +3052,7 @@ Rice bran wax for packaging作为单独记录的原子交换进入本单元过�
 - 数量规则：weighed net wax transferred to the packaging lot
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3063,7 +3067,7 @@ Kraft-paper sack作为单独记录的原子交换进入本单元过程。仅在�
 - 数量规则：weighed Kraft-paper sack consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3078,7 +3082,7 @@ Low-density polyethylene liner作为单独记录的原子交换进入本单元�
 - 数量规则：weighed Low-density polyethylene liner consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3093,7 +3097,7 @@ High-density polyethylene pail作为单独记录的原子交换进入本单元�
 - 数量规则：weighed High-density polyethylene pail consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3108,7 +3112,7 @@ Corrugated fiberboard box作为单独记录的原子交换进入本单元过程�
 - 数量规则：weighed Corrugated fiberboard box consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3123,7 +3127,7 @@ Carbon-steel drum作为单独记录的原子交换进入本单元过程。仅在
 - 数量规则：weighed Carbon-steel drum consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3138,7 +3142,7 @@ Wooden pallet作为单独记录的原子交换进入本单元过程。仅在使�
 - 数量规则：weighed Wooden pallet consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3153,7 +3157,7 @@ Linear low-density polyethylene stretch film作为单独记录的原子交换进
 - 数量规则：weighed Linear low-density polyethylene stretch film consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3168,7 +3172,7 @@ Paper label作为单独记录的原子交换进入本单元过程。仅在使用
 - 数量规则：weighed Paper label consumed for released lots
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3183,7 +3187,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。将包�
 - 数量规则：metered or allocated electricity for weighing, filling, sealing, labelling and pallet wrapping
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3198,7 +3202,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：fuel issue or meter record for diesel-powered packaging handling equipment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3213,7 +3217,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for LPG-powered packaging handling equipment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3235,12 +3239,14 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 
 Vegetable waxes (other than triglycerides), whether or not refined or coloured作为单独记录的原子交换离开本单元过程。这是唯一参考产品交换；须声明植物来源、路线、精制状态、着色状态与物理形态。
 
+产出计量　calculated net conforming wax mass normalized to exactly 1 kg, excluding all packaging mass。
+
 - 选定流：植物蜡（甘油三酯除外），无论是否精制或着色 `1933406f-ca56-4672-9678-ae3925128a03`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：calculated net conforming wax mass normalized to exactly 1 kg, excluding all packaging mass
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_release`
@@ -3257,7 +3263,7 @@ Kraft-paper sack waste作为单独记录的原子交换离开本单元过程。�
 - 数量规则：weighed Kraft-paper sack waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3272,7 +3278,7 @@ Low-density polyethylene liner waste作为单独记录的原子交换离开本�
 - 数量规则：weighed Low-density polyethylene liner waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3287,7 +3293,7 @@ High-density polyethylene pail waste作为单独记录的原子交换离开本�
 - 数量规则：weighed High-density polyethylene pail waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3302,7 +3308,7 @@ Corrugated fiberboard box waste作为单独记录的原子交换离开本单元�
 - 数量规则：weighed Corrugated fiberboard box waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3317,7 +3323,7 @@ Carbon-steel drum waste作为单独记录的原子交换离开本单元过程。
 - 数量规则：weighed Carbon-steel drum waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3332,7 +3338,7 @@ Wooden pallet waste作为单独记录的原子交换离开本单元过程。将�
 - 数量规则：weighed Wooden pallet waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3347,7 +3353,7 @@ Linear low-density polyethylene stretch-film waste作为单独记录的原子交
 - 数量规则：weighed Linear low-density polyethylene stretch-film waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3362,7 +3368,7 @@ Paper label waste作为单独记录的原子交换离开本单元过程。将该
 - 数量规则：weighed Paper label waste from packaging operations sent to its documented destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3377,7 +3383,7 @@ Off-spec packaged vegetable wax作为单独记录的原子交换离开本单元�
 - 数量规则：weighed off-spec wax removed before reference-product release
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_release`
@@ -3402,7 +3408,7 @@ Cleaning water作为单独记录的原子交换进入本单元过程。与提取
 - 数量规则：metered water used for equipment and line cleaning
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3417,7 +3423,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。单独�
 - 数量规则：metered or allocated electricity for cleaning pumps and clean-in-place operation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3432,7 +3438,7 @@ Purchased saturated steam作为单独记录的原子交换进入本单元过程�
 - 数量规则：metered purchased saturated steam delivered to cleaning
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3447,7 +3453,7 @@ Purchased hot water作为单独记录的原子交换进入本单元过程。与�
 - 数量规则：metered thermal energy delivered as purchased hot water for cleaning
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3462,7 +3468,7 @@ Natural gas作为单独记录的原子交换进入本单元过程。仅在实际
 - 数量规则：metered natural gas combusted for cleaning-water heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3477,7 +3483,7 @@ Diesel fuel作为单独记录的原子交换进入本单元过程。与天然气
 - 数量规则：fuel issue or meter record for cleaning-water heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3492,7 +3498,7 @@ Liquefied petroleum gas作为单独记录的原子交换进入本单元过程。
 - 数量规则：fuel issue or meter record for cleaning-water heat
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3507,7 +3513,7 @@ Sodium hydroxide作为单独记录的原子交换进入本单元过程。独立�
 - 数量规则：weighed supplied Sodium hydroxide used in cleaning or sanitation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3522,7 +3528,7 @@ Nitric acid作为单独记录的原子交换进入本单元过程。独立记录
 - 数量规则：weighed supplied Nitric acid used in cleaning or sanitation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3537,7 +3543,7 @@ Phosphoric acid作为单独记录的原子交换进入本单元过程。独立�
 - 数量规则：weighed supplied Phosphoric acid used in cleaning or sanitation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3552,7 +3558,7 @@ Peracetic acid作为单独记录的原子交换进入本单元过程。独立记
 - 数量规则：weighed supplied Peracetic acid used in cleaning or sanitation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3567,7 +3573,7 @@ Sodium hypochlorite作为单独记录的原子交换进入本单元过程。独�
 - 数量规则：weighed supplied Sodium hypochlorite used in cleaning or sanitation
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3598,7 +3604,7 @@ Sodium-hydroxide cleaning wastewater作为单独记录的原子交换离开本�
 - 数量规则：metered Sodium-hydroxide cleaning wastewater sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3613,7 +3619,7 @@ Nitric-acid cleaning wastewater作为单独记录的原子交换离开本单元�
 - 数量规则：metered Nitric-acid cleaning wastewater sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3628,7 +3634,7 @@ Phosphoric-acid cleaning wastewater作为单独记录的原子交换离开本单
 - 数量规则：metered Phosphoric-acid cleaning wastewater sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3643,7 +3649,7 @@ Peracetic-acid cleaning wastewater作为单独记录的原子交换离开本单�
 - 数量规则：metered Peracetic-acid cleaning wastewater sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3658,7 +3664,7 @@ Sodium-hypochlorite cleaning wastewater作为单独记录的原子交换离开�
 - 数量规则：metered Sodium-hypochlorite cleaning wastewater sent to the documented treatment destination
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_sanitation`
@@ -3683,7 +3689,7 @@ Grid electricity作为单独记录的原子交换进入本单元过程。依据�
 - 数量规则：metered electricity used by on-site wastewater treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3698,7 +3704,7 @@ Ferric chloride作为单独记录的原子交换进入本单元过程。记录�
 - 数量规则：weighed supplied Ferric chloride consumed by on-site wastewater treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3713,7 +3719,7 @@ Sodium hydroxide作为单独记录的原子交换进入本单元过程。记录�
 - 数量规则：weighed supplied Sodium hydroxide consumed by on-site wastewater treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3728,7 +3734,7 @@ Hydrochloric acid作为单独记录的原子交换进入本单元过程。记录
 - 数量规则：weighed supplied Hydrochloric acid consumed by on-site wastewater treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3745,7 +3751,7 @@ Carnauba wax recovery wastewater作为单独记录的原子交换进入本单元
 - 数量规则：metered Carnauba wax recovery wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3760,7 +3766,7 @@ Sulfuric-acid candelilla extraction wastewater作为单独记录的原子交换�
 - 数量规则：metered Sulfuric-acid candelilla extraction wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3775,7 +3781,7 @@ Rice-bran-wax recovery wastewater作为单独记录的原子交换进入本单�
 - 数量规则：metered Rice-bran-wax recovery wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3790,7 +3796,7 @@ Vegetable-wax clarification wastewater作为单独记录的原子交换进入本
 - 数量规则：metered Vegetable-wax clarification wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3805,7 +3811,7 @@ Acidic vegetable-wax refining wastewater作为单独记录的原子交换进入�
 - 数量规则：metered Acidic vegetable-wax refining wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3820,7 +3826,7 @@ Wax-forming cooling-water blowdown作为单独记录的原子交换进入本单�
 - 数量规则：metered Wax-forming cooling-water blowdown accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3835,7 +3841,7 @@ Sodium-hydroxide cleaning wastewater作为单独记录的原子交换进入本�
 - 数量规则：metered Sodium-hydroxide cleaning wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3850,7 +3856,7 @@ Nitric-acid cleaning wastewater作为单独记录的原子交换进入本单元�
 - 数量规则：metered Nitric-acid cleaning wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3865,7 +3871,7 @@ Phosphoric-acid cleaning wastewater作为单独记录的原子交换进入本单
 - 数量规则：metered Phosphoric-acid cleaning wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3880,7 +3886,7 @@ Peracetic-acid cleaning wastewater作为单独记录的原子交换进入本单�
 - 数量规则：metered Peracetic-acid cleaning wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3895,7 +3901,7 @@ Sodium-hypochlorite cleaning wastewater作为单独记录的原子交换进入�
 - 数量规则：metered Sodium-hypochlorite cleaning wastewater accepted by the on-site treatment system
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3922,7 +3928,7 @@ Treated vegetable-wax-facility wastewater作为单独记录的原子交换离开
 - 数量规则：metered treated effluent volume leaving on-site treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3937,7 +3943,7 @@ Vegetable-wax wastewater-treatment sludge作为单独记录的原子交换离开
 - 数量规则：weighed dewatered sludge leaving treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3952,7 +3958,7 @@ Vegetable-wax wastewater-treatment screenings作为单独记录的原子交换�
 - 数量规则：weighed screenings leaving treatment
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3969,7 +3975,7 @@ Chemical oxygen demand to water作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3984,7 +3990,7 @@ Biochemical oxygen demand, five-day, to water作为单独记录的原子交换�
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -3999,7 +4005,7 @@ Total suspended solids to water作为单独记录的原子交换离开本单元�
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4014,7 +4020,7 @@ Total nitrogen to water作为单独记录的原子交换离开本单元过程。
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4029,7 +4035,7 @@ Total phosphorus to water作为单独记录的原子交换离开本单元过程�
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4044,7 +4050,7 @@ Chloride to water作为单独记录的原子交换离开本单元过程。独立
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4059,7 +4065,7 @@ Total organic carbon to water作为单独记录的原子交换离开本单元过
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4074,7 +4080,7 @@ Vegetable wax to water作为单独记录的原子交换离开本单元过程。�
 - 数量规则：calculated from matched effluent concentration and treated-water volume for the reporting period
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4089,7 +4095,7 @@ Methane to air作为单独记录的原子交换离开本单元过程。仅在处
 - 数量规则：calculated from site-specific biogas measurement or a documented treatment-specific calculation using collected wastewater data
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4104,7 +4110,7 @@ Carbon dioxide, biogenic, to air作为单独记录的原子交换离开本单元
 - 数量规则：calculated from site-specific biogas measurement or a documented treatment-specific calculation using collected wastewater data
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：per declared production batch and normalized to 1 kg net conforming reference product
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：依据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_onsite_wastewater_treatment`
@@ -4118,21 +4124,23 @@ Carbon dioxide, biogenic, to air作为单独记录的原子交换离开本单元
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material_receiving` | `source_material_receiving` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_carnauba_mechanical_recovery` | `carnauba_mechanical_recovery` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_candelilla_hot_water_extraction` | `candelilla_hot_water_extraction` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_rice_bran_wax_recovery` | `rice_bran_wax_recovery` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_carnauba_solvent_extraction` | `carnauba_solvent_extraction` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_melting_clarification_filtration` | `melting_clarification_filtration` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_bleaching_acid_refinement` | `bleaching_acid_refinement` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_forming_cooling` | `forming_cooling` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, kWh, MJ, m3 | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_packaging_release` | `packaging_release` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | kg, kWh, MJ, kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_cleaning_sanitation` | `cleaning_sanitation` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | m3, kWh, MJ, kg | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
-| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。 | m3, kWh, kg | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_source_material_receiving` | `source_material_receiving` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_carnauba_mechanical_recovery` | `carnauba_mechanical_recovery` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_candelilla_hot_water_extraction` | `candelilla_hot_water_extraction` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_rice_bran_wax_recovery` | `rice_bran_wax_recovery` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_carnauba_solvent_extraction` | `carnauba_solvent_extraction` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_melting_clarification_filtration` | `melting_clarification_filtration` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_bleaching_acid_refinement` | `bleaching_acid_refinement` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, m3, kWh, MJ | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_forming_cooling` | `forming_cooling` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, kWh, MJ, m3 | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_packaging_release` | `packaging_release` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | kg, kWh, MJ, kg; Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_cleaning_sanitation` | `cleaning_sanitation` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | m3, kWh, MJ, kg | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
+| `cp_onsite_wastewater_treatment` | `onsite_wastewater_treatment` | 过程中的每项原子交换 | `foreground_record` | batch_id, timestamp, exact flow identity, supplier or meter id, gross and tare, quantity, unit, concentration where relevant, destination, operator, evidence reference | 读取经校准仪表、秤、批次表、采购或维护记录与实验室结果；每个 row_id 保留一项记录。汇总同一 row_id 记录、转换为所需单位，再按合格参考产品净质量归一化；不得跨路线平均 | m3, kWh, kg | 每批次或仪表期间 | 代表性报告期间 | 报告场址与具名设备 | 每 1 kg 参考流 | 校准、发票、批次记录、实验室方法、核对与审核人签署 |
 
 ### 计算规则
 

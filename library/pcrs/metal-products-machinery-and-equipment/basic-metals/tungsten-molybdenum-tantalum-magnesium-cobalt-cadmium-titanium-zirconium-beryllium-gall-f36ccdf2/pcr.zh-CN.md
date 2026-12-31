@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 干燥可销售产品 |
+| 参考数量 | 1 |
 | 参考产品流 | 钨粉 `50fa22a2-c21a-49ec-a088-53d2c4656c86` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 具体化学/产品身份；原生或再生原料状态；生产路线；干基或收到基；纯度和分析方法；粒度分布；水分；氧含量；设施地理位置；技术；报告期；分配方法 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明全部必需限定信息。非钨涵盖产品必须采用自身的精确产品流并保留 1 kg 干产品质量参考，不得使用钨的 UUID 作为代理。
+
+计量口径　1 kg 干燥可销售产品
 
 ## 4. 计量与单位规则
 
@@ -96,13 +98,15 @@ sync_with: pcr.en-US.md
 
 选矿后的钨精矿作为代表性含钨原料跨越设施边界。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：钨精矿 `9d78c8bc-0a1c-4f89-9c86-efc516cd7e76`
 - 流属性/单位：Mass / kg
 - 数量规则：实测收到基质量并换算为干质量，另行保留钨品位
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -111,13 +115,15 @@ sync_with: pcr.en-US.md
 
 将分解、洗涤和配液用水作为一项产品输入计量；不得重复计算内部循环水。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：Mass / kg
 - 数量规则：跨越前景边界的净工艺用水计量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -126,13 +132,15 @@ sync_with: pcr.en-US.md
 
 碱法分解所用氢氧化钠按交付产品质量记录，并保留浓度和溶液载体水信息。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - 流属性/单位：Mass / kg
 - 数量规则：采购或领用质量，并记录有效 NaOH 浓度
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -141,13 +149,15 @@ sync_with: pcr.en-US.md
 
 分解、泵送、分离和净化设备所用外购电力应单独分表计量，或依据有记录的电表层级分配。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：分表计量电能并换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -164,13 +174,15 @@ sync_with: pcr.en-US.md
 
 转移至还原过程的干三氧化钨为内部产品流。其 UUID 仍未解决，不得以钨酸或仲钨酸铵替代。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：三氧化钨
 - 流属性/单位：Mass / kg
 - 数量规则：实测干转移质量，并与钨分析和批次平衡核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -181,13 +193,15 @@ sync_with: pcr.en-US.md
 
 分解或浸出后分离出的湿固体作为独立废物记录，并保留水分和残余钨含量。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：含钨浸出渣
 - 流属性/单位：Mass / kg
 - 数量规则：实测湿质量，并保留水分和钨分析结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -196,13 +210,15 @@ sync_with: pcr.en-US.md
 
 洗涤、净化或污染治理排出的液态废水在厂外处理之前记录，并保留体积或密度换算以及溶解钨浓度。
 
+原始记录基准　每 kg 转移至还原过程的干三氧化钨。
+
 - 选定流：含钨工艺废水
 - 流属性/单位：Mass / kg
 - 数量规则：计量体积并用实测密度换算为质量，或直接测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转移至还原过程的干三氧化钨
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydromet_batch`
 - 来源：`jrc-nfm-bref-2017`
@@ -224,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测干炉料质量，并与转移的中间产品核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_reduction_batch`
@@ -239,7 +255,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的氢气供应量减去单独计量且输出过程边界的回收氢气
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reduction_batch`
@@ -254,7 +270,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电能并换算为 MJ
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reduction_batch`
@@ -269,7 +285,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考状态计量的天然气；全电路线为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reduction_batch`
@@ -284,7 +300,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明参考状态计量的氧气；仅用空气助燃或不燃烧燃料时为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reduction_batch`
@@ -300,14 +316,18 @@ sync_with: pcr.en-US.md
 
 ###### 可销售钨粉（`tungsten_powder_output`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
 依据声明的批次规格验收合格的干燥可销售钨粉为参考产出。
+
+产出计量　实测验收批次质量并换算至干基；归一化后固定为 1 kg。
 
 - 选定流：钨粉 `50fa22a2-c21a-49ec-a088-53d2c4656c86`
 - 流属性/单位：Mass / kg
-- 数量规则：实测验收批次质量并换算至干基；归一化后固定为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_reduction_batch`
@@ -326,7 +346,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据计量天然气和经核实的场址燃料碳平衡计算；现场不燃烧化石燃料时为不适用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 干燥可销售钨粉
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_reduction_batch`
@@ -346,8 +366,8 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_hydromet_batch` | `tungsten_hydrometallurgy` | 每项所列原料、公用工程、中间产品和废物交换 | 批次台账、磅单、仪表、实验室分析和废物联单 | timestamp; batch_id; flow identity; supplier or destination; gross mass or meter reading; moisture; tungsten grade; concentration; meter start/end; density; unit | 将采购/领用记录和校准仪表与批次生产及实验室分析核对 | kg, m3, MJ, mass fraction | 每批次并按月核对 | 至少连续 12 个有代表性的月份，短期生产则覆盖全部批次 | 运行控制下的全部前景湿法冶金单元 | 按原子流求和并归一化到干三氧化钨转移量；记录共用仪表分配 | 仪表校准；磅单；分析证书；实验室 QA/QC；库存核对；废物联单 |
-| `cp_reduction_batch` | `tungsten_powder_reduction` | 每项所列原料、能源、气体、产品和直接排放交换 | 炉次记录、气体和电力仪表、产品批次记录及燃料碳记录 | timestamp; batch_id; flow identity; meter start/end; gas temperature and pressure; gross mass; moisture; product acceptance; carbon content; unit | 将炉料、气体和能源仪表、验收产品批次及直接排放计算输入进行核对 | kg, m3, MJ, mass fraction | 每炉次并按月核对 | 至少连续 12 个有代表性的月份，短期生产则覆盖全部批次 | 运行控制下的全部还原和后处理单元 | 按原子流求和并归一化到干燥验收粉末；记录共用仪表分配和不合格批次 | 校准仪表；炉次记录；产品证书；水分和氧含量测试；燃料证书；质量和碳平衡闭合 |
+| `cp_hydromet_batch` | `tungsten_hydrometallurgy` | 每项所列原料、公用工程、中间产品和废物交换 | 批次台账、磅单、仪表、实验室分析和废物联单 | timestamp; batch_id; flow identity; supplier or destination; gross mass or meter reading; moisture; tungsten grade; concentration; meter start/end; density; unit | 将采购/领用记录和校准仪表与批次生产及实验室分析核对。按原子流求和并归一化到干三氧化钨转移量；记录共用仪表分配 | kg, m3, MJ, mass fraction | 每批次并按月核对 | 至少连续 12 个有代表性的月份，短期生产则覆盖全部批次 | 运行控制下的全部前景湿法冶金单元 | 每 1 kg 参考流 | 仪表校准；磅单；分析证书；实验室 QA/QC；库存核对；废物联单 |
+| `cp_reduction_batch` | `tungsten_powder_reduction` | 每项所列原料、能源、气体、产品和直接排放交换 | 炉次记录、气体和电力仪表、产品批次记录及燃料碳记录 | timestamp; batch_id; flow identity; meter start/end; gas temperature and pressure; gross mass; moisture; product acceptance; carbon content; unit | 将炉料、气体和能源仪表、验收产品批次及直接排放计算输入进行核对。按原子流求和并归一化到干燥验收粉末；记录共用仪表分配和不合格批次 | kg, m3, MJ, mass fraction | 每炉次并按月核对 | 至少连续 12 个有代表性的月份，短期生产则覆盖全部批次 | 运行控制下的全部还原和后处理单元 | 每 1 kg 参考流 | 校准仪表；炉次记录；产品证书；水分和氧含量测试；燃料证书；质量和碳平衡闭合 |
 
 ### 计算规则
 
@@ -358,6 +378,8 @@ sync_with: pcr.en-US.md
 | `calc_electricity_mj` | 电力记录 | MJ = 计量 kWh × 3.6 | 计量 kWh | MJ 电力 |  |
 | `calc_gas_reference_volume` | 氢气、天然气和氧气记录 | 将实测气体体积换算到数据集声明的温度、绝对压力和干湿基准，并保留换算输入 | 实测体积；温度；绝对压力；水分基准；压缩因子方法 | 声明参考状态下的 m3 |  |
 | `calc_direct_fossil_co2` | 现场天然气燃烧 | 根据计量燃料和经核实的场址燃料碳平衡计算化石 CO2；核对燃料碳、输出物流中的碳和未氧化残余碳 | 天然气数量；燃料碳数据；输出碳；残余碳 | kg 化石 CO2 | `jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅声明的钨粉路线取 tungsten_powder_output。其他适用产品须先核实各自的过程图和产品流再核算。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

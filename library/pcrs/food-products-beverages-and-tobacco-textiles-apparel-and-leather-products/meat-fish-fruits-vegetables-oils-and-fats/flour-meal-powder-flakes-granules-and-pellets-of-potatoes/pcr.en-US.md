@@ -35,11 +35,11 @@ Potato starch, modified starch, fresh or simply preserved potatoes, prepared pot
 | How much | 1 kg net product mass at the factory gate, excluding packaging, pallets, glaze, and free liquid |
 | How well | Meets the producer's declared release specification for product form, moisture, particle or piece form, formulation, intended use, and food-grade status where applicable |
 | How long or cycle | One production lot or campaign through quality release; no use-phase duration is assigned |
-| reference_flow_link | The functional unit is realized by the single Tiangong reference product flow below at 1 kg net qualifying product |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net qualifying product |
+| Reference amount | 1 |
 | Reference product flow | Flour, meal, powder, flakes, granules and pellets of potatoes `ab16817e-97bc-46df-99e6-362d7a934676` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Potato starch, modified starch, fresh or simply preserved potatoes, prepared pot
 | Required qualifiers | product form; production route; intended use and food-grade status; net-mass basis; moisture content on an as-sold basis; added-salt content or salinity where applicable; glaze status and glaze-excluded mass where applicable; drained-mass basis where free liquid is present; formulation and processing aids retained in product; packaging state; release specification |
 
 The Tiangong flow is the exact generic CPC 21392 product flow. A concrete data package shall declare every required qualifier in metadata, process notes, the reference-flow comment, or an equivalent field. Glaze and drained-mass qualifiers are normally not applicable to these dry products; they shall nevertheless be declared as not applicable or measured on the stated excluded-mass basis if such conditions occur.
+
+Product and gate — The functional unit is realized by the single Tiangong reference product flow below at 1 kg net qualifying product
+
+Quantity basis — 1 kg net qualifying product
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +113,7 @@ Record accepted potato tubers crossing the facility gate, including supplier lot
 - Amount rule: measured accepted raw-potato mass allocated to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_quality`
@@ -131,7 +135,7 @@ Record metered or reconciled water supplied for washing, peeling support, cuttin
 - Amount rule: measured preparation-water input attributed to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_resources`
@@ -153,7 +157,7 @@ Record electricity for conveying, washing, sorting, peeling, cutting, and direct
 - Amount rule: metered electricity or equipment load multiplied by operating time and reconciled to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_resources`
@@ -183,7 +187,7 @@ Record the measured prepared potato mass transferred to the selected conversion 
 - Amount rule: measured transfer mass to exactly one selected conversion route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -207,7 +211,7 @@ Record soil-bearing rejects, peel, trimmings, and off-specification potato mater
 - Amount rule: measured residue and reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -229,7 +233,7 @@ Record wastewater leaving the foreground boundary, including measured quantity a
 - Amount rule: metered discharge or reconciled water balance attributed to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_outputs`
@@ -259,7 +263,7 @@ Record prepared potato material entering cooking, mashing, drying, flaking, gran
 - Amount rule: measured feed transferred from preparation to this route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
@@ -281,7 +285,7 @@ Record purchased steam, heat, or fuel input for cooking and drying; if fuel is c
 - Amount rule: metered thermal energy, steam enthalpy calculation, or measured fuel use converted to energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
@@ -303,7 +307,7 @@ Record electricity for cooking support, mashing, conveying, drying auxiliaries, 
 - Amount rule: submetered electricity or reconciled equipment load and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
@@ -333,7 +337,7 @@ Record the dried and formed potato intermediate transferred to finishing, includ
 - Amount rule: measured intermediate mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
@@ -357,7 +361,7 @@ Record route wastewater, off-specification mash, fines, and rejects separately b
 - Amount rule: measured wastewater and reject quantities by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wet_route_records`
@@ -381,7 +385,7 @@ Calculate water transferred to air from measured feed and product moisture and r
 - Amount rule: calculated water balance using measured masses and moisture fractions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the cooked-mash route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wet_route_records`
@@ -409,7 +413,7 @@ Record prepared potato pieces entering drying followed by milling, grinding, fla
 - Amount rule: measured feed transferred from preparation to this route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -431,7 +435,7 @@ Record purchased heat or fuel used for drying and thermal conditioning; on-site 
 - Amount rule: metered thermal energy or measured fuel use converted to energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -453,7 +457,7 @@ Record electricity for conveying, drying auxiliaries, milling, sieving, flaking,
 - Amount rule: submetered electricity or reconciled equipment load and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -483,7 +487,7 @@ Record the dried and size-reduced potato intermediate transferred to finishing, 
 - Amount rule: measured intermediate mass transferred to finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -507,7 +511,7 @@ Record off-specification pieces, milling rejects, and recovered or discarded fin
 - Amount rule: measured reject and fine mass by reuse, recovery, or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -531,7 +535,7 @@ Calculate water transferred to air from measured feed and product moisture; sepa
 - Amount rule: calculated water balance using measured masses and moisture fractions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dry_route_records`
@@ -553,7 +557,7 @@ Record measured particulate emissions to air after abatement when milling, sievi
 - Amount rule: measured outlet concentration multiplied by measured gas flow and operating time, or a reviewed site-specific estimate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product from the raw-piece route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_dry_route_records`
@@ -581,7 +585,7 @@ Record intermediate product from exactly one selected conversion route and retai
 - Amount rule: measured intermediate mass entering finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -603,7 +607,7 @@ Record salt, permitted ingredients, or processing aids retained in the product; 
 - Amount rule: weighed issue quantity minus documented return or loss, by ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -625,7 +629,7 @@ Record primary and secondary packaging by material and measured issue quantity; 
 - Amount rule: packaging issued to conforming units minus documented unused returns, normalized to net product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -647,7 +651,7 @@ Record electricity for final milling, sieving, blending, agglomeration, pelletiz
 - Amount rule: submetered electricity or reconciled equipment load and operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -672,12 +676,14 @@ Record electricity for final milling, sieving, blending, agglomeration, pelletiz
 
 This is the exact generic Tiangong CPC 21392 product flow. Record 1 kg net released product with all required qualifiers; packaging, glaze, and free liquid are excluded.
 
+Output measurement — fixed reference output of 1 kg net qualifying product.
+
 - Selected flow: Flour, meal, powder, flakes, granules and pellets of potatoes `ab16817e-97bc-46df-99e6-362d7a934676`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference output of 1 kg net qualifying product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Exact reference-flow conformance interval
@@ -700,7 +706,7 @@ Record off-specification product, captured fines not returned to product, and pa
 - Amount rule: measured waste and reject mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net qualifying product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -726,16 +732,18 @@ Record off-specification product, captured fines not returned to product, and pa
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_quality` | `potato_receiving_preparation` | accepted raw potatoes and starting condition | weighbridge, receiving, supplier, and quality records | supplier; origin; lot_id; gross_mass; tare_mass; accepted_mass; rejection_mass; moisture_or_solids; acceptance_result | calibrated weighbridge or scales plus representative quality sampling | kg; percent | every received lot | representative production period, normally at least 12 months or all campaigns for seasonal operation | all supplying lots attributable to the declared facility and product | sum accepted mass by lot and retain weighted quality results before normalization | calibration records; sampling method; supplier and lot traceability; acceptance records |
-| `cp_preparation_resources` | `potato_receiving_preparation` | water and electricity inputs | meters, invoices, and equipment logs | meter_start; meter_end; allocation_period; production_time; equipment_load; lot_output | direct meter preferred; otherwise reconciled invoice or verified load-time calculation | kg water; kWh | each lot or shortest representative metering interval | same period as product output | directly controlled preparation operations | subtract unrelated uses, allocate only unavoidable shared totals with disclosed basis, and normalize to released net product | meter identification; calibration or invoice reconciliation; operating logs |
-| `cp_preparation_outputs` | `potato_receiving_preparation` | prepared material, residues, and wastewater | transfer scales, waste tickets, and discharge meters | prepared_mass; prepared_moisture; residue_mass_by_destination; wastewater_volume_or_mass; lot_id | calibrated scale and discharge meter or closed water balance | kg; percent | each lot or campaign | same period as associated input records | all preparation outputs for the declared product | reconcile input potato and water with transfer, residue, wastewater, and retained or evaporated water | scale calibration; destination tickets; water-balance closure |
-| `cp_wet_route_records` | `cooked_mash_conversion` | cooked-route feed, utilities, outputs, and water balance | batch sheets, scales, meters, fuel records, moisture tests, and waste records | route_id; feed_mass; feed_moisture; steam_or_fuel; electricity; intermediate_mass; product_moisture; wastewater; rejects; operating_time | batch measurement with direct meters and representative moisture tests | kg; percent; MJ; kWh | each batch or shortest representative metering interval | all cooked-route campaigns in the declared period | cooked-mash route only | reconcile mass, moisture, energy, waste, and output; normalize only to product from this route | route lock; meter and scale records; test method; mass and water closure |
-| `cp_dry_route_records` | `raw_piece_conversion` | raw-piece-route feed, utilities, outputs, water, rejects, and particulate | batch sheets, scales, meters, moisture tests, waste records, and emission monitoring | route_id; feed_mass; feed_moisture; heat_or_fuel; electricity; intermediate_mass; product_moisture; rejects; captured_dust; outlet_concentration; gas_flow; operating_time | batch measurement, direct meters, moisture tests, and site emission measurement where release occurs | kg; percent; MJ; kWh; concentration; gas volume | each batch; emissions at the applicable monitoring frequency | all raw-piece-route campaigns in the declared period | raw-piece route only | reconcile mass, moisture, energy, waste, output, and measured releases; normalize only to product from this route | route lock; calibration; test method; waste tickets; monitoring records; mass and water closure |
-| `cp_finishing_records` | `finishing_packaging` | intermediate, ingredients, packaging, electricity, released product, and wastes | batch formulation, issue, scale, meter, packaging bill-of-material, release, and waste records | route_id; intermediate_mass; ingredient_issue_and_return; packaging_issue_and_return; electricity; gross_product_mass; net_product_mass; moisture; salt_or_salinity; glaze_mass; drained_mass; rejects; release_status | calibrated scales, formulation reconciliation, direct meters or verified load-time records, and quality testing | kg; percent; kWh | every finishing lot or campaign | all released lots in the declared period | all finishing and packing operations for the declared product | include released lots and attributable rejects, exclude packaging and applicable glaze or free liquid from net product, and normalize to released net mass | formulation approval; packaging specification; calibration; test method; release and waste records |
+| `cp_receiving_quality` | `potato_receiving_preparation` | accepted raw potatoes and starting condition | weighbridge, receiving, supplier, and quality records | supplier; origin; lot_id; gross_mass; tare_mass; accepted_mass; rejection_mass; moisture_or_solids; acceptance_result | calibrated weighbridge or scales plus representative quality sampling. sum accepted mass by lot and retain weighted quality results before normalization | kg; percent | every received lot | representative production period, normally at least 12 months or all campaigns for seasonal operation | all supplying lots attributable to the declared facility and product | per 1 kg reference flow | calibration records; sampling method; supplier and lot traceability; acceptance records |
+| `cp_preparation_resources` | `potato_receiving_preparation` | water and electricity inputs | meters, invoices, and equipment logs | meter_start; meter_end; allocation_period; production_time; equipment_load; lot_output | direct meter preferred; otherwise reconciled invoice or verified load-time calculation. subtract unrelated uses, allocate only unavoidable shared totals with disclosed basis, and normalize to released net product | kg water; kWh | each lot or shortest representative metering interval | same period as product output | directly controlled preparation operations | per 1 kg reference flow | meter identification; calibration or invoice reconciliation; operating logs |
+| `cp_preparation_outputs` | `potato_receiving_preparation` | prepared material, residues, and wastewater | transfer scales, waste tickets, and discharge meters | prepared_mass; prepared_moisture; residue_mass_by_destination; wastewater_volume_or_mass; lot_id | calibrated scale and discharge meter or closed water balance. reconcile input potato and water with transfer, residue, wastewater, and retained or evaporated water | kg; percent | each lot or campaign | same period as associated input records | all preparation outputs for the declared product | per 1 kg reference flow | scale calibration; destination tickets; water-balance closure |
+| `cp_wet_route_records` | `cooked_mash_conversion` | cooked-route feed, utilities, outputs, and water balance | batch sheets, scales, meters, fuel records, moisture tests, and waste records | route_id; feed_mass; feed_moisture; steam_or_fuel; electricity; intermediate_mass; product_moisture; wastewater; rejects; operating_time | batch measurement with direct meters and representative moisture tests. reconcile mass, moisture, energy, waste, and output; normalize only to product from this route | kg; percent; MJ; kWh | each batch or shortest representative metering interval | all cooked-route campaigns in the declared period | cooked-mash route only | per 1 kg reference flow | route lock; meter and scale records; test method; mass and water closure |
+| `cp_dry_route_records` | `raw_piece_conversion` | raw-piece-route feed, utilities, outputs, water, rejects, and particulate | batch sheets, scales, meters, moisture tests, waste records, and emission monitoring | route_id; feed_mass; feed_moisture; heat_or_fuel; electricity; intermediate_mass; product_moisture; rejects; captured_dust; outlet_concentration; gas_flow; operating_time | batch measurement, direct meters, moisture tests, and site emission measurement where release occurs. reconcile mass, moisture, energy, waste, output, and measured releases; normalize only to product from this route | kg; percent; MJ; kWh; concentration; gas volume | each batch; emissions at the applicable monitoring frequency | all raw-piece-route campaigns in the declared period | raw-piece route only | per 1 kg reference flow | route lock; calibration; test method; waste tickets; monitoring records; mass and water closure |
+| `cp_finishing_records` | `finishing_packaging` | intermediate, ingredients, packaging, electricity, released product, and wastes | batch formulation, issue, scale, meter, packaging bill-of-material, release, and waste records | route_id; intermediate_mass; ingredient_issue_and_return; packaging_issue_and_return; electricity; gross_product_mass; net_product_mass; moisture; salt_or_salinity; glaze_mass; drained_mass; rejects; release_status | calibrated scales, formulation reconciliation, direct meters or verified load-time records, and quality testing. include released lots and attributable rejects, exclude packaging and applicable glaze or free liquid from net product, and normalize to released net mass | kg; percent; kWh | every finishing lot or campaign | all released lots in the declared period | all finishing and packing operations for the declared product | per 1 kg reference flow | formulation approval; packaging specification; calibration; test method; release and waste records |
 
 ### Calculation Rules
 

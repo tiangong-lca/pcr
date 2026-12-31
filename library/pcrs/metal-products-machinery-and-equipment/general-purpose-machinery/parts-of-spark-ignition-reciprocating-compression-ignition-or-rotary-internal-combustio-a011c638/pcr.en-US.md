@@ -33,11 +33,11 @@ The PCR applies to machining and dimensional finishing, conditional heat treatme
 | How much | 1 kg net mass of finished conforming engine parts, excluding packaging |
 | How well | Meets the declared drawing, material grade, dimensions and tolerances, heat-treatment or coating state, cleanliness requirement, and acceptance-test specification |
 | How long or cycle | One completed manufacturing batch or reporting-period production lot at the factory gate; no use-phase service duration is credited |
-| reference_flow_link | Net mass of accepted finished parts after final inspection, normalized to 1 kg |
+| reference_flow_link | `reference_engine_part_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts of spark-ignition reciprocating, compression ignition or rotary internal combustion piston engines `1feb7c65-f70a-45fa-b290-0cdd5f7f56eb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR applies to machining and dimensional finishing, conditional heat treatme
 | Required qualifiers | part name and drawing or part number; intended engine type; material grade and blank-forming route; incoming blank state; machining route; heat-treatment state; surface-treatment or coating state; net finished mass; cleanliness and acceptance specification; production site and geography; reporting period; packaging configuration; allocation method; wastewater and waste destinations |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net mass of accepted finished parts after final inspection, normalized to 1 kg
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ The measured blank entering machining is recorded with material grade, forming r
 - Amount rule: measured as-received blank mass issued to the reported production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -117,7 +119,7 @@ Record net electricity delivered to machine tools, coolant systems, extraction, 
 - Amount rule: submetered electricity attributable to the reported machining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -131,7 +133,7 @@ Record process water added to water-miscible coolant, chip handling, or machinin
 - Amount rule: measured process-water make-up and rinse water attributable to the machining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -146,7 +148,7 @@ Record the as-supplied cutting-fluid product added to the machining system; decl
 - Amount rule: purchasing, issue, and sump make-up records attributable to the machining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -169,7 +171,7 @@ Record the measured mass transferred from machining before any conditional heat 
 - Amount rule: measured machined-part mass released from machining
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_machining_records`
@@ -185,7 +187,7 @@ Record metal removed from workpieces and crossing the boundary as segregated swa
 - Amount rule: measured dispatched swarf and chip mass, corrected for documented retained fluid when material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -200,7 +202,7 @@ Record discarded coolant leaving the machining system for recovery, treatment, o
 - Amount rule: measured mass of spent coolant dispatched from the site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -215,7 +217,7 @@ Record the measured aqueous waste stream from machining-fluid bleed, chip draina
 - Amount rule: measured aqueous machining wastewater crossing the site boundary or entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_records`
@@ -232,7 +234,7 @@ Record measured residual particulate matter released to air after collection and
 - Amount rule: measured or site-calculated residual particulate release after controls
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_machining_records`
@@ -253,7 +255,7 @@ Record the machined-part mass entering on-site treatment and identify the requir
 - Amount rule: measured mass issued to the treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -267,7 +269,7 @@ Record electricity delivered to treatment furnaces, pumps, ventilation, rinsing,
 - Amount rule: submetered electricity attributable to treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -282,7 +284,7 @@ Record gaseous natural gas combusted in treatment furnaces or directly associate
 - Amount rule: metered natural-gas volume attributable to treated parts at declared reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -297,7 +299,7 @@ Record process water used for bath make-up, quenching, cleaning, or rinsing with
 - Amount rule: measured treatment-water input attributable to treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -312,7 +314,7 @@ Record the as-supplied sodium-hydroxide mass used for alkaline cleaning only whe
 - Amount rule: purchasing and bath make-up records attributable to treated parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -327,7 +329,7 @@ Record as-supplied hydrochloric acid only when the declared route uses it; retai
 - Amount rule: as-supplied acid mass issued to treatment baths
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -350,7 +352,7 @@ Record the mass transferred from the declared heat-treatment or surface-treatmen
 - Amount rule: measured treated-part mass released to final inspection
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_records`
@@ -366,7 +368,7 @@ Record spent hydrochloric-acid bath solution separately from rinse wastewater, w
 - Amount rule: measured mass removed from the bath for recovery, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -381,7 +383,7 @@ Record the aqueous wastewater generated by the declared cleaning, rinsing, pickl
 - Amount rule: measured wastewater crossing the site boundary or entering on-site treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_records`
@@ -398,7 +400,7 @@ Record direct fossil carbon dioxide released from treatment-furnace fuel combust
 - Amount rule: calculate from metered fuel and site fuel carbon content or measure the direct release
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_records`
@@ -418,7 +420,7 @@ Record the internal part mass entering final acceptance, whether directly machin
 - Amount rule: measured internal transfer mass entering final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -432,7 +434,7 @@ Record electricity delivered to final cleaning, measurement, non-destructive tes
 - Amount rule: submetered or documented allocated electricity attributable to accepted and rejected parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -446,7 +448,7 @@ Record process water only when a final aqueous-cleaning step is performed before
 - Amount rule: measured final-cleaning water attributable to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -461,7 +463,7 @@ Record corrugated cardboard crossing the factory gate with the product; omit onl
 - Amount rule: measured packaging mass assigned to shipped accepted parts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -475,7 +477,7 @@ Record the attributable mass of wooden pallets used for shipment when this packi
 - Amount rule: measured pallet mass allocated using verified reuse cycles and load utilization
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_records`
@@ -492,12 +494,14 @@ Record the attributable mass of wooden pallets used for shipment when this packi
 
 This is the reference product after all specified processing, cleaning, and acceptance checks; packaging mass is excluded.
 
+Output measurement — 1.0 kg by reference-flow normalization from measured accepted net finished-part mass.
+
 - Selected flow: Parts of spark-ignition reciprocating, compression ignition or rotary internal combustion piston engines `1feb7c65-f70a-45fa-b290-0cdd5f7f56eb`
 - Flow property / unit: Mass / kg
-- Amount rule: 1.0 kg by reference-flow normalization from measured accepted net finished-part mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_records`
@@ -513,7 +517,7 @@ Record the conditional aqueous waste stream from final parts cleaning, with clea
 - Amount rule: measured final-cleaning wastewater crossing the process boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -528,7 +532,7 @@ Record off-specification whole or partly completed engine parts leaving the fore
 - Amount rule: measured rejected-part mass dispatched to recovery, rework outside the boundary, treatment, or disposal
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished engine parts
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_records`
@@ -547,13 +551,15 @@ Record off-specification whole or partly completed engine parts leaving the fore
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_machining_records` | `machining` | all machining inputs and outputs | meter, scale, issue, maintenance, waste-transfer, and emission-control records | lot id; part number; blank mass; accepted mass; electricity; water; cutting-fluid make-up; machined transfer; swarf; spent coolant; wastewater; residual dust | reconcile production, utility, sump, waste, and abatement records to the same lot or reporting period | kg; MJ; m3 as applicable | each lot or meter interval, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | all machining equipment and directly associated extraction serving the declared product | sum same-boundary records, subtract documented internal returns, then normalize by accepted net mass | calibrated scales and meters; invoices; issue records; sump logs; waste manifests; abatement monitoring; mass-balance reconciliation |
-| `cp_treatment_records` | `heat_surface_treatment` | all conditional treatment inputs and outputs | batch ticket, meter, bath log, scale, fuel, waste-transfer, and stack-calculation records | treatment route; batch id; input and output mass; electricity; natural gas; water; sodium hydroxide; hydrochloric acid and concentration; spent bath; wastewater; direct fossil CO2 | reconcile treatment tickets, meters, bath additions, waste dispatches, and fuel records by route | kg; MJ; m3 as applicable | each batch or meter interval, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | every on-site heat-treatment and surface-treatment line used for the declared product | aggregate by treatment route, avoid double counting internal bath recirculation, and normalize by accepted net mass | calibrated meters; bath analyses; chemical invoices; fuel records; waste manifests; treatment specification; mass and carbon checks |
-| `cp_final_records` | `final_inspection_packing` | final input, utilities, packaging, accepted product, cleaning wastewater, and rejects | scale, inspection, cleaning, packaging issue, shipment, and reject records | route state; input mass; electricity; water; cardboard; pallet mass and reuse cycles; accepted mass; cleaning wastewater; reject mass; acceptance result | reconcile inspection, packing, shipment, and reject records to the same production lot | kg; MJ as applicable | each lot or shipment, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | all final cleaning, inspection, test, and packing operations for the declared product | sum accepted net mass separately from packaging and rejects; normalize all rows by accepted net mass | calibrated scales and meters; inspection release; packaging issue; pallet reuse evidence; shipment records; reject disposition |
+| `cp_machining_records` | `machining` | all machining inputs and outputs | meter, scale, issue, maintenance, waste-transfer, and emission-control records | lot id; part number; blank mass; accepted mass; electricity; water; cutting-fluid make-up; machined transfer; swarf; spent coolant; wastewater; residual dust | reconcile production, utility, sump, waste, and abatement records to the same lot or reporting period. sum same-boundary records, subtract documented internal returns, then normalize by accepted net mass | kg; MJ; m3 as applicable | each lot or meter interval, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | all machining equipment and directly associated extraction serving the declared product | per 1 kg reference flow | calibrated scales and meters; invoices; issue records; sump logs; waste manifests; abatement monitoring; mass-balance reconciliation |
+| `cp_treatment_records` | `heat_surface_treatment` | all conditional treatment inputs and outputs | batch ticket, meter, bath log, scale, fuel, waste-transfer, and stack-calculation records | treatment route; batch id; input and output mass; electricity; natural gas; water; sodium hydroxide; hydrochloric acid and concentration; spent bath; wastewater; direct fossil CO2 | reconcile treatment tickets, meters, bath additions, waste dispatches, and fuel records by route. aggregate by treatment route, avoid double counting internal bath recirculation, and normalize by accepted net mass | kg; MJ; m3 as applicable | each batch or meter interval, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | every on-site heat-treatment and surface-treatment line used for the declared product | per 1 kg reference flow | calibrated meters; bath analyses; chemical invoices; fuel records; waste manifests; treatment specification; mass and carbon checks |
+| `cp_final_records` | `final_inspection_packing` | final input, utilities, packaging, accepted product, cleaning wastewater, and rejects | scale, inspection, cleaning, packaging issue, shipment, and reject records | route state; input mass; electricity; water; cardboard; pallet mass and reuse cycles; accepted mass; cleaning wastewater; reject mass; acceptance result | reconcile inspection, packing, shipment, and reject records to the same production lot. sum accepted net mass separately from packaging and rejects; normalize all rows by accepted net mass | kg; MJ as applicable | each lot or shipment, aggregated monthly at most | representative continuous 12-month period or full shorter campaign with justification | all final cleaning, inspection, test, and packing operations for the declared product | per 1 kg reference flow | calibrated scales and meters; inspection release; packaging issue; pallet reuse evidence; shipment records; reject disposition |
 
 ### Calculation Rules
 

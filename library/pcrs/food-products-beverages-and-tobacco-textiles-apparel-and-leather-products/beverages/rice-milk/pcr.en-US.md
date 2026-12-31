@@ -35,11 +35,11 @@ This PCR excludes animal-milk blends or lactose-containing beverages, infant for
 | How much | 1 kg of rice milk |
 | How well | Saleable product meeting the producer's declared composition, food-safety, stability, and packaging release specifications |
 | How long or cycle | One released production output at the plant gate; declared shelf life is reported as a qualifier and no consumer-use duration is modelled |
-| reference_flow_link | The functional unit is realised by 1 kg net mass of conforming rice milk, excluding the mass of primary packaging |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Rice milk `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ This PCR excludes animal-milk blends or lactose-containing beverages, infant for
 | Required qualifiers | rice ingredient form and origin; formulation and fortification; total-solids or dry-matter content; heat-treatment route; shelf-stable or chilled state; primary packaging format and net fill; production geography and reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realised by 1 kg net mass of conforming rice milk, excluding the mass of primary packaging
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record the actual rice, broken rice, rice flour, or rice syrup entering producti
 - Amount rule: measured as-received mass consumed by released production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_preparation_batch`
@@ -125,13 +127,15 @@ Record the actual rice, broken rice, rice flour, or rice syrup entering producti
 
 Transfer the measured prepared rice, flour, syrup, or milled material to slurry preparation and retain any moisture or solids adjustment.
 
+Source basis — per kg prepared rice ingredient transferred.
+
 - Selected flow: Prepared rice ingredient
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass or calculated dry-matter-equivalent transfer
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared rice ingredient transferred
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_rice_preparation_batch`
 - Sources: `sahni-cereal-beverages-2023`
@@ -147,7 +151,7 @@ Record rejected grain, foreign material, dust, and other cleaning residues leavi
 - Amount rule: measured or reconciled reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rice_preparation_batch`
@@ -170,13 +174,15 @@ Record rejected grain, foreign material, dust, and other cleaning residues leavi
 
 Record the prepared rice ingredient transferred from the preceding process.
 
+Source basis — per kg converted slurry output.
+
 - Selected flow: Prepared rice ingredient
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg converted slurry output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
 - Sources: `sahni-cereal-beverages-2023`
@@ -190,7 +196,7 @@ Record water added for slurry formation, washing within this process, dilution, 
 - Amount rule: metered or batch-recipe water consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
@@ -208,13 +214,15 @@ Record water added for slurry formation, washing within this process, dilution, 
 
 Record alpha-amylase, glucoamylase, or other enzymes when used, including commercial preparation mass, activity, and carrier concentration.
 
+Source basis — per kg converted slurry output.
+
 - Selected flow: Food-processing enzyme preparation
 - Flow property / unit: Mass / kg
 - Amount rule: measured commercial enzyme preparation consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg converted slurry output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
 - Sources: `sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025`
@@ -228,7 +236,7 @@ Record electricity used for milling, pumping, agitation, and conversion equipmen
 - Amount rule: metered electricity or calculated equipment load multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
@@ -250,7 +258,7 @@ Record fuel, steam, or purchased heat used for roasting when applied, gelatinisa
 - Amount rule: metered heat or fuel use converted with documented net calorific value and efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
@@ -272,13 +280,15 @@ Record fuel, steam, or purchased heat used for roasting when applied, gelatinisa
 
 Record the mass and solids content of converted slurry transferred to separation and formulation.
 
+Source basis — per kg converted slurry output.
+
 - Selected flow: Converted rice slurry
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass with solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg converted slurry output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
 - Sources: `sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025`
@@ -294,7 +304,7 @@ Record drained slurry, off-spec material, and wastewater from this process separ
 - Amount rule: measured discharge mass or volume converted using measured density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_slurry_conversion_batch`
@@ -317,13 +327,15 @@ Record drained slurry, off-spec material, and wastewater from this process separ
 
 Record converted slurry received from starch conversion.
 
+Source basis — per kg formulated beverage base.
+
 - Selected flow: Converted rice slurry
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated beverage base
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batch`
 
@@ -336,7 +348,7 @@ Record vegetable oil, sweeteners, salt, flavours, stabilisers, emulsifiers, vita
 - Amount rule: measured quantity of each commercial ingredient added
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batch`
@@ -350,13 +362,15 @@ Record vegetable oil, sweeteners, salt, flavours, stabilisers, emulsifiers, vita
 
 Record the mass, solids content, and formulation identifier of the beverage base sent to stabilisation and thermal treatment.
 
+Source basis — per kg formulated beverage base.
+
 - Selected flow: Formulated rice beverage base
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated beverage base
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batch`
 
@@ -371,7 +385,7 @@ Record retained solids, filter losses, and their destination; distinguish market
 - Amount rule: measured wet mass with dry-matter content and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_batch`
@@ -395,13 +409,15 @@ Record retained solids, filter losses, and their destination; distinguish market
 
 Record the formulated base entering homogenisation and heat treatment.
 
+Source basis — per kg treated rice milk.
+
 - Selected flow: Formulated rice beverage base
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg treated rice milk
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch`
 
@@ -414,7 +430,7 @@ Record electricity for homogenisation, pumps, control systems, and thermal-treat
 - Amount rule: metered electricity or calculated equipment load multiplied by operating time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch`
@@ -437,7 +453,7 @@ Record steam, fuel, or purchased heat for pasteurisation, sterilisation, or UHT 
 - Amount rule: metered heat or fuel use converted with documented net calorific value and efficiency
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch`
@@ -459,13 +475,15 @@ Record steam, fuel, or purchased heat for pasteurisation, sterilisation, or UHT 
 
 Record treated product mass and actual homogenisation and heat-treatment parameters released to filling.
 
+Source basis — per kg treated rice milk output.
+
 - Selected flow: Rice milk `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured conforming product transferred to filling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg treated rice milk output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch`
 - Sources: `tu-rice-milk-processing-2025`
@@ -481,7 +499,7 @@ Record off-spec product, start-up or shutdown losses, and cleaning wastewater wi
 - Amount rule: measured or reconciled loss mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch`
@@ -504,13 +522,15 @@ Record off-spec product, start-up or shutdown losses, and cleaning wastewater wi
 
 Record treated rice milk entering the filling line.
 
+Source basis — per kg saleable rice milk output.
+
 - Selected flow: Rice milk `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg saleable rice milk output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_storage_batch`
 
@@ -523,7 +543,7 @@ Record each packaging material and component separately, including container, cl
 - Amount rule: issued packaging less documented returns and unused stock, reconciled to conforming filled units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_filling_storage_batch`
@@ -546,7 +566,7 @@ Record electricity for filling, sealing, conveyors, cooling, and on-site product
 - Amount rule: metered electricity allocated to released production using operating time or mass throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_storage_batch`
@@ -567,12 +587,14 @@ Record electricity for filling, sealing, conveyors, cooling, and on-site product
 
 This is the reference product output. Record net beverage mass separately from packaging mass and retain released fill-count and quality records.
 
+Output measurement — 1 kg net mass of released rice milk.
+
 - Selected flow: Rice milk `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net mass of released rice milk
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_filling_storage_batch`
@@ -588,7 +610,7 @@ Record damaged packaging, line scrap, rejected filled units, and returned produc
 - Amount rule: measured scrap and rejected-product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable rice milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_filling_storage_batch`
@@ -615,11 +637,11 @@ Record damaged packaging, line scrap, rejected filled units, and returned produc
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rice_preparation_batch` | `rice_preparation` | rice input, prepared transfer, and rejects | receiving tickets; lot records; scales; moisture or solids tests | lot_id; rice_form; supplier; origin; input_kg; moisture_or_solids_percent; prepared_output_kg; reject_kg; reject_destination | Calibrated mass measurement reconciled by production lot | kg; percent | Each received and processed lot | Declared representative production period | All rice preparation serving the reported product | Sum mass by lot and normalize to conforming reference product; preserve dry-matter adjustments separately | Scale calibration; supplier specification; lot traceability; moisture or solids test |
-| `cp_slurry_conversion_batch` | `slurry_conversion` | water, enzymes, energy, converted slurry, and losses | recipe; water meter; ingredient issue; electricity meter; fuel or steam meter; batch transfer and discharge records | batch_id; water_kg; enzyme_product_kg; enzyme_activity; electricity_kWh; heat_MJ; slurry_output_kg; slurry_solids_percent; loss_kg | Batch recipe and calibrated meters; equipment-load calculation only when submetering is unavailable | kg; kWh; MJ; percent | Each batch with utility totals reconciled at least monthly | Declared representative production period | All conversion equipment and shared utilities serving the reported product | Sum product-specific records; allocate shared utilities by documented operating time or mass throughput; normalize to conforming reference product | Meter calibration; recipe approval; equipment runtime; conversion factor record |
-| `cp_formulation_batch` | `separation_formulation` | formulation ingredients, beverage base, and residues | formulation sheet; ingredient issue; transfer scale; filter or residue records | batch_id; ingredient_id; ingredient_kg; concentration; base_output_kg; solids_percent; residue_wet_kg; residue_dry_matter_percent; destination | Batch-level mass records and laboratory solids measurements | kg; percent | Each batch | Declared representative production period | All separation and blending lines serving the reported product | Sum by formulation and normalize to conforming reference product; retain each ingredient separately | Approved formulation; scale calibration; laboratory method; residue destination ticket |
-| `cp_treatment_batch` | `stabilisation_treatment` | treatment energy, product transfer, and losses | homogeniser log; time-temperature record; meters; batch release; cleaning and loss record | batch_id; input_kg; output_kg; electricity_kWh; heat_MJ; homogenisation_parameter; treatment_temperature; holding_time; loss_kg | Automated production logs and calibrated meters reconciled to batch mass | kg; kWh; MJ; process parameter | Each batch; utilities reconciled at least monthly | Declared representative production period | All homogenisation and thermal-treatment equipment serving the reported product | Sum released batches and normalize energy and losses to conforming reference product | Calibrated sensors and meters; validated heat-treatment program; batch release record |
-| `cp_filling_storage_batch` | `filling_storage` | packaged output, packaging, electricity, and filling waste | packaging bill of materials; issue and return records; fill counts; checkweigher; electricity meter; storage log; scrap record | sku; packaging_material; issued_kg; returned_kg; good_units; net_fill_kg; product_output_kg; electricity_kWh; storage_duration; scrap_kg | Inventory reconciliation, calibrated checkweigher, and metered energy | kg; kWh; hour or day | Each production run; energy and inventory reconciled at least monthly | Declared representative production period | Filling, cooling, and on-site storage serving the reported product | Calculate net beverage separately from packaging; normalize material and energy totals to released beverage mass | Packaging specification; mass-balance reconciliation; checkweigher calibration; release record |
+| `cp_rice_preparation_batch` | `rice_preparation` | rice input, prepared transfer, and rejects | receiving tickets; lot records; scales; moisture or solids tests | lot_id; rice_form; supplier; origin; input_kg; moisture_or_solids_percent; prepared_output_kg; reject_kg; reject_destination | Calibrated mass measurement reconciled by production lot. Sum mass by lot and normalize to conforming reference product; preserve dry-matter adjustments separately | kg; percent | Each received and processed lot | Declared representative production period | All rice preparation serving the reported product | per 1 kg reference flow | Scale calibration; supplier specification; lot traceability; moisture or solids test |
+| `cp_slurry_conversion_batch` | `slurry_conversion` | water, enzymes, energy, converted slurry, and losses | recipe; water meter; ingredient issue; electricity meter; fuel or steam meter; batch transfer and discharge records | batch_id; water_kg; enzyme_product_kg; enzyme_activity; electricity_kWh; heat_MJ; slurry_output_kg; slurry_solids_percent; loss_kg | Batch recipe and calibrated meters; equipment-load calculation only when submetering is unavailable. Sum product-specific records; allocate shared utilities by documented operating time or mass throughput; normalize to conforming reference product | kg; kWh; MJ; percent | Each batch with utility totals reconciled at least monthly | Declared representative production period | All conversion equipment and shared utilities serving the reported product | per 1 kg reference flow | Meter calibration; recipe approval; equipment runtime; conversion factor record |
+| `cp_formulation_batch` | `separation_formulation` | formulation ingredients, beverage base, and residues | formulation sheet; ingredient issue; transfer scale; filter or residue records | batch_id; ingredient_id; ingredient_kg; concentration; base_output_kg; solids_percent; residue_wet_kg; residue_dry_matter_percent; destination | Batch-level mass records and laboratory solids measurements. Sum by formulation and normalize to conforming reference product; retain each ingredient separately | kg; percent | Each batch | Declared representative production period | All separation and blending lines serving the reported product | per 1 kg reference flow | Approved formulation; scale calibration; laboratory method; residue destination ticket |
+| `cp_treatment_batch` | `stabilisation_treatment` | treatment energy, product transfer, and losses | homogeniser log; time-temperature record; meters; batch release; cleaning and loss record | batch_id; input_kg; output_kg; electricity_kWh; heat_MJ; homogenisation_parameter; treatment_temperature; holding_time; loss_kg | Automated production logs and calibrated meters reconciled to batch mass. Sum released batches and normalize energy and losses to conforming reference product | kg; kWh; MJ; process parameter | Each batch; utilities reconciled at least monthly | Declared representative production period | All homogenisation and thermal-treatment equipment serving the reported product | per 1 kg reference flow | Calibrated sensors and meters; validated heat-treatment program; batch release record |
+| `cp_filling_storage_batch` | `filling_storage` | packaged output, packaging, electricity, and filling waste | packaging bill of materials; issue and return records; fill counts; checkweigher; electricity meter; storage log; scrap record | sku; packaging_material; issued_kg; returned_kg; good_units; net_fill_kg; product_output_kg; electricity_kWh; storage_duration; scrap_kg | Inventory reconciliation, calibrated checkweigher, and metered energy. Calculate net beverage separately from packaging; normalize material and energy totals to released beverage mass | kg; kWh; hour or day | Each production run; energy and inventory reconciled at least monthly | Declared representative production period | Filling, cooling, and on-site storage serving the reported product | per 1 kg reference flow | Packaging specification; mass-balance reconciliation; checkweigher calibration; release record |
 
 ### Calculation Rules
 
@@ -631,6 +653,7 @@ Record damaged packaging, line scrap, rejected filled units, and returned produc
 | `calc_packaging_intensity` | Packaging inputs | packaging intensity = (issued packaging - documented returns - unused closing stock attributable to the run) / net released beverage mass | packaging inventory; fill counts; net fill; released beverage mass | kg packaging per kg rice milk |  |
 | `calc_mass_balance` | Each process and linked production batch | mass-balance difference = total mass inputs - total product, co-product, waste, measured loss, and stock-change outputs; report both kg and percent of total input and investigate material unexplained differences | all mass inputs and outputs; opening and closing stock | mass-balance difference in kg and percent |  |
 | `calc_coproduct_allocation` | Shared burdens requiring allocation | Apply the selected physical or economic allocation factor consistently to shared inputs and emissions; retain the unallocated inventory and factor derivation | unallocated inventory; co-product quantities; physical relation or representative prices | allocated inventory per kg rice milk | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

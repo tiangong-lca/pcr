@@ -35,11 +35,11 @@ Excluded are fresh, frozen, simply dried, sugar-preserved, ready-to-eat pickled,
 | How much | 1 kg of saleable provisionally preserved product on the declared mass basis |
 | How well | Product identity, physical form, preservation route and agent, as-packed or drained mass basis, retained medium state, holding conditions, intended next processing step, and packaging system are declared; the product is not represented as ready for direct consumption |
 | How long or cycle | One production lot from receipt of the incoming fruit or nut through temporary preservation, holding, packaging, and producer-gate dispatch; actual holding duration is recorded |
-| reference_flow_link | One reference flow equals the Reference amount in the reference-flow object below |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fruits and nuts, provisionally preserved, not for immediate consumption `70b546f4-bfbc-4e64-a70d-4ff57cedcc6d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Excluded are fresh, frozen, simply dried, sugar-preserved, ready-to-eat pickled,
 | Required qualifiers | fruit or nut species and commercial form; physical preparation state; preservation route identifier; preservation agent or medium identity; formulation or concentration as applied; route sequence for hybrid treatment; contact time and holding duration; temperature or other controlled holding condition; as-packed net-content or drained-product mass basis; retained medium included or excluded from reference mass; intended subsequent processing step; primary and secondary packaging system; geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One reference flow equals the Reference amount in the reference-flow object below
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record the received fruit or nut batch crossing the facility gate before tempora
 - Amount rule: measured received mass assigned to accepted and rejected batch fractions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
@@ -128,7 +130,7 @@ Record water used for washing, fluming, or other preparation when it crosses the
 - Amount rule: measured make-up water allocated to the batch; record reused water separately from make-up water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_water`
@@ -159,7 +161,7 @@ Record accepted product transferred to temporary preservation from measured mass
 - Amount rule: received mass minus measured preparation rejects and other documented mass changes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass`
@@ -170,13 +172,15 @@ Record accepted product transferred to temporary preservation from measured mass
 
 Record spoiled, damaged, trimmed, or otherwise rejected fruit or nut material by destination.
 
+Source basis — per kg received fruit or nut material.
+
 - Selected flow: Fruit or nut preparation rejects
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg received fruit or nut material
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass`
 - Range: Provisional reject-fraction screen; replace with reviewed product-specific sorting records after at least 10 representative batches or one complete campaign
@@ -200,13 +204,15 @@ Record spoiled, damaged, trimmed, or otherwise rejected fruit or nut material by
 
 Record the accepted prepared material entering the declared temporary preservation route.
 
+Source basis — per 1 kg provisionally preserved intermediate output.
+
 - Selected flow: Accepted prepared fruit or nut
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg provisionally preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 
@@ -214,13 +220,15 @@ Record the accepted prepared material entering the declared temporary preservati
 
 Populate only for a route that actually uses water in brine, sulfurous water, solution preparation, make-up, or holding.
 
+Source basis — per 1 kg provisionally preserved intermediate output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water; separately record recovered, recirculated, retained, and discharged quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg provisionally preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -237,13 +245,15 @@ Populate only for a route that actually uses water in brine, sulfurous water, so
 
 Populate only when salt is actually used in the declared brine route; do not populate it as part of a generic recipe for sulfur-dioxide or other routes.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Salt as supplied
 - Flow property / unit: Mass / kg
 - Amount rule: measured salt charged, replenished, recovered, and remaining in retained medium
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Range: Provisional brine-route screening estimate; replace with the product specification, measured bath concentration, charge records, and retained-medium balance for the actual product
@@ -259,13 +269,15 @@ Populate only when salt is actually used in the declared brine route; do not pop
 
 Populate only when sulfur dioxide, sulfurous water, or a sulfite formulation is actually used. Record formulation, purity, and active SO2 equivalent without transferring a food-category limit from an inapplicable standard.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Declared sulfur dioxide or sulfite agent as supplied
 - Flow property / unit: Mass / kg
 - Amount rule: measured agent charge and replenishment, with active-substance concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Range: Provisional SO2-route screening estimate; replace with the product-specific process specification, supplier assay, charge records, residual measurements, and applicable legal requirements
@@ -281,13 +293,15 @@ Populate only when sulfur dioxide, sulfurous water, or a sulfite formulation is 
 
 Populate only for a documented route not represented by the brine or SO2 rows. Identify every agent separately; this row is not permission to combine unspecified agents.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Declared other temporary preservation agent as supplied
 - Flow property / unit: Mass / kg
 - Amount rule: measured charge by named agent, formulation, and purity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 - Range: Provisional other-route screening estimate; replace before comparative or publication-critical use with product- and agent-specific process specifications and charge records
@@ -303,13 +317,15 @@ Populate only for a documented route not represented by the brine or SO2 rows. I
 
 Record metered electricity for dosing, pumping, agitation, cooling, ventilation, monitoring, and holding.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: meter or equipment record allocated to the route and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -326,13 +342,15 @@ Record metered electricity for dosing, pumping, agitation, cooling, ventilation,
 
 Record purchased heat or fuel used for temperature control or other route operations; leave the row unused when no thermal energy is consumed.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Declared fuel or purchased heat
 - Flow property / unit: Energy / MJ
 - Amount rule: metered or invoiced energy allocated to the route and batch; retain native fuel quantity and conversion basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -357,13 +375,15 @@ Record purchased heat or fuel used for temperature control or other route operat
 
 Record the mass leaving preservation and holding before any optional pre-dispatch conditioning.
 
+Source basis — per preservation batch.
+
 - Selected flow: Provisionally preserved fruit or nut intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass with retained preservation medium identified separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preservation_route`
 
@@ -373,13 +393,15 @@ Record the mass leaving preservation and holding before any optional pre-dispatc
 
 Record spent brine, sulfurous water, other preservation solution, wash-off, and wastewater separately by composition and destination.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Declared spent preservation liquid or wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or transfer mass, with reused and retained fractions excluded and documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -396,13 +418,15 @@ Record spent brine, sulfurous water, other preservation solution, wash-off, and 
 
 Record product removed during treatment or holding, including spoiled and off-specification material, by destination.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Preservation rejects
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Range: Provisional preservation-loss screen; replace with reviewed product- and route-specific loss records after at least 10 representative batches or one complete campaign
@@ -420,13 +444,15 @@ Record product removed during treatment or holding, including spoiled and off-sp
 
 Record measured or calculated direct emissions, including sulfur dioxide when relevant, at the point where they cross to the environment; do not equate agent input with emissions.
 
+Source basis — per 1 kg preserved intermediate output.
+
 - Selected flow: Declared direct preservation emission to air
 - Flow property / unit: Mass / kg
 - Amount rule: species-specific measured emission or calculation from collected agent input, recovery, residual, waste, and mass-balance records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved intermediate output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -449,13 +475,15 @@ Record measured or calculated direct emissions, including sulfur dioxide when re
 
 Record the preserved product transferred to conditioning without redefining it as a direct-consumption product.
 
+Source basis — per 1 kg conditioned output.
+
 - Selected flow: Provisionally preserved fruit or nut intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conditioned output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning`
 
@@ -463,13 +491,15 @@ Record the preserved product transferred to conditioning without redefining it a
 
 Record rinse or adjustment water only when the producer performs this operation before dispatch.
 
+Source basis — per 1 kg conditioned output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water allocated to conditioned product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -494,13 +524,15 @@ Record rinse or adjustment water only when the producer performs this operation 
 
 Record the conditioned mass and continued not-for-immediate-consumption state.
 
+Source basis — per conditioning batch.
+
 - Selected flow: Conditioned provisionally preserved fruit or nut
 - Flow property / unit: Mass / kg
 - Amount rule: measured conditioned output mass and retained-medium status
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning`
 
@@ -510,13 +542,15 @@ Record the conditioned mass and continued not-for-immediate-consumption state.
 
 Record drained medium and rinse liquid separately by route, composition, and destination.
 
+Source basis — per 1 kg conditioned output.
+
 - Selected flow: Declared drained preservation medium or rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: measured drained or discharged mass net of recovered and reused fractions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conditioned output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning`
 - Sources: `eu-fdm-bat-2019-2031`
@@ -546,7 +580,7 @@ Record the preserved product entering packaging from preservation or conditional
 - Amount rule: measured transfer mass on the same declared mass basis as the reference flow
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -560,7 +594,7 @@ Record each container, liner, closure, seal, and other product-contact packaging
 - Amount rule: component count multiplied by measured component mass, divided by saleable reference product mass; apply recorded trip count for reusable packaging
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -583,7 +617,7 @@ Record cartons, straps, stretch film, pallets, and other dispatch packaging by m
 - Amount rule: measured or bill-of-material packaging quantity allocated to shipped reference product; apply recorded trip count for reusable items
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -609,12 +643,14 @@ Record cartons, straps, stretch film, pallets, and other dispatch packaging by m
 
 This is the sole reference product output at the producer gate.
 
+Output measurement — fixed normalization output of 1 kg on the declared reference mass basis.
+
 - Selected flow: Fruits and nuts, provisionally preserved, not for immediate consumption `70b546f4-bfbc-4e64-a70d-4ff57cedcc6d`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: fixed normalization output of 1 kg on the declared reference mass basis
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Range: Reference-flow identity check
@@ -637,7 +673,7 @@ Record damaged, trimmed, or discarded packaging material generated before dispat
 - Amount rule: measured waste mass by packaging material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -662,13 +698,15 @@ Record damaged, trimmed, or discarded packaging material generated before dispat
 
 Record named electricity, fuel, water, and treatment reagents when on-site treatment is included.
 
+Source basis — per kg or m3 residual treated and converted to the reference flow.
+
 - Selected flow: Declared treatment utility or reagent
 - Flow property / unit: Native property and unit for each input
 - Amount rule: measured treatment input allocated to the relevant residual stream and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg or m3 residual treated and converted to the reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 
@@ -683,7 +721,7 @@ Record each reject, spent medium, or wastewater stream entering on-site treatmen
 - Amount rule: measured transfer to on-site treatment by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -713,7 +751,7 @@ Record treatment sludge and other residuals by composition and destination.
 - Amount rule: measured wet and dry mass with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -737,7 +775,7 @@ Record species-specific emissions to water, air, or soil after on-site treatment
 - Amount rule: measured load or concentration multiplied by measured discharge quantity, separately for each elementary flow and compartment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_emissions`
@@ -767,13 +805,13 @@ Record species-specific emissions to water, air, or soil after on-site treatment
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass` | `raw_receiving_preparation` | received, accepted, and rejected product mass | scale tickets and batch records | batch_id; product identity; supplier; origin; receipt date; gross mass; tare; accepted mass; reject mass; reject destination; preparation state | calibrated scales reconciled to batch ledger | kg | every batch | representative campaign and stated reference period | all facilities and lines in scope | sum by batch and product; normalize to saleable reference product | calibration records; signed batch reconciliation; completeness check |
-| `cp_preparation_water` | `raw_receiving_preparation` | preparation make-up, reused, and discharged water | meter and batch log | meter_id; opening and closing readings; batch_id; make-up water; recirculated water; discharge water; allocation driver | dedicated meter or validated water balance | kg or m3 | every batch or shift | representative campaign and stated reference period | each preparation line in scope | allocate by measured batch use; convert volume using measured or documented density | meter calibration; water balance; exception log |
-| `cp_preservation_route` | `temporary_preservation_holding` | product, medium, agents, route conditions, and preserved output | batch formulation, assay, vessel, and holding records | batch_id; product identity; route_id; ordered route stages; vessel_id; input and output mass; water; each agent name; formulation; purity; charge; replenishment; recovered amount; retained amount; concentration; contact time; holding duration; temperature; other controlled condition | calibrated scales, dosing records, concentration or residual analysis, and vessel log | kg; concentration unit; h; °C as applicable | every batch and each charge or adjustment | representative campaign and stated reference period | every preservation vessel and route in scope | retain route-specific records; calculate per preserved output; never blend unused route rows | scale and dosing calibration; supplier assay; laboratory result; signed route record |
-| `cp_utilities` | `temporary_preservation_holding` | electricity, fuel, and purchased heat | meter, invoice, and equipment runtime records | meter_id; fuel_type; native_quantity; energy_content; opening and closing readings; runtime; batch_id; allocation driver | submetering preferred; otherwise documented engineering allocation from facility records | kWh; MJ; native fuel unit | continuous, batch, shift, or invoice period | at least one representative campaign and the stated reference period | all included preservation and holding equipment | allocate using causal driver and convert to reference flow | meter calibration; invoice reconciliation; allocation worksheet |
-| `cp_waste_emissions` | `temporary_preservation_holding` | spent liquid, rejects, treatment feed, treatment waste, and direct emissions | weigh tickets, flow meters, laboratory analyses, manifests, and emission records | batch_id; stream_id; route_id; mass or volume; composition; concentration; pH; temperature; pollutant species; compartment; recovery; destination; treatment; moisture basis | direct measurement or calculation from measured activity and reviewed factor or mass balance | kg; m3; mg/L or other analyte unit | every batch or discharge event; continuous where required | representative campaign and stated reference period | all included discharge, emission, and treatment points | calculate species-specific loads; prevent double counting of internal treatment transfers | meter calibration; laboratory report; waste manifest; mass balance; monitoring record |
-| `cp_conditioning` | `predispatch_conditioning` | product transfer, conditioning water, drained medium, and conditioned output | batch, meter, and scale records | batch_id; route_id; input mass; water; recovered medium; drained medium; discharge; output mass; retained medium; continued further-processing designation | calibrated scales, meter, and batch balance | kg or m3 | every conditioned batch | representative campaign and stated reference period | each conditioning line in scope | normalize to conditioned output and reference flow; retain route identity | calibration records; batch mass balance; disposition record |
-| `cp_packaging` | `packaging_dispatch` | product, packaging materials, reusable trips, and packaging waste | packaging bill, component weights, batch and shipment records | batch_id; product net mass; declared mass basis; component_id; material; component mass; count; reusable trip count; waste mass; shipment_id | calibrated scale, supplier specification verified by sampling, and packaging issue record | kg; count; trips | every packaging format and representative shipment | representative campaign and stated reference period | all packaging formats and dispatch points in scope | component mass times count divided by reference product mass; divide reusable items by validated trips | packaging bill; weighing record; supplier specification; trip log; shipment reconciliation |
+| `cp_batch_mass` | `raw_receiving_preparation` | received, accepted, and rejected product mass | scale tickets and batch records | batch_id; product identity; supplier; origin; receipt date; gross mass; tare; accepted mass; reject mass; reject destination; preparation state | calibrated scales reconciled to batch ledger. sum by batch and product; normalize to saleable reference product | kg | every batch | representative campaign and stated reference period | all facilities and lines in scope | per 1 kg reference flow | calibration records; signed batch reconciliation; completeness check |
+| `cp_preparation_water` | `raw_receiving_preparation` | preparation make-up, reused, and discharged water | meter and batch log | meter_id; opening and closing readings; batch_id; make-up water; recirculated water; discharge water; allocation driver | dedicated meter or validated water balance. allocate by measured batch use; convert volume using measured or documented density | kg or m3 | every batch or shift | representative campaign and stated reference period | each preparation line in scope | per 1 kg reference flow | meter calibration; water balance; exception log |
+| `cp_preservation_route` | `temporary_preservation_holding` | product, medium, agents, route conditions, and preserved output | batch formulation, assay, vessel, and holding records | batch_id; product identity; route_id; ordered route stages; vessel_id; input and output mass; water; each agent name; formulation; purity; charge; replenishment; recovered amount; retained amount; concentration; contact time; holding duration; temperature; other controlled condition | calibrated scales, dosing records, concentration or residual analysis, and vessel log. retain route-specific records; calculate per preserved output; never blend unused route rows | kg; concentration unit; h; °C as applicable | every batch and each charge or adjustment | representative campaign and stated reference period | every preservation vessel and route in scope | per 1 kg reference flow | scale and dosing calibration; supplier assay; laboratory result; signed route record |
+| `cp_utilities` | `temporary_preservation_holding` | electricity, fuel, and purchased heat | meter, invoice, and equipment runtime records | meter_id; fuel_type; native_quantity; energy_content; opening and closing readings; runtime; batch_id; allocation driver | submetering preferred; otherwise documented engineering allocation from facility records. allocate using causal driver and convert to reference flow | kWh; MJ; native fuel unit | continuous, batch, shift, or invoice period | at least one representative campaign and the stated reference period | all included preservation and holding equipment | per 1 kg reference flow | meter calibration; invoice reconciliation; allocation worksheet |
+| `cp_waste_emissions` | `temporary_preservation_holding` | spent liquid, rejects, treatment feed, treatment waste, and direct emissions | weigh tickets, flow meters, laboratory analyses, manifests, and emission records | batch_id; stream_id; route_id; mass or volume; composition; concentration; pH; temperature; pollutant species; compartment; recovery; destination; treatment; moisture basis | direct measurement or calculation from measured activity and reviewed factor or mass balance. calculate species-specific loads; prevent double counting of internal treatment transfers | kg; m3; mg/L or other analyte unit | every batch or discharge event; continuous where required | representative campaign and stated reference period | all included discharge, emission, and treatment points | per 1 kg reference flow | meter calibration; laboratory report; waste manifest; mass balance; monitoring record |
+| `cp_conditioning` | `predispatch_conditioning` | product transfer, conditioning water, drained medium, and conditioned output | batch, meter, and scale records | batch_id; route_id; input mass; water; recovered medium; drained medium; discharge; output mass; retained medium; continued further-processing designation | calibrated scales, meter, and batch balance. normalize to conditioned output and reference flow; retain route identity | kg or m3 | every conditioned batch | representative campaign and stated reference period | each conditioning line in scope | per 1 kg reference flow | calibration records; batch mass balance; disposition record |
+| `cp_packaging` | `packaging_dispatch` | product, packaging materials, reusable trips, and packaging waste | packaging bill, component weights, batch and shipment records | batch_id; product net mass; declared mass basis; component_id; material; component mass; count; reusable trip count; waste mass; shipment_id | calibrated scale, supplier specification verified by sampling, and packaging issue record. component mass times count divided by reference product mass; divide reusable items by validated trips | kg; count; trips | every packaging format and representative shipment | representative campaign and stated reference period | all packaging formats and dispatch points in scope | per 1 kg reference flow | packaging bill; weighing record; supplier specification; trip log; shipment reconciliation |
 
 ### Calculation Rules
 
@@ -785,6 +823,7 @@ Record species-specific emissions to water, air, or soil after on-site treatment
 | `calc_liquid_load` | wastewater and spent medium | Pollutant load = measured liquid quantity × measured concentration, with density and unit conversion documented; do not apply one composition to another route. | liquid mass or volume; density; species concentration; route_id | species-specific load by stream and compartment | `eu-fdm-bat-2019-2031` |
 | `calc_packaging_amount` | packaging | Packaging amount = component mass × component count / saleable reference product mass; divide reusable component burden by validated lifetime trips only when the study method requires trip allocation. | component mass; count; trip count; reference product mass | kg packaging per kg reference product | `eu-pef-2021-2279` |
 | `calc_shared_burden` | shared equipment and treatment | Apply the allocation hierarchy in section 7 and retain the measured or calculated driver, route share, and sensitivity record. | shared burden; physical driver; route share; economic fallback data if used | route- and product-attributed burden | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

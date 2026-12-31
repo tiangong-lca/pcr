@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 完工装置。 |
 | How well | 设备配置声明辐射源或发生器、探测器、高压电源、整体屏蔽、框架或机架、冷却系统、控制系统、工作负载情景和交付边界，并通过制造商适用的校准和安全验收。 |
 | How long or cycle | 一个已完成生产批次，归一化至参考数量。若纳入使用、维护或生命周期末期，还须适用声明的使用寿命和工作负载情景。 |
-| reference_flow_link | CPC 48110 装置在厂生产组合，UUID `f2980f85-95d2-48e8-9b72-8c0f38650d2f`，版本 01.01.000，已核验 state_code 100。 |
+| reference_flow_link | `reference_apparatus` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg |
+| 参考数量 | 1000 |
 | 参考产品流 | 基于利用X射线或利用α、β或γ射线装置 `f2980f85-95d2-48e8-9b72-8c0f38650d2f` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | `radiation_basis`; `application`; `equipment_configuration`; `fixed_or_mobile`; `generator_or_sealed_source`; `detector_technology`; `high_voltage_power_supply`; `shielding_scope`; `frame_or_gantry_scope`; `cooling_system`; `workload_scenario`; `delivery_boundary`; `geography`; `reference_year` |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　CPC 48110 装置在厂生产组合，UUID `f2980f85-95d2-48e8-9b72-8c0f38650d2f`，版本 01.01.000，已核验 state_code 100。
 
 ## 4. 计量与单位规则
 
@@ -104,12 +106,14 @@ sync_with: pcr.en-US.md
 
 记录进入总装的产品特定 X 射线管和发生器，或一体化密封源容器和曝光机构。区分发生器设备与放射源耗材；若交付一体化源，则记录核素及带日期的活度。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：制造商特定的辐射发生器或一体化源组件；构建数据集时选择经核验的上游部件数据集。
 - 流属性/单位：Mass / kg；适用时另将核素和活度 / Bq 作为描述信息
 - 数量规则：根据物料清单记录净接收和消耗量，并针对库存变化和有记录的不合格品调整
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -119,12 +123,14 @@ sync_with: pcr.en-US.md
 
 记录交付范围内的探测头、阵列、闪烁体或传感器、信号电子系统、影像或检测处理硬件以及设备专用工作站。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：制造商特定的探测器和信号链部件；构建数据集时选择经核验的上游部件数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：产品特定物料清单中的净接收和消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -134,12 +140,14 @@ sync_with: pcr.en-US.md
 
 记录高压发生器、变压器、电力电子器件、配电单元和设备专用电源调节硬件。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：制造商特定的高压和电力电子部件；构建数据集时选择经核验的上游部件数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：产品特定物料清单中的净接收和消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -149,12 +157,14 @@ sync_with: pcr.en-US.md
 
 记录与装置实际交付的铅或其他屏蔽、准直器、柜体、防护帘、联锁外壳和壳体。排除房间和掩体屏蔽。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：产品特定屏蔽材料和外壳部件；构建数据集时选择经核验的上游材料和部件数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单和制造记录中的材料及部件净数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -164,12 +174,14 @@ sync_with: pcr.en-US.md
 
 记录交付的机械框架、机架或柜体、患者或物体处理系统、执行器、轴承和结构支撑。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：产品特定的框架、机架、柜体和运动部件；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单和制造记录中的净接收和消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -179,12 +191,14 @@ sync_with: pcr.en-US.md
 
 记录作为装置组成部分实际交付的冷水机、泵、换热器、风扇、冷却剂回路和初始冷却剂充注量；排除建筑暖通空调。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：产品特定冷却设备、部件和初始冷却剂；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：物料清单和初次加注记录中的净接收和消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -194,12 +208,14 @@ sync_with: pcr.en-US.md
 
 记录交付配置内的控制面板、安全联锁、嵌入式计算机、设备专用工作站、布线和通信硬件。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：产品特定的控制、联锁、布线和设备 IT；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：产品特定物料清单中的净接收和消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_bom`
@@ -217,12 +233,14 @@ sync_with: pcr.en-US.md
 
 使用同一批次质量台账将所有已验收投入转移至总装。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：用于装置总装的合格主要部件和材料
 - 流属性/单位：Mass / kg
 - 数量规则：转入总装的已验收部件和材料质量之和
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_component_bom`
@@ -242,12 +260,14 @@ sync_with: pcr.en-US.md
 
 记录进入总装的已验收部件和材料质量，并保留声明的子系统拆分。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：用于装置总装的合格主要部件和材料
 - 流属性/单位：Mass / kg
 - 数量规则：来自 `component_supply` 的转移数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
@@ -257,13 +277,15 @@ sync_with: pcr.en-US.md
 
 记录分配至生产批次的计量电力以及实测焊接、钎焊、连接、清洗、涂覆、气体和其他耗材。
 
+原始记录基准　每 1,000 kg 集成装置输出。
+
 - 选定流：场址特定的总装电力和耗材；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Energy / kWh 和 Mass / kg，作为独立清单交换报告
 - 数量规则：计量或分配的场址记录，扣除有记录的非生产负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 集成装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -280,13 +302,15 @@ sync_with: pcr.en-US.md
 
 记录转入校准和验收的集成装置质量。
 
+原始记录基准　每 1,000 kg 集成装置输出。
+
 - 选定流：待校准和安全验收的集成装置
 - 流属性/单位：Mass / kg
 - 数量规则：已验收投入质量加上并入的耗材，再减去单独记录的废物
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 集成装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -297,13 +321,15 @@ sync_with: pcr.en-US.md
 
 按实测处理路线记录金属、电子、屏蔽、线缆、冷却剂和混合材料不合格品。
 
+原始记录基准　每 1,000 kg 集成装置输出。
+
 - 选定流：按材料和处理路线拆分的场址特定总装废物
 - 流属性/单位：Mass / kg
 - 数量规则：经称量或库存核对后离开总装过程的废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 集成装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：
@@ -320,13 +346,15 @@ sync_with: pcr.en-US.md
 
 记录进入功能、影像或检测性能、联锁和辐射安全验收的集成装置。
 
+原始记录基准　每 1,000 kg 验收合格装置输出。
+
 - 选定流：待校准和安全验收的集成装置
 - 流属性/单位：Mass / kg
 - 数量规则：来自 `apparatus_assembly` 的批次转移记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_records`
 - 来源：`epa-security-scanning`; `iaea-nuclear-medicine`
@@ -335,13 +363,15 @@ sync_with: pcr.en-US.md
 
 记录计量测试电力、冷却、校准物、胶片、试件以及验收使用的任何临时放射源或放射性药物；各项作为独立投入，不作为参考产品组成部分。
 
+原始记录基准　每 1,000 kg 验收合格装置输出。
+
 - 选定流：场址和配置特定的验收公用工程及耗材；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Energy / kWh、Volume / m3、Mass / kg 和 Activity / Bq，按适用情况分别报告
 - 数量规则：批次内合格和不合格单元的计量公用工程及领用减退回耗材
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 验收合格装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_records`
 - 来源：`iaea-industrial-radiography`; `epa-security-scanning`; `iaea-nuclear-medicine`
@@ -358,13 +388,15 @@ sync_with: pcr.en-US.md
 
 仅记录通过适用于相应配置的校准和安全验收的装置。
 
+原始记录基准　每 1,000 kg 验收合格装置输出。
+
 - 选定流：可供包装的验收合格装置
 - 流属性/单位：Mass / kg
 - 数量规则：由质量体系放行的验收合格装置实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 验收合格装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_records`
 - 来源：
@@ -375,13 +407,15 @@ sync_with: pcr.en-US.md
 
 按处理路线记录不合格部件、已消耗试件、胶片、冷却剂和其他废物。放射性材料保持单独识别，并进入适用的许可管理路线。
 
+原始记录基准　每 1,000 kg 验收合格装置输出。
+
 - 选定流：按材料和处理路线拆分的验收废物
 - 流属性/单位：Mass / kg 和适用时的 Activity / Bq，分别报告
 - 数量规则：生产批次的实测废物和不合格品记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 验收合格装置输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_acceptance_records`
 - 来源：
@@ -398,12 +432,14 @@ sync_with: pcr.en-US.md
 
 记录进入包装的验收合格装置，不得用包装后的总质量代替产品质量。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：可供包装的验收合格装置
 - 流属性/单位：Mass / kg
 - 数量规则：来自 `calibration_acceptance` 的批次转移记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_dispatch`
@@ -413,12 +449,14 @@ sync_with: pcr.en-US.md
 
 按材料分别记录包装箱、托盘、缓冲物、薄膜、干燥剂、冲击或倾斜指示器以及可重复使用运输工装。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：产品特定包装材料；构建数据集时选择经核验的上游数据集。
 - 流属性/单位：Mass / kg
 - 数量规则：发运批次包装材料领用量减退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_dispatch`
@@ -436,12 +474,14 @@ sync_with: pcr.en-US.md
 
 这是精确的 TianGong 参考产品流。报告装置净质量；包装作为独立清单投入和发运质量描述信息保留。
 
+产出计量　固定参考数量 1,000 kg 完工装置。原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：基于利用X射线或利用α、β或γ射线装置 `f2980f85-95d2-48e8-9b72-8c0f38650d2f`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考数量 1,000 kg 完工装置
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -453,12 +493,14 @@ sync_with: pcr.en-US.md
 
 按实测材料和处理路线记录包装边角料、损坏包装和发运不合格品。
 
+原始记录基准　每 1,000 kg 完工装置。
+
 - 选定流：按材料和处理路线拆分的包装和发运废物
 - 流属性/单位：Mass / kg
 - 数量规则：发运批次经称量或库存核对的废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 完工装置
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_dispatch`
@@ -483,10 +525,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_bom` | `component_supply` | 辐射子系统、探测器、高压电源、屏蔽、框架或机架、冷却、控制、验收部件 | 物料清单、采购、制造、库存和放射源证书记录 | part id; material; subsystem; quantity; net mass; supplier; reject; radionuclide; activity; activity date | 将产品特定工程 BOM 与采购、制造、库存移动和供应商证书核对；标记未称量或估算质量。 | kg；独立活度描述信息使用 Bq | 每个产品配置和生产批次 | 完整批次；披露参考期 | 供应声明配置的所有制造场址 | 按子系统汇总验收净数量；扣除退回；不合格品和活度描述信息分开。 | 经批准 BOM；质量或秤记录；供应商声明；放射源证书；核对签核 |
-| `cp_assembly_records` | `apparatus_assembly` | 部件、公用工程、耗材、集成装置、废料 | 批次流转卡、仪表、领退料、生产和废物记录 | batch id; input mass; output mass; electricity; consumable; reject mass; waste route; operating time | 可用时使用专用仪表和批次领退料记录；否则依据声明的规则和驱动因素分配共用记录。 | kg；kWh；其他记录单位经换算并披露 | 每批次；无批次仪表时公用工程至少每月记录 | 覆盖该批次的代表性生产期 | 声明的总装场址 | 将核对后的批次总量归一化至 1,000 kg 集成输出；保留独立流行。 | 仪表记录；批次流转卡；材料台账；经校准秤；废物联单；分配工作表 |
-| `cp_acceptance_records` | `calibration_acceptance` | 装置、测试公用工程、测试耗材、验收输出、不合格品 | 验收规程、仪表、领退料、校准、辐射安全和不合格品记录 | serial or batch id; test type; pass or fail; operating mode; duration; electricity; cooling; consumable; radionuclide; activity; waste | 将配置特定验收和校准记录与计量公用工程及测试耗材领用相连接，包括不合格测试和复测。 | kg；kWh；m3；适用时 Bq | 每个验收单元或生产批次 | 完整测试和复测序列 | 声明的验收场址 | 汇总批次验收和不合格测试负荷，并按验收合格装置质量归一化。 | 已签署验收记录；校准证书；安全测试；仪表日志；领退料记录；废物联单 |
-| `cp_packaging_dispatch` | `packaging_dispatch` | 验收装置、包装、参考产品、发运废物 | 装箱单、秤、包装领退料和发运记录 | product net mass; packaging material; packaging mass; gross shipped mass; reusable fixture; waste mass; dispatch date | 将最终产品净质量与包装和发运记录核对，并将包装保留为独立材料投入。 | kg | 每次发运和批次 | 完整发运批次 | 声明的发运场址 | 将产品净质量与包装分开汇总，并归一化至 1,000 kg 参考产品。 | 经校准秤记录；装箱单；材料领退；发运记录；废物联单 |
+| `cp_component_bom` | `component_supply` | 辐射子系统、探测器、高压电源、屏蔽、框架或机架、冷却、控制、验收部件 | 物料清单、采购、制造、库存和放射源证书记录 | part id; material; subsystem; quantity; net mass; supplier; reject; radionuclide; activity; activity date | 将产品特定工程 BOM 与采购、制造、库存移动和供应商证书核对；标记未称量或估算质量。按子系统汇总验收净数量；扣除退回；不合格品和活度描述信息分开。 | kg；独立活度描述信息使用 Bq | 每个产品配置和生产批次 | 完整批次；披露参考期 | 供应声明配置的所有制造场址 | 每 1000 kg 参考流 | 经批准 BOM；质量或秤记录；供应商声明；放射源证书；核对签核 |
+| `cp_assembly_records` | `apparatus_assembly` | 部件、公用工程、耗材、集成装置、废料 | 批次流转卡、仪表、领退料、生产和废物记录 | batch id; input mass; output mass; electricity; consumable; reject mass; waste route; operating time | 可用时使用专用仪表和批次领退料记录；否则依据声明的规则和驱动因素分配共用记录。将核对后的批次总量归一化至 1,000 kg 集成输出；保留独立流行。 | kg；kWh；其他记录单位经换算并披露 | 每批次；无批次仪表时公用工程至少每月记录 | 覆盖该批次的代表性生产期 | 声明的总装场址 | 每 1000 kg 参考流 | 仪表记录；批次流转卡；材料台账；经校准秤；废物联单；分配工作表 |
+| `cp_acceptance_records` | `calibration_acceptance` | 装置、测试公用工程、测试耗材、验收输出、不合格品 | 验收规程、仪表、领退料、校准、辐射安全和不合格品记录 | serial or batch id; test type; pass or fail; operating mode; duration; electricity; cooling; consumable; radionuclide; activity; waste | 将配置特定验收和校准记录与计量公用工程及测试耗材领用相连接，包括不合格测试和复测。汇总批次验收和不合格测试负荷，并按验收合格装置质量归一化。 | kg；kWh；m3；适用时 Bq | 每个验收单元或生产批次 | 完整测试和复测序列 | 声明的验收场址 | 每 1000 kg 参考流 | 已签署验收记录；校准证书；安全测试；仪表日志；领退料记录；废物联单 |
+| `cp_packaging_dispatch` | `packaging_dispatch` | 验收装置、包装、参考产品、发运废物 | 装箱单、秤、包装领退料和发运记录 | product net mass; packaging material; packaging mass; gross shipped mass; reusable fixture; waste mass; dispatch date | 将最终产品净质量与包装和发运记录核对，并将包装保留为独立材料投入。将产品净质量与包装分开汇总，并归一化至 1,000 kg 参考产品。 | kg | 每次发运和批次 | 完整发运批次 | 声明的发运场址 | 每 1000 kg 参考流 | 经校准秤记录；装箱单；材料领退；发运记录；废物联单 |
 | `cp_delivery_installation` | `outbound_delivery_installation` | 运输和安装 | 提单、路线、安装人员和调试记录 | shipped mass; origin; destination; mode; distance; load factor; installation materials; energy; commissioning tests | 交付在范围内时采集实际运输段和安装记录；除非作为设备供应，否则建筑工程和房间屏蔽保持在范围外。 | kg；km；tkm；kWh | 每次发运和安装 | 完整交付和调试期 | 声明的路线和客户场址 | 分别计算每个运输段；汇总安装投入但不并入装置质量。 | 承运人记录；路线证据；安装日志；调试验收 |
 | `cp_workload_use` | `use_maintenance` | 工作负载、分模式电力、冷却、耗材、更换、维护 | 设备仪表、功率记录仪、服务日志、采购和工作负载记录 | radiation basis; application; examination or exposure count; mode; power; duration; standby; shutdown; cooling; consumable; part or source replacement; service life | 测量代表性运行模式，或使用经制造商验证的日志并连接至声明工作负载；不得转移其他机型的工作负载。 | kWh；h；count；kg；m3；适用时 Bq | 连续日志或代表性活动期；每次维护事件 | 声明的使用寿命或报告期 | 声明的使用场址和配置 | 针对声明工作负载和使用寿命计算分模式总量；更换和耗材单独报告。 | 仪表或经验证日志；工作负载摘录；服务记录；采购记录；放射源证书 |
 | `cp_eol_records` | `decommissioning_eol` | 拆解、放射源路线和材料处理 | 退役计划、废物联单、回收商和放射源返还记录 | apparatus mass; component; radionuclide; activity; treatment route; recovery; disposal; transport | 将退役装置质量与拆解输出及适用司法辖区下许可管理的放射源返还或处置记录核对。 | kg；Bq；适用时 tkm | 每次退役事件 | 完整退役和处理链 | 声明的使用场址和处理路线 | 按处理路线汇总质量；放射源管理分开，并报告未核对质量。 | 退役证书；许可联单；回收商收据；质量平衡；运输记录 |
@@ -501,6 +543,7 @@ sync_with: pcr.en-US.md
 | `calc_workload_energy` | 使用与维护 | 情景电力 = 对声明工作负载下各运行模式的实测或经验证模式功率 × 模式持续时间求和；单独测量的冷却和待机负荷只能加入一次。 | 分模式功率；分模式时长；工作负载；冷却和待机记录 | 每个声明工作负载和使用寿命的 kWh | `malta-healthcare-eee`; `thiel-radiology-lca` |
 | `calc_replacement_inventory` | 维护和放射源更换 | 生命周期更换量 = 每次更换的记录数量 × 声明的更换次数；每个部件、冷却剂和放射源保留为独立交换。 | 更换事件记录；数量；使用寿命；更换次数 | 每个声明使用寿命的更换清单 |  |
 | `calc_eol_balance` | 退役和生命周期末期 | 退役装置投入质量 = 回收材料 + 再利用输出 + 处理废物 + 处置 + 明确未核对质量，差异处于声明不确定度内。 | 退役质量；路线特定输出 | 生命周期末期质量平衡 | `eu-weee` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

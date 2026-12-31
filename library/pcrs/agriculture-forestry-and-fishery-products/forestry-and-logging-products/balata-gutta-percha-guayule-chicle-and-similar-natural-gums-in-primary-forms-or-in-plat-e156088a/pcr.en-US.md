@@ -33,11 +33,11 @@ The foreground boundary normally starts with the declared source stand, plantati
 | How much | 1 kg net product mass |
 | How well | Product meets the declared commercial grade, product form, moisture or dry matter basis, and impurity specification |
 | How long or cycle | One foreground production batch, tapping campaign, extraction campaign, or annualized campaign normalized to the reference amount |
-| reference_flow_link | Reference product output of the final primary gum production process |
+| reference_flow_link | `packaged_product_at_gate` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Balata, gutta-percha, guayule, chicle and similar natural gums in primary forms or in plates, sheets or strip `907d7b5c-ed6f-43a2-82f8-e1f91e30a37b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Mass unit group 93a60a57-a4c8-11da-a746-0800200c9a66 |
@@ -95,13 +95,14 @@ When constructing a foreground data package, the items listed in `Required quali
 ###### Source stand, tree, shrub, latex, leaf, or raw gum lot (`source_material_input`)
 
 The incoming material is recorded according to the declared route. It may be tapped latex, crude gum, harvested leaves, guayule shrub biomass, or a purchased raw gum lot.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Natural gum source material
 - Flow property / unit: Mass / kg
 - Amount rule: measured incoming mass and dry matter or total solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_records`
@@ -118,13 +119,14 @@ The incoming material is recorded according to the declared route. It may be tap
 ###### Field fuel and collection energy (`field_collection_energy`)
 
 Fuel, electricity, or animal/mechanical collection services are included when directly used for tapping, shrub harvest, leaf collection, in-field chopping, or raw lot receiving.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Field collection energy
 - Flow property / unit: Energy / MJ or kWh
 - Amount rule: fuel or electricity measured from meters, invoices, logbooks, or equipment-hour calculations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -143,13 +145,14 @@ Fuel, electricity, or animal/mechanical collection services are included when di
 ###### Uncollected or rejected source biomass (`rejected_source_biomass`)
 
 Rejected bark, leaves, twigs, shrub material, or contaminated raw gum is recorded when it leaves the foreground system as waste or is returned to the source area.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Biogenic plant residue
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured or calculated rejected biomass after source collection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -168,13 +171,14 @@ Rejected bark, leaves, twigs, shrub material, or contaminated raw gum is recorde
 ###### Source-area land occupation disclosure (`source_area_occupation`)
 
 Land occupation is reported when the foreground dataset represents plantation or managed source-area operation rather than only purchased raw lot receipt.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Land occupation, forestry or perennial shrub production
 - Flow property / unit: Area-time / m2a
 - Amount rule: annualized productive source area allocated to harvested source material
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_source_area_records`
@@ -195,13 +199,14 @@ Land occupation is reported when the foreground dataset represents plantation or
 ###### Raw gum, latex, leaves, or shrub biomass for processing (`raw_material_to_processing`)
 
 The measured collected or received material is transferred to the primary concentration or extraction process.
+Source basis — per source collection or receipt process output
 
 - Selected flow: Raw natural gum material
 - Flow property / unit: Mass / kg as received and kg dry matter
 - Amount rule: measured transferred mass after source collection or receipt
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per source collection or receipt process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_records`
@@ -228,13 +233,14 @@ The measured collected or received material is transferred to the primary concen
 ###### Raw material charged to recovery (`raw_material_charged`)
 
 Raw latex, crude gum, leaves, shrub biomass, or purchased raw gum is charged to the recovery route.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Raw natural gum material
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured raw material charged to the concentration, boiling, coagulation, or extraction equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material_records`
@@ -251,13 +257,14 @@ Raw latex, crude gum, leaves, shrub biomass, or purchased raw gum is charged to 
 ###### Process water (`process_water_input`)
 
 Process water is included when used for boiling, hot-water softening, washing, aqueous extraction, slurry handling, or cooling that crosses the foreground boundary.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up water consumption net of internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -274,13 +281,14 @@ Process water is included when used for boiling, hot-water softening, washing, a
 ###### Solvent, coagulant, or separation aid (`separation_aid_input`)
 
 Solvents, acids, salts, alkalis, filter aids, or other separation aids are included only when used in the declared route.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Solvent, coagulant, or process aid
 - Flow property / unit: Mass / kg
 - Amount rule: measured purchased or consumed quantity by material name and concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_auxiliary_material_records`
@@ -297,13 +305,14 @@ Solvents, acids, salts, alkalis, filter aids, or other separation aids are inclu
 ###### Process heat and electricity (`recovery_energy_input`)
 
 Energy for boiling, extraction, agitation, centrifugation, evaporation, solvent recovery, and pumps is included in the recovery process.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured energy use or calculated equipment energy allocated to the recovery campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -328,13 +337,14 @@ Energy for boiling, extraction, agitation, centrifugation, evaporation, solvent 
 ###### Concentrated or separated gum intermediate (`gum_intermediate_output`)
 
 The intermediate gum, coagulum, rubber fraction, resin fraction, or crude gutta fraction is recorded before final drying and forming.
+Source basis — per recovery process output
 
 - Selected flow: Natural gum intermediate
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured intermediate output, including moisture or solids basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per recovery process output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Process output (`process_output`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_records`
@@ -353,13 +363,14 @@ The intermediate gum, coagulum, rubber fraction, resin fraction, or crude gutta 
 ###### Wastewater from washing or boiling (`recovery_wastewater`)
 
 Wastewater is recorded when water leaves the recovery process for treatment, discharge, or off-site disposal.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Process wastewater
 - Flow property / unit: Volume / m3 or Mass / kg
 - Amount rule: measured discharge or water-balance residual after recirculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
@@ -376,13 +387,14 @@ Wastewater is recorded when water leaves the recovery process for treatment, dis
 ###### Bagasse, spent leaves, resinous residue, or extraction solids (`recovery_solid_residue`)
 
 Solid residues from leaf extraction, shrub extraction, filtering, or crude gum cleaning are recorded by dry matter and disposal or beneficial-use route.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Biogenic extraction residue
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured residue generation and fate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -401,13 +413,14 @@ Solid residues from leaf extraction, shrub extraction, filtering, or crude gum c
 ###### Evaporated water from concentration (`evaporated_water`)
 
 Water evaporated during boiling, concentration, or drying is reported as a water-balance output when material.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Water vapour to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from water balance and moisture measurements
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_quality_records`
@@ -430,13 +443,14 @@ Water evaporated during boiling, concentration, or drying is reported as a water
 ###### Gum intermediate for final forming (`gum_intermediate_input`)
 
 The intermediate gum material is fed to final drying, purification, pressing, block forming, sheet forming, or strip cutting.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Natural gum intermediate
 - Flow property / unit: Mass / kg dry matter
 - Amount rule: measured intermediate input to final finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_quality_records`
@@ -453,13 +467,14 @@ The intermediate gum material is fed to final drying, purification, pressing, bl
 ###### Finishing energy (`finishing_energy_input`)
 
 Energy for drying, pressing, rolling, cutting, cooling, and ventilation is included.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured energy use for final finishing or allocated equipment energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -490,7 +505,7 @@ The reference product is the saleable primary natural gum in the declared form a
 - Amount rule: 1 kg reference product at declared moisture or dry matter basis
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_quality_records`
@@ -510,13 +525,14 @@ The reference product is the saleable primary natural gum in the declared form a
 ###### Off-grade gum and trimming waste (`off_grade_gum_waste`)
 
 Off-grade gum, trimmings, fines, contaminated gum, or rejected sheets are recorded by fate.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Off-grade natural gum waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected product and declared recycling, rework, energy recovery, or disposal route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -541,13 +557,14 @@ Off-grade gum, trimmings, fines, contaminated gum, or rejected sheets are record
 ###### Primary packaging material (`primary_packaging_input`)
 
 Packaging is included when bags, liners, cartons, drums, straps, labels, or non-returnable pallets are supplied with the saleable product.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Packaging material
 - Flow property / unit: Mass / kg
 - Amount rule: measured packaging issued to the product lot, excluding reusable packaging when separately tracked
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -564,13 +581,14 @@ Packaging is included when bags, liners, cartons, drums, straps, labels, or non-
 ###### Storage and handling energy (`storage_handling_energy`)
 
 Energy for warehouses, drying rooms, ventilation, forklifts, conveyors, and handling equipment is included when used before producer-gate dispatch.
+Source basis — per 1 kg saleable reference product
 
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: measured or allocated storage and handling energy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -595,13 +613,14 @@ Energy for warehouses, drying rooms, ventilation, forklifts, conveyors, and hand
 ###### Packaged product at producer gate (`packaged_product_at_gate`)
 
 The packaged saleable primary gum product is ready for dispatch at the producer gate.
+Use the net product mass as the reference amount and exclude packaging mass.
 
 - Selected flow: Balata, gutta-percha, guayule, chicle and similar natural gums in primary forms or in plates, sheets or strip `907d7b5c-ed6f-43a2-82f8-e1f91e30a37b`
 - Flow property / unit: Mass / kg
-- Amount rule: net product mass equals the reference product; packaging mass is not part of the reference amount
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_quality_records`
@@ -630,14 +649,14 @@ If the foreground process produces only the declared primary gum product and int
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material_records` | `source_harvest_or_raw_lot_receipt` | source material input and raw material transfer | harvest, tapping, receiving, or purchase record | species_or_source_category; source_system; lot_id; as_received_mass; moisture_or_solids; source_location; harvest_or_receipt_date | weighbridge, batch sheet, receiving note, tapping log, or harvest record | kg and percent moisture or solids | each lot or campaign | representative production year or declared campaign | source area, supplier lot, or receiving site | sum lots and convert to dry matter where required | calibrated scale records, supplier certificates, moisture tests, and lot traceability |
-| `cp_source_area_records` | `source_harvest_or_raw_lot_receipt` | source area occupation | land management or source-area record | productive_area; source_system; harvestable_area_share; campaign_duration; yield_to_processing | land register, plantation block record, concession record, or supplier declaration | ha, m2a, kg dry matter | annual or campaign | representative production year | source stand, plantation block, or declared supplier source | allocate source area to harvested dry matter or purchased raw lot | source map, land record, management plan, or supplier statement |
-| `cp_energy_records` | all processes | fuel, electricity, steam, and process heat | meter, invoice, boiler log, fuel issue, or equipment-hour record | energy_carrier; quantity; unit; meter_scope; allocation_basis; process_id; date | meter reading, invoice reconciliation, or equipment-hour calculation | kWh, MJ, kg fuel, L fuel | monthly or campaign | representative production year or campaign | plant, field crew, extraction line, finishing line, or storage area | allocate shared energy by metered sub-process first, then runtime, mass throughput, or dry product output | meter calibration, invoice, fuel log, and allocation worksheet |
-| `cp_water_records` | `primary_concentration_or_extraction` | process water and wastewater | water meter, batch water sheet, or wastewater record | make_up_water; recycled_water; discharge_volume; treatment_route; process_id; date | meter reading or water balance | kg or m3 | batch, monthly, or campaign | representative production year or campaign | extraction, boiling, washing, cooling, and effluent treatment systems | net make-up water plus discharge water balance per reference product | meter records, wastewater manifest, treatment logs, and water-balance reconciliation |
-| `cp_auxiliary_material_records` | `primary_concentration_or_extraction` | solvent, coagulant, and process aid | purchase, issue, or batch recipe record | material_name; concentration_or_grade; quantity_issued; recovered_quantity; loss_quantity; supplier; process_id | inventory issue, recipe sheet, or solvent recovery log | kg | each batch or campaign | representative production year or campaign | extraction or purification line | net consumed material equals issued minus recovered/reused stock | purchase record, SDS, batch sheet, and recovery log |
-| `cp_product_quality_records` | `primary_concentration_or_extraction`; `purification_forming_and_drying`; `packaging_storage_and_dispatch` | intermediate and final product quality | production, laboratory, and finished-goods record | product_form; gum_type; moisture_or_solids; impurity_content; net_product_mass; off_grade_mass; lot_id | batch sheet, lab test, finished-goods record | kg, percent moisture or solids | each lot | representative production year or campaign | production line and finished-goods warehouse | sum conforming net product and normalize all flows to 1 kg reference product | lab report, certificate of analysis, scale record, and finished-goods ledger |
-| `cp_residue_records` | all processes | rejected biomass, bagasse, spent leaves, wastewater sludge, off-grade gum, and packaging waste | waste, residue, or by-product record | residue_type; quantity; moisture_or_solids; fate; sale_or_disposal_route; internal_reuse_flag | waste manifest, residue collection record, by-product sales note, or internal reuse log | kg and percent moisture or solids | batch, monthly, or campaign | representative production year or campaign | field, extraction, finishing, storage, and waste handling areas | sum by fate; convert to dry matter where relevant; link valuable co-products to allocation rule | waste manifest, by-product invoice, disposal ticket, and internal reuse record |
-| `cp_packaging_records` | `packaging_storage_and_dispatch` | primary packaging input | packaging issue or bill of materials record | packaging_material; unit_mass; units_used; reusable_flag; supplier; product_lot | packaging BOM, warehouse issue, or supplier record | kg | lot or monthly | representative production year or campaign | packaging area and finished-goods warehouse | sum non-returnable packaging per net product mass | packaging BOM, supplier specification, and stock issue record |
+| `cp_source_material_records` | `source_harvest_or_raw_lot_receipt` | source material input and raw material transfer | harvest, tapping, receiving, or purchase record | species_or_source_category; source_system; lot_id; as_received_mass; moisture_or_solids; source_location; harvest_or_receipt_date | weighbridge, batch sheet, receiving note, tapping log, or harvest record. Sum lots and convert to dry matter where required. | kg and percent moisture or solids | each lot or campaign | representative production year or declared campaign | source area, supplier lot, or receiving site | per 1 kg reference flow | calibrated scale records, supplier certificates, moisture tests, and lot traceability |
+| `cp_source_area_records` | `source_harvest_or_raw_lot_receipt` | source area occupation | land management or source-area record | productive_area; source_system; harvestable_area_share; campaign_duration; yield_to_processing | land register, plantation block record, concession record, or supplier declaration. Allocate source area to harvested dry matter or purchased raw lot. | ha, m2a, kg dry matter | annual or campaign | representative production year | source stand, plantation block, or declared supplier source | per 1 kg reference flow | source map, land record, management plan, or supplier statement |
+| `cp_energy_records` | all processes | fuel, electricity, steam, and process heat | meter, invoice, boiler log, fuel issue, or equipment-hour record | energy_carrier; quantity; unit; meter_scope; allocation_basis; process_id; date | meter reading, invoice reconciliation, or equipment-hour calculation. Allocate shared energy by metered sub-process first, then runtime, mass throughput, or dry product output. | kWh, MJ, kg fuel, L fuel | monthly or campaign | representative production year or campaign | plant, field crew, extraction line, finishing line, or storage area | per 1 kg reference flow | meter calibration, invoice, fuel log, and allocation worksheet |
+| `cp_water_records` | `primary_concentration_or_extraction` | process water and wastewater | water meter, batch water sheet, or wastewater record | make_up_water; recycled_water; discharge_volume; treatment_route; process_id; date | meter reading or water balance. Net make-up water plus discharge water balance per reference product. | kg or m3 | batch, monthly, or campaign | representative production year or campaign | extraction, boiling, washing, cooling, and effluent treatment systems | per 1 kg reference flow | meter records, wastewater manifest, treatment logs, and water-balance reconciliation |
+| `cp_auxiliary_material_records` | `primary_concentration_or_extraction` | solvent, coagulant, and process aid | purchase, issue, or batch recipe record | material_name; concentration_or_grade; quantity_issued; recovered_quantity; loss_quantity; supplier; process_id | inventory issue, recipe sheet, or solvent recovery log. Net consumed material equals issued minus recovered/reused stock. | kg | each batch or campaign | representative production year or campaign | extraction or purification line | per 1 kg reference flow | purchase record, SDS, batch sheet, and recovery log |
+| `cp_product_quality_records` | `primary_concentration_or_extraction`; `purification_forming_and_drying`; `packaging_storage_and_dispatch` | intermediate and final product quality | production, laboratory, and finished-goods record | product_form; gum_type; moisture_or_solids; impurity_content; net_product_mass; off_grade_mass; lot_id | batch sheet, lab test, finished-goods record. Sum conforming net product and normalize all flows to 1 kg reference product. | kg, percent moisture or solids | each lot | representative production year or campaign | production line and finished-goods warehouse | per 1 kg reference flow | lab report, certificate of analysis, scale record, and finished-goods ledger |
+| `cp_residue_records` | all processes | rejected biomass, bagasse, spent leaves, wastewater sludge, off-grade gum, and packaging waste | waste, residue, or by-product record | residue_type; quantity; moisture_or_solids; fate; sale_or_disposal_route; internal_reuse_flag | waste manifest, residue collection record, by-product sales note, or internal reuse log. Sum by fate; convert to dry matter where relevant; link valuable co-products to allocation rule. | kg and percent moisture or solids | batch, monthly, or campaign | representative production year or campaign | field, extraction, finishing, storage, and waste handling areas | per 1 kg reference flow | waste manifest, by-product invoice, disposal ticket, and internal reuse record |
+| `cp_packaging_records` | `packaging_storage_and_dispatch` | primary packaging input | packaging issue or bill of materials record | packaging_material; unit_mass; units_used; reusable_flag; supplier; product_lot | packaging BOM, warehouse issue, or supplier record. Sum non-returnable packaging per net product mass. | kg | lot or monthly | representative production year or campaign | packaging area and finished-goods warehouse | per 1 kg reference flow | packaging BOM, supplier specification, and stock issue record |
 
 ### Calculation Rules
 

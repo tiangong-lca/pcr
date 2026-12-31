@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg of compound feed on an as-fed basis"
   how_well: "Feed conforms to its declared formulation and nutrient specification, to declared moisture content, and to applicable feed-safety and labelling rules"
   how_long_or_cycle: "Continuous mill operation averaged over a 12-month production period"
-  reference_flow_link: "Process packaging_dispatch, Outputs, Product flows, row reference_product_output"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -45,7 +45,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every product input crossing the receiving gate must be paired with a declared upstream dataset identity; feed ingredient datasets should follow the FAO LEAP feed guidelines or PEFCR-conformant sources such as the GFLI database"
   disclosure: "The data package discloses formulation classes, inclusion rates by class, moisture basis, dispatch form, and every exclusion from the foreground boundary"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Assorted Feed"
     uuid: "cb2b142b-0ed1-4d6f-9283-cfef94451a75"
@@ -154,13 +154,13 @@ process_inventory:
           flow_ref:
             uuid: "f6cb6f61-5681-4f57-a44a-785ff0336a9b"
           property_unit: "Mass / kg"
-          description: "Cereal grains form the energy base of most formulations and cross the boundary at the receiving weighbridge. The row records the representative cereal class flow; the concrete dataset substitutes the actual grains of the declared formulation."
+          description: "Cereal grains form the energy base of most formulations and cross the boundary at the receiving weighbridge. The row records the representative cereal class flow; the concrete dataset substitutes the actual grains of the declared formulation. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighbridge or receiving-scale mass per formulation, as-received"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -183,13 +183,13 @@ process_inventory:
           flow_ref:
             uuid: "69147c54-6d24-41d0-a1bd-fd0f6ae5e7e5"
           property_unit: "Mass / kg"
-          description: "Protein meals supply the protein fraction of the formulation and are recorded per received consignment. The representative class flow is substituted by the actual protein meals of the formulation in a concrete dataset."
+          description: "Protein meals supply the protein fraction of the formulation and are recorded per received consignment. The representative class flow is substituted by the actual protein meals of the formulation in a concrete dataset. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighbridge or receiving-scale mass per formulation, as-received"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -212,13 +212,13 @@ process_inventory:
           flow_ref:
             uuid: "671bf2d3-9ac9-4cc3-b48a-8676cd42b2cc"
           property_unit: "Mass / kg"
-          description: "Fibrous co-products of grain milling are common formulation components. The representative class flow is substituted by the actual fibrous ingredients of the formulation."
+          description: "Fibrous co-products of grain milling are common formulation components. The representative class flow is substituted by the actual fibrous ingredients of the formulation. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighbridge or receiving-scale mass per formulation, as-received"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -240,13 +240,13 @@ process_inventory:
           flow_ref:
             uuid: "6464d0d3-fb5d-4e46-bfb3-01327a3ddbd3"
           property_unit: "Mass / kg"
-          description: "Fats and oils are added for energy density and as pelleting aids. The representative flow is crude vegetable oil; the concrete dataset substitutes the actual fat source."
+          description: "Fats and oils are added for energy density and as pelleting aids. The representative flow is crude vegetable oil; the concrete dataset substitutes the actual fat source. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "metered or weighed addition per formulation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -268,13 +268,13 @@ process_inventory:
           flow_ref:
             uuid: "a3317ee0-aae8-4d22-b720-fe24bc73d3c4"
           property_unit: "Mass / kg"
-          description: "Mineral ingredients supply calcium and other macro minerals. The representative flow is substituted by the actual mineral sources of the formulation."
+          description: "Mineral ingredients supply calcium and other macro minerals. The representative flow is substituted by the actual mineral sources of the formulation. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed addition per formulation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -296,13 +296,13 @@ process_inventory:
           flow_ref:
             uuid: "158e4fa8-8175-4436-8cb4-c2e2fc45c33d"
           property_unit: "Mass / kg"
-          description: "Salt is added as a mineral carrier and palatability component of the formulation."
+          description: "Salt is added as a mineral carrier and palatability component of the formulation. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed addition per formulation"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -324,13 +324,13 @@ process_inventory:
           flow_ref:
             uuid: "d5514f47-d1d0-470f-a04e-89e521c62841"
           property_unit: "Mass / kg"
-          description: "Premixes carry vitamins, trace minerals, and other micro-ingredients into the formulation and are dosed per batch."
+          description: "Premixes carry vitamins, trace minerals, and other micro-ingredients into the formulation and are dosed per batch. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed addition per batch from dosing records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -353,13 +353,13 @@ process_inventory:
           flow_ref:
             uuid: "c919f32a-3feb-4129-88d0-244862f8efca"
           property_unit: "Mass / kg"
-          description: "Synthetic amino acids balance the protein fraction and are dosed per batch. The representative flow is substituted by the actual amino acids of the formulation."
+          description: "Synthetic amino acids balance the protein fraction and are dosed per batch. The representative flow is substituted by the actual amino acids of the formulation. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed addition per batch from dosing records"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -381,13 +381,13 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Electricity powers unloaders, conveyors, elevators, and silo auxiliaries; it is metered at mill level and allocated to processes from sub-meters or operating records."
+          description: "Electricity powers unloaders, conveyors, elevators, and silo auxiliaries; it is metered at mill level and allocated to processes from sub-meters or operating records. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "metered electricity assigned to reception and conveying duty"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -409,13 +409,13 @@ process_inventory:
           flow_ref:
             uuid: "9fc9d30c-0229-459c-a7f5-8f55d6533225"
           property_unit: "Mass / kg"
-          description: "Diesel powers yard loaders and forklifts moving ingredients and packaging inside the mill boundary."
+          description: "Diesel powers yard loaders and forklifts moving ingredients and packaging inside the mill boundary. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "fuel-issue or tank records assigned to internal logistics"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -445,13 +445,13 @@ process_inventory:
           flow_ref:
             uuid: "3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3"
           property_unit: "Mass / kg"
-          description: "Bags, liners, and wrapping from received ingredients leave the boundary as packaging waste for declared downstream treatment."
+          description: "Bags, liners, and wrapping from received ingredients leave the boundary as packaging waste for declared downstream treatment. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed or counted packaging waste per production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -473,13 +473,13 @@ process_inventory:
           flow_ref:
             uuid: "55feef47-26fa-48d1-bcf5-1eb581143bd7"
           property_unit: "Mass / kg"
-          description: "Screenings, foreign material, and non-recyclable rejects removed at reception leave the boundary as organic waste."
+          description: "Screenings, foreign material, and non-recyclable rejects removed at reception leave the boundary as organic waste. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed waste per production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -502,13 +502,13 @@ process_inventory:
           flow_ref:
             uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
           property_unit: "Mass / kg"
-          description: "Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process."
+          description: "Grain dust escapes to air at tipping pits, conveyors, and silo vents when dust collection does not return it to the process. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -534,13 +534,13 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Grinding is one of the dominant electrical duties of the mill and is metered or assigned from operating records."
+          description: "Grinding is one of the dominant electrical duties of the mill and is metered or assigned from operating records. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "metered or assigned grinding electricity per tonne ground"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -573,13 +573,13 @@ process_inventory:
           flow_ref:
             uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
           property_unit: "Mass / kg"
-          description: "Dust escaping grinding and aspiration systems is emitted to air."
+          description: "Dust escaping grinding and aspiration systems is emitted to air. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -605,13 +605,13 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Batching scales, dosing augers, and mixers consume electricity metered or assigned from operating records."
+          description: "Batching scales, dosing augers, and mixers consume electricity metered or assigned from operating records. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "metered or assigned batching and mixing electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -643,13 +643,13 @@ process_inventory:
           flow_ref:
             uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
           property_unit: "Mass / kg"
-          description: "Dust from micro-ingredient dosing and mixer vents escapes to air."
+          description: "Dust from micro-ingredient dosing and mixer vents escapes to air. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -675,14 +675,14 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Boiler fuel generates conditioning steam; combustion burdens belong to the linked upstream gas dataset, not to the foreground."
+          description: "Boiler fuel generates conditioning steam; combustion burdens belong to the linked upstream gas dataset, not to the foreground. Source basis — per 1,000 kg conditioned feed."
           amount:
             expression: "metered boiler fuel per tonne of conditioned feed"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conditioned feed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fuel_logs
@@ -703,14 +703,14 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "The pellet press or extruder drive is the single largest electrical load of a pelleting line."
+          description: "The pellet press or extruder drive is the single largest electrical load of a pelleting line. Source basis — per 1,000 kg pelleted or extruded feed."
           amount:
             expression: "metered or assigned press electricity per tonne pelleted"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg pelleted or extruded feed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_meters
@@ -732,14 +732,14 @@ process_inventory:
           flow_ref:
             uuid: "3a8411b6-e476-4f98-9d77-0d492661a07f"
           property_unit: "Mass / kg"
-          description: "Make-up water feeds the steam boiler; condensate return is declared where operated."
+          description: "Make-up water feeds the steam boiler; condensate return is declared where operated. Source basis — per 1,000 kg conditioned feed."
           amount:
             expression: "metered boiler make-up water"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conditioned feed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_meters
@@ -775,14 +775,14 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Cooler fans, crumblers, and screens consume electricity; fines are returned to the line as internal recycle."
+          description: "Cooler fans, crumblers, and screens consume electricity; fines are returned to the line as internal recycle. Source basis — per 1,000 kg cooled feed."
           amount:
             expression: "metered or assigned cooling and screening electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cooled feed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_electricity_meters
@@ -813,14 +813,14 @@ process_inventory:
           flow_ref:
             uuid: "0418b561-ecf8-33c8-9c81-225789f15bd3"
           property_unit: "Mass / kg"
-          description: "Fines escaping the cooler cyclone and screening vents are emitted to air."
+          description: "Fines escaping the cooler cyclone and screening vents are emitted to air. Source basis — per 1,000 kg cooled feed."
           amount:
             expression: "measured or declared estimate from dust-control records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg cooled feed"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dust_records
@@ -845,14 +845,14 @@ process_inventory:
           flow_ref:
             uuid: "9bfaad07-355e-467a-9bab-f95094e7c869"
           property_unit: "Number of items / items"
-          description: "Bagged feed is packed in woven polypropylene bags counted with their nominal fill mass; bulk dispatch records zero bags."
+          description: "Bagged feed is packed in woven polypropylene bags counted with their nominal fill mass; bulk dispatch records zero bags. Source basis — per 1,000 kg bagged feed output."
           amount:
             expression: "counted bags with declared nominal fill mass per bag"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg bagged feed output"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_packaging_records
@@ -873,13 +873,13 @@ process_inventory:
           flow_ref:
             uuid: "2eb3b2fd-6511-4a22-9018-768024a5b5a6"
           property_unit: "Net calorific value / kWh"
-          description: "Bagging lines, palletisers, and bulk out-loading consume metered or assigned electricity."
+          description: "Bagging lines, palletisers, and bulk out-loading consume metered or assigned electricity. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "metered or assigned packaging and loading electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -907,13 +907,13 @@ process_inventory:
           flow_ref:
             uuid: "cb2b142b-0ed1-4d6f-9283-cfef94451a75"
           property_unit: "Mass / kg"
-          description: "Conforming compound feed leaves the foreground boundary here; this row is the PCR reference flow."
+          description: "Conforming compound feed leaves the foreground boundary here; this row is the PCR reference flow. Output measurement — reference amount 1,000 kg as-fed, from dispatch weighbridge or packing records."
           amount:
-            expression: "reference amount 1,000 kg as-fed, from dispatch weighbridge or packing records"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "reference flow of this PCR"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -936,13 +936,13 @@ process_inventory:
           flow_ref:
             uuid: "3fd9ff2b-455a-4ed6-a52d-e2cb5a1484f3"
           property_unit: "Mass / kg"
-          description: "Damaged bags and wrapping rejected at the packing line leave the boundary as packaging waste."
+          description: "Damaged bags and wrapping rejected at the packing line leave the boundary as packaging waste. Source basis — per 1,000 kg compound feed output."
           amount:
             expression: "weighed or counted rejects per production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg compound feed output"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -987,72 +987,72 @@ dataset_production:
       flow_role: "feed material inputs"
       record_type: "weighbridge and goods-receipt records"
       raw_fields: "ingredient class, supplier, received mass, moisture on receipt, linked formulation"
-      collection_method: "calibrated weighbridge and receipt system"
+      collection_method: "calibrated weighbridge and receipt system. sum per ingredient class per formulation, normalized per 1,000 kg output"
       unit: "kg"
       frequency: "per consignment"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "sum per ingredient class per formulation, normalized per 1,000 kg output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "weighbridge calibration certificate, supplier delivery notes"
     - protocol_id: cp_micro_ingredient_dosing
       process_id: "batching_mixing"
       flow_role: "micro-ingredient and additive inputs"
       record_type: "batch dosing records"
       raw_fields: "premix, amino acid, salt, mineral dose per batch, batch count"
-      collection_method: "batch control system or manual dosing log"
+      collection_method: "batch control system or manual dosing log. sum per formulation, normalized per 1,000 kg output"
       unit: "kg"
       frequency: "per batch"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "sum per formulation, normalized per 1,000 kg output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "batch reports, dosing scale calibration"
     - protocol_id: cp_electricity_meters
       process_id: "all_processes"
       flow_role: "electricity inputs"
       record_type: "utility meter and sub-meter records"
       raw_fields: "kWh per meter and period, duty assignment rules"
-      collection_method: "utility invoices plus sub-meter or operating-hour assignment"
+      collection_method: "utility invoices plus sub-meter or operating-hour assignment. mill total split by duty per process map"
       unit: "kWh"
       frequency: "monthly"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "mill total split by duty per process map"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter certificates, utility invoices"
     - protocol_id: cp_fuel_logs
       process_id: "conditioning_pelleting_ingredient_reception_storage"
       flow_role: "boiler fuel and internal diesel"
       record_type: "fuel meter and issue records"
       raw_fields: "gas volume per period, diesel issued per vehicle or duty"
-      collection_method: "gas utility meter, fuel-issue log"
+      collection_method: "gas utility meter, fuel-issue log. per duty, normalized per process output basis"
       unit: "m3; kg"
       frequency: "monthly"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "per duty, normalized per process output basis"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter certificates, fuel invoices"
     - protocol_id: cp_water_meters
       process_id: "conditioning_pelleting"
       flow_role: "boiler feed water"
       record_type: "water meter records"
       raw_fields: "make-up water volume per period"
-      collection_method: "site or line water meter"
+      collection_method: "site or line water meter. per 1,000 kg conditioned feed"
       unit: "kg"
       frequency: "monthly"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "per 1,000 kg conditioned feed"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter records, water invoices"
     - protocol_id: cp_packaging_records
       process_id: "packaging_dispatch"
       flow_role: "packaging inputs"
       record_type: "packaging stock and usage records"
       raw_fields: "bag type, bags used, nominal fill mass"
-      collection_method: "stores issue records and packing-line counters"
+      collection_method: "stores issue records and packing-line counters. items per 1,000 kg bagged output"
       unit: "items"
       frequency: "monthly"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "items per 1,000 kg bagged output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "supplier specifications, stock reconciliation"
     - protocol_id: cp_production_output
       process_id: "packaging_dispatch"
@@ -1071,24 +1071,24 @@ dataset_production:
       flow_role: "waste outputs"
       record_type: "waste transfer records"
       raw_fields: "waste stream, mass, destination contractor"
-      collection_method: "waste transfer notes or site weighings"
+      collection_method: "waste transfer notes or site weighings. per waste stream, normalized per 1,000 kg output"
       unit: "kg"
       frequency: "per collection"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "per waste stream, normalized per 1,000 kg output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "contractor receipts, transfer notes"
     - protocol_id: cp_dust_records
       process_id: "size_reduction_batching_mixing_conditioning_pelleting_cooling_screening_ingredient_reception_storage"
       flow_role: "dust emissions to air"
       record_type: "stack or fugitive dust records"
       raw_fields: "measured concentration or declared estimate, control device type"
-      collection_method: "periodic measurement or declared engineering estimate"
+      collection_method: "periodic measurement or declared engineering estimate. per emission point, normalized per process output basis"
       unit: "kg"
       frequency: "annual"
       temporal_coverage: "12 months"
       site_scope: "feed mill site"
-      aggregation_rule: "per emission point, normalized per process output basis"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "measurement reports or declared estimate note"
     - protocol_id: cp_moisture_tests
       process_id: "ingredient_reception_storage_packaging_dispatch"
@@ -1150,6 +1150,15 @@ dataset_production:
       inputs:
         - cp_moisture_tests
       output: "kg dry matter"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -1228,19 +1237,19 @@ data_sources:
     used_for: "range evidence for grinding and pelleting electricity guardrails"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:28561742edf6b5090eb119f893219820f681778f28c018d278fa7d7affc7a4bd"
+  source_sha256: "sha256:6772c01de1c2667853d64fc37091840355d0a09d9f338aa86c7d8f4cf9b90e26"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6421"
+    - unit_id: "normative_6464"
       family: "system_boundary"
       span:
         start:
-          offset: 6421
-          line: 61
+          offset: 6464
+          line: 63
           column: 1
         end:
-          offset: 9247
-          line: 83
+          offset: 9290
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary contains the feed-mill operations from ingredient reception to dispatch: reception, weighing and storage of feed materials and additives; conditional grinding; batching and mixing; conditional conditioning, pelleting or extrusion; conditional cooling and screening; and packaging or bulk loading. Included foreground flows are ingredient and additive inputs, electricity, boiler fuel, process and boiler-feed water, internal-logistics fuel, packaging materials, direct dust emissions to air, and waste outputs leaving the mill boundary.\n\n| rule_id | Rule |\n| --- | --- |\n| `bound_start` | The foreground starts at the feed-mill receiving gate; every feed material, additive, and packaging item is recorded as it crosses that gate, with quantity and formulation linkage. |\n| `bound_upstream` | Ingredient cultivation and processing, inbound transport, energy and water supply, and packaging production are included only through linked upstream datasets whose identity and version are declared; no upstream burden may be approximated inside the foreground inventory. |\n| `bound_recycle` | Internal rework, fines, and start-up or off-spec material returned to the same mill line are closed-loop internal recycles and are not counted as new inputs or as waste; only material actually leaving the mill boundary is recorded as a waste output. |\n| `bound_exclusions` | Capital goods, mill maintenance materials, personnel-related flows, and delivery transport beyond the dispatch gate are excluded from the foreground and must be listed in the disclosure when a study includes them. |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Feed materials, feed additives, and packaging materials of a declared formulation are received at the feed-mill gate and released for production |\n| starting_condition_role | Declared foreground starting point for first-dataset production |\n| product_classification_scope | CPC 3.0 leaf 23319 compound feed n.e.c.; sibling leaves 23311 and 23312 are out of scope |\n| recursive_input_rule | When a mill output or rework stream of the same product category re-enters the same foreground system, it is recorded as internal recycle with no new upstream burden; purchased compound feed used as an ingredient is recorded as a product input with its own declared upstream dataset |\n| upstream_dataset_requirement | Every product input crossing the receiving gate must be paired with a declared upstream dataset identity; feed ingredient datasets should follow the FAO LEAP feed guidelines or PEFCR-conformant sources such as the GFLI database |\n| disclosure | The data package discloses formulation classes, inclusion rates by class, moisture basis, dispatch form, and every exclusion from the foreground boundary |\n\n"
       headings:
@@ -1259,12 +1268,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6421
-              line: 61
+              offset: 6464
+              line: 63
               column: 1
             end:
-              offset: 6442
-              line: 61
+              offset: 6485
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1279,16 +1288,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_38336"
+    - unit_id: "normative_39510"
       family: "allocation"
       span:
         start:
-          offset: 38336
-          line: 807
+          offset: 39510
+          line: 861
           column: 1
         end:
-          offset: 39706
-          line: 818
+          offset: 40880
+          line: 872
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\nThe feed-mill foreground is a single-product-per-batch operation; co-production inside the mill boundary is limited to internal recycle and waste streams. Allocation of ingredient co-production burdens, such as soybean meal versus soybean oil, is resolved inside the linked upstream datasets and is not re-allocated in the foreground.\n\n| rule_id | Rule |\n| --- | --- |\n| `alloc_line_split` | When a mill produces several formulations in the same period, shared electricity, fuel, water, and overhead flows are split between formulations in proportion to produced mass per formulation, using production-run or sub-meter records where available. |\n| `alloc_rework` | Fines, rework, and off-spec material returned to the same line carry no additional upstream burden; only net material leaving the boundary is inventoried. |\n| `alloc_waste_cutoff` | Waste outputs carry foreground burden up to the mill boundary only; treatment or valorisation burdens and credits belong to the declared downstream dataset. |\n| `alloc_upstream_coproducts` | Co-product allocation for feed materials, including oilseed meals and milling fractions, follows the upstream dataset and should be consistent with the FAO LEAP feed guidelines and the PEFCR feed rules; the foreground dataset must declare which allocation its ingredient datasets apply. |\n\n"
       headings:
@@ -1307,12 +1316,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 38336
-              line: 807
+              offset: 39510
+              line: 861
               column: 1
             end:
-              offset: 38376
-              line: 807
+              offset: 39550
+              line: 861
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1327,16 +1336,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_46294"
+    - unit_id: "normative_48241"
       family: "validation"
       span:
         start:
-          offset: 46294
-          line: 856
+          offset: 48241
+          line: 911
           column: 1
         end:
-          offset: 47308
-          line: 866
+          offset: 49255
+          line: 921
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Rule |\n| --- | --- |\n| `val_mass_balance` | A foreground data package is rejected when mass closure per `calc_mass_closure` falls outside 98 to 102 percent of input mass without a documented explanation. |\n| `val_energy_guardrail` | Grinding and pelleting electricity outside their QA guardrail ranges, or combined mill energy outside 40 to 60 kWh per 1,000 kg feed, must be justified by meter evidence or corrected before acceptance. |\n| `val_identity_refs` | Every inventory row marked with a Tiangong UUID must carry that UUID in the data package; rows with substituted ingredient flows must declare the substitute flow identity. |\n| `val_qualifiers` | A data package missing any required qualifier of section 3 is incomplete and fails validation. |\n| `val_conditional_processes` | Conditional processes omitted from the inventory must be justified by the declared feed form; pelleted, crumbled, or extruded feed may not omit conditioning_pelleting and cooling_screening. |\n\n"
       headings:
@@ -1355,12 +1364,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 46294
-              line: 856
+              offset: 48241
+              line: 911
               column: 1
             end:
-              offset: 46316
-              line: 856
+              offset: 48263
+              line: 911
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1379,366 +1388,366 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 6444
-          line: 63
+          offset: 6487
+          line: 65
           column: 1
         end:
-          offset: 7004
-          line: 63
+          offset: 7047
+          line: 65
           column: 561
     - pointer: "/system_boundary/rules/1"
       rule_id: "bound_start"
       identity_kind: "explicit"
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7039
-          line: 67
+          offset: 7082
+          line: 69
           column: 1
         end:
-          offset: 7239
-          line: 67
+          offset: 7282
+          line: 69
           column: 201
     - pointer: "/system_boundary/rules/2"
       rule_id: "bound_upstream"
       identity_kind: "explicit"
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7240
-          line: 68
+          offset: 7283
+          line: 70
           column: 1
         end:
-          offset: 7534
-          line: 68
+          offset: 7577
+          line: 70
           column: 295
     - pointer: "/system_boundary/rules/3"
       rule_id: "bound_recycle"
       identity_kind: "explicit"
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7535
-          line: 69
+          offset: 7578
+          line: 71
           column: 1
         end:
-          offset: 7806
-          line: 69
+          offset: 7849
+          line: 71
           column: 272
     - pointer: "/system_boundary/rules/4"
       rule_id: "bound_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7807
-          line: 70
+          offset: 7850
+          line: 72
           column: 1
         end:
-          offset: 8045
-          line: 70
+          offset: 8088
+          line: 72
           column: 239
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 38378
-          line: 809
+          offset: 39552
+          line: 863
           column: 1
         end:
-          offset: 38712
-          line: 809
+          offset: 39886
+          line: 863
           column: 335
     - pointer: "/allocation_rules/1"
       rule_id: "alloc_line_split"
       identity_kind: "explicit"
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 38747
-          line: 813
+          offset: 39921
+          line: 867
           column: 1
         end:
-          offset: 39023
-          line: 813
+          offset: 40197
+          line: 867
           column: 277
     - pointer: "/allocation_rules/2"
       rule_id: "alloc_rework"
       identity_kind: "explicit"
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39024
-          line: 814
+          offset: 40198
+          line: 868
           column: 1
         end:
-          offset: 39199
-          line: 814
+          offset: 40373
+          line: 868
           column: 176
     - pointer: "/allocation_rules/3"
       rule_id: "alloc_waste_cutoff"
       identity_kind: "explicit"
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39200
-          line: 815
+          offset: 40374
+          line: 869
           column: 1
         end:
-          offset: 39383
-          line: 815
+          offset: 40557
+          line: 869
           column: 184
     - pointer: "/allocation_rules/4"
       rule_id: "alloc_upstream_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39384
-          line: 816
+          offset: 40558
+          line: 870
           column: 1
         end:
-          offset: 39704
-          line: 816
+          offset: 40878
+          line: 870
           column: 321
     - pointer: "/validation_rules/0"
       rule_id: "val_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 46351
-          line: 860
+          offset: 48298
+          line: 915
           column: 1
         end:
-          offset: 46535
-          line: 860
+          offset: 48482
+          line: 915
           column: 185
     - pointer: "/validation_rules/1"
       rule_id: "val_energy_guardrail"
       identity_kind: "explicit"
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 46536
-          line: 861
+          offset: 48483
+          line: 916
           column: 1
         end:
-          offset: 46766
-          line: 861
+          offset: 48713
+          line: 916
           column: 231
     - pointer: "/validation_rules/2"
       rule_id: "val_identity_refs"
       identity_kind: "explicit"
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 46767
-          line: 862
+          offset: 48714
+          line: 917
           column: 1
         end:
-          offset: 46964
-          line: 862
+          offset: 48911
+          line: 917
           column: 198
     - pointer: "/validation_rules/3"
       rule_id: "val_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 46965
-          line: 863
+          offset: 48912
+          line: 918
           column: 1
         end:
-          offset: 47082
-          line: 863
+          offset: 49029
+          line: 918
           column: 118
     - pointer: "/validation_rules/4"
       rule_id: "val_conditional_processes"
       identity_kind: "explicit"
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 47083
-          line: 864
+          offset: 49030
+          line: 919
           column: 1
         end:
-          offset: 47306
-          line: 864
+          offset: 49253
+          line: 919
           column: 224
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 6421
-          line: 61
+          offset: 6464
+          line: 63
           column: 1
         end:
-          offset: 6442
-          line: 61
+          offset: 6485
+          line: 63
           column: 22
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 6444
-          line: 63
+          offset: 6487
+          line: 65
           column: 1
         end:
-          offset: 7004
-          line: 63
+          offset: 7047
+          line: 65
           column: 561
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7039
-          line: 67
+          offset: 7082
+          line: 69
           column: 1
         end:
-          offset: 7239
-          line: 67
+          offset: 7282
+          line: 69
           column: 201
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7240
-          line: 68
+          offset: 7283
+          line: 70
           column: 1
         end:
-          offset: 7534
-          line: 68
+          offset: 7577
+          line: 70
           column: 295
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7535
-          line: 69
+          offset: 7578
+          line: 71
           column: 1
         end:
-          offset: 7806
-          line: 69
+          offset: 7849
+          line: 71
           column: 272
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 7807
-          line: 70
+          offset: 7850
+          line: 72
           column: 1
         end:
-          offset: 8045
-          line: 70
+          offset: 8088
+          line: 72
           column: 239
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6421"
+      unit_id: "normative_6464"
       source_span:
         start:
-          offset: 8073
-          line: 74
+          offset: 8116
+          line: 76
           column: 1
         end:
-          offset: 9245
-          line: 81
+          offset: 9288
+          line: 83
           column: 171
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 38336
-          line: 807
+          offset: 39510
+          line: 861
           column: 1
         end:
-          offset: 38376
-          line: 807
+          offset: 39550
+          line: 861
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 38378
-          line: 809
+          offset: 39552
+          line: 863
           column: 1
         end:
-          offset: 38712
-          line: 809
+          offset: 39886
+          line: 863
           column: 335
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 38747
-          line: 813
+          offset: 39921
+          line: 867
           column: 1
         end:
-          offset: 39023
-          line: 813
+          offset: 40197
+          line: 867
           column: 277
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39024
-          line: 814
+          offset: 40198
+          line: 868
           column: 1
         end:
-          offset: 39199
-          line: 814
+          offset: 40373
+          line: 868
           column: 176
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39200
-          line: 815
+          offset: 40374
+          line: 869
           column: 1
         end:
-          offset: 39383
-          line: 815
+          offset: 40557
+          line: 869
           column: 184
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Preceding prose may govern this group but Markdown does not establish its scope; complete relevant section retained."
-      unit_id: "normative_38336"
+      unit_id: "normative_39510"
       source_span:
         start:
-          offset: 39384
-          line: 816
+          offset: 40558
+          line: 870
           column: 1
         end:
-          offset: 39704
-          line: 816
+          offset: 40878
+          line: 870
           column: 321
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_46294"
+      unit_id: "normative_48241"
       source_span:
         start:
-          offset: 46294
-          line: 856
+          offset: 48241
+          line: 911
           column: 1
         end:
-          offset: 46316
-          line: 856
+          offset: 48263
+          line: 911
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1747,5 +1756,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:28561742edf6b5090eb119f893219820f681778f28c018d278fa7d7affc7a4bd"
-  generated_content_sha256: "sha256:ffa828c14fbd1494aa08e8436633cc6a5569ab5e454bc4d03a37a4d4f08f7a27"
+    sha256: "sha256:6772c01de1c2667853d64fc37091840355d0a09d9f338aa86c7d8f4cf9b90e26"
+  generated_content_sha256: "sha256:457bea135436d246eb0577138fb6661c712fade8db0209ace1ae6e7944121fd2"

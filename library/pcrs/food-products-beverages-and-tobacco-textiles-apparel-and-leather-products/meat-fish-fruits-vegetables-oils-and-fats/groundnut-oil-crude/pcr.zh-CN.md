@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 粗花生油净产出 |
 | How well | 仅源自花生；按声明完成物理澄清；未精炼、未调和、未稀释；已声明路线和预期等级 |
 | How long or cycle | 一个报告期内在工厂门口的生产产出；不适用服务时长 |
-| reference_flow_link | 澄清后、精炼前离开前景生产系统的合格粗油净质量 |
+| reference_flow_link | `reference_crude_oil` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 粗花生油 `4becfdba-2a4c-4c6f-a503-75db987fdc16` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 植物来源（*Arachis hypogaea* L.）；原料状态（带壳或脱壳）；萃取路线；机械路线适用时的压榨机类型与压榨次数；溶剂路线适用时的溶剂身份与回收系统；澄清方式；预期食用/非食用等级；地理范围；报告期；分配方法；共产品与残余物去向 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　澄清后、精炼前离开前景生产系统的合格粗油净质量
 
 ## 4. 计量与单位规则
 
@@ -97,13 +99,15 @@ sync_with: pcr.en-US.md
 
 记录跨越工厂门口的接收花生。仅在接收带壳花生时使用所选流；若接收脱壳原料，应选择身份与市场状态匹配的 Tiangong 脱壳花生流。
 
+原始记录基准　每 kg 预处理花生产出，随后再归一化到参考流。
+
 - 选定流：花生 `19b26342-ff22-426f-bac3-74cd48cae179`
 - 流属性/单位：Mass / kg
 - 数量规则：计量接收净质量，并分别记录拒收批次、杂质和期初/期末库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理花生产出，随后再归一化到参考流
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`codex-cxs-210-1999`; `fao-rural-oilseed-quality-1995`
@@ -112,13 +116,15 @@ sync_with: pcr.en-US.md
 
 将清理、脱壳、干燥、破碎、轧片和调质所用电力、燃料、蒸汽/热和水分别记录为场址与地理特定产品流。
 
+原始记录基准　每 kg 预处理花生产出。
+
 - 选定流：选择适用于场址的 Tiangong 公用工程流；不规定脱离地理语境的公用工程 UUID
 - 流属性/单位：流特定能量、质量或体积属性 / 计量单位
 - 数量规则：归属于预处理的计量用量或经发票核对的数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理花生产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
 - 来源：`fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -135,13 +141,15 @@ sync_with: pcr.en-US.md
 
 记录送往压榨或溶剂萃取的含油物料实测内部转移量。其作为内部中间物，不规定外部 Tiangong 产品流 UUID。
 
+原始记录基准　每 kg 预处理花生产出。
+
 - 选定流：预处理花生，声明路线和含水状态（内部中间物）
 - 流属性/单位：Mass / kg
 - 数量规则：计量转移质量并声明含水基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理花生产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -150,13 +158,15 @@ sync_with: pcr.en-US.md
 
 仅在存在有记录的接收方和有益用途时将花生壳记录为产品输出；否则使用下方废物流行。
 
+原始记录基准　每 kg 预处理花生产出。
+
 - 选定流：选择与有记录用途匹配的 Tiangong 花生壳产品流
 - 流属性/单位：Mass / kg
 - 数量规则：计量发出质量，与废弃花生壳质量互斥
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理花生产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`
@@ -167,13 +177,15 @@ sync_with: pcr.en-US.md
 
 记录送往废物处理且未作为产品记录的花生壳、石块、受损花生仁、除尘固体和拒收物料。
 
+原始记录基准　每 kg 预处理花生产出。
+
 - 选定流：选择与物理材料和处理路线匹配的废物流
 - 流属性/单位：Mass / kg
 - 数量规则：称重或核对得到的废物发出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 预处理花生产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -190,13 +202,15 @@ sync_with: pcr.en-US.md
 
 记录进入每次压榨的内部转移实测值，避免重复计算再循环压榨饼。
 
+原始记录基准　每 kg 压榨粗油。
+
 - 选定流：预处理花生，声明路线和含水状态（内部中间物）
 - 流属性/单位：Mass / kg
 - 数量规则：进入压榨操作的净投料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 压榨粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`
@@ -205,13 +219,15 @@ sync_with: pcr.en-US.md
 
 将电力、驱动燃料和直接热或蒸汽分别记录为场址特定流。
 
+原始记录基准　每 kg 压榨粗油。
+
 - 选定流：选择适用于场址的 Tiangong 公用工程流
 - 流属性/单位：流特定能量或质量属性 / 计量单位
 - 数量规则：归属于压榨的计量或发票核对消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 压榨粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
 - 来源：`fao-groundnut-postharvest-2002`
@@ -228,13 +244,15 @@ sync_with: pcr.en-US.md
 
 记录在任何精炼操作之前送往澄清的粗油。
 
+原始记录基准　每 kg 压榨粗油。
+
 - 选定流：粗花生油 `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - 流属性/单位：Mass / kg
 - 数量规则：计量转移质量，并调整内部回油和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 压榨粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`
@@ -243,13 +261,15 @@ sync_with: pcr.en-US.md
 
 记录机械压榨固体共产品及其含水率、残油状态、去向和对所声明用途的适用性。
 
+原始记录基准　每 kg 压榨粗油。
+
 - 选定流：花生压榨饼粕 `51d899e2-0ace-4f0b-8db9-b1ebf0533eac`
 - 流属性/单位：Mass / kg
 - 数量规则：计量发出或内部转移质量，并计入库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 压榨粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`; `fao-leap-animal-feeds-2016`
@@ -262,13 +282,15 @@ sync_with: pcr.en-US.md
 
 按实际接收环境区室和控制装置记录实测或场址建模的颗粒物排放。
 
+原始记录基准　每 kg 压榨粗油。
+
 - 选定流：选择与粒径和接收环境区室匹配的 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：采用场址测量或有记录的场址排放计算；不得将无关油料默认值当作花生实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 压榨粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -283,13 +305,15 @@ sync_with: pcr.en-US.md
 
 记录进入萃取器的实际含油物料，并区分预处理花生与先前压榨过的饼。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：与所声明路线匹配的预处理花生或花生压榨饼
 - 流属性/单位：Mass / kg
 - 数量规则：萃取器净投料，排除内部再循环
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`; `us-epa-ap42-9-11-1-1995`
@@ -298,13 +322,15 @@ sync_with: pcr.en-US.md
 
 记录进入场址平衡的外购或外部供应己烷净量；内部回收己烷不得再次作为外部输入。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：己烷 `7e175110-5d8a-419e-8dee-2649554084e7`
 - 流属性/单位：Mass / kg
 - 数量规则：采购量加期初库存减期末库存，并调整转移量以及产品或废物中有记录的溶剂含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -313,13 +339,15 @@ sync_with: pcr.en-US.md
 
 分别记录萃取、蒸馏、汽提、脱溶、干燥、冷却与溶剂回收所用电力、蒸汽/热、冷却水和其他公用工程。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：选择适用于场址的 Tiangong 公用工程流
 - 流属性/单位：流特定属性 / 计量单位
 - 数量规则：归属于溶剂路线的计量或发票核对数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -336,13 +364,15 @@ sync_with: pcr.en-US.md
 
 记录完成脱溶并送往澄清的粗油。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：粗花生油 `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - 流属性/单位：Mass / kg
 - 数量规则：汽提后计量转移质量，并调整回流和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -351,13 +381,15 @@ sync_with: pcr.en-US.md
 
 仅在有记录的有益用途且满足相应用途质量要求时将脱溶粕记录为产品。应选择经核验的 Tiangong 花生粕流；本 PCR 当前不规定 UUID。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：溶剂萃取花生粕，声明饲料或其他去向
 - 流属性/单位：Mass / kg
 - 数量规则：计量发出或内部转移质量，并记录含水率和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
 - 来源：`fao-groundnut-postharvest-2002`; `fao-leap-animal-feeds-2016`
@@ -368,13 +400,15 @@ sync_with: pcr.en-US.md
 
 按物理身份和处理路线记录废弃粕、污泥、废吸附剂和受污染残余物。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：选择与材料和处理路线匹配的 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：称量发出废物，并计入有记录的溶剂含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -385,13 +419,15 @@ sync_with: pcr.en-US.md
 
 采用经核对的场址溶剂平衡并按实际接收环境区室记录己烷净排放。下列 UUID 仅适用于非城市空气或高架源；场址条件不同时应选择其他 Tiangong 区室。
 
+原始记录基准　每 kg 溶剂萃取粗油。
+
 - 选定流：己烷 `fe0acd60-3ddc-11dd-a692-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：分别核算产品、废水与废物中的溶剂后计算空气净损失；有经核验直接监测时以其替代
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 溶剂萃取粗油
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`us-epa-ap42-9-11-1-1995`
@@ -411,7 +447,7 @@ sync_with: pcr.en-US.md
 - 数量规则：从萃取到澄清的计量转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗花生油净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_balance`
@@ -426,7 +462,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于澄清、储存和装运的计量或采购核对数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗花生油净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utilities`
@@ -444,12 +480,14 @@ sync_with: pcr.en-US.md
 
 记录物理澄清后、任何精炼步骤之前的可销售粗花生油。
 
+产出计量　根据采集的合格净产出归一化后恰为 1 kg。
+
 - 选定流：粗花生油 `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - 流属性/单位：Mass / kg
-- 数量规则：根据采集的合格净产出归一化后恰为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：工厂门口 1 kg 粗花生油净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance`
@@ -466,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除有记录内部回油后的称量废物发出量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 粗花生油净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_emissions`
@@ -490,10 +528,10 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | 所有启用过程 | 原料、中间物、油、饼/粕、花生壳、产品、剔除物与库存 | 地磅、校准秤、罐计量、发运与库存记录 | timestamp; batch_id; material_id; route; gross_mass; tare_mass; net_mass; moisture; opening_stock; closing_stock; destination | 将批次/班次记录核对到月度与年度总量；保留内部转移标识 | kg; % moisture | 每批或每班；报告期边界盘点库存 | 完整代表性报告期，通常至少连续 12 个月 | 生产所声明产出的全部前景产线和储罐 | 汇总外部输入/输出；抵消匹配内部转移；调整库存变化；按 `calc_reference_normalization` 归一化 | 校准证书；签字过磅单；罐容表；盘点核对；拒收批次记录 |
-| `cp_utilities` | 所有启用过程 | 电力、燃料、蒸汽/热、水和耗材 | 仪表、分表、发票、采购与运行小时记录 | meter_id; start_reading; end_reading; invoice_quantity; fuel_type; steam_condition; process_assignment; allocation_key | 优先使用分表；与场址发票总量核对并记录工程分配 | kWh; MJ; kg; m3 | 持续/每班/月度，视数据可得性 | 与产品产出相同期间 | 范围内全部前景设备 | 直接归属计量值；仅用有记录驱动因子分配剩余共用公用工程 | 仪表校准；发票；燃料证书；核对差异 |
-| `cp_solvent_balance` | `p_solvent_extraction` | 己烷投入、回收、库存、产品/废物含量与排放 | 采购、罐库存、回收计量、实验室、废水、废物和监测记录 | opening_stock; purchases; closing_stock; recovered_reused; product_residual; wastewater_loss; waste_loss; monitored_air_release; transfers | 在报告期执行一套封闭溶剂平衡并调查不明差异 | kg | 日/班次记录汇总到月度与年度 | 与溶剂路线油产出相同期间 | 全部溶剂处理、萃取、回收、储存与排气系统 | 应用 `calc_hexane_balance`；内部回收溶剂不得计作新外部输入 | 罐体校准；采购发票；实验室方法；监测报告；签字废物联单 |
-| `cp_waste_emissions` | 所有启用过程 | 废物、废水、颗粒物、VOC 和其他排放 | 过磅单、联单、排放流量计、烟囱/无组织监测及有记录排放计算 | material_or_substance; quantity; compartment; particle_size; treatment; control_device; method; uncertainty | 按物理身份与接收环境区室记录；保留计算参数和控制状态 | kg; m3 | 每次发运或监测活动；汇总到报告期 | 代表正常与异常运行状态 | 所有前景排放点和废物路线 | 汇总实测值；仅在未测期间使用有记录场址计算 | 实验室资质；方法引用；监测校准；联单；控制装置日志 |
+| `cp_material_balance` | 所有启用过程 | 原料、中间物、油、饼/粕、花生壳、产品、剔除物与库存 | 地磅、校准秤、罐计量、发运与库存记录 | timestamp; batch_id; material_id; route; gross_mass; tare_mass; net_mass; moisture; opening_stock; closing_stock; destination | 将批次/班次记录核对到月度与年度总量；保留内部转移标识。汇总外部输入/输出；抵消匹配内部转移；调整库存变化；按 `calc_reference_normalization` 归一化 | kg; % moisture | 每批或每班；报告期边界盘点库存 | 完整代表性报告期，通常至少连续 12 个月 | 生产所声明产出的全部前景产线和储罐 | 每 1 kg 参考流 | 校准证书；签字过磅单；罐容表；盘点核对；拒收批次记录 |
+| `cp_utilities` | 所有启用过程 | 电力、燃料、蒸汽/热、水和耗材 | 仪表、分表、发票、采购与运行小时记录 | meter_id; start_reading; end_reading; invoice_quantity; fuel_type; steam_condition; process_assignment; allocation_key | 优先使用分表；与场址发票总量核对并记录工程分配。直接归属计量值；仅用有记录驱动因子分配剩余共用公用工程 | kWh; MJ; kg; m3 | 持续/每班/月度，视数据可得性 | 与产品产出相同期间 | 范围内全部前景设备 | 每 1 kg 参考流 | 仪表校准；发票；燃料证书；核对差异 |
+| `cp_solvent_balance` | `p_solvent_extraction` | 己烷投入、回收、库存、产品/废物含量与排放 | 采购、罐库存、回收计量、实验室、废水、废物和监测记录 | opening_stock; purchases; closing_stock; recovered_reused; product_residual; wastewater_loss; waste_loss; monitored_air_release; transfers | 在报告期执行一套封闭溶剂平衡并调查不明差异。应用 `calc_hexane_balance`；内部回收溶剂不得计作新外部输入 | kg | 日/班次记录汇总到月度与年度 | 与溶剂路线油产出相同期间 | 全部溶剂处理、萃取、回收、储存与排气系统 | 每 1 kg 参考流 | 罐体校准；采购发票；实验室方法；监测报告；签字废物联单 |
+| `cp_waste_emissions` | 所有启用过程 | 废物、废水、颗粒物、VOC 和其他排放 | 过磅单、联单、排放流量计、烟囱/无组织监测及有记录排放计算 | material_or_substance; quantity; compartment; particle_size; treatment; control_device; method; uncertainty | 按物理身份与接收环境区室记录；保留计算参数和控制状态。汇总实测值；仅在未测期间使用有记录场址计算 | kg; m3 | 每次发运或监测活动；汇总到报告期 | 代表正常与异常运行状态 | 所有前景排放点和废物路线 | 每 1 kg 参考流 | 实验室资质；方法引用；监测校准；联单；控制装置日志 |
 | `cp_route_quality` | `p_receiving_preparation`; 萃取过程 | 原料状态、萃取路线、油/饼质量与运行状态 | 接收检验、实验室、批次表和控制系统记录 | botanical_identity; in_shell_or_shelled; moisture; mould_or_aflatoxin_control; press_type; press_passes; conditioning_time; conditioning_temperature; solvent_identity; meal_desolventized; oil_solids; intended_grade | 对代表性批次取样并记录每个生产活动的路线设置 | %, °C, min, categorical | 每批/活动并定期实验室检测 | 与清单相同期间 | 所有原料批次和启用萃取路线 | 适用时报告分布与产量加权平均；不得以基准值替代记录 | 取样计划；实验室方法；分析证书；控制系统日志 |
 
 ### 计算规则
@@ -504,6 +542,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 每个启用过程及整个前景系统 | 不平衡量 = 总质量输入 - 总质量输出 - 有记录排放 - 期末库存增加 + 期初库存增加；报告绝对值和百分比 | 一致含水基准的湿质量记录；排放；库存变化 | 质量平衡结果与不明差异 |  |
 | `calc_hexane_balance` | 溶剂路线 | 外部己烷净输入 = 采购量 + 期初库存 - 期末库存 - 有记录净转移；与空气、废水、废物和产品/粕残留溶剂核对 | 溶剂采购、库存、回收、产品/废物含量和监测记录 | 每 kg 粗油的己烷净输入及分环境区室排放 | `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | 共同萃取负荷 | factor_i = 共产品 i 的经济价值 / 全部有益共产品经济价值之和；数据允许时另算干物质质量与总能量敏感性因子 | 共产品数量、含水率、价格、平均期间、总能量 | 分配因子与敏感性情景 | `fao-leap-animal-feeds-2016` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

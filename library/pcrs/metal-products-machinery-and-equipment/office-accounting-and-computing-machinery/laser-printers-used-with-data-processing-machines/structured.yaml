@@ -14,7 +14,7 @@ functional_unit:
   how_much: "Declared manufacturing unit: 1 kg net printer product; disclose model-specific kg per device"
   how_well: "Declared resolution, monochrome/colour capability, media size, duplex function and print speed; pass model acceptance test"
   how_long_or_cycle: "One manufacturing cycle through factory release; service lifetime and page volume are not assumed"
-  reference_flow_link: "Row printer; multiply per-kg inventory by measured kg/device for one device; mass equivalence is not functional equivalence"
+  reference_flow_link: "printer"
 system_boundary:
   rules:
     - rule_id: boundary_factory
@@ -111,7 +111,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -129,7 +129,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -147,7 +147,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -165,7 +165,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -183,7 +183,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -203,7 +203,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -221,7 +221,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -237,11 +237,11 @@ process_inventory:
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
           description: "Meter assembly, test and packing electricity including attributable idle and retest energy; convert kWh to MJ. Inclusion condition: All configurations"
           amount:
-            expression: "Meter assembly, test and packing electricity including attributable idle and retest energy; convert kWh to MJ."
+            expression: "3.6 MJ/kWh × metered assembly, testing and packing electricity (kWh), including attributable idle time and retests, divided by accepted net printer mass (kg)."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -263,11 +263,11 @@ process_inventory:
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
           description: "Accepted net product mass divided by the same accepted net mass is 1 kg reference output; retain measured kg/device. Inclusion condition: All accepted products"
           amount:
-            expression: "Accepted net product mass divided by the same accepted net mass is 1 kg reference output; retain measured kg/device."
+            expression: "1 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -286,7 +286,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -304,7 +304,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per 1 kg accepted net printer product"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -330,36 +330,36 @@ dataset_production:
       flow_role: "component inputs and product output"
       record_type: "BOM and scales"
       raw_fields: "part number; configuration; received/issued/returned stock; component mass; accepted counts; net product mass; starter fill"
-      collection_method: "Trace serial/BOM revisions to calibrated weighing and stock movements"
+      collection_method: "Trace serial/BOM revisions to calibrated weighing and stock movements. Net withdrawals divided by accepted net product kg; avoid nested BOM overlap"
       unit: "kg; item"
       frequency: "Each lot and BOM revision"
       temporal_coverage: "One disclosed representative production year, or justified shorter full campaign"
       site_scope: "Declared factory and supplier modules"
-      aggregation_rule: "Net withdrawals divided by accepted net product kg; avoid nested BOM overlap"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "BOM; calibration; stock reconciliation"
     - protocol_id: cp_factory
       process_id: "assembly_test_pack"
       flow_role: "electricity and test paper"
       record_type: "meter and test log"
       raw_fields: "kWh start/end; machine time and power; idle periods; test sheets; area; grammage; configuration; retests"
-      collection_method: "Submeter line and test station; record warm-up and retest cycles; weigh paper"
+      collection_method: "Submeter line and test station; record warm-up and retest cycles; weigh paper. Sum actual attributable consumption then divide by accepted net kg"
       unit: "kWh; h; W; kg"
       frequency: "Each shift and test campaign"
       temporal_coverage: "Same period as cp_bom"
       site_scope: "Assembly and test stations"
-      aggregation_rule: "Sum actual attributable consumption then divide by accepted net kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; power-time reconciliation; test settings"
     - protocol_id: cp_waste
       process_id: "assembly_test_pack"
       flow_role: "paper and rejected printer waste"
       record_type: "weighbridge and waste manifests"
       raw_fields: "stream identity; mass; toner content; stock change; recovered/reworked status; receiver and treatment route"
-      collection_method: "Weigh segregated streams and reconcile disposal documents"
+      collection_method: "Weigh segregated streams and reconcile disposal documents. Mass leaving factory divided by accepted net product kg; exclude internal rework transfer"
       unit: "kg"
       frequency: "Each dispatch and monthly reconciliation"
       temporal_coverage: "Same period as cp_bom"
       site_scope: "Factory waste exit"
-      aggregation_rule: "Mass leaving factory divided by accepted net product kg; exclude internal rework transfer"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Waste tickets; receiver records; inventory balance"
   calculation_rules:
     - id: normalize
@@ -438,19 +438,19 @@ data_sources:
     used_for: "BOM and teardown evidence, separate hardware and consumables accounting; case-specific results are not defaults"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:6dfa52c95e1380a7c20518df0739105f9755504e737347bcadd8b00006e5aa41"
+  source_sha256: "sha256:e77956305ccf60623deb68dedbedafb7bc52bb993969cd1e0f6dbe74474d4b0a"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4394"
+    - unit_id: "normative_4439"
       family: "system_boundary"
       span:
         start:
-          offset: 4394
-          line: 57
+          offset: 4439
+          line: 59
           column: 1
         end:
-          offset: 6446
-          line: 76
+          offset: 6491
+          line: 78
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_factory | foreground route | Include incoming component supply burdens, inbound freight links, assembly electricity, factory testing, packing and treatment links for factory waste. Exclude downstream distribution, customer paper, replacement consumables and use electricity from this manufacturing result; disclose these exclusions. | `lexmark-m5163-lca-2024` |\n| boundary_components | purchased modules | Define the print engine as one purchased electromechanical assembly. Record its included chassis, drive, fuser, optical unit and wiring on a supplier BOM. Separately supplied housing, controller, power supply and cartridge must not also be included in the engine dataset. Add individually identified extra components and packaging when the actual BOM requires them. | `epa-imaging-equipment-v3-2-2021` |\n| boundary_emissions | direct emissions | Screen factory measurements for ozone or other individual releases during tests and add each actual substance separately when present. Do not represent electricity upstream emissions as direct factory emissions or interpret absent measurements as zero. |  |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased subassemblies at the receiving gate, with supplier manufacturing and freight links |\n| starting_condition_role | Foreground assembly starting point, not a burden-free cut-off |\n| product_classification_scope | CPC 3.0: 45264 |\n| recursive_input_rule | A purchased complete laser printer is a same-category input with its own upstream dataset, never a print-engine proxy. A rework loop is internal and must not repeat original manufacturing burdens. |\n| upstream_dataset_requirement | Compatible supplier product state, included components, geography, technology and reference property; disclose unresolved links |\n| disclosure | Report site operations, outsourced steps, configuration coverage, excluded life stages and missing data |\n\n"
       headings:
@@ -469,12 +469,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4394
-              line: 57
+              offset: 4439
+              line: 59
               column: 1
             end:
-              offset: 4415
-              line: 57
+              offset: 4460
+              line: 59
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -489,16 +489,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_16651"
+    - unit_id: "normative_16478"
       family: "allocation"
       span:
         start:
-          offset: 16651
-          line: 275
+          offset: 16478
+          line: 277
           column: 1
         end:
-          offset: 17459
-          line: 282
+          offset: 17286
+          line: 284
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_factory | shared assembly line | Use line submetering and configuration-specific withdrawals first. For inseparable shared electricity, allocate using logged equipment time multiplied by measured operating power and reconcile shares to the meter total under cp_factory. Disclose the driver and sensitivity; device mass alone is not an energy driver. |  |\n| allocation_rejects | rework and waste | Charge actual reject and rework burdens to accepted production. Retain waste treatment burdens without speculative avoided-virgin-material credits. Record any saleable co-product separately and justify a specific allocation rule before using the dataset. | `lexmark-m5163-lca-2024` |\n\n"
       headings:
@@ -517,12 +517,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 16651
-              line: 275
+              offset: 16478
+              line: 277
               column: 1
             end:
-              offset: 16691
-              line: 275
+              offset: 16518
+              line: 277
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -537,16 +537,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21168"
+    - unit_id: "normative_21070"
       family: "validation"
       span:
         start:
-          offset: 21168
-          line: 308
+          offset: 21070
+          line: 310
           column: 1
         end:
-          offset: 22075
-          line: 316
+          offset: 21977
+          line: 318
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_reference | reference product | Require all reference qualifiers, positive accepted output and a measured net count-to-mass conversion. Reject multifunction or non-laser technology under this identity. | `un-cpc-3-0-structure-2025` |\n| validate_inventory | inventory | Every included exchange needs an amount, unit, protocol evidence and consistent denominator. Check conditional applicability, BOM coverage, mass residuals and electricity allocation reconciliation. Unresolved flow or supplier identity must remain explicit. |  |\n| validate_claim | dataset claim | A manufacturing result must not claim lifetime printing-service equivalence. A cradle-to-gate claim requires complete supplier and treatment links; omitted actual exchanges make completeness inconclusive. | `lexmark-m5163-lca-2024` |\n\n"
       headings:
@@ -565,12 +565,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21168
-              line: 308
+              offset: 21070
+              line: 310
               column: 1
             end:
-              offset: 21190
-              line: 308
+              offset: 21092
+              line: 310
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -589,155 +589,155 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory"
       identity_kind: "explicit"
-      unit_id: "normative_4394"
+      unit_id: "normative_4439"
       source_span:
         start:
-          offset: 4488
-          line: 61
+          offset: 4533
+          line: 63
           column: 1
         end:
-          offset: 4860
-          line: 61
+          offset: 4905
+          line: 63
           column: 373
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_components"
       identity_kind: "explicit"
-      unit_id: "normative_4394"
+      unit_id: "normative_4439"
       source_span:
         start:
-          offset: 4861
-          line: 62
+          offset: 4906
+          line: 64
           column: 1
         end:
-          offset: 5308
-          line: 62
+          offset: 5353
+          line: 64
           column: 448
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_emissions"
       identity_kind: "explicit"
-      unit_id: "normative_4394"
+      unit_id: "normative_4439"
       source_span:
         start:
-          offset: 5309
-          line: 63
+          offset: 5354
+          line: 65
           column: 1
         end:
-          offset: 5608
-          line: 63
+          offset: 5653
+          line: 65
           column: 300
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_factory"
       identity_kind: "explicit"
-      unit_id: "normative_16651"
+      unit_id: "normative_16478"
       source_span:
         start:
-          offset: 16764
-          line: 279
+          offset: 16591
+          line: 281
           column: 1
         end:
-          offset: 17131
-          line: 279
+          offset: 16958
+          line: 281
           column: 368
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_16651"
+      unit_id: "normative_16478"
       source_span:
         start:
-          offset: 17132
-          line: 280
+          offset: 16959
+          line: 282
           column: 1
         end:
-          offset: 17457
-          line: 280
+          offset: 17284
+          line: 282
           column: 326
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference"
       identity_kind: "explicit"
-      unit_id: "normative_21168"
+      unit_id: "normative_21070"
       source_span:
         start:
-          offset: 21263
-          line: 312
+          offset: 21165
+          line: 314
           column: 1
         end:
-          offset: 21507
-          line: 312
+          offset: 21409
+          line: 314
           column: 245
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_21168"
+      unit_id: "normative_21070"
       source_span:
         start:
-          offset: 21508
-          line: 313
+          offset: 21410
+          line: 315
           column: 1
         end:
-          offset: 21804
-          line: 313
+          offset: 21706
+          line: 315
           column: 297
     - pointer: "/validation_rules/2"
       rule_id: "validate_claim"
       identity_kind: "explicit"
-      unit_id: "normative_21168"
+      unit_id: "normative_21070"
       source_span:
         start:
-          offset: 21805
-          line: 314
+          offset: 21707
+          line: 316
           column: 1
         end:
-          offset: 22073
-          line: 314
+          offset: 21975
+          line: 316
           column: 269
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4394"
+      unit_id: "normative_4439"
       source_span:
         start:
-          offset: 4394
-          line: 57
+          offset: 4439
+          line: 59
           column: 1
         end:
-          offset: 4415
-          line: 57
+          offset: 4460
+          line: 59
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4394"
+      unit_id: "normative_4439"
       source_span:
         start:
-          offset: 5636
-          line: 67
+          offset: 5681
+          line: 69
           column: 1
         end:
-          offset: 6444
-          line: 74
+          offset: 6489
+          line: 76
           column: 121
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_16651"
+      unit_id: "normative_16478"
       source_span:
         start:
-          offset: 16651
-          line: 275
+          offset: 16478
+          line: 277
           column: 1
         end:
-          offset: 16691
-          line: 275
+          offset: 16518
+          line: 277
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21168"
+      unit_id: "normative_21070"
       source_span:
         start:
-          offset: 21168
-          line: 308
+          offset: 21070
+          line: 310
           column: 1
         end:
-          offset: 21190
-          line: 308
+          offset: 21092
+          line: 310
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -746,5 +746,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:6dfa52c95e1380a7c20518df0739105f9755504e737347bcadd8b00006e5aa41"
-  generated_content_sha256: "sha256:b5141b22a136d20eb9e0c9e1009fbc1e205096f5e5f64cf0e616789c10ef2724"
+    sha256: "sha256:e77956305ccf60623deb68dedbedafb7bc52bb993969cd1e0f6dbe74474d4b0a"
+  generated_content_sha256: "sha256:001300802a118bfb82f65f5fd22a6f88f395ed49bd331ddf545c4678cd81d950"

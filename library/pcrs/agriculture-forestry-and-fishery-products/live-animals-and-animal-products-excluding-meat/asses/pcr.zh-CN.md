@@ -33,15 +33,15 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 活重 |
 | How well | 声明年龄组、性别、品种或类型、预期用途、健康状态、活重测量基础和生产系统 |
 | How long or cycle | 从声明起始条件到转移门的一个动物饲养周期；纳入繁育群负荷时单独声明群体维持期 |
-| reference_flow_link | 见下方参考数量和产品流 |
+| reference_flow_link | `marketable_live_ass_at_farm_gate` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| Reference unit | kg live weight |
+| Reference unit | kg |
 | Required qualifiers | age class; sex; breed or type; intended use; live-weight measurement method; production system; health or certification status; geography and declared gate; transport inclusion status |
 
 构建前景数据包时，`Required qualifiers` 中列出的项目必须在数据集元数据、过程说明、参考流注释、产品描述或等效数据包字段中声明。缺少这些必需限定信息会使该数据包的参考流定义不完整。
@@ -103,13 +103,14 @@ sync_with: pcr.en-US.md
 ###### 声明繁育群或购买补栏动物（`declared_breeding_herd_or_purchased_stock_entry`）
 
 声明繁育群、幼驴或购买补栏动物作为前景包的活体动物起始条件记录。
+原始计量基准 — 每个进入前景系统的动物批次或群体
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - 流属性/单位：Mass / kg live weight
 - 数量规则：系统进入时的实测活重和头数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个进入前景系统的动物批次或群体
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_entry_records`
@@ -125,13 +126,14 @@ sync_with: pcr.en-US.md
 ###### 繁育基础的外购饲料和牧草（`purchased_feed_and_forage_for_breeding_basis`）
 
 用于维持繁育或补栏动物、并在分配到可销售动物之前发生的饲料和牧草，应按饲料类型和水分基础记录。
+原始计量基准 — 每个群体维持期或分配到的 kg 活重输出
 
 - 选定流：Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - 流属性/单位：Mass / kg dry matter and kg as-fed
 - 数量规则：实测外购或自产饲料质量，必要时换算为干物质
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个群体维持期或分配到的 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_and_forage_records`
@@ -154,13 +156,14 @@ sync_with: pcr.en-US.md
 ###### 放牧或舍饲土地占用（`grazing_or_housing_land_occupation`）
 
 当放牧面积、运动场面积、舍饲面积或饲养场占用被纳入前景范围时，记录土地占用。
+原始计量基准 — 每个群体维持期或动物批次
 
 - 选定流：Select applicable land occupation elementary flow
 - 流属性/单位：Area-time / ha a or m2 a
 - 数量规则：实测面积和占用时长
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个群体维持期或动物批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：作物周期（`crop_cycle`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_land_and_housing_records`
@@ -172,13 +175,14 @@ sync_with: pcr.en-US.md
 ###### 进入育成的活驴群（`live_ass_stock_entering_rearing`）
 
 进入育成的活驴群作为补栏进入和繁育基础过程的产品输出记录。
+原始计量基准 — stock entry process output
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - 流属性/单位：Mass / kg live weight
 - 数量规则：转入育成或饲养过程时的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：stock entry process output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_stock_entry_records`
@@ -188,13 +192,14 @@ sync_with: pcr.en-US.md
 ###### 补栏阶段非商品死亡或淘汰（`non_marketable_mortality_or_cull_from_stock_entry`）
 
 补栏分配前发生的死亡或非商品淘汰动物，应记录质量和去向。
+原始计量基准 — 每个动物批次
 
 - 选定流：Select applicable animal mortality, carcass, or biological waste flow
 - 流属性/单位：Mass / kg
 - 数量规则：实测或估算活重或胴体质量，以及处置路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个动物批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_and_cull_records`
@@ -220,13 +225,14 @@ sync_with: pcr.en-US.md
 ###### 育成用活驴群（`live_ass_stock_for_rearing`）
 
 育成用活驴群是来自繁育、购买或补栏进入记录的动物输入。
+原始计量基准 — 每个动物批次
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - 流属性/单位：Mass / kg live weight
 - 数量规则：进入育成期的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个动物批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_weight_records`
@@ -234,13 +240,14 @@ sync_with: pcr.en-US.md
 ###### 育成期消耗的饲料和牧草（`feed_and_forage_consumed_during_rearing`）
 
 在记录允许时，应分别记录饲料、牧草、作物秸秆、放牧采食估算、精料、矿物补充料和外购饲料。
+原始计量基准 — 每 kg 活重输出或 animal-day
 
 - 选定流：Assorted Feed `cb2b142b-0ed1-4d6f-9283-cfef94451a75`
 - 流属性/单位：Mass / kg dry matter and kg as-fed
 - 数量规则：按动物类别记录的实测饲料领用、放牧估算或饲料平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活重输出或 animal-day
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_feed_and_forage_records`
@@ -257,13 +264,14 @@ sync_with: pcr.en-US.md
 ###### 饮水和饲养用水（`drinking_and_husbandry_water`）
 
 用于饮水、清洁、降温和动物处理的水，应尽可能按水源和用途记录。
+原始计量基准 — 每 kg 活重输出或 animal-day
 
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass or volume / kg, L, or m3
 - 数量规则：实测水表、罐装水、井泵记录，或按动物类别估算的饮水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活重输出或 animal-day
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -279,13 +287,14 @@ sync_with: pcr.en-US.md
 ###### 垫料和舍饲材料（`bedding_and_housing_materials`）
 
 垫料、铺料、消毒剂和舍饲消耗品在跨越前景边界时记录。
+原始计量基准 — 每 animal-day 或 kg 活重输出
 
 - 选定流：Select applicable bedding or housing material flow
 - 流属性/单位：Mass / kg
 - 数量规则：实测外购或自产垫料质量，以及垫料更换频率
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 animal-day 或 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bedding_and_housing_records`
@@ -293,13 +302,14 @@ sync_with: pcr.en-US.md
 ###### 兽医和动物健康投入（`veterinary_and_animal_health_inputs`）
 
 当兽医产品、疫苗、药品、消毒剂、耳标和标识材料对研究目标和范围有实质影响时记录。
+原始计量基准 — 每个动物批次或 kg 活重输出
 
 - 选定流：Select applicable veterinary, medicine, disinfectant, or identification material flow
 - 流属性/单位：Mass, volume, or number of items
 - 数量规则：按动物批次记录的实测产品量、剂量或件数
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个动物批次或 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_veterinary_and_health_records`
@@ -307,13 +317,14 @@ sync_with: pcr.en-US.md
 ###### 饲养农场能源（`farm_energy_for_husbandry`）
 
 用于抽水、照明、舍饲、饲料处理、粪污移动、称重和场内运输的电力和燃料按能源载体记录。
+原始计量基准 — 每个动物批次或 kg 活重输出
 
 - 选定流：Electricity `f872677d-2f66-428a-a94e-f0fba61231df`; Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816` where used
 - 流属性/单位：Net calorific value / MJ or kWh
 - 数量规则：实测电表、燃料发票、设备日志或分配到动物类别的能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个动物批次或 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -335,13 +346,14 @@ sync_with: pcr.en-US.md
 ###### 动物生产取水（`water_withdrawal_for_animal_production`）
 
 当数据包报告基本水流时，取水量从饮水和饲养用水记录计算。
+原始计量基准 — 每 kg 活重输出
 
 - 选定流：water `419682fe-60fb-4b43-be89-bf2824b51104`
 - 流属性/单位：Mass / kg
 - 数量规则：由水源和数量记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_records`
@@ -360,14 +372,18 @@ sync_with: pcr.en-US.md
 
 ###### 农场门商品活驴（`marketable_live_ass_at_farm_gate`）
 
+
+声明数量仅适用于第 8 节 `calc_route_output` 选定的交接点。
+
+交接点计量依据为声明门的实测活重。
 农场门商品活驴是参考产品输出。
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- 流属性/单位：Mass / kg live weight
-- 数量规则：声明门的实测活重
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：PCR reference output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_weight_records`
@@ -386,13 +402,14 @@ sync_with: pcr.en-US.md
 ###### 死亡和非商品淘汰（`mortality_and_non_marketable_culls`）
 
 死亡和非商品淘汰应记录质量、可用时的原因类别和去向。
+原始计量基准 — 每 kg 活重输出
 
 - 选定流：Select applicable animal mortality, carcass, or biological waste flow
 - 流属性/单位：Mass / kg
 - 数量规则：按事件和处置路线记录的实测或估算质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mortality_and_cull_records`
@@ -410,13 +427,14 @@ sync_with: pcr.en-US.md
 ###### 农场能源化石二氧化碳（`fossil_carbon_dioxide_from_farm_energy`）
 
 农场能源化石二氧化碳根据燃料和电力记录以及声明排放因子计算。
+原始计量基准 — per fuel inventory
 
 - 选定流：carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：能源数量乘以声明燃料或电力排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：per fuel inventory
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -438,13 +456,14 @@ sync_with: pcr.en-US.md
 ###### 进入管理的粪便、尿液和垫料（`manure_urine_and_bedding_entering_management`）
 
 粪便、尿液、垫料和排泄物从舍饲、运动场、储存、放牧沉积或收集系统进入声明管理路线时进行跟踪。
+原始计量基准 — 每个动物批次或 kg 活重输出
 
 - 选定流：Fecal fertilizer `e7f0099e-ecb6-48b5-a683-c0da022022b4`
 - 流属性/单位：Mass / kg wet mass, kg dry matter, kg volatile solids, and kg N where applicable
 - 数量规则：实测粪污质量、垫料质量、粪污储存记录，或按动物类别计算排泄量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个动物批次或 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -473,13 +492,14 @@ sync_with: pcr.en-US.md
 ###### 商品粪肥或养分共产品（`marketable_manure_or_nutrient_coproduct`）
 
 只有当粪污、堆肥或养分产品被出售、转移或作为活体动物参考流之外的共产品有意使用时，才作为产品输出。
+原始计量基准 — 每个粪肥产品输出和 kg 活重输出
 
 - 选定流：Fecal fertilizer `e7f0099e-ecb6-48b5-a683-c0da022022b4`
 - 流属性/单位：Mass / kg and kg N where applicable
 - 数量规则：作为商品或转移时的实测粪肥产品质量和养分含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个粪肥产品输出和 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -497,13 +517,14 @@ sync_with: pcr.en-US.md
 ###### 送往处理或处置的粪污（`manure_sent_to_treatment_or_disposal`）
 
 当不主张共产品信用时，送往处理或处置的粪污、污染垫料和死畜残余物为废物输出。
+原始计量基准 — 每 kg 活重输出
 
 - 选定流：Select applicable manure, bedding, or biological waste flow
 - 流属性/单位：Mass / kg
 - 数量规则：按管理路线记录的实测废物质量和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -521,13 +542,14 @@ sync_with: pcr.en-US.md
 ###### 肠道甲烷到空气（`enteric_methane_to_air`）
 
 肠道甲烷使用声明的 IPCC tier 或经审查的区域方法，针对非反刍马属动物计算。
+原始计量基准 — 每 animal-year 或 kg 活重输出
 
 - 选定流：methane (biogenic) `fe0acd60-3ddc-11dd-a8ea-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：按动物群体、动物类别、活重、采食量和声明 IPCC 或区域排放因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 animal-year 或 kg 活重输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_live_weight_records`
@@ -544,13 +566,14 @@ sync_with: pcr.en-US.md
 ###### 粪污甲烷到空气（`manure_methane_to_air`）
 
 粪污甲烷根据粪污管理系统、气候、挥发性固体、储存或沉积路线计算。
+原始计量基准 — 每个粪污管理路线
 
 - 选定流：methane (biogenic) `fe0acd60-3ddc-11dd-a8ea-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：按挥发性固体和声明粪污管理甲烷方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个粪污管理路线
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -567,13 +590,14 @@ sync_with: pcr.en-US.md
 ###### 粪污氧化亚氮到空气（`manure_nitrous_oxide_to_air`）
 
 粪污氧化亚氮根据氮排泄量、粪污管理系统以及直接或间接 N2O 方法计算。
+原始计量基准 — 每个粪污管理路线或 N 输入
 
 - 选定流：nitrous oxide, emissions to air unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：按粪污氮和声明的直接或间接 N2O 方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个粪污管理路线或 N 输入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：氮输入（`n_input`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -590,13 +614,14 @@ sync_with: pcr.en-US.md
 ###### 粪污氨挥发（`ammonia_volatilization_from_manure`）
 
 范围内的舍饲、储存、农场控制田间施用和放牧沉积应计算或记录氨挥发。
+原始计量基准 — 每个粪污管理路线或 N 输入
 
 - 选定流：ammonia, emissions to air unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：按粪污氮、管理路线、气候或储存条件以及声明 NH3 方法计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个粪污管理路线或 N 输入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：氮输入（`n_input`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_manure_and_excreta_records`
@@ -611,13 +636,14 @@ sync_with: pcr.en-US.md
 ###### 进入农场门处理的活驴（`live_ass_entering_farm_gate_handling`）
 
 当售前暂养、检疫、分拣、装载或交付位于声明门以内时，记录进入这些活动的活体动物。
+原始计量基准 — handling process input
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
 - 流属性/单位：Mass / kg live weight
 - 数量规则：进入处理或交付期的实测活重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：handling process input
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_weight_records`
@@ -625,13 +651,14 @@ sync_with: pcr.en-US.md
 ###### 处理能源和交付运输（`handling_energy_and_delivery_transport`）
 
 当声明门包括超出正常农场门转移的处理或交付时，记录电力、燃料、装载设备和路线特定运输服务。
+原始计量基准 — 每交付 kg 活重
 
 - 选定流：Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`; electricity or transport service selected from route records
 - 流属性/单位：Net calorific value or transport service / MJ, kWh, or tonne-km
 - 数量规则：实测燃料、电力、承运人发票或路线特定运输服务
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每交付 kg 活重
+- 归一化基准：每 1 kg 参考流
 - 基准类型：运输服务（`transport_service`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_gate_handling_and_transport_records`
@@ -659,13 +686,14 @@ sync_with: pcr.en-US.md
 ###### 声明转移活驴（`declared_transferred_live_ass`）
 
 声明转移活驴是在声明门的活体动物输出。
+按声明转移门的实测活重计量。
 
 - 选定流：Asses `40fd68b3-1ea0-4828-8532-f64140fc3ea3`
-- 流属性/单位：Mass / kg live weight
-- 数量规则：声明转移门的实测活重
+- 流属性/单位：Mass / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：PCR reference output
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_live_weight_records`
@@ -679,13 +707,14 @@ sync_with: pcr.en-US.md
 ###### 处理和交付能源化石二氧化碳（`fossil_carbon_dioxide_from_handling_and_delivery_energy`）
 
 处理和交付能源化石二氧化碳根据燃料和能源记录计算。
+原始计量基准 — 每个交付或处理能源清单
 
 - 选定流：carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：能源或运输燃料数量乘以声明排放因子
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每个交付或处理能源清单
+- 归一化基准：每 1 kg 参考流
 - 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_gate_handling_and_transport_records`
@@ -715,17 +744,17 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_stock_entry_records | stock_entry_and_breeding_basis | declared breeding herd or purchased stock entry | animal receiving, birth, purchase, or herd inventory record | animal or lot id; source; age class; sex; breed or type; intended use; live weight; acquisition or birth date; health status; upstream burden treatment | scale record, veterinary certificate, herd book, purchase invoice, or birth record | head and kg live weight | per birth, purchase, transfer, or inventory period | rearing cycle or herd maintenance period | declared herd, farm, or lot | 按动物类别汇总活重，并在纳入繁育基础负荷时分配到活重输出 | scale calibration, herd book, animal movement record, purchase invoice, health certificate |
-| cp_live_weight_records | rearing_and_husbandry; farm_gate_handling_and_delivery | live ass weight and output | weighing, sale, dispatch, or animal movement record | animal or lot id; age class; sex; breed or type; weighing date; live weight; gate; buyer or destination; health status | calibrated scale, weigh tape with conversion, sale ticket, or animal movement record | kg live weight and head | per weighing, sale, or dispatch event | rearing cycle and delivery period | animal lot, farm, and transfer gate | 汇总声明门活重，并与进入、出生、购买、死亡和销售记录核对 | scale calibration, sale ticket, movement certificate, dispatch note |
-| cp_feed_and_forage_records | stock_entry_and_breeding_basis; rearing_and_husbandry | feed and forage | feed purchase, grazing, feed issue, or feed balance record | feed type; source; dry matter or as-fed basis; quantity; moisture; animal class; feeding period | invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record | kg as-fed and kg dry matter | daily, batch, month, or feeding period | rearing cycle or herd maintenance period | farm, pasture, housing unit, or animal class | 必要时换算为干物质；按 animal-days、活重或有文件支持的日粮组分配 | invoice, feed analysis, inventory reconciliation, pasture record |
-| cp_water_records | rearing_and_husbandry | drinking and husbandry water | water meter, tank fill, pump, well, or use estimate record | source; volume; period; animal class; use type; allocation method | meter reading, pump log, water invoice, tank record, or documented estimate | L, m3, or kg | daily, month, batch, or reporting period | rearing cycle | water source, housing unit, pasture, or animal lot | 按水源汇总并在需要时换算为 kg；按 animal-days 或活重分配 | meter calibration, pump log, water invoice, documented estimate |
-| cp_bedding_and_housing_records | rearing_and_husbandry | bedding and housing materials | bedding purchase, issue, or replacement record | material type; quantity; moisture where relevant; replacement frequency; housing unit; fate | invoice, stock issue log, housing operation record, or bedding balance | kg | per delivery, replacement, or reporting period | rearing cycle | housing unit or animal lot | 汇总垫料输入，并在相关时分配到粪污或废物路线 | invoice, inventory log, housing record |
-| cp_veterinary_and_health_records | rearing_and_husbandry | veterinary and animal health inputs | treatment, vaccine, medicine, disinfectant, or identification record | product; active ingredient if applicable; dose; item count; treated animals; date; reason | veterinary log, invoice, product label, treatment certificate, or farm health record | kg, L, dose, item, or product-specific unit | per treatment event or reporting period | rearing cycle | animal lot or farm | 按动物批次汇总产品数量，并在有实质影响时归一化到活重输出 | veterinary record, invoice, treatment log, product label |
-| cp_energy_records | rearing_and_husbandry | farm energy | electricity, fuel, equipment, or service energy record | carrier; quantity; meter or invoice id; operation; period; allocation method | utility bill, meter reading, fuel invoice, equipment log, or telematics | kWh, MJ, L, or kg fuel | month, batch, or operation | rearing cycle | farm, housing unit, pump, feed system, or manure system | 换算为 MJ 或 kWh，并按有文件支持的基础分配到活驴生产 | invoice, meter record, fuel log, equipment record |
-| cp_manure_and_excreta_records | manure_and_excreta_management | manure, urine, bedding, and excreta | manure collection, storage, grazing, field application, transfer, or treatment record | animal class; manure-management system; mass or volume; dry matter; volatile solids; N content where available; storage duration; climate or temperature; fate | scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket | kg wet mass, kg dry matter, kg VS, kg N, m3 | daily, batch, storage cycle, application event, or reporting period | rearing cycle and manure storage period | housing, yard, pasture, storage, field, or transfer point | 核对粪污生成、储存、处理、沉积、转移、出售或处置；按声明方法计算排放 | manure analysis, storage log, transfer ticket, application record, IPCC or EMEP method documentation |
-| cp_mortality_and_cull_records | stock_entry_and_breeding_basis; rearing_and_husbandry | mortality and non-marketable culls | animal death, cull, disposal, or rendering record | animal id or lot; date; age class; estimated live weight or carcass mass; cause category when available; fate | farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record | head and kg | per event or reporting period | rearing cycle | farm or animal lot | 按去向汇总死亡和淘汰质量并归一化到活重输出 | veterinary note, disposal ticket, mortality log |
-| cp_land_and_housing_records | stock_entry_and_breeding_basis; rearing_and_husbandry | land occupation and housing area | pasture, yard, housing, or GIS area record | area; duration; animal class; stocking period; housing or grazing system | GIS record, pasture map, farm record, housing plan, or stocking log | ha a, m2 a, ha, or m2 | season, month, or rearing cycle | rearing cycle | pasture, yard, housing unit, or farm | 面积乘以占用时长，并按 animal-days 或活重分配 | GIS file, farm map, stocking log |
-| cp_gate_handling_and_transport_records | farm_gate_handling_and_delivery | handling and delivery | pre-sale holding, loading, quarantine, carrier, or transport record | gate; holding duration; live weight; route; distance; vehicle; fuel; electricity; carrier invoice; tonne-km | dispatch note, carrier invoice, route log, fuel log, or meter record | kg live weight, km, tonne-km, L fuel, kWh, MJ | per shipment or handling period | delivery period | declared gate, holding area, and delivery route | 将处理和路线特定能源归一化到交付 kg 活重 | dispatch record, carrier invoice, route record, fuel or energy record |
+| cp_stock_entry_records | stock_entry_and_breeding_basis | declared breeding herd or purchased stock entry | animal receiving, birth, purchase, or herd inventory record | animal or lot id; source; age class; sex; breed or type; intended use; live weight; acquisition or birth date; health status; upstream burden treatment | scale record, veterinary certificate, herd book, purchase invoice, or birth record。按动物类别汇总活重，并在纳入繁育基础负荷时分配到活重输出 | head and kg live weight | per birth, purchase, transfer, or inventory period | rearing cycle or herd maintenance period | declared herd, farm, or lot | 每 1 kg 参考流 | scale calibration, herd book, animal movement record, purchase invoice, health certificate |
+| cp_live_weight_records | rearing_and_husbandry; farm_gate_handling_and_delivery | live ass weight and output | weighing, sale, dispatch, or animal movement record | animal or lot id; age class; sex; breed or type; weighing date; live weight; gate; buyer or destination; health status | calibrated scale, weigh tape with conversion, sale ticket, or animal movement record。汇总声明门活重，并与进入、出生、购买、死亡和销售记录核对 | kg live weight and head | per weighing, sale, or dispatch event | rearing cycle and delivery period | animal lot, farm, and transfer gate | 每 1 kg 参考流 | scale calibration, sale ticket, movement certificate, dispatch note |
+| cp_feed_and_forage_records | stock_entry_and_breeding_basis; rearing_and_husbandry | feed and forage | feed purchase, grazing, feed issue, or feed balance record | feed type; source; dry matter or as-fed basis; quantity; moisture; animal class; feeding period | invoice, feed issue log, pasture allocation record, feed inventory, or nutrition record。必要时换算为干物质；按 animal-days、活重或有文件支持的日粮组分配 | kg as-fed and kg dry matter | daily, batch, month, or feeding period | rearing cycle or herd maintenance period | farm, pasture, housing unit, or animal class | 每 1 kg 参考流 | invoice, feed analysis, inventory reconciliation, pasture record |
+| cp_water_records | rearing_and_husbandry | drinking and husbandry water | water meter, tank fill, pump, well, or use estimate record | source; volume; period; animal class; use type; allocation method | meter reading, pump log, water invoice, tank record, or documented estimate。按水源汇总并在需要时换算为 kg；按 animal-days 或活重分配 | L, m3, or kg | daily, month, batch, or reporting period | rearing cycle | water source, housing unit, pasture, or animal lot | 每 1 kg 参考流 | meter calibration, pump log, water invoice, documented estimate |
+| cp_bedding_and_housing_records | rearing_and_husbandry | bedding and housing materials | bedding purchase, issue, or replacement record | material type; quantity; moisture where relevant; replacement frequency; housing unit; fate | invoice, stock issue log, housing operation record, or bedding balance。汇总垫料输入，并在相关时分配到粪污或废物路线 | kg | per delivery, replacement, or reporting period | rearing cycle | housing unit or animal lot | 每 1 kg 参考流 | invoice, inventory log, housing record |
+| cp_veterinary_and_health_records | rearing_and_husbandry | veterinary and animal health inputs | treatment, vaccine, medicine, disinfectant, or identification record | product; active ingredient if applicable; dose; item count; treated animals; date; reason | veterinary log, invoice, product label, treatment certificate, or farm health record。按动物批次汇总产品数量，并在有实质影响时归一化到活重输出 | kg, L, dose, item, or product-specific unit | per treatment event or reporting period | rearing cycle | animal lot or farm | 每 1 kg 参考流 | veterinary record, invoice, treatment log, product label |
+| cp_energy_records | rearing_and_husbandry | farm energy | electricity, fuel, equipment, or service energy record | carrier; quantity; meter or invoice id; operation; period; allocation method | utility bill, meter reading, fuel invoice, equipment log, or telematics。换算为 MJ 或 kWh，并按有文件支持的基础分配到活驴生产 | kWh, MJ, L, or kg fuel | month, batch, or operation | rearing cycle | farm, housing unit, pump, feed system, or manure system | 每 1 kg 参考流 | invoice, meter record, fuel log, equipment record |
+| cp_manure_and_excreta_records | manure_and_excreta_management | manure, urine, bedding, and excreta | manure collection, storage, grazing, field application, transfer, or treatment record | animal class; manure-management system; mass or volume; dry matter; volatile solids; N content where available; storage duration; climate or temperature; fate | scale, storage volume estimate, manure analysis, farm log, grazing record, or transfer ticket。核对粪污生成、储存、处理、沉积、转移、出售或处置；按声明方法计算排放 | kg wet mass, kg dry matter, kg VS, kg N, m3 | daily, batch, storage cycle, application event, or reporting period | rearing cycle and manure storage period | housing, yard, pasture, storage, field, or transfer point | 每 1 kg 参考流 | manure analysis, storage log, transfer ticket, application record, IPCC or EMEP method documentation |
+| cp_mortality_and_cull_records | stock_entry_and_breeding_basis; rearing_and_husbandry | mortality and non-marketable culls | animal death, cull, disposal, or rendering record | animal id or lot; date; age class; estimated live weight or carcass mass; cause category when available; fate | farm mortality log, veterinary record, disposal ticket, rendering receipt, or burial/compost record。按去向汇总死亡和淘汰质量并归一化到活重输出 | head and kg | per event or reporting period | rearing cycle | farm or animal lot | 每 1 kg 参考流 | veterinary note, disposal ticket, mortality log |
+| cp_land_and_housing_records | stock_entry_and_breeding_basis; rearing_and_husbandry | land occupation and housing area | pasture, yard, housing, or GIS area record | area; duration; animal class; stocking period; housing or grazing system | GIS record, pasture map, farm record, housing plan, or stocking log。面积乘以占用时长，并按 animal-days 或活重分配 | ha a, m2 a, ha, or m2 | season, month, or rearing cycle | rearing cycle | pasture, yard, housing unit, or farm | 每 1 kg 参考流 | GIS file, farm map, stocking log |
+| cp_gate_handling_and_transport_records | farm_gate_handling_and_delivery | handling and delivery | pre-sale holding, loading, quarantine, carrier, or transport record | gate; holding duration; live weight; route; distance; vehicle; fuel; electricity; carrier invoice; tonne-km | dispatch note, carrier invoice, route log, fuel log, or meter record。将处理和路线特定能源归一化到交付 kg 活重 | kg live weight, km, tonne-km, L fuel, kWh, MJ | per shipment or handling period | delivery period | declared gate, holding area, and delivery route | 每 1 kg 参考流 | dispatch record, carrier invoice, route record, fuel or energy record |
 
 ### 计算规则
 
@@ -739,6 +768,7 @@ sync_with: pcr.en-US.md
 | calculate_manure_nh3 | manure ammonia | 使用粪污氮、舍饲、储存、田间施用、放牧沉积以及所需气候或管理数据，应用声明 EMEP/EEA 或区域氨方法 | cp_manure_and_excreta_records | kg NH3 per reference output | `emep-eea-2023-manure-management` |
 | calculate_energy_co2 | farm energy fossil CO2 | 能源或燃料数量乘以声明排放因子，并归一化到活重输出 | cp_energy_records; cp_gate_handling_and_transport_records | kg fossil CO2 per reference output |  |
 | allocate_breeding_basis | breeding herd burdens | 当繁育群在范围内时，使用有文件支持的群体输出基础将繁育群维持负荷分配到商品活驴输出 | cp_stock_entry_records; cp_feed_and_forage_records; cp_live_weight_records | breeding-basis burden per kg live-weight output |  |
+| `calc_route_output` | 参考数量与路线选择 | 农场门放行取 marketable_live_ass_at_farm_gate。含场内交接处理或交付时取交接点的 declared_transferred_live_ass，并核对两端实测活重。声明数量仅在选定交接点计一次。上游内部转移按实际数量计，未发生的工序不计。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

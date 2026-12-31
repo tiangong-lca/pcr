@@ -39,7 +39,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 套装网络软件 `3e8b6cb5-99b4-4ba2-a970-f1e9052f9ad7` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：依据计量或供应商记录的 kWh 及有文件记录的资源时间分配，计算可归属于发行版本的电量，再换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_development_release_electricity`
@@ -114,7 +114,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：依据计量或供应商记录及有文件记录的包装批次分配键，计算可归属于批次的电量，再换算为 MJ
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_carrier_packaging_electricity`
@@ -129,7 +129,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：计量或根据供应商记录取得所声明包装批次中已安装光盘的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出；仅当所声明载体路线不使用光盘时为零
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_components`
@@ -144,7 +144,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：计量或根据供应商记录取得所声明包装批次中已安装纸盒的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出；仅当不存在纸盒时为零
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_components`
@@ -159,7 +159,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：计量或根据供应商记录取得所声明包装批次中已安装印刷纸质内页的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出；仅当不存在印刷纸质内页时为零
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_components`
@@ -174,7 +174,7 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 - 数量规则：计量或根据供应商记录取得所声明包装批次中已安装完工聚丙烯盒的净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 套装网络软件输出；仅当不存在聚丙烯光盘盒时为零
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_physical_package_components`
@@ -196,12 +196,14 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 
 该流表示出版商发货口处可供市场销售的已发布套装网络软件。其毛重和包装组成必须采用与已安装组件记录相同的批次和称量口径。
 
+产出计量　根据实测批次毛重归一化得到的恰好 1 kg 参考输出。
+
 - 选定流：套装网络软件 `3e8b6cb5-99b4-4ba2-a970-f1e9052f9ad7`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据实测批次毛重归一化得到的恰好 1 kg 参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：出版商发货口处 1 kg 套装网络软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_finished_package_mass`
@@ -226,13 +228,15 @@ CPC 正式纳入说明确定了网络软件功能。CPC 3.0 将电子系统软�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_release_electricity` | `packaged_network_software_production` | 开发、构建、测试、扫描、存储、监测和母版制作用电 | 电表、供应商、调度器和遥测记录 | release_id; job_id; infrastructure_id; geography; start_time; end_time; metered_kWh; provider_kWh; reserved_compute; reserved_memory; reserved_storage; allocation_numerator; allocation_denominator; PUE_or_overhead_method | 优先按可获得的最细组件和时间粒度取得真实电表或供应商数据；将遥测与账单或电表总量核对并记录模型化缺口 | kWh | 按作业或计量间隔，汇总至发行版本 | 完整的声明发行周期；无法取得更细记录时，年度数据为最低时间粒度 | 对发行版本有显著贡献的全部自有、托管、云和合同基础设施 | 以有文件记录且边界一致的资源时间比率分配能耗，按发行版本求和，纳入设施开销并换算为 MJ | 电表标识；供应商导出；作业日志；遥测留存；分配工作表；地理和因子溯源；完整性核对 |
-| `cp_carrier_packaging_electricity` | `packaged_network_software_production` | 载体写入和包装组装用电 | 电表、设备、批次和发票记录 | batch_id; facility; meter_id; start_time; end_time; meter_start; meter_end; purchased_kWh; packages_produced; gross_batch_mass_kg; rejects; allocation_key | 有专用电表时直接读取；否则将设备或设施记录与所声明包装批次核对 | kWh | 按生产批次或电表间隔 | 对参考期输出有贡献的所有载体写入和包装组装运行 | 所有载体写入或销售包装组装设施 | 扣除有文件记录的非生产负荷，按实测批次质量或件数分配共享能耗，汇总 kWh，按输出 kg 归一化并换算为 MJ | 电表校准；发票；设备日志；批次记录；与设施总量的核对 |
-| `cp_physical_package_components` | `packaged_network_software_production` | 已刻录载体及每项已安装包装组件 | 供应商规格、采购、批次领用、件数和称量记录 | component_row_id; supplier; part_number; batch_id; material; finished_article_state; unit_mass_kg; count_installed; total_mass_kg; recycled_content; printing_or_coating; rejects; carrier_type | 称量有代表性的完工组件或采用经核实的供应商质量数据，再按所命名原子组件核对领用、安装和不合格数量 | kg | 按供应商批次和包装批次 | 参考期输出中安装的所有组件批次 | 所有声明的载体和包装供应商及组装场址 | 按 row_id 和批次汇总已安装质量，从已安装投入中排除不合格品，并归一化至 1 kg 完工套装 | 校准秤记录；供应商规格；采购记录；批次追踪；组件照片或物料清单；核对记录 |
+| `cp_development_release_electricity` | `packaged_network_software_production` | 开发、构建、测试、扫描、存储、监测和母版制作用电 | 电表、供应商、调度器和遥测记录 | release_id; job_id; infrastructure_id; geography; start_time; end_time; metered_kWh; provider_kWh; reserved_compute; reserved_memory; reserved_storage; allocation_numerator; allocation_denominator; PUE_or_overhead_method | 优先按可获得的最细组件和时间粒度取得真实电表或供应商数据；将遥测与账单或电表总量核对并记录模型化缺口。以有文件记录且边界一致的资源时间比率分配能耗，按发行版本求和，纳入设施开销并换算为 MJ | kWh | 按作业或计量间隔，汇总至发行版本 | 完整的声明发行周期；无法取得更细记录时，年度数据为最低时间粒度 | 对发行版本有显著贡献的全部自有、托管、云和合同基础设施 | 每 1 kg 参考流 | 电表标识；供应商导出；作业日志；遥测留存；分配工作表；地理和因子溯源；完整性核对 |
+| `cp_carrier_packaging_electricity` | `packaged_network_software_production` | 载体写入和包装组装用电 | 电表、设备、批次和发票记录 | batch_id; facility; meter_id; start_time; end_time; meter_start; meter_end; purchased_kWh; packages_produced; gross_batch_mass_kg; rejects; allocation_key | 有专用电表时直接读取；否则将设备或设施记录与所声明包装批次核对。扣除有文件记录的非生产负荷，按实测批次质量或件数分配共享能耗，汇总 kWh，按输出 kg 归一化并换算为 MJ | kWh | 按生产批次或电表间隔 | 对参考期输出有贡献的所有载体写入和包装组装运行 | 所有载体写入或销售包装组装设施 | 每 1 kg 参考流 | 电表校准；发票；设备日志；批次记录；与设施总量的核对 |
+| `cp_physical_package_components` | `packaged_network_software_production` | 已刻录载体及每项已安装包装组件 | 供应商规格、采购、批次领用、件数和称量记录 | component_row_id; supplier; part_number; batch_id; material; finished_article_state; unit_mass_kg; count_installed; total_mass_kg; recycled_content; printing_or_coating; rejects; carrier_type | 称量有代表性的完工组件或采用经核实的供应商质量数据，再按所命名原子组件核对领用、安装和不合格数量。按 row_id 和批次汇总已安装质量，从已安装投入中排除不合格品，并归一化至 1 kg 完工套装 | kg | 按供应商批次和包装批次 | 参考期输出中安装的所有组件批次 | 所有声明的载体和包装供应商及组装场址 | 每 1 kg 参考流 | 校准秤记录；供应商规格；采购记录；批次追踪；组件照片或物料清单；核对记录 |
 | `cp_finished_package_mass` | `packaged_network_software_production` | 完工套装网络软件 | 批次生产、件数和毛重记录 | release_id; edition; version; batch_id; package_configuration; sample_count; sample_gross_mass_kg; total_packages; total_gross_mass_kg; dispatch_gate; weighing_date | 用校准秤称量包含全部组件的完整销售套装，并核对样品与批次总量 | kg | 按包装配置和批次 | 参考期内每个批次 | 每个出版商或合同包装发货场址 | 汇总批次毛重，与已安装组件核对，并将所有清单行归一化至恰好 1 kg 输出 | 校准记录；批次放行记录；包装物料清单；抽样方案；签署的质量平衡核对 |
 
 ### 计算规则

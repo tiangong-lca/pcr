@@ -35,11 +35,11 @@ Every process inventory card is one atomic exchange. Conditional materials, tech
 | How much | 1 kg accepted net finished footwear mass. |
 | How well | Meets the declared model specification for subtype, size, construction, sole-binding interface where relevant, closure, flex or stiffness, materials, and quality acceptance. |
 | How long or cycle | One completed production output event; use-stage lifetime is outside this gate-to-gate reference. |
-| reference_flow_link | The functional unit is realized by the verified CPC 29410 product flow normalized to 1 kg accepted output. |
+| reference_flow_link | `accepted_reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Ski-boots, snowboard boots and cross-country ski footwear `6e39a9ed-f49c-4ddc-8869-7d4c47551bbf` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Every process inventory card is one atomic exchange. Conditional materials, tech
 | Required qualifiers | footwear subtype; intended ski discipline; pair or single-article reporting convention; reference size and size mix; net finished mass; shell and cuff material; upper and liner construction; outsole and midsole system; closure and buckle system; adhesive and solvent route; component-moulding and cooling route; facility and country; production period; accepted quantity; sale-packaging inclusion |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by the verified CPC 29410 product flow normalized to 1 kg accepted output.
 
 ## 4. Measurement and Unit Rules
 
@@ -101,13 +103,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record Thermoplastic polyurethane granulate as one separate exchange when the declared route moulds a thermoplastic polyurethane shell, cuff, or structural part. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Thermoplastic polyurethane granulate
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued mass from batch issue, return, receipt, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -116,13 +120,15 @@ Record Thermoplastic polyurethane granulate as one separate exchange when the de
 
 Record Ethylene-vinyl acetate foam sheet as one separate exchange when the declared liner, padding, or midsole route uses EVA foam sheet. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Ethylene-vinyl acetate foam sheet
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued sheet mass from batch material and stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -131,13 +137,15 @@ Record Ethylene-vinyl acetate foam sheet as one separate exchange when the decla
 
 Record Polyester woven fabric as one separate exchange when the snowboard-boot or cross-country-ski footwear upper or liner uses woven polyester. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Polyester woven fabric
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued fabric mass from roll issue, return, and stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -146,13 +154,15 @@ Record Polyester woven fabric as one separate exchange when the snowboard-boot o
 
 Record Finished bovine leather as one separate exchange when the declared footwear upper or reinforcement uses finished bovine leather. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Finished bovine leather
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued leather mass from hide or sheet issue, return, and stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -161,13 +171,15 @@ Record Finished bovine leather as one separate exchange when the declared footwe
 
 Record Electricity as one separate exchange when moulding, cutting, skiving, milling, pressing, or local extraction equipment uses electricity. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or calculated allocation from a component-area submeter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_component_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -176,13 +188,15 @@ Record Electricity as one separate exchange when moulding, cutting, skiving, mil
 
 Record Purchased steam as one separate exchange when purchased steam supplies heat to an in-scope forming or conditioning operation. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Supplier-metered steam mass converted using documented pressure and enthalpy
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_component_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -191,13 +205,15 @@ Record Purchased steam as one separate exchange when purchased steam supplies he
 
 Record Hot water as one separate exchange when hot water crosses the component-process boundary as a supplied heat-transfer medium. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Hot water
 - Flow property / unit: Mass / kg
 - Amount rule: Metered hot-water mass with supply and return temperatures retained
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -206,13 +222,15 @@ Record Hot water as one separate exchange when hot water crosses the component-p
 
 Record Natural gas as one separate exchange when an on-site heater or oven combusts natural gas for moulding or conditioning. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas use allocated from the documented heater or production-area meter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_component_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -221,13 +239,15 @@ Record Natural gas as one separate exchange when an on-site heater or oven combu
 
 Record 1,1,1,2-Tetrafluoroethane as one separate exchange when component cooling equipment uses R134a and receives refrigerant during the reporting period. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass / kg
 - Amount rule: Measured maintenance recharge assigned to the component cooling equipment and reporting period
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -244,13 +264,15 @@ Record 1,1,1,2-Tetrafluoroethane as one separate exchange when component cooling
 
 Record Moulded thermoplastic polyurethane ski-boot shell component as one accepted product transfer when a hard-shell ski-boot route produces accepted shell or cuff components. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Moulded thermoplastic polyurethane ski-boot shell component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass of moulded shell components
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -259,13 +281,15 @@ Record Moulded thermoplastic polyurethane ski-boot shell component as one accept
 
 Record Cut ethylene-vinyl acetate foam liner component as one accepted product transfer when EVA foam is cut for a liner, tongue, padding, or midsole component. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Cut ethylene-vinyl acetate foam liner component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass of cut EVA foam liner components
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -274,13 +298,15 @@ Record Cut ethylene-vinyl acetate foam liner component as one accepted product t
 
 Record Cut polyester woven footwear upper panel as one accepted product transfer when woven polyester is cut into footwear upper or liner panels. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Cut polyester woven footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass of cut polyester upper panels
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -289,13 +315,15 @@ Record Cut polyester woven footwear upper panel as one accepted product transfer
 
 Record Cut bovine-leather footwear upper panel as one accepted product transfer when finished bovine leather is cut into upper or reinforcement panels. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Cut bovine-leather footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass of cut leather upper panels
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -306,13 +334,15 @@ Record Cut bovine-leather footwear upper panel as one accepted product transfer 
 
 Record Thermoplastic polyurethane moulding scrap separately when TPU moulding generates material leaving the process as waste. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Thermoplastic polyurethane moulding scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed sprue, runner, purge, and rejected-part mass not internally returned to the same batch
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -321,13 +351,15 @@ Record Thermoplastic polyurethane moulding scrap separately when TPU moulding ge
 
 Record Ethylene-vinyl acetate foam cutting offcut separately when EVA foam cutting produces segregated offcuts. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Ethylene-vinyl acetate foam cutting offcut
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed EVA foam offcut mass from cutting records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -336,13 +368,15 @@ Record Ethylene-vinyl acetate foam cutting offcut separately when EVA foam cutti
 
 Record Polyester woven fabric cutting offcut separately when polyester panel cutting produces segregated textile offcuts. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Polyester woven fabric cutting offcut
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed polyester fabric offcut mass from cutting records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -351,13 +385,15 @@ Record Polyester woven fabric cutting offcut separately when polyester panel cut
 
 Record Finished bovine-leather cutting offcut separately when leather cutting produces segregated offcuts. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Finished bovine-leather cutting offcut
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed bovine-leather offcut mass from cutting records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_component_material_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -368,13 +404,15 @@ Record Finished bovine-leather cutting offcut separately when leather cutting pr
 
 Record Carbon dioxide, fossil, to air only when natural gas is combusted inside this process boundary and a verified emission record exists. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Process-attributed mass from monitoring or a verified facility emissions ledger
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_direct_emissions_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -383,13 +421,15 @@ Record Carbon dioxide, fossil, to air only when natural gas is combusted inside 
 
 Record Nitrogen oxides to air only when on-site component heating has pollutant-specific monitoring or permit data. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Process-attributed mass from monitoring or a verified facility emissions ledger
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_direct_emissions_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -398,13 +438,15 @@ Record Nitrogen oxides to air only when on-site component heating has pollutant-
 
 Record 1,1,1,2-Tetrafluoroethane to air only when R134a equipment has measured recharge, recovery, opening charge, and closing charge records. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted component output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Verified refrigerant mass balance for the affected equipment and reporting period
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted component output
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_refrigerant_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -419,13 +461,15 @@ Record 1,1,1,2-Tetrafluoroethane to air only when R134a equipment has measured r
 
 Record Cut ethylene-vinyl acetate foam liner component as one separate exchange when the declared construction uses a cut EVA liner, tongue, or padding component. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Cut ethylene-vinyl acetate foam liner component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass received by upper and liner fabrication
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -434,13 +478,15 @@ Record Cut ethylene-vinyl acetate foam liner component as one separate exchange 
 
 Record Cut polyester woven footwear upper panel as one separate exchange when the declared upper or liner uses cut polyester panels. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Cut polyester woven footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass received by upper and liner fabrication
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -449,13 +495,15 @@ Record Cut polyester woven footwear upper panel as one separate exchange when th
 
 Record Cut bovine-leather footwear upper panel as one separate exchange when the declared upper or reinforcement uses cut bovine-leather panels. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Cut bovine-leather footwear upper panel
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass received by upper and liner fabrication
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -464,13 +512,15 @@ Record Cut bovine-leather footwear upper panel as one separate exchange when the
 
 Record Polyester sewing thread as one separate exchange when polyester thread is used for the declared stitching construction. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued thread mass from cone issue, return, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -479,13 +529,15 @@ Record Polyester sewing thread as one separate exchange when polyester thread is
 
 Record Polyester woven webbing as one separate exchange when polyester webbing forms a closure, pull loop, strap, or reinforcement. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Polyester woven webbing
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued webbing mass from roll issue, return, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -494,13 +546,15 @@ Record Polyester woven webbing as one separate exchange when polyester webbing f
 
 Record Stainless steel footwear eyelet as one separate exchange when the declared closure system uses stainless steel eyelets. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Stainless steel footwear eyelet
 - Flow property / unit: Mass / kg
 - Amount rule: Issued eyelet count multiplied by measured or supplier-specified unit mass, less returns
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -509,13 +563,15 @@ Record Stainless steel footwear eyelet as one separate exchange when the declare
 
 Record Polyurethane footwear adhesive as one separate exchange when the upper or liner route uses polyurethane adhesive. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued adhesive mass from container issue, return, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -524,13 +580,15 @@ Record Polyurethane footwear adhesive as one separate exchange when the upper or
 
 Record Ethyl acetate as one separate exchange when ethyl acetate is documented as a process solvent or cleaning chemical. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Ethyl acetate
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued ethyl-acetate mass from container issue, return, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -539,13 +597,15 @@ Record Ethyl acetate as one separate exchange when ethyl acetate is documented a
 
 Record Electricity as one separate exchange when sewing, skiving, eyelet setting, adhesive application, ventilation, or handling uses electricity. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or calculated allocation from an upper-line submeter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_upper_liner_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -562,13 +622,15 @@ Record Electricity as one separate exchange when sewing, skiving, eyelet setting
 
 Record Prepared ski-footwear upper and liner assembly as one accepted product transfer when the upper and liner pass the declared in-process quality gate. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Prepared ski-footwear upper and liner assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass to final assembly
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -579,13 +641,15 @@ Record Prepared ski-footwear upper and liner assembly as one accepted product tr
 
 Record Waste polyester sewing thread separately when thread waste leaves the upper-line process. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Waste polyester sewing thread
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed thread ends, damaged thread, and unrecoverable cone residue
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -594,13 +658,15 @@ Record Waste polyester sewing thread separately when thread waste leaves the upp
 
 Record Polyester woven webbing offcut separately when closure-webbing cutting produces segregated offcuts. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Polyester woven webbing offcut
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed webbing cut-end and rejected-piece mass
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -609,13 +675,15 @@ Record Polyester woven webbing offcut separately when closure-webbing cutting pr
 
 Record Stainless steel footwear eyelet scrap separately when damaged or surplus eyelets leave the process as segregated metal scrap. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Stainless steel footwear eyelet scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Rejected eyelet count multiplied by unit mass or directly weighed scrap mass
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -624,13 +692,15 @@ Record Stainless steel footwear eyelet scrap separately when damaged or surplus 
 
 Record Waste polyurethane footwear adhesive separately when polyurethane adhesive residue leaves the upper-line boundary. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Waste polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed unused, expired, spilled, or cured adhesive transferred to waste management
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -639,13 +709,15 @@ Record Waste polyurethane footwear adhesive separately when polyurethane adhesiv
 
 Record Ethyl-acetate-contaminated cleaning wipe separately when ethyl-acetate cleaning generates solvent-bearing solid waste. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Ethyl-acetate-contaminated cleaning wipe
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed contaminated wipes transferred from the process to waste storage
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -654,13 +726,15 @@ Record Ethyl-acetate-contaminated cleaning wipe separately when ethyl-acetate cl
 
 Record Rejected ski-footwear upper and liner assembly separately when a rejected upper or liner leaves work in progress. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Rejected ski-footwear upper and liner assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed rejected assembly mass not returned for rework
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_upper_liner_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -671,13 +745,15 @@ Record Rejected ski-footwear upper and liner assembly separately when a rejected
 
 Record Ethyl acetate to air only when the facility has monitoring or a verified ethyl-acetate mass balance. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted upper-and-liner assembly.
+
 - Selected flow: Ethyl acetate to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or verified solvent-balance loss attributed to the upper-line batch
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted upper-and-liner assembly
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_direct_emissions_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -692,13 +768,15 @@ Record Ethyl acetate to air only when the facility has monitoring or a verified 
 
 Record Prepared ski-footwear upper and liner assembly as one separate exchange when the accepted upper-and-liner assembly enters stockfitting or final assembly. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Prepared ski-footwear upper and liner assembly
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass received by final assembly
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -707,13 +785,15 @@ Record Prepared ski-footwear upper and liner assembly as one separate exchange w
 
 Record Moulded thermoplastic polyurethane ski-boot shell component as one separate exchange when a hard-shell ski-boot route uses moulded TPU shell or cuff components. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Moulded thermoplastic polyurethane ski-boot shell component
 - Flow property / unit: Mass / kg
 - Amount rule: Measured shell and cuff component mass received by final assembly
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -722,13 +802,15 @@ Record Moulded thermoplastic polyurethane ski-boot shell component as one separa
 
 Record Synthetic rubber ski-footwear outsole as one separate exchange when the declared footwear uses a synthetic-rubber outsole. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Synthetic rubber ski-footwear outsole
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued outsole mass from count and unit-mass or direct weighment records
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -737,13 +819,15 @@ Record Synthetic rubber ski-footwear outsole as one separate exchange when the d
 
 Record Ethylene-vinyl acetate ski-footwear midsole component as one separate exchange when the declared construction uses an EVA midsole component. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Ethylene-vinyl acetate ski-footwear midsole component
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued midsole mass from count and unit-mass or direct weighment records
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -752,13 +836,15 @@ Record Ethylene-vinyl acetate ski-footwear midsole component as one separate exc
 
 Record Stainless steel ski-boot buckle as one separate exchange when the declared closure system uses a stainless steel buckle. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Stainless steel ski-boot buckle
 - Flow property / unit: Mass / kg
 - Amount rule: Issued buckle count multiplied by measured or supplier-specified unit mass, less returns
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -767,13 +853,15 @@ Record Stainless steel ski-boot buckle as one separate exchange when the declare
 
 Record Polyurethane footwear adhesive as one separate exchange when stockfitting or final assembly uses polyurethane adhesive. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Net issued adhesive mass from container issue, return, and closing-stock records
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -782,13 +870,15 @@ Record Polyurethane footwear adhesive as one separate exchange when stockfitting
 
 Record Electricity as one separate exchange when pressing, stockfitting, fastening, curing, testing, ventilation, or handling uses electricity. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Electricity
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or calculated allocation from a final-assembly submeter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -797,13 +887,15 @@ Record Electricity as one separate exchange when pressing, stockfitting, fasteni
 
 Record Natural gas as one separate exchange when an on-site press heater or curing oven combusts natural gas. The amount is obtained from the stated foreground record or calculation.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas use allocated from the documented press, oven, or area meter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_utility_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -820,13 +912,15 @@ Record Natural gas as one separate exchange when an on-site press heater or curi
 
 Record Assembled ski footwear before packaging as one accepted product transfer when the completed footwear passes the declared assembly quality gate. The amount is obtained from the stated foreground record.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Assembled ski footwear before packaging
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted transfer mass to final inspection
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`
@@ -837,13 +931,15 @@ Record Assembled ski footwear before packaging as one accepted product transfer 
 
 Record Synthetic rubber outsole trimming waste separately when outsole fitting or trimming generates segregated rubber waste. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Synthetic rubber outsole trimming waste
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed outsole trimming and rejected rubber-piece mass
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -852,13 +948,15 @@ Record Synthetic rubber outsole trimming waste separately when outsole fitting o
 
 Record Waste polyurethane footwear adhesive separately when polyurethane adhesive residue leaves the final-assembly boundary. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Waste polyurethane footwear adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed unused, expired, spilled, or cured adhesive transferred to waste management
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Technology-specific（`technology_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_chemical_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -867,13 +965,15 @@ Record Waste polyurethane footwear adhesive separately when polyurethane adhesiv
 
 Record Stainless steel ski-boot buckle scrap separately when damaged or surplus buckles leave final assembly as segregated metal scrap. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Stainless steel ski-boot buckle scrap
 - Flow property / unit: Mass / kg
 - Amount rule: Rejected buckle count multiplied by unit mass or directly weighed scrap mass
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -882,13 +982,15 @@ Record Stainless steel ski-boot buckle scrap separately when damaged or surplus 
 
 Record Rejected assembled ski footwear separately when a rejected boot or shoe leaves work in progress. Retain its measured mass, composition, and treatment destination.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Rejected assembled ski footwear
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed rejected assembly mass not returned for rework
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_final_assembly_batch_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -899,13 +1001,15 @@ Record Rejected assembled ski footwear separately when a rejected boot or shoe l
 
 Record Carbon dioxide, fossil, to air only when natural gas is combusted inside final assembly and a verified emission record exists. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Process-attributed mass from monitoring or a verified facility emissions ledger
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_direct_emissions_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -914,13 +1018,15 @@ Record Carbon dioxide, fossil, to air only when natural gas is combusted inside 
 
 Record Nitrogen oxides to air only when on-site final-assembly heating has pollutant-specific monitoring or permit data. Do not infer the release solely from the presence of an input.
 
+Source basis — per 1 kg accepted assembled footwear.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass / kg
 - Amount rule: Process-attributed mass from monitoring or a verified facility emissions ledger
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted assembled footwear
-- Basis kind: Process output（`process_output`）
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_direct_emissions_records`
 - Sources: `afw-pefcr-v3-1-2025`, `eu-recommendation-2021-2279`
@@ -940,7 +1046,7 @@ Record Assembled ski footwear before packaging as one separate exchange when acc
 - Amount rule: Measured transfer mass entering final inspection
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -955,7 +1061,7 @@ Record Electricity as one separate exchange when inspection, testing, labelling,
 - Amount rule: Metered electricity or calculated allocation from a finishing-area submeter
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Site-specific（`site_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_utility_records`
@@ -970,7 +1076,7 @@ Record Paper wrapping tissue as one separate exchange when paper tissue leaves t
 - Amount rule: Issued sheet count multiplied by measured or supplier-specified unit mass, less returns
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -985,7 +1091,7 @@ Record Corrugated fibreboard footwear carton as one separate exchange when the s
 - Amount rule: Issued carton count multiplied by measured or supplier-specified unit mass, allocated to accepted product
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1000,7 +1106,7 @@ Record Paper product label as one separate exchange when a paper product label o
 - Amount rule: Issued label count multiplied by measured or supplier-specified unit mass, less returns
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1015,7 +1121,7 @@ Record Polypropylene adhesive tape as one separate exchange when polypropylene t
 - Amount rule: Measured roll-mass consumption or issued length multiplied by product-specific mass per length
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1033,12 +1139,14 @@ Record Polypropylene adhesive tape as one separate exchange when polypropylene t
 
 Record Ski-boots, snowboard boots and cross-country ski footwear as one accepted product transfer when the accepted factory-gate product realizes the reference flow. The amount is obtained from the stated foreground record.
 
+Output measurement — 1 kg accepted net finished footwear mass.
+
 - Selected flow: Ski-boots, snowboard boots and cross-country ski footwear `6e39a9ed-f49c-4ddc-8869-7d4c47551bbf`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg accepted net finished footwear mass
+- Amount rule: 1 kg
 - Value mode: Fixed value（`fixed_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Identity reference（`identity_reference`）
 - Sources: `unsd-cpc-3-0-29410`
@@ -1054,7 +1162,7 @@ Record Rejected finished ski footwear separately when a finished reject leaves w
 - Amount rule: Weighed final-inspection reject mass not returned for rework
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1069,7 +1177,7 @@ Record Paper wrapping-tissue scrap separately when paper tissue is damaged, trim
 - Amount rule: Weighed damaged, trimmed, or unused tissue transferred to waste management
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1084,7 +1192,7 @@ Record Corrugated fibreboard carton scrap separately when a rejected or damaged 
 - Amount rule: Weighed rejected or damaged carton mass
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1099,7 +1207,7 @@ Record Paper product-label scrap separately when rejected or surplus paper label
 - Amount rule: Rejected label count multiplied by unit mass or directly weighed scrap mass
 - Value mode: Calculated value（`calculated_value`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Calculated from collection（`calculated_from_collection`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1114,7 +1222,7 @@ Record Polypropylene adhesive-tape scrap separately when discarded tape or roll 
 - Amount rule: Weighed discarded tape and unusable roll-end mass
 - Value mode: Foreground record（`foreground_record`）
 - Specificity: Product-specific（`product_specific`）
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow（`reference_flow`）
 - Evidence kind: Collected record（`collected_record`）
 - Collection protocol: `cp_packaging_batch_records`
@@ -1140,18 +1248,18 @@ Record Polypropylene adhesive-tape scrap separately when discarded tape or roll 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_material_records` | `component_manufacturing_and_cutting` | Component materials, accepted components, and segregated offcuts | BOM, issue, return, stock, weighment, transfer, and waste records | batch_id; model; size; material_id; specification; opening_stock; receipts; issued_mass; returned_mass; closing_stock; accepted_transfer_mass; offcut_mass; waste_destination | Reconcile net material issues and weigh every accepted component and segregated waste stream | kg | Each batch; summarized monthly | Representative production period, normally 12 months or the full shorter run | All component suppliers and in-scope component operations | Sum each atomic material, transfer, and waste by batch; normalize to accepted component output | Approved BOM; calibrated scales; stock reconciliation; transfer note; waste ticket |
-| `cp_component_utility_records` | `component_manufacturing_and_cutting` | Electricity, purchased steam, hot water, and natural gas | Utility meters, invoices, temperature and pressure logs, and equipment records | meter_id; carrier; opening_reading; closing_reading; unit; pressure; supply_temperature; return_temperature; enthalpy; equipment_id; operating_time; accepted_output_mass | Use dedicated meters where available; otherwise allocate a documented submeter total using measured equipment demand and operating time | kWh; MJ; kg | Meter interval and each batch | Same period as component output | Component moulding, cutting, conditioning, and extraction equipment only | Keep every carrier separate; convert with documented factors and normalize to accepted output | Meter calibration; invoice reconciliation; equipment log; conversion worksheet |
-| `cp_refrigerant_records` | `component_manufacturing_and_cutting` | R134a replenishment and release | Equipment register and refrigerant service records | equipment_id; refrigerant; opening_charge; recharge_mass; recovered_mass; closing_charge; disposal_mass; service_date; production_period; accepted_output_mass | Reconcile equipment-level refrigerant mass balance from certified service records | kg | Every service event and annual close | Same period as component production | Cooling equipment serving in-scope operations | Allocate verified loss to serviced equipment and period; normalize to accepted component output | Service certificate; cylinder weighment; leak-test record; equipment register |
-| `cp_upper_liner_batch_records` | `upper_liner_fabrication` | Panels, foam, thread, webbing, eyelets, accepted assembly, and solid wastes | BOM, issue, return, count, unit-mass, stock, transfer, quality, and waste records | batch_id; model; size; component_id; issued_mass_or_count; unit_mass; returned_mass_or_count; closing_stock; accepted_output_mass; reject_mass; waste_mass; destination | Reconcile net issues, convert counts with measured unit mass, and weigh accepted and rejected outputs | kg; count | Each batch; summarized monthly | Representative production period | All upper and liner lines in scope | Sum each atomic exchange by batch and normalize to accepted upper-and-liner output | BOM; calibrated scales; count-to-mass sample; inspection disposition; waste ticket |
-| `cp_upper_liner_chemical_records` | `upper_liner_fabrication` | Polyurethane adhesive, ethyl acetate, and chemical wastes | SDS, formulation, container issue, return, stock, wipe, spill, and waste records | batch_id; chemical_id; formulation; purity_or_solids; opening_stock; receipts; issued_mass; returned_mass; closing_stock; waste_mass; retained_solvent; destination | Reconcile each chemical independently and weigh each chemical-bearing waste stream | kg | Each formulation or production batch | Same period as upper and liner production | Adhesive application, cleaning, curing, and local storage in scope | Calculate net issue and chemical-specific waste separately; normalize to accepted output | Approved SDS; container weights; stock reconciliation; hazardous-waste manifest |
-| `cp_upper_liner_utility_records` | `upper_liner_fabrication` | Upper and liner electricity | Electricity submeter and equipment operating records | meter_id; opening_reading; closing_reading; machine_id; measured_demand; operating_time; batch_id; accepted_output_mass | Use submeter readings or allocate measured line electricity using equipment time and demand | kWh | Meter interval and each batch | Same period as upper and liner production | Sewing, skiving, eyelet setting, adhesive, ventilation, and handling equipment | Subtract documented non-production load and normalize causal allocation to accepted output | Meter calibration; machine log; allocation worksheet |
-| `cp_final_assembly_batch_records` | `stockfitting_and_final_assembly` | Uppers, shells, outsoles, midsoles, buckles, accepted footwear, and solid wastes | BOM, issue, return, count, unit-mass, transfer, inspection, rework, and waste records | batch_id; model; size; component_id; issued_mass_or_count; unit_mass; returned_quantity; accepted_output_mass; reject_mass; rework_mass; waste_mass; destination | Reconcile each component, convert counts using unit mass, and weigh accepted, rejected, and reworked footwear | kg; count | Each batch; summarized monthly | Representative production period | All stockfitting and final assembly lines in scope | Sum each atomic exchange by batch and normalize to accepted assembled footwear | BOM; calibrated scales; component sample weights; quality disposition; waste ticket |
-| `cp_final_assembly_chemical_records` | `stockfitting_and_final_assembly` | Polyurethane adhesive and adhesive waste | SDS, formulation, container issue, return, stock, spill, and waste records | batch_id; chemical_id; formulation; solids; opening_stock; receipts; issued_mass; returned_mass; closing_stock; waste_mass; destination | Reconcile adhesive independently and weigh liquid and cured waste | kg | Each production batch | Same period as final assembly | Adhesive application, curing, and local storage in scope | Calculate net adhesive issue and waste separately; normalize to accepted output | Approved SDS; container weights; stock reconciliation; waste manifest |
-| `cp_final_assembly_utility_records` | `stockfitting_and_final_assembly` | Final-assembly electricity and natural gas | Utility meters, oven or press logs, and production records | meter_id; carrier; opening_reading; closing_reading; unit; equipment_id; operating_time; batch_id; accepted_output_mass | Use carrier-specific meters or allocate documented area totals using equipment operation | kWh; MJ | Meter interval and each batch | Same period as assembled footwear | Pressing, stockfitting, curing, testing, ventilation, and handling equipment | Keep electricity and natural gas separate; normalize each to accepted output | Meter calibration; utility invoice; equipment log; allocation worksheet |
-| `cp_direct_emissions_records` | `component_manufacturing_and_cutting`; `upper_liner_fabrication`; `stockfitting_and_final_assembly` | Fuel, solvent, and refrigerant releases | Stack monitoring, solvent balance, permit ledger, and refrigerant records | source_id; substance; compartment; concentration; gas_flow; operating_time; chemical_input; recovered_mass; waste_retention; product_retention; control_efficiency; batch_id | Use substance-specific monitoring or a verified mass balance; do not infer unmeasured species | kg | Monitoring or service interval and reporting batch | Same period as the generating process | Only direct sources inside the declared foreground boundary | Attribute each substance separately using monitored operation or verified balance; normalize to accepted output | Calibration and QA records; permit report; chemical reconciliation; service certificate |
-| `cp_packaging_batch_records` | `inspection_and_sale_packaging` | Accepted footwear, packaging inputs, final rejects, and packaging scraps | Inspection, package issue and return, count-to-mass, packing, reject, and waste records | batch_id; model; size; pair_or_single; accepted_input_mass; reference_output_mass; reject_mass; package_material_id; issued_count_or_mass; unit_mass; returned_quantity; scrap_mass; packed_quantity | Weigh footwear and scraps and convert packaging counts with product-specific unit mass | kg; count | Each packing batch | Representative production period | All final inspection and packing stations in scope | Reconcile accepted input to reference output, rejects, and stock change; normalize packaging to accepted net footwear mass | Calibrated scales; inspection disposition; package specification; packing list; waste ticket |
-| `cp_packaging_utility_records` | `inspection_and_sale_packaging` | Inspection and packaging electricity | Electricity meter and equipment operating records | meter_id; opening_reading; closing_reading; equipment_id; measured_demand; operating_time; batch_id; reference_output_mass | Use a finishing-area submeter or allocate measured electricity by causal equipment activity | kWh | Meter interval and each packing batch | Same period as packed production | Inspection, testing, labelling, sealing, and packing equipment only | Subtract documented non-production load and normalize to accepted reference product | Meter calibration; equipment log; allocation worksheet |
+| `cp_component_material_records` | `component_manufacturing_and_cutting` | Component materials, accepted components, and segregated offcuts | BOM, issue, return, stock, weighment, transfer, and waste records | batch_id; model; size; material_id; specification; opening_stock; receipts; issued_mass; returned_mass; closing_stock; accepted_transfer_mass; offcut_mass; waste_destination | Reconcile net material issues and weigh every accepted component and segregated waste stream. Sum each atomic material, transfer, and waste by batch; normalize to accepted component output | kg | Each batch; summarized monthly | Representative production period, normally 12 months or the full shorter run | All component suppliers and in-scope component operations | per 1 kg reference flow | Approved BOM; calibrated scales; stock reconciliation; transfer note; waste ticket |
+| `cp_component_utility_records` | `component_manufacturing_and_cutting` | Electricity, purchased steam, hot water, and natural gas | Utility meters, invoices, temperature and pressure logs, and equipment records | meter_id; carrier; opening_reading; closing_reading; unit; pressure; supply_temperature; return_temperature; enthalpy; equipment_id; operating_time; accepted_output_mass | Use dedicated meters where available; otherwise allocate a documented submeter total using measured equipment demand and operating time. Keep every carrier separate; convert with documented factors and normalize to accepted output | kWh; MJ; kg | Meter interval and each batch | Same period as component output | Component moulding, cutting, conditioning, and extraction equipment only | per 1 kg reference flow | Meter calibration; invoice reconciliation; equipment log; conversion worksheet |
+| `cp_refrigerant_records` | `component_manufacturing_and_cutting` | R134a replenishment and release | Equipment register and refrigerant service records | equipment_id; refrigerant; opening_charge; recharge_mass; recovered_mass; closing_charge; disposal_mass; service_date; production_period; accepted_output_mass | Reconcile equipment-level refrigerant mass balance from certified service records. Allocate verified loss to serviced equipment and period; normalize to accepted component output | kg | Every service event and annual close | Same period as component production | Cooling equipment serving in-scope operations | per 1 kg reference flow | Service certificate; cylinder weighment; leak-test record; equipment register |
+| `cp_upper_liner_batch_records` | `upper_liner_fabrication` | Panels, foam, thread, webbing, eyelets, accepted assembly, and solid wastes | BOM, issue, return, count, unit-mass, stock, transfer, quality, and waste records | batch_id; model; size; component_id; issued_mass_or_count; unit_mass; returned_mass_or_count; closing_stock; accepted_output_mass; reject_mass; waste_mass; destination | Reconcile net issues, convert counts with measured unit mass, and weigh accepted and rejected outputs. Sum each atomic exchange by batch and normalize to accepted upper-and-liner output | kg; count | Each batch; summarized monthly | Representative production period | All upper and liner lines in scope | per 1 kg reference flow | BOM; calibrated scales; count-to-mass sample; inspection disposition; waste ticket |
+| `cp_upper_liner_chemical_records` | `upper_liner_fabrication` | Polyurethane adhesive, ethyl acetate, and chemical wastes | SDS, formulation, container issue, return, stock, wipe, spill, and waste records | batch_id; chemical_id; formulation; purity_or_solids; opening_stock; receipts; issued_mass; returned_mass; closing_stock; waste_mass; retained_solvent; destination | Reconcile each chemical independently and weigh each chemical-bearing waste stream. Calculate net issue and chemical-specific waste separately; normalize to accepted output | kg | Each formulation or production batch | Same period as upper and liner production | Adhesive application, cleaning, curing, and local storage in scope | per 1 kg reference flow | Approved SDS; container weights; stock reconciliation; hazardous-waste manifest |
+| `cp_upper_liner_utility_records` | `upper_liner_fabrication` | Upper and liner electricity | Electricity submeter and equipment operating records | meter_id; opening_reading; closing_reading; machine_id; measured_demand; operating_time; batch_id; accepted_output_mass | Use submeter readings or allocate measured line electricity using equipment time and demand. Subtract documented non-production load and normalize causal allocation to accepted output | kWh | Meter interval and each batch | Same period as upper and liner production | Sewing, skiving, eyelet setting, adhesive, ventilation, and handling equipment | per 1 kg reference flow | Meter calibration; machine log; allocation worksheet |
+| `cp_final_assembly_batch_records` | `stockfitting_and_final_assembly` | Uppers, shells, outsoles, midsoles, buckles, accepted footwear, and solid wastes | BOM, issue, return, count, unit-mass, transfer, inspection, rework, and waste records | batch_id; model; size; component_id; issued_mass_or_count; unit_mass; returned_quantity; accepted_output_mass; reject_mass; rework_mass; waste_mass; destination | Reconcile each component, convert counts using unit mass, and weigh accepted, rejected, and reworked footwear. Sum each atomic exchange by batch and normalize to accepted assembled footwear | kg; count | Each batch; summarized monthly | Representative production period | All stockfitting and final assembly lines in scope | per 1 kg reference flow | BOM; calibrated scales; component sample weights; quality disposition; waste ticket |
+| `cp_final_assembly_chemical_records` | `stockfitting_and_final_assembly` | Polyurethane adhesive and adhesive waste | SDS, formulation, container issue, return, stock, spill, and waste records | batch_id; chemical_id; formulation; solids; opening_stock; receipts; issued_mass; returned_mass; closing_stock; waste_mass; destination | Reconcile adhesive independently and weigh liquid and cured waste. Calculate net adhesive issue and waste separately; normalize to accepted output | kg | Each production batch | Same period as final assembly | Adhesive application, curing, and local storage in scope | per 1 kg reference flow | Approved SDS; container weights; stock reconciliation; waste manifest |
+| `cp_final_assembly_utility_records` | `stockfitting_and_final_assembly` | Final-assembly electricity and natural gas | Utility meters, oven or press logs, and production records | meter_id; carrier; opening_reading; closing_reading; unit; equipment_id; operating_time; batch_id; accepted_output_mass | Use carrier-specific meters or allocate documented area totals using equipment operation. Keep electricity and natural gas separate; normalize each to accepted output | kWh; MJ | Meter interval and each batch | Same period as assembled footwear | Pressing, stockfitting, curing, testing, ventilation, and handling equipment | per 1 kg reference flow | Meter calibration; utility invoice; equipment log; allocation worksheet |
+| `cp_direct_emissions_records` | `component_manufacturing_and_cutting`; `upper_liner_fabrication`; `stockfitting_and_final_assembly` | Fuel, solvent, and refrigerant releases | Stack monitoring, solvent balance, permit ledger, and refrigerant records | source_id; substance; compartment; concentration; gas_flow; operating_time; chemical_input; recovered_mass; waste_retention; product_retention; control_efficiency; batch_id | Use substance-specific monitoring or a verified mass balance; do not infer unmeasured species. Attribute each substance separately using monitored operation or verified balance; normalize to accepted output | kg | Monitoring or service interval and reporting batch | Same period as the generating process | Only direct sources inside the declared foreground boundary | per 1 kg reference flow | Calibration and QA records; permit report; chemical reconciliation; service certificate |
+| `cp_packaging_batch_records` | `inspection_and_sale_packaging` | Accepted footwear, packaging inputs, final rejects, and packaging scraps | Inspection, package issue and return, count-to-mass, packing, reject, and waste records | batch_id; model; size; pair_or_single; accepted_input_mass; reference_output_mass; reject_mass; package_material_id; issued_count_or_mass; unit_mass; returned_quantity; scrap_mass; packed_quantity | Weigh footwear and scraps and convert packaging counts with product-specific unit mass. Reconcile accepted input to reference output, rejects, and stock change; normalize packaging to accepted net footwear mass | kg; count | Each packing batch | Representative production period | All final inspection and packing stations in scope | per 1 kg reference flow | Calibrated scales; inspection disposition; package specification; packing list; waste ticket |
+| `cp_packaging_utility_records` | `inspection_and_sale_packaging` | Inspection and packaging electricity | Electricity meter and equipment operating records | meter_id; opening_reading; closing_reading; equipment_id; measured_demand; operating_time; batch_id; reference_output_mass | Use a finishing-area submeter or allocate measured electricity by causal equipment activity. Subtract documented non-production load and normalize to accepted reference product | kWh | Meter interval and each packing batch | Same period as packed production | Inspection, testing, labelling, sealing, and packing equipment only | per 1 kg reference flow | Meter calibration; equipment log; allocation worksheet |
 
 ### Calculation Rules
 
@@ -1164,6 +1272,7 @@ Record Polypropylene adhesive-tape scrap separately when discarded tape or roll 
 | `calc_process_mass_balance` | each_manufacturing_process | Reconcile material and component inputs with accepted product output, material-specific wastes, measured direct releases, rework, and inventory change; investigate rather than assign unexplained residuals. | Atomic exchanges, rework, and stock fields | Mass-balance residual and completeness finding | `eu-recommendation-2021-2279`, `afw-pefcr-v3-1-2025` |
 | `calc_solvent_release` | ethyl_acetate | Ethyl acetate to air = net ethyl-acetate input - product retention - recovered solvent - liquid waste solvent - solvent retained in solid waste, only when a verified balance is available. | Chemical issue, recovery, retention, and waste fields | kg ethyl acetate to air | `eu-recommendation-2021-2279` |
 | `calc_reference_normalization` | all_inventory_exchanges | Normalized exchange = reporting-period exchange divided by accepted net finished footwear mass; set the reference product output to exactly 1 kg. | Reporting-period exchange and accepted reference output | Exchange per 1 kg reference product | `eu-recommendation-2021-2279`, `afw-pefcr-v3-1-2025` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

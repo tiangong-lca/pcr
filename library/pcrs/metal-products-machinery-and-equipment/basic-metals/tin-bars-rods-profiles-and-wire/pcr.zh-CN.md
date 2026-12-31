@@ -24,7 +24,7 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净可销售产品 |
 | How well | 声明成分、形态、尺寸、状态、表面和规格 |
 | How long or cycle | 报告期生产周期 |
-| reference_flow_link | 扣除内部回用和不合格品后的净质量 |
+| reference_flow_link | `reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -34,6 +34,8 @@ sync_with: pcr.en-US.md
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | 参考单位 | kg |
 | 必需限定信息 | 形态；成分；尺寸；状态；表面；路线；地理范围；期间 |
+产品及交付条件　扣除内部回用和不合格品后的净质量
+
 ## 4. 计量与单位规则
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
 | --- | --- | --- | --- | --- |
@@ -67,7 +69,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass`
@@ -79,7 +81,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的归属电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy`
@@ -90,12 +92,14 @@ sync_with: pcr.en-US.md
 ##### 产品流
 ###### 参考产品（`reference_product`）
 记录扣除内部回用和不合格品后的净合格产品质量。
+产出计量　固定参考数量。
+
 - 选定流：锡条材 `e9c72b13-0d60-4d67-a1c9-b0c963ec62cf`
 - 流属性/单位：Mass / kg
-- 数量规则：固定参考数量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -108,7 +112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量场外质量；排除内部回用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass`
@@ -119,11 +123,13 @@ sync_with: pcr.en-US.md
 | --- | --- | --- | --- |
 | `allocation_subdivision` | 共用生产 | 优先划分；剩余共用负荷按净质量分配并披露敏感性。 |  |
 ## 8. 前景数据采集、计算与质量规则
+
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
 ### 数据采集协议
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_mass` | `tin_semifabrication` | 材料质量 | 衡器记录 | 时间；牌号；毛重；皮重；去向 | 校准衡器 | kg | 每批 | 代表性 12 个月或披露周期 | 纳入生产线 | 求和并归一化 | 校准及核对 |
-| `cp_energy` | `tin_semifabrication` | 电力 | 电表记录 | 电表；期间；能源 | 分表或有记录的分配 | kWh 或 MJ | 每月 | 生产期间 | 纳入设备 | 扣除排除项并归一化 | 账单和电表检查 |
+| `cp_mass` | `tin_semifabrication` | 材料质量 | 衡器记录 | 时间；牌号；毛重；皮重；去向 | 校准衡器。求和并归一化 | kg | 每批 | 代表性 12 个月或披露周期 | 纳入生产线 | 每 1 kg 参考流 | 校准及核对 |
+| `cp_energy` | `tin_semifabrication` | 电力 | 电表记录 | 电表；期间；能源 | 分表或有记录的分配。扣除排除项并归一化 | kWh 或 MJ | 每月 | 生产期间 | 纳入设备 | 每 1 kg 参考流 | 账单和电表检查 |
 ### 计算规则
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |

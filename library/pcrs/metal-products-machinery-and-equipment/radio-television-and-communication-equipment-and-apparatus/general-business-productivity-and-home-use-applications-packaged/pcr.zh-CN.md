@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 一般企业生产力和家庭应用软件，打包 `5a4c8133-eca9-4b40-8196-822a97bcd716` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总所纳入版本活动的实测或供应商记录 kWh，按 3.6 MJ/kWh 转换，分摊至该版本，再除以合格成品软件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_development_electricity`
@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总包装线的实测或分摊 kWh，按 3.6 MJ/kWh 转换，并按合格成品软件质量归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_electricity`
@@ -149,7 +149,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已刻录光盘实测领用质量减去真正未使用的退料质量；包括保留在合格包装中的质量和另行作为废物报告的已消耗不合格品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_recorded_disc_mass`
@@ -164,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸盒实测领用质量减去真正未使用的退料质量；包括保留在合格包装中的质量和另行作为废物报告的已消耗不合格纸盒
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_box_mass`
@@ -179,7 +179,7 @@ sync_with: pcr.en-US.md
 - 数量规则：纸质说明书内页实测领用质量减去真正未使用的退料质量；包括保留在合格包装中的质量和另行作为废物报告的已消耗不合格内页
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_insert_mass`
@@ -197,12 +197,14 @@ sync_with: pcr.en-US.md
 
 这是生产者门口的合格参考产品，包括所声明配置中的已刻录介质、零售纸盒和纸质说明书内页。
 
+产出计量　由合格成品实测质量归一化后固定为 1 kg 参考输出。
+
 - 选定流：一般企业生产力和家庭应用软件，打包 `5a4c8133-eca9-4b40-8196-822a97bcd716`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：由合格成品实测质量归一化后固定为 1 kg 参考输出
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：生产者门口 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`un-cpc-3-0-47821`
@@ -218,7 +220,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景过程的不合格已刻录光盘实测质量，不含合格光盘和纸板废物
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_disc_waste`
@@ -233,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景过程的纸板零售包装边角料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paperboard_waste`
@@ -248,7 +250,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开前景过程的纸质说明书内页废料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品应用软件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_insert_waste`
@@ -268,19 +270,21 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development_release` | 所纳入版本活动的电力 | 电表、公用事业、云托管、构建运行器及调度器记录 | meter_kWh; supplier_kWh; workload_id; release_id; timestamp; geography; voltage; allocation_resource_time; idle_capacity_rule | 将设施或供应商电量与版本特定资源时间记录和排除项对账 | kWh 与资源时间单位 | 至少每月；有条件时按版本/构建批次 | 完整报告期；缺少更细数据时，年度数据是可接受的最低时间粒度 | 版本边界内所有开发设施和托管资源 | 将 kWh 转为 MJ，将共享电量分摊至版本，汇总后除以合格成品质量 | 电表校准或供应商账单；工作负载日志；对账；覆盖范围与缺口说明 |
-| `cp_packaging_electricity` | `physical_media_packaging` | 装配与包装电力 | 包装线电表及生产记录 | meter_start_kWh; meter_end_kWh; packaged_product_kg; downtime_kWh; line_id; timestamp | 读取专用电表，或按实测生产线运行时间分摊经对账的设施电表 | kWh | 每个生产批次并按月汇总 | 生产所代表版本的全部批次 | 范围内全部包装场址 | 扣除有记录的范围外负荷，将 kWh 转为 MJ，再除以合格成品质量 | 电表校准；生产日志；设施对账；停机用电处理 |
-| `cp_recorded_disc_mass` | `physical_media_packaging` | 已刻录光盘投入 | 收货、领料、退料、物料清单、称量、不合格品及库存记录 | lot_id; issued_disc_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg; release_id | 对代表性光盘称量，并将领用质量与真正未使用的退料、成品保留量、不合格品及库存移动对账 | kg | 每个来料批次和生产批次 | 所代表版本消耗的全部批次 | 范围内每个包装场址和供应商批次 | 已消耗光盘质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | 经校准秤；供应商规格；批次对账；退料记录；不合格品记录；库存台账 |
-| `cp_paper_box_mass` | `physical_media_packaging` | 零售纸盒投入 | 物料清单、供应商、领料、退料、称量、不合格品及库存记录 | box_lot_id; box_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | 对代表性纸盒称量，并将领用质量与真正未使用的退料、成品保留量、废料及库存移动对账 | kg | 每个包装材料批次和生产批次 | 所代表版本消耗的全部纸盒 | 范围内每个包装场址和纸盒供应商 | 已消耗纸盒质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | 经校准秤；供应商规格；领退料记录；物料对账；库存台账 |
-| `cp_paper_insert_mass` | `physical_media_packaging` | 纸质说明书内页投入 | 物料清单、印刷订单、领料、退料、称量、不合格品及库存记录 | insert_lot_id; insert_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | 对代表性内页称量，并将领用质量与真正未使用的退料、成品保留量、废料及库存移动对账 | kg | 每个印刷批次和生产批次 | 所代表版本消耗的全部内页 | 范围内每个包装场址和印刷供应商 | 已消耗内页质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | 经校准秤；印刷商规格；领退料记录；物料对账；库存台账 |
+| `cp_development_electricity` | `software_development_release` | 所纳入版本活动的电力 | 电表、公用事业、云托管、构建运行器及调度器记录 | meter_kWh; supplier_kWh; workload_id; release_id; timestamp; geography; voltage; allocation_resource_time; idle_capacity_rule | 将设施或供应商电量与版本特定资源时间记录和排除项对账。将 kWh 转为 MJ，将共享电量分摊至版本，汇总后除以合格成品质量 | kWh 与资源时间单位 | 至少每月；有条件时按版本/构建批次 | 完整报告期；缺少更细数据时，年度数据是可接受的最低时间粒度 | 版本边界内所有开发设施和托管资源 | 每 1 kg 参考流 | 电表校准或供应商账单；工作负载日志；对账；覆盖范围与缺口说明 |
+| `cp_packaging_electricity` | `physical_media_packaging` | 装配与包装电力 | 包装线电表及生产记录 | meter_start_kWh; meter_end_kWh; packaged_product_kg; downtime_kWh; line_id; timestamp | 读取专用电表，或按实测生产线运行时间分摊经对账的设施电表。扣除有记录的范围外负荷，将 kWh 转为 MJ，再除以合格成品质量 | kWh | 每个生产批次并按月汇总 | 生产所代表版本的全部批次 | 范围内全部包装场址 | 每 1 kg 参考流 | 电表校准；生产日志；设施对账；停机用电处理 |
+| `cp_recorded_disc_mass` | `physical_media_packaging` | 已刻录光盘投入 | 收货、领料、退料、物料清单、称量、不合格品及库存记录 | lot_id; issued_disc_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg; release_id | 对代表性光盘称量，并将领用质量与真正未使用的退料、成品保留量、不合格品及库存移动对账。已消耗光盘质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | kg | 每个来料批次和生产批次 | 所代表版本消耗的全部批次 | 范围内每个包装场址和供应商批次 | 每 1 kg 参考流 | 经校准秤；供应商规格；批次对账；退料记录；不合格品记录；库存台账 |
+| `cp_paper_box_mass` | `physical_media_packaging` | 零售纸盒投入 | 物料清单、供应商、领料、退料、称量、不合格品及库存记录 | box_lot_id; box_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | 对代表性纸盒称量，并将领用质量与真正未使用的退料、成品保留量、废料及库存移动对账。已消耗纸盒质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | kg | 每个包装材料批次和生产批次 | 所代表版本消耗的全部纸盒 | 范围内每个包装场址和纸盒供应商 | 每 1 kg 参考流 | 经校准秤；供应商规格；领退料记录；物料对账；库存台账 |
+| `cp_paper_insert_mass` | `physical_media_packaging` | 纸质说明书内页投入 | 物料清单、印刷订单、领料、退料、称量、不合格品及库存记录 | insert_lot_id; insert_count; unit_mass_kg; issued_mass_kg; unused_returned_mass_kg; rejected_mass_kg; stock_adjustment_mass_kg | 对代表性内页称量，并将领用质量与真正未使用的退料、成品保留量、废料及库存移动对账。已消耗内页质量按领用质量减去真正未使用的退料质量计算，包含已消耗不合格品，再除以合格成品质量 | kg | 每个印刷批次和生产批次 | 所代表版本消耗的全部内页 | 范围内每个包装场址和印刷供应商 | 每 1 kg 参考流 | 经校准秤；印刷商规格；领退料记录；物料对账；库存台账 |
 | `cp_product_mass` | `physical_media_packaging` | 合格成品输出 | 成品数量和称量记录 | release_id; product_variant; package_count; sample_unit_mass_kg; total_output_mass_kg; rejected_package_mass_kg | 按有记录的统计抽样称量，或称量完整批次，并与成品数量对账 | kg | 每个生产批次和版本 | 完整报告期 | 范围内每个包装场址 | 仅汇总合格输出质量，并以此作为归一化分母 | 经校准秤；抽样方案；成品对账 |
-| `cp_optical_disc_waste` | `physical_media_packaging` | 不合格已刻录光盘废物 | 分类废物容器与不合格品记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination | 在场外处理前称量分类收集的不合格已刻录光盘 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 汇总不合格光盘净质量，再除以合格成品质量 | 经校准秤；不合格品记录；废物转移记录；污染检查 |
-| `cp_paperboard_waste` | `physical_media_packaging` | 纸板包装废物 | 分类废物容器与物料对账记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; destination; contamination_note | 在处理前称量分类收集的纸板零售包装边角料 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 汇总纸板包装废物净质量，再除以合格成品质量 | 经校准秤；物料平衡；废物转移记录；污染检查 |
-| `cp_paper_insert_waste` | `physical_media_packaging` | 纸质说明书内页废物 | 分类废物容器、不合格品及物料对账记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination; contamination_note | 在处理前称量分类收集的纸质说明书内页废料 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 汇总纸质说明书内页废物净质量，再除以合格成品质量 | 经校准秤；印刷/不合格品记录；物料平衡；废物转移记录；污染检查 |
+| `cp_optical_disc_waste` | `physical_media_packaging` | 不合格已刻录光盘废物 | 分类废物容器与不合格品记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination | 在场外处理前称量分类收集的不合格已刻录光盘。汇总不合格光盘净质量，再除以合格成品质量 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 每 1 kg 参考流 | 经校准秤；不合格品记录；废物转移记录；污染检查 |
+| `cp_paperboard_waste` | `physical_media_packaging` | 纸板包装废物 | 分类废物容器与物料对账记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; destination; contamination_note | 在处理前称量分类收集的纸板零售包装边角料。汇总纸板包装废物净质量，再除以合格成品质量 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 每 1 kg 参考流 | 经校准秤；物料平衡；废物转移记录；污染检查 |
+| `cp_paper_insert_waste` | `physical_media_packaging` | 纸质说明书内页废物 | 分类废物容器、不合格品及物料对账记录 | container_id; gross_mass_kg; tare_mass_kg; release_id; rejection_reason; destination; contamination_note | 在处理前称量分类收集的纸质说明书内页废料。汇总纸质说明书内页废物净质量，再除以合格成品质量 | kg | 每个容器和生产批次 | 完整报告期 | 范围内每个包装场址 | 每 1 kg 参考流 | 经校准秤；印刷/不合格品记录；物料平衡；废物转移记录；污染检查 |
 | `cp_hardware_materiality_assessment` | `software_development_release` | 支持硬件边界评估 | 资产登记、配置、硬件 LCA、利用率及截断工作表 | asset_id; device_type; model_or_configuration; geography; hardware_dataset_id; TE; TiR; EL; RR; ToR; allocated_burden; cutoff_threshold; inclusion_decision; exclusion_justification | 逐台筛查每项实际支持设备；保留计算，并将每项重要设备作为单独产品交换纳入 | 硬件数据集单位及分摊变量 | 每个版本，并在资产或利用率变化时更新 | 完整版本分摊期 | 范围内所有开发、构建、测试、存储及网络资产 | 将资产特定的分摊负荷与已披露截断值比较；不合并地保留重要设备及有记录的排除项 | 资产登记；采购/配置记录；硬件 LCA 来源；调度器/利用率日志；签核截断工作表 |
 
 ### 计算规则

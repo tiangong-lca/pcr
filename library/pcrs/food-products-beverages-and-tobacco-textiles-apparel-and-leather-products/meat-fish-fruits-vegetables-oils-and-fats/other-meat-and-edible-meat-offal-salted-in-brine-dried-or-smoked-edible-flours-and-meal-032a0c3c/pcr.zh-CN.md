@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净合格产品，包装质量不计入 |
 | How well | 产品符合声明食品安全和放行规格，并保持一个精确物种、组织、路线顺序、成品形态和储存状态 |
 | How long or cycle | 一个批次从验收原料到工厂门口放行；声明每个保藏步骤和储存阶段的时长 |
-| reference_flow_link | 47ac991c-00e2-4c29-8df0-7a7b867c3e97 |
+| reference_flow_link | `reference_cpc21183_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净合格 CPC 21183 产品，包装质量不计入 |
+| 参考数量 | 1 |
 | 参考产品流 | 盐腌、盐水、风干或熏制的其他肉类和可食用肉类内脏，肉类或肉类内脏的可食用粉和粉 `47ac991c-00e2-4c29-8df0-7a7b867c3e97` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 精确动物物种；精确骨骼肌肉或精确可食器官；食品用途；有序路线代码；每个实际腌制、干燥、烟熏、粉碎和筛分步骤；实际配方；烟熏介质；成品为盐渍、盐水腌制、干制、熏制、食用细粉或食用粗粉；即食或非即食；常温、冷藏或冷冻储存；时间、温度、湿度、压力和气流（适用时）；包装或散装配置；净产品质量；场址；批次；报告期；排除不可食组织和饲料用途的证据 |
 
 以上每项限定信息均须出现在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中。缺失精确物种、组织、路线顺序或成品状态的数据包不合规。
+
+产品及交付条件　47ac991c-00e2-4c29-8df0-7a7b867c3e97
+
+计量口径　1 kg 净合格 CPC 21183 产品，包装质量不计入
 
 ## 4. 计量与单位规则
 
@@ -113,12 +117,14 @@ sync_with: pcr.en-US.md
 
 Goat skeletal muscle meat 作为唯一的接收的山羊骨骼肌肉进入原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_materials`
@@ -128,12 +134,14 @@ Goat skeletal muscle meat 作为唯一的接收的山羊骨骼肌肉进入原料
 
 Horse skeletal muscle meat 作为唯一的接收的马骨骼肌肉进入原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_materials`
@@ -143,12 +151,14 @@ Horse skeletal muscle meat 作为唯一的接收的马骨骼肌肉进入原料�
 
 Turkey skeletal muscle meat 作为唯一的接收的火鸡骨骼肌肉进入原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_materials`
@@ -158,12 +168,14 @@ Turkey skeletal muscle meat 作为唯一的接收的火鸡骨骼肌肉进入原�
 
 Goat liver 作为唯一的接收的山羊肝进入原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_materials`
@@ -173,12 +185,14 @@ Goat liver 作为唯一的接收的山羊肝进入原料接收与整理边界。
 
 Potable water 作为唯一的整理用水进入原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_utilities`
@@ -188,12 +202,14 @@ Potable water 作为唯一的整理用水进入原料接收与整理边界。仅
 
 Electricity, medium voltage 作为唯一的接收电力进入原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_utilities`
@@ -203,12 +219,14 @@ Electricity, medium voltage 作为唯一的接收电力进入原料接收与整�
 
 Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入原料接收与整理边界。仅当接收或原料冷藏中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Ammonia, anhydrous
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -218,12 +236,14 @@ Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入原料接收与整�
 
 1,1,1,2-Tetrafluoroethane 作为唯一的R-134a 制冷剂补充进入原料接收与整理边界。仅当接收或原料冷藏中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：1,1,1,2-Tetrafluoroethane
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -233,12 +253,14 @@ Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入原料接收与整�
 
 Carbon dioxide, liquid 作为唯一的R-744 制冷剂补充进入原料接收与整理边界。仅当接收或原料冷藏中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Carbon dioxide, liquid
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -260,12 +282,14 @@ Carbon dioxide, liquid 作为唯一的R-744 制冷剂补充进入原料接收与
 
 Prepared Goat skeletal muscle meat 作为唯一的整理后的山羊骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_outputs`
@@ -275,12 +299,14 @@ Prepared Goat skeletal muscle meat 作为唯一的整理后的山羊骨骼肌肉
 
 Prepared Horse skeletal muscle meat 作为唯一的整理后的马骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_outputs`
@@ -290,12 +316,14 @@ Prepared Horse skeletal muscle meat 作为唯一的整理后的马骨骼肌肉�
 
 Prepared Turkey skeletal muscle meat 作为唯一的整理后的火鸡骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_outputs`
@@ -305,12 +333,14 @@ Prepared Turkey skeletal muscle meat 作为唯一的整理后的火鸡骨骼肌�
 
 Prepared Goat liver 作为唯一的整理后的山羊肝离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_outputs`
@@ -322,12 +352,14 @@ Prepared Goat liver 作为唯一的整理后的山羊肝离开原料接收与整
 
 Rejected Goat skeletal muscle meat 作为唯一的不合格山羊骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -337,12 +369,14 @@ Rejected Goat skeletal muscle meat 作为唯一的不合格山羊骨骼肌肉离
 
 Rejected Horse skeletal muscle meat 作为唯一的不合格马骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -352,12 +386,14 @@ Rejected Horse skeletal muscle meat 作为唯一的不合格马骨骼肌肉离�
 
 Rejected Turkey skeletal muscle meat 作为唯一的不合格火鸡骨骼肌肉离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -367,12 +403,14 @@ Rejected Turkey skeletal muscle meat 作为唯一的不合格火鸡骨骼肌肉�
 
 Rejected Goat liver 作为唯一的不合格山羊肝离开原料接收与整理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -382,12 +420,14 @@ Rejected Goat liver 作为唯一的不合格山羊肝离开原料接收与整理
 
 Removed adipose tissue 作为唯一的去除的脂肪组织离开原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Removed adipose tissue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -397,12 +437,14 @@ Removed adipose tissue 作为唯一的去除的脂肪组织离开原料接收与
 
 Removed connective tissue 作为唯一的去除的结缔组织离开原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Removed connective tissue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -412,12 +454,14 @@ Removed connective tissue 作为唯一的去除的结缔组织离开原料接收
 
 Removed bone fragments 作为唯一的去除的骨碎片离开原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Removed bone fragments
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -427,12 +471,14 @@ Removed bone fragments 作为唯一的去除的骨碎片离开原料接收与整
 
 Raw-material preparation washwater 作为唯一的原料整理清洗废水离开原料接收与整理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Raw-material preparation washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_residues`
@@ -444,12 +490,14 @@ Raw-material preparation washwater 作为唯一的原料整理清洗废水离开
 
 Ammonia, to air 作为唯一的R-717 氨释放离开原料接收与整理边界。当 R-717 平衡识别出释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -459,12 +507,14 @@ Ammonia, to air 作为唯一的R-717 氨释放离开原料接收与整理边界�
 
 1,1,1,2-Tetrafluoroethane, to air 作为唯一的R-134a 释放离开原料接收与整理边界。当 R-134a 平衡识别出释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -474,12 +524,14 @@ Ammonia, to air 作为唯一的R-717 氨释放离开原料接收与整理边界�
 
 Carbon dioxide, fossil, to air 作为唯一的化石来源 R-744 释放离开原料接收与整理边界。仅对化石来源 R-744 释放启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -489,12 +541,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石来源 R-744 释放离开原
 
 Carbon dioxide, biogenic, to air 作为唯一的生物源 R-744 释放离开原料接收与整理边界。仅对生物源 R-744 释放启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：生物源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_receipt_refrigerants`
@@ -510,12 +564,14 @@ Carbon dioxide, biogenic, to air 作为唯一的生物源 R-744 释放离开原�
 
 Prepared Goat skeletal muscle meat 作为唯一的整理后投入山羊骨骼肌肉进入腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_materials`
@@ -525,12 +581,14 @@ Prepared Goat skeletal muscle meat 作为唯一的整理后投入山羊骨骼肌
 
 Prepared Horse skeletal muscle meat 作为唯一的整理后投入马骨骼肌肉进入腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_materials`
@@ -540,12 +598,14 @@ Prepared Horse skeletal muscle meat 作为唯一的整理后投入马骨骼肌�
 
 Prepared Turkey skeletal muscle meat 作为唯一的整理后投入火鸡骨骼肌肉进入腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_materials`
@@ -555,12 +615,14 @@ Prepared Turkey skeletal muscle meat 作为唯一的整理后投入火鸡骨骼�
 
 Prepared Goat liver 作为唯一的整理后投入山羊肝进入腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_materials`
@@ -570,12 +632,14 @@ Prepared Goat liver 作为唯一的整理后投入山羊肝进入腌制配方配
 
 Potable water 作为唯一的盐水或腌制用水进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -585,12 +649,14 @@ Potable water 作为唯一的盐水或腌制用水进入腌制配方配制与施
 
 Sodium chloride 作为唯一的氯化钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氯化钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -600,12 +666,14 @@ Sodium chloride 作为唯一的氯化钠进入腌制配方配制与施用边界�
 
 Sucrose 作为唯一的蔗糖进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sucrose
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -615,12 +683,14 @@ Sucrose 作为唯一的蔗糖进入腌制配方配制与施用边界。仅当该
 
 Dextrose 作为唯一的葡萄糖进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dextrose
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -630,12 +700,14 @@ Dextrose 作为唯一的葡萄糖进入腌制配方配制与施用边界。仅�
 
 Sodium nitrite 作为唯一的亚硝酸钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium nitrite
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -645,12 +717,14 @@ Sodium nitrite 作为唯一的亚硝酸钠进入腌制配方配制与施用边�
 
 Potassium nitrite 作为唯一的亚硝酸钾进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Potassium nitrite
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -660,12 +734,14 @@ Potassium nitrite 作为唯一的亚硝酸钾进入腌制配方配制与施用�
 
 Sodium nitrate 作为唯一的硝酸钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium nitrate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -675,12 +751,14 @@ Sodium nitrate 作为唯一的硝酸钠进入腌制配方配制与施用边界�
 
 Potassium nitrate 作为唯一的硝酸钾进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Potassium nitrate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -690,12 +768,14 @@ Potassium nitrate 作为唯一的硝酸钾进入腌制配方配制与施用边�
 
 Sodium ascorbate 作为唯一的抗坏血酸钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium ascorbate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -705,12 +785,14 @@ Sodium ascorbate 作为唯一的抗坏血酸钠进入腌制配方配制与施用
 
 Sodium erythorbate 作为唯一的异抗坏血酸钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium erythorbate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -720,12 +802,14 @@ Sodium erythorbate 作为唯一的异抗坏血酸钠进入腌制配方配制与�
 
 Sodium tripolyphosphate 作为唯一的三聚磷酸钠进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium tripolyphosphate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -735,12 +819,14 @@ Sodium tripolyphosphate 作为唯一的三聚磷酸钠进入腌制配方配制�
 
 Acetic acid 作为唯一的乙酸进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：乙酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -750,12 +836,14 @@ Acetic acid 作为唯一的乙酸进入腌制配方配制与施用边界。仅�
 
 Lactic acid 作为唯一的乳酸进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Lactic acid
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -765,12 +853,14 @@ Lactic acid 作为唯一的乳酸进入腌制配方配制与施用边界。仅�
 
 Ground black pepper 作为唯一的黑胡椒粉进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Ground black pepper
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -780,12 +870,14 @@ Ground black pepper 作为唯一的黑胡椒粉进入腌制配方配制与施用
 
 Garlic powder 作为唯一的大蒜粉进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Garlic powder
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -795,12 +887,14 @@ Garlic powder 作为唯一的大蒜粉进入腌制配方配制与施用边界。
 
 Ground coriander seed 作为唯一的芫荽籽粉进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Ground coriander seed
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -810,12 +904,14 @@ Ground coriander seed 作为唯一的芫荽籽粉进入腌制配方配制与施�
 
 Lactobacillus sakei starter culture 作为唯一的清酒乳杆菌发酵剂进入腌制配方配制与施用边界。仅当该精确物质出现在声明批次的获批配方中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Lactobacillus sakei starter culture
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_formulation`
@@ -825,12 +921,14 @@ Lactobacillus sakei starter culture 作为唯一的清酒乳杆菌发酵剂进�
 
 Electricity, medium voltage 作为唯一的阶段电力进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -840,12 +938,14 @@ Electricity, medium voltage 作为唯一的阶段电力进入腌制配方配制�
 
 Steam, purchased 作为唯一的外购蒸汽进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -855,12 +955,14 @@ Steam, purchased 作为唯一的外购蒸汽进入腌制配方配制与施用边
 
 Hot water, purchased 作为唯一的外购热水进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -870,12 +972,14 @@ Hot water, purchased 作为唯一的外购热水进入腌制配方配制与施�
 
 Natural gas 作为唯一的天然气进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：天然气
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -885,12 +989,14 @@ Natural gas 作为唯一的天然气进入腌制配方配制与施用边界。�
 
 Diesel 作为唯一的柴油进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：柴油
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -900,12 +1006,14 @@ Diesel 作为唯一的柴油进入腌制配方配制与施用边界。仅当该�
 
 Liquefied petroleum gas 作为唯一的液化石油气进入腌制配方配制与施用边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_utilities`
@@ -927,12 +1035,14 @@ Liquefied petroleum gas 作为唯一的液化石油气进入腌制配方配制�
 
 Cured Goat skeletal muscle meat 作为唯一的腌制后的山羊骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_outputs`
@@ -942,12 +1052,14 @@ Cured Goat skeletal muscle meat 作为唯一的腌制后的山羊骨骼肌肉离
 
 Cured Horse skeletal muscle meat 作为唯一的腌制后的马骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_outputs`
@@ -957,12 +1069,14 @@ Cured Horse skeletal muscle meat 作为唯一的腌制后的马骨骼肌肉离�
 
 Cured Turkey skeletal muscle meat 作为唯一的腌制后的火鸡骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_outputs`
@@ -972,12 +1086,14 @@ Cured Turkey skeletal muscle meat 作为唯一的腌制后的火鸡骨骼肌肉�
 
 Cured Goat liver 作为唯一的腌制后的山羊肝离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_outputs`
@@ -989,12 +1105,14 @@ Cured Goat liver 作为唯一的腌制后的山羊肝离开腌制配方配制与
 
 Rejected cured Goat skeletal muscle meat 作为唯一的不合格腌制山羊骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1004,12 +1122,14 @@ Rejected cured Goat skeletal muscle meat 作为唯一的不合格腌制山羊骨
 
 Rejected cured Horse skeletal muscle meat 作为唯一的不合格腌制马骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1019,12 +1139,14 @@ Rejected cured Horse skeletal muscle meat 作为唯一的不合格腌制马骨�
 
 Rejected cured Turkey skeletal muscle meat 作为唯一的不合格腌制火鸡骨骼肌肉离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1034,12 +1156,14 @@ Rejected cured Turkey skeletal muscle meat 作为唯一的不合格腌制火鸡�
 
 Rejected cured Goat liver 作为唯一的不合格腌制山羊肝离开腌制配方配制与施用边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1049,12 +1173,14 @@ Rejected cured Goat liver 作为唯一的不合格腌制山羊肝离开腌制配
 
 Spent sodium chloride from dry curing 作为唯一的废氯化钠离开腌制配方配制与施用边界。仅对实际产生该精确流的声明腌制方法启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Spent sodium chloride from dry curing
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1064,12 +1190,14 @@ Spent sodium chloride from dry curing 作为唯一的废氯化钠离开腌制配
 
 Spent curing brine 作为唯一的废腌制盐水离开腌制配方配制与施用边界。仅对实际产生该精确流的声明腌制方法启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Spent curing brine
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1079,12 +1207,14 @@ Spent curing brine 作为唯一的废腌制盐水离开腌制配方配制与施�
 
 Curing-brine filter solids 作为唯一的腌制盐水过滤固体离开腌制配方配制与施用边界。仅对实际产生该精确流的声明腌制方法启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Curing-brine filter solids
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1094,12 +1224,14 @@ Curing-brine filter solids 作为唯一的腌制盐水过滤固体离开腌制�
 
 Injector purge brine 作为唯一的注射器排空盐水离开腌制配方配制与施用边界。仅对实际产生该精确流的声明腌制方法启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Injector purge brine
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1109,12 +1241,14 @@ Injector purge brine 作为唯一的注射器排空盐水离开腌制配方配�
 
 Curing-rinse wastewater 作为唯一的腌制漂洗废水离开腌制配方配制与施用边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Curing-rinse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1124,12 +1258,14 @@ Curing-rinse wastewater 作为唯一的腌制漂洗废水离开腌制配方配�
 
 Curing-equipment washwater 作为唯一的腌制设备清洗废水离开腌制配方配制与施用边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Curing-equipment washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cure_residues`
@@ -1141,12 +1277,14 @@ Curing-equipment washwater 作为唯一的腌制设备清洗废水离开腌制�
 
 Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开腌制配方配制与施用边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cure_emissions`
@@ -1156,12 +1294,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开腌�
 
 Nitrogen oxides, to air 作为唯一的氮氧化物释放离开腌制配方配制与施用边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cure_emissions`
@@ -1171,12 +1311,14 @@ Nitrogen oxides, to air 作为唯一的氮氧化物释放离开腌制配方配�
 
 Sulfur oxides, to air 作为唯一的硫氧化物释放离开腌制配方配制与施用边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硫氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cure_emissions`
@@ -1186,12 +1328,14 @@ Sulfur oxides, to air 作为唯一的硫氧化物释放离开腌制配方配制�
 
 Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开腌制配方配制与施用边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, <=2.5 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cure_emissions`
@@ -1201,12 +1345,14 @@ Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开腌�
 
 Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开腌制配方配制与施用边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, 2.5-10 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_cure_emissions`
@@ -1222,12 +1368,14 @@ Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开腌
 
 Prepared Goat skeletal muscle meat 作为唯一的干燥投入山羊骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1237,12 +1385,14 @@ Prepared Goat skeletal muscle meat 作为唯一的干燥投入山羊骨骼肌肉
 
 Prepared Horse skeletal muscle meat 作为唯一的干燥投入马骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1252,12 +1402,14 @@ Prepared Horse skeletal muscle meat 作为唯一的干燥投入马骨骼肌肉�
 
 Prepared Turkey skeletal muscle meat 作为唯一的干燥投入火鸡骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1267,12 +1419,14 @@ Prepared Turkey skeletal muscle meat 作为唯一的干燥投入火鸡骨骼肌�
 
 Prepared Goat liver 作为唯一的干燥投入山羊肝进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1282,12 +1436,14 @@ Prepared Goat liver 作为唯一的干燥投入山羊肝进入受控干燥边界
 
 Cured Goat skeletal muscle meat 作为唯一的干燥投入山羊骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1297,12 +1453,14 @@ Cured Goat skeletal muscle meat 作为唯一的干燥投入山羊骨骼肌肉进
 
 Cured Horse skeletal muscle meat 作为唯一的干燥投入马骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1312,12 +1470,14 @@ Cured Horse skeletal muscle meat 作为唯一的干燥投入马骨骼肌肉进�
 
 Cured Turkey skeletal muscle meat 作为唯一的干燥投入火鸡骨骼肌肉进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1327,12 +1487,14 @@ Cured Turkey skeletal muscle meat 作为唯一的干燥投入火鸡骨骼肌肉�
 
 Cured Goat liver 作为唯一的干燥投入山羊肝进入受控干燥边界。仅当该精确中间体是声明干燥技术的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_materials`
@@ -1342,12 +1504,14 @@ Cured Goat liver 作为唯一的干燥投入山羊肝进入受控干燥边界。
 
 Electricity, medium voltage 作为唯一的阶段电力进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1357,12 +1521,14 @@ Electricity, medium voltage 作为唯一的阶段电力进入受控干燥边界�
 
 Steam, purchased 作为唯一的外购蒸汽进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1372,12 +1538,14 @@ Steam, purchased 作为唯一的外购蒸汽进入受控干燥边界。仅当该
 
 Hot water, purchased 作为唯一的外购热水进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1387,12 +1555,14 @@ Hot water, purchased 作为唯一的外购热水进入受控干燥边界。仅�
 
 Natural gas 作为唯一的天然气进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：天然气
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1402,12 +1572,14 @@ Natural gas 作为唯一的天然气进入受控干燥边界。仅当该精确�
 
 Diesel 作为唯一的柴油进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：柴油
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1417,12 +1589,14 @@ Diesel 作为唯一的柴油进入受控干燥边界。仅当该精确载体由�
 
 Liquefied petroleum gas 作为唯一的液化石油气进入受控干燥边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_utilities`
@@ -1444,12 +1618,14 @@ Liquefied petroleum gas 作为唯一的液化石油气进入受控干燥边界�
 
 Dried Goat skeletal muscle meat 作为唯一的干制山羊骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_outputs`
@@ -1459,12 +1635,14 @@ Dried Goat skeletal muscle meat 作为唯一的干制山羊骨骼肌肉离开受
 
 Dried Horse skeletal muscle meat 作为唯一的干制马骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_outputs`
@@ -1474,12 +1652,14 @@ Dried Horse skeletal muscle meat 作为唯一的干制马骨骼肌肉离开受�
 
 Dried Turkey skeletal muscle meat 作为唯一的干制火鸡骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_outputs`
@@ -1489,12 +1669,14 @@ Dried Turkey skeletal muscle meat 作为唯一的干制火鸡骨骼肌肉离开�
 
 Dried Goat liver 作为唯一的干制山羊肝离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_outputs`
@@ -1506,12 +1688,14 @@ Dried Goat liver 作为唯一的干制山羊肝离开受控干燥边界。仅当
 
 Rejected dried Goat skeletal muscle meat 作为唯一的不合格干制山羊骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected dried Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_residues`
@@ -1521,12 +1705,14 @@ Rejected dried Goat skeletal muscle meat 作为唯一的不合格干制山羊骨
 
 Rejected dried Horse skeletal muscle meat 作为唯一的不合格干制马骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected dried Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_residues`
@@ -1536,12 +1722,14 @@ Rejected dried Horse skeletal muscle meat 作为唯一的不合格干制马骨�
 
 Rejected dried Turkey skeletal muscle meat 作为唯一的不合格干制火鸡骨骼肌肉离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected dried Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_residues`
@@ -1551,12 +1739,14 @@ Rejected dried Turkey skeletal muscle meat 作为唯一的不合格干制火鸡�
 
 Rejected dried Goat liver 作为唯一的不合格干制山羊肝离开受控干燥边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected dried Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_residues`
@@ -1566,12 +1756,14 @@ Rejected dried Goat liver 作为唯一的不合格干制山羊肝离开受控干
 
 Dryer cleaning wastewater 作为唯一的干燥机清洗废水离开受控干燥边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dryer cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_residues`
@@ -1583,12 +1775,14 @@ Dryer cleaning wastewater 作为唯一的干燥机清洗废水离开受控干燥
 
 Water, to air 作为唯一的产品蒸发水离开受控干燥边界。根据声明干燥步骤中匹配物种和组织的质量及水分平衡计算。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：水，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1598,12 +1792,14 @@ Water, to air 作为唯一的产品蒸发水离开受控干燥边界。根据声
 
 Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开受控干燥边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1613,12 +1809,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开受�
 
 Nitrogen oxides, to air 作为唯一的氮氧化物释放离开受控干燥边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1628,12 +1826,14 @@ Nitrogen oxides, to air 作为唯一的氮氧化物释放离开受控干燥边�
 
 Sulfur oxides, to air 作为唯一的硫氧化物释放离开受控干燥边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硫氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1643,12 +1843,14 @@ Sulfur oxides, to air 作为唯一的硫氧化物释放离开受控干燥边界�
 
 Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开受控干燥边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, <=2.5 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1658,12 +1860,14 @@ Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开受�
 
 Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开受控干燥边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, 2.5-10 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_emissions`
@@ -1679,12 +1883,14 @@ Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开受
 
 Prepared Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1694,12 +1900,14 @@ Prepared Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼
 
 Prepared Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1709,12 +1917,14 @@ Prepared Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼�
 
 Prepared Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1724,12 +1934,14 @@ Prepared Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨�
 
 Prepared Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1739,12 +1951,14 @@ Prepared Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理
 
 Cured Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1754,12 +1968,14 @@ Cured Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼肌
 
 Cured Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1769,12 +1985,14 @@ Cured Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼肌�
 
 Cured Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1784,12 +2002,14 @@ Cured Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨骼�
 
 Cured Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1799,12 +2019,14 @@ Cured Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理边
 
 Dried Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1814,12 +2036,14 @@ Dried Goat skeletal muscle meat 作为唯一的烟熏处理投入山羊骨骼肌
 
 Dried Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1829,12 +2053,14 @@ Dried Horse skeletal muscle meat 作为唯一的烟熏处理投入马骨骼肌�
 
 Dried Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨骼肌肉进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1844,12 +2070,14 @@ Dried Turkey skeletal muscle meat 作为唯一的烟熏处理投入火鸡骨骼�
 
 Dried Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理边界。仅当该精确中间体是声明烟熏处理的记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_materials`
@@ -1859,12 +2087,14 @@ Dried Goat liver 作为唯一的烟熏处理投入山羊肝进入烟熏处理边
 
 Food-grade hardwood chips 作为唯一的食品级硬木片进入烟熏处理边界。为声明施用方法启用恰好一个实际烟熏介质行；不得将禁用燃料或废物作为烟熏介质。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Food-grade hardwood chips
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_inputs`
@@ -1874,12 +2104,14 @@ Food-grade hardwood chips 作为唯一的食品级硬木片进入烟熏处理边
 
 Food-grade hardwood sawdust 作为唯一的食品级硬木锯末进入烟熏处理边界。为声明施用方法启用恰好一个实际烟熏介质行；不得将禁用燃料或废物作为烟熏介质。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Food-grade hardwood sawdust
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_inputs`
@@ -1889,12 +2121,14 @@ Food-grade hardwood sawdust 作为唯一的食品级硬木锯末进入烟熏处�
 
 Purified food-grade smoke condensate 作为唯一的纯化烟熏液进入烟熏处理边界。为声明施用方法启用恰好一个实际烟熏介质行；不得将禁用燃料或废物作为烟熏介质。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Purified food-grade smoke condensate
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_inputs`
@@ -1904,12 +2138,14 @@ Purified food-grade smoke condensate 作为唯一的纯化烟熏液进入烟熏�
 
 Electricity, medium voltage 作为唯一的阶段电力进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1919,12 +2155,14 @@ Electricity, medium voltage 作为唯一的阶段电力进入烟熏处理边界�
 
 Steam, purchased 作为唯一的外购蒸汽进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1934,12 +2172,14 @@ Steam, purchased 作为唯一的外购蒸汽进入烟熏处理边界。仅当该
 
 Hot water, purchased 作为唯一的外购热水进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1949,12 +2189,14 @@ Hot water, purchased 作为唯一的外购热水进入烟熏处理边界。仅�
 
 Natural gas 作为唯一的天然气进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：天然气
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1964,12 +2206,14 @@ Natural gas 作为唯一的天然气进入烟熏处理边界。仅当该精确�
 
 Diesel 作为唯一的柴油进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：柴油
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1979,12 +2223,14 @@ Diesel 作为唯一的柴油进入烟熏处理边界。仅当该精确载体由�
 
 Liquefied petroleum gas 作为唯一的液化石油气进入烟熏处理边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_utilities`
@@ -1994,12 +2240,14 @@ Liquefied petroleum gas 作为唯一的液化石油气进入烟熏处理边界�
 
 Potable water 作为唯一的湿式洗涤器用水进入烟熏处理边界。仅当湿式洗涤器处理声明烟气流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_inputs`
@@ -2009,12 +2257,14 @@ Potable water 作为唯一的湿式洗涤器用水进入烟熏处理边界。仅
 
 Granular activated carbon 作为唯一的颗粒活性炭进入烟熏处理边界。仅当颗粒活性炭吸附处理声明烟气流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Granular activated carbon
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_inputs`
@@ -2036,12 +2286,14 @@ Granular activated carbon 作为唯一的颗粒活性炭进入烟熏处理边界
 
 Smoked Goat skeletal muscle meat 作为唯一的熏制山羊骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_outputs`
@@ -2051,12 +2303,14 @@ Smoked Goat skeletal muscle meat 作为唯一的熏制山羊骨骼肌肉离开�
 
 Smoked Horse skeletal muscle meat 作为唯一的熏制马骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_outputs`
@@ -2066,12 +2320,14 @@ Smoked Horse skeletal muscle meat 作为唯一的熏制马骨骼肌肉离开烟�
 
 Smoked Turkey skeletal muscle meat 作为唯一的熏制火鸡骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_outputs`
@@ -2081,12 +2337,14 @@ Smoked Turkey skeletal muscle meat 作为唯一的熏制火鸡骨骼肌肉离开
 
 Smoked Goat liver 作为唯一的熏制山羊肝离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_outputs`
@@ -2098,12 +2356,14 @@ Smoked Goat liver 作为唯一的熏制山羊肝离开烟熏处理边界。仅�
 
 Rejected smoked Goat skeletal muscle meat 作为唯一的不合格熏制山羊骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected smoked Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2113,12 +2373,14 @@ Rejected smoked Goat skeletal muscle meat 作为唯一的不合格熏制山羊�
 
 Rejected smoked Horse skeletal muscle meat 作为唯一的不合格熏制马骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected smoked Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2128,12 +2390,14 @@ Rejected smoked Horse skeletal muscle meat 作为唯一的不合格熏制马骨�
 
 Rejected smoked Turkey skeletal muscle meat 作为唯一的不合格熏制火鸡骨骼肌肉离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected smoked Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2143,12 +2407,14 @@ Rejected smoked Turkey skeletal muscle meat 作为唯一的不合格熏制火鸡
 
 Rejected smoked Goat liver 作为唯一的不合格熏制山羊肝离开烟熏处理边界。仅当精确物种和组织与声明批次一致时启用本行；否则须为未列身份新增精确原子行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Rejected smoked Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2158,12 +2424,14 @@ Rejected smoked Goat liver 作为唯一的不合格熏制山羊肝离开烟熏�
 
 Hardwood ash 作为唯一的硬木灰离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Hardwood ash
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2173,12 +2441,14 @@ Hardwood ash 作为唯一的硬木灰离开烟熏处理边界。仅当声明烟�
 
 Smoke-generator char 作为唯一的烟气发生器炭渣离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoke-generator char
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2188,12 +2458,14 @@ Smoke-generator char 作为唯一的烟气发生器炭渣离开烟熏处理边�
 
 Smoke tar condensate 作为唯一的烟焦油冷凝物离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoke tar condensate
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2203,12 +2475,14 @@ Smoke tar condensate 作为唯一的烟焦油冷凝物离开烟熏处理边界�
 
 Spent granular activated carbon 作为唯一的废活性炭离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Spent granular activated carbon
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2218,12 +2492,14 @@ Spent granular activated carbon 作为唯一的废活性炭离开烟熏处理边
 
 Smoke-scrubber liquor 作为唯一的烟气洗涤废液离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoke-scrubber liquor
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2233,12 +2509,14 @@ Smoke-scrubber liquor 作为唯一的烟气洗涤废液离开烟熏处理边界�
 
 Smokehouse cleaning wastewater 作为唯一的烟熏间清洗废水离开烟熏处理边界。仅当声明烟熏技术实际产生该精确流时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smokehouse cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_smoke_residues`
@@ -2250,12 +2528,14 @@ Smokehouse cleaning wastewater 作为唯一的烟熏间清洗废水离开烟熏�
 
 Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2265,12 +2545,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开烟�
 
 Carbon monoxide, to air 作为唯一的一氧化碳释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2280,12 +2562,14 @@ Carbon monoxide, to air 作为唯一的一氧化碳释放离开烟熏处理边�
 
 Nitrogen oxides, to air 作为唯一的氮氧化物释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2295,12 +2579,14 @@ Nitrogen oxides, to air 作为唯一的氮氧化物释放离开烟熏处理边�
 
 Sulfur oxides, to air 作为唯一的硫氧化物释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硫氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2310,12 +2596,14 @@ Sulfur oxides, to air 作为唯一的硫氧化物释放离开烟熏处理边界�
 
 Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, <=2.5 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2325,12 +2613,14 @@ Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开烟�
 
 Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, 2.5-10 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2340,12 +2630,14 @@ Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开烟
 
 Formaldehyde, to air 作为唯一的甲醛释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Formaldehyde, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2355,12 +2647,14 @@ Formaldehyde, to air 作为唯一的甲醛释放离开烟熏处理边界。仅�
 
 Acetaldehyde, to air 作为唯一的乙醛释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Acetaldehyde, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2370,12 +2664,14 @@ Acetaldehyde, to air 作为唯一的乙醛释放离开烟熏处理边界。仅�
 
 Acrolein, to air 作为唯一的丙烯醛释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Acrolein, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2385,12 +2681,14 @@ Acrolein, to air 作为唯一的丙烯醛释放离开烟熏处理边界。仅当
 
 Acetic acid, to air 作为唯一的乙酸释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Acetic acid, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2400,12 +2698,14 @@ Acetic acid, to air 作为唯一的乙酸释放离开烟熏处理边界。仅当
 
 Formic acid, to air 作为唯一的甲酸释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Formic acid, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2415,12 +2715,14 @@ Formic acid, to air 作为唯一的甲酸释放离开烟熏处理边界。仅当
 
 Propionic acid, to air 作为唯一的丙酸释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Propionic acid, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2430,12 +2732,14 @@ Propionic acid, to air 作为唯一的丙酸释放离开烟熏处理边界。仅
 
 Butyric acid, to air 作为唯一的丁酸释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Butyric acid, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2445,12 +2749,14 @@ Butyric acid, to air 作为唯一的丁酸释放离开烟熏处理边界。仅�
 
 Benzo[a]pyrene, to air 作为唯一的苯并[a]芘释放离开烟熏处理边界。仅当直接监测或有文件记录的场址计算为声明烟熏技术识别出该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Benzo[a]pyrene, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_smoke_emissions`
@@ -2466,12 +2772,14 @@ Benzo[a]pyrene, to air 作为唯一的苯并[a]芘释放离开烟熏处理边界
 
 Prepared Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2481,12 +2789,14 @@ Prepared Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨
 
 Prepared Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2496,12 +2806,14 @@ Prepared Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨�
 
 Prepared Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2511,12 +2823,14 @@ Prepared Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡�
 
 Prepared Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Prepared Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2526,12 +2840,14 @@ Prepared Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细
 
 Cured Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2541,12 +2857,14 @@ Cured Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼
 
 Cured Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2556,12 +2874,14 @@ Cured Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼�
 
 Cured Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2571,12 +2891,14 @@ Cured Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨�
 
 Cured Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2586,12 +2908,14 @@ Cured Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉
 
 Dried Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2601,12 +2925,14 @@ Dried Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼
 
 Dried Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2616,12 +2942,14 @@ Dried Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼�
 
 Dried Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2631,12 +2959,14 @@ Dried Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨�
 
 Dried Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2646,12 +2976,14 @@ Dried Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉
 
 Smoked Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2661,12 +2993,14 @@ Smoked Goat skeletal muscle meat 作为唯一的粉体生产线投入山羊骨�
 
 Smoked Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2676,12 +3010,14 @@ Smoked Horse skeletal muscle meat 作为唯一的粉体生产线投入马骨骼�
 
 Smoked Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨骼肌肉进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2691,12 +3027,14 @@ Smoked Turkey skeletal muscle meat 作为唯一的粉体生产线投入火鸡骨
 
 Smoked Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细粉或粗粉生产边界。仅当该精确中间体是企业特定食用粉路线的有文件记录进料时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_materials`
@@ -2706,12 +3044,14 @@ Smoked Goat liver 作为唯一的粉体生产线投入山羊肝进入食用细�
 
 Electricity, medium voltage 作为唯一的阶段电力进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2721,12 +3061,14 @@ Electricity, medium voltage 作为唯一的阶段电力进入食用细粉或粗�
 
 Steam, purchased 作为唯一的外购蒸汽进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2736,12 +3078,14 @@ Steam, purchased 作为唯一的外购蒸汽进入食用细粉或粗粉生产边
 
 Hot water, purchased 作为唯一的外购热水进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2751,12 +3095,14 @@ Hot water, purchased 作为唯一的外购热水进入食用细粉或粗粉生�
 
 Natural gas 作为唯一的天然气进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：天然气
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2766,12 +3112,14 @@ Natural gas 作为唯一的天然气进入食用细粉或粗粉生产边界。�
 
 Diesel 作为唯一的柴油进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：柴油
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2781,12 +3129,14 @@ Diesel 作为唯一的柴油进入食用细粉或粗粉生产边界。仅当该�
 
 Liquefied petroleum gas 作为唯一的液化石油气进入食用细粉或粗粉生产边界。仅当该精确载体由本过程消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_utilities`
@@ -2808,12 +3158,14 @@ Liquefied petroleum gas 作为唯一的液化石油气进入食用细粉或粗�
 
 Edible flour of Goat skeletal muscle meat 作为唯一的食用细粉：山羊骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用细粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2823,12 +3175,14 @@ Edible flour of Goat skeletal muscle meat 作为唯一的食用细粉：山羊�
 
 Edible flour of Horse skeletal muscle meat 作为唯一的食用细粉：马骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用细粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2838,12 +3192,14 @@ Edible flour of Horse skeletal muscle meat 作为唯一的食用细粉：马骨�
 
 Edible flour of Turkey skeletal muscle meat 作为唯一的食用细粉：火鸡骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用细粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2853,12 +3209,14 @@ Edible flour of Turkey skeletal muscle meat 作为唯一的食用细粉：火鸡
 
 Edible flour of Goat liver 作为唯一的食用细粉：山羊肝离开食用细粉或粗粉生产边界。仅当合格成品状态为食用细粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2868,12 +3226,14 @@ Edible flour of Goat liver 作为唯一的食用细粉：山羊肝离开食用�
 
 Edible meal of Goat skeletal muscle meat 作为唯一的食用粗粉：山羊骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用粗粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2883,12 +3243,14 @@ Edible meal of Goat skeletal muscle meat 作为唯一的食用粗粉：山羊骨
 
 Edible meal of Horse skeletal muscle meat 作为唯一的食用粗粉：马骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用粗粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2898,12 +3260,14 @@ Edible meal of Horse skeletal muscle meat 作为唯一的食用粗粉：马骨�
 
 Edible meal of Turkey skeletal muscle meat 作为唯一的食用粗粉：火鸡骨骼肌肉离开食用细粉或粗粉生产边界。仅当合格成品状态为食用粗粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2913,12 +3277,14 @@ Edible meal of Turkey skeletal muscle meat 作为唯一的食用粗粉：火鸡�
 
 Edible meal of Goat liver 作为唯一的食用粗粉：山羊肝离开食用细粉或粗粉生产边界。仅当合格成品状态为食用粗粉且企业特定路线有完整记录时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_outputs`
@@ -2930,12 +3296,14 @@ Edible meal of Goat liver 作为唯一的食用粗粉：山羊肝离开食用细
 
 Goat skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：山羊骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明筛分步骤移除该精确物种和组织的筛上物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat skeletal muscle meat milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -2945,12 +3313,14 @@ Goat skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：山�
 
 Horse skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：马骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明筛分步骤移除该精确物种和组织的筛上物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Horse skeletal muscle meat milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -2960,12 +3330,14 @@ Horse skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：马
 
 Turkey skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：火鸡骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明筛分步骤移除该精确物种和组织的筛上物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Turkey skeletal muscle meat milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -2975,12 +3347,14 @@ Turkey skeletal muscle meat milling oversize 作为唯一的粉碎筛上物：�
 
 Goat liver milling oversize 作为唯一的粉碎筛上物：山羊肝离开食用细粉或粗粉生产边界。仅当声明筛分步骤移除该精确物种和组织的筛上物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat liver milling oversize
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -2990,12 +3364,14 @@ Goat liver milling oversize 作为唯一的粉碎筛上物：山羊肝离开食�
 
 Goat skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残余物：山羊骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明粉尘控制装置收集该精确物种和组织残余物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat skeletal muscle meat powder-filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3005,12 +3381,14 @@ Goat skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残�
 
 Horse skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残余物：马骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明粉尘控制装置收集该精确物种和组织残余物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Horse skeletal muscle meat powder-filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3020,12 +3398,14 @@ Horse skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残�
 
 Turkey skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残余物：火鸡骨骼肌肉离开食用细粉或粗粉生产边界。仅当声明粉尘控制装置收集该精确物种和组织残余物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Turkey skeletal muscle meat powder-filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3035,12 +3415,14 @@ Turkey skeletal muscle meat powder-filter residue 作为唯一的粉体过滤残
 
 Goat liver powder-filter residue 作为唯一的粉体过滤残余物：山羊肝离开食用细粉或粗粉生产边界。仅当声明粉尘控制装置收集该精确物种和组织残余物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Goat liver powder-filter residue
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3050,12 +3432,14 @@ Goat liver powder-filter residue 作为唯一的粉体过滤残余物：山羊�
 
 Metal fragments from edible powder line 作为唯一的金属探测器剔除物离开食用细粉或粗粉生产边界。仅当在线探测器剔除该精确物理污染物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Metal fragments from edible powder line
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3065,12 +3449,14 @@ Metal fragments from edible powder line 作为唯一的金属探测器剔除物�
 
 Flour-line cleaning wastewater 作为唯一的食用粉生产线清洗废水离开食用细粉或粗粉生产边界。仅当采用湿式清洁时启用；干式清洁残余物保持为独立固体废物。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Flour-line cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_flour_residues`
@@ -3082,12 +3468,14 @@ Flour-line cleaning wastewater 作为唯一的食用粉生产线清洗废水离�
 
 Particulate matter, <=2.5 um, to air 作为唯一的食用粉细粉尘释放离开食用细粉或粗粉生产边界。仅当直接监测或有文件记录的物料衡算识别出该精确粒径级别释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, <=2.5 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_flour_emissions`
@@ -3097,12 +3485,14 @@ Particulate matter, <=2.5 um, to air 作为唯一的食用粉细粉尘释放离�
 
 Particulate matter, 2.5-10 um, to air 作为唯一的食用粉粗粉尘释放离开食用细粉或粗粉生产边界。仅当直接监测或有文件记录的物料衡算识别出该精确粒径级别释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, 2.5-10 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_flour_emissions`
@@ -3118,12 +3508,14 @@ Particulate matter, 2.5-10 um, to air 作为唯一的食用粉粗粉尘释放离
 
 Cured Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3133,12 +3525,14 @@ Cured Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌
 
 Cured Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3148,12 +3542,14 @@ Cured Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌�
 
 Cured Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3163,12 +3559,14 @@ Cured Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼�
 
 Cured Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Cured Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3178,12 +3576,14 @@ Cured Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行
 
 Dried Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3193,12 +3593,14 @@ Dried Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌
 
 Dried Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3208,12 +3610,14 @@ Dried Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌�
 
 Dried Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3223,12 +3627,14 @@ Dried Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼�
 
 Dried Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dried Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3238,12 +3644,14 @@ Dried Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行
 
 Smoked Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3253,12 +3661,14 @@ Smoked Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼�
 
 Smoked Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3268,12 +3678,14 @@ Smoked Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌�
 
 Smoked Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3283,12 +3695,14 @@ Smoked Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼
 
 Smoked Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoked Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3298,12 +3712,14 @@ Smoked Goat liver 作为唯一的合格包装投入山羊肝进入包装与放�
 
 Edible flour of Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3313,12 +3729,14 @@ Edible flour of Goat skeletal muscle meat 作为唯一的合格包装投入山�
 
 Edible flour of Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3328,12 +3746,14 @@ Edible flour of Horse skeletal muscle meat 作为唯一的合格包装投入马�
 
 Edible flour of Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3343,12 +3763,14 @@ Edible flour of Turkey skeletal muscle meat 作为唯一的合格包装投入火
 
 Edible flour of Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible flour of Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3358,12 +3780,14 @@ Edible flour of Goat liver 作为唯一的合格包装投入山羊肝进入包�
 
 Edible meal of Goat skeletal muscle meat 作为唯一的合格包装投入山羊骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Goat skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3373,12 +3797,14 @@ Edible meal of Goat skeletal muscle meat 作为唯一的合格包装投入山羊
 
 Edible meal of Horse skeletal muscle meat 作为唯一的合格包装投入马骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Horse skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3388,12 +3814,14 @@ Edible meal of Horse skeletal muscle meat 作为唯一的合格包装投入马�
 
 Edible meal of Turkey skeletal muscle meat 作为唯一的合格包装投入火鸡骨骼肌肉进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Turkey skeletal muscle meat
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3403,12 +3831,14 @@ Edible meal of Turkey skeletal muscle meat 作为唯一的合格包装投入火�
 
 Edible meal of Goat liver 作为唯一的合格包装投入山羊肝进入包装与放行边界。启用与声明参考批次匹配的恰好一个合格物种-组织-状态投入。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Edible meal of Goat liver
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量毛重和皮重，保持批次身份，并与过程投入、产出、不合格品和水分变化核对。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_products`
@@ -3418,12 +3848,14 @@ Edible meal of Goat liver 作为唯一的合格包装投入山羊肝进入包装
 
 Electricity, medium voltage 作为唯一的包装线电力进入包装与放行边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_energy`
@@ -3433,12 +3865,14 @@ Electricity, medium voltage 作为唯一的包装线电力进入包装与放行�
 
 Nitrogen, gaseous 作为唯一的包装氮气进入包装与放行边界。仅当声明包装气氛或冷却配置使用该精确气体时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Nitrogen, gaseous
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3448,12 +3882,14 @@ Nitrogen, gaseous 作为唯一的包装氮气进入包装与放行边界。仅�
 
 Carbon dioxide, gaseous 作为唯一的包装二氧化碳进入包装与放行边界。仅当声明包装气氛或冷却配置使用该精确气体时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Carbon dioxide, gaseous
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3463,12 +3899,14 @@ Carbon dioxide, gaseous 作为唯一的包装二氧化碳进入包装与放行�
 
 Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入包装与放行边界。仅当成品调理或储存中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Ammonia, anhydrous
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_refrigerants`
@@ -3478,12 +3916,14 @@ Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入包装与放行边�
 
 1,1,1,2-Tetrafluoroethane 作为唯一的R-134a 制冷剂补充进入包装与放行边界。仅当成品调理或储存中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：1,1,1,2-Tetrafluoroethane
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_refrigerants`
@@ -3493,12 +3933,14 @@ Ammonia, anhydrous 作为唯一的R-717 制冷剂补充进入包装与放行边�
 
 Carbon dioxide, liquid 作为唯一的R-744 制冷剂补充进入包装与放行边界。仅当成品调理或储存中存在该精确制冷剂时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Carbon dioxide, liquid
 - 流属性/单位：Mass / kg
 - 数量规则：根据匹配报告期的钢瓶称量、采购、回收和维护记录确定物质特定补充量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_refrigerants`
@@ -3508,12 +3950,14 @@ Carbon dioxide, liquid 作为唯一的R-744 制冷剂补充进入包装与放行
 
 Low-density polyethylene film 作为唯一的低密度聚乙烯薄膜进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：低密度聚乙烯薄膜
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3523,12 +3967,14 @@ Low-density polyethylene film 作为唯一的低密度聚乙烯薄膜进入包�
 
 Polyamide film 作为唯一的聚酰胺薄膜进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Polyamide film
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3538,12 +3984,14 @@ Polyamide film 作为唯一的聚酰胺薄膜进入包装与放行边界。仅�
 
 Polyethylene terephthalate film 作为唯一的聚对苯二甲酸乙二醇酯薄膜进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Polyethylene terephthalate film
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3553,12 +4001,14 @@ Polyethylene terephthalate film 作为唯一的聚对苯二甲酸乙二醇酯薄
 
 Aluminium foil 作为唯一的铝箔进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Aluminium foil
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3568,12 +4018,14 @@ Aluminium foil 作为唯一的铝箔进入包装与放行边界。仅当该精�
 
 Regenerated cellulose film 作为唯一的再生纤维素薄膜进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Regenerated cellulose film
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3583,12 +4035,14 @@ Regenerated cellulose film 作为唯一的再生纤维素薄膜进入包装与�
 
 Paper sack 作为唯一的纸袋进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Paper sack
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3598,12 +4052,14 @@ Paper sack 作为唯一的纸袋进入包装与放行边界。仅当该精确组
 
 Jute sack 作为唯一的黄麻袋进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Jute sack
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3613,12 +4069,14 @@ Jute sack 作为唯一的黄麻袋进入包装与放行边界。仅当该精确�
 
 Corrugated cardboard box 作为唯一的瓦楞纸箱进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Corrugated cardboard box
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3628,12 +4086,14 @@ Corrugated cardboard box 作为唯一的瓦楞纸箱进入包装与放行边界�
 
 Glass jar 作为唯一的玻璃罐进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Glass jar
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3643,12 +4103,14 @@ Glass jar 作为唯一的玻璃罐进入包装与放行边界。仅当该精确�
 
 Polypropylene pail 作为唯一的聚丙烯桶进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Polypropylene pail
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3658,12 +4120,14 @@ Polypropylene pail 作为唯一的聚丙烯桶进入包装与放行边界。仅�
 
 Paper label 作为唯一的纸标签进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：纸质标签
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3673,12 +4137,14 @@ Paper label 作为唯一的纸标签进入包装与放行边界。仅当该精�
 
 Wooden pallet 作为唯一的木托盘进入包装与放行边界。仅当该精确组件出现在实际包装材料清单中时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：木托盘
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_materials`
@@ -3700,12 +4166,14 @@ Wooden pallet 作为唯一的木托盘进入包装与放行边界。仅当该精
 
 Other meat and edible meat offal, salted, in brine, dried or smoked; edible flours and meals of meat or meat offal 作为唯一的合格 CPC 21183 参考产品离开包装与放行边界。这是唯一含 UUID 的清单行，须与锁定的物种、组织、路线顺序、成品状态和批次一致。其数量与所有其他交换分开保存。
 
+产出计量　将该唯一参考产出设为恰好 1 kg 净合格产品，包装质量不计入；保留所有必需限定信息。
+
 - 选定流：盐腌、盐水、风干或熏制的其他肉类和可食用肉类内脏，肉类或肉类内脏的可食用粉和粉 `47ac991c-00e2-4c29-8df0-7a7b867c3e97`
 - 流属性/单位：Mass / kg
-- 数量规则：将该唯一参考产出设为恰好 1 kg 净合格产品，包装质量不计入；保留所有必需限定信息。
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_pack_products`
@@ -3717,12 +4185,14 @@ Other meat and edible meat offal, salted, in brine, dried or smoked; edible flou
 
 Waste low-density polyethylene film 作为唯一的废低密度聚乙烯薄膜离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：废低密度聚乙烯薄膜
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3732,12 +4202,14 @@ Waste low-density polyethylene film 作为唯一的废低密度聚乙烯薄膜�
 
 Waste polyamide film 作为唯一的废聚酰胺薄膜离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste polyamide film
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3747,12 +4219,14 @@ Waste polyamide film 作为唯一的废聚酰胺薄膜离开包装与放行边�
 
 Waste polyethylene terephthalate film 作为唯一的废聚对苯二甲酸乙二醇酯薄膜离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste polyethylene terephthalate film
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3762,12 +4236,14 @@ Waste polyethylene terephthalate film 作为唯一的废聚对苯二甲酸乙二
 
 Waste aluminium foil 作为唯一的废铝箔离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste aluminium foil
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3777,12 +4253,14 @@ Waste aluminium foil 作为唯一的废铝箔离开包装与放行边界。仅�
 
 Waste regenerated cellulose film 作为唯一的废再生纤维素薄膜离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste regenerated cellulose film
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3792,12 +4270,14 @@ Waste regenerated cellulose film 作为唯一的废再生纤维素薄膜离开�
 
 Waste paper sack 作为唯一的废纸袋离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste paper sack
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3807,12 +4287,14 @@ Waste paper sack 作为唯一的废纸袋离开包装与放行边界。仅当该
 
 Waste jute sack 作为唯一的废黄麻袋离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste jute sack
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3822,12 +4304,14 @@ Waste jute sack 作为唯一的废黄麻袋离开包装与放行边界。仅当�
 
 Waste corrugated cardboard box 作为唯一的废瓦楞纸箱离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste corrugated cardboard box
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3837,12 +4321,14 @@ Waste corrugated cardboard box 作为唯一的废瓦楞纸箱离开包装与放�
 
 Waste glass jar 作为唯一的废玻璃罐离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste glass jar
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3852,12 +4338,14 @@ Waste glass jar 作为唯一的废玻璃罐离开包装与放行边界。仅当�
 
 Waste polypropylene pail 作为唯一的废聚丙烯桶离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Waste polypropylene pail
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3867,12 +4355,14 @@ Waste polypropylene pail 作为唯一的废聚丙烯桶离开包装与放行边�
 
 Waste paper label 作为唯一的废纸标签离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：废纸质标签
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3882,12 +4372,14 @@ Waste paper label 作为唯一的废纸标签离开包装与放行边界。仅�
 
 Waste wooden pallet 作为唯一的废木托盘离开包装与放行边界。仅当该精确包装组件在前景边界内成为废物时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：废木托盘
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3897,12 +4389,14 @@ Waste wooden pallet 作为唯一的废木托盘离开包装与放行边界。仅
 
 Packaging-line washwater 作为唯一的包装线冲洗废水离开包装与放行边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Packaging-line washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pack_waste`
@@ -3914,12 +4408,14 @@ Packaging-line washwater 作为唯一的包装线冲洗废水离开包装与放�
 
 Ammonia, to air 作为唯一的R-717 氨释放离开包装与放行边界。当 R-717 平衡识别出释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -3929,12 +4425,14 @@ Ammonia, to air 作为唯一的R-717 氨释放离开包装与放行边界。当 
 
 1,1,1,2-Tetrafluoroethane, to air 作为唯一的R-134a 释放离开包装与放行边界。当 R-134a 平衡识别出释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -3944,12 +4442,14 @@ Ammonia, to air 作为唯一的R-717 氨释放离开包装与放行边界。当 
 
 Carbon dioxide, fossil, to air 作为唯一的化石来源 R-744 释放离开包装与放行边界。仅对化石来源 R-744 释放启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -3959,12 +4459,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石来源 R-744 释放离开包
 
 Carbon dioxide, biogenic, to air 作为唯一的生物源 R-744 释放离开包装与放行边界。仅对生物源 R-744 释放启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：生物源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -3974,12 +4476,14 @@ Carbon dioxide, biogenic, to air 作为唯一的生物源 R-744 释放离开包�
 
 Nitrogen, to air 作为唯一的包装氮气释放离开包装与放行边界。仅当包装氮气在前景边界内释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Nitrogen, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -3989,12 +4493,14 @@ Nitrogen, to air 作为唯一的包装氮气释放离开包装与放行边界。
 
 Carbon dioxide, fossil, to air 作为唯一的化石来源包装二氧化碳释放离开包装与放行边界。仅对化石来源包装二氧化碳启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -4004,12 +4510,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石来源包装二氧化碳释�
 
 Carbon dioxide, biogenic, to air 作为唯一的生物源包装二氧化碳释放离开包装与放行边界。仅对生物源包装二氧化碳启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：生物源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_emissions`
@@ -4025,12 +4533,14 @@ Carbon dioxide, biogenic, to air 作为唯一的生物源包装二氧化碳释�
 
 Potable water 作为唯一的卫生用水进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4040,12 +4550,14 @@ Potable water 作为唯一的卫生用水进入清洗与消毒边界。仅当该
 
 Electricity, medium voltage 作为唯一的卫生作业电力进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4055,12 +4567,14 @@ Electricity, medium voltage 作为唯一的卫生作业电力进入清洗与消�
 
 Steam, purchased 作为唯一的外购卫生蒸汽进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4070,12 +4584,14 @@ Steam, purchased 作为唯一的外购卫生蒸汽进入清洗与消毒边界。
 
 Hot water, purchased 作为唯一的外购卫生热水进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4085,12 +4601,14 @@ Hot water, purchased 作为唯一的外购卫生热水进入清洗与消毒边�
 
 Natural gas 作为唯一的卫生作业天然气进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：天然气
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4100,12 +4618,14 @@ Natural gas 作为唯一的卫生作业天然气进入清洗与消毒边界。�
 
 Diesel 作为唯一的卫生作业柴油进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：柴油
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4115,12 +4635,14 @@ Diesel 作为唯一的卫生作业柴油进入清洗与消毒边界。仅当该�
 
 Liquefied petroleum gas 作为唯一的卫生作业液化石油气进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：液化石油气
 - 流属性/单位：Mass / kg
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4130,12 +4652,14 @@ Liquefied petroleum gas 作为唯一的卫生作业液化石油气进入清洗�
 
 Sodium hydroxide 作为唯一的氢氧化钠清洗剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4145,12 +4669,14 @@ Sodium hydroxide 作为唯一的氢氧化钠清洗剂进入清洗与消毒边界
 
 Nitric acid 作为唯一的硝酸清洗剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硝酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4160,12 +4686,14 @@ Nitric acid 作为唯一的硝酸清洗剂进入清洗与消毒边界。仅当�
 
 Phosphoric acid 作为唯一的磷酸清洗剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：磷酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4175,12 +4703,14 @@ Phosphoric acid 作为唯一的磷酸清洗剂进入清洗与消毒边界。仅�
 
 Peracetic acid 作为唯一的过氧乙酸消毒剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：过氧乙酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4190,12 +4720,14 @@ Peracetic acid 作为唯一的过氧乙酸消毒剂进入清洗与消毒边界�
 
 Sodium hypochlorite 作为唯一的次氯酸钠消毒剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：次氯酸钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4205,12 +4737,14 @@ Sodium hypochlorite 作为唯一的次氯酸钠消毒剂进入清洗与消毒边
 
 Benzalkonium chloride 作为唯一的苯扎氯铵消毒剂进入清洗与消毒边界。仅当该精确卫生投入在前景边界内消耗时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：苯扎氯铵
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_inputs`
@@ -4236,12 +4770,14 @@ Benzalkonium chloride 作为唯一的苯扎氯铵消毒剂进入清洗与消毒�
 
 Sodium-hydroxide sanitation wastewater 作为唯一的氢氧化钠卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium-hydroxide sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4251,12 +4787,14 @@ Sodium-hydroxide sanitation wastewater 作为唯一的氢氧化钠卫生废水�
 
 Nitric-acid sanitation wastewater 作为唯一的硝酸卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Nitric-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4266,12 +4804,14 @@ Nitric-acid sanitation wastewater 作为唯一的硝酸卫生废水离开清洗�
 
 Phosphoric-acid sanitation wastewater 作为唯一的磷酸卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Phosphoric-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4281,12 +4821,14 @@ Phosphoric-acid sanitation wastewater 作为唯一的磷酸卫生废水离开清
 
 Peracetic-acid sanitation wastewater 作为唯一的过氧乙酸卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Peracetic-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4296,12 +4838,14 @@ Peracetic-acid sanitation wastewater 作为唯一的过氧乙酸卫生废水离�
 
 Sodium-hypochlorite sanitation wastewater 作为唯一的次氯酸钠卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium-hypochlorite sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4311,12 +4855,14 @@ Sodium-hypochlorite sanitation wastewater 作为唯一的次氯酸钠卫生废�
 
 Benzalkonium-chloride sanitation wastewater 作为唯一的苯扎氯铵卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Benzalkonium-chloride sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4326,12 +4872,14 @@ Benzalkonium-chloride sanitation wastewater 作为唯一的苯扎氯铵卫生废
 
 Final-rinse sanitation wastewater 作为唯一的末次漂洗卫生废水离开清洗与消毒边界。仅当该精确废水流被单独产生或跟踪时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：末次冲洗消毒废水
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4341,12 +4889,14 @@ Final-rinse sanitation wastewater 作为唯一的末次漂洗卫生废水离开�
 
 Sanitation floor sweepings 作为唯一的卫生地面清扫物离开清洗与消毒边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sanitation floor sweepings
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_residues`
@@ -4358,12 +4908,14 @@ Sanitation floor sweepings 作为唯一的卫生地面清扫物离开清洗与�
 
 Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开清洗与消毒边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_emissions`
@@ -4373,12 +4925,14 @@ Carbon dioxide, fossil, to air 作为唯一的化石二氧化碳释放离开清�
 
 Nitrogen oxides, to air 作为唯一的氮氧化物释放离开清洗与消毒边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_emissions`
@@ -4388,12 +4942,14 @@ Nitrogen oxides, to air 作为唯一的氮氧化物释放离开清洗与消毒�
 
 Sulfur oxides, to air 作为唯一的硫氧化物释放离开清洗与消毒边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硫氧化物，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_emissions`
@@ -4403,12 +4959,14 @@ Sulfur oxides, to air 作为唯一的硫氧化物释放离开清洗与消毒边�
 
 Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开清洗与消毒边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, <=2.5 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_emissions`
@@ -4418,12 +4976,14 @@ Particulate matter, <=2.5 um, to air 作为唯一的细颗粒物释放离开清�
 
 Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开清洗与消毒边界。当与本过程关联的场内燃烧或直接加热可能释放该精确物质时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Particulate matter, 2.5-10 um, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_emissions`
@@ -4439,12 +4999,14 @@ Particulate matter, 2.5-10 um, to air 作为唯一的粗颗粒物释放离开清
 
 Electricity, medium voltage 作为唯一的废水处理电力进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：中压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_utilities`
@@ -4454,12 +5016,14 @@ Electricity, medium voltage 作为唯一的废水处理电力进入场内废水�
 
 Potable water 作为唯一的处理聚合物配制用水进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：从专用仪表读取该已命名载体，或使用有文件记录的因果驱动因子分配经核对的共用仪表；不得合并另一载体。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_utilities`
@@ -4469,12 +5033,14 @@ Potable water 作为唯一的处理聚合物配制用水进入场内废水处理
 
 Ferric chloride 作为唯一的氯化铁混凝剂进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氯化铁
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_consumables`
@@ -4484,12 +5050,14 @@ Ferric chloride 作为唯一的氯化铁混凝剂进入场内废水处理边界�
 
 Anionic polyacrylamide 作为唯一的阴离子聚丙烯酰胺絮凝剂进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：阴离子聚丙烯酰胺
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_consumables`
@@ -4499,12 +5067,14 @@ Anionic polyacrylamide 作为唯一的阴离子聚丙烯酰胺絮凝剂进入场
 
 Sodium hydroxide 作为唯一的废水处理氢氧化钠进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_consumables`
@@ -4514,12 +5084,14 @@ Sodium hydroxide 作为唯一的废水处理氢氧化钠进入场内废水处理
 
 Sulfuric acid 作为唯一的废水处理硫酸进入场内废水处理边界。仅当场内处理消耗该精确投入时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：硫酸
 - 流属性/单位：Mass / kg
 - 数量规则：根据批次领用与退库记录称量这一种配方成分，并与获批产品特定配方核对；本 PCR 不提供默认剂量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_consumables`
@@ -4531,12 +5103,14 @@ Sulfuric acid 作为唯一的废水处理硫酸进入场内废水处理边界。
 
 Raw-material preparation washwater 作为唯一的原料整理清洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Raw-material preparation washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4546,12 +5120,14 @@ Raw-material preparation washwater 作为唯一的原料整理清洗废水进水
 
 Curing-rinse wastewater 作为唯一的腌制漂洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Curing-rinse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4561,12 +5137,14 @@ Curing-rinse wastewater 作为唯一的腌制漂洗废水进水进入场内废�
 
 Curing-equipment washwater 作为唯一的腌制设备清洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Curing-equipment washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4576,12 +5154,14 @@ Curing-equipment washwater 作为唯一的腌制设备清洗废水进水进入�
 
 Dryer cleaning wastewater 作为唯一的干燥机清洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dryer cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4591,12 +5171,14 @@ Dryer cleaning wastewater 作为唯一的干燥机清洗废水进水进入场内
 
 Smoke-scrubber liquor 作为唯一的烟气洗涤废液进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smoke-scrubber liquor
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4606,12 +5188,14 @@ Smoke-scrubber liquor 作为唯一的烟气洗涤废液进水进入场内废水�
 
 Smokehouse cleaning wastewater 作为唯一的烟熏间清洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Smokehouse cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4621,12 +5205,14 @@ Smokehouse cleaning wastewater 作为唯一的烟熏间清洗废水进水进入�
 
 Flour-line cleaning wastewater 作为唯一的食用粉生产线清洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Flour-line cleaning wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4636,12 +5222,14 @@ Flour-line cleaning wastewater 作为唯一的食用粉生产线清洗废水进�
 
 Packaging-line washwater 作为唯一的包装线冲洗废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Packaging-line washwater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4651,12 +5239,14 @@ Packaging-line washwater 作为唯一的包装线冲洗废水进水进入场内�
 
 Sodium-hydroxide sanitation wastewater 作为唯一的氢氧化钠卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium-hydroxide sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4666,12 +5256,14 @@ Sodium-hydroxide sanitation wastewater 作为唯一的氢氧化钠卫生废水�
 
 Nitric-acid sanitation wastewater 作为唯一的硝酸卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Nitric-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4681,12 +5273,14 @@ Nitric-acid sanitation wastewater 作为唯一的硝酸卫生废水进水进入�
 
 Phosphoric-acid sanitation wastewater 作为唯一的磷酸卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Phosphoric-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4696,12 +5290,14 @@ Phosphoric-acid sanitation wastewater 作为唯一的磷酸卫生废水进水进
 
 Peracetic-acid sanitation wastewater 作为唯一的过氧乙酸卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Peracetic-acid sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4711,12 +5307,14 @@ Peracetic-acid sanitation wastewater 作为唯一的过氧乙酸卫生废水进�
 
 Sodium-hypochlorite sanitation wastewater 作为唯一的次氯酸钠卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Sodium-hypochlorite sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4726,12 +5324,14 @@ Sodium-hypochlorite sanitation wastewater 作为唯一的次氯酸钠卫生废�
 
 Benzalkonium-chloride sanitation wastewater 作为唯一的苯扎氯铵卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Benzalkonium-chloride sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4741,12 +5341,14 @@ Benzalkonium-chloride sanitation wastewater 作为唯一的苯扎氯铵卫生废
 
 Final-rinse sanitation wastewater 作为唯一的末次漂洗卫生废水进水进入场内废水处理边界。仅当该精确已命名流在场内处理时启用，并保留其上游行链接。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：末次冲洗消毒废水
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_influent`
@@ -4764,12 +5366,14 @@ Final-rinse sanitation wastewater 作为唯一的末次漂洗卫生废水进水�
 
 Recovered wastewater grease 作为唯一的回收废水油脂离开场内废水处理边界。仅当回收油脂有文件记录的合法产品去向时启用；否则使用废弃油脂废物流行。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Recovered wastewater grease
 - 流属性/单位：Mass / kg
 - 数量规则：使用校准秤测量净产出质量，保留精确物种、组织、路线、状态和批次链接，并防止在另一产出中重复报告。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4781,12 +5385,14 @@ Recovered wastewater grease 作为唯一的回收废水油脂离开场内废水�
 
 Wastewater screenings 作为唯一的废水筛渣离开场内废水处理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Wastewater screenings
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4796,12 +5402,14 @@ Wastewater screenings 作为唯一的废水筛渣离开场内废水处理边界�
 
 Dissolved-air-flotation sludge 作为唯一的溶气气浮污泥离开场内废水处理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dissolved-air-flotation sludge
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4811,12 +5419,14 @@ Dissolved-air-flotation sludge 作为唯一的溶气气浮污泥离开场内废�
 
 Biological wastewater sludge 作为唯一的生化废水污泥离开场内废水处理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Biological wastewater sludge
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4826,12 +5436,14 @@ Biological wastewater sludge 作为唯一的生化废水污泥离开场内废水
 
 Discarded wastewater grease 作为唯一的废弃废水油脂离开场内废水处理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Discarded wastewater grease
 - 流属性/单位：Mass / kg
 - 数量规则：通过校准容器称量或体积记录分别测量该已命名废物，并保留其处理去向及产品/废物判定。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4841,12 +5453,14 @@ Discarded wastewater grease 作为唯一的废弃废水油脂离开场内废水�
 
 Treated wastewater effluent 作为唯一的处理废水出水离开场内废水处理边界。仅在该交换对声明批次实际发生时记录。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Treated wastewater effluent
 - 流属性/单位：Volume / m3
 - 数量规则：在混合前使用专用流量计、罐体记录或有文件记录的水力分配测量该已命名废水，并保留其去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wwt_outputs`
@@ -4858,12 +5472,14 @@ Treated wastewater effluent 作为唯一的处理废水出水离开场内废水�
 
 Biochemical oxygen demand, 5 days, to water 作为唯一的五日生化需氧量排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Biochemical oxygen demand, 5 days, to water
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4873,12 +5489,14 @@ Biochemical oxygen demand, 5 days, to water 作为唯一的五日生化需氧量
 
 Chemical oxygen demand, to water 作为唯一的化学需氧量排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：化学需氧量，排入水体
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4888,12 +5506,14 @@ Chemical oxygen demand, to water 作为唯一的化学需氧量排放离开场�
 
 Total suspended solids, to water 作为唯一的总悬浮固体排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Total suspended solids, to water
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4903,12 +5523,14 @@ Total suspended solids, to water 作为唯一的总悬浮固体排放离开场�
 
 Total nitrogen, to water 作为唯一的总氮排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Total nitrogen, to water
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4918,12 +5540,14 @@ Total nitrogen, to water 作为唯一的总氮排放离开场内废水处理边�
 
 Total phosphorus, to water 作为唯一的总磷排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Total phosphorus, to water
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4933,12 +5557,14 @@ Total phosphorus, to water 作为唯一的总磷排放离开场内废水处理�
 
 Chloride, to water 作为唯一的氯化物排放离开场内废水处理边界。仅当声明排放监测或要求该精确参数时启用；不得以另一参数替代。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Chloride, to water
 - 流属性/单位：Mass / kg
 - 数量规则：将匹配出水体积乘以该单项污染物实测浓度计算水体释放，并保留单位换算和采样基准。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_water_emissions`
@@ -4948,12 +5574,14 @@ Chloride, to water 作为唯一的氯化物排放离开场内废水处理边界�
 
 Methane, biogenic, to air 作为唯一的生物源甲烷释放离开场内废水处理边界。仅当直接监测或有文件记录的场址计算识别出该精确处理释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：生物源甲烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_air_emissions`
@@ -4963,12 +5591,14 @@ Methane, biogenic, to air 作为唯一的生物源甲烷释放离开场内废水
 
 Carbon dioxide, biogenic, to air 作为唯一的生物源二氧化碳释放离开场内废水处理边界。仅当直接监测或有文件记录的场址计算识别出该精确处理释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：生物源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_air_emissions`
@@ -4978,12 +5608,14 @@ Carbon dioxide, biogenic, to air 作为唯一的生物源二氧化碳释放离�
 
 Dinitrogen monoxide, to air 作为唯一的氧化亚氮释放离开场内废水处理边界。仅当直接监测或有文件记录的场址计算识别出该精确处理释放时启用。其数量与所有其他交换分开保存。
 
+按工厂门合格产品净质量核算，扣除包装。
+
 - 选定流：Dinitrogen monoxide, to air
 - 流属性/单位：Mass / kg
 - 数量规则：直接测量这一种物质，或使用匹配的前景活动记录和有文件记录的场址特定因子计算；本 PCR 不提供默认因子。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 工厂门口净合格 CPC 21183 参考产品，包装质量不计入
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_wwt_air_emissions`
@@ -5002,52 +5634,54 @@ Dinitrogen monoxide, to air 作为唯一的氧化亚氮释放离开场内废水�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_materials` | `raw_material_receipt_and_preparation` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_receipt_utilities` | `raw_material_receipt_and_preparation` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_receipt_refrigerants` | `raw_material_receipt_and_preparation` | 物质特定制冷剂补充与释放 | 制冷剂维护与库存记录 | row_id; refrigerant_identity; origin; opening_stock; purchased_mass; recovered_mass; closing_stock; make_up_mass; released_mass; unit; service_event_id; timestamp | 对一种制冷剂及来源核对钢瓶称量、采购、回收、期末库存和维护事件。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 钢瓶校准；维护记录；采购记录；物质平衡 |
-| `cp_receipt_outputs` | `raw_material_receipt_and_preparation` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_receipt_residues` | `raw_material_receipt_and_preparation` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_cure_materials` | `cure_formulation_and_application` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_cure_formulation` | `cure_formulation_and_application` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_cure_utilities` | `cure_formulation_and_application` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_cure_outputs` | `cure_formulation_and_application` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_cure_residues` | `cure_formulation_and_application` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_cure_emissions` | `cure_formulation_and_application` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_drying_materials` | `controlled_drying` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_drying_utilities` | `controlled_drying` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_drying_outputs` | `controlled_drying` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_drying_residues` | `controlled_drying` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_drying_emissions` | `controlled_drying` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_smoke_materials` | `smoke_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_smoke_inputs` | `smoke_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_smoke_utilities` | `smoke_treatment` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_smoke_outputs` | `smoke_treatment` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_smoke_residues` | `smoke_treatment` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_smoke_emissions` | `smoke_treatment` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_flour_materials` | `edible_flour_meal_production` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_flour_utilities` | `edible_flour_meal_production` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_flour_outputs` | `edible_flour_meal_production` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_flour_residues` | `edible_flour_meal_production` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_flour_emissions` | `edible_flour_meal_production` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_pack_products` | `packaging_and_release` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_pack_energy` | `packaging_and_release` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_pack_materials` | `packaging_and_release` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_pack_refrigerants` | `packaging_and_release` | 物质特定制冷剂补充与释放 | 制冷剂维护与库存记录 | row_id; refrigerant_identity; origin; opening_stock; purchased_mass; recovered_mass; closing_stock; make_up_mass; released_mass; unit; service_event_id; timestamp | 对一种制冷剂及来源核对钢瓶称量、采购、回收、期末库存和维护事件。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 钢瓶校准；维护记录；采购记录；物质平衡 |
-| `cp_pack_waste` | `packaging_and_release` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_pack_emissions` | `packaging_and_release` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_sanitation_inputs` | `cleaning_and_disinfection` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_sanitation_residues` | `cleaning_and_disinfection` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
-| `cp_sanitation_emissions` | `cleaning_and_disinfection` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
-| `cp_wwt_utilities` | `onsite_wastewater_treatment` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 仪表校准；发票；储罐核对；分配工作表 |
-| `cp_wwt_consumables` | `onsite_wastewater_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；库存台账；获批配方；批次追溯 |
-| `cp_wwt_influent` | `onsite_wastewater_treatment` | 一种已命名场内废水进水 | 流特定流量计或罐体转移记录 | row_id; source_row_id; stream_identity; volume; unit; treatment_train; transfer_time; meter_id; timestamp | 将一种废水投入关联至其上游行，在混合前测量，并核对处理线进水。 | m3 | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 流量计校准；来源行交叉表；水力平衡 |
-| `cp_wwt_outputs` | `onsite_wastewater_treatment` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 秤校准；放行记录；路线追溯；质量平衡批准 |
-| `cp_wwt_water_emissions` | `onsite_wastewater_treatment` | 单项处理出水污染物负荷 | 流量比例样品和实验室结果 | row_id; discharge_id; pollutant_identity; effluent_volume; concentration; volume_unit; concentration_unit; sampling_method; laboratory_id; timestamp | 将一个实测浓度与相应出水体积匹配，并保留采样和分析元数据。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 认可实验室报告；流量计校准；样品交接记录 |
-| `cp_wwt_air_emissions` | `onsite_wastewater_treatment` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_receipt_materials` | `raw_material_receipt_and_preparation` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_receipt_utilities` | `raw_material_receipt_and_preparation` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_receipt_refrigerants` | `raw_material_receipt_and_preparation` | 物质特定制冷剂补充与释放 | 制冷剂维护与库存记录 | row_id; refrigerant_identity; origin; opening_stock; purchased_mass; recovered_mass; closing_stock; make_up_mass; released_mass; unit; service_event_id; timestamp | 对一种制冷剂及来源核对钢瓶称量、采购、回收、期末库存和维护事件。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 钢瓶校准；维护记录；采购记录；物质平衡 |
+| `cp_receipt_outputs` | `raw_material_receipt_and_preparation` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_receipt_residues` | `raw_material_receipt_and_preparation` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_cure_materials` | `cure_formulation_and_application` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_cure_formulation` | `cure_formulation_and_application` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_cure_utilities` | `cure_formulation_and_application` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_cure_outputs` | `cure_formulation_and_application` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_cure_residues` | `cure_formulation_and_application` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_cure_emissions` | `cure_formulation_and_application` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_drying_materials` | `controlled_drying` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_drying_utilities` | `controlled_drying` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_drying_outputs` | `controlled_drying` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_drying_residues` | `controlled_drying` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_drying_emissions` | `controlled_drying` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_smoke_materials` | `smoke_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_smoke_inputs` | `smoke_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_smoke_utilities` | `smoke_treatment` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_smoke_outputs` | `smoke_treatment` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_smoke_residues` | `smoke_treatment` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_smoke_emissions` | `smoke_treatment` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_flour_materials` | `edible_flour_meal_production` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_flour_utilities` | `edible_flour_meal_production` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_flour_outputs` | `edible_flour_meal_production` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_flour_residues` | `edible_flour_meal_production` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_flour_emissions` | `edible_flour_meal_production` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_pack_products` | `packaging_and_release` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_pack_energy` | `packaging_and_release` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_pack_materials` | `packaging_and_release` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_pack_refrigerants` | `packaging_and_release` | 物质特定制冷剂补充与释放 | 制冷剂维护与库存记录 | row_id; refrigerant_identity; origin; opening_stock; purchased_mass; recovered_mass; closing_stock; make_up_mass; released_mass; unit; service_event_id; timestamp | 对一种制冷剂及来源核对钢瓶称量、采购、回收、期末库存和维护事件。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 钢瓶校准；维护记录；采购记录；物质平衡 |
+| `cp_pack_waste` | `packaging_and_release` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_pack_emissions` | `packaging_and_release` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_sanitation_inputs` | `cleaning_and_disinfection` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_sanitation_residues` | `cleaning_and_disinfection` | 一种已命名废物、废水或残余物流 | 容器秤、流量计、储罐和去向记录 | row_id; batch_id; stream_identity; gross_mass; tare_mass; net_mass; volume; unit; classification; destination; manifest_id; timestamp | 在混合前测量已命名流，保留产品/废物分类，并核对转移和去向记录。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤或仪表校准；储罐记录；废物联单；去向接收凭证 |
+| `cp_sanitation_emissions` | `cleaning_and_disinfection` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
+| `cp_wwt_utilities` | `onsite_wastewater_treatment` | 一种已命名公用工程或燃料载体 | 分表、储罐、发票或运行记录 | row_id; meter_id; opening_reading; closing_reading; purchased_quantity; unit; allocation_driver; operating_hours; timestamp | 从专用记录读取一种载体，或对经核对的共用记录采用有文件记录的因果分配。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3, kWh, MJ, or kg as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 仪表校准；发票；储罐核对；分配工作表 |
+| `cp_wwt_consumables` | `onsite_wastewater_treatment` | 一种已命名物料、配料、化学品或控制介质 | 批次领用、退库、称量和配方记录 | row_id; batch_id; material_identity; species; tissue; lot_id; issued_mass; returned_mass; net_mass; unit; recipe_id; timestamp | 对一个精确行测量毛重和皮重或核对领用与退库库存；根据获批批次记录验证身份。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg or m3 as declared | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；库存台账；获批配方；批次追溯 |
+| `cp_wwt_influent` | `onsite_wastewater_treatment` | 一种已命名场内废水进水 | 流特定流量计或罐体转移记录 | row_id; source_row_id; stream_identity; volume; unit; treatment_train; transfer_time; meter_id; timestamp | 将一种废水投入关联至其上游行，在混合前测量，并核对处理线进水。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | m3 | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 流量计校准；来源行交叉表；水力平衡 |
+| `cp_wwt_outputs` | `onsite_wastewater_treatment` | 精确中间体、成品或回收产品质量 | 校准秤和放行记录 | row_id; batch_id; species; tissue; route_code; finished_state; gross_mass; tare_mass; net_mass; unit; destination; release_status; timestamp | 测量毛重和皮重，计算净质量，保留所有身份限定信息，并与匹配过程平衡核对。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 秤校准；放行记录；路线追溯；质量平衡批准 |
+| `cp_wwt_water_emissions` | `onsite_wastewater_treatment` | 单项处理出水污染物负荷 | 流量比例样品和实验室结果 | row_id; discharge_id; pollutant_identity; effluent_volume; concentration; volume_unit; concentration_unit; sampling_method; laboratory_id; timestamp | 将一个实测浓度与相应出水体积匹配，并保留采样和分析元数据。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 认可实验室报告；流量计校准；样品交接记录 |
+| `cp_wwt_air_emissions` | `onsite_wastewater_treatment` | 一种已命名直接空气释放 | 直接测量或活动量-因子计算文件 | row_id; substance_identity; source_id; measured_mass; activity_value; factor_value; factor_source; unit; calculation_id; timestamp | 使用直接监测，或根据匹配活动记录和有文件记录的场址特定因子计算一种物质；保留完整计算。仅汇总分配给本过程和 row_id 的记录，防止重复分配，再按净合格参考产品质量归一化。 | kg | 每批次或每次事件，并进行报告期核对 | 完整声明前景报告期 | 前景保藏加工设施 | 每 1 kg 参考流 | 校准或实验室证据；因子溯源；可复现计算 |
 
 ### 计算规则
 

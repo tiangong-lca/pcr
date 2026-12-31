@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 净加工香草，不含包装。 |
 | How well | 声明物种、`selected_product_form`、等级/级别、湿基水分、声称时的香兰素规格、无活虫、包装配置和符合性依据。 |
 | How long or cycle | 工厂大门处一个完整生产批次；不指定使用期限。 |
-| reference_flow_link | `rf_processed_vanilla` |
+| reference_flow_link | `packaged_processed_vanilla` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 净产品 |
+| 参考数量 | 1000 |
 | 参考产品流 | 加工香草 `34e7961c-4ef0-42f4-a62c-6231e257cd65` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | species; cultivar or trade name when known; country of origin; country and year of harvest when available; `selected_product_form`; class/grade; measured moisture wet basis; vanillin specification and method when claimed; killing method; sweating regime; drying technology; conditioning duration; package configuration; net product mass; production lot; temporal coverage |
 
 构建前景数据包时，`必需限定信息` 中的每一项都必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息会使参考流不完整。
+
+产品及交付条件　`rf_processed_vanilla`
+
+计量口径　1,000 kg 净产品
 
 ## 4. 计量与单位规则
 
@@ -112,6 +116,8 @@ sync_with: pcr.en-US.md
 
 设施门口质量仅包括熟化前可追溯的已收获香草荚批次。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Mature fresh vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -119,7 +125,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分拣前称量每个接收批次，并归一化至净包装产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -142,6 +148,8 @@ sync_with: pcr.en-US.md
 
 合格荚是转入热水杀青的实测鲜荚产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Accepted fresh vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -149,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：接收鲜荚质量减去废弃鲜荚质量和植物残余质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_receiving_records`
@@ -161,6 +169,8 @@ sync_with: pcr.en-US.md
 
 因未成熟、腐烂、严重开裂、虫害或其他有记录的不符合项而废弃的香草荚须分别称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Rejected fresh vanilla pods
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -168,7 +178,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批称量废弃物并记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -186,6 +196,8 @@ sync_with: pcr.en-US.md
 
 从香草荚批次去除的茎、叶及其他香草植物物质构成一项固体废物流，不与废弃香草荚合并。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Vanilla plant debris
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -193,7 +205,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批称量收集的植物残余。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_records`
@@ -209,6 +221,8 @@ sync_with: pcr.en-US.md
 
 合格鲜荚进入有记录的热水处理批次。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Accepted fresh vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -216,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量批次投料质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_killing_records`
@@ -226,6 +240,8 @@ sync_with: pcr.en-US.md
 
 跨越过程边界的热水与电力分别记录；循环水仅在补水时计入一次，并记录其复用。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Hot water, 60–70 °C
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -233,7 +249,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或称量杀青批次所供补充热水。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_killing_records`
@@ -251,6 +267,8 @@ sync_with: pcr.en-US.md
 
 泵、控制装置和直接计量电加热的电力作为一项电力交换记录；此处不得重复计入外购热水的能量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -258,7 +276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量杀青设备电力并扣除有记录的非路线负荷。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_killing_records`
@@ -280,6 +298,8 @@ sync_with: pcr.en-US.md
 
 杀青荚在发汗前称量；也可由封闭批次质量平衡计算。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Hot-water-killed vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -287,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量批次产出质量；无法立即称量时，由输入香草荚和实测持留/损失水量计算，并标记所用方法。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_killing_records`
@@ -299,6 +319,8 @@ sync_with: pcr.en-US.md
 
 送处理或排放的废杀青水为独立水相废物流。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Wastewater from vanilla hot-water killing
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -306,7 +328,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排出的浴水，并记录目的地与处理。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_killing_records`
@@ -318,6 +340,8 @@ sync_with: pcr.en-US.md
 
 开放热水浴向室内或室外空气损失的水与废水分别计算。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：水，排入空气
 - 方向：输出（`output`）
 - 流类型：基本流（`elementary`）
@@ -325,7 +349,7 @@ sync_with: pcr.en-US.md
 - 数量规则：通过水与香草荚质量平衡计算，并扣除废水和香草荚持留水。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_killing_records`
@@ -341,6 +365,8 @@ sync_with: pcr.en-US.md
 
 杀青荚作为单独计量的中间产品投入温暖高湿的发汗阶段。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Hot-water-killed vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -348,7 +374,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量进入发汗阶段的批次质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sweating_records`
@@ -358,6 +384,8 @@ sync_with: pcr.en-US.md
 
 受控室、风机、传感器或增湿仅在实际使用时记录电力；有记录的被动发汗路线记录零值。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -365,7 +393,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量可归属于发汗设备的电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sweating_records`
@@ -387,6 +415,8 @@ sync_with: pcr.en-US.md
 
 完成所声明发汗程序的香草荚在分阶段干燥前称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Sweated vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -394,7 +424,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量发汗后的批次产出质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sweating_records`
@@ -406,6 +436,8 @@ sync_with: pcr.en-US.md
 
 发汗期间剔除的霉变、腐烂或其他不合格香草荚须分别称量并与合格荚隔离。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Spoiled vanilla pods from sweating
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -413,7 +445,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量剔除物并记录去向和原因。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sweating_records`
@@ -433,6 +465,8 @@ sync_with: pcr.en-US.md
 
 香草荚在发汗期间向空气排出的水分按阶段质量平衡计算。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：水，排入空气
 - 方向：输出（`output`）
 - 流类型：基本流（`elementary`）
@@ -440,7 +474,7 @@ sync_with: pcr.en-US.md
 - 数量规则：输入杀青荚质量减去发汗后香草荚质量、固体废弃物和收集的液体损失。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sweating_records`
@@ -456,6 +490,8 @@ sync_with: pcr.en-US.md
 
 发汗后香草荚进入声明的日晒、太阳能辅助、环境空气或受控空气干燥序列。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Sweated vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -463,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量进入分阶段干燥的批次质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -473,6 +509,8 @@ sync_with: pcr.en-US.md
 
 风机、托盘干燥器、控制和除湿仅在实际使用时记录电力；被动太阳能和环境空气时段记录零值，不得与受控干燥平均。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -480,7 +518,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批计量干燥设备用电，或由分表运行小时和额定负荷分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -502,6 +540,8 @@ sync_with: pcr.en-US.md
 
 完成分阶段干燥的香草荚须称量，并保留水分和柔韧性/状态观察结果。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Dried vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -509,7 +549,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在干燥终点测量批次产出质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -521,6 +561,8 @@ sync_with: pcr.en-US.md
 
 干燥期间剔除的霉变、焦枯、脆化或其他不合格香草荚须分别称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Rejected vanilla pods from drying
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -528,7 +570,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量干燥废弃物并记录原因和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_drying_records`
@@ -548,6 +590,8 @@ sync_with: pcr.en-US.md
 
 干燥期间从香草荚移除并排放的水作为独立基本流产出计算。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：水，排入空气
 - 方向：输出（`output`）
 - 流类型：基本流（`elementary`）
@@ -555,7 +599,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发汗后香草荚输入质量减去干燥香草荚产出、固体废弃物及任何收集的冷凝水。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_drying_records`
@@ -571,6 +615,8 @@ sync_with: pcr.en-US.md
 
 干燥香草荚投入声明的调湿容器或房间。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Dried vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -578,7 +624,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量进入调湿的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -588,6 +634,8 @@ sync_with: pcr.en-US.md
 
 通风、温湿度控制和监测仅在实际使用时记录电力；环境条件调湿记录零值。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -595,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在记录的停留时间内计量或分配调湿设备用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -617,6 +665,8 @@ sync_with: pcr.en-US.md
 
 调湿后的香草荚在声明的停留期和水分均衡后称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Conditioned vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -624,7 +674,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量批次产出质量及关联的水分结果。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -636,6 +686,8 @@ sync_with: pcr.en-US.md
 
 霉变或其他不合格的调湿香草荚须隔离并称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Rejected vanilla pods from conditioning
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -643,7 +695,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量剔除物并记录原因和去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conditioning_records`
@@ -663,6 +715,8 @@ sync_with: pcr.en-US.md
 
 调湿期间的净水分损失与废弃香草荚质量分别计算。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：水，排入空气
 - 方向：输出（`output`）
 - 流类型：基本流（`elementary`）
@@ -670,7 +724,7 @@ sync_with: pcr.en-US.md
 - 数量规则：干燥香草荚输入质量减去调湿香草荚产出、固体废弃物和收集的冷凝水。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_conditioning_records`
@@ -686,6 +740,8 @@ sync_with: pcr.en-US.md
 
 调湿香草荚在保留批次身份的情况下进入最终检验。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Conditioned vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -693,7 +749,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量进入分级的质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_records`
@@ -703,6 +759,8 @@ sync_with: pcr.en-US.md
 
 照明、输送机、秤或光学分选的电力在可归属该批次时记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -710,7 +768,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量设备电力或按运行时间分配。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_records`
@@ -724,6 +782,8 @@ sync_with: pcr.en-US.md
 
 满足所声明物种、形态、等级、水分和质量规格的香草荚进入选定形态路线或包装。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Conforming graded vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -731,7 +791,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分别称量每个合格等级；在分配和披露前不得合并等级。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_records`
@@ -741,6 +801,8 @@ sync_with: pcr.en-US.md
 
 为声明的下游香草用途出售的低等级香草荚作为单独产品产出记录，而非废物。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Saleable off-grade cured vanilla pods
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -748,7 +810,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量可销售低等级产出，并保留等级、去向和收入记录。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_records`
@@ -760,6 +822,8 @@ sync_with: pcr.en-US.md
 
 不作为最终香草接收的植物性物质须与可销售低等级产品分别称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Extraneous vanilla-plant matter
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -767,7 +831,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量最终检验期间去除的物质。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grading_records`
@@ -785,6 +849,8 @@ sync_with: pcr.en-US.md
 
 本输入仅适用于声明 `selected_product_form = cut` 的批次。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Conforming graded vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -792,7 +858,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量投入切段机的香草荚质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -802,6 +868,8 @@ sync_with: pcr.en-US.md
 
 可归属于切段设备的电力须单独记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -809,7 +877,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量，或根据经核实的设备负荷和运行时间计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -823,6 +891,8 @@ sync_with: pcr.en-US.md
 
 切段香草是该条件路线的实测主要产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Cut cured vanilla
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -830,7 +900,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量合格切段产品。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -840,6 +910,8 @@ sync_with: pcr.en-US.md
 
 作为香草销售或内部使用的可食用捕集细屑须作为独立产品产出记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Recovered vanilla fines
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -847,7 +919,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量捕集的可销售细屑并记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -859,6 +931,8 @@ sync_with: pcr.en-US.md
 
 不可销售且不内部复用的捕集细屑作为独立固体废物记录；不得重复计入回收产品质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Discarded vanilla fines
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -866,7 +940,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废弃细屑并记录处理或处置目的地。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_records`
@@ -882,6 +956,8 @@ sync_with: pcr.en-US.md
 
 本进料仅适用于声明 `selected_product_form = ground_or_powdered` 的批次。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Cured vanilla pods for grinding
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -889,7 +965,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量投入研磨机的熟化香草质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
@@ -899,6 +975,8 @@ sync_with: pcr.en-US.md
 
 研磨机、筛分和粉尘控制的电力作为一项计量电力交换记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -906,7 +984,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量，或根据经核实的设备负荷和运行时间计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
@@ -920,6 +998,8 @@ sync_with: pcr.en-US.md
 
 研磨或粉末香草在声明的粒径控制后称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Ground or powdered cured vanilla
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -927,7 +1007,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量合格研磨/粉末产出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
@@ -937,6 +1017,8 @@ sync_with: pcr.en-US.md
 
 由除尘器回收并回用或出售的香草粉须作为产品产出单独计量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Captured vanilla powder dust
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -944,7 +1026,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量收集的可食用粉尘并记录复用或销售。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
@@ -956,6 +1038,8 @@ sync_with: pcr.en-US.md
 
 未回用或出售的捕集粉末作为独立固体废物记录，不得与无组织空气排放合并。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Discarded captured vanilla powder dust
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -963,7 +1047,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废弃的捕集粉末并记录处理或处置目的地。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_grinding_records`
@@ -975,6 +1059,8 @@ sync_with: pcr.en-US.md
 
 此处仅报告跨越设施边界的未捕集空气颗粒物；不得重复计入捕集粉尘。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Particulate matter, >10 µm, to air
 - 方向：输出（`output`）
 - 流类型：基本流（`elementary`）
@@ -982,7 +1068,7 @@ sync_with: pcr.en-US.md
 - 数量规则：在排气处测量，或根据有记录的粉尘控制质量平衡计算。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_grinding_records`
@@ -998,6 +1084,8 @@ sync_with: pcr.en-US.md
 
 本输入仅适用于声明 `selected_product_form = pulp_and_seeds` 的批次。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Conditioned cured vanilla pods for opening
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1005,7 +1093,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量投入开荚/分离的熟化香草荚质量。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pod_opening_records`
@@ -1015,6 +1103,8 @@ sync_with: pcr.en-US.md
 
 使用设备时记录机械开荚与分离的电力。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1022,7 +1112,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量，或根据经核实的设备负荷和运行时间计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pod_opening_records`
@@ -1036,6 +1126,8 @@ sync_with: pcr.en-US.md
 
 果肉与籽不使用溶剂而以机械方式回收，并作为主要条件性产品称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Vanilla pulp and seeds
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -1043,7 +1135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量合格果肉与籽产出。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pod_opening_records`
@@ -1053,6 +1145,8 @@ sync_with: pcr.en-US.md
 
 保留用于销售或内部香草用途的清空荚皮是单独产品产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Emptied cured vanilla pod skins
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
@@ -1060,7 +1154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：仅称量可销售或内部复用的清空荚皮并记录去向。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pod_opening_records`
@@ -1072,6 +1166,8 @@ sync_with: pcr.en-US.md
 
 未出售或内部复用的清空荚皮作为独立固体废物记录；不得重复计入产品产出质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Discarded emptied vanilla pod skins
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -1079,7 +1175,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量废弃清空荚皮并记录处理或处置目的地。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_pod_opening_records`
@@ -1095,6 +1191,8 @@ sync_with: pcr.en-US.md
 
 本输入仅在 `selected_product_form = whole` 时存在。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Whole cured vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1102,7 +1200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入包装线的未包装合格完整荚。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1112,6 +1210,8 @@ sync_with: pcr.en-US.md
 
 本输入仅在 `selected_product_form = split` 时存在；自然开裂荚不经过切段过程。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Naturally split cured vanilla pods
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1119,7 +1219,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入包装线的未包装合格自然开裂荚。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1129,6 +1229,8 @@ sync_with: pcr.en-US.md
 
 本输入仅在 `selected_product_form = cut` 时存在，且为 `cutting` 的产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Cut cured vanilla
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1136,7 +1238,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入包装线的未包装合格切段香草。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1146,6 +1248,8 @@ sync_with: pcr.en-US.md
 
 本输入仅在 `selected_product_form = ground_or_powdered` 时存在，且为 `grinding` 的产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Ground vanilla powder
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1153,7 +1257,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入包装线的未包装合格研磨香草粉。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1163,6 +1267,8 @@ sync_with: pcr.en-US.md
 
 本输入仅在 `selected_product_form = pulp_and_seeds` 时存在，且为 `pod_opening` 的产出。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Vanilla pulp and seeds
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1170,7 +1276,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量进入包装线的未包装合格香草果肉与籽。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1180,6 +1286,8 @@ sync_with: pcr.en-US.md
 
 灌装、封口、称量和贴标用电须单独记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1187,7 +1295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量，或按运行时间和吞吐量分配包装线电力。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1197,6 +1305,8 @@ sync_with: pcr.en-US.md
 
 仅当蜡纸是声明包装配置中的实际衬里或裹荚材料时记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Waxed paper packaging liner
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1204,7 +1314,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量发放衬里材料减去退回未使用材料。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1222,6 +1332,8 @@ sync_with: pcr.en-US.md
 
 仅对实际采用金属容器的大宗或零售配置记录镀锡板容器质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Tinplate packaging container
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1229,7 +1341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据物料清单汇总容器皮重，或以经核实的单件质量乘以数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1247,6 +1359,8 @@ sync_with: pcr.en-US.md
 
 仅在使用实际外箱或直接接触纸箱时记录纸板。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Corrugated paperboard packaging box
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1254,7 +1368,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总经核实的单件质量乘以箱数。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1272,6 +1386,8 @@ sync_with: pcr.en-US.md
 
 仅当声明配置使用聚乙烯薄膜或预制袋时记录其质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Polyethylene packaging pouch
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1279,7 +1395,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经核实的包装袋质量乘以使用数量，再加实测薄膜边料。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1297,6 +1413,8 @@ sync_with: pcr.en-US.md
 
 使用纸质标签时，将其作为独立包装组件记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Paper package label
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1304,7 +1422,7 @@ sync_with: pcr.en-US.md
 - 数量规则：汇总经核实的标签质量乘以贴用数量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1318,14 +1436,16 @@ sync_with: pcr.en-US.md
 
 这是工厂大门处的净加工香草产出；参考数量不含包装质量。
 
+产出计量　由实测包装毛质量减去全部包装组件质量，将归一化净产品设为 1,000 kg。原始记录基准　1,000 kg 净加工香草。
+
 - 选定流：Packaged processed vanilla, net product
 - 方向：输出（`output`）
 - 流类型：产品流（`product`）
 - 流属性/单位：Mass / kg
-- 数量规则：由实测包装毛质量减去全部包装组件质量，将归一化净产品设为 1,000 kg。
+- 数量规则：1000 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -1337,6 +1457,8 @@ sync_with: pcr.en-US.md
 
 未进入包装的蜡纸裁边和破损衬里材料须分别称量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Waste waxed-paper packaging offcuts
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -1344,7 +1466,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量边料并记录回收或处置路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1354,6 +1476,8 @@ sync_with: pcr.en-US.md
 
 纸板裁边与破损纸箱应与蜡纸和塑料废物分别记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Waste corrugated paperboard offcuts
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -1361,7 +1485,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量纸板废物并记录回收或处置路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1371,6 +1495,8 @@ sync_with: pcr.en-US.md
 
 聚乙烯裁边和废弃包装袋作为独立塑料废物流记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Waste polyethylene packaging film
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -1378,7 +1504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：称量聚乙烯废物并记录回收或处置路线。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1394,6 +1520,8 @@ sync_with: pcr.en-US.md
 
 清洗食品接触设备和表面的水与热水杀青浴分别记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Potable process water
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1401,7 +1529,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量直接清洁用水，或按有记录的清洁事件和设备面积分配共用水表。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_records`
@@ -1419,6 +1547,8 @@ sync_with: pcr.en-US.md
 
 仅当实际清洗配方含氢氧化钠时记录，并换算为 100% 活性 NaOH 质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Sodium hydroxide, 100% active substance
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1426,7 +1556,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购配方质量 × 供应商声明的 NaOH 质量分数，并分配至该批次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1436,6 +1566,8 @@ sync_with: pcr.en-US.md
 
 仅当实际消毒剂含过氧乙酸时记录，并换算为 100% 活性过氧乙酸质量。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Peracetic acid, 100% active substance
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1443,7 +1575,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购配方质量 × 供应商声明的过氧乙酸质量分数，并分配至该批次。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation_records`
@@ -1453,6 +1585,8 @@ sync_with: pcr.en-US.md
 
 高压冲洗、就地清洗泵或干燥用电仅在实际使用时记录。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：低压电力
 - 方向：输入（`input`）
 - 流类型：产品流（`product`）
@@ -1460,7 +1594,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量，或按有记录的运行时间分配清洁设备用电。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_records`
@@ -1474,6 +1608,8 @@ sync_with: pcr.en-US.md
 
 清洁废水与废杀青浴分别测量，并连接至其处理或排放目的地。
 
+原始记录基准　每 1,000 kg 净加工香草。
+
 - 选定流：Wastewater from vanilla-processing sanitation
 - 方向：输出（`output`）
 - 流类型：废物流（`waste`）
@@ -1481,7 +1617,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量废水，或由清洁用水输入减去有记录的蒸发水和持留水计算。
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 净加工香草
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation_records`
@@ -1499,21 +1635,23 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_records` | `fresh_pod_receiving` | `received_fresh_vanilla_pods`; `accepted_fresh_vanilla_pods`; `rejected_fresh_vanilla_pods`; `vanilla_plant_debris` | 地磅/秤及检验日志 | lot_id; species; origin; harvest_date; received_kg; rejected_kg; debris_kg; rejection_reason; disposition | 校准秤和批次检验 | kg | 每个接收批次 | 至少连续 12 个月；较短生产季则覆盖全部批次 | 范围内每个设施 | 按批汇总质量；计算合格质量；按净包装产出归一化 | 校准证书；签字检验日志；批次照片；去向记录 |
-| `cp_killing_records` | `hot_water_killing` | `killing_fresh_pod_input`; `killing_hot_water`; `killing_electricity`; `killed_vanilla_pods`; `killing_wastewater`; `killing_water_to_air` | 批次表、计量表和质量平衡 | batch_id; pod_input_kg; water_makeup_kg; water_temperature_C_time_series; immersion_min; electricity_kWh; pod_output_kg; wastewater_kg; retained_water_kg | 校准秤、水表、温度记录器、计时器、电力分表 | kg; °C; min; kWh | 每个杀青批次 | 与参考产品相同期间 | 范围内每个杀青单元 | 汇总批次记录；以闭合质量平衡计算排入空气的水；拒绝负残差 | 仪表校准；记录器文件；操作员签字；质量平衡闭合 |
-| `cp_sweating_records` | `sweating_curing` | `sweating_killed_pod_input`; `sweating_electricity`; `sweated_vanilla_pods`; `sweating_spoiled_pods`; `sweating_water_to_air` | 批次表及环境记录器 | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; temperature_C; relative_humidity_percent; duration_h; rejection_reason | 校准秤、分表、温度/RH 记录器 | kg; kWh; °C; %; h | 每批及每个发汗周期 | 与参考产品相同期间 | 范围内每个发汗房/室 | 汇总能源与质量；时间加权条件；按质量平衡计算失水 | 校准；原始记录器导出；废弃日志；质量平衡闭合 |
-| `cp_drying_records` | `staged_drying` | `drying_sweated_pod_input`; `drying_electricity`; `dried_vanilla_pods`; `drying_rejected_pods`; `drying_water_to_air` | 批次表、计量表和水分记录 | lot_id; technology; input_kg; output_kg; reject_kg; electricity_kWh; drying_hours; temperature_C; relative_humidity_percent; moisture_percent; condensate_kg | 校准秤、电力分表、环境记录器、声明的水分方法 | kg; kWh; h; °C; % | 每批及每个干燥阶段 | 与参考产品相同期间 | 范围内每个干燥器/架系统 | 被动和受控阶段保持分离；仅在声明路线内求和；计算失水 | 校准；记录器导出；水分测试；质量平衡闭合 |
-| `cp_conditioning_records` | `conditioning_equilibration` | `conditioning_dried_pod_input`; `conditioning_electricity`; `conditioned_vanilla_pods`; `conditioning_rejected_pods`; `conditioning_water_to_air` | 调湿批次表 | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; start_time; end_time; temperature_C; relative_humidity_percent; moisture_percent | 校准秤、分表、环境记录器、水分测试 | kg; kWh; h; °C; % | 每个调湿批次 | 与参考产品相同期间 | 范围内每个调湿房/容器 | 停留时间加权条件；按质量平衡计算失水 | 校准；记录器导出；水分结果；检验记录 |
-| `cp_grading_records` | `grading_form_selection` | `grading_conditioned_pod_input`; `grading_electricity`; `graded_vanilla_pods`; `saleable_offgrade_vanilla_pods`; `grading_extraneous_matter` | 等级与收率记录 | lot_id; species; form; grade; input_kg; conforming_kg_by_grade; offgrade_kg; extraneous_matter_kg; electricity_kWh; disposition; revenue | 校准秤和有记录的等级检验 | kg; kWh; currency | 每批 | 与参考产品相同期间 | 范围内每条分级线 | 保留每个等级；输入与全部产出对账 | 校准；测试证书；等级表；销售/去向证据 |
-| `cp_cutting_records` | `cutting` | `cutting_pod_input`; `cutting_electricity`; `cut_vanilla_output`; `cutting_recovered_fines`; `discarded_cutting_fines` | 生产与设备日志 | lot_id; input_kg; output_kg; recovered_fines_kg; discarded_fines_kg; electricity_kWh; particle_or_length_specification; disposition | 校准秤和分表 | kg; kWh | 每个切段形态批次 | 与参考产品相同期间 | 范围内每台切段机 | 输入、切段产出、回收细屑、废弃细屑及实测损失对账 | 校准；批次表；产品规格；去向记录 |
-| `cp_grinding_records` | `grinding` | `grinding_vanilla_input`; `grinding_electricity`; `ground_vanilla_output`; `grinding_captured_dust`; `discarded_grinding_dust`; `grinding_particulate_to_air` | 生产、计量和粉尘控制日志 | lot_id; input_kg; product_kg; recovered_dust_kg; discarded_dust_kg; exhaust_dust_kg; electricity_kWh; particle_size; disposition | 校准秤、分表及排气测量或有记录的粉尘质量平衡 | kg; kWh | 每个研磨/粉末批次 | 与参考产品相同期间 | 范围内每台研磨机及粉尘控制单元 | 产品、回收粉尘、废弃粉尘和空气排放与输入对账 | 校准；批次记录；筛分结果；粉尘控制及去向证据 |
-| `cp_pod_opening_records` | `pod_opening` | `pod_opening_input`; `pod_opening_electricity`; `vanilla_pulp_seeds_output`; `emptied_vanilla_pod_skins`; `discarded_emptied_pod_skins` | 生产与设备日志 | lot_id; input_kg; pulp_seeds_kg; saleable_pod_skins_kg; discarded_pod_skins_kg; electricity_kWh; pod_skin_disposition | 校准秤和分表 | kg; kWh | 每个果肉与籽批次 | 与参考产品相同期间 | 范围内每个开荚/分离单元 | 输入与果肉/籽、可销售荚皮、废弃荚皮及实测损失对账 | 校准；批次表；去向记录 |
-| `cp_packaging_records` | `packaging` | `packaging_whole_pod_input`; `packaging_split_pod_input`; `packaging_cut_vanilla_input`; `packaging_ground_vanilla_input`; `packaging_pulp_seeds_input`; `packaging_electricity`; `packaging_waxed_paper`; `packaging_tinplate_container`; `packaging_paperboard_box`; `packaging_polyethylene_pouch`; `packaging_paper_label`; `packaged_processed_vanilla`; `waste_waxed_paper_offcuts`; `waste_paperboard_offcuts`; `waste_polyethylene_film` | 包装 BOM、计数、秤及计量表 | lot_id; selected_product_form; unpackaged_product_kg; gross_packed_kg; component_id; component_unit_mass_kg; component_count; trim_kg; electricity_kWh; net_product_kg | 经核实物料清单、校准秤、计数、分表 | kg; count; kWh | 每个包装批次 | 与参考产品相同期间 | 范围内每条包装线及贮存区域 | 仅启用一个形态输入和实际组件；按材料汇总；单独计算净产品 | 供应商规格；皮重核查；校准；对账 |
-| `cp_sanitation_records` | `lot_sanitation` | `sanitation_process_water`; `sanitation_sodium_hydroxide`; `sanitation_peracetic_acid`; `sanitation_electricity`; `sanitation_wastewater` | 清洁事件、采购、配方、计量和分配日志 | event_id; affected_equipment; water_kg; formulation_name; formulation_kg; active_mass_fraction; electricity_kWh; wastewater_kg; allocation_driver; allocated_share | 计量表、领料记录、供应商配方证书、有记录的分配 | kg; kWh; fraction | 可归属于覆盖生产的每次清洁事件 | 与参考产品相同期间 | 覆盖批次使用的全部设备与表面 | 活性质量换算配方；共用事件仅分配一次；水量对账 | 仪表校准；供应商证书；清洁签字；分配工作表 |
+| `cp_receiving_records` | `fresh_pod_receiving` | `received_fresh_vanilla_pods`; `accepted_fresh_vanilla_pods`; `rejected_fresh_vanilla_pods`; `vanilla_plant_debris` | 地磅/秤及检验日志 | lot_id; species; origin; harvest_date; received_kg; rejected_kg; debris_kg; rejection_reason; disposition | 校准秤和批次检验。按批汇总质量；计算合格质量；按净包装产出归一化 | kg | 每个接收批次 | 至少连续 12 个月；较短生产季则覆盖全部批次 | 范围内每个设施 | 每 1000 kg 参考流 | 校准证书；签字检验日志；批次照片；去向记录 |
+| `cp_killing_records` | `hot_water_killing` | `killing_fresh_pod_input`; `killing_hot_water`; `killing_electricity`; `killed_vanilla_pods`; `killing_wastewater`; `killing_water_to_air` | 批次表、计量表和质量平衡 | batch_id; pod_input_kg; water_makeup_kg; water_temperature_C_time_series; immersion_min; electricity_kWh; pod_output_kg; wastewater_kg; retained_water_kg | 校准秤、水表、温度记录器、计时器、电力分表。汇总批次记录；以闭合质量平衡计算排入空气的水；拒绝负残差 | kg; °C; min; kWh | 每个杀青批次 | 与参考产品相同期间 | 范围内每个杀青单元 | 每 1000 kg 参考流 | 仪表校准；记录器文件；操作员签字；质量平衡闭合 |
+| `cp_sweating_records` | `sweating_curing` | `sweating_killed_pod_input`; `sweating_electricity`; `sweated_vanilla_pods`; `sweating_spoiled_pods`; `sweating_water_to_air` | 批次表及环境记录器 | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; temperature_C; relative_humidity_percent; duration_h; rejection_reason | 校准秤、分表、温度/RH 记录器。汇总能源与质量；时间加权条件；按质量平衡计算失水 | kg; kWh; °C; %; h | 每批及每个发汗周期 | 与参考产品相同期间 | 范围内每个发汗房/室 | 每 1000 kg 参考流 | 校准；原始记录器导出；废弃日志；质量平衡闭合 |
+| `cp_drying_records` | `staged_drying` | `drying_sweated_pod_input`; `drying_electricity`; `dried_vanilla_pods`; `drying_rejected_pods`; `drying_water_to_air` | 批次表、计量表和水分记录 | lot_id; technology; input_kg; output_kg; reject_kg; electricity_kWh; drying_hours; temperature_C; relative_humidity_percent; moisture_percent; condensate_kg | 校准秤、电力分表、环境记录器、声明的水分方法。被动和受控阶段保持分离；仅在声明路线内求和；计算失水 | kg; kWh; h; °C; % | 每批及每个干燥阶段 | 与参考产品相同期间 | 范围内每个干燥器/架系统 | 每 1000 kg 参考流 | 校准；记录器导出；水分测试；质量平衡闭合 |
+| `cp_conditioning_records` | `conditioning_equilibration` | `conditioning_dried_pod_input`; `conditioning_electricity`; `conditioned_vanilla_pods`; `conditioning_rejected_pods`; `conditioning_water_to_air` | 调湿批次表 | lot_id; input_kg; output_kg; reject_kg; electricity_kWh; start_time; end_time; temperature_C; relative_humidity_percent; moisture_percent | 校准秤、分表、环境记录器、水分测试。停留时间加权条件；按质量平衡计算失水 | kg; kWh; h; °C; % | 每个调湿批次 | 与参考产品相同期间 | 范围内每个调湿房/容器 | 每 1000 kg 参考流 | 校准；记录器导出；水分结果；检验记录 |
+| `cp_grading_records` | `grading_form_selection` | `grading_conditioned_pod_input`; `grading_electricity`; `graded_vanilla_pods`; `saleable_offgrade_vanilla_pods`; `grading_extraneous_matter` | 等级与收率记录 | lot_id; species; form; grade; input_kg; conforming_kg_by_grade; offgrade_kg; extraneous_matter_kg; electricity_kWh; disposition; revenue | 校准秤和有记录的等级检验。保留每个等级；输入与全部产出对账 | kg; kWh; currency | 每批 | 与参考产品相同期间 | 范围内每条分级线 | 每 1000 kg 参考流 | 校准；测试证书；等级表；销售/去向证据 |
+| `cp_cutting_records` | `cutting` | `cutting_pod_input`; `cutting_electricity`; `cut_vanilla_output`; `cutting_recovered_fines`; `discarded_cutting_fines` | 生产与设备日志 | lot_id; input_kg; output_kg; recovered_fines_kg; discarded_fines_kg; electricity_kWh; particle_or_length_specification; disposition | 校准秤和分表。输入、切段产出、回收细屑、废弃细屑及实测损失对账 | kg; kWh | 每个切段形态批次 | 与参考产品相同期间 | 范围内每台切段机 | 每 1000 kg 参考流 | 校准；批次表；产品规格；去向记录 |
+| `cp_grinding_records` | `grinding` | `grinding_vanilla_input`; `grinding_electricity`; `ground_vanilla_output`; `grinding_captured_dust`; `discarded_grinding_dust`; `grinding_particulate_to_air` | 生产、计量和粉尘控制日志 | lot_id; input_kg; product_kg; recovered_dust_kg; discarded_dust_kg; exhaust_dust_kg; electricity_kWh; particle_size; disposition | 校准秤、分表及排气测量或有记录的粉尘质量平衡。产品、回收粉尘、废弃粉尘和空气排放与输入对账 | kg; kWh | 每个研磨/粉末批次 | 与参考产品相同期间 | 范围内每台研磨机及粉尘控制单元 | 每 1000 kg 参考流 | 校准；批次记录；筛分结果；粉尘控制及去向证据 |
+| `cp_pod_opening_records` | `pod_opening` | `pod_opening_input`; `pod_opening_electricity`; `vanilla_pulp_seeds_output`; `emptied_vanilla_pod_skins`; `discarded_emptied_pod_skins` | 生产与设备日志 | lot_id; input_kg; pulp_seeds_kg; saleable_pod_skins_kg; discarded_pod_skins_kg; electricity_kWh; pod_skin_disposition | 校准秤和分表。输入与果肉/籽、可销售荚皮、废弃荚皮及实测损失对账 | kg; kWh | 每个果肉与籽批次 | 与参考产品相同期间 | 范围内每个开荚/分离单元 | 每 1000 kg 参考流 | 校准；批次表；去向记录 |
+| `cp_packaging_records` | `packaging` | `packaging_whole_pod_input`; `packaging_split_pod_input`; `packaging_cut_vanilla_input`; `packaging_ground_vanilla_input`; `packaging_pulp_seeds_input`; `packaging_electricity`; `packaging_waxed_paper`; `packaging_tinplate_container`; `packaging_paperboard_box`; `packaging_polyethylene_pouch`; `packaging_paper_label`; `packaged_processed_vanilla`; `waste_waxed_paper_offcuts`; `waste_paperboard_offcuts`; `waste_polyethylene_film` | 包装 BOM、计数、秤及计量表 | lot_id; selected_product_form; unpackaged_product_kg; gross_packed_kg; component_id; component_unit_mass_kg; component_count; trim_kg; electricity_kWh; net_product_kg | 经核实物料清单、校准秤、计数、分表。仅启用一个形态输入和实际组件；按材料汇总；单独计算净产品 | kg; count; kWh | 每个包装批次 | 与参考产品相同期间 | 范围内每条包装线及贮存区域 | 每 1000 kg 参考流 | 供应商规格；皮重核查；校准；对账 |
+| `cp_sanitation_records` | `lot_sanitation` | `sanitation_process_water`; `sanitation_sodium_hydroxide`; `sanitation_peracetic_acid`; `sanitation_electricity`; `sanitation_wastewater` | 清洁事件、采购、配方、计量和分配日志 | event_id; affected_equipment; water_kg; formulation_name; formulation_kg; active_mass_fraction; electricity_kWh; wastewater_kg; allocation_driver; allocated_share | 计量表、领料记录、供应商配方证书、有记录的分配。活性质量换算配方；共用事件仅分配一次；水量对账 | kg; kWh; fraction | 可归属于覆盖生产的每次清洁事件 | 与参考产品相同期间 | 覆盖批次使用的全部设备与表面 | 每 1000 kg 参考流 | 仪表校准；供应商证书；清洁签字；分配工作表 |
 | `cp_quality_records` | `grading_form_selection` | final product identity and conformance | 实验室及检验记录 | lot_id; species; selected_product_form; class_grade; moisture_percent_wet_basis; vanillin_g_per_100g_when_claimed; extraneous_matter_percent; live_insect_count; method; laboratory | 代表性取样和引用/声明的分析方法 | % w/w; g/100 g; count | 每个成品批次或有论证的抽样计划 | 与参考产品相同期间 | 范围内每个成品批次及实验室 | 不跨物种/形态/等级单元平均；将结果连接至包装批次 | 实验室报告；监管链；方法版本；取样计划 |
 
 ### 计算规则

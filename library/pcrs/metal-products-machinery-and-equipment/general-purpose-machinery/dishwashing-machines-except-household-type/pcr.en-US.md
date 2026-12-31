@@ -35,11 +35,11 @@ Household dishwashers, laboratory glassware washers, medical-device washers, bot
 | How much | 1 kg of conforming complete machine mass at the factory gate |
 | How well | Machine type, sanitation method, rated throughput, load or rack basis, heat-recovery configuration, electrical supply, and applicable conformance claims are declared |
 | How long or cycle | Manufacturing result only; declared design life and rated lifetime cycles or operating hours are reported for downstream use-stage modelling but do not change the factory-gate reference amount |
-| reference_flow_link | One complete machine equals its measured net factory-gate product mass in kg; multiply this dataset by that mass to represent one machine |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Dishwashing machines, except household type `d0b59cdb-1ced-4142-ad04-b9d6cbee1411` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Household dishwashers, laboratory glassware washers, medical-device washers, bot
 | Required qualifiers | model and product-family identifier; principal intended use; machine type; stationary-rack or conveyor configuration; sanitation method; rated throughput and its basis; rack or belt dimensions where applicable; electrical supply; integral or external booster-heater boundary; heat-recovery and heat-pump configuration; refrigerant identity and factory charge when applicable; net machine mass; included accessories; manufacturing site and geography; production period; factory-gate packaging state; declared service life or rated lifetime duty |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — One complete machine equals its measured net factory-gate product mass in kg; multiply this dataset by that mass to represent one machine
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +109,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Measured or BOM-reconciled mass consumed in conforming products plus attributable fabrication loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -122,7 +124,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Measured or BOM-reconciled mass consumed in conforming products plus attributable fabrication loss; Tiangong UUID unresolved
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -137,7 +139,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered fabrication electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_records`
@@ -152,7 +154,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Corrected meter or invoice volume attributable to welding and cutting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gas_records`
@@ -167,7 +169,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Cylinder stock-change or invoice mass attributable to carbon-dioxide shielding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gas_records`
@@ -186,7 +188,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Weighed steel scrap leaving the fabrication process, net of documented internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -207,7 +209,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Metered water supplied to the attributed surface-cleaning operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -222,7 +224,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Measured sodium-hydroxide product mass added; solution concentration and product state declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -237,7 +239,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered cleaning-line electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_records`
@@ -256,7 +258,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Measured wastewater transferred to sewer or treatment after surface cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -277,7 +279,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Purchased and installed tubing mass, reconciled to stock change and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -292,7 +294,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Resin mass consumed for product-attributed moulded components, including measured moulding loss
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -307,7 +309,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: BOM-verified mass of purchased motors installed in conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -322,7 +324,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: BOM-verified mass of purchased liquid pumps installed in conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -337,7 +339,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: BOM-verified mass of purchased electronic control units installed in conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_component_records`
@@ -352,7 +354,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered assembly electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_records`
@@ -373,7 +375,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Weighed net refrigerant transferred into conforming products, reconciled to cylinder stock change and recovered refrigerant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_charge_records`
@@ -388,7 +390,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered charging-station electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_records`
@@ -409,7 +411,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Metered water supplied during product-attributed factory testing, including documented refill and flush water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test_records`
@@ -424,7 +426,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered electricity consumed by the tested machine and attributable test equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test_records`
@@ -443,7 +445,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Measured test water discharged to sewer or treatment after leak and function testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test_records`
@@ -464,7 +466,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Weighed mass of corrugated-board boxes installed on shipped conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -479,7 +481,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Weighed mass of PE-LD film installed on shipped conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -494,7 +496,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Attributable pallet mass installed on shipped products after declared reuse allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -509,7 +511,7 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 - Amount rule: Submetered packaging-line electricity or causally allocated shared-meter electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy_records`
@@ -523,12 +525,14 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 This atomic exchange crosses the foreground process boundary; obtain its attributable quantity from the collection protocol below and normalize it to the reference product mass.
 
+Output measurement — Measured net mass of conforming released product; equals 1 kg after normalization.
+
 - Selected flow: Dishwashing machines, except household type `d0b59cdb-1ced-4142-ad04-b9d6cbee1411`
 - Flow property / unit: Mass / kg
-- Amount rule: Measured net mass of conforming released product; equals 1 kg after normalization
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg conforming factory-gate product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_product_records`
@@ -545,18 +549,20 @@ This atomic exchange crosses the foreground process boundary; obtain its attribu
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_component_records` | `metal_fabrication`, `surface_cleaning`, `component_assembly` | Purchased material, chemical, and component inputs | BOM, purchase receipt, stock ledger, scale record | item identity; grade or concentration; supplier; delivered mass; opening/closing stock; product-family assignment; scrap or loss | Reconcile BOM and purchase/stock records to batch consumption; weigh representative components when supplier mass is absent | kg | Each batch with monthly reconciliation | At least 12 representative months or the full shorter production period | Reporting manufacturing site and attributed suppliers | Sum attributable consumption and divide by conforming product mass | Calibrated scale records, supplier certificates, stock reconciliation, signed BOM revision |
-| `cp_process_energy_records` | all foreground processes | Purchased electricity | Submeter, utility meter, equipment log | meter id; opening/closing reading; kWh; process; operating hours; shared-load driver; grid contract | Prefer process submetering; otherwise allocate the smallest shared meter with a causal driver | kWh and MJ | Per batch or shift; monthly reconciliation | At least 12 representative months or the full shorter production period | Reporting manufacturing site | Convert kWh to MJ, sum attributable energy, and divide by conforming product mass | Meter calibration, invoices, allocation worksheet, outage/anomaly log |
-| `cp_process_gas_records` | `metal_fabrication` | Welding and cutting gases | Corrected meter, cylinder ledger, invoice | gas identity; purity; cylinder mass or corrected volume; opening/closing stock; temperature/pressure basis; process assignment | Reconcile cylinder or bulk-gas stock change to attributed fabrication operations | kg or m3 | Each cylinder change or batch | Same period as production inventory | Reporting manufacturing site | Sum attributable gas by identity and normalize to conforming product mass | Invoice, cylinder certificate, scale or corrected-meter record |
-| `cp_waste_records` | `metal_fabrication` | Post-industrial steel scrap | Scale ticket and waste transfer record | waste identity; alloy segregation; gross/tare/net mass; date; destination; treatment; internal reuse | Weigh each outbound load and subtract only documented internal reuse before boundary crossing | kg | Each shipment | Same period as production inventory | Reporting manufacturing site | Sum net boundary-crossing scrap and normalize to conforming product mass | Calibrated scale ticket, transfer manifest, recycler receipt |
-| `cp_water_wastewater_records` | `surface_cleaning` | Process water and cleaning wastewater | Submeter, tank record, treatment transfer record | source; meter reading; mass or volume; density if converted; discharge route; treatment; composition indicators | Meter input and output separately where feasible; reconcile storage change and retained water | kg or m3 | Per batch or daily | Same period as surface-cleaning inventory | Reporting manufacturing site | Convert with recorded density when needed, sum attributable mass, and normalize | Meter calibration, laboratory or treatment record, transfer manifest |
-| `cp_refrigerant_charge_records` | `refrigerant_charging` | R404A factory charge | Charging-station scale and cylinder ledger | refrigerant identity; cylinder opening/closing mass; charge setpoint; recovered mass; rejects; serial or batch link | Weigh cylinder before and after charging and reconcile recovery and rejected units | kg | Each charge or batch | Same period as applicable model production | Reporting manufacturing site | Net charged mass in conforming products divided by conforming product mass | Calibrated charging scale, refrigerant certificate, leak-test and recovery log |
-| `cp_factory_test_records` | `factory_testing` | Test water, electricity, and discharged wastewater | Product test log and dedicated meter | serial/batch; test protocol; water input; electricity; wastewater output; repeats; failures; retained water | Record each acceptance test and all repeats; include attributable test-equipment energy | kg, kWh, MJ | Each tested machine | Same period as production inventory | Reporting manufacturing site | Sum all tests for conforming batch, including failed/repeated tests, and normalize | Test-system calibration, signed release record, meter records |
-| `cp_packaging_records` | `final_packaging` | Corrugated box, PE-LD film, and wooden pallet | Packaging BOM, scale record, purchase/stock ledger | packaging identity; mass; units used; reuse count; damage loss; product-family assignment | Weigh each packaging component or verify supplier unit mass and reconcile stock | kg | Each packaging configuration with batch reconciliation | Same period as shipped production | Reporting manufacturing site | Sum installed packaging mass after declared pallet reuse allocation and normalize | Scale record, supplier specification, packaging BOM, stock reconciliation |
+| `cp_material_component_records` | `metal_fabrication`, `surface_cleaning`, `component_assembly` | Purchased material, chemical, and component inputs | BOM, purchase receipt, stock ledger, scale record | item identity; grade or concentration; supplier; delivered mass; opening/closing stock; product-family assignment; scrap or loss | Reconcile BOM and purchase/stock records to batch consumption; weigh representative components when supplier mass is absent. Sum attributable consumption and divide by conforming product mass | kg | Each batch with monthly reconciliation | At least 12 representative months or the full shorter production period | Reporting manufacturing site and attributed suppliers | per 1 kg reference flow | Calibrated scale records, supplier certificates, stock reconciliation, signed BOM revision |
+| `cp_process_energy_records` | all foreground processes | Purchased electricity | Submeter, utility meter, equipment log | meter id; opening/closing reading; kWh; process; operating hours; shared-load driver; grid contract | Prefer process submetering; otherwise allocate the smallest shared meter with a causal driver. Convert kWh to MJ, sum attributable energy, and divide by conforming product mass | kWh and MJ | Per batch or shift; monthly reconciliation | At least 12 representative months or the full shorter production period | Reporting manufacturing site | per 1 kg reference flow | Meter calibration, invoices, allocation worksheet, outage/anomaly log |
+| `cp_process_gas_records` | `metal_fabrication` | Welding and cutting gases | Corrected meter, cylinder ledger, invoice | gas identity; purity; cylinder mass or corrected volume; opening/closing stock; temperature/pressure basis; process assignment | Reconcile cylinder or bulk-gas stock change to attributed fabrication operations. Sum attributable gas by identity and normalize to conforming product mass | kg or m3 | Each cylinder change or batch | Same period as production inventory | Reporting manufacturing site | per 1 kg reference flow | Invoice, cylinder certificate, scale or corrected-meter record |
+| `cp_waste_records` | `metal_fabrication` | Post-industrial steel scrap | Scale ticket and waste transfer record | waste identity; alloy segregation; gross/tare/net mass; date; destination; treatment; internal reuse | Weigh each outbound load and subtract only documented internal reuse before boundary crossing. Sum net boundary-crossing scrap and normalize to conforming product mass | kg | Each shipment | Same period as production inventory | Reporting manufacturing site | per 1 kg reference flow | Calibrated scale ticket, transfer manifest, recycler receipt |
+| `cp_water_wastewater_records` | `surface_cleaning` | Process water and cleaning wastewater | Submeter, tank record, treatment transfer record | source; meter reading; mass or volume; density if converted; discharge route; treatment; composition indicators | Meter input and output separately where feasible; reconcile storage change and retained water. Convert with recorded density when needed, sum attributable mass, and normalize | kg or m3 | Per batch or daily | Same period as surface-cleaning inventory | Reporting manufacturing site | per 1 kg reference flow | Meter calibration, laboratory or treatment record, transfer manifest |
+| `cp_refrigerant_charge_records` | `refrigerant_charging` | R404A factory charge | Charging-station scale and cylinder ledger | refrigerant identity; cylinder opening/closing mass; charge setpoint; recovered mass; rejects; serial or batch link | Weigh cylinder before and after charging and reconcile recovery and rejected units. Net charged mass in conforming products divided by conforming product mass | kg | Each charge or batch | Same period as applicable model production | Reporting manufacturing site | per 1 kg reference flow | Calibrated charging scale, refrigerant certificate, leak-test and recovery log |
+| `cp_factory_test_records` | `factory_testing` | Test water, electricity, and discharged wastewater | Product test log and dedicated meter | serial/batch; test protocol; water input; electricity; wastewater output; repeats; failures; retained water | Record each acceptance test and all repeats; include attributable test-equipment energy. Sum all tests for conforming batch, including failed/repeated tests, and normalize | kg, kWh, MJ | Each tested machine | Same period as production inventory | Reporting manufacturing site | per 1 kg reference flow | Test-system calibration, signed release record, meter records |
+| `cp_packaging_records` | `final_packaging` | Corrugated box, PE-LD film, and wooden pallet | Packaging BOM, scale record, purchase/stock ledger | packaging identity; mass; units used; reuse count; damage loss; product-family assignment | Weigh each packaging component or verify supplier unit mass and reconcile stock. Sum installed packaging mass after declared pallet reuse allocation and normalize | kg | Each packaging configuration with batch reconciliation | Same period as shipped production | Reporting manufacturing site | per 1 kg reference flow | Scale record, supplier specification, packaging BOM, stock reconciliation |
 | `cp_finished_product_records` | `final_packaging` | Reference product output | Calibrated finished-goods scale and release record | model; serial/batch; net machine mass; included accessories; residual test water state; packaging state; conformity status | Weigh released conforming machines in the declared reference state | kg | Each model/batch; representative per-unit weighing only when variability is controlled | Same period as all foreground inputs | Reporting manufacturing site | Sum conforming net machine mass; use as denominator for all normalized exchanges | Scale calibration, release certificate, variance record |
 
 ### Calculation Rules

@@ -33,11 +33,13 @@ Complete meals are excluded. Meat, offal, blood, galantine, meat paste, pâté, 
 | How much | 1 kg net conforming edible product, excluding every packaging material. |
 | How well | Meets the locked product specification, formulation revision, process-control release criteria, and final temperature or shelf-stability condition. |
 | How long or cycle | One released production batch; storage duration through facility-gate release is disclosed. |
-| reference_flow_link | The reference amount is assigned to exactly one concrete final-product output row in `packaging_cold_storage_release`; every other final-product row is not applicable. |
+| reference_flow_link | `final_product_pork_fresh_chilled` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sausages and similar products of meat, offal or blood `d4e41d5c-a905-4fb7-ad9d-8f442be1f833` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +47,8 @@ Complete meals are excluded. Meat, offal, blood, galantine, meat paste, pâté, 
 | Required qualifiers | exact product form; animal species and skeletal meat or named organ or blood identity for every animal-derived recipe component; exact mass-based formulation and revision; ordered treatment sequence; casing species or casing polymer or exact sausage-shape forming method; treatment time, temperature, humidity, airflow, and smoke application where applicable; release state and storage temperature; exact packaging composition; net conforming mass; co-product, reject, waste, wastewater, and emission routing |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent package field. The broad Tiangong reference flow supplies category identity only; it does not permit a multi-form, multi-species, multi-recipe, or multi-state average. `un-cpc-3-2025`, `eu-pef-2021-2279`, `codex-cxs-192-1995`
+
+Product and gate — The reference amount is assigned to exactly one concrete final-product output row in `packaging_cold_storage_release`; every other final-product row is not applicable.
 
 ## 4. Measurement and Unit Rules
 
@@ -127,7 +131,7 @@ Pork skeletal meat is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -145,7 +149,7 @@ Beef skeletal meat is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -163,7 +167,7 @@ Chicken skeletal meat is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -181,7 +185,7 @@ Turkey skeletal meat is recorded as one atomic input exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -199,7 +203,7 @@ Sheep skeletal meat is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -217,7 +221,7 @@ Goat skeletal meat is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -235,7 +239,7 @@ Pig liver is recorded as one atomic input exchange in this process; it is not a 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -253,7 +257,7 @@ Cattle liver is recorded as one atomic input exchange in this process; it is not
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -271,7 +275,7 @@ Chicken liver is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -289,7 +293,7 @@ Pig heart is recorded as one atomic input exchange in this process; it is not a 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -307,7 +311,7 @@ Cattle heart is recorded as one atomic input exchange in this process; it is not
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -325,7 +329,7 @@ Pig kidney is recorded as one atomic input exchange in this process; it is not a
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -343,7 +347,7 @@ Cattle kidney is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -361,7 +365,7 @@ Pig blood is recorded as one atomic input exchange in this process; it is not a 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -379,7 +383,7 @@ Cattle blood is recorded as one atomic input exchange in this process; it is not
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -397,7 +401,7 @@ Pork backfat is recorded as one atomic input exchange in this process; it is not
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -415,7 +419,7 @@ Cattle adipose fat is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_animal_material_mass`
@@ -433,7 +437,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -451,7 +455,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -469,7 +473,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -487,7 +491,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -515,7 +519,7 @@ Pork skeletal meat receiving reject is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -533,7 +537,7 @@ Beef skeletal meat receiving reject is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -551,7 +555,7 @@ Chicken skeletal meat receiving reject is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -569,7 +573,7 @@ Turkey skeletal meat receiving reject is recorded as one atomic output exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -587,7 +591,7 @@ Pig liver receiving reject is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -605,7 +609,7 @@ Cattle liver receiving reject is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -623,7 +627,7 @@ Pig blood receiving reject is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -641,7 +645,7 @@ Cattle blood receiving reject is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -659,7 +663,7 @@ Pork backfat receiving reject is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -677,7 +681,7 @@ Cattle adipose fat receiving reject is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -695,7 +699,7 @@ Low-density polyethylene inbound liner waste is recorded as one atomic output ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -713,7 +717,7 @@ Corrugated fibreboard inbound carton waste is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -731,7 +735,7 @@ Wooden inbound pallet waste is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -751,7 +755,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -769,7 +773,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -787,7 +791,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -813,7 +817,7 @@ Potable formulation water is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -831,7 +835,7 @@ Potable ice is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -849,7 +853,7 @@ Sodium chloride is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -867,7 +871,7 @@ Sucrose is recorded as one atomic input exchange in this process; it is not a pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -885,7 +889,7 @@ Dextrose is recorded as one atomic input exchange in this process; it is not a p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -903,7 +907,7 @@ Potato starch is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -921,7 +925,7 @@ Soy protein isolate is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -939,7 +943,7 @@ Skim milk powder is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -957,7 +961,7 @@ Porcine gelatin is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -975,7 +979,7 @@ Black pepper powder is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -993,7 +997,7 @@ Paprika powder is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1011,7 +1015,7 @@ Garlic powder is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1029,7 +1033,7 @@ Nutmeg powder is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1047,7 +1051,7 @@ Coriander seed powder is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1065,7 +1069,7 @@ Sodium nitrite is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1083,7 +1087,7 @@ Potassium nitrate is recorded as one atomic input exchange in this process; it i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1101,7 +1105,7 @@ Sodium ascorbate is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1119,7 +1123,7 @@ Sodium erythorbate is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1137,7 +1141,7 @@ Sodium tripolyphosphate is recorded as one atomic input exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1155,7 +1159,7 @@ Sodium lactate is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -1173,7 +1177,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -1191,7 +1195,7 @@ Compressed air is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_utility_volume`
@@ -1217,7 +1221,7 @@ Pork fresh sausage batter is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1235,7 +1239,7 @@ Beef cooked sausage batter is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1253,7 +1257,7 @@ Pork fermented sausage batter is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1271,7 +1275,7 @@ Pig blood pudding batter is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1289,7 +1293,7 @@ Cattle blood pudding batter is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1307,7 +1311,7 @@ Pork liver sausage batter is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1325,7 +1329,7 @@ Beef heart sausage batter is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1343,7 +1347,7 @@ Pork kidney sausage batter is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1361,7 +1365,7 @@ Chicken galantine sausage mixture is recorded as one atomic output exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1379,7 +1383,7 @@ Beef meat paste sausage mixture is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1397,7 +1401,7 @@ Pork pâté sausage mixture is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1415,7 +1419,7 @@ Pork rillettes sausage mixture is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1435,7 +1439,7 @@ Pork skeletal meat comminution loss is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1453,7 +1457,7 @@ Beef skeletal meat comminution loss is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1471,7 +1475,7 @@ Chicken skeletal meat comminution loss is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1489,7 +1493,7 @@ Turkey skeletal meat comminution loss is recorded as one atomic output exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1507,7 +1511,7 @@ Sheep skeletal meat comminution loss is recorded as one atomic output exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1525,7 +1529,7 @@ Goat skeletal meat comminution loss is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1543,7 +1547,7 @@ Pig liver comminution loss is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1561,7 +1565,7 @@ Cattle liver comminution loss is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1579,7 +1583,7 @@ Chicken liver comminution loss is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1597,7 +1601,7 @@ Pig heart comminution loss is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1615,7 +1619,7 @@ Cattle heart comminution loss is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1633,7 +1637,7 @@ Pig kidney comminution loss is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1651,7 +1655,7 @@ Cattle kidney comminution loss is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1669,7 +1673,7 @@ Pig blood comminution loss is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1687,7 +1691,7 @@ Cattle blood comminution loss is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1705,7 +1709,7 @@ Pork backfat comminution loss is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1723,7 +1727,7 @@ Cattle adipose fat comminution loss is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1741,7 +1745,7 @@ Sodium chloride spill is recorded as one atomic output exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1759,7 +1763,7 @@ Potato starch spill is recorded as one atomic output exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1777,7 +1781,7 @@ Black pepper powder spill is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1795,7 +1799,7 @@ Paprika powder spill is recorded as one atomic output exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1813,7 +1817,7 @@ Garlic powder spill is recorded as one atomic output exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -1831,7 +1835,7 @@ Mixer washout wastewater is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -1851,7 +1855,7 @@ Potato starch dust to air is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -1869,7 +1873,7 @@ Black pepper dust to air is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -1887,7 +1891,7 @@ Paprika dust to air is recorded as one atomic output exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -1913,7 +1917,7 @@ Pork fresh sausage batter is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1931,7 +1935,7 @@ Beef cooked sausage batter is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1949,7 +1953,7 @@ Pork fermented sausage batter is recorded as one atomic input exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1967,7 +1971,7 @@ Pig blood pudding batter is recorded as one atomic input exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -1985,7 +1989,7 @@ Cattle blood pudding batter is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2003,7 +2007,7 @@ Pork liver sausage batter is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2021,7 +2025,7 @@ Beef heart sausage batter is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2039,7 +2043,7 @@ Pork kidney sausage batter is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2057,7 +2061,7 @@ Chicken galantine sausage mixture is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2075,7 +2079,7 @@ Beef meat paste sausage mixture is recorded as one atomic input exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2093,7 +2097,7 @@ Pork pâté sausage mixture is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2111,7 +2115,7 @@ Pork rillettes sausage mixture is recorded as one atomic input exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2129,7 +2133,7 @@ Natural hog casing is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2147,7 +2151,7 @@ Natural sheep casing is recorded as one atomic input exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2165,7 +2169,7 @@ Natural cattle casing is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2183,7 +2187,7 @@ Collagen casing is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2201,7 +2205,7 @@ Cellulose casing is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2219,7 +2223,7 @@ Polyamide synthetic casing is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_casing_mass`
@@ -2237,7 +2241,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -2255,7 +2259,7 @@ Potable process water is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water_mass`
@@ -2281,7 +2285,7 @@ Raw pork fresh sausage links is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2299,7 +2303,7 @@ Raw beef cooked-sausage links is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2317,7 +2321,7 @@ Raw pork fermented-sausage links is recorded as one atomic output exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2335,7 +2339,7 @@ Filled pig blood pudding is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2353,7 +2357,7 @@ Filled cattle blood pudding is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2371,7 +2375,7 @@ Filled pork liver sausage is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2389,7 +2393,7 @@ Filled beef heart sausage is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2407,7 +2411,7 @@ Filled pork kidney sausage is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2425,7 +2429,7 @@ Chicken galantine in casing is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2443,7 +2447,7 @@ Beef meat paste in casing is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2461,7 +2465,7 @@ Pork pâté in casing is recorded as one atomic output exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2479,7 +2483,7 @@ Pork rillettes in casing is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2499,7 +2503,7 @@ Natural hog casing trim waste is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2517,7 +2521,7 @@ Natural sheep casing trim waste is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2535,7 +2539,7 @@ Natural cattle casing trim waste is recorded as one atomic output exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2553,7 +2557,7 @@ Collagen casing trim waste is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2571,7 +2575,7 @@ Cellulose casing trim waste is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2589,7 +2593,7 @@ Polyamide synthetic casing trim waste is recorded as one atomic output exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2607,7 +2611,7 @@ Raw pork fresh sausage links forming reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2625,7 +2629,7 @@ Raw beef cooked-sausage links forming reject is recorded as one atomic output ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2643,7 +2647,7 @@ Raw pork fermented-sausage links forming reject is recorded as one atomic output
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2661,7 +2665,7 @@ Filled pig blood pudding forming reject is recorded as one atomic output exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2679,7 +2683,7 @@ Filled cattle blood pudding forming reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2697,7 +2701,7 @@ Filled pork liver sausage forming reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2715,7 +2719,7 @@ Filled beef heart sausage forming reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2733,7 +2737,7 @@ Filled pork kidney sausage forming reject is recorded as one atomic output excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2751,7 +2755,7 @@ Chicken galantine in casing forming reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2769,7 +2773,7 @@ Beef meat paste in casing forming reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2787,7 +2791,7 @@ Pork pâté in casing forming reject is recorded as one atomic output exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2805,7 +2809,7 @@ Pork rillettes in casing forming reject is recorded as one atomic output exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -2823,7 +2827,7 @@ Filling-machine washout wastewater is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -2851,7 +2855,7 @@ Raw pork fermented-sausage links is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2869,7 +2873,7 @@ Raw beef cooked-sausage links is recorded as one atomic input exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2887,7 +2891,7 @@ Filled pork liver sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2905,7 +2909,7 @@ Filled beef heart sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2923,7 +2927,7 @@ Filled pork kidney sausage is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -2941,7 +2945,7 @@ Potable curing water is recorded as one atomic input exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -2959,7 +2963,7 @@ Sodium chloride is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -2977,7 +2981,7 @@ Sodium nitrite is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -2995,7 +2999,7 @@ Potassium nitrate is recorded as one atomic input exchange in this process; it i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -3013,7 +3017,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -3031,7 +3035,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3049,7 +3053,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3067,7 +3071,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3093,7 +3097,7 @@ Cured pork fermented-sausage links is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3111,7 +3115,7 @@ Cured beef cooked-sausage links is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3129,7 +3133,7 @@ Cured pork liver sausage is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3147,7 +3151,7 @@ Cured beef heart sausage is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3165,7 +3169,7 @@ Cured pork kidney sausage is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3185,7 +3189,7 @@ Cured pork fermented-sausage links curing reject is recorded as one atomic outpu
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3203,7 +3207,7 @@ Cured beef cooked-sausage links curing reject is recorded as one atomic output e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3221,7 +3225,7 @@ Cured pork liver sausage curing reject is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3239,7 +3243,7 @@ Cured beef heart sausage curing reject is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3257,7 +3261,7 @@ Cured pork kidney sausage curing reject is recorded as one atomic output exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3275,7 +3279,7 @@ Spent sodium-chloride curing brine is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -3295,7 +3299,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3313,7 +3317,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3331,7 +3335,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3357,7 +3361,7 @@ Cured pork fermented-sausage links is recorded as one atomic input exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3375,7 +3379,7 @@ Raw pork fermented-sausage links is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3393,7 +3397,7 @@ Lactiplantibacillus plantarum starter culture is recorded as one atomic input ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -3411,7 +3415,7 @@ Pediococcus pentosaceus starter culture is recorded as one atomic input exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -3429,7 +3433,7 @@ Dextrose is recorded as one atomic input exchange in this process; it is not a p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -3447,7 +3451,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -3465,7 +3469,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3483,7 +3487,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3501,7 +3505,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3527,7 +3531,7 @@ Fermented pork sausage links is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3547,7 +3551,7 @@ Fermentation-rejected pork sausage is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3567,7 +3571,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3585,7 +3589,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3603,7 +3607,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3629,7 +3633,7 @@ Fermented pork sausage links is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3647,7 +3651,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -3665,7 +3669,7 @@ Purchased steam is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -3683,7 +3687,7 @@ Purchased hot water is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -3701,7 +3705,7 @@ Onsite-generated steam is recorded as one atomic input exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -3719,7 +3723,7 @@ Onsite-generated hot water is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -3737,7 +3741,7 @@ Natural gas is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3755,7 +3759,7 @@ Diesel fuel is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3773,7 +3777,7 @@ Liquefied petroleum gas is recorded as one atomic input exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -3791,7 +3795,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3809,7 +3813,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3827,7 +3831,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3853,7 +3857,7 @@ Fermented dried pork sausage is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -3873,7 +3877,7 @@ Drying-rejected pork sausage is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -3893,7 +3897,7 @@ Water vapour to air is recorded as one atomic output exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -3911,7 +3915,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3929,7 +3933,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3947,7 +3951,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -3965,7 +3969,7 @@ Fossil carbon dioxide to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -3983,7 +3987,7 @@ Nitrogen oxides (NOx) to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4001,7 +4005,7 @@ Sulfur oxides (SOx) to air is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4019,7 +4023,7 @@ Particulate matter, ≤2.5 µm, to air is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4037,7 +4041,7 @@ Carbon monoxide to air is recorded as one atomic output exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4063,7 +4067,7 @@ Cured pork fermented-sausage links is recorded as one atomic input exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4081,7 +4085,7 @@ Fermented pork sausage links is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4099,7 +4103,7 @@ Raw beef cooked-sausage links is recorded as one atomic input exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4117,7 +4121,7 @@ Beech wood chips is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -4135,7 +4139,7 @@ Oak wood sawdust is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -4153,7 +4157,7 @@ Beech wood smoke condensate is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_recipe_component_mass`
@@ -4171,7 +4175,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -4189,7 +4193,7 @@ Purchased steam is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -4207,7 +4211,7 @@ Onsite-generated steam is recorded as one atomic input exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -4233,7 +4237,7 @@ Smoked pork sausage links is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4251,7 +4255,7 @@ Smoked beef sausage links is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4271,7 +4275,7 @@ Beech wood ash is recorded as one atomic output exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -4289,7 +4293,7 @@ Oak wood ash is recorded as one atomic output exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -4307,7 +4311,7 @@ Spent smoke filter is recorded as one atomic output exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -4327,7 +4331,7 @@ Particulate matter, ≤2.5 µm, to air is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4345,7 +4349,7 @@ Non-methane volatile organic carbon to air is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4363,7 +4367,7 @@ Carbon monoxide to air is recorded as one atomic output exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4381,7 +4385,7 @@ Nitrogen oxides (NOx) to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -4407,7 +4411,7 @@ Raw pork fresh sausage links is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4425,7 +4429,7 @@ Raw beef cooked-sausage links is recorded as one atomic input exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4443,7 +4447,7 @@ Filled pig blood pudding is recorded as one atomic input exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4461,7 +4465,7 @@ Filled cattle blood pudding is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4479,7 +4483,7 @@ Filled pork liver sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4497,7 +4501,7 @@ Filled beef heart sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4515,7 +4519,7 @@ Filled pork kidney sausage is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4533,7 +4537,7 @@ Chicken galantine in casing is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4551,7 +4555,7 @@ Beef meat paste in casing is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4569,7 +4573,7 @@ Pork pâté in casing is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4587,7 +4591,7 @@ Pork rillettes in casing is recorded as one atomic input exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4605,7 +4609,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -4623,7 +4627,7 @@ Purchased steam is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -4641,7 +4645,7 @@ Purchased hot water is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -4659,7 +4663,7 @@ Onsite-generated steam is recorded as one atomic input exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -4677,7 +4681,7 @@ Onsite-generated hot water is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -4695,7 +4699,7 @@ Natural gas is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -4713,7 +4717,7 @@ Diesel fuel is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -4731,7 +4735,7 @@ Liquefied petroleum gas is recorded as one atomic input exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -4749,7 +4753,7 @@ Potable cooking water is recorded as one atomic input exchange in this process; 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water_mass`
@@ -4767,7 +4771,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -4785,7 +4789,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -4803,7 +4807,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -4829,7 +4833,7 @@ Cooked pork sausage links is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4847,7 +4851,7 @@ Cooked beef sausage links is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4865,7 +4869,7 @@ Cooked pig blood pudding is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4883,7 +4887,7 @@ Cooked cattle blood pudding is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4901,7 +4905,7 @@ Cooked pork liver sausage is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4919,7 +4923,7 @@ Cooked beef heart sausage is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4937,7 +4941,7 @@ Cooked pork kidney sausage is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4955,7 +4959,7 @@ Cooked chicken galantine in casing is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4973,7 +4977,7 @@ Cooked beef meat paste in casing is recorded as one atomic output exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -4991,7 +4995,7 @@ Cooked pork pâté in casing is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5009,7 +5013,7 @@ Cooked pork rillettes in casing is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5029,7 +5033,7 @@ Cooked pork sausage links thermal reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5047,7 +5051,7 @@ Cooked beef sausage links thermal reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5065,7 +5069,7 @@ Cooked pig blood pudding thermal reject is recorded as one atomic output exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5083,7 +5087,7 @@ Cooked cattle blood pudding thermal reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5101,7 +5105,7 @@ Cooked pork liver sausage thermal reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5119,7 +5123,7 @@ Cooked beef heart sausage thermal reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5137,7 +5141,7 @@ Cooked pork kidney sausage thermal reject is recorded as one atomic output excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5155,7 +5159,7 @@ Cooked chicken galantine in casing thermal reject is recorded as one atomic outp
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5173,7 +5177,7 @@ Cooked beef meat paste in casing thermal reject is recorded as one atomic output
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5191,7 +5195,7 @@ Cooked pork pâté in casing thermal reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5209,7 +5213,7 @@ Cooked pork rillettes in casing thermal reject is recorded as one atomic output 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -5227,7 +5231,7 @@ Meat-cooking condensate wastewater is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -5247,7 +5251,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5265,7 +5269,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5283,7 +5287,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5301,7 +5305,7 @@ Fossil carbon dioxide to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -5319,7 +5323,7 @@ Nitrogen oxides (NOx) to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -5337,7 +5341,7 @@ Sulfur oxides (SOx) to air is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -5355,7 +5359,7 @@ Particulate matter, ≤2.5 µm, to air is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -5373,7 +5377,7 @@ Carbon monoxide to air is recorded as one atomic output exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -5399,7 +5403,7 @@ Raw pork fresh sausage links is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5417,7 +5421,7 @@ Cooked pork sausage links is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5435,7 +5439,7 @@ Cooked beef sausage links is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5453,7 +5457,7 @@ Fermented dried pork sausage is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5471,7 +5475,7 @@ Smoked pork sausage links is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5489,7 +5493,7 @@ Smoked beef sausage links is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5507,7 +5511,7 @@ Cooked pig blood pudding is recorded as one atomic input exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5525,7 +5529,7 @@ Cooked cattle blood pudding is recorded as one atomic input exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5543,7 +5547,7 @@ Cooked pork liver sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5561,7 +5565,7 @@ Cooked beef heart sausage is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5579,7 +5583,7 @@ Cooked pork kidney sausage is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5597,7 +5601,7 @@ Cooked chicken galantine in casing is recorded as one atomic input exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5615,7 +5619,7 @@ Cooked beef meat paste in casing is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5633,7 +5637,7 @@ Cooked pork pâté in casing is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5651,7 +5655,7 @@ Cooked pork rillettes in casing is recorded as one atomic input exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_intermediate_product_mass`
@@ -5669,7 +5673,7 @@ Low-density polyethylene film is recorded as one atomic input exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5687,7 +5691,7 @@ Polyamide film is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5705,7 +5709,7 @@ Polypropylene tray is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5723,7 +5727,7 @@ Polyethylene terephthalate tray is recorded as one atomic input exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5741,7 +5745,7 @@ Corrugated fibreboard carton is recorded as one atomic input exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5759,7 +5763,7 @@ Tinplate steel can is recorded as one atomic input exchange in this process; it 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5777,7 +5781,7 @@ Aluminium foil pouch is recorded as one atomic input exchange in this process; i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5795,7 +5799,7 @@ Paper label is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5813,7 +5817,7 @@ Wooden pallet is recorded as one atomic input exchange in this process; it is no
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_mass`
@@ -5831,7 +5835,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -5849,7 +5853,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -5867,7 +5871,7 @@ Ammonia (R717) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5885,7 +5889,7 @@ Carbon dioxide (R744) refrigerant makeup is recorded as one atomic input exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5903,7 +5907,7 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -5924,12 +5928,16 @@ Propane (R290) refrigerant makeup is recorded as one atomic input exchange in th
 
 Pork fresh sausage, chilled is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission.
 
+Measurement basis — Record the measured foreground amount crossing this process boundary for the locked batch.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Pork fresh sausage, chilled
 - Flow property / unit: Mass / kg
-- Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -5947,7 +5955,7 @@ Pork fresh sausage, frozen is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -5965,7 +5973,7 @@ Pork cooked sausage, chilled is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -5983,7 +5991,7 @@ Pork cooked sausage, frozen is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6001,7 +6009,7 @@ Beef cooked sausage, chilled is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6019,7 +6027,7 @@ Beef cooked sausage, frozen is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6037,7 +6045,7 @@ Pork fermented dried sausage, shelf-stable is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6055,7 +6063,7 @@ Pork smoked sausage, chilled is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6073,7 +6081,7 @@ Beef smoked sausage, chilled is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6091,7 +6099,7 @@ Pig blood pudding, chilled is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6109,7 +6117,7 @@ Pig blood pudding, frozen is recorded as one atomic output exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6127,7 +6135,7 @@ Cattle blood pudding, chilled is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6145,7 +6153,7 @@ Pork liver sausage, chilled is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6163,7 +6171,7 @@ Pork liver sausage, frozen is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6181,7 +6189,7 @@ Beef heart sausage, chilled is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6199,7 +6207,7 @@ Pork kidney sausage, chilled is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6217,7 +6225,7 @@ Chicken galantine in casing, chilled is recorded as one atomic output exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6235,7 +6243,7 @@ Beef meat paste in casing, chilled is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6253,7 +6261,7 @@ Pork pâté in casing, chilled is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6271,7 +6279,7 @@ Pork rillettes in casing, chilled is recorded as one atomic output exchange in t
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_mass`
@@ -6291,7 +6299,7 @@ Pork fresh sausage, chilled release reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6309,7 +6317,7 @@ Pork fresh sausage, frozen release reject is recorded as one atomic output excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6327,7 +6335,7 @@ Pork cooked sausage, chilled release reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6345,7 +6353,7 @@ Pork cooked sausage, frozen release reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6363,7 +6371,7 @@ Beef cooked sausage, chilled release reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6381,7 +6389,7 @@ Beef cooked sausage, frozen release reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6399,7 +6407,7 @@ Pork fermented dried sausage, shelf-stable release reject is recorded as one ato
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6417,7 +6425,7 @@ Pork smoked sausage, chilled release reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6435,7 +6443,7 @@ Beef smoked sausage, chilled release reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6453,7 +6461,7 @@ Pig blood pudding, chilled release reject is recorded as one atomic output excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6471,7 +6479,7 @@ Pig blood pudding, frozen release reject is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6489,7 +6497,7 @@ Cattle blood pudding, chilled release reject is recorded as one atomic output ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6507,7 +6515,7 @@ Pork liver sausage, chilled release reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6525,7 +6533,7 @@ Pork liver sausage, frozen release reject is recorded as one atomic output excha
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6543,7 +6551,7 @@ Beef heart sausage, chilled release reject is recorded as one atomic output exch
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6561,7 +6569,7 @@ Pork kidney sausage, chilled release reject is recorded as one atomic output exc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6579,7 +6587,7 @@ Chicken galantine in casing, chilled release reject is recorded as one atomic ou
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6597,7 +6605,7 @@ Beef meat paste in casing, chilled release reject is recorded as one atomic outp
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6615,7 +6623,7 @@ Pork pâté in casing, chilled release reject is recorded as one atomic output e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6633,7 +6641,7 @@ Pork rillettes in casing, chilled release reject is recorded as one atomic outpu
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6651,7 +6659,7 @@ Low-density polyethylene film packaging scrap is recorded as one atomic output e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6669,7 +6677,7 @@ Polyamide film packaging scrap is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6687,7 +6695,7 @@ Polypropylene tray packaging scrap is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6705,7 +6713,7 @@ Polyethylene terephthalate tray packaging scrap is recorded as one atomic output
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6723,7 +6731,7 @@ Corrugated fibreboard carton packaging scrap is recorded as one atomic output ex
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6741,7 +6749,7 @@ Tinplate steel can packaging scrap is recorded as one atomic output exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6759,7 +6767,7 @@ Aluminium foil pouch packaging scrap is recorded as one atomic output exchange i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6777,7 +6785,7 @@ Paper label packaging scrap is recorded as one atomic output exchange in this pr
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6795,7 +6803,7 @@ Wooden pallet packaging scrap is recorded as one atomic output exchange in this 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -6815,7 +6823,7 @@ Ammonia (R717) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -6833,7 +6841,7 @@ Carbon dioxide (R744) to air is recorded as one atomic output exchange in this p
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -6851,7 +6859,7 @@ Propane (R290) to air is recorded as one atomic output exchange in this process;
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_reconciliation`
@@ -6877,7 +6885,7 @@ Potable cleaning water is recorded as one atomic input exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_water_mass`
@@ -6895,7 +6903,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -6913,7 +6921,7 @@ Purchased steam is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -6931,7 +6939,7 @@ Purchased hot water is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_purchased_heat`
@@ -6949,7 +6957,7 @@ Onsite-generated steam is recorded as one atomic input exchange in this process;
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -6967,7 +6975,7 @@ Onsite-generated hot water is recorded as one atomic input exchange in this proc
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
@@ -6985,7 +6993,7 @@ Natural gas is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7003,7 +7011,7 @@ Diesel fuel is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7021,7 +7029,7 @@ Liquefied petroleum gas is recorded as one atomic input exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7039,7 +7047,7 @@ Sodium hydroxide is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_mass`
@@ -7057,7 +7065,7 @@ Nitric acid is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_mass`
@@ -7075,7 +7083,7 @@ Phosphoric acid is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_mass`
@@ -7093,7 +7101,7 @@ Peracetic acid is recorded as one atomic input exchange in this process; it is n
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_mass`
@@ -7111,7 +7119,7 @@ Sodium hypochlorite is recorded as one atomic input exchange in this process; it
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_chemical_mass`
@@ -7139,7 +7147,7 @@ High-strength sausage-processing cleaning wastewater is recorded as one atomic o
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7157,7 +7165,7 @@ Low-strength final-rinse wastewater is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7175,7 +7183,7 @@ Pork sausage meat floor residue is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7193,7 +7201,7 @@ Beef sausage meat floor residue is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7211,7 +7219,7 @@ Pig blood product floor residue is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7229,7 +7237,7 @@ Pork liver product floor residue is recorded as one atomic output exchange in th
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7247,7 +7255,7 @@ Chicken galantine floor residue is recorded as one atomic output exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7265,7 +7273,7 @@ Spent sodium hydroxide cleaning solution is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7283,7 +7291,7 @@ Spent nitric acid cleaning solution is recorded as one atomic output exchange in
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7301,7 +7309,7 @@ Spent phosphoric acid cleaning solution is recorded as one atomic output exchang
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7319,7 +7327,7 @@ Spent peracetic acid sanitising solution is recorded as one atomic output exchan
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7337,7 +7345,7 @@ Spent sodium hypochlorite sanitising solution is recorded as one atomic output e
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7365,7 +7373,7 @@ Natural gas is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7383,7 +7391,7 @@ Diesel fuel is recorded as one atomic input exchange in this process; it is not 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7401,7 +7409,7 @@ Liquefied petroleum gas is recorded as one atomic input exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_inventory`
@@ -7419,7 +7427,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -7437,7 +7445,7 @@ Boiler feedwater is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_water_mass`
@@ -7458,13 +7466,15 @@ Boiler feedwater is recorded as one atomic input exchange in this process; it is
 
 Onsite-generated steam is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission.
 
+Source basis — per measured onsite heat-output campaign attributable to the locked product batch.
+
 - Selected flow: Onsite-generated steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured onsite heat-output campaign attributable to the locked product batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
 - Sources: `eu-pef-2021-2279`, `jrc-sa-bref-2024`
@@ -7476,13 +7486,15 @@ Onsite-generated steam is recorded as one atomic output exchange in this process
 
 Onsite-generated hot water is recorded as one atomic output exchange in this process; it is not a proxy for any other material, carrier, waste, or emission.
 
+Source basis — per measured onsite heat-output campaign attributable to the locked product batch.
+
 - Selected flow: Onsite-generated hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured onsite heat-output campaign attributable to the locked product batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_heat_output`
 - Sources: `eu-pef-2021-2279`, `jrc-sa-bref-2024`
@@ -7501,7 +7513,7 @@ Boiler blowdown wastewater is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7519,7 +7531,7 @@ Spent ion-exchange resin is recorded as one atomic output exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7539,7 +7551,7 @@ Fossil carbon dioxide to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -7557,7 +7569,7 @@ Nitrogen oxides (NOx) to air is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -7575,7 +7587,7 @@ Sulfur oxides (SOx) to air is recorded as one atomic output exchange in this pro
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -7593,7 +7605,7 @@ Particulate matter, ≤2.5 µm, to air is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -7611,7 +7623,7 @@ Carbon monoxide to air is recorded as one atomic output exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_measurement`
@@ -7637,7 +7649,7 @@ Grid electricity, medium voltage is recorded as one atomic input exchange in thi
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stage_electricity`
@@ -7655,7 +7667,7 @@ Ferric chloride is recorded as one atomic input exchange in this process; it is 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_chemical_mass`
@@ -7673,7 +7685,7 @@ Aluminium sulfate is recorded as one atomic input exchange in this process; it i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_chemical_mass`
@@ -7691,7 +7703,7 @@ Polyacrylamide flocculant is recorded as one atomic input exchange in this proce
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_chemical_mass`
@@ -7709,7 +7721,7 @@ Sodium hydroxide is recorded as one atomic input exchange in this process; it is
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_chemical_mass`
@@ -7727,7 +7739,7 @@ Calcium hydroxide is recorded as one atomic input exchange in this process; it i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wwtp_chemical_mass`
@@ -7747,7 +7759,7 @@ High-strength sausage-processing cleaning wastewater is recorded as one atomic i
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7765,7 +7777,7 @@ Low-strength final-rinse wastewater is recorded as one atomic input exchange in 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7791,7 +7803,7 @@ Treated sausage-processing wastewater is recorded as one atomic output exchange 
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_volume`
@@ -7809,7 +7821,7 @@ Dissolved-air-flotation sludge is recorded as one atomic output exchange in this
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sludge_mass`
@@ -7827,7 +7839,7 @@ Biological wastewater-treatment sludge is recorded as one atomic output exchange
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sludge_mass`
@@ -7845,7 +7857,7 @@ Wastewater bar-screen solids is recorded as one atomic output exchange in this p
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7863,7 +7875,7 @@ Separated pork-fat scum is recorded as one atomic output exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7881,7 +7893,7 @@ Separated beef-fat scum is recorded as one atomic output exchange in this proces
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7899,7 +7911,7 @@ Spent activated carbon is recorded as one atomic output exchange in this process
 - Amount rule: Record the measured foreground amount crossing this process boundary for the locked batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_waste_mass`
@@ -7919,7 +7931,7 @@ Chemical oxygen demand to water is recorded as one atomic output exchange in thi
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -7937,7 +7949,7 @@ Biochemical oxygen demand, 5-day, to water is recorded as one atomic output exch
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -7955,7 +7967,7 @@ Total suspended solids to water is recorded as one atomic output exchange in thi
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -7973,7 +7985,7 @@ Ammonium nitrogen to water is recorded as one atomic output exchange in this pro
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -7991,7 +8003,7 @@ Nitrate nitrogen to water is recorded as one atomic output exchange in this proc
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8009,7 +8021,7 @@ Phosphate phosphorus to water is recorded as one atomic output exchange in this 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8027,7 +8039,7 @@ Chloride to water is recorded as one atomic output exchange in this process; it 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8045,7 +8057,7 @@ Pork fat to water is recorded as one atomic output exchange in this process; it 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8063,7 +8075,7 @@ Beef fat to water is recorded as one atomic output exchange in this process; it 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8081,7 +8093,7 @@ Methane to air is recorded as one atomic output exchange in this process; it is 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8099,7 +8111,7 @@ Nitrous oxide to air is recorded as one atomic output exchange in this process; 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8117,7 +8129,7 @@ Biogenic carbon dioxide to air is recorded as one atomic output exchange in this
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8135,7 +8147,7 @@ Ammonia to air is recorded as one atomic output exchange in this process; it is 
 - Amount rule: Calculate the batch-attributable amount only from the foreground records defined by the linked protocol.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming saleable reference product at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_pollutant_load`
@@ -8164,27 +8176,27 @@ Ammonia to air is recorded as one atomic output exchange in this process; it is 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_animal_material_mass` | formulation_material_receiving | animal-derived formulation inputs | delivery lot mass records | supplier lot id; species; anatomical material; receiving state; gross mass; tare mass; accepted mass; rejected mass | Calibrated receiving scale reconciled to supplier delivery documents. | kg | each delivery lot | complete production campaign | all incoming animal-material receiving points | Sum accepted net mass by exact material identity and allocate only to the locked batch. | Scale calibration, supplier specification, lot traceability, acceptance record |
-| `cp_stage_electricity` | multiple | stage electricity | submeter interval records | meter id; opening reading; closing reading; timestamp; process state; batch id | Read a dedicated submeter; where one meter covers several batches, retain the causal attribution calculation. | kWh | each batch or metered interval | complete production campaign | all included foreground stages | Difference meter readings and attribute only intervals demonstrably serving the locked batch. | Meter calibration, interval log, coverage statement |
-| `cp_refrigerant_reconciliation` | multiple | refrigerant makeup and release | refrigerant inventory records | refrigerant identity; opening stock; purchases; additions; recovery; transfer; closing stock; equipment id; batch attribution | Reconcile each refrigerant separately using inventory and service records. | kg | each service event and reporting campaign | complete production campaign | Calculate unrecovered release separately for R717, R744, and R290; do not net different refrigerants. | Service invoices, cylinder weights, stock reconciliation | undefined |
-| `cp_material_waste_mass` | multiple | specific solid or product waste | waste scale records | row_id; exact material identity; gross mass; tare mass; destination; batch id | Weigh each named waste stream separately before storage or dispatch. | kg | each container or batch | complete production campaign | Sum net mass by row_id and locked batch; no cross-material consolidation. | Scale calibration, waste ticket, destination record | undefined |
-| `cp_recipe_component_mass` | comminution_batching_mixing | recipe component | batch formulation records | component identity; supplier grade; lot id; gross mass; tare mass; actual charged mass; batch id | Use calibrated dosing scales or mass-flow records for every concrete component. | kg | each charge | complete production campaign | Sum actual charged mass by exact component and reconcile to the approved locked recipe. | Scale calibration, recipe revision, supplier specification | undefined |
-| `cp_process_utility_volume` | comminution_batching_mixing | compressed air | utility meter records | meter id; opening reading; closing reading; pressure basis; temperature basis; batch id | Read the dedicated utility meter and preserve standard-condition conversion inputs. | m3 | each batch or interval | complete production campaign | Difference readings on one declared condition basis and attribute to the locked batch. | Meter calibration, condition-conversion record | undefined |
-| `cp_intermediate_product_mass` | multiple | specific intermediate product | batch scale records | exact intermediate name; batch id; gross mass; tare mass; net mass; treatment state | Weigh each concrete intermediate at the named process transfer. | kg | each transfer | complete production campaign | Sum only the one locked product route and reconcile transfers between consecutive stages. | Scale calibration, batch traveller, route record | undefined |
-| `cp_process_water_mass` | multiple | process water | water meter or weighed charge records | water source; meter id or scale id; opening; closing; charged mass; batch id | Meter or weigh the named process-water exchange separately from cleaning water. | kg | each batch or interval | complete production campaign | Calculate net water mass on the recorded density basis and attribute to the locked batch. | Meter or scale calibration, water-source record | undefined |
-| `cp_wastewater_volume` | multiple | specific wastewater stream | flow-meter records | stream identity; meter id; opening; closing; timestamp; batch id | Meter each named wastewater stream before mixing with another stream. | m3 | continuous total with batch reconciliation | complete production campaign | Difference readings and attribute the measured volume to the locked campaign. | Flow-meter calibration, drainage map, batch reconciliation | undefined |
-| `cp_direct_emission_measurement` | multiple | specific direct air emission | stack or workplace emission measurements | pollutant identity; sampling point; sample time; concentration; flow; detection limit; operating state; batch id | Use validated direct monitoring or sampling for the one named pollutant. | kg | each valid sampling campaign | representative operation during the production campaign | Integrate measured concentration and flow over attributable operating time; do not substitute an uncited factor. | Laboratory report, method id, detection limit, operating log | undefined |
-| `cp_casing_mass` | portion_forming | specific casing | casing issue and return records | casing identity; species or polymer; lot id; issued mass; returned mass; trim mass; batch id | Weigh each exact casing material issued, returned, and trimmed. | kg | each casing lot and batch | complete production campaign | Issued mass minus verified return; retain trim as its own waste row. | Scale calibration, casing specification, issue-return log | undefined |
-| `cp_purchased_heat` | multiple | purchased steam or purchased hot water | utility meter and invoice records | carrier identity; meter id; mass or energy; inlet state; outlet state; timestamp; batch id | Meter purchased steam and purchased hot water as separate carriers. | MJ | each batch or utility interval | complete production campaign | Use metered energy or calculate enthalpy only from recorded state data; never combine the two carriers. | Meter calibration, invoice, state record | undefined |
-| `cp_internal_heat_output` | multiple | onsite steam or onsite hot water | heat-output meter records | carrier identity; output meter id; mass; temperature; pressure; enthalpy basis; timestamp; batch id | Meter onsite-generated steam and onsite-generated hot water separately at the generator outlet and point of use. | MJ | each batch or utility interval | complete production campaign | Reconcile generator output and process use by carrier; prevent double counting with purchased heat. | Meter calibration, state record, heat-balance reconciliation | undefined |
-| `cp_fuel_inventory` | multiple | specific fuel | tank, mass-flow, or invoice records | fuel identity; opening stock; receipts; closing stock; meter reading; density; batch id | Reconcile natural gas, diesel, and LPG separately; preserve supplier lower-heating-value data if energy conversion is required. | kg | each batch or reporting interval | complete production campaign | Opening plus receipts minus closing and verified transfers, attributed only to the operating interval serving the locked batch. | Meter or tank calibration, invoice, supplier fuel specification | undefined |
-| `cp_packaging_material_mass` | packaging_cold_storage_release | specific packaging material | packaging issue and return records | material identity; supplier grade; lot id; issued mass; returned mass; scrap mass; batch id | Weigh each packaging material separately; do not infer one material from total pack count. | kg | each packaging lot and batch | complete production campaign | Issued mass minus verified return; reconcile scrap to the matching material-specific waste row. | Scale calibration, supplier specification, issue-return log | undefined |
-| `cp_final_product_mass` | packaging_cold_storage_release | one concrete final product | release scale and quality records | exact product name; animal and tissue identity; formulation id; route sequence; market state; gross mass; tare mass; packaging mass; conforming net mass; batch id | Weigh conforming saleable food mass after final treatment and before including packaging mass. | kg | each released batch | complete production campaign | Sum only conforming net product for one locked product row; exclude packaging and all rejects. | Scale calibration, release certificate, product specification, route record | undefined |
-| `cp_cleaning_water_mass` | hygiene_cleaning_sanitation | cleaning water | dedicated meter records | meter id; opening; closing; cleaning event id; equipment or area; batch attribution | Meter potable cleaning water separately from formulation and cooking water. | kg | each cleaning event | complete attributable cleaning campaign | Difference readings and attribute only the cleaning event serving the locked campaign. | Meter calibration, sanitation schedule, event log | undefined |
-| `cp_cleaning_chemical_mass` | hygiene_cleaning_sanitation | specific cleaning chemical | chemical issue records | chemical identity; concentration as supplied; lot id; issued mass; returned mass; event id; batch attribution | Weigh sodium hydroxide, nitric acid, phosphoric acid, peracetic acid, and sodium hypochlorite separately. | kg | each cleaning event | complete attributable cleaning campaign | Issued mass minus verified return for the exact chemical; retain concentration as supplied. | Scale calibration, safety data sheet, chemical issue log | undefined |
-| `cp_wwtp_chemical_mass` | onsite_wastewater_treatment | specific wastewater-treatment chemical | chemical dosing records | chemical identity; concentration as supplied; opening stock; receipts; closing stock; dosing meter; campaign id | Reconcile each named treatment chemical separately. | kg | each treatment campaign | complete attributable treatment campaign | Opening plus receipts minus closing and verified transfer, reconciled with dosing records. | Scale or dosing-pump calibration, invoice, stock record | undefined |
-| `cp_sludge_mass` | onsite_wastewater_treatment | specific sludge | dewatered sludge scale records | sludge identity; gross mass; tare mass; dry matter; destination; campaign id | Weigh each named sludge separately and retain measured dry-matter content. | kg | each container or dispatch | complete attributable treatment campaign | Sum net wet mass by sludge identity; disclose dry matter without converting unless required. | Scale calibration, dry-matter test, dispatch ticket | undefined |
-| `cp_wastewater_pollutant_load` | onsite_wastewater_treatment | specific water or air pollutant | flow and laboratory records | pollutant identity; sample point; concentration; detection limit; wastewater flow; air flow where relevant; time interval; campaign id | Use validated sampling for each named pollutant and pair it with the corresponding measured flow. | kg | each representative sampling interval | complete attributable treatment campaign | Calculate load as concentration times matching flow and integrate over the attributable campaign; keep each pollutant separate. | Laboratory accreditation, analytical method, detection limit, flow-meter calibration | undefined |
+| `cp_animal_material_mass` | formulation_material_receiving | animal-derived formulation inputs | delivery lot mass records | supplier lot id; species; anatomical material; receiving state; gross mass; tare mass; accepted mass; rejected mass | Calibrated receiving scale reconciled to supplier delivery documents. Sum accepted net mass by exact material identity and allocate only to the locked batch. | kg | each delivery lot | complete production campaign | all incoming animal-material receiving points | per 1 kg reference flow | Scale calibration, supplier specification, lot traceability, acceptance record |
+| `cp_stage_electricity` | multiple | stage electricity | submeter interval records | meter id; opening reading; closing reading; timestamp; process state; batch id | Read a dedicated submeter; where one meter covers several batches, retain the causal attribution calculation. Difference meter readings and attribute only intervals demonstrably serving the locked batch. | kWh | each batch or metered interval | complete production campaign | all included foreground stages | per 1 kg reference flow | Meter calibration, interval log, coverage statement |
+| `cp_refrigerant_reconciliation` | multiple | refrigerant makeup and release | refrigerant inventory records | refrigerant identity; opening stock; purchases; additions; recovery; transfer; closing stock; equipment id; batch attribution | Reconcile each refrigerant separately using inventory and service records. Service invoices, cylinder weights, stock reconciliation | kg | each service event and reporting campaign | complete production campaign | Calculate unrecovered release separately for R717, R744, and R290; do not net different refrigerants. | per 1 kg reference flow | undefined |
+| `cp_material_waste_mass` | multiple | specific solid or product waste | waste scale records | row_id; exact material identity; gross mass; tare mass; destination; batch id | Weigh each named waste stream separately before storage or dispatch. Scale calibration, waste ticket, destination record | kg | each container or batch | complete production campaign | Sum net mass by row_id and locked batch; no cross-material consolidation. | per 1 kg reference flow | undefined |
+| `cp_recipe_component_mass` | comminution_batching_mixing | recipe component | batch formulation records | component identity; supplier grade; lot id; gross mass; tare mass; actual charged mass; batch id | Use calibrated dosing scales or mass-flow records for every concrete component. Scale calibration, recipe revision, supplier specification | kg | each charge | complete production campaign | Sum actual charged mass by exact component and reconcile to the approved locked recipe. | per 1 kg reference flow | undefined |
+| `cp_process_utility_volume` | comminution_batching_mixing | compressed air | utility meter records | meter id; opening reading; closing reading; pressure basis; temperature basis; batch id | Read the dedicated utility meter and preserve standard-condition conversion inputs. Meter calibration, condition-conversion record | m3 | each batch or interval | complete production campaign | Difference readings on one declared condition basis and attribute to the locked batch. | per 1 kg reference flow | undefined |
+| `cp_intermediate_product_mass` | multiple | specific intermediate product | batch scale records | exact intermediate name; batch id; gross mass; tare mass; net mass; treatment state | Weigh each concrete intermediate at the named process transfer. Scale calibration, batch traveller, route record | kg | each transfer | complete production campaign | Sum only the one locked product route and reconcile transfers between consecutive stages. | per 1 kg reference flow | undefined |
+| `cp_process_water_mass` | multiple | process water | water meter or weighed charge records | water source; meter id or scale id; opening; closing; charged mass; batch id | Meter or weigh the named process-water exchange separately from cleaning water. Meter or scale calibration, water-source record | kg | each batch or interval | complete production campaign | Calculate net water mass on the recorded density basis and attribute to the locked batch. | per 1 kg reference flow | undefined |
+| `cp_wastewater_volume` | multiple | specific wastewater stream | flow-meter records | stream identity; meter id; opening; closing; timestamp; batch id | Meter each named wastewater stream before mixing with another stream. Flow-meter calibration, drainage map, batch reconciliation | m3 | continuous total with batch reconciliation | complete production campaign | Difference readings and attribute the measured volume to the locked campaign. | per 1 kg reference flow | undefined |
+| `cp_direct_emission_measurement` | multiple | specific direct air emission | stack or workplace emission measurements | pollutant identity; sampling point; sample time; concentration; flow; detection limit; operating state; batch id | Use validated direct monitoring or sampling for the one named pollutant. Laboratory report, method id, detection limit, operating log | kg | each valid sampling campaign | representative operation during the production campaign | Integrate measured concentration and flow over attributable operating time; do not substitute an uncited factor. | per 1 kg reference flow | undefined |
+| `cp_casing_mass` | portion_forming | specific casing | casing issue and return records | casing identity; species or polymer; lot id; issued mass; returned mass; trim mass; batch id | Weigh each exact casing material issued, returned, and trimmed. Scale calibration, casing specification, issue-return log | kg | each casing lot and batch | complete production campaign | Issued mass minus verified return; retain trim as its own waste row. | per 1 kg reference flow | undefined |
+| `cp_purchased_heat` | multiple | purchased steam or purchased hot water | utility meter and invoice records | carrier identity; meter id; mass or energy; inlet state; outlet state; timestamp; batch id | Meter purchased steam and purchased hot water as separate carriers. Meter calibration, invoice, state record | MJ | each batch or utility interval | complete production campaign | Use metered energy or calculate enthalpy only from recorded state data; never combine the two carriers. | per 1 kg reference flow | undefined |
+| `cp_internal_heat_output` | multiple | onsite steam or onsite hot water | heat-output meter records | carrier identity; output meter id; mass; temperature; pressure; enthalpy basis; timestamp; batch id | Meter onsite-generated steam and onsite-generated hot water separately at the generator outlet and point of use. Meter calibration, state record, heat-balance reconciliation | MJ | each batch or utility interval | complete production campaign | Reconcile generator output and process use by carrier; prevent double counting with purchased heat. | per 1 kg reference flow | undefined |
+| `cp_fuel_inventory` | multiple | specific fuel | tank, mass-flow, or invoice records | fuel identity; opening stock; receipts; closing stock; meter reading; density; batch id | Reconcile natural gas, diesel, and LPG separately; preserve supplier lower-heating-value data if energy conversion is required. Meter or tank calibration, invoice, supplier fuel specification | kg | each batch or reporting interval | complete production campaign | Opening plus receipts minus closing and verified transfers, attributed only to the operating interval serving the locked batch. | per 1 kg reference flow | undefined |
+| `cp_packaging_material_mass` | packaging_cold_storage_release | specific packaging material | packaging issue and return records | material identity; supplier grade; lot id; issued mass; returned mass; scrap mass; batch id | Weigh each packaging material separately; do not infer one material from total pack count. Scale calibration, supplier specification, issue-return log | kg | each packaging lot and batch | complete production campaign | Issued mass minus verified return; reconcile scrap to the matching material-specific waste row. | per 1 kg reference flow | undefined |
+| `cp_final_product_mass` | packaging_cold_storage_release | one concrete final product | release scale and quality records | exact product name; animal and tissue identity; formulation id; route sequence; market state; gross mass; tare mass; packaging mass; conforming net mass; batch id | Weigh conforming saleable food mass after final treatment and before including packaging mass. Scale calibration, release certificate, product specification, route record | kg | each released batch | complete production campaign | Sum only conforming net product for one locked product row; exclude packaging and all rejects. | per 1 kg reference flow | undefined |
+| `cp_cleaning_water_mass` | hygiene_cleaning_sanitation | cleaning water | dedicated meter records | meter id; opening; closing; cleaning event id; equipment or area; batch attribution | Meter potable cleaning water separately from formulation and cooking water. Meter calibration, sanitation schedule, event log | kg | each cleaning event | complete attributable cleaning campaign | Difference readings and attribute only the cleaning event serving the locked campaign. | per 1 kg reference flow | undefined |
+| `cp_cleaning_chemical_mass` | hygiene_cleaning_sanitation | specific cleaning chemical | chemical issue records | chemical identity; concentration as supplied; lot id; issued mass; returned mass; event id; batch attribution | Weigh sodium hydroxide, nitric acid, phosphoric acid, peracetic acid, and sodium hypochlorite separately. Scale calibration, safety data sheet, chemical issue log | kg | each cleaning event | complete attributable cleaning campaign | Issued mass minus verified return for the exact chemical; retain concentration as supplied. | per 1 kg reference flow | undefined |
+| `cp_wwtp_chemical_mass` | onsite_wastewater_treatment | specific wastewater-treatment chemical | chemical dosing records | chemical identity; concentration as supplied; opening stock; receipts; closing stock; dosing meter; campaign id | Reconcile each named treatment chemical separately. Scale or dosing-pump calibration, invoice, stock record | kg | each treatment campaign | complete attributable treatment campaign | Opening plus receipts minus closing and verified transfer, reconciled with dosing records. | per 1 kg reference flow | undefined |
+| `cp_sludge_mass` | onsite_wastewater_treatment | specific sludge | dewatered sludge scale records | sludge identity; gross mass; tare mass; dry matter; destination; campaign id | Weigh each named sludge separately and retain measured dry-matter content. Scale calibration, dry-matter test, dispatch ticket | kg | each container or dispatch | complete attributable treatment campaign | Sum net wet mass by sludge identity; disclose dry matter without converting unless required. | per 1 kg reference flow | undefined |
+| `cp_wastewater_pollutant_load` | onsite_wastewater_treatment | specific water or air pollutant | flow and laboratory records | pollutant identity; sample point; concentration; detection limit; wastewater flow; air flow where relevant; time interval; campaign id | Use validated sampling for each named pollutant and pair it with the corresponding measured flow. Laboratory accreditation, analytical method, detection limit, flow-meter calibration | kg | each representative sampling interval | complete attributable treatment campaign | Calculate load as concentration times matching flow and integrate over the attributable campaign; keep each pollutant separate. | per 1 kg reference flow | undefined |
 
 ### Calculation Rules
 
@@ -8200,6 +8212,8 @@ Ammonia to air is recorded as one atomic output exchange in this process; it is 
 | `fuel_reconciliation` | each fuel | fuel_use = opening_stock + receipts - closing_stock - verified_transfers | stock and meter records for one fuel | fuel mass attributable to the campaign | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |
 | `heat_reconciliation` | steam and hot water | heat_difference = measured_generator_output + purchased_heat - measured_process_heat_use - measured_distribution_loss | carrier-specific generator, purchase, use, and loss records | carrier-specific heat reconciliation | `eu-pef-2021-2279`, `jrc-sa-bref-2024` |
 | `yield` | final product | conforming_yield = net_conforming_product_mass / total_locked_recipe_input_mass | net conforming output; locked recipe input mass | route-specific conforming yield | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Only chilled fresh pork sausage uses `final_product_pork_fresh_chilled`. Match exactly one final_product_ row at packaging_cold_storage_release to the declared species, tissue, processing and storage state. Never assign the pork flow to another product. Apply the stated quantity only to the matching released product. Leave other product variants inactive. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

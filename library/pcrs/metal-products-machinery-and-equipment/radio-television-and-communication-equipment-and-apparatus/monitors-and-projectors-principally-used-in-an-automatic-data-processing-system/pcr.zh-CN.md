@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 | How much | 工厂门处 1 kg 成品显示设备，不含包装质量 |
 | How well | 符合声明型号关于产品族、尺寸、原生分辨率、亮度或光输出、面板或投影技术、接口、功率状态以及所含支架或安装件的规格 |
 | How long or cycle | 声明的预期使用寿命（年和运行小时），并单独说明投影机光源寿命和更换假设 |
-| reference_flow_link | 最终装配和验收测试之后、包装之前测量产品质量；包装、手册、分离式线缆和单独供应的附件作为独立清单投入，除非其已物理集成于设备 |
+| reference_flow_link | `finished_adp_display` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -51,6 +51,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品族：显示器或投影机；主要 ADP 用途证据；型号或加权型号集合；设备质量；面板对角尺寸或投影图像尺寸；原生分辨率；显示器亮度或投影机光输出；面板技术或成像与光源技术；电子组件和电源配置；外壳及支架或安装件材料；测试电压和频率；适用时的开机、睡眠、关机和联网模式功率；预期使用寿命（年和运行小时）；投影机光源寿命和更换次数；包装材料和质量；生产地理和参考年份；纳入的生命周期阶段 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。同一记录不得以电视接收机、非 ADP 显示设备或仅部件流替代经核验的 CPC 47315 产品流。
+
+产品及交付条件　最终装配和验收测试之后、包装之前测量产品质量；包装、手册、分离式线缆和单独供应的附件作为独立清单投入，除非其已物理集成于设备
 
 ## 4. 计量与单位规则
 
@@ -112,13 +114,15 @@ sync_with: pcr.en-US.md
 
 对于显示器，记录完整直视面板子系统，包括面板、背光或自发光显示、驱动电子组件，以及按模块供应时的玻璃、偏光片和薄膜。投影机不得使用此行。
 
+原始记录基准　每 1 kg 合格显示器输出。
+
 - 选定流：选择技术和供应商特定的 Tiangong 显示面板或模组产品流
 - 流属性/单位：Mass / kg
 - 数量规则：合格显示器输出所消耗的实测或供应商声明面板子系统质量，并调整库存变化和被拒组件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格显示器输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`epa-desktop-display-lca-2001`
@@ -127,13 +131,15 @@ sync_with: pcr.en-US.md
 
 对于投影机，记录光机、成像器件、投影光学系统、光源及驱动和相关冷却部件。保留灯、LED、激光或混合光源身份以及光源是否可更换。显示器不得使用此行。
 
+原始记录基准　每 1 kg 合格投影机输出。
+
 - 选定流：选择技术和供应商特定的 Tiangong 光机、成像器件、光学件和光源产品流
 - 流属性/单位：Mass / kg
 - 数量规则：合格投影机输出所消耗的实测或供应商声明子系统质量，并调整库存变化和被拒组件
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格投影机输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`iec-61947-1-2002`; `iec-62471-5-2015`; `cheung-projector-lca-2018`
@@ -142,13 +148,15 @@ sync_with: pcr.en-US.md
 
 按组件和供应商记录主板、控制、接口、时序、传感、无线和光源驱动板以及集成电子元件。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择电路板、元件和供应商特定的 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：采购和库存核对或实测材料清单数量分配至合格输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`epa-desktop-display-lca-2001`; `cheung-projector-lca-2018`
@@ -157,13 +165,15 @@ sync_with: pcr.en-US.md
 
 记录内置或外置电源、变压器、线缆、线束、连接器和随售产品包含的分离式线缆。分离式附件不计入成品设备参考质量。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择部件和供应商特定的 Tiangong 产品流
 - 流属性/单位：Mass / kg；采购按件时为 Number of items / Item(s)
 - 数量规则：实测材料清单和采购或库存核对分配至合格输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`epd-ies-pcr-2024-06`
@@ -172,13 +182,15 @@ sync_with: pcr.en-US.md
 
 按材料和再生含量声明记录塑料、钢、铝、玻璃、紧固件、支架或安装件、散热器、风扇、过滤器及其他结构或热管理部件。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择材料和部件特定的 Tiangong 产品流
 - 流属性/单位：Mass / kg
 - 数量规则：实测部件质量和材料清单分配至合格输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_component_receipts`
 - 来源：`epa-desktop-display-lca-2001`; `eu-electronic-displays-2019-2021`
@@ -187,13 +199,15 @@ sync_with: pcr.en-US.md
 
 记录最终集成所消耗的胶黏剂、焊料、清洗剂、保护膜、压缩空气、水、电力、燃料及其他材料或公用工程。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择物质、载能体、电压和地理特定的 Tiangong 产品流
 - 流属性/单位：Mass / kg；Volume / m3；Energy / kWh 或 MJ
 - 数量规则：计量或采购与库存核对的用量，按有文件支持的生产线规则分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_manufacturing_utilities`
 - 来源：`epd-ies-pcr-2024-06`
@@ -210,13 +224,15 @@ sync_with: pcr.en-US.md
 
 记录验收测试前已装配的显示器或投影机质量，并保留技术族和型号。
 
+原始记录基准　每生产 1 kg 最终输出所需的合格设备。
+
 - 选定流：内部中间装配设备流；可用时选择特定 Tiangong 流
 - 流属性/单位：Mass / kg
 - 数量规则：转入测试的装配设备实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每生产 1 kg 最终输出所需的合格设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_output_scrap_mass_balance`
 
@@ -226,13 +242,15 @@ sync_with: pcr.en-US.md
 
 按材料和处理路线分别记录损坏面板或光学件、被拒电路板、结构边角料、耗材残余物及其他装配废物。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择材料和处理特定的 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：实测废物加核对的组件拒收量，减去有文件支持的供应商退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_output_scrap_mass_balance`
 - 来源：`epd-ies-pcr-2024-06`
@@ -243,13 +261,15 @@ sync_with: pcr.en-US.md
 
 当焊接、清洗、涂覆、胶黏剂固化、燃料燃烧和其他场内装配作业的释放跨越环境边界时，按物质和环境介质记录。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择物质和环境介质特定的 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测释放量，或从采集的活动数据和有文件支持的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_manufacturing_emissions`
 
@@ -263,13 +283,15 @@ sync_with: pcr.en-US.md
 
 记录装配设备的内部转移，不重复计算装配负担。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：内部中间装配设备流
 - 流属性/单位：Mass / kg
 - 数量规则：转入测试的实测质量，并与合格输出和测试拒收进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_output_scrap_mass_balance`
 
@@ -277,13 +299,15 @@ sync_with: pcr.en-US.md
 
 记录固件加载、预热、校准、适用时老化、功能测试及开机、睡眠、关机和联网模式功耗测量所用的计量电力。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择电压、供应商和地理特定的 Tiangong 电力流
 - 流属性/单位：Energy / kWh
 - 数量规则：测试台计量电力除以合格设备质量；失败和重测设备的电力保留在分子中
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_power_performance_test`
 - 来源：`energy-star-displays-v8-2021`; `eu-electronic-displays-2019-2021`; `iec-61947-1-2002`
@@ -300,13 +324,15 @@ sync_with: pcr.en-US.md
 
 记录通过声明的视觉、接口、安全、校准和功耗测试的合格设备。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：主要用于自动数据处理系统的显示器和投影仪 `0f14f2f1-768f-44cd-b5d7-b81ecbe1a9b8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入包装的合格设备实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_power_performance_test`
 
@@ -316,13 +342,15 @@ sync_with: pcr.en-US.md
 
 按返工、供应商退回、再使用、回收或废物处理去向记录被拒设备和更换的电路板、面板、光学件、光源、线缆及其他部件。
 
+原始记录基准　每 1 kg 合格设备输出。
+
 - 选定流：选择材料和处理特定的 Tiangong 废物或产品流
 - 流属性/单位：Mass / kg；Number of items / Item(s)
 - 数量规则：将测试系统拒收和返工记录与实体废料及退回部件核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_power_performance_test`
 
@@ -343,7 +371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入包装的合格设备实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -357,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装材料清单除以已包装合格设备质量；可重复使用物品再除以核实的重复使用次数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格设备输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -372,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或分配的包装线能源除以发运合格设备质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -389,12 +417,14 @@ sync_with: pcr.en-US.md
 
 准确记录 1 kg 合格显示器或投影机，不含包装质量，并附带全部必需限定信息。
 
+产出计量　固定参考输出 1 kg。
+
 - 选定流：主要用于自动数据处理系统的显示器和投影仪 `0f14f2f1-768f-44cd-b5d7-b81ecbe1a9b8`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：固定参考输出 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：工厂门 1 kg 成品设备，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -409,7 +439,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测包装废物除以发运合格设备质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格设备输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_records`
@@ -431,7 +461,7 @@ sync_with: pcr.en-US.md
 - 数量规则：各状态实测功率乘声明寿命小时数之和，再除以每 kW 的 1,000 W
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：1 kg 设备在声明寿命内提供的服务
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_lifetime_profile`
@@ -446,7 +476,7 @@ sync_with: pcr.en-US.md
 - 数量规则：观察到的维护记录或声明情景次数乘实测更换部件数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：1 kg 设备在声明寿命内提供的服务
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_lifetime_profile`
@@ -469,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按技术族和性能配置声明运行小时
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：1 kg 设备在声明寿命内提供的服务
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_lifetime_profile`
@@ -485,7 +515,7 @@ sync_with: pcr.en-US.md
 - 数量规则：将维护和更换记录与安装的更换部件核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：1 kg 设备在声明寿命内提供的服务
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_use_lifetime_profile`
@@ -509,7 +539,7 @@ sync_with: pcr.en-US.md
 - 数量规则：设备和包装质量乘有文件支持的收集和处理份额；再使用和翻新应与回收分开
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：声明寿命结束时 1 kg 设备及其单独列示的包装和更换部件
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
@@ -525,13 +555,15 @@ sync_with: pcr.en-US.md
 
 记录经核实的再使用设备、可再使用部件和回收材料输出，不在前景数量中嵌入避免负担抵扣。
 
+原始记录基准　每 1 kg 进入生命末期的设备。
+
 - 选定流：选择再使用和材料特定的 Tiangong 产品流
 - 流属性/单位：Mass / kg；Number of items / Item(s)
 - 数量规则：实测处理输出或对收集废物投入应用情景特定回收产率
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入生命末期的设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`ec-pef-2021`; `epd-ies-pcr-2024-06`
@@ -542,13 +574,15 @@ sync_with: pcr.en-US.md
 
 按材料和路线记录送往进一步回收、回收利用、焚烧、危险处理或填埋的残余物。
 
+原始记录基准　每 1 kg 进入生命末期的设备。
+
 - 选定流：选择材料和处理特定的 Tiangong 废物流
 - 流属性/单位：Mass / kg
 - 数量规则：来自实测输出或有文件支持情景的处理质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入生命末期的设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
 - 来源：`ec-pef-2021`; `epd-ies-pcr-2024-06`
@@ -559,13 +593,15 @@ sync_with: pcr.en-US.md
 
 当所选处理数据集边界纳入生命末期处理的直接排放时，按物质和环境介质记录。
 
+原始记录基准　每 1 kg 进入生命末期的设备。
+
 - 选定流：选择物质和环境介质特定的 Tiangong 基本流
 - 流属性/单位：Mass / kg
 - 数量规则：实测释放量，或从采集的处理活动和有文件支持的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：每 1 kg 进入生命末期的设备
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_end_of_life_scenario`
 
@@ -584,14 +620,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_component_receipts` | `final_assembly` | 显示或投影子系统、电子组件、电源、外壳、支架或安装件、热管理部件、线缆和附件 | 材料清单、供应商规格、收货、库存和拒收记录 | model_id; family; component_id; supplier; material; technology; quantity; unit_mass; opening_stock; purchases; closing_stock; rejects; returned_quantity; recycled_content | 将批准的 BOM 与实测组件质量和库存核对关联 | kg; Item(s) | 每次型号修订和生产期 | 与数据集相同的代表性生产期 | 每个纳入制造场址和型号 | 期初库存加收货减期末库存和有文件支持的退回，计算消耗量；除以合格设备质量 | 批准的 BOM、校准秤记录、供应商声明、库存核对及型号修订控制 |
-| `cp_manufacturing_utilities` | `final_assembly` | 装配耗材和公用工程 | 仪表、发票、批次领用和库存记录 | carrier_or_material; meter_id; opening_reading; closing_reading; purchase; opening_stock; closing_stock; batch; line_time; accepted_mass | 优先分表计量；否则采用有文件支持的生产线分配 | kg; m3; kWh; MJ | 每批或每月 | 至少一个有代表性的连续生产期，并披露季节性 | 每个纳入制造场址 | 按因果生产线驱动因子分配净计量或核对用量，再除以合格设备质量 | 仪表校准、发票、库存记录、分配工作表和完整性核对 |
-| `cp_output_scrap_mass_balance` | `final_assembly` | 装配输出、拒收、供应商退回、废料和库存变化 | 秤重、生产、质量、返工、退回和废物转移记录 | input_mass; assembled_mass; accepted_mass; reject_mass; rework_mass; returned_mass; waste_mass; stock_change; treatment_route | 按技术族和型号进行批次或期间质量平衡 | kg | 每批，按月核对 | 与组件和公用工程记录相同的生产期 | 每个纳入场址和生产线 | 核对投入组件与装配及合格输出、退回、废物和库存变化，避免重复计算返工 | 校准秤、生产计数、质量日志、供应商退回记录、废物票据和签署的核对表 |
-| `cp_manufacturing_emissions` | `final_assembly` | 直接排放 | 烟气、废水、溶剂、燃料和减排记录 | substance; compartment; measured_concentration; flow_rate; duration; fuel_quantity; factor; capture_efficiency | 优先直接测量；否则从采集活动数据和所引因子计算 | kg; m3; MJ | 每次测量活动和报告期 | 代表性生产期 | 每个纳入的排放场址 | 计算物质特定释放，并采用与相关作业相同的因果驱动因子分配 | 实验室报告、监测仪校准、燃料记录、因子引用和减排运行日志 |
-| `cp_power_performance_test` | `functional_test` | 设备验收、性能、功率状态、测试电力、返工和拒收 | 测试台结果和仪表记录 | model_id; family; serial_or_batch; screen_or_image_size; native_resolution; luminance_or_light_output; panel_or_imaging_technology; light_source; voltage; frequency; signal; picture_mode; brightness; ABC_state; network_state; stabilization; on_W; sleep_W; off_W; networked_W; test_duration; station_kWh; pass_fail; rework | 使用校准仪器应用声明的显示器或投影机测试方法，并保留原始测量 | inch 或 m; pixels; cd/m2 或 lumen; V; Hz; W; h; kWh | 每个代表型号和测试批次 | 与数据集相同的型号修订和生产期 | 每个纳入测试场址 | 保留未舍入读数；由仪表差值和合格质量计算测试能耗；仅在相同产品族和配置内汇总功率结果 | 测试方法及版本、校准证书、配置记录、原始仪表文件、合格/不合格日志和代表型号理由 |
-| `cp_packaging_records` | `packaging_dispatch` | 包装材料、分离式附件、包装能源和废物 | 包装 BOM、秤重、采购、重复使用、仪表和废物记录 | material; component; recycled_content; unit_mass; quantity; reuse_count; detached_accessory; energy; dispatched_device_mass; waste_mass; treatment_route | 称量代表性包装并核对采购、发运、重复使用和废物 | kg; Item(s); kWh; MJ | 每种包装配置并按月核对 | 与发运输出相同的生产期 | 每个纳入包装场址 | 一次性包装除以发运设备质量；可重复使用资产除以核实的重复使用次数；分离式附件单列 | 批准的包装规格、校准秤、供应商声明、重复使用日志、仪表或发票和废物票据 |
-| `cp_use_lifetime_profile` | `use_maintenance` | 功率状态小时、使用寿命、维护和投影机光源更换 | 计量或核实的测试、机群日志、保修、维修和情景记录 | family; model; geography; service_years; annual_hours_by_state; power_W_by_state; utilization; network_state; lifetime_hours; failure; part_id; replacement_count; light_source_rated_life; realized_life; repair_transport | 可用时使用代表性现场记录；否则使用基于实测产品功率和有文件支持寿命假设的声明情景 | year; h; W; kWh; kg; Item(s) | 每个型号和情景评审 | 声明的使用寿命 | 声明的市场和使用场景 | 各状态功率乘小时数并求和；加入维护和更换；情景替代方案分开 | 功耗测试记录、机群或用户日志、保修和维修数据、产品文件及情景批准 |
-| `cp_end_of_life_scenario` | `end_of_life` | 收集、再使用、翻新、回收、回收利用、处置和排放 | 处理运营方、官方统计、质量平衡和情景记录 | geography; device_family; collected_mass; reused_mass; refurbished_mass; recovered_material; residue; treatment_route; direct_emission; reference_year | 优先运营方特定实测数据；否则使用有文件支持的地理和技术特定情景 | kg; Item(s) | 每次情景更新 | 情景声明的参考年份 | 声明的生命末期地理 | 对设备、包装和更换部件质量应用互斥路线份额，并闭合处理质量平衡 | 运营方记录、官方统计、许可、处理证书、情景来源和质量平衡检查 |
+| `cp_bom_component_receipts` | `final_assembly` | 显示或投影子系统、电子组件、电源、外壳、支架或安装件、热管理部件、线缆和附件 | 材料清单、供应商规格、收货、库存和拒收记录 | model_id; family; component_id; supplier; material; technology; quantity; unit_mass; opening_stock; purchases; closing_stock; rejects; returned_quantity; recycled_content | 将批准的 BOM 与实测组件质量和库存核对关联。期初库存加收货减期末库存和有文件支持的退回，计算消耗量；除以合格设备质量 | kg; Item(s) | 每次型号修订和生产期 | 与数据集相同的代表性生产期 | 每个纳入制造场址和型号 | 每 1 kg 参考流 | 批准的 BOM、校准秤记录、供应商声明、库存核对及型号修订控制 |
+| `cp_manufacturing_utilities` | `final_assembly` | 装配耗材和公用工程 | 仪表、发票、批次领用和库存记录 | carrier_or_material; meter_id; opening_reading; closing_reading; purchase; opening_stock; closing_stock; batch; line_time; accepted_mass | 优先分表计量；否则采用有文件支持的生产线分配。按因果生产线驱动因子分配净计量或核对用量，再除以合格设备质量 | kg; m3; kWh; MJ | 每批或每月 | 至少一个有代表性的连续生产期，并披露季节性 | 每个纳入制造场址 | 每 1 kg 参考流 | 仪表校准、发票、库存记录、分配工作表和完整性核对 |
+| `cp_output_scrap_mass_balance` | `final_assembly` | 装配输出、拒收、供应商退回、废料和库存变化 | 秤重、生产、质量、返工、退回和废物转移记录 | input_mass; assembled_mass; accepted_mass; reject_mass; rework_mass; returned_mass; waste_mass; stock_change; treatment_route | 按技术族和型号进行批次或期间质量平衡。核对投入组件与装配及合格输出、退回、废物和库存变化，避免重复计算返工 | kg | 每批，按月核对 | 与组件和公用工程记录相同的生产期 | 每个纳入场址和生产线 | 每 1 kg 参考流 | 校准秤、生产计数、质量日志、供应商退回记录、废物票据和签署的核对表 |
+| `cp_manufacturing_emissions` | `final_assembly` | 直接排放 | 烟气、废水、溶剂、燃料和减排记录 | substance; compartment; measured_concentration; flow_rate; duration; fuel_quantity; factor; capture_efficiency | 优先直接测量；否则从采集活动数据和所引因子计算。计算物质特定释放，并采用与相关作业相同的因果驱动因子分配 | kg; m3; MJ | 每次测量活动和报告期 | 代表性生产期 | 每个纳入的排放场址 | 每 1 kg 参考流 | 实验室报告、监测仪校准、燃料记录、因子引用和减排运行日志 |
+| `cp_power_performance_test` | `functional_test` | 设备验收、性能、功率状态、测试电力、返工和拒收 | 测试台结果和仪表记录 | model_id; family; serial_or_batch; screen_or_image_size; native_resolution; luminance_or_light_output; panel_or_imaging_technology; light_source; voltage; frequency; signal; picture_mode; brightness; ABC_state; network_state; stabilization; on_W; sleep_W; off_W; networked_W; test_duration; station_kWh; pass_fail; rework | 使用校准仪器应用声明的显示器或投影机测试方法，并保留原始测量。保留未舍入读数；由仪表差值和合格质量计算测试能耗；仅在相同产品族和配置内汇总功率结果 | inch 或 m; pixels; cd/m2 或 lumen; V; Hz; W; h; kWh | 每个代表型号和测试批次 | 与数据集相同的型号修订和生产期 | 每个纳入测试场址 | 每 1 kg 参考流 | 测试方法及版本、校准证书、配置记录、原始仪表文件、合格/不合格日志和代表型号理由 |
+| `cp_packaging_records` | `packaging_dispatch` | 包装材料、分离式附件、包装能源和废物 | 包装 BOM、秤重、采购、重复使用、仪表和废物记录 | material; component; recycled_content; unit_mass; quantity; reuse_count; detached_accessory; energy; dispatched_device_mass; waste_mass; treatment_route | 称量代表性包装并核对采购、发运、重复使用和废物。一次性包装除以发运设备质量；可重复使用资产除以核实的重复使用次数；分离式附件单列 | kg; Item(s); kWh; MJ | 每种包装配置并按月核对 | 与发运输出相同的生产期 | 每个纳入包装场址 | 每 1 kg 参考流 | 批准的包装规格、校准秤、供应商声明、重复使用日志、仪表或发票和废物票据 |
+| `cp_use_lifetime_profile` | `use_maintenance` | 功率状态小时、使用寿命、维护和投影机光源更换 | 计量或核实的测试、机群日志、保修、维修和情景记录 | family; model; geography; service_years; annual_hours_by_state; power_W_by_state; utilization; network_state; lifetime_hours; failure; part_id; replacement_count; light_source_rated_life; realized_life; repair_transport | 可用时使用代表性现场记录；否则使用基于实测产品功率和有文件支持寿命假设的声明情景。各状态功率乘小时数并求和；加入维护和更换；情景替代方案分开 | year; h; W; kWh; kg; Item(s) | 每个型号和情景评审 | 声明的使用寿命 | 声明的市场和使用场景 | 每 1 kg 参考流 | 功耗测试记录、机群或用户日志、保修和维修数据、产品文件及情景批准 |
+| `cp_end_of_life_scenario` | `end_of_life` | 收集、再使用、翻新、回收、回收利用、处置和排放 | 处理运营方、官方统计、质量平衡和情景记录 | geography; device_family; collected_mass; reused_mass; refurbished_mass; recovered_material; residue; treatment_route; direct_emission; reference_year | 优先运营方特定实测数据；否则使用有文件支持的地理和技术特定情景。对设备、包装和更换部件质量应用互斥路线份额，并闭合处理质量平衡 | kg; Item(s) | 每次情景更新 | 情景声明的参考年份 | 声明的生命末期地理 | 每 1 kg 参考流 | 运营方记录、官方统计、许可、处理证书、情景来源和质量平衡检查 |
 
 ### 计算规则
 
@@ -605,6 +641,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_normalization` | 包装 | 每参考 kg 包装 kg = 包装材料质量 / 合格设备质量；可重复使用包装质量再除以核实的重复使用次数 | 包装 BOM 和称重；设备质量；重复使用次数 | 每参考 kg 的材料特定包装 kg | epd-ies-pcr-2024-06 |
 | `calc_projector_replacements` | 投影机使用 | 更换数量 = 声明的情景次数或观察到的维护次数；保留光源额定和实际寿命；存在观察记录时不得仅由额定寿命推导更换次数 | 使用小时；光源额定和实际寿命；维护记录 | 每参考 kg 和使用寿命的更换部件 | cheung-projector-lca-2018; iec-62471-5-2015 |
 | `calc_family_average` | 产品族数据集 | 加权数量 = 型号特定数量乘核实生产份额后求和；仅在显示器和投影机分层保持可单独评审后汇总 | 型号结果；产量；技术族 | 披露的加权产品族结果 | epd-ies-pcr-2024-06 |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

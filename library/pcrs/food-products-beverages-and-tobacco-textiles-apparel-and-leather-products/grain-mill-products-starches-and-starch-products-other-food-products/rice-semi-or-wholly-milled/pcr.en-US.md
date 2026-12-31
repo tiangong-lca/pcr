@@ -35,11 +35,13 @@ The foreground boundary begins with weighed paddy at the mill gate and ends with
 | How much | 1 kg net rice product at the declared as-received moisture content |
 | How well | Meets the declared product specification for milling degree, moisture, broken-kernel fraction, impurities, parboiling state, and packaging state |
 | How long or cycle | One production lot or campaign represented by the foreground data package; no service life is assigned |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below |
+| reference_flow_link | `bulk_milled_rice` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +49,8 @@ The foreground boundary begins with weighed paddy at the mill gate and ends with
 | Required qualifiers | degree of milling; as-received moisture content; broken-kernel fraction; parboiled or non-parboiled route; bulk or packaged delivery state; included packaging; facility geography; milling technology; production period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. A missing qualifier makes the reference flow incomplete.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ Paddy rice crosses the foreground boundary at the facility gate. Receipt mass, m
 - Amount rule: measured net paddy receipt mass allocated to the represented production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_paddy_receipts`
@@ -123,13 +127,15 @@ Paddy rice crosses the foreground boundary at the facility gate. Receipt mass, m
 
 Record metered electricity for conveying, aspiration, cleaning, drying, and conditioning equipment included in this process.
 
+Source basis — per 1 kg conditioned paddy output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or invoice-reconciled electricity attributable to receiving and conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conditioned paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy`
 - Range: Provisional electricity QA guardrail pending reviewed site evidence
@@ -151,13 +157,15 @@ Record metered electricity for conveying, aspiration, cleaning, drying, and cond
 
 Record the net mass and moisture of cleaned or otherwise conditioned paddy transferred to the milling process.
 
+Source basis — per 1 kg received paddy.
+
 - Selected flow: Conditioned paddy rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass after stock-change correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg received paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
 - Range: Provisional conditioning-yield QA guardrail
@@ -175,13 +183,15 @@ Record the net mass and moisture of cleaned or otherwise conditioned paddy trans
 
 Record stones, straw, empty grains, and other removed material by its actual destination and waste or recovered-material classification.
 
+Source basis — per 1 kg received paddy.
+
 - Selected flow: Rice-mill receiving screenings
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or mass-balance-derived screenings sent to each destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg received paddy
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_outputs`
 - Range: Provisional screenings QA guardrail
@@ -205,13 +215,15 @@ Record stones, straw, empty grains, and other removed material by its actual des
 
 Record only paddy entering an onsite soaking, steaming, and redrying route.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Conditioned paddy rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net input mass and moisture at parboiling entry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_parboiling_inputs`
 - Sources: `fao-rice-human-nutrition-postharvest`
@@ -220,13 +232,15 @@ Record only paddy entering an onsite soaking, steaming, and redrying route.
 
 Record all freshwater or supplied process water entering soaking, washing, and direct steam-contact operations.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Process water
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered water supplied to the represented parboiling lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_parboiling_inputs`
 - Range: Provisional parboiling-water QA guardrail
@@ -242,13 +256,15 @@ Record all freshwater or supplied process water entering soaking, washing, and d
 
 Record purchased fuel or steam and separately report any rice-husk energy used onsite without netting it from the husk output.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Thermal energy supplied to parboiling
 - Flow property / unit: Energy / MJ
 - Amount rule: metered steam or fuel energy calculated from measured fuel and declared heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_parboiling_inputs`
 - Range: Provisional parboiling-energy QA guardrail
@@ -270,13 +286,15 @@ Record purchased fuel or steam and separately report any rice-husk energy used o
 
 Record output mass, moisture, and stock change after steaming and redrying.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Parboiled paddy rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net output mass after redrying and stock-change correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_parboiling_outputs`
 - Sources: `fao-rice-human-nutrition-postharvest`
@@ -287,13 +305,15 @@ Record output mass, moisture, and stock change after steaming and redrying.
 
 Record wastewater mass or volume, discharge route, and treatment destination without subtracting evaporated water from the wastewater record.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Wastewater from rice parboiling
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered discharge or water-balance-derived wastewater sent to each destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_parboiling_outputs`
 - Range: Provisional wastewater QA guardrail
@@ -311,12 +331,14 @@ Record wastewater mass or volume, discharge route, and treatment destination wit
 
 Report each emitted elementary substance separately using measured emissions or fuel-specific factors applied to collected fuel records.
 
+Source basis — per 1 kg parboiled paddy output.
+
 - Selected flow: Substance-specific emissions to air from onsite fuel use
 - Flow property / unit: Substance-specific mass / kg
 - Amount rule: measured emission or collected fuel quantity multiplied by the applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg parboiled paddy output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -339,13 +361,15 @@ Report each emitted elementary substance separately using measured emissions or 
 
 Record conditioned or parboiled paddy entering dehusking, including mass and moisture.
 
+Source basis — per 1 kg conforming bulk milled rice output.
+
 - Selected flow: Conditioned or parboiled paddy rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer mass to the milling line after stock-change correction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg conforming bulk milled rice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_inputs`
 - Sources: `fao-grain-postharvest-rice-milling`
@@ -363,13 +387,15 @@ Record conditioned or parboiled paddy entering dehusking, including mass and moi
 
 Record electricity for dehusking, aspiration, separation, whitening, polishing, grading, conveying, and dust collection.
 
+Source basis — per 1 kg conforming bulk milled rice output.
+
 - Selected flow: Electricity, supplied to facility
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or invoice-reconciled electricity attributable to the milling line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming bulk milled rice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_energy`
 - Range: Provisional milling-electricity QA guardrail
@@ -391,9 +417,13 @@ Record electricity for dehusking, aspiration, separation, whitening, polishing, 
 
 This is the quantitative reference output before optional packaging. Record net mass, moisture, milling degree, and broken-kernel fraction.
 
+Measurement basis — exactly 1 kg after normalization of the measured conforming output.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Rice, semi- or wholly milled `4125cc1c-d304-48b4-a701-f40a581df3c3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization of the measured conforming output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
 - Normalization basis: per 1 kg reference flow
@@ -414,13 +444,15 @@ This is the quantitative reference output before optional packaging. Record net 
 
 Record broken kernels as a separate co-product only when they are not included in the declared reference product blend.
 
+Source basis — per 1 kg paddy entering milling.
+
 - Selected flow: Broken milled rice
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured separated broken-rice mass sold or transferred to each destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg paddy entering milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
 - Sources: `fao-grain-postharvest-rice-milling`
@@ -429,13 +461,15 @@ Record broken kernels as a separate co-product only when they are not included i
 
 Record bran, germ, polish, and flour fractions separately when measured separately; otherwise disclose the combined fraction and destination.
 
+Source basis — per 1 kg paddy entering milling.
+
 - Selected flow: Rice bran and milling flour
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass sent to each sale, feed, extraction, energy, or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg paddy entering milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
 - Sources: `fao-grain-postharvest-rice-milling`; `fao-rice-human-nutrition-postharvest`
@@ -444,13 +478,15 @@ Record bran, germ, polish, and flour fractions separately when measured separate
 
 Record husk mass and whether it is sold, used as fuel onsite, transferred for another use, or discarded; onsite use remains both an output and an energy input to prevent hidden netting.
 
+Source basis — per 1 kg paddy entering milling.
+
 - Selected flow: Rice husk
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured husk mass sent to each destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg paddy entering milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
 - Sources: `fao-grain-postharvest-rice-milling`; `fao-prevention-postharvest-losses-rice-milling`
@@ -461,13 +497,15 @@ Record husk mass and whether it is sold, used as fuel onsite, transferred for an
 
 Record non-product fines, contaminated material, captured dust, and maintenance clean-out by mass and destination.
 
+Source basis — per 1 kg paddy entering milling.
+
 - Selected flow: Rice-mill rejects and collected dust
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured or mass-balance-derived material sent to each treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg paddy entering milling
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milling_outputs`
 - Range: Provisional reject-and-dust QA guardrail
@@ -485,13 +523,15 @@ Record non-product fines, contaminated material, captured dust, and maintenance 
 
 Record each particulate elementary flow using stack or workplace exhaust measurements, permit reports, or a documented dust-collection mass balance.
 
+Source basis — per 1 kg conforming bulk milled rice output.
+
 - Selected flow: Particulate matter to air, substance-specific
 - Flow property / unit: Mass / kg
 - Amount rule: measured emission or calculated uncaptured fraction from collected dust records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming bulk milled rice output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
 - Range: Provisional particulate-emission QA guardrail
@@ -518,7 +558,7 @@ Record the net mass and quality of rice entering packaging and reconcile it with
 - Amount rule: measured bulk rice input to the packaging lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -540,7 +580,7 @@ Record each primary, secondary, and tertiary packaging material separately by ma
 - Amount rule: purchase- and stock-reconciled packaging mass used for the represented product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -591,7 +631,7 @@ Record packaging scrap, damaged packs, and rejected product-packaging combinatio
 - Amount rule: measured packaging waste sent to each recovery or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -622,16 +662,16 @@ Record packaging scrap, damaged packs, and rejected product-packaging combinatio
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_paddy_receipts` | `paddy_receiving_conditioning` | Received paddy input | Weighbridge and intake-quality records | lot_id; supplier_or_origin; receipt_time; gross_mass; tare_mass; moisture_percent_wet_basis; impurity_percent; prior_drying; prior_parboiling | Calibrated weighbridge plus representative lot sampling | kg; mass % | Each receipt lot | Full represented production period | All supplying lots for the represented facility and product | Sum net mass; mass-weight quality fields; reconcile opening and closing paddy stock | Calibration record; sampling plan; weigh ticket; supplier record; stock reconciliation |
-| `cp_conditioning_energy` | `paddy_receiving_conditioning` | Electricity and onsite conditioning energy | Meter, invoice, and equipment log | meter_id; opening_reading; closing_reading; invoice_quantity; operating_hours; allocation_driver; conditioned_mass | Submeter preferred; otherwise invoice reconciliation with documented allocation | kWh; MJ | Each meter period or production campaign | Full represented production period | All included receiving and conditioning equipment | Meter difference minus unrelated use; allocate only when subdivision is unavailable | Meter calibration; invoice; operating log; allocation worksheet |
-| `cp_conditioning_outputs` | `paddy_receiving_conditioning` | Conditioned paddy and removed impurities | Transfer-weight and waste records | lot_id; conditioned_mass; conditioned_moisture; screenings_mass; destination; opening_stock; closing_stock | Calibrated scale or reconciled mass balance | kg; mass % | Each lot or shift | Full represented production period | All receiving and conditioning lines | Sum destination-specific outputs after stock correction | Scale calibration; transfer ticket; waste manifest; stock record |
-| `cp_parboiling_inputs` | `parboiling` | Paddy, water, steam, and fuel inputs | Batch, meter, and fuel records | batch_id; paddy_mass; paddy_moisture; water_meter; steam_meter; fuel_quantity; heating_value_basis; electricity | Batch weighing and calibrated utility meters; fuel invoices reconciled to stock | kg; m3; kWh; MJ | Each batch and utility meter period | Full represented parboiled-rice production period | All onsite soaking, steaming, and redrying equipment | Convert water volume with measured or declared density; calculate fuel energy without netting husk output | Meter calibration; batch sheet; invoice; fuel analysis; stock reconciliation |
-| `cp_parboiling_outputs` | `parboiling` | Parboiled paddy and wastewater | Batch output and discharge records | batch_id; output_mass; output_moisture; wastewater_volume_or_mass; evaporation_estimate; destination; opening_stock; closing_stock | Calibrated scale and effluent meter or documented water balance | kg; m3 | Each batch or discharge period | Full represented parboiled-rice production period | All onsite parboiling lines and discharge points | Stock-correct outputs; keep measured discharge separate from calculated evaporation | Scale and meter calibration; batch sheet; discharge record; water-balance worksheet |
-| `cp_milling_inputs` | `milling_separation` | Paddy input to milling | Transfer scale and line log | lot_id; input_mass; input_moisture; paddy_route; line_id; start_time; end_time; opening_stock; closing_stock | Calibrated transfer scale or reconciled intake-output balance | kg; mass % | Each lot or shift | Full represented production period | All milling lines producing the reference product | Sum stock-corrected input by route and product | Scale calibration; line log; lot traceability; stock record |
-| `cp_milling_energy` | `milling_separation` | Milling electricity and fuel | Meter, invoice, and operating records | meter_id; opening_reading; closing_reading; invoice_quantity; operating_hours; line_id; product_mass; allocation_driver | Submeter preferred; otherwise invoice reconciliation with documented allocation | kWh; MJ | Each meter period or shift | Full represented production period | All dehusking, whitening, polishing, grading, conveying, and dust-control equipment | Meter difference minus unrelated use; normalize to conforming output | Meter calibration; invoice; operating log; reconciliation worksheet |
-| `cp_milling_outputs` | `milling_separation` | Milled rice, broken rice, bran, husk, rejects, and collected dust | Product scale, silo, sale, and waste records | lot_id; output_type; mass; moisture; destination; product_grade; broken_fraction; opening_stock; closing_stock | Calibrated scales and stock or dispatch reconciliation | kg; mass % | Each lot, shift, or dispatch | Full represented production period | Every product, co-product, residue, and waste outlet | Sum stock-corrected mass by output and destination before allocation | Scale calibration; sales or transfer ticket; waste record; laboratory grade report; stock record |
-| `cp_packaging_records` | `packaging` | Rice, packaging material, packaged output, and packaging waste | Batch, bill-of-material, purchase, and waste records | batch_id; bulk_rice_input; net_packaged_rice; packaging_material; packaging_mass; rejected_pack_mass; recovered_rice; opening_stock; closing_stock | Calibrated product scale plus bill-of-material and stock reconciliation | kg; item count | Each packaging batch | Full represented packaged-product period | All included packaging lines and materials | Convert item counts with measured item mass; reconcile net rice separately from packaging | Scale calibration; packaging specification; purchase invoice; waste ticket; batch reconciliation |
-| `cp_direct_emissions` | `parboiling` | Direct air and water emissions | Stack, permit, laboratory, fuel, and discharge records | substance_id; measured_concentration; flow_rate; duration; fuel_quantity; emission_factor; wastewater_volume; discharge_concentration | Direct measurement preferred; otherwise source-specific factor applied to collected activity data | kg; mg/m3; m3; MJ | Each monitoring event and reporting period | Full represented operating period | Every included onsite emission and discharge point | Calculate substance mass by point; do not aggregate unlike elementary flows | Laboratory report; monitoring plan; permit return; factor reference; calculation worksheet |
+| `cp_paddy_receipts` | `paddy_receiving_conditioning` | Received paddy input | Weighbridge and intake-quality records | lot_id; supplier_or_origin; receipt_time; gross_mass; tare_mass; moisture_percent_wet_basis; impurity_percent; prior_drying; prior_parboiling | Calibrated weighbridge plus representative lot sampling. Sum net mass; mass-weight quality fields; reconcile opening and closing paddy stock | kg; mass % | Each receipt lot | Full represented production period | All supplying lots for the represented facility and product | per 1 kg reference flow | Calibration record; sampling plan; weigh ticket; supplier record; stock reconciliation |
+| `cp_conditioning_energy` | `paddy_receiving_conditioning` | Electricity and onsite conditioning energy | Meter, invoice, and equipment log | meter_id; opening_reading; closing_reading; invoice_quantity; operating_hours; allocation_driver; conditioned_mass | Submeter preferred; otherwise invoice reconciliation with documented allocation. Meter difference minus unrelated use; allocate only when subdivision is unavailable | kWh; MJ | Each meter period or production campaign | Full represented production period | All included receiving and conditioning equipment | per 1 kg reference flow | Meter calibration; invoice; operating log; allocation worksheet |
+| `cp_conditioning_outputs` | `paddy_receiving_conditioning` | Conditioned paddy and removed impurities | Transfer-weight and waste records | lot_id; conditioned_mass; conditioned_moisture; screenings_mass; destination; opening_stock; closing_stock | Calibrated scale or reconciled mass balance. Sum destination-specific outputs after stock correction | kg; mass % | Each lot or shift | Full represented production period | All receiving and conditioning lines | per 1 kg reference flow | Scale calibration; transfer ticket; waste manifest; stock record |
+| `cp_parboiling_inputs` | `parboiling` | Paddy, water, steam, and fuel inputs | Batch, meter, and fuel records | batch_id; paddy_mass; paddy_moisture; water_meter; steam_meter; fuel_quantity; heating_value_basis; electricity | Batch weighing and calibrated utility meters; fuel invoices reconciled to stock. Convert water volume with measured or declared density; calculate fuel energy without netting husk output | kg; m3; kWh; MJ | Each batch and utility meter period | Full represented parboiled-rice production period | All onsite soaking, steaming, and redrying equipment | per 1 kg reference flow | Meter calibration; batch sheet; invoice; fuel analysis; stock reconciliation |
+| `cp_parboiling_outputs` | `parboiling` | Parboiled paddy and wastewater | Batch output and discharge records | batch_id; output_mass; output_moisture; wastewater_volume_or_mass; evaporation_estimate; destination; opening_stock; closing_stock | Calibrated scale and effluent meter or documented water balance. Stock-correct outputs; keep measured discharge separate from calculated evaporation | kg; m3 | Each batch or discharge period | Full represented parboiled-rice production period | All onsite parboiling lines and discharge points | per 1 kg reference flow | Scale and meter calibration; batch sheet; discharge record; water-balance worksheet |
+| `cp_milling_inputs` | `milling_separation` | Paddy input to milling | Transfer scale and line log | lot_id; input_mass; input_moisture; paddy_route; line_id; start_time; end_time; opening_stock; closing_stock | Calibrated transfer scale or reconciled intake-output balance. Sum stock-corrected input by route and product | kg; mass % | Each lot or shift | Full represented production period | All milling lines producing the reference product | per 1 kg reference flow | Scale calibration; line log; lot traceability; stock record |
+| `cp_milling_energy` | `milling_separation` | Milling electricity and fuel | Meter, invoice, and operating records | meter_id; opening_reading; closing_reading; invoice_quantity; operating_hours; line_id; product_mass; allocation_driver | Submeter preferred; otherwise invoice reconciliation with documented allocation. Meter difference minus unrelated use; normalize to conforming output | kWh; MJ | Each meter period or shift | Full represented production period | All dehusking, whitening, polishing, grading, conveying, and dust-control equipment | per 1 kg reference flow | Meter calibration; invoice; operating log; reconciliation worksheet |
+| `cp_milling_outputs` | `milling_separation` | Milled rice, broken rice, bran, husk, rejects, and collected dust | Product scale, silo, sale, and waste records | lot_id; output_type; mass; moisture; destination; product_grade; broken_fraction; opening_stock; closing_stock | Calibrated scales and stock or dispatch reconciliation. Sum stock-corrected mass by output and destination before allocation | kg; mass % | Each lot, shift, or dispatch | Full represented production period | Every product, co-product, residue, and waste outlet | per 1 kg reference flow | Scale calibration; sales or transfer ticket; waste record; laboratory grade report; stock record |
+| `cp_packaging_records` | `packaging` | Rice, packaging material, packaged output, and packaging waste | Batch, bill-of-material, purchase, and waste records | batch_id; bulk_rice_input; net_packaged_rice; packaging_material; packaging_mass; rejected_pack_mass; recovered_rice; opening_stock; closing_stock | Calibrated product scale plus bill-of-material and stock reconciliation. Convert item counts with measured item mass; reconcile net rice separately from packaging | kg; item count | Each packaging batch | Full represented packaged-product period | All included packaging lines and materials | per 1 kg reference flow | Scale calibration; packaging specification; purchase invoice; waste ticket; batch reconciliation |
+| `cp_direct_emissions` | `parboiling` | Direct air and water emissions | Stack, permit, laboratory, fuel, and discharge records | substance_id; measured_concentration; flow_rate; duration; fuel_quantity; emission_factor; wastewater_volume; discharge_concentration | Direct measurement preferred; otherwise source-specific factor applied to collected activity data. Calculate substance mass by point; do not aggregate unlike elementary flows | kg; mg/m3; m3; MJ | Each monitoring event and reporting period | Full represented operating period | Every included onsite emission and discharge point | per 1 kg reference flow | Laboratory report; monitoring plan; permit return; factor reference; calculation worksheet |
 
 ### Calculation Rules
 
@@ -642,6 +682,8 @@ Record packaging scrap, damaged packs, and rejected product-packaging combinatio
 | `calc_material_balance` | Receiving, parboiling, milling, and packaging | balance gap = inputs + opening stock - outputs - closing stock; report water evaporation separately when relevant and investigate rather than force-closing unexplained gaps | all measured material inputs; outputs; stock changes; evaporation | process mass-balance gap and gap fraction | `iso-14044-lca-requirements` |
 | `calc_fuel_energy` | Fuel-derived thermal energy | thermal energy = measured fuel quantity × declared lower or higher heating value on a consistent basis | fuel quantity; heating value; heating-value basis | MJ thermal energy | `iso-14044-lca-requirements` |
 | `calc_allocation_fraction` | Residual multi-output allocation | allocated burden for output i = unallocated process burden × declared allocation driver for i / sum of the driver over all co-products | unallocated burden; co-product outputs; selected physical or economic driver | allocated burden and allocation fraction by output | `iso-14044-lca-requirements`; `eu-2021-2279-environmental-footprint` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_route_output` | Reference quantity and route selection | Bulk rice uses `bulk_milled_rice`. For rice released after packaging use `packaged_milled_rice` on the same net rice basis, retaining the specified broken-kernel fraction. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

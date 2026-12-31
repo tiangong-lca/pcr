@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 1,000 kg 加工后合成短纤维净质量，不含包装 |
 | How well | 满足聚合物、混纤质量分数、纤维长度与线密度、卷曲、油剂/润滑剂含量、加工状态、杂质和水分的已声明采购方或生产规范，并可进入已声明的下一纺纱工序 |
 | How long or cycle | 加工设施大门处一个生产批次；不适用使用寿命 |
-| reference_flow_link | 功能单位由声明调湿状态下恰好 1,000 kg 净参考产品实现 |
+| reference_flow_link | `reference_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1,000 kg 加工后纤维净质量 |
+| 参考数量 | 1000 |
 | 参考产品流 | 化纤布类 `95a493a4-1e51-4eb5-9b7c-e06bf912e993` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | CPC 26210 范围确认；材料状态为已作纺纱前加工的合成短纤维且明确不是 cloth；聚合物种类；各混纤组分及质量分数；原生或回收来源；纤维长度分布；线密度；卷曲；油剂、润滑剂及抗静电剂含量；梳理、精梳、并条或其他加工状态；湿法/热处理状态；水分基准；散纤维、纤网、条子或包的交付形态；生产地域；技术路线；报告期 |
 
 经核验的天工产品流为 state_code=100 的 Product flow，CPC 26210 语义精确，但名称 “Synthetic Fiber Cloth” 会误导。该 UUID 仅作为天工数据库身份使用。每个前景数据包必须在限定信息和产品描述中明确写明“经纺纱前加工的合成短纤维，不是机织物”，绝不得据此名称纳入机织或任何织物制造。分类范围由 `un-cpc-v3-2025` 支持，产品状态区分由 `ec-jrc-txt-bref-2023` 和 `ifc-textile-ehs-2007` 支持。
+
+产品及交付条件　功能单位由声明调湿状态下恰好 1,000 kg 净参考产品实现
+
+计量口径　1,000 kg 加工后纤维净质量
 
 ## 4. 计量与单位规则
 
@@ -107,6 +111,8 @@ sync_with: pcr.en-US.md
 
 Record polyester (PET) staple fibre as its own input at the declared moisture state. For a blend, keep its mass separate from every other component.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polyester staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for polyester-containing product lots; omit otherwise
@@ -114,7 +120,7 @@ Record polyester (PET) staple fibre as its own input at the declared moisture st
 - 数量规则：Weighed receipts adjusted for opening and closing stock and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -133,6 +139,8 @@ Record polyester (PET) staple fibre as its own input at the declared moisture st
 
 Record polyamide staple fibre as a separate input and do not combine it with polyester or another polymer.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polyamide staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for polyamide-containing product lots; omit otherwise
@@ -140,7 +148,7 @@ Record polyamide staple fibre as a separate input and do not combine it with pol
 - 数量规则：Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -159,6 +167,8 @@ Record polyamide staple fibre as a separate input and do not combine it with pol
 
 Record polypropylene staple fibre as a separate input and do not combine it with another polyolefin or polymer.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polypropylene staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for polypropylene-containing product lots; omit otherwise
@@ -166,7 +176,7 @@ Record polypropylene staple fibre as a separate input and do not combine it with
 - 数量规则：Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -185,6 +195,8 @@ Record polypropylene staple fibre as a separate input and do not combine it with
 
 Record acrylic staple fibre as a separate input from modacrylic and every other polymer.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Acrylic staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for acrylic-containing product lots; omit otherwise
@@ -192,7 +204,7 @@ Record acrylic staple fibre as a separate input from modacrylic and every other 
 - 数量规则：Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -211,6 +223,8 @@ Record acrylic staple fibre as a separate input from modacrylic and every other 
 
 Record modacrylic staple fibre as a separate input from acrylic and every other polymer.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Modacrylic staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for modacrylic-containing product lots; omit otherwise
@@ -218,7 +232,7 @@ Record modacrylic staple fibre as a separate input from acrylic and every other 
 - 数量规则：Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -237,6 +251,8 @@ Record modacrylic staple fibre as a separate input from acrylic and every other 
 
 Record polyurethane elastane staple fibre as a separate blend input because its preparation-agent load and route can differ materially.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polyurethane elastane staple fibre, unspun, before in-scope preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for elastane-containing product lots; omit otherwise
@@ -244,7 +260,7 @@ Record polyurethane elastane staple fibre as a separate blend input because its 
 - 数量规则：Weighed receipts adjusted for stock change and normalized to 1,000 kg net reference output
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_material_receipt`
@@ -263,6 +279,8 @@ Record polyurethane elastane staple fibre as a separate blend input because its 
 
 Record metered electricity for bale opening, conveying, feeding, blending, carding or the declared alternative preparation, ventilation and integrated dust extraction.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Site electricity supply
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Required for electrically driven preparation equipment; omit only with evidence that no electricity crosses this process boundary
@@ -270,7 +288,7 @@ Record metered electricity for bale opening, conveying, feeding, blending, cardi
 - 数量规则：Submetered electricity or a documented equipment-level calculation from power and operating time
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -289,6 +307,8 @@ Record metered electricity for bale opening, conveying, feeding, blending, cardi
 
 Record polydimethylsiloxane spin finish as its own chemical input.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polydimethylsiloxane spin finish
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when this substance is dosed; omit otherwise
@@ -296,7 +316,7 @@ Record polydimethylsiloxane spin finish as its own chemical input.
 - 数量规则：Metered addition, batch dosing record or stock-change calculation; preserve active or dry fraction separately when known
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -315,6 +335,8 @@ Record polydimethylsiloxane spin finish as its own chemical input.
 
 Record mineral-oil spinning lubricant separately from silicone and glycol products.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Mineral-oil spinning lubricant
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when this lubricant is dosed; omit otherwise
@@ -322,7 +344,7 @@ Record mineral-oil spinning lubricant separately from silicone and glycol produc
 - 数量规则：Metered addition, batch dosing record or stock-change calculation
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -341,6 +363,8 @@ Record mineral-oil spinning lubricant separately from silicone and glycol produc
 
 Record polyethylene-glycol antistatic agent as its own input and do not combine it with lubricants.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polyethylene-glycol antistatic agent
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when this antistatic agent is dosed; omit otherwise
@@ -348,7 +372,7 @@ Record polyethylene-glycol antistatic agent as its own input and do not combine 
 - 数量规则：Metered addition, batch dosing record or stock-change calculation
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -375,6 +399,8 @@ Record polyethylene-glycol antistatic agent as its own input and do not combine 
 
 Record the mass of carded web or sliver separately from merely opened/blended fibre and from combed/drawn fibre.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Carded synthetic staple fibre, unspun
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when carding is the qualifying preparation; instantiate one row per declared polymer or blend lot
@@ -382,7 +408,7 @@ Record the mass of carded web or sliver separately from merely opened/blended fi
 - 数量规则：Weighed transfer or line mass balance for the actual route
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -401,6 +427,8 @@ Record the mass of carded web or sliver separately from merely opened/blended fi
 
 Record opened/blended fibre separately when another documented preparation, rather than carding or combing, qualifies the output for spinning.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Opened and blended synthetic staple fibre, unspun
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for an otherwise-processed route without carding; instantiate one row per declared polymer or blend lot
@@ -408,7 +436,7 @@ Record opened/blended fibre separately when another documented preparation, rath
 - 数量规则：Weighed transfer or line mass balance
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -429,6 +457,8 @@ Record opened/blended fibre separately when another documented preparation, rath
 
 Record fibre dust captured by extraction and filtration as one waste flow. Do not combine it with off-spec fibre or filter media.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Captured synthetic fibre dust
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include when captured dust leaves the line as waste; omit verified same-line recirculation
@@ -436,7 +466,7 @@ Record fibre dust captured by extraction and filtration as one waste flow. Do no
 - 数量规则：Weighed waste containers plus documented stock change; subtract only verified same-line returns
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -455,6 +485,8 @@ Record fibre dust captured by extraction and filtration as one waste flow. Do no
 
 Record off-spec fibre removed from the preparation line separately from captured dust.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Off-spec synthetic staple fibre, unspun
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include when off-spec fibre is exported as waste; omit verified same-line recirculation
@@ -462,7 +494,7 @@ Record off-spec fibre removed from the preparation line separately from captured
 - 数量规则：Weighed waste containers adjusted for stock change
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -483,6 +515,8 @@ Record off-spec fibre removed from the preparation line separately from captured
 
 Record residual fibre particulate released after enclosure, local exhaust, extraction and filtration. Do not report captured filter material again as an elementary flow.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Synthetic fibre particulate matter to air
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include for measured or calculated residual release from primary preparation; omit only with documented zero release
@@ -490,7 +524,7 @@ Record residual fibre particulate released after enclosure, local exhaust, extra
 - 数量规则：Stack or workplace-exhaust measurement integrated over production, or documented concentration-times-flow calculation
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -515,6 +549,8 @@ Record residual fibre particulate released after enclosure, local exhaust, extra
 
 Record the intermediate fibre transferred from primary preparation only for routes that actually use this conditional process.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Carded synthetic staple fibre, unspun
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for lots entering combing, drawing or drafting; instantiate one row per declared polymer or blend lot
@@ -522,7 +558,7 @@ Record the intermediate fibre transferred from primary preparation only for rout
 - 数量规则：Weighed transfer or reconciled internal movement
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -541,6 +577,8 @@ Record the intermediate fibre transferred from primary preparation only for rout
 
 Record electricity for the disclosed combination of combing, drawing, drafting, conveying, ventilation and local extraction.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Site electricity supply
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when the conditional alignment process operates; omit otherwise
@@ -548,7 +586,7 @@ Record electricity for the disclosed combination of combing, drawing, drafting, 
 - 数量规则：Submetered electricity or documented equipment-level calculation
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -575,6 +613,8 @@ Record electricity for the disclosed combination of combing, drawing, drafting, 
 
 Record the output mass, state and transfer destination without including subsequent spinning, twisting or winding.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Combed and drawn synthetic staple fibre, unspun
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for the actual aligned product lot; instantiate one row per declared polymer or blend
@@ -582,7 +622,7 @@ Record the output mass, state and transfer destination without including subsequ
 - 数量规则：Weighed output or line mass balance
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -603,6 +643,8 @@ Record the output mass, state and transfer destination without including subsequ
 
 Record noils removed by combing as a separate waste flow, with destination and polymer identity retained.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Synthetic staple-fibre noils
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when combing produces noils that leave the line; omit otherwise
@@ -610,7 +652,7 @@ Record noils removed by combing as a separate waste flow, with destination and p
 - 数量规则：Weighed removal reconciled with input and aligned output
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -629,6 +671,8 @@ Record noils removed by combing as a separate waste flow, with destination and p
 
 Record fibre rejected during drawing or drafting separately from combing noils.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Off-spec synthetic staple fibre from drawing or drafting
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when drawing or drafting rejects leave the line; omit otherwise
@@ -636,7 +680,7 @@ Record fibre rejected during drawing or drafting separately from combing noils.
 - 数量规则：Weighed removal reconciled with input and aligned output
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -657,6 +701,8 @@ Record fibre rejected during drawing or drafting separately from combing noils.
 
 Record residual particulate from combing, drawing, drafting and associated extraction separately when this process is included.
 
+原始记录基准　per 1,000 kg net reference product for the affected route。
+
 - 选定流：Synthetic fibre particulate matter to air from combing and drawing
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when the conditional alignment process releases particulate; omit otherwise
@@ -664,7 +710,7 @@ Record residual particulate from combing, drawing, drafting and associated extra
 - 数量规则：Measurement or documented concentration-times-flow calculation for the conditional equipment
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the affected route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -689,6 +735,8 @@ Record residual particulate from combing, drawing, drafting and associated extra
 
 Record the actual prepared-fibre intermediate only when wet cleaning, drying, heat-setting or another in-scope conditioning operation occurs before the spinning-ready product gate.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Carded synthetic staple fibre entering wet or thermal conditioning
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when carded fibre enters conditioning without combing/drawing; instantiate one row per declared polymer or blend
@@ -696,7 +744,7 @@ Record the actual prepared-fibre intermediate only when wet cleaning, drying, he
 - 数量规则：Weighed transfer or reconciled internal movement
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -715,6 +763,8 @@ Record the actual prepared-fibre intermediate only when wet cleaning, drying, he
 
 Record combed/drawn fibre as a separate conditioning input from carded fibre.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Combed and drawn synthetic staple fibre entering wet or thermal conditioning
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when aligned fibre enters conditioning; instantiate one row per declared polymer or blend
@@ -722,7 +772,7 @@ Record combed/drawn fibre as a separate conditioning input from carded fibre.
 - 数量规则：Weighed transfer or reconciled internal movement
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -741,6 +791,8 @@ Record combed/drawn fibre as a separate conditioning input from carded fibre.
 
 Record metered municipal freshwater separately from reused process water.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Municipal freshwater
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when municipal water is consumed by the wet route; omit otherwise
@@ -748,7 +800,7 @@ Record metered municipal freshwater separately from reused process water.
 - 数量规则：Metered intake and reuse allocated to the treated route
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_water_wastewater_records`
@@ -767,6 +819,8 @@ Record metered municipal freshwater separately from reused process water.
 
 Record water recovered inside or outside the line as a separate product input and disclose its source and treatment.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Reused process water
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when reused water enters the wet process; omit otherwise
@@ -774,7 +828,7 @@ Record water recovered inside or outside the line as a separate product input an
 - 数量规则：Metered reused-water input allocated to the treated route
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_water_wastewater_records`
@@ -793,6 +847,8 @@ Record water recovered inside or outside the line as a separate product input an
 
 Record sodium carbonate separately when it is used in the declared wet-preparation recipe.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：碳酸钠
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when sodium carbonate is dosed; omit otherwise
@@ -800,7 +856,7 @@ Record sodium carbonate separately when it is used in the declared wet-preparati
 - 数量规则：Batch dosing, metered addition or stock-change record
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -819,6 +875,8 @@ Record sodium carbonate separately when it is used in the declared wet-preparati
 
 Record sodium hydroxide separately when it is used; do not combine it with sodium carbonate or peroxide.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：氢氧化钠 `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; supplied product has 95-98% purity
 - 适用条件：Include only for sodium hydroxide supplied at 95-98% purity; represent another concentration as a separate atomic flow
@@ -826,7 +884,7 @@ Record sodium hydroxide separately when it is used; do not combine it with sodiu
 - 数量规则：Batch dosing, metered addition or stock-change record
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -845,6 +903,8 @@ Record sodium hydroxide separately when it is used; do not combine it with sodiu
 
 Record hydrogen peroxide separately when it is used; retain supplied concentration.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：过氧化氢溶液，50%水溶液 `d834d970-3c7c-428d-baf6-d2516bebd0c7`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; textile wet-processing product supplied at 50% in water
 - 适用条件：Include only for hydrogen peroxide supplied at 50% in water; represent another concentration as a separate atomic flow
@@ -852,7 +912,7 @@ Record hydrogen peroxide separately when it is used; retain supplied concentrati
 - 数量规则：Batch dosing, metered addition or stock-change record with supplied concentration
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_auxiliary_records`
@@ -871,6 +931,8 @@ Record hydrogen peroxide separately when it is used; retain supplied concentrati
 
 Record conditioning electricity as a separate energy-carrier input.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Electricity, site supply
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when electricity is consumed by the conditional process; omit otherwise
@@ -878,7 +940,7 @@ Record conditioning electricity as a separate energy-carrier input.
 - 数量规则：Metered electricity or documented equipment-level calculation
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -897,6 +959,8 @@ Record conditioning electricity as a separate energy-carrier input.
 
 Record purchased steam separately from fuel and hot water.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：蒸汽供热 `cbc1f372-5c64-4ad5-a938-89b9396758c9`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; industrial-boiler steam heat
 - 适用条件：Include only when steam heat crosses the facility or process boundary; omit when on-site fuel rows fully represent the supplied heat
@@ -904,7 +968,7 @@ Record purchased steam separately from fuel and hot water.
 - 数量规则：Metered steam energy or steam mass converted with documented pressure, temperature and enthalpy
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -923,6 +987,8 @@ Record purchased steam separately from fuel and hot water.
 
 Record purchased hot water separately from steam and freshwater volume.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：外购热水
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when hot water crosses the process boundary; omit otherwise
@@ -930,7 +996,7 @@ Record purchased hot water separately from steam and freshwater volume.
 - 数量规则：Metered volume and temperatures converted to delivered heat with disclosed heat-capacity assumptions
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_energy_records`
@@ -949,6 +1015,8 @@ Record purchased hot water separately from steam and freshwater volume.
 
 Record natural gas separately from LPG, diesel and purchased heat.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：天然气
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when natural gas is combusted for the conditional process; omit otherwise
@@ -956,7 +1024,7 @@ Record natural gas separately from LPG, diesel and purchased heat.
 - 数量规则：Metered gas volume converted with supplier heating value
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_energy_records`
@@ -975,6 +1043,8 @@ Record natural gas separately from LPG, diesel and purchased heat.
 
 Record diesel separately from natural gas and LPG.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：柴油燃料
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when diesel is combusted for the conditional process; omit otherwise
@@ -982,7 +1052,7 @@ Record diesel separately from natural gas and LPG.
 - 数量规则：Fuel issue mass or volume converted with supplier density and heating value
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_energy_records`
@@ -1001,6 +1071,8 @@ Record diesel separately from natural gas and LPG.
 
 Record LPG separately from natural gas and diesel.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：液化石油气
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when LPG is combusted for the conditional process; omit otherwise
@@ -1008,7 +1080,7 @@ Record LPG separately from natural gas and diesel.
 - 数量规则：Fuel issue mass converted with supplier heating value
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_energy_records`
@@ -1027,6 +1099,8 @@ Record LPG separately from natural gas and diesel.
 
 Record compressed air separately from electricity; upstream compressor electricity must not be duplicated if included in the electricity row.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：压缩的空气 `46e2b1e4-5a4e-4579-b6a2-65b03f9ce825`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; volume reference property
 - 适用条件：Include only when compressed air crosses the selected process boundary; declare pressure and reference conditions
@@ -1034,7 +1108,7 @@ Record compressed air separately from electricity; upstream compressor electrici
 - 数量规则：Metered normalized volume or documented compressor allocation with pressure disclosed
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -1053,6 +1127,8 @@ Record compressed air separately from electricity; upstream compressor electrici
 
 Record R-134a make-up as a specific substance input; another refrigerant requires its own additional atomic row.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：制冷剂，R134a `86e15f5d-a7dd-40be-8dc4-ac9fa826a309`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; processing-plant refrigerant make-up
 - 适用条件：Include only when R-134a is added to in-scope cooling equipment; represent another refrigerant as a separate atomic flow
@@ -1060,7 +1136,7 @@ Record R-134a make-up as a specific substance input; another refrigerant require
 - 数量规则：Cylinder issue mass minus returned mass, attributed to the in-scope equipment
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_energy_records`
@@ -1087,6 +1163,8 @@ Record R-134a make-up as a specific substance input; another refrigerant require
 
 Record treated fibre mass and the wet or thermal process state. This intermediate remains unspun and is transferred to packing.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Conditioned synthetic staple fibre prepared for spinning
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for the conditioned lot; instantiate one row per declared polymer or blend
@@ -1094,7 +1172,7 @@ Record treated fibre mass and the wet or thermal process state. This intermediat
 - 数量规则：Weighed output corrected only with measured moisture data
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_process_mass_balance`
@@ -1115,6 +1193,8 @@ Record treated fibre mass and the wet or thermal process state. This intermediat
 
 Record wastewater volume, destination and measured characteristics. Keep direct releases after treatment in the elementary-flow inventory rather than double-counting them here.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Wastewater from synthetic staple-fibre wet preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when this aqueous waste stream leaves the wet-preparation process; omit otherwise
@@ -1122,7 +1202,7 @@ Record wastewater volume, destination and measured characteristics. Keep direct 
 - 数量规则：Metered discharge reconciled with water intake, reuse, evaporation and product carry-over
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_water_wastewater_records`
@@ -1141,6 +1221,8 @@ Record wastewater volume, destination and measured characteristics. Keep direct 
 
 Record wastewater-treatment sludge separately from filter media and other solid waste.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Wastewater-treatment sludge from synthetic staple-fibre wet preparation
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when attributable sludge leaves the foreground boundary; omit otherwise
@@ -1148,7 +1230,7 @@ Record wastewater-treatment sludge separately from filter media and other solid 
 - 数量规则：Weighed removal with moisture basis and allocation method disclosed
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_waste_records`
@@ -1167,6 +1249,8 @@ Record wastewater-treatment sludge separately from filter media and other solid 
 
 Record removed fabric-filter media separately from captured fibre dust and wastewater sludge.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Spent fabric-filter media from fibre-dust control
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when filter media is replaced within the reporting period; omit otherwise
@@ -1174,7 +1258,7 @@ Record removed fabric-filter media separately from captured fibre dust and waste
 - 数量规则：Weighed removed media minus reusable hardware, with disposal destination
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_waste_records`
@@ -1195,6 +1279,8 @@ Record removed fabric-filter media separately from captured fibre dust and waste
 
 Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion as its own elementary flow.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - UUID 状态：confirmed Tiangong Elementary flow; state code 100; compartment is emissions to air, unspecified
 - 适用条件：Include only for in-scope fossil-fuel combustion; keep biogenic carbon dioxide separate
@@ -1202,7 +1288,7 @@ Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion
 - 数量规则：Direct measurement or activity data multiplied by a disclosed applicable emission factor
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -1221,6 +1307,8 @@ Record fossil carbon dioxide from in-scope natural-gas, diesel or LPG combustion
 
 Record nitrogen oxides from in-scope combustion separately from carbon monoxide and particulate matter.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Nitrogen oxides, as NO2, to air
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1228,7 +1316,7 @@ Record nitrogen oxides from in-scope combustion separately from carbon monoxide 
 - 数量规则：Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -1247,6 +1335,8 @@ Record nitrogen oxides from in-scope combustion separately from carbon monoxide 
 
 Record carbon monoxide from in-scope combustion as its own elementary flow.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：一氧化碳（化石源） `08a91e70-3ddc-11dd-924e-0050c2490048`
 - UUID 状态：confirmed Tiangong Elementary flow; state code 100; fossil carbon monoxide in the emissions-to-air-unspecified compartment
 - 适用条件：Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1254,7 +1344,7 @@ Record carbon monoxide from in-scope combustion as its own elementary flow.
 - 数量规则：Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -1273,6 +1363,8 @@ Record carbon monoxide from in-scope combustion as its own elementary flow.
 
 Record combustion particulate separately from fibre dust emitted by mechanical operations.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Particulate matter from combustion to air
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for in-scope combustion with measured or applicable factor data; omit otherwise
@@ -1280,7 +1372,7 @@ Record combustion particulate separately from fibre dust emitted by mechanical o
 - 数量规则：Direct measurement or fuel activity multiplied by a disclosed applicable factor
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -1299,6 +1391,8 @@ Record combustion particulate separately from fibre dust emitted by mechanical o
 
 Record R-134a leakage as its own elementary flow and reconcile it with refrigerant make-up and equipment stock change.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：HFC-134a, emissions to air, unspecified `fe0acd60-3ddc-11dd-a6d2-0050c2490048`
 - UUID 状态：confirmed Tiangong Elementary flow; state code 100; compartment is emissions to air, unspecified
 - 适用条件：Include only when R-134a leakage is attributable to in-scope cooling equipment; omit otherwise
@@ -1306,7 +1400,7 @@ Record R-134a leakage as its own elementary flow and reconcile it with refrigera
 - 数量规则：Refrigerant make-up minus documented recovery and equipment stock change
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_air_emissions`
@@ -1325,6 +1419,8 @@ Record R-134a leakage as its own elementary flow and reconcile it with refrigera
 
 Record synthetic fibre particles discharged after on-site treatment separately from dissolved preparation agents.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Synthetic fibre particles to water
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when a direct discharge crosses the environment boundary and this pollutant is measured; omit otherwise
@@ -1332,7 +1428,7 @@ Record synthetic fibre particles discharged after on-site treatment separately f
 - 数量规则：Measured concentration multiplied by matched discharge volume over the same period
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_water_wastewater_records`
@@ -1351,6 +1447,8 @@ Record synthetic fibre particles discharged after on-site treatment separately f
 
 Record discharged mineral oil separately when the wet route uses a mineral-oil lubricant and monitoring identifies it.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：白矿物油（石油） `3c5e539b-bfd4-44dd-b000-3f990d2f3f3c`
 - UUID 状态：confirmed Tiangong Elementary flow; state code 100; compartment is emissions to fresh water
 - 适用条件：Include only for a direct fresh-water discharge with measured white mineral oil; represent another oil or receiving compartment separately
@@ -1358,7 +1456,7 @@ Record discharged mineral oil separately when the wet route uses a mineral-oil l
 - 数量规则：Matched mineral-oil concentration multiplied by discharge volume
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_water_wastewater_records`
@@ -1377,6 +1475,8 @@ Record discharged mineral oil separately when the wet route uses a mineral-oil l
 
 Record discharged polydimethylsiloxane separately when monitoring identifies it.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Polydimethylsiloxane to water
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for a direct discharge with measured polydimethylsiloxane; omit otherwise
@@ -1384,7 +1484,7 @@ Record discharged polydimethylsiloxane separately when monitoring identifies it.
 - 数量规则：Matched concentration multiplied by discharge volume
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_water_wastewater_records`
@@ -1403,6 +1503,8 @@ Record discharged polydimethylsiloxane separately when monitoring identifies it.
 
 Record discharged polyethylene glycol separately when monitoring identifies it.
 
+原始记录基准　per 1,000 kg net reference product for the treated route。
+
 - 选定流：Polyethylene glycol to water
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for a direct discharge with measured polyethylene glycol; omit otherwise
@@ -1410,7 +1512,7 @@ Record discharged polyethylene glycol separately when monitoring identifies it.
 - 数量规则：Matched concentration multiplied by discharge volume
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product for the treated route
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_water_wastewater_records`
@@ -1435,6 +1537,8 @@ Record discharged polyethylene glycol separately when monitoring identifies it.
 
 Record carded fibre entering packing separately from aligned and conditioned fibre.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Carded synthetic staple fibre entering packing
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for a carded route without later alignment or conditioning; instantiate one row per declared polymer or blend
@@ -1442,7 +1546,7 @@ Record carded fibre entering packing separately from aligned and conditioned fib
 - 数量规则：Weighed internal transfer reconciled to the final net product mass
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_reference_output`
@@ -1461,6 +1565,8 @@ Record carded fibre entering packing separately from aligned and conditioned fib
 
 Record combed/drawn fibre entering packing separately from carded and conditioned fibre.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Combed and drawn synthetic staple fibre entering packing
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for an aligned route without later conditioning; instantiate one row per declared polymer or blend
@@ -1468,7 +1574,7 @@ Record combed/drawn fibre entering packing separately from carded and conditione
 - 数量规则：Weighed internal transfer reconciled to final net product mass
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_reference_output`
@@ -1487,6 +1593,8 @@ Record combed/drawn fibre entering packing separately from carded and conditione
 
 Record wet- or thermally-conditioned fibre entering packing separately from untreated prepared fibre.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Conditioned synthetic staple fibre entering packing
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only for an included conditioning route; instantiate one row per declared polymer or blend
@@ -1494,7 +1602,7 @@ Record wet- or thermally-conditioned fibre entering packing separately from untr
 - 数量规则：Weighed internal transfer reconciled to final net product mass
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Route-specific (`route_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_reference_output`
@@ -1513,6 +1621,8 @@ Record wet- or thermally-conditioned fibre entering packing separately from untr
 
 Record polyethylene bale film as its own packaging input.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polyethylene bale film
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when polyethylene film leaves with the product; omit otherwise
@@ -1520,7 +1630,7 @@ Record polyethylene bale film as its own packaging input.
 - 数量规则：Purchase issue, bill of materials, weighed packaging or stock-change record
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_packaging_records`
@@ -1539,6 +1649,8 @@ Record polyethylene bale film as its own packaging input.
 
 Record polypropylene strapping separately from film, board and pallets.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Polypropylene bale strapping
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when polypropylene strapping leaves with the product; omit otherwise
@@ -1546,7 +1658,7 @@ Record polypropylene strapping separately from film, board and pallets.
 - 数量规则：Unit mass multiplied by used straps or weighed packaging issue
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_packaging_records`
@@ -1565,6 +1677,8 @@ Record polypropylene strapping separately from film, board and pallets.
 
 Record corrugated board separately from polymer packaging and pallets.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：瓦楞纸板 `8bde297e-98df-463f-bcb4-0db52bf6e0b5`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; CPC 32151
 - 适用条件：Include only for the stated corrugated-board grade leaving with the product; represent another grade as a separate atomic flow
@@ -1572,7 +1686,7 @@ Record corrugated board separately from polymer packaging and pallets.
 - 数量规则：Unit mass multiplied by packages used or weighed packaging issue
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_packaging_records`
@@ -1591,6 +1705,8 @@ Record corrugated board separately from polymer packaging and pallets.
 
 Record wooden pallets separately and disclose reuse cycles when a pallet pool is used.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：木制托盘、箱式托盘和其他装载板，木制托盘套环 `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - UUID 状态：confirmed Tiangong Product flow; state code 100; CPC 31702
 - 适用条件：Include only when a pallet is attributable to the shipped product; omit otherwise
@@ -1598,7 +1714,7 @@ Record wooden pallets separately and disclose reuse cycles when a pallet pool is
 - 数量规则：Pallet unit mass times attributable units divided by documented reuse cycles where applicable
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_packaging_records`
@@ -1617,6 +1733,8 @@ Record wooden pallets separately and disclose reuse cycles when a pallet pool is
 
 Record electricity for baling, compression, wrapping, conveying and dispatch equipment within the facility gate.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：Site electricity supply
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include when baling, wrapping, conveying or dispatch uses electricity; omit only for documented zero-electricity transfer
@@ -1624,7 +1742,7 @@ Record electricity for baling, compression, wrapping, conveying and dispatch equ
 - 数量规则：Submetered electricity or documented equipment-level calculation
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Technology-specific (`technology_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_energy_records`
@@ -1651,14 +1769,16 @@ Record electricity for baling, compression, wrapping, conveying and dispatch equ
 
 This is the reference output. It represents synthetic staple fibre processed for spinning and explicitly does not represent cloth, yarn or fabric despite the selected Tiangong flow name.
 
+产出计量　fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state。原始记录基准　exactly 1,000 kg net prepared synthetic staple fibre。
+
 - 选定流：化纤布类 `95a493a4-1e51-4eb5-9b7c-e06bf912e993`
 - UUID 状态：confirmed Tiangong Product flow; CPC 26210 semantic identity only; misleading name does not denote cloth
 - 适用条件：Required reference output for every conforming data package
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：fixed reference amount of 1,000 kg net fibre excluding packaging at the declared moisture state
+- 数量规则：1000 kg
 - 数值来源模式：Fixed value (`fixed_value`)
 - 适用范围：Product-specific (`product_specific`)
-- 归一化基准：exactly 1,000 kg net prepared synthetic staple fibre
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Identity reference (`identity_reference`)
 - 采集协议：
@@ -1679,6 +1799,8 @@ This is the reference output. It represents synthetic staple fibre processed for
 
 Record waste polyethylene film separately from other packaging waste.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：废聚乙烯 `7e78f0a8-c042-47ca-a742-3bac92be1477`
 - UUID 状态：confirmed Tiangong Waste flow; state code 100; plastic waste CPC 39270
 - 适用条件：Include only when polyethylene bale film becomes waste inside the foreground boundary; retain the film origin in the exchange documentation
@@ -1686,7 +1808,7 @@ Record waste polyethylene film separately from other packaging waste.
 - 数量规则：Weighed waste or packaging input minus packaging shipped and documented stock change
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_packaging_records`
@@ -1705,6 +1827,8 @@ Record waste polyethylene film separately from other packaging waste.
 
 Record waste polypropylene strapping separately from film, board and wood.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：聚丙烯废料 `88215d1b-e6b6-4ec7-af7f-83375e80637b`
 - UUID 状态：confirmed Tiangong Waste flow; state code 100; plastic waste CPC 39270
 - 适用条件：Include only when polypropylene strapping becomes waste inside the foreground boundary; retain the strapping origin in the exchange documentation
@@ -1712,7 +1836,7 @@ Record waste polypropylene strapping separately from film, board and wood.
 - 数量规则：Weighed waste or input minus shipped strapping and stock change
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_packaging_records`
@@ -1731,6 +1855,8 @@ Record waste polypropylene strapping separately from film, board and wood.
 
 Record waste corrugated board separately from polymer packaging and wood.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：包装废弃物，纸板 `72270223-04b1-4986-a546-94e5a0821317`
 - UUID 状态：confirmed Tiangong Waste flow; state code 100; cardboard packaging waste
 - 适用条件：Include only when corrugated board becomes waste inside the foreground boundary; omit otherwise
@@ -1738,7 +1864,7 @@ Record waste corrugated board separately from polymer packaging and wood.
 - 数量规则：Weighed waste or input minus shipped board and stock change
 - 数值来源模式：Calculated value (`calculated_value`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Calculated from collection (`calculated_from_collection`)
 - 采集协议：`cp_packaging_records`
@@ -1757,6 +1883,8 @@ Record waste corrugated board separately from polymer packaging and wood.
 
 Record discarded wooden pallets separately from reused pallets and other packaging waste.
 
+原始记录基准　per 1,000 kg net reference product。
+
 - 选定流：废木托盘
 - UUID 状态：unresolved - requires foreground mapping
 - 适用条件：Include only when a pallet is discarded inside the foreground boundary; omit otherwise
@@ -1764,7 +1892,7 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 - 数量规则：Weighed discarded pallet mass attributed to the product route
 - 数值来源模式：Foreground record (`foreground_record`)
 - 适用范围：Site-specific (`site_specific`)
-- 归一化基准：per 1,000 kg net reference product
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：Reference flow (`reference_flow`)
 - 证据类型：Collected record (`collected_record`)
 - 采集协议：`cp_packaging_records`
@@ -1792,19 +1920,21 @@ Record discarded wooden pallets separately from reused pallets and other packagi
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1000 kg 申报时，归属总量除以同期对应的合格产量（kg），再乘 1000。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipt` | `fibre_preparation_line` | 各聚合物投入身份与质量 | 供应商规范、收货和库存 | 批次、供应商、聚合物、混纤、来源、状态、净质量、水分 | 逐批匹配规范并用库存核对净质量 | kg, kg/kg | 每批 | 与产出一致 | 全部代表场址/生产线 | 仅同质批次可汇总 | 秤校准、供应商证书、批次追溯 |
-| `cp_energy_records` | `fibre_preparation_line` | 各原子能源/公用工程流 | 电表、燃料、蒸汽、设备记录 | 载体、表计、燃料量、热值、功率、时间、过程 | 优先分表，否则按有记录的因果驱动计算 | kWh, MJ, Nm3, kg | 连续/每批 | 与生产一致 | 每个纳入过程 | 载体分别汇总 | 表计校准、发票、运行记录、换算因子 |
-| `cp_auxiliary_records` | `fibre_preparation_line` | 各原子化学品 | 投料单、流量计、库存 | 产品、供应商、功能、组成、有效分数、投料、批次 | 逐种记录商品质量并核对库存 | kg 商品/有效物 | 每次投料 | 与产品路线一致 | 所有投料线 | 不同物质不得合并 | 投料校准、SDS、批次单、库存核对 |
-| `cp_process_mass_balance` | `fibre_preparation_line` | 中间产品、回流与逐种废物 | 称量、计数、库存 | 过程、批次、投入、产出、回流、逐种废物、在制品、水分 | 同一调湿基准建立过程平衡 | kg | 每批/班/活动 | 含在制品变化 | 每条路线 | 路线分别汇总 | 秤校准、平衡表、差异说明、去向 |
-| `cp_air_emissions` | `fibre_preparation_line` | 每种空气排放 | 烟道测试、监测或物质特定计算 | 排口、物质、浓度、气量、时间、治理、产量、方法 | 匹配浓度与气量，或用适用因子 | kg, mg/Nm3, Nm3 | 许可/风险频率 | 代表工况 | 每个相关排口 | 逐物质计算，不合并 | 实验室报告、校准、采样和运行记录 |
-| `cp_water_wastewater_records` | `wet_thermal_conditioning` | 逐种水流、废水和水排放 | 水表、排水表、化验 | 水源、取水、回用、排水、参数、浓度、处理、产量 | 建立水量平衡并匹配浓度与流量 | m3, kg, mg/L | 每批/连续 | 与处理路线一致 | 全部湿法过程与排口 | 新水、回用水、废水和各排放分别记录 | 表计校准、样品链、实验室、许可记录 |
-| `cp_waste_records` | `wet_thermal_conditioning` | 污泥和滤材 | 称量、联单、处置回执 | 废物、过程、净质量、水分、去向、日期 | 每次外送称量并链接产生过程 | kg 湿/干 | 每次 | 与处理产出一致 | 全部条件过程 | 逐种废物和去向汇总 | 称量、联单、回执、水分分析 |
-| `cp_packaging_records` | `packing_dispatch` | PE、PP、纸板、木托盘及对应废物 | BOM、领用、规格、废物称量 | 包装种类、材料、单位质量、使用/损坏/废弃数量、库存 | 各材料分别计算出厂和废弃质量 | kg | 每批/活动 | 与参考产出一致 | 全部包装形式 | 材料分别汇总 | 规格、单位质量、库存、废物回执 |
-| `cp_reference_output` | `packing_dispatch` | 净产出与限定信息 | 校准秤、放行单、产品规范 | 批次、毛重、包装皮重、净质量、水分、聚合物、混纤、纤维性质、状态、路线 | 毛重减实测包装皮重并核验限定信息 | kg | 每批 | 与所有投入产出一致 | 全部产品/路线 | 路线和产品分别汇总 | 秤校准、放行证、规范、追溯 |
+| `cp_material_receipt` | `fibre_preparation_line` | 各聚合物投入身份与质量 | 供应商规范、收货和库存 | 批次、供应商、聚合物、混纤、来源、状态、净质量、水分 | 逐批匹配规范并用库存核对净质量。仅同质批次可汇总 | kg, kg/kg | 每批 | 与产出一致 | 全部代表场址/生产线 | 每 1000 kg 参考流 | 秤校准、供应商证书、批次追溯 |
+| `cp_energy_records` | `fibre_preparation_line` | 各原子能源/公用工程流 | 电表、燃料、蒸汽、设备记录 | 载体、表计、燃料量、热值、功率、时间、过程 | 优先分表，否则按有记录的因果驱动计算。载体分别汇总 | kWh, MJ, Nm3, kg | 连续/每批 | 与生产一致 | 每个纳入过程 | 每 1000 kg 参考流 | 表计校准、发票、运行记录、换算因子 |
+| `cp_auxiliary_records` | `fibre_preparation_line` | 各原子化学品 | 投料单、流量计、库存 | 产品、供应商、功能、组成、有效分数、投料、批次 | 逐种记录商品质量并核对库存。不同物质不得合并 | kg 商品/有效物 | 每次投料 | 与产品路线一致 | 所有投料线 | 每 1000 kg 参考流 | 投料校准、SDS、批次单、库存核对 |
+| `cp_process_mass_balance` | `fibre_preparation_line` | 中间产品、回流与逐种废物 | 称量、计数、库存 | 过程、批次、投入、产出、回流、逐种废物、在制品、水分 | 同一调湿基准建立过程平衡。路线分别汇总 | kg | 每批/班/活动 | 含在制品变化 | 每条路线 | 每 1000 kg 参考流 | 秤校准、平衡表、差异说明、去向 |
+| `cp_air_emissions` | `fibre_preparation_line` | 每种空气排放 | 烟道测试、监测或物质特定计算 | 排口、物质、浓度、气量、时间、治理、产量、方法 | 匹配浓度与气量，或用适用因子。逐物质计算，不合并 | kg, mg/Nm3, Nm3 | 许可/风险频率 | 代表工况 | 每个相关排口 | 每 1000 kg 参考流 | 实验室报告、校准、采样和运行记录 |
+| `cp_water_wastewater_records` | `wet_thermal_conditioning` | 逐种水流、废水和水排放 | 水表、排水表、化验 | 水源、取水、回用、排水、参数、浓度、处理、产量 | 建立水量平衡并匹配浓度与流量。新水、回用水、废水和各排放分别记录 | m3, kg, mg/L | 每批/连续 | 与处理路线一致 | 全部湿法过程与排口 | 每 1000 kg 参考流 | 表计校准、样品链、实验室、许可记录 |
+| `cp_waste_records` | `wet_thermal_conditioning` | 污泥和滤材 | 称量、联单、处置回执 | 废物、过程、净质量、水分、去向、日期 | 每次外送称量并链接产生过程。逐种废物和去向汇总 | kg 湿/干 | 每次 | 与处理产出一致 | 全部条件过程 | 每 1000 kg 参考流 | 称量、联单、回执、水分分析 |
+| `cp_packaging_records` | `packing_dispatch` | PE、PP、纸板、木托盘及对应废物 | BOM、领用、规格、废物称量 | 包装种类、材料、单位质量、使用/损坏/废弃数量、库存 | 各材料分别计算出厂和废弃质量。材料分别汇总 | kg | 每批/活动 | 与参考产出一致 | 全部包装形式 | 每 1000 kg 参考流 | 规格、单位质量、库存、废物回执 |
+| `cp_reference_output` | `packing_dispatch` | 净产出与限定信息 | 校准秤、放行单、产品规范 | 批次、毛重、包装皮重、净质量、水分、聚合物、混纤、纤维性质、状态、路线 | 毛重减实测包装皮重并核验限定信息。路线和产品分别汇总 | kg | 每批 | 与所有投入产出一致 | 全部产品/路线 | 每 1000 kg 参考流 | 秤校准、放行证、规范、追溯 |
 
 ### 计算规则
 

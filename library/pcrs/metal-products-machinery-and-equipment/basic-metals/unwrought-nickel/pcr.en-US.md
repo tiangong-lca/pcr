@@ -37,7 +37,7 @@ It excludes nickel ores and concentrates; nickel matte, nickel oxide sinter, and
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Unwrought nickel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -92,12 +92,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record when nickel matte crosses the refinery boundary for leaching and purification. Keep supplier, origin, nickel assay, moisture, and other payable-metal assays with the foreground record.
 
+Source basis — per 1,000 kg dry net unwrought nickel output.
+
 - Selected flow: Nickel matte `858f8544-ed53-473b-8bfa-734455a25f3c`
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-received mass of nickel matte consumed during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -107,12 +109,14 @@ Record when nickel matte crosses the refinery boundary for leaching and purifica
 
 Record only when nickel monoxide is the declared refinery feed for a reduction route. Keep purity, particle or briquette state, moisture, origin, and supplier dataset separate from the quantity.
 
+Source basis — per 1,000 kg dry net unwrought nickel output for the applicable route.
+
 - Selected flow: Nickel monoxide `3e78d4a3-6ff2-4726-b43c-d761ff8624b0`
 - Flow property / unit: Mass / kg
 - Amount rule: measured as-received mass of nickel monoxide consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output for the applicable route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -122,12 +126,14 @@ Record only when nickel monoxide is the declared refinery feed for a reduction r
 
 Record process water that crosses the foreground boundary for leaching, washing, scrubbing, cooling makeup, or solution preparation. Do not net off recycled internal water; report internal recycling separately in process notes.
 
+Source basis — per 1,000 kg dry net unwrought nickel output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: metered or balance-derived process-water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_input`
@@ -137,12 +143,14 @@ Record process water that crosses the foreground boundary for leaching, washing,
 
 Record only when industrial oxygen is supplied to leaching, oxidation, or another included refinery operation. Keep purity and gas-volume reference conditions with the meter record.
 
+Source basis — per 1,000 kg dry net unwrought nickel output for the applicable route.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: metered standardised volume of industrial oxygen consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output for the applicable route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -152,12 +160,14 @@ Record only when industrial oxygen is supplied to leaching, oxidation, or anothe
 
 Record only when sodium hydroxide is purchased for neutralisation or impurity precipitation. Record delivered solution mass and concentration separately and calculate pure NaOH-equivalent mass without replacing the collected record.
 
+Source basis — per 1,000 kg dry net unwrought nickel output for the applicable purification route.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivered product mass with solution concentration recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output for the applicable purification route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -167,12 +177,14 @@ Record only when sodium hydroxide is purchased for neutralisation or impurity pr
 
 Record refinery electrical energy at the facility meter boundary. Disclose voltage, grid or on-site generation source, geography, and whether auxiliary and abatement loads are included.
 
+Source basis — per 1,000 kg dry net unwrought nickel output.
+
 - Selected flow: alternating current `8bfc48b1-c262-4156-a817-b2c8a1b21598`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered electricity consumption converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity_input`
@@ -182,12 +194,14 @@ Record refinery electrical energy at the facility meter boundary. Disclose volta
 
 Record only when molecular hydrogen is consumed to reduce purified nickel solution or nickel oxide. Record purity, production or supply route, and volume reference conditions.
 
+Source basis — per 1,000 kg dry net unwrought nickel output for the hydrogen-reduction route.
+
 - Selected flow: Hydrogen gas
 - Flow property / unit: Volume / m3
 - Amount rule: metered standardised volume of hydrogen consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output for the hydrogen-reduction route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -197,12 +211,14 @@ Record only when molecular hydrogen is consumed to reduce purified nickel soluti
 
 Record only when gaseous natural gas is consumed as refinery fuel within an included operation. Disclose composition, supply geography, meter reference conditions, and the consuming operation.
 
+Source basis — per 1,000 kg dry net unwrought nickel output for the applicable route.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered standardised volume of gaseous natural gas consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output for the applicable route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_gases`
@@ -224,12 +240,14 @@ No elementary input is prescribed generically. Add each directly withdrawn resou
 
 Record the dry net mass of conforming unwrought nickel leaving the refinery. Keep each form, purity or alloy grade, and nonconforming output separately traceable before aggregation to the reference product.
 
+Output measurement — measured dry net saleable-product mass; normalized reference amount equals 1,000 kg. Source basis — 1,000 kg dry net unwrought nickel output.
+
 - Selected flow: Unwrought nickel
 - Flow property / unit: Mass / kg
-- Amount rule: measured dry net saleable-product mass; normalized reference amount equals 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg dry net unwrought nickel output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -245,12 +263,14 @@ No umbrella waste output is defined. Concrete route-specific wastes must be adde
 
 Record direct fossil carbon dioxide released from included on-site combustion. Exclude upstream electricity emissions and avoid double counting carbon already represented in measured stack totals.
 
+Source basis — per 1,000 kg dry net unwrought nickel output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack emission or fuel-carbon-balance result for included direct sources
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg dry net unwrought nickel output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_co2`
@@ -267,16 +287,18 @@ Record direct fossil carbon dioxide released from included on-site combustion. E
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `pr_nickel_refining` | nickel-bearing feed and mass reagent | weighbridge, batch sheet, tank receipt, invoice, assay | flow identity; supplier; lot; gross and tare mass; moisture; concentration or assay; date; route | reconcile receipts and process issue records to stock change | kg plus mass fraction | per receipt or batch; aggregate monthly | at least one representative 12-month period | all included refinery units | opening stock + receipts - closing stock - documented transfers, then normalize by conforming output | calibrated scales; assay certificates; stock reconciliation; exception log |
-| `cp_water_input` | `pr_nickel_refining` | process water | meter and water balance | meter id; opening and closing reading; source; density basis if mass is converted; recycled-water volume; date | read boundary supply meters and reconcile against major sub-meters | kg | at least monthly | same period as product output | all included refinery units | sum external make-up water without subtracting internal recycle, then normalize | meter calibration; water-balance closure; missing-data log |
-| `cp_process_gases` | `pr_nickel_refining` | route-specific process gas | custody-transfer or process meter | gas identity; purity or composition; meter reading; temperature; pressure; wet/dry basis; route; date | standardise volume to the declared reference conditions | m3 | continuous or per delivery; aggregate monthly | same period as applicable route output | supplying meter to each included route | sum standardised make-up volume and normalize to route output | meter calibration; gas certificate; conversion worksheet |
-| `cp_electricity_input` | `pr_nickel_refining` | alternating current | revenue and sub-meter records | meter id; kWh; voltage; supplier or generator; included units; date | reconcile facility meter with route and abatement sub-meters | kWh and MJ | continuous meter; aggregate monthly | same period as product output | all included production and direct-treatment units | sum kWh, multiply by 3.6 MJ/kWh, and normalize | meter calibration; invoice reconciliation; sub-meter coverage |
+| `cp_material_inputs` | `pr_nickel_refining` | nickel-bearing feed and mass reagent | weighbridge, batch sheet, tank receipt, invoice, assay | flow identity; supplier; lot; gross and tare mass; moisture; concentration or assay; date; route | reconcile receipts and process issue records to stock change. opening stock + receipts - closing stock - documented transfers, then normalize by conforming output | kg plus mass fraction | per receipt or batch; aggregate monthly | at least one representative 12-month period | all included refinery units | per 1000 kg reference flow | calibrated scales; assay certificates; stock reconciliation; exception log |
+| `cp_water_input` | `pr_nickel_refining` | process water | meter and water balance | meter id; opening and closing reading; source; density basis if mass is converted; recycled-water volume; date | read boundary supply meters and reconcile against major sub-meters. sum external make-up water without subtracting internal recycle, then normalize | kg | at least monthly | same period as product output | all included refinery units | per 1000 kg reference flow | meter calibration; water-balance closure; missing-data log |
+| `cp_process_gases` | `pr_nickel_refining` | route-specific process gas | custody-transfer or process meter | gas identity; purity or composition; meter reading; temperature; pressure; wet/dry basis; route; date | standardise volume to the declared reference conditions. sum standardised make-up volume and normalize to route output | m3 | continuous or per delivery; aggregate monthly | same period as applicable route output | supplying meter to each included route | per 1000 kg reference flow | meter calibration; gas certificate; conversion worksheet |
+| `cp_electricity_input` | `pr_nickel_refining` | alternating current | revenue and sub-meter records | meter id; kWh; voltage; supplier or generator; included units; date | reconcile facility meter with route and abatement sub-meters. sum kWh, multiply by 3.6 MJ/kWh, and normalize | kWh and MJ | continuous meter; aggregate monthly | same period as product output | all included production and direct-treatment units | per 1000 kg reference flow | meter calibration; invoice reconciliation; sub-meter coverage |
 | `cp_product_output` | `pr_nickel_refining` | saleable unwrought nickel | product scale and quality-release record | product form; purity or alloy grade; gross and tare mass; moisture; disposition; date | sum only conforming released product and retain nonconforming material separately | kg | per lot; aggregate monthly | same period as inputs | refinery gate | sum dry net conforming mass by product variant before normalization | calibrated product scale; laboratory release certificate; lot reconciliation |
-| `cp_direct_co2` | `pr_nickel_refining` | direct fossil carbon dioxide | stack monitor or fuel-carbon balance | source id; measured CO2 or fuel quantity; carbon content; oxidation factor; biogenic fraction; operating period | prefer measured stack totals; otherwise calculate from site fuel records without including upstream emissions | kg CO2 | continuous or per fuel batch; aggregate monthly | same period as product output | direct sources within the foreground boundary | sum non-overlapping direct sources and normalize | monitor QA records or fuel certificates; calculation audit; overlap check |
+| `cp_direct_co2` | `pr_nickel_refining` | direct fossil carbon dioxide | stack monitor or fuel-carbon balance | source id; measured CO2 or fuel quantity; carbon content; oxidation factor; biogenic fraction; operating period | prefer measured stack totals; otherwise calculate from site fuel records without including upstream emissions. sum non-overlapping direct sources and normalize | kg CO2 | continuous or per fuel batch; aggregate monthly | same period as product output | direct sources within the foreground boundary | per 1000 kg reference flow | monitor QA records or fuel certificates; calculation audit; overlap check |
 
 ### Calculation Rules
 

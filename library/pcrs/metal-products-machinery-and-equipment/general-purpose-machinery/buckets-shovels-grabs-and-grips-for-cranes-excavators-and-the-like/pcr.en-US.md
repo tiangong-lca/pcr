@@ -33,11 +33,11 @@ The foreground starts with purchased plate, purchased finished cast or forged pa
 | How much | 1,000 kg net finished attachment mass |
 | How well | Meets the declared drawing, material grades, rated capacity, interface dimensions, weld acceptance criteria and coating specification |
 | How long or cycle | Factory-gate declared unit; service life is not normalized and must be disclosed separately if used downstream |
-| reference_flow_link | The reference flow is the net mass of conforming completed attachments released at final inspection |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Buckets, shovels, grabs and grips for cranes, excavators and the like; UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground starts with purchased plate, purchased finished cast or forged pa
 | Required qualifiers | attachment family; host-machine make or interface standard; rated volume or gripping capacity; net finished mass; principal plate and wear-part grades; cutting edge and tooth configuration; welded, cast or hybrid construction; coating state and coating system; manufacturing site and period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference flow is the net mass of conforming completed attachments released at final inspection
 
 ## 4. Measurement and Unit Rules
 
@@ -96,7 +98,7 @@ Purchased structural and wear plate entering cutting and forming is recorded by 
 - Amount rule: measured received mass issued to the production orders, less documented unused plate returned unchanged to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -111,7 +113,7 @@ Record this concrete bucket-tooth input only when a finished cast alloy-steel ex
 - Amount rule: measured received mass of bucket teeth incorporated into the production orders; zero only when the bill of materials demonstrates that no purchased cast bucket tooth is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -121,12 +123,14 @@ Record this concrete bucket-tooth input only when a finished cast alloy-steel ex
 
 Record oxygen only for oxygen-assisted cutting used by the declared production orders.
 
+Source basis — per 1,000 kg reference product produced with oxygen-assisted cutting.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: supplier delivery or submetered oxygen volume, with reference conditions retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product produced with oxygen-assisted cutting
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -136,12 +140,14 @@ Record oxygen only for oxygen-assisted cutting used by the declared production o
 
 Record flux-cored wire only when FCAW is used; other welding consumables must be added as separate atomic flows.
 
+Source basis — per 1,000 kg reference product welded using FCAW.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: issued mass minus sealed unused wire returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product welded using FCAW
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -151,12 +157,14 @@ Record flux-cored wire only when FCAW is used; other welding consumables must be
 
 Record welding-grade carbon dioxide only when it is supplied as shielding gas.
 
+Source basis — per 1,000 kg reference product welded with carbon-dioxide shielding.
+
 - Selected flow: Carbon dioxide `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: supplier mass or cylinder mass difference allocated to the production orders; document any volume-to-mass conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg reference product welded with carbon-dioxide shielding
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -166,12 +174,14 @@ Record welding-grade carbon dioxide only when it is supplied as shielding gas.
 
 Record formulated protective coating only when applied before factory-gate release; formulation, solids content and VOC content are required qualifiers.
 
+Source basis — per 1,000 kg coated reference product.
+
 - Selected flow: Industrial Maintenance Coatings `46c99c8a-0ae9-4be8-972f-a2b9ab3baaf5`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: mixed coating mass issued minus documented unused coating returned for reuse; separately account for disposed mixed coating as an added waste row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg coated reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -186,7 +196,7 @@ Record electricity consumed by included cutting, forming, welding, machining, co
 - Amount rule: submetered consumption or production-share allocation from site meters, converted under `energy_conversion`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -204,12 +214,14 @@ Record electricity consumed by included cutting, forming, welding, machining, co
 
 The conforming net finished mass released by final inspection is the reference product; the exact TianGong product UUID is unresolved.
 
+Output measurement — fixed reference amount of 1,000 kg net conforming finished attachment.
+
 - Selected flow: Buckets, shovels, grabs and grips for cranes, excavators and the like; UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1,000 kg net conforming finished attachment
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `un-cpc-3-0-structure-2025`; `eu-commission-pef-method-2021`
@@ -225,7 +237,7 @@ Record offcuts, rejected steel components and machining steel scrap leaving the 
 - Amount rule: measured mass leaving the production orders after subtracting documented clean offcuts returned unchanged to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_integrated_manufacturing_records`
@@ -243,11 +255,13 @@ Record offcuts, rejected steel components and machining steel scrap leaving the 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_integrated_manufacturing_records` | integrated_attachment_manufacture | All listed input and output rows | Production orders, bills of materials, weigh tickets, stores issues and returns, gas delivery records, electricity meters, coating batch logs, scrap tickets and inspection release records | production_order_id; product_family; finished_mass_kg; plate_grade_mass_kg; cast_part_mass_kg; oxygen_m3; flux_cored_wire_kg; carbon_dioxide_kg_or_m3; coating_kg; electricity_kWh; scrap_kg; operating_hours; site; date | Reconcile material and utility records to released production orders and retain conversion factors and route flags | kg; m3; kWh; h | Per batch or production order, aggregated monthly | At least 12 consecutive representative months or the full campaign when production is shorter | All operations under operational control at the declared manufacturing site, including identified subcontracted operations | Sum each atomic exchange for conforming released production and normalize by total net conforming mass, with rejected units and stock returns reconciled | Calibrated meter records; supplier invoices; weigh tickets; signed production order; bill-of-material revision; coating batch sheet; scrap transfer ticket; inspection release |
+| `cp_integrated_manufacturing_records` | integrated_attachment_manufacture | All listed input and output rows | Production orders, bills of materials, weigh tickets, stores issues and returns, gas delivery records, electricity meters, coating batch logs, scrap tickets and inspection release records | production_order_id; product_family; finished_mass_kg; plate_grade_mass_kg; cast_part_mass_kg; oxygen_m3; flux_cored_wire_kg; carbon_dioxide_kg_or_m3; coating_kg; electricity_kWh; scrap_kg; operating_hours; site; date | Reconcile material and utility records to released production orders and retain conversion factors and route flags. Sum each atomic exchange for conforming released production and normalize by total net conforming mass, with rejected units and stock returns reconciled | kg; m3; kWh; h | Per batch or production order, aggregated monthly | At least 12 consecutive representative months or the full campaign when production is shorter | All operations under operational control at the declared manufacturing site, including identified subcontracted operations | per 1000 kg reference flow | Calibrated meter records; supplier invoices; weigh tickets; signed production order; bill-of-material revision; coating batch sheet; scrap transfer ticket; inspection release |
 
 ### Calculation Rules
 

@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 净产品 1 kg，不含运输包装，并与单独报告的销售包装分开 |
 | How well | 符合适用产品规格；声明路线、含水率、烟草/代用品组成和包装配置 |
 | How long or cycle | 一个有代表性的生产期；通常至少连续 12 个月，或有理由的完整生产批期 |
-| reference_flow_link | Tiangong 流 `0b1039e5-6251-4030-a2fd-707a1f32f365`，版本 `01.01.000`，状态 `100` |
+| reference_flow_link | `packing_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | `1` |
+| Reference amount | 1 |
 | Reference product flow | 人造烟草（`0b1039e5-6251-4030-a2fd-707a1f32f365`） |
 | Reference flow property | 质量（`93a60a56-a3c8-11da-a746-0800200b9a66`） |
 | Reference unit group | 质量（`93a60a57-a4c8-11da-a746-0800200c9a66`） |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | CPC 25091 分类；路线；净重含水率基准和实测含水率；烟草与代用品组成；可销售形态；纳入的包装；报告期；工厂和地理范围 |
 
 构建前景数据包时，必须在数据集元数据、过程注释、参考流注释、产品描述或等效字段中声明 `Required qualifiers`。缺少任一必需限定条件即表示该数据包的参考流定义不完整。
+
+产品及交付条件　Tiangong 流 `0b1039e5-6251-4030-a2fd-707a1f32f365`，版本 `01.01.000`，状态 `100`
 
 ## 4. 测量与单位规则
 
@@ -113,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按批次采用前景地磅、秤和库存变动记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_materials`
@@ -128,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景批次接收量加库存变动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_materials`
@@ -143,7 +145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景批次接收量加库存变动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_materials`
@@ -162,7 +164,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向采用前景容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receiving_waste`
@@ -183,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景水表或批次加水记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_water`
@@ -198,7 +200,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景蒸汽表或含压力和品质的工程平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_steam`
@@ -213,7 +215,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景热量表，或质量流量与温差平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_heat`
@@ -228,7 +230,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期前景分表记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_electricity`
@@ -243,7 +245,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景配方领用量减退料库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_ingredients`
@@ -258,7 +260,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景配方领用量减退料库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_ingredients`
@@ -273,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景配方领用量减退料库存
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_ingredients`
@@ -288,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景批次加入和内部转移记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_ingredients`
@@ -303,7 +305,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量加期初库存减期末库存和有记录的回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_refrigerants`
@@ -318,7 +320,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购量加期初库存减期末库存和有记录的回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_refrigerants`
@@ -337,7 +339,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景转移秤并声明含水率基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_outputs`
@@ -354,7 +356,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向采用前景容器秤
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_waste`
@@ -369,7 +371,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向采用前景容器秤
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_waste`
@@ -384,7 +386,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理去向采用前景容器秤
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_waste`
@@ -399,7 +401,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向采用前景集尘器或废物容器秤
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_waste`
@@ -414,7 +416,7 @@ sync_with: pcr.en-US.md
 - 数量规则：前景排放流量计，注明采样点和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_wastewater`
@@ -431,7 +433,7 @@ sync_with: pcr.en-US.md
 - 数量规则：烟道测试，或排气流量乘实测浓度并扣除捕集量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_air`
@@ -446,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与事件日志协调的制冷剂质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_refrigerants`
@@ -461,7 +463,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：与事件日志协调的制冷剂质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_conversion_refrigerants`
@@ -482,7 +484,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景转移秤和含水率测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expansion_materials`
@@ -497,7 +499,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景储罐液位或交付质量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expansion_materials`
@@ -512,7 +514,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景分表或设备小时分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expansion_energy`
@@ -531,7 +533,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景转移秤并声明含水率基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expansion_outputs`
@@ -548,7 +550,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：液态二氧化碳输入减实测回收量和库存变动
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_expansion_outputs`
@@ -569,7 +571,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景转移秤和含水率测量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_product`
@@ -584,7 +586,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景物料清单与领用和废料协调
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_components`
@@ -599,7 +601,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景物料清单与领用和废料协调
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_components`
@@ -614,7 +616,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景物料清单与领用和废料协调
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_components`
@@ -629,7 +631,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景物料清单与领用和废料协调
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_components`
@@ -644,7 +646,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景物料清单与领用和废料协调
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_components`
@@ -659,7 +661,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景分表或设备小时分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_electricity`
@@ -673,12 +675,14 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 这是唯一参考交换。Tiangong 状态 100 产品流归一化为 1 kg 净合格产品；包装仍保留在独立输入卡中。
 
+产出计量　按参考流定义精确为 1 kg 净合格产品。
+
 - 选定流：人造烟草 `0b1039e5-6251-4030-a2fd-707a1f32f365`
 - 流属性/单位：质量 / kg
-- 数量规则：按参考流定义精确为 1 kg 净合格产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考产品身份
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -695,7 +699,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：按去向采用前景废料容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -710,7 +714,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：按去向采用前景废料容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -725,7 +729,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：按去向采用前景废料容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -740,7 +744,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：按去向采用前景废料容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -755,7 +759,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：按去向采用前景废料容器称重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -770,7 +774,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 - 数量规则：前景不合格品称重减有记录的内部返工量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 1 kg 净人造烟草
+- 归一化基准：每 1 kg 参考流
 - 基准类型：产品产出（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_waste`
@@ -786,13 +790,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 锅炉天然气与柴油和其他燃料分开记录。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：天然气
 - 流属性/单位：能量 / MJ
 - 数量规则：使用有记录低位热值的前景燃料表
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_inputs`
 - 来源：`who-tobacco-environment-2017`
@@ -801,13 +807,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 蒸汽锅炉或启动燃烧器使用的柴油与天然气分开记录。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：柴油
 - 流属性/单位：能量 / MJ
 - 数量规则：使用有记录低位热值的前景储罐领用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_inputs`
 - 来源：`who-tobacco-environment-2017`
@@ -816,13 +824,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 原始记录中分别记录补充水和回收冷凝水；本交换为进入蒸汽生产的净给水。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：锅炉给水
 - 流属性/单位：体积 / m3
 - 数量规则：前景给水流量计
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_inputs`
 - 来源：
@@ -831,13 +841,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 记录锅炉泵、风机和控制用电。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：前景分表或设备小时分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_inputs`
 - 来源：
@@ -850,13 +862,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 在输送边界测量转入烟草转化过程的蒸汽。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：蒸汽
 - 流属性/单位：质量 / kg
 - 数量规则：前景蒸汽表并记录压力和品质
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_outputs`
 - 来源：
@@ -867,13 +881,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 将锅炉系统排污与含烟草废水分开测量。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：锅炉排污废水
 - 流属性/单位：体积 / m3
 - 数量规则：前景排污流量计或经核验的水量平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_outputs`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -884,13 +900,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 根据分别记录的锅炉燃料量化化石二氧化碳。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：排放至空气的二氧化碳（化石）
 - 流属性/单位：质量 / kg
 - 数量规则：烟道测量或燃料特定碳平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_air`
 - 来源：
@@ -899,13 +917,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 量化已安装控制设备后的氮氧化物。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：排放至空气的氮氧化物（以二氧化氮计）
 - 流属性/单位：质量 / kg
 - 数量规则：烟道测试、连续监测或有记录的燃料特定因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_air`
 - 来源：
@@ -914,13 +934,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 量化已安装控制设备后空气动力学直径不大于 2.5 微米的颗粒物；任何更粗粒级必须另设原子行。
 
+原始记录基准　每 kg 输送蒸汽。
+
 - 选定流：排放至空气的颗粒物（<=2.5 微米）
 - 流属性/单位：质量 / kg
 - 数量规则：烟道测试或有记录的燃料特定因子
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 kg 输送蒸汽
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_boiler_air`
 - 来源：
@@ -935,13 +957,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 在定义的采样点测量进入现场处理的含烟草废水。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：含烟草工艺废水
 - 流属性/单位：体积 / m3
 - 数量规则：前景进水流量计
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_inputs`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -952,13 +976,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 记录均衡、生物处理、澄清、污泥处理和相关泵的电力。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：中压电力
 - 流属性/单位：能量 / kWh
 - 数量规则：前景分表或设备小时分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_inputs`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -971,13 +997,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 测量最终出水体积并保留污染物特定分析结果；没有水量平衡时不得用进水体积替代。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：经处理废水
 - 流属性/单位：体积 / m3
 - 数量规则：前景出水流量计和采样记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_outputs`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -986,13 +1014,15 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 按声明的湿基或干基称量污泥并记录处理去向。
 
+原始记录基准　每 m3 处理废水。
+
 - 选定流：废水处理污泥
 - 流属性/单位：质量 / kg
 - 数量规则：前景秤，或容积配合实测固含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：厂址特定（`site_specific`）
-- 归一化基准：每 m3 处理废水
-- 基准类型：过程产出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_outputs`
 - 来源：`us-epa-tobacco-processing-2006`
@@ -1009,34 +1039,34 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 
 ## 8. 前景数据采集、计算与质量规则
 
-### 数据采集规程
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_materials` | `receiving_storage` | 输入产品流 | 称重 | 流名、供应商、批号、毛重、皮重、净重、含水率、库存变动 | 校准秤加库存协调 | kg | 每批；每月协调 | 代表性年度或完整生产批期 | 全部接收点 | 分原子流求和；保留原始质量后再换算含水率 | 校准、批次记录、库存协调 |
-| `cp_receiving_waste` | `receiving_storage` | 输出废物 | 称重 | 废物名、容器皮重、毛重、去向 | 校准容器秤 | kg | 每次外运 | 与生产相同期间 | 接收区 | 按原子废物和去向求和 | 票据、校准、去向记录 |
-| `cp_conversion_water` | `tobacco_conversion` | 输入水 | 仪表/批次 | 表起止读数、批次加水、用途 | 校准水表和批次记录 | m3 | 每日或每批 | 与生产相同期间 | 全部转化用水点 | 直接用水求和；卫生清洗水保留在废水原始记录 | 仪表校准、批次表 |
-| `cp_conversion_steam` | `tobacco_conversion` | 输入蒸汽 | 仪表 | 质量、压力、温度、品质 | 蒸汽表或核验工程平衡 | kg | 每小时/每日 | 与生产相同期间 | 转化交付边界 | 仅汇总交付蒸汽 | 校准和平衡 |
-| `cp_conversion_heat` | `tobacco_conversion` | 输入外购热水 | 仪表 | 质量流量、进出口温度、时间 | 热量表 | MJ | 每小时/每日 | 与生产相同期间 | 转化交付边界 | 积分交付能量；不与蒸汽聚合 | 校准和热平衡 |
-| `cp_conversion_electricity` | `tobacco_conversion` | 输入电力 | 仪表 | 表起止读数、停机、生产线产出 | 收入级分表 | kWh | 每日/每月 | 与生产相同期间 | 转化设备 | 汇总实测用电；共享负荷按第 7 节 | 电表证书和生产日志 |
-| `cp_conversion_ingredients` | `tobacco_conversion` | 配料输入 | 配方 | 配料身份、批号、领用、退料、库存变动 | 批次领用和库存平衡 | kg | 每批 | 与生产相同期间 | 配方和回加点 | 每种化学品或提取物分别求和 | 配方、领料单、库存协调 |
-| `cp_conversion_refrigerants` | `tobacco_conversion` | 制冷剂输入和排放 | 质量平衡 | 制冷剂身份、采购、库存、回收、充注、事件损失 | 年度制冷剂平衡和泄漏日志 | kg | 每次事件；年度结算 | 与生产相同期间 | 服务前景的系统 | 每种制冷剂分别计算；共享系统按实测冷量分配 | 发票、维护日志、库存、分配记录 |
-| `cp_conversion_outputs` | `tobacco_conversion` | 产品产出 | 转移称重 | 质量、含水率、路线、批次 | 校准转移秤和含水率测试 | kg | 每批 | 与生产相同期间 | 转化出口 | 销售态求和并保留干物质换算 | 校准和实验室结果 |
-| `cp_conversion_waste` | `tobacco_conversion` | 固体废物 | 称重 | 原子废物、质量、含水率、去向、内部回收 | 容器秤和处置日志 | kg | 每个容器 | 与生产相同期间 | 转化区域 | 扣除有记录内部转移；按去向求和 | 票据和协调 |
-| `cp_conversion_wastewater` | `tobacco_conversion` | 废水产出 | 仪表/采样 | 流、体积、采样点、去向、污染物结果 | 流量计和代表性采样 | m3 | 连续/每日；按许可或研究采样 | 与生产相同期间 | 各水力排放口 | 保留分流；仅聚合共用处理流 | 校准、实验室报告、水量平衡 |
-| `cp_conversion_air` | `tobacco_conversion` | 空气排放 | 测量 | 源、流量、浓度、控制状态、小时 | 烟道测试或连续测量 | kg | 代表性工况测试 | 代表性运行状态 | 全部路线排气 | 控制后按具名污染物求和 | 测试报告和控制日志 |
-| `cp_expansion_materials` | `expanded_tobacco` | 材料输入 | 仪表/称重 | 烟草质量/含水率、CO2 交付、回收、库存 | 校准秤和储罐平衡 | kg | 每批/每次交付 | 与膨胀相同期间 | 膨胀装置 | 烟草与 CO2 分开 | 校准、储罐和批次日志 |
-| `cp_expansion_energy` | `expanded_tobacco` | 输入电力 | 仪表 | 表起止读数、设备小时 | 分表 | kWh | 每日/每批 | 与膨胀相同期间 | 膨胀装置 | 仅汇总膨胀负荷 | 校准和运行日志 |
-| `cp_expansion_outputs` | `expanded_tobacco` | 产品和 CO2 排放 | 质量平衡 | 膨胀后质量/含水率、CO2 输入、回收、库存 | 秤加 CO2 质量平衡 | kg | 每批；每月结算 | 与膨胀相同期间 | 膨胀装置 | 产品和释放 CO2 分开报告 | 校准和协调平衡 |
-| `cp_packing_product` | `packing` | 散装产品输入 | 转移称重 | 质量、含水率、批号 | 校准秤 | kg | 每批 | 与包装相同期间 | 包装入口 | 按产品路线和含水率基准求和 | 校准和实验室结果 |
-| `cp_packing_components` | `packing` | 包装输入 | 物料清单 | 组分身份、单件质量、领用件数、退料、废料 | BOM 加领用和计数协调 | kg | 每批；每月结算 | 与包装相同期间 | 全部包装线 | 每种材料组分分别计算 | 批准 BOM、单件质量检查、库存协调 |
-| `cp_packing_electricity` | `packing` | 输入电力 | 仪表 | 表起止读数、生产线产出、停机 | 分表或有记录设备小时分配 | kWh | 每日/每月 | 与包装相同期间 | 包装线 | 仅汇总包装负荷 | 校准和分配工作簿 |
-| `cp_packing_waste` | `packing` | 废物产出 | 称重 | 废物身份、质量、去向、返工 | 校准容器秤 | kg | 每个容器 | 与包装相同期间 | 包装线 | 纸、铝、玻璃、LDPE 和不合格烟草分开 | 票据和质量协调 |
-| `cp_boiler_inputs` | `onsite_steam_generation` | 燃料、给水、电力 | 仪表/库存 | 燃料量和低位热值、给水、电力、库存 | 校准仪表和储罐平衡 | MJ、m3、kWh | 每日/每月 | 与蒸汽使用相同期间 | 服务前景的锅炉 | 每种燃料分开；共享锅炉按实测输送蒸汽分配 | 校准、发票、热值证书 |
-| `cp_boiler_outputs` | `onsite_steam_generation` | 蒸汽和排污 | 仪表 | 蒸汽质量/品质、排污体积 | 蒸汽表和水表 | kg、m3 | 每日 | 与蒸汽使用相同期间 | 交付和排放点 | 协调给水、蒸汽、冷凝水和排污 | 校准和水量平衡 |
-| `cp_boiler_air` | `onsite_steam_generation` | 空气排放 | 测量/计算 | 污染物、烟气流量、浓度、燃料、碳/热值、控制状态 | 烟道监测或有记录燃料计算 | kg | 代表性测试加期间计算 | 与蒸汽使用相同期间 | 服务前景的锅炉 | 每种污染物分别计算；按输送蒸汽分配 | 测试报告、因子来源、计算工作簿 |
-| `cp_treatment_inputs` | `onsite_wastewater_treatment` | 进水和电力 | 仪表/采样 | 进水体积/水质、电力、处理状态 | 流量计、采样和分表 | m3、kWh | 连续/每日 | 与排放相同期间 | 服务前景的处理厂 | 共用处理优先按实测污染负荷分配，否则按流量并披露 | 校准、实验室和运行日志 |
-| `cp_treatment_outputs` | `onsite_wastewater_treatment` | 出水和污泥 | 仪表/采样/称重 | 出水体积/水质、污泥湿重、固含量、去向 | 仪表、实验室采样和秤 | m3、kg | 连续/每日；每次污泥外运 | 与排放相同期间 | 最终出水和污泥边界 | 保留污染物结果及干/湿基；按去向汇总污泥 | 实验室报告、票据、水和固体平衡 |
+| `cp_receiving_materials` | `receiving_storage` | 输入产品流 | 称重 | 流名、供应商、批号、毛重、皮重、净重、含水率、库存变动 | 校准秤加库存协调。分原子流求和；保留原始质量后再换算含水率 | kg | 每批；每月协调 | 代表性年度或完整生产批期 | 全部接收点 | 每 1 kg 参考流 | 校准、批次记录、库存协调 |
+| `cp_receiving_waste` | `receiving_storage` | 输出废物 | 称重 | 废物名、容器皮重、毛重、去向 | 校准容器秤。按原子废物和去向求和 | kg | 每次外运 | 与生产相同期间 | 接收区 | 每 1 kg 参考流 | 票据、校准、去向记录 |
+| `cp_conversion_water` | `tobacco_conversion` | 输入水 | 仪表/批次 | 表起止读数、批次加水、用途 | 校准水表和批次记录。直接用水求和；卫生清洗水保留在废水原始记录 | m3 | 每日或每批 | 与生产相同期间 | 全部转化用水点 | 每 1 kg 参考流 | 仪表校准、批次表 |
+| `cp_conversion_steam` | `tobacco_conversion` | 输入蒸汽 | 仪表 | 质量、压力、温度、品质 | 蒸汽表或核验工程平衡。仅汇总交付蒸汽 | kg | 每小时/每日 | 与生产相同期间 | 转化交付边界 | 每 1 kg 参考流 | 校准和平衡 |
+| `cp_conversion_heat` | `tobacco_conversion` | 输入外购热水 | 仪表 | 质量流量、进出口温度、时间 | 热量表。积分交付能量；不与蒸汽聚合 | MJ | 每小时/每日 | 与生产相同期间 | 转化交付边界 | 每 1 kg 参考流 | 校准和热平衡 |
+| `cp_conversion_electricity` | `tobacco_conversion` | 输入电力 | 仪表 | 表起止读数、停机、生产线产出 | 收入级分表。汇总实测用电；共享负荷按第 7 节 | kWh | 每日/每月 | 与生产相同期间 | 转化设备 | 每 1 kg 参考流 | 电表证书和生产日志 |
+| `cp_conversion_ingredients` | `tobacco_conversion` | 配料输入 | 配方 | 配料身份、批号、领用、退料、库存变动 | 批次领用和库存平衡。每种化学品或提取物分别求和 | kg | 每批 | 与生产相同期间 | 配方和回加点 | 每 1 kg 参考流 | 配方、领料单、库存协调 |
+| `cp_conversion_refrigerants` | `tobacco_conversion` | 制冷剂输入和排放 | 质量平衡 | 制冷剂身份、采购、库存、回收、充注、事件损失 | 年度制冷剂平衡和泄漏日志。每种制冷剂分别计算；共享系统按实测冷量分配 | kg | 每次事件；年度结算 | 与生产相同期间 | 服务前景的系统 | 每 1 kg 参考流 | 发票、维护日志、库存、分配记录 |
+| `cp_conversion_outputs` | `tobacco_conversion` | 产品产出 | 转移称重 | 质量、含水率、路线、批次 | 校准转移秤和含水率测试。销售态求和并保留干物质换算 | kg | 每批 | 与生产相同期间 | 转化出口 | 每 1 kg 参考流 | 校准和实验室结果 |
+| `cp_conversion_waste` | `tobacco_conversion` | 固体废物 | 称重 | 原子废物、质量、含水率、去向、内部回收 | 容器秤和处置日志。扣除有记录内部转移；按去向求和 | kg | 每个容器 | 与生产相同期间 | 转化区域 | 每 1 kg 参考流 | 票据和协调 |
+| `cp_conversion_wastewater` | `tobacco_conversion` | 废水产出 | 仪表/采样 | 流、体积、采样点、去向、污染物结果 | 流量计和代表性采样。保留分流；仅聚合共用处理流 | m3 | 连续/每日；按许可或研究采样 | 与生产相同期间 | 各水力排放口 | 每 1 kg 参考流 | 校准、实验室报告、水量平衡 |
+| `cp_conversion_air` | `tobacco_conversion` | 空气排放 | 测量 | 源、流量、浓度、控制状态、小时 | 烟道测试或连续测量。控制后按具名污染物求和 | kg | 代表性工况测试 | 代表性运行状态 | 全部路线排气 | 每 1 kg 参考流 | 测试报告和控制日志 |
+| `cp_expansion_materials` | `expanded_tobacco` | 材料输入 | 仪表/称重 | 烟草质量/含水率、CO2 交付、回收、库存 | 校准秤和储罐平衡。烟草与 CO2 分开 | kg | 每批/每次交付 | 与膨胀相同期间 | 膨胀装置 | 每 1 kg 参考流 | 校准、储罐和批次日志 |
+| `cp_expansion_energy` | `expanded_tobacco` | 输入电力 | 仪表 | 表起止读数、设备小时 | 分表。仅汇总膨胀负荷 | kWh | 每日/每批 | 与膨胀相同期间 | 膨胀装置 | 每 1 kg 参考流 | 校准和运行日志 |
+| `cp_expansion_outputs` | `expanded_tobacco` | 产品和 CO2 排放 | 质量平衡 | 膨胀后质量/含水率、CO2 输入、回收、库存 | 秤加 CO2 质量平衡。产品和释放 CO2 分开报告 | kg | 每批；每月结算 | 与膨胀相同期间 | 膨胀装置 | 每 1 kg 参考流 | 校准和协调平衡 |
+| `cp_packing_product` | `packing` | 散装产品输入 | 转移称重 | 质量、含水率、批号 | 校准秤。按产品路线和含水率基准求和 | kg | 每批 | 与包装相同期间 | 包装入口 | 每 1 kg 参考流 | 校准和实验室结果 |
+| `cp_packing_components` | `packing` | 包装输入 | 物料清单 | 组分身份、单件质量、领用件数、退料、废料 | BOM 加领用和计数协调。每种材料组分分别计算 | kg | 每批；每月结算 | 与包装相同期间 | 全部包装线 | 每 1 kg 参考流 | 批准 BOM、单件质量检查、库存协调 |
+| `cp_packing_electricity` | `packing` | 输入电力 | 仪表 | 表起止读数、生产线产出、停机 | 分表或有记录设备小时分配。仅汇总包装负荷 | kWh | 每日/每月 | 与包装相同期间 | 包装线 | 每 1 kg 参考流 | 校准和分配工作簿 |
+| `cp_packing_waste` | `packing` | 废物产出 | 称重 | 废物身份、质量、去向、返工 | 校准容器秤。纸、铝、玻璃、LDPE 和不合格烟草分开 | kg | 每个容器 | 与包装相同期间 | 包装线 | 每 1 kg 参考流 | 票据和质量协调 |
+| `cp_boiler_inputs` | `onsite_steam_generation` | 燃料、给水、电力 | 仪表/库存 | 燃料量和低位热值、给水、电力、库存 | 校准仪表和储罐平衡。每种燃料分开；共享锅炉按实测输送蒸汽分配 | MJ、m3、kWh | 每日/每月 | 与蒸汽使用相同期间 | 服务前景的锅炉 | 每 1 kg 参考流 | 校准、发票、热值证书 |
+| `cp_boiler_outputs` | `onsite_steam_generation` | 蒸汽和排污 | 仪表 | 蒸汽质量/品质、排污体积 | 蒸汽表和水表。协调给水、蒸汽、冷凝水和排污 | kg、m3 | 每日 | 与蒸汽使用相同期间 | 交付和排放点 | 每 1 kg 参考流 | 校准和水量平衡 |
+| `cp_boiler_air` | `onsite_steam_generation` | 空气排放 | 测量/计算 | 污染物、烟气流量、浓度、燃料、碳/热值、控制状态 | 烟道监测或有记录燃料计算。每种污染物分别计算；按输送蒸汽分配 | kg | 代表性测试加期间计算 | 与蒸汽使用相同期间 | 服务前景的锅炉 | 每 1 kg 参考流 | 测试报告、因子来源、计算工作簿 |
+| `cp_treatment_inputs` | `onsite_wastewater_treatment` | 进水和电力 | 仪表/采样 | 进水体积/水质、电力、处理状态 | 流量计、采样和分表。共用处理优先按实测污染负荷分配，否则按流量并披露 | m3、kWh | 连续/每日 | 与排放相同期间 | 服务前景的处理厂 | 每 1 kg 参考流 | 校准、实验室和运行日志 |
+| `cp_treatment_outputs` | `onsite_wastewater_treatment` | 出水和污泥 | 仪表/采样/称重 | 出水体积/水质、污泥湿重、固含量、去向 | 仪表、实验室采样和秤。保留污染物结果及干/湿基；按去向汇总污泥 | m3、kg | 连续/每日；每次污泥外运 | 与排放相同期间 | 最终出水和污泥边界 | 每 1 kg 参考流 | 实验室报告、票据、水和固体平衡 |
 
 ### 计算规则
 
@@ -1049,6 +1079,7 @@ R-134a 系统服务于前景时，单独报告 R-134a 向空气的损失。
 | `calc_refrigerant_loss` | 各制冷剂 | 损失 = 采购 + 期初库存 - 期末库存 - 有记录回收 - 净充注增加 | 制冷剂记录 | kg 物质排放至空气 |  |
 | `calc_expansion_co2_release` | CO2 膨胀 | 释放量 = 新鲜液态 CO2 输入 + 期初库存 - 期末库存 - 有记录回收 | CO2 储罐和回收记录 | kg CO2 排放至空气 | `us-epa-tobacco-processing-2006` |
 | `calc_steam_allocation` | 共用现场锅炉 | 分配锅炉交换 = 锅炉总交换 × 前景实测蒸汽 / 实测总输送蒸汽 | 锅炉记录；蒸汽表 | 分配后的交换 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

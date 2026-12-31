@@ -33,11 +33,11 @@ Machine knives and cutting blades, saw blades, razors and razor blades, spoons, 
 | How much | 1 kg of saleable product at the factory gate |
 | How well | Conforming to the declared product type, alloy, hardness or heat-treatment state, dimensions, edge geometry, sharpness test, surface finish, assembly configuration, and defect acceptance criteria |
 | How long or cycle | One factory-gate product delivery; service life is reported as a qualifier when the dataset is used for functional comparisons |
-| reference_flow_link | reference_product_output |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Knives (except for machines) and scissors, and blades therefor `b0a74999-fb7f-40ee-9dbe-41016e49a00e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record one declared stainless-steel grade only when stainless sheet or strip is 
 - Amount rule: Weighed received stainless blade stock consumed by accepted and rejected blanks, net of documented returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_and_blanking_records`
@@ -119,7 +119,7 @@ Record one declared carbon-steel grade only when carbon-steel sheet or strip is 
 - Amount rule: Weighed received carbon-steel blade stock consumed by accepted and rejected blanks, net of documented returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_and_blanking_records`
@@ -129,13 +129,15 @@ Record one declared carbon-steel grade only when carbon-steel sheet or strip is 
 
 Record electricity metered or defensibly allocated to stock preparation, stamping, cutting, trimming, and route-specific forging equipment.
 
+Source basis — per kg accepted blank leaving the process.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for the process, converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted blank leaving the process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_and_blanking_records`
 - Sources:
@@ -144,13 +146,15 @@ Record electricity metered or defensibly allocated to stock preparation, stampin
 
 Record oxygen only when it crosses the boundary as purchased industrial oxygen for laser or thermal cutting; exclude compressed air and oxygen not consumed by the declared route.
 
+Source basis — per kg accepted blank leaving the process.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or supplier-recorded industrial oxygen used for accepted and rejected blanks
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg accepted blank leaving the process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_and_blanking_records`
 - Sources:
@@ -163,13 +167,15 @@ Record oxygen only when it crosses the boundary as purchased industrial oxygen f
 
 Record segregated steel skeletons, trim, offcuts, and rejected blanks that leave foreground control as scrap; declare alloy grade and destination.
 
+Source basis — per kg accepted blank leaving the process.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed steel scrap leaving the process, net of documented internal remelting or direct reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted blank leaving the process
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stock_and_blanking_records`
 - Sources:
@@ -184,13 +190,15 @@ Record segregated steel skeletons, trim, offcuts, and rejected blanks that leave
 
 Record natural gas only for a gas-fired furnace or directly fired auxiliary equipment within the foreground heat-treatment process.
 
+Source basis — per kg heat-treated blank.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered gas volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated blank
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: `eu-jrc-sf-bref`
@@ -199,13 +207,15 @@ Record natural gas only for a gas-fired furnace or directly fired auxiliary equi
 
 Record electricity for electric furnaces, controls, circulation, and directly attributable heat-treatment auxiliaries. This row may coexist with gas when both are consumed.
 
+Source basis — per kg heat-treated blank.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated blank
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources: `eu-jrc-sf-bref`
@@ -218,13 +228,15 @@ Record electricity for electric furnaces, controls, circulation, and directly at
 
 Record only direct fossil CO2 from foreground natural-gas combustion. Do not copy upstream electricity emissions into this row.
 
+Source basis — per kg heat-treated blank.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Directly measured emission or calculated from collected fuel quantity, supplier composition or site carbon content, and documented oxidation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg heat-treated blank
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_treatment_records`
 - Sources:
@@ -239,13 +251,15 @@ Record only direct fossil CO2 from foreground natural-gas combustion. Do not cop
 
 Record purchased white fused alumina consumed as grinding or polishing abrasive; declare grit, bond or carrier, and whether recovered media re-enters the process.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: White Fused Alumina `429f2b7f-592a-434c-92e2-43a6b4859300`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased abrasive issued to the process minus measured unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -254,13 +268,15 @@ Record purchased white fused alumina consumed as grinding or polishing abrasive;
 
 Record electricity for grinding, sharpening, polishing, dust collection, wet-process circulation, and directly attributable cleaning equipment.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered process electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -269,13 +285,15 @@ Record electricity for grinding, sharpening, polishing, dust collection, wet-pro
 
 Record water supplied for wet grinding, aqueous cleaning, and rinsing only when those operations occur; do not include once-through cooling water in this row.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered water entering wet finishing, cleaning, and rinse stages, with reused internal water counted once at boundary entry
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -284,13 +302,15 @@ Record water supplied for wet grinding, aqueous cleaning, and rinsing only when 
 
 Record dry sodium-hydroxide mass only when an alkaline cleaning bath containing sodium hydroxide is used.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Delivered solution mass multiplied by recorded sodium-hydroxide mass fraction, less documented unused return
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -303,13 +323,15 @@ Record dry sodium-hydroxide mass only when an alkaline cleaning bath containing 
 
 Record captured dry dust containing steel removed during grinding and sharpening. Keep this separate from fugitive particulate emissions and spent abrasive.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Steel-bearing grinding dust
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed captured dust leaving foreground control, corrected only by a documented moisture measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -318,13 +340,15 @@ Record captured dry dust containing steel removed during grinding and sharpening
 
 Record spent aluminium-oxide grinding or polishing media that leaves foreground control; do not combine it with captured steel dust.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Spent aluminium-oxide abrasive
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent aluminium-oxide abrasive leaving the process, net of measured internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -333,13 +357,15 @@ Record spent aluminium-oxide grinding or polishing media that leaves foreground 
 
 Record wastewater discharged from wet grinding, cleaning, or rinsing as one aqueous waste flow, with flow quantity and composition retained in the foreground record.
 
+Source basis — per kg finished blade component.
+
 - Selected flow: Metal-finishing rinse wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered discharge mass or volume converted using measured density; subtract only documented water internally reused before the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg finished blade component
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
 - Sources: `us-epa-metal-finishing-1992`
@@ -354,13 +380,15 @@ Record wastewater discharged from wet grinding, cleaning, or rinsing as one aque
 
 Record polypropylene granulate only when it is molded into a handle within the foreground. Purchased finished handles require their own concrete product row in the resulting data package and are not represented by this resin row.
 
+Source basis — per kg assembled product.
+
 - Selected flow: polypropylene granulate (PP) `4f19f11d-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed granulate issued to handle molding minus measured clean regrind returned internally
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg assembled product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_records`
 - Sources:
@@ -380,7 +408,7 @@ Record corrugated board boxes only when they accompany the product across the fa
 - Amount rule: Weighed boxes consumed for the declared reference-product shipments, net of unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -396,12 +424,14 @@ Record corrugated board boxes only when they accompany the product across the fa
 
 Record only accepted saleable product at factory gate. Rejected products remain in the process records and their material destinations are reported separately.
 
+Output measurement — Net measured mass of accepted saleable products, excluding packaging.
+
 - Selected flow: Knives (except for machines) and scissors, and blades therefor `b0a74999-fb7f-40ee-9dbe-41016e49a00e`
 - Flow property / unit: Mass / kg
-- Amount rule: Net measured mass of accepted saleable products, excluding packaging
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release_records`
@@ -422,11 +452,11 @@ Record only accepted saleable product at factory gate. Rejected products remain 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_stock_and_blanking_records` | `stock_preparation_and_blanking` | Blade stock, electricity, oxygen, and steel scrap | Weigh tickets, stock issue/return records, meters, supplier invoices, and scrap dispatch records | alloy grade; stock form; opening stock; receipts; issues; returns; accepted blank mass; rejected blank mass; electricity kWh; oxygen m3 and reference conditions; scrap mass and destination | Reconcile stock ledger and calibrated meters to batch and accepted blank output | kg; kWh; m3 | Per batch with monthly reconciliation | At least one representative reporting year or the declared production campaign | All foreground blank-forming equipment and attributable auxiliaries | Sum external inputs and outputs, remove internal returns, convert electricity to MJ, and normalize to accepted blank mass | Calibration records; stock reconciliation; supplier documents; scrap receipts; batch traceability |
-| `cp_heat_treatment_records` | `heat_treatment` | Furnace energy and direct fossil CO2 | Gas and electricity meters, furnace logs, batch records, and fuel composition records | batch mass; alloy; treatment schedule; furnace id; gas volume and reference conditions; electricity kWh; fuel carbon content or supplier composition; oxidation basis | Read dedicated meters or allocate shared meters by documented furnace occupancy and load | kg; m3; kWh; kg CO2 | Per furnace batch with monthly meter reconciliation | At least one representative reporting year or the declared campaign | All foreground heat-treatment furnaces and directly attributable auxiliaries | Convert electricity to MJ; normalize fuel and energy to heat-treated mass; calculate CO2 only with documented collected factors | Meter calibration; furnace logs; supplier fuel specification; allocation worksheet |
-| `cp_finishing_records` | `grinding_polishing_and_cleaning` | Abrasive, electricity, water, sodium hydroxide, dust, spent abrasive, and wastewater | Material issue records, electricity and water meters, bath make-up logs, waste weights, and discharge meters | abrasive issued and returned; electricity kWh; water input; sodium-hydroxide solution mass and concentration; dust mass and moisture; spent abrasive mass; wastewater volume, density, and composition | Reconcile material issues, meters, bath logs, and dispatched waste to finished blade mass | kg; kWh; m3 | Per batch for materials and wastes; continuous or shift readings for meters; monthly reconciliation | At least one representative reporting year or the declared campaign | All foreground grinding, polishing, cleaning, rinse, and collection equipment | Count boundary entries once, subtract documented internal reuse, convert units, and normalize to finished blade mass | Meter calibration; bath analysis; waste manifests; laboratory results; mass-balance check |
-| `cp_assembly_records` | `handle_and_pivot_assembly` | Polypropylene handle resin | Material issue/return records and production batch records | resin grade; additives; recycled content; issued mass; clean regrind return; reject mass; assembled product mass | Weigh resin issued and internal clean return by product batch | kg | Per batch with monthly stock reconciliation | At least one representative reporting year or the declared campaign | Foreground handle molding and assembly | Net external resin input normalized to accepted assembled product mass | Scale calibration; resin lot traceability; stock reconciliation |
-| `cp_packaging_records` | `packaging` | Corrugated board box | Packaging purchase, stock issue, return, and shipment records | box specification; board grade; recycled content; opening stock; receipts; issues; unused returns; shipment product mass | Reconcile packaging stock to shipments of the declared product | kg | Per shipment with monthly reconciliation | At least one representative reporting year or the declared campaign | Packaging supplied across the factory gate | Net box mass normalized to unpackaged accepted product mass | Supplier specification; stock reconciliation; shipment records |
+| `cp_stock_and_blanking_records` | `stock_preparation_and_blanking` | Blade stock, electricity, oxygen, and steel scrap | Weigh tickets, stock issue/return records, meters, supplier invoices, and scrap dispatch records | alloy grade; stock form; opening stock; receipts; issues; returns; accepted blank mass; rejected blank mass; electricity kWh; oxygen m3 and reference conditions; scrap mass and destination | Reconcile stock ledger and calibrated meters to batch and accepted blank output. Sum external inputs and outputs, remove internal returns, convert electricity to MJ, and normalize to accepted blank mass | kg; kWh; m3 | Per batch with monthly reconciliation | At least one representative reporting year or the declared production campaign | All foreground blank-forming equipment and attributable auxiliaries | per 1 kg reference flow | Calibration records; stock reconciliation; supplier documents; scrap receipts; batch traceability |
+| `cp_heat_treatment_records` | `heat_treatment` | Furnace energy and direct fossil CO2 | Gas and electricity meters, furnace logs, batch records, and fuel composition records | batch mass; alloy; treatment schedule; furnace id; gas volume and reference conditions; electricity kWh; fuel carbon content or supplier composition; oxidation basis | Read dedicated meters or allocate shared meters by documented furnace occupancy and load. Convert electricity to MJ; normalize fuel and energy to heat-treated mass; calculate CO2 only with documented collected factors | kg; m3; kWh; kg CO2 | Per furnace batch with monthly meter reconciliation | At least one representative reporting year or the declared campaign | All foreground heat-treatment furnaces and directly attributable auxiliaries | per 1 kg reference flow | Meter calibration; furnace logs; supplier fuel specification; allocation worksheet |
+| `cp_finishing_records` | `grinding_polishing_and_cleaning` | Abrasive, electricity, water, sodium hydroxide, dust, spent abrasive, and wastewater | Material issue records, electricity and water meters, bath make-up logs, waste weights, and discharge meters | abrasive issued and returned; electricity kWh; water input; sodium-hydroxide solution mass and concentration; dust mass and moisture; spent abrasive mass; wastewater volume, density, and composition | Reconcile material issues, meters, bath logs, and dispatched waste to finished blade mass. Count boundary entries once, subtract documented internal reuse, convert units, and normalize to finished blade mass | kg; kWh; m3 | Per batch for materials and wastes; continuous or shift readings for meters; monthly reconciliation | At least one representative reporting year or the declared campaign | All foreground grinding, polishing, cleaning, rinse, and collection equipment | per 1 kg reference flow | Meter calibration; bath analysis; waste manifests; laboratory results; mass-balance check |
+| `cp_assembly_records` | `handle_and_pivot_assembly` | Polypropylene handle resin | Material issue/return records and production batch records | resin grade; additives; recycled content; issued mass; clean regrind return; reject mass; assembled product mass | Weigh resin issued and internal clean return by product batch. Net external resin input normalized to accepted assembled product mass | kg | Per batch with monthly stock reconciliation | At least one representative reporting year or the declared campaign | Foreground handle molding and assembly | per 1 kg reference flow | Scale calibration; resin lot traceability; stock reconciliation |
+| `cp_packaging_records` | `packaging` | Corrugated board box | Packaging purchase, stock issue, return, and shipment records | box specification; board grade; recycled content; opening stock; receipts; issues; unused returns; shipment product mass | Reconcile packaging stock to shipments of the declared product. Net box mass normalized to unpackaged accepted product mass | kg | Per shipment with monthly reconciliation | At least one representative reporting year or the declared campaign | Packaging supplied across the factory gate | per 1 kg reference flow | Supplier specification; stock reconciliation; shipment records |
 | `cp_release_records` | `final_inspection_and_release` | Accepted reference product | Calibrated scales, item counts, inspection logs, and release records | product form; product code; item count; net product mass; sample mean item mass if used; alloy; hardness result; edge test; dimensions; finish; packaging mass; accepted and rejected quantities | Weigh accepted product net of packaging and link results to inspection acceptance | kg; item | Per released batch | At least one representative reporting year or the declared campaign | All declared products released from the reporting facility | Sum accepted net product mass and normalize every inventory exchange to 1 kg | Scale calibration; inspection method; batch release approval; count-to-mass sampling record |
 
 ### Calculation Rules
@@ -439,6 +469,7 @@ Record only accepted saleable product at factory gate. Rejected products remain 
 | `calc_sodium_hydroxide_dry_mass` | Sodium-hydroxide row | Dry sodium-hydroxide mass = delivered solution mass multiplied by measured or supplier-declared sodium-hydroxide mass fraction. | Solution mass; sodium-hydroxide mass fraction | kg sodium hydroxide | `us-epa-metal-finishing-1992` |
 | `calc_direct_fossil_co2` | Direct fossil carbon dioxide | Calculate only when direct measurement is unavailable: fossil CO2 = collected fuel quantity multiplied by documented site or supplier carbon content and oxidation term, with all unit conversions retained. | Natural-gas quantity; reference conditions; supplier composition or site carbon content; oxidation record | kg direct fossil CO2 |  |
 | `calc_steel_mass_balance` | Blade-stock transformation | On a consistent dry-metal basis, reconcile external steel input with accepted product metal, steel scrap, captured steel-bearing dust, rejected work in progress, and stock change; investigate rather than force-close unexplained differences. | Steel inputs; product metal mass; steel scrap; captured dust; rejected work in progress; stock change | Steel mass-balance residual | `us-epa-metal-finishing-1992` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

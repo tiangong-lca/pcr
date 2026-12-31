@@ -33,11 +33,11 @@ The representative route is a wool-pile carpet with cotton warp and weft, produc
 | How much | 1 kg net dry mass of accepted carpet, excluding transport pallet and reusable transport equipment but including non-reusable sales packaging when supplied |
 | How well | Conforms to the declared fibre composition, knot type, knot density, dimensions, pile height, colour/design, finishing route, moisture condition, and quality acceptance criteria |
 | How long or cycle | Production through the manufacturing plant gate; service life is declared separately and is not assumed by this mass-based production reference |
-| reference_flow_link | Output row `knotted_carpet_output` |
+| reference_flow_link | `knotted_carpet_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Carpets and other textile floor coverings, knotted `a718c51e-66e1-40e5-bd73-00cb16f1b722` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The representative route is a wool-pile carpet with cotton warp and weft, produc
 | Required qualifiers | fibre composition by mass; pile-yarn material and dyed state; warp and weft material; knot type; knot density; dimensions; pile height; finishing and washing route; dry-mass/moisture basis; packaging inclusion; production geography and period |
 
 When constructing a foreground data package, every required qualifier shall be recorded in dataset metadata, the product description, the reference-flow comment, or an equivalent field. A missing qualifier makes the reference-flow definition incomplete.
+
+Product and gate — Output row `knotted_carpet_output`
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Wool yarn issued to the loom for the knotted pile crosses the process boundary a
 - Amount rule: issued mass minus identified unused yarn returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_records`
@@ -114,7 +116,7 @@ Cotton yarn tensioned longitudinally on the loom is recorded separately because 
 - Amount rule: issued warp-yarn mass minus identified unused warp yarn returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_records`
@@ -129,7 +131,7 @@ Cotton yarn inserted between knot rows is recorded separately as the structural 
 - Amount rule: issued weft-yarn mass minus identified unused weft yarn returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_records`
@@ -144,7 +146,7 @@ Cotton yarn used to bind and strengthen carpet sides is a distinct physical issu
 - Amount rule: issued side-binding yarn mass minus identified unused yarn returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_yarn_material_records`
@@ -159,7 +161,7 @@ Supplied water used for raw washing and final washing of the carpet is recorded 
 - Amount rule: measured supplied process-water mass attributable to carpet washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -174,7 +176,7 @@ The actual supplied nonionic detergent formulation used to wash the carpet is on
 - Amount rule: weighed or invoiced detergent mass issued to carpet-washing batches
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_washing_chemical_records`
@@ -189,7 +191,7 @@ Purchased low-voltage alternating current used by loom auxiliaries, washing, she
 - Amount rule: metered electricity for included processes, with documented causal allocation for shared meters
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -204,7 +206,7 @@ Non-reusable low-density polyethylene stretch film remaining with the packed car
 - Amount rule: net film mass incorporated into accepted packed product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -222,12 +224,14 @@ Non-reusable low-density polyethylene stretch film remaining with the packed car
 
 The accepted finished carpet is the quantitative reference output after washing, drying, stretching, clipping, inspection, and packing. Record gross and excluded packaging masses so the net dry carpet basis is auditable.
 
+Output measurement — measured accepted net dry carpet mass; normalize the data package to 1 kg.
+
 - Selected flow: Carpets and other textile floor coverings, knotted `a718c51e-66e1-40e5-bd73-00cb16f1b722`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted net dry carpet mass; normalize the data package to 1 kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_acceptance_records`
@@ -244,7 +248,7 @@ Wool pile yarn cut away during knotting, shearing, embossing when applicable, an
 - Amount rule: weighed collected wool pile trimmings by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -259,7 +263,7 @@ Cotton warp, weft, fringe, and side-binding offcuts collected during loom releas
 - Amount rule: weighed collected cotton yarn offcuts by batch and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_solid_waste_records`
@@ -274,7 +278,7 @@ Wastewater leaving raw or final carpet washing for onsite or offsite treatment i
 - Amount rule: measured wastewater mass or documented density conversion from metered discharge volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished knotted carpet
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater_records`
@@ -293,16 +297,18 @@ Wastewater leaving raw or final carpet washing for onsite or offsite treatment i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_yarn_material_records` | `integrated_knotted_carpet_manufacturing` | pile, warp, weft, and binding yarn inputs | stock issue/return and batch bill of materials | product_id; supplier; lot; fibre_content; dyed_state; yarn_count_ply; role; issued_mass; returned_mass; batch_id | calibrated scale plus controlled stock issue and return records | kg | each issue and return | all conforming batches in the reporting period | each manufacturing site | sum issued minus returned mass by identity and role, then divide by accepted output mass | scale calibration; signed stock record; supplier specification; batch reconciliation |
-| `cp_water_wastewater_records` | `integrated_knotted_carpet_manufacturing` | process water input and carpet-washing wastewater output | meter and discharge record | meter_id; timestamp; batch_id; supplied_water; wastewater_volume_or_mass; temperature; density_method; destination; pH; COD_or_TOC; TSS; relevant_chemistry_parameters | calibrated water/discharge meters and representative sampling under the applicable monitoring plan | kg; m3; parameter-specific units | each batch or continuous meter total; parameters at applicable monitoring frequency | all washing operations in the reporting period | each manufacturing site and washing line | reconcile opening/closing meter totals and allocate only with documented causal evidence | meter calibration; laboratory method; sample chain of custody; discharge log |
-| `cp_washing_chemical_records` | `integrated_knotted_carpet_manufacturing` | nonionic carpet-washing detergent | formulation issue record | supplier_product; formulation_id; lot; active_content; issued_mass; returned_mass; batch_id | calibrated scale or controlled dispensing system plus supplier specification | kg | each batch | all washing batches in the reporting period | each washing location | sum net issued mass by exact formulation and divide by accepted output mass | scale/dispenser calibration; supplier SDS or specification; issue/return record |
-| `cp_energy_records` | `integrated_knotted_carpet_manufacturing` | low-voltage alternating current | meter and operating record | meter_id; voltage_level; opening_reading; closing_reading; timestamp; process_step; machine_hours; batch_id | calibrated submeter; shared meter requires documented causal allocation | kWh | continuous or each reporting interval | representative full reporting period including seasonal drying conditions | each manufacturing site | sum included-process electricity and divide by accepted output mass | meter calibration; invoices; operating logs; allocation worksheet |
-| `cp_packaging_records` | `integrated_knotted_carpet_manufacturing` | LDPE sales-packaging film | packaging issue and product specification | material_grade; supplier; recycled_content; thickness; issued_mass; returned_mass; product_batch | calibrated scale and controlled packaging issue/return record | kg | each packaging batch | all accepted product in the reporting period | each packing location | net incorporated non-reusable film divided by accepted output mass | scale calibration; supplier specification; packaging reconciliation |
-| `cp_solid_waste_records` | `integrated_knotted_carpet_manufacturing` | wool trimmings and cotton offcuts | segregated waste weighing and transfer record | waste_identity; fibre_content; source_step; batch_id; gross_mass; tare_mass; destination; recovery_or_disposal_route | segregated containers, calibrated scale, and matched transfer note | kg | each container or transfer | all conforming production in the reporting period | each manufacturing site and destination | sum net mass by exact waste identity and destination, then divide by accepted output mass | scale calibration; container log; transfer note; treatment confirmation |
+| `cp_yarn_material_records` | `integrated_knotted_carpet_manufacturing` | pile, warp, weft, and binding yarn inputs | stock issue/return and batch bill of materials | product_id; supplier; lot; fibre_content; dyed_state; yarn_count_ply; role; issued_mass; returned_mass; batch_id | calibrated scale plus controlled stock issue and return records. sum issued minus returned mass by identity and role, then divide by accepted output mass | kg | each issue and return | all conforming batches in the reporting period | each manufacturing site | per 1 kg reference flow | scale calibration; signed stock record; supplier specification; batch reconciliation |
+| `cp_water_wastewater_records` | `integrated_knotted_carpet_manufacturing` | process water input and carpet-washing wastewater output | meter and discharge record | meter_id; timestamp; batch_id; supplied_water; wastewater_volume_or_mass; temperature; density_method; destination; pH; COD_or_TOC; TSS; relevant_chemistry_parameters | calibrated water/discharge meters and representative sampling under the applicable monitoring plan. reconcile opening/closing meter totals and allocate only with documented causal evidence | kg; m3; parameter-specific units | each batch or continuous meter total; parameters at applicable monitoring frequency | all washing operations in the reporting period | each manufacturing site and washing line | per 1 kg reference flow | meter calibration; laboratory method; sample chain of custody; discharge log |
+| `cp_washing_chemical_records` | `integrated_knotted_carpet_manufacturing` | nonionic carpet-washing detergent | formulation issue record | supplier_product; formulation_id; lot; active_content; issued_mass; returned_mass; batch_id | calibrated scale or controlled dispensing system plus supplier specification. sum net issued mass by exact formulation and divide by accepted output mass | kg | each batch | all washing batches in the reporting period | each washing location | per 1 kg reference flow | scale/dispenser calibration; supplier SDS or specification; issue/return record |
+| `cp_energy_records` | `integrated_knotted_carpet_manufacturing` | low-voltage alternating current | meter and operating record | meter_id; voltage_level; opening_reading; closing_reading; timestamp; process_step; machine_hours; batch_id | calibrated submeter; shared meter requires documented causal allocation. sum included-process electricity and divide by accepted output mass | kWh | continuous or each reporting interval | representative full reporting period including seasonal drying conditions | each manufacturing site | per 1 kg reference flow | meter calibration; invoices; operating logs; allocation worksheet |
+| `cp_packaging_records` | `integrated_knotted_carpet_manufacturing` | LDPE sales-packaging film | packaging issue and product specification | material_grade; supplier; recycled_content; thickness; issued_mass; returned_mass; product_batch | calibrated scale and controlled packaging issue/return record. net incorporated non-reusable film divided by accepted output mass | kg | each packaging batch | all accepted product in the reporting period | each packing location | per 1 kg reference flow | scale calibration; supplier specification; packaging reconciliation |
+| `cp_solid_waste_records` | `integrated_knotted_carpet_manufacturing` | wool trimmings and cotton offcuts | segregated waste weighing and transfer record | waste_identity; fibre_content; source_step; batch_id; gross_mass; tare_mass; destination; recovery_or_disposal_route | segregated containers, calibrated scale, and matched transfer note. sum net mass by exact waste identity and destination, then divide by accepted output mass | kg | each container or transfer | all conforming production in the reporting period | each manufacturing site and destination | per 1 kg reference flow | scale calibration; container log; transfer note; treatment confirmation |
 | `cp_product_acceptance_records` | `integrated_knotted_carpet_manufacturing` | accepted finished knotted carpet output | final inspection and weighing record | product_id; batch_id; fibre_composition; knot_type; knot_density; dimensions; pile_height; finishing_route; moisture_condition; net_carpet_mass; packaging_mass; acceptance_status | calibrated scale plus documented final inspection | kg | each finished carpet | all accepted carpets in the reporting period | each manufacturing site | sum accepted net dry carpet mass; rejected product remains a separate disposition | scale calibration; inspection record; product specification; rejection log |
 
 ### Calculation Rules

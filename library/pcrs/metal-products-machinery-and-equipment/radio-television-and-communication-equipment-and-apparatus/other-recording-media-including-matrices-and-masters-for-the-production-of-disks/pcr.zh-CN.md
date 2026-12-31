@@ -36,7 +36,7 @@ sync_with: pcr.en-US.md
 | How much | 声明单位：同一设计的合格盘坯净质量 1 kg；披露对应盘坯数量及可用记录表面积 |
 | How well | 符合采购方书面规定的尺寸、平整度、表面完整性、附着力和刻录适配性要求；出厂时不含已录制信息 |
 | How long or cycle | 一个生产批次至出厂；披露供应商贮存条件和保质期依据，不假定录音寿命或复制次数 |
-| reference_flow_link | `reference_blank` 是 `inspection_pack` 唯一定量参考输出，不含包装质量 |
+| reference_flow_link | `reference_blank` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -48,6 +48,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 未录制状态；母版坯用途；基材材质和合金；涂料配方标识及固含量；盘坯直径和厚度；涂布面数；可用记录面积；单片净质量；合格数量；表面和刻录验收规格；贮存要求；制造地域及技术；报告期；供应商交付起始状态；纳入的包装；前景及上游边界 |
 
 前景数据包必须记录这些限定信息。按质量声明单位不表示不同盘坯设计在等质量下具有等效记录功能。下游录音时长和复制产率需要独立的功能单位建模。
+
+产品及交付条件　`reference_blank` 是 `inspection_pack` 唯一定量参考输出，不含包装质量
 
 ## 4. 计量与单位规则
 
@@ -104,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：基材领用净质量扣除退回量，包括最终不合格盘所耗基材，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_materials`
@@ -119,7 +121,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除库存变化及退回量的液体漆料净消耗除以 M_accept；另行保留干固体质量。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_materials`
@@ -134,7 +136,7 @@ inclusion_condition：现场实施水洗基材、漂洗或稀释。仅计供应�
 - 数量规则：供应水计量质量除以 M_accept；从体积换算时采用实测密度。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_utilities`
@@ -149,7 +151,7 @@ inclusion_condition：使用有记录的 NaOH 基材清洗槽。分别记录含�
 - 数量规则：NaOH 溶液领用量乘实测 NaOH 质量分数，扣除退回量后除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_materials`
@@ -164,7 +166,7 @@ inclusion_condition：使用有记录的 NaOH 基材清洗槽。分别记录含�
 - 数量规则：可归属的实测 kWh 乘以 3.6，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_utilities`
@@ -179,7 +181,7 @@ inclusion_condition：单独加入丙酮作为稀释剂或清洗溶剂。供应�
 - 数量规则：按库存变化修正的单独加入丙酮溶剂净质量除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
@@ -198,7 +200,7 @@ inclusion_condition：单独加入丙酮作为稀释剂或清洗溶剂。供应�
 - 数量规则：干燥转移质量除以 M_accept；按有记录的库存变化与 coated_blank_in 核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_materials`
@@ -215,7 +217,7 @@ inclusion_condition：使用后的 NaOH 基材清洗液离开过程。记录湿�
 - 数量规则：经贮存变化修正的外运废液湿质量除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_wastes`
@@ -230,7 +232,7 @@ inclusion_condition：使用后的 NaOH 基材清洗液离开过程。记录湿�
 - 数量规则：实测外运液态废漆料质量除以 M_accept；其中溶剂含量同时进入物种平衡。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_coating_wastes`
@@ -247,7 +249,7 @@ inclusion_condition：涂布、干燥或清洗中含有并释放丙酮。记录�
 - 数量规则：实测或经核对的物种平衡丙酮释放量除以 M_accept；记录方法及不确定性。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
@@ -268,7 +270,7 @@ inclusion_condition：涂布、干燥或清洗中含有并释放丙酮。记录�
 - 数量规则：接收的干盘坯质量除以 M_accept；与 coated_blank_out 核对。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -283,7 +285,7 @@ inclusion_condition：交付时使用纸套。声明纸张等级、涂层和纸�
 - 数量规则：纸套领用质量扣除未用退回量，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -298,7 +300,7 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 - 数量规则：纸箱消耗净质量除以 M_accept；共用纸箱采用有记录的发运分配。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -313,7 +315,7 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 - 数量规则：可归属的实测 kWh 乘以 3.6，再除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_pack_energy`
@@ -327,12 +329,14 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 
 唯一合格参考输出，不含包装、不合格品及含已录制信息的盘坯。保留验收证据及该批次质量与数量换算。
 
+产出计量　每声明单位 M_accept / M_accept = 1 kg；M_accept 必须为正实测值。
+
 - 选定流：未录制铝基硝化纤维素漆层空白录音盘
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg；质量 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：每声明单位 M_accept / M_accept = 1 kg；M_accept 必须为正实测值。
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`；质量 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -349,7 +353,7 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 - 数量规则：送往处理的实测不合格复合盘质量除以 M_accept。
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格未录制盘坯净产出，不含包装
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_dispatch`
@@ -365,16 +369,18 @@ inclusion_condition：出厂盘坯使用瓦楞纸箱防护。记录纸板等级�
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_coating_materials` | blank_coating | 基材、漆料和碱投入；涂漆盘坯转移 | 称量和库存记录 | lot_id; supplier; substrate_alloy; received_mass; opening_stock; closing_stock; issued_mass; returned_mass; formulation_id; solids_fraction; NaOH_fraction; transfer_mass | 校准称量、库存核对、供应商规格及含量测定 | kg；质量分数 | 每批次及库存结算时 | 声明的连续报告期内全部批次，包括开机和返工 | 指定涂布场址及外包交接 | 净消耗及转移分别求和，再除以合格干产出质量 | 秤校准；发票；配方及含量记录；关联批次单 |
-| `cp_coating_utilities` | blank_coating | 水与电力 | 仪表记录 | meter_id; timestamps; opening_reading; closing_reading; process_assignment; shared_driver; water_density; water_temperature | 仪表读数差；共享时采用书面说明的物理分配 | kg; m3; kWh | 每班次或计量生产周期 | 与生产同期，包括实际涂布时间以外的干燥和通风 | 涂布、准备及可归属辅助设备 | 仪表净差仅分配一次；按密度换算水量并准确换算能量；按合格产出归一化 | 校准；计量布置图；账单；驱动量核对 |
-| `cp_solvent_balance` | blank_coating | 丙酮供应及空气释放 | 组成、测试和平衡记录 | species; formulation_mass; solvent_fraction; added_solvent_mass; inventory_change; residual_in_product; waste_solvent_mass; recovered_export; destruction_mass; stack_mass; fugitive_mass | 供应商组成结合场址含量测定、库存平衡及有代表性的有组织和无组织排放测量；记录治理设施运行 | kg/物种 | 每种配方及生产周期；配方或治理变更后 | 相同完整生产报告期 | 整个涂布和清洗溶剂系统，包括干燥和现场回收 | 按物种核对投入与空气释放、产品残留、废物、外运回收物、销毁量及库存增量；内部回收复用相互抵消 | 组成证明；测试方法；采样覆盖；残留和回收记录；平衡不确定性 |
-| `cp_coating_wastes` | blank_coating | 碱性清洗废液与液态废漆料 | 废物交接记录 | stream_id; batch; wet_mass; water_fraction; solvent_fraction; pH; destination; carrier; transfer_date | 每次交接分别称量；采样测定物流组成；核实处理接收方 | kg；质量分数；pH | 每次交接及代表性采样周期 | 生产期内全部交接及库存变化 | 涂布场址至指定处理交接点 | 按物流分别记录外运湿质量及组成，不得合并废漆料与清洗废液 | 地磅单；废物联单；分析结果；处理合同 |
-| `cp_dispatch` | inspection_pack | 涂漆盘坯转移、包装、合格品和不合格品 | 批次检验及出厂记录 | lot_id; incoming_blank_mass; accepted_count; unit_mass_samples; accepted_mass; reject_mass; stock_change; sleeve_mass; box_mass; surface_test; dimensions; cutting_test; unrecorded_check; storage_conditions | 校准称量及数量核对；按采购方要求检验；包装领退记录 | kg；片数；mm；m2 | 每批次；按书面验收计划抽测单片质量和质量指标 | 与涂布同期，包括不合格品及期初期末库存 | 指定检验和包装场址 | 核对转入量与合格产出、不合格品和库存；净包装消耗按合格产出归一化；不混合不兼容设计 | 测试记录；采样计划；秤校准证明；出厂单；包装规格 |
-| `cp_pack_energy` | inspection_pack | 检验及包装电力 | 仪表及设备记录 | meter_id; kWh; run_time; standby_time; allocation_driver; lot_id | 分表计量或与场址总表核对的有效设备测定 | kWh | 每批次或班次 | 与合格产出同期 | 检验和包装设备 | 仅归属一次，纳入实测待机，换算为 MJ 并归一化 | 校准；设备测定；场址核对 |
+| `cp_coating_materials` | blank_coating | 基材、漆料和碱投入；涂漆盘坯转移 | 称量和库存记录 | lot_id; supplier; substrate_alloy; received_mass; opening_stock; closing_stock; issued_mass; returned_mass; formulation_id; solids_fraction; NaOH_fraction; transfer_mass | 校准称量、库存核对、供应商规格及含量测定。净消耗及转移分别求和，再除以合格干产出质量 | kg；质量分数 | 每批次及库存结算时 | 声明的连续报告期内全部批次，包括开机和返工 | 指定涂布场址及外包交接 | 每 1 kg 参考流 | 秤校准；发票；配方及含量记录；关联批次单 |
+| `cp_coating_utilities` | blank_coating | 水与电力 | 仪表记录 | meter_id; timestamps; opening_reading; closing_reading; process_assignment; shared_driver; water_density; water_temperature | 仪表读数差；共享时采用书面说明的物理分配。仪表净差仅分配一次；按密度换算水量并准确换算能量；按合格产出归一化 | kg; m3; kWh | 每班次或计量生产周期 | 与生产同期，包括实际涂布时间以外的干燥和通风 | 涂布、准备及可归属辅助设备 | 每 1 kg 参考流 | 校准；计量布置图；账单；驱动量核对 |
+| `cp_solvent_balance` | blank_coating | 丙酮供应及空气释放 | 组成、测试和平衡记录 | species; formulation_mass; solvent_fraction; added_solvent_mass; inventory_change; residual_in_product; waste_solvent_mass; recovered_export; destruction_mass; stack_mass; fugitive_mass | 供应商组成结合场址含量测定、库存平衡及有代表性的有组织和无组织排放测量；记录治理设施运行。按物种核对投入与空气释放、产品残留、废物、外运回收物、销毁量及库存增量；内部回收复用相互抵消 | kg/物种 | 每种配方及生产周期；配方或治理变更后 | 相同完整生产报告期 | 整个涂布和清洗溶剂系统，包括干燥和现场回收 | 每 1 kg 参考流 | 组成证明；测试方法；采样覆盖；残留和回收记录；平衡不确定性 |
+| `cp_coating_wastes` | blank_coating | 碱性清洗废液与液态废漆料 | 废物交接记录 | stream_id; batch; wet_mass; water_fraction; solvent_fraction; pH; destination; carrier; transfer_date | 每次交接分别称量；采样测定物流组成；核实处理接收方。按物流分别记录外运湿质量及组成，不得合并废漆料与清洗废液 | kg；质量分数；pH | 每次交接及代表性采样周期 | 生产期内全部交接及库存变化 | 涂布场址至指定处理交接点 | 每 1 kg 参考流 | 地磅单；废物联单；分析结果；处理合同 |
+| `cp_dispatch` | inspection_pack | 涂漆盘坯转移、包装、合格品和不合格品 | 批次检验及出厂记录 | lot_id; incoming_blank_mass; accepted_count; unit_mass_samples; accepted_mass; reject_mass; stock_change; sleeve_mass; box_mass; surface_test; dimensions; cutting_test; unrecorded_check; storage_conditions | 校准称量及数量核对；按采购方要求检验；包装领退记录。核对转入量与合格产出、不合格品和库存；净包装消耗按合格产出归一化；不混合不兼容设计 | kg；片数；mm；m2 | 每批次；按书面验收计划抽测单片质量和质量指标 | 与涂布同期，包括不合格品及期初期末库存 | 指定检验和包装场址 | 每 1 kg 参考流 | 测试记录；采样计划；秤校准证明；出厂单；包装规格 |
+| `cp_pack_energy` | inspection_pack | 检验及包装电力 | 仪表及设备记录 | meter_id; kWh; run_time; standby_time; allocation_driver; lot_id | 分表计量或与场址总表核对的有效设备测定。仅归属一次，纳入实测待机，换算为 MJ 并归一化 | kWh | 每批次或班次 | 与合格产出同期 | 检验和包装设备 | 每 1 kg 参考流 | 校准；设备测定；场址核对 |
 
 ### 计算规则
 

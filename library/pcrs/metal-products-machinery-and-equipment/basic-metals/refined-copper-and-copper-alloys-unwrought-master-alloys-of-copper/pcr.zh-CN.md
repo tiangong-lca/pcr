@@ -27,7 +27,7 @@ sync_with: pcr.en-US.md
 | production_route | 路线特定：原生火法精炼、原生湿法回收、再生铜精炼、铜合金重熔和成分调整，或铜母合金生产 |
 | market_state | 下游半成品加工或制品制造之前，在生产设施门口交付的未锻轧精炼金属、合金或母合金 |
 
-## 3. 参照流
+## 3. 参考流
 
 | 字段 | 值 |
 | --- | --- |
@@ -35,18 +35,20 @@ sync_with: pcr.en-US.md
 | 多少 | 1,000 kg 产品净质量；包装单独记录，不计入 1,000 kg |
 | 多好 | 符合声明的化学成分、纯度或合金牌号、物理形态、验收规范以及水分或表面状态要求 |
 | 多久或周期 | 一个具有代表性的生产期，归一化至生产者出厂产量；数据包必须声明期间和产量加权方法 |
-| reference_flow_link | 参照流为离开 `product_forming_dispatch` 的合格产品净量；内部返回料和包装不属于参照量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参照量 | 1,000 kg |
-| 参照产品流 | 铜及铜合金 `39b46f9b-dec5-4c9a-9b23-9f38911fe7f7` |
-| 参照流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
-| 参照单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
-| 参照单位 | kg |
+| 参考数量 | 1000 |
+| 参考产品流 | 铜及铜合金 `39b46f9b-dec5-4c9a-9b23-9f38911fe7f7` |
+| 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
+| 参考单位组 | 质量单位 `93a60a57-a4c8-11da-a746-0800200c9a66` |
+| 参考单位 | kg |
 | 必需限定信息 | 产品族：精炼铜、铜合金或铜母合金；化学成分或牌号；铜含量或纯度；未锻轧形态；原生、再生或混合路线；进料来源及再生含量口径；生产者出厂地点；技术路线；生产期；包装计入说明 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参照流注释、产品描述或等效字段中声明 `必需限定信息` 所列项目。缺少任一必需限定信息时，该数据包的参照流定义不完整。
+
+产品及交付条件　参照流为离开 `product_forming_dispatch` 的合格产品净量；内部返回料和包装不属于参照量
 
 ## 4. 测量与单位规则
 
@@ -102,12 +104,14 @@ sync_with: pcr.en-US.md
 
 将每个合格进料批次或期间流分别记录为矿石、精矿、未精炼铜或阳极、已准备二次材料、精炼铜、分选铜或铜合金废料、母合金或元素合金添加物。保留产品/废物状态和成分，不得合并不同进料。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定含铜进料或合金材料
 - 流属性/单位：质量 / kg 物料及 kg 已声明元素
 - 数量规则：各进料类别实测合格质量及匹配的分析值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
@@ -117,12 +121,14 @@ sync_with: pcr.en-US.md
 
 记录卸料、分选、减小粒度、干燥、除油、脱涂层、混配或其他已声明准备操作使用的计量电力及每种燃料或外购热载体。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定电力、燃料、蒸汽或热载体
 - 流属性/单位：能源或质量 / kWh、MJ 或按计量的 kg
 - 数量规则：按有文件记录的电表或运行小时分配至合格已准备进料的实测载体用量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -132,12 +138,14 @@ sync_with: pcr.en-US.md
 
 仅在已声明的准备操作中消耗时记录水、熔剂、还原剂、除油介质及其他助剂；保持不同化学品标识。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定用水和准备助剂
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：实测交付量、罐量变化或仪表读数减去有记录的返回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_material_records`
@@ -155,13 +163,15 @@ sync_with: pcr.en-US.md
 
 记录转入回收、精炼或合金化的进料质量、水分口径、铜和合金元素成分及去向。
 
+原始记录基准　按过程输出，并与 1,000 kg 参照产品核对。
+
 - 选定流：已准备的路线特定进料
 - 流属性/单位：质量 / kg 物料及 kg 已声明元素
 - 数量规则：由合格进料、已记录移除量、水分变化和库存变化计算的转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：按过程输出，并与 1,000 kg 参照产品核对
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -172,12 +182,14 @@ sync_with: pcr.en-US.md
 
 按去向及废物/产品状态记录分选拒收物、去除涂层、油、粉尘、细料、含水污泥和其他准备残余物。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定准备拒收物或残余物
 - 流属性/单位：质量 / kg
 - 数量规则：按残余物类别和去向实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_transfer_records`
@@ -189,12 +201,14 @@ sync_with: pcr.en-US.md
 
 记录所含准备操作经控制后的实测粉尘、金属、燃烧排放、挥发性有机物及水排放。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的空气或水基本排放
 - 流属性/单位：质量 / kg
 - 数量规则：实测浓度乘以匹配的流量和运行时间，或直接质量测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_monitoring`
@@ -210,13 +224,15 @@ sync_with: pcr.en-US.md
 
 记录进入已声明火法、湿法或再生精炼路线的已准备进料，并与 `prepared_feed` 核对。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：已准备含铜进料
 - 流属性/单位：质量 / kg 物料及 kg 铜
 - 数量规则：具有匹配成分和库存变化的实测工艺进料
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018`
@@ -225,13 +241,15 @@ sync_with: pcr.en-US.md
 
 分别记录路线内干燥、熔炼、吹炼、火法精炼、电解精炼、浸出、溶剂萃取或电积操作使用的电力、燃料、氧气、蒸汽和回收能源。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：路线特定电力、燃料、氧气、蒸汽或回收能源
 - 流属性/单位：能源、质量或体积 / kWh、MJ、kg 或 Nm3
 - 数量规则：按载体和所含单元操作计量的用量，扣除单独计量的外输能源
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018`
@@ -240,13 +258,15 @@ sync_with: pcr.en-US.md
 
 按标识记录水和路线特定的熔剂、还原剂、硫酸、萃取剂、电解液添加剂及其他工艺化学品。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：路线特定用水、熔剂、还原剂或工艺试剂
 - 流属性/单位：质量或体积 / kg 或 m3
 - 数量规则：由仪表、库存核对或领料记录得到的实测消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_material_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018`
@@ -263,13 +283,15 @@ sync_with: pcr.en-US.md
 
 记录转移点的合格精炼铜质量及分析值，包括阴极铜、电积铜或其他认可的精炼形态；不包括阳极铜或内部返回料。
 
+原始记录基准　按回收和精炼过程输出。
+
 - 选定流：精炼铜 `176d7abf-4f6c-4584-a720-f9a518ce7d2d`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测合格转移质量及匹配的纯度结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：按回收和精炼过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_acceptance_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018`
@@ -278,13 +300,15 @@ sync_with: pcr.en-US.md
 
 分别记录每项可销售或转移的副产品，例如硫酸、铁硅酸盐、含贵金属阳极泥、镍或硫酸铜、回收铅/锡材料、富锌粉尘或外输蒸汽。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：逐项标识的回收副产品或外输能源载体
 - 流属性/单位：质量或能源 / kg、kWh 或 MJ
 - 数量规则：按库存变化和规格验收调整的实测发运或转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch_records`
 - 来源：`ica-copper-environmental-profile-2018`; `eu-jrc-nfm-bref-2017`
@@ -295,13 +319,15 @@ sync_with: pcr.en-US.md
 
 按成分、处理状态和去向记录炉渣、粉尘、废电解液、排放液处理残余物、污泥、危险废物和未回收材料；内部返回与外部废物转移分开。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：逐项标识的回收或精炼残余物
 - 流属性/单位：质量 / kg
 - 数量规则：按残余物类别和去向实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_transfer_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018`
@@ -312,13 +338,15 @@ sync_with: pcr.en-US.md
 
 记录控制后逐项实测的大气和水排放，包括路线相关粉尘、金属、二氧化硫、氮氧化物、一氧化碳、温室气体、酸雾、化学需氧量和溶解金属。
 
+原始记录基准　每 1,000 kg 精炼铜输出。
+
 - 选定流：逐项标识的空气或水基本排放
 - 流属性/单位：质量 / kg
 - 数量规则：实测浓度乘以匹配的流量和运行时间，或直接质量测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 精炼铜输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_monitoring`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -333,13 +361,15 @@ sync_with: pcr.en-US.md
 
 按牌号、质量、分析结果和废物/产品状态分别记录精炼铜、清洁分选的内部或外部废料、母合金及元素合金添加物。
 
+原始记录基准　每 1,000 kg 合格合金或母合金熔体。
+
 - 选定流：精炼铜、分选铜合金废料、母合金或合金添加物
 - 流属性/单位：质量 / kg 物料及 kg 已声明元素
 - 数量规则：具有匹配成分证书或分析值的实测炉料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格合金或母合金熔体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_input_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -348,13 +378,15 @@ sync_with: pcr.en-US.md
 
 按载体或材料标识记录电力或燃料、熔剂、覆盖料、脱氧剂、取样耗材及模具或流槽处理材料。
 
+原始记录基准　每 1,000 kg 合格合金或母合金熔体。
+
 - 选定流：路线特定能源载体或合金熔炼工艺助剂
 - 流属性/单位：能源或质量 / kWh、MJ 或 kg
 - 数量规则：声明熔炼批次的实测载体用量和材料领用记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格合金或母合金熔体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_aid_campaign_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -371,13 +403,15 @@ sync_with: pcr.en-US.md
 
 记录取样和调整后、转入铸造前的合格熔体质量和最终成分。
 
+原始记录基准　按合金化过程输出。
+
 - 选定流：声明的铜合金或铜母合金
 - 流属性/单位：质量 / kg 物料及 kg 已声明元素
 - 数量规则：实测转移熔体质量及匹配的最终成分结果
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：按合金化过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_acceptance_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -388,13 +422,15 @@ sync_with: pcr.en-US.md
 
 分别记录浮渣、炉渣、捕集粉尘、溢出物和不合格金属；标明内部重熔、外部回收或废物处理去向。
 
+原始记录基准　每 1,000 kg 合格合金或母合金熔体。
+
 - 选定流：逐项标识的合金化残余物或不合格金属
 - 流属性/单位：质量 / kg
 - 数量规则：按去向实测回收或转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格合金或母合金熔体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_transfer_records`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -405,13 +441,15 @@ sync_with: pcr.en-US.md
 
 记录控制后实测的粉尘、金属、氧化锌、磷化合物、适用时的铍、燃烧排放及其他路线特定排放。
 
+原始记录基准　每 1,000 kg 合格合金或母合金熔体。
+
 - 选定流：逐项标识的空气或水基本排放
 - 流属性/单位：质量 / kg
 - 数量规则：实测浓度乘以匹配的流量和运行时间，或直接质量测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格合金或母合金熔体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1000 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_monitoring`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -426,12 +464,14 @@ sync_with: pcr.en-US.md
 
 记录进入阴极剥片和整理、锭或坯铸造、丸粒成形或其他声明未锻轧形态操作的合格金属。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：合格精炼铜或合格铜合金熔体
 - 流属性/单位：质量 / kg
 - 数量规则：与上游过程输出核对的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_balance_records`
@@ -441,12 +481,14 @@ sync_with: pcr.en-US.md
 
 分别记录电力、燃料、冷却和清洗用水、脱模剂、捆扎带、托盘、包膜及其他包装；包装不计入参照产品质量。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定能源、用水、成形助剂或包装材料
 - 流属性/单位：能源、质量或体积 / kWh、MJ、kg 或 m3
 - 数量规则：针对合格输出的实测用量或库存核对量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_forming_packaging_records`
@@ -464,12 +506,14 @@ sync_with: pcr.en-US.md
 
 记录恰好 1,000 kg 具有必需限定信息和产品验收证据的合格精炼铜、未锻轧铜合金或铜母合金净量。
 
+产出计量　生产者门口 1,000 kg 合格产品净量。
+
 - 选定流：铜及铜合金 `39b46f9b-dec5-4c9a-9b23-9f38911fe7f7`
 - 流属性/单位：质量 `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：生产者门口 1,000 kg 合格产品净量
+- 数量规则：1000 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参照流
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：外部来源（`external_source`）
 - 来源：`epd-pcr-2023-01-v2-0-1`; `ica-copper-environmental-profile-2018`
@@ -487,12 +531,14 @@ sync_with: pcr.en-US.md
 
 分别记录切边阴极、浇道、溢出物、不合格金属及其他内部返回料，并链接至接收单元；它们既不是参照产品，也不是外部再生含量投入。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：内部返回的铜或铜合金材料
 - 流属性/单位：质量 / kg
 - 数量规则：按来源、去向和成分实测内部转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_internal_return_records`
@@ -504,12 +550,14 @@ sync_with: pcr.en-US.md
 
 按材料和去向记录未返回金属损失、废模具处理材料、损坏包装及其他废物。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的成形或包装废物
 - 流属性/单位：质量 / kg
 - 数量规则：按废物类别和去向实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_transfer_records`
@@ -521,12 +569,14 @@ sync_with: pcr.en-US.md
 
 记录燃烧、铸造、冷却、清洗及包装操作经控制后的实测排放。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的空气或水基本排放
 - 流属性/单位：质量 / kg
 - 数量规则：实测浓度乘以匹配的流量和运行时间，或直接质量测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_monitoring`
@@ -542,12 +592,14 @@ sync_with: pcr.en-US.md
 
 按所服务的控制系统记录电力、燃料、水、石灰、絮凝剂、吸附剂、滤材和其他处理投入。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：路线特定能源载体或处理试剂
 - 流属性/单位：能源、质量或体积 / kWh、MJ、kg 或 m3
 - 数量规则：分配至所含前景操作的实测用量或库存核对量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_abatement_records`
@@ -559,12 +611,14 @@ sync_with: pcr.en-US.md
 
 在来源和接收控制系统处记录各受控流，不得把同一质量重复记为最终排放。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的烟气、废水、排放液、炉渣、粉尘或残余物流
 - 流属性/单位：质量或体积 / kg、Nm3 或 m3
 - 数量规则：控制系统的实测转移量或匹配的流量记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_abatement_records`
@@ -580,12 +634,14 @@ sync_with: pcr.en-US.md
 
 依实际去向和验收状态，将回收含铜粉尘、氧化锌、酸、金属、水或热记录为内部返回或外部副产品。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的回收材料、水或能源载体
 - 流属性/单位：质量、体积或能源 / kg、m3、kWh 或 MJ
 - 数量规则：按去向和验收状态实测的回收量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproduct_dispatch_records`
@@ -597,12 +653,14 @@ sync_with: pcr.en-US.md
 
 按成分、分类和去向记录滤尘、石膏、水处理污泥、废介质、危险残余物和其他最终转移物。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的最终处理残余物或废物
 - 流属性/单位：质量 / kg
 - 数量规则：按残余物类别和去向实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_transfer_records`
@@ -614,12 +672,14 @@ sync_with: pcr.en-US.md
 
 使用最终排放点、匹配的流量、运行期间和检出限处理，记录每项经处理后的实测排放。
 
+原始记录基准　每 1,000 kg 合格参照产品净量。
+
 - 选定流：逐项标识的空气或水基本排放
 - 流属性/单位：质量 / kg
 - 数量规则：实测浓度乘以匹配的排放流量和运行时间，或直接质量测量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1,000 kg 合格参照产品净量
+- 归一化基准：每 1000 kg 参考流
 - 基准类型：参照流（`reference_flow`）
 - 证据类型：根据采集计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_release_monitoring`
@@ -641,18 +701,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_records` | `feed_preparation`; `alloy_master_alloy_melting` | 含铜进料和合金添加物 | 地磅、衡器、接收、批次、证书和分析记录 | material_id; supplier_or_source; product_or_waste_status; gross_mass; tare_mass; moisture; copper_fraction; alloying_element_fractions; lot_time; destination | 将合格净质量与库存变动核对，每批匹配代表性成分证据 | kg 物料；kg 元素；质量分数 | 逐批，按月汇总 | 至少连续 12 个有代表性的月份，或较短完整生产批期 | 每个所含设施和路线 | 一致地汇总合格干基或收到基质量；仅用匹配质量和成分计算元素质量 | 衡器校准；分析方法；证书可追溯性；库存核对 |
-| `cp_energy_records` | `feed_preparation`; `copper_recovery_refining` | 电力、燃料、氧气、蒸汽和热 | 仪表、发票、储罐和运行小时记录 | carrier_id; meter_start; meter_end; purchase; stock_change; export; lower_or_higher_heating_value; unit_operation; period | 优先分表计量；否则按有文件记录的运行驱动因素分配，并与全场总量核对 | kWh；MJ；kg；Nm3 | 连续或逐次交付，按月汇总 | 与产品输出相同期间 | 每个所含单元操作和共用公用工程 | 载体净用量等于实测投入加库存减少，减外输和有记录的非前景用量 | 仪表校准；发票核对；热值来源；分配理由 |
-| `cp_auxiliary_material_records` | `feed_preparation`; `copper_recovery_refining` | 水、熔剂、还原剂、酸、萃取剂、电解液添加物和其他助剂 | 仪表、领料、采购、储罐和库存记录 | material_id; quantity; concentration; opening_stock; closing_stock; return; unit_operation; period | 核对交付和库存变化；分别记录溶液浓度和回收返回量 | kg；m3；质量分数 | 逐次交付或逐批，按月汇总 | 与产品输出相同期间 | 每个所含单元操作 | 消耗量等于接收量加期初库存，减期末库存及有记录的返回或转移 | 仪表校准；库存核对；化学品规格 |
-| `cp_material_balance_records` | `feed_preparation`; `copper_recovery_refining`; `product_forming_dispatch` | 过程转移和金属平衡 | 转移衡器、库存、分析和生产日志 | stream_id; input_mass; output_mass; inventory_start; inventory_end; moisture; element_fraction; internal_return; period | 在匹配边界和期间核对总物料、铜或已声明合金元素 | kg 物料；kg 元素 | 可得时逐批，按月和年度核对 | 与产品输出相同期间 | 每个所含过程和设施 | 在有文件记录的不确定度内，投入加库存减少等于输出、转移、排放、残余物和库存增加 | 平衡闭合；衡器校准；匹配分析；调查日志 |
-| `cp_product_acceptance_records` | `copper_recovery_refining`; `alloy_master_alloy_melting`; `product_forming_dispatch` | 精炼铜、合金熔体和出厂产品 | 衡器、批次、实验室和放行记录 | product_id; grade; form; net_mass; copper_fraction; alloying_element_fractions; impurity_results; release_status; timestamp | 将净质量与已放行批次或期间及适用成分或纯度规范匹配 | kg；质量分数 | 逐批或逐次发运 | 完整参照期 | 每条所含生产线和产品牌号 | 仅汇总已放行合格产品；分别跟踪不合格品和内部返回 | 衡器校准；实验室质量保证；产品证书；放行授权 |
-| `cp_coproduct_dispatch_records` | `copper_recovery_refining`; `emission_residue_control` | 副产品、回收输出和外输能源 | 衡器、仪表、库存、销售和转移记录 | output_id; mass_or_energy; composition; acceptance_status; destination; revenue_basis_if_used; timestamp | 将实物发运或内部转移与规格和去向匹配 | kg；kWh；MJ | 逐次发运，按月汇总 | 与产品输出相同期间 | 每个所含设施 | 汇总合格发运并按库存变化调整；内部返回分开 | 衡器或仪表校准；证书；去向收据；经济分配时的价格期证据 |
-| `cp_residue_transfer_records` | all processes | 拒收物、炉渣、浮渣、粉尘、污泥、废介质、废水残余物和废物 | 衡器、联单、实验室和去向记录 | residue_id; mass; moisture; composition; hazard_status; internal_or_external; destination; treatment; timestamp | 测量转移质量并保留分类和去向证据 | kg；质量分数 | 逐次转移，按月汇总 | 与产品输出相同期间 | 每个所含设施 | 按残余物标识和去向汇总；从外部转移量中扣除有记录的内部返回 | 衡器校准；废物联单；分析；处理收据 |
-| `cp_direct_release_monitoring` | all processes | 直接大气和水排放 | 连续监测、烟囱测试、排水取样、流量计和运行记录 | release_id; compartment; concentration; flow; duration; detection_limit; oxygen_or_moisture_reference; control_status; period | 匹配浓度、代表性流量和运行时间；保留低于检出限处理及基准条件 | kg；mg/Nm3；mg/L；Nm3；m3 | 可得时连续，并按许可或代表性测试频率 | 与产品输出相同期间 | 每个所含排放点 | 按点位和污染物计算质量排放后汇总，不重复受控流与最终排放 | 校准；认可测试；取样计划；许可报告；数据覆盖说明 |
-| `cp_energy_and_aid_campaign_records` | `alloy_master_alloy_melting` | 批期能源和工艺助剂 | 仪表、炉次日志、批次、领料和库存记录 | campaign_id; product_grade; carrier_use; aid_mass; charge_mass; tap_mass; start_time; end_time | 将批期特定用量与合格熔体核对并记录共用负荷分配 | kWh；MJ；kg | 每个熔炼批期 | 覆盖参照期的代表性批期 | 每台合金或母合金炉及牌号族 | 按产量加权合格批期；披露排除或异常批期 | 仪表校准；批次日志；库存核对；批期覆盖率 |
-| `cp_forming_packaging_records` | `product_forming_dispatch` | 成形投入和包装 | 仪表、批次、包装领用和发运记录 | product_grade; accepted_mass; energy; water; mould_treatment; packaging_material; packaging_mass; pallet_mass; dispatch_id | 将成形和包装投入与合格发运输出匹配 | kWh；MJ；kg；m3 | 逐批或逐次发运，按月汇总 | 与产品输出相同期间 | 每条所含成形和发运线 | 按产品牌号汇总；包装保持在金属净参照质量外 | 发运核对；包装规格；仪表校准 |
-| `cp_internal_return_records` | `product_forming_dispatch` | 内部金属返回 | 转移衡器、批次、来源和去向记录 | return_id; source_process; destination_process; mass; composition; timestamp | 在来源和去向处记录同一个转移标识 | kg | 逐次转移，按月汇总 | 与产品输出相同期间 | 整个所含前景 | 在各过程平衡中各计一次，但在系统层面抵消为外部前景投入/输出 | 转移核对；衡器校准；匹配的来源和去向日志 |
-| `cp_abatement_records` | `emission_residue_control` | 受控流和处理投入 | 控制系统仪表、运行、维护、试剂和转移记录 | control_id; source_stream; flow; operating_time; reagent; energy; captured_mass; discharge_point; downtime | 将控制运行与源操作及最终排放或残余物记录匹配 | kg；m3；Nm3；kWh；h | 连续或逐批，按月汇总 | 与所服务生产相同期间 | 每个所含控制系统 | 核对接收流、捕集输出、剩余排放和库存变化 | 监测仪校准；维护日志；停机记录；试剂核对 |
+| `cp_material_input_records` | `feed_preparation`; `alloy_master_alloy_melting` | 含铜进料和合金添加物 | 地磅、衡器、接收、批次、证书和分析记录 | material_id; supplier_or_source; product_or_waste_status; gross_mass; tare_mass; moisture; copper_fraction; alloying_element_fractions; lot_time; destination | 将合格净质量与库存变动核对，每批匹配代表性成分证据。一致地汇总合格干基或收到基质量；仅用匹配质量和成分计算元素质量 | kg 物料；kg 元素；质量分数 | 逐批，按月汇总 | 至少连续 12 个有代表性的月份，或较短完整生产批期 | 每个所含设施和路线 | 每 1000 kg 参考流 | 衡器校准；分析方法；证书可追溯性；库存核对 |
+| `cp_energy_records` | `feed_preparation`; `copper_recovery_refining` | 电力、燃料、氧气、蒸汽和热 | 仪表、发票、储罐和运行小时记录 | carrier_id; meter_start; meter_end; purchase; stock_change; export; lower_or_higher_heating_value; unit_operation; period | 优先分表计量；否则按有文件记录的运行驱动因素分配，并与全场总量核对。载体净用量等于实测投入加库存减少，减外输和有记录的非前景用量 | kWh；MJ；kg；Nm3 | 连续或逐次交付，按月汇总 | 与产品输出相同期间 | 每个所含单元操作和共用公用工程 | 每 1000 kg 参考流 | 仪表校准；发票核对；热值来源；分配理由 |
+| `cp_auxiliary_material_records` | `feed_preparation`; `copper_recovery_refining` | 水、熔剂、还原剂、酸、萃取剂、电解液添加物和其他助剂 | 仪表、领料、采购、储罐和库存记录 | material_id; quantity; concentration; opening_stock; closing_stock; return; unit_operation; period | 核对交付和库存变化；分别记录溶液浓度和回收返回量。消耗量等于接收量加期初库存，减期末库存及有记录的返回或转移 | kg；m3；质量分数 | 逐次交付或逐批，按月汇总 | 与产品输出相同期间 | 每个所含单元操作 | 每 1000 kg 参考流 | 仪表校准；库存核对；化学品规格 |
+| `cp_material_balance_records` | `feed_preparation`; `copper_recovery_refining`; `product_forming_dispatch` | 过程转移和金属平衡 | 转移衡器、库存、分析和生产日志 | stream_id; input_mass; output_mass; inventory_start; inventory_end; moisture; element_fraction; internal_return; period | 在匹配边界和期间核对总物料、铜或已声明合金元素。在有文件记录的不确定度内，投入加库存减少等于输出、转移、排放、残余物和库存增加 | kg 物料；kg 元素 | 可得时逐批，按月和年度核对 | 与产品输出相同期间 | 每个所含过程和设施 | 每 1000 kg 参考流 | 平衡闭合；衡器校准；匹配分析；调查日志 |
+| `cp_product_acceptance_records` | `copper_recovery_refining`; `alloy_master_alloy_melting`; `product_forming_dispatch` | 精炼铜、合金熔体和出厂产品 | 衡器、批次、实验室和放行记录 | product_id; grade; form; net_mass; copper_fraction; alloying_element_fractions; impurity_results; release_status; timestamp | 将净质量与已放行批次或期间及适用成分或纯度规范匹配。仅汇总已放行合格产品；分别跟踪不合格品和内部返回 | kg；质量分数 | 逐批或逐次发运 | 完整参照期 | 每条所含生产线和产品牌号 | 每 1000 kg 参考流 | 衡器校准；实验室质量保证；产品证书；放行授权 |
+| `cp_coproduct_dispatch_records` | `copper_recovery_refining`; `emission_residue_control` | 副产品、回收输出和外输能源 | 衡器、仪表、库存、销售和转移记录 | output_id; mass_or_energy; composition; acceptance_status; destination; revenue_basis_if_used; timestamp | 将实物发运或内部转移与规格和去向匹配。汇总合格发运并按库存变化调整；内部返回分开 | kg；kWh；MJ | 逐次发运，按月汇总 | 与产品输出相同期间 | 每个所含设施 | 每 1000 kg 参考流 | 衡器或仪表校准；证书；去向收据；经济分配时的价格期证据 |
+| `cp_residue_transfer_records` | all processes | 拒收物、炉渣、浮渣、粉尘、污泥、废介质、废水残余物和废物 | 衡器、联单、实验室和去向记录 | residue_id; mass; moisture; composition; hazard_status; internal_or_external; destination; treatment; timestamp | 测量转移质量并保留分类和去向证据。按残余物标识和去向汇总；从外部转移量中扣除有记录的内部返回 | kg；质量分数 | 逐次转移，按月汇总 | 与产品输出相同期间 | 每个所含设施 | 每 1000 kg 参考流 | 衡器校准；废物联单；分析；处理收据 |
+| `cp_direct_release_monitoring` | all processes | 直接大气和水排放 | 连续监测、烟囱测试、排水取样、流量计和运行记录 | release_id; compartment; concentration; flow; duration; detection_limit; oxygen_or_moisture_reference; control_status; period | 匹配浓度、代表性流量和运行时间；保留低于检出限处理及基准条件。按点位和污染物计算质量排放后汇总，不重复受控流与最终排放 | kg；mg/Nm3；mg/L；Nm3；m3 | 可得时连续，并按许可或代表性测试频率 | 与产品输出相同期间 | 每个所含排放点 | 每 1000 kg 参考流 | 校准；认可测试；取样计划；许可报告；数据覆盖说明 |
+| `cp_energy_and_aid_campaign_records` | `alloy_master_alloy_melting` | 批期能源和工艺助剂 | 仪表、炉次日志、批次、领料和库存记录 | campaign_id; product_grade; carrier_use; aid_mass; charge_mass; tap_mass; start_time; end_time | 将批期特定用量与合格熔体核对并记录共用负荷分配。按产量加权合格批期；披露排除或异常批期 | kWh；MJ；kg | 每个熔炼批期 | 覆盖参照期的代表性批期 | 每台合金或母合金炉及牌号族 | 每 1000 kg 参考流 | 仪表校准；批次日志；库存核对；批期覆盖率 |
+| `cp_forming_packaging_records` | `product_forming_dispatch` | 成形投入和包装 | 仪表、批次、包装领用和发运记录 | product_grade; accepted_mass; energy; water; mould_treatment; packaging_material; packaging_mass; pallet_mass; dispatch_id | 将成形和包装投入与合格发运输出匹配。按产品牌号汇总；包装保持在金属净参照质量外 | kWh；MJ；kg；m3 | 逐批或逐次发运，按月汇总 | 与产品输出相同期间 | 每条所含成形和发运线 | 每 1000 kg 参考流 | 发运核对；包装规格；仪表校准 |
+| `cp_internal_return_records` | `product_forming_dispatch` | 内部金属返回 | 转移衡器、批次、来源和去向记录 | return_id; source_process; destination_process; mass; composition; timestamp | 在来源和去向处记录同一个转移标识。在各过程平衡中各计一次，但在系统层面抵消为外部前景投入/输出 | kg | 逐次转移，按月汇总 | 与产品输出相同期间 | 整个所含前景 | 每 1000 kg 参考流 | 转移核对；衡器校准；匹配的来源和去向日志 |
+| `cp_abatement_records` | `emission_residue_control` | 受控流和处理投入 | 控制系统仪表、运行、维护、试剂和转移记录 | control_id; source_stream; flow; operating_time; reagent; energy; captured_mass; discharge_point; downtime | 将控制运行与源操作及最终排放或残余物记录匹配。核对接收流、捕集输出、剩余排放和库存变化 | kg；m3；Nm3；kWh；h | 连续或逐批，按月汇总 | 与所服务生产相同期间 | 每个所含控制系统 | 每 1000 kg 参考流 | 监测仪校准；维护日志；停机记录；试剂核对 |
 
 ### 计算规则
 
@@ -664,6 +724,7 @@ sync_with: pcr.en-US.md
 | `calc_material_balance` | 每个过程及前景总计 | 闭合差 = 投入 + 库存减少 - 产品 - 副产品 - 废物 - 基本流排放 - 库存增加；报告差异及调查原因 | 匹配的物料转移、库存、成分、排放和残余物 | 物料和元素平衡闭合说明 | `eu-jrc-nfm-bref-2017`; `ica-copper-environmental-profile-2018` |
 | `calc_recycled_content` | 再生或混合路线产品 | 外部再生含量 = 进入前景的合格外部二次材料质量 / 参照产品净质量；同时报告物料质量和铜含量口径，排除内部返回 | 外部二次投入质量和铜含量；内部返回质量；产品净质量 | 具有声明口径的再生含量分数 | `epd-pcr-2023-01-v2-0-1` |
 | `calc_direct_release` | 大气和水排放 | 排放质量 = 匹配浓度 × 排放流量 × 运行时间，并记录单位和基准条件换算 | 浓度；流量；时间；检出限规则；基准条件 | 每种污染物和排放点的 kg 排放量 | `eu-jrc-nfm-bref-2017` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 × 1000 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1000 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

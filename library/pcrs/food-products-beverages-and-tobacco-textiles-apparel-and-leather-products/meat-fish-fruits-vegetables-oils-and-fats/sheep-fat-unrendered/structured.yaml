@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net mass of the represented unrendered sheep fat as delivered, excluding reusable transport equipment and separately declared packaging tare"
   how_well: "Sheep-only identity and actual tissue state are preserved; slaughter/cutting route, anatomical tissue origin, disposition, unrendered state, temperature state, packaging, and handover are declared; rendered fat and other species are excluded"
   how_long_or_cycle: "One dispatch lot at the handover point; storage duration and cold-chain history up to handover are declared; no use duration is implied"
-  reference_flow_link: "rf_sheep_fat_unrendered"
+  reference_flow_link: "reference_unrendered_sheep_fat"
 system_boundary:
   rules:
     - rule_id: boundary_sheep_unrendered_only
@@ -58,7 +58,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "A slaughter route requires an upstream sheep-production and live-animal transport dataset through the declared slaughter input; a cutting route requires an upstream carcass/cut dataset that includes sheep production, transport, slaughter, and prior joint-product allocation. Avoid gaps and double counting between the upstream dataset and this foreground"
   disclosure: "Declare route, facility, geography, period, lot, anatomical tissue origin, edible/other disposition, actual tissue convention, state before and after conditioning, cold-storage duration, packaging, inbound and outbound handovers, and whether downstream transport starts before or after the reference-flow handover"
 reference_flow_definition:
-  reference_amount: "1 kg"
+  reference_amount: "1"
   product_flow_ref:
     name: "Sheep fat, unrendered"
     uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
@@ -153,14 +153,14 @@ process_inventory:
           name: "Sheep, sheep carcass, or sheep cut appropriate to the declared route; Tiangong UUID unresolved pending route-specific identity review"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the actual route-specific input that carries upstream sheep production, transport, and any earlier slaughter/cutting burdens. Do not substitute another ruminant or an aggregated mixed-species input."
+          description: "Record the actual route-specific input that carries upstream sheep production, transport, and any earlier slaughter/cutting burdens. Do not substitute another ruminant or an aggregated mixed-species input. Source basis — Per measured joint slaughter/cutting operation that produces the represented gross sheep fat output."
           amount:
             expression: "Measured received mass for the same lot or joint-production period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint slaughter/cutting operation that produces the represented gross sheep fat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_joint_mass_and_identity
@@ -172,14 +172,14 @@ process_inventory:
           name: "Process or potable water, site-specific candidate; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Volume / m3 or Mass / kg with documented conversion"
-          description: "Record metered or allocated water used in slaughter/cutting recovery only when that operation is in the represented foreground."
+          description: "Record metered or allocated water used in slaughter/cutting recovery only when that operation is in the represented foreground. Source basis — Per measured joint-production period and normalized through the allocation rule."
           amount:
             expression: "Metered use, or allocation from a submetered facility total using a documented causal driver"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint-production period and normalized through the allocation rule"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -191,14 +191,14 @@ process_inventory:
           name: "Site-specific electricity and fuel products; Tiangong UUIDs unresolved"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ, by carrier"
-          description: "Record metered electricity and fuels for in-scope joint recovery operations; do not apply a sheep, cattle, or generic slaughter default."
+          description: "Record metered electricity and fuels for in-scope joint recovery operations; do not apply a sheep, cattle, or generic slaughter default. Source basis — Per measured joint-production period and normalized through the allocation rule."
           amount:
             expression: "Metered use, or allocation from a submetered facility total using a documented causal driver"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint-production period and normalized through the allocation rule"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_energy_records
@@ -218,14 +218,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record the mass of sheep-only fatty tissue at the first separately measured recovery point, before final trimming and conditioning."
+          description: "Record the mass of sheep-only fatty tissue at the first separately measured recovery point, before final trimming and conditioning. Source basis — Per measured joint-production period."
           amount:
             expression: "Measured gross recovered mass for the represented lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per measured joint-production period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_joint_mass_and_identity
@@ -238,14 +238,14 @@ process_inventory:
           name: "Site-specific sheep meat, offal, hide, or other joint product candidates; Tiangong UUIDs unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record all non-fat joint outputs that remain products or co-products, segregated by identity and disposition, so the joint allocation denominator is complete."
+          description: "Record all non-fat joint outputs that remain products or co-products, segregated by identity and disposition, so the joint allocation denominator is complete. Source basis — Per measured joint-production period."
           amount:
             expression: "Measured output mass by product identity for the same allocation period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint-production period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_joint_mass_and_identity
@@ -258,14 +258,14 @@ process_inventory:
           name: "Sheep tissue waste, disposition-specific candidate; Tiangong UUID unresolved"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record tissue judged unsafe, unsuitable, or otherwise discarded as waste only when it crosses the waste boundary. If it is sold or transferred for a productive use, record it instead as a co-product with its actual disposition."
+          description: "Record tissue judged unsafe, unsuitable, or otherwise discarded as waste only when it crosses the waste boundary. If it is sold or transferred for a productive use, record it instead as a co-product with its actual disposition. Source basis — Per measured joint-production period."
           amount:
             expression: "Weighed or container-count-derived rejected mass by disposition"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint-production period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_joint_waste_and_disposition
@@ -277,14 +277,14 @@ process_inventory:
           name: "Wastewater, site-specific candidate; Tiangong UUID unresolved"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater generated by in-scope joint recovery, with allocation and measured characteristics at the most specific practicable level."
+          description: "Record wastewater generated by in-scope joint recovery, with allocation and measured characteristics at the most specific practicable level. Source basis — Per measured joint-production period and normalized through the allocation rule."
           amount:
             expression: "Metered discharge or documented water balance for the represented period"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per measured joint-production period and normalized through the allocation rule"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_water_records
@@ -304,14 +304,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record the actual gross sheep fatty tissue entering final trimming. The QA range below is a provisional author reasoned estimate, not a default yield and not a value to use when measured data are absent."
+          description: "Record the actual gross sheep fatty tissue entering final trimming. The QA range below is a provisional author reasoned estimate, not a default yield and not a value to use when measured data are absent. Source basis — Per 1 kg net unrendered sheep fat output from trimming."
           amount:
             expression: "Measured gross sheep fatty tissue input"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per 1 kg net unrendered sheep fat output from trimming"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_trimming_mass_balance
@@ -331,14 +331,14 @@ process_inventory:
           name: "Process or potable water, site-specific candidate; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Volume / m3 or Mass / kg with documented conversion"
-          description: "Record only water that actually crosses the trimming-process boundary; dry trimming has zero water input and shall be declared as such."
+          description: "Record only water that actually crosses the trimming-process boundary; dry trimming has zero water input and shall be declared as such. Source basis — Per kg net unrendered sheep fat output from trimming."
           amount:
             expression: "Metered or batch-recorded water used for the represented lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg net unrendered sheep fat output from trimming"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_trimming_water_records
@@ -359,14 +359,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record the actual tissue output before cold conditioning and packaging, preserving anatomical origin and edible/other disposition."
+          description: "Record the actual tissue output before cold conditioning and packaging, preserving anatomical origin and edible/other disposition. Source basis — Per represented trimming lot."
           amount:
             expression: "Measured net output after trimming and any declared drainage"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per represented trimming lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_trimming_mass_balance
@@ -380,14 +380,14 @@ process_inventory:
           name: "Tissue residual or wastewater, disposition-specific candidate; Tiangong UUID unresolved"
           flow_type: "waste"
           property_unit: "Mass / kg or Volume / m3, separately by flow"
-          description: "Record each residual by mass and actual disposition. Productive transfers are co-products, not waste; drain losses shall not be hidden in yield."
+          description: "Record each residual by mass and actual disposition. Productive transfers are co-products, not waste; drain losses shall not be hidden in yield. Source basis — Per kg net unrendered sheep fat output from trimming."
           amount:
             expression: "Measured residual mass and wastewater volume for the represented lot"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg net unrendered sheep fat output from trimming"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_trimming_mass_balance
@@ -408,14 +408,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record the measured tissue mass and temperature state at the cold-stage entrance."
+          description: "Record the measured tissue mass and temperature state at the cold-stage entrance. Source basis — Per represented cold-conditioning lot."
           amount:
             expression: "Measured lot mass entering conditioning/storage"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per represented cold-conditioning lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_chain_records
@@ -427,13 +427,13 @@ process_inventory:
           name: "Site-specific electricity and fuel products; Tiangong UUIDs unresolved"
           flow_type: "product"
           property_unit: "Energy / kWh or MJ, by carrier"
-          description: "Record actual energy for chilling, freezing, controlled-temperature storage, defrost, and in-scope cold-room auxiliaries. Do not borrow energy intensity from another animal species or facility."
+          description: "Record actual energy for chilling, freezing, controlled-temperature storage, defrost, and in-scope cold-room auxiliaries. Do not borrow energy intensity from another animal species or facility. Source basis — Per kg conditioned unrendered sheep fat output and declared storage duration."
           amount:
             expression: "Submetered use or calculated share from metered equipment energy, operating time, load, and documented allocation driver"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg conditioned unrendered sheep fat output and declared storage duration"
+              text: "per 1 kg reference flow"
               kind: "storage_duration"
             evidence:
               kind: "calculated_from_collection"
@@ -447,14 +447,14 @@ process_inventory:
           name: "Refrigerant by actual chemical identity; Tiangong UUID unresolved"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record refrigerant make-up attributable to in-scope equipment when a defensible facility allocation is available; otherwise disclose the data gap."
+          description: "Record refrigerant make-up attributable to in-scope equipment when a defensible facility allocation is available; otherwise disclose the data gap. Source basis — Per kg conditioned unrendered sheep fat output over the represented period."
           amount:
             expression: "Maintenance-record make-up mass allocated by equipment, operating period, and documented causal driver"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg conditioned unrendered sheep fat output over the represented period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -473,14 +473,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record net mass, declared chilled/frozen state, handover specification, actual measured temperature where controlled, and storage time."
+          description: "Record net mass, declared chilled/frozen state, handover specification, actual measured temperature where controlled, and storage time. Source basis — Per represented cold-conditioning lot."
           amount:
             expression: "Measured net lot mass after conditioning and storage"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per represented cold-conditioning lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_chain_records
@@ -493,14 +493,14 @@ process_inventory:
           name: "Sheep-fat loss, disposition-specific candidate; Tiangong UUID unresolved"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record purge, rejected tissue, damaged product, and other measured losses by actual disposition."
+          description: "Record purge, rejected tissue, damaged product, and other measured losses by actual disposition. Source basis — Per kg conditioned unrendered sheep fat output."
           amount:
             expression: "Difference supported by weighed loss records; do not use an assumed shrink factor"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg conditioned unrendered sheep fat output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_cold_chain_records
@@ -512,14 +512,14 @@ process_inventory:
           name: "Refrigerant emission to air by actual chemical identity; Tiangong UUID unresolved"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "When maintenance and charge records support a mass balance, record calculated release by actual refrigerant identity; otherwise report the check as inconclusive rather than assuming zero."
+          description: "When maintenance and charge records support a mass balance, record calculated release by actual refrigerant identity; otherwise report the check as inconclusive rather than assuming zero. Calculation — Refrigerant mass balance under calc_refrigerant_loss. Source basis — Per kg conditioned unrendered sheep fat output over the represented period."
           amount:
-            expression: "Refrigerant mass balance under calc_refrigerant_loss"
+            expression: "Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "Per kg conditioned unrendered sheep fat output over the represented period"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
               collection_protocol_id: cp_refrigerant_records
@@ -536,14 +536,14 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "Record the net mass and state entering packaging or bulk dispatch preparation."
+          description: "Record the net mass and state entering packaging or bulk dispatch preparation. Source basis — Per dispatch lot."
           amount:
             expression: "Measured lot mass before packaging/loading"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "Per dispatch lot"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_dispatch_records
@@ -560,7 +560,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "Per kg net reference product at handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -579,7 +579,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "Per kg net reference product at handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -600,13 +600,13 @@ process_inventory:
           flow_ref:
             uuid: "508545ee-d8e4-4705-a676-7ae2062635ae"
           property_unit: "Mass / kg"
-          description: "This is the reference product after all in-scope operations and before downstream transport owned by the next operator."
+          description: "This is the reference product after all in-scope operations and before downstream transport owned by the next operator. Output measurement — 1 kg net product mass at the declared handover."
           amount:
-            expression: "1 kg net product mass at the declared handover"
+            expression: "1 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "identity_reference"
@@ -625,7 +625,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "Per kg net reference product at handover"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -668,144 +668,144 @@ dataset_production:
       flow_role: "Route input, gross sheep fat, and all joint products"
       record_type: "Scale tickets, production/lot records, species and disposition records"
       raw_fields: "lot_id; species; route; input_identity; input_mass_kg; gross_fat_mass_kg; co_product_id; co_product_mass_kg; anatomical_origin; disposition; scale_id; timestamp"
-      collection_method: "Calibrated weighing linked to lot and species-segregation records"
+      collection_method: "Calibrated weighing linked to lot and species-segregation records. Sum by product and disposition over one consistent allocation period; retain lot-level linkage"
       unit: "kg"
       frequency: "Each lot or production batch"
       temporal_coverage: "All represented lots; allocation period disclosed"
       site_scope: "Every represented slaughter/cutting site"
-      aggregation_rule: "Sum by product and disposition over one consistent allocation period; retain lot-level linkage"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration/verification records; post-mortem disposition; species traceability; reconciliation report"
     - protocol_id: cp_trimming_mass_balance
       process_id: "fat_trimming"
       flow_role: "Gross fat input, net output, trims, downgrade, and drainage"
       record_type: "Batch sheets and scale records"
       raw_fields: "lot_id; gross_input_kg; net_output_kg; trim_kg; downgraded_product_kg; waste_kg; drain_loss_kg; pre_post_state; scale_id"
-      collection_method: "Calibrated weighing before and after trimming and any washing/drainage"
+      collection_method: "Calibrated weighing before and after trimming and any washing/drainage. Reconcile input to net output plus all residual destinations before normalization"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "All represented batches"
       site_scope: "Every trimming site"
-      aggregation_rule: "Reconcile input to net output plus all residual destinations before normalization"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale verification; signed batch balance; disposition records"
     - protocol_id: cp_water_records
       process_id: "joint_recovery"
       flow_role: "Joint-recovery process water and wastewater"
       record_type: "Meter readings, invoices, batch logs, and wastewater records"
       raw_fields: "meter_id; start_reading; end_reading; unit; batch_or_period; operation; wastewater_volume; measurement_point; allocation_driver"
-      collection_method: "Prefer process submeter; otherwise documented water balance or causal allocation"
+      collection_method: "Prefer process submeter; otherwise documented water balance or causal allocation. Subtract verified out-of-scope use and normalize by process output or allocation factor"
       unit: "m3 or kg"
       frequency: "Each batch or at least each operating day, matched to production"
       temporal_coverage: "Full represented period including cleaning"
       site_scope: "Every represented joint-recovery facility; process level where practicable"
-      aggregation_rule: "Subtract verified out-of-scope use and normalize by process output or allocation factor"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; water-balance closure; documented measurement point"
     - protocol_id: cp_trimming_water_records
       process_id: "fat_trimming"
       flow_role: "Trimming wash water, when used"
       record_type: "Meter readings, batch logs, and wastewater records"
       raw_fields: "meter_id; start_reading; end_reading; unit; lot_id; operation; wastewater_volume; measurement_point"
-      collection_method: "Prefer batch or process submeter; otherwise documented water balance"
+      collection_method: "Prefer batch or process submeter; otherwise documented water balance. Subtract verified out-of-scope use and normalize by net trimmed output"
       unit: "m3 or kg"
       frequency: "Each trimming batch using water"
       temporal_coverage: "All represented wet-trimming batches"
       site_scope: "Every represented trimming site"
-      aggregation_rule: "Subtract verified out-of-scope use and normalize by net trimmed output"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; batch record; water-balance closure; documented measurement point"
     - protocol_id: cp_energy_records
       process_id: "joint_recovery"
       flow_role: "Electricity and fuel for joint recovery"
       record_type: "Meter readings, invoices, equipment logs"
       raw_fields: "carrier; meter_id; start_reading; end_reading; unit; operating_time; equipment; process; allocation_driver"
-      collection_method: "Process submeter or documented equipment calculation reconciled to facility totals"
+      collection_method: "Process submeter or documented equipment calculation reconciled to facility totals. Sum by carrier and process; normalize using direct measurement or documented causal driver"
       unit: "kWh or MJ"
       frequency: "Each batch/day for variable loads; monthly reconciliation"
       temporal_coverage: "Full represented joint-recovery period"
       site_scope: "Every represented joint-recovery facility; process/equipment level where practicable"
-      aggregation_rule: "Sum by carrier and process; normalize using direct measurement or documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; equipment specification and operating log"
     - protocol_id: cp_cold_chain_records
       process_id: "cold_conditioning"
       flow_role: "Product mass, temperature state, storage, and loss"
       record_type: "Temperature logger, warehouse, batch, and scale records"
       raw_fields: "lot_id; entry_mass_kg; exit_mass_kg; entry_temperature; exit_temperature; temperature_unit; specification; start_time; end_time; excursion; loss_mass_kg; disposition"
-      collection_method: "Calibrated temperature monitoring and calibrated weighing linked to inventory movements"
+      collection_method: "Calibrated temperature monitoring and calibrated weighing linked to inventory movements. Time-weighted storage duration; sum lot mass and losses; no generic shrink factor"
       unit: "kg; temperature unit; h or day"
       frequency: "Each lot; continuous or facility-defined monitoring where appropriate"
       temporal_coverage: "Entire conditioning and storage interval"
       site_scope: "Every in-scope cold room/freezer and represented lot"
-      aggregation_rule: "Time-weighted storage duration; sum lot mass and losses; no generic shrink factor"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Logger calibration; alarm/excursion log; inventory reconciliation; written specification"
     - protocol_id: cp_cold_energy_records
       process_id: "cold_conditioning"
       flow_role: "Cold-stage electricity and fuels"
       record_type: "Meter readings, invoices, equipment and operating-time logs"
       raw_fields: "carrier; meter_id; start_reading; end_reading; unit; equipment_id; operating_time; load_record; storage_zone; allocation_driver"
-      collection_method: "Cold-stage submeter or documented equipment calculation reconciled to the relevant meter"
+      collection_method: "Cold-stage submeter or documented equipment calculation reconciled to the relevant meter. Sum by carrier and equipment; normalize by conditioned output mass and disclose storage duration"
       unit: "kWh or MJ"
       frequency: "Each batch/day for variable loads; monthly reconciliation"
       temporal_coverage: "Entire represented conditioning and storage interval"
       site_scope: "Every in-scope cold room/freezer"
-      aggregation_rule: "Sum by carrier and equipment; normalize by conditioned output mass and disclose storage duration"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Meter calibration; invoice reconciliation; equipment specification; operating/load log"
     - protocol_id: cp_refrigerant_records
       process_id: "cold_conditioning"
       flow_role: "Refrigerant make-up and release"
       record_type: "Charge, purchase, recovery, and maintenance records"
       raw_fields: "equipment_id; refrigerant_identity; opening_charge_kg; added_kg; recovered_kg; closing_charge_kg; service_date; operating_period; allocation_driver"
-      collection_method: "Equipment-level refrigerant mass balance"
+      collection_method: "Equipment-level refrigerant mass balance. Calculate loss by refrigerant identity and allocate only with a documented causal driver"
       unit: "kg"
       frequency: "Each service event with annual or represented-period reconciliation"
       temporal_coverage: "Full represented operating period"
       site_scope: "In-scope refrigeration equipment"
-      aggregation_rule: "Calculate loss by refrigerant identity and allocate only with a documented causal driver"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Certified service record; purchase/recovery record; mass-balance reconciliation"
     - protocol_id: cp_packaging_records
       process_id: "packaging_dispatch"
       flow_role: "Packaging consumed and tare"
       record_type: "Purchase/issue records, bill of materials, item mass checks"
       raw_fields: "packaging_id; material; item_count; measured_item_mass_kg; purchased_mass_kg; returned_mass_kg; reusable_flag; lot_id"
-      collection_method: "Reconcile issued packaging to lots; verify count-to-mass factors by weighing"
+      collection_method: "Reconcile issued packaging to lots; verify count-to-mass factors by weighing. Net non-reusable packaging consumed divided by net reference-product mass"
       unit: "kg and item"
       frequency: "Each packaging lot; period reconciliation"
       temporal_coverage: "Full represented period"
       site_scope: "Every represented packing line/site"
-      aggregation_rule: "Net non-reusable packaging consumed divided by net reference-product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Supplier specification; weigh check; inventory reconciliation; reusable-equipment register"
     - protocol_id: cp_dispatch_records
       process_id: "packaging_dispatch"
       flow_role: "Reference product, on-site handling, and handover"
       record_type: "Dispatch scale ticket, loading record, equipment log, delivery terms"
       raw_fields: "lot_id; gross_mass_kg; tare_mass_kg; net_mass_kg; product_state; handover_temperature; packaging; loading_energy; handover_location; handover_time; transport_owner"
-      collection_method: "Calibrated gross/tare weighing and signed transfer record"
+      collection_method: "Calibrated gross/tare weighing and signed transfer record. Sum net product and in-scope handling resources; normalize to 1 kg net product"
       unit: "kg; temperature unit; kWh or MJ"
       frequency: "Each dispatch lot"
       temporal_coverage: "All represented dispatches"
       site_scope: "Every represented dispatch site"
-      aggregation_rule: "Sum net product and in-scope handling resources; normalize to 1 kg net product"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale verification; transfer document; temperature record; equipment log"
     - protocol_id: cp_joint_waste_and_disposition
       process_id: "joint_recovery"
       flow_role: "Joint-recovery waste and productive residual destinations"
       record_type: "Weigh tickets, container records, manifests, transfer and revenue records"
       raw_fields: "lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period"
-      collection_method: "Direct weighing preferred; verified count conversion otherwise"
+      collection_method: "Direct weighing preferred; verified count conversion otherwise. Sum separately by identity, status, and destination; do not net against product mass"
       unit: "kg; currency/kg when relevant"
       frequency: "Each removal or transfer"
       temporal_coverage: "Full represented joint-recovery period"
       site_scope: "Every represented joint-recovery site and residual stream"
-      aggregation_rule: "Sum separately by identity, status, and destination; do not net against product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale/check records; transfer manifest; invoice; legal/operational disposition record"
     - protocol_id: cp_dispatch_waste_and_disposition
       process_id: "packaging_dispatch"
       flow_role: "Dispatch waste and productive residual destinations"
       record_type: "Weigh tickets, container records, manifests, transfer and revenue records"
       raw_fields: "lot_or_period; flow_identity; mass_kg; container_count; count_to_mass_factor; destination; waste_or_product_status; treatment; revenue; currency; price_period"
-      collection_method: "Direct weighing preferred; verified count conversion otherwise"
+      collection_method: "Direct weighing preferred; verified count conversion otherwise. Sum separately by identity, status, and destination; do not net against product mass"
       unit: "kg; currency/kg when relevant"
       frequency: "Each removal or transfer"
       temporal_coverage: "Full represented dispatch period"
       site_scope: "Every represented dispatch site and residual stream"
-      aggregation_rule: "Sum separately by identity, status, and destination; do not net against product mass"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Scale/check records; transfer manifest; invoice; legal/operational disposition record"
   calculation_rules:
     - id: calc_normalize_reference_mass
@@ -869,6 +869,15 @@ dataset_production:
       output: "kg packaging per kg net reference product"
       source_ids:
         - eu-2021-2279-pef
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_identity_and_scope
       applies_to: "Product and all upstream/intermediate tissue flows"
@@ -985,19 +994,19 @@ data_sources:
     used_for: "Conditional process-inventory and monitoring completeness for water, energy, raw materials, wastewater, waste gas, residues, and process-level monitoring where the represented installation falls within or appropriately uses the FDM context. Limitation: scope and applicability remain those of the Decision; no legal capacity threshold, BAT-AEL, monitoring frequency, or sector performance value is generalized to this PCR or to all slaughter/cutting facilities."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:89b7be1ef359a31d226e885f32b2a5e394da425a3d67ccedc1083e0d9318c73c"
+  source_sha256: "sha256:05737dfb27a970b318058ba7dc03faeddbe7e9feaae9e6c2adc0482030ab859f"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_7296"
+    - unit_id: "normative_7346"
       family: "system_boundary"
       span:
         start:
-          offset: 7296
-          line: 62
+          offset: 7346
+          line: 64
           column: 1
         end:
-          offset: 11073
-          line: 86
+          offset: 11123
+          line: 88
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Either sheep entering a represented slaughter/dressing joint process, or a documented sheep carcass/cut entering a separate cutting facility; the selected route and receipt condition shall be declared |\n| starting_condition_role | Upstream product input to a joint slaughter/cutting system from which unrendered sheep fat is recovered |\n| product_classification_scope | Sheep-only unrendered fatty tissue or raw fat corresponding to CPC 3.0 code 21514; no rendered fat and no other animal species |\n| recursive_input_rule | Purchased unrendered sheep fat of the same category that is consolidated, re-trimmed, conditioned, or repacked remains a technosphere product input with its own upstream dataset; it shall not be assigned zero burden or silently merged into foreground recovery |\n| upstream_dataset_requirement | A slaughter route requires an upstream sheep-production and live-animal transport dataset through the declared slaughter input; a cutting route requires an upstream carcass/cut dataset that includes sheep production, transport, slaughter, and prior joint-product allocation. Avoid gaps and double counting between the upstream dataset and this foreground |\n| disclosure | Declare route, facility, geography, period, lot, anatomical tissue origin, edible/other disposition, actual tissue convention, state before and after conditioning, cold-storage duration, packaging, inbound and outbound handovers, and whether downstream transport starts before or after the reference-flow handover |\n\n### Normative Boundary Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_sheep_unrendered_only` | Product identity and every represented lot | Include only segregated actual sheep fatty tissue/raw fat that has not undergone rendering or refining. Exclude and separately model rendered tallow or other products in CPC 21521-21529. | unsd-cpc-3-0-21514; codex-cxs-211-1999 |\n| `boundary_slaughter_cutting_trace` | Slaughter, dressing, cutting, separation, and trimming | Identify the operation where fat becomes a separately measured output and retain post-mortem disposition and species traceability through trimming and packaging. | codex-cxc-58-2005 |\n| `boundary_cold_chain` | Chilling, freezing, cold storage, and temperature-controlled handling | Include actual conditioning energy, refrigerant make-up or measured loss, storage duration, and product losses when these operations occur before handover; retain temperature records and excursions without importing a generic threshold. | codex-cxc-58-2005; eu-2019-2031-fdm-bat |\n| `boundary_packaging_and_handover` | Packaging, loading, and transport interface | Include packaging and on-site handling consumed before the declared handover. Exclude transport after handover by default; if delivery to a customer gate is claimed, add route-specific transport and move the reference handover accordingly. | codex-cxc-58-2005; eu-2021-2279-pef |\n| `boundary_recursive_input` | Purchased unrendered sheep fat used as an input | Link the purchased material to a verified upstream dataset and report only the incremental consolidation, trimming, conditioning, packaging, and losses in the current foreground. | eu-2021-2279-pef |\n| `boundary_resource_emission_inventory` | Represented food-processing operations where the FDM BAT scope is relevant | Collect process-level water, energy, raw-material, residue, wastewater, and direct-emission records for inventory completeness. Apply this as a data-collection completeness rule only when relevant; do not import legal capacity thresholds, emission limits, or performance levels into this PCR. | eu-2019-2031-fdm-bat |\n\n"
       headings:
@@ -1016,12 +1025,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 7296
-              line: 62
+              offset: 7346
+              line: 64
               column: 1
             end:
-              offset: 7317
-              line: 62
+              offset: 7367
+              line: 64
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1036,16 +1045,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_31886"
+    - unit_id: "normative_32807"
       family: "allocation"
       span:
         start:
-          offset: 31886
-          line: 502
+          offset: 32807
+          line: 542
           column: 1
         end:
-          offset: 33969
-          line: 512
+          offset: 34890
+          line: 552
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | Joint slaughter/dressing, cutting, utilities, cold storage, and packaging | First subdivide and directly assign separately metered material, energy, packaging, waste, and emission flows to the process and product that cause them. Document meters, equipment boundaries, and allocation periods. | eu-2021-2279-pef |\n| `allocation_joint_hierarchy` | Remaining multifunctional slaughter or cutting burdens | After subdivision, follow the PEF allocation hierarchy: avoid allocation through subdivision or other justified modelling where possible; where unavoidable, use a documented relevant physical causal relationship; if no defensible physical relationship exists, use another justified relationship such as economic value. Do not prescribe a sheep-fat allocation share in this PCR. | eu-2021-2279-pef |\n| `allocation_complete_denominator` | Joint-product denominator | Include every saleable or otherwise productive joint output from the same lot or allocation period. Record measured masses, product identities, disposition, prices and price period when economic allocation is used, and reconcile the allocation factors to one. | eu-2021-2279-pef |\n| `allocation_waste_and_credits` | Rejected tissue, wastewater, packaging waste, and productive residuals | Treat a flow as waste when the holder discards or is required to discard it. Do not award an avoided-product credit merely because a residual may have value; any substitution or recycling credit requires an explicitly documented downstream function and method consistent with the study goal. | eu-2021-2279-pef; codex-cxc-58-2005 |\n| `allocation_no_cross_species_default` | All allocation factors | Do not import mass yields, price ratios, physical relationships, or allocation shares from cattle, buffalo, goats, other ruminants, or mixed-species operations as a sheep-fat default. Use represented sheep-route records or report the result as unresolved. | unsd-cpc-3-0-21514 |\n\n"
       headings:
@@ -1064,12 +1073,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 31886
-              line: 502
+              offset: 32807
+              line: 542
               column: 1
             end:
-              offset: 31926
-              line: 502
+              offset: 32847
+              line: 542
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1084,16 +1093,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_48132"
+    - unit_id: "normative_49892"
       family: "validation"
       span:
         start:
-          offset: 48132
-          line: 555
+          offset: 49892
+          line: 596
           column: 1
         end:
-          offset: 51060
-          line: 569
+          offset: 52820
+          line: 610
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | Reference flow and product metadata | Fail if the product-flow UUID, Mass property UUID, Units of mass UUID, kg unit, CPC reference, or sheep-only unrendered identity does not exactly match this PCR. | unsd-cpc-3-0-21514 |\n| `validate_required_qualifiers` | Foreground data package | Fail if route, anatomical tissue origin/source cut, disposition, unrendered status, temperature state, tissue/moisture convention, packaging/tare, facility/period/lot, handover, or transport ownership is missing. | unsd-cpc-3-0-21514; codex-cxc-58-2005 |\n| `validate_rendering_excluded` | Process map and inventory | Fail if rendering, melting, extraction, refining, or production of tallow/rendered fat is included in the default foreground or if a CPC 21521-21529 product is used as the reference flow. | unsd-cpc-3-0-21514; codex-cxs-211-1999 |\n| `validate_species_and_route` | Input and output identities | Fail if another species, a mixed-species fat stream, or a borrowed other-ruminant yield/allocation parameter is used without explicit exclusion from the reference product and separate scenario treatment. | unsd-cpc-3-0-21514 |\n| `validate_mass_and_tare` | Mass balance and reference amount | Fail if net reference mass is not measured or verified, packaging tare is included in the 1 kg product, or material outputs and residuals are not reconciled; flag the provisional 1.00-2.00 QA interval only for review, never automatic substitution. | eu-2021-2279-pef |\n| `validate_allocation` | Joint slaughter/cutting burdens | Fail if direct subdivision was not considered, the allocation relationship is undocumented, joint outputs are omitted, factors do not sum to 1, or a default sheep-fat allocation share is asserted without represented evidence. | eu-2021-2279-pef |\n| `validate_cold_chain` | Chilled or frozen routes | Fail if conditioning/storage energy and product losses are omitted; fail if state, duration, measurement points, or excursions are undisclosed. Mark refrigerant emissions inconclusive when charge records are insufficient rather than assuming zero. | codex-cxc-58-2005; eu-2019-2031-fdm-bat |\n| `validate_transport_handover` | Dispatch and transport | Fail if the handover point or transport ownership is ambiguous. If delivery transport is included, require mode, distance, load, route, temperature-control energy where applicable, and a reference flow located at the delivery handover. | codex-cxc-58-2005; eu-2021-2279-pef |\n| `validate_source_limits` | Quantitative and legal claims | Fail if CXS 211-1999 composition/quality values are applied to unrendered fat, if CXC 58-2005 is used as LCA quantity evidence, or if EU 2019/2031 thresholds/performance values are generalized beyond their legal and sector scope. | codex-cxs-211-1999; codex-cxc-58-2005; eu-2019-2031-fdm-bat |\n\n"
       headings:
@@ -1112,12 +1121,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 48132
-              line: 555
+              offset: 49892
+              line: 596
               column: 1
             end:
-              offset: 48154
-              line: 555
+              offset: 49914
+              line: 596
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1136,311 +1145,311 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_sheep_unrendered_only"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 9018
-          line: 79
+          offset: 9068
+          line: 81
           column: 1
         end:
-          offset: 9329
-          line: 79
+          offset: 9379
+          line: 81
           column: 312
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_slaughter_cutting_trace"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 9330
-          line: 80
+          offset: 9380
+          line: 82
           column: 1
         end:
-          offset: 9609
-          line: 80
+          offset: 9659
+          line: 82
           column: 280
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 9610
-          line: 81
+          offset: 9660
+          line: 83
           column: 1
         end:
-          offset: 9988
-          line: 81
+          offset: 10038
+          line: 83
           column: 379
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_packaging_and_handover"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 9989
-          line: 82
+          offset: 10039
+          line: 84
           column: 1
         end:
-          offset: 10352
-          line: 82
+          offset: 10402
+          line: 84
           column: 364
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 10353
-          line: 83
+          offset: 10403
+          line: 85
           column: 1
         end:
-          offset: 10633
-          line: 83
+          offset: 10683
+          line: 85
           column: 281
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_resource_emission_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 10634
-          line: 84
+          offset: 10684
+          line: 86
           column: 1
         end:
-          offset: 11071
-          line: 84
+          offset: 11121
+          line: 86
           column: 438
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 31999
-          line: 506
+          offset: 32920
+          line: 546
           column: 1
         end:
-          offset: 32345
-          line: 506
+          offset: 33266
+          line: 546
           column: 347
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_joint_hierarchy"
       identity_kind: "explicit"
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 32346
-          line: 507
+          offset: 33267
+          line: 547
           column: 1
         end:
-          offset: 32834
-          line: 507
+          offset: 33755
+          line: 547
           column: 489
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_complete_denominator"
       identity_kind: "explicit"
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 32835
-          line: 508
+          offset: 33756
+          line: 548
           column: 1
         end:
-          offset: 33181
-          line: 508
+          offset: 34102
+          line: 548
           column: 347
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_and_credits"
       identity_kind: "explicit"
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 33182
-          line: 509
+          offset: 34103
+          line: 549
           column: 1
         end:
-          offset: 33621
-          line: 509
+          offset: 34542
+          line: 549
           column: 440
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_no_cross_species_default"
       identity_kind: "explicit"
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 33622
-          line: 510
+          offset: 34543
+          line: 550
           column: 1
         end:
-          offset: 33967
-          line: 510
+          offset: 34888
+          line: 550
           column: 346
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 48227
-          line: 559
+          offset: 49987
+          line: 600
           column: 1
         end:
-          offset: 48483
-          line: 559
+          offset: 50243
+          line: 600
           column: 257
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 48484
-          line: 560
+          offset: 50244
+          line: 601
           column: 1
         end:
-          offset: 48799
-          line: 560
+          offset: 50559
+          line: 601
           column: 316
     - pointer: "/validation_rules/2"
       rule_id: "validate_rendering_excluded"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 48800
-          line: 561
+          offset: 50560
+          line: 602
           column: 1
         end:
-          offset: 49092
-          line: 561
+          offset: 50852
+          line: 602
           column: 293
     - pointer: "/validation_rules/3"
       rule_id: "validate_species_and_route"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49093
-          line: 562
+          offset: 50853
+          line: 603
           column: 1
         end:
-          offset: 49382
-          line: 562
+          offset: 51142
+          line: 603
           column: 290
     - pointer: "/validation_rules/4"
       rule_id: "validate_mass_and_tare"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49383
-          line: 563
+          offset: 51143
+          line: 604
           column: 1
         end:
-          offset: 49716
-          line: 563
+          offset: 51476
+          line: 604
           column: 334
     - pointer: "/validation_rules/5"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 49717
-          line: 564
+          offset: 51477
+          line: 605
           column: 1
         end:
-          offset: 50023
-          line: 564
+          offset: 51783
+          line: 605
           column: 307
     - pointer: "/validation_rules/6"
       rule_id: "validate_cold_chain"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50024
-          line: 565
+          offset: 51784
+          line: 606
           column: 1
         end:
-          offset: 50368
-          line: 565
+          offset: 52128
+          line: 606
           column: 345
     - pointer: "/validation_rules/7"
       rule_id: "validate_transport_handover"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50369
-          line: 566
+          offset: 52129
+          line: 607
           column: 1
         end:
-          offset: 50703
-          line: 566
+          offset: 52463
+          line: 607
           column: 335
     - pointer: "/validation_rules/8"
       rule_id: "validate_source_limits"
       identity_kind: "explicit"
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 50704
-          line: 567
+          offset: 52464
+          line: 608
           column: 1
         end:
-          offset: 51058
-          line: 567
+          offset: 52818
+          line: 608
           column: 355
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 7296
-          line: 62
+          offset: 7346
+          line: 64
           column: 1
         end:
-          offset: 7317
-          line: 62
+          offset: 7367
+          line: 64
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_7296"
+      unit_id: "normative_7346"
       source_span:
         start:
-          offset: 7345
-          line: 66
+          offset: 7395
+          line: 68
           column: 1
         end:
-          offset: 8915
-          line: 73
+          offset: 8965
+          line: 75
           column: 331
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_31886"
+      unit_id: "normative_32807"
       source_span:
         start:
-          offset: 31886
-          line: 502
+          offset: 32807
+          line: 542
           column: 1
         end:
-          offset: 31926
-          line: 502
+          offset: 32847
+          line: 542
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_48132"
+      unit_id: "normative_49892"
       source_span:
         start:
-          offset: 48132
-          line: 555
+          offset: 49892
+          line: 596
           column: 1
         end:
-          offset: 48154
-          line: 555
+          offset: 49914
+          line: 596
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1449,5 +1458,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:89b7be1ef359a31d226e885f32b2a5e394da425a3d67ccedc1083e0d9318c73c"
-  generated_content_sha256: "sha256:9d4898b6c01fcf1099d1e1c7432f27c9965cd35a210f0449f75f202a6a1657c1"
+    sha256: "sha256:05737dfb27a970b318058ba7dc03faeddbe7e9feaae9e6c2adc0482030ab859f"
+  generated_content_sha256: "sha256:a16a4650b87d72ef30e0f63c295fdf5cdf8dc10416a0154978b9b72d7d0ad537"

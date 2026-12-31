@@ -44,16 +44,16 @@ upstream.
 | How much | 1 kg fat-and-protein-corrected milk (FPCM), corrected to 4.0% fat and 3.3% true protein |
 | How well | Raw whole cattle milk meeting the declared farm-gate specification, with measured physical mass, fat content, true-protein content, temperature, and saleable status |
 | How long or cycle | One representative reporting year or another declared period covering seasonal variation and a stable herd production cycle |
-| reference_flow_link | The physical raw-milk output is converted to FPCM with `calc_fpcm`; all inventory values are normalized to 1 kg FPCM delivered at the farm gate |
+| reference_flow_link | `raw_cattle_milk` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg FPCM |
+| Reference amount | 1 |
 | Reference product flow | Raw milk of cattle `aa8aebbb-724a-417b-8372-2dccd499ce71` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
-| Required qualifiers | cattle species; raw and unprocessed state; farm-gate geography; production system; reporting period; farm-gate temperature; physical milk mass; fat percentage; true-protein percentage; calculated FPCM mass; saleable milk status |
+| Required qualifiers | cattle species; raw and unprocessed state; farm-gate geography; production system; reporting period; farm-gate temperature; physical milk mass; fat percentage; true-protein percentage; calculated FPCM mass; saleable milk status; physical milk mass per 1 kg FPCM |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset
 metadata, process notes, reference-flow comments, product descriptions, or equivalent fields. Missing required
@@ -118,7 +118,7 @@ with origin, animal class, as-fed mass, and dry-matter fraction.
 - Amount rule: Sum feed dry matter consumed by all represented herd classes and normalize by farm-gate FPCM.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_records`
@@ -141,7 +141,7 @@ herd operations; keep distinct supplied flows in the concrete data package.
 - Amount rule: Metered use or invoice-reconciled site use assigned by documented physical drivers.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_herd_resource_records`
@@ -163,7 +163,7 @@ Record purchased or transferred replacement cattle separately from births within
 - Amount rule: Calculate live weight entering from animal movement and weight records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_herd_records`
@@ -185,7 +185,7 @@ Record calves, culled cows, heifers, and other live cattle leaving the farm by a
 - Amount rule: Calculate total live weight leaving from animal movement and weight records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_herd_records`
@@ -199,7 +199,7 @@ Record manure transferred internally to each storage or treatment route, includi
 - Amount rule: Calculate by route from excretion, bedding, and collected dilution-water records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -223,7 +223,7 @@ Record animals that die within the farm boundary by class, mass, and treatment r
 - Amount rule: Sum recorded mortality mass and normalize by FPCM.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_herd_records`
@@ -242,13 +242,14 @@ Record animals that die within the farm boundary by class, mass, and treatment r
 
 Calculate CH4 from enteric fermentation for every represented cattle class using consistent activity,
 productivity, diet, and region-specific method parameters.
+Calculate emissions for the reporting period using `calc_enteric_ch4`.
 
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg CH4
-- Amount rule: Apply `calc_enteric_ch4` and normalize the period result by farm-gate FPCM.
+- Amount rule: Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_herd_records`
@@ -278,7 +279,7 @@ consistent with the internal herd output.
 - Amount rule: Equal `manure_internal` after route disaggregation; internal transfers cancel in the aggregated system.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -301,7 +302,7 @@ with classification as residue, co-product, or waste.
 - Amount rule: Measured dispatch quantity by product and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_manure_records`
@@ -325,7 +326,7 @@ Record manure classified and managed as waste, its destination, and treatment bu
 - Amount rule: Measured or mass-balanced waste quantity by destination.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -343,13 +344,14 @@ Record manure classified and managed as waste, its destination, and treatment bu
 ###### Methane from manure management to air (`manure_methane`)
 
 Calculate manure CH4 by animal class, volatile solids, management system, climate, and methane conversion.
+Calculate emissions for the reporting period using `calc_manure_ch4`.
 
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg CH4
-- Amount rule: Apply `calc_manure_ch4` and normalize by farm-gate FPCM.
+- Amount rule: Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -366,13 +368,14 @@ Calculate manure CH4 by animal class, volatile solids, management system, climat
 ###### Nitrous oxide from manure management to air (`manure_nitrous_oxide`)
 
 Calculate direct and applicable indirect N2O without double counting field-application emissions.
+Calculate emissions for the reporting period using `calc_manure_n2o`.
 
 - Selected flow: Nitrous oxide to air
 - Flow property / unit: Mass / kg N2O
-- Amount rule: Apply `calc_manure_n2o` and normalize by farm-gate FPCM.
+- Amount rule: Divide the emissions attributable to milk after allocation by the total saleable farm-gate FPCM for the same period. Normalize once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -395,7 +398,7 @@ Record or calculate NH3 consistently with the manure nitrogen balance and indire
 - Amount rule: Apply the declared regional method to collected manure nitrogen and management-system records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_manure_records`
@@ -425,7 +428,7 @@ irrigation water, and contracted field operations separately in the concrete pac
 - Amount rule: Field-operation and purchase records reconciled to managed area and feed output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_on_farm_feed_records`
@@ -455,7 +458,7 @@ Record usable crop, pasture, forage, or conserved-feed dry matter transferred to
 - Amount rule: Harvested or grazed dry matter available after measured field and storage losses.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_on_farm_feed_records`
@@ -482,7 +485,7 @@ concrete package, consistently with nitrogen inputs, crop uptake, grazing, and m
 - Amount rule: Apply the declared IPCC and nutrient-flow methods without double counting manure-storage emissions.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_on_farm_feed_records`
@@ -512,7 +515,7 @@ milking, cooling, and milk-storage resources to milk.
 - Amount rule: Sub-meter, dosing, service, and invoice records reconciled to site totals.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milking_records`
@@ -533,17 +536,18 @@ milking, cooling, and milk-storage resources to milk.
 
 ##### Product flows
 
-###### Raw cattle milk at the farm gate (`raw_cattle_milk`)
+###### Raw cattle milk at the farm gate on an FPCM basis (`raw_cattle_milk`)
 
 The final product is saleable raw whole cattle milk ready to leave on-farm storage. Physical mass and measured
 composition are retained alongside the FPCM-normalized result.
+The 1 kg reported here is fat-and-protein-corrected milk (FPCM). Calculate the actual delivered mass using `calc_physical_milk_per_fpcm`. Never assume a fixed delivery of 1 kg of physical milk.
 
 - Selected flow: Raw milk of cattle `aa8aebbb-724a-417b-8372-2dccd499ce71`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Calculate the physical raw-milk mass corresponding to 1 kg FPCM with `calc_fpcm`.
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg FPCM at the farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milk_output_records`
@@ -568,7 +572,7 @@ Record wastewater by treatment route and rejected or discarded milk separately f
 - Amount rule: Metered, water-balanced, or disposition-record quantity by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_milk_output_records`
@@ -593,7 +597,7 @@ CO2-equivalent values.
 - Amount rule: Equipment inventory balance or service-record loss assigned to milk cooling.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg FPCM at farm gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_milking_records`
@@ -621,19 +625,20 @@ CO2-equivalent values.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_herd_records` | `herd_and_feed_management` | Herd structure, movements, live weight, mortality, and enteric parameters | Animal register and herd-performance records | animal_class; head_count; entry_date; exit_date; exit_reason; live_weight; body_weight; milk_yield; feed_digestibility; gross_energy_intake | Farm register, calibrated scales or documented weight estimation, and herd-system export | head; kg live weight; kg milk; MJ/head/day | Continuous events, monthly summary | At least one representative 12-month period; longer averaging when unstable | All cattle supporting reported milk | Reconcile opening stock + births + purchases - sales - transfers - deaths = closing stock; aggregate animal-days | Register reconciliation, scale calibration or method, missing-event log, and system export |
-| `cp_feed_records` | `herd_and_feed_management` | Feed ration and bedding | Purchase, mixing, inventory, grazing, and laboratory records | material_id; origin; animal_class; as_fed_mass; dry_matter_fraction; opening_stock; closing_stock; feed_waste; bedding_mass | Weighbridge, invoices, mixer logs, feed analyses, grazing estimate, and stock reconciliation | kg as fed; kg dry matter; % dry matter | Batch or daily, monthly summary | Same representative period as milk and herd | All feed and bedding used by represented herd | Inputs + opening stock - closing stock - losses; convert to dry matter and normalize by FPCM | Calibration, invoices, laboratory certificates, and reconciliation difference |
-| `cp_herd_resource_records` | `herd_and_feed_management` | Herd water and housing energy | Meter, invoice, and equipment-operation records | meter_id; carrier; opening_reading; closing_reading; invoice_quantity; equipment_hours; allocation_driver | Sub-meter preferred; otherwise site reconciliation with physical allocation | kg water; kWh; MJ; kg or L fuel | Monthly | Same representative period as milk | Herd housing and service areas, excluding separately metered milking | Reconcile meters and invoices; preserve distinct carriers | Meter calibration, invoices, conversion factors, and allocation worksheet |
-| `cp_manure_records` | `manure_management` | Manure quantity, composition, route, treatment, export, and emissions | Manure-management and nutrient-balance records | animal_class; volatile_solids; nitrogen_excretion; bedding; dilution_water; management_system; climate; storage_duration; treatment; exported_mass; destination | Records, engineering balance, manure analysis, storage measurement, and method calculation | kg manure; kg volatile solids; kg N; days; kg product | Event or batch, monthly summary | Same period as herd and milk | Every manure route for all represented herd classes | Reconcile generated, stored, treated, applied, exported, and disposed manure; calculate by route | Sampling, laboratory results, storage dimensions, receipts, balance closure, and factor provenance |
-| `cp_on_farm_feed_records` | `on_farm_feed_production` | Managed crop and pasture inputs, outputs, land, and nutrient losses | Field-operation, harvest, grazing, and land records | field_id; crop_or_pasture; area; seed; fertilizer; nutrient_content; manure_applied; crop_protection; fuel; electricity; irrigation; yield; dry_matter; residue; grazing_days; previous_land_use | Field logs, invoices, calibrated application records, yield measurement, grazing records, and spatial evidence | ha; kg; kg nutrient; MJ; kWh; kg water; kg dry matter | Each operation and harvest | Crop years supplying feed to milk period | All directly managed feed land and included contracted operations | Allocate field inputs to harvested or grazed dry matter; retain crop, field, and year | Completeness, calibration, invoices, dry-matter tests, yield reconciliation, and land evidence |
-| `cp_milking_records` | `milking_cooling_storage` | Milking, cleaning, cooling, storage, water, energy, chemicals, and refrigerant | Meter, dosing, service, and cleaning-cycle records | electricity; fuel; water; cleaning_agent; dose; cleaning_cycles; refrigerant_type; refrigerant_added; tank_temperature | Sub-meter, invoice, dosing logs, controller, service records, and water balance | kWh; MJ; kg water; kg chemical; kg refrigerant; °C | Daily or batch, monthly reconciliation | Same period as milk output | All parlours, milk rooms, cooling, and farm storage | Directly assign measured milking/cooling loads to milk and reconcile with site totals | Calibration, invoices, dosing checks, service certificates, temperature logs, and balance closure |
-| `cp_milk_output_records` | `milking_cooling_storage` | Physical milk, composition, internal use, rejected milk, wastewater, and saleable output | Tank, processor receipt, laboratory, disposition, and water-balance records | milk_mass; milk_volume; density; fat_percent; true_protein_percent; temperature; saleable_mass; calf_feed_mass; rejected_mass; wastewater; destination; timestamp | Calibrated tank or weigh record linked to laboratory composition, processor receipt, and water balance | kg; L; kg/L; % by mass; °C | Each pickup or batch; representative composition testing | Same period as herd and resource records, including seasonality | All produced milk, every disposition, and related wastewater | Reconcile produced = saleable + internal use + rejected + inventory change; calculate FPCM by batch or period | Tank calibration, laboratory QA, receipts, density method, and mass-balance closure |
+| `cp_herd_records` | `herd_and_feed_management` | Herd structure, movements, live weight, mortality, and enteric parameters | Animal register and herd-performance records | animal_class; head_count; entry_date; exit_date; exit_reason; live_weight; body_weight; milk_yield; feed_digestibility; gross_energy_intake | Farm register, calibrated scales or documented weight estimation, and herd-system export. Reconcile opening stock + births + purchases - sales - transfers - deaths = closing stock; aggregate animal-days. | head; kg live weight; kg milk; MJ/head/day | Continuous events, monthly summary | At least one representative 12-month period; longer averaging when unstable | All cattle supporting reported milk | per 1 kg reference flow | Register reconciliation, scale calibration or method, missing-event log, and system export |
+| `cp_feed_records` | `herd_and_feed_management` | Feed ration and bedding | Purchase, mixing, inventory, grazing, and laboratory records | material_id; origin; animal_class; as_fed_mass; dry_matter_fraction; opening_stock; closing_stock; feed_waste; bedding_mass | Weighbridge, invoices, mixer logs, feed analyses, grazing estimate, and stock reconciliation. Inputs + opening stock - closing stock - losses; convert to dry matter and normalize by FPCM. | kg as fed; kg dry matter; % dry matter | Batch or daily, monthly summary | Same representative period as milk and herd | All feed and bedding used by represented herd | per 1 kg reference flow | Calibration, invoices, laboratory certificates, and reconciliation difference |
+| `cp_herd_resource_records` | `herd_and_feed_management` | Herd water and housing energy | Meter, invoice, and equipment-operation records | meter_id; carrier; opening_reading; closing_reading; invoice_quantity; equipment_hours; allocation_driver | Sub-meter preferred; otherwise site reconciliation with physical allocation. Reconcile meters and invoices; preserve distinct carriers. | kg water; kWh; MJ; kg or L fuel | Monthly | Same representative period as milk | Herd housing and service areas, excluding separately metered milking | per 1 kg reference flow | Meter calibration, invoices, conversion factors, and allocation worksheet |
+| `cp_manure_records` | `manure_management` | Manure quantity, composition, route, treatment, export, and emissions | Manure-management and nutrient-balance records | animal_class; volatile_solids; nitrogen_excretion; bedding; dilution_water; management_system; climate; storage_duration; treatment; exported_mass; destination | Records, engineering balance, manure analysis, storage measurement, and method calculation. Reconcile generated, stored, treated, applied, exported, and disposed manure; calculate by route. | kg manure; kg volatile solids; kg N; days; kg product | Event or batch, monthly summary | Same period as herd and milk | Every manure route for all represented herd classes | per 1 kg reference flow | Sampling, laboratory results, storage dimensions, receipts, balance closure, and factor provenance |
+| `cp_on_farm_feed_records` | `on_farm_feed_production` | Managed crop and pasture inputs, outputs, land, and nutrient losses | Field-operation, harvest, grazing, and land records | field_id; crop_or_pasture; area; seed; fertilizer; nutrient_content; manure_applied; crop_protection; fuel; electricity; irrigation; yield; dry_matter; residue; grazing_days; previous_land_use | Field logs, invoices, calibrated application records, yield measurement, grazing records, and spatial evidence. Allocate field inputs to harvested or grazed dry matter; retain crop, field, and year. | ha; kg; kg nutrient; MJ; kWh; kg water; kg dry matter | Each operation and harvest | Crop years supplying feed to milk period | All directly managed feed land and included contracted operations | per 1 kg reference flow | Completeness, calibration, invoices, dry-matter tests, yield reconciliation, and land evidence |
+| `cp_milking_records` | `milking_cooling_storage` | Milking, cleaning, cooling, storage, water, energy, chemicals, and refrigerant | Meter, dosing, service, and cleaning-cycle records | electricity; fuel; water; cleaning_agent; dose; cleaning_cycles; refrigerant_type; refrigerant_added; tank_temperature | Sub-meter, invoice, dosing logs, controller, service records, and water balance. Directly assign measured milking/cooling loads to milk and reconcile with site totals. | kWh; MJ; kg water; kg chemical; kg refrigerant; °C | Daily or batch, monthly reconciliation | Same period as milk output | All parlours, milk rooms, cooling, and farm storage | per 1 kg reference flow | Calibration, invoices, dosing checks, service certificates, temperature logs, and balance closure |
+| `cp_milk_output_records` | `milking_cooling_storage` | Physical milk, composition, internal use, rejected milk, wastewater, and saleable output | Tank, processor receipt, laboratory, disposition, and water-balance records | milk_mass; milk_volume; density; fat_percent; true_protein_percent; temperature; saleable_mass; calf_feed_mass; rejected_mass; wastewater; destination; timestamp | Calibrated tank or weigh record linked to laboratory composition, processor receipt, and water balance. Reconcile produced = saleable + internal use + rejected + inventory change; calculate FPCM by batch or period. | kg; L; kg/L; % by mass; °C | Each pickup or batch; representative composition testing | Same period as herd and resource records, including seasonality | All produced milk, every disposition, and related wastewater | per 1 kg reference flow | Tank calibration, laboratory QA, receipts, density method, and mass-balance closure |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
 | `calc_fpcm` | Physical raw cattle milk | `FPCM (kg) = milk mass (kg) × [0.1226 × fat% + 0.0776 × true protein% + 0.2534]`; apply composition values as percentages, calculate at the most representative batch or period resolution, and sum before normalization. | milk_mass; fat_percent; true_protein_percent | kg FPCM | `idf-dairy-carbon-footprint-2022` |
+| `calc_physical_milk_per_fpcm` | `raw_cattle_milk` | Divide measured total saleable raw milk mass by the positive sum of FPCM from `calc_fpcm` for the same lots and period. Use this physical equivalent for deliveries and mass balances. Count the output only once. | saleable_mass; saleable_FPCM | kg raw milk/kg FPCM | `idf-dairy-carbon-footprint-2022`; `mass-balance-identity` |
 | `calc_saleable_milk_balance` | Milk dispositions | `total physical milk produced = saleable farm-gate milk + internal milk use + rejected milk + closing inventory - opening inventory`; investigate unexplained imbalance and normalize only saleable output. | total_milk; saleable_milk; internal_use; rejected_milk; opening_inventory; closing_inventory | reconciled kg physical milk and kg FPCM | `mass-balance-identity`; `idf-dairy-carbon-footprint-2022` |
 | `calc_milk_allocation` | Shared dairy-herd burdens | `AF_milk = (NE_L × M_FPCM) / ((NE_L × M_FPCM) + Σ(NE_G,i × M_liveweight,i))`; `AF_live_animals = 1 - AF_milk`. Use IDF class-specific net-energy values or justified values and directly assign separable activities first. | M_FPCM; animal_class; M_liveweight_i; NE_L; NE_G_i; directly_attributable_burdens | disclosed allocation factors and allocated shared inventory | `idf-dairy-carbon-footprint-2022` |
 | `calc_enteric_ch4` | All represented cattle classes | Use the appropriate IPCC 2019 Refinement tier. Prefer Tier 2 when gross-energy intake, methane conversion, animal class, productivity, and diet data are available; otherwise use the most representative permitted factor and disclose the limitation. | animal_days; animal_class; gross_energy_intake or emission_factor; methane_conversion_factor; productivity; diet | kg CH4 from enteric fermentation | `ipcc-2019-livestock-manure` |

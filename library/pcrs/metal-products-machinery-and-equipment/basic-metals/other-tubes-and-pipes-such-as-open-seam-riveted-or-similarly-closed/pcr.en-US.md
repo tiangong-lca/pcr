@@ -33,16 +33,18 @@ The declared product must identify the steel grade, input-stock form, cross-sect
 | How much | 1 kg net mass of conforming, unpackaged product |
 | How well | Meets the declared grade, dimensions, closure route, seam configuration, surface state, and applicable inspection acceptance criteria |
 | How long or cycle | One production batch at factory-gate release; service life is outside the boundary |
-| reference_flow_link | `reference_product_flow` |
+| reference_flow_link | `out_reference_product` |
 
 | Field | Value |
 |---|---|
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other tubes and pipes, such as open seam, riveted or similarly closed `29ae082c-4fd0-45b8-8138-a85adf168ea4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
 | Reference unit | kg |
 | Required qualifiers | Steel grade; input-stock form; cross-section; outside dimensions; wall thickness; length; closure route; seam or joint configuration; coating or surface state; heat-treatment state; plant and geography; scrap and wastewater destinations; gas reference conditions; factory-gate delivery state |
+
+Product and gate — `reference_product_flow`
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Always include; replace the representative public flow only with an exact grade, product-state, geography, and technology match.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -117,7 +119,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Always include electricity consumed by the preparation and forming process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_doe_roll_forming_2003`
@@ -133,7 +135,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when wet cutting, sawing, or edge preparation consumes cutting fluid.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`
@@ -149,7 +151,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when natural gas is used directly for cutting or edge preparation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources:
@@ -165,7 +167,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when oxygen-assisted cutting is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources:
@@ -185,7 +187,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Always include as a non-negative output; report zero only with reconciled batch evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`
@@ -201,7 +203,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when spent coolant leaves the foreground process.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources:
@@ -219,7 +221,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include when fossil fuel is combusted in material preparation or cutting.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Sources:
@@ -241,7 +243,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only for riveted closure; for another mechanical closure, add its exact atomic closure material as a distinct foreground flow rather than relabeling this row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_nist_riveted_pipe_2009`
@@ -257,7 +259,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when a mechanical closure process is performed; exclude for open-seam release.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_nist_riveted_pipe_2009`
@@ -277,7 +279,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when mechanical closure produces segregated steel scrap.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources:
@@ -299,7 +301,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when water is used in surface conditioning, rinsing, or quenching.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -315,7 +317,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when sodium hydroxide is used for alkaline cleaning; do not use this row for other cleaning chemicals.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_jrc_fmp_bref_2022`
@@ -331,7 +333,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when direct natural-gas thermal conditioning is performed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`
@@ -347,7 +349,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Always include electricity consumed by the release process; document which optional operations occurred.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -361,13 +363,15 @@ This atomic exchange crosses the named process boundary and is quantified using 
 
 This atomic exchange crosses the named process boundary and is quantified using the stated amount rule.
 
+Output measurement — Measure net mass of product that passes the declared dimensional, seam-route, surface, and inspection acceptance criteria.
+
 - Selected flow: Other tubes and pipes, such as open seam, riveted or similarly closed `29ae082c-4fd0-45b8-8138-a85adf168ea4`
 - Flow property / unit: Mass / kg
-- Amount rule: Measure net mass of product that passes the declared dimensional, seam-route, surface, and inspection acceptance criteria.
+- Amount rule: 1 kg
 - Inclusion condition: Always include as the quantitative reference output.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site specific (`site_specific`)
-- Normalization basis: Exactly 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_unsd_cpc_3_0_2025`
@@ -385,7 +389,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when a segregated alkaline cleaning bath is discharged; do not combine it with rinse wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_jrc_fmp_bref_2022`
@@ -401,7 +405,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include only when cleaning or rinsing generates a separate wastewater stream; exclude spent concentrated alkaline bath already reported above.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Sources: `src_epa_steel_pipe_1995`; `src_jrc_fmp_bref_2022`
@@ -419,7 +423,7 @@ This atomic exchange crosses the named process boundary and is quantified using 
 - Inclusion condition: Include when fossil fuel is combusted for surface or thermal conditioning.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology specific (`technology_specific`)
-- Normalization basis: Per 1 kg net conforming reference product at factory-gate release
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Sources:
@@ -435,13 +439,15 @@ This atomic exchange crosses the named process boundary and is quantified using 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `cp_material_preparation` | `material_preparation_and_forming` | All input and output rows in material preparation and forming | Meter, scale, material issue, stock and waste records | Quantity, unit, time, batch, equipment, stock change, gas conditions, destination | Reconcile process-specific meters and mass records to batches and conforming output | kg; m3; MJ | Each batch or transaction, aggregated for the reporting period | Same representative reporting period as the reference output | Declared manufacturing site | Sum applicable atomic rows separately and normalize by net conforming output | Calibration, invoices, batch travelers, stock records and waste manifests |
-| `cp_mechanical_closure` | `mechanical_seam_closure` | Rivets, closure electricity and closure scrap | Material issue, joint drawing, meter and scrap records | Rivet count and mass, returned rivets, equipment energy, scrap mass, batch and route | Reconcile route-specific issue and meter records to joint configuration and output | kg; MJ | Each applicable batch, aggregated for the reporting period | Same representative reporting period as the reference output | Declared mechanical-closure line | Include only mechanically closed routes; sum atomic rows and normalize | Joint drawings, issue-return records, meter records and scrap weights |
-| `cp_surface_release` | `surface_conditioning_and_release` | Conditioning inputs, wastes, emissions and reference output | Meter, bath, fuel, laboratory, scale, acceptance and waste records | Water, chemical concentration, energy, fuel conditions, waste quantity, output mass, acceptance | Reconcile operation-specific records, calculate emissions from collected fuel where not measured, and link release mass to acceptance | kg; m3; MJ | Each batch, meter period or disposal, aggregated for the reporting period | Same representative reporting period as the reference output | Declared conditioning and release operations | Preserve atomic rows and optional-route flags; normalize by accepted net output | Calibration, concentration tests, fuel specifications, acceptance and disposal records |
+| `cp_material_preparation` | `material_preparation_and_forming` | All input and output rows in material preparation and forming | Meter, scale, material issue, stock and waste records | Quantity, unit, time, batch, equipment, stock change, gas conditions, destination | Reconcile process-specific meters and mass records to batches and conforming output. Sum applicable atomic rows separately and normalize by net conforming output | kg; m3; MJ | Each batch or transaction, aggregated for the reporting period | Same representative reporting period as the reference output | Declared manufacturing site | per 1 kg reference flow | Calibration, invoices, batch travelers, stock records and waste manifests |
+| `cp_mechanical_closure` | `mechanical_seam_closure` | Rivets, closure electricity and closure scrap | Material issue, joint drawing, meter and scrap records | Rivet count and mass, returned rivets, equipment energy, scrap mass, batch and route | Reconcile route-specific issue and meter records to joint configuration and output. Include only mechanically closed routes; sum atomic rows and normalize | kg; MJ | Each applicable batch, aggregated for the reporting period | Same representative reporting period as the reference output | Declared mechanical-closure line | per 1 kg reference flow | Joint drawings, issue-return records, meter records and scrap weights |
+| `cp_surface_release` | `surface_conditioning_and_release` | Conditioning inputs, wastes, emissions and reference output | Meter, bath, fuel, laboratory, scale, acceptance and waste records | Water, chemical concentration, energy, fuel conditions, waste quantity, output mass, acceptance | Reconcile operation-specific records, calculate emissions from collected fuel where not measured, and link release mass to acceptance. Preserve atomic rows and optional-route flags; normalize by accepted net output | kg; m3; MJ | Each batch, meter period or disposal, aggregated for the reporting period | Same representative reporting period as the reference output | Declared conditioning and release operations | per 1 kg reference flow | Calibration, concentration tests, fuel specifications, acceptance and disposal records |
 
 ### Calculation Rules
 

@@ -39,7 +39,7 @@ The category is deliberately broader than any single fuel, power band, cylinder 
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Internal combustion piston engine, other than for motor vehicles and aircraft |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,12 +98,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the mass of alloy steel entering site-controlled manufacture for shafts, gears, fasteners, valves, or other declared engine parts. Grade, product form, recycled content claim, supplier geography, and upstream route remain required qualifiers.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Alloy steel `4f2d85d4-e6ed-4f74-8063-492513b93cde`
 - Flow property / unit: Mass / kg
 - Amount rule: net alloy-steel input issued to the declared engine production during the reference period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -113,12 +115,14 @@ Record the mass of alloy steel entering site-controlled manufacture for shafts, 
 
 Record gray cast iron entering site-controlled manufacture for blocks, heads, liners, housings, or other declared parts. The Tiangong UUID remains unresolved; do not substitute pig iron.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Gray cast iron
 - Flow property / unit: Mass / kg
 - Amount rule: net gray-cast-iron input issued to the declared engine production during the reference period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -128,12 +132,14 @@ Record gray cast iron entering site-controlled manufacture for blocks, heads, li
 
 Record aluminium alloy when the declared engine uses aluminium blocks, heads, pistons, housings, or other site-controlled parts. Alloy designation, product form, supplier geography, and upstream route remain required qualifiers.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Aluminium alloy `28b47d6d-68b4-4810-b764-01a1fc1352dc`
 - Flow property / unit: Mass / kg
 - Amount rule: net aluminium-alloy input issued to the declared engine production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_materials`
@@ -143,12 +149,14 @@ Record aluminium alloy when the declared engine uses aluminium blocks, heads, pi
 
 Record net cutting-fluid concentrate or ready-to-use fluid crossing the site boundary for machining. Declare formulation class, dilution basis, make-up, recovery, and closing stock.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Cutting Fluid `576d250f-4f36-4385-939d-0f03b8f95a10`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased and opening-stock cutting fluid plus make-up, less recovered closing stock and off-site returned fluid
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_machining_consumables`
@@ -158,12 +166,14 @@ Record net cutting-fluid concentrate or ready-to-use fluid crossing the site bou
 
 Record process water added to water-miscible cutting fluids, parts washing, or machining systems within this process. Cooling-tower make-up outside the allocated machining system is not included here.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: submetered or tank-balance process-water input allocated to component machining
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_machining_consumables`
@@ -173,12 +183,14 @@ Record process water added to water-miscible cutting fluids, parts washing, or m
 
 Record imported electricity for machine tools, pumps, mist collection, washing, and process-local auxiliaries assigned to machining.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered machining electricity, or documented machine-time allocation of site electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -200,12 +212,14 @@ No elementary input is prescribed; add a specific elementary resource row only w
 
 Record the measured mass of conforming machined parts transferred to assembly as a foreground internal intermediate. Create a dataset-local internal flow paired with `machined_engine_parts_input`.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Machined engine parts, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: accepted transfer mass recorded at machining release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfers`
@@ -217,12 +231,14 @@ Record the measured mass of conforming machined parts transferred to assembly as
 
 Record segregated steel chips and swarf leaving machining for recycling, treatment, or disposal; declare entrained-fluid treatment and destination.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Steel scrap, machining chips `c978e4fc-350b-4fb6-8021-90eb5a6ed034`
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated outgoing mass plus closing stock less opening stock for the reference period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_outputs`
@@ -232,12 +248,14 @@ Record segregated steel chips and swarf leaving machining for recycling, treatme
 
 Record aluminium-alloy chips and swarf separately when aluminium machining occurs. The UUID remains unresolved because the candidates did not provide the required material-specific mass identity.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Aluminium-alloy machining chips
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated outgoing mass plus closing stock less opening stock for the reference period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_outputs`
@@ -247,12 +265,14 @@ Record aluminium-alloy chips and swarf separately when aluminium machining occur
 
 Record spent metalworking fluid leaving the site, excluding separately weighed free metal chips. Declare whether the waste is oil-based or water-miscible and its off-site destination.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Spent metalworking fluid
 - Flow property / unit: Mass / kg
 - Amount rule: consignment mass or tank balance for spent metalworking fluid sent off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -272,12 +292,14 @@ No default elementary output is prescribed; measured machining aerosols must be 
 
 Record the receiving side of the foreground internal transfer from `machined_engine_parts_output` using the same dataset-local flow and amount.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Machined engine parts, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: accepted transfer mass received by assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfers`
@@ -287,12 +309,14 @@ Record the receiving side of the foreground internal transfer from `machined_eng
 
 Record lubricating oil filled into and shipped with the engine. Do not include test oil that is recovered and remains in the test system unless net consumption crosses the process boundary.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass / kg
 - Amount rule: calibrated fill mass shipped with accepted engines plus unrecovered test-system losses assigned to the product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_consumables`
@@ -302,12 +326,14 @@ Record lubricating oil filled into and shipped with the engine. Do not include t
 
 Record sodium hydroxide only when it is added to an aqueous parts-cleaning bath. Declare product concentration and report the active-product mass consistently.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased sodium-hydroxide product added to cleaning baths, adjusted for concentration when records are solution mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_consumables`
@@ -317,12 +343,14 @@ Record sodium hydroxide only when it is added to an aqueous parts-cleaning bath.
 
 Record process water used in aqueous cleaning, rinsing, leak testing, or product filling within assembly; declare any water shipped inside the engine separately in the flow comment.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: submetered or tank-balance process-water input allocated to assembly and cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_consumables`
@@ -332,12 +360,14 @@ Record process water used in aqueous cleaning, rinsing, leak testing, or product
 
 Record imported electricity for cleaning, assembly tools, filling, ventilation, and process-local auxiliaries assigned to this process.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered assembly electricity, or documented production-time allocation of site electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_energy`
@@ -359,12 +389,14 @@ No elementary input is prescribed for this process.
 
 Record the measured mass of the assembled engine transferred to final inspection and testing as a foreground internal intermediate. Create a dataset-local flow paired with `untested_engine_input`.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Assembled untested internal-combustion piston engine, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: accepted transfer mass recorded at assembly release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfers`
@@ -376,12 +408,14 @@ Record the measured mass of the assembled engine transferred to final inspection
 
 Record wastewater crossing the assembly-process boundary to sewer or treatment when aqueous cleaning, rinsing, or leak testing occurs. Declare destination and whether mass includes entrained oil or cleaner.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Wastewater `d2d44ce1-c0f4-461d-9413-f4b33e0d200f`
 - Flow property / unit: Mass / kg
 - Amount rule: discharge-meter reading or tank balance for wastewater sent to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -401,12 +435,14 @@ No direct discharge to the environment is assumed. If wastewater bypasses treatm
 
 Record the receiving side of the foreground internal transfer from `untested_engine_output` using the same dataset-local flow and amount.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Assembled untested internal-combustion piston engine, internal intermediate
 - Flow property / unit: Mass / kg
 - Amount rule: accepted transfer mass received by final inspection and testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_internal_transfers`
@@ -416,12 +452,14 @@ Record the receiving side of the foreground internal transfer from `untested_eng
 
 Record diesel fuel consumed only for compression-ignition engine hot tests or fuel-system acceptance tests. Grade, biofuel fraction, supplier, and test route remain required qualifiers.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: opening stock plus receipts less closing stock, returns, and separately measured fuel used outside the declared tests
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuels`
@@ -431,12 +469,14 @@ Record diesel fuel consumed only for compression-ignition engine hot tests or fu
 
 Record gaseous natural gas only for engines tested on that fuel. Declare composition, supply pressure, and volume reference conditions.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: test-cell meter volume at declared reference conditions less non-test consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuels`
@@ -446,12 +486,14 @@ Record gaseous natural gas only for engines tested on that fuel. Declare composi
 
 Record gasoline only for spark-ignition engine hot tests or fuel-system acceptance tests. Grade, oxygenate and biofuel content, supplier, and test route remain required qualifiers.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Gasoline `e6677cd5-b574-4e00-a3bd-c373ac796135`
 - Flow property / unit: Mass / kg
 - Amount rule: opening stock plus receipts less closing stock, returns, and separately measured non-test consumption
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_fuels`
@@ -461,12 +503,14 @@ Record gasoline only for spark-ignition engine hot tests or fuel-system acceptan
 
 Record imported electricity for dynamometers, pumps, controls, ventilation, and test-cell auxiliaries. Record exported or recovered dynamometer power separately and do not net it without disclosure.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered imported test-cell electricity; exported or recovered electricity is not deducted from this input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_energy`
@@ -488,12 +532,14 @@ No default elementary input is prescribed. Intake air need not be added unless t
 
 This is the reference product. The generic Tiangong product-flow UUID remains unresolved; excluded aircraft flows and narrower diesel or small-gasoline identities shall not be substituted.
 
+Output measurement — 1,000 kg normalized accepted complete-engine output, based on calibrated net product mass. Source basis — 1,000 kg accepted complete engine output.
+
 - Selected flow: Internal combustion piston engine, other than for motor vehicles and aircraft
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg normalized accepted complete-engine output, based on calibrated net product mass
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_final_product`
@@ -509,12 +555,14 @@ No generic rejected-engine waste row is prescribed. If a rejected unit leaves th
 
 Record fossil carbon dioxide released during fuelled factory tests, excluding upstream electricity emissions and downstream use-phase emissions.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: integrated measured exhaust mass or fuel-carbon-balance result for tests performed during the reference period
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -524,12 +572,14 @@ Record fossil carbon dioxide released during fuelled factory tests, excluding up
 
 Record fossil carbon monoxide released during fuelled factory tests to air, unspecified.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: carbon monoxide (fossil) `08a91e70-3ddc-11dd-924e-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -539,12 +589,14 @@ Record fossil carbon monoxide released during fuelled factory tests to air, unsp
 
 Record nitrogen oxides released during fuelled factory tests, using the reporting convention declared by the applicable test method. Do not substitute nitrous oxide for this unresolved flow.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Nitrogen oxides to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -554,12 +606,14 @@ Record nitrogen oxides released during fuelled factory tests, using the reportin
 
 Record particle-size-unspecified particulate matter released during fuelled factory tests when the applicable test method measures PM. Preserve a measured size fraction as an additional distinct flow rather than replacing this identity without disclosure.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: total particulate mass calculated from filter or instrument results and exhaust flow over applicable test intervals
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -569,12 +623,14 @@ Record particle-size-unspecified particulate matter released during fuelled fact
 
 Record methane released during a fuelled factory test when it is measured or required by the declared test method. The exact Tiangong elementary-flow UUID remains unresolved.
 
+Source basis — per 1,000 kg accepted complete engine output.
+
 - Selected flow: Methane to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: exhaust concentration multiplied by exhaust flow and integrated over each applicable test interval
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted complete engine output
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_test_emissions`
@@ -591,18 +647,20 @@ Record methane released during a fuelled factory test when it is measured or req
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `component_machining` | purchased metal inputs | approved BOM, goods receipts, issue and stock records | engine_model; material_grade; product_form; supplier; received_mass; issued_mass; opening_stock; closing_stock; rejects | reconcile purchasing and stores records to the approved engine-family BOM | kg | each receipt and monthly reconciliation | at least 12 consecutive representative months or complete shorter production campaign | all supplying stores and machining areas in the declared site | sum net issued mass by material identity and divide by accepted reference-product mass | calibrated scales; supplier certificates; BOM revision; stock reconciliation |
-| `cp_machining_consumables` | `component_machining` | cutting fluid and process water | purchase, make-up, recovery, tank-level, and submeter records | fluid_product; concentration; opening_stock; receipts; make_up; recovered_return; closing_stock; water_meter | material balance for cutting fluid and direct meter or tank balance for water | kg | each addition; monthly balance | same reference period as production | all in-scope machining systems | calculate net input, allocate only shared systems with documented machine time or treated mass, and normalize by accepted output | tank calibration; purchase invoices; meter checks; concentration tests |
-| `cp_process_energy` | all processes | imported electricity | revenue meter, process submeter, machine runtime, and production records | meter_start; meter_end; process_id; runtime; rated_or_metered_load; imported_kWh; exported_kWh; accepted_output_mass | prefer process submeters; otherwise allocate site electricity using documented runtime and load | kWh and MJ | continuous or shift; monthly reconciliation | same reference period as production | all in-scope production and test areas | imported kWh × 3.6 MJ/kWh; keep exported or recovered power separate; normalize by accepted output | meter calibration; interval data; allocation worksheet; grid contract |
-| `cp_internal_transfers` | `component_machining`; `assembly_finishing`; `final_inspection_testing` | internal product transfers | transfer ticket, production execution record, and calibrated scale | source_process; destination_process; engine_model; quantity; net_mass; timestamp; acceptance_status | weigh or derive from unit count and verified model mass at each transfer gate | kg | each batch or shift | complete reference period | all in-scope internal transfer points | pair each output and input; investigate non-zero transfer imbalance before aggregation | scale calibration; matched transfer IDs; rejection and rework log |
-| `cp_assembly_consumables` | `assembly_finishing` | oil, cleaner, and process water | fill specification, issue record, bath log, concentration test, water meter, and stock record | engine_model; oil_fill_mass; cleaner_product_mass; concentration; bath_make_up; water_input; opening_stock; closing_stock | direct fill measurement and product or bath material balances | kg | each batch or shift; monthly reconciliation | same reference period as production | all cleaning, filling, and assembly lines in scope | sum net consumed product by concrete flow and normalize by accepted output | calibrated dispensers; concentration tests; meter checks; approved fill specification |
-| `cp_waste_outputs` | `component_machining`; `assembly_finishing` | chips, spent fluid, and wastewater | weighbridge ticket, waste consignment, bin or tank level, discharge meter, and stock record | waste_identity; origin_process; opening_stock; generated_or_shipped_mass; closing_stock; destination; treatment_route | segregated calibrated weighing or tank/discharge balance | kg | each shipment and monthly reconciliation | same reference period as production | all in-scope waste storage and discharge points | outgoing mass plus closing stock less opening stock; avoid double counting entrained fluid and free chips | scale or meter calibration; consignment note; destination acceptance; stock reconciliation |
-| `cp_test_fuels` | `final_inspection_testing` | fuelled factory-test inputs | test-cell fuel meter, batch certificate, stock record, and test log | engine_family; engine_id; fuel_grade; biofraction; density; gas_composition; reference_conditions; opening_stock; receipts; closing_stock; non_test_use; test_cycle | direct test-cell metering preferred; otherwise fuel-stock balance reconciled to test logs | kg or m3 | each test; daily or monthly balance | complete reference period | all in-scope test cells | sum each concrete fuel separately, subtract documented non-test use, and normalize by accepted output | meter calibration; fuel certificate; matched engine and test IDs; stock reconciliation |
-| `cp_test_emissions` | `final_inspection_testing` | direct exhaust constituents | analyser, exhaust-flow, filter, fuel-carbon, duty-cycle, and test-acceptance records | engine_id; test_interval; constituent; concentration; exhaust_flow; sample_flow; filter_mass; fuel_carbon; work; result_status | apply the declared laboratory or acceptance-test method to each actual test interval | kg | each fuelled test | complete reference period or statistically documented sampling plan | all in-scope hot-test cells and represented engine families | integrate constituent mass over each interval, sum accepted and failed test burdens assigned to production, and normalize by accepted output | analyser calibration; zero/span checks; flow calibration; filter handling log; test-method identifier |
+| `cp_bom_materials` | `component_machining` | purchased metal inputs | approved BOM, goods receipts, issue and stock records | engine_model; material_grade; product_form; supplier; received_mass; issued_mass; opening_stock; closing_stock; rejects | reconcile purchasing and stores records to the approved engine-family BOM. sum net issued mass by material identity and divide by accepted reference-product mass | kg | each receipt and monthly reconciliation | at least 12 consecutive representative months or complete shorter production campaign | all supplying stores and machining areas in the declared site | per 1000 kg reference flow | calibrated scales; supplier certificates; BOM revision; stock reconciliation |
+| `cp_machining_consumables` | `component_machining` | cutting fluid and process water | purchase, make-up, recovery, tank-level, and submeter records | fluid_product; concentration; opening_stock; receipts; make_up; recovered_return; closing_stock; water_meter | material balance for cutting fluid and direct meter or tank balance for water. calculate net input, allocate only shared systems with documented machine time or treated mass, and normalize by accepted output | kg | each addition; monthly balance | same reference period as production | all in-scope machining systems | per 1000 kg reference flow | tank calibration; purchase invoices; meter checks; concentration tests |
+| `cp_process_energy` | all processes | imported electricity | revenue meter, process submeter, machine runtime, and production records | meter_start; meter_end; process_id; runtime; rated_or_metered_load; imported_kWh; exported_kWh; accepted_output_mass | prefer process submeters; otherwise allocate site electricity using documented runtime and load. imported kWh × 3.6 MJ/kWh; keep exported or recovered power separate; normalize by accepted output | kWh and MJ | continuous or shift; monthly reconciliation | same reference period as production | all in-scope production and test areas | per 1000 kg reference flow | meter calibration; interval data; allocation worksheet; grid contract |
+| `cp_internal_transfers` | `component_machining`; `assembly_finishing`; `final_inspection_testing` | internal product transfers | transfer ticket, production execution record, and calibrated scale | source_process; destination_process; engine_model; quantity; net_mass; timestamp; acceptance_status | weigh or derive from unit count and verified model mass at each transfer gate. pair each output and input; investigate non-zero transfer imbalance before aggregation | kg | each batch or shift | complete reference period | all in-scope internal transfer points | per 1000 kg reference flow | scale calibration; matched transfer IDs; rejection and rework log |
+| `cp_assembly_consumables` | `assembly_finishing` | oil, cleaner, and process water | fill specification, issue record, bath log, concentration test, water meter, and stock record | engine_model; oil_fill_mass; cleaner_product_mass; concentration; bath_make_up; water_input; opening_stock; closing_stock | direct fill measurement and product or bath material balances. sum net consumed product by concrete flow and normalize by accepted output | kg | each batch or shift; monthly reconciliation | same reference period as production | all cleaning, filling, and assembly lines in scope | per 1000 kg reference flow | calibrated dispensers; concentration tests; meter checks; approved fill specification |
+| `cp_waste_outputs` | `component_machining`; `assembly_finishing` | chips, spent fluid, and wastewater | weighbridge ticket, waste consignment, bin or tank level, discharge meter, and stock record | waste_identity; origin_process; opening_stock; generated_or_shipped_mass; closing_stock; destination; treatment_route | segregated calibrated weighing or tank/discharge balance. outgoing mass plus closing stock less opening stock; avoid double counting entrained fluid and free chips | kg | each shipment and monthly reconciliation | same reference period as production | all in-scope waste storage and discharge points | per 1000 kg reference flow | scale or meter calibration; consignment note; destination acceptance; stock reconciliation |
+| `cp_test_fuels` | `final_inspection_testing` | fuelled factory-test inputs | test-cell fuel meter, batch certificate, stock record, and test log | engine_family; engine_id; fuel_grade; biofraction; density; gas_composition; reference_conditions; opening_stock; receipts; closing_stock; non_test_use; test_cycle | direct test-cell metering preferred; otherwise fuel-stock balance reconciled to test logs. sum each concrete fuel separately, subtract documented non-test use, and normalize by accepted output | kg or m3 | each test; daily or monthly balance | complete reference period | all in-scope test cells | per 1000 kg reference flow | meter calibration; fuel certificate; matched engine and test IDs; stock reconciliation |
+| `cp_test_emissions` | `final_inspection_testing` | direct exhaust constituents | analyser, exhaust-flow, filter, fuel-carbon, duty-cycle, and test-acceptance records | engine_id; test_interval; constituent; concentration; exhaust_flow; sample_flow; filter_mass; fuel_carbon; work; result_status | apply the declared laboratory or acceptance-test method to each actual test interval. integrate constituent mass over each interval, sum accepted and failed test burdens assigned to production, and normalize by accepted output | kg | each fuelled test | complete reference period or statistically documented sampling plan | all in-scope hot-test cells and represented engine families | per 1000 kg reference flow | analyser calibration; zero/span checks; flow calibration; filter handling log; test-method identifier |
 | `cp_final_product` | `final_inspection_testing` | accepted reference product | calibrated final mass, serial release, and production records | engine_id; model; net_mass; included_fluids; included_accessories; packaging_mass; release_status; release_date | weigh complete product or use verified model-specific mass with periodic scale confirmation | kg | each unit or homogeneous batch | complete reference period | all factory-gate releases in scope | sum accepted net mass excluding transport packaging and normalize inventory to exactly 1,000 kg | scale calibration; serial release log; model specification; packaging tare check |
 
 ### Calculation Rules

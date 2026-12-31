@@ -105,12 +105,14 @@ Each card identifies one exchange. Its inclusion_condition must be evaluated for
 
 inclusion_condition: Always; attributable physical-edition preparation only
 
+Calculation — Metered preparation electricity allocated over documented released copies, converted to MJ and divided by final net carrier mass M.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered preparation electricity allocated over documented released copies, converted to MJ and divided by final net carrier mass M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_edition`
@@ -125,12 +127,14 @@ inclusion_condition: Always; attributable physical-edition preparation only
 
 inclusion_condition: Replication route using a purchased finished stamper
 
+Calculation — Purchased granulate consumption from stock balance / M; declare optical grade and recycled fraction; exclude internal regrind recirculation.
+
 - Selected flow: Polycarbonate granulate `f4ad7c9a-3141-4c38-b932-45b7e67e05c6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Purchased granulate consumption from stock balance / M; declare optical grade and recycled fraction; exclude internal regrind recirculation.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disc`
@@ -140,12 +144,14 @@ inclusion_condition: Replication route using a purchased finished stamper
 
 inclusion_condition: Replication route using a purchased finished stamper
 
+Calculation — Lot-attributable finished-target mass from tool and stock records / M; retain unused stock and separately record retired aluminium.
+
 - Selected flow: Aluminium sputtering target
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Lot-attributable finished-target mass from tool and stock records / M; retain unused stock and separately record retired aluminium.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tools`
@@ -155,12 +161,14 @@ inclusion_condition: Replication route using a purchased finished stamper
 
 inclusion_condition: Replication route using a purchased finished stamper
 
+Calculation — Manufactured stamper mass apportioned by its recorded service shots / M; supplier boundary includes mastering and electroforming.
+
 - Selected flow: Finished nickel DVD stamper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Manufactured stamper mass apportioned by its recorded service shots / M; supplier boundary includes mastering and electroforming.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tools`
@@ -170,12 +178,14 @@ inclusion_condition: Replication route using a purchased finished stamper
 
 inclusion_condition: Replication with this documented bonding formulation
 
+Calculation — Wet purchased formulation consumed / M; record solids, curing process, cured retention and uncured waste separately.
+
 - Selected flow: UV-curable acrylic DVD bonding adhesive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Wet purchased formulation consumed / M; record solids, curing process, cured retention and uncured waste separately.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disc`
@@ -185,12 +195,14 @@ inclusion_condition: Replication with this documented bonding formulation
 
 inclusion_condition: Onsite disc printing using the declared ink formulation
 
+Calculation — Purchased ink formulation consumption / M; retain the recipe, cure state and printing method; separate different formulations in the instantiated dataset.
+
 - Selected flow: Ink `7627af63-d2c2-4245-906f-023847c7739f`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Purchased ink formulation consumption / M; retain the recipe, cure state and printing method; separate different formulations in the instantiated dataset.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disc`
@@ -200,12 +212,14 @@ inclusion_condition: Onsite disc printing using the declared ink formulation
 
 inclusion_condition: Argon sputtering is operated and gaseous argon crosses the handover boundary
 
+Calculation — Metered gas mass / M; volume conversion requires supplier density at recorded temperature and pressure.
+
 - Selected flow: Argon gas
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Metered gas mass / M; volume conversion requires supplier density at recorded temperature and pressure.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -214,12 +228,14 @@ inclusion_condition: Argon sputtering is operated and gaseous argon crosses the 
 
 inclusion_condition: Purchased process water is supplied as make-up
 
+Calculation — Measured fresh make-up / M; exclude circulating loop volume and disclose water quality.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured fresh make-up / M; exclude circulating loop volume and disclose water quality.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -229,12 +245,14 @@ inclusion_condition: Purchased process water is supplied as make-up
 
 inclusion_condition: Always; declared replication or recording route
 
+Calculation — Metered line, test, standby and attributable cooling/compressed-air electricity converted to MJ / M; avoid overlapping meters.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered line, test, standby and attributable cooling/compressed-air electricity converted to MJ / M; avoid overlapping meters.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -243,12 +261,14 @@ inclusion_condition: Always; declared replication or recording route
 
 inclusion_condition: DVD-R duplication replaces replication materials for the same carrier
 
+Calculation — Count of purchased blank discs consumed multiplied by measured bare-disc mass / M; link the complete blank-media supply chain.
+
 - Selected flow: Unrecorded DVD-R disc
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Count of purchased blank discs consumed multiplied by measured bare-disc mass / M; link the complete blank-media supply chain.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disc`
@@ -262,12 +282,14 @@ inclusion_condition: DVD-R duplication replaces replication materials for the sa
 
 inclusion_condition: Always; accepted carriers transferred to packing
 
+Calculation — Measured accepted transfer mass / M; reconcile by lot with unpackaged_dvd_in and work-in-progress stock.
+
 - Selected flow: Unpackaged prerecorded video DVD
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured accepted transfer mass / M; reconcile by lot with unpackaged_dvd_in and work-in-progress stock.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_disc`
@@ -278,12 +300,14 @@ inclusion_condition: Always; accepted carriers transferred to packing
 
 inclusion_condition: Segregated clean sprues leave the replication boundary
 
+Calculation — Weighed external polycarbonate sprue scrap / M; internal regrind remains internal.
+
 - Selected flow: Waste polycarbonate molding sprues
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed external polycarbonate sprue scrap / M; internal regrind remains internal.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -292,12 +316,14 @@ inclusion_condition: Segregated clean sprues leave the replication boundary
 
 inclusion_condition: Irrecoverable recorded or partly processed discs are discarded, including packing rejects returned to this ledger
 
+Calculation — Weighed composite disc rejects / M; record constituent bill, cure state and receiver; exclude recovered rework.
+
 - Selected flow: Rejected composite DVD discs
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed composite disc rejects / M; record constituent bill, cure state and receiver; exclude recovered rework.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -306,12 +332,14 @@ inclusion_condition: Irrecoverable recorded or partly processed discs are discar
 
 inclusion_condition: A finished nickel stamper retires and leaves the site
 
+Calculation — Weighed retired stamper mass apportioned consistently with its actual service / M.
+
 - Selected flow: Retired nickel DVD stamper
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed retired stamper mass apportioned consistently with its actual service / M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tools`
@@ -320,12 +348,14 @@ inclusion_condition: A finished nickel stamper retires and leaves the site
 
 inclusion_condition: Separated aluminium from a retired target leaves the site; no backing plate or mixed waste included
 
+Calculation — Weighed segregated aluminium scrap / M; reconcile target erosion, remaining stock and scrap.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed segregated aluminium scrap / M; reconcile target erosion, remaining stock and scrap.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_tools`
@@ -334,12 +364,14 @@ inclusion_condition: Separated aluminium from a retired target leaves the site; 
 
 inclusion_condition: Uncured bonding adhesive is separately discarded
 
+Calculation — Weighed uncured adhesive sent to treatment / M; exclude cured adhesive retained on discarded discs.
+
 - Selected flow: Waste uncured acrylic bonding adhesive
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed uncured adhesive sent to treatment / M; exclude cured adhesive retained on discarded discs.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -348,12 +380,14 @@ inclusion_condition: Uncured bonding adhesive is separately discarded
 
 inclusion_condition: Noncontact cooling blowdown crosses the boundary for offsite treatment
 
+Calculation — Measured blowdown mass / M, with chemistry and receiving treatment recorded; direct discharge requires separate elementary species.
+
 - Selected flow: Noncontact cooling-water blowdown
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured blowdown mass / M, with chemistry and receiving treatment recorded; direct discharge requires separate elementary species.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste`
@@ -364,12 +398,14 @@ inclusion_condition: Noncontact cooling blowdown crosses the boundary for offsit
 
 inclusion_condition: Verified argon release from the sputtering system to ambient air
 
+Calculation — Verified supplied argon less stock increase and recovered gas / M; declare receiving compartment and balance evidence.
+
 - Selected flow: Argon emitted to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Verified supplied argon less stock increase and recovered gas / M; declare receiving compartment and balance evidence.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -378,12 +414,14 @@ inclusion_condition: Verified argon release from the sputtering system to ambien
 
 inclusion_condition: Evaporative water release occurs; receiving air subcompartment is unspecified
 
+Calculation — Measured or justified evaporative loss / M; unexplained water-balance residual is not automatically assigned to vapour.
+
 - Selected flow: water vapour `fe0acd60-3ddc-11dd-ac04-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured or justified evaporative loss / M; unexplained water-balance residual is not automatically assigned to vapour.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utilities`
@@ -398,12 +436,14 @@ inclusion_condition: Evaporative water release occurs; receiving air subcompartm
 
 inclusion_condition: Always; internal transfer from disc_production
 
+Calculation — Measured internal transfer mass / M; reconcile with unpackaged_dvd_out and inventory movements.
+
 - Selected flow: Unpackaged prerecorded video DVD
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured internal transfer mass / M; reconcile with unpackaged_dvd_out and inventory movements.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -412,12 +452,14 @@ inclusion_condition: Always; internal transfer from disc_production
 
 inclusion_condition: The actual edition uses a purchased polypropylene case
 
+Calculation — Measured finished-case mass consumed / M; supplier link includes case molding, not just resin production.
+
 - Selected flow: Polypropylene DVD case
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured finished-case mass consumed / M; supplier link includes case molding, not just resin production.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -427,12 +469,14 @@ inclusion_condition: The actual edition uses a purchased polypropylene case
 
 inclusion_condition: A purchased printed paper information leaflet is included
 
+Calculation — Measured finished printed-insert mass / M; include upstream printing and paper production.
+
 - Selected flow: Packaging, paper insert `b4681b7b-ff95-4df8-804a-fff06aa3c3aa`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured finished printed-insert mass / M; include upstream printing and paper production.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -442,12 +486,14 @@ inclusion_condition: A purchased printed paper information leaflet is included
 
 inclusion_condition: The edition uses LDPE wrapping film
 
+Calculation — Measured film stock consumption / M; distinguish retained wrap and segregated trim.
+
 - Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured film stock consumption / M; distinguish retained wrap and segregated trim.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -457,12 +503,14 @@ inclusion_condition: The edition uses LDPE wrapping film
 
 inclusion_condition: Corrugated shipping boxes are used
 
+Calculation — Measured finished-box mass allocated by actual contents / M; record board construction and reuse if applicable.
+
 - Selected flow: corrugated board boxes `4f197bec-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Measured finished-box mass allocated by actual contents / M; record board construction and reuse if applicable.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -472,12 +520,14 @@ inclusion_condition: Corrugated shipping boxes are used
 
 inclusion_condition: Always where electricity is used for packing and wrapping
 
+Calculation — Metered packing electricity including attributable standby, converted to MJ / M.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
-- Amount rule: Metered packing electricity including attributable standby, converted to MJ / M.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_pack_energy`
@@ -490,12 +540,14 @@ inclusion_condition: Always where electricity is used for packing and wrapping
 
 inclusion_condition: Always; final saleable recorded DVD at dispatch
 
+Output measurement — M / M = 1 kg net accepted recorded carrier; retain released counts and component-wise packaging masses separately.
+
 - Selected flow: Prerecorded video DVD
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: M / M = 1 kg net accepted recorded carrier; retain released counts and component-wise packaging masses separately.
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -506,12 +558,14 @@ inclusion_condition: Always; final saleable recorded DVD at dispatch
 
 inclusion_condition: Segregated polyethylene film trim leaves the site
 
+Calculation — Weighed polyethylene film trim / M; record receiver and exclude mixed-polymer waste.
+
 - Selected flow: Waste polyethylene `7e78f0a8-c042-47ca-a742-3bac92be1477`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Weighed polyethylene film trim / M; record receiver and exclude mixed-polymer waste.
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net final saleable recorded carrier, excluding packaging
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing`
@@ -531,17 +585,19 @@ These PCR bookkeeping rules use measured production records from section 8.
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_edition | edition_preparation | Edition electricity | Meter and job log | edition_id; job_id; meter_start; meter_end; preparation_hours; released_copies; campaign_id | Meter preparation workstation/server and attributable support energy; link jobs to the physical edition. | kWh; h; copy | Each job and campaign close | Complete preparation campaign including revisions | Preparation site and contracted preparation supplier | Sum attributable energy; apportion by documented released copies; normalize by M. | Meter calibration; job reports; denominator reconciliation |
-| cp_disc | disc_production | Material, blank and intermediate records | Lot bill, scales and QA log | lot_id; route; recipe; grade; opening_stock; receipts; returns; closing_stock; accepted_count; rejected_count; sample_mass; rework_mass; transferred_mass | Weigh stock/consumption; count and sample-weigh carriers; identify formulations and supplied states. | kg; copy | Each lot and stock reconciliation | All production including startup, rejects and rework in the declared period | Production line and supplier handovers | Reconcile material use and accepted transfer by lot; normalize by final released net mass M. | Scale checks; supplier specifications/SDS; test results; stock ledger |
-| cp_tools | disc_production | Stamper and target service | Serialized tool ledger | tool_id; material; received_mass; retired_mass; remaining_mass; shots_by_lot; recovered_mass; supplier | Weigh tools and identify lot service shots and target erosion. | kg; shot | Installation, service and retirement | Actual tool campaign with remaining-service disclosure | Replication line and tool supplier | Allocate stamper input/retirement consistently by service; reconcile target supply, retention and scrap. | Tool identity; upstream boundary; scale and shot records |
-| cp_utilities | disc_production | Electricity, argon and water balances | Meter, supplier and balance records | meter_id; start; end; line_hours; gas_mass; temperature; pressure; density; water_makeup; blowdown; evaporative_loss; stock_change | Meter line electricity and fresh make-up; weigh gas or convert volume at documented conditions; close separate balances. | kWh; kg; m3; h | Each metered lot; period reconciliation | Production, idle and auxiliaries throughout the period | Line including attributable cooling and compressed-air electricity | Assign shared demand by measured drivers; exclude circulation; normalize each exchange separately. | Calibrations; bills; balance residual explanation; reference conditions |
-| cp_waste | disc_production | Specific solid/liquid waste | Segregated waste ledger | stream_id; chemistry; contamination; mass; stock_change; receiver; treatment_route; transport_boundary | Weigh each distinct stream and reconcile transfers/storage; sample liquid composition as needed. | kg | Each transfer and period end | Same production period adjusted for waste stocks | Site boundary and identified receiver | Normalize each stream independently by M; distinguish waste treatment from direct releases. | Transfer records; scale calibration; waste analysis; acceptance by receiver |
-| cp_packing | packing | Discs, packaging, dispatch and film trim | Packing bill and release QA | lot_id; incoming_disc_mass; released_count; net_mass_per_disc; component_mass; damaged_disc_mass; film_trim; stock_change; package_design | Weigh each component; count released carriers; reconcile transfers, rework and dispatch. | kg; copy | Each packing lot and dispatch release | All attributable packing and rejects in the period | Packing line and dispatch gate | Normalize components by bare-carrier M; route damaged discs to the disc reject/rework ledger once. | Packaging specifications; calibrated samples; dispatch/stock reconciliation |
-| cp_pack_energy | packing | Packing electricity | Submeter and line log | meter_start; meter_end; runtime; standby; lot_id | Meter wrapping, sealing and packing including attributable standby. | kWh; h | Each lot or allocated meter interval | Same packing period | Packing line | Sum or allocate by measured energy drivers; divide by M. | Calibration; line logs; reconciliation to purchased electricity |
+| cp_edition | edition_preparation | Edition electricity | Meter and job log | edition_id; job_id; meter_start; meter_end; preparation_hours; released_copies; campaign_id | Meter preparation workstation/server and attributable support energy; link jobs to the physical edition. Sum attributable energy; apportion by documented released copies; normalize by M. | kWh; h; copy | Each job and campaign close | Complete preparation campaign including revisions | Preparation site and contracted preparation supplier | per 1 kg reference flow | Meter calibration; job reports; denominator reconciliation |
+| cp_disc | disc_production | Material, blank and intermediate records | Lot bill, scales and QA log | lot_id; route; recipe; grade; opening_stock; receipts; returns; closing_stock; accepted_count; rejected_count; sample_mass; rework_mass; transferred_mass | Weigh stock/consumption; count and sample-weigh carriers; identify formulations and supplied states. Reconcile material use and accepted transfer by lot; normalize by final released net mass M. | kg; copy | Each lot and stock reconciliation | All production including startup, rejects and rework in the declared period | Production line and supplier handovers | per 1 kg reference flow | Scale checks; supplier specifications/SDS; test results; stock ledger |
+| cp_tools | disc_production | Stamper and target service | Serialized tool ledger | tool_id; material; received_mass; retired_mass; remaining_mass; shots_by_lot; recovered_mass; supplier | Weigh tools and identify lot service shots and target erosion. Allocate stamper input/retirement consistently by service; reconcile target supply, retention and scrap. | kg; shot | Installation, service and retirement | Actual tool campaign with remaining-service disclosure | Replication line and tool supplier | per 1 kg reference flow | Tool identity; upstream boundary; scale and shot records |
+| cp_utilities | disc_production | Electricity, argon and water balances | Meter, supplier and balance records | meter_id; start; end; line_hours; gas_mass; temperature; pressure; density; water_makeup; blowdown; evaporative_loss; stock_change | Meter line electricity and fresh make-up; weigh gas or convert volume at documented conditions; close separate balances. Assign shared demand by measured drivers; exclude circulation; normalize each exchange separately. | kWh; kg; m3; h | Each metered lot; period reconciliation | Production, idle and auxiliaries throughout the period | Line including attributable cooling and compressed-air electricity | per 1 kg reference flow | Calibrations; bills; balance residual explanation; reference conditions |
+| cp_waste | disc_production | Specific solid/liquid waste | Segregated waste ledger | stream_id; chemistry; contamination; mass; stock_change; receiver; treatment_route; transport_boundary | Weigh each distinct stream and reconcile transfers/storage; sample liquid composition as needed. Normalize each stream independently by M; distinguish waste treatment from direct releases. | kg | Each transfer and period end | Same production period adjusted for waste stocks | Site boundary and identified receiver | per 1 kg reference flow | Transfer records; scale calibration; waste analysis; acceptance by receiver |
+| cp_packing | packing | Discs, packaging, dispatch and film trim | Packing bill and release QA | lot_id; incoming_disc_mass; released_count; net_mass_per_disc; component_mass; damaged_disc_mass; film_trim; stock_change; package_design | Weigh each component; count released carriers; reconcile transfers, rework and dispatch. Normalize components by bare-carrier M; route damaged discs to the disc reject/rework ledger once. | kg; copy | Each packing lot and dispatch release | All attributable packing and rejects in the period | Packing line and dispatch gate | per 1 kg reference flow | Packaging specifications; calibrated samples; dispatch/stock reconciliation |
+| cp_pack_energy | packing | Packing electricity | Submeter and line log | meter_start; meter_end; runtime; standby; lot_id | Meter wrapping, sealing and packing including attributable standby. Sum or allocate by measured energy drivers; divide by M. | kWh; h | Each lot or allocated meter interval | Same packing period | Packing line | per 1 kg reference flow | Calibration; line logs; reconciliation to purchased electricity |
 
 ### Calculation Rules
 

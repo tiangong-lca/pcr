@@ -35,7 +35,7 @@ The Codex identity for raw cane sugar is used as an identity and quality qualifi
 | How much | 1 kg net mass of conforming cane sugar at the mill gate. |
 | How well | Declare grade or standard, polarization or sucrose basis, moisture basis, colour or route qualifier when relevant, and whether the product is raw, mill-white, bulk, or packaged. |
 | How long or cycle | One full crushing season or at least 12 consecutive months representative of normal operation; disclose shutdowns and atypical campaigns. |
-| reference_flow_link | The output row `cane_sugar_output` in process `sugar_finishing`. |
+| reference_flow_link | `cane_sugar_output` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The Codex identity for raw cane sugar is used as an identity and quality qualifi
 | Required qualifiers | Cane source region and upstream dataset; cane delivery condition; declared sugar grade or specification; polarization or sucrose basis; moisture basis; raw or mill-white route; sulphitation or other clarification route; bulk or packaging configuration; site, technology and crushing season; utility configuration; co-product disposition and allocation method. |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The output row `cane_sugar_output` in process `sugar_finishing`.
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Sugar cane crosses the mill gate and is the principal feedstock. Record weighbri
 - Amount rule: Record delivered net cane mass for the reporting period and normalize to 1 kg conforming cane sugar.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_feed`
@@ -123,7 +125,7 @@ This row represents only freshwater or supplied water used to wash cane before e
 - Amount rule: Record the metered amount when wet cleaning is used; mark not applicable only for a documented dry-cleaning route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_water_energy`
@@ -138,7 +140,7 @@ Water applied during milling or diffusion to recover residual sucrose is kept se
 - Amount rule: Record metered imbibition water supplied to extraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_water_energy`
@@ -153,7 +155,7 @@ Electricity for cane handling, preparation, milling or diffusion is one separate
 - Amount rule: Record submetered electricity consumed by reception, preparation and extraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_water_energy`
@@ -168,7 +170,7 @@ Steam used for extraction conditioning is recorded only where the route uses it.
 - Amount rule: Calculate supplied steam energy from metered mass and operating state; record not applicable when no steam is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_water_energy`
@@ -187,7 +189,7 @@ Extracted juice is transferred to clarification as an internal product flow.
 - Amount rule: Record measured raw-juice mass or calculate it from flow and density records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_outputs`
@@ -202,7 +204,7 @@ Fibrous cane residue leaves extraction for internal fuel use, sale, or waste man
 - Amount rule: Record bagasse mass and moisture at each distinct destination; do not count internal boiler feed as an exported co-product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_outputs`
@@ -219,7 +221,7 @@ Leaves and tops removed at reception are recorded as a separate solid waste or r
 - Amount rule: Record measured mass by destination and classify as waste unless a documented useful product destination exists.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_outputs`
@@ -234,7 +236,7 @@ Soil removed from delivered cane is not combined with leaves or wastewater solid
 - Amount rule: Record collected soil mass and treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_outputs`
@@ -249,7 +251,7 @@ Wastewater from wet cane cleaning is transferred to treatment or offsite managem
 - Amount rule: Record metered discharge by destination when wet cleaning is used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_outputs`
@@ -270,7 +272,7 @@ This internal transfer must match the extraction output after documented storage
 - Amount rule: Record raw juice received by clarification and reconcile it to `raw_cane_juice_output`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_inputs`
@@ -285,7 +287,7 @@ Lime used to adjust pH and assist clarification is recorded as a distinct chemic
 - Amount rule: Record dry-equivalent hydrated-lime mass from batch or dosing records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_inputs`
@@ -300,7 +302,7 @@ Phosphoric acid is included only for a route that doses it during clarification.
 - Amount rule: Record active-substance mass from solution concentration and metered dose; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_inputs`
@@ -315,7 +317,7 @@ Sulfur dioxide used as a sulphitation reagent is distinct from sulfur dioxide em
 - Amount rule: Record active sulfur-dioxide mass supplied to the juice when sulphitation is used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_inputs`
@@ -330,7 +332,7 @@ Polymer flocculant is included only when dosed and is not grouped with lime or p
 - Amount rule: Record active-polymer mass from concentration and dosing records; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_inputs`
@@ -345,7 +347,7 @@ Steam supplied for juice heating is kept separate from electricity and fuel.
 - Amount rule: Calculate steam energy from metered mass and thermodynamic state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_utilities`
@@ -360,7 +362,7 @@ Electricity for heaters, pumps, clarifiers, filters, and auxiliaries is recorded
 - Amount rule: Record submetered clarification electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_utilities`
@@ -375,7 +377,7 @@ Water used to wash clarification filter cake is kept separate from other process
 - Amount rule: Record metered wash water where cake washing is used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_utilities`
@@ -394,7 +396,7 @@ Clarified juice is an internal product flow transferred to evaporation.
 - Amount rule: Record measured clarified-juice mass or calculate from flow and density records.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_outputs`
@@ -409,7 +411,7 @@ Use this product row only for filter cake with a documented useful destination a
 - Amount rule: Record wet mass, moisture, dry mass, and useful destination; do not also report the same mass as waste.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_outputs`
@@ -426,7 +428,7 @@ Use this row only for filter cake sent to disposal or waste treatment.
 - Amount rule: Record wet mass, moisture, dry mass, and treatment destination; do not also report the same mass as a product.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_outputs`
@@ -447,7 +449,7 @@ Clarified juice received by evaporation must reconcile with the preceding proces
 - Amount rule: Record transferred clarified-juice mass and reconcile storage changes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evaporation_records`
@@ -462,7 +464,7 @@ Steam supplied to the multiple-effect evaporators is a separate thermal exchange
 - Amount rule: Calculate steam energy from metered mass and thermodynamic state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evaporation_records`
@@ -477,7 +479,7 @@ Electricity for pumps, vacuum systems, and evaporator auxiliaries is recorded se
 - Amount rule: Record submetered evaporation electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evaporation_records`
@@ -496,7 +498,7 @@ Concentrated syrup is transferred to crystallization as an internal product flow
 - Amount rule: Record syrup mass or calculate from measured flow, density, and solids concentration.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evaporation_records`
@@ -511,7 +513,7 @@ Condensate recovered for internal use or discharged is tracked as a distinct wat
 - Amount rule: Record metered condensate by reuse or discharge destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_evaporation_records`
@@ -532,7 +534,7 @@ Syrup received by crystallization must reconcile with the evaporator output.
 - Amount rule: Record transferred syrup mass and reconcile storage changes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -547,7 +549,7 @@ Steam supplied to vacuum pans is recorded separately from electricity and fuels.
 - Amount rule: Calculate steam energy from metered mass and thermodynamic state.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -562,7 +564,7 @@ Electricity for vacuum, agitation, centrifuges, and auxiliaries is a separate ex
 - Amount rule: Record submetered crystallization and centrifugation electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -577,7 +579,7 @@ Water applied in centrifuges to wash sugar crystals is kept separate from other 
 - Amount rule: Record metered wash water supplied to centrifuges.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -592,7 +594,7 @@ Sugar used for crystal seeding is recorded when externally supplied or not alrea
 - Amount rule: Record net externally supplied seed sugar; exclude closed internal recycle already included in product mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -607,7 +609,7 @@ Isopropyl alcohol used to prepare a seed slurry is conditional and must not be g
 - Amount rule: Record pure-substance mass when used for seed preparation; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -626,7 +628,7 @@ Wet crystals are transferred to drying and cooling as an internal product flow.
 - Amount rule: Record wet-crystal mass and moisture at transfer to finishing.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -641,7 +643,7 @@ Final molasses separated by centrifugation is a separate product or residue flow
 - Amount rule: Record mass, solids or moisture basis, and destination; do not combine with wastewater.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -658,7 +660,7 @@ Wastewater from pan cleaning, centrifugation, or sugar washing is transferred as
 - Amount rule: Record metered wastewater by destination and exclude condensate already reported separately.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crystallization_records`
@@ -679,7 +681,7 @@ Wet crystals received by finishing must reconcile with crystallization output.
 - Amount rule: Record received wet-crystal mass and moisture and reconcile storage changes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -694,7 +696,7 @@ Electricity for drying fans, cooling, grading, conveying, and packaging is recor
 - Amount rule: Record submetered finishing electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -709,7 +711,7 @@ Steam used for sugar drying is conditional and kept separate from purchased heat
 - Amount rule: Calculate steam energy from measured mass and thermodynamic state; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -724,7 +726,7 @@ Purchased heat is reported only when supplied externally and is not combined wit
 - Amount rule: Record metered purchased heat; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -739,7 +741,7 @@ Kraft paper sacks are one packaging component and are included only for the decl
 - Amount rule: Record net sack mass consumed, including recorded production loss, when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -754,7 +756,7 @@ Woven polypropylene sacks are recorded separately from paper sacks and liners.
 - Amount rule: Record net sack mass consumed, including recorded production loss, when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -769,7 +771,7 @@ An internal polyethylene liner is a distinct packaging component.
 - Amount rule: Record net liner mass consumed, including recorded production loss, when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -783,12 +785,14 @@ An internal polyethylene liner is a distinct packaging component.
 
 This is the only reference product flow. Packaging mass is excluded from its net mass.
 
+Output measurement — Set to exactly 1 kg after normalizing all reporting-period exchanges by net conforming cane-sugar output.
+
 - Selected flow: Cane sugar; Tiangong UUID unresolved.
-- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) / kg; unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: Set to exactly 1 kg after normalizing all reporting-period exchanges by net conforming cane-sugar output.
+- Flow property / unit: Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`); unit group Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_finishing_records`
@@ -805,7 +809,7 @@ Rejected sugar not recycled into the measured production system is recorded sepa
 - Amount rule: Record net mass by recycling, recovery, or disposal destination; exclude internal recycle already reconciled.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -820,7 +824,7 @@ Packaging loss from kraft sacks is a separate waste exchange.
 - Amount rule: Record waste mass and treatment destination when kraft sacks are used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -835,7 +839,7 @@ Packaging loss from woven polypropylene sacks is not grouped with paper or polye
 - Amount rule: Record waste mass and treatment destination when polypropylene sacks are used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -850,7 +854,7 @@ Packaging loss from polyethylene liners is a separate waste exchange.
 - Amount rule: Record waste mass and treatment destination when liners are used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_packaging`
@@ -867,7 +871,7 @@ Sugar dust emitted after abatement from drying, cooling, conveying, or packaging
 - Amount rule: Use stack or workplace-exhaust measurement adjusted to emitted load; if calculated, disclose airflow, concentration, abatement, and operating time.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_air`
@@ -888,7 +892,7 @@ Bagasse combusted onsite is an internal product transfer and must match the assi
 - Amount rule: Record as-fired mass and moisture supplied to boilers and reconcile with `bagasse_output`.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -903,7 +907,7 @@ Natural gas is a conditional fossil fuel and is not grouped with fuel oil or bio
 - Amount rule: Record metered lower-heating-value energy when used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -918,7 +922,7 @@ Fuel oil used for boiler firing or startup is one separate fuel exchange.
 - Amount rule: Record delivered mass and heating value when used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -933,7 +937,7 @@ Diesel used for boiler startup is separated from mobile-equipment diesel outside
 - Amount rule: Record boiler-consumed mass when used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -948,7 +952,7 @@ Coal is included only at mills that combust it and is not grouped with bagasse o
 - Amount rule: Record as-fired mass, moisture, and heating value when used; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -963,7 +967,7 @@ Make-up and treated boiler feedwater is recorded separately from process and was
 - Amount rule: Record metered make-up water supplied to the boiler system net of returned condensate.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_fuels`
@@ -982,7 +986,7 @@ Steam supplied to foreground processes is an internal product flow; exported ste
 - Amount rule: Calculate net supplied steam energy from mass flow and thermodynamic state after boiler-house own use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_outputs`
@@ -997,7 +1001,7 @@ Gross generation, internal use, import, and export must be metered separately.
 - Amount rule: Record net electricity supplied to foreground processes and separately disclose any export.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_outputs`
@@ -1014,7 +1018,7 @@ Ash leaving the boiler or particulate-control system is a separate solid waste o
 - Amount rule: Record dry and wet mass by destination; classify a useful destination as a product only with supporting evidence.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_outputs`
@@ -1031,7 +1035,7 @@ Carbon dioxide from bagasse carbon is reported separately from fossil carbon dio
 - Amount rule: Use measured carbon content and oxidation balance or a disclosed authoritative factor applied to measured bagasse combustion.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1046,7 +1050,7 @@ Carbon dioxide from natural gas, fuel oil, diesel, or coal is kept separate from
 - Amount rule: Calculate by fuel from measured consumption, carbon content, and oxidation or use direct measurement; sum only after fuel-specific records are retained.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1061,7 +1065,7 @@ Unburned methane from stationary combustion is reported as a distinct elementary
 - Amount rule: Use direct measurement or a disclosed fuel- and equipment-specific factor applied to measured fuel use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1076,7 +1080,7 @@ Nitrous oxide is not grouped with nitrogen monoxide or nitrogen dioxide.
 - Amount rule: Use direct measurement or a disclosed fuel- and equipment-specific factor applied to measured fuel use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1091,7 +1095,7 @@ Carbon monoxide from boiler combustion is one distinct elementary flow.
 - Amount rule: Use stack measurement or a disclosed fuel- and boiler-specific factor applied to measured fuel use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1106,7 +1110,7 @@ Measured or calculated nitrogen monoxide is reported separately from nitrogen di
 - Amount rule: Use speciated stack measurement or a disclosed conversion from measured nitrogen oxides with the speciation basis retained.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1121,7 +1125,7 @@ Measured or calculated nitrogen dioxide is reported separately from nitrogen mon
 - Amount rule: Use speciated stack measurement or a disclosed conversion from measured nitrogen oxides with the speciation basis retained.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1136,7 +1140,7 @@ Combustion sulfur dioxide is distinct from sulfur dioxide used as a clarificatio
 - Amount rule: Use stack measurement or calculate from measured fuel sulfur, retention, and abatement with the basis disclosed.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1151,7 +1155,7 @@ PM10 after the installed control device is reported separately from sugar-drying
 - Amount rule: Use stack measurement or a disclosed fuel-, boiler-, and control-specific factor applied to measured fuel use.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_stack_emissions`
@@ -1172,7 +1176,7 @@ This row receives the combined, measured process-wastewater flow after internal 
 - Amount rule: Record influent volume by source and reconcile the sum with wastewater transfers from foreground processes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1189,7 +1193,7 @@ Electricity for pumping, aeration, mixing, and dewatering is recorded separately
 - Amount rule: Record treatment-system submeter readings.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1204,7 +1208,7 @@ Sodium hydroxide used for wastewater pH control is a conditional chemical input.
 - Amount rule: Record active-substance mass from solution concentration and metered dose; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1219,7 +1223,7 @@ Flocculant used in sedimentation or sludge dewatering is distinct from clarifica
 - Amount rule: Record active-polymer mass from concentration and dosing records; otherwise document not applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1238,7 +1242,7 @@ Treated water reused onsite is an internal product flow and must not also be cou
 - Amount rule: Record metered treated-water volume returned to identified foreground uses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1255,7 +1259,7 @@ Sludge is recorded separately from clarification filter cake and boiler ash.
 - Amount rule: Record wet mass, dry solids, and treatment or useful destination; avoid double counting with filter cake.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1272,7 +1276,7 @@ Methane released from anaerobic treatment is included when not captured and comb
 - Amount rule: Measure captured and emitted gas separately or apply a disclosed treatment-specific calculation to measured organic load; otherwise document not applicable for non-anaerobic routes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1287,7 +1291,7 @@ Biogenic carbon dioxide released by biological treatment is kept separate from f
 - Amount rule: Use measured gas flow and composition or a disclosed carbon balance based on measured wastewater load.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1302,7 +1306,7 @@ Residual chemical oxygen demand is a monitored water emission, not a substitute 
 - Amount rule: Multiply matched treated-effluent volume by laboratory COD concentration and convert to kg discharged.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1317,7 +1321,7 @@ Nitrate is reported only when measured or analytically derived as nitrate; do no
 - Amount rule: Multiply matched effluent volume by measured nitrate concentration and convert to kg discharged; otherwise leave unresolved rather than infer from total nitrogen.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1332,7 +1336,7 @@ Phosphate is reported only when measured or analytically derived as phosphate; d
 - Amount rule: Multiply matched effluent volume by measured phosphate concentration and convert to kg discharged; otherwise leave unresolved rather than infer from total phosphorus.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1347,7 +1351,7 @@ Residual suspended solids are calculated from matched treated-effluent volume an
 - Amount rule: Multiply matched treated-effluent volume by measured suspended-solids concentration and convert to kg discharged.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg cane sugar reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_emissions`
@@ -1365,26 +1369,28 @@ Residual suspended solids are calculated from matched treated-effluent volume an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_extraction_feed` | `cane_reception_extraction` | Delivered cane | Weighbridge record | Gross vehicle mass; tare; net cane; supplier; field or region; receipt time | Calibrated weighbridge and delivery reconciliation | kg | Each load | Full crushing season or at least 12 consecutive months | Reporting mill and all cane receiving points | Sum accepted net cane; separately flag rejected loads | Calibration certificate; delivery ledger; reconciliation |
-| `cp_extraction_water_energy` | `cane_reception_extraction` | Water, electricity, and steam | Meter and operating record | Meter start/end; route; steam state; downtime | Calibrated meters matched to operating hours | Row unit | Shift or daily | Same period as reference output | Reception, preparation, milling or diffusion | Sum by atomic exchange; subtract only documented return | Meter register; route diagram; operating log |
-| `cp_extraction_outputs` | `cane_reception_extraction` | Juice, bagasse, residues, wastewater | Scale, flowmeter, moisture, and destination record | Mass or volume; density; moisture; destination; storage change | Calibrated scales or flowmeters plus laboratory analysis | Row unit | Shift or daily | Same period as reference output | Extraction and cleaning | Sum by exchange and destination; reconcile mass and storage | Calibration; laboratory results; destination tickets |
-| `cp_clarification_inputs` | `juice_clarification` | Juice and clarification chemicals | Batch, dosing, and transfer record | Juice flow; chemical purchase; concentration; dose; route | Metered transfer and calibrated dosing equipment | Row unit | Batch or shift | Same period as reference output | Clarification and filtration | Convert solutions to active-substance mass where specified | Dosing calibration; certificates of analysis; route log |
-| `cp_clarification_utilities` | `juice_clarification` | Steam, electricity, and filter wash water | Meter record | Energy or volume; steam state; operating time | Submeters and steam balance | Row unit | Shift or daily | Same period as reference output | Clarification and filters | Sum by atomic utility | Meter calibration; steam balance |
-| `cp_clarification_outputs` | `juice_clarification` | Clarified juice and filter cake | Flow, mass, moisture, and destination record | Juice flow; density; cake wet mass; dry solids; destination | Calibrated flowmeter or scale and laboratory analysis | kg | Shift or daily | Same period as reference output | Clarification and filters | Sum by destination; prohibit product/waste duplication | Lab results; dispatch or waste records; balance |
-| `cp_evaporation_records` | `juice_evaporation` | Juice, syrup, condensate, steam, and electricity | Meter and laboratory record | Flow; density; solids; condensate destination; energy | Calibrated meters and solids analysis | Row unit | Shift or daily | Same period as reference output | Evaporator station | Sum by atomic exchange and reconcile soluble solids | Calibration; laboratory records; evaporation balance |
-| `cp_crystallization_records` | `sugar_crystallization` | Syrup, utilities, seed materials, crystals, molasses, and wastewater | Batch, meter, scale, and laboratory record | Batch mass; energy; water; seed; crystal moisture; molasses solids; wastewater | Calibrated batch system, meters, scales, and laboratory analysis | Row unit | Batch or shift | Same period as reference output | Vacuum pans and centrifuges | Sum by atomic exchange and reconcile sugar solids | Batch sheets; calibration; laboratory results |
-| `cp_finishing_records` | `sugar_finishing` | Wet sugar, utilities, finished sugar, and off-spec sugar | Scale, meter, grade, and dispatch record | Input mass and moisture; energy; conforming mass; off-spec mass; grade | Calibrated scales and meters; product laboratory testing | Row unit | Batch or shift | Full crushing season or at least 12 consecutive months | Dryer, cooler, grader, silo, dispatch | Net conforming sugar excludes packaging; reconcile off-spec and storage | Scale calibration; certificates of analysis; dispatch ledger |
-| `cp_finishing_packaging` | `sugar_finishing` | Packaging inputs and wastes | Purchase, bill-of-material, and waste record | Component identity; unit mass; count; loss; waste destination | Supplier specification verified by sample weighing and inventory balance | kg | Lot or monthly | Same period as reference output | Packaging line | Sum each material separately; reconcile input, packed stock, and waste | Supplier specification; sample weights; waste ticket |
-| `cp_finishing_air` | `sugar_finishing` | Sugar-dust PM10 | Stack or exhaust measurement | Airflow; PM10 concentration; operating time; abatement status | Representative measurement using an applicable regulatory method | kg | Test campaign plus operating log | Representative of the reporting period and equipment state | Dryer, cooler, conveyors, packaging exhausts | Convert concentration and airflow to emitted load | Test report; instrument calibration; abatement log |
-| `cp_utility_fuels` | `steam_power_generation` | Fuels and feedwater | Fuel meter, scale, purchase, and laboratory record | Fuel quantity; moisture; heating value; sulfur; feedwater; operating time | Calibrated meters or scales and fuel analysis | Row unit | Shift or delivery | Same period as reference output | Onsite boiler and CHP | Sum each fuel separately; reconcile inventory and internal bagasse | Calibration; fuel certificates; stock balance |
-| `cp_utility_outputs` | `steam_power_generation` | Steam, electricity, and ash | Meter, thermodynamic, and mass record | Steam mass/state; power generation/use/export; ash mass/moisture/destination | Calibrated meters, scales, and energy balance | Row unit | Shift or daily | Same period as reference output | Boiler, turbine, generator, and control equipment | Calculate net useful outputs after own use; keep export separate | Meter calibration; energy balance; destination evidence |
-| `cp_stack_emissions` | `steam_power_generation` | Individual stack emissions | Stack test, continuous monitor, fuel analysis, and operating record | Pollutant concentration; gas flow; oxygen; operating state; fuel; control efficiency | Direct measurement preferred; otherwise disclosed source-specific factor | kg | Applicable test or monitoring frequency | Representative of fuel and boiler states in the reporting period | Each stack and control train | Calculate each named pollutant separately and weight by operating time | Accredited report; calibration; factor reference; uncertainty |
-| `cp_wastewater_records` | `wastewater_treatment` | Influent, electricity, chemicals, treated-water reuse, and sludge | Flowmeter, dosing, meter, mass, and laboratory record | Influent/reuse flow; energy; concentration and dose; sludge mass and solids; destination | Calibrated meters, dosing records, scales, and laboratory analysis | Row unit | Daily or batch | Same period as reference output | Onsite treatment plant | Sum atomic inputs and outputs; reconcile hydraulic balance | Calibration; laboratory results; sludge tickets; balance |
-| `cp_wastewater_emissions` | `wastewater_treatment` | Air and water emissions | Matched flow, concentration, gas, and treatment-state record | Effluent flow and analyte concentration; gas flow/composition; route and capture | Representative sampling and laboratory analysis; gas measurement or documented carbon balance | kg | Applicable permit frequency or representative campaign | Representative of the reporting period and treatment states | Final discharge and treatment gas points | Match flow and concentration in time; calculate each analyte separately | Laboratory QA/QC; chain of custody; calculation sheet; uncertainty |
+| `cp_extraction_feed` | `cane_reception_extraction` | Delivered cane | Weighbridge record | Gross vehicle mass; tare; net cane; supplier; field or region; receipt time | Calibrated weighbridge and delivery reconciliation. Sum accepted net cane; separately flag rejected loads | kg | Each load | Full crushing season or at least 12 consecutive months | Reporting mill and all cane receiving points | per 1 kg reference flow | Calibration certificate; delivery ledger; reconciliation |
+| `cp_extraction_water_energy` | `cane_reception_extraction` | Water, electricity, and steam | Meter and operating record | Meter start/end; route; steam state; downtime | Calibrated meters matched to operating hours. Sum by atomic exchange; subtract only documented return | Row unit | Shift or daily | Same period as reference output | Reception, preparation, milling or diffusion | per 1 kg reference flow | Meter register; route diagram; operating log |
+| `cp_extraction_outputs` | `cane_reception_extraction` | Juice, bagasse, residues, wastewater | Scale, flowmeter, moisture, and destination record | Mass or volume; density; moisture; destination; storage change | Calibrated scales or flowmeters plus laboratory analysis. Sum by exchange and destination; reconcile mass and storage | Row unit | Shift or daily | Same period as reference output | Extraction and cleaning | per 1 kg reference flow | Calibration; laboratory results; destination tickets |
+| `cp_clarification_inputs` | `juice_clarification` | Juice and clarification chemicals | Batch, dosing, and transfer record | Juice flow; chemical purchase; concentration; dose; route | Metered transfer and calibrated dosing equipment. Convert solutions to active-substance mass where specified | Row unit | Batch or shift | Same period as reference output | Clarification and filtration | per 1 kg reference flow | Dosing calibration; certificates of analysis; route log |
+| `cp_clarification_utilities` | `juice_clarification` | Steam, electricity, and filter wash water | Meter record | Energy or volume; steam state; operating time | Submeters and steam balance. Sum by atomic utility | Row unit | Shift or daily | Same period as reference output | Clarification and filters | per 1 kg reference flow | Meter calibration; steam balance |
+| `cp_clarification_outputs` | `juice_clarification` | Clarified juice and filter cake | Flow, mass, moisture, and destination record | Juice flow; density; cake wet mass; dry solids; destination | Calibrated flowmeter or scale and laboratory analysis. Sum by destination; prohibit product/waste duplication | kg | Shift or daily | Same period as reference output | Clarification and filters | per 1 kg reference flow | Lab results; dispatch or waste records; balance |
+| `cp_evaporation_records` | `juice_evaporation` | Juice, syrup, condensate, steam, and electricity | Meter and laboratory record | Flow; density; solids; condensate destination; energy | Calibrated meters and solids analysis. Sum by atomic exchange and reconcile soluble solids | Row unit | Shift or daily | Same period as reference output | Evaporator station | per 1 kg reference flow | Calibration; laboratory records; evaporation balance |
+| `cp_crystallization_records` | `sugar_crystallization` | Syrup, utilities, seed materials, crystals, molasses, and wastewater | Batch, meter, scale, and laboratory record | Batch mass; energy; water; seed; crystal moisture; molasses solids; wastewater | Calibrated batch system, meters, scales, and laboratory analysis. Sum by atomic exchange and reconcile sugar solids | Row unit | Batch or shift | Same period as reference output | Vacuum pans and centrifuges | per 1 kg reference flow | Batch sheets; calibration; laboratory results |
+| `cp_finishing_records` | `sugar_finishing` | Wet sugar, utilities, finished sugar, and off-spec sugar | Scale, meter, grade, and dispatch record | Input mass and moisture; energy; conforming mass; off-spec mass; grade | Calibrated scales and meters; product laboratory testing. Net conforming sugar excludes packaging; reconcile off-spec and storage | Row unit | Batch or shift | Full crushing season or at least 12 consecutive months | Dryer, cooler, grader, silo, dispatch | per 1 kg reference flow | Scale calibration; certificates of analysis; dispatch ledger |
+| `cp_finishing_packaging` | `sugar_finishing` | Packaging inputs and wastes | Purchase, bill-of-material, and waste record | Component identity; unit mass; count; loss; waste destination | Supplier specification verified by sample weighing and inventory balance. Sum each material separately; reconcile input, packed stock, and waste | kg | Lot or monthly | Same period as reference output | Packaging line | per 1 kg reference flow | Supplier specification; sample weights; waste ticket |
+| `cp_finishing_air` | `sugar_finishing` | Sugar-dust PM10 | Stack or exhaust measurement | Airflow; PM10 concentration; operating time; abatement status | Representative measurement using an applicable regulatory method. Convert concentration and airflow to emitted load | kg | Test campaign plus operating log | Representative of the reporting period and equipment state | Dryer, cooler, conveyors, packaging exhausts | per 1 kg reference flow | Test report; instrument calibration; abatement log |
+| `cp_utility_fuels` | `steam_power_generation` | Fuels and feedwater | Fuel meter, scale, purchase, and laboratory record | Fuel quantity; moisture; heating value; sulfur; feedwater; operating time | Calibrated meters or scales and fuel analysis. Sum each fuel separately; reconcile inventory and internal bagasse | Row unit | Shift or delivery | Same period as reference output | Onsite boiler and CHP | per 1 kg reference flow | Calibration; fuel certificates; stock balance |
+| `cp_utility_outputs` | `steam_power_generation` | Steam, electricity, and ash | Meter, thermodynamic, and mass record | Steam mass/state; power generation/use/export; ash mass/moisture/destination | Calibrated meters, scales, and energy balance. Calculate net useful outputs after own use; keep export separate | Row unit | Shift or daily | Same period as reference output | Boiler, turbine, generator, and control equipment | per 1 kg reference flow | Meter calibration; energy balance; destination evidence |
+| `cp_stack_emissions` | `steam_power_generation` | Individual stack emissions | Stack test, continuous monitor, fuel analysis, and operating record | Pollutant concentration; gas flow; oxygen; operating state; fuel; control efficiency | Direct measurement preferred; otherwise disclosed source-specific factor. Calculate each named pollutant separately and weight by operating time | kg | Applicable test or monitoring frequency | Representative of fuel and boiler states in the reporting period | Each stack and control train | per 1 kg reference flow | Accredited report; calibration; factor reference; uncertainty |
+| `cp_wastewater_records` | `wastewater_treatment` | Influent, electricity, chemicals, treated-water reuse, and sludge | Flowmeter, dosing, meter, mass, and laboratory record | Influent/reuse flow; energy; concentration and dose; sludge mass and solids; destination | Calibrated meters, dosing records, scales, and laboratory analysis. Sum atomic inputs and outputs; reconcile hydraulic balance | Row unit | Daily or batch | Same period as reference output | Onsite treatment plant | per 1 kg reference flow | Calibration; laboratory results; sludge tickets; balance |
+| `cp_wastewater_emissions` | `wastewater_treatment` | Air and water emissions | Matched flow, concentration, gas, and treatment-state record | Effluent flow and analyte concentration; gas flow/composition; route and capture | Representative sampling and laboratory analysis; gas measurement or documented carbon balance. Match flow and concentration in time; calculate each analyte separately | kg | Applicable permit frequency or representative campaign | Representative of the reporting period and treatment states | Final discharge and treatment gas points | per 1 kg reference flow | Laboratory QA/QC; chain of custody; calculation sheet; uncertainty |
 
 ### Calculation Rules
 

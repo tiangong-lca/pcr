@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 厂门处 1 kg 原态 MBM |
 | How well | 已放行批次，声明动物物种组合、动物副产物类别、处理方法、水分、粗蛋白、粗脂肪、灰分、粒径规格和法定用途限制 |
 | How long or cycle | 已声明报告期内的一个代表性生产周期，归一化为 1 kg 放行 MBM |
-| reference_flow_link | 过程 `meal_finishing_storage` 的输出行 `meat_and_bone_meal` |
+| reference_flow_link | `meat_and_bone_meal` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 肉骨粉（MBM） `c9d74b2c-9179-4330-a54e-f63cc2c86f95` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 哺乳动物物种组合；动物副产物法规类别；方法 1 关键控制点状态；连续干法炼制技术；地理；报告期；外购蒸汽来源；电力组合；水分；粗蛋白；粗脂肪；灰分；粒径规格；散装状态；炼制脂肪共产品状态；分配方法；法定用途限制 |
 
 所有必需限定信息均须在数据集元数据、过程说明、参考流备注、产品说明或等效前景数据包字段中声明。限定信息不完整时，参考流不完整。
+
+产品及交付条件　过程 `meal_finishing_storage` 的输出行 `meat_and_bone_meal`
 
 ## 4. 计量与单位规则
 
@@ -111,7 +113,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量每一批合格载荷，并扣除单独称量的接收拒收物
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -139,7 +141,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 采用专用分表，或按设备时间和负载分配至合格原料
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -179,7 +181,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 以合格输入扣除实测拒收物和有凭据的接收损失计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -201,7 +203,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 按拒收类别在外运或处理前称量
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -223,7 +225,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 报告期实测或计算排放质量；仅有封闭和捕集证据时方可记录为零
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -249,7 +251,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于 `size_reduced_animal_byproducts` 转移输出，并按有凭据的持料量调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -269,7 +271,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量交付蒸汽，或以经校准的冷凝水回流量和有凭据的损失计算，且不得与电力合并
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -297,7 +299,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 采用本过程专用电表或设备级运行时间计算
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -337,7 +339,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 测量转移质量，或用进料、冷凝液、捕集蒸气和实测损失闭合蒸煮器质量平衡
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -359,7 +361,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量冷凝液体积，并用实测或有凭据的密度换算
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -387,7 +389,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由流量与浓度测量或许可计算记录标准化气量和污染物负荷
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -409,7 +411,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由实测流量、浓度、捕集效率和运行时间计算排放污染物质量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -435,7 +437,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于蒸煮器转移输出，并按有凭据的持料量调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -455,7 +457,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 采用专用电表或运行时间—负载计算
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -495,7 +497,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量压榨饼，或由压榨输入、炼制脂肪、细料和实测损失计算
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -515,7 +517,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 分离后、储存损失前计量或称量可销售脂肪
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -545,7 +547,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量外运物料；单独记录内部循环并仅扣除一次
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -565,7 +567,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由源测试或许可计算记录标准化流量和污染物负荷
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -587,7 +589,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由实测流量、浓度、捕集效率和运行时间计算排放污染物质量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -613,7 +615,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于转移的 `pressed_solids`，并按有凭据的持料量调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass`
@@ -633,7 +635,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 采用专用电表或设备级运行时间计算
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -664,16 +666,18 @@ sync_with: pcr.en-US.md
 
 筛分并放行的散装 MBM 是参考产品，须与不合格粉和其他粉类路线保持分离。
 
+产出计量　扣除全部拒收和内部循环物料后，恰为 1 kg 放行原态 MBM。
+
 - Direction: `outputs`
 - Flow type: `product`
 - Requirement: `required`
 - Selected flow: Meat and bone meal (MBM) `c9d74b2c-9179-4330-a54e-f63cc2c86f95`
 - Tiangong UUID: `c9d74b2c-9179-4330-a54e-f63cc2c86f95`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 扣除全部拒收和内部循环物料后，恰为 1 kg 放行原态 MBM
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_product_release`
@@ -695,7 +699,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量拒收批次；返工须单独记录并仅净扣一次
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -717,7 +721,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由实测排气流量、颗粒物浓度、控制效率和运行时间计算排放质量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -743,7 +747,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 洗涤器补水和清洗用水分别计量，仅在本过程总量中求和
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -771,7 +775,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 汇总采购与加药表记录，并按期初期末库存调整；声明有效浓度
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_control_chemicals`
@@ -791,7 +795,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 采用控制设备专用电表或运行时间—负载计算
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
@@ -813,7 +817,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于转移的 `cooker_condensate`，并按有凭据的储量变化调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
@@ -833,7 +837,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于转移的 `captured_cooker_offgas`，并按有凭据的风管损失调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -853,7 +857,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 等于转移的 `captured_press_offgas`，并按有凭据的风管损失调整
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -885,7 +889,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 计量排放体积，并保留受管参数的浓度与负荷记录
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -913,7 +917,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 称量外运污泥并测量或记录水分
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste`
@@ -935,7 +939,7 @@ sync_with: pcr.en-US.md
 - Amount rule: 由实测标准化流量、浓度和运行时间计算出口污染物质量
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released MBM
+- Normalization basis: 每 1 kg 参考流
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emissions`
@@ -953,16 +957,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `receiving_size_reduction`; `sterilisation_dry_rendering`; `fat_separation_pressing`; `meal_finishing_storage` | 原料、中间物流、MBM 和炼制脂肪 | 秤、流量计、储罐和库存记录 | timestamp; lot; stream; gross; tare; net mass; moisture; opening stock; closing stock; recycle | 经校准的秤/仪表和库存变化核对 | kg; kg dry matter | 每载荷/批次；每日核对 | 由数据生产者声明并说明理由的完整代表性报告期 | 服务已声明路线的全部设备和储存设施 | 按物流汇总合格质量，调整库存变化，内部循环仅扣一次，再按放行 MBM 归一化 | 校准、批次追溯、库存核对和签字质量平衡复核 |
-| `cp_energy` | 所有过程 | 电力和外购蒸汽 | 仪表、发票、冷凝水和运行时间记录 | meter id; opening; closing; unit; steam pressure; steam temperature; condensate return; equipment power; runtime | 优先专用仪表；共享表仅用有凭据的分配 | kWh; MJ; kg steam | 连续/每日读表；月度发票 | 与质量记录相同期间 | 全部路线设备；披露共享服务 | 用有凭据因子换算，保持载能体分离，扣除输出，按放行 MBM 归一化 | 仪表校准、发票核对和换算工作表 |
-| `cp_water_wastewater` | `sterilisation_dry_rendering`; `odor_wastewater_control` | 供应水、冷凝液和废水 | 流量计、储罐和实验室记录 | stream; volume; mass; density; COD; BOD; total suspended solids; nitrogen; phosphorus; discharge destination | 分流计量和代表性实验室采样 | kg; m3; kg pollutant | 连续/每日水量；按许可或生产周期频次采样 | 与生产相同期间 | 全部路线进水、内部转移和排放点 | 物流分开，以浓度 × 体积计算污染负荷，按放行 MBM 归一化 | 仪表校准、样品交接、方法和检出限记录 |
-| `cp_air_emissions` | 所有过程 | VOC、颗粒物和控制废气 | 源测试、连续/周期监测、风管流量、许可和运行时间记录 | source id; pollutant; concentration; standardised flow; temperature; moisture; capture efficiency; control efficiency; operating hours | 优先直接源测试；否则采用有凭据的法规计算 | kg pollutant; Nm3 gas | 每次测试和运行期计算 | 覆盖报告期代表性运行状态 | 每个已声明源和控制装置进出口 | 浓度 × 标准化流量 × 时间，仅以同状态实测捕集/控制效率调整，按放行 MBM 归一化 | 测试报告、校准、运行日志和不确定性说明 |
-| `cp_waste` | 所有过程 | 拒收物、细料、不合格粉和污泥 | 废物联单、秤、储罐和处理记录 | date; waste class; gross; tare; net mass; moisture; destination; treatment; internal recycle | 每批外运称量或经校准罐位扣减 | kg as received; kg dry matter | 每批外运；月度核对 | 与生产相同期间 | 全部路线废物点 | 按原子废物流和去向汇总，内部循环仅扣一次，按放行 MBM 归一化 | 签字联单、接收方、处理代码和水分证据 |
-| `cp_control_chemicals` | `odor_wastewater_control` | 次氯酸钠 | 发票、储罐库存和加药记录 | product; active concentration; opening stock; purchases; closing stock; dosing meter | 库存平衡与加药表核对 | kg solution; kg active substance | 批次/月度 | 与生产相同期间 | 全部路线洗涤器 | 期初 + 采购 − 期末，同时报告溶液和有效物质量，按放行 MBM 归一化 | 供应商规格、发票和加药校准 |
+| `cp_material_mass` | `receiving_size_reduction`; `sterilisation_dry_rendering`; `fat_separation_pressing`; `meal_finishing_storage` | 原料、中间物流、MBM 和炼制脂肪 | 秤、流量计、储罐和库存记录 | timestamp; lot; stream; gross; tare; net mass; moisture; opening stock; closing stock; recycle | 经校准的秤/仪表和库存变化核对。按物流汇总合格质量，调整库存变化，内部循环仅扣一次，再按放行 MBM 归一化 | kg; kg dry matter | 每载荷/批次；每日核对 | 由数据生产者声明并说明理由的完整代表性报告期 | 服务已声明路线的全部设备和储存设施 | 每 1 kg 参考流 | 校准、批次追溯、库存核对和签字质量平衡复核 |
+| `cp_energy` | 所有过程 | 电力和外购蒸汽 | 仪表、发票、冷凝水和运行时间记录 | meter id; opening; closing; unit; steam pressure; steam temperature; condensate return; equipment power; runtime | 优先专用仪表；共享表仅用有凭据的分配。用有凭据因子换算，保持载能体分离，扣除输出，按放行 MBM 归一化 | kWh; MJ; kg steam | 连续/每日读表；月度发票 | 与质量记录相同期间 | 全部路线设备；披露共享服务 | 每 1 kg 参考流 | 仪表校准、发票核对和换算工作表 |
+| `cp_water_wastewater` | `sterilisation_dry_rendering`; `odor_wastewater_control` | 供应水、冷凝液和废水 | 流量计、储罐和实验室记录 | stream; volume; mass; density; COD; BOD; total suspended solids; nitrogen; phosphorus; discharge destination | 分流计量和代表性实验室采样。物流分开，以浓度 × 体积计算污染负荷，按放行 MBM 归一化 | kg; m3; kg pollutant | 连续/每日水量；按许可或生产周期频次采样 | 与生产相同期间 | 全部路线进水、内部转移和排放点 | 每 1 kg 参考流 | 仪表校准、样品交接、方法和检出限记录 |
+| `cp_air_emissions` | 所有过程 | VOC、颗粒物和控制废气 | 源测试、连续/周期监测、风管流量、许可和运行时间记录 | source id; pollutant; concentration; standardised flow; temperature; moisture; capture efficiency; control efficiency; operating hours | 优先直接源测试；否则采用有凭据的法规计算。浓度 × 标准化流量 × 时间，仅以同状态实测捕集/控制效率调整，按放行 MBM 归一化 | kg pollutant; Nm3 gas | 每次测试和运行期计算 | 覆盖报告期代表性运行状态 | 每个已声明源和控制装置进出口 | 每 1 kg 参考流 | 测试报告、校准、运行日志和不确定性说明 |
+| `cp_waste` | 所有过程 | 拒收物、细料、不合格粉和污泥 | 废物联单、秤、储罐和处理记录 | date; waste class; gross; tare; net mass; moisture; destination; treatment; internal recycle | 每批外运称量或经校准罐位扣减。按原子废物流和去向汇总，内部循环仅扣一次，按放行 MBM 归一化 | kg as received; kg dry matter | 每批外运；月度核对 | 与生产相同期间 | 全部路线废物点 | 每 1 kg 参考流 | 签字联单、接收方、处理代码和水分证据 |
+| `cp_control_chemicals` | `odor_wastewater_control` | 次氯酸钠 | 发票、储罐库存和加药记录 | product; active concentration; opening stock; purchases; closing stock; dosing meter | 库存平衡与加药表核对。期初 + 采购 − 期末，同时报告溶液和有效物质量，按放行 MBM 归一化 | kg solution; kg active substance | 批次/月度 | 与生产相同期间 | 全部路线洗涤器 | 每 1 kg 参考流 | 供应商规格、发票和加药校准 |
 | `cp_method1_ccp` | `receiving_size_reduction`; `sterilisation_dry_rendering` | 粒径、时间、中心温度和绝对压力 | 每日尺寸检查和灭菌批次/连续控制记录 | timestamp; line; maximum particle size; core temperature; residence time; absolute pressure; alarm; deviation; disposition | 经验证仪表的不间断电子记录和每日破碎机检查 | mm; °C; min; bar absolute | 灭菌连续；尺寸减小每日 | 所有被表示生产周期 | 完整已声明路线 | 标识任何低于声明最小值的区间；受影响输出隔离至处置有凭据 | 校准、验证、报警历史、偏差调查和放行批准 |
 | `cp_product_release` | `meal_finishing_storage` | 放行 MBM 质量和参考质量 | 批次秤与实验室证书 | lot; species mix; category; moisture; crude protein; crude fat; ash; particle size; release decision; legal use restriction | 数据生产者声明的代表性采样和实验室方法 | kg; mass %; mm | 每放行批次 | 报告期全部放行批次 | 服务路线的全部 MBM 料仓 | 按批次质量加权实验室结果并报告分布；参考量保持原态质量 | 采样计划、方法、实验室 QA/QC 和授权放行 |
 | `cp_allocation` | `fat_separation_pressing`; shared services | MBM/脂肪分配 | 发运、发票、成本和生产记录 | product; saleable mass; net revenue; price period; currency; shared exchange; allocation factor | 将年度质量和正净收入与审计记录核对 | kg; currency; fraction | 月度，年度汇总 | 与清单相同期间 | 已声明工厂与路线 | 先细分；否则以同期输出数据计算所选和敏感性因子 | 审计核对、价格来源、公式和因子合计检查 |

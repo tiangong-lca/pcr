@@ -35,11 +35,11 @@ Wet pretreatment, dyeing, washing, drying, heat-setting, or other chemical finis
 | How much | 1 kg net mass of sewing thread, excluding cone/spool and transport packaging |
 | How well | Meets the declared fibre family and composition, filament or staple route, linear density, ply, twist direction and level, tensile/elongation grade, finish, colour state, and packaging specification |
 | How long or cycle | One completed production lot at factory gate; no use-duration equivalence is claimed |
-| reference_flow_link | final_sewing_thread |
+| reference_flow_link | `final_sewing_thread` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Yarn `c98c206f-fee3-45d6-9549-b22eeb6b058b` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -99,7 +99,7 @@ Record this atomic product only for the filament route. Supplier and lot records
 - Amount rule: measured net mass received and consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -114,7 +114,7 @@ Record this atomic product only for a qualifying synthetic staple-fibre route. T
 - Amount rule: measured net mass received and consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -129,7 +129,7 @@ Record this atomic product only for the artificial staple-fibre route and retain
 - Amount rule: measured net mass received and consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -144,7 +144,7 @@ Record the mass of the textile twisting oil formulation applied during coning or
 - Amount rule: measured mass issued to and consumed by the production lot, net of documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_input_records`
@@ -159,7 +159,7 @@ Record metered alternating-current consumption for twisting, winding, inspection
 - Amount rule: production-line or allocated facility-meter consumption during the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_meter`
@@ -174,7 +174,7 @@ Record this atomic packaging component when the saleable thread remains wound on
 - Amount rule: measured or supplier-declared mass of cones incorporated in the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -189,7 +189,7 @@ Record the atomic corrugated-board transport box mass used for the declared fact
 - Amount rule: measured or supplier-declared box mass consumed by the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -207,12 +207,14 @@ Record the atomic corrugated-board transport box mass used for the declared fact
 
 Record the net mass of conforming factory-gate sewing thread. Cone/spool and transport packaging mass shall not be included in this reference-product quantity.
 
+Output measurement — measured net mass of released conforming sewing thread.
+
 - Selected flow: Yarn `c98c206f-fee3-45d6-9549-b22eeb6b058b`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: measured net mass of released conforming sewing thread
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_output`
@@ -229,7 +231,7 @@ Record cut ends, damaged thread, and unrecoverable synthetic thread removed from
 - Amount rule: measured mass transferred to the declared waste-management route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable sewing thread
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_output`
@@ -247,15 +249,17 @@ Record cut ends, damaged thread, and unrecoverable synthetic thread removed from
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_input_records` | `thread_conversion_winding_packaging` | route-applicable yarn and textile twisting oil | weighbridge, warehouse issue, invoice, and return record | material identity; Tiangong UUID if resolved; supplier; lot; fibre composition; opening mass; issued mass; returned mass | reconcile purchase/warehouse records with lot issue and return records | kg | each lot; monthly reconciliation | declared reporting period | all in-scope conversion lines | consumed mass = issued mass minus documented return; normalize by conforming thread output | calibrated scale record; supplier specification; inventory reconciliation |
-| `cp_electricity_meter` | `thread_conversion_winding_packaging` | medium-voltage alternating current | electricity meter and production-time record | meter start; meter end; voltage level; production line; lot time; shared-load basis | direct submetering preferred; otherwise documented physical allocation from facility meter | kWh | each lot or shift; monthly reconciliation | declared reporting period | all in-scope conversion and packing equipment | subtract documented idle/non-product load and divide assigned kWh by conforming thread output | meter calibration; bill reconciliation; allocation worksheet |
-| `cp_packaging_records` | `thread_conversion_winding_packaging` | polypropylene cone and corrugated board box | packaging issue, supplier mass specification, and return record | component identity; component count; unit mass; issued count; returned count | weigh representative components and reconcile issued less returned quantities | kg | each packaging lot | declared reporting period | all packaging used for the reference product | component mass = net count multiplied by verified unit mass; normalize by net thread output | scale calibration; supplier specification; count reconciliation |
+| `cp_material_input_records` | `thread_conversion_winding_packaging` | route-applicable yarn and textile twisting oil | weighbridge, warehouse issue, invoice, and return record | material identity; Tiangong UUID if resolved; supplier; lot; fibre composition; opening mass; issued mass; returned mass | reconcile purchase/warehouse records with lot issue and return records. consumed mass = issued mass minus documented return; normalize by conforming thread output | kg | each lot; monthly reconciliation | declared reporting period | all in-scope conversion lines | per 1 kg reference flow | calibrated scale record; supplier specification; inventory reconciliation |
+| `cp_electricity_meter` | `thread_conversion_winding_packaging` | medium-voltage alternating current | electricity meter and production-time record | meter start; meter end; voltage level; production line; lot time; shared-load basis | direct submetering preferred; otherwise documented physical allocation from facility meter. subtract documented idle/non-product load and divide assigned kWh by conforming thread output | kWh | each lot or shift; monthly reconciliation | declared reporting period | all in-scope conversion and packing equipment | per 1 kg reference flow | meter calibration; bill reconciliation; allocation worksheet |
+| `cp_packaging_records` | `thread_conversion_winding_packaging` | polypropylene cone and corrugated board box | packaging issue, supplier mass specification, and return record | component identity; component count; unit mass; issued count; returned count | weigh representative components and reconcile issued less returned quantities. component mass = net count multiplied by verified unit mass; normalize by net thread output | kg | each packaging lot | declared reporting period | all packaging used for the reference product | per 1 kg reference flow | scale calibration; supplier specification; count reconciliation |
 | `cp_product_output` | `thread_conversion_winding_packaging` | final sewing thread | finished-goods scale and quality-release record | lot; gross mass; tare mass; net thread mass; moisture/conditioning basis; rejected mass | weigh released product and subtract separately measured cone/spool and packaging tare | kg | each lot | declared reporting period | all released reference product | sum conforming net thread mass only | calibrated scale; quality release; tare verification |
-| `cp_waste_output` | `thread_conversion_winding_packaging` | synthetic sewing-thread offcuts | waste-bin scale ticket and transfer record | waste identity; source lot; container tare; gross mass; destination; date | weigh each transfer and subtract container tare | kg | each transfer; monthly reconciliation | declared reporting period | all in-scope conversion lines | sum net offcut mass by lot and normalize by conforming output | calibrated scale; transfer receipt; mass-balance reconciliation |
+| `cp_waste_output` | `thread_conversion_winding_packaging` | synthetic sewing-thread offcuts | waste-bin scale ticket and transfer record | waste identity; source lot; container tare; gross mass; destination; date | weigh each transfer and subtract container tare. sum net offcut mass by lot and normalize by conforming output | kg | each transfer; monthly reconciliation | declared reporting period | all in-scope conversion lines | per 1 kg reference flow | calibrated scale; transfer receipt; mass-balance reconciliation |
 
 ### Calculation Rules
 

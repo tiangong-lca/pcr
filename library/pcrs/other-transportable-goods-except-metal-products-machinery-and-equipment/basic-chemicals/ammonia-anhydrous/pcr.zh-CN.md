@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 按 100% NH3 当量质量计 1 kg NH3 |
 | How well | 产品符合所声明等级或规格的无水氨要求；报告实际纯度和水分，并排除氨水 |
 | How long or cycle | 代表所声明工厂、路线和运行周期的一个报告期 |
-| reference_flow_link | 离开最终调质、进入厂门储存或装载的可销售无水氨净量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 无水氨 `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品等级或规格；NH3 纯度；水分；物理状态；生产路线；氢来源及生产路线；化石或生物质原料；工厂和地域；报告期；电力与热能供应；上游甲烷边界和数据源；碳捕集点、总捕集量、去向、运输、封存及永久性边界；联产品及分配方法；储存温度；储存压力；厂门状态 |
 
 构建前景数据包时，`必需限定信息` 中各项必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失任一必需限定信息，即视为该数据包的参考流定义不完整。
+
+产品及交付条件　离开最终调质、进入厂门储存或装载的可销售无水氨净量
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按原料与氢路线分列的贸易交接或生产实测记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_route_materials`
@@ -121,7 +123,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量消耗减去有证据的输出，各载能体分列
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -138,7 +140,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按废物类型与去向称重的运单或库存变化记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -155,7 +157,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与原料量、地域、期间和来源链接的供应商特定清单或路线计算清单
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_upstream_methane`
@@ -169,13 +171,15 @@ sync_with: pcr.en-US.md
 
 报告转入调质的氢或粗合成气，并附组成和压力基准。
 
+原始记录基准　每单位转入合成气调质的过程输出。
+
 - 选定流：路线特定氢或粗合成气
 - 流属性/单位：质量 / kg
 - 数量规则：转移量实测，并报告干气组成和氢含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每单位转入合成气调质的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_syngas_transfer`
 - 来源：`us-epa-ap42-ammonia`
@@ -193,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按气体与源采用烟道或连续监测、碳平衡或获准计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -209,13 +213,15 @@ sync_with: pcr.en-US.md
 
 接收所声明粗合成气或氢流，并保留组成与上游数据集链接。
 
+原始记录基准　每单位调质合成气过程输出。
+
 - 选定流：路线特定氢或粗合成气
 - 流属性/单位：质量 / kg
 - 数量规则：与上游过程输出核对的转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每单位调质合成气过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_syngas_transfer`
 - 来源：`us-epa-ap42-ammonia`
@@ -229,7 +235,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测流量与组成，或由合成回路记录作质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_syngas_transfer`
@@ -246,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放、运单或库存变化记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -262,13 +268,15 @@ sync_with: pcr.en-US.md
 
 报告进入氨合成回路、满足所声明组成规格的氮氢进料。
 
+原始记录基准　每单位送入氨合成的过程输出。
+
 - 选定流：调质后的氮氢合成气
 - 流属性/单位：质量 / kg
 - 数量规则：实测或经组成分析校核的流量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每单位送入氨合成的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_syngas_transfer`
 - 来源：`us-epa-ap42-ammonia`
@@ -282,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：由流量和组成实测或闭合碳平衡得出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carbon_capture`
@@ -301,7 +309,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按污染物和排放点监测或作质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -322,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测补充气，并以组成和回路平衡校核
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_synthesis_operations`
@@ -337,7 +345,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按载能体和设备计量或经能源平衡分摊
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -354,7 +362,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按报告期产量摊销的称重更换记录
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_records`
@@ -370,13 +378,15 @@ sync_with: pcr.en-US.md
 
 报告送往最终调质和储存的冷凝氨，并记录纯度和水分。
 
+原始记录基准　每单位送往产品调质的过程输出。
+
 - 选定流：粗无水氨
 - 流属性/单位：Mass / kg
 - 数量规则：冷凝产品实测质量乘以实测 NH3 质量分数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每单位送往产品调质的过程输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_product_quality`
 - 来源：`iso-7103-1982`; `iso-7105-1985`
@@ -390,7 +400,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向分别实测毛输出和内部使用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_coproducts`
@@ -409,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按源和污染物监测、事件记录或闭合质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions`
@@ -430,7 +440,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与合成回路输出核对的实测转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_output`
@@ -445,7 +455,7 @@ sync_with: pcr.en-US.md
 - 数量规则：储存和装载设备实测或经核对分摊的消耗
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -462,7 +472,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放、称重运单或维护记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -478,12 +488,14 @@ sync_with: pcr.en-US.md
 
 这是唯一默认参考产品输出；按 NH3 当量质量报告，并附全部必需限定信息。
 
+产出计量　厂门可销售毛质量乘以实测 NH3 质量分数。
+
 - 选定流：无水氨 `a0e3299b-9484-4ec3-89d3-cd1e2d6c2225`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg，单位组 `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：厂门可销售毛质量乘以实测 NH3 质量分数
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`，单位组 `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：1 kg NH3 当量参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_product_output`
@@ -502,7 +514,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按储罐质量平衡、监测、装载记录和事件核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_storage_operations`
@@ -523,7 +535,7 @@ sync_with: pcr.en-US.md
 - 数量规则：贸易交接实测或经碳平衡核对的转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbon_capture`
@@ -538,7 +550,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或由经核对的设备、运输与注入记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_records`
@@ -561,7 +573,7 @@ sync_with: pcr.en-US.md
 - 数量规则：经接收方记录核对的贸易交接量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_carbon_capture`
@@ -576,7 +588,7 @@ sync_with: pcr.en-US.md
 - 数量规则：注入量减去有记录损失和泄漏，并有保管链及封存证据
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carbon_capture`
@@ -595,7 +607,7 @@ sync_with: pcr.en-US.md
 - 数量规则：监测排放加事件损失及碳平衡未闭合差额，并分开标识
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg NH3 当量最终产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_carbon_capture`
@@ -617,18 +629,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_route_materials` | `hydrogen_syngas_supply` | 路线原料和外供氢 | 仪表、发票、供应商证书、组成检测 | 材料标识；来源；质量；能量；碳和氢含量；路线；期初期末库存 | 校准贸易交接仪表或库存核对 | kg、m3 或 MJ，附换算基准 | 批次和月度 | 与产品输出同一报告期 | 所声明工厂的全部路线决定性供应 | 收入量加期初库存减期末库存，按来源及能源/非能源用途分列 | 校准、发票、实验室证书和核对记录 |
-| `cp_energy_records` | all processes | 电力、燃料、蒸汽、冷却和能源输出 | 仪表、票据、发票、公用工程平衡 | 载能体；仪表；数量；单位；换算因子；输入；输出；过程归属 | 校准仪表和能源平衡 | kWh 或 MJ | 小时至月度 | 完整报告期 | 全部纳入装置 | 按载能体和过程汇总，净额前报告总输入输出 | 仪表校准、发票和能源闭合 |
-| `cp_upstream_methane` | `hydrogen_syngas_supply` | 烃类上游甲烷 | 供应商清单或路线模型 | 原料来源；地域；期间；数量；甲烷阶段；排放因子或实测损失；不确定性 | 优先供应商特定数据，否则采用可追溯路线模型 | kg CH4 及 kg 原料或 MJ | 供应商期间，至少年度 | 期间一致或经时间调整 | 全部烃类供应商 | 数量加权；混用实测与模型结果时必须披露 | 供应商保证、模型版本、来源和不确定性 |
-| `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | 氢、粗合成气、氮气和调质合成气 | 流量计与组成分析 | 干湿流量；H2；N2；CO；CO2；CH4；水；压力；温度 | 校准流量与气体分析 | kg 或 Nm3，附参考条件 | 连续或班次 | 代表性运行周期并年度核对 | 路线步骤之间全部转移点 | 转为共同干气基准并核对 H、N、C 平衡 | 分析仪校准、参考条件和平衡闭合 |
-| `cp_synthesis_operations` | `ammonia_synthesis` | 补充气、循环、吹扫和氨产量 | 控制系统和生产日志 | 补充、循环、吹扫流量；组成；压力；温度；催化剂期间；冷凝 NH3 | 连续过程仪表 | kg、Nm3、deg C 及注明基准的压力 | 连续 | 完整报告期并披露停机 | 合成回路及相关制冷 | 外部输入排除内部循环，按产量加权汇总运行期 | 仪表校准、停机日志和回路平衡 |
-| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 纯度和水分 | 代表性产品样与实验室结果 | 样品；批次或储罐；时间；方法；NH3 分数；水分；等级参数 | 已声明安全采样程序和有效分析方法 | 质量分数、mg/kg 或等级单位 | 每批、每罐或有统计依据的周期 | 与所报产品同批次和期间 | 数据集代表的全部可销售产品 | 质量加权，单列不合格品处置 | 保管链、方法、实验室 QA 和重复性 |
-| `cp_product_output` | `product_conditioning_storage` | 可销售净产品与库存 | 交接仪表、地磅、液位计、销售记录 | 毛质量；交付；退货；期初期末库存；纯度；温度；压力 | 校准质量计量及库存核对 | kg | 批次和月度 | 完整报告期 | 全部产品储罐和装载点 | 可销售净质量乘实测 NH3 质量分数 | 校准、销售核对和库存闭合 |
-| `cp_direct_emissions` | all processes | 烟道、放空、火炬、逸散和废水排放 | 连续监测、烟道测试、泄漏检测、事件日志或计算 | 源；污染物；浓度；流量；时长；事件；回收；火炬效率；方法 | 与源相适用的监测或质量平衡 | kg 污染物 | 连续、事件或测试周期 | 包括启停的完整报告期 | 每个纳入排放点 | 按污染物和源计算后汇总，不重复计算转移流 | 监测 QA、测试、泄漏调查、事件和计算表 |
-| `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | CO2 产生、分离、捕集、利用、运输、封存和排放 | 仪表、碳平衡、交接、运输与注入记录 | 流量；碳含量；捕集点；去向；运输损失；注入；泄漏；永久性证据 | 计量与保管链核对 | kg CO2 | 连续和批运 | 完整报告期及适用的封存监测期 | 与氨生产相连的全部 CO2 流 | 产生量等于排放、利用外售、封存、库存变化和有记录损失之和 | 仪表校准、接收方、注入验证和平衡闭合 |
-| `cp_coproducts` | all multi-output processes | 氧、吹扫气、氢、蒸汽、电力及 CO2 联产品 | 仪表、发票和用途记录 | 产品；数量；质量；能量；去向；内用或外用；分配键 | 校准计量和交易记录 | kg、MJ 或 kWh | 批次和月度 | 完整报告期 | 全部重要联产品和输出 | 分配前报告毛量并核对内部使用 | 校准、发票、去向证据和分配表 |
-| `cp_storage_operations` | `product_conditioning_storage` | 储存条件、库存变化、装载与释放 | 液位计、温压历史、装载、泄压和维护日志 | 储罐；期初期末质量；温度；压力及基准；收发；蒸发气回收；放空；泄压事件 | 校准储罐仪表和事件核对 | kg、deg C 及注明基准的压力 | 连续和事件 | 完整报告期 | 全部氨储存装载设备 | 按储罐及总系统作质量平衡，分别报告常规和非常规损失 | 液位计校准、历史完整性和签字事件记录 |
-| `cp_waste_records` | all processes | 废水及固液废物 | 排放计、联单、实验室分析和库存 | 废物；质量或体积；组成；危险性；去向；回收或处理 | 实测排放或称重运单 | kg 或 m3 | 批运和月度 | 完整报告期 | 全部纳入过程区域 | 按废物与去向汇总并核对库存 | 联单、分析、处理回执和库存闭合 |
+| `cp_route_materials` | `hydrogen_syngas_supply` | 路线原料和外供氢 | 仪表、发票、供应商证书、组成检测 | 材料标识；来源；质量；能量；碳和氢含量；路线；期初期末库存 | 校准贸易交接仪表或库存核对。收入量加期初库存减期末库存，按来源及能源/非能源用途分列 | kg、m3 或 MJ，附换算基准 | 批次和月度 | 与产品输出同一报告期 | 所声明工厂的全部路线决定性供应 | 每 1 kg 参考流 | 校准、发票、实验室证书和核对记录 |
+| `cp_energy_records` | all processes | 电力、燃料、蒸汽、冷却和能源输出 | 仪表、票据、发票、公用工程平衡 | 载能体；仪表；数量；单位；换算因子；输入；输出；过程归属 | 校准仪表和能源平衡。按载能体和过程汇总，净额前报告总输入输出 | kWh 或 MJ | 小时至月度 | 完整报告期 | 全部纳入装置 | 每 1 kg 参考流 | 仪表校准、发票和能源闭合 |
+| `cp_upstream_methane` | `hydrogen_syngas_supply` | 烃类上游甲烷 | 供应商清单或路线模型 | 原料来源；地域；期间；数量；甲烷阶段；排放因子或实测损失；不确定性 | 优先供应商特定数据，否则采用可追溯路线模型。数量加权；混用实测与模型结果时必须披露 | kg CH4 及 kg 原料或 MJ | 供应商期间，至少年度 | 期间一致或经时间调整 | 全部烃类供应商 | 每 1 kg 参考流 | 供应商保证、模型版本、来源和不确定性 |
+| `cp_syngas_transfer` | `hydrogen_syngas_supply`; `gas_conditioning` | 氢、粗合成气、氮气和调质合成气 | 流量计与组成分析 | 干湿流量；H2；N2；CO；CO2；CH4；水；压力；温度 | 校准流量与气体分析。转为共同干气基准并核对 H、N、C 平衡 | kg 或 Nm3，附参考条件 | 连续或班次 | 代表性运行周期并年度核对 | 路线步骤之间全部转移点 | 每 1 kg 参考流 | 分析仪校准、参考条件和平衡闭合 |
+| `cp_synthesis_operations` | `ammonia_synthesis` | 补充气、循环、吹扫和氨产量 | 控制系统和生产日志 | 补充、循环、吹扫流量；组成；压力；温度；催化剂期间；冷凝 NH3 | 连续过程仪表。外部输入排除内部循环，按产量加权汇总运行期 | kg、Nm3、deg C 及注明基准的压力 | 连续 | 完整报告期并披露停机 | 合成回路及相关制冷 | 每 1 kg 参考流 | 仪表校准、停机日志和回路平衡 |
+| `cp_product_quality` | `ammonia_synthesis`; `product_conditioning_storage` | NH3 纯度和水分 | 代表性产品样与实验室结果 | 样品；批次或储罐；时间；方法；NH3 分数；水分；等级参数 | 已声明安全采样程序和有效分析方法。质量加权，单列不合格品处置 | 质量分数、mg/kg 或等级单位 | 每批、每罐或有统计依据的周期 | 与所报产品同批次和期间 | 数据集代表的全部可销售产品 | 每 1 kg 参考流 | 保管链、方法、实验室 QA 和重复性 |
+| `cp_product_output` | `product_conditioning_storage` | 可销售净产品与库存 | 交接仪表、地磅、液位计、销售记录 | 毛质量；交付；退货；期初期末库存；纯度；温度；压力 | 校准质量计量及库存核对。可销售净质量乘实测 NH3 质量分数 | kg | 批次和月度 | 完整报告期 | 全部产品储罐和装载点 | 每 1 kg 参考流 | 校准、销售核对和库存闭合 |
+| `cp_direct_emissions` | all processes | 烟道、放空、火炬、逸散和废水排放 | 连续监测、烟道测试、泄漏检测、事件日志或计算 | 源；污染物；浓度；流量；时长；事件；回收；火炬效率；方法 | 与源相适用的监测或质量平衡。按污染物和源计算后汇总，不重复计算转移流 | kg 污染物 | 连续、事件或测试周期 | 包括启停的完整报告期 | 每个纳入排放点 | 每 1 kg 参考流 | 监测 QA、测试、泄漏调查、事件和计算表 |
+| `cp_carbon_capture` | `gas_conditioning`; `carbon_handling` | CO2 产生、分离、捕集、利用、运输、封存和排放 | 仪表、碳平衡、交接、运输与注入记录 | 流量；碳含量；捕集点；去向；运输损失；注入；泄漏；永久性证据 | 计量与保管链核对。产生量等于排放、利用外售、封存、库存变化和有记录损失之和 | kg CO2 | 连续和批运 | 完整报告期及适用的封存监测期 | 与氨生产相连的全部 CO2 流 | 每 1 kg 参考流 | 仪表校准、接收方、注入验证和平衡闭合 |
+| `cp_coproducts` | all multi-output processes | 氧、吹扫气、氢、蒸汽、电力及 CO2 联产品 | 仪表、发票和用途记录 | 产品；数量；质量；能量；去向；内用或外用；分配键 | 校准计量和交易记录。分配前报告毛量并核对内部使用 | kg、MJ 或 kWh | 批次和月度 | 完整报告期 | 全部重要联产品和输出 | 每 1 kg 参考流 | 校准、发票、去向证据和分配表 |
+| `cp_storage_operations` | `product_conditioning_storage` | 储存条件、库存变化、装载与释放 | 液位计、温压历史、装载、泄压和维护日志 | 储罐；期初期末质量；温度；压力及基准；收发；蒸发气回收；放空；泄压事件 | 校准储罐仪表和事件核对。按储罐及总系统作质量平衡，分别报告常规和非常规损失 | kg、deg C 及注明基准的压力 | 连续和事件 | 完整报告期 | 全部氨储存装载设备 | 每 1 kg 参考流 | 液位计校准、历史完整性和签字事件记录 |
+| `cp_waste_records` | all processes | 废水及固液废物 | 排放计、联单、实验室分析和库存 | 废物；质量或体积；组成；危险性；去向；回收或处理 | 实测排放或称重运单。按废物与去向汇总并核对库存 | kg 或 m3 | 批运和月度 | 完整报告期 | 全部纳入过程区域 | 每 1 kg 参考流 | 联单、分析、处理回执和库存闭合 |
 
 ### 计算规则
 
@@ -642,6 +654,7 @@ sync_with: pcr.en-US.md
 | `calc_capture_balance` | 二氧化碳处理 | 产生 CO2 = 排放 CO2 + 利用外售 CO2 + 交付验证封存 CO2 + 库存变化 + 有记录处理损失。分离不等于封存。 | 产生、分离、外售、利用、注入、泄漏、排放和库存 | 捕集平衡及去向份额 | `us-epa-ghgrp-ammonia-tsd-2009`; `eu-cbam-2023-1773` |
 | `calc_allocation_closure` | 多输出过程 | 拆分并核对内部使用后，氨与联产品获配负荷之和必须逐清单行等于未分配总量。 | 未分配清单；联产品量；分配键 | 已分配清单和闭合差额 | `eu-cbam-2023-1773` |
 | `calc_storage_balance` | 产品调质与储存 | 期初库存 + 收入 + 生产 = 交付 + 期末库存 + 回收输出 + 实测释放 + 未解释差额；须调查差额，不得静默分配。 | 库存、收发、生产、回收和释放日志 | 储存质量平衡与损失量 | `cdc-niosh-ammonia` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

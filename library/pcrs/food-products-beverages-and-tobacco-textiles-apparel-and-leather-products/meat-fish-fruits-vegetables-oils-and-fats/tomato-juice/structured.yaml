@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net tomato juice, excluding packaging"
   how_well: "Conforms to the declared direct-extraction or from-concentrate identity, recipe, soluble-solids basis, preservation route, packaging state, and applicable market requirements"
   how_long_or_cycle: "One representative production batch or campaign ending at facility-gate release; shelf life is a required product qualifier rather than the functional duration"
-  reference_flow_link: "The measured conforming net product output is normalized to the 1,000 kg reference amount"
+  reference_flow_link: "tomato_juice_reference_output"
 system_boundary:
   rules:
     - rule_id: boundary_facility_operations
@@ -52,7 +52,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use temporally, geographically, technologically, and materially representative upstream datasets for tomatoes, concentrate, ingredients, packaging, utilities, transport brought into scope, and offsite treatment"
   disclosure: "Declare source-material form, direct or from-concentrate route, facility operations, preservation method, packaging state, allocation, exclusions, data gaps, and whether residual treatment is onsite or offsite"
 reference_flow_definition:
-  reference_amount: "1,000 kg net tomato juice"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Tomato juice"
     uuid: "0e1f9da3-8a58-4fab-a793-1edde8bead88"
@@ -155,13 +155,13 @@ process_inventory:
           name: "Fresh tomatoes (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record mature tomatoes received for direct extraction. For a from-concentrate-only facility, record the concentrate under the formulation process and report zero here with the route disclosed."
+          description: "Record mature tomatoes received for direct extraction. For a from-concentrate-only facility, record the concentrate under the formulation process and report zero here with the route disclosed. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured accepted mass entering preparation, excluding returned loads and separately recorded packaging"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -183,13 +183,13 @@ process_inventory:
           name: "Process water (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Volume / m3"
-          description: "Record supplied water used for source-material washing and preparation, excluding water already counted in a closed-loop internal transfer."
+          description: "Record supplied water used for source-material washing and preparation, excluding water already counted in a closed-loop internal transfer. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered or otherwise measured water entering the preparation operation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -216,13 +216,13 @@ process_inventory:
           name: "Prepared tomatoes, internal product flow (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Calculate prepared material from measured accepted source material, sorting rejects, other removed material, and stock change."
+          description: "Calculate prepared material from measured accepted source material, sorting rejects, other removed material, and stock change. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Accepted source mass minus measured preparation rejects and other removed material, adjusted for measured stock change"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -244,13 +244,13 @@ process_inventory:
           name: "Preparation rejects (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected tomatoes, foreign material, and other removed solids by actual destination; do not combine recovered product with disposed waste."
+          description: "Record rejected tomatoes, foreign material, and other removed solids by actual destination; do not combine recovered product with disposed waste. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured rejected and removed mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -271,13 +271,13 @@ process_inventory:
           name: "Preparation wastewater (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater leaving preparation, including its destination and whether it enters onsite treatment or an external system."
+          description: "Record wastewater leaving preparation, including its destination and whether it enters onsite treatment or an external system. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered discharge or calculated balance supported by water records and retained calculation inputs"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -304,13 +304,13 @@ process_inventory:
           name: "Prepared tomatoes or tomato juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured internal prepared-tomato transfer or a received juice intermediate without double counting the source-material input."
+          description: "Record the measured internal prepared-tomato transfer or a received juice intermediate without double counting the source-material input. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured transfer into extraction and finishing"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -331,13 +331,13 @@ process_inventory:
           name: "Electricity supply (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for crushing, pumping, extraction, finishing, deaeration, homogenization, and associated line operation."
+          description: "Record metered electricity for crushing, pumping, extraction, finishing, deaeration, homogenization, and associated line operation. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Submetered electricity or allocated facility-meter electricity using a documented operating basis"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -357,13 +357,13 @@ process_inventory:
           name: "Delivered thermal energy carrier (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record steam, hot water, or fuel-derived heat used by the actual extraction and finishing route without embedding undocumented boiler efficiency."
+          description: "Record steam, hot water, or fuel-derived heat used by the actual extraction and finishing route without embedding undocumented boiler efficiency. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered delivered heat or measured fuel quantity converted with a documented supplier or laboratory heating value"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,13 +389,13 @@ process_inventory:
           name: "Extracted tomato juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the mass transferred from extraction and finishing to formulation or preservation."
+          description: "Record the mass transferred from extraction and finishing to formulation or preservation. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured intermediate output, reconciled with feed, pomace, other residuals, and stock change"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -417,13 +417,13 @@ process_inventory:
           name: "Tomato extraction residuals (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record each materially different residual by actual recovery, feed, treatment, or disposal destination where records permit disaggregation."
+          description: "Record each materially different residual by actual recovery, feed, treatment, or disposal destination where records permit disaggregation. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured residual mass by destination"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -450,13 +450,13 @@ process_inventory:
           name: "Extracted tomato juice or tomato juice concentrate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record extracted juice and purchased concentrate as separate input rows in the foreground dataset when both are used; this PCR row defines their shared role only."
+          description: "Record extracted juice and purchased concentrate as separate input rows in the foreground dataset when both are used; this PCR row defines their shared role only. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured batch input by source-material form and supplier lot"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -477,13 +477,13 @@ process_inventory:
           name: "Potable process water (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record water added to reconstitute concentrate or implement the declared recipe separately from cleaning water."
+          description: "Record water added to reconstitute concentrate or implement the declared recipe separately from cleaning water. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered or weighed batch addition"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -504,13 +504,13 @@ process_inventory:
           name: "Declared recipe ingredients (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every added ingredient by identity, lot, and measured mass; zero is valid when no ingredient is added."
+          description: "Record every added ingredient by identity, lot, and measured mass; zero is valid when no ingredient is added. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Weighed or supplier-recorded addition by ingredient"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -537,13 +537,13 @@ process_inventory:
           name: "Conditioned tomato juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Calculate conditioned juice from measured recipe inputs, recovered returns, measured losses, and stock change, then verify the declared product specification."
+          description: "Calculate conditioned juice from measured recipe inputs, recovered returns, measured losses, and stock change, then verify the declared product specification. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Sum of measured recipe inputs and eligible returns minus measured losses, adjusted for stock change"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -573,13 +573,13 @@ process_inventory:
           name: "Conditioned tomato juice intermediate (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the measured product entering the actual thermal, chilled, or frozen preservation and filling route."
+          description: "Record the measured product entering the actual thermal, chilled, or frozen preservation and filling route. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured transfer into preservation and filling"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -600,13 +600,13 @@ process_inventory:
           name: "Packaging materials by material and component (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record primary, secondary, and tertiary packaging separately in the foreground dataset and distinguish reusable packaging and pallets."
+          description: "Record primary, secondary, and tertiary packaging separately in the foreground dataset and distinguish reusable packaging and pallets. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Package count multiplied by verified unit mass, or direct measured issued mass minus returns"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -626,13 +626,13 @@ process_inventory:
           name: "Electricity supply (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / kWh"
-          description: "Record metered electricity for pumping, heating systems, cooling or freezing, filling, closure, conveying, and packaging."
+          description: "Record metered electricity for pumping, heating systems, cooling or freezing, filling, closure, conveying, and packaging. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Submetered electricity or allocated facility-meter electricity using documented operating evidence"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -652,13 +652,13 @@ process_inventory:
           name: "Delivered thermal energy carrier (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / MJ"
-          description: "Record delivered heat or fuel used for the actual validated preservation route and retain its measured conversion basis."
+          description: "Record delivered heat or fuel used for the actual validated preservation route and retain its measured conversion basis. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered delivered heat or measured fuel quantity converted with a documented heating value"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -686,14 +686,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "0e1f9da3-8a58-4fab-a793-1edde8bead88"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This is the sole UUID-resolved reference product row. Measure conforming net output, exclude packaging mass, and normalize it to the PCR reference amount."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This is the sole UUID-resolved reference product row. Measure conforming net output, exclude packaging mass, and normalize it to the PCR reference amount. Output measurement — Measured conforming net output normalized to exactly 1,000 kg. Source basis — 1,000 kg conforming net tomato juice."
           amount:
-            expression: "Measured conforming net output normalized to exactly 1,000 kg"
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -717,13 +717,13 @@ process_inventory:
           name: "Off-specification tomato juice (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record off-specification product, start-up and shutdown losses, spills, and retained rework separately by actual destination."
+          description: "Record off-specification product, start-up and shutdown losses, spills, and retained rework separately by actual destination. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured mass by destination, with eligible internal rework excluded from final waste only after reconciliation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -744,13 +744,13 @@ process_inventory:
           name: "Packaging scrap by material (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record packaging scrap and rejected containers by material and destination."
+          description: "Record packaging scrap and rejected containers by material and destination. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured scrap mass or rejected count multiplied by verified unit mass"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -770,13 +770,13 @@ process_inventory:
           name: "Process wastewater (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Volume / m3"
-          description: "Record wastewater generated by cleaning, sterilization, cooling, filling, and packaging operations by destination."
+          description: "Record wastewater generated by cleaning, sterilization, cooling, filling, and packaging operations by destination. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered discharge or retained water-balance calculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -798,13 +798,13 @@ process_inventory:
           name: "Refrigerant substance by actual identity (Tiangong UUID unresolved)"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Include only when the selected route uses onsite refrigeration and a charge-balance, service, or leak record supports a direct release."
+          description: "Include only when the selected route uses onsite refrigeration and a charge-balance, service, or leak record supports a direct release. Source basis — per 1,000 kg conforming net tomato juice using the documented production allocation period."
           amount:
             expression: "Annual or campaign refrigerant loss allocated using documented equipment service and charge-balance records"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice using the documented production allocation period"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -828,13 +828,13 @@ process_inventory:
           name: "Electricity and treatment aids by actual input (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Energy / kWh for electricity; Mass / kg for treatment aids"
-          description: "Disaggregate electricity and each treatment aid in the foreground dataset; this shared row defines the collection role for the conditional treatment process."
+          description: "Disaggregate electricity and each treatment aid in the foreground dataset; this shared row defines the collection role for the conditional treatment process. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered electricity and measured treatment-aid additions"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -855,13 +855,13 @@ process_inventory:
           name: "Residual received by actual waste identity (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Volume / m3 or Mass / kg"
-          description: "Record internal wastewater, pomace, rejects, and other residuals without duplicating their originating process outputs."
+          description: "Record internal wastewater, pomace, rejects, and other residuals without duplicating their originating process outputs. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured internal transfer reconciled to originating process records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -886,13 +886,13 @@ process_inventory:
           name: "Recovered material or energy by actual product identity (Tiangong UUID unresolved)"
           flow_type: "product"
           property_unit: "Mass / kg or Energy / MJ"
-          description: "Record a recovered output as a product only when it has a documented recipient and substitutes a specified product or service; otherwise retain it as a waste flow."
+          description: "Record a recovered output as a product only when it has a documented recipient and substitutes a specified product or service; otherwise retain it as a waste flow. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured dispatched quantity supported by recipient or sales records"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -913,13 +913,13 @@ process_inventory:
           name: "Treatment residual waste by actual identity (Tiangong UUID unresolved)"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record treatment sludge and other residual waste by measured mass, composition where required, and destination."
+          description: "Record treatment sludge and other residual waste by measured mass, composition where required, and destination. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Measured dispatched or stored mass adjusted for stock change"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -940,13 +940,13 @@ process_inventory:
           name: "Treated effluent and measured direct release by actual identity (Tiangong UUID unresolved)"
           flow_type: "elementary"
           property_unit: "Volume / m3 for effluent; substance-specific Mass / kg for pollutant releases"
-          description: "Record treated effluent volume and each measured direct pollutant or gas as separate elementary flows with the actual receiving compartment."
+          description: "Record treated effluent volume and each measured direct pollutant or gas as separate elementary flows with the actual receiving compartment. Source basis — per 1,000 kg conforming net tomato juice."
           amount:
             expression: "Metered effluent and measured or permitted-monitoring-based direct release, disaggregated by substance and compartment"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming net tomato juice"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -989,96 +989,96 @@ dataset_production:
       flow_role: "accepted source material, prepared tomatoes, and preparation rejects"
       record_type: "weighbridge, calibrated scale, receiving, and stock records"
       raw_fields: "timestamp; batch; supplier lot; gross; tare; net mass; acceptance status; stock change; destination"
-      collection_method: "Reconcile accepted deliveries, preparation output, rejects, returns, and inventory"
+      collection_method: "Reconcile accepted deliveries, preparation output, rejects, returns, and inventory. Sum by product and route; subtract returns; reconcile opening and closing stock; normalize with calc_reference_normalization"
       unit: "kg"
       frequency: "Each load or batch"
       temporal_coverage: "At least one representative continuous production period, normally 12 months where available"
       site_scope: "All included lines and storage points at the reporting facility"
-      aggregation_rule: "Sum by product and route; subtract returns; reconcile opening and closing stock; normalize with calc_reference_normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration, delivery tickets, batch records, stock reconciliation, and exception log"
     - protocol_id: cp_water_use
       process_id: "raw_receipt_preparation_formulation_reconstitution_preservation_packaging"
       flow_role: "washing, recipe, cleaning, cooling, and other water"
       record_type: "water meter, batch meter, or justified water balance"
       raw_fields: "meter id; opening and closing reading; batch; use area; recycled volume; discharge volume"
-      collection_method: "Meter each material water use where practicable and separate recipe water from cleaning and utility water"
+      collection_method: "Meter each material water use where practicable and separate recipe water from cleaning and utility water. Subtract documented recirculated internal water; aggregate by use and normalize with calc_reference_normalization"
       unit: "m3 or kg"
       frequency: "Each batch or daily meter interval"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All included water users"
-      aggregation_rule: "Subtract documented recirculated internal water; aggregate by use and normalize with calc_reference_normalization"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, meter map, batch sheet, and water-balance reconciliation"
     - protocol_id: cp_extraction_mass
       process_id: "juice_extraction_finishing"
       flow_role: "extraction feed, juice intermediate, and extraction residuals"
       record_type: "flowmeter, tank level, calibrated scale, and batch records"
       raw_fields: "batch; input mass; intermediate output mass; residual mass; stock change; rework"
-      collection_method: "Measure transfers and reconcile the extraction mass balance"
+      collection_method: "Measure transfers and reconcile the extraction mass balance. Sum accepted transfers; account for rework once; reconcile stock change and normalize"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All included extraction and finishing lines"
-      aggregation_rule: "Sum accepted transfers; account for rework once; reconcile stock change and normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration, batch sheet, and signed mass-balance review"
     - protocol_id: cp_recipe_inputs
       process_id: "formulation_reconstitution"
       flow_role: "concentrate, extracted juice, water, salt, acid, other ingredients, and conditioned juice"
       record_type: "recipe system, batch scale, laboratory, and supplier lot records"
       raw_fields: "batch; ingredient identity; lot; quantity; soluble-solids result; recipe revision; output mass; loss; stock change"
-      collection_method: "Record each addition and verify the finished product against the declared recipe and product specification"
+      collection_method: "Record each addition and verify the finished product against the declared recipe and product specification. Aggregate by product variant; calculate with calc_reconstitution_balance; normalize"
       unit: "kg and declared laboratory unit"
       frequency: "Each batch"
       temporal_coverage: "Same representative period as product output"
       site_scope: "Every included formulation tank and product variant"
-      aggregation_rule: "Aggregate by product variant; calculate with calc_reconstitution_balance; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale calibration, recipe authorization, certificates, laboratory results, and deviation records"
     - protocol_id: cp_metered_energy
       process_id: "juice_extraction_finishing_preservation_packaging_onsite_residuals_treatment"
       flow_role: "electricity, steam, hot water, fuels, refrigeration, and compressed air"
       record_type: "submeter, utility invoice, fuel issue, and operating-hour record"
       raw_fields: "meter id; opening and closing reading; fuel mass or volume; heating value; operating time; allocation driver"
-      collection_method: "Prefer submeters; otherwise allocate facility totals with documented operating or engineering evidence"
+      collection_method: "Prefer submeters; otherwise allocate facility totals with documented operating or engineering evidence. Convert with documented factors; subtract exports; allocate shared use transparently; normalize"
       unit: "kWh or MJ"
       frequency: "Continuous, batch, shift, or invoice interval"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All included equipment and shared utilities"
-      aggregation_rule: "Convert with documented factors; subtract exports; allocate shared use transparently; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter calibration, invoices, fuel specifications, equipment logs, and allocation calculation"
     - protocol_id: cp_packaging_mass
       process_id: "preservation_packaging"
       flow_role: "packaging issued, returned, rejected, and incorporated"
       record_type: "bill of materials, count, supplier unit mass, and scale record"
       raw_fields: "component; material; count; unit mass; issued; returned; rejected; reuse cycles"
-      collection_method: "Calculate each component mass from verified count and unit mass or direct measurement"
+      collection_method: "Calculate each component mass from verified count and unit mass or direct measurement. Issued minus returned stock; separate product packaging from scrap; normalize"
       unit: "kg"
       frequency: "Each packaging lot or product batch"
       temporal_coverage: "Same representative period as product output"
       site_scope: "Primary, secondary, tertiary, and reusable packaging in scope"
-      aggregation_rule: "Issued minus returned stock; separate product packaging from scrap; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Supplier specification, sampled unit-mass check, bill of materials, and stock record"
     - protocol_id: cp_product_output
       process_id: "preservation_packaging"
       flow_role: "preservation feed, conforming net tomato juice, off-specification product, and rework"
       record_type: "batch meter, filler count, checkweigher, tank record, and release record"
       raw_fields: "batch; product code; route; gross; tare; net mass; package count; released mass; off-spec mass; rework; stock change"
-      collection_method: "Measure conforming net product separately from packaging and reconcile preservation and filling outputs"
+      collection_method: "Measure conforming net product separately from packaging and reconcile preservation and filling outputs. Sum released net mass; exclude packaging; account for rework once; normalize to 1,000 kg"
       unit: "kg"
       frequency: "Each batch"
       temporal_coverage: "Same representative period as all inventory inputs"
       site_scope: "Every included product and filling line"
-      aggregation_rule: "Sum released net mass; exclude packaging; account for rework once; normalize to 1,000 kg"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Instrument calibration, quality release, checkweigher results, batch record, and reconciliation"
     - protocol_id: cp_waste_records
       process_id: "all_foreground_processes"
       flow_role: "rejects, pomace, off-specification product, packaging scrap, wastewater, and other waste"
       record_type: "scale, waste manifest, meter, invoice, and internal transfer record"
       raw_fields: "waste identity; origin; mass or volume; destination; date; carrier; recovery status; stock change"
-      collection_method: "Measure or reconcile each material waste stream and destination"
+      collection_method: "Measure or reconcile each material waste stream and destination. Sum by identity and destination; prevent duplicate internal transfers; normalize"
       unit: "kg or m3"
       frequency: "Each dispatch, batch, or meter interval"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All included foreground processes"
-      aggregation_rule: "Sum by identity and destination; prevent duplicate internal transfers; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Scale or meter calibration, manifests, invoices, treatment receipts, and stock records"
     - protocol_id: cp_thermal_process
       process_id: "preservation_packaging"
@@ -1097,24 +1097,24 @@ dataset_production:
       flow_role: "received residuals, treatment inputs, recovered outputs, sludge, and stored material"
       record_type: "meter, scale, treatment log, laboratory, dispatch, and stock record"
       raw_fields: "stream identity; input; chemical; electricity; output; quality; destination; stock change"
-      collection_method: "Reconcile each treatment operation and retain evidence for recovered product status"
+      collection_method: "Reconcile each treatment operation and retain evidence for recovered product status. Sum inputs and outputs; reconcile stock and moisture basis; normalize"
       unit: "kg, m3, kWh, or MJ"
       frequency: "Each batch, day, or dispatch"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All onsite residual treatment and recovery"
-      aggregation_rule: "Sum inputs and outputs; reconcile stock and moisture basis; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Meter and scale calibration, laboratory reports, treatment logs, recipient evidence, and manifests"
     - protocol_id: cp_direct_emissions
       process_id: "preservation_packaging_onsite_residuals_treatment"
       flow_role: "refrigerants, treated effluent, and measured direct releases"
       record_type: "service record, charge balance, stack or effluent monitoring, and permit record"
       raw_fields: "substance; compartment; measured value; method; detection limit; equipment; charge added or recovered; effluent volume; sampling period"
-      collection_method: "Record each substance and compartment separately using measured or permitted-monitoring evidence"
+      collection_method: "Record each substance and compartment separately using measured or permitted-monitoring evidence. Apply documented sampling and allocation method; report below-detection treatment; normalize"
       unit: "kg or m3"
       frequency: "Per event and reporting interval"
       temporal_coverage: "Same representative period as product output"
       site_scope: "All included direct release points"
-      aggregation_rule: "Apply documented sampling and allocation method; report below-detection treatment; normalize"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "Laboratory accreditation where applicable, calibration, service records, permits, and calculation file"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1288,19 +1288,19 @@ data_sources:
     used_for: "Process reconciliation, recipe balance, reference normalization, and validation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:40ae1995e602d7f7e0fa4741b34103265b1e405839616723b540c4e429a45a0f"
+  source_sha256: "sha256:34bddb47daa4d62e54e400a8bef5557ae09ca84160e901c57d5ce95f3e950386"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6047"
+    - unit_id: "normative_6122"
       family: "system_boundary"
       span:
         start:
-          offset: 6047
-          line: 61
+          offset: 6122
+          line: 65
           column: 1
         end:
-          offset: 8788
-          line: 82
+          offset: 8863
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_facility_operations` | foreground facility | Include all applicable onsite operations from receipt of source materials through conforming tomato juice release, including cleaning, packaging, onsite utility use, residual handling, and direct releases. | `fao-fruit-vegetable-processing-1995`; `us-ecfr-21-cfr-156-145` |\n| `boundary_upstream_inputs` | purchased inputs | Link upstream datasets for tomatoes, concentrate, ingredients, packaging, water supply, fuels, electricity, and other purchased inputs; do not recreate their external production as foreground operations. | `iso-14044-2006` |\n| `boundary_concentrate_route` | from-concentrate production | Include concentration only when it occurs inside the declared foreground facility boundary; otherwise record purchased tomato juice concentrate as an input and disclose its upstream dataset. | `us-ecfr-21-cfr-156-145` |\n| `boundary_preservation_route` | preservation and filling | Include the actual thermal, chilled, or frozen preservation route and its monitored operations; do not substitute a generic thermal profile for the validated site process. | `fda-juice-haccp-2004`; `us-ecfr-21-cfr-156-145` |\n| `boundary_residual_treatment` | wastewater and solid residuals | Include onsite treatment and recovery as foreground processes. Record offsite treatment or recovery as waste or product flows linked to the applicable external datasets. | `iso-14044-2006` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Tomatoes, tomato juice concentrate, ingredients, packaging, water, and energy carriers as received at the reporting facility |\n| starting_condition_role | Facility-gate foreground input condition with upstream burdens supplied by linked datasets |\n| product_classification_scope | Tomato juice only; CPC 3.0 21321 is classification context and does not define the canonical PCR identity |\n| recursive_input_rule | Purchased tomato juice or tomato juice concentrate used as an input is recorded once as a product input with its upstream dataset; its upstream tomato-juice production is not recursively reproduced inside the same foreground process |\n| upstream_dataset_requirement | Use temporally, geographically, technologically, and materially representative upstream datasets for tomatoes, concentrate, ingredients, packaging, utilities, transport brought into scope, and offsite treatment |\n| disclosure | Declare source-material form, direct or from-concentrate route, facility operations, preservation method, packaging state, allocation, exclusions, data gaps, and whether residual treatment is onsite or offsite |\n\n"
       headings:
@@ -1319,12 +1319,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6047
-              line: 61
+              offset: 6122
+              line: 65
               column: 1
             end:
-              offset: 6068
-              line: 61
+              offset: 6143
+              line: 65
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1339,16 +1339,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42108"
+    - unit_id: "normative_43445"
       family: "allocation"
       span:
         start:
-          offset: 42108
-          line: 829
+          offset: 43445
+          line: 889
           column: 1
         end:
-          offset: 43377
-          line: 838
+          offset: 44714
+          line: 898
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_avoid_subdivide` | multifunctional foreground operations | First seek process subdivision or expansion of separately measured operations so that tomato juice and recovered outputs receive directly attributable inputs and releases. | `iso-14044-2006` |\n| `allocation_physical_relation` | unavoidable joint processing | When subdivision is not practicable and a physical causal relationship can be justified, allocate remaining shared burdens using that documented physical relationship and report the factor and sensitivity. | `iso-14044-2006` |\n| `allocation_other_relation` | no defensible physical relation | When no defensible physical relation exists, use another documented relationship consistent with the study goal, such as economic value, and disclose prices, reference period, calculation, and sensitivity. | `iso-14044-2006` |\n| `allocation_residual_status` | pomace, rejects, sludge, recovered materials, and energy | Do not assign coproduct status solely to avoid waste burdens. Record the actual destination and evidence of a useful product or service before applying coproduct allocation or substitution. | `iso-14044-2006` |\n\n"
       headings:
@@ -1367,12 +1367,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42108
-              line: 829
+              offset: 43445
+              line: 889
               column: 1
             end:
-              offset: 42148
-              line: 829
+              offset: 43485
+              line: 889
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1387,16 +1387,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_56418"
+    - unit_id: "normative_58200"
       family: "validation"
       span:
         start:
-          offset: 56418
-          line: 879
+          offset: 58200
+          line: 941
           column: 1
         end:
-          offset: 59206
-          line: 894
+          offset: 60988
+          line: 956
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_reference_identity` | reference flow | The reference product must be Tomato juice `0e1f9da3-8a58-4fab-a793-1edde8bead88` with Mass `93a60a56-a3c8-11da-a746-0800200b9a66`, Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`, and kg; no other inventory flow may inherit this UUID by analogy. |  |\n| `validation_reference_amount` | normalized inventory | Conforming net tomato juice output, excluding packaging, must equal exactly 1,000 kg after normalization and every reported inventory amount must state its basis. | `mass-balance-identity` |\n| `validation_required_qualifiers` | dataset metadata | The data package must declare every required qualifier, including route, source material, product specification, ingredients, preservation, package or bulk state, storage condition, geography, reference period, technology, and facility. | `us-ecfr-21-cfr-156-145` |\n| `validation_process_coverage` | process map | Every required process and each applicable conditional process must have inventory and collection evidence; excluded conditional processes must carry a reason. | `fao-fruit-vegetable-processing-1995` |\n| `validation_mass_balance` | foreground processes | Each process must report measured inputs, outputs, stock change, rework, quantified loss, and unexplained balance difference; material differences require investigation and disclosure. | `mass-balance-identity` |\n| `validation_route_consistency` | direct and from-concentrate routes | Source-material form, recipe water, concentrate input, process map, product label or specification, and upstream datasets must describe one consistent production route. | `us-ecfr-21-cfr-156-145` |\n| `validation_preservation_evidence` | preserved product release | The selected preservation route must have current product- and process-specific validation, monitored process records, and disposition of deviations; do not validate a dataset from generic guidance values alone. | `fda-juice-haccp-2004` |\n| `validation_allocation_disclosure` | multifunctional operations | Report subdivision attempts, coproduct or waste status evidence, allocation method, factors, period-matched inputs, and sensitivity when allocation remains. | `iso-14044-2006` |\n| `validation_provisional_estimates` | reasoned estimates | A value outside a provisional range is a review trigger, not an automatic failure. Publication-critical use requires replacement or explicit reviewer acceptance supported by evidence. |  |\n| `validation_uuid_resolution` | non-reference inventory rows | Any non-reference Tiangong flow UUID left unresolved makes identity coverage incomplete and must be disclosed; invented or unverified UUIDs are prohibited. |  |\n\n"
       headings:
@@ -1415,12 +1415,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 56418
-              line: 879
+              offset: 58200
+              line: 941
               column: 1
             end:
-              offset: 56440
-              line: 879
+              offset: 58222
+              line: 941
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1439,298 +1439,298 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_facility_operations"
       identity_kind: "explicit"
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 6141
-          line: 65
+          offset: 6216
+          line: 69
           column: 1
         end:
-          offset: 6471
-          line: 65
+          offset: 6546
+          line: 69
           column: 331
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 6472
-          line: 66
+          offset: 6547
+          line: 70
           column: 1
         end:
-          offset: 6746
-          line: 66
+          offset: 6821
+          line: 70
           column: 275
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_concentrate_route"
       identity_kind: "explicit"
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 6747
-          line: 67
+          offset: 6822
+          line: 71
           column: 1
         end:
-          offset: 7029
-          line: 67
+          offset: 7104
+          line: 71
           column: 283
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_preservation_route"
       identity_kind: "explicit"
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 7030
-          line: 68
+          offset: 7105
+          line: 72
           column: 1
         end:
-          offset: 7315
-          line: 68
+          offset: 7390
+          line: 72
           column: 286
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_residual_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 7316
-          line: 69
+          offset: 7391
+          line: 73
           column: 1
         end:
-          offset: 7573
-          line: 69
+          offset: 7648
+          line: 73
           column: 258
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_avoid_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_42108"
+      unit_id: "normative_43445"
       source_span:
         start:
-          offset: 42221
-          line: 833
+          offset: 43558
+          line: 893
           column: 1
         end:
-          offset: 42486
-          line: 833
+          offset: 43823
+          line: 893
           column: 266
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relation"
       identity_kind: "explicit"
-      unit_id: "normative_42108"
+      unit_id: "normative_43445"
       source_span:
         start:
-          offset: 42487
-          line: 834
+          offset: 43824
+          line: 894
           column: 1
         end:
-          offset: 42779
-          line: 834
+          offset: 44116
+          line: 894
           column: 293
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relation"
       identity_kind: "explicit"
-      unit_id: "normative_42108"
+      unit_id: "normative_43445"
       source_span:
         start:
-          offset: 42780
-          line: 835
+          offset: 44117
+          line: 895
           column: 1
         end:
-          offset: 43072
-          line: 835
+          offset: 44409
+          line: 895
           column: 293
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_residual_status"
       identity_kind: "explicit"
-      unit_id: "normative_42108"
+      unit_id: "normative_43445"
       source_span:
         start:
-          offset: 43073
-          line: 836
+          offset: 44410
+          line: 896
           column: 1
         end:
-          offset: 43375
-          line: 836
+          offset: 44712
+          line: 896
           column: 303
     - pointer: "/validation_rules/0"
       rule_id: "validation_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 56513
-          line: 883
+          offset: 58295
+          line: 945
           column: 1
         end:
-          offset: 56822
-          line: 883
+          offset: 58604
+          line: 945
           column: 310
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_amount"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 56823
-          line: 884
+          offset: 58605
+          line: 946
           column: 1
         end:
-          offset: 57070
-          line: 884
+          offset: 58852
+          line: 946
           column: 248
     - pointer: "/validation_rules/2"
       rule_id: "validation_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 57071
-          line: 885
+          offset: 58853
+          line: 947
           column: 1
         end:
-          offset: 57392
-          line: 885
+          offset: 59174
+          line: 947
           column: 322
     - pointer: "/validation_rules/3"
       rule_id: "validation_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 57393
-          line: 886
+          offset: 59175
+          line: 948
           column: 1
         end:
-          offset: 57642
-          line: 886
+          offset: 59424
+          line: 948
           column: 250
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 57643
-          line: 887
+          offset: 59425
+          line: 949
           column: 1
         end:
-          offset: 57908
-          line: 887
+          offset: 59690
+          line: 949
           column: 266
     - pointer: "/validation_rules/5"
       rule_id: "validation_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 57909
-          line: 888
+          offset: 59691
+          line: 950
           column: 1
         end:
-          offset: 58178
-          line: 888
+          offset: 59960
+          line: 950
           column: 270
     - pointer: "/validation_rules/6"
       rule_id: "validation_preservation_evidence"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 58179
-          line: 889
+          offset: 59961
+          line: 951
           column: 1
         end:
-          offset: 58484
-          line: 889
+          offset: 60266
+          line: 951
           column: 306
     - pointer: "/validation_rules/7"
       rule_id: "validation_allocation_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 58485
-          line: 890
+          offset: 60267
+          line: 952
           column: 1
         end:
-          offset: 58730
-          line: 890
+          offset: 60512
+          line: 952
           column: 246
     - pointer: "/validation_rules/8"
       rule_id: "validation_provisional_estimates"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 58731
-          line: 891
+          offset: 60513
+          line: 953
           column: 1
         end:
-          offset: 58979
-          line: 891
+          offset: 60761
+          line: 953
           column: 249
     - pointer: "/validation_rules/9"
       rule_id: "validation_uuid_resolution"
       identity_kind: "explicit"
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 58980
-          line: 892
+          offset: 60762
+          line: 954
           column: 1
         end:
-          offset: 59204
-          line: 892
+          offset: 60986
+          line: 954
           column: 225
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 6047
-          line: 61
+          offset: 6122
+          line: 65
           column: 1
         end:
-          offset: 6068
-          line: 61
+          offset: 6143
+          line: 65
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6047"
+      unit_id: "normative_6122"
       source_span:
         start:
-          offset: 7601
-          line: 73
+          offset: 7676
+          line: 77
           column: 1
         end:
-          offset: 8786
-          line: 80
+          offset: 8861
+          line: 84
           column: 227
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42108"
+      unit_id: "normative_43445"
       source_span:
         start:
-          offset: 42108
-          line: 829
+          offset: 43445
+          line: 889
           column: 1
         end:
-          offset: 42148
-          line: 829
+          offset: 43485
+          line: 889
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_56418"
+      unit_id: "normative_58200"
       source_span:
         start:
-          offset: 56418
-          line: 879
+          offset: 58200
+          line: 941
           column: 1
         end:
-          offset: 56440
-          line: 879
+          offset: 58222
+          line: 941
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1739,5 +1739,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:40ae1995e602d7f7e0fa4741b34103265b1e405839616723b540c4e429a45a0f"
-  generated_content_sha256: "sha256:31f814e830fb21b33d640cd81cd1fcad9823efeb2e44d5cd9056082c339c215a"
+    sha256: "sha256:34bddb47daa4d62e54e400a8bef5557ae09ca84160e901c57d5ce95f3e950386"
+  generated_content_sha256: "sha256:10c5312d4b2ae99b1950368586fdd90b2d1ad0ec5fd285d87477cef4da5c29ec"

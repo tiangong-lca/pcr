@@ -148,7 +148,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -187,7 +187,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete mixed-source finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -205,7 +205,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -223,7 +223,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -241,7 +241,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -259,7 +259,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -279,7 +279,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -297,13 +297,13 @@ process_inventory:
           name: "Finished Christmas-tree lighting set, not solely LED"
           flow_type: "product"
           property_unit: "Number of items / Item(s)"
-          description: "Record saleable sets that passed the declared electrical and visual acceptance tests. This is the reference product output."
+          description: "Record saleable sets that passed the declared electrical and visual acceptance tests. This is the reference product output. Output measurement — exactly 1 complete saleable set after normalization."
           amount:
-            expression: "exactly 1 complete saleable set after normalization"
+            expression: "1 Item(s)"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "PCR reference flow"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -323,7 +323,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -341,7 +341,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 complete finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -367,7 +367,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 packaged finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -387,7 +387,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 packaged finished lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -422,7 +422,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 lighting set over the declared service life"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -460,7 +460,7 @@ process_inventory:
             value_mode: "calculated_value"
             specificity: "scenario_specific"
             basis:
-              text: "per 1 discarded lighting set"
+              text: "per reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -502,72 +502,72 @@ dataset_production:
       flow_role: "received components installed or lost"
       record_type: "approved bill of materials, purchase receipts, issue records, and representative component weighing"
       raw_fields: "component identity; supplier; material or technology; units issued; units returned; measured unit mass; product configuration; accepted output count"
-      collection_method: "Reconcile BOM and stock issues to the reporting lot and verify representative masses on calibrated scales"
+      collection_method: "Reconcile BOM and stock issues to the reporting lot and verify representative masses on calibrated scales. Sum net issued mass by atomic component and divide by saleable-set output; retain losses in the applicable waste row"
       unit: "kg and Item(s)"
       frequency: "Each product configuration and production lot"
       temporal_coverage: "Complete reporting period, normally at least 12 consecutive months or the full campaign"
       site_scope: "All facilities producing the declared reference product"
-      aggregation_rule: "Sum net issued mass by atomic component and divide by saleable-set output; retain losses in the applicable waste row"
+      aggregation_rule: "per reference flow"
       quality_evidence: "BOM revision, supplier specification, scale calibration, stock reconciliation, and lot records"
     - protocol_id: cp_assembly_energy
       process_id: "final_assembly_and_test"
       flow_role: "assembly and test electricity"
       record_type: "submeter or facility electricity meter with allocation record"
       raw_fields: "meter start and end; kWh; equipment scope; operating time; tested-set count; allocation driver; transformer or standby inclusion"
-      collection_method: "Prefer product-line submetering; otherwise reconcile to facility invoices and allocate with a documented physical driver"
+      collection_method: "Prefer product-line submetering; otherwise reconcile to facility invoices and allocate with a documented physical driver. Sum attributable kWh, convert to MJ, and divide by saleable-set output"
       unit: "kWh, converted to MJ"
       frequency: "Monthly and each production campaign"
       temporal_coverage: "Same period as production output"
       site_scope: "All assembly and test operations in the declared boundary"
-      aggregation_rule: "Sum attributable kWh, convert to MJ, and divide by saleable-set output"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Meter calibration or invoice reconciliation and allocation worksheet"
     - protocol_id: cp_production_outputs
       process_id: "final_assembly_and_test"
       flow_role: "saleable output and manufacturing wastes"
       record_type: "production count, test log, rework log, and waste scale ticket"
       raw_fields: "produced count; passed count; reworked count; rejected count; waste identity; gross and tare mass; treatment destination"
-      collection_method: "Reconcile test disposition to production counts and weigh each segregated waste stream"
+      collection_method: "Reconcile test disposition to production counts and weigh each segregated waste stream. Normalize passed output to one set; divide each net waste mass by passed-set count"
       unit: "Item(s) and kg"
       frequency: "Each lot; wastes at each shipment"
       temporal_coverage: "Same period as component and energy records"
       site_scope: "All included assembly facilities"
-      aggregation_rule: "Normalize passed output to one set; divide each net waste mass by passed-set count"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Test records, rework disposition, calibrated scale evidence, and waste transfer note"
     - protocol_id: cp_packaging_bom
       process_id: "packaging"
       flow_role: "sales packaging supplied"
       record_type: "packaging BOM, supplier specification, and representative weighing"
       raw_fields: "package identity; material; grade; recycled content; unit mass; units per set; supplier"
-      collection_method: "Weigh each packaging component and reconcile count per finished set"
+      collection_method: "Weigh each packaging component and reconcile count per finished set. Multiply verified unit mass by units per set and normalize to one packaged set"
       unit: "kg and Item(s)"
       frequency: "Each packaging specification change and representative lot"
       temporal_coverage: "Same period as reference product"
       site_scope: "Packaging applied to the declared product"
-      aggregation_rule: "Multiply verified unit mass by units per set and normalize to one packaged set"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Packaging drawing, supplier specification, scale calibration, and BOM revision"
     - protocol_id: cp_use_scenario
       process_id: "use_phase"
       flow_role: "electricity during use"
       record_type: "product electrical test and declared scenario"
       raw_fields: "measured input power by mode; operating hours per year; duty cycle; service life; transformer losses; standby power; geography; grid dataset"
-      collection_method: "Measure input power for the declared configuration and combine it with an explicitly named operating scenario"
+      collection_method: "Measure input power for the declared configuration and combine it with an explicitly named operating scenario. Sum mode-specific kW × hours × duty cycle, multiply by service years, and convert kWh to MJ"
       unit: "W, h, years, and MJ"
       frequency: "Each product configuration and scenario revision"
       temporal_coverage: "Measurement date and scenario reference year stated"
       site_scope: "Declared market and use geography"
-      aggregation_rule: "Sum mode-specific kW × hours × duty cycle, multiply by service years, and convert kWh to MJ"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Calibrated power measurement, rated label, scenario rationale, and calculation worksheet"
     - protocol_id: cp_end_of_life_scenario
       process_id: "end_of_life"
       flow_role: "discarded electrical equipment"
       record_type: "product weighing and collection/treatment scenario"
       raw_fields: "product mass excluding packaging; collection rate; treatment route; geography; reference year"
-      collection_method: "Weigh the product and apply only a documented scenario-specific collection rate"
+      collection_method: "Weigh the product and apply only a documented scenario-specific collection rate. Product mass × declared collection rate per discarded set"
       unit: "kg and fraction"
       frequency: "Each product configuration and scenario revision"
       temporal_coverage: "Scenario reference year stated"
       site_scope: "Declared market and collection geography"
-      aggregation_rule: "Product mass × declared collection rate per discarded set"
+      aggregation_rule: "per reference flow"
       quality_evidence: "Scale calibration, scenario source, collection-system description, and treatment route"
   calculation_rules:
     - id: calc_reference_normalization
@@ -693,7 +693,7 @@ data_sources:
     used_for: "Conditional end-of-life scope, separate collection, and waste electrical/electronic equipment treatment disclosure"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:85fac44cdc670633450ee3f86e0368bd790e23e00c161ef9648062320688908f"
+  source_sha256: "sha256:92d9a8fa1dc214c0cfcddfa742e8cc4bda6a773cd50eaf5985c927ead071faf1"
   identity_scope: "projection_snapshot"
   units:
     - unit_id: "normative_5503"
@@ -744,16 +744,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21192"
+    - unit_id: "normative_20955"
       family: "allocation"
       span:
         start:
-          offset: 21192
-          line: 388
+          offset: 20955
+          line: 390
           column: 1
         end:
-          offset: 22415
-          line: 397
+          offset: 22178
+          line: 399
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `al_subdivision_first` | shared assembly and packaging operations | Subdivide or submeter product-specific operations wherever records permit before applying an allocation. |  |\n| `al_shared_operations` | shared electricity and support operations | When subdivision is not possible, allocate shared burdens using a documented physical driver causally related to the operation, such as machine time, tested-set count, or measured throughput; do not use revenue unless no defensible physical driver exists. |  |\n| `al_rework_and_rejects` | rework and rejected products | Assign rework energy and consumed components to the production lot that caused them; exclude successfully reworked units from waste output and include unrecovered defective sets as waste. |  |\n| `al_recycling` | recyclable production waste and end-of-life material | Report waste treatment and any recycling credit separately. Do not subtract an avoided-product credit inside the foreground inventory unless the declared study method requires it, in which case disclose the method and substituted product. | `eu-weee-directive-2012-19` |\n\n"
       headings:
@@ -772,12 +772,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21192
-              line: 388
+              offset: 20955
+              line: 390
               column: 1
             end:
-              offset: 21232
-              line: 388
+              offset: 20995
+              line: 390
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -792,16 +792,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29981"
+    - unit_id: "normative_30013"
       family: "validation"
       span:
         start:
-          offset: 29981
-          line: 431
+          offset: 30013
+          line: 435
           column: 1
         end:
-          offset: 31330
-          line: 442
+          offset: 31362
+          line: 446
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_category_eligibility` | product identity | Confirm that at least one installed light source is non-LED and that the product is marketed as a Christmas-tree lighting set; reject solely LED lighting sets. | `un-cpc-3-0-structure-2025` |\n| `vr_reference_flow` | reference flow | Confirm exactly one complete saleable set, including supplied accessories and sales packaging, and all required qualifiers. | `iec-60598-2-20-2022` |\n| `vr_inventory_balance` | production inventory | Confirm component and packaging mass reconciliation, passed-set count, rework disposition, waste mass, and any excluded mass for the same reporting period. |  |\n| `vr_atomic_flows` | all inventory rows | Confirm that each row represents one atomic product, waste, or elementary exchange and that no row combines utilities, materials, packaging, or wastes. |  |\n| `vr_electricity` | electricity rows | Confirm that electricity is reported in MJ, that each kWh conversion uses 3.6 MJ/kWh, and that grid geography and losses are disclosed. |  |\n| `vr_optional_modules` | use and end-of-life | If included, confirm that use and end-of-life assumptions are scenario-specific, separately reported, and not embedded in the cradle-to-gate result. | `eu-weee-directive-2012-19` |\n\n"
       headings:
@@ -820,12 +820,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29981
-              line: 431
+              offset: 30013
+              line: 435
               column: 1
             end:
-              offset: 30003
-              line: 431
+              offset: 30035
+              line: 435
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -909,132 +909,132 @@ normative_context:
     - pointer: "/allocation_rules/0"
       rule_id: "al_subdivision_first"
       identity_kind: "explicit"
-      unit_id: "normative_21192"
+      unit_id: "normative_20955"
       source_span:
         start:
-          offset: 21305
-          line: 392
+          offset: 21068
+          line: 394
           column: 1
         end:
-          offset: 21484
-          line: 392
+          offset: 21247
+          line: 394
           column: 180
     - pointer: "/allocation_rules/1"
       rule_id: "al_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_21192"
+      unit_id: "normative_20955"
       source_span:
         start:
-          offset: 21485
-          line: 393
+          offset: 21248
+          line: 395
           column: 1
         end:
-          offset: 21816
-          line: 393
+          offset: 21579
+          line: 395
           column: 332
     - pointer: "/allocation_rules/2"
       rule_id: "al_rework_and_rejects"
       identity_kind: "explicit"
-      unit_id: "normative_21192"
+      unit_id: "normative_20955"
       source_span:
         start:
-          offset: 21817
-          line: 394
+          offset: 21580
+          line: 396
           column: 1
         end:
-          offset: 22068
-          line: 394
+          offset: 21831
+          line: 396
           column: 252
     - pointer: "/allocation_rules/3"
       rule_id: "al_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_21192"
+      unit_id: "normative_20955"
       source_span:
         start:
-          offset: 22069
-          line: 395
+          offset: 21832
+          line: 397
           column: 1
         end:
-          offset: 22413
-          line: 395
+          offset: 22176
+          line: 397
           column: 345
     - pointer: "/validation_rules/0"
       rule_id: "vr_category_eligibility"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 30076
-          line: 435
+          offset: 30108
+          line: 439
           column: 1
         end:
-          offset: 30316
-          line: 435
+          offset: 30348
+          line: 439
           column: 241
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_flow"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 30317
-          line: 436
+          offset: 30349
+          line: 440
           column: 1
         end:
-          offset: 30507
-          line: 436
+          offset: 30539
+          line: 440
           column: 191
     - pointer: "/validation_rules/2"
       rule_id: "vr_inventory_balance"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 30508
-          line: 437
+          offset: 30540
+          line: 441
           column: 1
         end:
-          offset: 30718
-          line: 437
+          offset: 30750
+          line: 441
           column: 211
     - pointer: "/validation_rules/3"
       rule_id: "vr_atomic_flows"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 30719
-          line: 438
+          offset: 30751
+          line: 442
           column: 1
         end:
-          offset: 30918
-          line: 438
+          offset: 30950
+          line: 442
           column: 200
     - pointer: "/validation_rules/4"
       rule_id: "vr_electricity"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 30919
-          line: 439
+          offset: 30951
+          line: 443
           column: 1
         end:
-          offset: 31099
-          line: 439
+          offset: 31131
+          line: 443
           column: 181
     - pointer: "/validation_rules/5"
       rule_id: "vr_optional_modules"
       identity_kind: "explicit"
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 31100
-          line: 440
+          offset: 31132
+          line: 444
           column: 1
         end:
-          offset: 31328
-          line: 440
+          offset: 31360
+          line: 444
           column: 229
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
@@ -1123,27 +1123,27 @@ normative_context:
           column: 254
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21192"
+      unit_id: "normative_20955"
       source_span:
         start:
-          offset: 21192
-          line: 388
+          offset: 20955
+          line: 390
           column: 1
         end:
-          offset: 21232
-          line: 388
+          offset: 20995
+          line: 390
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29981"
+      unit_id: "normative_30013"
       source_span:
         start:
-          offset: 29981
-          line: 431
+          offset: 30013
+          line: 435
           column: 1
         end:
-          offset: 30003
-          line: 431
+          offset: 30035
+          line: 435
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1152,5 +1152,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:85fac44cdc670633450ee3f86e0368bd790e23e00c161ef9648062320688908f"
-  generated_content_sha256: "sha256:651746cd0e39d85bdd8244f7adf882ddb559c78b0650dc1e0bb99e2867f63796"
+    sha256: "sha256:92d9a8fa1dc214c0cfcddfa742e8cc4bda6a773cd50eaf5985c927ead071faf1"
+  generated_content_sha256: "sha256:c862e1d5a9d504b3992992d762741942ce8e2f6d49d5d63715700eb3a62e291e"

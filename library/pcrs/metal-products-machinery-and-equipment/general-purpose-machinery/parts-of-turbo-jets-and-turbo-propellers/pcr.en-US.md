@@ -31,11 +31,11 @@ This PCR covers gate-to-gate manufacture of new turbo-jet and turbo-propeller en
 | How much | 1 kg net mass of accepted finished part |
 | How well | Conforms to the declared part number, drawing revision, material specification, process route, and acceptance criteria |
 | How long or cycle | One completed manufacturing and acceptance cycle; no use-life service is credited |
-| reference_flow_link | `rf_finished_engine_part` |
+| reference_flow_link | `finished_engine_part` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Parts of turbo-jets and turbo-propellers `4dfe38dc-4e31-4840-b627-49ca65a2accd` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -43,6 +43,8 @@ This PCR covers gate-to-gate manufacture of new turbo-jet and turbo-propeller en
 | Required qualifiers | part number; drawing revision; engine model or approved applicability; alloy and material specification; criticality category; manufacturing route; production site and geography; production period; new-part state; acceptance and inspection status; net-mass measurement basis; unpackaged factory-gate state |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, or an equivalent field.
+
+Product and gate — `rf_finished_engine_part`
 
 ## 4. Measurement and Unit Rules
 
@@ -100,7 +102,7 @@ Record the actual delivered preform mass and retain its alloy grade, forming rou
 - Amount rule: measured accepted preform mass issued to the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -121,7 +123,7 @@ Record delivered electricity consumed by the machining cell for the production o
 - Amount rule: metered machining-cell electricity allocated from machine time when direct submetering is unavailable
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -136,7 +138,7 @@ Record process water crossing the machining boundary as make-up or cleaning wate
 - Amount rule: measured make-up and cleaning water attributable to the production order
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -151,7 +153,7 @@ Record only fresh cutting-fluid concentrate consumed by the included machining o
 - Amount rule: measured concentrate make-up consumed, excluding recirculated working fluid retained in the system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -170,7 +172,7 @@ Record segregated nickel-based superalloy chips, swarf, and rejected material le
 - Amount rule: measured segregated chips, swarf, and rejected material; not applicable when the part contains no nickel-based superalloy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -185,7 +187,7 @@ Record segregated titanium-alloy chips, swarf, and rejected material leaving the
 - Amount rule: measured segregated chips, swarf, and rejected material; not applicable when the part contains no titanium alloy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -200,7 +202,7 @@ Record segregated stainless-steel chips, swarf, and rejected material leaving th
 - Amount rule: measured segregated chips, swarf, and rejected material; not applicable when the part contains no stainless steel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -215,7 +217,7 @@ Record segregated aluminium-alloy chips, swarf, and rejected material leaving th
 - Amount rule: measured segregated chips, swarf, and rejected material; not applicable when the part contains no aluminium alloy
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -236,7 +238,7 @@ Record gaseous natural gas delivered to included fuel-fired heat-treatment equip
 - Amount rule: metered gas consumed by included heat-treatment cycles; not applicable for all-electric furnaces
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -251,7 +253,7 @@ Record delivered electricity consumed by included furnaces and their auxiliaries
 - Amount rule: metered electricity for included furnace cycles and auxiliaries
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -270,7 +272,7 @@ Record fossil carbon dioxide emitted directly from on-site fuel combustion in he
 - Amount rule: measured stack emission or calculated direct fossil CO2 from metered furnace fuel and documented fuel carbon content; exclude upstream electricity emissions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -291,7 +293,7 @@ Record process water delivered to included chemical-milling, coating, and cleani
 - Amount rule: measured make-up and rinse water for included surface operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -306,7 +308,7 @@ Record sodium hydroxide consumed in an included surface-treatment bath as pure-c
 - Amount rule: measured solution make-up converted to sodium-hydroxide mass using recorded concentration; not applicable when sodium hydroxide is not used
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_records`
@@ -321,7 +323,7 @@ Record electricity consumed by included baths, ventilation, coating, and cleanin
 - Amount rule: metered electricity attributable to included baths, ventilation, coating, and cleaning equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -340,7 +342,7 @@ Record the specific aqueous waste stream leaving included metal-finishing operat
 - Amount rule: measured wet mass discharged to on-site treatment or transferred off site; identify treatment destination and major regulated constituents
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_records`
@@ -361,7 +363,7 @@ Record electricity consumed by final dimensional, non-destructive, and acceptanc
 - Amount rule: metered electricity for dimensional and non-destructive inspection and acceptance equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished part
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_records`
@@ -375,12 +377,14 @@ Record electricity consumed by final dimensional, non-destructive, and acceptanc
 
 Record the unpackaged finished conforming part that passes final acceptance and realizes the reference flow.
 
+Output measurement — exactly 1 kg net accepted part output by reference-flow definition.
+
 - Selected flow: Parts of turbo-jets and turbo-propellers `4dfe38dc-4e31-4840-b627-49ca65a2accd`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net accepted part output by reference-flow definition
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `un-cpc-3-0-structure-2025`; `faa-ac-33-8-2009`
@@ -396,14 +400,16 @@ Record the unpackaged finished conforming part that passes final acceptance and 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `preform_receipt`; `precision_machining` | preform, water, cutting fluid, and segregated scrap | receiving record; issue ticket; scale record; waste manifest | part number; lot; alloy; gross and tare mass; quantity issued; quantity returned; scrap stream | calibrated scales and reconciled production-order records | kg | each lot and production order | representative continuous 12 months or full campaign | all included production lines | sum inputs and outputs, subtract returns, divide by accepted net product mass | calibration, lot traceability, mass-balance reconciliation |
-| `cp_energy_records` | `precision_machining`; `thermal_processing`; `surface_processing`; `final_inspection` | electricity and natural gas | submeter; utility meter; equipment runtime log | meter start/end; fuel volume; reference conditions; equipment runtime; load; production order | direct submetering preferred; otherwise allocate metered area energy using equipment runtime and load | MJ; m3 | each batch or monthly with order-level driver | representative continuous 12 months or full campaign | all included equipment and shared services | subtract non-production loads, allocate by documented physical driver, normalize to accepted kg | meter calibration, invoice reconciliation, allocation check |
-| `cp_surface_records` | `surface_processing` | water, sodium hydroxide, and wastewater | bath make-up log; concentration test; water meter; discharge record | solution mass; NaOH concentration; make-up and rinse water; wastewater wet mass; treatment destination | calibrated meter or scale plus laboratory concentration record | kg | each bath make-up and discharge event | representative continuous 12 months or full campaign | every included surface line | calculate pure NaOH mass; sum water and wastewater; normalize to accepted kg | concentration certificate, meter calibration, discharge manifest |
-| `cp_direct_emissions` | `thermal_processing` | direct fossil CO2 | stack measurement or fuel-carbon calculation record | fuel volume; reference conditions; carbon content; oxidation basis; measured CO2 | validated stack method or documented carbon-balance calculation | kg | each test campaign or reporting period | same period as fuel records | all included fuel-fired equipment | subtract biogenic carbon, prevent overlap with upstream datasets, normalize to accepted kg | method record, fuel certificate, calculation review |
+| `cp_material_mass_balance` | `preform_receipt`; `precision_machining` | preform, water, cutting fluid, and segregated scrap | receiving record; issue ticket; scale record; waste manifest | part number; lot; alloy; gross and tare mass; quantity issued; quantity returned; scrap stream | calibrated scales and reconciled production-order records. sum inputs and outputs, subtract returns, divide by accepted net product mass | kg | each lot and production order | representative continuous 12 months or full campaign | all included production lines | per 1 kg reference flow | calibration, lot traceability, mass-balance reconciliation |
+| `cp_energy_records` | `precision_machining`; `thermal_processing`; `surface_processing`; `final_inspection` | electricity and natural gas | submeter; utility meter; equipment runtime log | meter start/end; fuel volume; reference conditions; equipment runtime; load; production order | direct submetering preferred; otherwise allocate metered area energy using equipment runtime and load. subtract non-production loads, allocate by documented physical driver, normalize to accepted kg | MJ; m3 | each batch or monthly with order-level driver | representative continuous 12 months or full campaign | all included equipment and shared services | per 1 kg reference flow | meter calibration, invoice reconciliation, allocation check |
+| `cp_surface_records` | `surface_processing` | water, sodium hydroxide, and wastewater | bath make-up log; concentration test; water meter; discharge record | solution mass; NaOH concentration; make-up and rinse water; wastewater wet mass; treatment destination | calibrated meter or scale plus laboratory concentration record. calculate pure NaOH mass; sum water and wastewater; normalize to accepted kg | kg | each bath make-up and discharge event | representative continuous 12 months or full campaign | every included surface line | per 1 kg reference flow | concentration certificate, meter calibration, discharge manifest |
+| `cp_direct_emissions` | `thermal_processing` | direct fossil CO2 | stack measurement or fuel-carbon calculation record | fuel volume; reference conditions; carbon content; oxidation basis; measured CO2 | validated stack method or documented carbon-balance calculation. subtract biogenic carbon, prevent overlap with upstream datasets, normalize to accepted kg | kg | each test campaign or reporting period | same period as fuel records | all included fuel-fired equipment | per 1 kg reference flow | method record, fuel certificate, calculation review |
 
 ### Calculation Rules
 

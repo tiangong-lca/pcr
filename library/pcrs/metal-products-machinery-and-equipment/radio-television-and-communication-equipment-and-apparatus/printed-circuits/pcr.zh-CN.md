@@ -35,7 +35,7 @@ sync_with: pcr.en-US.md
 | How much | 生产厂门口 1 kg 验收合格成品印制电路净重 |
 | How well | 符合所声明的图纸、材料体系、叠层、导体与孔规范、表面处理、阻焊、尺寸公差、电气测试、验收准则和质量等级 |
 | How long or cycle | 一个已声明生产批次或报告期；使用寿命属于下游组件或设备系统，本 PCR 不作假设 |
-| reference_flow_link | 定量参考恰为 1 kg 验收合格成品未装配印制电路；不合格品、测试附连板、工艺边、工具条和运输包装不计入参考产出，并应单独记录 |
+| reference_flow_link | `finished_printed_circuits` |
 
 | 字段 | 值 |
 | --- | --- |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
 天工参考产品流在 CPC 47130 范围内具有通用语义，并以质量作为定量参考。不得以 PCBA 或电子元器件组合流、特定层数或特定应用的板流，或以面积为参考的裸板中间流替代这一通用参考流。
+
+产品及交付条件　定量参考恰为 1 kg 验收合格成品未装配印制电路；不合格品、测试附连板、工艺边、工具条和运输包装不计入参考产出，并应单独记录
 
 ## 4. 计量与单位规则
 
@@ -113,7 +115,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购与库存核对或向所声明产品系列的实测发料量，经退库调整后按合格产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_material_bom_and_stock`
@@ -128,7 +130,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测批次发料量减去有记录的未用退料，按实际拼板图和合格产出分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：采用层压路线时每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_material_bom_and_stock`
@@ -143,7 +145,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量消耗或有记录的设备负荷计算，并按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
@@ -159,13 +161,15 @@ sync_with: pcr.en-US.md
 
 记录转移到下一前景过程的准备后拼板干质量、面积、拼板数、叠层和材料组成。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的准备后拼板。
+
 - 选定流：产品特定的准备后印制电路拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：实测转移数量，并与材料发料、留存库存、边角料和不合格品核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的准备后拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`
@@ -181,7 +185,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类废物与不合格拼板质量，并与发料和准备后产出核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery`
@@ -198,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所声明报告期的连续或定期测量、物料平衡或有记录许可方法
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -214,13 +218,15 @@ sync_with: pcr.en-US.md
 
 转移准备后拼板，不重复其上游负荷。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的准备后拼板。
+
 - 选定流：产品特定的准备后印制电路拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：来自 `material_preparation` 的实测转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的准备后拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`
@@ -229,13 +235,15 @@ sync_with: pcr.en-US.md
 
 记录所声明互连路线使用的钻孔与铣边耗材、磨料、清洗剂、除胶渣与调理化学品、催化剂及全部槽液配制和补加。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的准备后拼板产出。
+
 - 选定流：选择设备和配方特定的天工产品流
 - 流属性/单位：质量 / kg；体积 / m3；工具采用件数
 - 数量规则：实测发料、配槽与补加、工具更换记录及外购与库存核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的准备后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_process_chemicals_and_baths`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -244,13 +252,15 @@ sync_with: pcr.en-US.md
 
 按水源和用途记录补充水，并与循环水和非接触水分开。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的准备后拼板产出。
+
 - 选定流：选择水源和地域特定的天工水产品流
 - 流属性/单位：体积 / m3
 - 数量规则：计量补充水或核对后的槽体与漂洗线水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的准备后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -259,13 +269,15 @@ sync_with: pcr.en-US.md
 
 记录钻孔、铣边、清洗、泵送、通风和槽温控制的电力与物质性公用工程。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的准备后拼板产出。
+
 - 选定流：选择载能体、电压和地域特定的天工产品流
 - 流属性/单位：能量 / kWh 或 MJ；公用工程采用其计量单位
 - 数量规则：分表计量消耗或有记录设备负荷计算，并按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的准备后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
 - 来源：`ifc-electronics-ehs-2007`
@@ -280,13 +292,15 @@ sync_with: pcr.en-US.md
 
 记录转移拼板的质量、面积、数量、孔技术和合格数量。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的调理后拼板。
+
 - 选定流：产品特定的钻孔并调理后拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：进入导体形成的实测合格转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的调理后拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`
@@ -297,13 +311,15 @@ sync_with: pcr.en-US.md
 
 按组成和路线记录收集粉尘、切屑、垫板或盖板材料、废旧工具、过滤材料和不合格拼板。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的调理后拼板产出。
+
 - 选定流：选择材料和处理方式特定的天工废物流
 - 流属性/单位：质量 / kg；工具采用件数并保留辅助质量
 - 数量规则：实测废物容器与工具更换记录，并与生产核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的调理后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_recovery`
 - 来源：`us-epa-pcb-p2-1990`
@@ -312,13 +328,15 @@ sync_with: pcr.en-US.md
 
 记录转移至回收或处理的废槽液、带出液、漂洗液、过滤介质和废水。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的调理后拼板产出。
+
 - 选定流：选择组成和处理方式特定的天工废物流
 - 流属性/单位：体积 / m3 及已识别组分质量 / kg
 - 数量规则：计量转移与槽液处置记录，并配套实测浓度或可靠组成数据
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的调理后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -329,13 +347,15 @@ sync_with: pcr.en-US.md
 
 按物质和环境区室记录机械准备、清洗和通风经控制后的排放。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的调理后拼板产出。
+
 - 选定流：选择物质和环境区室特定的天工基本流
 - 流属性/单位：质量 / kg
 - 数量规则：报告期实测或按有记录方法计算的受控排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的调理后拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -350,13 +370,15 @@ sync_with: pcr.en-US.md
 
 转移调理后拼板，不重复前序前景阶段的负荷。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的调理后拼板。
+
 - 选定流：产品特定的钻孔并调理后拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：来自 `hole_and_surface_preparation` 的实测转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的调理后拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`
@@ -365,13 +387,15 @@ sync_with: pcr.en-US.md
 
 记录实际路线使用的底片、光致抗蚀剂、丝印油墨、显影剂、退膜剂、清洗剂及相关配方特定投入。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择配方特定的天工产品流
 - 流属性/单位：质量 / kg；体积 / m3；以薄膜供应时为面积 / m2
 - 数量规则：实测批次发料、配槽与补加及外购与库存核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_process_chemicals_and_baths`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -380,13 +404,15 @@ sync_with: pcr.en-US.md
 
 记录催化剂、化学铜和电解铜、其他导体或抗蚀金属、蚀刻剂、添加剂、还原剂、络合剂、酸、碱及每次配槽、补加、倒槽与更换。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择物质和配方特定的天工产品流
 - 流属性/单位：质量 / kg；体积 / m3；保留每种配方的浓度
 - 数量规则：外购与库存核对加槽液日志，并通过实测图形化拼板产出归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_process_chemicals_and_baths`
 - 来源：`us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -395,13 +421,15 @@ sync_with: pcr.en-US.md
 
 按工艺线和水源记录补充水，并与循环水分开。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择水源和地域特定的天工水产品流
 - 流属性/单位：体积 / m3
 - 数量规则：计量补充水或核对后的生产线水量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_water_balance`
 - 来源：`us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -410,13 +438,15 @@ sync_with: pcr.en-US.md
 
 按生产线记录电力、热力、冷却、通风、泵送、压缩空气和其他物质性公用工程。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择载能体、电压和地域特定的天工产品流
 - 流属性/单位：能量 / kWh 或 MJ；公用工程采用其计量单位
 - 数量规则：分表计量消耗或有记录设备负荷计算，并按第 7 节分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_and_utilities`
 - 来源：`ifc-electronics-ehs-2007`
@@ -431,13 +461,15 @@ sync_with: pcr.en-US.md
 
 记录合格图形化拼板的质量、面积、数量、路线、导体增厚和向表面处理的转移。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板。
+
 - 选定流：产品特定的图形化印制电路拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：所声明导体形成路线的实测合格转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -448,13 +480,15 @@ sync_with: pcr.en-US.md
 
 按组成和路线记录废底片、掩膜、抗蚀剂、过滤材料、擦拭物、容器和不合格拼板。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择材料和处理方式特定的天工废物流
 - 流属性/单位：质量 / kg
 - 数量规则：实测分类废物与不合格拼板质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery`
 - 来源：`us-epa-pcb-p2-1990`
@@ -463,13 +497,15 @@ sync_with: pcr.en-US.md
 
 记录每股分类废槽液、蚀刻液、漂洗流、带出回收流和废水转移，并保留金属及相关组分浓度。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择组成和处理方式特定的天工废物流
 - 流属性/单位：体积 / m3；已识别组分质量 / kg
 - 数量规则：报告期内计量转移、槽液日志和浓度分析
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
 - 来源：`us-epa-pcb-p2-1990`; `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007`
@@ -480,13 +516,15 @@ sync_with: pcr.en-US.md
 
 记录控制后的酸雾、挥发性有机物、颗粒物和其他实测或计算排放。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板产出。
+
 - 选定流：选择物质和环境区室特定的天工基本流
 - 流属性/单位：质量 / kg
 - 数量规则：烟道或作业排风测量、物料平衡或有记录许可计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
 - 来源：`us-epa-pcb-p2-1990`; `ifc-electronics-ehs-2007`
@@ -501,13 +539,15 @@ sync_with: pcr.en-US.md
 
 转移图形化拼板，不重复上游负荷。
 
+原始记录基准　生产 1 kg 验收合格成品印制电路所需的图形化拼板。
+
 - 选定流：产品特定的图形化印制电路拼板中间流
 - 流属性/单位：质量 / kg；面积 / m2；件数 / item(s)
 - 数量规则：来自 `conductor_formation` 的实测转移
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路所需的图形化拼板
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_route_yield`
 - 来源：`us-epa-pwb-surface-finishes`
@@ -521,7 +561,7 @@ sync_with: pcr.en-US.md
 - 数量规则：外购与库存核对，加槽液配制、补加、倒槽和更换日志
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_process_chemicals_and_baths`
@@ -536,7 +576,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量消耗或生产线与设施记录的有文件分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_energy_water_finishing`
@@ -551,7 +591,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发给合格出货的实测包装量减去有记录可重复使用包装退回量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_product_packaging_and_release`
@@ -566,12 +606,14 @@ sync_with: pcr.en-US.md
 
 记录最终外形加工、电气测试、尺寸与外观检验后的验收合格产品净重，不含运输包装。
 
+产出计量　恰好 1 kg 验收合格产品净产出。
+
 - 选定流：印刷电路 `b230e7cd-7afd-4398-84bd-71beab1f6626`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg（Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66`）
-- 数量规则：恰好 1 kg 验收合格产品净产出
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` （Units of mass `93a60a57-a4c8-11da-a746-0800200b9a66`） / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：PCR 参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 
@@ -586,7 +628,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测分类废物与不合格品质量，并与图形化拼板投入和合格产品产出核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_recovery`
@@ -601,7 +643,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量转移、槽液记录与浓度分析
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
@@ -618,7 +660,7 @@ sync_with: pcr.en-US.md
 - 数量规则：报告期实测或按有记录方法计算的排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_air_emissions`
@@ -639,7 +681,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测处理系统记录和发票，并分配至所报告制造流
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路产生的残余物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
@@ -656,7 +698,7 @@ sync_with: pcr.en-US.md
 - 数量规则：对前景生产阶段的已核实转移求和，扣除有记录的内部工艺回用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：生产 1 kg 验收合格成品印制电路产生的残余物
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
@@ -675,7 +717,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测合格回收产出或经核实场外回收凭证
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_recovery`
@@ -692,7 +734,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运质量和含水率或固含量，并与处理投入和出水核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_recovery`
@@ -709,7 +751,7 @@ sync_with: pcr.en-US.md
 - 数量规则：排放流量乘以有代表性的实测浓度；可取得直接负荷测量时优先使用
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 验收合格成品印制电路
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集后计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_and_effluent`
@@ -733,16 +775,16 @@ sync_with: pcr.en-US.md
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_product_identity_and_output` | `finishing_and_release` | 产品身份与合格产出 | 规范、工艺流转单、测试记录、称量记录、放行记录 | 产品代码；图纸版本；结构；叠层；材料体系；厚度；铜重；拼板图；互连技术；表面处理；阻焊；验收等级；合格净重；包装质量；批次 | 受控生产与放行记录关联校准称量 | kg；m2；item(s) | 每批，按月汇总 | 至少连续 12 个有代表性月份；季节性或批次生产则覆盖完整生产周期 | 每个纳入场址和外包操作 | 按已声明产品系列汇总合格净重；保留批次限定信息并排除包装 | 校准记录；已放行规范；批次追溯；电气与尺寸验收证据 |
-| `cp_material_bom_and_stock` | `material_preparation` | 材料投入 | BOM、采购、仓库发料、退料和库存记录 | 材料 id；供应商；批次；组成；发料量；退料量；期初与期末库存；拼板归属 | 采购与库存核对，并按产品 BOM 和实际拼板图检查 | kg；m2；item(s) | 每次发料并按月核对 | 与合格产出相同期间 | 每个纳入场址 | 期初库存 + 采购 - 期末库存 - 有记录退料，分配到产品系列并按合格产出归一化 | 供应商规范；库存台账；BOM 版本；材料批次追溯 |
-| `cp_batch_route_yield` | 所有生产过程 | 中间转移、路线与良率 | 批次流转单与生产执行记录 | 过程步骤；路线；拼板 id；投入与产出数量；投入与产出质量或面积；返工；不合格代码；转移时间 | 批次级过程追踪，核对连续阶段之间的转移 | kg；m2；item(s) | 每批 | 与合格产出相同期间 | 每个纳入场址与外包阶段 | 按路线汇总合格转移和损失；通过合格产出归一化 | 工艺流转单；生产系统审计轨迹；不合格处置 |
-| `cp_process_chemicals_and_baths` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release` | 过程化学品与槽液 | 采购、库存、配槽、补加、分析、倒槽和处置记录 | 配方；组分浓度；槽体积；补加；取样；倒槽；带出回收；更换；去向 | 批次和生产线日志与采购及库存记录核对 | kg；m3；浓度特定单位 | 每次补加或处置；按月核对 | 与合格产出相同期间 | 每条湿法生产线 | 期初库存 + 采购 + 内部回用 - 期末库存 - 处置 - 有记录损失，分配到生产线和产品系列 | 供应商 SDS 或规范；槽液分析；校准加药记录；库存核对 |
-| `cp_energy_and_utilities` | `material_preparation`; `hole_and_surface_preparation`; `conductor_formation` | 电力、热力、燃料和公用工程 | 计量表、燃料、设备运行时间和公用工程发票记录 | 载能体；计量表 id；起止读数；运行时间；负荷；热值；分配驱动量 | 优先分表计量；否则采用与设施总量核对的有记录设备计算 | kWh；MJ；载能体特定单位 | 连续或每班；按月核对 | 与合格产出相同期间 | 每个纳入场址 | 按载能体与生产线汇总，扣除无关使用，按第 7 节分配并按合格产出归一化 | 计量表校准或发票；运行日志；与场址总量核对 |
-| `cp_water_balance` | `hole_and_surface_preparation`; `conductor_formation` | 过程水、漂洗水与冷却水 | 计量表、槽体、漂洗线、循环与排放记录 | 水源；用途；补充体积；循环体积；排放体积；换槽；适用时浓度 | 水源与生产线分表计量或核对后的水平衡 | m3 | 连续或每日；按月核对 | 与合格产出相同期间 | 每个纳入场址 | 补充水只计一次；循环量单独报告；核对供水、产品滞留、蒸发、转移与排放 | 计量表校准；水费发票；生产线日志；水平衡闭合 |
-| `cp_energy_water_finishing` | `finishing_and_release` | 表面处理水、能源与公用工程 | 计量表、槽液、设备运行时间和测试系统记录 | 水源或载能体；计量表；用途；运行时间；槽液或测试线；分配驱动量 | 分表记录或有记录生产线计算 | m3；kWh；MJ；公用工程特定单位 | 连续或每班；按月核对 | 与合格产出相同期间 | 每条表面处理和测试线 | 按生产线汇总并依据第 7 节分配到合格产出 | 计量表或发票；运行日志；生产线核对 |
-| `cp_product_packaging_and_release` | `finishing_and_release` | 产品放行与包装 | 包装清单、材料发料、发运和重复使用退回记录 | 包装材料；发料质量与数量；退回重复使用件；发运批次；合格产品质量 | 实测发料与发运核对 | kg；item(s) | 每次发运；按月核对 | 与合格产出相同期间 | 每个发运场址 | 包装净发料量除以合格产品净重 | 包装规范；称量记录；重复使用包装台账 |
-| `cp_wastewater_and_effluent` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release`; `wastewater_and_waste_management` | 废水、槽液转移、处理与出水 | 流量计、批次处置、实验室分析、处理日志和排放记录 | 来源生产线；水流 id；体积；pH；组分浓度；处理步骤；污泥转移；排放区室 | 计量流量与有代表性的认可或合格实验室分析 | m3；kg 组分；浓度特定单位 | 可行时连续计量；取样频率足以反映许可与过程变化 | 与合格产出相同期间 | 每个纳入场址和接收处理系统 | 由匹配流量与浓度计算负荷；保留分类水流；核对处理投入、出水、污泥、回收和库存 | 取样计划；样品交接链；实验室 QA；计量校准；处理核对 |
-| `cp_waste_and_recovery` | 所有过程 | 固体、液体、危险及回收残余物 | 容器称量、废物联单、回收方凭证、污泥分析和内部转移记录 | 来源；材料；危险分类；毛重与皮重；含水率或固含量；去向；回收产出；证明 | 称量外运与经核实去向记录 | kg；item(s) 并配套质量 | 每次转移；按月核对 | 与合格产出相同期间 | 每个纳入场址与承包商 | 按组成和去向汇总净质量；区分废物转移与合格回收产品 | 校准秤；联单；分析；回收或处理凭证 |
-| `cp_air_emissions` | 所有生产过程 | 控制后的大气排放 | 烟道测试、连续监测、物料平衡、运行小时与许可计算 | 来源；物质；流量；浓度；控制效率；运行小时；方法 | 优先测量；否则采用以前景活动数据为基础的有记录方法 | kg 物质；浓度特定单位 | 按法规要求且具有过程代表性的频率 | 与合格产出相同期间 | 每个物质性排放源 | 计算控制后排放质量，并按因果操作分配 | 测试报告；监测 QA；方法引用；控制设备运行记录 |
+| `cp_material_bom_and_stock` | `material_preparation` | 材料投入 | BOM、采购、仓库发料、退料和库存记录 | 材料 id；供应商；批次；组成；发料量；退料量；期初与期末库存；拼板归属 | 采购与库存核对，并按产品 BOM 和实际拼板图检查。期初库存 + 采购 - 期末库存 - 有记录退料，分配到产品系列并按合格产出归一化 | kg；m2；item(s) | 每次发料并按月核对 | 与合格产出相同期间 | 每个纳入场址 | 每 1 kg 参考流 | 供应商规范；库存台账；BOM 版本；材料批次追溯 |
+| `cp_batch_route_yield` | 所有生产过程 | 中间转移、路线与良率 | 批次流转单与生产执行记录 | 过程步骤；路线；拼板 id；投入与产出数量；投入与产出质量或面积；返工；不合格代码；转移时间 | 批次级过程追踪，核对连续阶段之间的转移。按路线汇总合格转移和损失；通过合格产出归一化 | kg；m2；item(s) | 每批 | 与合格产出相同期间 | 每个纳入场址与外包阶段 | 每 1 kg 参考流 | 工艺流转单；生产系统审计轨迹；不合格处置 |
+| `cp_process_chemicals_and_baths` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release` | 过程化学品与槽液 | 采购、库存、配槽、补加、分析、倒槽和处置记录 | 配方；组分浓度；槽体积；补加；取样；倒槽；带出回收；更换；去向 | 批次和生产线日志与采购及库存记录核对。期初库存 + 采购 + 内部回用 - 期末库存 - 处置 - 有记录损失，分配到生产线和产品系列 | kg；m3；浓度特定单位 | 每次补加或处置；按月核对 | 与合格产出相同期间 | 每条湿法生产线 | 每 1 kg 参考流 | 供应商 SDS 或规范；槽液分析；校准加药记录；库存核对 |
+| `cp_energy_and_utilities` | `material_preparation`; `hole_and_surface_preparation`; `conductor_formation` | 电力、热力、燃料和公用工程 | 计量表、燃料、设备运行时间和公用工程发票记录 | 载能体；计量表 id；起止读数；运行时间；负荷；热值；分配驱动量 | 优先分表计量；否则采用与设施总量核对的有记录设备计算。按载能体与生产线汇总，扣除无关使用，按第 7 节分配并按合格产出归一化 | kWh；MJ；载能体特定单位 | 连续或每班；按月核对 | 与合格产出相同期间 | 每个纳入场址 | 每 1 kg 参考流 | 计量表校准或发票；运行日志；与场址总量核对 |
+| `cp_water_balance` | `hole_and_surface_preparation`; `conductor_formation` | 过程水、漂洗水与冷却水 | 计量表、槽体、漂洗线、循环与排放记录 | 水源；用途；补充体积；循环体积；排放体积；换槽；适用时浓度 | 水源与生产线分表计量或核对后的水平衡。补充水只计一次；循环量单独报告；核对供水、产品滞留、蒸发、转移与排放 | m3 | 连续或每日；按月核对 | 与合格产出相同期间 | 每个纳入场址 | 每 1 kg 参考流 | 计量表校准；水费发票；生产线日志；水平衡闭合 |
+| `cp_energy_water_finishing` | `finishing_and_release` | 表面处理水、能源与公用工程 | 计量表、槽液、设备运行时间和测试系统记录 | 水源或载能体；计量表；用途；运行时间；槽液或测试线；分配驱动量 | 分表记录或有记录生产线计算。按生产线汇总并依据第 7 节分配到合格产出 | m3；kWh；MJ；公用工程特定单位 | 连续或每班；按月核对 | 与合格产出相同期间 | 每条表面处理和测试线 | 每 1 kg 参考流 | 计量表或发票；运行日志；生产线核对 |
+| `cp_product_packaging_and_release` | `finishing_and_release` | 产品放行与包装 | 包装清单、材料发料、发运和重复使用退回记录 | 包装材料；发料质量与数量；退回重复使用件；发运批次；合格产品质量 | 实测发料与发运核对。包装净发料量除以合格产品净重 | kg；item(s) | 每次发运；按月核对 | 与合格产出相同期间 | 每个发运场址 | 每 1 kg 参考流 | 包装规范；称量记录；重复使用包装台账 |
+| `cp_wastewater_and_effluent` | `hole_and_surface_preparation`; `conductor_formation`; `finishing_and_release`; `wastewater_and_waste_management` | 废水、槽液转移、处理与出水 | 流量计、批次处置、实验室分析、处理日志和排放记录 | 来源生产线；水流 id；体积；pH；组分浓度；处理步骤；污泥转移；排放区室 | 计量流量与有代表性的认可或合格实验室分析。由匹配流量与浓度计算负荷；保留分类水流；核对处理投入、出水、污泥、回收和库存 | m3；kg 组分；浓度特定单位 | 可行时连续计量；取样频率足以反映许可与过程变化 | 与合格产出相同期间 | 每个纳入场址和接收处理系统 | 每 1 kg 参考流 | 取样计划；样品交接链；实验室 QA；计量校准；处理核对 |
+| `cp_waste_and_recovery` | 所有过程 | 固体、液体、危险及回收残余物 | 容器称量、废物联单、回收方凭证、污泥分析和内部转移记录 | 来源；材料；危险分类；毛重与皮重；含水率或固含量；去向；回收产出；证明 | 称量外运与经核实去向记录。按组成和去向汇总净质量；区分废物转移与合格回收产品 | kg；item(s) 并配套质量 | 每次转移；按月核对 | 与合格产出相同期间 | 每个纳入场址与承包商 | 每 1 kg 参考流 | 校准秤；联单；分析；回收或处理凭证 |
+| `cp_air_emissions` | 所有生产过程 | 控制后的大气排放 | 烟道测试、连续监测、物料平衡、运行小时与许可计算 | 来源；物质；流量；浓度；控制效率；运行小时；方法 | 优先测量；否则采用以前景活动数据为基础的有记录方法。计算控制后排放质量，并按因果操作分配 | kg 物质；浓度特定单位 | 按法规要求且具有过程代表性的频率 | 与合格产出相同期间 | 每个物质性排放源 | 每 1 kg 参考流 | 测试报告；监测 QA；方法引用；控制设备运行记录 |
 
 ### 计算规则
 
@@ -757,6 +799,7 @@ sync_with: pcr.en-US.md
 | `calc_wastewater_load` | 每种废水组分 | 匹配的排放或转移体积乘以有代表性的实测浓度；先按水流和报告期汇总再归一化。 | 流量与实验室记录 | 每 kg 合格产品的 kg 组分 | `us-epa-pwb-surface-finishes`; `ifc-electronics-ehs-2007` |
 | `calc_material_balance` | 产品、金属与处理系统 | 对每个选定平衡范围：投入 + 期初库存 = 合格产品 + 回收 + 废物 + 排放 + 期末库存；报告绝对与相对未解释差异。 | 材料、产品、库存、废物、回收、废水和排放记录 | 按材料的核对与未解释平衡差异 | `us-epa-pwb-surface-finishes` |
 | `calc_normalization` | 所有清单行 | 将报告期分配后数量除以 `calc_reference_output` 的合格产品净重。 | 分配后数量；合格产品净重 | 每 1 kg 验收合格成品印制电路的清单数量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

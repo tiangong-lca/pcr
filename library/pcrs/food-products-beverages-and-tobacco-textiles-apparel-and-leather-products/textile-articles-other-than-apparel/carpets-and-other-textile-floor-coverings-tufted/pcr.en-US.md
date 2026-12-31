@@ -35,11 +35,11 @@ Woven, knotted, flocked, needle-punched, felt and non-textile floor coverings ar
 | How much | 1 kg net mass of accepted finished product at the factory gate. |
 | How well | Declare pile fibre and recycled content, pile construction, primary and secondary backing, backing chemistry, product format, mass per area, pile mass per area, dimensions, surface treatment, performance grade and applicable product specification. |
 | How long or cycle | One factory-gate production cycle; no service-life equivalence is asserted unless the data package adds verified use-performance and service-life evidence. |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the reference product flow below. |
+| reference_flow_link | `ref_finished_tufted_carpet` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Carpets and other textile floor coverings, tufted `a01ef31e-fdc6-48be-a681-0a418c22c0cc` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Woven, knotted, flocked, needle-punched, felt and non-textile floor coverings ar
 | Required qualifiers | pile fibre and recycled content; pile construction; primary backing material; backing formulation and solids content; secondary-backing material or explicit unitary-backing declaration; product format; net mass per area; pile mass per area; dimensions; dyeing or printing route; applied functional finishes; manufacturing geography; production period; moisture condition; packaging exclusion; intended application and performance grade |
 
 The reference UUID was accepted only after a public state-code-100 direct read confirmed Product flow, CPC 3.0 subclass 27230, Mass and the kg unit basis. No database version is part of this PCR identity.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the reference product flow below.
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Polyamide 6 yarn enters tufting only for the declared PA6 pile route. Record it 
 - Amount rule: measured issued mass minus separately recorded returned unused yarn for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -118,7 +120,7 @@ Polyamide 6,6 yarn enters tufting only for the declared PA6,6 pile route and rem
 - Amount rule: measured issued mass minus separately recorded returned unused yarn for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -133,7 +135,7 @@ Polyester yarn enters tufting only for the declared polyester pile route.
 - Amount rule: measured issued mass minus separately recorded returned unused yarn for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -148,7 +150,7 @@ Polypropylene yarn enters tufting only for the declared polypropylene pile route
 - Amount rule: measured issued mass minus separately recorded returned unused yarn for the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -163,7 +165,7 @@ Wool yarn enters tufting only for the declared wool pile route; record its measu
 - Amount rule: measured issued mass minus separately recorded returned unused yarn at the recorded moisture condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -178,7 +180,7 @@ Woven polypropylene primary backing receives the pile yarn during tufting. Recor
 - Amount rule: measured backing mass consumed from issued area and product-specific measured mass per area
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
@@ -188,13 +190,15 @@ Woven polypropylene primary backing receives the pile yarn during tufting. Recor
 
 Metered electricity powers the tufting machines and directly associated yarn-feed and extraction equipment.
 
+Source basis — per 1 kg tufted greige carpet output.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity for the tufting line or reconciled site-meter electricity assigned by measured machine operating hours and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg tufted greige carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_electricity`
 - Sources: `eu-textiles-bat-2022`
@@ -211,13 +215,15 @@ Metered electricity powers the tufting machines and directly associated yarn-fee
 
 This internal product is the measured tufted pile and primary-backing structure before backing compound is applied.
 
+Source basis — per tufting reporting period.
+
 - Selected flow: Unbacked tufted greige carpet
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass at the tufting-to-backing handoff
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per tufting reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_tufting_materials`
 - Sources: `us-epa-carpet-air-emissions-2002`
@@ -228,13 +234,15 @@ This internal product is the measured tufted pile and primary-backing structure 
 
 This is the physically segregated yarn offcut and tufting-startup trim stream for the declared pile-fibre route.
 
+Source basis — per 1 kg tufted greige carpet output.
+
 - Selected flow: Tufting yarn trim waste
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass sent to the declared reuse, recycling, treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg tufted greige carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `us-epa-carpet-process-waste-1989`
@@ -251,13 +259,15 @@ This is the physically segregated yarn offcut and tufting-startup trim stream fo
 
 The unbacked tufted intermediate crosses into the backing line as a separately reconciled internal product.
 
+Source basis — per backing reporting period.
+
 - Selected flow: Unbacked tufted greige carpet
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass at the backing-line handoff
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per backing reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
 - Sources: `us-epa-carpet-air-emissions-2002`
@@ -271,7 +281,7 @@ SBR latex is recorded only for a declared SBR backing formulation, with wet mass
 - Amount rule: measured wet mass issued to backing-compound preparation, net of returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
@@ -286,7 +296,7 @@ Calcium carbonate is recorded as one filler input when present in the declared b
 - Amount rule: measured dry mass charged to the backing compound from batch sheets, silo loss records and reconciled stock movement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
@@ -301,7 +311,7 @@ Water intentionally added to the backing compound or used as a process input is 
 - Amount rule: metered or batch-sheet volume intentionally charged to the backing formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_water`
@@ -316,7 +326,7 @@ Woven polypropylene secondary backing is recorded only when laminated to the dec
 - Amount rule: measured consumed area multiplied by product-specific measured mass per area, reconciled to stock movement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
@@ -331,7 +341,7 @@ Jute secondary backing is recorded only when laminated to the declared product, 
 - Amount rule: measured consumed area multiplied by product-specific measured mass per area at the recorded moisture condition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
@@ -341,13 +351,15 @@ Jute secondary backing is recorded only when laminated to the declared product, 
 
 Metered electricity powers compound mixing, coating, lamination drives, fans and associated control equipment.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Electricity, low voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: backing-line submeter total or reconciled site-meter electricity assigned by measured operating hours and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_energy`
 - Sources: `eu-textiles-bat-2022`
@@ -356,13 +368,15 @@ Metered electricity powers compound mixing, coating, lamination drives, fans and
 
 Natural gas is recorded only when combusted for the declared drying or curing route and remains separate from electricity.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered gas volume converted with the supplier- or meter-period-specific net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_energy`
 - Sources: `eu-textiles-bat-2022`; `us-epa-fabric-coating-1998`
@@ -379,13 +393,15 @@ Natural gas is recorded only when combusted for the declared drying or curing ro
 
 This internal product is the dried or cured backed construction transferred to finishing before final release.
 
+Source basis — per backing reporting period.
+
 - Selected flow: Backed tufted carpet, unfinished
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass at the backing-to-finishing handoff
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per backing reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_materials`
 - Sources: `us-epa-fabric-coating-1998`
@@ -396,13 +412,15 @@ This internal product is the dried or cured backed construction transferred to f
 
 This is one physically segregated residual backing-compound stream from an SBR-latex and calcium-carbonate route; other formulations require their own separately named waste card in the foreground package.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Waste SBR-latex and calcium-carbonate backing compound
 - Flow property / unit: Mass / kg
 - Amount rule: measured residual mass sent to the declared recovery, treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-textiles-bat-2022`
@@ -411,13 +429,15 @@ This is one physically segregated residual backing-compound stream from an SBR-l
 
 This waste flow is the separately collected aqueous washwater from backing-compound and coating-equipment cleaning, with destination declared.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Coating-equipment washwater
 - Flow property / unit: Volume / m3
 - Amount rule: metered or tank-volume discharge transferred to on-site or off-site wastewater treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_wastewater`
 - Sources: `eu-textiles-bat-2022`
@@ -428,13 +448,15 @@ This waste flow is the separately collected aqueous washwater from backing-compo
 
 Styrene is recorded when identified as relevant from the declared SBR-latex coating and curing route; do not substitute total VOC for this substance row.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Styrene to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass emission from the declared air-emission point for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_air_emissions`
 - Sources: `us-epa-carpet-air-emissions-2002`; `eu-textiles-bat-2022`
@@ -443,13 +465,15 @@ Styrene is recorded when identified as relevant from the declared SBR-latex coat
 
 Ammonia is recorded only when the formulation or curing chemistry and the input-output inventory identify it as relevant.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass emission from the declared air-emission point for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_air_emissions`
 - Sources: `eu-textiles-bat-2022`
@@ -458,13 +482,15 @@ Ammonia is recorded only when the formulation or curing chemistry and the input-
 
 Formaldehyde is recorded only when the formulation and site input-output inventory identify it as relevant to coating or thermal treatment.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Formaldehyde to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass emission from the declared air-emission point for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_air_emissions`
 - Sources: `eu-textiles-bat-2022`
@@ -473,13 +499,15 @@ Formaldehyde is recorded only when the formulation and site input-output invento
 
 Fossil carbon dioxide from on-site natural-gas combustion is recorded as a direct emission when gas is combusted within the foreground boundary.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or facility-verified direct-emission inventory reconciled to the metered natural-gas record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_air_emissions`
 - Sources: `eu-textiles-bat-2022`
@@ -488,13 +516,15 @@ Fossil carbon dioxide from on-site natural-gas combustion is recorded as a direc
 
 Calcium carbonate dust is recorded when filler unloading or handling creates a measured direct release to the declared receiving-air compartment.
 
+Source basis — per 1 kg backed tufted carpet output.
+
 - Selected flow: Calcium carbonate dust to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass emission from the declared dust-emission point for the production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg backed tufted carpet output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_backing_air_emissions`
 - Sources: `eu-textiles-bat-2022`; `us-epa-fabric-coating-1998`
@@ -509,13 +539,15 @@ Calcium carbonate dust is recorded when filler unloading or handling creates a m
 
 The backed intermediate crosses into finishing as a separately reconciled internal product.
 
+Source basis — per finishing reporting period.
+
 - Selected flow: Backed tufted carpet, unfinished
 - Flow property / unit: Mass / kg
 - Amount rule: measured received mass at the finishing-line handoff
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing reporting period
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
 - Sources: `us-epa-carpet-process-waste-1989`
@@ -529,7 +561,7 @@ Metered electricity powers shearing, trimming, cutting, inspection, winding or t
 - Amount rule: finishing-line submeter total or reconciled site-meter electricity assigned by measured operating hours and rated load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_electricity`
@@ -544,7 +576,7 @@ LDPE film is recorded only when used to wrap or protect the released product and
 - Amount rule: measured packaging-film mass issued minus returned unused film for accepted shipments
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -558,7 +590,7 @@ The paperboard core is recorded when supplied with rolled product and remains ou
 - Amount rule: measured core mass supplied with accepted rolls
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -572,7 +604,7 @@ Wooden pallets are recorded when consumed or when the measured non-returned shar
 - Amount rule: measured pallet mass multiplied by the non-returned pallet count assigned to accepted shipments
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -589,12 +621,14 @@ Wooden pallets are recorded when consumed or when the measured non-returned shar
 
 This is the sole quantitative reference output after final inspection and acceptance. Removable shipping packaging is not included in its net mass.
 
+Output measurement — measured accepted net finished-product mass, normalized to exactly 1 kg reference output.
+
 - Selected flow: Carpets and other textile floor coverings, tufted `a01ef31e-fdc6-48be-a681-0a418c22c0cc`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- Amount rule: measured accepted net finished-product mass, normalized to exactly 1 kg reference output
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_product_release`
@@ -610,7 +644,7 @@ This is the physically segregated composite offcut stream generated by final wid
 - Amount rule: measured mass sent to the declared reuse, recycling, treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -625,7 +659,7 @@ This is the separately collected LDPE film scrap generated during wrapping and p
 - Amount rule: measured scrap mass sent to the declared recycling, treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -639,7 +673,7 @@ This is the separately collected paperboard core and core-cutting scrap generate
 - Amount rule: measured scrap mass sent to the declared recycling, treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted finished tufted floor covering
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -662,17 +696,17 @@ This is the separately collected paperboard core and core-cutting scrap generate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tufting_materials` | `tufting` | pile yarn, primary backing, greige output and returned unused material | scale, warehouse issue, return and transfer records | material identity; lot; fibre grade; recycled content; issued mass; returned mass; backing area; measured mass per area; greige transfer mass; timestamp | calibrated scale and reconciled warehouse/line records | kg and m2 | each lot or shift | representative production period, normally at least 12 consecutive months | every included tufting line | sum net issued input and transferred output by homogeneous product route before normalization | calibration records; stock reconciliation; lot traceability; signed transfer records |
-| `cp_tufting_electricity` | `tufting` | electricity | submeter or site-meter record | meter id; start and end reading; interval; line operating hours; rated load where allocation is needed; production route | direct submeter preferred; otherwise reconciled causal allocation | kWh | continuous or each shift | same period as production | every included tufting line | sum metered electricity or allocate reconciled site total with documented driver | meter calibration; energy reconciliation; operating log |
-| `cp_backing_materials` | `backing_and_curing` | greige input, latex, filler, secondary backing and backed output | batch sheet, scale, tank, silo, warehouse and transfer records | material identity; formulation; wet mass; solids fraction; filler mass; backing area and mass per area; returned mass; backed transfer mass | calibrated scales, tank/silo readings and batch reconciliation | kg and m2 | each batch or shift | same period as production | every included backing and curing line | sum by declared backing formulation and route before normalization | batch authorization; calibration; stock reconciliation; formulation revision |
-| `cp_backing_water` | `backing_and_curing` | process water | flowmeter or batch-sheet record | meter id; batch id; charged volume; water source; treatment grade; timestamp | direct meter or verified batch vessel volume | m3 | each batch or daily | same period as production | every included backing and curing line | sum intentional process-water charge separately from washwater | meter calibration; batch sheet; water balance |
-| `cp_backing_energy` | `backing_and_curing` | electricity and natural gas | electricity and gas meter records | meter id; readings; energy unit; gas volume; net calorific value; oven hours; throughput; route | direct line meters preferred; otherwise reconciled causal allocation | kWh, m3 and MJ | continuous or each shift | same period as production | every included backing and curing line | keep each carrier separate; convert gas using period-specific net calorific value | meter calibration; supplier statement; energy balance; oven log |
-| `cp_backing_wastewater` | `backing_and_curing` | coating-equipment washwater | flowmeter, tank-transfer and wastewater records | source operation; volume; pH; solids or COD where monitored; destination; transfer date | metered discharge or calibrated tank volume at transfer | m3 | each cleaning event or discharge | same period as production | every included coating-equipment cleaning and discharge point | sum only the separately identified coating-equipment washwater stream | meter calibration; transfer manifest; laboratory chain of custody where sampled |
-| `cp_backing_air_emissions` | `backing_and_curing` | substance-specific direct air release | stack test, continuous monitor or verified facility emission record | substance; emission point; receiving compartment; sampling period; gas flow; concentration; mass emission; production throughput; control status | applicable standardized measurement or verified site inventory | kg | each required monitoring event and annual reconciliation | representative normal operations and relevant highest-emission state | every relevant coating, curing, filler-handling or combustion emission point | calculate or record each substance mass separately and normalize by backed output | sampling plan; laboratory report; monitor QA; control-device log; production linkage |
-| `cp_finishing_materials` | `finishing_and_packaging` | backed input and packaging materials | scale, packaging issue, return and shipment records | backed input mass; film mass; core mass; pallet count and mass; returned packaging; shipment id | calibrated scale and reconciled packaging/dispatch records | kg and item | each shift or shipment | same period as production | every included finishing and packaging line | sum consumed or non-returned packaging separately from net product | scale calibration; stock reconciliation; dispatch record; pallet-return ledger |
-| `cp_finishing_electricity` | `finishing_and_packaging` | electricity | submeter or site-meter record | meter id; readings; interval; equipment hours; accepted output | direct submeter preferred; otherwise reconciled causal allocation | kWh | continuous or each shift | same period as production | every included finishing and packaging line | sum metered electricity or allocate reconciled total with documented driver | meter calibration; energy reconciliation; equipment log |
+| `cp_tufting_materials` | `tufting` | pile yarn, primary backing, greige output and returned unused material | scale, warehouse issue, return and transfer records | material identity; lot; fibre grade; recycled content; issued mass; returned mass; backing area; measured mass per area; greige transfer mass; timestamp | calibrated scale and reconciled warehouse/line records. sum net issued input and transferred output by homogeneous product route before normalization | kg and m2 | each lot or shift | representative production period, normally at least 12 consecutive months | every included tufting line | per 1 kg reference flow | calibration records; stock reconciliation; lot traceability; signed transfer records |
+| `cp_tufting_electricity` | `tufting` | electricity | submeter or site-meter record | meter id; start and end reading; interval; line operating hours; rated load where allocation is needed; production route | direct submeter preferred; otherwise reconciled causal allocation. sum metered electricity or allocate reconciled site total with documented driver | kWh | continuous or each shift | same period as production | every included tufting line | per 1 kg reference flow | meter calibration; energy reconciliation; operating log |
+| `cp_backing_materials` | `backing_and_curing` | greige input, latex, filler, secondary backing and backed output | batch sheet, scale, tank, silo, warehouse and transfer records | material identity; formulation; wet mass; solids fraction; filler mass; backing area and mass per area; returned mass; backed transfer mass | calibrated scales, tank/silo readings and batch reconciliation. sum by declared backing formulation and route before normalization | kg and m2 | each batch or shift | same period as production | every included backing and curing line | per 1 kg reference flow | batch authorization; calibration; stock reconciliation; formulation revision |
+| `cp_backing_water` | `backing_and_curing` | process water | flowmeter or batch-sheet record | meter id; batch id; charged volume; water source; treatment grade; timestamp | direct meter or verified batch vessel volume. sum intentional process-water charge separately from washwater | m3 | each batch or daily | same period as production | every included backing and curing line | per 1 kg reference flow | meter calibration; batch sheet; water balance |
+| `cp_backing_energy` | `backing_and_curing` | electricity and natural gas | electricity and gas meter records | meter id; readings; energy unit; gas volume; net calorific value; oven hours; throughput; route | direct line meters preferred; otherwise reconciled causal allocation. keep each carrier separate; convert gas using period-specific net calorific value | kWh, m3 and MJ | continuous or each shift | same period as production | every included backing and curing line | per 1 kg reference flow | meter calibration; supplier statement; energy balance; oven log |
+| `cp_backing_wastewater` | `backing_and_curing` | coating-equipment washwater | flowmeter, tank-transfer and wastewater records | source operation; volume; pH; solids or COD where monitored; destination; transfer date | metered discharge or calibrated tank volume at transfer. sum only the separately identified coating-equipment washwater stream | m3 | each cleaning event or discharge | same period as production | every included coating-equipment cleaning and discharge point | per 1 kg reference flow | meter calibration; transfer manifest; laboratory chain of custody where sampled |
+| `cp_backing_air_emissions` | `backing_and_curing` | substance-specific direct air release | stack test, continuous monitor or verified facility emission record | substance; emission point; receiving compartment; sampling period; gas flow; concentration; mass emission; production throughput; control status | applicable standardized measurement or verified site inventory. calculate or record each substance mass separately and normalize by backed output | kg | each required monitoring event and annual reconciliation | representative normal operations and relevant highest-emission state | every relevant coating, curing, filler-handling or combustion emission point | per 1 kg reference flow | sampling plan; laboratory report; monitor QA; control-device log; production linkage |
+| `cp_finishing_materials` | `finishing_and_packaging` | backed input and packaging materials | scale, packaging issue, return and shipment records | backed input mass; film mass; core mass; pallet count and mass; returned packaging; shipment id | calibrated scale and reconciled packaging/dispatch records. sum consumed or non-returned packaging separately from net product | kg and item | each shift or shipment | same period as production | every included finishing and packaging line | per 1 kg reference flow | scale calibration; stock reconciliation; dispatch record; pallet-return ledger |
+| `cp_finishing_electricity` | `finishing_and_packaging` | electricity | submeter or site-meter record | meter id; readings; interval; equipment hours; accepted output | direct submeter preferred; otherwise reconciled causal allocation. sum metered electricity or allocate reconciled total with documented driver | kWh | continuous or each shift | same period as production | every included finishing and packaging line | per 1 kg reference flow | meter calibration; energy reconciliation; equipment log |
 | `cp_final_product_release` | `finishing_and_packaging` | accepted finished reference product | final scale, area, inspection and release records | product code; pile and backing qualifiers; accepted mass; accepted area; rejected mass; moisture condition; inspection disposition; packaging mass; timestamp | calibrated final-product weighing and quality release | kg and m2 | each roll, tile lot or shipment | same period as production | every included finishing and packaging line | sum accepted net mass; exclude removable shipping packaging; retain rejected mass separately | scale calibration; inspection record; release authorization; mass-area reconciliation |
-| `cp_waste_records` | all | each separately named waste output | scale ticket, container log and transfer manifest | waste identity; source process; mass; contamination state; destination; treatment code; date | direct weighing at source or verified transfer scale | kg | each container or transfer | same period as production | every included site and waste storage or transfer point | sum each physical waste stream and destination separately; no avoided-burden netting | scale ticket; licensed transfer manifest; stock balance |
+| `cp_waste_records` | all | each separately named waste output | scale ticket, container log and transfer manifest | waste identity; source process; mass; contamination state; destination; treatment code; date | direct weighing at source or verified transfer scale. sum each physical waste stream and destination separately; no avoided-burden netting | kg | each container or transfer | same period as production | every included site and waste storage or transfer point | per 1 kg reference flow | scale ticket; licensed transfer manifest; stock balance |
 
 ### Calculation Rules
 
@@ -683,6 +717,7 @@ This is the separately collected paperboard core and core-cutting scrap generate
 | `calc_latex_dry_solids` | SBR latex and wet backing compound | dry solids = wet mass × measured or supplier-declared solids fraction; retain wet mass and water balance as separate fields | wet mass; solids fraction | kg dry backing solids | `us-epa-fabric-coating-1998` |
 | `calc_gas_energy` | metered natural gas | energy = corrected gas volume × reporting-period supplier net calorific value | corrected gas volume; net calorific value | MJ natural-gas input | `eu-textiles-bat-2022` |
 | `calc_process_mass_reconciliation` | tufting, backing and finishing | reconcile separately measured inputs, intermediate transfers, accepted output, internal returns, rejects, wastes and measured releases; investigate and disclose the residual without forcing it to zero | all process material records | process-specific mass-balance residual and explanation | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

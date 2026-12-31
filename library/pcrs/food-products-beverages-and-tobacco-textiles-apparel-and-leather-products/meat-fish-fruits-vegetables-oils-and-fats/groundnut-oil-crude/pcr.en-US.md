@@ -33,11 +33,11 @@ The PCR excludes groundnut cultivation, off-site transport before mill receipt, 
 | How much | 1 kg of net crude groundnut oil output |
 | How well | Derived only from groundnuts; physically clarified as declared; not refined, blended, or diluted; route and intended grade declared |
 | How long or cycle | One reporting-period production output at the mill gate; no service duration applies |
-| reference_flow_link | Net qualifying crude-oil mass leaving the foreground production system after clarification and before refining |
+| reference_flow_link | `reference_crude_oil` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Groundnut oil, crude `4becfdba-2a4c-4c6f-a503-75db987fdc16` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The PCR excludes groundnut cultivation, off-site transport before mill receipt, 
 | Required qualifiers | botanical source (*Arachis hypogaea* L.); input state (in-shell or shelled); extraction route; mechanical press type and number of passes when applicable; solvent identity and recovery system when applicable; clarification method; intended food/non-food grade; geographic scope; reporting period; allocation method; co-product and residue fates |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net qualifying crude-oil mass leaving the foreground production system after clarification and before refining
 
 ## 4. Measurement and Unit Rules
 
@@ -97,13 +99,15 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record accepted groundnuts crossing the mill gate. Use the selected in-shell flow only for in-shell receipt; a shelled-input dataset shall select a Tiangong flow whose identity and market state match shelled groundnuts.
 
+Source basis — per kg prepared groundnuts output and later normalized to the reference flow.
+
 - Selected flow: Peanut, in shell, dried to safe moisture `19b26342-ff22-426f-bac3-74cd48cae179`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass, separately recording rejected lots, foreign matter, and opening/closing stock changes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared groundnuts output and later normalized to the reference flow
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `codex-cxs-210-1999`; `fao-rural-oilseed-quality-1995`
@@ -112,13 +116,15 @@ Record accepted groundnuts crossing the mill gate. Use the selected in-shell flo
 
 Record electricity, fuel, steam/heat, and water as separate site- and geography-specific product flows for cleaning, shelling, drying, milling, flaking, and conditioning.
 
+Source basis — per kg prepared groundnuts output.
+
 - Selected flow: Select the applicable Tiangong utility flows for the site; no geography-independent utility UUID is prescribed
 - Flow property / unit: Flow-specific energy, mass, or volume property / metered unit
 - Amount rule: Metered use or reconciled invoice quantity attributable to preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared groundnuts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -135,13 +141,15 @@ Record electricity, fuel, steam/heat, and water as separate site- and geography-
 
 Record the measured oil-bearing material transferred internally to pressing or solvent extraction. Treat it as an internal intermediate; no external Tiangong product-flow UUID is prescribed.
 
+Source basis — per kg prepared groundnuts output.
+
 - Selected flow: Prepared groundnuts, route and moisture state declared (internal intermediate)
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared groundnuts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -150,13 +158,15 @@ Record the measured oil-bearing material transferred internally to pressing or s
 
 Record shells as a product output only when they have a documented recipient and beneficial use; otherwise use the waste row below.
 
+Source basis — per kg prepared groundnuts output.
+
 - Selected flow: Select a Tiangong groundnut-shell product flow matching the documented use
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dispatched mass, mutually exclusive with discarded-shell mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared groundnuts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`
@@ -167,13 +177,15 @@ Record shells as a product output only when they have a documented recipient and
 
 Record shells, stones, damaged kernels, dust collector solids, and rejected material sent to waste treatment, excluding quantities recorded as products.
 
+Source basis — per kg prepared groundnuts output.
+
 - Selected flow: Select waste flows matching the physical material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or reconciled dispatched waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared groundnuts output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `fao-rural-oilseed-quality-1995`; `fao-groundnut-postharvest-2002`
@@ -190,13 +202,15 @@ Record shells, stones, damaged kernels, dust collector solids, and rejected mate
 
 Record the measured internal transfer to each press pass, avoiding double counting recirculated press cake.
 
+Source basis — per kg crude oil from pressing.
+
 - Selected flow: Prepared groundnuts, route and moisture state declared (internal intermediate)
 - Flow property / unit: Mass / kg
 - Amount rule: Net feed mass entering the pressing operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from pressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`
@@ -205,13 +219,15 @@ Record the measured internal transfer to each press pass, avoiding double counti
 
 Record electricity, drive fuel, and direct heat or steam as separate site-specific flows.
 
+Source basis — per kg crude oil from pressing.
+
 - Selected flow: Select applicable Tiangong utility flows for the site
 - Flow property / unit: Flow-specific energy or mass property / metered unit
 - Amount rule: Metered or invoice-reconciled consumption attributable to pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from pressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `fao-groundnut-postharvest-2002`
@@ -228,13 +244,15 @@ Record electricity, drive fuel, and direct heat or steam as separate site-specif
 
 Record crude oil transferred to clarification before any refining operation.
 
+Source basis — per kg crude oil from pressing.
+
 - Selected flow: Groundnut oil, crude `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass, adjusted for internal oil recycle and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from pressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`
@@ -243,13 +261,15 @@ Record crude oil transferred to clarification before any refining operation.
 
 Record the solid mechanical-pressing co-product and its moisture, residual-oil condition, destination, and fitness for the declared use.
 
+Source basis — per kg crude oil from pressing.
+
 - Selected flow: Groundnut press cake `51d899e2-0ace-4f0b-8db9-b1ebf0533eac`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dispatched or internally transferred mass, with inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from pressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`; `fao-leap-animal-feeds-2016`
@@ -262,13 +282,15 @@ Record the solid mechanical-pressing co-product and its moisture, residual-oil c
 
 Record measured or site-modelled particulate releases by the actual receiving compartment and control device.
 
+Source basis — per kg crude oil from pressing.
+
 - Selected flow: Select the Tiangong elementary flow matching particle size and receiving compartment
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or documented site emission calculation; do not use an unrelated oilseed default as a groundnut measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from pressing
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -283,13 +305,15 @@ Record measured or site-modelled particulate releases by the actual receiving co
 
 Record the actual oil-bearing feed to the extractor, distinguishing prepared kernels from previously pressed cake.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Prepared groundnuts or groundnut press cake, matching the declared route
 - Flow property / unit: Mass / kg
 - Amount rule: Net measured extractor feed, excluding internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`; `us-epa-ap42-9-11-1-1995`
@@ -298,13 +322,15 @@ Record the actual oil-bearing feed to the extractor, distinguishing prepared ker
 
 Record net purchased or externally supplied hexane entering the site balance; recovered internal hexane is not a second external input.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Hexane `7e175110-5d8a-419e-8dee-2649554084e7`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchases plus opening stock minus closing stock, adjusted for transfers and documented solvent contained in products or wastes
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -313,13 +339,15 @@ Record net purchased or externally supplied hexane entering the site balance; re
 
 Record electricity, steam/heat, cooling water, and other utilities separately for extraction, distillation, stripping, desolventizing, drying, cooling, and solvent recovery.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Select applicable Tiangong utility flows for the site
 - Flow property / unit: Flow-specific property / metered unit
 - Amount rule: Metered or invoice-reconciled quantity attributable to the solvent route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -336,13 +364,15 @@ Record electricity, steam/heat, cooling water, and other utilities separately fo
 
 Record desolventized crude oil transferred to clarification.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Groundnut oil, crude `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass after solvent stripping, adjusted for recycle and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -351,13 +381,15 @@ Record desolventized crude oil transferred to clarification.
 
 Record desolventized meal as a product only when it has documented beneficial use and meets the applicable quality requirements. Select a verified Tiangong groundnut-meal flow; no current UUID is prescribed by this PCR.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Solvent-extracted groundnut meal, feed or other destination declared
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dispatched or internally transferred mass, with moisture and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
 - Sources: `fao-groundnut-postharvest-2002`; `fao-leap-animal-feeds-2016`
@@ -368,13 +400,15 @@ Record desolventized meal as a product only when it has documented beneficial us
 
 Record waste meal, sludge, spent absorbent, and contaminated residues by physical identity and treatment route.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Select Tiangong waste flows matching the material and treatment route
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dispatched waste, including documented solvent content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -385,13 +419,15 @@ Record waste meal, sludge, spent absorbent, and contaminated residues by physica
 
 Record net hexane release using the reconciled site solvent balance and the actual receiving compartment. The UUID below is appropriate only for non-urban air or high-stack releases; select another Tiangong compartment when site conditions differ.
 
+Source basis — per kg crude oil from solvent extraction.
+
 - Selected flow: Hexane, emissions to non-urban air or from high stacks `fe0acd60-3ddc-11dd-a692-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated net solvent loss to air after separately accounting for solvent in products, wastewater, and waste; replace with verified direct monitoring when available
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil from solvent extraction
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `us-epa-ap42-9-11-1-1995`
@@ -411,7 +447,7 @@ Record the internal crude-oil transfer from all active extraction routes without
 - Amount rule: Measured transfer mass from extraction to clarification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net crude groundnut oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -426,7 +462,7 @@ Record electricity, filter media, inert gas, and other consumed products separat
 - Amount rule: Metered or purchase-reconciled quantity attributable to clarification, storage, and loadout
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net crude groundnut oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -444,12 +480,14 @@ Record electricity, filter media, inert gas, and other consumed products separat
 
 Record saleable crude groundnut oil after physical clarification and before any refining step.
 
+Output measurement — Exactly 1 kg after normalization from collected net qualifying output.
+
 - Selected flow: Groundnut oil, crude `4becfdba-2a4c-4c6f-a503-75db987fdc16`
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg after normalization from collected net qualifying output
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg net crude groundnut oil at the mill gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_balance`
@@ -466,7 +504,7 @@ Record foots, sediment, spent filter media, and off-spec oil sent to treatment, 
 - Amount rule: Weighed dispatched waste net of documented internal oil recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net crude groundnut oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_emissions`
@@ -490,10 +528,10 @@ Record foots, sediment, spent filter media, and off-spec oil sent to treatment, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_balance` | all active processes | Feedstock, intermediates, oil, cake/meal, shells, products, rejects, and stocks | Weighbridge, calibrated scale, tank-gauge, dispatch, and inventory records | timestamp; batch_id; material_id; route; gross_mass; tare_mass; net_mass; moisture; opening_stock; closing_stock; destination | Reconcile batch/shift records to monthly and annual totals; retain internal-transfer identifiers | kg; % moisture | Each batch or shift; stock at reporting-period boundaries | Complete representative reporting period, normally at least 12 consecutive months | All foreground lines and storage tanks producing the declared output | Sum external inputs/outputs; cancel matched internal transfers; adjust for stock change; normalize with `calc_reference_normalization` | Calibration certificates; signed weigh tickets; tank tables; stocktake reconciliation; rejected-lot records |
-| `cp_utilities` | all active processes | Electricity, fuels, steam/heat, water, and consumables | Meter, submeter, invoice, purchase, and operating-hour records | meter_id; start_reading; end_reading; invoice_quantity; fuel_type; steam_condition; process_assignment; allocation_key | Prefer submeters; reconcile invoices to site totals and document any engineering allocation | kWh; MJ; kg; m3 | Continuous/shift/monthly as available | Same period as product output | All included foreground equipment | Directly assign metered quantities; allocate only residual shared utility use with a documented driver | Meter calibration; invoices; fuel certificates; reconciliation variance |
-| `cp_solvent_balance` | `p_solvent_extraction` | Hexane input, recovery, stock, product/waste content, and releases | Purchase, tank inventory, recovery meter, laboratory, wastewater, waste, and monitoring records | opening_stock; purchases; closing_stock; recovered_reused; product_residual; wastewater_loss; waste_loss; monitored_air_release; transfers | Perform one closed solvent balance over the reporting period and investigate unexplained imbalance | kg | Daily/shift records aggregated monthly and annually | Same period as solvent-route oil output | Entire solvent handling, extraction, recovery, storage, and vent system | Apply `calc_hexane_balance`; do not count recovered internal solvent as new external input | Tank calibration; purchase invoices; laboratory methods; monitoring reports; signed waste manifests |
-| `cp_waste_emissions` | all active processes | Waste, wastewater, particulate, VOC, and other releases | Weigh tickets, manifests, discharge meters, stack/fugitive monitoring, and documented emission calculations | material_or_substance; quantity; compartment; particle_size; treatment; control_device; method; uncertainty | Record by physical identity and receiving compartment; retain calculation parameters and control status | kg; m3 | Per dispatch or monitoring campaign; aggregate to reporting period | Representative of normal and abnormal operating conditions | All foreground emission points and waste routes | Sum measured values; use documented site calculations only for unmeasured periods | Laboratory accreditation; method reference; monitoring calibration; manifests; control-device logs |
+| `cp_material_balance` | all active processes | Feedstock, intermediates, oil, cake/meal, shells, products, rejects, and stocks | Weighbridge, calibrated scale, tank-gauge, dispatch, and inventory records | timestamp; batch_id; material_id; route; gross_mass; tare_mass; net_mass; moisture; opening_stock; closing_stock; destination | Reconcile batch/shift records to monthly and annual totals; retain internal-transfer identifiers. Sum external inputs/outputs; cancel matched internal transfers; adjust for stock change; normalize with `calc_reference_normalization` | kg; % moisture | Each batch or shift; stock at reporting-period boundaries | Complete representative reporting period, normally at least 12 consecutive months | All foreground lines and storage tanks producing the declared output | per 1 kg reference flow | Calibration certificates; signed weigh tickets; tank tables; stocktake reconciliation; rejected-lot records |
+| `cp_utilities` | all active processes | Electricity, fuels, steam/heat, water, and consumables | Meter, submeter, invoice, purchase, and operating-hour records | meter_id; start_reading; end_reading; invoice_quantity; fuel_type; steam_condition; process_assignment; allocation_key | Prefer submeters; reconcile invoices to site totals and document any engineering allocation. Directly assign metered quantities; allocate only residual shared utility use with a documented driver | kWh; MJ; kg; m3 | Continuous/shift/monthly as available | Same period as product output | All included foreground equipment | per 1 kg reference flow | Meter calibration; invoices; fuel certificates; reconciliation variance |
+| `cp_solvent_balance` | `p_solvent_extraction` | Hexane input, recovery, stock, product/waste content, and releases | Purchase, tank inventory, recovery meter, laboratory, wastewater, waste, and monitoring records | opening_stock; purchases; closing_stock; recovered_reused; product_residual; wastewater_loss; waste_loss; monitored_air_release; transfers | Perform one closed solvent balance over the reporting period and investigate unexplained imbalance. Apply `calc_hexane_balance`; do not count recovered internal solvent as new external input | kg | Daily/shift records aggregated monthly and annually | Same period as solvent-route oil output | Entire solvent handling, extraction, recovery, storage, and vent system | per 1 kg reference flow | Tank calibration; purchase invoices; laboratory methods; monitoring reports; signed waste manifests |
+| `cp_waste_emissions` | all active processes | Waste, wastewater, particulate, VOC, and other releases | Weigh tickets, manifests, discharge meters, stack/fugitive monitoring, and documented emission calculations | material_or_substance; quantity; compartment; particle_size; treatment; control_device; method; uncertainty | Record by physical identity and receiving compartment; retain calculation parameters and control status. Sum measured values; use documented site calculations only for unmeasured periods | kg; m3 | Per dispatch or monitoring campaign; aggregate to reporting period | Representative of normal and abnormal operating conditions | All foreground emission points and waste routes | per 1 kg reference flow | Laboratory accreditation; method reference; monitoring calibration; manifests; control-device logs |
 | `cp_route_quality` | `p_receiving_preparation`; extraction processes | Feedstock condition, extraction route, oil/cake quality, and operating state | Receiving inspection, laboratory, batch sheet, and control-system records | botanical_identity; in_shell_or_shelled; moisture; mould_or_aflatoxin_control; press_type; press_passes; conditioning_time; conditioning_temperature; solvent_identity; meal_desolventized; oil_solids; intended_grade | Sample representative lots and record route settings for each campaign | %, °C, min, categorical | Each lot/campaign with periodic laboratory tests | Same period as inventory | All feedstock lots and active extraction routes | Report distribution and production-weighted average where meaningful; do not replace records with benchmark values | Sampling plan; laboratory method; certificates of analysis; control-system logs |
 
 ### Calculation Rules
@@ -504,6 +542,7 @@ Record foots, sediment, spent filter media, and off-spec oil sent to treatment, 
 | `calc_material_balance` | Each active process and whole foreground system | imbalance = total mass inputs - total mass outputs - documented releases - closing-stock increase + opening-stock increase; report absolute and percentage imbalance | Wet-mass records on consistent moisture basis; releases; stock changes | Mass-balance result and unexplained difference |  |
 | `calc_hexane_balance` | Solvent route | net external hexane input = purchases + opening stock - closing stock - documented net transfers; reconcile this with air, wastewater, waste, and product/meal residual solvent | Solvent purchase, stock, recovery, product/waste content, and monitoring records | Net hexane input and compartment-specific releases per kg crude oil | `us-epa-ap42-9-11-1-1995` |
 | `calc_allocation_factors` | Shared extraction burdens | factor_i = economic value_i / sum of economic values of all beneficial co-products; also calculate dry-mass and gross-energy sensitivity factors when data allow | Co-product quantities, moisture, prices, averaging period, gross energy | Allocation factors and sensitivity cases | `fao-leap-animal-feeds-2016` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

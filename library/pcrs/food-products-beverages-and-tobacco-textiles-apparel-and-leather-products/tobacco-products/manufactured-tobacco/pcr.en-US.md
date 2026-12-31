@@ -37,11 +37,11 @@ Classification shall be checked against the product composition, form and intend
 | How much | 1 kg net product, excluding transport packaging and separately reported sales packaging |
 | How well | Meets the applicable product specification; route, moisture content, tobacco/substitute composition and package configuration declared |
 | How long or cycle | One representative production period; normally at least 12 consecutive months or a justified complete campaign |
-| reference_flow_link | Tiangong flow `0b1039e5-6251-4030-a2fd-707a1f32f365`, version `01.01.000`, state `100` |
+| reference_flow_link | `packing_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | `1` |
+| Reference amount | 1 |
 | Reference product flow | Manufactured tobacco (`0b1039e5-6251-4030-a2fd-707a1f32f365`) |
 | Reference flow property | Mass (`93a60a56-a3c8-11da-a746-0800200b9a66`) |
 | Reference unit group | Units of mass (`93a60a57-a4c8-11da-a746-0800200c9a66`) |
@@ -49,6 +49,8 @@ Classification shall be checked against the product composition, form and intend
 | Required qualifiers | CPC 25091 classification; route; net moisture basis and measured moisture content; tobacco and substitute composition; saleable form; included packaging; reporting period; site and geography |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Tiangong flow `0b1039e5-6251-4030-a2fd-707a1f32f365`, version `01.01.000`, state `100`
 
 ## 4. Measurement and Unit Rules
 
@@ -113,7 +115,7 @@ Received cured leaf is weighed by lot and linked to its supplier dataset. This c
 - Amount rule: Foreground weighbridge, scale and stock-change record by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_materials`
@@ -128,7 +130,7 @@ Separately weigh stems intentionally received for reconstituted or other routes.
 - Amount rule: Foreground lot receipt plus inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_materials`
@@ -143,7 +145,7 @@ Separately weigh fines intentionally received for reconstituted or extract route
 - Amount rule: Foreground lot receipt plus inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_materials`
@@ -162,7 +164,7 @@ Foreign matter removed during receiving inspection is weighed as a distinct wast
 - Amount rule: Foreground container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_waste`
@@ -183,7 +185,7 @@ Meter water directly used for conditioning, extraction, formulation, washing int
 - Amount rule: Foreground meter or batch addition record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_water`
@@ -198,7 +200,7 @@ Steam imported to conditioning, drying, extraction or concentration is recorded 
 - Amount rule: Foreground steam meter or engineering balance with pressure and quality
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_steam`
@@ -213,7 +215,7 @@ Purchased hot-water heat is included only where it crosses the foreground bounda
 - Amount rule: Foreground heat meter or mass-flow and temperature balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_heat`
@@ -228,7 +230,7 @@ Electricity for conveyors, cutting, grinding, pressing, extraction, refining, sh
 - Amount rule: Foreground submeter by reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_electricity`
@@ -243,7 +245,7 @@ Glycerol is recorded when used in water-pipe tobacco or another declared formula
 - Amount rule: Foreground formulation issue less returned inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_ingredients`
@@ -258,7 +260,7 @@ Molasses is recorded separately when used in the declared formulation.
 - Amount rule: Foreground formulation issue less returned inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_ingredients`
@@ -273,7 +275,7 @@ Sucrose is recorded separately from molasses and other ingredients when used.
 - Amount rule: Foreground formulation issue less returned inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_ingredients`
@@ -288,7 +290,7 @@ Purchased or internally transferred tobacco extract reapplied to sheet or used i
 - Amount rule: Foreground batch addition and internal-transfer record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_ingredients`
@@ -303,7 +305,7 @@ Ammonia added to a cooling system serving the route is recorded by purchase and 
 - Amount rule: Purchases plus opening stock minus closing stock and documented recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_refrigerants`
@@ -318,7 +320,7 @@ R-134a added to a cooling system serving the route is recorded separately from a
 - Amount rule: Purchases plus opening stock minus closing stock and documented recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_refrigerants`
@@ -337,7 +339,7 @@ The route-specific intermediate leaving conversion is weighed before optional ex
 - Amount rule: Foreground transfer scale with declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_outputs`
@@ -354,7 +356,7 @@ Weigh rejected leaf that is not internally reused. Do not combine it with stems,
 - Amount rule: Foreground container scale by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_waste`
@@ -369,7 +371,7 @@ Weigh unusable stems separately after subtracting documented internal transfer t
 - Amount rule: Foreground container scale by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_waste`
@@ -384,7 +386,7 @@ Weigh unusable fines separately after subtracting documented internal transfer t
 - Amount rule: Foreground container scale by treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_waste`
@@ -399,7 +401,7 @@ Weigh tobacco dust retained by filters or collectors. This flow excludes tobacco
 - Amount rule: Foreground collector or waste-container scale by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_waste`
@@ -414,7 +416,7 @@ Combine only hydraulically connected wastewater that shares treatment and compos
 - Amount rule: Foreground discharge meter with sampling point and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_wastewater`
@@ -431,7 +433,7 @@ Measure tobacco particulate released after controls; captured dust is a solid wa
 - Amount rule: Stack test or exhaust flow times measured concentration, net of capture
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_air`
@@ -446,7 +448,7 @@ Report ammonia refrigerant loss to air separately where an ammonia system serves
 - Amount rule: Refrigerant mass balance reconciled with event logs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_refrigerants`
@@ -461,7 +463,7 @@ Report R-134a refrigerant loss to air separately where an R-134a system serves t
 - Amount rule: Refrigerant mass balance reconciled with event logs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conversion_refrigerants`
@@ -482,7 +484,7 @@ Weigh the cut and conditioned tobacco transferred into expansion without duplica
 - Amount rule: Foreground transfer scale with moisture measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expansion_materials`
@@ -497,7 +499,7 @@ Record fresh liquid carbon dioxide delivered to the expansion vessel, net of mea
 - Amount rule: Foreground tank level or delivery mass balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expansion_materials`
@@ -512,7 +514,7 @@ Record expansion pumps, controls and directly associated rapid-heating equipment
 - Amount rule: Foreground submeter or equipment-hour allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expansion_energy`
@@ -531,7 +533,7 @@ Weigh expanded tobacco leaving the vessel after stabilization and moisture measu
 - Amount rule: Foreground transfer scale with declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expansion_outputs`
@@ -548,7 +550,7 @@ Report purchased carbon dioxide released during expansion separately from combus
 - Amount rule: Liquid carbon-dioxide input minus measured recovery and stock change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_expansion_outputs`
@@ -569,7 +571,7 @@ Weigh the accepted bulk product transferred to final conditioning and packing.
 - Amount rule: Foreground transfer scale with moisture measurement
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_product`
@@ -584,7 +586,7 @@ Record the mass of paper pouches incorporated in saleable units; omit with a dec
 - Amount rule: Foreground bill of materials reconciled to issue and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_components`
@@ -599,7 +601,7 @@ Record aluminium tins separately from paper, glass and plastic components.
 - Amount rule: Foreground bill of materials reconciled to issue and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_components`
@@ -614,7 +616,7 @@ Record glass jars separately when used.
 - Amount rule: Foreground bill of materials reconciled to issue and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_components`
@@ -629,7 +631,7 @@ Record paperboard boxes separately from paper pouches.
 - Amount rule: Foreground bill of materials reconciled to issue and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_components`
@@ -644,7 +646,7 @@ Record low-density polyethylene film separately from all fibre, metal and glass 
 - Amount rule: Foreground bill of materials reconciled to issue and scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_components`
@@ -659,7 +661,7 @@ Record electricity for final conditioning, filling, sealing, labelling and case 
 - Amount rule: Foreground submeter or equipment-hour allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_electricity`
@@ -673,12 +675,14 @@ Record electricity for final conditioning, filling, sealing, labelling and case 
 
 This is the sole reference exchange. The Tiangong state-100 product flow is normalized to one kilogram of net conforming product; packaging remains in separate input cards.
 
+Output measurement — Exactly 1 kg net conforming product by reference-flow definition.
+
 - Selected flow: Manufactured tobacco (`0b1039e5-6251-4030-a2fd-707a1f32f365`)
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net conforming product by reference-flow definition
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: Reference product identity
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -695,7 +699,7 @@ Weigh rejected paper pouches separately from paperboard boxes and all other pack
 - Amount rule: Foreground scrap container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -710,7 +714,7 @@ Weigh rejected paperboard boxes separately from paper pouches and all other pack
 - Amount rule: Foreground scrap container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -725,7 +729,7 @@ Weigh aluminium packaging scrap separately.
 - Amount rule: Foreground scrap container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -740,7 +744,7 @@ Weigh glass packaging scrap separately.
 - Amount rule: Foreground scrap container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -755,7 +759,7 @@ Weigh low-density polyethylene packaging scrap separately from other polymers.
 - Amount rule: Foreground scrap container weight by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -770,7 +774,7 @@ Report rejected product sent outside the foreground as waste. Internally reworke
 - Amount rule: Foreground reject scale minus documented internal rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net manufactured tobacco
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Product output (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_waste`
@@ -786,13 +790,15 @@ Report rejected product sent outside the foreground as waste. Internally reworke
 
 Record natural gas delivered to the boiler separately from diesel and other fuels.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Foreground fuel meter using documented net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_inputs`
 - Sources: `who-tobacco-environment-2017`
@@ -801,13 +807,15 @@ Record natural gas delivered to the boiler separately from diesel and other fuel
 
 Record diesel used in the steam boiler or start-up burner separately from natural gas.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: Foreground tank issue using documented net calorific value
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_inputs`
 - Sources: `who-tobacco-environment-2017`
@@ -816,13 +824,15 @@ Record diesel used in the steam boiler or start-up burner separately from natura
 
 Record make-up and returned condensate separately in raw records; this exchange is net feedwater entering steam generation.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Boiler feedwater
 - Flow property / unit: Volume / m3
 - Amount rule: Foreground feedwater meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_inputs`
 - Sources:
@@ -831,13 +841,15 @@ Record make-up and returned condensate separately in raw records; this exchange 
 
 Record electricity for boiler pumps, fans and controls.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Foreground submeter or equipment-hour allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_inputs`
 - Sources:
@@ -850,13 +862,15 @@ Record electricity for boiler pumps, fans and controls.
 
 Measure steam transferred to tobacco conversion at the delivery boundary.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Steam
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground steam meter with pressure and quality
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_outputs`
 - Sources:
@@ -867,13 +881,15 @@ Measure steam transferred to tobacco conversion at the delivery boundary.
 
 Measure blowdown discharged from the boiler system separately from tobacco-bearing wastewater.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Boiler blowdown wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Foreground blowdown meter or verified water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_outputs`
 - Sources: `us-epa-tobacco-processing-2006`
@@ -884,13 +900,15 @@ Measure blowdown discharged from the boiler system separately from tobacco-beari
 
 Quantify fossil carbon dioxide from the separately recorded boiler fuels.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack measurement or fuel-specific carbon balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_air`
 - Sources:
@@ -899,13 +917,15 @@ Quantify fossil carbon dioxide from the separately recorded boiler fuels.
 
 Quantify nitrogen oxides after installed controls.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Nitrogen oxides, expressed as nitrogen dioxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack test, continuous monitor or documented fuel-specific factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_air`
 - Sources:
@@ -914,13 +934,15 @@ Quantify nitrogen oxides after installed controls.
 
 Quantify particulate matter with aerodynamic diameter at or below 2.5 micrometres after installed controls. Any coarser fraction requires a separate atomic row.
 
+Source basis — Per kg steam delivered.
+
 - Selected flow: Particulate matter, <=2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Stack test or documented fuel-specific factor
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per kg steam delivered
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_boiler_air`
 - Sources:
@@ -935,13 +957,15 @@ Quantify particulate matter with aerodynamic diameter at or below 2.5 micrometre
 
 Measure tobacco-bearing wastewater entering on-site treatment at a defined sampling point.
 
+Source basis — Per m3 wastewater treated.
+
 - Selected flow: Tobacco-bearing process wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Foreground influent meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_inputs`
 - Sources: `us-epa-tobacco-processing-2006`
@@ -952,13 +976,15 @@ Measure tobacco-bearing wastewater entering on-site treatment at a defined sampl
 
 Record electricity used by equalization, biological treatment, clarification, sludge handling and related pumps.
 
+Source basis — Per m3 wastewater treated.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Foreground submeter or equipment-hour allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_inputs`
 - Sources: `us-epa-tobacco-processing-2006`
@@ -971,13 +997,15 @@ Record electricity used by equalization, biological treatment, clarification, sl
 
 Measure final effluent volume and retain pollutant-specific analytical results; do not substitute influent volume without a water balance.
 
+Source basis — Per m3 wastewater treated.
+
 - Selected flow: Treated wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Foreground effluent meter and sampling record
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_outputs`
 - Sources: `us-epa-tobacco-processing-2006`
@@ -986,13 +1014,15 @@ Measure final effluent volume and retain pollutant-specific analytical results; 
 
 Weigh sludge on the declared wet or dry basis and record treatment destination.
 
+Source basis — Per m3 wastewater treated.
+
 - Selected flow: Wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Foreground scale or container volume with measured solids content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per m3 wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_outputs`
 - Sources: `us-epa-tobacco-processing-2006`
@@ -1013,30 +1043,30 @@ Weigh sludge on the declared wet or dry basis and record treatment destination.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receiving_materials` | `receiving_storage` | input product flows | weighment | flow name, supplier, lot, gross, tare, net, moisture, stock change | calibrated scale plus inventory reconciliation | kg | each lot; monthly reconciliation | representative year or full campaign | all receiving points | sum each atomic flow; convert moisture only after retaining raw mass | calibration, lot records, stock reconciliation |
-| `cp_receiving_waste` | `receiving_storage` | output waste | weighment | waste name, container tare, gross, destination | calibrated container scale | kg | each shipment | same period as production | receiving area | sum by atomic waste and destination | tickets, calibration, destination records |
-| `cp_conversion_water` | `tobacco_conversion` | input water | meter/batch | meter start/end, batch additions, purpose | calibrated meter and batch record | m3 | daily or each batch | same period as production | all conversion water points | sum direct use; keep sanitation water in wastewater raw records | meter calibration, batch sheets |
-| `cp_conversion_steam` | `tobacco_conversion` | input steam | meter | mass, pressure, temperature, quality | steam meter or verified engineering balance | kg | hourly/daily | same period as production | conversion delivery boundary | sum delivered steam only | meter calibration, balance |
-| `cp_conversion_heat` | `tobacco_conversion` | input purchased hot water | meter | mass flow, inlet/outlet temperature, time | heat meter | MJ | hourly/daily | same period as production | conversion delivery boundary | integrate delivered energy; no steam aggregation | calibration and heat balance |
-| `cp_conversion_electricity` | `tobacco_conversion` | input electricity | meter | meter start/end, downtime, line output | revenue-grade submeter | kWh | daily/monthly | same period as production | conversion equipment | sum metered use; shared loads follow Section 7 | meter certificate and production log |
-| `cp_conversion_ingredients` | `tobacco_conversion` | ingredient inputs | formulation | ingredient identity, lot, issue, return, stock change | batch issue and inventory balance | kg | each batch | same period as production | formulation and reapplication points | sum each chemical or extract separately | recipe, issue tickets, inventory reconciliation |
-| `cp_conversion_refrigerants` | `tobacco_conversion` | refrigerant inputs and emissions | mass balance | refrigerant identity, purchases, stocks, recovery, charge, event losses | annual refrigerant balance and leak log | kg | each event; annual close | same period as production | systems serving foreground | calculate each refrigerant separately; allocate shared systems by measured cooling duty | invoices, service logs, inventory, allocation record |
-| `cp_conversion_outputs` | `tobacco_conversion` | product output | transfer weighment | mass, moisture, route, batch | calibrated transfer scale and moisture test | kg | each batch | same period as production | conversion exit | sum as-received and retain dry-matter conversion | calibration and laboratory results |
-| `cp_conversion_waste` | `tobacco_conversion` | solid waste | weighment | atomic waste, mass, moisture, destination, internal recovery | container scale and disposition log | kg | each container | same period as production | conversion areas | subtract documented internal transfers; sum by destination | tickets and reconciliation |
-| `cp_conversion_wastewater` | `tobacco_conversion` | wastewater output | meter/sample | stream, volume, sampling point, destination, pollutant results | flow meter and representative sampling | m3 | continuous/daily; sampling per permit or study | same period as production | each hydraulic discharge | retain component streams; aggregate only shared treatment streams | calibration, laboratory reports, water balance |
-| `cp_conversion_air` | `tobacco_conversion` | air emission | measurement | source, flow, concentration, control state, hours | stack test or continuous measurement | kg | representative operating tests | representative operating states | all route exhausts | sum named pollutant after controls | test report and control log |
-| `cp_expansion_materials` | `expanded_tobacco` | material inputs | meter/weighment | tobacco mass/moisture, CO2 delivery, recovery, stocks | calibrated scales and tank balance | kg | each batch/delivery | same period as expansion | expansion unit | keep tobacco and CO2 separate | calibration, tank and batch logs |
-| `cp_expansion_energy` | `expanded_tobacco` | electricity input | meter | meter start/end, equipment hours | submeter | kWh | daily/batch | same period as expansion | expansion unit | sum only expansion load | calibration and operating log |
-| `cp_expansion_outputs` | `expanded_tobacco` | product and CO2 emission | mass balance | expanded mass/moisture, CO2 input, recovery, stocks | scale plus CO2 mass balance | kg | each batch; monthly close | same period as expansion | expansion unit | report product and released CO2 separately | calibration and reconciled balance |
-| `cp_packing_product` | `packing` | bulk product input | transfer weighment | mass, moisture, lot | calibrated scale | kg | each lot | same period as packing | packing entry | sum by product route and moisture basis | calibration and lab results |
-| `cp_packing_components` | `packing` | packaging inputs | bill of materials | component identity, unit mass, issued count, returns, scrap | BOM plus issue and count reconciliation | kg | each batch; monthly close | same period as packing | all packing lines | calculate each material component separately | approved BOM, unit-mass checks, inventory reconciliation |
-| `cp_packing_electricity` | `packing` | electricity input | meter | meter start/end, line output, downtime | submeter or documented equipment-hour allocation | kWh | daily/monthly | same period as packing | packing lines | sum packing load only | calibration and allocation workbook |
-| `cp_packing_waste` | `packing` | waste outputs | weighment | waste identity, mass, destination, rework | calibrated container scale | kg | each container | same period as packing | packing lines | keep paper, aluminium, glass, LDPE and off-spec tobacco separate | tickets and mass reconciliation |
-| `cp_boiler_inputs` | `onsite_steam_generation` | fuel, feedwater, electricity | meter/inventory | fuel quantity and NCV, feedwater, electricity, stocks | calibrated meters and tank balance | MJ, m3, kWh | daily/monthly | same period as steam use | boilers serving foreground | each fuel separate; allocate shared boiler by metered delivered steam | calibration, invoices, NCV certificate |
-| `cp_boiler_outputs` | `onsite_steam_generation` | steam and blowdown | meter | steam mass/quality, blowdown volume | steam and water meters | kg, m3 | daily | same period as steam use | delivery and discharge points | reconcile feedwater, steam, condensate and blowdown | calibration and water balance |
-| `cp_boiler_air` | `onsite_steam_generation` | air emissions | measurement/calculation | pollutant, stack flow, concentration, fuel, carbon/NCV, control state | stack monitoring or documented fuel calculation | kg | representative test plus period calculation | same period as steam use | boilers serving foreground | each pollutant separately; allocate by delivered steam | test report, factor source, calculation workbook |
-| `cp_treatment_inputs` | `onsite_wastewater_treatment` | influent and electricity | meter/sample | influent volume/quality, electricity, treatment state | flow meter, sample and submeter | m3, kWh | continuous/daily | same period as discharge | treatment plant serving foreground | allocate shared treatment using measured pollutant load where causal, otherwise flow with disclosure | calibration, laboratory and operating log |
-| `cp_treatment_outputs` | `onsite_wastewater_treatment` | effluent and sludge | meter/sample/weighment | effluent volume/quality, sludge wet mass, solids, destination | meter, laboratory sampling and scale | m3, kg | continuous/daily; each sludge shipment | same period as discharge | final effluent and sludge boundary | retain pollutant results and dry/wet basis; sum sludge by destination | laboratory reports, tickets, water and solids balance |
+| `cp_receiving_materials` | `receiving_storage` | input product flows | weighment | flow name, supplier, lot, gross, tare, net, moisture, stock change | calibrated scale plus inventory reconciliation. sum each atomic flow; convert moisture only after retaining raw mass | kg | each lot; monthly reconciliation | representative year or full campaign | all receiving points | per 1 kg reference flow | calibration, lot records, stock reconciliation |
+| `cp_receiving_waste` | `receiving_storage` | output waste | weighment | waste name, container tare, gross, destination | calibrated container scale. sum by atomic waste and destination | kg | each shipment | same period as production | receiving area | per 1 kg reference flow | tickets, calibration, destination records |
+| `cp_conversion_water` | `tobacco_conversion` | input water | meter/batch | meter start/end, batch additions, purpose | calibrated meter and batch record. sum direct use; keep sanitation water in wastewater raw records | m3 | daily or each batch | same period as production | all conversion water points | per 1 kg reference flow | meter calibration, batch sheets |
+| `cp_conversion_steam` | `tobacco_conversion` | input steam | meter | mass, pressure, temperature, quality | steam meter or verified engineering balance. sum delivered steam only | kg | hourly/daily | same period as production | conversion delivery boundary | per 1 kg reference flow | meter calibration, balance |
+| `cp_conversion_heat` | `tobacco_conversion` | input purchased hot water | meter | mass flow, inlet/outlet temperature, time | heat meter. integrate delivered energy; no steam aggregation | MJ | hourly/daily | same period as production | conversion delivery boundary | per 1 kg reference flow | calibration and heat balance |
+| `cp_conversion_electricity` | `tobacco_conversion` | input electricity | meter | meter start/end, downtime, line output | revenue-grade submeter. sum metered use; shared loads follow Section 7 | kWh | daily/monthly | same period as production | conversion equipment | per 1 kg reference flow | meter certificate and production log |
+| `cp_conversion_ingredients` | `tobacco_conversion` | ingredient inputs | formulation | ingredient identity, lot, issue, return, stock change | batch issue and inventory balance. sum each chemical or extract separately | kg | each batch | same period as production | formulation and reapplication points | per 1 kg reference flow | recipe, issue tickets, inventory reconciliation |
+| `cp_conversion_refrigerants` | `tobacco_conversion` | refrigerant inputs and emissions | mass balance | refrigerant identity, purchases, stocks, recovery, charge, event losses | annual refrigerant balance and leak log. calculate each refrigerant separately; allocate shared systems by measured cooling duty | kg | each event; annual close | same period as production | systems serving foreground | per 1 kg reference flow | invoices, service logs, inventory, allocation record |
+| `cp_conversion_outputs` | `tobacco_conversion` | product output | transfer weighment | mass, moisture, route, batch | calibrated transfer scale and moisture test. sum as-received and retain dry-matter conversion | kg | each batch | same period as production | conversion exit | per 1 kg reference flow | calibration and laboratory results |
+| `cp_conversion_waste` | `tobacco_conversion` | solid waste | weighment | atomic waste, mass, moisture, destination, internal recovery | container scale and disposition log. subtract documented internal transfers; sum by destination | kg | each container | same period as production | conversion areas | per 1 kg reference flow | tickets and reconciliation |
+| `cp_conversion_wastewater` | `tobacco_conversion` | wastewater output | meter/sample | stream, volume, sampling point, destination, pollutant results | flow meter and representative sampling. retain component streams; aggregate only shared treatment streams | m3 | continuous/daily; sampling per permit or study | same period as production | each hydraulic discharge | per 1 kg reference flow | calibration, laboratory reports, water balance |
+| `cp_conversion_air` | `tobacco_conversion` | air emission | measurement | source, flow, concentration, control state, hours | stack test or continuous measurement. sum named pollutant after controls | kg | representative operating tests | representative operating states | all route exhausts | per 1 kg reference flow | test report and control log |
+| `cp_expansion_materials` | `expanded_tobacco` | material inputs | meter/weighment | tobacco mass/moisture, CO2 delivery, recovery, stocks | calibrated scales and tank balance. keep tobacco and CO2 separate | kg | each batch/delivery | same period as expansion | expansion unit | per 1 kg reference flow | calibration, tank and batch logs |
+| `cp_expansion_energy` | `expanded_tobacco` | electricity input | meter | meter start/end, equipment hours | submeter. sum only expansion load | kWh | daily/batch | same period as expansion | expansion unit | per 1 kg reference flow | calibration and operating log |
+| `cp_expansion_outputs` | `expanded_tobacco` | product and CO2 emission | mass balance | expanded mass/moisture, CO2 input, recovery, stocks | scale plus CO2 mass balance. report product and released CO2 separately | kg | each batch; monthly close | same period as expansion | expansion unit | per 1 kg reference flow | calibration and reconciled balance |
+| `cp_packing_product` | `packing` | bulk product input | transfer weighment | mass, moisture, lot | calibrated scale. sum by product route and moisture basis | kg | each lot | same period as packing | packing entry | per 1 kg reference flow | calibration and lab results |
+| `cp_packing_components` | `packing` | packaging inputs | bill of materials | component identity, unit mass, issued count, returns, scrap | BOM plus issue and count reconciliation. calculate each material component separately | kg | each batch; monthly close | same period as packing | all packing lines | per 1 kg reference flow | approved BOM, unit-mass checks, inventory reconciliation |
+| `cp_packing_electricity` | `packing` | electricity input | meter | meter start/end, line output, downtime | submeter or documented equipment-hour allocation. sum packing load only | kWh | daily/monthly | same period as packing | packing lines | per 1 kg reference flow | calibration and allocation workbook |
+| `cp_packing_waste` | `packing` | waste outputs | weighment | waste identity, mass, destination, rework | calibrated container scale. keep paper, aluminium, glass, LDPE and off-spec tobacco separate | kg | each container | same period as packing | packing lines | per 1 kg reference flow | tickets and mass reconciliation |
+| `cp_boiler_inputs` | `onsite_steam_generation` | fuel, feedwater, electricity | meter/inventory | fuel quantity and NCV, feedwater, electricity, stocks | calibrated meters and tank balance. each fuel separate; allocate shared boiler by metered delivered steam | MJ, m3, kWh | daily/monthly | same period as steam use | boilers serving foreground | per 1 kg reference flow | calibration, invoices, NCV certificate |
+| `cp_boiler_outputs` | `onsite_steam_generation` | steam and blowdown | meter | steam mass/quality, blowdown volume | steam and water meters. reconcile feedwater, steam, condensate and blowdown | kg, m3 | daily | same period as steam use | delivery and discharge points | per 1 kg reference flow | calibration and water balance |
+| `cp_boiler_air` | `onsite_steam_generation` | air emissions | measurement/calculation | pollutant, stack flow, concentration, fuel, carbon/NCV, control state | stack monitoring or documented fuel calculation. each pollutant separately; allocate by delivered steam | kg | representative test plus period calculation | same period as steam use | boilers serving foreground | per 1 kg reference flow | test report, factor source, calculation workbook |
+| `cp_treatment_inputs` | `onsite_wastewater_treatment` | influent and electricity | meter/sample | influent volume/quality, electricity, treatment state | flow meter, sample and submeter. allocate shared treatment using measured pollutant load where causal, otherwise flow with disclosure | m3, kWh | continuous/daily | same period as discharge | treatment plant serving foreground | per 1 kg reference flow | calibration, laboratory and operating log |
+| `cp_treatment_outputs` | `onsite_wastewater_treatment` | effluent and sludge | meter/sample/weighment | effluent volume/quality, sludge wet mass, solids, destination | meter, laboratory sampling and scale. retain pollutant results and dry/wet basis; sum sludge by destination | m3, kg | continuous/daily; each sludge shipment | same period as discharge | final effluent and sludge boundary | per 1 kg reference flow | laboratory reports, tickets, water and solids balance |
 
 ### Calculation Rules
 
@@ -1049,6 +1079,7 @@ Weigh sludge on the declared wet or dry basis and record treatment destination.
 | `calc_refrigerant_loss` | Each refrigerant | loss = purchases + opening stock - closing stock - documented recovery - net charge increase | refrigerant records | kg substance to air |  |
 | `calc_expansion_co2_release` | CO2 expansion | release = fresh liquid CO2 input + opening stock - closing stock - documented recovery | CO2 tank and recovery records | kg CO2 to air | `us-epa-tobacco-processing-2006` |
 | `calc_steam_allocation` | Shared on-site boiler | allocated boiler exchange = total boiler exchange × metered steam to foreground / total metered steam delivered | boiler records; steam meters | allocated exchange | `eu-pef-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

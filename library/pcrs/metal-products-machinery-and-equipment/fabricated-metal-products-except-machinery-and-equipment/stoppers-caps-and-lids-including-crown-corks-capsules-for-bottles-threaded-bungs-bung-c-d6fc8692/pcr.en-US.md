@@ -37,7 +37,7 @@ The PCR excludes complete cans, drums, tanks, bottles and other containers; clos
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Stoppers, caps and lids (including crown corks), capsules for bottles, threaded bungs, bung covers, seals and other packing accessories, of base metal `24a22981-bd1e-4c1a-bd64-78df94ef256a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -97,12 +97,14 @@ This aggregated foreground process covers the site route without creating artifi
 
 Record this input only for a steel-body closure route. The selected exchange is closure-grade tinplate steel sheet as received, not generic steel, a finished can, or a collection of metals.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Closure-grade tinplate steel sheet
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier receipt mass issued to the declared production campaign, corrected for returned unused stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -112,12 +114,14 @@ Record this input only for a steel-body closure route. The selected exchange is 
 
 Record this input only when the declared closure body uses aluminium sheet exceeding 0.2 mm. Do not use this UUID for aluminium foil or composite aluminium/copper stock.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: aluminium sheet `4f197be4-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier receipt mass issued to the declared production campaign, corrected for returned unused stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -127,12 +131,14 @@ Record this input only when the declared closure body uses aluminium sheet excee
 
 Record electricity delivered to presses, conveyors, preparation, coating, printing, liner forming, curing, inspection and directly attributable auxiliaries within the boundary.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity attributable to the declared closure production campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_meters`
@@ -142,12 +148,14 @@ Record electricity delivered to presses, conveyors, preparation, coating, printi
 
 Record natural gas only when used directly for drying, coating or liner curing, thermal treatment, or emission control associated with the declared campaign.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or invoice-reconciled gas volume attributable to the declared campaign at stated reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -157,12 +165,14 @@ Record natural gas only when used directly for drying, coating or liner curing, 
 
 Record process water only when aqueous cleaning, rinsing or surface preparation is performed on site.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered make-up and rinse water crossing into the foreground process, excluding internally recirculated water counted more than once
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemicals`
@@ -172,12 +182,14 @@ Record process water only when aqueous cleaning, rinsing or surface preparation 
 
 Record sodium hydroxide only when it is consumed in an on-site alkaline cleaning bath. Report solution concentration separately from active sodium-hydroxide mass.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Active sodium-hydroxide mass from purchase, dosing and bath make-up records attributable to the campaign
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_chemicals`
@@ -187,12 +199,14 @@ Record sodium hydroxide only when it is consumed in an on-site alkaline cleaning
 
 Record the lubricating oil supplied to blanking and press-forming equipment when it crosses into the product process; exclude closed equipment oil that does not become attributable consumption during the period.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass / kg
 - Amount rule: Net lubricant make-up issued to the campaign after subtracting recovered reusable oil returned to stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -202,12 +216,14 @@ Record the lubricating oil supplied to blanking and press-forming equipment when
 
 Record one declared protective lacquer formulation when it is applied on site. The formulation, solids content, carrier, food-contact status, application method and cured coating side must be stated.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Metal-packaging protective lacquer
 - Flow property / unit: Mass / kg
 - Amount rule: Net as-supplied lacquer consumed, from opening and closing stock plus receipts minus recoverable return, with solids and volatile fractions disclosed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_ink_liner_records`
@@ -217,12 +233,14 @@ Record one declared protective lacquer formulation when it is applied on site. T
 
 Record one formulated ink applied on site for each declared print station and colour. Distinct formulations must remain separate foreground exchanges rather than an aggregated ink mixture.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Lithographic metal-decorating printing ink
 - Flow property / unit: Mass / kg
 - Amount rule: Net as-supplied ink consumed by the declared print station, with colour/formulation and volatile fraction disclosed
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_ink_liner_records`
@@ -232,12 +250,14 @@ Record one formulated ink applied on site for each declared print station and co
 
 Record polyethylene only when the site forms a polyethylene-based liner from primary resin. Grade, additives and any separately purchased components must be individually disclosed in the foreground package.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: polyethylene `f4dfd1a4-b24e-471e-bd21-04ad7a45ea52`
 - Flow property / unit: Mass / kg
 - Amount rule: Net resin issued to in-house liner forming for the declared campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_ink_liner_records`
@@ -247,12 +267,14 @@ Record polyethylene only when the site forms a polyethylene-based liner from pri
 
 Record E-PVC resin only when the site compounds a PVC plastisol liner internally. Plasticizers, stabilizers and other additives crossing the boundary must be reported as separate concrete foreground exchanges.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: polyvinylchloride resin (E-PVC) `4f19f121-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Net E-PVC resin issued to the declared in-house plastisol batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_ink_liner_records`
@@ -262,12 +284,14 @@ Record E-PVC resin only when the site compounds a PVC plastisol liner internally
 
 Record purchased PVC plastisol only when a ready-to-use sealing compound crosses the site boundary; do not also record its upstream resin and additives as on-site inputs.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: PVC plastisol sealing compound
 - Flow property / unit: Mass / kg
 - Amount rule: Net as-supplied compound consumed by the declared lining operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_ink_liner_records`
@@ -289,12 +313,14 @@ No elementary input is prescribed beyond resources represented by purchased prod
 
 This is the quantitative reference output after inspection. The exact Tiangong Chinese baseName is used in the aligned Chinese rendering.
 
+Output measurement — 1,000 kg of conforming finished closures at the factory gate.
+
 - Selected flow: Stoppers, caps and lids (including crown corks), capsules for bottles, threaded bungs, bung covers, seals and other packing accessories, of base metal `24a22981-bd1e-4c1a-bd64-78df94ef256a`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg of conforming finished closures at the factory gate
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `eu-pef-2021-2279`
@@ -305,12 +331,14 @@ This is the quantitative reference output after inspection. The exact Tiangong C
 
 Record steel skeleton, punched web, trim and rejected steel closure bodies as one ferrous scrap stream only when the steel route applies; do not mix aluminium or contaminated hazardous wastes into it.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: steel scrap `409ba088-e428-4cdf-a688-b5b4f074068d`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed ferrous production scrap leaving the foreground process, net of verified internal same-quality reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste_mass`
@@ -320,12 +348,14 @@ Record steel skeleton, punched web, trim and rejected steel closure bodies as on
 
 Record aluminium skeleton, punched web, trim and rejected aluminium closure bodies as a separate scrap stream only when the aluminium route applies.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Aluminium Scrap `96c5f842-ea53-419b-b1cd-c02c479efb45`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed aluminium production scrap leaving the foreground process, net of verified internal same-quality reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste_mass`
@@ -335,12 +365,14 @@ Record aluminium skeleton, punched web, trim and rejected aluminium closure bodi
 
 Record cleaning and rinse wastewater when it leaves the foreground process for on-site or off-site treatment. State the aqueous-cleaning origin, contaminants, measurement point and treatment destination.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wastewater mass at the transfer point, excluding recirculated water counted earlier in the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste_mass`
@@ -350,12 +382,14 @@ Record cleaning and rinse wastewater when it leaves the foreground process for o
 
 Record spent oil removed from blanking or forming equipment when it leaves for recovery or disposal. Do not combine coolant, solvent or aqueous bath waste with this row.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Waste oil `2a68e97a-21fe-43f7-a86e-3e39b653e10a`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent oil transferred from the declared process during the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_waste_mass`
@@ -367,12 +401,14 @@ Record spent oil removed from blanking or forming equipment when it leaves for r
 
 Record only direct fossil CO2 from natural gas burned inside the foreground boundary. Upstream grid or fuel-supply emissions remain in background datasets.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or calculation from metered natural gas using documented supplier composition, reference conditions, oxidation and carbon factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -382,12 +418,14 @@ Record only direct fossil CO2 from natural gas burned inside the foreground boun
 
 Record this single chemical-mixture exchange only when the declared coating, ink or cleaning formulation contains commercial mixed-isomer xylene and site records quantify that mixture released after capture and control. Do not substitute an individual p-xylene flow for a mixed-isomer result.
 
+Source basis — per 1,000 kg conforming finished closures.
+
 - Selected flow: Xylene (mixed isomers) to air, unspecified
 - Flow property / unit: Mass / kg
 - Amount rule: Stack and fugitive mixed-isomer xylene release measured directly or calculated by a documented solvent mass balance after capture, destruction and recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming finished closures
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -403,17 +441,19 @@ Record this single chemical-mixture exchange only when the declared coating, ink
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `closure_manufacturing` | metal stock and forming lubricant inputs | purchase receipts, stock issues and returns | material identity; supplier; batch; substrate/grade; thickness; coating state; opening stock; receipts; issued mass; returned mass; closing stock | Reconcile ERP/warehouse records to production campaign and physical inventory | kg | Per receipt and campaign; aggregate monthly | At least 12 consecutive representative months or full campaign for seasonal/custom production | All facilities and lines represented by the dataset | Net consumed mass = opening stock + receipts − closing stock − verified return; allocate shared consumption under section 7 | Supplier specification, weighbridge/scale calibration, stock reconciliation and exception log |
-| `cp_energy_meters` | `closure_manufacturing` | purchased electricity | interval or submeter readings | meter id; start/end reading; multiplier; kWh; line state; downtime; production mass; grid/voltage | Read calibrated meters and reconcile with invoice totals | kWh and MJ | At least monthly; campaign submetering preferred | Same representative period as product output | All included presses and finishing auxiliaries | Subtract documented non-production loads; convert kWh to MJ; normalize to conforming output | Meter calibration, invoice reconciliation and allocation worksheet |
-| `cp_fuel_records` | `closure_manufacturing` | direct natural gas | meter and invoice records | meter id; gas volume; pressure; temperature; wet/dry basis; net calorific value; production mass | Reconcile site meter to supplier invoice and attributable equipment runtime | m3 and MJ | At least monthly | Same representative period as product output | All included direct-fired equipment and controls | Correct to stated reference conditions and normalize to conforming output | Meter calibration, invoice and supplier gas specification |
-| `cp_water_and_chemicals` | `closure_manufacturing` | process water and sodium hydroxide | water meter, dosing and bath records | water meter readings; bath volume; make-up volume; sodium-hydroxide product mass; concentration; purge; recirculation; production mass | Meter make-up/rinse water and reconcile chemical dosing to inventory | kg | Per bath make-up and at least monthly | Same representative period as product output | All included cleaning and rinse stages | Count boundary-crossing make-up once; calculate active NaOH mass from product mass and concentration | Meter calibration, concentration test, dosing record and bath log |
-| `cp_coating_ink_liner_records` | `closure_manufacturing` | coating, ink and liner materials | batch sheet and stock balance | formulation id; colour; solids; volatile fraction; opening/closing stock; receipts; returns; applied mass; recovered mass; product mass | Reconcile batch and warehouse records for each concrete formulation | kg | Per batch; aggregate by declared product | Same representative period as product output | Each included coating, printing and lining station | Calculate net as-supplied consumption separately for each formulation; prevent double counting of purchased compound and its upstream ingredients | Supplier SDS/specification, batch record, scale calibration and stock reconciliation |
-| `cp_product_and_waste_mass` | `closure_manufacturing` | conforming product, metal scrap, wastewater and waste oil | production, quality, weighbridge and waste-transfer records | gross/net product mass; piece count; sample mass; rejects; scrap composition; wastewater mass; waste-oil mass; destination; transfer date | Weigh outputs at defined transfer points and reconcile with production records | kg | Per batch or transfer; aggregate monthly | Same representative period as inputs | All included lines and output destinations | Normalize each output to 1,000 kg conforming product; retain separate steel, aluminium, wastewater and oil streams | Scale calibration, quality release, waste manifest and mass-balance reconciliation |
-| `cp_direct_air_emissions` | `closure_manufacturing` | direct fossil CO2 and mixed-isomer xylene | stack test, continuous monitor, solvent balance and fuel calculation | pollutant; emission point; measured concentration/flow; test period; formulation xylene content; capture/destruction/recovery; gas composition; oxidation factor; production mass | Use direct measurement where representative; otherwise documented fuel or solvent mass balance | kg | Per compliance test and monthly balance; update after material/control change | Representative operating period aligned with product output | All stacks and fugitive sources attributable to included operations | Sum controlled stack and fugitive releases without upstream electricity/fuel emissions; normalize to product mass | Laboratory accreditation, test method, control-efficiency evidence, supplier composition and calculation audit |
+| `cp_material_receipts` | `closure_manufacturing` | metal stock and forming lubricant inputs | purchase receipts, stock issues and returns | material identity; supplier; batch; substrate/grade; thickness; coating state; opening stock; receipts; issued mass; returned mass; closing stock | Reconcile ERP/warehouse records to production campaign and physical inventory. Net consumed mass = opening stock + receipts − closing stock − verified return; allocate shared consumption under section 7 | kg | Per receipt and campaign; aggregate monthly | At least 12 consecutive representative months or full campaign for seasonal/custom production | All facilities and lines represented by the dataset | per 1000 kg reference flow | Supplier specification, weighbridge/scale calibration, stock reconciliation and exception log |
+| `cp_energy_meters` | `closure_manufacturing` | purchased electricity | interval or submeter readings | meter id; start/end reading; multiplier; kWh; line state; downtime; production mass; grid/voltage | Read calibrated meters and reconcile with invoice totals. Subtract documented non-production loads; convert kWh to MJ; normalize to conforming output | kWh and MJ | At least monthly; campaign submetering preferred | Same representative period as product output | All included presses and finishing auxiliaries | per 1000 kg reference flow | Meter calibration, invoice reconciliation and allocation worksheet |
+| `cp_fuel_records` | `closure_manufacturing` | direct natural gas | meter and invoice records | meter id; gas volume; pressure; temperature; wet/dry basis; net calorific value; production mass | Reconcile site meter to supplier invoice and attributable equipment runtime. Correct to stated reference conditions and normalize to conforming output | m3 and MJ | At least monthly | Same representative period as product output | All included direct-fired equipment and controls | per 1000 kg reference flow | Meter calibration, invoice and supplier gas specification |
+| `cp_water_and_chemicals` | `closure_manufacturing` | process water and sodium hydroxide | water meter, dosing and bath records | water meter readings; bath volume; make-up volume; sodium-hydroxide product mass; concentration; purge; recirculation; production mass | Meter make-up/rinse water and reconcile chemical dosing to inventory. Count boundary-crossing make-up once; calculate active NaOH mass from product mass and concentration | kg | Per bath make-up and at least monthly | Same representative period as product output | All included cleaning and rinse stages | per 1000 kg reference flow | Meter calibration, concentration test, dosing record and bath log |
+| `cp_coating_ink_liner_records` | `closure_manufacturing` | coating, ink and liner materials | batch sheet and stock balance | formulation id; colour; solids; volatile fraction; opening/closing stock; receipts; returns; applied mass; recovered mass; product mass | Reconcile batch and warehouse records for each concrete formulation. Calculate net as-supplied consumption separately for each formulation; prevent double counting of purchased compound and its upstream ingredients | kg | Per batch; aggregate by declared product | Same representative period as product output | Each included coating, printing and lining station | per 1000 kg reference flow | Supplier SDS/specification, batch record, scale calibration and stock reconciliation |
+| `cp_product_and_waste_mass` | `closure_manufacturing` | conforming product, metal scrap, wastewater and waste oil | production, quality, weighbridge and waste-transfer records | gross/net product mass; piece count; sample mass; rejects; scrap composition; wastewater mass; waste-oil mass; destination; transfer date | Weigh outputs at defined transfer points and reconcile with production records. Normalize each output to 1,000 kg conforming product; retain separate steel, aluminium, wastewater and oil streams | kg | Per batch or transfer; aggregate monthly | Same representative period as inputs | All included lines and output destinations | per 1000 kg reference flow | Scale calibration, quality release, waste manifest and mass-balance reconciliation |
+| `cp_direct_air_emissions` | `closure_manufacturing` | direct fossil CO2 and mixed-isomer xylene | stack test, continuous monitor, solvent balance and fuel calculation | pollutant; emission point; measured concentration/flow; test period; formulation xylene content; capture/destruction/recovery; gas composition; oxidation factor; production mass | Use direct measurement where representative; otherwise documented fuel or solvent mass balance. Sum controlled stack and fugitive releases without upstream electricity/fuel emissions; normalize to product mass | kg | Per compliance test and monthly balance; update after material/control change | Representative operating period aligned with product output | All stacks and fugitive sources attributable to included operations | per 1000 kg reference flow | Laboratory accreditation, test method, control-efficiency evidence, supplier composition and calculation audit |
 
 ### Calculation Rules
 

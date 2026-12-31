@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 米浆 |
 | How well | 符合生产者声明的组成、食品安全、稳定性和包装放行规范的可销售产品 |
 | How long or cycle | 工厂门口的一次已放行生产输出；保质期作为限定信息报告，不建模消费者使用时长 |
-| reference_flow_link | 该功能单位由 1 kg 合格米浆净质量实现，不含初级包装质量 |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 米浆 `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 稻米配料形态与来源；配方与强化；总固形物或干物质含量；热处理路线；货架稳定或冷藏状态；初级包装形式与净装量；生产地域与参考期 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　该功能单位由 1 kg 合格米浆净质量实现，不含初级包装质量
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：已放行生产消耗的实测收到状态质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_preparation_batch`
@@ -125,13 +127,15 @@ sync_with: pcr.en-US.md
 
 将实测的已处理稻米、米粉、糖浆或研磨物转入浆料制备，并保留水分或固形物调整。
 
+原始记录基准　每 kg 转移的已处理稻米配料。
+
 - 选定流：已处理稻米配料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量或计算得到的干物质等效转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转移的已处理稻米配料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_rice_preparation_batch`
 - 来源：`sahni-cereal-beverages-2023`
@@ -147,7 +151,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或核算的拒收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_rice_preparation_batch`
@@ -170,13 +174,15 @@ sync_with: pcr.en-US.md
 
 记录从上一过程转移的已处理稻米配料。
 
+原始记录基准　每 kg 转化浆料输出。
+
 - 选定流：已处理稻米配料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转化浆料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
 - 来源：`sahni-cereal-beverages-2023`
@@ -190,7 +196,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或按批次配方记录的耗水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
@@ -208,13 +214,15 @@ sync_with: pcr.en-US.md
 
 使用 α-淀粉酶、葡萄糖淀粉酶或其他酶时，记录商业酶制剂质量、活性和载体浓度。
 
+原始记录基准　每 kg 转化浆料输出。
+
 - 选定流：食品加工酶制剂
 - 流属性/单位：Mass / kg
 - 数量规则：实测消耗的商业酶制剂质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 转化浆料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
 - 来源：`sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025`
@@ -228,7 +236,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电量，或设备负荷乘以运行时间的计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
@@ -250,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量热量，或按有据可查的低位热值和效率换算燃料用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
@@ -272,13 +280,15 @@ sync_with: pcr.en-US.md
 
 记录转入分离与配制的转化浆料质量和固形物含量。
 
+原始记录基准　每 kg 转化浆料输出。
+
 - 选定流：转化后米浆料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量及固形物含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 转化浆料输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
 - 来源：`sahni-cereal-beverages-2023`; `tu-rice-milk-processing-2025`
@@ -294,7 +304,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放质量，或用实测密度将体积换算为质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slurry_conversion_batch`
@@ -317,13 +327,15 @@ sync_with: pcr.en-US.md
 
 记录从淀粉转化过程接收的浆料。
 
+原始记录基准　每 kg 配制饮料基料。
+
 - 选定流：转化后米浆料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配制饮料基料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_batch`
 
@@ -336,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每种商业配料的实测加入量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_batch`
@@ -350,13 +362,15 @@ sync_with: pcr.en-US.md
 
 记录送往稳定与热处理的饮料基料质量、固形物含量和配方标识。
 
+原始记录基准　每 kg 配制饮料基料。
+
 - 选定流：配制米饮料基料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 配制饮料基料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_batch`
 
@@ -371,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测湿质量，并记录干物质含量和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_batch`
@@ -395,13 +409,15 @@ sync_with: pcr.en-US.md
 
 记录进入均质和热处理的配制基料。
 
+原始记录基准　每 kg 处理后米浆。
+
 - 选定流：配制米饮料基料
 - 流属性/单位：Mass / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 处理后米浆
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_batch`
 
@@ -414,7 +430,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电量，或设备负荷乘以运行时间的计算值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_batch`
@@ -437,7 +453,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量热量，或按有据可查的低位热值和效率换算燃料用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_batch`
@@ -459,13 +475,15 @@ sync_with: pcr.en-US.md
 
 记录放行至灌装的处理后产品质量，以及实际均质和热处理参数。
 
+原始记录基准　每 kg 处理后米浆输出。
+
 - 选定流：米浆 `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入灌装的合格产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 处理后米浆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_batch`
 - 来源：`tu-rice-milk-processing-2025`
@@ -481,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测或核算的损失质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_treatment_batch`
@@ -504,13 +522,15 @@ sync_with: pcr.en-US.md
 
 记录进入灌装线的处理后米浆。
 
+原始记录基准　每 kg 可销售米浆输出。
+
 - 选定流：米浆 `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 可销售米浆输出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_storage_batch`
 
@@ -523,7 +543,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发出包装量减去有记录的退回量和未用库存，并与合格灌装件数核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售米浆净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_filling_storage_batch`
@@ -546,7 +566,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量电量，按运行时间或质量吞吐量分配至已放行产品
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_storage_batch`
@@ -567,12 +587,14 @@ sync_with: pcr.en-US.md
 
 这是参考产品输出。饮料净质量与包装质量分别记录，并保留已放行灌装计数和质量记录。
 
+产出计量　1 kg 已放行米浆净质量。
+
 - 选定流：米浆 `9f4c117d-e8ff-488f-89f6-c2ab7ca763e1`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：1 kg 已放行米浆净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_filling_storage_batch`
@@ -588,7 +610,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测废料和不合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售米浆
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_filling_storage_batch`
@@ -615,11 +637,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_rice_preparation_batch` | `rice_preparation` | 稻米投入、已处理转移物与拒收物 | 收货单；批次记录；秤；水分或固形物检测 | lot_id; rice_form; supplier; origin; input_kg; moisture_or_solids_percent; prepared_output_kg; reject_kg; reject_destination | 经校准的质量计量并按生产批次核对 | kg; percent | 每个接收和处理批次 | 已声明的代表性生产期 | 为所报告产品服务的全部稻米预处理 | 按批次汇总质量并归一化到合格参考产品；单独保留干物质调整 | 秤校准；供应商规范；批次追溯；水分或固形物检测 |
-| `cp_slurry_conversion_batch` | `slurry_conversion` | 水、酶、能源、转化浆料与损失 | 配方；水表；配料领用；电表；燃料或蒸汽表；批次转移与排放记录 | batch_id; water_kg; enzyme_product_kg; enzyme_activity; electricity_kWh; heat_MJ; slurry_output_kg; slurry_solids_percent; loss_kg | 批次配方与校准计量；仅在无分表时使用设备负荷计算 | kg; kWh; MJ; percent | 每批次，公用工程至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的全部转化设备与共用公用工程 | 汇总产品特定记录；共用公用工程按有据可查的运行时间或质量吞吐量分配；归一化到合格参考产品 | 仪表校准；配方批准；设备运行时间；换算因子记录 |
-| `cp_formulation_batch` | `separation_formulation` | 配方配料、饮料基料与残渣 | 配方单；配料领用；转移秤；过滤或残渣记录 | batch_id; ingredient_id; ingredient_kg; concentration; base_output_kg; solids_percent; residue_wet_kg; residue_dry_matter_percent; destination | 批次质量记录和实验室固形物测量 | kg; percent | 每批次 | 已声明的代表性生产期 | 为所报告产品服务的全部分离与混合线 | 按配方汇总并归一化到合格参考产品；分别保留每种配料 | 批准配方；秤校准；实验室方法；残渣去向凭证 |
-| `cp_treatment_batch` | `stabilisation_treatment` | 处理能源、产品转移与损失 | 均质机日志；时间—温度记录；仪表；批次放行；清洗与损失记录 | batch_id; input_kg; output_kg; electricity_kWh; heat_MJ; homogenisation_parameter; treatment_temperature; holding_time; loss_kg | 自动生产日志与校准计量，并与批次质量核对 | kg; kWh; MJ; process parameter | 每批次；公用工程至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的全部均质与热处理设备 | 汇总已放行批次，将能源和损失归一化到合格参考产品 | 传感器和仪表校准；经验证的热处理程序；批次放行记录 |
-| `cp_filling_storage_batch` | `filling_storage` | 包装输出、包装材料、电力与灌装废物 | 包装物料清单；领用和退回记录；灌装计数；检重秤；电表；储存日志；废料记录 | sku; packaging_material; issued_kg; returned_kg; good_units; net_fill_kg; product_output_kg; electricity_kWh; storage_duration; scrap_kg | 库存核对、校准检重秤与能源计量 | kg; kWh; hour or day | 每生产批次；能源和库存至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的灌装、冷却和厂内储存 | 饮料净质量与包装分开计算；物料和能源总量归一化到已放行饮料质量 | 包装规范；质量平衡核对；检重秤校准；放行记录 |
+| `cp_rice_preparation_batch` | `rice_preparation` | 稻米投入、已处理转移物与拒收物 | 收货单；批次记录；秤；水分或固形物检测 | lot_id; rice_form; supplier; origin; input_kg; moisture_or_solids_percent; prepared_output_kg; reject_kg; reject_destination | 经校准的质量计量并按生产批次核对。按批次汇总质量并归一化到合格参考产品；单独保留干物质调整 | kg; percent | 每个接收和处理批次 | 已声明的代表性生产期 | 为所报告产品服务的全部稻米预处理 | 每 1 kg 参考流 | 秤校准；供应商规范；批次追溯；水分或固形物检测 |
+| `cp_slurry_conversion_batch` | `slurry_conversion` | 水、酶、能源、转化浆料与损失 | 配方；水表；配料领用；电表；燃料或蒸汽表；批次转移与排放记录 | batch_id; water_kg; enzyme_product_kg; enzyme_activity; electricity_kWh; heat_MJ; slurry_output_kg; slurry_solids_percent; loss_kg | 批次配方与校准计量；仅在无分表时使用设备负荷计算。汇总产品特定记录；共用公用工程按有据可查的运行时间或质量吞吐量分配；归一化到合格参考产品 | kg; kWh; MJ; percent | 每批次，公用工程至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的全部转化设备与共用公用工程 | 每 1 kg 参考流 | 仪表校准；配方批准；设备运行时间；换算因子记录 |
+| `cp_formulation_batch` | `separation_formulation` | 配方配料、饮料基料与残渣 | 配方单；配料领用；转移秤；过滤或残渣记录 | batch_id; ingredient_id; ingredient_kg; concentration; base_output_kg; solids_percent; residue_wet_kg; residue_dry_matter_percent; destination | 批次质量记录和实验室固形物测量。按配方汇总并归一化到合格参考产品；分别保留每种配料 | kg; percent | 每批次 | 已声明的代表性生产期 | 为所报告产品服务的全部分离与混合线 | 每 1 kg 参考流 | 批准配方；秤校准；实验室方法；残渣去向凭证 |
+| `cp_treatment_batch` | `stabilisation_treatment` | 处理能源、产品转移与损失 | 均质机日志；时间—温度记录；仪表；批次放行；清洗与损失记录 | batch_id; input_kg; output_kg; electricity_kWh; heat_MJ; homogenisation_parameter; treatment_temperature; holding_time; loss_kg | 自动生产日志与校准计量，并与批次质量核对。汇总已放行批次，将能源和损失归一化到合格参考产品 | kg; kWh; MJ; process parameter | 每批次；公用工程至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的全部均质与热处理设备 | 每 1 kg 参考流 | 传感器和仪表校准；经验证的热处理程序；批次放行记录 |
+| `cp_filling_storage_batch` | `filling_storage` | 包装输出、包装材料、电力与灌装废物 | 包装物料清单；领用和退回记录；灌装计数；检重秤；电表；储存日志；废料记录 | sku; packaging_material; issued_kg; returned_kg; good_units; net_fill_kg; product_output_kg; electricity_kWh; storage_duration; scrap_kg | 库存核对、校准检重秤与能源计量。饮料净质量与包装分开计算；物料和能源总量归一化到已放行饮料质量 | kg; kWh; hour or day | 每生产批次；能源和库存至少每月核对 | 已声明的代表性生产期 | 为所报告产品服务的灌装、冷却和厂内储存 | 每 1 kg 参考流 | 包装规范；质量平衡核对；检重秤校准；放行记录 |
 
 ### 计算规则
 
@@ -631,6 +653,7 @@ sync_with: pcr.en-US.md
 | `calc_packaging_intensity` | 包装投入 | 包装强度 =（发出包装 - 有记录的退回 - 该批次未用期末库存）/ 已放行饮料净质量 | 包装库存；灌装计数；净装量；已放行饮料质量 | kg 包装/kg 米浆 |  |
 | `calc_mass_balance` | 每个过程和关联生产批次 | 质量平衡差 = 总质量投入 - 产品、共产品、废物、实测损失及存量变化输出总和；同时报告 kg 和占总投入百分比，并调查重要的无法解释差异 | 所有质量投入与输出；期初和期末库存 | 质量平衡差 kg 及百分比 |  |
 | `calc_coproduct_allocation` | 需要分配的共用负荷 | 将选定物理或经济分配因子一致应用于共用投入和排放；保留未分配清单与因子推导 | 未分配清单；共产品数量；物理关系或代表性价格 | 每 kg 米浆的已分配清单 | `eu-pef-2021` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

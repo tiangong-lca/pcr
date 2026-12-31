@@ -33,11 +33,11 @@ Permanent ceramic or ferrite magnets, electromagnets, soft-magnetic components, 
 | How much | 1 kg net mass of accepted magnet product |
 | How well | Conforms to the declared alloy family, grade or composition specification, magnetic-property test, dimensions and tolerances, coating specification, magnetization direction and pole configuration |
 | How long or cycle | One delivered product at the manufacturer's gate; service life is not asserted by this cradle-to-gate reference |
-| reference_flow_link | Net accepted product mass after all manufacturing rejects, machining losses, and coating additions have been accounted for |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Magnet `0286ac90-a513-4ed7-9f8e-c2df707e5dbb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ Permanent ceramic or ferrite magnets, electromagnets, soft-magnetic components, 
 | Required qualifiers | metallic magnet alloy family; grade or declared composition; sintered or cast route; virgin, recycled, or blended feedstock share; product geometry and dimensions; net product mass; coating material and thickness or uncoated state; magnetization direction and pole configuration; magnetic acceptance test and result; manufacturing site and geography; reporting period |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The generic Tiangong product-flow identity is usable only with these qualifiers.
+
+Product and gate — Net accepted product mass after all manufacturing rejects, machining losses, and coating additions have been accounted for
 
 ## 4. Measurement and Unit Rules
 
@@ -99,7 +101,7 @@ Record NdFeB magnet powder received for a sintered or other powder-forming NdFeB
 - Amount rule: Meter or calculate dry powder charged to included manufacturing operations, net of separately recorded returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -114,7 +116,7 @@ Record the declared SmCo5 or Sm2Co17-family magnetic alloy or powder supplied to
 - Amount rule: Meter or calculate dry SmCo magnetic feedstock charged to included manufacturing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -129,7 +131,7 @@ Record Alnico alloy supplied to casting or powder-forming operations. The grade 
 - Amount rule: Meter or calculate Alnico alloy charged to included manufacturing operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -144,7 +146,7 @@ Record industrial hydrogen crossing the site boundary when hydrogen decrepitatio
 - Amount rule: Meter hydrogen supplied to the applicable treatment, with reference conditions and purge disposition retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_energy_records`
@@ -159,7 +161,7 @@ Record electricity delivered to the included conditioning, forming, furnace, mac
 - Amount rule: Sum revenue-meter and submeter records for included operations and reconcile the allocated site total
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_energy_records`
@@ -174,7 +176,7 @@ Record gaseous natural gas only when it is combusted or otherwise consumed in in
 - Amount rule: Meter delivered natural gas for included operations and retain reference conditions and lower-heating-value data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_gas_and_energy_records`
@@ -189,7 +191,7 @@ Record process water supplied for cooling, machining, cleaning, or surface treat
 - Amount rule: Meter make-up water crossing the site boundary and reconcile reuse, evaporation, incorporation, and discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -204,7 +206,7 @@ Record high-purity nickel metal crossing the process boundary when nickel electr
 - Amount rule: Measure nickel consumed from anodes or verified bath balance, net of recoverable returned nickel
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -219,7 +221,7 @@ Record sodium hydroxide supplied to cleaning or nickel-plating bath preparation 
 - Amount rule: Calculate pure NaOH mass from purchased solution mass and verified concentration, adjusted for inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -234,7 +236,7 @@ Record sulfuric acid supplied to cleaning, activation, or nickel-plating operati
 - Amount rule: Calculate pure H2SO4 mass from purchased solution mass and verified concentration, adjusted for inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_treatment_records`
@@ -252,12 +254,14 @@ Record sulfuric acid supplied to cleaning, activation, or nickel-plating operati
 
 Record only finished magnet bodies that pass the declared dimensional, coating, magnetization, and magnetic-property acceptance criteria.
 
+Output measurement — Net measured mass of accepted finished magnets released at the manufacturer gate.
+
 - Selected flow: Magnet `0286ac90-a513-4ed7-9f8e-c2df707e5dbb`
 - Flow property / unit: Mass / kg
-- Amount rule: Net measured mass of accepted finished magnets released at the manufacturer gate
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_and_quality_records`
@@ -274,7 +278,7 @@ Record NdFeB grinding swarf, slicing loss, powder loss, and rejected NdFeB mater
 - Amount rule: Reconcile measured NdFeB waste dispatched off site against input, accepted output, inventory change, and internal recycling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -289,7 +293,7 @@ Record SmCo grinding swarf, powder loss, and rejected SmCo material leaving the 
 - Amount rule: Reconcile measured SmCo waste dispatched off site against input, accepted output, inventory change, and internal recycling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -304,7 +308,7 @@ Record Alnico casting gates, risers, grinding swarf, and rejected Alnico materia
 - Amount rule: Reconcile measured Alnico waste dispatched off site against input, accepted output, inventory change, and internal recycling
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -319,7 +323,7 @@ Record aqueous wastewater discharged from nickel-plating, rinsing, or associated
 - Amount rule: Meter wastewater sent to on-site or off-site treatment and reconcile it with the surface-treatment water balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_balance`
@@ -336,7 +340,7 @@ Record fossil carbon dioxide emitted from on-site natural-gas combustion used by
 - Amount rule: Calculate from metered foreground natural-gas consumption and a disclosed carbon-content or emission-factor method, or use a quality-controlled direct measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -351,7 +355,7 @@ Record controlled and fugitive PM2.5 released directly from included powder hand
 - Amount rule: Use stack testing, continuous or periodic monitoring, or an approved site calculation based on measured activity and abatement performance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net accepted permanent metallic magnet output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -368,16 +372,18 @@ Record controlled and fugitive PM2.5 released directly from included powder hand
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `magnet_manufacturing` | Route-specific magnetic feedstock and material loss | Weigh tickets, batch sheets, inventory and waste dispatch records | alloy_family; grade; physical_state; supplier; recycled_content; opening_inventory_kg; receipts_kg; charge_kg; accepted_output_kg; internal_return_kg; off_site_loss_kg; closing_inventory_kg | Calibrated scales and lot-level material reconciliation | kg | Each lot or campaign, aggregated monthly | At least 12 representative months or the complete campaign for campaign production | All included lines at the declared site | Sum external inputs and outputs; keep internal returns non-duplicative; normalize by accepted product mass | Scale calibration, signed batch records, inventory reconciliation, waste transfer records, and unresolved balance explanation |
-| `cp_gas_and_energy_records` | `magnet_manufacturing` | Electricity, natural gas, and hydrogen | Utility meters, invoices, equipment submeters, and batch logs | meter_id; opening_reading; closing_reading; unit; temperature; pressure; gas_basis; lower_heating_value; operation; lot_or_campaign; allocation_driver | Reconcile site invoices to included equipment and allocate only residual shared consumption | MJ; m3 | Monthly and by batch where submetered | Same period as product output, normally at least 12 representative months | Included production and abatement equipment | Convert electricity using 3.6 MJ/kWh; normalize metered consumption by accepted output after documented allocation | Meter calibration, invoice reconciliation, submeter coverage, conversion record, and allocation worksheet |
-| `cp_water_balance` | `magnet_manufacturing` | Process water and nickel-plating wastewater | Intake and discharge meters, tank logs, treatment records, and water-quality records | intake_mass_or_volume; density; recirculated_water; evaporation; product_incorporation; wastewater_mass_or_volume; destination; nickel_concentration; sludge_mass | Reconcile water intake, reuse, losses, and wastewater discharge for included operations | kg; m3 | Monthly, with coating batches linked when applicable | Same period as product output | All included cooling, machining, cleaning, coating, and treatment systems | Convert volume with disclosed density; report make-up water and wastewater separately; normalize by accepted output | Meter calibration, laboratory analyses, treatment manifests, and closure of the water balance |
-| `cp_surface_treatment_records` | `magnet_manufacturing` | Nickel, sodium hydroxide, and sulfuric acid | Purchase, bath make-up, concentration, anode, drag-out, and inventory records | coating_system; coated_area_m2; thickness; chemical_name; solution_mass; concentration; anode_mass_change; opening_inventory; additions; returns; closing_inventory | Reconcile each chemical and metal separately by coating campaign | kg; m2; µm | Each coating batch, aggregated monthly | Same period as coated product output | Included surface-treatment line | Calculate pure chemical mass from solution mass and concentration; normalize by accepted magnet mass while retaining treated area | Concentration certificates, bath analyses, calibrated balances, coating-thickness tests, and inventory reconciliation |
+| `cp_material_mass_balance` | `magnet_manufacturing` | Route-specific magnetic feedstock and material loss | Weigh tickets, batch sheets, inventory and waste dispatch records | alloy_family; grade; physical_state; supplier; recycled_content; opening_inventory_kg; receipts_kg; charge_kg; accepted_output_kg; internal_return_kg; off_site_loss_kg; closing_inventory_kg | Calibrated scales and lot-level material reconciliation. Sum external inputs and outputs; keep internal returns non-duplicative; normalize by accepted product mass | kg | Each lot or campaign, aggregated monthly | At least 12 representative months or the complete campaign for campaign production | All included lines at the declared site | per 1 kg reference flow | Scale calibration, signed batch records, inventory reconciliation, waste transfer records, and unresolved balance explanation |
+| `cp_gas_and_energy_records` | `magnet_manufacturing` | Electricity, natural gas, and hydrogen | Utility meters, invoices, equipment submeters, and batch logs | meter_id; opening_reading; closing_reading; unit; temperature; pressure; gas_basis; lower_heating_value; operation; lot_or_campaign; allocation_driver | Reconcile site invoices to included equipment and allocate only residual shared consumption. Convert electricity using 3.6 MJ/kWh; normalize metered consumption by accepted output after documented allocation | MJ; m3 | Monthly and by batch where submetered | Same period as product output, normally at least 12 representative months | Included production and abatement equipment | per 1 kg reference flow | Meter calibration, invoice reconciliation, submeter coverage, conversion record, and allocation worksheet |
+| `cp_water_balance` | `magnet_manufacturing` | Process water and nickel-plating wastewater | Intake and discharge meters, tank logs, treatment records, and water-quality records | intake_mass_or_volume; density; recirculated_water; evaporation; product_incorporation; wastewater_mass_or_volume; destination; nickel_concentration; sludge_mass | Reconcile water intake, reuse, losses, and wastewater discharge for included operations. Convert volume with disclosed density; report make-up water and wastewater separately; normalize by accepted output | kg; m3 | Monthly, with coating batches linked when applicable | Same period as product output | All included cooling, machining, cleaning, coating, and treatment systems | per 1 kg reference flow | Meter calibration, laboratory analyses, treatment manifests, and closure of the water balance |
+| `cp_surface_treatment_records` | `magnet_manufacturing` | Nickel, sodium hydroxide, and sulfuric acid | Purchase, bath make-up, concentration, anode, drag-out, and inventory records | coating_system; coated_area_m2; thickness; chemical_name; solution_mass; concentration; anode_mass_change; opening_inventory; additions; returns; closing_inventory | Reconcile each chemical and metal separately by coating campaign. Calculate pure chemical mass from solution mass and concentration; normalize by accepted magnet mass while retaining treated area | kg; m2; µm | Each coating batch, aggregated monthly | Same period as coated product output | Included surface-treatment line | per 1 kg reference flow | Concentration certificates, bath analyses, calibrated balances, coating-thickness tests, and inventory reconciliation |
 | `cp_product_and_quality_records` | `magnet_manufacturing` | Accepted permanent metallic magnet | Final weigh, inspection, and release records | alloy_family; grade; route; dimensions; coating; magnetization_direction; pole_configuration; mass_kg; magnetic_test_method; test_result; accepted_or_rejected | Calibrated final weighing and documented dimensional and magnetic acceptance testing | kg | Each production lot | Same period as inventory records | All reference-product lots | Sum accepted net product mass only; exclude packaging and rejects | Scale calibration, inspection report, test-equipment calibration, and release authorization |
-| `cp_direct_emissions` | `magnet_manufacturing` | Direct fossil CO2 and PM2.5 | Fuel records, stack tests, monitoring data, abatement logs, and approved calculation sheets | emission_source; fuel_volume; fuel_carbon_content; factor; stack_flow; concentration; test_duration; abatement_status; operating_hours | Source-specific measurement or calculation using collected foreground activity data | kg | Per required test schedule and monthly calculation | Same period as product output | Every included direct emission source | Sum source emissions after abatement and normalize by accepted product mass; exclude upstream supply emissions | Laboratory accreditation, monitor calibration, factor source, calculation review, and abnormal-event log |
+| `cp_direct_emissions` | `magnet_manufacturing` | Direct fossil CO2 and PM2.5 | Fuel records, stack tests, monitoring data, abatement logs, and approved calculation sheets | emission_source; fuel_volume; fuel_carbon_content; factor; stack_flow; concentration; test_duration; abatement_status; operating_hours | Source-specific measurement or calculation using collected foreground activity data. Sum source emissions after abatement and normalize by accepted product mass; exclude upstream supply emissions | kg | Per required test schedule and monthly calculation | Same period as product output | Every included direct emission source | per 1 kg reference flow | Laboratory accreditation, monitor calibration, factor source, calculation review, and abnormal-event log |
 
 ### Calculation Rules
 

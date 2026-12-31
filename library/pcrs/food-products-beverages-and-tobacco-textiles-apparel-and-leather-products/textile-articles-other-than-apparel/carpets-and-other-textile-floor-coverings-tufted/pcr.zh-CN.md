@@ -35,11 +35,11 @@ status: candidate
 | How much | 工厂大门处 1 kg 合格成品的净质量。 |
 | How well | 声明绒头纤维及再生含量、绒头结构、一次和二次背衬、背衬化学体系、产品形式、单位面积质量、单位面积绒头质量、尺寸、表面处理、性能等级和适用产品规范。 |
 | How long or cycle | 一个工厂大门生产周期；除非数据包另附经核验的使用性能和使用寿命证据，否则不主张使用寿命等效性。 |
-| reference_flow_link | 功能单位由下述参考产品流恰好 1 kg 实现。 |
+| reference_flow_link | `ref_finished_tufted_carpet` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 簇绒地毯及其他铺地织物 `a01ef31e-fdc6-48be-a681-0a418c22c0cc` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ status: candidate
 | 必需限定信息 | 绒头纤维及再生含量；绒头结构；一次背衬材料；背衬配方及固含量；二次背衬材料或明确的整体背衬声明；产品形式；单位面积净质量；单位面积绒头质量；尺寸；染色或印花路线；所施加功能性后整理；制造地域；生产期间；含湿状态；包装排除；预定用途及性能等级 |
 
 参考 UUID 仅在公开 `state_code=100` 直接读取确认其为 Product flow、CPC 3.0 子类 27230、Mass 和 kg 单位基础后才被接受。任何数据库版本均不属于本 PCR 身份。
+
+产品及交付条件　功能单位由下述参考产品流恰好 1 kg 实现。
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ status: candidate
 - 数量规则：报告期间实测领用质量减去单独记录的退回未用纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -118,7 +120,7 @@ status: candidate
 - 数量规则：报告期间实测领用质量减去单独记录的退回未用纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -133,7 +135,7 @@ status: candidate
 - 数量规则：报告期间实测领用质量减去单独记录的退回未用纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -148,7 +150,7 @@ status: candidate
 - 数量规则：报告期间实测领用质量减去单独记录的退回未用纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -163,7 +165,7 @@ status: candidate
 - 数量规则：在已记录含湿状态下的实测领用质量减去退回未用纱质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -178,7 +180,7 @@ status: candidate
 - 数量规则：根据领用面积和产品特定实测单位面积质量得到的背衬实耗质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
@@ -188,13 +190,15 @@ status: candidate
 
 计量电力驱动簇绒机及直接相关的送纱和抽风设备。
 
+原始记录基准　每 1 kg 簇绒坯毯产出。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：簇绒线分表电量，或按实测机器运行时间及额定负荷分配并与场址总表核对的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 簇绒坯毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_electricity`
 - 来源：`eu-textiles-bat-2022`
@@ -211,13 +215,15 @@ status: candidate
 
 该内部产品是施加背衬胶料之前的簇绒绒头与一次背衬结构实测转移量。
 
+原始记录基准　每个簇绒报告期间。
+
 - 选定流：Unbacked tufted greige carpet
 - 流属性/单位：Mass / kg
 - 数量规则：簇绒至背衬交接点的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个簇绒报告期间
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_tufting_materials`
 - 来源：`us-epa-carpet-air-emissions-2002`
@@ -228,13 +234,15 @@ status: candidate
 
 该流是申报绒头纤维路线中物理分隔的纱线切边和簇绒开机边角废料。
 
+原始记录基准　每 1 kg 簇绒坯毯产出。
+
 - 选定流：Tufting yarn trim waste
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明再利用、回收、处理或处置目的地的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 簇绒坯毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`us-epa-carpet-process-waste-1989`
@@ -251,13 +259,15 @@ status: candidate
 
 未上背衬的簇绒中间品作为单独核对的内部产品进入背衬线。
 
+原始记录基准　每个背衬报告期间。
+
 - 选定流：Unbacked tufted greige carpet
 - 流属性/单位：Mass / kg
 - 数量规则：背衬线交接点的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个背衬报告期间
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
 - 来源：`us-epa-carpet-air-emissions-2002`
@@ -271,7 +281,7 @@ status: candidate
 - 数量规则：投入背衬胶料配制的实测湿质量，扣除退回未用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
@@ -286,7 +296,7 @@ status: candidate
 - 数量规则：由批次表、筒仓损失记录和库存变动核对得到的背衬胶料干投料实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
@@ -301,7 +311,7 @@ status: candidate
 - 数量规则：有意加入背衬配方的计量体积或批次表体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_water`
@@ -316,7 +326,7 @@ status: candidate
 - 数量规则：实测耗用面积乘以产品特定实测单位面积质量，并与库存变动核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
@@ -331,7 +341,7 @@ status: candidate
 - 数量规则：实测耗用面积乘以记录含湿状态下的产品特定实测单位面积质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
@@ -341,13 +351,15 @@ status: candidate
 
 计量电力驱动胶料混合、涂覆、层压传动、风机和相关控制设备。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：低压电力
 - 流属性/单位：Energy / kWh
 - 数量规则：背衬线分表总电量，或按实测运行时间及额定负荷分配并与场址总表核对的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_energy`
 - 来源：`eu-textiles-bat-2022`
@@ -356,13 +368,15 @@ status: candidate
 
 仅在申报干燥或固化路线燃烧天然气时记录该流，并与电力分开。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：天然气
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：计量气体体积乘以供应商或计量期间特定低位发热值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_energy`
 - 来源：`eu-textiles-bat-2022`; `us-epa-fabric-coating-1998`
@@ -379,13 +393,15 @@ status: candidate
 
 该内部产品为转移到后整理之前已干燥或固化的背衬结构。
 
+原始记录基准　每个背衬报告期间。
+
 - 选定流：Backed tufted carpet, unfinished
 - 流属性/单位：Mass / kg
 - 数量规则：背衬至后整理交接点的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个背衬报告期间
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_materials`
 - 来源：`us-epa-fabric-coating-1998`
@@ -396,13 +412,15 @@ status: candidate
 
 该流是 SBR 胶乳与碳酸钙路线中物理分隔的残余背衬胶料；其他配方须在前景数据包中使用各自单独命名的废物流卡。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：Waste SBR-latex and calcium-carbonate backing compound
 - 流属性/单位：Mass / kg
 - 数量规则：送往声明回收、处理或处置目的地的实测残余质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
 - 来源：`eu-textiles-bat-2022`
@@ -411,13 +429,15 @@ status: candidate
 
 该废物流是背衬胶料和涂覆设备清洗产生并单独收集的水性清洗废水，须声明去向。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：Coating-equipment washwater
 - 流属性/单位：Volume / m3
 - 数量规则：转移到场内或场外废水处理的计量排放量或槽罐体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_wastewater`
 - 来源：`eu-textiles-bat-2022`
@@ -428,13 +448,15 @@ status: candidate
 
 当申报 SBR 胶乳涂覆和固化路线识别苯乙烯为相关物质时记录该流；不得以总 VOC 代替此物质行。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：Styrene to air
 - 流属性/单位：Mass / kg
 - 数量规则：生产期间申报大气排放点的实测质量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_air_emissions`
 - 来源：`us-epa-carpet-air-emissions-2002`; `eu-textiles-bat-2022`
@@ -443,13 +465,15 @@ status: candidate
 
 仅在配方或固化化学体系及投入产出清单识别氨为相关物质时记录。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：生产期间申报大气排放点的实测质量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_air_emissions`
 - 来源：`eu-textiles-bat-2022`
@@ -458,13 +482,15 @@ status: candidate
 
 仅在配方和场址投入产出清单识别甲醛与涂覆或热处理相关时记录。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：Formaldehyde to air
 - 流属性/单位：Mass / kg
 - 数量规则：生产期间申报大气排放点的实测质量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_air_emissions`
 - 来源：`eu-textiles-bat-2022`
@@ -473,13 +499,15 @@ status: candidate
 
 当天然气在前景边界内燃烧时，将其产生的化石二氧化碳记录为直接排放。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：与计量天然气记录核对的烟囱实测质量或经场址核验的直接排放清单量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_air_emissions`
 - 来源：`eu-textiles-bat-2022`
@@ -488,13 +516,15 @@ status: candidate
 
 当填料卸料或搬运向声明空气接收区室产生实测直接排放时记录碳酸钙粉尘。
 
+原始记录基准　每 1 kg 背衬簇绒地毯产出。
+
 - 选定流：Calcium carbonate dust to air
 - 流属性/单位：Mass / kg
 - 数量规则：生产期间申报粉尘排放点的实测质量排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 背衬簇绒地毯产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_backing_air_emissions`
 - 来源：`eu-textiles-bat-2022`; `us-epa-fabric-coating-1998`
@@ -509,13 +539,15 @@ status: candidate
 
 背衬中间品作为单独核对的内部产品进入后整理。
 
+原始记录基准　每个后整理报告期间。
+
 - 选定流：Backed tufted carpet, unfinished
 - 流属性/单位：Mass / kg
 - 数量规则：后整理线交接点的实测接收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个后整理报告期间
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
 - 来源：`us-epa-carpet-process-waste-1989`
@@ -529,7 +561,7 @@ status: candidate
 - 数量规则：后整理线分表总电量，或按实测运行时间及额定负荷分配并与场址总表核对的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_electricity`
@@ -544,7 +576,7 @@ status: candidate
 - 数量规则：合格发货批次实测包装膜领用质量减去退回未用膜质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -558,7 +590,7 @@ status: candidate
 - 数量规则：随合格卷材提供的卷芯实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -572,7 +604,7 @@ status: candidate
 - 数量规则：实测托盘质量乘以分配给合格发货批次的不返还托盘数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_materials`
@@ -589,12 +621,14 @@ status: candidate
 
 这是最终检验和验收后的唯一计量参考产出，可拆卸运输包装不计入其净质量。
 
+产出计量　实测合格成品净质量，并归一化为恰好 1 kg 参考产出。
+
 - 选定流：簇绒地毯及其他铺地织物 `a01ef31e-fdc6-48be-a681-0a418c22c0cc`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`)
-- 数量规则：实测合格成品净质量，并归一化为恰好 1 kg 参考产出
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  (Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66`) / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_product_release`
@@ -610,7 +644,7 @@ status: candidate
 - 数量规则：送往声明再利用、回收、处理或处置目的地的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -625,7 +659,7 @@ status: candidate
 - 数量规则：送往声明回收、处理或处置目的地的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -639,7 +673,7 @@ status: candidate
 - 数量规则：送往声明回收、处理或处置目的地的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格成品簇绒铺地材料
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_records`
@@ -662,17 +696,17 @@ status: candidate
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_tufting_materials` | `tufting` | 绒头纱、一次背衬、坯毯产出和退回未用材料 | 秤重、仓库领用、退回和转移记录 | 材料身份；批号；纤维等级；再生含量；领用质量；退回质量；背衬面积；实测单位面积质量；坯毯转移质量；时间戳 | 经校准秤具和核对后的仓库/生产线记录 | kg 和 m2 | 每批或每班 | 有代表性的生产期间，通常至少连续 12 个月 | 每条纳入的簇绒线 | 按同质产品路线汇总净领用投入和转移产出，再归一化 | 校准记录；库存核对；批次可追溯性；签署的转移记录 |
-| `cp_tufting_electricity` | `tufting` | 电力 | 分表或场址总表记录 | 电表 id；起止读数；区间；生产线运行小时；需要分配时的额定负荷；生产路线 | 优先直接分表；否则采用经核对的因果分配 | kWh | 连续或每班 | 与生产相同期间 | 每条纳入的簇绒线 | 汇总计量电力，或用有据可查驱动因素分配经核对的场址总量 | 电表校准；能源核对；运行日志 |
-| `cp_backing_materials` | `backing_and_curing` | 坯毯投入、胶乳、填料、二次背衬和背衬成品产出 | 批次表、秤具、槽罐、筒仓、仓库和转移记录 | 材料身份；配方；湿质量；固体分数；填料质量；背衬面积和单位面积质量；退回质量；背衬产品转移质量 | 经校准秤具、槽罐/筒仓读数和批次核对 | kg 和 m2 | 每批或每班 | 与生产相同期间 | 每条纳入的背衬与固化线 | 按声明背衬配方和路线汇总，再归一化 | 批次授权；校准；库存核对；配方修订记录 |
-| `cp_backing_water` | `backing_and_curing` | 工艺水 | 流量计或批次表记录 | 仪表 id；批次 id；加入体积；水源；处理等级；时间戳 | 直接计量或经核验的批次容器体积 | m3 | 每批或每日 | 与生产相同期间 | 每条纳入的背衬与固化线 | 有意加入的工艺水与清洗废水分开汇总 | 仪表校准；批次表；水平衡 |
-| `cp_backing_energy` | `backing_and_curing` | 电力和天然气 | 电力和燃气计量记录 | 仪表 id；读数；能源单位；气体体积；低位发热值；烘箱小时；吞吐量；路线 | 优先直接生产线计量；否则采用经核对的因果分配 | kWh、m3 和 MJ | 连续或每班 | 与生产相同期间 | 每条纳入的背衬与固化线 | 各载体分开保存；使用期间特定低位发热值换算燃气 | 仪表校准；供应商声明；能源平衡；烘箱日志 |
-| `cp_backing_wastewater` | `backing_and_curing` | 涂覆设备清洗废水 | 流量计、槽罐转移和废水记录 | 来源操作；体积；pH；适用时的固体或 COD；目的地；转移日期 | 转移时计量排放量或经校准槽罐体积 | m3 | 每次清洗或排放事件 | 与生产相同期间 | 每个纳入的涂覆设备清洗与排放点 | 仅汇总单独识别的涂覆设备清洗废水流 | 仪表校准；转移联单；取样时的实验室监管链 |
-| `cp_backing_air_emissions` | `backing_and_curing` | 物质特定直接大气排放 | 烟囱测试、连续监测或经核验的设施排放记录 | 物质；排放点；接收区室；取样期间；气体流量；浓度；质量排放；生产吞吐量；控制状态 | 适用的标准化测量或经核验的场址清单 | kg | 每次规定监测事件并年度核对 | 有代表性的正常运行和相关最高排放状态 | 每个相关涂覆、固化、填料搬运或燃烧排放点 | 分别计算或记录每种物质质量并按背衬产出归一化 | 取样计划；实验室报告；监测 QA；控制装置日志；生产关联 |
-| `cp_finishing_materials` | `finishing_and_packaging` | 背衬投入和包装材料 | 秤重、包装领用、退回和发运记录 | 背衬投入质量；膜质量；卷芯质量；托盘数量和质量；退回包装；发货 id | 经校准秤具和核对后的包装/发运记录 | kg 和件 | 每班或每次发货 | 与生产相同期间 | 每条纳入的后整理与包装线 | 耗用或不返还包装与产品净质量分开汇总 | 秤具校准；库存核对；发运记录；托盘返还台账 |
-| `cp_finishing_electricity` | `finishing_and_packaging` | 电力 | 分表或场址总表记录 | 电表 id；读数；区间；设备小时；合格产出 | 优先直接分表；否则采用经核对的因果分配 | kWh | 连续或每班 | 与生产相同期间 | 每条纳入的后整理与包装线 | 汇总计量电力，或用有据可查驱动因素分配经核对总量 | 电表校准；能源核对；设备日志 |
+| `cp_tufting_materials` | `tufting` | 绒头纱、一次背衬、坯毯产出和退回未用材料 | 秤重、仓库领用、退回和转移记录 | 材料身份；批号；纤维等级；再生含量；领用质量；退回质量；背衬面积；实测单位面积质量；坯毯转移质量；时间戳 | 经校准秤具和核对后的仓库/生产线记录。按同质产品路线汇总净领用投入和转移产出，再归一化 | kg 和 m2 | 每批或每班 | 有代表性的生产期间，通常至少连续 12 个月 | 每条纳入的簇绒线 | 每 1 kg 参考流 | 校准记录；库存核对；批次可追溯性；签署的转移记录 |
+| `cp_tufting_electricity` | `tufting` | 电力 | 分表或场址总表记录 | 电表 id；起止读数；区间；生产线运行小时；需要分配时的额定负荷；生产路线 | 优先直接分表；否则采用经核对的因果分配。汇总计量电力，或用有据可查驱动因素分配经核对的场址总量 | kWh | 连续或每班 | 与生产相同期间 | 每条纳入的簇绒线 | 每 1 kg 参考流 | 电表校准；能源核对；运行日志 |
+| `cp_backing_materials` | `backing_and_curing` | 坯毯投入、胶乳、填料、二次背衬和背衬成品产出 | 批次表、秤具、槽罐、筒仓、仓库和转移记录 | 材料身份；配方；湿质量；固体分数；填料质量；背衬面积和单位面积质量；退回质量；背衬产品转移质量 | 经校准秤具、槽罐/筒仓读数和批次核对。按声明背衬配方和路线汇总，再归一化 | kg 和 m2 | 每批或每班 | 与生产相同期间 | 每条纳入的背衬与固化线 | 每 1 kg 参考流 | 批次授权；校准；库存核对；配方修订记录 |
+| `cp_backing_water` | `backing_and_curing` | 工艺水 | 流量计或批次表记录 | 仪表 id；批次 id；加入体积；水源；处理等级；时间戳 | 直接计量或经核验的批次容器体积。有意加入的工艺水与清洗废水分开汇总 | m3 | 每批或每日 | 与生产相同期间 | 每条纳入的背衬与固化线 | 每 1 kg 参考流 | 仪表校准；批次表；水平衡 |
+| `cp_backing_energy` | `backing_and_curing` | 电力和天然气 | 电力和燃气计量记录 | 仪表 id；读数；能源单位；气体体积；低位发热值；烘箱小时；吞吐量；路线 | 优先直接生产线计量；否则采用经核对的因果分配。各载体分开保存；使用期间特定低位发热值换算燃气 | kWh、m3 和 MJ | 连续或每班 | 与生产相同期间 | 每条纳入的背衬与固化线 | 每 1 kg 参考流 | 仪表校准；供应商声明；能源平衡；烘箱日志 |
+| `cp_backing_wastewater` | `backing_and_curing` | 涂覆设备清洗废水 | 流量计、槽罐转移和废水记录 | 来源操作；体积；pH；适用时的固体或 COD；目的地；转移日期 | 转移时计量排放量或经校准槽罐体积。仅汇总单独识别的涂覆设备清洗废水流 | m3 | 每次清洗或排放事件 | 与生产相同期间 | 每个纳入的涂覆设备清洗与排放点 | 每 1 kg 参考流 | 仪表校准；转移联单；取样时的实验室监管链 |
+| `cp_backing_air_emissions` | `backing_and_curing` | 物质特定直接大气排放 | 烟囱测试、连续监测或经核验的设施排放记录 | 物质；排放点；接收区室；取样期间；气体流量；浓度；质量排放；生产吞吐量；控制状态 | 适用的标准化测量或经核验的场址清单。分别计算或记录每种物质质量并按背衬产出归一化 | kg | 每次规定监测事件并年度核对 | 有代表性的正常运行和相关最高排放状态 | 每个相关涂覆、固化、填料搬运或燃烧排放点 | 每 1 kg 参考流 | 取样计划；实验室报告；监测 QA；控制装置日志；生产关联 |
+| `cp_finishing_materials` | `finishing_and_packaging` | 背衬投入和包装材料 | 秤重、包装领用、退回和发运记录 | 背衬投入质量；膜质量；卷芯质量；托盘数量和质量；退回包装；发货 id | 经校准秤具和核对后的包装/发运记录。耗用或不返还包装与产品净质量分开汇总 | kg 和件 | 每班或每次发货 | 与生产相同期间 | 每条纳入的后整理与包装线 | 每 1 kg 参考流 | 秤具校准；库存核对；发运记录；托盘返还台账 |
+| `cp_finishing_electricity` | `finishing_and_packaging` | 电力 | 分表或场址总表记录 | 电表 id；读数；区间；设备小时；合格产出 | 优先直接分表；否则采用经核对的因果分配。汇总计量电力，或用有据可查驱动因素分配经核对总量 | kWh | 连续或每班 | 与生产相同期间 | 每条纳入的后整理与包装线 | 每 1 kg 参考流 | 电表校准；能源核对；设备日志 |
 | `cp_final_product_release` | `finishing_and_packaging` | 合格成品参考产品 | 最终秤重、面积、检验和放行记录 | 产品代码；绒头和背衬限定信息；合格质量；合格面积；废次品质量；含湿状态；检验结论；包装质量；时间戳 | 经校准的成品称重和质量放行 | kg 和 m2 | 每卷、每批方块或每次发货 | 与生产相同期间 | 每条纳入的后整理与包装线 | 汇总合格净质量；排除可拆卸运输包装；单独保留废次品质量 | 秤具校准；检验记录；放行授权；质量-面积核对 |
-| `cp_waste_records` | all | 每个单独命名的废物产出 | 过磅单、容器日志和转移联单 | 废物身份；来源过程；质量；污染状态；目的地；处理代码；日期 | 来源处直接称重或经核验转移秤重 | kg | 每个容器或每次转移 | 与生产相同期间 | 每个纳入的场址及废物储存或转移点 | 分别汇总每个物理废物流及目的地；不做避免负荷净额抵扣 | 过磅单；有资质的转移联单；库存平衡 |
+| `cp_waste_records` | all | 每个单独命名的废物产出 | 过磅单、容器日志和转移联单 | 废物身份；来源过程；质量；污染状态；目的地；处理代码；日期 | 来源处直接称重或经核验转移秤重。分别汇总每个物理废物流及目的地；不做避免负荷净额抵扣 | kg | 每个容器或每次转移 | 与生产相同期间 | 每个纳入的场址及废物储存或转移点 | 每 1 kg 参考流 | 过磅单；有资质的转移联单；库存平衡 |
 
 ### 计算规则
 
@@ -683,6 +717,7 @@ status: candidate
 | `calc_latex_dry_solids` | SBR 胶乳和湿背衬胶料 | 干固体 = 湿质量 × 实测或供应商声明固体分数；湿质量和水平衡作为单独字段保留 | 湿质量；固体分数 | kg 背衬干固体 | `us-epa-fabric-coating-1998` |
 | `calc_gas_energy` | 计量天然气 | 能量 = 修正气体体积 × 报告期供应商低位发热值 | 修正气体体积；低位发热值 | MJ 天然气投入 | `eu-textiles-bat-2022` |
 | `calc_process_mass_reconciliation` | 簇绒、背衬和后整理 | 分别核对实测投入、中间转移、合格产出、内部退回、废次品、废物和实测排放；调查并披露残差，不得强行归零 | 所有过程材料记录 | 过程特定质量平衡残差及解释 | `eu-textiles-bat-2022` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

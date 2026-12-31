@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品，不包括一次性包装和可重复使用运输设备的质量 |
 | How well | 符合已申明产品子类、配方、适用时的可可及乳固体声明、适用法规或客户规范以及放行质量标准 |
 | How long or cycle | 在制造门交接点表示一个生产批次；不指定使用期限 |
-| reference_flow_link | 制造场址门口 1 kg 已申明散装产品 |
+| reference_flow_link | `bulk_reference_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 散装的巧克力和其他含有可可的食品（加糖的可可粉除外） `7d08586f-18bc-42f3-b262-54f8d559de12` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品子类；完整配方或配方族标识；总可可固形物及相关可可原料比例；适用时的乳固体和非可可植物脂肪；水分或干物质基准；物理状态；参考点产品温度；散装交付和包装形式；净含量；生产路线；制造地域；适用法规或客户规范；分配方法；数据期间 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　制造场址门口 1 kg 已申明散装产品
 
 ## 4. 计量与单位规则
 
@@ -106,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的每种可可原料实测接收或领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formula_material_records`
@@ -129,7 +131,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的实测接收或领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formula_material_records`
@@ -152,7 +154,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的每种原料实测接收或领用质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formula_material_records`
@@ -178,13 +180,15 @@ sync_with: pcr.en-US.md
 
 根据已领用原料、退回原料以及单独记录的接收或配料损失，计算转入制造步骤的质量。
 
+原始记录基准　每批次及每 1 kg 净散装参考产品。
+
 - 选定流：巧克力或含可可制品已配料原料浆
 - 流属性/单位：Mass / kg
 - 数量规则：转入制造步骤的计算质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次及每 1 kg 净散装参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_yield_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -200,7 +204,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按处理路线计量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_yield_records`
@@ -226,13 +230,15 @@ sync_with: pcr.en-US.md
 
 转移计算得到的已配料原料浆，不增加第二次上游负荷。
 
+原始记录基准　每批次及每 1 kg 净散装参考产品。
+
 - 选定流：巧克力或含可可制品已配料原料浆
 - 流属性/单位：Mass / kg
 - 数量规则：等于 `ingredient_batching` 对应转移输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次及每 1 kg 净散装参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_yield_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -246,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的仪表读数或有文件依据的分表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -269,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的计量或计算交付热能
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_process_energy_records`
@@ -292,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于制造冷却的实测新鲜水补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cooling_water_records`
@@ -318,13 +324,15 @@ sync_with: pcr.en-US.md
 
 记录经实际混合、细化、精炼或等效处理和标准化后转入最终状态调节的质量。
 
+原始记录基准　每批次及每 1 kg 净散装参考产品。
+
 - 选定流：已制造巧克力或含可可制品浆
 - 流属性/单位：Mass / kg
 - 数量规则：与原料、过程损失及滞留物料核对后的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次及每 1 kg 净散装参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_yield_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -340,7 +348,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按去向和法规状态计量的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_batch_yield_records`
@@ -365,7 +373,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或根据浓度和废气流量记录计算的负荷
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
@@ -389,13 +397,15 @@ sync_with: pcr.en-US.md
 
 将已制造产品浆转入最终状态调节和散装发运过程，不重复其上游负荷。
 
+原始记录基准　每批次及每 1 kg 净散装参考产品。
+
 - 选定流：已制造巧克力或含可可制品浆
 - 流属性/单位：Mass / kg
 - 数量规则：等于 `mass_manufacture` 对应转移输出
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次及每 1 kg 净散装参考产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_batch_yield_records`
 - 来源：`eu-jrc-fdm-bref-2019`
@@ -409,7 +419,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装领用量减未使用退回量，并按净灌装产品分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bulk_dispatch_records`
@@ -432,7 +442,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的仪表读数或有文件依据的分表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy_records`
@@ -458,12 +468,14 @@ sync_with: pcr.en-US.md
 
 该流是扣除包装和可重复使用运输设备质量后的归一化参考输出。
 
+产出计量　根据实测灌装或发运质量归一化后的 1 kg 净散装产品。
+
 - 选定流：散装的巧克力和其他含有可可的食品（加糖的可可粉除外） `7d08586f-18bc-42f3-b262-54f8d559de12`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：根据实测灌装或发运质量归一化后的 1 kg 净散装产品
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bulk_dispatch_records`
@@ -480,7 +492,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按材料和处理路线计量的剔除质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bulk_dispatch_records`
@@ -511,7 +523,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于产品接触设备和生产区域清洗的实测新鲜水取用量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -534,7 +546,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于清洗活动的领用、投加或采购记录
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -557,7 +569,7 @@ sync_with: pcr.en-US.md
 - 数量规则：单独仪表读数或有文件依据的共享服务能源分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_shared_service_records`
@@ -590,7 +602,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于生产批次的实测排放量或水量平衡计算值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_wastewater_waste_records`
@@ -613,7 +625,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按物料和处理路线计量的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_wastewater_waste_records`
@@ -638,7 +650,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测排放，或根据采集的活动数据和有文件依据的因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净散装参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emissions_records`
@@ -668,15 +680,15 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_formula_material_records` | `ingredient_batching` | 可可、甜味料、乳制、脂肪及其他配方输入 | 批次配方、仓库领料、接收、退料及供应商记录 | material_id; supplier; upstream_dataset; lot_id; gross_mass; tare_mass; net_mass; moisture_or_dry_matter; returned_mass | 将批准配方与校准秤和库存交易核对 | kg | 每批次或连续生产周期 | 覆盖全部纳入生产批次的代表性报告期 | 为申明产品供料的全部产线和储存点 | 按原料汇总净领用质量并扣除有记录的未使用退料，再按净产品归一化 | 秤具校准；批次追溯；配方批准；库存核对 |
-| `cp_batch_yield_records` | `mass_manufacture` | 中间转移、返工和物料损失 | 批次表、罐液位或秤记录、返工日志、废物单据 | batch_id; input_mass; transfer_mass; retained_mass; rework_mass; waste_mass; destination | 对每批次实测转移量和物料处置进行核对 | kg | 每批次或生产周期 | 与产品输出相同期间 | 申明路线使用的全部制造设备 | 按处置汇总并应用 `calc_mass_balance` | 经校准计量；签字批次记录；废物接收单；核对复审 |
-| `cp_process_energy_records` | `mass_manufacture` | 制造及状态调节用电、外购热和蒸汽 | 分表、公用工程发票、运行时间和设备记录 | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_share; production_mass | 优先采用直接分表，否则采用有文件依据的时间、负荷或产量分配 | kWh 或 MJ | 仪表间隔并按月核对 | 代表性报告期 | 边界内全部过程和最终状态调节设备 | 扣除非生产用途，在归一化前分配有依据的共享用量 | 仪表校准；发票核对；分配工作表；运行日志 |
-| `cp_cooling_water_records` | `mass_manufacture` | 冷却水补充和循环 | 水表、冷却循环日志、排污和排放记录 | source; make_up_volume; recirculated_volume; blowdown_volume; unit; density_assumption | 将补充新鲜水和排放量与循环流量分别计量 | kg 或 m3 | 仪表间隔并按月核对 | 代表性报告期 | 服务于纳入设备的全部冷却循环 | 分别报告净取用和废水；不得把循环流量计为新鲜水 | 仪表校准；水量平衡；维护日志 |
-| `cp_bulk_dispatch_records` | `bulk_conditioning_dispatch` | 净产品、一次性包装、可重复使用设备使用及灌装次品 | 灌装秤记录、发运单、包装领退日志 | lot_id; gross_filled_mass; tare_mass; net_product_mass; packaging_material; packaging_mass; reusable_container_cycles; reject_mass | 将校准灌装记录与发运净质量及包装库存核对 | kg | 每次灌装或发运批次 | 与产品输出相同期间 | 范围内每条散装灌装和发运路线 | 汇总净产品及各材料包装；按有记录周转次数分配可重复使用设备，再归一化 | 秤具校准；发运记录；包装库存核对；容器使用日志 |
-| `cp_cleaning_records` | `cleaning_site_services` | 清洗用水和清洗剂 | CIP 或人工清洗日志、水表、化学品投加记录 | cleaning_event; equipment; water_intake; recycled_water; chemical_id; as_supplied_mass; concentration; start_end_time | 计量或记录每次清洗，并关联到产品或生产周期 | kg 或 m3 | 每次清洗事件 | 代表性报告期 | 产品接触设备及可归属生产区域 | 将直接清洗归给批次；共享清洗按设备清洗时间或产量分配并披露基准 | 仪表和投加校准；卫生记录；化学品库存核对 |
-| `cp_shared_service_records` | `cleaning_site_services` | 制冷、压缩空气、通风、水处理及其他共享能源 | 分表、总表、设备运行时间、维护记录 | service; carrier; energy; runtime; load; allocation_driver; production_mass | 有分表时采用分表，否则采用有文件依据的因果驱动因子 | kWh 或 MJ | 仪表间隔并按月核对 | 代表性报告期 | 可归属于纳入生产的全部共享服务 | 扣除单独计量的过程能源，只分配一次剩余量 | 仪表校准；公用工程核对；分配复审；不重复计算检查 |
-| `cp_wastewater_waste_records` | `cleaning_site_services` | 废水和固体废物 | 排放计量、实验室记录、废物转移联单、处理记录 | stream; mass_or_volume; pH; temperature; COD_or_TOC; relevant_pollutants; waste_material; treatment_route | 计量各流，并保留相关污染物的代表性分析 | kg、m3 或 kg substance | 连续或事件记录，并定期实验室分析 | 代表性报告期 | 每个纳入排放点和固体废物路线 | 归一化前按流、物质和处理路线汇总 | 仪表校准；实验室方法；样品交接链；联单核对 |
-| `cp_direct_emissions_records` | `cleaning_site_services` | 空气、水和土壤直接排放 | 烟气或排放测量、燃料记录、制冷剂日志、批准因子计算 | substance; compartment; measured_concentration; flow; operating_time; activity_amount; factor; factor_source | 法规要求时直接测量；否则用采集活动量乘以有文件依据的适用因子 | kg substance | 与排放源相适应的事件或报告间隔 | 代表性报告期 | 边界内每个相关直接排放源 | 计算各物质负荷，只归给过程或共享服务一次，再归一化 | 校准；实验室报告；因子引用；计算复核 |
+| `cp_formula_material_records` | `ingredient_batching` | 可可、甜味料、乳制、脂肪及其他配方输入 | 批次配方、仓库领料、接收、退料及供应商记录 | material_id; supplier; upstream_dataset; lot_id; gross_mass; tare_mass; net_mass; moisture_or_dry_matter; returned_mass | 将批准配方与校准秤和库存交易核对。按原料汇总净领用质量并扣除有记录的未使用退料，再按净产品归一化 | kg | 每批次或连续生产周期 | 覆盖全部纳入生产批次的代表性报告期 | 为申明产品供料的全部产线和储存点 | 每 1 kg 参考流 | 秤具校准；批次追溯；配方批准；库存核对 |
+| `cp_batch_yield_records` | `mass_manufacture` | 中间转移、返工和物料损失 | 批次表、罐液位或秤记录、返工日志、废物单据 | batch_id; input_mass; transfer_mass; retained_mass; rework_mass; waste_mass; destination | 对每批次实测转移量和物料处置进行核对。按处置汇总并应用 `calc_mass_balance` | kg | 每批次或生产周期 | 与产品输出相同期间 | 申明路线使用的全部制造设备 | 每 1 kg 参考流 | 经校准计量；签字批次记录；废物接收单；核对复审 |
+| `cp_process_energy_records` | `mass_manufacture` | 制造及状态调节用电、外购热和蒸汽 | 分表、公用工程发票、运行时间和设备记录 | meter_id; carrier; opening_reading; closing_reading; unit; batch_or_time_share; production_mass | 优先采用直接分表，否则采用有文件依据的时间、负荷或产量分配。扣除非生产用途，在归一化前分配有依据的共享用量 | kWh 或 MJ | 仪表间隔并按月核对 | 代表性报告期 | 边界内全部过程和最终状态调节设备 | 每 1 kg 参考流 | 仪表校准；发票核对；分配工作表；运行日志 |
+| `cp_cooling_water_records` | `mass_manufacture` | 冷却水补充和循环 | 水表、冷却循环日志、排污和排放记录 | source; make_up_volume; recirculated_volume; blowdown_volume; unit; density_assumption | 将补充新鲜水和排放量与循环流量分别计量。分别报告净取用和废水；不得把循环流量计为新鲜水 | kg 或 m3 | 仪表间隔并按月核对 | 代表性报告期 | 服务于纳入设备的全部冷却循环 | 每 1 kg 参考流 | 仪表校准；水量平衡；维护日志 |
+| `cp_bulk_dispatch_records` | `bulk_conditioning_dispatch` | 净产品、一次性包装、可重复使用设备使用及灌装次品 | 灌装秤记录、发运单、包装领退日志 | lot_id; gross_filled_mass; tare_mass; net_product_mass; packaging_material; packaging_mass; reusable_container_cycles; reject_mass | 将校准灌装记录与发运净质量及包装库存核对。汇总净产品及各材料包装；按有记录周转次数分配可重复使用设备，再归一化 | kg | 每次灌装或发运批次 | 与产品输出相同期间 | 范围内每条散装灌装和发运路线 | 每 1 kg 参考流 | 秤具校准；发运记录；包装库存核对；容器使用日志 |
+| `cp_cleaning_records` | `cleaning_site_services` | 清洗用水和清洗剂 | CIP 或人工清洗日志、水表、化学品投加记录 | cleaning_event; equipment; water_intake; recycled_water; chemical_id; as_supplied_mass; concentration; start_end_time | 计量或记录每次清洗，并关联到产品或生产周期。将直接清洗归给批次；共享清洗按设备清洗时间或产量分配并披露基准 | kg 或 m3 | 每次清洗事件 | 代表性报告期 | 产品接触设备及可归属生产区域 | 每 1 kg 参考流 | 仪表和投加校准；卫生记录；化学品库存核对 |
+| `cp_shared_service_records` | `cleaning_site_services` | 制冷、压缩空气、通风、水处理及其他共享能源 | 分表、总表、设备运行时间、维护记录 | service; carrier; energy; runtime; load; allocation_driver; production_mass | 有分表时采用分表，否则采用有文件依据的因果驱动因子。扣除单独计量的过程能源，只分配一次剩余量 | kWh 或 MJ | 仪表间隔并按月核对 | 代表性报告期 | 可归属于纳入生产的全部共享服务 | 每 1 kg 参考流 | 仪表校准；公用工程核对；分配复审；不重复计算检查 |
+| `cp_wastewater_waste_records` | `cleaning_site_services` | 废水和固体废物 | 排放计量、实验室记录、废物转移联单、处理记录 | stream; mass_or_volume; pH; temperature; COD_or_TOC; relevant_pollutants; waste_material; treatment_route | 计量各流，并保留相关污染物的代表性分析。归一化前按流、物质和处理路线汇总 | kg、m3 或 kg substance | 连续或事件记录，并定期实验室分析 | 代表性报告期 | 每个纳入排放点和固体废物路线 | 每 1 kg 参考流 | 仪表校准；实验室方法；样品交接链；联单核对 |
+| `cp_direct_emissions_records` | `cleaning_site_services` | 空气、水和土壤直接排放 | 烟气或排放测量、燃料记录、制冷剂日志、批准因子计算 | substance; compartment; measured_concentration; flow; operating_time; activity_amount; factor; factor_source | 法规要求时直接测量；否则用采集活动量乘以有文件依据的适用因子。计算各物质负荷，只归给过程或共享服务一次，再归一化 | kg substance | 与排放源相适应的事件或报告间隔 | 代表性报告期 | 边界内每个相关直接排放源 | 每 1 kg 参考流 | 校准；实验室报告；因子引用；计算复核 |
 
 ### 计算规则
 
@@ -688,6 +700,7 @@ sync_with: pcr.en-US.md
 | `calc_water_balance` | 冷却和清洗用水 | 净取水量 = 新鲜水取用量 - 未改变返回产品系统外的水；循环流量单独披露，并按实测排放或核对平衡计算废水 | 新鲜水；回用水；循环；蒸发；产品水；排放 | 净取水量、循环披露和废水 | `eu-jrc-fdm-bref-2019` |
 | `calc_shared_service_allocation` | 共享能源、用水、清洗和处理 | 先归属直接计量量；只对剩余量采用运行时间、设备清洗时间或产量等因果驱动因子分配，并记录驱动因子 | 直接计量数据；共享合计；驱动因子值 | 可归属共享服务数量 | `eu-pef-2021-2279`; `eu-jrc-fdm-bref-2019` |
 | `calc_direct_emission_load` | 实测直接排放 | 排放负荷 = 浓度 x 干态或湿态废气/排水流量 x 运行时间，单位兼容且申明参考条件；或采用采集活动量 x 有文件依据因子 | 浓度和流量，或活动量和因子 | 按隔室的 kg substance | `eu-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

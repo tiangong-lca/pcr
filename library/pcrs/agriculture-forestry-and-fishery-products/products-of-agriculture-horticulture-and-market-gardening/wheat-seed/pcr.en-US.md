@@ -33,11 +33,13 @@ Excluded products are commodity wheat grain for food, feed, starch, ethanol, or 
 | How much | 1 kg |
 | How well | declared seed class, treatment status, moisture basis, physical purity, and germination rate |
 | How long or cycle | one seed production crop cycle; storage duration declared separately when included |
-| reference_flow_link | Reference amount and product flow below |
+| reference_flow_link | `cleaned_wheat_seed_for_sowing` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -112,13 +114,15 @@ This boundary is a data-production abstraction. A declared source seed lot is th
 
 Source seed lot used for multiplication is recorded as an input product flow. Amount rule: site-specific measured mass; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific measured mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_seed_lot_mass`
 - Sources: `unl-wheat-seeding-rate`, `umn-small-grain-seeding-rate`
@@ -135,13 +139,15 @@ Source seed lot used for multiplication is recorded as an input product flow. Am
 
 Nitrogen fertilizer carrier is recorded as an input product flow. Amount rule: measured product mass and kg N; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Urea `3f8850c0-f718-4c4b-8fcb-8fd42e03aa8e`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass and kg N
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -158,13 +164,15 @@ Nitrogen fertilizer carrier is recorded as an input product flow. Amount rule: m
 
 Phosphate fertilizer is recorded as an input product flow. Amount rule: measured product mass; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Phosphate fertilizer `9c196b01-6aad-4252-a6e8-f853853a830c`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Range: Provisional phosphate fertilizer screening estimate
@@ -180,13 +188,15 @@ Phosphate fertilizer is recorded as an input product flow. Amount rule: measured
 
 Potassium fertilizer is recorded as an input product flow. Amount rule: measured product mass; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Potassium fertilizer `dd008d87-16e4-4e85-a048-b9949f6fbca6`
 - Flow property / unit: Mass / kg
 - Amount rule: measured product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fertilizer_input_records`
 - Range: Provisional potassium fertilizer screening estimate
@@ -202,13 +212,15 @@ Potassium fertilizer is recorded as an input product flow. Amount rule: measured
 
 Irrigation water supplied as a product input is recorded as an input product flow. Amount rule: measured irrigation water mass; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Irrigation water `4ad684b1-8e85-4dee-8d9c-55d1fa2d4432`
 - Flow property / unit: Mass / kg
 - Amount rule: measured irrigation water mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_irrigation_water_records`
 - Range: Provisional irrigation water screening estimate
@@ -224,13 +236,15 @@ Irrigation water supplied as a product input is recorded as an input product flo
 
 Field machinery fuel is recorded as an input product flow. Amount rule: measured field fuel use; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Diesel, burned in agricultural machinery `57e0b1a3-2d05-46b2-b61b-cf7b5b167c6f`
 - Flow property / unit: Mass / kg
 - Amount rule: measured field fuel use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_fuel_records`
 - Range: Provisional field fuel screening estimate
@@ -246,13 +260,15 @@ Field machinery fuel is recorded as an input product flow. Amount rule: measured
 
 Crop protection herbicide proxy is recorded as an input product flow. Amount rule: measured active ingredient or formulated product mass; normalization basis: per active ingredient or formulated product.
 
+Source basis — per active ingredient or formulated product.
+
 - Selected flow: Herbicide `c1370404-9e2b-4ed6-ba96-c094f74e0f2d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per active ingredient or formulated product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_protection_records`
 - Range: Provisional herbicide screening estimate
@@ -268,13 +284,15 @@ Crop protection herbicide proxy is recorded as an input product flow. Amount rul
 
 Crop protection fungicide proxy is recorded as an input product flow. Amount rule: measured active ingredient or formulated product mass; normalization basis: per active ingredient or formulated product.
 
+Source basis — per active ingredient or formulated product.
+
 - Selected flow: Azoxystrobin `8a1f4968-6428-413f-a50b-b413bf9190cf`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per active ingredient or formulated product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_protection_records`
 - Range: Provisional fungicide screening estimate
@@ -290,13 +308,15 @@ Crop protection fungicide proxy is recorded as an input product flow. Amount rul
 
 Crop protection insecticide proxy is recorded as an input product flow. Amount rule: measured active ingredient or formulated product mass; normalization basis: per active ingredient or formulated product.
 
+Source basis — per active ingredient or formulated product.
+
 - Selected flow: Insecticide `ba2ec0c8-d5da-4ca8-bf9f-317478a1ce1b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per active ingredient or formulated product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_crop_protection_records`
 - Range: Provisional insecticide screening estimate
@@ -318,12 +338,14 @@ No waste input is normally required for the field multiplication process. Includ
 
 Land occupation is recorded as an input elementary flow. Amount rule: measured field area and crop duration; normalization basis: per crop cycle.
 
+Source basis — per crop cycle.
+
 - Selected flow: Select applicable elementary flow for land occupation
 - Flow property / unit: Area-time / ha a
 - Amount rule: measured field area and crop duration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per crop cycle
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Crop cycle (`crop_cycle`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_land_use_records`
@@ -332,13 +354,15 @@ Land occupation is recorded as an input elementary flow. Amount rule: measured f
 
 Water withdrawal is recorded as an input elementary flow. Amount rule: calculated from irrigation water record; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from irrigation water record
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_irrigation_water_records`
 - Range: Provisional water withdrawal screening estimate
@@ -358,13 +382,15 @@ Water withdrawal is recorded as an input elementary flow. Amount rule: calculate
 
 Harvested wheat seed crop is recorded as an output product flow. Amount rule: measured harvested mass; normalization basis: field subprocess quantitative reference.
 
+Source basis — field subprocess quantitative reference.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - Flow property / unit: Mass / kg
 - Amount rule: measured harvested mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: field subprocess quantitative reference
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_harvested_seed_mass`
 - Range: Harvested seed output identity
@@ -381,13 +407,15 @@ Harvested wheat seed crop is recorded as an output product flow. Amount rule: me
 
 Straw or field residue is recorded as an output product flow. Amount rule: measured residue mass when it crosses the boundary; normalization basis: per 1,000 kg harvested seed crop.
 
+Source basis — per 1,000 kg harvested seed crop.
+
 - Selected flow: Wheat straw `bcaf0254-cdd3-43d1-823a-2f69df3801d8`
 - Flow property / unit: Mass / kg
 - Amount rule: measured residue mass when it crosses the boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg harvested seed crop
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_field_residue_records`
 - Range: Provisional straw or residue screening estimate
@@ -409,12 +437,14 @@ Declare any field waste sent to treatment separately when it leaves the field bo
 
 Direct soil N2O emission to air is recorded as an output elementary flow. Amount rule: calculate from N inputs; IPCC EF1 default is 1 percent of applied N as N2O-N; normalization basis: per N input.
 
+Source basis — per N input.
+
 - Selected flow: nitrous oxide, emissions to air unspecified `08a91e70-3ddc-11dd-94c3-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculate from N inputs; IPCC EF1 default is 1 percent of applied N as N2O-N
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -431,12 +461,14 @@ Direct soil N2O emission to air is recorded as an output elementary flow. Amount
 
 Ammonia volatilization to air is recorded as an output elementary flow. Amount rule: site-specific or regional emission method; normalization basis: per N input.
 
+Source basis — per N input.
+
 - Selected flow: ammonia, emissions to air unspecified `08a91e70-3ddc-11dd-a2a9-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific or regional emission method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -453,12 +485,14 @@ Ammonia volatilization to air is recorded as an output elementary flow. Amount r
 
 Nitrate leaching to water is recorded as an output elementary flow. Amount rule: site-specific or regional emission method; normalization basis: per N input.
 
+Source basis — per N input.
+
 - Selected flow: nitrate, emissions to fresh water `4d9a8790-3ddd-11dd-8d68-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-specific or regional emission method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per N input
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Nitrogen input (`n_input`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ipcc-2019-managed-soils-n2o`
@@ -475,12 +509,14 @@ Nitrate leaching to water is recorded as an output elementary flow. Amount rule:
 
 Fossil carbon dioxide from field energy is recorded as an output elementary flow. Amount rule: calculated from field fuel records and emission factor; normalization basis: per fuel inventory.
 
+Source basis — per fuel inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from field fuel records and emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per fuel inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_field_fuel_records`
@@ -503,13 +539,15 @@ Fossil carbon dioxide from field energy is recorded as an output elementary flow
 
 Harvested seed crop input is recorded as an input product flow. Amount rule: 1,000-1,250 kg; normalization basis: per 1,000 kg cleaned seed output.
 
+Source basis — per 1,000 kg cleaned seed output.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - Flow property / unit: Mass / kg
 - Amount rule: 1,000-1,250 kg
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per 1,000 kg cleaned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: External source (`external_source`)
 - Sources: `usda-seed-cleaning-handling`
 - Range: Seed cleaning input yield range
@@ -526,13 +564,15 @@ Harvested seed crop input is recorded as an input product flow. Amount rule: 1,0
 
 Electricity for drying, cleaning, grading, treatment, and packaging is recorded as an input product flow. Amount rule: measured electricity use; normalization basis: per 1,000 kg cleaned seed output.
 
+Source basis — per 1,000 kg cleaned seed output.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured electricity use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cleaned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_energy_records`
 - Sources: `usda-seed-cleaning-handling`
@@ -549,13 +589,15 @@ Electricity for drying, cleaning, grading, treatment, and packaging is recorded 
 
 Seed treatment fungicide proxy is recorded as an input product flow. Amount rule: measured active ingredient or formulated product mass; normalization basis: per kg treated seed.
 
+Source basis — per kg treated seed.
+
 - Selected flow: Azoxystrobin `8a1f4968-6428-413f-a50b-b413bf9190cf`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg treated seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_treatment_records`
 - Range: Provisional seed treatment fungicide screening estimate
@@ -571,13 +613,15 @@ Seed treatment fungicide proxy is recorded as an input product flow. Amount rule
 
 Seed treatment insecticide proxy is recorded as an input product flow. Amount rule: measured active ingredient or formulated product mass; normalization basis: per kg treated seed.
 
+Source basis — per kg treated seed.
+
 - Selected flow: Insecticide `ba2ec0c8-d5da-4ca8-bf9f-317478a1ce1b`
 - Flow property / unit: Mass / kg
 - Amount rule: measured active ingredient or formulated product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg treated seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_treatment_records`
 - Range: Provisional seed treatment insecticide screening estimate
@@ -593,13 +637,15 @@ Seed treatment insecticide proxy is recorded as an input product flow. Amount ru
 
 Packaging unit is recorded as an input product flow. Amount rule: measured bag count and capacity; normalization basis: per 1,000 kg packaged seed.
 
+Source basis — per 1,000 kg packaged seed.
+
 - Selected flow: Woven polypropylene bag `9bfaad07-355e-467a-9bab-f95094e7c869`
 - Flow property / unit: Number of items / item
 - Amount rule: measured bag count and capacity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_input_records`
 - Range: Provisional packaging unit screening estimate
@@ -627,12 +673,14 @@ Include direct dust emissions, water use, and combustion emissions when plant re
 
 Cleaned wheat seed for sowing is recorded as an output product flow. Amount rule: measured cleaned seed mass; normalization basis: PCR reference output.
 
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`
 - Flow property / unit: Mass / kg
-- Amount rule: measured cleaned seed mass
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: PCR reference output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaned_seed_mass`
@@ -650,13 +698,15 @@ Cleaned wheat seed for sowing is recorded as an output product flow. Amount rule
 
 Marketable straw or residue owned by seed plant is recorded as an output product flow. Amount rule: optional; normalization basis: only if included in seed plant boundary.
 
+Source basis — only if included in seed plant boundary.
+
 - Selected flow: Wheat straw `bcaf0254-cdd3-43d1-823a-2f69df3801d8`
 - Flow property / unit: Mass / kg
 - Amount rule: optional
 - Value mode: Not applicable (`not_applicable`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: only if included in seed plant boundary
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 
 ##### Waste flows
@@ -665,13 +715,15 @@ Marketable straw or residue owned by seed plant is recorded as an output product
 
 Screenings, rejected seed, dust, and off-grade material is recorded as an output waste flow. Amount rule: measured reject mass; normalization basis: per 1,000 kg cleaned seed output.
 
+Source basis — per 1,000 kg cleaned seed output.
+
 - Selected flow: Rejects `e6d6aa78-105e-4acc-a84b-46f68765a1cc`
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cleaned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reject_mass`
 - Sources: `usda-seed-cleaning-handling`
@@ -688,13 +740,15 @@ Screenings, rejected seed, dust, and off-grade material is recorded as an output
 
 Packaging waste is recorded as an output waste flow. Amount rule: measured packaging waste mass; normalization basis: per 1,000 kg packaged seed.
 
+Source basis — per 1,000 kg packaged seed.
+
 - Selected flow: Select applicable packaging waste flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured packaging waste mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg packaged seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste_records`
 - Range: Provisional packaging waste screening estimate
@@ -712,13 +766,15 @@ Packaging waste is recorded as an output waste flow. Amount rule: measured packa
 
 Cleaning dust emitted to air is recorded as an output elementary flow. Amount rule: measured or calculated cleaning dust mass; normalization basis: per 1,000 kg cleaned seed output.
 
+Source basis — per 1,000 kg cleaned seed output.
+
 - Selected flow: Select applicable particulate flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured or calculated cleaning dust mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg cleaned seed output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_dust_records`
 - Sources: `usda-seed-cleaning-handling`
@@ -735,12 +791,14 @@ Cleaning dust emitted to air is recorded as an output elementary flow. Amount ru
 
 Fossil carbon dioxide from conditioning energy is recorded as an output elementary flow. Amount rule: calculated from conditioning energy records and emission factor; normalization basis: per process inventory.
 
+Source basis — per process inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from conditioning energy records and emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per process inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_energy_records`
@@ -763,12 +821,14 @@ Fossil carbon dioxide from conditioning energy is recorded as an output elementa
 
 Storage electricity is recorded as an input product flow. Amount rule: measured storage electricity use; normalization basis: per storage duration.
 
+Source basis — per storage duration.
+
 - Selected flow: alternating current `4d0361a3-56cc-45f9-aa42-bb9103285bf9`
 - Flow property / unit: Net calorific value / MJ or kWh
 - Amount rule: measured storage electricity use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_energy_records`
@@ -785,12 +845,14 @@ Storage electricity is recorded as an input product flow. Amount rule: measured 
 
 Delivery transport fuel is recorded as an input product flow. Amount rule: measured delivery fuel or route fuel estimate; normalization basis: per tonne-km.
 
+Source basis — per tonne-km.
+
 - Selected flow: Diesel oil `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivery fuel or route fuel estimate
 - Value mode: Modelled estimate (`modelled_estimate`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per tonne-km
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivery_transport_records`
@@ -824,7 +886,7 @@ Declared delivered product is recorded as an output product flow. Amount rule: m
 - Amount rule: measured delivered seed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: if reference flow is delivered seed
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_delivered_seed_mass`
@@ -835,13 +897,15 @@ Declared delivered product is recorded as an output product flow. Amount rule: m
 
 Storage loss or damaged seed is recorded as an output waste flow. Amount rule: measured storage loss or damaged seed mass; normalization basis: per 1,000 kg stored seed.
 
+Source basis — per 1,000 kg stored seed.
+
 - Selected flow: Rejects `e6d6aa78-105e-4acc-a84b-46f68765a1cc`
 - Flow property / unit: Mass / kg
 - Amount rule: measured storage loss or damaged seed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg stored seed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_loss_records`
 - Range: Provisional storage loss screening estimate
@@ -859,12 +923,14 @@ Storage loss or damaged seed is recorded as an output waste flow. Amount rule: m
 
 Fossil carbon dioxide from storage or transport energy is recorded as an output elementary flow. Amount rule: calculated from storage energy and delivery transport records; normalization basis: per process inventory.
 
+Source basis — per process inventory.
+
 - Selected flow: carbon dioxide (fossil), emissions to air unspecified `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from storage energy and delivery transport records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per process inventory
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_delivery_transport_records`
@@ -894,25 +960,25 @@ Rejected seed, screenings, straw, and packaging waste must have declared fates, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_source_seed_lot_mass | field_seed_multiplication | Source seed lot used for multiplication | seed lot receiving record | lot id; supplier or source field; propagation class; mass; moisture basis; seed class | weighbridge, calibrated scale, or supplier primary activity record | kg | per seed lot | crop cycle | seed multiplication site | sum seed lot mass and normalize to harvested seed output | scale calibration, receiving record, and seed lot certificate |
-| cp_harvested_seed_mass | field_seed_multiplication | Harvested wheat seed crop | harvest and field receiving record | field id; harvest date; harvested mass; moisture basis | weighbridge or calibrated scale | kg | per harvest event | crop cycle | seed multiplication site | sum harvested mass at declared moisture basis | scale calibration and harvest record |
-| cp_fertilizer_input_records | field_seed_multiplication | fertilizer inputs | input application record | product name; nutrient content; product mass; application date; field id | farm operation log, invoice, or applicator record | kg product and kg nutrient | per application | crop cycle | seed multiplication site | sum product and nutrient mass and normalize to harvested seed output | invoice, field log, applicator record |
-| cp_irrigation_water_records | field_seed_multiplication | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated seed multiplication field | sum irrigation water and convert to mass where needed | meter record, pumping log, or water invoice |
-| cp_field_fuel_records | field_seed_multiplication | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics | kg or L converted to kg | per field operation | crop cycle | seed multiplication site | sum fuel by operation and normalize to harvested seed output | fuel log, invoice, or telematics record |
-| cp_crop_protection_records | field_seed_multiplication | crop protection products | crop protection application record | product name; active ingredient; formulated product mass; application date; field id | farm spray log or applicator record | kg active ingredient or kg product | per application | crop cycle | seed multiplication site | sum active ingredient or product mass and normalize to harvested seed output | spray log, product label, or applicator record |
-| cp_land_use_records | field_seed_multiplication | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record | ha and crop duration | per crop cycle | crop cycle | seed multiplication site | multiply area by crop duration where area-time is required | field map, GIS record, or farm record |
-| cp_field_residue_records | field_seed_multiplication | straw or field residue | residue handling record | field id; residue stream; mass; fate | baling ticket, scale record, or field residue management log | kg | per residue handling event | crop cycle | seed multiplication site | sum residue mass crossing the boundary and declare fate | scale record, baling ticket, or field log |
-| cp_cleaned_seed_mass | seed_conditioning_and_treatment | Cleaned wheat seed for sowing | conditioning output record | batch id; cleaned seed mass; moisture basis; physical purity; germination rate | calibrated scale plus quality test record | kg | per cleaned seed batch | conditioning campaign | seed conditioning facility | sum accepted cleaned seed batches at declared moisture basis | scale calibration and seed quality test |
-| cp_reject_mass | seed_conditioning_and_treatment | Screenings, rejected seed, dust, and off-grade material | conditioning reject record | batch id; reject stream; mass; fate | calibrated scale or container mass balance | kg | per conditioning batch | conditioning campaign | seed conditioning facility | sum reject streams and declare fate | scale record, reject log, and fate record |
-| cp_conditioning_energy_records | seed_conditioning_and_treatment | conditioning energy | facility energy record | meter id; energy type; quantity; period; process line | meter reading, utility bill, or equipment log | kWh, MJ, or fuel kg | per conditioning campaign | conditioning campaign | seed conditioning facility | allocate and normalize energy to cleaned seed output | meter record, utility bill, or equipment log |
-| cp_seed_treatment_records | seed_conditioning_and_treatment | seed treatment chemicals | seed treatment application record | treatment product; active ingredient; dose; treated seed mass; batch id | treatment log or supplier treatment certificate | kg active ingredient or kg product | per treated batch | conditioning campaign | seed conditioning facility | sum treatment chemical mass and normalize to treated seed mass | treatment log, product label, or supplier certificate |
-| cp_packaging_input_records | seed_conditioning_and_treatment | packaging units | packaging use record | packaging type; item count; capacity; mass when available; batch id | packaging inventory issue record or packing line log | item and kg where available | per packaged batch | conditioning campaign | seed conditioning facility | sum packaging items and convert to mass when required | packing log or packaging inventory record |
-| cp_packaging_waste_records | seed_conditioning_and_treatment | packaging waste | packaging waste record | waste type; mass; fate; batch or period | scale record or waste contractor record | kg | per waste shipment or campaign | conditioning campaign | seed conditioning facility | sum packaging waste by fate | scale ticket or waste contractor record |
-| cp_cleaning_dust_records | seed_conditioning_and_treatment | cleaning dust emitted to air | dust collection or emission record | dust collector mass; emission estimate; operating period | dust collector log, maintenance record, or emission calculation | kg | per campaign or operating period | conditioning campaign | seed conditioning facility | sum collected or emitted dust and normalize to cleaned seed output | dust collector log or emission calculation |
-| cp_storage_energy_records | storage_and_delivery | storage electricity | storage energy record | meter id; energy quantity; storage period; stored mass | meter reading or utility bill | kWh or MJ | per storage period | declared storage duration | storage site | allocate storage energy by stored mass and duration | meter record or utility bill |
-| cp_delivery_transport_records | storage_and_delivery | delivery transport fuel | transport service record | route; distance; vehicle; fuel quantity or tonne-km; delivered mass | fuel log, carrier invoice, or transport dispatch record | kg fuel or tonne-km | per shipment | delivery period | declared delivery route | sum route-specific transport service and normalize to delivered seed | carrier invoice, dispatch record, or fuel log |
-| cp_delivered_seed_mass | storage_and_delivery | declared delivered product | delivery or dispatch record | lot id; delivered mass; delivery date; receiver or gate; moisture basis | weighbridge, calibrated scale, or dispatch record | kg | per shipment | delivery period | declared delivery route | sum delivered seed mass at declared moisture basis | dispatch record, scale ticket, or delivery note |
-| cp_storage_loss_records | storage_and_delivery | storage loss or damaged seed | storage loss record | lot id; loss mass; damage category; fate | inventory reconciliation, scale record, or disposal record | kg | per storage period or lot | declared storage duration | storage site | sum storage loss and declare fate | inventory reconciliation, scale record, or disposal record |
+| cp_source_seed_lot_mass | field_seed_multiplication | Source seed lot used for multiplication | seed lot receiving record | lot id; supplier or source field; propagation class; mass; moisture basis; seed class | weighbridge, calibrated scale, or supplier primary activity record. sum seed lot mass and normalize to harvested seed output | kg | per seed lot | crop cycle | seed multiplication site | per 1 kg reference flow | scale calibration, receiving record, and seed lot certificate |
+| cp_harvested_seed_mass | field_seed_multiplication | Harvested wheat seed crop | harvest and field receiving record | field id; harvest date; harvested mass; moisture basis | weighbridge or calibrated scale. sum harvested mass at declared moisture basis | kg | per harvest event | crop cycle | seed multiplication site | per 1 kg reference flow | scale calibration and harvest record |
+| cp_fertilizer_input_records | field_seed_multiplication | fertilizer inputs | input application record | product name; nutrient content; product mass; application date; field id | farm operation log, invoice, or applicator record. sum product and nutrient mass and normalize to harvested seed output | kg product and kg nutrient | per application | crop cycle | seed multiplication site | per 1 kg reference flow | invoice, field log, applicator record |
+| cp_irrigation_water_records | field_seed_multiplication | irrigation water | irrigation record | water source; volume or mass; pumping period; field id | meter reading, pumping log, or water invoice. sum irrigation water and convert to mass where needed | kg or m3 converted to kg | per irrigation event | crop cycle | irrigated seed multiplication field | per 1 kg reference flow | meter record, pumping log, or water invoice |
+| cp_field_fuel_records | field_seed_multiplication | field machinery fuel | field operation fuel record | operation; machine; fuel type; fuel quantity; field id | fuel log, invoice, or machine telematics. sum fuel by operation and normalize to harvested seed output | kg or L converted to kg | per field operation | crop cycle | seed multiplication site | per 1 kg reference flow | fuel log, invoice, or telematics record |
+| cp_crop_protection_records | field_seed_multiplication | crop protection products | crop protection application record | product name; active ingredient; formulated product mass; application date; field id | farm spray log or applicator record. sum active ingredient or product mass and normalize to harvested seed output | kg active ingredient or kg product | per application | crop cycle | seed multiplication site | per 1 kg reference flow | spray log, product label, or applicator record |
+| cp_land_use_records | field_seed_multiplication | land occupation | field area record | field id; planted area; crop duration | farm field record or GIS area record. multiply area by crop duration where area-time is required | ha and crop duration | per crop cycle | crop cycle | seed multiplication site | per 1 kg reference flow | field map, GIS record, or farm record |
+| cp_field_residue_records | field_seed_multiplication | straw or field residue | residue handling record | field id; residue stream; mass; fate | baling ticket, scale record, or field residue management log. sum residue mass crossing the boundary and declare fate | kg | per residue handling event | crop cycle | seed multiplication site | per 1 kg reference flow | scale record, baling ticket, or field log |
+| cp_cleaned_seed_mass | seed_conditioning_and_treatment | Cleaned wheat seed for sowing | conditioning output record | batch id; cleaned seed mass; moisture basis; physical purity; germination rate | calibrated scale plus quality test record. sum accepted cleaned seed batches at declared moisture basis | kg | per cleaned seed batch | conditioning campaign | seed conditioning facility | per 1 kg reference flow | scale calibration and seed quality test |
+| cp_reject_mass | seed_conditioning_and_treatment | Screenings, rejected seed, dust, and off-grade material | conditioning reject record | batch id; reject stream; mass; fate | calibrated scale or container mass balance. sum reject streams and declare fate | kg | per conditioning batch | conditioning campaign | seed conditioning facility | per 1 kg reference flow | scale record, reject log, and fate record |
+| cp_conditioning_energy_records | seed_conditioning_and_treatment | conditioning energy | facility energy record | meter id; energy type; quantity; period; process line | meter reading, utility bill, or equipment log. allocate and normalize energy to cleaned seed output | kWh, MJ, or fuel kg | per conditioning campaign | conditioning campaign | seed conditioning facility | per 1 kg reference flow | meter record, utility bill, or equipment log |
+| cp_seed_treatment_records | seed_conditioning_and_treatment | seed treatment chemicals | seed treatment application record | treatment product; active ingredient; dose; treated seed mass; batch id | treatment log or supplier treatment certificate. sum treatment chemical mass and normalize to treated seed mass | kg active ingredient or kg product | per treated batch | conditioning campaign | seed conditioning facility | per 1 kg reference flow | treatment log, product label, or supplier certificate |
+| cp_packaging_input_records | seed_conditioning_and_treatment | packaging units | packaging use record | packaging type; item count; capacity; mass when available; batch id | packaging inventory issue record or packing line log. sum packaging items and convert to mass when required | item and kg where available | per packaged batch | conditioning campaign | seed conditioning facility | per 1 kg reference flow | packing log or packaging inventory record |
+| cp_packaging_waste_records | seed_conditioning_and_treatment | packaging waste | packaging waste record | waste type; mass; fate; batch or period | scale record or waste contractor record. sum packaging waste by fate | kg | per waste shipment or campaign | conditioning campaign | seed conditioning facility | per 1 kg reference flow | scale ticket or waste contractor record |
+| cp_cleaning_dust_records | seed_conditioning_and_treatment | cleaning dust emitted to air | dust collection or emission record | dust collector mass; emission estimate; operating period | dust collector log, maintenance record, or emission calculation. sum collected or emitted dust and normalize to cleaned seed output | kg | per campaign or operating period | conditioning campaign | seed conditioning facility | per 1 kg reference flow | dust collector log or emission calculation |
+| cp_storage_energy_records | storage_and_delivery | storage electricity | storage energy record | meter id; energy quantity; storage period; stored mass | meter reading or utility bill. allocate storage energy by stored mass and duration | kWh or MJ | per storage period | declared storage duration | storage site | per 1 kg reference flow | meter record or utility bill |
+| cp_delivery_transport_records | storage_and_delivery | delivery transport fuel | transport service record | route; distance; vehicle; fuel quantity or tonne-km; delivered mass | fuel log, carrier invoice, or transport dispatch record. sum route-specific transport service and normalize to delivered seed | kg fuel or tonne-km | per shipment | delivery period | declared delivery route | per 1 kg reference flow | carrier invoice, dispatch record, or fuel log |
+| cp_delivered_seed_mass | storage_and_delivery | declared delivered product | delivery or dispatch record | lot id; delivered mass; delivery date; receiver or gate; moisture basis | weighbridge, calibrated scale, or dispatch record. sum delivered seed mass at declared moisture basis | kg | per shipment | delivery period | declared delivery route | per 1 kg reference flow | dispatch record, scale ticket, or delivery note |
+| cp_storage_loss_records | storage_and_delivery | storage loss or damaged seed | storage loss record | lot id; loss mass; damage category; fate | inventory reconciliation, scale record, or disposal record. sum storage loss and declare fate | kg | per storage period or lot | declared storage duration | storage site | per 1 kg reference flow | inventory reconciliation, scale record, or disposal record |
 
 ### Calculation Rules
 
@@ -924,6 +990,9 @@ Rejected seed, screenings, straw, and packaging waste must have declared fates, 
 | calculate_field_energy_co2 | field energy fossil CO2 | fuel quantity * declared fuel emission factor, normalized to harvested seed output | cp_field_fuel_records; cp_harvested_seed_mass | kg fossil CO2 from field energy per reference output |  |
 | calculate_conditioning_energy_co2 | conditioning energy fossil CO2 | conditioning energy quantity * declared energy emission factor, normalized to cleaned seed output | cp_conditioning_energy_records; cp_cleaned_seed_mass | kg fossil CO2 from conditioning energy per reference output |  |
 | calculate_storage_delivery_energy_co2 | storage and delivery fossil CO2 | storage energy and delivery transport energy * declared emission factors, normalized to delivered or stored seed | cp_storage_energy_records; cp_delivery_transport_records | kg fossil CO2 from storage and delivery energy per reference output |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
+| `calc_route_output` | Reference quantity and route selection | Use `cleaned_wheat_seed_for_sowing` for seed released after conditioning and treatment. At a delivery gate use `declared_delivered_product` after storage and delivery losses. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

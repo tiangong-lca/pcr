@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 去除包装的去壳榛子仁净质量 |
 | How well | 符合已声明的榛仁形态、已声明时的商业类型或品种、质量标识、尺寸或口径、水分基准、缺陷筛选准则和包装状态 |
 | How long or cycle | 一个可识别生产批次或生产活动直至设施门口放行；不指定使用寿命 |
-| reference_flow_link | 过程 `final_conditioning_and_packing` 的输出行 `shelled_hazelnuts_reference` |
+| reference_flow_link | `shelled_hazelnuts_reference` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg 净质量 |
+| 参考数量 | 1 |
 | 参考产品流 | 去壳榛子 `310457e0-388d-4c3a-9090-b4bbc5288d05` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 生榛仁状态；整粒、碎粒或已声明的混合；已声明时的商业类型或品种；产地；收获年或批次期间；质量标识；尺寸或口径；水分含量及测量基准；壳碎片、异物和缺陷筛选准则；`dry_route` 或 `wet_route`；散装或包装规格 |
 
 构建前景数据包时，`必需限定信息` 中列出的信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `final_conditioning_and_packing` 的输出行 `shelled_hazelnuts_reference`
+
+计量口径　1 kg 净质量
 
 ## 4. 计量与单位规则
 
@@ -104,7 +108,7 @@ sync_with: pcr.en-US.md
 - 数量规则：所表示批次或经核对生产活动接收的净质量测量值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_mass_and_identity`
@@ -122,13 +126,15 @@ sync_with: pcr.en-US.md
 
 计量或分配的电力覆盖本过程中实际运行的接收、输送、预清理、通风和调理设备。
 
+原始记录基准　每 1 kg 转入脱壳的已准备带壳榛子。
+
 - 选定流：与设施相适应的电力供应；在所生产数据集中解析产品流
 - 流属性/单位：Energy / kWh
 - 数量规则：计量用电，或从设施电表向所表示设备和期间进行的有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转入脱壳的已准备带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_utilities`
 - 来源：
@@ -145,13 +151,15 @@ sync_with: pcr.en-US.md
 
 只有在设施门口接收后且脱壳前进行加热或干燥时才记录本投入；接收前干燥仍属于上游。
 
+原始记录基准　每 1 kg 转入脱壳的已准备带壳榛子。
+
 - 选定流：场址特定的热力或燃料供应；在所生产数据集中分别解析各能源载体
 - 流属性/单位：Energy / MJ
 - 数量规则：归属于现场调理作业的计量能源或采购记录能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 转入脱壳的已准备带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_utilities`
 - 来源：
@@ -178,13 +186,15 @@ sync_with: pcr.en-US.md
 
 转入脱壳的测量流保持批次身份，并单独报告任何水分校正。
 
+原始记录基准　每 1 kg 转入脱壳的已准备带壳榛子。
+
 - 选定流：Prepared in-shell hazelnuts；内部产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入 `shelling_and_sorting` 的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 转入脱壳的已准备带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_mass_and_identity`
 - 来源：
@@ -195,13 +205,15 @@ sync_with: pcr.en-US.md
 
 按实际去向记录离开前景控制的异物和拒收来料榛子，不从公用工程记录中扣除。
 
+原始记录基准　每 1 kg 接收的带壳榛子。
+
 - 选定流：在所生产数据集中按材料和处理路线解析的场址特定废物流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往各废物处理路线的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 接收的带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_receipt_mass_and_identity`
 - 来源：
@@ -228,13 +240,15 @@ sync_with: pcr.en-US.md
 
 扣除任何已披露库存变化后，本内部产品投入等于 `receipt_and_preparation` 的测量输出。
 
+原始记录基准　每 1 kg 分选榛仁中间品。
+
 - 选定流：Prepared in-shell hazelnuts；内部产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：与 `prepared_in_shell_hazelnuts` 匹配的转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分选榛仁中间品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -243,13 +257,15 @@ sync_with: pcr.en-US.md
 
 电力覆盖实际使用的破壳、分离、风选、输送、检验和分选设备。
 
+原始记录基准　每 1 kg 分选榛仁中间品。
+
 - 选定流：与设施相适应的电力供应；在所生产数据集中解析产品流
 - 流属性/单位：Energy / kWh
 - 数量规则：计量用电，或从设施电表向所表示设备和期间进行的有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分选榛仁中间品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_utilities`
 - 来源：
@@ -276,13 +292,15 @@ sync_with: pcr.en-US.md
 
 转入最终调理的榛仁流在壳和缺陷分离后、任何路线特定最终作业前测量。
 
+原始记录基准　每 1 kg 分选榛仁中间品。
+
 - 选定流：Hazelnut kernel intermediate；内部产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入 `final_conditioning_and_packing` 的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分选榛仁中间品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -291,13 +309,15 @@ sync_with: pcr.en-US.md
 
 只有当榛子壳满足有文件依据的去向产品接收准则并作为共产品离开时，才在此记录。同一壳质量不得同时报告为废物。
 
+原始记录基准　每 1 kg 分选榛仁中间品。
+
 - 选定流：场址特定共产品 Hazelnut shells；在所生产数据集中解析产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：交付用于有文件依据的有益用途或销售的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 分选榛仁中间品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -306,13 +326,15 @@ sync_with: pcr.en-US.md
 
 只有当等外或碎榛仁作为产品转移且具有有文件依据的用途或客户时，才在此记录；否则使用下方废物行，绝不能两者同时使用。
 
+原始记录基准　每 1 kg 分选榛仁中间品。
+
 - 选定流：场址特定可用 Hazelnut kernel fraction；在所生产数据集中解析产品流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：作为产品转移的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 分选榛仁中间品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -323,13 +345,15 @@ sync_with: pcr.en-US.md
 
 在此按去向记录送往废物处理的壳。报告为 `marketed_hazelnut_shells` 的壳不进入本行。
 
+原始记录基准　每 1 kg 进入脱壳的已准备带壳榛子。
+
 - 选定流：在所生产数据集中按处理路线解析的 Hazelnut shell waste
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往各废物处理路线的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 进入脱壳的已准备带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -346,13 +370,15 @@ sync_with: pcr.en-US.md
 
 无有文件依据产品去向的榛仁组分和异物按处理路线报告，不计作共产品。
 
+原始记录基准　每 1 kg 进入脱壳的已准备带壳榛子。
+
 - 选定流：在所生产数据集中按材料和处理路线解析的场址特定 food-processing waste
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：送往各废物处理路线的测量质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 进入脱壳的已准备带壳榛子
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_shelling_mass_balance`
 - 来源：
@@ -384,7 +410,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与 `sorted_kernel_intermediate` 匹配的转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_final_mass_and_release`
@@ -399,7 +425,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量用电，或从设施电表向所表示设备和期间进行的有文件依据的分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_utilities_and_route`
@@ -422,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入有意榛仁水洗的计量水量或批次记录水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg `wet_route` 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_utilities_and_route`
@@ -445,7 +471,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于水洗后干燥的计量能源或采购记录能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg `wet_route` 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_utilities_and_route`
@@ -468,7 +494,7 @@ sync_with: pcr.en-US.md
 - 数量规则：与已包装输出核对的采购或材料清单质量，并单独识别可重复使用包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -496,12 +522,14 @@ sync_with: pcr.en-US.md
 
 只有记录必需限定信息和所选路线后，参考输出才可放行。
 
+产出计量　按 `calc_reference_normalization` 归一化后的 1 kg 净产品。
+
 - 选定流：去壳榛子 `310457e0-388d-4c3a-9090-b4bbc5288d05`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：按 `calc_reference_normalization` 归一化后的 1 kg 净产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：
@@ -527,7 +555,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放量，或以采集的用水和持水记录计算的批次平衡量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg `wet_route` 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_final_utilities_and_route`
@@ -550,7 +578,7 @@ sync_with: pcr.en-US.md
 - 数量规则：测量废物，或包装投入减去已包装和退回组件后的核对量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 去壳榛子仁参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -583,13 +611,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_mass_and_identity` | `receipt_and_preparation` | 来料、已准备及去除材料的质量和身份 | 秤单、接收记录、水分测试和去向记录 | lot_id; origin; crop_or_lot_period; gross_mass; tare_mass; accepted_mass; prepared_mass; removed_mass; moisture_value; moisture_basis; prior_treatment; destination | 校准秤、代表性水分取样和批次核对 | kg；水分单位按报告值 | 每批；在已声明报告期汇总 | 所有被表示的接收批次 | 每个纳入设施 | 汇总可比质量；水分校正与库存变化分开；只在核对后归一化 | 秤校准；取样方法；批次追踪；签署的去向记录 |
-| `cp_receipt_utilities` | `receipt_and_preparation` | 电力和有条件的现场热能 | 仪表、分表、账单、燃料收据和设备日志 | period; meter_start; meter_end; purchased_quantity; carrier; equipment_hours; allocation_driver; conditioned_mass | 优先直接计量；否则向运行设备和期间进行有文件依据的分配 | 电力为 kWh；热力或燃料能量为 MJ | 仪表区间和每次调理活动 | 与所表示已准备输出相同期间 | 每个纳入设施和能源载体 | 扣除有文件依据的非过程用量；按已披露因果驱动因素分配剩余量；按已准备质量归一化 | 仪表身份；账单；设备日志；分配工作表 |
-| `cp_shelling_mass_balance` | `shelling_and_sorting` | 已准备投入、分选榛仁、壳、可用组分与废弃组分 | 批次秤和去向记录 | batch_id; prepared_input_mass; sorted_kernel_mass; marketed_shell_mass; discarded_shell_mass; usable_fraction_mass; discarded_kernel_mass; inventory_change; moisture_value; destination | 以校准批次秤按组分去向核对 | kg | 每批或每个批次 | 所有被表示的脱壳批次 | 每条纳入脱壳线 | 在一致水分基准上将所有输出与库存变化同投入核对；不得重复产品和废物组分 | 秤校准；批次单；去向接收证据；废物收据；水分记录 |
-| `cp_shelling_utilities` | `shelling_and_sorting` | 电力 | 仪表、分表、账单和设备日志 | period; meter_start; meter_end; electricity_quantity; equipment_hours; allocation_driver; sorted_kernel_mass | 优先直接计量；否则向脱壳和分选设备进行有文件依据的分配 | kWh | 仪表区间和每次生产活动 | 与所表示分选榛仁输出相同期间 | 每条纳入脱壳线 | 扣除有文件依据的非过程用量，并按分选榛仁质量归一化 | 仪表身份；账单；设备日志；分配工作表 |
-| `cp_final_mass_and_release` | `final_conditioning_and_packing` | 榛仁投入、参考输出、路线和放行属性 | 批次秤、放行测试和批次记录 | lot_id; sorted_kernel_input_mass; gross_output_mass; tare_mass; net_output_mass; route; kernel_form; commercial_type_or_variety; origin; crop_or_lot_period; quality_designation; size_or_calibre; moisture_value; moisture_basis; defect_criteria; packaging_state | 校准秤及有文件依据的放行检验或测试 | kg；属性特定单位 | 每个放行批次 | 所有被表示的放行批次 | 每条纳入最终生产线 | 扣除皮重计算净输出；保留批次属性和路线；只汇总相容产品状态 | 秤校准；放行授权；取样与测试方法；批次追踪 |
-| `cp_final_utilities_and_route` | `final_conditioning_and_packing` | 电力、湿法路线水与热能及废水 | 仪表、分表、账单、批次记录和排放记录 | period; lot_id; route; electricity_quantity; wash_water_quantity; heat_quantity; energy_carrier; wastewater_quantity; retained_water; allocation_driver; net_output_mass | 优先直接批次计量；否则采用有文件依据的仪表分配和水平衡 | kWh；kg 水；MJ；kg 废水 | 仪表区间和每个最终处理批次 | 与所表示放行输出相同期间 | 每条纳入最终生产线和公用工程 | 只向 `wet_route` 分配水洗用水、干燥热能和废水；按相容路线输出归一化 | 仪表身份；账单；批次路线记录；水平衡；排放记录；分配工作表 |
-| `cp_packaging_records` | `final_conditioning_and_packing` | 包装投入与准备废物 | 材料清单、采购记录、包装计数和废物记录 | packaging_material; component_mass; units_used; reusable_status; packed_output_mass; waste_mass; returned_mass; bulk_transfer_flag | 将包装采购或材料清单与已包装输出、退回和废物核对 | kg | 每个包装规格和报告期 | 与所表示已包装输出相同期间 | 每条纳入包装线 | 按材料汇总；按包装计数或测量质量分配共用组件；单独报告有文件依据的散装转移 | 供应商规格；材料清单；采购记录；废物收据；核对工作表 |
+| `cp_receipt_mass_and_identity` | `receipt_and_preparation` | 来料、已准备及去除材料的质量和身份 | 秤单、接收记录、水分测试和去向记录 | lot_id; origin; crop_or_lot_period; gross_mass; tare_mass; accepted_mass; prepared_mass; removed_mass; moisture_value; moisture_basis; prior_treatment; destination | 校准秤、代表性水分取样和批次核对。汇总可比质量；水分校正与库存变化分开；只在核对后归一化 | kg；水分单位按报告值 | 每批；在已声明报告期汇总 | 所有被表示的接收批次 | 每个纳入设施 | 每 1 kg 参考流 | 秤校准；取样方法；批次追踪；签署的去向记录 |
+| `cp_receipt_utilities` | `receipt_and_preparation` | 电力和有条件的现场热能 | 仪表、分表、账单、燃料收据和设备日志 | period; meter_start; meter_end; purchased_quantity; carrier; equipment_hours; allocation_driver; conditioned_mass | 优先直接计量；否则向运行设备和期间进行有文件依据的分配。扣除有文件依据的非过程用量；按已披露因果驱动因素分配剩余量；按已准备质量归一化 | 电力为 kWh；热力或燃料能量为 MJ | 仪表区间和每次调理活动 | 与所表示已准备输出相同期间 | 每个纳入设施和能源载体 | 每 1 kg 参考流 | 仪表身份；账单；设备日志；分配工作表 |
+| `cp_shelling_mass_balance` | `shelling_and_sorting` | 已准备投入、分选榛仁、壳、可用组分与废弃组分 | 批次秤和去向记录 | batch_id; prepared_input_mass; sorted_kernel_mass; marketed_shell_mass; discarded_shell_mass; usable_fraction_mass; discarded_kernel_mass; inventory_change; moisture_value; destination | 以校准批次秤按组分去向核对。在一致水分基准上将所有输出与库存变化同投入核对；不得重复产品和废物组分 | kg | 每批或每个批次 | 所有被表示的脱壳批次 | 每条纳入脱壳线 | 每 1 kg 参考流 | 秤校准；批次单；去向接收证据；废物收据；水分记录 |
+| `cp_shelling_utilities` | `shelling_and_sorting` | 电力 | 仪表、分表、账单和设备日志 | period; meter_start; meter_end; electricity_quantity; equipment_hours; allocation_driver; sorted_kernel_mass | 优先直接计量；否则向脱壳和分选设备进行有文件依据的分配。扣除有文件依据的非过程用量，并按分选榛仁质量归一化 | kWh | 仪表区间和每次生产活动 | 与所表示分选榛仁输出相同期间 | 每条纳入脱壳线 | 每 1 kg 参考流 | 仪表身份；账单；设备日志；分配工作表 |
+| `cp_final_mass_and_release` | `final_conditioning_and_packing` | 榛仁投入、参考输出、路线和放行属性 | 批次秤、放行测试和批次记录 | lot_id; sorted_kernel_input_mass; gross_output_mass; tare_mass; net_output_mass; route; kernel_form; commercial_type_or_variety; origin; crop_or_lot_period; quality_designation; size_or_calibre; moisture_value; moisture_basis; defect_criteria; packaging_state | 校准秤及有文件依据的放行检验或测试。扣除皮重计算净输出；保留批次属性和路线；只汇总相容产品状态 | kg；属性特定单位 | 每个放行批次 | 所有被表示的放行批次 | 每条纳入最终生产线 | 每 1 kg 参考流 | 秤校准；放行授权；取样与测试方法；批次追踪 |
+| `cp_final_utilities_and_route` | `final_conditioning_and_packing` | 电力、湿法路线水与热能及废水 | 仪表、分表、账单、批次记录和排放记录 | period; lot_id; route; electricity_quantity; wash_water_quantity; heat_quantity; energy_carrier; wastewater_quantity; retained_water; allocation_driver; net_output_mass | 优先直接批次计量；否则采用有文件依据的仪表分配和水平衡。只向 `wet_route` 分配水洗用水、干燥热能和废水；按相容路线输出归一化 | kWh；kg 水；MJ；kg 废水 | 仪表区间和每个最终处理批次 | 与所表示放行输出相同期间 | 每条纳入最终生产线和公用工程 | 每 1 kg 参考流 | 仪表身份；账单；批次路线记录；水平衡；排放记录；分配工作表 |
+| `cp_packaging_records` | `final_conditioning_and_packing` | 包装投入与准备废物 | 材料清单、采购记录、包装计数和废物记录 | packaging_material; component_mass; units_used; reusable_status; packed_output_mass; waste_mass; returned_mass; bulk_transfer_flag | 将包装采购或材料清单与已包装输出、退回和废物核对。按材料汇总；按包装计数或测量质量分配共用组件；单独报告有文件依据的散装转移 | kg | 每个包装规格和报告期 | 与所表示已包装输出相同期间 | 每条纳入包装线 | 每 1 kg 参考流 | 供应商规格；材料清单；采购记录；废物收据；核对工作表 |
 
 ### 计算规则
 
@@ -600,6 +628,7 @@ sync_with: pcr.en-US.md
 | `calc_process_mass_balance` | 每个前景过程 | 已核对投入 = 产品 + 共产品 + 废物 + 净库存变化 + 单独量化的水分损失或增加；调查并披露未解释残差，不得强制闭合 | input masses; output masses; waste masses; inventory change; moisture measurements | 过程平衡与未解释残差 | eu-pef-2021-2279 |
 | `calc_utility_intensity` | 每个公用工程行 | 归一化公用工程量 = 已核对过程公用工程量 ÷ 相容过程输出质量；载体与路线保持分开 | metered_or_allocated_utility; compatible_output_mass; carrier; route | 每过程输出或参考流的公用工程量 | eu-pef-2021-2279 |
 | `calc_wet_route_water_balance` | `wet_route` | 有测量排放时废水 = 测量排放；否则为水洗投入 - 单独测量持水 - 单独测量蒸发或其他有文件依据输出 | wash_water_quantity; measured_discharge; retained_water; evaporation_or_other_output | 带方法标志的湿法路线废水量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

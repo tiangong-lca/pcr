@@ -37,7 +37,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一个完整成套副本的实测质量（kg） |
+| 参考数量 | M |
 | 参考产品流 | 成套开发工具和编程语言软件 `0771060f-3f5c-45f4-a914-cec63115361d` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -46,6 +46,8 @@ sync_with: pcr.en-US.md
 
 构建前景数据包时，`必需限定信息` 中列出的信息应在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中明确声明。缺失必需限定信息的数据包视为参考流定义不完整。
 
+计量口径　一个完整成套副本的实测质量（kg）
+
 ## 4. 计量与单位规则
 
 | rule_id | 适用对象 | 必需流属性 | 必需单位 | 规则 |
@@ -53,6 +55,7 @@ sync_with: pcr.en-US.md
 | `reference_package_mass` | 成套参考产品 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 称量一个副本所代表的完整供应包装配置。记录称量副本数、皮重处理、秤分辨率和每个合格副本的平均质量；不得仅以授权数量代替质量。 |
 | `electricity_energy_conversion` | 开发、发布和运行用电 | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | 以 kWh 采集电表或遥测电量，并严格按 1 kWh = 3.6 MJ 转换为 TianGong 参考单位。保留原始 kWh 记录，并说明计量覆盖范围、预留或配置资源及换算。 |
 | `functional_unit_consistency` | 所有纳入的软件组件和阶段 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | 将开发和发布记录归一化到同一发行副本总体。报告运行结果时，所有纳入组件必须使用一致的声明工作负载和评估期，并披露向成套副本参考基准的每项换算。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -100,7 +103,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或遥测可归属于设计与开发的电量，从 kWh 换算为 MJ，并按合格发行副本总体归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一个声明发行版供应副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_development_electricity`
@@ -115,7 +118,7 @@ sync_with: pcr.en-US.md
 - 数量规则：工作站分配质量等于设备质量乘以发行版特定的预留时间份额和预留资源份额；须逐台识别设备，不得以排放标量替代该交换
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一个声明发行版供应副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 纳入条件：有记录的筛查认定工作站硬件隐含负荷具有实质影响时纳入；否则记录实测或供应商支持的筛查结果及已披露截断
@@ -149,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或遥测可归属于构建、测试、发布验收和软件包制备的电量，从 kWh 换算为 MJ，并按合格成套副本归一化
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_release_electricity`
@@ -164,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：服务器分配质量等于设备质量乘以发行版特定的预留时间份额和预留资源份额；识别每台服务器或同质服务器组，并防止与运行阶段重叠
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 纳入条件：有记录的筛查认定构建与测试服务器硬件具有实质影响时纳入；否则披露筛查证据、截断和遗漏负荷
@@ -180,7 +183,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用的光学介质净采购质量，包括可归属的刻录废品，除以合格成套副本数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：光学载体路线每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_optical_media`
@@ -195,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次领用的纸盒净采购质量，包括可归属的包装废品，除以合格成套副本数
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：存在纸盒时每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_paper_box`
@@ -213,12 +216,14 @@ sync_with: pcr.en-US.md
 
 这是发布验收并完成声明实体包装配置后的成套软件发行版成品。
 
+产出计量　一个合格供应副本的完整包装实测质量；同时报告用于归一化的副本数和实测质量。
+
 - 选定流：成套开发工具和编程语言软件 `0771060f-3f5c-45f4-a914-cec63115361d`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：一个合格供应副本的完整包装实测质量；同时报告用于归一化的副本数和实测质量
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一个声明发行版的合格供应副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reference_product_mass`
@@ -235,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发行批次外送的被拒光学介质实际称量质量除以合格成套副本数；仅当完整批次记录证明无被拒介质时方可报告为零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：光学载体路线每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 纳入条件：使用光学介质路线时适用；记录实际数量、废物承运方、目的地和处理路线
@@ -251,7 +256,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装批次外送的被拒纸盒实际称量质量除以合格成套副本数；仅当完整批次记录证明无被拒纸盒时方可报告为零
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：存在纸或纸板盒时每一个合格成套副本
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 纳入条件：使用纸或纸板盒时适用；记录实际数量、材料等级、废物承运方、目的地和处理路线
@@ -275,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：声明运行工作负载及其支持基础设施的计量电量，从 kWh 换算为 MJ，并与一个供应副本关联，且不与发布活动重复计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：声明评估期内每个声明工作负载，并与一个供应副本关联
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_operation_electricity`
@@ -290,7 +295,7 @@ sync_with: pcr.en-US.md
 - 数量规则：服务器分配质量等于设备质量乘以评估期预留时间份额和工作负载特定的预留资源份额；识别每台服务器或同质服务器组，并防止与构建和发布阶段重叠
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：情景特定（`scenario_specific`）
-- 归一化基准：声明评估期内每个声明工作负载，并与一个供应副本关联
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 纳入条件：仅在纳入运行扩展且运行服务器硬件具有实质影响时纳入；否则披露筛查证据、截断和遗漏负荷
@@ -324,17 +329,18 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development` | `development_electricity` | 电表、设备遥测和发行活动记录 | meter_id; device_or_resource_id; timestamp_start; timestamp_end; kWh; reserved_resource_share; repository; release_id; geography | 导出经校准的电表或供应商遥测数据，并与发行版特定开发活动关联；记录任何模型补缺 | kWh | 每个计量区间和发行活动 | 完整的声明发行开发周期 | 所有纳入的开发场址和已配置基础设施 | 剔除与发布和运行电表的重叠；按因果关系分配共享区间；汇总 kWh 后除以合格发行副本数 | 电表校准或供应商方法；遥测导出；发行/活动关联；分配工作表 |
-| `cp_developer_workstation_hardware` | `software_development` | `developer_workstation_hardware` | 设备清单、采购和分配记录 | device_id; manufacturer; model; configuration; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | 将每台工作站与资产记录关联，筛查其分配隐含负荷，并仅在具有实质影响时计算发行版可归属质量 | kg | 每台设备和声明发行周期 | 完整的声明发行开发周期 | 对开发具有实质支持作用的所有自有、租赁或专用工作站 | 将有记录的时间和资源份额应用于设备质量；除以合格副本数；对排除设备保留筛查证据 | 资产登记；发票或规格；称量或制造商质量；供应商/设备 LCA；分配工作表；截断记录 |
-| `cp_release_electricity` | `product_release` | `release_electricity` | 构建/测试流水线遥测、电表和批次记录 | job_id; stage; timestamp_start; timestamp_end; kWh; reserved_resource_share; release_id; package_batch_id; conforming_copy_count; geography | 导出编译、测试、扫描、发布验收和软件包制备的流水线或设施能源数据 | kWh | 每个作业、测试运行或包装批次 | 声明版本完整的构建、测试和发布周期 | 所有纳入的构建、测试和软件包制备基础设施 | 对重叠电表去重；汇总可归属 kWh 后除以合格副本数 | 流水线日志；电表/供应商证据；批次核对；分配工作表 |
-| `cp_build_server_hardware` | `product_release` | `build_server_hardware` | 服务器清单、采购、作业和分配记录 | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | 将实体服务器或同质服务器组与构建测试作业关联，筛查分配隐含负荷，并仅在具有实质影响时计算发行版可归属质量 | kg | 每个服务器组和声明发行周期 | 完整的构建、测试和发布周期 | 对构建、测试、扫描或发布具有实质支持作用的所有自有、租赁或专用服务器硬件 | 将有记录的时间和资源份额应用于设备质量；防止与运行阶段重叠；除以合格副本数；对排除项保留筛查证据 | 资产/供应商清单；规格；供应商/设备 LCA；作业日志；分配工作表；截断记录 |
-| `cp_optical_media` | `product_release` | `optical_media_input` | 采购、领用和废品记录 | supplier; media_format; composition; capacity; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | 将采购和领用介质与刻录批次及废品记录核对 | kg | 每次收货和刻录批次 | 供应声明发行版的所有批次 | 所有受控光学介质刻录场址和供应商 | 纳入可归属的刻录废品；领用质量除以合格副本数；非光学路线标记为不适用 | 发票；规格书；称量记录；批次与废品日志 |
-| `cp_paper_box` | `product_release` | `paper_box_input` | 采购、物料清单和包装批次记录 | supplier; paper_grade; recycled_content; printing; dimensions; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | 将纸盒采购及物料清单与包装批次核对 | kg | 每次收货和包装批次 | 供应声明包装配置的所有批次 | 所有受控包装场址和供应商 | 纳入可归属的包装废品；领用质量除以合格副本数；不使用纸盒时标记为不适用 | 发票；供应商规格书；物料清单；称量记录；批次与废品日志 |
+| `cp_development_electricity` | `software_development` | `development_electricity` | 电表、设备遥测和发行活动记录 | meter_id; device_or_resource_id; timestamp_start; timestamp_end; kWh; reserved_resource_share; repository; release_id; geography | 导出经校准的电表或供应商遥测数据，并与发行版特定开发活动关联；记录任何模型补缺。剔除与发布和运行电表的重叠；按因果关系分配共享区间；汇总 kWh 后除以合格发行副本数 | kWh | 每个计量区间和发行活动 | 完整的声明发行开发周期 | 所有纳入的开发场址和已配置基础设施 | 每个参考流 | 电表校准或供应商方法；遥测导出；发行/活动关联；分配工作表 |
+| `cp_developer_workstation_hardware` | `software_development` | `developer_workstation_hardware` | 设备清单、采购和分配记录 | device_id; manufacturer; model; configuration; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | 将每台工作站与资产记录关联，筛查其分配隐含负荷，并仅在具有实质影响时计算发行版可归属质量。将有记录的时间和资源份额应用于设备质量；除以合格副本数；对排除设备保留筛查证据 | kg | 每台设备和声明发行周期 | 完整的声明发行开发周期 | 对开发具有实质支持作用的所有自有、租赁或专用工作站 | 每个参考流 | 资产登记；发票或规格；称量或制造商质量；供应商/设备 LCA；分配工作表；截断记录 |
+| `cp_release_electricity` | `product_release` | `release_electricity` | 构建/测试流水线遥测、电表和批次记录 | job_id; stage; timestamp_start; timestamp_end; kWh; reserved_resource_share; release_id; package_batch_id; conforming_copy_count; geography | 导出编译、测试、扫描、发布验收和软件包制备的流水线或设施能源数据。对重叠电表去重；汇总可归属 kWh 后除以合格副本数 | kWh | 每个作业、测试运行或包装批次 | 声明版本完整的构建、测试和发布周期 | 所有纳入的构建、测试和软件包制备基础设施 | 每个参考流 | 流水线日志；电表/供应商证据；批次核对；分配工作表 |
+| `cp_build_server_hardware` | `product_release` | `build_server_hardware` | 服务器清单、采购、作业和分配记录 | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; release_time_reserved; total_available_time; resources_reserved; total_resources; release_id; supplier_LCA_reference; screening_result; cutoff_decision | 将实体服务器或同质服务器组与构建测试作业关联，筛查分配隐含负荷，并仅在具有实质影响时计算发行版可归属质量。将有记录的时间和资源份额应用于设备质量；防止与运行阶段重叠；除以合格副本数；对排除项保留筛查证据 | kg | 每个服务器组和声明发行周期 | 完整的构建、测试和发布周期 | 对构建、测试、扫描或发布具有实质支持作用的所有自有、租赁或专用服务器硬件 | 每个参考流 | 资产/供应商清单；规格；供应商/设备 LCA；作业日志；分配工作表；截断记录 |
+| `cp_optical_media` | `product_release` | `optical_media_input` | 采购、领用和废品记录 | supplier; media_format; composition; capacity; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | 将采购和领用介质与刻录批次及废品记录核对。纳入可归属的刻录废品；领用质量除以合格副本数；非光学路线标记为不适用 | kg | 每次收货和刻录批次 | 供应声明发行版的所有批次 | 所有受控光学介质刻录场址和供应商 | 每个参考流 | 发票；规格书；称量记录；批次与废品日志 |
+| `cp_paper_box` | `product_release` | `paper_box_input` | 采购、物料清单和包装批次记录 | supplier; paper_grade; recycled_content; printing; dimensions; lot_id; purchased_kg; issued_kg; rejected_kg; conforming_copy_count; geography | 将纸盒采购及物料清单与包装批次核对。纳入可归属的包装废品；领用质量除以合格副本数；不使用纸盒时标记为不适用 | kg | 每次收货和包装批次 | 供应声明包装配置的所有批次 | 所有受控包装场址和供应商 | 每个参考流 | 发票；供应商规格书；物料清单；称量记录；批次与废品日志 |
 | `cp_reference_product_mass` | `product_release` | `packaged_software_output` | 发布验收、计数和称量记录 | product_name; version; entitlement; carrier; package_components; batch_id; conforming_copy_count; weighed_copy_count; gross_mass_kg; tare_treatment; scale_id; resolution | 最终验收后使用经校准的秤对代表性完整合格包装进行称量 | kg | 每种包装配置和发行批次 | 数据集代表的每种包装配置 | 所有受控最终发布和包装场址 | 计算每个合格副本的平均成品质量；同时保留数量和质量；不得扣除已包含的载体或包装 | 发布验收记录；包装物料清单；校准秤证据；抽样记录 |
-| `cp_rejected_optical_media_waste` | `product_release` | `rejected_optical_media_waste` | 刻录批次废品、称量和废物转移记录 | batch_id; media_format; composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | 单独称量被拒光学介质，并与领用介质、合格载体、库存变化和转移记录核对 | kg | 每个刻录批次和废物转移 | 供应声明发行版的所有光学介质批次 | 所有受控刻录、分拣和废物转移地点 | 按处理路线汇总实际外送的被拒介质质量并除以合格副本数；仅依据完整批次记录报告零值 | 批次废品日志；称量记录；库存台账；废物转移单；处理合同或回执 |
-| `cp_rejected_paper_box_waste` | `product_release` | `rejected_paper_box_waste` | 包装批次废品、称量和废物转移记录 | batch_id; paper_grade; paperboard_composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | 单独称量被拒纸或纸板盒，并与领用纸盒、合格包装、库存变化和转移记录核对 | kg | 每个包装批次和废物转移 | 供应声明发行版的所有纸盒包装批次 | 所有受控包装、分拣和废物转移地点 | 按处理路线汇总实际外送的被拒纸盒质量并除以合格副本数；仅依据完整批次记录报告零值 | 批次废品日志；称量记录；库存台账；废物转移单；处理合同或回执 |
-| `cp_operation_electricity` | `supported_operation` | `operation_electricity` | 设备、云或数据中心遥测和工作负载日志 | software_version; component; workload; functional_unit_count; timestamp_start; timestamp_end; kWh; reserved_resource_share; platform; location; PUE_if_used | 测量实际运行或受控基准测试；纳入有实质支持作用的已配置基础设施并记录模型 | kWh | 每次工作负载运行或计量区间 | 完整的声明运行评估期；无法获得更细粒度数据时，年度数据为最低可接受时间粒度 | 每个纳入的执行地点和支持基础设施组件 | 对一致工作负载单元汇总电量；因果资源份额和 PUE 各仅应用一次；将结果与供应副本关联 | 遥测导出；基准脚本；工作负载日志；供应商方法；分配工作表 |
-| `cp_operation_server_hardware` | `supported_operation` | `operation_server_hardware` | 服务器清单、工作负载和分配记录 | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; assessment_time_reserved; total_available_time; resources_reserved; total_resources; workload; supplier_LCA_reference; screening_result; cutoff_decision | 将实体服务器或同质服务器组与声明工作负载关联，筛查分配隐含负荷，并仅在具有实质影响时计算工作负载可归属质量 | kg | 每个服务器组和评估期 | 完整的声明运行评估期 | 对声明工作负载具有实质支持作用的所有自有、租赁或专用服务器硬件 | 将有记录的时间和工作负载资源份额应用于设备质量；防止与构建和发布阶段重叠；对排除项保留筛查证据 | 资产/供应商清单；规格；供应商/设备 LCA；工作负载日志；分配工作表；截断记录 |
+| `cp_rejected_optical_media_waste` | `product_release` | `rejected_optical_media_waste` | 刻录批次废品、称量和废物转移记录 | batch_id; media_format; composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | 单独称量被拒光学介质，并与领用介质、合格载体、库存变化和转移记录核对。按处理路线汇总实际外送的被拒介质质量并除以合格副本数；仅依据完整批次记录报告零值 | kg | 每个刻录批次和废物转移 | 供应声明发行版的所有光学介质批次 | 所有受控刻录、分拣和废物转移地点 | 每个参考流 | 批次废品日志；称量记录；库存台账；废物转移单；处理合同或回执 |
+| `cp_rejected_paper_box_waste` | `product_release` | `rejected_paper_box_waste` | 包装批次废品、称量和废物转移记录 | batch_id; paper_grade; paperboard_composition; rejected_count; rejected_mass_kg; scale_id; waste_carrier_id; transfer_date; treatment_provider; destination; treatment_route; conforming_copy_count | 单独称量被拒纸或纸板盒，并与领用纸盒、合格包装、库存变化和转移记录核对。按处理路线汇总实际外送的被拒纸盒质量并除以合格副本数；仅依据完整批次记录报告零值 | kg | 每个包装批次和废物转移 | 供应声明发行版的所有纸盒包装批次 | 所有受控包装、分拣和废物转移地点 | 每个参考流 | 批次废品日志；称量记录；库存台账；废物转移单；处理合同或回执 |
+| `cp_operation_electricity` | `supported_operation` | `operation_electricity` | 设备、云或数据中心遥测和工作负载日志 | software_version; component; workload; functional_unit_count; timestamp_start; timestamp_end; kWh; reserved_resource_share; platform; location; PUE_if_used | 测量实际运行或受控基准测试；纳入有实质支持作用的已配置基础设施并记录模型。对一致工作负载单元汇总电量；因果资源份额和 PUE 各仅应用一次；将结果与供应副本关联 | kWh | 每次工作负载运行或计量区间 | 完整的声明运行评估期；无法获得更细粒度数据时，年度数据为最低可接受时间粒度 | 每个纳入的执行地点和支持基础设施组件 | 每个参考流 | 遥测导出；基准脚本；工作负载日志；供应商方法；分配工作表 |
+| `cp_operation_server_hardware` | `supported_operation` | `operation_server_hardware` | 服务器清单、工作负载和分配记录 | server_id_or_group; manufacturer; model; configuration; device_count; device_mass_kg; commissioning_date; expected_life; assessment_time_reserved; total_available_time; resources_reserved; total_resources; workload; supplier_LCA_reference; screening_result; cutoff_decision | 将实体服务器或同质服务器组与声明工作负载关联，筛查分配隐含负荷，并仅在具有实质影响时计算工作负载可归属质量。将有记录的时间和工作负载资源份额应用于设备质量；防止与构建和发布阶段重叠；对排除项保留筛查证据 | kg | 每个服务器组和评估期 | 完整的声明运行评估期 | 对声明工作负载具有实质支持作用的所有自有、租赁或专用服务器硬件 | 每个参考流 | 资产/供应商清单；规格；供应商/设备 LCA；工作负载日志；分配工作表；截断记录 |
+| `cp_accepted_unit_mass` | `product_release` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
 
 ### 计算规则
 
@@ -344,9 +350,10 @@ sync_with: pcr.en-US.md
 | `calc_per_copy_normalization` | 开发、发布、光学介质和纸盒数量 | 每副本数量 = 可归属的发行或批次数量 ÷ 合格供应副本数 | 可归属数量；合格副本数 | 每供应副本数量 |  |
 | `calc_shared_resource_share` | 共享用电 | 可归属电量 = 区间电量 × 有记录的预留资源份额；闲置但预留给发行版或工作负载的已配置资源仍计入份额 | 区间 kWh；预留资源；总资源；活动区间 | 可归属 kWh | `green-software-foundation-sci-1-1-0` |
 | `calc_hardware_allocated_mass` | 开发工作站、构建服务器和运行服务器硬件行 | 硬件分配质量 = 设备质量 ×（预留时间 ÷ 预期寿命）×（预留资源 ÷ 总资源） | 设备质量；预留时间；预期寿命；预留资源；总资源；发行副本或工作负载分母 | 每供应副本或声明工作负载的硬件分配质量 | `green-software-foundation-sci-1-1-0` |
-| `calc_hardware_embodied_share` | 可选硬件隐含负荷 | M = TE × (TiR ÷ EL) × (RR ÷ ToR) | 总隐含排放 TE；预留时间 TiR；预期寿命 EL；预留资源 RR；总资源 ToR | 声明发行版或工作负载分得的硬件隐含排放 | `green-software-foundation-sci-1-1-0` |
+| `calc_hardware_embodied_share` | 可选硬件隐含负荷 | M_hardware = TE × (TiR ÷ EL) × (RR ÷ ToR) | 总隐含排放 TE；预留时间 TiR；预期寿命 EL；预留资源 RR；总资源 ToR | 声明发行版或工作负载分得的硬件隐含排放 | `green-software-foundation-sci-1-1-0` |
 | `calc_release_material_balance` | 光学介质和纸盒路线 | 领用投入质量 = 合格包装中纳入的质量 + 外送的被拒废物质量 + 批次归属期末库存 − 批次归属期初库存 | 领用材料质量；合格产出和组件质量；被拒废物质量；期初和期末库存 | 路线特定的发布批次质量平衡残差 |  |
 | `calc_operational_emissions_metric` | 可选运行碳强度披露 | O = E × I，其中电量采用地域和时间适当的所在地口径电力碳强度因子；明确保留因子标识和单位 | 运行 kWh E；所在地口径碳强度 I；声明工作负载数 | 声明工作负载单元和评估期的运行 gCO2e | `green-software-foundation-sci-1-1-0` |
+| `calc_accepted_unit` | 声明功能单位 | M 对应申报交付状态下的一个验收单元。仅计入定义为该单元组成部分的包装，扣除额外运输皮重。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
 
 ### 数据质量要求
 

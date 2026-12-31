@@ -39,7 +39,7 @@ This PCR excludes electroplated articles where the coating is not a metallurgica
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Silver-clad copper strip, semi-manufactured |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -101,7 +101,7 @@ Red-copper strip or sheet enters as the representative structural core. Record t
 - Amount rule: measured accepted copper strip or sheet mass charged to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -116,7 +116,7 @@ Semi-manufactured silver strip enters as the representative cladding layer. The 
 - Amount rule: measured accepted silver strip mass charged to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -131,7 +131,7 @@ Purchased alternating current supplies rolling, drives, ventilation, pumps, insp
 - Amount rule: metered line electricity allocated to the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_inputs`
@@ -146,7 +146,7 @@ Gaseous natural gas is recorded when the bonding, annealing, drying, or protecti
 - Amount rule: metered gaseous natural gas consumed within the foreground line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_inputs`
@@ -161,7 +161,7 @@ Purchased gaseous nitrogen is recorded only when it crosses the site boundary fo
 - Amount rule: metered purchased gaseous nitrogen consumed by the declared protective-atmosphere route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_inputs`
@@ -176,7 +176,7 @@ Purchased gaseous hydrogen is recorded only when it crosses the site boundary as
 - Amount rule: metered purchased gaseous hydrogen consumed by the declared reducing-atmosphere route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_gas_inputs`
@@ -191,7 +191,7 @@ Cold-rolling oil entering the line is recorded as purchased make-up, net of inte
 - Amount rule: purchased cold-rolling oil make-up issued to the lot or allocated from line inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -206,7 +206,7 @@ Sulfuric acid is recorded when acid pickling is used for copper or clad-strip su
 - Amount rule: measured fresh sulfuric-acid mass added to the line during the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when acid pickling applies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -221,7 +221,7 @@ Process water is recorded when wet cleaning, pickling, rinsing, or line cooling 
 - Amount rule: metered net process-water withdrawal attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when wet operations apply
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -236,7 +236,7 @@ Plastic film is recorded when finished coils, sheets, or other semi-manufactured
 - Amount rule: measured film mass consumed for the dispatched lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when film wrapping applies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -251,7 +251,7 @@ Wooden pallets are recorded when they accompany the product across the facility 
 - Amount rule: pallet mass multiplied by the attributable use share for the dispatched lot
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when palletized
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_and_packaging_inputs`
@@ -273,12 +273,14 @@ No elementary input is prescribed. Water and industrial gases crossing the techn
 
 This is the reference product output after finishing, inspection, and any declared gate packing. No exact public Tiangong product-flow UUID was confirmed.
 
+Output measurement — fixed reference output equal to measured dry net conforming product mass.
+
 - Selected flow: Silver-clad copper strip, semi-manufactured
 - Flow property / unit: Mass / kg
-- Amount rule: fixed reference output equal to measured dry net conforming product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net conforming silver-clad copper strip at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_waste_and_water_outputs`
@@ -295,7 +297,7 @@ Bonded composite edge trim, end cuts, and rejected clad strip leaving the foregr
 - Amount rule: measured dry mass of bonded Ag/Cu offcuts transferred out of the line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_waste_and_water_outputs`
@@ -310,7 +312,7 @@ Spent acid leaving the foreground line for recovery or treatment is recorded whe
 - Amount rule: measured mass removed from the pickling circuit and transferred to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when acid pickling applies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_waste_and_water_outputs`
@@ -325,7 +327,7 @@ Wastewater from wet cleaning, pickling rinses, or line washing is recorded at tr
 - Amount rule: measured wastewater mass leaving the production line before treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when wet cleaning applies
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_waste_and_water_outputs`
@@ -337,12 +339,14 @@ Wastewater from wet cleaning, pickling rinses, or line washing is recorded at tr
 
 Fossil carbon dioxide from natural-gas combustion inside the foreground boundary is reported directly; upstream electricity emissions are excluded from this row.
 
+Source basis — per 1 kg net conforming clad strip output when on-site natural gas is combusted.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack total or calculated fossil CO2 from metered natural gas and documented fuel carbon content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net conforming clad strip output when on-site natural gas is combusted
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_and_direct_emissions`
@@ -359,14 +363,16 @@ Fossil carbon dioxide from natural-gas combustion inside the foreground boundary
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging_inputs` | `integrated_ag_cu_clad_strip_line` | Metal stock, rolling oil, acid, water, film, and pallet inputs | Weigh tickets, purchase issues, tank or water meters, packaging issue records, and pallet-reuse log | lot_id; flow identity; supplier; metal grade or chemical concentration; gross and tare mass; meter opening and closing; recycled content; pallet trips; timestamp | Reconcile accepted receipts and inventory changes to the declared lot; exclude internal recirculation that does not cross the boundary | kg | Each lot, with monthly inventory reconciliation | Complete production campaign and any start-up or changeover assigned to it | All equipment and storage supplying the foreground line | Sum net boundary-crossing quantity by atomic flow and normalize by conforming product output | Calibrated scale or meter record, purchase issue, signed material reconciliation, and exception log |
-| `cp_energy_and_gas_inputs` | `integrated_ag_cu_clad_strip_line` | Electricity, natural gas, nitrogen, and hydrogen | Utility meters, submeter historian, fuel invoice, and gas flowmeter | lot_id; meter_id; opening and closing reading; unit; voltage; temperature; pressure; dry or wet basis; gas composition or purity; allocation driver; timestamp | Use line submeter totals; where shared, apply the declared physical allocation driver and retain both total and allocated values | MJ or m3 | Continuous or per batch, reconciled monthly | Complete production campaign including heating, holding, rolling, ventilation, and shutdown energy assigned to the lot | Foreground line and directly serving utilities | Subtract verified non-production use, allocate shared meters, then normalize by conforming product output | Meter calibration, historian extract, invoice reconciliation, reference-condition calculation, and allocation worksheet |
-| `cp_product_waste_and_water_outputs` | `integrated_ag_cu_clad_strip_line` | Product, composite offcuts, spent acid, and cleaning wastewater | Product scale, scrap scale, acid tank transfer, wastewater meter, laboratory analysis, and transfer manifest | lot_id; stream identity; gross and tare mass or volume; density; Cu and Ag content; pH; acid concentration; destination; timestamp | Measure each output at the line boundary and retain separate records for product, composite offcuts, spent acid, and wastewater | kg | Each lot or each transfer, reconciled monthly | Complete production campaign and all waste transfers attributable to it | Foreground production line before downstream treatment or recovery | Sum each atomic output; convert measured volume using documented density; normalize by net conforming product | Calibrated records, mass-balance reconciliation, laboratory report, and waste or recovery manifest |
-| `cp_fuel_and_direct_emissions` | `integrated_ag_cu_clad_strip_line` | Direct fossil carbon dioxide | Stack measurement or fuel meter plus supplier carbon-content record | lot_id; natural_gas_volume; reference_conditions; fuel_composition; carbon_content; oxidation_basis; measured_stack_co2; timestamp | Prefer compliant direct measurement; otherwise calculate fossil CO2 from collected fuel quantity and documented carbon content without including upstream emissions | kg CO2 | Each lot or reporting period aligned to fuel use | Complete campaign including start-up and shutdown combustion allocated to the lot | On-site combustion units inside the foreground boundary | Calculate or aggregate direct fossil CO2, reconcile to fuel records, and normalize by product output | Meter calibration, fuel certificate, calculation worksheet, and stack-monitor QA record where available |
+| `cp_material_and_packaging_inputs` | `integrated_ag_cu_clad_strip_line` | Metal stock, rolling oil, acid, water, film, and pallet inputs | Weigh tickets, purchase issues, tank or water meters, packaging issue records, and pallet-reuse log | lot_id; flow identity; supplier; metal grade or chemical concentration; gross and tare mass; meter opening and closing; recycled content; pallet trips; timestamp | Reconcile accepted receipts and inventory changes to the declared lot; exclude internal recirculation that does not cross the boundary. Sum net boundary-crossing quantity by atomic flow and normalize by conforming product output | kg | Each lot, with monthly inventory reconciliation | Complete production campaign and any start-up or changeover assigned to it | All equipment and storage supplying the foreground line | per 1 kg reference flow | Calibrated scale or meter record, purchase issue, signed material reconciliation, and exception log |
+| `cp_energy_and_gas_inputs` | `integrated_ag_cu_clad_strip_line` | Electricity, natural gas, nitrogen, and hydrogen | Utility meters, submeter historian, fuel invoice, and gas flowmeter | lot_id; meter_id; opening and closing reading; unit; voltage; temperature; pressure; dry or wet basis; gas composition or purity; allocation driver; timestamp | Use line submeter totals; where shared, apply the declared physical allocation driver and retain both total and allocated values. Subtract verified non-production use, allocate shared meters, then normalize by conforming product output | MJ or m3 | Continuous or per batch, reconciled monthly | Complete production campaign including heating, holding, rolling, ventilation, and shutdown energy assigned to the lot | Foreground line and directly serving utilities | per 1 kg reference flow | Meter calibration, historian extract, invoice reconciliation, reference-condition calculation, and allocation worksheet |
+| `cp_product_waste_and_water_outputs` | `integrated_ag_cu_clad_strip_line` | Product, composite offcuts, spent acid, and cleaning wastewater | Product scale, scrap scale, acid tank transfer, wastewater meter, laboratory analysis, and transfer manifest | lot_id; stream identity; gross and tare mass or volume; density; Cu and Ag content; pH; acid concentration; destination; timestamp | Measure each output at the line boundary and retain separate records for product, composite offcuts, spent acid, and wastewater. Sum each atomic output; convert measured volume using documented density; normalize by net conforming product | kg | Each lot or each transfer, reconciled monthly | Complete production campaign and all waste transfers attributable to it | Foreground production line before downstream treatment or recovery | per 1 kg reference flow | Calibrated records, mass-balance reconciliation, laboratory report, and waste or recovery manifest |
+| `cp_fuel_and_direct_emissions` | `integrated_ag_cu_clad_strip_line` | Direct fossil carbon dioxide | Stack measurement or fuel meter plus supplier carbon-content record | lot_id; natural_gas_volume; reference_conditions; fuel_composition; carbon_content; oxidation_basis; measured_stack_co2; timestamp | Prefer compliant direct measurement; otherwise calculate fossil CO2 from collected fuel quantity and documented carbon content without including upstream emissions. Calculate or aggregate direct fossil CO2, reconcile to fuel records, and normalize by product output | kg CO2 | Each lot or reporting period aligned to fuel use | Complete campaign including start-up and shutdown combustion allocated to the lot | On-site combustion units inside the foreground boundary | per 1 kg reference flow | Meter calibration, fuel certificate, calculation worksheet, and stack-monitor QA record where available |
 
 ### Calculation Rules
 

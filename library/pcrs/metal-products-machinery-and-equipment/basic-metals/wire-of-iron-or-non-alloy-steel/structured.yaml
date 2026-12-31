@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of conforming unpackaged wire"
   how_well: "The foreground data package declares nominal diameter and tolerance, steel grade or chemistry, mechanical condition, heat-treatment route, surface finish and coating material and coating mass where applicable"
   how_long_or_cycle: "One released production lot at the manufacturing-site gate; no use-life function is claimed"
-  reference_flow_link: "The reference flow is the net mass of reference_product_wire released from wire_drawing_and_finishing"
+  reference_flow_link: "reference_product_wire"
 system_boundary:
   rules:
     - rule_id: sb_wire_rod_start
@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use a geographically, technologically and temporally representative cradle-to-supplier-gate dataset for wire rod and each purchased material or energy input; disclose substitutions and unmatched product states"
   disclosure: "Declare starting wire-rod grade and state, pretreatment and drawing routes, heat treatment, coating route, foreground site and period, energy delivery qualifiers, waste destinations, excluded packaging and transport, and any shared-operation allocation"
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Steel Wire ; exact CPC 41263 identity, with the declared grade, coating state, geography, technology and manufacturing-site gate supplied by foreground qualifiers"
     uuid: "62bb3717-f62c-43e0-baca-46a1e6f847c4"
@@ -133,13 +133,13 @@ process_inventory:
           name: "Hot-rolled wire rod of iron or non-alloy steel"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the qualified wire rod that enters the site foreground boundary. Keep grade, diameter, surface state, supplier and upstream dataset aligned with the finished-wire lot."
+          description: "Record the qualified wire rod that enters the site foreground boundary. Keep grade, diameter, surface state, supplier and upstream dataset aligned with the finished-wire lot. Source basis — per 1,000 kg conforming unpackaged finished wire."
           amount:
             expression: "Measured received mass issued to production, adjusted only for documented opening and closing stock"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -152,13 +152,13 @@ process_inventory:
           name: "Hydrochloric acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record hydrochloric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor."
+          description: "Record hydrochloric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor. Source basis — per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots."
           amount:
             expression: "Purchased or transferred solution mass multiplied by its documented hydrochloric-acid mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -171,13 +171,13 @@ process_inventory:
           name: "Sulfuric acid"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record sulfuric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor."
+          description: "Record sulfuric acid only when it crosses the boundary for the declared pickling route. Preserve supplied concentration and distinguish make-up from internally recirculated liquor. Source basis — per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots."
           amount:
             expression: "Purchased or transferred solution mass multiplied by its documented sulfuric-acid mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -192,13 +192,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record fresh process water supplied to acid-bath make-up and post-pickling rinsing. Exclude water recirculated wholly inside the foreground boundary from external input totals."
+          description: "Record fresh process water supplied to acid-bath make-up and post-pickling rinsing. Exclude water recirculated wholly inside the foreground boundary from external input totals. Source basis — per 1,000 kg conforming unpackaged finished wire for acid-pickled lots."
           amount:
             expression: "Metered fresh process-water mass attributable to pretreatment, or metered volume converted with a documented contemporaneous density"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for acid-pickled lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -211,13 +211,13 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity delivered to pretreatment equipment. The data package must declare supplier, geography, voltage, generation or supply technology and delivery boundary."
+          description: "Record alternating-current electricity delivered to pretreatment equipment. The data package must declare supplier, geography, voltage, generation or supply technology and delivery boundary. Source basis — per 1,000 kg conforming unpackaged finished wire."
           amount:
             expression: "Submetered electricity for pretreatment, or documented allocation from a shared meter using operating time and rated load"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -239,13 +239,13 @@ process_inventory:
           flow_ref:
             uuid: "aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca"
           property_unit: "Mass / kg"
-          description: "Record dry or dewatered iron-oxide scale removed from wire rod when it leaves the site for recovery or treatment. State moisture and contamination basis."
+          description: "Record dry or dewatered iron-oxide scale removed from wire rod when it leaves the site for recovery or treatment. State moisture and contamination basis. Source basis — per 1,000 kg conforming unpackaged finished wire for lots generating separately recovered scale."
           amount:
             expression: "Weighed dispatched mass corrected to the declared dry or as-dispatched basis"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for lots generating separately recovered scale"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -258,13 +258,13 @@ process_inventory:
           name: "Spent hydrochloric pickling liquor"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent hydrochloric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination."
+          description: "Record spent hydrochloric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination. Source basis — per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots."
           amount:
             expression: "Weighed or volume-and-density-calculated dispatched liquor mass"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for hydrochloric-acid pickling lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -277,13 +277,13 @@ process_inventory:
           name: "Spent sulfuric pickling liquor"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent sulfuric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination."
+          description: "Record spent sulfuric pickling liquor when transferred outside the foreground boundary. Preserve acid and dissolved-metal concentration, water content and destination. Source basis — per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots."
           amount:
             expression: "Weighed or volume-and-density-calculated dispatched liquor mass"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for sulfuric-acid pickling lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -302,13 +302,13 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity delivered to drawing, cooling circulation, handling and finishing equipment. The data package must declare supplier, geography, voltage, technology and delivery boundary."
+          description: "Record alternating-current electricity delivered to drawing, cooling circulation, handling and finishing equipment. The data package must declare supplier, geography, voltage, technology and delivery boundary. Source basis — per 1,000 kg conforming unpackaged finished wire."
           amount:
             expression: "Submetered electricity for drawing and finishing, or documented allocation from a shared meter"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -320,13 +320,13 @@ process_inventory:
           name: "Calcium stearate"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record calcium stearate only for lots using that dry-drawing lubricant. Do not substitute a generic lubricant category for the purchased substance."
+          description: "Record calcium stearate only for lots using that dry-drawing lubricant. Do not substitute a generic lubricant category for the purchased substance. Source basis — per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots."
           amount:
             expression: "Purchased mass plus opening stock minus closing stock and documented returns"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -338,13 +338,13 @@ process_inventory:
           name: "Mineral-oil wire-drawing lubricant"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record mineral-oil drawing lubricant only for lots using that wet-drawing medium. Preserve commercial formulation, oil content and water dilution separately."
+          description: "Record mineral-oil drawing lubricant only for lots using that wet-drawing medium. Preserve commercial formulation, oil content and water dilution separately. Source basis — per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots."
           amount:
             expression: "Neat lubricant purchased plus opening stock minus closing stock and documented returns"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -358,13 +358,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record gaseous natural gas only when a fuel-fired annealing, patenting or other declared heat-treatment step is used. Preserve supply geography, furnace technology and reference-volume conditions."
+          description: "Record gaseous natural gas only when a fuel-fired annealing, patenting or other declared heat-treatment step is used. Preserve supply geography, furnace technology and reference-volume conditions. Source basis — per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots."
           amount:
             expression: "Metered natural-gas volume attributable to the declared heat-treatment lots at stated reference conditions"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -377,13 +377,13 @@ process_inventory:
           name: "Alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record alternating-current electricity only when electric heat treatment is used, separate from drawing electricity. Declare supplier, geography, voltage, technology and delivery boundary."
+          description: "Record alternating-current electricity only when electric heat treatment is used, separate from drawing electricity. Declare supplier, geography, voltage, technology and delivery boundary. Source basis — per 1,000 kg conforming unpackaged finished wire for electrically heat-treated lots."
           amount:
             expression: "Submetered electric-furnace electricity or documented allocation from a shared meter"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for electrically heat-treated lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -396,13 +396,13 @@ process_inventory:
           name: "Zinc metal"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record zinc only for zinc-coated reference products. Reconcile zinc charged, returned, recovered, lost in ash and retained on saleable wire."
+          description: "Record zinc only for zinc-coated reference products. Reconcile zinc charged, returned, recovered, lost in ash and retained on saleable wire. Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire."
           amount:
             expression: "Zinc charged plus opening stock minus closing stock, documented returns and internally recovered zinc"
             value_mode: "calculated_value"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged zinc-coated finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -418,13 +418,13 @@ process_inventory:
           flow_ref:
             uuid: "0d0e3c27-1f93-4dc1-80d0-392a3226cd4f"
           property_unit: "Mass / kg"
-          description: "Record ammonium chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux."
+          description: "Record ammonium chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux. Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent."
           amount:
             expression: "Supplied flux-salt mass multiplied by documented ammonium-chloride mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -439,13 +439,13 @@ process_inventory:
           flow_ref:
             uuid: "e5d10a05-c796-4974-9871-fad1bfb5ddb8"
           property_unit: "Mass / kg"
-          description: "Record zinc chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux."
+          description: "Record zinc chloride only when it is a separately supplied constituent of the declared continuous-wire galvanising flux. Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent."
           amount:
             expression: "Supplied flux-salt mass multiplied by documented zinc-chloride mass fraction"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged zinc-coated finished wire using this flux constituent"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -466,13 +466,13 @@ process_inventory:
           flow_ref:
             uuid: "62bb3717-f62c-43e0-baca-46a1e6f847c4"
           property_unit: "Mass / kg"
-          description: "Record the net mass of saleable iron or non-alloy steel wire released after every declared drawing, heat-treatment, finishing and coating operation and before packaging."
+          description: "Record the net mass of saleable iron or non-alloy steel wire released after every declared drawing, heat-treatment, finishing and coating operation and before packaging. Output measurement — Verified net released mass of conforming unpackaged finished wire."
           amount:
-            expression: "Verified net released mass of conforming unpackaged finished wire"
+            expression: "1000 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -489,13 +489,13 @@ process_inventory:
           flow_ref:
             uuid: "89e89b90-d82e-4631-b2ab-cd3c5986ca0e"
           property_unit: "Mass / kg"
-          description: "Record offcuts, wire breaks and rejected iron or non-alloy steel that leave the foreground boundary as scrap. Do not net external recycling credits into this mass."
+          description: "Record offcuts, wire breaks and rejected iron or non-alloy steel that leave the foreground boundary as scrap. Do not net external recycling credits into this mass. Source basis — per 1,000 kg conforming unpackaged finished wire."
           amount:
             expression: "Weighed scrap dispatched off site, adjusted for documented opening and closing scrap stock"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -507,13 +507,13 @@ process_inventory:
           name: "Spent calcium-stearate wire-drawing lubricant"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent calcium-stearate lubricant that leaves the boundary for treatment or recovery, separately from metal scrap and other lubricants."
+          description: "Record spent calcium-stearate lubricant that leaves the boundary for treatment or recovery, separately from metal scrap and other lubricants. Source basis — per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots."
           amount:
             expression: "Weighed dispatched waste mass on the declared contamination and moisture basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for applicable dry-drawing lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -525,13 +525,13 @@ process_inventory:
           name: "Spent mineral-oil wire-drawing lubricant"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent mineral-oil drawing lubricant that leaves the boundary for treatment or recovery, with water and metal contamination disclosed."
+          description: "Record spent mineral-oil drawing lubricant that leaves the boundary for treatment or recovery, with water and metal contamination disclosed. Source basis — per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots."
           amount:
             expression: "Weighed dispatched waste mass on the declared contamination and water-content basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for applicable wet-drawing lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -543,13 +543,13 @@ process_inventory:
           name: "Zinc ash from continuous wire galvanising"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record zinc ash removed from the galvanising bath when it leaves the boundary, with zinc content, moisture and recovery destination disclosed."
+          description: "Record zinc ash removed from the galvanising bath when it leaves the boundary, with zinc content, moisture and recovery destination disclosed. Source basis — per 1,000 kg conforming unpackaged zinc-coated finished wire."
           amount:
             expression: "Weighed dispatched zinc-ash mass on the declared composition basis"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged zinc-coated finished wire"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -565,13 +565,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record fossil carbon dioxide released from foreground natural-gas combustion for heat treatment. Prefer source-specific measurement; otherwise calculate transparently from collected fuel activity and documented carbon and oxidation factors."
+          description: "Record fossil carbon dioxide released from foreground natural-gas combustion for heat treatment. Prefer source-specific measurement; otherwise calculate transparently from collected fuel activity and documented carbon and oxidation factors. Source basis — per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots."
           amount:
             expression: "Measured foreground stack mass or calculated fossil carbon-dioxide mass from collected natural-gas activity and documented factors"
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg conforming unpackaged finished wire for fuel-fired heat-treated lots"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -606,48 +606,48 @@ dataset_production:
       flow_role: "wire rod, product, acids, lubricants, zinc and flux salts"
       record_type: "calibrated scales, purchase and issue records, stock records, certificates and production releases"
       raw_fields: "lot id; material identity; grade or concentration; opening stock; receipts; returns; closing stock; released product mass; coating state"
-      collection_method: "Reconcile each atomic material over the reporting period and link it to applicable production lots"
+      collection_method: "Reconcile each atomic material over the reporting period and link it to applicable production lots. Calculate consumed mass by substance, normalize each route to conforming released mass, then production-weight declared compatible lots"
       unit: "kg and documented mass fraction"
       frequency: "each receipt, issue, stock close and product release"
       temporal_coverage: "Complete declared reporting period including all included lots"
       site_scope: "foreground wire-manufacturing site"
-      aggregation_rule: "Calculate consumed mass by substance, normalize each route to conforming released mass, then production-weight declared compatible lots"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; supplier certificate; stock reconciliation; lot traceability"
     - protocol_id: cp_water_and_energy_meters
       process_id: "wire_rod_pretreatment_wire_drawing_and_finishing"
       flow_role: "fresh process water and electricity"
       record_type: "utility meters, submeters and invoices"
       raw_fields: "meter id; start and end reading; unit; process scope; water density when volume is converted to mass; voltage; supplier; geography; technology; downtime; allocation driver"
-      collection_method: "Read dedicated meters where available; otherwise reconcile the facility meter and document the causal allocation"
+      collection_method: "Read dedicated meters where available; otherwise reconcile the facility meter and document the causal allocation. Subtract documented non-process uses, convert water volume to mass only with a documented density, convert electricity units, allocate only unresolved shared use, and normalize by conforming route output"
       unit: "kg and m3 for water; kWh and MJ for electricity"
       frequency: "each billing or meter-reading interval"
       temporal_coverage: "Complete declared reporting period"
       site_scope: "foreground site and identified shared services"
-      aggregation_rule: "Subtract documented non-process uses, convert water volume to mass only with a documented density, convert electricity units, allocate only unresolved shared use, and normalize by conforming route output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration or invoice reconciliation; density record; allocation worksheet; delivery qualifiers"
     - protocol_id: cp_waste_records
       process_id: "wire_rod_pretreatment_wire_drawing_and_finishing"
       flow_role: "scale, spent liquor, steel scrap, spent lubricants and zinc ash"
       record_type: "scales, tank volume and density, waste manifests and stock records"
       raw_fields: "waste identity; mass or volume; density; composition; moisture; opening and closing stock; destination; recovery or treatment code"
-      collection_method: "Measure each waste stream separately at dispatch and retain composition basis"
+      collection_method: "Measure each waste stream separately at dispatch and retain composition basis. Convert volume to mass only with contemporaneous density; reconcile stock and normalize by applicable route output"
       unit: "kg, m3 and kg/m3 where applicable"
       frequency: "each dispatch and stock close"
       temporal_coverage: "Complete declared reporting period"
       site_scope: "foreground site"
-      aggregation_rule: "Convert volume to mass only with contemporaneous density; reconcile stock and normalize by applicable route output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; laboratory analysis where needed; signed manifest; destination evidence"
     - protocol_id: cp_heat_treatment_fuel_and_emissions
       process_id: "wire_drawing_and_finishing"
       flow_role: "natural gas and fossil carbon dioxide"
       record_type: "gas meter, supplier statement, furnace log, stack measurement and approved factor record"
       raw_fields: "meter readings; reference temperature and pressure; net calorific value; furnace and lot ids; measured carbon dioxide or factor identity; carbon content; oxidation factor"
-      collection_method: "Link fuel to heat-treated lots and use direct emissions measurement where available; otherwise retain every input to the calculation"
+      collection_method: "Link fuel to heat-treated lots and use direct emissions measurement where available; otherwise retain every input to the calculation. Convert gas to declared reference conditions, calculate or aggregate fossil carbon dioxide, and normalize by conforming heat-treated output"
       unit: "m3, MJ and kg"
       frequency: "each meter interval and heat-treatment campaign"
       temporal_coverage: "Complete declared reporting period for fuel-fired heat-treated lots"
       site_scope: "foreground furnaces within the site"
-      aggregation_rule: "Convert gas to declared reference conditions, calculate or aggregate fossil carbon dioxide, and normalize by conforming heat-treated output"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; supplier fuel statement; stack record or approved factor provenance; calculation worksheet"
   calculation_rules:
     - id: calc_reference_normalization
@@ -803,19 +803,19 @@ data_sources:
     used_for: "Professional Chinese terminology for uncoated, zinc-coated, copper-coated, other-base-metal-coated and other iron or non-alloy steel wire"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:fe3ff3f92dafad1089b1977746aab261f05a9e81504419d625358155d9722747"
+  source_sha256: "sha256:855c53833f0a13550ff183a99d58cd22a6076ccbd379a969ec9cfa20cc725f3e"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6113"
+    - unit_id: "normative_6154"
       family: "system_boundary"
       span:
         start:
-          offset: 6113
-          line: 59
+          offset: 6154
+          line: 61
           column: 1
         end:
-          offset: 8892
-          line: 80
+          offset: 8933
+          line: 82
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Hot-rolled iron or non-alloy steel wire rod received at the wire-manufacturing site, with grade, dimensions, surface state, supplier geography and upstream dataset identified |\n| starting_condition_role | Purchased product input and foreground starting condition |\n| product_classification_scope | Iron or non-alloy steel wire within CPC 3.0 41263, including the declared uncoated or base-metal-coated state; excludes alloy, stainless, insulated, stranded and fabricated wire articles |\n| recursive_input_rule | Any externally purchased wire already within this same product category is recorded as a separate qualified product input with its own upstream dataset and is not relabelled as wire rod or silently absorbed into site yield |\n| upstream_dataset_requirement | Use a geographically, technologically and temporally representative cradle-to-supplier-gate dataset for wire rod and each purchased material or energy input; disclose substitutions and unmatched product states |\n| disclosure | Declare starting wire-rod grade and state, pretreatment and drawing routes, heat treatment, coating route, foreground site and period, energy delivery qualifiers, waste destinations, excluded packaging and transport, and any shared-operation allocation |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `sb_wire_rod_start` | foreground_boundary | Begin with received wire rod and include its pretreatment, dry or wet drawing, applicable heat treatment, finishing, site wastes and direct emissions through release of unpackaged finished wire. | `ec-jrc-fmp-bref-2022` |\n| `sb_upstream_inputs` | upstream_requirements | Model wire rod, acids, water, lubricants, coating chemicals, electricity and fuel with qualified upstream datasets; do not duplicate their upstream production inside the foreground processes. | `worldsteel-lci-methodology-2017` |\n| `sb_product_state` | route_applicability | Include only the treatment and coating operations actually performed for the declared reference product; do not substitute a galvanised, heat-treated or uncoated route for another state without disclosure. | `unsd-hs-2012-7217`, `ec-jrc-fmp-bref-2022` |\n| `sb_packaging_transport` | excluded_processes | Exclude reels, pallets, wrapping, outbound transport, downstream fabrication, use and end-of-life from this foreground boundary; disclose any study extension separately. | `worldsteel-lci-methodology-2017` |\n| `sb_atomic_completeness` | foreground_inventory | Add every material, energy, waste and elementary exchange that actually crosses the site boundary as its own concrete atomic row, even when it is not among the minimum rows below. |  |\n\n"
       headings:
@@ -834,12 +834,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6113
-              line: 59
+              offset: 6154
+              line: 61
               column: 1
             end:
-              offset: 6134
-              line: 59
+              offset: 6175
+              line: 61
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -854,16 +854,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28728"
+    - unit_id: "normative_29724"
       family: "allocation"
       span:
         start:
-          offset: 28728
-          line: 455
+          offset: 29724
+          line: 501
           column: 1
         end:
-          offset: 30066
-          line: 464
+          offset: 31062
+          line: 510
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | shared_operations | Avoid allocation by separately metering or otherwise subdividing pretreatment, drawing, heat treatment, coating and unrelated production lines wherever practicable. | `eu-pef-method-2021` |\n| `allocation_physical_driver` | shared_inputs_and_outputs | When subdivision is not possible, allocate a shared flow using a documented causal physical driver such as route-specific operating time, metered load, bath throughput or processed mass; do not use finished mass when it does not represent the driver. | `eu-pef-method-2021` |\n| `allocation_other_relationship` | residual_multifunctionality | Use another relationship only after documenting why subdivision, system expansion and a relevant physical relationship are not feasible; disclose the basis and test its influence on the result. | `eu-pef-method-2021` |\n| `allocation_scrap` | steel_scrap_and_recovered_material | Report scrap, spent liquor, lubricant waste and zinc ash at the foreground boundary without an avoided-product credit in this foreground inventory. Any downstream recycling or substitution model must be declared separately so the same benefit is not counted twice. | `worldsteel-lci-methodology-2017` |\n\n"
       headings:
@@ -882,12 +882,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28728
-              line: 455
+              offset: 29724
+              line: 501
               column: 1
             end:
-              offset: 28768
-              line: 455
+              offset: 29764
+              line: 501
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -902,16 +902,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_37819"
+    - unit_id: "normative_39092"
       family: "validation"
       span:
         start:
-          offset: 37819
-          line: 498
+          offset: 39092
+          line: 546
           column: 1
         end:
-          offset: 40064
-          line: 511
+          offset: 41337
+          line: 559
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `vr_identity_complete` | reference_flow | Fail if any required qualifier is absent or if alloy, stainless, insulated, stranded or fabricated wire is represented as this reference product. | `unsd-cpc-3-0-2025`, `unsd-hs-2012-7217` |\n| `vr_reference_mass` | reference_flow | Confirm exactly 1,000 kg net conforming unpackaged wire after declared finishing; reject inclusion of reels, carriers or packaging in the reference mass. | `worldsteel-lci-methodology-2017` |\n| `vr_route_consistency` | process_inventory | Confirm each conditional acid, lubricant, heat-treatment, flux and coating row is present only for applicable lots and that every actual boundary-crossing exchange is represented atomically. | `ec-jrc-fmp-bref-2022` |\n| `vr_uuid_qualifiers` | uuid_bearing_rows | Confirm process water retains source, quality, geography, density conversion and delivery boundary; natural gas retains supply and reference-volume conditions; ammonium chloride and zinc chloride retain grade and supply qualifiers; mill scale and waste steel wire retain composition and destination; fossil carbon dioxide remains an elementary emission to unspecified air; do not assign an electricity UUID until site delivery qualifiers are reviewed. |  |\n| `vr_mass_balance` | material_balance | Reconcile iron-bearing and coating masses on consistent stock, moisture and composition bases; flag unexplained residuals without altering measured values to force closure. |  |\n| `vr_energy_units` | energy_inputs | Confirm original energy readings, kWh-to-MJ conversion, gas reference conditions and separation of drawing from optional heat treatment. |  |\n| `vr_allocation` | shared_operations | Confirm subdivision was considered first and every remaining shared flow has a documented causal allocation driver and sensitivity disclosure where another relationship is used. | `eu-pef-method-2021` |\n| `vr_no_false_range` | quantitative_evidence | Reject any external empirical range unless at least two independent, original-text-verified and boundary-compatible sources support the synthesis; keep foreground collection requirements where evidence is insufficient. |  |\n\n"
       headings:
@@ -930,12 +930,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 37819
-              line: 498
+              offset: 39092
+              line: 546
               column: 1
             end:
-              offset: 37841
-              line: 498
+              offset: 39114
+              line: 546
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -954,272 +954,272 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "sb_wire_rod_start"
       identity_kind: "explicit"
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 7550
-          line: 74
+          offset: 7591
+          line: 76
           column: 1
         end:
-          offset: 7817
-          line: 74
+          offset: 7858
+          line: 76
           column: 268
     - pointer: "/system_boundary/rules/1"
       rule_id: "sb_upstream_inputs"
       identity_kind: "explicit"
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 7818
-          line: 75
+          offset: 7859
+          line: 77
           column: 1
         end:
-          offset: 8096
-          line: 75
+          offset: 8137
+          line: 77
           column: 279
     - pointer: "/system_boundary/rules/2"
       rule_id: "sb_product_state"
       identity_kind: "explicit"
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 8097
-          line: 76
+          offset: 8138
+          line: 78
           column: 1
         end:
-          offset: 8395
-          line: 76
+          offset: 8436
+          line: 78
           column: 299
     - pointer: "/system_boundary/rules/3"
       rule_id: "sb_packaging_transport"
       identity_kind: "explicit"
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 8396
-          line: 77
+          offset: 8437
+          line: 79
           column: 1
         end:
-          offset: 8653
-          line: 77
+          offset: 8694
+          line: 79
           column: 258
     - pointer: "/system_boundary/rules/4"
       rule_id: "sb_atomic_completeness"
       identity_kind: "explicit"
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 8654
-          line: 78
+          offset: 8695
+          line: 80
           column: 1
         end:
-          offset: 8890
-          line: 78
+          offset: 8931
+          line: 80
           column: 237
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_28728"
+      unit_id: "normative_29724"
       source_span:
         start:
-          offset: 28841
-          line: 459
+          offset: 29837
+          line: 505
           column: 1
         end:
-          offset: 29079
-          line: 459
+          offset: 30075
+          line: 505
           column: 239
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_driver"
       identity_kind: "explicit"
-      unit_id: "normative_28728"
+      unit_id: "normative_29724"
       source_span:
         start:
-          offset: 29080
-          line: 460
+          offset: 30076
+          line: 506
           column: 1
         end:
-          offset: 29416
-          line: 460
+          offset: 30412
+          line: 506
           column: 337
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_28728"
+      unit_id: "normative_29724"
       source_span:
         start:
-          offset: 29417
-          line: 461
+          offset: 30413
+          line: 507
           column: 1
         end:
-          offset: 29701
-          line: 461
+          offset: 30697
+          line: 507
           column: 285
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_scrap"
       identity_kind: "explicit"
-      unit_id: "normative_28728"
+      unit_id: "normative_29724"
       source_span:
         start:
-          offset: 29702
-          line: 462
+          offset: 30698
+          line: 508
           column: 1
         end:
-          offset: 30064
-          line: 462
+          offset: 31060
+          line: 508
           column: 363
     - pointer: "/validation_rules/0"
       rule_id: "vr_identity_complete"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 37914
-          line: 502
+          offset: 39187
+          line: 550
           column: 1
         end:
-          offset: 38148
-          line: 502
+          offset: 39421
+          line: 550
           column: 235
     - pointer: "/validation_rules/1"
       rule_id: "vr_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 38149
-          line: 503
+          offset: 39422
+          line: 551
           column: 1
         end:
-          offset: 38381
-          line: 503
+          offset: 39654
+          line: 551
           column: 233
     - pointer: "/validation_rules/2"
       rule_id: "vr_route_consistency"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 38382
-          line: 504
+          offset: 39655
+          line: 552
           column: 1
         end:
-          offset: 38646
-          line: 504
+          offset: 39919
+          line: 552
           column: 265
     - pointer: "/validation_rules/3"
       rule_id: "vr_uuid_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 38647
-          line: 505
+          offset: 39920
+          line: 553
           column: 1
         end:
-          offset: 39148
-          line: 505
+          offset: 40421
+          line: 553
           column: 502
     - pointer: "/validation_rules/4"
       rule_id: "vr_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 39149
-          line: 506
+          offset: 40422
+          line: 554
           column: 1
         end:
-          offset: 39367
-          line: 506
+          offset: 40640
+          line: 554
           column: 219
     - pointer: "/validation_rules/5"
       rule_id: "vr_energy_units"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 39368
-          line: 507
+          offset: 40641
+          line: 555
           column: 1
         end:
-          offset: 39547
-          line: 507
+          offset: 40820
+          line: 555
           column: 180
     - pointer: "/validation_rules/6"
       rule_id: "vr_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 39548
-          line: 508
+          offset: 40821
+          line: 556
           column: 1
         end:
-          offset: 39790
-          line: 508
+          offset: 41063
+          line: 556
           column: 243
     - pointer: "/validation_rules/7"
       rule_id: "vr_no_false_range"
       identity_kind: "explicit"
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 39791
-          line: 509
+          offset: 41064
+          line: 557
           column: 1
         end:
-          offset: 40062
-          line: 509
+          offset: 41335
+          line: 557
           column: 272
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 6113
-          line: 59
+          offset: 6154
+          line: 61
           column: 1
         end:
-          offset: 6134
-          line: 59
+          offset: 6175
+          line: 61
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6113"
+      unit_id: "normative_6154"
       source_span:
         start:
-          offset: 6162
-          line: 63
+          offset: 6203
+          line: 65
           column: 1
         end:
-          offset: 7477
-          line: 70
+          offset: 7518
+          line: 72
           column: 270
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28728"
+      unit_id: "normative_29724"
       source_span:
         start:
-          offset: 28728
-          line: 455
+          offset: 29724
+          line: 501
           column: 1
         end:
-          offset: 28768
-          line: 455
+          offset: 29764
+          line: 501
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_37819"
+      unit_id: "normative_39092"
       source_span:
         start:
-          offset: 37819
-          line: 498
+          offset: 39092
+          line: 546
           column: 1
         end:
-          offset: 37841
-          line: 498
+          offset: 39114
+          line: 546
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1228,5 +1228,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:fe3ff3f92dafad1089b1977746aab261f05a9e81504419d625358155d9722747"
-  generated_content_sha256: "sha256:313637c72a797b601c160634e806a1378dd1bfbee0bffc670e368505897a7d8a"
+    sha256: "sha256:855c53833f0a13550ff183a99d58cd22a6076ccbd379a969ec9cfa20cc725f3e"
+  generated_content_sha256: "sha256:9e28ddedfc1ff04dfc0f3f07221e755b5e395028956f2258fd9ef4be5178877d"

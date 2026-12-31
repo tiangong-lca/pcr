@@ -33,7 +33,9 @@ sync_with: pcr.en-US.md
 | How much | 产品净质量 1 kg，不含包装 |
 | How well | 符合生产商声明的成分、尺寸或粒度规格、表面状态和验收准则 |
 | How long or cycle | 适用生产批次完成后的工厂大门处 |
-| reference_flow_link | 与已声明形态一致的 `out_lead_plate`、`out_lead_sheet`、`out_lead_strip`、`out_lead_foil`、`out_lead_powder` 或 `out_lead_flakes` 中恰好一个 |
+| reference_flow_link | `out_lead_plate` |
+
+链接指向其中一条路线。按第 6 节的条件选取实际交付的产出，沿用该产出的产品身份，按同一参考数量申报。
 
 | 字段 | 值 |
 | --- | --- |
@@ -45,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 产品形态；铅成分；扁平材的厚度和宽度；铅粉或片状粉末的粒度分布；表面处理；再生含量方法；路线；场址；期间；净质量与包装边界 |
 
 构建前景数据包时，`必需限定信息` 中的项目必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺少限定信息时，参考流定义不完整。
+
+产品及交付条件　与已声明形态一致的 `out_lead_plate`、`out_lead_sheet`、`out_lead_strip`、`out_lead_foil`、`out_lead_powder` 或 `out_lead_flakes` 中恰好一个
 
 ## 4. 计量与单位规则
 
@@ -102,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入熔炉或熔铅锅的精炼铅净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售的已声明产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_mass`
@@ -112,13 +116,15 @@ sync_with: pcr.en-US.md
 
 记录熔化、保温、铸造、抽风及分配至本过程控制设施的电力。
 
+原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：熔化与铸造过程的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从 `melt_cast` 转出的铸造铅
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -127,13 +133,15 @@ sync_with: pcr.en-US.md
 
 仅在熔化或保温设备燃烧天然气时记录本流。
 
+原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
+
 - 选定流：气态天然气 `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - 流属性/单位：Volume / m3
 - 数量规则：分配至直接燃烧熔化与保温的天然气计量体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从 `melt_cast` 转出的铸造铅
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -152,13 +160,15 @@ sync_with: pcr.en-US.md
 
 记录从熔融铅表面撇除并转移至场外或独立回收过程的浮渣。
 
+原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
+
 - 选定流：含铅熔炼浮渣
 - 流属性/单位：Mass / kg
 - 数量规则：离开本过程的干基浮渣质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从 `melt_cast` 转出的铸造铅
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_mass`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -169,13 +179,15 @@ sync_with: pcr.en-US.md
 
 记录分配至熔化过程的场内天然气燃烧直接化石二氧化碳。
 
+原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：设施报告并分配至熔化过程的直接化石二氧化碳
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从 `melt_cast` 转出的铸造铅
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`
@@ -184,13 +196,15 @@ sync_with: pcr.en-US.md
 
 记录实际收集和治理后的直接剩余铅排放；仅在场址证据支持时使用更具体的空气区室。
 
+原始记录基准　每 1 kg 从 `melt_cast` 转出的铸造铅。
+
 - 选定流：铅 `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：分配至熔化与铸造的烟道测量值或与许可一致的质量平衡值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 从 `melt_cast` 转出的铸造铅
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`eu-jrc-nfm-bref-2017`; `us-epa-ap42-12-17-background`
@@ -205,13 +219,15 @@ sync_with: pcr.en-US.md
 
 记录轧制、退火、纵切、修边、精整及分配至本过程抽风设施的电力。
 
+原始记录基准　每 1 kg 可销售的已声明扁平材。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：扁平材成形与精整的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售的已声明扁平材
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`us-epa-ap42-12-17-background`
@@ -228,13 +244,19 @@ sync_with: pcr.en-US.md
 
 仅当铅板为唯一已声明参考产品形态时使用本输出。
 
+原始记录基准　每个生产批次。
+
+计量依据　可销售铅板净质量实测值。
+
+本数量仅用于对应路线的最终放行。按第 8 节 `calc_route_output` 选择适用产出。
+
 - 选定流：铅板
 - 流属性/单位：Mass / kg
-- 数量规则：可销售铅板净质量实测值
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -243,13 +265,15 @@ sync_with: pcr.en-US.md
 
 仅当铅片为唯一已声明参考产品形态时使用本输出。
 
+原始记录基准　每个生产批次。
+
 - 选定流：铅片
 - 流属性/单位：Mass / kg
 - 数量规则：可销售铅片净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -258,13 +282,15 @@ sync_with: pcr.en-US.md
 
 仅当铅带为唯一已声明参考产品形态时使用本输出。
 
+原始记录基准　每个生产批次。
+
 - 选定流：铅带
 - 流属性/单位：Mass / kg
 - 数量规则：可销售铅带净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -273,13 +299,15 @@ sync_with: pcr.en-US.md
 
 仅当铅箔为唯一已声明参考产品形态时使用本输出。
 
+原始记录基准　每个生产批次。
+
 - 选定流：铅箔
 - 流属性/单位：Mass / kg
 - 数量规则：可销售铅箔净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -290,13 +318,15 @@ sync_with: pcr.en-US.md
 
 记录离开系统送往外部回收的洁净铅边角和切边料；内部回料保留为内部流。
 
+原始记录基准　每 1 kg 可销售的已声明扁平材。
+
 - 选定流：铅边角及切边废料
 - 流属性/单位：Mass / kg
 - 数量规则：转移至场外的净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售的已声明扁平材
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_mass`
 - 来源：`us-epa-ap42-12-17-background`
@@ -307,13 +337,15 @@ sync_with: pcr.en-US.md
 
 记录实际控制后轧制、切割或精整向空气排放的剩余铅。
 
+原始记录基准　每 1 kg 可销售的已声明扁平材。
+
 - 选定流：铅 `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：分配至扁平材成形的烟道测量值或与许可一致的质量平衡值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售的已声明扁平材
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-ap42-12-17-background`
@@ -328,13 +360,15 @@ sync_with: pcr.en-US.md
 
 记录压缩空气供应、雾化辅助设备、冷却、收集、筛分和抽风用电。
 
+原始记录基准　每 1 kg 可销售铅粉。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：铅粉路线的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售铅粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`cn103128297a-lead-powder-atomization`
@@ -351,13 +385,15 @@ sync_with: pcr.en-US.md
 
 仅记录符合已声明粒度规格的元素态金属铅粉。
 
+原始记录基准　每个生产批次。
+
 - 选定流：铅粉
 - 流属性/单位：Mass / kg
 - 数量规则：可销售分级铅粉净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`; `cn103128297a-lead-powder-atomization`
@@ -370,13 +406,15 @@ sync_with: pcr.en-US.md
 
 记录粉末收集和治理后向空气排放的剩余铅。
 
+原始记录基准　每 1 kg 可销售铅粉。
+
 - 选定流：铅 `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：分配至雾化过程的烟道测量值或与许可一致的质量平衡值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售铅粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`cn103128297a-lead-powder-atomization`; `us-epa-ap42-12-17-background`
@@ -391,13 +429,15 @@ sync_with: pcr.en-US.md
 
 记录片状粉末制造、分级、收集和抽风用电。
 
+原始记录基准　每 1 kg 可销售片状铅粉。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：Net calorific value / MJ
 - 数量规则：片状铅粉路线的计量或分配电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售片状铅粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
 - 来源：`us-epa-ap42-12-17-background`
@@ -414,13 +454,15 @@ sync_with: pcr.en-US.md
 
 仅记录符合已声明颗粒规格的元素态片状铅粉。
 
+原始记录基准　每个生产批次。
+
 - 选定流：片状铅粉
 - 流属性/单位：Mass / kg
 - 数量规则：可销售分级片状铅粉净质量实测值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每个生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_mass`
 - 来源：`un-cpc-3-0-structure-2025`
@@ -433,13 +475,15 @@ sync_with: pcr.en-US.md
 
 记录收集和治理后向空气排放的剩余铅。
 
+原始记录基准　每 1 kg 可销售片状铅粉。
+
 - 选定流：铅 `4d9a8790-3ddd-11dd-91dc-0050c2490048`
 - 流属性/单位：Mass / kg
 - 数量规则：分配至片状粉末制造的烟道测量值或与许可一致的质量平衡值
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售片状铅粉
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
 - 来源：`us-epa-ap42-12-17-background`
@@ -459,11 +503,11 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `melt_cast` | 精炼铅原料 | 秤重、收货及投料记录 | 批号；毛重；皮重；投料质量；成分；再生含量声明 | 核对收货、投料和库存变化 | kg | 每批来料和生产批次 | 产品输出期间 | 报告场址 | 汇总净投料质量 | 校准、供应商证书、核对表 |
-| `cp_process_energy` | 所有适用过程 | 电力或天然气 | 计量表、账单和运行记录 | 表头；表尾；单位；运行时间；分配驱动因素；气体条件 | 优先分表计量，否则按因果关系分配已核对的场址总表 | MJ 或 m3 | 每批或每月 | 产品输出期间 | 报告场址 | 扣除经证实的非过程用量后归一化 | 校准、账单、分配表 |
-| `cp_product_mass` | 路线过程 | 可销售产品输出 | 成品秤和放行记录 | 批次；形态；规格；毛重；皮重；不合格质量 | 按产品形态分别测量净合格产量 | kg | 每批 | 输入期间 | 报告场址 | 仅汇总合格产品净质量 | 校准、放行证书、核对表 |
-| `cp_residue_mass` | `melt_cast` 或 `flat_forming` | 浮渣或铅废料 | 容器秤和转移记录 | 废物类型；毛重；皮重；目的地；内部回料标记 | 称量各项外运残余物并排除内部回料 | kg | 每次转移 | 产品输出期间 | 报告场址 | 按残余物种类汇总净外运量 | 秤重及转移记录 |
-| `cp_direct_emissions` | 所有适用过程 | 化石二氧化碳或向空气排放的铅 | 监测、烟道测试、许可报告、燃料平衡及运行记录 | 污染物；浓度；气量；时长；燃料；控制状态；运行时间 | 将污染物测量与排放源和过程运行匹配 | kg | 每次有效测试或报告间隔 | 代表性运行期 | 场址及排放点 | 计算同期污染物质量并归一化 | 实验室、监测 QA、许可、计算表 |
+| `cp_material_mass` | `melt_cast` | 精炼铅原料 | 秤重、收货及投料记录 | 批号；毛重；皮重；投料质量；成分；再生含量声明 | 核对收货、投料和库存变化。汇总净投料质量 | kg | 每批来料和生产批次 | 产品输出期间 | 报告场址 | 每 1 kg 参考流 | 校准、供应商证书、核对表 |
+| `cp_process_energy` | 所有适用过程 | 电力或天然气 | 计量表、账单和运行记录 | 表头；表尾；单位；运行时间；分配驱动因素；气体条件 | 优先分表计量，否则按因果关系分配已核对的场址总表。扣除经证实的非过程用量后归一化 | MJ 或 m3 | 每批或每月 | 产品输出期间 | 报告场址 | 每 1 kg 参考流 | 校准、账单、分配表 |
+| `cp_product_mass` | 路线过程 | 可销售产品输出 | 成品秤和放行记录 | 批次；形态；规格；毛重；皮重；不合格质量 | 按产品形态分别测量净合格产量。仅汇总合格产品净质量 | kg | 每批 | 输入期间 | 报告场址 | 每 1 kg 参考流 | 校准、放行证书、核对表 |
+| `cp_residue_mass` | `melt_cast` 或 `flat_forming` | 浮渣或铅废料 | 容器秤和转移记录 | 废物类型；毛重；皮重；目的地；内部回料标记 | 称量各项外运残余物并排除内部回料。按残余物种类汇总净外运量 | kg | 每次转移 | 产品输出期间 | 报告场址 | 每 1 kg 参考流 | 秤重及转移记录 |
+| `cp_direct_emissions` | 所有适用过程 | 化石二氧化碳或向空气排放的铅 | 监测、烟道测试、许可报告、燃料平衡及运行记录 | 污染物；浓度；气量；时长；燃料；控制状态；运行时间 | 将污染物测量与排放源和过程运行匹配。计算同期污染物质量并归一化 | kg | 每次有效测试或报告间隔 | 代表性运行期 | 场址及排放点 | 每 1 kg 参考流 | 实验室、监测 QA、许可、计算表 |
 
 ### 计算规则
 
@@ -472,6 +516,8 @@ sync_with: pcr.en-US.md
 | `calc_normalize_mass` | 所有清单行 | 批次或期间交换量除以一种已声明形态的可销售产品净质量。 | 交换量；合格产品质量 | 每 kg 参考产品的交换量 |  |
 | `calc_electricity_mj` | 计量电力 | kWh 乘以 3.6，并保留原始记录。 | kWh 电力 | MJ 电力 |  |
 | `calc_lead_balance` | 含铅流 | 比较原料、产品、外运残余物及排放中的铅；调查差额而非强制闭合。 | 各流质量及铅含量 | 已披露的铅平衡差额 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
+| `calc_route_output` | 参考数量与路线选择 | 仅厚铅板取 `out_lead_plate`。薄板、带材、箔、粉末、片状产品分别取 `out_lead_sheet`、`out_lead_strip`、`out_lead_foil`、`out_lead_powder` 或 `out_lead_flakes`。仅对与申报产品相符的放行产出采用下列参考数量，其他产品变体不启用。 | 声明路线；交接点；放行记录；实际转移量 | 声明交接点的唯一计量结果 |  |
 
 ### 数据质量要求
 

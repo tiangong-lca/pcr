@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | 产品数量 | 设施大门处1 kg净重金产品 |
 | 产品质量 | 符合生产商声明的成色、物理形态、尺寸或粒度规格、合金状态及镀铂状态 |
 | 产品使用寿命 | 报告期所代表的一个生产批次或生产周期；不指定使用寿命 |
-| reference_flow_link | 产出行 `output_gold` 为定量参考 |
+| reference_flow_link | `output_gold` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 金 `4ceb691b-15cf-4775-b55e-06a0370973a7` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ sync_with: pcr.en-US.md
 | 必需限定条件 | 最终物理形态；金成色及化验方法；合金组成；是否镀铂及镀层核算基础；生产路线；初级/中间原料或再生原料路线；设施地域；报告期；净重边界；不含包装 |
 
 构建前景数据包时，必须在数据集元数据、过程说明、参考流注释、产品描述或等效字段中声明“必需限定条件”所列内容。任何必需限定条件缺失，均使该数据包的参考流定义不完整。
+
+产品及交付条件　产出行 `output_gold` 为定量参考
 
 ## 4. 测量与单位规则
 
@@ -98,11 +100,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：已接收多雷金批次的实测净质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：产品特定（`product_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_material_mass_and_assay`
+- 采集协议：`cp_material_mass_and_assay`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ###### 交流电（`input_electricity`）
@@ -113,11 +115,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：净热值 / MJ
 - 数量规则：分配至纳入作业的实测用电量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_energy_and_fuel_records`
+- 采集协议：`cp_energy_and_fuel_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 气态天然气（`input_natural_gas`）
@@ -128,11 +130,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：体积 / m3
 - 数量规则：在有记录的基准条件下实测的交付气体
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_energy_and_fuel_records`
+- 采集协议：`cp_energy_and_fuel_records`
 - 来源：`fritz-gold-scrap-recycling-2020`
 
 ###### 工业氧气（`input_industrial_oxygen`）
@@ -143,11 +145,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：体积 / m3
 - 数量规则：在有记录的基准条件下实测的交付氧气
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_gas_reagent_records`
+- 采集协议：`cp_gas_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ###### 工艺用水（`input_process_water`）
@@ -158,11 +160,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：实测新鲜工艺用水输入
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_water_records`
+- 采集协议：`cp_water_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 盐酸溶液（`input_hydrochloric_acid`）
@@ -173,11 +175,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg溶液
 - 数量规则：实测所供应盐酸溶液质量并记录浓度
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_reagent_records`
+- 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 硝酸（`input_nitric_acid`）
@@ -188,11 +190,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：记录浓度的所供应硝酸实测质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_reagent_records`
+- 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 氢氧化钠（`input_sodium_hydroxide`）
@@ -203,11 +205,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：所供应氢氧化钠产品或溶液的实测质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_reagent_records`
+- 采集协议：`cp_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 生石灰（`input_quicklime`）
@@ -218,11 +220,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：实测生石灰消耗质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_reagent_records`
+- 采集协议：`cp_reagent_records`
 - 来源：`fritz-gold-scrap-recycling-2020`
 
 ###### 二氧化硫（`input_sulfur_dioxide`）
@@ -233,11 +235,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：供应至金沉淀作业的实测质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_gas_reagent_records`
+- 采集协议：`cp_gas_reagent_records`
 - 来源：`fritz-gold-scrap-recycling-2020`
 
 ###### 氯气（`input_chlorine`）
@@ -248,11 +250,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：供应至纳入作业的实测质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：技术特定（`technology_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：技术特定（`technology_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_gas_reagent_records`
+- 采集协议：`cp_gas_reagent_records`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ##### 废物流
@@ -265,11 +267,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：已接收黄金废料批次的实测净质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：产品特定（`product_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_material_mass_and_assay`
+- 采集协议：`cp_material_mass_and_assay`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ##### 基本流
@@ -284,15 +286,17 @@ sync_with: pcr.en-US.md
 
 最终化验和称量后记录可销售产品。形态、成色、尺寸或粒度规格、合金组成及镀铂状态必须与声明的参考产品一致。
 
+产出计量　合格可销售金产品的实测净质量。
+
 - 选定流：金 `4ceb691b-15cf-4775-b55e-06a0370973a7`
 - 流属性/单位：质量 / kg
-- 数量规则：合格可销售金产品的实测净质量
+- 数量规则：1 kg
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：产品特定（`product_specific`）
-- 归一化基础：恰好1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：产品特定（`product_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_material_mass_and_assay`
+- 采集协议：`cp_material_mass_and_assay`
 - 来源：`un-cpc-3-0-structure-2025`; `eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ##### 废物流
@@ -305,11 +309,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：所定义精炼废水流的实测质量
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_waste_records`
+- 采集协议：`cp_waste_records`
 - 来源：`eu-jrc-nfm-bref-2017`; `fritz-gold-scrap-recycling-2020`
 
 ###### 废水中和产生的金属氢氧化物污泥（`output_metal_hydroxide_sludge`）
@@ -320,11 +324,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg湿污泥
 - 数量规则：实测湿质量，并记录干物质分数和去向
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_waste_records`
+- 采集协议：`cp_waste_records`
 - 来源：`fritz-gold-scrap-recycling-2020`
 
 ##### 基本流
@@ -333,15 +337,17 @@ sync_with: pcr.en-US.md
 
 记录纳入作业中燃烧产生的直接化石源二氧化碳，不包括上游电力排放。
 
+原始记录基准　每1 kg参考金产品。
+
 - 选定流：二氧化碳（化石源） `08a91e70-3ddc-11dd-923d-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：根据实测燃料使用量和有记录的碳含量/氧化基础计算直接化石CO2，或采用实测烟囱排放质量
 - 数值模式：计算值（`calculated_value`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：燃料清单（`fuel_inventory`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：燃料清单（`fuel_inventory`）
 - 证据类型：根据收集数据计算（`calculated_from_collection`）
-- 收集方案：`cp_energy_and_fuel_records`
+- 采集协议：`cp_energy_and_fuel_records`
 - 来源：`fritz-gold-scrap-recycling-2020`
 
 ###### 排放到空气中的氯化氢（`emission_hydrogen_chloride_to_air`）
@@ -352,11 +358,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：报告期内积分的治理后烟囱实测排放
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_stack_emission_records`
+- 采集协议：`cp_stack_emission_records`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ###### 排放到空气中的氯（`emission_chlorine_to_air`）
@@ -367,11 +373,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg
 - 数量规则：报告期内积分的治理后烟囱实测排放
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_stack_emission_records`
+- 采集协议：`cp_stack_emission_records`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ###### 排放到空气中的二氧化氮（`emission_nitrogen_dioxide_to_air`）
@@ -382,11 +388,11 @@ sync_with: pcr.en-US.md
 - 流属性/单位：质量 / kg NO2
 - 数量规则：报告期内积分的治理后二氧化氮实测排放
 - 数值模式：前景记录（`foreground_record`）
-- 特定性：场址特定（`site_specific`）
-- 归一化基础：每1 kg参考金产品
-- 基础类型：参考流（`reference_flow`）
+- 适用范围：场址特定（`site_specific`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：收集记录（`collected_record`）
-- 收集方案：`cp_stack_emission_records`
+- 采集协议：`cp_stack_emission_records`
 - 来源：`eu-jrc-nfm-bref-2017`
 
 ## 7. 分配与共产品处理
@@ -398,19 +404,21 @@ sync_with: pcr.en-US.md
 | `allocation_rule_3` | internal_recovery_and_rework | 内部回收的含金残余物仅返回物料平衡一次，不作为新的外部输入或避免产品；输出设施的物料使用单独且经核实的产品流或废物流。 | `eu-jrc-nfm-bref-2017` |
 | `allocation_rule_4` | recycled_feed | 声明黄金废料的再生系统模型；除非明确扩展边界，否则上游收集或避免初级生产的抵扣不进入物理前景清单。 | `fritz-gold-scrap-recycling-2020` |
 
-## 8. 前景数据收集、计算与质量规则
+## 8. 前景数据采集、计算与质量规则
 
-### 数据收集方案
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
+### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_and_assay` | `gold_refining_and_forming` | 已接收原料、产品及含金平衡 | 称量记录与实验室化验 | lot_id; time; gross_mass; tare_mass; net_mass; dry_fraction; Au_assay; other_assays; assay_method; sample_id; form; disposition | 每批次校准称量及有记录的代表性取样/化验 | kg; 质量分数 | 每批次 | 完整报告期 | 接收、中间及发运点 | 逐批计算含金量后再按期间汇总 | 衡器校准；取样计划；实验室QA/QC；监管链；核对 |
-| `cp_energy_and_fuel_records` | `gold_refining_and_forming` | 电力、天然气及直接化石CO2 | 仪表、发票及燃料规格 | meter_id; readings; unit; time; allocation_driver; gas_conditions; carbon_factor; oxidation_basis | 读取校准仪表、核对发票并仅分配至纳入作业 | MJ; kWh; m3 | 至少每月及生产周期变化时 | 完整报告期 | 纳入的生产和控制设备 | 各载能体分别求和，扣除有记录的输出，归一化至产品，并单独计算直接CO2 | 校准；发票；核对；燃料规格 |
-| `cp_gas_reagent_records` | `gold_refining_and_forming` | 氧气、二氧化硫及氯气 | 流量计、罐/钢瓶领用或发票 | identity; purity; state; mass_or_volume; reference_conditions; issue_quantity; operation; lot_id | 按作业和生产周期核对交付及领用记录 | kg; m3 | 每次交付或领用 | 完整报告期 | 纳入的精炼作业 | 按消耗路线分别汇总每种气体 | 校准；供应商证书；库存核对 |
-| `cp_water_records` | `gold_refining_and_forming` | 新鲜工艺用水 | 水表及转移记录 | meter_id; source; readings; unit; density; operation; recycled_return | 新鲜水与循环水分开计量 | kg; m3 | 至少每月 | 完整报告期 | 纳入的供水点 | 仅在密度有记录时换算体积；防止循环水重复计数 | 校准；水量平衡；发票或取水记录 |
-| `cp_reagent_records` | `gold_refining_and_forming` | 液体及固体试剂 | 采购、库存、批次及加料记录 | identity; concentration; grade; state; opening_stock; receipts; closing_stock; issued; returns; operation; lot_id | 各化学品分别核对库存变化及加料 | kg产品; kg活性物 | 每批次并按月核对 | 完整报告期 | 试剂库及加料点 | 期初加接收减期末减退回；分别报告产品和活性物基础 | 供应商证书；库存核对；校准加料记录 |
-| `cp_waste_records` | `gold_refining_and_forming` | 废水及氢氧化物污泥 | 仪表/称量、分析及转移联单 | stream_id; stage; mass_or_volume; density; pH; dry_fraction; metals; anions; destination; waste_code; date | 计量每股定义流，并保留代表性分析和转移证据 | kg; m3; 质量分数 | 每次转移或连续累计 | 完整报告期 | 可归属处理转移 | 按处理状态和去向汇总各股流；防止处理前后重复计数 | 校准；实验室QA/QC；联单；处理日志 |
-| `cp_stack_emission_records` | `gold_refining_and_forming` | 治理后HCl、氯及NO2 | 监测或烟囱测试及运行日志 | source_id; pollutant; concentration; flow; reference_conditions; correction; duration; method; detection_limit; hours; abatement_status | 使用适用方法，将浓度与干烟气流量及运行时间配对 | kg; mg/Nm3; Nm3/h | 许可频率或连续 | 报告期内代表性运行状态 | 各可归属排放点 | 按排放源计算质量，仅在相同化学基础上合计同种物质 | 校准；认可报告；检出限规则；运行日志 |
+| `cp_material_mass_and_assay` | `gold_refining_and_forming` | 已接收原料、产品及含金平衡 | 称量记录与实验室化验 | lot_id; time; gross_mass; tare_mass; net_mass; dry_fraction; Au_assay; other_assays; assay_method; sample_id; form; disposition | 每批次校准称量及有记录的代表性取样/化验。逐批计算含金量后再按期间汇总 | kg; 质量分数 | 每批次 | 完整报告期 | 接收、中间及发运点 | 每 1 kg 参考流 | 衡器校准；取样计划；实验室QA/QC；监管链；核对 |
+| `cp_energy_and_fuel_records` | `gold_refining_and_forming` | 电力、天然气及直接化石CO2 | 仪表、发票及燃料规格 | meter_id; readings; unit; time; allocation_driver; gas_conditions; carbon_factor; oxidation_basis | 读取校准仪表、核对发票并仅分配至纳入作业。各载能体分别求和，扣除有记录的输出，归一化至产品，并单独计算直接CO2 | MJ; kWh; m3 | 至少每月及生产周期变化时 | 完整报告期 | 纳入的生产和控制设备 | 每 1 kg 参考流 | 校准；发票；核对；燃料规格 |
+| `cp_gas_reagent_records` | `gold_refining_and_forming` | 氧气、二氧化硫及氯气 | 流量计、罐/钢瓶领用或发票 | identity; purity; state; mass_or_volume; reference_conditions; issue_quantity; operation; lot_id | 按作业和生产周期核对交付及领用记录。按消耗路线分别汇总每种气体 | kg; m3 | 每次交付或领用 | 完整报告期 | 纳入的精炼作业 | 每 1 kg 参考流 | 校准；供应商证书；库存核对 |
+| `cp_water_records` | `gold_refining_and_forming` | 新鲜工艺用水 | 水表及转移记录 | meter_id; source; readings; unit; density; operation; recycled_return | 新鲜水与循环水分开计量。仅在密度有记录时换算体积；防止循环水重复计数 | kg; m3 | 至少每月 | 完整报告期 | 纳入的供水点 | 每 1 kg 参考流 | 校准；水量平衡；发票或取水记录 |
+| `cp_reagent_records` | `gold_refining_and_forming` | 液体及固体试剂 | 采购、库存、批次及加料记录 | identity; concentration; grade; state; opening_stock; receipts; closing_stock; issued; returns; operation; lot_id | 各化学品分别核对库存变化及加料。期初加接收减期末减退回；分别报告产品和活性物基础 | kg产品; kg活性物 | 每批次并按月核对 | 完整报告期 | 试剂库及加料点 | 每 1 kg 参考流 | 供应商证书；库存核对；校准加料记录 |
+| `cp_waste_records` | `gold_refining_and_forming` | 废水及氢氧化物污泥 | 仪表/称量、分析及转移联单 | stream_id; stage; mass_or_volume; density; pH; dry_fraction; metals; anions; destination; waste_code; date | 计量每股定义流，并保留代表性分析和转移证据。按处理状态和去向汇总各股流；防止处理前后重复计数 | kg; m3; 质量分数 | 每次转移或连续累计 | 完整报告期 | 可归属处理转移 | 每 1 kg 参考流 | 校准；实验室QA/QC；联单；处理日志 |
+| `cp_stack_emission_records` | `gold_refining_and_forming` | 治理后HCl、氯及NO2 | 监测或烟囱测试及运行日志 | source_id; pollutant; concentration; flow; reference_conditions; correction; duration; method; detection_limit; hours; abatement_status | 使用适用方法，将浓度与干烟气流量及运行时间配对。按排放源计算质量，仅在相同化学基础上合计同种物质 | kg; mg/Nm3; Nm3/h | 许可频率或连续 | 报告期内代表性运行状态 | 各可归属排放点 | 每 1 kg 参考流 | 校准；认可报告；检出限规则；运行日志 |
 
 ### 计算规则
 

@@ -37,11 +37,11 @@ Codex CXS 344-2021 is used for botanical identity, whole and ground/powdered sty
 | How much | 1 kg net conforming released product, excluding all packaging. |
 | How well | The declared form meets the applicable specification for identity, moisture, physical defects, contaminants, microbiological controls and particle size; no cross-form or cross-route averaging is allowed. |
 | How long or cycle | One foreground production lot through packaged product release; storage duration and conditions are declared, with no separate service-life credit. |
-| reference_flow_link | The fixed output row `reference_product_output` from `packaging_storage_release`. |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net released product |
+| Reference amount | 1 |
 | Reference product flow | Cloves (whole stems), processed `c848928e-35e4-4713-aba4-2f2d01ac641d` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ Codex CXS 344-2021 is used for botanical identity, whole and ground/powdered sty
 | Required qualifiers | botanical identity and scientific name; incoming CPC 01656 state and moisture; origin and lot; final form; particle-size or sieve specification; drying route and conditions; microbial-reduction treatment status; additive identity and concentration; package bill of materials; storage conditions; geography and reference period |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — The fixed output row `reference_product_output` from `packaging_storage_release`.
+
+Quantity basis — 1 kg net released product
 
 ## 4. Measurement and Unit Rules
 
@@ -115,7 +119,7 @@ Unprocessed whole cloves (CPC 01656) enters raw clove receipt and lot acceptance
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -130,7 +134,7 @@ Grid electricity enters raw clove receipt and lot acceptance as one separately r
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -157,7 +161,7 @@ Accepted unprocessed whole cloves leaves raw clove receipt and lot acceptance as
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -174,7 +178,7 @@ Mould-damaged clove rejects leaves raw clove receipt and lot acceptance as one s
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -189,7 +193,7 @@ Insect-damaged clove rejects leaves raw clove receipt and lot acceptance as one 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -204,7 +208,7 @@ Headless clove rejects leaves raw clove receipt and lot acceptance as one separa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -219,7 +223,7 @@ Mother clove rejects leaves raw clove receipt and lot acceptance as one separate
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -234,7 +238,7 @@ Khoker clove rejects leaves raw clove receipt and lot acceptance as one separate
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -249,7 +253,7 @@ Animal-excreta-contaminated clove rejects leaves raw clove receipt and lot accep
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -264,7 +268,7 @@ Discarded jute sacks leaves raw clove receipt and lot acceptance as one separate
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -279,7 +283,7 @@ Discarded polypropylene woven sacks leaves raw clove receipt and lot acceptance 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot_records`
@@ -305,7 +309,7 @@ Accepted unprocessed whole cloves enters clove cleaning and sorting as one separ
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -320,7 +324,7 @@ Grid electricity enters clove cleaning and sorting as one separately recorded ex
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -335,7 +339,7 @@ Dry filtered compressed air enters clove cleaning and sorting as one separately 
 - Amount rule: record metered dry compressed air consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -350,7 +354,7 @@ Potable cleaning water enters clove cleaning and sorting as one separately recor
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -365,7 +369,7 @@ Sodium hypochlorite aqueous solution enters clove cleaning and sorting as one se
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -380,7 +384,7 @@ Peracetic acid aqueous solution enters clove cleaning and sorting as one separat
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -395,7 +399,7 @@ Purchased hot water enters clove cleaning and sorting as one separately recorded
 - Amount rule: record purchased or internally transferred energy consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -422,7 +426,7 @@ Processed whole cloves leaves clove cleaning and sorting as one separately recor
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -437,7 +441,7 @@ Saleable clove stem screenings leaves clove cleaning and sorting as one separate
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -454,7 +458,7 @@ Clove stem screenings for disposal leaves clove cleaning and sorting as one sepa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -469,7 +473,7 @@ Foreign plant debris removed from cloves leaves clove cleaning and sorting as on
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -484,7 +488,7 @@ Stones and mineral grit removed from cloves leaves clove cleaning and sorting as
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -499,7 +503,7 @@ Ferrous metal fragments removed from cloves leaves clove cleaning and sorting as
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -514,7 +518,7 @@ Non-ferrous metal fragments removed from cloves leaves clove cleaning and sortin
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -529,7 +533,7 @@ Captured clove dust from cleaning leaves clove cleaning and sorting as one separ
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -544,7 +548,7 @@ Wastewater from clove wet cleaning leaves clove cleaning and sorting as one sepa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -559,7 +563,7 @@ Settled clove wash solids leaves clove cleaning and sorting as one separately re
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -576,7 +580,7 @@ Clove particulate matter to air leaves clove cleaning and sorting as one separat
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -591,7 +595,7 @@ Chemical oxygen demand to water leaves clove cleaning and sorting as one separat
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -606,7 +610,7 @@ Biochemical oxygen demand, 5 days, to water leaves clove cleaning and sorting as
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -621,7 +625,7 @@ Total suspended solids to water leaves clove cleaning and sorting as one separat
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -636,7 +640,7 @@ Chloride to water leaves clove cleaning and sorting as one separately recorded e
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -651,7 +655,7 @@ Free chlorine to water leaves clove cleaning and sorting as one separately recor
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_sorting_records`
@@ -673,7 +677,7 @@ Processed whole cloves enters clove drying and moisture conditioning as one sepa
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -688,7 +692,7 @@ Grid electricity enters clove drying and moisture conditioning as one separately
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -703,7 +707,7 @@ Purchased saturated steam enters clove drying and moisture conditioning as one s
 - Amount rule: record purchased or internally transferred energy consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -718,7 +722,7 @@ Purchased hot water enters clove drying and moisture conditioning as one separat
 - Amount rule: record purchased or internally transferred energy consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -733,7 +737,7 @@ Heated drying air enters clove drying and moisture conditioning as one separatel
 - Amount rule: record purchased or internally transferred energy consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -760,7 +764,7 @@ Processed whole cloves leaves clove drying and moisture conditioning as one sepa
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -777,7 +781,7 @@ Heat-damaged clove rejects leaves clove drying and moisture conditioning as one 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -792,7 +796,7 @@ Dryer condensate wastewater leaves clove drying and moisture conditioning as one
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drying_records`
@@ -809,7 +813,7 @@ Water vapour to air leaves clove drying and moisture conditioning as one separat
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
@@ -824,7 +828,7 @@ Clove particulate matter to air leaves clove drying and moisture conditioning as
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_drying_records`
@@ -846,7 +850,7 @@ Processed whole cloves enters clove crushing, grinding and particle classificati
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -861,7 +865,7 @@ Grid electricity enters clove crushing, grinding and particle classification as 
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -876,7 +880,7 @@ Dry filtered compressed air enters clove crushing, grinding and particle classif
 - Amount rule: record metered dry compressed air consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -903,7 +907,7 @@ Crushed cloves leaves clove crushing, grinding and particle classification as on
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -918,7 +922,7 @@ Ground cloves leaves clove crushing, grinding and particle classification as one
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -933,7 +937,7 @@ Clove powder leaves clove crushing, grinding and particle classification as one 
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -948,7 +952,7 @@ Saleable clove stem screenings leaves clove crushing, grinding and particle clas
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -965,7 +969,7 @@ Clove stem screenings for disposal leaves clove crushing, grinding and particle 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -980,7 +984,7 @@ Oversized clove particles for disposal leaves clove crushing, grinding and parti
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -995,7 +999,7 @@ Captured clove dust from size reduction leaves clove crushing, grinding and part
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -1010,7 +1014,7 @@ Ferrous metal fragments removed after milling leaves clove crushing, grinding an
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -1025,7 +1029,7 @@ Non-ferrous metal fragments removed after milling leaves clove crushing, grindin
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -1040,7 +1044,7 @@ Spent polyester dust-filter bags leaves clove crushing, grinding and particle cl
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_size_reduction_records`
@@ -1057,7 +1061,7 @@ Clove particulate matter to air leaves clove crushing, grinding and particle cla
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_size_reduction_records`
@@ -1079,7 +1083,7 @@ Processed whole cloves enters steam microbial reduction as one separately record
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1094,7 +1098,7 @@ Crushed cloves enters steam microbial reduction as one separately recorded excha
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1109,7 +1113,7 @@ Ground cloves enters steam microbial reduction as one separately recorded exchan
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1124,7 +1128,7 @@ Clove powder enters steam microbial reduction as one separately recorded exchang
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1139,7 +1143,7 @@ Purchased saturated steam enters steam microbial reduction as one separately rec
 - Amount rule: record purchased or internally transferred energy consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1154,7 +1158,7 @@ Grid electricity enters steam microbial reduction as one separately recorded exc
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1181,7 +1185,7 @@ Processed whole cloves leaves steam microbial reduction as one separately record
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1196,7 +1200,7 @@ Crushed cloves leaves steam microbial reduction as one separately recorded excha
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1211,7 +1215,7 @@ Ground cloves leaves steam microbial reduction as one separately recorded exchan
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1226,7 +1230,7 @@ Clove powder leaves steam microbial reduction as one separately recorded exchang
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1243,7 +1247,7 @@ Steam-treatment condensate wastewater leaves steam microbial reduction as one se
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1258,7 +1262,7 @@ Off-spec steam-treated whole clove waste leaves steam microbial reduction as one
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1273,7 +1277,7 @@ Off-spec steam-treated crushed clove waste leaves steam microbial reduction as o
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1288,7 +1292,7 @@ Off-spec steam-treated ground clove waste leaves steam microbial reduction as on
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1303,7 +1307,7 @@ Off-spec steam-treated clove powder waste leaves steam microbial reduction as on
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1320,7 +1324,7 @@ Water vapour to air leaves steam microbial reduction as one separately recorded 
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1335,7 +1339,7 @@ Clove particulate matter to air leaves steam microbial reduction as one separate
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_steam_treatment_records`
@@ -1357,7 +1361,7 @@ Ground cloves enters amorphous silicon dioxide dosing as one separately recorded
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1372,7 +1376,7 @@ Clove powder enters amorphous silicon dioxide dosing as one separately recorded 
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1387,7 +1391,7 @@ Amorphous silicon dioxide (INS 551) enters amorphous silicon dioxide dosing as o
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1402,7 +1406,7 @@ Grid electricity enters amorphous silicon dioxide dosing as one separately recor
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1429,7 +1433,7 @@ Ground cloves with amorphous silicon dioxide leaves amorphous silicon dioxide do
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1444,7 +1448,7 @@ Clove powder with amorphous silicon dioxide leaves amorphous silicon dioxide dos
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1461,7 +1465,7 @@ Spilled ground clove waste leaves amorphous silicon dioxide dosing as one separa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1476,7 +1480,7 @@ Spilled clove powder waste leaves amorphous silicon dioxide dosing as one separa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1491,7 +1495,7 @@ Spilled amorphous silicon dioxide waste leaves amorphous silicon dioxide dosing 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1508,7 +1512,7 @@ Amorphous silicon dioxide particulate matter to air leaves amorphous silicon dio
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1523,7 +1527,7 @@ Clove particulate matter to air leaves amorphous silicon dioxide dosing as one s
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_additive_dosing_records`
@@ -1545,7 +1549,7 @@ Potable boiler makeup water enters on-site steam, hot-water and drying-air gener
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1560,7 +1564,7 @@ Grid electricity enters on-site steam, hot-water and drying-air generation as on
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1575,7 +1579,7 @@ Natural gas enters on-site steam, hot-water and drying-air generation as one sep
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1590,7 +1594,7 @@ Diesel fuel enters on-site steam, hot-water and drying-air generation as one sep
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1605,7 +1609,7 @@ Liquefied petroleum gas enters on-site steam, hot-water and drying-air generatio
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1632,7 +1636,7 @@ Saturated steam leaves on-site steam, hot-water and drying-air generation as one
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1647,7 +1651,7 @@ Hot water leaves on-site steam, hot-water and drying-air generation as one separ
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1662,7 +1666,7 @@ Heated drying air leaves on-site steam, hot-water and drying-air generation as o
 - Amount rule: record the net quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1679,7 +1683,7 @@ Boiler blowdown wastewater leaves on-site steam, hot-water and drying-air genera
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1696,7 +1700,7 @@ Carbon dioxide, fossil, to air leaves on-site steam, hot-water and drying-air ge
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1711,7 +1715,7 @@ Nitrogen monoxide to air leaves on-site steam, hot-water and drying-air generati
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1726,7 +1730,7 @@ Nitrogen dioxide to air leaves on-site steam, hot-water and drying-air generatio
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1741,7 +1745,7 @@ Sulfur dioxide to air leaves on-site steam, hot-water and drying-air generation 
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1756,7 +1760,7 @@ Sulfur trioxide to air leaves on-site steam, hot-water and drying-air generation
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1771,7 +1775,7 @@ Particulate matter, less than 2.5 micrometres, to air leaves on-site steam, hot-
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1786,7 +1790,7 @@ Particulate matter, 2.5 to 10 micrometres, to air leaves on-site steam, hot-wate
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_generation_records`
@@ -1808,7 +1812,7 @@ Processed whole cloves enters packaging, controlled storage and product release 
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1823,7 +1827,7 @@ Crushed cloves enters packaging, controlled storage and product release as one s
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1838,7 +1842,7 @@ Ground cloves enters packaging, controlled storage and product release as one se
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1853,7 +1857,7 @@ Clove powder enters packaging, controlled storage and product release as one sep
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1868,7 +1872,7 @@ Ground cloves with amorphous silicon dioxide enters packaging, controlled storag
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1883,7 +1887,7 @@ Clove powder with amorphous silicon dioxide enters packaging, controlled storage
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1898,7 +1902,7 @@ Grid electricity enters packaging, controlled storage and product release as one
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1913,7 +1917,7 @@ Low-density polyethylene inner liner enters packaging, controlled storage and pr
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1928,7 +1932,7 @@ Polypropylene woven sack enters packaging, controlled storage and product releas
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1943,7 +1947,7 @@ Multiwall kraft paper sack enters packaging, controlled storage and product rele
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1958,7 +1962,7 @@ Biaxially oriented polypropylene pouch enters packaging, controlled storage and 
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1973,7 +1977,7 @@ Corrugated fibreboard box enters packaging, controlled storage and product relea
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -1988,7 +1992,7 @@ Wooden pallet enters packaging, controlled storage and product release as one se
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2003,7 +2007,7 @@ Linear low-density polyethylene stretch film enters packaging, controlled storag
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2018,7 +2022,7 @@ Paper pressure-sensitive label enters packaging, controlled storage and product 
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2033,7 +2037,7 @@ R-717 ammonia refrigerant enters packaging, controlled storage and product relea
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2048,7 +2052,7 @@ R-744 carbon dioxide refrigerant enters packaging, controlled storage and produc
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2063,7 +2067,7 @@ R-290 propane refrigerant enters packaging, controlled storage and product relea
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2078,7 +2082,7 @@ R-449A refrigerant blend enters packaging, controlled storage and product releas
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2093,7 +2097,7 @@ R-1234ze(E) refrigerant enters packaging, controlled storage and product release
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2115,12 +2119,14 @@ _No elementary exchanges are defined in this direction for this process._
 
 Cloves (whole stems), processed leaves packaging, controlled storage and product release as one separately recorded exchange. Release exactly one declared product form and route at 1 kg net product mass; packaging mass is excluded.
 
+Output measurement — 1 kg net released product.
+
 - Selected flow: Cloves (whole stems), processed `c848928e-35e4-4713-aba4-2f2d01ac641d`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg net released product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2137,7 +2143,7 @@ Spilled processed whole clove waste leaves packaging, controlled storage and pro
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2152,7 +2158,7 @@ Spilled crushed clove waste leaves packaging, controlled storage and product rel
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2167,7 +2173,7 @@ Spilled ground clove waste leaves packaging, controlled storage and product rele
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2182,7 +2188,7 @@ Spilled clove powder waste leaves packaging, controlled storage and product rele
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2197,7 +2203,7 @@ Low-density polyethylene film scrap leaves packaging, controlled storage and pro
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2212,7 +2218,7 @@ Polypropylene woven-sack scrap leaves packaging, controlled storage and product 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2227,7 +2233,7 @@ Kraft paper sack scrap leaves packaging, controlled storage and product release 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2242,7 +2248,7 @@ Biaxially oriented polypropylene film scrap leaves packaging, controlled storage
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2257,7 +2263,7 @@ Corrugated fibreboard scrap leaves packaging, controlled storage and product rel
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2272,7 +2278,7 @@ Damaged wooden pallet leaves packaging, controlled storage and product release a
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2287,7 +2293,7 @@ Linear low-density polyethylene stretch-film scrap leaves packaging, controlled 
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2302,7 +2308,7 @@ Paper label waste leaves packaging, controlled storage and product release as on
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2319,7 +2325,7 @@ R-717 ammonia refrigerant to air leaves packaging, controlled storage and produc
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2334,7 +2340,7 @@ R-744 carbon dioxide refrigerant to air leaves packaging, controlled storage and
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2349,7 +2355,7 @@ R-290 propane refrigerant to air leaves packaging, controlled storage and produc
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2364,7 +2370,7 @@ R-449A refrigerant blend to air leaves packaging, controlled storage and product
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2379,7 +2385,7 @@ R-1234ze(E) refrigerant to air leaves packaging, controlled storage and product 
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2394,7 +2400,7 @@ Clove particulate matter to air leaves packaging, controlled storage and product
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release_records`
@@ -2416,7 +2422,7 @@ Grid electricity enters sanitation, dust collection and wastewater control as on
 - Amount rule: record metered electricity consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2431,7 +2437,7 @@ Dry filtered compressed air enters sanitation, dust collection and wastewater co
 - Amount rule: record metered dry compressed air consumed by this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2446,7 +2452,7 @@ Potable sanitation water enters sanitation, dust collection and wastewater contr
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2461,7 +2467,7 @@ Ethanol disinfectant solution, 70 percent by mass enters sanitation, dust collec
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2476,7 +2482,7 @@ Sodium hydroxide aqueous solution enters sanitation, dust collection and wastewa
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2491,7 +2497,7 @@ Sodium hypochlorite aqueous solution enters sanitation, dust collection and wast
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2506,7 +2512,7 @@ Peracetic acid aqueous solution enters sanitation, dust collection and wastewate
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2521,7 +2527,7 @@ Ferric chloride aqueous solution enters sanitation, dust collection and wastewat
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2536,7 +2542,7 @@ Anionic polyacrylamide flocculant enters sanitation, dust collection and wastewa
 - Amount rule: record the net quantity entering this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2567,7 +2573,7 @@ Wastewater from controlled wet sanitation leaves sanitation, dust collection and
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2582,7 +2588,7 @@ Captured clove dust from sanitation leaves sanitation, dust collection and waste
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2597,7 +2603,7 @@ Spent polyester dust-filter bags leaves sanitation, dust collection and wastewat
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2612,7 +2618,7 @@ Spent cotton cleaning cloths leaves sanitation, dust collection and wastewater c
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2627,7 +2633,7 @@ Clove solids from wastewater screening leaves sanitation, dust collection and wa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2642,7 +2648,7 @@ Dewatered biological wastewater sludge leaves sanitation, dust collection and wa
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2657,7 +2663,7 @@ Treated process wastewater sent to municipal sewer leaves sanitation, dust colle
 - Amount rule: record the separately weighed or otherwise measured quantity leaving this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2674,7 +2680,7 @@ Ethanol to air leaves sanitation, dust collection and wastewater control as one 
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2689,7 +2695,7 @@ Clove particulate matter to air leaves sanitation, dust collection and wastewate
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2704,7 +2710,7 @@ Chemical oxygen demand to water leaves sanitation, dust collection and wastewate
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2719,7 +2725,7 @@ Biochemical oxygen demand, 5 days, to water leaves sanitation, dust collection a
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2734,7 +2740,7 @@ Total suspended solids to water leaves sanitation, dust collection and wastewate
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2749,7 +2755,7 @@ Total nitrogen to water leaves sanitation, dust collection and wastewater contro
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2764,7 +2770,7 @@ Total phosphorus to water leaves sanitation, dust collection and wastewater cont
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2779,7 +2785,7 @@ Chloride to water leaves sanitation, dust collection and wastewater control as o
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2794,7 +2800,7 @@ Methane to air leaves sanitation, dust collection and wastewater control as one 
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2809,7 +2815,7 @@ Nitrous oxide to air leaves sanitation, dust collection and wastewater control a
 - Amount rule: calculate the released mass from direct monitoring or collected activity data using the named calculation rule
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_environment_records`
@@ -2827,19 +2833,21 @@ Nitrous oxide to air leaves sanitation, dust collection and wastewater control a
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_lot_records` | `raw_clove_receipt` | raw lot, accepted mass, defect rejects and incoming package waste | weighbridge, scale, inspection and laboratory records | lot id; supplier; origin; scientific name; incoming mass; moisture; accepted mass; each reject class; package tare and discard mass | calibrated weighing plus lot-specific visual and laboratory acceptance records | kg, % | each lot | full reference period | every included facility and supplier lot | sum by lot and normalize only after keeping reject classes separate | calibration, sample plan, photographs or inspection record, moisture and test reports |
-| `cp_cleaning_sorting_records` | `clove_cleaning_sorting` | dry and wet cleaning exchanges | meters, dosing logs, scales, detector and discharge records | input and output mass; electricity; compressed air; water; each chemical; hot water; each screening; each debris class; dust; wastewater volume; pollutant concentrations | stage meters and batch logs with separate waste containers and discharge sampling | kg, kWh, Nm3, MJ | each batch and discharge event | full reference period | every included cleaning line | sum each atomic exchange by batch; no wet-route value on a dry-only batch | meter calibration, chemical invoices, detector logs, waste tickets and laboratory reports |
-| `cp_drying_records` | `clove_drying_conditioning` | drying inputs, outputs and moisture | batch log, meters, scales and moisture tests | inlet and outlet product mass; inlet and outlet moisture; electricity; steam; hot water; heated air; condensate; rejects; exhaust dust | calibrated mass and moisture tests plus utility meters | kg, %, kWh, MJ | each drying batch | full reference period | every included dryer | calculate lot-specific water removal and normalize from the same batch | calibration, moisture method, time-temperature-humidity log and exhaust-control record |
-| `cp_size_reduction_records` | `clove_size_reduction` | crushing, grinding, sieving and dust | scales, electricity meter, compressed-air meter and sieve tests | whole input; declared output form; particle-size distribution; electricity; compressed air; each screening; metal; dust; filter bags | batch weighing, meter reads and retained sieve analysis | kg, kWh, Nm3, %, mm or µm | each batch | full reference period | every included mill or crusher | keep crushed, ground and powder batches separate and close mass balance | calibration, sieve method, detector record, filter service log and batch traceability |
-| `cp_steam_treatment_records` | `steam_microbial_reduction` | treatment inputs, outputs, rejects and emissions | treatment batch record, meters, scales and validation record | form; product mass; steam; electricity; time; temperature; pressure; condensate; inlet and outlet moisture; each reject form; water vapour; dust | validated treatment log linked to product lot and utility meters | kg, kWh, MJ, °C, time, pressure | each treatment batch | full reference period | every included treatment unit | keep each product form and treatment recipe separate | current validation, critical-limit records, calibration and corrective-action record |
-| `cp_additive_dosing_records` | `anticaking_agent_dosing` | INS 551 formulation and losses | formulation, scale, invoice and batch records | product form; clove input; INS 551 mass and specification; electricity; formulated output; each spill; dust | calibrated dosing and batch reconciliation | kg, kWh | each formulation batch | full reference period | every included dosing line | calculate additive concentration per declared product batch | supplier specification, legal applicability check, scale calibration and batch release record |
-| `cp_utility_generation_records` | `onsite_heat_generation` | fuel, water, generated heat, blowdown and stack species | fuel meters, invoices, water meter, heat meter and stack record | each fuel; water; electricity; steam; hot water; heated air; blowdown; each air species; operating hours | dedicated meters or documented allocation from common utility records; stack measurement or approved calculation | kg, kWh, MJ | continuous or each operating shift | full reference period | every included boiler or heater | retain each fuel and species separately; allocate only after subdivision is exhausted | meter calibration, fuel certificate, heat balance, stack report and factor provenance |
-| `cp_packaging_release_records` | `packaging_storage_release` | final form, package, storage, refrigerant and release | batch, packaging BOM, scale, electricity, refrigeration and release records | exact clove form; net product; each package component; electricity; storage time and humidity; each refrigerant charge, purchase, recovery and closing stock; each scrap; each spill; release mass | product-specific BOM and lot scale linked to warehouse and refrigeration logs | kg, kWh, time, temperature, humidity | each packing lot; refrigerant at service event and period close | full reference period | every included packing and storage site | one form and package per route; sum service records only for the matching equipment and period | scale calibration, BOM, supplier invoice, package specification, leak/service log and release certificate |
-| `cp_sanitation_environment_records` | `sanitation_wastewater_control` | sanitation chemicals, dust, wastewater, sludge and direct emissions | cleaning log, meters, chemical logs, waste tickets, treatment and laboratory records | electricity; compressed air; water; each chemical; each waste; wastewater volume; each pollutant concentration; methane and nitrous oxide activity data | documented dry or controlled-wet sanitation and flow-proportional or representative discharge sampling | kg, kWh, Nm3, m3 | each sanitation event; each discharge sample; period close | full reference period | every included hygiene area and treatment unit | keep dry and wet events separate; compute each pollutant load over matching volume and time | cleaning verification, calibration, chemical invoice, laboratory QA, waste ticket and treatment log |
+| `cp_receipt_lot_records` | `raw_clove_receipt` | raw lot, accepted mass, defect rejects and incoming package waste | weighbridge, scale, inspection and laboratory records | lot id; supplier; origin; scientific name; incoming mass; moisture; accepted mass; each reject class; package tare and discard mass | calibrated weighing plus lot-specific visual and laboratory acceptance records. sum by lot and normalize only after keeping reject classes separate | kg, % | each lot | full reference period | every included facility and supplier lot | per 1 kg reference flow | calibration, sample plan, photographs or inspection record, moisture and test reports |
+| `cp_cleaning_sorting_records` | `clove_cleaning_sorting` | dry and wet cleaning exchanges | meters, dosing logs, scales, detector and discharge records | input and output mass; electricity; compressed air; water; each chemical; hot water; each screening; each debris class; dust; wastewater volume; pollutant concentrations | stage meters and batch logs with separate waste containers and discharge sampling. sum each atomic exchange by batch; no wet-route value on a dry-only batch | kg, kWh, Nm3, MJ | each batch and discharge event | full reference period | every included cleaning line | per 1 kg reference flow | meter calibration, chemical invoices, detector logs, waste tickets and laboratory reports |
+| `cp_drying_records` | `clove_drying_conditioning` | drying inputs, outputs and moisture | batch log, meters, scales and moisture tests | inlet and outlet product mass; inlet and outlet moisture; electricity; steam; hot water; heated air; condensate; rejects; exhaust dust | calibrated mass and moisture tests plus utility meters. calculate lot-specific water removal and normalize from the same batch | kg, %, kWh, MJ | each drying batch | full reference period | every included dryer | per 1 kg reference flow | calibration, moisture method, time-temperature-humidity log and exhaust-control record |
+| `cp_size_reduction_records` | `clove_size_reduction` | crushing, grinding, sieving and dust | scales, electricity meter, compressed-air meter and sieve tests | whole input; declared output form; particle-size distribution; electricity; compressed air; each screening; metal; dust; filter bags | batch weighing, meter reads and retained sieve analysis. keep crushed, ground and powder batches separate and close mass balance | kg, kWh, Nm3, %, mm or µm | each batch | full reference period | every included mill or crusher | per 1 kg reference flow | calibration, sieve method, detector record, filter service log and batch traceability |
+| `cp_steam_treatment_records` | `steam_microbial_reduction` | treatment inputs, outputs, rejects and emissions | treatment batch record, meters, scales and validation record | form; product mass; steam; electricity; time; temperature; pressure; condensate; inlet and outlet moisture; each reject form; water vapour; dust | validated treatment log linked to product lot and utility meters. keep each product form and treatment recipe separate | kg, kWh, MJ, °C, time, pressure | each treatment batch | full reference period | every included treatment unit | per 1 kg reference flow | current validation, critical-limit records, calibration and corrective-action record |
+| `cp_additive_dosing_records` | `anticaking_agent_dosing` | INS 551 formulation and losses | formulation, scale, invoice and batch records | product form; clove input; INS 551 mass and specification; electricity; formulated output; each spill; dust | calibrated dosing and batch reconciliation. calculate additive concentration per declared product batch | kg, kWh | each formulation batch | full reference period | every included dosing line | per 1 kg reference flow | supplier specification, legal applicability check, scale calibration and batch release record |
+| `cp_utility_generation_records` | `onsite_heat_generation` | fuel, water, generated heat, blowdown and stack species | fuel meters, invoices, water meter, heat meter and stack record | each fuel; water; electricity; steam; hot water; heated air; blowdown; each air species; operating hours | dedicated meters or documented allocation from common utility records; stack measurement or approved calculation. retain each fuel and species separately; allocate only after subdivision is exhausted | kg, kWh, MJ | continuous or each operating shift | full reference period | every included boiler or heater | per 1 kg reference flow | meter calibration, fuel certificate, heat balance, stack report and factor provenance |
+| `cp_packaging_release_records` | `packaging_storage_release` | final form, package, storage, refrigerant and release | batch, packaging BOM, scale, electricity, refrigeration and release records | exact clove form; net product; each package component; electricity; storage time and humidity; each refrigerant charge, purchase, recovery and closing stock; each scrap; each spill; release mass | product-specific BOM and lot scale linked to warehouse and refrigeration logs. one form and package per route; sum service records only for the matching equipment and period | kg, kWh, time, temperature, humidity | each packing lot; refrigerant at service event and period close | full reference period | every included packing and storage site | per 1 kg reference flow | scale calibration, BOM, supplier invoice, package specification, leak/service log and release certificate |
+| `cp_sanitation_environment_records` | `sanitation_wastewater_control` | sanitation chemicals, dust, wastewater, sludge and direct emissions | cleaning log, meters, chemical logs, waste tickets, treatment and laboratory records | electricity; compressed air; water; each chemical; each waste; wastewater volume; each pollutant concentration; methane and nitrous oxide activity data | documented dry or controlled-wet sanitation and flow-proportional or representative discharge sampling. keep dry and wet events separate; compute each pollutant load over matching volume and time | kg, kWh, Nm3, m3 | each sanitation event; each discharge sample; period close | full reference period | every included hygiene area and treatment unit | per 1 kg reference flow | cleaning verification, calibration, chemical invoice, laboratory QA, waste ticket and treatment log |
 
 ### Calculation Rules
 

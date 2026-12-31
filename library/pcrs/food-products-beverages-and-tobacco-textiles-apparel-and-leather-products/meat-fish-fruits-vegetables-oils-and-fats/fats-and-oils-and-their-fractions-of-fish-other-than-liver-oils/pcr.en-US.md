@@ -37,11 +37,11 @@ No generic energy demand, composition, or product yield is prescribed. These val
 | How much | 1 kg net product at the producing facility gate |
 | How well | Meets the declared crude, refined, or physically fractionated grade and the applicable provisions of CXS 329-2017; species, anatomical source, processing state, and conformity basis are documented |
 | How long or cycle | One production lot at gate; no use duration is assigned to this intermediate or final food product |
-| reference_flow_link | The functional unit is realized by 1 kg of the reference product flow, excluding packaging mass |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Fats and oils and their fractions, of fish, other than liver oils `dacba994-e061-44ed-940e-61f7820422c6` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ No generic energy demand, composition, or product yield is prescribed. These val
 | Required qualifiers | fish scientific name or most specific documented taxon; anatomical part or material stream; explicit confirmation of no liver-derived input; wild or farmed source when applicable; named or unnamed oil; crude, refined, purified, or physically fractionated state; extraction and refining route; food-use status; bulk or packaged state; allocation method; geography; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by 1 kg of the reference product flow, excluding packaging mass
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record each received lot separately by species/taxon, anatomical part or materia
 - Amount rule: measured accepted mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt_identity`
@@ -126,12 +128,14 @@ Record each received lot separately by species/taxon, anatomical part or materia
 
 Record the measured mass transferred to the next performed process with its species, part, and state unchanged or explicitly updated.
 
+Source basis — per receiving lot and normalized to 1 kg reference product.
+
 - Selected flow: Accepted non-liver fish material or fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured transferred mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per receiving lot and normalized to 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt_identity`
@@ -143,12 +147,14 @@ Record the measured mass transferred to the next performed process with its spec
 
 Record rejected mass and destination. Rejected liver-containing material shall not be netted against eligible input or represented as reference product.
 
+Source basis — per receiving lot and normalized to 1 kg reference product.
+
 - Selected flow: Rejected fish material or oil to declared treatment or recovery
 - Flow property / unit: Mass / kg
 - Amount rule: measured rejected mass by reason and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receiving lot and normalized to 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipt_identity`
@@ -166,13 +172,15 @@ Record rejected mass and destination. Rejected liver-containing material shall n
 
 Record measured feed mass and the species and anatomical source carried from receiving.
 
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
 - Selected flow: Accepted non-liver fish material
 - Flow property / unit: Mass / kg
 - Amount rule: measured process feed mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg crude oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `codex-cxs-329-2017`
@@ -181,13 +189,15 @@ Record measured feed mass and the species and anatomical source carried from rec
 
 Record water, ice, or other supplied media that cross the process boundary. Do not infer consumption from a generic fish-oil process.
 
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific water or declared processing medium
 - Flow property / unit: Mass or volume / recorded unit
 - Amount rule: measured consumption by lot, meter, or reconciled invoice
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_media`
 - Sources:
@@ -196,13 +206,15 @@ Record water, ice, or other supplied media that cross the process boundary. Do n
 
 Record actual electricity, fuel, steam, and supplied heat used for conditioning, cooking, pressing, centrifugation, or separation.
 
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific electricity and thermal-energy carriers
 - Flow property / unit: Energy or fuel property / recorded unit
 - Amount rule: metered, sub-metered, or allocated facility consumption for the recovery lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg crude oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_media`
 - Sources:
@@ -215,13 +227,15 @@ Record actual electricity, fuel, steam, and supplied heat used for conditioning,
 
 Record actual direct air and water emissions attributable to recovery, including combustion emissions where the foreground system operates the combustion source.
 
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific elementary emissions to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: measured or permit-method calculated emission by substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_and_discharges`
 - Sources: `eu-pef-2021`
@@ -234,13 +248,15 @@ Record actual direct air and water emissions attributable to recovery, including
 
 Record measured crude oil output. The implied recovery yield is calculated from the same-lot feed and output masses; no default yield applies.
 
+Source basis — per recovery lot.
+
 - Selected flow: Crude non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured saleable or transferable crude oil mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per recovery lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `codex-cxs-329-2017`
@@ -249,13 +265,15 @@ Record measured crude oil output. The implied recovery yield is calculated from 
 
 Record each protein-rich, aqueous, or other marketable output separately with measured mass and destination.
 
+Source basis — per recovery lot and normalized to 1 kg reference product.
+
 - Selected flow: Declared co-product by actual market identity
 - Flow property / unit: Mass / kg
 - Amount rule: measured output mass by co-product and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per recovery lot and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources:
@@ -266,13 +284,15 @@ Record each protein-rich, aqueous, or other marketable output separately with me
 
 Record separated solids, sludge, rejected oil phases, and wastewater by measured quantity and treatment destination.
 
+Source basis — per kg crude oil output and normalized to 1 kg reference product.
+
 - Selected flow: Declared residue, sludge, rejected oil, or wastewater to treatment
 - Flow property / unit: Mass or volume / recorded unit
 - Amount rule: measured or mass-balance-reconciled quantity by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg crude oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources:
@@ -289,13 +309,15 @@ Record separated solids, sludge, rejected oil phases, and wastewater by measured
 
 Record incoming oil mass and state for every performed refining or purification stage.
 
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
 - Selected flow: Crude or partially refined non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by refining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg refined oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `codex-cxs-329-2017`
@@ -304,13 +326,15 @@ Record incoming oil mass and state for every performed refining or purification 
 
 Record actual alkali, acid, adsorbent, filter aid, water, solvent when used, antioxidant, inert gas, and other processing inputs by named substance and function.
 
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
 - Selected flow: Named site-specific refining aid or processing medium
 - Flow property / unit: Mass or volume / recorded unit
 - Amount rule: measured issue, batch recipe, or reconciled purchase quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_inputs`
 - Sources: `codex-cxs-329-2017`
@@ -319,13 +343,15 @@ Record actual alkali, acid, adsorbent, filter aid, water, solvent when used, ant
 
 Record actual electricity, fuel, steam, heating, cooling, vacuum, and compressed-gas energy for the performed sequence.
 
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific electricity and thermal-energy carriers
 - Flow property / unit: Energy or fuel property / recorded unit
 - Amount rule: metered, sub-metered, or allocated facility consumption for the refining lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_media`
 - Sources:
@@ -338,13 +364,15 @@ Record actual electricity, fuel, steam, heating, cooling, vacuum, and compressed
 
 Record site-specific air and water emissions from refining, solvent handling when applicable, and on-site combustion.
 
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific elementary emissions to air or water
 - Flow property / unit: Mass / kg
 - Amount rule: measured or permit-method calculated emission by substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg refined oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_emissions_and_discharges`
 - Sources: `eu-pef-2021`
@@ -357,13 +385,15 @@ Record site-specific air and water emissions from refining, solvent handling whe
 
 Record measured output mass and declared quality state. Determine CXS 329-2017 applicability from the declared fish-oil type rather than assigning a generic composition.
 
+Source basis — per refining lot.
+
 - Selected flow: Refined or purified non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted oil mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per refining lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_and_quality`
 - Sources: `codex-cxs-329-2017`
@@ -374,13 +404,15 @@ Record measured output mass and declared quality state. Determine CXS 329-2017 a
 
 Record soapstock, gums, spent adsorbents or filter aids, distillates, solvent losses, rejected oil, and wastewater only when generated, with destination and any co-product status disclosed.
 
+Source basis — per kg refined oil output and normalized to 1 kg reference product.
+
 - Selected flow: Named removed phase or spent material to declared destination
 - Flow property / unit: Mass or volume / recorded unit
 - Amount rule: measured or mass-balance-reconciled quantity by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg refined oil output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `codex-cxs-329-2017`
@@ -397,13 +429,15 @@ Record soapstock, gums, spent adsorbents or filter aids, distillates, solvent lo
 
 Record the measured oil feed, declared composition test where relevant, and processing state before physical fractionation.
 
+Source basis — per kg declared fraction output and normalized to 1 kg reference product.
+
 - Selected flow: Eligible non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured feed mass by fractionation lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg declared fraction output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources: `codex-cxs-329-2017`
@@ -412,13 +446,15 @@ Record the measured oil feed, declared composition test where relevant, and proc
 
 Record actual electricity, heating, cooling, vacuum, water, and processing media for winterization or another declared physical separation route.
 
+Source basis — per kg declared fraction output and normalized to 1 kg reference product.
+
 - Selected flow: Site-specific utility or named processing medium
 - Flow property / unit: Relevant property / recorded unit
 - Amount rule: metered, batch-recorded, or reconciled consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg declared fraction output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities_and_media`
 - Sources:
@@ -435,13 +471,15 @@ Record actual electricity, heating, cooling, vacuum, water, and processing media
 
 Record measured fraction mass and identity. Do not use a standard composition range as a process yield.
 
+Source basis — per fractionation lot.
+
 - Selected flow: Declared physical fraction of non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted fraction mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fractionation lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_and_quality`
 - Sources: `codex-cxs-329-2017`
@@ -450,13 +488,15 @@ Record measured fraction mass and identity. Do not use a standard composition ra
 
 Record every other saleable fraction separately with measured mass, specification, destination, and economic status.
 
+Source basis — per fractionation lot and normalized to 1 kg reference product.
+
 - Selected flow: Declared co-product oil fraction
 - Flow property / unit: Mass / kg
 - Amount rule: measured co-product fraction mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per fractionation lot and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources:
@@ -467,13 +507,15 @@ Record every other saleable fraction separately with measured mass, specificatio
 
 Record non-saleable residues, spent media, and wastewater by measured quantity and treatment destination.
 
+Source basis — per kg declared fraction output and normalized to 1 kg reference product.
+
 - Selected flow: Named residue or spent medium to declared destination
 - Flow property / unit: Mass or volume / recorded unit
 - Amount rule: measured or mass-balance-reconciled quantity by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg declared fraction output and normalized to 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_mass_balance`
 - Sources:
@@ -490,12 +532,14 @@ Record non-saleable residues, spent media, and wastewater by measured quantity a
 
 Record accepted oil mass transferred into final storage after applicable quality release.
 
+Source basis — per dispatch lot and normalized to 1 kg reference product.
+
 - Selected flow: Declared crude, refined, purified, or physically fractionated non-liver fish oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass by lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per dispatch lot and normalized to 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_and_quality`
@@ -510,7 +554,7 @@ Record actual storage energy, inert gas, antioxidants added at this stage, and p
 - Amount rule: measured, batch-recorded, or bill-of-material quantity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging_dispatch`
@@ -528,12 +572,14 @@ Record actual storage energy, inert gas, antioxidants added at this stage, and p
 
 Report the released product using the verified Tiangong reference identity and required qualifiers.
 
+Output measurement — fixed reference amount of 1 kg net released product.
+
 - Selected flow: Fats and oils and their fractions, of fish, other than liver oils `dacba994-e061-44ed-940e-61f7820422c6`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: fixed reference amount of 1 kg net released product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product at facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -549,7 +595,7 @@ Record actual storage losses, off-specification product, cleaning residues, and 
 - Amount rule: measured or inventory-reconciled quantity by stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_storage_packaging_dispatch`
@@ -574,13 +620,13 @@ Record actual storage losses, off-specification product, cleaning residues, and 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipt_identity` | `material_receipt_and_segregation` | received and rejected material identity | receiving log, supplier declaration, traceability record, weighbridge record | lot_id; supplier; fish_scientific_name_or_taxon; common_name; wild_or_farmed; anatomical_part_or_stream; liver_exclusion_evidence; incoming_state; gross_mass; tare_mass; accepted_mass; rejected_mass; rejection_reason; destination | verify documentary identity against physical lot, record mass, and retain explicit liver-exclusion evidence | kg plus text qualifiers | every lot | all lots in reference period | all supplying origins and receiving points serving the dataset | sum accepted and rejected masses by lot; do not combine lots before qualifiers are preserved | signed/controlled receiving record, supplier specification, traceability certificate, scale calibration, segregation record |
-| `cp_process_mass_balance` | `oil_recovery_and_separation` | process feeds, products, co-products, wastes, and stock change | batch sheet, tank gauge, scale record, flowmeter, disposal record | process_id; lot_id; stream_id; stream_role; opening_stock; input_mass; output_mass; closing_stock; moisture_or_carrier_basis; destination | reconcile calibrated measurements for every material stream on one stated mass basis | kg | every batch or continuous production campaign | representative period covering routine operating variability | all included lines and shifts | calculate mass balance by process and lot/campaign before normalizing to product output | instrument calibration, batch sign-off, tank conversion table, reconciliation record |
-| `cp_utilities_and_media` | `oil_recovery_and_separation` | electricity, fuels, steam, heat, cooling, water, and processing media | submeter, utility meter, batch issue, invoice reconciliation | process_id; lot_or_period; utility_or_medium; opening_reading; closing_reading; quantity; unit; shared_load_basis; operating_hours; production_mass | prefer process submetering; otherwise allocate shared use with a documented engineering driver and reconcile to invoice totals | recorded physical unit | each batch/campaign or at least monthly with production matching | same period as production data | all included equipment and shared services | subtract non-production use where measured, allocate shared use, convert units transparently, and normalize to actual product mass | meter calibration, invoice, boiler log, engineering allocation basis, completeness reconciliation |
-| `cp_refining_inputs` | `refining_and_purification` | refining aids and additives | recipe, material issue, purchase and stock record | lot_id; substance_name; function; concentration; issued_quantity; returned_quantity; stock_change; unit; supplier; recovery_or_destination | record net consumed quantity by named substance for each refining sequence | kg, L, or recorded unit | every refining lot | all refining lots in reference period | all included refining lines | net issue equals issued minus returned plus attributable stock change; normalize to accepted refined oil | approved recipe, batch record, inventory reconciliation, supplier identity |
-| `cp_emissions_and_discharges` | `oil_recovery_and_separation` | direct air and water emissions | continuous monitor, periodic test, discharge meter, laboratory analysis, fuel calculation | process_id; source_id; substance; concentration; flow; duration; quantity; method; detection_limit; discharge_destination | use site permit or recognized measurement/calculation method and preserve non-detect treatment | kg, kg/m3, m3, or method unit | as required by permit and sufficient to represent the reference period | same production period, with episodic events identified | all attributable stacks, vents, and discharge points | calculate substance load from concentration and flow where needed, map to production, and normalize to reference product | laboratory accreditation, method reference, calibration, permit report, uncertainty and detection-limit record |
-| `cp_product_mass_and_quality` | `storage_packaging_and_dispatch` | accepted oil/fraction mass and CXS conformity evidence | tank/scale record, certificate of analysis, release record | lot_id; product_mass; species_or_taxon; anatomical_source; liver_exclusion_confirmation; named_or_unnamed_oil; processing_state; applicable_cxs_section; test_result; test_unit; analytical_method; acceptance_status | measure released mass and retain test results needed for the declared CXS 329-2017 product type | kg and method-specific units | every released lot | all lots in reference period | every product grade and production line in scope | sum only released conforming mass; keep off-specification mass as a separate output | calibrated mass record, chain of custody, accredited or controlled laboratory report, quality release signature |
-| `cp_storage_packaging_dispatch` | `storage_packaging_and_dispatch` | storage inputs, packaging, dispatch, and losses | tank log, bill of materials, material issue, dispatch note, cleaning record | lot_id; opening_stock; received_mass; dispatched_mass; closing_stock; loss_mass; electricity; inert_gas; additive; packaging_material; packaging_mass; cleaning_material; waste_destination | reconcile storage stock and record actual packaging and preservation inputs for the declared market state | kg, kWh, m3, or recorded unit | each lot with monthly reconciliation | same period as product output | all tanks, filling lines, and packaging formats in scope | reconcile opening plus receipts to dispatch plus closing stock and losses; normalize inputs to net product mass | tank calibration, BOM revision, dispatch record, inventory reconciliation, waste transfer record |
+| `cp_material_receipt_identity` | `material_receipt_and_segregation` | received and rejected material identity | receiving log, supplier declaration, traceability record, weighbridge record | lot_id; supplier; fish_scientific_name_or_taxon; common_name; wild_or_farmed; anatomical_part_or_stream; liver_exclusion_evidence; incoming_state; gross_mass; tare_mass; accepted_mass; rejected_mass; rejection_reason; destination | verify documentary identity against physical lot, record mass, and retain explicit liver-exclusion evidence. sum accepted and rejected masses by lot; do not combine lots before qualifiers are preserved | kg plus text qualifiers | every lot | all lots in reference period | all supplying origins and receiving points serving the dataset | per 1 kg reference flow | signed/controlled receiving record, supplier specification, traceability certificate, scale calibration, segregation record |
+| `cp_process_mass_balance` | `oil_recovery_and_separation` | process feeds, products, co-products, wastes, and stock change | batch sheet, tank gauge, scale record, flowmeter, disposal record | process_id; lot_id; stream_id; stream_role; opening_stock; input_mass; output_mass; closing_stock; moisture_or_carrier_basis; destination | reconcile calibrated measurements for every material stream on one stated mass basis. calculate mass balance by process and lot/campaign before normalizing to product output | kg | every batch or continuous production campaign | representative period covering routine operating variability | all included lines and shifts | per 1 kg reference flow | instrument calibration, batch sign-off, tank conversion table, reconciliation record |
+| `cp_utilities_and_media` | `oil_recovery_and_separation` | electricity, fuels, steam, heat, cooling, water, and processing media | submeter, utility meter, batch issue, invoice reconciliation | process_id; lot_or_period; utility_or_medium; opening_reading; closing_reading; quantity; unit; shared_load_basis; operating_hours; production_mass | prefer process submetering; otherwise allocate shared use with a documented engineering driver and reconcile to invoice totals. subtract non-production use where measured, allocate shared use, convert units transparently, and normalize to actual product mass | recorded physical unit | each batch/campaign or at least monthly with production matching | same period as production data | all included equipment and shared services | per 1 kg reference flow | meter calibration, invoice, boiler log, engineering allocation basis, completeness reconciliation |
+| `cp_refining_inputs` | `refining_and_purification` | refining aids and additives | recipe, material issue, purchase and stock record | lot_id; substance_name; function; concentration; issued_quantity; returned_quantity; stock_change; unit; supplier; recovery_or_destination | record net consumed quantity by named substance for each refining sequence. net issue equals issued minus returned plus attributable stock change; normalize to accepted refined oil | kg, L, or recorded unit | every refining lot | all refining lots in reference period | all included refining lines | per 1 kg reference flow | approved recipe, batch record, inventory reconciliation, supplier identity |
+| `cp_emissions_and_discharges` | `oil_recovery_and_separation` | direct air and water emissions | continuous monitor, periodic test, discharge meter, laboratory analysis, fuel calculation | process_id; source_id; substance; concentration; flow; duration; quantity; method; detection_limit; discharge_destination | use site permit or recognized measurement/calculation method and preserve non-detect treatment. calculate substance load from concentration and flow where needed, map to production, and normalize to reference product | kg, kg/m3, m3, or method unit | as required by permit and sufficient to represent the reference period | same production period, with episodic events identified | all attributable stacks, vents, and discharge points | per 1 kg reference flow | laboratory accreditation, method reference, calibration, permit report, uncertainty and detection-limit record |
+| `cp_product_mass_and_quality` | `storage_packaging_and_dispatch` | accepted oil/fraction mass and CXS conformity evidence | tank/scale record, certificate of analysis, release record | lot_id; product_mass; species_or_taxon; anatomical_source; liver_exclusion_confirmation; named_or_unnamed_oil; processing_state; applicable_cxs_section; test_result; test_unit; analytical_method; acceptance_status | measure released mass and retain test results needed for the declared CXS 329-2017 product type. sum only released conforming mass; keep off-specification mass as a separate output | kg and method-specific units | every released lot | all lots in reference period | every product grade and production line in scope | per 1 kg reference flow | calibrated mass record, chain of custody, accredited or controlled laboratory report, quality release signature |
+| `cp_storage_packaging_dispatch` | `storage_packaging_and_dispatch` | storage inputs, packaging, dispatch, and losses | tank log, bill of materials, material issue, dispatch note, cleaning record | lot_id; opening_stock; received_mass; dispatched_mass; closing_stock; loss_mass; electricity; inert_gas; additive; packaging_material; packaging_mass; cleaning_material; waste_destination | reconcile storage stock and record actual packaging and preservation inputs for the declared market state. reconcile opening plus receipts to dispatch plus closing stock and losses; normalize inputs to net product mass | kg, kWh, m3, or recorded unit | each lot with monthly reconciliation | same period as product output | all tanks, filling lines, and packaging formats in scope | per 1 kg reference flow | tank calibration, BOM revision, dispatch record, inventory reconciliation, waste transfer record |
 
 When refining, fractionation, or another process has material direct emissions, instantiate `cp_emissions_and_discharges` for that process with the same fields and method requirements. When a process-specific mass balance is needed outside recovery, instantiate `cp_process_mass_balance` with the applicable `process_id`; do not merge unmatched periods or product grades.
 
@@ -595,6 +641,7 @@ When refining, fractionation, or another process has material direct emissions, 
 | `calc_emission_load` | Measured discharges | substance load = measured concentration x measured discharge volume, with unit conversion and documented handling of non-detects; use direct mass measurement when available | concentration; volume or flow and duration; detection-limit treatment | kg substance per period and per kg reference product | eu-pef-2021 |
 | `calc_allocation_factor` | Unavoidable allocation | factor_i = selected physical causal quantity_i / sum quantities, or economic value_i / sum values for the documented fallback; apply one consistent basis to all jointly attributable foreground flows | co-product quantities or values; allocation basis; reference period | allocation factor by output | eu-pef-2021 |
 | `calc_liver_exclusion_balance` | Receiving and product traceability | liver-containing accepted input shall equal zero; any detected or declared liver material is recorded as rejected/ineligible and excludes the affected product lot from this PCR | receiving identity records; segregation records; rejected mass; product genealogy | pass/fail plus kg rejected liver-containing material | unsd-cpc-3-0-2025; codex-cxs-329-2017 |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

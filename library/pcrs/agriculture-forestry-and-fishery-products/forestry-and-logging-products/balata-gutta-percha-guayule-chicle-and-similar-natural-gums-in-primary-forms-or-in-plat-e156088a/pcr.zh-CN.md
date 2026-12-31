@@ -33,11 +33,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净产品质量 |
 | How well | 产品满足声明的商业等级、产品形态、水分或干物质基准和杂质规格 |
 | How long or cycle | 一个前景生产批次、割胶作业、萃取作业或折算到参考量的年度化作业 |
-| reference_flow_link | 最终初级树胶生产过程的参考产品输出 |
+| reference_flow_link | `packaged_product_at_gate` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | Balata, gutta-percha, guayule, chicle and similar natural gums in primary forms or in plates, sheets or strip `907d7b5c-ed6f-43a2-82f8-e1f91e30a37b` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Mass unit group 93a60a57-a4c8-11da-a746-0800200c9a66 |
@@ -95,13 +95,14 @@ sync_with: pcr.en-US.md
 ###### 来源林分、树木、灌木、乳胶、叶片或粗胶批次（`source_material_input`）
 
 按声明路线记录来料。来料可以是割取乳胶、粗胶、采收叶片、银菊灌木生物质或外购粗胶批次。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Natural gum source material
 - 流属性/单位：Mass / kg
 - 数量规则：实测来料质量及干物质或总固形物含量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_records`
@@ -110,13 +111,14 @@ sync_with: pcr.en-US.md
 ###### 田间燃料与采集能源（`field_collection_energy`）
 
 当燃料、电力或畜力/机械采集服务直接用于割胶、灌木采收、叶片收集、田间切碎或原料接收时纳入。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Field collection energy
 - 流属性/单位：Energy / MJ or kWh
 - 数量规则：来自仪表、发票、日志或设备小时计算的实测燃料或电力
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -127,13 +129,14 @@ sync_with: pcr.en-US.md
 ###### 未采集或拒收来源生物质（`rejected_source_biomass`）
 
 当被拒收的树皮、叶片、枝条、灌木材料或受污染粗胶作为废物离开前景系统，或返回来源区域时记录。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Biogenic plant residue
 - 流属性/单位：Mass / kg dry matter
 - 数量规则：来源采集后的实测或计算拒收生物质
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -144,13 +147,14 @@ sync_with: pcr.en-US.md
 ###### 来源区域土地占用披露（`source_area_occupation`）
 
 当前景数据集代表种植地或受管理来源区域运营，而不仅是外购原料批次接收时，报告土地占用。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Land occupation, forestry or perennial shrub production
 - 流属性/单位：Area-time / m2a
 - 数量规则：按采收来源材料分摊的年度化生产性来源面积
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_source_area_records`
@@ -163,13 +167,14 @@ sync_with: pcr.en-US.md
 ###### 进入加工的粗胶、乳胶、叶片或灌木生物质（`raw_material_to_processing`）
 
 实测采集或接收材料转入初级浓缩或萃取过程。
+原始计量基准 — 每来源采集或接收过程输出
 
 - 选定流：Raw natural gum material
 - 流属性/单位：Mass / kg as received and kg dry matter
 - 数量规则：来源采集或接收后的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每来源采集或接收过程输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_records`
@@ -188,13 +193,14 @@ sync_with: pcr.en-US.md
 ###### 投入回收的原料（`raw_material_charged`）
 
 将原乳胶、粗胶、叶片、灌木生物质或外购粗胶投入回收路线。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Raw natural gum material
 - 流属性/单位：Mass / kg dry matter
 - 数量规则：投入浓缩、煮制、凝固或萃取设备的实测原料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_source_material_records`
@@ -203,13 +209,14 @@ sync_with: pcr.en-US.md
 ###### 工艺用水（`process_water_input`）
 
 当工艺用水用于煮制、热水软化、洗涤、水相萃取、浆料输送或冷却并跨越前景边界时纳入。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Process water `ec205030-248c-496f-9cf2-06d9d26dc6ff`
 - 流属性/单位：Mass / kg
 - 数量规则：扣除内部循环后的实测补充水消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -218,13 +225,14 @@ sync_with: pcr.en-US.md
 ###### 溶剂、凝固剂或分离助剂（`separation_aid_input`）
 
 仅当声明路线使用溶剂、酸、盐、碱、助滤剂或其他分离助剂时纳入。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Solvent, coagulant, or process aid
 - 流属性/单位：Mass / kg
 - 数量规则：按材料名称和浓度实测采购量或消耗量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_auxiliary_material_records`
@@ -233,13 +241,14 @@ sync_with: pcr.en-US.md
 ###### 工艺热和电力（`recovery_energy_input`）
 
 纳入煮制、萃取、搅拌、离心、蒸发、溶剂回收和泵送的能源。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：实测能源使用，或分摊到回收作业的设备能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -256,13 +265,14 @@ sync_with: pcr.en-US.md
 ###### 浓缩或分离树胶中间体（`gum_intermediate_output`）
 
 在最终干燥和成形前记录中间树胶、凝胶物、橡胶馏分、树脂馏分或粗古塔馏分。
+原始计量基准 — 每回收过程输出
 
 - 选定流：Natural gum intermediate
 - 流属性/单位：Mass / kg dry matter
 - 数量规则：实测中间产物输出，包括水分或固形物基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每回收过程输出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：过程输出（`process_output`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_records`
@@ -273,13 +283,14 @@ sync_with: pcr.en-US.md
 ###### 洗涤或煮制废水（`recovery_wastewater`）
 
 当水离开回收过程进入处理、排放或外部处置时记录废水。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Process wastewater
 - 流属性/单位：Volume / m3 or Mass / kg
 - 数量规则：实测排放量，或循环后水量平衡残差
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_water_records`
@@ -288,13 +299,14 @@ sync_with: pcr.en-US.md
 ###### 渣料、废叶、树脂性残渣或萃取固体（`recovery_solid_residue`）
 
 叶片萃取、灌木萃取、过滤或粗胶清洁产生的固体残渣按干物质和处置或利用路线记录。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Biogenic extraction residue
 - 流属性/单位：Mass / kg dry matter
 - 数量规则：实测残渣产生量和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -305,13 +317,14 @@ sync_with: pcr.en-US.md
 ###### 浓缩过程蒸发水（`evaporated_water`）
 
 当煮制、浓缩或干燥过程中的水分蒸发具有重要性时，作为水量平衡输出报告。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Water vapour to air
 - 流属性/单位：Mass / kg
 - 数量规则：由水量平衡和水分测定计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集记录计算（`calculated_from_collection`）
 - 采集协议：`cp_product_quality_records`
@@ -326,13 +339,14 @@ sync_with: pcr.en-US.md
 ###### 用于最终成形的树胶中间体（`gum_intermediate_input`）
 
 将树胶中间材料投入最终干燥、纯化、压制、块状成形、片状成形或切带。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Natural gum intermediate
 - 流属性/单位：Mass / kg dry matter
 - 数量规则：最终整理过程的实测中间体输入
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_quality_records`
@@ -341,13 +355,14 @@ sync_with: pcr.en-US.md
 ###### 整理能源（`finishing_energy_input`）
 
 纳入干燥、压制、滚压、切割、冷却和通风能源。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：最终整理实测能源使用或分摊设备能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -370,7 +385,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按声明水分或干物质基准计 1 kg 参考产品
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：reference flow
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_product_quality_records`
@@ -381,13 +396,14 @@ sync_with: pcr.en-US.md
 ###### 等外树胶和修边废料（`off_grade_gum_waste`）
 
 按去向记录等外树胶、修边料、细粉、受污染树胶或拒收片材。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Off-grade natural gum waste
 - 流属性/单位：Mass / kg
 - 数量规则：实测拒收产品及声明的回用、返工、能量回收或处置路线
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_residue_records`
@@ -404,13 +420,14 @@ sync_with: pcr.en-US.md
 ###### 一次包装材料（`primary_packaging_input`）
 
 当袋、内衬、纸箱、桶、打包带、标签或非周转托盘随可销售产品供应时纳入包装。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Packaging material
 - 流属性/单位：Mass / kg
 - 数量规则：发放到产品批次的实测包装量，不包括可单独追踪的重复使用包装
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -419,13 +436,14 @@ sync_with: pcr.en-US.md
 ###### 储存和搬运能源（`storage_handling_energy`）
 
 当仓库、干燥室、通风、叉车、输送机和搬运设备在生产者门口发运前使用时，纳入其能源。
+原始计量基准 — 每 1 kg 可销售参考产品
 
 - 选定流：Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - 流属性/单位：Energy / kWh or MJ
 - 数量规则：实测或分摊的储存和搬运能源
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 可销售参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_records`
@@ -442,13 +460,14 @@ sync_with: pcr.en-US.md
 ###### 生产者门口包装产品（`packaged_product_at_gate`）
 
 包装后的可销售初级树胶产品已准备在生产者门口发运。
+按净产品质量计量，包装质量不计入参考量。
 
 - 选定流：Balata, gutta-percha, guayule, chicle and similar natural gums in primary forms or in plates, sheets or strip `907d7b5c-ed6f-43a2-82f8-e1f91e30a37b`
 - 流属性/单位：Mass / kg
-- 数量规则：净产品质量等于参考产品；包装质量不计入参考量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：reference flow
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_product_quality_records`
@@ -468,14 +487,14 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material_records` | `source_harvest_or_raw_lot_receipt` | source material input and raw material transfer | harvest, tapping, receiving, or purchase record | species_or_source_category; source_system; lot_id; as_received_mass; moisture_or_solids; source_location; harvest_or_receipt_date | weighbridge, batch sheet, receiving note, tapping log, or harvest record | kg and percent moisture or solids | each lot or campaign | representative production year or declared campaign | source area, supplier lot, or receiving site | sum lots and convert to dry matter where required | calibrated scale records, supplier certificates, moisture tests, and lot traceability |
-| `cp_source_area_records` | `source_harvest_or_raw_lot_receipt` | source area occupation | land management or source-area record | productive_area; source_system; harvestable_area_share; campaign_duration; yield_to_processing | land register, plantation block record, concession record, or supplier declaration | ha, m2a, kg dry matter | annual or campaign | representative production year | source stand, plantation block, or declared supplier source | allocate source area to harvested dry matter or purchased raw lot | source map, land record, management plan, or supplier statement |
-| `cp_energy_records` | all processes | fuel, electricity, steam, and process heat | meter, invoice, boiler log, fuel issue, or equipment-hour record | energy_carrier; quantity; unit; meter_scope; allocation_basis; process_id; date | meter reading, invoice reconciliation, or equipment-hour calculation | kWh, MJ, kg fuel, L fuel | monthly or campaign | representative production year or campaign | plant, field crew, extraction line, finishing line, or storage area | allocate shared energy by metered sub-process first, then runtime, mass throughput, or dry product output | meter calibration, invoice, fuel log, and allocation worksheet |
-| `cp_water_records` | `primary_concentration_or_extraction` | process water and wastewater | water meter, batch water sheet, or wastewater record | make_up_water; recycled_water; discharge_volume; treatment_route; process_id; date | meter reading or water balance | kg or m3 | batch, monthly, or campaign | representative production year or campaign | extraction, boiling, washing, cooling, and effluent treatment systems | net make-up water plus discharge water balance per reference product | meter records, wastewater manifest, treatment logs, and water-balance reconciliation |
-| `cp_auxiliary_material_records` | `primary_concentration_or_extraction` | solvent, coagulant, and process aid | purchase, issue, or batch recipe record | material_name; concentration_or_grade; quantity_issued; recovered_quantity; loss_quantity; supplier; process_id | inventory issue, recipe sheet, or solvent recovery log | kg | each batch or campaign | representative production year or campaign | extraction or purification line | net consumed material equals issued minus recovered/reused stock | purchase record, SDS, batch sheet, and recovery log |
-| `cp_product_quality_records` | `primary_concentration_or_extraction`; `purification_forming_and_drying`; `packaging_storage_and_dispatch` | intermediate and final product quality | production, laboratory, and finished-goods record | product_form; gum_type; moisture_or_solids; impurity_content; net_product_mass; off_grade_mass; lot_id | batch sheet, lab test, finished-goods record | kg, percent moisture or solids | each lot | representative production year or campaign | production line and finished-goods warehouse | sum conforming net product and normalize all flows to 1 kg reference product | lab report, certificate of analysis, scale record, and finished-goods ledger |
-| `cp_residue_records` | all processes | rejected biomass, bagasse, spent leaves, wastewater sludge, off-grade gum, and packaging waste | waste, residue, or by-product record | residue_type; quantity; moisture_or_solids; fate; sale_or_disposal_route; internal_reuse_flag | waste manifest, residue collection record, by-product sales note, or internal reuse log | kg and percent moisture or solids | batch, monthly, or campaign | representative production year or campaign | field, extraction, finishing, storage, and waste handling areas | sum by fate; convert to dry matter where relevant; link valuable co-products to allocation rule | waste manifest, by-product invoice, disposal ticket, and internal reuse record |
-| `cp_packaging_records` | `packaging_storage_and_dispatch` | primary packaging input | packaging issue or bill of materials record | packaging_material; unit_mass; units_used; reusable_flag; supplier; product_lot | packaging BOM, warehouse issue, or supplier record | kg | lot or monthly | representative production year or campaign | packaging area and finished-goods warehouse | sum non-returnable packaging per net product mass | packaging BOM, supplier specification, and stock issue record |
+| `cp_source_material_records` | `source_harvest_or_raw_lot_receipt` | source material input and raw material transfer | harvest, tapping, receiving, or purchase record | species_or_source_category; source_system; lot_id; as_received_mass; moisture_or_solids; source_location; harvest_or_receipt_date | weighbridge, batch sheet, receiving note, tapping log, or harvest record. Sum lots and convert to dry matter where required. | kg and percent moisture or solids | each lot or campaign | representative production year or declared campaign | source area, supplier lot, or receiving site | 每 1 kg 参考流 | calibrated scale records, supplier certificates, moisture tests, and lot traceability |
+| `cp_source_area_records` | `source_harvest_or_raw_lot_receipt` | source area occupation | land management or source-area record | productive_area; source_system; harvestable_area_share; campaign_duration; yield_to_processing | land register, plantation block record, concession record, or supplier declaration. Allocate source area to harvested dry matter or purchased raw lot. | ha, m2a, kg dry matter | annual or campaign | representative production year | source stand, plantation block, or declared supplier source | 每 1 kg 参考流 | source map, land record, management plan, or supplier statement |
+| `cp_energy_records` | all processes | fuel, electricity, steam, and process heat | meter, invoice, boiler log, fuel issue, or equipment-hour record | energy_carrier; quantity; unit; meter_scope; allocation_basis; process_id; date | meter reading, invoice reconciliation, or equipment-hour calculation. Allocate shared energy by metered sub-process first, then runtime, mass throughput, or dry product output. | kWh, MJ, kg fuel, L fuel | monthly or campaign | representative production year or campaign | plant, field crew, extraction line, finishing line, or storage area | 每 1 kg 参考流 | meter calibration, invoice, fuel log, and allocation worksheet |
+| `cp_water_records` | `primary_concentration_or_extraction` | process water and wastewater | water meter, batch water sheet, or wastewater record | make_up_water; recycled_water; discharge_volume; treatment_route; process_id; date | meter reading or water balance. Net make-up water plus discharge water balance per reference product. | kg or m3 | batch, monthly, or campaign | representative production year or campaign | extraction, boiling, washing, cooling, and effluent treatment systems | 每 1 kg 参考流 | meter records, wastewater manifest, treatment logs, and water-balance reconciliation |
+| `cp_auxiliary_material_records` | `primary_concentration_or_extraction` | solvent, coagulant, and process aid | purchase, issue, or batch recipe record | material_name; concentration_or_grade; quantity_issued; recovered_quantity; loss_quantity; supplier; process_id | inventory issue, recipe sheet, or solvent recovery log. Net consumed material equals issued minus recovered/reused stock. | kg | each batch or campaign | representative production year or campaign | extraction or purification line | 每 1 kg 参考流 | purchase record, SDS, batch sheet, and recovery log |
+| `cp_product_quality_records` | `primary_concentration_or_extraction`; `purification_forming_and_drying`; `packaging_storage_and_dispatch` | intermediate and final product quality | production, laboratory, and finished-goods record | product_form; gum_type; moisture_or_solids; impurity_content; net_product_mass; off_grade_mass; lot_id | batch sheet, lab test, finished-goods record. Sum conforming net product and normalize all flows to 1 kg reference product. | kg, percent moisture or solids | each lot | representative production year or campaign | production line and finished-goods warehouse | 每 1 kg 参考流 | lab report, certificate of analysis, scale record, and finished-goods ledger |
+| `cp_residue_records` | all processes | rejected biomass, bagasse, spent leaves, wastewater sludge, off-grade gum, and packaging waste | waste, residue, or by-product record | residue_type; quantity; moisture_or_solids; fate; sale_or_disposal_route; internal_reuse_flag | waste manifest, residue collection record, by-product sales note, or internal reuse log. Sum by fate; convert to dry matter where relevant; link valuable co-products to allocation rule. | kg and percent moisture or solids | batch, monthly, or campaign | representative production year or campaign | field, extraction, finishing, storage, and waste handling areas | 每 1 kg 参考流 | waste manifest, by-product invoice, disposal ticket, and internal reuse record |
+| `cp_packaging_records` | `packaging_storage_and_dispatch` | primary packaging input | packaging issue or bill of materials record | packaging_material; unit_mass; units_used; reusable_flag; supplier; product_lot | packaging BOM, warehouse issue, or supplier record. Sum non-returnable packaging per net product mass. | kg | lot or monthly | representative production year or campaign | packaging area and finished-goods warehouse | 每 1 kg 参考流 | packaging BOM, supplier specification, and stock issue record |
 
 ### 计算规则
 

@@ -37,11 +37,11 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 | How much | 1 kg 去除包装和非产品异物后的去壳产品净质量。 |
 | How well | 声明物种、形态、水分基准、质量或等级、处理状态、原产地和批次，并满足产品特定法律或商业要求。 |
 | How long or cycle | 出厂时的一个已声明生产批次；不表示消费者使用期限。 |
-| reference_flow_link | reference_shelled_nut_product |
+| reference_flow_link | `reference_shelled_nut_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 杏仁 `05bb565f-a834-4543-8d65-dd4029d5deea` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,12 +100,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录进入前景控制的批次。选定流必须描述实际物种以及带壳或去壳状态；非杏仁投入不得使用 Almond UUID。
 
+原始记录基准　每批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定接收坚果物料；存在已核验天工流时必须提供 UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：接收时实测净接收质量，并记录水分基准
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次，并在计算后按每 1 kg 参考产品归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_identity_mass`
@@ -123,12 +125,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录在完成标识和接收检查后放行加工的质量。
 
+原始记录基准　每批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定的接收合格坚果物料
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：同一接收批次的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每批次，并在计算后按每 1 kg 参考产品归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_identity_mass`
@@ -140,12 +144,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录被拒收、受污染、虫害、霉变、含异物或其他不适于使用的物料及实际去向。
 
+原始记录基准　每批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定的被拒收坚果物料
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按去向类别实测剔除质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每批次，并在计算后按每 1 kg 参考产品归一化
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs_disposition`
@@ -163,13 +169,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅当前景设施内进行去壳时记录。
 
+原始记录基准　每去壳批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定的接收合格带壳坚果
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：投入去壳的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每去壳批次，并在计算后按每 1 kg 参考产品归一化
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_identity_mass`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -178,13 +186,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录去壳、分离、风选和输送设备使用的计量或分配电力与燃料。
 
+原始记录基准　每 kg 去壳果仁中间体。
+
 - 选定流：产品特定外购电力和燃料流
 - 流属性/单位：Energy / 原始仪表或发票单位，以及经记录换算后的 kWh 或 MJ
 - 数量规则：去壳批次的实测用量或有记录的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 去壳果仁中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_operations`
 - 来源：`eu-recommendation-2021-2279-pef`
@@ -193,13 +203,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅在清洗、湿法去壳或清洁用水跨越过程边界时记录。
 
+原始记录基准　每 kg 去壳果仁中间体。
+
 - 选定流：产品特定供水流
 - 流属性/单位：记录的质量或体积 / kg 或 m3
 - 数量规则：去壳批次的实测供水量；干法路线标为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 去壳果仁中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_operations`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -216,13 +228,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录去壳后、最终分级前产出的可食果仁质量。
 
+原始记录基准　每去壳批次。
+
 - 选定流：产品特定去壳果仁中间体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按已声明水分基准实测果仁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每去壳批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs_disposition`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -231,13 +245,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅当物料具有已记录客户或内部生产用途，且作为共产品而非废物处理时记录本行。
 
+原始记录基准　每去壳批次，并在分配后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定的果壳、外壳或降级物料共产品
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按已记录去向转移为共产品的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每去壳批次，并在分配后按每 1 kg 参考产品归一化
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs_disposition`
 - 来源：`eu-recommendation-2021-2279-pef`
@@ -248,13 +264,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅记录作为废物管理的物料；不得重复计入已报告为共产品的质量。
 
+原始记录基准　每去壳批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定的果壳、外壳、细料和剔除废物
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按处理或处置去向实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每去壳批次，并在计算后按每 1 kg 参考产品归一化
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs_disposition`
 - 来源：`eu-recommendation-2021-2279-pef`
@@ -263,13 +281,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 采用湿法作业时记录废水，并包括去向和处理路线。
 
+原始记录基准　每 kg 去壳果仁中间体。
+
 - 选定流：产品特定的送处理废水
 - 流属性/单位：记录的质量或体积 / kg 或 m3
 - 数量规则：去壳批次的实测排放量或根据水量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 去壳果仁中间体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resources_operations`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -286,13 +306,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录进入清理、检验、调理和分级的产品特定批次。
 
+原始记录基准　每调理与分级批次。
+
 - 选定流：产品特定去壳果仁中间体
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入过程的实测果仁质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调理与分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lot_identity_mass`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -301,13 +323,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录清理、输送、干燥、风选、光学或人工分选、分级及任何已声明食品安全处理所用的电力和燃料。
 
+原始记录基准　每 kg 分级去壳坚果。
+
 - 选定流：产品特定外购电力和燃料流
 - 流属性/单位：Energy / 原始仪表或发票单位，以及经记录换算后的 kWh 或 MJ
 - 数量规则：批次的实测用量或有记录的设备级分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分级去壳坚果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_operations`
 - 来源：`codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef`
@@ -316,13 +340,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 清洗、漂烫、卫生或其他已声明作业使用水和过程助剂时记录；在生成的数据集中分别识别每种物料。
 
+原始记录基准　每 kg 分级去壳坚果。
+
 - 选定流：产品特定的水和过程助剂流
 - 流属性/单位：适用记录属性 / 原始采购或仪表单位
 - 数量规则：按物料和批次实测领用量或计量量；干法路线标为不适用
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分级去壳坚果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_resources_operations`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -339,13 +365,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录满足已声明物种特定及买方或法规规格的产品质量。
 
+原始记录基准　每调理与分级批次。
+
 - 选定流：产品特定分级去壳坚果；杏仁 `05bb565f-a834-4543-8d65-dd4029d5deea` 仅用于已确认的杏仁代表情形
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按已声明水分基准实测合格产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每调理与分级批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_product_release`
 - 来源：`unsd-cpc-3-0-explanatory-notes-2025`; `unece-ddp-06-almond-kernels-2024`
@@ -356,13 +384,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 按去向分别记录异物、缺陷果仁、集尘物和其他移除物料；可销售的降级产品应重新分类为共产品并应用第 7 节。
 
+原始记录基准　每调理与分级批次，并在计算后按每 1 kg 参考产品归一化。
+
 - 选定流：产品特定调理与分级剔除物
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：按剔除物类型和去向实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每调理与分级批次，并在计算后按每 1 kg 参考产品归一化
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_outputs_disposition`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -371,13 +401,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 清洗、漂烫或卫生用水跨越前景边界时记录废水。
 
+原始记录基准　每 kg 分级去壳坚果。
+
 - 选定流：产品特定的送处理废水
 - 流属性/单位：记录的质量或体积 / kg 或 m3
 - 数量规则：按批次实测排放量或根据水量平衡计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分级去壳坚果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resources_operations`
 - 来源：`codex-cxc-6-1972-tree-nuts`
@@ -388,13 +420,15 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅当前景设备直接排放时记录基本流；构建数据集时选择已核验的基本流 UUID。
 
+原始记录基准　每 kg 分级去壳坚果。
+
 - 选定流：产品和技术特定的直接基本流；发布数据集前必须提供 UUID
 - 流属性/单位：适用流属性 / 实测或计算单位
 - 数量规则：实测排放，或使用有引证因子根据所采集燃料、制冷剂或治理记录计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 分级去壳坚果
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_resources_operations`
 - 来源：`eu-recommendation-2021-2279-pef`
@@ -409,12 +443,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录转入包装的已放行产品批次。
 
+原始记录基准　每包装批次。
+
 - 选定流：产品特定分级去壳坚果；杏仁 `05bb565f-a834-4543-8d65-dd4029d5deea` 仅用于已确认的杏仁代表情形
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：进入包装的实测产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每包装批次
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_product_release`
@@ -429,7 +465,7 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 - 数量规则：批次实测领用材料量减去有记录的重复使用或退回数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -439,12 +475,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 记录包装线能源及实际受控储存期间的能源，包括共用仪表的有记录分配。
 
+原始记录基准　每 1 kg 净重参考产品。
+
 - 选定流：产品特定外购电力和燃料流
 - 流属性/单位：Energy / 原始仪表或发票单位，以及经记录换算后的 kWh 或 MJ
 - 数量规则：在批次包装与储存期间的实测用量或有记录分配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存期限（`storage_duration`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -462,12 +500,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 本行是定量参考。Almond UUID 仅对已确认的杏仁代表情形有效；每种非杏仁产品均要求已核验产品特定流或人工复核。
 
+产出计量　扣除皮重后的 1 kg 出厂产品净重，根据前景放行记录归一化。
+
 - 选定流：杏仁 `05bb565f-a834-4543-8d65-dd4029d5deea` 仅用于杏仁代表情形；否则使用已核验产品特定流
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：扣除皮重后的 1 kg 出厂产品净重，根据前景放行记录归一化
+- 数量规则：1 kg
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净重参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_storage`
@@ -484,7 +524,7 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 - 数量规则：按材料和去向实测损失质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净重参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packing_storage`
@@ -496,12 +536,14 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 仅当前景控制下的冷藏设备在报告期内发生制冷剂泄漏时记录。
 
+原始记录基准　每 1 kg 净重参考产品及实际储存期限。
+
 - 选定流：制冷剂特定基本流；发布数据集前必须提供 UUID
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：根据实测充注和回收记录计算批次份额，扣除有记录的转移量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净重参考产品及实际储存期限
+- 归一化基准：每 1 kg 参考流
 - 基准类型：储存期限（`storage_duration`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packing_storage`
@@ -522,11 +564,11 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_identity_mass` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | 接收、合格和转移的坚果物料 | 收货单、秤量记录、批次谱系记录 | lot_id; supplier; common_name; scientific_name; origin; crop_year; receipt_state; treatment_state; gross_mass; tare_mass; net_mass; moisture_value; moisture_method; product_flow_uuid_decision | 校准秤量加标识与可追溯性审核 | kg; percent moisture | 每批次和每次转移 | 已声明报告期 | 每个报告设施和生产线 | 保留批次级记录；仅在核对转移和水分基准后汇总 | 校准记录；签字收货记录；供应商规格；流标识复核决定 |
-| `cp_mass_outputs_disposition` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | 产品、共产品、剔除物、果壳、外壳、细料和废水 | 秤单、容器计数及单件质量、废物联单、转移记录 | lot_id; output_type; mass_or_volume; moisture_basis; destination; product_or_waste_status; customer_or_treatment | 称量各物流，或使用有记录的容器计数换算；适用时计量废水 | kg; m3 | 每批次或每次移除事件 | 与产品输出相同期间 | 每个报告设施和过程 | 按过程、产出状态和去向汇总；防止产品/废物重复分类 | 秤校准；去向接收单；废物联单；换算记录 |
-| `cp_resources_operations` | `shelling_separation`; `kernel_conditioning_grading` | 电力、燃料、水、过程助剂、废水和直接排放 | 仪表、发票、燃料领料、化学品领料、维护和治理日志 | timestamp; meter_id; opening_reading; closing_reading; fuel_or_material; quantity; unit; process; allocation_driver; production_lot; emission_factor_source | 优先直接分表计量；否则根据共用记录进行有记录分配 | native unit; kWh; MJ; kg; m3 | 每批次或可获得的最短仪表间隔 | 与覆盖生产相同期间 | 每个报告设施及相关设备 | 扣除有记录的非生产用量；按已声明驱动因子分配共用记录；批次质量核对后归一化 | 仪表校准；发票；领料日志；因子引用；分配工作表 |
-| `cp_quality_and_product_release` | `kernel_conditioning_grading`; `packing_storage` | 分级并放行的去壳产品 | 实验室结果、检验表、放行证书 | lot_id; common_name; scientific_name; form; treatment_state; moisture_value; moisture_method; defects; grade_or_specification; origin; crop_year; release_mass; standard_claim | 产品特定抽样及公认试验或检验方法 | kg; percent; declared defect unit | 每个放行批次 | 与生产相同期间 | 每个产品和设施 | 不跨物种平均；结果与放行批次一并保留 | 实验室认可或方法；检验员记录；适用标准及范围决定 |
-| `cp_packing_storage` | `packing_storage` | 包装、已包装产品、储存能源、损耗和制冷剂 | 包装领料、包装线记录、仓库日志、仪表、制冷剂服务记录 | lot_id; package_component; material; issued_quantity; returned_quantity; packed_gross_mass; tare_mass; storage_start; storage_end; storage_condition; energy; refrigerant_recharge; refrigerant_recovery; loss_destination | 实测领用与质量记录，并链接仓库及维护日志 | kg; count; kWh; MJ; day | 每个包装批次和储存期 | 与出厂输出相同期间 | 每个报告设施和储存系统 | 计算出厂净质量；按批次实际停留时间汇总储存负荷；核对制冷剂充注和回收 | 包装规格；秤和仪表校准；仓库日志；服务发票 |
+| `cp_lot_identity_mass` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | 接收、合格和转移的坚果物料 | 收货单、秤量记录、批次谱系记录 | lot_id; supplier; common_name; scientific_name; origin; crop_year; receipt_state; treatment_state; gross_mass; tare_mass; net_mass; moisture_value; moisture_method; product_flow_uuid_decision | 校准秤量加标识与可追溯性审核。保留批次级记录；仅在核对转移和水分基准后汇总 | kg; percent moisture | 每批次和每次转移 | 已声明报告期 | 每个报告设施和生产线 | 每 1 kg 参考流 | 校准记录；签字收货记录；供应商规格；流标识复核决定 |
+| `cp_mass_outputs_disposition` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | 产品、共产品、剔除物、果壳、外壳、细料和废水 | 秤单、容器计数及单件质量、废物联单、转移记录 | lot_id; output_type; mass_or_volume; moisture_basis; destination; product_or_waste_status; customer_or_treatment | 称量各物流，或使用有记录的容器计数换算；适用时计量废水。按过程、产出状态和去向汇总；防止产品/废物重复分类 | kg; m3 | 每批次或每次移除事件 | 与产品输出相同期间 | 每个报告设施和过程 | 每 1 kg 参考流 | 秤校准；去向接收单；废物联单；换算记录 |
+| `cp_resources_operations` | `shelling_separation`; `kernel_conditioning_grading` | 电力、燃料、水、过程助剂、废水和直接排放 | 仪表、发票、燃料领料、化学品领料、维护和治理日志 | timestamp; meter_id; opening_reading; closing_reading; fuel_or_material; quantity; unit; process; allocation_driver; production_lot; emission_factor_source | 优先直接分表计量；否则根据共用记录进行有记录分配。扣除有记录的非生产用量；按已声明驱动因子分配共用记录；批次质量核对后归一化 | native unit; kWh; MJ; kg; m3 | 每批次或可获得的最短仪表间隔 | 与覆盖生产相同期间 | 每个报告设施及相关设备 | 每 1 kg 参考流 | 仪表校准；发票；领料日志；因子引用；分配工作表 |
+| `cp_quality_and_product_release` | `kernel_conditioning_grading`; `packing_storage` | 分级并放行的去壳产品 | 实验室结果、检验表、放行证书 | lot_id; common_name; scientific_name; form; treatment_state; moisture_value; moisture_method; defects; grade_or_specification; origin; crop_year; release_mass; standard_claim | 产品特定抽样及公认试验或检验方法。不跨物种平均；结果与放行批次一并保留 | kg; percent; declared defect unit | 每个放行批次 | 与生产相同期间 | 每个产品和设施 | 每 1 kg 参考流 | 实验室认可或方法；检验员记录；适用标准及范围决定 |
+| `cp_packing_storage` | `packing_storage` | 包装、已包装产品、储存能源、损耗和制冷剂 | 包装领料、包装线记录、仓库日志、仪表、制冷剂服务记录 | lot_id; package_component; material; issued_quantity; returned_quantity; packed_gross_mass; tare_mass; storage_start; storage_end; storage_condition; energy; refrigerant_recharge; refrigerant_recovery; loss_destination | 实测领用与质量记录，并链接仓库及维护日志。计算出厂净质量；按批次实际停留时间汇总储存负荷；核对制冷剂充注和回收 | kg; count; kWh; MJ; day | 每个包装批次和储存期 | 与出厂输出相同期间 | 每个报告设施和储存系统 | 每 1 kg 参考流 | 包装规格；秤和仪表校准；仓库日志；服务发票 |
 
 ### 计算规则
 
@@ -537,6 +579,7 @@ UNSD 界定本子类。Codex CXC 6-1972 仅对其范围内的树坚果支持过�
 | `calc_mass_balance` | 各前景过程和完整前景路线 | 质量平衡差额 = 对齐基准后的投入质量 - 产品、共产品、废物、实测排放及有记录库存变化质量之和；调查并披露差额，不应用虚构容差 | 全部投入和产出质量；库存变化；水分换算 | 已核对质量平衡和已披露残差 |  |
 | `calc_resource_intensity` | 能源、水、过程助剂和包装 | 资源强度 = 已核对资源数量 / 适用过程输出或净重参考产品质量，并使用有记录的单位换算 | 仪表、发票、领料和产出记录 | 每声明基准的资源用量 | `eu-recommendation-2021-2279-pef` |
 | `calc_allocation_factors` | 多功能过程 | 依次应用 `alloc_avoid`、`alloc_physical`、`alloc_economic`；纳入共产品的因子必须合计为完整分配份额，并与源数据一并保留 | 细分证据；物理驱动因子；或价格与市场记录 | 有记录的分配因子和已分配清单 | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

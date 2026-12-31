@@ -35,7 +35,7 @@ The PCR does not cover unmodified rendered animal fats, vegetable or microbial f
 | How much | 1 kg net mass of conforming product, excluding packaging. |
 | How well | Meets the declared product specification for source animal, modification route and degree, refining status, grade, moisture and impurities, fatty-acid or solid-fat profile where relevant, and applicable legal or customer limits. |
 | How long or cycle | One representative production campaign or the declared reporting period, normalized to 1 kg of conforming output. |
-| reference_flow_link | Reference product output of `finishing_and_dispatch`; internal intermediate flows are not additional functional units. |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The PCR does not cover unmodified rendered animal fats, vegetable or microbial f
 | Required qualifiers | source animal species or source-fat family; source-fat rendering and refining status; modification route or route sequence; partial or complete hydrogenation and degree where applicable; chemical or enzymatic interesterification; re-esterification or elaidinisation details where applicable; food, feed, or technical grade; fatty-acid, trans-fatty-acid, iodine-value, solid-fat, melting, moisture, impurity, and residual-catalyst specifications as applicable; geography; technology; reporting period; delivery form and temperature; allocation method; included post-treatment; packaging inclusion status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comments, product descriptions, or an equivalent data package field. A qualifier that is not applicable must be marked not applicable with a reason; silent omission makes the reference flow incomplete.
+
+Product and gate — Reference product output of `finishing_and_dispatch`; internal intermediate flows are not additional functional units.
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ The foreground boundary begins when qualified rendered or refined animal fat is 
 
 Record each source-fat lot separately when animal species, rendering route, refining status, grade, supplier, or allocation differs. The selected Tiangong flow is a generic rendered-animal-fat candidate and must be replaced when a more specific source-fat identity is available.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net mass received plus opening inventory minus closing inventory, excluding rejected lots transferred outside the product system
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -125,12 +129,14 @@ Record each source-fat lot separately when animal species, rendering route, refi
 
 Record electricity used for unloading, heated storage, pumping, clarification, drying, and controls when these activities occur.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered electricity or justified allocation from facility meters; retain original kWh and convert to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -147,12 +153,14 @@ Record electricity used for unloading, heated storage, pumping, clarification, d
 
 Record only water crossing the process boundary for washing, cleaning attributable to the batch, cooling makeup, or aqueous conditioning; do not record recirculation repeatedly.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered intake or tank-level balance minus documented recirculated water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -179,12 +187,14 @@ No default elementary flow is imposed. Record measured or legally reportable dir
 
 Calculate the transferred intermediate from measured tank or batch quantities and retain moisture, impurities, off-spec, and inventory-change records.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer to the next foreground process, reconciled with input, residues, wastewater, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_feedstock_records`
@@ -203,12 +213,14 @@ Calculate the transferred intermediate from measured tank or batch quantities an
 
 Record screenings, settled solids, off-spec source fat sent to treatment, and cleaning residues by destination. Select a route-specific Tiangong waste flow when the concrete residue is known.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Route-specific conditioning residue; Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured shipment, container mass difference, or mass-balance residual supported by records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -225,12 +237,14 @@ Record screenings, settled solids, off-spec source fat sent to treatment, and cl
 
 Record discharged water by treatment destination and preserve pollutant measurements; do not equate water intake with wastewater without a water balance.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered discharge or documented water balance, separated by on-site and off-site treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feedstock_records`
@@ -255,13 +269,15 @@ Record discharged water by treatment destination and preserve pollutant measurem
 
 Record the measured mass transferred to each hydrogenation batch and the pre-reaction quality profile used to define the target degree of hydrogenation.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured batch charge adjusted for tank inventory changes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 
@@ -269,13 +285,15 @@ Record the measured mass transferred to each hydrogenation batch and the pre-rea
 
 Record hydrogen supply by meter or cylinder and tank inventory. Select a Tiangong product-flow UUID whose production route and delivery state match the actual supply; the confirmed coal-route Hydrogen flow is not a generic default.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Hydrogen; route-appropriate Tiangong product-flow UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: opening inventory plus purchases minus closing inventory, recovered hydrogen, and documented transfers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -292,13 +310,15 @@ Record hydrogen supply by meter or cylinder and tank inventory. Select a Tiangon
 
 Record the actual catalyst chemistry, support, active content, fresh makeup, reuse, recovery, and disposal. The selected flow represents a nickel-based fat-hydrogenation catalyst and is used only when that identity matches.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Nickel hydrogenation catalyst `33ee71d1-f1f9-4a85-857e-d3e009330523`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: fresh catalyst charged minus recovered unused catalyst, with reused catalyst cycles reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -316,13 +336,15 @@ Record the actual catalyst chemistry, support, active content, fresh makeup, reu
 
 Record electricity for agitation, compression, vacuum, pumping, cooling, controls, and filtration attributable to hydrogenation.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Range: Provisional hydrogenation-electricity screen
@@ -338,13 +360,15 @@ Record electricity for agitation, compression, vacuum, pumping, cooling, control
 
 Record purchased steam when it provides reaction heat, drying, or vacuum service; preserve pressure, temperature, condensate return, and enthalpy calculation.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered steam mass corrected for condensate return; also calculate useful heat from declared steam state
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -369,13 +393,15 @@ Record purchased steam when it provides reaction heat, drying, or vacuum service
 
 Record reactor and post-separation output with the achieved degree of hydrogenation and product-quality results.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Animal fats and their fractions, partly or wholly hydrogenated, inter-esterified, re-esterified or elaidinised, whether or not refined, but not further prepared `d4cec444-0873-445d-b0ef-04e9c796eced`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured intermediate transferred to finishing, excluding retained catalyst, filter residue, vented material, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_records`
 - Range: Provisional hydrogenation yield screen
@@ -393,13 +419,15 @@ Record reactor and post-separation output with the achieved degree of hydrogenat
 
 Record recovered catalyst as a product output only when it is transferred for verified recovery; otherwise select the correct waste-flow identity and treatment route.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: Spent catalyst `234379c3-585e-479e-8512-d647e4be69a2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured recovered or discarded catalyst plus catalyst retained in filter media, reconciled with fresh and reused catalyst
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -419,13 +447,15 @@ Record recovered catalyst as a product output only when it is transferred for ve
 
 Record only measured or balance-supported releases to the declared air compartment; do not assume purchased hydrogen is fully consumed.
 
+Source basis — per 1,000 kg hydrogenated intermediate.
+
 - Selected flow: hydrogen `08a91e70-3ddc-11dd-949c-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured vent release or hydrogen balance residual after consumption, recovery, inventory change, and transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg hydrogenated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_hydrogenation_records`
 - Range: Provisional hydrogen-release screen
@@ -447,13 +477,15 @@ Record only measured or balance-supported releases to the declared air compartme
 
 Record each animal-fat feed, fatty-acid or glyceride co-feed, and internal blend component separately. Select route-specific Tiangong UUIDs in a concrete dataset.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Other animal fats, rendered `42e4d7de-ef5e-4dd5-96f9-8680da80c5db` for the main animal-fat feed; co-feed UUIDs unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured batch charges adjusted for inventory and internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Range: Provisional total fat-feed requirement
@@ -469,13 +501,15 @@ Record each animal-fat feed, fatty-acid or glyceride co-feed, and internal blend
 
 Record the chemical catalyst, immobilised enzyme, alcohol, glycerol, fatty acid, or other route reagent actually used. Keep active content, carrier, recovery, and reuse explicit; no generic UUID is assigned by this PCR.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Route-specific catalyst, enzyme, or reagent; Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured fresh charge minus recovered reusable material, with active content reported
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -492,13 +526,15 @@ Record the chemical catalyst, immobilised enzyme, alcohol, glycerol, fatty acid,
 
 Record electricity for reaction, agitation, pumping, temperature control, vacuum, separation, and enzyme-bed operation as applicable.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Range: Provisional modification-electricity screen
@@ -514,13 +550,15 @@ Record electricity for reaction, agitation, pumping, temperature control, vacuum
 
 Record steam used for heating, drying, catalyst inactivation, or vacuum generation and preserve steam-state data.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered steam mass corrected for condensate return and converted to useful heat with a declared method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -537,13 +575,15 @@ Record steam used for heating, drying, catalyst inactivation, or vacuum generati
 
 Record water used for catalyst inactivation, cleaning attributable to the route, cooling makeup, or aqueous separation; avoid double-counting recirculation.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered intake or batch charge minus documented recirculation and recovered water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -570,13 +610,15 @@ No default direct-emission profile is imposed. Record monitored releases with th
 
 Record the measured route output with the declared product composition, route chemistry, and quality results.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Animal fats and their fractions, partly or wholly hydrogenated, inter-esterified, re-esterified or elaidinised, whether or not refined, but not further prepared `d4cec444-0873-445d-b0ef-04e9c796eced`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured intermediate transferred to finishing, reconciled with residues, wastewater, recovered material, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Range: Provisional modification-yield screen
@@ -594,13 +636,15 @@ Record the measured route output with the declared product composition, route ch
 
 Record spent catalyst, enzyme carrier, salts, soapstock, aqueous phase, or reaction residue separately by composition and destination.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Route-specific spent material; Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured shipment or container balance reconciled with fresh and recovered route material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Range: Provisional spent-route-material screen
@@ -616,13 +660,15 @@ Record spent catalyst, enzyme carrier, salts, soapstock, aqueous phase, or react
 
 Separate aqueous catalyst-inactivation streams, cleaning water, and vacuum-system wastewater when their treatment differs.
 
+Source basis — per 1,000 kg route-modified intermediate.
+
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered discharge or documented water balance, with treatment route and key pollutant measurements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg route-modified intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_non_hydrogenation_records`
 - Sources: `ec-jrc-fdm-bref-2019`
@@ -648,12 +694,14 @@ Separate aqueous catalyst-inactivation streams, cleaning water, and vacuum-syste
 
 Record each internal intermediate entering filtration, bleaching, deodorisation, polishing, blending of covered intermediates, or bulk finishing.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Animal fats and their fractions, partly or wholly hydrogenated, inter-esterified, re-esterified or elaidinised, whether or not refined, but not further prepared `d4cec444-0873-445d-b0ef-04e9c796eced`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer to finishing adjusted for internal recycle and tank inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -670,12 +718,14 @@ Record each internal intermediate entering filtration, bleaching, deodorisation,
 
 Record only when bleaching is performed and verify that the selected flow identity matches the supplied adsorbent.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Bleaching earth `68d5c9c4-5b4b-419d-a1ca-245d8673eda0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: fresh material issued to the batch minus unused returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -693,12 +743,14 @@ Record only when bleaching is performed and verify that the selected flow identi
 
 Record electricity for pumps, filters, vacuum, cooling, deodorisation auxiliaries, product forming, and bulk dispatch.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Electricity, medium voltage `2eb3b2fd-6511-4a22-9018-768024a5b5a6`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ
 - Amount rule: submetered kWh or justified allocation from facility meters, converted to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -715,12 +767,14 @@ Record electricity for pumps, filters, vacuum, cooling, deodorisation auxiliarie
 
 Record steam used for drying, deodorisation, vacuum, heated storage, or product forming and retain its state and condensate return.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: metered steam mass corrected for condensate return and converted to useful heat with a declared method
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -748,12 +802,14 @@ Record monitored air releases from deodorisation, vacuum, heating, or product ha
 
 This is the sole reference product output. Report the final route, quality, grade, and delivery state and exclude off-spec, rework, and packaging mass.
 
+Output measurement — exactly 1,000 kg conforming net product after batch normalization; project to 1 kg for the PCR reference flow. Source basis — 1,000 kg conforming final product.
+
 - Selected flow: Animal fats and their fractions, partly or wholly hydrogenated, inter-esterified, re-esterified or elaidinised, whether or not refined, but not further prepared `d4cec444-0873-445d-b0ef-04e9c796eced`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1,000 kg conforming net product after batch normalization; project to 1 kg for the PCR reference flow
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing_records`
@@ -771,12 +827,14 @@ This is the sole reference product output. Report the final route, quality, grad
 
 Record saleable or internally reused distillate, recovered fat, or other co-product separately with composition, quantity, destination, and market status. Do not label a residue as a co-product solely to avoid waste treatment.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Route-specific recovered co-product; Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured transfer or shipment quantity adjusted for inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -795,12 +853,14 @@ Record saleable or internally reused distillate, recovered fat, or other co-prod
 
 Record spent filter aid, bleaching earth, retained oil, and catalyst by composition and treatment or recovery destination. Select a route-specific waste-flow UUID in the concrete dataset.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Spent filter media or bleaching earth; Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured shipment or container balance, including retained oil and catalyst where analytically or operationally determined
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -818,12 +878,14 @@ Record spent filter aid, bleaching earth, retained oil, and catalyst by composit
 
 Record condensate or wastewater from vacuum, washing, or cleaning by treatment route and preserve COD or other applicable pollutant measurements.
 
+Source basis — per 1,000 kg conforming final product.
+
 - Selected flow: Wastewater `bc2cd1d5-69d5-42d7-818f-38a69ebb18ef`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3
 - Amount rule: metered discharge or documented water balance, separated by treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg conforming final product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_records`
@@ -857,10 +919,10 @@ Record condensate or wastewater from vacuum, washing, or cleaning by treatment r
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feedstock_records` | `feedstock_receipt_conditioning` | source fat, utilities, conditioned intermediate, residues, wastewater | weighbridge, tank, meter, batch, supplier, laboratory, and waste-shipment records | lot id; species/source-fat family; supplier; rendering/refining status; grade; opening/closing inventory; gross/tare/net mass; moisture; impurities; electricity; water; conditioned output; residues; wastewater; timestamps | calibrated scales and tanks, utility meters, supplier documents, laboratory results, and signed waste records | kg; kWh; MJ; m3 | each lot and batch; utility meters at least monthly or per campaign | complete representative campaign and the declared reporting period | all receipt, storage, and conditioning equipment in the foreground facility | reconcile inventory and batch transfers; normalize by conforming final-product mass; keep unlike species, grades, or routes separate | calibration status; meter coverage; supplier traceability; lab method; inventory reconciliation; missing-data log |
-| `cp_hydrogenation_records` | `hydrogenation` | fat feed, hydrogen, catalyst, electricity, steam, intermediate, spent catalyst, and vented hydrogen | batch sheet, gas meter, cylinder or tank inventory, catalyst issue/return, utility meter, product test, recovery and waste records | batch id; feed mass and quality; hydrogen opening/purchase/closing/recovery/vent; catalyst composition and active content; fresh/reused/recovered mass; kWh; steam state and mass; output mass and quality; spent catalyst; timestamps | calibrated mass and gas measurement, inventory reconciliation, batch control system, utility meters, laboratory results, and shipment records | kg; kWh; MJ | every batch with monthly or campaign reconciliation | complete representative hydrogenation campaign and declared reporting period | all hydrogenation reactors, gas systems, separation, and directly controlled utilities | calculate net hydrogen and catalyst use; reconcile mass and hydrogen balance; normalize by hydrogenated intermediate and final product | meter calibration; gas purity record; catalyst certificate; batch genealogy; product analysis; balance residual and investigation |
-| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | fat and co-feed, route reagent, enzyme or catalyst, utilities, intermediate, residue, and wastewater | batch sheet, material issue/return, utility meter, enzyme-bed or reactor log, lab, recovery and waste records | route id; feed and co-feed mass; catalyst/enzyme/reagent identity, concentration and mass; reuse and recovery; kWh; steam; water; output mass and quality; residue; wastewater; timestamps | calibrated scales and meters, batch control records, supplier certificates, laboratory tests, and shipment records | kg; kWh; MJ; m3 | every batch with monthly or campaign reconciliation | complete representative route campaign and declared reporting period | each chemically or enzymatically distinct route in the foreground facility | keep routes separate; calculate net reagent use and route yield; normalize by route output and final product | calibration; supplier certificate; route conditions; enzyme activity where applicable; lab method; mass-balance residual |
-| `cp_finishing_records` | `finishing_and_dispatch` | intermediate, bleaching earth, utilities, reference product, co-products, filter media, wastewater, and quality | tank and batch records, filter and deodoriser logs, material issue, utility meter, lab release, shipment and waste records | intermediate mass; inventory; bleaching-earth or filter-aid mass; kWh; steam state and mass; wastewater; condensate; filter residue; recovered fraction; final product net mass; grade; route; quality results; delivery state; timestamps | calibrated scales, tanks and meters, process logs, laboratory release records, dispatch documents, and signed waste records | kg; kWh; MJ; m3 | every batch and shipment with monthly or campaign reconciliation | complete representative finishing campaign and declared reporting period | all finishing, storage, forming, and bulk dispatch equipment inside the boundary | count only conforming output as reference product; reconcile inputs, outputs, recycle, residues, inventory, and wastewater; normalize to 1,000 kg | calibration; batch genealogy; lab release; dispatch mass; treatment destination; balance residual and corrective action |
+| `cp_feedstock_records` | `feedstock_receipt_conditioning` | source fat, utilities, conditioned intermediate, residues, wastewater | weighbridge, tank, meter, batch, supplier, laboratory, and waste-shipment records | lot id; species/source-fat family; supplier; rendering/refining status; grade; opening/closing inventory; gross/tare/net mass; moisture; impurities; electricity; water; conditioned output; residues; wastewater; timestamps | calibrated scales and tanks, utility meters, supplier documents, laboratory results, and signed waste records. reconcile inventory and batch transfers; normalize by conforming final-product mass; keep unlike species, grades, or routes separate | kg; kWh; MJ; m3 | each lot and batch; utility meters at least monthly or per campaign | complete representative campaign and the declared reporting period | all receipt, storage, and conditioning equipment in the foreground facility | per 1 kg reference flow | calibration status; meter coverage; supplier traceability; lab method; inventory reconciliation; missing-data log |
+| `cp_hydrogenation_records` | `hydrogenation` | fat feed, hydrogen, catalyst, electricity, steam, intermediate, spent catalyst, and vented hydrogen | batch sheet, gas meter, cylinder or tank inventory, catalyst issue/return, utility meter, product test, recovery and waste records | batch id; feed mass and quality; hydrogen opening/purchase/closing/recovery/vent; catalyst composition and active content; fresh/reused/recovered mass; kWh; steam state and mass; output mass and quality; spent catalyst; timestamps | calibrated mass and gas measurement, inventory reconciliation, batch control system, utility meters, laboratory results, and shipment records. calculate net hydrogen and catalyst use; reconcile mass and hydrogen balance; normalize by hydrogenated intermediate and final product | kg; kWh; MJ | every batch with monthly or campaign reconciliation | complete representative hydrogenation campaign and declared reporting period | all hydrogenation reactors, gas systems, separation, and directly controlled utilities | per 1 kg reference flow | meter calibration; gas purity record; catalyst certificate; batch genealogy; product analysis; balance residual and investigation |
+| `cp_non_hydrogenation_records` | `non_hydrogenation_modification` | fat and co-feed, route reagent, enzyme or catalyst, utilities, intermediate, residue, and wastewater | batch sheet, material issue/return, utility meter, enzyme-bed or reactor log, lab, recovery and waste records | route id; feed and co-feed mass; catalyst/enzyme/reagent identity, concentration and mass; reuse and recovery; kWh; steam; water; output mass and quality; residue; wastewater; timestamps | calibrated scales and meters, batch control records, supplier certificates, laboratory tests, and shipment records. keep routes separate; calculate net reagent use and route yield; normalize by route output and final product | kg; kWh; MJ; m3 | every batch with monthly or campaign reconciliation | complete representative route campaign and declared reporting period | each chemically or enzymatically distinct route in the foreground facility | per 1 kg reference flow | calibration; supplier certificate; route conditions; enzyme activity where applicable; lab method; mass-balance residual |
+| `cp_finishing_records` | `finishing_and_dispatch` | intermediate, bleaching earth, utilities, reference product, co-products, filter media, wastewater, and quality | tank and batch records, filter and deodoriser logs, material issue, utility meter, lab release, shipment and waste records | intermediate mass; inventory; bleaching-earth or filter-aid mass; kWh; steam state and mass; wastewater; condensate; filter residue; recovered fraction; final product net mass; grade; route; quality results; delivery state; timestamps | calibrated scales, tanks and meters, process logs, laboratory release records, dispatch documents, and signed waste records. count only conforming output as reference product; reconcile inputs, outputs, recycle, residues, inventory, and wastewater; normalize to 1,000 kg | kg; kWh; MJ; m3 | every batch and shipment with monthly or campaign reconciliation | complete representative finishing campaign and declared reporting period | all finishing, storage, forming, and bulk dispatch equipment inside the boundary | per 1 kg reference flow | calibration; batch genealogy; lab release; dispatch mass; treatment destination; balance residual and corrective action |
 
 ### Calculation Rules
 
@@ -873,6 +935,8 @@ Record condensate or wastewater from vacuum, washing, or cleaning by treatment r
 | `calc_shared_utility` | shared electricity, steam, heat, water, vacuum, and treatment | use direct metering first; if unavailable, allocate only by a documented relevant physical driver and report the basis and sensitivity | facility utility total; direct meter data; operating time; throughput; equipment duty | product-attributed utility amount | `eu-environmental-footprint-2021-2279` |
 | `calc_steam_energy` | steam inputs | calculate useful heat from steam and condensate enthalpy at declared pressure and temperature; do not substitute steam mass for energy | steam mass; pressure; temperature; condensate state and return | useful heat in MJ and retained steam mass record |  |
 | `calc_water_balance` | each water-using process | water input = discharged wastewater + evaporation + water in products and residues + inventory change + documented losses; retain recirculation separately | water intake; discharge; evaporation; product/residue water; inventory; recycle | water balance and unexplained residual | `ec-jrc-fdm-bref-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
+| `calc_tonne_to_kg` | Results per 1,000 kg of the same final product | Divide by 1,000 once for reporting per 1 kg. Keep screening ranges on their source basis. Do not apply this step to stage rates, batch totals or values already reported per kg. | exchange per 1,000 kg of final product | exchange per 1 kg of final product |  |
 
 ### Data Quality Requirements
 

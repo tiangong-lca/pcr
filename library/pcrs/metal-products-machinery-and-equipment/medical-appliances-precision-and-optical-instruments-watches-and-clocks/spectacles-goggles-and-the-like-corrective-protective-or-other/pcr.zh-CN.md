@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 一个合格可销售眼镜单位：一副眼镜或护目镜，或按销售状态计的一个类似单体防护用品 |
 | How well | 满足已声明处方或光学订单及适用性能或合格类别，例如 ISO 21987、ISO 12312-1、ISO 16321-1 或已声明司法管辖区等效要求 |
 | How long or cycle | 已声明设计或质保使用寿命；本工厂门清单不含使用及更换，除非明确扩展 |
-| reference_flow_link | 不含可拆卸附件及包装的成品眼镜实测质量，并保留单位数和单位质量 |
+| reference_flow_link | `finished_eyewear_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 一个合格可销售眼镜单位的实测 kg，不含可拆卸附件及包装 |
+| 参考数量 | M |
 | 参考产品流 | 眼镜、护目镜及类似品矫正视力、保护眼睛或其他用途的眼镜 `0e324723-d349-47ea-9c61-c324c8e11d9a` |
 | 参考流属性 | 质量 `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 可销售单位定义及数量；矫正/防护/太阳/运动/其他功能；镜片材料；适用时的光焦度、滤光类别或防护危害；镜架材料及结构；镀膜和染色；适用合格标准及类别；不含包装的实测产品质量；制造路线；生产地域；工厂门及包装状态；已声明使用寿命 |
 
 构建前景数据包时，`必需限定信息` 中每项信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失限定信息即视为参考流定义不完整。
+
+产品及交付条件　不含可拆卸附件及包装的成品眼镜实测质量，并保留单位数和单位质量
+
+计量口径　一个合格可销售眼镜单位的实测 kg，不含可拆卸附件及包装
 
 ## 4. 计量与单位规则
 
@@ -59,6 +63,7 @@ sync_with: pcr.en-US.md
 | `energy_conversion` | 电力行 | 净热值 | MJ | 保留计量能源；按 1 kWh = 3.6 MJ 换算，且不得将电力换算为燃料质量。 |
 | `wet_waste_basis` | 废水和湿磨削废物 | 质量 | kg | 记录跨边界湿质量，并分别保留干固体质量、含水率、组成和处理去向，避免重复计算水与固体。 |
 | `route_mass_balance` | 一体化镜架和镜片路线 | 质量 | kg | 对同一报告期和路线的材料总投入、内部产品产出、分类废物、回收量及库存变化进行核对。 |
+| `accepted_unit_mass` | 参考产品 | 质量 | kg | M = 同一配置的一个完整单元的验收净质量；采用 cp_accepted_unit_mass 确定 M。 |
 
 ## 5. 系统边界
 
@@ -100,13 +105,15 @@ sync_with: pcr.en-US.md
 
 记录实际切割或成形成镜架的醋酸纤维素板材，不得以通用塑料板替代。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：醋酸纤维素板材
 - 流属性/单位：质量 / kg
 - 数量规则：该路线发出的醋酸纤维素板材实测总量，扣除有记录的同质退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_materials`
 - 来源：`ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -115,13 +122,15 @@ sync_with: pcr.en-US.md
 
 记录进入金属镜架零件的不锈钢，并保留合金牌号和半成品形态。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：不锈钢 `84c2403f-5062-5d68-8276-838384d32b89`
 - 流属性/单位：质量 / kg
 - 数量规则：发往已声明镜架路线的不锈钢实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_materials`
 - 来源：`ace-tate-eyewear-lca-2018`
@@ -130,13 +139,15 @@ sync_with: pcr.en-US.md
 
 仅对使用该聚合物的注塑或增材镜架路线记录聚碳酸酯颗粒。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：聚碳酸酯颗粒 `0c945ca0-edf2-41f3-ba9e-23af3e75c6d1`
 - 流属性/单位：质量 / kg
 - 数量规则：发往已声明镜架路线的聚碳酸酯颗粒实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_materials`
 - 来源：
@@ -145,13 +156,15 @@ sync_with: pcr.en-US.md
 
 记录镜架切割、模塑、机加工、连接、精加工及可归属辅助设备的计量电力。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：净热值 / MJ
 - 数量规则：分表电力，或按有记录机器时间和功率从核对后的总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_electricity`
 - 来源：`ace-tate-eyewear-lca-2018`
@@ -167,13 +180,15 @@ sync_with: pcr.en-US.md
 
 记录由一体化镜架制造转入最终装配的合格镜架，不得再次计算外购镜架。
 
+原始记录基准　每一体化镜架生产批次。
+
 - 选定流：眼镜、护目镜或类似品框架 `8b6b0bdd-aae1-44f1-a5f8-11a984c38cf1`
 - 流属性/单位：质量 / kg
 - 数量规则：转入最终装配的合格镜架实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一体化镜架生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_outputs`
 - 来源：`ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -184,13 +199,15 @@ sync_with: pcr.en-US.md
 
 记录离开过程并送往再利用、回收或处理的分类醋酸纤维素边角料和机加工屑。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：醋酸纤维素镜架边角料
 - 流属性/单位：质量 / kg
 - 数量规则：实测收到状态的湿重或干重，并声明状态和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_outputs`
 - 来源：`ace-tate-eyewear-lca-2018`; `vanni-eyewear-lca-2023`
@@ -199,13 +216,15 @@ sync_with: pcr.en-US.md
 
 记录跨界送往回收或处理的分类钢切屑和不合格金属镜架零件。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：工业后钢废料 `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - 流属性/单位：质量 / kg
 - 数量规则：离开过程的实测质量，并声明合金牌号和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_outputs`
 - 来源：`ace-tate-eyewear-lca-2018`
@@ -214,13 +233,15 @@ sync_with: pcr.en-US.md
 
 记录分类聚碳酸酯浇口料、边角料和不合格模塑件；排除同一实测批次内部重新造粒并返回的材料。
 
+原始记录基准　每 kg 转入最终装配的实测镜架产出。
+
 - 选定流：聚碳酸酯镜架边角料
 - 流属性/单位：质量 / kg
 - 数量规则：从过程跨界进入回收或处理的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 转入最终装配的实测镜架产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_frame_outputs`
 - 来源：
@@ -237,13 +258,15 @@ sync_with: pcr.en-US.md
 
 仅对已声明玻璃镜片路线记录光学玻璃毛坯。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：光学玻璃毛坯 `a68c2948-174f-4e17-a3ee-f2b289d50d18`
 - 流属性/单位：质量 / kg
 - 数量规则：进入车削成形、研磨、抛光或磨边的毛坯实测总质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_materials`
 - 来源：`ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -252,13 +275,15 @@ sync_with: pcr.en-US.md
 
 仅当镜片在前景边界内由该聚合物模塑时记录聚碳酸酯颗粒。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：聚碳酸酯颗粒 `0c945ca0-edf2-41f3-ba9e-23af3e75c6d1`
 - 流属性/单位：质量 / kg
 - 数量规则：发往镜片模塑的实测颗粒量，扣除有记录的同质退库量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_materials`
 - 来源：
@@ -267,13 +292,15 @@ sync_with: pcr.en-US.md
 
 记录玻璃镜片抛光消耗的氧化铈，并声明纯度和浆料配制方式。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：氧化铈 `b23ee368-01e2-4fcd-8e8f-e8115ee04555`
 - 流属性/单位：质量 / kg
 - 数量规则：报告期采购量加期初库存，减期末库存、回收量和实测废物量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lens_materials`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -282,13 +309,15 @@ sync_with: pcr.en-US.md
 
 记录进入镜片或最终清洗的异丙醇，分别保留水溶液浓度和回收溶剂。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：异丙醇 `a4a75541-e156-4e30-947c-ba067a682afd`
 - 流属性/单位：质量 / kg
 - 数量规则：按实测溶液质量和浓度计算外购或配制清洗液中的纯异丙醇质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lens_materials`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -297,13 +326,15 @@ sync_with: pcr.en-US.md
 
 记录用于研磨、抛光、脱模、漂洗或清洗的工艺用水；内部循环水不得再次作为外部投入计算。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：工艺用水 `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - 流属性/单位：质量 / kg
 - 数量规则：跨越场址或过程边界的计量补充水质量；体积按实测或已声明密度换算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_water`
 - 来源：`ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -312,13 +343,15 @@ sync_with: pcr.en-US.md
 
 记录可归属于模塑、车削成形、研磨、抛光、镀膜、磨边、清洗和检验的计量电力。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：电力 `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - 流属性/单位：净热值 / MJ
 - 数量规则：分表电力，或按有记录设备时间和负荷从核对后总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_electricity`
 - 来源：`ace-tate-eyewear-lca-2018`; `zeiss-spectacle-lens-manufacturing`
@@ -336,13 +369,15 @@ sync_with: pcr.en-US.md
 
 记录通过适用光学及表面质量检验并转入最终装配的镜片。
 
+原始记录基准　每一体化镜片生产批次。
+
 - 选定流：成品眼镜片
 - 流属性/单位：质量 / kg
 - 数量规则：合格镜片实测质量，并保留镜片数量、材料和光学订单
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一体化镜片生产批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_outputs`
 - 来源：`zeiss-spectacle-lens-manufacturing`; `iso-21987-2017`
@@ -353,13 +388,15 @@ sync_with: pcr.en-US.md
 
 记录跨界处理的分类聚碳酸酯磨屑或不合格镜片；与玻璃固体及废水分别记录。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：聚碳酸酯镜片磨削废料
 - 流属性/单位：质量 / kg
 - 数量规则：实测收到状态的质量，并声明含水率、清洗污染和处理去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_outputs`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -368,13 +405,15 @@ sync_with: pcr.en-US.md
 
 记录离开玻璃镜片路线的分类玻璃磨削固体、不合格毛坯和不合格镜片。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：玻璃生产废料 `9e75655e-039d-421e-abec-bbe625491bc6`
 - 流属性/单位：质量 / kg
 - 数量规则：离开过程的实测收到状态质量，并声明湿干状态和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：路线特定（`route_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_lens_outputs`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -383,13 +422,15 @@ sync_with: pcr.en-US.md
 
 记录离开场址或过程的镜片研磨和抛光废水；保留水、悬浮固体和处理去向，不得与单独固体行重复计算。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：镜片磨削废水
 - 流属性/单位：质量 / kg
 - 数量规则：实测排放湿质量，并按代表性取样计算和披露干固体含量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_lens_outputs`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -400,13 +441,15 @@ sync_with: pcr.en-US.md
 
 仅记录实测通风排放或完整溶剂平衡所证实的、向未指定空气区室直接排放的异丙醇。
 
+原始记录基准　每 kg 合格成品镜片实测产出。
+
 - 选定流：异丙醇 `fe0acd60-3ddc-11dd-a843-0050c2490048`
 - 流属性/单位：质量 / kg
 - 数量规则：优先实测排放；否则以纯异丙醇投入扣除回收、废水、固体废物、产品残留和库存增加后计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格成品镜片实测产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每个参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_release`
 - 来源：`zeiss-spectacle-lens-manufacturing`
@@ -426,7 +469,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配批次消耗的合格镜架实测质量，并保留数量和内购/外购状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -441,7 +484,7 @@ sync_with: pcr.en-US.md
 - 数量规则：装配批次消耗的合格镜片实测质量，并保留数量和内购/外购状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_materials`
@@ -456,7 +499,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表电力，或按有记录机器时间和负荷从核对后的总表分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_electricity`
@@ -471,7 +514,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每个包装组件实测质量乘以每可销售单位的可归属数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_materials`
@@ -486,7 +529,7 @@ sync_with: pcr.en-US.md
 - 数量规则：每个低密度聚乙烯包装组件实测质量乘以每可销售单位数量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：根据采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_materials`
@@ -504,12 +547,14 @@ sync_with: pcr.en-US.md
 
 记录不含可拆卸附件和包装、已通过适用检验的完整可销售眼镜产品；这是定量参考产品。
 
+产出计量　一个合格可销售单位的实测不含包装质量，并核对合格单位总数。
+
 - 选定流：眼镜、护目镜及类似品矫正视力、保护眼睛或其他用途的眼镜 `0e324723-d349-47ea-9c61-c324c8e11d9a`
 - 流属性/单位：质量 / kg
-- 数量规则：一个合格可销售单位的实测不含包装质量，并核对合格单位总数
+- 数量规则：M kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：一个合格可销售眼镜单位
+- 归一化基准：每个参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_product`
@@ -534,18 +579,19 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_frame_materials` | `integrated_frame_manufacturing` | 镜架材料投入 | 采购、库存、领料和退料记录 | 材料；牌号；总领料；退库；再生含量；供应商；批次 | 核对 BOM、仓储和生产记录 | kg | 每批并每月核对 | 代表性连续 12 个月或已声明生产期 | 各镜架制造场址和路线 | 汇总进入路线的材料净量并按合格镜架产出归一化 | 发票、称重单、BOM 版本、库存核对 |
-| `cp_frame_electricity` | `integrated_frame_manufacturing` | 镜架电力 | 电表和机器记录 | 表读数；机器时间；实测或额定负荷；产出质量 | 优先分表，否则将设备计算与场址总表核对 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各镜架制造场址 | kWh 换算 MJ 后除以合格镜架产出 | 校准电表、核对、停机日志 |
-| `cp_frame_outputs` | `integrated_frame_manufacturing` | 镜架产品和分类废物 | 生产和废物记录 | 合格镜架质量；废物质量；材料；水分；去向；内部返回 | 称量合格转出物和各分类废物流 | kg | 每批 | 与镜架投入同期 | 各镜架制造场址和路线 | 按原子材料和去向汇总；外运废物排除同批内部返回 | 校准秤、废物转移单、质量平衡 |
-| `cp_lens_materials` | `integrated_lens_manufacturing` | 镜片材料和清洗化学品 | 采购、库存、领料、浓度及回收记录 | 物质；等级；溶液质量；浓度；期初期末库存；回收；批次 | 核对领料记录和浓度证明 | kg | 每批并每月核对 | 代表性连续 12 个月或已声明生产期 | 各镜片制造场址和路线 | 计算纯物质质量并按合格镜片产出归一化 | 发票、证明、库存记录、配制单 |
-| `cp_lens_water` | `integrated_lens_manufacturing` | 工艺水投入 | 水表或罐体记录 | 补充水；循环；排放；批次产出 | 在过程边界计量补充水 | kg 或 m3 | 连续或每批 | 代表性连续 12 个月或已声明生产期 | 各镜片精加工场址 | 外部补充水仅计一次，体积按实测或声明密度换算 | 校准水表、罐体日志、水平衡 |
-| `cp_lens_electricity` | `integrated_lens_manufacturing` | 镜片电力 | 电表和设备记录 | 表读数；设备时间；负荷；路线；产出质量 | 优先分表，否则将设备计算与场址总表核对 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各镜片制造场址和路线 | kWh 换算 MJ 并按合格镜片产出归一化 | 校准电表、核对、设备日志 |
-| `cp_lens_outputs` | `integrated_lens_manufacturing` | 成品镜片、固体和废水 | 生产、废水和废物记录 | 镜片质量/数量；废品质量；废物身份；湿/干质量；含水率；排放质量；处理 | 称量镜片产出和固体；计量或称量废水；取样分析组成 | kg | 每批，定期代表性取样 | 与镜片投入同期 | 各镜片制造场址和路线 | 各聚合物、玻璃废物和废水分开并闭合湿干质量平衡 | 秤和仪表校准、实验室结果、转移单 |
-| `cp_solvent_release` | `integrated_lens_manufacturing` | 异丙醇向空气排放 | 排气测试或溶剂平衡 | 纯投入；回收；废水；固废；库存变化；排气浓度和流量 | 优先排气实测，否则完成经核对溶剂平衡 | kg | 测量期并每月平衡 | 代表性运行条件和连续 12 个月平衡 | 各使用溶剂场址 | 排放=投入−回收−废水−固废−产品残留−库存增加；结果不低于零并调查失衡 | 排气测试、浓度证明、回收和废物记录 |
-| `cp_assembly_materials` | `final_assembly_packaging` | 镜架和镜片投入 | BOM、领料和转移记录 | 镜架质量/数量；镜片质量/数量；材料；来源；内部/外购；型号 | 称量代表性组件并将数量与完工单位核对 | kg 和数量 | 每型号和批次 | 代表性连续 12 个月或已声明生产期 | 各装配场址 | 外购投入仅汇总一次；保留内部转移用于单元过程链接且不重复上游负荷 | BOM、称重、转移记录、供应商身份 |
-| `cp_assembly_electricity` | `final_assembly_packaging` | 装配电力 | 电表和设备记录 | 表读数；机器时间；负荷；合格单位数 | 优先分表，否则核对设备计算 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各装配场址 | kWh 换算 MJ 并按合格单位归一化 | 校准电表、核对、停机日志 |
-| `cp_packaging_materials` | `final_assembly_packaging` | 原子包装投入 | 包装规格和领料记录 | 材料；单件质量；领料件数；退库；包装单位数 | 称量各包装组件并核对领料数 | kg 和数量 | 每包装规格和批次 | 当前包装规格 | 各包装场址 | 单件质量乘可归属数量，聚合物和纸制品分开 | 规格、供应商声明、称重、领料核对 |
+| `cp_frame_materials` | `integrated_frame_manufacturing` | 镜架材料投入 | 采购、库存、领料和退料记录 | 材料；牌号；总领料；退库；再生含量；供应商；批次 | 核对 BOM、仓储和生产记录。汇总进入路线的材料净量并按合格镜架产出归一化 | kg | 每批并每月核对 | 代表性连续 12 个月或已声明生产期 | 各镜架制造场址和路线 | 每个参考流 | 发票、称重单、BOM 版本、库存核对 |
+| `cp_frame_electricity` | `integrated_frame_manufacturing` | 镜架电力 | 电表和机器记录 | 表读数；机器时间；实测或额定负荷；产出质量 | 优先分表，否则将设备计算与场址总表核对。kWh 换算 MJ 后除以合格镜架产出 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各镜架制造场址 | 每个参考流 | 校准电表、核对、停机日志 |
+| `cp_frame_outputs` | `integrated_frame_manufacturing` | 镜架产品和分类废物 | 生产和废物记录 | 合格镜架质量；废物质量；材料；水分；去向；内部返回 | 称量合格转出物和各分类废物流。按原子材料和去向汇总；外运废物排除同批内部返回 | kg | 每批 | 与镜架投入同期 | 各镜架制造场址和路线 | 每个参考流 | 校准秤、废物转移单、质量平衡 |
+| `cp_lens_materials` | `integrated_lens_manufacturing` | 镜片材料和清洗化学品 | 采购、库存、领料、浓度及回收记录 | 物质；等级；溶液质量；浓度；期初期末库存；回收；批次 | 核对领料记录和浓度证明。计算纯物质质量并按合格镜片产出归一化 | kg | 每批并每月核对 | 代表性连续 12 个月或已声明生产期 | 各镜片制造场址和路线 | 每个参考流 | 发票、证明、库存记录、配制单 |
+| `cp_lens_water` | `integrated_lens_manufacturing` | 工艺水投入 | 水表或罐体记录 | 补充水；循环；排放；批次产出 | 在过程边界计量补充水。外部补充水仅计一次，体积按实测或声明密度换算 | kg 或 m3 | 连续或每批 | 代表性连续 12 个月或已声明生产期 | 各镜片精加工场址 | 每个参考流 | 校准水表、罐体日志、水平衡 |
+| `cp_lens_electricity` | `integrated_lens_manufacturing` | 镜片电力 | 电表和设备记录 | 表读数；设备时间；负荷；路线；产出质量 | 优先分表，否则将设备计算与场址总表核对。kWh 换算 MJ 并按合格镜片产出归一化 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各镜片制造场址和路线 | 每个参考流 | 校准电表、核对、设备日志 |
+| `cp_lens_outputs` | `integrated_lens_manufacturing` | 成品镜片、固体和废水 | 生产、废水和废物记录 | 镜片质量/数量；废品质量；废物身份；湿/干质量；含水率；排放质量；处理 | 称量镜片产出和固体；计量或称量废水；取样分析组成。各聚合物、玻璃废物和废水分开并闭合湿干质量平衡 | kg | 每批，定期代表性取样 | 与镜片投入同期 | 各镜片制造场址和路线 | 每个参考流 | 秤和仪表校准、实验室结果、转移单 |
+| `cp_solvent_release` | `integrated_lens_manufacturing` | 异丙醇向空气排放 | 排气测试或溶剂平衡 | 纯投入；回收；废水；固废；库存变化；排气浓度和流量 | 优先排气实测，否则完成经核对溶剂平衡。排放=投入−回收−废水−固废−产品残留−库存增加；结果不低于零并调查失衡 | kg | 测量期并每月平衡 | 代表性运行条件和连续 12 个月平衡 | 各使用溶剂场址 | 每个参考流 | 排气测试、浓度证明、回收和废物记录 |
+| `cp_assembly_materials` | `final_assembly_packaging` | 镜架和镜片投入 | BOM、领料和转移记录 | 镜架质量/数量；镜片质量/数量；材料；来源；内部/外购；型号 | 称量代表性组件并将数量与完工单位核对。外购投入仅汇总一次；保留内部转移用于单元过程链接且不重复上游负荷 | kg 和数量 | 每型号和批次 | 代表性连续 12 个月或已声明生产期 | 各装配场址 | 每个参考流 | BOM、称重、转移记录、供应商身份 |
+| `cp_assembly_electricity` | `final_assembly_packaging` | 装配电力 | 电表和设备记录 | 表读数；机器时间；负荷；合格单位数 | 优先分表，否则核对设备计算。kWh 换算 MJ 并按合格单位归一化 | kWh 和 MJ | 连续或每班 | 代表性连续 12 个月或已声明生产期 | 各装配场址 | 每个参考流 | 校准电表、核对、停机日志 |
+| `cp_packaging_materials` | `final_assembly_packaging` | 原子包装投入 | 包装规格和领料记录 | 材料；单件质量；领料件数；退库；包装单位数 | 称量各包装组件并核对领料数。单件质量乘可归属数量，聚合物和纸制品分开 | kg 和数量 | 每包装规格和批次 | 当前包装规格 | 各包装场址 | 每个参考流 | 规格、供应商声明、称重、领料核对 |
 | `cp_finished_product` | `final_assembly_packaging` | 参考产品产出 | 检验和称重记录 | 合格单位数；件/副定义；产品质量；型号；镜片和镜架状态；废品 | 称量代表性样本或全部单位，并与检验数量核对 | kg 和数量 | 每批或统计合理抽样方案 | 代表性连续 12 个月或已声明生产期 | 各最终装配场址 | 计算加权平均产品质量和合格总产出，包装排除 | 校准秤、抽样方案、检验及合格记录 |
+| `cp_accepted_unit_mass` | `final_assembly_packaging` | 参考产品验收净质量 | 验收及称量记录 | 配置; 验收净质量; 批次; 验收数量; 称量依据 | 使用可追溯的称重记录核对同一配置的验收单元 | kg | 每种配置的验收批次 | 与产品放行同期 | 申报单元验收地点 | 每个验收单元净质量 | 称量凭证、验收记录与配置核对 |
 
 ### 计算规则
 
@@ -556,6 +602,8 @@ sync_with: pcr.en-US.md
 | `calc_neat_isopropanol` | 异丙醇投入 | 纯异丙醇质量 = 溶液质量 × 实测质量分数 | 溶液质量；浓度证明或实测 | kg 异丙醇 |  |
 | `calc_solvent_release` | 异丙醇向空气排放 | 排放 = 纯投入 − 回收溶剂 − 废水负荷 − 固废负荷 − 产品残留 − 库存增加；仅在各项完成核对后使用 | 已采集溶剂平衡字段 | 向空气排放 kg | `eu-pef-method-2021` |
 | `calc_process_mass_balance` | 一体化镜架和镜片路线 | 质量平衡残差 = 原子材料总投入 − 合格内部产出 − 外运原子废物 − 实测回收 − 库存增加 | 同期材料、产出、废物、回收和库存记录 | kg 残差及其占总投入比例 | `eu-pef-method-2021` |
+| `calc_accepted_unit` | 声明功能单位 | 按第 3 节声明的验收配置确定 M，部件范围和排除项须与同一单元一致。同期归属总量除以该配置的合格数量。若原值为同一成品每千克的强度，则改为乘一次 M。已按验收单元报告的数量不再折算。 | 验收合格数量；验收净质量；归属交换量 | 每功能单位的交换量 |  |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的同一配置的合格数量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 M kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

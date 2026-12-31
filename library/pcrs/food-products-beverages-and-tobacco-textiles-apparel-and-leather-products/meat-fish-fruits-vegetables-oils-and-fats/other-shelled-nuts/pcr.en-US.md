@@ -37,11 +37,11 @@ UNSD defines the subclass. Codex CXC 6-1972 supports the process and hygiene abs
 | How much | 1 kg net mass of shelled product, excluding packaging and non-product foreign matter. |
 | How well | Species, form, moisture basis, quality or grade, treatment state, origin, and lot are declared; product-specific legal or commercial requirements are met. |
 | How long or cycle | One declared production lot at dispatch; no consumer use duration is represented. |
-| reference_flow_link | reference_shelled_nut_product |
+| reference_flow_link | `reference_shelled_nut_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Almond `05bb565f-a834-4543-8d65-dd4029d5deea` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -100,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record the lot entering foreground control. The selected flow must describe the actual species and in-shell or shelled state; the Almond UUID is not used for non-almond inputs.
 
+Source basis — per lot and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific received nut material; UUID required when a verified Tiangong flow exists
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured net mass accepted at receipt, with moisture basis recorded
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per lot and per 1 kg reference product after calculation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_identity_mass`
@@ -123,12 +125,14 @@ Record the lot entering foreground control. The selected flow must describe the 
 
 Record the mass released to processing after identity and acceptance checks.
 
+Source basis — per lot and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific accepted nut material
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured accepted mass from the same receipt lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per lot and per 1 kg reference product after calculation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_identity_mass`
@@ -140,12 +144,14 @@ Record the mass released to processing after identity and acceptance checks.
 
 Record rejected, contaminated, infested, mould-affected, foreign, or otherwise unfit material and its actual destination.
 
+Source basis — per lot and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific rejected nut material
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured reject mass by disposition category
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per lot and per 1 kg reference product after calculation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_disposition`
@@ -163,13 +169,15 @@ Record rejected, contaminated, infested, mould-affected, foreign, or otherwise u
 
 Record only when shelling is performed in the foreground facility.
 
+Source basis — per shelling batch and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific accepted in-shell nut
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass charged to shelling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per shelling batch and per 1 kg reference product after calculation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_identity_mass`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -178,13 +186,15 @@ Record only when shelling is performed in the foreground facility.
 
 Record metered or allocated electricity and fuel used by shelling, separation, aspiration, and conveying equipment.
 
+Source basis — per kg shelled kernel intermediate.
+
 - Selected flow: Product-specific purchased electricity and fuel flows
 - Flow property / unit: Energy / native meter or invoice unit and kWh or MJ after documented conversion
 - Amount rule: measured use or documented equipment-level allocation for the shelling batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg shelled kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `eu-recommendation-2021-2279-pef`
@@ -193,13 +203,15 @@ Record metered or allocated electricity and fuel used by shelling, separation, a
 
 Record water only when washing, wet shelling, or cleaning crosses the process boundary.
 
+Source basis — per kg shelled kernel intermediate.
+
 - Selected flow: Product-specific water supply flow
 - Flow property / unit: recorded mass or volume / kg or m3
 - Amount rule: measured water supplied to the shelling batch; mark not applicable for dry routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg shelled kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -216,13 +228,15 @@ Record water only when washing, wet shelling, or cleaning crosses the process bo
 
 Record the edible kernel mass leaving shelling before final grading.
 
+Source basis — per shelling batch.
+
 - Selected flow: Product-specific shelled kernel intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured kernel mass on the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per shelling batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_disposition`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -231,13 +245,15 @@ Record the edible kernel mass leaving shelling before final grading.
 
 Record this row only when the material has a documented customer or internal productive use and is treated as a co-product rather than waste.
 
+Source basis — per shelling batch and per 1 kg reference product after allocation.
+
 - Selected flow: Product-specific shell, hull, or downgraded-material co-product
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass transferred as co-product by documented destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per shelling batch and per 1 kg reference product after allocation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_disposition`
 - Sources: `eu-recommendation-2021-2279-pef`
@@ -248,13 +264,15 @@ Record this row only when the material has a documented customer or internal pro
 
 Record only material managed as waste; do not duplicate mass already reported as a co-product.
 
+Source basis — per shelling batch and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific shell, hull, fines, and reject waste
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured waste mass by treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per shelling batch and per 1 kg reference product after calculation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_disposition`
 - Sources: `eu-recommendation-2021-2279-pef`
@@ -263,13 +281,15 @@ Record only material managed as waste; do not duplicate mass already reported as
 
 Record wastewater when wet operations are used, including the destination and treatment route.
 
+Source basis — per kg shelled kernel intermediate.
+
 - Selected flow: Product-specific wastewater to treatment
 - Flow property / unit: recorded mass or volume / kg or m3
 - Amount rule: measured discharge or calculated water balance for the shelling batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg shelled kernel intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -286,13 +306,15 @@ Record wastewater when wet operations are used, including the destination and tr
 
 Record the product-specific lot entering cleaning, inspection, conditioning, and grading.
 
+Source basis — per conditioning and grading batch.
+
 - Selected flow: Product-specific shelled kernel intermediate
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured kernel mass entering the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning and grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_lot_identity_mass`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -301,13 +323,15 @@ Record the product-specific lot entering cleaning, inspection, conditioning, and
 
 Record electricity and fuel for cleaning, conveying, drying, aspiration, optical or manual sorting, grading, and any declared food-safety treatment.
 
+Source basis — per kg graded shelled nuts.
+
 - Selected flow: Product-specific purchased electricity and fuel flows
 - Flow property / unit: Energy / native meter or invoice unit and kWh or MJ after documented conversion
 - Amount rule: measured use or documented equipment-level allocation for the batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg graded shelled nuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `codex-cxc-6-1972-tree-nuts`; `eu-recommendation-2021-2279-pef`
@@ -316,13 +340,15 @@ Record electricity and fuel for cleaning, conveying, drying, aspiration, optical
 
 Record water and process aids when used for washing, blanching, sanitation, or another declared operation; identify each material separately in the produced dataset.
 
+Source basis — per kg graded shelled nuts.
+
 - Selected flow: Product-specific water and process-aid flows
 - Flow property / unit: applicable recorded property / native purchase or meter unit
 - Amount rule: measured issued or metered quantity by material and batch; mark not applicable for dry routes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg graded shelled nuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -339,13 +365,15 @@ Record water and process aids when used for washing, blanching, sanitation, or a
 
 Record the product mass meeting the declared species-specific and buyer or regulatory specification.
 
+Source basis — per conditioning and grading batch.
+
 - Selected flow: Product-specific graded shelled nut; use Almond `05bb565f-a834-4543-8d65-dd4029d5deea` only for the confirmed almond representative
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured compliant product mass at the declared moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per conditioning and grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_and_product_release`
 - Sources: `unsd-cpc-3-0-explanatory-notes-2025`; `unece-ddp-06-almond-kernels-2024`
@@ -356,13 +384,15 @@ Record the product mass meeting the declared species-specific and buyer or regul
 
 Record foreign matter, defective kernels, dust collections, and other removed material separately by destination; reclassify saleable downgraded product as a co-product and apply section 7.
 
+Source basis — per conditioning and grading batch and per 1 kg reference product after calculation.
+
 - Selected flow: Product-specific conditioning and grading reject
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured mass by reject type and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per conditioning and grading batch and per 1 kg reference product after calculation
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_outputs_disposition`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -371,13 +401,15 @@ Record foreign matter, defective kernels, dust collections, and other removed ma
 
 Record wastewater from washing, blanching, or sanitation when it crosses the foreground boundary.
 
+Source basis — per kg graded shelled nuts.
+
 - Selected flow: Product-specific wastewater to treatment
 - Flow property / unit: recorded mass or volume / kg or m3
 - Amount rule: measured discharge or calculated water balance by batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg graded shelled nuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `codex-cxc-6-1972-tree-nuts`
@@ -388,13 +420,15 @@ Record wastewater from washing, blanching, or sanitation when it crosses the for
 
 Record direct elementary flows only when emitted from foreground equipment; select verified elementary-flow UUIDs during dataset construction.
 
+Source basis — per kg graded shelled nuts.
+
 - Selected flow: Product- and technology-specific direct elementary flows; UUID required before publication of the dataset
 - Flow property / unit: applicable flow property / measured or calculated unit
 - Amount rule: measured emissions or calculation from collected fuel, refrigerant, or abatement records using a cited factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg graded shelled nuts
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_resources_operations`
 - Sources: `eu-recommendation-2021-2279-pef`
@@ -409,12 +443,14 @@ Record direct elementary flows only when emitted from foreground equipment; sele
 
 Record the released product lot transferred to packing.
 
+Source basis — per packing lot.
+
 - Selected flow: Product-specific graded shelled nut; use Almond `05bb565f-a834-4543-8d65-dd4029d5deea` only for the confirmed almond representative
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured product mass entering packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_quality_and_product_release`
@@ -429,7 +465,7 @@ Record each packaging material, component, and reusable transport item separatel
 - Amount rule: measured material issued to the lot minus documented reusable or returned quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -439,12 +475,14 @@ Record each packaging material, component, and reusable transport item separatel
 
 Record packing-line energy and energy for the actual controlled storage period, including documented allocation of shared meters.
 
+Source basis — per 1 kg net reference product.
+
 - Selected flow: Product-specific purchased electricity and fuel flows
 - Flow property / unit: Energy / native meter or invoice unit and kWh or MJ after documented conversion
 - Amount rule: measured use or documented allocation over the lot's packing and storage period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -462,12 +500,14 @@ Record packing-line energy and energy for the actual controlled storage period, 
 
 This is the quantitative reference. The Almond UUID is valid only for the confirmed almond representative; every non-almond product requires a verified product-specific flow or manual review.
 
+Output measurement — 1 kg net dispatched product after tare subtraction, normalized from foreground release records.
+
 - Selected flow: Almond `05bb565f-a834-4543-8d65-dd4029d5deea` for the almond representative only; otherwise verified product-specific flow
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net dispatched product after tare subtraction, normalized from foreground release records
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_storage`
@@ -484,7 +524,7 @@ Record packaging offcuts, damaged containers, spilled product, and product downg
 - Amount rule: measured loss mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_storage`
@@ -496,12 +536,14 @@ Record packaging offcuts, damaged containers, spilled product, and product downg
 
 Record only when refrigerated storage equipment under foreground control leaks refrigerant during the reporting period.
 
+Source basis — per 1 kg net reference product and actual storage duration.
+
 - Selected flow: Refrigerant-specific elementary flow; UUID required before publication of the dataset
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: calculated lot share from measured recharge and recovery records, excluding documented transfers
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net reference product and actual storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packing_storage`
@@ -522,11 +564,11 @@ Record only when refrigerated storage equipment under foreground control leaks r
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_lot_identity_mass` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | received, accepted, and transferred nut material | receiving ticket, scale record, lot genealogy record | lot_id; supplier; common_name; scientific_name; origin; crop_year; receipt_state; treatment_state; gross_mass; tare_mass; net_mass; moisture_value; moisture_method; product_flow_uuid_decision | calibrated scales plus identity and traceability review | kg; percent moisture | every lot and transfer | declared reporting period | each reporting facility and line | retain lot-level records; aggregate only after reconciling transfers and moisture bases | calibration record; signed receiving record; supplier specification; flow-identity review decision |
-| `cp_mass_outputs_disposition` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | products, co-products, rejects, shells, hulls, fines, and wastewater | scale ticket, bin count with item mass, waste manifest, transfer record | lot_id; output_type; mass_or_volume; moisture_basis; destination; product_or_waste_status; customer_or_treatment | weigh each stream or use documented container count conversion; meter wastewater when applicable | kg; m3 | every batch or removal event | same period as product output | each reporting facility and process | sum by process, output status, and destination; prevent duplicate product/waste classification | scale calibration; destination receipt; waste manifest; conversion record |
-| `cp_resources_operations` | `shelling_separation`; `kernel_conditioning_grading` | electricity, fuel, water, process aids, wastewater, and direct emissions | meter, invoice, fuel issue, chemical issue, maintenance and abatement log | timestamp; meter_id; opening_reading; closing_reading; fuel_or_material; quantity; unit; process; allocation_driver; production_lot; emission_factor_source | direct submetering preferred; otherwise documented allocation from shared records | native unit; kWh; MJ; kg; m3 | each batch or at the shortest available meter interval | same period as covered production | each reporting facility and relevant equipment | subtract documented non-production use; allocate shared records using the declared driver; normalize after lot mass reconciliation | meter calibration; invoices; issue logs; factor reference; allocation worksheet |
-| `cp_quality_and_product_release` | `kernel_conditioning_grading`; `packing_storage` | graded and released shelled product | laboratory result, inspection sheet, release certificate | lot_id; common_name; scientific_name; form; treatment_state; moisture_value; moisture_method; defects; grade_or_specification; origin; crop_year; release_mass; standard_claim | product-specific sampling and recognized test or inspection method | kg; percent; declared defect unit | every released lot | same period as production | each product and facility | no cross-species averaging; retain result with the released lot | laboratory accreditation or method; inspector record; applicable standard and scope decision |
-| `cp_packing_storage` | `packing_storage` | packaging, packed product, storage energy, losses, and refrigerant | packaging issue, packing line record, warehouse log, meter, refrigerant service record | lot_id; package_component; material; issued_quantity; returned_quantity; packed_gross_mass; tare_mass; storage_start; storage_end; storage_condition; energy; refrigerant_recharge; refrigerant_recovery; loss_destination | measured issue and mass records linked to warehouse and maintenance logs | kg; count; kWh; MJ; day | every packing lot and storage period | same period as dispatch output | each reporting facility and storage system | calculate net dispatched mass; aggregate storage loads over actual lot residence time; reconcile refrigerant recharge and recovery | package specification; scale and meter calibration; warehouse log; service invoice |
+| `cp_lot_identity_mass` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | received, accepted, and transferred nut material | receiving ticket, scale record, lot genealogy record | lot_id; supplier; common_name; scientific_name; origin; crop_year; receipt_state; treatment_state; gross_mass; tare_mass; net_mass; moisture_value; moisture_method; product_flow_uuid_decision | calibrated scales plus identity and traceability review. retain lot-level records; aggregate only after reconciling transfers and moisture bases | kg; percent moisture | every lot and transfer | declared reporting period | each reporting facility and line | per 1 kg reference flow | calibration record; signed receiving record; supplier specification; flow-identity review decision |
+| `cp_mass_outputs_disposition` | `lot_receipt`; `shelling_separation`; `kernel_conditioning_grading` | products, co-products, rejects, shells, hulls, fines, and wastewater | scale ticket, bin count with item mass, waste manifest, transfer record | lot_id; output_type; mass_or_volume; moisture_basis; destination; product_or_waste_status; customer_or_treatment | weigh each stream or use documented container count conversion; meter wastewater when applicable. sum by process, output status, and destination; prevent duplicate product/waste classification | kg; m3 | every batch or removal event | same period as product output | each reporting facility and process | per 1 kg reference flow | scale calibration; destination receipt; waste manifest; conversion record |
+| `cp_resources_operations` | `shelling_separation`; `kernel_conditioning_grading` | electricity, fuel, water, process aids, wastewater, and direct emissions | meter, invoice, fuel issue, chemical issue, maintenance and abatement log | timestamp; meter_id; opening_reading; closing_reading; fuel_or_material; quantity; unit; process; allocation_driver; production_lot; emission_factor_source | direct submetering preferred; otherwise documented allocation from shared records. subtract documented non-production use; allocate shared records using the declared driver; normalize after lot mass reconciliation | native unit; kWh; MJ; kg; m3 | each batch or at the shortest available meter interval | same period as covered production | each reporting facility and relevant equipment | per 1 kg reference flow | meter calibration; invoices; issue logs; factor reference; allocation worksheet |
+| `cp_quality_and_product_release` | `kernel_conditioning_grading`; `packing_storage` | graded and released shelled product | laboratory result, inspection sheet, release certificate | lot_id; common_name; scientific_name; form; treatment_state; moisture_value; moisture_method; defects; grade_or_specification; origin; crop_year; release_mass; standard_claim | product-specific sampling and recognized test or inspection method. no cross-species averaging; retain result with the released lot | kg; percent; declared defect unit | every released lot | same period as production | each product and facility | per 1 kg reference flow | laboratory accreditation or method; inspector record; applicable standard and scope decision |
+| `cp_packing_storage` | `packing_storage` | packaging, packed product, storage energy, losses, and refrigerant | packaging issue, packing line record, warehouse log, meter, refrigerant service record | lot_id; package_component; material; issued_quantity; returned_quantity; packed_gross_mass; tare_mass; storage_start; storage_end; storage_condition; energy; refrigerant_recharge; refrigerant_recovery; loss_destination | measured issue and mass records linked to warehouse and maintenance logs. calculate net dispatched mass; aggregate storage loads over actual lot residence time; reconcile refrigerant recharge and recovery | kg; count; kWh; MJ; day | every packing lot and storage period | same period as dispatch output | each reporting facility and storage system | per 1 kg reference flow | package specification; scale and meter calibration; warehouse log; service invoice |
 
 ### Calculation Rules
 
@@ -537,6 +579,7 @@ Record only when refrigerated storage equipment under foreground control leaks r
 | `calc_mass_balance` | each foreground process and full foreground route | mass-balance difference = aligned-basis input mass - sum of product, co-product, waste, measured emission, and documented inventory-change masses; investigate and disclose the difference without applying an invented tolerance | all input and output masses; inventory change; moisture conversions | reconciled mass balance and disclosed residual |  |
 | `calc_resource_intensity` | energy, water, process aids, and packaging | resource intensity = reconciled resource quantity / applicable process output or net reference product mass, using documented unit conversion | meter, invoice, issue, and output records | resource use per declared basis | `eu-recommendation-2021-2279-pef` |
 | `calc_allocation_factors` | multifunctional process | apply `alloc_avoid`, then `alloc_physical`, then `alloc_economic`; factors for included co-products must sum to the complete allocated share and be retained with source data | subdivision evidence; physical driver; or price and market records | documented allocation factors and allocated inventory | `eu-recommendation-2021-2279-pef` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ Excluded products are sweetened cocoa powder, cocoa beans, cocoa liquor/paste, c
 | How much | 1 kg net edible product, excluding packaging mass |
 | How well | Product subtype, formulation class, cocoa-content declaration, ingredient and allergen profile, physical form, filling or inclusions, quality specification, and packaging configuration are declared |
 | How long or cycle | One released production batch at factory gate; no use duration is assigned |
-| reference_flow_link | 1 kg of the category-defining Chocolate product flow, with the required product qualifiers declared |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net edible product |
+| Reference amount | 1 |
 | Reference product flow | Chocolate `4c4a6e1b-a4a8-4d16-ac36-1e5492e752a3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Excluded products are sweetened cocoa powder, cocoa beans, cocoa liquor/paste, c
 | Required qualifiers | product subtype; formulation class; total cocoa solids or applicable cocoa-content declaration; dairy status; filling or inclusion type; physical form; net edible mass; packaging configuration; starting cocoa-material condition; production geography; reference year; factory gate |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1 kg of the category-defining Chocolate product flow, with the required product qualifiers declared
+
+Quantity basis — 1 kg net edible product
 
 ## 4. Measurement and Unit Rules
 
@@ -107,7 +111,7 @@ Record dried cocoa beans only when bean cleaning, roasting, winnowing, milling, 
 - Amount rule: measured as-received cocoa bean mass attributable to the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoa_bean_inputs`
@@ -134,7 +138,7 @@ Record cocoa liquor, cocoa butter, cocoa powder, or other cocoa intermediates se
 - Amount rule: measured transfer mass by cocoa intermediate type
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cocoa_intermediate_outputs`
@@ -151,7 +155,7 @@ Record each residue route separately; internal reuse is an internal transfer and
 - Amount rule: measured residue mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -172,7 +176,7 @@ Record each purchased or internally transferred cocoa liquor, cocoa butter, coco
 - Amount rule: measured batch issue mass by ingredient and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_inputs`
@@ -195,7 +199,7 @@ Record ingredient masses separately by material identity; retain concentration o
 - Amount rule: measured batch issue mass by ingredient and lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_inputs`
@@ -222,7 +226,7 @@ Record the reconciled mass of formulated mix transferred to the refining/conchin
 - Amount rule: measured transfer mass or calculated ingredient sum adjusted for measured losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_formulation_inputs`
@@ -243,7 +247,7 @@ Record the mass transferred from formulation without creating a second upstream 
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfers`
@@ -262,7 +266,7 @@ Record the mass leaving the declared refining/conching sequence. Bianchi et al. 
 - Amount rule: measured transfer mass after refining/conching
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfers`
@@ -287,7 +291,7 @@ Record only material that leaves the foreground system as waste or a separately 
 - Amount rule: measured off-spec mass by disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -316,7 +320,7 @@ Record internal refined chocolate transfer and any separately purchased or produ
 - Amount rule: measured transfer or batch issue mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_transfers`
@@ -335,7 +339,7 @@ Record the conforming product after tempering, forming, filling or coating, and 
 - Amount rule: measured conforming unpacked product mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_product_mass`
@@ -356,7 +360,7 @@ Record each wrapper, film, foil, paper, board, tray, carton, label, adhesive, an
 - Amount rule: measured or purchase-and-stock-reconciled packaging consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_materials`
@@ -378,12 +382,14 @@ Record each wrapper, film, foil, paper, board, tray, carton, label, adhesive, an
 
 The edible portion is the quantitative reference; packaging is connected separately and is not included in the 1 kg reference amount.
 
+Output measurement — 1 kg measured net edible product after release reconciliation.
+
 - Selected flow: Chocolate `4c4a6e1b-a4a8-4d16-ac36-1e5492e752a3`
 - Flow property / unit: Mass / kg
-- Amount rule: 1 kg measured net edible product after release reconciliation
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -399,7 +405,7 @@ Record packaging scrap by material and actual treatment or recovery destination.
 - Amount rule: measured packaging scrap mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -428,7 +434,7 @@ Use process submetering where available; otherwise allocate a complete site elec
 - Amount rule: metered electricity attributable to the foreground production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
@@ -451,7 +457,7 @@ Record purchased heat and each direct fuel separately; do not double count fuel 
 - Amount rule: metered purchased heat or reconciled fuel consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_site_utilities`
@@ -474,7 +480,7 @@ Record cooling electricity or purchased cooling service and state whether it is 
 - Amount rule: submetered or engineering-allocated cooling energy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_site_utilities`
@@ -497,7 +503,7 @@ Record water by source and purpose; dry cleaning with zero water must be explici
 - Amount rule: metered or reconciled water use attributable to foreground production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_wastewater`
@@ -524,7 +530,7 @@ Record wastewater quantity, treatment destination, and relevant monitored charac
 - Amount rule: metered or water-balance-derived wastewater quantity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_wastewater`
@@ -549,7 +555,7 @@ Record measured or calculated direct emissions from combustion, roasting, dust c
 - Amount rule: measured concentration and flow, mass-balance loss, or fuel-factor calculation by source
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net edible reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -575,20 +581,22 @@ Record measured or calculated direct emissions from combustion, roasting, dust c
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_cocoa_bean_inputs` | cocoa_bean_processing | dried cocoa beans | receiving and batch issue records | lot id; supplier; origin; mass; moisture; receiving date; batch id | calibrated scale or weighbridge reconciled to inventory | kg | per lot and batch | representative production period, normally at least 12 consecutive months | all lines receiving beans for covered products | sum attributable bean mass and normalize to released net product | scale calibration; lot traceability; inventory reconciliation |
-| `cp_cocoa_intermediate_outputs` | cocoa_bean_processing | cocoa liquor, butter, powder, and residues | transfer and yield records | batch id; intermediate identity; input mass; output mass; moisture or solids; destination | calibrated scale plus batch mass balance | kg | per batch | same period as reference product | all on-site bean-processing lines | sum outputs by identity and reconcile to bean input and residues | scale calibration; batch yield report; reconciliation |
-| `cp_formulation_inputs` | ingredient_formulation | cocoa and non-cocoa formulation inputs | recipe, batch issue, and inventory records | product code; batch id; ingredient id; lot id; issued mass; return mass; moisture or concentration | calibrated dosing system and inventory reconciliation | kg | per batch | same period as reference product | all formulation lines for covered products | net issued mass by ingredient divided by released net product | recipe version; dosing calibration; lot and stock reconciliation |
-| `cp_process_transfers` | refining_conching | internal formulated and refined chocolate transfers | batch transfer records | batch id; source process; destination process; material identity; gross mass; tare; timestamp | calibrated vessel, load-cell, or mass-balance transfer record | kg | per transfer or batch | same period as reference product | all covered refining, conching, and finishing lines | reconcile incoming and outgoing transfers without adding upstream burdens twice | equipment calibration; batch genealogy; transfer reconciliation |
-| `cp_finished_product_mass` | tempering_forming_finishing | conforming finished edible product | production and release records | product code; batch id; gross mass; packaging tare; net edible mass; rejects; release status | calibrated checkweigher or reconciled production scale | kg | per batch and packaging run | same period as reference product | all covered forming and finishing lines | sum released net edible mass; exclude packaging and unreleased rejects | scale calibration; release record; net-content reconciliation |
-| `cp_packaging_materials` | non_bulk_packaging | packaging consumption | bill of materials, issue, return, and stock records | packaging material id; composition; issued mass; returned mass; packaged units; scrap | measured issue/return or supplier mass verified by sampling | kg | per packaging run and monthly reconciliation | same period as reference product | all non-bulk packaging lines | net consumed packaging mass by material divided by released net product | bill-of-material revision; stock reconciliation; sample weighing |
-| `cp_waste_outputs` | non_bulk_packaging | food and packaging wastes | waste logs and transfer documents | waste type; source process; mass; date; destination; treatment route; rework status | calibrated waste scale and contractor records | kg | per collection and monthly reconciliation | same period as reference product | all foreground processes | sum only waste crossing the site boundary by type and route | scale calibration; transfer note; rework reconciliation |
-| `cp_site_utilities` | site_utilities_environmental_control | electricity, heat, fuels, and cooling | meters, invoices, fuel receipts, and production logs | meter id; opening and closing readings; fuel quantity; calorific value; production period; line operating hours | revenue meter, submeter, or reconciled engineering allocation | native meter unit, kWh, MJ, or kg | continuous or per invoice; aggregate monthly | representative production period, normally at least 12 consecutive months | complete site and all covered production lines | subtract excluded uses, allocate with disclosed driver, and reconcile to site total | meter calibration; invoices; allocation worksheet; site-total reconciliation |
-| `cp_water_wastewater` | site_utilities_environmental_control | water and wastewater | supply and discharge meters, water balance, and monitoring records | source; inflow; use area; discharge route; flow; pH; temperature; monitored pollutant loads | meters and documented water balance; accredited analysis where applicable | kg, m3, and substance-specific units | continuous or monthly flow; monitoring frequency appropriate to permit and source | same period as reference product | complete site water system | reconcile inflow, consumption, product incorporation, evaporation, and discharge | meter calibration; water-balance closure; laboratory reports |
-| `cp_direct_emissions` | site_utilities_environmental_control | direct emissions to air and water | stack, fugitive, refrigerant, wastewater, and fuel records | source id; substance; concentration; flow; operating time; fuel use; factor; refrigerant additions; compartment | direct monitoring or transparent calculation from collected activity data | kg substance and source-specific measurement units | by monitoring plan and per material event | same period as reference product | all foreground emission sources | concentration x flow x time or collected activity x documented factor, then normalize | calibration; laboratory report; factor citation; calculation worksheet |
+| `cp_cocoa_bean_inputs` | cocoa_bean_processing | dried cocoa beans | receiving and batch issue records | lot id; supplier; origin; mass; moisture; receiving date; batch id | calibrated scale or weighbridge reconciled to inventory. sum attributable bean mass and normalize to released net product | kg | per lot and batch | representative production period, normally at least 12 consecutive months | all lines receiving beans for covered products | per 1 kg reference flow | scale calibration; lot traceability; inventory reconciliation |
+| `cp_cocoa_intermediate_outputs` | cocoa_bean_processing | cocoa liquor, butter, powder, and residues | transfer and yield records | batch id; intermediate identity; input mass; output mass; moisture or solids; destination | calibrated scale plus batch mass balance. sum outputs by identity and reconcile to bean input and residues | kg | per batch | same period as reference product | all on-site bean-processing lines | per 1 kg reference flow | scale calibration; batch yield report; reconciliation |
+| `cp_formulation_inputs` | ingredient_formulation | cocoa and non-cocoa formulation inputs | recipe, batch issue, and inventory records | product code; batch id; ingredient id; lot id; issued mass; return mass; moisture or concentration | calibrated dosing system and inventory reconciliation. net issued mass by ingredient divided by released net product | kg | per batch | same period as reference product | all formulation lines for covered products | per 1 kg reference flow | recipe version; dosing calibration; lot and stock reconciliation |
+| `cp_process_transfers` | refining_conching | internal formulated and refined chocolate transfers | batch transfer records | batch id; source process; destination process; material identity; gross mass; tare; timestamp | calibrated vessel, load-cell, or mass-balance transfer record. reconcile incoming and outgoing transfers without adding upstream burdens twice | kg | per transfer or batch | same period as reference product | all covered refining, conching, and finishing lines | per 1 kg reference flow | equipment calibration; batch genealogy; transfer reconciliation |
+| `cp_finished_product_mass` | tempering_forming_finishing | conforming finished edible product | production and release records | product code; batch id; gross mass; packaging tare; net edible mass; rejects; release status | calibrated checkweigher or reconciled production scale. sum released net edible mass; exclude packaging and unreleased rejects | kg | per batch and packaging run | same period as reference product | all covered forming and finishing lines | per 1 kg reference flow | scale calibration; release record; net-content reconciliation |
+| `cp_packaging_materials` | non_bulk_packaging | packaging consumption | bill of materials, issue, return, and stock records | packaging material id; composition; issued mass; returned mass; packaged units; scrap | measured issue/return or supplier mass verified by sampling. net consumed packaging mass by material divided by released net product | kg | per packaging run and monthly reconciliation | same period as reference product | all non-bulk packaging lines | per 1 kg reference flow | bill-of-material revision; stock reconciliation; sample weighing |
+| `cp_waste_outputs` | non_bulk_packaging | food and packaging wastes | waste logs and transfer documents | waste type; source process; mass; date; destination; treatment route; rework status | calibrated waste scale and contractor records. sum only waste crossing the site boundary by type and route | kg | per collection and monthly reconciliation | same period as reference product | all foreground processes | per 1 kg reference flow | scale calibration; transfer note; rework reconciliation |
+| `cp_site_utilities` | site_utilities_environmental_control | electricity, heat, fuels, and cooling | meters, invoices, fuel receipts, and production logs | meter id; opening and closing readings; fuel quantity; calorific value; production period; line operating hours | revenue meter, submeter, or reconciled engineering allocation. subtract excluded uses, allocate with disclosed driver, and reconcile to site total | native meter unit, kWh, MJ, or kg | continuous or per invoice; aggregate monthly | representative production period, normally at least 12 consecutive months | complete site and all covered production lines | per 1 kg reference flow | meter calibration; invoices; allocation worksheet; site-total reconciliation |
+| `cp_water_wastewater` | site_utilities_environmental_control | water and wastewater | supply and discharge meters, water balance, and monitoring records | source; inflow; use area; discharge route; flow; pH; temperature; monitored pollutant loads | meters and documented water balance; accredited analysis where applicable. reconcile inflow, consumption, product incorporation, evaporation, and discharge | kg, m3, and substance-specific units | continuous or monthly flow; monitoring frequency appropriate to permit and source | same period as reference product | complete site water system | per 1 kg reference flow | meter calibration; water-balance closure; laboratory reports |
+| `cp_direct_emissions` | site_utilities_environmental_control | direct emissions to air and water | stack, fugitive, refrigerant, wastewater, and fuel records | source id; substance; concentration; flow; operating time; fuel use; factor; refrigerant additions; compartment | direct monitoring or transparent calculation from collected activity data. concentration x flow x time or collected activity x documented factor, then normalize | kg substance and source-specific measurement units | by monitoring plan and per material event | same period as reference product | all foreground emission sources | per 1 kg reference flow | calibration; laboratory report; factor citation; calculation worksheet |
 
 ### Calculation Rules
 

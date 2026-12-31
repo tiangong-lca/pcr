@@ -37,11 +37,11 @@ Coffee cultivation, primary processing of coffee cherries, manufacture of green 
 | How much | 1 kg net product, excluding transport packaging unless the study explicitly includes it in the reference product mass |
 | How well | Product form, coffee or substitute basis, dry-matter content, decaffeination status, recipe share for preparations, drying technology where relevant, and packaging state meet the declared specification |
 | How long or cycle | One completed production lot at factory gate; shelf life and beverage preparation are not represented by this mass reference flow |
-| reference_flow_link | One kilogram of net saleable output is the quantitative reference for all foreground inventory amounts |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Instant Coffee / 速溶咖啡 `16ecdc48-3ef5-40b0-8a5d-56b3794a2ba4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Coffee cultivation, primary processing of coffee cherries, manufacture of green 
 | Required qualifiers | product form: dried powder/granules, paste, liquid concentrate, roasted substitute, or preparation; coffee/chicory/substitute basis and recipe shares; coffee-based or substitute-based dry-matter content; decaffeinated status; extraction medium; drying technology when dried; net packaging state; geography; reference year |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, the product description, the reference-flow comment, or an equivalent data-package field. For any non-instant-coffee product, a product-specific Tiangong flow shall replace the representative flow before publication.
+
+Product and gate — One kilogram of net saleable output is the quantitative reference for all foreground inventory amounts
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record each principal ingredient separately by identity, origin, roasted/extract
 - Amount rule: Measured as-received lot mass consumed, net of documented returns to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -130,7 +132,7 @@ Record sugars, carriers, anti-caking agents, or other declared ingredients and p
 - Amount rule: Measured issue-to-production mass by ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
@@ -142,13 +144,15 @@ Record sugars, carriers, anti-caking agents, or other declared ingredients and p
 
 Record off-specification, spilled, and discarded ingredient mass by material and destination.
 
+Source basis — per kg prepared feed.
+
 - Selected flow: Organic food-processing waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected or discarded mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Range: Provisional material-loss QA guardrail
@@ -170,13 +174,15 @@ Record off-specification, spilled, and discarded ingredient mass by material and
 
 Prepared material transferred to extraction or formulation is calculated from opening stock, receipts, closing stock, returns, and measured losses.
 
+Source basis — per kg prepared feed.
+
 - Selected flow: Prepared coffee or substitute feed
 - Flow property / unit: Mass / kg
 - Amount rule: Calculated prepared feed transferred to the next foreground process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared feed
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_lot_records`
 
@@ -194,13 +200,15 @@ Prepared material transferred to extraction or formulation is calculated from op
 
 Record the prepared roasted coffee or substitute material entering extraction. Purchased extract bypasses this process and enters concentration or formulation.
 
+Source basis — per kg clarified extract liquor.
+
 - Selected flow: Prepared roasted coffee or substitute material
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or batch-weighed extraction feed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clarified extract liquor
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
 - Sources: `eu-coffee-extracts-directive-1999`
@@ -214,7 +222,7 @@ Separate water incorporated in extract from cleaning water where metering permit
 - Amount rule: Metered freshwater makeup plus other externally supplied water entering the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter_records`
@@ -236,7 +244,7 @@ Record electricity and thermal energy carriers separately. Steam crossing the pr
 - Amount rule: Metered or allocated utility consumption for extraction and clarification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter_records`
@@ -261,13 +269,15 @@ Record electricity and thermal energy carriers separately. Steam crossing the pr
 
 Record extract mass and dry-matter fraction at the transfer point to concentration or direct liquid-product finishing.
 
+Source basis — per kg clarified extract liquor.
+
 - Selected flow: Clarified coffee or substitute extract liquor
 - Flow property / unit: Mass / kg
 - Amount rule: Measured transfer mass with paired dry-matter test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg clarified extract liquor
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 
@@ -282,7 +292,7 @@ Record wet mass, dry matter, any recovered coffee oil or other co-product, and t
 - Amount rule: Measured wet mass leaving extraction, paired with representative dry-matter samples
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -304,7 +314,7 @@ Record wastewater volume or mass, relevant load indicators, and destination; do 
 - Amount rule: Metered discharge from extraction, cleaning, and clarification attributable to the product route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -329,13 +339,15 @@ Record wastewater volume or mass, relevant load indicators, and destination; do 
 
 Record the feed mass, dry matter, and whether aromas are recovered and returned.
 
+Source basis — per kg concentrated extract output.
+
 - Selected flow: Clarified or purchased coffee or substitute extract
 - Flow property / unit: Mass / kg
 - Amount rule: Measured feed transfer mass with dry-matter test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg concentrated extract output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 
@@ -348,7 +360,7 @@ Record electricity, steam, refrigeration, and vacuum-system utilities separately
 - Amount rule: Metered or engineering-allocated concentration utility consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter_records`
@@ -373,13 +385,15 @@ Record electricity, steam, refrigeration, and vacuum-system utilities separately
 
 Record product mass, product form, and dry matter at the concentration outlet. Recovered aroma returned to the same product is an internal flow and shall not be counted as an additional output.
 
+Source basis — per kg concentrated extract output.
+
 - Selected flow: Concentrated coffee or substitute extract
 - Flow property / unit: Mass / kg
 - Amount rule: Measured outlet mass with dry-matter test
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg concentrated extract output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 - Sources: `eu-coffee-extracts-directive-1999`
@@ -390,13 +404,15 @@ Record product mass, product form, and dry matter at the concentration outlet. R
 
 Record condensate reuse, discharge, or treatment separately so recovered water is not counted both as waste and avoided input.
 
+Source basis — per kg concentrated extract output.
+
 - Selected flow: Process condensate or wastewater
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or mass-balance-calculated water output by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg concentrated extract output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
 
@@ -412,13 +428,15 @@ Record condensate reuse, discharge, or treatment separately so recovered water i
 
 Declare spray drying, freeze drying, or another reviewed drying technology and record feed mass and dry matter.
 
+Source basis — per kg dried product output.
+
 - Selected flow: Concentrated coffee or substitute extract
 - Flow property / unit: Mass / kg
 - Amount rule: Measured concentrated feed to the dryer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg dried product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 
@@ -426,13 +444,15 @@ Declare spray drying, freeze drying, or another reviewed drying technology and r
 
 Record electricity, heat, refrigeration, compressed air, and inert gas separately by drying technology.
 
+Source basis — per 1 kg dried product output.
+
 - Selected flow: Purchased electricity and thermal-energy carriers
 - Flow property / unit: Energy / kWh or MJ
 - Amount rule: Metered or engineering-allocated utility consumption for drying and agglomeration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg dried product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_meter_records`
 - Range: Provisional drying-energy QA guardrail
@@ -456,13 +476,15 @@ Record electricity, heat, refrigeration, compressed air, and inert gas separatel
 
 Record net dried output, dry matter, retained fines returned internally, and off-specification product separately.
 
+Source basis — per kg dried product output.
+
 - Selected flow: Instant Coffee / 速溶咖啡 `16ecdc48-3ef5-40b0-8a5d-56b3794a2ba4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: Measured conforming dried output transferred to formulation or packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg dried product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 - Sources: `eu-coffee-extracts-directive-1999`
@@ -473,13 +495,15 @@ Record net dried output, dry matter, retained fines returned internally, and off
 
 Record final destination and distinguish internally recycled fines from material that leaves the foreground system.
 
+Source basis — per kg dried product output.
+
 - Selected flow: Off-specification soluble coffee or substitute product
 - Flow property / unit: Mass / kg
 - Amount rule: Measured off-specification output leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg dried product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Range: Provisional drying-loss QA guardrail
@@ -503,13 +527,15 @@ Record final destination and distinguish internally recycled fines from material
 
 Record every recipe component separately and identify the coffee, chicory, or other substitute basis.
 
+Source basis — per kg formulated product output.
+
 - Selected flow: Declared formulation components
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch recipe quantities corrected for returns and rework
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_lot_records`
 - Sources: `eu-coffee-extracts-directive-1999`
@@ -526,13 +552,15 @@ Record every recipe component separately and identify the coffee, chicory, or ot
 
 Record net batch output, recipe version, dry matter, and product-specific flow identity.
 
+Source basis — per kg formulated product output.
+
 - Selected flow: Formulated coffee or substitute preparation
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming formulated output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg formulated product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
 
@@ -555,7 +583,7 @@ Record the product-specific flow entering packaging. The instant-coffee UUID is 
 - Amount rule: Measured conforming product transferred to packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass_quality_records`
@@ -569,7 +597,7 @@ Record each material and component separately, including multilayer packs, closu
 - Amount rule: Measured or bill-of-material packaging mass consumed, net of returned components
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -593,7 +621,7 @@ Record packaging scrap by material and treatment destination.
 - Amount rule: Measured packaging scrap leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -608,12 +636,14 @@ Record packaging scrap by material and treatment destination.
 
 The output flow shall be product-specific. Use the verified Instant Coffee flow only for instant or soluble coffee; all other products require a verified, more specific Tiangong flow.
 
+Output measurement — Fixed quantitative reference of 1 kg net saleable product.
+
 - Selected flow: Instant Coffee / 速溶咖啡 `16ecdc48-3ef5-40b0-8a5d-56b3794a2ba4`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Fixed quantitative reference of 1 kg net saleable product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net saleable reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -636,12 +666,12 @@ The output flow shall be product-specific. Use the verified Instant Coffee flow 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_lot_records` | `ingredient_preparation` | Principal and minor ingredient inputs; prepared feed; formulation components | ERP issue records, scale tickets, batch sheets, stock reconciliation | material_id; supplier; lot_id; product_state; opening_stock; receipts; issues; returns; closing_stock; moisture_or_dry_matter; timestamp | Calibrated scales plus inventory reconciliation | kg and kg/kg dry matter | Each lot or batch, reconciled monthly | Representative production cycle; preferably 12 consecutive months for annual datasets | Every included manufacturing site and product recipe | Sum net consumption by material and divide by conforming reference-product output; keep ingredients separate | Scale calibration, lot traceability, stock-variance review, recipe approval |
-| `cp_utility_meter_records` | `aqueous_extraction` | Water, electricity, fuels, steam, refrigeration, compressed air, and other utilities for extraction, concentration, and drying | Utility meters, invoices, boiler logs, engineering allocation records | meter_id; carrier; opening_reading; closing_reading; unit; conversion_factor; process_area; production_period; allocation_key | Submeter preferred; otherwise documented engineering allocation from site totals | kg, m3, kWh, or MJ | Continuous or per batch, reconciled monthly | Same representative period as product output; preferably 12 consecutive months | All equipment and shared utilities serving included processes | Convert with documented factors, subtract verified exports or returns, allocate shared totals using causal operating data, normalize to output | Meter calibration, invoice reconciliation, operating-hour record, conversion-factor source |
-| `cp_product_mass_quality_records` | `packaging` | Extract intermediates and conforming product outputs | Batch mass records, tank or hopper measurements, laboratory results, release records | batch_id; product_id; input_mass; output_mass; product_form; dry_matter; caffeine_status; recipe_version; drying_technology; release_status | Calibrated mass measurement paired with representative laboratory sampling | kg and % by mass | Every batch or production lot | All batches in the representative dataset period | Every included product and site | Sum released output only; retain intermediate mass and dry-matter pairs for mass balance | Scale calibration, laboratory method, sample plan, release authorization |
-| `cp_waste_records` | `ingredient_preparation` | Ingredient rejects, spent solids, off-specification product, and packaging scrap | Waste scales, container tickets, transfer notes, treatment invoices | waste_id; material; wet_mass; dry_matter_if_relevant; destination; treatment; recovery_status; batch_or_period | Weigh each transfer or use calibrated container factors verified by periodic weighing | kg and kg/kg dry matter where relevant | Each transfer, reconciled monthly | Same representative period as product output | All included processes and destinations | Sum by waste type and destination; subtract only documented internal return before boundary crossing | Scale calibration, transfer documentation, treatment receipt, moisture sampling |
-| `cp_wastewater_records` | `aqueous_extraction` | Wastewater and condensate discharge or reuse | Flow meter, tank record, discharge permit sampling, treatment log | stream_id; volume_or_mass; density_if_used; COD_or_relevant_load; destination; reuse_quantity; period | Continuous flow meter or documented water balance with representative sampling | kg, m3, and applicable load unit | Continuous/monthly plus permit sampling frequency | Same representative period as product output, including seasonal cleaning campaigns | All included wastewater and condensate streams | Separate discharge, treatment, evaporation, product incorporation, and internal reuse; avoid double counting | Meter calibration, balance closure, laboratory report, discharge record |
-| `cp_packaging_records` | `packaging` | Primary, secondary, and tertiary packaging inside the declared boundary | Bill of materials, supplier specification, issue and scrap records | component_id; material; unit_mass; units_used; recycled_content_if_claimed; scrap; pallet_cycles; product_format | Component weighing and approved bill of materials reconciled to issues | kg | Per packaging specification; issues reconciled monthly | All packaging formats produced in the representative dataset period | Every saleable format and included site | Sum component mass consumed minus documented reusable returns; normalize to net product mass | Approved specification, supplier declaration, scale record, inventory reconciliation |
+| `cp_material_lot_records` | `ingredient_preparation` | Principal and minor ingredient inputs; prepared feed; formulation components | ERP issue records, scale tickets, batch sheets, stock reconciliation | material_id; supplier; lot_id; product_state; opening_stock; receipts; issues; returns; closing_stock; moisture_or_dry_matter; timestamp | Calibrated scales plus inventory reconciliation. Sum net consumption by material and divide by conforming reference-product output; keep ingredients separate | kg and kg/kg dry matter | Each lot or batch, reconciled monthly | Representative production cycle; preferably 12 consecutive months for annual datasets | Every included manufacturing site and product recipe | per 1 kg reference flow | Scale calibration, lot traceability, stock-variance review, recipe approval |
+| `cp_utility_meter_records` | `aqueous_extraction` | Water, electricity, fuels, steam, refrigeration, compressed air, and other utilities for extraction, concentration, and drying | Utility meters, invoices, boiler logs, engineering allocation records | meter_id; carrier; opening_reading; closing_reading; unit; conversion_factor; process_area; production_period; allocation_key | Submeter preferred; otherwise documented engineering allocation from site totals. Convert with documented factors, subtract verified exports or returns, allocate shared totals using causal operating data, normalize to output | kg, m3, kWh, or MJ | Continuous or per batch, reconciled monthly | Same representative period as product output; preferably 12 consecutive months | All equipment and shared utilities serving included processes | per 1 kg reference flow | Meter calibration, invoice reconciliation, operating-hour record, conversion-factor source |
+| `cp_product_mass_quality_records` | `packaging` | Extract intermediates and conforming product outputs | Batch mass records, tank or hopper measurements, laboratory results, release records | batch_id; product_id; input_mass; output_mass; product_form; dry_matter; caffeine_status; recipe_version; drying_technology; release_status | Calibrated mass measurement paired with representative laboratory sampling. Sum released output only; retain intermediate mass and dry-matter pairs for mass balance | kg and % by mass | Every batch or production lot | All batches in the representative dataset period | Every included product and site | per 1 kg reference flow | Scale calibration, laboratory method, sample plan, release authorization |
+| `cp_waste_records` | `ingredient_preparation` | Ingredient rejects, spent solids, off-specification product, and packaging scrap | Waste scales, container tickets, transfer notes, treatment invoices | waste_id; material; wet_mass; dry_matter_if_relevant; destination; treatment; recovery_status; batch_or_period | Weigh each transfer or use calibrated container factors verified by periodic weighing. Sum by waste type and destination; subtract only documented internal return before boundary crossing | kg and kg/kg dry matter where relevant | Each transfer, reconciled monthly | Same representative period as product output | All included processes and destinations | per 1 kg reference flow | Scale calibration, transfer documentation, treatment receipt, moisture sampling |
+| `cp_wastewater_records` | `aqueous_extraction` | Wastewater and condensate discharge or reuse | Flow meter, tank record, discharge permit sampling, treatment log | stream_id; volume_or_mass; density_if_used; COD_or_relevant_load; destination; reuse_quantity; period | Continuous flow meter or documented water balance with representative sampling. Separate discharge, treatment, evaporation, product incorporation, and internal reuse; avoid double counting | kg, m3, and applicable load unit | Continuous/monthly plus permit sampling frequency | Same representative period as product output, including seasonal cleaning campaigns | All included wastewater and condensate streams | per 1 kg reference flow | Meter calibration, balance closure, laboratory report, discharge record |
+| `cp_packaging_records` | `packaging` | Primary, secondary, and tertiary packaging inside the declared boundary | Bill of materials, supplier specification, issue and scrap records | component_id; material; unit_mass; units_used; recycled_content_if_claimed; scrap; pallet_cycles; product_format | Component weighing and approved bill of materials reconciled to issues. Sum component mass consumed minus documented reusable returns; normalize to net product mass | kg | Per packaging specification; issues reconciled monthly | All packaging formats produced in the representative dataset period | Every saleable format and included site | per 1 kg reference flow | Approved specification, supplier declaration, scale record, inventory reconciliation |
 
 ### Calculation Rules
 
@@ -653,6 +683,7 @@ The output flow shall be product-specific. Use the verified Instant Coffee flow 
 | `calc_shared_utility` | Shared utility systems | allocated utility = metered shared total × causal process driver / sum of the same driver across served processes; use operating time only when it reasonably represents demand | shared_utility_total; causal_driver_by_process | utility amount assigned to each process | `eu-pef-method-2021` |
 | `calc_packaging_mass` | Packaging | packaging mass = sum(component unit mass × units consumed) - verified reusable components returned without crossing the boundary | component_unit_mass; units_consumed; reusable_returns | kg packaging per kg net product |  |
 | `calc_yield` | Extraction, concentration, drying, formulation, and packaging | process yield = conforming output dry mass / applicable input dry mass; for packaging use conforming net product mass / unpacked input mass | input_mass_and_dry_matter; conforming_output_mass_and_dry_matter | kg/kg process yield on declared basis |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

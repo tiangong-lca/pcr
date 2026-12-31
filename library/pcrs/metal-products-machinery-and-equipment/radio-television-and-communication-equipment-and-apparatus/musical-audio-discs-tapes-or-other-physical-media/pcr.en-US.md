@@ -130,7 +130,7 @@ For replicated CDs or pressed vinyl using purchased finished nickel stampers: co
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -162,7 +162,7 @@ For replicated CD moulding: collect optical grade, external resin use and intern
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -188,7 +188,7 @@ For replicated-CD metallization: weigh target consumption and recoverable remain
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -214,7 +214,7 @@ For this declared CD lacquer formulation: retain recipe, solids content, net iss
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -240,7 +240,7 @@ For CD-R recording only: measure blank-disc count and mass. Its upstream supply 
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -270,7 +270,7 @@ For rejected complete CDs sent off site: distinguish replicated and recordable c
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -302,7 +302,7 @@ For PVC record pressing: collect formulation, colour, external recycled fraction
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -332,7 +332,7 @@ For solid PVC trim exported from the site: record composition, mass and treatmen
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -364,7 +364,7 @@ For bulk-reel cassette duplication: collect consumed length and measured linear 
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -390,7 +390,7 @@ For loading tape into purchased shells: count and weigh the single assembled com
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -416,7 +416,7 @@ For cassette loading with polyester-backed splice tape: collect length and linea
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -446,7 +446,7 @@ For loose tape cuts and rejected tape leaving the site: weigh coated tape and re
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -478,7 +478,7 @@ Collect purchased electricity for mastering, replication, recording, cooling, co
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -502,7 +502,7 @@ When supplied make-up water is used for cooling or cleaning: meter external inpu
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -526,7 +526,7 @@ When natural gas is burned on site for heat: collect corrected volume, reference
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -554,7 +554,7 @@ When cooling-tower blowdown is sent to treatment: collect mass, additives and de
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -580,7 +580,7 @@ For direct on-site fossil combustion to air: use measured CO2 or corrected gas v
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -610,7 +610,7 @@ When purchased paper labels are attached to media: count and weigh them; declare
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -636,7 +636,7 @@ For direct CD screen printing with this single formulation: collect net issued i
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -662,7 +662,7 @@ When a purchased polystyrene CD jewel case is supplied: count and weigh cases; c
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -688,7 +688,7 @@ When purchased printed paperboard sleeves enclose media: count and weigh them an
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -714,7 +714,7 @@ When a purchased printed booklet is included: count and weigh it; booklet mass i
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -740,7 +740,7 @@ Only when LDPE film is actually used: weigh net film issue. Cellophane and polyp
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -764,7 +764,7 @@ When bulk shipping cartons are used: count and weigh cartons and allocate by act
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -782,19 +782,21 @@ When bulk shipping cartons are used: count and weigh cartons and allocate by act
 
 One specified medium construction per dataset; count and weigh accepted music-bearing units. Include integral shell and label, exclude removable packaging.
 
+Output measurement — 1 kg accepted recorded media; retain measured count and net unit mass.
+
 - inclusion_condition: When this physical exchange is present in the declared route
 
 - Selected flow: Musical audio discs, tapes or other physical media `db247acc-87c3-406b-b093-15268b24a617`
 
-- Flow property / unit: Mass / kg; property `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
+- Flow property / unit: Mass; property `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
 
-- Amount rule: 1 kg accepted recorded media; retain measured count and net unit mass
+- Amount rule: 1 kg
 
 - Value mode: `fixed_value`
 
 - Specificity: `product_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -822,7 +824,7 @@ When corrugated packaging is discarded inside the foreground boundary: weigh seg
 
 - Specificity: `site_specific`
 
-- Normalization basis: per 1 kg accepted recorded media, packaging excluded from denominator
+- Normalization basis: per 1 kg reference flow
 
 - Basis kind: `reference_flow`
 
@@ -843,16 +845,18 @@ When corrugated packaging is discarded inside the foreground boundary: weigh seg
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_mastering | mastering | Tool ledger | batch_and_meter_records | tool_id; title_id; format; mass_kg; installation/removal_date; good_copies; failed_copies; supplier | Weigh purchased tools and reconcile replacements and lifetime batch logs. | kg; count | Each tool change and campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Allocate preparation to actual accepted copies, then normalize by accepted media mass. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
-| cp_optical | optical | Optical batch log | batch_and_meter_records | lot_id; optical_route; resin_grade; resin_kg; target_before/after_kg; lacquer_kg; solids_fraction; blank_count; blank_mass_kg; accepted_count; reject_kg; internal_regrind_kg | Weigh issues and returns; meter line runs; inspect samples for content readability and surface defects. | kg; count | Every production batch | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Use net external consumption; include start-up and rejects; keep CD-R and replication data separate. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
-| cp_vinyl_pressing | vinyl_pressing | Pressing batch log | batch_and_meter_records | lot_id; compound_formula; external_recycled_fraction; feed_kg; internal_trim_return_kg; exported_trim_kg; accepted_count; net_record_mass_kg | Reconcile hopper issues and weighed trim; inspect approved audio and physical record quality. | kg; count | Every pressing campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Separate internal return from external feed and exported waste before normalization. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
-| cp_tape_duplication | tape_duplication | Duplication and loading log | batch_and_meter_records | lot_id; tape_type; length_m; linear_mass_kg_per_m; shell_count; shell_mass_kg; splice_length_m; splice_linear_mass; accepted_count; reject_tape_kg; programme_minutes | Measure tape use and component masses; reconcile loader counters and sample playback against the approved master. | m; kg; count; min | Every duplication campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Convert lengths and counts to mass using measurements; account for leaders and cutting loss. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
-| cp_site_energy | site_energy | Meter and emissions ledger | batch_and_meter_records | meter_id; time_start/end; kWh; gas_m3; gas_reference_conditions; water_kg; blowdown_kg; emission_measurement_or_factor; allocation_driver; operating_hours | Use calibrated meters, bills and emissions measurements or verified site-specific factors; retain factor source and boundary. | kWh; MJ; m3; kg | Meter intervals reconciled each reporting period | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Reconcile allocation shares to site totals; normalize once by campaign accepted mass. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
-| cp_finishing | finishing | Release, packaging and supply ledger | batch_and_meter_records | lot_id; medium_format; programme_id; accepted_count; unit_mass_kg; packing_count; component_mass_kg; net_ink_kg; stock_changes; waste_kg; supplier_dataset; inbound_transport; delivery_boundary | Weigh carriers and each packaging component; reconcile invoices, stock movements, supplier production/transport coverage and release inspection. | kg; count; min; tonne-km | Each lot and reporting period | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | Accepted carrier mass is the denominator; packaging masses and supply links stay separately traceable. | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_mastering | mastering | Tool ledger | batch_and_meter_records | tool_id; title_id; format; mass_kg; installation/removal_date; good_copies; failed_copies; supplier | Weigh purchased tools and reconcile replacements and lifetime batch logs. Allocate preparation to actual accepted copies, then normalize by accepted media mass. | kg; count | Each tool change and campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_optical | optical | Optical batch log | batch_and_meter_records | lot_id; optical_route; resin_grade; resin_kg; target_before/after_kg; lacquer_kg; solids_fraction; blank_count; blank_mass_kg; accepted_count; reject_kg; internal_regrind_kg | Weigh issues and returns; meter line runs; inspect samples for content readability and surface defects. Use net external consumption; include start-up and rejects; keep CD-R and replication data separate. | kg; count | Every production batch | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_vinyl_pressing | vinyl_pressing | Pressing batch log | batch_and_meter_records | lot_id; compound_formula; external_recycled_fraction; feed_kg; internal_trim_return_kg; exported_trim_kg; accepted_count; net_record_mass_kg | Reconcile hopper issues and weighed trim; inspect approved audio and physical record quality. Separate internal return from external feed and exported waste before normalization. | kg; count | Every pressing campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_tape_duplication | tape_duplication | Duplication and loading log | batch_and_meter_records | lot_id; tape_type; length_m; linear_mass_kg_per_m; shell_count; shell_mass_kg; splice_length_m; splice_linear_mass; accepted_count; reject_tape_kg; programme_minutes | Measure tape use and component masses; reconcile loader counters and sample playback against the approved master. Convert lengths and counts to mass using measurements; account for leaders and cutting loss. | m; kg; count; min | Every duplication campaign | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_site_energy | site_energy | Meter and emissions ledger | batch_and_meter_records | meter_id; time_start/end; kWh; gas_m3; gas_reference_conditions; water_kg; blowdown_kg; emission_measurement_or_factor; allocation_driver; operating_hours | Use calibrated meters, bills and emissions measurements or verified site-specific factors; retain factor source and boundary. Reconcile allocation shares to site totals; normalize once by campaign accepted mass. | kWh; MJ; m3; kg | Meter intervals reconciled each reporting period | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
+| cp_finishing | finishing | Release, packaging and supply ledger | batch_and_meter_records | lot_id; medium_format; programme_id; accepted_count; unit_mass_kg; packing_count; component_mass_kg; net_ink_kg; stock_changes; waste_kg; supplier_dataset; inbound_transport; delivery_boundary | Weigh carriers and each packaging component; reconcile invoices, stock movements, supplier production/transport coverage and release inspection. Accepted carrier mass is the denominator; packaging masses and supply links stay separately traceable. | kg; count; min; tonne-km | Each lot and reporting period | Entire declared reporting period; complete campaigns; retain dates and product mix | Named plant and included suppliers; no undocumented multi-site pooling | per 1 kg reference flow | Calibration, invoices, stock reconciliation, sample plan, uncertainty and acceptance records |
 
 
 

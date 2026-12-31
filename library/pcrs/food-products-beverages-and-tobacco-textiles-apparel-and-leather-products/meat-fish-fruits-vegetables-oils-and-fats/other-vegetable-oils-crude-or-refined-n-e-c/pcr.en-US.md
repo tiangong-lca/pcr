@@ -37,11 +37,11 @@ Named oils that have their own CPC subclasses, chemically modified or hydrogenat
 | How much | 1 kg net conforming oil, excluding packaging mass |
 | How well | Botanical identity, extraction and refining route, grade/specification, additive status, moisture and impurity basis, physical state and packaging status declared |
 | How long or cycle | One released lot or a declared representative production period; no service life is assigned to this intermediate product |
-| reference_flow_link | `release_reference_product` in `storage_packaging_release` |
+| reference_flow_link | `release_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other vegetable oil, crude or refined, n.e.c. |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ Named oils that have their own CPC subclasses, chemically modified or hydrogenat
 | Required qualifiers | botanical common and scientific name; oil-bearing material; crude, virgin, cold-pressed or refined state; mechanical, solvent, chemical-refining or physical-refining route; edible or technical grade; applicable specification; physical state and dispatch temperature; bulk or packaging bill of materials; site, geography and data period |
 
 When constructing a foreground data package, every required qualifier shall be declared in metadata, process notes, the reference-flow comment, the product description, or an equivalent field. The reference product UUID remains unresolved because the available generic and refined-only Tiangong candidates do not cover this complete crude-or-refined semantic boundary.
+
+Product and gate — `release_reference_product` in `storage_packaging_release`
 
 ## 4. Measurement and Unit Rules
 
@@ -109,7 +111,7 @@ Include only for a sesame route.
 - Amount rule: Net accepted sesame-seed mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -124,7 +126,7 @@ Include only for a shea route.
 - Amount rule: Net accepted dry shea-kernel mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -139,7 +141,7 @@ Include only for a rice-bran-oil route.
 - Amount rule: Net accepted stabilized or unstabilized rice-bran mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -154,7 +156,7 @@ Include only for a corn-oil route.
 - Amount rule: Net accepted corn-germ mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -169,7 +171,7 @@ Include only for a palm-kernel-oil route.
 - Amount rule: Net accepted palm-kernel mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -184,7 +186,7 @@ Include only for a linseed-oil route.
 - Amount rule: Net accepted linseed mass by lot.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -199,7 +201,7 @@ Electricity crosses this process boundary as one atomic exchange; its quantity i
 - Amount rule: Submetered preparation electricity or documented causal share.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -214,7 +216,7 @@ Steam crosses this process boundary as one atomic exchange; its quantity is obta
 - Amount rule: Metered steam enthalpy used for conditioning or heat treatment.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -229,7 +231,7 @@ Natural gas crosses this process boundary as one atomic exchange; its quantity i
 - Amount rule: Metered natural gas consumed by direct-fired preparation equipment only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -244,7 +246,7 @@ Process water crosses this process boundary as one atomic exchange; its quantity
 - Amount rule: Metered external water used for washing or conditioning; exclude recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -259,7 +261,7 @@ Ammonia refrigerant crosses this process boundary as one atomic exchange; its qu
 - Amount rule: Stock-balance make-up attributable to chilled feed storage when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -286,7 +288,7 @@ Prepared sesame seed crosses this process boundary as one atomic exchange; its q
 - Amount rule: Measured transfer after cleaning, conditioning, roasting and size reduction for the sesame route.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
@@ -303,7 +305,7 @@ Foreign material from feed preparation crosses this process boundary as one atom
 - Amount rule: Weighed removed foreign material by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -320,7 +322,7 @@ Particulate matter to air crosses this process boundary as one atomic exchange; 
 - Amount rule: Measured release or validated calculation after dust control.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -336,13 +338,15 @@ Particulate matter to air crosses this process boundary as one atomic exchange; 
 
 Prepared sesame seed crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Prepared sesame seed
 - Flow property / unit: Mass / kg
 - Amount rule: Measured sesame feed entering pressing or extraction; another botanical route adds its own exact atomic feed row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `gonzalez-sesame-biorefinery-2025`
@@ -351,13 +355,15 @@ Prepared sesame seed crosses this process boundary as one atomic exchange; its q
 
 Electricity crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered drives, presses, pumps, filtration and solvent-recovery electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -366,13 +372,15 @@ Electricity crosses this process boundary as one atomic exchange; its quantity i
 
 Steam crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered steam enthalpy used in cooking, desolventizing or solvent recovery.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `fao-oil-processing-1994`; `sun-rice-bran-oil-2022`
@@ -381,13 +389,15 @@ Steam crosses this process boundary as one atomic exchange; its quantity is obta
 
 Natural gas crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered gas used directly in extraction equipment; omit when only purchased steam crosses the boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 - Sources: `eu-fdm-bat-2019`
@@ -396,13 +406,15 @@ Natural gas crosses this process boundary as one atomic exchange; its quantity i
 
 n-Hexane crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: n-Hexane
 - Flow property / unit: Mass / kg
 - Amount rule: Solvent make-up from purchase and stock balance; include only for the declared solvent route.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `fao-oil-processing-1994`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -411,13 +423,15 @@ n-Hexane crosses this process boundary as one atomic exchange; its quantity is o
 
 Process water crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered external water used for extraction, separation or cleaning.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `jasaw-shea-resource-use-2015`; `naangmenyele-shea-input-output-2023`; `eu-fdm-bat-2019`
@@ -438,13 +452,15 @@ No elementary input is prescribed.
 
 Crude sesame oil crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Crude sesame oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured clarified crude sesame oil; another botanical route adds its own exact crude-oil row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `gonzalez-sesame-biorefinery-2025`; `fao-cxc-79-2019`
@@ -453,13 +469,15 @@ Crude sesame oil crosses this process boundary as one atomic exchange; its quant
 
 Sesame press cake crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude sesame oil.
+
 - Selected flow: Sesame press cake
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed cake by moisture, residual-oil basis and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg crude sesame oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources: `gonzalez-sesame-biorefinery-2025`; `fao-oil-processing-1994`
@@ -470,13 +488,15 @@ Sesame press cake crosses this process boundary as one atomic exchange; its quan
 
 Spent filter medium crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Spent oil filter medium
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent medium including retained oil, by treatment destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `eu-fdm-bat-2019`
@@ -485,13 +505,15 @@ Spent filter medium crosses this process boundary as one atomic exchange; its qu
 
 Extraction wastewater crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Vegetable-oil extraction wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered transfer to treatment or off-site destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `naangmenyele-shea-input-output-2023`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -502,13 +524,15 @@ Extraction wastewater crosses this process boundary as one atomic exchange; its 
 
 n-Hexane to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: n-Hexane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or solvent-balance loss assigned to air after control; solvent route only.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance`
 - Sources: `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -517,13 +541,15 @@ n-Hexane to air crosses this process boundary as one atomic exchange; its quanti
 
 Particulate matter to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg crude botanical oil.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or validated calculation after control equipment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
 - Sources: `eu-fdm-bat-2019`
@@ -538,13 +564,15 @@ Particulate matter to air crosses this process boundary as one atomic exchange; 
 
 Crude sesame oil crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Crude sesame oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured crude sesame oil entering refining; another botanical route adds its own exact crude-oil row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
 - Sources: `fao-cxc-79-2019`; `gonzalez-sesame-biorefinery-2025`
@@ -553,13 +581,15 @@ Crude sesame oil crosses this process boundary as one atomic exchange; its quant
 
 Process water crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered external degumming, washing, vacuum-system and cleaning water; exclude recirculation.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
 - Sources: `fao-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -568,13 +598,15 @@ Process water crosses this process boundary as one atomic exchange; its quantity
 
 Phosphoric acid crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Phosphoric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Recipe issue adjusted for concentration; include only when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -583,13 +615,15 @@ Phosphoric acid crosses this process boundary as one atomic exchange; its quanti
 
 Citric acid crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Citric acid
 - Flow property / unit: Mass / kg
 - Amount rule: Recipe issue adjusted for concentration; include only when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -598,13 +632,15 @@ Citric acid crosses this process boundary as one atomic exchange; its quantity i
 
 Sodium hydroxide crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Active NaOH mass from solution concentration and issue records; chemical-neutralization route only.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -613,13 +649,15 @@ Sodium hydroxide crosses this process boundary as one atomic exchange; its quant
 
 Bleaching earth crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Bleaching earth
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry clay charged to the represented batch.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -628,13 +666,15 @@ Bleaching earth crosses this process boundary as one atomic exchange; its quanti
 
 Activated carbon crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Activated carbon
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry carbon charged; include only when used for contaminant removal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `fao-oil-processing-1994`
@@ -643,13 +683,15 @@ Activated carbon crosses this process boundary as one atomic exchange; its quant
 
 Steam crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered steam enthalpy for heating, stripping and deodorization.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`; `sun-rice-bran-oil-2022`
@@ -658,13 +700,15 @@ Steam crosses this process boundary as one atomic exchange; its quantity is obta
 
 Electricity crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered refining, vacuum, pumping, filtration and cooling electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -673,13 +717,15 @@ Electricity crosses this process boundary as one atomic exchange; its quantity i
 
 Natural gas crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered gas used directly in refinery equipment; omit when only purchased steam crosses the boundary.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 - Sources: `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -688,13 +734,15 @@ Natural gas crosses this process boundary as one atomic exchange; its quantity i
 
 Nitrogen gas crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Nitrogen gas
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or supplier-recorded nitrogen used for blanketing or stripping, when used.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_chemical_records`
 - Sources: `eu-fdm-bat-2019`
@@ -715,13 +763,15 @@ No elementary input is prescribed.
 
 Refined sesame oil crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Refined sesame oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming refined oil transferred to storage; another botanical route adds its own exact refined-oil row.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
 - Sources: `fao-cxc-79-2019`; `gonzalez-sesame-biorefinery-2025`
@@ -730,13 +780,15 @@ Refined sesame oil crosses this process boundary as one atomic exchange; its qua
 
 Wet gums crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Wet vegetable-oil gums
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed gums with moisture and destination declared.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -745,13 +797,15 @@ Wet gums crosses this process boundary as one atomic exchange; its quantity is o
 
 Soapstock crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Vegetable-oil soapstock
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed soapstock by moisture and destination; chemical-neutralization route only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -762,13 +816,15 @@ Soapstock crosses this process boundary as one atomic exchange; its quantity is 
 
 Spent bleaching earth crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Spent bleaching earth
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed spent clay including retained oil, by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
 - Sources: `fao-cxc-79-2019`; `eu-fdm-bat-2019`
@@ -777,13 +833,15 @@ Spent bleaching earth crosses this process boundary as one atomic exchange; its 
 
 Deodorizer distillate crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Vegetable-oil deodorizer distillate
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed distillate by batch and destination; physical-refining or deodorization route only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coproduct_records`
 - Sources: `fao-cxc-79-2019`; `fao-oil-processing-1994`
@@ -792,13 +850,15 @@ Deodorizer distillate crosses this process boundary as one atomic exchange; its 
 
 Refinery wastewater crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg refined botanical oil.
+
 - Selected flow: Vegetable-oil refinery wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered transfer to on-site treatment or off-site destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg refined botanical oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
 - Sources: `fao-oil-processing-1994`; `sun-rice-bran-oil-2022`; `eu-fdm-bat-2019`
@@ -822,7 +882,7 @@ Crude sesame oil crosses this process boundary as one atomic exchange; its quant
 - Amount rule: Measured crude oil entering final storage; crude sesame route only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
@@ -837,7 +897,7 @@ Refined sesame oil crosses this process boundary as one atomic exchange; its qua
 - Amount rule: Measured refined oil entering final storage; refined sesame route only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_process_outputs`
@@ -852,7 +912,7 @@ Electricity crosses this process boundary as one atomic exchange; its quantity i
 - Amount rule: Submetered storage, pumping, filling, cooling and loadout electricity.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -867,7 +927,7 @@ Natural gas crosses this process boundary as one atomic exchange; its quantity i
 - Amount rule: Metered gas for direct heated storage or filling; omit when absent.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -882,7 +942,7 @@ Ammonia refrigerant crosses this process boundary as one atomic exchange; its qu
 - Amount rule: Stock-balance make-up assigned to cooled oil storage, when used.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -897,7 +957,7 @@ Steel drum crosses this process boundary as one atomic exchange; its quantity is
 - Amount rule: Drum count multiplied by verified net packaging mass and allocated to released oil.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -912,7 +972,7 @@ High-density polyethylene container crosses this process boundary as one atomic 
 - Amount rule: Container count multiplied by verified net container mass and allocated to released oil.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -927,7 +987,7 @@ Corrugated fibreboard box crosses this process boundary as one atomic exchange; 
 - Amount rule: Box count multiplied by verified net box mass and allocated to released oil.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -949,12 +1009,14 @@ No elementary input is prescribed.
 
 Reference other vegetable oil crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Output measurement — Exactly 1 kg net conforming oil after release losses and before packaging tare.
+
 - Selected flow: Other vegetable oil, crude or refined, n.e.c.
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Exactly 1 kg net conforming oil after release losses and before packaging tare.
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `unsd-cpc-3-2025`; `eu-pef-method-2021`
@@ -970,7 +1032,7 @@ Off-spec vegetable oil crosses this process boundary as one atomic exchange; its
 - Amount rule: Weighed non-reworked oil by botanical identity and destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -985,7 +1047,7 @@ Waste high-density polyethylene crosses this process boundary as one atomic exch
 - Amount rule: Weighed discarded HDPE packaging by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1000,7 +1062,7 @@ Waste corrugated fibreboard crosses this process boundary as one atomic exchange
 - Amount rule: Weighed discarded fibreboard by destination.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1017,7 +1079,7 @@ Ammonia to air crosses this process boundary as one atomic exchange; its quantit
 - Amount rule: Refrigerant stock-balance loss assigned to air unless recovery or another destination is documented.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -1033,13 +1095,15 @@ Ammonia to air crosses this process boundary as one atomic exchange; its quantit
 
 Natural gas crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per metered utility output and per 1 kg released oil.
+
 - Selected flow: Natural gas
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered boiler or thermal-utility gas consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per metered utility output and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 - Sources: `eu-fdm-bat-2019`; `sun-rice-bran-oil-2022`
@@ -1048,13 +1112,15 @@ Natural gas crosses this process boundary as one atomic exchange; its quantity i
 
 Fuel oil crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per metered utility output and per 1 kg released oil.
+
 - Selected flow: Fuel oil
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or tank-reconciled boiler fuel-oil consumption.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per metered utility output and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 - Sources: `eu-fdm-bat-2019`
@@ -1063,13 +1129,15 @@ Fuel oil crosses this process boundary as one atomic exchange; its quantity is o
 
 Shea kernel residue fuel crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per metered utility output and per 1 kg released oil.
+
 - Selected flow: Shea kernel residue
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed dry shea residue combusted on site; shea route only.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per metered utility output and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
 - Sources: `jasaw-shea-resource-use-2015`; `naangmenyele-shea-input-output-2023`
@@ -1078,13 +1146,15 @@ Shea kernel residue fuel crosses this process boundary as one atomic exchange; i
 
 Wastewater-treatment electricity crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per m3 wastewater treated and per 1 kg released oil.
+
 - Selected flow: Electricity, facility supply
 - Flow property / unit: Energy / kWh
 - Amount rule: Submetered electricity for pumps, aeration, dewatering and controls.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
 - Sources: `eu-fdm-bat-2019`
@@ -1093,13 +1163,15 @@ Wastewater-treatment electricity crosses this process boundary as one atomic exc
 
 Sodium hydroxide crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per m3 wastewater treated and per 1 kg released oil.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Active NaOH mass used in wastewater treatment, from issue and concentration records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_chemical_records`
 - Sources: `eu-fdm-bat-2019`
@@ -1108,13 +1180,15 @@ Sodium hydroxide crosses this process boundary as one atomic exchange; its quant
 
 Ferric chloride crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per m3 wastewater treated and per 1 kg released oil.
+
 - Selected flow: Ferric chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Active ferric-chloride mass used in treatment, from issue and concentration records.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 wastewater treated and per 1 kg released oil
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_chemical_records`
 - Sources: `eu-fdm-bat-2019`
@@ -1140,7 +1214,7 @@ Steam crosses this process boundary as one atomic exchange; its quantity is obta
 - Amount rule: Metered useful steam enthalpy delivered to foreground processes.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -1155,7 +1229,7 @@ Treated process water crosses this process boundary as one atomic exchange; its 
 - Amount rule: Metered treated water transferred for reuse; do not also count it as fresh withdrawal.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -1172,7 +1246,7 @@ Wastewater-treatment sludge crosses this process boundary as one atomic exchange
 - Amount rule: Weighed wet sludge with dry matter and destination declared.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -1184,12 +1258,14 @@ Wastewater-treatment sludge crosses this process boundary as one atomic exchange
 
 Fossil carbon dioxide to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from each fossil fuel separately using measured consumption and a reviewed factor.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1199,12 +1275,14 @@ Fossil carbon dioxide to air crosses this process boundary as one atomic exchang
 
 Biogenic carbon dioxide to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Carbon dioxide, biogenic, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Calculate from biogenic fuel separately; do not merge with fossil carbon dioxide.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1214,12 +1292,14 @@ Biogenic carbon dioxide to air crosses this process boundary as one atomic excha
 
 Methane to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated separately for each combustion or treatment source.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1229,12 +1309,14 @@ Methane to air crosses this process boundary as one atomic exchange; its quantit
 
 Nitrous oxide to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Nitrous oxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured or calculated separately for each combustion or treatment source.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1244,12 +1326,14 @@ Nitrous oxide to air crosses this process boundary as one atomic exchange; its q
 
 Nitrogen monoxide to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release after control or calculation from measured fuel and operating data.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1259,12 +1343,14 @@ Nitrogen monoxide to air crosses this process boundary as one atomic exchange; i
 
 Sulfur dioxide to air crosses this process boundary as one atomic exchange; its quantity is obtained under the rule below.
 
+Source basis — per 1 kg released oil.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured release or calculation from fuel sulfur content and control efficiency.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_emission_records`
@@ -1279,7 +1365,7 @@ Chemical oxygen demand to water crosses this process boundary as one atomic exch
 - Amount rule: Discharge volume multiplied by flow-proportional COD concentration after treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1294,7 +1380,7 @@ Total phosphorus to water crosses this process boundary as one atomic exchange; 
 - Amount rule: Discharge volume multiplied by flow-proportional total-phosphorus concentration after treatment.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_records`
@@ -1316,20 +1402,20 @@ Total phosphorus to water crosses this process boundary as one atomic exchange; 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `oil_material_preparation`; `oil_extraction_crude_finishing`; `oil_refining` | botanical feed and crude oil | weighbridge, scale, tank gauge, supplier certificate, batch ticket | botanical name; material state; lot; gross mass; tare; net mass; moisture; oil content when measured; origin; timestamp | reconcile accepted receipts, batch issues and stock | kg; % m/m | each lot or batch | same representative period as output | all represented sites and lines | sum by exact botanical material and state; never aggregate different oils | calibration; supplier certificate; rejection record; stock reconciliation |
-| `cp_process_outputs` | all production processes | prepared feed, crude oil, refined oil and reference product | scale, tank gauge, meter, batch and release record | identity; route/state; mass; moisture; quality result; destination; opening/closing stock; timestamp | measure each transfer and reconcile tank or packaged stock | kg | each batch; period reconciliation | same period as inputs | every represented line | sum conforming output by exact botanical identity and state | calibration; batch reconciliation; laboratory release |
-| `cp_energy_records` | all included processes | electricity and steam | meter, submeter, invoice, steam flow and condition record | meter readings; carrier; pressure; temperature; condensate return; equipment; batch assignment | direct metering preferred; otherwise documented causal allocation | kWh; MJ | continuous or each batch; monthly reconciliation | same period as output | all relevant meters and utility systems | subtract non-production loads; prevent double counting fuel-generated energy | calibration; invoice; meter map; allocation worksheet |
-| `cp_fuel_records` | preparation, extraction, refining, release and utilities | each individual fuel | flow meter, tank gauge, purchase, stock and fuel specification | fuel identity; quantity; unit; density; heating value; sulfur; biomass moisture; equipment; period | reconcile purchase, stock and metering for each carrier | kg; m3; MJ | continuous or each delivery; monthly reconciliation | same period as output | every combustion unit | convert with documented carrier-specific factors; no generic fuel total | meter calibration; invoice; fuel certificate; stock balance |
-| `cp_water_records` | preparation, extraction and refining | fresh and recirculated water | supply meter, submeter, cleaning log | source; readings; use; recirculation; evaporation estimate; destination | meter external make-up and internal loops separately | m3 | continuous or each event; monthly reconciliation | same period as output | all represented water systems | external withdrawal minus documented export; do not count recirculation as repeated input | calibration; utility bill; loop diagram; balance closure |
-| `cp_solvent_balance` | `oil_extraction_crude_finishing` | n-hexane | purchase, stock, recovery meter, product/cake test, waste and emission record | opening stock; purchase; closing stock; recovered solvent; product residue; cake residue; waste; release | complete period solvent mass balance | kg | each batch plus period reconciliation | same period as solvent route output | every solvent-using line | input equals recovery, stock, residues, waste and releases within disclosed closure | stock count; recovery calibration; test report; waste manifest |
-| `cp_chemical_records` | `oil_refining` | each refining chemical or processing aid | purchase, issue, recipe, return and stock record | chemical identity; concentration; lot; opening; receipt; issue; return; closing; batch | calculate active substance separately for each chemical | kg active substance | each batch; monthly reconciliation | same period as output | all refining lines | opening plus receipts minus closing and returns; assign by actual recipe | invoice; certificate; recipe authorization; stock count |
-| `cp_refrigerant_records` | preparation and release | ammonia refrigerant | cylinder, service and recovery log | refrigerant identity; opening stock; added; recovered; transferred; closing; incident | annual or campaign mass balance with event attribution | kg | each service event; annual reconciliation | same period as output | all included refrigeration systems | make-up minus recovery and stock change equals loss by documented destination | service certificate; leak test; cylinder record |
-| `cp_packaging_records` | `storage_packaging_release` | each packaging component | bill of materials, count, sample mass, purchase and scrap record | material; component; units; sample mass; oil filled; return; scrap | count and verify component mass | kg; item | each packaging format; monthly reconciliation | same period as packaged output | all represented lines | component mass divided by net conforming oil; bulk product records zero packaging | BOM; calibrated scale; purchase and scrap reconciliation |
-| `cp_coproduct_records` | extraction and refining | cake, gums, soapstock and distillate | scale, tank gauge, sales and destination record | identity; wet mass; dry matter; residual oil; quality; destination; price where allocated | measure each output and preserve product/waste decision | kg | each batch or dispatch | same period as output | every co-product outlet | sum by identity and destination; retain allocation inputs | calibration; sale record; destination evidence; laboratory result |
-| `cp_waste_records` | all included processes | each waste stream | scale, manifest, collection and treatment record | waste identity; mass; moisture; hazardous status; destination; treatment; date | weigh each shipment or reconcile container counts | kg | each shipment | same period as output | all waste generation points | sum by exact waste and destination | scale calibration; manifest; contractor receipt |
-| `cp_wastewater_records` | extraction, refining and treatment | wastewater and water emissions | influent/discharge meter, flow-proportional sample, laboratory report | volume; sampling time; COD; phosphorus; other substance concentrations; treatment; destination | meter flow and use representative composite sampling | m3; mg/L; kg | continuous flow; sampling by permit or justified plan | same period as output | all included discharge points | concentration × volume; sum by substance and destination | meter calibration; chain of custody; accredited laboratory report |
-| `cp_emission_records` | all included processes | each direct air emission | stack test, continuous monitor, fuel and operating record | substance; concentration; flow; duration; fuel; control efficiency; uncertainty | direct measurement preferred; calculations retain formula and measured inputs | kg; mg/Nm3 | continuous or representative campaign | same period as output | every included source | calculate and sum separately by substance and medium | monitor calibration; stack report; factor review; control log |
-| `cp_treatment_chemical_records` | `onsite_utilities_wastewater` | each treatment chemical | purchase, issue, concentration and stock record | chemical; concentration; issue; return; opening/closing stock; treated volume | calculate active substance from solution records | kg active substance | each batch; monthly reconciliation | same period as wastewater | all treatment units | assign to treated volume and normalize to released oil | invoice; certificate; stock reconciliation; operator log |
+| `cp_material_receipts` | `oil_material_preparation`; `oil_extraction_crude_finishing`; `oil_refining` | botanical feed and crude oil | weighbridge, scale, tank gauge, supplier certificate, batch ticket | botanical name; material state; lot; gross mass; tare; net mass; moisture; oil content when measured; origin; timestamp | reconcile accepted receipts, batch issues and stock. sum by exact botanical material and state; never aggregate different oils | kg; % m/m | each lot or batch | same representative period as output | all represented sites and lines | per 1 kg reference flow | calibration; supplier certificate; rejection record; stock reconciliation |
+| `cp_process_outputs` | all production processes | prepared feed, crude oil, refined oil and reference product | scale, tank gauge, meter, batch and release record | identity; route/state; mass; moisture; quality result; destination; opening/closing stock; timestamp | measure each transfer and reconcile tank or packaged stock. sum conforming output by exact botanical identity and state | kg | each batch; period reconciliation | same period as inputs | every represented line | per 1 kg reference flow | calibration; batch reconciliation; laboratory release |
+| `cp_energy_records` | all included processes | electricity and steam | meter, submeter, invoice, steam flow and condition record | meter readings; carrier; pressure; temperature; condensate return; equipment; batch assignment | direct metering preferred; otherwise documented causal allocation. subtract non-production loads; prevent double counting fuel-generated energy | kWh; MJ | continuous or each batch; monthly reconciliation | same period as output | all relevant meters and utility systems | per 1 kg reference flow | calibration; invoice; meter map; allocation worksheet |
+| `cp_fuel_records` | preparation, extraction, refining, release and utilities | each individual fuel | flow meter, tank gauge, purchase, stock and fuel specification | fuel identity; quantity; unit; density; heating value; sulfur; biomass moisture; equipment; period | reconcile purchase, stock and metering for each carrier. convert with documented carrier-specific factors; no generic fuel total | kg; m3; MJ | continuous or each delivery; monthly reconciliation | same period as output | every combustion unit | per 1 kg reference flow | meter calibration; invoice; fuel certificate; stock balance |
+| `cp_water_records` | preparation, extraction and refining | fresh and recirculated water | supply meter, submeter, cleaning log | source; readings; use; recirculation; evaporation estimate; destination | meter external make-up and internal loops separately. external withdrawal minus documented export; do not count recirculation as repeated input | m3 | continuous or each event; monthly reconciliation | same period as output | all represented water systems | per 1 kg reference flow | calibration; utility bill; loop diagram; balance closure |
+| `cp_solvent_balance` | `oil_extraction_crude_finishing` | n-hexane | purchase, stock, recovery meter, product/cake test, waste and emission record | opening stock; purchase; closing stock; recovered solvent; product residue; cake residue; waste; release | complete period solvent mass balance. input equals recovery, stock, residues, waste and releases within disclosed closure | kg | each batch plus period reconciliation | same period as solvent route output | every solvent-using line | per 1 kg reference flow | stock count; recovery calibration; test report; waste manifest |
+| `cp_chemical_records` | `oil_refining` | each refining chemical or processing aid | purchase, issue, recipe, return and stock record | chemical identity; concentration; lot; opening; receipt; issue; return; closing; batch | calculate active substance separately for each chemical. opening plus receipts minus closing and returns; assign by actual recipe | kg active substance | each batch; monthly reconciliation | same period as output | all refining lines | per 1 kg reference flow | invoice; certificate; recipe authorization; stock count |
+| `cp_refrigerant_records` | preparation and release | ammonia refrigerant | cylinder, service and recovery log | refrigerant identity; opening stock; added; recovered; transferred; closing; incident | annual or campaign mass balance with event attribution. make-up minus recovery and stock change equals loss by documented destination | kg | each service event; annual reconciliation | same period as output | all included refrigeration systems | per 1 kg reference flow | service certificate; leak test; cylinder record |
+| `cp_packaging_records` | `storage_packaging_release` | each packaging component | bill of materials, count, sample mass, purchase and scrap record | material; component; units; sample mass; oil filled; return; scrap | count and verify component mass. component mass divided by net conforming oil; bulk product records zero packaging | kg; item | each packaging format; monthly reconciliation | same period as packaged output | all represented lines | per 1 kg reference flow | BOM; calibrated scale; purchase and scrap reconciliation |
+| `cp_coproduct_records` | extraction and refining | cake, gums, soapstock and distillate | scale, tank gauge, sales and destination record | identity; wet mass; dry matter; residual oil; quality; destination; price where allocated | measure each output and preserve product/waste decision. sum by identity and destination; retain allocation inputs | kg | each batch or dispatch | same period as output | every co-product outlet | per 1 kg reference flow | calibration; sale record; destination evidence; laboratory result |
+| `cp_waste_records` | all included processes | each waste stream | scale, manifest, collection and treatment record | waste identity; mass; moisture; hazardous status; destination; treatment; date | weigh each shipment or reconcile container counts. sum by exact waste and destination | kg | each shipment | same period as output | all waste generation points | per 1 kg reference flow | scale calibration; manifest; contractor receipt |
+| `cp_wastewater_records` | extraction, refining and treatment | wastewater and water emissions | influent/discharge meter, flow-proportional sample, laboratory report | volume; sampling time; COD; phosphorus; other substance concentrations; treatment; destination | meter flow and use representative composite sampling. concentration × volume; sum by substance and destination | m3; mg/L; kg | continuous flow; sampling by permit or justified plan | same period as output | all included discharge points | per 1 kg reference flow | meter calibration; chain of custody; accredited laboratory report |
+| `cp_emission_records` | all included processes | each direct air emission | stack test, continuous monitor, fuel and operating record | substance; concentration; flow; duration; fuel; control efficiency; uncertainty | direct measurement preferred; calculations retain formula and measured inputs. calculate and sum separately by substance and medium | kg; mg/Nm3 | continuous or representative campaign | same period as output | every included source | per 1 kg reference flow | monitor calibration; stack report; factor review; control log |
+| `cp_treatment_chemical_records` | `onsite_utilities_wastewater` | each treatment chemical | purchase, issue, concentration and stock record | chemical; concentration; issue; return; opening/closing stock; treated volume | calculate active substance from solution records. assign to treated volume and normalize to released oil | kg active substance | each batch; monthly reconciliation | same period as wastewater | all treatment units | per 1 kg reference flow | invoice; certificate; stock reconciliation; operator log |
 
 ### Calculation Rules
 
@@ -1341,6 +1427,7 @@ Total phosphorus to water crosses this process boundary as one atomic exchange; 
 | `calc_solvent_closure` | solvent route | opening stock + purchases = closing stock + recovered solvent + product/cake residues + wastes + releases + unexplained difference | complete solvent records | solvent closure and loss by destination | `eu-fdm-bat-2019`; `sun-rice-bran-oil-2022` |
 | `calc_water_emission` | treated discharge | emitted substance mass = discharge volume × flow-proportional concentration with unit conversion | discharge volume; concentration; sampling coverage | kg substance per reference product | `eu-fdm-bat-2019` |
 | `calc_allocation_share` | multi-output processes | apply the declared subdivision and allocation hierarchy; shares across co-products at one common process shall sum to one | direct assignments; physical parameters or consistent prices | reproducible allocation share | `iso-14044-2006`; `eu-pef-method-2021` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -108,7 +108,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -126,7 +126,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -146,7 +146,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -166,7 +166,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -186,7 +186,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -204,13 +204,13 @@ process_inventory:
           name: "Typewriter platen roller"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "This exchange is measured at the coating-and-finishing boundary using its dedicated batch protocol."
+          description: "This exchange is measured at the coating-and-finishing boundary using its dedicated batch protocol. Weigh accepted finished platens after dimensional, hardness and functional inspection; normalize the accepted net product output to 1 kg. Record piece count and measured net mass per model."
           amount:
-            expression: "Weigh accepted finished platens after dimensional, hardness and functional inspection; normalize the accepted net product output to 1 kg. Record piece count and measured net mass per model."
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -231,7 +231,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -249,7 +249,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted net platen output"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -276,96 +276,96 @@ dataset_production:
       flow_role: "core"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_compound
       process_id: "platen_production"
       flow_role: "compound"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_electricity
       process_id: "platen_production"
       flow_role: "electricity"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "MJ"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_steam
       process_id: "platen_production"
       flow_role: "steam"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "MJ"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_box
       process_id: "platen_production"
       flow_role: "box"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_reference_product
       process_id: "platen_production"
       flow_role: "reference_product"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_rubber_waste
       process_id: "platen_production"
       flow_role: "rubber_waste"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
     - protocol_id: cp_reject
       process_id: "platen_production"
       flow_role: "reject"
       record_type: "batch record"
       raw_fields: "batch_id; part_number; dates; opening_stock; receipts; returns; closing_stock; net_quantity; unit; accepted_output; meter_id; destination"
-      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states"
+      collection_method: "Calibrated weighing or submetering; reconcile invoices, issue notes and waste transfers; steam additionally records inlet and return states. Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "Declared representative production period including idle and failed batches"
       site_scope: "One identified site and route"
-      aggregation_rule: "Sum net exchange over the same period and divide by accepted net kg; reference output divided by itself"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "Calibration, traceable tickets, BOM revision, meter reconciliation and inspection records"
   calculation_rules:
     - id: normalize
@@ -432,18 +432,18 @@ data_sources:
     used_for: "US specialist: stripping, recoating, precision grinding, model-specific rubber and hardness. No numerical inventory range. Verified 2026-09-08."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:282f901b7ef4be70eaf5bb3f4585e30de03e5f898fd40141fee47b39342d4079"
+  source_sha256: "sha256:123c5cec93c9e0ffd32b3556c0ea4d804dcb41af6c616d9a454a20f141561268"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_4865"
+    - unit_id: "normative_4867"
       family: "system_boundary"
       span:
         start:
-          offset: 4865
+          offset: 4867
           line: 58
           column: 1
         end:
-          offset: 6910
+          offset: 6912
           line: 77
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| boundary_gate | foreground | Collect receipt-through-dispatch coating, curing, finishing, testing, packing and attributable losses. Connect purchased inputs to upstream supply and actual transport; connect exported waste to treatment. Report the resulting cradle-to-gate partial boundary and all exclusions. | `ghg-protocol-product-standard` |\n| boundary_operations | platen_production | Collect coating and finishing as specified in the route; preparation, autoclave and grinding evidence guides process inclusion, but supplier-specific hardness recommendations are not universal limits. | `vescovo-platen-recovery`; `jjshort-typewriter-platen` |\n| boundary_extension | other_parts | For a different part or technology replace the representative BOM with the measured BOM and explicit atomic exchanges. Include on-site compounding, bonding, cleaning, coating emissions or boiler operation whenever present; verify each chemical and emission separately before declaring the inventory complete. | `ghg-protocol-product-standard` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Bare prepared steel platen core and delivered formulated rubber compound |\n| starting_condition_role | foreground_input |\n| product_classification_scope | Machine-dedicated parts; no complete-machine use phase |\n| recursive_input_rule | Record a purchased same-category core once with its state-specific upstream dataset; do not recursively create an identical foreground copy. Internally circulated rework is not another purchase. |\n| upstream_dataset_requirement | Document core manufacture or recovery, stripping, cleaning, removed rubber treatment, compound formulation and transport in supplier datasets. No zero-burden core assumption without explicit reuse allocation. |\n| disclosure | Preparation location; core history; supplier datasets; missing stages; allocation; installed service outside this partial inventory |\n\n"
@@ -463,11 +463,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 4865
+              offset: 4867
               line: 58
               column: 1
             end:
-              offset: 4886
+              offset: 4888
               line: 58
               column: 22
           text: "## 5. System Boundary"
@@ -483,15 +483,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_13600"
+    - unit_id: "normative_13511"
       family: "allocation"
       span:
         start:
-          offset: 13600
+          offset: 13511
           line: 209
           column: 1
         end:
-          offset: 14422
+          offset: 14333
           line: 216
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| allocation_subdivide | shared_operations | Use batch submetering and process subdivision first. Where unavoidable, allocate shared machine energy using measured operating time and load; justify the physical relationship. Use economic allocation only with a documented reason why physical allocation is unsuitable and disclose sensitivity. | `ghg-protocol-product-standard` |\n| allocation_reuse | core_and_waste | Disclose the selected reuse/recycling allocation and inherited core burdens. Do not automatically credit avoided new cores or future machine service. Keep waste treatment separate from coproduct allocation; no duplicate virgin-material substitution credit. | `ghg-protocol-product-standard` |\n\n"
@@ -511,11 +511,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 13600
+              offset: 13511
               line: 209
               column: 1
             end:
-              offset: 13640
+              offset: 13551
               line: 209
               column: 41
           text: "## 7. Allocation and Co-product Handling"
@@ -531,15 +531,15 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_21411"
+    - unit_id: "normative_21522"
       family: "validation"
       span:
         start:
-          offset: 21411
+          offset: 21522
           line: 245
           column: 1
         end:
-          offset: 22172
+          offset: 22283
           line: 253
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | applies_to | Rule | source_ids |\n| --- | --- | --- | --- |\n| validate_identity | reference_product | Reject incompatible host parts, missing qualifiers or an unresolved UUID silently replaced by a generic machine flow. | `un-cpc-3-0-structure-2025` |\n| validate_inventory | all_rows | Check atomic exchange identity, flow type, units, normalization period, upstream coverage and completeness of conditional operations. Verify electricity and purchased steam do not duplicate heat generation. |  |\n| validate_balance | production | Require accepted product mass greater than zero and explain stock-adjusted mass imbalance using measurement uncertainty. Missing evidence is inconclusive, not a zero or an invented range. |  |\n\n"
@@ -559,11 +559,11 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 21411
+              offset: 21522
               line: 245
               column: 1
             end:
-              offset: 21433
+              offset: 21544
               line: 245
               column: 23
           text: "## 9. Validation Rules"
@@ -583,154 +583,154 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_gate"
       identity_kind: "explicit"
-      unit_id: "normative_4865"
+      unit_id: "normative_4867"
       source_span:
         start:
-          offset: 4959
+          offset: 4961
           line: 62
           column: 1
         end:
-          offset: 5304
+          offset: 5306
           line: 62
           column: 346
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_operations"
       identity_kind: "explicit"
-      unit_id: "normative_4865"
+      unit_id: "normative_4867"
       source_span:
         start:
-          offset: 5305
+          offset: 5307
           line: 63
           column: 1
         end:
-          offset: 5608
+          offset: 5610
           line: 63
           column: 304
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_extension"
       identity_kind: "explicit"
-      unit_id: "normative_4865"
+      unit_id: "normative_4867"
       source_span:
         start:
-          offset: 5609
+          offset: 5611
           line: 64
           column: 1
         end:
-          offset: 5990
+          offset: 5992
           line: 64
           column: 382
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_13600"
+      unit_id: "normative_13511"
       source_span:
         start:
-          offset: 13713
+          offset: 13624
           line: 213
           column: 1
         end:
-          offset: 14089
+          offset: 14000
           line: 213
           column: 377
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_reuse"
       identity_kind: "explicit"
-      unit_id: "normative_13600"
+      unit_id: "normative_13511"
       source_span:
         start:
-          offset: 14090
+          offset: 14001
           line: 214
           column: 1
         end:
-          offset: 14420
+          offset: 14331
           line: 214
           column: 331
     - pointer: "/validation_rules/0"
       rule_id: "validate_identity"
       identity_kind: "explicit"
-      unit_id: "normative_21411"
+      unit_id: "normative_21522"
       source_span:
         start:
-          offset: 21506
+          offset: 21617
           line: 249
           column: 1
         end:
-          offset: 21697
+          offset: 21808
           line: 249
           column: 192
     - pointer: "/validation_rules/1"
       rule_id: "validate_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_21411"
+      unit_id: "normative_21522"
       source_span:
         start:
-          offset: 21698
+          offset: 21809
           line: 250
           column: 1
         end:
-          offset: 21943
+          offset: 22054
           line: 250
           column: 246
     - pointer: "/validation_rules/2"
       rule_id: "validate_balance"
       identity_kind: "explicit"
-      unit_id: "normative_21411"
+      unit_id: "normative_21522"
       source_span:
         start:
-          offset: 21944
+          offset: 22055
           line: 251
           column: 1
         end:
-          offset: 22170
+          offset: 22281
           line: 251
           column: 227
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_4865"
+      unit_id: "normative_4867"
       source_span:
         start:
-          offset: 4865
+          offset: 4867
           line: 58
           column: 1
         end:
-          offset: 4886
+          offset: 4888
           line: 58
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_4865"
+      unit_id: "normative_4867"
       source_span:
         start:
-          offset: 6018
+          offset: 6020
           line: 68
           column: 1
         end:
-          offset: 6908
+          offset: 6910
           line: 75
           column: 149
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_13600"
+      unit_id: "normative_13511"
       source_span:
         start:
-          offset: 13600
+          offset: 13511
           line: 209
           column: 1
         end:
-          offset: 13640
+          offset: 13551
           line: 209
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_21411"
+      unit_id: "normative_21522"
       source_span:
         start:
-          offset: 21411
+          offset: 21522
           line: 245
           column: 1
         end:
-          offset: 21433
+          offset: 21544
           line: 245
           column: 23
 projection_metadata:
@@ -740,5 +740,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:282f901b7ef4be70eaf5bb3f4585e30de03e5f898fd40141fee47b39342d4079"
-  generated_content_sha256: "sha256:f3606ad7b6a3af4bf7da1eb35060ccbf8e57901d1276588bafb72e5e4356936d"
+    sha256: "sha256:123c5cec93c9e0ffd32b3556c0ea4d804dcb41af6c616d9a454a20f141561268"
+  generated_content_sha256: "sha256:8747573e6568994845b263073585a28269e8a14cd693da9093a633fea9cf1d0c"

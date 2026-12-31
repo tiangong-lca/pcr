@@ -45,11 +45,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 净放行产品，不含包装质量 |
 | How well | 通过全部五项范围 gate，并满足所声明的组成、浓缩或加甜基准、物理状态、热处理、包装和放行规格 |
 | How long or cycle | 工厂门口放行的一个生产批次或代表性生产期间；保质期和储存条件是限定信息，不增加产品数量 |
-| reference_flow_link | `cpc_22229_product_at_factory_gate` |
+| reference_flow_link | `reference_product_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Milk/牛奶 `84a8c346-2832-400b-a2a6-421ef7701958`——仅在实际 CPC 22229 产品为牛奶时作为代表；稀奶油或其他不匹配产品必须换流并人工复核 |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -57,6 +57,8 @@ sync_with: pcr.en-US.md
 | Required qualifiers | 商品名称；乳或稀奶油身份；动物种类和乳基料来源；CPC 父级路径与同级排除决定；浓缩方法和浓缩基准；适用时添加糖或其他甜味剂身份及含量；放行物理状态；产品规格采用的脂肪、蛋白质、总固形物或干物质基准；热处理路线；均质状态；配料；散装或包装配置；净质量；设施地域；参考期；工厂门口温度或储存条件；保质期；实际产品流 UUID；代表流匹配决定及需要换流时的人工复核人 |
 
 每项必需限定信息都必须出现在元数据、产品描述、过程说明、参考流注释或等效前景数据包字段中。对稀奶油或其他不匹配的 n.e.c. 产品，给定 Milk UUID 不能满足产品流要求。
+
+产品及交付条件　`cpc_22229_product_at_factory_gate`
 
 ## 4. 测量与单位规则
 
@@ -111,13 +113,15 @@ sync_with: pcr.en-US.md
 
 Raw cow milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Raw cow milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -126,13 +130,15 @@ Raw cow milk 跨越接收边界时作为一项验收乳品投入记录；保留�
 
 Raw buffalo milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Raw buffalo milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -141,13 +147,15 @@ Raw buffalo milk 跨越接收边界时作为一项验收乳品投入记录；保
 
 Raw goat milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Raw goat milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -156,13 +164,15 @@ Raw goat milk 跨越接收边界时作为一项验收乳品投入记录；保留
 
 Raw sheep milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Raw sheep milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -171,13 +181,15 @@ Raw sheep milk 跨越接收边界时作为一项验收乳品投入记录；保�
 
 Raw camel milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Raw camel milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -186,13 +198,15 @@ Raw camel milk 跨越接收边界时作为一项验收乳品投入记录；保�
 
 Cow-milk cream 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Cow-milk cream
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -201,13 +215,15 @@ Cow-milk cream 跨越接收边界时作为一项验收乳品投入记录；保�
 
 Skim milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Skim milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -216,13 +232,15 @@ Skim milk 跨越接收边界时作为一项验收乳品投入记录；保留供�
 
 Concentrated milk 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Concentrated milk
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -231,13 +249,15 @@ Concentrated milk 跨越接收边界时作为一项验收乳品投入记录；�
 
 Concentrated cream 跨越接收边界时作为一项验收乳品投入记录；保留供应商身份、适用时的动物种类、组成、批次和净验收质量。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Concentrated cream
 - 流属性/单位：Mass / kg
 - 数量规则：该乳品投入扣除拒收并计入库存变化后的实测净验收质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_identity_and_mass`
 - 来源：`codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -246,13 +266,15 @@ Concentrated cream 跨越接收边界时作为一项验收乳品投入记录；�
 
 Sucrose 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Sucrose
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`unsd-cpc-22229`
@@ -261,13 +283,15 @@ Sucrose 在投配至所代表生产批次时作为一项配料或加工助剂投
 
 Glucose syrup 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Glucose syrup
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`unsd-cpc-22229`
@@ -276,13 +300,15 @@ Glucose syrup 在投配至所代表生产批次时作为一项配料或加工助
 
 Fructose 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Fructose
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`unsd-cpc-22229`
@@ -291,13 +317,15 @@ Fructose 在投配至所代表生产批次时作为一项配料或加工助剂�
 
 Lactose 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Lactose
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`unsd-cpc-22229`
@@ -306,13 +334,15 @@ Lactose 在投配至所代表生产批次时作为一项配料或加工助剂投
 
 Sodium citrate 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Sodium citrate
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`eu-fdm-bref-2019`
@@ -321,13 +351,15 @@ Sodium citrate 在投配至所代表生产批次时作为一项配料或加工�
 
 Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项配料或加工助剂投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Polydimethylsiloxane antifoam
 - 流属性/单位：Mass / kg
 - 数量规则：扣除有记录退料后的实测领用质量，或由经核实配方和产量计算的批次投配量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_formulation_records`
 - 来源：`eu-fdm-bref-2019`
@@ -336,13 +368,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 跨越设施边界供应给接收与制备的 Potable mains water 与直接环境取水及回收水分别记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：市政饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：直接归属给接收与制备的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -351,13 +385,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Electricity, medium voltage, grid mix 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：中压电力，电网组合
 - 流属性/单位：Energy / kWh
 - 数量规则：实测用电量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -366,13 +402,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Purchased steam 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -381,13 +419,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Purchased hot water 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -396,13 +436,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Natural gas 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -411,13 +453,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Diesel fuel 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：柴油燃料
 - 流属性/单位：Energy / MJ
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -426,13 +470,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 接收与制备消耗的 Liquefied petroleum gas 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给接收与制备；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -441,13 +487,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 向服务于接收与制备的制冷设备补充的 Ammonia refrigerant (R-717) 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -456,13 +504,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 向服务于接收与制备的制冷设备补充的 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（HFC-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -471,13 +521,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 向服务于接收与制备的制冷设备补充的 R-404A refrigerant 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：R-404A refrigerant
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -490,13 +542,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 为接收与制备从环境直接取用的 Water, ground 作为一项基本流投入记录，不与管网供水重复。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：地下水
 - 流属性/单位：Volume / m3
 - 数量规则：归属给接收与制备的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -505,13 +559,15 @@ Polydimethylsiloxane antifoam 在投配至所代表生产批次时作为一项�
 
 为接收与制备从环境直接取用的 Water, surface 作为一项基本流投入记录，不与管网供水重复。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：地表水
 - 流属性/单位：Volume / m3
 - 数量规则：归属给接收与制备的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -529,7 +585,7 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 - 数量规则：与乳品投入、配料、留存库存、共产品和已记录损失核对后的实测转移质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_mass_and_solids_balance`
@@ -544,7 +600,7 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 - 数量规则：同一生产期间的实测输出质量，并保留组成和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
@@ -559,7 +615,7 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 - 数量规则：同一生产期间的实测输出质量，并保留组成和去向
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
@@ -571,13 +627,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 离开接收或制备过程的 Rejected raw milk 作为一项废物交换记录，并保留其实测去向。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Rejected raw milk
 - 流属性/单位：Mass / kg
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-fdm-bref-2019`
@@ -586,13 +644,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 离开接收或制备过程的 Rejected dairy cream 作为一项废物交换记录，并保留其实测去向。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Rejected dairy cream
 - 流属性/单位：Mass / kg
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-fdm-bref-2019`
@@ -601,13 +661,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 离开接收或制备过程的 Dairy formulation spill 作为一项废物交换记录，并保留其实测去向。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：Dairy formulation spill
 - 流属性/单位：Mass / kg
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-fdm-bref-2019`
@@ -618,13 +680,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Carbon dioxide, fossil, to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -633,13 +697,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Methane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：甲烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -648,13 +714,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Dinitrogen monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -663,13 +731,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Nitrogen monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -678,13 +748,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Nitrogen dioxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -693,13 +765,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Carbon monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -708,13 +782,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的现场燃烧产生的 Sulfur dioxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -723,13 +799,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的制冷设备释放的 Ammonia to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -738,13 +816,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的制冷设备释放的 1,1,1,2-Tetrafluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -753,13 +833,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的制冷设备释放的 Pentafluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：五氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -768,13 +850,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 服务于接收与制备的制冷设备释放的 1,1,1-Trifluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测预制乳混合料。
+
 - 选定流：1,1,1-三氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测预制乳混合料
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -789,13 +873,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 进入符合条件处理的 Prepared dairy mix 与制备阶段输出为同一项内部产品。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：Prepared dairy mix
 - 流属性/单位：Mass / kg
 - 数量规则：所代表批次或期间的实测转移质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-pef-2021-2279`
@@ -804,13 +890,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 跨越设施边界供应给符合条件处理的 Potable mains water 与直接环境取水及回收水分别记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：市政饮用水
 - 流属性/单位：Volume / m3
 - 数量规则：直接归属给符合条件处理的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -819,13 +907,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Electricity, medium voltage, grid mix 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：中压电力，电网组合
 - 流属性/单位：Energy / kWh
 - 数量规则：实测用电量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -834,13 +924,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Purchased steam 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -849,13 +941,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Purchased hot water 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -864,13 +958,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Natural gas 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -879,13 +975,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Diesel fuel 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：柴油燃料
 - 流属性/单位：Energy / MJ
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -894,13 +992,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 符合条件处理消耗的 Liquefied petroleum gas 作为一项载能交换记录，并与所有其他能源投入分开。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给符合条件处理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
 - 来源：`eu-fdm-bref-2019`
@@ -909,13 +1009,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 向服务于符合条件处理的制冷设备补充的 Ammonia refrigerant (R-717) 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：氨制冷剂（R-717）
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -924,13 +1026,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 向服务于符合条件处理的制冷设备补充的 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：1,1,1,2-四氟乙烷制冷剂（HFC-134a）
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -939,13 +1043,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 向服务于符合条件处理的制冷设备补充的 R-404A refrigerant 作为一项产品投入记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：R-404A refrigerant
 - 流属性/单位：Mass / kg
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -958,13 +1064,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 为符合条件处理从环境直接取用的 Water, ground 作为一项基本流投入记录，不与管网供水重复。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：地下水
 - 流属性/单位：Volume / m3
 - 数量规则：归属给符合条件处理的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -973,13 +1081,15 @@ Prepared dairy mix 是从接收与制备转入符合条件处理的一项内部�
 
 为符合条件处理从环境直接取用的 Water, surface 作为一项基本流投入记录，不与管网供水重复。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：地表水
 - 流属性/单位：Volume / m3
 - 数量规则：归属给符合条件处理的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -997,7 +1107,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：与预制混合料、除水量、留存库存、共产品和已记录损失核对后的实测输出质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_mass_and_solids_balance`
@@ -1007,13 +1117,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 浓缩过程中回收的 Process condensate 在复用或离开处理核算边界时作为一项产品输出。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：Process condensate
 - 流属性/单位：Volume / m3
 - 数量规则：实测输出量，并保留质量、去向以及复用或市场状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1022,13 +1134,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 膜浓缩操作产生并作为可用共产品离开的 Milk permeate 作为一项正产品输出记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：Milk permeate
 - 流属性/单位：Mass / kg
 - 数量规则：实测输出量，并保留质量、去向以及复用或市场状态
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-fdm-bref-2019`
@@ -1039,13 +1153,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 从处理阶段转出的 Off-specification treated dairy product 作为一项废物交换记录。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：Off-specification treated dairy product
 - 流属性/单位：Mass / kg
 - 数量规则：仅一次归属给已记录回收或处理去向的实测转出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_mass_and_solids_balance`
 - 来源：`eu-fdm-bref-2019`
@@ -1056,13 +1172,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Carbon dioxide, fossil, to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1071,13 +1189,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Methane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：甲烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1086,13 +1206,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Dinitrogen monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：氧化亚氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1101,13 +1223,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Nitrogen monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：一氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1116,13 +1240,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Nitrogen dioxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：二氧化氮，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1131,13 +1257,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Carbon monoxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：一氧化碳，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1146,13 +1274,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的现场燃烧产生的 Sulfur dioxide to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：二氧化硫，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1161,13 +1291,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的制冷设备释放的 Ammonia to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：氨，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1176,13 +1308,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的制冷设备释放的 1,1,1,2-Tetrafluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：1,1,1,2-四氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1191,13 +1325,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的制冷设备释放的 Pentafluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：五氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1206,13 +1342,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 服务于符合条件处理的制冷设备释放的 1,1,1-Trifluoroethane to air 作为一项基本流输出报告。
 
+原始记录基准　每 kg 实测处理后中间产品。
+
 - 选定流：1,1,1-三氟乙烷，排入空气
 - 流属性/单位：Mass / kg
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 实测处理后中间产品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
 - 来源：`eu-fdm-bref-2019`
@@ -1232,7 +1370,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：转入灌装或散装发运的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_released_product`
@@ -1247,7 +1385,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1262,7 +1400,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1277,7 +1415,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1292,7 +1430,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1307,7 +1445,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1322,7 +1460,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1337,7 +1475,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1352,7 +1490,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1367,7 +1505,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1382,7 +1520,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1397,7 +1535,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：扣除有记录退料后的实测组件领用质量，并与灌装单元和对应废料流核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1412,7 +1550,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测用电量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -1427,7 +1565,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1442,7 +1580,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1457,7 +1595,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1472,7 +1610,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1487,7 +1625,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给灌装与工厂门口储存；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -1502,7 +1640,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -1517,7 +1655,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -1532,7 +1670,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由制冷剂维修与库存记录实测的补充质量；不得把系统总充注量当作补充量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emission_records`
@@ -1550,12 +1688,14 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 仅当放行的符合条件产品为乳时，才保留带 UUID 的 Milk 参考流。稀奶油或语义不同的产品在建模或发布前必须采用另行复核的替代流。
 
+产出计量　作为定量参考的恰好 1 kg 净放行产品。
+
 - 选定流：牛奶 `84a8c346-2832-400b-a2a6-421ef7701958`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- 数量规则：作为定量参考的恰好 1 kg 净放行产品
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_released_product`
@@ -1572,7 +1712,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：不含已分别记录包装质量的实测拒收产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1587,7 +1727,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1602,7 +1742,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1617,7 +1757,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1632,7 +1772,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1647,7 +1787,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1662,7 +1802,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1677,7 +1817,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1692,7 +1832,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1707,7 +1847,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1722,7 +1862,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1737,7 +1877,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_records`
@@ -1754,7 +1894,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1769,7 +1909,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1784,7 +1924,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1799,7 +1939,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1814,7 +1954,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1829,7 +1969,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1844,7 +1984,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1859,7 +1999,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1874,7 +2014,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1889,7 +2029,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1904,7 +2044,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由期初充注量、实测补充量、期末充注量、实测回收量、事故记录及适用时经核实的混合物组成计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -1925,7 +2065,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：直接归属给清洗与卫生的管网水实测体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -1940,7 +2080,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：用保留的经核实浓度把实测商品领用量换算为有效物质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1955,7 +2095,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：用保留的经核实浓度把实测商品领用量换算为有效物质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1970,7 +2110,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：用保留的经核实浓度把实测商品领用量换算为有效物质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -1985,7 +2125,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：用保留的经核实浓度把实测商品领用量换算为有效物质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -2000,7 +2140,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测用电量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_utility_records`
@@ -2015,7 +2155,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测交付蒸汽能量，或由实测蒸汽质量和保留的供应条件计算的能量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2030,7 +2170,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测交付热水能量，或由实测流量及保留的供回水温度计算的能量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2045,7 +2185,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测能量，或使用有记录的供应商热值换算实测气量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2060,7 +2200,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2075,7 +2215,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：使用有记录的供应商热值换算实测燃料量并直接归属给清洗、卫生和废水管理；共享总量仅分配一次并进行核对
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_utility_records`
@@ -2094,7 +2234,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：归属给清洗与卫生的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2109,7 +2249,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：归属给清洗与卫生的实测直接取水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2130,7 +2270,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次转入已记录厂内或厂外处理交换的实测废水体积
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2145,7 +2285,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测单独收集质量；排入废水系统的溶液只计入废水卡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -2160,7 +2300,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测单独收集质量；排入废水系统的溶液只计入废水卡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -2175,7 +2315,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测单独收集质量；排入废水系统的溶液只计入废水卡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -2190,7 +2330,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测单独收集质量；排入废水系统的溶液只计入废水卡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cleaning_records`
@@ -2205,7 +2345,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测湿质量，以及用于处理链接或分配时的实测干物质
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2220,7 +2360,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：仅一次归属给已记录回收或处理去向的实测收集质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2237,7 +2377,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2252,7 +2392,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2267,7 +2407,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2282,7 +2422,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2297,7 +2437,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2312,7 +2452,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2327,7 +2467,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：实测烟气质量，或由分别记录的燃料投入和保留的经核实因子计算的物质质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_direct_emission_records`
@@ -2342,7 +2482,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2357,7 +2497,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2372,7 +2512,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2387,7 +2527,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2402,7 +2542,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2417,7 +2557,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 - 数量规则：由实测直接排放体积和具有代表性的实测浓度按一致单位计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：经直接归属或分配后每 1 kg 净放行产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_water_and_wastewater_records`
@@ -2439,15 +2579,15 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_identity_and_mass` | `receipt_and_preparation` | 乳基料和验收物料 | 接收、供应商、合格证、衡器、储罐和库存记录 | 产品身份；供应商；物种；批次；毛/净质量；组成；温度；拒收；期初/期末库存 | 校准衡器或储罐，并与供应商和验收记录核对 | kg；组成单位 | 每次交付和每批 | 代表性生产期间 | 所有供料点和接收罐 | 验收投入加库存变化后归属至代表批次 | 校准；合格证；验收记录；核对表 |
-| `cp_formulation_records` | `receipt_and_preparation` | 甜味剂和配料 | 物料清单、批记录、领料和退料记录 | 配料身份；批次；领料质量；退料；投料量；配方版本；产量 | 仓库领料和批次投料与放行批次核对 | kg | 每批 | 代表性生产期间 | 所有配料线 | 每批净领料质量直接归属 | 批准配方；衡器校准；批次签字 |
-| `cp_mass_and_solids_balance` | `receipt_and_preparation`; `qualifying_treatment` | 中间产品、共产品、除水和损失 | 储罐、仪表、实验室、库存、回收和废物记录 | 期初/期末库存；湿质量；组成；转序；回收水；共产品；损失 | 对每个有界过程核对湿质量和实测组成 | kg；kg 固形物；m3 | 每批或每日 | 代表性生产期间 | 所有纳入的容器和管线 | 仅在批次/过程核对后汇总 | 签字平衡表；实验室 QA；异常记录 |
-| `cp_utility_records` | 所有过程 | 电力、燃料、热、蒸汽、制冷和压缩空气 | 分表、发票、燃料、运行时间和设备记录 | 载能体；表计起止；数量；单位；设备；运行时间；分配键 | 优先分表；否则由设备记录计算或分配剩余设施总量 | kWh；MJ；载能体单位 | 连续、每批或每月 | 与产品输出相同期间 | 所有纳入操作 | 优先直接归属，仅分配剩余共享总量 | 表计校准；发票核对；计算工作簿 |
-| `cp_released_product` | `filling_and_storage` | 处理后投入和放行参考产品 | 灌装、散装发运、衡器、放行、仓库和库存记录 | 实际产品名称；产品流 UUID；gate 结果；净质量；组成；包装；放行状态；温度；库存 | 校准灌装或发运计量并与放行批次核对 | kg | 每批 | 代表性生产期间 | 所有灌装和散装发运线 | 仅汇总验收放行净质量 | 放行合格证；衡器校准；人工流适配复核 |
-| `cp_packaging_records` | `filling_and_storage` | 包装和包装废物 | 物料清单、领料、退料、废料和灌装件数记录 | 材料；组件；件均质量；领料数量；退料；废料；灌装件数 | 质量记录或件数乘以实测组件质量 | kg；件数 | 每批或每班 | 代表性生产期间 | 所有包装线 | 按组件计算单位放行质量的净材料 | 供应商规格；件数质量检查；核对表 |
-| `cp_cleaning_records` | `sanitation_and_effluent` | 水和清洗剂 | CIP 配方、流量计、投加、采购和周期记录 | 回路；周期；水；化学品身份；浓度；投加量；持续时间；回收体积 | 按回路计量水和化学品投加，并核对采购和库存 | m3；kg | 每周期或每班 | 代表性生产期间 | 所有产品接触回路和清洗区域 | 优先直接归属周期，透明分配共享周期 | 仪表校准；配方控制；领料核对 |
-| `cp_water_and_wastewater_records` | `receipt_and_preparation`; `qualifying_treatment`; `sanitation_and_effluent` | 管网水、直接取水、回收水、废水、污泥和水体排放 | 流量计、采样、实验室、污泥和发运记录 | 来源；体积；去向；浓度；采样时间；污泥湿/干质量；处理路线 | 计量流量，并用代表性采样计算负荷 | m3；kg；浓度单位 | 连续计量体积并按计划采样 | 代表性生产期间 | 所有排水口、回收点和处理出口 | 防止场外废物流与直接排放重复计量 | 校准；样品流转；实验室 QA；发运凭证 |
-| `cp_direct_emission_records` | `receipt_and_preparation`; `qualifying_treatment`; `filling_and_storage`; `sanitation_and_effluent` | 直接燃烧和制冷剂排放 | 燃料、烟气、制冷剂充注、维修、回收和事件记录 | 物质；区室；燃料；实测排放；充注；补充；回收；因子 | 直接测量或由采集记录透明计算 | kg | 事件、维修或报告期 | 代表性生产期间 | 所有纳入的燃烧和制冷设备 | 按物质汇总并归属至致因操作 | 监测报告；维修记录；因子/版本记录 |
+| `cp_material_identity_and_mass` | `receipt_and_preparation` | 乳基料和验收物料 | 接收、供应商、合格证、衡器、储罐和库存记录 | 产品身份；供应商；物种；批次；毛/净质量；组成；温度；拒收；期初/期末库存 | 校准衡器或储罐，并与供应商和验收记录核对。验收投入加库存变化后归属至代表批次 | kg；组成单位 | 每次交付和每批 | 代表性生产期间 | 所有供料点和接收罐 | 每 1 kg 参考流 | 校准；合格证；验收记录；核对表 |
+| `cp_formulation_records` | `receipt_and_preparation` | 甜味剂和配料 | 物料清单、批记录、领料和退料记录 | 配料身份；批次；领料质量；退料；投料量；配方版本；产量 | 仓库领料和批次投料与放行批次核对。每批净领料质量直接归属 | kg | 每批 | 代表性生产期间 | 所有配料线 | 每 1 kg 参考流 | 批准配方；衡器校准；批次签字 |
+| `cp_mass_and_solids_balance` | `receipt_and_preparation`; `qualifying_treatment` | 中间产品、共产品、除水和损失 | 储罐、仪表、实验室、库存、回收和废物记录 | 期初/期末库存；湿质量；组成；转序；回收水；共产品；损失 | 对每个有界过程核对湿质量和实测组成。仅在批次/过程核对后汇总 | kg；kg 固形物；m3 | 每批或每日 | 代表性生产期间 | 所有纳入的容器和管线 | 每 1 kg 参考流 | 签字平衡表；实验室 QA；异常记录 |
+| `cp_utility_records` | 所有过程 | 电力、燃料、热、蒸汽、制冷和压缩空气 | 分表、发票、燃料、运行时间和设备记录 | 载能体；表计起止；数量；单位；设备；运行时间；分配键 | 优先分表；否则由设备记录计算或分配剩余设施总量。优先直接归属，仅分配剩余共享总量 | kWh；MJ；载能体单位 | 连续、每批或每月 | 与产品输出相同期间 | 所有纳入操作 | 每 1 kg 参考流 | 表计校准；发票核对；计算工作簿 |
+| `cp_released_product` | `filling_and_storage` | 处理后投入和放行参考产品 | 灌装、散装发运、衡器、放行、仓库和库存记录 | 实际产品名称；产品流 UUID；gate 结果；净质量；组成；包装；放行状态；温度；库存 | 校准灌装或发运计量并与放行批次核对。仅汇总验收放行净质量 | kg | 每批 | 代表性生产期间 | 所有灌装和散装发运线 | 每 1 kg 参考流 | 放行合格证；衡器校准；人工流适配复核 |
+| `cp_packaging_records` | `filling_and_storage` | 包装和包装废物 | 物料清单、领料、退料、废料和灌装件数记录 | 材料；组件；件均质量；领料数量；退料；废料；灌装件数 | 质量记录或件数乘以实测组件质量。按组件计算单位放行质量的净材料 | kg；件数 | 每批或每班 | 代表性生产期间 | 所有包装线 | 每 1 kg 参考流 | 供应商规格；件数质量检查；核对表 |
+| `cp_cleaning_records` | `sanitation_and_effluent` | 水和清洗剂 | CIP 配方、流量计、投加、采购和周期记录 | 回路；周期；水；化学品身份；浓度；投加量；持续时间；回收体积 | 按回路计量水和化学品投加，并核对采购和库存。优先直接归属周期，透明分配共享周期 | m3；kg | 每周期或每班 | 代表性生产期间 | 所有产品接触回路和清洗区域 | 每 1 kg 参考流 | 仪表校准；配方控制；领料核对 |
+| `cp_water_and_wastewater_records` | `receipt_and_preparation`; `qualifying_treatment`; `sanitation_and_effluent` | 管网水、直接取水、回收水、废水、污泥和水体排放 | 流量计、采样、实验室、污泥和发运记录 | 来源；体积；去向；浓度；采样时间；污泥湿/干质量；处理路线 | 计量流量，并用代表性采样计算负荷。防止场外废物流与直接排放重复计量 | m3；kg；浓度单位 | 连续计量体积并按计划采样 | 代表性生产期间 | 所有排水口、回收点和处理出口 | 每 1 kg 参考流 | 校准；样品流转；实验室 QA；发运凭证 |
+| `cp_direct_emission_records` | `receipt_and_preparation`; `qualifying_treatment`; `filling_and_storage`; `sanitation_and_effluent` | 直接燃烧和制冷剂排放 | 燃料、烟气、制冷剂充注、维修、回收和事件记录 | 物质；区室；燃料；实测排放；充注；补充；回收；因子 | 直接测量或由采集记录透明计算。按物质汇总并归属至致因操作 | kg | 事件、维修或报告期 | 代表性生产期间 | 所有纳入的燃烧和制冷设备 | 每 1 kg 参考流 | 监测报告；维修记录；因子/版本记录 |
 
 ### 计算规则
 
@@ -2459,6 +2599,7 @@ Treated non-solid dairy product 是在灌装前离开所声明浓缩或加甜及
 | `calc_allocation` | 剩余共享负担 | 产品 i 归属量 = 共享量 × 产品 i 的有记录因子；因子来自同期间前景物理或经济记录且合计为 1 | 共享总量；输出记录；因子基准 | 按输出归属的量 | `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | 制冷系统 | 制冷剂排放 = 期初充注 + 补充 - 期末充注 - 回收量；负值或无法解释结果须核对 | 充注、补充、期末充注、回收 | 按制冷剂种类的 kg 排放量 | `eu-fdm-bref-2019` |
 | `calc_direct_water_load` | 废水直接排放 | 排放物质负荷 = 实测排水体积 × 代表性实测浓度，单位须一致 | 体积；浓度；换算 | kg 排放物质 | `eu-fdm-bref-2019` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

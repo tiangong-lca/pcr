@@ -35,11 +35,11 @@ The minimum inventory below represents common camera assembly, cleaning, testing
 | How much | One accepted finished camera in the declared factory-gate package state |
 | How well | Conforming to the manufacturer's model-specific exposure, shutter, film-transport, optical, safety, and final-inspection requirements |
 | How long or cycle | One manufactured camera; use-phase exposures and service life are outside this factory-gate functional unit |
-| reference_flow_link | Output row `finished_camera` normalized by the measured mass of one accepted camera |
+| reference_flow_link | `finished_camera` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured mass in kg of one accepted finished camera in the declared package state |
+| Reference amount | M |
 | Reference product flow | Photographic (including cinematographic) cameras `62021d26-e0c1-433c-90b7-0cee3dbced9a` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -48,6 +48,10 @@ The minimum inventory below represents common camera assembly, cleaning, testing
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
 
+Product and gate — Output row `finished_camera` normalized by the measured mass of one accepted camera
+
+Quantity basis — Measured mass in kg of one accepted finished camera in the declared package state
+
 ## 4. Measurement and Unit Rules
 
 | rule_id | Applies to | Required property | Required unit | Rule |
@@ -55,6 +59,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `reference_product_mass` | reference product and mass-normalized inventory | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Weigh accepted cameras in the declared package state or sum verified net-product and included-package masses; report the number of cameras represented and divide all foreground exchanges by accepted output mass. |
 | `electricity_energy` | purchased electricity | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve the metered energy record; when records are in kWh, convert to MJ using 1 kWh = 3.6 MJ and retain the original reading. |
 | `water_mass_conversion` | process water and cleaning wastewater | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records; when water is metered by volume, convert with measured or declared density for the recorded temperature and retain the volume, density, and conversion basis. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -101,7 +106,7 @@ Record the mass of the one housing component or housing subassembly installed in
 - Amount rule: measured or verified bill-of-material mass entering the camera manufacturing process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -116,7 +121,7 @@ Record the mass of the optical lens element installed in the declared fixed-lens
 - Amount rule: measured or supplier-verified mass of the included optical lens element
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -131,7 +136,7 @@ Record the mass of the one shutter assembly installed in accepted and rejected c
 - Amount rule: measured or supplier-verified shutter assembly mass issued to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -146,7 +151,7 @@ Record the mass of the one film transport mechanism installed in accepted and re
 - Amount rule: measured or supplier-verified film transport mechanism mass issued to production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_mass`
@@ -161,7 +166,7 @@ Record electricity delivered to the camera-production operations, including allo
 - Amount rule: metered or invoice-reconciled electricity attributable to camera production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electricity`
@@ -176,7 +181,7 @@ Record process water delivered for on-site cleaning, plating, polishing, or othe
 - Amount rule: measured process-water mass attributable to camera production
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water`
@@ -191,7 +196,7 @@ Record Isopropanol crossing the foreground boundary for camera or component clea
 - Amount rule: net measured Isopropanol input after documented returns and recovered solvent carried across the reporting-period boundary
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_isopropanol`
@@ -206,7 +211,7 @@ Record the mass of the corrugated board box included in the declared primary pac
 - Amount rule: measured or supplier-specified mass of corrugated board boxes used for accepted cameras
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -224,12 +229,14 @@ Record the mass of the corrugated board box included in the declared primary pac
 
 Record only cameras that passed the declared final inspection and are in the declared factory-gate package state. Keep accepted output separate from reworked, rejected, or work-in-progress units.
 
+Output measurement — measured accepted finished-camera mass in the declared package state.
+
 - Selected flow: Photographic (including cinematographic) cameras `62021d26-e0c1-433c-90b7-0cee3dbced9a`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted finished-camera mass in the declared package state
+- Amount rule: M kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one accepted camera represented by its measured kg output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_output`
@@ -246,7 +253,7 @@ Record the mass of complete camera assemblies rejected from final inspection and
 - Amount rule: measured mass of rejected complete camera assemblies leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_rejected_camera`
@@ -261,7 +268,7 @@ Record cleaning wastewater when it leaves the foreground process for on-site or 
 - Amount rule: measured or water-balance-derived mass of cleaning wastewater transferred for treatment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_wastewater`
@@ -278,7 +285,7 @@ Record direct Isopropanol releases to unspecified air from foreground cleaning, 
 - Amount rule: measured direct air release or solvent-balance residual assigned to air with documented assumptions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg accepted finished camera output
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_isopropanol_air`
@@ -299,15 +306,16 @@ Record direct Isopropanol releases to unspecified air from foreground cleaning, 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass` | `camera_manufacturing` | housing, lens, shutter, and film-transport component inputs | bill of materials, issue records, supplier specifications, and verification weights | component identity; material; supplier; delivered state; mass per component; units issued; returns; rejects; camera model | reconcile production issues and returns to the approved bill of materials; verify representative component masses on calibrated scales | kg | each model or bill-of-material revision; aggregate monthly | complete reporting period with opening and closing work-in-progress reconciled | every reporting site and outsourced operation included in the foreground boundary | sum net issued mass by component and model, then divide by accepted output mass | approved bill of materials; supplier specification; calibration record; issue-return reconciliation |
-| `cp_electricity` | `camera_manufacturing` | purchased electricity input | submeter readings and reconciled electricity invoices | meter id; opening and closing reading; unit; line; downtime; shared-load driver; invoice total | read dedicated meters where available and reconcile to site invoices; allocate shared loads under section 7 | kWh and MJ | at least monthly | complete reporting period | all camera-production and attributable support equipment at each site | convert kWh to MJ, sum attributable energy, and divide by accepted output mass | meter calibration or utility record; invoice reconciliation; allocation worksheet |
-| `cp_water` | `camera_manufacturing` | process water input | water meter, batch record, and water-source record | meter id; volume or mass; temperature; density if converted; operation; source; reuse; discharge link | meter process water or reconcile batch additions and returns; exclude unrelated sanitary water | kg and m3 | each batch or at least monthly | complete reporting period | all included cleaning, plating, polishing, and other wet operations | convert volume to mass when needed, subtract documented closed-loop carryover only, and divide by accepted output mass | meter calibration; batch sheet; density basis; water balance |
-| `cp_isopropanol` | `camera_manufacturing` | Isopropanol product input | purchase, issue, return, recovery, and stock records | purity; beginning stock; purchases; issues; returns; recovered stock; ending stock; waste transfer | perform a reporting-period solvent inventory by material identity and reconcile storage changes | kg | each issue and monthly reconciliation | complete reporting period | all included cleaning stations, storage, and recovery units | beginning stock plus purchases minus ending stock, documented returns, and exported recovered solvent; divide net input by accepted output mass | stock ledger; purchase records; issue tickets; recovery records |
-| `cp_packaging` | `camera_manufacturing` | corrugated board box input | packaging bill of materials, supplier specification, and verification weights | box grade; dimensions; mass per box; boxes issued; returns; damaged boxes; cameras packed | reconcile boxes issued and returned; verify representative mass on a calibrated scale | kg | each packaging revision; aggregate monthly | complete reporting period | every packing line in the foreground boundary | multiply verified box mass by net boxes used and divide by accepted output mass | packaging specification; scale calibration; issue-return reconciliation |
+| `cp_component_mass` | `camera_manufacturing` | housing, lens, shutter, and film-transport component inputs | bill of materials, issue records, supplier specifications, and verification weights | component identity; material; supplier; delivered state; mass per component; units issued; returns; rejects; camera model | reconcile production issues and returns to the approved bill of materials; verify representative component masses on calibrated scales. sum net issued mass by component and model, then divide by accepted output mass | kg | each model or bill-of-material revision; aggregate monthly | complete reporting period with opening and closing work-in-progress reconciled | every reporting site and outsourced operation included in the foreground boundary | per reference flow | approved bill of materials; supplier specification; calibration record; issue-return reconciliation |
+| `cp_electricity` | `camera_manufacturing` | purchased electricity input | submeter readings and reconciled electricity invoices | meter id; opening and closing reading; unit; line; downtime; shared-load driver; invoice total | read dedicated meters where available and reconcile to site invoices; allocate shared loads under section 7. convert kWh to MJ, sum attributable energy, and divide by accepted output mass | kWh and MJ | at least monthly | complete reporting period | all camera-production and attributable support equipment at each site | per reference flow | meter calibration or utility record; invoice reconciliation; allocation worksheet |
+| `cp_water` | `camera_manufacturing` | process water input | water meter, batch record, and water-source record | meter id; volume or mass; temperature; density if converted; operation; source; reuse; discharge link | meter process water or reconcile batch additions and returns; exclude unrelated sanitary water. convert volume to mass when needed, subtract documented closed-loop carryover only, and divide by accepted output mass | kg and m3 | each batch or at least monthly | complete reporting period | all included cleaning, plating, polishing, and other wet operations | per reference flow | meter calibration; batch sheet; density basis; water balance |
+| `cp_isopropanol` | `camera_manufacturing` | Isopropanol product input | purchase, issue, return, recovery, and stock records | purity; beginning stock; purchases; issues; returns; recovered stock; ending stock; waste transfer | perform a reporting-period solvent inventory by material identity and reconcile storage changes. beginning stock plus purchases minus ending stock, documented returns, and exported recovered solvent; divide net input by accepted output mass | kg | each issue and monthly reconciliation | complete reporting period | all included cleaning stations, storage, and recovery units | per reference flow | stock ledger; purchase records; issue tickets; recovery records |
+| `cp_packaging` | `camera_manufacturing` | corrugated board box input | packaging bill of materials, supplier specification, and verification weights | box grade; dimensions; mass per box; boxes issued; returns; damaged boxes; cameras packed | reconcile boxes issued and returned; verify representative mass on a calibrated scale. multiply verified box mass by net boxes used and divide by accepted output mass | kg | each packaging revision; aggregate monthly | complete reporting period | every packing line in the foreground boundary | per reference flow | packaging specification; scale calibration; issue-return reconciliation |
 | `cp_finished_output` | `camera_manufacturing` | accepted finished camera output | final inspection, packing, count, and mass records | model; serial or lot; accepted count; rejected count; net mass; packaged mass; package contents; inspection status | count only passed units and weigh a representative sample or every unit under a documented sampling plan | kg and item | each lot or shift | complete reporting period | all final inspection and packing points | sum accepted packaged mass by declared configuration; use as the normalization denominator | final inspection record; scale calibration; sampling plan; packing record |
-| `cp_rejected_camera` | `camera_manufacturing` | rejected complete camera assembly output | nonconformance, rework, and waste transfer records | model; reject reason; mass; disposition; rework return date; destination | segregate complete-camera rejects from component scrap and packaging waste; weigh transfers | kg | each event; aggregate monthly | complete reporting period including unresolved rework stock | all final inspection and rework areas | sum complete-camera rejects leaving the process and divide by accepted output mass | nonconformance report; scale calibration; transfer manifest; rework reconciliation |
-| `cp_cleaning_wastewater` | `camera_manufacturing` | cleaning wastewater output | discharge meter, tank transfer, composition analysis, and water balance | mass or volume; density; operation; contaminants; hazardous status; destination; treatment route | meter or weigh each transfer; if calculated, reconcile water inputs, retained moisture, evaporation, and other documented outlets | kg and m3 | each transfer or at least monthly | complete reporting period | every cleaning operation and wastewater transfer point | sum transferred mass or calculate from a closed water balance, then divide by accepted output mass | meter or scale record; laboratory analysis; transfer manifest; water-balance worksheet |
-| `cp_isopropanol_air` | `camera_manufacturing` | direct Isopropanol emission to air | stack or workplace emission measurement and solvent balance | measured concentration and flow or solvent input; recovered mass; product retention; wastewater and waste mass; stock change; abatement efficiency | prefer representative emission measurement; otherwise calculate the residual of a reconciled Isopropanol balance and document the share assigned to air | kg | measurement campaign plus monthly balance | representative operating conditions and complete reporting period | all included cleaning, drying, storage, and abatement points | sum measured releases or calculated air residual and divide by accepted output mass | analytical report; flow calibration; solvent-balance closure; abatement operating record |
+| `cp_rejected_camera` | `camera_manufacturing` | rejected complete camera assembly output | nonconformance, rework, and waste transfer records | model; reject reason; mass; disposition; rework return date; destination | segregate complete-camera rejects from component scrap and packaging waste; weigh transfers. sum complete-camera rejects leaving the process and divide by accepted output mass | kg | each event; aggregate monthly | complete reporting period including unresolved rework stock | all final inspection and rework areas | per reference flow | nonconformance report; scale calibration; transfer manifest; rework reconciliation |
+| `cp_cleaning_wastewater` | `camera_manufacturing` | cleaning wastewater output | discharge meter, tank transfer, composition analysis, and water balance | mass or volume; density; operation; contaminants; hazardous status; destination; treatment route | meter or weigh each transfer; if calculated, reconcile water inputs, retained moisture, evaporation, and other documented outlets. sum transferred mass or calculate from a closed water balance, then divide by accepted output mass | kg and m3 | each transfer or at least monthly | complete reporting period | every cleaning operation and wastewater transfer point | per reference flow | meter or scale record; laboratory analysis; transfer manifest; water-balance worksheet |
+| `cp_isopropanol_air` | `camera_manufacturing` | direct Isopropanol emission to air | stack or workplace emission measurement and solvent balance | measured concentration and flow or solvent input; recovered mass; product retention; wastewater and waste mass; stock change; abatement efficiency | prefer representative emission measurement; otherwise calculate the residual of a reconciled Isopropanol balance and document the share assigned to air. sum measured releases or calculated air residual and divide by accepted output mass | kg | measurement campaign plus monthly balance | representative operating conditions and complete reporting period | all included cleaning, drying, storage, and abatement points | per reference flow | analytical report; flow calibration; solvent-balance closure; abatement operating record |
+| `cp_accepted_unit_mass` | `camera_manufacturing` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or the verified sum of the product and included packaging masses. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -319,6 +327,7 @@ Record direct Isopropanol releases to unspecified air from foreground cleaning, 
 | `calc_isopropanol_input` | Isopropanol input | net Isopropanol input = beginning stock + purchases + transferred-in recovered solvent − ending stock − supplier returns − exported recovered solvent | stock and transaction records by purity-adjusted mass | net Isopropanol product input in kg |  |
 | `calc_isopropanol_air` | Isopropanol direct air emission | air release = net Isopropanol input − mass retained in product − mass in wastewater − mass in exported solvent waste − other measured outputs; negative or materially unclosed balances are invalid | net input; product retention; wastewater; waste transfer; measured outputs | Isopropanol emitted to air in kg |  |
 | `calc_mass_reconciliation` | product and waste mass | reconcile purchased component and packaging mass with accepted output, rejects, measured wastes, stock changes, and documented emissions; investigate material imbalance instead of assigning it to an unspecified flow | component inputs; packaging inputs; output; rejects; wastes; stock change; direct emissions | mass-balance closure statement |  |
+| `calc_accepted_unit` | Declared functional unit | M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

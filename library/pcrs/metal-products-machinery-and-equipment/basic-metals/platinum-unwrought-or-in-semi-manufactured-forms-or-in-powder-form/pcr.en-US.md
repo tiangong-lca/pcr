@@ -35,11 +35,11 @@ Platinum ores and concentrates sold without refinery conversion, platinum compou
 | How much | 1 kg net platinum product at the factory gate |
 | How well | Conforms to the producer's declared platinum mass fraction and form-specific release specification; no universal purity is inferred |
 | How long or cycle | One completed production campaign or accounting period represented by contemporaneous foreground records |
-| reference_flow_link | The reference amount is the measured net mass of the released platinum product represented by inventory row `platinum_product` |
+| reference_flow_link | `platinum_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Platinum, unwrought or in semi-manufactured forms, or in powder form — UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Platinum ores and concentrates sold without refinery conversion, platinum compou
 | Required qualifiers | platinum mass fraction and assay method; physical form; dimensions or particle-size specification when applicable; primary, secondary, or mixed feed route; feed origin and burden treatment; facility geography; refining and finishing technology; production period; allocation method; internal recycle treatment; factory-gate packaging condition |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The reference amount is the measured net mass of the released platinum product represented by inventory row `platinum_product`
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +107,7 @@ The received physical feed lot crosses the foreground refinery boundary once. It
 - Amount rule: Measure received mass and determine dry mass and platinum content from representative sampling and assay; keep each materially distinct feed lot as a separate exchange record.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_feed_mass_assay`
@@ -120,7 +122,7 @@ Purchased or externally supplied 30% hydrochloric acid solution is recorded when
 - Amount rule: Sum weighed or invoiced 30% solution entering the campaign boundary; record actual concentration and convert only with documented solution mass fraction.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -135,7 +137,7 @@ Externally supplied chlorine is recorded for hydrochloric-acid/chlorine dissolut
 - Amount rule: Measure make-up chlorine crossing the facility process boundary for the represented campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -150,7 +152,7 @@ Externally supplied sodium hydroxide is recorded when used for feed treatment, n
 - Amount rule: Sum purchased or make-up sodium hydroxide product mass entering included operations and report solution concentration where applicable.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reagent_records`
@@ -165,7 +167,7 @@ Make-up process water crossing the boundary is recorded for dissolution, washing
 - Amount rule: Meter or otherwise reconcile make-up process water entering included operations; disclose source, quality, and density conversion if volume records are converted to mass.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -180,7 +182,7 @@ Meter-delivered electricity is recorded as one energy exchange. Voltage, grid ge
 - Amount rule: Sum revenue-grade meter readings attributable to included operations, net of documented exported electricity and excluding electricity already embedded in upstream datasets.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -195,7 +197,7 @@ Gaseous natural gas is recorded when combusted in included drying, thermal pretr
 - Amount rule: Record calibrated metered volume at stated reference conditions for the represented campaign.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -213,12 +215,14 @@ Gaseous natural gas is recorded when combusted in included drying, thermal pretr
 
 The released reference product is one declared physical form and one release specification. Different saleable forms or specifications are separate dataset variants, not aggregated exchanges.
 
+Output measurement — Measure net released product mass and assay; normalise the completed inventory to exactly 1 kg of this output.
+
 - Selected flow: Platinum, unwrought or in semi-manufactured forms, or in powder form — UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: Measure net released product mass and assay; normalise the completed inventory to exactly 1 kg of this output.
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_release`
@@ -235,7 +239,7 @@ The weighed hydroxide filter cake leaving wastewater treatment for external reco
 - Amount rule: Weigh cake leaving the foreground boundary, determine dry matter and platinum concentration, and record destination and recovery status.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_residue_records`
@@ -250,7 +254,7 @@ Net acidic chloride-bearing wastewater sent to external treatment or discharge a
 - Amount rule: Meter net wastewater crossing the foreground boundary and retain pH, chloride, suspended-solids, platinum, and other regulated-metal analyses.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -267,7 +271,7 @@ Direct fossil carbon dioxide from on-site combustion of gaseous natural gas in i
 - Amount rule: Calculate fossil CO2 from campaign natural-gas consumption and documented carbon content or supplier emission factor; reconcile with direct emissions monitoring when available.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg released platinum product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -284,18 +288,20 @@ Direct fossil carbon dioxide from on-site combustion of gaseous natural gas in i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_feed_mass_assay` | `platinum_refining_and_finishing` | assayed refinery feed | weighbridge/batch ticket and laboratory assay | lot id; origin; route; gross, tare and net mass; moisture; Pt and co-metal assays; sampling and assay methods; uncertainty; upstream dataset id | Calibrated weighing plus representative sampling and documented laboratory assay | kg; kg Pt/kg dry feed | Every received lot | Same campaigns and period as product output | All included refinery feeds | Keep distinct feed lots; aggregate mass and contained metal only after dry-basis conversion and route tagging | Calibration records; chain of custody; duplicate or certified-reference assay checks |
-| `cp_reagent_records` | `platinum_refining_and_finishing` | hydrochloric acid, chlorine, and sodium hydroxide make-up | tank, scale, flowmeter, batch, and invoice records | reagent id; concentration/purity; opening and closing stock; receipts; returns; recovered-loop quantity; allocation key | Reconcile calibrated storage and dosing records with purchases and production batches | kg product | Each batch; monthly reconciliation | Full represented period | All included operations | External input = opening stock + receipts - closing stock - documented returns; internal recycle reported separately | Meter/scale calibration; supplier certificate; inventory reconciliation |
-| `cp_water_records` | `platinum_refining_and_finishing` | process-water make-up | water meter and balance | source; quality; meter readings; density; recirculation; discharge | Calibrated make-up meters reconciled to recirculation and wastewater records | kg or m3 with conversion | Continuous or each batch; monthly reconciliation | Full represented period | All included water systems | Count only make-up crossing the boundary; retain measured volume and documented density for mass conversion | Meter calibration; water balance; laboratory quality results |
-| `cp_electricity_records` | `platinum_refining_and_finishing` | purchased electricity | revenue/submeter records | meter id; import; export; voltage; grid geography; contract; on-site generation; operation allocation | Revenue meters and calibrated submeters; documented allocation for shared loads | kWh | Continuous; monthly reconciliation | Full represented period | All included operations | Sum imported electricity attributable to included operations minus documented export; do not net unrelated site loads | Utility invoices; meter calibration; submeter coverage and reconciliation |
-| `cp_fuel_records` | `platinum_refining_and_finishing` | gaseous natural gas and direct fossil CO2 | custody-transfer meter, fuel certificate, and emissions calculation | gas volume; temperature; pressure; moisture; heating value; carbon content; meter id; operation; monitoring result | Calibrated metering at stated reference conditions; calculate CO2 from documented carbon data and reconcile with monitoring | m3 gas; kg CO2 | Continuous or each batch; monthly reconciliation | Full represented period | Included fuel-burning equipment only | Aggregate condition-corrected volume; allocate shared equipment by defensible operating records; calculate direct fossil CO2 consistently | Meter calibration; supplier certificate; calculation sheet; emissions-monitor reconciliation |
+| `cp_feed_mass_assay` | `platinum_refining_and_finishing` | assayed refinery feed | weighbridge/batch ticket and laboratory assay | lot id; origin; route; gross, tare and net mass; moisture; Pt and co-metal assays; sampling and assay methods; uncertainty; upstream dataset id | Calibrated weighing plus representative sampling and documented laboratory assay. Keep distinct feed lots; aggregate mass and contained metal only after dry-basis conversion and route tagging | kg; kg Pt/kg dry feed | Every received lot | Same campaigns and period as product output | All included refinery feeds | per 1 kg reference flow | Calibration records; chain of custody; duplicate or certified-reference assay checks |
+| `cp_reagent_records` | `platinum_refining_and_finishing` | hydrochloric acid, chlorine, and sodium hydroxide make-up | tank, scale, flowmeter, batch, and invoice records | reagent id; concentration/purity; opening and closing stock; receipts; returns; recovered-loop quantity; allocation key | Reconcile calibrated storage and dosing records with purchases and production batches. External input = opening stock + receipts - closing stock - documented returns; internal recycle reported separately | kg product | Each batch; monthly reconciliation | Full represented period | All included operations | per 1 kg reference flow | Meter/scale calibration; supplier certificate; inventory reconciliation |
+| `cp_water_records` | `platinum_refining_and_finishing` | process-water make-up | water meter and balance | source; quality; meter readings; density; recirculation; discharge | Calibrated make-up meters reconciled to recirculation and wastewater records. Count only make-up crossing the boundary; retain measured volume and documented density for mass conversion | kg or m3 with conversion | Continuous or each batch; monthly reconciliation | Full represented period | All included water systems | per 1 kg reference flow | Meter calibration; water balance; laboratory quality results |
+| `cp_electricity_records` | `platinum_refining_and_finishing` | purchased electricity | revenue/submeter records | meter id; import; export; voltage; grid geography; contract; on-site generation; operation allocation | Revenue meters and calibrated submeters; documented allocation for shared loads. Sum imported electricity attributable to included operations minus documented export; do not net unrelated site loads | kWh | Continuous; monthly reconciliation | Full represented period | All included operations | per 1 kg reference flow | Utility invoices; meter calibration; submeter coverage and reconciliation |
+| `cp_fuel_records` | `platinum_refining_and_finishing` | gaseous natural gas and direct fossil CO2 | custody-transfer meter, fuel certificate, and emissions calculation | gas volume; temperature; pressure; moisture; heating value; carbon content; meter id; operation; monitoring result | Calibrated metering at stated reference conditions; calculate CO2 from documented carbon data and reconcile with monitoring. Aggregate condition-corrected volume; allocate shared equipment by defensible operating records; calculate direct fossil CO2 consistently | m3 gas; kg CO2 | Continuous or each batch; monthly reconciliation | Full represented period | Included fuel-burning equipment only | per 1 kg reference flow | Meter calibration; supplier certificate; calculation sheet; emissions-monitor reconciliation |
 | `cp_product_release` | `platinum_refining_and_finishing` | released platinum product | final scale, batch release, and assay records | product lot; net mass; Pt assay; physical form; dimensions/particle specification; off-spec return; packaging tare | Calibrated final weighing and documented product-release assay | kg product; kg Pt/kg product | Every released lot | Same campaigns and period as inputs | All covered product lots in one declared dataset variant | Sum conforming net released mass; exclude packaging tare and returned or off-spec material; normalise to 1 kg | Scale calibration; certificate of analysis; release specification; lot traceability |
-| `cp_residue_records` | `platinum_refining_and_finishing` | platinum-bearing hydroxide filter cake | waste manifest, scale, and laboratory analysis | mass; moisture; Pt and regulated-metal concentrations; destination; recovery/disposal status | Weigh each shipment or container and sample using a documented heterogeneous-solid protocol | kg wet and dry cake; kg Pt/kg dry cake | Each shipment or batch | Full represented period | All filter cake crossing the boundary | Aggregate destination-specific dry and wet masses; keep internal returns outside the output | Scale calibration; chain of custody; laboratory QA/QC; waste manifest |
-| `cp_wastewater_records` | `platinum_refining_and_finishing` | acidic chloride-bearing wastewater | flowmeter and composite sample | flow; density; pH; chloride; suspended solids; Pt and regulated metals; treatment stage; destination | Calibrated net-flow measurement plus flow-proportional composite sampling | kg or m3; concentration units | Continuous flow; composite per permit or batch | Full represented period | Net wastewater crossing the foreground boundary | Convert volume to mass only with measured/documented density; calculate loads from matched flow and concentration periods | Flowmeter calibration; laboratory QA/QC; treatment and discharge records |
+| `cp_residue_records` | `platinum_refining_and_finishing` | platinum-bearing hydroxide filter cake | waste manifest, scale, and laboratory analysis | mass; moisture; Pt and regulated-metal concentrations; destination; recovery/disposal status | Weigh each shipment or container and sample using a documented heterogeneous-solid protocol. Aggregate destination-specific dry and wet masses; keep internal returns outside the output | kg wet and dry cake; kg Pt/kg dry cake | Each shipment or batch | Full represented period | All filter cake crossing the boundary | per 1 kg reference flow | Scale calibration; chain of custody; laboratory QA/QC; waste manifest |
+| `cp_wastewater_records` | `platinum_refining_and_finishing` | acidic chloride-bearing wastewater | flowmeter and composite sample | flow; density; pH; chloride; suspended solids; Pt and regulated metals; treatment stage; destination | Calibrated net-flow measurement plus flow-proportional composite sampling. Convert volume to mass only with measured/documented density; calculate loads from matched flow and concentration periods | kg or m3; concentration units | Continuous flow; composite per permit or batch | Full represented period | Net wastewater crossing the foreground boundary | per 1 kg reference flow | Flowmeter calibration; laboratory QA/QC; treatment and discharge records |
 
 ### Calculation Rules
 

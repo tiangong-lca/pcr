@@ -35,11 +35,11 @@ The selected TianGong product flow `Sauce braised products` is a real representa
 | How much | 1 kg net mass of conforming product at factory-gate release |
 | How well | Product identity, meat species and content, formulation family, thermal process, packaging format, readiness state, storage condition, and applicable safety or quality specification are declared |
 | How long or cycle | One production output delivered to the factory gate; labelled shelf-life and required storage condition are declared, while downstream storage losses and use are excluded from this gate dataset |
-| reference_flow_link | 1 kg of the exact TianGong representative product flow `Sauce braised products` in the declared market state |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Sauce braised products `61b586fc-1d4a-4abe-981d-19c27f9a33b0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The selected TianGong product flow `Sauce braised products` is a real representa
 | Required qualifiers | actual product name; meat species and meat-content basis; recipe or formulation family; ready-to-eat or ready-to-heat state; cooking or braising route; chilled, frozen, or shelf-stable state; net mass basis; packaging format; storage temperature; labelled shelf-life; factory-gate geography; production period |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing required qualifiers make the reference-flow definition incomplete.
+
+Use the declared market state of the representative Sauce braised products flow. The conditional storage release is an internal marker, never a second product output.
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record each meat species, cut, processed meat ingredient, and physical state sep
 - Amount rule: Measured accepted mass issued to covered production, including separately reported thawing or trimming losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_bom`
@@ -131,7 +133,7 @@ Record vegetables, cereals, pulses, oils, fats, seasonings, sauces, sugars, salt
 - Amount rule: Measured accepted mass issued to covered production
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_bom`
@@ -154,7 +156,7 @@ Record supplier-to-site transport by material group and route when it is not alr
 - Amount rule: Delivered mass in tonnes multiplied by route distance in kilometres for each mode and leg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Transport service (`transport_service`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_inbound_transport`
@@ -175,7 +177,7 @@ Record direct water abstraction only when the site withdraws water from the envi
 - Amount rule: Metered direct abstraction attributable to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -202,7 +204,7 @@ Track accepted ingredient mass issued to preparation. This is an internal transf
 - Amount rule: Accepted received mass minus recorded receiving and storage losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_ingredient_bom`
@@ -219,7 +221,7 @@ Record rejected, spoiled, damaged, leaked, or temperature-abused food materials 
 - Amount rule: Measured mass rejected or lost before production issue
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -252,7 +254,7 @@ Record the issued masses of all recipe inputs, including separately identified i
 - Amount rule: Batch-issued mass by ingredient and formulation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_ingredient_bom`
@@ -267,7 +269,7 @@ Record potable water intentionally added to the product or used in sauces, brine
 - Amount rule: Metered or recipe-recorded water by use
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -290,7 +292,7 @@ Record electricity used for thawing equipment, cutting, grinding, mixing, pumpin
 - Amount rule: Sub-metered consumption or documented allocation from line-level records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -325,8 +327,8 @@ Record the internal mass sent to thermal processing by batch and formulation fam
 - Amount rule: Total recipe inputs minus separately measured preparation losses and wastewater-carried solids
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg prepared formulation output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_balance`
 - Sources: `eu-pef-method-2021`
@@ -342,7 +344,7 @@ Record bones, fat, skin, trimmings, spilled ingredients, sieving residues, and r
 - Amount rule: Measured residue mass by batch or reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -375,8 +377,8 @@ Record the internal prepared formulation entering the validated heat-treatment o
 - Amount rule: Measured batch mass charged to cooking or braising equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg thermally processed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_batch`
 - Sources: `codex-cxc-1-1969-2022`; `codex-cxc-58-2005`
@@ -390,8 +392,8 @@ Record steam, fuel, hot water, electricity, or other energy carriers separately 
 - Amount rule: Metered energy or documented equipment-level allocation for the thermal process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg thermally processed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
 - Sources: `eu-pef-method-2021`; `codex-cxc-1-1969-2022`
@@ -419,7 +421,7 @@ Record direct water withdrawal only when environmental water is abstracted for t
 - Amount rule: Metered direct abstraction attributable to thermal processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -446,8 +448,8 @@ Record cooked or braised product mass leaving the validated heat-treatment step 
 - Amount rule: Measured conforming mass after thermal processing and declared draining point
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg thermally processed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_batch`
 - Sources: `codex-cxc-1-1969-2022`; `codex-cxc-58-2005`
@@ -463,7 +465,7 @@ Record scorched, spilled, rejected, or otherwise discarded product and separatel
 - Amount rule: Measured rejected or lost mass from thermal processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -488,7 +490,7 @@ When fuel is combusted on site, record each direct air emission by substance usi
 - Amount rule: Measured emission or fuel-use calculation by substance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -517,7 +519,7 @@ Record the internal product mass entering cooling, draining, holding, portioning
 - Amount rule: Measured mass transferred from thermal processing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_post_cook_packaging`
@@ -532,7 +534,7 @@ Record primary, secondary, and tertiary packaging separately by material, recycl
 - Amount rule: Packaging bill of materials or weighed packaging consumption net of unused returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom`
@@ -555,7 +557,7 @@ Record electricity used by cooling, refrigeration, pumps, portioning, filling, s
 - Amount rule: Sub-metered use or documented allocation from line-level electricity records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utilities`
@@ -584,7 +586,7 @@ Record refrigerant leakage by substance when cooling or cold-room equipment is i
 - Amount rule: Service-record mass balance or measured make-up less documented recovery
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -608,10 +610,10 @@ Record the net edible mass of conforming product in the declared market state. `
 
 - Selected flow: Sauce braised products `61b586fc-1d4a-4abe-981d-19c27f9a33b0`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net edible reference product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -627,7 +629,7 @@ Record offcuts, damaged packaging, seal-test rejects, non-conforming finished pr
 - Amount rule: Measured waste mass from post-cook handling and packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -660,7 +662,7 @@ Record water used for equipment, utensils, food-contact surfaces, floors, and cl
 - Amount rule: Metered cleaning water or documented allocation from sanitation-cycle records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -683,7 +685,7 @@ Record detergents, alkalis, acids, disinfectants, and other cleaning chemicals b
 - Amount rule: Purchase or dosing records allocated to covered sanitation cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -706,7 +708,7 @@ Record electricity, steam, or heat used by hot-water preparation, pumps, clean-i
 - Amount rule: Metered use or documented allocation from sanitation-cycle and utility records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -745,7 +747,7 @@ Record wastewater discharged from cleaning, including the declared routing to on
 - Amount rule: Metered discharge or water-balance calculation, with retained unit and conversion basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_records`
@@ -770,7 +772,7 @@ Where wastewater is discharged directly to the environment after on-site treatme
 - Amount rule: Measured effluent concentration multiplied by measured discharge volume, adjusted for sampling basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_quality`
@@ -799,7 +801,7 @@ Record electricity, fuel, water, and treatment chemicals used by on-site waste o
 - Amount rule: Metered or purchase-record quantity attributable to covered treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -816,7 +818,7 @@ Receive the internal food losses, packaging wastes, sludges, and wastewater stre
 - Amount rule: Sum of process-level residual records by destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_records`
@@ -839,7 +841,7 @@ Record saleable fats, broths, meat fragments, or recovered materials as product 
 - Amount rule: Measured dispatched mass by recovered product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -856,7 +858,7 @@ Record each waste and wastewater stream at the site boundary with treatment rout
 - Amount rule: Measured dispatch or discharge quantity by route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -889,7 +891,7 @@ Record the internal finished-product mass and storage duration when controlled s
 - Amount rule: Measured mass-time inventory linked to dispatch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg reference product and recorded storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_storage`
@@ -904,7 +906,7 @@ Record refrigeration, freezing, ventilation, controlled-atmosphere, lighting, an
 - Amount rule: Metered storage electricity allocated using mass-time occupancy or another documented causal driver
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product and recorded storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_storage`
@@ -939,7 +941,7 @@ Record the same reference-product identity and 1 kg net mass at the declared gat
 - Amount rule: 1 kg net edible reference product released at factory gate
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources:
@@ -955,7 +957,7 @@ Record expired, damaged, leaked, temperature-abused, or otherwise rejected produ
 - Amount rule: Measured storage reject mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_storage`
@@ -989,26 +991,26 @@ No additional category-specific elementary output is prescribed.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_ingredient_bom` | `ingredient_receiving_storage`; `preparation_formulation` | Meat and other ingredient receipt, acceptance, issue, and internal transfer | Purchase, receiving, warehouse issue, recipe, batch, and weigh-scale records | ingredient_id; supplier; lot; species_or_material; physical_state; received_mass; accepted_mass; issued_mass; rework_mass; basis; batch_id | Reconcile calibrated scale and ERP or batch records by ingredient and formulation | kg | Each receipt and batch | Representative reporting period covering declared season and product mix | Every included site and covered line | Sum accepted and issued mass by ingredient, exclude unrelated products, and normalize by conforming reference-product mass | Scale calibration, lot traceability, recipe revision, acceptance record, and mass reconciliation |
-| `cp_inbound_transport` | `ingredient_receiving_storage` | Supplier-to-site transport | Delivery note, route, carrier, vehicle-mode, and distance record | material_id; delivered_mass_t; origin; destination; mode; distance_km; load_factor_if_used; upstream_dataset_scope | Collect actual route records where available; otherwise document route model and distance source | tkm | Each route or representative route class | Same period as ingredient receipts | All material groups crossing the site gate | Sum mass_t × distance_km by mode and avoid duplication with delivered-product datasets | Delivery notes, route evidence, and scope check |
-| `cp_water_records` | `preparation_formulation`; `thermal_processing`; `cleaning_sanitation` | Ingredient, process, cleaning, abstracted, and discharged water | Meter, recipe, sanitation-cycle, abstraction, and discharge records | meter_id; source_route; use_route; opening; closing; unit; batch_or_period; discharge_route | Read dedicated meters where available and reconcile shared meters by documented driver | kg or m3 | Each batch, sanitation cycle, or meter interval | Representative reporting period | Every included site and water route | Convert only with declared density; preserve original unit; reconcile water input, product incorporation, evaporation, and wastewater | Meter calibration, invoices, abstraction permits, recipe records, and water balance |
-| `cp_utilities` | `ingredient_receiving_storage`; `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `finished_storage_dispatch` | Electricity, fuel, steam, heat, refrigeration, and utility consumption | Meter, invoice, fuel issue, equipment runtime, and production records | carrier; meter_id; opening; closing; unit; heating_value_basis; runtime; batch_id; line_id; product_mass | Prefer sub-metering; otherwise allocate shared utilities with a documented causal driver | kWh, MJ, or carrier unit | Meter interval and production batch | Representative reporting period covering production and storage variation | Every included site and shared utility system | Sum by carrier, subtract unrelated uses, allocate shared consumption, and normalize by conforming product mass | Meter calibration, invoices, fuel certificates, allocation driver, and reconciliation |
-| `cp_thermal_batch` | `thermal_processing` | Thermal input, processed output, and time-temperature evidence | Batch sheet, equipment log, scale, temperature recorder, and deviation record | batch_id; input_mass; output_mass; start_time; end_time; target_temperature; achieved_temperature; holding_time; reject_mass | Collect from validated batch and monitoring systems | kg; °C; min | Each batch | Entire reporting period | Every included thermal route | Link mass and time-temperature records to the same batch; aggregate only conforming route-equivalent batches | Calibrated scales and sensors, validation evidence, deviation disposition, and batch release |
-| `cp_post_cook_packaging` | `post_cook_packaging` | Post-cook product transfer, cooling, portioning, filling, and rejects | Line scale, cooling log, filler counter, batch, and reject records | batch_id; incoming_mass; drained_mass; packed_mass; bulk_mass; reject_mass; cooling_time; cooling_temperature | Collect per production batch and reconcile product transfers | kg; °C; min | Each batch | Entire reporting period | Every included line | Sum conforming output and separately report drained liquid, rejects, and internal transfers | Scale calibration, line reconciliation, cooling log, and release record |
-| `cp_packaging_bom` | `post_cook_packaging` | Primary, secondary, and tertiary packaging | Packaging specification, issue, return, scrap, and production records | packaging_id; material; level; unit_mass; units_issued; unused_returns; scrap_mass; reuse_count | Use product-specific packaging BoM and reconcile with stock issues | kg | Each packaging specification and production period | Same period as product output | Every included packaging configuration | Net packaging consumption = issues − unused returns; report scrap separately and normalize by net edible product mass | Supplier specification, unit-mass check, stock reconciliation, and packaging revision |
-| `cp_cleaning_records` | `cleaning_sanitation` | Cleaning water, chemicals, energy, and sanitation cycles | SSOP or sanitation programme, dosing, meter, runtime, and chemical issue records | cycle_id; area_or_equipment; water; chemical_product; concentration; dose; contact_time; energy; linked_campaign | Collect each sanitation cycle and link shared cycles to covered production using documented campaign or line basis | kg; m3; kWh; MJ | Each cycle | Entire reporting period | Product-contact and process areas within the boundary | Sum resources by cycle, exclude unrelated areas, allocate shared cycles causally, and normalize by covered product mass | Written procedure, dosing verification, meter evidence, concentration check, and completion record |
-| `cp_waste_records` | `ingredient_receiving_storage`; `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `wastewater_waste_handling` | Food loss, rejects, packaging waste, sludge, recovered products, and dispatched residuals | Bin scale, waste manifest, invoice, transfer note, and treatment record | stream_id; material; product_or_waste_status; mass; volume; destination; treatment_route; hazardous_status; batch_or_period | Weigh by stream where feasible and reconcile internal transfer with site-boundary dispatch | kg or m3 | Each dispatch and reporting interval | Same period as product output | Every included site and residual route | Sum by stream and fate, avoid duplicate internal transfers, and normalize by reference-product mass | Calibrated scales, manifests, contractor records, and product-specification evidence for co-products |
-| `cp_mass_balance` | `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `wastewater_waste_handling` | Batch and reporting-period mass reconciliation | Ingredient, product, rework, waste, wastewater-solids, and inventory-change records | input_mass; output_mass; rework_in; rework_out; waste_mass; saleable_coproduct_mass; inventory_change; moisture_or_evaporation_basis | Reconcile each route at batch level where feasible and at reporting-period level | kg | Each batch and reporting period | Entire reporting period | Each included process and site | Inputs + opening inventory = products + co-products + wastes + closing inventory + explained evaporation or moisture change + residual | Signed reconciliation, explained residual, and consistent wet/dry basis |
-| `cp_direct_emissions` | `thermal_processing`; `wastewater_waste_handling` | Direct air emissions from on-site energy or treatment | Fuel record, stack measurement, permit report, and calculation worksheet | fuel_type; fuel_amount; heating_value; substance; measured_concentration; gas_flow; factor; factor_source; control_efficiency | Use site measurement where available; otherwise apply a disclosed factor to collected fuel data | kg substance | Measurement event and reporting period | Same period as fuel and product output | All in-boundary direct sources | Calculate each substance separately and prevent duplication with upstream energy datasets | Calibration, laboratory or permit report, factor source, and calculation audit trail |
-| `cp_refrigerant_records` | `post_cook_packaging`; `finished_storage_dispatch` | Refrigerant make-up, recovery, and leakage | Equipment register and service record | equipment_id; refrigerant; opening_charge; additions; recovered_mass; closing_charge; service_date; process_assignment | Use service-record mass balance and assign equipment consistently | kg | Each service event and reporting period | Entire reporting period | All in-boundary cooling and storage equipment | Leakage = opening + additions − recovered − closing, bounded at zero after resolving data errors; allocate shared systems by causal cooling or mass-time driver | Technician record, refrigerant identity, equipment register, and reconciliation |
-| `cp_wastewater_quality` | `cleaning_sanitation`; `wastewater_waste_handling` | Direct waterborne releases | Discharge meter, composite sample, laboratory result, and treatment log | sample_id; substance; concentration; discharge_volume; sampling_period; detection_limit; treatment_state; receiving_compartment | Pair representative concentration with the matching discharge volume and sampling period | kg substance; mg/L; m3 | Permit or monitoring frequency | Same period as wastewater discharge | Every direct environmental discharge point | Emitted mass = concentration × discharge volume with unit conversion and non-detect treatment disclosed | Accredited laboratory result, sampling method, meter calibration, and permit record |
-| `cp_finished_storage` | `finished_storage_dispatch` | Finished mass-time occupancy, energy, rejects, and release | Warehouse inventory, temperature, electricity, dispatch, and reject records | product_id; market_state; mass; entry_time; release_time; storage_zone; temperature; electricity; reject_mass | Collect mass-time inventory and match it to storage-zone utilities and dispatch | kg; kg·day; kWh; °C | Continuous or daily inventory and each dispatch | Entire reporting period | Every included finished-product storage zone | Allocate storage utilities by mass-time occupancy or another documented causal driver and normalize by released product mass | Inventory reconciliation, temperature log, meter record, and dispatch evidence |
+| `cp_ingredient_bom` | `ingredient_receiving_storage`; `preparation_formulation` | Meat and other ingredient receipt, acceptance, issue, and internal transfer | Purchase, receiving, warehouse issue, recipe, batch, and weigh-scale records | ingredient_id; supplier; lot; species_or_material; physical_state; received_mass; accepted_mass; issued_mass; rework_mass; basis; batch_id | Reconcile calibrated scale and ERP or batch records by ingredient and formulation. Sum accepted and issued mass by ingredient, exclude unrelated products, and normalize by conforming reference-product mass | kg | Each receipt and batch | Representative reporting period covering declared season and product mix | Every included site and covered line | per 1 kg reference flow | Scale calibration, lot traceability, recipe revision, acceptance record, and mass reconciliation |
+| `cp_inbound_transport` | `ingredient_receiving_storage` | Supplier-to-site transport | Delivery note, route, carrier, vehicle-mode, and distance record | material_id; delivered_mass_t; origin; destination; mode; distance_km; load_factor_if_used; upstream_dataset_scope | Collect actual route records where available; otherwise document route model and distance source. Sum mass_t × distance_km by mode and avoid duplication with delivered-product datasets | tkm | Each route or representative route class | Same period as ingredient receipts | All material groups crossing the site gate | per 1 kg reference flow | Delivery notes, route evidence, and scope check |
+| `cp_water_records` | `preparation_formulation`; `thermal_processing`; `cleaning_sanitation` | Ingredient, process, cleaning, abstracted, and discharged water | Meter, recipe, sanitation-cycle, abstraction, and discharge records | meter_id; source_route; use_route; opening; closing; unit; batch_or_period; discharge_route | Read dedicated meters where available and reconcile shared meters by documented driver. Convert only with declared density; preserve original unit; reconcile water input, product incorporation, evaporation, and wastewater | kg or m3 | Each batch, sanitation cycle, or meter interval | Representative reporting period | Every included site and water route | per 1 kg reference flow | Meter calibration, invoices, abstraction permits, recipe records, and water balance |
+| `cp_utilities` | `ingredient_receiving_storage`; `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `finished_storage_dispatch` | Electricity, fuel, steam, heat, refrigeration, and utility consumption | Meter, invoice, fuel issue, equipment runtime, and production records | carrier; meter_id; opening; closing; unit; heating_value_basis; runtime; batch_id; line_id; product_mass | Prefer sub-metering; otherwise allocate shared utilities with a documented causal driver. Sum by carrier, subtract unrelated uses, allocate shared consumption, and normalize by conforming product mass | kWh, MJ, or carrier unit | Meter interval and production batch | Representative reporting period covering production and storage variation | Every included site and shared utility system | per 1 kg reference flow | Meter calibration, invoices, fuel certificates, allocation driver, and reconciliation |
+| `cp_thermal_batch` | `thermal_processing` | Thermal input, processed output, and time-temperature evidence | Batch sheet, equipment log, scale, temperature recorder, and deviation record | batch_id; input_mass; output_mass; start_time; end_time; target_temperature; achieved_temperature; holding_time; reject_mass | Collect from validated batch and monitoring systems. Link mass and time-temperature records to the same batch; aggregate only conforming route-equivalent batches | kg; °C; min | Each batch | Entire reporting period | Every included thermal route | per 1 kg reference flow | Calibrated scales and sensors, validation evidence, deviation disposition, and batch release |
+| `cp_post_cook_packaging` | `post_cook_packaging` | Post-cook product transfer, cooling, portioning, filling, and rejects | Line scale, cooling log, filler counter, batch, and reject records | batch_id; incoming_mass; drained_mass; packed_mass; bulk_mass; reject_mass; cooling_time; cooling_temperature | Collect per production batch and reconcile product transfers. Sum conforming output and separately report drained liquid, rejects, and internal transfers | kg; °C; min | Each batch | Entire reporting period | Every included line | per 1 kg reference flow | Scale calibration, line reconciliation, cooling log, and release record |
+| `cp_packaging_bom` | `post_cook_packaging` | Primary, secondary, and tertiary packaging | Packaging specification, issue, return, scrap, and production records | packaging_id; material; level; unit_mass; units_issued; unused_returns; scrap_mass; reuse_count | Use product-specific packaging BoM and reconcile with stock issues. Net packaging consumption = issues − unused returns; report scrap separately and normalize by net edible product mass | kg | Each packaging specification and production period | Same period as product output | Every included packaging configuration | per 1 kg reference flow | Supplier specification, unit-mass check, stock reconciliation, and packaging revision |
+| `cp_cleaning_records` | `cleaning_sanitation` | Cleaning water, chemicals, energy, and sanitation cycles | SSOP or sanitation programme, dosing, meter, runtime, and chemical issue records | cycle_id; area_or_equipment; water; chemical_product; concentration; dose; contact_time; energy; linked_campaign | Collect each sanitation cycle and link shared cycles to covered production using documented campaign or line basis. Sum resources by cycle, exclude unrelated areas, allocate shared cycles causally, and normalize by covered product mass | kg; m3; kWh; MJ | Each cycle | Entire reporting period | Product-contact and process areas within the boundary | per 1 kg reference flow | Written procedure, dosing verification, meter evidence, concentration check, and completion record |
+| `cp_waste_records` | `ingredient_receiving_storage`; `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `wastewater_waste_handling` | Food loss, rejects, packaging waste, sludge, recovered products, and dispatched residuals | Bin scale, waste manifest, invoice, transfer note, and treatment record | stream_id; material; product_or_waste_status; mass; volume; destination; treatment_route; hazardous_status; batch_or_period | Weigh by stream where feasible and reconcile internal transfer with site-boundary dispatch. Sum by stream and fate, avoid duplicate internal transfers, and normalize by reference-product mass | kg or m3 | Each dispatch and reporting interval | Same period as product output | Every included site and residual route | per 1 kg reference flow | Calibrated scales, manifests, contractor records, and product-specification evidence for co-products |
+| `cp_mass_balance` | `preparation_formulation`; `thermal_processing`; `post_cook_packaging`; `wastewater_waste_handling` | Batch and reporting-period mass reconciliation | Ingredient, product, rework, waste, wastewater-solids, and inventory-change records | input_mass; output_mass; rework_in; rework_out; waste_mass; saleable_coproduct_mass; inventory_change; moisture_or_evaporation_basis | Reconcile each route at batch level where feasible and at reporting-period level. Inputs + opening inventory = products + co-products + wastes + closing inventory + explained evaporation or moisture change + residual | kg | Each batch and reporting period | Entire reporting period | Each included process and site | per 1 kg reference flow | Signed reconciliation, explained residual, and consistent wet/dry basis |
+| `cp_direct_emissions` | `thermal_processing`; `wastewater_waste_handling` | Direct air emissions from on-site energy or treatment | Fuel record, stack measurement, permit report, and calculation worksheet | fuel_type; fuel_amount; heating_value; substance; measured_concentration; gas_flow; factor; factor_source; control_efficiency | Use site measurement where available; otherwise apply a disclosed factor to collected fuel data. Calculate each substance separately and prevent duplication with upstream energy datasets | kg substance | Measurement event and reporting period | Same period as fuel and product output | All in-boundary direct sources | per 1 kg reference flow | Calibration, laboratory or permit report, factor source, and calculation audit trail |
+| `cp_refrigerant_records` | `post_cook_packaging`; `finished_storage_dispatch` | Refrigerant make-up, recovery, and leakage | Equipment register and service record | equipment_id; refrigerant; opening_charge; additions; recovered_mass; closing_charge; service_date; process_assignment | Use service-record mass balance and assign equipment consistently. Leakage = opening + additions − recovered − closing, bounded at zero after resolving data errors; allocate shared systems by causal cooling or mass-time driver | kg | Each service event and reporting period | Entire reporting period | All in-boundary cooling and storage equipment | per 1 kg reference flow | Technician record, refrigerant identity, equipment register, and reconciliation |
+| `cp_wastewater_quality` | `cleaning_sanitation`; `wastewater_waste_handling` | Direct waterborne releases | Discharge meter, composite sample, laboratory result, and treatment log | sample_id; substance; concentration; discharge_volume; sampling_period; detection_limit; treatment_state; receiving_compartment | Pair representative concentration with the matching discharge volume and sampling period. Emitted mass = concentration × discharge volume with unit conversion and non-detect treatment disclosed | kg substance; mg/L; m3 | Permit or monitoring frequency | Same period as wastewater discharge | Every direct environmental discharge point | per 1 kg reference flow | Accredited laboratory result, sampling method, meter calibration, and permit record |
+| `cp_finished_storage` | `finished_storage_dispatch` | Finished mass-time occupancy, energy, rejects, and release | Warehouse inventory, temperature, electricity, dispatch, and reject records | product_id; market_state; mass; entry_time; release_time; storage_zone; temperature; electricity; reject_mass | Collect mass-time inventory and match it to storage-zone utilities and dispatch. Allocate storage utilities by mass-time occupancy or another documented causal driver and normalize by released product mass | kg; kg·day; kWh; °C | Continuous or daily inventory and each dispatch | Entire reporting period | Every included finished-product storage zone | per 1 kg reference flow | Inventory reconciliation, temperature log, meter record, and dispatch evidence |
 
 ### Calculation Rules
 
 | rule_id | Applies to | Formula or rule | Inputs | Output | source_ids |
 | --- | --- | --- | --- | --- | --- |
-| `calc_reference_normalization` | All foreground rows | Normalized amount = attributable row amount / net conforming product mass released at factory gate | Attributable amount; net conforming product mass | Amount per 1 kg reference product | `eu-pef-method-2021` |
+| `calc_reference_normalization` | All foreground rows | Normalized amount = attributable row amount / net conforming product mass released at factory gate. For an intensity per kg of intermediate output, multiply by the actual corresponding intermediate mass before dividing by final net output. Reconcile losses and stock changes over the same period. Do not divide an already normalized result again. | Attributable amount; net conforming product mass | Amount per 1 kg reference product | `eu-pef-method-2021` |
 | `calc_batch_mass_balance` | Preparation, thermal processing, post-cook handling, and residual management | Reconcile inputs and opening inventory against products, co-products, wastes, closing inventory, and explained evaporation or moisture change; investigate and disclose the residual rather than forcing it to zero | `cp_ingredient_bom`; `cp_mass_balance`; `cp_waste_records`; `cp_water_records` | Process- and period-level mass balance with explained residual | `eu-pef-method-2021` |
 | `calc_shared_utility_allocation` | Shared energy, water, storage, cleaning, and treatment systems | Apply the allocation hierarchy: direct sub-metering or subdivision first; otherwise use a documented causal physical driver; use another relationship only with justification and sensitivity | Shared utility total; covered and total driver quantities | Attributable utility amount by product | `eu-pef-method-2021` |
 | `calc_inbound_transport` | Supplier-to-site transport not embedded upstream | Transport work = delivered mass in tonnes × route distance in kilometres, summed by mode and leg | `cp_inbound_transport` fields | tkm per 1 kg reference product | `eu-pef-method-2021` |

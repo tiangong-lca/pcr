@@ -39,7 +39,7 @@ CXS 211-1999 is used only as a negative scope comparison: its named products are
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Poultry fat, rendered `d37d81e1-9262-437f-ac04-7a190b4a1756` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -112,7 +112,7 @@ Record every separately supplied poultry fat, fatty tissue, skin/fat trimming, o
 - Amount rule: foreground received mass allocated to the production lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -126,7 +126,7 @@ Record metered or allocated electricity for receiving, chilled or heated holding
 - Amount rule: measured electricity attributable to receipt and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -148,7 +148,7 @@ Record the mass transferred to rendering as an internal product flow so that sto
 - Amount rule: measured batch mass transferred to rendering
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -164,7 +164,7 @@ Record contamination, spoiled material, spill recovery, and other rejected mater
 - Amount rule: measured rejected mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -186,7 +186,7 @@ Record the prepared internal feed entering the rendering equipment.
 - Amount rule: measured mass charged to rendering
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -200,7 +200,7 @@ Record electricity for rendering, pumping, centrifugation, pressing, separation,
 - Amount rule: measured electricity attributable to rendering and separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -214,7 +214,7 @@ Record each thermal-energy carrier separately in its original unit and convert i
 - Amount rule: measured carrier consumption attributable to rendering and separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -228,7 +228,7 @@ Record supplied water used directly in rendering, equipment cleaning, and emissi
 - Amount rule: measured gross withdrawal and supplied water attributable to rendering and separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -250,7 +250,7 @@ Record separated fat before any conditional physical refining or deodorization a
 - Amount rule: measured separated-fat mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -264,7 +264,7 @@ Record each saleable or internally used non-fat output separately, with composit
 - Amount rule: measured mass by co-product and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -280,7 +280,7 @@ Record non-saleable solids, sludge, and other residues by composition and treatm
 - Amount rule: measured mass sent to each treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -289,13 +289,15 @@ Record non-saleable solids, sludge, and other residues by composition and treatm
 
 Record the volume leaving the rendering system for on-site or external treatment. The official range below is an annual installation-level BAT screening range for the combined rendering, fat-melting, blood, and feather process group, not a poultry-specific default and not a substitute for foreground measurement.
 
+Source basis — per kg poultry raw material processed, with conversion also reported per 1 kg reference product.
+
 - Selected flow: Waste water to declared treatment route
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume attributable to rendering and separation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg poultry raw material processed, with conversion also reported per 1 kg reference product
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-sa-bat-2023-2749`
@@ -320,7 +322,7 @@ Record TVOC emitted to air as mass, calculated from representative concentration
 - Amount rule: calculated emitted mass from matched monitoring and gas-flow records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_gas_monitoring`
@@ -335,7 +337,7 @@ Record NH3 emitted to air when relevant to the identified waste-gas stream, usin
 - Amount rule: calculated emitted mass from matched monitoring and gas-flow records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_gas_monitoring`
@@ -350,7 +352,7 @@ Record H2S emitted to air only when identified as relevant in the site waste-gas
 - Amount rule: calculated emitted mass from matched monitoring and gas-flow records when H2S is relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_gas_monitoring`
@@ -371,7 +373,7 @@ Record this internal input only when a non-chemical physical refining or deodori
 - Amount rule: measured mass entering the included physical refining or deodorization operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -385,7 +387,7 @@ Disaggregate electricity, heat, steam, water, adsorbents, filter media, and othe
 - Amount rule: measured quantity of each input to the included physical refining or deodorization operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_input_records`
@@ -407,7 +409,7 @@ Record the internal output with the exact physical treatment state and documente
 - Amount rule: measured mass leaving the included physical refining or deodorization operation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -423,7 +425,7 @@ Disaggregate spent adsorbent, filter residue, deodorizer distillate, waste water
 - Amount rule: measured quantity by stream and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_refining_input_records`
@@ -445,7 +447,7 @@ Record crude rendered fat or an in-scope physically refined or deodorized output
 - Amount rule: measured mass entering final finishing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -459,7 +461,7 @@ Record electricity for polishing, pumping, cooling or heating, storage temperatu
 - Amount rule: measured electricity attributable to finishing, storage, and dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -473,7 +475,7 @@ Record drums, intermediate bulk containers, liners, pallets, or other packaging 
 - Amount rule: measured packaging placed on dispatched product, net of reusable packaging managed outside the product system as documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -490,12 +492,14 @@ Record drums, intermediate bulk containers, liners, pallets, or other packaging 
 
 This is the final reference output after all in-scope operations and before downstream transport. It shall contain no classification-changing chemical modification; any separately marketed physical fraction or additive-containing mixture requires a documented decision confirming CPC 21522.
 
+Output measurement — exactly 1 kg net product mass after normalization.
+
 - Selected flow: Poultry fat, rendered `d37d81e1-9262-437f-ac04-7a190b4a1756`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: exactly 1 kg net product mass after normalization
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 
@@ -510,7 +514,7 @@ Record filter residues, tank bottoms, spills, and off-specification fat by actua
 - Amount rule: measured mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_and_identity`
@@ -526,7 +530,7 @@ Record refrigerant leakage when refrigeration is used for raw-material or produc
 - Amount rule: measured recharge minus documented recovery and inventory change, or direct leak measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg rendered poultry fat at the facility gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -548,13 +552,13 @@ Record refrigerant leakage when refrigeration is used for raw-material or produc
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_and_identity` | raw_material_receipt_preparation; rendering_fat_separation; additional_refining; finishing_storage_dispatch | received raw material, internal transfers, product, co-products, rejects, residues, losses | weighbridge, scale, tank-level, batch, dispatch, supplier, and laboratory records | timestamp; batch; supplier; poultry species; material description; prior processing; preservation state; upstream status; gross; tare; net mass; internal transfer; product state; destination | Calibrated mass measurement reconciled to batch and inventory changes; use tank-volume conversion only with measured density and temperature | kg | Each receipt, batch, transfer, and dispatch | Representative continuous period, normally at least 12 months; shorter campaigns disclosed | Every included rendering and finishing site | Sum net masses by homogeneous route and period; reconcile opening/closing stock; normalize to conforming product mass | Calibration records, weigh tickets, batch sheets, stock reconciliation, supplier declarations, and product test records |
-| `cp_energy_records` | raw_material_receipt_preparation; rendering_fat_separation; finishing_storage_dispatch | electricity, fuels, steam, purchased heat, recovered energy | submeter, main meter, fuel invoice, steam/heat meter, and energy-recovery records | meter id; reading time; carrier; quantity; unit; calorific value or conversion factor; process assignment; recovered energy; operating hours | Prefer process submeters; otherwise allocate shared meters using documented operating data and disclose the basis | Original unit and kWh | At least monthly, with batch or shift records where available | Same period as product mass; seasonal coverage required | Every included site and utility system | Convert carriers separately to kWh; sum consumed heat and electricity; subtract only documented recovered energy consistent with the net-energy definition | Meter calibration, invoices, conversion-factor source, allocation worksheet, and energy balance |
-| `cp_water_and_wastewater_records` | rendering_fat_separation; additional_refining; finishing_storage_dispatch | water withdrawal, supplied water, reused water, and waste-water discharge | water and effluent meters, treatment records, and sampling logs | source; meter id; volume; reuse loop; discharge point; destination; flow; pH; temperature; COD/TOC; nitrogen; phosphorus; sampling time | Meter volumes at key points and sample relevant quality parameters for identified streams | m3 and parameter-specific units | Continuous or batch volume totals; quality frequency appropriate to permit and process variability | Same period as product mass, including cleaning and abnormal events | Every included site, water source, and discharge route | Report gross withdrawal, supplied water, reuse, and discharge separately; calculate intensity per kg raw material and per kg reference product | Meter calibration, laboratory reports, discharge records, treatment logs, and water balance |
-| `cp_waste_gas_monitoring` | rendering_fat_separation | TVOC, NH3, H2S, odour, gas flow, temperature, and abatement | stack test, continuous or periodic monitoring, operating log, and abatement record | emission point; pollutant; concentration; standard conditions; gas flow; temperature; moisture; oxygen correction; operating time; production; abatement state; abnormal operation | Use applicable recognized methods and match concentration, gas flow, and operating time at representative conditions | mg/Nm3, Nm3/h, h, and kg | Legal or BAT-consistent frequency plus representative operating-condition coverage | Same production period, including identified abnormal operation | Every relevant emission point at included sites | Calculate pollutant mass by matched concentration and standardized gas volume; aggregate points and normalize to product mass | Laboratory accreditation, method reference, calibration, raw stack-test report, flow record, and operating log |
-| `cp_refining_input_records` | additional_refining | energy, water, steam, adsorbents, filter media, non-incorporated process aids, residues, and waste water | batch recipe, dosing meter, inventory, purchase, utility, classification-review, and waste records | operation; batch; input identity; quantity; concentration; recycled share; output identity; physical treatment state; chemical-modification confirmation; CPC decision; residue; waste-water volume; destination | Record each actual physical-refining flow separately, reconcile material entering and leaving, and stop CPC 21522 production if chemical modification occurs or classification is not confirmed | Carrier-appropriate unit | Each batch or production campaign | All included physical-refining or deodorization campaigns in the reporting period | Each included physical-refining line | Sum by flow and route, reconcile stock, and normalize only confirmed CPC 21522 final product mass | Dosing calibration, batch sheet, certificate, invoice, stock reconciliation, classification decision, and waste manifest |
-| `cp_packaging_records` | finishing_storage_dispatch | primary, secondary, tertiary, and reusable packaging | bill of materials, purchase, packing, return, and dispatch records | component; material; unit mass; units used; product mass; recycled content claim; return rate; reuse cycles; disposal responsibility | Weigh representative components and reconcile to packed dispatch quantities | kg | Each packaging specification and monthly reconciliation | Same period as packaged output | Each included dispatch site | Calculate packaging mass per kg packed product; report zero for verified bulk unpackaged output | Packaging specifications, scale records, purchase/dispatch reconciliation, and return records |
-| `cp_refrigerant_records` | raw_material_receipt_preparation; finishing_storage_dispatch | refrigerant leakage | equipment inventory, recharge, recovery, maintenance, and leak-detection records | refrigerant; equipment; opening charge; additions; recovered quantity; closing charge; event; date | Mass balance by refrigerant and equipment, supplemented by direct leak detection where available | kg | Each service event and annual reconciliation | Reporting period and rolling history where available | All refrigeration equipment serving included operations | Additions minus documented recovery and inventory increase; normalize by product mass | Service invoices, cylinder weights, leak alarms, equipment register, and reconciliation worksheet |
+| `cp_material_mass_and_identity` | raw_material_receipt_preparation; rendering_fat_separation; additional_refining; finishing_storage_dispatch | received raw material, internal transfers, product, co-products, rejects, residues, losses | weighbridge, scale, tank-level, batch, dispatch, supplier, and laboratory records | timestamp; batch; supplier; poultry species; material description; prior processing; preservation state; upstream status; gross; tare; net mass; internal transfer; product state; destination | Calibrated mass measurement reconciled to batch and inventory changes; use tank-volume conversion only with measured density and temperature. Sum net masses by homogeneous route and period; reconcile opening/closing stock; normalize to conforming product mass | kg | Each receipt, batch, transfer, and dispatch | Representative continuous period, normally at least 12 months; shorter campaigns disclosed | Every included rendering and finishing site | per 1 kg reference flow | Calibration records, weigh tickets, batch sheets, stock reconciliation, supplier declarations, and product test records |
+| `cp_energy_records` | raw_material_receipt_preparation; rendering_fat_separation; finishing_storage_dispatch | electricity, fuels, steam, purchased heat, recovered energy | submeter, main meter, fuel invoice, steam/heat meter, and energy-recovery records | meter id; reading time; carrier; quantity; unit; calorific value or conversion factor; process assignment; recovered energy; operating hours | Prefer process submeters; otherwise allocate shared meters using documented operating data and disclose the basis. Convert carriers separately to kWh; sum consumed heat and electricity; subtract only documented recovered energy consistent with the net-energy definition | Original unit and kWh | At least monthly, with batch or shift records where available | Same period as product mass; seasonal coverage required | Every included site and utility system | per 1 kg reference flow | Meter calibration, invoices, conversion-factor source, allocation worksheet, and energy balance |
+| `cp_water_and_wastewater_records` | rendering_fat_separation; additional_refining; finishing_storage_dispatch | water withdrawal, supplied water, reused water, and waste-water discharge | water and effluent meters, treatment records, and sampling logs | source; meter id; volume; reuse loop; discharge point; destination; flow; pH; temperature; COD/TOC; nitrogen; phosphorus; sampling time | Meter volumes at key points and sample relevant quality parameters for identified streams. Report gross withdrawal, supplied water, reuse, and discharge separately; calculate intensity per kg raw material and per kg reference product | m3 and parameter-specific units | Continuous or batch volume totals; quality frequency appropriate to permit and process variability | Same period as product mass, including cleaning and abnormal events | Every included site, water source, and discharge route | per 1 kg reference flow | Meter calibration, laboratory reports, discharge records, treatment logs, and water balance |
+| `cp_waste_gas_monitoring` | rendering_fat_separation | TVOC, NH3, H2S, odour, gas flow, temperature, and abatement | stack test, continuous or periodic monitoring, operating log, and abatement record | emission point; pollutant; concentration; standard conditions; gas flow; temperature; moisture; oxygen correction; operating time; production; abatement state; abnormal operation | Use applicable recognized methods and match concentration, gas flow, and operating time at representative conditions. Calculate pollutant mass by matched concentration and standardized gas volume; aggregate points and normalize to product mass | mg/Nm3, Nm3/h, h, and kg | Legal or BAT-consistent frequency plus representative operating-condition coverage | Same production period, including identified abnormal operation | Every relevant emission point at included sites | per 1 kg reference flow | Laboratory accreditation, method reference, calibration, raw stack-test report, flow record, and operating log |
+| `cp_refining_input_records` | additional_refining | energy, water, steam, adsorbents, filter media, non-incorporated process aids, residues, and waste water | batch recipe, dosing meter, inventory, purchase, utility, classification-review, and waste records | operation; batch; input identity; quantity; concentration; recycled share; output identity; physical treatment state; chemical-modification confirmation; CPC decision; residue; waste-water volume; destination | Record each actual physical-refining flow separately, reconcile material entering and leaving, and stop CPC 21522 production if chemical modification occurs or classification is not confirmed. Sum by flow and route, reconcile stock, and normalize only confirmed CPC 21522 final product mass | Carrier-appropriate unit | Each batch or production campaign | All included physical-refining or deodorization campaigns in the reporting period | Each included physical-refining line | per 1 kg reference flow | Dosing calibration, batch sheet, certificate, invoice, stock reconciliation, classification decision, and waste manifest |
+| `cp_packaging_records` | finishing_storage_dispatch | primary, secondary, tertiary, and reusable packaging | bill of materials, purchase, packing, return, and dispatch records | component; material; unit mass; units used; product mass; recycled content claim; return rate; reuse cycles; disposal responsibility | Weigh representative components and reconcile to packed dispatch quantities. Calculate packaging mass per kg packed product; report zero for verified bulk unpackaged output | kg | Each packaging specification and monthly reconciliation | Same period as packaged output | Each included dispatch site | per 1 kg reference flow | Packaging specifications, scale records, purchase/dispatch reconciliation, and return records |
+| `cp_refrigerant_records` | raw_material_receipt_preparation; finishing_storage_dispatch | refrigerant leakage | equipment inventory, recharge, recovery, maintenance, and leak-detection records | refrigerant; equipment; opening charge; additions; recovered quantity; closing charge; event; date | Mass balance by refrigerant and equipment, supplemented by direct leak detection where available. Additions minus documented recovery and inventory increase; normalize by product mass | kg | Each service event and annual reconciliation | Reporting period and rolling history where available | All refrigeration equipment serving included operations | per 1 kg reference flow | Service invoices, cylinder weights, leak alarms, equipment register, and reconciliation worksheet |
 
 ### Calculation Rules
 
@@ -566,6 +570,7 @@ Record refrigerant leakage when refrigeration is used for raw-material or produc
 | `calc_wastewater_intensity` | rendering and fat-melting installation | waste-water intensity = annual discharged waste-water volume / annual raw material processed. For facilities within the source applicability, compare with 0.0002-0.00155 m3/kg raw material and disclose differences in scope or process mix. | discharged waste-water volume; raw material mass | m3/kg raw material and per-reference-product conversion | `eu-sa-bat-2023-2749` |
 | `calc_channelled_air_emission` | each monitored emission point and pollutant | emitted mass = corrected concentration × standardized dry gas volume over the matching operating period, with unit conversion; sum relevant points and normalize to reference product mass. Keep odour concentration as additional information rather than an LCI mass flow. | concentration; gas flow; operating time; correction basis; product mass | kg pollutant/kg reference product | `eu-sa-bat-2023-2749` |
 | `calc_allocation_shares` | shared multifunctional operations | Apply the declared hierarchy: subdivision or system expansion first, then a relevant physical relationship, then another justified relationship. Allocation shares shall sum to one for the allocated inventory and use data from the co-production point and reporting period. | direct metering; output quantities; physical relationship data; co-product values; selected method | allocated exchange quantities and allocation shares | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

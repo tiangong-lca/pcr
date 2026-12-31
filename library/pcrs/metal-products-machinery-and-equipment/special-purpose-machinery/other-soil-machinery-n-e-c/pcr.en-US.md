@@ -39,7 +39,7 @@ The bounded representative configuration used to make the minimum component sche
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Other soil machinery, n.e.c. `fb0ebf28-3523-4021-9119-dbfbb0a2f0f0` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ Record the mass of the selected Steel Plate input only when this further-worked 
 - Amount rule: measured mass issued to the process, including measured offcuts that arise within the foreground
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -118,7 +118,7 @@ Record this exchange only for flux-cored arc welding. Solid wire, covered electr
 - Amount rule: measured wire issued less unopened returns for the declared welding route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -133,7 +133,7 @@ Record supplied carbon dioxide product only when used as a welding shielding gas
 - Amount rule: supplier delivery mass or cylinder consumption allocated from documented opening and closing inventories
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -148,7 +148,7 @@ Record purchased electricity consumed by cutting, forming, machining, welding, v
 - Amount rule: submetered electricity or allocated site-meter electricity using documented machine-hours and rated or measured loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -163,7 +163,7 @@ Record gaseous natural gas only when direct-fired heating or heat treatment assi
 - Amount rule: metered volume at documented reference conditions, net of unrelated site uses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -178,7 +178,7 @@ Record process water only for a declared wet fabrication route. For the minimum 
 - Amount rule: measured net make-up or delivered water mass for this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -203,7 +203,7 @@ Record ferrous offcuts, turnings and rejected steel parts leaving this process a
 - Amount rule: measured outbound scrap mass corrected for opening and closing scrap-bin inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -218,7 +218,7 @@ Record the solid slag removed from flux-cored welds when the declared wire and w
 - Amount rule: measured collected slag mass corrected for opening and closing dedicated-container stock and excluding base-metal offcuts already recorded as steel scrap
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -235,7 +235,7 @@ Record direct PM10 released after capture and control when electric-arc welding 
 - Amount rule: measured post-control release mass for the declared welding process, electrode, base metal and operating conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -250,7 +250,7 @@ Record direct fossil carbon dioxide released when the `fabrication_natural_gas` 
 - Amount rule: measured direct release, or a documented fuel-carbon balance using metered gas, supplier carbon content and oxidation evidence; report only the actual release compartment and replace this flow when a more specific compartment applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -265,7 +265,7 @@ Use this row only for the portion of supplied shielding carbon dioxide whose sup
 - Amount rule: supplied fossil-origin shielding-gas mass minus cylinder residual returned to the supplier, documented recovery, mass retained in product and other measured destinations; use the exact actual air-compartment flow when known
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -280,7 +280,7 @@ Use this row only for the portion of supplied shielding carbon dioxide whose sup
 - Amount rule: supplied biogenic-origin shielding-gas mass minus cylinder residual returned to the supplier, documented recovery, mass retained in product and other measured destinations; use the exact actual air-compartment flow when known
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -301,7 +301,7 @@ Record the mass of paint entering original-equipment coating. Resin system, solv
 - Amount rule: measured paint issued less sealed returns, with recovered overspray separately recorded when reused
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -316,7 +316,7 @@ Record process water only when aqueous cleaning, pretreatment or rinsing is actu
 - Amount rule: measured make-up and single-pass water supplied to the coating line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -331,7 +331,7 @@ Record purchased electricity used by pretreatment pumps, application equipment, 
 - Amount rule: process-submetered electricity; otherwise an allocation of reconciled coating-area electricity using measured equipment load and operating time, kept separate from fabrication and final assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -346,7 +346,7 @@ Record gaseous natural gas only when a direct-fired coating oven or other route-
 - Amount rule: oven or coating-line metered volume at documented reference conditions; otherwise allocation by measured burner operating time and rated or measured load after reconciliation to the site gas meter
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -361,7 +361,7 @@ Record sodium hydroxide only when it is a documented constituent or replenishmen
 - Amount rule: active sodium-hydroxide mass received or issued, not gross solution mass; preserve concentration, solution mass and assay calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -386,7 +386,7 @@ Record discarded paint, captured overspray and unusable mixed paint that leave t
 - Amount rule: measured waste paint mass at transfer to on-site or off-site treatment, net of reusable containers
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -401,7 +401,7 @@ Record spent alkaline bath solution only when an aqueous alkaline bath is dumped
 - Amount rule: measured transferred spent-liquor mass corrected for dedicated-tank opening and closing stock; record water content, active alkalinity, contaminants and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -416,7 +416,7 @@ Record the measured liquid leaving a declared aqueous metal-pretreatment rinse s
 - Amount rule: measured mass leaving the rinse stage, corrected for opening and closing rinse-tank stock and internal recirculation; convert volume only with measured density and reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -433,7 +433,7 @@ Record post-control NMVOC releases from organic-solvent pretreatment, applicatio
 - Amount rule: measured release or a documented site-specific mass balance using formulation VOC content, captured waste, recovery and destruction records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -448,7 +448,7 @@ Record direct fossil carbon dioxide released when `coating_natural_gas` is combu
 - Amount rule: measured direct release, or a documented carbon balance using the matched coating gas quantity, supplier carbon content and oxidation evidence; select the exact actual air compartment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -488,7 +488,7 @@ Record the complete welded steel drum-and-shaft assembly identified as Roller As
 - Amount rule: measured net mass of the one exact roller assembly installed per representative machine, separated into purchased input or documented internal transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -503,7 +503,7 @@ Record the exact scraper bar installed in the representative roller; do not comb
 - Amount rule: measured net mass of the one scraper bar installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -518,7 +518,7 @@ Record the model-specific hitch tube as one component identity; the representati
 - Amount rule: measured combined mass of the two exact hitch tubes installed per representative machine, retaining per-piece mass and count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -533,7 +533,7 @@ Record the model-specific hitch bracket separately from hitch tubes and pins; th
 - Amount rule: measured combined mass of the two exact hitch brackets installed per representative machine, retaining per-piece mass and count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -548,7 +548,7 @@ Record the replaceable plastic bearing separately from the steel washers and sha
 - Amount rule: measured combined mass of the two exact plastic bearings installed per representative machine, with polymer identity recorded from the supplier specification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -563,7 +563,7 @@ Record only the declared 5/16-18 × 3 inch hex bolts; the representative configu
 - Amount rule: measured combined mass of the two exact bolts installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -578,7 +578,7 @@ Record only the declared 5/16-18 × 2-1/4 inch hex bolts; the representative con
 - Amount rule: measured combined mass of the two exact bolts installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -593,7 +593,7 @@ Record only the declared 5/16-18 × 1-3/4 inch hex bolts; the representative con
 - Amount rule: measured combined mass of the two exact bolts installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -608,7 +608,7 @@ Record only the declared 5/16-18 hex lock nuts; the representative configuration
 - Amount rule: measured combined mass of the six exact lock nuts installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -623,7 +623,7 @@ Record only the declared 1 inch flat washers; the representative configuration u
 - Amount rule: measured combined mass of the two exact washers installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -638,7 +638,7 @@ Record the exact fill plug installed in the representative roller and preserve i
 - Amount rule: measured mass of the one exact plug installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -653,7 +653,7 @@ Record only the declared 5/32 × 1-1/2 inch cotter pins; the representative conf
 - Amount rule: measured combined mass of the two exact cotter pins installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -668,7 +668,7 @@ Record the exact hitch pin installed in the representative roller separately fro
 - Amount rule: measured mass of the one exact hitch pin installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -683,7 +683,7 @@ Record only the declared 1/8 inch hair cotter pin used to retain the hitch pin.
 - Amount rule: measured mass of the one exact hair cotter pin installed per representative machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -698,7 +698,7 @@ Record purchased electricity used for assembly tools, material handling assigned
 - Amount rule: submetered electricity or documented allocation of site-meter electricity to assembly and testing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -713,7 +713,7 @@ The representative tow roller has no hydraulic circuit, so this row is not appli
 - Amount rule: measured fill mass plus test consumption less recovered uncontaminated fluid returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass`
@@ -728,7 +728,7 @@ This row is not applicable to the representative tow roller. Include it for a hy
 - Amount rule: measured mass of each exact complete hydraulic cylinder installed in the delivered model, retaining part number, count and supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -743,7 +743,7 @@ This row is not applicable to the representative tow roller. Include it for a hy
 - Amount rule: measured mass of the exact installed hydraulic hoses, retaining specification, fitting boundary, count and supplier
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_schedule`
@@ -758,7 +758,7 @@ Record diesel fuel only when an engine, hydraulic power unit or towing test cons
 - Amount rule: measured fuel issued to the tested product or test rig less recovered fuel, separated into combusted and delivered-fill quantities
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -776,12 +776,14 @@ Record diesel fuel only when an engine, hydraulic power unit or towing test cons
 
 This is the complete reference product released at the factory gate after assembly, filling, inspection and testing.
 
+Output measurement — exactly 1 kg by reference-flow normalization from measured net finished-product mass.
+
 - Selected flow: Other soil machinery, n.e.c. `fb0ebf28-3523-4021-9119-dbfbb0a2f0f0`
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg by reference-flow normalization from measured net finished-product mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg finished machinery at factory gate
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol:
@@ -800,7 +802,7 @@ Record direct fossil carbon dioxide released to air when fossil fuel is combuste
 - Amount rule: measured post-combustion release mass for testing operations; if calculated, preserve fuel carbon-content and oxidation records in the data package
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg finished machinery
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions`
@@ -817,16 +819,18 @@ Record direct fossil carbon dioxide released to air when fossil fuel is combuste
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Purchased materials, welding consumables, paint, process chemicals and installed fluid | Weigh tickets, purchase receipts, supplier invoices, issue ledgers, unused-material returns and opening/closing usable stock | exact material identity; grade or formulation; supplier; receipts; supplier returns; outbound unused material; opening usable stock; closing usable stock; issue quantity when an issue-ledger boundary is used; product model; period | Choose one stock boundary. For a storeroom balance use receipts and usable-stock changes; for a process-issue balance use issues less unused returns. Never add opening stock to issues or count the same transfer in both equations. | kg | Each receipt or issue; reconcile monthly | At least one representative production year, with shorter campaigns disclosed | All manufacturing sites in the dataset | Storeroom consumption = receipts + opening usable stock − closing usable stock − supplier returns − outbound unused material. Process-issue consumption = issues − returns to storeroom. Reconcile the two but use only one as the exchange quantity. | Calibrated scale records, invoices, stock reconciliation, issue logs and material specifications |
-| `cp_component_schedule` | `final_assembly_testing` | Exact purchased or internally transferred assemblies and components | Model BOM, part drawings, supplier invoices, receiving weights, calibrated part weights and internal transfer records | part number; exact component name; material or composition; supplier or upstream process; piece count; mass per piece; installed mass; rejected count; opening and closing WIP; model and serial or batch | Reconcile every component in the declared model schedule. Record a purchased component as a technosphere input; record a site-made component as an internal transfer backed by its material and processing records; never do both. | kg with piece count retained | Each production batch; verify each model revision | Full period and every included model configuration | Assembly line and every supplying foreground process | Installed component mass = accepted count × verified mass per piece. Purchased receipts and internal transfers are separate ledgers; their model-specific installed masses shall reconcile to the finished-product BOM. | Approved BOM revision, supplier specification, receiving or part weights, transfer traveller and assembly completion record |
-| `cp_energy_records` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Process-specific electricity, natural gas and diesel fuel | Utility meters, process submeters, fuel issue records, oven logs and test logs | meter identifier; process; opening and closing readings; unit; reference conditions for gas; fuel issued and recovered; retained versus combusted fuel; equipment load; operating time; product output | Prefer separate fabrication, coating and assembly/test submetering. Otherwise reconcile the site meter once and allocate each non-overlapping process share by measured load and operating time. | MJ; kWh; m3; kg | Meter interval or each fuel issue; aggregate monthly | At least one representative production year | All included fabrication, coating, assembly and test areas | Each process energy share is calculated once and all process shares plus excluded documented uses reconcile to the site total. Report delivered fuel fill separately from combusted fuel. | Meter calibration, invoices, issue logs, burner or test logs and reconciliation to site totals |
-| `cp_water_records` | `material_fabrication`; `surface_coating` | Closed-loop make-up, single-pass supply, bath solution and specific liquid outputs | Water meters, bath-volume records, tank inventories, discharge meters and transfer manifests | source; stage; opening and closing tank stock; make-up; fresh supply; internal recirculation; evaporation estimate or measurement; drag-out; exact bath dump or rinse output; density; destination; product output | Build a stage-specific water balance. Internal recirculation is not consumption. Fabrication may use the minimum closed-loop make-up row only when records prove no liquid process output; every coating bath dump and rinse discharge is separately identified. | kg or m3 with documented density conversion | Meter interval, bath dump or batch; reconcile monthly | At least one representative production year | Every included wet stage | Fresh supply + opening liquid stock = closing liquid stock + exact liquid outputs + measured or justified evaporation + water retained in product or waste. Investigate the balance gap and do not hide it in generic wastewater. | Meter calibration, bath log, density record, discharge or transfer record and water-balance closure |
-| `cp_waste_records` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Each exact generated waste, including steel scrap, welding slag, waste paint, waste alkaline liquor and rinse discharge | Weigh tickets, dedicated bin or tank inventories, manifests and treatment receipts | exact waste identity; source stage; physical state; mass; opening and closing waste stock; internal recovery; outbound transfer; destination; treatment route; hazardous classification | Weigh or meter at transfer, keep each waste identity separate and reconcile its accumulation without mixing purchased input stock | kg | Each transfer; reconcile monthly | At least one representative production year | All included production and treatment areas | Waste generated = outbound transfer + closing waste stock − opening waste stock + documented internal recovery from that waste stock. Exported waste = outbound transfer only. Report both and use generated waste as the process-output exchange unless the modelling convention explicitly requires the exported boundary. | Calibrated scales or meters, signed manifests, treatment receipts and waste-classification records |
-| `cp_direct_emissions` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | PM10, NMVOC, combustion carbon dioxide and shielding-gas carbon dioxide released to air | Stack or room-exhaust measurements, continuous monitoring, formulation balances, fuel-carbon records, supplier carbon-origin certificates and gas-cylinder inventories | pollutant identity; fossil or biogenic origin; release compartment; flow and concentration or mass; sampling period; control status; formulation VOC; captured waste; supplied shielding-gas mass and cylinder residual; fuel consumed; fuel unit and, when needed, density at stated reference conditions; carbon mass fraction; carbon-origin fraction; oxidation fraction or carbon in incomplete-combustion products and retained carbon; production output | Use validated direct measurements when available. For supplied shielding carbon dioxide and coating constituents that remain the same substance, use an unchanged-species loss balance only when every input, return, recovery, retention, captured output, destruction term and stock change is documented. For carbon dioxide formed by fuel combustion, use the separate combustion-carbon calculation and never treat reacted fuel as destroyed pollutant. Split fossil and biogenic carbon, keep fabrication heat, coating-oven and factory-test sources separate, and do not mix release compartments. | kg | Each compliance test, gas issue or representative campaign; continuous data aggregated monthly | Representative operating modes across the production year | Every included release point and fugitive source | Sum post-control releases by substance, origin, source and actual compartment, then divide by net kg conforming product. Calculate unchanged-species loss and combustion formation separately; do not count formed combustion products again in a supplied-substance balance. | Sampling report, calibration, detection limits, fuel or gas certificate, cylinder reconciliation, control-efficiency evidence and balance closure |
+| `cp_material_mass` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Purchased materials, welding consumables, paint, process chemicals and installed fluid | Weigh tickets, purchase receipts, supplier invoices, issue ledgers, unused-material returns and opening/closing usable stock | exact material identity; grade or formulation; supplier; receipts; supplier returns; outbound unused material; opening usable stock; closing usable stock; issue quantity when an issue-ledger boundary is used; product model; period | Choose one stock boundary. For a storeroom balance use receipts and usable-stock changes; for a process-issue balance use issues less unused returns. Never add opening stock to issues or count the same transfer in both equations. Storeroom consumption = receipts + opening usable stock − closing usable stock − supplier returns − outbound unused material. Process-issue consumption = issues − returns to storeroom. Reconcile the two but use only one as the exchange quantity. | kg | Each receipt or issue; reconcile monthly | At least one representative production year, with shorter campaigns disclosed | All manufacturing sites in the dataset | per 1 kg reference flow | Calibrated scale records, invoices, stock reconciliation, issue logs and material specifications |
+| `cp_component_schedule` | `final_assembly_testing` | Exact purchased or internally transferred assemblies and components | Model BOM, part drawings, supplier invoices, receiving weights, calibrated part weights and internal transfer records | part number; exact component name; material or composition; supplier or upstream process; piece count; mass per piece; installed mass; rejected count; opening and closing WIP; model and serial or batch | Reconcile every component in the declared model schedule. Record a purchased component as a technosphere input; record a site-made component as an internal transfer backed by its material and processing records; never do both. Installed component mass = accepted count × verified mass per piece. Purchased receipts and internal transfers are separate ledgers; their model-specific installed masses shall reconcile to the finished-product BOM. | kg with piece count retained | Each production batch; verify each model revision | Full period and every included model configuration | Assembly line and every supplying foreground process | per 1 kg reference flow | Approved BOM revision, supplier specification, receiving or part weights, transfer traveller and assembly completion record |
+| `cp_energy_records` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Process-specific electricity, natural gas and diesel fuel | Utility meters, process submeters, fuel issue records, oven logs and test logs | meter identifier; process; opening and closing readings; unit; reference conditions for gas; fuel issued and recovered; retained versus combusted fuel; equipment load; operating time; product output | Prefer separate fabrication, coating and assembly/test submetering. Otherwise reconcile the site meter once and allocate each non-overlapping process share by measured load and operating time. Each process energy share is calculated once and all process shares plus excluded documented uses reconcile to the site total. Report delivered fuel fill separately from combusted fuel. | MJ; kWh; m3; kg | Meter interval or each fuel issue; aggregate monthly | At least one representative production year | All included fabrication, coating, assembly and test areas | per 1 kg reference flow | Meter calibration, invoices, issue logs, burner or test logs and reconciliation to site totals |
+| `cp_water_records` | `material_fabrication`; `surface_coating` | Closed-loop make-up, single-pass supply, bath solution and specific liquid outputs | Water meters, bath-volume records, tank inventories, discharge meters and transfer manifests | source; stage; opening and closing tank stock; make-up; fresh supply; internal recirculation; evaporation estimate or measurement; drag-out; exact bath dump or rinse output; density; destination; product output | Build a stage-specific water balance. Internal recirculation is not consumption. Fabrication may use the minimum closed-loop make-up row only when records prove no liquid process output; every coating bath dump and rinse discharge is separately identified. Fresh supply + opening liquid stock = closing liquid stock + exact liquid outputs + measured or justified evaporation + water retained in product or waste. Investigate the balance gap and do not hide it in generic wastewater. | kg or m3 with documented density conversion | Meter interval, bath dump or batch; reconcile monthly | At least one representative production year | Every included wet stage | per 1 kg reference flow | Meter calibration, bath log, density record, discharge or transfer record and water-balance closure |
+| `cp_waste_records` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | Each exact generated waste, including steel scrap, welding slag, waste paint, waste alkaline liquor and rinse discharge | Weigh tickets, dedicated bin or tank inventories, manifests and treatment receipts | exact waste identity; source stage; physical state; mass; opening and closing waste stock; internal recovery; outbound transfer; destination; treatment route; hazardous classification | Weigh or meter at transfer, keep each waste identity separate and reconcile its accumulation without mixing purchased input stock. Waste generated = outbound transfer + closing waste stock − opening waste stock + documented internal recovery from that waste stock. Exported waste = outbound transfer only. Report both and use generated waste as the process-output exchange unless the modelling convention explicitly requires the exported boundary. | kg | Each transfer; reconcile monthly | At least one representative production year | All included production and treatment areas | per 1 kg reference flow | Calibrated scales or meters, signed manifests, treatment receipts and waste-classification records |
+| `cp_direct_emissions` | `material_fabrication`; `surface_coating`; `final_assembly_testing` | PM10, NMVOC, combustion carbon dioxide and shielding-gas carbon dioxide released to air | Stack or room-exhaust measurements, continuous monitoring, formulation balances, fuel-carbon records, supplier carbon-origin certificates and gas-cylinder inventories | pollutant identity; fossil or biogenic origin; release compartment; flow and concentration or mass; sampling period; control status; formulation VOC; captured waste; supplied shielding-gas mass and cylinder residual; fuel consumed; fuel unit and, when needed, density at stated reference conditions; carbon mass fraction; carbon-origin fraction; oxidation fraction or carbon in incomplete-combustion products and retained carbon; production output | Use validated direct measurements when available. For supplied shielding carbon dioxide and coating constituents that remain the same substance, use an unchanged-species loss balance only when every input, return, recovery, retention, captured output, destruction term and stock change is documented. For carbon dioxide formed by fuel combustion, use the separate combustion-carbon calculation and never treat reacted fuel as destroyed pollutant. Split fossil and biogenic carbon, keep fabrication heat, coating-oven and factory-test sources separate, and do not mix release compartments. Sum post-control releases by substance, origin, source and actual compartment, then divide by net kg conforming product. Calculate unchanged-species loss and combustion formation separately; do not count formed combustion products again in a supplied-substance balance. | kg | Each compliance test, gas issue or representative campaign; continuous data aggregated monthly | Representative operating modes across the production year | Every included release point and fugitive source | per 1 kg reference flow | Sampling report, calibration, detection limits, fuel or gas certificate, cylinder reconciliation, control-efficiency evidence and balance closure |
 | `cp_finished_product_mass` | `final_assembly_testing` | Finished reference product | Final inspection and shipping mass records | serial or batch; model; configuration; included accessories; installed fluid; gross mass; packaging or fixture tare; net mass; release date | Weigh complete released product or use verified model-specific mass with periodic scale confirmation | kg | Each unit or statistically justified lot | Full production period represented by the inventory | Every included model and site | Sum net conforming finished-product mass; normalize inventory to 1 kg | Calibrated scale certificate, product specification and release record |
 
 ### Calculation Rules

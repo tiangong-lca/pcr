@@ -37,11 +37,11 @@ This candidate PCR does not provide externally inferred default inventory ranges
 | How much | 1,000 kg net mass of conforming alloy-steel wire |
 | How well | Meets the declared purchaser or product specification for alloy grade, nominal diameter and tolerance, tensile or heat-treatment condition, surface or coating condition, and coil or spool form |
 | How long or cycle | One production lot accepted at final inspection; no service life is modelled |
-| reference_flow_link | The net weighed output in row reference_product_alloy_steel_wire |
+| reference_flow_link | `reference_product_alloy_steel_wire` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Wire of alloy steel |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ This candidate PCR does not provide externally inferred default inventory ranges
 | Required qualifiers | alloy grade and applicable specification; stainless, silico-manganese or other alloy family; nominal diameter and tolerance; tensile or heat-treatment condition; uncoated, oiled or continuously zinc-coated surface state; zinc coating mass where applicable; dry or wet drawing route; facility geography; production period; coil, spool or straight-length form; packaging configuration |
 
 When constructing a foreground data package, every required qualifier must be declared in dataset metadata, process notes, the reference-flow comment, the product description or an equivalent field. Missing qualifiers make the reference flow incomplete. The exact TianGong reference-product UUID remains unresolved and must not be replaced with a generic steel-wire proxy.
+
+Product and gate — The net weighed output in row reference_product_alloy_steel_wire
 
 ## 4. Measurement and Unit Rules
 
@@ -102,12 +104,14 @@ When constructing a foreground data package, every required qualifier must be de
 
 Record the weighed alloy-steel wire rod or partly drawn wire entering the facility, with grade and upstream dataset.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alloy-steel wire rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
@@ -117,13 +121,15 @@ Record the weighed alloy-steel wire rod or partly drawn wire entering the facili
 
 Include make-up water entering pickling, rinsing or wet mechanical descaling; exclude internally recycled water from gross input.
 
+Source basis — per 1,000 kg prepared wire rod.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: measured make-up-water mass consumed by surface preparation; when only volume is metered, convert with the measured batch density and retain the volume reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared wire rod
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -132,13 +138,15 @@ Include make-up water entering pickling, rinsing or wet mechanical descaling; ex
 
 Include only when hydrochloric-acid pickling is used; record delivered solution mass and concentration.
 
+Source basis — per 1,000 kg pickled wire rod.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivered solution consumed, accompanied by mass fraction HCl
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg pickled wire rod
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -155,13 +163,15 @@ Include only when hydrochloric-acid pickling is used; record delivered solution 
 
 Record the measured internal transfer after scale removal and rinsing, before die drawing.
 
+Source basis — per surface-preparation batch.
+
 - Selected flow: Prepared alloy-steel wire rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per surface-preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -172,13 +182,15 @@ Record the measured internal transfer after scale removal and rinsing, before di
 
 Include scale collected by mechanical descaling or removed from bath cleaning as a separately weighed waste.
 
+Source basis — per 1,000 kg prepared wire rod.
+
 - Selected flow: Mill scale `aad763e2-78ab-4fcb-8a3b-8d8525c9e6ca`
 - Flow property / unit: Mass / kg
 - Amount rule: measured wet or dry waste mass with moisture basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg prepared wire rod
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -187,13 +199,15 @@ Include scale collected by mechanical descaling or removed from bath cleaning as
 
 Include only for hydrochloric pickling and report the waste solution mass, acid concentration, dissolved metals and destination.
 
+Source basis — per 1,000 kg pickled wire rod.
+
 - Selected flow: Spent hydrochloric-acid pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste solution sent to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg pickled wire rod
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_surface_preparation`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -210,13 +224,15 @@ Include only for hydrochloric pickling and report the waste solution mass, acid 
 
 Record the internal prepared wire-rod mass entering the drawing machines.
 
+Source basis — per wire-drawing batch.
+
 - Selected flow: Prepared alloy-steel wire rod
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per wire-drawing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -225,13 +241,15 @@ Record the internal prepared wire-rod mass entering the drawing machines.
 
 Record alternating-current electricity metered to drawing machines and directly associated extraction and lubricant circulation.
 
+Source basis — per 1,000 kg drawn wire.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg drawn wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -240,13 +258,15 @@ Record alternating-current electricity metered to drawing machines and directly 
 
 Include only for dry drawing that consumes calcium-stearate lubricant.
 
+Source basis — per 1,000 kg dry-drawn wire.
+
 - Selected flow: Calcium stearate
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh lubricant charged minus separately recovered unused lubricant
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg dry-drawn wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_lubricant`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -255,13 +275,15 @@ Include only for dry drawing that consumes calcium-stearate lubricant.
 
 Include only for wet drawing using an oil-in-water emulsion; report concentrate and make-up water consistently.
 
+Source basis — per 1,000 kg wet-drawn wire.
+
 - Selected flow: Oil-in-water wire-drawing emulsion
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh emulsion concentrate and make-up entering the drawing circuit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg wet-drawn wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_lubricant`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -278,13 +300,15 @@ Include only for wet drawing using an oil-in-water emulsion; report concentrate 
 
 Record the internal drawn-wire mass before conditional thermal treatment, coating or finishing.
 
+Source basis — per wire-drawing batch.
+
 - Selected flow: Drawn alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per wire-drawing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -295,13 +319,15 @@ Record the internal drawn-wire mass before conditional thermal treatment, coatin
 
 Record cropped ends, broken wire and other separately collected alloy-steel scrap from drawing.
 
+Source basis — per 1,000 kg drawn wire.
+
 - Selected flow: Alloy-steel wire-drawing scrap
 - Flow property / unit: Mass / kg
 - Amount rule: measured scrap mass by batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg drawn wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources:
@@ -310,13 +336,15 @@ Record cropped ends, broken wire and other separately collected alloy-steel scra
 
 Include only when wet-drawing emulsion is purged from the circuit; exclude the fraction cleaned and reused internally.
 
+Source basis — per 1,000 kg wet-drawn wire.
+
 - Selected flow: Spent oil-in-water wire-drawing emulsion
 - Flow property / unit: Mass / kg
 - Amount rule: measured purge sent to off-site recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg wet-drawn wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_drawing_lubricant`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -333,13 +361,15 @@ Include only when wet-drawing emulsion is purged from the circuit; exclude the f
 
 Include when the declared product receives an in-scope post-drawing thermal treatment.
 
+Source basis — per thermal-treatment batch.
+
 - Selected flow: Drawn alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal mass entering the furnace
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per thermal-treatment batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -348,13 +378,15 @@ Include when the declared product receives an in-scope post-drawing thermal trea
 
 Include only for natural-gas-heated furnaces and declare gas supply geography and reference-volume conditions.
 
+Source basis — per 1,000 kg heat-treated wire.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered furnace natural-gas consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg heat-treated wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -363,13 +395,15 @@ Include only for natural-gas-heated furnaces and declare gas supply geography an
 
 Include only for electric heating and associated treatment equipment.
 
+Source basis — per 1,000 kg heat-treated wire.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered thermal-treatment electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg heat-treated wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -386,13 +420,15 @@ Include only for electric heating and associated treatment equipment.
 
 Record the internal mass transferred after the declared thermal treatment and before coating or finishing.
 
+Source basis — per thermal-treatment batch.
+
 - Selected flow: Heat-treated alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per thermal-treatment batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -405,13 +441,15 @@ Record the internal mass transferred after the declared thermal treatment and be
 
 Include only for natural-gas combustion; use site measurement or the documented fuel-energy and fossil-carbon calculation.
 
+Source basis — per 1,000 kg heat-treated wire.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated fossil CO2 from metered fuel energy and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg heat-treated wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_co2`
 - Sources: `ipcc-2006-stationary-combustion`
@@ -426,13 +464,15 @@ Include only for natural-gas combustion; use site measurement or the documented 
 
 Record the one route-qualified drawn or heat-treated internal wire stream entering the coating line.
 
+Source basis — per galvanising campaign.
+
 - Selected flow: Alloy-steel wire for continuous galvanising
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per galvanising campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -441,13 +481,15 @@ Record the one route-qualified drawn or heat-treated internal wire stream enteri
 
 Include when hydrochloric pickling is performed on the continuous galvanising line.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Hydrochloric acid solution
 - Flow property / unit: Mass / kg
 - Amount rule: measured delivered solution consumed, accompanied by mass fraction HCl
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_materials`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -456,13 +498,15 @@ Include when hydrochloric pickling is performed on the continuous galvanising li
 
 Record zinc added to the continuous coating bath, with purity, supplier and recycled-content information.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Refined zinc metal
 - Flow property / unit: Mass / kg
 - Amount rule: measured zinc additions adjusted for opening and closing bath inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_materials`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -471,13 +515,15 @@ Record zinc added to the continuous coating bath, with purity, supplier and recy
 
 Include only when this declared flux formulation is used before zinc immersion.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Zinc-ammonium-chloride galvanising flux
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh flux consumed, with formulation declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_materials`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -486,13 +532,15 @@ Include only when this declared flux formulation is used before zinc immersion.
 
 Include only for natural-gas-fired coating-bath or directly associated feedstock heating.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: metered galvanising-line natural-gas consumption
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_thermal_energy`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -501,13 +549,15 @@ Include only for natural-gas-fired coating-bath or directly associated feedstock
 
 Record electricity metered to the coating line, bath equipment, extraction and finishing equipment.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered galvanising electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -524,13 +574,15 @@ Record electricity metered to the coating line, bath equipment, extraction and f
 
 Record coated wire mass after the zinc bath and before final finishing.
 
+Source basis — per galvanising campaign.
+
 - Selected flow: Continuously zinc-coated alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per galvanising campaign
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources: `eu-jrc-fmp-bref-2022`
@@ -541,13 +593,15 @@ Record coated wire mass after the zinc bath and before final finishing.
 
 Include discharged pickling liquor from the coating line, with acid and dissolved-metal composition.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Spent hydrochloric-acid galvanising pickling liquor
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste solution sent to recovery or treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_wastes`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -556,13 +610,15 @@ Include discharged pickling liquor from the coating line, with acid and dissolve
 
 Record dross removed from the zinc bath separately from saleable coated wire.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Zinc dross from continuous wire galvanising
 - Flow property / unit: Mass / kg
 - Amount rule: measured dross mass and zinc content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_wastes`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -571,13 +627,15 @@ Record dross removed from the zinc bath separately from saleable coated wire.
 
 Record the discharged acidic wastewater after internal reuse, with treatment destination and composition.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: Acidic wastewater from continuous wire galvanising
 - Flow property / unit: Volume / m3
 - Amount rule: measured discharge volume after internal recycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_galvanising_wastes`
 - Sources: `eu-bat-ferrous-2022-2110`
@@ -588,13 +646,15 @@ Record the discharged acidic wastewater after internal reuse, with treatment des
 
 Include only for on-site natural-gas combustion serving the continuous galvanising line.
 
+Source basis — per 1,000 kg galvanised wire.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or calculated fossil CO2 from metered fuel energy and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg galvanised wire
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_co2`
 - Sources: `ipcc-2006-stationary-combustion`
@@ -609,13 +669,15 @@ Include only for on-site natural-gas combustion serving the continuous galvanisi
 
 Use only when the finished product is drawn wire without in-scope heat treatment or continuous galvanising.
 
+Source basis — per finishing batch.
+
 - Selected flow: Drawn alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources:
@@ -624,13 +686,15 @@ Use only when the finished product is drawn wire without in-scope heat treatment
 
 Use only when thermal treatment is included and continuous galvanising is not included.
 
+Source basis — per finishing batch.
+
 - Selected flow: Heat-treated alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources:
@@ -639,13 +703,15 @@ Use only when thermal treatment is included and continuous galvanising is not in
 
 Use only when continuous galvanising is included.
 
+Source basis — per finishing batch.
+
 - Selected flow: Continuously zinc-coated alloy-steel wire
 - Flow property / unit: Mass / kg
 - Amount rule: measured internal input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per finishing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_metal_mass_balance`
 - Sources:
@@ -654,12 +720,14 @@ Use only when continuous galvanising is included.
 
 Record electricity for straightening where applicable, coiling, inspection and packing equipment.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: submetered finishing electricity converted from kWh to MJ
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity`
@@ -669,12 +737,14 @@ Record electricity for straightening where applicable, coiling, inspection and p
 
 Include only when mineral oil is intentionally applied and remains on the sold wire.
 
+Source basis — per 1,000 kg oiled wire.
+
 - Selected flow: Rust-preventive mineral oil
 - Flow property / unit: Mass / kg
 - Amount rule: measured fresh oil applied minus captured return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg oiled wire
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing_materials`
@@ -684,12 +754,14 @@ Include only when mineral oil is intentionally applied and remains on the sold w
 
 Include the measured steel strapping that leaves the facility with the reference product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass / kg
 - Amount rule: measured strapping mass shipped with the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -699,12 +771,14 @@ Include the measured steel strapping that leaves the facility with the reference
 
 Include only when a pallet leaves the facility with the product; declare reuse status.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Pallets, box pallets and other load boards, of wood, pallet collars of wood `4b49871e-95be-4e0c-9223-9902f9eaa763`
 - Flow property / unit: Mass / kg
 - Amount rule: pallet count multiplied by measured or supplier-declared unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging`
@@ -714,12 +788,14 @@ Include only when a pallet leaves the facility with the product; declare reuse s
 
 Include only when LDPE film leaves the facility with the product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Low-density polyethylene foil (PE-LD) `2cecd3a7-d90e-44b4-aec5-1d9dfb907477`
 - Flow property / unit: Mass / kg
 - Amount rule: measured film mass shipped with the product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -737,12 +813,14 @@ Include only when LDPE film leaves the facility with the product.
 
 This is the reference product after final inspection and weighing; packaging mass is excluded.
 
+Output measurement — 1,000 kg net accepted product mass.
+
 - Selected flow: Wire of alloy steel
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net accepted product mass
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: per reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_final_product`
@@ -754,12 +832,14 @@ This is the reference product after final inspection and weighing; packaging mas
 
 Record on-site strapping offcuts separately from strapping shipped with the product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Steel packaging-strapping offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -769,12 +849,14 @@ Record on-site strapping offcuts separately from strapping shipped with the prod
 
 Record on-site film offcuts separately from film shipped with the product.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Low-density-polyethylene film offcuts
 - Flow property / unit: Mass / kg
 - Amount rule: measured offcut mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
@@ -797,16 +879,16 @@ Record on-site film offcuts separately from film shipped with the product.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_metal_mass_balance` | `surface_preparation`; `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | Alloy-steel input, internal transfers, product and metal waste | Scale ticket, batch traveller and inventory log | batch id; alloy grade; opening and closing work-in-process; input mass; transfer mass; product mass; scrap mass; moisture basis | Read calibrated scales and reconcile each production lot across process boundaries. | kg | Each lot, reconciled monthly | Representative continuous 12-month period or every campaign for campaign production | All equipment and storage locations inside the foreground facility | Sum accepted flows and inventory changes, then normalize to 1,000 kg accepted product. | Calibration certificates, signed batch records and documented reconciliation |
-| `cp_surface_preparation` | `surface_preparation` | Water, acid, scale and spent liquor | Meter, purchase issue, bath log and waste manifest | route; water meter; solution mass; HCl fraction; bath opening and closing inventory; scale mass; spent-liquor mass; moisture; destination | Use process submeters and tank or scale records; subtract internal reuse and inventory change. | m3; kg | Each batch or daily meter reading | Same production period as reference product | Surface-preparation line only | Allocate shared daily totals by processed mass only when no causal submeter exists, and disclose allocation. | Meter checks, supplier certificates, bath analyses and waste manifests |
-| `cp_electricity` | `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | Alternating-current electricity | Revenue meter and process submeter | meter id; voltage; supplier; geography; opening and closing kWh; production mass; downtime | Difference calibrated meter readings; exclude non-production loads unless causally allocated and disclosed. | kWh and MJ | Each shift or batch | Same production period as reference product | Each included process and directly associated control equipment | Convert kWh to MJ and normalize by the applicable process output. | Meter calibration, invoice reconciliation and load-allocation record |
-| `cp_drawing_lubricant` | `wire_drawing` | Calcium stearate, fresh emulsion and spent emulsion | Stores issue, tank balance and waste manifest | formulation; fresh charge; returned unused mass; circuit opening and closing inventory; purge mass; recovery destination | Complete dry-lubricant or wet-emulsion material balance for each route. | kg | Each batch, reconciled monthly | Same production period as reference product | Drawing machines and lubricant treatment circuit | Fresh input minus return and inventory increase; report cleaned and internally reused lubricant as an internal loop. | Supplier formulation, tank measurements and recovery records |
-| `cp_thermal_energy` | `thermal_treatment`; `continuous_galvanising` | Natural gas | Gas meter and supplier certificate | meter id; volume; temperature; pressure; moisture basis; net calorific value; furnace assignment; production mass | Difference calibrated meter readings and assign only to included furnaces or coating-bath heating. | m3 and MJ | Each shift or campaign | Same production period as reference product | Included thermal equipment only | Normalize reference-condition volume and energy to the applicable process output. | Meter calibration and supplier gas-quality certificate |
-| `cp_combustion_co2` | `thermal_treatment`; `continuous_galvanising` | Fossil carbon dioxide | Stack test or fuel-carbon calculation worksheet | fuel energy; carbon or CO2 factor; oxidation factor; stack measurement where used; furnace assignment | Prefer representative measured mass; otherwise calculate from collected fuel activity and documented site-specific or IPCC-consistent factors. | kg CO2 | Each reporting period and after fuel change | Same production period as fuel input | Included natural-gas combustion sources | Sum source-specific CO2 and normalize to the applicable process output without double counting supplier upstream emissions. | Stack report or signed calculation with factor provenance |
-| `cp_galvanising_materials` | `continuous_galvanising` | Acid, zinc and flux | Purchase issue, tank balance and coating test | solution mass and concentration; zinc additions; bath inventory; flux formulation and additions; coating mass | Complete chemical and metal balances for the continuous coating line. | kg | Each campaign, reconciled monthly | Same production period as galvanised output | Continuous wire-galvanising line only | Subtract closing inventory increase and internal returns; reconcile deposited zinc and dross. | Supplier certificates, bath analyses and coating test records |
-| `cp_galvanising_wastes` | `continuous_galvanising` | Spent liquor, zinc dross and acidic wastewater | Waste manifest, tank record and effluent meter | stream identity; mass or volume; pH; acid; suspended solids; zinc and relevant alloy metals; destination | Measure each stream after internal reuse and before it crosses the facility boundary. | kg; m3 | Each shipment and continuous or daily discharge reading | Same production period as galvanised output | Continuous wire-galvanising line and its treatment equipment | Sum separately by stream and destination; do not aggregate hazardous and non-hazardous streams. | Accredited analyses, meter checks and waste transfer records |
-| `cp_finishing_materials` | `finishing_and_dispatch` | Rust-preventive oil | Stores issue and application balance | oil identity; fresh issue; recovered return; opening and closing inventory; product mass | Complete an application-system material balance for oiled products. | kg | Each lot, reconciled monthly | Same production period as oiled output | Finishing line only | Fresh issue minus return and inventory increase, normalized to oiled-wire mass. | Supplier safety data, issue records and tank measurements |
-| `cp_packaging` | `finishing_and_dispatch` | Steel strapping, pallet, LDPE film and offcuts | Bill of materials, count record and scale record | material identity; unit mass; units used; shipped mass; offcut mass; pallet reuse status | Weigh representative packaging components and record counts for each shipment configuration. | kg; item | Each shipment configuration | Same production period as reference product | Dispatch packing area | Calculate count-based mass from verified unit mass; separate shipped material from on-site offcuts. | Supplier specifications, scale records and packaging bill of materials |
+| `cp_metal_mass_balance` | `surface_preparation`; `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | Alloy-steel input, internal transfers, product and metal waste | Scale ticket, batch traveller and inventory log | batch id; alloy grade; opening and closing work-in-process; input mass; transfer mass; product mass; scrap mass; moisture basis | Read calibrated scales and reconcile each production lot across process boundaries. Sum accepted flows and inventory changes, then normalize to 1,000 kg accepted product. | kg | Each lot, reconciled monthly | Representative continuous 12-month period or every campaign for campaign production | All equipment and storage locations inside the foreground facility | per 1000 kg reference flow | Calibration certificates, signed batch records and documented reconciliation |
+| `cp_surface_preparation` | `surface_preparation` | Water, acid, scale and spent liquor | Meter, purchase issue, bath log and waste manifest | route; water meter; solution mass; HCl fraction; bath opening and closing inventory; scale mass; spent-liquor mass; moisture; destination | Use process submeters and tank or scale records; subtract internal reuse and inventory change. Allocate shared daily totals by processed mass only when no causal submeter exists, and disclose allocation. | m3; kg | Each batch or daily meter reading | Same production period as reference product | Surface-preparation line only | per 1000 kg reference flow | Meter checks, supplier certificates, bath analyses and waste manifests |
+| `cp_electricity` | `wire_drawing`; `thermal_treatment`; `continuous_galvanising`; `finishing_and_dispatch` | Alternating-current electricity | Revenue meter and process submeter | meter id; voltage; supplier; geography; opening and closing kWh; production mass; downtime | Difference calibrated meter readings; exclude non-production loads unless causally allocated and disclosed. Convert kWh to MJ and normalize by the applicable process output. | kWh and MJ | Each shift or batch | Same production period as reference product | Each included process and directly associated control equipment | per 1000 kg reference flow | Meter calibration, invoice reconciliation and load-allocation record |
+| `cp_drawing_lubricant` | `wire_drawing` | Calcium stearate, fresh emulsion and spent emulsion | Stores issue, tank balance and waste manifest | formulation; fresh charge; returned unused mass; circuit opening and closing inventory; purge mass; recovery destination | Complete dry-lubricant or wet-emulsion material balance for each route. Fresh input minus return and inventory increase; report cleaned and internally reused lubricant as an internal loop. | kg | Each batch, reconciled monthly | Same production period as reference product | Drawing machines and lubricant treatment circuit | per 1000 kg reference flow | Supplier formulation, tank measurements and recovery records |
+| `cp_thermal_energy` | `thermal_treatment`; `continuous_galvanising` | Natural gas | Gas meter and supplier certificate | meter id; volume; temperature; pressure; moisture basis; net calorific value; furnace assignment; production mass | Difference calibrated meter readings and assign only to included furnaces or coating-bath heating. Normalize reference-condition volume and energy to the applicable process output. | m3 and MJ | Each shift or campaign | Same production period as reference product | Included thermal equipment only | per 1000 kg reference flow | Meter calibration and supplier gas-quality certificate |
+| `cp_combustion_co2` | `thermal_treatment`; `continuous_galvanising` | Fossil carbon dioxide | Stack test or fuel-carbon calculation worksheet | fuel energy; carbon or CO2 factor; oxidation factor; stack measurement where used; furnace assignment | Prefer representative measured mass; otherwise calculate from collected fuel activity and documented site-specific or IPCC-consistent factors. Sum source-specific CO2 and normalize to the applicable process output without double counting supplier upstream emissions. | kg CO2 | Each reporting period and after fuel change | Same production period as fuel input | Included natural-gas combustion sources | per 1000 kg reference flow | Stack report or signed calculation with factor provenance |
+| `cp_galvanising_materials` | `continuous_galvanising` | Acid, zinc and flux | Purchase issue, tank balance and coating test | solution mass and concentration; zinc additions; bath inventory; flux formulation and additions; coating mass | Complete chemical and metal balances for the continuous coating line. Subtract closing inventory increase and internal returns; reconcile deposited zinc and dross. | kg | Each campaign, reconciled monthly | Same production period as galvanised output | Continuous wire-galvanising line only | per 1000 kg reference flow | Supplier certificates, bath analyses and coating test records |
+| `cp_galvanising_wastes` | `continuous_galvanising` | Spent liquor, zinc dross and acidic wastewater | Waste manifest, tank record and effluent meter | stream identity; mass or volume; pH; acid; suspended solids; zinc and relevant alloy metals; destination | Measure each stream after internal reuse and before it crosses the facility boundary. Sum separately by stream and destination; do not aggregate hazardous and non-hazardous streams. | kg; m3 | Each shipment and continuous or daily discharge reading | Same production period as galvanised output | Continuous wire-galvanising line and its treatment equipment | per 1000 kg reference flow | Accredited analyses, meter checks and waste transfer records |
+| `cp_finishing_materials` | `finishing_and_dispatch` | Rust-preventive oil | Stores issue and application balance | oil identity; fresh issue; recovered return; opening and closing inventory; product mass | Complete an application-system material balance for oiled products. Fresh issue minus return and inventory increase, normalized to oiled-wire mass. | kg | Each lot, reconciled monthly | Same production period as oiled output | Finishing line only | per 1000 kg reference flow | Supplier safety data, issue records and tank measurements |
+| `cp_packaging` | `finishing_and_dispatch` | Steel strapping, pallet, LDPE film and offcuts | Bill of materials, count record and scale record | material identity; unit mass; units used; shipped mass; offcut mass; pallet reuse status | Weigh representative packaging components and record counts for each shipment configuration. Calculate count-based mass from verified unit mass; separate shipped material from on-site offcuts. | kg; item | Each shipment configuration | Same production period as reference product | Dispatch packing area | per 1000 kg reference flow | Supplier specifications, scale records and packaging bill of materials |
 | `cp_final_product` | `finishing_and_dispatch` | Accepted reference product | Final scale ticket and inspection record | lot id; alloy grade; diameter; tolerance; mechanical condition; surface state; coating mass; net wire mass; packaging tare; disposition | Weigh accepted wire after inspection and deduct verified packaging tare. | kg | Each lot | Same production period as all foreground inputs | Facility dispatch gate | Sum only conforming net wire mass and normalize the inventory to 1,000 kg. | Calibrated scale record, inspection certificate and tare record |
 
 ### Calculation Rules
@@ -819,6 +901,7 @@ Record on-site film offcuts separately from film shipped with the product.
 | `calc_zinc_deposition` | Continuous galvanising | deposited zinc = coated wire mass - incoming uncoated wire mass after correcting for other measured material changes; cross-check against surface-area and coating-test records | incoming wire mass; coated wire mass; coating test; wire geometry | deposited zinc mass | `eu-jrc-fmp-bref-2022` |
 | `calc_fossil_co2` | Natural-gas combustion | fossil CO2 = fuel energy × documented CO2 emission factor; use site-specific carbon content and oxidation data where available and retain the factor basis | normalized fuel energy; CO2 factor; oxidation basis | kg fossil CO2 | `ipcc-2006-stationary-combustion` |
 | `calc_packaging_mass` | Counted packaging | packaging mass = verified unit mass × units shipped; subtract separately weighed offcuts from material issued only when both measurements share the same boundary | component count; verified unit mass; offcut mass | kg packaging shipped and kg offcuts |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 生产厂厂门处 1 kg 合格钢制焊接管线管 |
 | How well | 符合所声明规范、产品规范等级、钢级、尺寸公差、焊接类型以及检验和试验验收准则 |
 | How long or cycle | 一个在厂门验收的生产批次；本从门到门产品边界不包含服役寿命 |
-| reference_flow_link | 功能单位恰由 1 kg 合格参考产品净质量实现；除非单独建模，否则不含包装和外部功能性涂层 |
+| reference_flow_link | `reference_line_pipe_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 用于石油或天然气管道的钢制焊接管材 `e505f1de-c307-4319-a6b6-371b34e7b1ed` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 制造路线（HFW/ERW、HSAW 或 LSAW）；钢级和合金状态；适用的管线管规范及版本；产品规范等级；外径；壁厚；管长；焊缝方向；热处理状态；管端形式；检验和水压试验状态；涂层状态；生产场址和国家；生产期间；产品净质量基准 |
 
 构建前景数据包时，所有必需限定信息必须在数据集元数据、过程说明、参考流备注、产品说明或等效数据包字段中声明。缺失必需限定信息即表示参考流定义不完整。
+
+产品及交付条件　功能单位恰由 1 kg 合格参考产品净质量实现；除非单独建模，否则不含包装和外部功能性涂层
 
 ## 4. 计量与单位规则
 
@@ -103,7 +105,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格产品生产领用钢卷净质量，并校正退卷和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts_issues`
@@ -118,7 +120,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格 LSAW 产品生产领用钢板净质量，并校正退料和库存变化
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts_issues`
@@ -133,7 +135,7 @@ sync_with: pcr.en-US.md
 - 数量规则：成形设备实测或有依据分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -156,7 +158,7 @@ sync_with: pcr.en-US.md
 - 数量规则：边缘加工后从成形转入焊接的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_internal_transfers`
@@ -173,7 +175,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开成形过程的称重废钢，扣除同期返回生产的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_and_waste`
@@ -196,7 +198,7 @@ sync_with: pcr.en-US.md
 - 数量规则：焊接过程接收的成形管坯质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_internal_transfers`
@@ -211,7 +213,7 @@ sync_with: pcr.en-US.md
 - 数量规则：焊线实测或有依据分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -226,7 +228,7 @@ sync_with: pcr.en-US.md
 - 数量规则：归属于适用焊后热处理的实测天然气量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_fuel`
@@ -241,7 +243,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次焊丝领用质量减实测退库质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts_issues`
@@ -256,7 +258,7 @@ sync_with: pcr.en-US.md
 - 数量规则：新焊剂领用量加期初库存，减可回用焊剂、期末库存和退库量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_material_receipts_issues`
@@ -279,7 +281,7 @@ sync_with: pcr.en-US.md
 - 数量规则：焊缝处理后从焊接转入精整的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_internal_transfers`
@@ -296,7 +298,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开焊接过程的称重废钢，扣除同期返回生产的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_and_waste`
@@ -311,7 +313,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往所声明处理或处置路线的废焊剂称重质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_and_waste`
@@ -328,7 +330,7 @@ sync_with: pcr.en-US.md
 - 数量规则：场址报告的、归属于所记录天然气燃烧的直接化石源 CO2
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_direct_emissions`
@@ -349,7 +351,7 @@ sync_with: pcr.en-US.md
 - 数量规则：精整过程从焊接接收的质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集计算（`calculated_from_collection`）
 - 采集协议：`cp_internal_transfers`
@@ -364,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：精整和试验实测或有依据分配的用电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_energy`
@@ -379,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：跨越前景边界的水压试验实测补充水量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrotest_water`
@@ -397,12 +399,14 @@ sync_with: pcr.en-US.md
 
 仅记录完成所需定径、精整、检验、标识和水压试验后验收合格的钢管；本行采用参考产品身份。
 
+产出计量　厂门处合格钢管净干质量；归一化后参考输出等于 1 kg。
+
 - 选定流：用于石油或天然气管道的钢制焊接管材 `e505f1de-c307-4319-a6b6-371b34e7b1ed`
 - 流属性/单位：Mass / kg
-- 数量规则：厂门处合格钢管净干质量；归一化后参考输出等于 1 kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_product_acceptance`
@@ -419,7 +423,7 @@ sync_with: pcr.en-US.md
 - 数量规则：离开精整过程的称重废钢，扣除同期返回生产的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_scrap_and_waste`
@@ -434,7 +438,7 @@ sync_with: pcr.en-US.md
 - 数量规则：送往所声明处理路线的实测或由体积换算的水压试验废水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格钢制焊接管线管
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_hydrotest_water`
@@ -453,17 +457,19 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts_issues` | forming; welding | 钢卷、钢板、焊丝和焊剂 | 采购、地磅、仓库领用、退库和库存记录 | material_id; specification; grade; supplier; origin; opening_stock; receipts; issues; returns; recovered_flux; closing_stock; mass | 按路线和生产批次核对可追溯物料批次 | kg | 每次收料和领用；每月核对 | 至少连续 12 个有代表性的月份，或完整的更短生产期 | 生产声明产品的全部前景制管作业 | 按材料和路线汇总净消耗量，再除以合格参考产品质量 | 校准秤；供应商证书；仓库台账；批次追溯；核对签字 |
-| `cp_process_energy` | forming; welding; finishing_testing | 交流电 | 分时电表、分表、公用事业账单和设备分配记录 | meter_id; voltage_level; start_reading; end_reading; kWh; production_line; route; operating_hours; allocation_driver | 读取专用电表；共用电力按有文件依据的因果驱动量分配 | kWh | 电表间隔及月结 | 与产品输出相同期间 | 前景场址所有相关电表 | 净 kWh 换算为 MJ 后按合格产品质量归一化 | 电表校准；账单核对；分配工作表；电网或供应商身份 |
-| `cp_process_fuel` | welding | 热处理天然气 | 燃气表、账单和热处理批次记录 | meter_id; volume; temperature; pressure; moisture_basis; route; furnace_id; campaign; allocation_driver | 炉前计量，或按热处理记录分配已核对的场址总表 | m3 | 每批次及月结 | 与适用热处理产品相同期间 | 场内热处理设备 | 基准条件体积按适用合格产品质量归一化 | 仪表校准；账单核对；基准条件计算；批次记录 |
-| `cp_internal_transfers` | forming; welding; finishing_testing | 成形管坯和未精整焊管 | 转移称重、产线计数、尺寸记录和质量平衡表 | transfer_id; route; count; length; outside_diameter; wall_thickness; measured_mass; calculated_mass; rejects | 可行时称重，否则由核实尺寸和密度计算并与原料、废钢和产出核对 | kg | 每批次或班次 | 与产品输出相同期间 | 前景制管厂内部转移 | 内部中间体输出与输入相匹配，并按合格产品质量归一化 | 转移记录；尺寸检验；秤校准；签字质量平衡表 |
-| `cp_scrap_and_waste` | forming; welding; finishing_testing | 废钢和废焊剂 | 废料箱称重、废物联单、回收焊剂台账和处理记录 | waste_id; process_origin; material; gross_mass; tare; net_mass; destination; internal_return; treatment; hazardous_status | 每批外运废物称重，内部返回量单独核对 | kg | 每次外运；月结 | 与产品输出相同期间 | 所有前景废物收集点 | 按原子废物流和过程汇总净废物量，再按合格产品质量归一化 | 校准秤；废物联单；接收方凭证；回收物台账 |
-| `cp_hydrotest_water` | finishing_testing | 工艺补水和水压试验废水 | 进出水表、储罐平衡、循环记录和处理记录 | inlet_volume; discharge_volume; opening_storage; closing_storage; recirculated_volume; density; water_quality; destination | 计量边界补水和排水；仅在无仪表时采用储量平衡 | kg 或 m3 | 每试验批次及月结 | 与产品输出相同期间 | 水压试验系统和所声明处理边界 | 用有文件依据的密度将边界体积换算为质量；内部循环不重复计入投入 | 仪表和储罐校准；水质分析；排放或处理记录 |
-| `cp_direct_emissions` | welding | 直接化石源二氧化碳 | 连续监测、核实排放报告或场址燃烧清单 | source_id; fuel_id; monitored_CO2; reporting_method; period; allocation_driver | 使用场址报告的直接排放，仅在共用燃烧源的产品之间分配 | kg | 连续或报告期总量 | 与燃料和产品输出相同期间 | 场内热处理燃烧源 | 汇总直接化石源 CO2 并按适用合格产品质量归一化 | 监测 QA/QC 或核实排放清单；燃料核对；分配工作表 |
+| `cp_material_receipts_issues` | forming; welding | 钢卷、钢板、焊丝和焊剂 | 采购、地磅、仓库领用、退库和库存记录 | material_id; specification; grade; supplier; origin; opening_stock; receipts; issues; returns; recovered_flux; closing_stock; mass | 按路线和生产批次核对可追溯物料批次。按材料和路线汇总净消耗量，再除以合格参考产品质量 | kg | 每次收料和领用；每月核对 | 至少连续 12 个有代表性的月份，或完整的更短生产期 | 生产声明产品的全部前景制管作业 | 每 1 kg 参考流 | 校准秤；供应商证书；仓库台账；批次追溯；核对签字 |
+| `cp_process_energy` | forming; welding; finishing_testing | 交流电 | 分时电表、分表、公用事业账单和设备分配记录 | meter_id; voltage_level; start_reading; end_reading; kWh; production_line; route; operating_hours; allocation_driver | 读取专用电表；共用电力按有文件依据的因果驱动量分配。净 kWh 换算为 MJ 后按合格产品质量归一化 | kWh | 电表间隔及月结 | 与产品输出相同期间 | 前景场址所有相关电表 | 每 1 kg 参考流 | 电表校准；账单核对；分配工作表；电网或供应商身份 |
+| `cp_process_fuel` | welding | 热处理天然气 | 燃气表、账单和热处理批次记录 | meter_id; volume; temperature; pressure; moisture_basis; route; furnace_id; campaign; allocation_driver | 炉前计量，或按热处理记录分配已核对的场址总表。基准条件体积按适用合格产品质量归一化 | m3 | 每批次及月结 | 与适用热处理产品相同期间 | 场内热处理设备 | 每 1 kg 参考流 | 仪表校准；账单核对；基准条件计算；批次记录 |
+| `cp_internal_transfers` | forming; welding; finishing_testing | 成形管坯和未精整焊管 | 转移称重、产线计数、尺寸记录和质量平衡表 | transfer_id; route; count; length; outside_diameter; wall_thickness; measured_mass; calculated_mass; rejects | 可行时称重，否则由核实尺寸和密度计算并与原料、废钢和产出核对。内部中间体输出与输入相匹配，并按合格产品质量归一化 | kg | 每批次或班次 | 与产品输出相同期间 | 前景制管厂内部转移 | 每 1 kg 参考流 | 转移记录；尺寸检验；秤校准；签字质量平衡表 |
+| `cp_scrap_and_waste` | forming; welding; finishing_testing | 废钢和废焊剂 | 废料箱称重、废物联单、回收焊剂台账和处理记录 | waste_id; process_origin; material; gross_mass; tare; net_mass; destination; internal_return; treatment; hazardous_status | 每批外运废物称重，内部返回量单独核对。按原子废物流和过程汇总净废物量，再按合格产品质量归一化 | kg | 每次外运；月结 | 与产品输出相同期间 | 所有前景废物收集点 | 每 1 kg 参考流 | 校准秤；废物联单；接收方凭证；回收物台账 |
+| `cp_hydrotest_water` | finishing_testing | 工艺补水和水压试验废水 | 进出水表、储罐平衡、循环记录和处理记录 | inlet_volume; discharge_volume; opening_storage; closing_storage; recirculated_volume; density; water_quality; destination | 计量边界补水和排水；仅在无仪表时采用储量平衡。用有文件依据的密度将边界体积换算为质量；内部循环不重复计入投入 | kg 或 m3 | 每试验批次及月结 | 与产品输出相同期间 | 水压试验系统和所声明处理边界 | 每 1 kg 参考流 | 仪表和储罐校准；水质分析；排放或处理记录 |
+| `cp_direct_emissions` | welding | 直接化石源二氧化碳 | 连续监测、核实排放报告或场址燃烧清单 | source_id; fuel_id; monitored_CO2; reporting_method; period; allocation_driver | 使用场址报告的直接排放，仅在共用燃烧源的产品之间分配。汇总直接化石源 CO2 并按适用合格产品质量归一化 | kg | 连续或报告期总量 | 与燃料和产品输出相同期间 | 场内热处理燃烧源 | 每 1 kg 参考流 | 监测 QA/QC 或核实排放清单；燃料核对；分配工作表 |
 | `cp_product_acceptance` | finishing_testing | 合格钢制焊接管线管 | 生产、检验、水压试验、标识和发运记录 | lot_id; route; specification; edition; product_specification_level; grade; dimensions; heat_treatment; end_finish; coating_state; accepted_mass; rejected_mass; test_status | 合格批次称重并与检验和水压试验验收记录核对 | kg | 每批次 | 与全部投入和产出相同期间 | 前景场址所有声明产品生产线 | 仅汇总合格产品净干质量，归一化输出设为 1 kg | 秤校准；材质证明；检验和试验记录；批次追溯 |
 
 ### 计算规则

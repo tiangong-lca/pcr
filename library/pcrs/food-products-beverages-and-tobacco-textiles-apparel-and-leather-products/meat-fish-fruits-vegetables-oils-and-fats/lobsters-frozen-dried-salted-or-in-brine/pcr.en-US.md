@@ -33,11 +33,11 @@ Fishing or aquaculture, production of purchased materials and utilities, distrib
 | How much | 1 kg net mass of target lobster product |
 | How well | Meets the applicable product specification and food-safety acceptance criteria; route, presentation, and composition are declared |
 | How long or cycle | At the facility gate after the declared preservation and on-site storage period |
-| reference_flow_link | The reference product output row `final_lobster_output` |
+| reference_flow_link | `final_lobster_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net mass |
+| Reference amount | 1 |
 | Reference product flow | Lobsters, frozen, dried, salted or in brine `e7ed95ac-7ca1-4d41-8a1b-9a26e6259795` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ Fishing or aquaculture, production of purchased materials and utilities, distrib
 | Required qualifiers | species/common and scientific name; preservation route; raw or cooked state; shell-on, tail, or meat presentation; net-mass convention; moisture or water activity where relevant; salt concentration and whether dry-salted or brined where relevant; glaze and free-brine treatment; packaging format; storage temperature and duration; production geography and reference period |
 
 Net target-product mass excludes packaging, external ice glaze, and free covering brine. If a regulated commercial net- or drained-mass convention differs, report both and retain the conversion record.
+
+Product and gate — The reference product output row `final_lobster_output`
+
+Quantity basis — 1 kg net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -98,7 +102,7 @@ Record the mass and condition of lobster entering the facility, linked to the ap
 - Amount rule: measured received batch mass normalized to net final product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -115,13 +119,15 @@ Record the mass and condition of lobster entering the facility, linked to the ap
 
 Record metered or purchased water and ice used for washing, chilling, thawing, cooking, or cooling; keep water and ice quantities distinguishable in raw records.
 
+Source basis — per 1 kg prepared lobster output.
+
 - Selected flow: Process water and ice, pending separate Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured water plus ice mass, with component values retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
 - Range: Provisional combined water-and-ice screening estimate
@@ -145,13 +151,15 @@ Record metered or purchased water and ice used for washing, chilling, thawing, c
 
 Record the prepared lobster transferred to preservation, retaining species, presentation, cooked/raw state, and batch identity.
 
+Source basis — per preparation batch.
+
 - Selected flow: Prepared lobster intermediate, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preparation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -161,13 +169,15 @@ Record the prepared lobster transferred to preservation, retaining species, pres
 
 Record shells, viscera, damaged product, and other separately managed solids; distinguish marketed co-products from wastes.
 
+Source basis — per 1 kg prepared lobster output.
+
 - Selected flow: Lobster preparation residues, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass by destination and regulatory status
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
 - Range: Provisional residue-screening estimate
@@ -183,13 +193,15 @@ Record shells, viscera, damaged product, and other separately managed solids; di
 
 Record wastewater sent to on-site or off-site treatment, excluding water retained in product and separately recorded spent brine.
 
+Source basis — per 1 kg prepared lobster output.
+
 - Selected flow: Wastewater, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge or water-balance calculation
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg prepared lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
 - Range: Provisional wastewater-screening estimate
@@ -213,13 +225,15 @@ Record wastewater sent to on-site or off-site treatment, excluding water retaine
 
 Record the prepared intermediate entering the declared route; the route identifier shall follow the batch through all route-specific records.
 
+Source basis — per preservation batch.
+
 - Selected flow: Prepared lobster intermediate, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -227,13 +241,15 @@ Record the prepared intermediate entering the declared route; the route identifi
 
 For frozen product record freezing electricity; for dried product record dryer electricity and thermal energy separately; include salting or brining energy only when actually consumed.
 
+Source basis — per 1 kg preserved lobster output.
+
 - Selected flow: Electricity and thermal energy carriers, pending separate Tiangong UUID review
 - Flow property / unit: Energy / kWh and MJ in separate raw fields
 - Amount rule: metered or allocated route-specific energy by carrier
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg preserved lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Range: Provisional preservation-energy screening estimate
@@ -249,13 +265,15 @@ For frozen product record freezing electricity; for dried product record dryer e
 
 Include salt for dry-salted products and salt plus water for wet salting or brining; exclude this row for a solely frozen or unsalted dried route.
 
+Source basis — per 1 kg salted or brined route output.
+
 - Selected flow: Food-grade salt and water, pending separate Tiangong UUID review
 - Flow property / unit: Mass / kg, recorded separately
 - Amount rule: measured salt and brine-water inputs by batch
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg salted or brined route output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_control_records`
 - Range: Provisional salt-and-brine screening estimate
@@ -279,13 +297,15 @@ Include salt for dry-salted products and salt plus water for wet salting or brin
 
 Record only the actual route output and its route-specific state; do not aggregate unlike route outputs into one foreground observation.
 
+Source basis — per preservation batch.
+
 - Selected flow: Preserved lobster intermediate, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured route-output mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per preservation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -295,13 +315,15 @@ Record only the actual route output and its route-specific state; do not aggrega
 
 Record rejected product and, for salting or brining, spent brine by treatment destination; keep the components separate in raw records.
 
+Source basis — per 1 kg preserved lobster output.
+
 - Selected flow: Preservation waste and spent brine, pending separate Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured or mass-balance quantity by waste type and destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg preserved lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
 - Range: Provisional preservation-waste screening estimate
@@ -319,13 +341,15 @@ Record rejected product and, for salting or brining, spent brine by treatment de
 
 Include only for a drying route and calculate water removed from mass and moisture records; disclose whether condensate becomes wastewater rather than an air release.
 
+Source basis — per 1 kg dried lobster output.
+
 - Selected flow: Water to air or condensate, pending route-specific Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: calculated water removed, reconciled with mass balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg dried lobster output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_route_control_records`
 - Range: Provisional drying-moisture screening estimate
@@ -347,13 +371,15 @@ Include only for a drying route and calculate water removed from mass and moistu
 
 Record the route-qualified preserved lobster entering packaging.
 
+Source basis — per packing batch.
+
 - Selected flow: Preserved lobster intermediate, pending Tiangong UUID review
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per packing batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_mass_balance`
 
@@ -366,7 +392,7 @@ Record primary, secondary, and allocated tertiary packaging separately by materi
 - Amount rule: measured issue or bill-of-material mass less documented returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -383,12 +409,14 @@ Record primary, secondary, and allocated tertiary packaging separately by materi
 
 Include only for frozen product and record electricity for the declared on-site storage duration, using submetering or a documented physical allocation.
 
+Source basis — per 1 kg frozen target product and declared storage duration.
+
 - Selected flow: Electricity, pending Tiangong UUID review
 - Flow property / unit: Energy / kWh
 - Amount rule: metered or physically allocated cold-store electricity
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg frozen target product and declared storage duration
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -413,12 +441,14 @@ Include only for frozen product and record electricity for the declared on-site 
 
 This is the reference product output after excluding packaging, external glaze, and free covering brine from net target-product mass.
 
+Output measurement — 1 kg net target-product mass after batch normalization.
+
 - Selected flow: Lobsters, frozen, dried, salted or in brine `e7ed95ac-7ca1-4d41-8a1b-9a26e6259795`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net target-product mass after batch normalization
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_mass_balance`
@@ -436,7 +466,7 @@ Include only when refrigeration equipment serves the frozen route; identify refr
 - Amount rule: calculated annual or campaign refrigerant loss allocated to frozen throughput
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg frozen target product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cold_chain_records`
@@ -463,10 +493,10 @@ Include only when refrigeration equipment serves the frozen route; identify refr
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_batch_mass_balance` | `receiving_preparation`; `preservation_route`; `packing_storage` | Material inputs, transfers, outputs, residues, wastewater, packaging | Scales, invoices, issue records, drain meter or batch mass balance | batch_id, route_id, species, presentation, received_mass_kg, water_kg, ice_kg, prepared_mass_kg, salt_kg, brine_water_kg, preserved_mass_kg, packaging_by_material_kg, final_net_mass_kg, glaze_kg, free_brine_kg, residues_by_destination_kg, wastewater_kg, spent_brine_kg | Calibrated scales and meters; reconcile transfers by batch | kg | Each batch; utilities at shortest representative meter interval | Representative production year, with season and atypical lots identified | Each included facility and route | Sum by homogeneous route and lot, then normalize by qualifying final net mass; production-weight only after route-specific results are retained | Calibration, invoices, batch sheets, reconciliation, destination records, and missing-data log |
-| `cp_utility_records` | `preservation_route`; `packing_storage` | Electricity and thermal energy | Submeters, fuel records, invoices, equipment runtime and rated load | meter_id, carrier, opening_reading, closing_reading, unit, route_id, equipment_id, runtime_h, allocation_driver, storage_duration | Meter by operation where possible; otherwise document physical allocation | native kWh, MJ, kg, or m3 | Meter interval or each campaign | Same representative period as production | Each energy system serving included operations | Subtract opening from closing, deduct excluded loads, allocate with disclosed physical driver, and preserve carrier-specific results | Meter calibration, invoice reconciliation, load map, and allocation worksheet |
-| `cp_route_control_records` | `preservation_route` | Preservation controls and product acceptance | Batch control, laboratory, and food-safety records | route_id, time, product_temperature, room_temperature, salt_mass_fraction, brine_concentration, moisture, water_activity, cooking_state, nonconformance, rework | Record parameters required by the applicable route specification and sampling plan | native units including h, °C, %, and water activity | Each batch or validated continuous logger interval | Full included production period | Each route and line | Keep route-specific distributions and link rejected or reworked lots to the mass balance | Calibrated instruments, laboratory methods, logger completeness, corrective-action records |
-| `cp_cold_chain_records` | `packing_storage` | Frozen storage and refrigerant | Temperature loggers, refrigerant inventory and service logs | equipment_id, refrigerant_identity, opening_charge_kg, additions_kg, recovered_kg, closing_charge_kg, frozen_throughput_kg, storage_duration, temperature_series | Continuous temperature logging and reconciled refrigerant balance | °C, h or day, kg | Continuous temperature; each service event and annual/campaign balance | Full frozen-product period | Each refrigeration system serving included product | Allocate calculated loss and energy only to served frozen throughput with disclosed driver | Logger calibration/completeness and signed service records |
+| `cp_batch_mass_balance` | `receiving_preparation`; `preservation_route`; `packing_storage` | Material inputs, transfers, outputs, residues, wastewater, packaging | Scales, invoices, issue records, drain meter or batch mass balance | batch_id, route_id, species, presentation, received_mass_kg, water_kg, ice_kg, prepared_mass_kg, salt_kg, brine_water_kg, preserved_mass_kg, packaging_by_material_kg, final_net_mass_kg, glaze_kg, free_brine_kg, residues_by_destination_kg, wastewater_kg, spent_brine_kg | Calibrated scales and meters; reconcile transfers by batch. Sum by homogeneous route and lot, then normalize by qualifying final net mass; production-weight only after route-specific results are retained | kg | Each batch; utilities at shortest representative meter interval | Representative production year, with season and atypical lots identified | Each included facility and route | per 1 kg reference flow | Calibration, invoices, batch sheets, reconciliation, destination records, and missing-data log |
+| `cp_utility_records` | `preservation_route`; `packing_storage` | Electricity and thermal energy | Submeters, fuel records, invoices, equipment runtime and rated load | meter_id, carrier, opening_reading, closing_reading, unit, route_id, equipment_id, runtime_h, allocation_driver, storage_duration | Meter by operation where possible; otherwise document physical allocation. Subtract opening from closing, deduct excluded loads, allocate with disclosed physical driver, and preserve carrier-specific results | native kWh, MJ, kg, or m3 | Meter interval or each campaign | Same representative period as production | Each energy system serving included operations | per 1 kg reference flow | Meter calibration, invoice reconciliation, load map, and allocation worksheet |
+| `cp_route_control_records` | `preservation_route` | Preservation controls and product acceptance | Batch control, laboratory, and food-safety records | route_id, time, product_temperature, room_temperature, salt_mass_fraction, brine_concentration, moisture, water_activity, cooking_state, nonconformance, rework | Record parameters required by the applicable route specification and sampling plan. Keep route-specific distributions and link rejected or reworked lots to the mass balance | native units including h, °C, %, and water activity | Each batch or validated continuous logger interval | Full included production period | Each route and line | per 1 kg reference flow | Calibrated instruments, laboratory methods, logger completeness, corrective-action records |
+| `cp_cold_chain_records` | `packing_storage` | Frozen storage and refrigerant | Temperature loggers, refrigerant inventory and service logs | equipment_id, refrigerant_identity, opening_charge_kg, additions_kg, recovered_kg, closing_charge_kg, frozen_throughput_kg, storage_duration, temperature_series | Continuous temperature logging and reconciled refrigerant balance. Allocate calculated loss and energy only to served frozen throughput with disclosed driver | °C, h or day, kg | Continuous temperature; each service event and annual/campaign balance | Full frozen-product period | Each refrigeration system serving included product | per 1 kg reference flow | Logger calibration/completeness and signed service records |
 
 ### Calculation Rules
 
@@ -476,6 +506,7 @@ Include only when refrigeration equipment serves the frozen route; identify refr
 | `calc_mass_balance` | Each batch and route | unexplained mass = total mass inputs - identified product, co-product, waste, wastewater, moisture, and other outputs; report the signed difference and investigate material imbalance | All mass fields from `cp_batch_mass_balance` and moisture from `cp_route_control_records` | Yield, residue fractions, and unexplained mass |  |
 | `calc_route_weighting` | Multi-lot reporting | Calculate each declared route separately; if a portfolio result is required, production-weight route results by qualifying net product mass and publish the route shares and route-specific results alongside it | Route-specific normalized results; route final_net_mass_kg | Transparent route-specific and optional portfolio results |  |
 | `calc_refrigerant_loss` | Frozen-route refrigeration | loss = opening charge + additions - recovered refrigerant - closing charge; allocate only a positive reconciled loss using the documented refrigeration-service driver | Refrigerant charge and service fields; served frozen throughput | kg refrigerant emission per kg frozen target product |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

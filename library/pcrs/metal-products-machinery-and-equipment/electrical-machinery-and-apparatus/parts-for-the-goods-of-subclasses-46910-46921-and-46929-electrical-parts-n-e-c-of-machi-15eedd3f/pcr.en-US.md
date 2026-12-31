@@ -35,11 +35,11 @@ Complete apparatus; non-electrical mechanical parts; electronic components class
 | How much | 1 kg of saleable part output at the manufacturing factory gate |
 | How well | Conforming to the declared drawing, material specification, electrical rating, insulation or protection class where applicable, and outgoing acceptance test |
 | How long or cycle | One factory-gate delivery of the finished part; service life in the host apparatus is not represented |
-| reference_flow_link | The measured mass of accepted saleable output represented by `reference_product` |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Separately supplied CPC 46960 electrical machinery or apparatus part (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ Complete apparatus; non-electrical mechanical parts; electronic components class
 | Required qualifiers | part family and host-apparatus application; drawing or model identifier; principal materials and bill of materials; mass per item; electrical rating and insulation or ingress-protection class where applicable; fabrication, surface-treatment, assembly, and test routes; acceptance criteria and reject treatment; recycled-content claims and supplier geography; manufacturing geography and reference period; packaging state |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The measured mass of accepted saleable output represented by `reference_product`
 
 ## 4. Measurement and Unit Rules
 
@@ -103,7 +105,7 @@ Record copper wire only when it is physically incorporated or processed in the d
 - Amount rule: measured net copper-wire withdrawal attributable to accepted output and associated rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_records`
@@ -118,7 +120,7 @@ Record the declared low-carbon steel sheet grade when it is stamped, formed, or 
 - Amount rule: measured net low-carbon steel-sheet withdrawal attributable to accepted output and associated rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_records`
@@ -133,7 +135,7 @@ Record polypropylene granulate only for routes that mold or otherwise incorporat
 - Amount rule: measured PP granulate withdrawal attributable to accepted output and associated rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_records`
@@ -148,7 +150,7 @@ Record epoxy resin only when the declared assembly, coating, potting, or encapsu
 - Amount rule: measured mixed or issued epoxy-resin mass attributable to accepted output and rejects, excluding separately recorded curing agents or solvents
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_records`
@@ -163,7 +165,7 @@ Record purchased electricity metered or causally allocated to forming, machining
 - Amount rule: metered fabrication and finishing electricity attributable to the declared part route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -178,7 +180,7 @@ Record supplied process water only when it crosses the boundary for cleaning, ri
 - Amount rule: measured process-water input attributable to the declared part route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -193,7 +195,7 @@ Record sodium hydroxide only when an alkaline cleaning, etching, or finishing ba
 - Amount rule: measured purchased sodium hydroxide product mass consumed by the declared route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_chemical_records`
@@ -208,7 +210,7 @@ Record gaseous natural gas only when it is combusted on site for ovens, curing, 
 - Amount rule: metered natural-gas volume combusted for the declared route at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fuel_records`
@@ -227,7 +229,7 @@ Record segregated post-industrial steel offcuts and rejected steel pieces leavin
 - Amount rule: measured steel scrap crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -242,7 +244,7 @@ Record segregated copper offcuts, wire ends, and rejected copper pieces leaving 
 - Amount rule: measured copper scrap crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -257,7 +259,7 @@ Record PP sprues, purge, flash, and rejected molded PP that leave the process; i
 - Amount rule: measured polypropylene waste crossing the foreground boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -272,7 +274,7 @@ Record wastewater from the declared cleaning, rinsing, cutting-fluid, blasting, 
 - Amount rule: measured wastewater mass leaving the declared foreground route before external treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -289,7 +291,7 @@ Record only direct on-site fossil CO2 from natural gas assigned to the declared 
 - Amount rule: calculated from recorded natural-gas consumption and the documented geography-, fuel-, and technology-applicable emission factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fuel_records`
@@ -310,7 +312,7 @@ Record purchased electricity for assembly equipment, curing not already metered 
 - Amount rule: metered assembly and outgoing-test electricity attributable to accepted output and rejects
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -324,12 +326,14 @@ Record purchased electricity for assembly equipment, curing not already metered 
 
 Record only parts that meet the declared drawing, electrical or functional requirements, and outgoing acceptance criteria. Rejected parts are assigned to their constituent waste rows or an additional atomic waste row.
 
+Output measurement — exactly 1 kg of measured accepted saleable output.
+
 - Selected flow: Separately supplied CPC 46960 electrical machinery or apparatus part (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg of measured accepted saleable output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `ec-product-environmental-footprint-method-2021`
@@ -349,7 +353,7 @@ Record corrugated board boxes only when they leave the factory with the referenc
 - Amount rule: measured corrugated-box mass issued to accepted saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_packaging_records`
@@ -366,16 +370,18 @@ Record corrugated board boxes only when they leave the factory with the referenc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_packaging_records` | `component_fabrication_and_finishing`; `saleable_packaging` | Copper wire, steel sheet, PP granulate, epoxy resin, and corrugated boxes | Purchase, warehouse issue, return, and stock records | material identity; grade; supplier; lot; opening stock; receipts; issues; returns; closing stock; recycled content | Reconcile product-specific warehouse issues and stock movement to the declared route | kg | Per lot, aggregated monthly | At least 12 representative months or the full production campaign | All reporting-facility lines producing the declared part | Net consumption = opening stock + receipts - closing stock - documented returns; normalize by accepted output | Purchase documents, batch tickets, stock reconciliation, and bill of materials |
-| `cp_energy_records` | `component_fabrication_and_finishing`; `part_assembly_and_testing` | Purchased electricity | Submeter, utility meter, and machine record | meter id; opening and closing readings; unit; line; operating hours; part-family output | Prefer submeters; otherwise allocate by a validated causal driver | Metered energy unit | Continuous or each shift, aggregated monthly | Same period as output records | All applicable fabrication, assembly, and test equipment | Subtract documented non-production loads and normalize attributed energy by accepted output | Meter calibration, utility invoice reconciliation, and allocation worksheet |
-| `cp_water_and_chemical_records` | `component_fabrication_and_finishing` | Process water and sodium hydroxide | Meter, batch-make-up, purchase, and concentration records | water reading; chemical product mass; concentration; bath id; make-up; discard; route | Meter water and reconcile chemical issues to bath logs | kg; concentration fraction | Per batch or shift, aggregated monthly | Same period as output records | Each applicable cleaning or finishing line | Attribute only route-specific consumption, convert solution/product basis explicitly, and normalize by accepted output | Calibrated meters, bath logs, safety data sheet, purchase record, and reconciliation |
-| `cp_fuel_records` | `component_fabrication_and_finishing` | Natural gas and direct fossil CO2 | Fuel meter, invoice, oven log, and emission-factor record | gas volume; reference conditions; net calorific value; equipment; operating time; factor; factor geography and year | Reconcile meters to invoices and assign by measured equipment use | m3; kg CO2 | Continuous or each billing period | Same period as output records | Applicable on-site ovens, dryers, and heat-treatment equipment | Attribute fuel to the route; calculate CO2 under `cr_stationary_combustion_co2`; normalize both by accepted output | Meter/invoice reconciliation and documented factor provenance |
-| `cp_waste_records` | `component_fabrication_and_finishing` | Steel scrap, copper scrap, and polypropylene waste | Container weight, transfer, and treatment records | waste identity; tare; gross; net mass; contamination; internal return; destination; treatment | Weigh each segregated stream and reconcile transfers | kg | Each shipment or batch, aggregated monthly | Same period as output records | All route-attributable waste collection points | Count only waste crossing the boundary; normalize by accepted output | Calibrated scale tickets, transfer notes, and internal-reuse ledger |
-| `cp_wastewater_records` | `component_fabrication_and_finishing` | Metal-fabrication and finishing wastewater | Flowmeter, tank, batch discharge, and analysis records | volume or mass; density; route; treatment state; discharge time; key contaminants | Meter continuous discharge or measure each batch; retain representative analysis | kg | Continuous or each discharge, aggregated monthly | Same period as output records | Each applicable cleaning and finishing line | Convert volume with documented density where needed and normalize pre-external-treatment mass by accepted output | Meter calibration, discharge log, laboratory report, and treatment record |
+| `cp_material_and_packaging_records` | `component_fabrication_and_finishing`; `saleable_packaging` | Copper wire, steel sheet, PP granulate, epoxy resin, and corrugated boxes | Purchase, warehouse issue, return, and stock records | material identity; grade; supplier; lot; opening stock; receipts; issues; returns; closing stock; recycled content | Reconcile product-specific warehouse issues and stock movement to the declared route. Net consumption = opening stock + receipts - closing stock - documented returns; normalize by accepted output | kg | Per lot, aggregated monthly | At least 12 representative months or the full production campaign | All reporting-facility lines producing the declared part | per 1 kg reference flow | Purchase documents, batch tickets, stock reconciliation, and bill of materials |
+| `cp_energy_records` | `component_fabrication_and_finishing`; `part_assembly_and_testing` | Purchased electricity | Submeter, utility meter, and machine record | meter id; opening and closing readings; unit; line; operating hours; part-family output | Prefer submeters; otherwise allocate by a validated causal driver. Subtract documented non-production loads and normalize attributed energy by accepted output | Metered energy unit | Continuous or each shift, aggregated monthly | Same period as output records | All applicable fabrication, assembly, and test equipment | per 1 kg reference flow | Meter calibration, utility invoice reconciliation, and allocation worksheet |
+| `cp_water_and_chemical_records` | `component_fabrication_and_finishing` | Process water and sodium hydroxide | Meter, batch-make-up, purchase, and concentration records | water reading; chemical product mass; concentration; bath id; make-up; discard; route | Meter water and reconcile chemical issues to bath logs. Attribute only route-specific consumption, convert solution/product basis explicitly, and normalize by accepted output | kg; concentration fraction | Per batch or shift, aggregated monthly | Same period as output records | Each applicable cleaning or finishing line | per 1 kg reference flow | Calibrated meters, bath logs, safety data sheet, purchase record, and reconciliation |
+| `cp_fuel_records` | `component_fabrication_and_finishing` | Natural gas and direct fossil CO2 | Fuel meter, invoice, oven log, and emission-factor record | gas volume; reference conditions; net calorific value; equipment; operating time; factor; factor geography and year | Reconcile meters to invoices and assign by measured equipment use. Attribute fuel to the route; calculate CO2 under `cr_stationary_combustion_co2`; normalize both by accepted output | m3; kg CO2 | Continuous or each billing period | Same period as output records | Applicable on-site ovens, dryers, and heat-treatment equipment | per 1 kg reference flow | Meter/invoice reconciliation and documented factor provenance |
+| `cp_waste_records` | `component_fabrication_and_finishing` | Steel scrap, copper scrap, and polypropylene waste | Container weight, transfer, and treatment records | waste identity; tare; gross; net mass; contamination; internal return; destination; treatment | Weigh each segregated stream and reconcile transfers. Count only waste crossing the boundary; normalize by accepted output | kg | Each shipment or batch, aggregated monthly | Same period as output records | All route-attributable waste collection points | per 1 kg reference flow | Calibrated scale tickets, transfer notes, and internal-reuse ledger |
+| `cp_wastewater_records` | `component_fabrication_and_finishing` | Metal-fabrication and finishing wastewater | Flowmeter, tank, batch discharge, and analysis records | volume or mass; density; route; treatment state; discharge time; key contaminants | Meter continuous discharge or measure each batch; retain representative analysis. Convert volume with documented density where needed and normalize pre-external-treatment mass by accepted output | kg | Continuous or each discharge, aggregated monthly | Same period as output records | Each applicable cleaning and finishing line | per 1 kg reference flow | Meter calibration, discharge log, laboratory report, and treatment record |
 | `cp_saleable_output_records` | `part_assembly_and_testing` | Accepted reference product and rejects | Production, scale, inspection, and test records | model; lot; produced count; accepted count; rejected count; net mass; test result; disposition | Weigh accepted output and reconcile with inspection and test disposition | kg | Each lot, aggregated monthly | Same period as all input records | All reporting-facility lines producing the declared part | Sum accepted net mass only; reconcile rejects to waste or rework records | Scale calibration, production order, inspection report, and test record |
 
 ### Calculation Rules

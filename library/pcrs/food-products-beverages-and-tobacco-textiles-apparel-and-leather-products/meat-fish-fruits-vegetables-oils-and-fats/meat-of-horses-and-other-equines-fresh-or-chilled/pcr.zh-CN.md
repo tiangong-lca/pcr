@@ -40,7 +40,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 马和其他马的肉，新鲜或冷藏 `ac93b427-13d9-411d-9521-36baea644bb5` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -98,13 +98,15 @@ sync_with: pcr.en-US.md
 
 记录“活马科动物投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Live horse for slaughter
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -113,13 +115,15 @@ sync_with: pcr.en-US.md
 
 记录“接收过程用水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -128,13 +132,15 @@ sync_with: pcr.en-US.md
 
 记录“接收阶段用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -143,13 +149,15 @@ sync_with: pcr.en-US.md
 
 记录“小麦秸秆垫料投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Wheat straw bedding
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -170,13 +178,15 @@ sync_with: pcr.en-US.md
 
 记录“合格活马科动物输出”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每个接收批次。
+
 - 选定流：Accepted live horse for slaughter
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个接收批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -187,13 +197,15 @@ sync_with: pcr.en-US.md
 
 记录“待宰圈粪便”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Equine manure
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -202,13 +214,15 @@ sync_with: pcr.en-US.md
 
 记录“废垫料”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Used wheat straw bedding
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -217,13 +231,15 @@ sync_with: pcr.en-US.md
 
 记录“接收阶段废水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Lairage wash wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -232,13 +248,15 @@ sync_with: pcr.en-US.md
 
 记录“接收阶段判废动物”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格活马科动物质量。
+
 - 选定流：Condemned equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格活马科动物质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reception`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -258,13 +276,15 @@ sync_with: pcr.en-US.md
 
 记录“合格活马科动物投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Accepted live horse for slaughter
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -273,13 +293,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰过程用水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -288,13 +310,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰阶段用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -303,13 +327,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰用蒸汽”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -318,13 +344,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰用热水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -333,13 +361,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰用天然气”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -348,13 +378,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰用液化石油气”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：液化石油气
 - 流属性/单位：Energy / MJ
 - 数量规则：依据对应采集协议的批次、仪表、称量或计算记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -375,13 +407,15 @@ sync_with: pcr.en-US.md
 
 记录“净膛马科胴体输出”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每个屠宰批次。
+
 - 选定流：Dressed equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个屠宰批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -390,13 +424,15 @@ sync_with: pcr.en-US.md
 
 记录“食用马科动物血共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Edible equine blood
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -405,13 +441,15 @@ sync_with: pcr.en-US.md
 
 记录“食用马科动物肝共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Edible equine liver
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -420,13 +458,15 @@ sync_with: pcr.en-US.md
 
 记录“食用马科动物心共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Edible equine heart
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -435,13 +475,15 @@ sync_with: pcr.en-US.md
 
 记录“马科动物原皮共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Raw equine hide
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -450,13 +492,15 @@ sync_with: pcr.en-US.md
 
 记录“马科动物炼制脂肪共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Raw equine adipose tissue for rendering
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -467,13 +511,15 @@ sync_with: pcr.en-US.md
 
 记录“非食用马科动物血废物”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Non-edible equine blood
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -482,13 +528,15 @@ sync_with: pcr.en-US.md
 
 记录“胃肠内容物”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Equine gastrointestinal contents
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -497,13 +545,15 @@ sync_with: pcr.en-US.md
 
 记录“判废内脏”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Condemned equine viscera
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -512,13 +562,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰废水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：Slaughterhouse wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -529,13 +581,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰化石二氧化碳排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-pef-method-2021-2279`
@@ -544,13 +598,15 @@ sync_with: pcr.en-US.md
 
 记录“屠宰氮氧化物排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格净膛胴体。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格净膛胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_slaughter`
 - 来源：`ec-pef-method-2021-2279`
@@ -566,13 +622,15 @@ sync_with: pcr.en-US.md
 
 记录“净膛胴体投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：Dressed equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -581,13 +639,15 @@ sync_with: pcr.en-US.md
 
 记录“胴体冷却用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -596,13 +656,15 @@ sync_with: pcr.en-US.md
 
 记录“胴体冷却制冷剂投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：Refrigerant ammonia (R-717)
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据领用、回收和库存变化记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -623,13 +685,15 @@ sync_with: pcr.en-US.md
 
 记录“冷藏马科胴体输出”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每个冷却批次。
+
 - 选定流：Chilled equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个冷却批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -640,13 +704,15 @@ sync_with: pcr.en-US.md
 
 记录“冷却间冷凝水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：Carcass chiller condensate wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -655,13 +721,15 @@ sync_with: pcr.en-US.md
 
 记录“冷却后判废胴体”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：Rejected chilled equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -672,13 +740,15 @@ sync_with: pcr.en-US.md
 
 记录“R-717 向空气排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格冷藏胴体。
+
 - 选定流：Ammonia (R-717) to air
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据领用、回收和库存变化记录取得
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 合格冷藏胴体
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_chilling`
 - 来源：`ec-pef-method-2021-2279`
@@ -694,13 +764,15 @@ sync_with: pcr.en-US.md
 
 记录“冷藏胴体投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：Chilled equine carcass
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -709,13 +781,15 @@ sync_with: pcr.en-US.md
 
 记录“分割过程用水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -724,13 +798,15 @@ sync_with: pcr.en-US.md
 
 记录“分割阶段用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -751,13 +827,15 @@ sync_with: pcr.en-US.md
 
 记录“未包装鲜或冷藏马科动物肉输出”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每个分割批次。
+
 - 选定流：Equine meat, fresh or chilled, unpacked
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个分割批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -766,13 +844,15 @@ sync_with: pcr.en-US.md
 
 记录“马科动物骨共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：Raw equine bones
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -781,13 +861,15 @@ sync_with: pcr.en-US.md
 
 记录“马科动物脂肪修整物共产品”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：Raw equine fat trimmings
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -798,13 +880,15 @@ sync_with: pcr.en-US.md
 
 记录“分割判废组织”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：Condemned equine tissue
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -813,13 +897,15 @@ sync_with: pcr.en-US.md
 
 记录“分割废水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 包装前合格肉品。
+
 - 选定流：Meat cutting wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 包装前合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -839,13 +925,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒用水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：过程用水
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -854,13 +942,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -869,13 +959,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒用蒸汽”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -884,13 +976,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒用热水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：外购热水
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -899,13 +993,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒锅炉天然气”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：天然气
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -914,13 +1010,15 @@ sync_with: pcr.en-US.md
 
 记录“氢氧化钠清洁剂投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：氢氧化钠
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -929,13 +1027,15 @@ sync_with: pcr.en-US.md
 
 记录“过氧乙酸消毒剂投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：过氧乙酸
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -960,13 +1060,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒废水”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：Slaughterhouse sanitation wastewater
 - 流属性/单位：Volume / m3
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -975,13 +1077,15 @@ sync_with: pcr.en-US.md
 
 记录“废水筛渣”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：Slaughterhouse wastewater screenings
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -990,13 +1094,15 @@ sync_with: pcr.en-US.md
 
 记录“废水处理污泥”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：Slaughterhouse wastewater-treatment sludge
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-jrc-sa-bref-2024`
@@ -1007,13 +1113,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒化石二氧化碳排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-pef-method-2021-2279`
@@ -1022,13 +1130,15 @@ sync_with: pcr.en-US.md
 
 记录“清洗消毒氮氧化物排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 合格肉品。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_sanitation`
 - 来源：`ec-pef-method-2021-2279`
@@ -1044,13 +1154,15 @@ sync_with: pcr.en-US.md
 
 记录“未包装鲜或冷藏肉投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Equine meat, fresh or chilled, unpacked
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1059,13 +1171,15 @@ sync_with: pcr.en-US.md
 
 记录“PA/PE 真空包装膜投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Polyamide-polyethylene vacuum packaging film
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据领用、回收和库存变化记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1074,13 +1188,15 @@ sync_with: pcr.en-US.md
 
 记录“PET 肉托盘投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Polyethylene terephthalate meat tray
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1089,13 +1205,15 @@ sync_with: pcr.en-US.md
 
 记录“纤维素吸水垫投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Cellulose absorbent meat pad
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1104,13 +1222,15 @@ sync_with: pcr.en-US.md
 
 记录“纸质标签投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Printed paper meat label
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1119,13 +1239,15 @@ sync_with: pcr.en-US.md
 
 记录“瓦楞运输箱投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Corrugated paperboard meat shipping carton
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1134,13 +1256,15 @@ sync_with: pcr.en-US.md
 
 记录“包装阶段用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1149,13 +1273,15 @@ sync_with: pcr.en-US.md
 
 记录“冷藏库用电”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：电网电力
 - 流属性/单位：Energy / kWh
 - 数量规则：优先分表计量；否则采用有文件支持的设备时间和负荷计算
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1164,13 +1290,15 @@ sync_with: pcr.en-US.md
 
 记录“冷藏库制冷剂投入”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Refrigerant ammonia (R-717)
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据领用、回收和库存变化记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1179,13 +1307,15 @@ sync_with: pcr.en-US.md
 
 记录“应急发电柴油”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：柴油燃料
 - 流属性/单位：Energy / MJ
 - 数量规则：依据计量仪表或有文件支持的过程平衡取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1206,13 +1336,15 @@ sync_with: pcr.en-US.md
 
 记录“参考鲜或冷藏马科动物肉输出”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+产出计量　依据经校准称量、批次转移或处置记录取得。原始记录基准　每个包装冷藏批次。
+
 - 选定流：马和其他马的肉，新鲜或冷藏 `ac93b427-13d9-411d-9521-36baea644bb5`
-- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
-- 数量规则：依据经校准称量、批次转移或处置记录取得
+- 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66 / kg
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每个包装冷藏批次
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1223,13 +1355,15 @@ sync_with: pcr.en-US.md
 
 记录“包装膜废物”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Waste polyamide-polyethylene film
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1238,13 +1372,15 @@ sync_with: pcr.en-US.md
 
 记录“纸板包装废物”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：废瓦楞纸板
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1253,13 +1389,15 @@ sync_with: pcr.en-US.md
 
 记录“包装后判废肉”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Rejected fresh or chilled equine meat
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据经校准称量、批次转移或处置记录取得
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-jrc-sa-bref-2024`; `ec-pef-method-2021-2279`
@@ -1270,13 +1408,15 @@ sync_with: pcr.en-US.md
 
 记录“冷藏库 R-717 排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：Ammonia (R-717) to air
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据领用、回收和库存变化记录取得
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1285,13 +1425,15 @@ sync_with: pcr.en-US.md
 
 记录“备用柴油化石二氧化碳排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：化石源二氧化碳，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1300,13 +1442,15 @@ sync_with: pcr.en-US.md
 
 记录“备用柴油氮氧化物排放”作为跨越本过程边界的单一具体交换，并按批次、场址或技术适用性取得数量。
 
+原始记录基准　每 1 kg 净参考肉品。
+
 - 选定流：氮氧化物，排入空气
 - 流属性/单位：Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; Units of mass 93a60a57-a4c8-11da-a746-0800200c9a66
 - 数量规则：依据前景记录与有文件支持的单项因子计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考肉品
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_storage`
 - 来源：`ec-pef-method-2021-2279`
@@ -1327,12 +1471,12 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_reception` | `p_animal_reception` | 活体动物、水、电力、合格动物及接收废物 | 动物登记、地磅、仪表、垫料和废物记录 | animal_or_lot_id; species; origin; liveweight; arrival; acceptance; water; electricity; bedding; manure; wastewater; rejected mass | 经校准活重、仪表、库存领用和废物称量，并链接批次身份 | kg; m3; kWh | 每批次 | 代表性生产期，通常连续 12 个月或完整较短活动 | 所有受控接收与待宰区 | 每个原子交换求和并按合格活重归一化 | 身份记录；秤校准；仪表；库存和废物票据 |
-| `cp_slaughter` | `p_slaughter_dressing` | 动物、水、阶段能源、胴体、具体共产品、废物和燃烧排放 | 屠宰批次、仪表、称量、检验和去向记录 | lot_id; liveweight; water; electricity; steam; hot_water; gas; LPG; carcass_mass; each co-product; each waste; destination; factor | 经校准秤、分表、产品检验记录、去向票据和排放计算 | kg; m3; kWh; MJ | 每批次与仪表期 | 与参考生产相同期间 | 所有受控屠宰和胴体整理线 | 按合格胴体质量归一化并保留总输出 | 校准；批次谱系；仪表；检验；去向和因子记录 |
-| `cp_chilling` | `p_carcass_chilling` | 胴体、电力、R-717、冷藏输出、冷凝水、不合格品和释放 | 批次转移、制冷仪表和维护记录 | lot_id; input_mass; output_mass; temperature_state; electricity; refrigerant_issue; recovery; stock_change; condensate; reject_mass | 校准称量、分表、制冷日志和制冷剂平衡 | kg; kWh; m3 | 每批次和维护事件 | 与参考生产相同期间 | 所有受控胴体冷却间 | 按合格冷藏胴体质量归一化 | 批次；仪表；维护和制冷剂核对记录 |
-| `cp_cutting` | `p_cutting_deboning` | 冷藏胴体、水、电力、肉、骨、脂肪、判废组织和废水 | 分割批次、仪表、称量和去向记录 | lot_id; presentation; bone_status; input_mass; water; electricity; accepted_meat; bones; fat; condemned_tissue; wastewater | 经校准批次称量、仪表和去向记录 | kg; m3; kWh | 每分割批次 | 与参考生产相同期间 | 所有受控分割去骨间 | 按包装前合格肉质量归一化并核对指定输出 | 批次谱系；校准；仪表；检验和去向记录 |
-| `cp_sanitation` | `p_cleaning_sanitation` | 水、能源、活性化学品、废水、筛渣、污泥和排放 | 清洗计划、配方、库存、仪表和处理记录 | area; duration; water; electricity; steam; hot_water; gas; formulation_mass; active_concentration; wastewater; screenings; sludge; factors | 仪表、经核实浓度、库存核对、废物称量和排放计算 | kg; m3; kWh; MJ | 每个清洗周期和处理期 | 与参考生产相同期间 | 所有受控加工区和场内废水处理 | 按清洁面积时间或实测驱动因素分配并按合格肉归一化 | 计划；SDS；配方；仪表；校准；处理和因子记录 |
-| `cp_packaging_storage` | `p_packaging_cold_storage` | 肉、各包装、阶段用电、R-717、柴油、参考输出、废物和排放 | 包装 BoM、计数、称量、仪表、贮藏和维护记录 | lot_id; net_meat; package_SKU; count; unit_mass; packaging_electricity; storage_electricity; mass_time; refrigerant; diesel; rejects; waste | 经批准 BoM、净重称量、组件抽样、分表和维护平衡 | kg; count; kWh; MJ | 每批次、贮藏期和维护事件 | 与参考生产相同期间 | 所有受控包装和冷藏区 | 按净放行肉归一化，共享冷藏按占用质量时间分配 | BoM；抽样质量；秤和仪表校准；冷藏与维护日志 |
+| `cp_reception` | `p_animal_reception` | 活体动物、水、电力、合格动物及接收废物 | 动物登记、地磅、仪表、垫料和废物记录 | animal_or_lot_id; species; origin; liveweight; arrival; acceptance; water; electricity; bedding; manure; wastewater; rejected mass | 经校准活重、仪表、库存领用和废物称量，并链接批次身份。每个原子交换求和并按合格活重归一化 | kg; m3; kWh | 每批次 | 代表性生产期，通常连续 12 个月或完整较短活动 | 所有受控接收与待宰区 | 每 1 kg 参考流 | 身份记录；秤校准；仪表；库存和废物票据 |
+| `cp_slaughter` | `p_slaughter_dressing` | 动物、水、阶段能源、胴体、具体共产品、废物和燃烧排放 | 屠宰批次、仪表、称量、检验和去向记录 | lot_id; liveweight; water; electricity; steam; hot_water; gas; LPG; carcass_mass; each co-product; each waste; destination; factor | 经校准秤、分表、产品检验记录、去向票据和排放计算。按合格胴体质量归一化并保留总输出 | kg; m3; kWh; MJ | 每批次与仪表期 | 与参考生产相同期间 | 所有受控屠宰和胴体整理线 | 每 1 kg 参考流 | 校准；批次谱系；仪表；检验；去向和因子记录 |
+| `cp_chilling` | `p_carcass_chilling` | 胴体、电力、R-717、冷藏输出、冷凝水、不合格品和释放 | 批次转移、制冷仪表和维护记录 | lot_id; input_mass; output_mass; temperature_state; electricity; refrigerant_issue; recovery; stock_change; condensate; reject_mass | 校准称量、分表、制冷日志和制冷剂平衡。按合格冷藏胴体质量归一化 | kg; kWh; m3 | 每批次和维护事件 | 与参考生产相同期间 | 所有受控胴体冷却间 | 每 1 kg 参考流 | 批次；仪表；维护和制冷剂核对记录 |
+| `cp_cutting` | `p_cutting_deboning` | 冷藏胴体、水、电力、肉、骨、脂肪、判废组织和废水 | 分割批次、仪表、称量和去向记录 | lot_id; presentation; bone_status; input_mass; water; electricity; accepted_meat; bones; fat; condemned_tissue; wastewater | 经校准批次称量、仪表和去向记录。按包装前合格肉质量归一化并核对指定输出 | kg; m3; kWh | 每分割批次 | 与参考生产相同期间 | 所有受控分割去骨间 | 每 1 kg 参考流 | 批次谱系；校准；仪表；检验和去向记录 |
+| `cp_sanitation` | `p_cleaning_sanitation` | 水、能源、活性化学品、废水、筛渣、污泥和排放 | 清洗计划、配方、库存、仪表和处理记录 | area; duration; water; electricity; steam; hot_water; gas; formulation_mass; active_concentration; wastewater; screenings; sludge; factors | 仪表、经核实浓度、库存核对、废物称量和排放计算。按清洁面积时间或实测驱动因素分配并按合格肉归一化 | kg; m3; kWh; MJ | 每个清洗周期和处理期 | 与参考生产相同期间 | 所有受控加工区和场内废水处理 | 每 1 kg 参考流 | 计划；SDS；配方；仪表；校准；处理和因子记录 |
+| `cp_packaging_storage` | `p_packaging_cold_storage` | 肉、各包装、阶段用电、R-717、柴油、参考输出、废物和排放 | 包装 BoM、计数、称量、仪表、贮藏和维护记录 | lot_id; net_meat; package_SKU; count; unit_mass; packaging_electricity; storage_electricity; mass_time; refrigerant; diesel; rejects; waste | 经批准 BoM、净重称量、组件抽样、分表和维护平衡。按净放行肉归一化，共享冷藏按占用质量时间分配 | kg; count; kWh; MJ | 每批次、贮藏期和维护事件 | 与参考生产相同期间 | 所有受控包装和冷藏区 | 每 1 kg 参考流 | BoM；抽样质量；秤和仪表校准；冷藏与维护日志 |
 
 ### 计算规则
 
@@ -1345,6 +1489,7 @@ sync_with: pcr.en-US.md
 | `calc_combustion_emission` | 天然气、LPG 和柴油 | 各燃料前景记录乘以每项排放的燃料与设备特定因子 | 燃料能量；因子和单位 | kg 指定基本流 | `ec-pef-method-2021-2279` |
 | `calc_component_packaging_mass` | 计件包装 | 数量 × 同一包装 SKU 和期间的实测平均空包装单件质量 | 数量；抽样单件质量 | kg 指定包装组件 | `ec-pef-method-2021-2279` |
 | `calc_cold_storage_allocation` | 共享冷藏 | 冷藏库计量电力 × 声明产品占用质量时间 ÷ 总占用质量时间 | 仪表；产品质量；贮藏时间；总质量时间 | 归属于产品批次的 kWh | `ec-pef-method-2021-2279` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

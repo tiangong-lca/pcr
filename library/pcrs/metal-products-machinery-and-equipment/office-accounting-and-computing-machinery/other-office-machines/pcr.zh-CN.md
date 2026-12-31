@@ -39,7 +39,7 @@ sync_with: pcr.en-US.md
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 其他办公室用机器 |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | 质量 `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次钢板实测领用量减去有记录的未用退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass_balance`
@@ -119,7 +119,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次 ABS 粒料实测领用量减去有记录的未用树脂退料量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass_balance`
@@ -134,7 +134,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_fabrication_electricity`
@@ -159,7 +159,7 @@ sync_with: pcr.en-US.md
 - 数量规则：作为含铁制造废料转出的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass_balance`
@@ -174,7 +174,7 @@ sync_with: pcr.en-US.md
 - 数量规则：扣除有记录的过程内回用粉碎料后的 ABS 废料实测转出净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_component_mass_balance`
@@ -197,7 +197,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次印制线路板实测领用质量减去未用退料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrical_component_mass_balance`
@@ -212,7 +212,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次电动机实测领用质量减去未用退料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrical_component_mass_balance`
@@ -227,7 +227,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrical_integration_electricity`
@@ -252,7 +252,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转交废物管理的不合格装配线路板实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electrical_component_mass_balance`
@@ -275,7 +275,7 @@ sync_with: pcr.en-US.md
 - 数量规则：生产批次的分表电力，或依据经校准场址总表进行的有记录分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_assembly_electricity`
@@ -290,7 +290,7 @@ sync_with: pcr.en-US.md
 - 数量规则：合格成品所消耗瓦楞纸箱的实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_mass`
@@ -308,12 +308,14 @@ sync_with: pcr.en-US.md
 
 仅记录验收测试后放行的合格机器。在获得完全匹配的 CPC 45160、state-100 TianGong 身份前，选定流不填写 UUID。
 
+产出计量　运输包装前合格成品机器的实测净质量。
+
 - 选定流：其他办公室用机器
 - 流属性/单位：Mass / kg
-- 数量规则：运输包装前合格成品机器的实测净质量
+- 数量规则：1 kg
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 成品机器净产出
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finished_product_mass`
@@ -334,16 +336,18 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_mass_balance` | `mechanical_component_fabrication` | 钢材和 ABS 投入；钢材和 ABS 废料输出 | 物料领用、退料、生产和废物转移记录 | material_id; grade; lot; issued_mass; returned_mass; conforming_part_mass; scrap_mass; destination | 按物料和生产订单核对经校准秤量记录、仓库交易和废物转移联单。 | kg | 每个生产批次 | 声明报告期内所有批次 | 每个边界内部件制造场址 | 按物料汇总净领用和外运废料，并归一化到合格成品净质量。 | 秤校准；交易核对；签署的废物转移记录 |
-| `cp_component_fabrication_electricity` | `mechanical_component_fabrication` | 部件制造电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; operating_time; allocation_driver | 读取专用分表，或按有记录的设备时间和负荷分配经校准场址总表。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个边界内部件制造场址 | 汇总过程能量并归一化到合格成品净质量。 | 电表校准；账单核对；分配工作表 |
-| `cp_electrical_component_mass_balance` | `electrical_component_integration` | 印制线路板和电动机投入；不合格装配线路板输出 | 物料清单、领用、退料、不合格和废物转移记录 | component_id; specification; supplier; issued_mass; returned_mass; accepted_mass; rejected_mass; waste_destination | 核对生产订单部件交易和经校准质量测量。 | kg | 每个生产批次 | 声明报告期内所有批次 | 每个边界内电气集成场址 | 汇总部件净领用和不合格线路板废物，并归一化到合格成品净质量。 | 批准的物料清单；秤校准；不合格处置记录 |
-| `cp_electrical_integration_electricity` | `electrical_component_integration` | 集成和测试电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; test_cycles; allocation_driver | 读取专用分表，或按有记录的设备时间和负荷分配经校准场址总表。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个边界内电气集成场址 | 汇总过程能量并归一化到合格成品净质量。 | 电表校准；账单核对；分配工作表 |
-| `cp_final_assembly_electricity` | `final_assembly_testing_packaging` | 装配和验收测试电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; accepted_units; test_cycles; allocation_driver | 读取专用分表，或按有记录的生产线时间和负荷分配经校准场址总表。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个最终装配场址 | 汇总装配和放行测试能量并归一化到合格成品净质量。 | 电表校准；账单核对；验收测试日志 |
-| `cp_packaging_mass` | `final_assembly_testing_packaging` | 瓦楞纸箱投入 | 包装规范、采购、领用和退料记录 | packaging_id; material; supplier; issued_mass; returned_mass; packed_units | 核对批准的包装规范、仓库交易和经校准抽样质量。 | kg | 每个包装配置和批次 | 声明报告期内所有配置 | 每个最终装配场址 | 汇总纸箱净消耗质量并归一化到合格成品净质量。 | 批准的包装规范；秤校准；库存核对 |
+| `cp_component_mass_balance` | `mechanical_component_fabrication` | 钢材和 ABS 投入；钢材和 ABS 废料输出 | 物料领用、退料、生产和废物转移记录 | material_id; grade; lot; issued_mass; returned_mass; conforming_part_mass; scrap_mass; destination | 按物料和生产订单核对经校准秤量记录、仓库交易和废物转移联单。按物料汇总净领用和外运废料，并归一化到合格成品净质量。 | kg | 每个生产批次 | 声明报告期内所有批次 | 每个边界内部件制造场址 | 每 1 kg 参考流 | 秤校准；交易核对；签署的废物转移记录 |
+| `cp_component_fabrication_electricity` | `mechanical_component_fabrication` | 部件制造电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; operating_time; allocation_driver | 读取专用分表，或按有记录的设备时间和负荷分配经校准场址总表。汇总过程能量并归一化到合格成品净质量。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个边界内部件制造场址 | 每 1 kg 参考流 | 电表校准；账单核对；分配工作表 |
+| `cp_electrical_component_mass_balance` | `electrical_component_integration` | 印制线路板和电动机投入；不合格装配线路板输出 | 物料清单、领用、退料、不合格和废物转移记录 | component_id; specification; supplier; issued_mass; returned_mass; accepted_mass; rejected_mass; waste_destination | 核对生产订单部件交易和经校准质量测量。汇总部件净领用和不合格线路板废物，并归一化到合格成品净质量。 | kg | 每个生产批次 | 声明报告期内所有批次 | 每个边界内电气集成场址 | 每 1 kg 参考流 | 批准的物料清单；秤校准；不合格处置记录 |
+| `cp_electrical_integration_electricity` | `electrical_component_integration` | 集成和测试电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; test_cycles; allocation_driver | 读取专用分表，或按有记录的设备时间和负荷分配经校准场址总表。汇总过程能量并归一化到合格成品净质量。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个边界内电气集成场址 | 每 1 kg 参考流 | 电表校准；账单核对；分配工作表 |
+| `cp_final_assembly_electricity` | `final_assembly_testing_packaging` | 装配和验收测试电力 | 分表或场址总表区间记录 | meter_id; start_reading; end_reading; production_order; accepted_units; test_cycles; allocation_driver | 读取专用分表，或按有记录的生产线时间和负荷分配经校准场址总表。汇总装配和放行测试能量并归一化到合格成品净质量。 | MJ | 每批，或按月后分配到批次 | 有代表性的连续报告期 | 每个最终装配场址 | 每 1 kg 参考流 | 电表校准；账单核对；验收测试日志 |
+| `cp_packaging_mass` | `final_assembly_testing_packaging` | 瓦楞纸箱投入 | 包装规范、采购、领用和退料记录 | packaging_id; material; supplier; issued_mass; returned_mass; packed_units | 核对批准的包装规范、仓库交易和经校准抽样质量。汇总纸箱净消耗质量并归一化到合格成品净质量。 | kg | 每个包装配置和批次 | 声明报告期内所有配置 | 每个最终装配场址 | 每 1 kg 参考流 | 批准的包装规范；秤校准；库存核对 |
 | `cp_finished_product_mass` | `final_assembly_testing_packaging` | 合格成品输出 | 验收和经校准质量记录 | model_id; serial_or_lot; configuration; accepted_quantity; net_mass; excluded_accessories; test_status | 在验收测试后、运输包装前称量有记录的代表性样本或每台机器。 | kg | 每个型号、配置和批次 | 声明报告期内所有合格产出 | 每个最终装配场址 | 汇总合格产品净质量；未逐台称量时保留抽样设计和外推计算。 | 秤校准；验收记录；抽样记录 |
 
 ### 计算规则

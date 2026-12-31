@@ -35,11 +35,11 @@ Edible fishery products, live aquatic animals, inedible flours, meals and pellet
 | How much | 1 kg net product mass at the foreground site gate |
 | How well | Product identity, non-food status and reason, intended use, route, form, condition and applicable mass qualifiers are declared and traceable to the lot |
 | How long or cycle | One production lot at final mass determination and dispatch; no service duration is implied |
-| reference_flow_link | The functional unit is realized by the single Tiangong reference product flow below |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg qualified product net mass |
+| Reference amount | 1 |
 | Reference product flow | Products n.e.c. of fish, crustaceans, molluscs or other aquatic invertebrates; dead fish, crustaceans, molluscs or other aquatic invertebrates unfit for human consumption `96594bec-f1eb-4559-b4b2-2be03ec8f1cf` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Edible fishery products, live aquatic animals, inedible flours, meals and pellet
 | Required qualifiers | non-food status and reason for unfitness or non-food disposition; intended non-food use and destination; aquatic taxon or declared mixed-material composition; whole, pieces or other physical form; route code; preservation and temperature state; source legal status as product or waste; net product mass and weighing basis; moisture content or declared wet/dry basis when material; salt content or brine salinity for `salted_or_brined`; gross and deglazed net mass plus deglazing method for `frozen_or_glazed`; drained mass, gross mass and draining method for product packed in liquid; packaging state; site, geography and lot period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comments, product descriptions or equivalent fields. Missing applicable qualifiers make the reference flow incomplete. Packaging, separately removable glaze or ice, and free packing liquid are excluded from the 1 kg net product mass; their masses remain separate inventory flows. If the commercial record uses a different basis, both the commercial mass and the converted reference net mass shall be reported.
+
+Product and gate — The functional unit is realized by the single Tiangong reference product flow below
+
+Quantity basis — 1 kg qualified product net mass
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +103,14 @@ The foreground boundary is governed by the following rules:
 
 The received lot crosses the foreground gate for identity verification and sorting. Record supplier mass, legal status, physical state and the documented reason for non-food disposition.
 
+Source basis — per 1 kg qualified reference product dispatched from the same lot.
+
 - Selected flow: Aquatic source material or supplied CPC 21299 product
 - Flow property / unit: Mass / kg
 - Amount rule: measured received net mass for the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg qualified reference product dispatched from the same lot
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot`
@@ -129,13 +135,15 @@ The received lot crosses the foreground gate for identity verification and sorti
 
 This intermediate output contains only material that retains product status and meets the declared CPC 21299 non-food identity.
 
+Source basis — per receipt lot.
+
 - Selected flow: Eligible non-food aquatic material
 - Flow property / unit: Mass / kg
 - Amount rule: received net mass minus measured rejects and measured retained foreign matter
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receipt lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_receipt_lot`
 
@@ -145,13 +153,15 @@ This intermediate output contains only material that retains product status and 
 
 Record rejected matter with legal status and destination; material unfit for human consumption is not automatically waste.
 
+Source basis — per kg received aquatic lot.
+
 - Selected flow: Sorting rejects, destination-specific
 - Flow property / unit: Mass / kg
 - Amount rule: measured reject mass by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg received aquatic lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_lot`
 - Range: Provisional reject-fraction screen; applies only before representative site records exist and shall be replaced after three representative lots or before activation
@@ -175,13 +185,15 @@ Record rejected matter with legal status and destination; material unfit for hum
 
 Record the eligible mass entering the single declared route; bypassed material belongs to `direct_dispatch` and does not enter this process.
 
+Source basis — per route batch.
+
 - Selected flow: Eligible non-food aquatic material
 - Flow property / unit: Mass / kg
 - Amount rule: measured route input mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per route batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_route`
 
@@ -189,13 +201,15 @@ Record the eligible mass entering the single declared route; bypassed material b
 
 Record only water or ice that crosses the process boundary for the selected chilling, glazing, rinsing or other conditioning operation.
 
+Source basis — per kg route output.
+
 - Selected flow: Process water or ice
 - Flow property / unit: Mass / kg
 - Amount rule: metered or weighed water and ice supplied, with recovered water excluded from gross supply and recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg route output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_route`
 - Range: Provisional water-or-ice screen; applies only to routes using water or ice and shall be replaced by route-specific meter or purchase records after three representative campaigns or before activation
@@ -211,13 +225,15 @@ Record only water or ice that crosses the process boundary for the selected chil
 
 Record this row only for the `salted_or_brined` route, separating dry salt, make-up water and reused brine where records permit.
 
+Source basis — per kg salted or brined route output.
+
 - Selected flow: Salt or prepared brine
 - Flow property / unit: Mass / kg
 - Amount rule: measured salt and brine input, with brine salinity declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg salted or brined route output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_route`
 - Range: Provisional salt-and-brine screen; applies only to `salted_or_brined` and shall be replaced by formulation and salinity records for three representative campaigns or before activation
@@ -233,13 +249,15 @@ Record this row only for the `salted_or_brined` route, separating dry salt, make
 
 Record metered electricity for freezing, cooling, drying, pumping or other selected-route equipment; exclude uses belonging to another route.
 
+Source basis — per kg route output.
+
 - Selected flow: Electricity, site supply mix
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered use, or allocated equipment-meter use following section 7
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg route output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_route`
 - Range: Provisional conditioning-electricity screen; applies only when electrically powered conditioning occurs and shall be replaced by submetered or engineering evidence after three representative campaigns or before activation
@@ -263,13 +281,15 @@ Record metered electricity for freezing, cooling, drying, pumping or other selec
 
 Record route output mass together with moisture, salt, glaze or drained-mass qualifiers applicable to the selected route.
 
+Source basis — per route batch.
+
 - Selected flow: Conditioned non-food aquatic product
 - Flow property / unit: Mass / kg
 - Amount rule: measured qualified route output mass on the declared basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per route batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_route`
 
@@ -279,13 +299,15 @@ Record route output mass together with moisture, salt, glaze or drained-mass qua
 
 Record discharged water or brine by treatment destination; reused liquid remains an internal loop and is disclosed separately.
 
+Source basis — per kg route output.
+
 - Selected flow: Wastewater or spent brine, destination-specific
 - Flow property / unit: Mass / kg
 - Amount rule: measured discharge mass, or calculated from metered inputs, retained water and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per kg route output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_conditioning_route`
 - Range: Provisional liquid-waste screen; applies only to routes generating wastewater or spent brine and shall be replaced by measured discharge or reviewed mass-balance records after three representative campaigns or before activation
@@ -309,13 +331,15 @@ Record discharged water or brine by treatment destination; reused liquid remains
 
 Use the eligible direct-dispatch lot or the output of the one selected conditioning route, never both for the same product mass.
 
+Source basis — per dispatch lot.
+
 - Selected flow: Qualified non-food aquatic lot before final mass determination
 - Flow property / unit: Mass / kg
 - Amount rule: measured lot mass entering final weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per dispatch lot
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_mass_dispatch`
 
@@ -328,7 +352,7 @@ Record each packaging material only when used; bulk unpackaged dispatch records 
 - Amount rule: measured or purchase-reconciled packaging mass excluding reusable packaging outside the declared boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg qualified reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_mass_dispatch`
@@ -353,12 +377,14 @@ Record each packaging material only when used; bulk unpackaged dispatch records 
 
 This is the exact generic CPC 21299 product flow. Keep the unfit-for-human-consumption or other declared non-food identity explicit; do not model it as food.
 
+Output measurement — exactly 1 kg qualified net product by definition after applying all applicable mass exclusions and conversions.
+
 - Selected flow: Products n.e.c. of fish, crustaceans, molluscs or other aquatic invertebrates; dead fish, crustaceans, molluscs or other aquatic invertebrates unfit for human consumption `96594bec-f1eb-4559-b4b2-2be03ec8f1cf`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg qualified net product by definition after applying all applicable mass exclusions and conversions
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Not applicable (`not_applicable`)
-- Normalization basis: 1 kg reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Sources: `mass-balance-identity`
@@ -383,7 +409,7 @@ Record product loss, spilled material and damaged packaging separately by legal 
 - Amount rule: measured reject mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per kg qualified reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_mass_dispatch`
@@ -415,9 +441,9 @@ Apply the following hierarchy:
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_lot` | `receipt_classification` | incoming lot, eligible lot and rejects | scale tickets, supplier records, inspection and disposition records | lot_id; supplier; taxon_or_composition; legal_status; non_food_reason; intended_destination; gross_mass; tare_mass; net_received_mass; reject_mass_by_destination; eligible_mass; receipt_condition; receipt_time | Calibrated weighing plus documented lot inspection and reconciliation | kg | Every lot | Representative reporting period, normally at least 12 months or all campaigns if seasonal | Every included foreground site | Sum by lot and destination, then normalize to qualified reference-product mass; investigate unresolved mass difference | Calibration records, supplier declaration, inspection record, disposition record and signed reconciliation |
-| `cp_conditioning_route` | `conditioning_stabilization` | route inputs, output and liquid waste | batch log and meter records | batch_id; route_code; input_mass; water_mass; ice_mass; salt_or_brine_mass; salinity; electricity_kwh; output_mass; moisture; glaze_mass; drained_mass; liquid_waste_mass; inventory_change | Calibrated weighing, meters, route log and applicable moisture or salinity tests | kg; kWh; declared composition unit | Every conditioning batch | Representative period covering seasonal and route variation | Each route and site separately | Aggregate within one route and site; reconcile mass; normalize to route output and reference product | Calibration, test method, route log, batch reconciliation and exception record |
-| `cp_final_mass_dispatch` | `final_mass_dispatch` | net product, excluded mass, packaging and rejects | dispatch weighing and packing record | lot_id; route_code; gross_mass; tare_mass; packaging_mass; glaze_or_ice_mass; free_liquid_mass; drained_mass; net_product_mass; moisture; salt_or_salinity; reject_mass; destination; dispatch_time | Calibrated gross-tare weighing, applicable deglazing or draining, and packaging reconciliation | kg; declared composition unit | Every dispatch lot | Representative period, normally at least 12 months or all seasonal campaigns | Every included foreground site | Separate net product from packaging, removable glaze, free liquid and rejects; normalize to 1 kg net product | Calibration, deglazing or draining record, packaging specification, dispatch record and lot sign-off |
+| `cp_receipt_lot` | `receipt_classification` | incoming lot, eligible lot and rejects | scale tickets, supplier records, inspection and disposition records | lot_id; supplier; taxon_or_composition; legal_status; non_food_reason; intended_destination; gross_mass; tare_mass; net_received_mass; reject_mass_by_destination; eligible_mass; receipt_condition; receipt_time | Calibrated weighing plus documented lot inspection and reconciliation. Sum by lot and destination, then normalize to qualified reference-product mass; investigate unresolved mass difference | kg | Every lot | Representative reporting period, normally at least 12 months or all campaigns if seasonal | Every included foreground site | per 1 kg reference flow | Calibration records, supplier declaration, inspection record, disposition record and signed reconciliation |
+| `cp_conditioning_route` | `conditioning_stabilization` | route inputs, output and liquid waste | batch log and meter records | batch_id; route_code; input_mass; water_mass; ice_mass; salt_or_brine_mass; salinity; electricity_kwh; output_mass; moisture; glaze_mass; drained_mass; liquid_waste_mass; inventory_change | Calibrated weighing, meters, route log and applicable moisture or salinity tests. Aggregate within one route and site; reconcile mass; normalize to route output and reference product | kg; kWh; declared composition unit | Every conditioning batch | Representative period covering seasonal and route variation | Each route and site separately | per 1 kg reference flow | Calibration, test method, route log, batch reconciliation and exception record |
+| `cp_final_mass_dispatch` | `final_mass_dispatch` | net product, excluded mass, packaging and rejects | dispatch weighing and packing record | lot_id; route_code; gross_mass; tare_mass; packaging_mass; glaze_or_ice_mass; free_liquid_mass; drained_mass; net_product_mass; moisture; salt_or_salinity; reject_mass; destination; dispatch_time | Calibrated gross-tare weighing, applicable deglazing or draining, and packaging reconciliation. Separate net product from packaging, removable glaze, free liquid and rejects; normalize to 1 kg net product | kg; declared composition unit | Every dispatch lot | Representative period, normally at least 12 months or all seasonal campaigns | Every included foreground site | per 1 kg reference flow | Calibration, deglazing or draining record, packaging specification, dispatch record and lot sign-off |
 
 ### Calculation Rules
 
@@ -427,6 +453,7 @@ Apply the following hierarchy:
 | `calc_reference_net_mass` | Final dispatch lot | reference net mass = gross dispatch mass - tare and packaging mass - separately removable glaze or ice - free packing liquid; use documented drained mass when liquid-packed | gross_mass; tare_mass; packaging_mass; glaze_or_ice_mass; free_liquid_mass; drained_mass | qualified_net_product_mass | `codex-cxc-52-2003`, `mass-balance-identity` |
 | `calc_route_mass_balance` | Each receipt or conditioning batch | unresolved mass difference = measured inputs + opening inventory - measured products - measured wastes - closing inventory; disclose evaporation or retained water separately when material | input_masses; opening_inventory; product_masses; waste_masses; closing_inventory; moisture_or_water_change | unresolved_mass_difference | `mass-balance-identity`, `eu-pef-2021-2279` |
 | `calc_normalized_inventory` | All inventory rows | normalized amount = reporting-period attributable amount / qualified net reference-product mass from the same route and period | attributable_amount; qualified_net_product_mass | amount per kg reference product | `eu-pef-2021-2279`, `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

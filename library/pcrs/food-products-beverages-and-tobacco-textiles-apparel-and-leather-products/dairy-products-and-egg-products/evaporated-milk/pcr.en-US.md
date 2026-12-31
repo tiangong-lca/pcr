@@ -35,11 +35,11 @@ Sweetened condensed milk (CPC 22222), milk or cream covered by CPC 22229, ordina
 | How much | 1 kg net evaporated-milk product, excluding packaging mass |
 | How well | Product conforms to the declared evaporated-milk fat class and composition specification and is commercially heat-stable under the declared process route |
 | How long or cycle | One accepted production lot at factory-gate release; no use-duration function is assigned |
-| reference_flow_link | The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below |
+| reference_flow_link | `evaporated_milk_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net evaporated milk |
+| Reference amount | 1 |
 | Reference product flow | Evaporated milk / 淡奶 `e59aaeef-61a7-45af-b252-d70036a584d3` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Sweetened condensed milk (CPC 22222), milk or cream covered by CPC 22229, ordina
 | Required qualifiers | evaporated-milk fat class; milk species and raw-material route; direct-milk, reconstituted, or recombined route; milkfat, total milk solids, and protein-in-solids basis; heat-stabilization route; primary packaging material and format; net fill basis; production geography; production period; allocation status |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The functional unit is realized by exactly 1 kg of the Tiangong reference product flow below
+
+Quantity basis — 1 kg net evaporated milk
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +108,7 @@ Record accepted raw milk delivered to the plant as its own product input; do not
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -119,7 +123,7 @@ Record accepted milk powder delivered to the plant as its own product input; do 
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -134,7 +138,7 @@ Record accepted cream delivered to the plant as its own product input; do not co
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -149,7 +153,7 @@ Record accepted cream powder delivered to the plant as its own product input; do
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -164,7 +168,7 @@ Record accepted anhydrous milk fat delivered to the plant as its own product inp
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -179,7 +183,7 @@ Record accepted milk retentate delivered to the plant as its own product input; 
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -194,7 +198,7 @@ Record accepted milk permeate delivered to the plant as its own product input; d
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -209,7 +213,7 @@ Record accepted lactose delivered to the plant as its own product input; do not 
 - Amount rule: accepted scale or calibrated-meter quantity, net of rejected deliveries
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -232,7 +236,7 @@ Calculate accepted raw milk transferred from receipt and storage, excluding reje
 - Amount rule: accepted raw-milk receipts plus opening inventory minus closing inventory, rejected deliveries, and documented storage losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_receipts`
@@ -248,7 +252,7 @@ Record raw milk spilled, sampled, retained in lines, or otherwise lost after acc
 - Amount rule: measured or mass-balance-derived raw-milk loss after the declared plant gate
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -271,7 +275,7 @@ Record raw milk issued to the declared batch only when used by the product formu
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -286,7 +290,7 @@ Record milk powder issued to the declared batch only when used by the product fo
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -301,7 +305,7 @@ Record cream issued to the declared batch only when used by the product formulat
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -316,7 +320,7 @@ Record cream powder issued to the declared batch only when used by the product f
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -331,7 +335,7 @@ Record anhydrous milk fat issued to the declared batch only when used by the pro
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -346,7 +350,7 @@ Record milk retentate issued to the declared batch only when used by the product
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -361,7 +365,7 @@ Record milk permeate issued to the declared batch only when used by the product 
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -376,7 +380,7 @@ Record lactose issued to the declared batch only when used by the product formul
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -391,7 +395,7 @@ Record potable water issued to the declared batch only when used by the product 
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -406,7 +410,7 @@ Record sodium chloride issued to the declared batch only when used by the produc
 - Amount rule: weighed or metered batch-recipe quantity reconciled to issue and return records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_receipts`
@@ -429,7 +433,7 @@ Calculate the single standardized milk stream transferred to concentration from 
 - Amount rule: reconciled mass of standardized heat-treated milk transferred to concentration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_composition_and_yield`
@@ -446,7 +450,7 @@ Record the mass of sediment removed by clarification or separation when that ope
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -461,7 +465,7 @@ Record off-spec standardized milk, preparation samples, and unrecovered milk hol
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -484,7 +488,7 @@ Record the mass of standardized heat-treated milk entering the evaporator or oth
 - Amount rule: transfer-meter or reconciled batch quantity entering concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_composition_and_yield`
@@ -498,7 +502,7 @@ Record industrial steam attributable to this process as a separate energy-carrie
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -513,7 +517,7 @@ Record purchased industrial heat attributable to this process as a separate ener
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -528,7 +532,7 @@ Record natural gas attributable to this process as a separate energy-carrier inp
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -543,7 +547,7 @@ Record diesel fuel attributable to this process as a separate energy-carrier inp
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -558,7 +562,7 @@ Record light fuel oil attributable to this process as a separate energy-carrier 
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -573,7 +577,7 @@ Record liquefied petroleum gas attributable to this process as a separate energy
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -588,7 +592,7 @@ Record electricity, medium voltage attributable to this process as a separate en
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -611,7 +615,7 @@ Calculate concentrated milk output from measured transfer mass and solids data, 
 - Amount rule: measured concentrated-milk transfer mass reconciled to the mass-and-solids balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_composition_and_yield`
@@ -626,7 +630,7 @@ Record condensate recovered for a declared internal or external use and exclude 
 - Amount rule: condensate meter reading or the recovered portion of the documented water balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -643,7 +647,7 @@ Record only evaporator condensate routed to wastewater treatment or sewer, net o
 - Amount rule: metered condensate discharge or the destination-specific water-balance remainder
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -655,12 +659,14 @@ Record only evaporator condensate routed to wastewater treatment or sewer, net o
 
 Record fossil carbon dioxide emitted from on-site combustion of the fuel inputs above; do not attach this row to purchased steam or purchased heat.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant activity quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -670,12 +676,14 @@ Record fossil carbon dioxide emitted from on-site combustion of the fuel inputs 
 
 Record carbon monoxide emitted from on-site combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant activity quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -685,12 +693,14 @@ Record carbon monoxide emitted from on-site combustion when measured or supporte
 
 Record nitrogen oxides emitted from on-site combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant activity quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -700,12 +710,14 @@ Record nitrogen oxides emitted from on-site combustion when measured or supporte
 
 Record sulfur oxides emitted from on-site combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Sulfur oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant activity quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -715,12 +727,14 @@ Record sulfur oxides emitted from on-site combustion when measured or supported 
 
 Record particulate matter emitted from on-site combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant activity quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -741,7 +755,7 @@ Record concentrated milk entering the declared filling and commercial heat-stabi
 - Amount rule: calibrated transfer-meter or filler mass entering the line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_output_and_packaging`
@@ -755,7 +769,7 @@ Record the mass of tinplate steel can issued to accepted packed product; apply o
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -770,7 +784,7 @@ Record the mass of tinplate steel closure issued to accepted packed product; app
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -785,7 +799,7 @@ Record the mass of paper label issued to accepted packed product; apply only to 
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -800,7 +814,7 @@ Record the mass of corrugated fibreboard box issued to accepted packed product; 
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -815,7 +829,7 @@ Record the mass of aseptic composite carton issued to accepted packed product; a
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -830,7 +844,7 @@ Record the mass of polyethylene closure issued to accepted packed product; apply
 - Amount rule: issued component mass minus returned usable stock, reconciled to packed units and component scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -845,7 +859,7 @@ Record electricity, medium voltage attributable to this process as a separate en
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -860,7 +874,7 @@ Record industrial steam attributable to this process as a separate energy-carrie
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -875,7 +889,7 @@ Record purchased industrial heat attributable to this process as a separate ener
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -890,7 +904,7 @@ Record natural gas attributable to this process as a separate fuel input and app
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -905,7 +919,7 @@ Record diesel fuel attributable to this process as a separate fuel input and app
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -920,7 +934,7 @@ Record light fuel oil attributable to this process as a separate fuel input and 
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -935,7 +949,7 @@ Record liquefied petroleum gas attributable to this process as a separate fuel i
 - Amount rule: metered use or documented engineering allocation from utility and operating records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -950,7 +964,7 @@ Record ammonia charged or added to the attributable cooling system; apply only w
 - Amount rule: measured purchase, charge, or make-up mass allocated to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -965,7 +979,7 @@ Record carbon dioxide charged or added to the attributable cooling system; apply
 - Amount rule: measured purchase, charge, or make-up mass allocated to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -980,7 +994,7 @@ Record water charged or added to the attributable cooling system; apply only whe
 - Amount rule: measured purchase, charge, or make-up mass allocated to the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -998,12 +1012,14 @@ Record water charged or added to the attributable cooling system; apply only whe
 
 This is the quantitative reference output. Determine accepted net product mass after excluding rejects, samples, retained line product, and packaging mass.
 
+Output measurement — exactly 1 kg after normalization from accepted net product mass.
+
 - Selected flow: Evaporated milk / 淡奶 `e59aaeef-61a7-45af-b252-d70036a584d3`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalization from accepted net product mass
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1028,7 +1044,7 @@ Record start-up, shutdown, overfill, sampling, leakage, and rejected finished mi
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1043,7 +1059,7 @@ Record rejected or damaged tinplate can bodies and ends by measured mass and act
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1058,7 +1074,7 @@ Record rejected, trimmed, or unused paper labels by measured mass and actual rec
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1073,7 +1089,7 @@ Record damaged or unused corrugated cases by measured mass and actual recovery o
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1088,7 +1104,7 @@ Record rejected or unused polyethylene closures by measured mass and actual reco
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1103,7 +1119,7 @@ Record rejected, trimmed, or unused aseptic composite cartons by measured mass a
 - Amount rule: measured waste mass or mass-balance-derived quantity, recorded with its actual treatment or recovery destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_output_and_packaging`
@@ -1120,7 +1136,7 @@ Calculate ammonia leakage to air from charge, recovery, make-up, and inventory r
 - Amount rule: measured release or refrigerant mass balance for the attributable cooling system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1135,7 +1151,7 @@ Calculate carbon dioxide refrigerant leakage to air from charge, recovery, make-
 - Amount rule: measured release or refrigerant mass balance for the attributable cooling system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1150,7 +1166,7 @@ Calculate water-refrigerant loss to air from charge, recovery, make-up, and inve
 - Amount rule: measured release or refrigerant mass balance for the attributable cooling system
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1160,12 +1176,14 @@ Calculate water-refrigerant loss to air from charge, recovery, make-up, and inve
 
 Record fossil carbon dioxide emitted from direct combustion of final-process fuel inputs; do not attach this row to electricity, purchased steam, or purchased heat.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant fuel quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1175,12 +1193,14 @@ Record fossil carbon dioxide emitted from direct combustion of final-process fue
 
 Record carbon monoxide emitted from direct final-process fuel combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant fuel quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1190,12 +1210,14 @@ Record carbon monoxide emitted from direct final-process fuel combustion when me
 
 Record nitrogen oxides emitted from direct final-process fuel combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Nitrogen oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant fuel quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1205,12 +1227,14 @@ Record nitrogen oxides emitted from direct final-process fuel combustion when me
 
 Record sulfur oxides emitted from direct final-process fuel combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Sulfur oxides to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant fuel quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1220,12 +1244,14 @@ Record sulfur oxides emitted from direct final-process fuel combustion when meas
 
 Record particulate matter emitted from direct final-process fuel combustion when measured or supported by a reviewed fuel- and technology-specific factor.
 
+Source basis — per 1 kg accepted net evaporated milk.
+
 - Selected flow: Particulate matter to air
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - Amount rule: measured emission or relevant fuel quantity multiplied by a documented, reviewed technology-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_energy_and_utilities`
@@ -1246,7 +1272,7 @@ Record fresh potable water used for clean-in-place systems, equipment and area c
 - Amount rule: submetered water plus documented allocation, net of separately recorded recovered-water use
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -1261,7 +1287,7 @@ Record sodium hydroxide supplied to attributable cleaning cycles when used, reta
 - Amount rule: dosing-system or issue-record mass of supplied sodium hydroxide solution, with concentration and density retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -1276,7 +1302,7 @@ Record nitric acid supplied to attributable cleaning cycles when used, retaining
 - Amount rule: dosing-system or issue-record mass of supplied nitric acid solution, with concentration and density retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -1291,7 +1317,7 @@ Record peracetic acid supplied to attributable sanitation cycles when used, reta
 - Amount rule: dosing-system or issue-record mass of supplied peracetic acid solution, with concentration and density retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -1306,7 +1332,7 @@ Record sodium hypochlorite supplied to attributable sanitation cycles when used,
 - Amount rule: dosing-system or issue-record mass of supplied sodium hypochlorite solution, with concentration and density retained
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_cleaning`
@@ -1331,7 +1357,7 @@ Record wastewater sent to on-site treatment, sewer, or external treatment as one
 - Amount rule: effluent meter or water balance, split by treatment destination
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1346,7 +1372,7 @@ When on-site biological treatment is operated, record dispatched dewatered sludg
 - Amount rule: measured dispatched sludge mass with dry-matter conversion retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1363,7 +1389,7 @@ Record the water mass released directly to freshwater after on-site treatment; d
 - Amount rule: measured discharge volume converted to mass with documented density
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1378,7 +1404,7 @@ Record the chemical-oxygen-demand load in directly released treated effluent fro
 - Amount rule: matched discharge volume multiplied by measured chemical oxygen demand concentration after unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1393,7 +1419,7 @@ Record nitrate in directly released treated effluent when monitored, using match
 - Amount rule: matched discharge volume multiplied by measured nitrate concentration after unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1408,7 +1434,7 @@ Record phosphate in directly released treated effluent when monitored, using mat
 - Amount rule: matched discharge volume multiplied by measured phosphate concentration after unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1423,7 +1449,7 @@ Record chloride in directly released treated effluent when monitored, using matc
 - Amount rule: matched discharge volume multiplied by measured chloride concentration after unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted net evaporated milk
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_effluent`
@@ -1439,16 +1465,18 @@ Record chloride in directly released treated effluent when monitored, using matc
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `milk_receipt_and_storage`; `standardization_and_heat_treatment` | milk, milk-derived materials, adjustment inputs, rejects | weighbridge, tank meter, receiving inspection, batch issue record | material identity; supplier; lot; accepted mass or volume; density; solids; fat; protein; temperature; reject quantity; opening and closing storage | calibrated weighing or metering reconciled to receiving and batch records | kg; L with density conversion; mass fraction | each delivery and batch | every eligible lot in the declared production period | all receipt and storage points serving the declared product | sum accepted quantities and inventory changes by material; normalize only after lot eligibility and allocation are resolved | calibration records; receiving certificates; laboratory results; stock reconciliation; reject log |
-| `cp_composition_and_yield` | `standardization_and_heat_treatment`; `concentration_and_homogenization` | intermediate mass, composition, evaporated water, yield | batch record, transfer meter, laboratory test, evaporator log | input and output mass; fat; total solids; solids-not-fat; protein basis; temperature; time; evaporator feed and concentrate; condensate; samples; rework; line hold-up | calibrated transfer measurement and representative laboratory analysis with batch mass balance | kg; mass fraction; process-control units | each batch or continuous production run | all declared production campaigns | all relevant preparation and concentration lines | reconcile input solids and mass to concentrate, condensate, rework, losses, and inventory change | meter calibration; laboratory method and control samples; signed batch release; mass-and-solids balance closure |
-| `cp_energy_and_utilities` | `concentration_and_homogenization`; `filling_stabilization_and_cooling` | electricity, steam, fuel, cooling, and direct emissions | submeter, boiler log, fuel invoice, operating log, emissions record | electricity; steam mass and condition; hot-water quantity and temperature; fuel quantity; heating value basis; operating hours; allocation driver; pollutant measurement or factor | direct submetering preferred; otherwise documented engineering allocation and reviewed emission factor | kWh; MJ; kg steam; fuel-specific units; kg pollutant | continuous or shift/batch total | the declared production period, including all material operating modes | all utility systems serving the declared processes | subtract non-production use; allocate shared supply by causal driver; convert units once; normalize to accepted product | meter calibration; invoice reconciliation; boiler balance; allocation worksheet; factor source and version |
-| `cp_output_and_packaging` | `filling_stabilization_and_cooling` | accepted net product, packaging, rejects, and packaging scrap | filler total, check-weigher, packaging issue, finished-goods, reject and release records | filled units; nominal and measured net mass; accepted and rejected units; samples; rework; packaging item mass; packaging issued and returned; heat-stabilization route; release status | calibrated check-weighing and mass reconciliation to released finished goods | kg product; item; kg packaging | each lot and packaging run | all declared production lots | all filling and stabilization lines for the product | accepted net product equals released units times verified mean net mass; reconcile packaging issue to packed units and scrap | check-weigher calibration; release certificate; packaging specification; reject and rework log; container-closure control records |
-| `cp_water_and_cleaning` | `concentration_and_homogenization`; `cleaning_and_wastewater_management` | water supply, recovered condensate, cleaning water, and chemicals | water submeter, condensate meter, CIP recipe and dosing log, purchase or issue record | supplied water; condensate generated, recovered and reused; CIP cycle; rinse volume; chemical identity, concentration and dose; destination | submetering and automated CIP logs preferred; otherwise documented equipment-cycle calculation | kg or m3 water; kg or L chemical with density and concentration | each CIP cycle and periodic meter reconciliation | the declared production period, including all material cleaning regimes | all product-contact and attributable service systems | separate fresh water from recovered water; allocate shared cleaning by cycle, equipment volume, or operating time; prevent condensate double counting | meter and dosing calibration; CIP completion record; chemical safety/specification record; periodic water balance |
-| `cp_waste_and_effluent` | all foreground processes | product loss, residues, wastewater, sludge, and direct discharge | loss log, waste manifest, effluent meter, laboratory analysis, treatment log | material and route; wet mass; dry matter; wastewater volume; destination; pollutant concentration; treatment status; recovery; disposal | direct weighing or metering; pollutant load calculated from matched volume and concentration | kg; m3; mg/L; kg pollutant | each event or continuous discharge with representative sampling | the declared production period, including material abnormal conditions | all drains, waste stores, treatment and discharge points serving the declared product | segregate by destination; calculate pollutant mass from matched flow and concentration; reconcile product-containing losses to material balance | waste transfer records; meter calibration; accredited or controlled laboratory results; treatment operating record; destination evidence |
+| `cp_material_receipts` | `milk_receipt_and_storage`; `standardization_and_heat_treatment` | milk, milk-derived materials, adjustment inputs, rejects | weighbridge, tank meter, receiving inspection, batch issue record | material identity; supplier; lot; accepted mass or volume; density; solids; fat; protein; temperature; reject quantity; opening and closing storage | calibrated weighing or metering reconciled to receiving and batch records. sum accepted quantities and inventory changes by material; normalize only after lot eligibility and allocation are resolved | kg; L with density conversion; mass fraction | each delivery and batch | every eligible lot in the declared production period | all receipt and storage points serving the declared product | per 1 kg reference flow | calibration records; receiving certificates; laboratory results; stock reconciliation; reject log |
+| `cp_composition_and_yield` | `standardization_and_heat_treatment`; `concentration_and_homogenization` | intermediate mass, composition, evaporated water, yield | batch record, transfer meter, laboratory test, evaporator log | input and output mass; fat; total solids; solids-not-fat; protein basis; temperature; time; evaporator feed and concentrate; condensate; samples; rework; line hold-up | calibrated transfer measurement and representative laboratory analysis with batch mass balance. reconcile input solids and mass to concentrate, condensate, rework, losses, and inventory change | kg; mass fraction; process-control units | each batch or continuous production run | all declared production campaigns | all relevant preparation and concentration lines | per 1 kg reference flow | meter calibration; laboratory method and control samples; signed batch release; mass-and-solids balance closure |
+| `cp_energy_and_utilities` | `concentration_and_homogenization`; `filling_stabilization_and_cooling` | electricity, steam, fuel, cooling, and direct emissions | submeter, boiler log, fuel invoice, operating log, emissions record | electricity; steam mass and condition; hot-water quantity and temperature; fuel quantity; heating value basis; operating hours; allocation driver; pollutant measurement or factor | direct submetering preferred; otherwise documented engineering allocation and reviewed emission factor. subtract non-production use; allocate shared supply by causal driver; convert units once; normalize to accepted product | kWh; MJ; kg steam; fuel-specific units; kg pollutant | continuous or shift/batch total | the declared production period, including all material operating modes | all utility systems serving the declared processes | per 1 kg reference flow | meter calibration; invoice reconciliation; boiler balance; allocation worksheet; factor source and version |
+| `cp_output_and_packaging` | `filling_stabilization_and_cooling` | accepted net product, packaging, rejects, and packaging scrap | filler total, check-weigher, packaging issue, finished-goods, reject and release records | filled units; nominal and measured net mass; accepted and rejected units; samples; rework; packaging item mass; packaging issued and returned; heat-stabilization route; release status | calibrated check-weighing and mass reconciliation to released finished goods. accepted net product equals released units times verified mean net mass; reconcile packaging issue to packed units and scrap | kg product; item; kg packaging | each lot and packaging run | all declared production lots | all filling and stabilization lines for the product | per 1 kg reference flow | check-weigher calibration; release certificate; packaging specification; reject and rework log; container-closure control records |
+| `cp_water_and_cleaning` | `concentration_and_homogenization`; `cleaning_and_wastewater_management` | water supply, recovered condensate, cleaning water, and chemicals | water submeter, condensate meter, CIP recipe and dosing log, purchase or issue record | supplied water; condensate generated, recovered and reused; CIP cycle; rinse volume; chemical identity, concentration and dose; destination | submetering and automated CIP logs preferred; otherwise documented equipment-cycle calculation. separate fresh water from recovered water; allocate shared cleaning by cycle, equipment volume, or operating time; prevent condensate double counting | kg or m3 water; kg or L chemical with density and concentration | each CIP cycle and periodic meter reconciliation | the declared production period, including all material cleaning regimes | all product-contact and attributable service systems | per 1 kg reference flow | meter and dosing calibration; CIP completion record; chemical safety/specification record; periodic water balance |
+| `cp_waste_and_effluent` | all foreground processes | product loss, residues, wastewater, sludge, and direct discharge | loss log, waste manifest, effluent meter, laboratory analysis, treatment log | material and route; wet mass; dry matter; wastewater volume; destination; pollutant concentration; treatment status; recovery; disposal | direct weighing or metering; pollutant load calculated from matched volume and concentration. segregate by destination; calculate pollutant mass from matched flow and concentration; reconcile product-containing losses to material balance | kg; m3; mg/L; kg pollutant | each event or continuous discharge with representative sampling | the declared production period, including material abnormal conditions | all drains, waste stores, treatment and discharge points serving the declared product | per 1 kg reference flow | waste transfer records; meter calibration; accredited or controlled laboratory results; treatment operating record; destination evidence |
 
 ### Calculation Rules
 

@@ -106,7 +106,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或账单电力中归属于声明活动和期间的部分，并分配至合格包装产品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_development_electricity`
@@ -156,7 +156,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次计量电力扣除有记录的非生产负荷
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_replication_electricity`
@@ -171,7 +171,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向批次发放的接收状态光学介质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_media_mass`
@@ -186,7 +186,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向批次发放的接收状态磁性介质质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_media_mass`
@@ -201,7 +201,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向批次发放的合格及不合格介质盒净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_case_mass`
@@ -216,7 +216,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向批次发放的纸盒质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_box_mass`
@@ -231,7 +231,7 @@ sync_with: pcr.en-US.md
 - 数量规则：向批次发放的纸质内页质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_paper_insert_mass`
@@ -253,12 +253,14 @@ sync_with: pcr.en-US.md
 
 合格产出为出版商分销门处的完整已记录介质及随可销售产品提供的全部单件包装。
 
+产出计量　恰好 1 kg 合格包装成品。
+
 - 选定流：计算机游戏软件，打包 `b4e24ad6-6c52-4158-b19f-a30bdf4da53a`
-- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg `93a60a57-a4c8-11da-a746-0800200c9a66`
-- 数量规则：恰好 1 kg 合格包装成品
+- 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66`  `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：通用（`generic`）
-- 归一化基准：参考流
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：
@@ -275,7 +277,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至有记录废物去向的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_mass`
@@ -290,7 +292,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至有记录废物去向的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_mass`
@@ -305,7 +307,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至有记录去向的实测废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_mass`
@@ -320,7 +322,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转移至有记录去向的实测废物净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格包装产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_reject_mass`
@@ -342,18 +344,20 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_development_electricity` | `software_development_build` | `development_electricity` | 电表、公用事业账单和工作负荷分配记录 | 电表期间；kWh；场址；设备范围；发布标识；CPU 时间或工作站小时；分配份额 | 将电表或账单总量与声明期间核对，扣除排除负荷，再应用有记录的发布版本特定分配因子。 | kWh 原始；MJ 报告 | 每月及发布结束时 | 完整声明开发/构建期间 | 所有纳入的开发和构建场址 | 先按场址和期间汇总归属 kWh，再转换并按参考流归一化 | 电表导出或账单；设备范围；分配工作表；核对签字 |
+| `cp_development_electricity` | `software_development_build` | `development_electricity` | 电表、公用事业账单和工作负荷分配记录 | 电表期间；kWh；场址；设备范围；发布标识；CPU 时间或工作站小时；分配份额 | 将电表或账单总量与声明期间核对，扣除排除负荷，再应用有记录的发布版本特定分配因子。先按场址和期间汇总归属 kWh，再转换并按参考流归一化 | kWh 原始；MJ 报告 | 每月及发布结束时 | 完整声明开发/构建期间 | 所有纳入的开发和构建场址 | 每 1 kg 参考流 | 电表导出或账单；设备范围；分配工作表；核对签字 |
 | `cp_development_hardware_materiality` | `software_development_build` | 数据集新增的原子开发硬件产品投入 | 设备台账、实质性筛选、上游 LCA 链接和分配记录 | 实际设备类型；制造商和型号或提供方资源身份；功能；场址或云区域；有精确匹配时的 Tiangong 产品流 UUID；上游数据集；供应商参考单位；设备清单总量；投运和退役日期或预期寿命；为发布版本预留的时间；预留资源；总资源；筛选结果；截断阈值；理由 | 筛选用于开发、构建、存储、联网和测试的每项设备。为每项实质性设备添加独立原子产品交换，并采用有记录的时间份额和资源份额分配；每项截断均保留定量理由和批准。 | 各设备供应商数据集参考单位；分配比例为无量纲 | 发布结束时，以及硬件范围或分配发生变化时 | 完整声明开发/构建期间 | 每个纳入场址、云资源分配和测试环境 | 保留设备层级记录；仅在分别确定身份、上游链接和分配后汇总 | 设备或提供方台账；采购/配置记录；上游 LCA 元数据；预期寿命证据；预留日志；实质性工作表；截断批准 |
-| `cp_replication_electricity` | `media_replication_packaging` | `replication_packaging_electricity` | 电表和生产批次记录 | 起止读数；kWh；批次 id；运行时间；排除负荷；合格质量 | 将区间电力与生产记录核对，并扣除有记录的非生产负荷。 | kWh 原始；MJ 报告 | 每批或计量生产期 | 代表性生产期间 | 每个复制和包装场址 | 汇总批次归属 kWh，再按合格包装产品质量归一化 | 电表记录；批次日志；停机及排除记录 |
-| `cp_media_mass` | `media_replication_packaging` | `unrecorded_optical_media; unrecorded_magnetic_media` | 领用、退回和秤量记录 | 路线；供应商物项；批号；领用件数；退回件数；单件平均质量；领用质量；不合格质量 | 将仓库领退记录与秤量记录核对；只纳入一个声明介质路线。 | kg | 每批 | 代表性生产期间 | 每个复制场址 | 领用质量扣除有记录退回量；不合格品单独保留 | 校准秤记录；库存核对；路线声明 |
-| `cp_case_mass` | `media_replication_packaging` | `rigid_polypropylene_media_case` | 领用和秤量记录 | 盒规格；领用件数；退回件数；单盒平均质量；不合格件数 | 测量代表性样本，并将件数与领用质量核对。 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 净领用件数 × 实测平均质量；不合格盒废物单独保留 | 样本记录；秤校准；库存核对 |
-| `cp_paper_box_mass` | `media_replication_packaging` | `paper_box` | 领用和秤量记录 | 纸盒规格；领用件数；退回件数；单盒平均质量；不合格件数 | 测量代表性样本，并将件数与领用质量核对。 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 净领用件数 × 实测平均质量；纸质不合格品单独保留 | 样本记录；秤校准；库存核对 |
-| `cp_paper_insert_mass` | `media_replication_packaging` | `packaging_paper_insert` | 领用和秤量记录 | 内页规格；页数；领用件数；退回件数；内页平均质量 | 测量每个包装所含完整内页并核对件数。 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 净领用件数 × 实测内页平均质量；纸质不合格品单独保留 | 样本记录；秤校准；库存核对 |
-| `cp_reject_mass` | `media_replication_packaging` | `rejected_optical_media; rejected_magnetic_media; polypropylene_case_waste; paper_packaging_waste` | 秤量、不合格品和废物转移记录 | 材料身份；路线；批次 id；毛重；皮重；净重；去向；转移日期 | 按原子材料分开，扣除皮重，并将不合格品日志与废物转移记录核对。 | kg | 每批及每次转移 | 代表性生产期间 | 每个复制和包装场址 | 按 row_id 和去向汇总净质量；不得合并材料身份 | 校准秤记录；不合格品日志；废物转移文件 |
+| `cp_replication_electricity` | `media_replication_packaging` | `replication_packaging_electricity` | 电表和生产批次记录 | 起止读数；kWh；批次 id；运行时间；排除负荷；合格质量 | 将区间电力与生产记录核对，并扣除有记录的非生产负荷。汇总批次归属 kWh，再按合格包装产品质量归一化 | kWh 原始；MJ 报告 | 每批或计量生产期 | 代表性生产期间 | 每个复制和包装场址 | 每 1 kg 参考流 | 电表记录；批次日志；停机及排除记录 |
+| `cp_media_mass` | `media_replication_packaging` | `unrecorded_optical_media; unrecorded_magnetic_media` | 领用、退回和秤量记录 | 路线；供应商物项；批号；领用件数；退回件数；单件平均质量；领用质量；不合格质量 | 将仓库领退记录与秤量记录核对；只纳入一个声明介质路线。领用质量扣除有记录退回量；不合格品单独保留 | kg | 每批 | 代表性生产期间 | 每个复制场址 | 每 1 kg 参考流 | 校准秤记录；库存核对；路线声明 |
+| `cp_case_mass` | `media_replication_packaging` | `rigid_polypropylene_media_case` | 领用和秤量记录 | 盒规格；领用件数；退回件数；单盒平均质量；不合格件数 | 测量代表性样本，并将件数与领用质量核对。净领用件数 × 实测平均质量；不合格盒废物单独保留 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 每 1 kg 参考流 | 样本记录；秤校准；库存核对 |
+| `cp_paper_box_mass` | `media_replication_packaging` | `paper_box` | 领用和秤量记录 | 纸盒规格；领用件数；退回件数；单盒平均质量；不合格件数 | 测量代表性样本，并将件数与领用质量核对。净领用件数 × 实测平均质量；纸质不合格品单独保留 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 每 1 kg 参考流 | 样本记录；秤校准；库存核对 |
+| `cp_paper_insert_mass` | `media_replication_packaging` | `packaging_paper_insert` | 领用和秤量记录 | 内页规格；页数；领用件数；退回件数；内页平均质量 | 测量每个包装所含完整内页并核对件数。净领用件数 × 实测内页平均质量；纸质不合格品单独保留 | kg | 适用时每个包装批次 | 代表性生产期间 | 每个包装场址 | 每 1 kg 参考流 | 样本记录；秤校准；库存核对 |
+| `cp_reject_mass` | `media_replication_packaging` | `rejected_optical_media; rejected_magnetic_media; polypropylene_case_waste; paper_packaging_waste` | 秤量、不合格品和废物转移记录 | 材料身份；路线；批次 id；毛重；皮重；净重；去向；转移日期 | 按原子材料分开，扣除皮重，并将不合格品日志与废物转移记录核对。按 row_id 和去向汇总净质量；不得合并材料身份 | kg | 每批及每次转移 | 代表性生产期间 | 每个复制和包装场址 | 每 1 kg 参考流 | 校准秤记录；不合格品日志；废物转移文件 |
 
 ### 计算规则
 

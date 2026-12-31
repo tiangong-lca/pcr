@@ -102,7 +102,7 @@ Record the net mass of optical glass blanks entering in-house optical-element fa
 - Amount rule: Measured received mass minus documented returns and unused carry-over attributable to the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -117,7 +117,7 @@ Record only electrical energy used by in-house grinding, polishing, cleaning, co
 - Amount rule: Submetered electricity or allocated equipment electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -132,7 +132,7 @@ Record process water entering in-house grinding, polishing, and cleaning; coolin
 - Amount rule: Metered or batch-recorded net process-water input, excluding recirculated volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -147,7 +147,7 @@ Record cerium oxide consumed as polishing material when used by the declared rou
 - Amount rule: Inventory withdrawal plus opening stock minus closing stock, corrected for returned unused material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -170,7 +170,7 @@ Create a model- and route-specific foreground intermediate flow for finished opt
 - Amount rule: Measured accepted mass transferred to instrument assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -187,7 +187,7 @@ Record collected spent polishing media leaving the process for treatment or reco
 - Amount rule: Measured dispatched waste mass, net of container tare
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -202,7 +202,7 @@ Record the mixed aqueous waste stream from grinding, polishing, and cleaning onl
 - Amount rule: Metered discharge mass or measured volume converted with documented density, net of separately recorded recovered water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optical_element_fabrication`
@@ -225,7 +225,7 @@ Record aluminium alloy stock entering in-house machining of housings, barrels, s
 - Amount rule: Measured issued mass minus documented reusable remnants returned to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_component_fabrication`
@@ -240,7 +240,7 @@ Record electrical energy used by in-house machining and associated process equip
 - Amount rule: Submetered electricity or allocated equipment electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_component_fabrication`
@@ -263,7 +263,7 @@ Create a model-specific foreground intermediate flow for accepted machined housi
 - Amount rule: Measured accepted mass transferred to instrument assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_component_fabrication`
@@ -280,7 +280,7 @@ Record aluminium scrap leaving the foreground for recycling or waste treatment, 
 - Amount rule: Measured dispatched scrap mass, net of tare and internally reused chips or remnants
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_optomechanical_component_fabrication`
@@ -303,7 +303,7 @@ Record a purchased populated printed circuit board assembly only for powered or 
 - Amount rule: Measured accepted mass issued to the reporting model, net of returned defective assemblies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronics_integration`
@@ -318,7 +318,7 @@ Record electrical energy used for in-house electronics integration and functiona
 - Amount rule: Submetered electricity or allocated workstation electricity under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronics_integration`
@@ -341,7 +341,7 @@ Create a configuration-specific foreground intermediate flow for the accepted el
 - Amount rule: Measured accepted mass transferred to instrument assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electronics_integration`
@@ -366,7 +366,7 @@ Record the internal transfer from `r05_finished_optical_element` when optical el
 - Amount rule: Equal to the accepted internal transfer from `r05_finished_optical_element`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -381,7 +381,7 @@ Record the internal transfer from `r10_optomechanical_component` when optomechan
 - Amount rule: Equal to the accepted internal transfer from `r10_optomechanical_component`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -396,7 +396,7 @@ For powered or digital models integrated in-house, record the internal transfer 
 - Amount rule: Equal to the accepted internal transfer from `r14_electronics_subassembly` when applicable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -411,7 +411,7 @@ Record UV-curing adhesive consumed in optical or mechanical bonding only when us
 - Amount rule: Dispensed mass from batch records or opening stock plus receipts minus closing stock and documented returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -426,7 +426,7 @@ Record electrical energy used by assembly tools, alignment stations, acceptance 
 - Amount rule: Submetered electricity or equipment power multiplied by logged operating time, with shared use allocated under `allocation_shared_resources`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -449,7 +449,7 @@ Create a model-specific foreground intermediate for the instrument that has pass
 - Amount rule: Measured net mass transferred to final packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_instrument_assembly_alignment_testing`
@@ -474,7 +474,7 @@ Record the internal transfer from `r20_unboxed_instrument`; its quantity must eq
 - Amount rule: Equal to the transfer from `r20_unboxed_instrument`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -489,7 +489,7 @@ Record the net mass of corrugated board boxes included in the declared shipment 
 - Amount rule: Packaging bill-of-material mass or measured box mass multiplied by units used, net of reused boxes
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -504,7 +504,7 @@ Record polyethylene foam cushioning inserts only when included in the declared s
 - Amount rule: Packaging bill-of-material mass or measured insert mass multiplied by units used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_packaging`
@@ -522,12 +522,14 @@ Record polyethylene foam cushioning inserts only when included in the declared s
 
 Record exactly 1 kg net mass of the declared quality-released instrument; removable shipment packaging is not included in this amount.
 
+Output measurement — Fixed at 1 kg after normalization from measured net finished-instrument mass.
+
 - Selected flow: Binoculars, monoculars and other optical telescopes, other astronomical instruments, except instruments for radio-astronomy, compound optical microscopes `d2f8e7e0-b94f-4ea8-a75d-19f3ef90a8c7`
 - Flow property / unit: Mass / kg
-- Amount rule: Fixed at 1 kg after normalization from measured net finished-instrument mass
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_final_packaging`
@@ -548,15 +550,17 @@ Record exactly 1 kg net mass of the declared quality-released instrument; remova
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_optical_element_fabrication` | `optical_element_fabrication` | all inputs and outputs | meter, stock, transfer, and waste records | timestamps; batch/model; opening/receipts/issues/returns/closing; meter readings; output and waste mass | Reconcile batch and period records for the exact in-house route | kg; MJ | Per batch with monthly reconciliation | Representative continuous 12-month period or justified production campaign | Reporting site and declared equipment | Sum valid records, subtract returns and carry-over, allocate shared resources, then divide by net reference-product kg | Calibration, invoices, stock ledgers, meter logs, transfer tickets, waste manifests |
-| `cp_optomechanical_component_fabrication` | `optomechanical_component_fabrication` | all inputs and outputs | stock issue, meter, transfer, and scrap records | timestamps; alloy grade; issued/returned mass; meter readings; accepted output; scrap mass | Reconcile issued stock, accepted transfers, and dispatched scrap | kg; MJ | Per batch with monthly reconciliation | Representative continuous 12-month period or justified production campaign | Reporting site and declared machines | Sum attributable records and normalize by net reference-product kg | Scale calibration, stock ledger, machine logs, scrap tickets |
-| `cp_electronics_integration` | `electronics_integration` | all inputs and outputs | purchase issue, meter, and transfer records | timestamps; assembly part number; issued/returned mass; meter readings; accepted output | Reconcile accepted purchased boards, workstation energy, and internal transfers | kg; MJ | Per batch | Representative continuous 12-month period or justified production campaign | Reporting site and declared workstations | Sum attributable records and normalize by net reference-product kg | BOM, receiving records, meter or equipment logs, test and transfer records |
-| `cp_instrument_assembly_alignment_testing` | `instrument_assembly_alignment_testing` | all inputs and outputs | transfer, dispensing, meter, and acceptance records | timestamps; model/configuration; transferred masses; adhesive stock or dispensing; energy; accepted and rejected units | Reconcile internal or purchased components, adhesive, energy, and accepted output | kg; MJ | Per production batch | Representative continuous 12-month period or justified production campaign | Reporting assembly and test site | Sum attributable records, apply documented physical allocation, divide by accepted net instrument mass | BOM, batch traveler, dispensing records, meter logs, alignment and acceptance-test records |
-| `cp_final_packaging` | `final_packaging` | product and packaging inputs; reference output | transfer, BOM, scale, and packaging issue records | model/configuration; unboxed mass; packaging component/count/mass; finished net mass | Reconcile unboxed transfer, exact shipment configuration, and net reference output | kg | Per packaging configuration and batch | Same period as assembly records | Reporting packaging site | Sum each atomic packaging component separately; set normalized net reference output to 1 kg | Approved packaging BOM, scale calibration, issue records, finished-goods release |
+| `cp_optical_element_fabrication` | `optical_element_fabrication` | all inputs and outputs | meter, stock, transfer, and waste records | timestamps; batch/model; opening/receipts/issues/returns/closing; meter readings; output and waste mass | Reconcile batch and period records for the exact in-house route. Sum valid records, subtract returns and carry-over, allocate shared resources, then divide by net reference-product kg | kg; MJ | Per batch with monthly reconciliation | Representative continuous 12-month period or justified production campaign | Reporting site and declared equipment | per 1 kg reference flow | Calibration, invoices, stock ledgers, meter logs, transfer tickets, waste manifests |
+| `cp_optomechanical_component_fabrication` | `optomechanical_component_fabrication` | all inputs and outputs | stock issue, meter, transfer, and scrap records | timestamps; alloy grade; issued/returned mass; meter readings; accepted output; scrap mass | Reconcile issued stock, accepted transfers, and dispatched scrap. Sum attributable records and normalize by net reference-product kg | kg; MJ | Per batch with monthly reconciliation | Representative continuous 12-month period or justified production campaign | Reporting site and declared machines | per 1 kg reference flow | Scale calibration, stock ledger, machine logs, scrap tickets |
+| `cp_electronics_integration` | `electronics_integration` | all inputs and outputs | purchase issue, meter, and transfer records | timestamps; assembly part number; issued/returned mass; meter readings; accepted output | Reconcile accepted purchased boards, workstation energy, and internal transfers. Sum attributable records and normalize by net reference-product kg | kg; MJ | Per batch | Representative continuous 12-month period or justified production campaign | Reporting site and declared workstations | per 1 kg reference flow | BOM, receiving records, meter or equipment logs, test and transfer records |
+| `cp_instrument_assembly_alignment_testing` | `instrument_assembly_alignment_testing` | all inputs and outputs | transfer, dispensing, meter, and acceptance records | timestamps; model/configuration; transferred masses; adhesive stock or dispensing; energy; accepted and rejected units | Reconcile internal or purchased components, adhesive, energy, and accepted output. Sum attributable records, apply documented physical allocation, divide by accepted net instrument mass | kg; MJ | Per production batch | Representative continuous 12-month period or justified production campaign | Reporting assembly and test site | per 1 kg reference flow | BOM, batch traveler, dispensing records, meter logs, alignment and acceptance-test records |
+| `cp_final_packaging` | `final_packaging` | product and packaging inputs; reference output | transfer, BOM, scale, and packaging issue records | model/configuration; unboxed mass; packaging component/count/mass; finished net mass | Reconcile unboxed transfer, exact shipment configuration, and net reference output. Sum each atomic packaging component separately; set normalized net reference output to 1 kg | kg | Per packaging configuration and batch | Same period as assembly records | Reporting packaging site | per 1 kg reference flow | Approved packaging BOM, scale calibration, issue records, finished-goods release |
 
 ### Calculation Rules
 

@@ -102,7 +102,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测接收质量减去报告期可归属的退料和未使用结转量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -117,7 +117,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -132,7 +132,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或批次记录的工艺水净投入，不含循环量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -147,7 +147,7 @@ sync_with: pcr.en-US.md
 - 数量规则：领料量或期初库存加领入量减期末库存，并扣除退回的未使用材料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -170,7 +170,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入仪器装配的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -187,7 +187,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运废物质量，扣除容器皮重
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -202,7 +202,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量排放质量，或以有据可查的密度将实测体积换算为质量，并扣除单独记录的回收水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optical_element_fabrication`
@@ -225,7 +225,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测发料质量减去退回库存的可重复使用余料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_component_fabrication`
@@ -240,7 +240,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的设备用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_component_fabrication`
@@ -263,7 +263,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入仪器装配的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_component_fabrication`
@@ -280,7 +280,7 @@ sync_with: pcr.en-US.md
 - 数量规则：实测外运废料质量，扣除皮重以及内部再用切屑或余料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_optomechanical_component_fabrication`
@@ -303,7 +303,7 @@ sync_with: pcr.en-US.md
 - 数量规则：发放至报告型号的实测合格质量，扣除退回的不合格总成
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronics_integration`
@@ -318,7 +318,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或依据 `allocation_shared_resources` 分配的工作站用电
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronics_integration`
@@ -341,7 +341,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入仪器装配的实测合格质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_electronics_integration`
@@ -366,7 +366,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于来自 `r05_finished_optical_element` 的合格内部转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -381,7 +381,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于来自 `r10_optomechanical_component` 的合格内部转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -396,7 +396,7 @@ sync_with: pcr.en-US.md
 - 数量规则：适用时等于来自 `r14_electronics_subassembly` 的合格内部转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -411,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：批次记录的施胶质量，或期初库存加领入量减期末库存及有据可查的退料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -426,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：分表计量电力，或设备功率乘以记录的运行时间；共享用电依据 `allocation_shared_resources` 分配
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -449,7 +449,7 @@ sync_with: pcr.en-US.md
 - 数量规则：转入最终包装的实测净质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_instrument_assembly_alignment_testing`
@@ -474,7 +474,7 @@ sync_with: pcr.en-US.md
 - 数量规则：等于来自 `r20_unboxed_instrument` 的转移量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging`
@@ -489,7 +489,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装物料清单质量，或实测纸箱质量乘以使用数量，并扣除重复使用纸箱
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging`
@@ -504,7 +504,7 @@ sync_with: pcr.en-US.md
 - 数量规则：包装物料清单质量，或实测衬垫质量乘以使用数量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_final_packaging`
@@ -522,12 +522,14 @@ sync_with: pcr.en-US.md
 
 记录已声明且通过质量放行的仪器净质量恰好 1 kg；该数量不含可拆卸运输包装。
 
+产出计量　根据实测成品仪器净质量归一化后固定为 1 kg。
+
 - 选定流：双筒、单筒及其他光学望远镜，其他天文学仪器，射电天文用仪器除外，复式光学显微镜 `d2f8e7e0-b94f-4ea8-a75d-19f3ef90a8c7`
 - 流属性/单位：Mass / kg
-- 数量规则：根据实测成品仪器净质量归一化后固定为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 净参考产品
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：方法公式（`method_formula`）
 - 采集协议：`cp_final_packaging`
@@ -548,15 +550,17 @@ sync_with: pcr.en-US.md
 
 ## 8. 前景数据采集、计算与质量规则
 
+按 1 kg 申报时，归属总量除以同期对应的合格产量（kg）。已按此基准计量的交换量不再折算。
+
 ### 数据采集协议
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_optical_element_fabrication` | `optical_element_fabrication` | 全部投入和输出 | 仪表、库存、转移和废物记录 | 时间戳；批次/型号；期初/收料/发料/退料/期末；仪表读数；产出和废物质量 | 对准确的厂内路线核对批次和期间记录 | kg; MJ | 按批次记录并每月核对 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明设备 | 汇总有效记录，扣除退料和结转，分配共享资源，再除以净参考产品 kg | 校准、发票、库存台账、仪表日志、转移单、废物联单 |
-| `cp_optomechanical_component_fabrication` | `optomechanical_component_fabrication` | 全部投入和输出 | 库存发料、仪表、转移和废料记录 | 时间戳；合金牌号；发料/退料质量；仪表读数；合格产出；废料质量 | 核对发料、合格转移和外运废料 | kg; MJ | 按批次记录并每月核对 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明机床 | 汇总可归属记录并按净参考产品 kg 归一化 | 秤具校准、库存台账、机床日志、废料单据 |
-| `cp_electronics_integration` | `electronics_integration` | 全部投入和输出 | 采购发料、仪表和转移记录 | 时间戳；总成料号；发放/退回质量；仪表读数；合格产出 | 核对合格外购电路板、工作站用电和内部转移 | kg; MJ | 按批次 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明工作站 | 汇总可归属记录并按净参考产品 kg 归一化 | BOM、收料记录、仪表或设备日志、测试和转移记录 |
-| `cp_instrument_assembly_alignment_testing` | `instrument_assembly_alignment_testing` | 全部投入和输出 | 转移、施胶、仪表和验收记录 | 时间戳；型号/配置；转移质量；胶粘剂库存或施胶量；能源；合格和不合格数量 | 核对内部或外购组件、胶粘剂、能源和合格产出 | kg; MJ | 按生产批次 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告装配和测试场址 | 汇总可归属记录，采用有据可查的物理分配，再除以合格仪器净质量 | BOM、批次流程卡、施胶记录、仪表日志、校准和验收测试记录 |
-| `cp_final_packaging` | `final_packaging` | 产品和包装投入；参考输出 | 转移、BOM、秤量和包装发料记录 | 型号/配置；未装箱质量；包装组件/数量/质量；成品净质量 | 核对未装箱转移、准确运输配置和净参考输出 | kg | 按包装配置和批次 | 与装配记录相同期间 | 报告包装场址 | 分别汇总每种原子包装组件；将归一化净参考输出设为 1 kg | 批准的包装 BOM、秤具校准、发料记录、成品放行记录 |
+| `cp_optical_element_fabrication` | `optical_element_fabrication` | 全部投入和输出 | 仪表、库存、转移和废物记录 | 时间戳；批次/型号；期初/收料/发料/退料/期末；仪表读数；产出和废物质量 | 对准确的厂内路线核对批次和期间记录。汇总有效记录，扣除退料和结转，分配共享资源，再除以净参考产品 kg | kg; MJ | 按批次记录并每月核对 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明设备 | 每 1 kg 参考流 | 校准、发票、库存台账、仪表日志、转移单、废物联单 |
+| `cp_optomechanical_component_fabrication` | `optomechanical_component_fabrication` | 全部投入和输出 | 库存发料、仪表、转移和废料记录 | 时间戳；合金牌号；发料/退料质量；仪表读数；合格产出；废料质量 | 核对发料、合格转移和外运废料。汇总可归属记录并按净参考产品 kg 归一化 | kg; MJ | 按批次记录并每月核对 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明机床 | 每 1 kg 参考流 | 秤具校准、库存台账、机床日志、废料单据 |
+| `cp_electronics_integration` | `electronics_integration` | 全部投入和输出 | 采购发料、仪表和转移记录 | 时间戳；总成料号；发放/退回质量；仪表读数；合格产出 | 核对合格外购电路板、工作站用电和内部转移。汇总可归属记录并按净参考产品 kg 归一化 | kg; MJ | 按批次 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告场址及已声明工作站 | 每 1 kg 参考流 | BOM、收料记录、仪表或设备日志、测试和转移记录 |
+| `cp_instrument_assembly_alignment_testing` | `instrument_assembly_alignment_testing` | 全部投入和输出 | 转移、施胶、仪表和验收记录 | 时间戳；型号/配置；转移质量；胶粘剂库存或施胶量；能源；合格和不合格数量 | 核对内部或外购组件、胶粘剂、能源和合格产出。汇总可归属记录，采用有据可查的物理分配，再除以合格仪器净质量 | kg; MJ | 按生产批次 | 有代表性的连续 12 个月或有理据的生产活动期 | 报告装配和测试场址 | 每 1 kg 参考流 | BOM、批次流程卡、施胶记录、仪表日志、校准和验收测试记录 |
+| `cp_final_packaging` | `final_packaging` | 产品和包装投入；参考输出 | 转移、BOM、秤量和包装发料记录 | 型号/配置；未装箱质量；包装组件/数量/质量；成品净质量 | 核对未装箱转移、准确运输配置和净参考输出。分别汇总每种原子包装组件；将归一化净参考输出设为 1 kg | kg | 按包装配置和批次 | 与装配记录相同期间 | 报告包装场址 | 每 1 kg 参考流 | 批准的包装 BOM、秤具校准、发料记录、成品放行记录 |
 
 ### 计算规则
 

@@ -33,11 +33,11 @@ It excludes reel-fed presses, larger industrial sheet-fed offset presses, flexog
 | How much | One complete machine |
 | How well | Passes the manufacturer's documented acceptance test and is designed for unfolded sheets with one side not exceeding 22 cm and the other side not exceeding 36 cm |
 | How long or cycle | One delivery at the factory gate; operational service life is outside this cradle-to-gate PCR |
-| reference_flow_link | Actual net machinery mass, in kg, required to provide one conforming complete machine |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured net mass in kg of one conforming complete machine |
+| Reference amount | M |
 | Reference product flow | Office type sheet-fed offset printing machinery `b52484dd-3fcc-4fac-b7ea-d28c0019b431` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ It excludes reel-fed presses, larger industrial sheet-fed offset presses, flexog
 | Required qualifiers | manufacturer and model; maximum unfolded sheet dimensions; number of colours or printing units; feed and delivery configuration; rated voltage and frequency; test status; net machinery mass; packaging mass; manufacturing site and geography; technology year |
 
 When constructing a foreground data package, all required qualifiers must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent field. Missing qualifiers make the reference flow incomplete.
+
+Product and gate — Actual net machinery mass, in kg, required to provide one conforming complete machine
+
+Quantity basis — Measured net mass in kg of one conforming complete machine
 
 ## 4. Measurement and Unit Rules
 
@@ -54,6 +58,7 @@ When constructing a foreground data package, all required qualifiers must be dec
 | `input_output_mass` | Material, component, consumable, packaging, and waste rows | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Record mass crossing the foreground boundary; convert item counts or purchasing units only with documented item mass and reconciliation to the same production lot. |
 | `electricity_energy` | Electricity input | Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` | MJ | Preserve meter readings and convert kWh to MJ using 1 kWh = 3.6 MJ; retain the original meter unit and conversion record. |
 | `packaging_separation` | Reference machine and packaging inputs | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Report each packaging component separately and do not include its mass in the reference machine's net mass. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -99,7 +104,7 @@ Record one purchased mechanical subassembly incorporating the frame, sheet-feed 
 - Amount rule: measured mass incorporated in one conforming machine, net of reusable transport fixtures
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_input_mass_records`
@@ -114,7 +119,7 @@ Record the complete electronic control unit incorporated in the machine; rated v
 - Amount rule: measured mass incorporated in one conforming machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_input_mass_records`
@@ -129,7 +134,7 @@ Record electrical energy used by final assembly, testing, inspection, and packin
 - Amount rule: sub-metered energy or allocated site-meter energy attributable to one conforming machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_records`
@@ -144,7 +149,7 @@ Record fresh lubricating oil filled into the machine or consumed during assembly
 - Amount rule: issued mass minus returned uncontaminated mass for one conforming machine
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumable_issue_return`
@@ -159,7 +164,7 @@ Record planographic printing ink issued to the acceptance test. Colour and formu
 - Amount rule: issued mass minus uncontaminated returned mass for one conforming machine
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumable_issue_return`
@@ -174,7 +179,7 @@ Record dry uncoated woodfree paper sheets fed during the acceptance test; declar
 - Amount rule: measured mass of sheets fed during acceptance testing for one conforming machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_test_paper_records`
@@ -189,7 +194,7 @@ Record corrugated-board boxes installed in the saleable shipping package. If no 
 - Amount rule: measured mass installed in the shipping package for one conforming machine
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one packaged conforming machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_records`
@@ -204,7 +209,7 @@ Record one solid-wood pallet when the released machine is shipped on that packag
 - Amount rule: measured mass installed in the shipping package for one conforming machine; zero only when package records prove no pallet was used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one packaged conforming machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_records`
@@ -219,7 +224,7 @@ Record polyethylene stretch film installed around the machine package; declare p
 - Amount rule: measured mass installed in the shipping package for one conforming machine; zero only when package records prove no film was used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one packaged conforming machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_mass_records`
@@ -237,12 +242,14 @@ Record polyethylene stretch film installed around the machine package; declare p
 
 Record the tested, saleable machine released at the factory gate. The flow quantity is the machine's net mass; packaging remains in separate input rows.
 
+Output measurement — measured net mass of one conforming complete machine.
+
 - Selected flow: Office type sheet-fed offset printing machinery `b52484dd-3fcc-4fac-b7ea-d28c0019b431`
 - Flow property / unit: Mass / kg
-- Amount rule: measured net mass of one conforming complete machine
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_reference_product_mass`
@@ -259,7 +266,7 @@ Record discarded paper sheets leaving the test process as waste. Declare contami
 - Amount rule: measured wet-free mass of discarded test paper leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -274,7 +281,7 @@ Record unusable residual test ink leaving the process as waste. Declare composit
 - Amount rule: measured mass of waste ink leaving the process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one conforming complete machine
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -297,13 +304,14 @@ Record unusable residual test ink leaving the process as waste. Declare composit
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_input_mass_records` | final_assembly_test_pack | mechanical subassembly and electronic control unit | receiving, bill-of-material, and issue record | supplier item id; lot id; units issued; measured item mass; returns; conforming machine count | Reconcile receiving and production-issue records to product bills of material; verify representative item masses by calibrated scale | kg | each production lot | At least one representative production year or the declared shorter production period | All final manufacturing lines in the declared dataset site scope | Sum net issued mass and divide only by conforming machines from the same reconciled lot | Supplier specification; bill of material; scale calibration; lot reconciliation |
-| `cp_electricity_records` | final_assembly_test_pack | purchased electricity | electricity meter and production-time record | meter start; meter end; kWh; line status; machine model; conforming units; downtime | Prefer sub-metering; otherwise allocate site-meter electricity with a documented physical driver and subtract only separately metered excluded loads | kWh and MJ | each production shift or lot | At least one representative production year or the declared shorter production period | Assembly, test, inspection, and packing loads in scope | Convert net kWh to MJ and divide reconciled energy by conforming machines | Meter id; calibration or utility check; timestamp coverage; allocation record |
-| `cp_consumable_issue_return` | final_assembly_test_pack | lubricating oil and planographic printing ink | stores issue, return, and residual record | material id; formulation or grade; issued mass; clean return mass; waste mass; lot id; machine count | Weigh or use traceable inventory issue and return records for the same production lot | kg | each production lot | At least one representative production year or the declared shorter production period | All in-scope assembly and test stations | Net consumption equals issued mass minus uncontaminated returned mass; reconcile retained product and waste destinations | Calibrated scale or inventory system; material specification; issue-return reconciliation |
-| `cp_test_paper_records` | final_assembly_test_pack | uncoated woodfree test paper | test sheet issue and count record | paper id; sheet length; sheet width; grammage; sheet count; issued mass; returned mass; waste mass; machine id | Weigh sheets or calculate mass from verified dimensions, grammage, and count; reconcile to waste and retained samples | kg | each acceptance test | All tests represented by the dataset | All in-scope functional-test stations | Sum paper fed per conforming machine and reconcile outputs | Paper specification; scale calibration or grammage certificate; test log; mass reconciliation |
-| `cp_packaging_mass_records` | final_assembly_test_pack | corrugated-board box, solid-wood pallet, and polyethylene stretch film | packaging bill, issue, and measured-mass record | component id; material; units; unit mass; reuse status; package design revision; machine id | Record each packaging component separately from the approved package bill and verify unit mass by calibrated scale | kg | each package design revision and production lot | Package designs used during the declared production period | All packaging stations in scope | Sum installed mass of each atomic packaging component per packaged conforming machine | Package specification; supplier record; scale calibration; design revision |
-| `cp_waste_mass_records` | final_assembly_test_pack | waste paper and waste ink | waste container and transfer record | waste id; gross mass; tare; net mass; contamination; hazard code; destination; lot id | Weigh each waste stream separately and reconcile shared containers to the covered production lot | kg | each waste transfer, reconciled by lot or month | Same period as represented production | All in-scope assembly, test, and packing areas | Sum net mass by atomic waste stream and divide by conforming machines using the declared physical driver | Scale calibration; transfer note; treatment acceptance; reconciliation |
+| `cp_input_mass_records` | final_assembly_test_pack | mechanical subassembly and electronic control unit | receiving, bill-of-material, and issue record | supplier item id; lot id; units issued; measured item mass; returns; conforming machine count | Reconcile receiving and production-issue records to product bills of material; verify representative item masses by calibrated scale. Sum net issued mass and divide only by conforming machines from the same reconciled lot | kg | each production lot | At least one representative production year or the declared shorter production period | All final manufacturing lines in the declared dataset site scope | per reference flow | Supplier specification; bill of material; scale calibration; lot reconciliation |
+| `cp_electricity_records` | final_assembly_test_pack | purchased electricity | electricity meter and production-time record | meter start; meter end; kWh; line status; machine model; conforming units; downtime | Prefer sub-metering; otherwise allocate site-meter electricity with a documented physical driver and subtract only separately metered excluded loads. Convert net kWh to MJ and divide reconciled energy by conforming machines | kWh and MJ | each production shift or lot | At least one representative production year or the declared shorter production period | Assembly, test, inspection, and packing loads in scope | per reference flow | Meter id; calibration or utility check; timestamp coverage; allocation record |
+| `cp_consumable_issue_return` | final_assembly_test_pack | lubricating oil and planographic printing ink | stores issue, return, and residual record | material id; formulation or grade; issued mass; clean return mass; waste mass; lot id; machine count | Weigh or use traceable inventory issue and return records for the same production lot. Net consumption equals issued mass minus uncontaminated returned mass; reconcile retained product and waste destinations | kg | each production lot | At least one representative production year or the declared shorter production period | All in-scope assembly and test stations | per reference flow | Calibrated scale or inventory system; material specification; issue-return reconciliation |
+| `cp_test_paper_records` | final_assembly_test_pack | uncoated woodfree test paper | test sheet issue and count record | paper id; sheet length; sheet width; grammage; sheet count; issued mass; returned mass; waste mass; machine id | Weigh sheets or calculate mass from verified dimensions, grammage, and count; reconcile to waste and retained samples. Sum paper fed per conforming machine and reconcile outputs | kg | each acceptance test | All tests represented by the dataset | All in-scope functional-test stations | per reference flow | Paper specification; scale calibration or grammage certificate; test log; mass reconciliation |
+| `cp_packaging_mass_records` | final_assembly_test_pack | corrugated-board box, solid-wood pallet, and polyethylene stretch film | packaging bill, issue, and measured-mass record | component id; material; units; unit mass; reuse status; package design revision; machine id | Record each packaging component separately from the approved package bill and verify unit mass by calibrated scale. Sum installed mass of each atomic packaging component per packaged conforming machine | kg | each package design revision and production lot | Package designs used during the declared production period | All packaging stations in scope | per reference flow | Package specification; supplier record; scale calibration; design revision |
+| `cp_waste_mass_records` | final_assembly_test_pack | waste paper and waste ink | waste container and transfer record | waste id; gross mass; tare; net mass; contamination; hazard code; destination; lot id | Weigh each waste stream separately and reconcile shared containers to the covered production lot. Sum net mass by atomic waste stream and divide by conforming machines using the declared physical driver | kg | each waste transfer, reconciled by lot or month | Same period as represented production | All in-scope assembly, test, and packing areas | per reference flow | Scale calibration; transfer note; treatment acceptance; reconciliation |
 | `cp_reference_product_mass` | final_assembly_test_pack | conforming complete machine | final inspection and net-mass record | serial number; model; configuration; net mass; packaging mass; acceptance status; release date | Weigh the complete machine before shipping packaging or use an audited configuration mass balance | kg | each configuration and whenever the bill of material changes | Configurations produced during the declared period | All final release stations in scope | Use the measured or audited net mass of each represented conforming configuration | Scale calibration; signed inspection record; bill-of-material revision; packaging exclusion check |
+| `cp_accepted_unit_mass` | `final_assembly_test_pack` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or an audited mass balance for the accepted configuration. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -313,6 +321,7 @@ Record unusable residual test ink leaving the process as waste. Declare composit
 | `calc_consumable_net` | lubricating_oil; planographic_printing_ink | net_consumed_mass = issued_mass - uncontaminated_returned_mass | issued mass; uncontaminated returned mass; conforming machine count | kg consumed per conforming complete machine |  |
 | `calc_test_paper_mass` | uncoated_woodfree_paper | when direct weighing is unavailable, paper_mass_kg = sheet_count × length_m × width_m × grammage_g_per_m2 / 1000 | sheet count; length; width; grammage | kg paper fed per conforming complete machine |  |
 | `calc_waste_net_mass` | waste_paper; waste_ink | net_waste_mass = gross_container_mass - tare_mass | gross mass; tare; stream identity; conforming machine count | kg waste per conforming complete machine |  |
+| `calc_accepted_unit` | Declared functional unit | Determine M from the records allowed in Section 4 for the accepted configuration specified in Section 3. Match the scope of components and exclusions to that same unit. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

@@ -35,11 +35,11 @@ The dataset shall declare one product form and one route. A decaffeination route
 | How much | 1 kg net coffee product, excluding packaging mass |
 | How well | Conforming to the declared product form, roast specification, caffeine claim, moisture basis, particle-size specification when ground, and release-quality specification |
 | How long or cycle | One manufacturing reporting period, normalized to 1 kg of conforming net product output |
-| reference_flow_link | `unresolved_reference_product_flow` |
+| reference_flow_link | `output_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net coffee product at the manufacturing gate |
+| Reference amount | 1 |
 | Reference product flow | Coffee, decaffeinated or roasted |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The dataset shall declare one product form and one route. A decaffeination route
 | Required qualifiers | product form; decaffeination status; decaffeination route when applicable; roast specification when applicable; species, blend, and origin declaration; moisture basis; ground particle-size specification when applicable; caffeine test method or claim basis; packaging configuration; site, geography, technology, and reporting period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — `unresolved_reference_product_flow`
+
+Quantity basis — 1 kg net coffee product at the manufacturing gate
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +112,7 @@ Record the weighed green coffee crossing the site boundary, adjusted only by the
 - Amount rule: Net received green-coffee mass attributable to the reporting product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_green_coffee_records`
@@ -123,7 +127,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for receiving, cleaning, sorting, conveying, and blending
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_green_coffee_records`
@@ -146,7 +150,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Calculate from accepted incoming mass, separated wastes, dust losses, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_green_coffee_records`
@@ -163,7 +167,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed foreign matter sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_green_coffee_records`
@@ -178,7 +182,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed rejected beans sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_green_coffee_records`
@@ -193,7 +197,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed dust captured by collection equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_green_coffee_records`
@@ -210,7 +214,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured or mass-balance-calculated uncaptured preparation dust emitted to air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -231,7 +235,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded prepared coffee charged to the selected decaffeination route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -246,7 +250,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered make-up and extraction water; applicable only to actual wetting, steaming, water-extraction, washing, or redrying operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -261,7 +265,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered purchased or transferred steam used for moistening, stripping, or redrying; exclude steam generated from fuel already allocated to this process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -276,7 +280,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for the selected route, recovery equipment, pumps, and redrying
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -291,7 +295,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered purchased heat used by decaffeination and redrying; applicable only when heat crosses the site boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -306,7 +310,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered natural gas combusted on site for decaffeination heat or steam, on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -321,7 +325,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered liquefied petroleum gas combusted on site for decaffeination heat or steam, on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_material_energy_records`
@@ -336,7 +340,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net make-up carbon dioxide charged after recovered carbon dioxide is subtracted; applicable only to the declared carbon-dioxide route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_route_agent_records`
@@ -351,7 +355,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net make-up ethyl acetate charged after recovered inventory is subtracted; applicable only to the declared ethyl-acetate route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_route_agent_records`
@@ -366,7 +370,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net make-up dichloromethane charged after recovered inventory is subtracted; applicable only to the declared dichloromethane route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_route_agent_records`
@@ -381,7 +385,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net activated carbon charged to caffeine adsorption; applicable only when used in the declared water route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_route_agent_records`
@@ -396,7 +400,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net make-up coffee oil charged after recovery; applicable only to the declared coffee-oil route
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_route_agent_records`
@@ -419,7 +423,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Calculate conforming redried product from route mass balance and measured moisture
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_output_records`
@@ -434,7 +438,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed recovered caffeine leaving as a separately managed product; otherwise record it in the applicable waste or wastewater row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -451,7 +455,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed spent carbon sent to the declared recovery or treatment route; water-route only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -466,7 +470,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed ethyl-acetate residue or off-specification solvent sent to recovery or treatment; ethyl-acetate route only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -481,7 +485,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed dichloromethane residue or off-specification solvent sent to recovery or treatment; dichloromethane route only
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -496,7 +500,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered wastewater transferred to on-site or off-site treatment; record water-route and solvent-route streams separately in source records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -511,7 +515,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed wet sludge with dry-matter content and treatment route declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_decaf_output_records`
@@ -528,7 +532,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Carbon-dioxide route inventory loss not assigned to recovered stock, product, or waste
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_emission_records`
@@ -543,7 +547,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Ethyl-acetate route solvent loss to air from validated solvent balance and emission measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_emission_records`
@@ -558,7 +562,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Dichloromethane-route solvent loss to air from validated solvent balance and emission measurement
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_decaf_emission_records`
@@ -579,7 +583,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded prepared non-decaffeinated green coffee charged to the roaster; not applicable to a decaffeinated roast lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_records`
@@ -594,7 +598,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded decaffeinated green coffee charged to the roaster; not applicable to a regular roast lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_records`
@@ -609,7 +613,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for roaster drives, fans, cyclones, controls, cooling, and emission control
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_energy_records`
@@ -624,7 +628,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered water sprayed for quenching; applicable only when the declared roaster uses water quenching
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_energy_records`
@@ -639,7 +643,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered purchased heat delivered to roasting; applicable only when heat crosses the site boundary
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_energy_records`
@@ -654,7 +658,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered natural gas combusted by the roaster or dedicated thermal oxidizer, on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_energy_records`
@@ -669,7 +673,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered liquefied petroleum gas combusted by the roaster or dedicated thermal oxidizer, on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_energy_records`
@@ -692,7 +696,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Calculate conforming cooled-bean mass from weighed output, rejects, silverskin, dust, moisture loss, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_output_records`
@@ -709,7 +713,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed silverskin separated by cyclone or other collection equipment, with treatment route declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_output_records`
@@ -724,7 +728,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed off-specification roasted beans sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_roasting_output_records`
@@ -741,7 +745,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured or carbon-balance-calculated carbon dioxide released from coffee during roasting, separate from fuel combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -756,7 +760,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Calculate from each recorded direct fuel input and documented carbon or emission factor; not applicable without on-site fossil-fuel combustion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -771,7 +775,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured stack emission normalized by the corresponding production output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -786,7 +790,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured nitrogen-dioxide stack emission; if a method reports NOx, retain the method and conversion basis rather than relabelling the aggregate as nitrogen dioxide
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -801,7 +805,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured stack emission normalized by the corresponding production output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -816,7 +820,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured uncaptured particulate stack emission normalized by the corresponding production output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_roasting_air_emission_records`
@@ -837,7 +841,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded conforming roasted beans charged to grinding
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -852,7 +856,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for grinders, classifiers, conveyors, and dust collection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -875,7 +879,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Calculate conforming ground-coffee output from weighed charge, rejects, captured dust, emitted dust, and inventory change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_grinding_records`
@@ -892,7 +896,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed coffee dust captured by grinding dust-control equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -907,7 +911,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed off-specification ground coffee sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_grinding_records`
@@ -924,7 +928,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Measured or dust-balance-calculated uncaptured particulate emitted to air
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -945,7 +949,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded conforming product sent to packing; applicable only to decaffeinated green coffee
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -960,7 +964,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded conforming product sent to packing; applicable only to roasted whole-bean coffee
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -975,7 +979,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Recorded conforming product sent to packing; applicable only to ground roasted coffee
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -990,7 +994,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for filling, sealing, gas handling, coding, conveying, and pallet wrapping
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_records`
@@ -1005,7 +1009,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net component mass issued to conforming packs after separately recorded scrap; applicable only when present in the bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1020,7 +1024,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net component mass issued to conforming packs after separately recorded scrap; applicable only when present in the bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1035,7 +1039,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net carton mass issued to conforming packs after separately recorded scrap; applicable only when present in the bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1050,7 +1054,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net valve mass fitted to conforming packs; applicable only when present in the bill of materials
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1065,7 +1069,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net non-returnable pallet mass or allocated loss of a returnable pallet; applicable only when the declared packing configuration uses pallets
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1080,7 +1084,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net stretch-film mass used for conforming shipments; applicable only when present in the packing configuration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1098,12 +1102,14 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 
 Record this single atomic exchange when it crosses the process boundary. Obtain its amount by the rule below and include it only when the declared product, route, and technology conditions apply.
 
+Output measurement — Exactly 1 kg net conforming product; packaging mass is excluded.
+
 - Selected flow: Coffee, decaffeinated or roasted
 - Flow property / unit: Mass / kg
-- Amount rule: Exactly 1 kg net conforming product; packaging mass is excluded
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: Reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol: `cp_packing_records`
@@ -1120,7 +1126,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed low-density and linear low-density polyethylene scrap, retained as separate source records by polymer and treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1135,7 +1141,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed aluminium foil scrap sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1150,7 +1156,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed paperboard scrap sent to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_bom_records`
@@ -1173,7 +1179,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered water used for equipment and floor cleaning, excluding decaffeination and roaster-quench water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1188,7 +1194,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Submetered electricity for pumps, aeration, dewatering, and other on-site effluent equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1203,7 +1209,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net sodium hydroxide used for cleaning; applicable only when documented in the site cleaning recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1218,7 +1224,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Net nitric acid used for cleaning; applicable only when documented in the site cleaning recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1235,7 +1241,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered decaffeination wastewater entering the on-site treatment system; applicable only when treated on site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1258,7 +1264,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered equipment-cleaning wastewater transferred to on-site or off-site treatment, excluding decaffeination wastewater and any separately inventoried direct release
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1273,7 +1279,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Weighed wet sludge with dry-matter content and treatment destination declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1290,7 +1296,7 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 - Amount rule: Metered final effluent discharged directly to receiving water; not applicable when all wastewater is transferred off site
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: Per 1 kg net reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_effluent_records`
@@ -1308,24 +1314,26 @@ Record this single atomic exchange when it crosses the process boundary. Obtain 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_green_coffee_records` | `green_coffee_preparation` | Coffee, electricity, prepared output, foreign matter, rejects, and collected dust | Weighbridge, lot, submeter, and waste records | lot id; supplier; origin; green mass; moisture; electricity; output mass; waste masses; opening and closing stock | Reconcile calibrated scales and meter totals to production lots | kg; kWh | Each lot and monthly reconciliation | Representative consecutive reporting period, normally at least 12 months | All preparation equipment serving the declared product | Sum records, subtract inventory change, and normalize by conforming net output | Calibration, invoices, lot sheets, stock records, and waste tickets |
-| `cp_decaf_material_energy_records` | `decaffeination` | Coffee, water, steam, electricity, purchased heat, and fuels | Batch, meter, invoice, and stock records | route; batch; coffee mass and moisture; water; steam; electricity; heat; each fuel; heating-value basis; operating hours | Read route-specific meters or allocate documented shared meters causally | kg; m3; MJ; kWh | Each batch and monthly reconciliation | Same reporting period as reference output | All foreground decaffeination and redrying equipment | Sum by declared route; subtract inventory change; normalize by net output | Calibrations, invoices, batch sheets, and meter maps |
-| `cp_decaf_route_agent_records` | `decaffeination` | Carbon dioxide, ethyl acetate, dichloromethane, activated carbon, and coffee oil | Purchase, charge, recovery, and inventory records | agent identity; route; purchased; charged; recovered; opening stock; closing stock; waste | Complete an agent-specific inventory balance for the selected route | kg | Each batch and monthly closure | Same reporting period as decaffeination output | Selected route only | Net make-up equals purchases plus opening stock minus closing stock and documented export | Supplier specification, tank or cylinder records, recovery logs, and stock checks |
-| `cp_decaf_output_records` | `decaffeination` | Decaffeinated coffee, caffeine, spent agents, wastewater, and sludge | Scale, laboratory, flowmeter, and waste records | output mass; moisture; caffeine result; recovered caffeine; each spent agent; wastewater; sludge; dry matter; destination | Reconcile output and residue records to each route batch | kg; m3; laboratory unit | Each batch or shipment | Same reporting period as decaffeination inputs | Selected route and its on-site treatment | Sum each atomic output and normalize by conforming net product | Test reports, calibrated scales, flowmeters, and transfer notes |
-| `cp_decaf_emission_records` | `decaffeination` | Route-specific carbon dioxide, ethyl acetate, and dichloromethane releases | Solvent or gas balance and emission test | route; make-up; recovered; product retention; waste; stock change; measured exhaust concentration; flow; time | Close each agent balance and reconcile with stack or workplace exhaust testing | kg; concentration; volume | Each campaign and legally required monitoring frequency | Representative operating states in the reporting period | All release points for selected route | Convert concentration and flow to mass and reconcile to inventory loss | Sampling plan, laboratory accreditation, instrument calibration, and balance closure |
-| `cp_roasting_records` | `roasting_cooling` | Green-coffee charge and roasted output | Batch and scale records | lot; regular or decaf status; green mass and moisture; roasted mass and moisture; roast specification; opening and closing stock | Reconcile calibrated scales by roast lot | kg | Each batch and monthly reconciliation | Same reporting period as packed output | All roasters and coolers serving the declared product | Sum conforming lots and normalize by packed net output | Batch sheets, scale calibration, and moisture test reports |
-| `cp_roasting_energy_records` | `roasting_cooling` | Electricity, quench water, purchased heat, natural gas, and LPG | Meter, invoice, and equipment records | meter readings; fuel; heating value; quench water; operating time; thermal oxidizer use | Use dedicated meters; otherwise allocate by documented causal operating parameter | kWh; MJ; m3 | Each batch or daily, reconciled monthly | Same reporting period as roasting output | Roaster, cooler, cyclone, and dedicated control equipment | Sum each atomic utility and normalize by conforming output | Meter calibration, invoices, and equipment logs |
-| `cp_roasting_output_records` | `roasting_cooling` | Roasted beans, silverskin, and rejects | Scale and waste records | output mass; moisture; silverskin mass; reject mass; destinations; inventory change | Reconcile product and residue mass by campaign | kg | Each campaign and monthly reconciliation | Same reporting period as roasting inputs | All roasting output handling | Sum each atomic output and close the coffee mass balance | Scale calibration, waste tickets, and stock records |
-| `cp_roasting_air_emission_records` | `roasting_cooling` | Biogenic and fossil carbon dioxide, carbon monoxide, nitrogen dioxide, ammonia, and particulate matter | Stack tests, continuous monitors, fuel records, and mass balances | source; pollutant; method; concentration; flow; time; fuel; factor; abatement status | Use pollutant-specific monitoring and keep coffee-process carbon separate from fuel carbon | kg; concentration; volume; MJ | At representative operating states and required monitoring frequency | Reporting-period technologies and controls | Each roaster, cooler, and thermal oxidizer stack | Convert to emitted mass and normalize by corresponding production | Sampling plan, accredited results, calibration, and operating log |
-| `cp_air_emission_records` | `green_coffee_preparation`; `grinding` | Particulate matter | Dust-collection balance and emission measurement | captured dust; concentration; gas flow; operating time; production | Reconcile captured and emitted dust by equipment | kg; concentration; volume | Representative campaigns | Same reporting period as production | Preparation and grinding release points | Calculate emitted mass and normalize by corresponding output | Dust tickets, sampling report, and instrument calibration |
-| `cp_grinding_records` | `grinding` | Roasted input, electricity, ground output, dust, rejects, and particle size | Batch, scale, submeter, and laboratory records | input; output; electricity; dust; rejects; stock change; particle-size result | Reconcile grinder lots and calibrated measurement records | kg; kWh; laboratory unit | Each lot and monthly reconciliation | Same reporting period as packed ground coffee | All grinders serving the declared product | Sum each atomic flow and normalize by conforming packed output | Scale and meter calibration, lot sheets, and test report |
-| `cp_packing_records` | `packing` | Product inputs, electricity, and reference output | Filler, scale, submeter, and finished-goods records | product form; input mass; net packed mass; rejects; electricity; opening and closing stock | Reconcile legal-metrology or calibrated filler records with finished-goods inventory | kg; kWh | Each packing lot and monthly reconciliation | Same reporting period as all foreground modules | All lines packing the declared product | Normalize all flows to exactly 1 kg net conforming coffee | Calibration, batch release, and stock records |
-| `cp_packaging_bom_records` | `packing` | Each packaging component and scrap | Bill of materials, purchase, issue, scrap, and stock records | component identity; polymer or material; unit mass; count; issued mass; scrap; returns; stock change | Calculate net component mass from audited component records | kg; count | Each packaging specification and monthly reconciliation | Specifications used during the reporting period | Primary, secondary, and tertiary packing in scope | Sum each component separately and normalize by net coffee output | Approved bill of materials, supplier specification, scale checks, and waste tickets |
-| `cp_cleaning_effluent_records` | `cleaning_effluent_management` | Cleaning water, electricity, each chemical, wastewater, sludge, and direct water release | Meter, recipe, laboratory, and waste records | water; electricity; chemical identity and mass; influent; transferred wastewater; final effluent; pollutant results; sludge; dry matter | Reconcile water and material balances and keep off-site waste separate from direct release | kg; m3; kWh; laboratory unit | Each cleaning campaign and required discharge monitoring | Same reporting period as production | Cleaning and on-site treatment attributable to the declared product | Sum atomic flows, allocate shared treatment causally, and normalize by net output | Meter calibration, cleaning recipe, accredited analyses, permit records, and transfer notes |
+| `cp_green_coffee_records` | `green_coffee_preparation` | Coffee, electricity, prepared output, foreign matter, rejects, and collected dust | Weighbridge, lot, submeter, and waste records | lot id; supplier; origin; green mass; moisture; electricity; output mass; waste masses; opening and closing stock | Reconcile calibrated scales and meter totals to production lots. Sum records, subtract inventory change, and normalize by conforming net output | kg; kWh | Each lot and monthly reconciliation | Representative consecutive reporting period, normally at least 12 months | All preparation equipment serving the declared product | per 1 kg reference flow | Calibration, invoices, lot sheets, stock records, and waste tickets |
+| `cp_decaf_material_energy_records` | `decaffeination` | Coffee, water, steam, electricity, purchased heat, and fuels | Batch, meter, invoice, and stock records | route; batch; coffee mass and moisture; water; steam; electricity; heat; each fuel; heating-value basis; operating hours | Read route-specific meters or allocate documented shared meters causally. Sum by declared route; subtract inventory change; normalize by net output | kg; m3; MJ; kWh | Each batch and monthly reconciliation | Same reporting period as reference output | All foreground decaffeination and redrying equipment | per 1 kg reference flow | Calibrations, invoices, batch sheets, and meter maps |
+| `cp_decaf_route_agent_records` | `decaffeination` | Carbon dioxide, ethyl acetate, dichloromethane, activated carbon, and coffee oil | Purchase, charge, recovery, and inventory records | agent identity; route; purchased; charged; recovered; opening stock; closing stock; waste | Complete an agent-specific inventory balance for the selected route. Net make-up equals purchases plus opening stock minus closing stock and documented export | kg | Each batch and monthly closure | Same reporting period as decaffeination output | Selected route only | per 1 kg reference flow | Supplier specification, tank or cylinder records, recovery logs, and stock checks |
+| `cp_decaf_output_records` | `decaffeination` | Decaffeinated coffee, caffeine, spent agents, wastewater, and sludge | Scale, laboratory, flowmeter, and waste records | output mass; moisture; caffeine result; recovered caffeine; each spent agent; wastewater; sludge; dry matter; destination | Reconcile output and residue records to each route batch. Sum each atomic output and normalize by conforming net product | kg; m3; laboratory unit | Each batch or shipment | Same reporting period as decaffeination inputs | Selected route and its on-site treatment | per 1 kg reference flow | Test reports, calibrated scales, flowmeters, and transfer notes |
+| `cp_decaf_emission_records` | `decaffeination` | Route-specific carbon dioxide, ethyl acetate, and dichloromethane releases | Solvent or gas balance and emission test | route; make-up; recovered; product retention; waste; stock change; measured exhaust concentration; flow; time | Close each agent balance and reconcile with stack or workplace exhaust testing. Convert concentration and flow to mass and reconcile to inventory loss | kg; concentration; volume | Each campaign and legally required monitoring frequency | Representative operating states in the reporting period | All release points for selected route | per 1 kg reference flow | Sampling plan, laboratory accreditation, instrument calibration, and balance closure |
+| `cp_roasting_records` | `roasting_cooling` | Green-coffee charge and roasted output | Batch and scale records | lot; regular or decaf status; green mass and moisture; roasted mass and moisture; roast specification; opening and closing stock | Reconcile calibrated scales by roast lot. Sum conforming lots and normalize by packed net output | kg | Each batch and monthly reconciliation | Same reporting period as packed output | All roasters and coolers serving the declared product | per 1 kg reference flow | Batch sheets, scale calibration, and moisture test reports |
+| `cp_roasting_energy_records` | `roasting_cooling` | Electricity, quench water, purchased heat, natural gas, and LPG | Meter, invoice, and equipment records | meter readings; fuel; heating value; quench water; operating time; thermal oxidizer use | Use dedicated meters; otherwise allocate by documented causal operating parameter. Sum each atomic utility and normalize by conforming output | kWh; MJ; m3 | Each batch or daily, reconciled monthly | Same reporting period as roasting output | Roaster, cooler, cyclone, and dedicated control equipment | per 1 kg reference flow | Meter calibration, invoices, and equipment logs |
+| `cp_roasting_output_records` | `roasting_cooling` | Roasted beans, silverskin, and rejects | Scale and waste records | output mass; moisture; silverskin mass; reject mass; destinations; inventory change | Reconcile product and residue mass by campaign. Sum each atomic output and close the coffee mass balance | kg | Each campaign and monthly reconciliation | Same reporting period as roasting inputs | All roasting output handling | per 1 kg reference flow | Scale calibration, waste tickets, and stock records |
+| `cp_roasting_air_emission_records` | `roasting_cooling` | Biogenic and fossil carbon dioxide, carbon monoxide, nitrogen dioxide, ammonia, and particulate matter | Stack tests, continuous monitors, fuel records, and mass balances | source; pollutant; method; concentration; flow; time; fuel; factor; abatement status | Use pollutant-specific monitoring and keep coffee-process carbon separate from fuel carbon. Convert to emitted mass and normalize by corresponding production | kg; concentration; volume; MJ | At representative operating states and required monitoring frequency | Reporting-period technologies and controls | Each roaster, cooler, and thermal oxidizer stack | per 1 kg reference flow | Sampling plan, accredited results, calibration, and operating log |
+| `cp_air_emission_records` | `green_coffee_preparation`; `grinding` | Particulate matter | Dust-collection balance and emission measurement | captured dust; concentration; gas flow; operating time; production | Reconcile captured and emitted dust by equipment. Calculate emitted mass and normalize by corresponding output | kg; concentration; volume | Representative campaigns | Same reporting period as production | Preparation and grinding release points | per 1 kg reference flow | Dust tickets, sampling report, and instrument calibration |
+| `cp_grinding_records` | `grinding` | Roasted input, electricity, ground output, dust, rejects, and particle size | Batch, scale, submeter, and laboratory records | input; output; electricity; dust; rejects; stock change; particle-size result | Reconcile grinder lots and calibrated measurement records. Sum each atomic flow and normalize by conforming packed output | kg; kWh; laboratory unit | Each lot and monthly reconciliation | Same reporting period as packed ground coffee | All grinders serving the declared product | per 1 kg reference flow | Scale and meter calibration, lot sheets, and test report |
+| `cp_packing_records` | `packing` | Product inputs, electricity, and reference output | Filler, scale, submeter, and finished-goods records | product form; input mass; net packed mass; rejects; electricity; opening and closing stock | Reconcile legal-metrology or calibrated filler records with finished-goods inventory. Normalize all flows to exactly 1 kg net conforming coffee | kg; kWh | Each packing lot and monthly reconciliation | Same reporting period as all foreground modules | All lines packing the declared product | per 1 kg reference flow | Calibration, batch release, and stock records |
+| `cp_packaging_bom_records` | `packing` | Each packaging component and scrap | Bill of materials, purchase, issue, scrap, and stock records | component identity; polymer or material; unit mass; count; issued mass; scrap; returns; stock change | Calculate net component mass from audited component records. Sum each component separately and normalize by net coffee output | kg; count | Each packaging specification and monthly reconciliation | Specifications used during the reporting period | Primary, secondary, and tertiary packing in scope | per 1 kg reference flow | Approved bill of materials, supplier specification, scale checks, and waste tickets |
+| `cp_cleaning_effluent_records` | `cleaning_effluent_management` | Cleaning water, electricity, each chemical, wastewater, sludge, and direct water release | Meter, recipe, laboratory, and waste records | water; electricity; chemical identity and mass; influent; transferred wastewater; final effluent; pollutant results; sludge; dry matter | Reconcile water and material balances and keep off-site waste separate from direct release. Sum atomic flows, allocate shared treatment causally, and normalize by net output | kg; m3; kWh; laboratory unit | Each cleaning campaign and required discharge monitoring | Same reporting period as production | Cleaning and on-site treatment attributable to the declared product | per 1 kg reference flow | Meter calibration, cleaning recipe, accredited analyses, permit records, and transfer notes |
 
 ### Calculation Rules
 

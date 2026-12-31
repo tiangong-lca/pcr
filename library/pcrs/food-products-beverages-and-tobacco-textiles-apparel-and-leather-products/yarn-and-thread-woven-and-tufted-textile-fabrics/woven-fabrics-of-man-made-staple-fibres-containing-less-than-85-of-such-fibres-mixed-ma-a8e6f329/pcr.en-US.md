@@ -33,11 +33,11 @@ It excludes knitted or crocheted fabric, nonwovens, carpets, pile or special fab
 | How much | 1 kg net fabric mass, excluding packaging |
 | How well | Conforms to the declared fibre identities and percentages, yarn route, weave construction, mass per area, width, colour, finish, quality grade, and moisture basis |
 | How long or cycle | One homogeneous manufacturing lot delivered at the mill gate; no use duration is represented because the fabric is an intermediate product |
-| reference_flow_link | Exactly 1 kg of accepted output from `inspection_packaging`, linked to the category-exact Tiangong product flow |
+| reference_flow_link | `reference_fabric` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg net woven fabric |
+| Reference amount | 1 |
 | Reference product flow | Woven fabrics of man-made staple fibres, containing less than 85% of such fibres, mixed mainly or solely with wool or fine animal hair `dad59cf0-4b5e-4f0a-ae44-00f1b0587dfb` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,10 @@ It excludes knitted or crocheted fabric, nonwovens, carpets, pile or special fab
 | Required qualifiers | man-made staple-fibre identity and mass percentage; wool or named fine-animal-hair identity and mass percentage; recycled content by fibre; yarn input form; weave construction; mass per unit area; usable width; greige, dyed, printed, coated, or finished state; dyeing and finishing route; colour; quality grade and test method; moisture basis; geography; reference year; packaging inclusion; allocation method |
 
 When constructing a foreground data package, every required qualifier shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. The Tiangong reference identity supplies none of these route facts.
+
+Product and gate — Exactly 1 kg of accepted output from `inspection_packaging`, linked to the category-exact Tiangong product flow
+
+Quantity basis — 1 kg net woven fabric
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +110,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured net yarn issued to the homogeneous fabric lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -122,7 +126,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured net yarn issued to the homogeneous artificial-fibre route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -138,7 +142,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured net wool yarn issued to the homogeneous fabric lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -154,7 +158,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured net cashmere yarn issued only when the declared fine-animal-hair route applies
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -170,7 +174,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered or submetered electricity attributable to warping, sizing, looms, compressed-air supply, humidification, and local support
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -186,7 +190,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured corn-starch mass charged to size preparation; do not combine with another sizing substance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the sized route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -202,7 +206,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured polyvinyl-alcohol mass charged to size preparation; do not combine with starch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the sized route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -218,7 +222,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured fresh make-up water crossing the site boundary; internal recirculation reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -242,7 +246,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured greige-fabric mass transferred to finishing or final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -260,7 +264,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured yarn ends, selvedges, loom waste, and rejected greige fabric recorded by one named disposition; split different destinations into additional cards
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -278,7 +282,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured uncaptured PM10 load from the weaving area; omit only with documented non-applicability
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_weaving`
@@ -300,7 +304,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured greige mass received by the finishing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -316,7 +320,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered fresh make-up water by preparation, dyeing, washing, and finishing step; internal reuse is reported separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -332,7 +336,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered or submetered finishing-line electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -348,7 +352,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered purchased steam heat attributable to the declared finishing route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -364,7 +368,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered natural gas combusted for route-attributable drying, curing, or heat setting
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -380,7 +384,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured solution mass; retain supplier concentration and active-acid calculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -396,7 +400,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured solution or solid mass with concentration retained; include only for the actual preparation, cleaning, or treatment recipe
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -412,7 +416,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured dyestuff mass only when this exact substance is used for the man-made-fibre component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same recipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -428,7 +432,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured dyestuff mass only when this exact substance is used for the wool or fine-animal-hair component
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same recipe
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -452,7 +456,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured conforming fabric mass transferred to final inspection
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -470,7 +474,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured wastewater transferred to the named on-site or off-site treatment destination; separate incompatible streams
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -488,7 +492,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured load or calculated from collected fuel use with a separately cited current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing`
@@ -504,7 +508,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured load or calculated from collected fuel use with a separately cited current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing`
@@ -520,7 +524,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured load or calculated from collected fuel use with a separately cited current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing`
@@ -536,7 +540,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured load or calculated from collected fuel use with a separately cited current factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finishing`
@@ -552,7 +556,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured route-specific NMVOC load from drying, curing, or finishing; omit only with documented non-applicability
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric from the same route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finishing`
@@ -574,7 +578,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured mass received for final inspection and roll preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -590,7 +594,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: metered or defensibly submeter-allocated electricity for inspection, rolling, cutting, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -606,7 +610,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured core mass assigned across the fabric mass carried by the same core
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -622,7 +626,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured film mass; retain polymer grade and recycled-content declaration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -638,7 +642,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured pallet mass divided by actual fabric load and documented reuse cycles
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -656,13 +660,15 @@ This card records the named atomic exchange crossing this process boundary when 
 
 This card records the named atomic exchange crossing this process boundary when the declared route applies; the linked foreground protocol supplies its amount.
 
+Output measurement — exactly 1 kg accepted net reference fabric excluding packaging.
+
 - Selected flow: Woven fabrics of man-made staple fibres, containing less than 85% of such fibres, mixed mainly or solely with wool or fine animal hair `dad59cf0-4b5e-4f0a-ae44-00f1b0587dfb`
 - UUID status: confirmed — Product flow, CPC 26770, Mass / kg
 - Flow property / unit: Mass / kg
-- Amount rule: exactly 1 kg accepted net reference fabric excluding packaging
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_release`
@@ -680,7 +686,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured rejected or downgraded fabric mass by final disposition
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -696,7 +702,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured discarded paper core or cardboard packaging mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -712,7 +718,7 @@ This card records the named atomic exchange crossing this process boundary when 
 - Amount rule: measured discarded polyethylene film mass sent to the declared destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg accepted reference fabric
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_release`
@@ -732,13 +738,15 @@ This card records the named atomic exchange crossing this process boundary when 
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_weaving` | `yarn_preparation_weaving` | Each yarn, sizing substance, water, electricity, greige fabric, waste, PM10 | Lot sheet, issue record, scale, recipe, meter, waste record, emission result | lot_id; fibre_name; yarn_mass; moisture_basis; starch_mass; PVA_mass; water; electricity; greige_mass; waste_mass_by_destination; PM10_load | Lot-level weighing and recipe reconciliation with calibrated meters or defensible submeter allocation | kg; kWh | Each lot; utilities at least shift or monthly with allocation driver | At least 12 representative months or every campaign in a shorter production year | Each site, loom technology, blend, and sizing route separately | Close yarn/material balance before normalization; aggregate only homogeneous routes | Supplier specification; scale/meter calibration; recipe; production and waste records; laboratory QA |
-| `cp_finishing` | `wet_dry_finishing` | Fabric, each chemical, water, electricity, steam, gas, output, wastewater, each air emission | Batch recipe, dosing record, meters, scale, laboratory and discharge record | lot_id; fabric_in; process_sequence; dye_name; chemical_name; formulation_concentration; dose_mass; water; electricity; steam_MJ; gas_m3; fabric_out; wastewater_mass; emission_load_and_method | Record each named substance and carrier separately by batch or homogeneous campaign | kg; kWh; MJ; m3 | Each batch; meters at least shift or daily | At least 12 representative months including all represented recipes | Each site, machine, blend, and recipe separately | Reconcile recipe and mass/water balances; normalize only after route completion | Recipe approval; dosing evidence; meter calibration; laboratory QA; wastewater transfer record |
-| `cp_release` | `inspection_packaging` | Finished input, accepted product, rejects, electricity, core, film, pallet, packaging wastes | Roll ticket, inspection result, scale, packaging BOM, meter, waste manifest | lot_id; roll_id; gross_mass; tare; net_mass; width; length; mass_per_area; composition; finish; grade; electricity; core_mass; film_mass; pallet_mass; reuse_cycles; reject_mass; waste_mass_by_destination | Weigh every release lot and retain specification and inspection result | kg; m; m2; g/m2; kWh | Every released lot | All released lots in the reporting period | Each site and product specification separately | Sum accepted net mass and normalize all route totals to it; packaging remains separate | Calibration; test method; inspection certificate; packaging BOM; manifests |
+| `cp_weaving` | `yarn_preparation_weaving` | Each yarn, sizing substance, water, electricity, greige fabric, waste, PM10 | Lot sheet, issue record, scale, recipe, meter, waste record, emission result | lot_id; fibre_name; yarn_mass; moisture_basis; starch_mass; PVA_mass; water; electricity; greige_mass; waste_mass_by_destination; PM10_load | Lot-level weighing and recipe reconciliation with calibrated meters or defensible submeter allocation. Close yarn/material balance before normalization; aggregate only homogeneous routes | kg; kWh | Each lot; utilities at least shift or monthly with allocation driver | At least 12 representative months or every campaign in a shorter production year | Each site, loom technology, blend, and sizing route separately | per 1 kg reference flow | Supplier specification; scale/meter calibration; recipe; production and waste records; laboratory QA |
+| `cp_finishing` | `wet_dry_finishing` | Fabric, each chemical, water, electricity, steam, gas, output, wastewater, each air emission | Batch recipe, dosing record, meters, scale, laboratory and discharge record | lot_id; fabric_in; process_sequence; dye_name; chemical_name; formulation_concentration; dose_mass; water; electricity; steam_MJ; gas_m3; fabric_out; wastewater_mass; emission_load_and_method | Record each named substance and carrier separately by batch or homogeneous campaign. Reconcile recipe and mass/water balances; normalize only after route completion | kg; kWh; MJ; m3 | Each batch; meters at least shift or daily | At least 12 representative months including all represented recipes | Each site, machine, blend, and recipe separately | per 1 kg reference flow | Recipe approval; dosing evidence; meter calibration; laboratory QA; wastewater transfer record |
+| `cp_release` | `inspection_packaging` | Finished input, accepted product, rejects, electricity, core, film, pallet, packaging wastes | Roll ticket, inspection result, scale, packaging BOM, meter, waste manifest | lot_id; roll_id; gross_mass; tare; net_mass; width; length; mass_per_area; composition; finish; grade; electricity; core_mass; film_mass; pallet_mass; reuse_cycles; reject_mass; waste_mass_by_destination | Weigh every release lot and retain specification and inspection result. Sum accepted net mass and normalize all route totals to it; packaging remains separate | kg; m; m2; g/m2; kWh | Every released lot | All released lots in the reporting period | Each site and product specification separately | per 1 kg reference flow | Calibration; test method; inspection certificate; packaging BOM; manifests |
 
 ### Calculation Rules
 

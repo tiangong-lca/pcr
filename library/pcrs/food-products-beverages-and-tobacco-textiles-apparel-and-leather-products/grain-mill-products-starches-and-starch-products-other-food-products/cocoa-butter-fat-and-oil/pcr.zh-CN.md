@@ -37,11 +37,11 @@ sync_with: pcr.en-US.md
 | How much | 工厂门口产品净质量 1 kg |
 | How well | 符合已声明的商业规格和产品名称；声明符合 Codex CXS 86-1981 时，以油酸计的游离脂肪酸不超过 1.75% m/m，非皂化物不超过 0.7% m/m，压榨可可脂则不超过 0.35% m/m |
 | How long or cycle | 工厂门口放行的一个生产批次或生产周期；此中间配料不指定使用寿命 |
-| reference_flow_link | 过程 `butter_finishing_and_release` 的输出 `cocoa_butter_product` |
+| reference_flow_link | `cocoa_butter_product` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 脂状或油状的可可脂 `402dbf23-610a-4be9-a34f-333ec03580a9` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ sync_with: pcr.en-US.md
 | 必需限定信息 | 起始物料；回收路线；压榨或非压榨名称；精炼或脱臭状态；等级或规格；物态和发运温度；生产地理范围；数据期；包装状态 |
 
 构建前景数据包时，`必需限定信息` 中的每一项均应在数据集元数据、过程说明、参考流备注、产品说明或等效字段中声明。缺失必需限定信息的数据包视为参考流定义不完整。
+
+产品及交付条件　过程 `butter_finishing_and_release` 的输出 `cocoa_butter_product`
 
 ## 4. 计量与单位规则
 
@@ -101,13 +103,15 @@ sync_with: pcr.en-US.md
 
 记录进入前景制备的可可豆或碎仁。作为现成回收进料外购的可可液块绕过本过程，直接记入 `cocoa_fat_recovery`。
 
+原始记录基准　每 kg 已制备回收进料，并归一到 1 kg 放行可可脂。
+
 - 选定流：可可豆或可可碎仁；路线特定 Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：进入代表批次且按收到状态实测的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已制备回收进料，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -116,13 +120,15 @@ sync_with: pcr.en-US.md
 
 记录代表性制备路线中输送、清理、烘焙辅助、风选、研磨和除尘所分摊的计量电力。
 
+原始记录基准　每 kg 已制备回收进料，并归一到 1 kg 放行可可脂。
+
 - 选定流：供应到设施的电力；Tiangong flow UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或分表计量并可归属于可可物料制备的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已制备回收进料，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
 - 数量范围：临时制备电力筛查估计
@@ -138,13 +144,15 @@ sync_with: pcr.en-US.md
 
 分别记录烘焙和热调质使用的外购热力或各种燃料，不得合并不同载能体。
 
+原始记录基准　每 kg 已制备回收进料，并归一到 1 kg 放行可可脂。
+
 - 选定流：外购热力或路线特定燃料；Tiangong flow UUID 未解析
 - 流属性/单位：Energy / MJ，或载能体专用质量或体积
 - 数量规则：计量并可归属于可可物料制备的热力或燃料消耗
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已制备回收进料，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
 - 数量范围：临时制备热能筛查估计
@@ -166,13 +174,15 @@ sync_with: pcr.en-US.md
 
 记录从物料制备转出的可可液块或其他已声明适于压榨或萃取的可可进料。
 
+原始记录基准　每批次，并归一到 1 kg 放行可可脂。
+
 - 选定流：可可浆或可可液块；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：实测转入可可脂回收的已制备进料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -183,13 +193,15 @@ sync_with: pcr.en-US.md
 
 按去向记录分出的壳、异物、除尘器固体和淘汰的可可物料；仅在有记录证明具有经济用途时归类为共产品。
 
+原始记录基准　每 kg 已制备回收进料，并归一到 1 kg 放行可可脂。
+
 - 选定流：可可制备残余物；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按残余物类型和去向实测的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已制备回收进料，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emissions`
 
@@ -199,13 +211,15 @@ sync_with: pcr.en-US.md
 
 记录经控制设备后，烘焙、冷却、破碎、风选、研磨及现场燃烧直接排放的实测颗粒物和其他物质。
 
+原始记录基准　每 kg 已制备回收进料，并归一到 1 kg 放行可可脂。
+
 - 选定流：向空气排放的物质特定流；Tiangong elementary-flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按排放物质进行烟道测量、经验证的排放计算或质量平衡
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已制备回收进料，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_emissions`
 
@@ -219,13 +233,15 @@ sync_with: pcr.en-US.md
 
 记录进入所选压榨或萃取路线的外购可可液块、内部制备液块、碎仁或其他已声明可可进料。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：可可浆、可可液块、碎仁或已声明可可衍生回收进料；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：进入回收过程的实测进料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
 - 来源：`icco-processing-cocoa`; `codex-cxs-141-1983`
@@ -243,13 +259,15 @@ sync_with: pcr.en-US.md
 
 记录所选路线中泵送、液压压榨、螺旋压榨、萃取、分离、冷却和溶剂回收所分摊的电力。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：供应到设施的电力；Tiangong flow UUID 未解析
 - 流属性/单位：Energy / kWh
 - 数量规则：计量或分表计量并可归属于可可脂回收的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
 - 数量范围：临时回收电力筛查估计
@@ -265,13 +283,15 @@ sync_with: pcr.en-US.md
 
 记录维持液块流动、支持萃取或溶剂回收以及压榨或分离生产线调质所用的热力或燃料。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：外购热力或路线特定燃料；Tiangong flow UUID 未解析
 - 流属性/单位：Energy / MJ，或载能体专用质量或体积
 - 数量规则：计量且可归属于可可脂回收的热力或燃料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
 - 数量范围：临时回收热能筛查估计
@@ -287,13 +307,15 @@ sync_with: pcr.en-US.md
 
 仅在使用非压榨萃取路线时记录溶剂补充量；保留溶剂身份，并将回收溶剂与新输入分开。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：路线特定萃取溶剂；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：送入回收系统的实测溶剂，扣除单独清单化的返还或回收溶剂，但不得净扣直接排放
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_solvent_balance`
 - 来源：`codex-cxs-86-1981`
@@ -308,13 +330,15 @@ sync_with: pcr.en-US.md
 
 记录转入后处理、尚未计入后处理损失的已回收可可脂。
 
+原始记录基准　每批次，并归一到 1 kg 放行可可脂。
+
 - 选定流：脂状或油状的可可脂 `402dbf23-610a-4be9-a34f-333ec03580a9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
 - 数量规则：转入后处理的粗制或压榨可可脂实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每批次，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`icco-processing-cocoa`; `codex-cxs-86-1981`
@@ -323,13 +347,15 @@ sync_with: pcr.en-US.md
 
 可可饼或脱脂固形物有经济用途时记录为共产品；否则作为废物记录并注明处理去向。Codex 将可可饼定义为从可可碎仁或可可浆中部分或完全除去脂肪所得的产品。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：可可饼或路线特定脱脂可可固形物；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：回收过程出口处的共产品实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_outputs`
 - 来源：`codex-cxs-141-1983`; `icco-processing-cocoa`
@@ -340,13 +366,15 @@ sync_with: pcr.en-US.md
 
 记录不可回收固体、废处理介质、泄漏物和未在内部返工的不合格物料，并注明处理去向及任何回收价值。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：路线特定可可脂回收废物；Tiangong flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：按类型和去向实测的废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emissions`
 
@@ -356,13 +384,15 @@ sync_with: pcr.en-US.md
 
 记录经控制后来自萃取、溶剂回收、压榨、现场燃烧和废水处理的物质特定直接排放。
 
+原始记录基准　每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂。
+
 - 选定流：向空气、水或土壤排放的物质特定流；Tiangong elementary-flow UUID 未解析
 - 流属性/单位：Mass / kg
 - 数量规则：根据溶剂、燃料、排水和控制装置记录进行实测或经验证计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 已回收粗制可可脂，并归一到 1 kg 放行可可脂
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_emissions`
 
@@ -381,7 +411,7 @@ sync_with: pcr.en-US.md
 - 数量规则：进入后处理的可可脂实测质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_material_receipts`
@@ -396,7 +426,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量或分表计量并可归属于后处理和放行的电量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
@@ -418,7 +448,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量并可归属于后处理和放行的热力或燃料
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_energy_and_fuel`
@@ -440,7 +470,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按用途计量并可归属于后处理和放行的补充水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_water_records`
@@ -462,7 +492,7 @@ sync_with: pcr.en-US.md
 - 数量规则：采购库存量按库存变化和实测回收或返还量调整
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_materials`
@@ -477,12 +507,14 @@ sync_with: pcr.en-US.md
 
 这是本 PCR 在已声明发运状态下的参考产品，应带有全部必需限定信息。
 
+产出计量　后处理损失之后且容器皮重之前的产品净质量固定为 1 kg。
+
 - 选定流：脂状或油状的可可脂 `402dbf23-610a-4be9-a34f-333ec03580a9`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：后处理损失之后且容器皮重之前的产品净质量固定为 1 kg
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：不适用（`not_applicable`）
-- 归一化基准：1 kg 放行可可脂、脂肪或油
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 来源：`codex-cxs-86-1981`
@@ -498,7 +530,7 @@ sync_with: pcr.en-US.md
 - 数量规则：按类型和去向实测的废物或排放量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_waste_and_emissions`
@@ -514,7 +546,7 @@ sync_with: pcr.en-US.md
 - 数量规则：根据运行和控制装置记录进行实测或经验证计算
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 放行可可脂
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：基于采集计算（`calculated_from_collection`）
 - 采集协议：`cp_waste_and_emissions`
@@ -535,13 +567,13 @@ sync_with: pcr.en-US.md
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_receipts` | `cocoa_material_preparation`; `cocoa_fat_recovery`; `butter_finishing_and_release` | 进入各过程的可可物料 | 地磅、校准秤、批次票、供应商证书 | 物料身份；批号；毛重；皮重；净重；使用时的水分或干物质；实测时的脂肪分数；来源；时间戳 | 将收货和批次记录与实物库存核对 | kg；% m/m | 每批或每批次 | 代表性生产年或有依据的生产周期 | 所有被代表的设施和生产线 | 按物料和批次汇总接收净质量，并核对期初和期末库存 | 校准记录；批次证书；库存核对；拒收记录 |
-| `cp_energy_and_fuel` | 所有纳入过程 | 电力、热力和燃料 | 电表、分表、发票、燃料领用、运行记录 | 表计起止；燃料量；单位；热值来源；设备工时；批次分配 | 优先直接分表计量，否则采用有记录的工程分配 | kWh；MJ；载能体质量或体积 | 连续或每批；每月核对 | 与产品产量相同的时期 | 所有纳入的表计、锅炉和生产线 | 扣除非生产负荷；用有记录的因果驱动因素分配共用公用工程 | 表计校准；发票；燃料规格；分配工作表 |
-| `cp_process_outputs` | `cocoa_material_preparation`; `cocoa_fat_recovery` | 已制备进料、粗脂、可可饼和其他输出 | 批次秤、罐体液位、生产日志 | 输出身份；净质量；水分；适用时脂肪含量；去向；时间戳 | 测量每次转移或批次，并核对罐体和库存 | kg；% m/m | 每批次 | 与输入数据相同的时期 | 每条被代表回收线 | 按产品和去向汇总；保留内部转移链接 | 校准；实验室证书；批次核对 |
-| `cp_solvent_balance` | `cocoa_fat_recovery` | 溶剂补充、回收、残留和排放 | 采购与库存记录、回收表计、产品检测、废物联单、排放监测 | 溶剂身份；期初库存；采购；期末库存；回收量；产品残留；废物；直接排放 | 每个报告期完成溶剂质量平衡 | kg；mg/kg 产品 | 每批次并进行期间核对 | 与萃取生产相同的时期 | 每条使用溶剂的生产线和回收系统 | 补充量加期初库存应与回收量、期末库存、产品残留、废物和排放闭合，并披露平衡闭合程度 | 库存核对；实验室结果；监测仪校准；废物联单 |
-| `cp_water_records` | 所有纳入过程 | 补充水和废水 | 水表、分表、排放表、清洗日志 | 来源；表计读数；用途；循环量；排放体积；处理路线；批次分配 | 分别计量补充和排放；不得将循环量重复作为输入 | m3 | 连续或每次清洗；每月核对 | 与产品产量相同的时期 | 所有纳入水系统 | 按用途汇总净补水和排放并归一到产品 | 表计校准；公用事业账单；排放记录；清洗日志 |
-| `cp_finishing_materials` | `butter_finishing_and_release` | 过滤介质、助剂、惰性气体和包装 | 采购、领用、返还、库存和批次记录 | 物料身份；批号；期初库存；接收；领用；返还；期末库存；回收量；批次 | 用库存差额并与批次领用交叉核对 | kg 或物料特定单位 | 每批次；每月核对 | 与产品产量相同的时期 | 所有后处理和包装线 | 期初加接收减期末、返还和回收量；按有记录的用量分配给批次 | 发票；盘点；领料单；供应商规格 |
-| `cp_waste_and_emissions` | 所有纳入过程 | 废物和直接排放 | 秤、废物联单、排放采样、烟道测试、连续监测、经验证计算输入 | 物质或废物身份；数量；介质；去向；处理；浓度；流量；运行时间；控制效率 | 优先直接测量；计算时保留公式和实测输入 | kg；m3；浓度和流量单位 | 每次装运或采样；有连续监测时连续记录 | 与产品产量相同的时期 | 所有纳入排放点和废物去向 | 需要时按浓度和流量计算物质质量；按介质和去向汇总 | 校准；实验室报告；联单；公式复核；控制装置记录 |
+| `cp_material_receipts` | `cocoa_material_preparation`; `cocoa_fat_recovery`; `butter_finishing_and_release` | 进入各过程的可可物料 | 地磅、校准秤、批次票、供应商证书 | 物料身份；批号；毛重；皮重；净重；使用时的水分或干物质；实测时的脂肪分数；来源；时间戳 | 将收货和批次记录与实物库存核对。按物料和批次汇总接收净质量，并核对期初和期末库存 | kg；% m/m | 每批或每批次 | 代表性生产年或有依据的生产周期 | 所有被代表的设施和生产线 | 每 1 kg 参考流 | 校准记录；批次证书；库存核对；拒收记录 |
+| `cp_energy_and_fuel` | 所有纳入过程 | 电力、热力和燃料 | 电表、分表、发票、燃料领用、运行记录 | 表计起止；燃料量；单位；热值来源；设备工时；批次分配 | 优先直接分表计量，否则采用有记录的工程分配。扣除非生产负荷；用有记录的因果驱动因素分配共用公用工程 | kWh；MJ；载能体质量或体积 | 连续或每批；每月核对 | 与产品产量相同的时期 | 所有纳入的表计、锅炉和生产线 | 每 1 kg 参考流 | 表计校准；发票；燃料规格；分配工作表 |
+| `cp_process_outputs` | `cocoa_material_preparation`; `cocoa_fat_recovery` | 已制备进料、粗脂、可可饼和其他输出 | 批次秤、罐体液位、生产日志 | 输出身份；净质量；水分；适用时脂肪含量；去向；时间戳 | 测量每次转移或批次，并核对罐体和库存。按产品和去向汇总；保留内部转移链接 | kg；% m/m | 每批次 | 与输入数据相同的时期 | 每条被代表回收线 | 每 1 kg 参考流 | 校准；实验室证书；批次核对 |
+| `cp_solvent_balance` | `cocoa_fat_recovery` | 溶剂补充、回收、残留和排放 | 采购与库存记录、回收表计、产品检测、废物联单、排放监测 | 溶剂身份；期初库存；采购；期末库存；回收量；产品残留；废物；直接排放 | 每个报告期完成溶剂质量平衡。补充量加期初库存应与回收量、期末库存、产品残留、废物和排放闭合，并披露平衡闭合程度 | kg；mg/kg 产品 | 每批次并进行期间核对 | 与萃取生产相同的时期 | 每条使用溶剂的生产线和回收系统 | 每 1 kg 参考流 | 库存核对；实验室结果；监测仪校准；废物联单 |
+| `cp_water_records` | 所有纳入过程 | 补充水和废水 | 水表、分表、排放表、清洗日志 | 来源；表计读数；用途；循环量；排放体积；处理路线；批次分配 | 分别计量补充和排放；不得将循环量重复作为输入。按用途汇总净补水和排放并归一到产品 | m3 | 连续或每次清洗；每月核对 | 与产品产量相同的时期 | 所有纳入水系统 | 每 1 kg 参考流 | 表计校准；公用事业账单；排放记录；清洗日志 |
+| `cp_finishing_materials` | `butter_finishing_and_release` | 过滤介质、助剂、惰性气体和包装 | 采购、领用、返还、库存和批次记录 | 物料身份；批号；期初库存；接收；领用；返还；期末库存；回收量；批次 | 用库存差额并与批次领用交叉核对。期初加接收减期末、返还和回收量；按有记录的用量分配给批次 | kg 或物料特定单位 | 每批次；每月核对 | 与产品产量相同的时期 | 所有后处理和包装线 | 每 1 kg 参考流 | 发票；盘点；领料单；供应商规格 |
+| `cp_waste_and_emissions` | 所有纳入过程 | 废物和直接排放 | 秤、废物联单、排放采样、烟道测试、连续监测、经验证计算输入 | 物质或废物身份；数量；介质；去向；处理；浓度；流量；运行时间；控制效率 | 优先直接测量；计算时保留公式和实测输入。需要时按浓度和流量计算物质质量；按介质和去向汇总 | kg；m3；浓度和流量单位 | 每次装运或采样；有连续监测时连续记录 | 与产品产量相同的时期 | 所有纳入排放点和废物去向 | 每 1 kg 参考流 | 校准；实验室报告；联单；公式复核；控制装置记录 |
 
 ### 计算规则
 
@@ -553,6 +585,7 @@ sync_with: pcr.en-US.md
 | `calc_liquor_fat_check` | 可可浆或液块进料 | 仅在适用 CXS 141-1983 符合性时，将实测或供应商声明的可可脂分数与 0.47–0.60 kg/kg 比较；不得将此区间用作默认回收率 | 可可液块质量；可可脂分数；产品符合性声明 | 组成 QA 发现 | `codex-cxs-141-1983` |
 | `calc_solvent_balance` | 溶剂萃取路线 | 溶剂损失 = 期初库存 + 采购 − 期末库存 − 回收溶剂 − 产品中溶剂 − 废物中溶剂；负值或无法解释结果需要核对 | 溶剂库存、采购、回收、产品检测、废物和排放记录 | kg 溶剂损失/kg 产品及闭合发现 | `codex-cxs-86-1981` |
 | `calc_allocation_share` | 共用制备和回收负荷 | 按已披露的过程拆分和分配层级计算可可脂份额；各共产品的分配份额合计应为一 | 子过程记录；输出数量；物理参数或价格 | 各输出分配份额 | `ghg-protocol-product-standard-2011` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 

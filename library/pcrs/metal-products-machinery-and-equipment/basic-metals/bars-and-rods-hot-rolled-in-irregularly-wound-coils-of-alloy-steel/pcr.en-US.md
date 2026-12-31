@@ -39,7 +39,7 @@ The PCR covers surface rectification when performed, reheating, descaling, hot r
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net saleable hot-rolled coiled bars and rods |
+| Reference amount | 1000 |
 | Reference product flow | Bars and rods, hot-rolled, in irregularly wound coils, of alloy steel; Tiangong UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,8 @@ The PCR covers surface rectification when performed, reheating, descaling, hot r
 | Required qualifiers | alloy grade and standard; stainless, high-speed, silico-manganese or other alloy-steel family; billet or bloom feed state; nominal diameter or section; dimensional tolerance; surface condition; heat-treatment state; coil mass range; production route; mill technology; production site and geography; production period; recycled-content accounting method; net product mass; packaging inclusion or exclusion; mill-gate delivery boundary |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Quantity basis — 1,000 kg net saleable hot-rolled coiled bars and rods
 
 ## 4. Measurement and Unit Rules
 
@@ -97,12 +99,14 @@ This process aggregates the connected mill stages so that intermediate hot bille
 
 Record the alloy-steel billet, bloom or equivalent long-steel feed that crosses the rolling-mill boundary. Grade and feed state shall match the produced coil.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Alloy-steel billet or bloom; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured net mass charged to production lots, adjusted for opening and closing work-in-process inventory
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -112,12 +116,14 @@ Record the alloy-steel billet, bloom or equivalent long-steel feed that crosses 
 
 Record metered alternating-current electricity delivered to billet preparation, rolling drives, pumps, fans, cooling, coiling and finishing within the foreground process.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Alternating current `455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: metered delivered electricity allocated to the declared production lots and converted to MJ using the recorded meter unit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electricity_metering`
@@ -127,12 +133,14 @@ Record metered alternating-current electricity delivered to billet preparation, 
 
 Record gaseous natural gas delivered to reheating or holding burners within the foreground process. Supplier geography, burner technology and volume reference conditions are required.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: corrected meter volume attributable to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_natural_gas_metering`
@@ -142,12 +150,14 @@ Record gaseous natural gas delivered to reheating or holding burners within the 
 
 Record the net process water supplied across the site boundary for descaling, roll cooling, product cooling and other direct mill uses. Do not count internally recirculated water as repeated input. Convert volume-meter records to mass using a documented measured or supplier density at the declared reference condition.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: mass of incoming make-up water less the mass of measured return exported back to the same supplier system, attributable to the declared production lots
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_metering`
@@ -157,12 +167,14 @@ Record the net process water supplied across the site boundary for descaling, ro
 
 Record hot rolling oil when it crosses the foreground boundary for the declared mill technology. Mark this row not applicable when production and stores records verify that no hot rolling oil was supplied; chemically different lubricants shall be added as separate dataset exchanges.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Hot rolling oil `b6d54639-2da8-49b3-89d2-e14324bb14c8`
 - Flow property / unit: Mass / kg
 - Amount rule: purchased or issued lubricant mass consumed by the declared production lots, corrected for inventory change and recovered lubricant returned to service
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_lubricant_records`
@@ -172,12 +184,14 @@ Record hot rolling oil when it crosses the foreground boundary for the declared 
 
 Record steel straps shipped with the coil separately from the net reference-product mass.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Steel baling band `56fe4f71-b594-4b55-8553-c87f2516737d`
 - Flow property / unit: Mass / kg
 - Amount rule: issued or purchased steel-strap mass attached to shipped coils in the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -199,12 +213,14 @@ No elementary input is prescribed. Water supplied by a utility or withdrawn unde
 
 Record only product passing the declared grade, dimension, surface and coil acceptance criteria. Packaging mass is excluded.
 
+Output measurement — measured net saleable product mass; normalize the foreground inventory to 1,000 kg. Source basis — 1,000 kg net saleable reference product.
+
 - Selected flow: Bars and rods, hot-rolled, in irregularly wound coils, of alloy steel; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
-- Amount rule: measured net saleable product mass; normalize the foreground inventory to 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net saleable reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -216,12 +232,14 @@ Record only product passing the declared grade, dimension, surface and coil acce
 
 Record oxide scale removed during descaling and rolling only when it leaves the declared foreground system for treatment, recovery or disposal.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Mill scale `763bdad1-b443-428a-89b6-371a6807fc6c`
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched mass plus closing storage inventory less opening storage inventory, attributed to the declared production lots
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass_records`
@@ -231,12 +249,14 @@ Record oxide scale removed during descaling and rolling only when it leaves the 
 
 Record alloy-steel swarf or dust leaving the foreground system when surface rectification by grinding or scarfing is performed. Mark the row not applicable only when production records show that no such operation occurred.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods for the applicable route.
+
 - Selected flow: Steel swarf `6a16eab5-8097-4e37-8d28-aa1e81b8bb5c`
 - Flow property / unit: Mass / kg
 - Amount rule: measured collected mass attributable to production lots that underwent surface rectification
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods for the applicable route
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_mass_records`
@@ -246,12 +266,14 @@ Record alloy-steel swarf or dust leaving the foreground system when surface rect
 
 Record used hot rolling oil only when it leaves the foreground system for external regeneration, treatment or disposal. Mark this row not applicable when no hot rolling oil was supplied or no used oil crossed the boundary.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched mass adjusted for opening and closing on-site waste storage
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_mass_records`
@@ -261,12 +283,14 @@ Record used hot rolling oil only when it leaves the foreground system for extern
 
 Record crop ends and off-specification hot-rolled rod only when they leave the declared foreground system. Material fully returned to an upstream steelmaking process inside the same declared system is tracked internally and not reported as an external waste output.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Off-specification alloy-steel hot-rolled rod; Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: measured dispatched mass adjusted for opening and closing reject inventory
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -276,12 +300,14 @@ Record crop ends and off-specification hot-rolled rod only when they leave the d
 
 Record cooling-water blowdown that crosses the foreground boundary to external wastewater treatment or discharge. Do not combine it with sanitary wastewater or unrelated site effluent.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: Hot-rolling cooling-water blowdown; Tiangong UUID unresolved
 - Flow property / unit: Volume / m3
 - Amount rule: measured blowdown volume attributable to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_metering`
@@ -293,12 +319,14 @@ Record cooling-water blowdown that crosses the foreground boundary to external w
 
 Record fossil carbon dioxide emitted to air from natural-gas combustion in reheating or holding furnaces within the foreground boundary. Do not include upstream gas-supply emissions in this direct elementary flow.
 
+Source basis — per 1,000 kg net saleable hot-rolled coiled bars and rods.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: site-measured or facility-verified direct fossil carbon-dioxide mass attributable to the declared production lots
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net saleable hot-rolled coiled bars and rods
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emissions_records`
@@ -317,18 +345,20 @@ No external quantitative ranges are prescribed in this candidate PCR. Important-
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `hot_rolling_and_coiling` | `alloy_steel_billet_input`; `alloy_steel_hot_rolled_coil_output`; `rejected_alloy_steel_rod_output` | certified weighbridge, scale, production and inventory records | heat or lot id; grade; feed mass; saleable coil mass; reject mass; crop-end mass; opening and closing work-in-process; scale id; calibration status | Link weighed inputs and outputs to heat or production-lot identifiers and reconcile inventory change | kg | each heat or lot; aggregate monthly | at least 12 consecutive representative months, or the full campaign when shorter | all lines and lots represented by the dataset | Sum verified lot records, adjust for inventory change, then normalize by verified net saleable product mass | calibrated-scale certificates; production reconciliation; grade certificates; inventory sign-off |
-| `cp_electricity_metering` | `hot_rolling_and_coiling` | `hot_rolling_electricity_input` | revenue, submeter or verified energy-management records | meter id; start and end reading; meter unit; line or equipment scope; outage; production lot or period; supplier; voltage; geography; calibration | Prefer line submeters; otherwise attribute site-meter electricity using documented operating hours or equipment load after subtracting non-foreground uses | kWh or MJ | continuous or shift readings; aggregate monthly | same representative period as product output | all included rolling-mill equipment and attributable auxiliaries | Sum attributable delivered electricity and convert to MJ without applying a primary-energy factor | meter calibration; invoices; submeter map; reconciliation to site total |
-| `cp_natural_gas_metering` | `hot_rolling_and_coiling` | `reheating_natural_gas_input` | corrected gas-meter and supplier records | meter id; volume; temperature; pressure; moisture basis; correction factor; burner and furnace id; production period; supplier geography | Read furnace or line meters; reconcile corrected volume to supplier invoices and production operating periods | m3 | continuous or shift readings; aggregate monthly | same representative period as product output | every reheating or holding furnace included in the dataset | Sum volume at one declared reference condition and allocate only documented shared-furnace use | meter calibration; supplier invoices; correction certificate; furnace operating log |
-| `cp_water_metering` | `hot_rolling_and_coiling` | `process_water_input`; `cooling_water_blowdown_output` | intake, make-up, return and blowdown meter records | meter id; intake; purchased make-up; exported return; blowdown; line scope; date; water source; water density and reference condition; treatment destination | Reconcile water-loop meters and distinguish internal recirculation from boundary-crossing make-up and blowdown | m3 raw readings; kg reported process-water input | daily or shift readings; aggregate monthly | same representative period as product output | rolling, descaling and cooling water systems attributable to the product | Calculate net boundary-crossing volumes, convert the process-water input to mass using documented density, and allocate shared systems using documented throughput or operating time | meter calibration; density record; water balance; utility invoice; discharge or treatment record |
-| `cp_lubricant_records` | `hot_rolling_and_coiling` | `rolling_lubricant_input`; `spent_rolling_lubricant_output` | purchase, issue, recovery and waste-dispatch records | product identity; issued mass; purchased mass; recovered mass; opening and closing stock; spent mass; destination; production period | Reconcile stores and waste records by chemically specific lubricant and line | kg | each issue and dispatch; aggregate monthly | same representative period as product output | all included rolling equipment | Consumption equals issues or purchases plus opening stock minus closing stock and verified return to service | safety data sheet; purchase invoice; stores ledger; waste transfer note |
-| `cp_packaging_records` | `hot_rolling_and_coiling` | `steel_strapping_input` | packaging bill of materials and issue records | strap specification; mass per strap or issued mass; number of straps; coil id; opening and closing stock | Link strap issues or bill-of-material counts to shipped coils and verify count-to-mass conversion | kg | each shipped coil; aggregate monthly | same representative period as product output | all reference-product coils shipped by the represented site | Sum verified attached strap mass; exclude it from net reference-product mass | packaging specification; calibrated sample mass; issue record; shipment record |
-| `cp_waste_mass_records` | `hot_rolling_and_coiling` | `mill_scale_output`; `grinding_swarf_output`; `spent_rolling_lubricant_output` | waste scale, storage and transfer records | waste identity; source operation; measured mass; opening and closing storage; internal return; destination; date; lot or period | Weigh each segregated waste stream and reconcile dispatches, storage change and internal returns | kg | each dispatch; aggregate monthly | same representative period as product output | all included process areas and waste stores | External output equals dispatch plus closing storage minus opening storage; exclude documented internal returns | scale calibration; waste transfer note; storage inventory; destination evidence |
-| `cp_direct_emissions_records` | `hot_rolling_and_coiling` | `reheating_fossil_co2_air` | continuous monitoring, stack test, or facility-verified direct-emissions inventory | source id; fossil fuel quantity and composition; monitored or calculated CO2; method; sampling period; production period; control status; uncertainty | Use site monitoring or a facility-verified inventory linked to included furnaces; retain the method and source-specific boundary | kg | continuous, test campaign, or verified reporting period; aggregate to dataset period | same representative period as product output | all direct fuel-combustion sources inside the foreground boundary | Sum source-specific fossil CO2 and attribute to represented product lots using direct records or documented furnace service | monitoring QA/QC; calibration; laboratory or verification report; source-to-furnace map |
+| `cp_material_mass_balance` | `hot_rolling_and_coiling` | `alloy_steel_billet_input`; `alloy_steel_hot_rolled_coil_output`; `rejected_alloy_steel_rod_output` | certified weighbridge, scale, production and inventory records | heat or lot id; grade; feed mass; saleable coil mass; reject mass; crop-end mass; opening and closing work-in-process; scale id; calibration status | Link weighed inputs and outputs to heat or production-lot identifiers and reconcile inventory change. Sum verified lot records, adjust for inventory change, then normalize by verified net saleable product mass | kg | each heat or lot; aggregate monthly | at least 12 consecutive representative months, or the full campaign when shorter | all lines and lots represented by the dataset | per 1000 kg reference flow | calibrated-scale certificates; production reconciliation; grade certificates; inventory sign-off |
+| `cp_electricity_metering` | `hot_rolling_and_coiling` | `hot_rolling_electricity_input` | revenue, submeter or verified energy-management records | meter id; start and end reading; meter unit; line or equipment scope; outage; production lot or period; supplier; voltage; geography; calibration | Prefer line submeters; otherwise attribute site-meter electricity using documented operating hours or equipment load after subtracting non-foreground uses. Sum attributable delivered electricity and convert to MJ without applying a primary-energy factor | kWh or MJ | continuous or shift readings; aggregate monthly | same representative period as product output | all included rolling-mill equipment and attributable auxiliaries | per 1000 kg reference flow | meter calibration; invoices; submeter map; reconciliation to site total |
+| `cp_natural_gas_metering` | `hot_rolling_and_coiling` | `reheating_natural_gas_input` | corrected gas-meter and supplier records | meter id; volume; temperature; pressure; moisture basis; correction factor; burner and furnace id; production period; supplier geography | Read furnace or line meters; reconcile corrected volume to supplier invoices and production operating periods. Sum volume at one declared reference condition and allocate only documented shared-furnace use | m3 | continuous or shift readings; aggregate monthly | same representative period as product output | every reheating or holding furnace included in the dataset | per 1000 kg reference flow | meter calibration; supplier invoices; correction certificate; furnace operating log |
+| `cp_water_metering` | `hot_rolling_and_coiling` | `process_water_input`; `cooling_water_blowdown_output` | intake, make-up, return and blowdown meter records | meter id; intake; purchased make-up; exported return; blowdown; line scope; date; water source; water density and reference condition; treatment destination | Reconcile water-loop meters and distinguish internal recirculation from boundary-crossing make-up and blowdown. Calculate net boundary-crossing volumes, convert the process-water input to mass using documented density, and allocate shared systems using documented throughput or operating time | m3 raw readings; kg reported process-water input | daily or shift readings; aggregate monthly | same representative period as product output | rolling, descaling and cooling water systems attributable to the product | per 1000 kg reference flow | meter calibration; density record; water balance; utility invoice; discharge or treatment record |
+| `cp_lubricant_records` | `hot_rolling_and_coiling` | `rolling_lubricant_input`; `spent_rolling_lubricant_output` | purchase, issue, recovery and waste-dispatch records | product identity; issued mass; purchased mass; recovered mass; opening and closing stock; spent mass; destination; production period | Reconcile stores and waste records by chemically specific lubricant and line. Consumption equals issues or purchases plus opening stock minus closing stock and verified return to service | kg | each issue and dispatch; aggregate monthly | same representative period as product output | all included rolling equipment | per 1000 kg reference flow | safety data sheet; purchase invoice; stores ledger; waste transfer note |
+| `cp_packaging_records` | `hot_rolling_and_coiling` | `steel_strapping_input` | packaging bill of materials and issue records | strap specification; mass per strap or issued mass; number of straps; coil id; opening and closing stock | Link strap issues or bill-of-material counts to shipped coils and verify count-to-mass conversion. Sum verified attached strap mass; exclude it from net reference-product mass | kg | each shipped coil; aggregate monthly | same representative period as product output | all reference-product coils shipped by the represented site | per 1000 kg reference flow | packaging specification; calibrated sample mass; issue record; shipment record |
+| `cp_waste_mass_records` | `hot_rolling_and_coiling` | `mill_scale_output`; `grinding_swarf_output`; `spent_rolling_lubricant_output` | waste scale, storage and transfer records | waste identity; source operation; measured mass; opening and closing storage; internal return; destination; date; lot or period | Weigh each segregated waste stream and reconcile dispatches, storage change and internal returns. External output equals dispatch plus closing storage minus opening storage; exclude documented internal returns | kg | each dispatch; aggregate monthly | same representative period as product output | all included process areas and waste stores | per 1000 kg reference flow | scale calibration; waste transfer note; storage inventory; destination evidence |
+| `cp_direct_emissions_records` | `hot_rolling_and_coiling` | `reheating_fossil_co2_air` | continuous monitoring, stack test, or facility-verified direct-emissions inventory | source id; fossil fuel quantity and composition; monitored or calculated CO2; method; sampling period; production period; control status; uncertainty | Use site monitoring or a facility-verified inventory linked to included furnaces; retain the method and source-specific boundary. Sum source-specific fossil CO2 and attribute to represented product lots using direct records or documented furnace service | kg | continuous, test campaign, or verified reporting period; aggregate to dataset period | same representative period as product output | all direct fuel-combustion sources inside the foreground boundary | per 1000 kg reference flow | monitoring QA/QC; calibration; laboratory or verification report; source-to-furnace map |
 
 ### Calculation Rules
 

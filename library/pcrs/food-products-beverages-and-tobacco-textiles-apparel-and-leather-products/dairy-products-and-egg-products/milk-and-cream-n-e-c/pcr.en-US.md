@@ -45,11 +45,11 @@ Tiangong flow Milk `84a8c346-2832-400b-a2a6-421ef7701958` is only a representati
 | How much | 1 kg net released product, excluding packaging mass |
 | How well | Passes all five scope gates and meets the declared composition, concentration or sweetening basis, physical state, heat treatment, packaging, and release specification |
 | How long or cycle | One declared production lot or representative production period at factory-gate release; shelf life and storage condition are qualifiers, not additional product quantity |
-| reference_flow_link | `cpc_22229_product_at_factory_gate` |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Milk `84a8c346-2832-400b-a2a6-421ef7701958` — representative only when the actual qualifying CPC 22229 product is milk; replace for cream or any non-matching product and require manual review |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -57,6 +57,8 @@ Tiangong flow Milk `84a8c346-2832-400b-a2a6-421ef7701958` is only a representati
 | Required qualifiers | commercial product name; milk versus cream identity; animal species and dairy-base origin; CPC parent-path and sibling-exclusion decision; concentration method and concentration basis; added sugar or other sweetener identity and content when applicable; released physical state; fat, protein, total-solids or dry-matter basis used by the product specification; heat-treatment route; homogenization status; ingredient formulation; bulk or packaging configuration; net mass; facility geography; reference period; factory-gate temperature or storage condition; shelf life; actual product-flow UUID; representative-flow fit decision and manual reviewer when replacement is required |
 
 Every required qualifier must be present in metadata, product description, process notes, reference-flow comment, or an equivalent foreground-package field. The given Milk UUID does not satisfy the product-flow requirement for cream or another non-matching n.e.c. product.
+
+Product and gate — `cpc_22229_product_at_factory_gate`
 
 ## 4. Measurement and Unit Rules
 
@@ -111,13 +113,15 @@ Every required qualifier must be present in metadata, product description, proce
 
 Raw cow milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Raw cow milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -126,13 +130,15 @@ Raw cow milk is recorded as one accepted dairy input when it crosses the receipt
 
 Raw buffalo milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Raw buffalo milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -141,13 +147,15 @@ Raw buffalo milk is recorded as one accepted dairy input when it crosses the rec
 
 Raw goat milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Raw goat milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -156,13 +164,15 @@ Raw goat milk is recorded as one accepted dairy input when it crosses the receip
 
 Raw sheep milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Raw sheep milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -171,13 +181,15 @@ Raw sheep milk is recorded as one accepted dairy input when it crosses the recei
 
 Raw camel milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Raw camel milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -186,13 +198,15 @@ Raw camel milk is recorded as one accepted dairy input when it crosses the recei
 
 Cow-milk cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Cow-milk cream
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -201,13 +215,15 @@ Cow-milk cream is recorded as one accepted dairy input when it crosses the recei
 
 Skim milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Skim milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -216,13 +232,15 @@ Skim milk is recorded as one accepted dairy input when it crosses the receipt bo
 
 Concentrated milk is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Concentrated milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -231,13 +249,15 @@ Concentrated milk is recorded as one accepted dairy input when it crosses the re
 
 Concentrated cream is recorded as one accepted dairy input when it crosses the receipt boundary; supplier identity, animal species where relevant, composition, lot, and net accepted mass are retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Concentrated cream
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted mass after rejection and inventory change for this dairy input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_identity_and_mass`
 - Sources: `codex-cxs-206-1999`; `unsd-cpc-22229`
@@ -246,13 +266,15 @@ Concentrated cream is recorded as one accepted dairy input when it crosses the r
 
 Sucrose is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Sucrose
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `unsd-cpc-22229`
@@ -261,13 +283,15 @@ Sucrose is recorded as one formulation or process-aid input when it is dosed int
 
 Glucose syrup is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Glucose syrup
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `unsd-cpc-22229`
@@ -276,13 +300,15 @@ Glucose syrup is recorded as one formulation or process-aid input when it is dos
 
 Fructose is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Fructose
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `unsd-cpc-22229`
@@ -291,13 +317,15 @@ Fructose is recorded as one formulation or process-aid input when it is dosed in
 
 Lactose is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Lactose
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `unsd-cpc-22229`
@@ -306,13 +334,15 @@ Lactose is recorded as one formulation or process-aid input when it is dosed int
 
 Sodium citrate is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Sodium citrate
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `eu-fdm-bref-2019`
@@ -321,13 +351,15 @@ Sodium citrate is recorded as one formulation or process-aid input when it is do
 
 Polydimethylsiloxane antifoam is recorded as one formulation or process-aid input when it is dosed into the represented production lot.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Polydimethylsiloxane antifoam
 - Flow property / unit: Mass / kg
 - Amount rule: measured issued mass net of documented returns, or batch dose calculated from the verified formulation and produced mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_formulation_records`
 - Sources: `eu-fdm-bref-2019`
@@ -336,13 +368,15 @@ Polydimethylsiloxane antifoam is recorded as one formulation or process-aid inpu
 
 Potable mains water supplied across the facility boundary for receipt and preparation is recorded separately from direct environmental withdrawals and recovered water.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Volume / m3
 - Amount rule: metered mains-water volume directly assigned to receipt and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -351,13 +385,15 @@ Potable mains water supplied across the facility boundary for receipt and prepar
 
 Electricity, medium voltage, grid mix consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Electricity, medium voltage, grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity consumption directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -366,13 +402,15 @@ Electricity, medium voltage, grid mix consumed by receipt and preparation is rec
 
 Purchased steam consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -381,13 +419,15 @@ Purchased steam consumed by receipt and preparation is recorded as one carrier e
 
 Purchased hot water consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -396,13 +436,15 @@ Purchased hot water consumed by receipt and preparation is recorded as one carri
 
 Natural gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -411,13 +453,15 @@ Natural gas consumed by receipt and preparation is recorded as one carrier excha
 
 Diesel fuel consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -426,13 +470,15 @@ Diesel fuel consumed by receipt and preparation is recorded as one carrier excha
 
 Liquefied petroleum gas consumed by receipt and preparation is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to receipt and preparation; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -441,13 +487,15 @@ Liquefied petroleum gas consumed by receipt and preparation is recorded as one c
 
 Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -456,13 +504,15 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 
 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -471,13 +521,15 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 
 R-404A refrigerant charged as make-up to refrigeration equipment serving receipt and preparation is recorded as one product input.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: R-404A refrigerant
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -490,13 +542,15 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving receipt
 
 Water, ground withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Water, ground
 - Flow property / unit: Volume / m3
 - Amount rule: metered direct withdrawal assigned to receipt and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -505,13 +559,15 @@ Water, ground withdrawn directly from the environment for receipt and preparatio
 
 Water, surface withdrawn directly from the environment for receipt and preparation is one elementary input and is not duplicated as mains-water supply.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Water, surface
 - Flow property / unit: Volume / m3
 - Amount rule: metered direct withdrawal assigned to receipt and preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -529,7 +585,7 @@ Prepared dairy mix is the single internal product transferred from receipt and p
 - Amount rule: measured transfer mass reconciled with dairy inputs, ingredients, retained inventory, co-products, and recorded losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_solids_balance`
@@ -544,7 +600,7 @@ Cream leaving standardization as a marketable co-product is recorded as one posi
 - Amount rule: measured output mass with composition and destination retained for the same production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
@@ -559,7 +615,7 @@ Skim milk leaving standardization as a marketable co-product is recorded as one 
 - Amount rule: measured output mass with composition and destination retained for the same production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
@@ -571,13 +627,15 @@ Skim milk leaving standardization as a marketable co-product is recorded as one 
 
 Rejected raw milk leaving receipt or preparation is recorded as one waste exchange with its measured destination retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Rejected raw milk
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-fdm-bref-2019`
@@ -586,13 +644,15 @@ Rejected raw milk leaving receipt or preparation is recorded as one waste exchan
 
 Rejected dairy cream leaving receipt or preparation is recorded as one waste exchange with its measured destination retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Rejected dairy cream
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-fdm-bref-2019`
@@ -601,13 +661,15 @@ Rejected dairy cream leaving receipt or preparation is recorded as one waste exc
 
 Dairy formulation spill leaving receipt or preparation is recorded as one waste exchange with its measured destination retained.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Dairy formulation spill
 - Flow property / unit: Mass / kg
 - Amount rule: measured waste mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-fdm-bref-2019`
@@ -618,13 +680,15 @@ Dairy formulation spill leaving receipt or preparation is recorded as one waste 
 
 Carbon dioxide, fossil, to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -633,13 +697,15 @@ Carbon dioxide, fossil, to air from on-site combustion serving receipt and prepa
 
 Methane to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -648,13 +714,15 @@ Methane to air from on-site combustion serving receipt and preparation is report
 
 Dinitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Dinitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -663,13 +731,15 @@ Dinitrogen monoxide to air from on-site combustion serving receipt and preparati
 
 Nitrogen monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -678,13 +748,15 @@ Nitrogen monoxide to air from on-site combustion serving receipt and preparation
 
 Nitrogen dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -693,13 +765,15 @@ Nitrogen dioxide to air from on-site combustion serving receipt and preparation 
 
 Carbon monoxide to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -708,13 +782,15 @@ Carbon monoxide to air from on-site combustion serving receipt and preparation i
 
 Sulfur dioxide to air from on-site combustion serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -723,13 +799,15 @@ Sulfur dioxide to air from on-site combustion serving receipt and preparation is
 
 Ammonia to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -738,13 +816,15 @@ Ammonia to air released from refrigeration equipment serving receipt and prepara
 
 1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -753,13 +833,15 @@ Ammonia to air released from refrigeration equipment serving receipt and prepara
 
 Pentafluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: Pentafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -768,13 +850,15 @@ Pentafluoroethane to air released from refrigeration equipment serving receipt a
 
 1,1,1-Trifluoroethane to air released from refrigeration equipment serving receipt and preparation is reported as one elementary output.
 
+Source basis — per measured kg of prepared dairy mix.
+
 - Selected flow: 1,1,1-Trifluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of prepared dairy mix
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -789,13 +873,15 @@ Pentafluoroethane to air released from refrigeration equipment serving receipt a
 
 Prepared dairy mix entering qualifying treatment is the same single internal product as the preparation-stage output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Prepared dairy mix
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass for the represented lot or period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-pef-2021-2279`
@@ -804,13 +890,15 @@ Prepared dairy mix entering qualifying treatment is the same single internal pro
 
 Potable mains water supplied across the facility boundary for qualifying treatment is recorded separately from direct environmental withdrawals and recovered water.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Potable mains water
 - Flow property / unit: Volume / m3
 - Amount rule: metered mains-water volume directly assigned to qualifying treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -819,13 +907,15 @@ Potable mains water supplied across the facility boundary for qualifying treatme
 
 Electricity, medium voltage, grid mix consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Electricity, medium voltage, grid mix
 - Flow property / unit: Energy / kWh
 - Amount rule: metered electricity consumption directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -834,13 +924,15 @@ Electricity, medium voltage, grid mix consumed by qualifying treatment is record
 
 Purchased steam consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Purchased steam
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -849,13 +941,15 @@ Purchased steam consumed by qualifying treatment is recorded as one carrier exch
 
 Purchased hot water consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Purchased hot water
 - Flow property / unit: Energy / MJ
 - Amount rule: metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -864,13 +958,15 @@ Purchased hot water consumed by qualifying treatment is recorded as one carrier 
 
 Natural gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -879,13 +975,15 @@ Natural gas consumed by qualifying treatment is recorded as one carrier exchange
 
 Diesel fuel consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Diesel fuel
 - Flow property / unit: Energy / MJ
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -894,13 +992,15 @@ Diesel fuel consumed by qualifying treatment is recorded as one carrier exchange
 
 Liquefied petroleum gas consumed by qualifying treatment is recorded as one carrier exchange and is kept separate from every other energy input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to qualifying treatment; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
 - Sources: `eu-fdm-bref-2019`
@@ -909,13 +1009,15 @@ Liquefied petroleum gas consumed by qualifying treatment is recorded as one carr
 
 Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Ammonia refrigerant (R-717)
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -924,13 +1026,15 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 
 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a) charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane refrigerant (HFC-134a)
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -939,13 +1043,15 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 
 R-404A refrigerant charged as make-up to refrigeration equipment serving qualifying treatment is recorded as one product input.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: R-404A refrigerant
 - Flow property / unit: Mass / kg
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -958,13 +1064,15 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving qualify
 
 Water, ground withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Water, ground
 - Flow property / unit: Volume / m3
 - Amount rule: metered direct withdrawal assigned to qualifying treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -973,13 +1081,15 @@ Water, ground withdrawn directly from the environment for qualifying treatment i
 
 Water, surface withdrawn directly from the environment for qualifying treatment is one elementary input and is not duplicated as mains-water supply.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Water, surface
 - Flow property / unit: Volume / m3
 - Amount rule: metered direct withdrawal assigned to qualifying treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -997,7 +1107,7 @@ Treated non-solid dairy product is the single internal product leaving the decla
 - Amount rule: measured output mass reconciled with the prepared mix, water removal, retained inventory, co-products, and recorded losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_mass_and_solids_balance`
@@ -1007,13 +1117,15 @@ Treated non-solid dairy product is the single internal product leaving the decla
 
 Process condensate recovered from concentration is one product output when it is reused or leaves the treatment accounting boundary.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Process condensate
 - Flow property / unit: Volume / m3
 - Amount rule: measured output quantity with quality, destination, and reuse or market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1022,13 +1134,15 @@ Process condensate recovered from concentration is one product output when it is
 
 Milk permeate leaving a membrane concentration operation as a usable co-product is recorded as one positive product output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Milk permeate
 - Flow property / unit: Mass / kg
 - Amount rule: measured output quantity with quality, destination, and reuse or market status retained
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-fdm-bref-2019`
@@ -1039,13 +1153,15 @@ Milk permeate leaving a membrane concentration operation as a usable co-product 
 
 Off-specification treated dairy product diverted from the treatment stage is recorded as one waste exchange.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Off-specification treated dairy product
 - Flow property / unit: Mass / kg
 - Amount rule: measured diverted mass assigned once to its recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_mass_and_solids_balance`
 - Sources: `eu-fdm-bref-2019`
@@ -1056,13 +1172,15 @@ Off-specification treated dairy product diverted from the treatment stage is rec
 
 Carbon dioxide, fossil, to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1071,13 +1189,15 @@ Carbon dioxide, fossil, to air from on-site combustion serving qualifying treatm
 
 Methane to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Methane to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1086,13 +1206,15 @@ Methane to air from on-site combustion serving qualifying treatment is reported 
 
 Dinitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Dinitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1101,13 +1223,15 @@ Dinitrogen monoxide to air from on-site combustion serving qualifying treatment 
 
 Nitrogen monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Nitrogen monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1116,13 +1240,15 @@ Nitrogen monoxide to air from on-site combustion serving qualifying treatment is
 
 Nitrogen dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Nitrogen dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1131,13 +1257,15 @@ Nitrogen dioxide to air from on-site combustion serving qualifying treatment is 
 
 Carbon monoxide to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Carbon monoxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1146,13 +1274,15 @@ Carbon monoxide to air from on-site combustion serving qualifying treatment is r
 
 Sulfur dioxide to air from on-site combustion serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Sulfur dioxide to air
 - Flow property / unit: Mass / kg
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1161,13 +1291,15 @@ Sulfur dioxide to air from on-site combustion serving qualifying treatment is re
 
 Ammonia to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Ammonia to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1176,13 +1308,15 @@ Ammonia to air released from refrigeration equipment serving qualifying treatmen
 
 1,1,1,2-Tetrafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1191,13 +1325,15 @@ Ammonia to air released from refrigeration equipment serving qualifying treatmen
 
 Pentafluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: Pentafluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1206,13 +1342,15 @@ Pentafluoroethane to air released from refrigeration equipment serving qualifyin
 
 1,1,1-Trifluoroethane to air released from refrigeration equipment serving qualifying treatment is reported as one elementary output.
 
+Source basis — per measured kg of treated intermediate.
+
 - Selected flow: 1,1,1-Trifluoroethane to air
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per measured kg of treated intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources: `eu-fdm-bref-2019`
@@ -1232,7 +1370,7 @@ Treated non-solid dairy product entering filling or bulk dispatch is the same si
 - Amount rule: measured mass transferred to filling or bulk dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_released_product`
@@ -1247,7 +1385,7 @@ Polyethylene terephthalate bottle crossing the facility boundary for the release
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1262,7 +1400,7 @@ High-density polyethylene bottle crossing the facility boundary for the released
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1277,7 +1415,7 @@ Glass bottle crossing the facility boundary for the released packaging configura
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1292,7 +1430,7 @@ Tinplate steel can crossing the facility boundary for the released packaging con
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1307,7 +1445,7 @@ Paperboard liquid-food carton crossing the facility boundary for the released pa
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1322,7 +1460,7 @@ Low-density polyethylene pouch crossing the facility boundary for the released p
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1337,7 +1475,7 @@ Polypropylene closure crossing the facility boundary for the released packaging 
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1352,7 +1490,7 @@ Aluminium foil seal crossing the facility boundary for the released packaging co
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1367,7 +1505,7 @@ Corrugated board box crossing the facility boundary for the released packaging c
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1382,7 +1520,7 @@ Wooden pallet crossing the facility boundary for the released packaging configur
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1397,7 +1535,7 @@ Low-density polyethylene stretch film crossing the facility boundary for the rel
 - Amount rule: measured component mass issued less documented returns, reconciled with filled units and the corresponding scrap stream
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1412,7 +1550,7 @@ Electricity, medium voltage, grid mix consumed by filling and factory-gate stora
 - Amount rule: metered electricity consumption directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -1427,7 +1565,7 @@ Purchased steam consumed by filling and factory-gate storage is recorded as one 
 - Amount rule: metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1442,7 +1580,7 @@ Purchased hot water consumed by filling and factory-gate storage is recorded as 
 - Amount rule: metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1457,7 +1595,7 @@ Natural gas consumed by filling and factory-gate storage is recorded as one carr
 - Amount rule: metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1472,7 +1610,7 @@ Diesel fuel consumed by filling and factory-gate storage is recorded as one carr
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1487,7 +1625,7 @@ Liquefied petroleum gas consumed by filling and factory-gate storage is recorded
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to filling and factory-gate storage; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -1502,7 +1640,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1517,7 +1655,7 @@ Ammonia refrigerant (R-717) charged as make-up to refrigeration equipment servin
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1532,7 +1670,7 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving filling
 - Amount rule: measured recharge mass from refrigerant service and inventory records; total system charge is not used as make-up
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1550,12 +1688,14 @@ R-404A refrigerant charged as make-up to refrigeration equipment serving filling
 
 The UUID-bearing Milk flow is retained as the reference only when the released qualifying product is milk. A cream or semantically different product requires a separately reviewed replacement flow before modelling or publication.
 
+Output measurement — exactly 1 kg net released product as the quantitative reference.
+
 - Selected flow: Milk `84a8c346-2832-400b-a2a6-421ef7701958`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
-- Amount rule: exactly 1 kg net released product as the quantitative reference
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Collection protocol: `cp_released_product`
@@ -1572,7 +1712,7 @@ Rejected filled dairy product leaving filling is recorded separately from every 
 - Amount rule: measured rejected product mass excluding separately recorded packaging mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1587,7 +1727,7 @@ Waste polyethylene terephthalate packaging generated during filling is recorded 
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1602,7 +1742,7 @@ Waste high-density polyethylene packaging generated during filling is recorded a
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1617,7 +1757,7 @@ Waste glass packaging generated during filling is recorded as one single-materia
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1632,7 +1772,7 @@ Waste tinplate steel packaging generated during filling is recorded as one singl
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1647,7 +1787,7 @@ Waste paperboard packaging generated during filling is recorded as one single-ma
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1662,7 +1802,7 @@ Waste low-density polyethylene packaging generated during filling is recorded as
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1677,7 +1817,7 @@ Waste polypropylene packaging generated during filling is recorded as one single
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1692,7 +1832,7 @@ Waste aluminium packaging generated during filling is recorded as one single-mat
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1707,7 +1847,7 @@ Waste corrugated board packaging generated during filling is recorded as one sin
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1722,7 +1862,7 @@ Waste wooden packaging generated during filling is recorded as one single-materi
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1737,7 +1877,7 @@ Waste low-density polyethylene stretch film generated during filling is recorded
 - Amount rule: measured scrap mass assigned once to the recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -1754,7 +1894,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving filling and facto
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1769,7 +1909,7 @@ Methane to air from on-site combustion serving filling and factory-gate storage 
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1784,7 +1924,7 @@ Dinitrogen monoxide to air from on-site combustion serving filling and factory-g
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1799,7 +1939,7 @@ Nitrogen monoxide to air from on-site combustion serving filling and factory-gat
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1814,7 +1954,7 @@ Nitrogen dioxide to air from on-site combustion serving filling and factory-gate
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1829,7 +1969,7 @@ Carbon monoxide to air from on-site combustion serving filling and factory-gate 
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1844,7 +1984,7 @@ Sulfur dioxide to air from on-site combustion serving filling and factory-gate s
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1859,7 +1999,7 @@ Ammonia to air released from refrigeration equipment serving filling and factory
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1874,7 +2014,7 @@ Ammonia to air released from refrigeration equipment serving filling and factory
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1889,7 +2029,7 @@ Pentafluoroethane to air released from refrigeration equipment serving filling a
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1904,7 +2044,7 @@ Pentafluoroethane to air released from refrigeration equipment serving filling a
 - Amount rule: calculated from opening charge, measured additions, closing charge, measured recovery, incident records, and verified blend composition where relevant
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -1925,7 +2065,7 @@ Potable mains water supplied across the facility boundary for cleaning and sanit
 - Amount rule: metered mains-water volume directly assigned to cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -1940,7 +2080,7 @@ Sodium hydroxide used for cleaning or sanitation is recorded as one chemical inp
 - Amount rule: measured commercial-product issue converted to active-substance mass with the retained verified concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1955,7 +2095,7 @@ Nitric acid used for cleaning or sanitation is recorded as one chemical input on
 - Amount rule: measured commercial-product issue converted to active-substance mass with the retained verified concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1970,7 +2110,7 @@ Peracetic acid used for cleaning or sanitation is recorded as one chemical input
 - Amount rule: measured commercial-product issue converted to active-substance mass with the retained verified concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -1985,7 +2125,7 @@ Sodium hypochlorite used for cleaning or sanitation is recorded as one chemical 
 - Amount rule: measured commercial-product issue converted to active-substance mass with the retained verified concentration
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -2000,7 +2140,7 @@ Electricity, medium voltage, grid mix consumed by cleaning, sanitation, and wast
 - Amount rule: metered electricity consumption directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -2015,7 +2155,7 @@ Purchased steam consumed by cleaning, sanitation, and wastewater management is r
 - Amount rule: metered delivered steam energy, or energy calculated from measured steam mass and retained supply conditions directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2030,7 +2170,7 @@ Purchased hot water consumed by cleaning, sanitation, and wastewater management 
 - Amount rule: metered delivered hot-water energy, or energy calculated from measured flow and retained supply and return temperatures directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2045,7 +2185,7 @@ Natural gas consumed by cleaning, sanitation, and wastewater management is recor
 - Amount rule: metered energy, or measured gas quantity converted with a documented supplier heating value directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2060,7 +2200,7 @@ Diesel fuel consumed by cleaning, sanitation, and wastewater management is recor
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2075,7 +2215,7 @@ Liquefied petroleum gas consumed by cleaning, sanitation, and wastewater managem
 - Amount rule: measured fuel quantity converted with a documented supplier heating value directly assigned to cleaning, sanitation, and wastewater management; shared totals are allocated once and reconciled
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_records`
@@ -2094,7 +2234,7 @@ Water, ground withdrawn directly from the environment for cleaning and sanitatio
 - Amount rule: metered direct withdrawal assigned to cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2109,7 +2249,7 @@ Water, surface withdrawn directly from the environment for cleaning and sanitati
 - Amount rule: metered direct withdrawal assigned to cleaning and sanitation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2130,7 +2270,7 @@ Dairy process wastewater leaving sanitation or wastewater management is recorded
 - Amount rule: metered wastewater volume transferred once to the recorded on-site or off-site treatment exchange
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2145,7 +2285,7 @@ Spent sodium hydroxide cleaning solution leaving sanitation or wastewater manage
 - Amount rule: measured separately collected mass; solution discharged into the wastewater system is included only in the wastewater row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -2160,7 +2300,7 @@ Spent nitric acid cleaning solution leaving sanitation or wastewater management 
 - Amount rule: measured separately collected mass; solution discharged into the wastewater system is included only in the wastewater row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -2175,7 +2315,7 @@ Spent peracetic acid sanitizer solution leaving sanitation or wastewater managem
 - Amount rule: measured separately collected mass; solution discharged into the wastewater system is included only in the wastewater row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -2190,7 +2330,7 @@ Spent sodium hypochlorite sanitizer solution leaving sanitation or wastewater ma
 - Amount rule: measured separately collected mass; solution discharged into the wastewater system is included only in the wastewater row
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -2205,7 +2345,7 @@ Wastewater-treatment sludge leaving sanitation or wastewater management is recor
 - Amount rule: measured wet mass and measured dry matter when used for treatment linkage or allocation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2220,7 +2360,7 @@ Screened dairy solids leaving sanitation or wastewater management is recorded as
 - Amount rule: measured collected mass assigned once to its recorded recovery or treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2237,7 +2377,7 @@ Carbon dioxide, fossil, to air from on-site combustion serving cleaning, sanitat
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2252,7 +2392,7 @@ Methane to air from on-site combustion serving cleaning, sanitation, and wastewa
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2267,7 +2407,7 @@ Dinitrogen monoxide to air from on-site combustion serving cleaning, sanitation,
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2282,7 +2422,7 @@ Nitrogen monoxide to air from on-site combustion serving cleaning, sanitation, a
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2297,7 +2437,7 @@ Nitrogen dioxide to air from on-site combustion serving cleaning, sanitation, an
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2312,7 +2452,7 @@ Carbon monoxide to air from on-site combustion serving cleaning, sanitation, and
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2327,7 +2467,7 @@ Sulfur dioxide to air from on-site combustion serving cleaning, sanitation, and 
 - Amount rule: measured stack mass or substance mass calculated from separately recorded fuel inputs and retained verified factors
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -2342,7 +2482,7 @@ Chemical oxygen demand to water is reported as one elementary output only for a 
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2357,7 +2497,7 @@ Biochemical oxygen demand to water is reported as one elementary output only for
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2372,7 +2512,7 @@ Total nitrogen to water is reported as one elementary output only for a direct t
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2387,7 +2527,7 @@ Total phosphorus to water is reported as one elementary output only for a direct
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2402,7 +2542,7 @@ Total suspended solids to water is reported as one elementary output only for a 
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2417,7 +2557,7 @@ Chloride to water is reported as one elementary output only for a direct treated
 - Amount rule: calculated from metered direct-discharge volume and a representative measured concentration using compatible units
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net released product after direct assignment or allocation
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater_records`
@@ -2439,15 +2579,15 @@ Chloride to water is reported as one elementary output only for a direct treated
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_identity_and_mass` | `receipt_and_preparation` | dairy base and accepted materials | receiving, supplier, certificate, scale, tank, and inventory records | product identity; supplier; species; lot; gross/net mass; composition; temperature; rejects; opening/closing inventory | calibrated scales or tanks reconciled to supplier and acceptance records | kg; composition unit | each delivery and lot | representative production period | all supplying points and receiving tanks | accepted input plus inventory change, assigned to represented lots | calibration; certificates; acceptance log; reconciliation |
-| `cp_formulation_records` | `receipt_and_preparation` | sweeteners and formulation ingredients | bill of materials, batch sheet, issue and return records | ingredient identity; lot; issued mass; return; dose; formulation version; produced mass | reconcile warehouse issue and batch dosing to released lots | kg | each batch | representative production period | all formulation lines | net issued mass assigned directly to lots | approved formulation; scale calibration; batch sign-off |
-| `cp_mass_and_solids_balance` | `receipt_and_preparation`; `qualifying_treatment` | intermediates, co-products, water removal, and losses | tank, meter, laboratory, inventory, recovery, and waste records | opening/closing inventory; wet mass; composition; transfers; recovered water; co-products; losses | reconcile wet mass and measured composition across each bounded process | kg; kg solids; m3 | each lot or production day | representative production period | all included vessels and lines | aggregate only after lot/process reconciliation | signed balance; laboratory QA; exception log |
-| `cp_utility_records` | all processes | electricity, fuel, heat, steam, cooling, and compressed air | submeter, invoice, fuel, runtime, and equipment records | carrier; meter start/end; quantity; unit; equipment; operating time; allocation key | prefer submeters; otherwise calculate from collected equipment records or allocate residual facility totals | kWh; MJ; carrier unit | continuous, each batch, or monthly | same period as product output | all included operations | direct assignment first; allocate only residual shared totals | meter calibration; invoice tie-out; calculation workbook |
-| `cp_released_product` | `filling_and_storage` | treated input and released reference product | filler, bulk-dispatch, scale, release, warehouse, and inventory records | actual product name; product-flow UUID; gate results; net mass; composition; package; release status; temperature; inventory | calibrated filling or dispatch measurement reconciled to released lots | kg | each lot | representative production period | all filling and bulk-dispatch lines | accepted released net mass only | release certificate; scale calibration; manual flow-fit review |
-| `cp_packaging_records` | `filling_and_storage` | packaging and packaging waste | bill of materials, issue, return, scrap, and filled-unit records | material; component; unit mass; issued quantity; returns; scrap; filled units | mass records or count multiplied by measured component mass | kg; item count | each lot or shift | representative production period | all packaging lines | net material by component per released mass | supplier specification; count-to-mass check; reconciliation |
-| `cp_cleaning_records` | `sanitation_and_effluent` | water and cleaning agents | CIP recipe, flowmeter, dosing, purchase, and cycle records | circuit; cycle; water; chemical identity; concentration; dose; duration; recovered volume | meter water and chemical dose by circuit; reconcile purchases and inventory | m3; kg | each cycle or shift | representative production period | all product-contact circuits and cleaning areas | direct cycle assignment first; allocate shared cycles transparently | meter calibration; recipe control; issue reconciliation |
-| `cp_water_and_wastewater_records` | `receipt_and_preparation`; `qualifying_treatment`; `sanitation_and_effluent` | mains water, direct water withdrawals, recovered water, wastewater, sludge, and water emissions | flowmeter, sample, laboratory, sludge, and dispatch records | source; volume; destination; concentration; sampling time; sludge wet/dry mass; treatment route | meter flows and use representative sampling for calculated loads | m3; kg; concentration unit | continuous volume and plan-defined sampling | representative production period | all drains, recovery points, and treatment outlets | prevent double counting between off-site waste flow and direct emission | calibration; chain of custody; laboratory QA; dispatch tickets |
-| `cp_direct_emission_records` | `receipt_and_preparation`; `qualifying_treatment`; `filling_and_storage`; `sanitation_and_effluent` | direct combustion and refrigerant emissions | fuel, stack, refrigerant charge, service, recovery, and incident records | substance; compartment; fuel; measured emission; charge; additions; recovery; factor | direct measurement or transparent calculation from collected records | kg | event, service, or reporting period | representative production period | all included combustion and refrigeration equipment | substance-specific totals assigned to causing operations | monitoring report; service log; factor/version record |
+| `cp_material_identity_and_mass` | `receipt_and_preparation` | dairy base and accepted materials | receiving, supplier, certificate, scale, tank, and inventory records | product identity; supplier; species; lot; gross/net mass; composition; temperature; rejects; opening/closing inventory | calibrated scales or tanks reconciled to supplier and acceptance records. accepted input plus inventory change, assigned to represented lots | kg; composition unit | each delivery and lot | representative production period | all supplying points and receiving tanks | per 1 kg reference flow | calibration; certificates; acceptance log; reconciliation |
+| `cp_formulation_records` | `receipt_and_preparation` | sweeteners and formulation ingredients | bill of materials, batch sheet, issue and return records | ingredient identity; lot; issued mass; return; dose; formulation version; produced mass | reconcile warehouse issue and batch dosing to released lots. net issued mass assigned directly to lots | kg | each batch | representative production period | all formulation lines | per 1 kg reference flow | approved formulation; scale calibration; batch sign-off |
+| `cp_mass_and_solids_balance` | `receipt_and_preparation`; `qualifying_treatment` | intermediates, co-products, water removal, and losses | tank, meter, laboratory, inventory, recovery, and waste records | opening/closing inventory; wet mass; composition; transfers; recovered water; co-products; losses | reconcile wet mass and measured composition across each bounded process. aggregate only after lot/process reconciliation | kg; kg solids; m3 | each lot or production day | representative production period | all included vessels and lines | per 1 kg reference flow | signed balance; laboratory QA; exception log |
+| `cp_utility_records` | all processes | electricity, fuel, heat, steam, cooling, and compressed air | submeter, invoice, fuel, runtime, and equipment records | carrier; meter start/end; quantity; unit; equipment; operating time; allocation key | prefer submeters; otherwise calculate from collected equipment records or allocate residual facility totals. direct assignment first; allocate only residual shared totals | kWh; MJ; carrier unit | continuous, each batch, or monthly | same period as product output | all included operations | per 1 kg reference flow | meter calibration; invoice tie-out; calculation workbook |
+| `cp_released_product` | `filling_and_storage` | treated input and released reference product | filler, bulk-dispatch, scale, release, warehouse, and inventory records | actual product name; product-flow UUID; gate results; net mass; composition; package; release status; temperature; inventory | calibrated filling or dispatch measurement reconciled to released lots. accepted released net mass only | kg | each lot | representative production period | all filling and bulk-dispatch lines | per 1 kg reference flow | release certificate; scale calibration; manual flow-fit review |
+| `cp_packaging_records` | `filling_and_storage` | packaging and packaging waste | bill of materials, issue, return, scrap, and filled-unit records | material; component; unit mass; issued quantity; returns; scrap; filled units | mass records or count multiplied by measured component mass. net material by component per released mass | kg; item count | each lot or shift | representative production period | all packaging lines | per 1 kg reference flow | supplier specification; count-to-mass check; reconciliation |
+| `cp_cleaning_records` | `sanitation_and_effluent` | water and cleaning agents | CIP recipe, flowmeter, dosing, purchase, and cycle records | circuit; cycle; water; chemical identity; concentration; dose; duration; recovered volume | meter water and chemical dose by circuit; reconcile purchases and inventory. direct cycle assignment first; allocate shared cycles transparently | m3; kg | each cycle or shift | representative production period | all product-contact circuits and cleaning areas | per 1 kg reference flow | meter calibration; recipe control; issue reconciliation |
+| `cp_water_and_wastewater_records` | `receipt_and_preparation`; `qualifying_treatment`; `sanitation_and_effluent` | mains water, direct water withdrawals, recovered water, wastewater, sludge, and water emissions | flowmeter, sample, laboratory, sludge, and dispatch records | source; volume; destination; concentration; sampling time; sludge wet/dry mass; treatment route | meter flows and use representative sampling for calculated loads. prevent double counting between off-site waste flow and direct emission | m3; kg; concentration unit | continuous volume and plan-defined sampling | representative production period | all drains, recovery points, and treatment outlets | per 1 kg reference flow | calibration; chain of custody; laboratory QA; dispatch tickets |
+| `cp_direct_emission_records` | `receipt_and_preparation`; `qualifying_treatment`; `filling_and_storage`; `sanitation_and_effluent` | direct combustion and refrigerant emissions | fuel, stack, refrigerant charge, service, recovery, and incident records | substance; compartment; fuel; measured emission; charge; additions; recovery; factor | direct measurement or transparent calculation from collected records. substance-specific totals assigned to causing operations | kg | event, service, or reporting period | representative production period | all included combustion and refrigeration equipment | per 1 kg reference flow | monitoring report; service log; factor/version record |
 
 ### Calculation Rules
 
@@ -2459,6 +2599,7 @@ Chloride to water is reported as one elementary output only for a direct treated
 | `calc_allocation` | residual shared burdens | attributed amount i = shared amount x documented factor i; factors are derived from same-period foreground physical or economic records and sum to 1 | shared total; output records; factor basis | attributed amount by output | `eu-pef-2021-2279` |
 | `calc_refrigerant_loss` | refrigeration systems | emitted refrigerant = opening charge + additions - closing charge - recovered amount; reconcile negative or unexplained results | charge, additions, closing charge, recovery | kg emitted by refrigerant species | `eu-fdm-bref-2019` |
 | `calc_direct_water_load` | direct wastewater discharge | discharged substance load = metered discharge volume x representative measured concentration using compatible units | volume; concentration; conversion | kg substance emitted | `eu-fdm-bref-2019` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

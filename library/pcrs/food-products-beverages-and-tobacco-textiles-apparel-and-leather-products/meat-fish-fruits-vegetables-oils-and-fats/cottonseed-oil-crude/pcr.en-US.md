@@ -33,11 +33,11 @@ The scope includes seed receiving and cleaning, residual-lint removal, dehulling
 | How much | 1 kg of crude cottonseed oil |
 | How well | Clarified but unrefined oil, measured at the oil-mill gate; the dataset shall disclose moisture, insoluble impurities, and residual solvent status rather than assume a refined-oil specification |
 | How long or cycle | One production accounting period represented by the foreground data, normally a continuous campaign or annual period |
-| reference_flow_link | One kilogram of dispatchable crude cottonseed oil after route-specific extraction and clarification |
+| reference_flow_link | `crude_cottonseed_oil_reference` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Cottonseed oil, crude — Tiangong UUID unresolved |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The scope includes seed receiving and cleaning, residual-lint removal, dehulling
 | Required qualifiers | extraction route; direct-extraction, expander, or prepress configuration; cottonseed receipt condition and moisture basis; product moisture and insoluble-impurity basis; residual solvent status; geography; technology and equipment vintage; reporting period; co-product treatment and allocation choice; solvent recovery configuration; purchased versus on-site steam/heat; wastewater-treatment boundary |
 
 When constructing a foreground data package, every item listed in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — One kilogram of dispatchable crude cottonseed oil after route-specific extraction and clarification
 
 ## 4. Measurement and Unit Rules
 
@@ -106,7 +108,7 @@ Record non-planting cottonseed crossing the mill gate, including receipt moistur
 - Amount rule: Net received mass from calibrated weighbridge or scale records, adjusted only for separately documented rejected loads
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_preparation_records`
@@ -121,7 +123,7 @@ Record metered electricity used by conveyors, screens, aspirators, saw delinting
 - Amount rule: Metered or allocated electricity for seed preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_preparation_records`
@@ -144,7 +146,7 @@ Record marketable linters separated after seed receipt as a co-product.
 - Amount rule: Measured dry or as-produced linter mass with basis declared
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_preparation_records`
@@ -159,7 +161,7 @@ Record hulls leaving seed preparation for sale, feed use, energy use, or another
 - Amount rule: Measured hull mass by destination and moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_preparation_records`
@@ -176,7 +178,7 @@ Record sticks, stones, metal, dirt, and non-marketable seed-cleaning rejects as 
 - Amount rule: Measured reject mass sent to the declared treatment or disposal destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_seed_preparation_records`
@@ -193,7 +195,7 @@ Record measured or calculated particulate matter released after installed contro
 - Amount rule: Stack measurements plus documented fugitive estimate for the seed-preparation process
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_air_emission_records`
@@ -214,7 +216,7 @@ Record the internal kernel stream from seed preparation; reconcile this transfer
 - Amount rule: Internal transfer mass from dehulling to conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -229,7 +231,7 @@ Record electricity used by flaking rolls, cookers, expanders when present, drive
 - Amount rule: Metered or allocated electricity for conditioning, flaking, cooking, and declared expansion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -244,7 +246,7 @@ Record water directly added to control moisture during conditioning or cooking.
 - Amount rule: Metered or batch-record water addition, excluding recirculated condensate recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -259,7 +261,7 @@ Record purchased or internally transferred steam only when steam conditioning or
 - Amount rule: Metered steam delivered to the conditioner or cooker; mark not applicable when no steam is used
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -282,7 +284,7 @@ Record the internal prepared material sent to the declared pressing or direct-so
 - Amount rule: Internal transfer mass to pressing or extraction, including declared expander treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_conditioning_records`
@@ -307,7 +309,7 @@ Record the internal press feed only for mechanical-only or prepress-solvent rout
 - Amount rule: Internal transfer mass entering the press
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -322,7 +324,7 @@ Record electricity used by screw presses, feeders, pumps, and local controls.
 - Amount rule: Metered or equipment-allocated electricity for pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -345,7 +347,7 @@ Record the unclarified internal oil stream sent to crude-oil clarification.
 - Amount rule: Measured oil mass leaving the press and associated screening equipment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -360,7 +362,7 @@ Record press cake as a marketable co-product for a mechanical-only route or as i
 - Amount rule: Measured press-cake mass split by destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_pressing_records`
@@ -385,7 +387,7 @@ Record conditioned flakes or expanded material only for a direct/expander-solven
 - Amount rule: Internal transfer mass entering the extractor from conditioning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
@@ -400,7 +402,7 @@ Record press cake entering the extractor only for a prepress-solvent route.
 - Amount rule: Internal transfer mass entering the extractor from pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
@@ -415,7 +417,7 @@ Record purchased n-hexane entering the closed solvent circuit; recovered solvent
 - Amount rule: Purchases plus opening inventory minus closing inventory, reconciled with recovered solvent and losses
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance_records`
@@ -430,7 +432,7 @@ Record electricity used by the extractor, pumps, conveyors, and solvent-recovery
 - Amount rule: Metered or equipment-allocated electricity for the extraction process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
@@ -453,7 +455,7 @@ Record the internal oil-and-hexane solution transferred to evaporation and strip
 - Amount rule: Measured or mass-balance-calculated miscella transfer mass and composition
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_extraction_records`
@@ -468,7 +470,7 @@ Record extracted solids transferred to the desolventizer-toaster, with retained-
 - Amount rule: Measured extractor solids output and sampled solvent content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_extraction_records`
@@ -487,7 +489,7 @@ Record extractor vents and documented fugitive losses assigned to extraction.
 - Amount rule: Measured vent emissions plus equipment-leak estimate, reconciled to the site solvent balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance_records`
@@ -508,7 +510,7 @@ Record the internal miscella transferred from extraction.
 - Amount rule: Reconciled internal transfer mass and oil/hexane composition
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_desolventizing_records`
@@ -523,7 +525,7 @@ Record the internal meal transfer from extraction.
 - Amount rule: Reconciled internal transfer mass and retained-solvent content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desolventizing_records`
@@ -538,7 +540,7 @@ Record direct and indirect steam used by evaporators, stripper, and desolventize
 - Amount rule: Metered steam delivered to desolventizing and stripping
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desolventizing_records`
@@ -553,7 +555,7 @@ Record electricity for evaporators, vacuum equipment, condensers, pumps, meal dr
 - Amount rule: Metered or equipment-allocated electricity for desolventizing, stripping, drying, cooling, and solvent recovery
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desolventizing_records`
@@ -576,7 +578,7 @@ Record desolventized internal crude oil transferred to clarification.
 - Amount rule: Measured stripped crude-oil mass at transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desolventizing_records`
@@ -591,7 +593,7 @@ Record meal leaving drying and cooling as a co-product, with moisture and residu
 - Amount rule: Measured meal mass by sale or use destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_desolventizing_records`
@@ -608,7 +610,7 @@ Record aqueous condensate leaving phase separation or distillation for treatment
 - Amount rule: Metered wastewater mass with measured hexane content
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -625,7 +627,7 @@ Record main-vent, meal-dryer, meal-cooler, storage, and fugitive hexane losses a
 - Amount rule: Measured and calculated emissions reconciled to the site solvent balance
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_solvent_balance_records`
@@ -646,7 +648,7 @@ Record pressed oil entering clarification only for mechanical-only or prepress-s
 - Amount rule: Reconciled internal transfer mass from pressing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -661,7 +663,7 @@ Record stripped oil entering clarification only for solvent routes.
 - Amount rule: Reconciled internal transfer mass from desolventizing and stripping
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -676,7 +678,7 @@ Record electricity for screens, settling or centrifugation, filtration, pumps, a
 - Amount rule: Metered or equipment-allocated electricity for crude-oil clarification and transfer
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -691,7 +693,7 @@ Record process water that contacts oil or clarification equipment, excluding gen
 - Amount rule: Metered water entering clarification equipment or oil-contact washing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -706,7 +708,7 @@ Record the actual purchased alkaline cleaning formulation used on oil-contact or
 - Amount rule: Issue or purchase records allocated to the crude-oil production line
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -724,12 +726,14 @@ Record the actual purchased alkaline cleaning formulation used on oil-contact or
 
 Record the reference product after clarification and before any refining step.
 
+Output measurement — 1 kg reference output; reporting-period dispatchable output is normalized to this amount.
+
 - Selected flow: Cottonseed oil, crude — Tiangong UUID unresolved
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference output; reporting-period dispatchable output is normalized to this amount
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Collection protocol: `cp_clarification_records`
@@ -744,7 +748,7 @@ Record separated oil-bearing fines or foots by actual destination. If a site cal
 - Amount rule: Measured foots mass sent back to meal, recovered, sold, treated, or disposed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_clarification_records`
@@ -761,7 +765,7 @@ Record wastewater leaving clarification and equipment cleaning for on-site or ex
 - Amount rule: Metered discharge mass with destination and oil/solids content documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_records`
@@ -784,7 +788,7 @@ Record natural gas only when used in an on-site boiler or direct heater within t
 - Amount rule: Metered fuel quantity converted with documented lower heating value
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_generation_records`
@@ -799,7 +803,7 @@ Record fuel oil as a separate alternative fuel when actually burned; do not comb
 - Amount rule: Tank or purchase records corrected for opening and closing stock
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_heat_generation_records`
@@ -814,7 +818,7 @@ Record externally supplied make-up water entering on-site steam generation.
 - Amount rule: Metered boiler make-up water net of returned condensate
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_generation_records`
@@ -829,7 +833,7 @@ Record boiler-house electricity for pumps, fans, controls, and fuel handling.
 - Amount rule: Metered or equipment-allocated boiler-house electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_generation_records`
@@ -852,7 +856,7 @@ Record steam transferred internally to conditioning, desolventizing, stripping, 
 - Amount rule: Metered generated steam net of blowdown and distribution losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_heat_generation_records`
@@ -866,12 +870,14 @@ Record steam transferred internally to conditioning, desolventizing, stripping, 
 
 Record fossil carbon dioxide released from on-site fuel combustion.
 
+Source basis — per 1 kg crude cottonseed oil.
+
 - Selected flow: Carbon dioxide, fossil, to air — Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Direct measurement or fuel-specific calculation from collected fuel use and documented carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -881,12 +887,14 @@ Record fossil carbon dioxide released from on-site fuel combustion.
 
 Record carbon monoxide released from the actual boiler or direct heater.
 
+Source basis — per 1 kg crude cottonseed oil.
+
 - Selected flow: Carbon monoxide, to air — Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission or calculation from collected fuel use and a documented equipment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -896,12 +904,14 @@ Record carbon monoxide released from the actual boiler or direct heater.
 
 Record nitrogen oxides released from the actual boiler or direct heater.
 
+Source basis — per 1 kg crude cottonseed oil.
+
 - Selected flow: Nitrogen oxides, to air — Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission or calculation from collected fuel use and a documented equipment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -911,12 +921,14 @@ Record nitrogen oxides released from the actual boiler or direct heater.
 
 Record sulfur dioxide from the actual fuel sulfur content; mark not applicable only with evidence that no sulfur-bearing fuel is burned.
 
+Source basis — per 1 kg crude cottonseed oil.
+
 - Selected flow: Sulfur dioxide, to air — Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured emission or sulfur balance from collected fuel quantity and sulfur content
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -926,12 +938,14 @@ Record sulfur dioxide from the actual fuel sulfur content; mark not applicable o
 
 Record particulate matter emitted after controls from the on-site boiler or direct heater.
 
+Source basis — per 1 kg crude cottonseed oil.
+
 - Selected flow: Particulate matter, to air — Tiangong UUID unresolved
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack emission or calculation from collected fuel use and a documented equipment-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Fuel inventory (`fuel_inventory`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_combustion_emission_records`
@@ -952,7 +966,7 @@ Record electricity used by on-site equalisation, separation, aeration, pumping, 
 - Amount rule: Metered or equipment-allocated wastewater-treatment electricity
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -969,7 +983,7 @@ Record the internal wastewater transfer from solvent recovery when that route ap
 - Amount rule: Reconciled internal transfer mass and pollutant load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -984,7 +998,7 @@ Record the internal wastewater transfer from clarification and cleaning.
 - Amount rule: Reconciled internal transfer mass and pollutant load
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -1007,7 +1021,7 @@ Record treated effluent leaving the foreground boundary, with receiving destinat
 - Amount rule: Metered effluent mass or volume with density basis and pollutant concentrations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -1022,7 +1036,7 @@ Record dewatered or wet sludge leaving treatment, with solids basis and destinat
 - Amount rule: Measured sludge mass with dry-solids fraction and treatment destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg crude cottonseed oil
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment_records`
@@ -1041,22 +1055,24 @@ Record dewatered or wet sludge leaving treatment, with solids basis and destinat
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_seed_preparation_records` | `seed_preparation` | cottonseed, electricity, linters, hulls, rejects | weighbridge, scale, meter, production log | receipt mass; moisture; foreign matter; electricity; linter mass; hull mass; reject mass | calibrated instruments and reconciled production records | kg; kWh | each load or shift, aggregated monthly | representative continuous campaign or at least 12 months | all seed-preparation equipment serving the product | sum external flows and reconcile prepared-kernel transfer by mass | calibration certificates; weigh tickets; meter mapping; reconciliation |
-| `cp_conditioning_records` | `conditioning_flaking` | meats, water, steam, electricity | transfer scale, flowmeter, steam meter, electricity meter, batch log | feed and output mass; moisture; water; steam; electricity; expander status | direct metering or documented equipment allocation | kg; kWh | shift or batch | same reporting period as reference product | all conditioning, flaking, cooking, and expansion equipment | sum by declared route and reconcile internal transfers | meter calibration; operating log; moisture tests |
-| `cp_pressing_records` | `mechanical_pressing` | press feed, electricity, oil, cake | scale, electricity meter, press log | feed mass; electricity; pressed oil; cake mass; cake destination | direct measurement or documented equipment allocation | kg; kWh | shift or batch | route operating period | all presses serving the declared route | aggregate only periods when pressing operates | scale calibration; press log; mass balance |
-| `cp_extraction_records` | `hexane_extraction` | extractor feeds, electricity, miscella, solvent-laden meal | transfer measurement, electricity meter, composition sample | feed mass by route; electricity; miscella mass and composition; meal mass and solvent content | direct measurement and laboratory sampling | kg; kWh; mass fraction | shift or batch | solvent-route operating period | extractor and assigned auxiliaries | reconcile oil, solids, water, and solvent transfers | meter calibration; laboratory methods; solvent balance |
-| `cp_desolventizing_records` | `desolventizing_stripping` | miscella, meal, steam, electricity, crude oil, meal output | transfer scale, steam and electricity meters, lab sample | internal inputs; steam; electricity; crude oil; meal; moisture; residual solvent | direct measurement and laboratory sampling | kg; kWh; mass fraction | shift or batch | solvent-route operating period | evaporators, stripper, desolventizer-toaster, dryer, cooler, condensers | aggregate route-specific operation and reconcile internal transfers | calibration; lab QA; production balance |
-| `cp_solvent_balance_records` | `hexane_extraction`; `desolventizing_stripping` | make-up hexane and air loss | tank gauge, purchases, flowmeter, stack test, leak survey | opening stock; purchases; closing stock; recovered hexane; retained solvent; wastewater solvent; vent emissions; fugitive estimate | site solvent mass balance supported by measurements | kg | daily or monthly balance; annual reconciliation | full solvent-route reporting period | all solvent storage and solvent-using/recovery equipment | purchases plus opening stock minus closing stock minus retained/recovered transfers equals loss, with uncertainty disclosed | tank calibration; purchase records; stack test; leak survey; closure error |
-| `cp_clarification_records` | `crude_oil_clarification` | oil transfers, reference product, electricity, water, cleaning agent, foots | tank or scale records, meters, issue logs, lab tests | input oil; dispatchable crude oil; electricity; water; cleaning agent; foots; moisture; insoluble impurities; residual solvent | direct measurement and representative sampling | kg; kWh; mass fraction | batch or shift | full product reporting period | clarification, filtration, tanks, and assigned cleaning | reconcile incoming oil to crude oil, foots, wastewater, and stock change | tank calibration; laboratory QA; cleaning issue records; mass balance |
-| `cp_heat_generation_records` | `onsite_heat_generation` | fuels, feed water, electricity, steam | fuel meter or tank, invoices, water and electricity meters, steam meter | natural gas; fuel oil; lower heating value; water; electricity; steam; condensate return; blowdown | direct measurement and stock reconciliation | MJ; kg; kWh | daily or monthly | full reporting period | on-site boilers and direct heaters serving foreground production | allocate only after metered subdivision where feasible | meter calibration; fuel certificates; boiler log; steam balance |
-| `cp_combustion_emission_records` | `onsite_heat_generation` | combustion emissions | stack measurements or fuel-specific calculation | fuel quantity; carbon and sulfur content; stack concentration and flow; operating hours; emission factors | direct monitoring or documented calculation from collected activity data | kg | permit or monitoring frequency and annual aggregation | full reporting period | each boiler or direct heater in scope | sum measured/calculated emissions without double counting | stack-test report; fuel analysis; calculation workbook |
-| `cp_wastewater_records` | `desolventizing_stripping`; `crude_oil_clarification` | wastewater | flowmeter, tank record, laboratory analysis | flow; oil and grease; suspended solids; hexane where applicable; destination | continuous or batch flow measurement and representative sampling | kg or m3; concentration | daily or batch | full operating period | all in-scope wastewater sources | aggregate mass and pollutant loads by source and destination | flowmeter calibration; chain of custody; laboratory QA |
-| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | treated effluent, electricity, sludge | influent/effluent meters, electricity meter, sludge scale, lab tests | influent; effluent; electricity; sludge mass; dry solids; pollutant concentrations; destination | direct measurement and laboratory analysis | kg; m3; kWh; concentration | daily, batch, or permit frequency | full treatment operating period | on-site wastewater-treatment plant | reconcile influent, effluent, sludge, evaporation, and stock change | calibration; permit reports; lab QA; treatment balance |
-| `cp_air_emission_records` | `seed_preparation` | process dust | stack test, bag-filter/cyclone monitoring, fugitive survey | concentration; gas flow; operating time; control status; fugitive estimate | direct monitoring and documented calculation | kg | monitoring frequency and annual aggregation | full operating period | receiving, cleaning, delinting, dehulling, and meal handling assigned to this PCR | sum controlled and fugitive emissions by source | stack-test report; control inspection; calculation workbook |
+| `cp_seed_preparation_records` | `seed_preparation` | cottonseed, electricity, linters, hulls, rejects | weighbridge, scale, meter, production log | receipt mass; moisture; foreign matter; electricity; linter mass; hull mass; reject mass | calibrated instruments and reconciled production records. sum external flows and reconcile prepared-kernel transfer by mass | kg; kWh | each load or shift, aggregated monthly | representative continuous campaign or at least 12 months | all seed-preparation equipment serving the product | per 1 kg reference flow | calibration certificates; weigh tickets; meter mapping; reconciliation |
+| `cp_conditioning_records` | `conditioning_flaking` | meats, water, steam, electricity | transfer scale, flowmeter, steam meter, electricity meter, batch log | feed and output mass; moisture; water; steam; electricity; expander status | direct metering or documented equipment allocation. sum by declared route and reconcile internal transfers | kg; kWh | shift or batch | same reporting period as reference product | all conditioning, flaking, cooking, and expansion equipment | per 1 kg reference flow | meter calibration; operating log; moisture tests |
+| `cp_pressing_records` | `mechanical_pressing` | press feed, electricity, oil, cake | scale, electricity meter, press log | feed mass; electricity; pressed oil; cake mass; cake destination | direct measurement or documented equipment allocation. aggregate only periods when pressing operates | kg; kWh | shift or batch | route operating period | all presses serving the declared route | per 1 kg reference flow | scale calibration; press log; mass balance |
+| `cp_extraction_records` | `hexane_extraction` | extractor feeds, electricity, miscella, solvent-laden meal | transfer measurement, electricity meter, composition sample | feed mass by route; electricity; miscella mass and composition; meal mass and solvent content | direct measurement and laboratory sampling. reconcile oil, solids, water, and solvent transfers | kg; kWh; mass fraction | shift or batch | solvent-route operating period | extractor and assigned auxiliaries | per 1 kg reference flow | meter calibration; laboratory methods; solvent balance |
+| `cp_desolventizing_records` | `desolventizing_stripping` | miscella, meal, steam, electricity, crude oil, meal output | transfer scale, steam and electricity meters, lab sample | internal inputs; steam; electricity; crude oil; meal; moisture; residual solvent | direct measurement and laboratory sampling. aggregate route-specific operation and reconcile internal transfers | kg; kWh; mass fraction | shift or batch | solvent-route operating period | evaporators, stripper, desolventizer-toaster, dryer, cooler, condensers | per 1 kg reference flow | calibration; lab QA; production balance |
+| `cp_solvent_balance_records` | `hexane_extraction`; `desolventizing_stripping` | make-up hexane and air loss | tank gauge, purchases, flowmeter, stack test, leak survey | opening stock; purchases; closing stock; recovered hexane; retained solvent; wastewater solvent; vent emissions; fugitive estimate | site solvent mass balance supported by measurements. purchases plus opening stock minus closing stock minus retained/recovered transfers equals loss, with uncertainty disclosed | kg | daily or monthly balance; annual reconciliation | full solvent-route reporting period | all solvent storage and solvent-using/recovery equipment | per 1 kg reference flow | tank calibration; purchase records; stack test; leak survey; closure error |
+| `cp_clarification_records` | `crude_oil_clarification` | oil transfers, reference product, electricity, water, cleaning agent, foots | tank or scale records, meters, issue logs, lab tests | input oil; dispatchable crude oil; electricity; water; cleaning agent; foots; moisture; insoluble impurities; residual solvent | direct measurement and representative sampling. reconcile incoming oil to crude oil, foots, wastewater, and stock change | kg; kWh; mass fraction | batch or shift | full product reporting period | clarification, filtration, tanks, and assigned cleaning | per 1 kg reference flow | tank calibration; laboratory QA; cleaning issue records; mass balance |
+| `cp_heat_generation_records` | `onsite_heat_generation` | fuels, feed water, electricity, steam | fuel meter or tank, invoices, water and electricity meters, steam meter | natural gas; fuel oil; lower heating value; water; electricity; steam; condensate return; blowdown | direct measurement and stock reconciliation. allocate only after metered subdivision where feasible | MJ; kg; kWh | daily or monthly | full reporting period | on-site boilers and direct heaters serving foreground production | per 1 kg reference flow | meter calibration; fuel certificates; boiler log; steam balance |
+| `cp_combustion_emission_records` | `onsite_heat_generation` | combustion emissions | stack measurements or fuel-specific calculation | fuel quantity; carbon and sulfur content; stack concentration and flow; operating hours; emission factors | direct monitoring or documented calculation from collected activity data. sum measured/calculated emissions without double counting | kg | permit or monitoring frequency and annual aggregation | full reporting period | each boiler or direct heater in scope | per 1 kg reference flow | stack-test report; fuel analysis; calculation workbook |
+| `cp_wastewater_records` | `desolventizing_stripping`; `crude_oil_clarification` | wastewater | flowmeter, tank record, laboratory analysis | flow; oil and grease; suspended solids; hexane where applicable; destination | continuous or batch flow measurement and representative sampling. aggregate mass and pollutant loads by source and destination | kg or m3; concentration | daily or batch | full operating period | all in-scope wastewater sources | per 1 kg reference flow | flowmeter calibration; chain of custody; laboratory QA |
+| `cp_wastewater_treatment_records` | `onsite_wastewater_treatment` | treated effluent, electricity, sludge | influent/effluent meters, electricity meter, sludge scale, lab tests | influent; effluent; electricity; sludge mass; dry solids; pollutant concentrations; destination | direct measurement and laboratory analysis. reconcile influent, effluent, sludge, evaporation, and stock change | kg; m3; kWh; concentration | daily, batch, or permit frequency | full treatment operating period | on-site wastewater-treatment plant | per 1 kg reference flow | calibration; permit reports; lab QA; treatment balance |
+| `cp_air_emission_records` | `seed_preparation` | process dust | stack test, bag-filter/cyclone monitoring, fugitive survey | concentration; gas flow; operating time; control status; fugitive estimate | direct monitoring and documented calculation. sum controlled and fugitive emissions by source | kg | monitoring frequency and annual aggregation | full operating period | receiving, cleaning, delinting, dehulling, and meal handling assigned to this PCR | per 1 kg reference flow | stack-test report; control inspection; calculation workbook |
 
 ### Calculation Rules
 

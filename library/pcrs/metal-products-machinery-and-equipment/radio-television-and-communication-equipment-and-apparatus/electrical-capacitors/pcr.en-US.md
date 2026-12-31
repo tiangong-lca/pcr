@@ -32,7 +32,7 @@ This PCR defines foreground production data for discrete electrical capacitors s
 | How much | 1 kg net conforming capacitors of one declared product specification |
 | How well | Declare capacitance, tolerance, rated AC/DC voltage, ESR or dissipation factor, leakage, dielectric class and test temperature/frequency |
 | How long or cycle | One factory-gate delivery; service life is not inferred. A use-stage extension must declare duty cycle, temperature, lifetime and replacement rate. |
-| reference_flow_link | Normalize accepted batch output to 1 kg; mass is an intermediate-product declared unit and does not establish functional equivalence between designs. |
+| reference_flow_link | `finished_capacitor` |
 
 | Field | Value |
 | --- | --- |
@@ -44,6 +44,8 @@ This PCR defines foreground production data for discrete electrical capacitors s
 | Required qualifiers | dielectric and electrolyte identity; fixed/variable design; capacitance and tolerance; rated voltage AC/DC; ESR/leakage test conditions; dimensions and net item mass; route and purchased-material state; supplier and site geography; production period; yield; boundary and upstream coverage |
 
 Declare every qualifier in the data package. The intermediate-product reference convention follows `ghg-protocol-product-standard-2011`; route-specific performance descriptors follow `nichicon-aluminum-technical-notes` and `tdk-film-capacitors-primer`.
+
+Product and gate — Normalize accepted batch output to 1 kg; mass is an intermediate-product declared unit and does not establish functional equivalence between designs.
 
 ## 4. Measurement and Unit Rules
 
@@ -101,7 +103,7 @@ Barium-titanate tape route: record purchased tape mass, binder content and thick
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ceramic`
@@ -116,7 +118,7 @@ Nickel internal electrode route: weigh formulated paste issued less returns, wit
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ceramic`
@@ -131,7 +133,7 @@ Copper external electrode route: weigh wet paste consumption; distinguish applie
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ceramic`
@@ -150,7 +152,7 @@ When ceramic rejects leave for treatment: weigh fired rejected chips separately 
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_ceramic`
@@ -171,7 +173,7 @@ Wet aluminum route: weigh oxide-formed anode foil; record purity, thickness, for
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -188,7 +190,7 @@ Wet aluminum route: weigh etched foil used as cathode; declare thickness, purity
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -203,7 +205,7 @@ Wet aluminum route: weigh dry separator paper by grade, moisture and roll state;
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -218,7 +220,7 @@ Liquid impregnation route: weigh one purchased electrolyte formulation per recor
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -239,7 +241,7 @@ Where foil trim is removed: weigh segregated aluminum foil scrap, report contami
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -254,7 +256,7 @@ When spent impregnation liquid is discharged: weigh separately from rinse water,
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_electrolytic`
@@ -275,7 +277,7 @@ Metallized PP route: measure film consumption with polymer thickness and electro
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_film_winding`
@@ -294,7 +296,7 @@ When slitting or winding trim leaves: weigh metallized PP scrap; record metal co
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_film_winding`
@@ -315,7 +317,7 @@ Where lead wires are fitted: weigh purchased tinned copper wire including coatin
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -330,7 +332,7 @@ Where aluminum cans are fitted: record empty formed can mass and count, coating 
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -345,7 +347,7 @@ Only where the BOM specifies a butyl-rubber end seal: weigh the finished seal, r
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -362,7 +364,7 @@ Where epoxy encapsulation is used: weigh resin consumption and retain formulatio
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -376,7 +378,7 @@ Where nickel plating uses soluble nickel anodes: weigh net nickel anode consumpt
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -391,7 +393,7 @@ Where tin plating uses soluble tin anodes: weigh net tin consumption; do not inf
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -408,7 +410,7 @@ Where cardboard shipping boxes are used: weigh empty boxes and allocate to shipp
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -421,14 +423,16 @@ Where cardboard shipping boxes are used: weigh empty boxes and allocate to shipp
 
 All routes: record net mass and count of accepted tested capacitors; exclude packaging and failed units; retain capacitance, voltage and test conditions.
 
+Output measurement — Collect the batch quantity specified above and divide by accepted net batch output in kg.
+
 - Selected flow: capacitor `df93339b-f27d-4f3e-b672-9d2ef0c536f6`
 - Flow property / unit: Mass / kg
 - Flow property UUID: `93a60a56-a3c8-11da-a746-0800200b9a66`
 - Unit group UUID: `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
+- Amount rule: 1 kg
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -445,7 +449,7 @@ Only when nickel-plating wastewater is transferred to treatment: measure wet mas
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_finishing`
@@ -467,7 +471,7 @@ All routes: meter electricity for production, thermal processing, clean rooms, c
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_utilities`
@@ -484,7 +488,7 @@ Where water is supplied: meter fresh process water, distinguish makeup from reci
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_utilities`
@@ -501,7 +505,7 @@ Only for on-site gas combustion: meter supplied volume at declared temperature a
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_utilities`
@@ -522,7 +526,7 @@ Only for direct fossil-carbon oxidation: collect measured stack CO2 or calculate
 - Amount rule: Collect the batch quantity specified above and divide by accepted net batch output in kg.
 - Value mode: `foreground_record`
 - Specificity: `site_specific`
-- Normalization basis: per 1 kg net accepted capacitor output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: `reference_flow`
 - Evidence kind: `collected_record`
 - Collection protocol: `cp_utilities`
@@ -538,15 +542,17 @@ Only for direct fossil-carbon oxidation: collect measured stack CO2 or calculate
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| cp_ceramic | ceramic | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
-| cp_electrolytic | electrolytic | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
-| cp_film_winding | film_winding | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
-| cp_finishing | finishing | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
-| cp_utilities | utilities | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
+| cp_ceramic | ceramic | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately. Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | per 1 kg reference flow | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
+| cp_electrolytic | electrolytic | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately. Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | per 1 kg reference flow | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
+| cp_film_winding | film_winding | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately. Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | per 1 kg reference flow | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
+| cp_finishing | finishing | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately. Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | per 1 kg reference flow | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
+| cp_utilities | utilities | individual exchanges and yield | primary batch ledger | row id; material grade; opening/closing stock; receipts; returns; meter readings; net accepted mass; rejects; work in progress; test conditions; supplier transport distance and mode | Calibrated scales/meters, BOM reconciliation, supplier certificates and treatment manifests; record each substance separately. Sum reconciled quantities for the same product route; divide by accepted net output, retaining allocation and inventory changes | kg; MJ; m3 with reference conditions | Each batch and meter interval | Declare a representative continuous production period including start-up, idle and seasonal conditions | Declared site, line and outsourced stage | per 1 kg reference flow | Calibration; invoices; BOM; test certificates; yield and mass-balance reconciliation |
 
 ### Calculation Rules
 

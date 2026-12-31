@@ -37,7 +37,7 @@ Fresh untreated eggs, hatching eggs, eggs broken for liquid or dried egg product
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Eggs, in shell, preserved or cooked |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -103,7 +103,7 @@ Record the net mass of edible untreated eggs in shell crossing the facility boun
 - Amount rule: Measured lot mass received, excluding inbound packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable eggs in shell
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_grading_records`
@@ -118,7 +118,7 @@ Record metered electricity used by conveyors, candling, crack detection, grading
 - Amount rule: Metered electricity assigned to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg final marketable eggs in shell
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receiving_electricity`
@@ -136,13 +136,15 @@ Record metered electricity used by conveyors, candling, crack detection, grading
 
 Record the mass accepted for cleaning or direct treatment after sorting and grading.
 
+Source basis — per receiving process output.
+
 - Selected flow: Accepted graded bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receiving process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_grading_records`
 - Sources: `codex-cxc-15-1976`
@@ -153,13 +155,15 @@ Record the mass accepted for cleaning or direct treatment after sorting and grad
 
 Record rejected eggs whose contents remain with the broken or leaking egg waste stream.
 
+Source basis — per receiving process output.
+
 - Selected flow: Broken or leaking bird egg waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass sent to the declared waste treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receiving process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_grading_records`
 - Sources: `codex-cxc-15-1976`
@@ -168,13 +172,15 @@ Record rejected eggs whose contents remain with the broken or leaking egg waste 
 
 Record shell fragments collected separately from broken egg contents.
 
+Source basis — per receiving process output.
+
 - Selected flow: Bird eggshell waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured separately collected shell-fragment mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per receiving process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_receipt_grading_records`
 - Sources:
@@ -191,13 +197,15 @@ Record shell fragments collected separately from broken egg contents.
 
 Record accepted eggs entering the declared dry or wet cleaning route.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Accepted graded bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
 - Sources: `codex-cxc-15-1976`
@@ -206,13 +214,15 @@ Record accepted eggs entering the declared dry or wet cleaning route.
 
 Include only for a permitted wet-cleaning route; record make-up and rinse water crossing the process boundary.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wash and rinse water input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
 - Sources: `codex-cxc-15-1976`
@@ -221,13 +231,15 @@ Include only for a permitted wet-cleaning route; record make-up and rinse water 
 
 Record electricity used by dry-cleaning equipment or wet-washing, pumping, sanitising, and drying equipment.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity assigned to cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_utility_records`
 - Sources:
@@ -236,13 +248,15 @@ Record electricity used by dry-cleaning equipment or wet-washing, pumping, sanit
 
 Include only when steam crosses the cleaning boundary for water heating.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or calculated delivered steam energy assigned to cleaning
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_utility_records`
 - Sources:
@@ -251,13 +265,15 @@ Include only when steam crosses the cleaning boundary for water heating.
 
 Include only when the facility formulation uses sodium hydroxide as the egg-compatible alkaline detergent.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Sodium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Measured active sodium hydroxide charged to wash solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_material_records`
 - Sources: `codex-cxc-15-1976`
@@ -266,13 +282,15 @@ Include only when the facility formulation uses sodium hydroxide as the egg-comp
 
 Include only when sodium hypochlorite is the approved shell sanitiser used by the facility.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Sodium hypochlorite
 - Flow property / unit: Mass / kg
 - Amount rule: Measured active sodium hypochlorite charged to sanitising solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cleaning_material_records`
 - Sources: `codex-cxc-15-1976`
@@ -281,13 +299,15 @@ Include only when sodium hypochlorite is the approved shell sanitiser used by th
 
 Include when a food-grade mineral-oil coating is applied after dry cleaning or washing.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Food-grade mineral oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured oil make-up applied to eggs
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_material_records`
 - Sources: `codex-cxc-15-1976`
@@ -304,13 +324,15 @@ Include when a food-grade mineral-oil coating is applied after dry cleaning or w
 
 Record eggs leaving cleaning after dry cleaning or washing, sanitising, drying, and optional oiling.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Cleaned bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured accepted mass leaving cleaning
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_output_records`
 - Sources: `codex-cxc-15-1976`
@@ -321,13 +343,15 @@ Record eggs leaving cleaning after dry cleaning or washing, sanitising, drying, 
 
 Record wastewater transferred to onsite or offsite treatment; do not combine it with sludge.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Egg-wash wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater leaving the cleaning process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_output_records`
 - Sources:
@@ -336,13 +360,15 @@ Record wastewater transferred to onsite or offsite treatment; do not combine it 
 
 Record settled or filtered solids removed from egg-wash water as a separate waste stream.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Egg-wash sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet mass, with dry-matter fraction disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_output_records`
 - Sources:
@@ -351,13 +377,15 @@ Record settled or filtered solids removed from egg-wash water as a separate wast
 
 Record eggs broken during cleaning whose contents remain in the rejected waste stream.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Broken bird egg waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_output_records`
 - Sources: `codex-cxc-15-1976`
@@ -366,13 +394,15 @@ Record eggs broken during cleaning whose contents remain in the rejected waste s
 
 Record separately collected shell fragments from cleaning breakage.
 
+Source basis — per cleaning process output.
+
 - Selected flow: Bird eggshell waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured shell-fragment mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per cleaning process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_output_records`
 - Sources:
@@ -389,13 +419,15 @@ Record separately collected shell fragments from cleaning breakage.
 
 Record eggs entering the declared in-shell cooking, pasteurization, or preservation route.
 
+Source basis — per treatment process output.
+
 - Selected flow: Prepared bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering the treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_recipe_records`
 - Sources: `codex-cxc-15-1976`; `shenga-et-al-2010-in-shell-pasteurization`
@@ -404,13 +436,15 @@ Record eggs entering the declared in-shell cooking, pasteurization, or preservat
 
 Include water charged to a hot-water cooking or moist-heat pasteurization system.
 
+Source basis — per treatment process output.
+
 - Selected flow: Process water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water charged to treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources: `shenga-et-al-2010-in-shell-pasteurization`
@@ -419,13 +453,15 @@ Include water charged to a hot-water cooking or moist-heat pasteurization system
 
 Record electricity used by heaters, microwave or radio-frequency equipment, pumps, conveyors, mixers, and controls.
 
+Source basis — per treatment process output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity assigned to the declared treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources: `chiozzi-et-al-2022-thermal-nonthermal`
@@ -434,13 +470,15 @@ Record electricity used by heaters, microwave or radio-frequency equipment, pump
 
 Include delivered steam only when it crosses the treatment boundary.
 
+Source basis — per treatment process output.
+
 - Selected flow: Steam
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered or calculated delivered steam energy
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources: `chiozzi-et-al-2022-thermal-nonthermal`
@@ -449,13 +487,15 @@ Include delivered steam only when it crosses the treatment boundary.
 
 Include natural gas combusted onsite for treatment heat; do not combine it with other fuels.
 
+Source basis — per treatment process output.
+
 - Selected flow: Natural gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered natural-gas consumption on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources: `chiozzi-et-al-2022-thermal-nonthermal`
@@ -464,13 +504,15 @@ Include natural gas combusted onsite for treatment heat; do not combine it with 
 
 Include liquefied petroleum gas combusted onsite; do not combine it with natural gas.
 
+Source basis — per treatment process output.
+
 - Selected flow: Liquefied petroleum gas
 - Flow property / unit: Energy / MJ
 - Amount rule: Metered LPG consumption on the declared heating-value basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources:
@@ -479,13 +521,15 @@ Include liquefied petroleum gas combusted onsite; do not combine it with natural
 
 Include only for a declared sodium-silicate preservation bath or coating route.
 
+Source basis — per treatment process output.
+
 - Selected flow: Sodium silicate
 - Flow property / unit: Mass / kg
 - Amount rule: Measured sodium silicate charged, expressed on the declared commercial-product or active-mass basis
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_treatment_recipe_records`
 - Sources:
@@ -494,13 +538,15 @@ Include only for a declared sodium-silicate preservation bath or coating route.
 
 Include only when calcium hydroxide is charged to the declared alkaline preservation recipe.
 
+Source basis — per treatment process output.
+
 - Selected flow: Calcium hydroxide
 - Flow property / unit: Mass / kg
 - Amount rule: Measured calcium hydroxide charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_recipe_records`
 - Sources:
@@ -509,13 +555,15 @@ Include only when calcium hydroxide is charged to the declared alkaline preserva
 
 Include only when sodium chloride is charged to the declared preservation recipe.
 
+Source basis — per treatment process output.
+
 - Selected flow: Sodium chloride
 - Flow property / unit: Mass / kg
 - Amount rule: Measured sodium chloride charged
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_recipe_records`
 - Sources:
@@ -524,13 +572,15 @@ Include only when sodium chloride is charged to the declared preservation recipe
 
 Include only when oil coating is the declared preservation treatment rather than a cleaning after-step.
 
+Source basis — per treatment process output.
+
 - Selected flow: Food-grade mineral oil
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mineral-oil make-up applied
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_recipe_records`
 - Sources: `codex-cxc-15-1976`
@@ -547,13 +597,15 @@ Include only when oil coating is the declared preservation treatment rather than
 
 Record conforming eggs leaving the declared treatment with their shell retained.
 
+Source basis — per treatment process output.
+
 - Selected flow: Treated bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured conforming treated mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources: `codex-cxc-15-1976`; `shenga-et-al-2010-in-shell-pasteurization`
@@ -564,13 +616,15 @@ Record conforming eggs leaving the declared treatment with their shell retained.
 
 Record spent thermal-treatment water or aqueous preservation liquor transferred for treatment.
 
+Source basis — per treatment process output.
+
 - Selected flow: In-shell egg treatment wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater leaving treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources:
@@ -579,13 +633,15 @@ Record spent thermal-treatment water or aqueous preservation liquor transferred 
 
 Record settled solids from a preservation bath or treatment-water system separately from wastewater.
 
+Source basis — per treatment process output.
+
 - Selected flow: In-shell egg treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet mass, with dry-matter fraction disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources:
@@ -594,13 +650,15 @@ Record settled solids from a preservation bath or treatment-water system separat
 
 Record nonconforming eggs broken during treatment whose contents remain with the waste.
 
+Source basis — per treatment process output.
+
 - Selected flow: Broken treated bird egg waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources:
@@ -609,13 +667,15 @@ Record nonconforming eggs broken during treatment whose contents remain with the
 
 Record separately collected shell fragments from treatment breakage.
 
+Source basis — per treatment process output.
+
 - Selected flow: Bird eggshell waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured shell-fragment mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources:
@@ -626,13 +686,15 @@ Record separately collected shell fragments from treatment breakage.
 
 Include only for onsite natural-gas or LPG combustion and exclude upstream fuel-production emissions.
 
+Source basis — per treatment process output.
+
 - Selected flow: Carbon dioxide, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack release or calculated from metered fuel and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
 - Sources:
@@ -641,13 +703,15 @@ Include only for onsite natural-gas or LPG combustion and exclude upstream fuel-
 
 Include measured or factor-calculated carbon monoxide as its own direct emission.
 
+Source basis — per treatment process output.
+
 - Selected flow: Carbon monoxide, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack release or calculated from metered fuel and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
 - Sources:
@@ -656,13 +720,15 @@ Include measured or factor-calculated carbon monoxide as its own direct emission
 
 Include measured or factor-calculated nitrogen oxides as its own direct emission.
 
+Source basis — per treatment process output.
+
 - Selected flow: Nitrogen oxides, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack release or calculated from metered fuel and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
 - Sources:
@@ -671,13 +737,15 @@ Include measured or factor-calculated nitrogen oxides as its own direct emission
 
 Include measured or factor-calculated unburned fossil methane as its own direct emission.
 
+Source basis — per treatment process output.
+
 - Selected flow: Methane, fossil, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack release or calculated from metered fuel and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
 - Sources:
@@ -686,13 +754,15 @@ Include measured or factor-calculated unburned fossil methane as its own direct 
 
 Include measured or factor-calculated particulate matter at or below 2.5 micrometres as its own direct emission.
 
+Source basis — per treatment process output.
+
 - Selected flow: Particulate matter, less than 2.5 micrometres, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Measured stack release or calculated from metered fuel and a documented factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per treatment process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_emissions`
 - Sources:
@@ -707,13 +777,15 @@ Include measured or factor-calculated particulate matter at or below 2.5 microme
 
 Record heat-treated eggs entering the cooling operation.
 
+Source basis — per cooling process output.
+
 - Selected flow: Hot treated bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources:
@@ -722,13 +794,15 @@ Record heat-treated eggs entering the cooling operation.
 
 Include water crossing the boundary in immersion, spray, or once-through cooling.
 
+Source basis — per cooling process output.
+
 - Selected flow: Cooling water
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water supplied to cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources:
@@ -737,13 +811,15 @@ Include water crossing the boundary in immersion, spray, or once-through cooling
 
 Record electricity used by chillers, pumps, fans, conveyors, and controls.
 
+Source basis — per cooling process output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity assigned to cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources:
@@ -752,13 +828,15 @@ Record electricity used by chillers, pumps, fans, conveyors, and controls.
 
 Include only when the cooling system uses R-717 ammonia.
 
+Source basis — per cooling process output.
+
 - Selected flow: Ammonia, anhydrous
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to cooling equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -767,13 +845,15 @@ Include only when the cooling system uses R-717 ammonia.
 
 Include only when the cooling system uses HFC-134a.
 
+Source basis — per cooling process output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to cooling equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -782,13 +862,15 @@ Include only when the cooling system uses HFC-134a.
 
 Include only when the cooling system uses the R-404A refrigerant blend.
 
+Source basis — per cooling process output.
+
 - Selected flow: Refrigerant R-404A
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to cooling equipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -805,13 +887,15 @@ Include only when the cooling system uses the R-404A refrigerant blend.
 
 Record conforming treated eggs leaving cooling at the declared temperature.
 
+Source basis — per cooling process output.
+
 - Selected flow: Cooled treated bird eggs in shell
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass leaving cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources: `codex-cxc-15-1976`
@@ -822,13 +906,15 @@ Record conforming treated eggs leaving cooling at the declared temperature.
 
 Record cooling water discharged to onsite or offsite treatment.
 
+Source basis — per cooling process output.
+
 - Selected flow: Egg-cooling wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: Metered wastewater leaving cooling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cooling_records`
 - Sources:
@@ -839,13 +925,15 @@ Record cooling water discharged to onsite or offsite treatment.
 
 Record only R-717 leakage assigned to cooling equipment.
 
+Source basis — per cooling process output.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -854,13 +942,15 @@ Record only R-717 leakage assigned to cooling equipment.
 
 Record only HFC-134a leakage assigned to cooling equipment.
 
+Source basis — per cooling process output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -869,13 +959,15 @@ Record only HFC-134a leakage assigned to cooling equipment.
 
 Record only R-404A blend leakage assigned to cooling equipment.
 
+Source basis — per cooling process output.
+
 - Selected flow: Refrigerant R-404A, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per cooling process output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_cooling_refrigerant_balance`
 - Sources:
@@ -890,13 +982,15 @@ Record only R-404A blend leakage assigned to cooling equipment.
 
 Record treated eggs entering packing, whether cooled or held under another validated condition.
 
+Source basis — per final product output.
+
 - Selected flow: Treated bird eggs in shell ready for packing
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass entering packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -905,13 +999,15 @@ Record treated eggs entering packing, whether cooled or held under another valid
 
 Record electricity used by packing, coding, check-weighing, and conveying equipment.
 
+Source basis — per final product output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity assigned to packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_energy_records`
 - Sources:
@@ -920,12 +1016,14 @@ Record electricity used by packing, coding, check-weighing, and conveying equipm
 
 Record electricity used by the declared storage room, refrigeration, fans, lighting, and controls.
 
+Source basis — per final product output.
+
 - Selected flow: Electricity, medium voltage
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered storage electricity allocated by occupied capacity and storage time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_energy_records`
@@ -935,13 +1033,15 @@ Record electricity used by the declared storage room, refrigeration, fans, light
 
 Include the net mass of molded-pulp trays incorporated into the delivered package.
 
+Source basis — per final product output.
+
 - Selected flow: Molded-pulp egg tray
 - Flow property / unit: Mass / kg
 - Amount rule: Count multiplied by supplier mass per tray, reconciled to purchase records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -950,13 +1050,15 @@ Include the net mass of molded-pulp trays incorporated into the delivered packag
 
 Include the net mass of corrugated boxes incorporated into the delivered package.
 
+Source basis — per final product output.
+
 - Selected flow: Corrugated fiberboard box
 - Flow property / unit: Mass / kg
 - Amount rule: Count multiplied by supplier mass per box, reconciled to purchase records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -965,13 +1067,15 @@ Include the net mass of corrugated boxes incorporated into the delivered package
 
 Include only for a polyethylene-terephthalate carton format.
 
+Source basis — per final product output.
+
 - Selected flow: Polyethylene terephthalate egg carton
 - Flow property / unit: Mass / kg
 - Amount rule: Count multiplied by supplier mass per carton, reconciled to purchase records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -980,13 +1084,15 @@ Include only for a polyethylene-terephthalate carton format.
 
 Include only when polyethylene film is applied to the finished package.
 
+Source basis — per final product output.
+
 - Selected flow: Polyethylene packaging film
 - Flow property / unit: Mass / kg
 - Amount rule: Issued film mass minus separately measured scrap
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -995,13 +1101,15 @@ Include only when polyethylene film is applied to the finished package.
 
 Include paper labels affixed to the delivered package.
 
+Source basis — per final product output.
+
 - Selected flow: Paper label
 - Flow property / unit: Mass / kg
 - Amount rule: Label count multiplied by supplier mass per label
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -1010,13 +1118,15 @@ Include paper labels affixed to the delivered package.
 
 Include only when this adhesive is applied onsite to package labels.
 
+Source basis — per final product output.
+
 - Selected flow: Water-based acrylic adhesive
 - Flow property / unit: Mass / kg
 - Amount rule: Measured adhesive make-up consumed, with water content disclosed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_material_records`
 - Sources:
@@ -1025,12 +1135,14 @@ Include only when this adhesive is applied onsite to package labels.
 
 Include only when pre-dispatch storage uses R-717 ammonia.
 
+Source basis — per final product output.
+
 - Selected flow: Ammonia, anhydrous
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to storage refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1040,12 +1152,14 @@ Include only when pre-dispatch storage uses R-717 ammonia.
 
 Include only when pre-dispatch storage uses HFC-134a.
 
+Source basis — per final product output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to storage refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1055,12 +1169,14 @@ Include only when pre-dispatch storage uses HFC-134a.
 
 Include only when pre-dispatch storage uses the R-404A refrigerant blend.
 
+Source basis — per final product output.
+
 - Selected flow: Refrigerant R-404A
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance make-up assigned to storage refrigeration
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1078,12 +1194,14 @@ Include only when pre-dispatch storage uses the R-404A refrigerant blend.
 
 Record net marketable mass of preserved or cooked eggs retaining their shell at the facility gate.
 
+Output measurement — 1 kg reference product.
+
 - Selected flow: Eggs, in shell, preserved or cooked
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Source rule (`source_rule`)
 - Sources: `unsd-cpc-22300`
@@ -1094,13 +1212,15 @@ Record net marketable mass of preserved or cooked eggs retaining their shell at 
 
 Record offcuts and rejected molded-pulp trays separately.
 
+Source basis — per final product output.
+
 - Selected flow: Molded-pulp packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1109,13 +1229,15 @@ Record offcuts and rejected molded-pulp trays separately.
 
 Record corrugated box offcuts and rejects separately.
 
+Source basis — per final product output.
+
 - Selected flow: Corrugated fiberboard packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1124,13 +1246,15 @@ Record corrugated box offcuts and rejects separately.
 
 Record rejected PET cartons separately from other packaging scrap.
 
+Source basis — per final product output.
+
 - Selected flow: Polyethylene terephthalate packaging waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1139,13 +1263,15 @@ Record rejected PET cartons separately from other packaging scrap.
 
 Record polyethylene film trim and rejects separately from PET and fibre packaging.
 
+Source basis — per final product output.
+
 - Selected flow: Polyethylene packaging film waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured scrap mass sent to the declared treatment
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1154,13 +1280,15 @@ Record polyethylene film trim and rejects separately from PET and fibre packagin
 
 Record damaged eggs whose contents remain with the rejected product.
 
+Source basis — per final product output.
+
 - Selected flow: Broken treated bird egg waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured rejected mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1169,13 +1297,15 @@ Record damaged eggs whose contents remain with the rejected product.
 
 Record separately collected shell fragments from packing or storage breakage.
 
+Source basis — per final product output.
+
 - Selected flow: Bird eggshell waste
 - Flow property / unit: Mass / kg
 - Amount rule: Measured shell-fragment mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packing_output_records`
 - Sources:
@@ -1186,12 +1316,14 @@ Record separately collected shell fragments from packing or storage breakage.
 
 Record only R-717 leakage assigned to pre-dispatch storage.
 
+Source basis — per final product output.
+
 - Selected flow: Ammonia, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1201,12 +1333,14 @@ Record only R-717 leakage assigned to pre-dispatch storage.
 
 Record only HFC-134a leakage assigned to pre-dispatch storage.
 
+Source basis — per final product output.
+
 - Selected flow: 1,1,1,2-Tetrafluoroethane, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1216,12 +1350,14 @@ Record only HFC-134a leakage assigned to pre-dispatch storage.
 
 Record only R-404A blend leakage assigned to pre-dispatch storage.
 
+Source basis — per final product output.
+
 - Selected flow: Refrigerant R-404A, to air
 - Flow property / unit: Mass / kg
 - Amount rule: Inventory-balance refrigerant loss
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per final product output
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_storage_refrigerant_balance`
@@ -1243,22 +1379,22 @@ Record only R-404A blend leakage assigned to pre-dispatch storage.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_receipt_grading_records` | `egg_receiving_grading` | received, accepted, broken-egg, and shell-fragment mass | weighbridge, scale, grader, and rejection log | lot_id; species; supplier; incoming_condition; received_mass; accepted_mass; broken_egg_mass; shell_fragment_mass | Calibrated weighing reconciled to lot and grader records | kg | each lot | representative continuous production period | all included receiving lines | sum by lot, then normalize to final conforming mass | calibration records; lot reconciliation; rejection disposition |
-| `cp_receiving_electricity` | `egg_receiving_grading` | electricity | submeter or equipment log | meter_start; meter_end; production_time; lot_id | Submeter preferred; otherwise rated-load calculation with runtime | kWh | each shift or lot | same period as production mass | all included receiving/grading equipment | subtract idle baseline and allocate by processed mass | meter calibration or equipment rating and runtime log |
-| `cp_cleaning_material_records` | `shell_cleaning` | eggs, water, detergent, sanitiser, and oil | batch sheet, flow meter, dosing log, and scale | route; egg_mass_in; water_in; chemical_product_mass; active_fraction; oil_mass | Meter or weigh each charged material; retain formulation and approval record | kg or m3 | each batch or shift | same period as cleaning output | each cleaning line | sum actual route inputs and normalize to cleaned output | meter calibration; supplier specification; dosing verification |
-| `cp_cleaning_utility_records` | `shell_cleaning` | electricity and steam | utility submeter and steam log | electricity; steam_mass; pressure; temperature; condensate_return | Meter utilities and calculate delivered steam energy from recorded state | kWh or MJ | each shift | same period as cleaning output | each cleaning line | subtract idle use and normalize to cleaned output | utility invoices; meter calibration; steam-state record |
-| `cp_cleaning_output_records` | `shell_cleaning` | cleaned eggs, wastewater, sludge, broken eggs, and shell fragments | scale, effluent meter, filter/sludge log, and rejection log | cleaned_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass | Measure each output separately and retain treatment destination | kg or m3 | each batch or shift | same period as cleaning inputs | each cleaning line | mass/volume totals normalized to cleaned output | balance reconciliation; destination ticket; sampling record |
-| `cp_treatment_recipe_records` | `in_shell_treatment` | eggs and preservation recipe inputs | treatment batch record and formulation sheet | route; egg_mass_in; chemical_product_mass; active_fraction; oil_mass; recipe_id | Weigh each charge and link to the declared treatment route | kg | each batch | same period as treated output | each treatment line | sum by route and normalize to treated output | calibrated scales; approved recipe; lot traceability |
-| `cp_treatment_utility_records` | `in_shell_treatment` | water, electricity, steam, natural gas, and LPG | flow meter, submeter, fuel meter, and batch controller | water; electricity; steam_mass; steam_state; natural_gas; lpg; heating_value_basis; route; batch_id | Meter each utility and fuel separately | m3, kWh, MJ, or fuel purchase unit | each batch or shift | same period as treated output | each treatment line and heat source | convert consistently and normalize by route output | meter calibration; invoice reconciliation; controller record |
-| `cp_treatment_output_records` | `in_shell_treatment` | treated eggs, wastewater, sludge, broken eggs, and shell fragments | scale, effluent meter, sludge log, and rejection log | treated_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass | Measure outputs separately and record destination | kg or m3 | each batch | same period as treatment inputs | each treatment line | sum by route and normalize to treated output | mass balance; treatment record; destination ticket |
-| `cp_direct_combustion_emissions` | `in_shell_treatment` | direct combustion emissions | stack test or fuel-factor calculation | fuel_type; fuel_quantity; heating_value_basis; emission_factor; factor_source; measured_concentration; flue_gas_volume | Prefer representative stack measurement; otherwise use documented fuel-specific factors | kg | test campaign plus each production period | representative operating states | each onsite combustor | calculate each pollutant separately and normalize to treatment output | stack report or factor source; fuel-meter reconciliation |
-| `cp_cooling_records` | `post_treatment_cooling` | eggs, water, electricity, wastewater, and outlet temperature | batch log, flow meter, submeter, and temperature recorder | egg_mass_in; egg_mass_out; water_in; wastewater_out; electricity; inlet_temperature; outlet_temperature; time | Meter utilities and masses; continuously record critical time-temperature values | kg, m3, kWh, °C, and time | each batch | all cooling batches in reporting period | each cooling system | normalize to cooled output | calibrated temperature recorder; meter calibration; batch release record |
-| `cp_cooling_refrigerant_balance` | `post_treatment_cooling` | refrigerant make-up and release | refrigerant inventory and service log | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis | Annual or campaign mass balance by named refrigerant and equipment | kg | each service event and reporting period | full reporting period | cooling equipment only | loss = opening + additions - recoveries - closing; allocate by causal equipment use | service invoices; recovery records; charge verification |
-| `cp_packaging_material_records` | `packing_and_storage` | each packaging component | purchase, issue, bill-of-material, and supplier mass record | component_identity; count; unit_mass; issued_mass; returned_mass; scrap_mass | Weigh or count each component separately and reconcile to inventory | kg | each lot or shift | same period as final product | all included packing lines | incorporated mass = issued - returned - scrap | supplier specification; stock reconciliation; scale calibration |
-| `cp_packing_energy_records` | `packing_and_storage` | packing electricity | submeter or equipment log | meter_start; meter_end; runtime; product_mass | Submeter preferred; otherwise rated-load calculation | kWh | each shift | same period as packed output | included packing equipment | subtract idle baseline and normalize to packed output | meter calibration or equipment rating and runtime |
-| `cp_storage_energy_records` | `packing_and_storage` | storage electricity | room submeter and occupancy log | electricity; storage_time; occupied_capacity; product_mass; room_id | Meter each storage room and record product occupancy-time | kWh and kg·h | daily or shift | full declared storage period | all included storage rooms | allocate by occupied capacity × verified time | submeter calibration; inventory timestamps; room log |
-| `cp_storage_refrigerant_balance` | `packing_and_storage` | refrigerant make-up and release | refrigerant inventory and service log | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis | Annual or campaign mass balance by named refrigerant and equipment | kg | each service event and reporting period | full reporting period | storage refrigeration only | loss = opening + additions - recoveries - closing; allocate by occupied capacity-time | service invoices; recovery records; charge verification |
-| `cp_packing_output_records` | `packing_and_storage` | final product, packaging scrap, broken eggs, and shell fragments | checkweigher, scrap scale, rejection log, and dispatch record | product_mass; package_mass; each_scrap_mass; broken_egg_mass; shell_mass; dispatch_time | Measure every output stream separately and reconcile to packed input | kg | each lot | same period as packing inputs | all included packing lines and storage rooms | normalize to final marketable product mass | scale calibration; dispatch record; waste destination ticket |
+| `cp_receipt_grading_records` | `egg_receiving_grading` | received, accepted, broken-egg, and shell-fragment mass | weighbridge, scale, grader, and rejection log | lot_id; species; supplier; incoming_condition; received_mass; accepted_mass; broken_egg_mass; shell_fragment_mass | Calibrated weighing reconciled to lot and grader records. sum by lot, then normalize to final conforming mass | kg | each lot | representative continuous production period | all included receiving lines | per 1 kg reference flow | calibration records; lot reconciliation; rejection disposition |
+| `cp_receiving_electricity` | `egg_receiving_grading` | electricity | submeter or equipment log | meter_start; meter_end; production_time; lot_id | Submeter preferred; otherwise rated-load calculation with runtime. subtract idle baseline and allocate by processed mass | kWh | each shift or lot | same period as production mass | all included receiving/grading equipment | per 1 kg reference flow | meter calibration or equipment rating and runtime log |
+| `cp_cleaning_material_records` | `shell_cleaning` | eggs, water, detergent, sanitiser, and oil | batch sheet, flow meter, dosing log, and scale | route; egg_mass_in; water_in; chemical_product_mass; active_fraction; oil_mass | Meter or weigh each charged material; retain formulation and approval record. sum actual route inputs and normalize to cleaned output | kg or m3 | each batch or shift | same period as cleaning output | each cleaning line | per 1 kg reference flow | meter calibration; supplier specification; dosing verification |
+| `cp_cleaning_utility_records` | `shell_cleaning` | electricity and steam | utility submeter and steam log | electricity; steam_mass; pressure; temperature; condensate_return | Meter utilities and calculate delivered steam energy from recorded state. subtract idle use and normalize to cleaned output | kWh or MJ | each shift | same period as cleaning output | each cleaning line | per 1 kg reference flow | utility invoices; meter calibration; steam-state record |
+| `cp_cleaning_output_records` | `shell_cleaning` | cleaned eggs, wastewater, sludge, broken eggs, and shell fragments | scale, effluent meter, filter/sludge log, and rejection log | cleaned_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass | Measure each output separately and retain treatment destination. mass/volume totals normalized to cleaned output | kg or m3 | each batch or shift | same period as cleaning inputs | each cleaning line | per 1 kg reference flow | balance reconciliation; destination ticket; sampling record |
+| `cp_treatment_recipe_records` | `in_shell_treatment` | eggs and preservation recipe inputs | treatment batch record and formulation sheet | route; egg_mass_in; chemical_product_mass; active_fraction; oil_mass; recipe_id | Weigh each charge and link to the declared treatment route. sum by route and normalize to treated output | kg | each batch | same period as treated output | each treatment line | per 1 kg reference flow | calibrated scales; approved recipe; lot traceability |
+| `cp_treatment_utility_records` | `in_shell_treatment` | water, electricity, steam, natural gas, and LPG | flow meter, submeter, fuel meter, and batch controller | water; electricity; steam_mass; steam_state; natural_gas; lpg; heating_value_basis; route; batch_id | Meter each utility and fuel separately. convert consistently and normalize by route output | m3, kWh, MJ, or fuel purchase unit | each batch or shift | same period as treated output | each treatment line and heat source | per 1 kg reference flow | meter calibration; invoice reconciliation; controller record |
+| `cp_treatment_output_records` | `in_shell_treatment` | treated eggs, wastewater, sludge, broken eggs, and shell fragments | scale, effluent meter, sludge log, and rejection log | treated_mass; wastewater_volume; sludge_wet_mass; sludge_dry_fraction; broken_egg_mass; shell_mass | Measure outputs separately and record destination. sum by route and normalize to treated output | kg or m3 | each batch | same period as treatment inputs | each treatment line | per 1 kg reference flow | mass balance; treatment record; destination ticket |
+| `cp_direct_combustion_emissions` | `in_shell_treatment` | direct combustion emissions | stack test or fuel-factor calculation | fuel_type; fuel_quantity; heating_value_basis; emission_factor; factor_source; measured_concentration; flue_gas_volume | Prefer representative stack measurement; otherwise use documented fuel-specific factors. calculate each pollutant separately and normalize to treatment output | kg | test campaign plus each production period | representative operating states | each onsite combustor | per 1 kg reference flow | stack report or factor source; fuel-meter reconciliation |
+| `cp_cooling_records` | `post_treatment_cooling` | eggs, water, electricity, wastewater, and outlet temperature | batch log, flow meter, submeter, and temperature recorder | egg_mass_in; egg_mass_out; water_in; wastewater_out; electricity; inlet_temperature; outlet_temperature; time | Meter utilities and masses; continuously record critical time-temperature values. normalize to cooled output | kg, m3, kWh, °C, and time | each batch | all cooling batches in reporting period | each cooling system | per 1 kg reference flow | calibrated temperature recorder; meter calibration; batch release record |
+| `cp_cooling_refrigerant_balance` | `post_treatment_cooling` | refrigerant make-up and release | refrigerant inventory and service log | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis | Annual or campaign mass balance by named refrigerant and equipment. loss = opening + additions - recoveries - closing; allocate by causal equipment use | kg | each service event and reporting period | full reporting period | cooling equipment only | per 1 kg reference flow | service invoices; recovery records; charge verification |
+| `cp_packaging_material_records` | `packing_and_storage` | each packaging component | purchase, issue, bill-of-material, and supplier mass record | component_identity; count; unit_mass; issued_mass; returned_mass; scrap_mass | Weigh or count each component separately and reconcile to inventory. incorporated mass = issued - returned - scrap | kg | each lot or shift | same period as final product | all included packing lines | per 1 kg reference flow | supplier specification; stock reconciliation; scale calibration |
+| `cp_packing_energy_records` | `packing_and_storage` | packing electricity | submeter or equipment log | meter_start; meter_end; runtime; product_mass | Submeter preferred; otherwise rated-load calculation. subtract idle baseline and normalize to packed output | kWh | each shift | same period as packed output | included packing equipment | per 1 kg reference flow | meter calibration or equipment rating and runtime |
+| `cp_storage_energy_records` | `packing_and_storage` | storage electricity | room submeter and occupancy log | electricity; storage_time; occupied_capacity; product_mass; room_id | Meter each storage room and record product occupancy-time. allocate by occupied capacity × verified time | kWh and kg·h | daily or shift | full declared storage period | all included storage rooms | per 1 kg reference flow | submeter calibration; inventory timestamps; room log |
+| `cp_storage_refrigerant_balance` | `packing_and_storage` | refrigerant make-up and release | refrigerant inventory and service log | refrigerant_identity; opening_charge; additions; recoveries; closing_charge; equipment_id; allocation_basis | Annual or campaign mass balance by named refrigerant and equipment. loss = opening + additions - recoveries - closing; allocate by occupied capacity-time | kg | each service event and reporting period | full reporting period | storage refrigeration only | per 1 kg reference flow | service invoices; recovery records; charge verification |
+| `cp_packing_output_records` | `packing_and_storage` | final product, packaging scrap, broken eggs, and shell fragments | checkweigher, scrap scale, rejection log, and dispatch record | product_mass; package_mass; each_scrap_mass; broken_egg_mass; shell_mass; dispatch_time | Measure every output stream separately and reconcile to packed input. normalize to final marketable product mass | kg | each lot | same period as packing inputs | all included packing lines and storage rooms | per 1 kg reference flow | scale calibration; dispatch record; waste destination ticket |
 
 ### Calculation Rules
 
@@ -1271,6 +1407,7 @@ Record only R-404A blend leakage assigned to pre-dispatch storage.
 | `calc_storage_allocation` | Shared storage electricity and refrigerant loss | product share = product occupied capacity-time ÷ total occupied capacity-time | product mass or pallet positions; entry/exit time; room total | allocated kWh or kg refrigerant loss | `iso-14044-2006` |
 | `calc_refrigerant_loss` | Each named refrigerant | loss = opening charge + additions - recovered amount - closing charge; report each refrigerant separately | charge and service records | kg named refrigerant to air |  |
 | `calc_mass_balance` | Each process | closure = inputs - separately measured product outputs - waste outputs - retained or evaporated mass; investigate material unexplained residuals | all mass inputs and outputs | balance closure and explanation | `iso-14044-2006` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

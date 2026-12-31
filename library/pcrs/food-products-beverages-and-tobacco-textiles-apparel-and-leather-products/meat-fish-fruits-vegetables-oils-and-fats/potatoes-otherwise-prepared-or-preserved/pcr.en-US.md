@@ -35,7 +35,7 @@ The broad category contains materially different recipes, moisture states, cut s
 | How much | 1 kg net finished product |
 | How well | Conforming to the declared product specification and saleable release criteria; for quick-frozen French fried potatoes, relevant Codex identity, composition, quality, and temperature criteria apply |
 | How long or cycle | One production batch through plant-gate release; declared shelf life is metadata and is not included as a use-duration service in this plant-gate foreground package |
-| reference_flow_link | The reference flow is the net mass of saleable finished product released at the plant gate |
+| reference_flow_link | `reference_product_output` |
 
 | Field | Value |
 | --- | --- |
@@ -47,6 +47,8 @@ The broad category contains materially different recipes, moisture states, cut s
 | Required qualifiers | product form; recipe or ingredient class; cooking or preservation route; frozen or non-frozen state; packaging format and net content; production geography; technology; allocation status; plant-gate release condition |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, reference flow comments, product descriptions, or an equivalent data-package field. Missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The reference flow is the net mass of saleable finished product released at the plant gate
 
 ## 4. Measurement and Unit Rules
 
@@ -104,7 +106,7 @@ Record the measured mass of potatoes or disclosed same-category semi-finished po
 - Amount rule: weigh received usable and rejected quantities by lot and normalize the accepted input to net finished product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -127,7 +129,7 @@ Record metered or defensibly allocated water crossing the preparation boundary f
 - Amount rule: meter fresh water by preparation line and allocate only when line-level subdivision is unavailable
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -149,13 +151,15 @@ Record metered or defensibly allocated water crossing the preparation boundary f
 
 Record the measured mass transferred to the declared transformation route after sorting, cleaning, peeling, and cutting operations that actually apply.
 
+Source basis — per kg prepared potato intermediate.
+
 - Selected flow: Prepared potato intermediate internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass to `product_transformation`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg prepared potato intermediate
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `codex-cxs-114-1981`; `codex-cxc-8-1976`
@@ -171,7 +175,7 @@ Record residues by measured mass and disposition. Classify a stream as a co-prod
 - Amount rule: measured outgoing mass by residue class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -194,7 +198,7 @@ Record wastewater sent to internal treatment, sewer, or external treatment, net 
 - Amount rule: metered discharge or water-balance calculation from collected make-up, product carryover, evaporation, and recirculation records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -220,13 +224,15 @@ Record wastewater sent to internal treatment, sewer, or external treatment, net 
 
 Record the internal mass transferred from preparation and reconcile it to the preceding process output.
 
+Source basis — per kg transformed product output.
+
 - Selected flow: Prepared potato intermediate internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass from `receiving_and_preparation`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg transformed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `codex-cxs-114-1981`; `codex-cxc-8-1976`
@@ -240,7 +246,7 @@ Record every recipe ingredient and processing aid separately, including edible o
 - Amount rule: actual batch issue minus documented return to stock, recorded separately for each ingredient
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_inputs`
@@ -263,7 +269,7 @@ Record metered electricity for route-specific transformation equipment and line 
 - Amount rule: meter by line or allocate shared metering using documented equipment runtime and power data
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -286,7 +292,7 @@ Record steam, hot water, direct fuel, or other thermal-energy carriers used for 
 - Amount rule: measure fuel or heat supply and convert using documented net calorific value or metered delivered heat
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -308,13 +314,15 @@ Record steam, hot water, direct fuel, or other thermal-energy carriers used for 
 
 Record measured saleable and non-saleable output after the actual cooking, frying, baking, mashing, mixing, cooling, or other preservation route.
 
+Source basis — per kg transformed product output.
+
 - Selected flow: Transformed potato product internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured transfer mass to optional freezing or final packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg transformed product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `codex-cxs-114-1981`; `codex-cxc-8-1976`
@@ -330,7 +338,7 @@ Record spent oil, crumbs, filter residues, off-specification product, and other 
 - Amount rule: measured outgoing mass by waste class and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -355,7 +363,7 @@ Record pollutant-specific emissions from on-site combustion, frying exhaust, or 
 - Amount rule: direct measurement or `site activity data x documented emission factor` for each pollutant and compartment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -371,13 +379,15 @@ Record pollutant-specific emissions from on-site combustion, frying exhaust, or 
 
 Record measured mass and entry temperature of transformed product entering the quick-freezing equipment.
 
+Source basis — per kg frozen product output.
+
 - Selected flow: Transformed potato product internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering freezing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frozen_chain_records`
 - Sources: `codex-cxc-8-1976`
@@ -391,7 +401,7 @@ Record electricity used by quick-freezing equipment and on-site frozen storage t
 - Amount rule: meter freezing and cold-store electricity and allocate shared cold storage using documented product mass and residence time
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg net saleable frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -413,13 +423,15 @@ Record electricity used by quick-freezing equipment and on-site frozen storage t
 
 Record output mass, thermal-centre temperature after stabilization, cold-store residence time, and dispatch temperature.
 
+Source basis — per kg quick-frozen product output.
+
 - Selected flow: Quick-frozen potato product internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass transferred to final packaging or dispatch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg quick-frozen product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_frozen_chain_records`
 - Sources: `codex-cxs-114-1981`; `codex-cxc-8-1976`
@@ -437,7 +449,7 @@ Record each refrigerant emitted from quick-freezing and cold-storage systems usi
 - Amount rule: calculated refrigerant loss from opening and closing inventory, purchases, recovery, and equipment service records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable frozen product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_refrigerant_records`
@@ -453,13 +465,15 @@ Record each refrigerant emitted from quick-freezing and cold-storage systems usi
 
 Record the measured mass entering final packaging, identifying whether it comes from non-frozen transformation or quick-frozen storage.
 
+Source basis — per kg packaged product output.
+
 - Selected flow: Transformed or quick-frozen potato product internal product flow
 - Flow property / unit: Mass / kg
 - Amount rule: measured mass entering final packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg packaged product output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_product_mass`
 - Sources: `codex-cxs-114-1981`
@@ -473,7 +487,7 @@ Record each packaging material separately by material, format, net mass, recycle
 - Amount rule: packaging bill of materials verified against purchases, stock changes, and packed-unit counts
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -495,12 +509,14 @@ Record each packaging material separately by material, format, net mass, recycle
 
 This is the quantitative reference output. Record exactly 1 kg net saleable finished product in the declared product form, route, packaging state, and frozen or non-frozen release condition.
 
+Output measurement — 1 kg net saleable finished product.
+
 - Selected flow: Potatoes, otherwise prepared or preserved `b158bec4-e459-437d-8106-88d2f3d92c8a`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable finished product
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Identity reference (`identity_reference`)
 - Sources: `unstats-cpc-3-0`
@@ -516,7 +532,7 @@ Record packaging scrap and rejected packed product separately by material and de
 - Amount rule: measured outgoing mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg net saleable finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_outputs`
@@ -547,15 +563,15 @@ Record packaging scrap and rejected packed product separately by material and de
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_inputs` | `receiving_and_preparation`; `product_transformation` | potatoes, ingredients, oils, processing aids | weighbridge, scale, batch issue, supplier lot, stock ledger | material identity; supplier; lot; origin; opening stock; receipts; batch issue; returns; closing stock; measured mass | calibrated scales plus stock reconciliation | kg | each lot and batch; monthly reconciliation | declared representative production period covering normal product mix | all facilities and lines in the dataset | sum net consumed mass by material and divide by net saleable output | calibration certificates; supplier records; inventory reconciliation; missing-data log |
-| `cp_water_and_wastewater` | `receiving_and_preparation`; `product_transformation` | fresh water and wastewater | meter and water-balance records | meter id; opening and closing reading; make-up water; recirculation; discharge; evaporation estimate; product carryover; treatment destination | line meter where available; otherwise documented facility balance and causal allocation | kg or m3 with density conversion | continuous or shift readings; monthly reconciliation | declared representative production period | all included preparation, transformation, and sanitation operations | reconcile input, reuse, discharge, evaporation, and product carryover; normalize to reference output | meter calibration; balance closure; discharge invoice or treatment log |
-| `cp_energy_records` | `product_transformation`; `quick_freezing_and_cold_storage`; `packaging_and_release` | electricity, fuel, steam, and heat | utility meters, invoices, equipment runtime | carrier; meter id; readings; fuel quantity; calorific value; steam or heat quantity; runtime; product mass; storage residence time | sub-metering preferred; otherwise engineering allocation using verified runtime or refrigeration load | kWh, MJ, or carrier unit with conversion | continuous or batch readings; monthly reconciliation | declared representative production period including seasonal frozen-storage conditions where applicable | all included equipment and shared utilities | subtract non-production loads; subdivide or apply documented causal driver; normalize to reference output | meter calibration; invoices; runtime logs; conversion-factor source |
-| `cp_product_mass` | all processes | internal transfers, saleable output, rework, and losses | calibrated scale and production ledger | batch id; product form; input mass; transfer mass; saleable output; rework; samples; off-specification mass | weigh each transfer or reconcile calibrated continuous mass-flow measurement | kg | each batch | full declared production period | all included product lines | reconcile consecutive process outputs and normalize to exactly 1 kg net saleable output | scale calibration; batch mass balance; release records |
-| `cp_waste_outputs` | all processes | residues, off-specification product, spent oil, wastewater solids, packaging scrap | scales, waste manifests, internal treatment logs | material; mass; moisture or concentration where relevant; destination; rework status; economic value; transporter | weigh by stream and retain destination evidence | kg | each removal or batch; monthly reconciliation | full declared production period | all included lines and waste-handling areas | sum by material and disposition; do not net saleable co-products against waste | scale calibration; manifests; invoices; treatment acceptance records |
-| `cp_direct_emissions` | `product_transformation` | direct emissions to air, water, and soil | stack or effluent measurement and activity-factor calculation | pollutant; compartment; concentration; flow rate; operating time; fuel use; factor; factor source | direct measurement preferred; otherwise site activity multiplied by documented factor | pollutant-specific kg | monitoring schedule or each operating period | period representative of actual controls and product mix | all included direct release points | calculate by pollutant and compartment, then normalize to reference output | laboratory accreditation; instrument calibration; sampling plan; factor reference |
-| `cp_frozen_chain_records` | `quick_freezing_and_cold_storage` | mass, entry temperature, thermal-centre temperature, storage and dispatch condition | calibrated temperature sensor, batch record, cold-store log | batch id; entry time and temperature; freezer exit time; thermal-centre temperature after stabilization; storage duration; air temperature; dispatch temperature; product mass | continuous air monitoring plus validated direct or indirect product-temperature checks | degree Celsius, hour, kg | each batch plus continuous cold-store monitoring | all frozen batches in the declared period | all quick-freezing equipment and cold stores serving included batches | retain batch extrema and calculate mass-weighted storage duration; never average away a temperature excursion | sensor calibration; alarm and deviation log; corrective-action record |
-| `cp_refrigerant_records` | `quick_freezing_and_cold_storage` | refrigerant make-up, recovery, and release | purchase, inventory, recovery, and maintenance records | refrigerant identity; opening stock; purchases; charging; recovery; closing stock; equipment id | annual or campaign inventory reconciliation supported by service records | kg | each service event and period-end reconciliation | full declared period | all freezing and cold-storage equipment | loss = opening stock + purchases + charged returns - closing stock - recovered or transferred quantity | service invoice; cylinder weights; leak test; reconciliation |
-| `cp_packaging_records` | `packaging_and_release` | packaging materials and packed units | bill of materials, purchase and stock records, pack counter | material; component mass; units packed; opening stock; receipts; scrap; closing stock; reuse count | component weighing plus stock and unit-count reconciliation | kg and count | each packaging specification; monthly reconciliation | full declared production period | all packaging formats included in the dataset | calculate material mass per net product mass by format, then aggregate using actual output shares | packaging specification; supplier declaration; stock reconciliation; reuse log |
+| `cp_material_inputs` | `receiving_and_preparation`; `product_transformation` | potatoes, ingredients, oils, processing aids | weighbridge, scale, batch issue, supplier lot, stock ledger | material identity; supplier; lot; origin; opening stock; receipts; batch issue; returns; closing stock; measured mass | calibrated scales plus stock reconciliation. sum net consumed mass by material and divide by net saleable output | kg | each lot and batch; monthly reconciliation | declared representative production period covering normal product mix | all facilities and lines in the dataset | per 1 kg reference flow | calibration certificates; supplier records; inventory reconciliation; missing-data log |
+| `cp_water_and_wastewater` | `receiving_and_preparation`; `product_transformation` | fresh water and wastewater | meter and water-balance records | meter id; opening and closing reading; make-up water; recirculation; discharge; evaporation estimate; product carryover; treatment destination | line meter where available; otherwise documented facility balance and causal allocation. reconcile input, reuse, discharge, evaporation, and product carryover; normalize to reference output | kg or m3 with density conversion | continuous or shift readings; monthly reconciliation | declared representative production period | all included preparation, transformation, and sanitation operations | per 1 kg reference flow | meter calibration; balance closure; discharge invoice or treatment log |
+| `cp_energy_records` | `product_transformation`; `quick_freezing_and_cold_storage`; `packaging_and_release` | electricity, fuel, steam, and heat | utility meters, invoices, equipment runtime | carrier; meter id; readings; fuel quantity; calorific value; steam or heat quantity; runtime; product mass; storage residence time | sub-metering preferred; otherwise engineering allocation using verified runtime or refrigeration load. subtract non-production loads; subdivide or apply documented causal driver; normalize to reference output | kWh, MJ, or carrier unit with conversion | continuous or batch readings; monthly reconciliation | declared representative production period including seasonal frozen-storage conditions where applicable | all included equipment and shared utilities | per 1 kg reference flow | meter calibration; invoices; runtime logs; conversion-factor source |
+| `cp_product_mass` | all processes | internal transfers, saleable output, rework, and losses | calibrated scale and production ledger | batch id; product form; input mass; transfer mass; saleable output; rework; samples; off-specification mass | weigh each transfer or reconcile calibrated continuous mass-flow measurement. reconcile consecutive process outputs and normalize to exactly 1 kg net saleable output | kg | each batch | full declared production period | all included product lines | per 1 kg reference flow | scale calibration; batch mass balance; release records |
+| `cp_waste_outputs` | all processes | residues, off-specification product, spent oil, wastewater solids, packaging scrap | scales, waste manifests, internal treatment logs | material; mass; moisture or concentration where relevant; destination; rework status; economic value; transporter | weigh by stream and retain destination evidence. sum by material and disposition; do not net saleable co-products against waste | kg | each removal or batch; monthly reconciliation | full declared production period | all included lines and waste-handling areas | per 1 kg reference flow | scale calibration; manifests; invoices; treatment acceptance records |
+| `cp_direct_emissions` | `product_transformation` | direct emissions to air, water, and soil | stack or effluent measurement and activity-factor calculation | pollutant; compartment; concentration; flow rate; operating time; fuel use; factor; factor source | direct measurement preferred; otherwise site activity multiplied by documented factor. calculate by pollutant and compartment, then normalize to reference output | pollutant-specific kg | monitoring schedule or each operating period | period representative of actual controls and product mix | all included direct release points | per 1 kg reference flow | laboratory accreditation; instrument calibration; sampling plan; factor reference |
+| `cp_frozen_chain_records` | `quick_freezing_and_cold_storage` | mass, entry temperature, thermal-centre temperature, storage and dispatch condition | calibrated temperature sensor, batch record, cold-store log | batch id; entry time and temperature; freezer exit time; thermal-centre temperature after stabilization; storage duration; air temperature; dispatch temperature; product mass | continuous air monitoring plus validated direct or indirect product-temperature checks. retain batch extrema and calculate mass-weighted storage duration; never average away a temperature excursion | degree Celsius, hour, kg | each batch plus continuous cold-store monitoring | all frozen batches in the declared period | all quick-freezing equipment and cold stores serving included batches | per 1 kg reference flow | sensor calibration; alarm and deviation log; corrective-action record |
+| `cp_refrigerant_records` | `quick_freezing_and_cold_storage` | refrigerant make-up, recovery, and release | purchase, inventory, recovery, and maintenance records | refrigerant identity; opening stock; purchases; charging; recovery; closing stock; equipment id | annual or campaign inventory reconciliation supported by service records. loss = opening stock + purchases + charged returns - closing stock - recovered or transferred quantity | kg | each service event and period-end reconciliation | full declared period | all freezing and cold-storage equipment | per 1 kg reference flow | service invoice; cylinder weights; leak test; reconciliation |
+| `cp_packaging_records` | `packaging_and_release` | packaging materials and packed units | bill of materials, purchase and stock records, pack counter | material; component mass; units packed; opening stock; receipts; scrap; closing stock; reuse count | component weighing plus stock and unit-count reconciliation. calculate material mass per net product mass by format, then aggregate using actual output shares | kg and count | each packaging specification; monthly reconciliation | full declared production period | all packaging formats included in the dataset | per 1 kg reference flow | packaging specification; supplier declaration; stock reconciliation; reuse log |
 
 ### Calculation Rules
 
@@ -566,6 +582,7 @@ Record packaging scrap and rejected packed product separately by material and de
 | `wastewater_balance` | Preparation and transformation wastewater | `discharge = fresh make-up + imported water in materials - water in product - evaporation - exported or recovered water - stock change`, using measured terms and disclosing estimated terms | water meter; recirculation; product moisture where available; evaporation; recovered water | wastewater quantity by destination | `eu-pef-2021-2279` |
 | `direct_emission_calculation` | Pollutant-specific releases without continuous direct measurement | `emission = site activity x documented emission factor x (1 - measured control efficiency where applicable)`; never reuse one factor across different pollutants or technologies without justification | activity record; factor; control efficiency; operating period | pollutant mass by compartment per reference flow | `eu-pef-2021-2279` |
 | `refrigerant_balance` | Freezing and cold-storage refrigerants | Reconcile opening stock, purchases, charges, recovered mass, transfers, and closing stock by refrigerant; positive unexplained loss is recorded as emission to air | refrigerant inventory and service records | refrigerant-specific release per reference flow | `eu-pef-2021-2279` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

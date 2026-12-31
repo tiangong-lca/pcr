@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1 kg net saleable product"
   how_well: "Meets the declared geometry, composition, optical-performance, coating or lamination, mounting, and acceptance specifications"
   how_long_or_cycle: "One factory-gate production output; use-stage service life is outside scope"
-  reference_flow_link: "Instantiate the applicable route output row; fibre_saleable_product is the representative link"
+  reference_flow_link: "fibre_saleable_product"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -54,7 +54,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link each purchased material, chemical, water, and electricity input to a geography-, technology-, grade-, and state-appropriate upstream dataset and disclose proxies"
   disclosure: "Declare selected route, precursor state, included operations, outsourced operations, coating or lamination system, mounting state, acceptance criteria, cut-off decisions, allocation, geography, technology, and reference period"
 reference_flow_definition:
-  reference_amount: "1 kg net saleable product"
+  reference_amount: "1"
   product_flow_ref:
     name: "Coated silica optical fibre"
     uuid: ""
@@ -159,14 +159,14 @@ process_inventory:
           name: "High-purity fused-silica optical-fibre preform"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the preform mass charged to drawing, including measured remnant change."
+          description: "Record the preform mass charged to drawing, including measured remnant change. Source basis — per 1 kg accepted coated optical fibre."
           amount:
             expression: "measured preform consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted coated optical fibre"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_drawing_records
@@ -178,14 +178,14 @@ process_inventory:
           name: "UV-curable acrylate optical-fibre coating resin"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record each resin formulation as a separate instantiated exchange when formulations differ; this row represents the declared coating resin."
+          description: "Record each resin formulation as a separate instantiated exchange when formulations differ; this row represents the declared coating resin. Source basis — per 1 kg accepted coated optical fibre."
           amount:
             expression: "measured resin issued less recoverable return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted coated optical fibre"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_drawing_records
@@ -199,14 +199,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for furnace, cooling, coating cure, winding, and in-line testing within this process."
+          description: "Record metered electricity for furnace, cooling, coating cure, winding, and in-line testing within this process. Source basis — per 1 kg accepted coated optical fibre."
           amount:
             expression: "allocated metered electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted coated optical fibre"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_drawing_records
@@ -224,9 +224,9 @@ process_inventory:
           name: "Coated silica optical fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record only fibre passing declared optical, geometry, and proof-test acceptance criteria."
+          description: "Apply the declared quantity only at the gate selected by calc_route_output in Section 8. Record only fibre passing declared optical, geometry, and proof-test acceptance criteria. Output measurement — measured accepted saleable output mass."
           amount:
-            expression: "measured accepted saleable output mass"
+            expression: "1 kg"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
@@ -244,14 +244,14 @@ process_inventory:
           name: "Optical-fibre drawing and cured-coating scrap"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record rejected or start-up fibre leaving the process as the declared composite scrap."
+          description: "Record rejected or start-up fibre leaving the process as the declared composite scrap. Source basis — per 1 kg accepted coated optical fibre."
           amount:
             expression: "measured scrap transferred from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted coated optical fibre"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_drawing_records
@@ -269,14 +269,14 @@ process_inventory:
           name: "Coated silica optical fibre"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record received coated fibre once as a technosphere input under the recursive-input rule."
+          description: "Record received coated fibre once as a technosphere input under the recursive-input rule. Source basis — per 1 kg accepted bundle or cable output."
           amount:
             expression: "measured coated-fibre consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted bundle or cable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_cabling_records
@@ -288,14 +288,14 @@ process_inventory:
           name: "Polyethylene optical-fibre cable jacket compound"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the declared polyethylene jacket compound only when jacketing is performed; exclude it for an unjacketed bundle."
+          description: "Record the declared polyethylene jacket compound only when jacketing is performed; exclude it for an unjacketed bundle. Source basis — per 1 kg accepted jacketed cable output."
           amount:
             expression: "measured compound issued less recoverable return"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted jacketed cable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_cabling_records
@@ -309,14 +309,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for buffering, grouping, extrusion, take-up, and test operations in the selected route."
+          description: "Record metered electricity for buffering, grouping, extrusion, take-up, and test operations in the selected route. Source basis — per 1 kg accepted bundle or cable output."
           amount:
             expression: "allocated metered electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted bundle or cable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_cabling_records
@@ -340,7 +340,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg bundle reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -359,7 +359,7 @@ process_inventory:
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg cable reference flow"
+              text: "per 1 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -374,14 +374,14 @@ process_inventory:
           name: "Optical-fibre cable jacket trim"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record measured polyethylene-rich jacket trim leaving the cabling process."
+          description: "Record measured polyethylene-rich jacket trim leaving the cabling process. Source basis — per 1 kg accepted jacketed cable output."
           amount:
             expression: "measured jacket trim transferred from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted jacketed cable output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_fibre_cabling_records
@@ -399,14 +399,14 @@ process_inventory:
           name: "Polyvinyl-alcohol polarizer film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the PVA film charged to swelling, dyeing, crosslinking, and stretching."
+          description: "Record the PVA film charged to swelling, dyeing, crosslinking, and stretching. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured PVA film consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -418,14 +418,14 @@ process_inventory:
           name: "Elemental iodine"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record elemental iodine charged to the declared dye bath; other dichroic dyes require separate instantiated exchanges."
+          description: "Record elemental iodine charged to the declared dye bath; other dichroic dyes require separate instantiated exchanges. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured iodine make-up consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -439,14 +439,14 @@ process_inventory:
           flow_ref:
             uuid: "c3db6e91-34b8-4748-993b-3dec963167fe"
           property_unit: "Mass / kg"
-          description: "Record boric-acid product mass before solution preparation and disclose bath concentration."
+          description: "Record boric-acid product mass before solution preparation and disclose bath concentration. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured boric-acid make-up consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -458,14 +458,14 @@ process_inventory:
           name: "Triacetyl-cellulose protective film"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record TAC protective film laminated to the PVA polarizing layer."
+          description: "Record TAC protective film laminated to the PVA polarizing layer. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured TAC film consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -479,14 +479,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record fresh process water entering swelling, bath make-up, washing, and cleaning."
+          description: "Record fresh process water entering swelling, bath make-up, washing, and cleaning. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured process-water input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -500,14 +500,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for film transport, stretching, drying, lamination, and inspection."
+          description: "Record metered electricity for film transport, stretching, drying, lamination, and inspection. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "allocated metered electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -546,14 +546,14 @@ process_inventory:
           name: "Iodine-bearing polarizer-process wastewater"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record the aqueous waste stream containing iodine-bearing bath and rinse losses before on-site treatment."
+          description: "Record the aqueous waste stream containing iodine-bearing bath and rinse losses before on-site treatment. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured wastewater transferred from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -565,14 +565,14 @@ process_inventory:
           name: "PVA/TAC polarizer-film trim"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record composite film trim and rejected laminate separately from packaging waste."
+          description: "Record composite film trim and rejected laminate separately from packaging waste. Source basis — per 1 kg accepted polarizing product."
           amount:
             expression: "measured film trim transferred from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted polarizing product"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_polarizer_records
@@ -592,14 +592,14 @@ process_inventory:
           flow_ref:
             uuid: "a68c2948-174f-4e17-a3ee-f2b289d50d18"
           property_unit: "Mass / kg"
-          description: "Record the mass of optical glass pressing blanks entering shaping or generating."
+          description: "Record the mass of optical glass pressing blanks entering shaping or generating. Source basis — per 1 kg accepted worked optical element."
           amount:
             expression: "measured blank consumption"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1 kg accepted worked optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -613,14 +613,14 @@ process_inventory:
           flow_ref:
             uuid: "b23ee368-01e2-4fcd-8e8f-e8115ee04555"
           property_unit: "Mass / kg"
-          description: "Record cerium-oxide product mass used to prepare or replenish polishing slurry."
+          description: "Record cerium-oxide product mass used to prepare or replenish polishing slurry. Source basis — per 1 kg accepted worked optical element."
           amount:
             expression: "measured cerium-oxide consumption"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted worked optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -634,14 +634,14 @@ process_inventory:
           flow_ref:
             uuid: "93bc64cc-df82-4a13-aa0f-9f05cb4b40c9"
           property_unit: "Mass / kg"
-          description: "Record magnesium fluoride only when the declared coating recipe uses it."
+          description: "Record magnesium fluoride only when the declared coating recipe uses it. Source basis — per 1 kg accepted coated optical element."
           amount:
             expression: "measured coating-material consumption"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted coated optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -653,14 +653,14 @@ process_inventory:
           name: "High-purity aluminium mirror-coating evaporation material"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record high-purity aluminium only for a declared reflective-coating route."
+          description: "Record high-purity aluminium only for a declared reflective-coating route. Source basis — per 1 kg accepted coated mirror output."
           amount:
             expression: "measured evaporation-material consumption"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1 kg accepted coated mirror output"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -674,14 +674,14 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record fresh process water entering grinding, slurry preparation, rinsing, and cleaning."
+          description: "Record fresh process water entering grinding, slurry preparation, rinsing, and cleaning. Source basis — per 1 kg accepted worked optical element."
           amount:
             expression: "measured process-water input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted worked optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -695,14 +695,14 @@ process_inventory:
           flow_ref:
             uuid: "890a70b7-b677-4e2a-8a1b-7d017e0a10ae"
           property_unit: "Net calorific value / MJ"
-          description: "Record metered electricity for shaping, grinding, polishing, cleaning, coating, bonding, and inspection within the selected route."
+          description: "Record metered electricity for shaping, grinding, polishing, cleaning, coating, bonding, and inspection within the selected route. Source basis — per 1 kg accepted worked optical element."
           amount:
             expression: "allocated metered electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted worked optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -741,14 +741,14 @@ process_inventory:
           name: "Optical-glass grinding and polishing sludge"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record the aqueous slurry waste containing glass particles and spent polishing compound before on-site treatment."
+          description: "Record the aqueous slurry waste containing glass particles and spent polishing compound before on-site treatment. Source basis — per 1 kg accepted worked optical element."
           amount:
             expression: "measured sludge transferred from the process"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1 kg accepted worked optical element"
-              kind: "process_output"
+              text: "per 1 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_optical_element_records
@@ -781,48 +781,48 @@ dataset_production:
       flow_role: "all listed fibre-drawing exchanges"
       record_type: "purchase and issue records; electricity meters; production and reject logs; waste transfer records"
       raw_fields: "preform mass; resin issue and return; kWh; accepted length and mass; scrap mass; lot and specification"
-      collection_method: "reconcile calibrated meters, scales, inventory issues, and lot records"
+      collection_method: "reconcile calibrated meters, scales, inventory issues, and lot records. sum by product specification, convert to mass, allocate shared quantities, divide by accepted output kg"
       unit: "kg; m; kWh; MJ"
       frequency: "each lot or continuous meter with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or full shorter campaign"
       site_scope: "all in-scope drawing lines at the reporting site"
-      aggregation_rule: "sum by product specification, convert to mass, allocate shared quantities, divide by accepted output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration records; invoices; stock reconciliation; acceptance and waste tickets"
     - protocol_id: cp_fibre_cabling_records
       process_id: "fibre_cabling"
       flow_role: "all listed bundling and cabling exchanges"
       record_type: "material issues; electricity meters; production logs; waste transfer records"
       raw_fields: "fibre mass; jacket-compound issue and return; kWh; accepted bundle mass; accepted cable mass; trim mass; construction"
-      collection_method: "reconcile material and energy records by construction and line"
+      collection_method: "reconcile material and energy records by construction and line. keep bundle and cable outputs separate, allocate shared quantities, divide by applicable accepted output kg"
       unit: "kg; m; kWh; MJ"
       frequency: "each lot or continuous meter with monthly reconciliation"
       temporal_coverage: "representative 12 consecutive months or full shorter campaign"
       site_scope: "all in-scope bundling and cabling lines"
-      aggregation_rule: "keep bundle and cable outputs separate, allocate shared quantities, divide by applicable accepted output kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "calibration; inventory reconciliation; construction record; acceptance and waste tickets"
     - protocol_id: cp_polarizer_records
       process_id: "polarizer_fabrication"
       flow_role: "all listed polarizer exchanges"
       record_type: "film issues; bath make-up logs; water and electricity meters; production, wastewater, and trim records"
       raw_fields: "PVA, iodine, boric acid, TAC, water, kWh, accepted area and mass, wastewater mass, trim mass, construction"
-      collection_method: "reconcile roll, bath, meter, scale, and waste records"
+      collection_method: "reconcile roll, bath, meter, scale, and waste records. convert accepted area to mass by same-construction lot evidence, allocate shared quantities, divide by accepted kg"
       unit: "kg; m2; kWh; MJ"
       frequency: "each roll or bath; meters monthly"
       temporal_coverage: "representative 12 consecutive months or full shorter campaign"
       site_scope: "all in-scope polarizer lines"
-      aggregation_rule: "convert accepted area to mass by same-construction lot evidence, allocate shared quantities, divide by accepted kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "roll genealogy; bath logs; meter calibration; acceptance and waste records"
     - protocol_id: cp_optical_element_records
       process_id: "optical_element_fabrication"
       flow_role: "all listed optical-element exchanges"
       record_type: "blank and compound issues; water and electricity meters; production, inspection, and sludge records"
       raw_fields: "blank mass; polishing and coating material; water; kWh; accepted count and mass; sludge mass; optical specification"
-      collection_method: "reconcile lot travellers, material issues, meters, scales, and inspection release"
+      collection_method: "reconcile lot travellers, material issues, meters, scales, and inspection release. convert count to mass using full-lot or documented sample weighing, allocate shared quantities, divide by accepted kg"
       unit: "kg; item; kWh; MJ"
       frequency: "each lot; continuous meters monthly"
       temporal_coverage: "representative 12 consecutive months or full shorter campaign"
       site_scope: "all in-scope fabrication cells"
-      aggregation_rule: "convert count to mass using full-lot or documented sample weighing, allocate shared quantities, divide by accepted kg"
+      aggregation_rule: "per 1 kg reference flow"
       quality_evidence: "lot genealogy; calibration; material reconciliation; optical inspection and waste records"
   calculation_rules:
     - id: calc_normalized_exchange
@@ -867,6 +867,25 @@ dataset_production:
         - "sampling plan"
         - "item mass or full-lot mass"
       output: "accepted mass"
+      source_ids: []
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1 kg reference flow"
+      source_ids: []
+    - id: calc_route_output
+      applies_to: "Reference quantity and route selection"
+      rule: "Choose fibre_saleable_product, fibre_bundle_saleable_product, cable_saleable_product, polarizer_saleable_product or optical_saleable_product by the delivered form. Fibre fed into bundles or cables remains an intermediate. Count the declared quantity once at the selected gate. Treat earlier transfers at actual quantities and omit inactive operations."
+      inputs:
+        - "declared route"
+        - gate
+        - "release records"
+        - "actual transfers"
+      output: "single quantity at the declared gate"
       source_ids: []
   data_quality_requirements:
     - id: dq_identity
@@ -955,19 +974,19 @@ data_sources:
     used_for: "Optical-element blank shaping, generating, grinding, polishing, edging, cleaning, bonding, and coating preparation"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:a187890af1be1106312fc047b5c78e0197150f634680848a0575830b2f13a5be"
+  source_sha256: "sha256:d2f49e2603a8a79bde97ad947105297a62ba84ab37e0c13ba71d517ad46b5b0b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5533"
+    - unit_id: "normative_5598"
       family: "system_boundary"
       span:
         start:
-          offset: 5533
-          line: 59
+          offset: 5598
+          line: 63
           column: 1
         end:
-          offset: 8556
-          line: 82
+          offset: 8621
+          line: 86
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground boundary begins with receipt of the declared route precursors and ends with accepted unpackaged product at the factory gate. It includes route-specific forming or drawing, coating or lamination, finishing, in-process testing, rejects, and waste preparation at the producing site. Upstream precursor production and off-site waste treatment require linked datasets and are not folded into foreground measurements.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Received, specification-conforming preform, coated fibre, polymer film, optical blank, process chemical, water, and purchased electricity at the producing-site gate, as applicable to the selected route |\n| starting_condition_role | Foreground entry point for route-specific conversion; upstream production remains in linked supplier or representative datasets |\n| product_classification_scope | Semantic product boundary above; CPC 3.0:48311 is mapping evidence and does not independently define PCR identity |\n| recursive_input_rule | When coated optical fibre or another covered product enters bundling, cabling, or assembly, record it once as a product input with an upstream dataset; do not recursively reproduce its production inside the consuming process |\n| upstream_dataset_requirement | Link each purchased material, chemical, water, and electricity input to a geography-, technology-, grade-, and state-appropriate upstream dataset and disclose proxies |\n| disclosure | Declare selected route, precursor state, included operations, outsourced operations, coating or lamination system, mounting state, acceptance criteria, cut-off decisions, allocation, geography, technology, and reference period |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_route_selection` | all datasets | Select at least one and normally exactly one primary product-family route; do not average unrelated product families into one reference flow. | `un-cpc-3-0-structure-2025` |\n| `boundary_fibre_and_cable` | fibre or cable route | Include drawing, protective coating and curing, testing, and—when applicable—buffering, bundling, and jacketing performed by the reporting site. | `foa-optical-fiber-manufacturing`, `foa-fiber-optic-cables` |\n| `boundary_polarizer` | polarizer route | Include PVA-film conditioning, dyeing, crosslinking, stretching, drying, protective-film lamination, finishing, and inspection performed by the reporting site. | `yan-et-al-2026-pva-dye-films` |\n| `boundary_optical_element` | worked optical-element route | Include blank shaping, generating, grinding, polishing, centering or edging, cleaning, optional coating or bonding, and inspection performed by the reporting site. | `anderson-burge-optical-fabrication` |\n| `boundary_outsourcing` | outsourced operations | Report an outsourced included operation as a linked product input and disclose the excluded foreground operation; never omit its burden without disclosure. |  |\n\n"
       headings:
@@ -986,12 +1005,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5533
-              line: 59
+              offset: 5598
+              line: 63
               column: 1
             end:
-              offset: 5554
-              line: 59
+              offset: 5619
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1006,16 +1025,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_29611"
+    - unit_id: "normative_30726"
       family: "allocation"
       span:
         start:
-          offset: 29611
-          line: 561
+          offset: 30726
+          line: 615
           column: 1
         end:
-          offset: 30601
-          line: 570
+          offset: 31716
+          line: 624
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivision` | all routes | Subdivide route lines and directly meter material, electricity, water, output, and waste before applying allocation. |  |\n| `allocation_shared_utilities` | shared utilities and equipment | Allocate residual shared quantities using a documented causal driver such as metered machine energy, operating time at comparable load, or processed mass; disclose driver values. |  |\n| `allocation_multiple_products` | multiple saleable products from one campaign | Prefer separate measured output records; when inseparable, allocate by a documented physical relationship that reflects the causal process and report each product mass. |  |\n| `allocation_waste_treatment` | waste and recycling | Report waste leaving the foreground and any on-site treatment separately; do not embed avoided-burden credits in the foreground exchange amount. |  |\n\n"
       headings:
@@ -1034,12 +1053,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 29611
-              line: 561
+              offset: 30726
+              line: 615
               column: 1
             end:
-              offset: 29651
-              line: 561
+              offset: 30766
+              line: 615
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1054,16 +1073,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_36488"
+    - unit_id: "normative_38761"
       family: "validation"
       span:
         start:
-          offset: 36488
-          line: 602
+          offset: 38761
+          line: 658
           column: 1
         end:
-          offset: 37920
-          line: 613
+          offset: 40193
+          line: 669
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_scope_identity` | reference product | Reject a dataset that does not identify one covered product-family route or that includes an explicitly excluded product. | `un-cpc-3-0-structure-2025` |\n| `validation_reference_mass` | reference flow | Confirm 1 kg accepted net saleable mass and verify any length-, area-, or count-to-mass conversion against retained lot evidence. |  |\n| `validation_inventory_accounting` | selected route | Require a value, documented zero, or justified inapplicability for every applicable atomic row and reconcile outputs, rejects, and inventory changes. |  |\n| `validation_uuid_and_unit` | UUID-bearing rows | Confirm UUID, public state, English and Chinese baseName, flow type, property, unit group, and unit; unresolved rows shall remain without a proxy UUID. |  |\n| `validation_recursive_input` | fibre bundling or cabling | Confirm that covered fibre input is linked once to an upstream dataset and is not recursively reproduced or omitted. | `foa-fiber-optic-cables` |\n| `validation_source_use` | quantitative interpretation | Treat the listed sources as identity and process-decomposition evidence only; do not infer numeric defaults or ranges from them. | `foa-optical-fiber-manufacturing`, `foa-fiber-optic-cables`, `yan-et-al-2026-pva-dye-films`, `anderson-burge-optical-fabrication` |\n\n"
       headings:
@@ -1082,12 +1101,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 36488
-              line: 602
+              offset: 38761
+              line: 658
               column: 1
             end:
-              offset: 36510
-              line: 602
+              offset: 38783
+              line: 658
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1106,259 +1125,259 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 5556
-          line: 61
+          offset: 5621
+          line: 65
           column: 1
         end:
-          offset: 5982
-          line: 61
+          offset: 6047
+          line: 65
           column: 427
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_selection"
       identity_kind: "explicit"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 7355
-          line: 76
+          offset: 7420
+          line: 80
           column: 1
         end:
-          offset: 7574
-          line: 76
+          offset: 7639
+          line: 80
           column: 220
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_fibre_and_cable"
       identity_kind: "explicit"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 7575
-          line: 77
+          offset: 7640
+          line: 81
           column: 1
         end:
-          offset: 7837
-          line: 77
+          offset: 7902
+          line: 81
           column: 263
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_polarizer"
       identity_kind: "explicit"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 7838
-          line: 78
+          offset: 7903
+          line: 82
           column: 1
         end:
-          offset: 8075
-          line: 78
+          offset: 8140
+          line: 82
           column: 238
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_optical_element"
       identity_kind: "explicit"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 8076
-          line: 79
+          offset: 8141
+          line: 83
           column: 1
         end:
-          offset: 8342
-          line: 79
+          offset: 8407
+          line: 83
           column: 267
     - pointer: "/system_boundary/rules/5"
       rule_id: "boundary_outsourcing"
       identity_kind: "explicit"
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 8343
-          line: 80
+          offset: 8408
+          line: 84
           column: 1
         end:
-          offset: 8554
-          line: 80
+          offset: 8619
+          line: 84
           column: 212
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivision"
       identity_kind: "explicit"
-      unit_id: "normative_29611"
+      unit_id: "normative_30726"
       source_span:
         start:
-          offset: 29724
-          line: 565
+          offset: 30839
+          line: 619
           column: 1
         end:
-          offset: 29887
-          line: 565
+          offset: 31002
+          line: 619
           column: 164
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_utilities"
       identity_kind: "explicit"
-      unit_id: "normative_29611"
+      unit_id: "normative_30726"
       source_span:
         start:
-          offset: 29888
-          line: 566
+          offset: 31003
+          line: 620
           column: 1
         end:
-          offset: 30138
-          line: 566
+          offset: 31253
+          line: 620
           column: 251
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_multiple_products"
       identity_kind: "explicit"
-      unit_id: "normative_29611"
+      unit_id: "normative_30726"
       source_span:
         start:
-          offset: 30139
-          line: 567
+          offset: 31254
+          line: 621
           column: 1
         end:
-          offset: 30394
-          line: 567
+          offset: 31509
+          line: 621
           column: 256
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_treatment"
       identity_kind: "explicit"
-      unit_id: "normative_29611"
+      unit_id: "normative_30726"
       source_span:
         start:
-          offset: 30395
-          line: 568
+          offset: 31510
+          line: 622
           column: 1
         end:
-          offset: 30599
-          line: 568
+          offset: 31714
+          line: 622
           column: 205
     - pointer: "/validation_rules/0"
       rule_id: "validation_scope_identity"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 36583
-          line: 606
+          offset: 38856
+          line: 662
           column: 1
         end:
-          offset: 36788
-          line: 606
+          offset: 39061
+          line: 662
           column: 206
     - pointer: "/validation_rules/1"
       rule_id: "validation_reference_mass"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 36789
-          line: 607
+          offset: 39062
+          line: 663
           column: 1
         end:
-          offset: 36972
-          line: 607
+          offset: 39245
+          line: 663
           column: 184
     - pointer: "/validation_rules/2"
       rule_id: "validation_inventory_accounting"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 36973
-          line: 608
+          offset: 39246
+          line: 664
           column: 1
         end:
-          offset: 37182
-          line: 608
+          offset: 39455
+          line: 664
           column: 210
     - pointer: "/validation_rules/3"
       rule_id: "validation_uuid_and_unit"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 37183
-          line: 609
+          offset: 39456
+          line: 665
           column: 1
         end:
-          offset: 37390
-          line: 609
+          offset: 39663
+          line: 665
           column: 208
     - pointer: "/validation_rules/4"
       rule_id: "validation_recursive_input"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 37391
-          line: 610
+          offset: 39664
+          line: 666
           column: 1
         end:
-          offset: 37597
-          line: 610
+          offset: 39870
+          line: 666
           column: 207
     - pointer: "/validation_rules/5"
       rule_id: "validation_source_use"
       identity_kind: "explicit"
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 37598
-          line: 611
+          offset: 39871
+          line: 667
           column: 1
         end:
-          offset: 37918
-          line: 611
+          offset: 40191
+          line: 667
           column: 321
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 5533
-          line: 59
+          offset: 5598
+          line: 63
           column: 1
         end:
-          offset: 5554
-          line: 59
+          offset: 5619
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5533"
+      unit_id: "normative_5598"
       source_span:
         start:
-          offset: 6010
-          line: 65
+          offset: 6075
+          line: 69
           column: 1
         end:
-          offset: 7282
-          line: 72
+          offset: 7347
+          line: 76
           column: 244
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_29611"
+      unit_id: "normative_30726"
       source_span:
         start:
-          offset: 29611
-          line: 561
+          offset: 30726
+          line: 615
           column: 1
         end:
-          offset: 29651
-          line: 561
+          offset: 30766
+          line: 615
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_36488"
+      unit_id: "normative_38761"
       source_span:
         start:
-          offset: 36488
-          line: 602
+          offset: 38761
+          line: 658
           column: 1
         end:
-          offset: 36510
-          line: 602
+          offset: 38783
+          line: 658
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1367,5 +1386,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:a187890af1be1106312fc047b5c78e0197150f634680848a0575830b2f13a5be"
-  generated_content_sha256: "sha256:2880c66379831ff08f087954efe6b0755302fd49b5638baed981cefb6310f4f0"
+    sha256: "sha256:d2f49e2603a8a79bde97ad947105297a62ba84ab37e0c13ba71d517ad46b5b0b"
+  generated_content_sha256: "sha256:11209581f241888e4be4ba8c87a89a5968735884cf6592d01689f5d1a873ab5b"

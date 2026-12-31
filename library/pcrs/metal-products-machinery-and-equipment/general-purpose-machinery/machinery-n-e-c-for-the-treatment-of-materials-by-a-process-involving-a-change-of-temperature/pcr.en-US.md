@@ -35,11 +35,11 @@ The default foreground gate covers purchased materials and components entering t
 | How much | The declared rated material throughput or batch capacity and operating duty delivered by 1,000 kg net dry mass of complete machinery. |
 | How well | Meet the declared inlet and outlet temperatures, temperature control tolerance, throughput or batch capacity, product-quality requirement, energy carrier, and applicable acceptance-test criteria. |
 | How long or cycle | The declared reference service life in years and operating hours or cycles; the factory-gate inventory is normalized to the 1,000 kg machinery reference flow and the service profile is mandatory for downstream use-stage comparison. |
-| reference_flow_link | 1,000 kg net dry mass of the complete machine required to provide the declared function; item counts are converted using measured net dry mass per accepted machine. |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net dry mass of accepted complete machinery |
+| Reference amount | 1000 |
 | Reference product flow | Machinery n.e.c. for treatment of materials by temperature change (Tiangong UUID unresolved) |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ The default foreground gate covers purchased materials and components entering t
 | Required qualifiers | exact temperature-changing function; treated material; batch or continuous operation; rated throughput or batch capacity; inlet and outlet temperatures; control tolerance; heating or cooling technology; energy carrier; installed working fluid where applicable; net dry mass; factory-gate configuration; reference service life; operating hours or cycles; geography; production year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1,000 kg net dry mass of the complete machine required to provide the declared function; item counts are converted using measured net dry mass per accepted machine.
+
+Quantity basis — 1,000 kg net dry mass of accepted complete machinery
 
 ## 4. Measurement and Unit Rules
 
@@ -96,12 +100,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Record purchased steel sheet crossing the site gate. Grade, coating, dimensions, supplier, recycled-content claim, and the component receiving the sheet are mandatory foreground qualifiers.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Steel sheet (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Net purchased steel-sheet mass issued to this product family, less documented returns to stores, allocated and normalized to the accepted reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_component_records`
@@ -111,12 +117,14 @@ Record purchased steel sheet crossing the site gate. Grade, coating, dimensions,
 
 Record installed rock wool only for designs that incorporate this insulation; retain density, thickness, facing, thermal grade, and installed component.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: rock wool `4f1a182c-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured purchased mass installed in accepted machinery, adjusted for documented returned offcuts
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_component_records`
@@ -126,12 +134,14 @@ Record installed rock wool only for designs that incorporate this insulation; re
 
 Record the complete purchased electronic control unit when fitted; retain model, rated voltage, enclosure configuration, supplier, and measured unit mass.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Electronic control unit `ff5a65c8-7726-48b4-b794-6bacd21ab77e`
 - Flow property / unit: Mass / kg
 - Amount rule: Accepted installed unit count multiplied by verified model-specific mass, including the supplied enclosure represented by the selected flow
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_and_component_records`
@@ -141,12 +151,14 @@ Record the complete purchased electronic control unit when fitted; retain model,
 
 Record separately metered or defensibly allocated electricity for fabrication, assembly, cleaning, testing, and inspection within the foreground process.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for included operations, less documented exported electricity, allocated by causal meter or equipment-hour records and converted to MJ
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -156,12 +168,14 @@ Record separately metered or defensibly allocated electricity for fabrication, a
 
 Record natural gas only when the accepted product or its thermal system is operated with natural gas during an included factory test. Do not include upstream electricity emissions in this row.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Supplier-metered or calibrated-test-rig volume attributable to accepted units at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test_records`
@@ -171,12 +185,14 @@ Record natural gas only when the accepted product or its thermal system is opera
 
 Record diesel only when an integrated liquid-fuel system or dedicated test setup consumes diesel during the included factory acceptance test.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed or supplier-recorded diesel consumed by included tests, corrected for measured fuel returned to storage
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_factory_test_records`
@@ -186,12 +202,14 @@ Record diesel only when an integrated liquid-fuel system or dedicated test setup
 
 Record purchased oxygen only when oxygen-assisted cutting occurs onsite for this product. Purity, pressure, reference conditions, and onsite generation shall be declared.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered or cylinder-inventory oxygen consumed by product-attributable cutting operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -201,12 +219,14 @@ Record purchased oxygen only when oxygen-assisted cutting occurs onsite for this
 
 Record process water entering onsite aqueous cleaning, rinsing, or hydrostatic testing. Water used only in closed-loop circulation is counted as input when make-up water crosses the foreground boundary.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or batch-recorded make-up water attributable to the accepted reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -216,12 +236,14 @@ Record process water entering onsite aqueous cleaning, rinsing, or hydrostatic t
 
 Record sodium hydroxide only when it is dosed to an onsite cleaning bath. Report active sodium-hydroxide mass rather than solution mass and retain solution concentration and supplier state.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased solution mass multiplied by measured or supplier-certified sodium-hydroxide mass fraction, corrected for returned solution
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -231,12 +253,14 @@ Record sodium hydroxide only when it is dosed to an onsite cleaning bath. Report
 
 Record carbon dioxide product consumed as welding shielding gas only when that joining route occurs onsite. Retain grade, pressure, supplier, cylinder balance, and any documented recovered gas.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Carbon dioxide `27f41c1c-535e-4d2a-bce9-2c7f4de11549`
 - Flow property / unit: Mass / kg
 - Amount rule: Supplier mass or cylinder mass loss attributable to product-specific welding operations
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_consumable_records`
@@ -254,12 +278,14 @@ Record carbon dioxide product consumed as welding shielding gas only when that j
 
 Record only complete machines that passed final acceptance and conform to the declared residual product boundary. The Tiangong reference-product UUID remains unresolved.
 
+Output measurement — 1,000 kg measured net dry mass of accepted complete machinery.
+
 - Selected flow: Machinery n.e.c. for treatment of materials by temperature change (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg measured net dry mass of accepted complete machinery
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Generic (`generic`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Method formula (`method_formula`)
 - Collection protocol:
@@ -271,12 +297,14 @@ Record only complete machines that passed final acceptance and conform to the de
 
 Record segregated ferrous offcuts, swarf, and rejected fabricated steel pieces leaving the process as post-industrial steel scrap. Exclude reusable returns to stores.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass / kg
 - Amount rule: Weighed outbound post-industrial steel scrap attributable to the product, cross-checked against the steel material balance
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -286,12 +314,14 @@ Record segregated ferrous offcuts, swarf, and rejected fabricated steel pieces l
 
 Record wastewater leaving onsite aqueous cleaning or rinsing before external treatment or sewer handover. Retain pH, major contaminants, treatment status, and destination.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Wastewater from cleaning `f0402393-e82c-47e8-9cd8-a486c97f3e89`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wastewater mass attributable to included cleaning operations, excluding separately recovered bath solution
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -303,12 +333,14 @@ Record wastewater leaving onsite aqueous cleaning or rinsing before external tre
 
 Record direct fossil carbon dioxide released onsite from combustion of test fuels. Exclude upstream electricity and fuel-supply emissions.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured direct release or fuel-specific calculated fossil carbon dioxide from included factory tests
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -318,12 +350,14 @@ Record direct fossil carbon dioxide released onsite from combustion of test fuel
 
 Record direct particulate matter of unspecified particle size released from included cutting, forming, joining, or testing operations after onsite abatement. Do not include captured dust in this elementary flow.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Particulate matter, particle size unspecified `0ce3dedb-caca-407b-a856-a90470eb8ec0`
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or documented emission calculation for direct uncaptured particulate matter attributable to the product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -333,12 +367,14 @@ Record direct particulate matter of unspecified particle size released from incl
 
 Record aggregated nitrogen oxides released directly from included fuel-fired factory tests when a measurement or documented calculation reports the aggregate in the unspecified-air compartment. The Tiangong UUID remains unresolved; do not substitute nitrous oxide, nitrogen monoxide, or a high-stack compartment.
 
+Source basis — per 1,000 kg net dry mass of accepted complete machinery.
+
 - Selected flow: Nitrogen oxides to air, unspecified (Tiangong UUID unresolved)
 - Flow property / unit: Mass / kg
 - Amount rule: Site measurement or documented fuel- and equipment-specific emission calculation for included factory tests
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net dry mass of accepted complete machinery
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_emission_records`
@@ -353,14 +389,16 @@ Record aggregated nitrogen oxides released directly from included fuel-fired fac
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_component_records` | `machinery_manufacture` | steel sheet, rock wool, electronic control unit, accepted product | purchase and issue records; bill of materials; unit mass; accepted-unit records | material or component identity; grade/model; supplier; purchased mass; returned mass; installed count; sampled unit mass; accepted product mass | Reconcile procurement, stores issues, engineering bill of materials, and final acceptance weighing by product model. | kg; item(s) as raw count | each production lot; monthly reconciliation | Representative reporting period covering normal production and rework | All sites and outsourced steps included in the declared foreground boundary | Sum net issued mass or verified count-times-mass by model; allocate with work orders; normalize to 1,000 kg accepted product. | supplier documents; calibrated scales; signed work orders; bill-of-material revision; acceptance records |
-| `cp_utility_and_consumable_records` | `machinery_manufacture` | electricity, oxygen, water, sodium hydroxide, carbon dioxide shielding gas | meters; invoices; cylinder balances; batch sheets; chemical certificates | opening and closing meter or cylinder readings; purchases; returns; concentration; reference temperature and pressure; equipment hours | Prefer submetering; otherwise reconcile site totals and allocate with causal equipment or work-order drivers. | MJ, m3, kg, concentration fraction | continuous or per batch, reconciled monthly | Same reporting period as accepted production | Each included manufacturing site | Net use equals opening stock plus purchases minus closing stock, returns, and documented exports; apply concentration and unit conversions before normalization. | calibration records; invoices; cylinder tickets; bath analyses; operator logs |
-| `cp_factory_test_records` | `machinery_manufacture` | natural gas and diesel test fuel | acceptance-test logs; calibrated meters; tank or cylinder records | product serial number; test type; start/end readings; fuel returned; reference conditions; test duration; pass/fail result | Link each included test to accepted serial numbers and exclude development tests not attributable to saleable production. | m3 natural gas; kg diesel | each test | Same reporting period as accepted production | Every site performing factory acceptance testing | Sum net fuel by accepted product model; separately report failed-test and rework burdens before allocation. | test procedure; meter calibration; signed test report; fuel reconciliation |
-| `cp_waste_and_emission_records` | `machinery_manufacture` | steel scrap, cleaning wastewater, direct carbon dioxide, particulate matter, nitrogen oxides | weigh tickets; wastewater meters; manifests; stack or workplace measurements; fuel analyses; emission calculations | waste identity; gross/tare mass; wastewater mass and composition; destination; fuel amount; carbon content; measured concentration; gas flow; operating hours; abatement status | Measure releases and wastes directly where feasible; otherwise use documented site calculations based on collected activity data and applicable factors. | kg | each shipment, discharge, or test; aggregated monthly | Same reporting period as accepted production | All emission points and waste handovers in the declared foreground boundary | Sum measured exchanges by identity; calculate direct emissions from collected records without including upstream supply-chain emissions; normalize to reference flow. | laboratory reports; calibrated instruments; manifests; calculation workbook; reviewer sign-off |
+| `cp_material_and_component_records` | `machinery_manufacture` | steel sheet, rock wool, electronic control unit, accepted product | purchase and issue records; bill of materials; unit mass; accepted-unit records | material or component identity; grade/model; supplier; purchased mass; returned mass; installed count; sampled unit mass; accepted product mass | Reconcile procurement, stores issues, engineering bill of materials, and final acceptance weighing by product model. Sum net issued mass or verified count-times-mass by model; allocate with work orders; normalize to 1,000 kg accepted product. | kg; item(s) as raw count | each production lot; monthly reconciliation | Representative reporting period covering normal production and rework | All sites and outsourced steps included in the declared foreground boundary | per 1000 kg reference flow | supplier documents; calibrated scales; signed work orders; bill-of-material revision; acceptance records |
+| `cp_utility_and_consumable_records` | `machinery_manufacture` | electricity, oxygen, water, sodium hydroxide, carbon dioxide shielding gas | meters; invoices; cylinder balances; batch sheets; chemical certificates | opening and closing meter or cylinder readings; purchases; returns; concentration; reference temperature and pressure; equipment hours | Prefer submetering; otherwise reconcile site totals and allocate with causal equipment or work-order drivers. Net use equals opening stock plus purchases minus closing stock, returns, and documented exports; apply concentration and unit conversions before normalization. | MJ, m3, kg, concentration fraction | continuous or per batch, reconciled monthly | Same reporting period as accepted production | Each included manufacturing site | per 1000 kg reference flow | calibration records; invoices; cylinder tickets; bath analyses; operator logs |
+| `cp_factory_test_records` | `machinery_manufacture` | natural gas and diesel test fuel | acceptance-test logs; calibrated meters; tank or cylinder records | product serial number; test type; start/end readings; fuel returned; reference conditions; test duration; pass/fail result | Link each included test to accepted serial numbers and exclude development tests not attributable to saleable production. Sum net fuel by accepted product model; separately report failed-test and rework burdens before allocation. | m3 natural gas; kg diesel | each test | Same reporting period as accepted production | Every site performing factory acceptance testing | per 1000 kg reference flow | test procedure; meter calibration; signed test report; fuel reconciliation |
+| `cp_waste_and_emission_records` | `machinery_manufacture` | steel scrap, cleaning wastewater, direct carbon dioxide, particulate matter, nitrogen oxides | weigh tickets; wastewater meters; manifests; stack or workplace measurements; fuel analyses; emission calculations | waste identity; gross/tare mass; wastewater mass and composition; destination; fuel amount; carbon content; measured concentration; gas flow; operating hours; abatement status | Measure releases and wastes directly where feasible; otherwise use documented site calculations based on collected activity data and applicable factors. Sum measured exchanges by identity; calculate direct emissions from collected records without including upstream supply-chain emissions; normalize to reference flow. | kg | each shipment, discharge, or test; aggregated monthly | Same reporting period as accepted production | All emission points and waste handovers in the declared foreground boundary | per 1000 kg reference flow | laboratory reports; calibrated instruments; manifests; calculation workbook; reviewer sign-off |
 
 ### Calculation Rules
 

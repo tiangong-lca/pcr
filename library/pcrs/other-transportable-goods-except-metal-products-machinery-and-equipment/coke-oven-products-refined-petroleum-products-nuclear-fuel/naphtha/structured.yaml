@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable naphtha."
   how_well: "Meets the declared buyer, refinery, or regulatory specification; remains within the CPC 33330 category boundary; and has its actual distillation range, grade, treatment status, and key quality properties disclosed."
   how_long_or_cycle: "One representative production campaign or reporting period, with opening and closing inventory reconciled."
-  reference_flow_link: "Net mass of conforming naphtha transferred at the declared refinery-gate custody-transfer point."
+  reference_flow_link: "reference_naphtha"
 system_boundary:
   rules:
     - rule_id: boundary_refinery_gate
@@ -54,7 +54,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Use representative datasets for crude production and transport, imported unfinished feed, purchased hydrogen, electricity, steam, fuels, water, chemicals, and externally supplied naphtha."
   disclosure: "Declare feed slate, route and treatment status, included units, shared utilities, allocation method and factors, tank and loading boundary, geography, period, data gaps, and every excluded refinery activity."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Naphtha"
     uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
@@ -141,13 +141,13 @@ process_inventory:
           name: "Route-specific crude oil or unfinished refinery feed"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record every crude or unfinished petroleum feed entering the included separation units. Keep different feed grades or imported intermediates separate when their upstream burdens or qualities differ materially."
+          description: "Record every crude or unfinished petroleum feed entering the included separation units. Keep different feed grades or imported intermediates separate when their upstream burdens or qualities differ materially. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Measured net feed charged to the included units after inventory reconciliation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -160,13 +160,13 @@ process_inventory:
           name: "Carrier-specific electricity, steam, process heat, and fuels"
           flow_type: "product"
           property_unit: "Energy / MJ or kWh as recorded"
-          description: "Record metered electricity, steam, process heat, fuel gas, and other energy carriers consumed by feed preparation and fractionation. Recovered heat and internal fuel shall remain visible to prevent double counting."
+          description: "Record metered electricity, steam, process heat, fuel gas, and other energy carriers consumed by feed preparation and fractionation. Recovered heat and internal fuel shall remain visible to prevent double counting. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Metered or engineering-accounted carrier consumption attributable to the included units."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -179,13 +179,13 @@ process_inventory:
           name: "Carrier- or substance-specific water and process chemicals"
           flow_type: "product"
           property_unit: "Mass or volume / kg or m3"
-          description: "Record net process and boiler-feed water, desalting chemicals, corrosion inhibitors, and other purchased chemicals that cross the foreground boundary."
+          description: "Record net process and boiler-feed water, desalting chemicals, corrosion inhibitors, and other purchased chemicals that cross the foreground boundary. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Purchased or net-withdrawn quantity attributable to the included units, excluding internal recirculation."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,13 +206,13 @@ process_inventory:
           flow_ref:
             uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the net naphtha cut transferred from separation to treatment or storage. The concrete data package shall declare grade and distillation range rather than treating all side cuts as interchangeable."
+          description: "Record the net naphtha cut transferred from separation to treatment or storage. The concrete data package shall declare grade and distillation range rather than treating all side cuts as interchangeable. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Net measured transfer mass, reconciled for internal recycle and tank inventory change."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -225,14 +225,14 @@ process_inventory:
           name: "Product-specific refinery co-product flows"
           flow_type: "product"
           property_unit: "Mass or energy, matching the product / kg or MJ"
-          description: "Record every co-produced petroleum fraction, refinery gas, water stream reused as a product, or saleable material leaving the separated unit. These quantities define the multifunctional process and allocation factors."
+          description: "Record every co-produced petroleum fraction, refinery gas, water stream reused as a product, or saleable material leaving the separated unit. These quantities define the multifunctional process and allocation factors. Source basis — per reporting-period throughput before allocation."
           amount:
             expression: "Measured net co-product output by product grade and destination."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per reporting-period throughput before allocation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_refinery_mass_balance
@@ -246,13 +246,13 @@ process_inventory:
           name: "Waste-specific Tiangong waste flow selected for the documented waste and treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record desalting sludge, tank or separator residues, spent filters, and other wastes generated by the included feed preparation and separation units, by destination and treatment route."
+          description: "Record desalting sludge, tank or separator residues, spent filters, and other wastes generated by the included feed preparation and separation units, by destination and treatment route. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Weighed quantity or mass-balance estimate supported by disposal and treatment records."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -266,13 +266,13 @@ process_inventory:
           name: "Substance-specific elementary flows to air"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report direct combustion and process emissions, flares, vents, and equipment leaks by monitored or calculated substance. Select individual Tiangong elementary flows for each reported substance; do not use one unspecified aggregate emission."
+          description: "Report direct combustion and process emissions, flares, vents, and equipment leaks by monitored or calculated substance. Select individual Tiangong elementary flows for each reported substance; do not use one unspecified aggregate emission. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Measured or permit-consistent calculated emissions for the included units, including allocated shared sources."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -286,13 +286,13 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows to water"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report direct releases to water after treatment by substance and receiving compartment. Wastewater sent to another foreground treatment unit remains an internal transfer until final discharge."
+          description: "Report direct releases to water after treatment by substance and receiving compartment. Wastewater sent to another foreground treatment unit remains an internal transfer until final discharge. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Measured discharge concentration multiplied by represented discharge volume, corrected for internal recycle and linked to the same period."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -312,13 +312,13 @@ process_inventory:
           flow_ref:
             uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the actual naphtha stream entering stabilization, hydrotreating, sweetening, fraction adjustment, or specification blending."
+          description: "Record the actual naphtha stream entering stabilization, hydrotreating, sweetening, fraction adjustment, or specification blending. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Net measured input mass after inventory and recycle reconciliation."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -331,13 +331,13 @@ process_inventory:
           name: "Carrier- or substance-specific treatment input flows"
           flow_type: "product"
           property_unit: "Mass, energy, or volume / kg, MJ, kWh, or m3"
-          description: "Record hydrogen, caustic or other treatment chemicals, electricity, steam, fuel, and water separately by carrier or substance. Record only inputs for the treatment actually performed."
+          description: "Record hydrogen, caustic or other treatment chemicals, electricity, steam, fuel, and water separately by carrier or substance. Record only inputs for the treatment actually performed. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Metered or purchased quantity attributable to the treatment unit and reporting period."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -359,13 +359,13 @@ process_inventory:
           flow_ref:
             uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record the net conforming naphtha leaving treatment. The same product flow is used only when the output remains within the declared naphtha category; downstream gasoline or chemical products require other product flows."
+          description: "Record the net conforming naphtha leaving treatment. The same product flow is used only when the output remains within the declared naphtha category; downstream gasoline or chemical products require other product flows. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Net measured conforming output after off-spec diversion, recycle, and inventory change."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -378,14 +378,14 @@ process_inventory:
           name: "Product-specific recovered or co-product flows"
           flow_type: "product"
           property_unit: "Mass or energy / kg or MJ"
-          description: "Record recovered refinery gas, sulfur, reusable hydrocarbon streams, and other products by identity and destination. Do not net them against energy or material inputs."
+          description: "Record recovered refinery gas, sulfur, reusable hydrocarbon streams, and other products by identity and destination. Do not net them against energy or material inputs. Source basis — per reporting-period treatment throughput before allocation."
           amount:
             expression: "Measured net output by stream and destination."
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per reporting-period treatment throughput before allocation"
-              kind: "process_output"
+              text: "per 1000 kg reference flow"
+              kind: "reference_flow"
             evidence:
               kind: "collected_record"
               collection_protocol_id: cp_treatment_mass_balance
@@ -399,13 +399,13 @@ process_inventory:
           name: "Waste-specific Tiangong flow selected for the documented material and treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent catalysts, spent caustic, filters, sludges, and other treatment wastes by composition and management route."
+          description: "Record spent catalysts, spent caustic, filters, sludges, and other treatment wastes by composition and management route. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Weighed replacement or disposal quantity assigned to the represented operating period."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -419,13 +419,13 @@ process_inventory:
           name: "Substance- and compartment-specific elementary flows"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report combustion emissions, process off-gases, fugitive leaks, and final water releases by substance and compartment. Acid gas, sour water, and off-gas sent to another included unit remain internal transfers until their final treatment or release."
+          description: "Report combustion emissions, process off-gases, fugitive leaks, and final water releases by substance and compartment. Acid gas, sour water, and off-gas sent to another included unit remain internal transfers until their final treatment or release. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Measured or permit-consistent calculated releases attributable to the included treatment route."
             value_mode: "calculated_value"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -445,13 +445,13 @@ process_inventory:
           flow_ref:
             uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "Record conforming or blend-component naphtha entering the final tank and loading system, with internal transfers and recirculation identified."
+          description: "Record conforming or blend-component naphtha entering the final tank and loading system, with internal transfers and recirculation identified. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Net measured receipt mass after opening and closing inventory reconciliation."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -464,13 +464,13 @@ process_inventory:
           name: "Carrier- or substance-specific handling input flows"
           flow_type: "product"
           property_unit: "Mass or energy / kg, MJ, or kWh"
-          description: "Record electricity or fuel for pumps and vapor controls, blanketing gas, and other ancillary materials consumed in final storage and loading."
+          description: "Record electricity or fuel for pumps and vapor controls, blanketing gas, and other ancillary materials consumed in final storage and loading. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Metered or purchased quantity attributable to naphtha storage and loading."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -490,14 +490,14 @@ process_inventory:
           flow_type: "product"
           flow_ref:
             uuid: "91cc5451-cf5d-48c7-9dcc-b054eda6fbb0"
-          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg; unit group 93a60a57-a4c8-11da-a746-0800200c9a66"
-          description: "This is the reference product transferred at the declared refinery-gate custody point. Off-spec material and internal returns are excluded from net saleable output."
+          property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66; unit group 93a60a57-a4c8-11da-a746-0800200c9a66 / kg"
+          description: "This is the reference product transferred at the declared refinery-gate custody point. Off-spec material and internal returns are excluded from net saleable output. Output measurement — Normalize the reconciled net custody-transfer mass of conforming naphtha to exactly 1,000 kg."
           amount:
-            expression: "Normalize the reconciled net custody-transfer mass of conforming naphtha to exactly 1,000 kg."
+            expression: "1000 kg"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "1,000 kg reference flow"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -511,13 +511,13 @@ process_inventory:
           name: "Waste-specific Tiangong flow selected for the documented waste and treatment route"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record tank bottoms, contaminated absorbents, unrecovered off-spec material, and other handling wastes by destination. Reworked or internally recycled material is an internal transfer, not waste."
+          description: "Record tank bottoms, contaminated absorbents, unrecovered off-spec material, and other handling wastes by destination. Reworked or internally recycled material is an internal transfer, not waste. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Weighed disposal quantity or inventory-supported mass balance for the represented period."
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -531,13 +531,13 @@ process_inventory:
           name: "Substance-specific elementary flows to air, including reported NMVOC and benzene where applicable"
           flow_type: "elementary"
           property_unit: "Mass / kg"
-          description: "Report working and breathing losses, loading displacement vapors, equipment leaks, and vapor-control residual emissions by substance. Keep recovered vapors as internal product transfers."
+          description: "Report working and breathing losses, loading displacement vapors, equipment leaks, and vapor-control residual emissions by substance. Keep recovered vapors as internal product transfers. Source basis — per 1,000 kg net saleable naphtha at the refinery gate."
           amount:
             expression: "Measured vapor-control outlet emissions or permit-consistent calculation using actual throughput, vapor properties, loading method, capture efficiency, control efficiency, and downtime."
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable naphtha at the refinery gate"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -575,120 +575,120 @@ dataset_production:
       flow_role: "refinery feed, separated naphtha, and co-products"
       record_type: "custody meters, tank gauges, laboratory release records, and production ledger"
       raw_fields: "stream_id; grade; opening_inventory; receipts; transfers; recycle; closing_inventory; saleable_output; meter_unit; density; reference_temperature"
-      collection_method: "Calibrated mass meter or reconciled volume meter plus density, matched to tank and production records."
+      collection_method: "Calibrated mass meter or reconciled volume meter plus density, matched to tank and production records. Reconcile feed and outputs over a common period; investigate unexplained imbalance; normalize only after allocation."
       unit: "kg; source units retained"
       frequency: "Per batch or shift; reconciled monthly"
       temporal_coverage: "At least one representative 12-month period or every campaign for campaign production"
       site_scope: "All included separation units and connected tanks"
-      aggregation_rule: "Reconcile feed and outputs over a common period; investigate unexplained imbalance; normalize only after allocation."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration records; tank reconciliation; laboratory release certificate; signed production ledger"
     - protocol_id: cp_treatment_mass_balance
       process_id: "naphtha_treatment"
       flow_role: "naphtha input, conforming output, recycle, off-spec, and co-products"
       record_type: "unit meters, tank gauges, laboratory records, and operating log"
       raw_fields: "stream_id; input_mass; output_mass; recycle_mass; offspec_mass; inventory_change; treatment_route; quality_result"
-      collection_method: "Calibrated meters with batch or period mass-balance reconciliation."
+      collection_method: "Calibrated meters with batch or period mass-balance reconciliation. Reconcile all hydrocarbon inputs and outputs; retain off-spec and recycle separately."
       unit: "kg"
       frequency: "Per batch or shift; reconciled monthly"
       temporal_coverage: "Same period as represented treatment campaign"
       site_scope: "Every included treatment unit"
-      aggregation_rule: "Reconcile all hydrocarbon inputs and outputs; retain off-spec and recycle separately."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; laboratory analysis; operating log; reconciliation approval"
     - protocol_id: cp_treatment_inputs
       process_id: "naphtha_treatment"
       flow_role: "hydrogen, treatment chemicals, water, and treatment utilities"
       record_type: "flow meters, utility meters, issue records, purchase records, and stock ledger"
       raw_fields: "input_id; quantity; concentration; meter_start; meter_end; opening_stock; receipts; issues; closing_stock; unit"
-      collection_method: "Direct metering by carrier or substance preferred; otherwise reconcile purchases, issues, and stock change for the represented treatment unit."
+      collection_method: "Direct metering by carrier or substance preferred; otherwise reconcile purchases, issues, and stock change for the represented treatment unit. Calculate net consumption separately by carrier or substance; keep recovered or returned material distinct and apply shared-utility allocation only after the site balance."
       unit: "kg; m3; kWh; MJ; source units retained"
       frequency: "Continuous or per issue; reconciled monthly"
       temporal_coverage: "Same period as represented treatment campaign"
       site_scope: "Every included treatment unit and its dedicated input storage"
-      aggregation_rule: "Calculate net consumption separately by carrier or substance; keep recovered or returned material distinct and apply shared-utility allocation only after the site balance."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice; issue record; stocktake; utility balance; allocation record"
     - protocol_id: cp_storage_dispatch
       process_id: "storage_and_loading"
       flow_role: "naphtha receipts, tank inventory, blend transfers, and dispatch"
       record_type: "tank gauges, custody-transfer meter, bill of lading, and release certificate"
       raw_fields: "tank_id; opening_inventory; receipts; blend_transfers; returns; closing_inventory; dispatch_mass; grade; destination; custody_point"
-      collection_method: "Custody-transfer mass meter or volume meter with stream-specific density and reference temperature."
+      collection_method: "Custody-transfer mass meter or volume meter with stream-specific density and reference temperature. Net dispatch equals measured dispatch less returns, with inventory and internal transfers reconciled."
       unit: "kg; L or m3 with conversion evidence"
       frequency: "Each transfer; reconciled monthly"
       temporal_coverage: "Same reporting period as production"
       site_scope: "All final product tanks and loading systems"
-      aggregation_rule: "Net dispatch equals measured dispatch less returns, with inventory and internal transfers reconciled."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter proving; gauge records; bill of lading; quality release certificate"
     - protocol_id: cp_energy_records
       process_id: "refinery_separation_naphtha_treatment_storage_and_loading"
       flow_role: "electricity, steam, heat, fuel, and recovered energy"
       record_type: "utility meters, fuel ledger, and engineering allocation record"
       raw_fields: "carrier; meter_start; meter_end; heating_value; import; export; recovered_energy; unit; allocation_driver"
-      collection_method: "Direct submetering preferred; otherwise documented engineering allocation from a complete site utility balance."
+      collection_method: "Direct submetering preferred; otherwise documented engineering allocation from a complete site utility balance. Net each carrier separately; allocate shared utilities after site balance; do not net different carriers."
       unit: "kWh; MJ; kg steam; source units retained"
       frequency: "Continuous or shift readings; monthly reconciliation"
       temporal_coverage: "Same period as represented production"
       site_scope: "Included units and shared utilities"
-      aggregation_rule: "Net each carrier separately; allocate shared utilities after site balance; do not net different carriers."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice; utility balance; allocation workbook"
     - protocol_id: cp_material_and_water_records
       process_id: "refinery_separation_naphtha_treatment"
       flow_role: "water, hydrogen, catalysts, caustic, and treatment chemicals"
       record_type: "purchase, issue, meter, and inventory records"
       raw_fields: "material_id; quantity; concentration; opening_stock; receipts; issues; closing_stock; recycle; unit"
-      collection_method: "Metered use or stock-change reconciliation by substance and concentration."
+      collection_method: "Metered use or stock-change reconciliation by substance and concentration. Net consumption equals opening stock plus receipts minus closing stock minus documented transfers or returns."
       unit: "kg; m3; source units retained"
       frequency: "Per issue or continuous meter; monthly reconciliation"
       temporal_coverage: "Same period as represented production"
       site_scope: "Included units and storage"
-      aggregation_rule: "Net consumption equals opening stock plus receipts minus closing stock minus documented transfers or returns."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "invoice; meter calibration; stocktake; specification or certificate of analysis"
     - protocol_id: cp_direct_emissions
       process_id: "refinery_separation_naphtha_treatment"
       flow_role: "combustion, process, vent, flare, and fugitive emissions"
       record_type: "continuous monitoring, stack tests, leak surveys, flare and activity records, and permit calculations"
       raw_fields: "source_id; pollutant; measured_concentration; flow_rate; duration; activity; factor; control_efficiency; downtime; method"
-      collection_method: "Use applicable direct measurement first; otherwise a documented regulatory or engineering method with current site activity data."
+      collection_method: "Use applicable direct measurement first; otherwise a documented regulatory or engineering method with current site activity data. Integrate measured releases over time; calculate other releases from activity and method; subtract only verified capture or recovery."
       unit: "kg pollutant; source units retained"
       frequency: "Monitoring frequency required by the applicable permit or method; at least each material operating mode"
       temporal_coverage: "Same period as represented production, including startups, shutdowns, and abnormal events"
       site_scope: "All attributable direct sources and shared sources after allocation"
-      aggregation_rule: "Integrate measured releases over time; calculate other releases from activity and method; subtract only verified capture or recovery."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "monitoring QA/QC; stack test; leak-detection record; flare log; permit report; calculation file"
     - protocol_id: cp_wastewater_releases
       process_id: "refinery_separation_naphtha_treatment"
       flow_role: "wastewater and final releases to water"
       record_type: "flow meter, composite sample, laboratory result, and treatment log"
       raw_fields: "discharge_point; volume; pollutant; concentration; sample_time; detection_limit; treatment_route; receiving_compartment"
-      collection_method: "Flow-proportional composite sampling where appropriate, paired with represented discharge volume."
+      collection_method: "Flow-proportional composite sampling where appropriate, paired with represented discharge volume. Pollutant mass equals concentration times represented volume; handle non-detects by a disclosed rule; avoid double counting internal transfers."
       unit: "m3; mg/L; kg"
       frequency: "Permit frequency and after material process changes"
       temporal_coverage: "Same period as represented production"
       site_scope: "All included discharge points and outsourced treatment transfers"
-      aggregation_rule: "Pollutant mass equals concentration times represented volume; handle non-detects by a disclosed rule; avoid double counting internal transfers."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "accredited laboratory result; sampler log; flow-meter calibration; permit report"
     - protocol_id: cp_waste_records
       process_id: "refinery_separation_naphtha_treatment_storage_and_loading"
       flow_role: "sludges, spent treatment materials, tank bottoms, and other wastes"
       record_type: "weighbridge ticket, waste manifest, contractor record, and stock ledger"
       raw_fields: "waste_id; composition; mass; date; origin_unit; destination; treatment_route; opening_stock; closing_stock"
-      collection_method: "Direct weighing preferred; otherwise documented stock-change mass balance."
+      collection_method: "Direct weighing preferred; otherwise documented stock-change mass balance. Sum dispatched waste plus inventory change; keep recycling, recovery, treatment, and disposal routes separate."
       unit: "kg"
       frequency: "Each shipment and monthly inventory"
       temporal_coverage: "Same period as represented production, with campaign wastes annualized only when justified"
       site_scope: "All included units and temporary waste storage"
-      aggregation_rule: "Sum dispatched waste plus inventory change; keep recycling, recovery, treatment, and disposal routes separate."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "weighbridge calibration; manifest; contractor certificate; stocktake"
     - protocol_id: cp_storage_voc
       process_id: "storage_and_loading"
       flow_role: "tank, loading, and equipment-leak releases"
       record_type: "tank parameters, throughput, vapor properties, loading mode, vapor-control monitor, and leak survey"
       raw_fields: "source_id; throughput; liquid_temperature; vapor_pressure; vapor_molecular_weight; loading_mode; capture_efficiency; control_efficiency; downtime; measured_outlet; leak_rate"
-      collection_method: "Direct monitoring where required; otherwise a documented AP-42 or permit-consistent calculation using site-specific inputs."
+      collection_method: "Direct monitoring where required; otherwise a documented AP-42 or permit-consistent calculation using site-specific inputs. Calculate by source and substance; add control residuals and uncontrolled downtime; keep recovered vapor internal."
       unit: "kg pollutant; source units retained"
       frequency: "Each loading event or monthly calculation; continuous control monitoring where installed"
       temporal_coverage: "Same period as represented dispatch"
       site_scope: "All naphtha tanks, loading racks, and associated equipment"
-      aggregation_rule: "Calculate by source and substance; add control residuals and uncontrolled downtime; keep recovered vapor internal."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "control monitor; calculation file; leak survey; throughput and vapor-property records"
   calculation_rules:
     - id: calc_net_naphtha_output
@@ -750,6 +750,15 @@ dataset_production:
       output: "naphtha allocation factor"
       source_ids:
         - eu-pef-2021
+    - id: calc_stage_to_reference
+      applies_to: "Exchanges measured at process level"
+      rule: "For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis."
+      inputs:
+        - "stage rate and corresponding activity or measured total"
+        - "allocation basis"
+        - "final output"
+      output: "exchange per 1000 kg reference flow"
+      source_ids: []
   data_quality_requirements:
     - id: dq_product_identity
       applies_to: "reference product and intermediate naphtha streams"
@@ -848,19 +857,19 @@ data_sources:
     used_for: "Functional unit and reference flow, completeness, multifunctionality hierarchy, allocation disclosure, data collection, representativeness, precision, and quality requirements."
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:dad4936973aa66652619c01eede68fcf75be06f0230193b5744a7316b501a372"
+  source_sha256: "sha256:6cb2fb57819ad4bf0779fa8cd204467da6499dd6e79d907f6bf024c99d70f8f1"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_6311"
+    - unit_id: "normative_6347"
       family: "system_boundary"
       span:
         start:
-          offset: 6311
-          line: 60
+          offset: 6347
+          line: 62
           column: 1
         end:
-          offset: 9342
-          line: 81
+          offset: 9378
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_refinery_gate` | foreground naphtha production | Include refinery activities from receipt of crude oil or unfinished refinery feed through separation, applicable product treatment, storage, specification blending, and loading at the declared refinery-gate custody-transfer point. | `us-epa-ap42-refining-2015`; `us-epa-refinery-effluent-guidelines` |\n| `boundary_upstream_links` | purchased and imported inputs | Link crude production and transport, imported refinery intermediates, purchased naphtha, electricity, fuels, steam, hydrogen, water, and chemicals to representative upstream datasets; do not silently absorb them into an unqualified refinery average. | `eu-pef-2021` |\n| `boundary_direct_releases` | controlled and fugitive refinery releases | Include direct combustion and process emissions, vents, flares, equipment leaks, storage and loading losses, wastewater releases, and treatment wastes attributable to the included processes. | `us-epa-ap42-refining-2015`; `eu-refinery-bat-2014` |\n| `boundary_exclusions` | downstream conversion and use | Exclude downstream steam cracking, catalytic reforming, aromatics or olefins production, gasoline blending beyond the declared naphtha specification, distribution after the refinery gate, and product use or combustion. | `us-epa-ap42-refining-2015`; `unsd-cpc-3-2025` |\n| `boundary_cutoff_disclosure` | omitted flows | Quantify all environmentally relevant material, energy, waste, and elementary flows. Any justified exclusion shall be disclosed with its basis and a sensitivity or materiality check; legal or permit-reportable releases shall not be cut off. | `eu-pef-2021`; `eu-refinery-bat-2014` |\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Crude oil and any unfinished refinery feed are received at the refinery boundary with feed identity, origin, quantity, and quality basis recorded. |\n| starting_condition_role | Foreground refinery entry condition. |\n| product_classification_scope | Naphtha under CPC 3.0 subclass 33330, limited to the declared qualifying petroleum fraction and excluding separately classified finished fuels, solvents, and downstream chemicals. |\n| recursive_input_rule | Purchased or internally transferred naphtha that enters an included process is recorded as a distinct product input with its own upstream dataset or documented internal transfer; do not recursively recreate its upstream naphtha production inside the same process. |\n| upstream_dataset_requirement | Use representative datasets for crude production and transport, imported unfinished feed, purchased hydrogen, electricity, steam, fuels, water, chemicals, and externally supplied naphtha. |\n| disclosure | Declare feed slate, route and treatment status, included units, shared utilities, allocation method and factors, tank and loading boundary, geography, period, data gaps, and every excluded refinery activity. |\n\n"
       headings:
@@ -879,12 +888,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 6311
-              line: 60
+              offset: 6347
+              line: 62
               column: 1
             end:
-              offset: 6332
-              line: 60
+              offset: 6368
+              line: 62
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -899,16 +908,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_28232"
+    - unit_id: "normative_29093"
       family: "allocation"
       span:
         start:
-          offset: 28232
-          line: 430
+          offset: 29093
+          line: 470
           column: 1
         end:
-          offset: 29687
-          line: 439
+          offset: 30548
+          line: 479
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | refinery units and directly metered streams | Avoid allocation by subdividing unit operations and assigning directly measured feed, energy, materials, wastes, and releases to the process and product that cause them. | `eu-pef-2021` |\n| `allocation_physical_relationship` | inseparable multifunctional refinery operations | When subdivision or justified system expansion is not possible, use a documented, quantifiable physical relationship that reflects how shared inputs and releases relate to the co-product functions; do not select mass or energy content merely because it is convenient. | `eu-pef-2021` |\n| `allocation_other_relationship` | operations with no defensible physical relationship | If another relationship such as economic allocation is used, document why subdivision, system expansion, and physical allocation were rejected; use prices at the co-production stage and test sensitivity to the allocation basis and price period. | `eu-pef-2021` |\n| `allocation_internal_energy` | refinery gas, recovered heat, steam, hydrogen, and internal recycle | Keep recovered energy and internal transfers visible. Assign shared utility burdens consistently with the chosen allocation method and prevent credits or avoided burdens from being counted twice. | `eu-pef-2021`; `us-epa-ap42-refining-2015` |\n\n"
       headings:
@@ -927,12 +936,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 28232
-              line: 430
+              offset: 29093
+              line: 470
               column: 1
             end:
-              offset: 28272
-              line: 430
+              offset: 29133
+              line: 470
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -947,16 +956,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_42921"
+    - unit_id: "normative_44601"
       family: "validation"
       span:
         start:
-          offset: 42921
-          line: 478
+          offset: 44601
+          line: 519
           column: 1
         end:
-          offset: 44945
-          line: 489
+          offset: 46625
+          line: 530
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_identity` | reference product | The product flow UUID, Mass property UUID, Units of mass UUID, 1,000 kg reference amount, CPC boundary, grade, distillation range, treatment route, and custody-transfer point shall all be present and mutually consistent. | `unsd-cpc-3-2025` |\n| `validate_process_coverage` | foreground process map | Separation and final storage/loading shall be present; treatment shall be present whenever the declared product route includes stabilization, hydrotreating, sweetening, fraction adjustment, or specification blending. | `us-epa-ap42-refining-2015`; `eu-refinery-bat-2014` |\n| `validate_mass_balance` | each process and reporting period | Hydrocarbon inputs, outputs, recycle, inventory change, off-spec diversion, wastes, and unexplained imbalance shall be reconciled before normalization; unresolved material imbalance is an error. | `eu-pef-2021` |\n| `validate_allocation` | multifunctional refinery operations and shared utilities | The selected allocation hierarchy, driver, factor, co-product set, price period if applicable, and sensitivity result shall be disclosed and applied consistently; double counting recovered energy or internal transfers is an error. | `eu-pef-2021` |\n| `validate_direct_releases` | air, water, and waste inventory | Direct combustion and process emissions, flares, vents, fugitive leaks, storage/loading losses, final water releases, and treatment wastes shall be included by substance and destination or have a documented non-applicability determination. | `us-epa-ap42-refining-2015`; `us-epa-refinery-effluent-guidelines`; `eu-refinery-bat-2014` |\n| `validate_period_and_quality` | completed foreground dataset | All foreground records shall cover a consistent declared period; calibration, sampling, calculation, representativeness, completeness, and uncertainty evidence shall be retained and material gaps disclosed. | `eu-pef-2021` |\n\n"
       headings:
@@ -975,12 +984,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 42921
-              line: 478
+              offset: 44601
+              line: 519
               column: 1
             end:
-              offset: 42943
-              line: 478
+              offset: 44623
+              line: 519
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -999,246 +1008,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_refinery_gate"
       identity_kind: "explicit"
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 6405
-          line: 64
+          offset: 6441
+          line: 66
           column: 1
         end:
-          offset: 6767
-          line: 64
+          offset: 6803
+          line: 66
           column: 363
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_upstream_links"
       identity_kind: "explicit"
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 6768
-          line: 65
+          offset: 6804
+          line: 67
           column: 1
         end:
-          offset: 7097
-          line: 65
+          offset: 7133
+          line: 67
           column: 330
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 7098
-          line: 66
+          offset: 7134
+          line: 68
           column: 1
         end:
-          offset: 7419
-          line: 66
+          offset: 7455
+          line: 68
           column: 322
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 7420
-          line: 67
+          offset: 7456
+          line: 69
           column: 1
         end:
-          offset: 7747
-          line: 67
+          offset: 7783
+          line: 69
           column: 328
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_cutoff_disclosure"
       identity_kind: "explicit"
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 7748
-          line: 68
+          offset: 7784
+          line: 70
           column: 1
         end:
-          offset: 8079
-          line: 68
+          offset: 8115
+          line: 70
           column: 332
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_28232"
+      unit_id: "normative_29093"
       source_span:
         start:
-          offset: 28345
-          line: 434
+          offset: 29206
+          line: 474
           column: 1
         end:
-          offset: 28611
-          line: 434
+          offset: 29472
+          line: 474
           column: 267
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_physical_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_28232"
+      unit_id: "normative_29093"
       source_span:
         start:
-          offset: 28612
-          line: 435
+          offset: 29473
+          line: 475
           column: 1
         end:
-          offset: 28986
-          line: 435
+          offset: 29847
+          line: 475
           column: 375
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_other_relationship"
       identity_kind: "explicit"
-      unit_id: "normative_28232"
+      unit_id: "normative_29093"
       source_span:
         start:
-          offset: 28987
-          line: 436
+          offset: 29848
+          line: 476
           column: 1
         end:
-          offset: 29339
-          line: 436
+          offset: 30200
+          line: 476
           column: 353
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_internal_energy"
       identity_kind: "explicit"
-      unit_id: "normative_28232"
+      unit_id: "normative_29093"
       source_span:
         start:
-          offset: 29340
-          line: 437
+          offset: 30201
+          line: 477
           column: 1
         end:
-          offset: 29685
-          line: 437
+          offset: 30546
+          line: 477
           column: 346
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_identity"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 43016
-          line: 482
+          offset: 44696
+          line: 523
           column: 1
         end:
-          offset: 43312
-          line: 482
+          offset: 44992
+          line: 523
           column: 297
     - pointer: "/validation_rules/1"
       rule_id: "validate_process_coverage"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 43313
-          line: 483
+          offset: 44993
+          line: 524
           column: 1
         end:
-          offset: 43642
-          line: 483
+          offset: 45322
+          line: 524
           column: 330
     - pointer: "/validation_rules/2"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 43643
-          line: 484
+          offset: 45323
+          line: 525
           column: 1
         end:
-          offset: 43919
-          line: 484
+          offset: 45599
+          line: 525
           column: 277
     - pointer: "/validation_rules/3"
       rule_id: "validate_allocation"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 43920
-          line: 485
+          offset: 45600
+          line: 526
           column: 1
         end:
-          offset: 44253
-          line: 485
+          offset: 45933
+          line: 526
           column: 334
     - pointer: "/validation_rules/4"
       rule_id: "validate_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 44254
-          line: 486
+          offset: 45934
+          line: 527
           column: 1
         end:
-          offset: 44653
-          line: 486
+          offset: 46333
+          line: 527
           column: 400
     - pointer: "/validation_rules/5"
       rule_id: "validate_period_and_quality"
       identity_kind: "explicit"
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 44654
-          line: 487
+          offset: 46334
+          line: 528
           column: 1
         end:
-          offset: 44943
-          line: 487
+          offset: 46623
+          line: 528
           column: 290
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 6311
-          line: 60
+          offset: 6347
+          line: 62
           column: 1
         end:
-          offset: 6332
-          line: 60
+          offset: 6368
+          line: 62
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_6311"
+      unit_id: "normative_6347"
       source_span:
         start:
-          offset: 8107
-          line: 72
+          offset: 8143
+          line: 74
           column: 1
         end:
-          offset: 9340
-          line: 79
+          offset: 9376
+          line: 81
           column: 225
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_28232"
+      unit_id: "normative_29093"
       source_span:
         start:
-          offset: 28232
-          line: 430
+          offset: 29093
+          line: 470
           column: 1
         end:
-          offset: 28272
-          line: 430
+          offset: 29133
+          line: 470
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_42921"
+      unit_id: "normative_44601"
       source_span:
         start:
-          offset: 42921
-          line: 478
+          offset: 44601
+          line: 519
           column: 1
         end:
-          offset: 42943
-          line: 478
+          offset: 44623
+          line: 519
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1247,5 +1256,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:dad4936973aa66652619c01eede68fcf75be06f0230193b5744a7316b501a372"
-  generated_content_sha256: "sha256:30d5284c2a27e4d9b27fcafbfc4503f9d02df4c50304000d415848c027604c66"
+    sha256: "sha256:6cb2fb57819ad4bf0779fa8cd204467da6499dd6e79d907f6bf024c99d70f8f1"
+  generated_content_sha256: "sha256:49ab96f9a086b9e48f045e71a38bfcd1bc7c32521a54291b1c405d16fb3e689e"

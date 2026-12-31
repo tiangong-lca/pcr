@@ -41,7 +41,7 @@ The selected freezer uses electricity and R717 ammonia. Hot-gas defrost recircul
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Other meat of mammals, frozen `1fc83e3b-ac93-4d3b-899e-eed337072097` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -106,12 +106,14 @@ The foreground system is a gate-to-gate frozen-meat finishing operation. Product
 
 This card records only the specified chilled farmed-red-deer cut crossing from the cut-specific upstream dataset into the finishing facility.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Chilled boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: foreground net mass measured at receipt for the identified lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_incoming_cut_receipt`
@@ -121,12 +123,14 @@ This card records only the specified chilled farmed-red-deer cut crossing from t
 
 This card records metered electricity used by receiving scales, conveyors, and temperature-control equipment assigned to the lot.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, receiving equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity, or calculated causal share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -148,13 +152,15 @@ None.
 
 This card records the measured mass of the conforming UNECE 9237 boneless cut released to packaging.
 
+Source basis — per kg chilled cut accepted from `incoming_cut_receipt`.
+
 - Selected flow: Accepted chilled boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from received mass minus rejected meat mass and documented receipt-stage mass change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg chilled cut accepted from `incoming_cut_receipt`
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_mass_balance`
 - Sources: `mass-balance-identity`
@@ -165,12 +171,14 @@ This card records the measured mass of the conforming UNECE 9237 boneless cut re
 
 This card records chilled red deer meat rejected at receipt and transferred to the documented waste-management route.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Rejected chilled red deer meat
 - Flow property / unit: Mass / kg
 - Amount rule: foreground reject mass measured by rejection reason for the identified lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_meat_rejects`
@@ -190,13 +198,15 @@ None.
 
 This card records the accepted chilled cut transferred into the vacuum-packaging mass balance without changing its identity.
 
+Source basis — per kg vacuum-packed chilled meat output.
+
 - Selected flow: Accepted chilled boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated transfer mass from the accepted output of `incoming_cut_receipt`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_mass_balance`
 - Sources: `mass-balance-identity`
@@ -205,12 +215,14 @@ This card records the accepted chilled cut transferred into the vacuum-packaging
 
 This card records only the PA/PE pouches issued to and consumed by the identified packaging lot.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Polyamide/polyethylene vacuum pouch
 - Flow property / unit: Mass / kg
 - Amount rule: foreground issued mass minus returned unused mass, reconciled with pouch count and measured unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -220,12 +232,14 @@ This card records only the PA/PE pouches issued to and consumed by the identifie
 
 This card records the polypropylene labels consumed for lot and product identification.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Polypropylene label
 - Flow property / unit: Mass / kg
 - Amount rule: foreground used label count multiplied by measured or supplier-declared unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -235,12 +249,14 @@ This card records the polypropylene labels consumed for lot and product identifi
 
 This card records only corrugated cardboard cartons consumed by the identified lot.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Corrugated cardboard carton
 - Flow property / unit: Mass / kg
 - Amount rule: foreground used carton count multiplied by measured or supplier-declared unit mass
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_materials`
@@ -250,12 +266,14 @@ This card records only corrugated cardboard cartons consumed by the identified l
 
 This card records electricity used by the vacuum packer, sealer, labeler, and carton-handling equipment.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, vacuum packaging and cartoning
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity, or calculated causal share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -277,13 +295,15 @@ None.
 
 This card records the chilled meat mass sealed in conforming PA/PE pouches and released to blast freezing.
 
+Source basis — per kg vacuum-packed chilled meat output.
+
 - Selected flow: Vacuum-packed chilled boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from packaging meat input minus measured meat rejects and documented packaging-stage mass change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg vacuum-packed chilled meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_mass_balance`
 - Sources: `mass-balance-identity`
@@ -294,12 +314,14 @@ This card records the chilled meat mass sealed in conforming PA/PE pouches and r
 
 This card records unused-damaged, seal-test, and rejected PA/PE pouch material leaving the packaging process as waste.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Rejected polyamide/polyethylene pouch waste
 - Flow property / unit: Mass / kg
 - Amount rule: foreground waste mass reconciled with issued, returned, and product-packed pouch material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -309,12 +331,14 @@ This card records unused-damaged, seal-test, and rejected PA/PE pouch material l
 
 This card records misprinted, damaged, and unused-issued polypropylene labels leaving the process as waste.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Rejected polypropylene label waste
 - Flow property / unit: Mass / kg
 - Amount rule: foreground waste mass reconciled with issued, returned, and applied labels
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -324,12 +348,14 @@ This card records misprinted, damaged, and unused-issued polypropylene labels le
 
 This card records damaged and rejected corrugated cardboard cartons leaving the process as waste.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Rejected corrugated cardboard carton waste
 - Flow property / unit: Mass / kg
 - Amount rule: foreground waste mass reconciled with issued, returned, and packed cartons
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_waste`
@@ -349,13 +375,15 @@ None.
 
 This card records the conforming packaged chilled meat loaded into the identified forced-air blast-freezer batch.
 
+Source basis — per kg blast-frozen meat output.
+
 - Selected flow: Vacuum-packed chilled boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated transfer mass from `vacuum_packed_chilled_red_deer`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg blast-frozen meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_mass_balance`
 - Sources: `mass-balance-identity`
@@ -364,12 +392,14 @@ This card records the conforming packaged chilled meat loaded into the identifie
 
 This card records compressor, evaporator-fan, condenser, pump, control, and batch-loading electricity attributable to blast freezing.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, forced-air blast quick freezing
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered blast-freezer system electricity for the batch, or calculated causal share from logged equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -379,12 +409,14 @@ This card records compressor, evaporator-fan, condenser, pump, control, and batc
 
 This card records R717 ammonia added to the blast-freezer refrigeration equipment group during the reporting period.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Refrigerant R717 ammonia, blast-freezer system make-up
 - Flow property / unit: Mass / kg
 - Amount rule: foreground make-up mass from refrigerant service and inventory records assigned to the blast-freezer equipment group
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r717_mass_balance`
@@ -406,13 +438,15 @@ None.
 
 This card records packaged meat whose thermal centre has reached -18 deg C or colder after forced-air blast quick freezing.
 
+Source basis — per kg blast-frozen meat output.
+
 - Selected flow: Blast-frozen vacuum-packed boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from freezer input mass minus measured freezer rejects and documented mass change; release requires thermal-centre temperature <= -18 deg C
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per kg blast-frozen meat output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_freezing_batch`
 - Sources: `fao-who-cxc-8-1976`; `mass-balance-identity`
@@ -427,12 +461,14 @@ None.
 
 This card records fugitive R717 ammonia loss from the blast-freezer refrigeration equipment group as a direct air emission.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Ammonia, R717, to air
 - Flow property / unit: Mass / kg
 - Amount rule: opening charge + R717 make-up - closing charge - documented recovery for the blast-freezer equipment group
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_r717_mass_balance`
@@ -448,13 +484,15 @@ This card records fugitive R717 ammonia loss from the blast-freezer refrigeratio
 
 This card records conforming blast-frozen product transferred into the identified cold-store lot.
 
+Source basis — per kg frozen meat released from storage.
+
 - Selected flow: Blast-frozen vacuum-packed boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated transfer mass from `blast_frozen_red_deer_output`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg frozen meat released from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_meat_mass_balance`
 - Sources: `mass-balance-identity`
@@ -463,12 +501,14 @@ This card records conforming blast-frozen product transferred into the identifie
 
 This card records compressor, evaporator-fan, condenser, pump, lighting, and control electricity causally assigned to the lot's storage duration.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, frozen storage
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered cold-store electricity allocated by documented storage duration and occupied mass or volume, preserving the separate storage row
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -478,12 +518,14 @@ This card records compressor, evaporator-fan, condenser, pump, lighting, and con
 
 This card records R717 ammonia added to the frozen-storage refrigeration equipment group during the reporting period.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Refrigerant R717 ammonia, frozen-storage system make-up
 - Flow property / unit: Mass / kg
 - Amount rule: foreground make-up mass from refrigerant service and inventory records assigned to the frozen-storage equipment group
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_r717_mass_balance`
@@ -505,13 +547,15 @@ None.
 
 This card records the frozen lot released from storage after temperature-history and packaging-integrity review.
 
+Source basis — per kg frozen meat released from storage.
+
 - Selected flow: Stored frozen vacuum-packed boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated from storage input mass minus measured storage rejects and documented mass change
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg frozen meat released from storage
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_frozen_storage_lot`
 - Sources: `fao-who-cxc-8-1976`; `mass-balance-identity`
@@ -526,12 +570,14 @@ None.
 
 This card records fugitive R717 ammonia loss from the frozen-storage refrigeration equipment group as a direct air emission.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Ammonia, R717, to air
 - Flow property / unit: Mass / kg
 - Amount rule: opening charge + R717 make-up - closing charge - documented recovery for the frozen-storage equipment group
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Storage duration (`storage_duration`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_r717_mass_balance`
@@ -547,12 +593,14 @@ This card records fugitive R717 ammonia loss from the frozen-storage refrigerati
 
 This card records metered potable water used for the sanitation campaigns assigned to the production lot.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Potable water
 - Flow property / unit: Volume / m3
 - Amount rule: metered sanitation water volume assigned to the lot; exclude staff amenities and unrelated facility water
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_sanitation_water`
@@ -562,12 +610,14 @@ This card records metered potable water used for the sanitation campaigns assign
 
 This card records formulated detergent as sodium-hydroxide active mass used by the declared cleaning regime.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Sodium hydroxide, active ingredient in detergent
 - Flow property / unit: Mass / kg
 - Amount rule: product mass issued multiplied by supplier active-ingredient fraction, minus returned unused product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -577,12 +627,14 @@ This card records formulated detergent as sodium-hydroxide active mass used by t
 
 This card records formulated sanitizer as peracetic-acid active mass used by the declared sanitation regime.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Peracetic acid, active ingredient in sanitizer
 - Flow property / unit: Mass / kg
 - Amount rule: product mass issued multiplied by supplier active-ingredient fraction, minus returned unused product
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_chemicals`
@@ -592,12 +644,14 @@ This card records formulated sanitizer as peracetic-acid active mass used by the
 
 This card records electricity used by pumps, pressure washers, dosing equipment, and ventilation during assigned sanitation campaigns.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, sanitation equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity, or calculated causal share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -623,12 +677,14 @@ None.
 
 This card records the wastewater volume transferred from sanitation to the declared on-site aerobic wastewater-treatment process.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Raw meat-facility sanitation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: measured wastewater volume assigned to sanitation, reconciled with potable water and documented retained or evaporated water
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_sanitation_wastewater`
@@ -648,12 +704,14 @@ None.
 
 This card records electricity used by wastewater pumps, aerators, controls, and sludge-handling equipment for the assigned wastewater volume.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, on-site aerobic wastewater treatment
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered treatment electricity allocated by measured sanitation wastewater volume
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -665,13 +723,15 @@ This card records electricity used by wastewater pumps, aerators, controls, and 
 
 This card records the sanitation wastewater entering the declared on-site aerobic treatment system.
 
+Source basis — per m3 raw wastewater treated.
+
 - Selected flow: Raw meat-facility sanitation wastewater
 - Flow property / unit: Volume / m3
 - Amount rule: calculated transfer volume from `raw_sanitation_wastewater`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per m3 raw wastewater treated
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_treatment`
 - Sources: `mass-balance-identity`
@@ -692,12 +752,14 @@ None.
 
 This card records dewatered sludge transferred from the on-site aerobic treatment system to its documented waste route.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Aerobic wastewater-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: foreground wet sludge mass with dry-matter fraction recorded separately
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_treatment`
@@ -709,12 +771,14 @@ This card records dewatered sludge transferred from the on-site aerobic treatmen
 
 This card records treated effluent volume directly discharged from the on-site system to the declared receiving-water compartment.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Water, treated wastewater, to water
 - Flow property / unit: Volume / m3
 - Amount rule: metered final-effluent discharge volume assigned to the sanitation wastewater input
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_wastewater_effluent`
@@ -724,12 +788,14 @@ This card records treated effluent volume directly discharged from the on-site s
 
 This card records COD load in the treated effluent as an individual direct-water emission.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Chemical oxygen demand, to water
 - Flow property / unit: Mass / kg
 - Amount rule: matched treated-effluent volume multiplied by laboratory COD concentration with unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_effluent`
@@ -739,12 +805,14 @@ This card records COD load in the treated effluent as an individual direct-water
 
 This card records total-nitrogen load in the treated effluent as an individual direct-water emission.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Nitrogen, total, to water
 - Flow property / unit: Mass / kg
 - Amount rule: matched treated-effluent volume multiplied by laboratory total-nitrogen concentration with unit conversion
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_wastewater_effluent`
@@ -760,13 +828,15 @@ This card records total-nitrogen load in the treated effluent as an individual d
 
 This card records frozen product transferred from storage to the cold loading dock after release review.
 
+Source basis — per kg net frozen reference product dispatched.
+
 - Selected flow: Stored frozen vacuum-packed boneless farmed red deer inner part of the leg, long-cut, UNECE 9237
 - Flow property / unit: Mass / kg
 - Amount rule: calculated transfer mass from `stored_frozen_red_deer_output`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per kg net frozen reference product dispatched
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1000 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_release`
 - Sources: `mass-balance-identity`
@@ -775,12 +845,14 @@ This card records frozen product transferred from storage to the cold loading do
 
 This card records electricity used by cold-dock handling, weighing, and temperature-control equipment assigned to the dispatched lot.
 
+Source basis — per 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Electricity, cold-dock dispatch equipment
 - Flow property / unit: Energy / kWh
 - Amount rule: submetered electricity, or calculated causal share from equipment power and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_process_electricity`
@@ -802,12 +874,14 @@ None.
 
 This card is the sole reference-product row and records net edible frozen meat released at the facility loading dock.
 
+Output measurement — 1,000 kg net edible meat excluding pouch, label, carton, pallet, frost, glaze, and free liquid; thermal-centre product temperature <= -18 deg C. Source basis — 1,000 kg net frozen reference product dispatched.
+
 - Selected flow: Other meat of mammals, frozen `1fc83e3b-ac93-4d3b-899e-eed337072097`
 - Flow property / unit: Mass / kg
-- Amount rule: 1,000 kg net edible meat excluding pouch, label, carton, pallet, frost, glaze, and free liquid; thermal-centre product temperature <= -18 deg C
+- Amount rule: 1000 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net frozen reference product dispatched
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_dispatch_release`
@@ -839,21 +913,21 @@ The foreground finishing route has one intended meat product and no co-product. 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_incoming_cut_receipt` | `incoming_cut_receipt` | chilled cut receipt and identity | scale, supplier, traceability, and temperature records | lot_id; species; farmed_status; UNECE_cut_code; bone_state; supplier_dataset_id; origin; receipt_mass_kg; receipt_temperature_deg_c; scale_id; timestamp | weigh every received lot and verify identity and temperature before acceptance | kg; deg C | every lot | complete reporting period | declared facility receiving point | sum accepted and rejected masses by lot without mixing species or cut configurations | calibration certificate; supplier specification; traceability record; temperature-device check |
-| `cp_meat_rejects` | `incoming_cut_receipt` | rejected meat | reject log and scale record | lot_id; reject_reason; reject_mass_kg; destination; scale_id; timestamp | weigh each reject batch and link it to the originating lot | kg | each reject event | complete reporting period | declared facility | sum reject mass by reason and destination | scale calibration; signed reject record; destination receipt |
-| `cp_meat_mass_balance` | `incoming_cut_receipt`; `vacuum_packaging`; `blast_quick_freezing`; `frozen_storage` | meat transfer and mass balance | calibrated scale and batch-transfer records | lot_id; process_id; input_mass_kg; output_mass_kg; reject_mass_kg; timestamp; scale_id | reconcile process input, output, rejects, and documented mass change for each lot | kg | every lot and process | complete reporting period | all declared foreground meat processes | normalize the closed lot mass balance to 1,000 kg dispatched net meat | scale calibration; batch reconciliation; signed deviation investigation |
-| `cp_process_electricity` | `incoming_cut_receipt`; `vacuum_packaging`; `blast_quick_freezing`; `frozen_storage`; `sanitation`; `onsite_wastewater_treatment`; `cold_dock_dispatch` | process electricity | submeter or equipment operating log | meter_id; start_kwh; end_kwh; process_id; equipment_id; rated_or_measured_power_kw; operating_hours; lot_id; storage_duration_h | subtract meter readings; where shared, calculate power multiplied by logged operating time or documented refrigeration-load driver | kWh | each batch or daily, with monthly reconciliation | complete reporting period including storage | declared equipment groups | sum by process row, then normalize to the reference flow without combining rows | meter calibration; utility reconciliation; equipment log; allocation worksheet |
-| `cp_packaging_materials` | `vacuum_packaging` | each packaging input | issue, return, count, and unit-mass records | material_specification; material_type; issued_count; returned_count; used_count; unit_mass_kg; lot_id | reconcile issued, returned, and used units separately for PA/PE pouches, PP labels, and corrugated cartons | kg | each packaging lot | complete reporting period | declared packaging line | `used mass = used count x unit mass`, separately by material | supplier specification; calibrated unit-mass sample; inventory reconciliation |
-| `cp_packaging_waste` | `vacuum_packaging` | each packaging waste | segregated waste scale record | material_type; waste_mass_kg; reason; destination; lot_id; scale_id | weigh PA/PE, PP-label, and corrugated-cardboard wastes separately | kg | each waste transfer | complete reporting period | declared packaging line | sum by material and destination; reconcile with packaging inputs | scale calibration; waste transfer receipt; material reconciliation |
-| `cp_freezing_batch` | `blast_quick_freezing` | freezer output and thermal completion | batch mass and temperature logger | lot_id; freezer_id; load_mass_kg; start_time; end_time; product_thermal_centre_temperature_deg_c; sensor_id; reject_mass_kg | measure representative thermal-centre product temperature after equilibration and link it to batch mass and time | kg; deg C; h | every freezer batch | complete reporting period | declared forced-air blast freezer | accept only batches reaching <= -18 deg C; investigate and segregate nonconforming batches | calibrated temperature probe/logger; freezer batch record; corrective-action record |
-| `cp_frozen_storage_lot` | `frozen_storage` | storage mass and temperature history | warehouse and temperature records | lot_id; entry_mass_kg; exit_mass_kg; entry_time; exit_time; storage_air_temperature_deg_c; product_check_temperature_deg_c; packaging_reject_mass_kg | track identified lot mass, duration, continuous air temperature, and release checks | kg; h; deg C | continuous temperature and each lot movement | full storage residence | declared R717 cold store | calculate storage duration and reconcile entry, exit, and rejects by lot | calibrated logger; warehouse record; alarm and corrective-action history |
-| `cp_r717_mass_balance` | `blast_quick_freezing`; `frozen_storage` | R717 make-up and air loss | refrigerant inventory and service records | equipment_group; opening_charge_kg; additions_kg; closing_charge_kg; recovered_kg; service_date; lot_or_period_basis | close a separate R717 mass balance for the blast-freezer and frozen-storage equipment groups | kg | every service event with at least annual closure | reporting period and charge-balance interval | declared R717 equipment groups | `loss = opening + additions - closing - recovered`; allocate by the documented equipment-group production or storage driver | technician record; cylinder weight; inventory reconciliation; leak-repair record |
-| `cp_sanitation_water` | `sanitation` | potable water | dedicated water meter or sanitation log | meter_id; start_m3; end_m3; campaign_id; lot_ids; date | meter potable water for assigned sanitation campaigns | m3 | each campaign or daily | complete reporting period | declared food-contact sanitation system | allocate campaign volume only to linked production lots | meter calibration; sanitation schedule; water-potability evidence |
-| `cp_sanitation_chemicals` | `sanitation` | sodium hydroxide and peracetic acid active ingredients | issue/return and supplier composition records | chemical_name; product_mass_kg; returned_mass_kg; active_fraction; campaign_id; lot_ids | weigh formulated product and calculate active mass separately for each chemical | kg active ingredient | each campaign | complete reporting period | declared sanitation system | `active mass = (issued product mass - returned mass) x active fraction` | supplier SDS/specification; scale calibration; dosing log |
-| `cp_sanitation_wastewater` | `sanitation` | raw wastewater | wastewater meter and water-balance record | campaign_id; influent_volume_m3; potable_water_m3; retained_or_evaporated_water_m3; lot_ids | meter wastewater and reconcile it to sanitation water for the assigned campaigns | m3 | each campaign or daily | complete reporting period | sanitation drain to on-site treatment inlet | sum matched campaign volumes and normalize to reference flow | meter calibration; water-balance worksheet; drain routing verification |
-| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | treatment input, electricity, and sludge | treatment meter, operations, and sludge records | influent_volume_m3; treatment_kwh; wet_sludge_kg; sludge_dry_matter_fraction; operating_period; linked_campaign_ids | meter influent and electricity and weigh dewatered sludge | m3; kWh; kg | daily or each treatment batch | complete reporting period | declared on-site aerobic treatment plant | allocate by matched sanitation influent volume | meter calibration; operator log; sludge analysis; transfer receipt |
-| `cp_wastewater_effluent` | `onsite_wastewater_treatment` | treated-water volume, COD, and total nitrogen | final-effluent meter and accredited laboratory results | sample_id; sampling_start; sampling_end; effluent_volume_m3; cod_mg_l; total_nitrogen_mg_l; receiving_water_compartment | use time-matched representative samples and final-effluent flow records | m3; mg/L; kg | per permit and at least each representative reporting interval | complete reporting period | final discharge point | `pollutant kg = volume_m3 x concentration_mg_l / 1000`; aggregate matched intervals | laboratory accreditation; chain of custody; meter calibration; permit report |
-| `cp_dispatch_release` | `cold_dock_dispatch` | reference product mass and release | calibrated dispatch scale, traceability, packaging, and temperature records | lot_id; net_meat_mass_kg; pouch_mass_kg; label_mass_kg; carton_mass_kg; pallet_mass_kg; thermal_centre_temperature_deg_c; dispatch_time; facility_id | weigh or reconcile net meat separately from packaging and verify release qualifiers and temperature | kg; deg C | every dispatched lot | complete reporting period | facility cold loading dock | sum conforming net meat and normalize exactly to 1,000 kg reference product | scale calibration; release certificate; temperature calibration; lot traceability |
+| `cp_incoming_cut_receipt` | `incoming_cut_receipt` | chilled cut receipt and identity | scale, supplier, traceability, and temperature records | lot_id; species; farmed_status; UNECE_cut_code; bone_state; supplier_dataset_id; origin; receipt_mass_kg; receipt_temperature_deg_c; scale_id; timestamp | weigh every received lot and verify identity and temperature before acceptance. sum accepted and rejected masses by lot without mixing species or cut configurations | kg; deg C | every lot | complete reporting period | declared facility receiving point | per 1000 kg reference flow | calibration certificate; supplier specification; traceability record; temperature-device check |
+| `cp_meat_rejects` | `incoming_cut_receipt` | rejected meat | reject log and scale record | lot_id; reject_reason; reject_mass_kg; destination; scale_id; timestamp | weigh each reject batch and link it to the originating lot. sum reject mass by reason and destination | kg | each reject event | complete reporting period | declared facility | per 1000 kg reference flow | scale calibration; signed reject record; destination receipt |
+| `cp_meat_mass_balance` | `incoming_cut_receipt`; `vacuum_packaging`; `blast_quick_freezing`; `frozen_storage` | meat transfer and mass balance | calibrated scale and batch-transfer records | lot_id; process_id; input_mass_kg; output_mass_kg; reject_mass_kg; timestamp; scale_id | reconcile process input, output, rejects, and documented mass change for each lot. normalize the closed lot mass balance to 1,000 kg dispatched net meat | kg | every lot and process | complete reporting period | all declared foreground meat processes | per 1000 kg reference flow | scale calibration; batch reconciliation; signed deviation investigation |
+| `cp_process_electricity` | `incoming_cut_receipt`; `vacuum_packaging`; `blast_quick_freezing`; `frozen_storage`; `sanitation`; `onsite_wastewater_treatment`; `cold_dock_dispatch` | process electricity | submeter or equipment operating log | meter_id; start_kwh; end_kwh; process_id; equipment_id; rated_or_measured_power_kw; operating_hours; lot_id; storage_duration_h | subtract meter readings; where shared, calculate power multiplied by logged operating time or documented refrigeration-load driver. sum by process row, then normalize to the reference flow without combining rows | kWh | each batch or daily, with monthly reconciliation | complete reporting period including storage | declared equipment groups | per 1000 kg reference flow | meter calibration; utility reconciliation; equipment log; allocation worksheet |
+| `cp_packaging_materials` | `vacuum_packaging` | each packaging input | issue, return, count, and unit-mass records | material_specification; material_type; issued_count; returned_count; used_count; unit_mass_kg; lot_id | reconcile issued, returned, and used units separately for PA/PE pouches, PP labels, and corrugated cartons. `used mass = used count x unit mass`, separately by material | kg | each packaging lot | complete reporting period | declared packaging line | per 1000 kg reference flow | supplier specification; calibrated unit-mass sample; inventory reconciliation |
+| `cp_packaging_waste` | `vacuum_packaging` | each packaging waste | segregated waste scale record | material_type; waste_mass_kg; reason; destination; lot_id; scale_id | weigh PA/PE, PP-label, and corrugated-cardboard wastes separately. sum by material and destination; reconcile with packaging inputs | kg | each waste transfer | complete reporting period | declared packaging line | per 1000 kg reference flow | scale calibration; waste transfer receipt; material reconciliation |
+| `cp_freezing_batch` | `blast_quick_freezing` | freezer output and thermal completion | batch mass and temperature logger | lot_id; freezer_id; load_mass_kg; start_time; end_time; product_thermal_centre_temperature_deg_c; sensor_id; reject_mass_kg | measure representative thermal-centre product temperature after equilibration and link it to batch mass and time. accept only batches reaching <= -18 deg C; investigate and segregate nonconforming batches | kg; deg C; h | every freezer batch | complete reporting period | declared forced-air blast freezer | per 1000 kg reference flow | calibrated temperature probe/logger; freezer batch record; corrective-action record |
+| `cp_frozen_storage_lot` | `frozen_storage` | storage mass and temperature history | warehouse and temperature records | lot_id; entry_mass_kg; exit_mass_kg; entry_time; exit_time; storage_air_temperature_deg_c; product_check_temperature_deg_c; packaging_reject_mass_kg | track identified lot mass, duration, continuous air temperature, and release checks. calculate storage duration and reconcile entry, exit, and rejects by lot | kg; h; deg C | continuous temperature and each lot movement | full storage residence | declared R717 cold store | per 1000 kg reference flow | calibrated logger; warehouse record; alarm and corrective-action history |
+| `cp_r717_mass_balance` | `blast_quick_freezing`; `frozen_storage` | R717 make-up and air loss | refrigerant inventory and service records | equipment_group; opening_charge_kg; additions_kg; closing_charge_kg; recovered_kg; service_date; lot_or_period_basis | close a separate R717 mass balance for the blast-freezer and frozen-storage equipment groups. `loss = opening + additions - closing - recovered`; allocate by the documented equipment-group production or storage driver | kg | every service event with at least annual closure | reporting period and charge-balance interval | declared R717 equipment groups | per 1000 kg reference flow | technician record; cylinder weight; inventory reconciliation; leak-repair record |
+| `cp_sanitation_water` | `sanitation` | potable water | dedicated water meter or sanitation log | meter_id; start_m3; end_m3; campaign_id; lot_ids; date | meter potable water for assigned sanitation campaigns. allocate campaign volume only to linked production lots | m3 | each campaign or daily | complete reporting period | declared food-contact sanitation system | per 1000 kg reference flow | meter calibration; sanitation schedule; water-potability evidence |
+| `cp_sanitation_chemicals` | `sanitation` | sodium hydroxide and peracetic acid active ingredients | issue/return and supplier composition records | chemical_name; product_mass_kg; returned_mass_kg; active_fraction; campaign_id; lot_ids | weigh formulated product and calculate active mass separately for each chemical. `active mass = (issued product mass - returned mass) x active fraction` | kg active ingredient | each campaign | complete reporting period | declared sanitation system | per 1000 kg reference flow | supplier SDS/specification; scale calibration; dosing log |
+| `cp_sanitation_wastewater` | `sanitation` | raw wastewater | wastewater meter and water-balance record | campaign_id; influent_volume_m3; potable_water_m3; retained_or_evaporated_water_m3; lot_ids | meter wastewater and reconcile it to sanitation water for the assigned campaigns. sum matched campaign volumes and normalize to reference flow | m3 | each campaign or daily | complete reporting period | sanitation drain to on-site treatment inlet | per 1000 kg reference flow | meter calibration; water-balance worksheet; drain routing verification |
+| `cp_wastewater_treatment` | `onsite_wastewater_treatment` | treatment input, electricity, and sludge | treatment meter, operations, and sludge records | influent_volume_m3; treatment_kwh; wet_sludge_kg; sludge_dry_matter_fraction; operating_period; linked_campaign_ids | meter influent and electricity and weigh dewatered sludge. allocate by matched sanitation influent volume | m3; kWh; kg | daily or each treatment batch | complete reporting period | declared on-site aerobic treatment plant | per 1000 kg reference flow | meter calibration; operator log; sludge analysis; transfer receipt |
+| `cp_wastewater_effluent` | `onsite_wastewater_treatment` | treated-water volume, COD, and total nitrogen | final-effluent meter and accredited laboratory results | sample_id; sampling_start; sampling_end; effluent_volume_m3; cod_mg_l; total_nitrogen_mg_l; receiving_water_compartment | use time-matched representative samples and final-effluent flow records. `pollutant kg = volume_m3 x concentration_mg_l / 1000`; aggregate matched intervals | m3; mg/L; kg | per permit and at least each representative reporting interval | complete reporting period | final discharge point | per 1000 kg reference flow | laboratory accreditation; chain of custody; meter calibration; permit report |
+| `cp_dispatch_release` | `cold_dock_dispatch` | reference product mass and release | calibrated dispatch scale, traceability, packaging, and temperature records | lot_id; net_meat_mass_kg; pouch_mass_kg; label_mass_kg; carton_mass_kg; pallet_mass_kg; thermal_centre_temperature_deg_c; dispatch_time; facility_id | weigh or reconcile net meat separately from packaging and verify release qualifiers and temperature. sum conforming net meat and normalize exactly to 1,000 kg reference product | kg; deg C | every dispatched lot | complete reporting period | facility cold loading dock | per 1000 kg reference flow | scale calibration; release certificate; temperature calibration; lot traceability |
 
 ### Calculation Rules
 
@@ -866,6 +940,7 @@ The foreground finishing route has one intended meat product and no co-product. 
 | `calc_active_chemical` | each sanitation chemical | `active ingredient mass = (issued formulated-product mass - returned formulated-product mass) x supplier active fraction` | issued_mass_kg; returned_mass_kg; active_fraction | sodium-hydroxide or peracetic-acid active mass, kg | `mass-balance-identity` |
 | `calc_effluent_pollutant_load` | COD and total nitrogen | `pollutant kg = matched effluent volume_m3 x concentration_mg_l / 1000` | effluent_volume_m3; cod_mg_l or total_nitrogen_mg_l | pollutant load, kg | `mass-balance-identity` |
 | `calc_reference_normalization` | all inventory rows | `normalized amount = reporting-period row amount x 1000 / conforming dispatched net meat mass_kg` | row amount; conforming dispatched net meat mass_kg | row amount per 1,000 kg reference product | `mass-balance-identity` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total × 1000 / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1000 kg reference flow |  |
 
 ### Data Quality Requirements
 

@@ -33,11 +33,11 @@ The foreground data package shall declare the product form, alloy designation an
 | How much | 1,000 kg of accepted saleable product |
 | How well | Meets the declared alloy, temper, dimensions, wall thickness, tolerances, mechanical properties, joining features, and surface condition |
 | How long or cycle | One production lot represented by the dataset; no use-life service is included |
-| reference_flow_link | Net accepted product mass at the producing factory gate |
+| reference_flow_link | `out_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg |
+| Reference amount | 1000 |
 | Reference product flow | Tubes, pipes and tube or pipe fittings, of aluminium `ecc836aa-a727-46bb-ad13-4dd96e1c6f56` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -45,6 +45,8 @@ The foreground data package shall declare the product form, alloy designation an
 | Required qualifiers | product form; alloy designation; primary/recycled aluminium content basis; temper; outside and inside dimensions or nominal size; wall thickness; fitting type and connection geometry where applicable; tolerance/specification; surface condition; manufacturing route; production geography; technology; factory-gate condition; reference period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — Net accepted product mass at the producing factory gate
 
 ## 4. Measurement and Unit Rules
 
@@ -94,12 +96,14 @@ The foreground boundary begins with receipt of the declared aluminium feedstock 
 
 Record the mass of aluminium extrusion billet when the declared product route begins with billet extrusion. Do not use this row for rolled-strip welded tube or for a purchased same-category tube subsequently fabricated into a fitting.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminium extrusion billet
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net billet mass charged to production, less any billet returned unused, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -109,12 +113,14 @@ Record the mass of aluminium extrusion billet when the declared product route be
 
 Record this input only for a route that forms aluminium strip into a tube and longitudinally welds the strip edges.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminum strip `2eac52b0-66e2-4fe0-9329-655d6ee0a1c2`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net aluminium strip mass issued to the welded-tube line, less unused returns, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Route-specific (`route_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -124,12 +130,14 @@ Record this input only for a route that forms aluminium strip into a tube and lo
 
 Record metered purchased electricity used by included forming, welding, drawing, machining, heat-treatment, surface-treatment, abatement, water-treatment, and auxiliary operations.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Electricity `890a70b7-b677-4e2a-8a1b-7d017e0a10ae`
 - Flow property / unit: Net calorific value / MJ
 - Amount rule: Metered electricity for included operations, allocated to accepted output and converted under `electricity_energy_basis`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -139,12 +147,14 @@ Record metered purchased electricity used by included forming, welding, drawing,
 
 Record this input when natural gas is burned on site for billet heating, aging, heat treatment, drying, or another included thermal operation.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered natural-gas volume for included operations at disclosed reference conditions, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy_records`
@@ -154,12 +164,14 @@ Record this input when natural gas is burned on site for billet heating, aging, 
 
 Record process water crossing the site boundary for quenching, cooling makeup, cleaning, rinsing, surface treatment, or wastewater-treatment preparation. Do not combine recirculated internal water with boundary input.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass / kg
 - Amount rule: Metered or invoiced process-water mass entering the boundary, using measured density when converted from volume
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_records`
@@ -169,12 +181,14 @@ Record process water crossing the site boundary for quenching, cooling makeup, c
 
 Record lubricating oil consumed by drawing, forming, cutting, machining, and other included equipment. Hydraulic oil retained in equipment is excluded unless make-up or replacement crosses the boundary during the reference period.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: lubricating oil `aec6f1a5-7b09-4704-870d-434d3ada0edd`
 - Flow property / unit: Mass / kg
 - Amount rule: Purchased plus opening stock minus closing stock and recoverable unused oil, allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_consumable_stock_records`
@@ -184,12 +198,14 @@ Record lubricating oil consumed by drawing, forming, cutting, machining, and oth
 
 Record sodium hydroxide only when an included alkaline cleaning or etching bath consumes it; declare delivered solution concentration and active mass.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass / kg
 - Amount rule: As-received solution mass and active sodium-hydroxide mass consumed by included baths, allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_chemical_records`
@@ -199,12 +215,14 @@ Record sodium hydroxide only when an included alkaline cleaning or etching bath 
 
 Record sulfuric acid only when an included sulfuric-acid anodizing bath consumes it; declare delivered solution concentration and active mass.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Sulfuric acid `7ee2e3c3-bee7-4520-92b7-3e23afbfcd6f`
 - Flow property / unit: Mass / kg
 - Amount rule: As-received solution mass and active sulfuric-acid mass consumed by included anodizing baths, allocated to accepted output
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_surface_chemical_records`
@@ -222,12 +240,14 @@ Record sulfuric acid only when an included sulfuric-acid anodizing bath consumes
 
 This is the reference product after inspection and rejection handling. The declared product qualifiers determine which member of the category the dataset represents.
 
+Output measurement — Net accepted product mass scaled to 1,000 kg. Source basis — 1,000 kg accepted reference product.
+
 - Selected flow: Tubes, pipes and tube or pipe fittings, of aluminium `ecc836aa-a727-46bb-ad13-4dd96e1c6f56`
 - Flow property / unit: Mass / kg
-- Amount rule: Net accepted product mass scaled to 1,000 kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_material_mass_balance`
@@ -237,12 +257,14 @@ This is the reference product after inspection and rejection handling. The decla
 
 Record clean billet ends, extrusion discard, saw chips, trim, weld-bead scarfing, machining chips, and rejected aluminium only after they are weighed as one chemically compatible segregated aluminium scrap stream sent to recycling. Separately record materially different or contaminated streams in the foreground package.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Segregated aluminium process scrap for recycling
 - Flow property / unit: Mass / kg
 - Amount rule: Measured net mass of segregated aluminium process scrap leaving the foreground boundary for recycling
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_mass_balance`
@@ -254,12 +276,14 @@ Record clean billet ends, extrusion discard, saw chips, trim, weld-bead scarfing
 
 Record used lubricating oil transferred to a waste manager when lubricant replacement or oil-bearing maintenance occurs within the reference period.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Used lubricating oil `55d93375-7f04-4166-b2a2-88ce929051a5`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass on waste transfer records, net of separately recovered usable oil
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfer_records`
@@ -269,12 +293,14 @@ Record used lubricating oil transferred to a waste manager when lubricant replac
 
 Record this chemically specific sludge only when included caustic cleaning, etching, anodizing, rinsing, or wastewater neutralization produces an aluminium-hydroxide-rich sludge sent off site.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Aluminium-hydroxide surface-treatment sludge
 - Flow property / unit: Mass / kg
 - Amount rule: Measured wet sludge mass and separately measured or laboratory-determined dry-solids fraction on waste transfer records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_transfer_records`
@@ -286,12 +312,14 @@ Record this chemically specific sludge only when included caustic cleaning, etch
 
 Record only direct fossil carbon dioxide crossing the site-to-air boundary from on-site combustion; exclude upstream electricity emissions and biogenic carbon dioxide.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Site stack measurement allocated to included operations and accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -301,12 +329,14 @@ Record only direct fossil carbon dioxide crossing the site-to-air boundary from 
 
 Record direct nitrogen oxides only when the monitored release is assigned to non-urban air or a high stack. Do not use this row for indoor or urban-ground-level compartments.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: Nitrogen oxides `191b44d4-90c9-465a-8802-93a651b4fd52`
 - Flow property / unit: Mass / kg
 - Amount rule: Site stack measurement for included combustion sources, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -316,12 +346,14 @@ Record direct nitrogen oxides only when the monitored release is assigned to non
 
 Record measured aluminium mass crossing the site-to-air boundary from cutting, machining, grinding, polishing, or other included operations after abatement. Use this row only when the receiving air compartment is unspecified.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: aluminium `fe0acd60-3ddc-11dd-a72e-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured aluminium mass in direct air releases after on-site abatement, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_air_emissions`
@@ -331,12 +363,14 @@ Record measured aluminium mass crossing the site-to-air boundary from cutting, m
 
 Record measured aluminium mass crossing the site boundary in a direct freshwater discharge after on-site treatment. Exclude sewer transfers and sea-water or unspecified-water releases from this row.
 
+Source basis — per 1,000 kg accepted reference product.
+
 - Selected flow: aluminium `fe0acd60-3ddc-11dd-a732-0050c2490048`
 - Flow property / unit: Mass / kg
 - Amount rule: Measured aluminium mass in direct treated freshwater discharge, allocated to accepted output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg accepted reference product
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_direct_water_emissions`
@@ -352,18 +386,20 @@ Record measured aluminium mass crossing the site boundary in a direct freshwater
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_mass_balance` | `aluminium_tube_pipe_fitting_manufacturing` | aluminium feedstock, accepted product, and segregated aluminium scrap | calibrated scales, production orders, inventory movements, and scrap dispatch records | opening stock; receipts; returns; charged mass; accepted mass; rejected mass; segregated scrap mass; closing stock; alloy; lot; route | reconcile lot or campaign weights to inventory movements and scale tickets | kg | each lot or campaign; reconcile monthly | at least 12 representative months or the full shorter production period | all included lines at the producing site | sum by compatible alloy and route, apply documented allocation, then normalize to 1,000 kg accepted product | scale calibration, lot reconciliation, inventory variance, and scrap transfer tickets |
-| `cp_energy_records` | `aluminium_tube_pipe_fitting_manufacturing` | purchased electricity and natural gas | submeter, main meter, utility invoice, and operating log | meter start/end; invoice quantity; reference conditions; equipment/line; operating hours; downtime; allocation driver | prefer process submetering; reconcile submeters to site invoices | MJ electricity; m3 natural gas | continuous or each shift; reconcile monthly | same period as product output | all included forming, thermal, finishing, abatement, and auxiliary operations | subtract excluded loads, allocate shared loads causally, convert units under section 4, normalize to reference output | meter calibration, invoice reconciliation, and load-allocation record |
-| `cp_water_records` | `aluminium_tube_pipe_fitting_manufacturing` | process water input | water meter, invoice, tank-level, and make-up log | source; meter start/end; make-up; blowdown; density; reuse/recirculation; operation served | meter boundary make-up by source and exclude internal recirculation | kg | continuous or daily; reconcile monthly | same period as product output | producing site and included water systems | sum boundary inputs by source, allocate by metered use or causal driver, normalize to reference output | meter calibration, water balance, invoice, and reuse-loop reconciliation |
-| `cp_consumable_stock_records` | `aluminium_tube_pipe_fitting_manufacturing` | lubricating oil | purchase, issue, return, and stock records | opening stock; purchases; issued mass; recoverable return; closing stock; oil grade; operation | stock-balance calculation cross-checked to issue tickets | kg | each issue; reconcile monthly | same period as product output | included forming and machining equipment | opening plus purchases minus recoverable returns and closing stock, then allocate and normalize | stock count, purchase invoice, issue ticket, and variance investigation |
-| `cp_surface_chemical_records` | `aluminium_tube_pipe_fitting_manufacturing` | sodium hydroxide and sulfuric acid | bath make-up log, dosing meter, purchase record, and concentration test | chemical identity; solution mass; concentration; bath addition; bath discard; product lot; treated surface or mass | reconcile dosing and inventory; calculate active mass from measured concentration | kg solution and kg active substance | each addition; reconcile by batch and monthly | same period as included surface treatment | all included cleaning, etching, and anodizing baths | calculate active mass separately for each chemical, allocate by bath loading or treated mass, normalize to reference output | concentration test, dosing calibration, batch log, SDS, and stock reconciliation |
-| `cp_waste_transfer_records` | `aluminium_tube_pipe_fitting_manufacturing` | used lubricating oil and aluminium-hydroxide sludge | container scale, waste manifest, laboratory report, and transfer record | waste identity; gross/tare/net mass; destination; treatment route; dry-solids fraction; hazardous status; date | use net transfer mass and keep each chemically distinct waste separate | kg | each shipment; reconcile monthly | same period as product output | all included on-site waste collection points | sum by exact waste identity, allocate shared batches by causal production measure, normalize to reference output | signed manifest, scale calibration, laboratory result, and contractor acceptance |
-| `cp_direct_air_emissions` | `aluminium_tube_pipe_fitting_manufacturing` | fossil carbon dioxide, nitrogen oxides, and aluminium to air | continuous monitor, stack test, or validated site mass balance | pollutant; concentration; gas flow; duration; stack; compartment; operating state; abatement; uncertainty | use measured direct releases and exclude upstream electricity and supplier emissions | kg | continuous monitoring or each compliant test campaign | representative operating period aligned to production | all included direct site emission points | integrate pollutant mass, allocate by source operation, normalize to reference output | monitor calibration, test report, operating log, and abatement record |
-| `cp_direct_water_emissions` | `aluminium_tube_pipe_fitting_manufacturing` | aluminium to fresh water | discharge-flow meter and accredited effluent analysis | aluminium concentration; flow; date/time; receiving compartment; treatment status; detection limit; uncertainty | multiply measured concentration by matched discharge flow only for direct freshwater release | kg | each discharge composite or permit-monitoring interval | representative period aligned to production | included direct freshwater outfalls | sum measured aluminium mass, allocate to included production, normalize to reference output | laboratory accreditation, chain of custody, flow-meter calibration, and outfall identity |
+| `cp_material_mass_balance` | `aluminium_tube_pipe_fitting_manufacturing` | aluminium feedstock, accepted product, and segregated aluminium scrap | calibrated scales, production orders, inventory movements, and scrap dispatch records | opening stock; receipts; returns; charged mass; accepted mass; rejected mass; segregated scrap mass; closing stock; alloy; lot; route | reconcile lot or campaign weights to inventory movements and scale tickets. sum by compatible alloy and route, apply documented allocation, then normalize to 1,000 kg accepted product | kg | each lot or campaign; reconcile monthly | at least 12 representative months or the full shorter production period | all included lines at the producing site | per 1000 kg reference flow | scale calibration, lot reconciliation, inventory variance, and scrap transfer tickets |
+| `cp_energy_records` | `aluminium_tube_pipe_fitting_manufacturing` | purchased electricity and natural gas | submeter, main meter, utility invoice, and operating log | meter start/end; invoice quantity; reference conditions; equipment/line; operating hours; downtime; allocation driver | prefer process submetering; reconcile submeters to site invoices. subtract excluded loads, allocate shared loads causally, convert units under section 4, normalize to reference output | MJ electricity; m3 natural gas | continuous or each shift; reconcile monthly | same period as product output | all included forming, thermal, finishing, abatement, and auxiliary operations | per 1000 kg reference flow | meter calibration, invoice reconciliation, and load-allocation record |
+| `cp_water_records` | `aluminium_tube_pipe_fitting_manufacturing` | process water input | water meter, invoice, tank-level, and make-up log | source; meter start/end; make-up; blowdown; density; reuse/recirculation; operation served | meter boundary make-up by source and exclude internal recirculation. sum boundary inputs by source, allocate by metered use or causal driver, normalize to reference output | kg | continuous or daily; reconcile monthly | same period as product output | producing site and included water systems | per 1000 kg reference flow | meter calibration, water balance, invoice, and reuse-loop reconciliation |
+| `cp_consumable_stock_records` | `aluminium_tube_pipe_fitting_manufacturing` | lubricating oil | purchase, issue, return, and stock records | opening stock; purchases; issued mass; recoverable return; closing stock; oil grade; operation | stock-balance calculation cross-checked to issue tickets. opening plus purchases minus recoverable returns and closing stock, then allocate and normalize | kg | each issue; reconcile monthly | same period as product output | included forming and machining equipment | per 1000 kg reference flow | stock count, purchase invoice, issue ticket, and variance investigation |
+| `cp_surface_chemical_records` | `aluminium_tube_pipe_fitting_manufacturing` | sodium hydroxide and sulfuric acid | bath make-up log, dosing meter, purchase record, and concentration test | chemical identity; solution mass; concentration; bath addition; bath discard; product lot; treated surface or mass | reconcile dosing and inventory; calculate active mass from measured concentration. calculate active mass separately for each chemical, allocate by bath loading or treated mass, normalize to reference output | kg solution and kg active substance | each addition; reconcile by batch and monthly | same period as included surface treatment | all included cleaning, etching, and anodizing baths | per 1000 kg reference flow | concentration test, dosing calibration, batch log, SDS, and stock reconciliation |
+| `cp_waste_transfer_records` | `aluminium_tube_pipe_fitting_manufacturing` | used lubricating oil and aluminium-hydroxide sludge | container scale, waste manifest, laboratory report, and transfer record | waste identity; gross/tare/net mass; destination; treatment route; dry-solids fraction; hazardous status; date | use net transfer mass and keep each chemically distinct waste separate. sum by exact waste identity, allocate shared batches by causal production measure, normalize to reference output | kg | each shipment; reconcile monthly | same period as product output | all included on-site waste collection points | per 1000 kg reference flow | signed manifest, scale calibration, laboratory result, and contractor acceptance |
+| `cp_direct_air_emissions` | `aluminium_tube_pipe_fitting_manufacturing` | fossil carbon dioxide, nitrogen oxides, and aluminium to air | continuous monitor, stack test, or validated site mass balance | pollutant; concentration; gas flow; duration; stack; compartment; operating state; abatement; uncertainty | use measured direct releases and exclude upstream electricity and supplier emissions. integrate pollutant mass, allocate by source operation, normalize to reference output | kg | continuous monitoring or each compliant test campaign | representative operating period aligned to production | all included direct site emission points | per 1000 kg reference flow | monitor calibration, test report, operating log, and abatement record |
+| `cp_direct_water_emissions` | `aluminium_tube_pipe_fitting_manufacturing` | aluminium to fresh water | discharge-flow meter and accredited effluent analysis | aluminium concentration; flow; date/time; receiving compartment; treatment status; detection limit; uncertainty | multiply measured concentration by matched discharge flow only for direct freshwater release. sum measured aluminium mass, allocate to included production, normalize to reference output | kg | each discharge composite or permit-monitoring interval | representative period aligned to production | included direct freshwater outfalls | per 1000 kg reference flow | laboratory accreditation, chain of custody, flow-meter calibration, and outfall identity |
 
 ### Calculation Rules
 

@@ -37,11 +37,13 @@ The foreground gate begins with receipt of declared other-animal milk, cream, bu
 | How much | 1 kg net product at the declared gate |
 | How well | Meets the declared product identity and market specification; records source species, product form, fat and moisture measurement basis where relevant, and packaging and storage state |
 | How long or cycle | One production lot delivered at the declared factory or dispatch gate; no use-duration function is assigned |
-| reference_flow_link | The Tiangong product flow identified below, qualified by source species, product form, route, composition basis, gate, packaging state, and storage condition |
+| reference_flow_link | `unpackaged_reference_product` |
+
+The link identifies one route. Apply the same reference quantity to the actual output selected under the conditions in Section 6. Retain the identity of that output.
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +51,8 @@ The foreground gate begins with receipt of declared other-animal milk, cream, bu
 | Required qualifiers | source animal species for every milk-derived input; species evidence reference; product form; production route; fat and moisture measurement basis where applicable; salted or unsalted state where applicable; gate; packaging state; storage condition; geography; production period; lot or campaign identifier |
 
 When constructing a foreground data package, every item in `Required qualifiers` shall be declared in dataset metadata, process notes, the reference-flow comment, the product description, or an equivalent data-package field. Missing source-species identity or evidence triggers `manual_review`; other missing qualifiers make the reference-flow definition incomplete.
+
+Product and gate — The Tiangong product flow identified below, qualified by source species, product form, route, composition basis, gate, packaging state, and storage condition
 
 ## 4. Measurement and Unit Rules
 
@@ -105,7 +109,7 @@ Record each received milk, cream, butter, milkfat, or other milk-derived feedsto
 - Amount rule: measured accepted mass for each received lot, corrected only to the declared measurement basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -120,7 +124,7 @@ Record salt, starter culture, permitted formulation ingredients, and processing 
 - Amount rule: issued quantity minus documented return or recovery for the production lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -135,7 +139,7 @@ Record metered electricity used by receiving, separation, churning, working, hea
 - Amount rule: submetered consumption or documented allocation from a site meter for the covered lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -150,7 +154,7 @@ Record purchased steam or heat and each on-site fuel separately for the route an
 - Amount rule: metered heat or measured fuel consumption attributable to the production lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -165,7 +169,7 @@ Record fresh water entering product-contact operations, process steps, and clean
 - Amount rule: measured intake by source and use for the covered lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -180,7 +184,7 @@ Record each cleaning or sanitation chemical actually consumed, including CIP dos
 - Amount rule: measured issue, dosing-system record, or inventory reconciliation for the covered lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_cleaning_records`
@@ -198,12 +202,16 @@ Record each cleaning or sanitation chemical actually consumed, including CIP dos
 
 Record the accepted net mass of the declared product form at the manufacturing gate. The selected Tiangong flow identity is fixed; lot-specific qualifiers establish whether a concrete dataset conforms to this residual species category.
 
+Measurement basis — measured accepted net product mass; normalize to 1 kg reference product.
+
+Use this quantity only for final release on the matching route. Select the applicable output under `calc_route_output` in Section 8.
+
 - Selected flow: Butter and other fats and oils derived from milk of other animals `57b3e5ff-3686-4435-96b5-9c09b765a0ac`
 - Flow property / unit: Mass / kg
-- Amount rule: measured accepted net product mass; normalize to 1 kg reference product
+- Amount rule: 1 kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -218,7 +226,7 @@ Record buttermilk, skimmed fractions, recovered milk solids, or other saleable o
 - Amount rule: measured quantity leaving the process as a product during the mass-balance period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -235,7 +243,7 @@ Record spills, off-specification product, fat-bearing residues, filter residues,
 - Amount rule: measured waste mass or documented mass-balance difference investigated and assigned to a treatment route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_records`
@@ -250,7 +258,7 @@ Record segregated wastewater volume or mass, discharge or treatment destination,
 - Amount rule: metered discharge or documented water-balance result for the covered lot or campaign
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water_and_wastewater`
@@ -262,12 +270,14 @@ Record segregated wastewater volume or mass, discharge or treatment destination,
 
 Record measured emissions or calculate them from collected activity data and documented factors. Keep air, water, and soil compartments and substances distinct.
 
+Calculation — direct measurement or calculation from collected fuel, process, and treatment activity data under `calculate_direct_emissions`.
+
 - Selected flow: Substance- and compartment-specific elementary flow
 - Flow property / unit: Mass / kg
-- Amount rule: direct measurement or calculation from collected fuel, process, and treatment activity data under `calculate_direct_emissions`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg unpackaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emissions`
@@ -288,7 +298,7 @@ Transfer the measured unpackaged reference product into this process without dup
 - Amount rule: measured net product mass entering packaging
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -303,7 +313,7 @@ Record primary, secondary, and allocated tertiary packaging separately by materi
 - Amount rule: product-specific bill of materials reconciled to packed saleable output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -318,7 +328,7 @@ Record packaging-line and pre-dispatch cold-storage electricity included before 
 - Amount rule: submetered consumption or documented allocation for the packed lot and declared storage interval
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_records`
@@ -341,7 +351,7 @@ Record accepted net product mass at dispatch. Packaging mass remains a separate 
 - Amount rule: measured accepted net product mass at dispatch; normalize to 1 kg reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_balance`
@@ -358,7 +368,7 @@ Record rejected, damaged, or unused packaging leaving the process by material an
 - Amount rule: measured waste mass or packaging reconciliation for the packed lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packaged reference product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_records`
@@ -378,18 +388,20 @@ Record rejected, damaged, or unused packaging leaving the process by material an
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cp_species_identity` | milkfat_product_manufacturing | source-species eligibility | supplier and receiving identity record | supplier lot; source species; farm or chain-of-custody reference; milk-derived input form; receipt date; accepted or rejected status | reconcile supplier declaration and auditable origin evidence to each received lot; route any unknown, cattle, buffalo, or conflicting result to manual review | not applicable | every received lot | full production period | all supplying origins and receiving sites | no aggregation across lots until every lot passes the species gate | signed supplier evidence, traceable origin record, receiving record, and review disposition |
-| `cp_material_balance` | milkfat_product_manufacturing | milk-derived inputs, ingredients, product, co-products, and transfers | lot or campaign mass-balance record | lot id; material id; source species where milk-derived; input mass; output mass; return; recovery; loss; moisture or composition basis; timestamp | calibrated scale, tank measurement, production record, and inventory reconciliation | kg | each receipt, transfer, and output event | each production lot or homogeneous campaign | each manufacturing and packaging site | sum compatible records on one declared basis, investigate imbalance, then divide by accepted net reference-product mass | calibration record, lot genealogy, reconciliation approval, and basis-conversion record |
-| `cp_utility_records` | milkfat_product_manufacturing | electricity, purchased heat, steam, and fuels | meter, invoice, or fuel issue record | meter id; carrier; opening and closing readings; fuel quantity; heating-value basis; production period; allocation key; recovered heat | submetering preferred; otherwise reconcile site meter or invoice to operating records using a documented causal allocation key | kWh, MJ, kg, or m3 | continuous or each meter and fuel-reading interval | representative production period covering seasonal operation | each site and attributable utility system | aggregate by carrier and process, subtract documented exports or recovery, and normalize to accepted output | meter calibration, invoice reconciliation, operating-hour record, and allocation rationale |
-| `cp_water_and_wastewater` | milkfat_product_manufacturing | fresh water, reused water, and wastewater | water meter, reuse log, and effluent record | source; meter readings; use area; reuse volume; discharge volume; destination; relevant pH, temperature, COD or TOC, nitrogen, phosphorus, chloride, conductivity, and solids where monitored | direct metering and monitoring at the most appropriate process or site level, supported by a water balance | kg or m3 and parameter-specific units | each meter interval and monitoring event | representative production period | each site, water source, reuse loop, and discharge point | keep fresh, reused, and discharged streams distinct; aggregate compatible records and normalize to accepted output | meter calibration, laboratory method, sampling record, and water-balance closure |
-| `cp_cleaning_records` | milkfat_product_manufacturing | cleaning and sanitation chemicals | CIP or sanitation batch record | chemical identity; concentration; dose; water volume; temperature; conductivity or pH where used; cycle id; equipment; recovered or discharged quantity | dosing-system log, stock reconciliation, and CIP control record | kg and m3 | every cleaning cycle or reconciled campaign | representative production period | each cleaning circuit and site | aggregate actual chemical and water use by included equipment and normalize to accepted output | dosing calibration, stock reconciliation, CIP trend, and exception log |
-| `cp_waste_records` | milkfat_product_manufacturing | product losses, residues, and waste | waste transfer and production-loss record | material identity; source operation; mass; product or waste status; treatment route; transporter or receiver; date | scale record, inventory reconciliation, and waste transfer documentation | kg | every event or container dispatch | representative production period | each site and treatment route | aggregate by material and route, exclude recovered product already returned to process, and normalize to accepted output | scale calibration, transfer note, receiver evidence, and loss investigation |
-| `cp_direct_emissions` | milkfat_product_manufacturing | direct air, water, and soil emissions | measurement or emission-calculation record | substance; compartment; measured value or activity data; factor; factor source; control device; operating state; time interval | direct measurement where available, otherwise calculation from collected activity data using a documented factor | kg and parameter-specific units | each monitoring or activity-data interval | representative production period including normal variability | each emission point and site | calculate each substance and compartment separately, aggregate compatible intervals, and normalize to accepted output | analytical report, instrument calibration, activity record, factor provenance, and calculation review |
-| `cp_packaging_records` | packaging_and_dispatch_storage | packaging inputs and losses | product-specific bill of materials and packaging reconciliation | material; component; supplier; issued mass; packed units; returned mass; rejected mass; treatment route; recycled-content evidence where claimed | bill of materials reconciled to warehouse issue, packed output, returns, and waste records | kg | each packed lot or packaging campaign | representative production period | each packaging site and line | aggregate by material and component and normalize to accepted net product mass | approved bill of materials, supplier specification, stock reconciliation, and waste record |
+| `cp_material_balance` | milkfat_product_manufacturing | milk-derived inputs, ingredients, product, co-products, and transfers | lot or campaign mass-balance record | lot id; material id; source species where milk-derived; input mass; output mass; return; recovery; loss; moisture or composition basis; timestamp | calibrated scale, tank measurement, production record, and inventory reconciliation. sum compatible records on one declared basis, investigate imbalance, then divide by accepted net reference-product mass | kg | each receipt, transfer, and output event | each production lot or homogeneous campaign | each manufacturing and packaging site | per 1 kg reference flow | calibration record, lot genealogy, reconciliation approval, and basis-conversion record |
+| `cp_utility_records` | milkfat_product_manufacturing | electricity, purchased heat, steam, and fuels | meter, invoice, or fuel issue record | meter id; carrier; opening and closing readings; fuel quantity; heating-value basis; production period; allocation key; recovered heat | submetering preferred; otherwise reconcile site meter or invoice to operating records using a documented causal allocation key. aggregate by carrier and process, subtract documented exports or recovery, and normalize to accepted output | kWh, MJ, kg, or m3 | continuous or each meter and fuel-reading interval | representative production period covering seasonal operation | each site and attributable utility system | per 1 kg reference flow | meter calibration, invoice reconciliation, operating-hour record, and allocation rationale |
+| `cp_water_and_wastewater` | milkfat_product_manufacturing | fresh water, reused water, and wastewater | water meter, reuse log, and effluent record | source; meter readings; use area; reuse volume; discharge volume; destination; relevant pH, temperature, COD or TOC, nitrogen, phosphorus, chloride, conductivity, and solids where monitored | direct metering and monitoring at the most appropriate process or site level, supported by a water balance. keep fresh, reused, and discharged streams distinct; aggregate compatible records and normalize to accepted output | kg or m3 and parameter-specific units | each meter interval and monitoring event | representative production period | each site, water source, reuse loop, and discharge point | per 1 kg reference flow | meter calibration, laboratory method, sampling record, and water-balance closure |
+| `cp_cleaning_records` | milkfat_product_manufacturing | cleaning and sanitation chemicals | CIP or sanitation batch record | chemical identity; concentration; dose; water volume; temperature; conductivity or pH where used; cycle id; equipment; recovered or discharged quantity | dosing-system log, stock reconciliation, and CIP control record. aggregate actual chemical and water use by included equipment and normalize to accepted output | kg and m3 | every cleaning cycle or reconciled campaign | representative production period | each cleaning circuit and site | per 1 kg reference flow | dosing calibration, stock reconciliation, CIP trend, and exception log |
+| `cp_waste_records` | milkfat_product_manufacturing | product losses, residues, and waste | waste transfer and production-loss record | material identity; source operation; mass; product or waste status; treatment route; transporter or receiver; date | scale record, inventory reconciliation, and waste transfer documentation. aggregate by material and route, exclude recovered product already returned to process, and normalize to accepted output | kg | every event or container dispatch | representative production period | each site and treatment route | per 1 kg reference flow | scale calibration, transfer note, receiver evidence, and loss investigation |
+| `cp_direct_emissions` | milkfat_product_manufacturing | direct air, water, and soil emissions | measurement or emission-calculation record | substance; compartment; measured value or activity data; factor; factor source; control device; operating state; time interval | direct measurement where available, otherwise calculation from collected activity data using a documented factor. calculate each substance and compartment separately, aggregate compatible intervals, and normalize to accepted output | kg and parameter-specific units | each monitoring or activity-data interval | representative production period including normal variability | each emission point and site | per 1 kg reference flow | analytical report, instrument calibration, activity record, factor provenance, and calculation review |
+| `cp_packaging_records` | packaging_and_dispatch_storage | packaging inputs and losses | product-specific bill of materials and packaging reconciliation | material; component; supplier; issued mass; packed units; returned mass; rejected mass; treatment route; recycled-content evidence where claimed | bill of materials reconciled to warehouse issue, packed output, returns, and waste records. aggregate by material and component and normalize to accepted net product mass | kg | each packed lot or packaging campaign | representative production period | each packaging site and line | per 1 kg reference flow | approved bill of materials, supplier specification, stock reconciliation, and waste record |
 
 ### Calculation Rules
 
@@ -399,6 +411,7 @@ Record rejected, damaged, or unused packaging leaving the process by material an
 | `close_material_balance` | milk-derived materials, ingredients, products, co-products, recovered materials, and losses | compare total input mass on declared bases with total output, recovery, evaporation or removed water, and loss mass; investigate and disclose unexplained imbalance before normalization | `cp_material_balance`; `cp_waste_records` | reviewed lot or campaign mass balance and disclosed residual |  |
 | `calculate_direct_emissions` | direct site emissions not continuously measured | emission by substance and compartment = collected activity quantity multiplied by the documented applicable factor, adjusted only by evidenced control efficiency | `cp_direct_emissions`; `cp_utility_records`; `cp_water_and_wastewater` | kg elementary flow per 1 kg reference product | `eu-pef-2021-2279`; `eu-fdm-bat-2019-2031` |
 | `allocate_shared_inventory` | shared foreground inputs and emissions | apply the declared allocation hierarchy: subdivision first, then a relevant physical relationship, then a justified other relationship; retain numerator, denominator, period, and sensitivity data | process records; co-product quantities; allocation driver records | allocated quantity per 1 kg reference product | `eu-pef-2021-2279` |
+| `calc_route_output` | Reference quantity and route selection | At the manufacturing outlet use `unpackaged_reference_product`. When the boundary includes packaging and dispatch storage use `packaged_reference_product`, excluding packaging mass. Apply the reference amount once to the output selected for the declared route. Use actual quantities for internal transfers and omit inactive alternatives. | declared route; gate; release records; actual transfers | single quantity at the declared gate |  |
 
 ### Data Quality Requirements
 

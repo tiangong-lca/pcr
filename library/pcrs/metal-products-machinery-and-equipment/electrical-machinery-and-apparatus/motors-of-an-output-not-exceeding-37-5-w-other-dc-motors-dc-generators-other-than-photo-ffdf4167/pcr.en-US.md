@@ -39,7 +39,7 @@ Photovoltaic generators, AC-only motors and alternators, generating sets, rotary
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Electric motors `a17dfc74-85fa-4cdc-bd1f-61c543d349f2` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -104,7 +104,7 @@ Record silicon electrical-steel sheet crossing the factory boundary for stator o
 - Amount rule: measured mass received and consumed, reconciled to stock change and returned material
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -119,7 +119,7 @@ Record the specific alloy-steel or non-alloy-steel bar consumed for an in-house 
 - Amount rule: measured bar mass issued to shaft machining, adjusted for stock return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -134,7 +134,7 @@ Record purchased or internally cast aluminium housing bodies and end-bells that 
 - Amount rule: measured accepted housing mass consumed, including parts later rejected within the reporting period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_materials`
@@ -149,7 +149,7 @@ Record metered electricity for lamination cutting or stacking, shaft and housing
 - Amount rule: metered or submetered electricity attributed to component fabrication
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_energy`
@@ -174,7 +174,7 @@ Record segregated electrical-steel and other ferrous offcuts leaving the process
 - Amount rule: measured outgoing ferrous scrap plus inventory change, before any avoided-burden credit
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_scrap`
@@ -189,7 +189,7 @@ Record aluminium chips and offcuts from housing preparation as a mass-based scra
 - Amount rule: measured outgoing aluminium scrap plus inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_component_scrap`
@@ -212,7 +212,7 @@ Include only when an NdFeB permanent-magnet rotor is manufactured or assembled w
 - Amount rule: measured installed and rejected NdFeB magnet mass issued to the production route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for the NdFeB route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_materials`
@@ -227,7 +227,7 @@ Include only when a ceramic or ferrite permanent-magnet rotor is manufactured or
 - Amount rule: measured installed and rejected ferrite magnet mass issued to the production route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for the ferrite route
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_materials`
@@ -242,7 +242,7 @@ Record magnet wire consumed in stator or rotor windings, including wire in rejec
 - Amount rule: measured magnet-wire mass issued less returned stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_materials`
@@ -257,7 +257,7 @@ Record polyethylene-terephthalate slot, phase, or winding insulation film where 
 - Amount rule: measured PET insulation-film mass consumed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for routes using PET film
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_materials`
@@ -272,7 +272,7 @@ Record epoxy resin retained in the winding and production losses when epoxy impr
 - Amount rule: measured epoxy resin issued less recovered reusable resin and stock return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for epoxy-impregnated routes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_materials`
@@ -287,7 +287,7 @@ Record electricity used for winding, insertion, joining, impregnation, curing, r
 - Amount rule: metered or submetered electricity attributed to electromagnetic assembly
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_energy`
@@ -302,7 +302,7 @@ Include only when gaseous natural gas crosses the foreground boundary to supply 
 - Amount rule: metered natural-gas volume at declared reference conditions attributed to curing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for direct-fired natural-gas curing
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_energy`
@@ -327,7 +327,7 @@ Record clean copper winding offcuts and rejected copper wire leaving as copper s
 - Amount rule: measured outgoing copper scrap plus inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_electromagnetic_scrap_emissions`
@@ -344,7 +344,7 @@ Include only direct fossil carbon dioxide emitted by on-site natural-gas curing.
 - Amount rule: measured stack emission or calculated direct combustion emission from metered gas using a documented site-specific carbon factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product for direct-fired natural-gas curing
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_electromagnetic_scrap_emissions`
@@ -365,7 +365,7 @@ Record complete bearings installed in the motor or generator; bearing type, mate
 - Amount rule: measured mass of accepted and rejected bearings issued to assembly less stock return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_components_packaging`
@@ -380,7 +380,7 @@ Include only for a brushed commutated DC route and record the concrete brush gra
 - Amount rule: measured mass of carbon brushes installed and rejected less stock return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg packed finished product for brushed routes
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_components_packaging`
@@ -395,7 +395,7 @@ Record corrugated board boxes included in the declared packed product; reusable 
 - Amount rule: measured corrugated-box mass consumed for dispatched conforming products
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_components_packaging`
@@ -410,7 +410,7 @@ Record electricity for presses and tools, final electrical and mechanical tests,
 - Amount rule: metered or submetered electricity attributed to final assembly, testing, finishing, and packing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_energy`
@@ -428,12 +428,14 @@ Record electricity for presses and tools, final electrical and mechanical tests,
 
 This is the quantitative reference output. Rejects and rework do not enter the reference-product mass until they pass the declared release inspection.
 
+Output measurement — normalized mass of conforming packed finished product released at the factory gate.
+
 - Selected flow: Electric motors `a17dfc74-85fa-4cdc-bd1f-61c543d349f2`
 - Flow property / unit: Mass / kg
-- Amount rule: normalized mass of conforming packed finished product released at the factory gate
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: exactly 1 kg packed finished product
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_finished_output`
@@ -454,18 +456,20 @@ This is the quantitative reference output. Rejects and rework do not enter the r
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1 kg, use the attributable total divided by the corresponding qualifying output in kg. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_component_materials` | `component_fabrication` | electrical steel, shaft bar, and aluminium housing inputs | purchase, receiving, issue, return, stock, and bill-of-material records | product code; material grade; product state; mass received; mass issued; mass returned; opening stock; closing stock; batch; date | calibrated scale records reconciled to enterprise material records | kg | per receipt and issue; aggregate monthly | at least 12 consecutive representative months or the full production campaign | all reporting-site component operations and relevant outsourced steps | consumed mass = opening stock + receipts - closing stock - verified returns; normalize by conforming packed output mass | scale calibration; invoice or delivery record; stock reconciliation; bill of materials; batch trace |
-| `cp_component_energy` | `component_fabrication` | electricity | utility meter and submeter records | meter id; opening reading; closing reading; multiplier; process assignment; downtime; reporting dates | calibrated meter or documented facility allocation | kWh, converted to MJ | continuous or shift readings; aggregate monthly | same period as output | component-fabrication equipment and allocated services | sum verified meter increments, remove documented non-production loads, allocate residual shared loads causally, convert to MJ, divide by packed output kg | meter calibration; utility invoice reconciliation; allocation worksheet |
-| `cp_component_scrap` | `component_fabrication` | ferrous and aluminium scrap | weigh ticket, scrap-bin, and stock records | material identity; contamination state; mass; destination; opening stock; closing stock; date | calibrated scale and destination documentation | kg | each shipment or bin clearance; aggregate monthly | same period as output | all component-fabrication scrap points | outgoing mass + closing stock - opening stock, separated by metal and treatment route, divided by packed output kg | weigh ticket; scale calibration; recycler receipt; mass-balance reconciliation |
-| `cp_electromagnetic_materials` | `electromagnetic_assembly` | magnets, magnet wire, PET film, and epoxy resin | issue, return, formulation, batch, and bill-of-material records | product code; chemistry or grade; mass issued; mass returned; recovered reusable material; rejected amount; batch; route | calibrated weighing and production issue reconciliation | kg | per batch or material issue; aggregate monthly | same period as output | winding, insulation, rotor/stator assembly, and impregnation areas | net consumed mass = issued - verified return - recovered reusable material; keep route-specific totals; divide by packed output kg | scale calibration; batch traveller; formulation record; stock reconciliation |
-| `cp_electromagnetic_energy` | `electromagnetic_assembly` | electricity and natural gas | electricity and gas meter records | meter id; readings; electricity multiplier; gas volume; gas reference temperature and pressure; process assignment; reporting dates | calibrated meter or documented facility allocation | kWh and m3 | continuous or shift readings; aggregate monthly | same period as output | electromagnetic assembly and curing equipment plus allocated services | sum verified increments by carrier and route; convert electricity to MJ; retain gas in m3 at declared reference conditions; divide each by packed output kg | meter calibration; invoice reconciliation; route and oven log; allocation worksheet |
-| `cp_electromagnetic_scrap_emissions` | `electromagnetic_assembly` | copper scrap and direct curing carbon dioxide | scrap weigh records, stack measurements, and fuel-carbon calculation records | copper scrap mass; destination; stack CO2 mass; metered gas; carbon factor; oxidation factor; calculation version; reporting dates | calibrated scale; direct stack measurement where available; otherwise documented calculation from metered fuel | kg | each scrap shipment and each emissions reporting interval; aggregate monthly | same period as output | winding and on-site curing operations only | calculate copper scrap by stock balance; use measured direct CO2 or metered fuel multiplied by documented site factor; exclude upstream emissions; divide by packed output kg | weigh tickets; analyser calibration; gas meter record; factor provenance; calculation audit trail |
-| `cp_final_components_packaging` | `final_assembly_testing_packing` | bearings, carbon brushes, and corrugated boxes | component issue, return, bill-of-material, and packaging records | product code; component type; brush route; mass issued; mass returned; rejects; packed unit count; packaging mass | calibrated weighing and traceable material issues | kg | per batch or issue; aggregate monthly | same period as output | final assembly and packing areas | net consumed mass by atomic component = issued - verified return; divide by packed output kg and retain technology applicability | bill of materials; route traveller; scale calibration; packaging specification |
-| `cp_final_energy` | `final_assembly_testing_packing` | final assembly and test electricity | utility meter, test-rig, and equipment runtime records | meter readings; test-rig energy; runtime; product family; rejected test; reporting dates | calibrated submeter or documented causal allocation | kWh, converted to MJ | per test where available and monthly meter reconciliation | same period as output | final assembly, finishing, test, and packing equipment plus allocated services | sum direct readings and causally allocated shared load; include failed tests; convert to MJ; divide by packed output kg | meter calibration; test log; invoice reconciliation; allocation worksheet |
+| `cp_component_materials` | `component_fabrication` | electrical steel, shaft bar, and aluminium housing inputs | purchase, receiving, issue, return, stock, and bill-of-material records | product code; material grade; product state; mass received; mass issued; mass returned; opening stock; closing stock; batch; date | calibrated scale records reconciled to enterprise material records. consumed mass = opening stock + receipts - closing stock - verified returns; normalize by conforming packed output mass | kg | per receipt and issue; aggregate monthly | at least 12 consecutive representative months or the full production campaign | all reporting-site component operations and relevant outsourced steps | per 1 kg reference flow | scale calibration; invoice or delivery record; stock reconciliation; bill of materials; batch trace |
+| `cp_component_energy` | `component_fabrication` | electricity | utility meter and submeter records | meter id; opening reading; closing reading; multiplier; process assignment; downtime; reporting dates | calibrated meter or documented facility allocation. sum verified meter increments, remove documented non-production loads, allocate residual shared loads causally, convert to MJ, divide by packed output kg | kWh, converted to MJ | continuous or shift readings; aggregate monthly | same period as output | component-fabrication equipment and allocated services | per 1 kg reference flow | meter calibration; utility invoice reconciliation; allocation worksheet |
+| `cp_component_scrap` | `component_fabrication` | ferrous and aluminium scrap | weigh ticket, scrap-bin, and stock records | material identity; contamination state; mass; destination; opening stock; closing stock; date | calibrated scale and destination documentation. outgoing mass + closing stock - opening stock, separated by metal and treatment route, divided by packed output kg | kg | each shipment or bin clearance; aggregate monthly | same period as output | all component-fabrication scrap points | per 1 kg reference flow | weigh ticket; scale calibration; recycler receipt; mass-balance reconciliation |
+| `cp_electromagnetic_materials` | `electromagnetic_assembly` | magnets, magnet wire, PET film, and epoxy resin | issue, return, formulation, batch, and bill-of-material records | product code; chemistry or grade; mass issued; mass returned; recovered reusable material; rejected amount; batch; route | calibrated weighing and production issue reconciliation. net consumed mass = issued - verified return - recovered reusable material; keep route-specific totals; divide by packed output kg | kg | per batch or material issue; aggregate monthly | same period as output | winding, insulation, rotor/stator assembly, and impregnation areas | per 1 kg reference flow | scale calibration; batch traveller; formulation record; stock reconciliation |
+| `cp_electromagnetic_energy` | `electromagnetic_assembly` | electricity and natural gas | electricity and gas meter records | meter id; readings; electricity multiplier; gas volume; gas reference temperature and pressure; process assignment; reporting dates | calibrated meter or documented facility allocation. sum verified increments by carrier and route; convert electricity to MJ; retain gas in m3 at declared reference conditions; divide each by packed output kg | kWh and m3 | continuous or shift readings; aggregate monthly | same period as output | electromagnetic assembly and curing equipment plus allocated services | per 1 kg reference flow | meter calibration; invoice reconciliation; route and oven log; allocation worksheet |
+| `cp_electromagnetic_scrap_emissions` | `electromagnetic_assembly` | copper scrap and direct curing carbon dioxide | scrap weigh records, stack measurements, and fuel-carbon calculation records | copper scrap mass; destination; stack CO2 mass; metered gas; carbon factor; oxidation factor; calculation version; reporting dates | calibrated scale; direct stack measurement where available; otherwise documented calculation from metered fuel. calculate copper scrap by stock balance; use measured direct CO2 or metered fuel multiplied by documented site factor; exclude upstream emissions; divide by packed output kg | kg | each scrap shipment and each emissions reporting interval; aggregate monthly | same period as output | winding and on-site curing operations only | per 1 kg reference flow | weigh tickets; analyser calibration; gas meter record; factor provenance; calculation audit trail |
+| `cp_final_components_packaging` | `final_assembly_testing_packing` | bearings, carbon brushes, and corrugated boxes | component issue, return, bill-of-material, and packaging records | product code; component type; brush route; mass issued; mass returned; rejects; packed unit count; packaging mass | calibrated weighing and traceable material issues. net consumed mass by atomic component = issued - verified return; divide by packed output kg and retain technology applicability | kg | per batch or issue; aggregate monthly | same period as output | final assembly and packing areas | per 1 kg reference flow | bill of materials; route traveller; scale calibration; packaging specification |
+| `cp_final_energy` | `final_assembly_testing_packing` | final assembly and test electricity | utility meter, test-rig, and equipment runtime records | meter readings; test-rig energy; runtime; product family; rejected test; reporting dates | calibrated submeter or documented causal allocation. sum direct readings and causally allocated shared load; include failed tests; convert to MJ; divide by packed output kg | kWh, converted to MJ | per test where available and monthly meter reconciliation | same period as output | final assembly, finishing, test, and packing equipment plus allocated services | per 1 kg reference flow | meter calibration; test log; invoice reconciliation; allocation worksheet |
 | `cp_finished_output` | `final_assembly_testing_packing` | packed finished reference product | final inspection, release, packing, and dispatch records | product id; branch; rating; technology; net product mass; packaging mass; accepted quantity; reject quantity; release date | calibrated weighing linked to release inspection | kg | each released batch; aggregate monthly | same period as all inputs | all conforming product released from the reporting factory | packed output mass = accepted net product mass + included dispatch packaging mass; normalize the package to exactly 1 kg | scale calibration; signed inspection record; nameplate record; packing specification; dispatch record |
 
 ### Calculation Rules

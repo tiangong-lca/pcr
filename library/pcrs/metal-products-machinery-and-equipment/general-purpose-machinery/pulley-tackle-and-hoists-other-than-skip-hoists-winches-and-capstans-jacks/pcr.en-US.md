@@ -35,11 +35,11 @@ Skip hoists; lifts, escalators, and moving walkways; cranes; conveyors; standalo
 | How much | One declared product unit operating at its stated maximum working load and configuration |
 | How well | Meet the declared functional specification and applicable factory acceptance criteria, including required static and dynamic testing |
 | How long or cycle | The declared design service life or rated operating-cycle life for the specified duty class and environment |
-| reference_flow_link | The measured mass of the one complete factory-tested product, including fluids and factory-gate packaging, required to provide the functional unit |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | Measured mass of one complete factory-tested product in its declared factory-gate packaging state |
+| Reference amount | M |
 | Reference product flow | Pulley tackle and hoists other than skip hoists, winches and capstans, jacks `7984041f-134f-4b73-89b9-30d9be48684f` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -47,6 +47,10 @@ Skip hoists; lifts, escalators, and moving walkways; cranes; conveyors; standalo
 | Required qualifiers | product subtype; manual/electric/hydraulic/pneumatic/engine drive; maximum working load and configuration; lifting height or rope/chain travel where applicable; duty class; design service life or rated cycles; product mass; included motor, controls, rope, chain, hook, hydraulic fluid and accessories; static/dynamic factory-test status; packaging state; production site; market geography; reference year |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — The measured mass of the one complete factory-tested product, including fluids and factory-gate packaging, required to provide the functional unit
+
+Quantity basis — Measured mass of one complete factory-tested product in its declared factory-gate packaging state
 
 ## 4. Measurement and Unit Rules
 
@@ -57,6 +61,7 @@ When constructing a foreground data package, the items listed in `Required quali
 | `gas_volume_conditions` | natural gas and industrial oxygen | Volume `93a60a56-a3c8-22da-a746-0800200c9a66` | m3 | Record the metered or invoiced volume and its reference temperature, pressure, and dry/wet basis; do not combine different gases. |
 | `liquid_mass_conversion` | process water, cleaning wastewater, lubricating oil, hydraulic fluid and diesel fuel | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` | kg | Prefer direct mass records; if volume is converted to mass, retain measured or supplier-specific density and its reference conditions. |
 | `allocation_meter_basis` | shared foreground meters and batch records | Quantity appropriate to the atomic flow | declared row unit | Allocate only after documented subdivision is impracticable and retain the physical driver, denominator, production period, and reconciliation to the site total. |
+| `accepted_unit_mass` | reference product | Mass | kg | M = accepted net mass of one complete unit of the same configuration in kg; collect using cp_accepted_unit_mass. |
 
 ## 5. System Boundary
 
@@ -106,7 +111,7 @@ Record carbon steel that crosses the site boundary and is consumed in frames, dr
 - Amount rule: measured consumed mass from product-specific bill of materials, receipts, issues, returns, and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -121,7 +126,7 @@ Record cast iron only when it is received and consumed in housings, jack bodies,
 - Amount rule: measured consumed mass from product-specific bill of materials, receipts, issues, returns, and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -136,7 +141,7 @@ Record primary aluminium-alloy sheet only for variants that consume this receive
 - Amount rule: measured consumed mass from product-specific bill of materials, receipts, issues, returns, and inventory change
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -151,7 +156,7 @@ Record electricity used by cutting, forming, machining, grinding, local extracti
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -166,7 +171,7 @@ Record process water supplied to wet machining, aqueous part washing, or directl
 - Amount rule: measured makeup-water mass or metered volume converted using recorded density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -181,7 +186,7 @@ Record lubricating oil added to and consumed by product-attributable machining a
 - Amount rule: purchased or issued oil less traceable returns and closing inventory, allocated to the reference product using machine time or measured throughput
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_inputs`
@@ -206,7 +211,7 @@ Record segregated carbon-steel offcuts, chips, turnings, and rejected steel comp
 - Amount rule: measured mass at the point of transfer, reconciled to internal scrap bins and product-specific fabrication records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_outputs`
@@ -221,7 +226,7 @@ Record aluminium-alloy offcuts, chips, and rejected aluminium parts separately f
 - Amount rule: measured mass at the point of transfer, reconciled to internal scrap bins and product-specific fabrication records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_outputs`
@@ -236,7 +241,7 @@ Record used lubricating oil removed from machining systems and transferred for t
 - Amount rule: measured transferred mass from waste manifests, tank change, or container weighing
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_fabrication_outputs`
@@ -253,7 +258,7 @@ Record uncaptured particulate matter released to air from cutting, grinding, mac
 - Amount rule: site measurement or calculation from product-specific activity, a documented emission factor, capture efficiency, and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_fabrication_outputs`
@@ -274,7 +279,7 @@ Record electricity used by welding equipment, positioners, fume extraction, and 
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_joining_inputs`
@@ -289,7 +294,7 @@ Record flux-cored wire consumed when that welding route is used; create separate
 - Amount rule: issued wire less traceable returns and reusable remnants, allocated to the reference product from job or batch records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_inputs`
@@ -304,7 +309,7 @@ Record industrial oxygen only when consumed by oxygen-assisted cutting or joinin
 - Amount rule: metered or cylinder-accounted oxygen volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_joining_inputs`
@@ -331,7 +336,7 @@ Record uncaptured welding and thermal-cutting particulate matter released to air
 - Amount rule: site measurement or calculation from joining activity, documented emission factor, capture efficiency, and operating time
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_joining_outputs`
@@ -352,7 +357,7 @@ Record electricity used by cleaning, pumping, ventilation, paint application, cu
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_inputs`
@@ -367,7 +372,7 @@ Record gaseous natural gas only when burned for oven curing, bath heating, or ot
 - Amount rule: metered or invoice-reconciled gas volume at documented reference conditions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_inputs`
@@ -382,7 +387,7 @@ Record process water crossing the site boundary for cleaning, rinsing, bath make
 - Amount rule: measured makeup-water mass or metered volume converted using recorded density
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_inputs`
@@ -397,7 +402,7 @@ Record sodium hydroxide only when it is consumed in alkaline cleaning or bath ma
 - Amount rule: purchased or issued solution mass multiplied by recorded sodium-hydroxide mass fraction, less traceable returns
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_inputs`
@@ -412,7 +417,7 @@ Record oil-based paint only for the solvent-borne painting route; create separat
 - Amount rule: paint issued to the job less documented returns, including material retained in the final coating and material becoming waste or direct emissions
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_inputs`
@@ -437,7 +442,7 @@ Record discarded oil-based paint, overspray residue, and unusable mixed paint tr
 - Amount rule: measured transferred mass from container weights and waste manifests
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -452,7 +457,7 @@ Record cleaning and rinse wastewater leaving the foreground process for on-site 
 - Amount rule: measured wastewater mass or metered volume converted using recorded density, net only of documented internal recirculation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_coating_outputs`
@@ -469,7 +474,7 @@ Record only direct fossil carbon dioxide released by on-site combustion of coati
 - Amount rule: calculated from collected natural-gas volume, supplier or jurisdictional carbon content, and documented oxidation factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_outputs`
@@ -484,7 +489,7 @@ Record direct non-methane volatile organic compounds released from paint storage
 - Amount rule: measured release or solvent mass balance using product VOC content, applied mass, transfer efficiency, captured waste, and abatement efficiency
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_coating_outputs`
@@ -505,7 +510,7 @@ Record a complete electric motor only for powered variants that receive it acros
 - Amount rule: measured or bill-of-material mass of the complete purchased motor incorporated into the reference product
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_inputs`
@@ -520,7 +525,7 @@ Record electricity used by assembly tools, fluid-fill systems, controls commissi
 - Amount rule: metered or physically allocated electricity in kWh multiplied by 3.6 MJ/kWh
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_test_inputs`
@@ -535,7 +540,7 @@ Record hydraulic fluid incorporated in the shipped product or consumed during fa
 - Amount rule: measured fill plus test consumption less traceable recovered reuse and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_inputs`
@@ -550,7 +555,7 @@ Record diesel fuel only when an engine-driven product or test rig burns diesel d
 - Amount rule: measured issued fuel less traceable returns, reconciled to test duration and equipment records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_test_inputs`
@@ -577,7 +582,7 @@ Record only direct fossil carbon dioxide released by on-site diesel combustion d
 - Amount rule: calculated from collected diesel mass, supplier or jurisdictional carbon content, and documented oxidation factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_assembly_test_outputs`
@@ -598,7 +603,7 @@ Record corrugated board boxes incorporated in the delivered packaging; disclose 
 - Amount rule: measured packaging mass or product-specific packaging specification reconciled to issues and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -613,7 +618,7 @@ Record a EURO wooden pallet only when this standardized pallet crosses the facto
 - Amount rule: measured pallet mass multiplied by the documented fraction assigned to the reference product shipment
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_release`
@@ -628,7 +633,7 @@ Record polyethylene stretch, shrink, or protective film only when it is incorpor
 - Amount rule: measured film mass or product-specific packaging specification reconciled to issues and returns
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -646,12 +651,14 @@ Record polyethylene stretch, shrink, or protective film only when it is incorpor
 
 Record the complete factory-tested product in its declared packaging state. The output mass includes incorporated fluids and delivered packaging and shall reconcile with the Reference Flow table.
 
+Output measurement — measured mass of one complete product in its declared factory-gate packaging state.
+
 - Selected flow: Pulley tackle and hoists other than skip hoists, winches and capstans, jacks `7984041f-134f-4b73-89b9-30d9be48684f`
 - Flow property / unit: Mass / kg
-- Amount rule: measured mass of one complete product in its declared factory-gate packaging state
+- Amount rule: M kg
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: one complete packaged reference product
+- Normalization basis: per reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging_release`
@@ -676,15 +683,16 @@ Record the complete factory-tested product in its declared packaging state. The 
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_fabrication_inputs` | `component_fabrication` | received materials, electricity, water and lubricant | bills of materials, purchase/issue/return records, meters | product id; material/flow id; grade/state; gross/return mass; meter start/end; kWh or m3; density; batch; timestamp | reconcile job records to procurement, stock change and submeters | kg, kWh, m3 | each job or meter interval | representative continuous 12 months or complete low-volume campaign | all reporting-site fabrication cells and attributable auxiliaries | sum by atomic flow and product family; convert units; allocate only residual shared totals by documented physical driver | calibrated meter/weigh scale records, signed inventory reconciliation, supplier specifications |
-| `cp_fabrication_outputs` | `component_fabrication` | segregated scrap, used oil and particulate emission | weigh tickets, waste manifests, monitoring and operating records | waste id; material; mass; destination; activity; emission factor; capture efficiency; operating time; timestamp | reconcile segregated transfers and emission calculations to process activity | kg | each transfer and reporting interval | same period as fabrication inputs | all reporting-site fabrication cells and controls | sum by atomic flow; subtract only documented internal reuse that never crosses the boundary | waste manifests, calibration, laboratory/permit reports, calculation workbook |
-| `cp_joining_inputs` | `joining` | electricity, welding wire and oxygen | work orders, issue/return records, meters and cylinder logs | product id; wire id/mass; oxygen volume; reference conditions; kWh; joint/process; timestamp | reconcile job consumption and meters to joining work orders | kg, m3, kWh | each job or batch | same production period as reference product | all reporting-site joining cells and extraction | sum by atomic flow; convert electricity to MJ; allocate residual shared totals by arc time or documented work time | issue records, gas certificates, calibrated meters, work-order traceability |
-| `cp_joining_outputs` | `joining` | direct particulate emission | monitoring, fume-control and joining activity records | joining process; consumable mass; operating time; emission factor; capture/abatement efficiency; measured concentration/flow; timestamp | direct measurement or transparent activity-factor calculation | kg | each monitoring interval or homogeneous process batch | same production period as joining inputs | all reporting-site joining release points | calculate uncaptured emitted mass and normalize to reference product | permit/stack-test evidence, control-maintenance records, calculation workbook |
-| `cp_coating_inputs` | `surface_treatment` | electricity, natural gas, water, sodium hydroxide and oil-based paint | meters, batch sheets, purchase/issue/return and bath records | product id; coated area; kWh; gas m3 and conditions; water; chemical solution mass/concentration; paint mass/VOC content; timestamp | reconcile line records to utility meters, inventories and bath makeup | kg, m3, kWh | each coating batch and meter interval | representative continuous 12 months or complete coating campaign | all reporting-site cleaning, painting, curing and attributable controls | sum by atomic flow; convert electricity and solution concentration; allocate residual shared totals by coated area or line time | calibrated meters, supplier SDS/specifications, bath analyses, inventory reconciliation |
-| `cp_coating_outputs` | `surface_treatment` | waste paint, cleaning wastewater, fossil CO2 and NMVOC | waste manifests, effluent meters, fuel records, coating/abatement records | waste mass; wastewater mass/volume/density; gas volume/carbon content/oxidation; paint VOC content; transfer and destruction efficiency; timestamp | weigh/meter outputs and calculate direct emissions from collected activity | kg | each transfer, batch or reporting interval | same period as coating inputs | all reporting-site coating waste and release points | sum by atomic flow; preserve treatment destination; avoid upstream emission double counting | manifests, laboratory results, calibrated meters, supplier factors, permit/abatement evidence |
-| `cp_assembly_test_inputs` | `final_assembly_testing` | motor, electricity, hydraulic fluid and diesel | bill of materials, fill sheets, test logs, meters, fuel issue records | product serial; component mass; kWh; fluid/fuel mass; test type; maximum working load; test duration; timestamp | trace each serial or homogeneous batch through assembly and test | kg, kWh | each product or homogeneous test batch | complete reporting production period | all assembly stations and factory test benches | sum direct records; convert electricity to MJ; allocate test-bench residuals by test time | serial traceability, calibrated load/test equipment, signed test report, meter and issue records |
-| `cp_assembly_test_outputs` | `final_assembly_testing` | fossil CO2 from diesel testing | fuel and test records | diesel mass; carbon content; oxidation factor; product serial; test duration; timestamp | calculate direct CO2 from collected fuel and documented factors | kg | each test batch | same period as assembly/test inputs | reporting-site diesel test equipment | sum direct emitted mass and normalize to reference product | fuel specification, test log, calculation workbook |
-| `cp_packaging_release` | `packaging` | packaging inputs and reference-product output | packaging specification, issue/return records and final weighing | product serial; packaging component id; mass; count; pallet allocation/reuse; complete product mass; timestamp | reconcile packaging issues to each released product and final scale reading | kg | each shipment configuration | complete reporting production period | packaging and release area at reporting site | sum each atomic packaging material and reconcile packaged product output to final weight | approved packaging specification, calibrated scale, shipment and serial records |
+| `cp_fabrication_inputs` | `component_fabrication` | received materials, electricity, water and lubricant | bills of materials, purchase/issue/return records, meters | product id; material/flow id; grade/state; gross/return mass; meter start/end; kWh or m3; density; batch; timestamp | reconcile job records to procurement, stock change and submeters. sum by atomic flow and product family; convert units; allocate only residual shared totals by documented physical driver | kg, kWh, m3 | each job or meter interval | representative continuous 12 months or complete low-volume campaign | all reporting-site fabrication cells and attributable auxiliaries | per reference flow | calibrated meter/weigh scale records, signed inventory reconciliation, supplier specifications |
+| `cp_fabrication_outputs` | `component_fabrication` | segregated scrap, used oil and particulate emission | weigh tickets, waste manifests, monitoring and operating records | waste id; material; mass; destination; activity; emission factor; capture efficiency; operating time; timestamp | reconcile segregated transfers and emission calculations to process activity. sum by atomic flow; subtract only documented internal reuse that never crosses the boundary | kg | each transfer and reporting interval | same period as fabrication inputs | all reporting-site fabrication cells and controls | per reference flow | waste manifests, calibration, laboratory/permit reports, calculation workbook |
+| `cp_joining_inputs` | `joining` | electricity, welding wire and oxygen | work orders, issue/return records, meters and cylinder logs | product id; wire id/mass; oxygen volume; reference conditions; kWh; joint/process; timestamp | reconcile job consumption and meters to joining work orders. sum by atomic flow; convert electricity to MJ; allocate residual shared totals by arc time or documented work time | kg, m3, kWh | each job or batch | same production period as reference product | all reporting-site joining cells and extraction | per reference flow | issue records, gas certificates, calibrated meters, work-order traceability |
+| `cp_joining_outputs` | `joining` | direct particulate emission | monitoring, fume-control and joining activity records | joining process; consumable mass; operating time; emission factor; capture/abatement efficiency; measured concentration/flow; timestamp | direct measurement or transparent activity-factor calculation. calculate uncaptured emitted mass and normalize to reference product | kg | each monitoring interval or homogeneous process batch | same production period as joining inputs | all reporting-site joining release points | per reference flow | permit/stack-test evidence, control-maintenance records, calculation workbook |
+| `cp_coating_inputs` | `surface_treatment` | electricity, natural gas, water, sodium hydroxide and oil-based paint | meters, batch sheets, purchase/issue/return and bath records | product id; coated area; kWh; gas m3 and conditions; water; chemical solution mass/concentration; paint mass/VOC content; timestamp | reconcile line records to utility meters, inventories and bath makeup. sum by atomic flow; convert electricity and solution concentration; allocate residual shared totals by coated area or line time | kg, m3, kWh | each coating batch and meter interval | representative continuous 12 months or complete coating campaign | all reporting-site cleaning, painting, curing and attributable controls | per reference flow | calibrated meters, supplier SDS/specifications, bath analyses, inventory reconciliation |
+| `cp_coating_outputs` | `surface_treatment` | waste paint, cleaning wastewater, fossil CO2 and NMVOC | waste manifests, effluent meters, fuel records, coating/abatement records | waste mass; wastewater mass/volume/density; gas volume/carbon content/oxidation; paint VOC content; transfer and destruction efficiency; timestamp | weigh/meter outputs and calculate direct emissions from collected activity. sum by atomic flow; preserve treatment destination; avoid upstream emission double counting | kg | each transfer, batch or reporting interval | same period as coating inputs | all reporting-site coating waste and release points | per reference flow | manifests, laboratory results, calibrated meters, supplier factors, permit/abatement evidence |
+| `cp_assembly_test_inputs` | `final_assembly_testing` | motor, electricity, hydraulic fluid and diesel | bill of materials, fill sheets, test logs, meters, fuel issue records | product serial; component mass; kWh; fluid/fuel mass; test type; maximum working load; test duration; timestamp | trace each serial or homogeneous batch through assembly and test. sum direct records; convert electricity to MJ; allocate test-bench residuals by test time | kg, kWh | each product or homogeneous test batch | complete reporting production period | all assembly stations and factory test benches | per reference flow | serial traceability, calibrated load/test equipment, signed test report, meter and issue records |
+| `cp_assembly_test_outputs` | `final_assembly_testing` | fossil CO2 from diesel testing | fuel and test records | diesel mass; carbon content; oxidation factor; product serial; test duration; timestamp | calculate direct CO2 from collected fuel and documented factors. sum direct emitted mass and normalize to reference product | kg | each test batch | same period as assembly/test inputs | reporting-site diesel test equipment | per reference flow | fuel specification, test log, calculation workbook |
+| `cp_packaging_release` | `packaging` | packaging inputs and reference-product output | packaging specification, issue/return records and final weighing | product serial; packaging component id; mass; count; pallet allocation/reuse; complete product mass; timestamp | reconcile packaging issues to each released product and final scale reading. sum each atomic packaging material and reconcile packaged product output to final weight | kg | each shipment configuration | complete reporting production period | packaging and release area at reporting site | per reference flow | approved packaging specification, calibrated scale, shipment and serial records |
+| `cp_accepted_unit_mass` | `packaging` | accepted net reference mass | configuration-specific acceptance records | configuration; accepted net mass; lot; accepted count; mass determination method; supporting record | Use traceable acceptance records for the accepted unit of the same configuration | kg | each acceptance lot by configuration | same period as product release | acceptance site of the declared unit | accepted net mass per unit | Verify the accepted mass against weighing records or traceable component and included packaging masses. Apply the inclusions and exclusions in Section 4. |
 
 ### Calculation Rules
 
@@ -696,6 +704,7 @@ Record the complete factory-tested product in its declared packaging state. The 
 | `calc_fossil_co2` | coating natural gas and diesel test combustion | fossil_CO2_mass = collected_fuel_amount × documented_fossil_carbon_content × oxidation_fraction × 44/12, with unit conversions shown | fuel amount; carbon content; oxidation fraction | kg fossil CO2 per reference product | `eu-commission-pef-method-2021` |
 | `calc_nmvoc` | oil-based painting | emitted_NMVOC = applied_paint_mass × VOC_mass_fraction - captured_liquid_VOC - destroyed_VOC, bounded by documented mass balance | paint mass; VOC content; captured waste; destruction efficiency | kg NMVOC to air per reference product | `us-epa-fabricated-metal-products-1995` |
 | `calc_shared_process_allocation` | residual shared records | product_amount = reconciled_process_total × product_physical_driver / sum_physical_drivers | reconciled total; product and total driver values | atomic flow amount per reference product | `eu-commission-pef-method-2021` |
+| `calc_accepted_unit` | Declared functional unit | M covers one accepted unit in the declared supply state. Include only packaging defined as part of that unit and exclude any additional shipping tare. Divide the attributable period total by the accepted count of that configuration. For a rate per kg of this same finished product, multiply by M instead. Do not scale an amount already reported for the accepted unit. | accepted count; accepted net mass; attributable exchanges | exchange per functional unit |  |
 
 ### Data Quality Requirements
 

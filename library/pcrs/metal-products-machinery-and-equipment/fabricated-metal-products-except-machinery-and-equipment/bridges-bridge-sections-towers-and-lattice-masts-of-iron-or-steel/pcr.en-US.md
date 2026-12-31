@@ -37,11 +37,11 @@ The CPC title establishes classification identity, while this semantic boundary 
 | How much | 1,000 kg net mass of released product at the factory gate |
 | How well | Conforming to the declared drawings, steel grades, dimensional tolerances, joint and weld requirements, inspection status, and corrosion-protection specification |
 | How long or cycle | One released fabrication lot at the factory gate; no service-life claim is included because the covered output is an intermediate structural product |
-| reference_flow_link | 1,000 kg of the declared covered product, normalized from lot-specific released net mass |
+| reference_flow_link | `out_reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1,000 kg net released product mass |
+| Reference amount | 1000 |
 | Reference product flow | Bridges, bridge sections, towers and lattice masts, of iron or steel `4a0df357-537a-4fce-aa35-87678778a6e4` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,10 @@ The CPC title establishes classification identity, while this semantic boundary 
 | Required qualifiers | product subtype; complete product or section scope; drawing and revision; steel grade and applicable material specification; net product mass method; fabrication and joining route; weld process and consumable classification; corrosion-protection state and coating system; permanent fastener inclusion; factory-gate release condition; manufacturing geography; reporting period; supplier and recycled-content disclosure where available |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — 1,000 kg of the declared covered product, normalized from lot-specific released net mass
+
+Quantity basis — 1,000 kg net released product mass
 
 ## 4. Measurement and Unit Rules
 
@@ -99,12 +103,14 @@ When constructing a foreground data package, the items listed in `Required quali
 
 Medium plate entering cutting, forming, machining or assembly is recorded from lot-specific purchasing and material-issue records. Steel grade, dimensions, coating state and supplier route must be declared.
 
+Source basis — per 1,000 kg net released product mass.
+
 - Selected flow: Medium Plate `53818733-c47c-4e11-a23d-af2720338592`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured issued mass less documented unused material returned to stock for the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net released product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -114,12 +120,14 @@ Medium plate entering cutting, forming, machining or assembly is recorded from l
 
 Hot-rolled large sections entering cutting, drilling, forming or assembly are recorded separately from plate. The actual section geometry, grade and supplier route are required qualifiers.
 
+Source basis — per 1,000 kg net released product mass.
+
 - Selected flow: Hot-rolled large section `cbeefeb8-2dfc-48f5-b643-f35aed0d52a1`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured issued mass less documented unused sections returned to stock for the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net released product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -129,12 +137,14 @@ Hot-rolled large sections entering cutting, drilling, forming or assembly are re
 
 Flux-cored wire is recorded only for lots using flux-cored arc welding. Other electrode, wire, flux and shielding-gas products used by the declared welding procedure must be added as separate atomic exchanges.
 
+Source basis — per 1,000 kg net released product mass for lots using flux-cored arc welding; otherwise not applicable.
+
 - Selected flow: Flux Cored Wire `1b74a576-06e0-4764-97ce-11a73f8a4752`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: issued mass minus sealed unused wire returned to controlled stock for the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass for lots using flux-cored arc welding; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -144,12 +154,14 @@ Flux-cored wire is recorded only for lots using flux-cored arc welding. Other el
 
 Industrial oxygen is recorded only when supplied across the foreground boundary for oxy-fuel cutting, heating or another declared fabrication operation. Oxygen used by absent routes is not averaged into the lot.
 
+Source basis — per 1,000 kg net released product mass for oxygen-using operations; otherwise not applicable.
+
 - Selected flow: Industrial oxygen `bd4b0f96-2090-4806-a648-335ab20ff401`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: supplier-corrected or metered volume at declared reference conditions attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass for oxygen-using operations; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_fuel_records`
@@ -159,12 +171,14 @@ Industrial oxygen is recorded only when supplied across the foreground boundary 
 
 Gaseous natural gas is recorded only for direct-fired heating, thermal cutting, curing or other declared factory use. Composition, reference conditions and biogenic blending must be disclosed.
 
+Source basis — per 1,000 kg net released product mass when natural gas is used; otherwise not applicable.
+
 - Selected flow: natural gas in the gaseous state `4f19ca0e-7b3b-11dd-ad8b-0800200c9a66`
 - Flow property / unit: Volume `93a60a56-a3c8-22da-a746-0800200c9a66` / m3; unit group `93a60a57-a3c8-12da-a746-0800200c9a66`
 - Amount rule: corrected metered or invoiced volume allocated to the lot under the declared allocation rule
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net released product mass when natural gas is used; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_fuel_records`
@@ -174,12 +188,14 @@ Gaseous natural gas is recorded only for direct-fired heating, thermal cutting, 
 
 Purchased electrical energy used for cutting, machining, welding, ventilation, compressed air, coating, internal handling and inspection is recorded from meters or an auditable allocation from facility meters.
 
+Source basis — per 1,000 kg net released product mass.
+
 - Selected flow: Electricity `67b723a9-6f63-4802-adca-b52ce7967d47`
 - Flow property / unit: Net calorific value `93a60a56-a3c8-11da-a746-0800200c9a66` / MJ; unit group `93a60a57-a3c8-11da-a746-0800200c9a66`
 - Amount rule: metered purchased electricity attributable to the declared lot, converted to MJ with an auditable exact unit conversion
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net released product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_fuel_records`
@@ -189,12 +205,14 @@ Purchased electrical energy used for cutting, machining, welding, ventilation, c
 
 Diesel consumed by owned mobile equipment, generators or direct-fired equipment inside the foreground boundary is recorded separately. Contractor fuel is included only when that contracted activity is inside the product boundary and is not already represented by a supplier dataset.
 
+Source basis — per 1,000 kg net released product mass when diesel is used; otherwise not applicable.
+
 - Selected flow: Diesel fuel `9d258d75-6792-4f1c-9856-81602ed8f816`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured or inventory-reconciled consumed mass attributable to the lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net released product mass when diesel is used; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_fuel_records`
@@ -204,12 +222,14 @@ Diesel consumed by owned mobile equipment, generators or direct-fired equipment 
 
 Process water is recorded only when used for wet cleaning, rinsing, water-based surface preparation or another declared factory operation. Cooling water in a closed loop or a distinct supplied water grade must be represented separately.
 
+Source basis — per 1,000 kg net released product mass for water-using operations; otherwise not applicable.
+
 - Selected flow: Process Water `94a04f7e-2d5c-41f0-b182-d54a3b373a02`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: metered or batch-recorded consumed mass attributable to the declared lot
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass for water-using operations; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_utility_and_fuel_records`
@@ -219,12 +239,14 @@ Process water is recorded only when used for wet cleaning, rinsing, water-based 
 
 Sodium hydroxide is recorded only when the declared surface-treatment route uses it. Delivered solution mass and concentration are recorded without treating pure NaOH mass and solution mass as interchangeable.
 
+Source basis — per 1,000 kg net released product mass for alkaline-cleaning operations; otherwise not applicable.
+
 - Selected flow: Sodium hydroxide `e0abcced-0611-4c24-9290-5a2c5a0c4169`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: delivered product mass consumed by the declared lot, with solution concentration and unused return documented
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass for alkaline-cleaning operations; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -234,12 +256,14 @@ Sodium hydroxide is recorded only when the declared surface-treatment route uses
 
 Special High Grade zinc metal is recorded only when that grade is added to a hot-dip galvanizing bath for the declared product. Other zinc grades, zinc-aluminium wires and bath-alloy additions are separate atomic exchanges.
 
+Source basis — per 1,000 kg net released hot-dip galvanized product mass; otherwise not applicable.
+
 - Selected flow: Special High Grade zinc metal `2d8ff1bd-e128-4c74-a99d-b8734c99bbd2`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: bath make-up mass attributable to the declared lot using documented bath inventory reconciliation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released hot-dip galvanized product mass; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -249,12 +273,14 @@ Special High Grade zinc metal is recorded only when that grade is added to a hot
 
 The wet, mixed two-component zinc-rich epoxy primer crossing the factory boundary is recorded only for the declared paint system. Its Tiangong flow UUID remains unresolved because the audited candidates did not verify the required formulation.
 
+Source basis — per 1,000 kg net released product mass for lots using this primer; otherwise not applicable.
+
 - Selected flow: Two-component zinc-rich epoxy primer
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: mixed wet product mass applied plus documented spray and mixing loss attributable to the lot, net of separately measured recoverable return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1,000 kg net released product mass for lots using this primer; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_material_and_consumable_records`
@@ -276,12 +302,14 @@ No elementary input is prescribed by this common pattern. Add any measured eleme
 
 The released output is the measured or calculated net mass of the covered factory-fabricated product that passed the declared acceptance and inspection requirements.
 
+Output measurement — 1,000 kg after normalization from lot-specific released net product mass. Source basis — 1,000 kg net released product mass.
+
 - Selected flow: Bridges, bridge sections, towers and lattice masts, of iron or steel `4a0df357-537a-4fce-aa35-87678778a6e4`
-- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
-- Amount rule: 1,000 kg after normalization from lot-specific released net product mass
+- Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66`; unit group `93a60a57-a4c8-11da-a746-0800200c9a66` / kg
+- Amount rule: 1000 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: 1,000 kg net released product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_product_release_records`
@@ -293,12 +321,14 @@ The released output is the measured or calculated net mass of the covered factor
 
 Steel offcuts, turnings and rejected steel pieces leaving the fabrication process as post-industrial scrap are measured separately from reusable material returned to stock and from non-ferrous or coated hazardous waste.
 
+Source basis — per 1,000 kg net released product mass.
+
 - Selected flow: Post-industrial steel scrap `c143745d-be4f-4d8f-b403-2dcbfe685349`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: measured mass leaving the foreground boundary as post-industrial steel scrap, net of internal reuse
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1,000 kg net released product mass
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_scrap_and_waste_records`
@@ -310,12 +340,14 @@ Steel offcuts, turnings and rejected steel pieces leaving the fabrication proces
 
 Direct fossil carbon dioxide from natural gas burned inside the foreground boundary is calculated or measured separately from upstream gas-supply emissions. It is absent when no natural gas is combusted on site.
 
+Source basis — per 1,000 kg net released product mass when natural gas is combusted; otherwise not applicable.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: direct monitored mass or measured natural-gas quantity multiplied by a documented composition- and geography-appropriate fossil CO2 factor; keep upstream emissions excluded
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass when natural gas is combusted; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_records`
@@ -325,12 +357,14 @@ Direct fossil carbon dioxide from natural gas burned inside the foreground bound
 
 Direct fossil carbon dioxide from diesel burned inside the foreground boundary is calculated or measured separately from upstream diesel-supply emissions and from any declared biogenic fraction.
 
+Source basis — per 1,000 kg net released product mass when diesel is combusted; otherwise not applicable.
+
 - Selected flow: carbon dioxide (fossil) `08a91e70-3ddc-11dd-923d-0050c2490048`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg; unit group `93a60a57-a4c8-11da-a746-0800200c9a66`
 - Amount rule: direct monitored mass or measured diesel quantity multiplied by a documented grade-, composition- and geography-appropriate fossil CO2 factor; keep upstream emissions excluded
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1,000 kg net released product mass when diesel is combusted; otherwise not applicable
+- Normalization basis: per 1000 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_combustion_records`
@@ -347,15 +381,17 @@ Direct fossil carbon dioxide from diesel burned inside the foreground boundary i
 
 ## 8. Foreground Data Collection, Calculation, and Quality Rules
 
+For 1000 kg, use the attributable total divided by the corresponding qualifying output in kg, multiplied by 1000. Do not rescale an exchange already on this basis.
+
 ### Data Collection Protocols
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_material_and_consumable_records` | `integrated_structural_fabrication` | `in_medium_plate`; `in_hot_rolled_large_section`; `in_flux_cored_wire`; `in_sodium_hydroxide`; `in_shg_zinc_metal`; `in_zinc_rich_epoxy_primer` | Purchase receipt, material certificate, stock issue/return, batch mix and bath inventory record | product identity; supplier; lot; grade/formulation; gross issued quantity; unused return; concentration or solids; unit; date; linked product lot | Reconcile traceable receipt and issue records to the fabrication lot; use calibrated weighing where available and retain conversions | kg | Per receipt and issue; reconcile per lot and reporting period | Complete production period represented by the dataset | All included lines and storage/issue points at the reporting factory, plus in-scope outsourced records | Sum consumed quantity by atomic product identity, subtract only documented reusable return, then normalize by released net product mass | Purchase records; material certificates; stock ledger; scale calibration; batch sheet; bath reconciliation; lot traceability |
-| `cp_utility_and_fuel_records` | `integrated_structural_fabrication` | `in_industrial_oxygen`; `in_natural_gas`; `in_electricity`; `in_diesel_fuel`; `in_process_water` | Calibrated submeter, supplier invoice, tank/stock reconciliation or equipment log | meter start/end; corrected quantity; unit; reference conditions; fuel grade; meter location; operating hours; allocation driver; lot; date | Prefer lot or process submeters; otherwise reconcile facility totals and allocate using the documented causal driver | m3, MJ or kg as specified by the row | Continuous or per delivery, aggregated at least monthly and reconciled to the lot | Same period as released product, with opening/closing inventory where relevant | All in-scope meters, tanks and equipment; exclude quantities already included in outsourced datasets | Subtract exports and out-of-boundary uses, allocate only the remaining in-scope quantity, convert units audibly, then normalize | Meter calibration; invoices; tank dip or stock balance; equipment log; allocation worksheet; reference-condition record |
+| `cp_material_and_consumable_records` | `integrated_structural_fabrication` | `in_medium_plate`; `in_hot_rolled_large_section`; `in_flux_cored_wire`; `in_sodium_hydroxide`; `in_shg_zinc_metal`; `in_zinc_rich_epoxy_primer` | Purchase receipt, material certificate, stock issue/return, batch mix and bath inventory record | product identity; supplier; lot; grade/formulation; gross issued quantity; unused return; concentration or solids; unit; date; linked product lot | Reconcile traceable receipt and issue records to the fabrication lot; use calibrated weighing where available and retain conversions. Sum consumed quantity by atomic product identity, subtract only documented reusable return, then normalize by released net product mass | kg | Per receipt and issue; reconcile per lot and reporting period | Complete production period represented by the dataset | All included lines and storage/issue points at the reporting factory, plus in-scope outsourced records | per 1000 kg reference flow | Purchase records; material certificates; stock ledger; scale calibration; batch sheet; bath reconciliation; lot traceability |
+| `cp_utility_and_fuel_records` | `integrated_structural_fabrication` | `in_industrial_oxygen`; `in_natural_gas`; `in_electricity`; `in_diesel_fuel`; `in_process_water` | Calibrated submeter, supplier invoice, tank/stock reconciliation or equipment log | meter start/end; corrected quantity; unit; reference conditions; fuel grade; meter location; operating hours; allocation driver; lot; date | Prefer lot or process submeters; otherwise reconcile facility totals and allocate using the documented causal driver. Subtract exports and out-of-boundary uses, allocate only the remaining in-scope quantity, convert units audibly, then normalize | m3, MJ or kg as specified by the row | Continuous or per delivery, aggregated at least monthly and reconciled to the lot | Same period as released product, with opening/closing inventory where relevant | All in-scope meters, tanks and equipment; exclude quantities already included in outsourced datasets | per 1000 kg reference flow | Meter calibration; invoices; tank dip or stock balance; equipment log; allocation worksheet; reference-condition record |
 | `cp_product_release_records` | `integrated_structural_fabrication` | `out_reference_product` | Release certificate, calibrated scale record, shipping mass record or drawing-controlled permanent-component BOM | product subtype; lot; drawing revision; component mass; permanent fastener mass; coating mass; excluded fixture mass; acceptance status; release date | Prefer direct calibrated weighing; otherwise sum verified permanent-component masses and reconcile against shipping or weighbridge data | kg | Per released lot | Complete reporting period | All covered products released by the reporting factory | Include accepted permanent product mass only; exclude reusable fixtures and unreleased/reworked inventory; sum lots before normalization | Release certificate; inspection acceptance; scale calibration; signed BOM; shipping mass reconciliation |
-| `cp_scrap_and_waste_records` | `integrated_structural_fabrication` | `out_post_industrial_steel_scrap` | Segregated waste scale ticket and stock movement record | waste identity; alloy/coating contamination; mass; container tare; source lot/process; internal reuse; destination; date | Weigh each outbound segregated scrap stream; reconcile internal return before classifying material as waste | kg | Per shipment with monthly reconciliation | Same period as production records | All fabrication, repair and rejection areas in scope | Sum only scrap crossing the foreground boundary, net of documented internal reuse; keep other wastes as separate atomic rows | Calibrated scale tickets; waste transfer note; recycler receipt; internal return ledger |
-| `cp_direct_combustion_records` | `integrated_structural_fabrication` | `out_co2_fossil_natural_gas`; `out_co2_fossil_diesel` | Continuous emission monitor or fuel-consumption and emission-factor calculation record | fuel row; quantity; composition/grade; fossil fraction; factor value; factor unit; factor source and year; oxidation assumption; monitor result; lot allocation | Use direct monitoring when representative; otherwise multiply measured fuel use by a documented factor compatible with fuel, geography and period, and keep gas and diesel calculations separate | kg CO2 | Per monitoring interval or fuel reconciliation; aggregate with production period | Same period as fuel and released-product records | All direct combustion sources inside the foreground boundary | Sum direct fossil CO2 by fuel and source, exclude upstream supply emissions, allocate using the same causal driver as fuel, then normalize | Monitor QA record or complete factor citation; fuel record; calculation workbook; allocation record; independent check |
+| `cp_scrap_and_waste_records` | `integrated_structural_fabrication` | `out_post_industrial_steel_scrap` | Segregated waste scale ticket and stock movement record | waste identity; alloy/coating contamination; mass; container tare; source lot/process; internal reuse; destination; date | Weigh each outbound segregated scrap stream; reconcile internal return before classifying material as waste. Sum only scrap crossing the foreground boundary, net of documented internal reuse; keep other wastes as separate atomic rows | kg | Per shipment with monthly reconciliation | Same period as production records | All fabrication, repair and rejection areas in scope | per 1000 kg reference flow | Calibrated scale tickets; waste transfer note; recycler receipt; internal return ledger |
+| `cp_direct_combustion_records` | `integrated_structural_fabrication` | `out_co2_fossil_natural_gas`; `out_co2_fossil_diesel` | Continuous emission monitor or fuel-consumption and emission-factor calculation record | fuel row; quantity; composition/grade; fossil fraction; factor value; factor unit; factor source and year; oxidation assumption; monitor result; lot allocation | Use direct monitoring when representative; otherwise multiply measured fuel use by a documented factor compatible with fuel, geography and period, and keep gas and diesel calculations separate. Sum direct fossil CO2 by fuel and source, exclude upstream supply emissions, allocate using the same causal driver as fuel, then normalize | kg CO2 | Per monitoring interval or fuel reconciliation; aggregate with production period | Same period as fuel and released-product records | All direct combustion sources inside the foreground boundary | per 1000 kg reference flow | Monitor QA record or complete factor citation; fuel record; calculation workbook; allocation record; independent check |
 
 ### Calculation Rules
 

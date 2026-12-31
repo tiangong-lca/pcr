@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net mass of accepted product"
   how_well: "Conforming to the declared grade, dimensions, mechanical properties, pressure/service requirements, tests, and lining/coating specification"
   how_long_or_cycle: "One production reporting period; no use-life equivalence is asserted"
-  reference_flow_link: "ft_reference_product in finishing_testing_and_coating"
+  reference_flow_link: "ft_reference_product"
 system_boundary:
   rules:
     - rule_id: boundary_factory_gate
@@ -51,7 +51,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Every purchased material, fuel, electricity and treatment input shall link to an upstream dataset matching declared geography, technology, grade/state and delivery boundary, or disclose a justified proxy."
   disclosure: "Declare furnace type, metallic-charge composition, internal-return accounting, mould and core route, heat treatment, energy sources, abatement, machining, rejection, testing, and factory-applied lining/coating."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Tubes, pipes and hollow profiles of cast-iron, tubes and pipes of centrifugally cast-steel"
     uuid: "122e65ff-cac1-4c63-a199-7d204800d6f3"
@@ -148,13 +148,13 @@ process_inventory:
           flow_ref:
             uuid: "439daa27-1495-4a1b-8dec-d9adabba0269"
           property_unit: "Mass / kg"
-          description: "Record pig iron weighed into a cast-iron melt when used."
+          description: "Record pig iron weighed into a cast-iron melt when used. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured as-received batch mass charged to the furnace; zero only when batch records demonstrate no pig iron input"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -170,13 +170,13 @@ process_inventory:
           flow_ref:
             uuid: "6cb5e364-ba39-4009-8b40-a76fdc88bc42"
           property_unit: "Mass / kg"
-          description: "Record clean steel scrap crossing the site boundary and charged to either declared route."
+          description: "Record clean steel scrap crossing the site boundary and charged to either declared route. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured as-received external scrap mass; exclude internal returns already inside the foreground boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -193,13 +193,13 @@ process_inventory:
           flow_ref:
             uuid: "a94c42b1-7fa9-42f3-a9d1-1e7353e8490d"
           property_unit: "Mass / kg"
-          description: "Record coke only for a declared cupola route."
+          description: "Record coke only for a declared cupola route. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured coke mass charged to the cupola"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -215,13 +215,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record purchased gaseous natural gas consumed by melting, holding, rotary-furnace or burner systems."
+          description: "Record purchased gaseous natural gas consumed by melting, holding, rotary-furnace or burner systems. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered volume allocated to melting and holding, with reference conditions and allocation basis retained"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -235,13 +235,13 @@ process_inventory:
           name: "Grid-supplied alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity delivered to melting, holding, charging, extraction and associated process equipment; the final Tiangong UUID remains under manual review."
+          description: "Record electricity delivered to melting, holding, charging, extraction and associated process equipment; the final Tiangong UUID remains under manual review. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Submetered electricity or a documented allocation from the site meter, preserving the original kWh reading"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -258,13 +258,13 @@ process_inventory:
           flow_ref:
             uuid: "6cf9f186-6e7e-40b5-800e-6759a429e7a8"
           property_unit: "Mass / kg"
-          description: "Record limestone used as furnace flux."
+          description: "Record limestone used as furnace flux. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured batch mass charged as flux"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -280,13 +280,13 @@ process_inventory:
           flow_ref:
             uuid: "e117530c-8388-4549-b784-fce6ddb8df6b"
           property_unit: "Mass / kg"
-          description: "Record this nodularising alloy only when it is the actual magnesium-bearing treatment product for ductile iron."
+          description: "Record this nodularising alloy only when it is the actual magnesium-bearing treatment product for ductile iron. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured mass added to the molten iron; retain the supplier grade and magnesium content"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -301,13 +301,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume / m3"
-          description: "Record oxygen only when metered oxygen lancing or oxy-fuel assistance is used."
+          description: "Record oxygen only when metered oxygen lancing or oxy-fuel assistance is used. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered oxygen volume, with purity, pressure and reference conditions declared"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -327,13 +327,13 @@ process_inventory:
           name: "Molten cast iron at ladle discharge"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal molten cast-iron intermediate transferred to centrifugal casting."
+          description: "Record the internal molten cast-iron intermediate transferred to centrifugal casting. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Calculated from ladle weights or measured metal-transfer mass for the cast-iron route"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -347,13 +347,13 @@ process_inventory:
           name: "Molten steel at foundry ladle discharge"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal molten-steel intermediate transferred to centrifugal casting."
+          description: "Record the internal molten-steel intermediate transferred to centrifugal casting. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Calculated from ladle weights or measured metal-transfer mass for the centrifugally cast-steel route"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -368,13 +368,13 @@ process_inventory:
           name: "Cast-iron foundry slag"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record separated slag from the cast-iron melting route; no exact Tiangong waste UUID is confirmed."
+          description: "Record separated slag from the cast-iron melting route; no exact Tiangong waste UUID is confirmed. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed slag leaving the process, net of documented internal return"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -389,13 +389,13 @@ process_inventory:
           flow_ref:
             uuid: "a58d033e-31dc-4e26-a4a7-a5c6caeb2766"
           property_unit: "Mass / kg"
-          description: "Record slag separated from the centrifugally cast-steel melting and refining route."
+          description: "Record slag separated from the centrifugally cast-steel melting and refining route. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed slag leaving the process, net of documented internal return"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -410,13 +410,13 @@ process_inventory:
           flow_ref:
             uuid: "a2bf9717-8d95-46fd-a485-6ecc0e32dfb6"
           property_unit: "Mass / kg"
-          description: "Record particulate captured by melting and treatment exhaust controls as a waste output."
+          description: "Record particulate captured by melting and treatment exhaust controls as a waste output. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed dry or as-collected mass, with moisture basis and disposal or recycling route declared"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -434,13 +434,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record only direct fossil carbon dioxide from on-site fuel and charge-carbon oxidation in melting and treatment."
+          description: "Record only direct fossil carbon dioxide from on-site fuel and charge-carbon oxidation in melting and treatment. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Stack measurement or calculation from verified fuel/charge quantity and supplier carbon data; exclude upstream electricity emissions"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -457,13 +457,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-924e-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon monoxide released after on-site control."
+          description: "Record direct fossil carbon monoxide released after on-site control. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Process-specific continuous monitoring or representative stack-test result multiplied by measured exhaust flow and operating time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -479,13 +479,13 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record total particulate matter of unspecified particle size released to air after control; separately reported size fractions shall not be double counted."
+          description: "Record total particulate matter of unspecified particle size released to air after control; separately reported size fractions shall not be double counted. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Process-specific stack or fugitive-emission measurement normalized from measured exhaust flow and operating time"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -504,13 +504,13 @@ process_inventory:
           name: "Molten cast iron at centrifugal-casting inlet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal molten cast-iron input for the cast-iron route."
+          description: "Record the internal molten cast-iron input for the cast-iron route. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Same transfer quantity as mm_molten_cast_iron, reconciled for documented holding loss"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -524,13 +524,13 @@ process_inventory:
           name: "Molten steel at centrifugal-casting inlet"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal molten-steel input for the centrifugally cast-steel route."
+          description: "Record the internal molten-steel input for the centrifugally cast-steel route. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Same transfer quantity as mm_molten_steel, reconciled for documented holding loss"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -545,13 +545,13 @@ process_inventory:
           flow_ref:
             uuid: "854527a0-1a8f-43af-b7c5-8c20d22e61ff"
           property_unit: "Mass / kg"
-          description: "Record silica sand only when a sand-lined mould or sand core is used for the declared product."
+          description: "Record silica sand only when a sand-lined mould or sand core is used for the declared product. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Fresh and externally regenerated silica-sand mass entering the process; exclude recirculated sand that does not cross the boundary"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -565,13 +565,13 @@ process_inventory:
           name: "Grid-supplied alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for mould rotation, cooling circulation, extraction and casting-line auxiliaries; the final Tiangong UUID remains under manual review."
+          description: "Record electricity for mould rotation, cooling circulation, extraction and casting-line auxiliaries; the final Tiangong UUID remains under manual review. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Submetered electricity or documented allocation from the site meter, preserving the original kWh reading"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -590,13 +590,13 @@ process_inventory:
           name: "Uncoated centrifugally cast-iron pipe or hollow-profile body"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the solidified cast-iron tube, pipe or hollow-profile body transferred to later processing."
+          description: "Record the solidified cast-iron tube, pipe or hollow-profile body transferred to later processing. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured or mass-balance-calculated output after mould removal, before heat treatment and finishing"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -610,13 +610,13 @@ process_inventory:
           name: "Uncoated centrifugally cast-steel pipe body"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the solidified centrifugally cast-steel tube or pipe body transferred to later processing."
+          description: "Record the solidified centrifugally cast-steel tube or pipe body transferred to later processing. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured or mass-balance-calculated output after mould removal, before heat treatment and finishing"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -631,13 +631,13 @@ process_inventory:
           name: "Spent foundry sand"
           flow_type: "waste"
           property_unit: "Mass / kg"
-          description: "Record spent sand removed from mould linings or cores and sent outside the process after internal reclamation."
+          description: "Record spent sand removed from mould linings or cores and sent outside the process after internal reclamation. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed sand leaving the internal reclamation loop, with moisture and treatment route declared"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -655,13 +655,13 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record particulate matter released from mould preparation, pouring, cooling and core removal after controls."
+          description: "Record particulate matter released from mould preparation, pouring, cooling and core removal after controls. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Process-specific monitoring or representative stack/fugitive test normalized by measured production"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -680,13 +680,13 @@ process_inventory:
           name: "Centrifugally cast-iron pipe body before heat treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal cast-iron body only when annealing or another declared heat treatment is applied."
+          description: "Record the internal cast-iron body only when annealing or another declared heat treatment is applied. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Mass transferred into the heat-treatment furnace"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -700,13 +700,13 @@ process_inventory:
           name: "Centrifugally cast-steel pipe body before heat treatment"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal steel body when the declared steel grade requires heat treatment."
+          description: "Record the internal steel body when the declared steel grade requires heat treatment. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Mass transferred into the heat-treatment furnace"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -722,13 +722,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume / m3"
-          description: "Record natural gas consumed by the heat-treatment furnace when gas firing is used."
+          description: "Record natural gas consumed by the heat-treatment furnace when gas firing is used. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered heat-treatment-furnace volume with reference conditions declared"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -741,13 +741,13 @@ process_inventory:
           name: "Grid-supplied alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity consumed when an electric heat-treatment furnace or electric auxiliary is used; the final Tiangong UUID remains under manual review."
+          description: "Record electricity consumed when an electric heat-treatment furnace or electric auxiliary is used; the final Tiangong UUID remains under manual review. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Submetered electricity or documented allocation, preserving original kWh readings"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -762,13 +762,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record net process-water makeup only when water quenching is used; recirculated water that does not cross the boundary is excluded."
+          description: "Record net process-water makeup only when water quenching is used; recirculated water that does not cross the boundary is excluded. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Metered or tank-balance makeup-water mass, with density conversion documented when volume is measured"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -787,13 +787,13 @@ process_inventory:
           name: "Heat-treated centrifugally cast-iron pipe body"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal cast-iron body after the specified heat-treatment cycle."
+          description: "Record the internal cast-iron body after the specified heat-treatment cycle. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Output mass reconciled with furnace input and documented rejects"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -807,13 +807,13 @@ process_inventory:
           name: "Heat-treated centrifugally cast-steel pipe body"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the internal steel body after the specified heat-treatment and quench/cooling cycle."
+          description: "Record the internal steel body after the specified heat-treatment and quench/cooling cycle. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Output mass reconciled with furnace input and documented rejects"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -832,13 +832,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass / kg"
-          description: "Record direct fossil carbon dioxide only from on-site heat-treatment fuel combustion."
+          description: "Record direct fossil carbon dioxide only from on-site heat-treatment fuel combustion. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Stack measurement or calculation from verified gas quantity and supplier carbon data; exclude upstream electricity emissions"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -855,13 +855,13 @@ process_inventory:
           name: "Cast-iron pipe or hollow-profile body before finishing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the cast-iron body entering cleaning and finishing, after heat treatment where applicable."
+          description: "Record the cast-iron body entering cleaning and finishing, after heat treatment where applicable. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured or mass-balance-calculated transfer mass"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -874,13 +874,13 @@ process_inventory:
           name: "Centrifugally cast-steel pipe body before finishing"
           flow_type: "product"
           property_unit: "Mass / kg"
-          description: "Record the centrifugally cast-steel body entering machining and finishing, after heat treatment where applicable."
+          description: "Record the centrifugally cast-steel body entering machining and finishing, after heat treatment where applicable. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured or mass-balance-calculated transfer mass"
             value_mode: "calculated_value"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -893,13 +893,13 @@ process_inventory:
           name: "Grid-supplied alternating current"
           flow_type: "product"
           property_unit: "Net calorific value / MJ"
-          description: "Record electricity for cleaning, machining, pressure testing, coating/lining, ventilation and marking; the final Tiangong UUID remains under manual review."
+          description: "Record electricity for cleaning, machining, pressure testing, coating/lining, ventilation and marking; the final Tiangong UUID remains under manual review. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Submetered electricity or documented allocation, preserving original kWh readings"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -915,13 +915,13 @@ process_inventory:
           flow_ref:
             uuid: "94a04f7e-2d5c-41f0-b182-d54a3b373a02"
           property_unit: "Mass / kg"
-          description: "Record net process water crossing the boundary for hydrostatic testing, cleaning or cement-mortar preparation; distinguish each use in raw records."
+          description: "Record net process water crossing the boundary for hydrostatic testing, cleaning or cement-mortar preparation; distinguish each use in raw records. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Net makeup-water mass by use, excluding recirculation that remains inside the site system"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -937,13 +937,13 @@ process_inventory:
           flow_ref:
             uuid: "5333f41c-446a-4d3f-82f3-a53e879c0a12"
           property_unit: "Mass / kg"
-          description: "Record this exact cement grade only when it is actually used in a factory-applied cement-mortar lining; otherwise use a separately verified atomic cement flow."
+          description: "Record this exact cement grade only when it is actually used in a factory-applied cement-mortar lining; otherwise use a separately verified atomic cement flow. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured dry cement mass incorporated plus documented preparation loss"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -959,13 +959,13 @@ process_inventory:
           flow_ref:
             uuid: "854527a0-1a8f-43af-b7c5-8c20d22e61ff"
           property_unit: "Mass / kg"
-          description: "Record silica sand only when it is incorporated into a factory-applied cement-mortar lining."
+          description: "Record silica sand only when it is incorporated into a factory-applied cement-mortar lining. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Measured dry sand mass incorporated plus documented preparation loss"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -981,13 +981,13 @@ process_inventory:
           flow_ref:
             uuid: "2d8ff1bd-e128-4c74-a99d-b8734c99bbd2"
           property_unit: "Mass / kg"
-          description: "Record this exact zinc product only when it is applied as the declared factory metallic coating."
+          description: "Record this exact zinc product only when it is applied as the declared factory metallic coating. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Applied zinc mass from batch issue and coating-recovery records, with grade and coating system declared"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1008,13 +1008,13 @@ process_inventory:
           flow_ref:
             uuid: "122e65ff-cac1-4c63-a199-7d204800d6f3"
           property_unit: "Mass / kg"
-          description: "Record only finished products that passed the declared dimensional, mechanical, pressure/service and surface-condition acceptance checks."
+          description: "Record only finished products that passed the declared dimensional, mechanical, pressure/service and surface-condition acceptance checks. Output measurement — Fixed normalization output of 1,000 kg net accepted product; retain measured batch output before normalization. Source basis — 1,000 kg accepted reference product."
           amount:
-            expression: "Fixed normalization output of 1,000 kg net accepted product; retain measured batch output before normalization"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1032,13 +1032,13 @@ process_inventory:
           flow_ref:
             uuid: "8aa263a4-39e5-475e-966b-d967747ecc9c"
           property_unit: "Mass / kg"
-          description: "Record iron chips removed during machining of cast-iron products and transferred out of the finishing process."
+          description: "Record iron chips removed during machining of cast-iron products and transferred out of the finishing process. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed chip mass, with adhering coolant/moisture basis and internal remelting route declared"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1054,13 +1054,13 @@ process_inventory:
           flow_ref:
             uuid: "bcb2604e-4735-4b7d-88ab-03de8ff5930b"
           property_unit: "Mass / kg"
-          description: "Record steel chips removed during machining of centrifugally cast-steel products and transferred out of the finishing process."
+          description: "Record steel chips removed during machining of centrifugally cast-steel products and transferred out of the finishing process. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Weighed chip mass, with adhering coolant/moisture basis and internal remelting route declared"
             value_mode: "foreground_record"
             specificity: "route_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1077,13 +1077,13 @@ process_inventory:
           flow_ref:
             uuid: "0ce3dedb-caca-407b-a856-a90470eb8ec0"
           property_unit: "Mass / kg"
-          description: "Record particulate matter released from cleaning, grinding, blasting and machining after controls."
+          description: "Record particulate matter released from cleaning, grinding, blasting and machining after controls. Source basis — per 1,000 kg accepted reference product."
           amount:
             expression: "Process-specific monitoring, representative test, or a documented capture mass balance"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg accepted reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1117,108 +1117,108 @@ dataset_production:
       flow_role: "external metallics, flux and treatment additions"
       record_type: "scale tickets, batch sheets and supplier certificates"
       raw_fields: "material identity; supplier grade; batch id; gross/tare/net mass; moisture or assay basis; furnace; product route"
-      collection_method: "Reconcile calibrated scale tickets to batch sheets and purchasing records"
+      collection_method: "Reconcile calibrated scale tickets to batch sheets and purchasing records. Sum external inputs by exact material and route; exclude internal returns from external-input totals"
       unit: "kg and declared composition basis"
       frequency: "each charge"
       temporal_coverage: "complete reporting period"
       site_scope: "all furnaces serving the declared product"
-      aggregation_rule: "Sum external inputs by exact material and route; exclude internal returns from external-input totals"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; supplier certificate; batch reconciliation"
     - protocol_id: cp_fuels_and_energy
       process_id: "metal_melting_and_treatment"
       flow_role: "coke, natural gas and electricity"
       record_type: "charge sheets, invoices and process meters"
       raw_fields: "fuel identity; coke mass; gas volume; temperature/pressure convention; kWh; meter id; furnace; operating period"
-      collection_method: "Direct weigh or submeter; document allocation only where a shared meter cannot be subdivided"
+      collection_method: "Direct weigh or submeter; document allocation only where a shared meter cannot be subdivided. Sum by energy carrier and convert kWh to MJ using calc_electricity_conversion"
       unit: "kg, m3, kWh and MJ"
       frequency: "each batch or meter interval"
       temporal_coverage: "complete reporting period"
       site_scope: "melting, holding and associated control equipment"
-      aggregation_rule: "Sum by energy carrier and convert kWh to MJ using calc_electricity_conversion"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; invoice reconciliation; allocation worksheet"
     - protocol_id: cp_internal_mass_balance
       process_id: "all_foreground_processes"
       flow_role: "molten metal and pipe-body intermediates"
       record_type: "ladle, scale, production and rejection records"
       raw_fields: "route; batch; input mass; output mass; returns; spills; rejects; transfer point"
-      collection_method: "Reconcile successive process-stage records without creating an external upstream burden for internal returns"
+      collection_method: "Reconcile successive process-stage records without creating an external upstream burden for internal returns. Sum by route and stage; disclose unexplained mass-balance difference"
       unit: "kg"
       frequency: "each batch"
       temporal_coverage: "complete reporting period"
       site_scope: "all included lines"
-      aggregation_rule: "Sum by route and stage; disclose unexplained mass-balance difference"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales; signed batch reconciliation; reject log"
     - protocol_id: cp_casting_materials
       process_id: "centrifugal_casting"
       flow_role: "sand lining and core material"
       record_type: "issue, return and reclamation records"
       raw_fields: "sand identity; dry/as-received mass; mould type; core use; recovered mass; discarded mass"
-      collection_method: "Weigh fresh/external sand and reconcile internal reuse"
+      collection_method: "Weigh fresh/external sand and reconcile internal reuse. Sum external sand by exact product; do not count internal recirculation as a new input"
       unit: "kg"
       frequency: "each batch or shift"
       temporal_coverage: "complete reporting period"
       site_scope: "all included casting machines"
-      aggregation_rule: "Sum external sand by exact product; do not count internal recirculation as a new input"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "scale calibration; reclamation log; stock reconciliation"
     - protocol_id: cp_casting_energy
       process_id: "centrifugal_casting"
       flow_role: "casting-line electricity"
       record_type: "submeter or allocated site-meter record"
       raw_fields: "kWh; meter id; casting machine; cooling system; operating time; product batch"
-      collection_method: "Direct submeter preferred; otherwise allocate by measured machine time and rated/verified load"
+      collection_method: "Direct submeter preferred; otherwise allocate by measured machine time and rated/verified load. Sum readings and convert by calc_electricity_conversion"
       unit: "kWh and MJ"
       frequency: "meter interval"
       temporal_coverage: "complete reporting period"
       site_scope: "rotating mould, cooling, extraction and direct auxiliaries"
-      aggregation_rule: "Sum readings and convert by calc_electricity_conversion"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter calibration; machine-time log; allocation worksheet"
     - protocol_id: cp_heat_treatment_records
       process_id: "heat_treatment"
       flow_role: "heat-treatment inputs"
       record_type: "furnace recipe, gas/electric meter and quench makeup record"
       raw_fields: "grade; batch; cycle; temperature/time record; gas volume; kWh; water makeup; quench route"
-      collection_method: "Link each heat-treatment cycle to product batch and process meters"
+      collection_method: "Link each heat-treatment cycle to product batch and process meters. Sum by route and normalize to accepted product from the same batches"
       unit: "m3, kWh, MJ and kg"
       frequency: "each cycle"
       temporal_coverage: "complete reporting period"
       site_scope: "all included heat-treatment furnaces"
-      aggregation_rule: "Sum by route and normalize to accepted product from the same batches"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated meters; validated furnace chart; quench-tank balance"
     - protocol_id: cp_finishing_records
       process_id: "finishing_testing_and_coating"
       flow_role: "machining, testing and applied lining/coating inputs"
       record_type: "line meters, batch issue records, test logs and coating records"
       raw_fields: "product batch; kWh; water makeup; cement/sand/zinc identity and mass; applied system; recovery; test status"
-      collection_method: "Reconcile issued material and utility meters to accepted and rejected products"
+      collection_method: "Reconcile issued material and utility meters to accepted and rejected products. Sum exact inputs by route and surface system; exclude absent coating/lining rows"
       unit: "kg, kWh and MJ"
       frequency: "each batch or shift"
       temporal_coverage: "complete reporting period"
       site_scope: "all included finishing and test lines"
-      aggregation_rule: "Sum exact inputs by route and surface system; exclude absent coating/lining rows"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "meter/scale calibration; material certificate; coating and test log"
     - protocol_id: cp_waste_outputs
       process_id: "all_foreground_processes"
       flow_role: "separately identified waste outputs"
       record_type: "waste scale tickets, internal return logs and transfer manifests"
       raw_fields: "waste identity; process origin; mass; moisture; destination; internal return; hazardous classification"
-      collection_method: "Weigh each atomic waste stream and reconcile transfers and internal returns"
+      collection_method: "Weigh each atomic waste stream and reconcile transfers and internal returns. Sum by exact waste identity and disposition; do not combine slag, sand, dust or metal chips"
       unit: "kg"
       frequency: "each transfer and monthly reconciliation"
       temporal_coverage: "complete reporting period"
       site_scope: "all included process areas"
-      aggregation_rule: "Sum by exact waste identity and disposition; do not combine slag, sand, dust or metal chips"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated scales; signed manifests; stock-change reconciliation"
     - protocol_id: cp_direct_air_releases
       process_id: "all_foreground_processes"
       flow_role: "direct elementary releases"
       record_type: "CEMS, stack tests, fugitive tests and verified fuel-carbon records"
       raw_fields: "substance; process; concentration; exhaust flow; operating time; control state; fuel/charge amount; carbon data"
-      collection_method: "Use site-specific monitoring or representative compliant testing; use carbon calculation only with verified foreground activity and supplier data"
+      collection_method: "Use site-specific monitoring or representative compliant testing; use carbon calculation only with verified foreground activity and supplier data. Calculate released mass by substance and process; prevent overlap between total particulate and size fractions"
       unit: "kg, concentration and flow units"
       frequency: "continuous or each representative campaign"
       temporal_coverage: "representative coverage of the reporting period"
       site_scope: "all included stacks and material fugitive sources"
-      aggregation_rule: "Calculate released mass by substance and process; prevent overlap between total particulate and size fractions"
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "instrument calibration; laboratory report; sampling plan; operating-condition match"
     - protocol_id: cp_reference_product
       process_id: "finishing_testing_and_coating"
@@ -1387,19 +1387,19 @@ data_sources:
     used_for: "Professional Chinese terminology for centrifugally cast steel products"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:5ce82d68881316a5843fbc97747816585308dc4d1f6a558136765795e6068f1a"
+  source_sha256: "sha256:a7226bb77bce5f716c64e469ebd0b542dfc86a2710d4734bc94423e87ecca96b"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5807"
+    - unit_id: "normative_5846"
       family: "system_boundary"
       span:
         start:
-          offset: 5807
-          line: 61
+          offset: 5846
+          line: 63
           column: 1
         end:
-          offset: 8672
-          line: 81
+          offset: 8711
+          line: 83
           column: 1
       markdown: "## 5. System Boundary\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Purchased primary and secondary ferrous materials, alloy/treatment additions, fuels, fluxes, mould materials, coating/lining materials, water and electricity as they cross the manufacturing-site boundary |\n| starting_condition_role | Gate-to-gate foreground starting condition with upstream production represented by linked background datasets |\n| product_classification_scope | Cast-iron tubes, pipes and hollow profiles and centrifugally cast-steel tubes and pipes; not fittings or wrought/welded tube routes |\n| recursive_input_rule | A returned product of this same category that is externally purchased shall be recorded as an input with its upstream dataset; internal same-site returns are closed-loop intermediates and are not recursively modelled as a new external product input. |\n| upstream_dataset_requirement | Every purchased material, fuel, electricity and treatment input shall link to an upstream dataset matching declared geography, technology, grade/state and delivery boundary, or disclose a justified proxy. |\n| disclosure | Declare furnace type, metallic-charge composition, internal-return accounting, mould and core route, heat treatment, energy sources, abatement, machining, rejection, testing, and factory-applied lining/coating. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_factory_gate` | all foreground processes | Include raw-material handling at the site, melting and treatment, mould preparation directly used by the product, centrifugal casting and cooling, required heat treatment, cleaning, machining, testing, factory-applied lining/coating, marking, internal handling, on-site abatement, and management of wastes up to their first off-site transfer. | `eu-jrc-sf-bref-2024`, `dipra-cast-iron-pipe-handbook-1978`, `us-epa-ap42-gray-iron-foundries-2003`, `us-epa-ap42-steel-foundries-1995` |\n| `boundary_route_condition` | conditional processes and flows | Include only the declared cast-iron or centrifugally cast-steel route and only furnace, mould, core, heat-treatment, machining, test, lining and coating operations actually used for the reference product. | `eu-jrc-sf-bref-2024`, `iso-2531-2009`, `astm-a451-a451m-20` |\n| `boundary_direct_releases` | site emissions and wastes | Record direct releases and captured residues at the process where they arise; do not add upstream electricity or purchased-material emissions as foreground elementary flows. | `us-epa-ap42-gray-iron-foundries-2003`, `us-epa-ap42-steel-foundries-1995` |\n| `boundary_exclusions` | downstream life cycle | Exclude transport after the manufacturing gate, installation, use, maintenance and end-of-life unless a separate downstream model explicitly adds them. | `unsd-cpc-3-0-structure-2025` |\n\n"
       headings:
@@ -1418,12 +1418,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5807
-              line: 61
+              offset: 5846
+              line: 63
               column: 1
             end:
-              offset: 5828
-              line: 61
+              offset: 5867
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1438,16 +1438,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44434"
+    - unit_id: "normative_46395"
       family: "allocation"
       span:
         start:
-          offset: 44434
-          line: 809
+          offset: 46395
+          line: 897
           column: 1
         end:
-          offset: 45846
-          line: 818
+          offset: 47807
+          line: 906
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide` | multi-product site operations | Prefer process subdivision and direct metering by furnace, casting line, heat-treatment batch and finishing line. Allocate shared measurements only after technically justified subdivision is exhausted. |  |\n| `allocation_shared_operations` | unavoidable shared burdens | Allocate shared burdens by a causal physical driver such as metered energy, operating time, treated mass or machine time. If no defensible physical relationship exists and multiple marketable products leave the system, use documented economic allocation and report a mass-allocation sensitivity result. |  |\n| `allocation_internal_returns` | gates, risers, rejects, chips and dust returned on site | Treat internal returns as internal flows: retain the burdens that generated them, record remelting energy and yield loss, and do not assign an avoided-product credit within this product system. | `eu-jrc-sf-bref-2024` |\n| `allocation_exported_residues` | slag, dust, sand or metal residues leaving the site | Classify each exported residue as waste or co-product using the foreground disposition and market evidence. Do not apply an avoided-burden credit inside this gate-to-gate inventory; any downstream substitution belongs in an explicitly separate scenario. |  |\n\n"
       headings:
@@ -1466,12 +1466,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44434
-              line: 809
+              offset: 46395
+              line: 897
               column: 1
             end:
-              offset: 44474
-              line: 809
+              offset: 46435
+              line: 897
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1486,16 +1486,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_55759"
+    - unit_id: "normative_58137"
       family: "validation"
       span:
         start:
-          offset: 55759
-          line: 856
+          offset: 58137
+          line: 946
           column: 1
         end:
-          offset: 58021
-          line: 868
+          offset: 60399
+          line: 958
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validation_identity` | dataset identity | Confirm that the product is cast iron or a steel pipe/tube whose body is centrifugally cast, that fittings and wrought/welded routes are excluded, and that the reference product UUID, Mass property and kg unit match this PCR. | `unsd-cpc-3-0-structure-2025`, `eu-jrc-sf-bref-2024` |\n| `validation_qualifiers` | required metadata | Fail completeness when route, grade, dimensions, product standard/service class, furnace, mould, heat treatment, machining, lining/coating, geography or reporting period is missing. | `iso-2531-2009`, `astm-a451-a451m-20` |\n| `validation_processes` | process coverage | Require melting/treatment, centrifugal casting, and finishing/testing. Require heat treatment when batch or standard records show it is applied; require each declared lining/coating input when present on the as-sold product. | `eu-jrc-sf-bref-2024`, `dipra-cast-iron-pipe-handbook-1978`, `astm-a451-a451m-20` |\n| `validation_atomic_inventory` | inventory rows | Confirm every row is one atomic exchange with direction, flow type, property, unit, amount-production rule, specificity, normalization basis, evidence and collection protocol; reject combined materials, carriers, wastes or releases. |  |\n| `validation_mass_energy` | balances and normalization | Confirm the 1,000 kg reference output, reconcile internal transfers and returns, investigate unexplained mass differences, and reconcile carrier-specific energy records to meters without double counting. |  |\n| `validation_direct_releases` | elementary flows | Confirm that direct fossil CO2, fossil CO and particulate rows include only on-site releases for the named process and that upstream electricity/material emissions and overlapping particulate size fractions are not duplicated. | `us-epa-ap42-gray-iron-foundries-2003`, `us-epa-ap42-steel-foundries-1995` |\n| `validation_ranges` | quantitative QA | Treat this candidate PCR as having no external empirical amount ranges. Do not infer a range from one case, one publication or incompatible routes; use foreground collection until two independent, boundary-compatible original sources are reviewed. |  |\n\n"
       headings:
@@ -1514,12 +1514,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 55759
-              line: 856
+              offset: 58137
+              line: 946
               column: 1
             end:
-              offset: 55781
-              line: 856
+              offset: 58159
+              line: 946
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1538,246 +1538,246 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "boundary_factory_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 7250
-          line: 76
+          offset: 7289
+          line: 78
           column: 1
         end:
-          offset: 7787
-          line: 76
+          offset: 7826
+          line: 78
           column: 538
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_route_condition"
       identity_kind: "explicit"
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 7788
-          line: 77
+          offset: 7827
+          line: 79
           column: 1
         end:
-          offset: 8122
-          line: 77
+          offset: 8161
+          line: 79
           column: 335
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 8123
-          line: 78
+          offset: 8162
+          line: 80
           column: 1
         end:
-          offset: 8434
-          line: 78
+          offset: 8473
+          line: 80
           column: 312
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_exclusions"
       identity_kind: "explicit"
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 8435
-          line: 79
+          offset: 8474
+          line: 81
           column: 1
         end:
-          offset: 8670
-          line: 79
+          offset: 8709
+          line: 81
           column: 236
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide"
       identity_kind: "explicit"
-      unit_id: "normative_44434"
+      unit_id: "normative_46395"
       source_span:
         start:
-          offset: 44547
-          line: 813
+          offset: 46508
+          line: 901
           column: 1
         end:
-          offset: 44812
-          line: 813
+          offset: 46773
+          line: 901
           column: 266
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_shared_operations"
       identity_kind: "explicit"
-      unit_id: "normative_44434"
+      unit_id: "normative_46395"
       source_span:
         start:
-          offset: 44813
-          line: 814
+          offset: 46774
+          line: 902
           column: 1
         end:
-          offset: 45184
-          line: 814
+          offset: 47145
+          line: 902
           column: 372
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_internal_returns"
       identity_kind: "explicit"
-      unit_id: "normative_44434"
+      unit_id: "normative_46395"
       source_span:
         start:
-          offset: 45185
-          line: 815
+          offset: 47146
+          line: 903
           column: 1
         end:
-          offset: 45496
-          line: 815
+          offset: 47457
+          line: 903
           column: 312
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_exported_residues"
       identity_kind: "explicit"
-      unit_id: "normative_44434"
+      unit_id: "normative_46395"
       source_span:
         start:
-          offset: 45497
-          line: 816
+          offset: 47458
+          line: 904
           column: 1
         end:
-          offset: 45844
-          line: 816
+          offset: 47805
+          line: 904
           column: 348
     - pointer: "/validation_rules/0"
       rule_id: "validation_identity"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 55854
-          line: 860
+          offset: 58232
+          line: 950
           column: 1
         end:
-          offset: 56181
-          line: 860
+          offset: 58559
+          line: 950
           column: 328
     - pointer: "/validation_rules/1"
       rule_id: "validation_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 56182
-          line: 861
+          offset: 58560
+          line: 951
           column: 1
         end:
-          offset: 56453
-          line: 861
+          offset: 58831
+          line: 951
           column: 272
     - pointer: "/validation_rules/2"
       rule_id: "validation_processes"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 56454
-          line: 862
+          offset: 58832
+          line: 952
           column: 1
         end:
-          offset: 56810
-          line: 862
+          offset: 59188
+          line: 952
           column: 357
     - pointer: "/validation_rules/3"
       rule_id: "validation_atomic_inventory"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 56811
-          line: 863
+          offset: 59189
+          line: 953
           column: 1
         end:
-          offset: 57099
-          line: 863
+          offset: 59477
+          line: 953
           column: 289
     - pointer: "/validation_rules/4"
       rule_id: "validation_mass_energy"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 57100
-          line: 864
+          offset: 59478
+          line: 954
           column: 1
         end:
-          offset: 57366
-          line: 864
+          offset: 59744
+          line: 954
           column: 267
     - pointer: "/validation_rules/5"
       rule_id: "validation_direct_releases"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 57367
-          line: 865
+          offset: 59745
+          line: 955
           column: 1
         end:
-          offset: 57724
-          line: 865
+          offset: 60102
+          line: 955
           column: 358
     - pointer: "/validation_rules/6"
       rule_id: "validation_ranges"
       identity_kind: "explicit"
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 57725
-          line: 866
+          offset: 60103
+          line: 956
           column: 1
         end:
-          offset: 58019
-          line: 866
+          offset: 60397
+          line: 956
           column: 295
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 5807
-          line: 61
+          offset: 5846
+          line: 63
           column: 1
         end:
-          offset: 5828
-          line: 61
+          offset: 5867
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5807"
+      unit_id: "normative_5846"
       source_span:
         start:
-          offset: 5856
-          line: 65
+          offset: 5895
+          line: 67
           column: 1
         end:
-          offset: 7177
-          line: 72
+          offset: 7216
+          line: 74
           column: 228
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44434"
+      unit_id: "normative_46395"
       source_span:
         start:
-          offset: 44434
-          line: 809
+          offset: 46395
+          line: 897
           column: 1
         end:
-          offset: 44474
-          line: 809
+          offset: 46435
+          line: 897
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_55759"
+      unit_id: "normative_58137"
       source_span:
         start:
-          offset: 55759
-          line: 856
+          offset: 58137
+          line: 946
           column: 1
         end:
-          offset: 55781
-          line: 856
+          offset: 58159
+          line: 946
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1786,5 +1786,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:5ce82d68881316a5843fbc97747816585308dc4d1f6a558136765795e6068f1a"
-  generated_content_sha256: "sha256:e8c807d635310f06a0b178b61ced69cf8e4699708c93293a3b641ef803b50bd8"
+    sha256: "sha256:a7226bb77bce5f716c64e469ebd0b542dfc86a2710d4734bc94423e87ecca96b"
+  generated_content_sha256: "sha256:f2ccb136a30085c631a809a04d0579bf60d992ce9d8d8c40ac863405bc83edb5"

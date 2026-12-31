@@ -37,11 +37,11 @@ The default dataset boundary is cradle-to-factory-gate: purchased materials and 
 | How much | 1 kg net mass of conforming finished apparatus, including integral parts and accessories in the declared configuration and excluding transport and sales packaging |
 | How well | the declared model meets its documented intended function, performance specification and final acceptance criteria; applicable sterile state, respiratory protection or gas-delivery characteristics are preserved |
 | How long or cycle | one completed production batch normalised to 1 kg of conforming output; declared service life, number of uses or treatment cycles is a required qualifier rather than a conversion of the mass reference |
-| reference_flow_link | net conforming product mass after final testing and any required cleaning or sterilisation, immediately before dispatch beyond the manufacturing gate |
+| reference_flow_link | `finished_apparatus` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Mechano-therapy appliances, massage apparatus, psychological aptitude-testing apparatus, ozone therapy, oxygen therapy, aerosol therapy, artificial respiration or other therapeutic respiration apparatus, other breathing appliances and gas masks (excluding protective masks having neither mechanical parts nor replaceable filters) `de3969a1-8fd2-433a-979d-176043362c2e` |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -49,6 +49,8 @@ The default dataset boundary is cradle-to-factory-gate: purchased materials and 
 | Required qualifiers | device family and intended function; model and configuration; electrical, pneumatic or mechanical operating principle; reusable or single-use status; declared service life or treatment-cycle basis; net product mass; included accessories and consumables; sterile or non-sterile state; cleaning or disinfection state; filtration, supplied-air or supplied-gas mode where applicable; filter class or declared protection type where applicable; gas-contact materials where applicable; battery and electronics configuration; packaging configuration and packaging mass; production route; manufacturing site and geography; production period |
 
 When constructing a foreground data package, the items listed in `Required qualifiers` must be declared in dataset metadata, process notes, reference flow comment, product description, or an equivalent data package field. Missing required qualifiers make the reference flow definition incomplete for that data package.
+
+Product and gate — net conforming product mass after final testing and any required cleaning or sterilisation, immediately before dispatch beyond the manufacturing gate
 
 ## 4. Measurement and Unit Rules
 
@@ -108,7 +110,7 @@ Record each metal, polymer, elastomer, textile, adsorbent, electronic substrate,
 - Amount rule: measured issued quantity minus documented return to stock, by material and batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_bom_material_records`
@@ -118,12 +120,14 @@ Record each metal, polymer, elastomer, textile, adsorbent, electronic substrate,
 
 Record metered electricity, fuel, steam, compressed air or other energy carriers used by in-house part preparation as separate carrier-specific inputs.
 
+Calculation — measured process-line use or allocated shared-meter use according to `calc_shared_utility_allocation`.
+
 - Selected flow: exact carrier-specific Tiangong product flow
 - Flow property / unit: carrier-specific energy, mass or volume property / corresponding SI unit
-- Amount rule: measured process-line use or allocated shared-meter use according to `calc_shared_utility_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_utility_records`
@@ -138,7 +142,7 @@ Record water, lubricants, coolants, mould-release agents, coatings, adhesives, c
 - Amount rule: measured withdrawal, issue or purchase quantity attributable to the declared preparation route
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_consumable_records`
@@ -161,7 +165,7 @@ Record the mass of accepted in-house prepared components transferred to apparatu
 - Amount rule: measured or calculated accepted component mass released to assembly
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_preparation_output_records`
@@ -178,7 +182,7 @@ Record metal, polymer, composite, textile, electronic and mixed scrap or rejecte
 - Amount rule: measured waste or reject mass leaving the preparation process, net of documented return to process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_preparation_waste_records`
@@ -195,7 +199,7 @@ Record only measured or calculation-supported releases to air, water or soil fro
 - Amount rule: monitored release or calculation from collected activity data and a cited substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -216,7 +220,7 @@ Record the model-specific bill of materials for frames, housings, actuators, pum
 - Amount rule: component quantity multiplied by verified unit mass, reconciled to issue and return records
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_bom_material_records`
@@ -231,7 +235,7 @@ Record adhesives, solders, joining consumables, lubricants, cleaning wipes, prot
 - Amount rule: measured issue or purchase quantity minus documented unused return
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_consumable_records`
@@ -241,12 +245,14 @@ Record adhesives, solders, joining consumables, lubricants, cleaning wipes, prot
 
 Record carrier-specific electricity, compressed air, process gas, heat or other utilities used for assembly and integration.
 
+Calculation — metered process use or allocated shared-meter use according to `calc_shared_utility_allocation`.
+
 - Selected flow: exact carrier-specific Tiangong product flow
 - Flow property / unit: carrier-specific energy, mass or volume property / corresponding SI unit
-- Amount rule: metered process use or allocated shared-meter use according to `calc_shared_utility_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_utility_records`
@@ -269,7 +275,7 @@ Record the net mass and number of assembled units transferred either to treatmen
 - Amount rule: measured transfer mass reconciled with unit count and model-specific net mass
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_output_records`
@@ -286,7 +292,7 @@ Record rejected components, offcuts, joining residues, protective films and mixe
 - Amount rule: measured waste mass, net of documented rework and return to stock
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_assembly_waste_records`
@@ -303,7 +309,7 @@ Record only measured or calculation-supported substance-specific releases from s
 - Amount rule: monitored release or calculation from collected activity data and a cited substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -319,13 +325,15 @@ Record only measured or calculation-supported substance-specific releases from s
 
 Record the mass and number of assembled apparatus units entering each declared cleaning, disinfection or sterilisation route.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: model-specific intermediate apparatus product flow resolved for the data package
 - Flow property / unit: Mass / kg
 - Amount rule: measured batch load mass reconciled with unit count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_batch_records`
 - Sources:
@@ -334,13 +342,15 @@ Record the mass and number of assembled apparatus units entering each declared c
 
 Record water, detergents, disinfectants, sterilants, process gases, wraps, indicators and other route-specific treatment inputs separately.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: exact medium- or consumable-specific Tiangong product flow
 - Flow property / unit: Mass / kg or volume / m3 as measured
 - Amount rule: measured cycle consumption allocated only across the accepted load treated in that cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_consumable_records`
 - Sources:
@@ -349,13 +359,15 @@ Record water, detergents, disinfectants, sterilants, process gases, wraps, indic
 
 Record electricity, steam, heat, compressed air or other utilities for each treatment cycle as separate carrier-specific flows.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: exact carrier-specific Tiangong product flow
 - Flow property / unit: carrier-specific energy, mass or volume property / corresponding SI unit
 - Amount rule: metered cycle use or validated equipment-cycle record allocated across accepted treated output
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_utility_records`
 - Sources:
@@ -372,13 +384,15 @@ Record electricity, steam, heat, compressed air or other utilities for each trea
 
 Record accepted treated apparatus mass and the achieved declared microbial, cleaning or sterilisation state.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: model-specific treated apparatus product flow resolved for the data package
 - Flow property / unit: Mass / kg
 - Amount rule: measured accepted output mass after treatment and treatment-release checks
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_output_records`
 - Sources:
@@ -389,13 +403,15 @@ Record accepted treated apparatus mass and the achieved declared microbial, clea
 
 Record wastewater, spent treatment chemicals or media, used indicators and rejected apparatus or packaging by waste identity and destination.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: exact waste-specific Tiangong flow
 - Flow property / unit: Mass / kg or volume / m3 as measured
 - Amount rule: measured discharge or waste mass from the treatment cycle
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_treatment_waste_records`
 - Sources:
@@ -406,13 +422,15 @@ Record wastewater, spent treatment chemicals or media, used indicators and rejec
 
 Record only monitored or calculation-supported releases of treatment substances to air, water or soil, with the actual substance and compartment identified.
 
+Source basis — per 1 kg treated apparatus output.
+
 - Selected flow: exact elementary flow for each released substance and compartment
 - Flow property / unit: Mass / kg
 - Amount rule: monitored release or calculation from collected treatment consumption, capture records and a cited substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg treated apparatus output
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
 - Sources:
@@ -432,7 +450,7 @@ Record assembled or treated apparatus units entering model-specific final testin
 - Amount rule: measured input mass reconciled with serial, lot or batch count
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_acceptance_records`
@@ -447,7 +465,7 @@ Record test gases, filters consumed in testing, calibration media, test loads, l
 - Amount rule: measured issue or metered use attributable to accepted and rejected units in the declared production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_test_consumable_records`
@@ -457,12 +475,14 @@ Record test gases, filters consumed in testing, calibration media, test loads, l
 
 Record electricity, compressed air, vacuum service, supplied gases or other utilities used for calibration, leak testing, burn-in and final acceptance as separate flows.
 
+Calculation — metered test-cell use or allocated shared-meter use according to `calc_shared_utility_allocation`.
+
 - Selected flow: exact carrier-specific Tiangong product flow
 - Flow property / unit: carrier-specific energy, mass or volume property / corresponding SI unit
-- Amount rule: metered test-cell use or allocated shared-meter use according to `calc_shared_utility_allocation`
+- Amount rule: Use the calculation above for this exchange. Express the result per 1 kg of qualifying output, applying the reporting factor only once.
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_test_utility_records`
@@ -477,7 +497,7 @@ Record primary, secondary and transport packaging by material and packaging leve
 - Amount rule: packaging count multiplied by verified unit mass or directly measured packaging material issue
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_packaging_records`
@@ -495,12 +515,14 @@ Record primary, secondary and transport packaging by material and packaging leve
 
 This is the quantitative reference output. Record only conforming net apparatus mass released after final acceptance; packaging mass remains separate.
 
+Output measurement — exactly 1 kg after normalisation from measured conforming net batch output.
+
 - Selected flow: Mechano-therapy appliances, massage apparatus, psychological aptitude-testing apparatus, ozone therapy, oxygen therapy, aerosol therapy, artificial respiration or other therapeutic respiration apparatus, other breathing appliances and gas masks (excluding protective masks having neither mechanical parts nor replaceable filters) `de3969a1-8fd2-433a-979d-176043362c2e`
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: exactly 1 kg after normalisation from measured conforming net batch output
+- Amount rule: 1 kg
 - Value mode: Fixed value (`fixed_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_finished_output_records`
@@ -517,7 +539,7 @@ Record failed units, replaced parts, spent test items and packaging offcuts or r
 - Amount rule: measured waste or reject mass from final testing and packaging, net of documented rework returned to process
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_final_waste_records`
@@ -534,7 +556,7 @@ Record only measured or calculation-supported releases from gas, aerosol, leakag
 - Amount rule: monitored release or calculation from collected test consumption, recovery records and a cited substance-specific factor
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per 1 kg conforming net finished apparatus
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_direct_emission_records`
@@ -555,27 +577,27 @@ Record only measured or calculation-supported releases from gas, aerosol, leakag
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_material_records` | component_preparation; assembly_integration | raw materials, parts and components | controlled bill of materials, issue and return records | model; revision; part id; material identity; supplier; quantity; unit mass; issued mass; returned mass; lot; date | reconcile controlled BOM with warehouse issues, returns and sampled or complete weighing | item; kg | each BOM revision and production batch | full declared production period | all sites supplying the reference output | sum net issued mass by exact flow and normalise by conforming net output mass | BOM approval, scale calibration, supplier specification, issue and return trace |
-| `cp_preparation_utility_records` | component_preparation | preparation energy | meter and equipment log | meter id; carrier; opening and closing reading; machine time; batch; allocation driver | direct submeter preferred; otherwise reconciled shared meter and causal driver | kWh; MJ; kg; m3 | each batch or meter interval | full declared production period | all in-house preparation lines | sum carrier-specific use and allocate only under Section 7 | meter calibration, utility invoice and machine log |
-| `cp_preparation_consumable_records` | component_preparation | water and auxiliaries | meter, purchase, issue and return records | flow id; material name; batch; opening stock; receipts; issues; returns; closing stock | meter or mass-balance reconciliation by exact material | kg; m3 | each batch and inventory period | full declared production period | all in-house preparation lines | calculate net consumption by material and reconcile stock change | meter calibration, inventory reconciliation and lot trace |
-| `cp_preparation_output_records` | component_preparation | accepted prepared components | production transfer record | component id; accepted count; unit mass; accepted mass; rejects; destination; batch | weigh or calculate from verified unit mass and accepted count | item; kg | each transfer batch | full declared production period | all in-house preparation lines | sum accepted mass by component family | transfer record, scale check and acceptance record |
-| `cp_preparation_waste_records` | component_preparation | preparation scrap and rejects | waste log and transfer note | waste identity; source batch; gross; tare; net mass; return to process; destination | calibrated weighing and destination reconciliation | kg | each waste transfer | full declared production period | all in-house preparation lines | sum net waste by identity and destination | scale calibration, waste ticket and contractor receipt |
-| `cp_assembly_consumable_records` | assembly_integration | assembly auxiliaries | issue, return and stock records | auxiliary id; lot; opening stock; issue; return; closing stock; batch | material balance by exact auxiliary | kg | each batch and inventory period | full declared production period | all assembly sites | calculate net use and normalise by conforming output | inventory reconciliation and lot trace |
-| `cp_assembly_utility_records` | assembly_integration | assembly utilities | meter and production log | carrier; meter id; readings; batch; line time; allocation driver | direct submeter preferred; otherwise reconciled shared meter | kWh; MJ; kg; m3 | each batch or meter interval | full declared production period | all assembly lines | sum carrier-specific use and allocate only under Section 7 | meter calibration, invoice and line log |
-| `cp_assembly_output_records` | assembly_integration | assembled apparatus | serial, lot and transfer record | model; serial or lot; unit count; unit net mass; transfer mass; date; next route step | calibrated weighing plus serial or lot reconciliation | item; kg | each transfer batch | full declared production period | all assembly sites | sum accepted transfer mass by model and route | scale calibration, release signature and serial or lot trace |
-| `cp_assembly_waste_records` | assembly_integration | assembly waste | waste and rework log | waste identity; rejected component; batch; mass; rework return; destination | calibrated weighing and rework reconciliation | kg | each batch and waste transfer | full declared production period | all assembly sites | sum net waste excluding documented rework returned to process | waste ticket, rework closure and scale calibration |
-| `cp_treatment_batch_records` | cleaning_sterilisation | apparatus entering treatment | treatment load record | treatment route; equipment id; load id; model; count; load mass; start and end time | controlled load record reconciled to apparatus transfer | item; kg | each treatment load | full declared production period | each treatment site, including outsourced site | sum input load by route and reconcile accepted and rejected outputs | validated load record and transfer trace |
-| `cp_treatment_consumable_records` | cleaning_sterilisation | treatment media and consumables | cycle consumption and issue record | load id; medium id; water; chemical or gas quantity; wraps; indicators; recovered quantity | metering, dosing record or reconciled material issue | kg; m3; item | each treatment load | full declared production period | each treatment route and site | sum exact inputs per load and divide by accepted treated output | dosing calibration, batch certificate and cycle record |
-| `cp_treatment_utility_records` | cleaning_sterilisation | treatment utilities | equipment-cycle and meter record | load id; electricity; steam; heat; compressed air; cycle duration; accepted load | dedicated meter or validated equipment-cycle record | kWh; MJ; kg; m3 | each treatment load | full declared production period | each treatment route and site | sum utility by cycle and allocate across accepted load only | meter calibration, equipment validation and cycle log |
-| `cp_treatment_output_records` | cleaning_sterilisation | treated apparatus | treatment release record | load id; model; count; accepted mass; rejected mass; achieved state; release decision | weigh accepted output and reconcile with release record | item; kg | each treatment load | full declared production period | each treatment route and site | sum accepted treated mass by declared state | release signature, validation result and load reconciliation |
-| `cp_treatment_waste_records` | cleaning_sterilisation | treatment wastes | discharge, waste and rejected-load record | load id; wastewater volume; spent medium; waste identity; rejected mass; destination | meter, calibrated weighing and waste-transfer reconciliation | kg; m3 | each load or discharge event | full declared production period | each treatment route and site | sum by waste identity and destination | discharge meter, waste ticket and load record |
-| `cp_final_acceptance_records` | final_testing_packaging | apparatus entering and passing final acceptance | serial, lot, calibration and final-test record | model; serial or lot; input count and mass; test route; result; rework; rejection; release | controlled final-test record reconciled to production output | item; kg | each tested unit or batch | full declared production period | all final-test sites | reconcile input, pass, rework and reject status by model | test-system calibration, approval and traceable test result |
-| `cp_final_test_consumable_records` | final_testing_packaging | test media and consumables | test-cell meter and material issue record | test id; gas or medium; opening and closing reading; issue; recovery; returned quantity | direct meter or material balance by test route | kg; m3; item | each test or batch | full declared production period | all final-test sites | sum net use by exact flow over accepted and rejected tests | meter calibration, cylinder or material reconciliation and test log |
-| `cp_final_test_utility_records` | final_testing_packaging | final-test utilities | meter and equipment log | meter id; carrier; reading; test duration; unit or batch; allocation driver | direct submeter preferred; otherwise reconciled shared meter | kWh; MJ; kg; m3 | each test batch or meter interval | full declared production period | all final-test sites | sum by carrier and allocate only under Section 7 | meter calibration, equipment log and utility reconciliation |
-| `cp_packaging_records` | final_testing_packaging | packaging materials | packaging specification, issue and weighing record | packaging level; material id; package count; unit mass; issued mass; unused return | verified unit mass times count or direct issue weighing | item; kg | each packaging configuration and batch | full declared production period | all packaging sites | sum net packaging mass by material and level | approved specification, scale calibration and issue record |
+| `cp_bom_material_records` | component_preparation; assembly_integration | raw materials, parts and components | controlled bill of materials, issue and return records | model; revision; part id; material identity; supplier; quantity; unit mass; issued mass; returned mass; lot; date | reconcile controlled BOM with warehouse issues, returns and sampled or complete weighing. sum net issued mass by exact flow and normalise by conforming net output mass | item; kg | each BOM revision and production batch | full declared production period | all sites supplying the reference output | per 1 kg reference flow | BOM approval, scale calibration, supplier specification, issue and return trace |
+| `cp_preparation_utility_records` | component_preparation | preparation energy | meter and equipment log | meter id; carrier; opening and closing reading; machine time; batch; allocation driver | direct submeter preferred; otherwise reconciled shared meter and causal driver. sum carrier-specific use and allocate only under Section 7 | kWh; MJ; kg; m3 | each batch or meter interval | full declared production period | all in-house preparation lines | per 1 kg reference flow | meter calibration, utility invoice and machine log |
+| `cp_preparation_consumable_records` | component_preparation | water and auxiliaries | meter, purchase, issue and return records | flow id; material name; batch; opening stock; receipts; issues; returns; closing stock | meter or mass-balance reconciliation by exact material. calculate net consumption by material and reconcile stock change | kg; m3 | each batch and inventory period | full declared production period | all in-house preparation lines | per 1 kg reference flow | meter calibration, inventory reconciliation and lot trace |
+| `cp_preparation_output_records` | component_preparation | accepted prepared components | production transfer record | component id; accepted count; unit mass; accepted mass; rejects; destination; batch | weigh or calculate from verified unit mass and accepted count. sum accepted mass by component family | item; kg | each transfer batch | full declared production period | all in-house preparation lines | per 1 kg reference flow | transfer record, scale check and acceptance record |
+| `cp_preparation_waste_records` | component_preparation | preparation scrap and rejects | waste log and transfer note | waste identity; source batch; gross; tare; net mass; return to process; destination | calibrated weighing and destination reconciliation. sum net waste by identity and destination | kg | each waste transfer | full declared production period | all in-house preparation lines | per 1 kg reference flow | scale calibration, waste ticket and contractor receipt |
+| `cp_assembly_consumable_records` | assembly_integration | assembly auxiliaries | issue, return and stock records | auxiliary id; lot; opening stock; issue; return; closing stock; batch | material balance by exact auxiliary. calculate net use and normalise by conforming output | kg | each batch and inventory period | full declared production period | all assembly sites | per 1 kg reference flow | inventory reconciliation and lot trace |
+| `cp_assembly_utility_records` | assembly_integration | assembly utilities | meter and production log | carrier; meter id; readings; batch; line time; allocation driver | direct submeter preferred; otherwise reconciled shared meter. sum carrier-specific use and allocate only under Section 7 | kWh; MJ; kg; m3 | each batch or meter interval | full declared production period | all assembly lines | per 1 kg reference flow | meter calibration, invoice and line log |
+| `cp_assembly_output_records` | assembly_integration | assembled apparatus | serial, lot and transfer record | model; serial or lot; unit count; unit net mass; transfer mass; date; next route step | calibrated weighing plus serial or lot reconciliation. sum accepted transfer mass by model and route | item; kg | each transfer batch | full declared production period | all assembly sites | per 1 kg reference flow | scale calibration, release signature and serial or lot trace |
+| `cp_assembly_waste_records` | assembly_integration | assembly waste | waste and rework log | waste identity; rejected component; batch; mass; rework return; destination | calibrated weighing and rework reconciliation. sum net waste excluding documented rework returned to process | kg | each batch and waste transfer | full declared production period | all assembly sites | per 1 kg reference flow | waste ticket, rework closure and scale calibration |
+| `cp_treatment_batch_records` | cleaning_sterilisation | apparatus entering treatment | treatment load record | treatment route; equipment id; load id; model; count; load mass; start and end time | controlled load record reconciled to apparatus transfer. sum input load by route and reconcile accepted and rejected outputs | item; kg | each treatment load | full declared production period | each treatment site, including outsourced site | per 1 kg reference flow | validated load record and transfer trace |
+| `cp_treatment_consumable_records` | cleaning_sterilisation | treatment media and consumables | cycle consumption and issue record | load id; medium id; water; chemical or gas quantity; wraps; indicators; recovered quantity | metering, dosing record or reconciled material issue. sum exact inputs per load and divide by accepted treated output | kg; m3; item | each treatment load | full declared production period | each treatment route and site | per 1 kg reference flow | dosing calibration, batch certificate and cycle record |
+| `cp_treatment_utility_records` | cleaning_sterilisation | treatment utilities | equipment-cycle and meter record | load id; electricity; steam; heat; compressed air; cycle duration; accepted load | dedicated meter or validated equipment-cycle record. sum utility by cycle and allocate across accepted load only | kWh; MJ; kg; m3 | each treatment load | full declared production period | each treatment route and site | per 1 kg reference flow | meter calibration, equipment validation and cycle log |
+| `cp_treatment_output_records` | cleaning_sterilisation | treated apparatus | treatment release record | load id; model; count; accepted mass; rejected mass; achieved state; release decision | weigh accepted output and reconcile with release record. sum accepted treated mass by declared state | item; kg | each treatment load | full declared production period | each treatment route and site | per 1 kg reference flow | release signature, validation result and load reconciliation |
+| `cp_treatment_waste_records` | cleaning_sterilisation | treatment wastes | discharge, waste and rejected-load record | load id; wastewater volume; spent medium; waste identity; rejected mass; destination | meter, calibrated weighing and waste-transfer reconciliation. sum by waste identity and destination | kg; m3 | each load or discharge event | full declared production period | each treatment route and site | per 1 kg reference flow | discharge meter, waste ticket and load record |
+| `cp_final_acceptance_records` | final_testing_packaging | apparatus entering and passing final acceptance | serial, lot, calibration and final-test record | model; serial or lot; input count and mass; test route; result; rework; rejection; release | controlled final-test record reconciled to production output. reconcile input, pass, rework and reject status by model | item; kg | each tested unit or batch | full declared production period | all final-test sites | per 1 kg reference flow | test-system calibration, approval and traceable test result |
+| `cp_final_test_consumable_records` | final_testing_packaging | test media and consumables | test-cell meter and material issue record | test id; gas or medium; opening and closing reading; issue; recovery; returned quantity | direct meter or material balance by test route. sum net use by exact flow over accepted and rejected tests | kg; m3; item | each test or batch | full declared production period | all final-test sites | per 1 kg reference flow | meter calibration, cylinder or material reconciliation and test log |
+| `cp_final_test_utility_records` | final_testing_packaging | final-test utilities | meter and equipment log | meter id; carrier; reading; test duration; unit or batch; allocation driver | direct submeter preferred; otherwise reconciled shared meter. sum by carrier and allocate only under Section 7 | kWh; MJ; kg; m3 | each test batch or meter interval | full declared production period | all final-test sites | per 1 kg reference flow | meter calibration, equipment log and utility reconciliation |
+| `cp_packaging_records` | final_testing_packaging | packaging materials | packaging specification, issue and weighing record | packaging level; material id; package count; unit mass; issued mass; unused return | verified unit mass times count or direct issue weighing. sum net packaging mass by material and level | item; kg | each packaging configuration and batch | full declared production period | all packaging sites | per 1 kg reference flow | approved specification, scale calibration and issue record |
 | `cp_finished_output_records` | final_testing_packaging | conforming finished apparatus | production release and weighing record | model; configuration; serial or lot; conforming count; gross packed mass; packaging mass; net apparatus mass; release date | calibrated net weighing or gross-minus-verified-packaging calculation | item; kg | each released batch | full declared production period | all sites releasing reference output | sum conforming net mass; this is the normalisation denominator | scale calibration, release approval, packaging reconciliation and serial or lot trace |
-| `cp_final_waste_records` | final_testing_packaging | rejects and packaging waste | reject, rework and waste-transfer record | model; part or waste identity; mass; rework status; disposition; destination | calibrated weighing and closure of rework records | kg | each batch and waste transfer | full declared production period | all final-test and packaging sites | sum net waste excluding closed rework returned to production | reject disposition, waste ticket and scale calibration |
-| `cp_direct_emission_records` | component_preparation; assembly_integration; cleaning_sterilisation; final_testing_packaging | direct releases | monitoring result or calculation worksheet | process; substance; compartment; sample or meter result; activity data; factor; factor source; capture or recovery; period | direct monitoring preferred; otherwise calculation from collected activity and a cited substance-specific factor | kg; m3; concentration unit | each monitoring event or calculation period | full declared production period | every site with a direct release | calculate substance-specific released mass and normalise by corresponding conforming output | laboratory report, instrument calibration, factor citation and calculation review |
+| `cp_final_waste_records` | final_testing_packaging | rejects and packaging waste | reject, rework and waste-transfer record | model; part or waste identity; mass; rework status; disposition; destination | calibrated weighing and closure of rework records. sum net waste excluding closed rework returned to production | kg | each batch and waste transfer | full declared production period | all final-test and packaging sites | per 1 kg reference flow | reject disposition, waste ticket and scale calibration |
+| `cp_direct_emission_records` | component_preparation; assembly_integration; cleaning_sterilisation; final_testing_packaging | direct releases | monitoring result or calculation worksheet | process; substance; compartment; sample or meter result; activity data; factor; factor source; capture or recovery; period | direct monitoring preferred; otherwise calculation from collected activity and a cited substance-specific factor. calculate substance-specific released mass and normalise by corresponding conforming output | kg; m3; concentration unit | each monitoring event or calculation period | full declared production period | every site with a direct release | per 1 kg reference flow | laboratory report, instrument calibration, factor citation and calculation review |
 
 ### Calculation Rules
 
@@ -587,6 +609,7 @@ Record only measured or calculation-supported releases from gas, aerosol, leakag
 | `calc_shared_utility_allocation` | shared meters and common equipment | allocated quantity = reconciled shared quantity × documented causal-driver share; prefer direct metering, machine time, cycle occupancy or test time and use mass only when mass drives consumption | utility protocols; production or equipment logs | carrier-specific allocated quantity per reference flow | `ghg-protocol-product-standard` |
 | `calc_direct_release` | calculated direct emissions | released mass = collected activity × cited substance-specific factor × (1 − measured capture or recovery fraction); preserve factor source and all input units | `cp_direct_emission_records` | kg substance to the declared compartment per reference flow |  |
 | `calc_mass_reconciliation` | each process and full foreground package | reconcile input mass = product outputs + waste outputs + measured elementary releases + documented stock change; investigate and disclose unresolved difference rather than forcing balance | material, output, waste and direct-emission protocols | mass-balance check and unexplained difference |  |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

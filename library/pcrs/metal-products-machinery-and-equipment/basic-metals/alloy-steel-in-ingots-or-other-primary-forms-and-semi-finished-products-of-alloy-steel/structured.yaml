@@ -14,7 +14,7 @@ functional_unit:
   how_much: "1,000 kg net saleable alloy steel at the steelworks gate"
   how_well: "Conforming to the declared grade or composition specification, delivery form, dimensions and conditioning state"
   how_long_or_cycle: "One production lot or campaign through dispatch readiness; no service-life duration is represented"
-  reference_flow_link: "Net saleable mass after casting, cropping, scarfing or other declared primary conditioning and before downstream rolling or forming"
+  reference_flow_link: "reference_product_output"
 system_boundary:
   rules:
     - rule_id: system_boundary_rule_1
@@ -50,7 +50,7 @@ boundary_abstraction:
   upstream_dataset_requirement: "Link every purchased ore, pellet, coke, DRI or HBI, hot metal, scrap, ferro-alloy, flux, deoxidizer, gas, fuel, electricity, water and mould consumable to a state-, geography- and technology-compatible upstream dataset."
   disclosure: "Disclose geography, period, grade or grade mix, delivery form, route and charge shares, casting route, recycled-content accounting, imported and exported process gases, purchased intermediates, co-product treatment, waste destinations and exclusions."
 reference_flow_definition:
-  reference_amount: "1,000 kg"
+  reference_amount: "1000"
   product_flow_ref:
     name: "Alloy steel in a declared ingot or semi-finished primary form (UUID unresolved)"
     uuid: ""
@@ -146,13 +146,13 @@ process_inventory:
           name: "Iron ore in the declared lump, fine or agglomeration-feed state"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured as-received ore feed; applicable only when ore is processed on-site"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -165,13 +165,13 @@ process_inventory:
           name: "Iron ore pellets of the declared reduction grade"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured pellet receipt or charge; applicable only when pellets are processed on-site"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -184,13 +184,13 @@ process_inventory:
           name: "Metallurgical coke"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured charge; applicable only when coke is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -206,13 +206,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only when gas crosses this process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -228,13 +228,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered purchased and attributed on-site electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -249,13 +249,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only when oxygen is injected"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -274,13 +274,13 @@ process_inventory:
           name: "Hot metal with the declared chemistry and temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured transfer; applicable only to a molten-iron route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -293,13 +293,13 @@ process_inventory:
           name: "Direct-reduced iron in the declared DRI or HBI state"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured transfer; applicable only to on-site direct reduction"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -314,13 +314,13 @@ process_inventory:
           name: "Ironmaking slag from the declared iron-unit route"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net mass by internal reuse, external recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -337,13 +337,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "carbon balance or verified stack and process-gas measurement without double counting"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -360,13 +360,13 @@ process_inventory:
           name: "Hot metal with the declared chemistry and temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured charge; applicable only to a molten-iron route"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -379,13 +379,13 @@ process_inventory:
           name: "Direct-reduced iron in the declared DRI or HBI state"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured charge; applicable only when DRI or HBI is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -399,13 +399,13 @@ process_inventory:
           name: "Prepared ferrous scrap of the declared alloy-compatible class"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured charged mass by class and internal or external origin"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -419,13 +419,13 @@ process_inventory:
           name: "Metallurgical quicklime"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured primary-steelmaking charge"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -441,13 +441,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered purchased and attributed on-site electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -462,13 +462,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered oxygen delivered to the declared vessel"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -483,13 +483,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only to burners or heating inside this process boundary"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -508,13 +508,13 @@ process_inventory:
           name: "Liquid alloy steel with the declared heat chemistry and temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured tapped liquid-steel mass"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -528,13 +528,13 @@ process_inventory:
           name: "Primary steelmaking slag from the declared vessel route"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net mass by recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -548,13 +548,13 @@ process_inventory:
           name: "Captured primary-steelmaking dust"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured collected mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -570,13 +570,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "carbon balance or verified stack measurement, including electrode carbon where applicable, without double counting"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -593,13 +593,13 @@ process_inventory:
           name: "Liquid alloy steel with the declared heat chemistry and temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured input reconciled to the primary-steelmaking output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -612,13 +612,13 @@ process_inventory:
           name: "Ferrochromium of the declared grade"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured heat-specific addition; applicable only when used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -631,13 +631,13 @@ process_inventory:
           name: "Ferronickel of the declared grade"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured heat-specific addition; applicable only when used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -650,13 +650,13 @@ process_inventory:
           name: "Ferromanganese of the declared grade"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured heat-specific addition; applicable only when used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -669,13 +669,13 @@ process_inventory:
           name: "Ferrosilicon of the declared grade"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured heat-specific addition; applicable only when used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -688,13 +688,13 @@ process_inventory:
           name: "Aluminium deoxidizer of the declared purity and form"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured heat-specific addition; applicable only when used"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -707,13 +707,13 @@ process_inventory:
           name: "Industrial argon of the declared purity"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered or batch-issued volume; applicable only when used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -726,13 +726,13 @@ process_inventory:
           name: "Metallurgical quicklime"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured secondary-metallurgy charge"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -747,13 +747,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered purchased and attributed on-site electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -768,13 +768,13 @@ process_inventory:
           flow_ref:
             uuid: "bd4b0f96-2090-4806-a648-335ab20ff401"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only when oxygen is used"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -789,13 +789,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only to ladle or refining burners"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -814,13 +814,13 @@ process_inventory:
           name: "Refined liquid alloy steel with the declared final chemistry and casting temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured transfer to the selected casting route"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -834,13 +834,13 @@ process_inventory:
           name: "Secondary-metallurgy slag for the declared alloy grade"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net mass by recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -854,13 +854,13 @@ process_inventory:
           name: "Captured secondary-metallurgy dust"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured collected mass by treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -876,13 +876,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "carbon balance or verified stack measurement without double counting"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -899,13 +899,13 @@ process_inventory:
           name: "Refined liquid alloy steel with the declared final chemistry and casting temperature"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured input reconciled to the secondary-metallurgy output"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -918,13 +918,13 @@ process_inventory:
           name: "Continuous-casting mould flux of the declared formulation"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured issue; applicable only to continuous casting"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -937,13 +937,13 @@ process_inventory:
           name: "Casting cooling-water make-up of the declared source and quality"
           flow_type: "product"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered make-up volume net of internal recirculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -958,13 +958,13 @@ process_inventory:
           flow_ref:
             uuid: "455f0ef5-6118-4f2b-a3f5-1f75e0afe3ca"
           property_unit: "Net calorific value 93a60a56-a3c8-11da-a746-0800200c9a66 / MJ"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered purchased and attributed on-site electricity"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -979,13 +979,13 @@ process_inventory:
           flow_ref:
             uuid: "4f19ca0e-7b3b-11dd-ad8b-0800200c9a66"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "metered volume; applicable only to casting or included conditioning burners"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1004,13 +1004,13 @@ process_inventory:
           name: "Alloy steel in the declared ingot or semi-finished primary form"
           flow_type: "product"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Output measurement — 1,000 kg by definition of the reference flow. Source basis — 1,000 kg net saleable reference product."
           amount:
-            expression: "1,000 kg by definition of the reference flow"
+            expression: "1000 kg"
             value_mode: "fixed_value"
             specificity: "product_specific"
             basis:
-              text: "1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "method_formula"
@@ -1023,13 +1023,13 @@ process_inventory:
           name: "Alloy-steel casting crop and reject scrap of the declared grade family"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured mass by internal-recycling or external destination"
             value_mode: "foreground_record"
             specificity: "product_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1043,13 +1043,13 @@ process_inventory:
           name: "Iron-oxide scale from casting or declared primary conditioning"
           flow_type: "waste"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured collected mass by recovery or treatment destination"
             value_mode: "foreground_record"
             specificity: "technology_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1062,13 +1062,13 @@ process_inventory:
           name: "Casting-cooling wastewater at the declared treatment or discharge boundary"
           flow_type: "waste"
           property_unit: "Volume 93a60a56-a3c8-22da-a746-0800200c9a66 / m3"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "measured net volume by destination after recirculation"
             value_mode: "foreground_record"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "collected_record"
@@ -1084,13 +1084,13 @@ process_inventory:
           flow_ref:
             uuid: "08a91e70-3ddc-11dd-923d-0050c2490048"
           property_unit: "Mass 93a60a56-a3c8-11da-a746-0800200b9a66 / kg"
-          description: "Record this atomic exchange when it crosses the declared process boundary."
+          description: "Record this atomic exchange when it crosses the declared process boundary. Source basis — per 1,000 kg net saleable reference product."
           amount:
             expression: "carbon balance or verified stack measurement without double counting"
             value_mode: "calculated_value"
             specificity: "site_specific"
             basis:
-              text: "per 1,000 kg net saleable reference product"
+              text: "per 1000 kg reference flow"
               kind: "reference_flow"
             evidence:
               kind: "calculated_from_collection"
@@ -1130,48 +1130,48 @@ dataset_production:
       flow_role: "material, utility, intermediate, residue and direct-emission records"
       record_type: "scales; stock records; meters; assays; stack and process-gas records"
       raw_fields: "campaign; route; identity; mass; assay; gas conditions; energy; carbon; destination"
-      collection_method: "Reconcile records to iron-unit output and linked steel heats."
+      collection_method: "Reconcile records to iron-unit output and linked steel heats. Sum by route, subtract inventory change and normalize through linked heats."
       unit: "kg; m3; MJ"
       frequency: "per heat, shift or campaign; monthly reconciliation"
       temporal_coverage: "12 representative months or complete shorter campaign"
       site_scope: "all attributed on-site iron-unit operations"
-      aggregation_rule: "Sum by route, subtract inventory change and normalize through linked heats."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; assays; signed balance; outage log"
     - protocol_id: cp_primary_steelmaking_records
       process_id: "primary_steelmaking"
       flow_role: "charge, utility, liquid steel, residue and direct-emission records"
       record_type: "heat sheets; weigh hoppers; meters; analysis; off-gas records"
       raw_fields: "heat; route; identity and origin; mass; gas; energy; tapped mass; chemistry; carbon; destination"
-      collection_method: "Reconcile charge, tapped steel, residues and carbon per heat."
+      collection_method: "Reconcile charge, tapped steel, residues and carbon per heat. Aggregate conforming heats by route and normalize to reference flow."
       unit: "kg; m3; MJ"
       frequency: "per heat; monthly reconciliation"
       temporal_coverage: "12 representative months or complete shorter campaign"
       site_scope: "all vessels and attributed auxiliaries"
-      aggregation_rule: "Aggregate conforming heats by route and normalize to reference flow."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibrated equipment; complete heat sheets; laboratory and off-gas reconciliation"
     - protocol_id: cp_secondary_metallurgy_records
       process_id: "secondary_metallurgy"
       flow_role: "liquid steel, alloy, gas, energy, residue and direct-emission records"
       record_type: "heat sheets; issue records; scales; meters; chemistry"
       raw_fields: "heat; transfer mass; alloy identity and assay; addition; gas; energy; chemistry; temperature; destination"
-      collection_method: "Link every addition and utility to the heat and reconcile transfer to casting."
+      collection_method: "Link every addition and utility to the heat and reconcile transfer to casting. Sum heat-specific records and normalize to reference flow."
       unit: "kg; m3; MJ"
       frequency: "per heat; monthly reconciliation"
       temporal_coverage: "12 representative months or complete shorter campaign"
       site_scope: "all refining units used for declared grade"
-      aggregation_rule: "Sum heat-specific records and normalize to reference flow."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "certificates; calibration; chemistry; heat genealogy"
     - protocol_id: cp_casting_records
       process_id: "primary_casting"
       flow_role: "liquid steel, consumable, water, energy, product, residue and direct-emission records"
       record_type: "casting logs; scales; meters; quality and dispatch records"
       raw_fields: "heat; route; input; form; dimensions; consumable; water; energy; product; residue; destination"
-      collection_method: "Reconcile heat genealogy through casting, conditioning and release."
+      collection_method: "Reconcile heat genealogy through casting, conditioning and release. Sum dispatch-ready product and attributable exchanges; normalize to 1,000 kg."
       unit: "kg; m3; MJ"
       frequency: "per heat or sequence; monthly reconciliation"
       temporal_coverage: "12 representative months or complete shorter campaign"
       site_scope: "all casting and included conditioning operations"
-      aggregation_rule: "Sum dispatch-ready product and attributable exchanges; normalize to 1,000 kg."
+      aggregation_rule: "per 1000 kg reference flow"
       quality_evidence: "calibration; casting log; release; waste and wastewater records"
   calculation_rules:
     - id: calc_reference_normalization
@@ -1319,19 +1319,19 @@ data_sources:
     used_for: "Route distinction, plant activity data and direct fossil CO2 carbon balance"
 normative_context:
   normalization: "utf8-lf-v1"
-  source_sha256: "sha256:0998791fa633b67c0133d2ad7ec9beb3ccbcf44824b73032c32e3229272e469f"
+  source_sha256: "sha256:a3b4030af50407aa8ff2b8d473be032ab426bec3e5d732a29e08b185e9b68a20"
   identity_scope: "projection_snapshot"
   units:
-    - unit_id: "normative_5295"
+    - unit_id: "normative_5338"
       family: "system_boundary"
       span:
         start:
-          offset: 5295
-          line: 61
+          offset: 5338
+          line: 63
           column: 1
         end:
-          offset: 8400
-          line: 83
+          offset: 8443
+          line: 85
           column: 1
       markdown: "## 5. System Boundary\n\nThe foreground package covers material receipt and handling; any on-site iron-unit production claimed by the dataset; primary steelmaking; secondary metallurgy and alloy adjustment; casting and declared primary conditioning; attributed internal transport, energy and gas systems; water management; emission control; and treatment or recovery of residues generated before the steelworks gate. Purchased inputs require compatible upstream datasets and are not recreated as foreground processes unless physically produced inside the declared site boundary.\n\n### Boundary Abstraction\n\n| Field | Value |\n| --- | --- |\n| declared_starting_condition | Declare whether iron units enter as ore or pellets processed on-site, purchased hot metal, purchased DRI or HBI, or prepared ferrous scrap, and identify the first foreground custody point. |\n| starting_condition_role | Prevent omission or double counting where integrated ironmaking, purchased intermediates and recycled metallic inputs meet steelmaking. |\n| product_classification_scope | Alloy steel in solid ingot or other primary form and cast semi-finished alloy steel before rolling, forging, extrusion, drawing, coating or article manufacture. |\n| recursive_input_rule | Record internally returned alloy-steel crop or reject once as output and once as input, then cancel in aggregation; externally purchased scrap uses an upstream dataset and is not the reference product. |\n| upstream_dataset_requirement | Link every purchased ore, pellet, coke, DRI or HBI, hot metal, scrap, ferro-alloy, flux, deoxidizer, gas, fuel, electricity, water and mould consumable to a state-, geography- and technology-compatible upstream dataset. |\n| disclosure | Disclose geography, period, grade or grade mix, delivery form, route and charge shares, casting route, recycled-content accounting, imported and exported process gases, purchased intermediates, co-product treatment, waste destinations and exclusions. |\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `boundary_cradle_to_gate` | foreground and linked upstream system | Include steelmaking and necessary on-site ancillary services through dispatch readiness, and link externally supplied materials, energy and consumables to upstream production and transport without double counting. | worldsteel-lci-methodology-2017 |\n| `boundary_route_specificity` | BF-BOF, DRI and EAF routes | Model only declared route processes and charge shares; preserve route-specific direct emissions and intermediates. | eu-jrc-iron-steel-bref-2013; ipcc-2006-metal-industry |\n| `boundary_downstream_exclusion` | operations after primary casting | Exclude downstream rolling, forging, extrusion, drawing, coating and finished-product manufacture; identify included primary conditioning and its measured losses. | unsd-cpc-3.0-2025 |\n| `boundary_internal_flows` | internal materials and process gases | Record production and consumption consistently, cancel identical internal transfers only in aggregation, and disclose net imports and exports. | worldsteel-lci-methodology-2017 |\n\n"
       headings:
@@ -1350,12 +1350,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 5295
-              line: 61
+              offset: 5338
+              line: 63
               column: 1
             end:
-              offset: 5316
-              line: 61
+              offset: 5359
+              line: 63
               column: 22
           text: "## 5. System Boundary"
           depth: 2
@@ -1370,16 +1370,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_44639"
+    - unit_id: "normative_46736"
       family: "allocation"
       span:
         start:
-          offset: 44639
-          line: 855
+          offset: 46736
+          line: 949
           column: 1
         end:
-          offset: 46094
-          line: 865
+          offset: 48191
+          line: 959
           column: 1
       markdown: "## 7. Allocation and Co-product Handling\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `allocation_subdivide_first` | route processes and metered utilities | Avoid allocation by subdividing separately measured processes; attribute shared utilities with documented causal meter, operating-time or energy balances. | worldsteel-lci-methodology-2017 |\n| `allocation_internal_recycling` | returned scrap, dust, scale, slag and process gases | Record production and consumption at process boundaries, then cancel identical internal transfers; never claim external credit for material remaining inside the system. | worldsteel-lci-methodology-2017 |\n| `allocation_external_coproducts` | net exported slag, process gas or recovered material with demonstrated market use | Use system expansion only when actual use and a functionally equivalent displaced product are documented; disclose substitution and sensitivity. | worldsteel-lci-methodology-2017 |\n| `allocation_waste_status` | residues without demonstrated market demand or use | Model actual waste treatment or disposal; split quantities when one residue has both recovery and waste destinations. | worldsteel-lci-methodology-2017 |\n| `allocation_multiple_grades` | campaigns producing multiple saleable grades or forms | Prefer heat-specific subdivision; if shared burdens remain, allocate by net saleable mass and disclose affected processes, products and sensitivity. |  |\n\n"
       headings:
@@ -1398,12 +1398,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 44639
-              line: 855
+              offset: 46736
+              line: 949
               column: 1
             end:
-              offset: 44679
-              line: 855
+              offset: 46776
+              line: 949
               column: 41
           text: "## 7. Allocation and Co-product Handling"
           depth: 2
@@ -1418,16 +1418,16 @@ normative_context:
               line: 2
               column: 1
           markdown: "---\n"
-    - unit_id: "normative_52277"
+    - unit_id: "normative_54647"
       family: "validation"
       span:
         start:
-          offset: 52277
-          line: 898
+          offset: 54647
+          line: 994
           column: 1
         end:
-          offset: 54058
-          line: 911
+          offset: 56428
+          line: 1007
           column: 1
       markdown: "## 9. Validation Rules\n\n| rule_id | Applies to | Rule | source_ids |\n| --- | --- | --- | --- |\n| `validate_reference_quantity` | reference product | Normalized net saleable output must equal 1,000 kg with Mass and kg. |  |\n| `validate_required_qualifiers` | reference-flow metadata | Fail completeness when grade, form, dimensions, route and charge shares, casting route, recycled-input accounting, geography, period or conditioning state is absent. | unsd-cpc-3.0-2025 |\n| `validate_route_processes` | process map and inventory | Require primary steelmaking, secondary metallurgy and casting; require iron-unit production only when on-site and reject undeclared route exchanges. | eu-jrc-iron-steel-bref-2013; ipcc-2006-metal-industry |\n| `validate_internal_transfers` | internal transfers | Producing and consuming quantities, identities and periods must match before cancellation. | worldsteel-lci-methodology-2017 |\n| `validate_direct_co2` | fossil CO2 rows | Reconcile calculated and measured CO2 and demonstrate that combustion and process emissions are not double counted. | ipcc-2006-metal-industry |\n| `validate_mass_balance` | process and package totals | Report each signed residual and investigate rather than assign unexplained residuals to product. | eu-jrc-iron-steel-bref-2013 |\n| `validate_coproduct_claims` | exported co-products | Permit avoided-burden claims only with documented use, functional equivalence, substituted product, quantity and sensitivity. | worldsteel-lci-methodology-2017 |\n| `validate_uuid_status` | reference and inventory flows | Before activation, directly verify every UUID as public state 100 with matching names, type, classification, property, unit group, state, geography, technology and comment; keep unresolved rows explicit. |  |\n\n"
       headings:
@@ -1446,12 +1446,12 @@ normative_context:
         - kind: "heading"
           span:
             start:
-              offset: 52277
-              line: 898
+              offset: 54647
+              line: 994
               column: 1
             end:
-              offset: 52299
-              line: 898
+              offset: 54669
+              line: 994
               column: 23
           text: "## 9. Validation Rules"
           depth: 2
@@ -1470,285 +1470,285 @@ normative_context:
     - pointer: "/system_boundary/rules/0"
       rule_id: "system_boundary_rule_1"
       identity_kind: "snapshot_local"
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 5318
-          line: 63
+          offset: 5361
+          line: 65
           column: 1
         end:
-          offset: 5871
-          line: 63
+          offset: 5914
+          line: 65
           column: 554
     - pointer: "/system_boundary/rules/1"
       rule_id: "boundary_cradle_to_gate"
       identity_kind: "explicit"
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 7340
-          line: 78
+          offset: 7383
+          line: 80
           column: 1
         end:
-          offset: 7659
-          line: 78
+          offset: 7702
+          line: 80
           column: 320
     - pointer: "/system_boundary/rules/2"
       rule_id: "boundary_route_specificity"
       identity_kind: "explicit"
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 7660
-          line: 79
+          offset: 7703
+          line: 81
           column: 1
         end:
-          offset: 7894
-          line: 79
+          offset: 7937
+          line: 81
           column: 235
     - pointer: "/system_boundary/rules/3"
       rule_id: "boundary_downstream_exclusion"
       identity_kind: "explicit"
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 7895
-          line: 80
+          offset: 7938
+          line: 82
           column: 1
         end:
-          offset: 8150
-          line: 80
+          offset: 8193
+          line: 82
           column: 256
     - pointer: "/system_boundary/rules/4"
       rule_id: "boundary_internal_flows"
       identity_kind: "explicit"
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 8151
-          line: 81
+          offset: 8194
+          line: 83
           column: 1
         end:
-          offset: 8398
-          line: 81
+          offset: 8441
+          line: 83
           column: 248
     - pointer: "/allocation_rules/0"
       rule_id: "allocation_subdivide_first"
       identity_kind: "explicit"
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 44752
-          line: 859
+          offset: 46849
+          line: 953
           column: 1
         end:
-          offset: 45015
-          line: 859
+          offset: 47112
+          line: 953
           column: 264
     - pointer: "/allocation_rules/1"
       rule_id: "allocation_internal_recycling"
       identity_kind: "explicit"
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 45016
-          line: 860
+          offset: 47113
+          line: 954
           column: 1
         end:
-          offset: 45310
-          line: 860
+          offset: 47407
+          line: 954
           column: 295
     - pointer: "/allocation_rules/2"
       rule_id: "allocation_external_coproducts"
       identity_kind: "explicit"
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 45311
-          line: 861
+          offset: 47408
+          line: 955
           column: 1
         end:
-          offset: 45612
-          line: 861
+          offset: 47709
+          line: 955
           column: 302
     - pointer: "/allocation_rules/3"
       rule_id: "allocation_waste_status"
       identity_kind: "explicit"
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 45613
-          line: 862
+          offset: 47710
+          line: 956
           column: 1
         end:
-          offset: 45849
-          line: 862
+          offset: 47946
+          line: 956
           column: 237
     - pointer: "/allocation_rules/4"
       rule_id: "allocation_multiple_grades"
       identity_kind: "explicit"
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 45850
-          line: 863
+          offset: 47947
+          line: 957
           column: 1
         end:
-          offset: 46092
-          line: 863
+          offset: 48189
+          line: 957
           column: 243
     - pointer: "/validation_rules/0"
       rule_id: "validate_reference_quantity"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 52372
-          line: 902
+          offset: 54742
+          line: 998
           column: 1
         end:
-          offset: 52499
-          line: 902
+          offset: 54869
+          line: 998
           column: 128
     - pointer: "/validation_rules/1"
       rule_id: "validate_required_qualifiers"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 52500
-          line: 903
+          offset: 54870
+          line: 999
           column: 1
         end:
-          offset: 52748
-          line: 903
+          offset: 55118
+          line: 999
           column: 249
     - pointer: "/validation_rules/2"
       rule_id: "validate_route_processes"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 52749
-          line: 904
+          offset: 55119
+          line: 1000
           column: 1
         end:
-          offset: 53014
-          line: 904
+          offset: 55384
+          line: 1000
           column: 266
     - pointer: "/validation_rules/3"
       rule_id: "validate_internal_transfers"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 53015
-          line: 905
+          offset: 55385
+          line: 1001
           column: 1
         end:
-          offset: 53196
-          line: 905
+          offset: 55566
+          line: 1001
           column: 182
     - pointer: "/validation_rules/4"
       rule_id: "validate_direct_co2"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 53197
-          line: 906
+          offset: 55567
+          line: 1002
           column: 1
         end:
-          offset: 53385
-          line: 906
+          offset: 55755
+          line: 1002
           column: 189
     - pointer: "/validation_rules/5"
       rule_id: "validate_mass_balance"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 53386
-          line: 907
+          offset: 55756
+          line: 1003
           column: 1
         end:
-          offset: 53571
-          line: 907
+          offset: 55941
+          line: 1003
           column: 186
     - pointer: "/validation_rules/6"
       rule_id: "validate_coproduct_claims"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 53572
-          line: 908
+          offset: 55942
+          line: 1004
           column: 1
         end:
-          offset: 53788
-          line: 908
+          offset: 56158
+          line: 1004
           column: 217
     - pointer: "/validation_rules/7"
       rule_id: "validate_uuid_status"
       identity_kind: "explicit"
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 53789
-          line: 909
+          offset: 56159
+          line: 1005
           column: 1
         end:
-          offset: 54056
-          line: 909
+          offset: 56426
+          line: 1005
           column: 268
   diagnostics:
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 5295
-          line: 61
+          offset: 5338
+          line: 63
           column: 1
         end:
-          offset: 5316
-          line: 61
+          offset: 5359
+          line: 63
           column: 22
     - code: "NON_RULE_TABLE"
       message: "Table has no rule or requirement column; complete H2 source retained without inferring normative rows."
-      unit_id: "normative_5295"
+      unit_id: "normative_5338"
       source_span:
         start:
-          offset: 5899
-          line: 67
+          offset: 5942
+          line: 69
           column: 1
         end:
-          offset: 7267
-          line: 74
+          offset: 7310
+          line: 76
           column: 268
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_44639"
+      unit_id: "normative_46736"
       source_span:
         start:
-          offset: 44639
-          line: 855
+          offset: 46736
+          line: 949
           column: 1
         end:
-          offset: 44679
-          line: 855
+          offset: 46776
+          line: 949
           column: 41
     - code: "AMBIGUOUS_PROSE_ATTACHMENT"
       message: "Ancestor preamble may govern this family; exact structural ancestor source retained separately without inferring applicability. Rule extraction remains scoped to this H2."
-      unit_id: "normative_52277"
+      unit_id: "normative_54647"
       source_span:
         start:
-          offset: 52277
-          line: 898
+          offset: 54647
+          line: 994
           column: 1
         end:
-          offset: 52299
-          line: 898
+          offset: 54669
+          line: 994
           column: 23
 projection_metadata:
   contract_version: "2"
@@ -1757,5 +1757,5 @@ projection_metadata:
     path: "pcr.en-US.md"
     normalization: "utf8-lf-v1"
     hash_algorithm: "sha256"
-    sha256: "sha256:0998791fa633b67c0133d2ad7ec9beb3ccbcf44824b73032c32e3229272e469f"
-  generated_content_sha256: "sha256:d7ce60003b7f9d94b92b0cdd074ea04e2d938c37f9921e7f77e8b2501290c5d8"
+    sha256: "sha256:a3b4030af50407aa8ff2b8d473be032ab426bec3e5d732a29e08b185e9b68a20"
+  generated_content_sha256: "sha256:59e53923cab569ed7b96ff5be8b8e0155ab3f31a54bbda7d4322a8f626ab050e"

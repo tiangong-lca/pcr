@@ -46,11 +46,11 @@ reported and the reference-flow qualifiers remain representative.
 | How much | 1 kg net saleable material on the declared as-sold mass basis |
 | How well | Meets the declared species or taxon, cultivar or strain, propagation-material type, viability or establishment criterion, phytosanitary or contamination status, size or grade, and carrier or growing-medium specification |
 | How long or cycle | One completed production batch or crop cycle ending at the producer gate; production duration and any dormancy, storage, or incubation interval declared |
-| reference_flow_link | The reference flow is the final saleable output of `grading_and_gate_preparation`, normalized to 1 kg net saleable material |
+| reference_flow_link | `reference_product` |
 
 | Field | Value |
 | --- | --- |
-| Reference amount | 1 kg |
+| Reference amount | 1 |
 | Reference product flow | Planting or propagation material; exact Tiangong product-flow UUID pending correction of the CPC-matched generic flow's reference-property defect |
 | Reference flow property | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | Reference unit group | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -62,6 +62,8 @@ metadata, process notes, reference-flow comment, product description, or an equi
 required qualifiers make the reference flow definition incomplete for that data package. The mass reference provides
 an inventory normalization basis only; it does not establish functional equivalence among species, grades, planting
 units, or mushroom-spawn formulations.
+
+Product and gate — The reference flow is the final saleable output of `grading_and_gate_preparation`, normalized to 1 kg net saleable material
 
 ## 4. Measurement and Unit Rules
 
@@ -117,13 +119,15 @@ units, or mushroom-spawn formulations.
 Purchased or internally transferred plants, bulbs, roots, cuttings, slips, cultures, inoculum, or other source
 material crosses the setup boundary when it is assigned to the production batch.
 
+Source basis — per established propagation batch.
+
 - Selected flow: Route-specific propagation material; use a verified species- and state-appropriate Tiangong flow when available
 - Flow property / unit: Mass / kg and, where meaningful, number of items / item
 - Amount rule: Measured received or transferred quantity assigned to the batch, with internally maintained mother stock allocated only for measured renewal, maintenance, or harvested propagule burdens
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per established propagation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_source_material`
 - Sources: `ippc-ispm-36-2012`
@@ -134,13 +138,15 @@ Growing medium is recorded when it is filled into beds, trays, pots, plugs, or o
 Tiangong flow below is selected only when the recorded product matches that description; other formulations require
 a verified formulation-appropriate flow.
 
+Source basis — per established propagation batch.
+
 - Selected flow: Growing medium, peat-free (nursery substrate) `23acdfcc-398e-4755-b93b-8a246fc992e5`, when applicable
 - Flow property / unit: Mass / kg
 - Amount rule: Measured batch mass by formulation, including moisture condition and any reused fraction
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per established propagation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium_and_carrier`
 - Sources: `wur-floripefcr-2024`; `ippc-ispm-36-2012`
@@ -150,13 +156,15 @@ a verified formulation-appropriate flow.
 For mushroom spawn, record the sterilized carrier receiving the fungal culture. The wheat flow is selected only for
 wheat carrier; sorghum, millet, sawdust, compost, or other carriers require a verified carrier-specific flow.
 
+Source basis — per inoculated spawn batch.
+
 - Selected flow: Wheat `12da5e7d-9b93-4404-8c7d-08f98bec6238`, when wheat is the recorded carrier
 - Flow property / unit: Mass / kg
 - Amount rule: Measured dry and as-loaded carrier mass assigned to the spawn batch; report carrier identity and moisture basis
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per inoculated spawn batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_medium_and_carrier`
 - Sources: `fao-mushroom-cultivation-2001`
@@ -166,13 +174,15 @@ wheat carrier; sorghum, millet, sawdust, compost, or other carriers require a ve
 Water used to mix media, soak carriers, wash reusable equipment, or sanitize the setup area is included when it is
 consumed within this process.
 
+Source basis — per established propagation batch.
+
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered process volume or allocated supplier volume; separate water incorporated in product from cleaning discharge
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per established propagation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `wur-floripefcr-2024`; `fao-mushroom-cultivation-2001`
@@ -196,13 +206,15 @@ flow in the concrete dataset and reconciled with `cp_water`; do not also record 
 The prepared, planted, rooted, grafted, or inoculated batch is an internal product output transferred to nursery
 growth or spawn incubation.
 
+Source basis — per established propagation batch.
+
 - Selected flow: Internal established propagation batch; no external product-flow UUID required
 - Flow property / unit: Mass / kg and batch count / batch
 - Amount rule: Calculated from source material, medium or carrier, water retained, containers, and measured setup rejects
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per established propagation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_setup_yield`
 - Sources: `fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -214,13 +226,15 @@ growth or spawn incubation.
 Non-conforming source material, contaminated carrier, spilled medium, and unusable setup material are recorded
 before on-site treatment, composting, disinfection, or off-site transfer.
 
+Source basis — per established propagation batch.
+
 - Selected flow: Route-specific biological or mixed setup waste; select a verified waste flow in the concrete dataset
 - Flow property / unit: Mass / kg
 - Amount rule: Measured reject mass by material and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per established propagation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 - Sources: `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001`
@@ -240,13 +254,15 @@ combustion in the concrete dataset when they cross the environmental boundary.
 
 The internal output from `propagation_setup` is transferred without adding an upstream burden a second time.
 
+Source basis — per growth or incubation batch.
+
 - Selected flow: Internal established propagation batch
 - Flow property / unit: Mass / kg and batch count / batch
 - Amount rule: Equal to the transferred output of `established_batch`
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per growth or incubation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_setup_yield`
 - Sources: `fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -256,13 +272,15 @@ The internal output from `propagation_setup` is transferred without adding an up
 Include irrigation, misting, fertigation, humidity control, washing, and incubation-room sanitation water. Record
 recirculated water separately from make-up water and purge or discharge.
 
+Source basis — per viable batch transferred to grading.
+
 - Selected flow: water `419682fe-60fb-4b43-be89-bf2824b51104`
 - Flow property / unit: Volume / m3
 - Amount rule: Metered make-up water and other blue water use allocated to the declared crop or spawn batch
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per viable batch transferred to grading
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_water`
 - Sources: `wur-floripefcr-2024`; `ippc-ispm-36-2012`
@@ -272,13 +290,15 @@ recirculated water separately from make-up water and purge or discharge.
 Record fertilizer and amendment products for nursery-grown plants. Mushroom-spawn nutrients already present in the
 declared carrier are not duplicated here.
 
+Source basis — per viable batch transferred to grading.
+
 - Selected flow: Other mineral or chemical fertilizers containing at least two nutrients, n.e.c. `82940075-2add-45f5-8fdd-8126dcd0c759`, only when the purchased product matches
 - Flow property / unit: Mass / kg product; kg N, P, and K reported separately
 - Amount rule: Purchased or mixed formulated-product mass applied to the batch, reconciled with opening stock, receipts, closing stock, and losses
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per viable batch transferred to grading
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nutrients_and_treatments`
 - Sources: `wur-floripefcr-2024`
@@ -288,13 +308,15 @@ declared carrier are not duplicated here.
 Include plant-protection products, disinfectants, and sanitation chemicals actually applied. Keep biological crop
 protection and physical treatments separately identifiable.
 
+Source basis — per viable batch transferred to grading.
+
 - Selected flow: Pesticides `4b5aaf18-4297-4ff1-aaef-237d08e4b8f1`, only for a matching formulated product; otherwise select a verified treatment-specific flow
 - Flow property / unit: Mass / kg formulated product and kg active ingredient
 - Amount rule: Measured product use assigned to the batch by application or sanitation log
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per viable batch transferred to grading
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_nutrients_and_treatments`
 - Sources: `ippc-ispm-36-2012`; `wur-floripefcr-2024`
@@ -305,13 +327,15 @@ Include electricity for pumps, lighting, ventilation, cooling, environmental con
 monitoring, and handling. Select a verified geography- and voltage-appropriate electricity flow in the concrete
 dataset.
 
+Source basis — per viable batch transferred to grading.
+
 - Selected flow: Site electricity supply; Tiangong candidate `3d76981f-964a-4865-b588-0e067a2a1163` requires flow-property verification before adoption
 - Flow property / unit: Energy / kWh
 - Amount rule: Metered electricity or documented submeter allocation to the declared batch and production period
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per viable batch transferred to grading
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -322,13 +346,15 @@ Include route-specific heating of protected production, carrier sterilization, p
 or humidity control. Preserve the actual carrier and do not add steam if its generating fuel or purchased heat is
 already recorded for the same service.
 
+Source basis — per viable batch transferred to grading.
+
 - Selected flow: Steam `293f9fd9-5182-4d35-8aa5-ce73d4f322b7`, when purchased or separately generated steam is the recorded carrier
 - Flow property / unit: Mass / kg steam and associated energy / MJ; other fuels in their native units
 - Amount rule: Metered thermal carrier or fuel quantity assigned to the batch; for in-house generation retain efficiency and exported-energy records
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Technology-specific (`technology_specific`)
-- Normalization basis: per viable batch transferred to grading
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `fao-mushroom-cultivation-2001`; `wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -352,13 +378,15 @@ when they cross the environmental boundary. Do not duplicate supplied technosphe
 The nursery-grown or incubated batch meeting the internal transfer criterion is weighed or counted before final
 grading.
 
+Source basis — per growth or incubation batch.
+
 - Selected flow: Internal viable propagation batch
 - Flow property / unit: Mass / kg and item or package count where applicable
 - Amount rule: Measured transfer mass and count after growth or incubation, before final grading
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per growth or incubation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_and_quality`
 - Sources: `fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -370,13 +398,15 @@ grading.
 Dead, diseased, off-grade, contaminated, or otherwise non-saleable material removed during growth or incubation is
 recorded before any sanitation, reprocessing, composting, or disposal.
 
+Source basis — per growth or incubation batch.
+
 - Selected flow: Route-specific biological waste; select a verified waste flow in the concrete dataset
 - Flow property / unit: Mass / kg
 - Amount rule: Measured cull or contamination mass by reason and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per growth or incubation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 - Sources: `ippc-ispm-36-2012`; `fao-mushroom-cultivation-2001`
@@ -386,13 +416,15 @@ recorded before any sanitation, reprocessing, composting, or disposal.
 Wastewater and nutrient-solution purge leaving the foreground site are recorded by destination, with measured volume
 and available nutrient, disinfectant, or contaminant concentrations.
 
+Source basis — per growth or incubation batch.
+
 - Selected flow: Route- and treatment-specific wastewater flow selected in the concrete dataset
 - Flow property / unit: Volume / m3
 - Amount rule: Metered discharge volume by destination; composition calculated only from paired volume and representative concentration measurements
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per growth or incubation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 - Sources: `wur-floripefcr-2024`
@@ -405,13 +437,15 @@ Record measured emissions or calculate them with a declared reviewed method from
 recirculation losses, discharges, and treatment records. Do not infer a universal emission factor from purchased
 product mass.
 
+Source basis — per growth or incubation batch.
+
 - Selected flow: Substance- and compartment-specific elementary flows selected in the concrete dataset
 - Flow property / unit: Mass / kg emitted substance
 - Amount rule: Measured discharge or declared method calculation from collected foreground inputs and site conditions
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per growth or incubation batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_waste_and_discharge`
 - Sources: `wur-floripefcr-2024`
@@ -426,13 +460,15 @@ product mass.
 
 The viable batch from growth or incubation enters final grading without duplicating prior burdens.
 
+Source basis — per final grading batch.
+
 - Selected flow: Internal viable propagation batch
 - Flow property / unit: Mass / kg and item or package count where applicable
 - Amount rule: Equal to the transferred output of `viable_batch`
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per final grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_batch_yield_and_quality`
 - Sources: `fao-quality-planting-material`; `fao-mushroom-cultivation-2001`
@@ -443,13 +479,15 @@ Record pots, plugs, trays, sleeves, bags, bottles, labels, ties, and other packa
 Reusable transport items are amortized by documented trips and losses and remain excluded from reference-product
 mass.
 
+Source basis — per saleable grading batch.
+
 - Selected flow: Material- and article-specific packaging flows selected in the concrete dataset
 - Flow property / unit: Mass / kg and number of items / item
 - Amount rule: Measured packaging mass and count assigned to saleable output, with recycled content and reuse rate retained where claimed
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: per saleable grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_packaging`
 - Sources: `wur-floripefcr-2024`; `ingram-et-al-2019-landscape-plants`
@@ -459,13 +497,15 @@ mass.
 Include electricity, water, and treatment products used for final cleaning, grading, weighing, labelling, and gate
 storage when not already captured by a whole-site allocation.
 
+Source basis — per saleable grading batch.
+
 - Selected flow: Utility-specific verified flows selected in the concrete dataset
 - Flow property / unit: kWh, MJ, m3, or kg as applicable
 - Amount rule: Metered or documented allocation to final grading and gate preparation
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per saleable grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_energy`
 - Sources: `wur-floripefcr-2024`
@@ -489,12 +529,14 @@ The final marketable output is weighed on the declared net as-sold basis and car
 qualifiers. The exact CPC-matched Tiangong generic product-flow UUID is withheld until its reference-property defect
 is corrected or a suitable replacement is published.
 
+Output measurement — 1 kg net saleable output, excluding detachable containers and packaging and including declared inseparable carrier or growing medium.
+
 - Selected flow: Planting or propagation material; exact verified Tiangong product-flow UUID pending
 - Flow property / unit: Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- Amount rule: 1 kg net saleable output, excluding detachable containers and packaging and including declared inseparable carrier or growing medium
+- Amount rule: 1 kg
 - Value mode: Calculated value (`calculated_value`)
 - Specificity: Product-specific (`product_specific`)
-- Normalization basis: PCR reference flow
+- Normalization basis: per 1 kg reference flow
 - Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Calculated from collection (`calculated_from_collection`)
 - Collection protocol: `cp_batch_yield_and_quality`
@@ -507,13 +549,15 @@ is corrected or a suitable replacement is published.
 Final off-grade product, trimming, broken containers, damaged packaging, and laboratory or phytosanitary samples not
 returned to the saleable lot are recorded before treatment or transfer.
 
+Source basis — per final grading batch.
+
 - Selected flow: Material-specific waste flows selected in the concrete dataset
 - Flow property / unit: Mass / kg
 - Amount rule: Measured mass by waste type, cause, and destination
 - Value mode: Foreground record (`foreground_record`)
 - Specificity: Site-specific (`site_specific`)
-- Normalization basis: per final grading batch
-- Basis kind: Process output (`process_output`)
+- Normalization basis: per 1 kg reference flow
+- Basis kind: Reference flow (`reference_flow`)
 - Evidence kind: Collected record (`collected_record`)
 - Collection protocol: `cp_waste_and_discharge`
 - Sources: `ippc-ispm-36-2012`; `wur-floripefcr-2024`
@@ -539,15 +583,15 @@ when measured or calculated with a declared reviewed method.
 
 | protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_source_material` | `propagation_setup` | Source biological propagation material | Supplier receipt, internal transfer, and lot-identity record | supplier; source lot; taxon; cultivar, clone, or strain; material type; origin; received mass; count; health or contamination status; treatment; destination batch | Reconcile receiving, transfer, quarantine, and production records by lot | kg; item; lot | Every receipt or transfer | Full represented production period | All source-material receiving points for included sites | Sum mass and count by source lot and destination batch; retain rejected receipts separately | Supplier document, lot label, inspection or test record, and forward/backward traceability |
-| `cp_medium_and_carrier` | `propagation_setup` | Growing medium, substrate, or spawn carrier | Batch formulation and issue record | material identity; supplier; formulation; dry or as-received mass; moisture; reused mass; container or bed destination; carrier treatment | Weigh ingredients and reconcile inventory issues to prepared batches | kg; % moisture | Every preparation batch | Full represented production period | All media and carrier preparation for included products | Sum by formulation and batch; do not combine peat, coir, mineral, soil, grain, or other materially different carriers without disclosure | Scale record, formulation sheet, supplier specification, and treatment log |
-| `cp_water` | `propagation_setup`; `growth_and_incubation` | Water input, recirculation, and discharge | Meter, supplier invoice, tank, and irrigation-control record | source; meter opening and closing; make-up volume; recirculated volume; incorporated volume; discharge volume; allocation driver; date | Read dedicated meters where available; otherwise reconcile site balance and documented allocation | m3 | Meter interval and each batch or irrigation cycle where available | Full production cycle and at least the represented annual operating period for continuous sites | All included production zones and water sources | Sum make-up water by source; keep recirculation and discharge separate; normalize to saleable output | Calibrated meter, invoice reconciliation, irrigation controller export, and water-balance check |
-| `cp_nutrients_and_treatments` | `growth_and_incubation` | Fertilizers, amendments, crop protection, disinfectants, and sanitation products | Purchase, stock, mixing, and application record | product; formulation; active ingredient; N, P, K content; opening stock; receipts; closing stock; applied mass; batch or area; date; treatment reason | Reconcile stock balance and application logs; retain product labels and concentration calculations | kg product; kg nutrient or active ingredient | Every application or sanitation event; stock reconciliation at least monthly | Full represented production period | All included production areas and clean or incubation rooms | Sum formulated product and active or nutrient mass by product and batch; report unexplained stock variance | Invoice, stock record, application log, calibration record, label or safety data sheet |
-| `cp_energy` | `growth_and_incubation`; `grading_and_gate_preparation` | Electricity, fuel, heat, steam, cooling, and gate utilities | Meter, fuel receipt, boiler, CHP, chamber-cycle, and equipment log | carrier; meter opening and closing; purchased quantity; generated quantity; exports; efficiency; equipment; batch; operating time; allocation driver | Use submeters first; otherwise reconcile site energy and documented causal allocation | kWh; MJ; kg steam; native fuel unit | Meter interval and every sterilization or major thermal cycle | Full production cycle and represented annual operating period | All included buildings, fields, greenhouses, clean rooms, incubators, and gate areas | Preserve carriers; sum by process and batch; subtract exports only as separately reported outputs | Meter calibration, invoice reconciliation, fuel log, boiler or CHP record, and cycle record |
-| `cp_setup_yield` | `propagation_setup` | Established propagation batch and setup rejects | Batch mass-balance record | source mass; medium or carrier mass; retained water; container mass; established batch mass; setup reject mass; unexplained difference | Weigh or count inputs, internal output, and rejects for the same batch boundary | kg; item; batch | Every setup batch or representative sampled batches with coverage declared | Full represented production period | All included setup routes | Reconcile inputs to established batch, separately delivered container mass, rejects, and measured stock change | Signed batch sheet, scale checks, and mass-balance review |
-| `cp_batch_yield_and_quality` | `growth_and_incubation`; `grading_and_gate_preparation` | Viable transfer batch, saleable output, grade, and viability | Production, grading, inspection, test, and packing record | batch; taxon or strain; start date; end date; route; input count or mass; viable transfer mass; saleable net mass; count; grade; viability or establishment test; pest or contamination finding; rejected mass; weighing condition | Weigh and count the same lot; apply declared quality test and retain sample plan | kg; item; % viability; lot | Every saleable batch | Full production cycle; aggregate only comparable batches | All included production and grading sites | Sum saleable net mass and count by homogeneous product and route; calculate weighted quality metrics from tested units | Calibrated scale, packing record, inspection or laboratory result, sample plan, and traceability record |
-| `cp_packaging` | `grading_and_gate_preparation` | Containers and packaging | Bill of materials, issue, return, and reuse record | article; material; mass per item; item count; recycled content; reusable trips; losses; supplier; destination batch | Weigh representative articles and reconcile issued and returned counts | kg; item; trip | Each packaging specification and saleable batch | Full represented production period | All gate preparation and packing operations | Multiply verified mass per item by net issued count; divide reusable packaging by documented completed trips and include loss replacements | Supplier specification, sample weighing, stock reconciliation, and return log |
-| `cp_waste_and_discharge` | all processes | Biological rejects, contaminated material, packaging waste, wastewater, and direct emissions | Waste ticket, on-site treatment log, discharge meter, sample, and calculation record | waste type; origin batch; mass or volume; contamination reason; treatment; destination; discharge volume; concentration; sample time; calculation method | Weigh transfers; meter discharges; pair representative samples with matching volumes; document on-site treatment | kg; m3; kg substance | Every transfer or treatment batch; discharge sampling at declared frequency | Full represented production period | All included waste and discharge points | Sum gross outputs by type and destination; never net recycling or treatment credits against input quantities | Licensed transfer record, scale ticket, treatment log, laboratory result, and mass or water balance |
+| `cp_source_material` | `propagation_setup` | Source biological propagation material | Supplier receipt, internal transfer, and lot-identity record | supplier; source lot; taxon; cultivar, clone, or strain; material type; origin; received mass; count; health or contamination status; treatment; destination batch | Reconcile receiving, transfer, quarantine, and production records by lot. Sum mass and count by source lot and destination batch; retain rejected receipts separately | kg; item; lot | Every receipt or transfer | Full represented production period | All source-material receiving points for included sites | per 1 kg reference flow | Supplier document, lot label, inspection or test record, and forward/backward traceability |
+| `cp_medium_and_carrier` | `propagation_setup` | Growing medium, substrate, or spawn carrier | Batch formulation and issue record | material identity; supplier; formulation; dry or as-received mass; moisture; reused mass; container or bed destination; carrier treatment | Weigh ingredients and reconcile inventory issues to prepared batches. Sum by formulation and batch; do not combine peat, coir, mineral, soil, grain, or other materially different carriers without disclosure | kg; % moisture | Every preparation batch | Full represented production period | All media and carrier preparation for included products | per 1 kg reference flow | Scale record, formulation sheet, supplier specification, and treatment log |
+| `cp_water` | `propagation_setup`; `growth_and_incubation` | Water input, recirculation, and discharge | Meter, supplier invoice, tank, and irrigation-control record | source; meter opening and closing; make-up volume; recirculated volume; incorporated volume; discharge volume; allocation driver; date | Read dedicated meters where available; otherwise reconcile site balance and documented allocation. Sum make-up water by source; keep recirculation and discharge separate; normalize to saleable output | m3 | Meter interval and each batch or irrigation cycle where available | Full production cycle and at least the represented annual operating period for continuous sites | All included production zones and water sources | per 1 kg reference flow | Calibrated meter, invoice reconciliation, irrigation controller export, and water-balance check |
+| `cp_nutrients_and_treatments` | `growth_and_incubation` | Fertilizers, amendments, crop protection, disinfectants, and sanitation products | Purchase, stock, mixing, and application record | product; formulation; active ingredient; N, P, K content; opening stock; receipts; closing stock; applied mass; batch or area; date; treatment reason | Reconcile stock balance and application logs; retain product labels and concentration calculations. Sum formulated product and active or nutrient mass by product and batch; report unexplained stock variance | kg product; kg nutrient or active ingredient | Every application or sanitation event; stock reconciliation at least monthly | Full represented production period | All included production areas and clean or incubation rooms | per 1 kg reference flow | Invoice, stock record, application log, calibration record, label or safety data sheet |
+| `cp_energy` | `growth_and_incubation`; `grading_and_gate_preparation` | Electricity, fuel, heat, steam, cooling, and gate utilities | Meter, fuel receipt, boiler, CHP, chamber-cycle, and equipment log | carrier; meter opening and closing; purchased quantity; generated quantity; exports; efficiency; equipment; batch; operating time; allocation driver | Use submeters first; otherwise reconcile site energy and documented causal allocation. Preserve carriers; sum by process and batch; subtract exports only as separately reported outputs | kWh; MJ; kg steam; native fuel unit | Meter interval and every sterilization or major thermal cycle | Full production cycle and represented annual operating period | All included buildings, fields, greenhouses, clean rooms, incubators, and gate areas | per 1 kg reference flow | Meter calibration, invoice reconciliation, fuel log, boiler or CHP record, and cycle record |
+| `cp_setup_yield` | `propagation_setup` | Established propagation batch and setup rejects | Batch mass-balance record | source mass; medium or carrier mass; retained water; container mass; established batch mass; setup reject mass; unexplained difference | Weigh or count inputs, internal output, and rejects for the same batch boundary. Reconcile inputs to established batch, separately delivered container mass, rejects, and measured stock change | kg; item; batch | Every setup batch or representative sampled batches with coverage declared | Full represented production period | All included setup routes | per 1 kg reference flow | Signed batch sheet, scale checks, and mass-balance review |
+| `cp_batch_yield_and_quality` | `growth_and_incubation`; `grading_and_gate_preparation` | Viable transfer batch, saleable output, grade, and viability | Production, grading, inspection, test, and packing record | batch; taxon or strain; start date; end date; route; input count or mass; viable transfer mass; saleable net mass; count; grade; viability or establishment test; pest or contamination finding; rejected mass; weighing condition | Weigh and count the same lot; apply declared quality test and retain sample plan. Sum saleable net mass and count by homogeneous product and route; calculate weighted quality metrics from tested units | kg; item; % viability; lot | Every saleable batch | Full production cycle; aggregate only comparable batches | All included production and grading sites | per 1 kg reference flow | Calibrated scale, packing record, inspection or laboratory result, sample plan, and traceability record |
+| `cp_packaging` | `grading_and_gate_preparation` | Containers and packaging | Bill of materials, issue, return, and reuse record | article; material; mass per item; item count; recycled content; reusable trips; losses; supplier; destination batch | Weigh representative articles and reconcile issued and returned counts. Multiply verified mass per item by net issued count; divide reusable packaging by documented completed trips and include loss replacements | kg; item; trip | Each packaging specification and saleable batch | Full represented production period | All gate preparation and packing operations | per 1 kg reference flow | Supplier specification, sample weighing, stock reconciliation, and return log |
+| `cp_waste_and_discharge` | all processes | Biological rejects, contaminated material, packaging waste, wastewater, and direct emissions | Waste ticket, on-site treatment log, discharge meter, sample, and calculation record | waste type; origin batch; mass or volume; contamination reason; treatment; destination; discharge volume; concentration; sample time; calculation method | Weigh transfers; meter discharges; pair representative samples with matching volumes; document on-site treatment. Sum gross outputs by type and destination; never net recycling or treatment credits against input quantities | kg; m3; kg substance | Every transfer or treatment batch; discharge sampling at declared frequency | Full represented production period | All included waste and discharge points | per 1 kg reference flow | Licensed transfer record, scale ticket, treatment log, laboratory result, and mass or water balance |
 
 ### Calculation Rules
 
@@ -560,6 +604,7 @@ when measured or calculated with a declared reviewed method.
 | `calc_saleable_yield` | Growth, incubation, and grading | Saleable yield = net saleable reference mass / mass entering the represented growth or incubation batch. Report cull and contamination rates separately by cause. | `cp_setup_yield`; `cp_batch_yield_and_quality`; `cp_waste_and_discharge` | kg/kg and % rejects | `fao-quality-planting-material`; `fao-mushroom-cultivation-2001` |
 | `calc_discharge_emission` | Measured wastewater substances | Emitted mass = matched discharge volume × representative measured concentration, after unit conversion. Do not apply a sample from a different operating state without representativeness justification. | `cp_water`; `cp_waste_and_discharge` | kg substance | `wur-floripefcr-2024` |
 | `calc_shared_burden` | Unmetered shared operations | Allocate the gross shared amount using the declared causal driver and shares that sum to one. Use area-time and density, chamber load or volume-time, cycle time, throughput mass, or another documented driver appropriate to the operation. | `cp_energy`; production and space records | Allocated amount and allocation share | `wur-floripefcr-2024` |
+| `calc_stage_to_reference` | Exchanges measured at process level | For a stage rate, recover the total as rate × actual activity on its original basis, including the recorded yield and losses. Use measured totals directly. Report the attributable total / positive conforming final output in kg for the same lot or period. Apply allocation once. Skip this conversion for values already on the declared basis. | stage rate and corresponding activity or measured total; allocation basis; final output | exchange per 1 kg reference flow |  |
 
 ### Data Quality Requirements
 

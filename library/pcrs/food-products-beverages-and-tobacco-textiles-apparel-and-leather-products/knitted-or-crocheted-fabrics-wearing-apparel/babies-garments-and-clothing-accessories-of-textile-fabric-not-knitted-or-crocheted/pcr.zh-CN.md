@@ -35,11 +35,11 @@ sync_with: pcr.en-US.md
 | How much | 1 kg 合格产品净质量，不含销售和运输包装质量 |
 | How well | 可销售且经质量检验，符合所声明款式、婴儿尺码、纤维组成、结构、后整理、辅料和法规要求的产品 |
 | How long or cycle | 在工厂大门结束的一个完整生产批次或其他声明的代表性生产期 |
-| reference_flow_link | reference_baby_garment_output |
+| reference_flow_link | `reference_baby_garment_output` |
 
 | 字段 | 值 |
 | --- | --- |
-| 参考数量 | 1 kg |
+| 参考数量 | 1 |
 | 参考产品流 | 非针织或钩编而成的纺织品婴儿外衣和服装服饰用品 `be638ef7-ac8c-4fde-a338-0535d81d5242` |
 | 参考流属性 | Mass `93a60a56-a3c8-11da-a746-0800200b9a66` |
 | 参考单位组 | Units of mass `93a60a57-a4c8-11da-a746-0800200c9a66` |
@@ -107,7 +107,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -122,7 +122,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -137,7 +137,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -152,7 +152,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -167,7 +167,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -182,7 +182,7 @@ sync_with: pcr.en-US.md
 - 数量规则：计量的领用质量减去有记录的未用退回质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
@@ -192,13 +192,15 @@ sync_with: pcr.en-US.md
 
 记录供给排料、铺料、裁剪及直接相关抽风设备的电力。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Electricity supplied to cutting equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：计量的过程用电，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`ec-pef-2021-2279`; `afw-pefcr-3-1`
@@ -215,13 +217,15 @@ sync_with: pcr.en-US.md
 
 转移至缝制与装配的内部裁片，依据部件质量记录计算。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Cut woven baby-garment components
 - 流属性/单位：Mass / kg
 - 数量规则：面料和衬布输入减去材料特定边角料及有记录的裁剪废品
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -232,13 +236,15 @@ sync_with: pcr.en-US.md
 
 棉布边角料应与其他纤维组成分开，并记录去向。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Cotton woven fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的棉布边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -247,13 +253,15 @@ sync_with: pcr.en-US.md
 
 涤纶布边角料应单独记录，并记录去向。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Polyester woven fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的涤纶布边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -262,13 +270,15 @@ sync_with: pcr.en-US.md
 
 使用粘胶纤维类材料时应单独记录其边角料。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Viscose woven fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的粘胶纤维布边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -277,13 +287,15 @@ sync_with: pcr.en-US.md
 
 使用毛织物时应单独记录其边角料。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Wool woven fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的毛织物边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -292,13 +304,15 @@ sync_with: pcr.en-US.md
 
 使用亚麻布时应单独记录其边角料。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Flax woven fabric offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的亚麻布边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -307,13 +321,15 @@ sync_with: pcr.en-US.md
 
 热熔衬布边角料应与机织面料边角料分开。
 
+原始记录基准　每 kg 裁片产出。
+
 - 选定流：Polyester nonwoven interlining offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的涤纶衬布边角料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 裁片产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_cutting_mass_balance`
 - 来源：`afw-pefcr-3-1`
@@ -329,13 +345,15 @@ sync_with: pcr.en-US.md
 
 由 `p1_cutting` 产生的裁片内部转移。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Cut woven baby-garment components
 - 流属性/单位：Mass / kg
 - 数量规则：等于转入装配的 `cut_components_output` 记录值
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_assembly_records`
 - 来源：`afw-pefcr-3-1`
@@ -344,13 +362,15 @@ sync_with: pcr.en-US.md
 
 BOM 中存在时，记录发出并消耗的涤纶缝纫线。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：聚酯缝纫线
 - 流属性/单位：Mass / kg
 - 数量规则：计量的发出量减去未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -359,13 +379,15 @@ BOM 中存在时，记录发出并消耗的涤纶缝纫线。
 
 BOM 中存在时，单独记录棉缝纫线。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Cotton sewing thread
 - 流属性/单位：Mass / kg
 - 数量规则：计量的发出量减去未用退回量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -374,13 +396,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 使用时将塑料按扣作为独立部件记录。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Plastic snap fastener
 - 流属性/单位：Mass / kg
 - 数量规则：按扣计数乘以经核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -389,13 +413,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 金属按扣应与塑料按扣分开记录。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Metal snap fastener
 - 流属性/单位：Mass / kg
 - 数量规则：按扣计数乘以经核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -404,13 +430,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 使用时将松紧带或弹性窄幅织物作为一个已声明部件记录。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Elastic narrow fabric
 - 流属性/单位：Mass / kg
 - 数量规则：计量的发出长度乘以经核实的线质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -419,13 +447,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 缝入式纺织标签应与纸质吊牌及包装分开记录。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Woven textile label
 - 流属性/单位：Mass / kg
 - 数量规则：标签计数乘以经核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_bom_materials`
 - 来源：`afw-pefcr-3-1`
@@ -434,13 +464,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 记录缝纫、包缝、装扣、粘合及直接相关装配设备的用电。
 
+原始记录基准　每装配件，并换算至 1 kg 产品净质量。
+
 - 选定流：Electricity supplied to garment assembly equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：计量的过程用电，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每装配件，并换算至 1 kg 产品净质量
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`ec-pef-2021-2279`; `afw-pefcr-3-1`
@@ -457,13 +489,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 最终后整理和质量放行前的缝制服装内部转移。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Assembled woven baby garment
 - 流属性/单位：Mass / kg
 - 数量规则：计量的合格装配产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：`afw-pefcr-3-1`
@@ -474,13 +508,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 线头和不可用缝纫线应与面料边角料分开记录。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Textile sewing thread offcuts
 - 流属性/单位：Mass / kg
 - 数量规则：计量的缝纫线废物质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_assembly_records`
 - 来源：`afw-pefcr-3-1`
@@ -489,13 +525,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 记录无法修复的装配废品；可修复制品仍为在制返工品，不属于废物。
 
+原始记录基准　每 kg 装配服装产出。
+
 - 选定流：Rejected woven baby garments
 - 流属性/单位：Mass / kg
 - 数量规则：计量的离开装配环节的不可修复废品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 装配服装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_rework`
 - 来源：`afw-pefcr-3-1`
@@ -512,13 +550,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 来自缝制与装配过程的内部转移。
 
+原始记录基准　每 kg 合格未包装产出。
+
 - 选定流：Assembled woven baby garment
 - 流属性/单位：Mass / kg
 - 数量规则：等于转入后整理和检验的合格 `assembled_garment_output`
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格未包装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`afw-pefcr-3-1`
@@ -527,13 +567,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 记录实际运行的检验、熨烫、干燥及其他现场后整理设备用电。
 
+原始记录基准　每 kg 合格未包装产出。
+
 - 选定流：Electricity supplied to garment finishing equipment
 - 流属性/单位：Energy / kWh
 - 数量规则：计量的过程用电，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
 - 来源：`ec-pef-2021-2279`; `afw-pefcr-3-1`
@@ -542,13 +584,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 用于熨烫、干燥或后整理时单独记录外购蒸汽；现场制汽应另建支持过程。
 
+原始记录基准　每 kg 合格未包装产出。
+
 - 选定流：外购蒸汽
 - 流属性/单位：Mass / kg
 - 数量规则：计量的供应商蒸汽送达适用后整理设备的质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 kg 合格未包装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`afw-pefcr-3-1`; `eu-textiles-bat-2022-2508`
@@ -557,13 +601,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 仅在现场实施成衣水洗或其他湿式后整理时记录供水。
 
+原始记录基准　每 kg 湿式后整理产出。
+
 - 选定流：过程用水
 - 流属性/单位：Mass / kg
 - 数量规则：计量的供给所声明湿式后整理操作的用水
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 湿式后整理产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`afw-pefcr-3-1`; `eu-textiles-bat-2022-2508`
@@ -572,13 +618,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 仅在确实使用时记录该准确洗涤剂交换；其他湿式后整理化学品均需单独的原子行。
 
+原始记录基准　每 kg 湿式后整理产出。
+
 - 选定流：Non-ionic textile detergent
 - 流属性/单位：Mass / kg
 - 数量规则：计量的投入所声明成衣水洗操作的化学品量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 湿式后整理产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`eu-textiles-bat-2022-2508`
@@ -595,13 +643,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 适用后整理、检验和已记录返工后，进入销售包装前的合格服装或附件。
 
+原始记录基准　每 kg 合格未包装产出。
+
 - 选定流：Finished unpackaged woven baby garment
 - 流属性/单位：Mass / kg
 - 数量规则：计量的放行至包装的合格净产出质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格未包装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`afw-pefcr-3-1`
@@ -612,13 +662,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 仅对现场湿式路线记录废水，并与固体残余物和废品分开。
 
+原始记录基准　每 kg 湿式后整理产出。
+
 - 选定流：Textile garment finishing wastewater
 - 流属性/单位：Mass / kg
 - 数量规则：计量的排放废水质量或有记录的水平衡
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：技术特定（`technology_specific`）
-- 归一化基准：每 kg 湿式后整理产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_finishing_and_qc`
 - 来源：`eu-textiles-bat-2022-2508`
@@ -627,13 +679,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 后整理或终检产生的不可修复废品应与返回过程的返工品分开记录。
 
+原始记录基准　每 kg 合格未包装产出。
+
 - 选定流：Rejected finished woven baby garments
 - 流属性/单位：Mass / kg
 - 数量规则：计量的不可修复废品质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 kg 合格未包装产出
-- 基准类型：过程输出（`process_output`）
+- 归一化基准：每 1 kg 参考流
+- 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_quality_and_rework`
 - 来源：`afw-pefcr-3-1`
@@ -655,7 +709,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：等于放行至包装的合格产品质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_release`
@@ -670,7 +724,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：包装件数乘以经核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_release`
@@ -685,7 +739,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：吊牌计数乘以经核实的单件质量
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_release`
@@ -700,7 +754,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：纸箱数量乘以经核实的空箱质量，再按包装产品件数分配
 - 数值来源模式：计算值（`calculated_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：由采集数据计算（`calculated_from_collection`）
 - 采集协议：`cp_packaging_and_release`
@@ -715,7 +769,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：计量的过程用电，或有记录的设备功率乘以运行时间
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_process_electricity`
@@ -733,12 +787,14 @@ BOM 中存在时，单独记录棉缝纫线。
 
 这是唯一参考产品输出，不含包装质量。
 
+产出计量　恰好 1 kg 合格产品净质量。
+
 - 选定流：非针织或钩编而成的纺织品婴儿外衣和服装服饰用品 `be638ef7-ac8c-4fde-a338-0535d81d5242`
 - 流属性/单位：Mass `93a60a56-a3c8-11da-a746-0800200b9a66` / kg
-- 数量规则：恰好 1 kg 合格产品净质量
+- 数量规则：1 kg
 - 数值来源模式：固定值（`fixed_value`）
 - 适用范围：产品特定（`product_specific`）
-- 归一化基准：1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：身份引用（`identity_reference`）
 - 采集协议：`cp_packaging_and_release`
@@ -755,7 +811,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：计量的 LDPE 包装废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release`
@@ -770,7 +826,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：计量的纸板废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release`
@@ -785,7 +841,7 @@ BOM 中存在时，单独记录棉缝纫线。
 - 数量规则：计量的瓦楞纸板废料质量
 - 数值来源模式：前景记录（`foreground_record`）
 - 适用范围：场址特定（`site_specific`）
-- 归一化基准：每 1 kg 合格参考产品净质量
+- 归一化基准：每 1 kg 参考流
 - 基准类型：参考流（`reference_flow`）
 - 证据类型：采集记录（`collected_record`）
 - 采集协议：`cp_packaging_and_release`
@@ -808,15 +864,15 @@ BOM 中存在时，单独记录棉缝纫线。
 
 ### 数据采集协议
 
-| protocol_id | process_id | 流角色 | 记录类型 | 原始字段 | 采集方法 | 单位 | 频率 | 时间覆盖 | 场址范围 | 汇总规则 | 质量证据 |
+| protocol_id | process_id | flow_role | record_type | raw_fields | collection_method | unit | frequency | temporal_coverage | site_scope | aggregation_rule | quality_evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cp_bom_materials` | `p1_cutting`, `p2_assembly` | 面料、衬布、缝纫线和辅料 | BOM、领料、退料和采购记录 | 材料身份；组成；供应商；批次；发出质量或数量；未用退回；单件质量或线质量 | 将产品 BOM 与仓库领退料记录核对 | kg, item, m | 每批 | 代表性生产期 | 报告工厂全部相关材料库和生产线 | 按原子材料汇总净发出量，并按合格净产出归一化 | 批准的 BOM；供应商规格；经校准秤记录；库存核对 |
-| `cp_cutting_mass_balance` | `p1_cutting` | 裁片和材料特定边角料 | 铺料、排料、裁片产出和废物记录 | 各材料输入质量；排料效率；合格裁片质量；边角料质量；裁剪废品质量 | 对同批次输入、合格裁片和分选边角料称量 | kg | 每批 | 代表性生产期 | 范围内全部裁剪线 | 将各材料输入与合格裁片、退料、边角料和废品核对 | 排料报告；经校准秤记录；废物票据；签署的批次核对表 |
-| `cp_assembly_records` | `p2_assembly` | 装配产品、辅料和装配损失 | 生产线产出和材料消耗记录 | 件数；单件净质量；合格产出质量；线料发出与退回；紧固件数量；标签数量；废品 | 将生产线产出与部件和辅料记录核对 | kg, item | 每批或每班 | 代表性生产期 | 范围内全部装配线 | 按款式和路线汇总，再将按件活动换算为 1 kg 净产出 | 生产线日志；BOM；质量处置；经校准秤记录 |
-| `cp_process_electricity` | `p1_cutting`, `p2_assembly`, `p3_finishing_qc`, `p4_packaging` | 过程用电 | 电表、设备和运行时间记录 | 电表起止读数；设备标识；额定功率；运行时间；处理产品；停机时间 | 直接分表计量或以功率乘运行时间计算 | kWh | 批次、班次或月度计量周期 | 代表性生产期 | 全部纳入设备和共享服务 | 扣除有记录的非生产负荷，并按获批过程规则分配 | 电表证书；账单核对；设备铭牌；运行日志 |
-| `cp_finishing_and_qc` | `p3_finishing_qc` | 后整理输入、输出和废水 | 配方、计量、批次、质量和排放记录 | 路线；输入质量；电力；蒸汽；水；每种化学品；产出质量；废水；返工；废品 | 仅对实际执行的操作采集，并核对各湿式批次 | kg, kWh | 每个后整理批次 | 代表性生产期 | 全部纳入的后整理和检验操作 | 按后整理路线分别汇总后再归一化 | 批次配方；计量记录；化学品领用；排放记录；检验报告 |
-| `cp_quality_and_rework` | `p2_assembly`, `p3_finishing_qc` | 废品和返工 | 缺陷和处置记录 | 缺陷代码；件数；质量；修复动作；重新进入的过程；最终处置 | 跟踪每件不合格品至返工完成或作为废物离开 | item, kg | 每批 | 代表性生产期 | 全部纳入的装配和后整理线 | 返工只计一次，只有已恢复返工品不计入废物 | 质量报告；返工流转单；废物转移票据 |
-| `cp_packaging_and_release` | `p4_packaging` | 包装和参考产出 | 包装规格、领用、计数、质量和放行记录 | 产品件数；净质量；包装类型；件数；单件质量；包装废料；放行质量 | 核对包装材料领用与包装产品放行 | kg, item | 每批 | 代表性生产期 | 全部包装线和工厂大门交付 | 组合纸箱按内装产品件数分配，包装与 1 kg 产品净质量分别归一化 | 包装规格；秤记录；仓库放行；废料记录 |
+| `cp_bom_materials` | `p1_cutting`, `p2_assembly` | 面料、衬布、缝纫线和辅料 | BOM、领料、退料和采购记录 | 材料身份；组成；供应商；批次；发出质量或数量；未用退回；单件质量或线质量 | 将产品 BOM 与仓库领退料记录核对。按原子材料汇总净发出量，并按合格净产出归一化 | kg, item, m | 每批 | 代表性生产期 | 报告工厂全部相关材料库和生产线 | 每 1 kg 参考流 | 批准的 BOM；供应商规格；经校准秤记录；库存核对 |
+| `cp_cutting_mass_balance` | `p1_cutting` | 裁片和材料特定边角料 | 铺料、排料、裁片产出和废物记录 | 各材料输入质量；排料效率；合格裁片质量；边角料质量；裁剪废品质量 | 对同批次输入、合格裁片和分选边角料称量。将各材料输入与合格裁片、退料、边角料和废品核对 | kg | 每批 | 代表性生产期 | 范围内全部裁剪线 | 每 1 kg 参考流 | 排料报告；经校准秤记录；废物票据；签署的批次核对表 |
+| `cp_assembly_records` | `p2_assembly` | 装配产品、辅料和装配损失 | 生产线产出和材料消耗记录 | 件数；单件净质量；合格产出质量；线料发出与退回；紧固件数量；标签数量；废品 | 将生产线产出与部件和辅料记录核对。按款式和路线汇总，再将按件活动换算为 1 kg 净产出 | kg, item | 每批或每班 | 代表性生产期 | 范围内全部装配线 | 每 1 kg 参考流 | 生产线日志；BOM；质量处置；经校准秤记录 |
+| `cp_process_electricity` | `p1_cutting`, `p2_assembly`, `p3_finishing_qc`, `p4_packaging` | 过程用电 | 电表、设备和运行时间记录 | 电表起止读数；设备标识；额定功率；运行时间；处理产品；停机时间 | 直接分表计量或以功率乘运行时间计算。扣除有记录的非生产负荷，并按获批过程规则分配 | kWh | 批次、班次或月度计量周期 | 代表性生产期 | 全部纳入设备和共享服务 | 每 1 kg 参考流 | 电表证书；账单核对；设备铭牌；运行日志 |
+| `cp_finishing_and_qc` | `p3_finishing_qc` | 后整理输入、输出和废水 | 配方、计量、批次、质量和排放记录 | 路线；输入质量；电力；蒸汽；水；每种化学品；产出质量；废水；返工；废品 | 仅对实际执行的操作采集，并核对各湿式批次。按后整理路线分别汇总后再归一化 | kg, kWh | 每个后整理批次 | 代表性生产期 | 全部纳入的后整理和检验操作 | 每 1 kg 参考流 | 批次配方；计量记录；化学品领用；排放记录；检验报告 |
+| `cp_quality_and_rework` | `p2_assembly`, `p3_finishing_qc` | 废品和返工 | 缺陷和处置记录 | 缺陷代码；件数；质量；修复动作；重新进入的过程；最终处置 | 跟踪每件不合格品至返工完成或作为废物离开。返工只计一次，只有已恢复返工品不计入废物 | item, kg | 每批 | 代表性生产期 | 全部纳入的装配和后整理线 | 每 1 kg 参考流 | 质量报告；返工流转单；废物转移票据 |
+| `cp_packaging_and_release` | `p4_packaging` | 包装和参考产出 | 包装规格、领用、计数、质量和放行记录 | 产品件数；净质量；包装类型；件数；单件质量；包装废料；放行质量 | 核对包装材料领用与包装产品放行。组合纸箱按内装产品件数分配，包装与 1 kg 产品净质量分别归一化 | kg, item | 每批 | 代表性生产期 | 全部包装线和工厂大门交付 | 每 1 kg 参考流 | 包装规格；秤记录；仓库放行；废料记录 |
 
 ### 计算规则
 
@@ -828,6 +884,7 @@ BOM 中存在时，单独记录棉缝纫线。
 | `calc_unit_to_mass` | 缝制与装配 | 每 kg 负荷 = 装配总负荷 / 合格件数 / 每件合格产品实测净质量。 | 装配负荷；合格件数；单件净质量 | 每 1 kg 参考流的装配负荷 | `afw-pefcr-3-1` |
 | `calc_shared_electricity` | 共享用电设备 | 分配电量 = 总计量电量 × 产品特定设备运行时间 × 额定功率 / 各运行时间与额定功率乘积之和。 | 电表总量；设备时间；额定功率 | 分配至产品的 kWh | `ec-pef-2021-2279` |
 | `calc_packaging_mass` | 组合包装 | 每 kg 包装量 = 包装件数 × 经核实的单件质量 / 内装产品净质量。 | 件数；单件质量；内装产品净质量 | 每 kg 产品净质量对应的包装 kg | `afw-pefcr-3-1` |
+| `calc_stage_to_reference` | 按工序计量的交换量 | 工序强度按原计量基准乘实际活动量还原总量，保留实测收率和损耗。已有实测总量时直接采用。申报量 = 归属总量 / 同批次或同期的以 kg 计的最终合格产量，分母须为正。分配仅执行一次，已按声明基准计量的交换量不再折算。 | 工序强度与对应活动量或实测总量；分配依据；最终产量 | 每 1 kg 参考流的交换量 |  |
 
 ### 数据质量要求
 
